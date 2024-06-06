@@ -3,6 +3,7 @@ import { CanActivate, UrlTree, Router, RouterStateSnapshot } from '@angular/rout
 import { Observable } from 'rxjs';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Injectable({
 	providedIn: 'root',
@@ -12,6 +13,7 @@ export class AuthenticatedGuard implements CanActivate {
 		private currentUserService: CurrentUserService,
 		private router: Router,
 		private localStorageService: LocalStorageService,
+		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 	canActivate(
 		_: any,
@@ -22,6 +24,14 @@ export class AuthenticatedGuard implements CanActivate {
 
 	setRouteToRedirect(setRouteToRedirect: string): UrlTree {
 		this.localStorageService.setSessionStorageItem('routeToRedirect', setRouteToRedirect);
-		return this.router.parseUrl('/auth');
+
+		return this.router.parseUrl(
+			`/auth${
+				this.websiteSettingsService.getWebsiteSettings().separate_users_login_enabled &&
+				setRouteToRedirect.startsWith('/admin/')
+					? '/admin'
+					: ''
+			}`,
+		);
 	}
 }
