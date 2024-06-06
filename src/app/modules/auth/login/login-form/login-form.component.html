@@ -89,7 +89,7 @@
 			(click)="loginWithUaePass()"
 		></hyr-uae-pass-button>
 	</div>
-	<ng-container *ngIf="isDefaultAuthVisible">
+	<ng-container *ngIf="isDefaultAuthVisible && !adminView">
 		<div class="text-center mb-4 font-weight-bold mt-4">
 			<span>{{ 'login.dont_have_account' | translate }}</span>
 			<a

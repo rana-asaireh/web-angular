@@ -105,13 +105,14 @@ export class UserCardComponent implements OnInit {
 
 	logout(): void {
 		const user = this.currentUserService.getUserData();
+		const userAuthenticationPath = this.currentUserService.getUserAuthenticationPage();
 		this.currentUserService.removeUserData();
 		this.socketService.disconnectSocket();
 		if (this.websiteSettings.uae_pass_settings?.enabled && user.user.uae_pass_profile_id) {
 			this.authService.uaePassLogout(this.websiteSettings);
 		} else {
 			this.websiteSettingsService.loadWebsiteSettings().subscribe(() => {
-				this.router.navigateByUrl('/auth');
+				this.router.navigateByUrl(userAuthenticationPath);
 			});
 		}
 	}

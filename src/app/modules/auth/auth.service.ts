@@ -67,6 +67,25 @@ export class AuthService {
 			);
 	}
 
+	adminLogin(loginData: { email: string; password: string; rememberMe: boolean; token: string }): Observable<any> {
+		return this.http
+			.post(
+				apiPaths.auth.adminLogin,
+				{
+					email: loginData.email,
+					password: loginData.password,
+					token: loginData.token,
+				},
+				this.httpOptions,
+			)
+			.pipe(
+				map((userData: any) => {
+					userData = this.prepareUserData(userData);
+					return { userData, rememberMe: loginData.rememberMe };
+				}),
+			);
+	}
+
 	/**
 	 * Submit email request to rest the account
 	 * @return Observable
@@ -334,7 +353,11 @@ export class AuthService {
 		return new Observable(subscriber => {
 			const authCodeFlowConfig: AuthConfig = {
 				issuer: ssoProvider.required_fields.issuer,
-				redirectUri: window.location.origin + '/auth/sso',
+				redirectUri:
+					window.location.origin +
+					`/auth/${
+						this.websiteSettingsService.getWebsiteSettings()?.separate_users_login_enabled ? 'admin/' : ''
+					}sso`,
 				clientId: ssoProvider.required_fields.client_id,
 				responseType: 'code',
 				scope: 'openid profile email offline_access api',

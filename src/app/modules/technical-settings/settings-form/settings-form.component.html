@@ -508,6 +508,12 @@
 			<div class="d-flex w-100 my-3">
 				<hyr-dynamic-input-painter
 					[formGroup]="formGroup"
+					[inputData]="enableSeparateLoginPage"
+				></hyr-dynamic-input-painter>
+			</div>
+			<div class="d-flex w-100 my-3">
+				<hyr-dynamic-input-painter
+					[formGroup]="formGroup"
 					[inputData]="multiFactorAuthentication"
 					(checkboxUpdated)="multiFactorAuthenticationUpdated()"
 				></hyr-dynamic-input-painter>

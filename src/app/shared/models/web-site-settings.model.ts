@@ -137,6 +137,7 @@ export interface WebsiteSettings {
 	outlook_provider_url: string;
 	enable_automatic_years_of_experience_calculation: boolean;
 	company_url_allow_list: string[];
+	separate_users_login_enabled: boolean;
 }
 
 export interface WebsiteSettingsDefaultValues {

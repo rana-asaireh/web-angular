@@ -18,6 +18,7 @@ export const apiPaths = {
 	},
 	auth: {
 		login: environment.apiPath + '/auth/login/',
+		adminLogin: environment.apiPath + '/auth/admin/',
 		getCryptoSettings: environment.apiPath + '/auth/public-key',
 		forgetPassword: environment.apiPath + '/users/forget-password/',
 		restPassword: environment.apiPath + '/users/{id}/reset-password?token={token}',

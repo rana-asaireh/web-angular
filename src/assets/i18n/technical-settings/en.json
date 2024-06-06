@@ -1,5 +1,6 @@
 {
     "technical_settings": {
+        "separate_users_login" : "Enable Separate Login Page",
         "show_switch_design_button" : "Show/Hide Design buttons",
         "evaluation_form_refill" : "Evaluation Form Refill",
         "no_login_options" : "No login options",
