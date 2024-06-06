@@ -1073,7 +1073,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	targetedOrgStructures: DynamicInput = {
 		key: 'targetedOrgStructures',
 		label: '',
-		placeholder: 'man_power_plan.targeted_org_structures',
+		placeholder: 'man_power_plan.select_organization',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		options: [],
 		config: {
