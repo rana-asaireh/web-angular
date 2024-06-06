@@ -7,7 +7,7 @@
 					{{ 'login.welcome_bake' | translate }}
 					<span class="text-primary">{{ 'login.hyrdd' | translate }}</span>
 				</h1>
-				<span class="fs-18 mt-3 w-100" *ngIf="isDefaultAuthVisible">
+				<span class="fs-18 mt-3 w-100" *ngIf="isDefaultAuthVisible && !adminView">
 					{{ 'login.login_note' | translate }}
 					<span
 						[routerLink]="
