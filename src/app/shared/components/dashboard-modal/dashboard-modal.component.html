@@ -41,8 +41,8 @@
 		</div>
 	</div>
 </div>
-<div class="p-3 overflow-auto">
-	<table class="w-100 table" *ngIf="!loading && rows.length">
+<div class="p-3 overflow-auto" *ngIf="!loading && rows.length">
+	<table class="w-100 table">
 		<thead>
 			<tr>
 				<th *ngFor="let column of columns" class="text-center p-3 text-headings fs-12">
