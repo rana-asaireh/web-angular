@@ -22,10 +22,15 @@ export class JobSubmitV2CompositeComponent implements OnInit {
 	ngOnInit(): void {
 		if (this.schema && this.schema?.children) {
 			this.form.addControl(this.schema?.key, new FormArray([]));
-			this.jobSubmitV2Utils?.composite?.addControlToFormArray({
-				schema: this.schema,
-				form: this.form.controls?.[this.schema.key] as FormArray,
-			});
+			if (this.schema.answer) {
+				for (const ans of this.schema.answer) {
+					this.jobSubmitV2Utils?.composite?.addControlToFormArray({
+						schema: this.schema,
+						form: this.form.controls?.[this.schema.key] as FormArray,
+						answer: ans,
+					});
+				}
+			}
 		}
 	}
 }

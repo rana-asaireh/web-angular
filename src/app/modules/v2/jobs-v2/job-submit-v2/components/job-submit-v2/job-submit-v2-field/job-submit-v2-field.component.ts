@@ -24,8 +24,6 @@ export class JobSubmitV2FieldComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.addOptionsToDropdownList();
-		this.cloneSChema = { ...this.schema };
-		this.schema.config = { ...this.schema.config, hideTopLabel: true };
 	}
 
 	addOptionsToDropdownList(): void {
@@ -119,5 +117,4 @@ export class JobSubmitV2FieldComponent implements OnInit {
 				});
 		}
 	}
-	mapAnswerToOptions() {}
 }

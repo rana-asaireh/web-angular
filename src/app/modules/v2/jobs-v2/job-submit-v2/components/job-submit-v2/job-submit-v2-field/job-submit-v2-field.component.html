@@ -1,7 +1,3 @@
-<hyr-job-submit-v2-field-label-and-visibility-toggle
-	[schema]="cloneSChema"
-></hyr-job-submit-v2-field-label-and-visibility-toggle>
-
 <hyr-dynamic-input-painter
 	[inputData]="schema"
 	[formGroup]="form"
@@ -17,6 +13,7 @@
 	(inputIncremented)="actionChanged($event, 'inputIncremented')"
 	(inputDecremented)="actionChanged($event, 'inputDecremented')"
 	[selectedCountry]="schema.key === 'job_city' ? form?.value?.job_country : ''"
+	[keyReference]="schema.keyReference"
 >
 </hyr-dynamic-input-painter>
 <!-- {{ schema | json }} -->

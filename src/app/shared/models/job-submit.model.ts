@@ -20,6 +20,7 @@ export interface JobSubmitField extends DynamicInput {
 	showWhen?: ShowWhen;
 	fieldClasses?: string;
 	children?: JobSubmitField[];
+	compositeFieldValue?: string;
 }
 export interface JobSubmitPrimarySection {
 	title?: string;
@@ -74,7 +75,15 @@ export interface JobSubmitUtils {
 	actionHandler: { [key: string]: ($event?: any) => void };
 	hasEditHandler: { [key: string]: ({ form }: { form?: FormGroup }) => boolean };
 	composite: {
-		[key: string]: ({ schema, form, index }: { schema?: JobSubmitField; form: FormArray; index?: number }) => void;
+		[key: string]: ({
+			schema,
+			form,
+			answer,
+		}: {
+			schema?: JobSubmitField;
+			form: FormArray;
+			answer?: string;
+		}) => void;
 	};
 	checkVisibilityStatus: ({ fieldKey }: { fieldKey?: string }) => boolean;
 }
@@ -112,6 +121,7 @@ export const SECTION_KEYS = {
 	HIRING_MANAGERS: 'hiringManagers',
 	ORG_STRUCTURE: 'orgStructure',
 	APPROVERS: 'approvers',
+	INVIEWS: 'inviews',
 };
 
 export const ORG_STRUCTURE_PREFIX = {

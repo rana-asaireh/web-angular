@@ -1,6 +1,12 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { JobSubmitV2Service } from '@v2/jobs-v2/job-submit-v2/services/job-submit-v2.service';
-import { CheckIfFieldIsShownType, JobSubmitField, JobSubmitSchema, ShowWhen } from '@shared/models/job-submit.model';
+import {
+	CheckIfFieldIsShownType,
+	JobSubmitField,
+	JobSubmitPrimarySection,
+	JobSubmitSchema,
+	ShowWhen,
+} from '@shared/models/job-submit.model';
 import { ActivatedRoute } from '@angular/router';
 import { FormGroup } from '@angular/forms';
 
@@ -63,7 +69,12 @@ export class JobSubmitV2Component implements OnInit, OnDestroy {
 		}
 		return true;
 	}
-	checkIfSectionShown({ permissionHandlerKey }: { permissionHandlerKey?: string }): boolean {
+	checkIfSectionShown({
+		permissionHandlerKey,
+	}: {
+		permissionHandlerKey?: string;
+		mainSection?: JobSubmitPrimarySection;
+	}): boolean {
 		if (permissionHandlerKey) {
 			return this.jobSubmitServiceV2.utils.hasPermissionHandler?.[permissionHandlerKey]();
 		}
