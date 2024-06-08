@@ -21,7 +21,7 @@
 					<hyr-languages-tabs
 						[ngClass]="jobSubmitSchema?.languages?.config?.classes ?? []"
 						*ngIf="jobSubmitSchema?.languages?.type === 'languages'"
-						[selectedLanguage]="'EN'"
+						[selectedLanguage]="jobSubmitServiceV2.selectedLanguage"
 						(changeLanguage)="actionChanged({$event,schema:jobSubmitSchema.languages})"
 					></hyr-languages-tabs>
 				</ng-container>
