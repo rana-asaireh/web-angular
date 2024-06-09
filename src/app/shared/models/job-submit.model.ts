@@ -79,10 +79,12 @@ export interface JobSubmitUtils {
 			schema,
 			form,
 			answer,
+			index,
 		}: {
 			schema?: JobSubmitField;
 			form: FormArray;
 			answer?: string;
+			index?: number;
 		}) => void;
 	};
 	actionCleared: { [key: string]: () => void };

@@ -128,6 +128,7 @@ export class JobSubmitV2Component implements OnInit, OnDestroy {
 		this.jobSubmitServiceV2.schema = undefined;
 		this.jobSubmitServiceV2.jobPost = undefined;
 		this.jobSubmitSchema = undefined;
+		this.jobSubmitServiceV2.selectedOrgStructure = '';
 	}
 	actionChanged({ $event, schema }: { $event: any; schema: JobSubmitField }): void {
 		if (schema.actionChangedKey && this.jobSubmitServiceV2?.utils?.actionChanged?.[schema.actionChangedKey]) {

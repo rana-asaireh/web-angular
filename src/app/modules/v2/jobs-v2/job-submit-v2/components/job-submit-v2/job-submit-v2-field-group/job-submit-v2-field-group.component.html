@@ -6,7 +6,11 @@
 	<ng-container *ngFor="let schema of fieldGroup.primaryFields">
 		<ng-container *ngIf="schema && !['editor', 'benefits', 'composite', 'languages'].includes(schema.type)">
 			<div
-				*ngIf="!schema.children?.length && utils.checkVisibilityStatus({ fieldKey: schema.visibilityKey })"
+				*ngIf="!schema.children?.length && utils.checkVisibilityStatus({ fieldKey: schema.visibilityKey }) && jobSubmitServiceV2.utils.checkIfFieldIsShown({
+					showWhenObject:schema.showWhen,
+					form,
+					permissionHandlerKey:schema.hasPermissionToShow
+				})"
 				class="d-flex flex-column"
 				[ngClass]="[schema.config?.classes??'',jobSubmitServiceV2.hideFieldsOnLanguageChange({key:schema.key})?'d-none':'']"
 			>

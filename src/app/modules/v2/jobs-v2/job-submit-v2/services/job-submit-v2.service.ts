@@ -290,7 +290,6 @@ export class JobSubmitV2Service {
 								formattedPayload.push(schema);
 							});
 						}
-						console.log(apiKey);
 						if (storeResponseInLocalKey) {
 							console.log(storeResponseInLocalKey, this[storeResponseInLocalKey]);
 							this[storeResponseInLocalKey] = formattedPayload;
@@ -538,18 +537,13 @@ export class JobSubmitV2Service {
 				this.form.get('title')?.updateValueAndValidity();
 				this.generateTranslations();
 				this.selectedLanguage = language?.toUpperCase();
-				console.log(this.translations[this.selectedLanguage]);
 				this.form.patchValue({
 					title: this.translations[this.selectedLanguage]?.title,
 					job_description: this.translations[this.selectedLanguage]?.job_description,
 					job_requirements: this.translations[this.selectedLanguage]?.job_requirements,
 				});
-
-				console.log(this.form.value);
 			},
 			jobTypeDropdownChanged: $event => {
-				console.log($event.$event);
-				console.log($event.$event.event.input.options.find((item: any) => item.key === $event.$event.event.id));
 				const currentOption = $event.$event.event.input.options.find(
 					(item: any) => item.key === $event.$event.event.id,
 				);
@@ -563,7 +557,6 @@ export class JobSubmitV2Service {
 				const fieldGroup = this.getSection({ sectionKey: 'inviews' });
 
 				if (fieldGroup) {
-					// fieldGroup.primaryFields = [];
 					fieldGroup.primaryFields = fieldGroup.primaryFields.map(field => {
 						return {
 							...field,
@@ -571,7 +564,6 @@ export class JobSubmitV2Service {
 						};
 					});
 				}
-				console.log('test', fieldGroup, this.inviewsStages);
 			},
 		},
 		hasPermissionHandler: {
@@ -609,7 +601,6 @@ export class JobSubmitV2Service {
 				return this.isFullDetails && this.websiteSettings.enable_contract_type;
 			},
 			contractPeriod: () => {
-				// console.log(this.getField({ fieldKey: 'job_type' })?.config?.currentOption)
 				const contract = (this.getField({ fieldKey: 'job_type' })?.config?.currentOption as {
 					key: string;
 					value: string;
@@ -656,7 +647,6 @@ export class JobSubmitV2Service {
 				if (fieldGroup) {
 					fieldGroup.primaryFields = [...this.inviewsStages];
 				}
-				console.log(fieldGroup);
 			},
 		},
 
@@ -675,7 +665,6 @@ export class JobSubmitV2Service {
 			addControlToFormArray: ({ schema, form, answer }) => {
 				const formArrayControls = {};
 
-				console.log(schema?.children);
 				schema?.children?.forEach(child => {
 					if (child.children?.length) {
 						child?.children?.forEach(subChild => {
@@ -693,7 +682,10 @@ export class JobSubmitV2Service {
 				});
 				form.push(this.fb.group(formArrayControls));
 			},
-			removeControlToFormArray: ({ form }) => {
+			removeControlToFormArray: ({ form, index }) => {
+				if (index) {
+					return form.removeAt(index);
+				}
 				form.removeAt(form.length - 1);
 			},
 		},
@@ -887,7 +879,6 @@ export class JobSubmitV2Service {
 
 	checkJobType({ queryStrings }: { queryStrings?: Params }) {
 		this.isCopy = queryStrings?.requisition_type;
-		// console.log(queryStrings)
 		if (this.jobId && queryStrings) {
 			this.isEditOnBudgetedVacancies = queryStrings.requestJob !== undefined;
 			this.requestJob = queryStrings.requestJob !== 'false' && queryStrings.requestJob !== undefined;
@@ -914,7 +905,6 @@ export class JobSubmitV2Service {
 						.pipe(
 							tap(data => {
 								this.selectedOrgStructure = data;
-								console.log('selected org ', this.selectedOrgStructure);
 								this.loadSchema();
 								this.addJobDescriptionAndJobRequirementsToForm();
 							}),
@@ -2360,7 +2350,6 @@ export class JobSubmitV2Service {
 									visibilityKey: 'benefits_section',
 									answer:
 										this.jobPost?.extra_details?.benefits?.map(benefit => {
-											// console.log('benefit', benefit);
 											return benefit._id;
 										}) ?? [],
 									type: 'benefits',
@@ -2542,12 +2531,13 @@ export class JobSubmitV2Service {
 						{
 							primaryFields: [
 								{
-									key: 'nominee',
+									key: 'nominated_candidates',
 									type: 'composite',
 									visibilityKey: 'nominated_candidates',
 									label: '',
 									config: {
 										classes: 'd-flex flex-wrap col-12',
+										answerTemplate: 'nominated_candidates',
 									},
 									children: [
 										{
@@ -2560,7 +2550,6 @@ export class JobSubmitV2Service {
 											children: [
 												{
 													key: 'first_name',
-													value: '',
 													type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 													label: 'man_power_plan.first_name',
 													validations: {
@@ -2576,7 +2565,6 @@ export class JobSubmitV2Service {
 												{
 													key: 'last_name',
 													type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-													value: '',
 													label: 'man_power_plan.last_name',
 													validations: {
 														exists: true,
@@ -2612,13 +2600,12 @@ export class JobSubmitV2Service {
 										{
 											key: 'cv',
 											label: 'man_power_plan.upload_cv',
-											value: '',
 											config: {
 												hideTopLabel: true,
 												accept: '.pdf,.doc,.docx',
 												extensions: [...PDF_EXTENSIONS, ...DOC_EXTENSIONS],
 												icon: 'ri-file-pdf-line',
-												classes: 'text-primary col-lg-6',
+												classes: 'text-primary col-lg-5',
 												mainHint: 'man_power_plan.upload_cv',
 												fileMaxSize: '3',
 												showPreviewContainer: true,
@@ -2645,11 +2632,15 @@ export class JobSubmitV2Service {
 								},
 							}),
 							primaryFields:
-								this.jobPost?.job_extra_fields?.map(jobExtraFields => {
+								this.jobPost?.job_extra_fields?.map((jobExtraFields: JobSubmitField) => {
 									this.jobExtraFields.push(jobExtraFields);
 									return {
 										...jobExtraFields,
-										config: { ...jobExtraFields.config, classes: 'col-lg-3' },
+										config: {
+											...jobExtraFields.config,
+											classes: 'col-lg-3',
+											fieldClasses: 'd-block p-3 border h-100',
+										},
 									};
 								}) || [],
 						},
@@ -2772,7 +2763,6 @@ export class JobSubmitV2Service {
 	}
 
 	loadButtonObject(): void {
-		// console.log(this.isCopy)
 		this.buttonInfoObject = { label: '', actionName: '' };
 		if (this.buttonInfoObject) {
 			if (!this.isCopy && this.suggestedJob === JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION) {
@@ -2819,12 +2809,8 @@ export class JobSubmitV2Service {
 		this.form.markAllAsTouched();
 		scrollToFirstInvalidControl();
 		// && this.allNominatedCandidatesEmailsUnique()
-		console.log(this.form);
-		console.log(this.jobExtraFields);
-
 		if (this.form.valid) {
 			const formData = this.form.getRawValue();
-			console.log(formData);
 			if (this.isFullDetails && this.websiteSettings.multi_employer_enabled) {
 				formData.internalHiring = 'both';
 			}
@@ -3080,43 +3066,13 @@ export class JobSubmitV2Service {
 				}
 				// store answer must be Array.
 				field.answer = Array.isArray(controlInputValues) ? controlInputValues : [controlInputValues];
-				fields.push({
-					type: field.type,
-					label: field.label,
-					key: field.key,
-					answer: field.answer,
-					comment: field.comment,
-				});
+				if (fields.findIndex(alreadyPushedField => field.label === alreadyPushedField.label) === -1) {
+					fields.push(field);
+				}
 			}
 		});
 		this.jobExtraFields = fields;
-		console.log(this.jobExtraFields);
 	}
-
-	// fillExtraFieldsValuesFromResponse(
-	// 	jobExtraFieldsSource: JobExtraFieldInput[],
-	// 	jobExtraFieldsFromJobPost: JobExtraFieldInput[],
-	// ): void {
-	// 	if (!jobExtraFieldsSource?.length) {
-	// 		// TBDiscuss: if the extra fields are deleted, it remove the old one.
-	// 		this.jobExtraFields = [];
-	// 		return;
-	// 	}
-	// 	// keeps the old extra fields if the extra fields are deleted
-	// 	this.jobExtraFields = jobExtraFieldsFromJobPost;
-	// 	jobExtraFieldsSource.forEach((field: JobExtraFieldInput) => {
-	// 		// find index from JobPostExtraFields, if field from JobExtraFields is exists
-	// 		const index = jobExtraFieldsFromJobPost.findIndex(currentField => currentField.label === field.label);
-	// 		if (
-	// 			index === -1 &&
-	// 			!this.router.url.includes('requestJob') &&
-	// 			!this.router.url.includes('publish') &&
-	// 			!this.router.url.includes('edit-vacancy')
-	// 		) {
-	// 			this.jobExtraFields.push(field);
-	// 		}
-	// 	});
-	// }
 
 	openConfirmationModal(title: string): Observable<void> {
 		return new Observable(subscribe => {
@@ -3275,7 +3231,6 @@ export class JobSubmitV2Service {
 	): JobPost {
 		const jobRequestLimited = formData.isJobRequestLimited;
 		if (basicDetailsOnly) {
-			console.log(formData);
 			return {
 				id: formData?.id,
 				suggested: formData?.suggested,
@@ -3380,7 +3335,6 @@ export class JobSubmitV2Service {
 				immediately: !!formData.immediately,
 				salary_scale_units: this.salaryScaleLevel
 					?.map(salaryScale => {
-						console.log('salaryScale', salaryScale);
 						return formData?.[`${salaryScale.name}_${salaryScale.order}`];
 					})
 					.filter(value => value),
@@ -3425,7 +3379,10 @@ export class JobSubmitV2Service {
 				sector: !!formData.applicant_sector,
 				functional_area: !!formData.applicant_functional_area,
 			},
-			nominated_candidates: (formData.nominated_candidates || []).map((candidate: NominatedCandidate) => {
+			nominated_candidates: (this.jobPost?.nominated_candidates.length
+				? [...formData.nominated_candidates, ...this.jobPost?.nominated_candidates]
+				: formData.nominated_candidates || []
+			).map((candidate: NominatedCandidate) => {
 				return {
 					first_name: candidate.first_name,
 					last_name: candidate.last_name,
@@ -3538,7 +3495,6 @@ export class JobSubmitV2Service {
 			...(formData.job_description && { job_description: formData.job_description }),
 			...(formData.job_requirements && { job_requirements: formData.job_requirements }),
 		};
-		console.log(this.translations, this.selectedLanguage);
 	}
 	generateInviewsJobsData(
 		formData: any,
@@ -3579,5 +3535,27 @@ export class JobSubmitV2Service {
 			!this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE) &&
 			this.suggestedJob === JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION
 		);
+	}
+	removeNominatedCandidateForm({
+		index,
+		jobPostNomination,
+	}: {
+		index: number;
+		jobPostNomination?: NominatedCandidate[];
+	}): void {
+		const modal = this.modalService.open(ModalComponent, { centered: true });
+		modal.componentInstance.body = this.translateService.instant('man_power_plan.remove_nominee_confirmation');
+		modal.componentInstance.header = this.translateService.instant('settings.dropdown_values.delete');
+		modal.result
+			.then(
+				() => {
+					if (jobPostNomination) {
+						jobPostNomination = jobPostNomination.splice(index, jobPostNomination.length);
+					}
+				},
+				() => {},
+			)
+			.catch(() => {})
+			.finally();
 	}
 }

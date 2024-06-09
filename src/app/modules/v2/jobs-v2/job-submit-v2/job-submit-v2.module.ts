@@ -8,6 +8,8 @@ import { JobSubmitBenefitsListV2Component } from './components/job-submit-v2/job
 import { NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
 import { JobSubmitV2CompositeComponent } from './components/job-submit-v2/job-submit-v2-composite/job-submit-v2-composite.component';
 import { JobSubmitV2FieldLabelAndVisibilityToggleComponent } from './components/job-submit-v2/job-submit-v2-field-label-and-visibility-toggle/job-submit-v2-field-label-and-visibility-toggle.component';
+import { NomineeCardComponent } from './components/job-submit-v2/job-submit-v2-composite/nominee-card/nominee-card.component';
+import { ManPowerPlanModule } from 'src/app/modules/admin/man-power-plan/man-power-plan.module';
 
 @NgModule({
 	declarations: [
@@ -17,7 +19,8 @@ import { JobSubmitV2FieldLabelAndVisibilityToggleComponent } from './components/
 		JobSubmitBenefitsListV2Component,
 		JobSubmitV2CompositeComponent,
 		JobSubmitV2FieldLabelAndVisibilityToggleComponent,
+		NomineeCardComponent,
 	],
-	imports: [CommonModule, SharedModule, NgbTooltipModule],
+	imports: [CommonModule, SharedModule, NgbTooltipModule, ManPowerPlanModule],
 })
 export class JobSubmitV2Module {}

@@ -136,6 +136,7 @@ export interface DynamicInputConfigs {
 	placeHolder?: string;
 	hideAddMoreButton?: boolean;
 	ignoreBorderBetweenCompositeFields?: boolean;
+	answerTemplate?: string;
 }
 
 export interface Validations {
