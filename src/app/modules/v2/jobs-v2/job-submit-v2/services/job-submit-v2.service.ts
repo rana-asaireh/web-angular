@@ -3340,7 +3340,9 @@ export class JobSubmitV2Service {
 					},
 				}),
 				requisition_type: formData.requisition_type,
-				applicants_names: formData.applicants_names,
+				applicants_names: formData.applicants_names?.map((item: { [key: string]: string }) => {
+					return Object.values(item)?.[0];
+				}),
 			},
 			extra_details: {
 				...(isNotNullable(formData.convertToBePublicDate) && {
