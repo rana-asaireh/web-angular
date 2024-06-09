@@ -5,7 +5,7 @@
 	(dropDownChanged)="actionChanged($event, 'dropdownChanged')"
 	(dropDownSearch)="dropdownSearched({$event})"
 	(dropdownScrolledToEnd)="dropdownScrolled()"
-	(dropDownCleared)="dropdownCleared()"
+	(dropDownCleared)="dropdownCleared($event)"
 	[dropdownOptions]="schema.options || []"
 	[disabled]="checkIfDisabled() || schema.config?.isDisabled || false"
 	class="w-100"

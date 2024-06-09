@@ -73,11 +73,7 @@ export class JobSubmitV2FieldComponent implements OnInit {
 					form: this.form,
 				})
 				.subscribe(data => {
-					data.list.forEach((item: Option) => {
-						if (this.schema.options?.findIndex(option => item._id === option._id) === -1) {
-							this.schema.options?.push(item);
-						}
-					});
+					this.schema.options = data.list;
 					if (this.schema.dropdownListApiKey) {
 						this.schema.dropdownListApiKey = {
 							...this.schema.dropdownListApiKey,
@@ -131,7 +127,7 @@ export class JobSubmitV2FieldComponent implements OnInit {
 				});
 		}
 	}
-	dropdownCleared() {
+	dropdownCleared($event: any) {
 		if (this.schema?.type === INPUT_BUILDER_TYPES.DROPDOWN_LIST && this.schema.dropdownListApiKey && this.schema) {
 			this.schema.dropdownListApiKey.lastPageScrolledTo = 1;
 			this.jobSubmitV2Utils
@@ -159,10 +155,11 @@ export class JobSubmitV2FieldComponent implements OnInit {
 							lastPageScrolledTo: data.nextPage || null,
 						};
 					}
-					if (this.schema.actionChangedKey) {
-						this.jobSubmitV2Utils?.actionCleared?.[this.schema.actionChangedKey]();
-					}
 				});
+		} else {
+			if (this.schema.actionChangedKey) {
+				this.jobSubmitV2Utils?.actionCleared?.[this.schema.actionChangedKey]($event);
+			}
 		}
 	}
 }

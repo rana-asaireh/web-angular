@@ -223,7 +223,6 @@ export class JobSubmitV2Service {
 									}),
 								});
 							}
-							console.log(data.docs);
 							return {
 								list: this.formatDynamicInputOptions({ list: data.docs }),
 								nextPage: data.nextPage,
@@ -292,7 +291,6 @@ export class JobSubmitV2Service {
 							});
 						}
 						if (storeResponseInLocalKey) {
-							console.log(storeResponseInLocalKey, this[storeResponseInLocalKey]);
 							this[storeResponseInLocalKey] = formattedPayload;
 						}
 						return formattedPayload;
@@ -310,10 +308,7 @@ export class JobSubmitV2Service {
 					})) ||
 				this.checkAnyFieldValueCase({ showWhenObject, websiteSettings: this.websiteSettings, form }) ||
 				this.checkSettingsValueCase({ showWhenObject, websiteSettings: this.websiteSettings });
-			// console.log(condition)
 			if (permissionHandlerKey) {
-				// console.log('permissionHandlerKey',permissionHandlerKey,this.utils.hasPermissionHandler?.[permissionHandlerKey]())
-				// console.log(condition && this.utils.hasPermissionHandler?.[permissionHandlerKey]())
 				condition = condition && this.utils.hasPermissionHandler?.[permissionHandlerKey]();
 			}
 			return condition;
@@ -353,7 +348,6 @@ export class JobSubmitV2Service {
 								prefix: ORG_STRUCTURE_PREFIX.HIRING_MANAGERS,
 								exists: false,
 								isDisabled: true,
-								actionChangedKey: 'hiringManagerDropdownChanged',
 								showAs: this.canEditHiringManagers ? 'input' : 'info',
 							});
 						});
@@ -364,7 +358,6 @@ export class JobSubmitV2Service {
 						prefix: ORG_STRUCTURE_PREFIX.HIRING_MANAGERS,
 						exists: false,
 						isDisabled: true,
-						actionChangedKey: 'hiringManagerDropdownChanged',
 						showAs: this.canEditHiringManagers ? 'input' : 'info',
 					});
 				}
@@ -383,7 +376,6 @@ export class JobSubmitV2Service {
 								prefix: ORG_STRUCTURE_PREFIX.APPROVERS,
 								exists: false,
 								isDisabled: true,
-								actionChangedKey: 'recruiterDropdownChanged',
 								showAs: this.canEditApprovers ? 'input' : 'info',
 							});
 						});
@@ -394,7 +386,6 @@ export class JobSubmitV2Service {
 						prefix: ORG_STRUCTURE_PREFIX.APPROVERS,
 						exists: false,
 						isDisabled: true,
-						actionChangedKey: 'recruiterDropdownChanged',
 						showAs: this.canEditApprovers ? 'input' : 'info',
 					});
 				}
@@ -491,27 +482,29 @@ export class JobSubmitV2Service {
 						}
 					});
 			},
-			recruiterDropdownChanged: ({ $event }) => {
-				console.log($event);
-			},
-			hiringManagerDropdownChanged: ({ $event }) => {
-				console.log($event);
-			},
 			orgUnitDropdownChanged: ({ $event }) => {
 				const index = this.orgStructureLevels?.findIndex((levels: any) => {
 					return levels.name === $event.input.label;
 				});
 				if (index !== undefined && index >= 0) {
-					const hiringManagerSchema = this.getField({
-						fieldKey: `${ORG_STRUCTURE_PREFIX.HIRING_MANAGERS}_${this.orgStructureLevels?.[index].name}`,
+					const unitSchema = this.getField({
+						fieldKey: `${ORG_STRUCTURE_PREFIX.ORG_STRUCTURE}_${this.orgStructureLevels?.[index + 1]?.name}`,
 					});
-					const recruiterSchema = this.getField({
-						fieldKey: `${ORG_STRUCTURE_PREFIX.APPROVERS}_${this.orgStructureLevels?.[index].name}`,
+					if (unitSchema) {
+						unitSchema.config = { ...unitSchema.config, isDisabled: false };
+					}
+					const hiringManagerSchema = this.getField({
+						fieldKey: `${ORG_STRUCTURE_PREFIX.HIRING_MANAGERS}_${this.orgStructureLevels?.[index]?.name}`,
+					});
+					if (hiringManagerSchema) {
+						hiringManagerSchema.config = { ...hiringManagerSchema.config, isDisabled: false };
+					}
+					const approverSchema = this.getField({
+						fieldKey: `${ORG_STRUCTURE_PREFIX.APPROVERS}_${this.orgStructureLevels?.[index]?.name}`,
 					});
 
-					if (hiringManagerSchema && recruiterSchema) {
-						hiringManagerSchema.config = { ...hiringManagerSchema.config, isDisabled: false };
-						recruiterSchema.config = { ...recruiterSchema.config, isDisabled: false };
+					if (approverSchema) {
+						approverSchema.config = { ...approverSchema.config, isDisabled: false };
 					}
 				}
 			},
@@ -699,6 +692,46 @@ export class JobSubmitV2Service {
 					stageSchema.options = [];
 				}
 			},
+			orgUnitDropdownChanged: $event => {
+				let index = this.orgStructureLevels?.findIndex((levels: any) => {
+					return levels.name === $event.input.label;
+				});
+
+				if (index !== undefined && index >= 0 && this.orgStructureLevels) {
+					for (index; index < this.orgStructureLevels?.length; index++) {
+						const unitSchema = this.getField({
+							fieldKey: `${ORG_STRUCTURE_PREFIX.ORG_STRUCTURE}_${
+								this.orgStructureLevels?.[index + 1]?.name
+							}`,
+						});
+						if (unitSchema) {
+							unitSchema.config = { ...unitSchema.config, isDisabled: true };
+							this.form.patchValue({
+								[unitSchema?.key]: null,
+							});
+						}
+						const hiringManagerSchema = this.getField({
+							fieldKey: `${ORG_STRUCTURE_PREFIX.HIRING_MANAGERS}_${this.orgStructureLevels?.[index]?.name}`,
+						});
+						if (hiringManagerSchema) {
+							hiringManagerSchema.config = { ...hiringManagerSchema.config, isDisabled: true };
+							this.form.patchValue({
+								[hiringManagerSchema?.key]: null,
+							});
+						}
+						const approverSchema = this.getField({
+							fieldKey: `${ORG_STRUCTURE_PREFIX.APPROVERS}_${this.orgStructureLevels?.[index]?.name}`,
+						});
+
+						if (approverSchema) {
+							approverSchema.config = { ...approverSchema.config, isDisabled: true };
+							this.form.patchValue({
+								[approverSchema?.key]: null,
+							});
+						}
+					}
+				}
+			},
 		},
 		checkVisibilityStatus: ({ fieldKey }) => {
 			if (!fieldKey) {
@@ -749,7 +782,7 @@ export class JobSubmitV2Service {
 		isDisabled: boolean;
 		prefix: string;
 		onlyFirstFieldIsRequired?: boolean;
-		actionChangedKey: string;
+		actionChangedKey?: string;
 		showAs?: 'input' | 'info';
 		hasVisibilityOption?: boolean;
 	}): void {
@@ -791,7 +824,7 @@ export class JobSubmitV2Service {
 		options?: Option[];
 		exists?: boolean;
 		prefix: string;
-		actionChangedKey: string;
+		actionChangedKey?: string;
 		showAs?: 'input' | 'info';
 		level: Level;
 		isDisabled?: boolean;
@@ -906,6 +939,7 @@ export class JobSubmitV2Service {
 						.pipe(
 							tap(data => {
 								this.selectedOrgStructure = data;
+								this.orgStructureLevels = this.selectedOrgStructure.levels;
 								this.loadSchema();
 								this.addJobDescriptionAndJobRequirementsToForm();
 							}),
@@ -1179,7 +1213,7 @@ export class JobSubmitV2Service {
 											`${this.jobPost?.basic_details?.org_structure_units?.[index]?._id || ''}`,
 										],
 
-										actionChangedKey: 'hiringManagerDropdownChanged',
+										actionChangedKey: 'orgUnitDropdownChanged',
 									});
 								}) || [],
 						},
@@ -1860,7 +1894,7 @@ export class JobSubmitV2Service {
 									type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 									dropdown_values_key: DROPDOWN_VALUES.MARITAL_STATUSES,
 									dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
-
+									options: [],
 									config: {
 										classes: 'col-lg-4 col-xxl-3',
 										withDeleted: true,
