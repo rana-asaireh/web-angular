@@ -262,7 +262,8 @@
 			*ngIf="
 				websiteSettings.internal_database &&
 				profile?.from_internal_database &&
-				profile?.internal_database_fields
+				profile?.internal_database_fields &&
+				canViewInternalDatabaseDetails
 			"
 		>
 			<div

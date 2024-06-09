@@ -11,6 +11,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { getAlpha } from '@shared/utilities/url';
+import { ADMIN_ROLES } from '@shared/constants/roles';
 
 @Component({
 	selector: 'hyr-candidate-card',
@@ -60,7 +61,7 @@ export class CandidateCardComponent implements OnInit {
 	public internalDatabaseSectionCollapsed = true;
 	currentLang!: string;
 	defaultCurrency = '';
-
+	canViewInternalDatabaseDetails = false;
 	constructor(
 		private filesService: FilesService,
 		private sanitizer: DomSanitizer,
@@ -73,7 +74,9 @@ export class CandidateCardComponent implements OnInit {
 		this.currentExperience =
 			this.profile?.work_experiences?.find((item: any) => item.default) ??
 			this.profile?.work_experiences?.find((item: any) => item.currently_working);
-
+		this.canViewInternalDatabaseDetails =
+			this.currentUserService.hasPermission(ADMIN_ROLES.INTERNAL_DATABASE_VIEW_DETAILS) ||
+			this.currentUserService.hasPermission(ADMIN_ROLES.INTERNAL_DATABASE_EDIT_DETAILS);
 		const latestPosition = this.profile?.internal_database_fields?.additional_info?.latest_position;
 		if (latestPosition) {
 			this.currentExperience = { ...this.currentExperience, job: latestPosition } as WorkExperience;
