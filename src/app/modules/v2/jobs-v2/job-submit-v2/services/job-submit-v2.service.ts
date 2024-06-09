@@ -223,6 +223,7 @@ export class JobSubmitV2Service {
 									}),
 								});
 							}
+							console.log(data.docs);
 							return {
 								list: this.formatDynamicInputOptions({ list: data.docs }),
 								nextPage: data.nextPage,
@@ -1453,6 +1454,7 @@ export class JobSubmitV2Service {
 										apiKey: apiPaths.admin.jobQuestions.getAll,
 										lastPageScrolledTo: 1,
 									},
+									options: [],
 									config: {
 										classes: 'col-lg-4 col-xxl-3',
 									},
@@ -2157,6 +2159,10 @@ export class JobSubmitV2Service {
 									type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 									label: 'man_power_plan.targeted_jobseeker_registration_forms',
 									placeholder: 'others.select',
+									dropdownListApiKey: {
+										apiKey: `${apiPaths.jobSeeker.getRegistrationFormsList}?selected=true`,
+										lastPageScrolledTo: 1,
+									},
 									options: [],
 									config: {
 										isSearchable: true,
