@@ -85,6 +85,7 @@ export interface JobSubmitUtils {
 			answer?: string;
 		}) => void;
 	};
+	actionCleared: { [key: string]: () => void };
 	checkVisibilityStatus: ({ fieldKey }: { fieldKey?: string }) => boolean;
 }
 

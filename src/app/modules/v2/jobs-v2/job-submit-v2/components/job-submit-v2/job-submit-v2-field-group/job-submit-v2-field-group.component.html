@@ -5,22 +5,34 @@
 <div class="d-flex flex-wrap flex-grow-all-children no-gutters mx-n2 row-gap-2">
 	<ng-container *ngFor="let schema of fieldGroup.primaryFields">
 		<ng-container *ngIf="schema && !['editor', 'benefits', 'composite', 'languages'].includes(schema.type)">
-			<hyr-job-submit-v2-field
+			<div
+				*ngIf="!schema.children?.length && utils.checkVisibilityStatus({ fieldKey: schema.visibilityKey })"
+				class="d-flex flex-column"
 				[ngClass]="[schema.config?.classes??'',jobSubmitServiceV2.hideFieldsOnLanguageChange({key:schema.key})?'d-none':'']"
-				class="px-2"
-				[schema]="schema"
-				[form]="form"
-				[jobSubmitV2Utils]="utils"
-				*ngIf="!schema.children?.length && jobSubmitServiceV2.utils.checkIfFieldIsShown({
+			>
+				<hyr-job-submit-v2-field-label-and-visibility-toggle
+					[schema]="schema"
+					*ngIf="
+						schema.hasVisibilityOption && utils.checkVisibilityStatus({ fieldKey: schema.visibilityKey })
+					"
+				></hyr-job-submit-v2-field-label-and-visibility-toggle>
+				<hyr-job-submit-v2-field
+					class="px-2"
+					[schema]="schema"
+					[form]="form"
+					[jobSubmitV2Utils]="utils"
+					*ngIf="jobSubmitServiceV2.utils.checkIfFieldIsShown({
 				showWhenObject:schema.showWhen,
 				form,
 				permissionHandlerKey:schema.hasPermissionToShow
 			}) && utils.checkVisibilityStatus({fieldKey:schema.visibilityKey}) "
-			></hyr-job-submit-v2-field>
+				></hyr-job-submit-v2-field>
+			</div>
 			<!-- {{schema.key}} -->
 			<div [ngClass]="schema.config?.classes ?? []" *ngIf="schema.children?.length">
 				<hyr-job-submit-v2-field-label-and-visibility-toggle
 					[schema]="schema"
+					*ngIf="utils.checkVisibilityStatus({ fieldKey: schema.visibilityKey })"
 				></hyr-job-submit-v2-field-label-and-visibility-toggle>
 				<div class="d-flex">
 					<ng-container *ngFor="let childSchema of schema.children">

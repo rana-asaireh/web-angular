@@ -4,7 +4,7 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { JobSubmitField, JobSubmitUtils } from '@shared/models/job-submit.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
-import { SearchEvent } from '@shared/models/dynamic-input.model';
+import { Option, SearchEvent } from '@shared/models/dynamic-input.model';
 
 @Component({
 	selector: 'hyr-job-submit-v2-field',
@@ -38,7 +38,12 @@ export class JobSubmitV2FieldComponent implements OnInit {
 					form: this.form,
 				})
 				.subscribe(data => {
-					this.schema.options = [...(this.schema.options || []), ...data.list];
+					data.list.forEach((item: Option) => {
+						console.log(item);
+						if (this.schema.options?.findIndex(option => item._id === option._id) === -1) {
+							this.schema.options?.push(item);
+						}
+					});
 					if (this.schema.dropdownListApiKey) {
 						this.schema.dropdownListApiKey = {
 							...this.schema.dropdownListApiKey,
@@ -67,7 +72,11 @@ export class JobSubmitV2FieldComponent implements OnInit {
 					form: this.form,
 				})
 				.subscribe(data => {
-					this.schema.options = [...(this.schema.options || []), ...data.list];
+					data.list.forEach((item: Option) => {
+						if (this.schema.options?.findIndex(option => item._id === option._id) === -1) {
+							this.schema.options?.push(item);
+						}
+					});
 					if (this.schema.dropdownListApiKey) {
 						this.schema.dropdownListApiKey = {
 							...this.schema.dropdownListApiKey,
@@ -92,7 +101,7 @@ export class JobSubmitV2FieldComponent implements OnInit {
 		return false;
 	}
 	dropdownScrolled() {
-		if (this.schema.dropdownListApiKey) {
+		if (this.schema.dropdownListApiKey && this.schema?.dropdownListApiKey?.lastPageScrolledTo) {
 			this.jobSubmitV2Utils
 				.loadDropdownListOptions({
 					apiKey: this.schema.dropdownListApiKey.apiKey,
@@ -106,14 +115,52 @@ export class JobSubmitV2FieldComponent implements OnInit {
 					form: this.form,
 				})
 				.subscribe(data => {
-					this.schema.options = [...(this.schema.options || []), ...data.list];
+					data.list.forEach((item: Option) => {
+						if (this.schema.options?.findIndex(option => item._id === option._id) === -1) {
+							this.schema.options?.push(item);
+						}
+					});
 					if (this.schema.dropdownListApiKey) {
 						this.schema.dropdownListApiKey = {
 							...this.schema.dropdownListApiKey,
-							lastPageScrolledTo: data.nextPage || 1,
+							lastPageScrolledTo: data.nextPage,
 						};
 					}
 					this.schema = { ...this.schema };
+				});
+		}
+	}
+	dropdownCleared() {
+		if (this.schema?.type === INPUT_BUILDER_TYPES.DROPDOWN_LIST && this.schema.dropdownListApiKey && this.schema) {
+			this.schema.dropdownListApiKey.lastPageScrolledTo = 1;
+			this.jobSubmitV2Utils
+				.loadDropdownListOptions({
+					apiKey: this.schema.dropdownListApiKey.apiKey,
+					params: {
+						...this.schema.dropdownListApiKey.params,
+						[this.schema.dropdownListApiKey.searchKey ?? 'name']: '',
+						page: this.schema?.dropdownListApiKey?.lastPageScrolledTo,
+					},
+					storeResponseInLocalKey: this.schema.dropdownListApiKey.storeResponseInLocalKey,
+					patchValueByDefault: this.schema.dropdownListApiKey.patchValueByDefault,
+					key: this.schema.key,
+					form: this.form,
+				})
+				.subscribe(data => {
+					data.list.forEach((item: Option) => {
+						if (this.schema.options?.findIndex(option => item._id === option._id) !== -1) {
+							this.schema.options?.push(item);
+						}
+					});
+					if (this.schema.dropdownListApiKey) {
+						this.schema.dropdownListApiKey = {
+							...this.schema.dropdownListApiKey,
+							lastPageScrolledTo: data.nextPage || null,
+						};
+					}
+					if (this.schema.actionChangedKey) {
+						this.jobSubmitV2Utils?.actionCleared?.[this.schema.actionChangedKey]();
+					}
 				});
 		}
 	}

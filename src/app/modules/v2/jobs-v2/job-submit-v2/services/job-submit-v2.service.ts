@@ -121,6 +121,9 @@ export class JobSubmitV2Service {
 	buttonInfoObject?: { label: string; actionName: string };
 	jobExtraFields: JobExtraFieldInput[] = [];
 	salaryScaleLevel: any[] = [];
+	isSuperAdmin = false;
+	isSiteEmployer = false;
+	filterByOrg = false;
 	constructor(
 		private http: HttpClient,
 		private currentUserService: CurrentUserService,
@@ -159,6 +162,8 @@ export class JobSubmitV2Service {
 		});
 	}
 	initPermissions(): void {
+		this.isSuperAdmin = this.currentUserService.isSuperAdmin();
+		this.isSiteEmployer = this.currentUserService.isSiteEmployer();
 		const isSuperAdminOrIsSiteEmployer =
 			this.currentUserService.isSuperAdmin() || this.currentUserService.isSiteEmployer();
 		this.canEditHiringManagers =
@@ -172,6 +177,10 @@ export class JobSubmitV2Service {
 			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_CHANGE_RECRUITERS);
 		this.canEditJobRequestTimeFrame = this.currentUserService.hasPermission(ADMIN_ROLES.JOB_REQUEST_LIMIT_UPDATE);
+		this.filterByOrg =
+			this.websiteSettings.filter_by_org || this.websiteSettings.multi_employer_enabled
+				? !this.isSiteEmployer
+				: !this.isSuperAdmin;
 	}
 
 	orgStructureList?: any;
@@ -318,6 +327,8 @@ export class JobSubmitV2Service {
 				this.loadOrgDependantSectionFields({
 					sectionKey: SECTION_KEYS.ORG_STRUCTURE,
 					onlyFirstFieldIsRequired: true,
+					exists: false,
+					isDisabled: true,
 					prefix: ORG_STRUCTURE_PREFIX.ORG_STRUCTURE,
 					actionChangedKey: 'orgUnitDropdownChanged',
 				});
@@ -326,7 +337,13 @@ export class JobSubmitV2Service {
 					this.utils
 						.loadDropdownListOptions({
 							apiKey: `${apiPaths.admin.users.find}?role_key=${FIXED_ROLES_KEYS.HIRING_MANAGER}`,
-							params: { status: 'active' },
+							params: {
+								status: 'active',
+								...(this.filterByOrg && {
+									name: 'org_structures',
+									value: this.selectedOrgStructure._id,
+								}),
+							},
 						})
 						.subscribe((hiringMangers: { list: Option[]; next: number }) => {
 							this.hiringManagerList = hiringMangers.list;
@@ -334,6 +351,8 @@ export class JobSubmitV2Service {
 								sectionKey: SECTION_KEYS.HIRING_MANAGERS,
 								options: this.hiringManagerList,
 								prefix: ORG_STRUCTURE_PREFIX.HIRING_MANAGERS,
+								exists: false,
+								isDisabled: true,
 								actionChangedKey: 'hiringManagerDropdownChanged',
 								showAs: this.canEditHiringManagers ? 'input' : 'info',
 							});
@@ -343,6 +362,8 @@ export class JobSubmitV2Service {
 						sectionKey: SECTION_KEYS.HIRING_MANAGERS,
 						options: this.hiringManagerList,
 						prefix: ORG_STRUCTURE_PREFIX.HIRING_MANAGERS,
+						exists: false,
+						isDisabled: true,
 						actionChangedKey: 'hiringManagerDropdownChanged',
 						showAs: this.canEditHiringManagers ? 'input' : 'info',
 					});
@@ -360,6 +381,8 @@ export class JobSubmitV2Service {
 								sectionKey: SECTION_KEYS.APPROVERS,
 								options: this.approversList,
 								prefix: ORG_STRUCTURE_PREFIX.APPROVERS,
+								exists: false,
+								isDisabled: true,
 								actionChangedKey: 'recruiterDropdownChanged',
 								showAs: this.canEditApprovers ? 'input' : 'info',
 							});
@@ -369,6 +392,8 @@ export class JobSubmitV2Service {
 						sectionKey: SECTION_KEYS.APPROVERS,
 						options: this.approversList,
 						prefix: ORG_STRUCTURE_PREFIX.APPROVERS,
+						exists: false,
+						isDisabled: true,
 						actionChangedKey: 'recruiterDropdownChanged',
 						showAs: this.canEditApprovers ? 'input' : 'info',
 					});
@@ -593,6 +618,24 @@ export class JobSubmitV2Service {
 					.includes('contract');
 				return this.isFullDetails && contract;
 			},
+			monthlySalaryRange: () => {
+				return (
+					this.websiteSettings.hide_salary_scale &&
+					this.currentUserService?.isHiringManager() &&
+					!this.currentUserService?.isRecruiter() &&
+					!this.isSuperAdmin &&
+					!this.isSiteEmployer
+				);
+			},
+			nominee: () => {
+				return (
+					!!(
+						(!this.jobPost && this.websiteSettings?.show_nominee_section) ||
+						(this.websiteSettings?.show_nominee_section && this.isCopy) ||
+						(this.jobPost?.show_nominee_section && !this.isCopy)
+					) && this.isFullDetails
+				);
+			},
 		},
 
 		actionHandler: {
@@ -613,6 +656,7 @@ export class JobSubmitV2Service {
 				if (fieldGroup) {
 					fieldGroup.primaryFields = [...this.inviewsStages];
 				}
+				console.log(fieldGroup);
 			},
 		},
 
@@ -631,6 +675,7 @@ export class JobSubmitV2Service {
 			addControlToFormArray: ({ schema, form, answer }) => {
 				const formArrayControls = {};
 
+				console.log(schema?.children);
 				schema?.children?.forEach(child => {
 					if (child.children?.length) {
 						child?.children?.forEach(subChild => {
@@ -639,18 +684,27 @@ export class JobSubmitV2Service {
 								subChild.validations?.exists ? Validators.required : '',
 							];
 						});
-						form.push(this.fb.group(formArrayControls));
 					} else {
 						formArrayControls[child.key] = [
 							answer || '',
 							child.validations?.exists ? Validators.required : '',
 						];
-						form.push(this.fb.group(formArrayControls));
 					}
 				});
+				form.push(this.fb.group(formArrayControls));
 			},
 			removeControlToFormArray: ({ form }) => {
 				form.removeAt(form.length - 1);
+			},
+		},
+		actionCleared: {
+			stageTemplateChanged: () => {
+				this.form.controls?.stages?.reset();
+				this.utils.actionHandler.checkForInviewsStage({ stages: [] });
+				const stageSchema = this.getField({ fieldKey: 'stages' });
+				if (stageSchema) {
+					stageSchema.options = [];
+				}
 			},
 		},
 		checkVisibilityStatus: ({ fieldKey }) => {
@@ -689,16 +743,22 @@ export class JobSubmitV2Service {
 		sectionKey,
 		options,
 		onlyFirstFieldIsRequired,
+		exists,
+		isDisabled,
 		prefix,
 		actionChangedKey,
 		showAs,
+		hasVisibilityOption,
 	}: {
 		sectionKey: string;
 		options?: Option[];
-		onlyFirstFieldIsRequired?: boolean;
+		exists?: boolean;
+		isDisabled: boolean;
 		prefix: string;
+		onlyFirstFieldIsRequired?: boolean;
 		actionChangedKey: string;
 		showAs?: 'input' | 'info';
+		hasVisibilityOption?: boolean;
 	}): void {
 		this.schema?.mainSection.forEach((section: JobSubmitPrimarySection) => {
 			section.primaryFieldsGroups.forEach((fieldGroup: PrimaryFieldsGroups) => {
@@ -711,8 +771,9 @@ export class JobSubmitV2Service {
 								level,
 								showAs,
 								options,
-								onlyFirstFieldIsRequired,
-								index,
+								exists: onlyFirstFieldIsRequired ? index === 0 : exists,
+								isDisabled: onlyFirstFieldIsRequired ? index !== 0 : isDisabled,
+								hasVisibilityOption,
 								actionChangedKey,
 							}),
 						);
@@ -724,26 +785,28 @@ export class JobSubmitV2Service {
 
 	private getItems({
 		options,
-		onlyFirstFieldIsRequired,
+		exists,
 		prefix,
+		isDisabled,
 		actionChangedKey,
 		showAs,
 		level,
-		index,
 		answer,
 		config,
+		hasVisibilityOption,
 	}: {
 		options?: Option[];
-		onlyFirstFieldIsRequired?: boolean;
+		exists?: boolean;
 		prefix: string;
 		actionChangedKey: string;
 		showAs?: 'input' | 'info';
 		level: Level;
-		index: number;
+		isDisabled?: boolean;
 		config?: DynamicInputConfigs;
 		answer?: string[];
+		hasVisibilityOption?: boolean;
 	}) {
-		const schema = {
+		const schema: JobSubmitField = {
 			key: `${prefix}_${level.name}`,
 			showAs,
 			label: level.name,
@@ -751,23 +814,19 @@ export class JobSubmitV2Service {
 			options: options ?? this.formatDynamicInputOptions({ list: level.units }),
 			config: {
 				classes: 'col-lg-3',
-				isDisabled: !onlyFirstFieldIsRequired,
+				isDisabled,
+				hideTopLabel: hasVisibilityOption,
 				...config,
 			},
+			hasVisibilityOption,
 			answer,
 			visibilityKey: 'org_structure',
 			validations: {
-				exists: onlyFirstFieldIsRequired && index === 0,
+				exists,
 			},
 			actionChangedKey,
 		};
-		console.log(schema.key, schema.options);
-		if (!schema.options?.includes(schema?.answer?.[0]) && schema?.answer?.[1]) {
-			schema.options.unshift({
-				_id: schema.answer[0],
-				option: schema.answer[1],
-			});
-		}
+
 		return schema;
 	}
 
@@ -1122,8 +1181,9 @@ export class JobSubmitV2Service {
 													?.translations?.[this.currentLang]?.name ||
 												this.jobPost?.basic_details?.org_structure_units?.[index]?.name,
 										}),
-										onlyFirstFieldIsRequired: true,
-										index,
+										exists: index === 0,
+										isDisabled: !this.jobPost?.basic_details?.org_structure_units?.[index]?._id,
+										hasVisibilityOption: this.websiteSettings.show_org_structure_unit,
 										answer: [
 											`${this.jobPost?.basic_details?.org_structure_units?.[index]?._id || ''}`,
 										],
@@ -1145,7 +1205,6 @@ export class JobSubmitV2Service {
 						{
 							title: 'man_power_plan.hiring_managers_v2',
 							key: SECTION_KEYS.HIRING_MANAGERS,
-							classes: '',
 
 							showWhen: {
 								dependOn: 'anyFieldValue',
@@ -1165,10 +1224,8 @@ export class JobSubmitV2Service {
 												};
 											},
 										),
-										onlyFirstFieldIsRequired: !!this.jobPost?.basic_details?.org_structure_units?.[
-											index
-										]?._id,
-										index,
+										exists: false,
+										isDisabled: !this.jobPost?.basic_details?.org_structure_units?.[index]?._id,
 										answer:
 											this.jobPost?.basic_details?.hiring_managers?.[index]?.admins?.map(
 												admin => {
@@ -1202,10 +1259,8 @@ export class JobSubmitV2Service {
 												};
 											},
 										),
-										onlyFirstFieldIsRequired: !!this.jobPost?.basic_details?.org_structure_units?.[
-											index
-										]?._id,
-										index,
+										exists: false,
+										isDisabled: !this.jobPost?.basic_details?.org_structure_units?.[index]?._id,
 										answer:
 											this.jobPost?.basic_details?.approvers?.[index]?.admins?.map(admin => {
 												return this.canEditApprovers ? admin._id : admin.full_name;
@@ -1244,7 +1299,13 @@ export class JobSubmitV2Service {
 									},
 									dropdownListApiKey: {
 										apiKey: `${apiPaths.admin.users.find}?role_key=${FIXED_ROLES_KEYS.RECRUITER}`,
-										params: { status: 'active' },
+										params: {
+											status: 'active',
+											...(this.filterByOrg && {
+												name: 'org_structures',
+												value: this.selectedOrgStructure._id,
+											}),
+										},
 										lastPageScrolledTo: 1,
 									},
 								},
@@ -1543,7 +1604,10 @@ export class JobSubmitV2Service {
 								{
 									key: 'monthly_salary_range',
 									label: 'man_power_plan.monthly_salary_range',
+									hasVisibilityOption: true,
 									type: 'custom',
+									hasPermissionToShow: 'monthly_salary_range',
+									visibilityKey: 'monthly_salary_range',
 									config: {
 										classes: 'd-flex flex-column',
 									},
@@ -1591,7 +1655,7 @@ export class JobSubmitV2Service {
 
 									key: 'salary_currency',
 									label: 'man_power_plan.salary_currency',
-									visibilityKey: 'monthly_salary_range',
+									visibilityKey: 'salaryCurrency',
 									type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 									dropdown_values_key: DROPDOWN_VALUES.CURRENCIES,
 									dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
@@ -1783,6 +1847,7 @@ export class JobSubmitV2Service {
 
 									config: {
 										classes: 'col-lg-4 col-xxl-3',
+										hideTopLabel: true,
 										withDeleted: true,
 									},
 								},
@@ -1807,6 +1872,7 @@ export class JobSubmitV2Service {
 									config: {
 										classes: 'col-lg-4 col-xxl-3',
 										withDeleted: true,
+										hideTopLabel: true,
 									},
 								},
 								{
@@ -1818,7 +1884,6 @@ export class JobSubmitV2Service {
 									value: this.jobPost?.preferable?.driving_license || false,
 									config: {
 										placeHolder: 'man_power_plan.i_have_driving_license',
-										hideTopLabel: true,
 										classes: 'col-lg-4 col-xxl-3',
 									},
 								},
@@ -1889,7 +1954,7 @@ export class JobSubmitV2Service {
 									value: false,
 									visibilityKey: 'internalHiring',
 									type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
-									answer: ['both'],
+									answer: [`${this.jobPost?.extra_details?.internal_hiring || 'both'}`],
 									config: {
 										classes: 'col-12',
 										hideTopLabel: true,
@@ -1918,10 +1983,19 @@ export class JobSubmitV2Service {
 									label: '',
 									placeholder: 'man_power_plan.targeted_org_structures',
 									type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-									options: [],
+									options:
+										this.jobPost?.extra_details?.targeted_org_structures.map(org => {
+											return {
+												_id: org._id,
+												option: org.name || '',
+											};
+										}) || [],
+									answer: this.jobPost?.extra_details?.targeted_org_structures.map(org => {
+										return org._id;
+									}),
 									showWhen: {
 										dependOn: 'specificFieldValue',
-										affectingFieldKeyIs: 'internalHiring',
+										affectingFieldKeyIs: 'internal_hiring',
 										affectingFieldValueInclude: ['yes'],
 									},
 									config: {
@@ -1941,7 +2015,7 @@ export class JobSubmitV2Service {
 									type: INPUT_BUILDER_TYPES.DATE,
 									showWhen: {
 										dependOn: 'specificFieldValue',
-										affectingFieldKeyIs: 'internalHiring',
+										affectingFieldKeyIs: 'internal_hiring',
 										affectingFieldValueInclude: ['yes'],
 									},
 									config: { hideTopLabel: true, classes: 'col-lg-6' },
@@ -2462,7 +2536,7 @@ export class JobSubmitV2Service {
 				},
 				{
 					title: 'man_power_plan.add_nominee_optional',
-					hasPermissionToShow: 'isFullDetails',
+					hasPermissionToShow: 'nominee',
 					classes: 'col-12',
 					primaryFieldsGroups: [
 						{
@@ -3006,7 +3080,13 @@ export class JobSubmitV2Service {
 				}
 				// store answer must be Array.
 				field.answer = Array.isArray(controlInputValues) ? controlInputValues : [controlInputValues];
-				fields.push(field);
+				fields.push({
+					type: field.type,
+					label: field.label,
+					key: field.key,
+					answer: field.answer,
+					comment: field.comment,
+				});
 			}
 		});
 		this.jobExtraFields = fields;
@@ -3486,5 +3566,16 @@ export class JobSubmitV2Service {
 			(subscription.end_date && new Date(subscription.end_date) >= currentDate)
 		);
 		this.isInviewsSuspended = !!subscription.suspend;
+	}
+	checkIfCantEditBeforePublish(): boolean {
+		return (
+			this.currentUserService.isRecruiter() &&
+			!this.isSuperAdmin &&
+			!this.isSiteEmployer &&
+			this.isPublish &&
+			!this.websiteSettings.edit_job_on_publish &&
+			!this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE) &&
+			this.suggestedJob === JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION
+		);
 	}
 }

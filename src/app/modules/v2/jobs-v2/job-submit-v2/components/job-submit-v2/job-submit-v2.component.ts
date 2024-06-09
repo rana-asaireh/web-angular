@@ -9,6 +9,7 @@ import {
 } from '@shared/models/job-submit.model';
 import { ActivatedRoute } from '@angular/router';
 import { FormGroup } from '@angular/forms';
+import { JOB_SUGGESTION_ACTION } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-job-submit-v2',
@@ -43,12 +44,52 @@ export class JobSubmitV2Component implements OnInit, OnDestroy {
 						this.jobSubmitServiceV2.loadDependent({
 							queryParams: this.activatedRoute.snapshot.queryParams,
 						});
+						this.jobSubmitServiceV2.utils.actionHandler.checkForInviewsStage({
+							stages: this.jobSubmitServiceV2.jobPost?.stages_clone,
+						});
+						if (
+							this.jobSubmitServiceV2.isDisabled &&
+							this.jobSubmitServiceV2.suggestedJob === JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION
+						) {
+							this.form?.disable();
+						}
 					});
 			} else {
 				this.jobSubmitServiceV2.checkJobType({});
 				this.jobSubmitSchema = this.jobSubmitServiceV2.loadSchema();
 				this.jobSubmitServiceV2.loadDependent({ queryParams: this.activatedRoute.snapshot.queryParams });
 				this.jobSubmitServiceV2.loadButtonObject();
+				this.jobSubmitServiceV2.utils.actionHandler.checkForInviewsStage({
+					stages: this.jobSubmitServiceV2?.jobPost?.stages_clone,
+				});
+				if (
+					this.jobSubmitServiceV2.isDisabled &&
+					this.jobSubmitServiceV2.suggestedJob === JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION
+				) {
+					this.form?.disable();
+				}
+				if (this.jobSubmitServiceV2.checkIfCantEditBeforePublish()) {
+					// If jobExpiryDate Exists(because its required to be filled) ,then full details is filled before.
+					if (
+						this.jobSubmitServiceV2?.isFullDetails &&
+						this.jobSubmitServiceV2.jobPost &&
+						this.jobSubmitServiceV2.jobPost?.extra_details.expiry_date
+					) {
+						this.form?.disable();
+						this.form.get('start_date')?.enable();
+						this.form.get('expiry_date')?.enable();
+						this.form.get('joining_date')?.enable();
+						this.form.get('immediately')?.enable();
+					} else {
+						// Basic will be disabled if  full details is not filled
+						this.form?.get('job_code')?.disable();
+						this.form?.get('job_template')?.disable();
+						this.form?.get('orgStructure')?.disable();
+						this.form?.get('recruiters')?.disable();
+						this.form?.get('number_of_vacancies')?.disable();
+						this.form?.get('budgeted')?.disable();
+					}
+				}
 			}
 		});
 	}

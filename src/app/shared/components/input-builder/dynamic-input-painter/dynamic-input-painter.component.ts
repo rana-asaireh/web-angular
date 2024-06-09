@@ -95,7 +95,6 @@ export class DynamicInputPainterComponent implements OnChanges {
 	constructor(private inputsGenerator: InputsGeneratorService, private ref: ChangeDetectorRef) {}
 
 	ngOnChanges(): void {
-		console.log(this.inputData);
 		if (this.inputData) {
 			if (this.translationsPrefix) {
 				this.inputData.config = {

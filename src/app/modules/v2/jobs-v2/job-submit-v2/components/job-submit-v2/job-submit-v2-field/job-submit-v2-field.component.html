@@ -5,6 +5,7 @@
 	(dropDownChanged)="actionChanged($event, 'dropdownChanged')"
 	(dropDownSearch)="dropdownSearched({$event})"
 	(dropdownScrolledToEnd)="dropdownScrolled()"
+	(dropDownCleared)="dropdownCleared()"
 	[dropdownOptions]="schema.options || []"
 	[disabled]="checkIfDisabled() || schema.config?.isDisabled || false"
 	class="w-100"
@@ -16,7 +17,6 @@
 	[keyReference]="schema.keyReference"
 >
 </hyr-dynamic-input-painter>
-<!-- {{ schema | json }} -->
 <ng-container *ngIf="schema.showAs === 'info'">
 	<div class="d-flex flex-wrap">
 		<label
