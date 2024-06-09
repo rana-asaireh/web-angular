@@ -27,10 +27,10 @@ export class JobQuestionnaireModalComponent {
 			return;
 		}
 		const formValue = this.formGroup.value;
-		const questionnaires = this.questionnaires.map(({ name, _id, questions }) => ({
+		const questionnaires = this.questionnaires?.map(({ name, _id, questions }) => ({
 			_id,
 			name,
-			questions: questions.map(question => {
+			questions: questions?.map(question => {
 				const value = formValue?.[question.label];
 				if (value) {
 					question.answer = typeof value === 'string' ? [value] : value;
