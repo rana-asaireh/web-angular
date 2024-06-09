@@ -11,8 +11,7 @@
 					form,
 					permissionHandlerKey:schema.hasPermissionToShow
 				})"
-				class="d-flex flex-column"
-				[ngClass]="[schema.config?.classes??'',jobSubmitServiceV2.hideFieldsOnLanguageChange({key:schema.key})?'d-none':'']"
+				[ngClass]="[jobSubmitServiceV2.hideFieldsOnLanguageChange({key:schema.key})?'d-none':'d-flex flex-column',schema.config?.classes??'']"
 			>
 				<hyr-job-submit-v2-field-label-and-visibility-toggle
 					[schema]="schema"
