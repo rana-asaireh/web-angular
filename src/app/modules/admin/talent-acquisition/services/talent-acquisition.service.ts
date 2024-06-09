@@ -47,6 +47,7 @@ import { ApplicationTeamFeedsModalComponent } from '../application-page/applicat
 import { Tag } from '@shared/models/tag.model';
 import { ExportableFieldsType } from '@shared/models/job-post.model';
 import { apiResponse } from '@shared/models/api-response';
+import { RatingPayload } from '@shared/models/ratings.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -177,11 +178,14 @@ export class TalentAcquisitionService {
 	 * rate candidate
 	 * @return Observable
 	 */
-	rateCandidate(jobSeekerId: string, ratingData: any): Observable<Applicants> {
+	rateCandidate(jobSeekerId: string, ratingData: RatingPayload): Observable<JobSeeker> {
 		return this.http
-			.put(`${apiPaths.admin.talentAcquisition.rateCandidate.replace('{id}', jobSeekerId)}`, ratingData)
+			.put<JobSeeker>(
+				`${apiPaths.admin.talentAcquisition.rateCandidate.replace('{id}', jobSeekerId)}`,
+				ratingData,
+			)
 			.pipe(
-				map((data: any) => {
+				map(data => {
 					return data;
 				}),
 			);
