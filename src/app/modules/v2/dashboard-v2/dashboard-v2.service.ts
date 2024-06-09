@@ -87,6 +87,10 @@ export class DashboardV2Service {
 				key: 'highest_education',
 			},
 			{
+				header: 'dashboard.job_id',
+				key: 'job_number',
+			},
+			{
 				header: 'dashboard.job_title',
 				key: 'job_title',
 			},
@@ -128,6 +132,7 @@ export class DashboardV2Service {
 				highest_education:
 					applicant?._source?.jobseeker?.highest_education?.translations?.[currentLang]?.job_post,
 				job_title: applicant?._source?.job_post?.basic_details?.title,
+				job_number: applicant?._source?.job_post?.job_post_number,
 				candidate_profile: {
 					isButton: true,
 					icon: 'ri-eye-fill',
@@ -216,7 +221,7 @@ export class DashboardV2Service {
 		modal.componentInstance.searchPlaceholder = 'dashboard.search_by_job_title_v2';
 		modal.componentInstance.columns = [
 			{
-				header: 'dashboard.job_number',
+				header: 'dashboard.job_id',
 				key: 'job_number',
 			},
 			{
@@ -370,7 +375,7 @@ export class DashboardV2Service {
 		];
 		modal.componentInstance.columns = [
 			{
-				header: 'dashboard.job_number',
+				header: 'dashboard.job_id',
 				key: 'job_number',
 			},
 			{

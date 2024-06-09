@@ -203,6 +203,10 @@ export class DashboardService {
 				key: 'highest_education',
 			},
 			{
+				header: 'dashboard.job_id',
+				key: 'job_id',
+			},
+			{
 				header: 'dashboard.job_title',
 				key: 'job_title',
 			},
