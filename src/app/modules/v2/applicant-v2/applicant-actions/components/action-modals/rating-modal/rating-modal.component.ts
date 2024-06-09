@@ -36,7 +36,7 @@ export class RatingModalComponent implements OnInit, OnChanges {
 	});
 	@Input() jobSeekerData!: JobSeeker;
 	@Input() candidateRating!: Rating[];
-
+	@Input() isLoading = false;
 	ngOnInit(): void {
 		this.formGroup.addControl('comments', this.inputsGenerator.generateFormControl(this.comments));
 
@@ -81,7 +81,6 @@ export class RatingModalComponent implements OnInit, OnChanges {
 			ratingData.rating = this.ratingValue;
 			this.formGroup.controls?.comments?.patchValue(ratingData?.comment);
 		}
-
 		this.confirmRating.emit({ comment: this.formGroup.value?.comments, rating: this.ratingValue });
 	}
 

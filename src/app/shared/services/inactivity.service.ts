@@ -43,7 +43,7 @@ export class InactivityService {
 			this.documentVisibilityChangeSubscription.unsubscribe();
 		}
 		if (this.currentUserService.isCurrentUserLoggedIn()) {
-			this.currentUserService.logoutAndRedirect();
+			this.currentUserService.handleUserLoggingOut({ isLogoutClick: false });
 		}
 	}
 }

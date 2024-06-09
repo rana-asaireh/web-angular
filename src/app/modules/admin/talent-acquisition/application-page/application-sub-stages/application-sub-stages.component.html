@@ -97,7 +97,7 @@
 			<ng-template ngbNavContent>
 				<hyr-application-rating
 					*ngIf="application?.jobseeker"
-					[profileFields]="application?.jobseeker"
+					[profileFields]="application.jobseeker"
 					(ratingSubmitted)="emitRefreshApplicant()"
 				>
 				</hyr-application-rating>
@@ -107,23 +107,25 @@
 			class="col-xl-auto col-xxxl"
 			[ngbNavItem]="QUESTIONNAIRE"
 			(click)="changeTab(QUESTIONNAIRE)"
-			*ngIf="isQuestionnaireTabVisible && application?.questionnaire"
+			*ngIf="isQuestionnaireTabVisible && application?.questionnaires"
 		>
 			<a ngbNavLink>
-				{{ 'talent_acquisition.questionnaire' | translate }}
+				<i class="ri-list-check-2 mr-1"></i>
+				{{ 'talent_acquisition.questionnaires' | translate }}
 			</a>
+
 			<ng-template ngbNavContent>
-				<div class="bg-white p-3">
-					<h5 class="border-bottom pb-3">{{ application.questionnaire.name }}</h5>
-					<div class="mb-3" *ngFor="let input of questionsList; index as i">
-						<hyr-dynamic-input-painter
+				<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false">
+					<ng-template #itemTemplate>
+						<hyr-questionnaires
+							*ngIf="application?.questionnaires"
+							[questionnaires]="application.questionnaires"
+							[isQuestionDisabled]="true"
+							[withMaxHeight100VH]="true"
 							[formGroup]="formGroup"
-							[disabled]="true"
-							[inputData]="input"
-							[index]="i"
-						></hyr-dynamic-input-painter>
-					</div>
-				</div>
+						></hyr-questionnaires>
+					</ng-template>
+				</hyr-primary-card-wrapper>
 			</ng-template>
 		</li>
 		<li

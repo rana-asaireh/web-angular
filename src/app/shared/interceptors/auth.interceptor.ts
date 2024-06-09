@@ -6,7 +6,6 @@ import { catchError, filter, switchMap, take } from 'rxjs/operators';
 import { AuthService } from 'src/app/modules/auth/auth.service';
 import { apiPaths } from '../api-paths';
 import { CurrentUserService } from '../services/current-user/current-user.service';
-import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 @Injectable()
 export class AuthInterceptor implements HttpInterceptor {
 	refreshingInProgress = false;
@@ -20,7 +19,7 @@ export class AuthInterceptor implements HttpInterceptor {
 		'assets',
 	];
 	token = '';
-	constructor(private injector: Injector, private websiteSettingsService: WebsiteSettingsService) {
+	constructor(private injector: Injector) {
 		this.currentUserService = this.injector.get(CurrentUserService);
 		this.router = this.injector.get(Router);
 		this.authService = this.injector.get(AuthService);
@@ -61,11 +60,10 @@ export class AuthInterceptor implements HttpInterceptor {
 		}
 	}
 	private logoutAndRedirect(err: HttpErrorResponse): Observable<HttpEvent<any>> {
-		if (this.currentUserService) {
-			const userAuthenticationPath = this.currentUserService.getUserAuthenticationPage();
-			this.currentUserService.removeUserData();
-			this.websiteSettingsService.loadWebsiteSettings().subscribe(() => {
-				this.router?.navigateByUrl(userAuthenticationPath);
+		if (this.currentUserService?.isCurrentUserLoggedIn()) {
+			this.currentUserService.handleUserLoggingOut({
+				isLogoutClick: false,
+				path: this.currentUserService.getUserAuthenticationPage(),
 			});
 		}
 		return throwError(err);

@@ -497,11 +497,13 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 					this.assignBenefits(
 						{
 							_id: null,
+							name: '',
 							benefits: [],
 							sum: 0,
 						},
 						{
 							_id: null,
+							name: '',
 							benefits: [],
 							sum: 0,
 						},
