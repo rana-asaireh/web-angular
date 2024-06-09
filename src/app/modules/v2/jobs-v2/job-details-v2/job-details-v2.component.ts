@@ -85,6 +85,7 @@ export class JobDetailsV2Component implements OnInit {
 	JOB_STATUS = JOB_STATUS;
 	daysToClose = -1;
 	agencies = '';
+	isRecruiter = false;
 
 	init(): void {
 		this.canShowDetails =
@@ -94,7 +95,7 @@ export class JobDetailsV2Component implements OnInit {
 			this.currentUserService.isSiteEmployer();
 
 		this.isJobSeeker = this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER;
-
+		this.isRecruiter = this.currentUserService.isRecruiter();
 		this.websiteSettingsData = this.websiteSettingsService.getWebsiteSettings();
 		this.isAllShareOptionsOff = this.websiteSettingsService.isAllSharingOptionsOff();
 		this.canShowJobStatus =
