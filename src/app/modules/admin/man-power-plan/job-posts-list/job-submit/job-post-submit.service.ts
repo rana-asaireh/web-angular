@@ -483,7 +483,7 @@ export class JobPostSubmitService {
 			}),
 			hiringManagers: jobPost.basic_details.hiring_managers?.map((unit: any) => unit._id),
 			hiringManagersItem: jobPost.basic_details.hiring_managers,
-			jobQuestionsGroups: jobPost.questionnaires.map(({ _id }) => _id),
+			jobQuestionsGroups: jobPost.questionnaires?.map(({ _id }) => _id),
 			selectedQuestionnaires: jobPost.questionnaires,
 			// extra_details
 			...extraDetails,
