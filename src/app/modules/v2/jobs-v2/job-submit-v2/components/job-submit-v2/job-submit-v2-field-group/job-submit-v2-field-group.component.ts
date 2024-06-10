@@ -1,5 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { JobSubmitField, JobSubmitUtils, PrimaryFieldsGroups } from '@shared/models/job-submit.model';
+import { JobSubmitField, PrimaryFieldsGroups } from '@shared/models/job-submit.model';
 import { FormGroup } from '@angular/forms';
 import { JobSubmitV2Service } from '@v2/jobs-v2/job-submit-v2/services/job-submit-v2.service';
 
@@ -11,14 +11,16 @@ import { JobSubmitV2Service } from '@v2/jobs-v2/job-submit-v2/services/job-submi
 export class JobSubmitV2FieldGroupComponent implements OnInit {
 	@Input() fieldGroup!: PrimaryFieldsGroups;
 	@Input() form!: FormGroup;
-	@Input() utils: JobSubmitUtils = this.jobSubmitServiceV2.utils;
+	@Input() jobSubmitServiceV2!: JobSubmitV2Service;
 	@Input() first!: boolean;
 
-	constructor(public jobSubmitServiceV2: JobSubmitV2Service) {}
+	constructor() {}
+	actionChangedFunction = this.jobSubmitServiceV2?.utils?.actionChanged;
+	nonJobSubmitFieldTypes = ['editor', 'benefits', 'composite', 'languages'];
 
 	ngOnInit(): void {
 		if (this.fieldGroup.dynamicFieldsApi) {
-			this.utils
+			this.jobSubmitServiceV2.utils
 				.loadFieldsDynamically({
 					apiKey: this.fieldGroup.dynamicFieldsApi.apiKey,
 					params: this.fieldGroup.dynamicFieldsApi.params ?? {},
@@ -32,8 +34,8 @@ export class JobSubmitV2FieldGroupComponent implements OnInit {
 	}
 
 	actionChanged({ $event, schema }: { $event: any; schema: JobSubmitField }): void {
-		if (schema.actionChangedKey && this.jobSubmitServiceV2?.utils?.actionChanged?.[schema.actionChangedKey]) {
-			this.jobSubmitServiceV2?.utils?.actionChanged?.[schema.actionChangedKey]({ $event, form: this.form });
+		if (schema.actionChangedKey && this.actionChangedFunction?.[schema.actionChangedKey]) {
+			this.actionChangedFunction?.[schema.actionChangedKey]({ $event, form: this.form });
 		}
 	}
 }

@@ -638,14 +638,6 @@ export class JobSubmitV2Service {
 					) && this.isFullDetails
 				);
 			},
-			inviews: () => {
-				return (
-					!this.canEditInviewsJobs ||
-					(!!this.numberOfApplications && !!!this.isCopy) ||
-					this.isDisabled ||
-					(this.isPublish && !this.canEditOnPublish)
-				);
-			},
 		},
 
 		actionHandler: {
@@ -678,6 +670,14 @@ export class JobSubmitV2Service {
 			},
 			jobCode: ({ form }) => {
 				return form?.value.job_template && this.websiteSettings.template_job_code_immutable;
+			},
+			inviews: () => {
+				return (
+					!this.canEditInviewsJobs ||
+					(!!this.numberOfApplications && !!!this.isCopy) ||
+					this.isDisabled ||
+					(this.isPublish && !this.canEditOnPublish)
+				);
 			},
 		},
 		composite: {
@@ -956,7 +956,7 @@ export class JobSubmitV2Service {
 				this.jobPost = response;
 				this.selectedInviewsData.country = this.jobPost?.extra_details?.job_country.inviews_id ?? '';
 				this.selectedInviewsData.city = this.jobPost?.extra_details?.job_city?.[0]?.inviews_id ?? '';
-				this.selectedInviewsData.sector = this.jobPost?.extra_details?.sector.inviews_id ?? '';
+				this.selectedInviewsData.sector = this.jobPost?.extra_details?.sector?.inviews_id ?? '';
 				if (this.jobPost?.basic_details?.org_structure) {
 					return this.http
 						.get(
@@ -3647,5 +3647,20 @@ export class JobSubmitV2Service {
 			)
 			.catch(() => {})
 			.finally();
+	}
+
+	createVisibilitySchema({ schema }: { schema: JobSubmitField }) {
+		return {
+			key: `is${schema.key}Visible`,
+			label: 'man_power_plan.visibility',
+			type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+			value: false,
+			config: {
+				labelClasses: 'mx-0 ',
+				hideTopLabel: true,
+				isSwitch: true,
+				switchSize: 'sm',
+			},
+		};
 	}
 }

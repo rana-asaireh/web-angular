@@ -21,7 +21,6 @@ export class NominatedCandidateItemComponent implements OnInit {
 	@Output() nominatedCandidateRemoved = new EventEmitter<any>();
 
 	ngOnInit(): void {
-		console.log(this.nominatedCandidate);
 		if (this.formInitialValue && this.nominatedCandidateFormGroup) {
 			const candidate = this.prepareCandidateInformation(this.nominatedCandidateFormGroup, this.formInitialValue);
 			if (candidate) {

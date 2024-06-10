@@ -15,9 +15,9 @@ export class JobSubmitV2FieldComponent implements OnInit {
 	@Input() form!: FormGroup;
 	@Input() schema!: JobSubmitField;
 	@Input() jobSubmitV2Utils!: JobSubmitUtils;
+
 	websiteSettings!: WebsiteSettings;
-	hideTopLabel = false;
-	cloneSChema!: JobSubmitField;
+
 	constructor(private websiteSettingsService: WebsiteSettingsService) {
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 	}
@@ -27,60 +27,13 @@ export class JobSubmitV2FieldComponent implements OnInit {
 	}
 
 	addOptionsToDropdownList(): void {
-		if (this.schema?.type === INPUT_BUILDER_TYPES.DROPDOWN_LIST && this.schema.dropdownListApiKey && this.schema) {
-			this.jobSubmitV2Utils
-				.loadDropdownListOptions({
-					apiKey: this.schema.dropdownListApiKey.apiKey,
-					params: this.schema.dropdownListApiKey.params,
-					storeResponseInLocalKey: this.schema.dropdownListApiKey.storeResponseInLocalKey,
-					patchValueByDefault: this.schema.dropdownListApiKey.patchValueByDefault,
-					key: this.schema.key,
-					form: this.form,
-				})
-				.subscribe(data => {
-					data?.list?.forEach((item: Option) => {
-						if (this.schema.options?.findIndex(option => item._id === option._id) === -1) {
-							this.schema.options?.push(item);
-						}
-					});
-					if (this.schema.dropdownListApiKey) {
-						this.schema.dropdownListApiKey = {
-							...this.schema.dropdownListApiKey,
-							lastPageScrolledTo: data.nextPage || 1,
-						};
-					}
-					this.schema = { ...this.schema };
-				});
-		}
+		this.loadDropdownOptions({ schema: this.schema, keepOldValues: true });
 	}
 
 	dropdownSearched({ $event }: { $event: SearchEvent }) {
-		if (this.schema?.type === INPUT_BUILDER_TYPES.DROPDOWN_LIST && this.schema.dropdownListApiKey && this.schema) {
-			this.schema.dropdownListApiKey.lastPageScrolledTo = 1;
-			this.jobSubmitV2Utils
-				.loadDropdownListOptions({
-					apiKey: this.schema.dropdownListApiKey.apiKey,
-					params: {
-						...this.schema.dropdownListApiKey.params,
-						[this.schema.dropdownListApiKey.searchKey ?? 'name']: $event.data.term,
-						page: this.schema?.dropdownListApiKey?.lastPageScrolledTo,
-					},
-					storeResponseInLocalKey: this.schema.dropdownListApiKey.storeResponseInLocalKey,
-					patchValueByDefault: this.schema.dropdownListApiKey.patchValueByDefault,
-					key: this.schema.key,
-					form: this.form,
-				})
-				.subscribe(data => {
-					this.schema.options = data.list;
-					if (this.schema.dropdownListApiKey) {
-						this.schema.dropdownListApiKey = {
-							...this.schema.dropdownListApiKey,
-							lastPageScrolledTo: data.nextPage || 1,
-						};
-					}
-					this.schema = { ...this.schema };
-				});
-		}
+		this.initializeScroll();
+		console.log($event);
+		this.loadDropdownOptions({ schema: this.schema, keepOldValues: false, term: $event.data.term });
 	}
 
 	actionChanged($event: any, type: string): void {
@@ -95,69 +48,87 @@ export class JobSubmitV2FieldComponent implements OnInit {
 		}
 		return false;
 	}
+
 	dropdownScrolled() {
-		if (this.schema.dropdownListApiKey && this.schema?.dropdownListApiKey?.lastPageScrolledTo) {
-			this.jobSubmitV2Utils
-				.loadDropdownListOptions({
-					apiKey: this.schema.dropdownListApiKey.apiKey,
-					params: {
-						...this.schema.dropdownListApiKey.params,
-						page: `${this.schema?.dropdownListApiKey?.lastPageScrolledTo}`,
-					},
-					storeResponseInLocalKey: this.schema.dropdownListApiKey.storeResponseInLocalKey,
-					patchValueByDefault: this.schema.dropdownListApiKey.patchValueByDefault,
-					key: this.schema.key,
-					form: this.form,
-				})
-				.subscribe(data => {
-					data.list.forEach((item: Option) => {
-						if (this.schema.options?.findIndex(option => item._id === option._id) === -1) {
-							this.schema.options?.push(item);
-						}
-					});
-					if (this.schema.dropdownListApiKey) {
-						this.schema.dropdownListApiKey = {
-							...this.schema.dropdownListApiKey,
-							lastPageScrolledTo: data.nextPage,
-						};
-					}
-					this.schema = { ...this.schema };
-				});
-		}
+		this.loadDropdownOptions({ schema: this.schema, keepOldValues: true, updateScrolledPosition: true });
 	}
+
 	dropdownCleared($event: any) {
+		this.initializeScroll();
 		if (this.schema?.type === INPUT_BUILDER_TYPES.DROPDOWN_LIST && this.schema.dropdownListApiKey && this.schema) {
 			this.schema.dropdownListApiKey.lastPageScrolledTo = 1;
-			this.jobSubmitV2Utils
-				.loadDropdownListOptions({
-					apiKey: this.schema.dropdownListApiKey.apiKey,
-					params: {
-						...this.schema.dropdownListApiKey.params,
-						[this.schema.dropdownListApiKey.searchKey ?? 'name']: '',
-						page: this.schema?.dropdownListApiKey?.lastPageScrolledTo,
-					},
-					storeResponseInLocalKey: this.schema.dropdownListApiKey.storeResponseInLocalKey,
-					patchValueByDefault: this.schema.dropdownListApiKey.patchValueByDefault,
-					key: this.schema.key,
-					form: this.form,
-				})
-				.subscribe(data => {
-					data.list.forEach((item: Option) => {
-						if (this.schema.options?.findIndex(option => item._id === option._id) !== -1) {
-							this.schema.options?.push(item);
-						}
-					});
-					if (this.schema.dropdownListApiKey) {
-						this.schema.dropdownListApiKey = {
-							...this.schema.dropdownListApiKey,
-							lastPageScrolledTo: data.nextPage || null,
-						};
-					}
-				});
+			this.loadDropdownOptions({ schema: this.schema, keepOldValues: false });
 		} else {
 			if (this.schema.actionChangedKey) {
 				this.jobSubmitV2Utils?.actionCleared?.[this.schema.actionChangedKey]($event);
 			}
+		}
+	}
+
+	loadDropdownOptions({
+		schema,
+		keepOldValues,
+		term,
+		updateScrolledPosition,
+	}: {
+		schema: JobSubmitField;
+		keepOldValues: boolean;
+		term?: string;
+		updateScrolledPosition?: boolean;
+	}) {
+		console.log(schema);
+		if (schema.dropdownListApiKey && schema?.dropdownListApiKey?.lastPageScrolledTo) {
+			this.jobSubmitV2Utils
+				.loadDropdownListOptions({
+					apiKey: schema.dropdownListApiKey.apiKey,
+					params: {
+						...schema.dropdownListApiKey.params,
+						[schema.dropdownListApiKey.searchKey ?? 'name']: term ?? '',
+						page: this.schema?.dropdownListApiKey?.lastPageScrolledTo,
+					},
+					storeResponseInLocalKey: schema.dropdownListApiKey.storeResponseInLocalKey,
+					patchValueByDefault: schema.dropdownListApiKey.patchValueByDefault,
+					key: this.schema.key,
+					form: this.form,
+				})
+				.subscribe(data => {
+					console.log(data.list);
+					if (keepOldValues) {
+						this.appendNonDuplicatedValuesToOptions({ list: data.list });
+						console.log(this.schema.key, this.schema.options);
+					} else {
+						this.schema.options = data.list;
+					}
+					if (updateScrolledPosition) {
+						this.updateScrolledTo({ pageNumber: data.nextPage });
+					}
+				});
+			this.schema = { ...this.schema };
+		}
+	}
+
+	appendNonDuplicatedValuesToOptions({ list }: { list: Option[] }) {
+		list.forEach((item: Option) => {
+			console.log(this.schema.key, this.schema.options);
+			if (this.schema.options?.findIndex(option => item._id === option._id) === -1) {
+				this.schema.options?.push(item);
+			}
+		});
+		this.schema = { ...this.schema };
+	}
+
+	updateScrolledTo({ pageNumber }: { pageNumber: number }): void {
+		if (this.schema.dropdownListApiKey && pageNumber) {
+			this.schema.dropdownListApiKey = {
+				...this.schema.dropdownListApiKey,
+				lastPageScrolledTo: pageNumber,
+			};
+		}
+	}
+
+	initializeScroll(): void {
+		if (this.schema.dropdownListApiKey) {
+			this.schema.dropdownListApiKey.lastPageScrolledTo = 1;
 		}
 	}
 }

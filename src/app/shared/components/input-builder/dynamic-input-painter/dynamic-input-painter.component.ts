@@ -126,22 +126,6 @@ export class DynamicInputPainterComponent implements OnChanges {
 				this.inputData.dropdown_values_key === DROPDOWN_VALUES.UNIVERSITIES;
 			this.generateInputSchema();
 		}
-		// if (this.dropdownOptions && this.inputData) {
-		// 	this.inputData = { ...this.inputData };
-		// 	if (this.inputData.options) {
-		// 		this.inputData.options = [...this.inputData.options];
-		// 		this.inputData.keyReference = Math.random();
-		// 	}
-		// }
-		// if (this.disabled && this.inputData) {
-		// 	this.inputData = { ...this.inputData };
-		// 	this.inputData.keyReference = Math.random();
-		// }
-		// if (this.selectedCountry && this.inputData) {
-		// 	this.inputData.answer = [''];
-		// 	this.inputData = { ...this.inputData };
-		// 	this.inputData.keyReference = Math.random();
-		// }
 	}
 
 	generateInputSchema(): void {

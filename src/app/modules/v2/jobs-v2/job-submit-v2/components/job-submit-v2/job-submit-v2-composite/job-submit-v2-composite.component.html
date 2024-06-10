@@ -26,7 +26,10 @@
 		*ngIf="!this.schema?.config?.hideAddMoreButton"
 		(clicked)="schema && compositeFormArrays && jobSubmitV2Utils.composite.removeControlToFormArray({form:compositeFormArrays,index})"
 	></hyr-button>
-	<hr class="w-100" *ngIf="!last && !this.schema?.config?.ignoreBorderBetweenCompositeFields" />
+	<div
+		class="w-100 border-bottom my-3"
+		*ngIf="!last && !this.schema?.config?.ignoreBorderBetweenCompositeFields"
+	></div>
 </ng-container>
 <ng-template #field let-childSchema="childSchema" let-compositeFormArray="compositeFormArray">
 	<hyr-job-submit-v2-field
@@ -41,7 +44,7 @@
 			})"
 	></hyr-job-submit-v2-field>
 </ng-template>
-<hr class="w-100" *ngIf="!this.schema?.config?.hideAddMoreButton" />
+<!-- <hr class="w-100" *ngIf="!this.schema?.config?.hideAddMoreButton" /> -->
 <hyr-button
 	type="btn-secondary"
 	size="btn-lg"

@@ -18,8 +18,8 @@ import { JOB_SUGGESTION_ACTION } from '@shared/constants/general';
 })
 export class JobSubmitV2Component implements OnInit, OnDestroy {
 	jobSubmitSchema?: JobSubmitSchema;
-	form = this.jobSubmitServiceV2.form;
-	utils = this.jobSubmitServiceV2.utils;
+	jobSubmitForm = this.jobSubmitServiceV2.form;
+	jobSubmitServiceV2Utils = this.jobSubmitServiceV2.utils;
 	constructor(public jobSubmitServiceV2: JobSubmitV2Service, private activatedRoute: ActivatedRoute) {}
 
 	ngOnInit(): void {
@@ -30,66 +30,9 @@ export class JobSubmitV2Component implements OnInit, OnDestroy {
 			this.jobSubmitServiceV2.loadJobTemplateFields();
 
 			if (this.jobSubmitServiceV2.jobId) {
-				this.activatedRoute.queryParams.subscribe(queryParams => {
-					this.jobSubmitServiceV2.checkJobType({ queryStrings: queryParams });
-					this.jobSubmitServiceV2.loadButtonObject();
-				});
-				this.jobSubmitServiceV2
-					.loadData({
-						queryParams: this.activatedRoute.snapshot.queryParams,
-						jobId: this.jobSubmitServiceV2.jobId,
-					})
-					.subscribe(() => {
-						this.jobSubmitSchema = this.jobSubmitServiceV2.loadSchema();
-						this.jobSubmitServiceV2.loadDependent({
-							queryParams: this.activatedRoute.snapshot.queryParams,
-						});
-						this.jobSubmitServiceV2.utils.actionHandler.checkForInviewsStage({
-							stages: this.jobSubmitServiceV2.jobPost?.stages_clone,
-						});
-						if (
-							this.jobSubmitServiceV2.isDisabled &&
-							this.jobSubmitServiceV2.suggestedJob === JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION
-						) {
-							this.form?.disable();
-						}
-					});
+				this.handleUpdateJob();
 			} else {
-				this.jobSubmitServiceV2.checkJobType({});
-				this.jobSubmitSchema = this.jobSubmitServiceV2.loadSchema();
-				this.jobSubmitServiceV2.loadDependent({ queryParams: this.activatedRoute.snapshot.queryParams });
-				this.jobSubmitServiceV2.loadButtonObject();
-				this.jobSubmitServiceV2.utils.actionHandler.checkForInviewsStage({
-					stages: this.jobSubmitServiceV2?.jobPost?.stages_clone,
-				});
-				if (
-					this.jobSubmitServiceV2.isDisabled &&
-					this.jobSubmitServiceV2.suggestedJob === JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION
-				) {
-					this.form?.disable();
-				}
-				if (this.jobSubmitServiceV2.checkIfCantEditBeforePublish()) {
-					// If jobExpiryDate Exists(because its required to be filled) ,then full details is filled before.
-					if (
-						this.jobSubmitServiceV2?.isFullDetails &&
-						this.jobSubmitServiceV2.jobPost &&
-						this.jobSubmitServiceV2.jobPost?.extra_details.expiry_date
-					) {
-						this.form?.disable();
-						this.form.get('start_date')?.enable();
-						this.form.get('expiry_date')?.enable();
-						this.form.get('joining_date')?.enable();
-						this.form.get('immediately')?.enable();
-					} else {
-						// Basic will be disabled if  full details is not filled
-						this.form?.get('job_code')?.disable();
-						this.form?.get('job_template')?.disable();
-						this.form?.get('orgStructure')?.disable();
-						this.form?.get('recruiters')?.disable();
-						this.form?.get('number_of_vacancies')?.disable();
-						this.form?.get('budgeted')?.disable();
-					}
-				}
+				this.handleAddJob();
 			}
 		});
 	}
@@ -130,9 +73,79 @@ export class JobSubmitV2Component implements OnInit, OnDestroy {
 		this.jobSubmitSchema = undefined;
 		this.jobSubmitServiceV2.selectedOrgStructure = '';
 	}
+
 	actionChanged({ $event, schema }: { $event: any; schema: JobSubmitField }): void {
 		if (schema.actionChangedKey && this.jobSubmitServiceV2?.utils?.actionChanged?.[schema.actionChangedKey]) {
-			this.jobSubmitServiceV2?.utils?.actionChanged?.[schema.actionChangedKey]({ $event, form: this.form });
+			this.jobSubmitServiceV2?.utils?.actionChanged?.[schema.actionChangedKey]({
+				$event,
+				form: this.jobSubmitForm,
+			});
+		}
+	}
+
+	handleUpdateJob() {
+		this.activatedRoute.queryParams.subscribe(queryParams => {
+			this.jobSubmitServiceV2.checkJobType({ queryStrings: queryParams });
+			this.jobSubmitServiceV2.loadButtonObject();
+		});
+		this.jobSubmitServiceV2
+			.loadData({
+				queryParams: this.activatedRoute.snapshot.queryParams,
+				jobId: this.jobSubmitServiceV2.jobId,
+			})
+			.subscribe(() => {
+				this.jobSubmitSchema = this.jobSubmitServiceV2.loadSchema();
+				this.jobSubmitServiceV2.loadDependent({
+					queryParams: this.activatedRoute.snapshot.queryParams,
+				});
+				this.jobSubmitServiceV2.utils.actionHandler.checkForInviewsStage({
+					stages: this.jobSubmitServiceV2.jobPost?.stages_clone,
+				});
+				if (
+					this.jobSubmitServiceV2.isDisabled &&
+					this.jobSubmitServiceV2.suggestedJob === JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION
+				) {
+					this.jobSubmitForm?.disable();
+				}
+			});
+	}
+
+	handleAddJob() {
+		this.jobSubmitServiceV2.checkJobType({});
+		this.jobSubmitSchema = this.jobSubmitServiceV2.loadSchema();
+		this.jobSubmitServiceV2.loadDependent({ queryParams: this.activatedRoute.snapshot.queryParams });
+		this.jobSubmitServiceV2.loadButtonObject();
+		this.jobSubmitServiceV2.utils.actionHandler.checkForInviewsStage({
+			stages: this.jobSubmitServiceV2?.jobPost?.stages_clone,
+		});
+	}
+
+	enableDisableForm() {
+		if (
+			this.jobSubmitServiceV2.isDisabled &&
+			this.jobSubmitServiceV2.suggestedJob === JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION
+		) {
+			this.jobSubmitForm?.disable();
+		}
+		if (this.jobSubmitServiceV2.checkIfCantEditBeforePublish()) {
+			// If jobExpiryDate Exists(because its required to be filled) ,then full details is filled before.
+			if (
+				this.jobSubmitServiceV2?.isFullDetails &&
+				this.jobSubmitServiceV2.jobPost &&
+				this.jobSubmitServiceV2.jobPost?.extra_details.expiry_date
+			) {
+				this.jobSubmitForm?.disable();
+				['start_date', 'expiry_date', 'joining_date', 'immediately'].forEach(key => {
+					this.jobSubmitForm.get(key)?.enable();
+				});
+			} else {
+				// Basic will be disabled if  full details is not filled
+				['job_code', 'job_template', 'orgStructure', 'recruiters', 'number_of_vacancies', 'budgeted'].forEach(
+					key => {
+						this.jobSubmitForm.get(key)?.disable();
+					},
+				);
+			}
 		}
 	}
 }

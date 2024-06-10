@@ -1,7 +1,8 @@
+@import 'variables.scss';
 .benefit-box {
 	width: 270px;
 
-	@media (max-width: 768px) {
+	@media (max-width: $md) {
 		width: 100%;
 	}
 }

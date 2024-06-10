@@ -29,8 +29,15 @@
 					<ng-container *ngFor="let fieldGroup of mainSection.primaryFieldsGroups; let first = first">
 						<hyr-job-submit-v2-field-group
 							[fieldGroup]="fieldGroup"
-							[form]="form"
-							*ngIf="checkIfFieldShown({showWhenObject:fieldGroup.showWhen,form,permissionHandlerKey:fieldGroup.hasPermissionToShow})"
+							[jobSubmitServiceV2]="jobSubmitServiceV2"
+							[form]="jobSubmitForm"
+							*ngIf="
+								checkIfFieldShown({
+									showWhenObject: fieldGroup.showWhen,
+									form: jobSubmitForm,
+									permissionHandlerKey: fieldGroup.hasPermissionToShow
+								})
+							"
 							[first]="first"
 							[ngClass]="[
 								this.jobSubmitServiceV2.hideFileGroupOnLanguageChange({ fieldGroup })

@@ -12,7 +12,9 @@ export class JobSubmitV2CompositeComponent implements OnInit {
 	@Input() jobSubmitV2Utils!: JobSubmitUtils;
 	@Input() schema?: JobSubmitField;
 	@Input() form!: FormGroup;
+
 	constructor(public jobSubmitV2Service: JobSubmitV2Service) {}
+
 	get compositeFormArrays(): FormArray | undefined {
 		if (this.schema?.key) {
 			return this.form.controls?.[this.schema?.key] as FormArray;

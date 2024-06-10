@@ -1,5 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { List } from '@shared/models/dropdown-values.model';
+import { Item, List } from '@shared/models/dropdown-values.model';
 import { DROPDOWN_VALUES_SECTION_TYPES, UNLIMITED } from '@shared/constants/inputs';
 import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
@@ -15,12 +15,13 @@ import { JobSubmitField } from '@shared/models/job-submit.model';
 	styleUrls: ['./job-submit-benefits-list-v2.component.scss'],
 })
 export class JobSubmitBenefitsListV2Component implements OnInit {
-	@Input() form!: FormGroup;
+	@Input() jobSubmitForm!: FormGroup;
 	@Input() schema?: JobSubmitField;
 	benefitsList: List | undefined = undefined;
 	benefitsCheckBoxes: Checkbox[] = [];
 	encodeURIComponent = encodeURIComponent;
 	apiPaths = apiPaths;
+
 	constructor(
 		private listService: ListService,
 		private inputsGeneratorService: InputsGeneratorService,
@@ -30,9 +31,11 @@ export class JobSubmitBenefitsListV2Component implements OnInit {
 	ngOnInit(): void {
 		this.loadBenefits();
 	}
+
 	get benefitsFormGroup(): FormGroup {
-		return this.form.controls.benefitsFormGroup as FormGroup;
+		return this.jobSubmitForm.controls.benefitsFormGroup as FormGroup;
 	}
+
 	loadBenefits(term: string = ''): void {
 		this.listService
 			.getList(
@@ -43,38 +46,19 @@ export class JobSubmitBenefitsListV2Component implements OnInit {
 				},
 				DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
 			)
-			.subscribe(response => {
-				this.benefitsList = response;
+			.subscribe(benefitsList => {
+				this.benefitsList = benefitsList;
 				const benefitsControls: {
 					[key: string]: FormControl;
 				} = {};
-				response.docs.forEach((benefit, index) => {
-					this.benefitsCheckBoxes.push(
-						new Checkbox({
-							key: benefit._id,
-							label: `${benefit.job_post}`,
-							value: false,
-							config: {
-								hideTopLabel: true,
-								isCard: true,
-								withImage: true,
-								image: benefit.icon,
-								classes: 'benefit-box',
-								labelClasses: 'd-inline-block fs-14 label mt-1 mx-1 text-truncate mw-100',
-							},
-						}),
-					);
+				benefitsList.docs.forEach((benefit, index) => {
+					this.benefitsCheckBoxes.push(this.createNewCheckBox({ benefit }));
 					benefitsControls[benefit._id] = this.inputsGeneratorService.generateFormControl(
 						this.benefitsCheckBoxes[index],
 					);
-					const benefitAnswer = this.schema?.answer?.find(
-						benefitAnswerItem => benefit._id === benefitAnswerItem,
-					);
-					if (benefitAnswer) {
-						benefitsControls[benefit._id].setValue(true);
-					}
+					this.setBenefitAnswer(benefitsControls[benefit._id], benefit._id);
 				});
-				this.form.addControl(
+				this.jobSubmitForm.addControl(
 					'benefitsFormGroup',
 					this.formBuilder.group(benefitsControls, {
 						validators: [],
@@ -82,7 +66,31 @@ export class JobSubmitBenefitsListV2Component implements OnInit {
 				);
 			});
 	}
+
 	benefitCheckboxUpdated({ input }: { input: InputBase }) {
 		this.benefitsFormGroup.patchValue({ [input.key]: !this.benefitsFormGroup.getRawValue()[input.key] });
+	}
+
+	createNewCheckBox({ benefit }: { benefit: Item }): Checkbox {
+		return new Checkbox({
+			key: benefit._id,
+			label: `${benefit.job_post}`,
+			value: false,
+			config: {
+				hideTopLabel: true,
+				isCard: true,
+				withImage: true,
+				image: benefit.icon,
+				classes: 'benefit-box',
+				labelClasses: 'd-inline-block fs-14 label mt-1 mx-1 text-truncate mw-100',
+			},
+		});
+	}
+
+	setBenefitAnswer(control: FormControl, benefitId: string) {
+		const benefitAnswer = this.schema?.answer?.find(benefitAnswerItem => benefitId === benefitAnswerItem);
+		if (benefitAnswer) {
+			control.setValue(true);
+		}
 	}
 }

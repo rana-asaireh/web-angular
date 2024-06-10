@@ -17,17 +17,15 @@
 	[keyReference]="schema.keyReference"
 >
 </hyr-dynamic-input-painter>
-<ng-container *ngIf="schema.showAs === 'info'">
-	<div class="d-flex flex-wrap">
-		<label
-			class="w-100 p-2 d-flex badge-pill badge-primary text-primary fs-13 primary-border text-capitalize bg-primary-100 m-0"
-		>
-			<span> {{ schema.label }}</span>
+<div class="d-flex flex-wrap" *ngIf="schema.showAs === 'info'">
+	<label
+		class="w-100 p-2 d-flex badge-pill badge-primary text-primary fs-13 primary-border text-capitalize bg-primary-100 m-0"
+	>
+		<span> {{ schema.label }}</span>
 
-			<span class="text-black">
-				<span class="mx-1">:</span>
-				{{ schema.answer?.join(',') }}
-			</span>
-		</label>
-	</div>
-</ng-container>
+		<span class="text-black">
+			<span class="mx-1">:</span>
+			{{ schema.answer?.join(',') }}
+		</span>
+	</label>
+</div>
