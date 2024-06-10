@@ -28,8 +28,6 @@ export class JobSubmitV2FieldComponent implements OnInit {
 
 	addOptionsToDropdownList(): void {
 		if (this.schema?.type === INPUT_BUILDER_TYPES.DROPDOWN_LIST && this.schema.dropdownListApiKey && this.schema) {
-			console.log(this.schema);
-
 			this.jobSubmitV2Utils
 				.loadDropdownListOptions({
 					apiKey: this.schema.dropdownListApiKey.apiKey,

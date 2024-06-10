@@ -124,6 +124,9 @@ export class JobSubmitV2Service {
 	isSuperAdmin = false;
 	isSiteEmployer = false;
 	filterByOrg = false;
+	canEditInviewsJobs = false;
+	inviewsLanguages: any[] = [];
+	inviewsJobs: InviewsTargetedProfileGetModel[] = [];
 	constructor(
 		private http: HttpClient,
 		private currentUserService: CurrentUserService,
@@ -181,6 +184,8 @@ export class JobSubmitV2Service {
 			this.websiteSettings.filter_by_org || this.websiteSettings.multi_employer_enabled
 				? !this.isSiteEmployer
 				: !this.isSuperAdmin;
+
+		this.canEditInviewsJobs = this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_INVIEWS_JOBS);
 	}
 
 	orgStructureList?: any;
@@ -482,6 +487,14 @@ export class JobSubmitV2Service {
 						}
 					});
 			},
+			stagesChanged: () => {
+				this.utils.actionHandler.checkForInviewsStage({ stages: this.form.value.stages });
+				this.selectedInviewsData = {
+					city: this.selectedInviewsData.city,
+					country: this.selectedInviewsData.country,
+					sector: this.selectedInviewsData.sector,
+				};
+			},
 			orgUnitDropdownChanged: ({ $event }) => {
 				const index = this.orgStructureLevels?.findIndex((levels: any) => {
 					return levels.name === $event.input.label;
@@ -545,18 +558,22 @@ export class JobSubmitV2Service {
 					$event.$event.input.config.currentOption = currentOption;
 				}
 			},
-			updateInviewsFields: () => {
-				// this.utils.actionHandler.checkForInviewsStage({ stages: this.stages });
+			updateInviewsFields: $event => {
+				this.selectedInviewsData[$event.$event.event.input.key] = this.inviewsJobs.find(
+					job => job._id === $event.$event.event.id,
+				) as InviewsTargetedProfileGetModel;
+				const languageSchema = this.inviewsStages.find(
+					field =>
+						field.key ===
+						$event.$event.event.input.key.replace('inviews_target_profile', 'inviews_language'),
+				);
+				if (languageSchema) {
+					languageSchema.validations = { ...languageSchema.validations, exists: true };
+				}
 
 				const fieldGroup = this.getSection({ sectionKey: 'inviews' });
-
 				if (fieldGroup) {
-					fieldGroup.primaryFields = fieldGroup.primaryFields.map(field => {
-						return {
-							...field,
-							keyReference: Math.random(),
-						};
-					});
+					fieldGroup.primaryFields = [...this.inviewsStages];
 				}
 			},
 		},
@@ -619,6 +636,14 @@ export class JobSubmitV2Service {
 						(this.websiteSettings?.show_nominee_section && this.isCopy) ||
 						(this.jobPost?.show_nominee_section && !this.isCopy)
 					) && this.isFullDetails
+				);
+			},
+			inviews: () => {
+				return (
+					!this.canEditInviewsJobs ||
+					(!!this.numberOfApplications && !!!this.isCopy) ||
+					this.isDisabled ||
+					(this.isPublish && !this.canEditOnPublish)
 				);
 			},
 		},
@@ -866,6 +891,7 @@ export class JobSubmitV2Service {
 					docItem?.title ||
 					docItem?.name,
 				disabled: docItem?.fixed || false,
+				details: docItem,
 			};
 		});
 	}
@@ -928,6 +954,9 @@ export class JobSubmitV2Service {
 			mergeMap(response => {
 				this.isFullDetails = !!response.extra_details || queryParams?.publish === 'true';
 				this.jobPost = response;
+				this.selectedInviewsData.country = this.jobPost?.extra_details?.job_country.inviews_id ?? '';
+				this.selectedInviewsData.city = this.jobPost?.extra_details?.job_city?.[0]?.inviews_id ?? '';
+				this.selectedInviewsData.sector = this.jobPost?.extra_details?.sector.inviews_id ?? '';
 				if (this.jobPost?.basic_details?.org_structure) {
 					return this.http
 						.get(
@@ -940,6 +969,7 @@ export class JobSubmitV2Service {
 							tap(data => {
 								this.selectedOrgStructure = data;
 								this.orgStructureLevels = this.selectedOrgStructure.levels;
+								console.log(this.selectedOrgStructure);
 								this.loadSchema();
 								this.addJobDescriptionAndJobRequirementsToForm();
 							}),
@@ -1071,7 +1101,7 @@ export class JobSubmitV2Service {
 										lastPageScrolledTo: 1,
 									},
 									options: this.formatDropdownAnswer({
-										condition: !!this.selectedOrgStructure?.org_structure,
+										condition: !!this.selectedOrgStructure,
 										answerId: this.selectedOrgStructure?._id,
 										answerLabel: this.selectedOrgStructure?.name,
 									}),
@@ -1258,7 +1288,6 @@ export class JobSubmitV2Service {
 												},
 											) || [],
 										config: { multiple: true },
-										actionChangedKey: 'hiringManagerDropdownChanged',
 									});
 								}) || [],
 						},
@@ -1271,10 +1300,10 @@ export class JobSubmitV2Service {
 								affectingFieldKeyIs: 'org_structure',
 							},
 							primaryFields:
-								this.jobPost?.basic_details?.org_structure_units?.map((org, index) => {
+								this.selectedOrgStructure?.levels?.map((level: any, index: number) => {
 									return this.getItems({
 										prefix: ORG_STRUCTURE_PREFIX.APPROVERS,
-										level: org.level,
+										level,
 										showAs: this.canEditApprovers ? 'input' : 'info',
 										options: this.jobPost?.basic_details?.approvers?.[index]?.admins?.map(
 											approver => {
@@ -1291,7 +1320,6 @@ export class JobSubmitV2Service {
 												return this.canEditApprovers ? admin._id : admin.full_name;
 											}) || [],
 										config: { multiple: true },
-										actionChangedKey: 'hiringManagerDropdownChanged',
 									});
 								}) || [],
 						},
@@ -1482,14 +1510,22 @@ export class JobSubmitV2Service {
 									key: 'questionnaire',
 									visibilityKey: 'jobQuestionsGroups',
 									label: 'man_power_plan.job_question_groups',
-									answer: [`${this.jobPost?.jobQuestionsGroups || ''}`],
+									answer: this.jobPost?.questionnaires?.map(questionnaire => questionnaire._id),
 									type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 									dropdownListApiKey: {
 										apiKey: apiPaths.admin.jobQuestions.getAll,
 										lastPageScrolledTo: 1,
 									},
-									options: [],
+									options:
+										this.jobPost?.questionnaires?.map(questionnaire => {
+											return {
+												_id: questionnaire._id,
+												option: questionnaire.name,
+											};
+										}) || [],
 									config: {
+										multiple: true,
+										closeOnSelect: false,
 										classes: 'col-lg-4 col-xxl-3',
 									},
 								},
@@ -2094,6 +2130,7 @@ export class JobSubmitV2Service {
 									label: 'man_power_plan.select_the_stages_you_want_to_use',
 									type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 									hasPermissionToEdit: 'stageTemplate',
+									actionChangedKey: 'stagesChanged',
 									options:
 										this.jobPost?.stages_clone.map(stage => {
 											return {
@@ -2752,13 +2789,19 @@ export class JobSubmitV2Service {
 				label: stage.translations?.[this.currentLang].name || stage.name,
 				answer: [],
 				actionChangedKey: 'updateInviewsFields',
+				hasPermissionToEdit: 'inviews',
 				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-				dropdownListApiKey: {
-					apiKey: apiPaths.integrations.inviews.getAllTargetedProfiles,
-					params: {},
-					lastPageScrolledTo: 1,
-				},
-				options: [],
+				...(!this.inviewsJobs.length
+					? {
+							dropdownListApiKey: {
+								apiKey: apiPaths.integrations.inviews.getAllTargetedProfiles,
+								params: {},
+								storeResponseInLocalKey: 'inviewsJobs',
+								lastPageScrolledTo: 1,
+							},
+					  }
+					: {}),
+				options: this.inviewsJobs.length ? this.formatDynamicInputOptions({ list: this.inviewsJobs }) : [],
 				config: {
 					classes: 'col-lg-6',
 				},
@@ -2766,17 +2809,24 @@ export class JobSubmitV2Service {
 			{
 				key: `inviews_language${stage._id}`,
 				answer: [],
+				hasPermissionToEdit: 'inviews',
 				label: 'inviews.interview_language',
-				dropdownListApiKey: {
-					apiKey: `${apiPaths.integrations.inviews.getLanguages.replace(
-						'{api}',
-						this.websiteSettings?.inviews_settings?.required_fields?.api_link,
-					)}`,
-					lastPageScrolledTo: 1,
-				},
+				...(!this.inviewsLanguages.length
+					? {
+							dropdownListApiKey: {
+								apiKey: `${apiPaths.integrations.inviews.getLanguages.replace(
+									'{api}',
+									this.websiteSettings?.inviews_settings?.required_fields?.api_link,
+								)}`,
+								storeResponseInLocalKey: 'inviewsLanguages',
+								lastPageScrolledTo: 1,
+							},
+					  }
+					: {}),
 				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-				actionChangedKey: 'updateInviewsFields',
-				options: [],
+				options: this.inviewsLanguages.length
+					? this.formatDynamicInputOptions({ list: this.inviewsLanguages })
+					: [],
 				config: {
 					classes: 'col-lg-6',
 				},
@@ -3314,7 +3364,7 @@ export class JobSubmitV2Service {
 			suggested: formData?.suggested,
 			job_code: formData.job_code,
 			job_template: formData.job_template,
-			questionnaire: formData.jobQuestionsGroups ? formData.jobQuestionsGroups : undefined,
+			questionnaires: formData.questionnaire ? formData.questionnaire : undefined,
 			basic_details: {
 				org_structure_units: this.selectedOrgStructure?.levels?.length
 					? this.selectedOrgStructure.levels

@@ -24,6 +24,7 @@ import { LogoTheme } from './web-site-settings.model';
 import { InviewsJobIds } from './inviews.model';
 import { SortingCriteriaModel } from './sorting-criteria.model';
 import { PaginatedResponse } from './paginated.model';
+import { JobQuestionsGroup } from './job-questions.model';
 
 export interface UnitApprover {
 	unit_id: string;
@@ -345,6 +346,7 @@ export interface JobPostGETModel {
 	extra_details: ExtraDetailsPopulated;
 	preferable: PreferablePopulated;
 	jobQuestionsGroups?: string;
+	questionnaires: JobQuestionsGroup[];
 	selection_criteria: SelectionCriteriaPopulated;
 	created_by: CreatedBy;
 	status_history: any[];

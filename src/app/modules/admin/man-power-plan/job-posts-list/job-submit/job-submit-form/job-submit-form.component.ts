@@ -3049,6 +3049,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	inviewsDropdownChanged(event: { event: { id: string }; input: DynamicInput }, clear = false): void {
 		const restoredOption = (this.selectedInviewsData?.[`${event?.input?.key}`] as InviewsTargetedProfileGetModel)
 			?._id;
+		console.log(this.selectedInviewsData);
 		const inviewsLanguageKey = event.input.key.replace('inviews_target_profile', 'inviews_language');
 		const inviewsLanguage = this.inviewsLanguageDropdowns.find(input => {
 			return input.key === inviewsLanguageKey;
