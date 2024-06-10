@@ -1,16 +1,19 @@
-<div *ngIf="section" (click)="clicked.emit()">
+<div *ngIf="section" (click)="clicked.emit()" class="main-nav-menu-child-container">
 	<ng-container *ngFor="let child of section.children">
 		<a
 			[routerLink]="child.children && child.children.length ? null : child.link"
 			class="w-100 d-flex flex-column fs-16 text-decoration-none text-capitalize text-gray-light2"
 			(click)="toggleChild($event, child)"
-			[ngClass]="{
-				'sub-item font-weight-bold border-bottom': !isSubChild,
-				'active-link': isActiveChild(child)
-			}"
+			[ngClass]="[isSubChild ? '' : 'child-item font-weight-bold border-bottom']"
 			*ngIf="child.hasPermission"
 		>
-			<div class="d-flex w-100 justify-content-between p-3 cursor-pointer align-items-center text-left">
+			<div
+				class="d-flex w-100 justify-content-between py-3 pr-3 cursor-pointer align-items-center text-left child-item-content"
+				[ngClass]="[
+					itemClassesDependingOnLevelNumber[levelNumber],
+					isActiveChild(child) ? activeItemClassesDependingOnLevelNumber[levelNumber]  : 'bg-primary-10-hover text-primary-hover',
+				]"
+			>
 				<span *ngIf="!child.isDictionaryCategory" [title]="child.title | translate">
 					{{ child.title | translate }}
 				</span>
@@ -20,8 +23,13 @@
 				<span class="ri-add-line fs-22" *ngIf="isWithChildren(child) && !child.expanded"></span>
 				<span class="ri-subtract-line fs-22" *ngIf="isWithChildren(child) && child.expanded"></span>
 			</div>
-			<div *ngIf="child.expanded && isWithChildren(child)" class="pl-3 d-flex w-100 children-container">
-				<hyr-main-nav-menu-child [isSubChild]="true" [section]="child" class="w-100"></hyr-main-nav-menu-child>
+			<div *ngIf="child.expanded && isWithChildren(child)" class="d-flex w-100">
+				<hyr-main-nav-menu-child
+					[isSubChild]="true"
+					[section]="child"
+					[levelNumber]="levelNumber + 1"
+					class="w-100"
+				></hyr-main-nav-menu-child>
 			</div>
 		</a>
 	</ng-container>

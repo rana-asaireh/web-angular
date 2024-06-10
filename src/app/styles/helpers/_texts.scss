@@ -4,6 +4,11 @@
 }
 .text-primary {
 	color: var(--primary) !important;
+	&-hover {
+		&:hover {
+			@extend .text-primary;
+		}
+	}
 }
 .text-warning {
 	color: var(--warning) !important;

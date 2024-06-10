@@ -47,9 +47,8 @@ export class DatepickerComponent implements OnInit, DoCheck {
 	maxErrorMsg = false;
 	minDateFormatted = '';
 	maxDateFormatted = '';
-	isDisabled = false;
+	isMinDateGreaterThanMaxDate = false;
 	dateModel = generateDateObject(new Date());
-
 	// for months range datePicker
 	hoveredDate: NgbDate | null = null;
 	fromDate: NgbDate | null;
@@ -108,7 +107,6 @@ export class DatepickerComponent implements OnInit, DoCheck {
 				this.input.value = value;
 			});
 		}
-		this.isDisabled = this.disabled || this.input.config?.isDisabled || this.input.config?.isReadOnly;
 	}
 
 	ngDoCheck(): void {
@@ -166,7 +164,7 @@ export class DatepickerComponent implements OnInit, DoCheck {
 			this.validateMax();
 		}
 		if (this.maxDateFormatted && this.minDateFormatted) {
-			this.isDisabled = this.isDisabled || new Date(this.minDateFormatted) > new Date(this.maxDateFormatted);
+			this.isMinDateGreaterThanMaxDate = new Date(this.minDateFormatted) > new Date(this.maxDateFormatted);
 		}
 	}
 	dateSelect(date: NgbDateStruct): void {
