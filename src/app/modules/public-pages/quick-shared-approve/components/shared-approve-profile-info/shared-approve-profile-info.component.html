@@ -53,14 +53,6 @@
 								</span>
 							</div>
 						</div>
-						<a
-							[href]="
-								'jobs/details/' + jobApplication?.job_post?._id + ';scrollTo=orgStructure;approval=true'
-							"
-							class="text-links text-underlined fs-14"
-						>
-							<span>+</span>{{ 'talent_acquisition.more_details' | translate }}
-						</a>
 						<p
 							class="mt-1 mb-0 font-weight-bold"
 							*ngIf="jobApplication?.job_post?.basic_details?.recruiters?.length"

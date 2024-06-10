@@ -294,9 +294,11 @@ export class CurrentUserService {
 	handleUserLoggingOut({
 		isLogoutClick = true,
 		withNavigationToAuth = true,
+		path = '/auth',
 	}: {
 		isLogoutClick?: boolean;
 		withNavigationToAuth?: boolean;
+		path?: string;
 	}): void {
 		if (isLogoutClick) {
 			this.pushDataLayer({
@@ -306,7 +308,7 @@ export class CurrentUserService {
 		this.removeUserDataFromLocalStorage();
 		this.pushDataLayer({ event: GOOGLE_TAGS_EVENTS.CLEAR_DATA });
 		if (withNavigationToAuth) {
-			window.location.href = `${window.location.origin}${getAlpha()}/auth`;
+			window.location.href = `${window.location.origin}${getAlpha()}${path}`;
 		}
 	}
 
@@ -591,5 +593,10 @@ export class CurrentUserService {
 		this.pushDataLayer({
 			event: GOOGLE_TAGS_EVENTS.USER_INITIALIZATION,
 		});
+	}
+	getUserAuthenticationPage(): string {
+		const isUserAdmin = [USER_TYPES.ADMIN, USER_TYPES.SYSTEM].includes(this.getUserType());
+		const isSeparateAdminFeatureEnabled = this.websiteSettings.separate_users_login_enabled && isUserAdmin;
+		return `/auth${isSeparateAdminFeatureEnabled ? '/admin' : ''}`;
 	}
 }

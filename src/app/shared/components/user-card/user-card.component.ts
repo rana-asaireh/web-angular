@@ -134,7 +134,10 @@ export class UserCardComponent implements OnInit {
 			this.websiteSettings.uae_pass_settings?.enabled && user.user.uae_pass_profile_id
 		);
 		this.socketService.disconnectSocket();
-		this.currentUserService.handleUserLoggingOut({ withNavigationToAuth: !uaePassEnabledAndUserHasUaeProfileId });
+		this.currentUserService.handleUserLoggingOut({
+			withNavigationToAuth: !uaePassEnabledAndUserHasUaeProfileId,
+			path: this.currentUserService.getUserAuthenticationPage(),
+		});
 		if (uaePassEnabledAndUserHasUaeProfileId) {
 			this.authService.uaePassLogout(this.websiteSettings);
 		}

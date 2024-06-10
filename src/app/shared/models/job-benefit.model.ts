@@ -63,6 +63,7 @@ export interface CreatedBy {
 export interface BenefitItem {
 	_id: string;
 	deleted: boolean;
+	name: string;
 	salary_scale_units: SalaryScaleUnit[];
 	country: DropdownListItem;
 	city: City;

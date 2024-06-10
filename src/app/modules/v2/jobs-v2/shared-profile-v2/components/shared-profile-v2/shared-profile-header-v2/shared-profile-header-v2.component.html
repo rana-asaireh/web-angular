@@ -1,5 +1,8 @@
 <div class="d-flex flex-wrap justify-content-between w-100 flex-column-reverse flex-xl-row no-gutters row-gap-2">
 	<div class="col-12 col-xl-6">
+		<div class="mb-2">
+			<hyr-job-post-number [jobPostNumber]="sharedApplication?.job_post?.job_post_number"></hyr-job-post-number>
+		</div>
 		<div class="d-flex flex-wrap flex-sm-nowrap gap-1 no-gutters">
 			<h6
 				class="font-weight-bolder text-truncate-lg-one-line tooltip-lg-none word-break-all"
@@ -64,19 +67,9 @@
 		<p class="mt-1 mb-0 font-weight-bolder" *ngIf="sharedApplication?.org_structure">
 			{{ 'talent_acquisition.org_structure' | translate }}
 		</p>
-		<p class="mt-1 mb-2 text-color" *ngIf="sharedApplication?.org_structure">
+		<p class="mt-1 mb-0 text-color" *ngIf="sharedApplication?.org_structure">
 			{{ sharedApplication?.org_structure }}
 		</p>
-		<a
-			[href]="
-				getAlpha +
-				'/admin/man-power-plan/details;scrollTo=orgStructure;jobPostId=' +
-				sharedApplication?.job_post?._id
-			"
-			class="text-links text-underlined fs-14"
-		>
-			<span>+</span>{{ 'talent_acquisition.more_details' | translate }}
-		</a>
 		<p class="mt-1 mb-0 font-weight-bold" *ngIf="sharedApplication?.recruiter?.length">
 			{{ 'talent_acquisition.recruiters' | translate }}
 		</p>

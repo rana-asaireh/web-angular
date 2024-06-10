@@ -238,6 +238,7 @@ export class InterviewItemComponent implements OnInit {
 				disabled: !(this.canFillEvaluation && this.hasPermission && !this.interview.shared_with_approvers),
 				conditions: !this.evaluationFilled && this.hasPermission && !this.interview.shared_with_approvers,
 				popover: true,
+				withText: true,
 			},
 			{
 				key: INTERVIEWS_ACTION.REJECT,

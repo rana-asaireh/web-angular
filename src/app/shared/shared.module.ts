@@ -163,6 +163,7 @@ import { loaderSpinnerComponent } from './components/spinners/loader-spinner/loa
 import { CapitalizeFirstLetterPipe } from './pipes/capitalize-first-letter.pipe';
 import { SelectSuggestedDatesComponent } from './components/hyr-ui/components/select-suggested-dates/select-suggested-dates.component';
 import { ExportableTableComponent } from './components/hyr-ui/components/exportable-table/exportable-table.component';
+import { QuestionnairesComponent } from './components/hyr-ui/components/questionnaires/questionnaires.component';
 const components = [
 	LazyLoadingTemplateComponent,
 	ScrollLazyLoadingComponent,
@@ -315,6 +316,7 @@ const components = [
 	SelectSuggestedDatesComponent,
 	ExportableTableComponent,
 	CapitalizeFirstLetterPipe,
+	QuestionnairesComponent,
 ];
 
 @NgModule({

@@ -213,6 +213,9 @@
 .min-h-100 {
 	min-height: 100%;
 }
+.max-h-100vh {
+	max-height: 100vh;
+}
 
 .document-variables-container {
 	@extend .top-main-sidebar;

@@ -1,14 +1,23 @@
 <div class="d-flex bg-white justify-content-between flex-wrap text-left">
 	<div class="col-12 col-md-4 col-xl-3">
-		<div
-			class="d-flex flex-column heading-color fs-16 mb-3 text-left"
-			*ngIf="jobPost?.basic_details?.requisition_type"
-		>
-			<span class="font-weight-bold">{{ 'man_power_plan.requisition_type' | translate }}</span>
+		<div class="d-flex flex-column fs-16 mb-3 text-left" *ngIf="jobPost?.basic_details?.requisition_type">
+			<span class="font-weight-bold heading-color">{{ 'man_power_plan.requisition_type' | translate }}</span>
 			<span>{{ 'man_power_plan.' + jobPost?.basic_details?.requisition_type | translate }}</span>
 		</div>
 
 		<hyr-org-structure-info [jobPost]="jobPost" [lang]="currentUserLanguage"></hyr-org-structure-info>
+		<div class="border-top pt-3" *ngIf="jobPost?.comment?.by">
+			<div class="font-weight-bolder heading-color mb-2">
+				{{ 'man_power_plan.comment' | translate }}
+			</div>
+			<div class="mb-1">
+				{{ jobPost?.comment?.body }}
+			</div>
+			<div>
+				{{ 'others.by' | translate }}
+				{{ jobPost?.comment?.by?.full_name }}
+			</div>
+		</div>
 	</div>
 
 	<div class="col-12 col-md-8 justify-content-end">
