@@ -347,7 +347,6 @@ export interface JobPostGETModel {
 	extra_details: ExtraDetailsPopulated;
 	preferable: PreferablePopulated;
 	jobQuestionsGroups?: string;
-	questionnaires: JobQuestionsGroup[];
 	selection_criteria: SelectionCriteriaPopulated;
 	created_by: CreatedBy;
 	status_history: any[];
