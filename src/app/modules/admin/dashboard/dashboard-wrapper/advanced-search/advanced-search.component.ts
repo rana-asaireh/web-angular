@@ -408,6 +408,12 @@ export class AdvancedSearchComponent implements OnInit {
 		}
 	}
 
+	resetInputs() {
+		if (this.postedTo?.config) {
+			this.postedTo.config.isDisabled = true;
+		}
+	}
+
 	submitExportRequest(stageTemplates?: string[]): void {
 		this.queryString = this.dashboardService.generateQueryString(this.formGroup);
 		this.queryString.set('lang', this.currentUserService?.getCurrentLanguage()?.toUpperCase());
