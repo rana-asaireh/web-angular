@@ -31,7 +31,7 @@ export class DatepickerComponent implements OnInit, DoCheck {
 	maxErrorMsg = false;
 	minDateFormatted = '';
 	maxDateFormatted = '';
-	isDisabled = false;
+	isMinDateGreaterThanMaxDate = false;
 	// to detect changes in min and max properties inside this.input.validation
 	private validationDiffer: KeyValueDiffer<string, number> | undefined;
 
@@ -75,11 +75,9 @@ export class DatepickerComponent implements OnInit, DoCheck {
 				this.input.value = value;
 			});
 		}
-		this.isDisabled = this.checkIfInputDisabled();
 	}
 
 	ngDoCheck(): void {
-		this.isDisabled = this.checkIfInputDisabled();
 		if (this.input.validation && this.validationDiffer) {
 			// detect changes in this.input.validation
 			const changes = this.validationDiffer.diff(this.input.validation);
@@ -95,10 +93,6 @@ export class DatepickerComponent implements OnInit, DoCheck {
 		this.validateMin();
 		this.validateMax();
 		this.dateSelected.emit({ date, input: this.input });
-	}
-
-	checkIfInputDisabled(): boolean {
-		return this.disabled || this.input.config?.isDisabled || this.input.config?.isReadOnly;
 	}
 
 	validateMin(): void {
@@ -138,7 +132,7 @@ export class DatepickerComponent implements OnInit, DoCheck {
 			this.validateMax();
 		}
 		if (this.maxDateFormatted && this.minDateFormatted) {
-			this.isDisabled = this.isDisabled || new Date(this.minDateFormatted) > new Date(this.maxDateFormatted);
+			this.isMinDateGreaterThanMaxDate = new Date(this.minDateFormatted) > new Date(this.maxDateFormatted);
 		}
 	}
 
