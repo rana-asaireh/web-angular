@@ -75,10 +75,11 @@ export class DatepickerComponent implements OnInit, DoCheck {
 				this.input.value = value;
 			});
 		}
-		this.isDisabled = this.disabled || this.input.config?.isDisabled || this.input.config?.isReadOnly;
+		this.isDisabled = this.checkIfInputDisabled();
 	}
 
 	ngDoCheck(): void {
+		this.isDisabled = this.checkIfInputDisabled();
 		if (this.input.validation && this.validationDiffer) {
 			// detect changes in this.input.validation
 			const changes = this.validationDiffer.diff(this.input.validation);
@@ -94,6 +95,10 @@ export class DatepickerComponent implements OnInit, DoCheck {
 		this.validateMin();
 		this.validateMax();
 		this.dateSelected.emit({ date, input: this.input });
+	}
+
+	checkIfInputDisabled(): boolean {
+		return this.disabled || this.input.config?.isDisabled || this.input.config?.isReadOnly;
 	}
 
 	validateMin(): void {
