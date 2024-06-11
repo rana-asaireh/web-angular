@@ -234,7 +234,7 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 			},
 			{
 				key: APPLICANT_ACTIONS_KEYS.VIEW_DOCUMENTS,
-				icon: 'ri-file-list-line',
+				icon: 'ri-file-copy-2-fill',
 				modal: this.viewDocumentsModal,
 				size: 'lg',
 				label: 'talent_acquisition.view_documents',
@@ -358,7 +358,7 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 			{
 				actionName: 'shareToAgency',
 				key: APPLICANT_ACTIONS_KEYS.SHARE_WITH_AGENCY,
-				icon: 'ri-building-4-line',
+				icon: 'ri-share-forward-fill',
 				action: () => {
 					this.shareToAgency();
 				},
