@@ -117,42 +117,56 @@ export class DashboardV2Service {
 
 	mapApplicationsToDashboardColumns(applications: ElasticResponse): DashboardTableRow[] {
 		const currentLang = this.currentUserService.getCurrentLanguage()?.toUpperCase() || LANGUAGE.EN;
-		return applications.hits.hits.map((applicant: Hit) => {
-			return {
-				ref_number: applicant?._source?.jobseeker?.job_seeker_sequential_id,
-				candidate_name: applicant?._source?.jobseeker?.full_name,
-				candidate_email: applicant?._source?.jobseeker?.email,
-				years_of_experience: applicant?._source?.jobseeker?.years_of_experience,
-				nationality: applicant?._source?.jobseeker.nationality?.translations?.[currentLang]?.job_post,
-				gender: applicant?._source?.jobseeker?.gender?.translations?.[currentLang]?.job_post,
-				age: applicant?._source?.jobseeker?.date_of_birth
-					? this.agePipe.transform(applicant?._source?.jobseeker?.date_of_birth + '')
-					: '',
-				mobile_number: applicant?._source?.jobseeker?.mobile_number,
-				highest_education:
-					applicant?._source?.jobseeker?.highest_education?.translations?.[currentLang]?.job_post,
-				job_title: applicant?._source?.job_post?.basic_details?.title,
-				job_number: applicant?._source?.job_post?.job_post_number,
-				candidate_profile: {
-					isButton: true,
-					icon: 'ri-eye-fill',
-					clicked: () => {
-						window.open(
-							`${getAlpha()}/admin/talent-acquisition/candidate-search/profile/${
-								applicant?._source?.jobseeker._id
-							}`,
-						);
+		return applications.hits.hits.map(
+			({
+				_id: applicationId,
+				_source: {
+					jobseeker: {
+						job_seeker_sequential_id,
+						full_name,
+						email,
+						years_of_experience,
+						date_of_birth,
+						gender,
+						mobile_number,
+						highest_education,
+						nationality,
+						_id: jobseekerId,
 					},
+					job_post: { basic_details, _id: jobPostId, job_post_number: job_number },
 				},
-				application_details: {
-					isButton: true,
-					icon: 'ri-eye-fill',
-					clicked: () => {
-						this.hiringManagerPermission(applicant?._source?.job_post?._id, applicant?._id);
+			}: Hit) => {
+				return {
+					ref_number: job_seeker_sequential_id,
+					candidate_name: full_name,
+					candidate_email: email,
+					years_of_experience,
+					nationality: nationality?.translations?.[currentLang]?.job_post,
+					gender: gender?.translations?.[currentLang]?.job_post,
+					age: date_of_birth ? this.agePipe.transform(date_of_birth + '') : '',
+					mobile_number,
+					highest_education: highest_education?.translations?.[currentLang]?.job_post,
+					job_title: basic_details?.title,
+					job_number,
+					candidate_profile: {
+						isButton: true,
+						icon: 'ri-eye-fill',
+						clicked: () => {
+							window.open(
+								`${getAlpha()}/admin/talent-acquisition/candidate-search/profile/${jobseekerId}`,
+							);
+						},
 					},
-				},
-			};
-		});
+					application_details: {
+						isButton: true,
+						icon: 'ri-eye-fill',
+						clicked: () => {
+							this.hiringManagerPermission(jobPostId, applicationId);
+						},
+					},
+				};
+			},
+		);
 	}
 	hiringManagerPermission(job_id: number = 0, applicant_id: string = '') {
 		if (
