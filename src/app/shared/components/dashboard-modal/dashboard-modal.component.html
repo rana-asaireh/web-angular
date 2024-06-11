@@ -41,7 +41,7 @@
 		</div>
 	</div>
 </div>
-<div class="p-3 overflow-auto">
+<div class="p-3 overflow-auto" *ngIf="!loading && rows.length">
 	<table class="w-100 table">
 		<thead>
 			<tr>
@@ -75,13 +75,12 @@
 					{{ 'dashboard.no_records_found' | translate }}
 				</td>
 			</tr>
-			<tr *ngIf="loading">
-				<td [attr.colspan]="columns.length" class="text-center">
-					<hyr-loader-spinner></hyr-loader-spinner>
-				</td>
-			</tr>
 		</tbody>
 	</table>
+
+	<div class="p-3 overflow-auto text-center" *ngIf="loading">
+		<hyr-loader-spinner></hyr-loader-spinner>
+	</div>
 	<hyr-pagination
 		*ngIf="rows.length"
 		(valueChange)="changePage($event)"

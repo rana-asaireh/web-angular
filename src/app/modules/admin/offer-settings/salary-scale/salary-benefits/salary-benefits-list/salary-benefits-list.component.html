@@ -34,11 +34,20 @@
 							</div> -->
 							<div class="row border-bottom py-2 mb-2">
 								<label class="col-md-6 font-weight-bold text-headings"
+									>{{ 'settings.offer_settings.name' | translate }}:</label
+								>
+								<span class="col-md-6 text-body px-3"> {{ benefit.name }}</span>
+							</div>
+							<div class="row border-bottom py-2 mb-2">
+								<label class="col-md-6 font-weight-bold text-headings"
 									>{{ 'settings.offer_settings.project_location' | translate }}:</label
 								>
 								<span class="col-md-6 text-body px-3">
 									{{ benefit.city?.translations?.[currentLanguage]?.job_post || benefit.city?.job_post ||
 										 (benefit.country? ('settings.offer_settings.all_cities' | translate) :('settings.offer_settings.all_countries' | translate))
+
+
+
 
 
 

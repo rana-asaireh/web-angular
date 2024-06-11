@@ -64,6 +64,7 @@ export interface BenefitItem {
 	deleted: boolean;
 	salary_scale_units: SalaryScaleUnit[];
 	country: DropdownListItem;
+	name: string;
 	city: City;
 	organization_structure: OrganizationStructure;
 	candidate_nationalities: DropdownListItem[];

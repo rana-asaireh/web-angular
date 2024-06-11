@@ -73,6 +73,14 @@ export class StageChecklistItemFormComponent implements OnInit {
 			required: true,
 		},
 	});
+	isSensitiveDataCheckbox: DynamicInput = {
+		key: 'is_sensitive_data',
+		label: 'settings.form_builder.sensitive_data',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+		},
+	};
 	projectLocations: InputBase<string> = new Dropdown({
 		key: 'projectLocations',
 		label: 'settings.stages_builder.project_locations',
@@ -661,6 +669,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 		});
 		this.form?.patchValue({
 			is_exportable: itemObject.is_exportable,
+			is_sensitive_data: itemObject.is_sensitive_data,
 		});
 	}
 
@@ -799,6 +808,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 		} else {
 			this.showCanApprove = false;
 		}
+		this.form?.get(this.isSensitiveDataCheckbox.key)?.setValue(false);
 		if (this.itemObject) {
 			this.itemObject.document = $event.control?.value;
 		}
@@ -1118,6 +1128,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 				salary_scale_units: this.salaryScaleLevels
 					.filter(level => formValue[`salaryScaleUnit${level._id}`])
 					.map(level => formValue[`salaryScaleUnit${level._id}`]),
+				is_sensitive_data: !!formValue.is_sensitive_data,
 			});
 		}
 	}
