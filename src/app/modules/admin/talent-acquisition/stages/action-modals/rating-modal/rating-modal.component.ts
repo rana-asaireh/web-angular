@@ -43,15 +43,17 @@ export class RatingModalComponent implements OnInit, OnChanges {
 	}
 
 	getRatingData(): void {
-		const ratingData = this.jobSeekerData.ratings.find((myRating: any) => {
-			return myRating.by === this.currentUserService.getUserData().user._id;
+		const currentUserId = this.currentUserService.getUserData().user._id;
+
+		const ratingData = this.jobSeekerData.ratings.find(({ by }) => {
+			return by?._id === currentUserId;
 		});
 		if (ratingData) {
 			this.ratingValue = ratingData.rating;
 			this.formGroup.controls?.comments?.patchValue(ratingData?.comment);
 		} else if (this.candidateRating) {
-			const newRating = this.candidateRating.find((myRating: any) => {
-				return myRating.by === this.currentUserService.getUserData().user._id;
+			const newRating = this.candidateRating.find(({ by }) => {
+				return by?._id === currentUserId;
 			});
 			if (newRating) {
 				this.formGroup.controls?.comments?.patchValue(newRating?.comment);

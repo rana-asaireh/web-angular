@@ -18,7 +18,7 @@ import { Applicant, JobSeeker } from '@shared/models/applicant';
 import { map } from 'rxjs/operators';
 import { Observable } from 'rxjs';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
-import { Rating } from '@shared/models/ratings.model';
+import { Rating, RatingPayload } from '@shared/models/ratings.model';
 import { CandidateSearchService } from '../../../candidate-search/services/candidate-search.service';
 import { ShareToAgencyModalComponent } from '../../../../../agency/share-to-agency-modal/share-to-agency-modal.component';
 import { AgencyService } from '../../../../../agency/services/agency.service';
@@ -597,10 +597,10 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 		});
 	}
 
-	rateJobSeeker(ratingData: any): void {
+	rateJobSeeker(ratingData: RatingPayload): void {
 		this.talentAcquisitionService
 			.rateCandidate(this.applicantData.jobseeker._id, ratingData)
-			.subscribe((candidateRating: any) => {
+			.subscribe(candidateRating => {
 				this.candidateRating = candidateRating.ratings;
 
 				this.toastService.show('talent_acquisition.candidate_rated_successfully', {
