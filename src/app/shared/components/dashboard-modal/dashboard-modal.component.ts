@@ -32,7 +32,7 @@ export class DashboardModalComponent implements OnInit {
 	@Output() searchButtonClicked: EventEmitter<string> = new EventEmitter();
 	@Input() isShowSearchInput = true;
 	@Input() isShowJobTitleInput = false;
-
+	@Input() defaultParams = {};
 	formGroup = new FormGroup({});
 	searchInput!: DynamicInput;
 	jobTitle: DynamicInput | undefined;
@@ -54,6 +54,7 @@ export class DashboardModalComponent implements OnInit {
 		}
 
 		this.params = {
+			...this.defaultParams,
 			...(this.paramInput?.internal && { internal: this.paramInput.internal }),
 			...(this.paramInput?.stage && { stage: this.paramInput.stage }),
 		};

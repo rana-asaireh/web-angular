@@ -27,7 +27,7 @@
 			class="btn calendar py-0 px-2 d-flex align-items-center"
 			(click)="date.toggle()"
 			type="button"
-			[disabled]="disabled || input.config?.isDisabled || input.config?.isReadOnly"
+			[disabled]="disabled || input.config?.isDisabled || input.config?.isReadOnly || isMinDateGreaterThanMaxDate"
 		>
 			<span class="material-icons"> date_range </span>
 		</button>

@@ -13,6 +13,7 @@ import { InputBase } from '../../input-base';
 import { FormGroup } from '@angular/forms';
 
 import { fromNgbDateToDate, generateDateObject, yearMonthDay } from '@shared/utilities/dates';
+import { NOW } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-datepicker',
@@ -30,6 +31,7 @@ export class DatepickerComponent implements OnInit, DoCheck {
 	maxErrorMsg = false;
 	minDateFormatted = '';
 	maxDateFormatted = '';
+	isMinDateGreaterThanMaxDate = false;
 	// to detect changes in min and max properties inside this.input.validation
 	private validationDiffer: KeyValueDiffer<string, number> | undefined;
 
@@ -57,10 +59,14 @@ export class DatepickerComponent implements OnInit, DoCheck {
 		if (this.input.validation) {
 			// to detect changes in min and max properties inside this.input.validation
 			this.validationDiffer = this.differs.find(this.input.validation).create();
-			if (this.input.validation.min) {
+			const { min, max, max_date, min_date } = this.input.validation;
+			const today = generateDateObject(new Date());
+			if (min || min_date) {
+				this.input.validation.min = min_date === NOW ? today : min;
 				this.minDateFormatted = yearMonthDay(this.input.validation.min);
 			}
-			if (this.input.validation.max) {
+			if (max || max_date) {
+				this.input.validation.max = max_date === NOW ? today : max;
 				this.maxDateFormatted = yearMonthDay(this.input.validation.max);
 			}
 		}
@@ -112,7 +118,6 @@ export class DatepickerComponent implements OnInit, DoCheck {
 			this.maxErrorMsg = true;
 		}
 	}
-
 	validationChanged(changes: any): void {
 		if ((changes._records as Map<any, any>).get('min')) {
 			this.minDateFormatted = yearMonthDay(this.input.validation?.min);
@@ -125,6 +130,9 @@ export class DatepickerComponent implements OnInit, DoCheck {
 			// validate max if max changed
 			this.maxErrorMsg = false;
 			this.validateMax();
+		}
+		if (this.maxDateFormatted && this.minDateFormatted) {
+			this.isMinDateGreaterThanMaxDate = new Date(this.minDateFormatted) > new Date(this.maxDateFormatted);
 		}
 	}
 

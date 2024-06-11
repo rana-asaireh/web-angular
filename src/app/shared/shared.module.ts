@@ -125,6 +125,7 @@ import { DashboardExportComponent } from '../modules/admin/dashboard/dashboard-w
 import { WildSliderComponent } from './components/form-inputs/components/wild-slider/wild-slider.component';
 import { PluralTranslatePipe } from './pipes/plural-translate.pipe';
 import { PictureModalComponent } from './components/picture-modal/picture-modal.component';
+import { PdfViewerModule } from 'ng2-pdf-viewer';
 const components = [
 	InterviewActionDetailsComponent,
 	TextBoxComponent,
@@ -255,6 +256,7 @@ const components = [
 		NgbCollapseModule,
 		AngularSignaturePadModule,
 		NgxDocViewerModule,
+		PdfViewerModule,
 	],
 	providers: [NgbActiveModal, NgbAlert, FullNamePipe, ReverseArrayPipe, JoinArrayPipe, ConvertScorePipe],
 	exports: [...components, TranslateModule, SafeHtmlPipe],

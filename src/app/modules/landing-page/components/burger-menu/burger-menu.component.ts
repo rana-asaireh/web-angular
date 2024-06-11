@@ -62,10 +62,11 @@ export class BurgerMenuComponent implements OnInit {
 	}
 
 	logout(): void {
+		const userAuthenticationPath = this.currentUserService.getUserAuthenticationPage();
 		this.currentUserService.removeUserData();
 		this.socketService?.disconnectSocket();
 		this.websiteSettingsService.loadWebsiteSettings().subscribe(() => {
-			this.router.navigateByUrl('/auth');
+			this.router.navigateByUrl(userAuthenticationPath);
 		});
 	}
 

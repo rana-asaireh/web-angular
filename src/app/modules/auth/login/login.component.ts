@@ -1,4 +1,4 @@
-import { Component, OnInit, NgZone, OnDestroy } from '@angular/core';
+import { Component, OnInit, NgZone, OnDestroy, Input } from '@angular/core';
 import { AuthService } from '../auth.service';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -30,6 +30,7 @@ import { Subscription } from 'rxjs';
 	styleUrls: ['./login.component.scss'],
 })
 export class LoginComponent implements OnInit, OnDestroy {
+	@Input() adminView = false;
 	isLoading = false;
 	errorMsg = '';
 	returnUrl = '';
@@ -99,16 +100,15 @@ export class LoginComponent implements OnInit, OnDestroy {
 
 	loadLoginProviders(): void {
 		this.serviceProviderService.getPublicLoginProviders().subscribe((data: ActiveService[]) => {
-			const facebookProvider = data.find(provider => provider.name === LOGIN_PROVIDERS.FACEBOOK);
-			if (facebookProvider) {
-				this.loadFacebookScript(facebookProvider);
-			}
-
+			const isSeparateAdminLoginEnabled = this.websiteSettings.separate_users_login_enabled;
 			const ssoProvider = data.find(provider => provider.name === LOGIN_PROVIDERS.SSO);
 			if (ssoProvider) {
 				this.initializeSSO(ssoProvider);
 			}
 
+			if (this.activatedRoute.routeConfig?.path === 'saml') {
+				this.initSamlLogin();
+			}
 			if (this.activatedRoute.routeConfig?.path === 'uae-pass') {
 				const uaePassProvider = data.find(provider => provider.name === LOGIN_PROVIDERS.UAE_PASS);
 				if (uaePassProvider) {
@@ -116,13 +116,24 @@ export class LoginComponent implements OnInit, OnDestroy {
 				}
 			}
 
-			if (this.activatedRoute.routeConfig?.path === 'saml') {
-				this.initSamlLogin();
+			if (this.adminView) {
+				this.loginProviders = data.filter(provider => [LOGIN_PROVIDERS.SSO].includes(provider.name));
+			} else {
+				const facebookProvider = data.find(provider => provider.name === LOGIN_PROVIDERS.FACEBOOK);
+				if (facebookProvider) {
+					this.loadFacebookScript(facebookProvider);
+				}
+				this.uaePassLoginProvider = data.find(provider => provider.name === LOGIN_PROVIDERS.UAE_PASS);
+				this.loginProviders = this.isDefaultAuthVisible
+					? data.filter(provider => provider.name !== LOGIN_PROVIDERS.UAE_PASS)
+					: data.filter(provider => LOGIN_PROVIDERS.SSO === provider.name);
+
+				if (isSeparateAdminLoginEnabled) {
+					this.loginProviders = this.loginProviders.filter(
+						provider => ![LOGIN_PROVIDERS.SAML_SSO, LOGIN_PROVIDERS.SSO].includes(provider.name),
+					);
+				}
 			}
-			this.uaePassLoginProvider = data.find(provider => provider.name === LOGIN_PROVIDERS.UAE_PASS);
-			this.loginProviders = this.isDefaultAuthVisible
-				? data.filter(provider => provider.name !== LOGIN_PROVIDERS.UAE_PASS)
-				: data.filter(provider => LOGIN_PROVIDERS.SSO === provider.name);
 		});
 	}
 
@@ -244,7 +255,7 @@ export class LoginComponent implements OnInit, OnDestroy {
 		this.isLoading = true;
 		this.errorMsg = '';
 		loginData.uae_pass_token = this.uaePassAccessToken;
-		this.authService.login(loginData).subscribe(
+		this.authService[this.adminView ? 'adminLogin' : 'login'](loginData).subscribe(
 			(data: { userData: any; rememberMe: boolean }) => {
 				this.isLoading = false;
 				if (!this.checkMFA(data)) {

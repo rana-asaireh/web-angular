@@ -28,7 +28,7 @@ import {
 	MAX_FLOAT_LENGTH,
 	TEXT_INPUT_DEFAULT_MIN_MAX,
 } from '@shared/constants/inputs';
-import { generateDateObject } from '@shared/utilities/dates';
+import { NOW } from '@shared/constants/general';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 
 @Component({
@@ -430,8 +430,8 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			this.inputLength.value = !!this.inputData.validations?.min || !!this.inputData.validations?.max;
 			this.min.value = this.inputData.validations?.min || TEXT_INPUT_DEFAULT_MIN_MAX.min;
 			this.max.value = this.inputData.validations?.max || TEXT_INPUT_DEFAULT_MIN_MAX.max;
-			this.minDate.value = !!this.inputData.validations?.min;
-			this.maxDate.value = !!this.inputData.validations?.max;
+			this.minDate.value = this.inputData.validations?.min_date === NOW;
+			this.maxDate.value = this.inputData.validations?.max_date === NOW;
 			this.inputTypes.value = this.inputData.type || this.availableInputTypes[0];
 			this.inputPlaceHolder.value = this.inputData.placeholder;
 			this.inputLabel.value = this.inputData.label;
@@ -589,18 +589,6 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		return this.inputValues.controls[index] as FormGroup;
 	}
 
-	updateMinDate($event: any): void {
-		!$event.event.control.value
-			? this.formGroup.patchValue({ min: null })
-			: this.formGroup.patchValue({ min: generateDateObject(new Date()) });
-	}
-
-	updateMaxDate($event: any): void {
-		!$event.event.control.value
-			? this.formGroup.patchValue({ max: null })
-			: this.formGroup.patchValue({ max: generateDateObject(new Date()) });
-	}
-
 	multipleToggleUpdated(): void {
 		// reset Dependencies
 		if (this.formGroup.value.multiple) {
@@ -703,10 +691,8 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		this.selectedInputTypeValue = $event.id;
 		if ($event.id === INPUT_BUILDER_TYPES.DROPDOWN_VALUES) {
 			this.formGroup.addControl('dropdownValues', this.inputsGenerator.generateFormControl(this.dropdownValues));
-		} else {
-			this.formGroup.controls?.dropdownValues?.patchValue(null);
-			this.formGroup.controls?.dropdownValues?.clearValidators();
-			this.formGroup.controls?.dropdownValues?.updateValueAndValidity();
+		} else if (this.formGroup.contains('dropdownValues')) {
+			this.formGroup.removeControl('dropdownValues');
 		}
 
 		this.initShowFilterAsInput();

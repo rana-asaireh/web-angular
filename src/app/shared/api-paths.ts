@@ -18,6 +18,7 @@ export const apiPaths = {
 	},
 	auth: {
 		login: environment.apiPath + '/auth/login/',
+		adminLogin: environment.apiPath + '/auth/admin/',
 		getCryptoSettings: environment.apiPath + '/auth/public-key',
 		forgetPassword: environment.apiPath + '/users/forget-password/',
 		restPassword: environment.apiPath + '/users/{id}/reset-password?token={token}',
@@ -828,10 +829,10 @@ export const apiPaths = {
 		DelayedVacancies: `${environment.apiPath}/dashboard/delayed-vacancies`,
 		AverageNumber: `${environment.apiPath}/dashboard/average-number`,
 		JobAnalysis: `${environment.apiPath}/dashboard/job-analysis`,
-		getRjectedOffers: `${environment.apiPath}/dashboard/rejected-offers`,
+		getRjectedOffers: `${environment.apiPath}/dashboard/offers`,
 		exportJobPostDetailsToExcel: `${environment.apiPath}/dashboard/export-job-post-details/{status}`,
 		exportApplicationsDetailsToExcel: `${environment.apiPath}/dashboard/export-job-applications-details`,
-		exportRjectedOffersToExcel: `${environment.apiPath}/dashboard/export-rejected-offers`,
+		exportRjectedOffersToExcel: `${environment.apiPath}/dashboard/export-offers`,
 	},
 	languages: {
 		getAvailableLanguages: `${environment.apiPath}/dictionary-languages`,

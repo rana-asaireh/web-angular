@@ -60,8 +60,8 @@
 			<span class="separator font-weight-normal opacity-2">|</span>
 			<ng-template ngbNavContent>
 				<hyr-application-rating
-					*ngIf="profileFields"
-					[profileFields]="profileFields"
+					*ngIf="application?.jobseeker"
+					[profileFields]="application.jobseeker"
 					(ratingSubmitted)="emitRefreshApplicant()"
 				></hyr-application-rating>
 			</ng-template>

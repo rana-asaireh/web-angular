@@ -4,6 +4,7 @@ import { Dependency, DynamicInput } from '@shared/models/dynamic-input.model';
 import { snakeCase } from '@shared/utilities/string';
 import { isNotNullable } from '@shared/utilities/object';
 import { INPUT_BUILDER_TYPES, INPUT_DEPENDENCY_ACTIONS, INPUT_DEPENDENCY_CONDITIONS } from '@shared/constants/inputs';
+import { NOW } from '@shared/constants/general';
 
 @Injectable({
 	providedIn: 'root',
@@ -53,6 +54,8 @@ export class InputBuilderService {
 					minAge: formValues.is_birth_date ? formValues.minAge : '',
 				}),
 				pattern: formValues.pattern || '',
+				...(formValues.max_date && { max_date: NOW }),
+				...(formValues.min_date && { min_date: NOW }),
 			},
 			config: {
 				...(isNotNullable(inputData) && { ...inputData?.config }),
