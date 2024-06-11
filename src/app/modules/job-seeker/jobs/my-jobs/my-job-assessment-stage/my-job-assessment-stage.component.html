@@ -45,7 +45,7 @@
 	</div>
 	<div *ngIf="submission?.status === SUBMISSION_STATUS.PENDING" class="ml-auto d-flex flex-wrap gap-1 w-lg-100">
 		<hyr-button
-			type="btn-pink-light"
+			type="btn-secondary"
 			label="talent_acquisition.reject"
 			(clicked)="rejectAssessment()"
 			[block]="true"
@@ -53,7 +53,6 @@
 		></hyr-button>
 
 		<hyr-button
-			type="btn-green-light"
 			label="talent_acquisition.accept"
 			(clicked)="acceptAssessment()"
 			[block]="true"
