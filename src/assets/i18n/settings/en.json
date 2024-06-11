@@ -1124,6 +1124,7 @@
         "city": "City",
         "candidate_nationality": "Candidate Nationality",
         "organization_structure": "Organization Structure",
+        "name": "Name",
         "add_benefits_list": "Add Benefits/Deductions List",
         "benefits_list": "Benefits/Deductions List",
         "add_new_benefit": "Add New Benefit",

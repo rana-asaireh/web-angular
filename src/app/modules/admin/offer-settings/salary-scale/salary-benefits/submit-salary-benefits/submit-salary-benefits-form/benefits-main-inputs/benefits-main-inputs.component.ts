@@ -9,8 +9,9 @@ import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { ScaleLevel } from '@shared/models/salary-scale';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants/inputs';
+import { DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { HIDDEN_FIELDS } from '@shared/constants/general';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
 
 @Component({
 	selector: 'hyr-benefits-main-inputs',
@@ -43,6 +44,15 @@ export class BenefitsMainInputsComponent implements OnInit, OnChanges {
 			isSearchable: true,
 		},
 	});
+
+	name: DynamicInput = {
+		key: 'name',
+		label: 'settings.offer_settings.name',
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+		validations: {
+			exists: true,
+		},
+	};
 	/* orgStructure = new Dropdown({
 		key: 'org_structure',
 		label: 'settings.offer_settings.organization_structure',
@@ -147,6 +157,7 @@ export class BenefitsMainInputsComponent implements OnInit, OnChanges {
 				return item._id;
 			});
 			// this.orgStructure.value = this.benefitDetails.organization_structure?._id;
+			this.name.answer = [this.benefitDetails.name];
 		}
 
 		this.formGroup.addControl(
