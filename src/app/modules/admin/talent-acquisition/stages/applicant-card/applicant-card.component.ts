@@ -72,9 +72,9 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.isSuperAdmin = this.currentUserService.isSuperAdmin();
 		this.isSiteEmployer = this.currentUserService.isSiteEmployer();
-		this.canViewInternalDatabaseDetails =
-			this.currentUserService.hasPermission(ADMIN_ROLES.INTERNAL_DATABASE_VIEW_DETAILS) ||
-			this.currentUserService.hasPermission(ADMIN_ROLES.INTERNAL_DATABASE_EDIT_DETAILS);
+		this.canViewInternalDatabaseDetails = this.currentUserService.hasPermission(
+			ADMIN_ROLES.INTERNAL_DATABASE_VIEW_DETAILS,
+		);
 		this.formGroup.addControl('selectApplicant', this.inputsGenerator.generateFormControl(this.selectApplicant));
 		this.formatTags(this.applicantData.jobseeker?.tags);
 		this.setCurrentStage();
