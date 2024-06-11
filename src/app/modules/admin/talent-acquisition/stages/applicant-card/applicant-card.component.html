@@ -34,6 +34,7 @@
 						[applicantData]="applicantData.jobseeker"
 						[currentLanguage]="currentLanguage"
 						[showJobTitle]="showJobTitle"
+						[uploadedByAgency]="applicantData.uploaded_by_agency"
 						*ngIf="applicantData.jobseeker"
 						(click)="openApplication()"
 					>
@@ -212,6 +213,7 @@
 				<div
 					class="d-flex justify-content-between align-items-center border-top border-bottom p-3 cursor-pointer"
 					(click)="collapse.toggle()"
+					*ngIf="canViewInternalDatabaseDetails"
 				>
 					<div class="font-weight-bold text-color">
 						{{ 'candidate_search.internal_database_fields' | translate }}

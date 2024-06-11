@@ -173,7 +173,7 @@
     "approved": "Approved",
     "rejected": "Rejected",
     "pending_v2": "Pending",
-    "on_hold_v2":"On hold",
+    "on_hold_v3":"On Hold",
     "cancelled_v2":"Cancelled",
     "jobs_requisition_time_calculation":"jobs & requisition time calculation",
     "single_jobs":"Single Jobs",

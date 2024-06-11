@@ -25,12 +25,12 @@
 					buttonsToShow="besideBackButton"
 					[isLoading]="isLoading"
 					[jobId]="jobId"
-					[jobQuestionnaireId]="jobDetails?.questionnaire?._id"
+					[jobQuestionnaires]="jobDetails?.questionnaires"
 					[scoringCriteriaClone]="jobDetails.scoring_criteria_clone"
 					[activeStage]="activeStage"
 					(cvUploaded)="cvUploaded($event)"
 					(bulkFeedbackSubmitted)="bulkFeedbackSubmitted($event)"
-					(questionnaireFilterSubmitted)="questionnaireFilterSubmitted($event)"
+					(questionnaireFilterSubmitted)="questionnairesFilterSubmitted($event)"
 					(sortApplicantsClicked)="sortApplicantsClicked($event)"
 					(sortingCriteriaUpdated)="getJobDetails(jobId)"
 					[stagesList]="stagesList"
@@ -71,12 +71,12 @@
 							[isLoading]="isLoading"
 							buttonsToShow="besideSearchAndFilter"
 							[jobId]="jobId"
-							[jobQuestionnaireId]="jobDetails.questionnaire?._id"
+							[jobQuestionnaires]="jobDetails.questionnaires"
 							[scoringCriteriaClone]="jobDetails.scoring_criteria_clone"
 							[activeStage]="activeStage"
 							(cvUploaded)="cvUploaded($event)"
 							(bulkFeedbackSubmitted)="bulkFeedbackSubmitted($event)"
-							(questionnaireFilterSubmitted)="questionnaireFilterSubmitted($event)"
+							(questionnaireFilterSubmitted)="questionnairesFilterSubmitted($event)"
 							(sortApplicantsClicked)="sortApplicantsClicked($event)"
 							(sortingCriteriaUpdated)="getJobDetails(jobId)"
 							[stagesList]="stagesList"
@@ -109,12 +109,12 @@
 				[isLoading]="isLoading"
 				buttonsToShow="topBarButtons"
 				[jobId]="jobId"
-				[jobQuestionnaireId]="jobDetails?.questionnaire?._id"
+				[jobQuestionnaires]="jobDetails?.questionnaires"
 				[scoringCriteriaClone]="jobDetails.scoring_criteria_clone"
 				[activeStage]="activeStage"
 				(cvUploaded)="cvUploaded($event)"
 				(bulkFeedbackSubmitted)="bulkFeedbackSubmitted($event)"
-				(questionnaireFilterSubmitted)="questionnaireFilterSubmitted($event)"
+				(questionnaireFilterSubmitted)="questionnairesFilterSubmitted($event)"
 				(sortApplicantsClicked)="sortApplicantsClicked($event)"
 				(sortingCriteriaUpdated)="getJobDetails(jobId)"
 				[stagesList]="stagesList"
@@ -123,23 +123,28 @@
 				class="w-lg-100"
 			></hyr-applicants-top-bar>
 		</div>
-		<div class="bg-white p-4 mb-3" *ngIf="questionnaireFilters?.filters?.length">
-			<div class="d-flex flex-wrap bg-primary-20 p-3 gap-1 mb-3 rounded-lg">
-				<p class="m-0 font-weight-bolder">
-					{{ 'settings.job_questions.job_questionnaire_name_v1' | translate }}:
-				</p>
-				<p class="m-0">{{ questionnaireFilters?.name }}</p>
-			</div>
-			<div class="d-flex flex-column flex-wrap gap-2">
-				<div *ngFor="let filter of questionnaireFilters?.filters">
-					<h6 class="font-weight-bolder">{{ filter.label }}</h6>
-					<div class="d-flex">
-						<span *ngFor="let questionAnswer of filter?.answer; let first = first"
-							><span *ngIf="!first">, </span> {{ questionAnswer }}
-						</span>
+		<div class="d-flex flex-column row-gap-3 bg-white p-4 mb-3" *ngIf="isShowQuestionnairesFilters">
+			<ng-container *ngFor="let questionnaire of questionnairesFilters">
+				<div *ngIf="questionnaire.filters.length">
+					<div class="d-flex flex-wrap bg-primary-20 p-3 gap-1 mb-3 rounded-lg">
+						<p class="m-0 font-weight-bolder">
+							{{ 'settings.job_questions.job_questionnaire_name_v1' | translate }}:
+						</p>
+						<p class="m-0">{{ questionnaire?.name }}</p>
+					</div>
+					<div class="d-flex flex-wrap gap-2">
+						<div
+							*ngFor="let filter of questionnaire?.filters"
+							class="d-flex flex-wrap align-items-center bg-primary-100 rounded p-2"
+						>
+							<div class="font-weight-bolder mr-1">{{ filter.label }}:</div>
+							<div class="d-flex" *ngIf="filter.answer">
+								{{ filter.answer.join('others.comma_v3' | translate) }}
+							</div>
+						</div>
 					</div>
 				</div>
-			</div>
+			</ng-container>
 		</div>
 		<hyr-applicant-card
 			[interviewStage]="interviewStage"
@@ -159,20 +164,34 @@
 			[noResultsFound]="!applicantsList?.totalDocs"
 			wraperClasses="min-vh-100"
 		></hyr-no-results-found>
-		<div class="row justify-content-between" *ngIf="applicantsList && applicantsList.totalPages > 1">
-			<hyr-dynamic-input-painter
-				class="d-flex align-items-start justify-content-start ml-3 mt-4"
-				[formGroup]="formGroup"
-				[inputData]="numberOfApplications"
-				(dropDownChanged)="numberOfApplicationsToShow($event)"
-			></hyr-dynamic-input-painter>
-			<hyr-pagination
-				class="d-flex align-items-end justify-content-end flex-fill"
-				(valueChange)="changePage($event)"
-				[page]="paginationService.pagination.page"
-				[collectionSize]="paginationService.pagination.collectionSize"
-				[pageSize]="paginationService.pagination.pageSize"
-			></hyr-pagination>
-		</div>
+		<hyr-primary-card-wrapper
+			[showHeader]="false"
+			[ngClass]="[
+				paginationService.pagination.collectionSize > paginationService.pagination.pageSize
+					? 'sticky-bottom'
+					: ''
+			]"
+		>
+			<ng-template #itemTemplate>
+				<div
+					class="row justify-content-end justify-content-sm-between mt-n4"
+					*ngIf="applicantsList && applicantsList.totalPages > 1"
+				>
+					<hyr-dynamic-input-painter
+						class="d-flex align-items-start justify-content-start ml-3 mt-4"
+						[formGroup]="formGroup"
+						[inputData]="numberOfApplications"
+						(dropDownChanged)="numberOfApplicationsToShow($event)"
+					></hyr-dynamic-input-painter>
+					<hyr-pagination
+						class="d-flex align-items-end justify-content-end flex-fill"
+						(valueChange)="changePage($event)"
+						[page]="paginationService.pagination.page"
+						[collectionSize]="paginationService.pagination.collectionSize"
+						[pageSize]="paginationService.pagination.pageSize"
+					></hyr-pagination>
+				</div>
+			</ng-template>
+		</hyr-primary-card-wrapper>
 	</div>
 </div>

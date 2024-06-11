@@ -14,7 +14,7 @@
 		>
 			{{ applicantData?.full_name || applicantData.first_name + ' ' + applicantData.last_name }}
 		</span>
-		<span *ngIf="showJobTitle && currentCompany">
+		<span *ngIf="showJobTitle && currentCompany.job">
 			{{ currentCompany.job }}
 		</span>
 		<span *ngIf="applicantData?.sector_experience">
@@ -33,6 +33,10 @@
 		<span *ngIf="applicantData.blacklisted" class="text-danger">
 			{{ 'talent_acquisition.blacklisted' | translate }}
 		</span>
-		<hyr-user-tag [profile]="applicantData"> </hyr-user-tag>
+		<hyr-user-tag [profile]="applicantData" *ngIf="!applicantData.completed || applicantData?.uploaded_by">
+		</hyr-user-tag>
+		<span class="text-primary bg-primary-100 fit-width-content p-2 rounded fs-14" *ngIf="uploadedByAgency">
+			{{ 'job_seeker.agency' | translate }} - {{ uploadedByAgency?.name }}
+		</span>
 	</div>
 </div>

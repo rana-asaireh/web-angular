@@ -40,6 +40,7 @@ export interface CalculatedBenefitsResponse {
 
 export interface CalculatedBenefits {
 	_id: string | null;
+	name: string;
 	benefits: CalculatedBenefit[];
 	sum: number;
 }

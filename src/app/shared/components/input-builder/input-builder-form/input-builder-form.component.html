@@ -1,7 +1,18 @@
 <form [formGroup]="formGroup">
 	<div class="d-flex flex-column gap-3">
-		<!-- type -->
-		<div *ngIf="inputTypes.options?.length && !hideMainFields">
+		<div class="d-flex flex-column" *ngIf="inputTypes.options?.length && !hideMainFields">
+			<div class="d-flex justify-content-between pb-2">
+				<span class="align-self-center text-capitalize"
+					>{{ 'settings.form_builder.input_type' | translate
+					}}<span [ngbTooltip]="'validation.is_required' | translate" class="text-danger fs-13">*</span></span
+				>
+				<hyr-form-input
+					*ngIf="isSensitiveCheckboxShown"
+					[input]="isSensitiveDataCheckbox"
+					[form]="formGroup"
+					(checkboxUpdated)="isSensitiveDataUpdated()"
+				></hyr-form-input>
+			</div>
 			<hyr-form-input
 				[form]="formGroup"
 				[input]="inputTypes"
@@ -106,12 +117,10 @@
 							<hyr-dynamic-input-painter
 								[formGroup]="formGroup"
 								[inputData]="minDate"
-								(checkboxUpdated)="updateMinDate($event)"
 							></hyr-dynamic-input-painter>
 							<hyr-dynamic-input-painter
 								[formGroup]="formGroup"
 								[inputData]="maxDate"
-								(checkboxUpdated)="updateMaxDate($event)"
 							></hyr-dynamic-input-painter>
 						</ng-container>
 

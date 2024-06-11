@@ -19,7 +19,7 @@ import {
 	INPUT_DEPENDENCY_ACTIONS,
 	INPUT_DEPENDENCY_CONDITIONS,
 } from '@shared/constants/inputs';
-import { COMPOSITE, FORM_STATUS } from '@shared/constants/general';
+import { COMPOSITE, FORM_STATUS, NOW } from '@shared/constants/general';
 import { isNotNullable } from '@shared/utilities/object';
 import { Item } from '@shared/models/dropdown-values.model';
 
@@ -700,6 +700,13 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 				otherFieldToBeEqualedValue = otherFieldToBeEqualedControl?.value[otherFieldToBeEqualed[0].field.key];
 			}
 
+			if (fieldData.inputType === INPUT_BUILDER_TYPES.DATE) {
+				const today = yearMonthDay(generateDateObject(new Date()));
+				dependency.affecting_field_value = dependency.affecting_field_value.map((item: string) => {
+					return item === NOW ? today : item;
+				});
+			}
+
 			// for multiple checkbox case
 			if (fieldData.checkboxTargetValue && fieldData.value && dependency.affecting_field_value) {
 				applyCheckboxAction = this.isThereSharedElements(
@@ -712,7 +719,6 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 			if (otherFieldToBeEqualedValue?.year) {
 				otherFieldToBeEqualedValue = yearMonthDay(otherFieldToBeEqualedValue);
 			}
-
 			if (this.registrationFormStep && targetFieldIndex && targetFieldIndex[0]) {
 				// get current affecting field value
 				let affectingFieldTargetValue: string | string[] | null = null;
@@ -753,7 +759,6 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 						applyCheckboxAction &&
 						fieldData.checkboxTargetValue) ||
 					(dependency.condition === INPUT_DEPENDENCY_CONDITIONS.HAS_VALUE && affectingFieldTargetValue);
-
 				// check if can n't apply affecting field action on affected field
 				const canNotApplyAction =
 					(dependency.condition === INPUT_DEPENDENCY_CONDITIONS.TWO_INPUTS_EQUALS_VALUE &&
@@ -1002,11 +1007,17 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 								}
 								sectionFieldControl.forEach((fieldControl: any, index: number) => {
 									if (fieldData.mainCompositeFieldIndex === index) {
+										const affectedFieldValue =
+											registrationFormField?.type === INPUT_BUILDER_TYPES.SINGLE_CHOICES
+												? registrationFormField?.options?.find(
+														item => item._id === dependency.affected_field_value,
+												  )?.option
+												: dependency.affected_field_value;
 										fieldControl?.patchValue({
 											// if subFieldIndex > -1 then field in composite
 											[targetFieldIndex[0].subFieldIndex > -1
 												? targetFieldIndex[0].subField.key
-												: targetFieldIndex[0].field.key]: dependency.affected_field_value,
+												: targetFieldIndex[0].field.key]: affectedFieldValue,
 										});
 									}
 								});

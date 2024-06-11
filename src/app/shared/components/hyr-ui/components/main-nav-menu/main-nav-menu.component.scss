@@ -1,4 +1,5 @@
 @import 'src/app/styles/variables.scss';
+@import 'helpers/backgrounds';
 :host-context([dir='rtl']) {
 	.toggle {
 		right: inherit !important;
@@ -109,7 +110,7 @@
 	&:hover,
 	&.active {
 		color: var(--primary) !important;
-		background-color: var(--primary-300);
+		@extend .bg-primary-300;
 		border-radius: $border-radius-md;
 	}
 }

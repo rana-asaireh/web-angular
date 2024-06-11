@@ -422,6 +422,18 @@ export class SettingsFormComponent implements OnInit {
 			switchSize: 'sm',
 		},
 	};
+	enableSeparateLoginPage: DynamicInput = {
+		key: 'separate_users_login_enabled',
+		label: 'technical_settings.separate_users_login',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
 	showFullJobDetails: DynamicInput = {
 		key: 'show_full_job_details',
 		label: 'technical_settings.show_full_job_details',
@@ -850,6 +862,19 @@ export class SettingsFormComponent implements OnInit {
 	enableVisibilityOfOrganizationStructure: DynamicInput = {
 		key: 'show_org_structure_unit',
 		label: 'technical_settings.enable_visibility_of_organization_structure_units',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+
+	enableForceSeparatedLoginPageForAdmin: DynamicInput = {
+		key: 'separate_users_login_enabled',
+		label: 'technical_settings.separate_users_login',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		value: false,
 		config: {
@@ -1476,6 +1501,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.company_website = websiteSettings.company_website;
 			formValue.enable_salary_range = websiteSettings.enable_salary_range;
 			formValue.show_org_structure_unit = websiteSettings.show_org_structure_unit;
+			formValue.separate_users_login_enabled = websiteSettings.separate_users_login_enabled;
 			formValue.allow_skip_evaluation_question = websiteSettings.allow_skip_evaluation_question;
 			formValue.number_of_vacancies = websiteSettings.number_of_vacancies;
 			formValue.token_expiry_time = websiteSettings.token_expiry_time;
@@ -1828,6 +1854,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_salary_range: this.formGroup.value.enable_salary_range,
 				hide_salary_scale: this.formGroup.value.hide_salary_scale,
 				show_org_structure_unit: this.formGroup.value.show_org_structure_unit,
+				separate_users_login_enabled: this.formGroup.value.separate_users_login_enabled,
 				notify_candidate: this.formGroup.value.notify_candidate,
 				enable_contract_type: this.formGroup.value.enable_contract_type,
 				edit_job_on_publish: !!this.formGroup.value.edit_job_on_publish,

@@ -123,6 +123,7 @@ export interface CheckListItem {
 	custom_emails?: CustomEmail[];
 	is_exportable?: boolean;
 	salary_scale_units?: SalaryRangeUnit[];
+	is_sensitive_data?: boolean;
 }
 
 export interface ActionCategory {

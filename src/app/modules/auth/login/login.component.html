@@ -5,9 +5,9 @@
 				<h1 class="font-weight-bolder fs-48 w-100 auth-header">{{ 'login.hi' | translate }}</h1>
 				<h1 class="font-weight-bolder fs-48 auth-header">
 					{{ 'login.welcome_bake' | translate }}
-					<span class="text-primary">{{ 'login.hyrdd' | translate }}</span>
+					<span class="text-primary">{{ websiteSettings.company_name }}</span>
 				</h1>
-				<span class="fs-18 mt-3 w-100" *ngIf="isDefaultAuthVisible">
+				<span class="fs-18 mt-3 w-100" *ngIf="isDefaultAuthVisible && !adminView">
 					{{ 'login.login_note' | translate }}
 					<span
 						[routerLink]="

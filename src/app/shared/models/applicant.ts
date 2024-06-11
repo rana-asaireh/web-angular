@@ -223,7 +223,7 @@ export interface Applicant {
 	by?: any[];
 	uploaded_by?: UploadedBy;
 	rank?: number;
-	questionnaire: JobQuestionsGroup;
+	questionnaires: JobQuestionsGroup[];
 	selected?: boolean;
 	interview_slot?: Slot | string;
 	interview?: { _id: string; interviewers: InterviewerInfo[] };
@@ -243,6 +243,8 @@ export interface Applicant {
 	matching_score?: number;
 	next_application?: string;
 	previous_application?: string;
+	interviews?: InterviewGETModel[];
+	documents?: ApplicantDocument[];
 }
 
 export interface UploadedBy {

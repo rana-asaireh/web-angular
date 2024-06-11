@@ -1,12 +1,29 @@
-<div class="d-flex flex-column">
+<div class="d-flex flex-column vh-100">
 	<div class="d-flex justify-content-end p-3">
 		<hyr-button label="talent_acquisition.download" classes="btn-primary" (clicked)="downloadFile()"> </hyr-button>
 	</div>
 
-	<div [ngClass]="{ 'd-flex justify-content-center align-items-center': !documentLoaded }">
-		<div class="spinner-border text-primary position-absolute" role="status" *ngIf="!documentLoaded">
+	<div class="d-flex justify-content-center align-items-center vh-100" *ngIf="!documentLoaded">
+		<div class="spinner-border text-primary position-absolute" role="status">
 			<span class="sr-only">{{ 'others.loading' | translate }}</span>
 		</div>
-		<ngx-doc-viewer class="vh-100" [url]="fileUrl" viewer="google" (loaded)="onDocumentLoaded()"></ngx-doc-viewer>
 	</div>
+
+	<ngx-doc-viewer
+		*ngIf="type === 'other'"
+		[url]="fileUrl"
+		[viewer]="viewer"
+		(loaded)="onDocumentLoaded()"
+		class="vh-100"
+		[ngClass]="[!documentLoaded ? 'd-none' : '']"
+	></ngx-doc-viewer>
+
+	<pdf-viewer
+		*ngIf="type === 'PDF'"
+		[src]="fileUrl"
+		[original-size]="true"
+		[render-text]="true"
+		(after-load-complete)="onDocumentLoaded()"
+		[ngClass]="[documentLoaded ? 'vh-100' : '']"
+	></pdf-viewer>
 </div>

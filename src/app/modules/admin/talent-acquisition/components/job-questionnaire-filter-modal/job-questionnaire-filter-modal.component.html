@@ -5,24 +5,15 @@
 	[submitButtonIsDisabled]="isLoading"
 >
 	<ng-template #itemTemplate>
-		<div class="d-flex justify-content-center align-items-center h-100 w-100" *ngIf="isLoading">
+		<div class="d-flex justify-content-center align-items-center h-100 w-100 pt-3" *ngIf="isLoading">
 			<hyr-primary-spinner size="spinner-lg"></hyr-primary-spinner>
 		</div>
-		<div class="d-flex flex-column border-bottom pb-3" *ngIf="!isLoading">
-			<div>{{ 'settings.job_questions.job_questionnaire_name_v1' | translate }}</div>
-			<div class="font-weight-bolder">
-				{{ questionnaireName }}
-			</div>
-		</div>
-		<form class="d-flex flex-column" [formGroup]="formGroup">
-			<div class="d-flex flex-column mt-3" *ngFor="let input of questionsList; index as i">
-				<hyr-dynamic-input-painter
-					[formGroup]="formGroup"
-					[inputData]="input"
-					[showComment]="false"
-				></hyr-dynamic-input-painter>
-			</div>
-		</form>
+		<hyr-questionnaires
+			*ngIf="!isLoading && questionnaires"
+			[questionnaires]="questionnaires"
+			[isShowQuestionComment]="false"
+			[formGroup]="formGroup"
+		></hyr-questionnaires>
 	</ng-template>
 	<ng-template #buttonsTemplate>
 		<hyr-button

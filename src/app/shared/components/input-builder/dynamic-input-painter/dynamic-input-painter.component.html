@@ -53,9 +53,6 @@
 	[size]="size"
 	(dropdownValueAssignedOnLoad)="dropdownValueAssignedOnLoadUpdated($event, inputData)"
 ></hyr-dropdown-values-renderer>
-<hyr-form-input
-	[input]="comment"
-	[form]="formGroup"
-	*ngIf="isCommentBoxShown && showComment"
-	[size]="size"
-></hyr-form-input>
+<div class="mt-2" *ngIf="isCommentBoxShown && showComment">
+	<hyr-form-input [input]="comment" [form]="formGroup" [size]="size"></hyr-form-input>
+</div>

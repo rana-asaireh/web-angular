@@ -61,7 +61,7 @@ export class JobPostNominationFormComponent implements OnInit, OnChanges {
 		this.nominatedCandidatesFormArray.push(formGroup);
 	}
 
-	removeNominateCandidateForm(index: number): void {
+	removeNominatedCandidateForm(index: number): void {
 		const modal = this.modalService.open(ModalComponent, { centered: true });
 		modal.componentInstance.body = this.translateService.instant('man_power_plan.remove_nominee_confirmation');
 		modal.componentInstance.header = this.translateService.instant('settings.dropdown_values.delete');
