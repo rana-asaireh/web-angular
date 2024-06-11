@@ -31,6 +31,7 @@ import { USER_TYPES } from '@shared/constants/users';
 import { Location } from '@angular/common';
 import { ProfileSchemaService } from '@v2/profile-v2/schemas/profile-schema.service';
 import { SchemaUtilsType } from '@shared/models/profile-schema-builder.model';
+import { ADMIN_ROLES } from '@shared/constants/roles';
 @Component({
 	selector: 'hyr-profile-v2',
 	templateUrl: './profile-v2.component.html',
@@ -168,7 +169,9 @@ export class ProfileV2Component implements OnInit {
 				this.getRegistrationFormDetails(result.registration_form._id);
 			}
 			this.applicantObject = this.generateApplicantObject(this.profile);
-			this.canShowInternalDatabaseSection = !!this.websiteSettings.internal_database;
+			this.canShowInternalDatabaseSection =
+				!!this.websiteSettings.internal_database &&
+				this.currentUser.hasPermission(ADMIN_ROLES.INTERNAL_DATABASE_VIEW_DETAILS);
 		});
 	}
 

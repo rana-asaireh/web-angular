@@ -74,9 +74,9 @@ export class CandidateCardComponent implements OnInit {
 		this.currentExperience =
 			this.profile?.work_experiences?.find((item: any) => item.default) ??
 			this.profile?.work_experiences?.find((item: any) => item.currently_working);
-		this.canViewInternalDatabaseDetails =
-			this.currentUserService.hasPermission(ADMIN_ROLES.INTERNAL_DATABASE_VIEW_DETAILS) ||
-			this.currentUserService.hasPermission(ADMIN_ROLES.INTERNAL_DATABASE_EDIT_DETAILS);
+		this.canViewInternalDatabaseDetails = this.currentUserService.hasPermission(
+			ADMIN_ROLES.INTERNAL_DATABASE_VIEW_DETAILS,
+		);
 		const latestPosition = this.profile?.internal_database_fields?.additional_info?.latest_position;
 		if (latestPosition) {
 			this.currentExperience = { ...this.currentExperience, job: latestPosition } as WorkExperience;
