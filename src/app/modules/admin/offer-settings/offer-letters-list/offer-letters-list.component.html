@@ -54,8 +54,9 @@
 
 	<hyr-pagination
 		*ngIf="offerLettersList"
-		class="d-flex align-items-end justify-content-end text-capitalize"
+		classes="d-flex align-items-end justify-content-end text-capitalize m-1"
 		(valueChange)="changePage($event)"
+		[isSticky]="true"
 		[page]="paginationService.pagination.page"
 		[collectionSize]="paginationService.pagination.collectionSize"
 		[pageSize]="paginationService.pagination.pageSize"

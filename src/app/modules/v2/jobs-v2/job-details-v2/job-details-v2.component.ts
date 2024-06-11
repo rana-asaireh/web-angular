@@ -85,6 +85,7 @@ export class JobDetailsV2Component implements OnInit {
 	JOB_STATUS = JOB_STATUS;
 	daysToClose = -1;
 	agencies = '';
+	isRecruiter = false;
 
 	init(): void {
 		this.canShowDetails =
@@ -94,7 +95,7 @@ export class JobDetailsV2Component implements OnInit {
 			this.currentUserService.isSiteEmployer();
 
 		this.isJobSeeker = this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER;
-
+		this.isRecruiter = this.currentUserService.isRecruiter();
 		this.websiteSettingsData = this.websiteSettingsService.getWebsiteSettings();
 		this.isAllShareOptionsOff = this.websiteSettingsService.isAllSharingOptionsOff();
 		this.canShowJobStatus =
@@ -304,11 +305,7 @@ export class JobDetailsV2Component implements OnInit {
 				return;
 			}
 			// if questionnaire answer required
-			if (
-				this.jobDetails.questionnaire &&
-				this.jobDetails.questionnaire._id &&
-				!this.jobDetails.questionnaire.deleted
-			) {
+			if (this.jobDetails?.questionnaires?.filter(({ deleted }) => !deleted)?.length) {
 				this.openQuestionModal();
 			} else {
 				this.openConfirmationModal();
@@ -346,17 +343,20 @@ export class JobDetailsV2Component implements OnInit {
 			backdrop: 'static',
 		});
 
-		this.inputBuilderModalReference.componentInstance.questionnaireId = this.jobDetails.questionnaire._id;
+		this.inputBuilderModalReference.componentInstance.questionnaires = this.jobDetails.questionnaires;
 		this.inputBuilderModalReference.result.then(
-			(questionnaireAnswers: DynamicInput) => {
-				this.sendApplyRequest(questionnaireAnswers);
+			questionnairesAnswers => {
+				this.sendApplyRequest(questionnairesAnswers);
 			},
 			() => {},
 		);
 	}
 
-	sendApplyRequest(questionnaireAnswers: DynamicInput | null = null): void {
-		this.jobSeekerJobsService.applyForJob(this.jobId, questionnaireAnswers).subscribe(
+	sendApplyRequest(
+		questionnairesAnswers: { _id: string; name: string; questions: DynamicInput[] }[] | null = null,
+	): void {
+		this.isLoading = true;
+		this.jobSeekerJobsService.applyForJob(this.jobId, questionnairesAnswers).subscribe(
 			() => {
 				this.jobDetails.applied = true;
 				this.isLoading = false;
@@ -390,7 +390,10 @@ export class JobDetailsV2Component implements OnInit {
 		}
 
 		// check for hidden field
-		return !(this.jobDetails?.hidden_fields && this.jobDetails.hidden_fields[item.label] === false);
+		return (
+			this.canShowDetails ||
+			!(this.jobDetails?.hidden_fields && this.jobDetails.hidden_fields[item.label] === false)
+		);
 	}
 
 	// formatDropDownList(): void {

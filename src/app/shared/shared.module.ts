@@ -163,6 +163,8 @@ import { loaderSpinnerComponent } from './components/spinners/loader-spinner/loa
 import { CapitalizeFirstLetterPipe } from './pipes/capitalize-first-letter.pipe';
 import { SelectSuggestedDatesComponent } from './components/hyr-ui/components/select-suggested-dates/select-suggested-dates.component';
 import { ExportableTableComponent } from './components/hyr-ui/components/exportable-table/exportable-table.component';
+import { QuestionnairesComponent } from './components/hyr-ui/components/questionnaires/questionnaires.component';
+import { PdfViewerModule } from 'ng2-pdf-viewer';
 const components = [
 	LazyLoadingTemplateComponent,
 	ScrollLazyLoadingComponent,
@@ -315,6 +317,7 @@ const components = [
 	SelectSuggestedDatesComponent,
 	ExportableTableComponent,
 	CapitalizeFirstLetterPipe,
+	QuestionnairesComponent,
 ];
 
 @NgModule({
@@ -336,6 +339,7 @@ const components = [
 		NgbCollapseModule,
 		AngularSignaturePadModule,
 		NgxDocViewerModule,
+		PdfViewerModule,
 	],
 	providers: [NgbActiveModal, NgbAlert, FullNamePipe, ReverseArrayPipe, JoinArrayPipe, ConvertScorePipe],
 	exports: [...components, TranslateModule, SafeHtmlPipe],

@@ -344,6 +344,7 @@
         "Hiring Sources":"Hiring Sources",
         "Expected monthly salary (USD)":"Expected monthly salary (USD)",
         "cover_picture":"Cover Picture",
-        "offer_benefits_exported": "Exported offer Benefits"
+        "offer_benefits_exported": "Exported offer Benefits",
+        "country_of_issue": "Country Of Issue"
     }
 }

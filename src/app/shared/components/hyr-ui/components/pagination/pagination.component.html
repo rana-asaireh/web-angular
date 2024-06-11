@@ -1,32 +1,50 @@
-<div class="hyr-pagination mt-3">
-	<ngb-pagination
-		(pageChange)="pageChange($event)"
-		[pageSize]="pageSize"
-		[collectionSize]="collectionSize"
-		[(page)]="page"
-		[hidden]="!!!(collectionSize > pageSize)"
-		aria-label="Custom pagination"
-		[maxSize]="
-			window.innerWidth <= BREAK_POINTS.lg ? (window.innerWidth <= BREAK_POINTS.md ? 3 : 5) : DEFAULT_MAX_SIZE
-		"
-		[size]="size"
-		[rotate]="true"
-	>
-		<ng-template ngbPaginationPrevious
-			><span class="d-none d-lg-block">{{ 'others.previous' | translate }}</span>
-			<span
-				[ngClass]="document.dir === 'ltr' ? 'ri-arrow-left-s-line' : 'ri-arrow-right-s-line'"
-				class="d-lg-none"
-			></span
-		></ng-template>
-		<ng-template ngbPaginationNext
-			><span class="d-none d-lg-block">{{ 'others.next' | translate }}</span>
-			<span
-				[ngClass]="document.dir === 'ltr' ? 'ri-arrow-right-s-line' : 'ri-arrow-left-s-line'"
-				class="d-lg-none"
-			></span
-		></ng-template>
-		<ng-template ngbPaginationEllipsis>...</ng-template>
-		<ng-template ngbPaginationNumber let-p>{{ p }}</ng-template>
-	</ngb-pagination>
-</div>
+<hyr-primary-card-wrapper
+	[showHeader]="false"
+	[withPadding]="false"
+	class="sticky-bottom"
+	*ngIf="isSticky"
+	[ngClass]="[!(collectionSize > pageSize) ? 'd-none' : '']"
+>
+	<ng-template #itemTemplate>
+		<div class="pt-3 px-3 pb-2">
+			<ng-container [ngTemplateOutlet]="paginationTemplate"></ng-container>
+		</div>
+	</ng-template>
+</hyr-primary-card-wrapper>
+
+<ng-container [ngTemplateOutlet]="paginationTemplate" *ngIf="!isSticky"></ng-container>
+
+<ng-template #paginationTemplate>
+	<div class="hyr-pagination mt-3" [ngClass]="[classes, isSticky ? 'mt-n1' : '']">
+		<ngb-pagination
+			(pageChange)="pageChange($event)"
+			[pageSize]="pageSize"
+			[collectionSize]="collectionSize"
+			[(page)]="page"
+			[hidden]="!!!(collectionSize > pageSize)"
+			aria-label="Custom pagination"
+			[maxSize]="
+				window.innerWidth <= BREAK_POINTS.lg ? (window.innerWidth <= BREAK_POINTS.md ? 3 : 5) : DEFAULT_MAX_SIZE
+			"
+			[size]="size"
+			[rotate]="true"
+		>
+			<ng-template ngbPaginationPrevious
+				><span class="d-none d-lg-block">{{ 'others.previous' | translate }}</span>
+				<span
+					[ngClass]="document.dir === 'ltr' ? 'ri-arrow-left-s-line' : 'ri-arrow-right-s-line'"
+					class="d-lg-none"
+				></span
+			></ng-template>
+			<ng-template ngbPaginationNext
+				><span class="d-none d-lg-block">{{ 'others.next' | translate }}</span>
+				<span
+					[ngClass]="document.dir === 'ltr' ? 'ri-arrow-right-s-line' : 'ri-arrow-left-s-line'"
+					class="d-lg-none"
+				></span
+			></ng-template>
+			<ng-template ngbPaginationEllipsis>...</ng-template>
+			<ng-template ngbPaginationNumber let-p>{{ p }}</ng-template>
+		</ngb-pagination>
+	</div>
+</ng-template>

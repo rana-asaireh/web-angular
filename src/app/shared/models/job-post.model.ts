@@ -24,6 +24,7 @@ import { LogoTheme } from './web-site-settings.model';
 import { InviewsJobIds } from './inviews.model';
 import { SortingCriteriaModel } from './sorting-criteria.model';
 import { PaginatedResponse } from './paginated.model';
+import { JobQuestionsGroup } from './job-questions.model';
 
 export interface UnitApprover {
 	unit_id: string;
@@ -133,6 +134,7 @@ export interface JobPost {
 	translations: FieldsTranslations;
 	inviews_job?: InviewsJobIds[];
 	stages_clone?: string[];
+	job_post_number?: number;
 }
 
 export interface JobPostField {
@@ -357,7 +359,7 @@ export interface JobPostGETModel {
 	job_post_number: number;
 	nominated_candidates: NominatedCandidate[];
 	visible_to_jobseeker: boolean;
-	questionnaire: any;
+	questionnaires: JobQuestionsGroup[];
 	hidden_fields?: HiddenFields;
 	stage_template?: StageTemplate;
 	stages_clone: Stage[];

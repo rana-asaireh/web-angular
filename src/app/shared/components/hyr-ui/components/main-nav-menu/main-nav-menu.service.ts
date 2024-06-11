@@ -81,7 +81,7 @@ export class MainNavMenuService {
 					},
 					{
 						title: 'fields_list.interviews',
-						link: `/admin/man-power-plan/interviews/${INTERVIEW_TYPES.UPCOMING}`,
+						link: `/admin/man-power-plan/interviews`,
 						hasPermission:
 							this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||
 							this.currentUserService.isSuperAdmin(),
@@ -745,7 +745,7 @@ export class MainNavMenuService {
 					},
 					{
 						title: 'settings.evaluation_form.evaluation_forms_new',
-						link: '/admin/evaluation-form/list',
+						link: '/admin/evaluation-form',
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.EVALUATION_FORM_LIST),
 
 						children: [

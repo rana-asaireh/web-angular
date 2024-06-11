@@ -422,6 +422,18 @@ export class SettingsFormComponent implements OnInit {
 			switchSize: 'sm',
 		},
 	};
+	enableSeparateLoginPage: DynamicInput = {
+		key: 'separate_users_login_enabled',
+		label: 'technical_settings.separate_users_login',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
 	showFullJobDetails: DynamicInput = {
 		key: 'show_full_job_details',
 		label: 'technical_settings.show_full_job_details',

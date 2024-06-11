@@ -111,6 +111,7 @@ export interface InterviewActions {
 	disabled: boolean;
 	color?: string;
 	popover?: boolean;
+	withText?: boolean;
 }
 [] = [];
 export interface RescheduleInterviewBody {

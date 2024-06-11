@@ -173,7 +173,7 @@
         "approved": "تمت الموافقة",
         "rejected": "تم الرفض",
         "pending_v2": "قيد الإنتظار",
-        "on_hold_v2":"على قائمة الإنتظار",
+        "on_hold_v3":"المعلقة",
         "cancelled_v2":"تم الإلغاء",
         "jobs_requisition_time_calculation":"الوظائف وحساب وقت الطلب",
         "single_jobs":"وظائف فردية",

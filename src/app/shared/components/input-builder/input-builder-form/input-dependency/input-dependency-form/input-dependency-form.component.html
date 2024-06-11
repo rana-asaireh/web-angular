@@ -8,7 +8,7 @@
 			></hyr-dynamic-input-painter>
 		</div>
 		<div
-			class="col-md-6 p-1"
+			class="d-flex col-md-6 p-1"
 			*ngIf="
 				(dependencyGroup(dependencyIndex).value.condition === inputDependencyConditions.VALUE_EQUAL ||
 					dependencyGroup(dependencyIndex).value.condition ===
@@ -16,7 +16,16 @@
 				affectingFieldValue
 			"
 		>
+			<div class="mt-3 pt-3" *ngIf="isAffectingFieldDateType">
+				<hyr-dynamic-input-painter
+					[formGroup]="isDateTodayFormGroup"
+					[inputData]="isDateToday"
+					(checkboxUpdated)="isDateTodayCheckUpdated(dependencyIndex)"
+				></hyr-dynamic-input-painter>
+			</div>
+
 			<hyr-dynamic-input-painter
+				[ngClass]="[isDateTodayFormGroup?.getRawValue()?.isDateToday ? 'd-none' : 'flex-grow-1 ml-2']"
 				[formGroup]="dependencyGroup(dependencyIndex)"
 				[inputData]="affectingFieldValue"
 			></hyr-dynamic-input-painter>

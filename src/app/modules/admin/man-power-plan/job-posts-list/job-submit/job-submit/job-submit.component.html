@@ -67,7 +67,7 @@
 
 <div class="d-flex justify-content-end w-100 mt-4 pb-3" *ngIf="!hideSaveButton && defaultLanguage === selectedLanguage">
 	<hyr-button
-		*ngIf="!isFullDetails"
+		*ngIf="!isFullDetails && haveOtherThanBasicKeys"
 		type="btn-secondary"
 		label="man_power_plan.show_full_form_details"
 		id="full-details"

@@ -1,9 +1,9 @@
 <div class="d-flex flex-wrap gap-1 no-gutters justify-content-xl-end" *ngIf="buttonsToShow === 'besideSearchAndFilter'">
 	<hyr-button
-		*ngIf="jobQuestionnaireId"
-		label="talent_acquisition.questionnaire_filtering"
+		*ngIf="jobQuestionnaires?.length"
+		label="talent_acquisition.questionnaires_filtering"
 		icon="ri-list-check-2"
-		[ngbTooltip]="'talent_acquisition.questionnaire_filtering' | translate"
+		[ngbTooltip]="'talent_acquisition.questionnaires_filtering' | translate"
 		placement="top"
 		(clicked)="showModal(jobQuestionnaireFilterModal, 'xl')"
 		class="col-12 col-lg-auto"
@@ -110,7 +110,7 @@
 <ng-template #jobQuestionnaireFilterModal>
 	<hyr-job-questionnaire-filter-modal
 		[jobId]="jobId"
-		[questionnaireFilters]="questionnaireFilters"
+		[questionnaireFilters]="questionnairesFilters"
 		(formSubmitted)="questionnaireFilterSubmit($event)"
 		(closeModal)="closeModal()"
 	></hyr-job-questionnaire-filter-modal>

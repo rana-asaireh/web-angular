@@ -213,3 +213,18 @@
 .min-h-100 {
 	min-height: 100%;
 }
+.max-h-100vh {
+	max-height: 100vh;
+}
+
+.document-variables-container {
+	@extend .top-main-sidebar;
+	position: sticky;
+	z-index: 1;
+	background-color: $white;
+	@extend .border-bottom;
+	.variables {
+		overflow: auto;
+		max-height: 135px;
+	}
+}

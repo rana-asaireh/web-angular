@@ -15,6 +15,7 @@ export class NominationFormComponent implements OnInit {
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Output() uploadStarted = new EventEmitter<any>();
 	@Output() fileUpdated = new EventEmitter<any>();
+	@Output() nominatedCandidateRemoved = new EventEmitter();
 	schemas = this.jobsV2Service.nominationInputs();
 
 	constructor(private inputsGeneratorService: InputsGeneratorService, private jobsV2Service: JobsV2Service) {}

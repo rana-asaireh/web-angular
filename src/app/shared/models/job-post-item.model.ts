@@ -8,6 +8,7 @@ import { Agency } from './agency.model';
 import { SortingCriteriaModel } from '@shared/models/sorting-criteria.model';
 import { User } from './user.model';
 import { CreatedBy } from './created-by.model';
+import { JobQuestionsGroup } from './job-questions.model';
 
 export interface Recruiter {
 	roles: string[];
@@ -107,7 +108,7 @@ export interface JobPost {
 	jobSelected?: boolean;
 	closed_vacancies: number;
 	last_stage?: Stage;
-	questionnaire: any;
+	questionnaires: JobQuestionsGroup[];
 	current_approvers: {
 		_id: string;
 		first_name: string;

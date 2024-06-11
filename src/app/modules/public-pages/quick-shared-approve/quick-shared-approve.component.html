@@ -1,6 +1,8 @@
-<div class="py-5 text-left">
-	<div *ngIf="invalidStage">
-		<span class="w-100 text-center fs-20">{{ 'talent_acquisition.you_cant_submit_feedback_now' | translate }}</span>
+<div class="text-left" [ngClass]="[invalidStage || !showPublicAction ? 'py-2' : 'py-5']">
+	<div *ngIf="invalidStage" class="bg-white p-4">
+		<span class="w-100 text-center text-color fs-20">{{
+			'talent_acquisition.you_cant_submit_feedback_now' | translate
+		}}</span>
 	</div>
 	<div *ngIf="showPublicAction && !invalidStage">
 		<hyr-shared-action-data
@@ -22,8 +24,8 @@
 			(actionClicked)="setVariablesFromRouter()"
 		></hyr-shared-action-data>
 	</div>
-	<div *ngIf="!showPublicAction && !invalidStage">
-		<span *ngIf="!actionStatus" class="w-100 text-center fs-20">{{
+	<div *ngIf="!showPublicAction && !invalidStage" class="bg-white p-4">
+		<span *ngIf="!actionStatus" class="w-100 text-center text-color fs-20">{{
 			'talent_acquisition.your_feedback_already_submitted' | translate
 		}}</span>
 		<span *ngIf="actionStatus" class="w-100 text-center fs-20">
@@ -58,19 +60,29 @@
 		"
 	>
 		<hyr-button
-			label="others.reject"
 			type="btn-secondary"
+			label="talent_acquisition.reject"
 			(clicked)="openActionModal(actionType, false)"
 			size="btn-lg"
 			[disabled]="isActionButtonDisabled"
 		>
 		</hyr-button>
 		<hyr-button
-			label="others.accept"
+			label="talent_acquisition.accept"
 			[disabled]="isActionButtonDisabled"
 			(clicked)="openActionModal(actionType, true)"
 			size="btn-lg"
 		>
 		</hyr-button>
 	</div>
+</div>
+
+<div class="d-flex justify-content-center mt-5">
+	<hyr-button
+		*ngIf="!showPublicAction || invalidStage"
+		label="talent_acquisition.back_to_landing_page"
+		size="btn-lg"
+		routerLink="/"
+	>
+	</hyr-button>
 </div>

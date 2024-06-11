@@ -15,6 +15,8 @@ export class PaginationComponent implements OnChanges, OnDestroy {
 	@Input() collectionSize = getPaginationInitials().collectionSize;
 	@Input() size!: 'lg' | 'sm';
 	@Input() isWithScrollTo = true;
+	@Input() isSticky = false;
+	@Input() classes = '';
 	@Output() valueChange = new EventEmitter();
 	window = window;
 	BREAK_POINTS = BREAK_POINTS;

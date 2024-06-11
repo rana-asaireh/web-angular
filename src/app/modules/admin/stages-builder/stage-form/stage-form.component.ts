@@ -391,51 +391,80 @@ export class StageFormComponent implements OnInit {
 				return {
 					_id: category._id,
 					name: category.name,
-					check_list: category.check_list?.map(item => {
-						return {
-							_id: item._id,
-							name: item.name,
-							selectedProjectLocations: item.project_locations?.map((projectLocation: any) => {
-								return {
-									key: projectLocation._id,
-									value: projectLocation.translations?.[currentLang]?.job_seeker,
-								};
-							}),
-							selectedCandidateNationalities: item.candidate_nationalities?.map(
-								(candidateNationality: any) => {
+					check_list: category.check_list?.map(
+						({
+							_id,
+							project_locations,
+							name,
+							candidate_nationalities,
+							countries_of_residence,
+							document,
+							exclude_project_locations,
+							exclude_candidate_nationalities,
+							exclude_countries_of_residence,
+							two_way_upload,
+							available_for_job_seeker,
+							can_confirm,
+							incharge,
+							required_field,
+							input_definition,
+							is_sensitive_data,
+							incharge_officers,
+							current_approver,
+							document_upload,
+							is_multi_levels_approvers,
+							level1_incharge,
+							level2_incharge,
+							custom_emails,
+							is_exportable,
+							salary_scale_units,
+						}) => {
+							return {
+								_id,
+								name,
+								selectedProjectLocations: project_locations?.map((projectLocation: any) => {
 									return {
-										key: candidateNationality._id,
-										value: candidateNationality.translations?.[currentLang]?.job_seeker,
+										key: projectLocation._id,
+										value: projectLocation.translations?.[currentLang]?.job_seeker,
 									};
-								},
-							),
-							selectedCountryOfResidence: item.countries_of_residence?.map((countryOfResidence: any) => {
-								return {
-									key: countryOfResidence._id,
-									value: countryOfResidence.translations?.[currentLang]?.job_seeker,
-								};
-							}),
-							document: item.document,
-							exclude_project_locations: item.exclude_project_locations,
-							exclude_candidate_nationalities: item.exclude_candidate_nationalities,
-							exclude_countries_of_residence: item.exclude_countries_of_residence,
-							two_way_upload: item.two_way_upload,
-							available_for_job_seeker: item.available_for_job_seeker,
-							can_confirm: item.can_confirm,
-							incharge: item.incharge,
-							required_field: item.required_field,
-							input_definition: item.input_definition,
-							incharge_officers: item.incharge_officers,
-							officer_approvers: item.current_approver?.officer_approvers,
-							document_upload: item.document_upload,
-							is_multi_levels_approvers: item.is_multi_levels_approvers,
-							level1_incharge: item.level1_incharge,
-							level2_incharge: item.level2_incharge,
-							custom_emails: item.custom_emails,
-							is_exportable: item.is_exportable,
-							salary_scale_units: item.salary_scale_units,
-						};
-					}),
+								}),
+								selectedCandidateNationalities: candidate_nationalities?.map(
+									(candidateNationality: any) => {
+										return {
+											key: candidateNationality._id,
+											value: candidateNationality.translations?.[currentLang]?.job_seeker,
+										};
+									},
+								),
+								selectedCountryOfResidence: countries_of_residence?.map((countryOfResidence: any) => {
+									return {
+										key: countryOfResidence._id,
+										value: countryOfResidence.translations?.[currentLang]?.job_seeker,
+									};
+								}),
+								document,
+								exclude_project_locations,
+								exclude_candidate_nationalities,
+								exclude_countries_of_residence,
+								two_way_upload,
+								available_for_job_seeker,
+								can_confirm,
+								incharge,
+								required_field,
+								input_definition: { ...input_definition, is_sensitive_data },
+								incharge_officers,
+								officer_approvers: current_approver?.officer_approvers,
+								document_upload,
+								is_multi_levels_approvers,
+								level1_incharge,
+								level2_incharge,
+								custom_emails,
+								is_exportable,
+								salary_scale_units,
+								is_sensitive_data,
+							};
+						},
+					),
 				};
 			}) || []
 		);
