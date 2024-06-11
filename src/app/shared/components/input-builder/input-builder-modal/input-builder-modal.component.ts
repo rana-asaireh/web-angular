@@ -30,6 +30,7 @@ export class InputBuilderModalComponent implements OnInit {
 	];
 	@Input() action = 'create';
 	@Input() showNumberOfCharacters = false;
+	@Input() showIsSensitiveDataCheckbox = false;
 	@Input() showPrefix = false;
 	@Input() disableOnEdit = false;
 	@Output() formSubmitted = new EventEmitter<any>();

@@ -1425,6 +1425,8 @@
     },
     "form_builder": {
         "today":"Today",
+        "confirmation_body_for_sensitive_data" : "Are you sure you want to convert this data to sensitive?",
+        "sensitive_data": "Sensitive Data",
         "prefix" : "Prefix",
         "max_number_of_characters" : "Number of Characters",
         "use_as_filter": "Use as a filter",

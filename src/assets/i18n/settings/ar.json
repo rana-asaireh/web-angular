@@ -1403,6 +1403,8 @@
         },
         "form_builder": {
             "today":"اليوم",
+            "confirmation_body_for_sensitive_data" : "هل أنت متأكد أنك تريد تحويل هذه البيانات إلى بيانات حساسة؟",
+            "sensitive_data": "بيانات حساسة",
             "use_as_filter": "استعمال ك مُرشح",
             "show_filter_as": "عرض المُرشح ك",
             "prefix" : "البادئة",
