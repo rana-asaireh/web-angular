@@ -32,7 +32,6 @@ export class JobSubmitV2FieldComponent implements OnInit {
 
 	dropdownSearched({ $event }: { $event: SearchEvent }) {
 		this.initializeScroll();
-		console.log($event);
 		this.loadDropdownOptions({ schema: this.schema, keepOldValues: false, term: $event.data.term });
 	}
 
@@ -76,7 +75,6 @@ export class JobSubmitV2FieldComponent implements OnInit {
 		term?: string;
 		updateScrolledPosition?: boolean;
 	}) {
-		console.log(schema);
 		if (schema.dropdownListApiKey && schema?.dropdownListApiKey?.lastPageScrolledTo) {
 			this.jobSubmitV2Utils
 				.loadDropdownListOptions({
@@ -92,10 +90,8 @@ export class JobSubmitV2FieldComponent implements OnInit {
 					form: this.form,
 				})
 				.subscribe(data => {
-					console.log(data.list);
 					if (keepOldValues) {
 						this.appendNonDuplicatedValuesToOptions({ list: data.list });
-						console.log(this.schema.key, this.schema.options);
 					} else {
 						this.schema.options = data.list;
 					}
@@ -109,7 +105,6 @@ export class JobSubmitV2FieldComponent implements OnInit {
 
 	appendNonDuplicatedValuesToOptions({ list }: { list: Option[] }) {
 		list.forEach((item: Option) => {
-			console.log(this.schema.key, this.schema.options);
 			if (this.schema.options?.findIndex(option => item._id === option._id) === -1) {
 				this.schema.options?.push(item);
 			}

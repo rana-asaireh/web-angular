@@ -488,7 +488,7 @@ export class JobSubmitV2Service {
 					});
 			},
 			stagesChanged: () => {
-				this.utils.actionHandler.checkForInviewsStage({ stages: this.form.value.stages });
+				this.utils.actionHandler.checkForInviewsStage({ stages: this.stages });
 				this.selectedInviewsData = {
 					city: this.selectedInviewsData.city,
 					country: this.selectedInviewsData.country,
@@ -562,19 +562,12 @@ export class JobSubmitV2Service {
 				this.selectedInviewsData[$event.$event.event.input.key] = this.inviewsJobs.find(
 					job => job._id === $event.$event.event.id,
 				) as InviewsTargetedProfileGetModel;
-				const languageSchema = this.inviewsStages.find(
-					field =>
-						field.key ===
-						$event.$event.event.input.key.replace('inviews_target_profile', 'inviews_language'),
-				);
-				if (languageSchema) {
-					languageSchema.validations = { ...languageSchema.validations, exists: true };
+				const index = this.inviewsJobs.findIndex(item => item._id === $event.$event.event.id);
+				const option = this.inviewsJobs?.[index];
+				if (option) {
+					option.disabled = true;
 				}
-
-				const fieldGroup = this.getSection({ sectionKey: 'inviews' });
-				if (fieldGroup) {
-					fieldGroup.primaryFields = [...this.inviewsStages];
-				}
+				this.utils.actionHandler.checkForInviewsStage({ stages: this.stages });
 			},
 		},
 		hasPermissionHandler: {
@@ -757,6 +750,19 @@ export class JobSubmitV2Service {
 					}
 				}
 			},
+			updateInviewsFields: $event => {
+				const index = this.inviewsJobs.findIndex(
+					item =>
+						item._id ===
+						(this.selectedInviewsData[$event.event.input.key] as InviewsTargetedProfileGetModel)?._id,
+				);
+				const option = this.inviewsJobs?.[index];
+				if (option) {
+					option.disabled = false;
+				}
+				delete this.selectedInviewsData[$event.event.input.key];
+				this.utils.actionHandler.checkForInviewsStage({ stages: this.stages });
+			},
 		},
 		checkVisibilityStatus: ({ fieldKey }) => {
 			if (!fieldKey) {
@@ -890,7 +896,7 @@ export class JobSubmitV2Service {
 					docItem?.full_name ||
 					docItem?.title ||
 					docItem?.name,
-				disabled: docItem?.fixed || false,
+				disabled: docItem?.fixed || docItem?.disabled || false,
 				details: docItem,
 			};
 		});
@@ -957,6 +963,7 @@ export class JobSubmitV2Service {
 				this.selectedInviewsData.country = this.jobPost?.extra_details?.job_country.inviews_id ?? '';
 				this.selectedInviewsData.city = this.jobPost?.extra_details?.job_city?.[0]?.inviews_id ?? '';
 				this.selectedInviewsData.sector = this.jobPost?.extra_details?.sector?.inviews_id ?? '';
+				this.stages = this.jobPost?.stages_clone;
 				if (this.jobPost?.basic_details?.org_structure) {
 					return this.http
 						.get(
@@ -969,7 +976,6 @@ export class JobSubmitV2Service {
 							tap(data => {
 								this.selectedOrgStructure = data;
 								this.orgStructureLevels = this.selectedOrgStructure.levels;
-								console.log(this.selectedOrgStructure);
 								this.loadSchema();
 								this.addJobDescriptionAndJobRequirementsToForm();
 							}),
@@ -2212,6 +2218,10 @@ export class JobSubmitV2Service {
 					classes: 'col-12',
 					primaryFieldsGroups: [
 						{
+							showWhen: {
+								dependOn: 'anyFieldValue',
+								affectingFieldKeyIs: 'org_structure',
+							},
 							key: SECTION_KEYS.INVIEWS,
 							primaryFields: [],
 						},
@@ -2787,7 +2797,13 @@ export class JobSubmitV2Service {
 			{
 				key: `inviews_target_profile${stage._id}`,
 				label: stage.translations?.[this.currentLang].name || stage.name,
-				answer: [],
+				answer: [
+					`${
+						(this.selectedInviewsData?.[
+							`inviews_target_profile${stage._id}`
+						] as InviewsTargetedProfileGetModel)?._id || ''
+					}`,
+				],
 				actionChangedKey: 'updateInviewsFields',
 				hasPermissionToEdit: 'inviews',
 				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
@@ -2808,7 +2824,7 @@ export class JobSubmitV2Service {
 			},
 			{
 				key: `inviews_language${stage._id}`,
-				answer: [],
+				answer: [`${this.form.value?.[`inviews_language${stage._id}`] || ''}`],
 				hasPermissionToEdit: 'inviews',
 				label: 'inviews.interview_language',
 				...(!this.inviewsLanguages.length
@@ -2831,7 +2847,9 @@ export class JobSubmitV2Service {
 					classes: 'col-lg-6',
 				},
 				validations: {
-					exists: !!this.form?.value?.[`inviews_target_profile${stage._id}`],
+					exists: !!(this.selectedInviewsData?.[
+						`inviews_target_profile${stage._id}`
+					] as InviewsTargetedProfileGetModel)?._id,
 				},
 			},
 		];
@@ -3050,7 +3068,9 @@ export class JobSubmitV2Service {
 						country: this.selectedInviewsData.country,
 						city: this.selectedInviewsData.city,
 						sector: this.selectedInviewsData.sector,
-						interview_lang: formData?.[`inviews_language${stage}`],
+						interview_lang: this.inviewsLanguages.find(
+							language => language._id === formData?.[`inviews_language${stage}`],
+						)?.key,
 						target_profile: {
 							agreeableness: +tagetedProfile.agreeableness / 100,
 							conscientiousness: +tagetedProfile.conscientiousness / 100,
