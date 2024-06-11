@@ -3,6 +3,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
 import { Applicant, ApplicantDocument } from '@shared/models/applicant';
 import { InterviewGETModel } from '@shared/models/interview.model';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 // import { Recruiter } from '@shared/models/job-post-item.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { downloadFile } from '@shared/utilities/download-file';
@@ -19,6 +20,8 @@ export class SharedApproveProfileInfoComponent implements OnChanges {
 	@Input() currentLang!: string;
 	@Input() interviews?: InterviewGETModel[];
 	@Input() documents?: ApplicantDocument[];
+	@Input() websiteSettings!: WebsiteSettings;
+
 	constructor(
 		private toastService: ToastService,
 		private translateService: TranslateService,
