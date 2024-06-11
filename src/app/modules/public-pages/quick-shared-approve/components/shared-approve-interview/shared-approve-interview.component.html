@@ -118,7 +118,7 @@
 
 	<div class="d-flex justify-content-end mt-3 gap-1 w-lg-100" *ngIf="!interviewSlot">
 		<hyr-button
-			type="btn-pink-light"
+			type="btn-secondary"
 			label="talent_acquisition.reject"
 			size="btn-lg"
 			class="w-lg-100"
@@ -126,7 +126,6 @@
 			(clicked)="interviewRejected.emit()"
 		></hyr-button>
 		<hyr-button
-			type="btn-green-light"
 			label="talent_acquisition.accept"
 			size="btn-lg"
 			class="w-lg-100"
