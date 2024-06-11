@@ -21,7 +21,7 @@
 			></hyr-button>
 
 			<hyr-button
-				*ngIf="showViewEvaluationForms"
+				*ngIf="interviews?.length"
 				type="btn-outline-dark"
 				label="talent_acquisition.view_evaluation_forms"
 				(clicked)="viewEvaluationForms()"
