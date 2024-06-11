@@ -431,36 +431,34 @@
 		max-height: 90px;
 		min-height: 90px;
 	}
-</style>
-<div class="arabic">
-	<header class="w-100 pt-3 px-4 px-lg-5 d-flex">
-		<div>
-			<a href="/"
-				><img src="https://careers.kabi.ai/api/files?fileKey=6973238_KABi.png" class="kabi-logo" alt=""
-			/></a>
-		</div>
-	</header>
+	.text-align-right {
+		text-align: right;
+	}
 
+	.image-container {
+		height: 90px;
+		width: 90px;
+	}
+</style>
+<div>
 	<section class="banner-prm text-center d-flex flex-column gap-2 justify-content-center align-items-center">
-		<h2 class="font-weight-600 text-white">برنامج</h2>
-		<h1 class="font-weight-600 text-white big-text">"خُطى كابي"</h1>
-		<h2 class="font-weight-600 text-white">للخرّيجين</h2>
+		<h2 class="font-weight-600 text-white">{{ 'landing_page.kabi_program_header' | translate }}</h2>
+		<h1 class="font-weight-600 text-white big-text">{{ 'landing_page.kabi_program_header_2' | translate }}</h1>
+		<h2 class="font-weight-600 text-white">{{ 'landing_page.kabi_program_header_3' | translate }}</h2>
 	</section>
 
 	<section>
 		<div class="container-xl padding_top padding_bottom">
 			<div class="d-flex flex-column flex-column-reverse flex-lg-row gap-5">
 				<div class="w-100">
-					<h2 class="mb-4 heading-box-blue font-weight-600">عن البرنامج</h2>
+					<h2 class="mb-4 heading-box-blue font-weight-600">
+						{{ 'landing_page.about_program_header' | translate }}
+					</h2>
 					<p class="paragraph">
-						برنامج "خطى كابي" هو مبادرة نقدمها لدعم تنمية المواهب الوطنية الشابة وتلبية احتياجات وتوقعات
-						العمل الدائمة. ندرك أهمية دعم الشباب السعودي الطموح وتعزيز فرص التوظيف للخريجين في المملكة
-						العربية السعودية. لهذا السبب، نقدم برنامج "خطى كابي" لجذب الخريجين السعوديين الذين يتطلعون لبناء
-						مستقبلهم المهني في مجالات الشركة ويساهمون في رؤية كابي لـ #نتخطى_الحدود سويًا.​ تم تسمية برنامج
-						تطوير الخريجين "خطى كابي"، اشتقاقاً من الكلمة "خطوة"، التي ترمز إلى رحلة الخريجين الاستكشافية
-						والخطوات التطويرية من خلال عدة أنشطة تشمل التدريب العملي ، ورش العمل، التوجيه المهني،
-						والاستشارات. حيث يمكنهم أخذ خطوات متسارعة نحو تحقيق أهدافهم المهنية واكتشاف شغفهم خلال البرنامج
-						ووضع بصمتهم في التوجهات الحديثة لرؤية المملكة وصناعة نقلة نوعية يحدثون فيها الأثر.
+						{{ 'landing_page.about_program_body' | translate }}
+					</p>
+					<p class="paragraph" *ngIf="currentLanguage === LANGUAGE.EN">
+						{{ 'landing_page.about_program_body_2' | translate }}
 					</p>
 				</div>
 				<div class="w-100 d-flex justify-content-end">
@@ -476,23 +474,24 @@
 		<div class="container-xl padding_bottom">
 			<div class="d-flex gap-5 align-items-center">
 				<div class="w-100">
-					<h2 class="mb-4 font-weight-600 heading-box-blue font-weight-600">أهداف البرنامج</h2>
+					<h2 class="mb-4 font-weight-600 heading-box-blue font-weight-600">
+						{{ 'landing_page.program_aim' | translate }}
+					</h2>
 					<ul class="point-list">
 						<li>
-							تعزيز الثقة بالنفس والاستقلالية لدى الخريجين، مما يمكنهم من الانطلاق بثقة في مسيرتهم
-							المهنية.​
-						</li>
-						<li>تقديم التدريب والتوجيه اللازمين لمواكبة أحدث التقنيات والابتكارات في عدة قطاعات.​​</li>
-						<li>
-							تطوير القدرات القيادية والتحليلية لدى الخريجين، مما يمكنهم من اتخاذ قرارات مستنيرة وإدارة
-							المشروعات بفعالية.​​
+							{{ 'landing_page.program_aim_1' | translate }}
 						</li>
 						<li>
-							تعزيز قدرات التحليل النقدي وحل المشكلات، مما يمكن الخريجين من التعامل مع التحديات والعقبات
-							بشكل فعال.​​
+							{{ 'landing_page.program_aim_2' | translate }}
 						</li>
 						<li>
-							تشجيع العمل الجماعي والتعاون، مع تحفيز التفاعل الإيجابي والتواصل الفعال بين المتدربين.​​
+							{{ 'landing_page.program_aim_3' | translate }}
+						</li>
+						<li>
+							{{ 'landing_page.program_aim_4' | translate }}
+						</li>
+						<li>
+							{{ 'landing_page.program_aim_5' | translate }}
 						</li>
 					</ul>
 				</div>
@@ -503,52 +502,52 @@
 	<section class="bg-gradient-3 padding_bottom padding_top">
 		<div class="container-xl">
 			<div class="text-center padding_bottom">
-				<h1 class="text-white font-weight-600">مراحل البرنامج</h1>
+				<h1 class="text-white font-weight-600">{{ 'landing_page.program_phases' | translate }}</h1>
 			</div>
 
 			<div class="row padding_bottom">
-				<div class="col-lg-4 d-flex flex-column align-items-center justify-content-ceneter mb-3 mb-lg-0">
-					<div class="box-card text-center">
+				<div
+					class="col-lg-4 d-flex flex-column align-items-center justify-content-ceneter flex-grow-1 mb-3 mb-lg-0"
+				>
+					<div class="box-card text-center flex-grow-1">
 						<div class="svg mb-5">
 							<img src="assets/svg/kabi-gdp-program/Group 39168.svg" />
 						</div>
-						<h3 class="mb-2 font-weight-600 fs-25">Get Familiar</h3>
-						<p class="fs-18 text-dark mb-0">مرحلة التعرف والتوجيه</p>
-						<p class="fs-18 text-dark">(Orientation and Familiarization Phase)</p>
+						<h3 class="mb-2 font-weight-600 fs-25">
+							{{ 'landing_page.program_phases_1_header' | translate }}
+						</h3>
 						<p class="paragraph mt-2 text-center">
-							في هذه المرحلة، يتعرف المتدربون على بيئة الشركة من خلال تجارب عملية ونظرية. تتضمن الفعاليات
-							ورش العمل ولقاءات التوجيه المتفرقة، والتدوير الوظيفي، لتعزيز فهم الثقافة العملية والأنظمة
-							والتوجهات المستقبلية المناسبة.
+							{{ 'landing_page.program_phases_1_body' | translate }}
 						</p>
 					</div>
 				</div>
-				<div class="col-lg-4 d-flex flex-column align-items-center justify-content-ceneter mb-3 mb-lg-0">
-					<div class="box-card h-100 text-center">
+				<div
+					class="col-lg-4 d-flex flex-column align-items-center justify-content-ceneter flex-grow-1 mb-3 mb-lg-0"
+				>
+					<div class="box-card h-100 text-center flex-grow-1">
 						<div class="svg mb-5">
 							<img src="assets/svg/kabi-gdp-program/Group 39167.svg" />
 						</div>
-						<h3 class="mb-2 font-weight-600 fs-25">Learn and Gain</h3>
-						<p class="fs-18 text-dark mb-0">مرحلة التطوير والتعلم</p>
-						<p class="fs-18 text-dark">(Development and Learning Phase)</p>
+						<h3 class="mb-2 font-weight-600 fs-25">
+							{{ 'landing_page.program_phases_2_header' | translate }}
+						</h3>
 						<p class="paragraph mt-2 text-center">
-							في هذه المرحلة، تركز على تعميق التجارب العملية، مع تقديم التحديات وحالات الدراسة الفعالة.
-							يتعلم المشاركون القدرات العملية المحددة ويطورون المهارات اللازمة للنجاح في المجالات
-							المختارة.
+							{{ 'landing_page.program_phases_2_body' | translate }}
 						</p>
 					</div>
 				</div>
-				<div class="col-lg-4 d-flex flex-column align-items-center justify-content-ceneter">
-					<div class="box-card text-center">
+				<div
+					class="col-lg-4 d-flex flex-column align-items-center justify-content-ceneter flex-grow-1 mb-3 mb-lg-0"
+				>
+					<div class="box-card text-center flex-grow-1">
 						<div class="svg mb-5">
-							<img src="assets/svg/kabi-gdp-program/Frame.svg" />
+							<img class="image-container" src="assets/svg/kabi-gdp-program/Frame.svg" />
 						</div>
-						<h3 class="mb-2 font-weight-600 fs-25">Grow and Go</h3>
-						<p class="fs-18 text-dark mb-0">مرحلة التطبيق والنمو</p>
-						<p class="fs-18 text-dark">(Application and Growth Phase)</p>
+						<h3 class="mb-2 font-weight-600 fs-25">
+							{{ 'landing_page.program_phases_3_header' | translate }}
+						</h3>
 						<p class="paragraph mt-2 text-center">
-							في هذه المرحلة، ينضم المتدربون الذين اجتازوا اختبارات ومراحل البرنامج إلى فريق العمل، حيث
-							يتم تطبيق المهارات المكتسبة بالفعل في مهام عمل حقيقية، مما يعزز النمو والتطور المهني
-							والمساهمة في رحلة كابي لتخطي الحدود.
+							{{ 'landing_page.program_phases_3_body' | translate }}
 						</p>
 					</div>
 				</div>
@@ -556,33 +555,37 @@
 
 			<div class="row mt-5">
 				<div class="col-lg-6 mb-3 mb-lg-0">
-					<h2 class="text-white font-weight-600 heading-box-green mb-3">شروط القبول</h2>
+					<h2 class="text-white font-weight-600 heading-box-green mb-3">
+						{{ 'landing_page.program_criteria' | translate }}
+					</h2>
 					<div>
 						<ul class="point-list">
-							<li>سعودي/ة الجنسية.</li>
+							<li>{{ 'landing_page.program_criteria_1' | translate }}</li>
 							<li>
-								شهادة البكالوريوس أوالماجستير في التخصصات (علم البيانات، هندسة الحاسب، نظم المعلومات،
-								هندسة الشبكات، الذكاء الاصطناعي، هندسة البرمجيات، الأمن السيبراني، تقنية المعلومات،
-								ادارة اعمال، موارد بشرية، تسويق، مالية، محاسبة، اقتصاد، اعلام، قانون، هندسة صناعية،
-								تصميم جرافيك، لغات وترجمة، إدارة المشاريع).
+								{{ 'landing_page.program_criteria_2' | translate }}
+								<p>{{ 'landing_page.program_criteria_3' | translate }}</p>
 							</li>
-							<li>اجتياز المقابلات الشخصية والاختبارات والفحص المهني.</li>
-							<li>اللغة الانجليزية بدرجة 5 في اختبار IELTS أو ما يعادلها.</li>
+							<li>{{ 'landing_page.program_criteria_4' | translate }}</li>
+							<li>{{ 'landing_page.program_criteria_5' | translate }}</li>
 						</ul>
 					</div>
 				</div>
 				<div class="col-lg-6">
-					<h2 class="text-white heading-box-blue font-weight-600 mb-3">مزايا البرنامج</h2>
+					<h2 class="text-white heading-box-blue font-weight-600 mb-3">
+						{{ 'landing_page.program_benefits' | translate }}
+					</h2>
 					<div>
 						<ul class="point-list">
-							<li>مكافأة شهرية.​</li>
-							<li>التسجيل في التأمينات الاجتماعية.​​</li>
-							<li>التدريب العملي وتمكين الأشخاص من صناعة تجارب مختلفة دون حدود.​​</li>
-							<li>التدريب النظري لأفضل المهارات التي يتطلبها سوق العمل.​​</li>
-							<li>حالات دراسة تمكن المتدربين من التعامل مع التحديات وطرق حلها.​​</li>
-							<li>تمكين المتدربين بمساحات إبداعية لخلق الأفكار تتخطى الحدود.​​</li>
-							<li>الربط مع مرشدين لإنارة الطريق للمتدربين.​​</li>
-							<li>التدوير التدريبي على عدة قطاعات مختلفة.​​</li>
+							<li>{{ 'landing_page.program_benefits_0' | translate }}</li>
+							<li>{{ 'landing_page.program_benefits_1' | translate }}</li>
+							<li>{{ 'landing_page.program_benefits_2' | translate }}</li>
+							<li>{{ 'landing_page.program_benefits_3' | translate }}</li>
+							<li>{{ 'landing_page.program_benefits_4' | translate }}</li>
+							<li>{{ 'landing_page.program_benefits_5' | translate }}</li>
+							<li>{{ 'landing_page.program_benefits_6' | translate }}</li>
+							<li>{{ 'landing_page.program_benefits_7' | translate }}</li>
+							<li>{{ 'landing_page.program_benefits_8' | translate }}</li>
+							<li>{{ 'landing_page.program_benefits_9' | translate }}</li>
 						</ul>
 					</div>
 				</div>
@@ -591,9 +594,9 @@
 			<div class="row justify-content-center mt-5">
 				<div class="col-lg-4">
 					<a
-						href="https://careers.kabi.ai/auth/jobseeker/signup?id=64e44657ae6943f456dafbb7"
+						[href]="'https://careers.kabi.ai/auth/jobseeker/signup?id=66585afc61e40a1fc38ece36'"
 						class="btn-apply font-weight-600"
-						>قدّم طلبك الآن</a
+						>{{ 'landing_page.kabi_apply_now' | translate }}</a
 					>
 				</div>
 			</div>

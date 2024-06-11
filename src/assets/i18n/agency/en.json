@@ -27,7 +27,7 @@
         "current_location": "Current Location",
         "country": "Country",
         "city": "City",
-        "experience": "Experience",
+        "experience_v1": "Experience Sector",
         "current_salary": "Current Salary",
         "expected_salary": "Expected Salary",
         "availability": "Availability",

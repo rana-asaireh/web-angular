@@ -35,7 +35,10 @@
 					<li
 						ngbNavItem
 						domId="/user-settings/integration-settings"
-						*ngIf="currentUserService.getUserType() === USER_TYPES.ADMIN"
+						*ngIf="
+							currentUserService.getUserType() === USER_TYPES.ADMIN &&
+							websiteSettings?.microsoft_settings?.enabled
+						"
 					>
 						<a ngbNavLink routerLink="integration-settings">
 							{{ 'user_settings.integration_settings' | translate }}

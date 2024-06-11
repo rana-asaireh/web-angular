@@ -183,6 +183,11 @@
 						[form]="form"
 						(checkboxUpdated)="documentUploadUpdated($event)"
 					></hyr-form-input>
+					<hyr-dynamic-input-painter
+						*ngIf="form.value.document"
+						[inputData]="isSensitiveDataCheckbox"
+						[formGroup]="form"
+					></hyr-dynamic-input-painter>
 					<hyr-form-input class="text-capitalize" [input]="requiredField" [form]="form"></hyr-form-input>
 					<div
 						class="fit-width-content"
@@ -265,6 +270,8 @@
 				[additionalInputOptions]="additionalInputOptions"
 				(inputTypeChanged)="inputTypeChanged($event)"
 				[resetOnChangeInputType]="false"
+				[showIsSensitiveDataCheckbox]="true"
+				[showConfirmationMessageForSensitiveDataCheckbox]="false"
 				[fullWidth]="true"
 			></hyr-input-builder-form>
 			<div *ngIf="form.value?.inputTypes === DYNAMIC_DOCUMENT" class="mt-3">

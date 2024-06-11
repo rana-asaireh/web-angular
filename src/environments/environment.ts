@@ -4,10 +4,10 @@
 
 export const environment = {
 	production: false,
-	apiPath: 'https://api-design.hyrddbh.com/api',
+	apiPath: 'https://api-master-staging.hyrddbh.com/api',
 	recaptchaSiteKey: '6LfvIXYcAAAAAMeWmzy5MajN9LK7sLBbbe6cZpM5',
-	googleTagId: 'GTM-KBBBHD7Z',
-	googleAnalyticsId: 'G-QXCPFZWZ00',
+	googleTagId: 'GTM-PFGKJSV5',
+	// googleAnalyticsId: 'G-QXCPFZWZ00',
 	googleMapsApiKey: 'AIzaSyARNR0nd7PxryzgmXmivhpfWCFvnNBQWT0',
 	googleMapsApiPath: 'https://www.google.com/maps/embed/v1/place',
 };

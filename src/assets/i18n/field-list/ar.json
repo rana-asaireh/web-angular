@@ -344,6 +344,7 @@
         "site_manager_approval": "حالة موافقة مدير الموقع",
         "employer":"صاحب عمل",
         "cover_picture":"صورة الغلاف",
-        "offer_benefits_exported": "المزايا المصدرة من العرض"
+        "offer_benefits_exported": "المزايا المصدرة من العرض",
+        "country_of_issue": "بلد الاصدار"
     }
 }

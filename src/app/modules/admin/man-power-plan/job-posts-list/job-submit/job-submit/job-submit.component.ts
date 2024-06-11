@@ -107,6 +107,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 	extraFieldsLimit = 100;
 	visibilityFormStatusType?: string;
 	visibilityFormStatus: { [key: string]: boolean } = {};
+	haveOtherThanBasicKeys = false;
 
 	constructor(
 		public activeModal: NgbActiveModal,
@@ -900,14 +901,17 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 	}
 
 	loadFormInitialValue(): void {
-		this.formInitialValue = this.jobPostSubmitService.fromAPIModelToFormModel(
-			this.jobPost,
-			this.websiteSettings,
-			this.activatedRoute?.snapshot?.queryParams,
-			this.defaultLanguage,
-			this.selectedInviewsData,
-		);
+		if (this.jobPost) {
+			this.formInitialValue = this.jobPostSubmitService.fromAPIModelToFormModel(
+				this.jobPost,
+				this.websiteSettings,
+				this.activatedRoute?.snapshot?.queryParams,
+				this.defaultLanguage,
+				this.selectedInviewsData,
+			);
+		}
 	}
+
 	loadJobTemplateFields({ jobExtraFieldsList }: { jobExtraFieldsList?: JobExtraFieldsList }): void {
 		this.visibilityFormStatusType =
 			(this.jobPost?.suggested_by?._id &&
@@ -921,6 +925,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 			.getListOfIncludedAndExcludedFieldsTemplate({ type: this.visibilityFormStatusType })
 			.subscribe(data => {
 				this.visibilityFormStatus = data;
+				this.checkHaveOtherThanBasicKeys();
 				this.loadFormInitialValue();
 				if (jobExtraFieldsList !== undefined) {
 					this.translations = this.jobPost.translations || {};
@@ -955,6 +960,22 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 					}
 				}
 			});
+	}
+
+	checkHaveOtherThanBasicKeys() {
+		const basicKeys = {
+			job_template: true,
+			job_code: true,
+			title: true,
+			org_structure: true,
+			number_of_vacancies: true,
+			budgeted: true,
+			jobRequestLimited: true,
+			inviews: true,
+		};
+		this.haveOtherThanBasicKeys = Object.keys(this.visibilityFormStatus).some(
+			key => !basicKeys[key] && this.visibilityFormStatus[key],
+		);
 	}
 
 	ngOnDestroy(): void {

@@ -169,7 +169,7 @@ export class JobPostSubmitService {
 			suggested: formData?.suggested,
 			job_code: formData.job_code,
 			job_template: formData.job_template,
-			questionnaire: formData.jobQuestionsGroups ? formData.jobQuestionsGroups : undefined,
+			questionnaires: formData.jobQuestionsGroups ? formData.jobQuestionsGroups : undefined,
 			basic_details: {
 				org_structure_units: formData.orgStructureLevels
 					? (Object.values(formData.orgStructureLevels).filter(value => value) as string[])
@@ -324,7 +324,6 @@ export class JobPostSubmitService {
 				this.getLevelControlName('orgStructureVisibilityLevels', unit.level)
 			] = !!jobPost.hidden_fields?.org_structure_units?.includes(unit._id);
 		});
-
 		// create approvers form groups values
 		const approversFormGroup = {};
 		jobPost?.basic_details?.approvers?.forEach(approver => {
@@ -361,12 +360,12 @@ export class JobPostSubmitService {
 
 		// create salaryScaleLevels form group
 		const salaryScaleLevels = {};
-		if (jobPost.extra_details?.salary_scale_units) {
+		if (jobPost?.extra_details?.salary_scale_units) {
 			jobPost.extra_details.salary_scale_units.forEach((unit: any) => {
 				salaryScaleLevels[this.getLevelControlName('salaryScaleLevels', unit.level)] = unit._id;
 			});
 		}
-		const extraDetails = jobPost.extra_details
+		const extraDetails = jobPost?.extra_details
 			? {
 					convertToBePublicDate: generateDateObject(jobPost.extra_details?.targeted_date_internal_hiring),
 					jobType: jobPost.extra_details.job_type?._id,
@@ -484,8 +483,8 @@ export class JobPostSubmitService {
 			}),
 			hiringManagers: jobPost.basic_details.hiring_managers?.map((unit: any) => unit._id),
 			hiringManagersItem: jobPost.basic_details.hiring_managers,
-			jobQuestionsGroups: jobPost.questionnaire?._id,
-			selectedQuestionnaire: jobPost.questionnaire,
+			jobQuestionsGroups: jobPost.questionnaires?.map(({ _id }) => _id),
+			selectedQuestionnaires: jobPost.questionnaires,
 			// extra_details
 			...extraDetails,
 			// preferable
