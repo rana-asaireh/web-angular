@@ -122,7 +122,7 @@ export class BenefitsMainInputsComponent implements OnInit, OnChanges {
 					{
 						id: -1,
 						key: websiteSettings.default_values.jobseeker_country_of_residence._id,
-						value: websiteSettings.default_values.jobseeker_country_of_residence.job_seeker,
+						value: websiteSettings.default_values.jobseeker_country_of_residence.job_post,
 					},
 					this.country,
 				);
@@ -132,7 +132,7 @@ export class BenefitsMainInputsComponent implements OnInit, OnChanges {
 					{
 						id: -1,
 						key: websiteSettings.default_values.jobseeker_nationality._id,
-						value: websiteSettings.default_values.jobseeker_nationality.job_seeker,
+						value: websiteSettings.default_values.jobseeker_nationality.job_post,
 					},
 					this.nationality,
 				);
@@ -214,7 +214,7 @@ export class BenefitsMainInputsComponent implements OnInit, OnChanges {
 
 	getCountriesList(searchQuery: any = ''): void {
 		this.countriesAndCitiesService
-			.getCountriesList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
+			.getCountriesList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
 			.subscribe((data: any) => {
 				if (this.country.config) {
 					this.country = {
@@ -246,7 +246,7 @@ export class BenefitsMainInputsComponent implements OnInit, OnChanges {
 
 	getNationalitiesList(searchQuery: any = ''): void {
 		this.countriesAndCitiesService
-			.getCountriesList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
+			.getCountriesList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
 			.subscribe((data: any) => {
 				if (this.nationality.config) {
 					// if nationality not in the list
@@ -286,7 +286,7 @@ export class BenefitsMainInputsComponent implements OnInit, OnChanges {
 			.getCitiesList(
 				this.selectedCountryId,
 				{ name: searchQuery?.data?.term },
-				DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+				DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
 			)
 			.subscribe((data: any) => {
 				if (this.city.config) {
