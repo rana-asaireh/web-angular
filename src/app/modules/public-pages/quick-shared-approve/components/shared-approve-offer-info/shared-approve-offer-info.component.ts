@@ -5,6 +5,7 @@ import { apiPaths } from '@shared/api-paths';
 import { USER_TYPES } from '@shared/constants/users';
 import { Applicant, JobSeeker } from '@shared/models/applicant';
 import { HireOfferModel } from '@shared/models/hiring-offer.model';
+import { InterviewGETModel } from '@shared/models/interview.model';
 import { Stage } from '@shared/models/stages.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { downloadFile } from '@shared/utilities/download-file';
@@ -25,8 +26,8 @@ export class SharedApproveOfferInfoComponent implements OnInit {
 	@Input() offerStage?: Stage;
 	@Input() currentLang!: string;
 	@Input() showJustLastOrgUnit = true;
-	@Input() showViewEvaluationForms = false;
 	@Input() showViewUploadedDocuments = false;
+	@Input() interviews?: InterviewGETModel[];
 
 	recruiters: string[] = [];
 	hiringManagers: string[] = [];
@@ -117,7 +118,7 @@ export class SharedApproveOfferInfoComponent implements OnInit {
 	}
 
 	viewEvaluationForms(): void {
-		this.interviewService.openEvaluationFormsModal(this.jobApplication, this.jobApplication?.interviews, false);
+		this.interviewService.openEvaluationFormsModal(this.jobApplication, this.interviews, false);
 	}
 
 	viewUploadedDocuments(): void {
