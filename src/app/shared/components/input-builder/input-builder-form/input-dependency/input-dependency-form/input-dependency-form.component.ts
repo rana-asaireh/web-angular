@@ -207,14 +207,16 @@ export class InputDependencyFormComponent implements OnInit, OnChanges {
 
 		const affectingValue = this.inputDependencies?.[this.dependencyIndex]?.affecting_field_value;
 		const generatedAfectingValue = Array.isArray(affectingValue) ? affectingValue[0] : affectingValue;
+		const affectingFieldValueType = showDropDownList
+			? INPUT_BUILDER_TYPES.DROPDOWN_LIST
+			: this.formGroup.getRawValue()?.inputTypes === INPUT_BUILDER_TYPES.DROPDOWN_VALUES
+			? INPUT_BUILDER_TYPES.DROPDOWN_VALUES
+			: INPUT_BUILDER_TYPES.DATE;
 
 		this.affectingFieldValue = {
 			key: 'affecting_field_value',
 			label: 'settings.form_builder.affecting_field_values',
-			...((showDropDownList && { type: INPUT_BUILDER_TYPES.DROPDOWN_LIST }) ||
-				(this.formGroup.getRawValue()?.inputTypes === INPUT_BUILDER_TYPES.DROPDOWN_VALUES
-					? { type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES }
-					: { type: INPUT_BUILDER_TYPES.DATE })),
+			type: affectingFieldValueType,
 			...(showDropDownList && {
 				options: this.formGroup.getRawValue()?.inputValues
 					? (this.formGroup.getRawValue()?.inputValues?.map((value: any) => {
@@ -234,7 +236,7 @@ export class InputDependencyFormComponent implements OnInit, OnChanges {
 			}),
 			...(INPUT_BUILDER_TYPES.DROPDOWN_VALUES && { dropdown_values_key: this.selectedDropDownValue }),
 			config: {
-				multiple: true,
+				multiple: affectingFieldValueType !== INPUT_BUILDER_TYPES.DATE,
 			},
 			answer: this.inputDependencies ? generatedAfectingValue : undefined,
 		};
