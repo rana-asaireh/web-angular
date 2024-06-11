@@ -1,5 +1,6 @@
 {
 "dashboard": {
+    "job_id": "Job Id",
     "candidate":"Candidate",
     "admin":"Admin",
     "candidate_nationality":"Candidate Nationality",
