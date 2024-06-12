@@ -117,56 +117,39 @@ export class DashboardV2Service {
 
 	mapApplicationsToDashboardColumns(applications: ElasticResponse): DashboardTableRow[] {
 		const currentLang = this.currentUserService.getCurrentLanguage()?.toUpperCase() || LANGUAGE.EN;
-		return applications.hits.hits.map(
-			({
-				_id: applicationId,
-				_source: {
-					jobseeker: {
-						job_seeker_sequential_id,
-						full_name,
-						email,
-						years_of_experience,
-						date_of_birth,
-						gender,
-						mobile_number,
-						highest_education,
-						nationality,
-						_id: jobseekerId,
+		return applications.hits.hits.map((applicant: Hit) => {
+			const jobseeker = applicant?._source?.jobseeker;
+			const jobPost = applicant?._source?.job_post;
+			return {
+				ref_number: jobseeker?.job_seeker_sequential_id,
+				candidate_name: jobseeker?.full_name,
+				candidate_email: jobseeker?.email,
+				years_of_experience: jobseeker?.years_of_experience,
+				nationality: jobseeker.nationality?.translations?.[currentLang]?.job_post,
+				gender: jobseeker?.gender?.translations?.[currentLang]?.job_post,
+				age: jobseeker?.date_of_birth ? this.agePipe.transform(jobseeker?.date_of_birth + '') : '',
+				mobile_number: jobseeker?.mobile_number,
+				highest_education: jobseeker?.highest_education?.translations?.[currentLang]?.job_post,
+				job_title: jobPost?.basic_details?.title,
+				job_number: jobPost?.job_post_number,
+				candidate_profile: {
+					isButton: true,
+					icon: 'ri-eye-fill',
+					clicked: () => {
+						window.open(
+							`${getAlpha()}/admin/talent-acquisition/candidate-search/profile/${jobseeker?._id}`,
+						);
 					},
-					job_post: { basic_details, _id: jobPostId, job_post_number: job_number },
 				},
-			}: Hit) => {
-				return {
-					ref_number: job_seeker_sequential_id,
-					candidate_name: full_name,
-					candidate_email: email,
-					years_of_experience,
-					nationality: nationality?.translations?.[currentLang]?.job_post,
-					gender: gender?.translations?.[currentLang]?.job_post,
-					age: date_of_birth ? this.agePipe.transform(date_of_birth + '') : '',
-					mobile_number,
-					highest_education: highest_education?.translations?.[currentLang]?.job_post,
-					job_title: basic_details?.title,
-					job_number,
-					candidate_profile: {
-						isButton: true,
-						icon: 'ri-eye-fill',
-						clicked: () => {
-							window.open(
-								`${getAlpha()}/admin/talent-acquisition/candidate-search/profile/${jobseekerId}`,
-							);
-						},
+				application_details: {
+					isButton: true,
+					icon: 'ri-eye-fill',
+					clicked: () => {
+						this.hiringManagerPermission(jobPost?._id, applicant?._id);
 					},
-					application_details: {
-						isButton: true,
-						icon: 'ri-eye-fill',
-						clicked: () => {
-							this.hiringManagerPermission(jobPostId, applicationId);
-						},
-					},
-				};
-			},
-		);
+				},
+			};
+		});
 	}
 	hiringManagerPermission(job_id: number = 0, applicant_id: string = '') {
 		if (
