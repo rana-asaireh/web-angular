@@ -1094,7 +1094,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		[DROPDOWN_VALUES.JOBTYPE]: () => {
 			this.loadJobTypes(1, false);
 		},
-		[DROPDOWN_VALUES.COTRACT_PERIOD]: () => {
+		[DROPDOWN_VALUES.CONTRACT_PERIOD]: () => {
 			this.loadContractPeriods(1, false);
 		},
 		[DROPDOWN_VALUES.SECTOR]: () => {
@@ -1137,7 +1137,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		[DROPDOWN_VALUES.JOB_QUESTIONS_GROUPS]: () => {
 			this.loadJobQuestionGroups();
 		},
-		[DROPDOWN_VALUES.CONTRACT_TYPES]: () => {
+		[DROPDOWN_VALUES.CONTRACT_TYPE]: () => {
 			this.loadContractTypes(1, false);
 		},
 	};
@@ -1276,6 +1276,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	}
 
 	inviewsStagesChanged(currentStages: Stage[]): void {
+		//drops downs based on number of inviews stages
+		// dropdown should be filled in order
+		// language should be mandatory
+
 		if (currentStages.length < this.inviewsDropdowns.length) {
 			const deletedDropdowns = this.inviewsDropdowns.filter((dropdown: DynamicInput) => {
 				return !currentStages.some((currentStage: Stage) => {

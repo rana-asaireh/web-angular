@@ -67,6 +67,8 @@
 			[form]="form"
 			[size]="size"
 			[controlName]="controlName"
+			[dropdownOptions]="dropdownOptions || []"
+			[disabled]="disabled"
 			(dropdownSearch)="onSearchDropDown($event)"
 			(dropdownChanged)="dropdownChanged.emit($event)"
 			(dropdownOpened)="dropdownOpened.emit($event)"

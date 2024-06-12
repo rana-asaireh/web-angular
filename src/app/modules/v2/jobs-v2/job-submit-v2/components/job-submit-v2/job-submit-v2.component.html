@@ -1,0 +1,80 @@
+<div class="d-flex flex-wrap row-gap-2 text-left no-gutters mx-n2" *ngIf="jobSubmitSchema">
+	<ng-container *ngFor="let mainSection of jobSubmitSchema?.mainSection; let first = first">
+		<hyr-primary-card-wrapper
+			[showHeader]="!!mainSection.title?.length"
+			[ngClass]="[
+								this.jobSubmitServiceV2.hideSectionOnLanguageChange({ mainSection })
+									? 'd-none'
+									: '',
+									mainSection.classes
+							]"
+			[withH100]="true"
+			[withPadding]="false"
+			*ngIf="checkIfSectionShown({ permissionHandlerKey: mainSection.hasPermissionToShow })"
+			class="px-2"
+		>
+			<ng-template #headerTemplate>
+				<span class="font-weight-bold" *ngIf="mainSection.title">{{ mainSection.title | translate }}</span>
+			</ng-template>
+			<ng-template #itemTemplate>
+				<ng-container *ngIf="first">
+					<hyr-languages-tabs
+						[ngClass]="jobSubmitSchema?.languages?.config?.classes ?? []"
+						*ngIf="jobSubmitSchema?.languages?.type === 'languages'"
+						[selectedLanguage]="jobSubmitServiceV2.selectedLanguage"
+						(changeLanguage)="actionChanged({$event,schema:jobSubmitSchema.languages})"
+					></hyr-languages-tabs>
+				</ng-container>
+				<div class="px-3">
+					<ng-container *ngFor="let fieldGroup of mainSection.primaryFieldsGroups; let first = first">
+						<hyr-job-submit-v2-field-group
+							[fieldGroup]="fieldGroup"
+							[jobSubmitServiceV2]="jobSubmitServiceV2"
+							[jobSubmitForm]="jobSubmitForm"
+							*ngIf="
+								checkIfFieldShown({
+									showWhenObject: fieldGroup.showWhen,
+									form: jobSubmitForm,
+									permissionHandlerKey: fieldGroup.hasPermissionToShow
+								})
+							"
+							[first]="first"
+							[ngClass]="[
+								this.jobSubmitServiceV2.hideFileGroupOnLanguageChange({ fieldGroup })
+									? 'd-none'
+									: '',
+									mainSection.classes
+							]"
+						>
+						</hyr-job-submit-v2-field-group>
+					</ng-container>
+				</div>
+			</ng-template>
+		</hyr-primary-card-wrapper>
+	</ng-container>
+</div>
+<div
+	class="position-sticky bottom-0 mt-3"
+	*ngIf="jobSubmitServiceV2.utils.hasPermissionHandler?.['showJobSubmitButtons']()"
+>
+	<hyr-primary-card-wrapper [showHeader]="false">
+		<ng-template #itemTemplate>
+			<div class="d-flex justify-content-end gap-2">
+				<hyr-button
+					label="man_power_plan.show_full_form_details"
+					type="btn-secondary"
+					size="btn-lg"
+					*ngIf="jobSubmitServiceV2.utils.hasPermissionHandler?.['showFullDetailsButton']()"
+					(clicked)="jobSubmitServiceV2.utils.actionHandler['ShowFullDetails']()"
+				></hyr-button>
+
+				<hyr-button
+					*ngIf="jobSubmitServiceV2.mainButtonInfoObject"
+					[label]="jobSubmitServiceV2.mainButtonInfoObject.label"
+					(clicked)="jobSubmitServiceV2[jobSubmitServiceV2.mainButtonInfoObject.actionName]()"
+					size="btn-lg"
+				></hyr-button>
+			</div>
+		</ng-template>
+	</hyr-primary-card-wrapper>
+</div>

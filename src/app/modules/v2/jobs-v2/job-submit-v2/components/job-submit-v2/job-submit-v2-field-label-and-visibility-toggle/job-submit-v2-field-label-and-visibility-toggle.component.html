@@ -1,0 +1,22 @@
+<div class="d-flex mb-1 mx-2">
+	<label [attr.for]="schema.key">
+		<span *ngIf="!schema?.config?.translationsPrefix">{{ schema.label | translate }}</span>
+		<span *ngIf="schema?.config?.translationsPrefix">
+			{{ schema?.config?.translationsPrefix + '.' + schema.label | translate }}</span
+		>
+
+		<span
+			*ngIf="schema && schema.validations && schema.validations.exists"
+			[ngbTooltip]="'validation.is_required' | translate"
+			class="text-danger fs-13"
+			>*</span
+		>
+	</label>
+	<hyr-dynamic-input-painter
+		*ngIf="schema?.hasVisibilityOption"
+		class="ml-auto"
+		[ngClass]="[schema.config?.hideTopLabel ? 'mb-2' : '']"
+		[ngbTooltip]="'man_power_plan.is_visible_on_job_seeker_side_v1' | translate"
+		[inputData]="visibilitySchema"
+	></hyr-dynamic-input-painter>
+</div>

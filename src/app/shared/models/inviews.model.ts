@@ -174,6 +174,7 @@ export interface InviewsTargetedProfiles {
 }
 
 export interface InviewsTargetedProfileGetModel extends InviewsTargetedProfile {
+	disabled: boolean;
 	_id: string;
 	deleted: boolean;
 	created_at?: string;
