@@ -30,7 +30,7 @@
 						<hyr-job-submit-v2-field-group
 							[fieldGroup]="fieldGroup"
 							[jobSubmitServiceV2]="jobSubmitServiceV2"
-							[form]="jobSubmitForm"
+							[jobSubmitForm]="jobSubmitForm"
 							*ngIf="
 								checkIfFieldShown({
 									showWhenObject: fieldGroup.showWhen,
@@ -69,9 +69,9 @@
 				></hyr-button>
 
 				<hyr-button
-					*ngIf="jobSubmitServiceV2.buttonInfoObject"
-					[label]="jobSubmitServiceV2.buttonInfoObject.label"
-					(clicked)="jobSubmitServiceV2[jobSubmitServiceV2.buttonInfoObject.actionName]()"
+					*ngIf="jobSubmitServiceV2.mainButtonInfoObject"
+					[label]="jobSubmitServiceV2.mainButtonInfoObject.label"
+					(clicked)="jobSubmitServiceV2[jobSubmitServiceV2.mainButtonInfoObject.actionName]()"
 					size="btn-lg"
 				></hyr-button>
 			</div>

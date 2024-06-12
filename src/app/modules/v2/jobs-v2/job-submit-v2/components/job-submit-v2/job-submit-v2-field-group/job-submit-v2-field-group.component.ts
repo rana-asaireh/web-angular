@@ -10,13 +10,13 @@ import { JobSubmitV2Service } from '@v2/jobs-v2/job-submit-v2/services/job-submi
 })
 export class JobSubmitV2FieldGroupComponent implements OnInit {
 	@Input() fieldGroup!: PrimaryFieldsGroups;
-	@Input() form!: FormGroup;
+	@Input() jobSubmitForm!: FormGroup;
 	@Input() jobSubmitServiceV2!: JobSubmitV2Service;
 	@Input() first!: boolean;
-
-	constructor() {}
 	actionChangedFunction = this.jobSubmitServiceV2?.utils?.actionChanged;
 	nonJobSubmitFieldTypes = ['editor', 'benefits', 'composite', 'languages'];
+
+	constructor() {}
 
 	ngOnInit(): void {
 		if (this.fieldGroup.dynamicFieldsApi) {
@@ -35,7 +35,7 @@ export class JobSubmitV2FieldGroupComponent implements OnInit {
 
 	actionChanged({ $event, schema }: { $event: any; schema: JobSubmitField }): void {
 		if (schema.actionChangedKey && this.actionChangedFunction?.[schema.actionChangedKey]) {
-			this.actionChangedFunction?.[schema.actionChangedKey]({ $event, form: this.form });
+			this.actionChangedFunction?.[schema.actionChangedKey]({ $event, form: this.jobSubmitForm });
 		}
 	}
 }

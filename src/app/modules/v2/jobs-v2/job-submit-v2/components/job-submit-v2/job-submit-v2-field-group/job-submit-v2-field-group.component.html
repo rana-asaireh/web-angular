@@ -6,11 +6,15 @@
 	<ng-container *ngFor="let schema of fieldGroup.primaryFields">
 		<ng-container *ngIf="schema && !nonJobSubmitFieldTypes.includes(schema.type)">
 			<div
-				*ngIf="!schema.children?.length && jobSubmitServiceV2.utils.checkVisibilityStatus({ fieldKey: schema.visibilityKey }) && jobSubmitServiceV2.utils.checkIfFieldIsShown({
-					showWhenObject:schema.showWhen,
-					form,
-					permissionHandlerKey:schema.hasPermissionToShow
-				})"
+				*ngIf="
+					!schema.children?.length &&
+					jobSubmitServiceV2.utils.checkVisibilityStatus({ fieldKey: schema.visibilityKey }) &&
+					jobSubmitServiceV2.utils.checkIfFieldIsShown({
+						showWhenObject: schema.showWhen,
+						form: jobSubmitForm,
+						permissionHandlerKey: schema.hasPermissionToShow
+					})
+				"
 				[ngClass]="[jobSubmitServiceV2.hideFieldsOnLanguageChange({key:schema.key})?'d-none':'d-flex flex-column',schema.config?.classes??'']"
 			>
 				<hyr-job-submit-v2-field-label-and-visibility-toggle
@@ -24,13 +28,15 @@
 				<hyr-job-submit-v2-field
 					class="px-2"
 					[schema]="schema"
-					[form]="form"
+					[form]="jobSubmitForm"
 					[jobSubmitV2Utils]="jobSubmitServiceV2.utils"
-					*ngIf="jobSubmitServiceV2.utils.checkIfFieldIsShown({
-				showWhenObject:schema.showWhen,
-				form,
-				permissionHandlerKey:schema.hasPermissionToShow
-			}) && jobSubmitServiceV2.utils.checkVisibilityStatus({fieldKey:schema.visibilityKey}) "
+					*ngIf="
+						jobSubmitServiceV2.utils.checkIfFieldIsShown({
+							showWhenObject: schema.showWhen,
+							form: jobSubmitForm,
+							permissionHandlerKey: schema.hasPermissionToShow
+						}) && jobSubmitServiceV2.utils.checkVisibilityStatus({ fieldKey: schema.visibilityKey })
+					"
 				></hyr-job-submit-v2-field>
 			</div>
 			<div [ngClass]="schema.config?.classes ?? []" *ngIf="schema.children?.length">
@@ -45,12 +51,15 @@
 							[ngClass]="[childSchema.config?.classes??'',jobSubmitServiceV2.hideFieldsOnLanguageChange({key:childSchema.key})?'d-none':'']"
 							class="px-2"
 							[schema]="childSchema"
-							[form]="form"
-							*ngIf="jobSubmitServiceV2.utils.checkIfFieldIsShown({
-				showWhenObject:childSchema.showWhen,
-				form,
-				permissionHandlerKey:childSchema.hasPermissionToShow
-			}) &&  jobSubmitServiceV2.utils.checkVisibilityStatus({fieldKey:childSchema.visibilityKey})"
+							[form]="jobSubmitForm"
+							*ngIf="
+								jobSubmitServiceV2.utils.checkIfFieldIsShown({
+									showWhenObject: childSchema.showWhen,
+									form: jobSubmitForm,
+									permissionHandlerKey: childSchema.hasPermissionToShow
+								}) &&
+								jobSubmitServiceV2.utils.checkVisibilityStatus({ fieldKey: childSchema.visibilityKey })
+							"
 							[jobSubmitV2Utils]="jobSubmitServiceV2.utils"
 						></hyr-job-submit-v2-field>
 					</ng-container>
@@ -66,13 +75,13 @@
 		>
 			<hyr-editor
 				[isDisabled]="
-					jobSubmitServiceV2.isDisabled ||
-					(jobSubmitServiceV2.isPublish && !jobSubmitServiceV2.canEditOnPublish)
+					jobSubmitServiceV2.isFormFieldsDisabled ||
+					(jobSubmitServiceV2.isPublished && !jobSubmitServiceV2.canEditOnPublish)
 				"
 				class="w-100"
 				[ngClass]="[schema.config?.classes??'',jobSubmitServiceV2.hideFieldsOnLanguageChange({key:schema.key})?'d-none':'']"
 				[editorConfig]="jobSubmitServiceV2.editorConfig"
-				[editorData]="(form.value?.[schema.key] || schema?.answer?.[0] || '')"
+				[editorData]="(jobSubmitForm.value?.[schema.key] || schema?.answer?.[0] || '')"
 				(changed)="actionChanged({$event,schema})"
 			>
 			</hyr-editor>
@@ -82,7 +91,7 @@
 				schema.type === 'benefits' &&
 				jobSubmitServiceV2.utils.checkVisibilityStatus({ fieldKey: schema.visibilityKey })
 			"
-			[jobSubmitForm]="form"
+			[jobSubmitForm]="jobSubmitForm"
 			[ngClass]="[jobSubmitServiceV2.hideFieldsOnLanguageChange({ key: schema.key }) ? 'd-none' : '']"
 		>
 		</hyr-job-submit-benefits-list-v2>
@@ -93,7 +102,7 @@
 			"
 			[jobSubmitV2Utils]="jobSubmitServiceV2.utils"
 			[schema]="schema"
-			[form]="form"
+			[form]="jobSubmitForm"
 			[ngClass]="[schema.config?.classes??'',this.jobSubmitServiceV2.hideFieldsOnLanguageChange({key:schema.key})?'d-none':'']"
 		></hyr-job-submit-v2-composite>
 	</ng-container>

@@ -28,14 +28,11 @@
 		</div>
 	</div>
 </div>
-<div class="text-danger fs-11">
-	<div
-		*ngIf="
-			jobSubmitForm.controls.benefitsFormGroup?.touched &&
-			jobSubmitForm.controls.benefitsFormGroup?.errors?.required
-		"
-		class="m-1"
-	>
-		{{ 'man_power_plan.one_benefit_at_least_is_required' | translate }}
-	</div>
+<div
+	class="text-danger fs-11 m-1"
+	*ngIf="
+		jobSubmitForm.controls.benefitsFormGroup?.touched && jobSubmitForm.controls.benefitsFormGroup?.errors?.required
+	"
+>
+	{{ 'man_power_plan.one_benefit_at_least_is_required' | translate }}
 </div>

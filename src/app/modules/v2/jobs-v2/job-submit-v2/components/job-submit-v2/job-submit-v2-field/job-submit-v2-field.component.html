@@ -2,19 +2,19 @@
 	[inputData]="schema"
 	[formGroup]="form"
 	[renderCountryWithCity]="false"
+	[selectedCountry]="schema.key === 'job_city' ? form?.value?.job_country : ''"
+	[dropdownOptions]="schema.options || []"
+	[disabled]="checkIfDisabled() || schema.config?.isDisabled || false"
+	[ngClass]="schema.fieldClasses || []"
+	(inputIncremented)="actionChanged($event, 'inputIncremented')"
+	(inputDecremented)="actionChanged($event, 'inputDecremented')"
 	(dropDownChanged)="actionChanged($event, 'dropdownChanged')"
 	(dropDownSearch)="dropdownSearched({$event})"
 	(dropdownScrolledToEnd)="dropdownScrolled()"
 	(dropDownCleared)="dropdownCleared($event)"
-	[dropdownOptions]="schema.options || []"
-	[disabled]="checkIfDisabled() || schema.config?.isDisabled || false"
+	[keyReference]="schema.keyReference"
 	class="w-100"
 	*ngIf="!schema.showAs || schema.showAs === 'input'"
-	[ngClass]="schema.fieldClasses || []"
-	(inputIncremented)="actionChanged($event, 'inputIncremented')"
-	(inputDecremented)="actionChanged($event, 'inputDecremented')"
-	[selectedCountry]="schema.key === 'job_city' ? form?.value?.job_country : ''"
-	[keyReference]="schema.keyReference"
 >
 </hyr-dynamic-input-painter>
 <div class="d-flex flex-wrap" *ngIf="schema.showAs === 'info'">
@@ -22,7 +22,6 @@
 		class="w-100 p-2 d-flex badge-pill badge-primary text-primary fs-13 primary-border text-capitalize bg-primary-100 m-0"
 	>
 		<span> {{ schema.label }}</span>
-
 		<span class="text-black">
 			<span class="mx-1">:</span>
 			{{ schema.answer?.join(',') }}

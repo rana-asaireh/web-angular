@@ -18,8 +18,7 @@ import { JOB_SUGGESTION_ACTION } from '@shared/constants/general';
 })
 export class JobSubmitV2Component implements OnInit, OnDestroy {
 	jobSubmitSchema?: JobSubmitSchema;
-	jobSubmitForm = this.jobSubmitServiceV2.form;
-	jobSubmitServiceV2Utils = this.jobSubmitServiceV2.utils;
+	jobSubmitForm = this.jobSubmitServiceV2.jobSubmitForm;
 	constructor(public jobSubmitServiceV2: JobSubmitV2Service, private activatedRoute: ActivatedRoute) {}
 
 	ngOnInit(): void {
@@ -27,13 +26,9 @@ export class JobSubmitV2Component implements OnInit, OnDestroy {
 		this.jobSubmitServiceV2.initPermissions();
 		this.activatedRoute.paramMap.subscribe(param => {
 			this.jobSubmitServiceV2.setJobId({ jobId: param.get('id') as string });
-			this.jobSubmitServiceV2.loadJobTemplateFields();
+			this.jobSubmitServiceV2.getExcludedIncludedFields();
 
-			if (this.jobSubmitServiceV2.jobId) {
-				this.handleUpdateJob();
-			} else {
-				this.handleAddJob();
-			}
+			this.jobSubmitServiceV2.jobId ? this.handleUpdateJob() : this.handleAddJob();
 		});
 	}
 	checkIfFieldShown({
@@ -66,7 +61,7 @@ export class JobSubmitV2Component implements OnInit, OnDestroy {
 	}
 
 	ngOnDestroy(): void {
-		this.jobSubmitServiceV2.form = new FormGroup({});
+		this.jobSubmitServiceV2.jobSubmitForm = new FormGroup({});
 		this.jobSubmitServiceV2.isFullDetails = false;
 		this.jobSubmitServiceV2.schema = undefined;
 		this.jobSubmitServiceV2.jobPost = undefined;
@@ -87,8 +82,8 @@ export class JobSubmitV2Component implements OnInit, OnDestroy {
 
 	handleUpdateJob() {
 		this.activatedRoute.queryParams.subscribe(queryParams => {
-			this.jobSubmitServiceV2.checkJobType({ queryStrings: queryParams });
-			this.jobSubmitServiceV2.loadButtonObject();
+			this.jobSubmitServiceV2.checkJobCreationSource({ queryStrings: queryParams });
+			this.jobSubmitServiceV2.loadMainFormButtonInfo();
 		});
 		this.jobSubmitServiceV2
 			.loadData({
@@ -96,35 +91,28 @@ export class JobSubmitV2Component implements OnInit, OnDestroy {
 				jobId: this.jobSubmitServiceV2.jobId,
 			})
 			.subscribe(() => {
-				this.jobSubmitSchema = this.jobSubmitServiceV2.loadSchema();
-				this.jobSubmitServiceV2.loadDependent({
+				this.jobSubmitSchema = this.jobSubmitServiceV2.loadJobFormSchema();
+				this.jobSubmitServiceV2.loadPermissionsAndValuesDependantOnJobPostResponse({
 					queryParams: this.activatedRoute.snapshot.queryParams,
 				});
-				this.jobSubmitServiceV2.utils.actionHandler.checkForInviewsStage({
-					stages: this.jobSubmitServiceV2.jobPost?.stages_clone,
-				});
-				if (
-					this.jobSubmitServiceV2.isDisabled &&
-					this.jobSubmitServiceV2.suggestedJob === JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION
-				) {
-					this.jobSubmitForm?.disable();
+				if (this.jobSubmitServiceV2?.websiteSettings?.inviews_settings?.enabled) {
+					this.jobSubmitServiceV2.utils.actionHandler.checkForInviewsStage({
+						stages: this.jobSubmitServiceV2.jobPost?.stages_clone,
+					});
 				}
+				this.enableDisableForm();
 			});
 	}
 
 	handleAddJob() {
-		this.jobSubmitServiceV2.checkJobType({});
-		this.jobSubmitSchema = this.jobSubmitServiceV2.loadSchema();
-		this.jobSubmitServiceV2.loadDependent({ queryParams: this.activatedRoute.snapshot.queryParams });
-		this.jobSubmitServiceV2.loadButtonObject();
-		this.jobSubmitServiceV2.utils.actionHandler.checkForInviewsStage({
-			stages: this.jobSubmitServiceV2?.jobPost?.stages_clone,
-		});
+		this.jobSubmitServiceV2.checkJobCreationSource({});
+		this.jobSubmitSchema = this.jobSubmitServiceV2.loadJobFormSchema();
+		this.jobSubmitServiceV2.loadMainFormButtonInfo();
 	}
 
 	enableDisableForm() {
 		if (
-			this.jobSubmitServiceV2.isDisabled &&
+			this.jobSubmitServiceV2.isFormFieldsDisabled &&
 			this.jobSubmitServiceV2.suggestedJob === JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION
 		) {
 			this.jobSubmitForm?.disable();

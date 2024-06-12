@@ -31,7 +31,7 @@ export class JobSubmitV2FieldComponent implements OnInit {
 	}
 
 	dropdownSearched({ $event }: { $event: SearchEvent }) {
-		this.initializeScroll();
+		this.initializeDropDownScroll();
 		this.loadDropdownOptions({ schema: this.schema, keepOldValues: false, term: $event.data.term });
 	}
 
@@ -53,7 +53,7 @@ export class JobSubmitV2FieldComponent implements OnInit {
 	}
 
 	dropdownCleared($event: any) {
-		this.initializeScroll();
+		this.initializeDropDownScroll();
 		if (this.schema?.type === INPUT_BUILDER_TYPES.DROPDOWN_LIST && this.schema.dropdownListApiKey && this.schema) {
 			this.schema.dropdownListApiKey.lastPageScrolledTo = 1;
 			this.loadDropdownOptions({ schema: this.schema, keepOldValues: false });
@@ -121,7 +121,7 @@ export class JobSubmitV2FieldComponent implements OnInit {
 		}
 	}
 
-	initializeScroll(): void {
+	initializeDropDownScroll(): void {
 		if (this.schema.dropdownListApiKey) {
 			this.schema.dropdownListApiKey.lastPageScrolledTo = 1;
 		}
