@@ -87,6 +87,10 @@ export class DashboardV2Service {
 				key: 'highest_education',
 			},
 			{
+				header: 'dashboard.job_id',
+				key: 'job_number',
+			},
+			{
 				header: 'dashboard.job_title',
 				key: 'job_title',
 			},
@@ -114,28 +118,26 @@ export class DashboardV2Service {
 	mapApplicationsToDashboardColumns(applications: ElasticResponse): DashboardTableRow[] {
 		const currentLang = this.currentUserService.getCurrentLanguage()?.toUpperCase() || LANGUAGE.EN;
 		return applications.hits.hits.map((applicant: Hit) => {
+			const jobseeker = applicant?._source?.jobseeker;
+			const jobPost = applicant?._source?.job_post;
 			return {
-				ref_number: applicant?._source?.jobseeker?.job_seeker_sequential_id,
-				candidate_name: applicant?._source?.jobseeker?.full_name,
-				candidate_email: applicant?._source?.jobseeker?.email,
-				years_of_experience: applicant?._source?.jobseeker?.years_of_experience,
-				nationality: applicant?._source?.jobseeker.nationality?.translations?.[currentLang]?.job_post,
-				gender: applicant?._source?.jobseeker?.gender?.translations?.[currentLang]?.job_post,
-				age: applicant?._source?.jobseeker?.date_of_birth
-					? this.agePipe.transform(applicant?._source?.jobseeker?.date_of_birth + '')
-					: '',
-				mobile_number: applicant?._source?.jobseeker?.mobile_number,
-				highest_education:
-					applicant?._source?.jobseeker?.highest_education?.translations?.[currentLang]?.job_post,
-				job_title: applicant?._source?.job_post?.basic_details?.title,
+				ref_number: jobseeker?.job_seeker_sequential_id,
+				candidate_name: jobseeker?.full_name,
+				candidate_email: jobseeker?.email,
+				years_of_experience: jobseeker?.years_of_experience,
+				nationality: jobseeker.nationality?.translations?.[currentLang]?.job_post,
+				gender: jobseeker?.gender?.translations?.[currentLang]?.job_post,
+				age: jobseeker?.date_of_birth ? this.agePipe.transform(jobseeker?.date_of_birth + '') : '',
+				mobile_number: jobseeker?.mobile_number,
+				highest_education: jobseeker?.highest_education?.translations?.[currentLang]?.job_post,
+				job_title: jobPost?.basic_details?.title,
+				job_number: jobPost?.job_post_number,
 				candidate_profile: {
 					isButton: true,
 					icon: 'ri-eye-fill',
 					clicked: () => {
 						window.open(
-							`${getAlpha()}/admin/talent-acquisition/candidate-search/profile/${
-								applicant?._source?.jobseeker._id
-							}`,
+							`${getAlpha()}/admin/talent-acquisition/candidate-search/profile/${jobseeker?._id}`,
 						);
 					},
 				},
@@ -143,7 +145,7 @@ export class DashboardV2Service {
 					isButton: true,
 					icon: 'ri-eye-fill',
 					clicked: () => {
-						this.hiringManagerPermission(applicant?._source?.job_post?._id, applicant?._id);
+						this.hiringManagerPermission(jobPost?._id, applicant?._id);
 					},
 				},
 			};
@@ -216,7 +218,7 @@ export class DashboardV2Service {
 		modal.componentInstance.searchPlaceholder = 'dashboard.search_by_job_title_v2';
 		modal.componentInstance.columns = [
 			{
-				header: 'dashboard.job_number',
+				header: 'dashboard.job_id',
 				key: 'job_number',
 			},
 			{
@@ -370,7 +372,7 @@ export class DashboardV2Service {
 		];
 		modal.componentInstance.columns = [
 			{
-				header: 'dashboard.job_number',
+				header: 'dashboard.job_id',
 				key: 'job_number',
 			},
 			{

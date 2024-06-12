@@ -92,11 +92,11 @@
 					*ngIf="interviewStage?.interview && !interviewStage?.interview?.details?.response"
 				>
 					<hyr-button
-						label="job_seeker.reject"
-						(clicked)="rejectInterview()"
 						type="btn-secondary"
+						label="talent_acquisition.reject"
+						(clicked)="rejectInterview()"
 					></hyr-button>
-					<hyr-button label="job_seeker.accept" (clicked)="acceptInterview()"></hyr-button>
+					<hyr-button label="talent_acquisition.accept" (clicked)="acceptInterview()"></hyr-button>
 				</div>
 			</div>
 			<div *ngIf="isStage(stageActions.CHECKLIST_WITH_UPLOAD)">

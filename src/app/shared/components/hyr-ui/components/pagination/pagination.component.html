@@ -1,4 +1,10 @@
-<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false" class="sticky-bottom" *ngIf="isSticky">
+<hyr-primary-card-wrapper
+	[showHeader]="false"
+	[withPadding]="false"
+	class="sticky-bottom"
+	*ngIf="isSticky"
+	[ngClass]="[!(collectionSize > pageSize) ? 'd-none' : '']"
+>
 	<ng-template #itemTemplate>
 		<div class="pt-3 px-3 pb-2">
 			<ng-container [ngTemplateOutlet]="paginationTemplate"></ng-container>
