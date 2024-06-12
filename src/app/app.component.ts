@@ -35,7 +35,7 @@ export class AppComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.getWebsiteSettings();
-		this.currentUserService.addGtmToDomAndAddUserDataToDataLayer();
+		this.currentUserService.addGtmToDom();
 		this.loadRecpatchScript();
 		this.loadModalDefaultConfig();
 		this.loadToolTipConfig();
