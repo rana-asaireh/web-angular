@@ -126,6 +126,12 @@ export class InterviewItemComponent implements OnInit {
 	canRequestRefillEvaluations = false;
 	refillReason = '';
 	typeInterview = '';
+	interviewTypeTranslations = {
+		[INTERVIEW_CHANNEL.ONLINE]: 'talent_acquisition.interview_channel.online_interview',
+		[INTERVIEW_CHANNEL.FACE_TO_FACE]: 'talent_acquisition.interview_channel.face_to_face_interview',
+		[INTERVIEW_CHANNEL.TELEPHONIC]: 'talent_acquisition.interview_channel.telephonic',
+	};
+
 	constructor(
 		private datePipe: LocalizedDatePipe,
 		public translate: TranslateService,
@@ -144,13 +150,7 @@ export class InterviewItemComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.typeInterview =
-			this.interview?.details?.type === this.interviewChannel.ONLINE
-				? 'talent_acquisition.interview_channel.online_interview'
-				: this.interview?.details?.type === this.interviewChannel.FACE_TO_FACE
-				? 'talent_acquisition.interview_channel.face_to_face_interview'
-				: 'talent_acquisition.interview_channel.telephonic';
-		this.isSuperAdmin = this.currentUserService.isSuperAdmin();
+		this.typeInterview = this.interviewTypeTranslations[this.interview?.details?.type] || '';
 		this.isSiteEmployer = this.currentUserService.isSiteEmployer();
 		const interviewTimeZoneOffset = spacetime.now(this.interview?.details?.timezone)?.offset() / 60;
 		this.timeZoneOffset =
