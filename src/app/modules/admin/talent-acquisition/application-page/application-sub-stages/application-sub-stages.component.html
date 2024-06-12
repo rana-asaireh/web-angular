@@ -107,7 +107,7 @@
 			class="col-xl-auto col-xxxl"
 			[ngbNavItem]="QUESTIONNAIRE"
 			(click)="changeTab(QUESTIONNAIRE)"
-			*ngIf="isQuestionnaireTabVisible && application?.questionnaires"
+			*ngIf="isQuestionnaireTabVisible && application?.questionnaires?.length"
 		>
 			<a ngbNavLink>
 				<i class="ri-list-check-2 mr-1"></i>
@@ -118,7 +118,6 @@
 				<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false">
 					<ng-template #itemTemplate>
 						<hyr-questionnaires
-							*ngIf="application?.questionnaires"
 							[questionnaires]="application.questionnaires"
 							[isQuestionDisabled]="true"
 							[withMaxHeight100VH]="true"

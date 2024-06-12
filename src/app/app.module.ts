@@ -59,7 +59,7 @@ const interceptors = [
 			defaultLanguage: 'en',
 		}),
 		GoogleTagManagerModule.forRoot({
-			id: environment.googleTagId,
+			id: environment.googleTagManagerId,
 		}),
 	],
 	providers: [
