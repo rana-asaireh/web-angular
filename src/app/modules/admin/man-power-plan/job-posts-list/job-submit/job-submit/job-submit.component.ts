@@ -971,7 +971,6 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 			number_of_vacancies: true,
 			budgeted: true,
 			jobRequestLimited: true,
-			inviews: true,
 		};
 		this.haveOtherThanBasicKeys = Object.keys(this.visibilityFormStatus).some(
 			key => !basicKeys[key] && this.visibilityFormStatus[key],
