@@ -125,7 +125,7 @@ export class InterviewItemComponent implements OnInit {
 	msPerDay = 1000 * 60 * 60 * 24;
 	canRequestRefillEvaluations = false;
 	refillReason = '';
-
+	typeInterview = '';
 	constructor(
 		private datePipe: LocalizedDatePipe,
 		public translate: TranslateService,
@@ -144,6 +144,12 @@ export class InterviewItemComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
+		this.typeInterview =
+			this.interview?.details?.type === this.interviewChannel.ONLINE
+				? 'talent_acquisition.interview_channel.online_interview'
+				: this.interview?.details?.type === this.interviewChannel.FACE_TO_FACE
+				? 'talent_acquisition.interview_channel.face_to_face_interview'
+				: 'talent_acquisition.interview_channel.telephonic';
 		this.isSuperAdmin = this.currentUserService.isSuperAdmin();
 		this.isSiteEmployer = this.currentUserService.isSiteEmployer();
 		const interviewTimeZoneOffset = spacetime.now(this.interview?.details?.timezone)?.offset() / 60;
