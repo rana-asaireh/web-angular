@@ -3,6 +3,7 @@ import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import { HttpClient } from '@angular/common/http';
+import { OfferLetterContent } from '@shared/models/offer-letter';
 
 @Injectable({
 	providedIn: 'root',
@@ -19,6 +20,12 @@ export class OfferLetterService {
 			map((data: any) => {
 				return data;
 			}),
+		);
+	}
+
+	getOfferContent(data: { id: string }): Observable<OfferLetterContent> {
+		return this.http.get<OfferLetterContent>(
+			apiPaths.admin.talentAcquisition.getOfferContent.replace('{id}', data.id),
 		);
 	}
 
