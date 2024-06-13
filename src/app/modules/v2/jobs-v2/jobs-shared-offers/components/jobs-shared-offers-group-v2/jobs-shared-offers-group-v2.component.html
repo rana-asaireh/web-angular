@@ -12,8 +12,8 @@
 				>
 			</div>
 			<div class="text-color">
-				<span> {{ 'talent_acquisition.posted_on' | translate }} </span>
-				<hyr-date [date]="sharedOffers.publishing_date"></hyr-date>
+				<span>{{ 'talent_acquisition.posted_on' | translate }}</span>
+				<hyr-date [date]="sharedOffers.data[0].job_post.publishing_date" class="ml-1"></hyr-date>
 			</div>
 		</div>
 		<div class="col-12 col-lg-4 d-flex justify-content-lg-end mt-2 mt-lg-0">
