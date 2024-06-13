@@ -22,4 +22,9 @@ export interface OfferLetters {
 	limit: number;
 }
 
+export interface OfferLetterContent {
+	routing_doc_content: string;
+	offer_letter_content: string;
+}
+
 export type OfferLettersType = 'OFFER_LETTER' | 'ROUTING_DOCS';

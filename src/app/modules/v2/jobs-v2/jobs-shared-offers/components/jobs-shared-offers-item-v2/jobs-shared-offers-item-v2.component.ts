@@ -14,6 +14,8 @@ import { ModalComponent } from '@shared/components/modal/modal.component';
 import { SHARED_ITEM_STATUS } from '@shared/constants/general';
 import { ApproversModalV2Component } from '../approvers-modal-v2/approvers-modal-v2.component';
 import { capitalizeSentences } from '@shared/utilities/string';
+import { OfferLetterService } from 'src/app/modules/admin/offer-settings/offer-letter/service/offer-letter.service';
+import { OfferLetterContent } from '@shared/models/offer-letter';
 
 @Component({
 	selector: 'hyr-jobs-shared-offers-item-v2',
@@ -68,6 +70,7 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 		private currentUserService: CurrentUserService,
 		private router: Router,
 		private route: ActivatedRoute,
+		private offerService: OfferLetterService,
 	) {}
 
 	ngOnInit(): void {
@@ -284,16 +287,21 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 	}
 
 	openOfferLetterModal(sharedOffersItem: SharedOffersModel): void {
-		const modalReference = this.modalService.open(ModalComponent, { size: 'xl' });
-		modalReference.componentInstance.header = this.translateService.instant('talent_acquisition.offer_preview_v1', {
-			stage_offer_name: sharedOffersItem.routing_doc_file
-				? sharedOffersItem?.routing_doc?.name
-				: sharedOffersItem?.offer_letter?.name,
+		this.offerService.getOfferContent({ id: sharedOffersItem._id }).subscribe((offer: OfferLetterContent) => {
+			const modalReference = this.modalService.open(ModalComponent, { size: 'xl' });
+			modalReference.componentInstance.header = this.translateService.instant(
+				'talent_acquisition.offer_preview_v1',
+				{
+					stage_offer_name: sharedOffersItem.routing_doc_file
+						? sharedOffersItem?.routing_doc?.name
+						: sharedOffersItem?.offer_letter?.name,
+				},
+			);
+			modalReference.componentInstance.body = offer.routing_doc_content
+				? offer.routing_doc_content
+				: offer.offer_letter_content;
+			modalReference.componentInstance.isSubmitButtonShown = false;
 		});
-		modalReference.componentInstance.body = sharedOffersItem.routing_doc_content
-			? sharedOffersItem.routing_doc_content
-			: sharedOffersItem.offer_letter_content;
-		modalReference.componentInstance.isSubmitButtonShown = false;
 	}
 
 	openReasonMessageModal(): void {

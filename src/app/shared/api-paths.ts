@@ -521,6 +521,7 @@ export const apiPaths = {
 			previewJobOfferDocument: environment.apiPath + '/job-offer/{id}/preview',
 			shareOfferLetter: environment.apiPath + '/job-offer/{id}/send-for-approvers',
 			getApplicationOffers: environment.apiPath + '/job-offer/{id}',
+			getOfferContent: `${environment.apiPath}/job-offer/{id}/offer-content`,
 			submitEvaluation: `${environment.apiPath}/interviews/{id}/evaluation`,
 			evaluationResults: `${environment.apiPath}/interviews/{id}/evaluation`,
 			getEvaluationHistory: `${environment.apiPath}/interviews/{interview_id}/evaluation-archive`,
