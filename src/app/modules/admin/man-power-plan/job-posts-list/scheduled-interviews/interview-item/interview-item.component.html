@@ -232,8 +232,8 @@
 						{{ 'talent_acquisition.interview_type' | translate }}
 					</span>
 
-					<p class="pt-1" [ngClass]="{ 'text-color': !evaluationFilled }">
-						{{ typeInterview | translate }}
+					<p class="pt-1" [ngClass]="{ 'text-color': !evaluationFilled }" *ngIf="interview?.details?.type">
+						{{ interviewTypeTranslations[interview.details.type] | translate }}
 					</p>
 				</div>
 				<div class="mt-3" [ngClass]="{ 'opacity-50': evaluationFilled }">
