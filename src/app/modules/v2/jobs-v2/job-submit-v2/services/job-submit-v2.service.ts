@@ -434,9 +434,6 @@ export class JobSubmitV2Service {
 										formValues[key] = [];
 										const fieldSchema = this.getField({ fieldKey: key });
 										if (fieldSchema) {
-											// value?.forEach(val => {
-											// 	// fieldSchema.options?.unshift({ _id: val._id, option: val?.job_post });
-											// });
 											if (value.length) {
 												formValues[key] = value.map(val => val._id);
 											}
@@ -913,7 +910,6 @@ export class JobSubmitV2Service {
 
 	getField({ fieldKey }: { fieldKey: string }): DynamicInput | undefined {
 		let wantedField: DynamicInput | undefined;
-
 		this.schema?.mainSection.forEach((section: JobSubmitPrimarySection) => {
 			section.primaryFieldsGroups.forEach((fieldGroup: PrimaryFieldsGroups) => {
 				// @ts-ignore
@@ -1015,7 +1011,7 @@ export class JobSubmitV2Service {
 	loadPermissionsAndValuesDependantOnJobPostResponse({ queryParams }: { queryParams: Params }) {
 		this.translations = this.jobPost?.translations || {};
 		this.isFormFieldsDisabled = !!this.checkIsFormFieldsDisabled();
-		this.isPublished = queryParams.queryParams?.publish === 'true';
+		this.isPublished = queryParams?.publish === 'true';
 	}
 
 	private checkIsFormFieldsDisabled() {
@@ -2088,7 +2084,7 @@ export class JobSubmitV2Service {
 	}
 
 	loadJobFormSchema() {
-		return loadJobFormSchema({
+		this.schema = loadJobFormSchema({
 			jobPost: this.jobPost,
 			websiteSettings: this.websiteSettings,
 			jobExtraFields: this.jobExtraFields,
@@ -2105,5 +2101,6 @@ export class JobSubmitV2Service {
 			getItems: this.getItems,
 			formatDynamicInputOptions: this.formatDynamicInputOptions,
 		});
+		return this.schema;
 	}
 }
