@@ -6,7 +6,7 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { CountriesAndCitiesService } from '../../../../../../dropdown-values/countries-and-cities/countries-and-cities.service';
 import { BenefitItem } from '@shared/models/job-benefit.model';
 import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
-import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { WebsiteSettings, WebsiteSettingsDefaultValues } from '@shared/models/web-site-settings.model';
 import { ScaleLevel } from '@shared/models/salary-scale';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants/inputs';
@@ -90,41 +90,40 @@ export class BenefitsMainInputsComponent implements OnInit, OnChanges {
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes?.salaryScaleLevels?.currentValue) {
 			this.addSalaryScaleLevels(changes?.salaryScaleLevels?.currentValue);
-		} else if (changes.websiteSettings?.currentValue) {
-			this.setDefaultValues(changes.websiteSettings?.currentValue);
+		} else if (changes.websiteSettings?.currentValue?.default_values) {
+			this.setDefaultValues(changes.websiteSettings?.currentValue?.default_values);
 		}
 	}
 
-	setDefaultValues(websiteSettings: WebsiteSettings): void {
-		if (websiteSettings.default_values) {
-			this.formGroup.get('mainInfo')?.patchValue({
-				country: websiteSettings.default_values.jobseeker_country_of_residence?._id,
-				...(websiteSettings.default_values.jobseeker_nationality?._id && {
-					nationality: [websiteSettings.default_values.jobseeker_nationality?._id],
-				}),
-			});
-			if (websiteSettings.default_values.jobseeker_country_of_residence) {
-				this.selectedCountryId = websiteSettings.default_values.jobseeker_country_of_residence._id;
-				this.getCitiesList();
-				this.country = this.setupCurrentOption(
-					{
-						id: -1,
-						key: websiteSettings.default_values.jobseeker_country_of_residence._id,
-						value: websiteSettings.default_values.jobseeker_country_of_residence.job_post,
-					},
-					this.country,
-				);
-			}
-			if (websiteSettings.default_values.jobseeker_nationality) {
-				this.nationality = this.setupCurrentOption(
-					{
-						id: -1,
-						key: websiteSettings.default_values.jobseeker_nationality._id,
-						value: websiteSettings.default_values.jobseeker_nationality.job_post,
-					},
-					this.nationality,
-				);
-			}
+	setDefaultValues(defaultValues: WebsiteSettingsDefaultValues): void {
+		const { jobseeker_country_of_residence, jobseeker_nationality } = defaultValues;
+		this.formGroup.get('mainInfo')?.patchValue({
+			country: jobseeker_country_of_residence?._id,
+			...(jobseeker_nationality?._id && {
+				nationality: [jobseeker_nationality?._id],
+			}),
+		});
+		if (jobseeker_country_of_residence) {
+			this.selectedCountryId = jobseeker_country_of_residence._id;
+			this.getCitiesList();
+			this.country = this.setupCurrentOption(
+				{
+					id: -1,
+					key: jobseeker_country_of_residence._id,
+					value: jobseeker_country_of_residence.job_post,
+				},
+				this.country,
+			);
+		}
+		if (jobseeker_nationality) {
+			this.nationality = this.setupCurrentOption(
+				{
+					id: -1,
+					key: jobseeker_nationality._id,
+					value: jobseeker_nationality.job_post,
+				},
+				this.nationality,
+			);
 		}
 	}
 
