@@ -6,7 +6,7 @@
 			<p class="fs-20 mb-2 font-weight-bold text-truncate" [ngbTooltip]="profile?.full_name">
 				{{ profile?.full_name }}
 			</p>
-			<p class="mb-2 fs-20">{{ currentWorkExperience?.job }}</p>
+			<p class="mb-2 fs-20">{{ currentJobTitle }}</p>
 			<p class="m-0 fs-20">{{ 'job_seeker.reference' | translate }} {{ profile?.job_seeker_sequential_id }}</p>
 			<span
 				*ngIf="profile?.blacklisted && currentUserService.getUserType() !== USER_TYPES.JOB_SEEKER"
