@@ -446,7 +446,44 @@ export class JobSubmitV2Service {
 								}
 							});
 							formValues.title = data.job_title || '';
-							form.patchValue(formValues);
+							const orgStructure = this.getField({ fieldKey: 'org_structure' });
+							if (
+								orgStructure !== undefined &&
+								!orgStructure.options?.find(org => org._id === data.org_structure)
+							) {
+								this.http
+									.get(
+										apiPaths.admin.orgStructure.getItem.replace(
+											'{id}',
+											data.org_structure as string,
+										),
+									)
+									.subscribe(org_structure => {
+										if (orgStructure) {
+											this.selectedOrgStructure = org_structure;
+											this.orgStructureLevels = this.selectedOrgStructure.levels;
+											if (
+												this.schema?.mainSection?.[0]?.primaryFieldsGroups?.[0]
+													?.primaryFields?.[3]?.options?.length
+											) {
+												this.schema.mainSection[0].primaryFieldsGroups[0].primaryFields[3].options?.unshift(
+													{
+														_id: (org_structure as OrgStructure)._id,
+														option: (org_structure as OrgStructure).name || '',
+													},
+												);
+												this.schema.mainSection[0].primaryFieldsGroups[0].primaryFields[3] = {
+													...this.schema.mainSection[0].primaryFieldsGroups[0]
+														.primaryFields[3],
+												};
+												this.schema.mainSection[0].primaryFieldsGroups[0].primaryFields[3].answer = this.selectedOrgStructure._id;
+											}
+											form.patchValue(formValues);
+										}
+									});
+							} else {
+								form.patchValue(formValues);
+							}
 						});
 				},
 				stageTemplateChanged: ({
