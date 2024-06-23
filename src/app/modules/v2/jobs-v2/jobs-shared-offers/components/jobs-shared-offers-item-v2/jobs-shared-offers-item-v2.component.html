@@ -174,8 +174,8 @@
 							"
 							[ngbTooltip]="
 								sharedOffersItem.routing_doc_file
-									? sharedOffersItem.routing_doc.name
-									: sharedOffersItem.offer_letter.name
+									? sharedOffersItem?.routing_doc?.name
+									: sharedOffersItem?.offer_letter?.name
 							"
 							[label]="'talent_acquisition.download' | translate"
 							type="btn-outline-primary"
@@ -193,8 +193,8 @@
 							icon="ri-eye-line"
 							[ngbTooltip]="
 								sharedOffersItem.routing_doc_file
-									? sharedOffersItem.routing_doc.name
-									: sharedOffersItem.offer_letter.name
+									? sharedOffersItem?.routing_doc?.name
+									: sharedOffersItem?.offer_letter?.name
 							"
 							[label]="'talent_acquisition.view' | translate"
 							[block]="true"
