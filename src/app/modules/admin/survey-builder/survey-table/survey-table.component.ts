@@ -67,10 +67,11 @@ export class SurveyTableComponent implements OnInit, OnChanges {
 		this.surveyService.getSubmitted({ application: this.applicationId }).subscribe((res: any) => {
 			this.surveysList = res;
 			this.rows = res.map((survey: any) => {
-				const userRole =
+				const userRole = this.translateService.instant(
 					survey.user_role === SURVEY_USER_ROLES_OPTIONS.HIRING_MANAGER
-						? this.translateService.instant(`talent_acquisition.hiring_managers`)
-						: this.translateService.instant(`talent_acquisition.candidates`);
+						? `talent_acquisition.hiring_managers`
+						: `talent_acquisition.candidates`,
+				);
 
 				return [
 					{
