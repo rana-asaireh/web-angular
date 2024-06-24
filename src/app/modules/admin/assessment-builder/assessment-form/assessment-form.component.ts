@@ -249,7 +249,7 @@ export class AssessmentFormComponent implements OnInit, OnDestroy {
 			});
 			modalReference.componentInstance.header = this.translateService.instant('settings.dropdown_values.delete');
 			modalReference.componentInstance.body = this.translateService.instant(
-				'assessment_builder.delete_question_confirmation_body',
+				'settings.job_questions.are_you_sure_want_to_remove_question',
 			);
 			modalReference.result
 				.then(() => {
