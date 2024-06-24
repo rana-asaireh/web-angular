@@ -247,7 +247,6 @@ export function loadJobFormSchema({
 						title: 'man_power_plan.org_structure',
 						classes: '',
 						key: SECTION_KEYS.ORG_STRUCTURE,
-						hasPermissionToShow: 'isFullDetails',
 
 						showWhen: {
 							dependOn: 'anyFieldValue',
@@ -1294,6 +1293,11 @@ export function loadJobFormSchema({
 								type: 'composite',
 								label: '',
 								answer: jobPost?.basic_details?.applicants_names || [''],
+								showWhen: {
+									dependOn: 'specificFieldValue',
+									affectingFieldKeyIs: 'requisition_type',
+									affectingFieldValueInclude: [`${REQUISITION_TYPES.REPLACEMENT}`],
+								},
 								config: {
 									classes: 'd-flex flex-wrap col-12 row-gap-2',
 									hideAddMoreButton: true,

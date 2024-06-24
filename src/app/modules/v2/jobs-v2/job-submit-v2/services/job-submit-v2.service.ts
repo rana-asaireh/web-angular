@@ -16,7 +16,7 @@ import { ElasticResponse } from '@shared/models/elastic.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { apiPaths } from '@shared/api-paths';
 import { Observable, combineLatest, of } from 'rxjs';
-import { JOB_POST_ITEM_ACTIONS } from '@shared/constants/jobs';
+import { JOB_POST_ITEM_ACTIONS, REQUISITION_TYPES } from '@shared/constants/jobs';
 import { map, mergeMap, tap } from 'rxjs/operators';
 import { SalaryRangeUnit, SalaryScaleLevel } from '@shared/models/salary-scale.model';
 import { ADMIN_ROLES, FIXED_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
@@ -323,76 +323,7 @@ export class JobSubmitV2Service {
 						return orgs.id === $event?.event?.id;
 					});
 					this.orgStructureLevels = this.selectedOrgStructure?.levels;
-					this.loadOrgDependantSectionFields({
-						sectionKey: SECTION_KEYS.ORG_STRUCTURE,
-						onlyFirstFieldIsRequired: true,
-						exists: false,
-						isDisabled: true,
-						prefix: ORG_STRUCTURE_PREFIX.ORG_STRUCTURE,
-						actionChangedKey: 'orgUnitDropdownChanged',
-					});
-
-					if (!this.hiringManagerList?.length) {
-						this.utils
-							.loadDropdownListOptions({
-								apiKey: `${apiPaths.admin.users.find}?role_key=${FIXED_ROLES_KEYS.HIRING_MANAGER}`,
-								params: {
-									status: 'active',
-									...(this.filterByOrg && {
-										name: 'org_structures',
-										value: this.selectedOrgStructure._id,
-									}),
-								},
-							})
-							.subscribe((hiringMangers: { list: Option[]; next: number }) => {
-								this.hiringManagerList = hiringMangers.list;
-								this.loadOrgDependantSectionFields({
-									sectionKey: SECTION_KEYS.HIRING_MANAGERS,
-									options: this.hiringManagerList,
-									prefix: ORG_STRUCTURE_PREFIX.HIRING_MANAGERS,
-									exists: false,
-									isDisabled: true,
-									showAs: this.canEditHiringManagers ? 'input' : 'info',
-								});
-							});
-					} else {
-						this.loadOrgDependantSectionFields({
-							sectionKey: SECTION_KEYS.HIRING_MANAGERS,
-							options: this.hiringManagerList,
-							prefix: ORG_STRUCTURE_PREFIX.HIRING_MANAGERS,
-							exists: false,
-							isDisabled: true,
-							showAs: this.canEditHiringManagers ? 'input' : 'info',
-						});
-					}
-
-					if (!this.approversList?.length) {
-						this.utils
-							.loadDropdownListOptions({
-								apiKey: `${apiPaths.admin.users.list}`,
-								params: { status: 'active' },
-							})
-							.subscribe((approvers: { list: Option[]; next: number }) => {
-								this.approversList = approvers.list;
-								this.loadOrgDependantSectionFields({
-									sectionKey: SECTION_KEYS.APPROVERS,
-									options: this.approversList,
-									prefix: ORG_STRUCTURE_PREFIX.APPROVERS,
-									exists: false,
-									isDisabled: true,
-									showAs: this.canEditApprovers ? 'input' : 'info',
-								});
-							});
-					} else {
-						this.loadOrgDependantSectionFields({
-							sectionKey: SECTION_KEYS.APPROVERS,
-							options: this.approversList,
-							prefix: ORG_STRUCTURE_PREFIX.APPROVERS,
-							exists: false,
-							isDisabled: true,
-							showAs: this.canEditApprovers ? 'input' : 'info',
-						});
-					}
+					this.loadOrgDependantFields();
 				},
 				orgStructureUnit: ({ $event, form }: { $event: any; form: FormGroup }) => {
 					const index = this.orgStructureLevels?.findIndex(orgLevel => {
@@ -416,10 +347,8 @@ export class JobSubmitV2Service {
 				},
 				jobTemplateChanged: ({
 					$event,
-					form,
 				}: {
 					$event: { event: { id: string; input: InputBase<Dropdown> }; input: DynamicInput };
-					form: FormGroup;
 				}) => {
 					const formValues: { [key: string]: string | string[] } = {};
 					const ignoreList = ['_v', 'created_by', 'updated_at', 'title'];
@@ -446,61 +375,27 @@ export class JobSubmitV2Service {
 								}
 							});
 							formValues.title = data.job_title || '';
-							const orgStructureIndex = this.getFieldIndex({ fieldKey: 'org_structure' });
-							if (orgStructureIndex?.length === 3) {
+							const orgStructureIndex = this.getFieldIndex({ targetFieldKey: 'org_structure' });
+							// 3 represents main Section index , primaryFieldsGroups index and primaryField index.
+							const isOrgStructureIndicesEqualTo3 = orgStructureIndex?.length === 3;
+							if (isOrgStructureIndicesEqualTo3) {
 								const orgStructure = this.schema?.mainSection?.[orgStructureIndex[0]]
 									?.primaryFieldsGroups?.[orgStructureIndex[1]]?.primaryFields?.[
 									orgStructureIndex[2]
 								];
-								if (
-									orgStructure !== undefined &&
-									!orgStructure.options?.find(org => org._id === data.org_structure)
-								) {
-									this.http
-										.get(
-											apiPaths.admin.orgStructure.getItem.replace(
-												'{id}',
-												data.org_structure as string,
-											),
-										)
-										.subscribe(org_structure => {
-											if (orgStructure) {
-												this.selectedOrgStructure = org_structure;
-												this.orgStructureLevels = this.selectedOrgStructure.levels;
-												if (
-													orgStructureIndex?.length === 3 &&
-													this.schema?.mainSection?.[orgStructureIndex[0]]
-														?.primaryFieldsGroups?.[orgStructureIndex[1]]?.primaryFields?.[
-														orgStructureIndex[2]
-													]?.options?.length
-												) {
-													this.schema?.mainSection?.[
-														orgStructureIndex[0]
-													]?.primaryFieldsGroups?.[orgStructureIndex[1]]?.primaryFields?.[
-														orgStructureIndex[2]
-													].options?.unshift({
-														_id: (org_structure as OrgStructure)._id,
-														option: (org_structure as OrgStructure).name || '',
-													});
-													this.schema.mainSection[orgStructureIndex[0]].primaryFieldsGroups[
-														orgStructureIndex[1]
-													].primaryFields[orgStructureIndex[2]] = {
-														...this.schema.mainSection[orgStructureIndex[0]]
-															.primaryFieldsGroups[orgStructureIndex[1]].primaryFields[
-															orgStructureIndex[2]
-														],
-													};
-													this.schema.mainSection[orgStructureIndex[0]].primaryFieldsGroups[
-														orgStructureIndex[1]
-													].primaryFields[
-														orgStructureIndex[2]
-													].answer = this.selectedOrgStructure._id;
-												}
-												form.patchValue(formValues);
-											}
-										});
+								const isOrgOptionExist = orgStructure?.options?.some(
+									org => org._id === data.org_structure,
+								);
+								if (orgStructure && data.org_structure && !isOrgOptionExist) {
+									this.loadMissingOrgStructureAndPatchFormValue({
+										data,
+										orgStructure,
+										orgStructureIndex,
+										isOrgStructureIndices: isOrgStructureIndicesEqualTo3,
+										formValues,
+									});
 								} else {
-									form.patchValue(formValues);
+									this.patchJobSubmitFormValue({ formValues });
 								}
 							}
 						});
@@ -970,34 +865,20 @@ export class JobSubmitV2Service {
 			for (let mainSectionIndex = 0; mainSectionIndex < this.schema?.mainSection?.length; mainSectionIndex++) {
 				const section = this.schema?.mainSection[mainSectionIndex];
 
-				for (
-					let primaryFieldSIndex = 0;
-					primaryFieldSIndex < section?.primaryFieldsGroups.length;
-					primaryFieldSIndex++
-				) {
-					const fieldGroup = section?.primaryFieldsGroups?.[primaryFieldSIndex];
-					for (let fieldIndex = 0; fieldIndex < fieldGroup.primaryFields?.length; fieldIndex++) {
-						const field = fieldGroup.primaryFields[fieldIndex];
-						if (fieldKey === field.key) {
-							return (wantedField = field);
+				for (const primaryFieldGroup of section?.primaryFieldsGroups) {
+					for (const primaryField of primaryFieldGroup.primaryFields) {
+						if (fieldKey === primaryField.key) {
+							return (wantedField = primaryField);
 						}
 					}
 				}
 			}
 		}
-		// this.schema?.mainSection.forEach((section: JobSubmitPrimarySection,mainSectionIndex:number) => {
-		// 	section.primaryFieldsGroups.forEach((fieldGroup: PrimaryFieldsGroups,primaryFieldSIndex:number) => {
-		// 		fieldGroup.primaryFields.forEach((field,fieldIndex) => {
-		// 			if (fieldKey === field.key) {
-		// 				wantedField = field;
-		// 			}
-		// 		});
-		// 	});
-		// });
+
 		return wantedField;
 	}
 
-	getFieldIndex({ fieldKey }: { fieldKey: string }) {
+	getFieldIndex({ targetFieldKey }: { targetFieldKey: string }) {
 		let fieldIndexInObject: number[] | undefined;
 		if (this.schema?.mainSection) {
 			for (let mainSectionIndex = 0; mainSectionIndex < this.schema?.mainSection?.length; mainSectionIndex++) {
@@ -1011,7 +892,7 @@ export class JobSubmitV2Service {
 					const fieldGroup = section?.primaryFieldsGroups?.[primaryFieldSIndex];
 					for (let fieldIndex = 0; fieldIndex < fieldGroup.primaryFields?.length; fieldIndex++) {
 						const field = fieldGroup.primaryFields[fieldIndex];
-						if (fieldKey === field.key) {
+						if (targetFieldKey === field.key) {
 							return (fieldIndexInObject = [mainSectionIndex, primaryFieldSIndex, fieldIndex]);
 						}
 					}
@@ -1901,9 +1782,12 @@ export class JobSubmitV2Service {
 					},
 				}),
 				requisition_type: formData.requisition_type,
-				applicants_names: formData.applicants_names?.map((item: { [key: string]: string }) => {
-					return Object.values(item)?.[0];
-				}),
+				applicants_names:
+					formData.requisition_type === REQUISITION_TYPES.REPLACEMENT
+						? formData.applicants_names?.map((item: { [key: string]: string }) => {
+								return Object.values(item)?.[0];
+						  })
+						: [],
 			},
 			extra_details: {
 				...(isNotNullable(formData.convertToBePublicDate) && {
@@ -2199,5 +2083,128 @@ export class JobSubmitV2Service {
 			formatDynamicInputOptions: this.formatDynamicInputOptions,
 		});
 		return this.schema;
+	}
+
+	loadOrgDependantFields() {
+		this.loadOrgDependantSectionFields({
+			sectionKey: SECTION_KEYS.ORG_STRUCTURE,
+			onlyFirstFieldIsRequired: true,
+			exists: false,
+			isDisabled: true,
+			prefix: ORG_STRUCTURE_PREFIX.ORG_STRUCTURE,
+			actionChangedKey: 'orgUnitDropdownChanged',
+		});
+
+		if (!this.hiringManagerList?.length) {
+			this.utils
+				.loadDropdownListOptions({
+					apiKey: `${apiPaths.admin.users.find}?role_key=${FIXED_ROLES_KEYS.HIRING_MANAGER}`,
+					params: {
+						status: 'active',
+						...(this.filterByOrg && {
+							name: 'org_structures',
+							value: this.selectedOrgStructure._id,
+						}),
+					},
+				})
+				.subscribe((hiringMangers: { list: Option[]; next: number }) => {
+					this.hiringManagerList = hiringMangers.list;
+					this.loadOrgDependantSectionFields({
+						sectionKey: SECTION_KEYS.HIRING_MANAGERS,
+						options: this.hiringManagerList,
+						prefix: ORG_STRUCTURE_PREFIX.HIRING_MANAGERS,
+						exists: false,
+						isDisabled: true,
+						showAs: this.canEditHiringManagers ? 'input' : 'info',
+					});
+				});
+		} else {
+			this.loadOrgDependantSectionFields({
+				sectionKey: SECTION_KEYS.HIRING_MANAGERS,
+				options: this.hiringManagerList,
+				prefix: ORG_STRUCTURE_PREFIX.HIRING_MANAGERS,
+				exists: false,
+				isDisabled: true,
+				showAs: this.canEditHiringManagers ? 'input' : 'info',
+			});
+		}
+
+		if (!this.approversList?.length) {
+			this.utils
+				.loadDropdownListOptions({
+					apiKey: `${apiPaths.admin.users.list}`,
+					params: { status: 'active' },
+				})
+				.subscribe((approvers: { list: Option[]; next: number }) => {
+					this.approversList = approvers.list;
+					this.loadOrgDependantSectionFields({
+						sectionKey: SECTION_KEYS.APPROVERS,
+						options: this.approversList,
+						prefix: ORG_STRUCTURE_PREFIX.APPROVERS,
+						exists: false,
+						isDisabled: true,
+						showAs: this.canEditApprovers ? 'input' : 'info',
+					});
+				});
+		} else {
+			this.loadOrgDependantSectionFields({
+				sectionKey: SECTION_KEYS.APPROVERS,
+				options: this.approversList,
+				prefix: ORG_STRUCTURE_PREFIX.APPROVERS,
+				exists: false,
+				isDisabled: true,
+				showAs: this.canEditApprovers ? 'input' : 'info',
+			});
+		}
+	}
+
+	loadMissingOrgStructureAndPatchFormValue({
+		data,
+		orgStructure,
+		orgStructureIndex,
+		isOrgStructureIndices,
+		formValues,
+	}: {
+		data: JobTemplate;
+		orgStructure: JobSubmitField;
+		orgStructureIndex: number[];
+		isOrgStructureIndices: boolean;
+		formValues: { [key: string]: any };
+	}) {
+		this.http
+			.get(apiPaths.admin.orgStructure.getItem.replace('{id}', data.org_structure as string))
+			.subscribe(org_structure => {
+				if (orgStructure) {
+					this.selectedOrgStructure = org_structure;
+					this.orgStructureLevels = this.selectedOrgStructure.levels;
+					if (
+						isOrgStructureIndices &&
+						this.schema?.mainSection?.[orgStructureIndex[0]]?.primaryFieldsGroups?.[orgStructureIndex[1]]
+							?.primaryFields?.[orgStructureIndex[2]]?.options?.length
+					) {
+						this.schema?.mainSection?.[orgStructureIndex[0]]?.primaryFieldsGroups?.[
+							orgStructureIndex[1]
+						]?.primaryFields?.[orgStructureIndex[2]].options?.unshift({
+							_id: (org_structure as OrgStructure)._id,
+							option: (org_structure as OrgStructure).name || '',
+						});
+						this.schema.mainSection[orgStructureIndex[0]].primaryFieldsGroups[
+							orgStructureIndex[1]
+						].primaryFields[orgStructureIndex[2]] = {
+							...this.schema.mainSection[orgStructureIndex[0]].primaryFieldsGroups[orgStructureIndex[1]]
+								.primaryFields[orgStructureIndex[2]],
+						};
+						this.schema.mainSection[orgStructureIndex[0]].primaryFieldsGroups[
+							orgStructureIndex[1]
+						].primaryFields[orgStructureIndex[2]].answer = this.selectedOrgStructure._id;
+					}
+					this.loadOrgDependantFields();
+					this.patchJobSubmitFormValue({ formValues });
+				}
+			});
+	}
+
+	patchJobSubmitFormValue({ formValues }: { formValues: { [key: string]: any } }) {
+		this.jobSubmitForm.patchValue(formValues);
 	}
 }
