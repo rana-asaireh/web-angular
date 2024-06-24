@@ -446,43 +446,62 @@ export class JobSubmitV2Service {
 								}
 							});
 							formValues.title = data.job_title || '';
-							const orgStructure = this.getField({ fieldKey: 'org_structure' });
-							if (
-								orgStructure !== undefined &&
-								!orgStructure.options?.find(org => org._id === data.org_structure)
-							) {
-								this.http
-									.get(
-										apiPaths.admin.orgStructure.getItem.replace(
-											'{id}',
-											data.org_structure as string,
-										),
-									)
-									.subscribe(org_structure => {
-										if (orgStructure) {
-											this.selectedOrgStructure = org_structure;
-											this.orgStructureLevels = this.selectedOrgStructure.levels;
-											if (
-												this.schema?.mainSection?.[0]?.primaryFieldsGroups?.[0]
-													?.primaryFields?.[3]?.options?.length
-											) {
-												this.schema.mainSection[0].primaryFieldsGroups[0].primaryFields[3].options?.unshift(
-													{
+							const orgStructureIndex = this.getFieldIndex({ fieldKey: 'org_structure' });
+							if (orgStructureIndex?.length === 3) {
+								const orgStructure = this.schema?.mainSection?.[orgStructureIndex[0]]
+									?.primaryFieldsGroups?.[orgStructureIndex[1]]?.primaryFields?.[
+									orgStructureIndex[2]
+								];
+								if (
+									orgStructure !== undefined &&
+									!orgStructure.options?.find(org => org._id === data.org_structure)
+								) {
+									this.http
+										.get(
+											apiPaths.admin.orgStructure.getItem.replace(
+												'{id}',
+												data.org_structure as string,
+											),
+										)
+										.subscribe(org_structure => {
+											if (orgStructure) {
+												this.selectedOrgStructure = org_structure;
+												this.orgStructureLevels = this.selectedOrgStructure.levels;
+												if (
+													orgStructureIndex?.length === 3 &&
+													this.schema?.mainSection?.[orgStructureIndex[0]]
+														?.primaryFieldsGroups?.[orgStructureIndex[1]]?.primaryFields?.[
+														orgStructureIndex[2]
+													]?.options?.length
+												) {
+													this.schema?.mainSection?.[
+														orgStructureIndex[0]
+													]?.primaryFieldsGroups?.[orgStructureIndex[1]]?.primaryFields?.[
+														orgStructureIndex[2]
+													].options?.unshift({
 														_id: (org_structure as OrgStructure)._id,
 														option: (org_structure as OrgStructure).name || '',
-													},
-												);
-												this.schema.mainSection[0].primaryFieldsGroups[0].primaryFields[3] = {
-													...this.schema.mainSection[0].primaryFieldsGroups[0]
-														.primaryFields[3],
-												};
-												this.schema.mainSection[0].primaryFieldsGroups[0].primaryFields[3].answer = this.selectedOrgStructure._id;
+													});
+													this.schema.mainSection[orgStructureIndex[0]].primaryFieldsGroups[
+														orgStructureIndex[1]
+													].primaryFields[orgStructureIndex[2]] = {
+														...this.schema.mainSection[orgStructureIndex[0]]
+															.primaryFieldsGroups[orgStructureIndex[1]].primaryFields[
+															orgStructureIndex[2]
+														],
+													};
+													this.schema.mainSection[orgStructureIndex[0]].primaryFieldsGroups[
+														orgStructureIndex[1]
+													].primaryFields[
+														orgStructureIndex[2]
+													].answer = this.selectedOrgStructure._id;
+												}
+												form.patchValue(formValues);
 											}
-											form.patchValue(formValues);
-										}
-									});
-							} else {
-								form.patchValue(formValues);
+										});
+								} else {
+									form.patchValue(formValues);
+								}
 							}
 						});
 				},
@@ -947,18 +966,59 @@ export class JobSubmitV2Service {
 
 	getField({ fieldKey }: { fieldKey: string }): DynamicInput | undefined {
 		let wantedField: DynamicInput | undefined;
-		this.schema?.mainSection.forEach((section: JobSubmitPrimarySection) => {
-			section.primaryFieldsGroups.forEach((fieldGroup: PrimaryFieldsGroups) => {
-				// @ts-ignore
-				fieldGroup.primaryFields.forEach(field => {
-					if (fieldKey === field.key) {
-						wantedField = field;
-						return wantedField;
+		if (this.schema?.mainSection) {
+			for (let mainSectionIndex = 0; mainSectionIndex < this.schema?.mainSection?.length; mainSectionIndex++) {
+				const section = this.schema?.mainSection[mainSectionIndex];
+
+				for (
+					let primaryFieldSIndex = 0;
+					primaryFieldSIndex < section?.primaryFieldsGroups.length;
+					primaryFieldSIndex++
+				) {
+					const fieldGroup = section?.primaryFieldsGroups?.[primaryFieldSIndex];
+					for (let fieldIndex = 0; fieldIndex < fieldGroup.primaryFields?.length; fieldIndex++) {
+						const field = fieldGroup.primaryFields[fieldIndex];
+						if (fieldKey === field.key) {
+							return (wantedField = field);
+						}
 					}
-				});
-			});
-		});
+				}
+			}
+		}
+		// this.schema?.mainSection.forEach((section: JobSubmitPrimarySection,mainSectionIndex:number) => {
+		// 	section.primaryFieldsGroups.forEach((fieldGroup: PrimaryFieldsGroups,primaryFieldSIndex:number) => {
+		// 		fieldGroup.primaryFields.forEach((field,fieldIndex) => {
+		// 			if (fieldKey === field.key) {
+		// 				wantedField = field;
+		// 			}
+		// 		});
+		// 	});
+		// });
 		return wantedField;
+	}
+
+	getFieldIndex({ fieldKey }: { fieldKey: string }) {
+		let fieldIndexInObject: number[] | undefined;
+		if (this.schema?.mainSection) {
+			for (let mainSectionIndex = 0; mainSectionIndex < this.schema?.mainSection?.length; mainSectionIndex++) {
+				const section = this.schema?.mainSection[mainSectionIndex];
+
+				for (
+					let primaryFieldSIndex = 0;
+					primaryFieldSIndex < section?.primaryFieldsGroups.length;
+					primaryFieldSIndex++
+				) {
+					const fieldGroup = section?.primaryFieldsGroups?.[primaryFieldSIndex];
+					for (let fieldIndex = 0; fieldIndex < fieldGroup.primaryFields?.length; fieldIndex++) {
+						const field = fieldGroup.primaryFields[fieldIndex];
+						if (fieldKey === field.key) {
+							return (fieldIndexInObject = [mainSectionIndex, primaryFieldSIndex, fieldIndex]);
+						}
+					}
+				}
+			}
+		}
+		return fieldIndexInObject;
 	}
 
 	getSection({ sectionKey }: { sectionKey: string }): PrimaryFieldsGroups | undefined {
