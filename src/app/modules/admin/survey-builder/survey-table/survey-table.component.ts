@@ -9,6 +9,8 @@ import { SurveyThemeService } from '../service/survey-theme.service';
 import { SurveyService } from '../service/survey.service';
 import { REQUEST_STATUS } from '@shared/constants/general';
 import { SurveyLayoutPreviewModalComponent } from '../survey-builder-layout-list/survey-layout-editor/survey-layout-preview/survey-layout-preview-modal/survey-layout-preview-modal.component';
+import { SURVEY_USER_ROLES_OPTIONS } from '@shared/constants/roles';
+
 @Component({
 	selector: 'hyr-survey-table',
 	templateUrl: './survey-table.component.html',
@@ -65,12 +67,17 @@ export class SurveyTableComponent implements OnInit, OnChanges {
 		this.surveyService.getSubmitted({ application: this.applicationId }).subscribe((res: any) => {
 			this.surveysList = res;
 			this.rows = res.map((survey: any) => {
+				const userRole =
+					survey.user_role === SURVEY_USER_ROLES_OPTIONS.HIRING_MANAGER
+						? this.translateService.instant(`talent_acquisition.hiring_managers`)
+						: this.translateService.instant(`talent_acquisition.candidates`);
+
 				return [
 					{
 						value: survey.sent_to.full_name,
 					},
 					{
-						value: survey.user_role,
+						value: userRole,
 					},
 					{
 						value: survey.survey_id.name,
