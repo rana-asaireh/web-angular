@@ -43,7 +43,7 @@
 				<hyr-job-submit-v2-field-label-and-visibility-toggle
 					[schema]="schema"
 					[jobSubmitServiceV2]="jobSubmitServiceV2"
-					*ngIf="jobSubmitServiceV2.utils.checkVisibilityStatus({ fieldKey: schema.visibilityKey })"
+					*ngIf="jobSubmitServiceV2.utils.checkVisibilityStatus({ fieldKey: schema?.children?.[0]?.visibilityKey })"
 				></hyr-job-submit-v2-field-label-and-visibility-toggle>
 				<div class="d-flex">
 					<ng-container *ngFor="let childSchema of schema.children">

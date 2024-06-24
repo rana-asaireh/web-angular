@@ -384,6 +384,7 @@ export function loadJobFormSchema({
 							{
 								key: 'contract_period',
 								hasPermissionToShow: 'contractPeriod',
+								visibilityKey: 'contractPeriod',
 								label: 'man_power_plan.contract_periods',
 								type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 								dropdown_values_key: DROPDOWN_VALUES.CONTRACT_PERIODS,
@@ -1023,6 +1024,7 @@ export function loadJobFormSchema({
 									apiKey: apiPaths.admin.orgStructure.getAll,
 									lastPageScrolledTo: 1,
 								},
+								visibilityKey: 'internalHiring',
 							},
 							{
 								key: 'convertToBePublicDate',
@@ -1035,6 +1037,7 @@ export function loadJobFormSchema({
 									affectingFieldValueInclude: ['yes'],
 								},
 								config: { hideTopLabel: true, classes: 'col-lg-6' },
+								visibilityKey: 'internalHiring',
 							},
 						],
 					},
@@ -1270,6 +1273,7 @@ export function loadJobFormSchema({
 							{
 								key: 'number_of_applicants',
 								hasPermissionToEdit: 'requisitionForm',
+								visibilityKey: 'requisition_type',
 								label: '',
 								showWhen: {
 									dependOn: 'specificFieldValue',
@@ -1290,6 +1294,7 @@ export function loadJobFormSchema({
 							},
 							{
 								key: 'applicants_names',
+								visibilityKey: 'requisition_type',
 								type: 'composite',
 								label: '',
 								answer: jobPost?.basic_details?.applicants_names || [''],
@@ -1307,6 +1312,7 @@ export function loadJobFormSchema({
 									{
 										key: 'applicants_names',
 										type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+										visibilityKey: 'requisition_type',
 										label: 'man_power_plan.candidate_name',
 										showWhen: {
 											dependOn: 'specificFieldValue',
@@ -1577,6 +1583,7 @@ export function loadJobFormSchema({
 									{
 										key: 'nominated_candidates',
 										type: 'composite',
+										visibilityKey: 'nominated_candidates',
 										label: '',
 										config: {
 											classes: 'col-lg-6 d-flex flex-wrap px-0 fit-height-content row-gap-2',
@@ -1586,6 +1593,8 @@ export function loadJobFormSchema({
 												key: 'first_name',
 												type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 												label: 'man_power_plan.first_name',
+												visibilityKey: 'nominated_candidates',
+
 												validations: {
 													exists: true,
 													min: 2,
@@ -1599,6 +1608,8 @@ export function loadJobFormSchema({
 											{
 												key: 'last_name',
 												type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+												visibilityKey: 'nominated_candidates',
+
 												label: 'man_power_plan.last_name',
 												validations: {
 													exists: true,
@@ -1613,6 +1624,8 @@ export function loadJobFormSchema({
 											{
 												key: 'email',
 												type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+												visibilityKey: 'nominated_candidates',
+
 												label: 'man_power_plan.email',
 												validations: { exists: true, isEmail: true },
 												config: {
@@ -1621,6 +1634,8 @@ export function loadJobFormSchema({
 											},
 											{
 												key: 'phone_number',
+												visibilityKey: 'nominated_candidates',
+
 												type: INPUT_BUILDER_TYPES.PHONE,
 												label: 'man_power_plan.phone_number_v1',
 												value: '',
@@ -1634,6 +1649,8 @@ export function loadJobFormSchema({
 									{
 										key: 'cv',
 										label: 'man_power_plan.upload_cv',
+										visibilityKey: 'nominated_candidates',
+
 										config: {
 											hideTopLabel: true,
 											accept: '.pdf,.doc,.docx',
