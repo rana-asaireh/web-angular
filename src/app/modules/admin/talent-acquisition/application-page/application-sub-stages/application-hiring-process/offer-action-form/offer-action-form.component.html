@@ -69,6 +69,16 @@
 						<hyr-submitted-offer-status-card [activeOffer]="activeOffer" [stageName]="currentStageName">
 						</hyr-submitted-offer-status-card>
 					</div>
+					<div *ngIf="activeOffer?.approved_by_jobseeker?.joining_date" class="border-bottom px-3 pb-3 mt-3">
+						<h6 class="mb-1">{{ 'man_power_plan.joining_date' | translate }}</h6>
+						<span class="fs-14 mb-1 text-color">
+							<hyr-date
+								[date]="activeOffer.approved_by_jobseeker.joining_date"
+								formatType="date"
+								class="text-color"
+							></hyr-date>
+						</span>
+					</div>
 					<div class="px-3 mt-3" *ngIf="isOffersListShown">
 						<hyr-candidate-offer-letters-list
 							[stageToView]="stageToView"
