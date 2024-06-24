@@ -17,7 +17,7 @@ export class SocialMediaFormComponent implements OnInit {
 
 	socialMedia: InputBase<string> = new Dropdown({
 		key: 'social_media',
-		label: 'social media',
+		label: 'job_seeker.social_media',
 		options: [
 			{
 				id: 1,
