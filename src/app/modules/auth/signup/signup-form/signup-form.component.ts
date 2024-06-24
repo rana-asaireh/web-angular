@@ -22,6 +22,9 @@ import { AuthService } from '../../auth.service';
 import { environment } from 'src/environments/environment';
 import { UserData, User, SignupData } from '@shared/models/user.model';
 import { NAME_REGEX } from '@shared/constants/regex';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 
 @Component({
 	selector: 'hyr-signup-form',
@@ -103,6 +106,15 @@ export class SignupFormComponent implements OnInit {
 		type: 'date',
 		config: { dateType: 'single' },
 	});
+
+	acceptDataCollectionCheckbox: DynamicInput = {
+		key: 'acceptDataCollection',
+		label: 'job_seeker.accept_data_collection',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: { hideTopLabel: true },
+		validations: { exists: true },
+	};
 	nationalId: InputBase<string> | undefined;
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -186,6 +198,12 @@ export class SignupFormComponent implements OnInit {
 		});
 	};
 
+	checkAcceptTermsValue(event: any): void {
+		if (!event.event.control.value) {
+			this.form.controls.acceptDataCollection.patchValue(undefined);
+		}
+	}
+
 	submitSignup = (signupData: any) => {
 		this.isLoading = true;
 		if (this.registrationFormId) {
@@ -196,6 +214,7 @@ export class SignupFormComponent implements OnInit {
 	};
 
 	signupJobseeker(signupData: SignupData): void {
+		signupData.confirmation_date = yearMonthDay(generateDateObject(new Date()));
 		this.authService.signupJobseeker(signupData).subscribe(
 			(userData: UserData | User) => {
 				if ('token' in userData && userData?.token) {

@@ -1,5 +1,6 @@
 {
     "job_seeker": {
+        "accept_data_collection":"أوافق على جمع ومعالجة بياناتي حصريًا لعملية التوظيف.",
         "apply_to_job_header" :"التقديم لوظيفة",
         "apply_to_job_body" :"هل أنت متأكد أنك ترغب في التقديم لوظيفة {{name}}؟",
         "requisition_status":"حالة الطلب",
