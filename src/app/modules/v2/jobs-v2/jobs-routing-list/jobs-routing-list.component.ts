@@ -20,7 +20,7 @@ export class JobsRoutingListComponent {
 		{
 			route: 'jobs-requisitions',
 			name: 'jobsRequisitions',
-			label: 'jobs_requisitions',
+			label: 'jobs_requisitions_v2',
 		},
 		{
 			route: 'published-jobs',
