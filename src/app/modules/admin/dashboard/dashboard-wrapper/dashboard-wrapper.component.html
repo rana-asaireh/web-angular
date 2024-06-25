@@ -186,7 +186,7 @@
 				<hyr-vertical-bars
 					*ngIf="analytics.job_posting_stats !== undefined && analytics.total_published_jobs !== undefined"
 					[analysisItem]="jobPosting"
-					title="dashboard.job_postings"
+					title="{{ 'dashboard.job_postings' | translate }}"
 				></hyr-vertical-bars>
 			</div>
 		</div>
@@ -208,7 +208,7 @@
 						analytics.job_applications_stats !== undefined && analytics.total_job_applications !== undefined
 					"
 					[analysisItem]="jobApplications"
-					title="dashboard.jobs_applications"
+					title="{{ 'dashboard.jobs_applications' | translate }}"
 				></hyr-vertical-bars>
 			</div>
 		</div>
@@ -222,7 +222,7 @@
 					<hyr-analysis-bars
 						*ngIf="analytics?.percentages?.applications?.country"
 						[analysisItem]="analytics.percentages?.applications?.country"
-						title="dashboard.application_received_by_country"
+						title="{{ 'dashboard.application_received_by_country' | translate }}"
 						[total]="analytics?.percentages?.total || 0"
 					></hyr-analysis-bars>
 				</div>
@@ -233,7 +233,7 @@
 					<hyr-analysis-bars
 						*ngIf="analytics.percentages?.applications?.sector"
 						[analysisItem]="analytics.percentages?.applications?.sector"
-						title="dashboard.application_received_by_sector"
+						title="{{ 'dashboard.application_received_by_sector' | translate }}"
 						[total]="analytics?.percentages?.total || 0"
 					></hyr-analysis-bars>
 				</div>
@@ -249,7 +249,7 @@
 					<hyr-analysis-bars
 						*ngIf="analytics.percentages?.applications?.nationality"
 						[analysisItem]="analytics.percentages?.applications?.nationality"
-						title="dashboard.application_received_by_nationality"
+						title="{{ 'dashboard.application_received_by_nationality' | translate }}"
 						[total]="analytics?.percentages?.total || 0"
 					></hyr-analysis-bars>
 				</div>
@@ -263,7 +263,7 @@
 					<hyr-analysis-bars
 						*ngIf="analytics.percentages?.applications?.age_group"
 						[analysisItem]="analytics.percentages?.applications?.age_group"
-						title="dashboard.application_received_by_age_group"
+						title="{{ 'dashboard.application_received_by_age_group' | translate }}"
 						[total]="analytics?.percentages?.total || 0"
 					></hyr-analysis-bars>
 				</div>
@@ -274,7 +274,7 @@
 					<hyr-analysis-bars
 						*ngIf="analytics.percentages?.applications?.education"
 						[analysisItem]="analytics.percentages?.applications?.education"
-						title="dashboard.application_received_by_education"
+						title="{{ 'dashboard.application_received_by_education' | translate }}"
 						[total]="analytics?.percentages?.total || 0"
 					></hyr-analysis-bars>
 				</div>
@@ -288,7 +288,7 @@
 					<hyr-analysis-bars
 						*ngIf="analytics.percentages?.applications?.gender"
 						[analysisItem]="analytics.percentages?.applications?.gender"
-						title="dashboard.application_received_by_gender"
+						title="{{ 'dashboard.application_received_by_gender' | translate }}"
 						[total]="analytics?.percentages?.total || 0"
 					></hyr-analysis-bars>
 				</div>
@@ -312,7 +312,7 @@
 						*ngIf="analytics.funnelAnalyticsStages"
 						[formGroup]="formGroup"
 						[analysisItem]="analytics.funnelAnalyticsStages"
-						title="dashboard.funnel_analytics"
+						title="{{ 'dashboard.funnel_analytics' | translate }}"
 					></hyr-funnel-analytics>
 				</div>
 			</div>
@@ -362,7 +362,7 @@
 					<hyr-funnel-analytics
 						*ngIf="analytics?.percentages?.applications?.hiring_sources_percentage"
 						[analysisItem]="analytics?.percentages?.applications?.hiring_sources_percentage"
-						title="dashboard.hiring_source"
+						title="{{ 'dashboard.hiring_source' | translate }}"
 						(barClicked)="openAnalyticsDetailsModal($event, 'getHiringSourceDetails')"
 					></hyr-funnel-analytics>
 				</div>
@@ -378,7 +378,7 @@
 					<hyr-funnel-analytics
 						*ngIf="analytics?.percentages?.applications?.hiring_types_percentage"
 						[analysisItem]="analytics?.percentages?.applications?.hiring_types_percentage"
-						title="dashboard.hiring_type"
+						title="{{ 'dashboard.hiring_type' | translate }}"
 						(barClicked)="openAnalyticsDetailsModal($event, 'getHiringTypesDetails')"
 					></hyr-funnel-analytics>
 				</div>
