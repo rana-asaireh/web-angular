@@ -1468,6 +1468,7 @@
          "level2_incharge": "Level 2"
     },
     "job_questions": {
+        "name": "Name",
         "questionnaire": "Questionnaire",
         "questionnaires": "Questionnaires",
         "no_job_questions": "No Job Questions",
