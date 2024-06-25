@@ -298,7 +298,7 @@
         "job_by_title_hint": "Must only contain alphabetical characters, numbers, spaces and hyphens (-)",
         "job_hint": "Must only contain alphabetical characters and numbers",
         "company_hint": "Must only contain alphabetical characters and numbers",    
-        "social_media":"social media"
+        "social_media":"Social Media"
 
     }
 }
