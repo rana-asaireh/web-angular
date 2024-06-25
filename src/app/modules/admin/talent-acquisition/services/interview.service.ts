@@ -51,7 +51,7 @@ export class InterviewService {
 					label: 'talent_acquisition.reason',
 					validations: {
 						exists: status === EVALUATION_APPROVAL_STATUS.REJECTED,
-						min: 10,
+						min: 4,
 					},
 				},
 			];
