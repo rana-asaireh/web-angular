@@ -34,8 +34,11 @@ export class JobSubmitV2FieldGroupComponent implements OnInit {
 	}
 
 	actionChanged({ $event, schema }: { $event: any; schema: JobSubmitField }): void {
-		if (schema.actionChangedKey && this.actionChangedFunction?.[schema.actionChangedKey]) {
-			this.actionChangedFunction?.[schema.actionChangedKey]({ $event, form: this.jobSubmitForm });
+		if (schema.actionChangedKey) {
+			this.jobSubmitServiceV2?.utils?.actionChanged?.[schema.actionChangedKey]({
+				$event,
+				form: this.jobSubmitForm,
+			});
 		}
 	}
 }

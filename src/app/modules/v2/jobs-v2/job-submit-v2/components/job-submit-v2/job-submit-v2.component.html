@@ -10,7 +10,7 @@
 							]"
 			[withH100]="true"
 			[withPadding]="false"
-			*ngIf="checkIfSectionShown({ permissionHandlerKey: mainSection.hasPermissionToShow })"
+			*ngIf="checkIfSectionShown({ permissionHandlerKey: mainSection.hasPermissionToShow,mainSection })"
 			class="px-2"
 		>
 			<ng-template #headerTemplate>
@@ -35,7 +35,8 @@
 								checkIfFieldShown({
 									showWhenObject: fieldGroup.showWhen,
 									form: jobSubmitForm,
-									permissionHandlerKey: fieldGroup.hasPermissionToShow
+									permissionHandlerKey: fieldGroup.hasPermissionToShow,
+									fieldGroup: fieldGroup
 								})
 							"
 							[first]="first"

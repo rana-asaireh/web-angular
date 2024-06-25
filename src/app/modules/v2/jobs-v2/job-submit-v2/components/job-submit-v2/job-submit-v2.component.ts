@@ -5,6 +5,7 @@ import {
 	JobSubmitField,
 	JobSubmitPrimarySection,
 	JobSubmitSchema,
+	PrimaryFieldsGroups,
 	ShowWhen,
 } from '@shared/models/job-submit.model';
 import { ActivatedRoute } from '@angular/router';
@@ -35,29 +36,72 @@ export class JobSubmitV2Component implements OnInit, OnDestroy {
 		showWhenObject,
 		form,
 		permissionHandlerKey,
-	}: Omit<CheckIfFieldIsShownType, 'showWhenObject' | 'websiteSettings'> & { showWhenObject?: ShowWhen }): boolean {
+		fieldGroup,
+	}: Omit<CheckIfFieldIsShownType, 'showWhenObject' | 'websiteSettings'> & {
+		showWhenObject?: ShowWhen;
+		fieldGroup: PrimaryFieldsGroups;
+	}): boolean {
+		let visibilityStatus = fieldGroup.primaryFields.some(primaryField => {
+			if (primaryField.children?.length) {
+				return primaryField.children.some(childField => {
+					return this.jobSubmitServiceV2.utils.checkVisibilityStatus({ fieldKey: childField.visibilityKey });
+				});
+			}
+			return this.jobSubmitServiceV2.utils.checkVisibilityStatus({ fieldKey: primaryField.visibilityKey });
+		});
+		if (!fieldGroup.primaryFields.length) {
+			visibilityStatus = true;
+		}
 		if (showWhenObject) {
-			return this.jobSubmitServiceV2.utils.checkIfFieldIsShown({
-				showWhenObject,
-				form,
-				permissionHandlerKey,
-			});
+			return (
+				this.jobSubmitServiceV2.utils.checkIfFieldIsShown({
+					showWhenObject,
+					form,
+					permissionHandlerKey,
+				}) && visibilityStatus
+			);
 		}
 		if (permissionHandlerKey) {
-			return this.jobSubmitServiceV2.utils.hasPermissionHandler?.[permissionHandlerKey]();
+			return this.jobSubmitServiceV2.utils.hasPermissionHandler?.[permissionHandlerKey]() && visibilityStatus;
 		}
-		return true;
+
+		return visibilityStatus;
 	}
 	checkIfSectionShown({
 		permissionHandlerKey,
+		mainSection,
 	}: {
 		permissionHandlerKey?: string;
 		mainSection?: JobSubmitPrimarySection;
 	}): boolean {
+		const visibility: boolean[] = [];
+		mainSection?.primaryFieldsGroups.forEach(primaryFieldGroup => {
+			visibility.push(
+				!primaryFieldGroup.primaryFields.length
+					? true
+					: primaryFieldGroup.primaryFields.some(field => {
+							if (field.children?.length) {
+								return field.children.some(childField => {
+									return this.jobSubmitServiceV2.utils.checkVisibilityStatus({
+										fieldKey: childField.visibilityKey,
+									});
+								});
+							}
+							return this.jobSubmitServiceV2.utils.checkVisibilityStatus({
+								fieldKey: field.visibilityKey,
+							});
+					  }),
+			);
+		});
+
+		const isVisible = visibility.some(visible => {
+			return visible;
+		});
 		if (permissionHandlerKey) {
-			return this.jobSubmitServiceV2.utils.hasPermissionHandler?.[permissionHandlerKey]();
+			return this.jobSubmitServiceV2.utils.hasPermissionHandler?.[permissionHandlerKey]() && isVisible;
 		}
-		return true;
+
+		return isVisible;
 	}
 
 	ngOnDestroy(): void {
