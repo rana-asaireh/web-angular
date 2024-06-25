@@ -1,5 +1,6 @@
 {
     "technical_settings": {
+        "picture_size" : "الحد الأقصى لحجم تحميل الصور",
         "separate_users_login" : "تفعيل صفحة تسجيل دخول منفصلة للمسؤولين",
         "cv_customization" : "مخصص السيرة الذاتية",
         "required_fields" : "الحقول المطلوبة",

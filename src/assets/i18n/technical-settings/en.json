@@ -1,5 +1,6 @@
 {
     "technical_settings": {
+        "picture_size" : "Maximum Picture Upload Size",
         "separate_users_login" : "Enable Separate Login Page For Admins",
         "cv_customization" : "CV Customization",
         "required_fields" : "Required Fields",
