@@ -149,6 +149,7 @@ export class InterviewItemComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
+		this.isSuperAdmin = this.currentUserService.isSuperAdmin();
 		this.isSiteEmployer = this.currentUserService.isSiteEmployer();
 		const interviewTimeZoneOffset = spacetime.now(this.interview?.details?.timezone)?.offset() / 60;
 		this.timeZoneOffset =
