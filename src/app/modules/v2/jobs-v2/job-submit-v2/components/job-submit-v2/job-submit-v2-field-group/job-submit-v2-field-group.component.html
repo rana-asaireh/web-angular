@@ -98,7 +98,12 @@
 		<hyr-job-submit-v2-composite
 			*ngIf="
 				schema.type === 'composite' &&
-				jobSubmitServiceV2.utils.checkVisibilityStatus({ fieldKey: schema.visibilityKey })
+				jobSubmitServiceV2.utils.checkVisibilityStatus({ fieldKey: schema.visibilityKey }) &&
+				jobSubmitServiceV2.utils.checkIfFieldIsShown({
+					showWhenObject: schema.showWhen,
+					form: jobSubmitForm,
+					permissionHandlerKey: schema.hasPermissionToShow
+				})
 			"
 			[jobSubmitV2Utils]="jobSubmitServiceV2.utils"
 			[schema]="schema"

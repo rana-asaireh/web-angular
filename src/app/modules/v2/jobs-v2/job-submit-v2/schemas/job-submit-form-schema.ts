@@ -875,13 +875,7 @@ export function loadJobFormSchema({
 								key: 'marital_status',
 								hasVisibilityOption: true,
 								label: 'man_power_plan.marital_status',
-								answer: [
-									`${
-										jobPost?.preferable?.marital_status?.translations?.[currentLang]?.job_post ||
-										jobPost?.preferable?.marital_status?.name ||
-										''
-									}`,
-								],
+								answer: [`${jobPost?.preferable?.marital_status?._id || ''}`],
 								type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 								dropdown_values_key: DROPDOWN_VALUES.MARITAL_STATUSES,
 								dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
