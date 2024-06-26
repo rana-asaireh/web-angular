@@ -358,10 +358,11 @@ export class JobSubmitV2Service {
 						.get<JobTemplate>(`${apiPaths.admin.jobTemplates.get}/${$event.event.id}`)
 						.subscribe(data => {
 							Object.keys(data.translations).forEach((lang: string) => {
+								const translation = data.translations[lang];
 								this.translations[lang] = {
-									title: data.translations[lang].job_title,
-									job_description: data.translations[lang].job_description,
-									job_requirements: data.translations[lang].job_requirements,
+									title: translation.job_title,
+									job_description: translation.job_description,
+									job_requirements: translation.job_requirements,
 								};
 							});
 
