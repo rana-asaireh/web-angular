@@ -107,7 +107,6 @@ export class UsersService {
 			const secondItem: any = new Date(itemB.start_date);
 			return secondItem - firstItem;
 		});
-		console.log(sortedWorkExperiences);
 		return (
 			(
 				sortedWorkExperiences?.find((item: any) => item.default) ||
