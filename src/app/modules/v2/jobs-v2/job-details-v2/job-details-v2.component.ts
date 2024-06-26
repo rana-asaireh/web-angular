@@ -69,7 +69,7 @@ export class JobDetailsV2Component implements OnInit {
 	canApply = false;
 	canShare = false;
 	isAllShareOptionsOff = false;
-	levels: { name: string }[] = [];
+	stepperOrgStructureLevelsData: { levelName: string; unitName: string }[] = [];
 	recruiters: string[] = [];
 	hiringManagers: string[] = [];
 	activeStatus: any = {};
@@ -230,9 +230,11 @@ export class JobDetailsV2Component implements OnInit {
 	}
 
 	fillOrgStructureLevels(): void {
-		const orgStructureUnits: { name: string }[] = [];
-		this.jobDetails?.basic_details?.org_structure_units.forEach(({ name }) => orgStructureUnits.push({ name }));
-		this.levels = [...orgStructureUnits];
+		const orgStructureUnits: { levelName: string; unitName: string }[] = [];
+		this.jobDetails?.basic_details?.org_structure_units.forEach(({ name, level }) =>
+			orgStructureUnits.push({ levelName: level.name, unitName: name }),
+		);
+		this.stepperOrgStructureLevelsData = [...orgStructureUnits];
 	}
 
 	findActiveStatus(data: JobPostGETModel): void {
