@@ -288,7 +288,8 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 		}
 		this.form.markAllAsTouched();
 		scrollToFirstInvalidControl();
-		if (this.form.valid && this.allNominatedCandidatesEmailsUnique()) {
+
+		if ((this.isDisabled ? !this.form.errors : this.form.valid) && this.allNominatedCandidatesEmailsUnique()) {
 			const formData = this.form.getRawValue();
 			if (this.isFullDetails && this.websiteSettings.multi_employer_enabled) {
 				formData.internalHiring = 'both';
