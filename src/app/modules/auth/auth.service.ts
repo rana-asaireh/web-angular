@@ -575,9 +575,7 @@ export class AuthService {
 				this.inactivityService.clickListening(websiteSettings.token_expiry_time);
 				this.inactivityService.tabChangeRevalidation(websiteSettings.token_expiry_time);
 			}
-			this.toastService.show(this.translateService.instant('login.successful_login'), {
-				classname: 'bg-success text-light',
-			});
+			this.showLoginSuccessMessage();
 			if (returnUrl) {
 				this.router.navigate([returnUrl]).then(
 					success => {
@@ -600,6 +598,12 @@ export class AuthService {
 					}
 				});
 			}
+		});
+	}
+
+	showLoginSuccessMessage(): void {
+		this.toastService.show(this.translateService.instant('login.successful_login'), {
+			classname: 'bg-success text-light',
 		});
 	}
 
