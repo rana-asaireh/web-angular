@@ -49,11 +49,11 @@
 	<div *ngIf="levels.length" class="text-capitalize text-heading font-weight-bolder fs-16 pt-4 mb-2">
 		{{ 'man_power_plan.org_structure_levels' | translate }}
 	</div>
-	<hyr-secondary-stepper
+	<!-- <hyr-secondary-stepper
 		*ngIf="levels.length"
 		[steps]="levels"
 		[title]="'talent_acquisition.level'"
-	></hyr-secondary-stepper>
+	></hyr-secondary-stepper> -->
 	<div class="my-3 border-bottom">
 		<hyr-org-structure-info [jobPost]="jobPost" [lang]="currentUserLanguage"></hyr-org-structure-info>
 	</div>
