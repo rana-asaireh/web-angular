@@ -68,6 +68,7 @@ import { NominatedCandidate } from '@shared/models/nominated-candidate.model';
 import { removeAlpha } from '@shared/utilities/url';
 import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
 import { loadJobFormSchema } from '@v2/jobs-v2/job-submit-v2/schemas/job-submit-form-schema';
+import { pascalCase } from '@shared/utilities/string';
 @Injectable({
 	providedIn: 'root',
 })
@@ -356,6 +357,14 @@ export class JobSubmitV2Service {
 					this.http
 						.get<JobTemplate>(`${apiPaths.admin.jobTemplates.get}/${$event.event.id}`)
 						.subscribe(data => {
+							Object.keys(data.translations).forEach((lang: string) => {
+								this.translations[lang] = {
+									title: data.translations[lang].job_title,
+									job_description: data.translations[lang].job_description,
+									job_requirements: data.translations[lang].job_requirements,
+								};
+							});
+
 							Object.entries(data).forEach(([key, value]) => {
 								if (!ignoreList.includes(key)) {
 									formValues[key] = '';
@@ -823,6 +832,7 @@ export class JobSubmitV2Service {
 		const schema: JobSubmitField = {
 			key: `${prefix}_${level.name}`,
 			showAs,
+			_id: level._id,
 			label: level.name,
 			type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 			options: options ?? formatDynamicInputOptions({ list: level.units }),
@@ -1744,13 +1754,14 @@ export class JobSubmitV2Service {
 					}),
 				},
 				hidden_fields: {
-					gender: formData.isGenderVisible ? formData.isGenderVisible : false,
-					monthly_salary_range: formData.isMonthlySalaryVisible ? formData.isMonthlySalaryVisible : false,
-					marital_status: formData.isMaritalStatusVisible ? formData.isMaritalStatusVisible : false,
-					joining_date: formData.isJoiningDateVisible ? formData.isJoiningDateVisible : false,
-					org_structure_units: formData.orgStructureVisibilityLevels
-						? this.convertVisibilityObjectToIDArray(formData)
-						: [],
+					gender: formData.isGenderVisible,
+					monthly_salary_range: formData.isMonthlySalaryRangeVisible,
+					marital_status: formData.isMaritalStatusVisible,
+					joining_date: formData.isJoiningDateVisible,
+					org_structure_units:
+						this.websiteSettings.show_org_structure_unit && this.orgStructureLevels?.length
+							? this.convertVisibilityObjectToIDArray(formData)
+							: [],
 				},
 				translations: objectWithoutNullableDataV2(translations),
 			};
@@ -1837,12 +1848,15 @@ export class JobSubmitV2Service {
 			},
 			hidden_fields: {
 				gender: formData.isGenderVisible ? formData.isGenderVisible : false,
-				monthly_salary_range: formData.isMonthlySalaryVisible ? formData.isMonthlySalaryVisible : false,
+				monthly_salary_range: formData.isMonthlySalaryRangeVisible
+					? formData.isMonthlySalaryRangeVisible
+					: false,
 				marital_status: formData.isMaritalStatusVisible ? formData.isMaritalStatusVisible : false,
 				joining_date: formData.isJoiningDateVisible ? formData.isJoiningDateVisible : false,
-				org_structure_units: formData.orgStructureVisibilityLevels
-					? this.convertVisibilityObjectToIDArray(formData)
-					: [],
+				org_structure_units:
+					this.websiteSettings.show_org_structure_unit && this.orgStructureLevels?.length
+						? this.convertVisibilityObjectToIDArray(formData)
+						: [],
 			},
 			preferable: {
 				skills: formData.skills,
@@ -1892,12 +1906,22 @@ export class JobSubmitV2Service {
 		} as JobPost;
 	}
 	convertVisibilityObjectToIDArray(formData: any): string[] {
-		const orgStructureLevels = Object.values(formData?.orgStructureLevels);
-		return Object.values(formData?.orgStructureVisibilityLevels)
-			.map((value, index) => {
-				return value ? orgStructureLevels[index] : '';
+		return this.orgStructureLevels
+			?.map(orgLevel => {
+				return formData?.[
+					this.createVisibilitySchemaKey({ key: `${ORG_STRUCTURE_PREFIX.ORG_STRUCTURE}_${orgLevel.name}` })
+				]
+					? orgLevel._id
+					: '';
 			})
 			.filter(value => value) as string[];
+
+		// const orgStructureLevels = Object.values(formData?.orgStructureLevels);
+		// return Object.values(formData?.orgStructureVisibilityLevels)
+		// 	.map((value, index) => {
+		// 		return value ? orgStructureLevels[index] : '';
+		// 	})
+		// 	.filter(value => value) as string[];
 	}
 	doExtraActions(passedDataFromForm?: { comment: string }): Promise<any> {
 		return new Promise(resolve => {
@@ -2051,10 +2075,16 @@ export class JobSubmitV2Service {
 
 	createVisibilitySchema({ schema }: { schema: JobSubmitField }) {
 		return {
-			key: `is${schema.key}Visible`,
+			key: this.createVisibilitySchemaKey({ key: schema.key }),
 			label: 'man_power_plan.visibility',
 			type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
-			value: false,
+			value:
+				this.jobPost?.hidden_fields?.[schema.key] ||
+				(schema._id &&
+					this.jobPost?.hidden_fields?.org_structure_units.some(org => {
+						return org === schema._id;
+					})) ||
+				false,
 			config: {
 				labelClasses: 'mx-0 ',
 				hideTopLabel: true,
@@ -2062,6 +2092,9 @@ export class JobSubmitV2Service {
 				switchSize: 'sm',
 			},
 		};
+	}
+	createVisibilitySchemaKey({ key }: { key: string }) {
+		return `is${pascalCase(key)}Visible`.trim();
 	}
 
 	loadJobFormSchema() {

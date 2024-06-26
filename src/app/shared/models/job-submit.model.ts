@@ -24,6 +24,7 @@ export interface JobSubmitField extends DynamicInput {
 }
 export interface JobSubmitPrimarySection {
 	title?: string;
+	withAsterisk?: boolean;
 	classes?: string;
 	style?: string;
 	hasPermissionToShow?: string;
@@ -94,6 +95,7 @@ export interface JobSubmitUtils {
 export interface PrimaryFieldsGroups {
 	title?: string;
 	classes?: string;
+	withAsterisk?: boolean;
 	key?: string;
 	hasPermissionToShow?: string;
 	hasPermissionToEdit?: unknown;

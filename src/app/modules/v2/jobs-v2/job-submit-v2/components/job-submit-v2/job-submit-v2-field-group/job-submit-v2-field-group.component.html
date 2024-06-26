@@ -1,7 +1,11 @@
 <div *ngIf="!first" class="mb-3 border-bottom"></div>
 <p class="text-capitalize font-weight-bolder mb-3" *ngIf="fieldGroup.title">
 	{{ fieldGroup.title | translate }}
+	<span *ngIf="fieldGroup.withAsterisk" [ngbTooltip]="'validation.is_required' | translate" class="text-danger fs-13"
+		>*</span
+	>
 </p>
+
 <div class="d-flex flex-wrap flex-grow-all-children no-gutters mx-n2 row-gap-2">
 	<ng-container *ngFor="let schema of fieldGroup.primaryFields">
 		<ng-container *ngIf="schema && !nonJobSubmitFieldTypes.includes(schema.type)">
@@ -18,6 +22,7 @@
 				[ngClass]="[jobSubmitServiceV2.hideFieldsOnLanguageChange({key:schema.key})?'d-none':'d-flex flex-column',schema.config?.classes??'']"
 			>
 				<hyr-job-submit-v2-field-label-and-visibility-toggle
+					[formGroup]="jobSubmitForm"
 					[schema]="schema"
 					[jobSubmitServiceV2]="jobSubmitServiceV2"
 					*ngIf="
@@ -43,6 +48,7 @@
 				<hyr-job-submit-v2-field-label-and-visibility-toggle
 					[schema]="schema"
 					[jobSubmitServiceV2]="jobSubmitServiceV2"
+					[formGroup]="jobSubmitForm"
 					*ngIf="jobSubmitServiceV2.utils.checkVisibilityStatus({ fieldKey: schema?.children?.[0]?.visibilityKey })"
 				></hyr-job-submit-v2-field-label-and-visibility-toggle>
 				<div class="d-flex">
