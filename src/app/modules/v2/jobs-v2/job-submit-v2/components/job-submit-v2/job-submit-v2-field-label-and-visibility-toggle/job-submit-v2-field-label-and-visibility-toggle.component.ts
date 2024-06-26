@@ -19,6 +19,5 @@ export class JobSubmitV2FieldLabelAndVisibilityToggleComponent implements OnInit
 
 	ngOnInit(): void {
 		this.visibilitySchema = this.jobSubmitServiceV2.createVisibilitySchema({ schema: this.schema });
-		console.log(this.visibilitySchema);
 	}
 }

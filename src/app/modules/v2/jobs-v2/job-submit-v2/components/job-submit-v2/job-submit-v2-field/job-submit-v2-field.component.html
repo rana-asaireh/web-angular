@@ -12,11 +12,13 @@
 	(dropDownSearch)="dropdownSearched({$event})"
 	(dropdownScrolledToEnd)="dropdownScrolled()"
 	(dropDownCleared)="dropdownCleared($event)"
+	(dateChanged)="actionChanged($event, 'dateChanged')"
 	[keyReference]="schema.keyReference"
 	class="w-100"
 	*ngIf="!schema.showAs || schema.showAs === 'input'"
 >
 </hyr-dynamic-input-painter>
+{{ schema.validations | json }}
 <div class="d-flex flex-wrap" *ngIf="schema.showAs === 'info'">
 	<label
 		class="w-100 p-2 d-flex badge-pill badge-primary text-primary fs-13 primary-border text-capitalize bg-primary-100 m-0"

@@ -226,13 +226,19 @@ export function loadJobFormSchema({
 								validations: {
 									min_date: 'now',
 								},
+								actionChangedKey: 'jobRequestStartDateChanged',
 							},
 							{
 								visibilityKey: 'jobRequestLimited',
-
 								key: 'jobRequestEndDate',
 								label: 'man_power_plan.to',
-								answer: [`${jobPost?.basic_details?.job_request_limited?.to || ''}`],
+								answer: [
+									`${
+										jobPost?.basic_details?.job_request_limited?.to ||
+										spacetime().add(1, 'day').toNativeDate() ||
+										''
+									}`,
+								],
 								value: false,
 								type: INPUT_BUILDER_TYPES.DATE,
 								config: {
@@ -242,6 +248,9 @@ export function loadJobFormSchema({
 									dependOn: 'specificFieldValue',
 									affectingFieldKeyIs: 'isJobRequestLimited',
 									affectingFieldValueInclude: ['true'],
+								},
+								validations: {
+									min: generateDateObject(spacetime().add(1, 'day').toNativeDate()),
 								},
 							},
 						],

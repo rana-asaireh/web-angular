@@ -28,7 +28,7 @@ import { InputBase } from '@shared/components/form-inputs/input-base';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { isNotNullable, objectWithoutNullableDataV2 } from '@shared/utilities/object';
 import { Stage, StagesList } from '@shared/models/stages.model';
-import { yearMonthDay } from '@shared/utilities/dates';
+import { fromNgbDateToDate, generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import {
 	FIELD_CUSTOMIZATION_TYPES,
 	INACTIVE_INVIEWS_ACCOUNT,
@@ -452,6 +452,25 @@ export class JobSubmitV2Service {
 						country: this.selectedInviewsData.country,
 						sector: this.selectedInviewsData.sector,
 					};
+				},
+				jobRequestStartDateChanged: $event => {
+					const jobRequestEndDate = this.getFieldIndex({ targetFieldKey: 'jobRequestEndDate' });
+
+					if (jobRequestEndDate?.length && this.schema) {
+						this.schema.mainSection[jobRequestEndDate[0]].primaryFieldsGroups[
+							jobRequestEndDate[1]
+						].primaryFields[jobRequestEndDate[2]].validations = {
+							...this.schema?.mainSection[jobRequestEndDate[0]].primaryFieldsGroups[jobRequestEndDate[1]]
+								.primaryFields[jobRequestEndDate[2]].validations,
+							min: generateDateObject(fromNgbDateToDate($event.$event.event.date)) as any,
+						};
+						this.schema.mainSection[jobRequestEndDate[0]].primaryFieldsGroups[
+							jobRequestEndDate[1]
+						].primaryFields[jobRequestEndDate[2]] = {
+							...this.schema?.mainSection[jobRequestEndDate[0]].primaryFieldsGroups[jobRequestEndDate[1]]
+								.primaryFields[jobRequestEndDate[2]],
+						};
+					}
 				},
 				orgUnitDropdownChanged: ({ $event }) => {
 					const index = this.orgStructureLevels?.findIndex((levels: any) => {
@@ -1915,13 +1934,6 @@ export class JobSubmitV2Service {
 					: '';
 			})
 			.filter(value => value) as string[];
-
-		// const orgStructureLevels = Object.values(formData?.orgStructureLevels);
-		// return Object.values(formData?.orgStructureVisibilityLevels)
-		// 	.map((value, index) => {
-		// 		return value ? orgStructureLevels[index] : '';
-		// 	})
-		// 	.filter(value => value) as string[];
 	}
 	doExtraActions(passedDataFromForm?: { comment: string }): Promise<any> {
 		return new Promise(resolve => {
