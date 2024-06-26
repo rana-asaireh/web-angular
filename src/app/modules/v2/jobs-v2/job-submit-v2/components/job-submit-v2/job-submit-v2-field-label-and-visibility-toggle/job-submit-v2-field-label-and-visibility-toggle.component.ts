@@ -1,4 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { FormGroup } from '@angular/forms';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { JobSubmitField } from '@shared/models/job-submit.model';
 import { JobSubmitV2Service } from '@v2/jobs-v2/job-submit-v2/services/job-submit-v2.service';
@@ -10,6 +11,7 @@ import { JobSubmitV2Service } from '@v2/jobs-v2/job-submit-v2/services/job-submi
 })
 export class JobSubmitV2FieldLabelAndVisibilityToggleComponent implements OnInit {
 	@Input() schema!: JobSubmitField;
+	@Input() formGroup!: FormGroup;
 	@Input() jobSubmitServiceV2!: JobSubmitV2Service;
 	visibilitySchema?: DynamicInput;
 

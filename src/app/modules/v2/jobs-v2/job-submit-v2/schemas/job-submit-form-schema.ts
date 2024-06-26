@@ -198,7 +198,7 @@ export function loadJobFormSchema({
 								visibilityKey: 'jobRequestLimited',
 								key: 'isJobRequestLimited',
 								label: 'man_power_plan.is_job_request_limited',
-								value: false,
+
 								type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 								config: {
 									hideTopLabel: true,
@@ -206,14 +206,14 @@ export function loadJobFormSchema({
 									switchSize: 'sm',
 									classes: 'col-12',
 								},
+								value: !!jobPost?.basic_details.job_request_limited ?? false,
 							},
 							{
 								visibilityKey: 'jobRequestLimited',
 
 								key: 'jobRequestStartDate',
 								label: 'man_power_plan.from',
-								answer: [`${jobPost?.basic_details?.job_request_limited?.from || ''}`],
-								value: false,
+								answer: [`${jobPost?.basic_details?.job_request_limited?.from || new Date()}`],
 								showWhen: {
 									dependOn: 'specificFieldValue',
 									affectingFieldKeyIs: 'isJobRequestLimited',
@@ -223,13 +223,22 @@ export function loadJobFormSchema({
 								config: {
 									classes: 'col-lg-3',
 								},
+								validations: {
+									min_date: 'now',
+								},
+								actionChangedKey: 'jobRequestStartDateChanged',
 							},
 							{
 								visibilityKey: 'jobRequestLimited',
-
 								key: 'jobRequestEndDate',
 								label: 'man_power_plan.to',
-								answer: [`${jobPost?.basic_details?.job_request_limited?.to || ''}`],
+								answer: [
+									`${
+										jobPost?.basic_details?.job_request_limited?.to ||
+										spacetime().add(1, 'day').toNativeDate() ||
+										''
+									}`,
+								],
 								value: false,
 								type: INPUT_BUILDER_TYPES.DATE,
 								config: {
@@ -239,6 +248,9 @@ export function loadJobFormSchema({
 									dependOn: 'specificFieldValue',
 									affectingFieldKeyIs: 'isJobRequestLimited',
 									affectingFieldValueInclude: ['true'],
+								},
+								validations: {
+									min: generateDateObject(spacetime().add(1, 'day').toNativeDate()),
 								},
 							},
 						],
@@ -572,7 +584,6 @@ export function loadJobFormSchema({
 							{
 								key: 'years_of_experience',
 								label: 'man_power_plan.years_of_experience',
-								hasVisibilityOption: true,
 								type: 'custom',
 								config: {
 									classes: 'd-flex flex-column col-lg-4 col-xxl-3',
@@ -875,13 +886,7 @@ export function loadJobFormSchema({
 								key: 'marital_status',
 								hasVisibilityOption: true,
 								label: 'man_power_plan.marital_status',
-								answer: [
-									`${
-										jobPost?.preferable?.marital_status?.translations?.[currentLang]?.job_post ||
-										jobPost?.preferable?.marital_status?.name ||
-										''
-									}`,
-								],
+								answer: [`${jobPost?.preferable?.marital_status?._id || ''}`],
 								type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 								dropdown_values_key: DROPDOWN_VALUES.MARITAL_STATUSES,
 								dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
@@ -928,8 +933,7 @@ export function loadJobFormSchema({
 				primaryFieldsGroups: [
 					{
 						title: 'man_power_plan.visible_to_jobseeker',
-						classes: '',
-
+						withAsterisk: true,
 						primaryFields: [
 							// extends dynamic inputs
 							{
@@ -960,7 +964,7 @@ export function loadJobFormSchema({
 				primaryFieldsGroups: [
 					{
 						title: 'man_power_plan.internal_hiring',
-						classes: '',
+						withAsterisk: true,
 						hasPermissionToShow: 'internalHiring',
 
 						primaryFields: [
@@ -1335,6 +1339,7 @@ export function loadJobFormSchema({
 			},
 			{
 				title: 'man_power_plan.job_description',
+				withAsterisk: true,
 				hasPermissionToShow: 'isFullDetails',
 				classes: 'col-12',
 				primaryFieldsGroups: [
@@ -1355,6 +1360,7 @@ export function loadJobFormSchema({
 			},
 			{
 				title: 'man_power_plan.job_requirements',
+				withAsterisk: true,
 				hasPermissionToShow: 'isFullDetails',
 				classes: 'col-12',
 				primaryFieldsGroups: [

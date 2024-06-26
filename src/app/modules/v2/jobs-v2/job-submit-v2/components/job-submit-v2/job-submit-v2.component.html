@@ -14,7 +14,15 @@
 			class="px-2"
 		>
 			<ng-template #headerTemplate>
-				<span class="font-weight-bold" *ngIf="mainSection.title">{{ mainSection.title | translate }}</span>
+				<span class="font-weight-bold" *ngIf="mainSection.title"
+					>{{ mainSection.title | translate }}
+					<span
+						*ngIf="mainSection.withAsterisk"
+						[ngbTooltip]="'validation.is_required' | translate"
+						class="text-danger fs-13"
+						>*</span
+					></span
+				>
 			</ng-template>
 			<ng-template #itemTemplate>
 				<ng-container *ngIf="first">

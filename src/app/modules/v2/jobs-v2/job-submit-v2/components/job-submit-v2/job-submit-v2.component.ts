@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { JobSubmitV2Service } from '@v2/jobs-v2/job-submit-v2/services/job-submit-v2.service';
 import {
 	CheckIfFieldIsShownType,
@@ -9,15 +9,15 @@ import {
 	ShowWhen,
 } from '@shared/models/job-submit.model';
 import { ActivatedRoute } from '@angular/router';
-import { FormGroup } from '@angular/forms';
 import { JOB_SUGGESTION_ACTION } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-job-submit-v2',
 	templateUrl: './job-submit-v2.component.html',
 	styleUrls: ['./job-submit-v2.component.scss'],
+	providers: [JobSubmitV2Service],
 })
-export class JobSubmitV2Component implements OnInit, OnDestroy {
+export class JobSubmitV2Component implements OnInit {
 	jobSubmitSchema?: JobSubmitSchema;
 	jobSubmitForm = this.jobSubmitServiceV2.jobSubmitForm;
 	constructor(public jobSubmitServiceV2: JobSubmitV2Service, private activatedRoute: ActivatedRoute) {}
@@ -102,17 +102,6 @@ export class JobSubmitV2Component implements OnInit, OnDestroy {
 		}
 
 		return isVisible;
-	}
-
-	ngOnDestroy(): void {
-		this.jobSubmitServiceV2.jobSubmitForm = new FormGroup({});
-		this.jobSubmitServiceV2.isFullDetails = false;
-		this.jobSubmitServiceV2.schema = undefined;
-		this.jobSubmitServiceV2.jobPost = undefined;
-		this.jobSubmitSchema = undefined;
-		this.jobSubmitServiceV2.selectedOrgStructure = '';
-		this.jobSubmitServiceV2.inviewsJobs = [];
-		this.jobSubmitServiceV2.inviewsLanguages = [];
 	}
 
 	actionChanged({ $event, schema }: { $event: any; schema: JobSubmitField }): void {

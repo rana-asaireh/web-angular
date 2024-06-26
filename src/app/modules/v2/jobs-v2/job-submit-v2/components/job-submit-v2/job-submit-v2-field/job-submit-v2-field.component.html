@@ -12,6 +12,7 @@
 	(dropDownSearch)="dropdownSearched({$event})"
 	(dropdownScrolledToEnd)="dropdownScrolled()"
 	(dropDownCleared)="dropdownCleared($event)"
+	(dateChanged)="actionChanged($event, 'dateChanged')"
 	[keyReference]="schema.keyReference"
 	class="w-100"
 	*ngIf="!schema.showAs || schema.showAs === 'input'"
