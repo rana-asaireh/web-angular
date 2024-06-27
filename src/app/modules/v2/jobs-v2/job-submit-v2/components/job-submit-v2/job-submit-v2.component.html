@@ -80,7 +80,7 @@
 				<hyr-button
 					*ngIf="jobSubmitServiceV2.mainButtonInfoObject"
 					[label]="jobSubmitServiceV2.mainButtonInfoObject.label"
-					(clicked)="test(); jobSubmitServiceV2[jobSubmitServiceV2.mainButtonInfoObject.actionName]()"
+					(clicked)="jobSubmitServiceV2[jobSubmitServiceV2.mainButtonInfoObject.actionName]()"
 					size="btn-lg"
 				></hyr-button>
 			</div>

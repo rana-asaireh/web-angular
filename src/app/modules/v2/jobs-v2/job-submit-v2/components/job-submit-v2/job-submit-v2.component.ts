@@ -112,9 +112,7 @@ export class JobSubmitV2Component implements OnInit {
 			});
 		}
 	}
-	test() {
-		console.log(this.jobSubmitForm.controls);
-	}
+
 	handleUpdateJob() {
 		this.activatedRoute.queryParams.subscribe(queryParams => {
 			this.jobSubmitServiceV2.checkJobCreationSource({ queryStrings: queryParams });
