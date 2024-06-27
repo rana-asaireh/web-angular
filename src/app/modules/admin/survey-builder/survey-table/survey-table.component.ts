@@ -30,6 +30,13 @@ export class SurveyTableComponent implements OnInit, OnChanges {
 	surveyThemeContent = '';
 	pendingStatusTranslations = REQUEST_STATUS.PENDING;
 	doneStatusTranslations = REQUEST_STATUS.DONE;
+	roleTranslations = {
+		[SURVEY_USER_ROLES_OPTIONS.HIRING_MANAGER]: 'talent_acquisition.hiring_managers',
+		[SURVEY_USER_ROLES_OPTIONS.AGENCY]: 'talent_acquisition.agency',
+		[SURVEY_USER_ROLES_OPTIONS.OFFICER]: 'talent_acquisition.officer',
+		[SURVEY_USER_ROLES_OPTIONS.CANDIDATE]: 'talent_acquisition.candidates',
+		[SURVEY_USER_ROLES_OPTIONS.RECRUITER]: 'talent_acquisition.recruiter',
+	};
 	constructor(
 		private websiteSettingsService: WebsiteSettingsService,
 		private surveyService: SurveyService,
@@ -67,14 +74,7 @@ export class SurveyTableComponent implements OnInit, OnChanges {
 		this.surveyService.getSubmitted({ application: this.applicationId }).subscribe((res: any) => {
 			this.surveysList = res;
 			this.rows = res.map((survey: any) => {
-				const roleTranslations = {
-					[SURVEY_USER_ROLES_OPTIONS.HIRING_MANAGER]: 'talent_acquisition.hiring_managers',
-					[SURVEY_USER_ROLES_OPTIONS.AGENCY]: 'talent_acquisition.agency',
-					[SURVEY_USER_ROLES_OPTIONS.OFFICER]: 'talent_acquisition.officer',
-					[SURVEY_USER_ROLES_OPTIONS.CANDIDATE]: 'talent_acquisition.candidates',
-					[SURVEY_USER_ROLES_OPTIONS.RECRUITER]: 'talent_acquisition.recruiter',
-				};
-				const userRoleKey = roleTranslations[survey.user_role] || '';
+				const userRoleKey = this.roleTranslations[survey.user_role] || '';
 				const userRole = this.translateService.instant(userRoleKey);
 				return [
 					{
