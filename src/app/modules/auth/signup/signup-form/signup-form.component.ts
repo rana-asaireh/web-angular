@@ -109,7 +109,7 @@ export class SignupFormComponent implements OnInit {
 
 	acceptDataCollectionCheckbox: DynamicInput = {
 		key: 'acceptDataCollection',
-		label: 'job_seeker.accept_data_collection',
+		label: '',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		value: false,
 		config: { hideTopLabel: true },
