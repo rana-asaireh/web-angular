@@ -9,7 +9,7 @@
 			<ng-container *ngFor="let subChildSchema of childSchema.children">
 				<ng-container
 					[ngTemplateOutlet]="field"
-					[ngTemplateOutletContext]="{childSchema:subChildSchema,compositeFormArray}"
+					[ngTemplateOutletContext]="{childSchema:subChildSchema,compositeFormArray,index}"
 				></ng-container>
 			</ng-container>
 		</div>
@@ -31,11 +31,11 @@
 		*ngIf="!last && !this.schema?.config?.ignoreBorderBetweenCompositeFields"
 	></div>
 </ng-container>
-<ng-template #field let-childSchema="childSchema" let-compositeFormArray="compositeFormArray">
+<ng-template #field let-childSchema="childSchema" let-compositeFormArray="compositeFormArray" let-index="index">
 	<hyr-job-submit-v2-field
 		[ngClass]="childSchema?.config?.classes ?? []"
 		class="px-2"
-		[schema]="childSchema"
+		[schema]="takeCopyOfSchemaAndFillAnswer({schema:childSchema,index})"
 		[form]="$any(compositeFormArray)"
 		*ngIf="schema && jobSubmitV2Utils.checkIfFieldIsShown( {
 				showWhenObject:childSchema?.showWhen,
@@ -44,11 +44,15 @@
 			})"
 	></hyr-job-submit-v2-field>
 </ng-template>
-<hyr-button
-	type="btn-secondary"
-	size="btn-lg"
-	label="others.add_more"
-	class="mx-2"
+<div
 	*ngIf="!this.schema?.config?.hideAddMoreButton"
-	(clicked)="schema && compositeFormArrays && jobSubmitV2Utils.composite.addControlToFormArray({schema,form:compositeFormArrays})"
-></hyr-button>
+	class="w-100 mx-2"
+	[ngClass]="{ 'mt-3': compositeFormArrays?.controls?.length }"
+>
+	<hyr-button
+		type="btn-secondary"
+		size="btn-lg"
+		label="others.add_more"
+		(clicked)="schema && compositeFormArrays && jobSubmitV2Utils.composite.addControlToFormArray({schema,form:compositeFormArrays})"
+	></hyr-button>
+</div>

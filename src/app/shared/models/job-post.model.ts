@@ -98,7 +98,7 @@ export interface ExtraDetails {
 
 export interface Preferable {
 	skills: any[];
-	languages: any[];
+	languages: { language: string; level: string }[];
 	nationalities: any[];
 	visa_status: string;
 	driving_license: boolean;
@@ -298,7 +298,7 @@ export interface ExtraDetailsPopulated {
 export interface PreferablePopulated {
 	driving_license: boolean;
 	skills: Skill[];
-	languages: Language[];
+	languages: { language: Language; level: string }[];
 	nationalities: Country[];
 	_id: string;
 	visa_status: VisaStatus;

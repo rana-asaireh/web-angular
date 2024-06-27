@@ -2,6 +2,7 @@ import { Component, Input, OnInit } from '@angular/core';
 import { JobSubmitField, JobSubmitUtils } from '@shared/models/job-submit.model';
 import { FormArray, FormGroup } from '@angular/forms';
 import { JobSubmitV2Service } from '@v2/jobs-v2/job-submit-v2/services/job-submit-v2.service';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
 
 @Component({
 	selector: 'hyr-job-submit-v2-composite',
@@ -26,15 +27,22 @@ export class JobSubmitV2CompositeComponent implements OnInit {
 		this.assignFormArray();
 	}
 
+	takeCopyOfSchemaAndFillAnswer({ schema, index }: { schema: DynamicInput; index: number }) {
+		return {
+			...schema,
+			answer: [this.schema?.compositeFieldAnswer?.[index]?.[schema.key] || ''],
+		};
+	}
+
 	assignFormArray() {
 		if (this.schema && this.schema?.children) {
 			this.form.addControl(this.schema?.key, new FormArray([]));
-			if (this.schema.answer) {
-				for (const ans of this.schema.answer) {
+			if (this.schema.compositeFieldAnswer) {
+				for (const answer of this.schema.compositeFieldAnswer) {
 					this.jobSubmitV2Utils?.composite?.addControlToFormArray({
 						schema: this.schema,
 						form: this.form.controls?.[this.schema.key] as FormArray,
-						answer: ans,
+						answer,
 					});
 				}
 			}

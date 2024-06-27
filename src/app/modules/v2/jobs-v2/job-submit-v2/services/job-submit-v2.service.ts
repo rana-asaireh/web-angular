@@ -659,18 +659,17 @@ export class JobSubmitV2Service {
 			composite: {
 				addControlToFormArray: ({ schema, form, answer }) => {
 					const formArrayControls = {};
-
 					schema?.children?.forEach(child => {
 						if (child.children?.length) {
 							child?.children?.forEach(subChild => {
 								formArrayControls[`${subChild.key}`] = [
-									answer || '',
+									answer?.[subChild.key] || '',
 									subChild.validations?.exists ? Validators.required : '',
 								];
 							});
 						} else {
 							formArrayControls[child.key] = [
-								answer || '',
+								answer?.[child.key] || '',
 								child.validations?.exists ? Validators.required : '',
 							];
 						}

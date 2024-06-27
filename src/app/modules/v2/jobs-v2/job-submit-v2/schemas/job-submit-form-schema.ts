@@ -787,24 +787,6 @@ export function loadJobFormSchema({
 							},
 							{
 								hasPermissionToShow: 'isFullDetails',
-								visibilityKey: 'languagesKnown',
-								key: 'languages',
-								label: 'man_power_plan.languages_known',
-								answer:
-									jobPost?.preferable?.languages?.map(language => language._id || '') || undefined,
-								type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
-								dropdown_values_key: DROPDOWN_VALUES.LANGUAGES,
-								dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
-								config: {
-									multiple: true,
-									isSearchable: true,
-									classes: 'col-lg-6',
-									closeOnSelect: false,
-									withDeleted: true,
-								},
-							},
-							{
-								hasPermissionToShow: 'isFullDetails',
 								visibilityKey: 'visaStatus',
 								key: 'visa_status',
 								label: 'man_power_plan.visa_status',
@@ -922,6 +904,80 @@ export function loadJobFormSchema({
 									classes: 'col-lg-4 col-xxl-3',
 									withDeleted: true,
 								},
+							},
+						],
+					},
+				],
+			},
+			{
+				title: 'man_power_plan.languages_known',
+				classes: 'col-12',
+				primaryFieldsGroups: [
+					{
+						primaryFields: [
+							{
+								key: 'languagesKnown',
+								type: 'composite',
+								visibilityKey: 'languagesKnown',
+								label: '',
+								config: {
+									classes: 'd-flex flex-wrap col-12',
+								},
+								compositeFieldAnswer: jobPost?.preferable?.languages?.map(({ language, level }) => {
+									return {
+										language: language._id,
+										level,
+									};
+								}),
+								children: [
+									{
+										key: 'languages',
+										type: 'composite',
+										visibilityKey: 'languagesKnown',
+										label: '',
+										config: {
+											classes: 'col-lg-6 d-flex flex-wrap px-0 fit-height-content row-gap-2',
+										},
+
+										children: [
+											{
+												hasPermissionToShow: 'isFullDetails',
+												visibilityKey: 'languagesKnown',
+												key: 'language',
+												label: 'man_power_plan.language',
+												type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+												dropdown_values_key: DROPDOWN_VALUES.LANGUAGES,
+												dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
+												config: {
+													isSearchable: true,
+													classes: 'col-lg-6',
+													withDeleted: true,
+												},
+												validations: {
+													exists: true,
+												},
+											},
+											{
+												key: 'level',
+												type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+												visibilityKey: 'languagesKnown',
+												label: 'job_seeker.experience_level',
+												options: [
+													{ _id: 'beginner', option: 'fields_list.beginner' },
+													{ _id: 'intermediate', option: 'fields_list.intermediate' },
+													{ _id: 'expert', option: 'fields_list.expert' },
+												],
+												config: {
+													classes: 'col-lg-6 px-lg-2',
+												},
+												validations: {
+													exists: true,
+												},
+												answer: [''],
+											},
+										],
+									},
+								],
 							},
 						],
 					},
@@ -1301,7 +1357,10 @@ export function loadJobFormSchema({
 								visibilityKey: 'requisition_type',
 								type: 'composite',
 								label: '',
-								answer: jobPost?.basic_details?.applicants_names || [''],
+								compositeFieldAnswer:
+									jobPost?.basic_details?.applicants_names?.map(applicants_names => {
+										return { applicants_names };
+									}) || [],
 								showWhen: {
 									dependOn: 'specificFieldValue',
 									affectingFieldKeyIs: 'requisition_type',
@@ -1493,7 +1552,7 @@ export function loadJobFormSchema({
 							{
 								showWhen: {
 									dependOn: 'anyFieldValue',
-									affectingFieldKeyIs: 'languages',
+									affectingFieldKeyIs: 'languagesKnown',
 								},
 								key: 'applicant_language',
 								label: 'man_power_plan.criteriaLanguage',
