@@ -56,7 +56,7 @@ import { DictionaryLanguagesService } from 'src/app/modules/technical-settings/s
 import { STAGE_ACTIONS } from '@shared/constants/stages';
 import { TechnicalSettingsService } from '../../../../technical-settings/services/technical-settings.service';
 import { ReasonInputModalComponent } from '@shared/components/reason-input-modal/reason-input-modal.component';
-import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { NgbActiveModal, NgbDate, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { JobExtraFieldInput } from '@shared/models/job-extra-fields.model';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { InviewsService } from '@v2/inviews/services/inviews.service';
@@ -455,23 +455,13 @@ export class JobSubmitV2Service {
 					};
 				},
 				jobRequestStartDateChanged: $event => {
-					const jobRequestEndDate = this.getFieldIndex({ targetFieldKey: 'jobRequestEndDate' });
-
-					if (jobRequestEndDate?.length && this.schema) {
-						this.schema.mainSection[jobRequestEndDate[0]].primaryFieldsGroups[
-							jobRequestEndDate[1]
-						].primaryFields[jobRequestEndDate[2]].validations = {
-							...this.schema?.mainSection[jobRequestEndDate[0]].primaryFieldsGroups[jobRequestEndDate[1]]
-								.primaryFields[jobRequestEndDate[2]].validations,
-							min: generateDateObject(fromNgbDateToDate($event.$event.event.date)) as any,
-						};
-						this.schema.mainSection[jobRequestEndDate[0]].primaryFieldsGroups[
-							jobRequestEndDate[1]
-						].primaryFields[jobRequestEndDate[2]] = {
-							...this.schema?.mainSection[jobRequestEndDate[0]].primaryFieldsGroups[jobRequestEndDate[1]]
-								.primaryFields[jobRequestEndDate[2]],
-						};
-					}
+					this.updateDateEndValidation({
+						targetFieldKey: 'jobRequestEndDate',
+						date: $event.$event.event.date,
+					});
+				},
+				jobStartDateChanged: $event => {
+					this.updateDateEndValidation({ targetFieldKey: 'expiry_date', date: $event.$event.event.date });
 				},
 				orgUnitDropdownChanged: ({ $event }) => {
 					const index = this.orgStructureLevels?.findIndex((levels: any) => {
@@ -2252,5 +2242,26 @@ export class JobSubmitV2Service {
 
 	patchJobSubmitFormValue({ formValues }: { formValues: { [key: string]: any } }) {
 		this.jobSubmitForm.patchValue(formValues);
+	}
+
+	updateDateEndValidation({ targetFieldKey, date }: { targetFieldKey: string; date: NgbDate }) {
+		const jobRequestEndDate = this.getFieldIndex({ targetFieldKey });
+		const minDate = fromNgbDateToDate(date);
+		minDate.setDate(minDate.getDate() + 2);
+		if (jobRequestEndDate?.length && this.schema) {
+			this.schema.mainSection[jobRequestEndDate[0]].primaryFieldsGroups[jobRequestEndDate[1]].primaryFields[
+				jobRequestEndDate[2]
+			].validations = {
+				...this.schema?.mainSection[jobRequestEndDate[0]].primaryFieldsGroups[jobRequestEndDate[1]]
+					.primaryFields[jobRequestEndDate[2]].validations,
+				min: generateDateObject(minDate) as any,
+			};
+			this.schema.mainSection[jobRequestEndDate[0]].primaryFieldsGroups[jobRequestEndDate[1]].primaryFields[
+				jobRequestEndDate[2]
+			] = {
+				...this.schema?.mainSection[jobRequestEndDate[0]].primaryFieldsGroups[jobRequestEndDate[1]]
+					.primaryFields[jobRequestEndDate[2]],
+			};
+		}
 	}
 }
