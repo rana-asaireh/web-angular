@@ -1774,10 +1774,10 @@ export class JobSubmitV2Service {
 					}),
 				},
 				hidden_fields: {
-					gender: formData.isGenderVisible,
-					monthly_salary_range: formData.isMonthlySalaryRangeVisible,
-					marital_status: formData.isMaritalStatusVisible,
-					joining_date: formData.isJoiningDateVisible,
+					gender: formData.isGenderVisible ?? false,
+					monthly_salary_range: formData.isMonthlySalaryRangeVisible ?? false,
+					marital_status: formData.isMaritalStatusVisible ?? false,
+					joining_date: formData.isJoiningDateVisible ?? false,
 					org_structure_units:
 						this.websiteSettings.show_org_structure_unit && this.orgStructureLevels?.length
 							? this.convertVisibilityObjectToIDArray(formData)
