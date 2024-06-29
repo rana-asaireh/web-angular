@@ -352,7 +352,7 @@ export function loadJobFormSchema({
 										status: 'active',
 										...(filterByOrg && {
 											name: 'org_structures',
-											value: selectedOrgStructure._id,
+											value: selectedOrgStructure?._id,
 										}),
 									},
 									lastPageScrolledTo: 1,
@@ -941,7 +941,7 @@ export function loadJobFormSchema({
 								visibilityKey: 'visibleToJobseeker',
 								label: 'man_power_plan.visible_to_jobseeker',
 								type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
-								answer: [`${jobPost?.visible_to_jobseeker}`],
+								answer: [`${jobPost?.visible_to_jobseeker ?? ''}`],
 								config: {
 									translationsPrefix: 'man_power_plan',
 									hideTopLabel: true,
