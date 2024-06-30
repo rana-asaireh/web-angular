@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { FormControl, FormGroup } from '@angular/forms';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
@@ -198,7 +198,7 @@ export class SignupFormComponent implements OnInit {
 		});
 	};
 
-	checkAcceptTermsValue(event: any): void {
+	checkAcceptTermsValue(event: { event: { control: FormControl } }): void {
 		if (!event.event.control.value) {
 			this.form.controls.acceptDataCollection.patchValue(undefined);
 		}
