@@ -11,7 +11,7 @@
         "assessment_details": "Assessment Details",
         "no_assessments_found": "No Assessments found",
         "assessment": {
-            "name": "Name",
+            "name_v1": "Name",
             "time": "Time (Min)",
             "time_new": "Time (Min)",
             "score": "Score",

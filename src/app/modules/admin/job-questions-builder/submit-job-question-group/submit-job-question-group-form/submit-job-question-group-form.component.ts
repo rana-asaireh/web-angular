@@ -27,7 +27,7 @@ export class SubmitJobQuestionGroupFormComponent implements OnInit {
 	inputBuilderModalReference: NgbModalRef | null = null;
 	questionGroupName: InputBase<string> = new TextBox({
 		key: 'questionGroupName',
-		label: 'settings.job_questions.job_questionnaire_name_v1',
+		label: 'settings.job_questions.name_v1',
 		placeholder: 'others.enter_v2',
 		validation: {
 			required: true,
