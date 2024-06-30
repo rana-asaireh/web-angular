@@ -141,6 +141,7 @@ export interface WebsiteSettings {
 	enable_interviewer_suggested_dates: boolean;
 	enable_automatic_detection_timezone: boolean;
 	separate_users_login_enabled: boolean;
+	form_builder_email_trigger: boolean;
 }
 
 export interface WebsiteSettingsDefaultValues {

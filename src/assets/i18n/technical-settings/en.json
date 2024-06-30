@@ -1,6 +1,7 @@
 {
     "technical_settings": {
-        "separate_users_login" : "Enable Separate Login Page For Admins",
+        "form_builder_email_trigger" : "Form Builder Email Trigger",
+        "separate_users_login" : "Enable Sepa0rate Login Page For Admins",
         "cv_customization" : "CV Customization",
         "required_fields" : "Required Fields",
         "optional_fields" : "Optional Fields",

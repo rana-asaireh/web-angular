@@ -1,5 +1,6 @@
 {
     "technical_settings": {
+        "form_builder_email_trigger" : "",
         "separate_users_login" : "تفعيل صفحة تسجيل دخول منفصلة للمسؤولين",
         "cv_customization" : "مخصص السيرة الذاتية",
         "required_fields" : "الحقول المطلوبة",
