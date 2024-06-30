@@ -454,6 +454,24 @@ export class JobSubmitV2Service {
 						sector: this.selectedInviewsData.sector,
 					};
 				},
+				jobCountryChanged: () => {
+					const citySchemaIndex = this.getFieldIndex({ targetFieldKey: 'job_city' });
+					if (
+						citySchemaIndex?.length &&
+						this.schema?.mainSection?.[citySchemaIndex[0]].primaryFieldsGroups?.[citySchemaIndex[1]]
+							.primaryFields?.[citySchemaIndex[2]]
+					) {
+						this.schema.mainSection[citySchemaIndex[0]].primaryFieldsGroups[
+							citySchemaIndex[1]
+						].primaryFields[citySchemaIndex[2]].answer = [];
+						this.schema.mainSection[citySchemaIndex[0]].primaryFieldsGroups[
+							citySchemaIndex[1]
+						].primaryFields[citySchemaIndex[2]] = {
+							...this.schema.mainSection[citySchemaIndex[0]].primaryFieldsGroups[citySchemaIndex[1]]
+								.primaryFields[citySchemaIndex[2]],
+						};
+					}
+				},
 				jobRequestStartDateChanged: $event => {
 					const jobRequestEndDate = this.getFieldIndex({ targetFieldKey: 'jobRequestEndDate' });
 
