@@ -427,6 +427,7 @@ export function loadJobFormSchema({
 								config: {
 									classes: 'col-lg-4 col-xxl-3',
 								},
+								actionChangedKey: 'jobStartDateChanged',
 							},
 							{
 								hasPermissionToShow: 'isFullDetails',
