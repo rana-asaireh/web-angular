@@ -1,4 +1,4 @@
-import { Survey, SurveyGetModel, SurveySubmitModel } from './../../../../shared/models/survey.model';
+import { SentSurveyGetModel, Survey, SurveyGetModel } from './../../../../shared/models/survey.model';
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
@@ -32,8 +32,8 @@ export class SurveyService {
 		);
 	}
 
-	getSubmitted(filter: {}): Observable<SurveySubmitModel> {
-		return this.http.get<SurveySubmitModel>(`${apiPaths.admin.survey.getSubmitted}`, { params: filter });
+	getSubmitted(filter: {}): Observable<SentSurveyGetModel[]> {
+		return this.http.get<SentSurveyGetModel[]>(`${apiPaths.admin.survey.getSubmitted}`, { params: filter });
 	}
 
 	/**
