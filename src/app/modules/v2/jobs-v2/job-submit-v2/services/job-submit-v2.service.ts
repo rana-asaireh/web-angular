@@ -56,7 +56,7 @@ import { DictionaryLanguagesService } from 'src/app/modules/technical-settings/s
 import { STAGE_ACTIONS } from '@shared/constants/stages';
 import { TechnicalSettingsService } from '../../../../technical-settings/services/technical-settings.service';
 import { ReasonInputModalComponent } from '@shared/components/reason-input-modal/reason-input-modal.component';
-import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { NgbActiveModal, NgbDate, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { JobExtraFieldInput } from '@shared/models/job-extra-fields.model';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { InviewsService } from '@v2/inviews/services/inviews.service';
@@ -358,10 +358,11 @@ export class JobSubmitV2Service {
 						.get<JobTemplate>(`${apiPaths.admin.jobTemplates.get}/${$event.event.id}`)
 						.subscribe(data => {
 							Object.keys(data.translations).forEach((lang: string) => {
+								const translation = data.translations[lang];
 								this.translations[lang] = {
-									title: data.translations[lang].job_title,
-									job_description: data.translations[lang].job_description,
-									job_requirements: data.translations[lang].job_requirements,
+									title: translation.job_title,
+									job_description: translation.job_description,
+									job_requirements: translation.job_requirements,
 								};
 							});
 
@@ -453,24 +454,32 @@ export class JobSubmitV2Service {
 						sector: this.selectedInviewsData.sector,
 					};
 				},
-				jobRequestStartDateChanged: $event => {
-					const jobRequestEndDate = this.getFieldIndex({ targetFieldKey: 'jobRequestEndDate' });
-
-					if (jobRequestEndDate?.length && this.schema) {
-						this.schema.mainSection[jobRequestEndDate[0]].primaryFieldsGroups[
-							jobRequestEndDate[1]
-						].primaryFields[jobRequestEndDate[2]].validations = {
-							...this.schema?.mainSection[jobRequestEndDate[0]].primaryFieldsGroups[jobRequestEndDate[1]]
-								.primaryFields[jobRequestEndDate[2]].validations,
-							min: generateDateObject(fromNgbDateToDate($event.$event.event.date)) as any,
-						};
-						this.schema.mainSection[jobRequestEndDate[0]].primaryFieldsGroups[
-							jobRequestEndDate[1]
-						].primaryFields[jobRequestEndDate[2]] = {
-							...this.schema?.mainSection[jobRequestEndDate[0]].primaryFieldsGroups[jobRequestEndDate[1]]
-								.primaryFields[jobRequestEndDate[2]],
+				jobCountryChanged: () => {
+					const citySchemaIndex = this.getFieldIndex({ targetFieldKey: 'job_city' });
+					if (
+						citySchemaIndex?.length &&
+						this.schema?.mainSection?.[citySchemaIndex[0]].primaryFieldsGroups?.[citySchemaIndex[1]]
+							.primaryFields?.[citySchemaIndex[2]]
+					) {
+						this.schema.mainSection[citySchemaIndex[0]].primaryFieldsGroups[
+							citySchemaIndex[1]
+						].primaryFields[citySchemaIndex[2]].answer = [];
+						this.schema.mainSection[citySchemaIndex[0]].primaryFieldsGroups[
+							citySchemaIndex[1]
+						].primaryFields[citySchemaIndex[2]] = {
+							...this.schema.mainSection[citySchemaIndex[0]].primaryFieldsGroups[citySchemaIndex[1]]
+								.primaryFields[citySchemaIndex[2]],
 						};
 					}
+				},
+				jobRequestStartDateChanged: $event => {
+					this.updateDateEndValidation({
+						targetFieldKey: 'jobRequestEndDate',
+						date: $event.$event.event.date,
+					});
+				},
+				jobStartDateChanged: $event => {
+					this.updateDateEndValidation({ targetFieldKey: 'expiry_date', date: $event.$event.event.date });
 				},
 				orgUnitDropdownChanged: ({ $event }) => {
 					const index = this.orgStructureLevels?.findIndex((levels: any) => {
@@ -1773,10 +1782,10 @@ export class JobSubmitV2Service {
 					}),
 				},
 				hidden_fields: {
-					gender: formData.isGenderVisible,
-					monthly_salary_range: formData.isMonthlySalaryRangeVisible,
-					marital_status: formData.isMaritalStatusVisible,
-					joining_date: formData.isJoiningDateVisible,
+					gender: formData.isGenderVisible ?? false,
+					monthly_salary_range: formData.isMonthlySalaryRangeVisible ?? false,
+					marital_status: formData.isMaritalStatusVisible ?? false,
+					joining_date: formData.isJoiningDateVisible ?? false,
 					org_structure_units:
 						this.websiteSettings.show_org_structure_unit && this.orgStructureLevels?.length
 							? this.convertVisibilityObjectToIDArray(formData)
@@ -2251,5 +2260,26 @@ export class JobSubmitV2Service {
 
 	patchJobSubmitFormValue({ formValues }: { formValues: { [key: string]: any } }) {
 		this.jobSubmitForm.patchValue(formValues);
+	}
+
+	updateDateEndValidation({ targetFieldKey, date }: { targetFieldKey: string; date: NgbDate }) {
+		const jobRequestEndDate = this.getFieldIndex({ targetFieldKey });
+		const minDate = fromNgbDateToDate(date);
+		minDate.setDate(minDate.getDate() + 2);
+		if (jobRequestEndDate?.length && this.schema) {
+			this.schema.mainSection[jobRequestEndDate[0]].primaryFieldsGroups[jobRequestEndDate[1]].primaryFields[
+				jobRequestEndDate[2]
+			].validations = {
+				...this.schema?.mainSection[jobRequestEndDate[0]].primaryFieldsGroups[jobRequestEndDate[1]]
+					.primaryFields[jobRequestEndDate[2]].validations,
+				min: generateDateObject(minDate) as any,
+			};
+			this.schema.mainSection[jobRequestEndDate[0]].primaryFieldsGroups[jobRequestEndDate[1]].primaryFields[
+				jobRequestEndDate[2]
+			] = {
+				...this.schema?.mainSection[jobRequestEndDate[0]].primaryFieldsGroups[jobRequestEndDate[1]]
+					.primaryFields[jobRequestEndDate[2]],
+			};
+		}
 	}
 }
