@@ -5,29 +5,37 @@
 </div>
 <div class="modal-body">
 	<table class="w-100">
-		<tr>
-			<th class="p-2 text-black-50">{{ 'dashboard.applicants_names' | translate }}</th>
-			<th class="p-2 text-black-50">{{ 'dashboard.applied_vacancies_titles' | translate }}</th>
-		</tr>
-		<tr *ngFor="let item of details?.docs; index as i">
-			<td class="p-2">
-				<a
-					class="mx-2 outline-none text-decoration-none"
-					target="_blank"
-					[routerLink]="'/admin/talent-acquisition/candidate-search/profile/' + item.job_seeker._id"
-					>{{ item.job_seeker.first_name }} {{ item.job_seeker.last_name }}</a
-				>
-			</td>
-			<td class="p-2">
-				<a
-					[routerLink]="['/admin/man-power-plan/details', { jobPostId: jobDetails._id }]"
-					target="_blank"
-					*ngFor="let jobDetails of item.job_posts; let last = last"
-					class="cursor-pointer fs-14"
-					>{{ jobDetails.title }}<span *ngIf="!last">, </span></a
-				>
-			</td>
-		</tr>
+		<thead>
+			<tr>
+				<th class="p-2 text-black-50">{{ 'dashboard.applicants_names' | translate }}</th>
+				<th class="p-2 text-black-50">{{ 'dashboard.applied_vacancies_titles' | translate }}</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr *ngFor="let item of details?.docs; index as i">
+				<td class="p-2">
+					<a
+						class="mx-2 outline-none text-decoration-none"
+						target="_blank"
+						[routerLink]="'/admin/talent-acquisition/candidate-search/profile/' + item.job_seeker._id"
+					>
+						{{ item.job_seeker.first_name }} {{ item.job_seeker.last_name }}
+					</a>
+				</td>
+				<td class="p-2">
+					<ng-container *ngFor="let jobDetails of item.job_posts; let last = last">
+						<a
+							[routerLink]="['/admin/man-power-plan/details', { jobPostId: jobDetails._id }]"
+							target="_blank"
+							class="cursor-pointer fs-14"
+						>
+							{{ jobDetails.title | slice: 0:20 }}
+						</a>
+						<span *ngIf="!last">, </span>
+					</ng-container>
+				</td>
+			</tr>
+		</tbody>
 	</table>
 	<div class="w-100 d-flex justify-content-start">
 		<hyr-pagination
