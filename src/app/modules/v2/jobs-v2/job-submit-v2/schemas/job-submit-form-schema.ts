@@ -471,6 +471,7 @@ export function loadJobFormSchema({
 									classes: 'col-lg-4 col-xxl-3',
 									withDeleted: true,
 								},
+								actionChangedKey: 'jobCountryChanged',
 							},
 							{
 								hasPermissionToShow: 'isFullDetails',
