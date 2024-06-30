@@ -1484,6 +1484,7 @@ export function loadJobFormSchema({
 									affectingFieldKeyIs: 'job_country',
 								},
 								type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+								value: jobPost?.selection_criteria?.applicant_location,
 							},
 							{
 								key: 'applicant_city',
@@ -1498,6 +1499,7 @@ export function loadJobFormSchema({
 									affectingFieldKeyIs: 'job_city',
 								},
 								type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+								value: jobPost?.selection_criteria?.applicant_city,
 							},
 							{
 								key: 'applicant_years_of_experience',
@@ -1512,6 +1514,7 @@ export function loadJobFormSchema({
 									affectingFieldKeyIs: 'years_of_experience_from',
 								},
 								type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+								value: jobPost?.selection_criteria?.years_of_experience,
 							},
 							{
 								showWhen: { affectingFieldKeyIs: 'nationalities', dependOn: 'anyFieldValue' },
@@ -1523,6 +1526,7 @@ export function loadJobFormSchema({
 									classes: 'col-lg-6',
 								},
 								type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+								value: jobPost?.selection_criteria?.applicant_nationality,
 							},
 							{
 								showWhen: {
@@ -1537,6 +1541,7 @@ export function loadJobFormSchema({
 									classes: 'col-lg-6',
 								},
 								type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+								value: jobPost?.selection_criteria?.experience_level,
 							},
 							{
 								showWhen: { affectingFieldKeyIs: 'gender', dependOn: 'anyFieldValue' },
@@ -1548,6 +1553,7 @@ export function loadJobFormSchema({
 									classes: 'col-lg-6',
 								},
 								type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+								value: jobPost?.selection_criteria?.gender,
 							},
 							{
 								showWhen: {
@@ -1562,6 +1568,7 @@ export function loadJobFormSchema({
 									classes: 'col-lg-6',
 								},
 								type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+								value: jobPost?.selection_criteria?.language,
 							},
 							{
 								showWhen: {
@@ -1576,6 +1583,7 @@ export function loadJobFormSchema({
 									classes: 'col-lg-6',
 								},
 								type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+								value: jobPost?.selection_criteria?.jobseeker_registration_form,
 							},
 							{
 								showWhen: { dependOn: 'anyFieldValue', affectingFieldKeyIs: 'age_group' },
@@ -1587,6 +1595,7 @@ export function loadJobFormSchema({
 									classes: 'col-lg-6',
 								},
 								type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+								value: jobPost?.selection_criteria?.age_group,
 							},
 							{
 								showWhen: { dependOn: 'anyFieldValue', affectingFieldKeyIs: 'minimum_education' },
@@ -1598,6 +1607,7 @@ export function loadJobFormSchema({
 									classes: 'col-lg-6',
 								},
 								type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+								value: jobPost?.selection_criteria?.education_level,
 							},
 							{
 								showWhen: { dependOn: 'anyFieldValue', affectingFieldKeyIs: 'sector' },
@@ -1609,6 +1619,7 @@ export function loadJobFormSchema({
 									hideTopLabel: true,
 									classes: 'col-lg-6',
 								},
+								value: jobPost?.selection_criteria?.sector,
 							},
 							{
 								key: 'applicant_functional_area',
@@ -1623,6 +1634,7 @@ export function loadJobFormSchema({
 									affectingFieldKeyIs: 'functional_area',
 								},
 								type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+								value: jobPost?.selection_criteria?.functional_area,
 							},
 						],
 					},
