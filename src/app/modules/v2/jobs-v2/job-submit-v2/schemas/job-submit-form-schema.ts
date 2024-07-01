@@ -33,6 +33,8 @@ export function loadJobFormSchema({
 	canEditHiringManagers,
 	getItems,
 	formatDynamicInputOptions,
+	isCopy,
+	canEditOnPublish,
 }: {
 	jobPost?: JobPostGETModel;
 	websiteSettings: WebsiteSettings;
@@ -49,6 +51,8 @@ export function loadJobFormSchema({
 	canEditHiringManagers: boolean;
 	getItems: Function;
 	formatDynamicInputOptions: Function;
+	isCopy: boolean;
+	canEditOnPublish: boolean;
 }): JobSubmitSchema {
 	return {
 		languages: {
@@ -1082,6 +1086,7 @@ export function loadJobFormSchema({
 								},
 								config: {
 									classes: 'col-12',
+									isReadOnly: (!!jobPost?.applicants_count && !isCopy) || !canEditOnPublish,
 								},
 							},
 							{
