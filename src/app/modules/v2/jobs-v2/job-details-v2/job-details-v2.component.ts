@@ -13,7 +13,6 @@ import { Benefit } from '@shared/models/benefits.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { JobExtraFieldInput } from '@shared/models/job-extra-fields.model';
 import { JobPostGETModel, OrgStructureUnit } from '@shared/models/job-post.model';
-import { Language } from '@shared/models/languages.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { MetaService } from '@shared/services/meta.service';
@@ -110,8 +109,8 @@ export class JobDetailsV2Component implements OnInit {
 		if (this.currentUserService.getCurrentLanguage() !== LANGUAGE.EN) {
 			Object.values(JOB_DETAILS_FIELDS).map((value: string) => {
 				if (value === JOB_DETAILS_FIELDS.LANGUAGES) {
-					this.jobDetails.preferable.languages.forEach((language: Language) => {
-						translateDropDownField(language);
+					this.jobDetails.preferable.languages.forEach(languageData => {
+						translateDropDownField(languageData.language);
 					});
 				} else if (value === JOB_DETAILS_FIELDS.JOB_CITY) {
 					this.jobDetails.extra_details.job_city.forEach((jobCity: JobCity) => {
