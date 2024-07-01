@@ -938,7 +938,7 @@
             "evaluation_form_theme_restore_confirmation": "Are you sure you want to restore this theme?",
             "create": "Create new theme",
             "update": "Update theme",
-            "name": "Name",
+            "name_v1": "Name",
             "active": "Active",
             "content": "Content"
         },
@@ -1468,7 +1468,7 @@
          "level2_incharge": "Level 2"
     },
     "job_questions": {
-        "name": "Name",
+        "name_v1": "Name",
         "questionnaire": "Questionnaire",
         "questionnaires": "Questionnaires",
         "no_job_questions": "No Job Questions",
