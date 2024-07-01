@@ -974,7 +974,6 @@ export function loadJobFormSchema({
 												validations: {
 													exists: true,
 												},
-												answer: [''],
 											},
 										],
 									},
