@@ -64,6 +64,18 @@
 				<hyr-form-input [input]="confirmPassword" [form]="form" id="confirmPassword" size="lg"></hyr-form-input>
 			</div>
 		</div>
+		<div class="d-flex justify-content-start">
+			<hyr-dynamic-input-painter
+				[inputData]="acceptDataCollectionCheckbox"
+				[formGroup]="form"
+				(checkboxUpdated)="checkAcceptTermsValue($event)"
+			></hyr-dynamic-input-painter>
+			<span class="checkbox-label-container"
+				>{{ 'signup.i_agree_to_the_use_of_my_information' | translate }}
+				<a target="blank" class="mx-1" routerLink="/privacy">{{ 'login.privacy_policy' | translate }}</a
+				>{{ 'signup.our_own' | translate }}.
+			</span>
+		</div>
 		<span class="text-danger fs-11 text-transform-none" *ngIf="errorMsg">{{ errorMsg | translate }}</span>
 		<div class="row mt-4">
 			<div class="col-xs-12 col-lg-6 col-xl-3 mb-3 signup-btn">

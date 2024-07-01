@@ -1,5 +1,6 @@
 {
     "job_seeker": {
+        "accept_data_collection" : "Consent to data collection and processing for recruitment.",
         "apply_to_job_header" :"Apply for Job",
         "apply_to_job_body" :"Are you sure you want to apply for the {{name}} position?",
         "grandfather_name" :"Grandfather name",
