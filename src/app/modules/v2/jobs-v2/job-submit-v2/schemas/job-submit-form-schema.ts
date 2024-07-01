@@ -912,6 +912,7 @@ export function loadJobFormSchema({
 			{
 				title: 'man_power_plan.languages_known',
 				classes: 'col-12',
+				hasPermissionToShow: 'isFullDetails',
 				primaryFieldsGroups: [
 					{
 						primaryFields: [

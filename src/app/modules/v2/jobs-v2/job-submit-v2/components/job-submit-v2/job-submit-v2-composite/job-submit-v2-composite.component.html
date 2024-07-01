@@ -9,13 +9,13 @@
 			<ng-container *ngFor="let subChildSchema of childSchema.children">
 				<ng-container
 					[ngTemplateOutlet]="field"
-					[ngTemplateOutletContext]="{childSchema:subChildSchema,compositeFormArray,index}"
+					[ngTemplateOutletContext]="{childSchema:subChildSchema | DynamicInputSchemaFillAnswer: schema?.compositeFieldAnswer?.[index]?.[subChildSchema.key],compositeFormArray}"
 				></ng-container>
 			</ng-container>
 		</div>
 		<ng-container
 			[ngTemplateOutlet]="field"
-			[ngTemplateOutletContext]="{childSchema,compositeFormArray}"
+			[ngTemplateOutletContext]="{childSchema :childSchema | DynamicInputSchemaFillAnswer: schema?.compositeFieldAnswer?.[index]?.[childSchema.key],compositeFormArray}"
 			*ngIf="!childSchema?.children?.length"
 		></ng-container>
 	</ng-container>
@@ -31,11 +31,11 @@
 		*ngIf="!last && !this.schema?.config?.ignoreBorderBetweenCompositeFields"
 	></div>
 </ng-container>
-<ng-template #field let-childSchema="childSchema" let-compositeFormArray="compositeFormArray" let-index="index">
+<ng-template #field let-childSchema="childSchema" let-compositeFormArray="compositeFormArray">
 	<hyr-job-submit-v2-field
 		[ngClass]="childSchema?.config?.classes ?? []"
 		class="px-2"
-		[schema]="takeCopyOfSchemaAndFillAnswer({schema:childSchema,index})"
+		[schema]="childSchema"
 		[form]="$any(compositeFormArray)"
 		*ngIf="schema && jobSubmitV2Utils.checkIfFieldIsShown( {
 				showWhenObject:childSchema?.showWhen,
