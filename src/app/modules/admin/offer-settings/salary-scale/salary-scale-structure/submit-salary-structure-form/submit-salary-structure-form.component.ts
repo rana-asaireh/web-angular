@@ -61,14 +61,14 @@ export class SubmitSalaryStructureFormComponent implements OnInit, OnChanges {
 
 	constructor(private inputsGenerator: InputsGeneratorService, private fb: FormBuilder) {}
 
-	ngOnInit(): void {}
-
-	ngOnChanges(changes: SimpleChanges): void {
+	ngOnInit(): void {
 		this.formGroup.addControl(
 			'salaryScaleLevelsCounter',
 			this.inputsGenerator.generateFormControl(this.salaryScaleLevelsCounter),
 		);
+	}
 
+	ngOnChanges(changes: SimpleChanges): void {
 		// generate and populate update form
 		if (changes?.salaryScaleLevels?.currentValue) {
 			this.populateSalaryScaleFormData();
