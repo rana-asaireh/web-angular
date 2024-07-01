@@ -98,6 +98,7 @@
 				jobSubmitServiceV2.utils.checkVisibilityStatus({ fieldKey: schema.visibilityKey })
 			"
 			[jobSubmitForm]="jobSubmitForm"
+			[schema]="schema"
 			[ngClass]="[jobSubmitServiceV2.hideFieldsOnLanguageChange({ key: schema.key }) ? 'd-none' : '']"
 		>
 		</hyr-job-submit-benefits-list-v2>
