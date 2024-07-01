@@ -29,22 +29,33 @@
 	>
 	</hyr-no-results-found>
 
-	<div
-		class="d-md-flex flex-md-wrap align-items-stretch row-cols-md-2 row-cols-xl-3 mt-2 mx-n2"
-		*ngIf="jobExtraFieldsList?.docs?.length"
-	>
-		<hyr-job-extra-input-field-item
-			[jobExtraInputFieldItem]="extraField"
-			[canDelete]="canDelete"
-			[canUpdate]="canUpdate"
-			(deleteButtonClicked)="onDeleteRestore(extraField)"
-			(updateButtonClicked)="showExtraFieldsBuilderModal(extraField)"
-			class="w-100 p-2 d-block"
-			*ngFor="let extraField of jobExtraFieldsList.docs; index as i"
+	<div class="d-flex flex-wrap row-gap-2 mx-n2 py-3" *ngIf="jobExtraFieldsList && jobExtraFieldsList.docs.length">
+		<hyr-primary-card-wrapper
+			[showHeader]="false"
+			class="col-12 col-lg-6 px-2"
+			[withPadding]="false"
+			*ngFor="let extraField of jobExtraFieldsList.docs"
 		>
-		</hyr-job-extra-input-field-item>
+			<ng-template #itemTemplate>
+				<hyr-list-card
+					[label]="extraField.label"
+					[showActiveLabel]="false"
+					[id]="extraField._id"
+					[deleted]="extraField.deleted"
+					[canDelete]="canDelete"
+					[canRestore]="canDelete"
+					[canEdit]="canUpdate && !extraField.deleted"
+					(edit)="showExtraFieldsBuilderModal(extraField)"
+					(delete)="onDeleteRestore(extraField)"
+					[iconClass]="INPUT_BUILDER_INPUTS_ICONS[extraField.type]"
+					[inputType]="'settings.form_builder.' + extraField.type"
+				></hyr-list-card>
+			</ng-template>
+		</hyr-primary-card-wrapper>
 	</div>
-
+	<hyr-no-results-found
+		[noResultsFound]="!jobExtraFieldsList || !jobExtraFieldsList.docs.length"
+	></hyr-no-results-found>
 	<hyr-pagination
 		class="d-flex align-items-end justify-content-end text-capitalize"
 		(valueChange)="changePage($event)"
