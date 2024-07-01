@@ -142,6 +142,7 @@ export interface WebsiteSettings {
 	enable_automatic_detection_timezone: boolean;
 	separate_users_login_enabled: boolean;
 	hide_jobs_status_from_candidate_side: boolean;
+	picture_size: string;
 }
 
 export interface WebsiteSettingsDefaultValues {

@@ -1225,6 +1225,11 @@ export class SettingsFormComponent implements OnInit {
 			switchSize: 'sm',
 		},
 	};
+	pictureSize: DynamicInput = {
+		key: 'picture_size',
+		label: 'technical_settings.picture_size',
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+	};
 
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
@@ -1547,7 +1552,8 @@ export class SettingsFormComponent implements OnInit {
 			formValue.number_of_decimals_digits_for_benefits = websiteSettings?.number_of_decimals_digits_for_benefits?.toString();
 			formValue.career_fair_enabled = websiteSettings?.career_fair_enabled;
 			formValue.password_life_time = websiteSettings?.password_life_time?.toString() || '0';
-			this.passwordLifeTime.answer = [websiteSettings?.password_life_time?.toString() || '0'];
+			formValue.picture_size = websiteSettings?.picture_size?.toString() || '1';
+			this.passwordLifeTime.answer = [websiteSettings?.picture_size?.toString() || '0'];
 			this.limitedSessions.answer = [websiteSettings?.limited_sessions?.toString()];
 			this.enablePasswordLifeTime.answer = [websiteSettings?.password_life_time_enabled?.toString()];
 			formValue.numberOfPasswords = websiteSettings?.password_history?.toString() || 0 + '';
@@ -1890,6 +1896,7 @@ export class SettingsFormComponent implements OnInit {
 				show_switch_design_button: this.formGroup.value.show_switch_design_button,
 				edit_job_on_request: this.formGroup.value.edit_job_on_request,
 				password_life_time: this.formGroup.value.password_life_time,
+				picture_size: this.formGroup.value.picture_size,
 				password_life_time_excluded_users: this.formGroup.getRawValue().password_life_time_excluded_users,
 				session_excluded_users: this.formGroup.value.session_excluded_users,
 				multi_factor_authentication_excluded_users: this.formGroup.getRawValue()
