@@ -88,6 +88,7 @@ export const INPUT_BUILDER_INPUTS_ICONS = {
 	dropdown_list: 'ri-list-check',
 	free_text: 'ri-file-text-fill',
 	multiple_choices: 'ri-checkbox-multiple-fill',
+	timePicker: 'ri-time-line',
 };
 
 export enum DROPDOWN_VALUES {
