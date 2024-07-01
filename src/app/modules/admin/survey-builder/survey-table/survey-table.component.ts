@@ -72,24 +72,24 @@ export class SurveyTableComponent implements OnInit, OnChanges {
 
 	getTableData(): void {
 		this.surveyService.getSubmitted({ application: this.applicationId }).subscribe(res => {
-			this.rows = res.map(survey => {
+			this.rows = res.map(({ sent_to, status, survey_id, user_role, _id }) => {
 				return [
 					{
-						value: survey.sent_to.full_name,
+						value: sent_to.full_name,
 					},
 					{
-						value: this.translateService.instant(this.roleTranslations[survey.user_role] || ''),
+						value: this.translateService.instant(this.roleTranslations[user_role] || 'others.not_found'),
 					},
 					{
-						value: survey.survey_id.name,
+						value: survey_id.name,
 					},
 					{
-						value: this.translateService.instant(`settings.survey.${survey.status}`),
+						value: this.translateService.instant(`settings.survey.${status}`),
 					},
-					survey.status === REQUEST_STATUS.DONE
+					status === REQUEST_STATUS.DONE
 						? {
 								isLink: true,
-								value: survey._id,
+								value: _id,
 						  }
 						: {},
 				];
