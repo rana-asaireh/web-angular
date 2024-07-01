@@ -86,10 +86,10 @@ export class SalaryBenefitsListComponent implements OnInit {
 				? 'settings.offer_settings.are_you_sure_want_to_restore_this_benefit'
 				: 'settings.offer_settings.are_you_sure_want_to_delete_this_benefit',
 		);
-		const headerTextlable = benefit.deleted
-			? 'settings.dropdown_values.restore'
-			: 'settings.dropdown_values.delete';
-		modal.componentInstance.header = this.translateService.instant(headerTextlable);
+
+		modal.componentInstance.header = this.translateService.instant(
+			`settings.dropdown_values.${benefit.deleted ? 'restore' : 'delete'}`,
+		);
 		modal.result
 			.then(result => {
 				if (result) {
