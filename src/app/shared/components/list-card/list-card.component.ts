@@ -21,6 +21,7 @@ export class ListCardComponent implements OnInit {
 	@Input() whiteBackGround = true;
 	@Input() createdOn?: string | Date;
 	@Input() iconClass?: string;
+	@Input() inputType?: string;
 	@Output() delete = new EventEmitter();
 	@Output() edit = new EventEmitter();
 	@Output() download = new EventEmitter();

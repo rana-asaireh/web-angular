@@ -183,4 +183,5 @@ export interface SignupData {
 	password: string;
 	password_confirmation: string;
 	national_id?: number;
+	confirmation_date: string;
 }
