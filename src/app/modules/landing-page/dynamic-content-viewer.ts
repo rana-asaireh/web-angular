@@ -117,7 +117,7 @@ export class ContentViewerComponent implements OnDestroy, DoCheck {
 	handleAlpha(): void {
 		document.querySelectorAll('a[href]').forEach((item: any) => {
 			const href = item.href as string;
-			if (href.includes(window.location.origin) && !href.includes('/alpha')) {
+			if (href.includes(window.location.origin) && !href.includes('/v2')) {
 				const extractedPath = href.replace(window.location.origin, '');
 				item.href = `${window.location.origin}${getAlpha()}${extractedPath}`;
 			}
