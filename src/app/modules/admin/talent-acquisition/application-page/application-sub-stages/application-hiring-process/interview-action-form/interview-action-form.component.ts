@@ -204,6 +204,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_VIEW_JOB_APPLICATION) &&
 			!(
 				this.currentUserService.isSuperAdmin() ||
+				this.currentUserService.isSiteEmployer() ||
 				this.currentUserService.isRecruiter() ||
 				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS)
 			);
