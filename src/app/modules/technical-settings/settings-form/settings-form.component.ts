@@ -1744,7 +1744,7 @@ export class SettingsFormComponent implements OnInit {
 					(this.formGroup.value.jobseeker_view_enabled &&
 						this.formGroup.value.enable_jobseeker_view_as_internal) ||
 					false,
-				job_seeker_can_update_joining_date: this.formGroup.value.job_seeker_can_update_joining_date || true,
+				job_seeker_can_update_joining_date: this.formGroup.value.job_seeker_can_update_joining_date || false,
 				show_applications_by_hiring_manager: this.formGroup.value.show_applications_by_hiring_manager,
 				can_assign_recruiter: this.formGroup.value.can_assign_recruiter || false,
 				prevent_candidate_from_apply_more_than_job:
