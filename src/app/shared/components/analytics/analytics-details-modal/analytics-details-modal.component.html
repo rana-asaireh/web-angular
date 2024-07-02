@@ -27,9 +27,9 @@
 						<a
 							[routerLink]="['/admin/man-power-plan/details', { jobPostId: jobDetails._id }]"
 							target="_blank"
-							class="cursor-pointer fs-14"
+							class="cursor-pointer fs-14 adjust-font"
 						>
-							{{ jobDetails.title | slice: 0:20 }}
+							{{ jobDetails.title }}
 						</a>
 						<span *ngIf="!last">{{ 'others.comma' | translate }} </span>
 					</ng-container>
