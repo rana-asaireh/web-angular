@@ -12,6 +12,7 @@ export class DropdownValuesListGuard implements CanActivate {
 	canActivate(): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
 		if (
 			this.currentUserService.isSuperAdmin() ||
+			this.currentUserService.isSiteManager() ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.DROPDOWN_VALUES_LIST)
 		) {
 			return true;
