@@ -174,15 +174,12 @@
 					<span class="text-capitalize font-weight-bold">{{
 						'talent_acquisition.position' | translate
 					}}</span>
-
-					<p class="pt-1 text-color">
+					<p class="pt-1 text-color text-truncate" [ngbTooltip]="interviewTitle">
 						{{ interview?.job_application?.job_post?.translations?.[currentUserLanguage]?.title ||
-							interview?.job_application?.job_post?.basic_details?.title }}
-						<span
-							class="ml-1 text-primary cursor-pointer text-underlined"
-							(click)="redirectToJobDetails()"
-							>{{ 'talent_acquisition.view_job' | translate }}</span
-						>
+                                interview?.job_application?.job_post?.basic_details?.title }}
+						<span class="ml-1 text-primary cursor-pointer text-underlined" (click)="redirectToJobDetails()">
+							{{ 'talent_acquisition.view_job' | translate }}
+						</span>
 					</p>
 				</div>
 				<div class="mt-3" *ngIf="interview?.job_application?.job_post?.basic_details?.org_structure?.name">
