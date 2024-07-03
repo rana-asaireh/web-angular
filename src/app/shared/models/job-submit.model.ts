@@ -20,7 +20,7 @@ export interface JobSubmitField extends DynamicInput {
 	showWhen?: ShowWhen;
 	fieldClasses?: string;
 	children?: JobSubmitField[];
-	compositeFieldValue?: string;
+	compositeFieldAnswer?: { [key in string]: string }[];
 }
 export interface JobSubmitPrimarySection {
 	title?: string;
@@ -84,7 +84,7 @@ export interface JobSubmitUtils {
 		}: {
 			schema?: JobSubmitField;
 			form: FormArray;
-			answer?: string;
+			answer?: { [key in string]: string };
 			index?: number;
 		}) => void;
 	};

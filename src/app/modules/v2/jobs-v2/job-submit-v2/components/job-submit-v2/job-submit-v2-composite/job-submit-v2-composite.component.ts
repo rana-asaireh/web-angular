@@ -29,12 +29,12 @@ export class JobSubmitV2CompositeComponent implements OnInit {
 	assignFormArray() {
 		if (this.schema && this.schema?.children) {
 			this.form.addControl(this.schema?.key, new FormArray([]));
-			if (this.schema.answer) {
-				for (const ans of this.schema.answer) {
+			if (this.schema.compositeFieldAnswer) {
+				for (const answer of this.schema.compositeFieldAnswer) {
 					this.jobSubmitV2Utils?.composite?.addControlToFormArray({
 						schema: this.schema,
 						form: this.form.controls?.[this.schema.key] as FormArray,
-						answer: ans,
+						answer,
 					});
 				}
 			}

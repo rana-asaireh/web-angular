@@ -793,24 +793,6 @@ export function loadJobFormSchema({
 							},
 							{
 								hasPermissionToShow: 'isFullDetails',
-								visibilityKey: 'languagesKnown',
-								key: 'languages',
-								label: 'man_power_plan.languages_known',
-								answer:
-									jobPost?.preferable?.languages?.map(language => language._id || '') || undefined,
-								type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
-								dropdown_values_key: DROPDOWN_VALUES.LANGUAGES,
-								dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
-								config: {
-									multiple: true,
-									isSearchable: true,
-									classes: 'col-lg-6',
-									closeOnSelect: false,
-									withDeleted: true,
-								},
-							},
-							{
-								hasPermissionToShow: 'isFullDetails',
 								visibilityKey: 'visaStatus',
 								key: 'visa_status',
 								label: 'man_power_plan.visa_status',
@@ -928,6 +910,80 @@ export function loadJobFormSchema({
 									classes: 'col-lg-4 col-xxl-3',
 									withDeleted: true,
 								},
+							},
+						],
+					},
+				],
+			},
+			{
+				title: 'man_power_plan.languages_known',
+				classes: 'col-12',
+				hasPermissionToShow: 'isFullDetails',
+				primaryFieldsGroups: [
+					{
+						primaryFields: [
+							{
+								key: 'languagesKnown',
+								type: 'composite',
+								visibilityKey: 'languagesKnown',
+								label: '',
+								config: {
+									classes: 'd-flex flex-wrap col-12',
+								},
+								compositeFieldAnswer: jobPost?.preferable?.languages?.map(({ language, level }) => {
+									return {
+										language: language._id,
+										level,
+									};
+								}),
+								children: [
+									{
+										key: 'languages',
+										type: 'composite',
+										visibilityKey: 'languagesKnown',
+										label: '',
+										config: {
+											classes: 'col-lg-6 d-flex flex-wrap px-0 fit-height-content row-gap-2',
+										},
+
+										children: [
+											{
+												hasPermissionToShow: 'isFullDetails',
+												visibilityKey: 'languagesKnown',
+												key: 'language',
+												label: 'man_power_plan.language',
+												type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+												dropdown_values_key: DROPDOWN_VALUES.LANGUAGES,
+												dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
+												config: {
+													isSearchable: true,
+													classes: 'col-lg-6',
+													withDeleted: true,
+												},
+												validations: {
+													exists: true,
+												},
+											},
+											{
+												key: 'level',
+												type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+												visibilityKey: 'languagesKnown',
+												label: 'job_seeker.experience_level',
+												options: [
+													{ _id: 'beginner', option: 'fields_list.beginner' },
+													{ _id: 'intermediate', option: 'fields_list.intermediate' },
+													{ _id: 'expert', option: 'fields_list.expert' },
+												],
+												config: {
+													classes: 'col-lg-6 px-lg-2',
+												},
+												validations: {
+													exists: true,
+												},
+											},
+										],
+									},
+								],
 							},
 						],
 					},
@@ -1308,7 +1364,10 @@ export function loadJobFormSchema({
 								visibilityKey: 'requisition_type',
 								type: 'composite',
 								label: '',
-								answer: jobPost?.basic_details?.applicants_names || [''],
+								compositeFieldAnswer:
+									jobPost?.basic_details?.applicants_names?.map(applicants_names => {
+										return { applicants_names };
+									}) || [],
 								showWhen: {
 									dependOn: 'specificFieldValue',
 									affectingFieldKeyIs: 'requisition_type',
@@ -1432,6 +1491,7 @@ export function loadJobFormSchema({
 									affectingFieldKeyIs: 'job_country',
 								},
 								type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+								value: jobPost?.selection_criteria?.applicant_location,
 							},
 							{
 								key: 'applicant_city',
@@ -1446,6 +1506,7 @@ export function loadJobFormSchema({
 									affectingFieldKeyIs: 'job_city',
 								},
 								type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+								value: jobPost?.selection_criteria?.applicant_city,
 							},
 							{
 								key: 'applicant_years_of_experience',
@@ -1460,6 +1521,7 @@ export function loadJobFormSchema({
 									affectingFieldKeyIs: 'years_of_experience_from',
 								},
 								type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+								value: jobPost?.selection_criteria?.years_of_experience,
 							},
 							{
 								showWhen: { affectingFieldKeyIs: 'nationalities', dependOn: 'anyFieldValue' },
@@ -1471,6 +1533,7 @@ export function loadJobFormSchema({
 									classes: 'col-lg-6',
 								},
 								type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+								value: jobPost?.selection_criteria?.applicant_nationality,
 							},
 							{
 								showWhen: {
@@ -1485,6 +1548,7 @@ export function loadJobFormSchema({
 									classes: 'col-lg-6',
 								},
 								type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+								value: jobPost?.selection_criteria?.experience_level,
 							},
 							{
 								showWhen: { affectingFieldKeyIs: 'gender', dependOn: 'anyFieldValue' },
@@ -1496,11 +1560,12 @@ export function loadJobFormSchema({
 									classes: 'col-lg-6',
 								},
 								type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+								value: jobPost?.selection_criteria?.gender,
 							},
 							{
 								showWhen: {
 									dependOn: 'anyFieldValue',
-									affectingFieldKeyIs: 'languages',
+									affectingFieldKeyIs: 'languagesKnown',
 								},
 								key: 'applicant_language',
 								label: 'man_power_plan.criteriaLanguage',
@@ -1510,6 +1575,7 @@ export function loadJobFormSchema({
 									classes: 'col-lg-6',
 								},
 								type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+								value: jobPost?.selection_criteria?.language,
 							},
 							{
 								showWhen: {
@@ -1524,6 +1590,7 @@ export function loadJobFormSchema({
 									classes: 'col-lg-6',
 								},
 								type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+								value: jobPost?.selection_criteria?.jobseeker_registration_form,
 							},
 							{
 								showWhen: { dependOn: 'anyFieldValue', affectingFieldKeyIs: 'age_group' },
@@ -1535,6 +1602,7 @@ export function loadJobFormSchema({
 									classes: 'col-lg-6',
 								},
 								type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+								value: jobPost?.selection_criteria?.age_group,
 							},
 							{
 								showWhen: { dependOn: 'anyFieldValue', affectingFieldKeyIs: 'minimum_education' },
@@ -1546,6 +1614,7 @@ export function loadJobFormSchema({
 									classes: 'col-lg-6',
 								},
 								type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+								value: jobPost?.selection_criteria?.education_level,
 							},
 							{
 								showWhen: { dependOn: 'anyFieldValue', affectingFieldKeyIs: 'sector' },
@@ -1557,6 +1626,7 @@ export function loadJobFormSchema({
 									hideTopLabel: true,
 									classes: 'col-lg-6',
 								},
+								value: jobPost?.selection_criteria?.sector,
 							},
 							{
 								key: 'applicant_functional_area',
@@ -1571,6 +1641,7 @@ export function loadJobFormSchema({
 									affectingFieldKeyIs: 'functional_area',
 								},
 								type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+								value: jobPost?.selection_criteria?.functional_area,
 							},
 						],
 					},
