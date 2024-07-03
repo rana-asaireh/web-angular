@@ -564,6 +564,23 @@ export class JobSubmitV2Service {
 					}
 					this.utils.actionHandler.checkForInviewsStage({ stages: this.stages });
 				},
+				requisitionTypeChanged: ({ $event, form }) => {
+					const schema = this.getField({ fieldKey: 'applicants_names' });
+					if (schema) {
+						if (
+							$event.event.value === REQUISITION_TYPES.REPLACEMENT &&
+							!schema.compositeFieldAnswer?.length
+						) {
+							form.addControl('applicants_names', new FormArray([]));
+							this.utils.composite.addControlToFormArray({
+								schema,
+								form: form?.controls?.applicants_names as FormArray,
+							});
+						} else {
+							form.removeControl('applicants_names');
+						}
+					}
+				},
 			},
 			hasPermissionHandler: {
 				showJobSubmitButtons: () => {
@@ -901,8 +918,8 @@ export class JobSubmitV2Service {
 		});
 	}
 
-	getField({ fieldKey }: { fieldKey: string }): DynamicInput | undefined {
-		let wantedField: DynamicInput | undefined;
+	getField({ fieldKey }: { fieldKey: string }): JobSubmitField | undefined {
+		let wantedField: JobSubmitField | undefined;
 		if (this.schema?.mainSection) {
 			for (let mainSectionIndex = 0; mainSectionIndex < this.schema?.mainSection?.length; mainSectionIndex++) {
 				const section = this.schema?.mainSection[mainSectionIndex];

@@ -1336,6 +1336,7 @@ export function loadJobFormSchema({
 									`${jobPost?.basic_details?.requisition_type || REQUISITION_TYPES.NEW_VACANCY}`,
 								],
 								options: [],
+								actionChangedKey: 'requisitionTypeChanged',
 							},
 							{
 								key: 'number_of_applicants',
