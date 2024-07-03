@@ -36,7 +36,12 @@ export class JobSubmitV2FieldComponent implements OnInit {
 	}
 
 	actionChanged($event: any, type: string): void {
-		if (this.schema.actionChangedKey && this.jobSubmitV2Utils?.actionChanged?.[this.schema.actionChangedKey]) {
+		const validAction = type === 'dropdownChanged' ? $event?.event?.id : true;
+		if (
+			this.schema.actionChangedKey &&
+			this.jobSubmitV2Utils?.actionChanged?.[this.schema.actionChangedKey] &&
+			validAction
+		) {
 			this.jobSubmitV2Utils?.actionChanged?.[this.schema.actionChangedKey]({ $event, form: this.form, type });
 		}
 	}
