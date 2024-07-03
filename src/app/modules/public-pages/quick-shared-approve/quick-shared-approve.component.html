@@ -22,7 +22,7 @@
 			(actionClicked)="setVariablesFromRouter()"
 		></hyr-shared-action-data>
 	</div>
-	<div *ngIf="!showPublicAction && !invalidStage && actionStatus !== undefined">
+	<div *ngIf="(!showPublicAction || invalidStage) && actionStatus">
 		<span *ngIf="!actionStatus" class="w-100 text-center fs-20">{{
 			'talent_acquisition.your_feedback_already_submitted' | translate
 		}}</span>
