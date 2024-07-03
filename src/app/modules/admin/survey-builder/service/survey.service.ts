@@ -1,4 +1,4 @@
-import { SentSurveyGetModel, Survey, SurveyGetModel } from './../../../../shared/models/survey.model';
+import { SentSurveyGetModel, Survey, SurveyGetModel } from '@shared/models/survey.model';
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
