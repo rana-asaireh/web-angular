@@ -70,11 +70,14 @@
 				[formGroup]="form"
 				(checkboxUpdated)="checkAcceptTermsValue($event)"
 			></hyr-dynamic-input-painter>
-			<span class="checkbox-label-container"
-				>{{ 'signup.i_agree_to_the_use_of_my_information' | translate }}
-				<a target="blank" class="mx-1" routerLink="/privacy">{{ 'login.privacy_policy' | translate }}</a
-				>{{ 'signup.our_own' | translate }}.
-			</span>
+			<ng-template #CheckboxLabelTemplate>
+				<span class="fs-15 cursor-default"
+					>{{ 'signup.i_agree_to_the_use_of_my_information' | translate }}
+					<a target="blank" class="mx-1" routerLink="/privacy">{{ 'login.privacy_policy' | translate }}</a
+					>{{ 'signup.our_own_v1' | translate }}
+					<span [ngbTooltip]="'validation.is_required' | translate" class="text-danger">*</span>
+				</span>
+			</ng-template>
 		</div>
 		<span class="text-danger fs-11 text-transform-none" *ngIf="errorMsg">{{ errorMsg | translate }}</span>
 		<div class="row mt-4">

@@ -16,7 +16,7 @@ import { MultiFactorAuthenticationModalComponent } from '@shared/components/mult
 import { EmployerSignupComponent } from './employer-signup/employer-signup.component';
 import { SignupTypeComponent } from './signup-type/signup-type.component';
 import { FormBuilderModule } from '../technical-settings/form-builder/form-builder.module';
-import { NgbNavModule } from '@ng-bootstrap/ng-bootstrap';
+import { NgbNavModule, NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
 import { SuccessRegisteredComponent } from './employer-signup/success-registered/success-registered.component';
 import { AuthInfoSectionComponent } from './components/auth-info-section/auth-info-section.component';
 import { ResetSuccessComponent } from './components/reset-success/reset-success.component';
@@ -50,6 +50,7 @@ import { AdminLoginComponent } from './login/admin-login/admin-login.component';
 		ReactiveFormsModule,
 		JobsModule,
 		FormBuilderModule,
+		NgbTooltipModule,
 		NgbNavModule,
 		OAuthModule.forRoot(),
 	],

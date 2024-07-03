@@ -34,6 +34,11 @@
 			>
 				{{ (input.config?.placeHolder | translate) || input['label'] | translate }}
 			</label>
+
+			<ng-container
+				*ngIf="input.config?.labelTemplate"
+				[ngTemplateOutlet]="input.config?.labelTemplate"
+			></ng-container>
 		</div>
 	</div>
 </div>

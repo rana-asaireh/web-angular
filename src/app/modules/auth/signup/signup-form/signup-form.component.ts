@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { AfterViewInit, Component, OnInit, TemplateRef, ViewChild } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from '@shared/components/form-inputs/input-base';
@@ -31,7 +31,7 @@ import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 	templateUrl: './signup-form.component.html',
 	styleUrls: ['./signup-form.component.scss'],
 })
-export class SignupFormComponent implements OnInit {
+export class SignupFormComponent implements OnInit, AfterViewInit {
 	errorMsg = '';
 	isLoading = false;
 	registrationFormId: string | null = '';
@@ -45,6 +45,7 @@ export class SignupFormComponent implements OnInit {
 	websiteSettingsNationalIdLength!: number;
 	weakPassword = true;
 	nationalIdLength = '6,';
+	@ViewChild('CheckboxLabelTemplate') CheckboxLabelTemplateRef!: TemplateRef<any>;
 	firstName: InputBase<string> = new TextBox({
 		key: 'first_name',
 		type: 'text',
@@ -112,7 +113,7 @@ export class SignupFormComponent implements OnInit {
 		label: '',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		value: false,
-		config: { hideTopLabel: true },
+		config: { hideTopLabel: true, labelTemplate: this.CheckboxLabelTemplateRef },
 		validations: { exists: true },
 	};
 	nationalId: InputBase<string> | undefined;
@@ -174,6 +175,13 @@ export class SignupFormComponent implements OnInit {
 			this.form.get(this.firstName.key)?.disable();
 			this.form.get(this.lastName.key)?.disable();
 			this.form.get(this.email.key)?.disable();
+		}
+	}
+
+	ngAfterViewInit(): void {
+		if (this.acceptDataCollectionCheckbox.config) {
+			this.acceptDataCollectionCheckbox.config.labelTemplate = this.CheckboxLabelTemplateRef;
+			this.acceptDataCollectionCheckbox = { ...this.acceptDataCollectionCheckbox };
 		}
 	}
 
