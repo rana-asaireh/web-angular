@@ -2134,6 +2134,8 @@ export class JobSubmitV2Service {
 			canEditHiringManagers: this.canEditHiringManagers,
 			getItems: this.getItems,
 			formatDynamicInputOptions: this.formatDynamicInputOptions,
+			isCopy: this.isCopy,
+			canEditOnPublish: this.canEditOnPublish,
 		});
 		return this.schema;
 	}
