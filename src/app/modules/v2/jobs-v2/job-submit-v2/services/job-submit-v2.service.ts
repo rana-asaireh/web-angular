@@ -480,6 +480,11 @@ export class JobSubmitV2Service {
 				},
 				jobStartDateChanged: $event => {
 					this.updateDateEndValidation({ targetFieldKey: 'expiry_date', date: $event.$event.event.date });
+					this.updateDateEndValidation({
+						targetFieldKey: 'joining_date',
+						date: $event.$event.event.date,
+						isChildInput: true,
+					});
 				},
 				orgUnitDropdownChanged: ({ $event }) => {
 					const index = this.orgStructureLevels?.findIndex((levels: any) => {
@@ -931,6 +936,20 @@ export class JobSubmitV2Service {
 						const field = fieldGroup.primaryFields[fieldIndex];
 						if (targetFieldKey === field.key) {
 							return (fieldIndexInObject = [mainSectionIndex, primaryFieldSIndex, fieldIndex]);
+						}
+
+						if (field.children?.length) {
+							for (let childFieldIndex = 0; childFieldIndex < field.children?.length; childFieldIndex++) {
+								const childField = field.children[childFieldIndex];
+								if (targetFieldKey === childField.key) {
+									return (fieldIndexInObject = [
+										mainSectionIndex,
+										primaryFieldSIndex,
+										fieldIndex,
+										childFieldIndex,
+									]);
+								}
+							}
 						}
 					}
 				}
@@ -2263,23 +2282,49 @@ export class JobSubmitV2Service {
 		this.jobSubmitForm.patchValue(formValues);
 	}
 
-	updateDateEndValidation({ targetFieldKey, date }: { targetFieldKey: string; date: NgbDate }) {
+	updateDateEndValidation({
+		targetFieldKey,
+		date,
+		isChildInput = false,
+	}: {
+		targetFieldKey: string;
+		date: NgbDate;
+		isChildInput?: boolean;
+	}) {
 		const jobRequestEndDate = this.getFieldIndex({ targetFieldKey });
-		const minDate = fromNgbDateToDate(date);
-		minDate.setDate(minDate.getDate() + 2);
 		if (jobRequestEndDate?.length && this.schema) {
-			this.schema.mainSection[jobRequestEndDate[0]].primaryFieldsGroups[jobRequestEndDate[1]].primaryFields[
-				jobRequestEndDate[2]
-			].validations = {
-				...this.schema?.mainSection[jobRequestEndDate[0]].primaryFieldsGroups[jobRequestEndDate[1]]
-					.primaryFields[jobRequestEndDate[2]].validations,
-				min: generateDateObject(minDate) as any,
-			};
-			this.schema.mainSection[jobRequestEndDate[0]].primaryFieldsGroups[jobRequestEndDate[1]].primaryFields[
-				jobRequestEndDate[2]
+			const minDate = fromNgbDateToDate(date);
+			minDate.setDate(minDate.getDate() + 2);
+			const minGenerateDateObject = generateDateObject(minDate);
+			const [
+				mainSectionIndex,
+				primaryFieldsGroupsIndex,
+				primaryFieldsIndex,
+				primaryFieldsChildIndex,
+			] = jobRequestEndDate;
+
+			const input = this.schema?.mainSection?.[mainSectionIndex]?.primaryFieldsGroups?.[primaryFieldsGroupsIndex]
+				?.primaryFields?.[primaryFieldsIndex];
+
+			if (isChildInput) {
+				input.children?.forEach((child, index) => {
+					if (index === primaryFieldsChildIndex) {
+						child.validations = {
+							...child.validations,
+							min: minGenerateDateObject,
+						};
+					}
+				});
+			} else {
+				input.validations = {
+					...input.validations,
+					min: minGenerateDateObject,
+				};
+			}
+			this.schema.mainSection[mainSectionIndex].primaryFieldsGroups[primaryFieldsGroupsIndex].primaryFields[
+				primaryFieldsIndex
 			] = {
-				...this.schema?.mainSection[jobRequestEndDate[0]].primaryFieldsGroups[jobRequestEndDate[1]]
-					.primaryFields[jobRequestEndDate[2]],
+				...input,
 			};
 		}
 	}

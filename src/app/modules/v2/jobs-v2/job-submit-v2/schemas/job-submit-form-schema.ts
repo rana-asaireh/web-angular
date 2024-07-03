@@ -736,7 +736,7 @@ export function loadJobFormSchema({
 								hasPermissionToShow: 'isFullDetails',
 								label: 'man_power_plan.joining_date',
 								hasVisibilityOption: true,
-								key: 'joining_date',
+								key: 'composite_joining_date',
 								children: [
 									{
 										key: 'joining_date',
@@ -754,7 +754,7 @@ export function loadJobFormSchema({
 											affectingFieldValueInclude: ['', 'false'],
 										},
 										validations: {
-											min: generateDateObject(jobPost?.extra_details?.joining_date || new Date()),
+											min: generateDateObject(jobPost?.extra_details?.start_date || new Date()),
 										},
 									},
 									{
