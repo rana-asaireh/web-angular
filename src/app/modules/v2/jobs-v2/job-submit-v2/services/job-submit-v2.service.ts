@@ -424,7 +424,6 @@ export class JobSubmitV2Service {
 						})
 						.subscribe(stages => {
 							const stageSchema = this.getField({ fieldKey: 'stages' });
-
 							if (stageSchema) {
 								this.stages = stages.docs;
 								stageSchema.options = stages.docs?.map(stage => {
