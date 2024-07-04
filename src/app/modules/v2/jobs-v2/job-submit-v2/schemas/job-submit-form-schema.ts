@@ -902,7 +902,7 @@ export function loadJobFormSchema({
 								hasPermissionToShow: 'contractType',
 								visibilityKey: 'contract_type',
 								key: 'contract_type',
-								answer: [`${jobPost?.extra_details?.contract_type?._id}`],
+								answer: [`${jobPost?.extra_details?.contract_type?._id || ''}`],
 								label: 'man_power_plan.contract_type',
 								type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 								dropdown_values_key: DROPDOWN_VALUES.CONTRACT_TYPES,
