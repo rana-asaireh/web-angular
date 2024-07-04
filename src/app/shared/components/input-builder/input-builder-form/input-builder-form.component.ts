@@ -24,6 +24,7 @@ import {
 	DROPDOWN_VALUES,
 	DROPDOWN_VALUES_INPUTS,
 	EXTENDED_INPUT_BUILDER_TYPES,
+	FORM_INPUT_BUILDER_TYPES,
 	INPUT_BUILDER_TYPES,
 	MAX_FLOAT_LENGTH,
 	TEXT_INPUT_DEFAULT_MIN_MAX,
@@ -43,7 +44,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 	@Input() showWithBar = false;
 	@Input() isInputRequired = true;
 	@Input() hideMainFields = false; // to prevent edit pre-defined fields
-	@Input() availableInputTypes: string[] = Object.values(INPUT_BUILDER_TYPES);
+	@Input() availableInputTypes: string[] = Object.values(FORM_INPUT_BUILDER_TYPES);
 	@Input() additionalInputOptions: { key: string; value: string }[] = [];
 	@Input() inputData: DynamicInput | undefined;
 	@Input() formFields: DynamicInput[] | undefined;

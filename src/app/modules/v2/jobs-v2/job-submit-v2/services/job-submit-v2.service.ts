@@ -424,7 +424,6 @@ export class JobSubmitV2Service {
 						})
 						.subscribe(stages => {
 							const stageSchema = this.getField({ fieldKey: 'stages' });
-
 							if (stageSchema) {
 								this.stages = stages.docs;
 								stageSchema.options = stages.docs?.map(stage => {
@@ -707,10 +706,7 @@ export class JobSubmitV2Service {
 					form.push(this.fb.group(formArrayControls));
 				},
 				removeControlToFormArray: ({ form, index }) => {
-					if (index) {
-						return form.removeAt(index);
-					}
-					form.removeAt(form.length - 1);
+					form.removeAt(index || index === 0 ? index : form.length - 1);
 				},
 			},
 			actionCleared: {
@@ -1888,7 +1884,7 @@ export class JobSubmitV2Service {
 				expected_monthly_salary_to: formData.expected_monthly_salary_to
 					? formData.expected_monthly_salary_to
 					: undefined,
-				...(isNotNullable(formData.salary_currency) && { salary_currency: formData.salaryCurrency }),
+				...(isNotNullable(formData.salary_currency) && { salary_currency: formData.salary_currency }),
 				internal_hiring: formData.internal_hiring,
 				targeted_org_structures: formData.targeted_org_structures,
 				job_description: formData.job_description,
@@ -2308,8 +2304,8 @@ export class JobSubmitV2Service {
 		date: NgbDate;
 		isChildInput?: boolean;
 	}) {
-		const jobRequestEndDate = this.getFieldIndex({ targetFieldKey });
-		if (jobRequestEndDate?.length && this.schema) {
+		const targetFieldIndex = this.getFieldIndex({ targetFieldKey });
+		if (targetFieldIndex?.length && this.schema) {
 			const minDate = fromNgbDateToDate(date);
 			minDate.setDate(minDate.getDate() + 2);
 			const minGenerateDateObject = generateDateObject(minDate);
@@ -2318,7 +2314,7 @@ export class JobSubmitV2Service {
 				primaryFieldsGroupsIndex,
 				primaryFieldsIndex,
 				primaryFieldsChildIndex,
-			] = jobRequestEndDate;
+			] = targetFieldIndex;
 
 			const input = this.schema?.mainSection?.[mainSectionIndex]?.primaryFieldsGroups?.[primaryFieldsGroupsIndex]
 				?.primaryFields?.[primaryFieldsIndex];

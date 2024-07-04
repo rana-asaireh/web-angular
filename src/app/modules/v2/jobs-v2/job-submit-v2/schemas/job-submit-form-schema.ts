@@ -16,6 +16,7 @@ import { NAME_REGEX } from '@shared/constants/regex';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { JobExtraFieldInput } from '@shared/models/job-extra-fields.model';
+import { RegistrationForm } from '@shared/models/registration-form.model';
 
 export function loadJobFormSchema({
 	jobPost,
@@ -901,6 +902,7 @@ export function loadJobFormSchema({
 								hasPermissionToShow: 'contractType',
 								visibilityKey: 'contract_type',
 								key: 'contract_type',
+								answer: [`${jobPost?.extra_details?.contract_type?._id}`],
 								label: 'man_power_plan.contract_type',
 								type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 								dropdown_values_key: DROPDOWN_VALUES.CONTRACT_TYPES,
@@ -951,7 +953,7 @@ export function loadJobFormSchema({
 												hasPermissionToShow: 'isFullDetails',
 												visibilityKey: 'languagesKnown',
 												key: 'language',
-												label: 'man_power_plan.language',
+												label: 'man_power_plan.language_v1',
 												type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 												dropdown_values_key: DROPDOWN_VALUES.LANGUAGES,
 												dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
@@ -1259,7 +1261,15 @@ export function loadJobFormSchema({
 									apiKey: `${apiPaths.jobSeeker.getRegistrationFormsList}?selected=true`,
 									lastPageScrolledTo: 1,
 								},
-								options: [],
+								answer:
+									((jobPost?.extra_details
+										.jobseeker_registration_form as unknown) as Array<RegistrationForm>)?.map(
+										jobSeekerRegistrationForm => jobSeekerRegistrationForm._id,
+									) || [],
+								options:
+									formatDynamicInputOptions({
+										list: jobPost?.extra_details?.jobseeker_registration_form,
+									}) || [],
 								config: {
 									isSearchable: true,
 									multiple: true,
@@ -1277,11 +1287,11 @@ export function loadJobFormSchema({
 								validations: {
 									exists: false,
 								},
+								answer: [`${jobPost?.extra_details?.age_group?._id || ''}`],
 								config: {
 									classes: 'col-12',
 									withDeleted: true,
 								},
-								options: [],
 							},
 							{
 								key: 'certificates',
@@ -1299,6 +1309,7 @@ export function loadJobFormSchema({
 									withDeleted: true,
 									classes: 'col-12',
 								},
+								answer: jobPost?.extra_details?.certifications?.map(certificate => certificate._id),
 								options: [],
 							},
 						],

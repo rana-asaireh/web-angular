@@ -74,7 +74,7 @@ export class DropdownComponent implements OnInit, OnChanges {
 
 	changed(id: string | Event): void {
 		// To prevent emitting form control event bubbling
-		if ((typeof id === 'object' && 'bubbles' in id) || id === undefined) {
+		if (typeof id === 'object' && 'bubbles' in id) {
 			return;
 		}
 
