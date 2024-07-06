@@ -24,6 +24,7 @@ import { MultiFactorAuthComponent } from './components/multi-factor-auth/multi-f
 import { UaePassModalComponent } from './login/uae-pass-modal/uae-pass-modal.component';
 import { UaePassButtonComponent } from './login/uae-pass-button/uae-pass-button.component';
 import { AdminLoginComponent } from './login/admin-login/admin-login.component';
+import { UserConfirmationComponent } from './components/user-confirmation/user-confirmation.component';
 @NgModule({
 	declarations: [
 		LoginComponent,
@@ -42,6 +43,7 @@ import { AdminLoginComponent } from './login/admin-login/admin-login.component';
 		UaePassModalComponent,
 		UaePassButtonComponent,
 		AdminLoginComponent,
+		UserConfirmationComponent,
 	],
 	imports: [
 		CommonModule,

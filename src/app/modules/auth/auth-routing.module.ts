@@ -14,9 +14,12 @@ import { SignupTypeComponent } from './signup-type/signup-type.component';
 import { IsMultiEmployerSystemGuard } from 'src/app/app-guards/is-multi-employer-system-guard/is-multi-employer-system-guard.guard';
 import { AdminLoginComponent } from './login/admin-login/admin-login.component';
 import { AdminLoginGuard } from './guards/admin-login-guard.guard';
+import { UserConfirmationComponent } from './components/user-confirmation/user-confirmation.component';
+import { PrivacyConfirmationGuard } from './guards/privacy-confirmation.gurad';
 
 const routes: Routes = [
 	{ path: '', component: LoginComponent },
+	{ path: 'confirmation', component: UserConfirmationComponent, canActivate: [PrivacyConfirmationGuard] },
 	{ path: 'sso', component: LoginComponent },
 	{ path: 'uae-pass', component: LoginComponent },
 	{ path: 'admin', component: AdminLoginComponent, canActivate: [AdminLoginGuard] },
