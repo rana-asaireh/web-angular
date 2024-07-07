@@ -34,7 +34,7 @@
 			>
 				{{ (input.config?.placeHolder | translate) || input['label'] | translate }}
 			</label>
-
+			<!-- For customized checkbox label -->
 			<ng-container
 				*ngIf="input.config?.labelTemplate"
 				[ngTemplateOutlet]="input.config?.labelTemplate"

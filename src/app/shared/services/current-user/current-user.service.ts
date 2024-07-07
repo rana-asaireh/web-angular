@@ -376,7 +376,7 @@ export class CurrentUserService {
 			case USER_TYPES.JOB_SEEKER:
 				const userData = this.getUserData().user;
 				if (!userData.confirmation_date) {
-					return 'auth/confirmation';
+					return 'auth/consent-confirmation';
 				} else if (userData.completed) {
 					return 'job-seeker/profile';
 				} else {

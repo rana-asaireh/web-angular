@@ -7,14 +7,14 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { Router } from '@angular/router';
 
 @Component({
-	selector: 'hyr-user-confirmation',
-	templateUrl: './user-confirmation.component.html',
-	styleUrls: ['./user-confirmation.component.scss'],
+	selector: 'hyr-user-consent-confirmation',
+	templateUrl: './user-consent-confirmation.component.html',
+	styleUrls: ['./user-consent-confirmation.component.scss'],
 })
-export class UserConfirmationComponent implements AfterViewInit {
+export class UserConsentConfirmationComponent implements AfterViewInit {
+	@ViewChild('CheckboxLabelTemplate') CheckboxLabelTemplateRef!: TemplateRef<any>;
 	form: FormGroup = new FormGroup({});
 	isLoading = false;
-	@ViewChild('CheckboxLabelTemplate') CheckboxLabelTemplateRef!: TemplateRef<any>;
 	acceptDataCollectionCheckbox: DynamicInput = {
 		key: 'acceptDataCollection',
 		label: '',
@@ -29,6 +29,7 @@ export class UserConfirmationComponent implements AfterViewInit {
 		private router: Router,
 		private currentUserService: CurrentUserService,
 	) {}
+
 	ngAfterViewInit(): void {
 		if (this.acceptDataCollectionCheckbox.config) {
 			this.acceptDataCollectionCheckbox.config.labelTemplate = this.CheckboxLabelTemplateRef;
@@ -44,7 +45,7 @@ export class UserConfirmationComponent implements AfterViewInit {
 
 	onSubmit(): void {
 		this.isLoading = true;
-		this.authService.confirmUser().subscribe(
+		this.authService.confirmConsentUser().subscribe(
 			() => {
 				this.router.navigate([this.currentUserService.getUserDefaultPage()]);
 			},

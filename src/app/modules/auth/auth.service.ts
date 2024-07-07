@@ -5,7 +5,7 @@ import { map } from 'rxjs/operators';
 import { apiPaths } from '@shared/api-paths';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import {
-	ConfirmedUserPravicy,
+	ConsestUserPravicy,
 	CryptoSettings,
 	EncryptedUserData,
 	UaePassUser,
@@ -635,19 +635,23 @@ export class AuthService {
 		);
 	}
 
-	confirmUser(): Observable<UserData> {
+	confirmConsentUser(): Observable<UserData> {
 		return this.http
-			.post<ConfirmedUserPravicy>(apiPaths.auth.confirmUser, {
+			.post<ConsestUserPravicy>(apiPaths.auth.confirmConsentUser, {
 				confirmation_date: yearMonthDay(generateDateObject(new Date())),
 			})
 			.pipe(
-				map((data: ConfirmedUserPravicy) => {
-					const userData = this.currentUserService.getUserData();
-					userData.user.confirmation_date = data.confirmation_date;
-					this.currentUser.setUserData(userData, true);
-					return userData;
+				map((data: ConsestUserPravicy) => {
+					return this.updateUserConfirmationDate(data);
 				}),
 			);
+	}
+
+	updateUserConfirmationDate(data: ConsestUserPravicy): UserData {
+		const userData = this.currentUserService.getUserData();
+		userData.user.confirmation_date = data.confirmation_date;
+		this.currentUser.setUserData(userData, true);
+		return userData;
 	}
 
 	getCryptoSettings(): Observable<CryptoSettings> {

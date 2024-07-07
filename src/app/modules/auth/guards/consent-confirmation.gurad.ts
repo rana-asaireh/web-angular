@@ -6,11 +6,11 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 @Injectable({
 	providedIn: 'root',
 })
-export class PrivacyConfirmationGuard implements CanActivate {
+export class ConsentConfirmationGuard implements CanActivate {
 	constructor(private currentUserService: CurrentUserService, private router: Router) {}
 	canActivate(): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
 		return (
-			!!!this.currentUserService.getUserData().user.confirmation_date ||
+			!this.currentUserService.getUserData().user.confirmation_date ||
 			this.router.parseUrl(this.currentUserService.getUserDefaultPage())
 		);
 	}

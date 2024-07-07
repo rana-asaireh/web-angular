@@ -114,7 +114,7 @@ export interface EncryptedUserData {
 	user: string;
 	token: string;
 }
-export interface ConfirmedUserPravicy {
+export interface ConsestUserPravicy {
 	confirmation_date: Date;
 }
 
