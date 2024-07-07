@@ -24,6 +24,8 @@ export class SkillsLanguagesFormItemComponent implements OnInit {
 	percent = 80;
 	total = [100, 100, 100];
 	rate = 'expert';
+	tooltipText = '';
+
 	constructor(private currentUserService: CurrentUserService) {}
 
 	ngOnInit(): void {
@@ -41,6 +43,9 @@ export class SkillsLanguagesFormItemComponent implements OnInit {
 			case 'expert':
 				this.total.fill(100);
 				break;
+		}
+		if (this.field?.primaryLabel?.job_seeker) {
+			this.tooltipText = this.field.primaryLabel.job_seeker;
 		}
 	}
 
