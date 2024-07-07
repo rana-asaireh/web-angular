@@ -9,6 +9,8 @@ import { SurveyThemeService } from '../service/survey-theme.service';
 import { SurveyService } from '../service/survey.service';
 import { REQUEST_STATUS } from '@shared/constants/general';
 import { SurveyLayoutPreviewModalComponent } from '../survey-builder-layout-list/survey-layout-editor/survey-layout-preview/survey-layout-preview-modal/survey-layout-preview-modal.component';
+import { SURVEY_USER_ROLES_OPTIONS } from '@shared/constants/roles';
+
 @Component({
 	selector: 'hyr-survey-table',
 	templateUrl: './survey-table.component.html',
@@ -28,6 +30,13 @@ export class SurveyTableComponent implements OnInit, OnChanges {
 	surveyThemeContent = '';
 	pendingStatusTranslations = REQUEST_STATUS.PENDING;
 	doneStatusTranslations = REQUEST_STATUS.DONE;
+	roleTranslations = {
+		[SURVEY_USER_ROLES_OPTIONS.HIRING_MANAGER]: 'talent_acquisition.hiring_managers',
+		[SURVEY_USER_ROLES_OPTIONS.AGENCY]: 'talent_acquisition.agency',
+		[SURVEY_USER_ROLES_OPTIONS.OFFICER]: 'talent_acquisition.officer',
+		[SURVEY_USER_ROLES_OPTIONS.CANDIDATE]: 'talent_acquisition.candidates',
+		[SURVEY_USER_ROLES_OPTIONS.RECRUITER]: 'talent_acquisition.recruiter',
+	};
 	constructor(
 		private websiteSettingsService: WebsiteSettingsService,
 		private surveyService: SurveyService,
@@ -62,26 +71,25 @@ export class SurveyTableComponent implements OnInit, OnChanges {
 	}
 
 	getTableData(): void {
-		this.surveyService.getSubmitted({ application: this.applicationId }).subscribe((res: any) => {
-			this.surveysList = res;
-			this.rows = res.map((survey: any) => {
+		this.surveyService.getSubmitted({ application: this.applicationId }).subscribe(res => {
+			this.rows = res.map(({ sent_to, status, survey_id, user_role, _id }) => {
 				return [
 					{
-						value: survey.sent_to.full_name,
+						value: sent_to.full_name,
 					},
 					{
-						value: survey.user_role,
+						value: this.translateService.instant(this.roleTranslations[user_role] || 'others.not_found'),
 					},
 					{
-						value: survey.survey_id.name,
+						value: survey_id.name,
 					},
 					{
-						value: this.translateService.instant(`settings.survey.${survey.status}`),
+						value: this.translateService.instant(`settings.survey.${status}`),
 					},
-					survey.status === REQUEST_STATUS.DONE
+					status === REQUEST_STATUS.DONE
 						? {
 								isLink: true,
-								value: survey._id,
+								value: _id,
 						  }
 						: {},
 				];

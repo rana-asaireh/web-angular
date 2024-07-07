@@ -332,6 +332,7 @@
         "form_builder_exportable_fields": "حقول منشئ النماذج القابلة للتصدير",
         "select_all": "حدد الكل",
         "select_exportable_fields": "اختر الحقول القابلة للتصدير",
-        "no_items_available_for_export_at_the_moment": "لا توجد عناصر متاحة للتصدير في الوقت الراهن"
+        "no_items_available_for_export_at_the_moment": "لا توجد عناصر متاحة للتصدير في الوقت الراهن",
+        "language_v1": "اللغة"
     }
 }

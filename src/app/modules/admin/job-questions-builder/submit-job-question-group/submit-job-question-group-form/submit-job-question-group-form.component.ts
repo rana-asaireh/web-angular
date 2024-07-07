@@ -1,14 +1,12 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
-import { InputBuilderModalComponent } from '@shared/components/input-builder/input-builder-modal/input-builder-modal.component';
 import { JobQuestionsService } from '../../service/job-questions.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
-import { Location } from '@angular/common';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { ModalComponent } from '@shared/components/modal/modal.component';
@@ -16,6 +14,7 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { JobQuestionsGroup } from '@shared/models/job-questions.model';
 import { REDIRECT_AFTER_TIME } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { InputBuilderService } from '@shared/components/input-builder/input-builder.service';
 
 @Component({
 	selector: 'hyr-submit-job-question-group-form',
@@ -25,28 +24,46 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 export class SubmitJobQuestionGroupFormComponent implements OnInit {
 	formGroup: FormGroup = new FormGroup({});
 	inputBuilderModalReference: NgbModalRef | null = null;
+	questionsList: DynamicInput[] = [];
+	action = 'create';
+	questionGroupId = '';
+	isSubmiting = false;
 	questionGroupName: InputBase<string> = new TextBox({
 		key: 'questionGroupName',
-		label: 'settings.job_questions.job_questionnaire_name_v1',
+		label: 'settings.job_questions.name_v1',
 		placeholder: 'others.enter_v2',
 		validation: {
 			required: true,
 		},
 	});
-	questionsList: DynamicInput[] = [];
-	action = 'create';
-	questionGroupId = '';
-	isSubmiting = false;
+	numberOfQuestions: InputBase<number> = new InputBase({
+		key: 'numberOfQuestions',
+		label: '',
+		config: {
+			isDisabled: true,
+			min: 1,
+		},
+		value: 1,
+	});
+	availableInputTypes = [
+		INPUT_BUILDER_TYPES.TEXT_INPUT,
+		INPUT_BUILDER_TYPES.SINGLE_CHOICES,
+		INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+	];
+
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		private jobQuestionsService: JobQuestionsService,
 		public modalService: NgbModal,
 		private toastService: ToastService,
 		private translateService: TranslateService,
-		private location: Location,
 		private route: ActivatedRoute,
 		private router: Router,
-	) {}
+		private fb: FormBuilder,
+		private inputBuilderService: InputBuilderService,
+	) {
+		this.formGroup = this.fb.group({ questions: this.fb.array([]) });
+	}
 
 	ngOnInit(): void {
 		this.route.paramMap.subscribe((params: ParamMap) => {
@@ -55,12 +72,18 @@ export class SubmitJobQuestionGroupFormComponent implements OnInit {
 			if (this.questionGroupId) {
 				this.action = 'update';
 				this.getJobQuestionGroupDetails(this.questionGroupId);
+			} else {
+				this.addQuestion();
 			}
 		});
 
 		this.formGroup.addControl(
 			'questionGroupName',
 			this.inputsGenerator.generateFormControl(this.questionGroupName),
+		);
+		this.formGroup.addControl(
+			this.numberOfQuestions.key,
+			this.inputsGenerator.generateFormControl(this.numberOfQuestions),
 		);
 	}
 
@@ -69,73 +92,19 @@ export class SubmitJobQuestionGroupFormComponent implements OnInit {
 	}
 
 	getJobQuestionGroupDetails(questionGroupId: string): void {
-		this.jobQuestionsService.getItem(questionGroupId).subscribe((data: JobQuestionsGroup) => {
-			this.questionGroupNameControl.patchValue(data.name);
-			data.questions.forEach((question: DynamicInput) => {
+		this.jobQuestionsService.getItem(questionGroupId).subscribe(({ questions, name }: JobQuestionsGroup) => {
+			questions.forEach(question => {
 				if (question.type === INPUT_BUILDER_TYPES.SINGLE_CHOICES) {
 					question.config = {
 						...question.config,
 						hideTopLabel: false,
 					};
 				}
-				this.questionsList.push(question);
+				this.addQuestion();
 			});
+			this.formGroup.patchValue({ questionGroupName: name, numberOfQuestions: questions.length, questions });
+			this.questionsList = questions;
 		});
-	}
-
-	showQuestionBuilderModal(input: DynamicInput | null = null, index: number = -1): void {
-		this.inputBuilderModalReference = this.modalService.open(InputBuilderModalComponent, {
-			centered: true,
-		});
-		this.inputBuilderModalReference.componentInstance.action = input ? 'update' : 'create';
-
-		this.inputBuilderModalReference.componentInstance.availableInputTypes = [
-			INPUT_BUILDER_TYPES.TEXT_INPUT,
-			INPUT_BUILDER_TYPES.SINGLE_CHOICES,
-			INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
-		];
-		this.inputBuilderModalReference.componentInstance.inputData = input;
-		this.inputBuilderModalReference.componentInstance.showValidations = true;
-
-		this.inputBuilderModalReference.result.then(
-			(question: any) => {
-				if (question.value.type === INPUT_BUILDER_TYPES.SINGLE_CHOICES) {
-					question.value.config = {
-						...question.value.config,
-						hideTopLabel: false,
-					};
-				}
-				// update question
-				if (index >= 0) {
-					this.questionsList[index] = question.value;
-				} else {
-					this.questionsList.push(question.value);
-				}
-			},
-			() => {},
-		);
-	}
-
-	deleteQuestion(index: number): void {
-		const modal = this.modalService.open(ModalComponent, { centered: true });
-		modal.componentInstance.body = this.translateService.instant(
-			'settings.job_questions.are_you_sure_want_to_remove_question',
-		);
-
-		modal.result
-			.then(result => {
-				if (result) {
-					this.questionsList.splice(index, 1);
-					this.toastService.show(
-						this.translateService.instant('settings.job_questions.question_deleted_successfully'),
-						{
-							classname: 'bg-success text-light',
-						},
-					);
-				}
-			})
-			.catch(() => {})
-			.finally();
 	}
 
 	onSubmitQuestionsSuccess({ toastMessage }: { toastMessage: string }): void {
@@ -151,9 +120,20 @@ export class SubmitJobQuestionGroupFormComponent implements OnInit {
 	submitQuestionsGroup(): void {
 		this.isSubmiting = true;
 		scrollToFirstInvalidControl();
+		const formGroupValue = this.formGroup.value;
+		const formattedQuestions = formGroupValue.questions.map((question: DynamicInput, index: number) => {
+			const formattedQuestion = this.inputBuilderService.formatPayLoad(this.getFormGroup(index), question);
+			return {
+				...formattedQuestion,
+				config: {
+					...formattedQuestion.config,
+					...(formattedQuestion.type === INPUT_BUILDER_TYPES.SINGLE_CHOICES && { hideTopLabel: false }),
+				},
+			};
+		});
 		if (this.action === 'create') {
 			this.jobQuestionsService
-				.create({ name: this.formGroup.value.questionGroupName, questions: this.questionsList })
+				.create({ name: formGroupValue.questionGroupName, questions: formattedQuestions })
 				.subscribe(
 					() => {
 						this.onSubmitQuestionsSuccess({
@@ -166,10 +146,7 @@ export class SubmitJobQuestionGroupFormComponent implements OnInit {
 				);
 		} else {
 			this.jobQuestionsService
-				.update(
-					{ name: this.formGroup.value.questionGroupName, questions: this.questionsList },
-					this.questionGroupId,
-				)
+				.update({ name: formGroupValue.questionGroupName, questions: formattedQuestions }, this.questionGroupId)
 				.subscribe(
 					() => {
 						this.onSubmitQuestionsSuccess({
@@ -183,7 +160,38 @@ export class SubmitJobQuestionGroupFormComponent implements OnInit {
 		}
 	}
 
-	goBack(): void {
-		this.location.back();
+	get questions(): FormArray {
+		return this.formGroup.controls.questions as FormArray;
+	}
+
+	addQuestion(): void {
+		const questionForm = this.fb.group({});
+		this.questions.push(questionForm);
+	}
+
+	getFormGroup(index: number): FormGroup {
+		return this.questions.at(index) as FormGroup;
+	}
+
+	removeQuestion(index?: number): void {
+		this.formGroup.patchValue({
+			[this.numberOfQuestions.key]: this.questions.length,
+		});
+		const modalReference = this.modalService.open(ModalComponent, {
+			ariaLabelledBy: 'modal-basic-title',
+			centered: true,
+		});
+		modalReference.componentInstance.header = this.translateService.instant('settings.dropdown_values.delete');
+		modalReference.componentInstance.body = this.translateService.instant(
+			'settings.job_questions.are_you_sure_want_to_remove_question',
+		);
+		modalReference.result
+			.then(() => {
+				this.questions.removeAt(index ?? this.questions.length - 1);
+				this.formGroup.patchValue({
+					[this.numberOfQuestions.key]: this.questions.length,
+				});
+			})
+			.catch(() => {});
 	}
 }

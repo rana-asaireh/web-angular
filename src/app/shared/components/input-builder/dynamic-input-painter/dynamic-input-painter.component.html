@@ -20,8 +20,13 @@
 	(dropDownSearch)="dropDownSearch.emit($event)"
 	(dropdownScrolledToEnd)="dropdownScrolledToEnd.emit($event)"
 	[block]="block"
+	[dropdownOptions]="dropdownOptions"
+	[disabled]="disabled"
 	[size]="size"
 	(valueChanged)="valueChanged.emit($event)"
+	[keyReference]="keyReference"
+	(increment)="counterInputIncremented()"
+	(decrement)="counterInputDecremented()"
 ></hyr-form-input>
 <hyr-dropdown-values-renderer
 	*ngIf="countrySchema && renderCountryWithCity"

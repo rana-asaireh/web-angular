@@ -8,7 +8,7 @@
 		}"
 		class="steps d-flex align-items-center justify-content-start position-relative"
 		*ngFor="let step of steps; let index = index"
-		(click)="clickable && index <= clickableUpToIndex && setActiveStep(step, index)"
+		(click)="clickable && index <= clickableUpToIndex && setActiveStep({index})"
 	>
 		<span class="pl-4 pr-3 fs-18 font-weight-bolder">{{ index + 1 }}</span>
 		<div class="d-flex flex-column py-2">

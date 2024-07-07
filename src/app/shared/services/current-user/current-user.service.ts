@@ -584,21 +584,10 @@ export class CurrentUserService {
 		});
 	}
 
-	addGtmToDomAndAddUserDataToDataLayer(): void {
-		this.gtmService.addGtmToDom().then(() => {
-			if (this.isCurrentUserLoggedIn()) {
-				this.pushDataLayer({
-					event: GOOGLE_TAGS_EVENTS.USER_LOGIN,
-				});
-			}
-		});
+	addGtmToDom(): void {
+		this.gtmService.addGtmToDom();
 	}
 
-	initializeUserDataForDataLayer(): void {
-		this.pushDataLayer({
-			event: GOOGLE_TAGS_EVENTS.USER_INITIALIZATION,
-		});
-	}
 	getUserAuthenticationPage(): string {
 		const isUserAdmin = [USER_TYPES.ADMIN, USER_TYPES.SYSTEM].includes(this.getUserType());
 		const isSeparateAdminFeatureEnabled = this.websiteSettings.separate_users_login_enabled && isUserAdmin;

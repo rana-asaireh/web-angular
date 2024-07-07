@@ -38,7 +38,8 @@ export const SEARCH_BAR_FILTER_OPTIONS = [
 	{ id: 2, key: 'active', value: 'active' },
 	{ id: 3, key: 'deleted', value: 'deleted' },
 ];
-export const INPUT_BUILDER_TYPES = {
+
+export const FORM_INPUT_BUILDER_TYPES = {
 	TEXT_INPUT: 'text_input',
 	FREE_TEXT: 'free_text',
 	MULTIPLE_CHOICES: 'multiple_choices',
@@ -49,6 +50,11 @@ export const INPUT_BUILDER_TYPES = {
 	DATE: 'date',
 	PHONE: 'phone',
 	TIME_PICKER: 'timePicker',
+};
+
+export const INPUT_BUILDER_TYPES = {
+	...FORM_INPUT_BUILDER_TYPES,
+	COUNTER: 'counter',
 };
 export const EXTENDED_INPUT_BUILDER_TYPES = {
 	SLIDER: 'slider',
@@ -87,6 +93,7 @@ export const INPUT_BUILDER_INPUTS_ICONS = {
 	dropdown_list: 'ri-list-check',
 	free_text: 'ri-file-text-fill',
 	multiple_choices: 'ri-checkbox-multiple-fill',
+	timePicker: 'ri-time-line',
 };
 
 export enum DROPDOWN_VALUES {
@@ -122,7 +129,8 @@ export enum DROPDOWN_VALUES {
 	PROJECT_SUBFIELD = 'project_sub_field',
 	CERTIFICATES = 'certificates',
 	JOBTYPE = 'jobType',
-	COTRACT_PERIOD = 'contractPeriod',
+	CONTRACT_PERIOD = 'contractPeriod',
+	CONTRACT_PERIODS = 'contract_periods',
 	SECTOR = 'sector',
 	FUNCTIONAL_AREA = 'functionalArea',
 	MINIMUM_EDUCATION = 'minimumEducation',
@@ -136,7 +144,8 @@ export enum DROPDOWN_VALUES {
 	CURRENCIES = 'currencies',
 	NOTICE_PERIODS = 'noticePeriods',
 	HOSPITAL = 'hospital',
-	CONTRACT_TYPES = 'contract_type',
+	CONTRACT_TYPE = 'contract_type',
+	CONTRACT_TYPES = 'contract_types',
 	COMPANY_SIZE = 'companySize',
 	COMPANY_ClASSIFICATION = 'companyClassification',
 	COMPANY_TYPE = 'companyType',

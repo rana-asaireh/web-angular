@@ -1014,7 +1014,7 @@
                 "evaluation_form_theme_restore_confirmation": "هل أنت متأكد أنك تريد استعادة هذا القالب؟",
                 "create": "إنشاء قالب جديد",
                 "update": "تعديل القالب",
-                "name": "الإسم",
+                "name_v1": "الاسم",
                 "active": "نشط",
                 "content": "المحتوى"
             },
@@ -1454,6 +1454,7 @@
            "level2_incharge": "المستوى 2"
         },
         "job_questions": {
+            "name_v1": "الاسم",
             "questionnaire": "أسئلة الوظيفة",
             "questionnaires": "مجموعة الأسئلة",
             "no_job_questions": "لا يوجد اسئلة",

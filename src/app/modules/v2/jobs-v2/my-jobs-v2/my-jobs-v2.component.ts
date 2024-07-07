@@ -28,6 +28,7 @@ export class MyJobsV2Component implements OnInit {
 	searchInputValue = '';
 	isMyJobsUpdated = false;
 	listOfCustomizedFilters?: { [key: string]: boolean };
+	canSeeJobsStatus = false;
 	constructor(
 		private jobsService: JobsService,
 		private userService: CurrentUserService,
@@ -40,6 +41,7 @@ export class MyJobsV2Component implements OnInit {
 
 	ngOnInit(): void {
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		this.canSeeJobsStatus = !this.websiteSettings?.hide_jobs_status_from_candidate_side;
 		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.searchInputValue = params.get('term') || '';

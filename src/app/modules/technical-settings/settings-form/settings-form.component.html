@@ -453,8 +453,20 @@
 						[inputData]="calculateYearsOfExperienceAutomatically"
 						[formGroup]="formGroup"
 					></hyr-dynamic-input-painter>
+
+					<hyr-dynamic-input-painter
+						[inputData]="hideJobsStatusFromCandidateSide"
+						[formGroup]="formGroup"
+					></hyr-dynamic-input-painter>
+
 					<hyr-form-input [input]="canSeeAllUploadedDocuments" [form]="formGroup"></hyr-form-input>
 					<hyr-form-input [input]="canUpdateJobSeekerJoiningDate" [form]="formGroup"></hyr-form-input>
+					<div class="d-flex w-100 my-2">
+						<hyr-dynamic-input-painter
+							[inputData]="pictureSize"
+							[formGroup]="formGroup"
+						></hyr-dynamic-input-painter>
+					</div>
 				</div>
 				<hr />
 				<div class="my-3">
