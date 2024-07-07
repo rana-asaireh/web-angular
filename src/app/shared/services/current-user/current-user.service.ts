@@ -452,6 +452,7 @@ export class CurrentUserService {
 	canDoActionOnJobApplication(): boolean {
 		return (
 			this.isSuperAdmin() ||
+			this.isSiteEmployer() ||
 			this.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS) ||
 			this.hasFixedRole(FIXED_ROLES_KEYS.RECRUITER)
 		);
