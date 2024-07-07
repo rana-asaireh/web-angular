@@ -1,5 +1,5 @@
 import { JobTemplateService } from '../../services/job-template.service';
-import { OrgStructure, Unit, Level } from '@shared/models/org-structure';
+import { OrgStructure, Unit, Level, UnitModel } from '@shared/models/org-structure';
 import {
 	Component,
 	OnInit,
@@ -353,9 +353,9 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 				}
 			});
 			const salaryScaleUnits = {};
-			changes.formValue.currentValue.salary_scale_units?.forEach((unit: Unit) => {
-				if (this.salaryScaleLevels) {
-					salaryScaleUnits[unit.level?._id || ''] = unit._id;
+			changes.formValue.currentValue.salary_scale_units?.forEach((unit: UnitModel) => {
+				if (this.salaryScaleLevels && unit.level) {
+					salaryScaleUnits[unit.level] = unit._id;
 				}
 			});
 			this.ref.detectChanges();
