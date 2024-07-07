@@ -7,9 +7,12 @@ import { ProfileComponent } from './profile/profile.component';
 import { RegistrationFormsListContainerComponent } from './registration-form/components/registration-forms-list-container/registration-forms-list-container.component';
 import { RegistrationFormComponent } from './registration-form/registration-form.component';
 import { CompleteRegistrationFormComponent } from './complete-registration-form/complete-registration-form.component';
+import { UserConfirmationComponent } from './user-confirmation/user-confirmation.component';
+import { PrivacyConfirmationGuard } from './guards/privacy-confirmation.gurad';
 
 const routes: Routes = [
 	{ path: '', component: RegistrationFormComponent, canActivate: [IsRegistrationCompletedGuard] },
+	{ path: 'confirmation', component: UserConfirmationComponent, canActivate: [PrivacyConfirmationGuard] },
 	{
 		path: 'complete-registration',
 		component: CompleteRegistrationFormComponent,

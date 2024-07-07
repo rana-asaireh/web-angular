@@ -310,6 +310,9 @@ ngb-pagination {
 .min-vh-50 {
 	min-height: 50vh !important;
 }
+.min-vh-75 {
+	min-height: 75vh !important;
+}
 @mixin text-truncate-one-line {
 	display: -webkit-box;
 	-webkit-box-orient: vertical;
