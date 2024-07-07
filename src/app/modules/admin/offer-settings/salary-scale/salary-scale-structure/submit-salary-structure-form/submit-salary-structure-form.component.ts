@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
@@ -61,16 +61,18 @@ export class SubmitSalaryStructureFormComponent implements OnInit, OnChanges {
 
 	constructor(private inputsGenerator: InputsGeneratorService, private fb: FormBuilder) {}
 
-	ngOnInit(): void {}
-
-	ngOnChanges(): void {
+	ngOnInit(): void {
 		this.formGroup.addControl(
 			'salaryScaleLevelsCounter',
 			this.inputsGenerator.generateFormControl(this.salaryScaleLevelsCounter),
 		);
+	}
 
+	ngOnChanges(changes: SimpleChanges): void {
 		// generate and populate update form
-		this.populateSalaryScaleFormData();
+		if (changes?.salaryScaleLevels?.currentValue) {
+			this.populateSalaryScaleFormData();
+		}
 	}
 
 	get levels(): FormArray {
