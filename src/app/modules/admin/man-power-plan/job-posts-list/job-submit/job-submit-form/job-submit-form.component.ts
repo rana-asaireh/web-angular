@@ -19,7 +19,7 @@ import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dro
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 import { Option as DynamicOption } from '@shared/models/dynamic-input.model';
 
-import { HiringManager, JobPostField } from '@shared/models/job-post.model';
+import { HiringManager, JobPostField, PreferablePopulatedLanguage } from '@shared/models/job-post.model';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { List } from '@shared/models/dropdown-values.model';
 import { LanguagesList } from '@shared/models/languages.model';
@@ -672,33 +672,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			lastRequestedPage: 0,
 			lastScroll: 0,
 		},
-		{
-			classes: 'col-md-6 mb-3',
-			key: 'languagesKnown',
-			label: 'languages_known',
-			placeHolder: 'select',
-			// its important to define options here so the field take it when you edit on it
-			options: [],
-			dropDownSearch: (event: any, field: JobPostField) => {
-				field.lastRequestedPage = 0;
-				this.loadLanguages(1, false, event.data.term);
-			},
-			dropdownScrolledToEnd: (field: JobPostField) => {
-				if (field.lastRequestedPage === this.languagesInfo.languageList.nextPage) {
-					return;
-				}
-				if (this.languagesInfo.languageList.nextPage) {
-					field.lastRequestedPage = this.languagesInfo.languageList.nextPage;
-					this.loadLanguages(this.languagesInfo.languageList.nextPage, true, this.languagesInfo.term);
-				}
-			},
-			configs: {
-				multiple: true,
-				isSearchable: true,
-			},
-			lastRequestedPage: 0,
-			lastScroll: 0,
-		},
+
 		{
 			classes: 'col-md-6  col-xl-4 col-xxl-3 mb-3',
 			key: 'visaStatus',
@@ -1090,6 +1064,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		type: INPUT_BUILDER_TYPES.DATE,
 		config: { hideTopLabel: true },
 	};
+
 	dropDownValues = {
 		[DROPDOWN_VALUES.JOBTYPE]: () => {
 			this.loadJobTypes(1, false);
@@ -1516,16 +1491,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 						value: template.minimum_education?.job_post || template.minimum_education?.job_seeker || '',
 					});
 				}
-				const languagesKnown = this.getExtraDetailsFieldSchema('languagesKnown');
-				template.languages?.forEach((language, index) => {
-					if (!languagesKnown?.options?.some(option => option.key === language._id)) {
-						languagesKnown?.options?.unshift({
-							id: -1 - index,
-							key: language._id,
-							value: language.job_post || language.job_seeker,
-						});
-					}
-				});
 				const skills = this.getExtraDetailsFieldSchema('skills');
 				template.skills?.forEach((skill, index) => {
 					if (!skills?.options?.some(option => option.key === skill._id)) {
@@ -1563,7 +1528,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					orgStructure: template.org_structure,
 					salaryScaleLevels,
 					minimumEducation: template.minimum_education ? template.minimum_education?._id : null,
-					languagesKnown: template.languages ? template.languages?.map(language => language._id) : null,
 					skills: template.skills ? template.skills?.map(skill => skill._id) : null,
 					yearsOfExperienceFrom: template.years_of_experience_from,
 					yearsOfExperienceTo: template.years_of_experience_to,
@@ -1586,11 +1550,12 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 						this.assignTemplateOrgStructure(template);
 					});
 				}
+				this.languagesKnownData = template.languages;
 				this.templateChanged.emit(template);
 			});
 		}
 	}
-
+	languagesKnownData: PreferablePopulatedLanguage[] | undefined;
 	ngOnChanges(changes: SimpleChanges): void {
 		if (this.visibilityFormStatus) {
 			this.addFormControlToFormGroup({ name: 'job_code', schema: this.jobCode, key: 'job_code' });
@@ -1669,6 +1634,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				this.contratJobTypeId = '';
 			}
 			this.loadJobTypes(1, false, this.contratJobTypeId);
+			this.languagesKnownData = this.jobPost?.preferable?.languages;
 		}
 		if (this.isDisabled && this.suggestedJob === JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION) {
 			this.form?.disable();

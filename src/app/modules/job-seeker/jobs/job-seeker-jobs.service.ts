@@ -8,7 +8,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { Hit, PublicJobsListElasticResponse } from '@shared/models/elastic.model';
 import { translateDropDownField } from '@shared/utilities/translate-dropdown-fields';
 import { City } from '@shared/models/countries-and-cities.model';
-import { JobPostGETModel, JobPosts } from '@shared/models/job-post.model';
+import { JobPostGETModel, JobPosts, PreferablePopulatedLanguage } from '@shared/models/job-post.model';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { yearMonthDay } from '@shared/utilities/dates';
 import { TranslateService } from '@ngx-translate/core';
@@ -123,6 +123,8 @@ export class JobSeekerJobsService {
 	// generate main info formatted array
 	generateMainInfoData(name: string, extraDetails: any, preferable: any): any {
 		const pluralTranslate = new PluralTranslatePipe(this.currentUserService);
+		const comma = this.translateService.instant('others.comma_v3');
+
 		if (
 			name === 'years_of_experience' &&
 			extraDetails?.years_of_experience_from &&
@@ -151,10 +153,10 @@ export class JobSeekerJobsService {
 			this.mainInfoList.push({
 				label: name,
 				value: preferable.languages
-					.map((language: DropdownListItem) => {
+					.map(({ language }: PreferablePopulatedLanguage) => {
 						return this.getTranslatedValue(language);
 					})
-					.join(this.translateService.instant('others.comma_v3')),
+					.join(comma),
 			});
 		} else if (name === 'gender' || (name === 'marital_status' && preferable[name]?.job_post)) {
 			this.mainInfoList.push({
