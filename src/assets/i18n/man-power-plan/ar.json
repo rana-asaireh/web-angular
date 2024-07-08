@@ -236,6 +236,7 @@
         "nominated_candidates": "المرشحون",
         "invite": "يدعو",
         "remove_nominee_confirmation": "هل أنت متأكد أنك تريد إزالة هذا المرشح؟",
+        "remove_language_confirmation": "هل أنت متأكد أنك تريد إزالة هذه اللغة؟",
         "nominated_candidate_invited_successfully": "تمت دعوة المرشح نجاح!",
         "add_more": "أضف المزيد",
         "add": "إضافة",

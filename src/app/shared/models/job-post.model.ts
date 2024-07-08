@@ -310,6 +310,10 @@ export interface PreferablePopulatedLanguage {
 	level: string;
 }
 
+export interface PreferablePopulatedLanguage {
+	language: DropdownListItem;
+	level: string;
+}
 export interface SelectionCriteriaPopulated {
 	applicant_location: boolean;
 	age: boolean;

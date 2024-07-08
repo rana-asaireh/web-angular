@@ -124,6 +124,7 @@ export class JobSeekerJobsService {
 	generateMainInfoData(name: string, extraDetails: any, preferable: any): any {
 		const pluralTranslate = new PluralTranslatePipe(this.currentUserService);
 		const comma = this.translateService.instant('others.comma_v3');
+
 		if (
 			name === 'years_of_experience' &&
 			extraDetails?.years_of_experience_from &&
@@ -152,8 +153,8 @@ export class JobSeekerJobsService {
 			this.mainInfoList.push({
 				label: name,
 				value: preferable.languages
-					.map((preferableLanguage: PreferablePopulatedLanguage) => {
-						return this.getTranslatedValue(preferableLanguage.language);
+					.map(({ language }: PreferablePopulatedLanguage) => {
+						return this.getTranslatedValue(language);
 					})
 					.join(comma),
 			});

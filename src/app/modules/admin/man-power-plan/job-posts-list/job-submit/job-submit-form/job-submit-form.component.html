@@ -378,6 +378,23 @@
 			</div>
 		</ng-template>
 	</hyr-primary-card-wrapper>
+
+	<!-- ------------------------------------------------------------------------------- -->
+
+	<hyr-job-post-languages-known-form
+		class="col-12"
+		*ngIf="
+			isFullDetails &&
+			finishAddingBasicDetailsControls &&
+			!websiteSettingsService.isHiddenField('languagesKnown') &&
+			visibilityFormStatus?.languagesKnown
+		"
+		[languagesKnownData]="languagesKnownData"
+		[isDisabled]="isDisabled || (isPublish && !canEditOnPublish)"
+		[formGroup]="form"
+	>
+	</hyr-job-post-languages-known-form>
+
 	<!-- ------------------------------------------------------------------------------- -->
 
 	<hyr-primary-card-wrapper

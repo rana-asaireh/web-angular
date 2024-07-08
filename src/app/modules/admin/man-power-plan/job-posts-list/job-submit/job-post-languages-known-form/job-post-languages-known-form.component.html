@@ -1,0 +1,47 @@
+<hyr-primary-card-wrapper [withPadding]="false">
+	<ng-template #headerTemplate>
+		<span class="font-weight-bolder"> {{ 'man_power_plan.languages_known' | translate }} </span>
+	</ng-template>
+	<ng-template #itemTemplate>
+		<div class="pb-3 pt-4">
+			<div
+				class="d-flex justify-content-between w-100 mb-4 border-bottom px-3 pb-3"
+				*ngFor="let languagesKnownFormGroup of languagesKnownFormArray.controls; index as i"
+			>
+				<div class="d-flex justify-content-between flex-grow-1">
+					<div class="w-50 pr-2">
+						<hyr-dynamic-input-painter
+							[formGroup]="$any(languagesKnownFormGroup)"
+							[inputData]="language | DynamicInputSchemaFillAnswer: languagesKnownData?.[i]?.language?._id"
+						></hyr-dynamic-input-painter>
+					</div>
+					<div class="w-50 pl-2">
+						<hyr-dynamic-input-painter
+							[formGroup]="$any(languagesKnownFormGroup)"
+							[inputData]="level | DynamicInputSchemaFillAnswer:  languagesKnownData?.[i]?.level"
+						></hyr-dynamic-input-painter>
+					</div>
+				</div>
+
+				<div class="ml-3">
+					<hyr-button
+						type="btn-outline-danger"
+						icon="ri-delete-bin-line"
+						(clicked)="removeLanguagesKnownForm(i)"
+					>
+					</hyr-button>
+				</div>
+			</div>
+			<div class="px-3">
+				<hyr-button
+					[label]="languagesKnownFormArray.length ? 'man_power_plan.add_more' : 'man_power_plan.add'"
+					(clicked)="addNewLanguagesKnownForm()"
+					[disabled]="isDisabled"
+					type="btn-secondary"
+					size="btn-lg"
+				>
+				</hyr-button>
+			</div>
+		</div>
+	</ng-template>
+</hyr-primary-card-wrapper>

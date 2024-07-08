@@ -216,6 +216,7 @@
         "nominated_candidates": "Nominated Candidates",
         "invite": "Invite",
         "remove_nominee_confirmation": "Are you sure you want to remove this nominee?",
+        "remove_language_confirmation": "Are you sure you want to remove this language?",
         "nominated_candidate_invited_successfully": "Nominated candidate invited successfully",
         "add_more": "Add More",
         "add": "Add",

@@ -109,8 +109,8 @@ export class JobDetailsV2Component implements OnInit {
 		if (this.currentUserService.getCurrentLanguage() !== LANGUAGE.EN) {
 			Object.values(JOB_DETAILS_FIELDS).map((value: string) => {
 				if (value === JOB_DETAILS_FIELDS.LANGUAGES) {
-					this.jobDetails.preferable.languages.forEach(languageData => {
-						translateDropDownField(languageData.language);
+					this.jobDetails.preferable.languages.forEach(({ language }) => {
+						translateDropDownField(language);
 					});
 				} else if (value === JOB_DETAILS_FIELDS.JOB_CITY) {
 					this.jobDetails.extra_details.job_city.forEach((jobCity: JobCity) => {
