@@ -24,7 +24,7 @@ export class SkillsLanguagesFormItemComponent implements OnInit {
 	percent = 80;
 	total = [100, 100, 100];
 	rate = 'expert';
-	tooltipText = '';
+	skillTooltipText = '';
 
 	constructor(private currentUserService: CurrentUserService) {}
 
@@ -45,7 +45,7 @@ export class SkillsLanguagesFormItemComponent implements OnInit {
 				break;
 		}
 		if (this.field?.primaryLabel?.job_seeker) {
-			this.tooltipText = this.field.primaryLabel.job_seeker;
+			this.skillTooltipText = this.field.primaryLabel.job_seeker || '';
 		}
 	}
 
