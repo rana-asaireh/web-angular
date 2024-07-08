@@ -1,0 +1,43 @@
+<div class="bg-white primary-border primary-radius light-shadow h-100">
+	<div class="page-head py-3">
+		<h2 class="fs-16 m-0r">{{ 'man_power_plan.languages_known' | translate }}</h2>
+	</div>
+	<div>
+		<div class="px-2 py-4">
+			<div
+				class="d-flex justify-content-between w-100 mb-4 border-bottom px-3 pb-3"
+				*ngFor="let languagesKnownFormGroup of languagesKnownFormArray.controls; index as i"
+			>
+				<div class="d-flex justify-content-between flex-grow-1">
+					<div class="w-50 pr-2">
+						<hyr-dynamic-input-painter
+							[formGroup]="$any(languagesKnownFormGroup)"
+							[inputData]="language | DynamicInputSchemaFillAnswer: languagesKnownData?.[i]?.language?._id"
+						></hyr-dynamic-input-painter>
+					</div>
+					<div class="w-50 pl-2">
+						<hyr-dynamic-input-painter
+							[formGroup]="$any(languagesKnownFormGroup)"
+							[inputData]="level | DynamicInputSchemaFillAnswer:  languagesKnownData?.[i]?.level"
+						></hyr-dynamic-input-painter>
+					</div>
+				</div>
+
+				<div class="ml-3">
+					<hyr-button classes="btn-outline-danger" icon="delete" (clicked)="removeLanguagesKnownForm(i)">
+					</hyr-button>
+				</div>
+			</div>
+			<div class="px-3">
+				<hyr-button
+					[label]="languagesKnownFormArray.length ? 'man_power_plan.add_more' : 'man_power_plan.add'"
+					(clicked)="addNewLanguagesKnownForm()"
+					[disabled]="isDisabled"
+					type="btn-secondary"
+					size="btn-lg"
+				>
+				</hyr-button>
+			</div>
+		</div>
+	</div>
+</div>

@@ -1,9 +1,8 @@
 import { PaginatedResponse } from './paginated.model';
 import { Sector } from './sectors.model';
 import { FunctionalArea } from './functional-areas.model';
-import { Language } from './languages.model';
 import { DropdownListItem } from './dropdown-list-item.model';
-import { ExcelOrgStructureAdminsUnit, HiringManager } from './job-post.model';
+import { ExcelOrgStructureAdminsUnit, HiringManager, PreferablePopulatedLanguage } from './job-post.model';
 import { Approver } from './approver.model';
 import { Admin } from './admin.model';
 
@@ -23,7 +22,7 @@ export interface JobTemplate {
 	minimum_education?: DropdownListItem;
 	years_of_experience_from?: number;
 	years_of_experience_to?: number;
-	languages?: Language[];
+	languages?: PreferablePopulatedLanguage[];
 	skills?: DropdownListItem[];
 	org_structure_units?: any[];
 	salary_scale_units?: any[];

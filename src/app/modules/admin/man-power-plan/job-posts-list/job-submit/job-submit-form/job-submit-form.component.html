@@ -303,6 +303,16 @@
 			</div>
 		</div>
 	</div>
+	<hyr-job-post-languages-known-form
+		class="mt-3"
+		*ngIf="
+			isFullDetails && finishAddingBasicDetailsControls && !websiteSettingsService.isHiddenField('languagesKnown')
+		"
+		[languagesKnownData]="languagesKnownData"
+		[isDisabled]="isDisabled || (isPublish && !canEditOnPublish)"
+		[formGroup]="form"
+	>
+	</hyr-job-post-languages-known-form>
 	<div class="d-flex flex-wrap align-items-stretch">
 		<div class="col-md-6 px-0 pl-0 pr-md-2 mt-3" *ngIf="isFullDetails">
 			<div class="bg-white primary-border primary-radius light-shadow h-100">
