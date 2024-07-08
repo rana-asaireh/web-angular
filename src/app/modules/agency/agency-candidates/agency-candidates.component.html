@@ -10,6 +10,12 @@
 	[jobId]="jobInfo?.jobId"
 	(cvAdded)="loadCandidates()"
 ></hyr-agency-shared-buttons>
+
+<hyr-no-results-found
+	[noResultsFound]="!agencyCandidates || !agencyCandidates.docs?.length"
+	wraperClasses="min-vh-100"
+></hyr-no-results-found>
+
 <div class="d-flex flex-column gap-2" *ngIf="agencyCandidates && agencyCandidates.docs?.length">
 	<hr class="mx-n3" />
 	<hyr-agency-candidates-list-item
@@ -19,10 +25,7 @@
 		(refreshApplicants)="loadCandidates()"
 	>
 	</hyr-agency-candidates-list-item>
-	<hyr-no-results-found
-		[noResultsFound]="!agencyCandidates || !agencyCandidates.docs?.length"
-		wraperClasses="min-vh-100"
-	></hyr-no-results-found>
+
 	<hyr-pagination
 		*ngIf="agencyCandidates"
 		(valueChange)="changePage($event)"
