@@ -38,7 +38,7 @@ export class RatingModalComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
-		if (changes.candidateRating.currentValue) {
+		if (changes?.candidateRating?.currentValue) {
 			this.getRatingData();
 		}
 	}
