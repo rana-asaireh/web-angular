@@ -1133,6 +1133,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	inviewsDropdowns: DynamicInput[] = [];
 	inviewsLanguageDropdowns: DynamicInput[] = [];
 	inviewsLanguages: DynamicOption[] = [];
+	languagesKnownData: PreferablePopulatedLanguage[] | undefined;
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -1555,7 +1556,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			});
 		}
 	}
-	languagesKnownData: PreferablePopulatedLanguage[] | undefined;
 	ngOnChanges(changes: SimpleChanges): void {
 		if (this.visibilityFormStatus) {
 			this.addFormControlToFormGroup({ name: 'job_code', schema: this.jobCode, key: 'job_code' });

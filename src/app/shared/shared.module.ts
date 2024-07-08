@@ -166,7 +166,7 @@ import { ExportableTableComponent } from './components/hyr-ui/components/exporta
 import { QuestionnairesComponent } from './components/hyr-ui/components/questionnaires/questionnaires.component';
 import { PdfViewerModule } from 'ng2-pdf-viewer';
 import { JobPostLanguagesKnownFormComponent } from '../modules/admin/man-power-plan/job-posts-list/job-submit/job-post-languages-known-form/job-post-languages-known-form.component';
-import { DynamicInputSchemaFillAnswerPipe } from './pipes/dynamic-Input-schema-fill-answer-pip.ts';
+import { DynamicInputSchemaFillAnswerPipe } from './pipes/dynamic-Input-schema-fill-answer-pip';
 const components = [
 	LazyLoadingTemplateComponent,
 	ScrollLazyLoadingComponent,
