@@ -155,12 +155,12 @@ export class InterviewItemComponent implements OnInit {
 		this.hiringManagers = this.orgStructure.fillHiringMangers(this.interview.job_application.job_post);
 		this.recruiters = this.orgStructure.fillRecruiters(this.interview.job_application.job_post);
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
-		this.generateInterviewTitle();
+		this.generateInterviewJobTitle();
 	}
 
-	generateInterviewTitle() {
-		const jobPost = this.interview?.job_application?.job_post;
-		this.jobTitle = jobPost?.basic_details?.title || jobPost?.translations?.[this.currentUserLanguage]?.title;
+	generateInterviewJobTitle() {
+		const { basic_details, translations } = this.interview?.job_application?.job_post || {};
+		this.jobTitle = translations?.[this.currentUserLanguage]?.title || basic_details?.title;
 	}
 	loadWebsiteSettings(): void {
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
