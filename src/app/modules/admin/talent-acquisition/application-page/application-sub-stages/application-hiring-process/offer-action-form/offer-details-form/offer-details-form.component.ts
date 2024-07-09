@@ -50,6 +50,7 @@ import { PluralTranslatePipe } from '@shared/pipes/plural-translate.pipe';
 import { Currency } from '@shared/models/currency.model';
 import { HiringOfferModel } from '@shared/models/hiring-offer.model';
 import { isNotNullable } from '@shared/utilities/object';
+import { UsersService } from 'src/app/modules/admin/users/services/users.service';
 @Component({
 	selector: 'hyr-offer-details-form',
 	templateUrl: './offer-details-form.component.html',
@@ -67,6 +68,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		private themeService: ThemeService,
 		public modalService: NgbModal,
 		private currentUserService: CurrentUserService,
+		private usersService: UsersService,
 	) {}
 	@Input() editableMode = true;
 	@Output() offerShared = new EventEmitter<any>();
@@ -1181,6 +1183,12 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 					: '${Company_Name}',
 			},
 			{ name: '${Applicant_Name}', value: this.application?.jobseeker?.full_name },
+			{
+				name: '${Latest_Job_Title}',
+				value: this.usersService.getCurrentJobTitleFromWorkExperience(
+					this.application?.jobseeker?.work_experiences || [],
+				),
+			},
 			{
 				name: '${Project_Location}',
 				value:
