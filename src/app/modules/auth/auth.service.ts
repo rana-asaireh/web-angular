@@ -4,7 +4,14 @@ import { Observable, throwError } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { apiPaths } from '@shared/api-paths';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { CryptoSettings, EncryptedUserData, UaePassUser, User, UserData } from '@shared/models/user.model';
+import {
+	ConsestUserPravicy,
+	CryptoSettings,
+	EncryptedUserData,
+	UaePassUser,
+	User,
+	UserData,
+} from '@shared/models/user.model';
 import { ActiveService } from '@shared/models/service-provider.model';
 import { AuthConfig, OAuthService } from 'angular-oauth2-oidc';
 import { LoginData } from '@shared/models/login-data';
@@ -19,6 +26,7 @@ import { getAlpha } from '@shared/utilities/url';
 import { SocketService } from '@shared/services/socket/socket.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
+import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 
 @Injectable({
 	providedIn: 'root',
@@ -636,6 +644,25 @@ export class AuthService {
 				return userData;
 			}),
 		);
+	}
+
+	confirmConsentUser(): Observable<UserData> {
+		return this.http
+			.post<ConsestUserPravicy>(apiPaths.auth.confirmConsentUser, {
+				confirmation_date: yearMonthDay(generateDateObject(new Date())),
+			})
+			.pipe(
+				map((data: ConsestUserPravicy) => {
+					return this.updateUserConfirmationDate(data);
+				}),
+			);
+	}
+
+	updateUserConfirmationDate(data: ConsestUserPravicy): UserData {
+		const userData = this.currentUserService.getUserData();
+		userData.user.confirmation_date = data.confirmation_date;
+		this.currentUser.setUserData(userData, true);
+		return userData;
 	}
 
 	getCryptoSettings(): Observable<CryptoSettings> {
