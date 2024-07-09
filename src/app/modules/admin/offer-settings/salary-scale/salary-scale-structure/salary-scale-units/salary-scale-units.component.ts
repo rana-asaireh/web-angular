@@ -34,6 +34,7 @@ export class SalaryScaleUnitsComponent implements OnInit {
 	canDelete = false;
 	form: FormGroup = new FormGroup({});
 	availableLanguages: Language[] = [];
+	stepperSalaryScaleLevelsData: { levelName: string }[] = [];
 
 	constructor(
 		private salaryScaleService: SalaryScaleService,
@@ -69,6 +70,7 @@ export class SalaryScaleUnitsComponent implements OnInit {
 
 	loadScaleLevels(): void {
 		this.salaryScaleService.getSalaryScaleLevels().subscribe((levels: ScaleLevel[]) => {
+			this.stepperSalaryScaleLevelsData = levels.map(({ name }) => ({ levelName: name }));
 			this.levels = levels;
 			if (levels.length) {
 				if (isNotNullable(this.selectedLevelId)) {
@@ -191,12 +193,12 @@ export class SalaryScaleUnitsComponent implements OnInit {
 		);
 	}
 
-	salaryLevelSelected(level: ScaleLevel): void {
-		if (level.index) {
-			this.selectedLevelIndex = level.index;
+	salaryLevelSelected({ index }: { index: number }): void {
+		if (index) {
+			this.selectedLevelIndex = index;
 		}
-		this.selectedLevelId = level?._id;
-		this.filtersV2Service.addSearchBarValuesToUrl([{ key: 'levelId', value: level?._id }]);
+		this.selectedLevelId = this.levels?.[index]?._id || '';
+		this.filtersV2Service.addSearchBarValuesToUrl([{ key: 'levelId', value: this.selectedLevelId }]);
 	}
 
 	changePage(event: any): void {

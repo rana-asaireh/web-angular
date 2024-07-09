@@ -16,7 +16,6 @@ export class JobsSharedOffersGroupV2Component implements OnInit {
 	@Input() websiteSettings?: WebsiteSettings;
 	@Input() isSharedWithCandidate = false;
 	@Output() offerUpdated: EventEmitter<any> = new EventEmitter();
-	isSuperAdmin = false;
 	canViewEvaluationForms = false;
 	canViewApplicationDocuments = false;
 	applicantAvatar = '';
@@ -29,7 +28,6 @@ export class JobsSharedOffersGroupV2Component implements OnInit {
 	}
 
 	loadPermissions(): void {
-		this.isSuperAdmin = this.currentUserService.isSuperAdmin();
 		this.canViewEvaluationForms = this.currentUserService.hasPermission(
 			ADMIN_ROLES.JOB_OFFER_VIEW_EVALUATION_FORMS,
 		);

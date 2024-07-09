@@ -383,8 +383,9 @@
 	<ng-container *ngIf="canShowDetails">
 		<hyr-primary-card-wrapper [showHeader]="false" id="orgStructure">
 			<ng-template #itemTemplate>
-				<div class="font-weight-bolder mb-3">{{ 'talent_acquisition.org_structure' | translate }}</div>
-				<hyr-secondary-stepper [steps]="levels" [title]="'talent_acquisition.level'"></hyr-secondary-stepper>
+				<div class="font-weight-bolder mb-2">{{ 'talent_acquisition.org_structure' | translate }}</div>
+				<div class="text-color mb-3">{{ jobDetails?.basic_details?.org_structure?.name }}</div>
+				<hyr-secondary-stepper [steps]="stepperOrgStructureLevelsData"></hyr-secondary-stepper>
 			</ng-template>
 		</hyr-primary-card-wrapper>
 	</ng-container>

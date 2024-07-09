@@ -27,7 +27,6 @@ export class JobsSharedOffersListV2Component implements OnInit {
 	sharedOffersList!: SharedOffersModels;
 	currentUserId = '';
 	offerIdToBeAcceptedOrRejected = '';
-	isSuperAdmin = false;
 	OfferStatus = SHARED_ITEM_STATUS;
 	jobsSharedOffersSchema = getJobsSharedOffersOrProfilesSchema({});
 	searchInputValue = '';
@@ -48,7 +47,6 @@ export class JobsSharedOffersListV2Component implements OnInit {
 	ngOnInit(): void {
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.currentUserId = this.userService.getUserData().user._id;
-		this.isSuperAdmin = this.userService.isSuperAdmin();
 		this.router
 			.navigate([], {
 				relativeTo: this.route,

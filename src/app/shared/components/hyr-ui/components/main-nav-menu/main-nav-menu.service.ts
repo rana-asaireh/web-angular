@@ -57,13 +57,16 @@ export class MainNavMenuService {
 							this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
 							this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
 							this.currentUserService.isSuperAdmin() ||
+							this.currentUserService.isSiteEmployer() ||
+							this.currentUserService.isOnBoarding() ||
 							this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_LIST),
 					},
 					{
-						title: 'fields_list.jobs_requisitions',
+						title: 'fields_list.jobs_requisitions_v2',
 						link: '/admin/man-power-plan/jobs-requisitions',
 						hasPermission:
 							this.currentUserService.isSuperAdmin() ||
+							this.currentUserService.isSiteEmployer() ||
 							this.currentUserService.hasFixedRole(FIXED_ROLES.approver.key) ||
 							this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
 							this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||
@@ -77,6 +80,7 @@ export class MainNavMenuService {
 							this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
 							this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
 							this.currentUserService.isSuperAdmin() ||
+							this.currentUserService.isSiteEmployer() ||
 							this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_LIST),
 					},
 					{
@@ -84,7 +88,9 @@ export class MainNavMenuService {
 						link: `/admin/man-power-plan/interviews`,
 						hasPermission:
 							this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||
-							this.currentUserService.isSuperAdmin(),
+							this.currentUserService.isSuperAdmin() ||
+							this.currentUserService.isSiteEmployer(),
+
 						children: [
 							{
 								title: 'fields_list.upcoming_interviews',
@@ -93,6 +99,7 @@ export class MainNavMenuService {
 									this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
 									this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
 									this.currentUserService.isSuperAdmin() ||
+									this.currentUserService.isSiteEmployer() ||
 									this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_LIST) ||
 									this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key),
 							},
@@ -103,6 +110,7 @@ export class MainNavMenuService {
 									this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
 									this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
 									this.currentUserService.isSuperAdmin() ||
+									this.currentUserService.isSiteEmployer() ||
 									this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_LIST) ||
 									this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key),
 							},
@@ -112,6 +120,7 @@ export class MainNavMenuService {
 								hasPermission:
 									websiteSettings.enable_interviewer_suggested_dates &&
 									(this.currentUserService.isSuperAdmin() ||
+										this.currentUserService.isSiteEmployer() ||
 										this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key)),
 							},
 							{
@@ -121,6 +130,7 @@ export class MainNavMenuService {
 									this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
 									this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
 									this.currentUserService.isSuperAdmin() ||
+									this.currentUserService.isSiteEmployer() ||
 									this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_LIST) ||
 									this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key),
 							},
@@ -147,6 +157,7 @@ export class MainNavMenuService {
 							(this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) &&
 								this.currentUserService.getUserData().user.can_receive_applicant) ||
 							this.currentUserService.isSuperAdmin() ||
+							this.currentUserService.isSiteEmployer() ||
 							this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_TAB_VIEW),
 					},
 					{
@@ -173,7 +184,8 @@ export class MainNavMenuService {
 							this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
 							this.currentUserService.hasFixedRole(FIXED_ROLES.officer.key) ||
 							this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
-							this.currentUserService.isSuperAdmin(),
+							this.currentUserService.isSuperAdmin() ||
+							this.currentUserService.isSiteEmployer(),
 					},
 				],
 				userType: USER_TYPES.ADMIN,

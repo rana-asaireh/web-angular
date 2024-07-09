@@ -1219,6 +1219,17 @@ export class SettingsFormComponent implements OnInit {
 		label: 'technical_settings.picture_size',
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 	};
+	hideJobsStatusFromCandidateSide: DynamicInput = {
+		key: 'hide_jobs_status_from_candidate_side',
+		label: 'technical_settings.hide_jobs_status_from_candidate_side',
+		value: false,
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
 
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
@@ -1563,6 +1574,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.outlook_provider_url = websiteSettings?.outlook_provider_url;
 			formValue.enable_automatic_years_of_experience_calculation =
 				websiteSettings.enable_automatic_years_of_experience_calculation;
+			formValue.hide_jobs_status_from_candidate_side = websiteSettings.hide_jobs_status_from_candidate_side;
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
 			this.companyDomain = {
@@ -1918,6 +1930,7 @@ export class SettingsFormComponent implements OnInit {
 				outlook_provider_url: this.formGroup.value.outlook_provider_url,
 				enable_automatic_years_of_experience_calculation: this.formGroup.value
 					.enable_automatic_years_of_experience_calculation,
+				hide_jobs_status_from_candidate_side: this.formGroup.value.hide_jobs_status_from_candidate_side,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(() => {
 				// in order to update observable

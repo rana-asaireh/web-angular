@@ -1454,6 +1454,7 @@
            "level2_incharge": "المستوى 2"
         },
         "job_questions": {
+            "name": "الإسم",
             "questionnaire": "أسئلة الوظيفة",
             "questionnaires": "مجموعة الأسئلة",
             "no_job_questions": "لا يوجد اسئلة",

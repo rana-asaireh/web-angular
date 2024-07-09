@@ -17,5 +17,7 @@ export class OrgProfileInfoComponent {
 	@Input() language = LANGUAGE.EN;
 	@Output() stepSelected = new EventEmitter();
 
-	constructor() {}
+	genarateStepperorgStructureLevelsData(): { levelName: string }[] {
+		return this.steps ? this.steps.map(({ name }) => ({ levelName: name })) : [];
+	}
 }
