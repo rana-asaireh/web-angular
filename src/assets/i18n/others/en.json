@@ -102,6 +102,7 @@
         "row": "Row",
         "candidate_search": "Candidate search",
         "share_on_social_media": "Share on social media",
+        "share_on_social_media_v2": "Share on social media",
         "more_than_max": "More than {{max}}",
         "preivew_file": "Preview file",
         "search_bar_hint": "use * for autocomplete, ~ for fuzzy search, \"text here\" for exact match, AND for intersection and OR for union. for speical chars [!,@,#,$, ...] precede the character with a backslash \\.",
