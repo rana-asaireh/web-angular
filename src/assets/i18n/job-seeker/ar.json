@@ -217,6 +217,8 @@
         "minimum_education": "أدنى تحصيل علمي مطلوب",
         "joining_date": "تاريخ الانضمام",
         "job_type": "نوع الوظيفة",
+        "withdraw_confirmation_message": "هل أنت متأكد أنك تريد سحب طلب التوظيف الخاص بك ؟",
+        "withdraw_button_title": "سحب طلب التوظيف",
         "account_settings": "إعدادت الحساب",
         "current_password": "كلمة المرور الحالي",
         "new_password": "كلمة المرور الجديدة",
