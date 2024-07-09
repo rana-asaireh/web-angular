@@ -13,6 +13,7 @@ import { ADMIN_ROLES } from '@shared/constants/roles';
 import { INPUT_ACTION, JOB_POST_GENERAL } from '@shared/constants/general';
 import { FilterStatusOptions } from '@shared/models/user.model';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
+import { INPUT_BUILDER_INPUTS_ICONS } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-job-extra-input-field-list',
@@ -33,6 +34,7 @@ export class JobExtraInputFieldListComponent implements OnInit {
 		status: FilterStatusOptions.ACTIVE,
 	};
 	searchInputValue = '';
+	INPUT_BUILDER_INPUTS_ICONS = INPUT_BUILDER_INPUTS_ICONS;
 
 	constructor(
 		private jobExtraFieldsService: JobExtraFieldsService,
@@ -70,7 +72,6 @@ export class JobExtraInputFieldListComponent implements OnInit {
 				page: this.paginationService.pagination.page,
 				status: this.searchQuery.status,
 				term: this.searchQuery.term || '',
-				limit: '12',
 			})
 			.subscribe(
 				data => {
