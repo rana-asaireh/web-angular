@@ -17,6 +17,8 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { InactivityService } from '@shared/services/inactivity.service';
 import { getAlpha } from '@shared/utilities/url';
 import { SocketService } from '@shared/services/socket/socket.service';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { TranslateService } from '@ngx-translate/core';
 
 @Injectable({
 	providedIn: 'root',
@@ -31,6 +33,7 @@ export class AuthService {
 	zoomChannel: BroadcastChannel | null = null;
 	zoomLoginWindow: any;
 	oAuthService!: OAuthService;
+	translateService!: TranslateService;
 	constructor(
 		private http: HttpClient,
 		private currentUser: CurrentUserService,
@@ -41,6 +44,7 @@ export class AuthService {
 		private currentUserService: CurrentUserService,
 		private websiteSettingsService: WebsiteSettingsService,
 		private inactivityService: InactivityService,
+		private toastService: ToastService,
 	) {}
 
 	/**
@@ -563,6 +567,7 @@ export class AuthService {
 
 	onLoginPassed(returnUrl?: string): void {
 		this.socketService.initializeSocket();
+		this.translateService = this.injector.get(TranslateService);
 		const routeToRedirect = this.localStorageService.getSessionStorageItem('routeToRedirect');
 		this.websiteSettingsService.loadWebsiteSettings().subscribe((websiteSettings: WebsiteSettings) => {
 			if (websiteSettings.token_refresh_enabled) {
@@ -570,7 +575,7 @@ export class AuthService {
 				this.inactivityService.clickListening(websiteSettings.token_expiry_time);
 				this.inactivityService.tabChangeRevalidation(websiteSettings.token_expiry_time);
 			}
-
+			this.showLoginSuccessMessage();
 			if (returnUrl) {
 				this.router.navigate([returnUrl]).then(
 					success => {
@@ -593,6 +598,12 @@ export class AuthService {
 					}
 				});
 			}
+		});
+	}
+
+	showLoginSuccessMessage(): void {
+		this.toastService.show(this.translateService.instant('login.successful_login'), {
+			classname: 'bg-success text-light',
 		});
 	}
 
