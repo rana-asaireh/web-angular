@@ -5,7 +5,7 @@
 		(radioUpdated)="requisitionTypeChanged()"
 	></hyr-form-input>
 </div>
-<div *ngIf="formGroup.getRawValue()?.requisition_type === REQUISITION_TYPES.REPLACEMENT">
+<div *ngIf="isFormControlsCreated">
 	<div class="mt-2 no-gutters">
 		<div [ngClass]="{ 'col-12 col-sm-4 ': isJobPostView }">
 			<hyr-form-input
