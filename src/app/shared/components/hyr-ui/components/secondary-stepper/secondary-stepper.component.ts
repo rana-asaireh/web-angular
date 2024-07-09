@@ -12,11 +12,9 @@ export class secondaryStepperComponent {
 	@Input() clickableUpToIndex = -1;
 	@Input() clickable = false;
 	@Output() stepSelected = new EventEmitter();
-	constructor() {}
 
-	setActiveStep(step: any, index: number): void {
+	setActiveStep({ index }: { index: number }): void {
 		this.highlightedStep = index;
-		step.index = index;
-		this.stepSelected.emit(step);
+		this.stepSelected.emit({ index });
 	}
 }

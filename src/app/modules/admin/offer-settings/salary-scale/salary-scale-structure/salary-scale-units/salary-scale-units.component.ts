@@ -193,12 +193,12 @@ export class SalaryScaleUnitsComponent implements OnInit {
 		);
 	}
 
-	salaryLevelSelected(level: ScaleLevel): void {
-		if (level.index) {
-			this.selectedLevelIndex = level.index;
+	salaryLevelSelected({ index }: { index: number }): void {
+		if (index) {
+			this.selectedLevelIndex = index;
 		}
-		this.selectedLevelId = level?._id;
-		this.filtersV2Service.addSearchBarValuesToUrl([{ key: 'levelId', value: level?._id }]);
+		this.selectedLevelId = this.levels?.[index]?._id || '';
+		this.filtersV2Service.addSearchBarValuesToUrl([{ key: 'levelId', value: this.selectedLevelId }]);
 	}
 
 	changePage(event: any): void {

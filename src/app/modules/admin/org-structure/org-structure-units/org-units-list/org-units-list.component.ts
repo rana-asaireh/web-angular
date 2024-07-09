@@ -161,11 +161,11 @@ export class OrgUnitsListComponent implements OnInit {
 		});
 	}
 
-	orgLevelSelected(level: Level): void {
-		if (level.index) {
-			this.selectedLevelIndex = level.index;
+	orgLevelSelected({ index }: { index: number }): void {
+		if (index) {
+			this.selectedLevelIndex = index;
 		}
-		this.selectedLevelId = level._id;
+		this.selectedLevelId = this.orgStructure?.levels?.[index]?._id || '';
 		this.getDirectLevelUnits();
 	}
 
