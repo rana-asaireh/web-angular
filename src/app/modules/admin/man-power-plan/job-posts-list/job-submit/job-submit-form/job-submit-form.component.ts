@@ -19,7 +19,7 @@ import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dro
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 import { Option as DynamicOption } from '@shared/models/dynamic-input.model';
 
-import { HiringManager, JobPostField, PreferablePopulatedLanguage } from '@shared/models/job-post.model';
+import { HiringManager, JobPostField } from '@shared/models/job-post.model';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { List } from '@shared/models/dropdown-values.model';
 import { LanguagesList } from '@shared/models/languages.model';
@@ -36,7 +36,7 @@ import { JobPostSubmitService } from '../job-post-submit.service';
 import { JobPostFieldService } from '../job-post-field/job-post-field.service';
 import { JobQuestionsService } from '../../../../job-questions-builder/service/job-questions.service';
 import { fromNgbDateToDate, generateDateObject, yearMonthDay } from '@shared/utilities/dates';
-import { JobTemplate, JobTemplates } from '@shared/models/job-template.model';
+import { JobTemplate, JobTemplates, LanguageWithLevel } from '@shared/models/job-template.model';
 import { Approver } from '@shared/models/approver.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
@@ -106,6 +106,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	@Input() isPublish = false;
 	@Input() suggestedJob = JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION;
 	@Input() selectedInviewsData!: SelectedInviewsData;
+	@Input() languagesKnownData: LanguageWithLevel[] | undefined;
 	@Output() isFullDetailsChanged: EventEmitter<boolean> = new EventEmitter();
 	@Output() nominatedCandidateUpdated = new EventEmitter<any>();
 	@Output() updateOrgStructureList: EventEmitter<OrgStructure[]> = new EventEmitter();
@@ -1116,7 +1117,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	inviewsDropdowns: DynamicInput[] = [];
 	inviewsLanguageDropdowns: DynamicInput[] = [];
 	inviewsLanguages: DynamicOption[] = [];
-	languagesKnownData: PreferablePopulatedLanguage[] | undefined;
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -1582,7 +1582,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				this.contratJobTypeId = '';
 			}
 			this.loadJobTypes(1, false, this.contratJobTypeId);
-			this.languagesKnownData = this.jobPost?.preferable?.languages;
 		}
 		if (this.isDisabled && this.suggestedJob === JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION) {
 			this.form?.disable();
