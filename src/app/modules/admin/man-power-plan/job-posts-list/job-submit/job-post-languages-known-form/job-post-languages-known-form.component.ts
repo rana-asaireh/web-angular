@@ -5,7 +5,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
-import { PreferablePopulatedLanguage } from '@shared/models/job-post.model';
+import { LanguageWithLevel } from '@shared/models/job-template.model';
 @Component({
 	selector: 'hyr-job-post-languages-known-form',
 	templateUrl: './job-post-languages-known-form.component.html',
@@ -13,7 +13,7 @@ import { PreferablePopulatedLanguage } from '@shared/models/job-post.model';
 })
 export class JobPostLanguagesKnownFormComponent implements OnChanges {
 	@Input() formGroup: FormGroup = new FormGroup({});
-	@Input() languagesKnownData: PreferablePopulatedLanguage[] | undefined;
+	@Input() languagesKnownData: LanguageWithLevel[] | undefined;
 	@Input() isDisabled = false;
 	languagesKnownFormArray: FormArray = new FormArray([]);
 	language: DynamicInput = {
@@ -56,7 +56,6 @@ export class JobPostLanguagesKnownFormComponent implements OnChanges {
 		this.formGroup.removeControl('languagesKnown');
 		this.languagesKnownFormArray = new FormArray([]);
 		this.formGroup.addControl('languagesKnown', this.languagesKnownFormArray);
-
 		this.languagesKnownData?.forEach(() => {
 			this.addNewLanguagesKnownForm();
 		});
@@ -64,9 +63,9 @@ export class JobPostLanguagesKnownFormComponent implements OnChanges {
 			...this.language,
 			config: {
 				...this.language.config,
-				currentOption: this.languagesKnownData?.map(({ language }: PreferablePopulatedLanguage) => ({
-					_id: language?._id,
-					option: language?.job_post,
+				currentOption: this.languagesKnownData?.map(({ _id, job_post }) => ({
+					_id,
+					option: job_post,
 				})),
 			},
 		};
