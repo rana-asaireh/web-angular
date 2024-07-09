@@ -20,7 +20,7 @@ export class EditorComponent implements OnInit, OnChanges {
 	@Output() changed = new EventEmitter<any>();
 	@Input() editorData = '';
 	@Input() isDisabled = false;
-	@Input() editorConfig = {
+	@Input() editorConfig: CKEditor4.Config = {
 		allowedContent: true,
 		removeButtons: 'Subscript,Superscript',
 		autoGrow_minHeight: 250,
@@ -37,6 +37,8 @@ export class EditorComponent implements OnInit, OnChanges {
 	) {}
 
 	ngOnInit(): void {
+		// To hide Security Issue Message that appears in CKEditor UI
+		this.editorConfig.versionCheck = false;
 		const context = window as Window;
 		if (context?.CKEDITOR_TRANSLATIONS?.en?.dictionary) {
 			context.CKEDITOR_TRANSLATIONS.en.dictionary = {
