@@ -135,7 +135,7 @@ export class GeneralInformationFormComponent implements OnInit {
 	country: InputBase<string> = new Dropdown({
 		key: 'current_country_of_residence',
 		type: 'text',
-		label: 'country',
+		label: 'job_seeker.country',
 		config: {
 			hideTopLabel: false,
 			isSearchable: true,
@@ -145,7 +145,7 @@ export class GeneralInformationFormComponent implements OnInit {
 	city: InputBase<string> = new Dropdown({
 		key: 'current_city_of_residence',
 		type: 'text',
-		label: 'city',
+		label: 'job_seeker.city',
 		config: {
 			hideTopLabel: false,
 			isSearchable: true,
