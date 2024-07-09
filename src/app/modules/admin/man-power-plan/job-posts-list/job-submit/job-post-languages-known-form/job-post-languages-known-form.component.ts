@@ -19,7 +19,7 @@ export class JobPostLanguagesKnownFormComponent implements OnChanges {
 	language: DynamicInput = {
 		key: 'language',
 		label: 'man_power_plan.language_v1',
-		placeholder: 'select',
+		placeholder: 'others.select',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 		dropdown_values_key: DROPDOWN_VALUES.LANGUAGES,
 		dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
@@ -36,6 +36,7 @@ export class JobPostLanguagesKnownFormComponent implements OnChanges {
 		key: 'level',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		label: 'job_seeker.experience_level',
+		placeholder: 'others.select',
 		options: [
 			{ _id: 'beginner', option: 'fields_list.beginner' },
 			{ _id: 'intermediate', option: 'fields_list.intermediate' },
