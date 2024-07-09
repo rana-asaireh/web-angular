@@ -62,7 +62,7 @@ export class MainNavMenuService {
 							this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_LIST),
 					},
 					{
-						title: 'fields_list.jobs_requisitions',
+						title: 'fields_list.jobs_requisitions_v2',
 						link: '/admin/man-power-plan/jobs-requisitions',
 						hasPermission:
 							this.currentUserService.isSuperAdmin() ||
