@@ -21,6 +21,7 @@ import { RegistrationForm } from '@shared/models/registration-form.model';
 import { Translation } from '@shared/models/translations.model';
 import { ApproversData } from '@shared/models/hiring-offer.model';
 import { InviewsInvitation } from './inviews.model';
+import { Rating } from './ratings.model';
 
 export interface JobSeeker {
 	updated_at: Date;
@@ -88,7 +89,7 @@ export interface JobSeeker {
 	reset_password_sent_at: Date;
 	reset_password_token: string;
 	job_seeker_sequential_id: number;
-	ratings: any[];
+	ratings: Rating[];
 	folder?: string;
 	score?: number;
 	jobseekers_skills?: DropdownListItem[];
