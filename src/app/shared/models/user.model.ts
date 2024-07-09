@@ -55,6 +55,7 @@ export interface User {
 	address_line_2?: string;
 	p_o_box?: string;
 	employer_company?: EmployerCompany;
+	confirmation_date: Date;
 }
 export interface UsersList {
 	docs?: User[];
@@ -112,9 +113,8 @@ export interface EncryptedUserData {
 	token: string;
 }
 
-export interface EncryptedUserData {
-	user: string;
-	token: string;
+export interface ConfirmedUserPravicy {
+	confirmation_date: Date;
 }
 
 export interface CryptoSettings {

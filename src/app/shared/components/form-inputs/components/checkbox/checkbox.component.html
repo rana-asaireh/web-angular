@@ -60,6 +60,12 @@
 					input.config?.switchSize ? input.config?.switchSize : ''
 				]"
 			></span>
+			<div class="ml-3">
+				<ng-container
+					*ngIf="input.config?.labelTemplate"
+					[ngTemplateOutlet]="input.config?.labelTemplate"
+				></ng-container>
+			</div>
 		</label>
 	</div>
 </div>

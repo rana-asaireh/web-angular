@@ -269,7 +269,8 @@ export class CurrentUserService {
 	}
 
 	isProfileCompleted(): boolean {
-		return this.getUserData()?.user?.completed;
+		const userData = this.getUserData()?.user;
+		return userData?.completed && !!userData?.confirmation_date;
 	}
 
 	getRegistrationForm(): string | undefined {
@@ -341,7 +342,10 @@ export class CurrentUserService {
 					}
 				}
 			case USER_TYPES.JOB_SEEKER:
-				if (this.isProfileCompleted()) {
+				const userData = this.getUserData().user;
+				if (!userData.confirmation_date) {
+					return 'job-seeker/confirmation';
+				} else if (userData.completed) {
 					return '/job-seeker/profile';
 				} else {
 					if (this.getRegistrationForm()) {

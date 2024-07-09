@@ -71,6 +71,7 @@ import { ProfileCustomFieldsComponent } from './profile/profile-components/profi
 import { EditCustomProfileSectionModalComponent } from './profile/profile-components/profile-custom-fields/edit-custom-profile-section-modal/edit-custom-profile-section-modal.component';
 import { ExtendedFieldsItemsComponent } from './profile/profile-components/extended-fields-items/extended-fields-items.component';
 import { AiCvDownloadOptionsModalComponent } from './profile/profile-components/general-information/ai-cv-download-options-modal/ai-cv-download-options-modal.component';
+import { UserConfirmationComponent } from './user-confirmation/user-confirmation.component';
 
 const components = [
 	CompleteRegistrationFormComponent,
@@ -136,6 +137,7 @@ const components = [
 	CustomFieldValuePipe,
 	AiCvDownloadOptionsModalComponent,
 	ExtendedFieldsItemsComponent,
+	UserConfirmationComponent,
 ];
 @NgModule({
 	declarations: [components],

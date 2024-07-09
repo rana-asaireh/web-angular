@@ -2,6 +2,7 @@ import { InputBase } from '@shared/components/form-inputs/input-base';
 import { NgbDate } from '@ng-bootstrap/ng-bootstrap';
 import { EffectAllowed } from 'ngx-drag-drop';
 import { DROPDOWN_VALUES } from '@shared/constants/inputs';
+import { TemplateRef } from '@angular/core';
 
 export interface DynamicInput {
 	_id?: string;
@@ -47,6 +48,7 @@ export interface DynamicInputConfigs {
 	isFilterField?: boolean;
 	mainHint?: string;
 	hideTopLabel?: boolean;
+	labelTemplate?: TemplateRef<any>;
 	classes?: string;
 	addTag?: boolean;
 	labelClasses?: string;
