@@ -37,7 +37,7 @@ export class AgencySharedButtonsComponent implements OnInit {
 				accept: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel',
 				extensions: EXCEL_EXTENSIONS,
 				hideTopLabel: true,
-				fileUploadBtnIcon: 'ri-download-line',
+				fileUploadBtnIcon: 'ri-file-copy-2-line',
 				fileUploadType: 'as-button',
 				block: true,
 				withoutUploadPrefix: true,
