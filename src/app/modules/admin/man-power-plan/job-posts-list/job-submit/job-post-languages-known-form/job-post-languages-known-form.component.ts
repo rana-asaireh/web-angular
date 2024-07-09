@@ -19,7 +19,6 @@ export class JobPostLanguagesKnownFormComponent implements OnChanges {
 	language: DynamicInput = {
 		key: 'language',
 		label: 'man_power_plan.language_v1',
-		placeholder: 'select',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 		dropdown_values_key: DROPDOWN_VALUES.LANGUAGES,
 		dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
