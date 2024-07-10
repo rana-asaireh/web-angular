@@ -33,7 +33,7 @@ export class CounterComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
-		if (changes.input.currentValue) {
+		if (changes.input?.currentValue) {
 			this.counterValue = this.input.value || 0;
 		}
 	}

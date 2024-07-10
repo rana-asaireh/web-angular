@@ -53,12 +53,8 @@ export class SalaryScaleStructureComponent implements OnInit {
 				this.isLoading = false;
 				this.getSalaryScalesLevels();
 			},
-			error => {
+			() => {
 				this.isLoading = false;
-				this.toastService.show(this.translateService.instant(error?.error?.message), {
-					classname: 'bg-danger text-light',
-					delay: TOAST_DEFAULT_DELAY,
-				});
 			},
 		);
 	}
