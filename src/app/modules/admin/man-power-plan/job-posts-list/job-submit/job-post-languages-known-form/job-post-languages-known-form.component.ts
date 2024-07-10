@@ -47,10 +47,13 @@ export class JobPostLanguagesKnownFormComponent implements OnChanges {
 	constructor(public modalService: NgbModal, private translateService: TranslateService) {}
 
 	ngOnChanges(): void {
+		this.handelLanguagesKnownControl();
+	}
+
+	handelLanguagesKnownControl(): void {
 		this.formGroup.removeControl('languagesKnown');
 		this.languagesKnownFormArray = new FormArray([]);
 		this.formGroup.addControl('languagesKnown', this.languagesKnownFormArray);
-
 		this.languagesKnownData?.forEach(() => {
 			this.addNewLanguagesKnownForm();
 		});
