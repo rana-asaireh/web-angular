@@ -51,9 +51,11 @@ export class JobPostLanguagesKnownFormComponent implements OnChanges {
 	}
 
 	handelLanguagesKnownControl(): void {
-		this.formGroup.removeControl('languagesKnown');
-		this.languagesKnownFormArray = new FormArray([]);
-		this.formGroup.addControl('languagesKnown', this.languagesKnownFormArray);
+		const languagesKnownControl = this.formGroup.controls?.languagesKnown as FormArray;
+		if (!languagesKnownControl) {
+			this.formGroup.addControl('languagesKnown', this.languagesKnownFormArray);
+		}
+		languagesKnownControl?.clear();
 		this.languagesKnownData?.forEach(() => {
 			this.addNewLanguagesKnownForm();
 		});
@@ -77,7 +79,7 @@ export class JobPostLanguagesKnownFormComponent implements OnChanges {
 		this.languagesKnownFormArray.push(new FormGroup(formArrayControls));
 	}
 
-	removeLanguagesKnownForm(targetIndex: number): void {
+	removeLanguagesKnownForm({ targetIndex }: { targetIndex: number }): void {
 		const modal = this.modalService.open(ModalComponent, { centered: true });
 		modal.componentInstance.body = this.translateService.instant('man_power_plan.remove_language_confirmation');
 		modal.componentInstance.header = this.translateService.instant('settings.dropdown_values.delete');

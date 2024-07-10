@@ -1,6 +1,6 @@
 <div class="bg-white primary-border primary-radius light-shadow h-100">
 	<div class="page-head py-3">
-		<h2 class="fs-16 m-0r">{{ 'man_power_plan.languages_known' | translate }}</h2>
+		<h2 class="fs-16 m-0">{{ 'man_power_plan.languages_known' | translate }}</h2>
 	</div>
 	<div>
 		<div class="px-2 py-4">
@@ -23,7 +23,11 @@
 					</div>
 				</div>
 
-				<hyr-button classes="btn-outline-danger" icon="delete" (clicked)="removeLanguagesKnownForm(i)">
+				<hyr-button
+					classes="btn-outline-danger"
+					icon="delete"
+					(clicked)="removeLanguagesKnownForm({ targetIndex: i })"
+				>
 				</hyr-button>
 			</div>
 			<div class="px-3">
@@ -31,8 +35,7 @@
 					[label]="languagesKnownFormArray.length ? 'man_power_plan.add_more' : 'man_power_plan.add'"
 					(clicked)="addNewLanguagesKnownForm()"
 					[disabled]="isDisabled"
-					type="btn-secondary"
-					size="btn-lg"
+					classes="btn-primary btn-lg"
 				>
 				</hyr-button>
 			</div>
