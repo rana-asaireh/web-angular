@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnInit, TemplateRef, ViewChild } from '@angular/core';
+import { AfterViewInit, ChangeDetectorRef, Component, OnInit, TemplateRef, ViewChild } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from '@shared/components/form-inputs/input-base';
@@ -126,6 +126,7 @@ export class SignupFormComponent implements OnInit, AfterViewInit {
 		private translationService: TranslateService,
 		private route: ActivatedRoute,
 		public currentUserService: CurrentUserService,
+		private ref: ChangeDetectorRef,
 	) {}
 
 	ngOnInit(): void {
@@ -182,6 +183,7 @@ export class SignupFormComponent implements OnInit, AfterViewInit {
 		if (this.acceptDataCollectionCheckbox.config) {
 			this.acceptDataCollectionCheckbox.config.labelTemplate = this.CheckboxLabelTemplateRef;
 			this.acceptDataCollectionCheckbox = { ...this.acceptDataCollectionCheckbox };
+			this.ref.detectChanges();
 		}
 	}
 
