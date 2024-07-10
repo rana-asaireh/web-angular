@@ -52,10 +52,11 @@ export class JobPostLanguagesKnownFormComponent implements OnChanges {
 
 	handelLanguagesKnownControl(): void {
 		const languagesKnownControl = this.formGroup.controls?.languagesKnown as FormArray;
-		if (!languagesKnownControl) {
-			this.formGroup.addControl('languagesKnown', this.languagesKnownFormArray);
+		if (languagesKnownControl) {
+			this.formGroup.removeControl('languagesKnown');
 		}
-		languagesKnownControl?.clear();
+		this.languagesKnownFormArray = new FormArray([]);
+		this.formGroup.addControl('languagesKnown', this.languagesKnownFormArray);
 		this.languagesKnownData?.forEach(() => {
 			this.addNewLanguagesKnownForm();
 		});
