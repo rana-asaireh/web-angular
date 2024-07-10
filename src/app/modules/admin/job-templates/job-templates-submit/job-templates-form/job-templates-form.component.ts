@@ -123,18 +123,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 			currentOption: {},
 		},
 	});
-	languages: InputBase<any> = new Dropdown({
-		key: 'languages',
-		value: '',
-		label: 'man_power_plan.languages_known',
-		placeholder: 'job_seeker.select',
-		options: [],
-		config: {
-			isSearchable: true,
-			multiple: true,
-			currentOption: [],
-		},
-	});
+
 	skills: InputBase<any> = new Dropdown({
 		key: 'skills',
 		value: '',
@@ -254,18 +243,6 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 					this.skills,
 				);
 			}
-			if (changes.formValue.currentValue.languages) {
-				this.languages = this.setupCurrentOption(
-					changes.formValue.currentValue.languages.map((language: any, index: number) => {
-						return {
-							id: -1 - index,
-							key: language._id,
-							value: language.job_post,
-						};
-					}),
-					this.languages,
-				);
-			}
 
 			this.orgStructureService.getCurrentUserOrgStructures().subscribe((currentUserOrgStructures: any) => {
 				this.orgStructureList = currentUserOrgStructures?.docs;
@@ -302,7 +279,6 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 		this.formGroup.addControl('title', this.inputsService.generateFormControl(this.title));
 		this.formGroup.addControl('org_structure', this.inputsService.generateFormControl(this.orgStructure));
 		this.formGroup.addControl('minimum_education', this.inputsService.generateFormControl(this.education));
-		this.formGroup.addControl('languages', this.inputsService.generateFormControl(this.languages));
 		this.formGroup.addControl('skills', this.inputsService.generateFormControl(this.skills));
 		this.formGroup.addControl(
 			'years_of_experience_from',
@@ -323,7 +299,6 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 			this.addSalaryScaleLevels(data);
 		});
 		this.getEducationList();
-		this.getLanguageList();
 		this.getSkillList();
 		this.filterByOrg = this.websiteSettings.filter_by_org;
 		this.disableHiringManagersAndApprovers = this.websiteSettings.connect_org_structure_with_job_template;
@@ -367,9 +342,6 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 				salary_scale_units: salaryScaleUnits,
 				...(changes.formValue.currentValue.minimum_education && {
 					minimum_education: changes.formValue.currentValue.minimum_education._id,
-				}),
-				...(changes.formValue.currentValue.languages && {
-					languages: changes.formValue.currentValue.languages.map((language: any) => language._id),
 				}),
 				...(changes.formValue.currentValue.skills && {
 					skills: changes.formValue.currentValue.skills.map((skill: any) => skill._id),
@@ -845,14 +817,6 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 			)
 			.subscribe(data => {
 				this.setupDropDownOptions(data.docs, this.education);
-			});
-	}
-
-	getLanguageList(term = ''): void {
-		this.listService
-			.getList(apiPaths.admin.dropdownValues.languages, { name: term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
-			.subscribe(data => {
-				this.setupDropDownOptions(data.docs, this.languages);
 			});
 	}
 

@@ -44,13 +44,7 @@
 						(dropDownSearch)="getEducationList($event.data.term)"
 					></hyr-form-input>
 				</div>
-				<div class="px-2 w-100 d-block">
-					<hyr-form-input
-						[input]="languages"
-						[form]="formGroup"
-						(dropDownSearch)="getLanguageList($event.data.term)"
-					></hyr-form-input>
-				</div>
+
 				<div class="px-2 w-100 d-block">
 					<hyr-form-input
 						[input]="skills"
@@ -195,6 +189,11 @@
 			</div>
 		</ng-template>
 	</hyr-primary-card-wrapper>
+
+	<div class="w-100">
+		<hyr-job-post-languages-known-form [formGroup]="formGroup" [languagesKnownData]="formValue?.languages">
+		</hyr-job-post-languages-known-form>
+	</div>
 
 	<hyr-primary-card-wrapper class="w-100">
 		<ng-template #headerTemplate>

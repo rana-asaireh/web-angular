@@ -19,7 +19,7 @@ import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dro
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 import { Option as DynamicOption } from '@shared/models/dynamic-input.model';
 
-import { HiringManager, JobPostField, PreferablePopulatedLanguage } from '@shared/models/job-post.model';
+import { HiringManager, JobPostField } from '@shared/models/job-post.model';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { List } from '@shared/models/dropdown-values.model';
 import { LanguagesList } from '@shared/models/languages.model';
@@ -36,7 +36,7 @@ import { JobPostSubmitService } from '../job-post-submit.service';
 import { JobPostFieldService } from '../job-post-field/job-post-field.service';
 import { JobQuestionsService } from '../../../../job-questions-builder/service/job-questions.service';
 import { fromNgbDateToDate, generateDateObject, yearMonthDay } from '@shared/utilities/dates';
-import { JobTemplate, JobTemplates } from '@shared/models/job-template.model';
+import { JobTemplate, JobTemplates, LanguageWithLevel } from '@shared/models/job-template.model';
 import { Approver } from '@shared/models/approver.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
@@ -108,6 +108,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	@Input() selectedInviewsData!: SelectedInviewsData;
 	@Input() isLoading = false;
 	@Input() visibilityFormStatus: { [key: string]: boolean } = {};
+	@Input() languagesKnownData: LanguageWithLevel[] | undefined;
 	@Output() isFullDetailsChanged: EventEmitter<boolean> = new EventEmitter();
 	@Output() nominatedCandidateUpdated = new EventEmitter<any>();
 	@Output() updateOrgStructureList: EventEmitter<OrgStructure[]> = new EventEmitter();
@@ -1559,7 +1560,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			});
 		}
 	}
-	languagesKnownData: PreferablePopulatedLanguage[] | undefined;
 	ngOnChanges(changes: SimpleChanges): void {
 		if (this.visibilityFormStatus) {
 			this.addFormControlToFormGroup({ name: 'job_code', schema: this.jobCode, key: 'job_code' });
@@ -1638,7 +1638,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				this.contratJobTypeId = '';
 			}
 			this.loadJobTypes(1, false, this.contratJobTypeId);
-			this.languagesKnownData = this.jobPost?.preferable?.languages;
 		}
 		if (this.isDisabled && this.suggestedJob === JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION) {
 			this.form?.disable();
