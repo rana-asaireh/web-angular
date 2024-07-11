@@ -44,9 +44,7 @@ export class SkillsLanguagesFormItemComponent implements OnInit {
 				this.total.fill(100);
 				break;
 		}
-		if (this.field?.primaryLabel?.job_seeker) {
-			this.skillTooltipText = this.field.primaryLabel.job_seeker || '';
-		}
+		this.skillTooltipText = this.field?.primaryLabel?.job_seeker || '';
 	}
 
 	translateSkills(): void {
