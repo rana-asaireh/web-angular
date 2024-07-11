@@ -44,6 +44,7 @@ export class CurrentUserService {
 	isDynamicRegistrationForm = false;
 	defaultLanguage = '';
 	websiteSettings!: WebsiteSettings;
+	hostname = window.location.hostname;
 
 	constructor(
 		private localStorageService: LocalStorageService,
@@ -569,11 +570,12 @@ export class CurrentUserService {
 	}
 
 	public pushDataLayer({ event, stack_trace, error_occurred_message }: DataLayer) {
-		const { email, date_of_birth, driving_license, mobile_number, full_name } = this.getUserData()?.user || {};
+		const { email, date_of_birth, driving_license, mobile_number, full_name, _id: userId } =
+			this.getUserData()?.user || {};
 		const manipulatedEmail = email?.replace('@', '_at_');
 		this.gtmService.pushTag({
 			event,
-			user_id: manipulatedEmail,
+			user_id: manipulatedEmail ? `${manipulatedEmail}_${userId}_${this.hostname}` : undefined,
 			user_email: manipulatedEmail,
 			date_of_birth,
 			driving_license,
