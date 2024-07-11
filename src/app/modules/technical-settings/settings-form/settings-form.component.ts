@@ -1202,6 +1202,18 @@ export class SettingsFormComponent implements OnInit {
 			switchSize: 'sm',
 		},
 	};
+	formBuilderEmailTrigger: DynamicInput = {
+		key: 'form_builder_email_trigger',
+		label: 'technical_settings.form_builder_email_trigger',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
 
 	calculateYearsOfExperienceAutomatically: DynamicInput = {
 		key: 'enable_automatic_years_of_experience_calculation',
@@ -1540,6 +1552,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.custom_email_enabled = websiteSettings.custom_email_enabled;
 			formValue.hide_org_easy_offer_approval = websiteSettings.hide_org_easy_offer_approval;
 			formValue.show_switch_design_button = websiteSettings.show_switch_design_button;
+			formValue.form_builder_email_trigger = websiteSettings.form_builder_email_trigger;
 			formValue.microsoft_enabled = !!websiteSettings.microsoft_settings?.enabled;
 			formValue.microsoft_api_link = websiteSettings.microsoft_settings?.required_fields?.api_link;
 			formValue.microsoft_scope = websiteSettings.microsoft_settings?.required_fields?.scope;
@@ -1894,6 +1907,7 @@ export class SettingsFormComponent implements OnInit {
 				custom_email_enabled: this.formGroup.value.custom_email_enabled,
 				hide_org_easy_offer_approval: this.formGroup.value.hide_org_easy_offer_approval,
 				show_switch_design_button: this.formGroup.value.show_switch_design_button,
+				form_builder_email_trigger: this.formGroup.value.form_builder_email_trigger,
 				edit_job_on_request: this.formGroup.value.edit_job_on_request,
 				password_life_time: this.formGroup.value.password_life_time,
 				picture_size: this.formGroup.value.picture_size,

@@ -143,6 +143,7 @@ export interface WebsiteSettings {
 	separate_users_login_enabled: boolean;
 	hide_jobs_status_from_candidate_side: boolean;
 	picture_size: string;
+	form_builder_email_trigger: boolean;
 }
 
 export interface WebsiteSettingsDefaultValues {

@@ -1,5 +1,6 @@
 {
     "technical_settings": {
+        "form_builder_email_trigger" : "Form Builder Email Trigger",
         "hide_jobs_status_from_candidate_side": "Hide Jobs Status from Candidate",
         "picture_size" : "Maximum Picture Upload Size",
         "separate_users_login" : "Enable Separate Login Page For Admins",
