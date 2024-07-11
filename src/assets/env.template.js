@@ -4,6 +4,5 @@
     // Environment variables
     window["env"]["apiUrl"] = "${APIURL}";
     window["env"]["onPrem"] = "${ONPREM}";
-    window["env"]["googleTagId"] = "${googleTagId}";
-    window["env"]["googleAnalyticsId"] = "${googleAnalyticsId}";
+    window["env"]["googleTagManagerId"] = "${googleTagManagerId}";
   })(this);
