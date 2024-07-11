@@ -2,7 +2,6 @@ import { Component, Input, OnInit } from '@angular/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { TranslateService } from '@ngx-translate/core';
 import { Applicant } from '@shared/models/applicant';
-import { StageObj } from '@shared/models/process-logs.model';
 import { Stage } from '@shared/models/stages.model';
 import { isString } from '@shared/utilities/string';
 import { Comment } from '@shared/models/team-feeds.model';
@@ -37,6 +36,7 @@ export class CandidateHistoryItemComponent implements OnInit {
 	}
 
 	translateField(item: any): string {
+		console.log(item);
 		return (
 			item?.translations?.[this.currentLanguage]?.job_post ||
 			item?.translations?.[this.currentLanguage]?.job_seeker ||
@@ -48,20 +48,15 @@ export class CandidateHistoryItemComponent implements OnInit {
 	// to translate the stages name back with stage comments in proccess logs
 	// TODO: to be unify with [HYR-5032] ticket solution
 	translateCommentStageName(): void {
-		this.historyItem.stages = this.historyItem.stages?.map((stage: StageObj) => {
+		this.historyItem.process_logs = this.historyItem.process_logs.map(processLog => {
 			return {
-				...stage,
-				comments: stage.comments?.map(stageComment => {
+				...processLog,
+				comments: processLog.comments.map(stageComment => {
 					return {
 						...stageComment,
-						comment: isString(stageComment?.comment)
-							? stageComment.comment
-							: stageComment?.comment?.map(commentItem => {
-									return (
-										this.getStage(commentItem)?.translations?.[this.currentLanguage].name ||
-										commentItem
-									);
-							  }),
+						comment: stageComment.comment.map(commentItem => {
+							return this.getStage(commentItem)?.translations?.[this.currentLanguage].name || commentItem;
+						}),
 					};
 				}),
 			};
