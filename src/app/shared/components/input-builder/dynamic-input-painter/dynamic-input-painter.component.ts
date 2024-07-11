@@ -46,7 +46,6 @@ export class DynamicInputPainterComponent implements OnChanges {
 	@Input() keyReference: number | undefined;
 	@Input() block = false;
 	@Input() size: formInputSize = 'lg';
-	@Input() dropdownOptions: any[] = [];
 	@Output() dropDownCleared: EventEmitter<any> = new EventEmitter();
 	@Output() dropDownChanged: EventEmitter<any> = new EventEmitter();
 	@Output() dropdownValueAssignedOnLoad = new EventEmitter();

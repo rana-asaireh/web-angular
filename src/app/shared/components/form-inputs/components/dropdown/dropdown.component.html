@@ -64,7 +64,7 @@
 				{{ input.config?.allOption?.label }}
 			</ng-option>
 			<ng-option
-				*ngFor="let option of input.options || dropdownOptions"
+				*ngFor="let option of input.options"
 				[value]="option.key"
 				[disabled]="
 					option.disabled ||
@@ -95,7 +95,7 @@
 			[ngClass]="['select-input-' + size]"
 			[bindLabel]="input?.config?.can_accept_custom_values ? 'value' : 'name'"
 			[bindValue]="input?.config?.can_accept_custom_values ? 'key' : ''"
-			[items]="input.options || tagsList || dropdownOptions"
+			[items]="input.options || tagsList"
 			[formControlName]="input.key"
 			[addTag]="addNewTag.bind(this)"
 			[hideSelected]="true"
@@ -137,7 +137,7 @@
 			[ngClass]="['select-input-' + size]"
 			bindLabel="value"
 			bindValue="key"
-			[items]="input.options || dropdownOptions || []"
+			[items]="input.options || []"
 			[formControlName]="controlName || controlName === 0 ? controlName : input['key']"
 			[multiple]="input?.config?.multiple"
 			[clearable]="input?.config?.canClearAll !== false"
