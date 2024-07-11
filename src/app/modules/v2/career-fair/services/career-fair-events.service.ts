@@ -18,14 +18,14 @@ export class CareerFairEventsService {
 	getAll(params: { [key: string]: string | number }): Observable<CareerFairEventList> {
 		params.sort = 'created_at:-1';
 		const currentLanguage = this.currentUserService.getCurrentLanguage()?.toUpperCase() || LANGUAGE.EN;
+		const registrationLink = `${window.location.origin}${getAlpha()}'/jobs/career-fair-event-registration/'}`;
 		return this.http
 			.get<CareerFairEventList>(apiPaths.careerFairEvents.getAll, { params })
 			.pipe(
 				map((data: CareerFairEventList) => {
 					data.docs.forEach((event: CareerFairEvent) => {
 						this.translateDropdownValues(event, currentLanguage);
-						event.link =
-							window.location.origin + getAlpha() + '/jobs/career-fair-event-registration/' + event._id;
+						event.link = `${registrationLink}${event._id}`;
 					});
 					return data;
 				}),
@@ -33,12 +33,12 @@ export class CareerFairEventsService {
 	}
 
 	getById(id: string, params?: { [key: string]: string | boolean }): Observable<CareerFairEvent> {
+		const registrationLink = `${window.location.origin}${getAlpha()}'/jobs/career-fair-event-registration/'}`;
 		return this.http
 			.get<CareerFairEvent>(apiPaths.careerFairEvents.getById.replace('{id}', id), { params })
 			.pipe(
 				map((data: CareerFairEvent) => {
-					data.link =
-						window.location.origin + getAlpha() + '/jobs/career-fair-event-registration/' + data._id;
+					data.link = `${registrationLink}${data._id}`;
 					this.translateDropdownValues(
 						data,
 						this.currentUserService.getCurrentLanguage()?.toUpperCase() || LANGUAGE.EN,
