@@ -36,7 +36,6 @@ export class CandidateHistoryItemComponent implements OnInit {
 	}
 
 	translateField(item: any): string {
-		console.log(item);
 		return (
 			item?.translations?.[this.currentLanguage]?.job_post ||
 			item?.translations?.[this.currentLanguage]?.job_seeker ||
