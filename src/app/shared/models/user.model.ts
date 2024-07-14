@@ -118,6 +118,10 @@ export interface ConsestUserPravicy {
 	confirmation_date: Date;
 }
 
+export interface ConfirmedUserPravicy {
+	confirmation_date: Date;
+}
+
 export interface CryptoSettings {
 	_id: string;
 	public_key: string;

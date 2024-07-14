@@ -123,7 +123,6 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 			currentOption: {},
 		},
 	});
-
 	skills: InputBase<any> = new Dropdown({
 		key: 'skills',
 		value: '',
