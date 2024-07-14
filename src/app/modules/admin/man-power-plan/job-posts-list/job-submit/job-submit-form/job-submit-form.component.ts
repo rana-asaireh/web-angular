@@ -36,7 +36,7 @@ import { JobPostSubmitService } from '../job-post-submit.service';
 import { JobPostFieldService } from '../job-post-field/job-post-field.service';
 import { JobQuestionsService } from '../../../../job-questions-builder/service/job-questions.service';
 import { fromNgbDateToDate, generateDateObject, yearMonthDay } from '@shared/utilities/dates';
-import { JobTemplate, JobTemplates } from '@shared/models/job-template.model';
+import { JobTemplate, JobTemplates, LanguageWithLevel } from '@shared/models/job-template.model';
 import { Approver } from '@shared/models/approver.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
@@ -108,6 +108,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	@Input() selectedInviewsData!: SelectedInviewsData;
 	@Input() isLoading = false;
 	@Input() visibilityFormStatus: { [key: string]: boolean } = {};
+	@Input() languagesKnownData: LanguageWithLevel[] | undefined;
 	@Output() isFullDetailsChanged: EventEmitter<boolean> = new EventEmitter();
 	@Output() nominatedCandidateUpdated = new EventEmitter<any>();
 	@Output() updateOrgStructureList: EventEmitter<OrgStructure[]> = new EventEmitter();
@@ -672,33 +673,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			lastRequestedPage: 0,
 			lastScroll: 0,
 		},
-		{
-			classes: 'col-md-6 mb-3',
-			key: 'languagesKnown',
-			label: 'languages_known',
-			placeHolder: 'select',
-			// its important to define options here so the field take it when you edit on it
-			options: [],
-			dropDownSearch: (event: any, field: JobPostField) => {
-				field.lastRequestedPage = 0;
-				this.loadLanguages(1, false, event.data.term);
-			},
-			dropdownScrolledToEnd: (field: JobPostField) => {
-				if (field.lastRequestedPage === this.languagesInfo.languageList.nextPage) {
-					return;
-				}
-				if (this.languagesInfo.languageList.nextPage) {
-					field.lastRequestedPage = this.languagesInfo.languageList.nextPage;
-					this.loadLanguages(this.languagesInfo.languageList.nextPage, true, this.languagesInfo.term);
-				}
-			},
-			configs: {
-				multiple: true,
-				isSearchable: true,
-			},
-			lastRequestedPage: 0,
-			lastScroll: 0,
-		},
+
 		{
 			classes: 'col-md-6  col-xl-4 col-xxl-3 mb-3',
 			key: 'visaStatus',
@@ -1090,6 +1065,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		type: INPUT_BUILDER_TYPES.DATE,
 		config: { hideTopLabel: true },
 	};
+
 	dropDownValues = {
 		[DROPDOWN_VALUES.JOBTYPE]: () => {
 			this.loadJobTypes(1, false);
@@ -1516,16 +1492,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 						value: template.minimum_education?.job_post || template.minimum_education?.job_seeker || '',
 					});
 				}
-				const languagesKnown = this.getExtraDetailsFieldSchema('languagesKnown');
-				template.languages?.forEach((language, index) => {
-					if (!languagesKnown?.options?.some(option => option.key === language._id)) {
-						languagesKnown?.options?.unshift({
-							id: -1 - index,
-							key: language._id,
-							value: language.job_post || language.job_seeker,
-						});
-					}
-				});
 				const skills = this.getExtraDetailsFieldSchema('skills');
 				template.skills?.forEach((skill, index) => {
 					if (!skills?.options?.some(option => option.key === skill._id)) {
@@ -1563,7 +1529,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					orgStructure: template.org_structure,
 					salaryScaleLevels,
 					minimumEducation: template.minimum_education ? template.minimum_education?._id : null,
-					languagesKnown: template.languages ? template.languages?.map(language => language._id) : null,
 					skills: template.skills ? template.skills?.map(skill => skill._id) : null,
 					yearsOfExperienceFrom: template.years_of_experience_from,
 					yearsOfExperienceTo: template.years_of_experience_to,
@@ -1586,11 +1551,11 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 						this.assignTemplateOrgStructure(template);
 					});
 				}
+				this.languagesKnownData = template.languages;
 				this.templateChanged.emit(template);
 			});
 		}
 	}
-
 	ngOnChanges(changes: SimpleChanges): void {
 		if (this.visibilityFormStatus) {
 			this.addFormControlToFormGroup({ name: 'job_code', schema: this.jobCode, key: 'job_code' });
