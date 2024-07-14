@@ -124,7 +124,8 @@ export class InterviewItemComponent implements OnInit {
 	msPerDay = 1000 * 60 * 60 * 24;
 	canRequestRefillEvaluations = false;
 	refillReason = '';
-	jobTitle = '';
+	InterviewJobTitle = '';
+
 	constructor(
 		private datePipe: LocalizedDatePipe,
 		public translate: TranslateService,
@@ -160,7 +161,7 @@ export class InterviewItemComponent implements OnInit {
 
 	generateInterviewJobTitle() {
 		const { basic_details, translations } = this.interview?.job_application?.job_post || {};
-		this.jobTitle = translations?.[this.currentUserLanguage]?.title || basic_details?.title;
+		this.InterviewJobTitle = translations?.[this.currentUserLanguage]?.title || basic_details?.title;
 	}
 	loadWebsiteSettings(): void {
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
