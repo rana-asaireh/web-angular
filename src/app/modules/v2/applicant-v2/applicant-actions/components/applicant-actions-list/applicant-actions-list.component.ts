@@ -4,10 +4,10 @@ import {
 	EventEmitter,
 	Input,
 	OnChanges,
+	OnInit,
 	Output,
 	ViewChild,
 	SimpleChanges,
-	OnInit,
 } from '@angular/core';
 import { PermissionsService } from 'src/app/modules/admin/talent-acquisition/services/permissions.service';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
@@ -111,7 +111,6 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 	ngOnInit(): void {
 		this.generateIsAllowedCheck();
 	}
-
 	// to take the changes when some inputs change like in the profile mainly when add to blacklist or remove
 	ngOnChanges(changes: SimpleChanges): void {
 		if (!this.isFirstLoad) {

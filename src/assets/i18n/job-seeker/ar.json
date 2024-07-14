@@ -232,6 +232,8 @@
         "joining_date": "تاريخ الانضمام",
         "joining_date_new": "تاريخ الانضمام:",
         "job_type": "نوع الوظيفة",
+        "withdraw_confirmation_message": "هل أنت متأكد أنك تريد سحب طلب التوظيف الخاص بك ؟",
+        "withdraw_button_title": "سحب طلب التوظيف",
         "account_settings": "إعدادت الحساب",
         "current_password": "كلمة المرور الحالي",
         "new_password": "كلمة المرور الجديدة",
@@ -292,7 +294,6 @@
         "other_information_update_success": "تم تحديث المعلومات الأخرى بنجاح !",
         "candidate_details":"تفاصيل المرشح",
         "create_tags":"انشاء #العلامات",
-        "social_media":"وسائل التواصل الاجتماعي",
         "applied_on":"قدم في",
         "accept":"قبول",
         "reject":"رفض",
@@ -313,7 +314,6 @@
         "month":"شهر",
         "assessment_form":"نموذج الاختبار",
         "fill_assessment_form_tool_tip":"يمكنك تعبئة نموذج الاختبار وقت البدء.",
-        "withdraw_button_title": "سحب طلب الوظيفة",
         "withdraw_confirmation_message_v1": "هل أنت متأكد أنك تريد سحب طلب الوظيفة؟",
         "withdraw_success_message": "تم سحب الطلب !",
         "example_facebook_url":"مثال : https://facebook.com/<<Your Id>>",
@@ -339,6 +339,7 @@
         "accepted_this_interview_v1": "تم قبول هذه المقابلة من قبل {{name}}",
         "rejected_this_interview_v1": "تم رفض هذه المقابلة من قبل {{name}}",
         "accepted_interview_v1": "المقابلة مقبولة",
-        "rejected_interview_v1": "المقابلة مرفوضة"
+        "rejected_interview_v1": "المقابلة مرفوضة",
+        "social_media":"وسائل التواصل الاجتماعي"
     }
 }

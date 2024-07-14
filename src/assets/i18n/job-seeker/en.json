@@ -312,7 +312,6 @@
         "other_information_update_success": "Other Information updated successfully",
         "candidate_details":"Candidate Details",
         "create_tags":"Create #Tags",
-        "social_media":"Social Media",
         "applied_on":"Applied On:",
         "accept":"Accept",
         "reject":"Reject",
@@ -333,10 +332,11 @@
         "name_hint": "Must only contain alphabetical characters, up to one space or hyphens (-)",
         "job_by_title_hint": "Must only contain alphabetical characters, numbers, spaces and hyphens (-)",
         "job_hint": "Must only contain alphabetical characters and numbers",
-        "company_hint": "Must only contain alphabetical characters and numbers",
         "add_new_name_button": "Add New {{name}} Button",
         "add_new_name": "Add New {{name}}",
         "add_new_button_popover_content": "You can Add New {{name}} When You Fill All Required Fields",
-        "summary_update_success": "Summary updated successfully"
+        "summary_update_success": "Summary updated successfully",
+        "company_hint": "Must only contain alphabetical characters and numbers",  
+        "social_media":"Social Media"
     }
 }

@@ -75,6 +75,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 			required: true,
 		},
 	});
+
 	projectLocations: InputBase<string> = new Dropdown({
 		key: 'projectLocations',
 		label: 'settings.stages_builder.project_locations_v1',

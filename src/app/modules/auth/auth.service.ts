@@ -11,6 +11,7 @@ import {
 	UaePassUser,
 	User,
 	UserData,
+	ConfirmedUserPravicy,
 } from '@shared/models/user.model';
 import { ActiveService } from '@shared/models/service-provider.model';
 import { AuthConfig, OAuthService } from 'angular-oauth2-oidc';
@@ -644,6 +645,21 @@ export class AuthService {
 				return userData;
 			}),
 		);
+	}
+
+	confirmUser(): Observable<UserData> {
+		return this.http
+			.post<ConfirmedUserPravicy>(apiPaths.auth.confirmUser, {
+				confirmation_date: yearMonthDay(generateDateObject(new Date())),
+			})
+			.pipe(
+				map((data: ConfirmedUserPravicy) => {
+					const userData = this.currentUserService.getUserData();
+					userData.user.confirmation_date = data.confirmation_date;
+					this.currentUser.setUserData(userData, true);
+					return userData;
+				}),
+			);
 	}
 
 	confirmConsentUser(): Observable<UserData> {
