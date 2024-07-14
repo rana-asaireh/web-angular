@@ -50,10 +50,10 @@ export class CandidateHistoryItemComponent implements OnInit {
 		this.historyItem.process_logs = this.historyItem.process_logs.map(processLog => {
 			return {
 				...processLog,
-				comments: processLog.comments.map(stageComment => {
+				comments: processLog.comments.map(processLogComment => {
 					return {
-						...stageComment,
-						comment: stageComment.comment.map(commentItem => {
+						...processLogComment,
+						comment: processLogComment.comment.map(commentItem => {
 							return this.getStage(commentItem)?.translations?.[this.currentLanguage].name || commentItem;
 						}),
 					};
