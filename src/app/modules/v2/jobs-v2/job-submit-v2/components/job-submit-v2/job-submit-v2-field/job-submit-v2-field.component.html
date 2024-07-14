@@ -3,7 +3,6 @@
 	[formGroup]="form"
 	[renderCountryWithCity]="false"
 	[selectedCountry]="schema.key === 'job_city' ? form?.value?.job_country : ''"
-	[dropdownOptions]="schema.options || []"
 	[disabled]="checkIfDisabled() || schema.config?.isDisabled || false"
 	[ngClass]="schema.fieldClasses || []"
 	(inputIncremented)="actionChanged($event, 'inputIncremented')"

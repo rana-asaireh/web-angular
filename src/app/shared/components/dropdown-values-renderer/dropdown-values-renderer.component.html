@@ -3,7 +3,6 @@
 	[form]="form"
 	[input]="fieldSchema"
 	(dropdownChanged)="dropDownChanged.emit($event)"
-	[dropdownOptions]="fieldSchema.options || []"
 	(dropdownCleared)="dropDownCleared.emit($event)"
 	(dropDownSearch)="loadList($event.data.term)"
 	(dropdownScrolledToEnd)="dropdownScrolledToEnd.emit($event)"
