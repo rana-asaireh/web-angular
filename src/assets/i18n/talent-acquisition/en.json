@@ -659,6 +659,7 @@
         "registration_form_mismatch": "the registration form of this candidate does not match the required registration form for this job, ",
         "languages_mismatch": "this candidate does not have at least one required languages for this job, ",
         "education_level_mismatch": "the education level of this candidate does not match the required education level for this job, ",
+        "languages_level_mismatch": "The language level of the candidate does not match the requirements for this position",
         "by_system": "by the system",
         "system": "System",
         "moved_to_unsuccessful": "Moved by the system to unsuccessful stage",

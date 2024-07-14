@@ -126,6 +126,8 @@ import { WildSliderComponent } from './components/form-inputs/components/wild-sl
 import { PluralTranslatePipe } from './pipes/plural-translate.pipe';
 import { PictureModalComponent } from './components/picture-modal/picture-modal.component';
 import { PdfViewerModule } from 'ng2-pdf-viewer';
+import { JobPostLanguagesKnownFormComponent } from '../modules/admin/man-power-plan/job-posts-list/job-submit/job-post-languages-known-form/job-post-languages-known-form.component';
+import { DynamicInputSchemaFillAnswerPipe } from './pipes/dynamic-Input-schema-fill-answer-pip';
 const components = [
 	InterviewActionDetailsComponent,
 	TextBoxComponent,
@@ -235,6 +237,8 @@ const components = [
 	ReloadModalComponent,
 	HtmlPreviewComponent,
 	WildSliderComponent,
+	JobPostLanguagesKnownFormComponent,
+	DynamicInputSchemaFillAnswerPipe,
 ];
 
 @NgModule({

@@ -5,7 +5,6 @@ import { EducationLevel } from './education-levels.model';
 import { ExperienceLevel } from './experience-levels.model';
 import { FunctionalArea } from './functional-areas.model';
 import { Gender } from './genders.model';
-import { Language } from './languages.model';
 import { MaritalStatus } from './marital.model';
 import { Level } from './org-structure';
 import { Sector } from './sectors.model';
@@ -17,7 +16,7 @@ import { Stage, StageTemplate } from './stages.model';
 import { StatusHistory } from './job-post-item.model';
 import { JobExtraFieldInput } from './job-extra-fields.model';
 import { User } from './user.model';
-import { DropdownItem } from './dropdown-list-item.model';
+import { DropdownItem, DropdownListItem } from './dropdown-list-item.model';
 import { Currency } from './currency.model';
 import { LogoTheme } from './web-site-settings.model';
 import { InviewsJobIds } from './inviews.model';
@@ -95,7 +94,7 @@ export interface ExtraDetails {
 
 export interface Preferable {
 	skills: any[];
-	languages: any[];
+	languages: { language: string; level: string }[];
 	nationalities: any[];
 	visa_status: string;
 	driving_license: boolean;
@@ -293,7 +292,7 @@ export interface ExtraDetailsPopulated {
 export interface PreferablePopulated {
 	driving_license: boolean;
 	skills: Skill[];
-	languages: Language[];
+	languages: PreferablePopulatedLanguage[];
 	nationalities: Country[];
 	_id: string;
 	visa_status: VisaStatus;
@@ -302,6 +301,10 @@ export interface PreferablePopulated {
 	marital_status: MaritalStatus;
 }
 
+export interface PreferablePopulatedLanguage {
+	language: DropdownListItem;
+	level: string;
+}
 export interface SelectionCriteriaPopulated {
 	applicant_location: boolean;
 	age: boolean;

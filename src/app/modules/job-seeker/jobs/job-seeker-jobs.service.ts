@@ -8,7 +8,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { Hit, PublicJobsListElasticResponse } from '@shared/models/elastic.model';
 import { translateDropDownField } from '@shared/utilities/translate-dropdown-fields';
 import { City } from '@shared/models/countries-and-cities.model';
-import { JobPostGETModel, JobPosts } from '@shared/models/job-post.model';
+import { JobPostGETModel, JobPosts, PreferablePopulatedLanguage } from '@shared/models/job-post.model';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { yearMonthDay } from '@shared/utilities/dates';
 import { PluralTranslatePipe } from '@shared/pipes/plural-translate.pipe';
@@ -136,7 +136,7 @@ export class JobSeekerJobsService {
 		} else if (name === 'languages' && preferable?.languages?.length) {
 			this.mainInfoList.push({
 				label: name,
-				value: preferable.languages.map((language: any) => {
+				value: preferable.languages.map(({ language }: PreferablePopulatedLanguage) => {
 					return ` ${language.job_post}`;
 				}),
 			});

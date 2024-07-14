@@ -12,7 +12,6 @@ import { JobQuestionnaireModalComponent } from '../job-questionnaire-modal/job-q
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { Benefit } from '@shared/models/benefits.model';
 import { translateDropDownField } from '@shared/utilities/translate-dropdown-fields';
-import { Language } from '@shared/models/languages.model';
 import { MetaService } from '@shared/services/meta.service';
 import { Title } from '@angular/platform-browser';
 import { TranslateService } from '@ngx-translate/core';
@@ -116,7 +115,7 @@ export class JobDetailsComponent implements OnInit {
 				if (this.currentUserService.getCurrentLanguage() !== LANGUAGE.EN) {
 					Object.values(JOB_DETAILS_FIELDS).map((value: string) => {
 						if (value === JOB_DETAILS_FIELDS.LANGUAGES) {
-							this.jobDetails.preferable.languages.forEach((language: Language) => {
+							this.jobDetails.preferable.languages.forEach(({ language }) => {
 								translateDropDownField(language);
 							});
 						} else if (value === JOB_DETAILS_FIELDS.JOB_CITY) {

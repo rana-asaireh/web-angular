@@ -39,7 +39,7 @@ import { JOB_POST_ITEM_ACTIONS } from '@shared/constants/jobs';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { ReasonInputModalComponent } from '@shared/components/reason-input-modal/reason-input-modal.component';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { JobTemplate } from '@shared/models/job-template.model';
+import { JobTemplate, LanguageWithLevel } from '@shared/models/job-template.model';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { SystemLanguage } from '@shared/models/system-languages.model';
 import { DictionaryLanguagesService } from 'src/app/modules/technical-settings/system-languages/dictionary-languages.service';
@@ -100,6 +100,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 	isInviewsExpired = false;
 	isInviewsSuspended = false;
 	isInviewsInActive = false;
+	languagesKnownData: LanguageWithLevel[] | undefined;
 
 	constructor(
 		public activeModal: NgbActiveModal,
@@ -252,6 +253,10 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 							},
 						);
 						this.hiringManagerComment = response.comment;
+						this.languagesKnownData = this.jobPost?.preferable?.languages?.map(({ language, level }) => ({
+							...language,
+							level,
+						}));
 					},
 					() => {
 						this.isLoading = false;
