@@ -578,7 +578,7 @@ export class ProfileSchemaService {
 							},
 							{
 								key: 'currently_working',
-								label: 'job_seeker.currently_working',
+								label: 'job_seeker.currently_working_v1',
 								type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
 								value: 'false',
 								validations: {
