@@ -22,7 +22,6 @@ import { objectWithoutNullableDataV2 } from '@shared/utilities/object';
 export class JobTemplatesSubmitComponent implements OnInit, AfterViewInit {
 	formGroup: FormGroup = new FormGroup({});
 	id = '';
-	isLoadingData = false;
 	data: any;
 	websiteSettings!: WebsiteSettings;
 	translations = {};
@@ -44,7 +43,9 @@ export class JobTemplatesSubmitComponent implements OnInit, AfterViewInit {
 	) {}
 
 	ngAfterViewInit(): void {
-		this.loadTemplateData();
+		if (this.id) {
+			this.loadTemplateData();
+		}
 	}
 
 	ngOnInit(): void {
@@ -62,19 +63,10 @@ export class JobTemplatesSubmitComponent implements OnInit, AfterViewInit {
 	}
 
 	loadTemplateData(): void {
-		if (this.id) {
-			this.isLoadingData = true;
-			this.templateService.getTemplate(this.id).subscribe(
-				(data: JobTemplate) => {
-					this.isLoadingData = false;
-					this.data = data;
-					this.translations = data.translations;
-				},
-				() => {
-					this.isLoadingData = false;
-				},
-			);
-		}
+		this.templateService.getTemplate(this.id).subscribe((data: JobTemplate) => {
+			this.data = data;
+			this.translations = data.translations;
+		});
 	}
 
 	formSubmitted(event: any): void {
