@@ -255,6 +255,7 @@ export interface BasicDetailsPopulated {
 	final_approvers?: Approver[];
 	requisition_type?: string;
 	applicants_names?: string[];
+	hiringManagers?: string[];
 }
 
 export interface ExtraDetailsPopulated {
