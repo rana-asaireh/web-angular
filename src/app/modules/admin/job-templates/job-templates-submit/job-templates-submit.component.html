@@ -4,7 +4,7 @@
 	</span>
 	<hyr-back></hyr-back>
 </div>
-<div *ngIf="!isLoadingData">
+<div>
 	<hyr-job-templates-form
 		[ngClass]="{ 'd-none': defaultLanguage !== selectedLanguage }"
 		(formSubmitted)="formSubmitted($event)"
