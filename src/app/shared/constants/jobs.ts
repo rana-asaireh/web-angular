@@ -124,7 +124,7 @@ export const APPLICATIONS_SOURCE = {
 	TWITTER: 'twitter',
 	WHATSAPP: 'whatsapp',
 	LINKEDIN: 'linkedin',
-	NUKRI: 'nukri',
+	NAUKRI: 'naukri',
 	EMAIL: 'email',
 };
 export const SOCIAL_BUTTONS_URL = {
