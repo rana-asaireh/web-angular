@@ -353,11 +353,15 @@ export class JobDetailsV2Component implements OnInit {
 		);
 	}
 
+	getJobSource(): string | null {
+		return this.route.snapshot.queryParamMap.get('source');
+	}
+
 	sendApplyRequest(
 		questionnairesAnswers: { _id: string; name: string; questions: DynamicInput[] }[] | null = null,
 	): void {
 		this.isLoading = true;
-		const source = this.route.snapshot.queryParamMap.get('source');
+		const source = this.getJobSource();
 		this.jobSeekerJobsService
 			.applyForJob({
 				job_post: this.jobId,
