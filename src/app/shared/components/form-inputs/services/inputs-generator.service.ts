@@ -48,7 +48,8 @@ export class InputsGeneratorService extends InputBase<string> {
 		return validators;
 	}
 	generateFormControl(input: InputBase<any>, defaultEmptyString = true): FormControl {
-		return new FormControl(input?.value || defaultEmptyString ? '' : undefined, this.generateValidators(input));
+		const value = input?.value || (defaultEmptyString ? '' : undefined);
+		return new FormControl(value, this.generateValidators(input));
 	}
 
 	generateFormArray(input: InputBase<any>): FormArray {
