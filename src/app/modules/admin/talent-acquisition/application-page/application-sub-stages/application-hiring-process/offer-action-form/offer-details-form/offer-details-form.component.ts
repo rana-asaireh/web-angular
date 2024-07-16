@@ -187,7 +187,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	submitted = false;
 	totalBenefitsValue = 0;
 	currentOfferLetter!: any;
-	currentRoutingDoc!: RoutingDoc;
+	currentRoutingDoc?: RoutingDoc;
 	websiteSettings!: WebsiteSettings;
 	tableStyle =
 		'<style>.main-table{font-size:9px; width:100%; border-collapse: collapse; direction : ltr;} .main-table strong{width: 100%} .main-table .cke_show_borders table.cke_show_border > tbody > tr > td{border: 1px solid #DCDBD4;} .main-table th, .main-table td{text-align: center;padding: 0 5px;} .main-table .ltr {text-align: left} .main-table .rtl {text-align: right;font-family: "Loew Next Arabic";} .main-table .arabic-words {text-align: right;font-family: "Loew Next Arabic";} .main-table .english-words {text-align: left} .main-table .ltr * {text-align: left} .main-table .rtl * {text-align: right; font-family: "Loew Next Arabic";} .main-table .arabic-words * {text-align: left} .main-table .english-words * {text-align: right; font-family: "Loew Next Arabic";} .main-table .text-align-center{text-align : center; } .main-table .direction-rtl{direction : rtl; } </style>';
@@ -1040,12 +1040,9 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		const routingDoc = this.routingDocsList?.find((routingDocItem: RoutingDoc) => {
 			return routingDocItem._id === $event.id;
 		});
-		if (routingDoc) {
-			this.currentRoutingDoc = routingDoc;
-			this.routingDocEditorContent =
-				routingDoc?.content?.split('${Logo}').join(`<img src="${this.logoFullPath}" alt="company logo"/>`) ||
-				'';
-		}
+		this.currentRoutingDoc = routingDoc;
+		this.routingDocEditorContent =
+			routingDoc?.content?.split('${Logo}').join(`<img src="${this.logoFullPath}" alt="company logo"/>`) || '';
 		this.resetOfferOnChangeAfterReplacement();
 	}
 
