@@ -1231,6 +1231,18 @@ export class SettingsFormComponent implements OnInit {
 		},
 	};
 
+	hideJobRequestAction: DynamicInput = {
+		key: 'hide_job_request_action',
+		label: 'technical_settings.hide_job_request_action',
+		value: false,
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
 		private technicalSettingsService: TechnicalSettingsService,
@@ -1575,6 +1587,8 @@ export class SettingsFormComponent implements OnInit {
 			formValue.enable_automatic_years_of_experience_calculation =
 				websiteSettings.enable_automatic_years_of_experience_calculation;
 			formValue.hide_jobs_status_from_candidate_side = websiteSettings.hide_jobs_status_from_candidate_side;
+			formValue.hide_job_request_action = websiteSettings.hide_job_request_action;
+
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
 			this.companyDomain = {
@@ -1605,6 +1619,9 @@ export class SettingsFormComponent implements OnInit {
 
 			if (websiteSettings.enable_expired_system) {
 				this.calcExpiredDate({ system_remaining_days: websiteSettings.system_remaining_days });
+			}
+			if (!websiteSettings.hiring_manager_suggesting_job) {
+				this.formGroup.controls?.[this.hideJobRequestAction.key].disable();
 			}
 		});
 	}
@@ -1931,6 +1948,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_automatic_years_of_experience_calculation: this.formGroup.value
 					.enable_automatic_years_of_experience_calculation,
 				hide_jobs_status_from_candidate_side: this.formGroup.value.hide_jobs_status_from_candidate_side,
+				hide_job_request_action: this.formGroup.value.hide_job_request_action,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(() => {
 				// in order to update observable
@@ -2185,5 +2203,12 @@ export class SettingsFormComponent implements OnInit {
 				}
 			})
 			.catch(() => {});
+	}
+
+	hiringManagerSuggestedJobUpdated(): void {
+		const hiringManagerSuggestedJobValue = this.formGroup.getRawValue()?.[this.hiringManagerSuggestedJob.key];
+		const hideJobRequestActionControl = this.formGroup.controls?.[this.hideJobRequestAction.key];
+		hiringManagerSuggestedJobValue ? hideJobRequestActionControl.enable() : hideJobRequestActionControl.disable();
+		hideJobRequestActionControl.patchValue(false);
 	}
 }
