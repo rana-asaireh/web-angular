@@ -125,6 +125,7 @@ export const APPLICATIONS_SOURCE = {
 	WHATSAPP: 'whatsapp',
 	LINKEDIN: 'linkedin',
 	NUKRI: 'nukri',
+	EMAIL: 'email',
 };
 export const SOCIAL_BUTTONS_URL = {
 	FACEBOOK: 'https://www.facebook.com/sharer/sharer.php?u=',
