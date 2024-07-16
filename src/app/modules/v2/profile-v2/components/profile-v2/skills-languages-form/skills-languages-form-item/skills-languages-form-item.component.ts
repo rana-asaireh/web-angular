@@ -24,7 +24,7 @@ export class SkillsLanguagesFormItemComponent implements OnInit {
 	percent = 80;
 	total = [100, 100, 100];
 	rate = 'expert';
-	skillTooltipText = '';
+	skillLabel = '';
 
 	constructor(private currentUserService: CurrentUserService) {}
 
@@ -44,7 +44,7 @@ export class SkillsLanguagesFormItemComponent implements OnInit {
 				this.total.fill(100);
 				break;
 		}
-		this.skillTooltipText = this.field?.primaryLabel?.job_seeker || '';
+		this.setSkillValue();
 	}
 
 	translateSkills(): void {
@@ -54,5 +54,8 @@ export class SkillsLanguagesFormItemComponent implements OnInit {
 			this.field.primaryLabel.job_post =
 				this.field.primaryLabel.translations?.AR?.job_post || this.field.primaryLabel.job_post;
 		}
+	}
+	setSkillValue(): void {
+		this.skillLabel = this.field?.primaryLabel?.job_seeker || '';
 	}
 }
