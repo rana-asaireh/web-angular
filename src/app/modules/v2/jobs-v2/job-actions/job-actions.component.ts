@@ -238,9 +238,7 @@ export class JobActionsComponent implements OnInit {
 		});
 		modalReference.componentInstance.responses = responses;
 		modalReference.result.then(
-			() => {
-				this.clickedAction.emit({ action: 'update' });
-			},
+			() => {},
 			() => {
 				this.clickedAction.emit({ action: 'update' });
 			},

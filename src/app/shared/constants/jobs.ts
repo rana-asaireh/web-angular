@@ -118,3 +118,17 @@ export const SHARED_OFFERS_ACTIONS = {
 	REJECT: 'reject',
 	TEAM_FEEDS: 'team_feeds',
 };
+
+export const APPLICATIONS_SOURCE = {
+	FACEBOOK: 'facebook',
+	TWITTER: 'twitter',
+	WHATSAPP: 'whatsapp',
+	LINKEDIN: 'linkedin',
+	NUKRI: 'nukri',
+};
+export const SOCIAL_BUTTONS_URL = {
+	FACEBOOK: 'https://www.facebook.com/sharer/sharer.php?u=',
+	TWITTER: 'https://x.com/intent/tweet?url=',
+	WHATSAPP: 'https://api.whatsapp.com/send?text=',
+	LINKEDIN: 'https://www.linkedin.com/sharing/share-offsite/?url=',
+};

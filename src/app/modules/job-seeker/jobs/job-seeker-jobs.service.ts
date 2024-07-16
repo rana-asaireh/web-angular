@@ -14,6 +14,7 @@ import { yearMonthDay } from '@shared/utilities/dates';
 import { TranslateService } from '@ngx-translate/core';
 import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
 import { PluralTranslatePipe } from '@shared/pipes/plural-translate.pipe';
+import { apiResponse } from '@shared/models/api-response';
 
 @Injectable({
 	providedIn: 'root',
@@ -96,20 +97,16 @@ export class JobSeekerJobsService {
 	 * apply for job
 	 * @return Observable
 	 */
-	applyForJob(
-		id: string | null,
-		questionnairesAnswers: { _id: string; name: string; questions: DynamicInput[] }[] | null,
-	): Observable<any> {
-		return this.http
-			.post(apiPaths.jobSeeker.applyForJob, {
-				job_post: id,
-				...(questionnairesAnswers && { questionnaires: questionnairesAnswers }),
-			})
-			.pipe(
-				map(details => {
-					return details;
-				}),
-			);
+	applyForJob(data: {
+		job_post: string | null;
+		questionnaires?: { _id: string; name: string; questions: DynamicInput[] }[];
+		source?: string;
+	}): Observable<apiResponse> {
+		return this.http.post(apiPaths.jobSeeker.applyForJob, data).pipe(
+			map(details => {
+				return details;
+			}),
+		);
 	}
 
 	resetMainInfoArray(): void {
