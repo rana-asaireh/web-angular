@@ -1410,6 +1410,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 						value: template.title,
 					};
 				});
+				this.jobTemplates = { ...this.jobTemplates };
 			}
 		});
 	}
