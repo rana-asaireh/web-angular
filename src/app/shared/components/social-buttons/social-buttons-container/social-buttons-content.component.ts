@@ -10,6 +10,7 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { JobPostListService } from '../../../../modules/admin/man-power-plan/job-posts-list/job-post-list.service';
 import { ToastService } from '@shared/services/toast/toast.service';
+import { APPLICATIONS_SOURCE, SOCIAL_BUTTONS_URL } from '@shared/constants/jobs';
 
 @Component({
 	selector: 'hyr-social-buttons-content',
@@ -31,6 +32,8 @@ export class SocialButtonsContentComponent implements OnInit {
 	};
 	isLoggedIn = false;
 	isLoading = false;
+	SOCIAL_BUTTONS_URL = SOCIAL_BUTTONS_URL;
+	APPLICATIONS_SOURCE = APPLICATIONS_SOURCE;
 
 	constructor(
 		private websiteSettingsService: WebsiteSettingsService,
@@ -70,8 +73,8 @@ export class SocialButtonsContentComponent implements OnInit {
 		this.copyLinkInput.answer = [this.url];
 		this.isLoggedIn = this.currentUserService.isCurrentUserLoggedIn();
 	}
-	onSocialIconClicked(href: string): void {
-		window.open(href + this.url, '_blank');
+	onSocialIconClicked({ href, source }: { href: string; source: string }): void {
+		window.open(`${href}${this.url}?source=${source}`, '_blank');
 	}
 	onEmailShareClicked(): void {
 		this.formGroup.markAllAsTouched();
