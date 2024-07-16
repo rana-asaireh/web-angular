@@ -63,7 +63,7 @@ export interface HiringManager {
 export interface Unit {
 	approvers?: any[];
 	hiring_managers?: any[];
-	level?: { name: string; _id: string };
+	level?: UnitLevel | string;
 	parent?: string;
 	name?: string;
 	levels?: Unit[];
@@ -78,6 +78,10 @@ export interface Unit {
 	can_assign_recruiter?: boolean;
 }
 
+export interface UnitLevel {
+	name: string;
+	_id: string;
+}
 export interface UnitModel extends Omit<Unit, 'level'> {
 	level?: string;
 }

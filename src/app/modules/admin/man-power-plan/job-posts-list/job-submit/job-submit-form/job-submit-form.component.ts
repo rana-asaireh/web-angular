@@ -1511,7 +1511,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					(acc: any, current) => {
 						const key = this.jobPostSubmitService.getLevelControlName('salaryScaleLevels', current);
 						const salaryScaleUnit = template.salary_scale_units?.find((unit: Unit) => {
-							return unit.level?._id === current._id;
+							return (unit.level as string) === current._id;
 						});
 						if (salaryScaleUnit) {
 							acc[key] = salaryScaleUnit._id;
@@ -1522,6 +1522,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				);
 				this.addSalaryScaleLevels(this.salaryScaleLevels);
 				this.ref.detectChanges();
+
 				this.form.patchValue({
 					title: template?.translations?.[this.selectedLanguage]?.job_title || template.job_title,
 					jobDescription:
@@ -2621,7 +2622,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				}),
 			});
 			this.salaryScaleLevelsSchemas.push(schema);
-			formGroup[salaryScaleLevelKey] = this.inputsGenerator.generateFormControl(schema);
+			formGroup[salaryScaleLevelKey] = this.inputsGenerator.generateFormControl(schema, false);
 		});
 		const levelsFormControlsGroup = this.fb.group(formGroup);
 		this.form.addControl('salaryScaleLevels', levelsFormControlsGroup);
