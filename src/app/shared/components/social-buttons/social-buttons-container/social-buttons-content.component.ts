@@ -11,6 +11,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { ToastService } from '@shared/services/toast/toast.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { JobPostListService } from 'src/app/modules/admin/man-power-plan/job-posts-list/job-post-list.service';
+import { APPLICATIONS_SOURCE, SOCIAL_BUTTONS_URL } from '@shared/constants/jobs';
 @Component({
 	selector: 'hyr-social-buttons-content',
 	templateUrl: './social-buttons-content.component.html',
@@ -41,6 +42,9 @@ export class SocialButtonsContentComponent implements OnInit {
 		show_gulf_icon: false,
 	};
 	copyLink!: CopyText;
+	SOCIAL_BUTTONS_URL = SOCIAL_BUTTONS_URL;
+	APPLICATIONS_SOURCE = APPLICATIONS_SOURCE;
+
 	constructor(
 		private websiteSettingsService: WebsiteSettingsService,
 		private jobPostListService: JobPostListService,
@@ -80,7 +84,7 @@ export class SocialButtonsContentComponent implements OnInit {
 			);
 	}
 
-	onSocialIconClicked(href: string): void {
-		window.open(href + this.url, '_blank');
+	onSocialIconClicked({ href, source }: { href: string; source: string }): void {
+		window.open(`${href}${this.url}?source=${source}`, '_blank');
 	}
 }

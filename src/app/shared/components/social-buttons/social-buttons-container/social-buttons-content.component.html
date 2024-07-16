@@ -1,25 +1,45 @@
 <div class="d-flex justify-content-center">
 	<a
 		class="btn-link icomoon-facebook fs-40 mr-3 primary-radius d-block overflow-hidden cursor-pointer"
-		(click)="onSocialIconClicked('https://www.facebook.com/sharer/sharer.php?u=')"
+		(click)="
+			onSocialIconClicked({
+				href: SOCIAL_BUTTONS_URL.FACEBOOK,
+				source: APPLICATIONS_SOURCE.FACEBOOK
+			})
+		"
 		[ngbTooltip]="'job_seeker.facebook_url' | translate"
 		*ngIf="socialMediaSettings.show_facebook_icon"
 	></a>
 	<a
 		class="btn-link icomoon-twitter fs-40 mr-3 primary-radius d-block overflow-hidden cursor-pointer"
-		(click)="onSocialIconClicked('https://twitter.com/intent/tweet?url=')"
+		(click)="
+			onSocialIconClicked({
+				href: SOCIAL_BUTTONS_URL.TWITTER,
+				source: APPLICATIONS_SOURCE.TWITTER
+			})
+		"
 		[ngbTooltip]="'job_seeker.twitter_url' | translate"
 		*ngIf="socialMediaSettings.show_twitter_icon"
 	></a>
 	<a
 		class="btn-link icomoon-linkedin fs-40 mr-3 primary-radius d-block overflow-hidden cursor-pointer"
-		(click)="onSocialIconClicked('https://www.linkedin.com/sharing/share-offsite/?url=')"
+		(click)="
+			onSocialIconClicked({
+				href: SOCIAL_BUTTONS_URL.LINKEDIN,
+				source: APPLICATIONS_SOURCE.LINKEDIN
+			})
+		"
 		[ngbTooltip]="'job_seeker.linkedin_url' | translate"
 		*ngIf="socialMediaSettings.show_linkedIn_icon"
 	></a>
 	<a
 		class="btn-link icomoon-whatsapp fs-40 mr-3 primary-radius d-block overflow-hidden cursor-pointer"
-		(click)="onSocialIconClicked('https://api.whatsapp.com/send?text=')"
+		(click)="
+			onSocialIconClicked({
+				href: SOCIAL_BUTTONS_URL.WHATSAPP,
+				source: APPLICATIONS_SOURCE.WHATSAPP
+			})
+		"
 		[ngbTooltip]="'job_seeker.whatsapp_url' | translate"
 		*ngIf="socialMediaSettings.show_whatsapp_icon"
 	></a>

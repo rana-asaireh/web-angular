@@ -89,3 +89,18 @@ export const DASHBOARD_JOB_STATUS = {
 	BALANCE: 'balance',
 	PUBLISHED_ACTIVE: 'published-active',
 };
+
+export const APPLICATIONS_SOURCE = {
+	FACEBOOK: 'facebook',
+	TWITTER: 'twitter',
+	WHATSAPP: 'whatsapp',
+	LINKEDIN: 'linkedin',
+	NAUKRI: 'naukri',
+	EMAIL: 'email',
+};
+export const SOCIAL_BUTTONS_URL = {
+	FACEBOOK: 'https://www.facebook.com/sharer/sharer.php?u=',
+	TWITTER: 'https://x.com/intent/tweet?url=',
+	WHATSAPP: 'https://api.whatsapp.com/send?text=',
+	LINKEDIN: 'https://www.linkedin.com/sharing/share-offsite/?url=',
+};
