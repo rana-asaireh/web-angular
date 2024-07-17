@@ -187,7 +187,11 @@
 
 						<div
 							class="flex-grow-1 px-md-1"
-							*ngIf="!isOfferEditModeActive && editableMode && isMatchedBenefitsClicked"
+							*ngIf="
+								(!isOfferEditModeActive || isOfferEditorEdited) &&
+								editableMode &&
+								isMatchedBenefitsClicked
+							"
 						>
 							<hyr-button
 								label="talent_acquisition.replace_variables_preview"

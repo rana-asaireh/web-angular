@@ -69,7 +69,7 @@ export class EditorComponent implements OnInit, OnChanges {
 				this.generatePageBreaks();
 			});
 		}
-		this.inputChange.next(editor.getData() as string);
+		this.inputChange.next(editor?.getData() as string);
 	}
 
 	generatePageBreaks(): void {

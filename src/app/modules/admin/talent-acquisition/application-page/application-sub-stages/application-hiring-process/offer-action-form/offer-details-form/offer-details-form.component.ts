@@ -88,6 +88,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	@Output() regenerateNewOfferClicked = new EventEmitter<any>();
 	@Output() offerUpdated = new EventEmitter<void>();
 	@ViewChild('benefitsEditor') benefitsEditor: any;
+	isOfferEditorEdited = false;
 	numberOfDecimalDigits!: number;
 	editorConfig = {
 		readOnly: false,
@@ -931,6 +932,25 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 
 		return this.benefitsList;
 	}
+	calculatePercantageIncraeseSalary(offer: string): string {
+		const parser = new DOMParser();
+		const generatedDomElement = parser.parseFromString(offer, 'text/html');
+		// const salaryPercentage = generatedDomElement.getElementById('percentageSalary')
+		// const previousSalary =Number(generatedDomElement.getElementById('previousSalary')?.textContent);
+		// const currentSalary
+		// if(salaryPercentage && !isNaN(previousSalary)){
+		// 	salaryPercentage.textContent=previousSalary parseFloat(String(value)).toFixed(this.numberOfDecimalDigits)
+		// }
+
+		// TODO: the returned value should be always generatedDomElement.head.innerHTML + generatedDomElement.body.innerHTML
+		// Since we styles the offers manually , i can't find a solution to not affect the manual style for old offers.
+		// So i kept the benefits variables as how it was , but any benefit contains words or the old benefits lists will accept the style
+		// for ALL THE OFFER.
+
+		return generatedDomElement.head.innerHTML + generatedDomElement.body.innerHTML;
+
+		return this.benefitsList;
+	}
 	get benefits(): FormControl {
 		return this.formGroup.controls.benefitsInput as FormControl;
 	}
@@ -1113,6 +1133,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 
 	routingDocEditorInputChanged(routingDocEditorContent: string): void {
 		this.routingDocEditorContent = routingDocEditorContent;
+		this.isOfferEditorEdited = true;
 	}
 
 	getMatchedBenefits(): void {
@@ -1120,6 +1141,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	}
 
 	replaceOfferVariablesAndPreview(): void {
+		this.isOfferEditorEdited = false;
 		this.isGenerateChanged.emit({ isOfferEditModeActive: true });
 		this.offerEditorContent = this.replaceOfferVariables(this.offerEditorContent);
 		this.routingDocEditorContent = this.replaceOfferVariables(this.routingDocEditorContent);
