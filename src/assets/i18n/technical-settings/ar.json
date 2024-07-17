@@ -134,6 +134,7 @@
         "default_language": "اللغة الافتراضية",
         "mfa_enable": "تفعيل المصادقة متعددة العوامل",
         "security_settings_v1": "إعدادات الأمان",
+        "privacy_settings": "إعدادات الخصوصية",
         "offer_acceptance_reason_required": "سبب قبول العرض هو حقل اجباري",
         "acceptance_reason_required": "سبب القبول هو حقل اجباري",
         "sharing_settings": "اعدادت المشاركة",

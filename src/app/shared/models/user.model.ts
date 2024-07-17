@@ -59,6 +59,7 @@ export interface User {
 	p_o_box?: string;
 	employer_company?: EmployerCompany;
 	confirmation_date: Date;
+	consent_withdrawal_date: Date;
 }
 export interface UsersList extends PaginatedResponse {
 	docs?: User[];

@@ -18,9 +18,11 @@ export enum MODAL_TYPES {
 export class ModalComponent implements OnInit {
 	@Input() header = '';
 	@Input() body = '';
+	@Input() hint = '';
 	@Input() type: MODAL_TYPES = MODAL_TYPES.CONFIRMATION;
 	@Input() inputs: DynamicInput[] = [];
 	@Input() submitLabel?: string;
+	@Input() closeLabel?: string;
 	@Input() showCancelButton = true;
 	@Input() confirmationType: ModalType = 'danger';
 	@Input() isSubmitButtonShown = true;
@@ -35,6 +37,7 @@ export class ModalComponent implements OnInit {
 		this.modalSchema = {
 			title: this.header || 'others.confirmation',
 			submitLabel: this.submitLabel || 'others.submit',
+			closeLabel: this.closeLabel,
 			type: this.confirmationType,
 			isSubmitButtonShown: this.isSubmitButtonShown,
 		};
