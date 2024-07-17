@@ -200,11 +200,6 @@ export class DropdownComponent implements OnInit, OnChanges {
 		if (!this.input.value && this.input?.config?.isFilterField) {
 			this.form.patchValue({ [this.input.key]: this.input.value });
 		}
-
-		if (this.disabled !== undefined) {
-			this.input.config = { ...this.input.config, isDisabled: this.disabled };
-			this.input = { ...this.input };
-		}
 	}
 
 	get field(): AbstractControl | null {
