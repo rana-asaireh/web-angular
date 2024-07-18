@@ -4,7 +4,7 @@ import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dro
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { ApplicationDetailService } from '../../../../application-detail.service';
 import { TalentAcquisitionService } from '../../../../../services/talent-acquisition.service';
-import { SalaryRange, SalaryRangeUnit, SalaryScaleLevel } from '@shared/models/salary-scale.model';
+import { SalaryRange, SalaryScaleLevel } from '@shared/models/salary-scale.model';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { OfferLetter } from '@shared/models/offer-letter';
 import { Subject } from 'rxjs';
@@ -949,7 +949,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 					name: this.inputsGenerator.generateFormControl(this.salaryScaleLevelInputs),
 				}),
 			);
-			scaleLevel.units.forEach((unit: SalaryRangeUnit) => {
+			scaleLevel.units.forEach(unit => {
 				unit.name = unit.translations?.[currentLanguage]?.name;
 			});
 			const dropDownList = this.talentAcquisitionService.fillDropDownOption(scaleLevel.units);

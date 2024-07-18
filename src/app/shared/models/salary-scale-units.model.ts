@@ -8,9 +8,10 @@ export interface SalaryScaleUnit {
 	name: string;
 	level: string;
 	__v: number;
-	translations?: Translation;
+	translations: Translation;
 	created_at: string;
 	created_by: CreatedBy;
+	parent: string;
 }
 
 export interface SalaryScaleUnitsModel extends PaginatedResponse {

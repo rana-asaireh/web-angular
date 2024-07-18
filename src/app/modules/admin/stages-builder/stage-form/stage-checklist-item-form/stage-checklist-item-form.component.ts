@@ -38,7 +38,7 @@ import { Counter } from '@shared/components/form-inputs/components/counter/count
 import { AlertTemplatesService } from '../../../alert-templates/service/alert-templates.service';
 import { AlertTemplate, AlertTemplatesResponse } from '@shared/models/templates';
 import { EMAIL_ACTION, USER_ACTION } from '@shared/constants/stages';
-import { SalaryRangeUnit, SalaryScaleLevel } from '@shared/models/salary-scale.model';
+import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
@@ -797,7 +797,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 				placeholder: 'others.select',
 				answer: [currentSelectedUnit?._id || ''],
 				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-				options: level.units.map((unit: SalaryRangeUnit) => {
+				options: level.units.map(unit => {
 					return {
 						_id: unit._id,
 						option: unit.name,

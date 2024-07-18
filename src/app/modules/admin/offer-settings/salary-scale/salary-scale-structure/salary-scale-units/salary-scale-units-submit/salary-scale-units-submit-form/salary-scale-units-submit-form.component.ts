@@ -11,6 +11,9 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { UsersService } from 'src/app/modules/admin/users/services/users.service';
 import { User, UsersList } from '@shared/models/user.model';
 import { Observable } from 'rxjs';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
+import { SalaryScaleUnit } from '@shared/models/salary-scale-units.model';
 
 @Component({
 	selector: 'hyr-salary-scale-units-submit-form',
@@ -18,8 +21,8 @@ import { Observable } from 'rxjs';
 	styleUrls: ['./salary-scale-units-submit-form.component.scss'],
 })
 export class SalaryScaleUnitsSubmitFormComponent implements OnChanges, OnInit {
-	@Input() levels: any[] = [];
-	@Input() units: any[] = [];
+	@Input() levels: SalaryScaleLevel[] = [];
+	@Input() units: SalaryScaleUnit[] = [];
 	@Input() selectedUnit: any;
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() availableLanguages: Language[] = [];
@@ -44,15 +47,35 @@ export class SalaryScaleUnitsSubmitFormComponent implements OnChanges, OnInit {
 		},
 	};
 
+	parent: DynamicInput = {
+		key: 'parent',
+		label: 'settings.org_structure.unit.parent',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		options: [],
+		config: {
+			isSearchable: true,
+		},
+	};
+	currentLanguage = '';
+	selectedLevel?: SalaryScaleLevel;
+	selectedLevelId = '';
+
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		private fb: FormBuilder,
 		private usersService: UsersService,
 		private ref: ChangeDetectorRef,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
+		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.fillApproversDropdown();
+		this.handleParentControl();
+		this.parent = {
+			...this.parent,
+			answer: [this.selectedUnit?.paranet?._id || ''],
+		};
 	}
 
 	ngOnChanges(): void {
@@ -101,6 +124,7 @@ export class SalaryScaleUnitsSubmitFormComponent implements OnChanges, OnInit {
 					}),
 				},
 			};
+			this.selectedLevelId = this.selectedUnit.level;
 		}
 	}
 
@@ -154,5 +178,31 @@ export class SalaryScaleUnitsSubmitFormComponent implements OnChanges, OnInit {
 				};
 			});
 		});
+	}
+
+	onLevelChanged($event: any): void {
+		this.selectedLevelId = $event.id;
+		this.handleParentControl();
+	}
+
+	handleParentControl(): void {
+		const selectedLevelIndex = this.levels.findIndex(level => {
+			return level._id === this.selectedLevelId;
+		});
+		this.selectedLevel = this.levels[selectedLevelIndex];
+		if (!this.selectedLevel || this.selectedLevel?.order === 1) {
+			this.parent.options = [];
+			this.formGroup.removeControl('parent');
+		} else {
+			this.formGroup.addControl('parent', new FormControl(''));
+			const selectedLevelParent = this.levels[selectedLevelIndex - 1];
+			this.parent = {
+				...this.parent,
+				options: selectedLevelParent?.units?.map(({ _id, translations }) => ({
+					_id,
+					option: translations?.[this.currentLanguage]?.name || '',
+				})),
+			};
+		}
 	}
 }

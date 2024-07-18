@@ -2,17 +2,24 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable, map } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
-import { SalaryRange, SalaryScaleLevel, SalaryRangeUnit } from '@shared/models/salary-scale.model';
+import { SalaryScaleLevel, SalaryRangePayLoad } from '@shared/models/salary-scale.model';
 import { removeSpaces } from '@shared/utilities/string';
-import { FormControl, FormGroup } from '@angular/forms';
+import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { SalaryScaleUnit } from '@shared/models/salary-scale-units.model';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class SalaryRangeService {
-	constructor(private httpClient: HttpClient, private inputsGenerator: InputsGeneratorService) {}
+	constructor(
+		private httpClient: HttpClient,
+		private inputsGenerator: InputsGeneratorService,
+		private fb: FormBuilder,
+	) {}
 
 	getLevelFormInput(level: SalaryScaleLevel): FormControl {
 		const schema = new Dropdown({
@@ -62,63 +69,11 @@ export class SalaryRangeService {
 		});
 	}
 
-	onLevelChanged({
-		levels,
-		index,
-		levelSchemas,
-		formGroup,
-	}: {
-		levels: SalaryScaleLevel[];
-		levelSchemas: Dropdown<{}>[];
-		formGroup: FormGroup;
-		index: number;
-	}): Dropdown<{}>[] {
-		for (let i = index; i < levels.length - 1; i++) {
-			if (!formGroup.controls[this.getLevelControlName(levels[i])]?.value) {
-				formGroup.controls[this.getLevelControlName(levels[i + 1])]?.reset();
-			}
-			levelSchemas[i + 1] = {
-				...levelSchemas[i + 1],
-				config: {
-					...levelSchemas[i + 1].config,
-					isReadOnly: !formGroup.controls[this.getLevelControlName(levels[i])]?.value,
-				},
-			};
-		}
-
-		return levelSchemas;
-	}
-
-	generateSalaryScaleUnitsFromData({
-		levels,
-		formGroup,
-		levelSchemas,
-		selectedUnits,
-	}: {
-		levels: SalaryScaleLevel[];
-		formGroup: FormGroup;
-		levelSchemas: Dropdown<{}>[];
-		selectedUnits: SalaryRangeUnit[];
-	}): { [key in string]: string } {
-		const formData = {};
-		levels.forEach((level, index) => {
-			formData[this.getLevelControlName(level)] = selectedUnits?.find(unit => unit.level === level._id)?._id;
-			if (
-				formData[this.getLevelControlName(level)] &&
-				levels[index + 1] &&
-				formGroup.controls[this.getLevelControlName(levels[index + 1])]
-			) {
-				(levelSchemas[index + 1].config || {}).isReadOnly = false;
-			}
-		});
-		return formData;
-	}
-
-	createNew(salaryRang: SalaryRange): Observable<any> {
+	createNew(salaryRang: SalaryRangePayLoad): Observable<any> {
 		return this.httpClient.post(`${apiPaths.admin.offerSettings.createSalaryRange}`, salaryRang);
 	}
 
-	update(salaryRang: SalaryRange): Observable<any> {
+	update(salaryRang: SalaryRangePayLoad): Observable<any> {
 		return this.httpClient.put(
 			`${apiPaths.admin.offerSettings.updateSalaryRange.replace('{salary_range_id}', salaryRang._id || '')}`,
 			salaryRang,
@@ -137,5 +92,73 @@ export class SalaryRangeService {
 				return data;
 			}),
 		);
+	}
+
+	generateSalaryScaleLevels({
+		levels,
+		selectedUnits,
+		formGroup,
+		controlName,
+	}: {
+		levels: SalaryScaleLevel[];
+		selectedUnits: SalaryScaleUnit[] | undefined;
+		formGroup: FormGroup;
+		controlName: string;
+	}): DynamicInput[] {
+		const levelInputs: DynamicInput[] = [];
+		let isParentLevelHasValue = false;
+		const formArrayControls = {};
+		formGroup.removeControl(controlName);
+		levels.forEach((level, index) => {
+			const levelKey = this.getLevelControlName(level);
+			const currentLevelValue = selectedUnits?.find(unit => unit.level === level._id)?._id;
+			const canShowCurrentLevelOptions = index === 0 || isParentLevelHasValue;
+			const selectedParentLevelUintId = levelInputs?.[index - 1]?.answer?.[0];
+			const levelUnitOptions: Option[] = level.units
+				.filter(unit => unit.parent === selectedParentLevelUintId || true)
+				.map(unit => ({ _id: unit._id || '', option: unit.name || '', label: unit.name || '' }));
+
+			const schema: DynamicInput = {
+				key: levelKey,
+				label: level.name,
+				searchable: true,
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+				options: levelUnitOptions,
+				answer: canShowCurrentLevelOptions && currentLevelValue ? [currentLevelValue] : [],
+				config: {
+					isReadOnly: !canShowCurrentLevelOptions,
+				},
+				validations: {
+					exists: !index,
+				},
+			};
+			isParentLevelHasValue = canShowCurrentLevelOptions && !!currentLevelValue;
+			levelInputs.push(schema);
+			formArrayControls[levelKey] = [''];
+		});
+		formGroup.addControl(controlName, this.fb.group(formArrayControls));
+
+		return levelInputs;
+	}
+
+	onLevelChanged(event: any, targetIndex: number, levelSchemas: DynamicInput[]): void {
+		if (event?.event?.id) {
+			levelSchemas[targetIndex + 1] = {
+				...levelSchemas[targetIndex + 1],
+				config: {
+					isReadOnly: false,
+				},
+			};
+		} else {
+			for (let index = targetIndex + 1; index < levelSchemas.length; index++) {
+				levelSchemas[index] = {
+					...levelSchemas[index],
+					config: {
+						isReadOnly: true,
+					},
+					answer: [],
+				};
+			}
+		}
 	}
 }
