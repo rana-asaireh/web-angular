@@ -2,6 +2,7 @@
 	<h4>{{ 'job_seeker.withdraw_consent' | translate }}</h4>
 	<hyr-dynamic-input-painter
 		[inputData]="withdrawConsentSwitch"
+		[formGroup]="formGroup"
 		(checkboxUpdated)="updateJobseekerWithdrawalConsent($event)"
 	></hyr-dynamic-input-painter>
 </div>
