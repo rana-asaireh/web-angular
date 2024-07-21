@@ -939,11 +939,20 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		const parser = new DOMParser();
 		const generatedDomElement = parser.parseFromString(offer, 'text/html');
 		const salaryPercentage = generatedDomElement.getElementById('salaryPercentage');
+		const salaryPercentageValue = salaryPercentage?.textContent;
 		const previousSalary = Number(generatedDomElement.getElementById('previousSalary')?.textContent);
 		const totalCurrentSalary = Number(this.totalBenefitsValue);
-		if (salaryPercentage && !isNaN(previousSalary)) {
+		if (salaryPercentage) {
 			salaryPercentage.textContent =
-				parseFloat(String(((totalCurrentSalary - previousSalary) / previousSalary) * 100)).toFixed(2) + '%';
+				!isNaN(previousSalary) && previousSalary > 0
+					? parseFloat(String(((totalCurrentSalary - previousSalary) / previousSalary) * 100)).toFixed(2) +
+					  '%'
+					: //  160 is ascii code for (no space break).
+					  String.fromCharCode(160);
+		}
+		// to avoid scroll issue in ckeditor , in case if there is no edition on previous salary
+		if (salaryPercentageValue === salaryPercentage?.textContent) {
+			return offer;
 		}
 
 		return generatedDomElement.head.innerHTML + generatedDomElement.body.innerHTML;
