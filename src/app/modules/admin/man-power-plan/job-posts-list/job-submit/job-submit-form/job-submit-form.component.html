@@ -56,6 +56,20 @@
 					</div>
 				</div>
 
+				<div *ngIf="visibilityFormStatus?.requisition_type" class="mt-3 border-bottom">
+					<div class="mb-3">
+						<span class="font-weight-bolder text-capitalize ml-3">
+							{{ 'man_power_plan.requisition_type' | translate }}
+						</span>
+						<span [ngbTooltip]="'validation.is_required' | translate" class="text-danger fs-13">*</span>
+					</div>
+					<hyr-job-requisition-form
+						[formGroup]="form"
+						[isJobPostView]="true"
+						[initialValue]="formInitialValue"
+						[disabled]="isDisabled || (isPublish && !canEditOnPublish)"
+					></hyr-job-requisition-form>
+				</div>
 				<!-- ------------------------------------------------------------------------------- -->
 
 				<div
@@ -615,31 +629,6 @@
 	</hyr-primary-card-wrapper>
 
 	<!-- ------------------------------------------------------------------------------- -->
-
-	<hyr-primary-card-wrapper
-		[withH100]="true"
-		[withPadding]="true"
-		*ngIf="isFullDetails && visibilityFormStatus?.requisition_type"
-		class="col-12 col-xl-6 pl-xl-2"
-	>
-		<ng-template #headerTemplate>
-			<div>
-				<span class="font-weight-bolder text-capitalize">
-					{{ 'man_power_plan.requisition_type' | translate }}</span
-				>
-				<span [ngbTooltip]="'validation.is_required' | translate" class="text-danger fs-13">*</span>
-			</div>
-		</ng-template>
-		<ng-template #itemTemplate>
-			<hyr-job-requisition-form
-				[formGroup]="form"
-				[isJobPostView]="true"
-				[initialValue]="formInitialValue"
-				[disabled]="isDisabled || (isPublish && !canEditOnPublish)"
-			></hyr-job-requisition-form>
-		</ng-template>
-	</hyr-primary-card-wrapper>
-
 	<!-- ------------------------------------------------------------------------------- -->
 
 	<hyr-primary-card-wrapper
