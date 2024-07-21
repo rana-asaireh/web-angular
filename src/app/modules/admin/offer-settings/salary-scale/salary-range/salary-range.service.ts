@@ -115,7 +115,7 @@ export class SalaryRangeService {
 			const canShowCurrentLevelOptions = index === 0 || isParentLevelHasValue;
 			const selectedParentLevelUintId = levelInputs?.[index - 1]?.answer?.[0];
 			const levelUnitOptions: Option[] = level.units
-				.filter(unit => unit.parent === selectedParentLevelUintId || true)
+				.filter(unit => unit.parent === selectedParentLevelUintId)
 				.map(unit => ({ _id: unit._id || '', option: unit.name || '', label: unit.name || '' }));
 
 			const schema: DynamicInput = {

@@ -47,15 +47,7 @@ export class SalaryScaleUnitsSubmitFormComponent implements OnChanges, OnInit {
 		},
 	};
 
-	parent: DynamicInput = {
-		key: 'parent',
-		label: 'settings.org_structure.unit.parent',
-		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-		options: [],
-		config: {
-			isSearchable: true,
-		},
-	};
+	parent: DynamicInput | undefined;
 	currentLanguage = '';
 	selectedLevel?: SalaryScaleLevel;
 	selectedLevelId = '';
@@ -71,11 +63,8 @@ export class SalaryScaleUnitsSubmitFormComponent implements OnChanges, OnInit {
 	ngOnInit(): void {
 		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.fillApproversDropdown();
+		this.generateParentInput();
 		this.handleParentControl();
-		this.parent = {
-			...this.parent,
-			answer: [this.selectedUnit?.paranet?._id || ''],
-		};
 	}
 
 	ngOnChanges(): void {
@@ -126,6 +115,19 @@ export class SalaryScaleUnitsSubmitFormComponent implements OnChanges, OnInit {
 			};
 			this.selectedLevelId = this.selectedUnit.level;
 		}
+	}
+
+	generateParentInput(): void {
+		this.parent = {
+			key: 'parent',
+			label: 'settings.org_structure.unit.parent',
+			type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+			options: [],
+			config: {
+				isSearchable: true,
+			},
+			answer: [this.selectedUnit?.parent || ''],
+		};
 	}
 
 	loadApprovers(term?: string): Observable<UsersList> {
@@ -186,6 +188,9 @@ export class SalaryScaleUnitsSubmitFormComponent implements OnChanges, OnInit {
 	}
 
 	handleParentControl(): void {
+		if (!this.parent) {
+			return;
+		}
 		const selectedLevelIndex = this.levels.findIndex(level => {
 			return level._id === this.selectedLevelId;
 		});
@@ -193,16 +198,16 @@ export class SalaryScaleUnitsSubmitFormComponent implements OnChanges, OnInit {
 		if (!this.selectedLevel || this.selectedLevel?.order === 1) {
 			this.parent.options = [];
 			this.formGroup.removeControl('parent');
-		} else {
-			this.formGroup.addControl('parent', new FormControl(''));
-			const selectedLevelParent = this.levels[selectedLevelIndex - 1];
-			this.parent = {
-				...this.parent,
-				options: selectedLevelParent?.units?.map(({ _id, translations }) => ({
-					_id,
-					option: translations?.[this.currentLanguage]?.name || '',
-				})),
-			};
+			return;
 		}
+		this.formGroup.addControl('parent', new FormControl(''));
+		const selectedLevelParent = this.levels[selectedLevelIndex - 1];
+		this.parent = {
+			...this.parent,
+			options: selectedLevelParent?.units?.map(({ _id, translations }) => ({
+				_id,
+				option: translations?.[this.currentLanguage]?.name || '',
+			})),
+		};
 	}
 }
