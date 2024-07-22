@@ -85,6 +85,7 @@ export class SocialButtonsContentComponent implements OnInit {
 	}
 
 	onSocialIconClicked({ href, source }: { href: string; source: string }): void {
-		window.open(`${href}${this.url}?source=${source}`, '_blank');
+		const encodedURL = encodeURIComponent(`${this.url}?source=${source}`);
+		window.open(`${href}${encodedURL}`, '_blank');
 	}
 }
