@@ -99,7 +99,7 @@ export class SalaryRangeService {
 		selectedUnits,
 		formGroup,
 		controlName,
-		editableMode = false,
+		editableMode = true,
 	}: {
 		levels: SalaryScaleLevel[];
 		selectedUnits: SalaryScaleUnit[] | undefined;
@@ -113,11 +113,11 @@ export class SalaryRangeService {
 		formGroup.removeControl(controlName);
 		levels.forEach((level, index) => {
 			const levelKey = this.getLevelControlName(level);
-			const currentLevelValue = selectedUnits?.find(unit => unit.level._id === level._id)?._id;
+			const currentLevelValue = selectedUnits?.find(unit => unit?.level?._id === level._id)?._id;
 			const canShowCurrentLevelOptions = index === 0 || isParentLevelHasValue;
 			const selectedParentLevelUintId = levelInputs?.[index - 1]?.answer?.[0];
 			const levelUnitOptions: Option[] = level.units
-				.filter(unit => unit.parent === selectedParentLevelUintId)
+				.filter(unit => unit.parent === selectedParentLevelUintId || !unit.parent)
 				.map(unit => ({ _id: unit._id || '', option: unit.name || '', label: unit.name || '' }));
 
 			const schema: DynamicInput = {
@@ -153,7 +153,7 @@ export class SalaryRangeService {
 					isReadOnly: false,
 				},
 				options: level.units
-					.filter(unit => unit.parent === value)
+					.filter(unit => unit.parent === value || !unit.parent)
 					.map(unit => ({ _id: unit._id || '', option: unit.name || '', label: unit.name || '' })),
 			};
 		} else {

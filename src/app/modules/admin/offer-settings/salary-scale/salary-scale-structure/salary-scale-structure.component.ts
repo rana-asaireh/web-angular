@@ -13,15 +13,7 @@ import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
 export class SalaryScaleStructureComponent implements OnInit {
 	isLoading = false;
 	alertType = ALERT_TYPES.SUCCESS;
-	salaryScaleLevels: SalaryScaleLevel[] = [
-		{
-			name: '',
-			order: 0,
-			_id: '',
-			deleted: false,
-			units: [],
-		},
-	];
+	salaryScaleLevels: SalaryScaleLevel[] = [];
 
 	constructor(
 		private salaryScaleService: SalaryScaleService,
@@ -35,7 +27,7 @@ export class SalaryScaleStructureComponent implements OnInit {
 
 	getSalaryScalesLevels(): void {
 		this.salaryScaleService.getSalaryScaleLevels().subscribe(
-			(data: SalaryScaleLevel[]) => {
+			data => {
 				this.salaryScaleLevels = data;
 			},
 			() => {},

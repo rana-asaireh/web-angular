@@ -17,15 +17,7 @@ export class SubmitSalaryStructureFormComponent implements OnInit, OnChanges {
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Input() alertType = ALERT_TYPES.SUCCESS;
 	@Input() isLoading = false;
-	@Input() salaryScaleLevels: SalaryScaleLevel[] = [
-		{
-			name: '',
-			order: 0,
-			_id: '',
-			deleted: false,
-			units: [],
-		},
-	];
+	@Input() salaryScaleLevels: SalaryScaleLevel[] = [];
 
 	name: InputBase<string> = new TextBox({
 		key: 'name',

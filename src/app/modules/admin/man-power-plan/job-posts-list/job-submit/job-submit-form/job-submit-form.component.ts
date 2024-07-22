@@ -1462,7 +1462,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				this.jobHiringManagers = template.hiring_managers;
 				const sector = this.getExtraDetailsFieldSchema('sector');
 				const functionalArea = this.getExtraDetailsFieldSchema('functionalArea');
-
+				const salaryScaleUnits = template.salary_scale_units;
 				if (template.sector) {
 					this.selectedInviewsData.sector = template.sector?.inviews_id || '';
 				}
@@ -1504,20 +1504,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 						});
 					}
 				});
-				const salaryScaleLevels = (this.salaryScaleLevels as SalaryScaleLevel[])?.reduce(
-					(acc: any, current) => {
-						const key = this.jobPostSubmitService.getLevelControlName('salaryScaleLevels', current);
-						const salaryScaleUnit = template.salary_scale_units?.find((unit: Unit) => {
-							return unit.level?._id === current._id;
-						});
-						if (salaryScaleUnit) {
-							acc[key] = salaryScaleUnit._id;
-						}
-						return acc;
-					},
-					{},
-				);
-				this.addSalaryScaleLevels(this.salaryScaleLevels, salaryScaleLevels);
+				if (salaryScaleUnits) {
+					this.addSalaryScaleLevels(this.salaryScaleLevels, salaryScaleUnits);
+				}
 				this.ref.detectChanges();
 				this.form.patchValue({
 					title: template?.translations?.[this.selectedLanguage]?.job_title || template.job_title,
@@ -1553,6 +1542,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					});
 				}
 				this.languagesKnownData = template.languages;
+				if (salaryScaleUnits) {
+					this.salaryScaleUnitChanged();
+				}
 				this.templateChanged.emit(template);
 			});
 		}

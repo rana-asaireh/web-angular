@@ -52,7 +52,7 @@ export class SalaryScaleService {
 				map((data: any) => {
 					const currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 					data.docs.forEach((unit: SalaryScaleUnit) => {
-						unit.name = unit?.translations?.[currentLanguage].name || '';
+						unit.name = unit?.translations?.[currentLanguage]?.name || '';
 					});
 					return data;
 				}),

@@ -7,11 +7,11 @@ export interface SalaryScaleUnit {
 	deleted: boolean;
 	_id: string;
 	name: string;
-	level: SalaryScaleLevel;
+	level?: SalaryScaleLevel;
 	translations: Translation;
 	created_at: string;
 	created_by: CreatedBy;
-	parent: string;
+	parent?: string;
 }
 
 export interface SalaryScaleUnitsModel extends PaginatedResponse {

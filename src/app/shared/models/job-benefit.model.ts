@@ -11,16 +11,6 @@ export interface Level {
 	__v: number;
 }
 
-// export interface SalaryScaleUnit {
-// 	_id: string;
-// 	deleted: boolean;
-// 	name: string;
-// 	level: Level;
-// 	parent: string;
-// 	__v: number;
-// 	translations?: Translation;
-// }
-
 export interface City extends DropdownListItem {
 	country: string;
 }

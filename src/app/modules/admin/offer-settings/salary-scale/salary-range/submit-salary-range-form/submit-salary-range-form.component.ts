@@ -92,35 +92,6 @@ export class SubmitSalaryRangeFormComponent implements OnInit, OnChanges {
 			formGroup: this.form,
 			controlName: 'units',
 		});
-		// const levelInputs: DynamicInput[] = [];
-		// let isParentLevelHasValue = false;
-		// this.levels.forEach((level, index) => {
-		// 	const levelKey = this.salaryRangeService.getLevelControlName(level);
-		// 	const currentLevelValue = this.salaryRange?.units.find(unit => unit.level === level._id)?._id;
-		// 	const canShowCurrentLevelOptions = index === 0 || isParentLevelHasValue;
-		// 	const selectedParentLevelUintId = levelInputs?.[index - 1]?.answer?.[0];
-		// 	const levelUnitOptions: Option[] = level.units
-		// 		.filter(unit => unit.parent === selectedParentLevelUintId || true)
-		// 		.map(unit => ({ _id: unit._id || '', option: unit.name || '', label: unit.name || '' }));
-
-		// 	const schema: DynamicInput = {
-		// 		key: levelKey,
-		// 		label: level.name,
-		// 		searchable: true,
-		// 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-		// 		options: levelUnitOptions,
-		// 		answer: canShowCurrentLevelOptions && currentLevelValue ? [currentLevelValue] : [],
-		// 		config: {
-		// 			isReadOnly: !canShowCurrentLevelOptions,
-		// 		},
-		// 		validations: {
-		// 			exists: !index,
-		// 		},
-		// 	};
-		// 	isParentLevelHasValue = canShowCurrentLevelOptions && !!currentLevelValue;
-		// 	levelInputs.push(schema);
-		// });
-		// this.levelSchemas = [...levelInputs];
 	}
 	get salaryScaleLevelsFormGroup(): FormGroup {
 		return this.form.get('units') as FormGroup;

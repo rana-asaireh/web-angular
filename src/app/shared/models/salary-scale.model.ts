@@ -35,7 +35,3 @@ export interface SalaryRangePayLoad {
 	range_to: number;
 	_id?: string;
 }
-
-export interface SalaryRangeUnitJobPost extends Omit<SalaryScaleUnit, 'level'> {
-	level: SalaryRange;
-}

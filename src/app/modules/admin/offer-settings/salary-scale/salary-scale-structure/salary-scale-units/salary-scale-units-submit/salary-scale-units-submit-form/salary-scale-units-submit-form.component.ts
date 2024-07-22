@@ -45,8 +45,7 @@ export class SalaryScaleUnitsSubmitFormComponent implements OnChanges, OnInit {
 			multiple: true,
 		},
 	};
-
-	parent: DynamicInput | undefined;
+	parentInput: DynamicInput | undefined;
 	currentLanguage = '';
 	selectedLevel?: SalaryScaleLevel;
 	selectedLevelId = '';
@@ -117,7 +116,7 @@ export class SalaryScaleUnitsSubmitFormComponent implements OnChanges, OnInit {
 	}
 
 	generateParentInput(): void {
-		this.parent = {
+		this.parentInput = {
 			key: 'parent',
 			label: 'settings.org_structure.unit.parent',
 			type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
@@ -187,7 +186,7 @@ export class SalaryScaleUnitsSubmitFormComponent implements OnChanges, OnInit {
 	}
 
 	handleParentControl(): void {
-		if (!this.parent) {
+		if (!this.parentInput) {
 			return;
 		}
 		const selectedLevelIndex = this.levels.findIndex(level => {
@@ -195,14 +194,14 @@ export class SalaryScaleUnitsSubmitFormComponent implements OnChanges, OnInit {
 		});
 		this.selectedLevel = this.levels[selectedLevelIndex];
 		if (!this.selectedLevel || this.selectedLevel?.order === 1) {
-			this.parent.options = [];
+			this.parentInput.options = [];
 			this.formGroup.removeControl('parent');
 			return;
 		}
 		this.formGroup.addControl('parent', new FormControl(''));
 		const selectedLevelParent = this.levels[selectedLevelIndex - 1];
-		this.parent = {
-			...this.parent,
+		this.parentInput = {
+			...this.parentInput,
 			options: selectedLevelParent?.units?.map(({ _id, translations }) => ({
 				_id,
 				option: translations?.[this.currentLanguage]?.name || '',
