@@ -102,6 +102,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	selectedOfferId = '';
 	selectedRoutingDocId = '';
 	benefitsList = '';
+	parser = new DOMParser();
 
 	preferredCurrency: string = JOB_CURRENCY.SYSTEM_CURRENCY;
 	defaultCurrency!: Currency;
@@ -905,8 +906,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	// format benefit table based on benefit variable
 	formatBenefitsTable(classNames: string[] = []): string {
 		if (classNames.length) {
-			const parser = new DOMParser();
-			const generatedDomElement = parser.parseFromString(this.benefitsList, 'text/html');
+			const generatedDomElement = this.parser.parseFromString(this.benefitsList, 'text/html');
 			classNames.forEach(classname => {
 				const elements = generatedDomElement.body.getElementsByClassName(classname) as any;
 				while (elements.length > 0) {
@@ -932,33 +932,41 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		return this.benefitsList;
 	}
 
-	// this methoh is used to calculate salaryPercentage by finding (reviousSalary id tag and salaryPercentage id tag)
-	// and do the calculation , this sit the result inside salaryPercentage id tag
-
-	calculatePercantageIncraeseSalary(offer: string): string {
-		const parser = new DOMParser();
-		const generatedDomElement = parser.parseFromString(offer, 'text/html');
-		const salaryPercentage = generatedDomElement.getElementById('salaryPercentage');
-		const salaryPercentageValue = salaryPercentage?.textContent;
-		const previousSalary = Number(generatedDomElement.getElementById('previousSalary')?.textContent);
+	// previousSalary , salaryPercentage are used as id tags to calculate salaryPercentage
+	// and do the calculation , then sit the result inside salaryPercentage id tag
+	// this feature is supported only for INMAA client
+	calculatePercantageSalary(offer: string): string {
+		const generatedDomElement = this.parser.parseFromString(offer, 'text/html');
+		const salaryPercentageItem = generatedDomElement.getElementById('salaryPercentage');
+		const previousSalaryItem = generatedDomElement.getElementById('previousSalary');
 		const totalCurrentSalary = Number(this.totalBenefitsValue);
-		if (salaryPercentage) {
-			salaryPercentage.textContent =
-				!isNaN(previousSalary) && previousSalary > 0
-					? parseFloat(String(((totalCurrentSalary - previousSalary) / previousSalary) * 100)).toFixed(2) +
-					  '%'
-					: //  160 is ascii code for (no space break).
-					  String.fromCharCode(160);
+
+		if (!salaryPercentageItem || !previousSalaryItem || !totalCurrentSalary) {
+			return offer;
 		}
+		const salaryPercentageValue = salaryPercentageItem.textContent;
+		const previousSalaryValue = Number(generatedDomElement.getElementById('previousSalary')?.textContent);
+
+		salaryPercentageItem.textContent = this.calculatePercentageIncrease(previousSalaryValue, totalCurrentSalary);
+
 		// to avoid scroll issue in ckeditor , in case if there is no edition on previous salary
-		if (salaryPercentageValue === salaryPercentage?.textContent) {
+		if (salaryPercentageValue === salaryPercentageItem?.textContent) {
 			return offer;
 		}
 
-		return generatedDomElement.head.innerHTML + generatedDomElement.body.innerHTML;
+		return `${generatedDomElement.head.innerHTML}${generatedDomElement.body.innerHTML}`;
 	}
+
 	get benefits(): FormControl {
 		return this.formGroup.controls.benefitsInput as FormControl;
+	}
+
+	calculatePercentageIncrease(previousSalary: number, totalSalary: number): string {
+		const isPreviousSalaryValidPositiveNumber = !isNaN(previousSalary) && previousSalary > 0;
+		return isPreviousSalaryValidPositiveNumber
+			? parseFloat(String(((totalSalary - previousSalary) / previousSalary) * 100)).toFixed(2) + '%'
+			: //  160 is ascii code for (no space break).
+			  String.fromCharCode(160);
 	}
 
 	getSalaryScaleUnits(unitsList: any): void {
@@ -1134,11 +1142,15 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	}
 
 	offerEditorInputChanged(offerEditorContent: string): void {
-		this.offerEditorContent = this.calculatePercantageIncraeseSalary(offerEditorContent);
+		this.offerEditorContent = this.websiteSettings.enable_salary_percentage_calculation
+			? this.calculatePercantageSalary(offerEditorContent)
+			: offerEditorContent;
 	}
 
 	routingDocEditorInputChanged(routingDocEditorContent: string): void {
-		this.routingDocEditorContent = this.calculatePercantageIncraeseSalary(routingDocEditorContent);
+		this.routingDocEditorContent = this.websiteSettings.enable_salary_percentage_calculation
+			? this.calculatePercantageSalary(routingDocEditorContent)
+			: routingDocEditorContent;
 	}
 
 	getMatchedBenefits(): void {

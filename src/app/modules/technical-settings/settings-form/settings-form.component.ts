@@ -1350,6 +1350,18 @@ export class SettingsFormComponent implements OnInit {
 		},
 	};
 
+	enableSalaryPercentageCalculation: DynamicInput = {
+		key: 'enable_salary_percentage_calculation',
+		label: 'technical_settings.enable_salary_percentage_calculation',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+
 	getWebsiteSettings(): void {
 		this.websiteSettingsService.loadWebsiteSettings().subscribe(websiteSettings => {
 			this.websiteSettings = websiteSettings;
@@ -1511,6 +1523,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.enable_automatic_detection_timezone = websiteSettings.enable_automatic_detection_timezone;
 			formValue.stage_templates_enabled = websiteSettings.stage_templates_enabled;
 			formValue.hiring_manager_suggesting_job = websiteSettings.hiring_manager_suggesting_job;
+			formValue.enable_salary_percentage_calculation = websiteSettings.enable_salary_percentage_calculation;
 			formValue.show_job_suggestions = websiteSettings.show_job_suggestions;
 			formValue.evaluation_form_score = websiteSettings.evaluation_form_score;
 			formValue.company_name = websiteSettings.company_name;
@@ -1865,6 +1878,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_automatic_detection_timezone: !!this.formGroup.value.enable_automatic_detection_timezone,
 				stage_templates_enabled: !!this.formGroup.value.stage_templates_enabled,
 				hiring_manager_suggesting_job: !!this.formGroup.value.hiring_manager_suggesting_job,
+				enable_salary_percentage_calculation: !!this.formGroup.value.enable_salary_percentage_calculation,
 				evaluation_form_score: this.formGroup.value.evaluation_form_score + '',
 				company_name: this.formGroup.value.company_name,
 				hide_jobs_from_candidate_side: !!this.formGroup.value.hide_jobs_from_candidate_side,
