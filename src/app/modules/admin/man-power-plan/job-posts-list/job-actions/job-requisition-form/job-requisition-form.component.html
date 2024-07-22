@@ -7,25 +7,23 @@
 </div>
 
 <div *ngIf="isFormControlsCreated">
-	<div>
-		<div [ngClass]="{ 'ml-3 d-flex row-cols-4': isJobPostView }">
-			<hyr-form-input
-				*ngIf="!disabled"
-				[input]="numberOfApplicants"
-				[form]="formGroup"
-				(increment)="addApplicant()"
-				(decrement)="removeLastApplicant()"
-			></hyr-form-input>
-		</div>
+	<div [ngClass]="{ 'ml-3 d-flex row-cols-4': isJobPostView }">
+		<hyr-form-input
+			*ngIf="!disabled"
+			[input]="numberOfApplicants"
+			[form]="formGroup"
+			(increment)="addApplicant()"
+			(decrement)="removeLastApplicant()"
+		></hyr-form-input>
+	</div>
 
-		<div [formGroup]="formGroup" class="mt-3 col-12">
-			<div formArrayName="applicants_names" class="d-flex flex-wrap mx-n2">
-				<div
-					*ngFor="let input of applicantsNamesInputs"
-					class="px-2 col-3 col-12 col-sm-6 col-md-4 col-lg-3 mb-3"
-				>
-					<hyr-form-input [input]="input" [form]="applicantNamesFormGroup"></hyr-form-input>
-				</div>
+	<div [formGroup]="formGroup" class="mt-3 col-12">
+		<div formArrayName="applicants_names" class="d-flex flex-wrap mx-n2">
+			<div
+				*ngFor="let input of applicantsNamesInputs"
+				[ngClass]="[isJobPostView ? 'px-2 col-lg-3 col-12 col-sm-6 col-md-4 mb-3' : ' pr-3 col-12 col-lg-6']"
+			>
+				<hyr-form-input [input]="input" [form]="applicantNamesFormGroup"></hyr-form-input>
 			</div>
 		</div>
 	</div>
