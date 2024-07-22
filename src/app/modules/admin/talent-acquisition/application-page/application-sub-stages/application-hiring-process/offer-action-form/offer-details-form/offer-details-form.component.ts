@@ -935,7 +935,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	// previousSalary , salaryPercentage are used as id tags to calculate salaryPercentage
 	// and do the calculation , then sit the result inside salaryPercentage id tag
 	// this feature is supported only for INMAA client
-	calculatePercantageSalary(offer: string): string {
+	calculatePercantageSalary({ offer }: { offer: string }): string {
 		const generatedDomElement = this.parser.parseFromString(offer, 'text/html');
 		const salaryPercentageItem = generatedDomElement.getElementById('salaryPercentage');
 		const previousSalaryItem = generatedDomElement.getElementById('previousSalary');
@@ -945,7 +945,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			return offer;
 		}
 		const salaryPercentageValue = salaryPercentageItem.textContent;
-		const previousSalaryValue = Number(generatedDomElement.getElementById('previousSalary')?.textContent);
+		const previousSalaryValue = Number(previousSalaryItem.textContent);
 
 		salaryPercentageItem.textContent = this.calculatePercentageIncrease(previousSalaryValue, totalCurrentSalary);
 
@@ -1143,13 +1143,13 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 
 	offerEditorInputChanged(offerEditorContent: string): void {
 		this.offerEditorContent = this.websiteSettings.enable_salary_percentage_calculation
-			? this.calculatePercantageSalary(offerEditorContent)
+			? this.calculatePercantageSalary({ offer: offerEditorContent })
 			: offerEditorContent;
 	}
 
 	routingDocEditorInputChanged(routingDocEditorContent: string): void {
 		this.routingDocEditorContent = this.websiteSettings.enable_salary_percentage_calculation
-			? this.calculatePercantageSalary(routingDocEditorContent)
+			? this.calculatePercantageSalary({ offer: routingDocEditorContent })
 			: routingDocEditorContent;
 	}
 
