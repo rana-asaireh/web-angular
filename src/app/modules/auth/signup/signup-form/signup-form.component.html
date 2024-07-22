@@ -64,20 +64,29 @@
 				<hyr-form-input [input]="confirmPassword" [form]="form" id="confirmPassword" size="lg"></hyr-form-input>
 			</div>
 		</div>
-		<div class="d-flex justify-content-start">
+		<hyr-dynamic-input-painter
+			[inputData]="agreeOfPrivacyPolicyCheckbox"
+			[formGroup]="form"
+			(checkboxUpdated)="checkAcceptTermsValue($event)"
+		></hyr-dynamic-input-painter>
+		<ng-template #CheckboxLabelTemplate>
+			<span class="fs-16 cursor-default"
+				>{{ 'signup.i_agree_to_the' | translate }}
+				<a target="blank" class="mx-1" routerLink="/privacy">{{ 'login.privacy_policy' | translate }}</a
+				>{{ 'login.and' | translate }}
+				<a target="blank" class="mx-1" routerLink="/terms-and-conditions">{{
+					'terms_and_conditions.terms_and_conditions' | translate
+				}}</a>
+				.
+				<span [ngbTooltip]="'validation.is_required' | translate" class="text-danger">*</span>
+			</span>
+		</ng-template>
+		<div class="d-flex justify-content-start mt-2">
 			<hyr-dynamic-input-painter
 				[inputData]="acceptDataCollectionCheckbox"
 				[formGroup]="form"
 				(checkboxUpdated)="checkAcceptTermsValue($event)"
 			></hyr-dynamic-input-painter>
-			<ng-template #CheckboxLabelTemplate>
-				<span class="fs-15 cursor-default"
-					>{{ 'signup.i_agree_to_the_use_of_my_information' | translate }}
-					<a target="blank" class="mx-1" routerLink="/privacy">{{ 'login.privacy_policy' | translate }}</a
-					>{{ 'signup.our_own_v1' | translate }}
-					<span [ngbTooltip]="'validation.is_required' | translate" class="text-danger">*</span>
-				</span>
-			</ng-template>
 		</div>
 		<span class="text-danger fs-11 text-transform-none" *ngIf="errorMsg">{{ errorMsg | translate }}</span>
 		<div class="row mt-4">
