@@ -10,6 +10,7 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { SalaryScaleUnit } from '@shared/models/salary-scale-units.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Injectable({
 	providedIn: 'root',
@@ -19,6 +20,7 @@ export class SalaryRangeService {
 		private httpClient: HttpClient,
 		private inputsGenerator: InputsGeneratorService,
 		private fb: FormBuilder,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	getLevelFormInput(level: SalaryScaleLevel): FormControl {
@@ -107,6 +109,7 @@ export class SalaryRangeService {
 		controlName: string;
 		editableMode?: boolean;
 	}): DynamicInput[] {
+		const currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		const levelInputs: DynamicInput[] = [];
 		let isParentLevelHasValue = false;
 		const formArrayControls = {};
@@ -118,7 +121,12 @@ export class SalaryRangeService {
 			const selectedParentLevelUintId = levelInputs?.[index - 1]?.answer?.[0];
 			const levelUnitOptions: Option[] = level.units
 				.filter(unit => unit.parent === selectedParentLevelUintId || !unit.parent)
-				.map(unit => ({ _id: unit._id || '', option: unit.name || '', label: unit.name || '' }));
+				.map(unit => ({
+					_id: unit._id || '',
+					option: unit.translations?.[currentUserLanguage]?.name || unit.name || '',
+					label: unit.name || '',
+					translations: unit.translations,
+				}));
 
 			const schema: DynamicInput = {
 				key: levelKey,
@@ -144,6 +152,7 @@ export class SalaryRangeService {
 	}
 
 	onLevelChanged(event: any, targetIndex: number, levelSchemas: DynamicInput[], levels: SalaryScaleLevel[]): void {
+		const currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		const value = event?.event?.id;
 		const level = levels?.[targetIndex + 1];
 		if (value) {
@@ -154,7 +163,12 @@ export class SalaryRangeService {
 				},
 				options: level.units
 					.filter(unit => unit.parent === value || !unit.parent)
-					.map(unit => ({ _id: unit._id || '', option: unit.name || '', label: unit.name || '' })),
+					.map(unit => ({
+						_id: unit._id || '',
+						option: unit.translations?.[currentUserLanguage]?.name || unit.name || '',
+						label: unit.name || '',
+						translations: unit.translations,
+					})),
 			};
 		} else {
 			for (let index = targetIndex + 1; index < levelSchemas.length; index++) {
