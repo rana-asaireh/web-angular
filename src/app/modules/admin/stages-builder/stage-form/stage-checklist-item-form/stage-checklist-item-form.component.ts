@@ -790,7 +790,9 @@ export class StageChecklistItemFormComponent implements OnInit {
 	initializeSalaryScaleLevels(): void {
 		const salaryInputs: DynamicInput[] = [];
 		this.salaryScaleLevels.forEach((level: SalaryScaleLevel) => {
-			const currentSelectedUnit = this.itemObject?.salary_scale_units?.find(unit => unit.level._id === level._id);
+			const currentSelectedUnit = this.itemObject?.salary_scale_units?.find(
+				unit => unit?.level?._id === level._id,
+			);
 			salaryInputs.push({
 				key: `salaryScaleUnit${level._id}`,
 				label: level.name,
