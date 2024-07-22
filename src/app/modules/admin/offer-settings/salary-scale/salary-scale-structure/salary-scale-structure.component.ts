@@ -1,9 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { ALERT_TYPES } from '@shared/components/alert/alert.component';
 import { SalaryScaleService } from '../service/salary-scale.service';
-import { ScaleLevel } from '@shared/models/salary-scale';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
+import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
 
 @Component({
 	selector: 'hyr-salary-scale-structure',
@@ -13,11 +13,13 @@ import { ToastService } from '@shared/services/toast/toast.service';
 export class SalaryScaleStructureComponent implements OnInit {
 	isLoading = false;
 	alertType = ALERT_TYPES.SUCCESS;
-	salaryScaleLevels: ScaleLevel[] = [
+	salaryScaleLevels: SalaryScaleLevel[] = [
 		{
 			name: '',
 			order: 0,
 			_id: '',
+			deleted: false,
+			units: [],
 		},
 	];
 
@@ -33,7 +35,7 @@ export class SalaryScaleStructureComponent implements OnInit {
 
 	getSalaryScalesLevels(): void {
 		this.salaryScaleService.getSalaryScaleLevels().subscribe(
-			(data: ScaleLevel[]) => {
+			(data: SalaryScaleLevel[]) => {
 				this.salaryScaleLevels = data;
 			},
 			() => {},

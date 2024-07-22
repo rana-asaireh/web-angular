@@ -5,7 +5,6 @@ export interface SalaryScaleLevel {
 	_id: string;
 	name: string;
 	order: number;
-	__v: number;
 	units: SalaryScaleUnit[];
 }
 

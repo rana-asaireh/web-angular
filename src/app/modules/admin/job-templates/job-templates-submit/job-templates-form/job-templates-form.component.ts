@@ -18,7 +18,6 @@ import { InputBase, Option as BaseOption } from '@shared/components/form-inputs/
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { OrgStructureService } from '../../../org-structure/service/org-structure.service';
 import { JobPostSubmitService } from '../../../man-power-plan/job-posts-list/job-submit/job-post-submit.service';
-import { ScaleLevel } from '@shared/models/salary-scale';
 import { SalaryScaleService } from '../../../offer-settings/salary-scale/service/salary-scale.service';
 import { ListService } from '../../../dropdown-values/list/list.service';
 import { apiPaths } from '@shared/api-paths';
@@ -52,7 +51,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 	label = 'settings.admin.forms.create_to';
 	orgStructureList: any[] = [];
 	selectedOrgStructure: OrgStructure | null = null;
-	salaryScaleLevels: ScaleLevel[] = [];
+	salaryScaleLevels: SalaryScaleLevel[] = [];
 	salaryScaleLevelsSchemas: DynamicInput[] = [];
 	title: InputBase<string> = new TextBox({
 		key: 'title',
@@ -298,7 +297,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 		this.getOrgStructuresList();
 		this.salaryScaleService.getSalaryScaleLevels().subscribe(data => {
 			this.salaryScaleLevels = data;
-			this.addSalaryScaleLevels(data);
+			this.addSalaryScaleLevels();
 		});
 		this.getEducationList();
 		this.getSkillList();
@@ -441,9 +440,9 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 		};
 	}
 
-	addSalaryScaleLevels(salaryScaleLevels: SalaryScaleLevel[]): void {
+	addSalaryScaleLevels(): void {
 		this.salaryScaleLevelsSchemas = this.salaryRangeService.generateSalaryScaleLevels({
-			levels: salaryScaleLevels,
+			levels: this.salaryScaleLevels,
 			selectedUnits: this.formValue.salary_scale_units,
 			formGroup: this.formGroup,
 			controlName: 'salary_scale_units',

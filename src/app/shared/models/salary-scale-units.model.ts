@@ -1,13 +1,13 @@
 import { PaginatedResponse } from '@shared/models/paginated.model';
 import { Translation } from '@shared/models/translations.model';
 import { CreatedBy } from './created-by.model';
+import { SalaryScaleLevel } from './salary-scale.model';
 
 export interface SalaryScaleUnit {
 	deleted: boolean;
 	_id: string;
 	name: string;
-	level: string;
-	__v: number;
+	level: SalaryScaleLevel;
 	translations: Translation;
 	created_at: string;
 	created_by: CreatedBy;

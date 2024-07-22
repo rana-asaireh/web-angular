@@ -4,7 +4,6 @@ import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dro
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { ScaleLevel } from '@shared/models/salary-scale';
 import { Language } from '@shared/models/language';
 import { DynamicInput, SearchEvent } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
@@ -81,7 +80,7 @@ export class SalaryScaleUnitsSubmitFormComponent implements OnChanges, OnInit {
 			),
 		);
 		this.levelsInput.value = this.selectedUnit?.level;
-		this.levelsInput.options = this.levels?.map((level: ScaleLevel, index: number) => {
+		this.levelsInput.options = this.levels?.map((level, index: number) => {
 			return {
 				id: index,
 				key: level._id,

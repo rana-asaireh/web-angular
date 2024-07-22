@@ -99,11 +99,13 @@ export class SalaryRangeService {
 		selectedUnits,
 		formGroup,
 		controlName,
+		editableMode = false,
 	}: {
 		levels: SalaryScaleLevel[];
 		selectedUnits: SalaryScaleUnit[] | undefined;
 		formGroup: FormGroup;
 		controlName: string;
+		editableMode?: boolean;
 	}): DynamicInput[] {
 		const levelInputs: DynamicInput[] = [];
 		let isParentLevelHasValue = false;
@@ -111,7 +113,7 @@ export class SalaryRangeService {
 		formGroup.removeControl(controlName);
 		levels.forEach((level, index) => {
 			const levelKey = this.getLevelControlName(level);
-			const currentLevelValue = selectedUnits?.find(unit => unit.level === level._id)?._id;
+			const currentLevelValue = selectedUnits?.find(unit => unit.level._id === level._id)?._id;
 			const canShowCurrentLevelOptions = index === 0 || isParentLevelHasValue;
 			const selectedParentLevelUintId = levelInputs?.[index - 1]?.answer?.[0];
 			const levelUnitOptions: Option[] = level.units
@@ -126,7 +128,7 @@ export class SalaryRangeService {
 				options: levelUnitOptions,
 				answer: canShowCurrentLevelOptions && currentLevelValue ? [currentLevelValue] : [],
 				config: {
-					isReadOnly: !canShowCurrentLevelOptions,
+					isReadOnly: !editableMode || !canShowCurrentLevelOptions,
 				},
 				validations: {
 					exists: !index,
@@ -141,13 +143,18 @@ export class SalaryRangeService {
 		return levelInputs;
 	}
 
-	onLevelChanged(event: any, targetIndex: number, levelSchemas: DynamicInput[]): void {
-		if (event?.event?.id) {
+	onLevelChanged(event: any, targetIndex: number, levelSchemas: DynamicInput[], levels: SalaryScaleLevel[]): void {
+		const value = event?.event?.id;
+		const level = levels?.[targetIndex + 1];
+		if (value) {
 			levelSchemas[targetIndex + 1] = {
 				...levelSchemas[targetIndex + 1],
 				config: {
 					isReadOnly: false,
 				},
+				options: level.units
+					.filter(unit => unit.parent === value)
+					.map(unit => ({ _id: unit._id || '', option: unit.name || '', label: unit.name || '' })),
 			};
 		} else {
 			for (let index = targetIndex + 1; index < levelSchemas.length; index++) {
@@ -156,6 +163,7 @@ export class SalaryRangeService {
 					config: {
 						isReadOnly: true,
 					},
+
 					answer: [],
 				};
 			}

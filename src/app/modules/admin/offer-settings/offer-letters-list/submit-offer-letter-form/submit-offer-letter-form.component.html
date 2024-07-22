@@ -23,7 +23,9 @@
 					[inputData]="levelSchema"
 					[formGroup]="salaryScaleLevelsFormGroup"
 					class="mb-3 col-12 col-lg-6"
-					(dropDownChanged)="!last && salaryRangeService.onLevelChanged($event, i, salaryScaleLevelsSchemas)"
+					(dropDownChanged)="
+						!last && salaryRangeService.onLevelChanged($event, i, salaryScaleLevelsSchemas, levels)
+					"
 				></hyr-dynamic-input-painter>
 			</div>
 			<div class="my-3">

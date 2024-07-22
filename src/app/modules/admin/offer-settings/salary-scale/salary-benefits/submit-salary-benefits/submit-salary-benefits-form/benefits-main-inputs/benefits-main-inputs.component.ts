@@ -7,7 +7,6 @@ import { CountriesAndCitiesService } from '../../../../../../dropdown-values/cou
 import { BenefitItem } from '@shared/models/job-benefit.model';
 import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
 import { WebsiteSettings, WebsiteSettingsDefaultValues } from '@shared/models/web-site-settings.model';
-import { ScaleLevel } from '@shared/models/salary-scale';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { HIDDEN_FIELDS } from '@shared/constants/general';
@@ -34,7 +33,7 @@ export class BenefitsMainInputsComponent implements OnInit, OnChanges {
 	@Input() atLeastOneUnitRequired = false;
 	@Input() benefitDetails!: BenefitItem;
 	@Input() websiteSettings: WebsiteSettings | undefined;
-	@Input() salaryScaleLevels: ScaleLevel[] = [];
+	@Input() salaryScaleLevels: SalaryScaleLevel[] = [];
 	salaryScaleLevelsSchemas: DynamicInput[] = [];
 	selectedCountryId = '';
 	hiddenFields = HIDDEN_FIELDS;
