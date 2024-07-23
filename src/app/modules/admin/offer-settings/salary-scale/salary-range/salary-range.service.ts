@@ -106,16 +106,16 @@ export class SalaryRangeService {
 		currentUserLanguage: string;
 	}): Option[] {
 		return units
-			.filter(unit => (selectedParentLevelUintId && unit.parent === selectedParentLevelUintId) || !unit.parent)
-			.map(unit => ({
-				_id: unit._id || '',
-				option: unit.translations?.[currentUserLanguage]?.name || unit.name || '',
-				translations: unit.translations,
+			.filter(({ parent }) => (selectedParentLevelUintId && parent === selectedParentLevelUintId) || !parent)
+			.map(({ _id, translations, name }) => ({
+				_id,
+				option: translations?.[currentUserLanguage]?.name || name || '',
+				translations,
 			}));
 	}
 
 	generateLevelInputSchema({
-		level,
+		level: { name, units },
 		selectedParentLevelUintId,
 		currentUserLanguage,
 		canShowCurrentLevelOptions,
@@ -135,13 +135,13 @@ export class SalaryRangeService {
 	}): DynamicInput {
 		return {
 			key: levelKey,
-			label: level.name,
+			label: name,
 			searchable: true,
 			type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 			options:
 				canShowCurrentLevelOptions && editableMode
 					? this.generateLevelUnitInputOptions({
-							units: level.units,
+							units,
 							selectedParentLevelUintId,
 							currentUserLanguage,
 					  })
