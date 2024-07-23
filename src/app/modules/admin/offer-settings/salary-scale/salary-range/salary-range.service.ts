@@ -215,17 +215,22 @@ export class SalaryRangeService {
 					selectedParentLevelUintId,
 					currentUserLanguage,
 				}),
+				answer: [],
 			};
-		} else {
-			for (let index = targetIndex + 1; index < levelSchemas.length; index++) {
-				levelSchemas[index] = {
-					...levelSchemas[index],
-					config: {
-						isReadOnly: true,
-					},
-					answer: [],
-				};
-			}
+		}
+
+		for (
+			let index = selectedParentLevelUintId ? targetIndex + 2 : targetIndex + 1;
+			index < levelSchemas.length;
+			index++
+		) {
+			levelSchemas[index] = {
+				...levelSchemas[index],
+				config: {
+					isReadOnly: true,
+				},
+				answer: [],
+			};
 		}
 	}
 }
