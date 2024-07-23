@@ -118,7 +118,7 @@ export class SalaryScaleUnitsSubmitFormComponent implements OnChanges, OnInit {
 	generateParentInput(): void {
 		this.parentInput = {
 			key: 'parent',
-			label: 'settings.org_structure.unit.parent',
+			label: 'settings.org_structure.unit.parent_v1',
 			type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 			options: [],
 			config: {

@@ -96,6 +96,66 @@ export class SalaryRangeService {
 		);
 	}
 
+	generateLevelUnitInputOptions({
+		units,
+		selectedParentLevelUintId,
+		currentUserLanguage,
+	}: {
+		units: SalaryScaleUnit[];
+		selectedParentLevelUintId: string | undefined;
+		currentUserLanguage: string;
+	}): Option[] {
+		return units
+			.filter(unit => (selectedParentLevelUintId && unit.parent === selectedParentLevelUintId) || !unit.parent)
+			.map(unit => ({
+				_id: unit._id || '',
+				option: unit.translations?.[currentUserLanguage]?.name || unit.name || '',
+				translations: unit.translations,
+			}));
+	}
+
+	generateLevelInputSchema({
+		level,
+		selectedParentLevelUintId,
+		currentUserLanguage,
+		canShowCurrentLevelOptions,
+		currentLevelValue,
+		exists,
+		editableMode,
+		levelKey,
+	}: {
+		level: SalaryScaleLevel;
+		selectedParentLevelUintId: string | undefined;
+		currentUserLanguage: string;
+		canShowCurrentLevelOptions: boolean;
+		currentLevelValue: string | undefined;
+		exists: boolean;
+		editableMode: boolean;
+		levelKey: string;
+	}): DynamicInput {
+		return {
+			key: levelKey,
+			label: level.name,
+			searchable: true,
+			type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+			options:
+				canShowCurrentLevelOptions && editableMode
+					? this.generateLevelUnitInputOptions({
+							units: level.units,
+							selectedParentLevelUintId,
+							currentUserLanguage,
+					  })
+					: [],
+			answer: canShowCurrentLevelOptions && currentLevelValue ? [currentLevelValue] : [],
+			config: {
+				isReadOnly: !editableMode || !canShowCurrentLevelOptions,
+			},
+			validations: {
+				exists,
+			},
+		};
+	}
+
 	generateSalaryScaleLevels({
 		levels,
 		selectedUnits,
@@ -114,61 +174,47 @@ export class SalaryRangeService {
 		let isParentLevelHasValue = false;
 		const formArrayControls = {};
 		formGroup?.removeControl(controlName);
+
 		levels.forEach((level, index) => {
 			const levelKey = this.getLevelControlName(level);
 			const currentLevelValue = selectedUnits?.find(unit => unit?.level?._id === level._id)?._id;
 			const canShowCurrentLevelOptions = index === 0 || isParentLevelHasValue;
 			const selectedParentLevelUintId = levelInputs?.[index - 1]?.answer?.[0];
-			const levelUnitOptions: Option[] = level.units
-				.filter(unit => unit.parent === selectedParentLevelUintId || !unit.parent)
-				.map(unit => ({
-					_id: unit._id || '',
-					option: unit.translations?.[currentUserLanguage]?.name || unit.name || '',
-					label: unit.name || '',
-					translations: unit.translations,
-				}));
-
-			const schema: DynamicInput = {
-				key: levelKey,
-				label: level.name,
-				searchable: true,
-				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-				options: levelUnitOptions,
-				answer: canShowCurrentLevelOptions && currentLevelValue ? [currentLevelValue] : [],
-				config: {
-					isReadOnly: !editableMode || !canShowCurrentLevelOptions,
-				},
-				validations: {
-					exists: !index,
-				},
-			};
 			isParentLevelHasValue = canShowCurrentLevelOptions && !!currentLevelValue;
-			levelInputs.push(schema);
+			levelInputs.push(
+				this.generateLevelInputSchema({
+					level,
+					selectedParentLevelUintId,
+					currentUserLanguage,
+					canShowCurrentLevelOptions,
+					currentLevelValue,
+					exists: !index,
+					editableMode,
+					levelKey,
+				}),
+			);
 			formArrayControls[levelKey] = [''];
 		});
-		formGroup?.addControl(controlName, this.fb.group(formArrayControls));
 
+		formGroup?.addControl(controlName, this.fb.group(formArrayControls));
 		return levelInputs;
 	}
 
 	onLevelChanged(event: any, targetIndex: number, levelSchemas: DynamicInput[], levels: SalaryScaleLevel[]): void {
 		const currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
-		const value = event?.event?.id;
+		const selectedParentLevelUintId = event?.event?.id;
 		const level = levels?.[targetIndex + 1];
-		if (value) {
+		if (selectedParentLevelUintId) {
 			levelSchemas[targetIndex + 1] = {
 				...levelSchemas[targetIndex + 1],
 				config: {
 					isReadOnly: false,
 				},
-				options: level.units
-					.filter(unit => unit.parent === value || !unit.parent)
-					.map(unit => ({
-						_id: unit._id || '',
-						option: unit.translations?.[currentUserLanguage]?.name || unit.name || '',
-						label: unit.name || '',
-						translations: unit.translations,
-					})),
+				options: this.generateLevelUnitInputOptions({
+					units: level.units,
+					selectedParentLevelUintId,
+					currentUserLanguage,
+				}),
 			};
 		} else {
 			for (let index = targetIndex + 1; index < levelSchemas.length; index++) {
@@ -177,7 +223,6 @@ export class SalaryRangeService {
 					config: {
 						isReadOnly: true,
 					},
-
 					answer: [],
 				};
 			}
