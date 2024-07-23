@@ -14,13 +14,13 @@
             "Asia/Kolkata" : "Asia/New Delhi",
             "Asia/Calcutta" : "Asia/New Delhi",
             "Asia/Seoul" : "Asia/Seoul",
-            "North America/Mexico City":"North America/Mexico City",
+            "America/Mexico_City:":"North America/Mexico City",
             "Africa/Algiers":"Africa/Algiers",
             "Asia/Doha":"Asia/Doha",
             "Asia/Muscat":"Asia/Muscat",
             "Asia/Bangkok":"Asia/Bangkok",
             "Asia/Jakarta":"Asia/Jakarta",
-            "Asia/Kuala Lumpur":"Asia/Kuala Lumpur"
+            "Asia/Singapore":"Asia/Kuala Lumpur"
         },
         "suggested_dates":"Added suggested dates"
     }

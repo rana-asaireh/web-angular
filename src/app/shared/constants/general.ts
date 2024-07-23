@@ -100,13 +100,13 @@ export const TIME_ZONES: TimeZones = {
 	'America/New_York': -5,
 	'Asia/Kolkata': '5:30',
 	'Asia/Seoul': 9,
-	'North America/Mexico City ': -6,
+	'America/Mexico_City': -6,
 	'Africa/Algiers': 1,
 	'Asia/Doha': 3,
 	'Asia/Muscat': 4,
 	'Asia/Bangkok': 7,
 	'Asia/Jakarta': 7,
-	'Asia/Kuala Lumpur': 8,
+	'Asia/Singapore': 8,
 };
 
 export const SERVICE_PROVIDER_GROUPS = {

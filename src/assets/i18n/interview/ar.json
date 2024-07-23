@@ -14,13 +14,13 @@
             "Asia/Kolkata" : "آسيا/ نيودلهي",
             "Asia/Calcutta" : "آسيا/ نيودلهي",
             "Asia/Seoul" : "آسيا/ سيول",
-            "North America/Mexico City":"أمريكا الشمالية/مدينة المكسيك",
+            "America/Mexico_City:":"أمريكا الشمالية/مدينة المكسيك",
             "Africa/Algiers":"إفريقيا/الجزائر",
             "Asia/Doha":"آسيا/الدوحة",
             "Asia/Muscat":"آسيا/مسقط",
             "Asia/Bangkok":"آسيا/بانكوك",
             "Asia/Jakarta":"آسيا/جاكرتا",
-            "Asia/Kuala Lumpur":"آسيا/كوالالمبور"
+            "Asia/Singapore":"آسيا/كوالالمبور"
         },
         "suggested_dates":"تم اضافة تواريخ مقترحة"
     }
