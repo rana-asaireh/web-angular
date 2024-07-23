@@ -72,13 +72,13 @@
 		<ng-template #CheckboxLabelTemplate>
 			<span class="fs-16 cursor-default"
 				>{{ 'signup.i_agree_to_the' | translate }}
-				<a target="blank" class="mx-1" routerLink="/privacy">{{ 'login.privacy_policy' | translate }}</a
+				<a target="blank" class="mr-1" routerLink="/privacy">{{ 'login.privacy_policy' | translate }}</a
 				>{{ 'login.and' | translate }}
-				<a target="blank" class="mx-1" routerLink="/terms-and-conditions">{{
+				<a target="blank" routerLink="/terms-and-conditions">{{
 					'terms_and_conditions.terms_and_conditions' | translate
 				}}</a>
 				.
-				<span [ngbTooltip]="'validation.is_required' | translate" class="text-danger">*</span>
+				<span [ngbTooltip]="'validation.is_required' | translate" class="text-danger fs-13">*</span>
 			</span>
 		</ng-template>
 		<div class="d-flex justify-content-start mt-2">
