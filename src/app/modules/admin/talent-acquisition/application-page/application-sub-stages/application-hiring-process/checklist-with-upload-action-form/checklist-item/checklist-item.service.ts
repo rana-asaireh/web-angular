@@ -80,7 +80,7 @@ export class ChecklistItemService {
 					jobPost?.extra_details.salary_scale_units?.filter(unit =>
 						item.salary_scale_units?.some(
 							unitItem =>
-								unitItem?.level?._id === (unit?.level?._id || unit.level) && unitItem._id === unit._id,
+								unitItem?.level === (unit?.level?._id || unit.level) && unitItem._id === unit._id,
 						),
 					)?.length)
 		) {
