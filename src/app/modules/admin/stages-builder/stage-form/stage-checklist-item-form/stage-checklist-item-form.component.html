@@ -78,12 +78,21 @@
 				>
 				<div class="d-flex flex-wrap w-100">
 					<div
-						*ngFor="let salaryScaleLevelsInput of salaryScaleLevelsInputs; let i = index"
+						*ngFor="let salaryScaleLevelsInput of salaryScaleLevelsInputs; let i = index; let last = last"
 						class="col-12 col-lg-4 my-2"
 					>
 						<hyr-dynamic-input-painter
 							[inputData]="salaryScaleLevelsInput"
-							[formGroup]="form"
+							[formGroup]="salaryScaleLevelsFormGroup"
+							(dropDownChanged)="
+								!last &&
+									salaryRangeService.onLevelChanged(
+										$event,
+										i,
+										salaryScaleLevelsInputs,
+										salaryScaleLevels
+									)
+							"
 						></hyr-dynamic-input-painter>
 					</div>
 				</div>

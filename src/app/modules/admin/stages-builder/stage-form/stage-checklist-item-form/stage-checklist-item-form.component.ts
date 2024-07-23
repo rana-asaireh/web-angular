@@ -40,6 +40,7 @@ import { AlertTemplate, AlertTemplatesResponse } from '@shared/models/templates'
 import { EMAIL_ACTION, USER_ACTION } from '@shared/constants/stages';
 import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { SalaryRangeService } from '../../../offer-settings/salary-scale/salary-range/salary-range.service';
 
 @Component({
 	selector: 'hyr-stage-checklist-item-form',
@@ -434,6 +435,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 		private ref: ChangeDetectorRef,
 		private alertTemplatesService: AlertTemplatesService,
 		private currentUserService: CurrentUserService,
+		public salaryRangeService: SalaryRangeService,
 	) {}
 
 	ngOnInit(): void {
@@ -788,36 +790,16 @@ export class StageChecklistItemFormComponent implements OnInit {
 	}
 
 	initializeSalaryScaleLevels(): void {
-		const salaryInputs: DynamicInput[] = [];
-		this.salaryScaleLevels.forEach((level: SalaryScaleLevel) => {
-			const currentSelectedUnit = this.itemObject?.salary_scale_units?.find(
-				unit => unit?.level?._id === level._id,
-			);
-			salaryInputs.push({
-				key: `salaryScaleUnit${level._id}`,
-				label: level.name,
-				placeholder: 'others.select',
-				answer: [currentSelectedUnit?._id || ''],
-				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-				options: level.units.map(unit => {
-					return {
-						_id: unit._id,
-						option: unit.name,
-					};
-				}),
-				config: {
-					isSearchable: true,
-					currentOption: currentSelectedUnit
-						? {
-								id: 0,
-								key: currentSelectedUnit._id,
-								value: currentSelectedUnit.translations?.[this.currentLanguage]?.name,
-						  }
-						: [],
-				},
-			});
+		this.salaryScaleLevelsInputs = this.salaryRangeService.generateSalaryScaleLevels({
+			levels: this.salaryScaleLevels,
+			selectedUnits: this.itemObject?.salary_scale_units,
+			formGroup: this.form,
+			controlName: 'salary_scale_units',
 		});
-		this.salaryScaleLevelsInputs = salaryInputs;
+	}
+
+	get salaryScaleLevelsFormGroup(): FormGroup {
+		return this.form?.get('salary_scale_units') as FormGroup;
 	}
 
 	documentUploadUpdated($event: any): void {
@@ -1147,9 +1129,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 				level2_incharge: formValue.level2_incharge,
 				custom_emails: this.prepareCustomEmails(),
 				is_exportable: !!formValue.is_exportable,
-				salary_scale_units: this.salaryScaleLevels
-					.filter(level => formValue[`salaryScaleUnit${level._id}`])
-					.map(level => formValue[`salaryScaleUnit${level._id}`]),
+				salary_scale_units: Object.values(formValue.salary_scale_units).filter(unit => unit),
 				is_sensitive_data: !!formValue.is_sensitive_data,
 			});
 		}

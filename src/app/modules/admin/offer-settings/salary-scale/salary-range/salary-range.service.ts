@@ -105,7 +105,7 @@ export class SalaryRangeService {
 	}: {
 		levels: SalaryScaleLevel[];
 		selectedUnits: SalaryScaleUnit[] | undefined;
-		formGroup: FormGroup;
+		formGroup: FormGroup | null;
 		controlName: string;
 		editableMode?: boolean;
 	}): DynamicInput[] {
@@ -113,7 +113,7 @@ export class SalaryRangeService {
 		const levelInputs: DynamicInput[] = [];
 		let isParentLevelHasValue = false;
 		const formArrayControls = {};
-		formGroup.removeControl(controlName);
+		formGroup?.removeControl(controlName);
 		levels.forEach((level, index) => {
 			const levelKey = this.getLevelControlName(level);
 			const currentLevelValue = selectedUnits?.find(unit => unit?.level?._id === level._id)?._id;
@@ -146,7 +146,7 @@ export class SalaryRangeService {
 			levelInputs.push(schema);
 			formArrayControls[levelKey] = [''];
 		});
-		formGroup.addControl(controlName, this.fb.group(formArrayControls));
+		formGroup?.addControl(controlName, this.fb.group(formArrayControls));
 
 		return levelInputs;
 	}
