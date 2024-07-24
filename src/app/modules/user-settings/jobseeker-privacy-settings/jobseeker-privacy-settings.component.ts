@@ -1,4 +1,4 @@
-import { AfterViewInit, Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
@@ -13,7 +13,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 	templateUrl: './jobseeker-privacy-settings.component.html',
 	styleUrls: ['./jobseeker-privacy-settings.component.scss'],
 })
-export class JobseekerPrivacySettingsComponent implements AfterViewInit {
+export class JobseekerPrivacySettingsComponent implements OnInit {
 	formGroup: FormGroup = new FormGroup({});
 	isLoading = false;
 	withdrawConsentSwitch: DynamicInput = {
@@ -30,10 +30,11 @@ export class JobseekerPrivacySettingsComponent implements AfterViewInit {
 		private currentUserService: CurrentUserService,
 	) {}
 
-	ngAfterViewInit(): void {
-		this.formGroup
-			.get('consent_withdrawal')
-			?.patchValue(!!this.currentUserService?.getUserData()?.user?.consent_withdrawal_date);
+	ngOnInit(): void {
+		this.withdrawConsentSwitch = {
+			...this.withdrawConsentSwitch,
+			value: !!this.currentUserService?.getUserData()?.user?.consent_withdrawal_date,
+		};
 	}
 
 	updateJobseekerWithdrawalConsent(event: { event: { control: FormControl } }): void {
