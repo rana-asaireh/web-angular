@@ -295,10 +295,6 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 		this.getFunctionalAreasList();
 		this.getSectorsList();
 		this.getOrgStructuresList();
-		this.salaryScaleService.getSalaryScaleLevels().subscribe(data => {
-			this.salaryScaleLevels = data;
-			this.addSalaryScaleLevels();
-		});
 		this.getEducationList();
 		this.getSkillList();
 		this.filterByOrg = this.websiteSettings.filter_by_org;
@@ -406,6 +402,10 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 				hiring_managers: hiringManagers,
 				approvers,
 			});
+			this.salaryScaleService.getSalaryScaleLevels().subscribe(data => {
+				this.salaryScaleLevels = data;
+				this.addSalaryScaleLevels();
+			});
 		});
 	}
 
@@ -443,7 +443,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 	addSalaryScaleLevels(): void {
 		this.salaryScaleLevelsSchemas = this.salaryRangeService.generateSalaryScaleLevels({
 			levels: this.salaryScaleLevels,
-			selectedUnits: this.formValue.salary_scale_units,
+			selectedUnits: this.formValue?.salary_scale_units,
 			formGroup: this.formGroup,
 			controlName: 'salary_scale_units',
 		});
