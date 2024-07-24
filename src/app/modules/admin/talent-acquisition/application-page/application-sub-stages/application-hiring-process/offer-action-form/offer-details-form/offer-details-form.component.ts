@@ -232,7 +232,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	activeOfferInformationTab = 'offer_information';
 	activeOfferTypeTab = 'offer_letter';
 	salaryScaleLevelsSchemas: DynamicInput[] = [];
-	scalesLevelsList: SalaryScaleLevel[] = [];
+	salaryScaleLevelsList: SalaryScaleLevel[] = [];
 
 	ngOnInit(): void {
 		this.initializeForm();
@@ -936,7 +936,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 
 	getSalaryScaleUnits(unitsList: any): void {
 		this.applicationDetailService.getSalaryScaleUnits().subscribe((scalesLevelsList: SalaryScaleLevel[]) => {
-			this.scalesLevelsList = scalesLevelsList;
+			this.salaryScaleLevelsList = scalesLevelsList;
 			this.generateSalaryScaleLevelsDropDowns(scalesLevelsList, unitsList);
 		});
 	}

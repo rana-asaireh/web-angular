@@ -98,15 +98,15 @@ export class SalaryRangeService {
 
 	generateLevelUnitInputOptions({
 		units,
-		selectedParentLevelUintId,
+		selectedParentLevelUnitId,
 		currentUserLanguage,
 	}: {
 		units: SalaryScaleUnit[];
-		selectedParentLevelUintId: string | undefined;
+		selectedParentLevelUnitId: string | undefined;
 		currentUserLanguage: string;
 	}): Option[] {
 		return units
-			.filter(({ parent }) => (selectedParentLevelUintId && parent === selectedParentLevelUintId) || !parent)
+			.filter(({ parent }) => (selectedParentLevelUnitId && parent === selectedParentLevelUnitId) || !parent)
 			.map(({ _id, translations, name }) => ({
 				_id,
 				option: translations?.[currentUserLanguage]?.name || name || '',
@@ -116,7 +116,7 @@ export class SalaryRangeService {
 
 	generateLevelInputSchema({
 		level: { name, units },
-		selectedParentLevelUintId,
+		selectedParentLevelUnitId,
 		currentUserLanguage,
 		canShowCurrentLevelOptions,
 		currentLevelValue,
@@ -125,7 +125,7 @@ export class SalaryRangeService {
 		levelKey,
 	}: {
 		level: SalaryScaleLevel;
-		selectedParentLevelUintId: string | undefined;
+		selectedParentLevelUnitId: string | undefined;
 		currentUserLanguage: string;
 		canShowCurrentLevelOptions: boolean;
 		currentLevelValue: string | undefined;
@@ -142,7 +142,7 @@ export class SalaryRangeService {
 				canShowCurrentLevelOptions && editableMode
 					? this.generateLevelUnitInputOptions({
 							units,
-							selectedParentLevelUintId,
+							selectedParentLevelUnitId,
 							currentUserLanguage,
 					  })
 					: [],
@@ -172,19 +172,19 @@ export class SalaryRangeService {
 		const currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		const levelInputs: DynamicInput[] = [];
 		let isParentLevelHasValue = false;
-		const formArrayControls = {};
+		const formGroupControls = {};
 		formGroup?.removeControl(controlName);
 
 		levels.forEach((level, index) => {
 			const levelKey = this.getLevelControlName(level);
 			const currentLevelValue = selectedUnits?.find(unit => unit?.level?._id === level._id)?._id;
 			const canShowCurrentLevelOptions = index === 0 || isParentLevelHasValue;
-			const selectedParentLevelUintId = levelInputs?.[index - 1]?.answer?.[0];
+			const selectedParentLevelUnitId = levelInputs?.[index - 1]?.answer?.[0];
 			isParentLevelHasValue = canShowCurrentLevelOptions && !!currentLevelValue;
 			levelInputs.push(
 				this.generateLevelInputSchema({
 					level,
-					selectedParentLevelUintId,
+					selectedParentLevelUnitId,
 					currentUserLanguage,
 					canShowCurrentLevelOptions,
 					currentLevelValue,
@@ -193,26 +193,36 @@ export class SalaryRangeService {
 					levelKey,
 				}),
 			);
-			formArrayControls[levelKey] = [''];
+			formGroupControls[levelKey] = [''];
 		});
 
-		formGroup?.addControl(controlName, this.fb.group(formArrayControls));
+		formGroup?.addControl(controlName, this.fb.group(formGroupControls));
 		return levelInputs;
 	}
 
-	onLevelChanged(event: any, targetIndex: number, levelSchemas: DynamicInput[], levels: SalaryScaleLevel[]): void {
+	onLevelChanged({
+		event,
+		targetIndex,
+		SalaryScalelevelsSchemas,
+		SalaryScaleLevelsListData,
+	}: {
+		event: { event: { id: string } };
+		targetIndex: number;
+		SalaryScalelevelsSchemas: DynamicInput[];
+		SalaryScaleLevelsListData: SalaryScaleLevel[];
+	}): void {
 		const currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
-		const selectedParentLevelUintId = event?.event?.id;
-		const level = levels?.[targetIndex + 1];
-		if (selectedParentLevelUintId) {
-			levelSchemas[targetIndex + 1] = {
-				...levelSchemas[targetIndex + 1],
+		const selectedParentLevelUnitId = event?.event?.id;
+		const level = SalaryScaleLevelsListData?.[targetIndex + 1];
+		if (selectedParentLevelUnitId) {
+			SalaryScalelevelsSchemas[targetIndex + 1] = {
+				...SalaryScalelevelsSchemas[targetIndex + 1],
 				config: {
 					isReadOnly: false,
 				},
 				options: this.generateLevelUnitInputOptions({
 					units: level.units,
-					selectedParentLevelUintId,
+					selectedParentLevelUnitId,
 					currentUserLanguage,
 				}),
 				answer: [],
@@ -220,12 +230,12 @@ export class SalaryRangeService {
 		}
 
 		for (
-			let index = selectedParentLevelUintId ? targetIndex + 2 : targetIndex + 1;
-			index < levelSchemas.length;
+			let index = selectedParentLevelUnitId ? targetIndex + 2 : targetIndex + 1;
+			index < SalaryScalelevelsSchemas.length;
 			index++
 		) {
-			levelSchemas[index] = {
-				...levelSchemas[index],
+			SalaryScalelevelsSchemas[index] = {
+				...SalaryScalelevelsSchemas[index],
 				config: {
 					isReadOnly: true,
 				},

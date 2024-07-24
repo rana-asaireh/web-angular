@@ -23,12 +23,12 @@
 								[formGroup]="salaryScaleLevelsFormGroup"
 								(dropDownChanged)="
 									!last &&
-										salaryRangeService.onLevelChanged(
-											$event,
-											index,
-											salaryScaleLevelsSchemas,
-											scalesLevelsList
-										);
+										salaryRangeService.onLevelChanged({
+											event: $event,
+											targetIndex: index,
+											SalaryScalelevelsSchemas: salaryScaleLevelsSchemas,
+											SalaryScaleLevelsListData: salaryScaleLevelsList
+										});
 									salaryScaleLevelChanged()
 								"
 							></hyr-dynamic-input-painter>

@@ -57,16 +57,20 @@ export class SubmitOfferLetterFormComponent implements OnChanges {
 	ngOnChanges(): void {
 		this.generateFormControls();
 		if (this.levels?.length) {
-			this.salaryScaleLevelsSchemas = this.salaryRangeService.generateSalaryScaleLevels({
-				levels: this.levels,
-				selectedUnits: this.offerLetterItemDetails.salary_scale_units,
-				formGroup: this.formGroup,
-				controlName: 'salary_scale_units',
-			});
+			this.generateSalaryScaleLevels();
 		}
 		if (!this.offerLetterVariables) {
 			this.getVariables();
 		}
+	}
+
+	generateSalaryScaleLevels(): void {
+		this.salaryScaleLevelsSchemas = this.salaryRangeService.generateSalaryScaleLevels({
+			levels: this.levels,
+			selectedUnits: this.offerLetterItemDetails.salary_scale_units,
+			formGroup: this.formGroup,
+			controlName: 'salary_scale_units',
+		});
 	}
 
 	get salaryScaleLevelsFormGroup(): FormGroup {

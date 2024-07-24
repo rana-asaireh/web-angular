@@ -1177,7 +1177,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		}
 		if (this.isFullDetails) {
 			this.loadFullDetailsDropdownValues();
-			this.addSalaryScaleLevels(this.salaryScaleLevels, this.formInitialValue.salaryScaleLevels);
+			this.addSalaryScaleLevels({
+				salaryScaleLevels: this.salaryScaleLevels,
+				selectedUnits: this.formInitialValue.salaryScaleLevels,
+			});
 		}
 		this.loadJobTemplates();
 		this.finishAddingBasicDetailsControls = true;
@@ -1453,7 +1456,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		if (event?.id) {
 			this.isFullDetails = true;
 			this.isFullDetailsChanged.emit(this.isFullDetails);
-			this.addSalaryScaleLevels(this.salaryScaleLevels, this.formInitialValue.salaryScaleLevels);
+			this.addSalaryScaleLevels({
+				salaryScaleLevels: this.salaryScaleLevels,
+				selectedUnits: this.formInitialValue.salaryScaleLevels,
+			});
 			this.loadFullDetailsDropdownValues();
 
 			this.jobTemplatesService.getTemplate(event?.id).subscribe((template: JobTemplate) => {
@@ -1505,7 +1511,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					}
 				});
 				if (salaryScaleUnits) {
-					this.addSalaryScaleLevels(this.salaryScaleLevels, salaryScaleUnits);
+					this.addSalaryScaleLevels({
+						salaryScaleLevels: this.salaryScaleLevels,
+						selectedUnits: salaryScaleUnits,
+					});
 				}
 				this.ref.detectChanges();
 				this.form.patchValue({
@@ -1797,12 +1806,18 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		if (changes.isFullDetails?.currentValue) {
 			this.loadFullDetailsDropdownValues();
 			if (this.salaryScaleLevels.length) {
-				this.addSalaryScaleLevels(this.salaryScaleLevels, this.formInitialValue.salaryScaleLevels);
+				this.addSalaryScaleLevels({
+					salaryScaleLevels: this.salaryScaleLevels,
+					selectedUnits: this.formInitialValue.salaryScaleLevels,
+				});
 			}
 		}
 		if (changes.salaryScaleLevels?.currentValue?.length && this.isFullDetails) {
 			// add salaryScaleLevels
-			this.addSalaryScaleLevels(changes.salaryScaleLevels.currentValue, this.formInitialValue.salaryScaleLevels);
+			this.addSalaryScaleLevels({
+				salaryScaleLevels: this.salaryScaleLevels,
+				selectedUnits: this.formInitialValue.salaryScaleLevels,
+			});
 		}
 		if (changes.websiteSettings?.currentValue) {
 			// this means this is a new job, set the default values according to website settings
@@ -2578,7 +2593,13 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		return this.form.get('salaryScaleLevels') as FormGroup;
 	}
 
-	addSalaryScaleLevels(salaryScaleLevels: SalaryScaleLevel[], selectedUnits: SalaryScaleUnit[]): void {
+	addSalaryScaleLevels({
+		salaryScaleLevels,
+		selectedUnits,
+	}: {
+		salaryScaleLevels: SalaryScaleLevel[];
+		selectedUnits: SalaryScaleUnit[];
+	}): void {
 		this.salaryScaleLevelsSchemas = this.salaryRangeService.generateSalaryScaleLevels({
 			levels: salaryScaleLevels,
 			selectedUnits,

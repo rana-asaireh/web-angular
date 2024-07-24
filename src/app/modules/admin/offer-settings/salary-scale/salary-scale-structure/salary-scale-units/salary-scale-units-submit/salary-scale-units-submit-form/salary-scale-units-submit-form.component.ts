@@ -180,7 +180,7 @@ export class SalaryScaleUnitsSubmitFormComponent implements OnChanges, OnInit {
 		});
 	}
 
-	onLevelChanged($event: any): void {
+	onLevelChanged($event: { id: string }): void {
 		this.selectedLevelId = $event.id;
 		this.handleParentControl();
 	}
