@@ -5,6 +5,5 @@ export const environment = {
 	googleMapsApiKey: (window as any)?.env?.googleMapsApiKey || 'AIzaSyARNR0nd7PxryzgmXmivhpfWCFvnNBQWT0',
 	googleMapsApiPath: (window as any)?.env?.googleMapsApiPath || 'https://www.google.com/maps/embed/v1/place',
 	onPrem: (window as any)?.env?.onPrem || false,
-	googleTagId: (window as any)?.env?.googleTagId || 'GTM-PFGKJSV5',
-	// googleAnalyticsId: (window as any)?.env?.googleAnalyticsId || 'G-QXCPFZWZ00',
+	googleTagManagerId: (window as any)?.env?.googleTagManagerId || 'GTM-PFGKJSV5',
 };

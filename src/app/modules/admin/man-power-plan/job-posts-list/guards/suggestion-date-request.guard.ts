@@ -12,7 +12,8 @@ export class SuggestionDateRequestGuard implements CanActivate {
 	canActivate(): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
 		if (
 			this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||
-			this.currentUserService.isSuperAdmin()
+			this.currentUserService.isSuperAdmin() ||
+			this.currentUserService.isSiteEmployer()
 		) {
 			return true;
 		}

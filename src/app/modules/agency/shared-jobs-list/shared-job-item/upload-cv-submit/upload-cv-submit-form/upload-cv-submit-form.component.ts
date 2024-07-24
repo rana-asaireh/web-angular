@@ -179,6 +179,7 @@ export class UploadCvSubmitFormComponent implements OnInit {
 				validation: { required: false },
 				config: {
 					hideField: true,
+					defaultEmpty: !this.customizedRequiredFieldsValidations?.date_of_birth,
 				},
 			}),
 			new Dropdown({

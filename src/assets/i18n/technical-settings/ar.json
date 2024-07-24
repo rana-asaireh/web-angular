@@ -1,5 +1,7 @@
 {
     "technical_settings": {
+        "picture_size" : "الحد الأقصى لحجم تحميل الصورة",
+        "hide_jobs_status_from_candidate_side": "إخفاء حالة الوظائف عن المرشح",
         "separate_users_login" : "تفعيل صفحة تسجيل دخول منفصلة للمسؤولين",
         "cv_customization" : "مخصص السيرة الذاتية",
         "required_fields" : "الحقول المطلوبة",

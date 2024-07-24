@@ -36,6 +36,10 @@
 				{{ 'settings.created_on' | translate }}
 				<hyr-date [date]="createdOn" formatType="date"></hyr-date>
 			</div>
+			<div class="fs-14 text-color pt-1" *ngIf="inputType">
+				{{ 'settings.form_builder.input_type' | translate }}:
+				{{ inputType | translate }}
+			</div>
 			<div class="text-success fs-14" *ngIf="showActiveLabel && isActive">
 				{{ 'settings.theme.active' | translate }}
 			</div>

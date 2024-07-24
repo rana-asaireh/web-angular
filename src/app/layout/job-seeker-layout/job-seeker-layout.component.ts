@@ -8,6 +8,7 @@ import { getCurrentUrl } from '@shared/utilities/url';
 })
 export class JobSeekerLayoutComponent implements OnInit {
 	currentUrl!: string;
+	isProfileCompleted = false;
 	constructor(public router: Router) {}
 	ngOnInit(): void {
 		this.currentUrl = getCurrentUrl(this.router);

@@ -11,6 +11,7 @@ import {
 	UserScheduleStatus,
 } from '@shared/models/user.model';
 import { apiResponse } from '@shared/models/api-response';
+import { WorkExperience } from '@shared/models/work-experience.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -98,5 +99,20 @@ export class UsersService {
 
 	exportExcelAdmins(params: HttpParams): Observable<apiResponse> {
 		return this.http.get<apiResponse>(apiPaths.admin.users.exportAdmins, { params });
+	}
+
+	getCurrentJobTitleFromWorkExperience(workExperiences: WorkExperience[]): string {
+		const sortedWorkExperiences = workExperiences.sort((itemA: any, itemB: any) => {
+			const firstItem: any = new Date(itemA.start_date);
+			const secondItem: any = new Date(itemB.start_date);
+			return secondItem - firstItem;
+		});
+		return (
+			(
+				sortedWorkExperiences?.find((item: any) => item.default) ||
+				sortedWorkExperiences?.find((item: any) => item.currently_working) ||
+				sortedWorkExperiences?.[0]
+			)?.job || ''
+		);
 	}
 }

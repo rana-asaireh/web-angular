@@ -4,10 +4,10 @@ import {
 	EventEmitter,
 	Input,
 	OnChanges,
+	OnInit,
 	Output,
 	ViewChild,
 	SimpleChanges,
-	OnInit,
 } from '@angular/core';
 import { PermissionsService } from 'src/app/modules/admin/talent-acquisition/services/permissions.service';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
@@ -19,7 +19,7 @@ import { Applicant, JobSeeker } from '@shared/models/applicant';
 import { map } from 'rxjs/operators';
 import { Observable } from 'rxjs';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
-import { Rating } from '@shared/models/ratings.model';
+import { Rating, RatingPayload } from '@shared/models/ratings.model';
 import { CandidateSearchService } from '../../../../../admin/talent-acquisition/candidate-search/services/candidate-search.service';
 import { ShareToAgencyModalComponent } from '../../../../../agency/share-to-agency-modal/share-to-agency-modal.component';
 import { AgencyService } from '../../../../../agency/services/agency.service';
@@ -111,7 +111,6 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 	ngOnInit(): void {
 		this.generateIsAllowedCheck();
 	}
-
 	// to take the changes when some inputs change like in the profile mainly when add to blacklist or remove
 	ngOnChanges(changes: SimpleChanges): void {
 		if (!this.isFirstLoad) {
@@ -586,10 +585,10 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 		});
 	}
 
-	rateJobSeeker(ratingData: any): void {
+	rateJobSeeker(ratingData: RatingPayload): void {
 		this.isLoading = true;
 		this.talentAcquisitionService.rateCandidate(this.applicantData.jobseeker._id, ratingData).subscribe(
-			(candidateRating: any) => {
+			candidateRating => {
 				this.candidateRating = candidateRating.ratings;
 				this.toastService.show('talent_acquisition.candidate_rated_successfully', {
 					classname: 'bg-success text-light',

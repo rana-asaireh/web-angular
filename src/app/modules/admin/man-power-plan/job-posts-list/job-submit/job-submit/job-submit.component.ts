@@ -40,7 +40,7 @@ import { JOB_POST_ITEM_ACTIONS } from '@shared/constants/jobs';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { ReasonInputModalComponent } from '@shared/components/reason-input-modal/reason-input-modal.component';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { JobTemplate } from '@shared/models/job-template.model';
+import { JobTemplate, LanguageWithLevel } from '@shared/models/job-template.model';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { SystemLanguage } from '@shared/models/system-languages.model';
 import { DictionaryLanguagesService } from 'src/app/modules/technical-settings/system-languages/dictionary-languages.service';
@@ -108,6 +108,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 	visibilityFormStatusType?: string;
 	visibilityFormStatus: { [key: string]: boolean } = {};
 	haveOtherThanBasicKeys = false;
+	languagesKnownData: LanguageWithLevel[] | undefined;
 
 	constructor(
 		public activeModal: NgbActiveModal,
@@ -236,8 +237,11 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 									},
 								);
 						}
-
 						this.isHiringManagerComment = !!response.comment;
+						this.languagesKnownData = this.jobPost?.preferable?.languages?.map(({ language, level }) => ({
+							...language,
+							level,
+						}));
 					},
 					() => {
 						this.isLoading = false;
@@ -288,7 +292,8 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 		}
 		this.form.markAllAsTouched();
 		scrollToFirstInvalidControl();
-		if (this.form.valid && this.allNominatedCandidatesEmailsUnique()) {
+
+		if ((this.isDisabled ? !this.form.errors : this.form.valid) && this.allNominatedCandidatesEmailsUnique()) {
 			const formData = this.form.getRawValue();
 			if (this.isFullDetails && this.websiteSettings.multi_employer_enabled) {
 				formData.internalHiring = 'both';
@@ -971,7 +976,6 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 			number_of_vacancies: true,
 			budgeted: true,
 			jobRequestLimited: true,
-			inviews: true,
 		};
 		this.haveOtherThanBasicKeys = Object.keys(this.visibilityFormStatus).some(
 			key => !basicKeys[key] && this.visibilityFormStatus[key],

@@ -22,7 +22,6 @@ import { objectWithoutNullableDataV2 } from '@shared/utilities/object';
 export class JobTemplatesSubmitComponent implements OnInit, AfterViewInit {
 	formGroup: FormGroup = new FormGroup({});
 	id = '';
-	loaded = false;
 	data: any;
 	websiteSettings!: WebsiteSettings;
 	translations = {};
@@ -44,7 +43,9 @@ export class JobTemplatesSubmitComponent implements OnInit, AfterViewInit {
 	) {}
 
 	ngAfterViewInit(): void {
-		this.loadTemplateData();
+		if (this.id) {
+			this.loadTemplateData();
+		}
 	}
 
 	ngOnInit(): void {
@@ -62,13 +63,10 @@ export class JobTemplatesSubmitComponent implements OnInit, AfterViewInit {
 	}
 
 	loadTemplateData(): void {
-		if (this.id) {
-			this.templateService.getTemplate(this.id).subscribe((data: JobTemplate) => {
-				this.loaded = true;
-				this.data = data;
-				this.translations = data.translations;
-			});
-		}
+		this.templateService.getTemplate(this.id).subscribe((data: JobTemplate) => {
+			this.data = data;
+			this.translations = data.translations;
+		});
 	}
 
 	formSubmitted(event: any): void {
@@ -83,7 +81,7 @@ export class JobTemplatesSubmitComponent implements OnInit, AfterViewInit {
 			title: event.title || undefined,
 			org_structure: event.org_structure || undefined,
 			minimum_education: event.minimum_education || undefined,
-			languages: event.languages || undefined,
+			languages: event.languagesKnown || undefined,
 			skills: event.skills || undefined,
 			years_of_experience_from: event.years_of_experience_from || undefined,
 			years_of_experience_to: event.years_of_experience_to || undefined,

@@ -425,8 +425,6 @@ export class JobPostSubmitService {
 			? {
 					skills: jobPost.preferable.skills?.map((unit: any) => unit._id),
 					skillsItem: jobPost.preferable.skills,
-					languagesKnown: jobPost.preferable.languages?.map((unit: any) => unit._id),
-					languagesKnownItem: jobPost.preferable.languages,
 					nationalities: jobPost.preferable.nationalities?.map((unit: any) => unit._id),
 					nationalitiesItem: jobPost.preferable.nationalities,
 					visaStatus: jobPost.preferable.visa_status?._id,

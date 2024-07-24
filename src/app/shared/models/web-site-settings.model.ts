@@ -141,6 +141,8 @@ export interface WebsiteSettings {
 	enable_interviewer_suggested_dates: boolean;
 	enable_automatic_detection_timezone: boolean;
 	separate_users_login_enabled: boolean;
+	picture_size: string;
+	hide_jobs_status_from_candidate_side: boolean;
 }
 
 export interface WebsiteSettingsDefaultValues {

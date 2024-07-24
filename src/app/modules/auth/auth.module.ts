@@ -16,7 +16,7 @@ import { MultiFactorAuthenticationModalComponent } from '@shared/components/mult
 import { EmployerSignupComponent } from './employer-signup/employer-signup.component';
 import { SignupTypeComponent } from './signup-type/signup-type.component';
 import { FormBuilderModule } from '../technical-settings/form-builder/form-builder.module';
-import { NgbNavModule } from '@ng-bootstrap/ng-bootstrap';
+import { NgbNavModule, NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
 import { SuccessRegisteredComponent } from './employer-signup/success-registered/success-registered.component';
 import { AuthInfoSectionComponent } from './components/auth-info-section/auth-info-section.component';
 import { ResetSuccessComponent } from './components/reset-success/reset-success.component';
@@ -24,6 +24,7 @@ import { MultiFactorAuthComponent } from './components/multi-factor-auth/multi-f
 import { UaePassModalComponent } from './login/uae-pass-modal/uae-pass-modal.component';
 import { UaePassButtonComponent } from './login/uae-pass-button/uae-pass-button.component';
 import { AdminLoginComponent } from './login/admin-login/admin-login.component';
+import { UserConsentConfirmationComponent } from './components/user-consent-confirmation/user-consent-confirmation.component';
 @NgModule({
 	declarations: [
 		LoginComponent,
@@ -42,6 +43,7 @@ import { AdminLoginComponent } from './login/admin-login/admin-login.component';
 		UaePassModalComponent,
 		UaePassButtonComponent,
 		AdminLoginComponent,
+		UserConsentConfirmationComponent,
 	],
 	imports: [
 		CommonModule,
@@ -50,6 +52,7 @@ import { AdminLoginComponent } from './login/admin-login/admin-login.component';
 		ReactiveFormsModule,
 		JobsModule,
 		FormBuilderModule,
+		NgbTooltipModule,
 		NgbNavModule,
 		OAuthModule.forRoot(),
 	],
