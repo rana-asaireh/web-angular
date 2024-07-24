@@ -272,7 +272,7 @@ export class JobDetailsV2Component implements OnInit {
 			{ property: 'og:' + META_TAGS_NAMES.TYPE, content: 'article' },
 			{
 				property: 'og:' + META_TAGS_NAMES.URL,
-				content: window.location.origin + '/jobs/details/' + data?._id,
+				content: `${window.location.origin}${getAlpha()}/jobs/details/${data?._id}`,
 			},
 			{
 				property: 'og:' + META_TAGS_NAMES.KEYWORDS,
