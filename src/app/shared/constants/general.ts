@@ -102,7 +102,7 @@ export const TIME_ZONES: TimeZones = {
 	'Asia/Seoul': 9,
 	'America/Mexico_City': -6,
 	'Africa/Algiers': 1,
-	'Asia/Doha': 3,
+	'Asia/Qatar': 3,
 	'Asia/Muscat': 4,
 	'Asia/Bangkok': 7,
 	'Asia/Jakarta': 7,
