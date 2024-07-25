@@ -1,7 +1,7 @@
 {
     "job_seeker": {
         "withdraw_consent" : "سحب الموافقة",
-        "withdraw_my_consent" : "سحب الموافقة",
+        "withdraw_my_consent" : "سحب موافقتي",
         "are_you_sure_you_want_to_withdraw" : "هل أنت متأكد أنك تريد سحب الموافقة؟",
         "your_data_will_be_deleted" : "سيتم حذف بياناتك بعد 14 يومًا من تاريخ السحب.",
         "accept_data_collection":"أوافق على جمع ومعالجة بياناتي حصريًا لعملية التوظيف.",
