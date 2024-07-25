@@ -5,7 +5,7 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { Language } from '@shared/models/language';
-import { DynamicInput, SearchEvent } from '@shared/models/dynamic-input.model';
+import { DynamicInput, Option, SearchEvent } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { UsersService } from 'src/app/modules/admin/users/services/users.service';
 import { User, UsersList } from '@shared/models/user.model';
@@ -202,10 +202,16 @@ export class SalaryScaleUnitsSubmitFormComponent implements OnChanges, OnInit {
 		const selectedLevelParent = this.levels[selectedLevelIndex - 1];
 		this.parentInput = {
 			...this.parentInput,
-			options: selectedLevelParent?.units?.map(({ _id, translations }) => ({
+			options: this.generateParentControlOptions({ selectedLevelParent }),
+		};
+	}
+
+	generateParentControlOptions({ selectedLevelParent }: { selectedLevelParent: SalaryScaleLevel }): Option[] {
+		return (
+			selectedLevelParent?.units?.map(({ _id, translations }) => ({
 				_id,
 				option: translations?.[this.currentLanguage]?.name || '',
-			})),
-		};
+			})) || []
+		);
 	}
 }

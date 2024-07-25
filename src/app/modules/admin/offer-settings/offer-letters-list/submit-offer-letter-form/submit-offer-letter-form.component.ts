@@ -22,7 +22,7 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 export class SubmitOfferLetterFormComponent implements OnChanges {
 	@Input() offerType!: OfferLettersType;
 	@Input() formGroup: FormGroup = new FormGroup({});
-	@Input() levels: SalaryScaleLevel[] = [];
+	@Input() salaryScaleLevels: SalaryScaleLevel[] = [];
 	@Output() previewClicked = new EventEmitter<any>();
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Input() isLoading = false;
@@ -56,7 +56,7 @@ export class SubmitOfferLetterFormComponent implements OnChanges {
 
 	ngOnChanges(): void {
 		this.generateFormControls();
-		if (this.levels?.length) {
+		if (this.salaryScaleLevels?.length) {
 			this.generateSalaryScaleLevels();
 		}
 		if (!this.offerLetterVariables) {
@@ -66,7 +66,7 @@ export class SubmitOfferLetterFormComponent implements OnChanges {
 
 	generateSalaryScaleLevels(): void {
 		this.salaryScaleLevelsSchemas = this.salaryRangeService.generateSalaryScaleLevels({
-			levels: this.levels,
+			salaryScaleLevels: this.salaryScaleLevels,
 			selectedUnits: this.offerLetterItemDetails.salary_scale_units,
 			formGroup: this.formGroup,
 			controlName: 'salary_scale_units',
@@ -135,7 +135,10 @@ export class SubmitOfferLetterFormComponent implements OnChanges {
 
 	onSubmit(): void {
 		this.formGroup.value.content = this.editorContent;
-		const units = Object.values(this.formGroup.value.salary_scale_units).filter(unit => unit);
+		const units = this.salaryRangeService.getSelectedUnitsFromFormValue({
+			salaryScaleUnitsformGroupValue: this.formGroup.value.salary_scale_units,
+			salaryScaleLevels: this.salaryScaleLevels,
+		});
 		this.formSubmitted.emit({ ...this.formGroup.value, ...(units.length && { salary_scale_units: units }) });
 	}
 

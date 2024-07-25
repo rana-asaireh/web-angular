@@ -1,17 +1,17 @@
 <form (ngSubmit)="onSubmit()" [formGroup]="form">
-	<div class="d-flex flex-column w-100" *ngIf="levelSchemas?.length">
+	<div class="d-flex flex-column w-100" *ngIf="salaryScaleLevelsSchemas?.length">
 		<hyr-dynamic-input-painter
-			*ngFor="let levelSchema of levelSchemas; index as i; let last = last"
-			[inputData]="levelSchema"
+			*ngFor="let salaryScaleLevelsSchema of salaryScaleLevelsSchemas; index as targetIndex; let last = last"
+			[inputData]="salaryScaleLevelsSchema"
 			[formGroup]="salaryScaleLevelsFormGroup"
 			class="mb-3"
 			(dropDownChanged)="
 				!last &&
 					salaryRangeService.onLevelChanged({
 						event: $event,
-						targetIndex: i,
-						SalaryScalelevelsSchemas: levelSchemas,
-						SalaryScaleLevelsListData: levels
+						targetIndex,
+						salaryScaleLevelsSchemas,
+						salaryScaleLevels
 					})
 			"
 		></hyr-dynamic-input-painter>

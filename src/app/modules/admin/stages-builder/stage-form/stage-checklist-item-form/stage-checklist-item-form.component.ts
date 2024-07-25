@@ -421,7 +421,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 	};
 	multiEmployerEnabled = false;
 	hasApprovers = false;
-	salaryScaleLevelsInputs: DynamicInput[] = [];
+	salaryScaleLevelsSchemas: DynamicInput[] = [];
 	currentLanguage = '';
 
 	constructor(
@@ -790,8 +790,8 @@ export class StageChecklistItemFormComponent implements OnInit {
 	}
 
 	initializeSalaryScaleLevels(): void {
-		this.salaryScaleLevelsInputs = this.salaryRangeService.generateSalaryScaleLevels({
-			levels: this.salaryScaleLevels,
+		this.salaryScaleLevelsSchemas = this.salaryRangeService.generateSalaryScaleLevels({
+			salaryScaleLevels: this.salaryScaleLevels,
 			selectedUnits: this.itemObject?.salary_scale_units,
 			formGroup: this.form,
 			controlName: 'salary_scale_units',
@@ -1100,6 +1100,10 @@ export class StageChecklistItemFormComponent implements OnInit {
 			if ((incharge.length && incharge.every(role => role === IN_CHARGE.CANDIDATE)) || formValue.two_way_upload) {
 				formValue.available_for_job_seeker = false;
 			}
+			const selectedUnits = this.salaryRangeService.getSelectedUnitsFromFormValue({
+				salaryScaleUnitsformGroupValue: formValue.salary_scale_units,
+				salaryScaleLevels: this.salaryScaleLevels,
+			});
 			this.modal.close({
 				_id: this.itemObject?._id,
 				name: formValue.name,
@@ -1129,7 +1133,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 				level2_incharge: formValue.level2_incharge,
 				custom_emails: this.prepareCustomEmails(),
 				is_exportable: !!formValue.is_exportable,
-				salary_scale_units: Object.values(formValue.salary_scale_units).filter(unit => unit),
+				salary_scale_units: selectedUnits,
 				is_sensitive_data: !!formValue.is_sensitive_data,
 			});
 		}

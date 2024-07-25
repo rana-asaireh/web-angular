@@ -37,7 +37,8 @@ export class SubmitOfferLetterComponent implements OnInit {
 		[this.OFFER_LETTER_TYPES.OFFER_LETTER]: this.offerLetterService,
 		[this.OFFER_LETTER_TYPES.ROUTING_DOCS]: this.routingDocService,
 	};
-	levels: SalaryScaleLevel[] = [];
+	salaryScaleLevels: SalaryScaleLevel[] = [];
+
 	constructor(
 		private offerLetterService: OfferLetterService,
 		private route: ActivatedRoute,
@@ -65,7 +66,7 @@ export class SubmitOfferLetterComponent implements OnInit {
 			this.preview();
 		}
 		this.salaryScaleService.getSalaryScaleLevels().subscribe(result => {
-			this.levels = result;
+			this.salaryScaleLevels = result;
 		});
 	}
 

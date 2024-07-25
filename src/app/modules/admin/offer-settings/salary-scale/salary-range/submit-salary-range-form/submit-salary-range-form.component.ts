@@ -16,7 +16,7 @@ import { SalaryRangeService } from '../salary-range.service';
 })
 export class SubmitSalaryRangeFormComponent implements OnInit, OnChanges {
 	@Output() formSubmitted: EventEmitter<any> = new EventEmitter();
-	@Input() levels: SalaryScaleLevel[] = [];
+	@Input() salaryScaleLevels: SalaryScaleLevel[] = [];
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() salaryRange: SalaryRange | null = null;
 	salaryRangeErrorMsg = '';
@@ -51,7 +51,7 @@ export class SubmitSalaryRangeFormComponent implements OnInit, OnChanges {
 		},
 		value: 100000,
 	});
-	levelSchemas: DynamicInput[] = [];
+	salaryScaleLevelsSchemas: DynamicInput[] = [];
 	currentLang = '';
 
 	constructor(
@@ -67,7 +67,7 @@ export class SubmitSalaryRangeFormComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
-		if (changes.levels.currentValue) {
+		if (changes.salaryScaleLevels.currentValue) {
 			this.buildForm();
 			setTimeout(() => {
 				if (this.salaryRange) {
@@ -86,8 +86,8 @@ export class SubmitSalaryRangeFormComponent implements OnInit, OnChanges {
 	}
 
 	generateSalaryScaleLevels(): void {
-		this.levelSchemas = this.salaryRangeService.generateSalaryScaleLevels({
-			levels: this.levels,
+		this.salaryScaleLevelsSchemas = this.salaryRangeService.generateSalaryScaleLevels({
+			salaryScaleLevels: this.salaryScaleLevels,
 			selectedUnits: this.salaryRange?.units,
 			formGroup: this.form,
 			controlName: 'units',
@@ -99,7 +99,7 @@ export class SubmitSalaryRangeFormComponent implements OnInit, OnChanges {
 
 	// build and populate update form with data
 	buildForm(): void {
-		if (this.levels?.length) {
+		if (this.salaryScaleLevels?.length) {
 			this.form.addControl('salaryFrom', this.inputsGenerator.generateFormControl(this.salaryFrom));
 			this.form.addControl('salaryTo', this.inputsGenerator.generateFormControl(this.salaryTo));
 		}

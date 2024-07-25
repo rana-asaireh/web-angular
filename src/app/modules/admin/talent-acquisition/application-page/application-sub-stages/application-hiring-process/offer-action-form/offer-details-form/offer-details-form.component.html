@@ -17,17 +17,23 @@
 					class="pb-3"
 				>
 					<div class="d-flex flex-column row-gap-2 border-bottom px-3 pb-3 my-3">
-						<div *ngFor="let level of salaryScaleLevelsSchemas; let index = index; let last = last">
+						<div
+							*ngFor="
+								let salaryScaleLevelsSchema of salaryScaleLevelsSchemas;
+								let targetIndex = index;
+								let last = last
+							"
+						>
 							<hyr-dynamic-input-painter
-								[inputData]="level"
+								[inputData]="salaryScaleLevelsSchema"
 								[formGroup]="salaryScaleLevelsFormGroup"
 								(dropDownChanged)="
 									!last &&
 										salaryRangeService.onLevelChanged({
 											event: $event,
-											targetIndex: index,
-											SalaryScalelevelsSchemas: salaryScaleLevelsSchemas,
-											SalaryScaleLevelsListData: salaryScaleLevelsList
+											targetIndex,
+											salaryScaleLevelsSchemas,
+											salaryScaleLevels
 										});
 									salaryScaleLevelChanged()
 								"

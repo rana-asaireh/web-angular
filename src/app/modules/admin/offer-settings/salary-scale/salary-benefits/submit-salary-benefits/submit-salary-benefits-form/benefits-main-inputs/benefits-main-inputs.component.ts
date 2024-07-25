@@ -164,7 +164,7 @@ export class BenefitsMainInputsComponent implements OnInit, OnChanges {
 
 	addSalaryScaleLevels(salaryScaleLevels: SalaryScaleLevel[]): void {
 		this.salaryScaleLevelsSchemas = this.salaryRangeService.generateSalaryScaleLevels({
-			levels: salaryScaleLevels,
+			salaryScaleLevels,
 			selectedUnits: this.benefitDetails?.salary_scale_units,
 			formGroup: this.formGroup,
 			controlName: 'salary_scale_units',

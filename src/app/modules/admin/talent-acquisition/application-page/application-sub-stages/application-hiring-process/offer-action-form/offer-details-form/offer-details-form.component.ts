@@ -232,7 +232,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	activeOfferInformationTab = 'offer_information';
 	activeOfferTypeTab = 'offer_letter';
 	salaryScaleLevelsSchemas: DynamicInput[] = [];
-	salaryScaleLevelsList: SalaryScaleLevel[] = [];
+	salaryScaleLevels: SalaryScaleLevel[] = [];
 
 	ngOnInit(): void {
 		this.initializeForm();
@@ -936,14 +936,14 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 
 	getSalaryScaleUnits(unitsList: any): void {
 		this.applicationDetailService.getSalaryScaleUnits().subscribe((scalesLevelsList: SalaryScaleLevel[]) => {
-			this.salaryScaleLevelsList = scalesLevelsList;
+			this.salaryScaleLevels = scalesLevelsList;
 			this.generateSalaryScaleLevelsDropDowns(scalesLevelsList, unitsList);
 		});
 	}
 
 	generateSalaryScaleLevelsDropDowns(scalesLevelsList: SalaryScaleLevel[], unitsList: any): void {
 		this.salaryScaleLevelsSchemas = this.salaryRangeService.generateSalaryScaleLevels({
-			levels: scalesLevelsList,
+			salaryScaleLevels: scalesLevelsList,
 			selectedUnits: unitsList || [],
 			formGroup: this.formGroup,
 			controlName: 'salaryScaleLevels',
@@ -1015,7 +1015,10 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	salaryScaleLevelChanged(): void {
 		this.resetOfferOnChangeAfterReplacement();
 		this.resetSalaryScale();
-		const selectedUnits = Object.values(this.formGroup.value.salaryScaleLevels).filter(unit => unit) as string[];
+		const selectedUnits = this.salaryRangeService.getSelectedUnitsFromFormValue({
+			salaryScaleUnitsformGroupValue: this.formGroup.value.salaryScaleLevels,
+			salaryScaleLevels: this.salaryScaleLevels,
+		});
 		this.salaryScaleSelectedUnits = [...selectedUnits];
 		if (this.salaryScaleSelectedUnits.length) {
 			this.generateSalaryScale();

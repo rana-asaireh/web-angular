@@ -39,38 +39,6 @@ export class SalaryRangeService {
 		return removeSpaces(level.name) + level.order;
 	}
 
-	buildForm({
-		levels,
-		formGroup,
-		isDependent = false,
-	}: {
-		levels: SalaryScaleLevel[];
-		formGroup: FormGroup;
-		isDependent?: boolean;
-	}): Dropdown<{}>[] {
-		levels.forEach(level => {
-			formGroup.addControl(this.getLevelControlName(level), this.getLevelFormInput(level));
-		});
-		return levels.map((level, index) => {
-			return new Dropdown({
-				key: this.getLevelControlName(level),
-				label: level.name,
-				config: {
-					classes: 'w-100',
-					isReadOnly: isDependent ? !!index : false,
-					isSearchable: true,
-				},
-				options: level.units.map((unit, unitIndex) => {
-					return {
-						id: unitIndex,
-						key: unit._id,
-						value: unit.name,
-					};
-				}),
-			});
-		});
-	}
-
 	createNew(salaryRang: SalaryRangePayLoad): Observable<any> {
 		return this.httpClient.post(`${apiPaths.admin.offerSettings.createSalaryRange}`, salaryRang);
 	}
@@ -105,13 +73,15 @@ export class SalaryRangeService {
 		selectedParentLevelUnitId: string | undefined;
 		currentUserLanguage: string;
 	}): Option[] {
-		return units
-			.filter(({ parent }) => (selectedParentLevelUnitId && parent === selectedParentLevelUnitId) || !parent)
-			.map(({ _id, translations, name }) => ({
-				_id,
-				option: translations?.[currentUserLanguage]?.name || name || '',
-				translations,
-			}));
+		const filteredUnits = units.filter(
+			({ parent }) => (selectedParentLevelUnitId && parent === selectedParentLevelUnitId) || !parent,
+		);
+
+		return filteredUnits.map(({ _id, translations, name }) => ({
+			_id,
+			option: translations?.[currentUserLanguage]?.name || name || '',
+			translations,
+		}));
 	}
 
 	generateLevelInputSchema({
@@ -138,14 +108,13 @@ export class SalaryRangeService {
 			label: name,
 			searchable: true,
 			type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-			options:
-				canShowCurrentLevelOptions && editableMode
-					? this.generateLevelUnitInputOptions({
-							units,
-							selectedParentLevelUnitId,
-							currentUserLanguage,
-					  })
-					: [],
+			options: canShowCurrentLevelOptions
+				? this.generateLevelUnitInputOptions({
+						units,
+						selectedParentLevelUnitId,
+						currentUserLanguage,
+				  })
+				: [],
 			answer: canShowCurrentLevelOptions && currentLevelValue ? [currentLevelValue] : [],
 			config: {
 				isReadOnly: !editableMode || !canShowCurrentLevelOptions,
@@ -157,13 +126,13 @@ export class SalaryRangeService {
 	}
 
 	generateSalaryScaleLevels({
-		levels,
+		salaryScaleLevels,
 		selectedUnits,
 		formGroup,
 		controlName,
 		editableMode = true,
 	}: {
-		levels: SalaryScaleLevel[];
+		salaryScaleLevels: SalaryScaleLevel[];
 		selectedUnits: SalaryScaleUnit[] | undefined;
 		formGroup: FormGroup | null;
 		controlName: string;
@@ -173,9 +142,11 @@ export class SalaryRangeService {
 		const levelInputs: DynamicInput[] = [];
 		let isParentLevelHasValue = false;
 		const formGroupControls = {};
-		formGroup?.removeControl(controlName);
+		if (formGroup?.controls?.[controlName]) {
+			formGroup.removeControl(controlName);
+		}
 
-		levels.forEach((level, index) => {
+		salaryScaleLevels.forEach((level, index) => {
 			const levelKey = this.getLevelControlName(level);
 			const currentLevelValue = selectedUnits?.find(unit => unit?.level?._id === level._id)?._id;
 			const canShowCurrentLevelOptions = index === 0 || isParentLevelHasValue;
@@ -203,20 +174,20 @@ export class SalaryRangeService {
 	onLevelChanged({
 		event,
 		targetIndex,
-		SalaryScalelevelsSchemas,
-		SalaryScaleLevelsListData,
+		salaryScaleLevelsSchemas,
+		salaryScaleLevels,
 	}: {
 		event: { event: { id: string } };
 		targetIndex: number;
-		SalaryScalelevelsSchemas: DynamicInput[];
-		SalaryScaleLevelsListData: SalaryScaleLevel[];
+		salaryScaleLevelsSchemas: DynamicInput[];
+		salaryScaleLevels: SalaryScaleLevel[];
 	}): void {
 		const currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		const selectedParentLevelUnitId = event?.event?.id;
-		const level = SalaryScaleLevelsListData?.[targetIndex + 1];
+		const level = salaryScaleLevels?.[targetIndex + 1];
 		if (selectedParentLevelUnitId) {
-			SalaryScalelevelsSchemas[targetIndex + 1] = {
-				...SalaryScalelevelsSchemas[targetIndex + 1],
+			salaryScaleLevelsSchemas[targetIndex + 1] = {
+				...salaryScaleLevelsSchemas[targetIndex + 1],
 				config: {
 					isReadOnly: false,
 				},
@@ -231,16 +202,30 @@ export class SalaryRangeService {
 
 		for (
 			let index = selectedParentLevelUnitId ? targetIndex + 2 : targetIndex + 1;
-			index < SalaryScalelevelsSchemas.length;
+			index < salaryScaleLevelsSchemas.length;
 			index++
 		) {
-			SalaryScalelevelsSchemas[index] = {
-				...SalaryScalelevelsSchemas[index],
+			salaryScaleLevelsSchemas[index] = {
+				...salaryScaleLevelsSchemas[index],
 				config: {
 					isReadOnly: true,
 				},
 				answer: [],
 			};
 		}
+	}
+
+	getSelectedUnitsFromFormValue({
+		salaryScaleLevels,
+		salaryScaleUnitsformGroupValue,
+	}: {
+		salaryScaleLevels: SalaryScaleLevel[];
+		salaryScaleUnitsformGroupValue: { [key in string]: string };
+	}): string[] {
+		return salaryScaleLevels
+			?.map(level => {
+				return salaryScaleUnitsformGroupValue[this.getLevelControlName(level)];
+			})
+			.filter((unit: string) => unit);
 	}
 }

@@ -15,7 +15,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 	styleUrls: ['./submit-salary-range.component.scss'],
 })
 export class SubmitSalaryRangeComponent implements OnInit {
-	levels: SalaryScaleLevel[] = [];
+	salaryScaleLevels: SalaryScaleLevel[] = [];
 	loading = false;
 	form: FormGroup = new FormGroup({});
 	modal: NgbActiveModal;
@@ -46,7 +46,7 @@ export class SubmitSalaryRangeComponent implements OnInit {
 
 	getSalaryScaleLevels(): void {
 		this.salaryScaleService.getSalaryScaleLevels().subscribe(result => {
-			this.levels = result.map(level => {
+			this.salaryScaleLevels = result.map(level => {
 				return {
 					...level,
 					units: level.units.map(unit => {
@@ -66,8 +66,12 @@ export class SubmitSalaryRangeComponent implements OnInit {
 			if (!this.form.invalid) {
 				const formData = this.form.value;
 				this.loading = true;
+				const units = this.salaryRangeService.getSelectedUnitsFromFormValue({
+					salaryScaleUnitsformGroupValue: formData.units,
+					salaryScaleLevels: this.salaryScaleLevels,
+				});
 				const range: SalaryRangePayLoad = {
-					units: Object.values(formData.units).filter(unit => unit) as string[],
+					units,
 					range_from: formData.salaryFrom,
 					range_to: formData.salaryTo,
 				};

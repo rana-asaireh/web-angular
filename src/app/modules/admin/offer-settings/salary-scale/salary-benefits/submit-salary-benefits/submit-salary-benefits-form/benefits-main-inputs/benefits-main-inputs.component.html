@@ -26,17 +26,20 @@
 			(dropDownSearch)="getNationalitiesList($event)"
 		></hyr-form-input>
 	</div>
-	<div class="col-12 mb-3 text-left" *ngFor="let level of salaryScaleLevelsSchemas; index as i; let last = last">
+	<div
+		class="col-12 mb-3 text-left"
+		*ngFor="let salaryScaleLevelsSchema of salaryScaleLevelsSchemas; index as targetIndex; let last = last"
+	>
 		<hyr-dynamic-input-painter
-			[inputData]="level"
+			[inputData]="salaryScaleLevelsSchema"
 			[formGroup]="salaryScaleLevelsFormGroup"
 			(dropDownChanged)="
 				!last &&
 					salaryRangeService.onLevelChanged({
 						event: $event,
-						targetIndex: i,
-						SalaryScalelevelsSchemas: salaryScaleLevelsSchemas,
-						SalaryScaleLevelsListData: salaryScaleLevels
+						targetIndex,
+						salaryScaleLevelsSchemas,
+						salaryScaleLevels
 					})
 			"
 		></hyr-dynamic-input-painter>

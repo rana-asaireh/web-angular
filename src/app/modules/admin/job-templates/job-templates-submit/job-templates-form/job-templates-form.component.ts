@@ -442,7 +442,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 
 	addSalaryScaleLevels(): void {
 		this.salaryScaleLevelsSchemas = this.salaryRangeService.generateSalaryScaleLevels({
-			levels: this.salaryScaleLevels,
+			salaryScaleLevels: this.salaryScaleLevels,
 			selectedUnits: this.formValue?.salary_scale_units,
 			formGroup: this.formGroup,
 			controlName: 'salary_scale_units',

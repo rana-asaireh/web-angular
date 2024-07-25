@@ -2601,7 +2601,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		selectedUnits: SalaryScaleUnit[];
 	}): void {
 		this.salaryScaleLevelsSchemas = this.salaryRangeService.generateSalaryScaleLevels({
-			levels: salaryScaleLevels,
+			salaryScaleLevels,
 			selectedUnits,
 			formGroup: this.form,
 			controlName: 'salaryScaleLevels',
