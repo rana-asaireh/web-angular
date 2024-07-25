@@ -18,7 +18,7 @@ import { apiPaths } from '@shared/api-paths';
 import { Observable, combineLatest, of } from 'rxjs';
 import { JOB_POST_ITEM_ACTIONS, REQUISITION_TYPES } from '@shared/constants/jobs';
 import { map, mergeMap, tap } from 'rxjs/operators';
-import { SalaryRangeUnit, SalaryScaleLevel } from '@shared/models/salary-scale.model';
+import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
 import { ADMIN_ROLES, FIXED_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { Level } from '@shared/models/org-structure';
 import { DynamicInput, DynamicInputConfigs, Option } from '@shared/models/dynamic-input.model';
@@ -284,7 +284,7 @@ export class JobSubmitV2Service {
 											classes: 'col-lg-3 ',
 										},
 									};
-									scaleLevel.units.forEach((unit: SalaryRangeUnit, index: number) => {
+									scaleLevel.units.forEach((unit, index) => {
 										unit.name = unit.translations?.[this.currentLang]?.name;
 										schema.options?.push({
 											_id: `${unit._id || index}`,

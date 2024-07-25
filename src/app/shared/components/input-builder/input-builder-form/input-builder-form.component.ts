@@ -489,10 +489,6 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			'accepted_upload_types',
 			this.inputsGenerator.generateFormControl(this.acceptedUploadTypes),
 		);
-		this.formGroup.addControl(
-			'is_sensitive_data',
-			this.inputsGenerator.generateFormControl(this.isSensitiveDataCheckbox),
-		);
 		// in update case init choices list values
 		this.inputData?.options?.forEach((option: any) => {
 			if (this.choice) {

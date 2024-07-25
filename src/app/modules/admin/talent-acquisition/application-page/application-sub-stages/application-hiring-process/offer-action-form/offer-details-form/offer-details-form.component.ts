@@ -4,7 +4,7 @@ import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dro
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { ApplicationDetailService } from '../../../../application-detail.service';
 import { TalentAcquisitionService } from '../../../../../services/talent-acquisition.service';
-import { SalaryRange, SalaryRangeUnit, SalaryScaleLevel } from '@shared/models/salary-scale.model';
+import { SalaryRange, SalaryScaleLevel } from '@shared/models/salary-scale.model';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { OfferLetter } from '@shared/models/offer-letter';
 import { Subject } from 'rxjs';
@@ -39,7 +39,7 @@ import { Stage } from '@shared/models/stages.model';
 import { City } from '@shared/models/countries-and-cities.model';
 import { DEBOUNCE_TIME, MIN_DATE } from '@shared/constants/general';
 import { LANGUAGE } from '@shared/constants/website-settings';
-import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { JOB_CURRENCY } from '@shared/constants/jobs';
 import convertNumberToWords from '@shared/utilities/convertNumberToWords';
@@ -51,6 +51,7 @@ import { Currency } from '@shared/models/currency.model';
 import { HiringOfferModel } from '@shared/models/hiring-offer.model';
 import { isNotNullable } from '@shared/utilities/object';
 import { UsersService } from 'src/app/modules/admin/users/services/users.service';
+import { SalaryRangeService } from 'src/app/modules/admin/offer-settings/salary-scale/salary-range/salary-range.service';
 @Component({
 	selector: 'hyr-offer-details-form',
 	templateUrl: './offer-details-form.component.html',
@@ -69,6 +70,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		public modalService: NgbModal,
 		private currentUserService: CurrentUserService,
 		private usersService: UsersService,
+		public salaryRangeService: SalaryRangeService,
 	) {}
 	@Input() editableMode = true;
 	@Output() offerShared = new EventEmitter<any>();
@@ -170,7 +172,6 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			isReadOnly: false,
 		},
 	};
-	salaryScaleLevelInputs: any = [];
 	salaryScaleSelectedUnits: string[] = [];
 	offerInformation: any;
 	salaryScale: { label: string; from: number; to: number; showSalaryOutOfRangeWarning: boolean } = {
@@ -231,6 +232,8 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	isMatchedBenefitsClicked = false;
 	activeOfferInformationTab = 'offer_information';
 	activeOfferTypeTab = 'offer_letter';
+	salaryScaleLevelsSchemas: DynamicInput[] = [];
+	salaryScaleLevels: SalaryScaleLevel[] = [];
 
 	ngOnInit(): void {
 		this.initializeForm();
@@ -341,8 +344,8 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		return this.formGroup.get('routingDocs') as FormArray;
 	}
 
-	get salaryScaleLevels(): FormArray {
-		return this.formGroup.get('salaryScaleLevels') as FormArray;
+	get salaryScaleLevelsFormGroup(): FormGroup {
+		return this.formGroup.get('salaryScaleLevels') as FormGroup;
 	}
 
 	isOfferWithRoutingDoc(): void {
@@ -362,10 +365,6 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 				);
 			}
 		});
-	}
-
-	levelGroup(index: number): FormGroup {
-		return this.salaryScaleLevels.controls[index] as FormGroup;
 	}
 
 	initializeForm(): void {
@@ -971,62 +970,26 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 
 	getSalaryScaleUnits(unitsList: any): void {
 		this.applicationDetailService.getSalaryScaleUnits().subscribe((scalesLevelsList: SalaryScaleLevel[]) => {
+			this.salaryScaleLevels = scalesLevelsList;
 			this.generateSalaryScaleLevelsDropDowns(scalesLevelsList, unitsList);
 		});
 	}
 
 	generateSalaryScaleLevelsDropDowns(scalesLevelsList: SalaryScaleLevel[], unitsList: any): void {
-		const currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
-		scalesLevelsList.forEach((scaleLevel: SalaryScaleLevel, index: number) => {
-			this.salaryScaleLevels.push(
-				new FormGroup({
-					name: this.inputsGenerator.generateFormControl(this.salaryScaleLevelInputs),
-				}),
-			);
-			scaleLevel.units.forEach((unit: SalaryRangeUnit) => {
-				unit.name = unit.translations?.[currentLanguage]?.name;
-			});
-			const dropDownList = this.talentAcquisitionService.fillDropDownOption(scaleLevel.units);
-
-			// to preselect value
-			const item = dropDownList.find((unit1: any) => {
-				return unitsList.some((unit2: any) => {
-					return unit2._id === unit1.key;
-				});
-			});
-
-			this.salaryScaleLevelInputs.push(
-				new Dropdown({
-					key: 'salaryScaleLevel',
-					label: scaleLevel.name,
-					value: item ? item.key : '',
-					placeholder: '',
-					validation: {
-						required: true,
-					},
-					options: dropDownList.map((unit: any) => {
-						return {
-							id: index,
-							key: unit.key,
-							value: unit.value,
-							translations: unit.translations,
-						};
-					}),
-					config: {
-						hideTopLabel: true,
-						isReadOnly: !this.editableMode,
-					},
-				}),
-			);
+		this.salaryScaleLevelsSchemas = this.salaryRangeService.generateSalaryScaleLevels({
+			salaryScaleLevels: scalesLevelsList,
+			selectedUnits: unitsList || [],
+			formGroup: this.formGroup,
+			controlName: 'salaryScaleLevels',
+			editableMode: this.editableMode,
 		});
-
 		setTimeout(() => {
 			this.salaryScaleLevelChanged();
 		});
 	}
 
 	getOfferInformation(): void {
-		this.applicationDetailService.getOfferInformation(this.applicationId).subscribe((data: any) => {
+		this.applicationDetailService.getOfferInformation(this.applicationId).subscribe(data => {
 			this.offerInformation = data;
 			const currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 			data.job_post.extra_details.salary_scale_units.forEach((unit: Unit) => {
@@ -1083,9 +1046,11 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	salaryScaleLevelChanged(): void {
 		this.resetOfferOnChangeAfterReplacement();
 		this.resetSalaryScale();
-		this.salaryScaleSelectedUnits = Object.values(this.formGroup.value.salaryScaleLevels)
-			.map((selectedUnit: any) => selectedUnit.name)
-			.filter(unit => unit) as string[];
+		const selectedUnits = this.salaryRangeService.getSelectedUnitsFromFormValue({
+			salaryScaleUnitsformGroupValue: this.formGroup.value.salaryScaleLevels,
+			salaryScaleLevels: this.salaryScaleLevels,
+		});
+		this.salaryScaleSelectedUnits = [...selectedUnits];
 		if (this.salaryScaleSelectedUnits.length) {
 			this.generateSalaryScale();
 		}
@@ -1093,11 +1058,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			this.isMatchedBenefitsClicked = false;
 		}
 
-		this.salaryScaleUnits = this.formGroup.value.salaryScaleLevels
-			.map((item: { name: string }) => {
-				return item.name;
-			})
-			.filter((item: string | null) => !!item);
+		this.salaryScaleUnits = [...selectedUnits];
 		this.getOfferLetters();
 	}
 
@@ -1560,11 +1521,11 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 
 	generateSalaryScaleUnits(className: string = ''): string {
 		// generate salary scale units from selected dropdowns
-		const selectedSalaryScaleUnits: { id: string; key: string; translations: Translation; value: string }[] = [];
+		const selectedSalaryScaleUnits: Option[] = [];
 		this.salaryScaleSelectedUnits.forEach((selectedUnit: string) => {
-			this.salaryScaleLevelInputs.forEach((input: InputBase) => {
-				input?.options?.forEach((unitOption: any) => {
-					if (selectedUnit === unitOption.key) {
+			this.salaryScaleLevelsSchemas.forEach(input => {
+				input?.options?.forEach(unitOption => {
+					if (selectedUnit === unitOption._id) {
 						selectedSalaryScaleUnits.push(unitOption);
 					}
 				});
@@ -1576,18 +1537,16 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		}
 
 		let salaryScaleUnitsString = `${this.tableStyle}<table class="main-table"><tbody>`;
-		selectedSalaryScaleUnits.forEach(
-			(salaryScaleUnit: { id: string; key: string; translations: Translation; value: string }) => {
-				salaryScaleUnitsString += '<tr>';
-				if (className === 'ltr' || !className) {
-					salaryScaleUnitsString += ` <td ${this.cellBorder} class="ltr">${salaryScaleUnit?.translations?.EN?.name}</td>`;
-				}
-				if (className === 'rtl' || !className) {
-					salaryScaleUnitsString += `<td ${this.cellBorder} class="rtl">${salaryScaleUnit?.translations?.AR?.name}</td>`;
-				}
-				salaryScaleUnitsString += '<tr/>';
-			},
-		);
+		selectedSalaryScaleUnits.forEach((salaryScaleUnit: Option) => {
+			salaryScaleUnitsString += '<tr>';
+			if (className === 'ltr' || !className) {
+				salaryScaleUnitsString += ` <td ${this.cellBorder} class="ltr">${salaryScaleUnit?.translations?.EN?.name}</td>`;
+			}
+			if (className === 'rtl' || !className) {
+				salaryScaleUnitsString += `<td ${this.cellBorder} class="rtl">${salaryScaleUnit?.translations?.AR?.name}</td>`;
+			}
+			salaryScaleUnitsString += '<tr/>';
+		});
 		salaryScaleUnitsString += '</tbody></table>';
 		return salaryScaleUnitsString;
 	}

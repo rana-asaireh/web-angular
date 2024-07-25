@@ -1057,7 +1057,7 @@
             "unit.name": "اسم الوحدة",
             "unit.ogr_structure": "وحدة الهيكل التنظيمي",
             "unit.levels": "المستويات",
-            "unit.parent": "أصل الوحدة",
+            "unit.parent_v1": "أصل الوحدة",
             "unit.hiring_manager": "مدير التوظيف",
             "unit.approvers": "المعتمدين",
             "unit.you_can_select_multiple": "يمكنك اختيار متعددة",

@@ -5,7 +5,7 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { Counter } from '@shared/components/form-inputs/components/counter/counter';
 import { ALERT_TYPES } from '@shared/components/alert/alert.component';
-import { ScaleLevel } from '@shared/models/salary-scale';
+import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
 
 @Component({
 	selector: 'hyr-submit-salary-structure-form',
@@ -17,13 +17,7 @@ export class SubmitSalaryStructureFormComponent implements OnInit, OnChanges {
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Input() alertType = ALERT_TYPES.SUCCESS;
 	@Input() isLoading = false;
-	@Input() salaryScaleLevels: ScaleLevel[] = [
-		{
-			name: '',
-			order: 0,
-			_id: '',
-		},
-	];
+	@Input() salaryScaleLevels: SalaryScaleLevel[] = [];
 
 	name: InputBase<string> = new TextBox({
 		key: 'name',

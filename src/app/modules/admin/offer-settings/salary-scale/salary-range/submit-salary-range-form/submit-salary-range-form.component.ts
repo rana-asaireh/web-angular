@@ -1,13 +1,13 @@
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
-import { AbstractControl, FormControl, FormGroup } from '@angular/forms';
-import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
+import { AbstractControl, FormGroup } from '@angular/forms';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { SalaryRange, SalaryScaleLevel } from '@shared/models/salary-scale.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { removeSpaces } from '@shared/utilities/string';
 import { TranslateService } from '@ngx-translate/core';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { SalaryRangeService } from '../salary-range.service';
 
 @Component({
 	selector: 'hyr-submit-salary-range-form',
@@ -16,7 +16,7 @@ import { TranslateService } from '@ngx-translate/core';
 })
 export class SubmitSalaryRangeFormComponent implements OnInit, OnChanges {
 	@Output() formSubmitted: EventEmitter<any> = new EventEmitter();
-	@Input() levels: SalaryScaleLevel[] = [];
+	@Input() salaryScaleLevels: SalaryScaleLevel[] = [];
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() salaryRange: SalaryRange | null = null;
 	salaryRangeErrorMsg = '';
@@ -51,23 +51,23 @@ export class SubmitSalaryRangeFormComponent implements OnInit, OnChanges {
 		},
 		value: 100000,
 	});
-
-	levelSchemas: Dropdown<{}>[] = [];
+	salaryScaleLevelsSchemas: DynamicInput[] = [];
 	currentLang = '';
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		private currentUserService: CurrentUserService,
 		private translate: TranslateService,
+		public salaryRangeService: SalaryRangeService,
 	) {}
 
 	ngOnInit(): void {
-		this.buildForm();
 		this.currentLang = this.currentUserService?.getCurrentLanguage()?.toUpperCase();
+		this.buildForm();
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
-		if (changes.levels.currentValue) {
+		if (changes.salaryScaleLevels.currentValue) {
 			this.buildForm();
 			setTimeout(() => {
 				if (this.salaryRange) {
@@ -85,36 +85,25 @@ export class SubmitSalaryRangeFormComponent implements OnInit, OnChanges {
 		this.form.get('salaryTo')?.patchValue(this.salaryTo.value);
 	}
 
+	generateSalaryScaleLevels(): void {
+		this.salaryScaleLevelsSchemas = this.salaryRangeService.generateSalaryScaleLevels({
+			salaryScaleLevels: this.salaryScaleLevels,
+			selectedUnits: this.salaryRange?.units,
+			formGroup: this.form,
+			controlName: 'units',
+		});
+	}
+	get salaryScaleLevelsFormGroup(): FormGroup {
+		return this.form.get('units') as FormGroup;
+	}
+
 	// build and populate update form with data
 	buildForm(): void {
-		if (this.levels?.length) {
+		if (this.salaryScaleLevels?.length) {
 			this.form.addControl('salaryFrom', this.inputsGenerator.generateFormControl(this.salaryFrom));
 			this.form.addControl('salaryTo', this.inputsGenerator.generateFormControl(this.salaryTo));
-			this.levels.forEach(level => {
-				this.form.addControl(this.getLevelControlName(level), this.getLevelFormInput(level));
-			});
-			this.levelSchemas = this.levels.map((level, index) => {
-				return new Dropdown({
-					key: this.getLevelControlName(level),
-					label: level.name,
-					placeholder: 'others.select',
-					config: {
-						isDisabled: !!index,
-						isSearchable: true,
-					},
-					options: level.units.map((unit, unitIndex) => {
-						return {
-							id: unitIndex,
-							key: unit._id,
-							value: unit.translations[this.currentLang].name || unit.name,
-						};
-					}),
-					validation: {
-						required: !index,
-					},
-				});
-			});
 		}
+		this.generateSalaryScaleLevels();
 		this.salaryRangeErrorMsg = this.translate.instant(
 			'settings.dropdown_values.from_value_must_be_less_than_to_value',
 			{
@@ -129,18 +118,6 @@ export class SubmitSalaryRangeFormComponent implements OnInit, OnChanges {
 			salaryFrom: salaryRange.range_from,
 			salaryTo: salaryRange.range_to,
 		};
-		this.levels.forEach((level, index) => {
-			const levelUnitId = this.salaryRange?.units.find(unit => unit.level === level._id)?._id;
-			formData[this.getLevelControlName(level)] = levelUnitId;
-			if (
-				formData[this.getLevelControlName(level)] &&
-				this.levels[index + 1] &&
-				this.form.controls[this.getLevelControlName(this.levels[index + 1])]
-			) {
-				(this.levelSchemas[index + 1].config || {}).isDisabled = false;
-			}
-		});
-
 		this.form.patchValue(formData);
 		this.salaryTo.value = formData.salaryTo;
 		this.salaryFrom.value = formData.salaryFrom;
@@ -149,34 +126,11 @@ export class SubmitSalaryRangeFormComponent implements OnInit, OnChanges {
 			min: this.salaryFrom.value,
 		};
 	}
-	getLevelFormInput(level: SalaryScaleLevel): FormControl {
-		const schema = new Dropdown({
-			key: this.getLevelControlName(level),
-			label: level.name,
-		});
 
-		return this.inputsGenerator.generateFormControl(schema);
-	}
-
-	getLevelControlName(level: SalaryScaleLevel): string {
-		return removeSpaces(level.name) + level.order;
-	}
 	onSubmit(): void {
 		this.formSubmitted.emit(this.form);
 	}
 
-	onLevelChanged(index: number): void {
-		if (this.levels[index + 1]) {
-			if (
-				this.form.controls[this.getLevelControlName(this.levels[index])]?.value &&
-				this.levelSchemas[index + 1].config
-			) {
-				(this.levelSchemas[index + 1].config || {}).isDisabled = false;
-			} else if (this.levelSchemas[index + 1].config) {
-				(this.levelSchemas[index + 1].config || {}).isDisabled = true;
-			}
-		}
-	}
 	lengthSliderRangeChanged($event: any): void {
 		this.form.get('salaryFrom')?.patchValue($event.from);
 		this.form.get('salaryTo')?.patchValue($event.to);

@@ -18,12 +18,25 @@
 
 		<div class="col-12">
 			<div class="d-flex flex-wrap mt-3 mx-n3" *ngIf="offerType === OFFER_LETTER_TYPES.OFFER_LETTER">
-				<hyr-form-input
-					*ngFor="let levelSchema of levelSchemas; index as i"
-					[input]="levelSchema"
-					[form]="formGroup"
+				<hyr-dynamic-input-painter
+					*ngFor="
+						let salaryScaleLevelsSchema of salaryScaleLevelsSchemas;
+						index as targetIndex;
+						let last = last
+					"
+					[inputData]="salaryScaleLevelsSchema"
+					[formGroup]="salaryScaleLevelsFormGroup"
 					class="mb-3 col-12 col-lg-6"
-				></hyr-form-input>
+					(dropDownChanged)="
+						!last &&
+							salaryRangeService.onLevelChanged({
+								event: $event,
+								targetIndex,
+								salaryScaleLevelsSchemas,
+								salaryScaleLevels
+							})
+					"
+				></hyr-dynamic-input-painter>
 			</div>
 			<div class="my-3">
 				<hyr-editor
