@@ -119,10 +119,9 @@ export class AdvancedSharedApplicantsV2Component implements OnInit {
 
 	fillHiringManagers(): void {
 		this.applicantsList.docs.forEach(applicant => {
-			if (applicant.job_post?.basic_details?.hiring_managers.length) {
-				applicant.job_post.basic_details.hiringManagers = this.orgStructureService.fillHiringMangers(
-					applicant.job_post,
-				);
+			const basicDetails = applicant.job_post?.basic_details;
+			if (basicDetails.hiring_managers?.length) {
+				basicDetails.hiringManagers = this.orgStructureService.fillHiringMangers(applicant.job_post);
 			}
 		});
 	}
