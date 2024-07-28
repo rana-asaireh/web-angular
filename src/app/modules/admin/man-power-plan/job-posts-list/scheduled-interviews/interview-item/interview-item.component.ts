@@ -125,6 +125,7 @@ export class InterviewItemComponent implements OnInit {
 	canRequestRefillEvaluations = false;
 	refillReason = '';
 	jobTitle = '';
+	showTooltip = false;
 
 	constructor(
 		private datePipe: LocalizedDatePipe,
@@ -157,6 +158,7 @@ export class InterviewItemComponent implements OnInit {
 		this.recruiters = this.orgStructure.fillRecruiters(this.interview.job_application.job_post);
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.generateInterviewJobTitle();
+		this.checkTextLength();
 	}
 
 	generateInterviewJobTitle() {
@@ -677,5 +679,8 @@ export class InterviewItemComponent implements OnInit {
 		modalReference.componentInstance.isSubmitButtonShown = false;
 		modalReference.componentInstance.header = 'talent_acquisition.refill_reason';
 		modalReference.componentInstance.body = this.refillReason;
+	}
+	checkTextLength(): void {
+		this.showTooltip = this.jobTitle.length > 25;
 	}
 }
