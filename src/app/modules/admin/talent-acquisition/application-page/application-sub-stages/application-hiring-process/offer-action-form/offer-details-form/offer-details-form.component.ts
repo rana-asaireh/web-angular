@@ -939,7 +939,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		const generatedDomElement = this.parser.parseFromString(offer, 'text/html');
 		const salaryPercentageItem = generatedDomElement.getElementById('salaryPercentage');
 		const previousSalaryItem = generatedDomElement.getElementById('previousSalary');
-		const totalCurrentSalary = Number(this.totalBenefitsValue);
+		const totalCurrentSalary = Number(this.totalBenefitsValue || this.formGroup?.value?.salaryToBeOffer);
 
 		if (!salaryPercentageItem || !previousSalaryItem || !totalCurrentSalary) {
 			return offer;

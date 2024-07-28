@@ -32,7 +32,7 @@ export class EditorComponent implements OnInit, OnChanges {
 
 	inputChange: Subject<any> = new Subject<any>();
 	data = '';
-
+	lastScrollPosition = 0;
 	constructor(
 		private translateService: TranslateService,
 		public editorService: EditorService,
@@ -54,7 +54,16 @@ export class EditorComponent implements OnInit, OnChanges {
 
 	ngOnChanges(): void {}
 
-	onReady(): void {
+	onReady(event: any): void {
+		const editor = event.editor;
+		editor.on('key', () => {
+			this.lastScrollPosition = editor.document.getBody().$.parentElement.scrollTop;
+		});
+		editor.on('change', () => {
+			if (this.lastScrollPosition) {
+				editor.document.getBody().$.parentElement.scrollTop = this.lastScrollPosition;
+			}
+		});
 		// TODO:: make the separator for all instances in the page
 		const elm = document.createElement(`div`);
 		elm.className = 'separator-container';
