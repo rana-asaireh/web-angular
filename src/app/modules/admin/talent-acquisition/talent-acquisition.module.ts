@@ -95,6 +95,7 @@ import { ApplicationTeamFeedsModalComponent } from './application-page/applicati
 import { SuggestedCandidateCardComponent } from './suggested-candidates/suggested-candidate-card/suggested-candidate-card.component';
 import { ApplicantCardTagsComponent } from './stages/applicant-card/applicant-card-tags/applicant-card-tags.component';
 import { InterviewerSuggestedDatesModalComponent } from './application-page/application-sub-stages/application-hiring-process/interview-action-form/interviewer-suggested-dates-modal/interviewer-suggested-dates-modal.component';
+import { ExtraFieldsModule } from '@v2/extra-fields/extra-fields.module';
 
 const declarations = [
 	StagesListComponent,
@@ -204,6 +205,7 @@ const declarations = [
 		FullCalendarModule,
 		InviewsModule,
 		SettingsV2Module,
+		ExtraFieldsModule,
 	],
 	exports: [declarations],
 	providers: [DatePipe],

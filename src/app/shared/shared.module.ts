@@ -75,7 +75,6 @@ import { SocialButtonsContentComponent } from './components/social-buttons/socia
 import { DateRangeComponent } from './components/left-side-filter/date-range/date-range.component';
 import { JobPostPrettyStatusComponent } from './components/job-post-pretty-status/job-post-pretty-status.component';
 import { RemixIconsListComponent } from './components/remix-icons-list/remix-icons-list.component';
-import { JobExtraInputFieldModalComponent } from '../modules/admin/job-extra-fields/components/job-extra-input-field-modal/job-extra-input-field-modal.component';
 import { ExportableFieldCardComponent } from '../modules/admin/exportable-fields/exportable-field-card/exportable-field-card.component';
 import { CKEditorModule } from 'ckeditor4-angular';
 import { SelectionBarComponent } from './components/selection-bar/selection-bar.component';
@@ -225,7 +224,6 @@ const components = [
 	ReasonInputModalComponent,
 	MapComponent,
 	InputBuilderModalComponent,
-	JobExtraInputFieldModalComponent,
 	InputBuilderFormComponent,
 	DynamicInputPainterComponent,
 	TreeViewComponent,

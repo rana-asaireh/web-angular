@@ -719,6 +719,13 @@ export const apiPaths = {
 				performAction: `${environment.apiPath}/assessment-submissions/{id}/{action}`,
 			},
 		},
+		extraFields: {
+			list: `${environment.apiPath}/extra-fields/{group}`,
+			create: `${environment.apiPath}/extra-fields/{group}`,
+			update: `${environment.apiPath}/extra-fields/{group}/{id}`,
+			delete: `${environment.apiPath}/extra-fields/{group}/{id}`,
+			values: `${environment.apiPath}/extra-fields/{group}/values/{id}`,
+		},
 	},
 	jobSeeker: {
 		updateJobSeekerJoiningDate: `${environment.apiPath}/job-offer/{id}/update-joining-date`,

@@ -4,11 +4,12 @@ import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import { HttpClient } from '@angular/common/http';
 import { JobExtraFieldItem, JobExtraFieldsList } from '@shared/models/job-extra-fields.model';
+import { ExtraFieldsServiceInterface } from '@v2/extra-fields/services/extra-fields-interface.service';
 
 @Injectable({
 	providedIn: 'root',
 })
-export class JobExtraFieldsService {
+export class JobExtraFieldsService implements ExtraFieldsServiceInterface {
 	constructor(private http: HttpClient) {}
 
 	/**

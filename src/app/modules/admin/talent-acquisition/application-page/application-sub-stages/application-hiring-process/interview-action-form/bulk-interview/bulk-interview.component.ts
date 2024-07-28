@@ -67,6 +67,10 @@ import { InterviewerSuggestedDatesModalComponent } from '../interviewer-suggeste
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { INTERVIEWER_SUGGESTED_DATES_REQUEST_STATUS } from '@shared/constants/interviews';
 import { InterviewService } from 'src/app/modules/admin/talent-acquisition/services/interview.service';
+import { ExtraFieldsService } from '@v2/extra-fields/services/extra-fields.service';
+import { ExtraFieldValue } from '@shared/models/extra-field.model';
+import { EXTRA_FIELD_GROUP } from '@shared/constants/extra-fields';
+import { ExtraFieldValuesModalComponent } from '@v2/extra-fields/components/extra-field-values-modal/extra-field-values-modal.component';
 
 @Component({
 	selector: 'hyr-bulk-interview',
@@ -209,6 +213,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 	INTERVIEWER_SUGGESTED_DATES_REQUEST_STATUS = INTERVIEWER_SUGGESTED_DATES_REQUEST_STATUS;
 	interviewersSuggestedDatesList: interviewerSuggestedDatesList = [];
 	selectedInterviewers: string[] = [];
+	extraFieldValues: ExtraFieldValue[] = [];
 
 	constructor(
 		public activeModal: NgbActiveModal,
@@ -226,6 +231,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 		private talentAcquisitionService: TalentAcquisitionService,
 		private ref: ChangeDetectorRef,
 		private interviewService: InterviewService,
+		private extraFieldsService: ExtraFieldsService,
 	) {
 		this.fullNamePipe = new FullNamePipe();
 		this.localizedDatePipe = new LocalizedDatePipe(translateService);
@@ -297,6 +303,9 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 		}
 		if (simpleChanges.activeInterview && this.activeInterview) {
 			this.interviewersForActiveInterview = this.activeInterview?.interviewers || [];
+			if (this.activeInterview?.details?.response?.accepted) {
+				this.loadExtraFieldValues();
+			}
 		}
 		if (this.application && (simpleChanges.application || (this.stageToView && simpleChanges.stageToView))) {
 			// fixes the case where 2 interview stages are after each other
@@ -327,6 +336,14 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 				}
 			}
 		}
+	}
+
+	loadExtraFieldValues(): void {
+		this.extraFieldsService
+			.getValues(this.activeInterview?._id || '', EXTRA_FIELD_GROUP.INTERVIEW)
+			.subscribe(values => {
+				this.extraFieldValues = values;
+			});
 	}
 
 	// to load dates he requested from reschecule interview requests
@@ -1193,5 +1210,12 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 					});
 			}
 		});
+	}
+
+	openExtraFieldValuesModal(): void {
+		const modalRef = this.modalService.open(ExtraFieldValuesModalComponent);
+		modalRef.componentInstance.title = 'settings.extra_fields.' + EXTRA_FIELD_GROUP.INTERVIEW + '_details';
+		modalRef.componentInstance.extraFieldValues = this.extraFieldValues;
+		modalRef.result.then(() => {}).catch(() => {});
 	}
 }

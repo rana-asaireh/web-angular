@@ -1,0 +1,18 @@
+<hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="submitInput()">
+	<ng-template #itemTemplate>
+		<hyr-input-builder-form
+			[formGroup]="formGroup"
+			[inputData]="inputData"
+			[showValidations]="showValidations"
+			[isInputRequired]="isInputRequired"
+		></hyr-input-builder-form>
+		<div class="d-flex flex-column align-items-start mt-3" *ngIf="showExtraInputs">
+			<hyr-dynamic-input-painter [inputData]="isExportable" [formGroup]="formGroup"></hyr-dynamic-input-painter>
+			<hyr-dynamic-input-painter [inputData]="isImportable" [formGroup]="formGroup"></hyr-dynamic-input-painter>
+			<hyr-dynamic-input-painter
+				[inputData]="isVisibleForJobSeeker"
+				[formGroup]="formGroup"
+			></hyr-dynamic-input-painter>
+		</div>
+	</ng-template>
+</hyr-modal-wrapper>

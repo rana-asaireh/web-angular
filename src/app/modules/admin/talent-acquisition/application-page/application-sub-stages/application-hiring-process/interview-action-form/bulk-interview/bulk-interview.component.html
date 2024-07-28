@@ -95,8 +95,19 @@
 						<hyr-interview-details class="col-sm-9" [interview]="activeInterview"></hyr-interview-details>
 					</div>
 					<div class="border-top mt-2 pt-4" *ngIf="canRecruiterAcceptInterview()">
-						<div class="col-sm-6">
-							<hyr-interview-action-details [interview]="activeInterview"></hyr-interview-action-details>
+						<div class="d-flex">
+							<div class="col-sm-6">
+								<hyr-interview-action-details
+									[interview]="activeInterview"
+								></hyr-interview-action-details>
+							</div>
+							<div class="col-sm-6 d-flex justify-content-end" *ngIf="extraFieldValues.length">
+								<hyr-button
+									label="talent_acquisition.view_details"
+									type="btn-secondary"
+									(clicked)="openExtraFieldValuesModal()"
+								></hyr-button>
+							</div>
 						</div>
 						<hyr-interview-action-behalf-of-candidate
 							[interview]="activeInterview"

@@ -229,6 +229,12 @@ const routes: Routes = [
 				canActivate: [IsSiteManagerGuard],
 			},
 			{
+				path: 'extra-fields',
+				loadChildren: () =>
+					import('./modules/v2/extra-fields/extra-fields.module').then(m => m.ExtraFieldsModule),
+				canActivate: [IsNotEmployerSystemGuard],
+			},
+			{
 				path: 'no-permission',
 				component: PermissionWarningComponent,
 			},
