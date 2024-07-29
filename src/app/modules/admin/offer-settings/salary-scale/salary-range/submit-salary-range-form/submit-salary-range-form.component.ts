@@ -91,6 +91,7 @@ export class SubmitSalaryRangeFormComponent implements OnInit, OnChanges {
 			selectedUnits: this.salaryRange?.units,
 			formGroup: this.form,
 			controlName: 'units',
+			isFirstLevelRequired: true,
 		});
 	}
 	get salaryScaleLevelsFormGroup(): FormGroup {

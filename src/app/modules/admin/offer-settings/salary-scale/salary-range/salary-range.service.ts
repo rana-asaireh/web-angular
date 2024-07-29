@@ -131,12 +131,14 @@ export class SalaryRangeService {
 		formGroup,
 		controlName,
 		editableMode = true,
+		isFirstLevelRequired = false,
 	}: {
 		salaryScaleLevels: SalaryScaleLevel[];
 		selectedUnits: SalaryScaleUnit[] | undefined;
 		formGroup: FormGroup | null;
 		controlName: string;
 		editableMode?: boolean;
+		isFirstLevelRequired?: boolean;
 	}): DynamicInput[] {
 		const currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		const levelInputs: DynamicInput[] = [];
@@ -159,7 +161,7 @@ export class SalaryRangeService {
 					currentUserLanguage,
 					canShowCurrentLevelOptions,
 					currentLevelValue,
-					exists: !index,
+					exists: isFirstLevelRequired && !index,
 					editableMode,
 					levelKey,
 				}),

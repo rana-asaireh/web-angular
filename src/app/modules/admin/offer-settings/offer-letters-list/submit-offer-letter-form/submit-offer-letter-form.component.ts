@@ -134,12 +134,20 @@ export class SubmitOfferLetterFormComponent implements OnChanges {
 	}
 
 	onSubmit(): void {
-		this.formGroup.value.content = this.editorContent;
-		const units = this.salaryRangeService.getSelectedUnitsFromFormValue({
-			salaryScaleUnitsformGroupValue: this.formGroup.value.salary_scale_units,
-			salaryScaleLevels: this.salaryScaleLevels,
+		const formGroupValue = this.formGroup.value;
+		const units =
+			this.offerType === OFFER_LETTER_TYPES.OFFER_LETTER
+				? this.salaryRangeService.getSelectedUnitsFromFormValue({
+						salaryScaleUnitsformGroupValue: formGroupValue.salary_scale_units,
+						salaryScaleLevels: this.salaryScaleLevels,
+				  })
+				: [];
+
+		this.formSubmitted.emit({
+			name: formGroupValue.name,
+			content: this.editorContent,
+			...(units.length && { salary_scale_units: units }),
 		});
-		this.formSubmitted.emit({ ...this.formGroup.value, ...(units.length && { salary_scale_units: units }) });
 	}
 
 	goBack(): void {

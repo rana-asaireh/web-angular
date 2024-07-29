@@ -1179,7 +1179,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			this.loadFullDetailsDropdownValues();
 			this.addSalaryScaleLevels({
 				salaryScaleLevels: this.salaryScaleLevels,
-				selectedUnits: this.formInitialValue.salaryScaleLevels,
+				selectedUnits: this.formInitialValue?.salaryScaleLevels,
 			});
 		}
 		this.loadJobTemplates();
@@ -1458,7 +1458,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			this.isFullDetailsChanged.emit(this.isFullDetails);
 			this.addSalaryScaleLevels({
 				salaryScaleLevels: this.salaryScaleLevels,
-				selectedUnits: this.formInitialValue.salaryScaleLevels,
+				selectedUnits: this.formInitialValue?.salaryScaleLevels,
 			});
 			this.loadFullDetailsDropdownValues();
 
@@ -1808,7 +1808,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			if (this.salaryScaleLevels.length) {
 				this.addSalaryScaleLevels({
 					salaryScaleLevels: this.salaryScaleLevels,
-					selectedUnits: this.formInitialValue.salaryScaleLevels,
+					selectedUnits: this.formInitialValue?.salaryScaleLevels,
 				});
 			}
 		}
@@ -1816,7 +1816,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			// add salaryScaleLevels
 			this.addSalaryScaleLevels({
 				salaryScaleLevels: this.salaryScaleLevels,
-				selectedUnits: this.formInitialValue.salaryScaleLevels,
+				selectedUnits: this.formInitialValue?.salaryScaleLevels,
 			});
 		}
 		if (changes.websiteSettings?.currentValue) {
