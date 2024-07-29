@@ -1,5 +1,5 @@
 import { TranslateService } from '@ngx-translate/core';
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { EditorService } from '@shared/components/editor/editor.service';
 import { CKEditor4 } from 'ckeditor4-angular/ckeditor';
 import { FilesService } from '@shared/services/files.service';
@@ -16,7 +16,7 @@ declare let CKEDITOR: CKEditor4.Editor;
 	templateUrl: './editor.component.html',
 	styleUrls: ['./editor.component.scss'],
 })
-export class EditorComponent implements OnInit, OnChanges {
+export class EditorComponent implements OnInit {
 	@Output() changed = new EventEmitter<any>();
 	@Input() editorData = '';
 	@Input() isDisabled = false;
@@ -33,6 +33,7 @@ export class EditorComponent implements OnInit, OnChanges {
 	inputChange: Subject<any> = new Subject<any>();
 	data = '';
 	lastScrollPosition = 0;
+
 	constructor(
 		private translateService: TranslateService,
 		public editorService: EditorService,
@@ -51,8 +52,6 @@ export class EditorComponent implements OnInit, OnChanges {
 			};
 		}
 	}
-
-	ngOnChanges(): void {}
 
 	onReady(event: any): void {
 		const editor = event.editor;
