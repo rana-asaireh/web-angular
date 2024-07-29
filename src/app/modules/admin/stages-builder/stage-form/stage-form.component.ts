@@ -655,7 +655,7 @@ export class StageFormComponent implements OnInit {
 		};
 	}
 
-	openAddNewCheckListItem(category: any, categoryIndex: number): void {
+	openAddNewCheckListItem(category: any): void {
 		const modalReference = this.modalService.open(StageChecklistItemFormComponent, {
 			size: 'xl',
 			centered: true,
@@ -671,11 +671,8 @@ export class StageFormComponent implements OnInit {
 							category._id,
 							this.getCheckListItemPayload(cheListItem),
 						)
-						.subscribe(response => {
-							this.stageDetails?.categories?.splice(categoryIndex, 1, response);
-							if (this.stageDetails) {
-								this.categories = this.parseCategoriesFromAPIToFormModel(this.stageDetails);
-							}
+						.subscribe(() => {
+							this.loadStageData();
 							this.toastService.show(
 								this.translate.instant('settings.stages_builder.created_successfully'),
 								{
