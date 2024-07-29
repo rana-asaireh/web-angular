@@ -321,10 +321,10 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 				modalReference.componentInstance.submitLabel = 'others.accept';
 				modalReference.componentInstance.confirmationType = 'submit';
 				modalReference.componentInstance.header = this.translate.instant(
-					'job_seeker.accept_interview_confirmation_title',
+					'job_seeker.' + (fields?.length ? 'fill_and_' : '') + 'accept_interview_confirmation_title',
 				);
 				modalReference.componentInstance.body = this.translate.instant(
-					'job_seeker.accept_interview_confirmation_body',
+					'job_seeker.' + (fields?.length ? 'fill_and_' : '') + 'accept_interview_confirmation_body',
 				);
 				modalReference.result
 					.then(formValue => {

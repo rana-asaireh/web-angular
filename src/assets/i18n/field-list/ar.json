@@ -345,6 +345,16 @@
         "employer":"صاحب عمل",
         "cover_picture":"صورة الغلاف",
         "offer_benefits_exported": "المزايا المصدرة من العرض",
-        "country_of_issue": "بلد الاصدار"
+        "country_of_issue": "بلد الاصدار",
+        "Text area": "الوصف",
+        "Text input": "ايميل العمل",
+        "Multiple Choices": "خيارات متعددة",
+        "Single Choice": "خيار واحد",
+        "Dropdown Values": "القطاع",
+        "Dropdown List": "خيار محدد",
+        "Date": "تاريخ",
+        "Time picker": "وقت",
+        "Phone": "رقم الهاتف",
+        "Uploaded file": "ملف"
     }
 }
