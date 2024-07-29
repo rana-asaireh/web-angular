@@ -32,6 +32,7 @@ import { FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { SalaryRangeService } from '../../../offer-settings/salary-scale/salary-range/salary-range.service';
 import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
+import { SalaryScaleUnit } from '@shared/models/salary-scale-units.model';
 
 @Component({
 	selector: 'hyr-job-templates-form',
@@ -295,6 +296,10 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 		this.getFunctionalAreasList();
 		this.getSectorsList();
 		this.getOrgStructuresList();
+		this.salaryScaleService.getSalaryScaleLevels().subscribe(data => {
+			this.salaryScaleLevels = data;
+			this.addSalaryScaleLevels({});
+		});
 		this.getEducationList();
 		this.getSkillList();
 		this.filterByOrg = this.websiteSettings.filter_by_org;
@@ -324,6 +329,10 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 					orgStructureLevels[this.selectedOrgStructure.levels[index]?._id] = unit;
 				}
 			});
+			const salaryScaleUnitsChanges = changes?.formValue?.currentValue?.salary_scale_units;
+			if (salaryScaleUnitsChanges) {
+				this.addSalaryScaleLevels({ salaryScaleUnits: salaryScaleUnitsChanges });
+			}
 
 			this.ref.detectChanges();
 			this.formGroup.patchValue({
@@ -402,10 +411,6 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 				hiring_managers: hiringManagers,
 				approvers,
 			});
-			this.salaryScaleService.getSalaryScaleLevels().subscribe(data => {
-				this.salaryScaleLevels = data;
-				this.addSalaryScaleLevels();
-			});
 		});
 	}
 
@@ -440,10 +445,10 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 		};
 	}
 
-	addSalaryScaleLevels(): void {
+	addSalaryScaleLevels({ salaryScaleUnits = [] }: { salaryScaleUnits?: SalaryScaleUnit[] }): void {
 		this.salaryScaleLevelsSchemas = this.salaryRangeService.generateSalaryScaleLevels({
 			salaryScaleLevels: this.salaryScaleLevels,
-			selectedUnits: this.formValue?.salary_scale_units,
+			selectedUnits: salaryScaleUnits,
 			formGroup: this.formGroup,
 			controlName: 'salary_scale_units',
 		});

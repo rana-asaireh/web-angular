@@ -24,7 +24,7 @@ export class SalaryScaleService {
 				const currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 				data.forEach(scaleLevel => {
 					scaleLevel.units.forEach(unit => {
-						unit.name = unit.translations?.[currentLanguage]?.name;
+						unit.name = unit.translations?.[currentLanguage]?.name || unit.name;
 					});
 				});
 				return data;

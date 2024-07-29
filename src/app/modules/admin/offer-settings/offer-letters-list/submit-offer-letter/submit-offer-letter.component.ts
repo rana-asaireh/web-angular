@@ -65,9 +65,11 @@ export class SubmitOfferLetterComponent implements OnInit {
 		if (this.isPreview) {
 			this.preview();
 		}
-		this.salaryScaleService.getSalaryScaleLevels().subscribe(result => {
-			this.salaryScaleLevels = result;
-		});
+		if (this.offerType === this.OFFER_LETTER_TYPES.OFFER_LETTER) {
+			this.salaryScaleService.getSalaryScaleLevels().subscribe(result => {
+				this.salaryScaleLevels = result;
+			});
+		}
 	}
 
 	getOfferLetterDetails(): void {
