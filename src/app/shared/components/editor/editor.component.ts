@@ -53,7 +53,7 @@ export class EditorComponent implements OnInit {
 		}
 	}
 
-	onReady(event: any): void {
+	onReady(event: CKEditor4.EventInfo): void {
 		const editor = event.editor;
 		editor.on('key', () => {
 			this.lastScrollPosition = editor.document.getBody().$.parentElement.scrollTop;
