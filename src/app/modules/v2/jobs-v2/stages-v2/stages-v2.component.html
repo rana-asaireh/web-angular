@@ -164,34 +164,33 @@
 			[noResultsFound]="!applicantsList?.totalDocs"
 			wraperClasses="min-vh-100"
 		></hyr-no-results-found>
-		<hyr-primary-card-wrapper
-			[showHeader]="false"
-			[ngClass]="[
-				paginationService.pagination.collectionSize > paginationService.pagination.pageSize
-					? 'sticky-bottom'
-					: ''
-			]"
-		>
-			<ng-template #itemTemplate>
-				<div
-					class="row justify-content-end justify-content-sm-between mt-n4"
-					*ngIf="applicantsList && applicantsList.totalPages > 1"
-				>
-					<hyr-dynamic-input-painter
-						class="d-flex align-items-start justify-content-start ml-3 mt-4"
-						[formGroup]="formGroup"
-						[inputData]="numberOfApplications"
-						(dropDownChanged)="numberOfApplicationsToShow($event)"
-					></hyr-dynamic-input-painter>
-					<hyr-pagination
-						class="d-flex align-items-end justify-content-end flex-fill"
-						(valueChange)="changePage($event)"
-						[page]="paginationService.pagination.page"
-						[collectionSize]="paginationService.pagination.collectionSize"
-						[pageSize]="paginationService.pagination.pageSize"
-					></hyr-pagination>
-				</div>
-			</ng-template>
-		</hyr-primary-card-wrapper>
+		<ng-container *ngIf="applicantsList && applicantsList.totalPages > 1">
+			<hyr-primary-card-wrapper
+				[showHeader]="false"
+				[ngClass]="[
+					paginationService.pagination.collectionSize > paginationService.pagination.pageSize
+						? 'sticky-bottom'
+						: ''
+				]"
+			>
+				<ng-template #itemTemplate>
+					<div class="row justify-content-end justify-content-sm-between mt-n4">
+						<hyr-dynamic-input-painter
+							class="d-flex align-items-start justify-content-start ml-3 mt-4"
+							[formGroup]="formGroup"
+							[inputData]="numberOfApplications"
+							(dropDownChanged)="numberOfApplicationsToShow($event)"
+						></hyr-dynamic-input-painter>
+						<hyr-pagination
+							class="d-flex align-items-end justify-content-end flex-fill"
+							(valueChange)="changePage($event)"
+							[page]="paginationService.pagination.page"
+							[collectionSize]="paginationService.pagination.collectionSize"
+							[pageSize]="paginationService.pagination.pageSize"
+						></hyr-pagination>
+					</div>
+				</ng-template>
+			</hyr-primary-card-wrapper>
+		</ng-container>
 	</div>
 </div>
