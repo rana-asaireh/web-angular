@@ -11,7 +11,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { Role } from '@shared/models/user.model';
-import { Location } from '@angular/common';
+import { Router } from '@angular/router';
 
 @Component({
 	selector: 'hyr-roles-submit-form',
@@ -37,16 +37,20 @@ export class RolesSubmitFormComponent implements OnInit {
 	canCreate = false;
 	canUpdate = false;
 	isLoading = false;
+	previousUrl = '';
 
 	constructor(
 		private rolesService: RolesService,
 		private inputsGenerator: InputsGeneratorService,
 		private fb: FormBuilder,
-		private location: Location,
+		private router: Router,
 		private currentUserService: CurrentUserService,
 		private toastService: ToastService,
 		private translateService: TranslateService,
-	) {}
+	) {
+		this.previousUrl =
+			this.router?.getCurrentNavigation()?.previousNavigation?.finalUrl?.toString() || '/admin/roles';
+	}
 
 	ngOnInit(): void {
 		this.formGroup = this.inputsGenerator.generateFormGroup([this.name]);
@@ -102,7 +106,7 @@ export class RolesSubmitFormComponent implements OnInit {
 			: this.rolesService.create(payload);
 		submitApiCall?.subscribe(
 			() => {
-				this.location.back();
+				this.router.navigateByUrl(this.previousUrl);
 				this.toastService.show(
 					this.translateService.instant(
 						this.roleId
