@@ -71,15 +71,15 @@ export class StageFormComponent implements OnInit {
 	});
 	informCandidateToResign: InputBase<boolean> = new Checkbox({
 		key: 'inform_candidate_to_resign',
-		label: 'settings.stages_builder.inform_candidate_to_resign_v2',
-		placeholder: 'settings.stages_builder.inform_candidate_to_resign_v2',
+		label: 'settings.stages_builder.inform_candidate_to_resign_v3',
+		placeholder: 'settings.stages_builder.inform_candidate_to_resign_v3',
 		config: {
 			hideTopLabel: true,
 		},
 	});
 	initialSigniture: InputBase<boolean> = new Checkbox({
 		key: 'initial_signature',
-		label: 'settings.stages_builder.initial_signature_v2',
+		label: 'settings.stages_builder.initial_signature_v3',
 		config: {
 			hideTopLabel: true,
 		},
@@ -158,7 +158,7 @@ export class StageFormComponent implements OnInit {
 	};
 	allApproversSignaturesRequired: DynamicInput = {
 		key: 'all_approvers_signature_required',
-		label: 'settings.stages_builder.all_approvers_signature_required_v2',
+		label: 'settings.stages_builder.all_approvers_signature_required_v3',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {
 			hideTopLabel: true,
