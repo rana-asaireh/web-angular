@@ -5,12 +5,20 @@ import { map } from 'rxjs/operators';
 import { HttpClient } from '@angular/common/http';
 import { User } from '@shared/models/user.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
+import { ModalComponent } from '@shared/components/modal/modal.component';
+import { TranslateService } from '@ngx-translate/core';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class JobSeekerSettingsService {
-	constructor(private http: HttpClient, private currentUserService: CurrentUserService) {}
+	constructor(
+		private http: HttpClient,
+		private currentUserService: CurrentUserService,
+		private modalService: NgbModal,
+		private translateService: TranslateService,
+	) {}
 
 	/**
 	 * Submit a request to change the password
@@ -32,5 +40,18 @@ export class JobSeekerSettingsService {
 				return data;
 			}),
 		);
+	}
+
+	openSubmitModal(data: { header: string; body: string }): NgbModalRef {
+		const modalReference = this.modalService.open(ModalComponent, {
+			ariaLabelledBy: 'modal-basic-title',
+			centered: true,
+		});
+		modalReference.componentInstance.header = this.translateService.instant(data.header);
+		modalReference.componentInstance.body = this.translateService.instant(data.body);
+		modalReference.componentInstance.confirmationType = 'submit';
+		modalReference.componentInstance.submitLabel = 'others.yes';
+		modalReference.componentInstance.closeLabel = 'others.no';
+		return modalReference;
 	}
 }

@@ -1,8 +1,5 @@
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateService } from '@ngx-translate/core';
-import { ModalComponent } from '@shared/components/modal/modal.component';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { JobSeekerSettingsService } from '../../job-seeker/settings/job-seeker-settings.service';
@@ -25,8 +22,6 @@ export class JobseekerPrivacySettingsComponent implements OnInit {
 	};
 
 	constructor(
-		private modalService: NgbModal,
-		private translateService: TranslateService,
 		private jobseekerSettingsService: JobSeekerSettingsService,
 		private currentUserService: CurrentUserService,
 		private socketService: SocketService,
@@ -42,17 +37,10 @@ export class JobseekerPrivacySettingsComponent implements OnInit {
 	updateJobseekerWithdrawalConsent(event: { event: { control: FormControl } }): void {
 		const formControl = event.event.control;
 		if (formControl.value) {
-			const modalReference = this.modalService.open(ModalComponent, {
-				ariaLabelledBy: 'modal-basic-title',
-				centered: true,
+			const modalReference = this.jobseekerSettingsService.openSubmitModal({
+				header: 'job_seeker.withdraw_consent',
+				body: 'job_seeker.are_you_sure_you_want_to_withdraw',
 			});
-			modalReference.componentInstance.header = this.translateService.instant('job_seeker.withdraw_consent');
-			modalReference.componentInstance.body = this.translateService.instant(
-				'job_seeker.are_you_sure_you_want_to_withdraw',
-			);
-			modalReference.componentInstance.confirmationType = 'submit';
-			modalReference.componentInstance.submitLabel = 'others.yes';
-			modalReference.componentInstance.closeLabel = 'others.no';
 			modalReference.result
 				.then(() => {
 					formControl.disable();
