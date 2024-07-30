@@ -7,6 +7,7 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { JobSeekerSettingsService } from '../../job-seeker/settings/job-seeker-settings.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { SocketService } from '@shared/services/socket/socket.service';
 
 @Component({
 	selector: 'hyr-jobseeker-privacy-settings',
@@ -28,6 +29,7 @@ export class JobseekerPrivacySettingsComponent implements OnInit {
 		private translateService: TranslateService,
 		private jobseekerSettingsService: JobSeekerSettingsService,
 		private currentUserService: CurrentUserService,
+		private socketService: SocketService,
 	) {}
 
 	ngOnInit(): void {
@@ -47,9 +49,6 @@ export class JobseekerPrivacySettingsComponent implements OnInit {
 			modalReference.componentInstance.header = this.translateService.instant('job_seeker.withdraw_consent');
 			modalReference.componentInstance.body = this.translateService.instant(
 				'job_seeker.are_you_sure_you_want_to_withdraw',
-			);
-			modalReference.componentInstance.hint = this.translateService.instant(
-				'job_seeker.your_data_will_be_deleted',
 			);
 			modalReference.componentInstance.confirmationType = 'submit';
 			modalReference.componentInstance.submitLabel = 'others.yes';
@@ -72,6 +71,10 @@ export class JobseekerPrivacySettingsComponent implements OnInit {
 		this.jobseekerSettingsService.withdrawConsent(body).subscribe(
 			() => {
 				formControl.enable();
+				this.socketService?.disconnectSocket();
+				this.currentUserService.handleUserLoggingOut({
+					path: this.currentUserService.getUserAuthenticationPage(),
+				});
 			},
 			() => {
 				formControl.patchValue(!body.undo ? undefined : true);
