@@ -13,7 +13,15 @@ import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
 export class SalaryScaleStructureComponent implements OnInit {
 	isLoading = false;
 	alertType = ALERT_TYPES.SUCCESS;
-	salaryScaleLevels: SalaryScaleLevel[] = [];
+	salaryScaleLevels: SalaryScaleLevel[] = [
+		{
+			name: '',
+			order: 0,
+			_id: '',
+			deleted: false,
+			units: [],
+		},
+	];
 
 	constructor(
 		private salaryScaleService: SalaryScaleService,
