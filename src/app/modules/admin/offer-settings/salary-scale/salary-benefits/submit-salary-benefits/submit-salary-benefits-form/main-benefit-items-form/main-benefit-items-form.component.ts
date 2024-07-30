@@ -14,7 +14,12 @@ import { BenefitFormValue } from '@shared/models/benefits.model';
 import { Subject } from 'rxjs';
 import { debounceTime } from 'rxjs/operators';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { DEBOUNCE_TIME, SALARY_BENEFITS_TYPES, SALARY_TO_BE_OFFERED } from '@shared/constants/general';
+import {
+	DEBOUNCE_TIME,
+	SALARY_BENEFITS_TYPES,
+	SALARY_TO_BE_OFFERED,
+	SALARY_TO_BE_OFFERED_VARIABLE,
+} from '@shared/constants/general';
 import { LANGUAGE } from '@shared/constants/website-settings';
 
 @Component({
@@ -44,6 +49,8 @@ export class MainBenefitItemsFormComponent implements OnInit {
 	showPercentageTotalWarningMessage = false;
 	SALARY_BENEFITS_TYPES = SALARY_BENEFITS_TYPES;
 	SALARY_TO_BE_OFFERED = SALARY_TO_BE_OFFERED;
+	SALARY_TO_BE_OFFERED_VARIABLE = SALARY_TO_BE_OFFERED_VARIABLE;
+
 	benefitTypesArray: string[] = [];
 	activeTab = '';
 	benefitsToShow: any = {
