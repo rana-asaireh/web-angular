@@ -127,7 +127,7 @@ export class StageFormComponent implements OnInit {
 	});
 	onSiteCandidateSignature: InputBase<boolean> = new Checkbox({
 		key: 'on_site_candidate_signature',
-		label: 'settings.stages_builder.on_site_candidate_signature',
+		label: 'settings.stages_builder.on_site_candidate_signature_v2',
 		config: {
 			hideTopLabel: true,
 		},

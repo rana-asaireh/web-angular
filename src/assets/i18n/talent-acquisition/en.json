@@ -584,7 +584,7 @@
         "grading_system100": "100",
         "rejection_reason": "Rejection Reason",
         "caused_by": "Caused By",
-        "on_site_candidate_signature": "on-site candidate signature",
+        "on_site_candidate_signature_v2":"on-site candidate signature",
         "disclaimer": "Disclaimer",
         "on_site_candidate_disclaimer": "You are about to submit a signature on behalf of the candidate, your name will be logged in the process logs. Are you sure you want to continue?",
         "offer_signed_successfully": "Job offer was signed successfully!",
