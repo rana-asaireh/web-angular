@@ -92,6 +92,13 @@ export class ProfileSchemaBuilderComponent implements OnChanges {
 			this.customSection.forEach(section => {
 				section.fields.forEach(field => {
 					field.formatterKey = this.schemaUtils?.pipe?.[field.type] ? `${field.type}` : 'text';
+					if (field.children?.length) {
+						field.children?.forEach(childField => {
+							childField.formatterKey = this.schemaUtils?.pipe?.[childField.type]
+								? `${childField.type}`
+								: 'text';
+						});
+					}
 					otherInformationSectionSchema.fields.push(field);
 				});
 			});
@@ -101,6 +108,13 @@ export class ProfileSchemaBuilderComponent implements OnChanges {
 			this.customSection.forEach(section => {
 				section.fields.forEach(field => {
 					field.formatterKey = this.schemaUtils?.pipe?.[field.type] ? `${field.type}` : 'text';
+					if (field.children?.length) {
+						field.children?.forEach(childField => {
+							childField.formatterKey = this.schemaUtils?.pipe?.[childField.type]
+								? `${childField.type}`
+								: 'text';
+						});
+					}
 					this.schemas?.[customSectionIndex]?.fields.push(field);
 				});
 			});

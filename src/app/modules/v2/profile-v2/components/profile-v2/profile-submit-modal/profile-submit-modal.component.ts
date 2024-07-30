@@ -1,5 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormArray } from '@angular/forms';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { Profile } from '@shared/models/profile.model';
@@ -46,9 +47,18 @@ export class ProfileSubmitModalComponent implements OnInit {
 		this.isLoading = true;
 		let formattedResponse = {};
 		this.sectionFormArray.markAllAsTouched();
-		this.sectionFormArray.getRawValue()[0].fields.forEach((field: DynamicInput) => {
+		this.sectionFormArray.getRawValue()[0].fields.forEach((field: { [key in string]: any }) => {
 			if (this.schema.apiCallKey === 'customSection') {
 				formattedResponse = { ...field };
+				if (Array.isArray(field[field.key])) {
+					field[field.key].forEach((subField: DynamicInput) => {
+						Object.keys(subField).forEach((subFieldKey: string) => {
+							if (subField[subFieldKey].type === INPUT_BUILDER_TYPES.DATE) {
+								subField[subFieldKey][subFieldKey] = yearMonthDay(subField[subFieldKey][subFieldKey]);
+							}
+						});
+					});
+				}
 				if (field.type === 'date' && isNotNullable(field?.[field.key])) {
 					formattedResponse[field.key] = yearMonthDay(field?.[field.key]);
 				}

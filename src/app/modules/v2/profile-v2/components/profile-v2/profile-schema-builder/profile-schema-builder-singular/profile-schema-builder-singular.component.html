@@ -98,7 +98,11 @@
 	<span *ngIf="fieldValue === '-' && schema.fullWidth && checkIfVideo(fieldValue)"></span>
 
 	<span *ngIf="!(fieldValue === '-' && schema.fullWidth) && !checkIfVideo(fieldValue)">
-		{{ fieldValue | translate }}
+		{{
+			(schema?.section === 'custom_fields' && field.type === INPUT_BUILDER_TYPES?.DROPDOWN_LIST
+				? 'fields_list.'
+				: '') + fieldValue | translate
+		}}
 	</span>
 	<video controls class="w-100 h-100" *ngIf="checkIfVideo(fieldValue)" [src]="getProfileVideo(fieldValue)"></video>
 	<hyr-no-data-available
