@@ -1424,7 +1424,7 @@
             "variable_name_v1": "اسم المتغير",
             "cc_stakeholders_on_reject_v1": "إشعار المعنيين عند الرفض",
             "On_site_candidate_signature": "توقيع المرشح في الموقع",
-            "on_site_candidate_signature_v2":"توقيع المرشح في الموقع",
+            "on_site_candidate_signature_v3":"التوقيع في الموقع مطلوب",
             "allowed_joining_days": "تواريخ الانضمام المسموحة",
             "is_hospital": "هل هو مستشفى؟",
             "offer_letters": "خطابات العرض",
