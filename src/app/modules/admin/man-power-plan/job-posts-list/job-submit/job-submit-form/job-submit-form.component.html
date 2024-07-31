@@ -174,20 +174,27 @@
 					</span>
 					<div class="d-flex flex-wrap px-1">
 						<div
-							*ngFor="let level of salaryScaleLevels; index as i"
+							*ngFor="
+								let salaryScaleLevelsSchema of salaryScaleLevelsSchemas;
+								index as targetIndex;
+								let last = last
+							"
 							class="w-100 p-2 col-lg-4 col-xxl-3 d-block"
 						>
-							<label class="mb-2">
-								{{ level.name }}
-							</label>
-							<div>
-								<hyr-form-input
-									[input]="salaryScaleLevelsSchemas[i]"
-									[form]="salaryScaleLevelsFormGroup"
-									(dropdownChanged)="salaryScaleUnitChanged()"
-								>
-								</hyr-form-input>
-							</div>
+							<hyr-dynamic-input-painter
+								[inputData]="salaryScaleLevelsSchema"
+								[formGroup]="salaryScaleLevelsFormGroup"
+								(dropDownChanged)="
+									!last &&
+										salaryRangeService.onLevelChanged({
+											event: $event,
+											targetIndex,
+											salaryScaleLevelsSchemas,
+											salaryScaleLevels
+										});
+									salaryScaleUnitChanged()
+								"
+							></hyr-dynamic-input-painter>
 						</div>
 					</div>
 				</div>

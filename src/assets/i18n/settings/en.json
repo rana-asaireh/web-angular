@@ -1056,7 +1056,7 @@
         "unit.name": "Name",
         "unit.ogr_structure": "Ogr Structure",
         "unit.levels": "Levels",
-        "unit.parent": "Parent",
+        "unit.parent_v1": "Parent",
         "unit.hiring_manager": "Hiring Manager",
         "unit.approvers": "Approvers",
         "unit.you_can_select_multiple": "you can select multiple",
