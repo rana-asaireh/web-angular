@@ -1,11 +1,11 @@
 <div *ngIf="field && field.primaryLabel">
 	<div class="d-flex justify-content-between mb-1">
 		<span
-			class="primary-label fs-14 font-weight-bold text-truncate tooltip-lg-none text-capitalize col-sm-7 col-9"
-			[ngbTooltip]="showTooltip ? skillLabel : ''"
+			class="primary-label fs-14 font-weight-bold text-truncate tooltip-lg-none text-capitalize col-sm-9 col-9"
+			[ngbTooltip]="skillLabel | viewToolTip"
 		>
-			{{ skillLabel }}</span
-		>
+			{{ skillLabel }}
+		</span>
 		<span class="secondary-label text-color fs-14 col-auto pl-1 pr-0" *ngIf="field.secondaryLabel">{{
 			'job_seeker.' + field.secondaryLabel | translate
 		}}</span>

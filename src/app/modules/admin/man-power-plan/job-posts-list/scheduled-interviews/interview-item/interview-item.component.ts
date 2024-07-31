@@ -50,7 +50,6 @@ import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisiti
 import { INTERVIEWS_ACTION } from '@shared/constants/jobs';
 import { InterviewActions } from '@shared/models/interview.model';
 import { SelectSuggestedDatesComponent } from '@shared/components/hyr-ui/components/select-suggested-dates/select-suggested-dates.component';
-import { canShowTooltip } from '@shared/utilities/helpers';
 
 @Component({
 	selector: 'hyr-interview-item',
@@ -159,7 +158,6 @@ export class InterviewItemComponent implements OnInit {
 		this.recruiters = this.orgStructure.fillRecruiters(this.interview.job_application.job_post);
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.generateInterviewJobTitle();
-		this.showTooltip = canShowTooltip(this.jobTitle);
 	}
 
 	generateInterviewJobTitle() {

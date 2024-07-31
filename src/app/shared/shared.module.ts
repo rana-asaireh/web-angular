@@ -165,6 +165,7 @@ import { SelectSuggestedDatesComponent } from './components/hyr-ui/components/se
 import { ExportableTableComponent } from './components/hyr-ui/components/exportable-table/exportable-table.component';
 import { QuestionnairesComponent } from './components/hyr-ui/components/questionnaires/questionnaires.component';
 import { PdfViewerModule } from 'ng2-pdf-viewer';
+import { viewToolTipPipe } from './pipes/veiw-tooltips.pipe';
 const components = [
 	LazyLoadingTemplateComponent,
 	ScrollLazyLoadingComponent,
@@ -209,6 +210,7 @@ const components = [
 	EditorComponent,
 	HeaderComponent,
 	AgePipe,
+	viewToolTipPipe,
 	PeriodPipe,
 	ColoredArrowStepperComponent,
 	AgePipe,

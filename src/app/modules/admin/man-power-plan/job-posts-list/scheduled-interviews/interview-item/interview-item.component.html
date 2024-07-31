@@ -19,9 +19,9 @@
 				<div>
 					<span class="text-color text-truncate-sm-one-line">
 						{{ 'talent_acquisition.for_the_position_of' | translate }}:
-						<span class="text-capitalize tooltip-sm-none" [ngbTooltip]="showTooltip ? jobTitle : ''">{{
-							jobTitle
-						}}</span>
+						<span class="text-capitalize tooltip-sm-none" [ngbTooltip]="jobTitle | viewToolTip">
+							{{ jobTitle }}
+						</span>
 					</span>
 				</div>
 				<span class="text-color">
@@ -175,7 +175,7 @@
 						'talent_acquisition.position' | translate
 					}}</span>
 					<p class="pt-1 text-color tooltip-lg-none p-0 col-7 d-flex text-nowrap">
-						<span class="text-truncate" [ngbTooltip]="showTooltip ? jobTitle : ''">{{ jobTitle }}</span>
+						<span class="text-truncate" [ngbTooltip]="jobTitle | viewToolTip">{{ jobTitle }}</span>
 
 						<span class="ml-1 text-primary cursor-pointer text-underlined" (click)="redirectToJobDetails()">
 							{{ 'talent_acquisition.view_job' | translate }}

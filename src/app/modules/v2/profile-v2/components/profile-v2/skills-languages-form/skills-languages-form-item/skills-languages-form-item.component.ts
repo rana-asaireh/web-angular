@@ -2,7 +2,6 @@ import { Component, Input, OnInit } from '@angular/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { Translation } from '@shared/models/translations.model';
-import { canShowTooltip } from '@shared/utilities/helpers';
 
 @Component({
 	selector: 'hyr-skills-languages-form-item',
@@ -26,7 +25,6 @@ export class SkillsLanguagesFormItemComponent implements OnInit {
 	total = [100, 100, 100];
 	rate = 'expert';
 	skillLabel = '';
-	showTooltip = false;
 
 	constructor(private currentUserService: CurrentUserService) {}
 
@@ -47,7 +45,6 @@ export class SkillsLanguagesFormItemComponent implements OnInit {
 				break;
 		}
 		this.setSkillValue();
-		this.showTooltip = canShowTooltip(this.skillLabel);
 	}
 
 	translateSkills(): void {
