@@ -150,6 +150,8 @@ export class JobPostSubmitService {
 							to: yearMonthDay(formData.jobRequestEndDate),
 						},
 					}),
+					requisition_type: formData.requisition_type,
+					applicants_names: formData.applicants_names,
 				},
 				hidden_fields: {
 					gender: formData.isGenderVisible ? formData.isGenderVisible : false,
