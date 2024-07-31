@@ -27,6 +27,7 @@ import {
 	DAYS_OF_WEEK,
 	EVALUATION_APPROVAL_STATUS,
 	INTERVIEW_TYPES,
+	JOB_TITLE_LENGTH_THRESHOLD,
 	NUMBER_ROUND_2_DIGITS,
 	SVG_PATH,
 	TOAST_DEFAULT_DELAY,
@@ -681,6 +682,7 @@ export class InterviewItemComponent implements OnInit {
 		modalReference.componentInstance.body = this.refillReason;
 	}
 	checkTextLength(): void {
-		this.showTooltip = this.jobTitle.length > 25;
+		const jobTitleLength = this.jobTitle.length;
+		this.showTooltip = jobTitleLength > JOB_TITLE_LENGTH_THRESHOLD;
 	}
 }
