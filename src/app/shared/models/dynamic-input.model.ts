@@ -55,6 +55,7 @@ export interface DynamicInput {
 }
 
 export interface DynamicInputConfigs {
+	showRequiredValidation?: boolean;
 	prefix?: string;
 	mainHint?: string;
 	isConvertedCurrency?: boolean;
