@@ -99,8 +99,12 @@
 
 	<span *ngIf="!(fieldValue === '-' && schema.fullWidth) && !checkIfVideo(fieldValue)">
 		{{
-			(schema?.section === 'custom_fields' && field.type === INPUT_BUILDER_TYPES?.DROPDOWN_LIST
-				? 'fields_list.'
+			((schema?.section === 'custom_fields' &&
+				field?.config?.translationsPrefix &&
+				field.type === INPUT_BUILDER_TYPES?.DROPDOWN_LIST) ||
+			field.type === INPUT_BUILDER_TYPES?.MULTIPLE_CHOICES ||
+			field.type === INPUT_BUILDER_TYPES?.SINGLE_CHOICES
+				? field?.config?.translationsPrefix + '.'
 				: '') + fieldValue | translate
 		}}
 	</span>

@@ -50,6 +50,15 @@ export class ProfileSubmitModalComponent implements OnInit {
 		this.sectionFormArray.getRawValue()[0].fields.forEach((field: { [key in string]: any }) => {
 			if (this.schema.apiCallKey === 'customSection') {
 				formattedResponse = { ...field };
+				// this an example of data we are handling
+				// {
+				//     "id": "66a79ab76e34c227a2f99b1d",
+				//     "key": "training_courses__professional_certificates1",
+				//     "type": "composite",
+				//     "training_courses__professional_certificates1": [
+				//         DynamicInput
+				//     ]
+				// }
 				if (Array.isArray(field[field.key])) {
 					field[field.key].forEach((subField: DynamicInput) => {
 						Object.keys(subField).forEach((subFieldKey: string) => {
