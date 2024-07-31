@@ -1090,6 +1090,7 @@
             "yearly_in_words_ar" : "سنويا بالكلمات",
             "benefit_languages": "لغات العرض",
             "offer_type": "صيغة العرض",
+            "benefits_deleted": "ميزة",
             "offer_letter_document": "ملف العرض (docx)",
             "offer_type.text": "نص",
             "offer_type.document": "ملف وورد",

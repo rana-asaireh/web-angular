@@ -1096,6 +1096,7 @@
         "routing_doc_restored_successfully": "Routing Doc Restored Successfully",
         "routing_doc_deleted_successfully": "Routing Doc Deleted Successfully",
         "offer_type": "Offer Type",
+        "benefits_deleted": "Benefit",
         "offer_letter_document": "Offer Letter Document (docx)",
         "offer_type.text": "Text",
         "offer_type.document": "Word Document",
