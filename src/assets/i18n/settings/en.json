@@ -79,7 +79,8 @@
         "please_fill_following_fields_before_create_job": "Please fill the following fields before post a new job",
         "extra_fields": "Extra Fields",
         "interview": "Interview",
-        "interview_details": "Interview details"
+        "interview_details": "Interview details",
+        "face_to_face_interview": "Face to Face Interview Questions"
     },
     "reminders": {
         "reminders": "Reminders",
@@ -853,11 +854,11 @@
         "companyType":"Company Type",
         "companySize":"Company Size",
         "companyClassification":"Company Classification",
-        "interviewExtraFields": "Extra Fields - Interview",
-        "interviewExtraFields_list": "Extra Fields - Interview - List",
-        "interviewExtraFields_create": "Extra Fields - Interview - Create",
-        "interviewExtraFields_update": "Extra Fields - Interview - Update",
-        "interviewExtraFields_delete": "Extra Fields - Interview - Delete"
+        "interviewExtraFields": "Face to Face Interview Questions",
+        "interviewExtraFields_list": "Face to Face Interview Questions - List",
+        "interviewExtraFields_create": "Face to Face Interview Questions - Create",
+        "interviewExtraFields_update": "Face to Face Interview Questions - Update",
+        "interviewExtraFields_delete": "Face to Face Interview Questions - Delete"
     },
     "evaluation_form": {
         "maximum_weight_value_massage" : "Maximum weight should be {{value}} or less ",

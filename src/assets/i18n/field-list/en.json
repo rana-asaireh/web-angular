@@ -345,16 +345,6 @@
         "Expected monthly salary (USD)":"Expected monthly salary (USD)",
         "cover_picture":"Cover Picture",
         "offer_benefits_exported": "Exported offer Benefits",
-        "country_of_issue": "Country Of Issue",
-        "Text area": "Description",
-        "Text input": "Work Email",
-        "Multiple Choices": "Multiple Choices",
-        "Single Choice": "Single Choice",
-        "Dropdown Values": "Dropdown Values",
-        "Dropdown List": "Dropdown List",
-        "Date": "Date",
-        "Time picker": "Time",
-        "Phone": "Phone",
-        "Uploaded file": "Uploaded file"
+        "country_of_issue": "Country Of Issue"
     }
 }

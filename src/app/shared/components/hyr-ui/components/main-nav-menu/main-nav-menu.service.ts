@@ -833,18 +833,9 @@ export class MainNavMenuService {
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.JOB_EXTRA_FIELDS_LIST),
 					},
 					{
-						title: 'settings.extra_fields.extra_fields',
-						link: '/admin/extra-fields',
+						title: 'settings.extra_fields.face_to_face_interview',
+						link: '/admin/extra-fields/interview',
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.INTERVIEW_EXTRA_FIELDS_LIST),
-						children: [
-							{
-								title: 'settings.extra_fields.interview',
-								link: '/admin/extra-fields/interview',
-								hasPermission: this.currentUserService.hasPermission(
-									ADMIN_ROLES.INTERVIEW_EXTRA_FIELDS_LIST,
-								),
-							},
-						],
 					},
 					{
 						title: 'settings.exportable_fields.exportable_fields_menu_item',

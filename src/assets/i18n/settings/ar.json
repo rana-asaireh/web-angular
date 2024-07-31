@@ -78,7 +78,8 @@
         "please_fill_following_fields_before_create_job": "الرجاء تعبئة الحقول الاضافية التالية",
         "extra_fields": "الحقول الإضافية",
         "interview": "المقابلات",
-        "interview_details": "تفاصيل المقابلة"
+        "interview_details": "تفاصيل المقابلة",
+        "face_to_face_interview": "اسئلة المقابلة الوجاهية"
     },
     "reminders": {
         "reminders": "المنبهات",
@@ -850,11 +851,11 @@
         "companyType":"نوع الشركة",
         "companySize":"حجم الشركة",
         "companyClassification":"تصنيف الشركة",
-        "interviewExtraFields": "الحقول اﻹضافية - المقابلة",
-        "interviewExtraFields_list": "الحقول اﻹضافية - المقابلة - القائمة",
-        "interviewExtraFields_create": "الحقول اﻹضافية - المقابلة - إنشاء",
-        "interviewExtraFields_update": "الحقول اﻹضافية - المقابلة - تعديل",
-        "interviewExtraFields_delete": "الحقول اﻹضافية - المقابلة - حذف"
+        "interviewExtraFields": "اسئلة المقابلة الوجاهية",
+        "interviewExtraFields_list": "اسئلة المقابلة الوجاهية - القائمة",
+        "interviewExtraFields_create": "اسئلة المقابلة الوجاهية - إنشاء",
+        "interviewExtraFields_update": "اسئلة المقابلة الوجاهية - تعديل",
+        "interviewExtraFields_delete": "اسئلة المقابلة الوجاهية - حذف"
     },
         "survey": {
             "filled_survey_error_msg": "الاستبيان خاصتك معبأ من قبل",
