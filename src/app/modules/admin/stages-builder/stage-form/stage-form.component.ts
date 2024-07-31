@@ -113,7 +113,7 @@ export class StageFormComponent implements OnInit {
 	});
 	finalApproverSignatureRequired: InputBase<boolean> = new Checkbox({
 		key: 'final_approver_signature_required',
-		label: 'settings.stages_builder.final_approver_signature_required_v2',
+		label: 'settings.stages_builder.final_approver_signature_required_v3',
 		config: {
 			hideTopLabel: true,
 		},
