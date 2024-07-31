@@ -1376,7 +1376,7 @@
         "officers": "Officers",
         "onboarding_officer": "Onboarding officer",
         "candidate_signature_required": "Candidate Signature Required",
-        "final_approver_signature_required_v2":"Signature of Final Approver in Offer Requisition Required Only",
+        "final_approver_signature_required_v3":"Signature of Final Approver in Offer Requisition Required Only",
         "manage_notifications" : "Manage Notifications",
         "stages_builder": "Stages builder",
         "stages_builder_settings": "Stages Builder",
