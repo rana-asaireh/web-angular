@@ -27,7 +27,6 @@ import {
 	DAYS_OF_WEEK,
 	EVALUATION_APPROVAL_STATUS,
 	INTERVIEW_TYPES,
-	JOB_TITLE_LENGTH_THRESHOLD,
 	NUMBER_ROUND_2_DIGITS,
 	SVG_PATH,
 	TOAST_DEFAULT_DELAY,
@@ -51,6 +50,7 @@ import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisiti
 import { INTERVIEWS_ACTION } from '@shared/constants/jobs';
 import { InterviewActions } from '@shared/models/interview.model';
 import { SelectSuggestedDatesComponent } from '@shared/components/hyr-ui/components/select-suggested-dates/select-suggested-dates.component';
+import { canShowTooltip } from '@shared/utilities/helpers';
 
 @Component({
 	selector: 'hyr-interview-item',
@@ -159,7 +159,7 @@ export class InterviewItemComponent implements OnInit {
 		this.recruiters = this.orgStructure.fillRecruiters(this.interview.job_application.job_post);
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.generateInterviewJobTitle();
-		this.checkTextLength();
+		this.showTooltip = canShowTooltip(this.jobTitle);
 	}
 
 	generateInterviewJobTitle() {
@@ -680,9 +680,5 @@ export class InterviewItemComponent implements OnInit {
 		modalReference.componentInstance.isSubmitButtonShown = false;
 		modalReference.componentInstance.header = 'talent_acquisition.refill_reason';
 		modalReference.componentInstance.body = this.refillReason;
-	}
-	checkTextLength(): void {
-		const jobTitleLength = this.jobTitle.length;
-		this.showTooltip = jobTitleLength > JOB_TITLE_LENGTH_THRESHOLD;
 	}
 }

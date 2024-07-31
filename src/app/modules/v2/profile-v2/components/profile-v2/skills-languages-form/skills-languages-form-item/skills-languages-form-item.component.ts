@@ -2,7 +2,7 @@ import { Component, Input, OnInit } from '@angular/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { Translation } from '@shared/models/translations.model';
-import { JOB_TITLE_LENGTH_THRESHOLD } from '@shared/constants/general';
+import { canShowTooltip } from '@shared/utilities/helpers';
 
 @Component({
 	selector: 'hyr-skills-languages-form-item',
@@ -47,7 +47,7 @@ export class SkillsLanguagesFormItemComponent implements OnInit {
 				break;
 		}
 		this.setSkillValue();
-		this.checkTextLength();
+		this.showTooltip = canShowTooltip(this.skillLabel);
 	}
 
 	translateSkills(): void {
@@ -60,11 +60,5 @@ export class SkillsLanguagesFormItemComponent implements OnInit {
 	}
 	setSkillValue(): void {
 		this.skillLabel = this.field?.primaryLabel?.job_seeker || '';
-	}
-
-	checkTextLength(): void {
-		const jobTitleLength = this.skillLabel.length;
-
-		this.showTooltip = jobTitleLength > JOB_TITLE_LENGTH_THRESHOLD;
 	}
 }
