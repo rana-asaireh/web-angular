@@ -2,6 +2,7 @@ import { Component, Input, OnInit } from '@angular/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { Translation } from '@shared/models/translations.model';
+import { JOB_TITLE_LENGTH_THRESHOLD } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-skills-languages-form-item',
@@ -24,6 +25,9 @@ export class SkillsLanguagesFormItemComponent implements OnInit {
 	percent = 80;
 	total = [100, 100, 100];
 	rate = 'expert';
+	skillLabel = '';
+	showTooltip = false;
+
 	constructor(private currentUserService: CurrentUserService) {}
 
 	ngOnInit(): void {
@@ -42,6 +46,8 @@ export class SkillsLanguagesFormItemComponent implements OnInit {
 				this.total.fill(100);
 				break;
 		}
+		this.setSkillValue();
+		this.checkTextLength();
 	}
 
 	translateSkills(): void {
@@ -51,5 +57,14 @@ export class SkillsLanguagesFormItemComponent implements OnInit {
 			this.field.primaryLabel.job_post =
 				this.field.primaryLabel.translations?.AR?.job_post || this.field.primaryLabel.job_post;
 		}
+	}
+	setSkillValue(): void {
+		this.skillLabel = this.field?.primaryLabel?.job_seeker || '';
+	}
+
+	checkTextLength(): void {
+		const jobTitleLength = this.skillLabel.length;
+
+		this.showTooltip = jobTitleLength > JOB_TITLE_LENGTH_THRESHOLD;
 	}
 }
