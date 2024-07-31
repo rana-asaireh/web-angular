@@ -21,6 +21,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 import { ChecklistWithUploadModalComponent } from 'src/app/modules/admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-modal/checklist-with-upload-action-modal.component';
 import { Stage } from '@shared/models/stages.model';
+import { OrgStructureService } from 'src/app/modules/admin/org-structure/service/org-structure.service';
 
 @Component({
 	selector: 'hyr-advanced-shared-applicants-v2',
@@ -70,6 +71,7 @@ export class AdvancedSharedApplicantsV2Component implements OnInit {
 		public filtersV2Service: FiltersV2Service,
 		private translateService: TranslateService,
 		private router: Router,
+		private orgStructureService: OrgStructureService,
 	) {}
 
 	ngOnInit(): void {
@@ -106,11 +108,21 @@ export class AdvancedSharedApplicantsV2Component implements OnInit {
 			this.numberOfSharedOffer = data?.hits?.total?.value;
 			this.filtersV2Service.allAggregations = data?.all_aggregations;
 			this.applicantsList = this.filtersV2Service.formatElasticHits(data.hits);
+			this.fillHiringManagers();
 			this.paginationService.setPagination(
 				this.paginationService.pagination?.page,
 				data?.hits?.total?.value,
 				this.applicantsList.limit,
 			);
+		});
+	}
+
+	fillHiringManagers(): void {
+		this.applicantsList.docs.forEach(applicant => {
+			const basicDetails = applicant.job_post?.basic_details;
+			if (basicDetails.hiring_managers?.length) {
+				basicDetails.hiringManagers = this.orgStructureService.fillHiringMangers(applicant.job_post);
+			}
 		});
 	}
 
