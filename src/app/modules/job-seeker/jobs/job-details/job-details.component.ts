@@ -279,16 +279,27 @@ export class JobDetailsComponent implements OnInit {
 		);
 	}
 
+	getJobSource(): string | null {
+		return this.route.snapshot.queryParamMap.get('source');
+	}
+
 	sendApplyRequest(questionnaireAnswers: DynamicInput | null = null): void {
-		this.jobSeekerJobsService.applyForJob(this.jobId, questionnaireAnswers).subscribe(
-			() => {
-				this.jobDetails.applied = true;
-				this.isLoading = false;
-			},
-			() => {
-				this.isLoading = false;
-			},
-		);
+		const source = this.getJobSource();
+		this.jobSeekerJobsService
+			.applyForJob({
+				job_post: this.jobId,
+				...(questionnaireAnswers && { questionnaire: questionnaireAnswers }),
+				...(source && { source }),
+			})
+			.subscribe(
+				() => {
+					this.jobDetails.applied = true;
+					this.isLoading = false;
+				},
+				() => {
+					this.isLoading = false;
+				},
+			);
 	}
 
 	openSocialSharePopup(): void {
