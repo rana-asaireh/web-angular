@@ -105,6 +105,7 @@ export interface JobSeeker {
 	country_of_issue: Item[];
 	uploaded_by: UploadedBy;
 	blacklisted: boolean;
+	account_deleted: boolean;
 }
 
 export interface AgencyCandidate extends JobSeeker {

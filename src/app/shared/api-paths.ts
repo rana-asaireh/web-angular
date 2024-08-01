@@ -30,6 +30,7 @@ export const apiPaths = {
 		signupEmployer: environment.apiPath + '/employers/register',
 		changePassword: environment.apiPath + '/users/change-password',
 		withdrawConsent: environment.apiPath + '/job-seeker/withdraw',
+		deleteAccount: environment.apiPath + '/job-seeker/account-deletion',
 		linkedin: environment.apiPath + '/auth/linkedin',
 		facebook: environment.apiPath + '/auth/facebook',
 		facebookStatus: environment.apiPath + '/auth/facebook-status',
