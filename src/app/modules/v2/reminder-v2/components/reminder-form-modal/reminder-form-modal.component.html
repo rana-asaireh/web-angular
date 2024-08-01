@@ -15,16 +15,10 @@
 					</div>
 					<div>
 						<p class="border-bottom pb-3 font-weight-bold">
-							<ng-container *ngIf="selectedAction?.when">
-								<span
-									*ngIf="
-										this.reminderCategory !== REMINDERS_CATEGORY.INTERVIEW;
-										else reminderInterview
-									"
-									>{{ 'settings.reminders.will_start' | translate }}
-									{{ 'settings.reminders.' + selectedAction?.when | translate }}
-								</span>
-							</ng-container>
+							<span *ngIf="this.reminderCategory !== REMINDERS_CATEGORY.INTERVIEW; else reminderInterview"
+								>{{ 'settings.reminders.will_start' | translate }}
+								{{ 'settings.reminders.' + (selectedAction?.when || 'After') | translate }}
+							</span>
 
 							<ng-template #reminderInterview>
 								<span>
