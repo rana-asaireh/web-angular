@@ -114,6 +114,7 @@
         "row": "الصف",
         "candidate_search": "بحث المرشح",
         "share_on_social_media": "البحث عبر وسائل التواصل الإجتماعي",
+        "share_on_social_media_v2": "شارك عبر وسائل التواصل الإجتماعي",
         "more_than_max": "أكثر من {{max}}",
         "maps.error_msg": "فشل تحميل الخريطة. حاول تعطيل بعض الملحقات.",
         "press_enter_to_add": "اضغط إدخال لإضافة قيمة",

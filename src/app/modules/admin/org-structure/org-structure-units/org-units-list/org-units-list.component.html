@@ -13,7 +13,7 @@
 					[steps]="orgStructure?.levels"
 					[clickable]="true"
 					[highlightedStep]="selectedLevelIndex"
-					[clickableUpToIndex]="0"
+					[clickableUpToIndex]="orgStructure?.levels?.length??-1"
 					[language]="language"
 					(stepSelected)="orgLevelSelected($event)"
 					class="w-xl-100"

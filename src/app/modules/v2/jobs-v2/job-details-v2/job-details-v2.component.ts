@@ -13,7 +13,6 @@ import { Benefit } from '@shared/models/benefits.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { JobExtraFieldInput } from '@shared/models/job-extra-fields.model';
 import { JobPostGETModel, OrgStructureUnit } from '@shared/models/job-post.model';
-import { Language } from '@shared/models/languages.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { MetaService } from '@shared/services/meta.service';
@@ -69,7 +68,7 @@ export class JobDetailsV2Component implements OnInit {
 	canApply = false;
 	canShare = false;
 	isAllShareOptionsOff = false;
-	levels: { name: string }[] = [];
+	stepperOrgStructureLevelsData: { levelName: string; unitName: string }[] = [];
 	recruiters: string[] = [];
 	hiringManagers: string[] = [];
 	activeStatus: any = {};
@@ -110,7 +109,7 @@ export class JobDetailsV2Component implements OnInit {
 		if (this.currentUserService.getCurrentLanguage() !== LANGUAGE.EN) {
 			Object.values(JOB_DETAILS_FIELDS).map((value: string) => {
 				if (value === JOB_DETAILS_FIELDS.LANGUAGES) {
-					this.jobDetails.preferable.languages.forEach((language: Language) => {
+					this.jobDetails.preferable.languages.forEach(({ language }) => {
 						translateDropDownField(language);
 					});
 				} else if (value === JOB_DETAILS_FIELDS.JOB_CITY) {
@@ -230,9 +229,11 @@ export class JobDetailsV2Component implements OnInit {
 	}
 
 	fillOrgStructureLevels(): void {
-		const orgStructureUnits: { name: string }[] = [];
-		this.jobDetails?.basic_details?.org_structure_units.forEach(({ name }) => orgStructureUnits.push({ name }));
-		this.levels = [...orgStructureUnits];
+		const orgStructureUnits: { levelName: string; unitName: string }[] = [];
+		this.jobDetails?.basic_details?.org_structure_units.forEach(({ name, level }) =>
+			orgStructureUnits.push({ levelName: level.name, unitName: name }),
+		);
+		this.stepperOrgStructureLevelsData = [...orgStructureUnits];
 	}
 
 	findActiveStatus(data: JobPostGETModel): void {
@@ -271,7 +272,7 @@ export class JobDetailsV2Component implements OnInit {
 			{ property: 'og:' + META_TAGS_NAMES.TYPE, content: 'article' },
 			{
 				property: 'og:' + META_TAGS_NAMES.URL,
-				content: window.location.origin + '/jobs/details/' + data?._id,
+				content: `${window.location.origin}${getAlpha()}/jobs/details/${data?._id}`,
 			},
 			{
 				property: 'og:' + META_TAGS_NAMES.KEYWORDS,
@@ -352,19 +353,30 @@ export class JobDetailsV2Component implements OnInit {
 		);
 	}
 
+	getJobSource(): string | null {
+		return this.route.snapshot.queryParamMap.get('source');
+	}
+
 	sendApplyRequest(
 		questionnairesAnswers: { _id: string; name: string; questions: DynamicInput[] }[] | null = null,
 	): void {
 		this.isLoading = true;
-		this.jobSeekerJobsService.applyForJob(this.jobId, questionnairesAnswers).subscribe(
-			() => {
-				this.jobDetails.applied = true;
-				this.isLoading = false;
-			},
-			() => {
-				this.isLoading = false;
-			},
-		);
+		const source = this.getJobSource();
+		this.jobSeekerJobsService
+			.applyForJob({
+				job_post: this.jobId,
+				...(questionnairesAnswers && { questionnaires: questionnairesAnswers }),
+				...(source && { source }),
+			})
+			.subscribe(
+				() => {
+					this.jobDetails.applied = true;
+					this.isLoading = false;
+				},
+				() => {
+					this.isLoading = false;
+				},
+			);
 	}
 
 	openSocialSharePopup(): void {

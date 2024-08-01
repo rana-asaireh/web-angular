@@ -1,67 +1,100 @@
-<hyr-primary-card-wrapper [showHeader]="false">
-	<ng-template #itemTemplate>
-		<div class="text-wrap">
-			<header class="d-flex justify-content-between align-items-center mb-3">
-				<div>
-					<span class="font-weight-bolder text-heading" *ngIf="action === 'create'">{{
-						'settings.job_questions.create_new_job_questionnaire' | translate
-					}}</span>
-					<span class="font-weight-bolder text-heading" *ngIf="action === 'update'">{{
-						'settings.job_questions.update_job_questionnaire' | translate
-					}}</span>
-				</div>
-				<hyr-back></hyr-back>
-			</header>
-			<section class="ml-1">
+<div class="d-flex flex-column flex-lg-row justify-content-between h-lg-100 text-left row-gap-1">
+	<div class="d-flex d-lg-none w-100 justify-content-end">
+		<hyr-back></hyr-back>
+	</div>
+	<hyr-primary-card-wrapper
+		[withPadding]="false"
+		[withH100]="true"
+		[showHeader]="false"
+		class="col-12 col-lg-4 px-0 pr-lg-2"
+	>
+		<ng-template #itemTemplate>
+			<div class="sticky-under-nav p-4">
+				<header class="d-flex justify-content-between align-items-center mb-3">
+					<div>
+						<span class="font-weight-bolder text-heading" *ngIf="action === 'create'">{{
+							'settings.job_questions.create_new_job_questionnaire' | translate
+						}}</span>
+						<span class="font-weight-bolder text-heading" *ngIf="action === 'update'">{{
+							'settings.job_questions.update_job_questionnaire' | translate
+						}}</span>
+					</div>
+				</header>
 				<form [formGroup]="formGroup" class="h-100 no-gutters">
 					<div class="col-12">
 						<hyr-form-input [input]="questionGroupName" [form]="formGroup"></hyr-form-input>
-						<div class="mt-4" *ngIf="questionsList.length">
-							<h6 class="text-heading font-weight-bolder">
-								{{ 'settings.job_questions.questions_form' | translate }}
-							</h6>
-							<div
-								class="d-flex justify-content-between align-items-center mt-3 bg-fade p-3 rounded w-100"
-								*ngFor="let input of questionsList; index as i"
-							>
-								<hyr-dynamic-input-painter
-									[formGroup]="formGroup"
-									[inputData]="input"
-									[disabled]="true"
-									[index]="i"
-									class="w-50"
-								></hyr-dynamic-input-painter>
-								<hyr-update-delete-restore
-									[canDelete]="true"
-									[canUpdate]="true"
-									(deleteButtonClicked)="deleteQuestion(i)"
-									(updateButtonClicked)="showQuestionBuilderModal(input, i)"
-								>
-								</hyr-update-delete-restore>
-							</div>
-						</div>
-						<div class="mt-4">
-							<hyr-button
-								type="btn-secondary"
-								label="settings.job_questions.insert_new_question"
-								(clicked)="showQuestionBuilderModal()"
-								[disabled]="isSubmiting"
-							></hyr-button>
-						</div>
-					</div>
-					<div class="d-flex justify-content-end mt-4">
-						<hyr-button
-							[label]="
-								action === 'create'
-									? 'settings.job_questions.add_new_job_questionnaire'
-									: 'settings.job_questions.update_job_questionnaire'
-							"
-							(clicked)="submitQuestionsGroup()"
-							[disabled]="isSubmiting"
-						></hyr-button>
 					</div>
 				</form>
-			</section>
+			</div>
+		</ng-template>
+	</hyr-primary-card-wrapper>
+
+	<div class="col-12 col-lg-8 pl-0 pl-lg-2">
+		<div class="page-head py-2 mb-2 d-flex flex-wrap justify-content-between align-items-baseline">
+			<h5>{{ 'assessment_builder.assessment.questions' | translate }}</h5>
+			<div class="d-none d-lg-block">
+				<hyr-back></hyr-back>
+			</div>
 		</div>
-	</ng-template>
-</hyr-primary-card-wrapper>
+
+		<hyr-primary-card-wrapper [withPadding]="false" [showHeader]="false">
+			<ng-template #itemTemplate>
+				<div class="d-flex flex-column align-items-baseline bg-white p-3 rounded">
+					<div class="bg-fade p-3 w-100 rounded">
+						<div class="mb-2 font-weight-bold">
+							{{ 'assessment_builder.assessment.number_of_questions' | translate }}
+						</div>
+						<hyr-counter
+							class="d-block col-12 col-lg-7 px-0"
+							[form]="formGroup"
+							[input]="numberOfQuestions"
+							(inputDecremented)="this.questions.length && removeQuestion()"
+							(inputIncremented)="addQuestion()"
+						></hyr-counter>
+					</div>
+				</div>
+			</ng-template>
+		</hyr-primary-card-wrapper>
+
+		<form [formGroup]="formGroup" class="d-flex flex-column row-gap-2 no-gutters mt-3">
+			<div *ngFor="let input of questions.controls; let index = index">
+				<div class="d-flex justify-content-between mb-2 pb-2 align-items-baseline">
+					<h6 class="text-color">
+						{{
+							'assessment_builder.assessment.question_num'
+								| translate: { num: index + 1 | trailingZeros: 2 }
+						}}
+					</h6>
+
+					<hyr-button
+						type="btn-outline-danger"
+						(clicked)="removeQuestion(index)"
+						icon="ri-delete-bin-fill"
+						label="others.delete"
+						hideLabelOn="min-lg-d-none"
+						*ngIf="questions.controls.length > 1"
+					></hyr-button>
+				</div>
+				<hyr-primary-card-wrapper [showHeader]="false">
+					<ng-template #itemTemplate>
+						<hyr-input-builder-form
+							class="col-12"
+							[formGroup]="getFormGroup(index)"
+							[inputData]="questionsList[index]"
+							[availableInputTypes]="availableInputTypes"
+							[showValidations]="true"
+							defaultCheckboxLabel="assessment_builder.assessment.default_checkbox_label"
+						></hyr-input-builder-form>
+					</ng-template>
+				</hyr-primary-card-wrapper>
+			</div>
+			<div class="d-flex justify-content-end mt-3">
+				<hyr-button
+					[label]="action === 'create' ? 'others.create' : 'others.update'"
+					(clicked)="submitQuestionsGroup()"
+					[disabled]="isSubmiting"
+				></hyr-button>
+			</div>
+		</form>
+	</div>
+</div>

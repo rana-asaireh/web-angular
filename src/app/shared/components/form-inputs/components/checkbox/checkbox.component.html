@@ -33,7 +33,18 @@
 				[for]="uniqueKey"
 			>
 				{{ (input.config?.placeHolder | translate) || input['label'] | translate }}
+				<span
+					*ngIf="input?.validation?.required && input.label && input.config?.showRequiredValidation"
+					[ngbTooltip]="'validation.is_required' | translate"
+					class="text-danger fs-13"
+					>*</span
+				>
 			</label>
+			<!-- For customized checkbox label -->
+			<ng-container
+				*ngIf="input.config?.labelTemplate"
+				[ngTemplateOutlet]="input.config?.labelTemplate"
+			></ng-container>
 		</div>
 	</div>
 </div>

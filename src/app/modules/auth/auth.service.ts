@@ -4,7 +4,15 @@ import { Observable, throwError } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { apiPaths } from '@shared/api-paths';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { CryptoSettings, EncryptedUserData, UaePassUser, User, UserData } from '@shared/models/user.model';
+import {
+	ConsestUserPravicy,
+	CryptoSettings,
+	EncryptedUserData,
+	UaePassUser,
+	User,
+	UserData,
+	ConfirmedUserPravicy,
+} from '@shared/models/user.model';
 import { ActiveService } from '@shared/models/service-provider.model';
 import { AuthConfig, OAuthService } from 'angular-oauth2-oidc';
 import { LoginData } from '@shared/models/login-data';
@@ -17,6 +25,9 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { InactivityService } from '@shared/services/inactivity.service';
 import { getAlpha } from '@shared/utilities/url';
 import { SocketService } from '@shared/services/socket/socket.service';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { TranslateService } from '@ngx-translate/core';
+import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 
 @Injectable({
 	providedIn: 'root',
@@ -31,6 +42,7 @@ export class AuthService {
 	zoomChannel: BroadcastChannel | null = null;
 	zoomLoginWindow: any;
 	oAuthService!: OAuthService;
+	translateService!: TranslateService;
 	constructor(
 		private http: HttpClient,
 		private currentUser: CurrentUserService,
@@ -41,6 +53,7 @@ export class AuthService {
 		private currentUserService: CurrentUserService,
 		private websiteSettingsService: WebsiteSettingsService,
 		private inactivityService: InactivityService,
+		private toastService: ToastService,
 	) {}
 
 	/**
@@ -563,6 +576,7 @@ export class AuthService {
 
 	onLoginPassed(returnUrl?: string): void {
 		this.socketService.initializeSocket();
+		this.translateService = this.injector.get(TranslateService);
 		const routeToRedirect = this.localStorageService.getSessionStorageItem('routeToRedirect');
 		this.websiteSettingsService.loadWebsiteSettings().subscribe((websiteSettings: WebsiteSettings) => {
 			if (websiteSettings.token_refresh_enabled) {
@@ -570,7 +584,7 @@ export class AuthService {
 				this.inactivityService.clickListening(websiteSettings.token_expiry_time);
 				this.inactivityService.tabChangeRevalidation(websiteSettings.token_expiry_time);
 			}
-
+			this.showLoginSuccessMessage();
 			if (returnUrl) {
 				this.router.navigate([returnUrl]).then(
 					success => {
@@ -593,6 +607,12 @@ export class AuthService {
 					}
 				});
 			}
+		});
+	}
+
+	showLoginSuccessMessage(): void {
+		this.toastService.show(this.translateService.instant('login.successful_login'), {
+			classname: 'bg-success text-light',
 		});
 	}
 
@@ -625,6 +645,40 @@ export class AuthService {
 				return userData;
 			}),
 		);
+	}
+
+	confirmUser(): Observable<UserData> {
+		return this.http
+			.post<ConfirmedUserPravicy>(apiPaths.auth.confirmUser, {
+				confirmation_date: yearMonthDay(generateDateObject(new Date())),
+			})
+			.pipe(
+				map((data: ConfirmedUserPravicy) => {
+					const userData = this.currentUserService.getUserData();
+					userData.user.confirmation_date = data.confirmation_date;
+					this.currentUser.setUserData(userData, true);
+					return userData;
+				}),
+			);
+	}
+
+	confirmConsentUser(): Observable<UserData> {
+		return this.http
+			.post<ConsestUserPravicy>(apiPaths.auth.confirmConsentUser, {
+				confirmation_date: yearMonthDay(generateDateObject(new Date())),
+			})
+			.pipe(
+				map((data: ConsestUserPravicy) => {
+					return this.updateUserConfirmationDate(data);
+				}),
+			);
+	}
+
+	updateUserConfirmationDate(data: ConsestUserPravicy): UserData {
+		const userData = this.currentUserService.getUserData();
+		userData.user.confirmation_date = data.confirmation_date;
+		this.currentUser.setUserData(userData, true);
+		return userData;
 	}
 
 	getCryptoSettings(): Observable<CryptoSettings> {

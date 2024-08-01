@@ -18,7 +18,6 @@ import { InputBase, Option as BaseOption } from '@shared/components/form-inputs/
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { OrgStructureService } from '../../../org-structure/service/org-structure.service';
 import { JobPostSubmitService } from '../../../man-power-plan/job-posts-list/job-submit/job-post-submit.service';
-import { ScaleLevel } from '@shared/models/salary-scale';
 import { SalaryScaleService } from '../../../offer-settings/salary-scale/service/salary-scale.service';
 import { ListService } from '../../../dropdown-values/list/list.service';
 import { apiPaths } from '@shared/api-paths';
@@ -31,6 +30,9 @@ import { combineLatest, Observable } from 'rxjs';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { SalaryRangeService } from '../../../offer-settings/salary-scale/salary-range/salary-range.service';
+import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
+import { SalaryScaleUnit } from '@shared/models/salary-scale-units.model';
 
 @Component({
 	selector: 'hyr-job-templates-form',
@@ -50,8 +52,8 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 	label = 'settings.admin.forms.create_to';
 	orgStructureList: any[] = [];
 	selectedOrgStructure: OrgStructure | null = null;
-	salaryScaleLevels: ScaleLevel[] = [];
-	salaryScaleLevelsSchemas: Dropdown[] = [];
+	salaryScaleLevels: SalaryScaleLevel[] = [];
+	salaryScaleLevelsSchemas: DynamicInput[] = [];
 	title: InputBase<string> = new TextBox({
 		key: 'title',
 		type: 'text',
@@ -123,18 +125,6 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 			currentOption: {},
 		},
 	});
-	languages: InputBase<any> = new Dropdown({
-		key: 'languages',
-		value: '',
-		label: 'man_power_plan.languages_known',
-		placeholder: 'job_seeker.select',
-		options: [],
-		config: {
-			isSearchable: true,
-			multiple: true,
-			currentOption: [],
-		},
-	});
 	skills: InputBase<any> = new Dropdown({
 		key: 'skills',
 		value: '',
@@ -203,6 +193,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 		private jobTemplteService: JobTemplateService,
 		private usersService: UsersService,
 		private currentUserService: CurrentUserService,
+		public salaryRangeService: SalaryRangeService,
 	) {}
 
 	ngOnChanges(changes: SimpleChanges): void {
@@ -254,18 +245,6 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 					this.skills,
 				);
 			}
-			if (changes.formValue.currentValue.languages) {
-				this.languages = this.setupCurrentOption(
-					changes.formValue.currentValue.languages.map((language: any, index: number) => {
-						return {
-							id: -1 - index,
-							key: language._id,
-							value: language.job_post,
-						};
-					}),
-					this.languages,
-				);
-			}
 
 			this.orgStructureService.getCurrentUserOrgStructures().subscribe((currentUserOrgStructures: any) => {
 				this.orgStructureList = currentUserOrgStructures?.docs;
@@ -302,7 +281,6 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 		this.formGroup.addControl('title', this.inputsService.generateFormControl(this.title));
 		this.formGroup.addControl('org_structure', this.inputsService.generateFormControl(this.orgStructure));
 		this.formGroup.addControl('minimum_education', this.inputsService.generateFormControl(this.education));
-		this.formGroup.addControl('languages', this.inputsService.generateFormControl(this.languages));
 		this.formGroup.addControl('skills', this.inputsService.generateFormControl(this.skills));
 		this.formGroup.addControl(
 			'years_of_experience_from',
@@ -320,10 +298,9 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 		this.getOrgStructuresList();
 		this.salaryScaleService.getSalaryScaleLevels().subscribe(data => {
 			this.salaryScaleLevels = data;
-			this.addSalaryScaleLevels(data);
+			this.addSalaryScaleLevels({});
 		});
 		this.getEducationList();
-		this.getLanguageList();
 		this.getSkillList();
 		this.filterByOrg = this.websiteSettings.filter_by_org;
 		this.disableHiringManagersAndApprovers = this.websiteSettings.connect_org_structure_with_job_template;
@@ -352,24 +329,19 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 					orgStructureLevels[this.selectedOrgStructure.levels[index]?._id] = unit;
 				}
 			});
-			const salaryScaleUnits = {};
-			changes.formValue.currentValue.salary_scale_units?.forEach((unit: Unit) => {
-				if (this.salaryScaleLevels) {
-					salaryScaleUnits[unit.level?._id || ''] = unit._id;
-				}
-			});
+			const salaryScaleUnitsChanges = changes?.formValue?.currentValue?.salary_scale_units;
+			if (salaryScaleUnitsChanges) {
+				this.addSalaryScaleLevels({ salaryScaleUnits: salaryScaleUnitsChanges });
+			}
+
 			this.ref.detectChanges();
 			this.formGroup.patchValue({
 				...changes.formValue.currentValue,
 				sector: changes.formValue.currentValue.sector?._id,
 				functional_area: changes.formValue.currentValue.functional_area?._id,
 				org_structure_units: orgStructureLevels,
-				salary_scale_units: salaryScaleUnits,
 				...(changes.formValue.currentValue.minimum_education && {
 					minimum_education: changes.formValue.currentValue.minimum_education._id,
-				}),
-				...(changes.formValue.currentValue.languages && {
-					languages: changes.formValue.currentValue.languages.map((language: any) => language._id),
 				}),
 				...(changes.formValue.currentValue.skills && {
 					skills: changes.formValue.currentValue.skills.map((skill: any) => skill._id),
@@ -473,34 +445,13 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 		};
 	}
 
-	addSalaryScaleLevels(salaryScaleLevels: ScaleLevel[]): void {
-		// delete all salaryScaleLevel controls
-		this.formGroup.removeControl('salary_scale_units');
-		this.salaryScaleLevelsSchemas = [];
-		const formGroup = {};
-
-		salaryScaleLevels.forEach(level => {
-			const schema = new Dropdown({
-				key: level._id,
-				label: '',
-				config: {
-					hideTopLabel: true,
-					isSearchable: true,
-				},
-				// here we need to filter salary scale unit dropdown to show the selected
-				options: level.units?.map((unit, unitIndex) => {
-					return {
-						id: unitIndex,
-						key: unit._id,
-						value: unit.name,
-					};
-				}),
-			});
-			this.salaryScaleLevelsSchemas.push(schema);
-			formGroup[level._id] = this.inputsService.generateFormControl(schema);
+	addSalaryScaleLevels({ salaryScaleUnits = [] }: { salaryScaleUnits?: SalaryScaleUnit[] }): void {
+		this.salaryScaleLevelsSchemas = this.salaryRangeService.generateSalaryScaleLevels({
+			salaryScaleLevels: this.salaryScaleLevels,
+			selectedUnits: salaryScaleUnits,
+			formGroup: this.formGroup,
+			controlName: 'salary_scale_units',
 		});
-		const levelsFormControlsGroup = this.fb.group(formGroup);
-		this.formGroup.addControl('salary_scale_units', levelsFormControlsGroup);
 	}
 
 	setupDropDownOptions(responseData: any[], input: InputBase): void {
@@ -845,14 +796,6 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 			)
 			.subscribe(data => {
 				this.setupDropDownOptions(data.docs, this.education);
-			});
-	}
-
-	getLanguageList(term = ''): void {
-		this.listService
-			.getList(apiPaths.admin.dropdownValues.languages, { name: term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
-			.subscribe(data => {
-				this.setupDropDownOptions(data.docs, this.languages);
 			});
 	}
 

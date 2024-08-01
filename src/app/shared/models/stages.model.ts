@@ -3,7 +3,7 @@ import { Translation } from '@shared/models/translations.model';
 import { User } from './user.model';
 import { OfferLetter } from './hiring-offer.model';
 import { AlertTemplate } from './templates';
-import { SalaryRangeUnit } from './salary-scale.model';
+import { SalaryScaleUnit } from './salary-scale-units.model';
 
 export interface Stage {
 	total_job_applications?: number;
@@ -122,7 +122,7 @@ export interface CheckListItem {
 	level2_incharge?: string[];
 	custom_emails?: CustomEmail[];
 	is_exportable?: boolean;
-	salary_scale_units?: SalaryRangeUnit[];
+	salary_scale_units?: SalaryScaleUnit[];
 	is_sensitive_data?: boolean;
 }
 

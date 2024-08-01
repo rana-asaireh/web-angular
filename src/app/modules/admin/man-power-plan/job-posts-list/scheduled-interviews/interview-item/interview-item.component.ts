@@ -125,6 +125,11 @@ export class InterviewItemComponent implements OnInit {
 	msPerDay = 1000 * 60 * 60 * 24;
 	canRequestRefillEvaluations = false;
 	refillReason = '';
+	interviewTypeTranslations = {
+		[INTERVIEW_CHANNEL.ONLINE]: 'talent_acquisition.interview_channel.online_interview',
+		[INTERVIEW_CHANNEL.FACE_TO_FACE]: 'talent_acquisition.interview_channel.face_to_face_interview',
+		[INTERVIEW_CHANNEL.TELEPHONIC]: 'talent_acquisition.interview_channel.telephonic',
+	};
 
 	constructor(
 		private datePipe: LocalizedDatePipe,

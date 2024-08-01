@@ -38,8 +38,9 @@ import { Counter } from '@shared/components/form-inputs/components/counter/count
 import { AlertTemplatesService } from '../../../alert-templates/service/alert-templates.service';
 import { AlertTemplate, AlertTemplatesResponse } from '@shared/models/templates';
 import { EMAIL_ACTION, USER_ACTION } from '@shared/constants/stages';
-import { SalaryRangeUnit, SalaryScaleLevel } from '@shared/models/salary-scale.model';
+import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { SalaryRangeService } from '../../../offer-settings/salary-scale/salary-range/salary-range.service';
 
 @Component({
 	selector: 'hyr-stage-checklist-item-form',
@@ -75,6 +76,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 			required: true,
 		},
 	});
+
 	projectLocations: InputBase<string> = new Dropdown({
 		key: 'projectLocations',
 		label: 'settings.stages_builder.project_locations_v1',
@@ -419,7 +421,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 	};
 	multiEmployerEnabled = false;
 	hasApprovers = false;
-	salaryScaleLevelsInputs: DynamicInput[] = [];
+	salaryScaleLevelsSchemas: DynamicInput[] = [];
 	currentLanguage = '';
 
 	constructor(
@@ -433,6 +435,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 		private ref: ChangeDetectorRef,
 		private alertTemplatesService: AlertTemplatesService,
 		private currentUserService: CurrentUserService,
+		public salaryRangeService: SalaryRangeService,
 	) {}
 
 	ngOnInit(): void {
@@ -787,34 +790,16 @@ export class StageChecklistItemFormComponent implements OnInit {
 	}
 
 	initializeSalaryScaleLevels(): void {
-		const salaryInputs: DynamicInput[] = [];
-		this.salaryScaleLevels.forEach((level: SalaryScaleLevel) => {
-			const currentSelectedUnit = this.itemObject?.salary_scale_units?.find(unit => unit.level === level._id);
-			salaryInputs.push({
-				key: `salaryScaleUnit${level._id}`,
-				label: level.name,
-				placeholder: 'others.select',
-				answer: [currentSelectedUnit?._id || ''],
-				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-				options: level.units.map((unit: SalaryRangeUnit) => {
-					return {
-						_id: unit._id,
-						option: unit.name,
-					};
-				}),
-				config: {
-					isSearchable: true,
-					currentOption: currentSelectedUnit
-						? {
-								id: 0,
-								key: currentSelectedUnit._id,
-								value: currentSelectedUnit.translations?.[this.currentLanguage]?.name,
-						  }
-						: [],
-				},
-			});
+		this.salaryScaleLevelsSchemas = this.salaryRangeService.generateSalaryScaleLevels({
+			salaryScaleLevels: this.salaryScaleLevels,
+			selectedUnits: this.itemObject?.salary_scale_units,
+			formGroup: this.form,
+			controlName: 'salary_scale_units',
 		});
-		this.salaryScaleLevelsInputs = salaryInputs;
+	}
+
+	get salaryScaleLevelsFormGroup(): FormGroup {
+		return this.form?.get('salary_scale_units') as FormGroup;
 	}
 
 	documentUploadUpdated($event: any): void {
@@ -1115,6 +1100,10 @@ export class StageChecklistItemFormComponent implements OnInit {
 			if ((incharge.length && incharge.every(role => role === IN_CHARGE.CANDIDATE)) || formValue.two_way_upload) {
 				formValue.available_for_job_seeker = false;
 			}
+			const selectedUnits = this.salaryRangeService.getSelectedUnitsFromFormValue({
+				salaryScaleUnitsformGroupValue: formValue.salary_scale_units,
+				salaryScaleLevels: this.salaryScaleLevels,
+			});
 			this.modal.close({
 				_id: this.itemObject?._id,
 				name: formValue.name,
@@ -1144,9 +1133,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 				level2_incharge: formValue.level2_incharge,
 				custom_emails: this.prepareCustomEmails(),
 				is_exportable: !!formValue.is_exportable,
-				salary_scale_units: this.salaryScaleLevels
-					.filter(level => formValue[`salaryScaleUnit${level._id}`])
-					.map(level => formValue[`salaryScaleUnit${level._id}`]),
+				salary_scale_units: selectedUnits,
 				is_sensitive_data: !!formValue.is_sensitive_data,
 			});
 		}

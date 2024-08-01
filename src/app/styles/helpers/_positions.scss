@@ -10,3 +10,8 @@
 .top-main-sidebar {
 	top: 77px;
 }
+
+.sticky-under-nav {
+	top: $nav-height;
+	position: sticky;
+}

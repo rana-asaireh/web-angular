@@ -38,8 +38,8 @@
 						<div *ngIf="log?.comments?.length" class="d-flex flex-column row-gap-1 mt-4">
 							<div *ngFor="let comment of log.comments; let index = index" class="ml-4">
 								<div class="d-flex flex-column">
-									<span class="text-capitalize font-weight-bold mb-1">
-										{{ comment.by && comment.by.first_name + ' ' + comment.by.last_name }}
+									<span class="text-capitalize font-weight-bold mb-1" *ngIf="comment?.by">
+										{{ comment.by.first_name + ' ' + comment.by.last_name }}
 									</span>
 									<hyr-date class="fs-12 text-color mb-2" [date]="comment.at"></hyr-date>
 
@@ -153,6 +153,25 @@
 														'd MMM, y'
 													)
 												}}
+
+												<span *ngIf="item === 'talent_acquisition.languages_level_mismatch'">
+													(
+													<span
+														*ngFor="
+															let preferableLanguage of jobPost?.preferable?.languages;
+															let last = last
+														"
+													>
+														{{
+														preferableLanguage?.language?.translations?.[lang]?.job_post||preferableLanguage?.language?.job_post
+														}}
+														:
+														{{ 'job_seeker.' + preferableLanguage.level | translate }}
+														<span *ngIf="!last"> | </span>
+													</span>
+													)
+												</span>
+
 												<ng-container
 													*ngIf="index===log.comments.length-1 && isLast && log?.inviews?.length && log.inviews?.[log.inviews.length-1]?.report_done &&log.inviews?.[log.inviews.length-1]?.invitation_id"
 												>

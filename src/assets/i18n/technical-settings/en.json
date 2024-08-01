@@ -1,6 +1,8 @@
 {
     "technical_settings": {
         "form_builder_email_trigger" : "Form Builder Email Trigger",
+        "picture_size" : "Maximum Picture Upload Size",
+        "hide_jobs_status_from_candidate_side": "Hide Jobs Status from Candidate",
         "separate_users_login" : "Enable Separate Login Page For Admins",
         "cv_customization" : "CV Customization",
         "required_fields" : "Required Fields",
@@ -14,6 +16,7 @@
         "agency": "Agency",
         "apply_new_agency_work_flow": "Apply Agency Candidate Protected Work Flow",
         "hiring_manager_suggesting_job": "Enable hiring manager suggested jobs workflow",
+        "enable_salary_percentage_calculation": "Enable salary percentage calculation from current salary and previous salary",
         "ability_to_show_is_ex_employee": "Hide is ex employee question",
         "languages": "Languages",
         "language_name": "Language name",

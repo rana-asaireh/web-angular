@@ -4,23 +4,24 @@
 	</span>
 	<hyr-back></hyr-back>
 </div>
+<div>
+	<hyr-job-templates-form
+		[ngClass]="{ 'd-none': defaultLanguage !== selectedLanguage }"
+		(formSubmitted)="formSubmitted($event)"
+		[formValue]="data"
+		[formGroup]="formGroup"
+		[selectedLanguage]="selectedLanguage"
+		[websiteSettings]="websiteSettings"
+		[defaultLanguage]="defaultLanguage"
+		[isLoading]="isLoading"
+		(changeLanguage)="changeLanguage($event)"
+	></hyr-job-templates-form>
 
-<hyr-job-templates-form
-	[ngClass]="{ 'd-none': defaultLanguage !== selectedLanguage }"
-	(formSubmitted)="formSubmitted($event)"
-	[formValue]="data"
-	[formGroup]="formGroup"
-	[selectedLanguage]="selectedLanguage"
-	[websiteSettings]="websiteSettings"
-	[defaultLanguage]="defaultLanguage"
-	[isLoading]="isLoading"
-	(changeLanguage)="changeLanguage($event)"
-></hyr-job-templates-form>
-
-<hyr-job-templates-translation-fields-form
-	[formGroup]="formGroup"
-	[selectedLanguage]="selectedLanguage"
-	(changeLanguage)="changeLanguage($event)"
-	[ngClass]="{ 'd-none': defaultLanguage === selectedLanguage }"
->
-</hyr-job-templates-translation-fields-form>
+	<hyr-job-templates-translation-fields-form
+		[formGroup]="formGroup"
+		[selectedLanguage]="selectedLanguage"
+		(changeLanguage)="changeLanguage($event)"
+		[ngClass]="{ 'd-none': defaultLanguage === selectedLanguage }"
+	>
+	</hyr-job-templates-translation-fields-form>
+</div>

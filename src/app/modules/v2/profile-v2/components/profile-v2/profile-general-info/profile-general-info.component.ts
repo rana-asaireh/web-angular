@@ -6,7 +6,6 @@ import { apiPaths } from '@shared/api-paths';
 import { APPLICANT_ACTIONS_KEYS } from '@shared/constants/roles';
 import { Applicant } from '@shared/models/applicant';
 import { Profile } from '@shared/models/profile.model';
-import { WorkExperience } from '@shared/models/work-experience.model';
 import { FilesService } from '@shared/services/files.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { downloadFile, viewFile } from '@shared/utilities/download-file';
@@ -24,6 +23,7 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { Subscription, interval } from 'rxjs';
 import { AiCvDownloadOptionsModalComponent } from 'src/app/modules/job-seeker/profile/profile-components/general-information/ai-cv-download-options-modal/ai-cv-download-options-modal.component';
 import { LANGUAGE } from '@shared/constants/website-settings';
+import { UsersService } from 'src/app/modules/admin/users/services/users.service';
 
 @Component({
 	selector: 'hyr-profile-general-info',
@@ -38,8 +38,7 @@ export class ProfileGeneralInfoComponent implements OnInit, OnChanges, OnDestroy
 	@Input() websiteSettings!: WebsiteSettings;
 	@Input() isJobSeeker = false;
 	@Output() profileUpdated = new EventEmitter();
-	listCurrentWorkExperience: WorkExperience[] = [];
-	currentWorkExperience?: WorkExperience;
+	currentJobTitle = '';
 	socialMedia: { key: string; icon: string; value: string }[] = [];
 	getClickableLink = getClickableLink;
 	profileImage: SafeUrl | undefined = undefined;
@@ -78,6 +77,7 @@ export class ProfileGeneralInfoComponent implements OnInit, OnChanges, OnDestroy
 		private router: Router,
 		private route: ActivatedRoute,
 		public currentUserService: CurrentUserService,
+		private usersService: UsersService,
 	) {}
 
 	ngOnInit(): void {
@@ -91,7 +91,11 @@ export class ProfileGeneralInfoComponent implements OnInit, OnChanges, OnDestroy
 
 	ngOnChanges(): void {
 		this.getProfileImage();
-		this.getCurrentWork();
+		if (this.profile?.work_experiences) {
+			this.currentJobTitle = this.usersService.getCurrentJobTitleFromWorkExperience(
+				this.profile.work_experiences,
+			);
+		}
 		// ::TODO: implement it with social media for profiles
 		// this.initSocialLinks()
 		this.getFilledSocialMedia();
@@ -109,26 +113,6 @@ export class ProfileGeneralInfoComponent implements OnInit, OnChanges, OnDestroy
 				const objectURL = URL.createObjectURL(res);
 				this.profileImage = this.sanitizer.bypassSecurityTrustUrl(objectURL);
 			});
-		}
-	}
-
-	getCurrentWork(): void {
-		if (this.profile?.work_experiences) {
-			this.listCurrentWorkExperience = [...this.profile.work_experiences];
-			this.listCurrentWorkExperience?.sort((itemA: any, itemB: any) => {
-				const firstItem: any = new Date(itemA.start_date);
-				const secondItem: any = new Date(itemB.start_date);
-				return secondItem - firstItem;
-			});
-			this.currentWorkExperience = this.listCurrentWorkExperience?.find((item: any) => item.default);
-			if (this.currentWorkExperience === undefined) {
-				this.currentWorkExperience = this.listCurrentWorkExperience?.find(
-					(item: any) => item.currently_working,
-				);
-				if (this.currentWorkExperience === undefined) {
-					this.currentWorkExperience = this.listCurrentWorkExperience?.[0];
-				}
-			}
 		}
 	}
 

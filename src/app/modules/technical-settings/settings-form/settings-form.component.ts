@@ -1226,6 +1226,22 @@ export class SettingsFormComponent implements OnInit {
 			switchSize: 'sm',
 		},
 	};
+	pictureSize: DynamicInput = {
+		key: 'picture_size',
+		label: 'technical_settings.picture_size',
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+	};
+	hideJobsStatusFromCandidateSide: DynamicInput = {
+		key: 'hide_jobs_status_from_candidate_side',
+		label: 'technical_settings.hide_jobs_status_from_candidate_side',
+		value: false,
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
 
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
@@ -1337,6 +1353,18 @@ export class SettingsFormComponent implements OnInit {
 	hiringManagerSuggestedJob: DynamicInput = {
 		key: 'hiring_manager_suggesting_job',
 		label: 'technical_settings.hiring_manager_suggesting_job',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+
+	enableSalaryPercentageCalculation: DynamicInput = {
+		key: 'enable_salary_percentage_calculation',
+		label: 'technical_settings.enable_salary_percentage_calculation',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {
 			labelClasses: 'font-weight-bold mx-1',
@@ -1507,6 +1535,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.enable_automatic_detection_timezone = websiteSettings.enable_automatic_detection_timezone;
 			formValue.stage_templates_enabled = websiteSettings.stage_templates_enabled;
 			formValue.hiring_manager_suggesting_job = websiteSettings.hiring_manager_suggesting_job;
+			formValue.enable_salary_percentage_calculation = websiteSettings.enable_salary_percentage_calculation;
 			formValue.show_job_suggestions = websiteSettings.show_job_suggestions;
 			formValue.evaluation_form_score = websiteSettings.evaluation_form_score;
 			formValue.company_name = websiteSettings.company_name;
@@ -1549,7 +1578,8 @@ export class SettingsFormComponent implements OnInit {
 			formValue.number_of_decimals_digits_for_benefits = websiteSettings?.number_of_decimals_digits_for_benefits?.toString();
 			formValue.career_fair_enabled = websiteSettings?.career_fair_enabled;
 			formValue.password_life_time = websiteSettings?.password_life_time?.toString() || '0';
-			this.passwordLifeTime.answer = [websiteSettings?.password_life_time?.toString() || '0'];
+			formValue.picture_size = websiteSettings?.picture_size?.toString() || '1';
+			this.passwordLifeTime.answer = [websiteSettings?.picture_size?.toString() || '0'];
 			this.limitedSessions.answer = [websiteSettings?.limited_sessions?.toString()];
 			this.enablePasswordLifeTime.answer = [websiteSettings?.password_life_time_enabled?.toString()];
 			formValue.numberOfPasswords = websiteSettings?.password_history?.toString() || 0 + '';
@@ -1570,6 +1600,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.outlook_provider_url = websiteSettings?.outlook_provider_url;
 			formValue.enable_automatic_years_of_experience_calculation =
 				websiteSettings.enable_automatic_years_of_experience_calculation;
+			formValue.hide_jobs_status_from_candidate_side = websiteSettings.hide_jobs_status_from_candidate_side;
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
 			this.companyDomain = {
@@ -1781,7 +1812,7 @@ export class SettingsFormComponent implements OnInit {
 					(this.formGroup.value.jobseeker_view_enabled &&
 						this.formGroup.value.enable_jobseeker_view_as_internal) ||
 					false,
-				job_seeker_can_update_joining_date: this.formGroup.value.job_seeker_can_update_joining_date || true,
+				job_seeker_can_update_joining_date: !!this.formGroup.value.job_seeker_can_update_joining_date,
 				show_applications_by_hiring_manager: this.formGroup.value.show_applications_by_hiring_manager,
 				can_assign_recruiter: this.formGroup.value.can_assign_recruiter || false,
 				prevent_candidate_from_apply_more_than_job:
@@ -1860,6 +1891,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_automatic_detection_timezone: !!this.formGroup.value.enable_automatic_detection_timezone,
 				stage_templates_enabled: !!this.formGroup.value.stage_templates_enabled,
 				hiring_manager_suggesting_job: !!this.formGroup.value.hiring_manager_suggesting_job,
+				enable_salary_percentage_calculation: !!this.formGroup.value.enable_salary_percentage_calculation,
 				evaluation_form_score: this.formGroup.value.evaluation_form_score + '',
 				company_name: this.formGroup.value.company_name,
 				hide_jobs_from_candidate_side: !!this.formGroup.value.hide_jobs_from_candidate_side,
@@ -1892,6 +1924,7 @@ export class SettingsFormComponent implements OnInit {
 				form_builder_email_trigger: this.formGroup.value.form_builder_email_trigger,
 				edit_job_on_request: this.formGroup.value.edit_job_on_request,
 				password_life_time: this.formGroup.value.password_life_time,
+				picture_size: this.formGroup.value.picture_size,
 				password_life_time_excluded_users: this.formGroup.getRawValue().password_life_time_excluded_users,
 				session_excluded_users: this.formGroup.value.session_excluded_users,
 				multi_factor_authentication_excluded_users: this.formGroup.getRawValue()
@@ -1925,6 +1958,7 @@ export class SettingsFormComponent implements OnInit {
 				outlook_provider_url: this.formGroup.value.outlook_provider_url,
 				enable_automatic_years_of_experience_calculation: this.formGroup.value
 					.enable_automatic_years_of_experience_calculation,
+				hide_jobs_status_from_candidate_side: this.formGroup.value.hide_jobs_status_from_candidate_side,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(() => {
 				// in order to update observable

@@ -8,16 +8,33 @@
 		}"
 		class="steps d-flex align-items-center justify-content-start position-relative"
 		*ngFor="let step of steps; let index = index"
-		(click)="clickable && index <= clickableUpToIndex && setActiveStep(step, index)"
+		(click)="clickable && index <= clickableUpToIndex && setActiveStep({index})"
 	>
 		<span class="pl-4 pr-3 fs-18 font-weight-bolder">{{ index + 1 }}</span>
 		<div class="d-flex flex-column py-2">
-			<span class="fs-12 text-left" [ngClass]="index === highlightedStep ? 'text-white' : 'text-color'">{{
-				title | translate
-			}}</span>
-			<span class="fs-14 font-weight-bold text-truncate-one-line text-left" [title]="step.name">{{
-				step.name
-			}}</span>
+			<span
+				class="fs-12 text-left"
+				[ngClass]="index === highlightedStep ? 'text-white' : 'text-color'"
+				*ngIf="title"
+			>
+				{{ title | translate }}
+			</span>
+			<span
+				class="text-left"
+				[title]="step.levelName"
+				[ngClass]="[
+					title ? 'fs-14 font-weight-bold text-truncate-one-line text-left' : 'fs-12 text-left text-color'
+				]"
+			>
+				{{ step.levelName }}
+			</span>
+			<span
+				class="fs-14 font-weight-bold text-truncate-one-line text-left"
+				[title]="step.unitName"
+				*ngIf="step?.unitName"
+			>
+				{{ step.unitName }}
+			</span>
 		</div>
 		<span class="triangle position-absolute"></span>
 	</div>

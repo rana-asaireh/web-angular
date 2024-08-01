@@ -153,7 +153,9 @@ export class DashboardV2Service {
 	}
 	hiringManagerPermission(job_id: number = 0, applicant_id: string = '') {
 		if (
+			this.currentUserService.isSiteManager() &&
 			!this.currentUserService.isSuperAdmin() &&
+			!this.currentUserService.isSiteEmployer() &&
 			!this.currentUserService.isHiringManager() &&
 			!this.currentUserService.isRecruiter()
 		) {
@@ -169,6 +171,7 @@ export class DashboardV2Service {
 		if (
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_SHOW_PROFILE) ||
 			this.currentUserService.isSuperAdmin() ||
+			this.currentUserService.isSiteEmployer() ||
 			this.currentUserService.isRecruiter()
 		) {
 			window.open(`${getAlpha()}/admin/talent-acquisition/application-details/${applicant_id}`);

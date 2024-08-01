@@ -59,7 +59,7 @@ export class DynamicDocumentsListComponent implements OnInit {
 
 	getAllDocuments(page = 1): void {
 		this.dynamicDocumentService
-			.getAll({ page, name: this.query, status: this.selectedFilter })
+			.getAll({ page, name: this.query, status: this.selectedFilter, limit: 10 })
 			.subscribe((data: DynamicDocumentsList) => {
 				this.dynamicDocumentsList = data;
 				this.paginationService.setPagination(data.page || 1, data.totalDocs, data.limit);
