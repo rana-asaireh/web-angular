@@ -45,7 +45,9 @@ export class MainNavMenuService {
 				title: 'man_power_plan.jobs',
 				id: '2',
 				icon: 'ri-briefcase-4-fill',
-				link: '/admin/man-power-plan/budget-vacancies',
+				link: this.currentUserService.getUserDefaultPage().includes('/interviews/upcoming')
+					? '/admin//man-power-plan/interviews/upcoming'
+					: '/admin/man-power-plan/budget-vacancies',
 				otherIncludedLinksInsideSection: ['/admin/talent-acquisition', 'agency/application-details'],
 				linksNotToInclude: ['/admin/talent-acquisition/folders', '/admin/talent-acquisition/candidate-search'],
 
