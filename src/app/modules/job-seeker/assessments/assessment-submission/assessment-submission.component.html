@@ -1,8 +1,14 @@
-<div *ngIf="!submission" class="modal-body d-flex justify-content-center align-items-center">
+<div *ngIf="isLoading" class="modal-body d-flex justify-content-center align-items-center vh-100">
 	<div class="spinner-border text-primary" role="status"></div>
 	<span class="mx-2">{{ 'others.loading' | translate }}</span>
 </div>
-<div class="text-left" *ngIf="submission">
+
+<div *ngIf="!isLoading && !submission" class="modal-body d-flex justify-content-center align-items-center">
+	<h4 class="text-warning text-center w-100">
+		{{ 'assessment_builder.no_assessments_found' | translate }}
+	</h4>
+</div>
+<div class="text-left" *ngIf="!isLoading && submission">
 	<div class="d-flex mb-2 justify-content-end w-lg-100">
 		<hyr-back></hyr-back>
 	</div>
