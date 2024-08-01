@@ -1,6 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
-import { Router } from '@angular/router';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
@@ -12,6 +11,8 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { Role } from '@shared/models/user.model';
+import { Router } from '@angular/router';
+import { BackButtonService } from '@shared/components/back/back.service';
 
 @Component({
 	selector: 'hyr-roles-submit-form',
@@ -43,6 +44,7 @@ export class RolesSubmitFormComponent implements OnInit {
 		private inputsGenerator: InputsGeneratorService,
 		private fb: FormBuilder,
 		private router: Router,
+		private backButtonService: BackButtonService,
 		private currentUserService: CurrentUserService,
 		private toastService: ToastService,
 		private translateService: TranslateService,
@@ -102,7 +104,7 @@ export class RolesSubmitFormComponent implements OnInit {
 			: this.rolesService.create(payload);
 		submitApiCall?.subscribe(
 			() => {
-				this.router.navigate([`/admin/roles`]);
+				this.router.navigateByUrl(this.backButtonService?.previousUrl || '/admin/roles');
 				this.toastService.show(
 					this.translateService.instant(
 						this.roleId
