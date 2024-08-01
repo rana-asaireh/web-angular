@@ -79,9 +79,9 @@
 							(dndMoved)="onDragged(item, list.docs, 'move')"
 							(dndCanceled)="onDragged(item, list.docs, 'none')"
 						>
-							<div class="d-flex align-items-stretch pl-0 p-md-0 mr-3 flex-row">
+							<div class="d-flex align-items-stretch pl-0 p-md-0 flex-row">
 								<span class="ri-drag-move-2-line mx-1 cursor-move"> </span>
-								<span>{{ i + 1 }}</span>
+								<span class="card-number d-flex justify-content-start">{{ i + 1 }}</span>
 							</div>
 							<hyr-list-card
 								[label]="item.translations?.[language]?.[type] || item[type]"
