@@ -1,5 +1,9 @@
 {
     "job_seeker": {
+        "withdraw_consent" : "Withdraw Consent",
+        "withdraw_my_consent" : "Withdraw my consent",
+        "are_you_sure_you_want_to_withdraw" : "Are you sure you want to withdraw the consent?",
+        "your_data_will_be_deleted" : "Your data will be deleted 14 days after the date of withdrawal.",
         "accept_data_collection" : "Consent to data collection and processing for recruitment.",
         "apply_to_job_header" :"Apply for Job",
         "apply_to_job_body" :"Are you sure you want to apply for the {{name}} position?",

@@ -144,6 +144,7 @@
         "default_language": "Default Language",
         "mfa_enable": "Enable Multi-factor authentication",
         "security_settings_v1": "Security Settings",
+        "privacy_settings": "Privacy Settings",
         "sharing_settings": "Sharing Settings",
         "show_facebook_icon": "Share through Facebook ",
         "show_twitter_icon": "Share through Twitter ",
