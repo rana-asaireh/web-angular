@@ -1,5 +1,8 @@
 {
     "job_seeker": {
+        "delete_account" : "حذف حسابي",
+        "are_you_sure_you_want_to_delete_account" : "هل أنت متأكدأنك تريد حذف الحساب؟",
+        "if_you_delete_the_data" : "إذا قمت بحذف البيانات، سيتم تعطيل حسابك فوراً",
         "withdraw_consent" : "سحب الموافقة",
         "withdraw_my_consent" : "سحب موافقتي",
         "are_you_sure_you_want_to_withdraw" : "هل أنت متأكد أنك تريد سحب الموافقة؟",
@@ -53,7 +56,7 @@
         "experience": "خبرة",
         "enter_title": "أدخل العنوان",
         "sector": "القطاع",
-        "country": "دولة",
+        "country": "دولة",       
         "city": "مدينة",
         "start_date": "تاريخ البدء",
         "start_date_certificate": "تاريخ البدء",

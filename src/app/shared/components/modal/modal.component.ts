@@ -18,6 +18,7 @@ export enum MODAL_TYPES {
 export class ModalComponent implements OnInit {
 	@Input() header = '';
 	@Input() body = '';
+	@Input() hint = '';
 	@Input() type: MODAL_TYPES = MODAL_TYPES.CONFIRMATION;
 	@Input() inputs: DynamicInput[] = [];
 	@Input() submitLabel?: string;
