@@ -27,7 +27,7 @@
         "maximum_value_should_be_or_less": "Maximum value should be {{value}} or less",
         "password_strength_validation_new": "Your password must at least have one lowercase letter, one uppercase letter, one digit and one special character",
         "email already exists": "Email already exists",
-        "file_max_size": "The file you choose exceeded the maximum upload size of ({{size}} MB)",
+        "file_max_size_v1": "The file you choose exceeded the maximum upload size of ({{size}} MB)",
         "file_max_count": "The number of files exceeded the maximum number of files",
         "total_max_size": "The total size of files exceeded the maximum total size",
         "extensions": "The file extention isn't allowed",
