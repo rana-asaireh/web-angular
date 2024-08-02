@@ -13,6 +13,7 @@ import { ChangeSecuritySettingsComponent } from './change-security-settings/chan
 import { LinkWithMicrosoftComponent } from './integration-settings/link-with-microsoft/link-with-microsoft.component';
 import { IntegrationSettingsComponent } from './integration-settings/integration-settings.component';
 import { UpdateEmployerProfileComponent } from './update-employer-profile/update-profile.component';
+import { JobseekerPrivacySettingsComponent } from './jobseeker-privacy-settings/jobseeker-privacy-settings.component';
 
 @NgModule({
 	declarations: [
@@ -25,6 +26,7 @@ import { UpdateEmployerProfileComponent } from './update-employer-profile/update
 		LinkWithMicrosoftComponent,
 		IntegrationSettingsComponent,
 		UpdateEmployerProfileComponent,
+		JobseekerPrivacySettingsComponent,
 	],
 	imports: [CommonModule, SettingsRoutingModule, SharedModule, ReactiveFormsModule, NgbNavModule, NgbModule],
 })

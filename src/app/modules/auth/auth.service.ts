@@ -677,6 +677,7 @@ export class AuthService {
 	updateUserConfirmationDate(data: ConsestUserPravicy): UserData {
 		const userData = this.currentUserService.getUserData();
 		userData.user.confirmation_date = data.confirmation_date;
+		userData.user.consent_withdrawal_date = undefined;
 		this.currentUser.setUserData(userData, true);
 		return userData;
 	}
