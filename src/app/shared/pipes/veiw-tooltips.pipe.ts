@@ -10,7 +10,7 @@ export class viewToolTipPipe implements PipeTransform {
 	 * @param value string - input string to be checked
 	 * @returns boolean - true if length exceeds the threshold, otherwise false
 	 */
-	transform(value: string): string {
-		return value && value.length > JOB_TITLE_LENGTH_THRESHOLD ? value : '';
+	transform(value: string, thresholdLength: number = JOB_TITLE_LENGTH_THRESHOLD): string {
+		return value && value.length > thresholdLength ? value : '';
 	}
 }

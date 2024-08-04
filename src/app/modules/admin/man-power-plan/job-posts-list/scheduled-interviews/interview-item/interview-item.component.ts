@@ -125,7 +125,6 @@ export class InterviewItemComponent implements OnInit {
 	canRequestRefillEvaluations = false;
 	refillReason = '';
 	jobTitle = '';
-	showTooltip = false;
 
 	constructor(
 		private datePipe: LocalizedDatePipe,
