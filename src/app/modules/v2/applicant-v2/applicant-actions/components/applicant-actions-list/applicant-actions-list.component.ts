@@ -42,6 +42,7 @@ import { InterviewGETModel } from '@shared/models/interview.model';
 import { InterviewService } from '../../../../../admin/talent-acquisition/services/interview.service';
 import { getAlpha } from '@shared/utilities/url';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { LANGUAGE } from '@shared/constants/website-settings';
 
 @Component({
 	selector: 'hyr-applicant-actions-list',
@@ -107,8 +108,10 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 	generatedActions: ApplicantAction[] = [];
 	isFirstLoad = true;
 	isAllowedCheck: { [key in string]: Function } = {};
-
+	language = '';
+	LANGUAGE = LANGUAGE;
 	ngOnInit(): void {
+		this.language = this.currentUserService.getCurrentLanguage();
 		this.generateIsAllowedCheck();
 	}
 	// to take the changes when some inputs change like in the profile mainly when add to blacklist or remove

@@ -12,8 +12,9 @@
 				(clicked)="action.type !== 'custom' ? showModal(action) : action?.action()"
 				type="btn-outline-dark-primary"
 				[ngbTooltip]="action!.label ? (action.label | translate) : ('man_power_plan.actions' | translate)"
-				[placement]="[last ? 'left' : 'top']"
+				[placement]="!last ? 'top' : language === LANGUAGE.AR ? 'top-start' : 'top-end'"
 			>
+				>
 			</hyr-button>
 		</ng-container>
 	</ng-template>
