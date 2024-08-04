@@ -432,6 +432,7 @@ export class AuthService {
 			{
 				id: verifyData.user_id,
 				code: verifyData.formGroup.multi_factor_authentication_code,
+				token: verifyData,
 			},
 			this.httpOptions,
 		);
@@ -526,7 +527,7 @@ export class AuthService {
 	 * verifies mfa code that is sent in email.
 	 * @return Observable
 	 */
-	verifyMFAEmailCode(verifyData: { id: string; code: string }): Observable<any> {
+	verifyMFAEmailCode(verifyData: { id: string; code: string; token: string }): Observable<any> {
 		return this.http.put(
 			apiPaths.auth.verifyMultiFactorAuthenticationThroughEmailCode,
 			{
