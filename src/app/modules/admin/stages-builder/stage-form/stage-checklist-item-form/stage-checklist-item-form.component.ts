@@ -41,6 +41,7 @@ import { EMAIL_ACTION, USER_ACTION } from '@shared/constants/stages';
 import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { SalaryRangeService } from '../../../offer-settings/salary-scale/salary-range/salary-range.service';
+import { EMAIL_REGEX } from '@shared/constants/regex';
 
 @Component({
 	selector: 'hyr-stage-checklist-item-form',
@@ -387,6 +388,22 @@ export class StageChecklistItemFormComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	};
+	dynamicDocEmailsInput: DynamicInput = {
+		key: 'dynamic_doc_emails',
+		label: 'settings.stages_builder.dynamic_doc_emails',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		config: {
+			classes: 'mb-2',
+			addTag: (text: string) => {
+				if (EMAIL_REGEX.test(text?.toLowerCase())) {
+					return Promise.resolve(text);
+				}
+
+				return Promise.reject();
+			},
+			multiple: true,
+		},
+	};
 
 	dynamicDocumentPage = 1;
 	dynamicDocumentLastPage = 1;
@@ -693,6 +710,21 @@ export class StageChecklistItemFormComponent implements OnInit {
 			is_exportable,
 			is_sensitive_data,
 		});
+		this.dynamicDocEmailsInput = {
+			...this.dynamicDocEmailsInput,
+			options: this.itemObject?.dynamic_doc_emails?.map(email => {
+				return {
+					_id: email,
+					option: email,
+				};
+			}),
+			value: this.itemObject?.dynamic_doc_emails,
+			answer: this.itemObject?.dynamic_doc_emails,
+		};
+		this.dynamicDocument = {
+			...this.dynamicDocument,
+			value: this.itemObject?.input_definition?.dynamic_document,
+		};
 	}
 
 	buildForm(): void {
@@ -1135,6 +1167,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 				is_exportable: !!formValue.is_exportable,
 				salary_scale_units: selectedUnits,
 				is_sensitive_data: !!formValue.is_sensitive_data,
+				[this.dynamicDocEmailsInput.key]: formValue[this.dynamicDocEmailsInput.key] || [],
 			});
 		}
 	}

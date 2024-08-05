@@ -1457,7 +1457,9 @@
            "approver": "الموافق",
            "hiring manager":"مدير التوظيف",
            "level1_incharge": "المستوى 1",
-           "level2_incharge": "المستوى 2"
+           "level2_incharge": "المستوى 2",
+           "send_by_email": "ارسال عن طريق البريد الالكتروني",
+            "dynamic_doc_emails": "البرد الالكترونية"
         },
         "job_questions": {
             "name": "الإسم",
