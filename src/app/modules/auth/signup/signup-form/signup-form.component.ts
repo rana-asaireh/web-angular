@@ -110,6 +110,15 @@ export class SignupFormComponent implements OnInit, AfterViewInit {
 
 	acceptDataCollectionCheckbox: DynamicInput = {
 		key: 'acceptDataCollection',
+		label: 'signup.i_agree_to_the_use_of_my_information_full_sentence',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: { hideTopLabel: true, showRequiredValidation: true },
+		validations: { exists: true },
+	};
+
+	agreeOfPrivacyPolicyCheckbox: DynamicInput = {
+		key: 'agreeOfPrivacyPolicy',
 		label: '',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		value: false,
@@ -180,9 +189,9 @@ export class SignupFormComponent implements OnInit, AfterViewInit {
 	}
 
 	ngAfterViewInit(): void {
-		if (this.acceptDataCollectionCheckbox.config) {
-			this.acceptDataCollectionCheckbox.config.labelTemplate = this.CheckboxLabelTemplateRef;
-			this.acceptDataCollectionCheckbox = { ...this.acceptDataCollectionCheckbox };
+		if (this.agreeOfPrivacyPolicyCheckbox.config) {
+			this.agreeOfPrivacyPolicyCheckbox.config.labelTemplate = this.CheckboxLabelTemplateRef;
+			this.agreeOfPrivacyPolicyCheckbox = { ...this.agreeOfPrivacyPolicyCheckbox };
 			this.ref.detectChanges();
 		}
 	}
@@ -210,7 +219,7 @@ export class SignupFormComponent implements OnInit, AfterViewInit {
 
 	checkAcceptTermsValue(event: { event: { control: FormControl } }): void {
 		if (!event.event.control.value) {
-			this.form.controls.acceptDataCollection.patchValue(undefined);
+			event.event.control.patchValue(undefined);
 		}
 	}
 
