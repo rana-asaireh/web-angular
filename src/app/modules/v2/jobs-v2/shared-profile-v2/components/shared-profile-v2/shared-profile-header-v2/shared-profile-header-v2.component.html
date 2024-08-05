@@ -80,12 +80,12 @@
 	<div class="mt-2">
 		<p
 			class="m-0 mb-lg-2 d-flex justify-content-end"
-			*ngIf="sharedApplication?.current_stage?.stage_clone?.translations?.[currentLang].name || sharedApplication?.current_stage?.stage_clone?.name"
+			*ngIf="sharedApplication?.current_stage?.stage_clone?.translations?.[currentLang]?.name || sharedApplication?.current_stage?.stage_clone?.name"
 		>
 			{{ 'talent_acquisition.current_stage' | translate }}:
 			<span
 				class="text-primary"
-				>{{ sharedApplication?.current_stage?.stage_clone?.translations?.[currentLang].name || sharedApplication?.current_stage?.stage_clone?.name }}</span
+				>{{ sharedApplication?.current_stage?.stage_clone?.translations?.[currentLang]?.name || sharedApplication?.current_stage?.stage_clone?.name }}</span
 			>
 		</p>
 		<div

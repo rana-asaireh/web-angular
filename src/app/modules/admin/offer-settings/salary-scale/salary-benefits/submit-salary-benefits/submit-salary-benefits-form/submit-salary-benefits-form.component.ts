@@ -9,7 +9,6 @@ import { ADMIN_ROLES } from '@shared/constants/roles';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { ScaleLevel } from '@shared/models/salary-scale';
 import { SalaryScaleService } from '../../../service/salary-scale.service';
 import { Language } from '@shared/models/language';
 import { combineLatest } from 'rxjs';
@@ -20,6 +19,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { BenefitFormValue } from '@shared/models/benefits.model';
 import { TranslateService } from '@ngx-translate/core';
 import { SALARY_TO_BE_OFFERED } from '@shared/constants/general';
+import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
 
 @Component({
 	selector: 'hyr-submit-salary-benefits-form',
@@ -44,7 +44,7 @@ export class SubmitSalaryBenefitsFormComponent implements OnInit {
 	@Input() isLoading = false;
 	@Input() benefitId = '';
 	activeTab = '';
-	salaryScaleLevels: ScaleLevel[] = [];
+	salaryScaleLevels: SalaryScaleLevel[] = [];
 	benefitDetails!: BenefitItem;
 	canCreate = false;
 	canUpdate = false;

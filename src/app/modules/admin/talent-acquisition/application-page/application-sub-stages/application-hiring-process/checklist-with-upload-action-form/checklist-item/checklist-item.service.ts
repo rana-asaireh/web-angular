@@ -9,7 +9,6 @@ import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
 import { IN_CHARGE, USER_TYPES } from '@shared/constants/users';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { ChecklistResponse } from '@shared/models/checklist.mode';
-import { SalaryRangeUnitJobPost } from '@shared/models/salary-scale.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -78,9 +77,10 @@ export class ChecklistItemService {
 			// check if salary scale units in checklist item exact matches salary scale units in jobPost
 			(!item.salary_scale_units?.length ||
 				item.salary_scale_units?.length ===
-					jobPost?.extra_details.salary_scale_units?.filter((unit: SalaryRangeUnitJobPost) =>
+					jobPost?.extra_details.salary_scale_units?.filter(unit =>
 						item.salary_scale_units?.some(
-							unitItem => unitItem.level === (unit.level._id || unit.level) && unitItem._id === unit._id,
+							unitItem =>
+								unitItem?.level === (unit?.level?._id || unit.level) && unitItem._id === unit._id,
 						),
 					)?.length)
 		) {

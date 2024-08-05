@@ -11,7 +11,6 @@ import {
 } from '@angular/core';
 import { Level, OrgStructure, OrgStructureDocs, Unit } from '@shared/models/org-structure';
 import { Admin, AdminsList } from '@shared/models/admin.model';
-import { ScaleLevel } from '@shared/models/salary-scale';
 import { AbstractControl, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { InputBase, Option } from '@shared/components/form-inputs/input-base';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
@@ -76,6 +75,8 @@ import { JobPostGETModel } from '@shared/models/job-post.model';
 import { InviewsService } from '@v2/inviews/services/inviews.service';
 import { InviewsTargetedProfileGetModel, SelectedInviewsData } from '@shared/models/inviews.model';
 import { ActivatedRoute } from '@angular/router';
+import { SalaryRangeService } from 'src/app/modules/admin/offer-settings/salary-scale/salary-range/salary-range.service';
+import { SalaryScaleUnit } from '@shared/models/salary-scale-units.model';
 
 @Component({
 	selector: 'hyr-job-submit-form',
@@ -90,7 +91,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	@Input() formInitialValue: any = null;
 	@Input() orgStructureList: OrgStructure[] = [];
 	@Input() adminList: AdminsList | null = null;
-	@Input() salaryScaleLevels: ScaleLevel[] = [];
+	@Input() salaryScaleLevels: SalaryScaleLevel[] = [];
 	@Input() nominatedCandidatesCVsUploaded: boolean[] = [];
 	@Input() nominatedCandidatesEmailsUnique!: boolean[];
 	@Input() form: FormGroup = new FormGroup({});
@@ -957,7 +958,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		},
 	];
 	dropdownValuesLoaded = false;
-	salaryScaleLevelsSchemas: Dropdown[] = [];
+	salaryScaleLevelsSchemas: DynamicInput[] = [];
 	sectorsInfo!: { sectorList: List; term: string };
 	functionalAreaInfo!: { functionalAreaList: List; term: string };
 	minEducationInfo!: { minEducationList: List; term: string };
@@ -1162,6 +1163,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		private changeDetectorRef: ChangeDetectorRef,
 		private inviewsService: InviewsService,
 		private activatedRoute: ActivatedRoute,
+		public salaryRangeService: SalaryRangeService,
 	) {}
 
 	ngOnInit(): void {
@@ -1175,7 +1177,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		}
 		if (this.isFullDetails) {
 			this.loadFullDetailsDropdownValues();
-			this.addSalaryScaleLevels(this.salaryScaleLevels);
+			this.addSalaryScaleLevels({
+				salaryScaleLevels: this.salaryScaleLevels,
+				selectedUnits: this.formInitialValue?.salaryScaleLevels,
+			});
 		}
 		this.loadJobTemplates();
 		this.finishAddingBasicDetailsControls = true;
@@ -1451,7 +1456,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		if (event?.id) {
 			this.isFullDetails = true;
 			this.isFullDetailsChanged.emit(this.isFullDetails);
-			this.addSalaryScaleLevels(this.salaryScaleLevels);
+			this.addSalaryScaleLevels({
+				salaryScaleLevels: this.salaryScaleLevels,
+				selectedUnits: this.formInitialValue?.salaryScaleLevels,
+			});
 			this.loadFullDetailsDropdownValues();
 
 			this.jobTemplatesService.getTemplate(event?.id).subscribe((template: JobTemplate) => {
@@ -1460,7 +1468,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				this.jobHiringManagers = template.hiring_managers;
 				const sector = this.getExtraDetailsFieldSchema('sector');
 				const functionalArea = this.getExtraDetailsFieldSchema('functionalArea');
-
+				const salaryScaleUnits = template.salary_scale_units;
 				if (template.sector) {
 					this.selectedInviewsData.sector = template.sector?.inviews_id || '';
 				}
@@ -1502,20 +1510,12 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 						});
 					}
 				});
-				const salaryScaleLevels = (this.salaryScaleLevels as SalaryScaleLevel[])?.reduce(
-					(acc: any, current) => {
-						const key = this.jobPostSubmitService.getLevelControlName('salaryScaleLevels', current);
-						const salaryScaleUnit = template.salary_scale_units?.find((unit: Unit) => {
-							return unit.level?._id === current._id;
-						});
-						if (salaryScaleUnit) {
-							acc[key] = salaryScaleUnit._id;
-						}
-						return acc;
-					},
-					{},
-				);
-				this.addSalaryScaleLevels(this.salaryScaleLevels);
+				if (salaryScaleUnits) {
+					this.addSalaryScaleLevels({
+						salaryScaleLevels: this.salaryScaleLevels,
+						selectedUnits: salaryScaleUnits,
+					});
+				}
 				this.ref.detectChanges();
 				this.form.patchValue({
 					title: template?.translations?.[this.selectedLanguage]?.job_title || template.job_title,
@@ -1527,7 +1527,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					job_code: template.job_code,
 					functionalArea: template.functional_area?._id,
 					orgStructure: template.org_structure,
-					salaryScaleLevels,
 					minimumEducation: template.minimum_education ? template.minimum_education?._id : null,
 					skills: template.skills ? template.skills?.map(skill => skill._id) : null,
 					yearsOfExperienceFrom: template.years_of_experience_from,
@@ -1552,6 +1551,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					});
 				}
 				this.languagesKnownData = template.languages;
+				if (salaryScaleUnits) {
+					this.salaryScaleUnitChanged();
+				}
 				this.templateChanged.emit(template);
 			});
 		}
@@ -1804,12 +1806,18 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		if (changes.isFullDetails?.currentValue) {
 			this.loadFullDetailsDropdownValues();
 			if (this.salaryScaleLevels.length) {
-				this.addSalaryScaleLevels(this.salaryScaleLevels);
+				this.addSalaryScaleLevels({
+					salaryScaleLevels: this.salaryScaleLevels,
+					selectedUnits: this.formInitialValue?.salaryScaleLevels,
+				});
 			}
 		}
 		if (changes.salaryScaleLevels?.currentValue?.length && this.isFullDetails) {
 			// add salaryScaleLevels
-			this.addSalaryScaleLevels(changes.salaryScaleLevels.currentValue);
+			this.addSalaryScaleLevels({
+				salaryScaleLevels: this.salaryScaleLevels,
+				selectedUnits: this.formInitialValue?.salaryScaleLevels,
+			});
 		}
 		if (changes.websiteSettings?.currentValue) {
 			// this means this is a new job, set the default values according to website settings
@@ -2585,41 +2593,19 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		return this.form.get('salaryScaleLevels') as FormGroup;
 	}
 
-	addSalaryScaleLevels(salaryScaleLevels: ScaleLevel[]): void {
-		// delete all salaryScaleLevel controls
-		this.form.removeControl('salaryScaleLevels');
-		// add Approvers controls from the new selected ogr structure
-		this.salaryScaleLevelsSchemas = [];
-		const formGroup = {};
-
-		salaryScaleLevels.forEach(level => {
-			const salaryScaleLevelKey = this.jobPostSubmitService.getLevelControlName(
-				'salaryScaleLevels',
-				level as SalaryScaleLevel,
-			);
-			const schema = new Dropdown({
-				key: salaryScaleLevelKey,
-				label: '',
-				placeholder: 'others.select',
-				config: {
-					hideTopLabel: true,
-					isSearchable: true,
-				},
-				validation: {},
-				// here we need to filter approvers dropdown to show the selected
-				options: level.units?.map((unit, unitIndex) => {
-					return {
-						id: unitIndex,
-						key: unit._id,
-						value: unit.name,
-					};
-				}),
-			});
-			this.salaryScaleLevelsSchemas.push(schema);
-			formGroup[salaryScaleLevelKey] = this.inputsGenerator.generateFormControl(schema);
+	addSalaryScaleLevels({
+		salaryScaleLevels,
+		selectedUnits,
+	}: {
+		salaryScaleLevels: SalaryScaleLevel[];
+		selectedUnits: SalaryScaleUnit[];
+	}): void {
+		this.salaryScaleLevelsSchemas = this.salaryRangeService.generateSalaryScaleLevels({
+			salaryScaleLevels,
+			selectedUnits,
+			formGroup: this.form,
+			controlName: 'salaryScaleLevels',
 		});
-		const levelsFormControlsGroup = this.fb.group(formGroup);
-		this.form.addControl('salaryScaleLevels', levelsFormControlsGroup);
 	}
 
 	onSubmit(): void {}

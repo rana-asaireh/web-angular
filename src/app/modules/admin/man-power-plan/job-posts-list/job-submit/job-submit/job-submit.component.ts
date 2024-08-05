@@ -3,7 +3,6 @@ import { Component, Input, OnDestroy, OnInit } from '@angular/core';
 import { FormGroup, Validators } from '@angular/forms';
 import { OrgStructure } from '@shared/models/org-structure';
 import { AdminsList } from '@shared/models/admin.model';
-import { ScaleLevel } from '@shared/models/salary-scale';
 import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { JobPostListService } from '../../job-post-list.service';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -57,6 +56,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { MainNavMenuService } from '@shared/components/hyr-ui/components/main-nav-menu/main-nav-menu.service';
 import { removeAlpha } from '@shared/utilities/url';
 import { TechnicalSettingsService } from '../../../../../technical-settings/services/technical-settings.service';
+import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
 
 @Component({
 	selector: 'hyr-job-submit',
@@ -76,7 +76,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 	admins: AdminsList | null = null;
 	recruitersList: AdminsList | null = null;
 	hiringManagersList: AdminsList | null = null;
-	salaryScaleLevels: ScaleLevel[] = [];
+	salaryScaleLevels: SalaryScaleLevel[] = [];
 	nominatedCandidatesCVsUploaded: boolean[] = [];
 	nominatedCandidatesEmailsUnique: boolean[] = [];
 	jobHiringManagers: HiringManager[] | undefined;

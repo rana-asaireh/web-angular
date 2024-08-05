@@ -18,6 +18,8 @@
     "national_id": "National ID",
     "national_id_placeholder": "Enter National ID",
     "i_agree_to_the_use_of_my_information":"I agree to the use of my information for recruitment as explained in our",
+    "i_agree_to_the_use_of_my_information_full_sentence":"I agree to the use of my information for recruitment as explained in our Privacy Policy.",
+    "i_agree_to_the":"I agree to the",
     "confirmation_hint":"In order for you to be able to use our system, you will need to agree on the following:",
     "next": "Next",
     "our_own_v1" : ".",

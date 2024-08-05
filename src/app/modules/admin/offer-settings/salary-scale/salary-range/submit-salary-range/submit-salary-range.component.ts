@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { SalaryRange, SalaryScaleLevel } from '@shared/models/salary-scale.model';
+import { SalaryRange, SalaryRangePayLoad, SalaryScaleLevel } from '@shared/models/salary-scale.model';
 import { SalaryScaleService } from '../../service/salary-scale.service';
 import { SalaryRangeService } from '../salary-range.service';
 
@@ -15,7 +15,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 	styleUrls: ['./submit-salary-range.component.scss'],
 })
 export class SubmitSalaryRangeComponent implements OnInit {
-	levels: SalaryScaleLevel[] = [];
+	salaryScaleLevels: SalaryScaleLevel[] = [];
 	loading = false;
 	form: FormGroup = new FormGroup({});
 	modal: NgbActiveModal;
@@ -46,7 +46,7 @@ export class SubmitSalaryRangeComponent implements OnInit {
 
 	getSalaryScaleLevels(): void {
 		this.salaryScaleService.getSalaryScaleLevels().subscribe(result => {
-			this.levels = result.map(level => {
+			this.salaryScaleLevels = result.map(level => {
 				return {
 					...level,
 					units: level.units.map(unit => {
@@ -66,12 +66,12 @@ export class SubmitSalaryRangeComponent implements OnInit {
 			if (!this.form.invalid) {
 				const formData = this.form.value;
 				this.loading = true;
-				const range: SalaryRange = {
-					units: this.levels
-						.map(level => {
-							return formData[this.salaryRangeService.getLevelControlName(level)];
-						})
-						.filter((unit: string) => unit),
+				const units = this.salaryRangeService.getSelectedUnitsFromFormValue({
+					salaryScaleUnitsformGroupValue: formData.units,
+					salaryScaleLevels: this.salaryScaleLevels,
+				});
+				const range: SalaryRangePayLoad = {
+					units,
 					range_from: formData.salaryFrom,
 					range_to: formData.salaryTo,
 				};
