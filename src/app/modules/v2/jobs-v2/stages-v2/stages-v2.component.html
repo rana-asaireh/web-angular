@@ -169,14 +169,12 @@
 			[ngClass]="[
 				paginationService.pagination.collectionSize > paginationService.pagination.pageSize
 					? 'sticky-bottom'
-					: ''
+					: '',
+				applicantsList && applicantsList.totalPages > 1 ? '' : 'd-none'
 			]"
 		>
 			<ng-template #itemTemplate>
-				<div
-					class="row justify-content-end justify-content-sm-between mt-n4"
-					*ngIf="applicantsList && applicantsList.totalPages > 1"
-				>
+				<div class="row justify-content-end justify-content-sm-between mt-n4">
 					<hyr-dynamic-input-painter
 						class="d-flex align-items-start justify-content-start ml-3 mt-4"
 						[formGroup]="formGroup"

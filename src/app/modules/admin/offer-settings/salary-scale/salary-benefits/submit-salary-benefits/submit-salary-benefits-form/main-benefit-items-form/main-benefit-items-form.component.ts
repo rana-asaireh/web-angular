@@ -44,6 +44,7 @@ export class MainBenefitItemsFormComponent implements OnInit {
 	showPercentageTotalWarningMessage = false;
 	SALARY_BENEFITS_TYPES = SALARY_BENEFITS_TYPES;
 	SALARY_TO_BE_OFFERED = SALARY_TO_BE_OFFERED;
+
 	benefitTypesArray: string[] = [];
 	activeTab = '';
 	benefitsToShow: any = {
