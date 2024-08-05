@@ -1,5 +1,7 @@
 {
     "technical_settings": {
+        "hide_job_request_action":"Hide Job Request Action",
+        "form_builder_email_trigger" : "Form Builder Email Trigger",
         "picture_size" : "Maximum Picture Upload Size",
         "hide_jobs_status_from_candidate_side": "Hide Jobs Status from Candidate",
         "separate_users_login" : "Enable Separate Login Page For Admins",
@@ -142,6 +144,7 @@
         "default_language": "Default Language",
         "mfa_enable": "Enable Multi-factor authentication",
         "security_settings_v1": "Security Settings",
+        "privacy_settings": "Privacy Settings",
         "sharing_settings": "Sharing Settings",
         "show_facebook_icon": "Share through Facebook ",
         "show_twitter_icon": "Share through Twitter ",
