@@ -13,15 +13,16 @@ COPY . .
 
 RUN npm run lint
 #RUN npm run test
-RUN npm run buildProd --base-href=/v2
+RUN npm run buildProd
 
 # production
 FROM nginx:1.15 AS production
 
 COPY nginx/nginx.conf /etc/nginx/nginx.conf
+
 RUN echo "deb http://archive.debian.org/debian stretch main contrib non-free" > /etc/apt/sources.list
 RUN apt-get update -qq  &&\
     apt-get install -y gettext
 
-COPY --from=build-stage /app/dist /usr/share/nginx/html/v2/
-COPY --from=build-stage /app/parsed-dictionary.json /usr/share/nginx/html/v2/
+COPY --from=build-stage /app/dist /usr/share/nginx/html
+COPY --from=build-stage /app/parsed-dictionary.json /usr/share/nginx/html
