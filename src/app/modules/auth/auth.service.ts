@@ -432,7 +432,7 @@ export class AuthService {
 			{
 				id: verifyData.user_id,
 				code: verifyData.formGroup.multi_factor_authentication_code,
-				token: verifyData,
+				token: verifyData.token,
 			},
 			this.httpOptions,
 		);
@@ -533,6 +533,7 @@ export class AuthService {
 			{
 				id: verifyData.id,
 				code: verifyData.code,
+				token: verifyData.token,
 			},
 			this.httpOptions,
 		);
