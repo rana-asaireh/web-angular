@@ -47,7 +47,7 @@
 	<ng-container [ngTemplateOutlet]="buttonsTemplateRef"></ng-container>
 	<hyr-button
 		*ngIf="!!modalSchema.isCloseButtonShown"
-		[label]="modalSchema.closeLabel ? modalSchema.closeLabel : 'others.close'"
+		[label]="modalSchema?.closeLabel || 'others.close'"
 		type="btn-secondary"
 		(clicked)="activeModal.dismiss(); closeButtonClicked.emit()"
 	></hyr-button>
@@ -55,7 +55,7 @@
 		*ngIf="!!modalSchema.isSubmitButtonShown && modalSchema.type !== MODAL_TYPE.INFO"
 		[disabled]="!!modalSchema.isSubmitButtonDisabled || isLoading || submitButtonIsDisabled"
 		[type]="modalSchema.type === 'danger' ? 'btn-danger' : 'btn-primary'"
-		[label]="modalSchema.submitLabel ? modalSchema.submitLabel : 'others.save_changes'"
+		[label]="modalSchema?.submitLabel || 'others.save_changes'"
 		[size]="modalSchema.submitButtonSize || 'btn-md'"
 		(clicked)="onSubmitClick()"
 		[loading]="isLoading"

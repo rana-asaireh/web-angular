@@ -1202,6 +1202,18 @@ export class SettingsFormComponent implements OnInit {
 			switchSize: 'sm',
 		},
 	};
+	formBuilderEmailTrigger: DynamicInput = {
+		key: 'form_builder_email_trigger',
+		label: 'technical_settings.form_builder_email_trigger',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
 
 	calculateYearsOfExperienceAutomatically: DynamicInput = {
 		key: 'enable_automatic_years_of_experience_calculation',
@@ -1222,6 +1234,18 @@ export class SettingsFormComponent implements OnInit {
 	hideJobsStatusFromCandidateSide: DynamicInput = {
 		key: 'hide_jobs_status_from_candidate_side',
 		label: 'technical_settings.hide_jobs_status_from_candidate_side',
+		value: false,
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+
+	hideJobRequestAction: DynamicInput = {
+		key: 'hide_job_request_action',
+		label: 'technical_settings.hide_job_request_action',
 		value: false,
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {
@@ -1341,6 +1365,18 @@ export class SettingsFormComponent implements OnInit {
 	hiringManagerSuggestedJob: DynamicInput = {
 		key: 'hiring_manager_suggesting_job',
 		label: 'technical_settings.hiring_manager_suggesting_job',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+
+	enableSalaryPercentageCalculation: DynamicInput = {
+		key: 'enable_salary_percentage_calculation',
+		label: 'technical_settings.enable_salary_percentage_calculation',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {
 			labelClasses: 'font-weight-bold mx-1',
@@ -1511,6 +1547,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.enable_automatic_detection_timezone = websiteSettings.enable_automatic_detection_timezone;
 			formValue.stage_templates_enabled = websiteSettings.stage_templates_enabled;
 			formValue.hiring_manager_suggesting_job = websiteSettings.hiring_manager_suggesting_job;
+			formValue.enable_salary_percentage_calculation = websiteSettings.enable_salary_percentage_calculation;
 			formValue.show_job_suggestions = websiteSettings.show_job_suggestions;
 			formValue.evaluation_form_score = websiteSettings.evaluation_form_score;
 			formValue.company_name = websiteSettings.company_name;
@@ -1540,6 +1577,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.custom_email_enabled = websiteSettings.custom_email_enabled;
 			formValue.hide_org_easy_offer_approval = websiteSettings.hide_org_easy_offer_approval;
 			formValue.show_switch_design_button = websiteSettings.show_switch_design_button;
+			formValue.form_builder_email_trigger = websiteSettings.form_builder_email_trigger;
 			formValue.microsoft_enabled = !!websiteSettings.microsoft_settings?.enabled;
 			formValue.microsoft_api_link = websiteSettings.microsoft_settings?.required_fields?.api_link;
 			formValue.microsoft_scope = websiteSettings.microsoft_settings?.required_fields?.scope;
@@ -1575,6 +1613,8 @@ export class SettingsFormComponent implements OnInit {
 			formValue.enable_automatic_years_of_experience_calculation =
 				websiteSettings.enable_automatic_years_of_experience_calculation;
 			formValue.hide_jobs_status_from_candidate_side = websiteSettings.hide_jobs_status_from_candidate_side;
+			formValue.hide_job_request_action = websiteSettings.hide_job_request_action;
+
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
 			this.companyDomain = {
@@ -1605,6 +1645,9 @@ export class SettingsFormComponent implements OnInit {
 
 			if (websiteSettings.enable_expired_system) {
 				this.calcExpiredDate({ system_remaining_days: websiteSettings.system_remaining_days });
+			}
+			if (!websiteSettings.hiring_manager_suggesting_job) {
+				this.formGroup.controls?.[this.hideJobRequestAction.key].disable();
 			}
 		});
 	}
@@ -1865,6 +1908,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_automatic_detection_timezone: !!this.formGroup.value.enable_automatic_detection_timezone,
 				stage_templates_enabled: !!this.formGroup.value.stage_templates_enabled,
 				hiring_manager_suggesting_job: !!this.formGroup.value.hiring_manager_suggesting_job,
+				enable_salary_percentage_calculation: !!this.formGroup.value.enable_salary_percentage_calculation,
 				evaluation_form_score: this.formGroup.value.evaluation_form_score + '',
 				company_name: this.formGroup.value.company_name,
 				hide_jobs_from_candidate_side: !!this.formGroup.value.hide_jobs_from_candidate_side,
@@ -1894,6 +1938,7 @@ export class SettingsFormComponent implements OnInit {
 				custom_email_enabled: this.formGroup.value.custom_email_enabled,
 				hide_org_easy_offer_approval: this.formGroup.value.hide_org_easy_offer_approval,
 				show_switch_design_button: this.formGroup.value.show_switch_design_button,
+				form_builder_email_trigger: this.formGroup.value.form_builder_email_trigger,
 				edit_job_on_request: this.formGroup.value.edit_job_on_request,
 				password_life_time: this.formGroup.value.password_life_time,
 				picture_size: this.formGroup.value.picture_size,
@@ -1931,6 +1976,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_automatic_years_of_experience_calculation: this.formGroup.value
 					.enable_automatic_years_of_experience_calculation,
 				hide_jobs_status_from_candidate_side: this.formGroup.value.hide_jobs_status_from_candidate_side,
+				hide_job_request_action: this.formGroup.value.hide_job_request_action,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(() => {
 				// in order to update observable
@@ -2185,5 +2231,12 @@ export class SettingsFormComponent implements OnInit {
 				}
 			})
 			.catch(() => {});
+	}
+
+	hiringManagerSuggestedJobUpdated(): void {
+		const hiringManagerSuggestedJobValue = this.formGroup.getRawValue()?.[this.hiringManagerSuggestedJob.key];
+		const hideJobRequestActionControl = this.formGroup.controls?.[this.hideJobRequestAction.key];
+		hiringManagerSuggestedJobValue ? hideJobRequestActionControl.enable() : hideJobRequestActionControl.disable();
+		hideJobRequestActionControl.patchValue(false);
 	}
 }

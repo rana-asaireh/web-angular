@@ -101,7 +101,7 @@ export class UploadCvSubmitComponent implements OnInit {
 	}
 
 	convertToOption(data: { _id: string; translations?: Translation }): Option {
-		return { id: -1, key: data._id, value: data.translations?.[this.language]?.job_seeker };
+		return { id: -1, key: data._id, value: data.translations?.[this.language]?.job_seeker || '' };
 	}
 
 	upload(): void {

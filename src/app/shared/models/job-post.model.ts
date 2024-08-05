@@ -24,6 +24,7 @@ import { InviewsJobIds } from './inviews.model';
 import { SortingCriteriaModel } from './sorting-criteria.model';
 import { PaginatedResponse } from './paginated.model';
 import { JobQuestionsGroup } from './job-questions.model';
+import { SalaryScaleUnit } from './salary-scale-units.model';
 
 export interface UnitApprover {
 	unit_id: string;
@@ -255,6 +256,7 @@ export interface BasicDetailsPopulated {
 	final_approvers?: Approver[];
 	requisition_type?: string;
 	applicants_names?: string[];
+	hiringManagers?: string[];
 }
 
 export interface ExtraDetailsPopulated {
@@ -284,7 +286,7 @@ export interface ExtraDetailsPopulated {
 	joining_date: string;
 	targeted_date_internal_hiring: string;
 	immediately: boolean;
-	salary_scale_units: any;
+	salary_scale_units: SalaryScaleUnit[];
 	age_group?: DropdownItem;
 	jobseeker_registration_form: string[];
 	certifications?: DropdownItem[];
