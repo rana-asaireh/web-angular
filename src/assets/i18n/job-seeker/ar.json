@@ -1,5 +1,9 @@
 {
     "job_seeker": {
+        "withdraw_consent" : "سحب الموافقة",
+        "withdraw_my_consent" : "سحب موافقتي",
+        "are_you_sure_you_want_to_withdraw" : "هل أنت متأكد أنك تريد سحب الموافقة؟",
+        "your_data_will_be_deleted" : "سيتم حذف بياناتك بعد 14 يومًا من تاريخ السحب.",
         "accept_data_collection":"أوافق على جمع ومعالجة بياناتي حصريًا لعملية التوظيف.",
         "apply_to_job_header" :"التقديم لوظيفة",
         "apply_to_job_body" :"هل أنت متأكد أنك ترغب في التقديم لوظيفة {{name}}؟",
@@ -58,6 +62,7 @@
         "end_date_education": "تاريخ الانتهاء",
         "end_date_certificate": "تاريخ الانتهاء",
         "currently_working": "تعمل حاليا",
+        "currently_working_v1": "تعمل حاليًا",
         "role_and_responsibilities": "الادوار والمسؤوليات",
         "select": "اختر",
         "add_new_v1": "أضف جديداً",

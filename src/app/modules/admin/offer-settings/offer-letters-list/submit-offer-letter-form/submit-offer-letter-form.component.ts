@@ -10,9 +10,9 @@ import { OFFER_LETTER_TYPES } from '@shared/constants/offer-letter';
 import { RoutingDocService } from '../../routing-docs/service/routing-doc.service';
 import { Location } from '@angular/common';
 import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
-import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { SalaryRangeService } from '../../salary-scale/salary-range/salary-range.service';
 import { OFFER_LETTER_VARIABLE_TYPE } from '@shared/constants/general';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
 
 @Component({
 	selector: 'hyr-submit-offer-letter-form',
@@ -22,7 +22,7 @@ import { OFFER_LETTER_VARIABLE_TYPE } from '@shared/constants/general';
 export class SubmitOfferLetterFormComponent implements OnChanges {
 	@Input() offerType!: OfferLettersType;
 	@Input() formGroup: FormGroup = new FormGroup({});
-	@Input() levels: SalaryScaleLevel[] = [];
+	@Input() salaryScaleLevels: SalaryScaleLevel[] = [];
 	@Output() previewClicked = new EventEmitter<any>();
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Input() isLoading = false;
@@ -38,12 +38,12 @@ export class SubmitOfferLetterFormComponent implements OnChanges {
 		deleted: false,
 	};
 	name: InputBase<string> | undefined;
-	levelSchemas: Dropdown<{}>[] = [];
 	OFFER_LETTER_TYPES = OFFER_LETTER_TYPES;
 	offerLetterTypeService = {
 		[this.OFFER_LETTER_TYPES.OFFER_LETTER]: this.offerLetterService,
 		[this.OFFER_LETTER_TYPES.ROUTING_DOCS]: this.routingDocService,
 	};
+	salaryScaleLevelsSchemas: DynamicInput[] = [];
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -51,17 +51,30 @@ export class SubmitOfferLetterFormComponent implements OnChanges {
 		private routingDocService: RoutingDocService,
 		public editorService: EditorService,
 		private location: Location,
-		private salaryRangeService: SalaryRangeService,
+		public salaryRangeService: SalaryRangeService,
 	) {}
 
 	ngOnChanges(): void {
 		this.generateFormControls();
-		if (this.levels?.length) {
-			this.levelSchemas = this.salaryRangeService.buildForm({ levels: this.levels, formGroup: this.formGroup });
+		if (this.salaryScaleLevels?.length) {
+			this.generateSalaryScaleLevels();
 		}
 		if (!this.offerLetterVariables) {
 			this.getVariables();
 		}
+	}
+
+	generateSalaryScaleLevels(): void {
+		this.salaryScaleLevelsSchemas = this.salaryRangeService.generateSalaryScaleLevels({
+			salaryScaleLevels: this.salaryScaleLevels,
+			selectedUnits: this.offerLetterItemDetails.salary_scale_units,
+			formGroup: this.formGroup,
+			controlName: 'salary_scale_units',
+		});
+	}
+
+	get salaryScaleLevelsFormGroup(): FormGroup {
+		return this.formGroup.get('salary_scale_units') as FormGroup;
 	}
 
 	generateFormControls(): void {
@@ -85,18 +98,6 @@ export class SubmitOfferLetterFormComponent implements OnChanges {
 		// fill data in update case
 		if (this.offerLetterItemDetails.content) {
 			this.editorContent = this.offerLetterItemDetails.content;
-		}
-
-		if (this.offerLetterItemDetails?.salary_scale_units && this.levels?.length) {
-			setTimeout(() => {
-				const formData = this.salaryRangeService.generateSalaryScaleUnitsFromData({
-					levels: this.levels,
-					levelSchemas: this.levelSchemas,
-					formGroup: this.formGroup,
-					selectedUnits: this.offerLetterItemDetails.salary_scale_units || [],
-				});
-				this.formGroup.patchValue(formData);
-			});
 		}
 	}
 
@@ -133,14 +134,20 @@ export class SubmitOfferLetterFormComponent implements OnChanges {
 	}
 
 	onSubmit(): void {
-		this.formGroup.value.content = this.editorContent;
-		const units = this.levels
-			.map(level => {
-				return this.formGroup.value[this.salaryRangeService.getLevelControlName(level)];
-			})
-			.filter((unit: string) => unit);
+		const formGroupValue = this.formGroup.value;
+		const units =
+			this.offerType === OFFER_LETTER_TYPES.OFFER_LETTER
+				? this.salaryRangeService.getSelectedUnitsFromFormValue({
+						salaryScaleUnitsformGroupValue: formGroupValue.salary_scale_units,
+						salaryScaleLevels: this.salaryScaleLevels,
+				  })
+				: [];
 
-		this.formSubmitted.emit({ ...this.formGroup.value, ...(units.length && { salary_scale_units: units }) });
+		this.formSubmitted.emit({
+			name: formGroupValue.name,
+			content: this.editorContent,
+			...(units.length && { salary_scale_units: units }),
+		});
 	}
 
 	goBack(): void {
