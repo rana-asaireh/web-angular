@@ -145,6 +145,7 @@ export interface WebsiteSettings {
 	form_builder_email_trigger: boolean;
 	picture_size: string;
 	hide_jobs_status_from_candidate_side: boolean;
+	hide_job_request_action: boolean;
 }
 
 export interface WebsiteSettingsDefaultValues {

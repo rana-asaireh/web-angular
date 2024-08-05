@@ -1,5 +1,6 @@
 {
     "technical_settings": {
+        "hide_job_request_action":"Hide Job Request Action",
         "form_builder_email_trigger" : "Form Builder Email Trigger",
         "picture_size" : "Maximum Picture Upload Size",
         "hide_jobs_status_from_candidate_side": "Hide Jobs Status from Candidate",
