@@ -1,0 +1,24 @@
+<div
+	class="d-flex flex-column"
+	[ngClass]="[
+		background,
+		withH100 ? 'h-100' : '',
+		withW100 ? 'w-100' : '',
+		withPrimaryBorder ? 'border-primary' : '',
+		fullHeightWithMinVh100 ? 'min-vh-100' : '',
+		withShadow ? 'shadow-sm' : '',
+		withOuterBorder ? 'border-white-smoke' : '',
+		isRounded ? 'rounded-lg' : ''
+	]"
+>
+	<div
+		class="border-bottom d-flex justify-content-between p-3 align-items-center flex-wrap"
+		[ngClass]="[headerBackground]"
+		*ngIf="showHeader"
+	>
+		<ng-container [ngTemplateOutlet]="headerTemplateRef"></ng-container>
+	</div>
+	<div id="card-body-container" [ngClass]="{ 'card-body p-3': withPadding }" class="flex-grow-1">
+		<ng-container [ngTemplateOutlet]="itemTemplateRef"></ng-container>
+	</div>
+</div>

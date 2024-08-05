@@ -1,0 +1,24 @@
+<hyr-modal-wrapper [modalSchema]="modalSchema">
+	<ng-template #itemTemplate>
+		<div *ngIf="canMoveCandidate()">
+			<div class="mb-2 break-word">{{ modalBody }}</div>
+			<span class="font-weight-bold text-warning">
+				{{ ('settings.extra_fields.warning' | translate) + ': ' + warningMessage }}
+			</span>
+		</div>
+		<div *ngIf="!canMoveCandidate()">
+			{{ 'talent_acquisition.cant_back_to_previous_stage' | translate }}
+		</div>
+
+		<ng-template #buttonsTemplate>
+			<div class="d-flex gap-1">
+				<hyr-button
+					type="btn-secondary"
+					[label]="canMoveCandidate() ? 'others.no' : 'others.cancel'"
+					(clicked)="closeModalFunction()"
+				></hyr-button>
+				<hyr-button *ngIf="canMoveCandidate()" label="others.yes" (clicked)="onSubmit()"></hyr-button>
+			</div>
+		</ng-template>
+	</ng-template>
+</hyr-modal-wrapper>

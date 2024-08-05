@@ -1,7 +1,17 @@
+@import 'variables.scss';
 .fixed-rectangle {
 	min-width: 200px;
 	min-height: 70px;
 }
-.box-container {
-	padding: 65px 46px 65px 46px;
+
+.info-section-container {
+	hyr-info-section-card {
+		@media (max-width: $sm) {
+			width: 100% !important;
+		}
+	}
+}
+
+.stats-card {
+	max-width: 250px;
 }

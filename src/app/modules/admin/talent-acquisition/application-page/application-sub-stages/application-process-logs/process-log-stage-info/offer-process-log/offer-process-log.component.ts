@@ -18,7 +18,8 @@ import { ApplicationDetailService } from '../../../../application-detail.service
 export class OfferProcessLogComponent implements OnInit {
 	@Input() processLog!: ProcessLog;
 	@Input() jobPost!: JobPostGETModel;
-
+	@Input() last = false;
+	@Input() isProcessLogCollapsed = false;
 	activeOffer?: HireOfferModel;
 	offerHistory?: HireOfferModel[];
 	stageName = '';
@@ -48,7 +49,7 @@ export class OfferProcessLogComponent implements OnInit {
 	}
 
 	showOffersHistoryModal(): void {
-		const modal = this.modalService.open(OffersListHistoryComponent, { centered: true });
+		const modal = this.modalService.open(OffersListHistoryComponent, { centered: true, size: 'lg' });
 		modal.componentInstance.offersList = this.offerHistory;
 		modal.componentInstance.withRoutingDoc = this.processLog.stage?.with_routing_doc;
 		modal.result.then(

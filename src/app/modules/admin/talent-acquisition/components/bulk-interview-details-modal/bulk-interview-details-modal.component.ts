@@ -4,6 +4,7 @@ import { InterviewSlotGET, InterviewSlots } from '@shared/models/applicant';
 import { Pagination } from '@shared/models/pagination.model';
 import { TalentAcquisitionService } from '../../services/talent-acquisition.service';
 import { getPaginationInitials } from '@shared/constants/general';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
 	selector: 'hyr-bulk-interview-details-modal',
@@ -19,6 +20,12 @@ export class BulkInterviewDetailsModalComponent implements OnInit {
 	interviewSlots: InterviewSlots | undefined;
 	interviewSlotList: InterviewSlotGET[] = [];
 	constructor(private talentAcquisitionService: TalentAcquisitionService) {}
+	modalSchema: ModalWrapper = {
+		title: 'talent_acquisition.Invitations_details',
+		closeLabel: 'talent_acquisition.cancel',
+		isSubmitButtonShown: false,
+		isCloseButtonShown: true,
+	};
 
 	ngOnInit(): void {
 		this.loadItems();

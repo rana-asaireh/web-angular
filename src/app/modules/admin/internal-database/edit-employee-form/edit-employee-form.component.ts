@@ -1,4 +1,3 @@
-import { Location } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
@@ -14,7 +13,6 @@ import {
 import { ToastService } from '@shared/services/toast/toast.service';
 import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { InternalDatabaseService } from '../service/internal-database.service';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-edit-employee-form',
@@ -38,7 +36,6 @@ export class EditEmployeeFormComponent implements OnInit {
 		private internalDatabaseService: InternalDatabaseService,
 		private translateService: TranslateService,
 		private toastService: ToastService,
-		private location: Location,
 	) {}
 
 	ngOnInit(): void {
@@ -65,7 +62,6 @@ export class EditEmployeeFormComponent implements OnInit {
 		this.internalDatabaseService.updateInternalDatabaseFields(id, payload).subscribe(() => {
 			this.toastService.show(this.translateService.instant('internal_database.employee_updated_successfully'), {
 				classname: 'bg-success text-light',
-				delay: TOAST_DEFAULT_DELAY,
 			});
 			this.loading = false;
 		});
@@ -305,9 +301,5 @@ export class EditEmployeeFormComponent implements OnInit {
 	getItemName(item?: DropdownItem, key = 'name'): string {
 		const currentLang = this.translateService.currentLang.toUpperCase();
 		return item?.translations ? item?.translations[currentLang]?.[key] : '';
-	}
-
-	goBack(): void {
-		this.location.back();
 	}
 }

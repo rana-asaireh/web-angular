@@ -1,79 +1,97 @@
-<div class="d-flex flex-column">
+<div class="d-flex flex-column no-gutters">
 	<!-- Search page header -->
-	<div class="d-flex flex-column">
-		<div class="d-flex justify-content-between">
-			<span class="font-weight-bold text-headings">
-				{{ searchTitle | translate }}
-			</span>
-			<hyr-button
-				label="talent_acquisition.export_to_excel"
-				classes="btn-outline-primary  ml-1"
-				fontIcon="icomoon-export-to-excel fs-20"
-				(clicked)="exportExcel()"
-				*ngIf="candidates"
-			></hyr-button>
-		</div>
-
-		<hyr-search-input
-			[formGroup]="searchInputFormGroup"
-			[inputSchema]="inputSchema"
-			[inputValue]="searchInputValue"
-			(submitSearch)="searchSubmit($event)"
-			(resetSearch)="reset($event)"
-			class="form-control-md"
-		></hyr-search-input>
-		<div *ngIf="candidates" class="text-headings mt-2">
-			<span>{{ 'candidate_search.results' | translate }}: </span>
-			<span>{{ candidates.totalDocs }}</span>
+	<div class="d-flex flex-column no-gutters">
+		<hyr-page-header-wrapper
+			[canShowFilter]="true"
+			[canShowSearch]="true"
+			[searchInputValue]="searchInputValue"
+			[searchData]="searchData"
+			[withDynamicFilter]="withDynamicFilter"
+			[searchSchema]="candidateSearchSchema"
+			[websiteSettings]="websiteSettings"
+			[isCandidateSearch]="true"
+			(resetSearch)="reset()"
+		>
+			<ng-template #item>
+				<hyr-button
+					label="talent_acquisition.export_to_excel"
+					type="btn-outline-primary"
+					icon="ri-file-excel-2-fill fs-20"
+					(clicked)="exportExcel()"
+					size="btn-lg"
+					*ngIf="candidates"
+				></hyr-button>
+			</ng-template>
+		</hyr-page-header-wrapper>
+		<div
+			*ngIf="candidates"
+			class="d-flex flex-column flex-lg-row justify-content-between my-3 py-3 border-top border-bottom no-gutters"
+		>
+			<div class="col-12 col-lg-10" *ngIf="searchData">
+				<hyr-search-tags-v2 [searchData]="searchData"> </hyr-search-tags-v2>
+			</div>
+			<div class="d-flex justify-content-lg-end col-12 col-lg-2 mt-3 mt-lg-0 text-headings font-weight-bold">
+				<span class="mr-1 py-2">{{ 'candidate_search.results' | translate }}:</span>
+				<span class="py-2">{{ candidates.totalDocs }}</span>
+			</div>
 		</div>
 	</div>
-	<hr />
-	<!-- Search page content -->
-	<div class="row">
-		<div class="col-12 col-lg-3 pl-3">
-			<hyr-search-schema-builder
-				#candidateSearchFilterBuilder
-				[searchData]="searchData"
-				[withDynamicFilter]="withDynamicFilter"
-				[searchSchema]="candidateSearchSchema"
-				[isSearchInputVisible]="false"
-				[websiteSettings]="websiteSettings"
-			></hyr-search-schema-builder>
-		</div>
 
-		<div class="col-12 col-lg-9">
-			<hyr-candidate-card
-				*ngFor="let candidate of candidates?.docs"
-				[profile]="candidate"
-				[websiteSettings]="websiteSettings"
-				[isCandidateSearch]="isCandidateSearch"
-				(tagsAdded)="addTags($event, candidate)"
-				(movedToInternalDatabase)="moveToInternal()"
-				(searchSubmitted)="searchSubmitted.emit()"
-			></hyr-candidate-card>
-			<div class="row justify-content-between">
-				<hyr-dynamic-input-painter
-					*ngIf="candidates && candidates.totalPages && candidates.totalPages > 1 && candidates?.docs?.length"
-					class="d-flex align-items-start justify-content-start ml-3 mt-4"
-					[formGroup]="searchBarForm"
-					[inputData]="numberOfApplications"
-					(dropDownChanged)="numberOfCardsUpdated($event.event.id)"
-				></hyr-dynamic-input-painter>
-				<hyr-pagination
-					*ngIf="candidates"
-					[page]="paginationService.pagination.page"
-					[collectionSize]="paginationService.pagination.collectionSize"
-					[pageSize]="paginationService.pagination.pageSize"
-					class="d-flex align-items-end justify-content-end text-capitalize"
-					[maxSize]="5"
-					(valueChange)="pageChanged.emit($event)"
-				>
-				</hyr-pagination>
+	<hyr-spinner class="mt-3" *ngIf="isLoading"></hyr-spinner>
+
+	<!-- no results found -->
+	<hyr-no-results-found
+		*ngIf="!isLoading"
+		[noResultsFound]="!candidates || !candidates.docs || !candidates.docs.length"
+		wraperClasses="min-vh-100"
+		[label]="candidates ? 'others.no_results_found' : 'others.type_something_and_search_for_candidates'"
+		[secondaryLabel]="candidates ? 'others.candidate_search_no_found_message' : ''"
+		><ng-template #customTemplate>
+			<div>
+				<img
+					src="/assets/svg/no-result-found/candidate-page.svg"
+					alt="{{ 'others.candidate_search_no_found_message' | translate }}"
+				/>
 			</div>
-			<hyr-no-results-found
-				[noResultsFound]="!candidates || !candidates.docs || !candidates.docs.length"
-				wraperClasses="min-vh-100"
-			></hyr-no-results-found>
+		</ng-template>
+	</hyr-no-results-found>
+	<!-- Search page content -->
+	<div class="no-gutters">
+		<div class="col-12 no-gutters">
+			<ng-container *ngIf="candidates?.docs?.length">
+				<div class="col-12 d-flex flex-column row-gap-2 no-gutters">
+					<hyr-candidate-card
+						*ngFor="let candidate of candidates?.docs"
+						[profile]="candidate"
+						[websiteSettings]="websiteSettings"
+						[isConvertedMonthlySalaryShown]="isConvertedMonthlySalaryShown"
+						(tagsAdded)="addTags($event, candidate)"
+						(movedToInternalDatabase)="moveToInternal()"
+						(searchSubmitted)="searchSubmitted.emit()"
+					></hyr-candidate-card>
+				</div>
+
+				<div
+					class="d-flex flex-wrap row-gap-1 justify-content-between mt-3 no-gutters align-items-end"
+					*ngIf="candidates && candidates.totalPages && candidates.totalPages > 1 && candidates?.docs?.length"
+				>
+					<hyr-dynamic-input-painter
+						class="d-flex align-items-start justify-content-start ml-3 mt-4"
+						[formGroup]="searchBarForm"
+						[inputData]="numberOfApplications"
+						(dropDownChanged)="numberOfCardsUpdated($event.event.id)"
+					></hyr-dynamic-input-painter>
+					<hyr-pagination
+						*ngIf="candidates"
+						[page]="paginationService.pagination.page"
+						[collectionSize]="paginationService.pagination.collectionSize"
+						[pageSize]="paginationService.pagination.pageSize"
+						class="d-flex align-items-end justify-content-end text-capitalize"
+						(valueChange)="pageChanged.emit($event)"
+					>
+					</hyr-pagination>
+				</div>
+			</ng-container>
 		</div>
 	</div>
 </div>

@@ -10,9 +10,8 @@ import { JobSeeker } from '@shared/models/applicant';
 import { CandidateSearchService } from '../candidate-search/services/candidate-search.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { TagsService } from 'src/app/modules/job-seeker/profile/profile-components/tags/services/tags.service';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
-import { PaginationService } from '@shared/components/pagination/pagination.service';
+import { TagsService } from '@v2/profile-v2/services/tags.service';
+import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
@@ -84,9 +83,7 @@ export class SuggestedCandidatesComponent implements OnInit {
 		this.candidateSearchService.submitTags(id, tags).subscribe(() => {
 			this.toastService.show('candidate_search.tags_success', {
 				classname: 'bg-success text-light',
-				delay: TOAST_DEFAULT_DELAY,
 			});
-			this.closeModal();
 		});
 	}
 

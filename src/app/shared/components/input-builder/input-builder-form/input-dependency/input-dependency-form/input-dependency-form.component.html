@@ -8,7 +8,7 @@
 			></hyr-dynamic-input-painter>
 		</div>
 		<div
-			class="col-md-6 p-1 d-flex"
+			class="d-flex col-md-6 p-1"
 			*ngIf="
 				(dependencyGroup(dependencyIndex).value.condition === inputDependencyConditions.VALUE_EQUAL ||
 					dependencyGroup(dependencyIndex).value.condition ===
@@ -16,7 +16,7 @@
 				affectingFieldValue
 			"
 		>
-			<div class="ml-1 pt-3 mt-3" *ngIf="isAffectingFieldDateType">
+			<div class="mt-3 pt-3" *ngIf="isAffectingFieldDateType">
 				<hyr-dynamic-input-painter
 					[formGroup]="isDateTodayFormGroup"
 					[inputData]="isDateToday"
@@ -25,7 +25,7 @@
 			</div>
 
 			<hyr-dynamic-input-painter
-				[ngClass]="[isDateTodayFormGroup?.getRawValue()?.isDateToday ? 'd-none' : '']"
+				[ngClass]="[isDateTodayFormGroup?.getRawValue()?.isDateToday ? 'd-none' : 'flex-grow-1 ml-2']"
 				[formGroup]="dependencyGroup(dependencyIndex)"
 				[inputData]="affectingFieldValue"
 			></hyr-dynamic-input-painter>
@@ -76,12 +76,12 @@
 			>{{ 'settings.form_builder.max_is_affecting_action_warning' | translate }}</label
 		>
 	</div>
-	<hyr-button
-		icon="delete"
-		font="12"
-		type="button"
-		classes="p-1 bg-white primary-border primary-radius btn-sm mt-3"
-		(clicked)="removeDependency.emit(dependencyIndex)"
-	>
-	</hyr-button>
+	<div class="py-2">
+		<hyr-button
+			icon="ri-delete-bin-fill"
+			type="btn-outline-danger"
+			(clicked)="removeDependency.emit(dependencyIndex)"
+		>
+		</hyr-button>
+	</div>
 </div>

@@ -1,8 +1,8 @@
-import { Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
 import { InputBase } from '../../input-base';
 import { FormArray, FormControl, FormGroup } from '@angular/forms';
 import { apiPaths } from '@shared/api-paths';
-
+import { formInputSize } from '@shared/models/form-input.model';
 @Component({
 	selector: 'hyr-checkbox',
 	templateUrl: './checkbox.component.html',
@@ -14,11 +14,12 @@ export class CheckboxComponent implements OnChanges {
 	@Output() inputUpdated = new EventEmitter<any>();
 	@Input() controlName: any;
 	@Input() fGroupName = '';
+	@Input() size: formInputSize = 'md';
 	imageLoadError = false;
 	apiPaths = apiPaths;
 	selectedCheckboxes: string[] = [];
+	uniqueKey = '';
 	encodeURIComponent = encodeURIComponent;
-
 	constructor() {
 		this.input = {
 			value: true,
@@ -33,7 +34,7 @@ export class CheckboxComponent implements OnChanges {
 		};
 	}
 
-	ngOnChanges(): void {
+	ngOnChanges(change: SimpleChanges): void {
 		// preselect checkboxes for related checkboxes
 		if (this.input.config?.checkedValues) {
 			this.selectedCheckboxes = [...this.input.config?.checkedValues];
@@ -44,6 +45,9 @@ export class CheckboxComponent implements OnChanges {
 			this.selectedCheckboxes.forEach(selectedCheckbox => {
 				checkBoxesArray.push(new FormControl(selectedCheckbox));
 			});
+		}
+		if (change.input.currentValue && this.input.key) {
+			this.uniqueKey = this.generateUniqueKey(this.input.key);
 		}
 	}
 
@@ -74,5 +78,8 @@ export class CheckboxComponent implements OnChanges {
 		}
 
 		this.inputChanged(e.target.value);
+	}
+	generateUniqueKey(key: string): string {
+		return key + Math.random();
 	}
 }

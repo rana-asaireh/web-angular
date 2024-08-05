@@ -12,7 +12,7 @@ import { OrgUnitSubmitComponent } from '../org-unit-submit/org-unit-submit.compo
 import { OrgUnitExtraApproversComponent } from '../org-struct-approvers/org-struct-approvers.component';
 import { Language } from '@shared/models/language';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { scrollTo } from '@shared/utilities/scroll-to';
 
 @Component({
 	selector: 'hyr-org-units-list',
@@ -51,6 +51,7 @@ export class OrgUnitsListComponent implements OnInit {
 		this.initRoles();
 		this.getAvailableSystemLanguages();
 		this.language = this.currentUserService.getCurrentLanguage().toUpperCase();
+		scrollTo();
 	}
 
 	initRoles(): void {
@@ -70,7 +71,7 @@ export class OrgUnitsListComponent implements OnInit {
 	}
 
 	openExtraApproversPopup(): void {
-		const modalReference = this.modalService.open(OrgUnitExtraApproversComponent);
+		const modalReference = this.modalService.open(OrgUnitExtraApproversComponent, { centered: true });
 		modalReference.componentInstance.currentFinalApprovers = this.orgStructure?.final_approvers;
 		modalReference.componentInstance.orgStructureId = this.orgStructureId;
 		modalReference.result.then(
@@ -84,9 +85,7 @@ export class OrgUnitsListComponent implements OnInit {
 	}
 	openCreateOrgUnitPopup(): void {
 		const modalReference = this.modalService.open(OrgUnitSubmitComponent, {
-			ariaLabelledBy: 'modal-basic-title',
 			centered: true,
-			size: 'lg',
 		});
 		modalReference.componentInstance.organization = this.orgStructure;
 		modalReference.componentInstance.availableLanguages = this.availableLanguages;
@@ -105,7 +104,7 @@ export class OrgUnitsListComponent implements OnInit {
 	}
 
 	openEditUnit(unit: any): void {
-		const modalReference = this.modalService.open(OrgUnitSubmitComponent);
+		const modalReference = this.modalService.open(OrgUnitSubmitComponent, { centered: true });
 		modalReference.componentInstance.unitId = unit._id;
 		modalReference.componentInstance.availableLanguages = this.availableLanguages;
 		modalReference.componentInstance.organization = this.orgStructure;
@@ -118,7 +117,10 @@ export class OrgUnitsListComponent implements OnInit {
 	}
 
 	openDeleteUnit(unit: any): void {
-		const modalReference = this.modalService.open(ModalComponent, { ariaLabelledBy: 'modal-basic-title' });
+		const modalReference = this.modalService.open(ModalComponent, {
+			ariaLabelledBy: 'modal-basic-title',
+			centered: true,
+		});
 		modalReference.componentInstance.header = this.translate.instant(
 			'settings.org_structure.delete_unit_confirmation_header',
 		);
@@ -131,7 +133,6 @@ export class OrgUnitsListComponent implements OnInit {
 				this.loading = false;
 				this.toastService.show(this.translate.instant('settings.org_structure.unit.deleted_successfully'), {
 					classname: 'bg-success text-light',
-					delay: TOAST_DEFAULT_DELAY,
 				});
 				this.getDirectLevelUnits();
 			});
@@ -160,11 +161,11 @@ export class OrgUnitsListComponent implements OnInit {
 		});
 	}
 
-	orgLevelSelected(level: Level): void {
-		if (level.index) {
-			this.selectedLevelIndex = level.index;
+	orgLevelSelected({ index }: { index: number }): void {
+		if (index) {
+			this.selectedLevelIndex = index;
 		}
-		this.selectedLevelId = level._id;
+		this.selectedLevelId = this.orgStructure?.levels?.[index]?._id || '';
 		this.getDirectLevelUnits();
 	}
 

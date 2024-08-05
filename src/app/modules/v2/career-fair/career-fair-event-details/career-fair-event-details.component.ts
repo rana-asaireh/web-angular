@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute, ParamMap } from '@angular/router';
-import { PaginationService } from '@shared/components/pagination/pagination.service';
+import { ActivatedRoute, ParamMap, Router } from '@angular/router';
+import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { JobSeekers } from '@shared/models/applicant';
 import { CareerFairEvent } from '@shared/models/career-fair-event.model';
@@ -15,8 +15,9 @@ import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { Location } from '@angular/common';
-
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { JOB_POST_GENERAL } from '@shared/constants/general';
 @Component({
 	selector: 'hyr-career-fair-event-details',
 	templateUrl: './career-fair-event-details.component.html',
@@ -27,10 +28,14 @@ export class CareerFairEventDetailsComponent implements OnInit {
 	careerFairEvent!: CareerFairEvent;
 	canUpdate = false;
 	canDelete = false;
-	careerFairEventApplicationsSchema = careerFairEventApplicationsSchema;
+	careerFairEventApplicationsSchema = [...careerFairEventApplicationsSchema];
 	candidates!: JobSeekers;
 	elasticData!: ElasticResponse;
 	filter: { [key: string]: string } = {};
+	withDynamicFilter = false;
+	websiteSettings!: WebsiteSettings;
+	searchInputValue = '';
+	isLoading = true;
 
 	constructor(
 		private route: ActivatedRoute,
@@ -42,10 +47,12 @@ export class CareerFairEventDetailsComponent implements OnInit {
 		private modalService: NgbModal,
 		private translateService: TranslateService,
 		private toastService: ToastService,
-		private location: Location,
+		private websiteSettingsService: WebsiteSettingsService,
+		private router: Router,
 	) {}
 
 	ngOnInit(): void {
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.id = this.route.snapshot.paramMap.get('id') || '';
 		if (this.id) {
 			this.loadData();
@@ -57,6 +64,8 @@ export class CareerFairEventDetailsComponent implements OnInit {
 				...queryParams,
 			};
 			this.paginationService.pagination.page = +(params.get('page') || '1');
+			this.searchInputValue = params.get(JOB_POST_GENERAL.TERM) || '';
+
 			if (this.careerFairEvent) {
 				this.loadCandidates();
 			}
@@ -82,21 +91,29 @@ export class CareerFairEventDetailsComponent implements OnInit {
 	}
 
 	loadCandidates(): void {
+		this.isLoading = true;
 		this.candidateSearchService
 			.get({
 				...this.filter,
 				page: this.paginationService.pagination.page,
 				career_fair_event: this.careerFairEvent._id,
 			})
-			.subscribe((data: ElasticResponse) => {
-				this.elasticData = data;
-				this.candidates = this.filtersV2Service.formatElasticHits(data.hits);
-				this.paginationService.setPagination(
-					this.paginationService.pagination.page,
-					this.candidates.totalDocs,
-					this.candidates.limit,
-				);
-			});
+			.subscribe(
+				(data: ElasticResponse) => {
+					this.elasticData = data;
+					this.filtersV2Service.allAggregations = data?.all_aggregations;
+					this.candidates = this.filtersV2Service.formatElasticHits(data.hits);
+					this.paginationService.setPagination(
+						this.paginationService.pagination.page,
+						this.candidates.totalDocs,
+						this.candidates.limit,
+					);
+					this.isLoading = false;
+				},
+				() => {
+					this.isLoading = false;
+				},
+			);
 	}
 
 	downloadReport(): void {
@@ -110,6 +127,12 @@ export class CareerFairEventDetailsComponent implements OnInit {
 			});
 	}
 
+	reset(): void {
+		if (!this.filtersV2Service.checkEmptyRoutes()) {
+			this.loadCandidates();
+		}
+	}
+
 	deleteEvent(event: CareerFairEvent): void {
 		const modal = this.modalService.open(ModalComponent, { centered: true });
 		modal.componentInstance.body = this.translateService.instant(
@@ -117,6 +140,7 @@ export class CareerFairEventDetailsComponent implements OnInit {
 				? 'career_fair_events.restore_confirmation_msg'
 				: 'career_fair_events.delete_confirmation_msg',
 		);
+		modal.componentInstance.header = this.translateService.instant('settings.dropdown_values.delete');
 		modal.result.then(() => {
 			this.careerFairEventsService.deleteEvent(event._id, !!event.deleted).subscribe(() => {
 				this.toastService.show(
@@ -129,7 +153,7 @@ export class CareerFairEventDetailsComponent implements OnInit {
 						classname: 'bg-success text-light',
 					},
 				);
-				this.location.back();
+				this.router.navigate(['/admin/career-fair-events']);
 			});
 		});
 	}

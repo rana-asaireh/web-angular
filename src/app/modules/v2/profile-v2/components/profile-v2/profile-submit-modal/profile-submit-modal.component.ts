@@ -1,0 +1,89 @@
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { FormArray } from '@angular/forms';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
+import { Profile } from '@shared/models/profile.model';
+import { RegistrationFormStep, Schema } from '@shared/models/registration-form.model';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { yearMonthDay } from '@shared/utilities/dates';
+import { isNotNullable } from '@shared/utilities/object';
+@Component({
+	selector: 'hyr-profile-submit-modal',
+	templateUrl: './profile-submit-modal.component.html',
+	styleUrls: ['./profile-submit-modal.component.scss'],
+})
+export class ProfileSubmitModalComponent implements OnInit {
+	@Input() schema!: Schema;
+	@Input() fields!: Profile;
+	@Output() submitButtonClicked = new EventEmitter();
+	modalSchema!: ModalWrapper;
+	isLoading = false;
+	sectionFormArray = new FormArray([]);
+	RegistrationFormStep!: RegistrationFormStep;
+	websiteSettings!: WebsiteSettings;
+
+	constructor() {}
+
+	ngOnInit(): void {
+		this.RegistrationFormStep = {
+			order: 0,
+			steps_count: 0,
+			sections: [this.schema],
+		};
+		this.modalSchema = {
+			submitLabel: 'others.submit',
+			size: '',
+			type: 'submit',
+			isSubmitButtonDisabled: false,
+			isSubmitButtonShown: true,
+			isCloseButtonShown: true,
+			title: this.schema.modalTitle || this.schema?.title,
+			closeLabel: 'others.cancel',
+		};
+	}
+
+	submitSection(): void {
+		this.isLoading = true;
+		let formattedResponse = {};
+		this.sectionFormArray.markAllAsTouched();
+		this.sectionFormArray.getRawValue()[0].fields.forEach((field: DynamicInput) => {
+			if (this.schema.apiCallKey === 'customSection') {
+				formattedResponse = { ...field };
+				if (field.type === 'date' && isNotNullable(field?.[field.key])) {
+					formattedResponse[field.key] = yearMonthDay(field?.[field.key]);
+				}
+			} else if (field.type === 'composite') {
+				if (field?.[field?.key]?.length) {
+					field?.[field?.key]?.forEach((subChild: any, index: number) => {
+						Object.entries(subChild)?.forEach(([key, value]: [string, any]) => {
+							if (!formattedResponse[field.key]) {
+								formattedResponse[field.key] = [];
+							}
+							if (!formattedResponse[field.key][index]) {
+								formattedResponse[field.key][index] = {};
+							}
+							if (!isNotNullable(value?.[key])) {
+								return;
+							}
+							if (value.type === 'date') {
+								formattedResponse[field.key][index][key] = yearMonthDay(value?.[key]);
+							} else {
+								formattedResponse[field.key][index][key] = value?.[key];
+							}
+						});
+					});
+				}
+			} else {
+				if (!isNotNullable(field?.[field.key])) {
+					return;
+				}
+				if (field.type === 'date') {
+					formattedResponse[field.key] = yearMonthDay(field?.[field.key]);
+				} else {
+					formattedResponse[field.key] = field?.[field.key];
+				}
+			}
+		});
+		this.submitButtonClicked.emit({ formattedResponse, apiCallKey: this.schema.apiCallKey });
+	}
+}

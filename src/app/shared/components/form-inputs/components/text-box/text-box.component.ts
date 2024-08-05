@@ -12,13 +12,14 @@ import {
 	AfterViewInit,
 	SimpleChanges,
 } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { AbstractControl, FormGroup } from '@angular/forms';
 import { NgbTypeaheadSelectItemEvent } from '@ng-bootstrap/ng-bootstrap';
 import { CONTROLLER_TYPES } from '@shared/constants/inputs';
 import { Observable, OperatorFunction } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { InputBase } from '../../input-base';
-import { WILD_REGEX } from '@shared/constants/regex';
+import { WILD_REGEX } from '@shared/constants/general';
+import { formInputSize } from '@shared/models/form-input.model';
 @Component({
 	selector: 'hyr-text-box',
 	templateUrl: './text-box.component.html',
@@ -28,9 +29,11 @@ export class TextBoxComponent implements OnInit, AfterViewInit, OnChanges {
 	@Input() input: InputBase<string>;
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() keyReference?: number;
+	@Input() size: formInputSize = 'md';
 	@Output() inputUpdated = new EventEmitter<any>();
 	@Output() inputChange = new EventEmitter<any>();
 	@Output() inputBlur = new EventEmitter<any>();
+	@Output() inputKeypress = new EventEmitter<any>();
 	@Input() controlName: any;
 	@Input() fGroupName = '';
 	@ViewChild('inputElement') private inputElement: ElementRef | undefined;
@@ -105,9 +108,14 @@ export class TextBoxComponent implements OnInit, AfterViewInit, OnChanges {
 	 * keys ctrlkey and metakey are control key for windows and mac os
 	 * keys 17, 65, 67, 86, 88, 90 are control, copy, cut, paste, undo, selectall
 	 */
-	keyDown = (event: any) => {
+	keyDown = (event: KeyboardEvent) => {
 		if (this.input?.type === 'number') {
 			const key: number = event.keyCode || event.which;
+			// Skip validation on tab key to handle moving focus between inputs.
+			if (key === 9) {
+				return;
+			}
+
 			if (
 				(key >= 48 && key <= 57) ||
 				(key >= 96 && key <= 105) ||
@@ -124,6 +132,10 @@ export class TextBoxComponent implements OnInit, AfterViewInit, OnChanges {
 			}
 		}
 	};
+
+	keypress(event: any): void {
+		this.inputKeypress.emit(event);
+	}
 
 	keyup = () => {
 		if (this.input?.type === 'number') {
@@ -217,5 +229,9 @@ export class TextBoxComponent implements OnInit, AfterViewInit, OnChanges {
 		// selectItem is emitted right before an item is selected so we need to set the value for the form control
 		this.form.controls[this.input.key]?.setValue(event.item);
 		this.onChange();
+	}
+
+	get field(): AbstractControl | null {
+		return this.form.get(this.input.key);
 	}
 }

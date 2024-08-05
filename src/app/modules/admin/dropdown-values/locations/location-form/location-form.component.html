@@ -1,36 +1,23 @@
-<div class="modal-header">
-	<h5 *ngIf="!editMode" class="modal-title w-100 text-center">
-		{{ 'settings.dropdown_values.locations.add_new_location' | translate }}
-	</h5>
-	<h5 *ngIf="editMode" class="modal-title w-100 text-center">
-		{{ 'settings.dropdown_values.locations.edit_location' | translate }}
-	</h5>
-</div>
-<div class="modal-body">
-	<form class="px-2 py-0 fs-15" [formGroup]="formGroup">
-		<hyr-form-input [input]="name" [form]="formGroup"></hyr-form-input>
-		<div class="mt-3">
-			<hyr-form-input [input]="address" [form]="formGroup"></hyr-form-input>
+<hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="onSubmit()">
+	<ng-template #itemTemplate>
+		<form class="px-2 py-0 fs-15" [formGroup]="formGroup">
+			<hyr-form-input [input]="name" [form]="formGroup"></hyr-form-input>
+			<div class="mt-3">
+				<hyr-form-input [input]="address" [form]="formGroup"></hyr-form-input>
+			</div>
+			<div class="mt-2 d-flex justify-content-between align-items-center">
+				<hyr-form-input [input]="showOnMap" [form]="formGroup" (checkboxUpdated)="showOnMapUpdated($event)">
+				</hyr-form-input>
+				<hyr-button
+					*ngIf="formGroup.value.showOnMap"
+					label="others.search"
+					(clicked)="searchForAddress(formGroup.value.address)"
+					buttonType="submit"
+				></hyr-button>
+			</div>
+		</form>
+		<div *ngIf="formGroup.value.showOnMap" class="pt-3 px-2">
+			<hyr-map width="100%" height="500" [placeToSearchFor]="placeToSearchFor"></hyr-map>
 		</div>
-		<div class="mt-2 d-flex justify-content-between align-items-center">
-			<hyr-form-input [input]="showOnMap" [form]="formGroup" (checkboxUpdated)="showOnMapUpdated($event)">
-			</hyr-form-input>
-			<hyr-button
-				*ngIf="formGroup.value.showOnMap"
-				label="others.search"
-				type="submit"
-				classes="btn-primary btn-sm"
-				(clicked)="searchForAddress(formGroup.value.address)"
-			></hyr-button>
-		</div>
-	</form>
-	<div *ngIf="formGroup.value.showOnMap" class="px-2">
-		<hyr-map width="100%" height="500" [placeToSearchFor]="placeToSearchFor"></hyr-map>
-	</div>
-</div>
-<div class="modal-footer bg-white justify-content-center">
-	<hyr-button type="button" label="others.cancel" classes="btn-outline-primary fs-15" (clicked)="modal.dismiss()">
-	</hyr-button>
-	<hyr-button ngbAutofocus type="button" label="others.save" classes="btn-primary fs-15" (clicked)="onSubmit()">
-	</hyr-button>
-</div>
+	</ng-template>
+</hyr-modal-wrapper>

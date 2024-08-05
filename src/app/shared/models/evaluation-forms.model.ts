@@ -1,3 +1,7 @@
+import { FormGroup } from '@angular/forms';
+import { JobSeeker } from './applicant';
+import { CreatedBy } from './hiring-offer.model';
+import { Interviewer, InterviewGETModel } from './interview.model';
 import { Translation } from './translations.model';
 
 export interface EvaluationForms {
@@ -10,6 +14,7 @@ export interface EvaluationForm {
 	name: string;
 	deleted?: boolean;
 	translations: Translation;
+	created_by?: CreatedBy;
 }
 
 export interface Criterion {
@@ -78,4 +83,36 @@ export interface EvaluationFormSubmitModel {
 export interface EvaluationSubmitModel {
 	evaluation_form: EvaluationFormSubmitModel;
 	submitted?: boolean;
+}
+
+export interface EvaluationContentToBeViewed {
+	content: string;
+	inputs: {
+		categories: Category[];
+		form: FormGroup;
+		isPreview: boolean;
+		formValue: any;
+		disableForm?: boolean;
+		totalScore: number;
+		content?: string;
+		candidateName?: string;
+		candidate_reference_no?: string;
+		markingCriteria: EvaluationMarkingCriterion[];
+		recommendationOptions: RecommendationOption[];
+		evaluationFormName?: string;
+		interviewId: string;
+		themeContent: string;
+		showComment?: boolean;
+		layoutVariables?: { [key: string]: string };
+		interviewers?: Interviewer[];
+		isApproverView?: boolean;
+		interview?: InterviewGETModel;
+		jobseeker?: JobSeeker;
+		scoreFullMark?: number;
+		evaluationFormScore?: number;
+		hideQuestionWeight?: boolean;
+		evaluationFormGeneralCommentsRequired?: boolean;
+		surveyId?: string;
+		surveyName?: string;
+	};
 }

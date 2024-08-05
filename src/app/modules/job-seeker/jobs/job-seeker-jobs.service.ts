@@ -11,8 +11,10 @@ import { City } from '@shared/models/countries-and-cities.model';
 import { JobPostGETModel, JobPosts, PreferablePopulatedLanguage } from '@shared/models/job-post.model';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { yearMonthDay } from '@shared/utilities/dates';
-import { PluralTranslatePipe } from '@shared/pipes/plural-translate.pipe';
 import { TranslateService } from '@ngx-translate/core';
+import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
+import { PluralTranslatePipe } from '@shared/pipes/plural-translate.pipe';
+import { apiResponse } from '@shared/models/api-response';
 
 @Injectable({
 	providedIn: 'root',
@@ -20,12 +22,15 @@ import { TranslateService } from '@ngx-translate/core';
 export class JobSeekerJobsService {
 	mainInfoList: any[] = [];
 	optionsList: any[] = [];
+	currentLanguage = '';
 
 	constructor(
 		private http: HttpClient,
 		private currentUserService: CurrentUserService,
 		private translateService: TranslateService,
-	) {}
+	) {
+		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
+	}
 
 	/**
 	 * get all jobs items
@@ -94,11 +99,11 @@ export class JobSeekerJobsService {
 	 */
 	applyForJob(payload: {
 		job_post: string | null;
-		questionnaire?: DynamicInput | null;
+		questionnaires?: { _id: string; name: string; questions: DynamicInput[] }[];
 		source?: string;
-	}): Observable<any> {
+	}): Observable<apiResponse> {
 		return this.http.post(apiPaths.jobSeeker.applyForJob, payload).pipe(
-			map((details: any) => {
+			map(details => {
 				return details;
 			}),
 		);
@@ -108,9 +113,15 @@ export class JobSeekerJobsService {
 		this.mainInfoList = [];
 	}
 
+	getTranslatedValue(data: DropdownListItem): string {
+		return data?.translations?.[this.currentLanguage]?.job_post || data?.job_post;
+	}
+
 	// generate main info formatted array
 	generateMainInfoData(name: string, extraDetails: any, preferable: any): any {
 		const pluralTranslate = new PluralTranslatePipe(this.currentUserService);
+		const comma = this.translateService.instant('others.comma_v3');
+
 		if (
 			name === 'years_of_experience' &&
 			extraDetails?.years_of_experience_from &&
@@ -118,7 +129,7 @@ export class JobSeekerJobsService {
 		) {
 			this.mainInfoList.push({
 				label: name,
-				value: `${extraDetails?.years_of_experience_from} - 
+				value: `${extraDetails?.years_of_experience_from} -
 					${this.translateService.instant(pluralTranslate.transform('nouns.year', extraDetails?.years_of_experience_to), {
 						count: extraDetails?.years_of_experience_to,
 					})}`,
@@ -138,14 +149,16 @@ export class JobSeekerJobsService {
 		} else if (name === 'languages' && preferable?.languages?.length) {
 			this.mainInfoList.push({
 				label: name,
-				value: preferable.languages.map(({ language }: PreferablePopulatedLanguage) => {
-					return ` ${language.job_post}`;
-				}),
+				value: preferable.languages
+					.map(({ language }: PreferablePopulatedLanguage) => {
+						return this.getTranslatedValue(language);
+					})
+					.join(comma),
 			});
 		} else if (name === 'gender' || (name === 'marital_status' && preferable[name]?.job_post)) {
 			this.mainInfoList.push({
 				label: name,
-				value: preferable[name]?.job_post,
+				value: this.getTranslatedValue(preferable[name]),
 			});
 		} else if (name === 'driving_license') {
 			this.mainInfoList.push({
@@ -160,7 +173,7 @@ export class JobSeekerJobsService {
 		} else {
 			this.mainInfoList.push({
 				label: name,
-				value: extraDetails[name]?.job_post,
+				value: this.getTranslatedValue(extraDetails[name]),
 			});
 		}
 		return this.mainInfoList;

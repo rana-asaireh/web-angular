@@ -1,9 +1,4 @@
-@import '../../../app/styles/variables.scss';
-
-.content-container {
-	min-height: calc(100vh - #{$header-height});
-}
-
-.position-sticky {
-	top: 0;
+.main-content {
+	transition: margin-left 1s;
+	min-width: 0;
 }

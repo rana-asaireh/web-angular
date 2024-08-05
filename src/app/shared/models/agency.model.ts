@@ -119,8 +119,9 @@ export interface AgencyDocument {
 	file_name: string;
 	description: string;
 	agency: string;
+	at?: string;
 }
 
-export interface AgencyDocuments extends PaginatedResponse {
+export interface PaginatedAgencyDocument extends PaginatedResponse {
 	docs: AgencyDocument[];
 }

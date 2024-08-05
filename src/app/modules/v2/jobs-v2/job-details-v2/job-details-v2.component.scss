@@ -1,0 +1,50 @@
+@import 'src/app/styles/helpers';
+@import 'src/app/styles/variables';
+
+.info-card {
+	height: 160px;
+	min-width: 200px;
+}
+
+.icon {
+	min-width: 36px;
+	height: 36px;
+}
+
+.bullets {
+	width: 9px;
+	height: 9px;
+}
+
+.benefit-icon {
+	width: 24px;
+	height: 24px;
+	img {
+		width: 100%;
+		height: 100%;
+	}
+}
+.benefit-item {
+	height: 140px;
+	min-width: 246px;
+	width: 100%;
+}
+
+::ng-deep {
+	.paragraph-container * {
+		margin: 0 !important;
+	}
+}
+
+.link {
+	bottom: 14px;
+}
+
+.logo-container {
+	width: 55px;
+	height: 55px;
+}
+
+#job-details .border-bottom:last-child {
+	border-bottom: 0 !important;
+}

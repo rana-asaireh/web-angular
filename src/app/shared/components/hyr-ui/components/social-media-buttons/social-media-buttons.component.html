@@ -1,0 +1,10 @@
+<div class="d-flex" *ngIf="socialMedia?.length">
+	<a
+		class="text-primary border rounded-lg p-2 fs-18 social-media-icon text-decoration-none"
+		[ngClass]="[social.icon, !last ? 'mr-2' : '']"
+		[href]="getClickableLink(social.value)"
+		target="_blank"
+		*ngFor="let social of socialMedia; let last = last"
+	>
+	</a>
+</div>

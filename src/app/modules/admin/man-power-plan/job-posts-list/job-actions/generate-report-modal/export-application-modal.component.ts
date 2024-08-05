@@ -6,6 +6,7 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { TalentAcquisitionService } from '../../../../talent-acquisition/services/talent-acquisition.service';
 import { ExportableFieldsType } from '@shared/models/job-post.model';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
 	selector: 'hyr-generate-report-modal',
@@ -53,6 +54,10 @@ export class ExportApplicationModalComponent implements OnInit {
 		},
 	};
 	isLoading = false;
+	modalWrapper: ModalWrapper = {
+		title: 'man_power_plan.select_exportable_fields',
+		submitLabel: 'others.ok',
+	};
 	constructor(
 		public activeModal: NgbActiveModal,
 		private fb: FormBuilder,

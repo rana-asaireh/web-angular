@@ -1,6 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { Router } from '@angular/router';
 import { apiPaths } from '@shared/api-paths';
 import { FileUpload } from '@shared/components/form-inputs/components/file-upload/file-upload';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
@@ -19,6 +18,7 @@ export class AgencySharedButtonsComponent implements OnInit {
 	@Input() jobId!: string | undefined;
 	@Input() type = 'applications';
 	@Output() uploadedFile = new EventEmitter();
+	@Output() cvAdded = new EventEmitter();
 	bulkCVFormGroup: FormGroup = new FormGroup({});
 	bulkCvs!: FileUpload;
 	agencyCandidateProtectedWorkFlow = false;
@@ -26,7 +26,6 @@ export class AgencySharedButtonsComponent implements OnInit {
 	constructor(
 		private agencyService: AgencyService,
 		private inputsGeneratorService: InputsGeneratorService,
-		private router: Router,
 		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 
@@ -38,7 +37,10 @@ export class AgencySharedButtonsComponent implements OnInit {
 				accept: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel',
 				extensions: EXCEL_EXTENSIONS,
 				hideTopLabel: true,
-				asButton: true,
+				fileUploadBtnIcon: 'ri-file-copy-2-line',
+				fileUploadType: 'as-button',
+				block: true,
+				withoutUploadPrefix: true,
 				buttonClasses: 'btn-primary w-100',
 				showPreviewContainer: false,
 				showValidationMsg: false,
@@ -72,7 +74,9 @@ export class AgencySharedButtonsComponent implements OnInit {
 			});
 	}
 
-	redirectToUploadCV(): void {
-		this.router.navigate(['agency/upload-cv', { jobPost: this.jobId }]);
+	openUploadCVModal(): void {
+		this.agencyService.openApplyToJobModal({ jobId: this.jobId }).then(() => {
+			this.cvAdded.emit();
+		});
 	}
 }

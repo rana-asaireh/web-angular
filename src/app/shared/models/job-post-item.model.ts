@@ -1,12 +1,14 @@
 import { Admin } from './admin.model';
 import { Unit } from './org-structure';
-import { ExternalShare, ExtraDetails, FieldsTranslations } from './job-post.model';
+import { ExternalShare, ExtraDetails, Preferable, FieldsTranslations } from './job-post.model';
 import { Approver } from '@shared/models/approver.model';
 import { Stage } from '@shared/models/stages.model';
 import { NominatedCandidate } from '@shared/models/nominated-candidate.model';
 import { Agency } from './agency.model';
 import { SortingCriteriaModel } from '@shared/models/sorting-criteria.model';
 import { User } from './user.model';
+import { CreatedBy } from './created-by.model';
+import { JobQuestionsGroup } from './job-questions.model';
 
 export interface Recruiter {
 	roles: string[];
@@ -84,7 +86,7 @@ export interface JobPost {
 	_id: string;
 	basic_details: JobPostBasicDetails;
 	extra_details?: ExtraDetails;
-	created_by: any;
+	created_by: CreatedBy;
 	status_history: StatusHistory[];
 	created_at: Date;
 	updated_at: Date;
@@ -106,8 +108,13 @@ export interface JobPost {
 	jobSelected?: boolean;
 	closed_vacancies: number;
 	last_stage?: Stage;
-	questionnaire: any;
-	current_approvers: string[];
+	questionnaires: JobQuestionsGroup[];
+	current_approvers: {
+		_id: string;
+		first_name: string;
+		full_name: string;
+		last_name: string;
+	}[];
 	scoring_criteria_clone: SortingCriteriaModel[];
 	scoring_criteria_size: number;
 	comment: {
@@ -123,6 +130,7 @@ export interface JobPost {
 		body: string;
 		at: Date;
 	};
+	preferable: Preferable;
 
 	translations: FieldsTranslations;
 	suggested_by?: SuggestedBy;
@@ -159,4 +167,5 @@ export interface JobPostList {
 	page: number;
 	totalDocs: number;
 	limit: number;
+	totalPages: number;
 }

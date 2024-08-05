@@ -1,29 +1,17 @@
-<div class="d-flex flex-column modal-header">
-	<h6 class="modal-title w-100 fs-20 font-weight-bold gray-text-600 text-center">
-		{{ 'settings.sorting_criteria.sorting_criteria' | translate }}
-	</h6>
-</div>
-<div class="modal-body">
-	<hyr-sorting-criteria-form
-		[formGroup]="formGroup"
-		[selectedCriteriasList]="selectedCriteriasList"
-	></hyr-sorting-criteria-form>
-</div>
-<div class="modal-footer justify-content-center border-0 p-4">
-	<hyr-button
-		type="button"
-		classes="btn-outline-primary"
-		ngbAutofocus
-		label="others.cancel"
-		(clicked)="closeModal.emit()"
-	>
-	</hyr-button>
-	<hyr-button
-		type="button"
-		classes="btn-primary"
-		label="others.update"
-		[disabled]="isSubmitDisabled"
-		(clicked)="submitSortingCriteria()"
-	>
-	</hyr-button>
-</div>
+<hyr-modal-wrapper
+	[modalSchema]="modalSchema"
+	(submitClicked)="submitSortingCriteria()"
+	(closeButtonClicked)="closeModal.emit()"
+	[isLoading]="isSubmitDisabled"
+>
+	<ng-template #itemTemplate>
+		<hyr-sorting-criteria-form
+			[formGroup]="formGroup"
+			[selectedCriteriasList]="selectedCriteriasList"
+			[isModal]="true"
+		></hyr-sorting-criteria-form>
+		<ng-template #buttonsTemplate>
+			<hyr-button ngbAutofocus type="btn-secondary" label="others.cancel" (clicked)="closeModal.emit()">
+			</hyr-button>
+		</ng-template> </ng-template
+></hyr-modal-wrapper>

@@ -1,0 +1,59 @@
+<div *ngIf="interview?.details?.type === interviewChannel.ONLINE">
+	<span class="text-capitalize font-weight-bold">{{ 'talent_acquisition.interview_link' | translate }}</span>
+	<ng-container *ngIf="currentMeetingLinkType !== -1; else elseBlock">
+		<div class="d-flex align-items-center mt-1">
+			<a
+				*ngIf="interview?.details?.online_meetings?.[0]?.link"
+				class="pt-1 d-block"
+				target="_blank"
+				[href]="clickableLink()"
+				[ngClass]="{ 'pointer-events-none': evaluationFilled }"
+			>
+				<img
+					[class]="MEETING_LINK_TYPES[currentMeetingLinkType].imageClasses"
+					[src]="MEETING_LINK_TYPES[currentMeetingLinkType].imageSrc"
+				/><span [ngClass]="[evaluationFilled ? 'text-color' : 'text-info']">{{
+					MEETING_LINK_TYPES[currentMeetingLinkType].value
+				}}</span></a
+			>
+		</div>
+	</ng-container>
+	<ng-template #elseBlock>
+		<ng-container>
+			<a
+				*ngIf="!evaluationFilled && interview?.details?.online_meetings?.[0]?.link"
+				class="pt-1 d-block"
+				[ngClass]="[evaluationFilled ? 'text-color' : 'text-info']"
+				target="_blank"
+				[ngClass]="{ 'pointer-events-none': evaluationFilled }"
+				[href]="clickableLink()"
+				>{{ 'talent_acquisition.click_here' | translate }}</a
+			>
+			<p *ngIf="evaluationFilled" [ngClass]="[evaluationFilled ? 'text-color' : 'text-info']">
+				{{ 'talent_acquisition.click_here' | translate }}
+			</p>
+		</ng-container>
+	</ng-template>
+</div>
+<div
+	*ngIf="
+		interview?.details?.type === interviewChannel.FACE_TO_FACE &&
+		interview.details.address &&
+		interview.details.address?.show_on_map
+	"
+>
+	<span class="text-capitalize font-weight-bold">{{ 'talent_acquisition.interview_location' | translate }}</span>
+	<p *ngIf="interview.details.address && !interview.details.address?.show_on_map" class="text-wrap">
+		{{ interview.details.address?.address }}
+	</p>
+	<div
+		class="d-flex align-items-center mt-1"
+		[ngClass]="{ ' cursor-pointer': !evaluationFilled }"
+		*ngIf="interview.details.address && interview.details.address?.show_on_map"
+		(click)="openLocationOnMap(interview.details.address)"
+	>
+		<img class="mr-1" [src]="GOOGLE_MAP_SVG" /><span [ngClass]="[evaluationFilled ? 'text-color' : 'text-info']"
+			>Google Map</span
+		>
+	</div>
+</div>

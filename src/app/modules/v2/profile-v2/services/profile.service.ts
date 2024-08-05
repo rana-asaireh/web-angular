@@ -1,0 +1,299 @@
+import { RegistrationForm, RegistrationFormStep } from '@shared/models/registration-form.model';
+import { yearMonthDay } from '@shared/utilities/dates';
+import { apiPaths } from '@shared/api-paths';
+import { HttpClient } from '@angular/common/http';
+import { Injectable } from '@angular/core';
+import { Observable } from 'rxjs';
+import { map } from 'rxjs/operators';
+import { Profile } from '@shared/models/profile.model';
+import { ActivatedRoute, Router } from '@angular/router';
+import { downloadFile, isVideo, viewFile } from '@shared/utilities/download-file';
+import { FilesService } from '@shared/services/files.service';
+import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { Tag } from '@shared/models/tag.model';
+import { AgePipe } from '@shared/pipes/age.pipe';
+import { TranslateService } from '@ngx-translate/core';
+import { TagsService } from '@v2/profile-v2/services/tags.service';
+import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { isObject } from '@shared/scripts/ng-select/value-utils';
+import { isNotNullable } from '@shared/utilities/object';
+import { Translation } from '@shared/models/translations.model';
+import { CompositeSchemaUtilType } from '@shared/models/profile-schema-builder.model';
+import { USER_TYPES } from '@shared/constants/users';
+import { SchemaUtilsType } from '@shared/models/profile-schema-builder.model';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+
+@Injectable({
+	providedIn: 'root',
+})
+export class ProfileService {
+	constructor(
+		private http: HttpClient,
+		private filesService: FilesService,
+		private sanitizer: DomSanitizer,
+		private translateService: TranslateService,
+		private tagsService: TagsService,
+		private currentUser: CurrentUserService,
+		private router: Router,
+		private route: ActivatedRoute,
+		private websiteSettingService: WebsiteSettingsService,
+	) {}
+
+	agePipe = new AgePipe();
+	localizedDate = new LocalizedDatePipe(this.translateService);
+	currentLang = this.currentUser.getCurrentLanguage().toUpperCase();
+	profile(): Observable<any> {
+		return this.http.get(`${apiPaths.jobSeeker.profile}`).pipe(
+			map((result: any) => {
+				if (!result.custom_fields) {
+					result.custom_fields = {};
+				}
+				return {
+					...result,
+					...JSON.parse(JSON.stringify(result.custom_fields)),
+				};
+			}),
+		);
+	}
+
+	getProfileSchemaUtils(): SchemaUtilsType {
+		return {
+			pipe: {
+				age: (data: string) => this.agePipe.transform(data),
+				date: (
+					key: string,
+					field:
+						| { key: string; currently_working?: boolean; currently_studying?: boolean; start_date: string }
+						| string,
+				) => {
+					if (key !== 'end_date') {
+						const value = typeof field === 'string' ? field : field?.[key];
+						return value ? this.localizedDate.transform(value, 'd MMMM, y') : 'N/A';
+					} else {
+						if (
+							typeof field !== 'string' &&
+							(field?.currently_working || field?.currently_studying) &&
+							field.start_date
+						) {
+							return 'others.present';
+						}
+						return field?.[key] ? this.localizedDate.transform(field?.[key], 'd MMMM, y') : 'N/A';
+					}
+				},
+				language: (langs: [string | { language: unknown; level: string }]) => {
+					let text = '';
+					langs?.forEach((lang: any, index: number) => {
+						text +=
+							(index ? ', ' : '') +
+							(lang?.language?.translations?.[this.currentUser.getCurrentLanguage().toUpperCase()]
+								?.job_seeker || lang?.language?.job_seeker) +
+							' (' +
+							this.translateService.instant('job_seeker.' + lang.level) +
+							')';
+					});
+					return text || '-';
+				},
+				text: (data: { translations: Translation; name: string; job_seeker: string } | string[]) => {
+					if (Array.isArray(data) && data?.length) {
+						return data
+							.map((fieldData: any) => {
+								return (
+									fieldData?.translations?.[this.currentUser.getCurrentLanguage().toUpperCase()]
+										?.job_seeker ||
+									fieldData?.translations?.[this.currentUser.getCurrentLanguage().toUpperCase()]
+										?.name ||
+									fieldData?.name ||
+									fieldData?.job_seeker ||
+									(typeof fieldData !== 'object' ? fieldData : '-')
+								);
+							})
+							.join(',');
+					} else if (isNotNullable(data) && !Array.isArray(data)) {
+						return (
+							data?.translations?.[this.currentUser.getCurrentLanguage().toUpperCase()]?.job_seeker ||
+							data?.translations?.[this.currentUser.getCurrentLanguage().toUpperCase()]?.name ||
+							data?.name ||
+							data?.job_seeker ||
+							(typeof data !== 'object' ? data : '-')
+						);
+					}
+					return '-';
+				},
+				booleanType: (data: boolean | undefined) => {
+					if (data === undefined) {
+						return '-';
+					}
+					return data
+						? this.translateService.instant('job_seeker.yes')
+						: this.translateService.instant('job_seeker.no');
+				},
+				rolesAndResponsibilities: (rolesAndResponsibilities: string[]) => {
+					if (rolesAndResponsibilities?.length === 1) {
+						rolesAndResponsibilities[0] = rolesAndResponsibilities[0].replace(/^\s+|\s+$/g, '');
+						return rolesAndResponsibilities[0].split('\n');
+					} else if (rolesAndResponsibilities?.length) {
+						return rolesAndResponsibilities;
+					}
+					return '-';
+				},
+				composite: (data: { value: string[] | CompositeSchemaUtilType[] }) => {
+					const array: string[] = [];
+					data.value.forEach(val => {
+						if (isNotNullable(val) && isObject(val)) {
+							Object.entries(val)?.forEach(([key, value]: [string, any]) => {
+								array.push(
+									`${this.translateService.instant(`fields_list.${key}`)} : ${
+										value?.translations?.[this.currentLang]?.job_seeker ||
+										value?.job_seeker ||
+										value
+									}`,
+								);
+							});
+						}
+					});
+					return array;
+				},
+				salary: (data: { currency: string; value: string }) => {
+					return data
+						? (data?.value || data) +
+								` ${
+									data?.currency ||
+									this.websiteSettingService.getWebsiteSettings().default_currency_obj.abbreviation
+								}`
+						: '-';
+				},
+			},
+			dataSource: {
+				tags: (field: DynamicInput) =>
+					this.tagsService.get().subscribe((result: Tag[]) => {
+						field.options =
+							result?.map((item: Tag) => {
+								return {
+									_id: item.name + '',
+									option: item.name,
+									label: item.name,
+								};
+							}) || [];
+					}),
+			},
+			actions: {
+				downloadFile: (fileKey: string) => this.downloadORViewFile(fileKey, this.route, this.router),
+			},
+			changeApiValue: {
+				tags: (value: Tag[]) => {
+					if (
+						value &&
+						value?.[0]?.hasOwnProperty('created_by_employer') &&
+						this.currentUser.getUserType() === USER_TYPES.JOB_SEEKER
+					) {
+						return value
+							.filter((item: Tag) => !item?.created_by_employer)
+							.map((item: { name: string }) => item.name);
+					}
+					return value;
+				},
+			},
+		};
+	}
+
+	// submit skills modal data
+	submitSkills(data: any): Observable<any> {
+		data.skills.forEach((skill: any) => {
+			skill.skill = skill.skill?.label || skill.skill;
+		});
+		return this.http.put(apiPaths.jobSeeker.submitSkills, data);
+	}
+
+	// submit professional information modal data
+	submitProfessionalInformation(data: {}): Observable<any> {
+		return this.http.put(apiPaths.jobSeeker.professionalInformation, data);
+	}
+
+	// submit personal information modal data
+	submitPersonalInformation(data: {}): Observable<any> {
+		return this.http.put(apiPaths.jobSeeker.personalInformation, data);
+	}
+	// submit general information modal data
+	submitGeneralInformation(data: {}): Observable<any> {
+		return this.http.put(apiPaths.jobSeeker.generalInformation, data);
+	}
+
+	// submit tags modal data
+	submitTags(data: {}): Observable<any> {
+		return this.http.put(apiPaths.jobSeeker.submitTags, data);
+	}
+
+	// submit certificates modal data
+	submitCertificates(data: {}): Observable<any> {
+		return this.http.put(apiPaths.jobSeeker.submitCertificates, data);
+	}
+
+	// submit education modal data
+	submitEducation(data: { education_information: any[] }): Observable<any> {
+		data.education_information = data.education_information.map((education: any) => {
+			for (const [key, value] of Object.entries(education)) {
+				if (education[key]?.year && education[key]?.month && education[key]?.day) {
+					education[key] = yearMonthDay(value);
+				}
+			}
+			return education;
+		});
+		return this.http.put(apiPaths.jobSeeker.educationInformation, data);
+	}
+
+	// submit work experiences modal data
+	submitWorkExperiences(data: { work_experiences: any[] }): Observable<any> {
+		data.work_experiences = data.work_experiences.map((experience: any) => {
+			experience.start_date = yearMonthDay(experience.start_date);
+			experience.end_date = yearMonthDay(experience.end_date);
+			return experience;
+		});
+		return this.http.put(apiPaths.jobSeeker.workExperiences, data);
+	}
+
+	getProfileSchema(id: string): Observable<RegistrationForm> {
+		return this.http.get(`${apiPaths.jobSeeker.profileSchema.replace('{id}', id)}`).pipe(
+			map((result: any) => {
+				return result;
+			}),
+		);
+	}
+
+	submitSummary(data: string): Observable<Profile> {
+		return this.http.put<Profile>(apiPaths.jobSeeker.summary, data).pipe(
+			map(result => {
+				return result;
+			}),
+		);
+	}
+
+	updateCustomField(data: any): Observable<any> {
+		return this.http.patch(apiPaths.jobSeeker.updateCustomField, data);
+	}
+
+	careerFairEventSignup(id: string, data: RegistrationFormStep): Observable<{ message: string }> {
+		return this.http.post<{ message: string }>(apiPaths.jobSeeker.careerFairEventSignup.replace('{id}', id), data);
+	}
+
+	downloadORViewFile(fileKey: string, route: ActivatedRoute, router: Router): void {
+		const fileUrl = apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileKey));
+		if (!isVideo(fileKey)) {
+			viewFile(fileKey, route, router);
+		} else {
+			downloadFile(fileUrl);
+		}
+	}
+	getUserProfilePicture(profilePictureUrl: string): Observable<{ sanitizedImg: SafeUrl; imgUrl: string }> {
+		return this.filesService.getFile(profilePictureUrl).pipe(
+			map(res => {
+				const objectURL = URL.createObjectURL(res);
+				return {
+					sanitizedImg: this.sanitizer.bypassSecurityTrustUrl(objectURL),
+					imgUrl: objectURL,
+				};
+			}),
+		);
+	}
+}

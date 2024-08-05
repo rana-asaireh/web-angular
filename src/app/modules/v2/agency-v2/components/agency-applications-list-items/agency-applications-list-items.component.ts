@@ -1,7 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-import { FormGroup } from '@angular/forms';
 import { ActivatedRoute, ParamMap } from '@angular/router';
-import { PaginationService } from '@shared/components/pagination/pagination.service';
+import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { Applicants } from '@shared/models/applicant';
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
@@ -27,6 +26,8 @@ export class AgencyApplicationsListItemsComponent implements OnInit {
 	withDynamicFilter = false;
 	agencySharedApplicationsSchema = [...agencySharedApplicationsSchema];
 	websiteSettings!: WebsiteSettings;
+	noResultFound = false;
+	searchInputValue = '';
 
 	constructor(
 		public agencyService: AgencyService,
@@ -43,6 +44,7 @@ export class AgencyApplicationsListItemsComponent implements OnInit {
 		this.agencyId = this.activatedRoute.parent?.parent?.snapshot.params?.id;
 		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
 			this.paginationService.pagination.page = +(params.get('page') || '1');
+			this.searchInputValue = params.get('term') || '';
 			this.loadApplicationList(this.paginationService.pagination.page);
 		});
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
@@ -77,6 +79,7 @@ export class AgencyApplicationsListItemsComponent implements OnInit {
 				data[0]?.hits?.total?.value,
 				this.paginationService.pagination.pageSize,
 			);
+			this.noResultFound = !this.applicationList.docs.length;
 			scrollTo();
 		});
 	}
@@ -99,11 +102,8 @@ export class AgencyApplicationsListItemsComponent implements OnInit {
 				data?.hits?.total?.value,
 				this.paginationService.pagination.pageSize,
 			);
+			this.noResultFound = !this.applicationList.docs.length;
 		});
-	}
-
-	reset(event: FormGroup): void {
-		this.filtersV2Service.resetFilters(event);
 	}
 
 	changePage(event: number): void {

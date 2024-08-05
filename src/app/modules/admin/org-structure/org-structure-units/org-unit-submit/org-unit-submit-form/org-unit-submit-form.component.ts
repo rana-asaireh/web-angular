@@ -45,26 +45,24 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 	level: InputBase<string> = new Dropdown({
 		key: 'level',
 		label: 'settings.org_structure.unit.levels',
+		placeholder: 'others.select',
 		validation: { required: true },
-		config: {
-			classes: 'w-100',
-		},
 	});
 	parent: InputBase<string> = new Dropdown({
 		key: 'parent',
-		label: 'settings.org_structure.unit.parent',
+		label: 'settings.org_structure.unit.parent_v1',
+		placeholder: 'others.select',
 		validation: { required: true },
 		config: {
-			classes: 'w-100',
 			isSearchable: true,
 		},
 	});
 	hiringManagers: InputBase<string[]> = new Dropdown({
 		key: 'hiringManagers',
 		label: 'settings.org_structure.unit.hiring_manager',
+		placeholder: 'others.select',
 		subLabel: 'settings.org_structure.unit.you_can_select_multiple',
 		config: {
-			classes: 'w-100',
 			multiple: true,
 			isSearchable: true,
 		},
@@ -72,16 +70,16 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 	approvers: Dropdown<string[]> = new Dropdown({
 		key: 'approvers',
 		label: 'settings.org_structure.unit.approvers',
+		placeholder: 'others.select',
 		subLabel: 'settings.org_structure.unit.you_can_select_multiple',
 		config: {
-			classes: 'w-100',
 			multiple: true,
 			isSearchable: true,
 		},
 	});
 	canAssignRecruiter: InputBase<string | boolean> = new Checkbox({
 		key: 'can_assign_recruiter',
-		label: 'man_power_plan.assign_recruiter',
+		label: 'man_power_plan.approver_can_assign_recruiter',
 		value: false,
 		config: {
 			hideTopLabel: true,
@@ -141,7 +139,7 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 		return new TextBox({
 			key: 'name',
 			label: `settings.org_structure.unit_name_in_${this.availableLanguages[nameIndex].abbreviation}`,
-			placeholder: `settings.org_structure.unit_name_in_${this.availableLanguages[nameIndex].abbreviation}`,
+			placeholder: 'others.enter_v2',
 			validation: {
 				required: true,
 			},
@@ -205,7 +203,7 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 				can_assign_recruiter: this.unit?.can_assign_recruiter,
 			});
 			if (this.level?.config) {
-				this.level.config.isReadOnly = true;
+				this.level.config.isDisabled = true;
 			}
 			this.onLevelChanged({ id: this.unit?.level });
 		}

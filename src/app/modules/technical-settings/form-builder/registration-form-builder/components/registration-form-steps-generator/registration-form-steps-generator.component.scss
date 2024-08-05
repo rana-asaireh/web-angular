@@ -1,15 +1,26 @@
-@import 'src/app/styles/variables';
+@import 'src/app/styles/variables.scss';
 
-a {
-	width: 40px;
-	height: 40px;
-	border: 2px solid #fff;
-
-	&:hover {
-		color: var(--primary);
+.stepper {
+	.step-num {
+		padding: 0.8rem 1.15rem;
 	}
-}
 
-.active-step {
-	border: 2px solid var(--primary);
+	.add-step {
+		padding: 1rem 1.15rem;
+	}
+
+	.line {
+		height: 86%;
+		border-color: var(--primary-300);
+		z-index: -1;
+		left: 29px;
+		top: 57px;
+		width: 1px;
+	}
+
+	:host-context([dir='rtl']) {
+		.line {
+			right: 29px;
+		}
+	}
 }

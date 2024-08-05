@@ -1,5 +1,5 @@
-import { Component, Input, OnInit } from '@angular/core';
-import { AbstractControl, FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { AbstractControl, FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
@@ -36,11 +36,15 @@ export class MainBenefitItemsFormComponent implements OnInit {
 	@Input() percentage!: InputBase;
 	@Input() formula!: InputBase;
 	@Input() availableLanguages: Language[] = [];
+	@Input() isLoading = false;
+	@Input() action = '';
+	@Output() submitButtonClicked = new EventEmitter();
 	benefitTypeModalReference: NgbModalRef | null = null;
 	percentageTotal = 0;
 	showPercentageTotalWarningMessage = false;
 	SALARY_BENEFITS_TYPES = SALARY_BENEFITS_TYPES;
 	SALARY_TO_BE_OFFERED = SALARY_TO_BE_OFFERED;
+
 	benefitTypesArray: string[] = [];
 	activeTab = '';
 	benefitsToShow: any = {
@@ -56,6 +60,8 @@ export class MainBenefitItemsFormComponent implements OnInit {
 	lang!: string;
 	benefitVariables: { name: string; variable: string }[] = [];
 	nameChanged: Subject<void> = new Subject<void>();
+	canCreate?: boolean = false;
+	canUpdate?: boolean = false;
 
 	ngOnInit(): void {
 		this.activeTab = SALARY_BENEFITS_TYPES.FREE_TEXT;
@@ -67,6 +73,8 @@ export class MainBenefitItemsFormComponent implements OnInit {
 		});
 		this.getBenefitsList(this.activeTab);
 		this.lang = this.currentUserService.getCurrentLanguage();
+		this.canCreate = this.currentUserService.hasPermission(ADMIN_ROLES.SALARY_BENEFITS_CREATE);
+		this.canUpdate = this.currentUserService.hasPermission(ADMIN_ROLES.SALARY_BENEFITS_UPDATE);
 	}
 
 	get mainBenefits(): FormArray {
@@ -92,6 +100,7 @@ export class MainBenefitItemsFormComponent implements OnInit {
 				this.getCombinedBenefits();
 				break;
 		}
+		this.activeTab = type;
 	}
 
 	getFreeTextBenefits(): any {
@@ -128,7 +137,7 @@ export class MainBenefitItemsFormComponent implements OnInit {
 							this.availableLanguages.map((language: Language) => {
 								return new FormGroup({
 									[language.abbreviation]: new FormGroup({
-										name: new FormControl(),
+										name: new FormControl(undefined, Validators.required),
 									}),
 								});
 							}),
@@ -152,7 +161,7 @@ export class MainBenefitItemsFormComponent implements OnInit {
 							this.availableLanguages.map((language: Language) => {
 								return new FormGroup({
 									[language.abbreviation]: new FormGroup({
-										name: new FormControl(),
+										name: new FormControl(undefined, Validators.required),
 									}),
 								});
 							}),
@@ -178,7 +187,7 @@ export class MainBenefitItemsFormComponent implements OnInit {
 							this.availableLanguages.map((language: Language) => {
 								return new FormGroup({
 									[language.abbreviation]: new FormGroup({
-										name: new FormControl(),
+										name: new FormControl(undefined, Validators.required),
 									}),
 								});
 							}),
@@ -204,7 +213,7 @@ export class MainBenefitItemsFormComponent implements OnInit {
 							this.availableLanguages.map((language: Language) => {
 								return new FormGroup({
 									[language.abbreviation]: new FormGroup({
-										name: new FormControl(),
+										name: new FormControl(undefined, Validators.required),
 									}),
 								});
 							}),
@@ -229,6 +238,7 @@ export class MainBenefitItemsFormComponent implements OnInit {
 		modal.componentInstance.body = this.translateService.instant(
 			'settings.offer_settings.are_you_sure_want_to_delete_this_main_benefit',
 		);
+		modal.componentInstance.header = this.translateService.instant('settings.dropdown_values.delete');
 
 		// get index of benefit to be deleted from main benefit
 		const indexOfItemToDelete = this.mainBenefits.controls.findIndex((mainBenefit: any) => {
@@ -246,7 +256,6 @@ export class MainBenefitItemsFormComponent implements OnInit {
 
 	showSelectBenefitType(): void {
 		this.benefitTypeModalReference = this.modalService.open(BenefitTypeModalComponent, {
-			size: 'md',
 			centered: true,
 		});
 

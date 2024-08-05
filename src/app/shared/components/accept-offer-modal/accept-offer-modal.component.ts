@@ -5,9 +5,9 @@ import { NgbActiveModal, NgbDate } from '@ng-bootstrap/ng-bootstrap';
 import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { isNotNullable } from '@shared/utilities/object';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
 	selector: 'hyr-accept-offer-modal',
@@ -15,6 +15,15 @@ import { isNotNullable } from '@shared/utilities/object';
 	styleUrls: ['./accept-offer-modal.component.scss'],
 })
 export class AcceptOfferModalComponent implements OnInit {
+	@Input() config = {
+		labels: {
+			modalTitle: '',
+			textAreaLabel: '',
+			confirmButtonLabel: '',
+			cancelButtonLabel: '',
+		},
+		validation: {},
+	};
 	@Input() isJoiningDateRequired = false;
 	@Input() isSignatureRequired = false;
 	@Input() isInitialSignatureRequired = false;
@@ -24,6 +33,8 @@ export class AcceptOfferModalComponent implements OnInit {
 	@Input() stageName!: string;
 
 	formGroup: FormGroup = new FormGroup({});
+	modalSchema!: ModalWrapper;
+
 	constructor(
 		public activeModal: NgbActiveModal,
 		private toastService: ToastService,
@@ -59,6 +70,14 @@ export class AcceptOfferModalComponent implements OnInit {
 	initialSignatureImage!: DynamicInput;
 
 	ngOnInit(): void {
+		this.modalSchema = {
+			title:
+				this.translateService.instant('talent_acquisition.stage_name_approve_offer', {
+					stageName: this.stageName,
+				}) || this.config.labels.modalTitle,
+			submitLabel: this.config.labels.confirmButtonLabel,
+			isCloseButtonShown: true,
+		};
 		this.checkIfReasonRequired();
 	}
 
@@ -100,7 +119,6 @@ export class AcceptOfferModalComponent implements OnInit {
 		} else if (this.isJoiningDateRequired && !this.formGroup.value.joining_date) {
 			this.toastService.show(this.translateService.instant('talent_acquisition.please_add_joining_date'), {
 				classname: 'bg-danger text-light',
-				delay: TOAST_DEFAULT_DELAY,
 			});
 		} else if (
 			this.isSignatureRequired &&
@@ -108,7 +126,6 @@ export class AcceptOfferModalComponent implements OnInit {
 		) {
 			this.toastService.show(this.translateService.instant('talent_acquisition.please_add_your_signature'), {
 				classname: 'bg-danger text-light',
-				delay: TOAST_DEFAULT_DELAY,
 			});
 		} else if (
 			this.isInitialSignatureRequired &&
@@ -116,7 +133,6 @@ export class AcceptOfferModalComponent implements OnInit {
 		) {
 			this.toastService.show(this.translateService.instant('talent_acquisition.please_add_your_signature'), {
 				classname: 'bg-danger text-light',
-				delay: TOAST_DEFAULT_DELAY,
 			});
 		}
 	}

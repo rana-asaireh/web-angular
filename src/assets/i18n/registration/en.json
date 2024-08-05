@@ -1,6 +1,8 @@
 {
     "registration": {
-        "select_registration_form": "Select Registration Form",
-        "register": "Register"
+        "select_registration_form": "Choose Your Registration Form",
+        "register": "Register",
+        "fill_in_your_details":"Fill In Your Details",
+        "sign_up_to_activate_your_account":"Once you sign up, you will receive an email to activate your account."
     }
 }

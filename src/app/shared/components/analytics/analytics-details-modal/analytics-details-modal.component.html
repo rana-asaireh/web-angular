@@ -1,59 +1,39 @@
-<div class="modal-header">
-	<h6 class="modal-title w-100 fs-20 font-weight-bold gray-text-600 mb-3 text-center">
-		{{ 'dashboard.analytics_details' | translate }}
-	</h6>
-</div>
-<div class="modal-body">
-	<table class="w-100">
-		<thead>
+<hyr-modal-wrapper [modalSchema]="modalSchema">
+	<ng-template #itemTemplate>
+		<table class="w-100">
 			<tr>
 				<th class="p-2 text-black-50">{{ 'dashboard.applicants_names' | translate }}</th>
 				<th class="p-2 text-black-50">{{ 'dashboard.applied_vacancies_titles' | translate }}</th>
 			</tr>
-		</thead>
-		<tbody>
-			<tr *ngFor="let item of details?.docs">
+			<tr *ngFor="let item of details?.docs; index as i">
 				<td class="p-2">
 					<a
 						class="mx-2 outline-none text-decoration-none"
 						target="_blank"
 						[routerLink]="'/admin/talent-acquisition/candidate-search/profile/' + item.job_seeker._id"
+						>{{ item.job_seeker.first_name }} {{ item.job_seeker.last_name }}</a
 					>
-						{{ item.job_seeker.first_name }} {{ item.job_seeker.last_name }}
-					</a>
 				</td>
 				<td class="p-2">
-					<ng-container *ngFor="let jobDetails of item.job_posts; let last = last">
-						<a
-							[routerLink]="['/admin/man-power-plan/details', { jobPostId: jobDetails._id }]"
-							target="_blank"
-							class="cursor-pointer fs-14 break-word"
-						>
-							{{ jobDetails.title }}
-						</a>
-						<span *ngIf="!last">{{ 'others.comma' | translate }} </span>
-					</ng-container>
+					<a
+						[routerLink]="['/admin/man-power-plan/details', { jobPostId: jobDetails._id }]"
+						target="_blank"
+						*ngFor="let jobDetails of item.job_posts; let last = last"
+						class="cursor-pointer fs-14"
+						>{{ jobDetails.title }}<span *ngIf="!last">, </span></a
+					>
 				</td>
 			</tr>
-		</tbody>
-	</table>
-	<div class="w-100 d-flex justify-content-start">
-		<hyr-pagination
-			*ngIf="details?.docs && details?.totalDocs && (details?.totalPages || 0) > 1"
-			(valueChange)="changePage($event)"
-			[page]="pagination.page"
-			[collectionSize]="pagination.collectionSize"
-			[pageSize]="pagination.pageSize"
-			class="d-flex align-items-end justify-content-end flex-fill text-capitalize"
-			[maxSize]="5"
-		></hyr-pagination>
-	</div>
-</div>
-<div class="modal-footer d-flex justify-content-center">
-	<hyr-button
-		(clicked)="activeModal.dismiss()"
-		type="button"
-		classes="btn-outline-primary"
-		label="others.close"
-	></hyr-button>
-</div>
+		</table>
+		<div class="w-100 d-flex justify-content-start">
+			<hyr-pagination
+				*ngIf="details?.docs && details?.totalDocs && (details?.totalPages || 0) > 1"
+				(valueChange)="changePage($event)"
+				[page]="pagination.page"
+				[collectionSize]="pagination.collectionSize"
+				[pageSize]="pagination.pageSize"
+				class="d-flex align-items-end justify-content-end flex-fill text-capitalize"
+			></hyr-pagination>
+		</div>
+	</ng-template>
+</hyr-modal-wrapper>

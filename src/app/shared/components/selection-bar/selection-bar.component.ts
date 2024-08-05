@@ -18,6 +18,7 @@ export class SelectionBarComponent implements OnInit, OnChanges {
 	@Input() selectedItems: string[] = [];
 	@Input() totalPages = 0;
 	@Input() actions: SelectionAction[] = [];
+	@Input() showSelectFirstPage = true;
 	@Input() showSelectAllPages = true;
 	@Input() form: FormGroup = new FormGroup({});
 	@Output() selectCurrentPage = new EventEmitter<{ checked: boolean }>();
@@ -32,6 +33,7 @@ export class SelectionBarComponent implements OnInit, OnChanges {
 		value: false,
 		config: {
 			hideTopLabel: true,
+			size: 'lg',
 		},
 	});
 
@@ -41,6 +43,7 @@ export class SelectionBarComponent implements OnInit, OnChanges {
 		value: false,
 		config: {
 			hideTopLabel: true,
+			size: 'lg',
 		},
 	});
 	constructor(
@@ -69,7 +72,7 @@ export class SelectionBarComponent implements OnInit, OnChanges {
 		if (changes?.selectedItems?.currentValue) {
 			this.updateSelectionCounter();
 		}
-		if (changes?.activeStage?.currentValue) {
+		if (changes?.activeStage?.currentValue || changes?.selectedItems?.currentValue?.length === 0) {
 			this.resetView();
 		}
 	}
@@ -106,7 +109,11 @@ export class SelectionBarComponent implements OnInit, OnChanges {
 	}
 
 	openActionConfirmationModal(action: SelectionAction): void {
-		const modalReference = this.modalService.open(ModalComponent, { ariaLabelledBy: 'modal-basic-title' });
+		const modalReference = this.modalService.open(ModalComponent, {
+			ariaLabelledBy: 'modal-basic-title',
+			centered: true,
+		});
+		modalReference.componentInstance.confirmationType = 'submit';
 		modalReference.componentInstance.body = this.translate.instant(action.confirmationLabel + '_multi');
 		modalReference.result
 			.then(() => {
@@ -144,6 +151,7 @@ export class SelectionBarComponent implements OnInit, OnChanges {
 	selectAllCheckboxUpdated(event: any): void {
 		this.checkboxUpdated({ control: { value: false, selectAll: true } });
 		this.allSelected = event.control.value;
+		this.selectAllPagesInput.value = this.allSelected;
 		this.selectAllPages.emit({ checked: this.allSelected });
 	}
 }

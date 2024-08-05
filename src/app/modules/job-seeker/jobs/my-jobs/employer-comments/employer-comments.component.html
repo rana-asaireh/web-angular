@@ -9,7 +9,7 @@
 			<span class="text-capitalize font-weight-bold">{{
 				feed.comment.by.first_name + ' ' + feed.comment.by.last_name
 			}}</span>
-			<span class="fs-13 opacity-2">{{ feed.comment.at | localizedDate: 'd MMM, y h:mm a' }}</span>
+			<hyr-date class="fs-13 opacity-2" [date]="feed.comment.at"></hyr-date>
 			<span class="font-italic opacity-4">"{{ feed.comment.comment }}"</span>
 			<div>
 				<span class="mr-1">{{ 'talent_acquisition.at_stage' | translate }}:</span>

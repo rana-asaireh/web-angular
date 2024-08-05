@@ -162,6 +162,10 @@ export function isURL(url: string): boolean {
 	return false;
 }
 
+export function isString(value: unknown): boolean {
+	return typeof value === 'string';
+}
+
 export function capitalizeSentences(sentences: string): string {
 	return sentences
 		.toLowerCase()

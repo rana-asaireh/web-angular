@@ -6,7 +6,6 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { TeamFeed } from '@shared/models/team-feeds.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TalentAcquisitionService } from '../../../services/talent-acquisition.service';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { ADMIN_ROLES } from '@shared/constants/roles';
@@ -27,19 +26,19 @@ export class ApplicationTeamFeedsComponent implements OnInit {
 	) {}
 
 	@Input() applicationId = '';
-	@Input() isModal = false;
 	@Output() TeamFeedUpdated = new EventEmitter<any>();
 	feeds: TeamFeed[] = [];
 	formGroup: FormGroup = new FormGroup({});
 	notesTextArea: TextArea = new TextArea({
 		key: 'notesTextArea',
 		label: '',
+		placeholder: 'talent_acquisition.write_your_note_here',
 		validation: {
 			required: true,
 		},
 		config: {
-			rows: 2,
-			classes: 'fs-14',
+			rows: 7,
+			hideTopLabel: true,
 		},
 	});
 	canDoActionOnJobApplication = false;
@@ -63,7 +62,6 @@ export class ApplicationTeamFeedsComponent implements OnInit {
 				this.getTeamFeeds();
 				this.toastService.show(this.translate.instant('talent_acquisition.comment_posted_successfully'), {
 					classname: 'bg-success text-light',
-					delay: TOAST_DEFAULT_DELAY,
 				});
 				this.TeamFeedUpdated.emit({ count: 1, type: 'updateCounter' });
 			});

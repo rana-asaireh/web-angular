@@ -1,4 +1,5 @@
 import { Applicant } from './applicant';
+import { CreatedBy } from './hiring-offer.model';
 import { User } from './user.model';
 
 export interface Surveys {
@@ -19,6 +20,7 @@ export interface Survey {
 	_id: string;
 	name: string;
 	deleted?: boolean;
+	created_by?: CreatedBy;
 }
 
 export interface Criterion {

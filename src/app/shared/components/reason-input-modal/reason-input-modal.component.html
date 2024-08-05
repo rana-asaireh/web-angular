@@ -1,27 +1,13 @@
-<div class="modal-header">
-	<h6 class="modal-title w-100 fs-15 font-weight-bold gray-text-600 mb-3 text-center">
-		{{ config.labels.modalTitle | translate }}
-	</h6>
-</div>
-<div class="modal-body">
-	<div class="form-group">
-		<hyr-form-input [input]="comment" [form]="formGroup"></hyr-form-input>
-	</div>
-	<div class="d-flex w-100" *ngIf="this.enableNotifyCandidate && alertTemplate?.email_enabled">
-		<hyr-dynamic-input-painter [inputData]="notifyCandidate" [formGroup]="formGroup"></hyr-dynamic-input-painter>
-	</div>
-</div>
-<div class="modal-footer d-flex justify-content-center">
-	<hyr-button
-		type="button"
-		classes="btn-outline-primary"
-		[label]="config.labels.cancelButtonLabel"
-		(clicked)="closeClicked()"
-	></hyr-button>
-	<hyr-button
-		type="button"
-		classes="btn-primary"
-		[label]="config.labels.confirmButtonLabel"
-		(clicked)="confirmClicked()"
-	></hyr-button>
-</div>
+<hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="confirmClicked()" (closeButtonClicked)="closeClicked()">
+	<ng-template #itemTemplate>
+		<div class="form-group">
+			<hyr-form-input [input]="comment" [form]="formGroup"></hyr-form-input>
+		</div>
+		<div class="d-flex w-100" *ngIf="this.enableNotifyCandidate && alertTemplate?.email_enabled">
+			<hyr-dynamic-input-painter
+				[inputData]="notifyCandidate"
+				[formGroup]="formGroup"
+			></hyr-dynamic-input-painter>
+		</div>
+	</ng-template>
+</hyr-modal-wrapper>

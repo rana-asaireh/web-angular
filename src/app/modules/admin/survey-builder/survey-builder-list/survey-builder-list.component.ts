@@ -12,14 +12,15 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
-import { PaginationService } from '@shared/components/pagination/pagination.service';
+import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
+import { FormGroup } from '@angular/forms';
 @Component({
 	selector: 'hyr-survey-builder-list-list',
 	templateUrl: './survey-builder-list.component.html',
 	styleUrls: ['./survey-builder-list.component.scss'],
 })
 export class SurveyBuilderListComponent implements OnInit {
-	forms!: Surveys;
+	forms: Surveys = { docs: [], totalDocs: 0, limit: 0 };
 	searchQuery: any = {
 		name: '',
 		status: '',
@@ -47,7 +48,7 @@ export class SurveyBuilderListComponent implements OnInit {
 			const queryParams = this.route.snapshot.queryParams;
 			this.searchQuery = {
 				status: queryParams?.filter || FilterStatusOptions.ACTIVE,
-				name: queryParams?.query || '',
+				name: queryParams?.term || '',
 			};
 
 			this.paginationService.pagination.page = +(params.get('page') || '1');
@@ -90,7 +91,7 @@ export class SurveyBuilderListComponent implements OnInit {
 	}
 
 	onEdit(id: string): void {
-		this.router.navigate([`admin/survey-builder/update/${id}`]);
+		this.router.navigate([`admin/survey-builder/survey-builder-list/update/${id}`]);
 	}
 
 	changePage(event: any): void {
@@ -109,6 +110,9 @@ export class SurveyBuilderListComponent implements OnInit {
 				form: name,
 			},
 		);
+		modal.componentInstance.header = this.translateService.instant(
+			form.deleted ? 'settings.dropdown_values.restore' : 'settings.dropdown_values.delete',
+		);
 
 		modal.result
 			.then(result => {
@@ -120,14 +124,13 @@ export class SurveyBuilderListComponent implements OnInit {
 									form.deleted ? 'settings.restore_value_success' : 'settings.delete_value_success',
 									{ value: form.name },
 								),
-								{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
+								{ classname: 'bg-success text-light' },
 							);
 						},
 						(error: HttpErrorResponse) => {
 							this.alertType = ALERT_TYPES.ERROR;
 							this.toastService.show(error.error?.errors[0]?.msg, {
 								classname: 'bg-success text-light',
-								delay: TOAST_DEFAULT_DELAY,
 							});
 						},
 						() => {
@@ -138,5 +141,15 @@ export class SurveyBuilderListComponent implements OnInit {
 			})
 			.catch(() => {})
 			.finally();
+	}
+
+	createClicked(): void {
+		this.router.navigate(['admin/survey-builder/survey-builder-list/create']);
+	}
+
+	reset($event: FormGroup): void {
+		$event.reset();
+		this.searchQuery.status = FilterStatusOptions.ACTIVE;
+		this.router.navigate([], { queryParams: {} });
 	}
 }

@@ -16,12 +16,12 @@ export class JobRequisitionFormComponent implements OnInit, OnChanges {
 	@Input() formGroup!: FormGroup;
 	@Input() initialValue: any;
 	@Input() disabled = false;
+	@Input() isJobPostView = false;
 	requisitionType = new Radio({
 		key: 'requisition_type',
 		label: 'man_power_plan.',
 		config: {
 			hideTopLabel: true,
-			classes: 'align-items-baseline',
 			values: Object.values(REQUISITION_TYPES).map((requisitionType: string) => {
 				return {
 					value: requisitionType,
@@ -42,11 +42,12 @@ export class JobRequisitionFormComponent implements OnInit, OnChanges {
 		},
 		config: {
 			min: 1,
-			isReadOnly: true,
+			isDisabled: true,
 		},
 	});
 	applicantsNamesInputs: InputBase[] = [];
 	REQUISITION_TYPES = REQUISITION_TYPES;
+	isFormControlsCreated = false;
 
 	constructor(private inputsGenerator: InputsGeneratorService, private fb: FormBuilder) {}
 
@@ -68,7 +69,8 @@ export class JobRequisitionFormComponent implements OnInit, OnChanges {
 		if (
 			changes?.initialValue?.currentValue &&
 			this.initialValue.requisition_type === REQUISITION_TYPES.REPLACEMENT &&
-			this.formGroup.getRawValue().requisition_type === REQUISITION_TYPES.REPLACEMENT
+			this.formGroup.getRawValue().requisition_type === REQUISITION_TYPES.REPLACEMENT &&
+			!this.isFormControlsCreated
 		) {
 			this.formGroup.addControl(
 				'number_of_applicants',
@@ -78,6 +80,7 @@ export class JobRequisitionFormComponent implements OnInit, OnChanges {
 			this.initialValue.applicants_names?.forEach(() => {
 				this.addApplicant();
 			});
+			this.isFormControlsCreated = true;
 		}
 	}
 
@@ -89,10 +92,12 @@ export class JobRequisitionFormComponent implements OnInit, OnChanges {
 			);
 			this.formGroup.addControl('applicants_names', this.fb.array([]));
 			this.addApplicant();
+			this.isFormControlsCreated = true;
 		} else {
 			this.formGroup.removeControl('number_of_applicants');
 			this.formGroup.removeControl('applicants_names');
 			this.applicantsNamesInputs = [];
+			this.isFormControlsCreated = false;
 		}
 	}
 
@@ -107,12 +112,9 @@ export class JobRequisitionFormComponent implements OnInit, OnChanges {
 	addApplicant(): void {
 		const input: InputBase<string> = new TextBox({
 			key: this.applicantsNamesInputs.length + '',
-			label: 'man_power_plan.applicants_names',
+			label: 'man_power_plan.candidate_name',
+			placeholder: 'others.enter_v2',
 			validation: { required: true },
-			config: {
-				classes: 'w-100',
-				hideTopLabel: true,
-			},
 		});
 
 		this.applicantNamesField.push(this.inputsGenerator.generateFormControl(input));

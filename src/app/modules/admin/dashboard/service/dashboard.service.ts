@@ -16,16 +16,16 @@ import {
 	MonthlyDataElastic,
 	JobPostDataElastic,
 	JobApplicationDataElastic,
-	DashboardRejectedOffersList,
+	DashboardOffersList,
 } from '@shared/models/dashboard-data.model';
 import { FormGroup } from '@angular/forms';
 import { yearMonthDay } from '@shared/utilities/dates';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
-import { DashboardModalComponent } from '@shared/components/dashboard-modal/dashboard-modal.component';
+import { DashboardModalComponent } from '@v2/dashboard-v2/components/shared-analytics/dashboard-modal/dashboard-modal.component';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { AgePipe } from '@shared/pipes/age.pipe';
 import { DecimalPipe, formatDate } from '@angular/common';
-import { NUMBER_ROUND_2_DIGITS, STATUS, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { DEFAULT_DATE_FORMAT, NUMBER_ROUND_2_DIGITS, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { ElasticResponse, Hit } from '@shared/models/elastic.model';
 import { downloadFile } from '@shared/utilities/download-file';
 import { DropdownItem } from '@shared/models/dropdown-list-item.model';
@@ -34,6 +34,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
+import { getAlpha } from '@shared/utilities/url';
 
 @Injectable({
 	providedIn: 'root',
@@ -202,6 +203,10 @@ export class DashboardService {
 				key: 'highest_education',
 			},
 			{
+				header: 'dashboard.job_id',
+				key: 'job_id',
+			},
+			{
 				header: 'dashboard.job_title',
 				key: 'job_title',
 			},
@@ -246,7 +251,9 @@ export class DashboardService {
 					icon: 'visibility',
 					clicked: () => {
 						window.open(
-							`/admin/talent-acquisition/candidate-search/profile/${applicant?._source?.jobseeker._id}`,
+							`${getAlpha()}/admin/talent-acquisition/candidate-search/profile/${
+								applicant?._source?.jobseeker._id
+							}`,
 						);
 					},
 				},
@@ -308,10 +315,10 @@ export class DashboardService {
 	}: {
 		dashboardFilterQueryString: string;
 		params: { [key: string]: string | number };
-	}): Observable<DashboardRejectedOffersList> {
+	}): Observable<DashboardOffersList> {
 		return this.http
-			.get<DashboardRejectedOffersList>(`${apiPaths.dashboard.getRjectedOffers}?${dashboardFilterQueryString}`, {
-				params: { ...params, offer_status: STATUS.REJECTED },
+			.get<DashboardOffersList>(`${apiPaths.dashboard.getOffers}?${dashboardFilterQueryString}`, {
+				params,
 			})
 			.pipe(
 				map(data => {
@@ -329,10 +336,7 @@ export class DashboardService {
 		modal.componentInstance.searchKey = 'job_title';
 		modal.componentInstance.isShowJobTitleInput = true;
 		modal.componentInstance.isShowSearchInput = false;
-		modal.componentInstance.path = apiPaths.dashboard.exportRjectedOffersToExcel;
-		modal.componentInstance.defaultParams = {
-			offer_status: STATUS.REJECTED,
-		};
+		modal.componentInstance.path = apiPaths.dashboard.exportOffersToExcel;
 
 		modal.componentInstance.inputsFilterSchema = [
 			{
@@ -415,7 +419,7 @@ export class DashboardService {
 		return modal;
 	}
 
-	mapRejectedOffersToDashboardColumns(rejectedOffersData: DashboardRejectedOffersList): DashboardTableRow[] {
+	mapRejectedOffersToDashboardColumns(rejectedOffersData: DashboardOffersList): DashboardTableRow[] {
 		const currentLang = this.currentUserService.getCurrentLanguage()?.toUpperCase() || LANGUAGE.EN;
 
 		return rejectedOffersData.docs.map(rejectedOfferData => {
@@ -440,7 +444,7 @@ export class DashboardService {
 					(isRejectedByApprovers
 						? rejectedOfferData?.approvers?.action_at
 						: rejectedOfferData?.approved_by_jobseeker.action_at) || '',
-					'dd MMM, yyyy',
+					DEFAULT_DATE_FORMAT,
 					'en-US',
 				),
 				rejection_reason:

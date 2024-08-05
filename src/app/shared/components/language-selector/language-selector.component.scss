@@ -1,3 +1,45 @@
-.language-switch {
-	min-height: 75px;
+@import 'variables.scss';
+::ng-deep {
+	.language-switch-btn-container {
+		.btn-outline-dark {
+			min-width: 80px;
+			border-color: #8080805e !important;
+		}
+
+		.dropdown-item {
+			color: var(--text-color);
+			&:active {
+				color: var(--text-color);
+				background-color: var(--border);
+			}
+			&:focus {
+				outline: 0;
+			}
+			padding: 0;
+		}
+
+		.dropdown-menu {
+			min-width: unset !important;
+			border-radius: $border-radius-md;
+		}
+	}
+}
+
+.dropdown-container::after {
+	content: '';
+	width: 100%;
+	height: 10px;
+	z-index: 1;
+	position: absolute;
+	left: 0;
+}
+
+.btn-outline-dark {
+	&:hover,
+	&:focus,
+	&:not(:disabled):not(.disabled):active {
+		background-color: var(--primary);
+		box-shadow: none;
+		color: white;
+	}
 }

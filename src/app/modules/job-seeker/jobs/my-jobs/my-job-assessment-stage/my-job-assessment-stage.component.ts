@@ -10,7 +10,7 @@ import { Stage } from '@shared/models/stages.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { AssessmentsService } from 'src/app/modules/admin/assessment-builder/services/assessments.service';
 import { ReasonForRejectionComponent } from 'src/app/modules/admin/man-power-plan/job-posts-list/reason-for-rejection/reason-for-rejection.component';
-import { TIME_ZONES, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { TIME_ZONES } from '@shared/constants/general';
 import { ASSESSMENT_ACTIONS, SUBMISSION_STATUS } from '@shared/constants/stages';
 
 @Component({
@@ -53,6 +53,7 @@ export class MyJobAssessmentStageComponent implements OnInit {
 			ariaLabelledBy: 'modal-basic-title',
 			centered: true,
 		});
+		modalReference.componentInstance.confirmationType = 'submit';
 		modalReference.componentInstance.header = this.translateService.instant(
 			'job_seeker.accept_assessment_confirmation_title',
 		);
@@ -91,7 +92,6 @@ export class MyJobAssessmentStageComponent implements OnInit {
 						this.translateService.instant('job_seeker.assessment_accepted_successfully'),
 						{
 							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
 						},
 					);
 				} else {
@@ -99,7 +99,6 @@ export class MyJobAssessmentStageComponent implements OnInit {
 						this.translateService.instant('job_seeker.assessment_rejected_successfully'),
 						{
 							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
 						},
 					);
 				}
@@ -111,18 +110,27 @@ export class MyJobAssessmentStageComponent implements OnInit {
 		this.router.navigate([`/job-seeker/assessments/${this.submission._id}`]);
 	}
 
-	canStartAssessment(): boolean {
-		if (
+	canStartAssessmentSubmissionStatus(): boolean {
+		return !(
 			this.submission.status !== SUBMISSION_STATUS.ACCEPTED &&
 			this.submission.status !== SUBMISSION_STATUS.STARTED
-		) {
-			return false;
-		}
+		);
+	}
 
+	canStartAssessment(): boolean {
 		const currentDate = new Date();
 		const startDate = new Date(this.submission.start_time);
 		const endDate = new Date(this.submission.end_time);
+		return (
+			this.canStartAssessmentSubmissionStatus() &&
+			currentDate.getTime() >= startDate.getTime() &&
+			currentDate.getTime() <= endDate.getTime()
+		);
+	}
 
-		return currentDate.getTime() >= startDate.getTime() && currentDate.getTime() <= endDate.getTime();
+	canShowStartAssessmentButton(): boolean {
+		const currentDate = new Date();
+		const endDate = new Date(this.submission.end_time);
+		return this.canStartAssessmentSubmissionStatus() && currentDate.getTime() < endDate.getTime();
 	}
 }

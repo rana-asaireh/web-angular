@@ -1,6 +1,7 @@
 import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { SearchEvent } from '@shared/models/dynamic-input.model';
 import { OrgStructure, OrgStructureDocs } from '@shared/models/org-structure';
 import { OrgStructureService } from 'src/app/modules/admin/org-structure/service/org-structure.service';
@@ -18,6 +19,12 @@ export class OrgStructeSelectionModalComponent implements OnInit {
 	orgStructDropdown!: Dropdown;
 	selectedOrgStructId = '';
 	isLoading = false;
+	modalSchema: ModalWrapper = {
+		title: 'others.orgstruct_selection',
+		submitLabel: 'others.submit',
+		closeLabel: 'others.cancel',
+		isHeaderWithBorder: true,
+	};
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -33,6 +40,7 @@ export class OrgStructeSelectionModalComponent implements OnInit {
 				this.orgStructDropdown = new Dropdown({
 					key: 'orgStructDropdown',
 					label: 'man_power_plan.org_structure',
+					placeholder: 'others.enter_v2',
 					value: data?.[0]?._id,
 					options:
 						data?.docs.map((value: any, index: any) => {

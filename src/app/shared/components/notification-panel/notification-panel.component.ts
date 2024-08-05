@@ -1,5 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { OffcanvasWrapper } from '@shared/models/offcanvas.modal';
 import { Notification, NotificationsList } from '@shared/models/notification.model';
 import { NotificationsService } from '@shared/services/notifications/notifications.service';
 import { ModalComponent } from '../modal/modal.component';
@@ -12,6 +13,7 @@ export class NotificationPanelComponent implements OnInit {
 	@Input() isNotificationPanelShown = false;
 	@Input() unseenNotificationsCount!: number;
 	@Output() showNotificationPanelClicked = new EventEmitter();
+	offcanvasSchema: OffcanvasWrapper = { title: 'settings.notifications' };
 	notifications!: NotificationsList;
 
 	constructor(private notificationsService: NotificationsService, private modalService: NgbModal) {}
@@ -43,6 +45,7 @@ export class NotificationPanelComponent implements OnInit {
 		const modalInstance = this.modalService.open(ModalComponent, { size: 'lg' });
 		modalInstance.componentInstance.header = notification.notification_title;
 		modalInstance.componentInstance.body = notification.notification_content;
+		modalInstance.componentInstance.isSubmitButtonShown = false;
 		modalInstance.componentInstance.showCancelButton = false;
 		if (!notification.seen) {
 			this.notificationsService.markAsSeen(notification._id).subscribe(() => {
@@ -59,16 +62,8 @@ export class NotificationPanelComponent implements OnInit {
 		this.showNotificationPanelClicked.emit();
 	}
 
-	onNotificationsScroll($event: { target: EventTarget | null }): void {
-		if ($event?.target) {
-			const notificationPanelDiv = $event.target as HTMLDivElement;
-			if (
-				Math.ceil(notificationPanelDiv.offsetHeight + notificationPanelDiv.scrollTop) >=
-				notificationPanelDiv.scrollHeight
-			) {
-				this.loadNextPage();
-			}
-		}
+	onNotificationsScroll(): void {
+		this.loadNextPage();
 	}
 
 	onMarkAllRead(): void {

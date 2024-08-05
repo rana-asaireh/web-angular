@@ -1,62 +1,76 @@
-<div class="h-100 dark-shadow">
-	<div class="p-3 bg-white d-flex flex-column flex-lg-row justify-content-between mb-2">
-		<hyr-arrow-stepper
-			[highlightedStep]="selectedLevelIndex"
-			[clickable]="true"
-			(stepSelected)="orgLevelSelected($event)"
-			class="w-100 text-capitalize fs-21"
-			[steps]="orgStructure?.levels"
-		></hyr-arrow-stepper>
-		<div class="d-flex align-items-center">
-			<hyr-logo
-				*ngIf="this.orgStructure"
-				[logoUrl]="this.orgStructure?.logo?.translations?.[language] || this.orgStructure?.logo?.logo"
-			></hyr-logo>
-			<div class="mx-1">
+<div class="dark-shadow py-3">
+	<div class="d-flex fs-20 mb-2 justify-content-between align-items-center gap-1">
+		<h2 class="fs-20 text-headings mb-2 mb-md-0">
+			{{ 'settings.update' | translate }}
+		</h2>
+		<hyr-back></hyr-back>
+	</div>
+	<hyr-primary-card-wrapper [showHeader]="false">
+		<ng-template #itemTemplate>
+			<div class="d-flex flex-wrap flex-xl-nowrap gap-1 justify-content-between">
+				<hyr-org-profile-info
+					[orgItem]="orgStructure"
+					[steps]="orgStructure?.levels"
+					[clickable]="true"
+					[highlightedStep]="selectedLevelIndex"
+					[clickableUpToIndex]="orgStructure?.levels?.length??-1"
+					[language]="language"
+					(stepSelected)="orgLevelSelected($event)"
+					class="w-xl-100"
+				></hyr-org-profile-info>
 				<hyr-button
+					type="btn-outline-dark"
+					size="btn-sm"
 					[routerLink]="'/admin/org-structure/update/' + orgStructureId"
-					icon="create"
-					classes="w-100 fs-12 px-1 light-shadow text-primary"
+					icon="ri-pencil-fill"
+					blockOn="xl"
+					class="w-xl-100"
+					hideLabelOn="min-xl-d-none "
+					label="others.edit"
 					*ngIf="canUpdate"
 				>
 				</hyr-button>
 			</div>
-		</div>
-	</div>
-	<header class="page-head text-capitalize">
-		{{ 'settings.org_structure.organization' | translate: orgStructure }}
-		<div class="d-flex flex-wrap mt-2 mt-md-0">
+		</ng-template>
+	</hyr-primary-card-wrapper>
+	<header
+		class="d-flex justify-content-between align-items-center text-capitalize py-3 flex-wrap font-weight-bold w-100"
+	>
+		<span class="text-center">{{ 'settings.org_structure.organization_details' | translate }} </span>
+		<div class="d-flex flex-column flex-sm-row flex-sm-wrap mt-2 mt-sm-0 gap-1 justify-content-end w-100 w-sm-auto">
 			<hyr-button
-				type="button"
-				class="mx-2"
-				classes="btn-primary"
 				label="settings.org_structure.unit.add_extra_approvers"
 				(clicked)="openExtraApproversPopup()"
+				type="btn-outline-primary"
+				blockOn="sm"
 				*ngIf="canUpdate && units?.docs?.length"
 			>
 			</hyr-button>
 			<hyr-button
-				type="button"
-				classes="btn-primary"
-				label="settings.org_structure.unit.create_new"
+				label="others.create_new_v2"
 				(clicked)="openCreateOrgUnitPopup()"
+				blockOn="sm"
 				*ngIf="canUpdate"
 			>
 			</hyr-button>
 		</div>
 	</header>
-	<div class="d-flex flex-wrap flex-column px-3 bg-white">
-		<hyr-tree-view
-			(toggleBtnClicked)="unitItemToggled($event)"
-			(editBtnClicked)="openEditUnit($event)"
-			(deleteBtnClicked)="openDeleteUnit($event)"
-			[itemsList]="units?.docs"
-		></hyr-tree-view>
-		<div class="w-100 p-4" *ngIf="units">
-			<hyr-no-results-found
-				label="settings.org_structure.no_units_found"
-				[noResultsFound]="!units.docs?.length"
-			></hyr-no-results-found>
-		</div>
-	</div>
+	<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false">
+		<ng-template #itemTemplate>
+			<div class="d-flex flex-wrap flex-column p-4">
+				<hyr-tree-view
+					(toggleBtnClicked)="unitItemToggled($event)"
+					(editBtnClicked)="openEditUnit($event)"
+					(deleteBtnClicked)="openDeleteUnit($event)"
+					[itemsList]="units?.docs"
+				></hyr-tree-view>
+				<div class="w-100 p-4" *ngIf="!units?.docs?.length">
+					<hyr-no-results-found
+						label="settings.org_structure.no_units_found"
+						[noResultsFound]="!units?.docs?.length"
+					></hyr-no-results-found>
+				</div>
+			</div>
+		</ng-template>
+	</hyr-primary-card-wrapper>
 </div>

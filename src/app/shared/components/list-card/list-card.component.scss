@@ -1,16 +1,20 @@
-.list-card {
-	height: 70px;
-}
-.content-max-width {
-	width: calc(100% - 110px);
-}
-.label-max-width {
-	max-width: calc(100% - 30px);
-}
+@import 'variables.scss';
 .image-container {
-	height: 45px;
+	height: 35px;
+	width: 35px;
+	object-fit: contain;
 	img {
-		height: 100%;
-		width: 45px;
+		height: 35px;
+		width: 35px;
 	}
+}
+
+.icon-container {
+	height: 40px;
+	width: 40px;
+}
+
+.icon-container-with-active-label {
+	height: 58px;
+	width: 58px;
 }

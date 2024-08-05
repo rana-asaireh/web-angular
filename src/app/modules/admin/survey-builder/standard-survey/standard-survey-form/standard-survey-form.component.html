@@ -1,8 +1,8 @@
 <div
-	class="w-100 bg-white d-flex flex-column justify-content-center align-items-center standard-evaluation-form"
+	class="w-100 bg-white d-flex flex-column justify-content-center align-items-center standard-evaluation-form text-left"
 	*ngIf="!isLoading"
 >
-	<div class="w-100 d-flex flex-column justify-content-center align-items-center px-5 pb-2">
+	<div class="w-100 d-flex flex-column justify-content-center align-items-center px-2 px-lg-5 pb-2">
 		<div class="w-100 mb-2">
 			<hyr-standard-survey-form-head
 				[showTitle]="showTitle"
@@ -25,7 +25,7 @@
 			</div>
 		</form>
 	</div>
-	<div class="w-100 px-5">
+	<div class="w-100 px-2 px-lg-5">
 		<h5 class="d-flex justify-content-start section-head">
 			{{ 'settings.survey.general_comments' | translate }}
 			<span> {{ 'settings.survey.justification' | translate }}</span>
@@ -38,20 +38,11 @@
 		</h5>
 		<hyr-form-input [input]="recommendationOptionsInput" [form]="form"></hyr-form-input>
 	</div>
-	<div class="d-flex justify-content-center align-items-center my-3 hide-on-print" *ngIf="!isPreview && !disableForm">
-		<hyr-button
-			type="button"
-			classes="btn-outline-primary mx-1"
-			label="settings.survey.cancel"
-			(clicked)="modal.dismiss()"
-		>
-		</hyr-button>
-		<hyr-button
-			type="button"
-			classes="btn-primary mx-1"
-			label="settings.survey.submit"
-			(clicked)="submitSurveyForm()"
-		>
-		</hyr-button>
+	<div
+		class="d-flex justify-content-center align-items-center my-3 hide-on-print gap-1"
+		*ngIf="!isPreview && !disableForm"
+	>
+		<hyr-button label="settings.survey.cancel" type="btn-secondary" (clicked)="modal.dismiss()"> </hyr-button>
+		<hyr-button label="settings.survey.submit" (clicked)="submitSurveyForm()"> </hyr-button>
 	</div>
 </div>

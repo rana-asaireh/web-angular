@@ -3,8 +3,11 @@ import { Agency } from './agency.model';
 import { OrgStructure } from './org-structure';
 import { Employer, EmployerCompany } from './employer.model';
 import { Admin } from './admin.model';
+import { PaginatedResponse } from './paginated.model';
 export interface User {
 	roles: Role[];
+	driving_license: string;
+	date_of_birth: string;
 	full_name?: string;
 	deleted: boolean;
 	type: string;
@@ -56,12 +59,10 @@ export interface User {
 	p_o_box?: string;
 	employer_company?: EmployerCompany;
 	confirmation_date: Date;
+	consent_withdrawal_date?: Date;
 }
-export interface UsersList {
+export interface UsersList extends PaginatedResponse {
 	docs?: User[];
-	totalDocs: number;
-	limit: number;
-	page: number;
 }
 
 export interface Roles {
@@ -72,6 +73,7 @@ export interface Roles {
 export interface Role {
 	_id: string;
 	name: string;
+	icon?: string;
 	permissions: any;
 	deleted: boolean;
 	fixed: boolean;
@@ -86,6 +88,7 @@ export interface FilterOptions {
 	name?: string;
 	id?: string;
 	status?: FilterStatusOptions;
+	sort?: string;
 }
 
 export interface UserFilterOptions extends FilterOptions {
@@ -111,6 +114,9 @@ export interface UserData {
 export interface EncryptedUserData {
 	user: string;
 	token: string;
+}
+export interface ConsestUserPravicy {
+	confirmation_date: Date;
 }
 
 export interface ConfirmedUserPravicy {
@@ -181,4 +187,5 @@ export interface SignupData {
 	password: string;
 	password_confirmation: string;
 	national_id?: number;
+	confirmation_date: string;
 }

@@ -1,6 +1,5 @@
 import { Component, OnInit } from '@angular/core';
 import { JobPosts } from '@shared/models/job-post.model';
-import { FormGroup } from '@angular/forms';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -8,9 +7,10 @@ import { JobSeekerJobsService } from 'src/app/modules/job-seeker/jobs/job-seeker
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { allJobsSchema } from '@v2/search/schemas/all-jobs-schema';
 import { ActivatedRoute, ParamMap } from '@angular/router';
-import { PaginationService } from '@shared/components/pagination/pagination.service';
+import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
-import { scrollTo } from '@shared/utilities/scroll-to';
+import { TechnicalSettingsService } from '../../../technical-settings/services/technical-settings.service';
+import { FIELD_CUSTOMIZATION_TYPES } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-all-jobs-v2',
@@ -24,6 +24,9 @@ export class AllJobsV2Component implements OnInit {
 	searchData!: ElasticResponse;
 	withDynamicFilter = false;
 	allJobsSchema = [...allJobsSchema];
+	isLoading = true;
+	searchInputValue = '';
+	listOfCustomizedFilters?: { [key: string]: boolean };
 
 	constructor(
 		private jobSeekerJobsService: JobSeekerJobsService,
@@ -32,14 +35,17 @@ export class AllJobsV2Component implements OnInit {
 		public paginationService: PaginationService,
 		public filtersV2Service: FiltersV2Service,
 		private activatedRoute: ActivatedRoute,
+		private technicalSettingsService: TechnicalSettingsService,
 	) {}
 
 	ngOnInit(): void {
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
 			this.paginationService.pagination.page = +(params.get('page') || '1');
+			this.searchInputValue = params.get('term') || '';
 			this.getJobsList(this.paginationService.pagination.page);
 		});
+		this.getListOfExcludedAndIncludedFields();
 	}
 
 	getJobsList(page: number): any {
@@ -49,27 +55,33 @@ export class AllJobsV2Component implements OnInit {
 			lang: this.currentUserService.getCurrentLanguage(),
 			public_jobs: true,
 		};
-		this.jobSeekerJobsService.getPublicJobsList(this.params).subscribe((data: any) => {
-			this.searchData = data;
-			this.filtersV2Service.allAggregations = data?.all_aggregations;
-			this.jobPosts = this.filtersV2Service.formatElasticHits(data.hits);
-			this.paginationService.setPagination(
-				this.paginationService.pagination?.page,
-				data?.hits?.total?.value,
-				this.paginationService.pagination.pageSize,
-			);
-		});
+		this.jobSeekerJobsService.getPublicJobsList(this.params).subscribe(
+			data => {
+				this.searchData = data;
+				this.filtersV2Service.allAggregations = data?.all_aggregations;
+				this.jobPosts = this.filtersV2Service.formatElasticHits(data.hits);
+				this.paginationService.setPagination(
+					this.paginationService.pagination?.page,
+					data?.hits?.total?.value,
+					this.paginationService.pagination.pageSize,
+				);
+				this.isLoading = false;
+			},
+			() => {
+				this.isLoading = false;
+			},
+		);
 	}
 
 	changePage(page: number): void {
 		this.paginationService.changePage(page);
-		scrollTo();
 	}
 
-	reset(event: FormGroup): void {
-		this.filtersV2Service.resetFilters(event);
-		if (!this.filtersV2Service.checkEmptyRoutes()) {
-			this.getJobsList(1);
-		}
+	getListOfExcludedAndIncludedFields(): void {
+		this.technicalSettingsService
+			.getListOfIncludedAndExcludedFieldsTemplate({ type: FIELD_CUSTOMIZATION_TYPES['all-job'] })
+			.subscribe(data => {
+				this.listOfCustomizedFilters = data;
+			});
 	}
 }

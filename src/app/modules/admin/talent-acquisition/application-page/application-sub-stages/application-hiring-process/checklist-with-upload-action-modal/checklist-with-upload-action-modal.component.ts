@@ -3,9 +3,11 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { Applicant } from '@shared/models/applicant';
 import { ChecklistResponse } from '@shared/models/checklist.mode';
 import { JobPostGETModel } from '@shared/models/job-post.model';
-import { Stage } from '@shared/models/stages.model';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
+import { ActionCategory, Stage } from '@shared/models/stages.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ChecklistActionService } from '../checklist-with-upload-action-form/checklist-action.service';
+import { ChecklistItemService } from '../checklist-with-upload-action-form/checklist-item/checklist-item.service';
 
 @Component({
 	selector: 'hyr-checklist-with-upload-action-modal',
@@ -20,11 +22,15 @@ export class ChecklistWithUploadModalComponent implements OnInit {
 	checklistValues!: { [key: string]: ChecklistResponse[] };
 	loaded = false;
 	currentLanguage = '';
+	modalSchema!: ModalWrapper;
+	showEmptyMessage = false;
+	categories: ActionCategory[] = [];
 
 	constructor(
 		public activeModal: NgbActiveModal,
 		private checklistActionService: ChecklistActionService,
 		private currentUserService: CurrentUserService,
+		private checklistItemService: ChecklistItemService,
 	) {}
 
 	ngOnInit(): void {
@@ -32,6 +38,26 @@ export class ChecklistWithUploadModalComponent implements OnInit {
 		if (this.currentStage?._id) {
 			this.loadChecklistValues();
 		}
+		this.modalSchema = {
+			title: this.currentStage?.translations?.[this.currentLanguage]?.name || this.currentStage?.name,
+			isSubmitButtonShown: false,
+		};
+	}
+	loadCategories() {
+		if (this.currentStage && this.currentStage?.categories && this.checklistValues) {
+			this.categories = this.currentStage?.categories.map(category =>
+				this.checklistItemService.fillItems(
+					category,
+					this.application,
+					this.jobPost,
+					this.checklistValues[category._id],
+				),
+			);
+		}
+		this.showEmptyMessage =
+			this.categories?.every(category => {
+				return !category.check_list?.length;
+			}) || false;
 	}
 
 	loadChecklistValues(): void {
@@ -45,6 +71,7 @@ export class ChecklistWithUploadModalComponent implements OnInit {
 			},
 			() => {},
 			() => {
+				this.loadCategories();
 				this.loaded = true;
 			},
 		);

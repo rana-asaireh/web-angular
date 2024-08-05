@@ -1,16 +1,13 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateService } from '@ngx-translate/core';
-import { ModalComponent } from '@shared/components/modal/modal.component';
 import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
 import { SurveyTheme, SurveyThemeList } from '@shared/models/survey-theme.model';
-import { ToastService } from '@shared/services/toast/toast.service';
 import { SurveyLayoutService } from '../../service/survey-layout.service';
 import { SurveyThemeService } from '../../service/survey-theme.service';
-import { SurveyLayoutPreviewComponent } from '../../survey-builder-layout-list/survey-layout-editor/survey-layout-preview/survey-layout-preview.component';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
-import { PaginationService } from '@shared/components/pagination/pagination.service';
+import { SurveyLayoutPreviewModalComponent } from '../../survey-builder-layout-list/survey-layout-editor/survey-layout-preview/survey-layout-preview-modal/survey-layout-preview-modal.component';
+import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
+import { FormGroup } from '@angular/forms';
 
 @Component({
 	selector: 'hyr-survey-builder-theme-list',
@@ -22,14 +19,16 @@ export class SurveyBuilderThemeListComponent implements OnInit {
 	canDelete = false;
 	canEdit = false;
 	themeList!: SurveyThemeList;
-	query = '';
+	searchQuery: any = {
+		name: '',
+		status: FilterStatusOptions.ACTIVE,
+	};
+	isLoading = true;
 
 	constructor(
 		private router: Router,
-		private translateService: TranslateService,
 		private modalService: NgbModal,
 		private surveyThemeService: SurveyThemeService,
-		private toastService: ToastService,
 		private surveyLayoutService: SurveyLayoutService,
 		private route: ActivatedRoute,
 		public paginationService: PaginationService,
@@ -40,7 +39,7 @@ export class SurveyBuilderThemeListComponent implements OnInit {
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
 			// read selected filter or search query from url if exist
 			const queryParams = this.route.snapshot.queryParams;
-			this.query = queryParams?.query || '';
+			this.searchQuery.name = queryParams?.term || '';
 
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.getAllThemes(this.paginationService.pagination.page);
@@ -56,15 +55,21 @@ export class SurveyBuilderThemeListComponent implements OnInit {
 
 	getAllThemes(page = 1): void {
 		this.surveyThemeService
-			.getAll({ page, name: this.query, status: FilterStatusOptions.ACTIVE })
-			.subscribe(data => {
-				this.themeList = data;
-				this.paginationService.setPagination(
-					this.paginationService.pagination.page || 1,
-					data.totalDocs,
-					data.limit,
-				);
-			});
+			.getAll({ page, name: this.searchQuery.name, status: FilterStatusOptions.ACTIVE })
+			.subscribe(
+				data => {
+					this.themeList = data;
+					this.paginationService.setPagination(
+						this.paginationService.pagination.page || 1,
+						data.totalDocs,
+						data.limit,
+					);
+					this.isLoading = false;
+				},
+				() => {
+					this.isLoading = false;
+				},
+			);
 	}
 
 	onEditTheme(theme: SurveyTheme): void {
@@ -78,51 +83,10 @@ export class SurveyBuilderThemeListComponent implements OnInit {
 		});
 	}
 
-	onDeleteTheme(theme: SurveyTheme): void {
-		const modal = this.modalService.open(ModalComponent);
-		if (theme.deleted) {
-			modal.componentInstance.body = this.translateService.instant(
-				'settings.survey.survey_theme_restore_confirmation',
-			);
-		} else {
-			modal.componentInstance.body = this.translateService.instant(
-				'settings.survey.survey_theme_delete_confirmation',
-			);
-		}
-		modal.result
-			.then(
-				() => {
-					this.deleteTheme(theme._id || '', theme.deleted);
-				},
-				() => {},
-			)
-			.catch(() => {})
-			.finally();
-	}
-
-	deleteTheme(id: string, restore = false): void {
-		this.surveyThemeService.delete(id, restore).subscribe(() => {
-			if (restore) {
-				// restored
-				this.toastService.show(
-					this.translateService.instant('settings.survey.survey_theme_restored_successfully'),
-					{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
-				);
-			} else {
-				// deleted
-				this.toastService.show(
-					this.translateService.instant('settings.survey.survey_theme_deleted_successfully'),
-					{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
-				);
-			}
-			this.getAllThemes();
-		});
-	}
-
 	previewTheme(theme: SurveyTheme): void {
 		if (theme) {
 			this.surveyLayoutService.getActiveLayout().subscribe(layout => {
-				const modal = this.modalService.open(SurveyLayoutPreviewComponent, { size: 'xl' });
+				const modal = this.modalService.open(SurveyLayoutPreviewModalComponent, { size: 'xl', centered: true });
 				modal.componentInstance.content = layout?.content;
 				modal.componentInstance.categories = this.surveyThemeService.generatePreviewLayoutCategories();
 				modal.componentInstance.markingCriteria = this.surveyThemeService.generatePreviewLayoutMarkingCriteria();
@@ -142,7 +106,9 @@ export class SurveyBuilderThemeListComponent implements OnInit {
 		this.paginationService.changePage(event);
 	}
 
-	searchSubmitted($event: any): void {
-		this.query = $event.query;
+	reset($event: FormGroup): void {
+		$event.reset();
+		this.searchQuery.status = FilterStatusOptions.ACTIVE;
+		this.router.navigate([], { queryParams: {} });
 	}
 }

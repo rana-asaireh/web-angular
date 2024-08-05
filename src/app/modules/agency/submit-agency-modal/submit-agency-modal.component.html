@@ -1,50 +1,41 @@
-<div class="modal-header">
-	<h5 class="modal-title w-100 font-weight-bold text-headings text-center" *ngIf="action === 'create'">
-		{{ 'agency.add_new_agency' | translate }}
-	</h5>
-	<h5 class="modal-title w-100 font-weight-bold text-headings text-center" *ngIf="action === 'update'">
-		{{ 'agency.update_agency' | translate }}
-	</h5>
-</div>
-<div class="modal-body">
-	<form class="row" [formGroup]="formGroup">
-		<div class="col-md-6 mb-2">
-			<hyr-form-input [form]="formGroup" [input]="name"></hyr-form-input>
-		</div>
-		<div class="col-md-6 mb-2">
-			<hyr-form-input
-				[form]="formGroup"
-				[input]="country"
-				(dropdownChanged)="countryChanged($event)"
-				(dropDownSearch)="getCountriesList($event)"
-				(dropdownCleared)="countryCleared()"
-			></hyr-form-input>
-		</div>
-		<div class="col-md-6 mb-2">
-			<hyr-form-input [form]="formGroup" [input]="city" (dropDownSearch)="getCitiesList($event)"></hyr-form-input>
-		</div>
-		<div class="col-md-6">
-			<hyr-form-input [form]="formGroup" [input]="firstName"></hyr-form-input>
-		</div>
-		<div class="col-md-6">
-			<hyr-form-input [form]="formGroup" [input]="lastName"></hyr-form-input>
-		</div>
-		<div class="col-md-6 mb-2">
-			<hyr-form-input [form]="formGroup" [input]="email"></hyr-form-input>
-		</div>
-		<div class="col-md-6 mb-2">
-			<hyr-form-input [form]="formGroup" [input]="phoneNumber"></hyr-form-input>
-		</div>
-	</form>
-</div>
-<div class="modal-footer d-flex justify-content-center">
-	<hyr-button (clicked)="activeModal.dismiss()" type="button" classes="btn-outline-primary" label="others.cancel">
-	</hyr-button>
-	<hyr-button
-		(clicked)="createOrUpdateAgency()"
-		type="button"
-		classes="btn-primary"
-		[disabled]="formGroup.invalid"
-		[label]="action === 'create' ? 'others.add' : 'others.update'"
-	></hyr-button>
-</div>
+<hyr-modal-wrapper
+	[modalSchema]="modalSchema"
+	(submitClicked)="createOrUpdateAgency()"
+	[isLoading]="isSubmitButtonDisabled"
+>
+	<ng-template #itemTemplate>
+		<form class="row row-gap-2" [formGroup]="formGroup">
+			<div class="col-md-6">
+				<hyr-form-input [form]="formGroup" [input]="name"></hyr-form-input>
+			</div>
+			<div class="col-md-6">
+				<hyr-form-input
+					[form]="formGroup"
+					[input]="country"
+					(dropdownChanged)="countryChanged($event)"
+					(dropDownSearch)="getCountriesList($event)"
+					(dropdownCleared)="countryCleared()"
+				></hyr-form-input>
+			</div>
+			<div class="col-md-6">
+				<hyr-form-input
+					[form]="formGroup"
+					[input]="city"
+					(dropDownSearch)="getCitiesList($event)"
+				></hyr-form-input>
+			</div>
+			<div class="col-md-6">
+				<hyr-form-input [form]="formGroup" [input]="firstName"></hyr-form-input>
+			</div>
+			<div class="col-md-6">
+				<hyr-form-input [form]="formGroup" [input]="lastName"></hyr-form-input>
+			</div>
+			<div class="col-md-6">
+				<hyr-form-input [form]="formGroup" [input]="email"></hyr-form-input>
+			</div>
+			<div class="col-md-6">
+				<hyr-form-input [form]="formGroup" [input]="phoneNumber"></hyr-form-input>
+			</div>
+		</form>
+	</ng-template>
+</hyr-modal-wrapper>

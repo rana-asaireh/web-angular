@@ -134,7 +134,9 @@ export class JobPostSubmitService {
 				job_code: formData.job_code,
 				job_template: formData.job_template,
 				basic_details: {
-					org_structure_units: Object.values(formData.orgStructureLevels).filter(value => value) as string[],
+					org_structure_units: formData.orgStructureLevels
+						? (Object.values(formData.orgStructureLevels).filter(value => value) as string[])
+						: [],
 					title: formData.title,
 					org_structure: formData.orgStructure,
 					recruiters: formData.recruiters || [],
@@ -148,6 +150,8 @@ export class JobPostSubmitService {
 							to: yearMonthDay(formData.jobRequestEndDate),
 						},
 					}),
+					requisition_type: formData.requisition_type,
+					applicants_names: formData.applicants_names,
 				},
 				hidden_fields: {
 					gender: formData.isGenderVisible ? formData.isGenderVisible : false,
@@ -167,9 +171,11 @@ export class JobPostSubmitService {
 			suggested: formData?.suggested,
 			job_code: formData.job_code,
 			job_template: formData.job_template,
-			questionnaire: formData.jobQuestionsGroups ? formData.jobQuestionsGroups : undefined,
+			questionnaires: formData.jobQuestionsGroups ? formData.jobQuestionsGroups : undefined,
 			basic_details: {
-				org_structure_units: Object.values(formData.orgStructureLevels).filter(value => value) as string[],
+				org_structure_units: formData.orgStructureLevels
+					? (Object.values(formData.orgStructureLevels).filter(value => value) as string[])
+					: [],
 				title: formData.title,
 				org_structure: formData.orgStructure,
 				recruiters: formData.recruiters || [],
@@ -288,13 +294,13 @@ export class JobPostSubmitService {
 		formData: any,
 		selectedInviewsData: SelectedInviewsData,
 	): { stage_id: string; inviews_job_post: string; target_profile: string }[] {
-		const inviewsStages: string[] = formData.stages.filter((stage: string) => {
+		const inviewsStages: string[] = formData.stages?.filter((stage: string) => {
 			return (
 				selectedInviewsData?.[`inviews${stage}`] &&
 				(selectedInviewsData?.[`inviews_target_profile${stage}`] as string)
 			);
 		});
-		return inviewsStages.map(inviewsStage => {
+		return inviewsStages?.map(inviewsStage => {
 			return {
 				stage_id: inviewsStage,
 				inviews_job_post: selectedInviewsData?.[`inviews${inviewsStage}`] as string,
@@ -314,17 +320,16 @@ export class JobPostSubmitService {
 		// create level units from group
 		const orgStructureLevels = {};
 		const orgStructureVisibilityLevels = {};
-		jobPost.basic_details.org_structure_units.forEach(unit => {
+		jobPost?.basic_details?.org_structure_units?.forEach(unit => {
 			orgStructureLevels[this.getLevelControlName('orgStructureLevels', unit.level)] = unit._id;
 			orgStructureVisibilityLevels[
 				this.getLevelControlName('orgStructureVisibilityLevels', unit.level)
 			] = !!jobPost.hidden_fields?.org_structure_units?.includes(unit._id);
 		});
-
 		// create approvers form groups values
 		const approversFormGroup = {};
-		jobPost.basic_details.approvers.forEach(approver => {
-			const approverUnit = jobPost.basic_details.org_structure_units.find(unit => unit._id === approver.unit_id);
+		jobPost?.basic_details?.approvers?.forEach(approver => {
+			const approverUnit = jobPost.basic_details.org_structure_units?.find(unit => unit._id === approver.unit_id);
 			const unitApprovers =
 				approversFormGroup[
 					this.getLevelControlName('orgStructureLevelApprovers', approverUnit?.level as Level)
@@ -339,8 +344,8 @@ export class JobPostSubmitService {
 
 		// create hiring managers form groups values
 		const hiringManagersFormGroup = {};
-		jobPost.basic_details.hiring_managers.forEach(hiringManager => {
-			const hiringManagerUnit = jobPost.basic_details.org_structure_units.find(
+		jobPost?.basic_details?.hiring_managers?.forEach(hiringManager => {
+			const hiringManagerUnit = jobPost.basic_details.org_structure_units?.find(
 				unit => unit._id === hiringManager.unit_id,
 			);
 			const unitHiringManagers =
@@ -355,14 +360,7 @@ export class JobPostSubmitService {
 			] = unitHiringManagers;
 		});
 
-		// create salaryScaleLevels form group
-		const salaryScaleLevels = {};
-		if (jobPost.extra_details?.salary_scale_units) {
-			jobPost.extra_details.salary_scale_units.forEach((unit: any) => {
-				salaryScaleLevels[this.getLevelControlName('salaryScaleLevels', unit.level)] = unit._id;
-			});
-		}
-		const extraDetails = jobPost.extra_details
+		const extraDetails = jobPost?.extra_details
 			? {
 					convertToBePublicDate: generateDateObject(jobPost.extra_details?.targeted_date_internal_hiring),
 					jobType: jobPost.extra_details.job_type?._id,
@@ -410,7 +408,7 @@ export class JobPostSubmitService {
 						? generateDateObject(jobPost.extra_details.start_date)
 						: generateDateObject(jobPost.extra_details.joining_date),
 					immediately: jobPost.extra_details.immediately,
-					salaryScaleLevels,
+					salaryScaleLevels: jobPost?.extra_details?.salary_scale_units || [],
 					age_group: jobPost.extra_details.age_group?._id,
 					jobseeker_registration_form: jobPost.extra_details.jobseeker_registration_form,
 					certificates: jobPost.extra_details.certifications?.map(certificate => certificate._id),
@@ -478,8 +476,8 @@ export class JobPostSubmitService {
 			}),
 			hiringManagers: jobPost.basic_details.hiring_managers?.map((unit: any) => unit._id),
 			hiringManagersItem: jobPost.basic_details.hiring_managers,
-			jobQuestionsGroups: jobPost.questionnaire?._id,
-			selectedQuestionnaire: jobPost.questionnaire,
+			jobQuestionsGroups: jobPost.questionnaires?.map(({ _id }) => _id),
+			selectedQuestionnaires: jobPost.questionnaires,
 			// extra_details
 			...extraDetails,
 			// preferable
@@ -506,7 +504,7 @@ export class JobPostSubmitService {
 			hiddenFields: jobPost.hidden_fields,
 			orgStructureVisibilityLevels,
 			// stages clone
-			stage_template: jobPost?.stage_template?._id,
+			stage_template: jobPost.stage_template?._id,
 			stages_clone: jobPost.stages_clone,
 			requisition_type: queryParams?.requisition_type
 				? queryParams?.requisition_type

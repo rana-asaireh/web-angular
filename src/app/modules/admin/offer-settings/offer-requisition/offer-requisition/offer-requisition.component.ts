@@ -96,47 +96,56 @@ export class OfferRequisitionComponent implements OnInit {
 		});
 	}
 	orgStructureModal(inRange: boolean): void {
-		const modal = this.modalService.open(OfferRequisitionOrgModalComponent, { centered: true });
-		modal.result.then(
-			(result: any) => {
-				if (!result) {
-					const request: OfferRequisition = {
-						in_range_org_structure:
-							inRange ||
-							(this.currentRequisition ? this.currentRequisition?.in_range_org_structure : true),
-						in_range_final_approvers: inRange
-							? []
-							: this.currentRequisition?.in_range_final_approvers || [],
-						above_range_org_structure:
-							!inRange ||
-							(this.currentRequisition ? this.currentRequisition.above_range_org_structure : true),
-						above_range_final_approvers: !inRange
-							? []
-							: this.currentRequisition?.above_range_final_approvers || [],
-						approvers_first: this.formGroup.controls.approvers_first.value,
-					};
-					this.offerService.update(request).subscribe(() => {
-						this.loadData();
-					});
-				} else {
-					this.router.navigate(['/admin/offer-settings/offer-requisition/org'], {
-						queryParams: {
+		if (!this.modalService.hasOpenModals()) {
+			const modal = this.modalService.open(OfferRequisitionOrgModalComponent, { centered: true });
+			modal.result.then(
+				(result: any) => {
+					if (!result) {
+						const request: OfferRequisition = {
+							in_range_org_structure:
+								inRange ||
+								(this.currentRequisition ? this.currentRequisition?.in_range_org_structure : true),
+							in_range_final_approvers: inRange
+								? []
+								: this.currentRequisition?.in_range_final_approvers || [],
+							above_range_org_structure:
+								!inRange ||
+								(this.currentRequisition ? this.currentRequisition.above_range_org_structure : true),
+							above_range_final_approvers: !inRange
+								? []
+								: this.currentRequisition?.above_range_final_approvers || [],
 							approvers_first: this.formGroup.controls.approvers_first.value,
-							in_range: inRange,
-						},
-					});
-				}
-			},
-			() => {},
-		);
+						};
+						this.offerService.update(request).subscribe(() => {
+							this.loadData();
+						});
+					} else {
+						this.router.navigate(['/admin/offer-settings/offer-requisition/org'], {
+							queryParams: {
+								approvers_first: this.formGroup.controls.approvers_first.value,
+								in_range: inRange,
+							},
+						});
+					}
+				},
+				() => {},
+			);
+		}
 	}
 
-	setApproversFirst(): void {
+	setApproversFirst(value = true): void {
+		this.formGroup.patchValue({ approvers_first: value });
 		if (this.currentRequisition) {
 			this.currentRequisition.approvers_first = this.formGroup.controls.approvers_first.value;
 		}
 		this.offerService.update(this.currentRequisition).subscribe(() => {
 			this.loadData();
+		});
+	}
+
+	viewFixed({ inRange }: { inRange: boolean }): void {
+		this.router.navigate([`/admin/offer-settings/offer-requisition/fixed`], {
+			queryParams: { approvers_first: this.formGroup.controls.approvers_first.value, in_range: inRange },
 		});
 	}
 }

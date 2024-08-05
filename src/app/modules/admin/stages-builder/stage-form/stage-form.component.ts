@@ -20,16 +20,15 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { DynamicInput, SearchEvent } from '@shared/models/dynamic-input.model';
 import { Location } from '@angular/common';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
-import { DYNAMIC_DOCUMENT, INPUT_BUILDER_TYPES, IS_EXPORTABLE_ALLOW_LIST } from '@shared/constants/inputs';
+import { DYNAMIC_DOCUMENT, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { STAGE_ACTIONS } from '@shared/constants/stages';
 import { OfferLetterService } from '../../offer-settings/offer-letter/service/offer-letter.service';
 import { OfferLetter } from '@shared/models/hiring-offer.model';
 import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
 import { NotificationsStageModalComponent } from '../notifications-stage-modal/notifications-stage-modal.component';
 import { AlertTemplate } from '@shared/models/templates';
-import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
 import { SalaryScaleService } from '../../offer-settings/salary-scale/service/salary-scale.service';
+import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
 
 @Component({
 	selector: 'hyr-stage-form',
@@ -38,12 +37,15 @@ import { SalaryScaleService } from '../../offer-settings/salary-scale/service/sa
 })
 export class StageFormComponent implements OnInit {
 	id = '';
+	today = new Date();
 	form: FormGroup | null = null;
-	IS_EXPORTABLE_ALLOW_LIST = IS_EXPORTABLE_ALLOW_LIST;
 	name: InputBase<string> = new TextBox({
 		key: 'name',
-		label: 'settings.stages_builder.en_stage_name',
-		placeholder: 'settings.stages_builder.enter_stage_name',
+		label: '',
+		placeholder: 'others.enter',
+		config: {
+			hideTopLabel: true,
+		},
 		validation: {
 			required: true,
 		},
@@ -51,14 +53,17 @@ export class StageFormComponent implements OnInit {
 	arabicName: InputBase<string> = new TextBox({
 		key: 'translationName',
 		label: 'settings.stages_builder.ar_stage_name',
-		placeholder: 'settings.stages_builder.enter_stage_name',
+		placeholder: 'others.enter',
+		config: {
+			hideTopLabel: true,
+		},
 		validation: {
 			required: true,
 		},
 	});
 	canBeSkipped: InputBase<boolean> = new Checkbox({
 		key: 'skippable',
-		label: 'settings.stages_builder.can_be_skipped',
+		label: 'settings.stages_builder.can_be_skipped_v1',
 		placeholder: '',
 		config: {
 			hideTopLabel: true,
@@ -66,15 +71,15 @@ export class StageFormComponent implements OnInit {
 	});
 	informCandidateToResign: InputBase<boolean> = new Checkbox({
 		key: 'inform_candidate_to_resign',
-		label: 'settings.stages_builder.inform_candidate_to_resign',
-		placeholder: 'settings.stages_builder.inform_candidate_to_resign',
+		label: 'settings.stages_builder.inform_candidate_to_resign_v3',
+		placeholder: 'settings.stages_builder.inform_candidate_to_resign_v3',
 		config: {
 			hideTopLabel: true,
 		},
 	});
 	initialSigniture: InputBase<boolean> = new Checkbox({
 		key: 'initial_signature',
-		label: 'settings.stages_builder.initial_signature',
+		label: 'settings.stages_builder.initial_signature_v3',
 		config: {
 			hideTopLabel: true,
 		},
@@ -83,18 +88,18 @@ export class StageFormComponent implements OnInit {
 		key: 'action',
 		label: 'associated_action',
 		options: [],
-		config: { translationsPrefix: 'settings.stages_builder' },
+		config: { translationsPrefix: 'settings.stages_builder', hideTopLabel: true },
 	});
 	withRoutingDoc: InputBase<boolean> = new Checkbox({
 		key: 'with_routing_doc',
-		label: 'settings.stages_builder.with_routing_doc',
+		label: 'settings.stages_builder.with_routing_doc_v2',
 		config: {
 			hideTopLabel: true,
 		},
 	});
 	joiningDateRequired: InputBase<boolean> = new Checkbox({
 		key: 'joining_date_required',
-		label: 'settings.stages_builder.joining_date_required',
+		label: 'settings.stages_builder.joining_date_required_v2',
 		config: {
 			hideTopLabel: true,
 		},
@@ -108,33 +113,25 @@ export class StageFormComponent implements OnInit {
 	});
 	finalApproverSignatureRequired: InputBase<boolean> = new Checkbox({
 		key: 'final_approver_signature_required',
-		label: 'settings.stages_builder.final_approver_signature_required',
+		label: 'settings.stages_builder.final_approver_signature_required_v3',
 		config: {
 			hideTopLabel: true,
 		},
 	});
 	ccStakeholders: InputBase<boolean> = new Checkbox({
 		key: 'cc_stakeholders_on_reject',
-		label: 'settings.stages_builder.cc_stakeholders_on_reject',
+		label: 'settings.stages_builder.cc_stakeholders_on_reject_v1',
 		config: {
 			hideTopLabel: true,
 		},
 	});
 	onSiteCandidateSignature: InputBase<boolean> = new Checkbox({
 		key: 'on_site_candidate_signature',
-		label: 'settings.stages_builder.on_site_candidate_signature',
+		label: 'settings.stages_builder.on_site_candidate_signature_v3',
 		config: {
 			hideTopLabel: true,
 		},
 	});
-	allowedJoiningDates: DynamicInput = {
-		key: 'allowed_joining_days',
-		label: 'settings.stages_builder.allowed_joining_days',
-		type: INPUT_BUILDER_TYPES.DATE,
-		config: {
-			days: true,
-		},
-	};
 	offerLetters: DynamicInput = {
 		key: 'offer_letters',
 		label: 'settings.stages_builder.offer_letters',
@@ -145,7 +142,7 @@ export class StageFormComponent implements OnInit {
 	};
 	salaryScaleApprovers: DynamicInput = {
 		key: 'salary_scale_approvers',
-		label: 'settings.stages_builder.salary_scale_approvers',
+		label: 'settings.stages_builder.salary_scale_approvers_v2',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {
 			hideTopLabel: true,
@@ -153,7 +150,7 @@ export class StageFormComponent implements OnInit {
 	};
 	skipCandidateAction: DynamicInput = {
 		key: 'skip_candidate_action',
-		label: 'settings.stages_builder.skip_candidate_action',
+		label: 'settings.stages_builder.skip_candidate_action_v2',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {
 			hideTopLabel: true,
@@ -161,7 +158,7 @@ export class StageFormComponent implements OnInit {
 	};
 	allApproversSignaturesRequired: DynamicInput = {
 		key: 'all_approvers_signature_required',
-		label: 'settings.stages_builder.all_approvers_signature_required',
+		label: 'settings.stages_builder.all_approvers_signature_required_v3',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {
 			hideTopLabel: true,
@@ -169,7 +166,7 @@ export class StageFormComponent implements OnInit {
 	};
 	salaryToBeOffered: DynamicInput = {
 		key: 'salary_to_be_offered',
-		label: 'settings.stages_builder.salary_to_be_offered',
+		label: 'settings.stages_builder.salary_to_be_offered_v2',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {
 			hideTopLabel: true,
@@ -177,6 +174,18 @@ export class StageFormComponent implements OnInit {
 	};
 
 	isManageNotificationsButtonEnabled = false;
+
+	joiningDates: DynamicInput = {
+		key: 'allowed_joining_days',
+		label: '',
+		type: INPUT_BUILDER_TYPES.DATE,
+		config: {
+			hideTopLabel: true,
+			multiple: true,
+			days: true,
+			customDatePicker: true,
+		},
+	};
 
 	offerLettersInputKeyRef = Math.random();
 
@@ -238,10 +247,6 @@ export class StageFormComponent implements OnInit {
 				}
 			},
 		);
-	}
-
-	loadSalaryScaleUnits(): Observable<SalaryScaleLevel[]> {
-		return this.salaryScaleService.getSalaryScaleLevels();
 	}
 
 	disableInviewsOption(actions: StageAction[]): void {
@@ -326,6 +331,10 @@ export class StageFormComponent implements OnInit {
 		return this.stagesBuilderService.getStageDetails(id);
 	}
 
+	loadSalaryScaleUnits(): Observable<SalaryScaleLevel[]> {
+		return this.salaryScaleService.getSalaryScaleLevels();
+	}
+
 	buildForm(): void {
 		this.form = this.inputsGeneratorService.generateFormGroup([
 			this.name,
@@ -382,52 +391,80 @@ export class StageFormComponent implements OnInit {
 				return {
 					_id: category._id,
 					name: category.name,
-					check_list: category.check_list?.map(item => {
-						return {
-							_id: item._id,
-							name: item.name,
-							selectedProjectLocations: item.project_locations?.map((projectLocation: any) => {
-								return {
-									key: projectLocation._id,
-									value: projectLocation.translations?.[currentLang]?.job_seeker,
-								};
-							}),
-							selectedCandidateNationalities: item.candidate_nationalities?.map(
-								(candidateNationality: any) => {
+					check_list: category.check_list?.map(
+						({
+							_id,
+							project_locations,
+							name,
+							candidate_nationalities,
+							countries_of_residence,
+							document,
+							exclude_project_locations,
+							exclude_candidate_nationalities,
+							exclude_countries_of_residence,
+							two_way_upload,
+							available_for_job_seeker,
+							can_confirm,
+							incharge,
+							required_field,
+							input_definition,
+							is_sensitive_data,
+							incharge_officers,
+							current_approver,
+							document_upload,
+							is_multi_levels_approvers,
+							level1_incharge,
+							level2_incharge,
+							custom_emails,
+							is_exportable,
+							salary_scale_units,
+						}) => {
+							return {
+								_id,
+								name,
+								selectedProjectLocations: project_locations?.map((projectLocation: any) => {
 									return {
-										key: candidateNationality._id,
-										value: candidateNationality.translations?.[currentLang]?.job_seeker,
+										key: projectLocation._id,
+										value: projectLocation.translations?.[currentLang]?.job_seeker,
 									};
-								},
-							),
-							selectedCountryOfResidence: item.countries_of_residence?.map((countryOfResidence: any) => {
-								return {
-									key: countryOfResidence._id,
-									value: countryOfResidence.translations?.[currentLang]?.job_seeker,
-								};
-							}),
-							document: item.document,
-							exclude_project_locations: item.exclude_project_locations,
-							exclude_candidate_nationalities: item.exclude_candidate_nationalities,
-							exclude_countries_of_residence: item.exclude_countries_of_residence,
-							two_way_upload: item.two_way_upload,
-							available_for_job_seeker: item.available_for_job_seeker,
-							can_confirm: item.can_confirm,
-							incharge: item.incharge,
-							required_field: item.required_field,
-							input_definition: { ...item.input_definition, is_sensitive_data: item.is_sensitive_data },
-							incharge_officers: item.incharge_officers,
-							officer_approvers: item.current_approver?.officer_approvers,
-							document_upload: item.document_upload,
-							is_multi_levels_approvers: item.is_multi_levels_approvers,
-							level1_incharge: item.level1_incharge,
-							level2_incharge: item.level2_incharge,
-							custom_emails: item.custom_emails,
-							is_exportable: item.is_exportable,
-							salary_scale_units: item.salary_scale_units,
-							is_sensitive_data: item.is_sensitive_data,
-						};
-					}),
+								}),
+								selectedCandidateNationalities: candidate_nationalities?.map(
+									(candidateNationality: any) => {
+										return {
+											key: candidateNationality._id,
+											value: candidateNationality.translations?.[currentLang]?.job_seeker,
+										};
+									},
+								),
+								selectedCountryOfResidence: countries_of_residence?.map((countryOfResidence: any) => {
+									return {
+										key: countryOfResidence._id,
+										value: countryOfResidence.translations?.[currentLang]?.job_seeker,
+									};
+								}),
+								document,
+								exclude_project_locations,
+								exclude_candidate_nationalities,
+								exclude_countries_of_residence,
+								two_way_upload,
+								available_for_job_seeker,
+								can_confirm,
+								incharge,
+								required_field,
+								input_definition: { ...input_definition, is_sensitive_data },
+								incharge_officers,
+								officer_approvers: current_approver?.officer_approvers,
+								document_upload,
+								is_multi_levels_approvers,
+								level1_incharge,
+								level2_incharge,
+								custom_emails,
+								is_exportable,
+								salary_scale_units,
+								is_sensitive_data,
+							};
+						},
+					),
 				};
 			}) || []
 		);
@@ -451,7 +488,6 @@ export class StageFormComponent implements OnInit {
 				_ => {
 					this.toastService.show(this.translate.instant('settings.stages_builder.created_successfully'), {
 						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
 					});
 					this.creatingNewStage = false;
 					this.location.back();
@@ -473,7 +509,6 @@ export class StageFormComponent implements OnInit {
 				_ => {
 					this.toastService.show(this.translate.instant('settings.stages_builder.updated_successfully'), {
 						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
 					});
 					this.location.back();
 				},
@@ -525,9 +560,7 @@ export class StageFormComponent implements OnInit {
 	}
 
 	openAddNewCategoryPopup(): void {
-		const modalReference = this.modalService.open(StageActionCategoryFormComponent, {
-			size: 'lg',
-		});
+		const modalReference = this.modalService.open(StageActionCategoryFormComponent, { centered: true });
 		modalReference.result.then(
 			category => {
 				if (this.stageDetails?._id) {
@@ -541,7 +574,6 @@ export class StageFormComponent implements OnInit {
 								this.translate.instant('settings.stages_builder.created_successfully'),
 								{
 									classname: 'bg-success text-light',
-									delay: TOAST_DEFAULT_DELAY,
 								},
 							);
 						});
@@ -554,9 +586,7 @@ export class StageFormComponent implements OnInit {
 	}
 
 	editCategory(categoryIndex: number): void {
-		const modalReference = this.modalService.open(StageActionCategoryFormComponent, {
-			size: 'lg',
-		});
+		const modalReference = this.modalService.open(StageActionCategoryFormComponent, { centered: true });
 		modalReference.componentInstance.categoryObject = this.categories[categoryIndex];
 		modalReference.componentInstance.editMode = true;
 		modalReference.result.then(
@@ -576,7 +606,6 @@ export class StageFormComponent implements OnInit {
 								this.translate.instant('settings.stages_builder.updated_successfully'),
 								{
 									classname: 'bg-success text-light',
-									delay: TOAST_DEFAULT_DELAY,
 								},
 							);
 						});
@@ -589,10 +618,9 @@ export class StageFormComponent implements OnInit {
 	}
 	deleteCategory(index: number): void {
 		this.openDeleteConfirmation(
-			this.categories[index].deleted ? this.translate.instant('Restore') : this.translate.instant('Delete'),
-			this.categories[index].deleted
-				? this.translate.instant('settings.stages_builder.are_you_sure_you_want_to_restore')
-				: this.translate.instant('settings.stages_builder.are_you_sure_you_want_to_delete'),
+			this.translate.instant('others.delete'),
+
+			this.translate.instant('settings.stages_builder.are_you_sure_you_want_to_delete'),
 		).result.then(
 			() => {
 				if (this.stageDetails?._id) {
@@ -606,7 +634,6 @@ export class StageFormComponent implements OnInit {
 								this.translate.instant('settings.stages_builder.category_deleted_successfully'),
 								{
 									classname: 'bg-success text-light',
-									delay: TOAST_DEFAULT_DELAY,
 								},
 							);
 						});
@@ -628,10 +655,10 @@ export class StageFormComponent implements OnInit {
 		};
 	}
 
-	openAddNewCheckListItem(category: any, categoryIndex: number): void {
+	openAddNewCheckListItem(category: any): void {
 		const modalReference = this.modalService.open(StageChecklistItemFormComponent, {
 			size: 'xl',
-			backdrop: 'static',
+			centered: true,
 		});
 		modalReference.componentInstance.category = category;
 		modalReference.componentInstance.salaryScaleLevels = this.salaryScaleLevels;
@@ -644,16 +671,12 @@ export class StageFormComponent implements OnInit {
 							category._id,
 							this.getCheckListItemPayload(cheListItem),
 						)
-						.subscribe(response => {
-							this.stageDetails?.categories?.splice(categoryIndex, 1, response);
-							if (this.stageDetails) {
-								this.categories = this.parseCategoriesFromAPIToFormModel(this.stageDetails);
-							}
+						.subscribe(() => {
+							this.loadStageData();
 							this.toastService.show(
 								this.translate.instant('settings.stages_builder.created_successfully'),
 								{
 									classname: 'bg-success text-light',
-									delay: TOAST_DEFAULT_DELAY,
 								},
 							);
 						});
@@ -681,9 +704,7 @@ export class StageFormComponent implements OnInit {
 	}
 
 	editCheckListItem(category: ActionCategory, checkListToEdit: any, index: number): void {
-		const modalReference = this.modalService.open(StageChecklistItemFormComponent, {
-			size: 'xl',
-		});
+		const modalReference = this.modalService.open(StageChecklistItemFormComponent, { size: 'xl', centered: true });
 		modalReference.componentInstance.itemObject = checkListToEdit;
 		modalReference.componentInstance.editMode = true;
 		modalReference.componentInstance.salaryScaleLevels = this.salaryScaleLevels;
@@ -703,7 +724,6 @@ export class StageFormComponent implements OnInit {
 								this.translate.instant('settings.stages_builder.updated_successfully'),
 								{
 									classname: 'bg-success text-light',
-									delay: TOAST_DEFAULT_DELAY,
 								},
 							);
 						});
@@ -717,12 +737,9 @@ export class StageFormComponent implements OnInit {
 	deleteCheckListItem(category: ActionCategory, index: number): void {
 		if (category.check_list) {
 			this.openDeleteConfirmation(
-				category.check_list[index].deleted
-					? this.translate.instant('Restore')
-					: this.translate.instant('Delete'),
-				category.check_list[index].deleted
-					? this.translate.instant('settings.stages_builder.are_you_sure_you_want_to_restore')
-					: this.translate.instant('settings.stages_builder.are_you_sure_you_want_to_delete'),
+				this.translate.instant('others.delete'),
+
+				this.translate.instant('settings.stages_builder.are_you_sure_you_want_to_delete'),
 			).result.then(
 				() => {
 					if (this.stageDetails?._id && category.check_list) {
@@ -741,7 +758,6 @@ export class StageFormComponent implements OnInit {
 									),
 									{
 										classname: 'bg-success text-light',
-										delay: TOAST_DEFAULT_DELAY,
 									},
 								);
 							});
@@ -755,7 +771,7 @@ export class StageFormComponent implements OnInit {
 	}
 
 	openDeleteConfirmation(header: string, message: string): NgbModalRef {
-		const modalReference = this.modalService.open(ModalComponent);
+		const modalReference = this.modalService.open(ModalComponent, { centered: true });
 		modalReference.componentInstance.header = header;
 		modalReference.componentInstance.body = message;
 		return modalReference;
@@ -809,7 +825,7 @@ export class StageFormComponent implements OnInit {
 
 	openNotificationsModal(): void {
 		const modalReference = this.modalService.open(NotificationsStageModalComponent, {
-			size: 'lg',
+			size: 'md',
 			backdrop: 'static',
 			keyboard: false,
 		});
@@ -817,5 +833,13 @@ export class StageFormComponent implements OnInit {
 		modalReference.result.then((customEmails: { email: string; action: string; name: string }[]) => {
 			this.customEmails = customEmails;
 		});
+	}
+
+	translateUsers(users: string[]): string {
+		return users
+			.map(user => {
+				return this.translate.instant(`settings.stages_builder.${user.toLowerCase()}`);
+			})
+			.join(this.translate.instant('others.comma_v3'));
 	}
 }

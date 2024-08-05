@@ -4,15 +4,38 @@ import { JobPost } from './job-post-item.model';
 import { JobSeeker } from './applicant';
 import { RoutingDoc } from '@shared/models/routing-doc';
 import { Applicant } from './applicant';
+import { User } from '@shared/models/user.model';
 import { Stage } from './stages.model';
+import { Admin } from './admin.model';
 
 export interface ApprovedByJobseeker {
 	approved: number;
+	shared_at: Date;
+	action_at: Date;
+	joining_date: Date;
+	pad_signature: string;
+	reason: string;
+	signature_image: string;
 }
 
 export interface OfferLetter {
 	_id: string;
 	name: string;
+}
+export interface Approver extends ApprovedByJobseeker {
+	_id: string;
+	approver: (User & {
+		multi_factor_authentication_secret_token: any;
+		login_attempts_counter: number;
+		type: string;
+		org_structures: any[];
+		encryption: string;
+		last_activity_date: Date;
+		password: string;
+	})[];
+
+	order: number;
+	action_by: Admin;
 }
 
 export interface SharedOffersModel {
@@ -31,8 +54,12 @@ export interface SharedOffersModel {
 	jobseeker: JobSeeker;
 	job_application: Applicant;
 	org_structure: string;
-	recruiter: string[];
+	recruiters: string[];
+	hiring_managers: string[];
+	approvers: Approver[];
 	stage: Stage;
+	offer_letter_content?: string;
+	routing_doc_content?: string;
 	rejection_reason: string[];
 }
 
@@ -41,6 +68,7 @@ export interface SharedOffersModels extends PaginatedResponse {
 }
 export interface JobOffers {
 	job_post_number: number;
+	publishing_date: Date;
 	count: number;
 	data: SharedOffersModel[];
 	_id: string;

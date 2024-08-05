@@ -1,9 +1,12 @@
-<label>{{ colorInput!.label | translate }}</label>
-<div class="row flex-row no-gutters">
-	<div class="color-input-container">
-		<hyr-form-input [input]="colorInput" [form]="form" id="primary-color"></hyr-form-input>
+<div class="d-flex justify-content-between border rounded-lg p-4 h-100 text-left no-gutters">
+	<div class="d-flex flex-column col-9 py-0">
+		<label class="text-heading font-weight-bold fs-16">{{ colorInput!.label | translate }}</label>
+		<label class="text-color font-italic">{{ secondaryLabel | translate }}</label>
+		<label class="pt-2 color-value fs-16 pt-2 text-color">
+			{{ form.controls[colorInput!.key].value }}
+		</label>
 	</div>
-	<div class="d-flex align-self-baseline col-7 primary-radius mt-1 mx-2 p-1 primary-border color-value">
-		{{ form.controls[colorInput!.key].value }}
+	<div class="color-input-container col-md-auto">
+		<hyr-form-input [input]="colorInput" [form]="form" id="primary-color" class="w-100"></hyr-form-input>
 	</div>
 </div>

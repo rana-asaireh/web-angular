@@ -1,0 +1,34 @@
+@import 'variables.scss';
+
+@for $i from 1 to 5 {
+	.gap-#{$i} {
+		gap: calc($i * 0.5) + rem !important;
+	}
+
+	.row-gap-#{$i} {
+		row-gap: calc($i * 0.5) + rem !important;
+	}
+
+	.col-gap-#{$i} {
+		column-gap: calc($i * 0.5) + rem !important;
+	}
+
+	@each $breakPoint, $value in $break-points {
+		.gap-#{$breakPoint}-#{$i} {
+			@media (min-width: $value) {
+				gap: calc($i * 0.5) + rem !important;
+			}
+		}
+		.row-gap-#{$breakPoint}-#{$i} {
+			@media (min-width: $value) {
+				row-gap: calc($i * 0.5) + rem !important;
+			}
+		}
+
+		.col-gap-#{$breakPoint}-#{$i} {
+			@media (min-width: $value) {
+				column-gap: calc($i * 0.5) + rem !important;
+			}
+		}
+	}
+}

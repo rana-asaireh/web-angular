@@ -1,45 +1,33 @@
-<div class="notification-panel-container" [ngClass]="isNotificationPanelShown ? 'open' : ''">
-	<div class="left-side" [ngClass]="isNotificationPanelShown ? 'open' : ''" (click)="clickedOutside()"></div>
-	<aside class="position-fixed bg-white h-100 d-flex flex-column" [ngClass]="isNotificationPanelShown ? 'open' : ''">
-		<div class="p-3 d-flex justify-content-between border-bottom">
-			<h2 class="fs-18" [ngClass]="unseenNotificationsCount ? ' d-none d-md-block' : ''">
-				{{ 'settings.notifications' | translate }}
-			</h2>
-			<a class="cursor-pointer" (click)="onMarkAllRead()" *ngIf="unseenNotificationsCount">
-				<span class="text-blue fs-12">
-					{{ 'settings.mark_all_as_read' | translate }}
-				</span>
-			</a>
-			<a
+<hyr-offcanvas-wrapper
+	[offcanvasSchema]="offcanvasSchema"
+	(offcanvasClicked)="showNotificationPanelClicked.emit()"
+	[isCanvasOpen]="isNotificationPanelShown"
+	(offcanvasScrolled)="onNotificationsScroll()"
+	[canShowMarkAllAsRead]="!!unseenNotificationsCount"
+	(markAllAsReadClicked)="onMarkAllRead()"
+>
+	<ng-template #itemTemplate>
+		<ul class="p-0 list-unstyled">
+			<li
 				class="cursor-pointer"
-				[ngClass]="unseenNotificationsCount ? 'd-block   d-md-none  ' : ''"
-				(click)="showNotificationPanelClicked.emit()"
+				[ngClass]="{ 'notification-seen': notification.seen }"
+				*ngFor="let notification of notifications?.docs || []"
+				(click)="showNotification(notification)"
 			>
-				<span class="icon material-icons"> close </span>
-			</a>
-		</div>
-		<div class="overflow-auto h-100" (scroll)="onNotificationsScroll($event)">
-			<ul class="p-0 list-unstyled">
-				<li
-					class="border-bottom p-3 cursor-pointer"
-					[ngClass]="{ 'opacity-3': notification.seen }"
-					*ngFor="let notification of notifications?.docs || []"
-					(click)="showNotification(notification)"
-				>
-					<div class="d-flex">
-						<div
-							class="rounded-circle p-1 h-100 mt-2"
-							[ngClass]="{ 'bg-success': !notification.seen, 'bg-body-color': notification.seen }"
-						></div>
-						<div class="d-flex flex-column mx-3">
-							<b class="text-headings fs-14" [ngClass]="{ 'font-weight-light': notification.seen }">{{
-								notification.notification_title
-							}}</b>
-							<span class="fs-12">{{ notification.created_at | localizedDate: 'd MMM, y HH:mm' }}</span>
-						</div>
+				<div class="d-flex">
+					<div
+						class="rounded-circle p-1 h-100 mt-2"
+						[ngClass]="{ 'bg-success': !notification.seen, 'gray-dot': notification.seen }"
+					></div>
+					<div class="d-flex flex-column mx-3 text-left">
+						<b class="fs-14" [ngClass]="{ 'font-weight-light': notification.seen }">{{
+							notification.notification_title
+						}}</b>
+						<hyr-date class="fs-12" [date]="notification.created_at"></hyr-date>
 					</div>
-				</li>
-			</ul>
-		</div>
-	</aside>
-</div>
+				</div>
+				<hr />
+			</li>
+		</ul>
+	</ng-template>
+</hyr-offcanvas-wrapper>

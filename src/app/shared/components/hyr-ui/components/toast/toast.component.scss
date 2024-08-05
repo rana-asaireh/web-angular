@@ -1,0 +1,33 @@
+@import 'src/app/styles/variables';
+
+::ng-deep {
+	hyr-toasts-container {
+		position: fixed;
+		bottom: 20px;
+		right: 10px;
+		z-index: $zindex-toast;
+	}
+	.toast-body {
+		padding: 0 !important;
+	}
+	.toast-content {
+		hyr-button {
+			.btn-md {
+				height: 24px !important;
+			}
+		}
+	}
+}
+
+.toast {
+	/*TODO:: to be added dynamicallu from variables*/
+	border-radius: 6px;
+	width: fit-content;
+}
+
+.toast-content {
+	padding: 22px 26px;
+	min-height: 50px;
+	font-weight: 400;
+	width: 300px;
+}

@@ -14,6 +14,12 @@ import { SharedApprverApproverInfoComponent } from './quick-shared-approve/compo
 import { JobsV2Module } from '@v2/jobs-v2/jobs-v2.module';
 import { CareerFairEventRegistrationComponent } from './career-fair-event-registration/career-fair-event-registration.component';
 import { NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
+import { PublicAllJobsComponent } from './public-all-jobs/public-all-jobs.component';
+import { JobsSharedOffersV2Module } from '@v2/jobs-v2/jobs-shared-offers/jobs-shared-offers-v2.module';
+import { ProfileV2Module } from '@v2/profile-v2/profile-v2.module';
+import { SharedApproveInterviewComponent } from './quick-shared-approve/components/shared-approve-interview/shared-approve-interview.component';
+import { ManPowerPlanModule } from '../admin/man-power-plan/man-power-plan.module';
+import { SharedApproveProfileInfoComponent } from './quick-shared-approve/components/shared-approve-profile-info/shared-approve-profile-info.component';
 
 @NgModule({
 	declarations: [
@@ -25,6 +31,9 @@ import { NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
 		SharedActionDataComponent,
 		SharedApprverApproverInfoComponent,
 		CareerFairEventRegistrationComponent,
+		PublicAllJobsComponent,
+		SharedApproveInterviewComponent,
+		SharedApproveProfileInfoComponent,
 	],
 	imports: [
 		CommonModule,
@@ -34,6 +43,10 @@ import { NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
 		JobsModule,
 		SurveyBuilderModule,
 		NgbTooltipModule,
+		JobsSharedOffersV2Module,
+		ProfileV2Module,
+		ManPowerPlanModule,
+		ProfileV2Module,
 	],
 })
 export class PublicPagesModule {}

@@ -1,0 +1,8 @@
+@import 'variables.scss';
+::ng-deep {
+	@media (min-width: $lg) {
+		.auth-page-wrapper {
+			height: calc(100% - 8px) !important;
+		}
+	}
+}

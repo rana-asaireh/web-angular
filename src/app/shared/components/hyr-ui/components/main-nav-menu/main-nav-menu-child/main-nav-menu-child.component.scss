@@ -1,0 +1,11 @@
+@import 'variables.scss';
+
+.main-nav-menu-child-container {
+	& > :first-child {
+		&.child-item {
+			.child-item-content {
+				border-radius: $border-radius-md $border-radius-md 0 0;
+			}
+		}
+	}
+}

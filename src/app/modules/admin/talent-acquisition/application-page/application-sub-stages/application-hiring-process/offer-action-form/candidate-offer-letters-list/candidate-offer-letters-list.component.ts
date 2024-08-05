@@ -66,6 +66,9 @@ export class CandidateOfferLettersListComponent implements OnInit {
 			return stage._id === this.application?.current_stage.stage._id;
 		});
 		this.canUpdateApprovers = this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_UPDATE_APPROVERS);
+		this.currentStageClone = this.jobPost.stages_clone.find((stage: Stage) => {
+			return stage._id === this.application?.current_stage.stage._id;
+		});
 		this.showStageToView();
 	}
 	initRoles() {
@@ -181,7 +184,7 @@ export class CandidateOfferLettersListComponent implements OnInit {
 	}
 
 	showOffersHistoryModal(): void {
-		this.modalService.open(this.offersHistoryListModal, { centered: true }).result.then(
+		this.modalService.open(this.offersHistoryListModal, { centered: true, size: 'lg' }).result.then(
 			() => {},
 			() => {},
 		);

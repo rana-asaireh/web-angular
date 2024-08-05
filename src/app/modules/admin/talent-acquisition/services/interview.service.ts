@@ -5,7 +5,7 @@ import { ModalComponent, MODAL_TYPES } from '@shared/components/modal/modal.comp
 import { ToastService } from '@shared/services/toast/toast.service';
 import { Observable } from 'rxjs';
 import { TalentAcquisitionService } from './talent-acquisition.service';
-import { EVALUATION_APPROVAL_STATUS, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { EVALUATION_APPROVAL_STATUS } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { AuthService } from 'src/app/modules/auth/auth.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
@@ -14,7 +14,11 @@ import { InterviewListHistoryModalComponent } from '../application-page/applicat
 import { Applicant } from '@shared/models/applicant';
 import { HttpClient } from '@angular/common/http';
 import { apiPaths } from '@shared/api-paths';
-import { RESCHEDULE_INTERVIEW_ACTIONS } from '@shared/constants/stages';
+import { INTERVIEW_CHANNEL, RESCHEDULE_INTERVIEW_ACTIONS } from '@shared/constants/stages';
+import { FormGroup } from '@angular/forms';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { InputBase } from '@shared/components/form-inputs/input-base';
+import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 
 @Injectable({
 	providedIn: 'root',
@@ -27,28 +31,32 @@ export class InterviewService {
 		private toastService: ToastService,
 		private authService: AuthService,
 		private http: HttpClient,
+		private inputsGeneratorService: InputsGeneratorService,
 	) {}
 
 	acceptRejectEvaluation(interviewId: string, status: number, approver?: string): Observable<void> {
 		return new Observable(subscribe => {
-			const modalReference = this.modalService.open(ModalComponent);
+			const modalReference = this.modalService.open(ModalComponent, { centered: true });
 			modalReference.componentInstance.type = MODAL_TYPES.FORM;
 			modalReference.componentInstance.submitLabel = 'others.ok';
+			modalReference.componentInstance.confirmationType = 'submit';
 			modalReference.componentInstance.header = this.translateService.instant(
 				status === EVALUATION_APPROVAL_STATUS.ACCEPTED
 					? 'talent_acquisition.accept_evaluation_result'
 					: 'talent_acquisition.reject_evaluation_result',
 			);
-			modalReference.componentInstance.body = this.translateService.instant(
-				status === EVALUATION_APPROVAL_STATUS.ACCEPTED
-					? 'talent_acquisition.accept_evaluation_result_msg'
-					: 'talent_acquisition.reject_evaluation_result_msg',
-			);
+			modalReference.componentInstance.body = `<div class="mb-2">  
+				${this.translateService.instant(
+					status === EVALUATION_APPROVAL_STATUS.ACCEPTED
+						? 'talent_acquisition.accept_evaluation_result_msg'
+						: 'talent_acquisition.reject_evaluation_result_msg',
+				)}
+			</div>`;
 			modalReference.componentInstance.inputs = [
 				{
 					key: 'reason',
 					type: INPUT_BUILDER_TYPES.FREE_TEXT,
-					label: 'talent_acquisition.reason',
+					label: 'talent_acquisition.reason_v2',
 					validations: {
 						exists: status === EVALUATION_APPROVAL_STATUS.REJECTED,
 						min: 4,
@@ -73,7 +81,6 @@ export class InterviewService {
 								),
 								{
 									classname: 'bg-success text-light',
-									delay: TOAST_DEFAULT_DELAY,
 								},
 							);
 							subscribe.next();
@@ -103,7 +110,6 @@ export class InterviewService {
 				error => {
 					this.toastService.show(this.translateService.instant(error), {
 						classname: 'bg-danger text-light',
-						delay: TOAST_DEFAULT_DELAY,
 					});
 				},
 			),
@@ -119,7 +125,6 @@ export class InterviewService {
 				error => {
 					this.toastService.show(error?.message, {
 						classname: 'bg-danger text-light',
-						delay: TOAST_DEFAULT_DELAY,
 					});
 				},
 			),
@@ -138,7 +143,6 @@ export class InterviewService {
 				centered: true,
 				size: 'xl',
 				scrollable: true,
-				windowClass: 'modal-dialog-scrollable',
 			});
 			modal.componentInstance.application = application;
 			modal.componentInstance.jobPost = application.job_post;
@@ -171,5 +175,48 @@ export class InterviewService {
 				...(body.reason && { reason: body.reason }),
 			},
 		);
+	}
+
+	updateInterviewTypeRelatedFormControls(data: {
+		interviewForm: FormGroup;
+		interviewId: InputBase;
+		interviewPassCode: InputBase;
+		meetingLinkType: InputBase;
+		locationDropdown: InputBase;
+		meetingLinkSource: DynamicInput;
+		interviewTypeValue: string;
+	}): void {
+		if (data.interviewTypeValue === INTERVIEW_CHANNEL.FACE_TO_FACE) {
+			// here we need to locationDropdown input
+			data.interviewForm.removeControl(data.interviewId.key);
+			data.interviewForm.removeControl(data.interviewPassCode.key);
+			data.interviewForm.removeControl(data.meetingLinkType.key);
+			data.interviewForm.addControl(
+				data.locationDropdown.key,
+				this.inputsGeneratorService.generateFormControl(data.locationDropdown),
+			);
+			data.interviewForm.removeControl(data.meetingLinkSource.key);
+		} else if (data.interviewTypeValue === INTERVIEW_CHANNEL.ONLINE) {
+			// here we need to remove locationDropdown input if it exist
+			data.interviewForm.removeControl(data.locationDropdown.key);
+			data.interviewForm.addControl(
+				data.interviewId.key,
+				this.inputsGeneratorService.generateFormControl(data.interviewId),
+			);
+			data.interviewForm.addControl(
+				data.interviewPassCode.key,
+				this.inputsGeneratorService.generateFormControl(data.interviewPassCode),
+			);
+			data.interviewForm.addControl(
+				data.meetingLinkType.key,
+				this.inputsGeneratorService.generateFormControl(data.meetingLinkType),
+			);
+		} else {
+			data.interviewForm.removeControl(data.interviewId.key);
+			data.interviewForm.removeControl(data.interviewPassCode.key);
+			data.interviewForm.removeControl(data.meetingLinkType.key);
+			data.interviewForm.removeControl(data.meetingLinkSource.key);
+			data.interviewForm.removeControl(data.locationDropdown.key);
+		}
 	}
 }

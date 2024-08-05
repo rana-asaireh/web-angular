@@ -4,6 +4,7 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
 	selector: 'hyr-reason-for-rejection',
@@ -16,11 +17,18 @@ export class ReasonForRejectionComponent implements OnInit {
 	@Input() editable = true;
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() min?: number;
+	modalSchema: ModalWrapper = {
+		title: 'man_power_plan.reason_for_rejection_title',
+		submitLabel: 'others.reject',
+		type: 'danger',
+	};
+
 	constructor(public modal: NgbActiveModal, private inputsGeneratorService: InputsGeneratorService) {}
 
 	reason: InputBase<string> = new TextArea({
 		key: 'reason',
 		label: '',
+		placeholder: 'others.enter',
 		validation: { required: true },
 		config: {
 			rows: 7,

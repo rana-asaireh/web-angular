@@ -62,7 +62,7 @@ export class FillSurveyComponent implements OnInit {
 			([survey, surveyTheme, surveyLayout]) => {
 				if (!!survey?.submitted_survey) {
 					this.ready = false;
-					const modal = this.modalService.open(ModalComponent);
+					const modal = this.modalService.open(ModalComponent, { centered: true });
 					modal.componentInstance.body = this.translateService.instant(
 						'settings.survey.filled_survey_error_msg',
 					);

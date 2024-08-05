@@ -3,7 +3,7 @@ import { ActivatedRoute, ParamMap } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
-import { PaginationService } from '@shared/components/pagination/pagination.service';
+import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { SystemLanguage, SystemLanguages } from '@shared/models/system-languages.model';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -12,6 +12,8 @@ import { ApiPaths, FilterStatusOptions } from '@shared/models/dropdown-values.mo
 import { DropdownValuesPopupService } from '../../admin/dropdown-values/popups/popup.service';
 import { AddUpdateSettingsLanguageModalComponent } from '../add-update-settings-language-modal/add-update-settings-language-modal.component';
 import { DictionaryLanguagesService } from './dictionary-languages.service';
+import { FormGroup } from '@angular/forms';
+import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 
 @Component({
 	selector: 'hyr-system-languages',
@@ -37,15 +39,16 @@ export class SystemLanguagesComponent implements OnInit {
 		private toastService: ToastService,
 		private activatedRoute: ActivatedRoute,
 		private dropdownValuesPopupService: DropdownValuesPopupService,
+		private filterV2Service: FiltersV2Service,
 	) {}
 
 	ngOnInit(): void {
 		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
-			// read selected filter or search query from url if exist
+			// read selected filter or search term from url if exist
 			const queryParams = this.activatedRoute.snapshot.queryParams;
 			this.searchQuery = {
 				status: queryParams.filter || FilterStatusOptions.ACTIVE,
-				...(isNotNullable(queryParams?.query) && { name: queryParams?.query }),
+				...(isNotNullable(queryParams?.term) && { name: queryParams?.term }),
 			};
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.getDictionaryLanguagesList();
@@ -73,7 +76,11 @@ export class SystemLanguagesComponent implements OnInit {
 			ariaLabelledBy: 'add-settings-language_modal',
 		});
 		modalReference.componentInstance.header = this.translateService.instant(
-			item ? 'technical_settings.update_language' : 'technical_settings.add_language',
+			item
+				? 'settings.dropdown_values.update'
+				: this.translateService.instant('settings.dropdown_values.create_new_dropdown_value', {
+						dropdown_value: this.translateService.instant('fields_list.language'),
+				  }),
 		);
 		if (item) {
 			modalReference.componentInstance.language = item;
@@ -150,5 +157,10 @@ export class SystemLanguagesComponent implements OnInit {
 			item?.abbreviation?.toLowerCase() === LANGUAGE.AR ||
 			item?.is_default
 		);
+	}
+
+	reset($event: FormGroup): void {
+		$event.reset();
+		this.filterV2Service.resetFilters($event);
 	}
 }

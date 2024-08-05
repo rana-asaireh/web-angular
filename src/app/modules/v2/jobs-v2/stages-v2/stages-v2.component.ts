@@ -18,7 +18,7 @@ import { dateToTimeZoneUTC } from '@shared/utilities/dates';
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { APPLICANT_ACTIONS_KEYS, FIXED_ROLES } from '@shared/constants/roles';
-import { BULK_FEEDBACK_SELECTION_CRITERIA, JOB_POST_GENERAL, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { BULK_FEEDBACK_SELECTION_CRITERIA, JOB_POST_GENERAL } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES, LIMIT_10 } from '@shared/constants/inputs';
 import {
 	APPLICATION_STAGES,
@@ -32,7 +32,7 @@ import { InterviewService } from 'src/app/modules/admin/talent-acquisition/servi
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { PermissionsService } from 'src/app/modules/admin/talent-acquisition/services/permissions.service';
 import { jobsStagesSchema } from '@v2/search/schemas/jobs-stages-schema';
-import { PaginationService } from '@shared/components/pagination/pagination.service';
+import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { scrollTo } from '@shared/utilities/scroll-to';
 import { isNotNullable } from '@shared/utilities/object';
@@ -101,6 +101,7 @@ export class StagesV2Component implements OnInit, OnDestroy {
 		config: {
 			hideTopLabel: true,
 			classes: 'w-100',
+			dropdownPosition: 'top',
 		},
 	};
 	activeStage: Stage = this.defaultStage;
@@ -110,13 +111,13 @@ export class StagesV2Component implements OnInit, OnDestroy {
 		page?: number;
 		job_post?: string;
 		stage?: string;
-		questionnaire_filters?: string;
+		questionnaires_filters?: string;
 		limit?: number;
 		page_load?: boolean;
 		stage_action?: string;
 	} = {};
 	websiteSettings!: WebsiteSettings;
-	questionnaireFilters: JobQuestionsFilterResult | undefined;
+	questionnairesFilters: JobQuestionsFilterResult[] | undefined;
 	leftSideFilterFormValue: any = {};
 	urlParams: any = {};
 	isLoading = false;
@@ -133,7 +134,10 @@ export class StagesV2Component implements OnInit, OnDestroy {
 	isSearchInputVisible = true;
 	lang!: string;
 	APPLICANT_ACTIONS_KEYS = APPLICANT_ACTIONS_KEYS;
+	searchInputValue = '';
 	socketSubscription!: Subscription;
+	isShowQuestionnairesFilters = false;
+
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
 		public route: ActivatedRoute,
@@ -152,7 +156,9 @@ export class StagesV2Component implements OnInit, OnDestroy {
 	ngOnInit(): void {
 		scrollTo();
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
+			this.selectedApplicantsIds = [];
 			this.paginationService.pagination.page = +(params.get('page') || '1');
+			this.searchInputValue = params.get('term') || '';
 			const newSelectedStageInUrl = (params.get('selected-stage') as string) || '';
 			this.activeStage = this.stagesList.find(stage => stage._id === newSelectedStageInUrl) || this.defaultStage;
 			this.selectedStageInUrl = newSelectedStageInUrl;
@@ -205,10 +211,19 @@ export class StagesV2Component implements OnInit, OnDestroy {
 		stages?.forEach((stage: any) => {
 			totalCount += stage.applications_count;
 		});
+		const applicationsTranslate = this.translateService.instant('man_power_plan.all_applications');
 		stages?.unshift({
-			name: 'man_power_plan.all_applications',
+			name: APPLICATION_STAGES.APPLICATION,
 			applications_count: totalCount,
 			fixed_name: APPLICATION_STAGES.APPLICATION,
+			translations: {
+				AR: {
+					name: applicationsTranslate,
+				},
+				EN: {
+					name: applicationsTranslate,
+				},
+			},
 		});
 
 		this.stagesList = stages;
@@ -265,8 +280,8 @@ export class StagesV2Component implements OnInit, OnDestroy {
 			page: page || this.paginationService.pagination.page || 1,
 			limit: this.applicationsLimits,
 			job_post: jobId || '',
-			...(this.questionnaireFilters?.filters.length && {
-				questionnaire_filters: JSON.stringify(this.questionnaireFilters),
+			...(this.questionnairesFilters?.length && {
+				questionnaires_filters: JSON.stringify(this.questionnairesFilters),
 			}),
 			...this.route.snapshot.queryParams,
 			...params,
@@ -331,7 +346,6 @@ export class StagesV2Component implements OnInit, OnDestroy {
 						this.translateService.instant('talent_acquisition.new_job_seeker_has_been_created'),
 						{
 							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
 						},
 					);
 
@@ -351,12 +365,14 @@ export class StagesV2Component implements OnInit, OnDestroy {
 		};
 		this.getApplicantsList(this.jobId, this.activeStage, this.paginationService.pagination.page, this.urlParams);
 	}
-
-	questionnaireFilterSubmitted(questionnaireFilters: JobQuestionsFilterResult): void {
-		this.questionnaireFilters = questionnaireFilters;
+	questionnairesFilterSubmitted(questionnairesFilters: JobQuestionsFilterResult[]): void {
+		this.questionnairesFilters = questionnairesFilters;
 		if (this.leftSideFilterFormValue) {
 			this.leftSideFilterFormValue.isOnLoad = false;
 		}
+		this.isShowQuestionnairesFilters = !!questionnairesFilters?.filter(
+			questionnaireFilter => questionnaireFilter?.filters?.length,
+		)?.length;
 	}
 
 	closeModal(): void {
@@ -408,7 +424,6 @@ export class StagesV2Component implements OnInit, OnDestroy {
 				this.translateService.instant('talent_acquisition.please_select_applications_first'),
 				{
 					classname: 'bg-danger text-light',
-					delay: TOAST_DEFAULT_DELAY,
 				},
 			);
 			return;
@@ -437,7 +452,6 @@ export class StagesV2Component implements OnInit, OnDestroy {
 				this.translateService.instant('talent_acquisition.new_candidate_s_moved_successfully'),
 				{
 					classname: 'bg-success text-light',
-					delay: TOAST_DEFAULT_DELAY,
 				},
 			);
 			this.formGroup.patchValue({
@@ -447,7 +461,6 @@ export class StagesV2Component implements OnInit, OnDestroy {
 			this.selectedApplicantsIds = [];
 		});
 	}
-
 	initializeUpdateJobDetailsListener() {
 		this.socketSubscription = this.bulkFeedbackService.updateJobDetailsObservable$.subscribe(
 			(jobPostId: String) => {
@@ -458,8 +471,7 @@ export class StagesV2Component implements OnInit, OnDestroy {
 		);
 	}
 
-	searchReset(event: FormGroup): void {
-		this.filtersV2Service.resetFilters(event);
+	searchReset(): void {
 		this.reset();
 		if (!this.filtersV2Service.checkEmptyRoutes()) {
 			this.getApplicantsList(this.jobId, this.activeStage, 1, this.urlParams);
@@ -527,7 +539,6 @@ export class StagesV2Component implements OnInit, OnDestroy {
 			if (!allowedSelectedIds) {
 				this.toastService.show('talent_acquisition.cant_bulk_interview_msg', {
 					classname: 'bg-danger text-light',
-					delay: TOAST_DEFAULT_DELAY,
 				});
 				return;
 			}
@@ -537,8 +548,8 @@ export class StagesV2Component implements OnInit, OnDestroy {
 
 	openBulkInterview(allowedSelectedIds: number): void {
 		const modalReference = this.modalService.open(InterviewActionComponent, {
-			size: 'lg',
 			centered: true,
+			size: 'lg',
 		});
 		modalReference.componentInstance.editMode = true;
 		modalReference.componentInstance.bulkInterview = true;
@@ -635,7 +646,7 @@ export class StagesV2Component implements OnInit, OnDestroy {
 	checkAndFillInterviewStageActions(): void {
 		const interviewBulkFeedbackObject = {
 			key: BULK_ACTIONS.INTERVIEW,
-			label: 'talent_acquisition.bulk_interview',
+			label: 'talent_acquisition.bulk_interview_scheduling',
 			roles: [FIXED_ROLES.recruiter.key],
 		};
 		if (
@@ -657,5 +668,16 @@ export class StagesV2Component implements OnInit, OnDestroy {
 	ngOnDestroy(): void {
 		this.modalService.dismissAll();
 		this.socketSubscription.unsubscribe();
+	}
+
+	checkIfInterviewStage(): void {
+		const bulkInterviewObject = {
+			key: BULK_ACTIONS.INTERVIEW,
+			label: 'talent_acquisition.bulk_interview_scheduling',
+			roles: [FIXED_ROLES.recruiter.key],
+		};
+		if (this.interviewStage && !this.selectionActions.includes(bulkInterviewObject)) {
+			this.selectionActions.push(bulkInterviewObject);
+		}
 	}
 }

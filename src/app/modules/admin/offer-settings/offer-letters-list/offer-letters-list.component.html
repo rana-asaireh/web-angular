@@ -1,0 +1,64 @@
+<div class="h-100 text-wrap text-left">
+	<hyr-page-header-wrapper
+		[canShowFilter]="false"
+		[canShowSearch]="true"
+		class="w-100"
+		(resetSearch)="reset($event)"
+		[searchInputValue]="searchInputValue"
+	>
+		<ng-template #item>
+			<div class="d-flex align-items-center">
+				<hyr-shared-filters
+					class="mr-2 flex-grow-1"
+					[isLoading]="false"
+					[form]="form"
+					[filter]="searchQuery.status"
+				></hyr-shared-filters>
+				<hyr-button
+					*ngIf="canCreate"
+					routerLink="./create"
+					label="others.create_new"
+					icon="ri-add-circle-fill"
+					size="btn-lg"
+				>
+				</hyr-button>
+			</div>
+		</ng-template>
+	</hyr-page-header-wrapper>
+
+	<div
+		class="d-flex flex-wrap row-cols-sm-2 my-3 row-cols-xl-3 mx-n2"
+		*ngIf="(!isLoading && offerLettersList?.totalDocs) || searchQuery.status === 'deleted' || searchQuery.name"
+	>
+		<hyr-offer-letters-item
+			[canUpdate]="canUpdate"
+			[canDelete]="canDelete"
+			[canRestore]="canDelete"
+			[offerLetterItem]="offerLetterItem"
+			(deleteRestoreClicked)="onDeleteRestore(offerLetterItem)"
+			[offerType]="offerType"
+			class="w-100 w-sm-auto p-2"
+			*ngFor="let offerLetterItem of offerLettersList?.docs; index as i"
+		>
+		</hyr-offer-letters-item>
+	</div>
+	<hyr-primary-spinner
+		class="d-flex justify-content-center align-items-center min-vh-100 w-100"
+		*ngIf="isLoading"
+		[size]="'spinner-lg'"
+	></hyr-primary-spinner>
+	<hyr-no-results-found
+		[noResultsFound]="!isLoading && !offerLettersList?.totalDocs"
+		wraperClasses="min-vh-100"
+	></hyr-no-results-found>
+
+	<hyr-pagination
+		*ngIf="offerLettersList"
+		classes="d-flex align-items-end justify-content-end text-capitalize m-1"
+		(valueChange)="changePage($event)"
+		[isSticky]="true"
+		[page]="paginationService.pagination.page"
+		[collectionSize]="paginationService.pagination.collectionSize"
+		[pageSize]="paginationService.pagination.pageSize"
+	></hyr-pagination>
+</div>

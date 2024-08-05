@@ -1,5 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { OffcanvasWrapper } from '@shared/models/offcanvas.modal';
 
 @Component({
 	selector: 'hyr-help-panel',
@@ -7,6 +8,7 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 	styleUrls: ['./help-panel.component.scss'],
 })
 export class HelpPanelComponent implements OnInit {
+	offcanvasSchema: OffcanvasWrapper = { title: 'settings.help' };
 	@Input() isHelpPanelShown = false;
 	@Output() showHelpPanelClicked = new EventEmitter();
 	isDefaultAuthVisible = true;

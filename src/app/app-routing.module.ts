@@ -3,7 +3,6 @@ import { RouterModule, Routes } from '@angular/router';
 import { AuthenticatedGuard } from './guards/authenticated.guard';
 import { AdminLayoutComponent } from './layout/admin-layout/admin-layout.component';
 import { PageNotFoundLayoutComponent } from './layout/page-not-found-layout/page-not-found-layout.component';
-import { UnauthenticatedLayoutComponent } from './layout/unauthenticated-layout/unauthenticated-layout.component';
 import { AdminRoutingModule } from './modules/admin/admin-routing.module';
 import { JobSeekerLayoutComponent } from './layout/job-seeker-layout/job-seeker-layout.component';
 import { IsAdminGuard } from './modules/admin/guards/isAdmin.guard';
@@ -15,6 +14,7 @@ import { LandingPageLayoutComponent } from './layout/landing-page-layout/landing
 import { TechnicalSettingsLayoutComponent } from './layout/technical-settings-layout/technical-settings-layout.component';
 import { IsSystemUserGuard } from './modules/technical-settings/guards/is-system-user.guard';
 import { UserSettingsLayoutComponent } from './layout/user-settings-layout/user-settings-layout.component';
+import { AuthLayoutComponent } from './layout/auth-layout/auth-layout.component';
 import { FilesViewerComponent } from '@shared/components/files-viewer/files-viewer.component';
 import { IsNotEmployerSystemGuard } from './modules/admin/guards/is-not-employer-system.guard';
 import { IsSiteManagerGuard } from './app-guards/is-site-manager-guard/is-site-manager-guard.guard';
@@ -36,27 +36,27 @@ const routes: Routes = [
 	},
 	{
 		path: 'auth',
-		component: UnauthenticatedLayoutComponent,
+		component: AuthLayoutComponent,
 		children: [{ path: '', loadChildren: () => import('./modules/auth/auth.module').then(m => m.AuthModule) }],
 	},
 	{
 		path: 'privacy',
-		component: UnauthenticatedLayoutComponent,
+		component: AuthLayoutComponent,
 		children: [{ path: '', component: PrivacyComponent }],
 	},
 	{
 		path: 'terms-and-conditions',
-		component: UnauthenticatedLayoutComponent,
+		component: AuthLayoutComponent,
 		children: [{ path: '', component: TermsOfServiceComponent }],
 	},
 	{
 		path: 'kabi-pioneers',
-		component: UnauthenticatedLayoutComponent,
+		component: AuthLayoutComponent,
 		children: [{ path: '', component: KabiPioneersCampaignComponent }],
 	},
 	{
 		path: 'kabi-gdp',
-		component: UnauthenticatedLayoutComponent,
+		component: AuthLayoutComponent,
 		children: [{ path: '', component: KabiGdpProgramComponent }],
 	},
 	{
@@ -66,7 +66,8 @@ const routes: Routes = [
 		children: [
 			{
 				path: 'dashboard',
-				loadChildren: () => import('./modules/admin/dashboard/dashboard.module').then(m => m.DashboardModule),
+				loadChildren: () =>
+					import('./modules/v2/dashboard-v2/dashboard-v2.module').then(m => m.DashboardV2Module),
 			},
 			{
 				path: 'users',
@@ -150,7 +151,7 @@ const routes: Routes = [
 			},
 			{
 				path: 'reminders',
-				loadChildren: () => import('./modules/admin/reminders/reminders.module').then(m => m.RemindersModule),
+				loadChildren: () => import('./modules/v2/reminder-v2/reminder-v2.module').then(m => m.RemindersModule),
 				canActivate: [IsNotEmployerSystemGuard],
 			},
 			{
@@ -314,6 +315,8 @@ const routes: Routes = [
 		AdminRoutingModule,
 		RouterModule.forRoot(routes, {
 			initialNavigation: 'disabled',
+			scrollPositionRestoration: 'enabled',
+			scrollOffset: [0, 0],
 		}),
 	],
 	exports: [RouterModule],

@@ -9,6 +9,7 @@ export interface OrgStructure {
 export interface BasicDetails {
 	org_structure: OrgStructure;
 	title: string;
+	number_of_vacancies: number;
 }
 
 export interface JobCountry {

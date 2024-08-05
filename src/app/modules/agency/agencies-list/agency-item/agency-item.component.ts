@@ -34,6 +34,6 @@ export class AgencyItemComponent implements OnInit {
 		if (this.agency.deleted) {
 			return;
 		}
-		this.router.navigate([`/admin/agency/details/${this.agency._id}`]);
+		this.router.navigate([`/admin/agency/details/${this.agency._id}/shared-jobs`]);
 	}
 }

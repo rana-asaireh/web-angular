@@ -17,7 +17,7 @@ import { Applicant } from '@shared/models/applicant';
 import { Timezone } from '@shared/models/timezones.model';
 import { Interviewer, InterviewGETModel, SuggestedDate } from '@shared/models/interview.model';
 import { TranslateService } from '@ngx-translate/core';
-import { dateToTimeZoneUTC, fromNgbDateToDate } from '@shared/utilities/dates';
+import { dateToTimeZoneUTC, fromNgbDateToDate, getDateString } from '@shared/utilities/dates';
 import { NgbActiveModal, NgbDate, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Evaluation } from '@shared/models/evaluation.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
@@ -29,13 +29,12 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { DynamicInput, Option, SearchEvent } from '@shared/models/dynamic-input.model';
+import { DynamicInput, Option, SearchEvent, SelectedDate, SelectedDates } from '@shared/models/dynamic-input.model';
 import { ADMIN_ROLES, FIXED_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { InterviewListHistoryModalComponent } from './interview-list-history-modal/interview-list-history-modal.component';
 import { Stage } from '@shared/models/stages.model';
-import { TIME_ZONES, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
-import { URL_REGEX } from '@shared/constants/regex';
+import { TIME_ZONES, SVG_PATH, URL_REGEX } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import {
 	INTERVIEW_CHANNEL,
@@ -45,12 +44,11 @@ import {
 	MEETING_LINK_TYPES,
 	RESCHEDULE_INTERVIEW_STATUS,
 } from '@shared/constants/stages';
-
+import { AcceptRejectInterviewModalComponent } from '@v2/applicant-v2/applicant-actions/components/action-modals/accept-reject-interview-modal/accept-reject-interview-modal.component';
 import { RescheduleInterviewRequestModalComponent } from './reschedule-interview-request-modal/reschedule-interview-request-modal.component';
-type SelectedDate = NgbDate & { slots: FormArray; dateString: string };
-export interface SelectedDates {
-	[key: string]: SelectedDate;
-}
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
+import { InterviewService } from '../../../../services/interview.service';
+
 @Component({
 	selector: 'hyr-interview-action-form',
 	templateUrl: './interview-action-form.component.html',
@@ -132,6 +130,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
 		config: {
 			radioListClasses: 'flex-row',
+			radioStyle: 'containerBackground',
 		},
 		validations: {
 			exists: true,
@@ -157,6 +156,11 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	interviewersLabels: string[] = [];
 	suggestedDates?: SuggestedDate;
 	candidateSuggestedDates?: SuggestedDate;
+	modalSchema: ModalWrapper = {
+		title: 'talent_acquisition.bulk_interview',
+		submitLabel: 'others.ok',
+		closeLabel: 'others.cancel',
+	};
 	isRefillEvaluationEnabled = false;
 	approvers: DynamicInput = {
 		key: 'approvers',
@@ -183,6 +187,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		private toastService: ToastService,
 		private websiteSettingsService: WebsiteSettingsService,
 		private currentUserService: CurrentUserService,
+		private interviewService: InterviewService,
 	) {
 		this.fullNamePipe = new FullNamePipe();
 		this.localizedDatePipe = new LocalizedDatePipe(translateService);
@@ -220,6 +225,24 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		);
 	}
 
+	doActionOnInterview(): void {
+		const modalReference = this.modalService.open(AcceptRejectInterviewModalComponent, {
+			size: 'lg',
+			centered: true,
+		});
+		modalReference.componentInstance.modalHeader = this.translateService.instant(
+			'job_seeker.accept_reject_interview_title',
+		);
+		modalReference.componentInstance.jobApplication = this.application;
+		modalReference.result.then(
+			(data: boolean) => {
+				if (data) {
+					this.refreshApplicant.emit();
+				}
+			},
+			() => {},
+		);
+	}
 	initializeSuggestedDate(): void {
 		this.suggestedDates = {
 			dates: [],
@@ -383,10 +406,11 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		this.interviewersDropdown = new Dropdown({
 			key: 'interviewers',
 			label: 'talent_acquisition.interviewers',
+			placeholder: 'others.select',
 			config: {
 				multiple: true,
 				isSearchable: true,
-				isReadOnly: !this.editableMode || this.isHiringManagerHasViewOnly,
+				isDisabled: !this.editableMode || this.isHiringManagerHasViewOnly,
 			},
 			validation: {
 				required: true,
@@ -405,28 +429,33 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			label: 'talent_acquisition.interview_channel.',
 			config: {
 				hideTopLabel: true,
-				isReadOnly: !this.editableMode || this.isHiringManagerHasViewOnly,
+				isDisabled: !this.editableMode || this.isHiringManagerHasViewOnly,
 				values: [
 					{ value: INTERVIEW_CHANNEL.ONLINE, label: 'online_interview' },
 					{ value: INTERVIEW_CHANNEL.FACE_TO_FACE, label: 'face_to_face_interview' },
+					{ value: INTERVIEW_CHANNEL.TELEPHONIC, label: 'telephonic' },
 				],
+				radioStyle: 'containerBackground',
 			},
 			validation: { required: true },
 		});
 		this.interviewId = new TextBox({
 			key: 'interviewId',
 			label: 'talent_acquisition.interview_link',
+			placeholder: 'others.enter_v2',
 			validation: {
 				required: true,
 				pattern: URL_REGEX,
 				max: 2000,
 			},
 			config: {
-				isReadOnly: !this.editableMode || this.isHiringManagerHasViewOnly,
+				custom_error_msg: [''],
+				isDisabled: !this.editableMode || this.isHiringManagerHasViewOnly,
 			},
 		});
 		this.interviewPassCode = new TextBox({
 			key: 'interviewPassCode',
+			placeholder: 'others.enter_v2',
 			label: 'talent_acquisition.interview_pass_code',
 			config: {
 				isReadOnly: this.isHiringManagerHasViewOnly,
@@ -439,7 +468,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				required: true,
 			},
 			config: {
-				isReadOnly: !this.editableMode || this.isHiringManagerHasViewOnly,
+				isDisabled: !this.editableMode || this.isHiringManagerHasViewOnly,
 				isSearchable: true,
 			},
 			options: this.evaluationFormsList.docs.map((evaluationFrom, index) => {
@@ -457,7 +486,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			placeholder: '',
 			validation: { required: true, min: this.minDate },
 			config: {
-				isReadOnly: !this.editableMode || this.isHiringManagerHasViewOnly,
+				isDisabled: !this.editableMode || this.isHiringManagerHasViewOnly,
 			},
 		});
 		this.toDate = new Datepicker({
@@ -467,7 +496,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			placeholder: '',
 			validation: { required: true, min: this.minDate },
 			config: {
-				isReadOnly: !this.editableMode || this.isHiringManagerHasViewOnly,
+				isDisabled: !this.editableMode || this.isHiringManagerHasViewOnly,
 			},
 		});
 		this.time = new TimePicker({
@@ -477,7 +506,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			config: {
 				meridian: true,
 				spinners: false,
-				isReadOnly: !this.editableMode || this.isHiringManagerHasViewOnly,
+				isDisabled: !this.editableMode || this.isHiringManagerHasViewOnly,
 			},
 		});
 
@@ -488,13 +517,14 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			config: {
 				meridian: true,
 				spinners: false,
-				isReadOnly: !this.editableMode || this.isHiringManagerHasViewOnly,
+				isDisabled: !this.editableMode || this.isHiringManagerHasViewOnly,
 			},
 		});
 
 		this.timeZoneDropdown = new Dropdown({
 			key: 'timeZone',
 			label: 'talent_acquisition.time_zone',
+			placeholder: 'others.select',
 			validation: {
 				required: true,
 			},
@@ -506,7 +536,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				};
 			}),
 			config: {
-				isReadOnly: !this.editableMode || this.isHiringManagerHasViewOnly,
+				isDisabled: !this.editableMode || this.isHiringManagerHasViewOnly,
 			},
 		});
 		this.customDuration = new TextBox({
@@ -519,61 +549,62 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				min: 15,
 			},
 			config: {
-				isReadOnly: !this.editableMode || this.isHiringManagerHasViewOnly,
+				isDisabled: !this.editableMode || this.isHiringManagerHasViewOnly,
 			},
 		});
 		this.meetingLinkType = new Radio({
 			key: 'meetingLinkType',
 			label: '',
 			config: {
-				isReadOnly: !this.editableMode || this.isHiringManagerHasViewOnly,
+				isDisabled: !this.editableMode || this.isHiringManagerHasViewOnly,
 				hideTopLabel: true,
-				classes: 'align-items-baseline',
 				values: [
 					{
 						value: MEETING_LINK_TYPES.ZOOM,
 						label: '',
 						classes: 'mr-2',
 						imageClasses: 'img-sm',
-						imageSrc: 'assets/svg/zoom-meet.svg',
+						imageSrc: SVG_PATH.ZOOM,
 					},
 					{
 						value: MEETING_LINK_TYPES.MICROSOFT_TEAMS,
 						label: '',
 						classes: 'mr-2',
 						imageClasses: 'img-sm',
-						imageSrc: 'assets/svg/microsoft-teams.svg',
+						imageSrc: SVG_PATH.MICROSOFT_TEAMS,
 					},
 					{
 						value: MEETING_LINK_TYPES.GOOGLE_MEET,
 						label: '',
 						classes: 'mr-2',
 						imageClasses: 'img-sm',
-						imageSrc: 'assets/svg/google-meet.svg',
+						imageSrc: SVG_PATH.GOOGLE_MEET,
 					},
 					{
 						value: MEETING_LINK_TYPES.WEBEX,
 						label: '',
 						classes: 'mr-2',
 						imageClasses: 'img-sm',
-						imageSrc: 'assets/images/meeting-links-logo/webex-logo.png',
+						imageSrc: SVG_PATH.WEBEX,
 					},
 					{
 						value: MEETING_LINK_TYPES.OTHER,
 						label: 'talent_acquisition.other',
 					},
 				],
+				radioStyle: 'individualBackground',
 			},
 			validation: { required: true },
 		});
 		this.locationDropdown = new Dropdown({
 			key: 'locationDropdown',
 			label: 'talent_acquisition.location',
+			placeholder: 'others.select',
 			validation: {
 				required: true,
 			},
 			config: {
-				isReadOnly: !this.editableMode || this.isHiringManagerHasViewOnly,
+				isDisabled: !this.editableMode || this.isHiringManagerHasViewOnly,
 				isSearchable: true,
 			},
 			options: populateDropDownItems(this.locationList.docs),
@@ -615,9 +646,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	}
 
 	setInterviewTimeZoneDefaultValue(): void {
-		if (this.websiteSettings.default_values?.interview_time_zone) {
-			this.timeZoneDropdown.value = this.websiteSettings.default_values.interview_time_zone.name;
-		}
+		this.timeZoneDropdown.value = this.timezonesService.getUserTimeZone(this.timezones);
 	}
 
 	loadInterviewers(name = ''): Observable<any> {
@@ -704,32 +733,15 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	}
 
 	interviewChannelUpdated($event: any): void {
-		if ($event.value === INTERVIEW_CHANNEL.FACE_TO_FACE) {
-			// here we need to locationDropdown input
-			this.interviewForm.removeControl(this.interviewId.key);
-			this.interviewForm.removeControl(this.interviewPassCode.key);
-			this.interviewForm.removeControl(this.meetingLinkType.key);
-			this.interviewForm.addControl(
-				this.locationDropdown.key,
-				this.inputsGeneratorService.generateFormControl(this.locationDropdown),
-			);
-			this.interviewForm.removeControl(this.meetingLinkSource.key);
-		} else {
-			// here we need to remove locationDropdown input if it exist
-			this.interviewForm.removeControl(this.locationDropdown.key);
-			this.interviewForm.addControl(
-				this.interviewId.key,
-				this.inputsGeneratorService.generateFormControl(this.interviewId),
-			);
-			this.interviewForm.addControl(
-				this.interviewPassCode.key,
-				this.inputsGeneratorService.generateFormControl(this.interviewPassCode),
-			);
-			this.interviewForm.addControl(
-				this.meetingLinkType.key,
-				this.inputsGeneratorService.generateFormControl(this.meetingLinkType),
-			);
-		}
+		this.interviewService.updateInterviewTypeRelatedFormControls({
+			interviewId: this.interviewId,
+			interviewPassCode: this.interviewPassCode,
+			meetingLinkType: this.meetingLinkType,
+			locationDropdown: this.locationDropdown,
+			meetingLinkSource: this.meetingLinkSource,
+			interviewForm: this.interviewForm,
+			interviewTypeValue: $event.value,
+		});
 	}
 	interviewDurationsClicked($event: any): void {
 		if ($event.srcElement?.value === this.INTERVIEW_DURATIONS_CUSTOM) {
@@ -745,8 +757,8 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	}
 
 	onDateSelection(date: NgbDate): void {
-		const dateString = this.getDateString(date);
-		const lastSelectedDateString = this.lastSelectedDate && this.getDateString(this.lastSelectedDate);
+		const dateString = getDateString(date);
+		const lastSelectedDateString = this.lastSelectedDate && getDateString(this.lastSelectedDate);
 		// unselect if the current selected date get clicked on it
 		if (this.selectedDates[dateString] && this.lastSelectedDate && lastSelectedDateString === dateString) {
 			this.lastSelectedDate = null;
@@ -798,11 +810,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	}
 
 	isDaySelected(date: any): boolean {
-		return !!this.selectedDates[this.getDateString(date)];
-	}
-
-	getDateString(date: NgbDate): string {
-		return `a${date.day}a${date.month}a${date.year}a`;
+		return !!this.selectedDates[getDateString(date)];
 	}
 
 	getSelectedDateFormGroup(selectedDate: SelectedDate): FormArray {
@@ -860,14 +868,13 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	interviewersDropdownChanged(): void {
 		const evaluationFormInput: DynamicInput = {
 			key: '',
-			label: '',
+			label: 'talent_acquisition.evaluation_form',
 			type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 			options: this.evaluationFormOptions,
 			validations: {
 				exists: true,
 			},
 			config: {
-				hideTopLabel: true,
 				classes: 'w-100',
 			},
 		};
@@ -946,7 +953,6 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				this.translateService.instant('talent_acquisition.ends_date_must_greater_than_start_date'),
 				{
 					classname: 'bg-danger text-light',
-					delay: TOAST_DEFAULT_DELAY,
 				},
 			);
 			return;
@@ -977,7 +983,6 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		if (endTime <= startTime) {
 			this.toastService.show(this.translateService.instant('talent_acquisition.end_must_greater_start'), {
 				classname: 'bg-danger text-light',
-				delay: TOAST_DEFAULT_DELAY,
 			});
 			return;
 		}

@@ -1,14 +1,81 @@
-@import 'src/app/styles/variables';
-.login-container {
-	height: calc(100% - #{$header-height});
-	> div {
-		min-width: 300px;
-		max-width: 400px;
+@import 'variables.scss';
+
+// Arabic font for UAE PASS
+@font-face {
+	font-family: 'GE SS Two';
+	src: url('/src/assets/fonts/uae-pass/GE_SS_Two_Medium.otf');
+}
+
+// English font for UAE PASS
+@font-face {
+	font-family: 'SF Pro Text';
+	src: url('/src/assets/fonts/uae-pass/SFProText-Semibold.ttf');
+}
+
+.line-with-text {
+	line-height: 0.1rem;
+	border-color: $light-bg2;
+	margin: 10px 0 20px;
+	span {
+		color: $half-dark;
 	}
 }
-@media (max-height: 790px) {
-	.login-container {
-		height: 100%;
-		margin-top: 5px;
+
+.social-buttons {
+	column-gap: 1rem;
+}
+
+.social-login-btn {
+	height: 3rem;
+	background-color: var(--primary);
+	border-radius: $border-radius-lg;
+	//::TODO: implement new design
+	&.uaepass {
+		// padding: 10px 30px !important;
+		// min-height: 44px !important;
+		// border-radius: 12px;
+		// border: 3px solid #000000 !important;
+		background-color: #000000 !important;
+		color: $white;
+		// min-width: 300px !important;
+
+		&.AR {
+			font-size: 17pt;
+			font-family: 'GE SS Two';
+		}
+
+		&.EN {
+			font-size: 19pt;
+			font-family: 'SF Pro Text';
+		}
+
+		&:hover,
+		&:focus,
+		&:active {
+			background-color: #000000 !important;
+			border: 3px solid $uaepass-hover !important;
+			-webkit-background-clip: padding-box;
+			background-clip: padding-box;
+		}
+	}
+}
+@media (max-width: $sm) {
+	.auth-header {
+		font-size: 24px !important;
+	}
+	::ng-deep {
+		hyr-login {
+			.auth-info-section {
+				background-image: none !important;
+				min-height: fit-content !important;
+				padding-bottom: 24px;
+				padding-top: 24px;
+			}
+		}
+	}
+}
+@media (min-width: $sm) and (max-width: $md) {
+	.auth-header {
+		font-size: 32px !important;
 	}
 }

@@ -12,6 +12,7 @@ import { JobPostListService } from '../../job-post-list.service';
 import { JobPost } from '@shared/models/job-post-item.model';
 import { OrgStructure } from '@shared/models/job-post.model';
 import { FIXED_ROLES_KEYS } from '@shared/constants/roles';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 @Component({
 	selector: 'hyr-add-recruiter-modal',
 	templateUrl: './add-recruiter-modal.component.html',
@@ -43,7 +44,7 @@ export class AddRecruiterModalComponent implements OnInit {
 		key: 'recruiters',
 		label: '',
 		value: '',
-		placeholder: 'man_power_plan.recruiters',
+		placeholder: 'man_power_plan.recruiters_v2',
 		options: [],
 		config: {
 			hideTopLabel: true,
@@ -52,6 +53,12 @@ export class AddRecruiterModalComponent implements OnInit {
 			currentOption: [],
 		},
 	});
+	modalSchema: ModalWrapper = {
+		title: 'man_power_plan.add_recruiters_to_this_job',
+		isCloseButtonShown: false,
+		isSubmitButtonShown: false,
+		withPadding: false,
+	};
 	currentUserLanguage = '';
 	isLoading = false;
 	isSubmitting = false;

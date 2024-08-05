@@ -18,6 +18,9 @@ export class FileUploadAdapter extends FilePickerAdapter {
 	public uploadFile(fileItem: FilePreviewModel): any {
 		if (!fileItem.skipUpload) {
 			const form = new FormData();
+			if (!(fileItem.file instanceof File)) {
+				fileItem.file = this.blobToFile(fileItem.file, fileItem.fileName) as File;
+			}
 			form.append('file', fileItem.file);
 			form.append('persist', String(this.persist));
 
@@ -88,4 +91,14 @@ export class FileUploadAdapter extends FilePickerAdapter {
 		const removeApi = '';
 		return this.http.post(removeApi, { id });
 	}
+
+	public blobToFile = (blob: Blob, fileName: string): File => {
+		const b: any = blob;
+		//A Blob() is almost a File() - it's just missing the two properties below which we will add
+		b.lastModifiedDate = new Date();
+		b.name = fileName;
+
+		//Cast to a File() type
+		return new File([blob], fileName, { type: blob.type });
+	};
 }

@@ -1,0 +1,41 @@
+<div class="d-flex flex-column w-100 mb-4 text-left text-wrap" *ngIf="sharedOffers">
+	<div class="d-flex justify-content-between align-items-end flex-wrap mb-1 ml-1 no-gutters">
+		<div class="col-12 col-lg-8">
+			<hyr-job-post-number [jobPostNumber]="sharedOffers.job_post_number"></hyr-job-post-number>
+			<div class="my-1 font-weight-bolder fs-18">
+				<span
+					class="text-primary text-truncate-one-line text-wrap fit-width-content"
+					[ngbTooltip]="sharedOffers._id"
+					placement="top"
+				>
+					{{ sharedOffers._id }}</span
+				>
+			</div>
+			<div class="text-color">
+				<span>{{ 'talent_acquisition.posted_on' | translate }}</span>
+				<hyr-date [date]="sharedOffers.data[0].job_post.publishing_date" class="ml-1"></hyr-date>
+			</div>
+		</div>
+		<div class="col-12 col-lg-4 d-flex justify-content-lg-end mt-2 mt-lg-0">
+			<hyr-button
+				label="talent_acquisition.view_job_details"
+				type="btn-outline-dark"
+				(clicked)="viewJobDetails(sharedOffers.data[0]?.job_post?._id??'')"
+			>
+			</hyr-button>
+		</div>
+	</div>
+
+	<div class="w-100" [ngClass]="{ 'mb-2': !last }" *ngFor="let sharedOfferItem of sharedOffers.data; let last = last">
+		<div class="w-100 text-capitalize mt-2">
+			<hyr-jobs-shared-offers-item-v2
+				[sharedOffersItem]="sharedOfferItem"
+				[websiteSettings]="websiteSettings"
+				(offerUpdated)="offerUpdated.emit()"
+				[canViewEvaluationForms]="canViewEvaluationForms"
+				[canViewApplicationDocuments]="canViewApplicationDocuments"
+				[isSharedWithCandidate]="isSharedWithCandidate"
+			></hyr-jobs-shared-offers-item-v2>
+		</div>
+	</div>
+</div>

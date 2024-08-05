@@ -1,5 +1,5 @@
 import { TranslateService } from '@ngx-translate/core';
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { EditorService } from '@shared/components/editor/editor.service';
 import { CKEditor4 } from 'ckeditor4-angular/ckeditor';
 import { FilesService } from '@shared/services/files.service';
@@ -16,7 +16,7 @@ declare let CKEDITOR: CKEditor4.Editor;
 	templateUrl: './editor.component.html',
 	styleUrls: ['./editor.component.scss'],
 })
-export class EditorComponent implements OnInit, OnChanges {
+export class EditorComponent implements OnInit {
 	@Output() changed = new EventEmitter<any>();
 	@Input() editorData = '';
 	@Input() isDisabled = false;
@@ -27,8 +27,12 @@ export class EditorComponent implements OnInit, OnChanges {
 		autoGrow_maxHeight: 800,
 		extraPlugins: ['pagebreak', 'bidi', 'font', 'justify', 'simpleImageUpload', 'autogrow'],
 	};
+	@Input() withBorder = true;
+	@Input() withBottom = true;
+
 	inputChange: Subject<any> = new Subject<any>();
 	data = '';
+	lastScrollPosition = 0;
 
 	constructor(
 		private translateService: TranslateService,
@@ -49,9 +53,16 @@ export class EditorComponent implements OnInit, OnChanges {
 		}
 	}
 
-	ngOnChanges(): void {}
-
-	onReady(): void {
+	onReady(event: CKEditor4.EventInfo): void {
+		const editor = event.editor;
+		editor.on('key', () => {
+			this.lastScrollPosition = editor.document.getBody().$.parentElement.scrollTop;
+		});
+		editor.on('change', () => {
+			if (this.lastScrollPosition) {
+				editor.document.getBody().$.parentElement.scrollTop = this.lastScrollPosition;
+			}
+		});
 		// TODO:: make the separator for all instances in the page
 		const elm = document.createElement(`div`);
 		elm.className = 'separator-container';
@@ -66,7 +77,7 @@ export class EditorComponent implements OnInit, OnChanges {
 				this.generatePageBreaks();
 			});
 		}
-		this.inputChange.next(editor.getData() as string);
+		this.inputChange.next(editor?.getData() as string);
 	}
 
 	generatePageBreaks(): void {

@@ -7,6 +7,7 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { SALARY_BENEFITS_TYPES } from '@shared/constants/general';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
 	selector: 'hyr-benefit-type-modal',
@@ -16,6 +17,11 @@ import { SALARY_BENEFITS_TYPES } from '@shared/constants/general';
 export class BenefitTypeModalComponent implements OnInit {
 	@Input() formGroup = new FormGroup({});
 	benefitTypes?: InputBase<string>;
+	modalSchema: ModalWrapper = {
+		title: 'settings.offer_settings.select_benefit_type',
+		submitLabel: 'others.add',
+		isSubmitButtonDisabled: this.formGroup.invalid,
+	};
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,

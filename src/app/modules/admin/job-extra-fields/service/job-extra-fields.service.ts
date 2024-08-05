@@ -3,7 +3,7 @@ import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import { HttpClient } from '@angular/common/http';
-import { JobExtraFieldInput, JobExtraFields, JobExtraFieldsGroup } from '@shared/models/job-extra-fields.model';
+import { JobExtraFieldItem, JobExtraFieldsList } from '@shared/models/job-extra-fields.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -15,15 +15,19 @@ export class JobExtraFieldsService {
 	 * get job extra fields group list
 	 * @return Observable
 	 */
-	getAll(params: { [param: string]: string | number } = {}): Observable<JobExtraFields> {
-		return this.http.get<JobExtraFields>(`${apiPaths.admin.jobExtraFields.getAll}`, { params });
+	getAll(filter: { [param: string]: string | number } = {}): Observable<JobExtraFieldsList> {
+		return this.http.get(`${apiPaths.admin.jobExtraFields.getAll}`, { params: filter }).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
 	}
 
 	/**
 	 * get job extra fields group item
 	 * @return Observable
 	 */
-	getItem(id: string | null): Observable<JobExtraFieldsGroup> {
+	getItem(id: string | null): Observable<JobExtraFieldItem> {
 		return this.http.get(apiPaths.admin.jobExtraFields.getItem.replace('{id}', id as string)).pipe(
 			map((data: any) => {
 				return data;
@@ -35,18 +39,23 @@ export class JobExtraFieldsService {
 	 * create new job extra field input
 	 * @return Observable
 	 */
-	create(jobExtraFieldInput: JobExtraFieldInput): Observable<JobExtraFieldInput> {
-		return this.http.post<JobExtraFieldInput>(apiPaths.admin.jobExtraFields.create, jobExtraFieldInput);
+	create(jobExtraFieldItem: JobExtraFieldItem): Observable<JobExtraFieldItem> {
+		return this.http.post(apiPaths.admin.jobExtraFields.create, jobExtraFieldItem).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
 	}
 
 	/**
 	 * update job extra field input
 	 * @return Observable
 	 */
-	update(jobExtraFieldInput: JobExtraFieldInput, id: string): Observable<JobExtraFieldInput> {
-		return this.http.put<JobExtraFieldInput>(
-			apiPaths.admin.jobExtraFields.update.replace('{id}', id),
-			jobExtraFieldInput,
+	update(jobExtraFieldItem: JobExtraFieldItem, id: string): Observable<JobExtraFieldItem> {
+		return this.http.put(apiPaths.admin.jobExtraFields.update.replace('{id}', id), jobExtraFieldItem).pipe(
+			map((data: any) => {
+				return data;
+			}),
 		);
 	}
 

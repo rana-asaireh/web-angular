@@ -1,0 +1,313 @@
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { TranslateService } from '@ngx-translate/core';
+import { AcceptOfferModalComponent } from '@shared/components/accept-offer-modal/accept-offer-modal.component';
+import { ReasonInputModalComponent } from '@shared/components/reason-input-modal/reason-input-modal.component';
+import { Approver, SharedOffersModel } from '@shared/models/shared-offers.model';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { viewFile } from '@shared/utilities/download-file';
+import { ApplicationDetailService } from '../../../../../admin/talent-acquisition/application-page/application-detail.service';
+import { ActivatedRoute, Router } from '@angular/router';
+import { ModalComponent } from '@shared/components/modal/modal.component';
+import { SHARED_ITEM_STATUS } from '@shared/constants/general';
+import { ApproversModalV2Component } from '../approvers-modal-v2/approvers-modal-v2.component';
+import { capitalizeSentences } from '@shared/utilities/string';
+import { OfferLetterService } from 'src/app/modules/admin/offer-settings/offer-letter/service/offer-letter.service';
+import { OfferLetterContent } from '@shared/models/offer-letter';
+
+@Component({
+	selector: 'hyr-jobs-shared-offers-item-v2',
+	templateUrl: './jobs-shared-offers-item-v2.component.html',
+	styleUrls: ['./jobs-shared-offers-item-v2.component.scss'],
+})
+export class JobsSharedOffersItemV2Component implements OnInit {
+	@Input() sharedOffersItem!: SharedOffersModel;
+	@Input() canViewEvaluationForms = false;
+	@Input() canViewApplicationDocuments = false;
+	@Input() websiteSettings?: WebsiteSettings;
+	@Input() isSharedWithCandidate = false;
+	@Output() offerUpdated: EventEmitter<any> = new EventEmitter();
+	modalConfigInput = {
+		labels: {
+			modalTitle: '',
+			textAreaLabel: '',
+			confirmButtonLabel: '',
+			cancelButtonLabel: 'talent_acquisition.cancel',
+		},
+		validation: {
+			required: true,
+			min: 10,
+			max: 255,
+		},
+	};
+	SHARED_ITEM_STATUS = SHARED_ITEM_STATUS;
+	currentUserId = '';
+	isSuperAdmin = false;
+	isCanAcceptRejectOffer = false;
+	isStatusRejected = false;
+	isStatusApproved = false;
+	isStatusPending = false;
+	steps: { status: string }[] = [];
+	reasonMessage = '';
+	rejectedApprover: Approver | undefined;
+	approvedApprover: Approver | undefined;
+	pendingApprover: Approver | undefined;
+	isCandidateStatusRejected = false;
+	isCandidateStatusAccepted = false;
+	isCandidateStatusPending = false;
+	isLoading = false;
+	isRequiredApproveOfferFieldsLoading = false;
+	isSiteEmployer = false;
+	moveToOfferStageTime: Date | undefined;
+
+	constructor(
+		private modalService: NgbModal,
+		private applicationDetailService: ApplicationDetailService,
+		private toastService: ToastService,
+		private translateService: TranslateService,
+		private currentUserService: CurrentUserService,
+		private router: Router,
+		private route: ActivatedRoute,
+		private offerService: OfferLetterService,
+	) {}
+
+	ngOnInit(): void {
+		this.loadPermissions();
+		this.generateApproverSteps();
+		this.generateApprovers();
+
+		if (!this.isSharedWithCandidate) {
+			this.isCanAcceptRejectOffer =
+				(this.sharedOffersItem?.current_approver &&
+					this.sharedOffersItem?.current_approver?.includes(this.currentUserId)) ||
+				((this.isSuperAdmin || this.isSiteEmployer) &&
+					this.sharedOffersItem?.approved_by_approvers !== SHARED_ITEM_STATUS.ACCEPTED &&
+					this.sharedOffersItem?.approved_by_approvers !== SHARED_ITEM_STATUS.REJECTED);
+
+			this.isStatusRejected =
+				this.sharedOffersItem?.approved_by_jobseeker?.approved === SHARED_ITEM_STATUS.REJECTED ||
+				this.sharedOffersItem?.approved_by_approvers === SHARED_ITEM_STATUS.REJECTED;
+
+			this.isStatusApproved =
+				this.sharedOffersItem?.approved_by_jobseeker?.approved === SHARED_ITEM_STATUS.ACCEPTED &&
+				this.sharedOffersItem?.approved_by_approvers === SHARED_ITEM_STATUS.ACCEPTED;
+
+			this.isStatusPending =
+				this.sharedOffersItem?.approved_by_jobseeker?.approved === SHARED_ITEM_STATUS.PENDING ||
+				this.sharedOffersItem?.approved_by_approvers === SHARED_ITEM_STATUS.PENDING;
+		} else {
+			this.isCandidateStatusRejected =
+				this.sharedOffersItem?.approved_by_jobseeker?.approved === SHARED_ITEM_STATUS.REJECTED;
+			this.isCandidateStatusAccepted =
+				this.sharedOffersItem?.approved_by_jobseeker?.approved === SHARED_ITEM_STATUS.ACCEPTED;
+			this.isCandidateStatusPending =
+				this.sharedOffersItem?.approved_by_jobseeker?.approved === SHARED_ITEM_STATUS.PENDING;
+		}
+		this.generatereasonMessage();
+		this.findMoveToOfferStageTime();
+	}
+
+	getCurrentStageName(sharedOffer: SharedOffersModel): string {
+		return this.applicationDetailService.getCurrentStageName(
+			sharedOffer?.job_post?.stages_clone,
+			sharedOffer.stage._id,
+		);
+	}
+
+	loadPermissions(): void {
+		this.currentUserId = this.currentUserService.getUserData().user?._id;
+		this.isSuperAdmin = this.currentUserService.isSuperAdmin();
+		this.isSiteEmployer = this.currentUserService.isSiteEmployer();
+	}
+
+	generateApprovers(): void {
+		this.sharedOffersItem?.approvers?.forEach((approver: Approver) => {
+			if (approver?.approved === SHARED_ITEM_STATUS.PENDING) {
+				this.pendingApprover = approver;
+			}
+			if (approver?.approved === SHARED_ITEM_STATUS.ACCEPTED) {
+				this.approvedApprover = approver;
+			}
+			if (approver?.approved === SHARED_ITEM_STATUS.REJECTED) {
+				this.rejectedApprover = approver;
+			}
+		});
+	}
+
+	generateApproverSteps(): void {
+		this.sharedOffersItem?.approvers?.forEach((approver: Approver) => {
+			this.steps.push({ status: this.getStatus(approver) });
+		});
+	}
+
+	generatereasonMessage(): void {
+		if (this.rejectedApprover && !this.isSharedWithCandidate) {
+			this.reasonMessage = this.rejectedApprover.reason;
+		}
+
+		if (this.isCandidateStatusRejected && this.isSharedWithCandidate) {
+			this.reasonMessage = this.sharedOffersItem?.approved_by_jobseeker?.reason;
+		}
+	}
+
+	getStatus(approver: Approver): string {
+		if (approver?.approved === this.SHARED_ITEM_STATUS.ACCEPTED) {
+			return 'approved';
+		} else if (approver?.approved === this.SHARED_ITEM_STATUS.REJECTED) {
+			return 'rejected';
+		}
+		return '';
+	}
+
+	previewOffer(fileName: string): void {
+		viewFile(fileName, this.route, this.router);
+	}
+
+	acceptOffer(
+		offerId: string,
+		approveData: { pad_signature?: string; signature_image: string; reason?: string },
+		stageName: string,
+	): void {
+		if (!this.websiteSettings?.acceptance_reason_required && !approveData.reason) {
+			// if the reason is not required & empty, we should not send the reason to the server so the server does not apply validation to it
+			delete approveData.reason;
+		}
+		this.applicationDetailService.offerActionForApprovers({ status: 1, offerId, ...approveData }).subscribe(
+			() => {
+				this.offerUpdated.emit();
+				this.toastService.show(
+					this.translateService.instant('talent_acquisition.stage_name_approved_successfully', {
+						stageName: capitalizeSentences(stageName),
+					}),
+					{
+						classname: 'bg-success text-light',
+					},
+				);
+			},
+			_ => {
+				this.isLoading = false;
+			},
+		);
+	}
+
+	openRejectModal(sharedOffer: SharedOffersModel): void {
+		this.modalConfigInput.labels.textAreaLabel = 'talent_acquisition.reject_reason';
+		this.modalConfigInput.labels.confirmButtonLabel = 'talent_acquisition.reject';
+		this.modalConfigInput.validation.required = true;
+		const modalReference = this.modalService.open(ReasonInputModalComponent);
+		modalReference.componentInstance.config = this.modalConfigInput;
+		modalReference.componentInstance.enableNotifyCandidate = false;
+		modalReference.result.then(
+			(result: { comment: string }) => {
+				const stageName = this.getCurrentStageName(sharedOffer);
+				if (result) {
+					this.isLoading = true;
+					this.rejectOffer(sharedOffer._id, result.comment, stageName);
+				}
+			},
+			() => {},
+		);
+	}
+
+	openAcceptOfferModal(sharedOffer: SharedOffersModel): void {
+		this.isRequiredApproveOfferFieldsLoading = true;
+		const offerId = sharedOffer._id;
+		const stageName = this.getCurrentStageName(sharedOffer);
+		this.applicationDetailService.requiredApproveOfferFields({ offerId, query: 'signature=true' }).subscribe(
+			data => {
+				const modal = this.modalService.open(AcceptOfferModalComponent, { centered: true });
+				modal.componentInstance.isSignatureRequired = data.signature;
+				modal.componentInstance.isInitialSignatureRequired = data.initial_signature;
+				modal.componentInstance.isApproveReasonRequired = this.websiteSettings?.acceptance_reason_required;
+				modal.componentInstance.stageName = stageName;
+				this.isRequiredApproveOfferFieldsLoading = false;
+				modal.result.then(
+					result => {
+						if (result) {
+							this.isLoading = true;
+							this.acceptOffer(offerId, result, stageName);
+						}
+					},
+					() => {},
+				);
+			},
+			() => {
+				this.isRequiredApproveOfferFieldsLoading = false;
+			},
+		);
+	}
+
+	rejectOffer(offerId: string, reason: string, stageName: string): void {
+		this.applicationDetailService
+			.offerActionForApprovers({
+				status: 0,
+				reason,
+				offerId,
+			})
+			.subscribe(
+				() => {
+					this.offerUpdated.emit();
+					this.toastService.show(
+						this.translateService.instant('talent_acquisition.stage_name_rejected_successfully', {
+							stageName: capitalizeSentences(stageName),
+						}),
+						{
+							classname: 'bg-success text-light',
+						},
+					);
+				},
+				_ => {
+					this.isLoading = false;
+				},
+			);
+	}
+
+	findMoveToOfferStageTime() {
+		this.moveToOfferStageTime = this.sharedOffersItem.job_application.stages?.reverse()?.find(stage => {
+			return stage.stage._id === this.sharedOffersItem.stage._id;
+		})?.at;
+	}
+
+	viewJobDetails(jobId: string): void {
+		this.router.navigateByUrl(`/jobs/details/${jobId}`);
+	}
+
+	openApproversModal(): void {
+		const modalReference = this.modalService.open(ApproversModalV2Component);
+		modalReference.componentInstance.steps = this.steps;
+
+		modalReference.componentInstance.approvers = this.sharedOffersItem.approvers;
+		if (this.isStatusRejected) {
+			modalReference.componentInstance.reasonClicked.subscribe(() => {
+				this.openReasonMessageModal();
+			});
+		}
+	}
+
+	openOfferLetterModal(sharedOffersItem: SharedOffersModel): void {
+		this.offerService.getOfferContent({ id: sharedOffersItem._id }).subscribe((offer: OfferLetterContent) => {
+			const modalReference = this.modalService.open(ModalComponent, { size: 'xl' });
+			modalReference.componentInstance.header = this.translateService.instant(
+				'talent_acquisition.offer_preview_v1',
+				{
+					stage_offer_name: sharedOffersItem.routing_doc_file
+						? sharedOffersItem?.routing_doc?.name
+						: sharedOffersItem?.offer_letter?.name,
+				},
+			);
+			modalReference.componentInstance.body = offer.routing_doc_content
+				? offer.routing_doc_content
+				: offer.offer_letter_content;
+			modalReference.componentInstance.isSubmitButtonShown = false;
+		});
+	}
+
+	openReasonMessageModal(): void {
+		const modalReference = this.modalService.open(ModalComponent, { size: 'md' });
+		modalReference.componentInstance.header = this.translateService.instant('talent_acquisition.reason_v2');
+		modalReference.componentInstance.isSubmitButtonShown = false;
+		modalReference.componentInstance.body = this.reasonMessage;
+	}
+}

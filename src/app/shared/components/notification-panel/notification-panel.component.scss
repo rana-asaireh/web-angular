@@ -1,59 +1,18 @@
-@import '/src/app/styles/variables.scss';
-.notification-panel-container {
-	background: none;
-	width: 0;
-	left: initial;
-	bottom: initial;
-	z-index: 1000;
-	&.open {
-		background-color: #00000040;
-		position: fixed;
-		top: 0;
-		right: 0;
-		left: 0;
-		bottom: 0;
-		width: 100%;
-	}
-}
-.left-side {
-	position: fixed;
-	top: 0;
-	left: 0;
-	right: 0;
-	width: 100%;
-	&.open {
-		height: 100vh;
-	}
-}
-aside {
-	top: 0;
-	bottom: 0;
-	right: 0;
-	width: 0;
-	transition: width 0.5s;
-	transition-timing-function: cubic-bezier(0.68, -0.55, 0.27, 1.55);
-	z-index: 1000;
+@import 'variables';
 
-	&.open {
-		transform: none;
-		width: 400px;
-	}
-	ul {
-		li {
-			transition-timing-function: ease-in-out;
-			&:hover {
-				background-color: #f9f9f9;
-			}
+ul {
+	li {
+		transition-timing-function: ease-in-out;
+		&:hover {
+			background-color: $light-bg;
 		}
 	}
 }
-
-:host-context([dir='rtl']) {
-	aside {
-		right: auto;
-		left: 0;
-		overflow: hidden;
-	}
+.gray-dot {
+	background-color: var(--text) !important;
+}
+.notification-seen {
+	opacity: 0.6;
 }
 @media (max-width: map-get($grid-breakpoints, 'lg')) {
 	aside {

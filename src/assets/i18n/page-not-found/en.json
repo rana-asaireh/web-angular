@@ -1,6 +1,6 @@
 {
     "page_not_found": {
-        "head": "عفوا هذه الصفحة غير موجودة",
-        "body": "الصفحة التي تبحث عنها غير موجودة"
+        "head_v1": "Sorry, this page does not exist",
+        "body_v1": "The page you are looking for does not exist"
     }
 }

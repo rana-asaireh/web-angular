@@ -5,6 +5,7 @@ import { map } from 'rxjs/operators';
 import { apiPaths } from '@shared/api-paths';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import {
+	ConsestUserPravicy,
 	CryptoSettings,
 	EncryptedUserData,
 	UaePassUser,
@@ -22,7 +23,10 @@ import { LocalStorageService } from '@shared/services/local-storage/local-storag
 import { Router } from '@angular/router';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { InactivityService } from '@shared/services/inactivity.service';
+import { getAlpha } from '@shared/utilities/url';
 import { SocketService } from '@shared/services/socket/socket.service';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { TranslateService } from '@ngx-translate/core';
 import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 
 @Injectable({
@@ -38,6 +42,7 @@ export class AuthService {
 	zoomChannel: BroadcastChannel | null = null;
 	zoomLoginWindow: any;
 	oAuthService!: OAuthService;
+	translateService!: TranslateService;
 	constructor(
 		private http: HttpClient,
 		private currentUser: CurrentUserService,
@@ -48,6 +53,7 @@ export class AuthService {
 		private currentUserService: CurrentUserService,
 		private websiteSettingsService: WebsiteSettingsService,
 		private inactivityService: InactivityService,
+		private toastService: ToastService,
 	) {}
 
 	/**
@@ -75,9 +81,14 @@ export class AuthService {
 			);
 	}
 
-	adminLogin(loginData: { email: string; password: string; rememberMe: boolean; token: string }): Observable<any> {
+	adminLogin(loginData: {
+		email: string;
+		password: string;
+		rememberMe: boolean;
+		token: string;
+	}): Observable<{ userData: UserData; rememberMe: boolean }> {
 		return this.http
-			.post(
+			.post<UserData>(
 				apiPaths.auth.adminLogin,
 				{
 					email: loginData.email,
@@ -87,7 +98,7 @@ export class AuthService {
 				this.httpOptions,
 			)
 			.pipe(
-				map((userData: any) => {
+				map((userData: UserData) => {
 					userData = this.prepareUserData(userData);
 					return { userData, rememberMe: loginData.rememberMe };
 				}),
@@ -194,7 +205,6 @@ export class AuthService {
 		try {
 			this.msalAuthChannel = new BroadcastChannel('msal');
 		} catch (error) {
-			console.log(error);
 			return new Observable(subscribe => {
 				subscribe.error(error);
 			});
@@ -363,6 +373,7 @@ export class AuthService {
 				issuer: ssoProvider.required_fields.issuer,
 				redirectUri:
 					window.location.origin +
+					getAlpha() +
 					`/auth/${
 						this.websiteSettingsService.getWebsiteSettings()?.separate_users_login_enabled ? 'admin/' : ''
 					}sso`,
@@ -421,6 +432,7 @@ export class AuthService {
 			{
 				id: verifyData.user_id,
 				code: verifyData.formGroup.multi_factor_authentication_code,
+				token: verifyData.token,
 			},
 			this.httpOptions,
 		);
@@ -515,12 +527,13 @@ export class AuthService {
 	 * verifies mfa code that is sent in email.
 	 * @return Observable
 	 */
-	verifyMFAEmailCode(verifyData: { id: string; code: string }): Observable<any> {
+	verifyMFAEmailCode(verifyData: { id: string; code: string; token: string }): Observable<any> {
 		return this.http.put(
 			apiPaths.auth.verifyMultiFactorAuthenticationThroughEmailCode,
 			{
 				id: verifyData.id,
 				code: verifyData.code,
+				token: verifyData.token,
 			},
 			this.httpOptions,
 		);
@@ -558,11 +571,14 @@ export class AuthService {
 	}
 
 	uaePassLogout(websiteSettings: WebsiteSettings): void {
-		window.location.href = `${websiteSettings.uae_pass_settings?.required_fields?.url}/idshub/logout?redirect_uri=${window.location.origin}/auth`;
+		window.location.href = `${websiteSettings.uae_pass_settings?.required_fields?.url}/idshub/logout?redirect_uri=${
+			window.location.origin + getAlpha()
+		}/auth`;
 	}
 
 	onLoginPassed(returnUrl?: string): void {
 		this.socketService.initializeSocket();
+		this.translateService = this.injector.get(TranslateService);
 		const routeToRedirect = this.localStorageService.getSessionStorageItem('routeToRedirect');
 		this.websiteSettingsService.loadWebsiteSettings().subscribe((websiteSettings: WebsiteSettings) => {
 			if (websiteSettings.token_refresh_enabled) {
@@ -570,7 +586,7 @@ export class AuthService {
 				this.inactivityService.clickListening(websiteSettings.token_expiry_time);
 				this.inactivityService.tabChangeRevalidation(websiteSettings.token_expiry_time);
 			}
-
+			this.showLoginSuccessMessage();
 			if (returnUrl) {
 				this.router.navigate([returnUrl]).then(
 					success => {
@@ -593,6 +609,12 @@ export class AuthService {
 					}
 				});
 			}
+		});
+	}
+
+	showLoginSuccessMessage(): void {
+		this.toastService.show(this.translateService.instant('login.successful_login'), {
+			classname: 'bg-success text-light',
 		});
 	}
 
@@ -640,6 +662,26 @@ export class AuthService {
 					return userData;
 				}),
 			);
+	}
+
+	confirmConsentUser(): Observable<UserData> {
+		return this.http
+			.post<ConsestUserPravicy>(apiPaths.auth.confirmConsentUser, {
+				confirmation_date: yearMonthDay(generateDateObject(new Date())),
+			})
+			.pipe(
+				map((data: ConsestUserPravicy) => {
+					return this.updateUserConfirmationDate(data);
+				}),
+			);
+	}
+
+	updateUserConfirmationDate(data: ConsestUserPravicy): UserData {
+		const userData = this.currentUserService.getUserData();
+		userData.user.confirmation_date = data.confirmation_date;
+		userData.user.consent_withdrawal_date = undefined;
+		this.currentUser.setUserData(userData, true);
+		return userData;
 	}
 
 	getCryptoSettings(): Observable<CryptoSettings> {

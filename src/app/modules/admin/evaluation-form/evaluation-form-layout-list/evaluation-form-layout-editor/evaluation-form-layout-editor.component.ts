@@ -12,7 +12,7 @@ import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { EvaluationFormLayout } from '@shared/models/evaluation-form-layout.model';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { REDIRECT_AFTER_TIME } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-evaluation-form-layout-editor',
@@ -34,15 +34,15 @@ export class EvaluationFormLayoutEditorComponent implements OnInit {
 	editorContent = '';
 	layoutName: InputBase<string> = new TextBox({
 		key: 'name',
-		label: 'settings.theme.name_of_layout',
-		placeholder: 'settings.theme.name_of_layout',
+		label: 'settings.theme.name_of_layout_v1',
+		placeholder: 'others.enter_v2',
 		validation: {
 			required: true,
 		},
 	});
 	activeCheckbox = new Checkbox({
 		key: 'active',
-		label: '',
+		label: 'settings.theme.active',
 		config: {
 			hideTopLabel: true,
 			isSwitch: true,
@@ -50,6 +50,7 @@ export class EvaluationFormLayoutEditorComponent implements OnInit {
 		},
 	});
 	layoutId = '';
+	isLoading = false;
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -94,7 +95,11 @@ export class EvaluationFormLayoutEditorComponent implements OnInit {
 	}
 
 	preview(): void {
-		const modal = this.modalService.open(EvaluationFormLayoutPreviewComponent, { size: 'xl' });
+		const modal = this.modalService.open(EvaluationFormLayoutPreviewComponent, {
+			centered: true,
+			scrollable: true,
+			size: 'xl',
+		});
 		modal.componentInstance.content = this.editorContent;
 		modal.result
 			.then(
@@ -112,7 +117,7 @@ export class EvaluationFormLayoutEditorComponent implements OnInit {
 			if (!this.editorContent) {
 				this.toastService.show(
 					this.translateService.instant('settings.theme.please_fill_in_the_layout_editor'),
-					{ classname: 'bg-danger text-light', delay: TOAST_DEFAULT_DELAY },
+					{ classname: 'bg-danger text-light' },
 				);
 				return;
 			}
@@ -133,15 +138,21 @@ export class EvaluationFormLayoutEditorComponent implements OnInit {
 			active: this.formGroup.value.active || false,
 			variables: this.layoutVariables,
 		};
-		this.evaluationFormLayoutService.createLayout(evaluationFormLayout).subscribe(() => {
-			this.toastService.show(
-				this.translateService.instant('settings.theme.evaluation_form_layout_created_successfully'),
-				{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
-			);
-			setTimeout(() => {
-				this.router.navigate(['/admin/evaluation-form/layout']);
-			}, REDIRECT_AFTER_TIME);
-		});
+		this.isLoading = true;
+		this.evaluationFormLayoutService.createLayout(evaluationFormLayout).subscribe(
+			() => {
+				this.toastService.show(
+					this.translateService.instant('settings.theme.evaluation_form_layout_created_successfully'),
+					{ classname: 'bg-success text-light' },
+				);
+				setTimeout(() => {
+					this.router.navigate(['/admin/evaluation-form/layout']);
+				}, REDIRECT_AFTER_TIME);
+			},
+			() => {
+				this.isLoading = false;
+			},
+		);
 	}
 
 	updateEvaluationFormLayout(id: string): void {
@@ -151,14 +162,20 @@ export class EvaluationFormLayoutEditorComponent implements OnInit {
 			active: this.formGroup.value.active || false,
 			variables: this.layoutVariables,
 		};
-		this.evaluationFormLayoutService.updateLayout(id, layoutData).subscribe(() => {
-			this.toastService.show(
-				this.translateService.instant('settings.theme.evaluation_form_layout_updated_successfully'),
-				{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
-			);
-			setTimeout(() => {
-				this.router.navigate(['/admin/evaluation-form/layout']);
-			}, REDIRECT_AFTER_TIME);
-		});
+		this.isLoading = true;
+		this.evaluationFormLayoutService.updateLayout(id, layoutData).subscribe(
+			() => {
+				this.toastService.show(
+					this.translateService.instant('settings.theme.evaluation_form_layout_updated_successfully'),
+					{ classname: 'bg-success text-light' },
+				);
+				setTimeout(() => {
+					this.router.navigate(['/admin/evaluation-form/layout']);
+				}, REDIRECT_AFTER_TIME);
+			},
+			() => {
+				this.isLoading = false;
+			},
+		);
 	}
 }

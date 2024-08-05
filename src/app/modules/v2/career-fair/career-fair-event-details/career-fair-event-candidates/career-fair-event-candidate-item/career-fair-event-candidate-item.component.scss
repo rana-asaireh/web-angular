@@ -1,0 +1,11 @@
+@import 'variables.scss';
+
+.candidate-image {
+	width: 75px !important;
+	height: 75px !important;
+	object-fit: cover;
+	@media (min-width: $md) {
+		width: 155px !important;
+		height: 155px !important;
+	}
+}

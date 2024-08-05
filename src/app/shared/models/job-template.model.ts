@@ -5,6 +5,8 @@ import { DropdownListItem } from './dropdown-list-item.model';
 import { ExcelOrgStructureAdminsUnit, HiringManager } from './job-post.model';
 import { Approver } from './approver.model';
 import { Admin } from './admin.model';
+import { CreatedBy } from './hiring-offer.model';
+import { SalaryScaleUnit } from './salary-scale-units.model';
 
 export interface JobTemplates extends PaginatedResponse {
 	docs: JobTemplate[];
@@ -25,17 +27,17 @@ export interface JobTemplate {
 	languages?: LanguageWithLevel[];
 	skills?: DropdownListItem[];
 	org_structure_units?: any[];
-	salary_scale_units?: any[];
+	salary_scale_units?: SalaryScaleUnit[];
 	org_structure?: any;
 	job_degrees?: JobDegree[];
 	recruiters?: Admin[];
 	approvers?: Approver[];
 	hiring_managers?: HiringManager[];
+	created_by?: CreatedBy;
 	translations: {
 		[key in string]: { job_description: string; job_requirements: string; job_title: string };
 	};
 }
-
 export interface LanguageWithLevel extends DropdownListItem {
 	level: string;
 }

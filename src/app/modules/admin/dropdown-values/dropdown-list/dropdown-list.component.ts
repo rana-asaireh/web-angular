@@ -7,10 +7,12 @@ import { DictionaryService } from '../../dictionary/services/dictionary.service'
 import { DropdownValuesPopupService } from '../popups/popup.service';
 import { DropdownListService } from './dropdown-list.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { ALL_OPTIONS_ID, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
-import { ActivatedRoute, ParamMap } from '@angular/router';
+import { ALL_OPTIONS_ID } from '@shared/constants/general';
+import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
-import { PaginationService } from '@shared/components/pagination/pagination.service';
+import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
+import { FormGroup } from '@angular/forms';
+import { LIMIT_50 } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-dropdown-list',
@@ -31,6 +33,7 @@ export class DropdownListComponent implements OnInit {
 	canDelete = false;
 	languages: any[] = [];
 	ALL_OPTIONS_ID = ALL_OPTIONS_ID;
+	currentUserLanguage = '';
 
 	constructor(
 		private dropdownListService: DropdownListService,
@@ -41,16 +44,18 @@ export class DropdownListComponent implements OnInit {
 		private currentUserService: CurrentUserService,
 		private activatedRoute: ActivatedRoute,
 		public paginationService: PaginationService,
+		private router: Router,
 	) {}
 
 	ngOnInit(): void {
+		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.initRoles();
 		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
 			// read selected filter or search query from url if exist
 			const queryParams = this.activatedRoute.snapshot.queryParams;
 			this.searchQuery = {
 				status: queryParams?.filter || FilterStatusOptions.ACTIVE,
-				name: queryParams?.query || '',
+				name: queryParams?.term || '',
 			};
 
 			this.loadItems(+(params.get('page') || '1'));
@@ -72,9 +77,10 @@ export class DropdownListComponent implements OnInit {
 				page: page || this.paginationService.pagination.page,
 				name: this.searchQuery.name,
 				status: this.searchQuery.status,
+				limit: LIMIT_50,
 			})
 			.subscribe(data => {
-				this.paginationService.setPagination(data.page || 1, data.totalDocs, data.limit);
+				this.paginationService.setPagination(data.page || 1, data.totalDocs, LIMIT_50);
 				this.list = data;
 			});
 	}
@@ -83,6 +89,7 @@ export class DropdownListComponent implements OnInit {
 		const translationFields = this.languages?.map((language: any) => {
 			return {
 				inputName: language.abbreviation,
+				inputLabel: language.translations?.[this.currentUserLanguage]?.input_label || language.name,
 				inputValue: item ? item?.translations?.[language.abbreviation]?.name : '',
 			};
 		});
@@ -91,10 +98,15 @@ export class DropdownListComponent implements OnInit {
 			inputValue: '',
 			fields: translationFields,
 		};
+
+		const translateTitle = item
+			? this.translateService.instant('settings.dropdown_values.update')
+			: this.translateService.instant('settings.dropdown_values.create_new_dropdown_value', {
+					dropdown_value: this.translateService.instant(this.headerTitle),
+			  });
+
 		this.dropdownValuesPopupService
-			.openCreatePopup(this.translateService.instant('settings.dropdown_values.' + (item ? 'update' : 'add')), [
-				nameFields,
-			])
+			.openCreatePopup(translateTitle, [nameFields], undefined, item ? 'others.save_changes' : 'others.submit')
 			.result.then(
 				(result: any) => {
 					// create or update
@@ -118,7 +130,6 @@ export class DropdownListComponent implements OnInit {
 		this.dropdownListService.updateItem(id, this.dropdownType, payload).subscribe(() => {
 			this.toastService.show(this.translateService.instant('settings.dropdown_values.updated_successfully'), {
 				classname: 'bg-success text-light',
-				delay: TOAST_DEFAULT_DELAY,
 			});
 			this.loadItems();
 		});
@@ -128,7 +139,6 @@ export class DropdownListComponent implements OnInit {
 		this.dropdownListService.createItem(this.dropdownType, payload).subscribe(() => {
 			this.toastService.show(this.translateService.instant('settings.dropdown_values.created_successfully'), {
 				classname: 'bg-success text-light',
-				delay: TOAST_DEFAULT_DELAY,
 			});
 			this.loadItems();
 		});
@@ -161,7 +171,6 @@ export class DropdownListComponent implements OnInit {
 						: this.translateService.instant('settings.dropdown_values.deleted_successfully'),
 					{
 						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
 					},
 				);
 				this.loadItems();
@@ -172,5 +181,13 @@ export class DropdownListComponent implements OnInit {
 
 	changePage(event: any): void {
 		this.paginationService.changePage(event);
+	}
+
+	reset(e: FormGroup): void {
+		e.reset();
+		this.router.navigate([], {
+			relativeTo: this.activatedRoute,
+			queryParams: { page: 1 },
+		});
 	}
 }

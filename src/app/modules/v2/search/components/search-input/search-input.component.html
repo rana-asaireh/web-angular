@@ -1,19 +1,39 @@
-<form [formGroup]="formGroup" class="d-flex align-items-end">
-	<hyr-form-input [input]="inputSchema" [form]="formGroup" class="w-100"></hyr-form-input>
+<form
+	(ngSubmit)="searchSubmit(searchInputFormGroup)"
+	[formGroup]="searchInputFormGroup"
+	class="d-flex align-items-end no-gutters flex-grow-1"
+>
+	<ng-container *ngIf="canShowSearch">
+		<div class="flex-grow-1 search-input">
+			<hyr-form-input [input]="inputSchema" [form]="searchInputFormGroup" size="lg"></hyr-form-input>
+		</div>
+
+		<hyr-button
+			buttonType="submit"
+			(clicked)="searchSubmit(searchInputFormGroup)"
+			size="btn-lg"
+			icon="ri-search-line"
+			class="ml-2"
+		>
+		</hyr-button>
+		<hyr-button
+			(clicked)="resetSearchClicked()"
+			size="btn-lg"
+			type="btn-secondary"
+			icon="ri-restart-line"
+			class="ml-2"
+		>
+		</hyr-button>
+	</ng-container>
 	<hyr-button
-		type="submit"
-		(clicked)="submitSearch.emit(formGroup)"
-		classes="btn-primary material-icons"
-		class="mb-1 px-1"
-		icon="search"
-	>
-	</hyr-button>
-	<hyr-button
-		type="button"
-		(clicked)="resetSearch.emit(formGroup)"
-		classes="btn-primary material-icons"
-		class="mb-1"
-		icon="restart_alt"
+		*ngIf="canShowFilter"
+		label="fields_list.filter"
+		icon="ri-filter-line"
+		(clicked)="filterClicked.emit()"
+		size="btn-lg"
+		type="btn-secondary"
+		class="align-self-end ml-3"
+		hideLabelOn="xs-sm-d-none sm-md-d-none"
 	>
 	</hyr-button>
 </form>

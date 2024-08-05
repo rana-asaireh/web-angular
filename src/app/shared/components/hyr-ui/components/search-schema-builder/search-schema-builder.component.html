@@ -1,0 +1,117 @@
+<div class="bg-white" *ngIf="!customizedFilter || (customizedFilter && listOfCustomizedFilters)">
+	<form [formGroup]="schemaBuilderFormGroup">
+		<div *ngFor="let filter of searchSchema">
+			<ng-container *ngFor="let section of filter.filter_inputs; index as i">
+				<ngb-accordion
+					*ngIf="
+						section?.schemaConfig?.fieldVisibiltyDependsOn || (customizedFilter && listOfCustomizedFilters)
+							? filtersV2Service.canShowSectionFilter({
+									fieldVisibilityDependsOn: section.schemaConfig?.fieldVisibiltyDependsOn,
+									websiteSettings: this.websiteSettings,
+									section,
+									listOfCustomizedFilters
+							  })
+							: true
+					"
+					[activeIds]="expandedPanelsIds"
+				>
+					<ngb-panel
+						[disabled]="!section?.options?.length && section.type === INPUTS_TYPES.MULTIPLE_CHOICES"
+						[id]="section.key"
+					>
+						<ng-template ngbPanelHeader let-opened="opened">
+							<button
+								class="text-headings text-capitalize font-weight-bold fs-16 w-100 d-flex align-items-center justify-content-between section-header px-3 border-0 bg-primary-100"
+								[ngClass]="{
+									'text-muted':
+										!section?.options?.length && section.type === INPUTS_TYPES.MULTIPLE_CHOICES
+								}"
+								ngbPanelToggle
+							>
+								{{ 'fields_list.' + section.label | translate }}
+
+								<div *ngIf="section?.options?.length || section.type !== INPUTS_TYPES.MULTIPLE_CHOICES">
+									<span class="ri-add-line" *ngIf="!opened"> </span>
+									<span class="ri-subtract-line" *ngIf="opened"></span>
+								</div>
+							</button>
+						</ng-template>
+						<ng-template ngbPanelContent>
+							<hyr-filters-v2
+								[searchData]="section"
+								[formGroup]="schemaBuilderFormGroup"
+								(filterDropDownSearched)="
+									!section?.config?.isSearchableByApiDisabled &&
+										dropDownSearched({ data: $event.data, filterInput: section })
+								"
+								(dropdownScrolledToEnd)="
+									section.schemaConfig?.scrollToEndEnabled && section.schemaConfig?.isLastPage
+										? dropdownScrolledToEnd(section, $event)
+										: ''
+								"
+							></hyr-filters-v2>
+							<div class="d-flex gap-1 mb-3">
+								<p
+									*ngIf="
+										section?.config?.cachedOptions?.length! > filtersV2Service.OPTIONS_LIMIT &&
+										section.type === INPUTS_TYPES.MULTIPLE_CHOICES
+									"
+									[id]="section.key"
+									(click)="showMoreHandler(section, filter, true)"
+									class="text-primary cursor-pointer pl-1 text-left text-capitalize"
+								>
+									{{
+										(section?.isShowMore ? 'fields_list.show_less_v1' : 'fields_list.show_all_v1')
+											| translate
+									}}
+									<i
+										[ngClass]="[
+											section?.isShowMore ? 'ri-indeterminate-circle-line' : 'ri-add-circle-line'
+										]"
+									></i>
+								</p>
+								<p
+									*ngIf="section?.schemaConfig?.abilityToShowDeletedItems"
+									(click)="showDeletedFilterOptions(section, filter)"
+									class="text-primary cursor-pointer pl-1 text-left text-capitalize"
+								>
+									{{
+										(section?.isShowDeleted
+											? 'fields_list.hide_deleted'
+											: 'fields_list.show_deleted'
+										) | translate
+									}}
+									<i class="ri-delete-bin-line"></i>
+								</p>
+							</div>
+						</ng-template>
+					</ngb-panel>
+				</ngb-accordion>
+			</ng-container>
+		</div>
+		<ng-container
+			*ngIf="advancedSchemaFilterTemplate"
+			[ngTemplateOutlet]="advancedSchemaFilterTemplate"
+		></ng-container>
+	</form>
+	<div class="d-flex bg-white gap-1 justify-content-center sticky mx-n4 px-4">
+		<hyr-button
+			*ngIf="searchButton"
+			label="others.search"
+			(clicked)="searchClicked()"
+			type="btn-primary"
+			size="btn-lg"
+			[block]="true"
+			icon="ri-search-line"
+			class="w-100 py-3"
+		></hyr-button>
+		<hyr-button
+			label="others.reset"
+			(clicked)="reset(schemaBuilderFormGroup)"
+			[block]="true"
+			size="btn-lg"
+			icon="ri-restart-line"
+			class="w-100 py-3"
+		></hyr-button>
+	</div>
+</div>

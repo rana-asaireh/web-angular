@@ -11,10 +11,9 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { InputBuilderModalComponent } from '@shared/components/input-builder/input-builder-modal/input-builder-modal.component';
 import { FormGroup } from '@angular/forms';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { INPUT_BUILDER_INPUTS_ICONS, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { USER_TYPES } from '@shared/constants/users';
-import { PaginationService } from '@shared/components/pagination/pagination.service';
+import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { Subscription } from 'rxjs';
 
 @Component({
@@ -50,7 +49,7 @@ export class JobSeekerFieldsListComponent implements OnInit, OnDestroy {
 			// read selected filter or search query from url if exist
 			const queryParams = this.activatedRoute.snapshot.queryParams;
 			this.filterStatus = queryParams?.filter || FilterStatusOptions.ACTIVE;
-			this.searchQuery = queryParams?.query || '';
+			this.searchQuery = queryParams?.term || '';
 
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.getJobSeekerFieldsList();
@@ -98,9 +97,7 @@ export class JobSeekerFieldsListComponent implements OnInit, OnDestroy {
 
 	showInputConfigModal(field: DynamicInput | null = null): void {
 		const inputConfigModalReference = this.modalService.open(InputBuilderModalComponent, {
-			size: 'lg',
 			centered: true,
-			backdrop: 'static',
 		});
 		if (field) {
 			inputConfigModalReference.componentInstance.hideMainFields = field.pre_defined;
@@ -144,7 +141,6 @@ export class JobSeekerFieldsListComponent implements OnInit, OnDestroy {
 				this.translateService.instant('settings.form_builder.new_custom_field_added_successfully'),
 				{
 					classname: 'bg-success text-light',
-					delay: TOAST_DEFAULT_DELAY,
 				},
 			);
 		});
@@ -162,7 +158,6 @@ export class JobSeekerFieldsListComponent implements OnInit, OnDestroy {
 				this.translateService.instant('settings.form_builder.single_field_added_successfully'),
 				{
 					classname: 'bg-success text-light',
-					delay: TOAST_DEFAULT_DELAY,
 				},
 			);
 		});
@@ -193,7 +188,6 @@ export class JobSeekerFieldsListComponent implements OnInit, OnDestroy {
 						),
 						{
 							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
 						},
 					);
 				});
@@ -203,5 +197,10 @@ export class JobSeekerFieldsListComponent implements OnInit, OnDestroy {
 
 	changePage(event: any): void {
 		this.paginationService.changePage(event);
+	}
+	reset($event: FormGroup): void {
+		$event.reset();
+		this.filterStatus = FilterStatusOptions.ACTIVE;
+		this.router.navigate([], { queryParams: {} });
 	}
 }

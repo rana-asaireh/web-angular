@@ -1,5 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
 	selector: 'hyr-social-buttons',
@@ -9,6 +10,7 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 export class SocialButtonsComponent implements OnInit {
 	@Input() url = '';
 	@Input() jobPostId = '';
+	modalSchema: ModalWrapper = { title: 'others.share_on_social_media_v2', isSubmitButtonShown: false };
 
 	constructor(public modal: NgbActiveModal) {}
 

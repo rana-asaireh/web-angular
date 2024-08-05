@@ -58,14 +58,13 @@ export const candidateSearchSchema: FiltersSchema[] = [
 		label: 'Professional Information',
 		filter_inputs: [
 			{
-				config: { hideTopLabel: true },
+				config: { hideTopLabel: true, isFilterField: true },
 				key: 'company_name',
 				label: 'company_name',
-				placeholder: 'fields_list.enter_company_name',
 				options: [],
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 				answer: [],
-				filterConfig: {
+				schemaConfig: {
 					dependsOnWebsiteSettingKeys: ['internal_database'],
 					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 				},
@@ -139,7 +138,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 			{
 				config: { min: 0, max: 50000, hideTopLabel: true },
 				key: 'last_month_salary',
-				label: 'currently_monthly_salary',
+				label: 'last_month_salary',
 				options: [],
 				type: EXTENDED_INPUT_BUILDER_TYPES.SLIDER,
 				answer: [],
@@ -327,16 +326,15 @@ export const candidateSearchSchema: FiltersSchema[] = [
 		label: 'Personal Information',
 		filter_inputs: [
 			{
-				config: { hideTopLabel: true },
+				config: { hideTopLabel: true, isFilterField: true },
 				key: 'name',
 				label: 'name',
-				placeholder: 'fields_list.name',
 				options: [],
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 				answer: [],
 			},
 			{
-				config: { hideTopLabel: true },
+				config: { hideTopLabel: true, isFilterField: true },
 				key: 'mobile_number',
 				label: 'Mobile Number',
 				options: [],
@@ -344,19 +342,17 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				answer: [],
 			},
 			{
-				config: { hideTopLabel: true },
+				config: { hideTopLabel: true, isFilterField: true },
 				key: 'email',
 				label: 'Email',
-				placeholder: 'fields_list.Email',
 				options: [],
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 				answer: [],
 			},
 			{
-				config: { hideTopLabel: true },
+				config: { hideTopLabel: true, isFilterField: true },
 				key: 'reference_id_number',
 				label: 'reference_id_number',
-				placeholder: 'fields_list.reference_id_number',
 				options: [],
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 				answer: [],
@@ -368,7 +364,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 		label: 'Other Information',
 		filter_inputs: [
 			{
-				config: { hideTopLabel: true },
+				config: { hideTopLabel: true, isFilterField: true },
 				key: 'last_active',
 				label: 'last_active',
 				placeholder: 'fields_list.enter_last_active_in_days',
@@ -387,17 +383,17 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				label: 'other_search',
 				options: [
 					{
-						_id: '1',
+						_id: 'profile_pi',
 						label: 'fields_list.profile_pic',
 						option: 'profile_pic',
 					},
 					{
-						_id: '2',
+						_id: 'elevator_pitch',
 						label: 'fields_list.elevator_pitch',
 						option: 'elevator_pitch',
 					},
 					{
-						_id: '3',
+						_id: 'driving_license',
 						label: 'fields_list.driving_license',
 						option: 'driving_license',
 					},
@@ -426,35 +422,35 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				label: 'status',
 				options: [
 					{
-						_id: '1',
+						_id: 'active_complete',
 						option: 'active_complete',
 						label: 'fields_list.active_complete',
 					},
 					{
-						_id: '2',
+						_id: 'active_incomplete',
 						option: 'active_incomplete',
 						label: 'fields_list.active_incomplete',
 					},
 					{
-						_id: '3',
+						_id: 'inactive',
 						option: 'inactive',
 						label: 'fields_list.inactive',
-						filterConfig: {
+						schemaConfig: {
 							dependsOnWebsiteSettingKeys: ['show_unconfirmed_candidates'],
 						},
 					},
 					{
-						_id: '4',
+						_id: 'from_internal_database',
 						option: 'from_internal_database',
 						label: 'fields_list.internal_database',
-						filterConfig: {
+						schemaConfig: {
 							dependsOnWebsiteSettingKeys: ['internal_database'],
 						},
 					},
 				],
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
-				filterConfig: {
+				schemaConfig: {
 					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 				},
 			},
@@ -465,46 +461,46 @@ export const candidateSearchSchema: FiltersSchema[] = [
 		label: 'Internal Database',
 		filter_inputs: [
 			{
-				config: { hideTopLabel: true },
+				config: { hideTopLabel: true, isFilterField: true },
 				key: 'current_project',
 				label: 'current_project',
 				placeholder: 'fields_list.current_project',
 				options: [],
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 				answer: [],
-				filterConfig: {
+				schemaConfig: {
 					dependsOnWebsiteSettingKeys: ['internal_database'],
 					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 				},
 			},
 			{
-				config: { hideTopLabel: true },
+				config: { hideTopLabel: true, isFilterField: true },
 				key: 'latest_position',
 				label: 'latest_position',
 				placeholder: 'fields_list.latest_position',
 				options: [],
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 				answer: [],
-				filterConfig: {
+				schemaConfig: {
 					dependsOnWebsiteSettingKeys: ['internal_database'],
 					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 				},
 			},
 			{
-				config: { hideTopLabel: true },
+				config: { hideTopLabel: true, isFilterField: true },
 				key: 'grade',
 				label: 'Grade',
 				placeholder: 'fields_list.Grade',
 				options: [],
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 				answer: [],
-				filterConfig: {
+				schemaConfig: {
 					dependsOnWebsiteSettingKeys: ['internal_database'],
 					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 				},
 			},
 			{
-				config: { hideTopLabel: true },
+				config: { hideTopLabel: true, isFilterField: true, isSearchableByApiDisabled: true },
 				key: 'latest_key_talent',
 				label: 'latest_key_talent',
 				dataSource: 'keyTalent',
@@ -512,21 +508,21 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				options: [],
 				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],
-				filterConfig: {
+				schemaConfig: {
 					dependsOnWebsiteSettingKeys: ['internal_database'],
 					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 				},
 			},
 			{
-				config: { hideTopLabel: true },
+				config: { hideTopLabel: true, isFilterField: true, isSearchableByApiDisabled: true },
 				key: 'performance_result',
-				label: 'latest_evaluation_rating',
+				label: 'performance_result',
 				dataSource: 'evaluationRating',
 				placeholder: 'fields_list.latest_evaluation_rating',
 				options: [],
 				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],
-				filterConfig: {
+				schemaConfig: {
 					dependsOnWebsiteSettingKeys: ['internal_database'],
 					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 				},
@@ -538,7 +534,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				options: [],
 				type: EXTENDED_INPUT_BUILDER_TYPES.SLIDER,
 				answer: [],
-				filterConfig: {
+				schemaConfig: {
 					dependsOnWebsiteSettingKeys: ['internal_database'],
 					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 				},
@@ -561,7 +557,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				],
 				type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
 				answer: [],
-				filterConfig: {
+				schemaConfig: {
 					dependsOnWebsiteSettingKeys: ['internal_database'],
 					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 				},
@@ -576,10 +572,9 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				config: { hideTopLabel: true },
 				key: 'demob_date_from',
 				label: 'demob_date_from',
-				placeholder: 'fields_list.demob_date_from',
 				type: INPUT_BUILDER_TYPES.DATE,
 				answer: [],
-				filterConfig: {
+				schemaConfig: {
 					dependsOnWebsiteSettingKeys: ['internal_database'],
 					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 				},
@@ -588,10 +583,9 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				config: { hideTopLabel: true },
 				key: 'demob_date_to',
 				label: 'demob_date_to',
-				placeholder: 'fields_list.demob_date_to',
 				type: INPUT_BUILDER_TYPES.DATE,
 				answer: [],
-				filterConfig: {
+				schemaConfig: {
 					dependsOnWebsiteSettingKeys: ['internal_database'],
 					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 				},
@@ -627,6 +621,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 			{
 				config: {
 					hideTopLabel: true,
+					isFilterField: true,
 				},
 				key: 'performance_measurement_from',
 				label: 'performance_measurement_from',
@@ -634,7 +629,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 				validations: { isFloat: true },
 				answer: [],
-				filterConfig: {
+				schemaConfig: {
 					dependsOnWebsiteSettingKeys: ['internal_database', 'performance_measurement_enabled'],
 					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 				},
@@ -642,6 +637,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 			{
 				config: {
 					hideTopLabel: true,
+					isFilterField: true,
 				},
 				key: 'performance_measurement_to',
 				label: 'performance_measurement_to',
@@ -649,7 +645,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 				validations: { isFloat: true },
 				answer: [],
-				filterConfig: {
+				schemaConfig: {
 					dependsOnWebsiteSettingKeys: ['internal_database', 'performance_measurement_enabled'],
 					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 				},

@@ -52,6 +52,7 @@ export interface WebsiteSettings {
 	show_routing_docs?: boolean;
 	can_recruiter_accept_interview: boolean;
 	filter_by_org: boolean;
+	template_job_code_immutable: boolean;
 	acceptance_reason_required: boolean;
 	profile_action_automated: boolean;
 	allow_move_to_previous_stage: boolean;
@@ -109,6 +110,7 @@ export interface WebsiteSettings {
 	show_nominee_section?: boolean;
 	show_full_job_details?: boolean;
 	hiring_manager_suggesting_job: boolean;
+	enable_salary_percentage_calculation: boolean;
 	enable_multi_factor_authentication_through_email: boolean;
 	multi_factor_authentication_excluded_users: { user: { _id: string; email: String } }[];
 	enable_expired_system: boolean;
@@ -137,7 +139,13 @@ export interface WebsiteSettings {
 	outlook_provider_url: string;
 	enable_automatic_years_of_experience_calculation: boolean;
 	company_url_allow_list: string[];
+	enable_interviewer_suggested_dates: boolean;
+	enable_automatic_detection_timezone: boolean;
 	separate_users_login_enabled: boolean;
+	form_builder_email_trigger: boolean;
+	picture_size: string;
+	hide_jobs_status_from_candidate_side: boolean;
+	hide_job_request_action: boolean;
 }
 
 export interface WebsiteSettingsDefaultValues {

@@ -17,13 +17,19 @@ import {
 	MultiFactorAuthenticationModalComponent,
 	actions,
 } from '@shared/components/multi-factor-authentication-modal/multi-factor-authentication-modal.component';
-import { MultiFactorAuthenticationEmailModalComponent } from '@shared/components/multi-factor-authentication-email-modal/multi-factor-authentication-email-modal.component';
+import { InputBase } from '@shared/components/form-inputs/input-base';
+import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
+import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
+import { FormGroup } from '@angular/forms';
+import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { MultiFactorAuthenticationEmailModalComponent } from '@shared/components/multi-factor-authentication-email-modal/multi-factor-authentication-email-modal.component';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { LANGUAGE } from '@shared/constants/website-settings';
 import { UaePassModalComponent } from './uae-pass-modal/uae-pass-modal.component';
 import { LOGIN_USER_TYPES } from '@shared/constants/users';
 import { Subscription } from 'rxjs';
-
+import { getAlpha } from '@shared/utilities/url';
 @Component({
 	selector: 'hyr-login',
 	templateUrl: './login.component.html',
@@ -35,15 +41,45 @@ export class LoginComponent implements OnInit, OnDestroy {
 	errorMsg = '';
 	returnUrl = '';
 	loginProviders: ServiceProvider[] = [];
+	form: FormGroup = new FormGroup({});
+	email: InputBase<string> = new TextBox({
+		key: 'email',
+		type: 'email',
+		label: 'login.email',
+		placeholder: 'login.email_placeholder',
+		validation: { required: true },
+	});
+	password: InputBase<string> = new TextBox({
+		key: 'password',
+		label: 'login.password',
+		type: 'password',
+		placeholder: 'login.enter_your_password',
+		validation: { required: true, min: 8 },
+		config: { hideTopLabel: true },
+	});
+	rememberMe: InputBase<boolean> = new Checkbox({
+		value: true,
+		key: 'rememberMe',
+		label: 'login.remember_me',
+		config: { hideTopLabel: true },
+	});
+	formData: { email: string; password: string; token: string } = {
+		email: '',
+		password: '',
+		token: '',
+	};
+	LOGIN_PROVIDERS = LOGIN_PROVIDERS;
 	sessionInterruptedError = false;
 	InviewsAccountInActiveError = false;
 	isPasswordExpired = false;
 	RESET_PASSWORD = 'resetPassword';
 	websiteSettings!: WebsiteSettings;
+	currentLanguage = LANGUAGE.EN;
 	uaePassAccessToken?: string;
 	isDefaultAuthVisible = false;
 	queryParamsSubscription?: Subscription;
 	uaePassLoginProvider?: ServiceProvider;
+	isUaePass = false;
 
 	constructor(
 		private authService: AuthService,
@@ -52,17 +88,20 @@ export class LoginComponent implements OnInit, OnDestroy {
 		private toastService: ToastService,
 		private translateService: TranslateService,
 		private currentUserService: CurrentUserService,
+		private inputsGenerator: InputsGeneratorService,
 		private serviceProviderService: ServiceProviderService,
 		private modalService: NgbModal,
 		private ngZone: NgZone,
-		private currentUser: CurrentUserService,
 		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 
 	ngOnInit(): void {
+		// generate the login form
+		this.form = this.inputsGenerator.generateFormGroup([this.email, this.password, this.rememberMe]);
 		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
 			this.sessionInterruptedError = params.get('isSessionInterrupted') === 'true';
 			this.InviewsAccountInActiveError = params.get('isInviewsAccountInactive') === 'true';
+			this.isUaePass = !!params.get('token');
 		});
 		const confirmationToken = this.activatedRoute.snapshot.paramMap.get('confirmation-token');
 		this.returnUrl = this.activatedRoute.snapshot.queryParams.returnUrl || '';
@@ -72,7 +111,6 @@ export class LoginComponent implements OnInit, OnDestroy {
 					if (result.confirmed) {
 						this.toastService.show(this.translateService.instant('login.confirmation_success'), {
 							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
 						});
 					}
 				},
@@ -90,6 +128,7 @@ export class LoginComponent implements OnInit, OnDestroy {
 			this.websiteSettings.login_and_signup_section_visibility ||
 			this.activatedRoute?.snapshot?.queryParams?.login === LOGIN_USER_TYPES.ADMIN;
 		this.loadLoginProviders();
+		this.currentLanguage = this.currentUserService.getCurrentLanguage();
 	}
 
 	ngOnDestroy(): void {
@@ -101,40 +140,44 @@ export class LoginComponent implements OnInit, OnDestroy {
 	loadLoginProviders(): void {
 		this.serviceProviderService.getPublicLoginProviders().subscribe((data: ActiveService[]) => {
 			const isSeparateAdminLoginEnabled = this.websiteSettings.separate_users_login_enabled;
-			const ssoProvider = data.find(provider => provider.name === LOGIN_PROVIDERS.SSO);
-			if (ssoProvider) {
-				this.initializeSSO(ssoProvider);
+			const routePath = this.activatedRoute.routeConfig?.path;
+			const providers = this.getProviders(data);
+			if (providers[LOGIN_PROVIDERS.SSO]) {
+				this.initializeSSO(providers.sso);
 			}
 
-			if (this.activatedRoute.routeConfig?.path === 'saml') {
+			if (routePath === 'saml') {
 				this.initSamlLogin();
 			}
-			if (this.activatedRoute.routeConfig?.path === 'uae-pass') {
-				const uaePassProvider = data.find(provider => provider.name === LOGIN_PROVIDERS.UAE_PASS);
-				if (uaePassProvider) {
-					this.initUaePass();
-				}
+			if (routePath === 'uae-pass' && providers[LOGIN_PROVIDERS.UAE_PASS]) {
+				this.initUaePass();
 			}
-
 			if (this.adminView) {
 				this.loginProviders = data.filter(provider => [LOGIN_PROVIDERS.SSO].includes(provider.name));
 			} else {
-				const facebookProvider = data.find(provider => provider.name === LOGIN_PROVIDERS.FACEBOOK);
-				if (facebookProvider) {
-					this.loadFacebookScript(facebookProvider);
+				if (providers[LOGIN_PROVIDERS.FACEBOOK]) {
+					this.loadFacebookScript(providers[LOGIN_PROVIDERS.FACEBOOK]);
 				}
-				this.uaePassLoginProvider = data.find(provider => provider.name === LOGIN_PROVIDERS.UAE_PASS);
-				this.loginProviders = this.isDefaultAuthVisible
-					? data.filter(provider => provider.name !== LOGIN_PROVIDERS.UAE_PASS)
-					: data.filter(provider => LOGIN_PROVIDERS.SSO === provider.name);
+				this.uaePassLoginProvider = providers[LOGIN_PROVIDERS.UAE_PASS];
+				this.loginProviders = data.filter(({ name }) =>
+					this.isDefaultAuthVisible ? name !== LOGIN_PROVIDERS.UAE_PASS : LOGIN_PROVIDERS.SSO === name,
+				);
 
 				if (isSeparateAdminLoginEnabled) {
 					this.loginProviders = this.loginProviders.filter(
-						provider => ![LOGIN_PROVIDERS.SAML_SSO, LOGIN_PROVIDERS.SSO].includes(provider.name),
+						({ name }) => ![LOGIN_PROVIDERS.SAML_SSO, LOGIN_PROVIDERS.SSO].includes(name),
 					);
 				}
 			}
 		});
+	}
+
+	getProviders(serviceProviders: ActiveService[]): { [key: string]: ActiveService } {
+		const providers: { [key: string]: ActiveService } = {};
+		serviceProviders.forEach(provider => {
+			providers[provider.name] = provider;
+		});
+		return providers;
 	}
 
 	loadFacebookScript(facebook: ServiceProvider): void {
@@ -318,7 +361,6 @@ export class LoginComponent implements OnInit, OnDestroy {
 			error => {
 				this.toastService.show(this.translateService.instant(`validation.${error.error.message}`), {
 					classname: 'bg-danger text-light',
-					delay: TOAST_DEFAULT_DELAY,
 				});
 			},
 		);
@@ -363,7 +405,6 @@ export class LoginComponent implements OnInit, OnDestroy {
 				} else {
 					this.toastService.show(this.translateService.instant('validation.please_confirm_your_account'), {
 						classname: 'bg-warning text-light',
-						delay: TOAST_DEFAULT_DELAY,
 					});
 				}
 				this.isLoading = false;
@@ -387,6 +428,16 @@ export class LoginComponent implements OnInit, OnDestroy {
 		}
 		return false;
 	}
+
+	// on submit login form will send the data to login page
+	onSubmit = () => {
+		if (this.form.valid) {
+			this.formData = this.form.value;
+			this.loginFormSubmitted(this.formData);
+			this.isLoading = true;
+		}
+	};
+
 	openMfaModal(data: { userData: any; rememberMe: boolean }): boolean {
 		if (this.websiteSettings.enable_multi_factor_authentication_through_email) {
 			const modal = this.modalService.open(MultiFactorAuthenticationEmailModalComponent, { centered: true });
@@ -412,7 +463,7 @@ export class LoginComponent implements OnInit, OnDestroy {
 				if (result) {
 					this.setUserData(data.userData, data.rememberMe);
 					if (!data.userData.user.multi_factor_authentication_enabled) {
-						this.currentUser.setMultiFactorAuthentication(true);
+						this.currentUserService.setMultiFactorAuthentication(true);
 					}
 				}
 
@@ -421,8 +472,23 @@ export class LoginComponent implements OnInit, OnDestroy {
 			return false;
 		}
 	}
+
+	loginByProvider(loginProvider: ServiceProvider): void {
+		if (this.isLoading) {
+			return;
+		}
+		if (loginProvider.name === LOGIN_PROVIDERS.FACEBOOK) {
+			this.facebookLoginSubmitted();
+		} else if (loginProvider.name === LOGIN_PROVIDERS.LINKEDIN) {
+			window.location.href = `https://www.linkedin.com/uas/oauth2/authorization?response_type=code&client_id=${loginProvider.required_fields.client_id}&redirect_uri=${window.location.href}?type=linkedin&scope=r_liteprofile r_emailaddress`;
+		} else if (loginProvider.name === LOGIN_PROVIDERS.SSO) {
+			this.authService.loginToSSO();
+		} else if (loginProvider.name === LOGIN_PROVIDERS.SAML_SSO) {
+			this.loginWithSaml();
+		}
+	}
 	setUserData(data: any, rememberMe: boolean): void {
-		this.currentUser.setUserData(data, rememberMe);
+		this.currentUserService.setUserData(data, rememberMe);
 		this.authService.onLoginPassed(this.returnUrl);
 	}
 
@@ -443,6 +509,24 @@ export class LoginComponent implements OnInit, OnDestroy {
 						});
 					});
 				});
+		});
+	}
+
+	loginWithUaePass(): void {
+		if (this.uaePassLoginProvider) {
+			window.location.href = `${
+				this.uaePassLoginProvider.required_fields?.url
+			}/idshub/authorize?response_type=code&client_id=${
+				this.uaePassLoginProvider.required_fields?.client_id
+			}&scope=urn:uae:digitalid:profile:general&state=HnlHOJTkTb66Y5H&redirect_uri=${
+				window.location.origin + getAlpha()
+			}/auth/uae-pass&acr_values=urn:safelayer:tws:policies:authentication:level:low&ui_locales=${this.currentUserService.getCurrentLanguage()}`;
+		}
+	}
+
+	loginWithSaml(): void {
+		this.authService.getSamlLoginUrl().subscribe((url: { login_url: string }) => {
+			window.location.href = url.login_url;
 		});
 	}
 }

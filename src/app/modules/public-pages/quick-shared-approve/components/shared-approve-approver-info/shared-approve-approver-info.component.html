@@ -1,21 +1,25 @@
-<div class="border">
-	<div class="p-3 border-bottom">
-		<h3 class="fs-18">{{ 'talent_acquisition.approval_status' | translate }}</h3>
-	</div>
-	<div *ngFor="let approverStatus of approversStatus; let i = index">
-		<div class="d-flex p-3 justify-content-between border-bottom">
-			<div>
-				<h2 class="fs-16 text-heading mb-0">{{ 'man_power_plan.approver' | translate }} {{ i + 1 }}</h2>
-				<span class="fs-14">{{ approverStatus.apprverName }}</span>
+<div class="position-sticky approval-container text-left">
+	<hyr-primary-card-wrapper [withPadding]="false">
+		<ng-template #headerTemplate>
+			<h3 class="fs-18 mb-0">{{ 'talent_acquisition.approval_status' | translate }}</h3>
+		</ng-template>
+		<ng-template #itemTemplate>
+			<div *ngFor="let approverStatus of approversStatus; let i = index; let isLast = last">
+				<div [ngClass]="isLast ? '' : 'border-bottom'" class="d-flex p-3 justify-content-between">
+					<div>
+						<h2 class="fs-16 text-heading mb-0">{{ 'man_power_plan.approver' | translate }} {{ i + 1 }}</h2>
+						<span class="fs-14">{{ approverStatus.apprverName }}</span>
+					</div>
+					<div
+						[ngClass]="{
+							'text-warning': approverStatus.status === pendingStatusTranslations,
+							'text-success': approverStatus.status === doneStatusTranslations
+						}"
+					>
+						{{ 'others.' + approverStatus.status | translate }}
+					</div>
+				</div>
 			</div>
-			<div
-				[ngClass]="{
-					'text-warning': approverStatus.status === pendingStatusTranslations,
-					'text-success': approverStatus.status === doneStatusTranslations
-				}"
-			>
-				{{ 'others.' + approverStatus.status | translate }}
-			</div>
-		</div>
-	</div>
+		</ng-template>
+	</hyr-primary-card-wrapper>
 </div>

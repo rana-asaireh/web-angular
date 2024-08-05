@@ -13,3 +13,12 @@ export const INVIEWS_INVITATION_STATUS = {
 	WITHDRAWED: 'withdrawed',
 	INVITED: 'invited',
 };
+export const CULTURE_FITS = [
+	'competition',
+	'attention_for_detail',
+	'innovation',
+	'outcome_orientation',
+	'stability',
+	'supportiveness',
+	'team_orientation',
+];

@@ -1,6 +1,10 @@
-<a *ngIf="clickable && clickable !== 'false'" href="/" class="d-flex">
-	<img [src]="logoFullPath" />
-</a>
-<span *ngIf="!clickable || clickable === 'false'" class="d-flex">
-	<img [src]="logoFullPath" />
-</span>
+<ng-container *ngIf="!failedToLoadImage && logoFullPath; else defaultProfileIcon">
+	<a (click)="navigate($event, clickable)" class="d-flex">
+		<img [src]="logoFullPath" (error)="failedToLoadImage = true" alt="logo" />
+	</a>
+</ng-container>
+<ng-template #defaultProfileIcon>
+	<a (click)="navigate($event, clickable)">
+		<i class="ri-building-4-line fs-29 default-icon d-flex px-lg-3 align-items-center justify-content-center"></i>
+	</a>
+</ng-template>

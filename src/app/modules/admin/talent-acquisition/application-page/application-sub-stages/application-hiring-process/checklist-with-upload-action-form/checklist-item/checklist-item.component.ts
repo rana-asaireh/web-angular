@@ -37,7 +37,7 @@ import { IntegrationsService } from '@shared/services/integrations/integrations.
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { ADMIN_ROLES, FIXED_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { IN_CHARGE, USER_TYPES } from '@shared/constants/users';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+
 import {
 	BAYANATI_GRADE,
 	DROPDOWN_VALUES,
@@ -49,6 +49,8 @@ import {
 import { CHECKLIST_STATUS, CHECKLIST_STATUS_CODE } from '@shared/constants/stages';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { ChecklistItemApproversModalComponent } from './checklist-item-approvers-modal/checklist-item-approvers-modal.component';
+import { DEFAULT_DATE_TIME_FORMAT } from '@shared/constants/general';
+import { ModalComponent } from '@shared/components/modal/modal.component';
 
 @Component({
 	selector: 'hyr-checklist-item',
@@ -103,6 +105,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	};
 	isLoading = false;
 	haveApprovers = false;
+	DEFAULT_DATE_TIME_FORMAT = DEFAULT_DATE_TIME_FORMAT;
 	isSuperAdmin = false;
 	isSiteEmployer = false;
 
@@ -332,7 +335,6 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			.subscribe(() => {
 				this.toastService.show(this.translateService.instant('talent_acquisition.action_done_successfully'), {
 					classname: 'bg-success text-light',
-					delay: TOAST_DEFAULT_DELAY,
 				});
 				this.checklistItemUpdated.emit();
 				this.documentUpdated.emit({ count: 1, type: 'updateCounter' });
@@ -365,7 +367,6 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				),
 				{
 					classname: 'bg-success text-light',
-					delay: TOAST_DEFAULT_DELAY,
 				},
 			);
 			this.checklistItemUpdated.emit();
@@ -866,7 +867,6 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			if (label && this.formGroup?.value[`${label}`] === '') {
 				this.toastService.show(this.translateService.instant('talent_acquisition.please_fill_the_item_first'), {
 					classname: 'bg-danger text-light',
-					delay: TOAST_DEFAULT_DELAY,
 				});
 				return;
 			}
@@ -926,7 +926,6 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			.subscribe(() => {
 				this.toastService.show(this.translateService.instant('talent_acquisition.action_done_successfully'), {
 					classname: 'bg-success text-light',
-					delay: TOAST_DEFAULT_DELAY,
 				});
 				this.checklistItemUpdated.emit();
 				this.isLoading = false;
@@ -961,7 +960,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	}
 
 	openVisaDetailsModal(visa: VisaManagementItemGetModel): void {
-		const modal = this.modalService.open(VisaDetailsComponent);
+		const modal = this.modalService.open(VisaDetailsComponent, { centered: true });
 		modal.componentInstance.visa = visa;
 		modal.result
 			.then(
@@ -975,6 +974,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	openDynamicDocumentModal(): void {
 		const modal = this.modalService.open(DynamicDocumentModalComponent, {
 			size: 'xl',
+			centered: true,
 		});
 		modal.componentInstance.readOnly = !this.isEnabledChecklistItem();
 		modal.componentInstance.application = this.application;
@@ -1049,5 +1049,12 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	showApprovers() {
 		const modal = this.modalService.open(ChecklistItemApproversModalComponent, { centered: true });
 		modal.componentInstance.approvers = this.item.can_confirm || [];
+	}
+
+	openReasonModal(): void {
+		const modalReference = this.modalService.open(ModalComponent);
+		modalReference.componentInstance.isSubmitButtonShown = false;
+		modalReference.componentInstance.header = 'talent_acquisition.reason_v2';
+		modalReference.componentInstance.body = this.getReason();
 	}
 }

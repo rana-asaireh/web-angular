@@ -1,0 +1,8 @@
+@import 'variables.scss';
+.rounded-top {
+	border-radius: $border-radius-md $border-radius-md 0 0;
+}
+
+.rounded-bottom {
+	border-radius: 0 0 $border-radius-md $border-radius-md;
+}

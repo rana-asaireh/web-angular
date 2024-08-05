@@ -13,11 +13,6 @@ export const DEFAULT_EVALUATION_FORM_SCORE = 100;
 export const ALL_OPTIONS_ID = '000000000000000000000000';
 export const TOAST_DEFAULT_DELAY = 5000;
 export const REDIRECT_AFTER_TIME = 1000;
-export const SALARY_TO_BE_OFFERED = 'salary_to_be_offered';
-export const SUPPRESS_ERRORS_FLAG = 'suppressErrors';
-export const INACTIVE_INVIEWS_ACCOUNT = 'LOGOUT_USER_BECAUSE_INACTIVE';
-export const COMPOSITE = 'composite';
-export const ANALYTICS_BARS_DEFAULT_LIMIT = 5;
 export const DEBOUNCE_TIME = 400;
 export const NUMBER_ROUND_2_DIGITS = '1.2-2';
 export const PX_TO_CM = 0.026458;
@@ -56,7 +51,18 @@ export const SALARY_BENEFITS_VALUES = {
 	FREE_TEXT: 3,
 	COMBINED: 4,
 };
+export const SALARY_BENEFITS = {
+	1: 'percentage',
+	2: 'amount',
+	3: 'free_text',
+	4: 'combined',
+};
 
+export const SALARY_TO_BE_OFFERED = 'salary_to_be_offered';
+export const SUPPRESS_ERRORS_FLAG = 'suppressErrors';
+export const INACTIVE_INVIEWS_ACCOUNT = 'LOGOUT_USER_BECAUSE_INACTIVE';
+export const COMPOSITE = 'composite';
+export const ANALYTICS_BARS_DEFAULT_LIMIT = 5;
 export const HIDDEN_FIELDS = {
 	NATIONALITY: 'nationality',
 	NATIONALITIES: 'nationalities',
@@ -94,6 +100,13 @@ export const TIME_ZONES: TimeZones = {
 	'America/New_York': -5,
 	'Asia/Kolkata': '5:30',
 	'Asia/Seoul': 9,
+	'America/Mexico_City': -6,
+	'Africa/Algiers': 1,
+	'Asia/Qatar': 3,
+	'Asia/Muscat': 4,
+	'Asia/Bangkok': 7,
+	'Asia/Jakarta': 7,
+	'Asia/Singapore': 8,
 };
 
 export const SERVICE_PROVIDER_GROUPS = {
@@ -107,7 +120,18 @@ export const INPUT_ACTION = {
 	CREATE: 'create',
 	UPDATE: 'update',
 };
-
+export const SOCIAL_MEDIA_REGEX = {
+	FACEBOOK: /^(https?:\/\/)?(www\.)?facebook\.com\/[a-zA-Z0-9._-]+\/?$/,
+	LINKEDIN: /^(https?:\/\/)?(www\.)?linkedin\.com\/(in|company)\/[a-zA-Z0-9._-]+\/?$/,
+	SKYPE: /^https:\/\/join\.skype\.com\/invite\/[a-zA-Z0-9_.-]{5,31}$/,
+	TWITTER: /^(https?:\/\/)?(www\.)?twitter\.com\/[a-zA-Z0-9_]+\/?$/,
+};
+export const NATIONAL_ID_REGEX = (nationalIdLength: string) => new RegExp('^[a-zA-Z0-9\\-]{' + nationalIdLength + '}$');
+export const NATIONAL_ID_WITHOUT_MIN_REGEX = () => new RegExp('^[a-zA-Z0-9\\-]*$');
+export const PASSWORD_STRENGTH_REGEX = /(?=.*\d)(?=.*[A-Z])(?=.*[a-z])(?=.*[^A-Za-z0-9])/;
+export const URL_REGEX = /(?:(?:https?|ftp|file):\/\/|www\.|ftp\.)(?:\([-A-Z0-9+&@#\/%=~_|$?!:,.]*\)|[-A-Z0-9+&@#\/%=~_|$?!:,.])*(?:\([-A-Z0-9+&@#\/%=~_|$?!:,.]*\)|[A-Z0-9+&@#\/%=~_|$])/i;
+export const WILD_REGEX = /.*/;
+export const DATE_REGEX = /^[a-zA-Z]{3}, [a-zA-Z]{3} \d{1,2}, \d{4}$/;
 export const APPLICATION_PROCESS_LOGS_COMMENT_TYPE = {
 	UPLOADED_DOCUMENT: 'Uploaded document',
 	ACCEPT_OFFER: 'accept-offer',
@@ -153,6 +177,7 @@ export const SHARED_ITEM_STATUS = {
 	ACCEPTED: 1,
 	PENDING: 2,
 	WAITING: 3,
+	SKIPPED: 5,
 };
 
 export const STATUS = {
@@ -187,6 +212,32 @@ export enum JOB_OFFER_LINK_TYPES {
 	SHARE_WITH_CANDIDATE = 'Share With Candidate',
 }
 
+export enum EXTERNAL_PAGES_CONSTANTS {
+	PASSWORD = 'password',
+	MULTI_FACTOR = 'multi_factor_code',
+}
+
+export const SVG_PATH = {
+	ZOOM: 'assets/svg/zoom-meet.svg',
+	MICROSOFT_TEAMS: 'assets/svg/microsoft-teams.svg',
+	GOOGLE_MEET: 'assets/svg/google-meet.svg',
+	WEBEX: 'assets/images/meeting-links-logo/webex-logo.png',
+	GOOGLE_MAPS: 'assets/svg/map.svg',
+};
+
+export const INTERVIEW_TYPES = {
+	UPCOMING: 'upcoming',
+	SCHEDULED: 'scheduled',
+	COMPLETED: 'completed',
+	CANCELLED: 'cancelled',
+};
+
+export const MODAL_TYPE = {
+	INFO: 'info',
+	DANGER: 'danger',
+	SUBMIT: 'submit',
+};
+
 export const EVALUATION_TYPE = {
 	EVALUATION_FORM: 'evaluation_form',
 	SURVEY_FORM: 'survey_form',
@@ -216,4 +267,43 @@ export const JOB_APPLICATION_NAVIGATION = {
 
 export const REMINDER_CATEGORY = {
 	GENERAL: 'General',
+};
+
+export const BREAK_POINTS = {
+	sm: 576,
+	md: 768,
+	lg: 992,
+};
+
+export const PROFILE_SOCIAL_MEDIA = {
+	FACEBOOK: { key: 'facebook_url', icon: 'icomoon-facebook' },
+	LINKEDIN: { key: 'linkedin_url', icon: 'icomoon-linkedin2' },
+	TWITTER: { key: 'twitter_url', icon: 'icomoon-twitter-x' },
+	SKYPE: { key: 'skype_id', icon: 'icomoon-skype' },
+};
+
+export const LAZY_LOADING_SECTION = 'lazy-loading-section';
+export type breakPoints = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'xxl';
+export const NOT_AVAILABLE = 'N/A';
+export const DEFAULT_DATE_FORMAT = 'd MMMM, y';
+export const DEFAULT_TIME_FORMAT = 'hh:mm a';
+export const DEFAULT_DATE_TIME_FORMAT = DEFAULT_DATE_FORMAT + ' ' + DEFAULT_TIME_FORMAT;
+export type ORG_STRUCTURE_SHOW_AS_OPTIONS = 'list' | 'withCommas';
+export const FORM_STATUS = {
+	INVALID: 'INVALID',
+	VALID: 'VALID',
+};
+
+export const FIELD_CUSTOMIZATION_TYPES: {
+	'add-job': string;
+	'suggest-job': string;
+	'all-job': string;
+	'my-job': string;
+	cv: string;
+} = {
+	'add-job': 'add_job',
+	'suggest-job': 'suggest_job',
+	'all-job': 'all_job',
+	'my-job': 'my_job',
+	cv: 'upload_cv',
 };

@@ -1,7 +1,9 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Approver } from '@shared/models/stages.model';
 import { CHECKLIST_STATUS_CODE } from '@shared/constants/stages';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
+import { ModalComponent } from '@shared/components/modal/modal.component';
 
 @Component({
 	selector: 'hyr-checklist-item-approvers-modal',
@@ -12,9 +14,12 @@ export class ChecklistItemApproversModalComponent implements OnInit {
 	@Input() approvers: Approver[] = [];
 	generatedApprovers: Approver[] = [];
 	CHECKLIST_STATUS_CODE = CHECKLIST_STATUS_CODE;
-
-	constructor(public activeModal: NgbActiveModal) {}
-
+	modalSchema: ModalWrapper = {
+		title: 'talent_acquisition.approvers',
+		isSubmitButtonShown: false,
+		closeLabel: 'others.cancel',
+	};
+	constructor(public activeModal: NgbActiveModal, private modalService: NgbModal) {}
 	ngOnInit(): void {
 		this.generateApprovers();
 	}
@@ -28,5 +33,12 @@ export class ChecklistItemApproversModalComponent implements OnInit {
 			}
 		}
 		this.generatedApprovers = [...newApprovers];
+	}
+
+	openReasonModal({ reason }: { reason: string }): void {
+		const modalReference = this.modalService.open(ModalComponent);
+		modalReference.componentInstance.isSubmitButtonShown = false;
+		modalReference.componentInstance.header = 'talent_acquisition.reason_v2';
+		modalReference.componentInstance.body = reason;
 	}
 }

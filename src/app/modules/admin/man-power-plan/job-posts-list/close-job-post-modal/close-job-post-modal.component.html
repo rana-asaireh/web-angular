@@ -1,25 +1,21 @@
-<div class="modal-header">
-	<h6 class="modal-title w-100 fs-15 font-weight-bold gray-text-600 mb-3 text-center">
-		{{ 'man_power_plan.close_job_post_confirmation' | translate }}
-	</h6>
-</div>
-<div class="modal-body">
-	<div class="form-group">
-		<hyr-form-input [input]="sendEmail" [form]="formGroup"></hyr-form-input>
-	</div>
-	<div class="mt-2 px-2 fs-13 text-warning">
-		{{ 'man_power_plan.note' | translate }}:<span class="ml-1">{{
-			'man_power_plan.close_job_post_hint' | translate
-		}}</span>
-	</div>
-</div>
-<div class="modal-footer d-flex justify-content-center">
-	<hyr-button
-		type="button"
-		classes="btn-outline-primary"
-		label="others.close"
-		(clicked)="modal.dismiss()"
-		ngbAutofocus
-	></hyr-button>
-	<hyr-button type="button" classes="btn-primary" label="others.ok" (clicked)="closeJobPost()"></hyr-button>
-</div>
+<hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="closeJobPost()">
+	<ng-template #itemTemplate>
+		<hyr-dynamic-input-painter
+			[inputData]="preventMoveToUnsuccessfulStageCheckbox"
+			[formGroup]="formGroup"
+			(checkboxUpdated)="updateCheckboxValue($event)"
+		></hyr-dynamic-input-painter>
+		<div class="mt-2 fs-13 text-warning" *ngIf="!this.formGroup.value?.move_to_unsuccessful_stage">
+			{{ 'man_power_plan.note' | translate }}:<span class="ml-1">{{
+				'man_power_plan.close_job_post_hint' | translate
+			}}</span>
+		</div>
+		<div class="mt-2">
+			<hyr-dynamic-input-painter
+				[inputData]="sendEmail"
+				[formGroup]="formGroup"
+				(checkboxUpdated)="updateCheckboxValue($event)"
+			></hyr-dynamic-input-painter>
+		</div>
+	</ng-template>
+</hyr-modal-wrapper>

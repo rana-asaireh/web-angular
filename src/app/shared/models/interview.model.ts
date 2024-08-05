@@ -4,12 +4,14 @@ import { PaginatedResponse } from '@shared/models/paginated.model';
 import { Admin } from './admin.model';
 import { LocationGetModel } from './locations.model';
 import { Evaluation } from './evaluation.model';
+import { CreatedBy } from './created-by.model';
 export interface OnlineMeeting {
 	_id: string;
 	link: string;
 	passcode: string;
 	created_at: Date;
 	updated_at: Date;
+	type: string;
 }
 
 export interface Response {
@@ -89,12 +91,7 @@ export interface InterviewGETModel {
 	slots: Slot[];
 	created_at: string;
 	jobseeker: JobSeeker;
-	created_by: {
-		_id: string;
-		first_name: string;
-		middle_name: string;
-		last_name: string;
-	};
+	created_by: CreatedBy;
 	reschedule_suggestions: SuggestedDate;
 	evaluation: Evaluation[];
 	active: boolean;
@@ -102,8 +99,21 @@ export interface InterviewGETModel {
 	approvers: InterviewApprover[];
 	shared_with_approvers: boolean;
 	evaluation_version?: { by: string; version: number }[];
+	reminder?: string;
+	updated_at?: string;
 }
 
+export interface InterviewActions {
+	key: string;
+	label: string;
+	icon: string;
+	conditions: boolean;
+	disabled: boolean;
+	color?: string;
+	popover?: boolean;
+	withText?: boolean;
+}
+[] = [];
 export interface RescheduleInterviewBody {
 	dates: Date[];
 	timeszone: string;
@@ -113,6 +123,7 @@ export interface RescheduleInterviewBody {
 export interface InterviewGETModelPaginated extends PaginatedResponse {
 	docs: InterviewGETModel[];
 }
+export type interviewType = 'upcoming' | 'scheduled' | 'completed' | 'cancelled';
 
 export interface SuggestedDate {
 	status?: number;
@@ -123,3 +134,21 @@ export interface SuggestedDate {
 	_id: string;
 	reason?: string;
 }
+
+export interface InterviewerPayload {
+	evaluation_form: string;
+	interviewer: string;
+	listener: boolean;
+}
+export type InterviewerSuggestedDate = { date: Date; timezone: string };
+type interviewerSuggestedDatesItem = {
+	interviewer: Admin;
+	status: number;
+	suggested_dates: InterviewerSuggestedDate[];
+	listener: boolean;
+	evaluation_form: {
+		_id: string;
+		name: string;
+	};
+};
+export type interviewerSuggestedDatesList = interviewerSuggestedDatesItem[];

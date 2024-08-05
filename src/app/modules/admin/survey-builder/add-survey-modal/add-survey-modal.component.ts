@@ -11,9 +11,10 @@ import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dro
 import { Applicant } from '@shared/models/applicant';
 import { Stage, ActionCategory, CheckListItem } from '@shared/models/stages.model';
 import { SURVEY_USER_ROLES_OPTIONS } from '@shared/constants/roles';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { IN_CHARGE } from '@shared/constants/users';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
 	selector: 'hyr-add-survey-modal',
@@ -23,6 +24,11 @@ import { IN_CHARGE } from '@shared/constants/users';
 export class AddSurveyModalComponent implements OnInit, OnChanges {
 	@Input() application!: Applicant;
 	@Output() closeModal = new EventEmitter<any>();
+	modalSchema: ModalWrapper = {
+		title: 'talent_acquisition.add_surveys',
+		submitLabel: 'others.submit',
+		closeLabel: 'others.cancel',
+	};
 	formArrays: FormArray = new FormArray([]);
 	surveyInputs: DynamicInput[] = [];
 	userRolesInputs: DynamicInput[] = [];
@@ -35,30 +41,24 @@ export class AddSurveyModalComponent implements OnInit, OnChanges {
 	isApplicationHasOnboardingOfficer = false;
 	userRolesInput: DynamicInput = {
 		key: 'userRoles',
-		label: 'User Roles',
+		label: 'talent_acquisition.user_roles',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		options: [],
 		validations: {
 			exists: true,
-		},
-		config: {
-			hideTopLabel: true,
-			classes: 'w-100',
 		},
 	};
 	surveyInput: DynamicInput = {
 		key: 'survey',
-		label: 'Survey Name',
+		label: 'talent_acquisition.survey_name',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		options: [],
 		validations: {
 			exists: true,
 		},
-		config: {
-			hideTopLabel: true,
-			classes: 'w-100',
-		},
 	};
+	isLoading = false;
+
 	constructor(
 		private translateService: TranslateService,
 		private toastService: ToastService,
@@ -142,6 +142,7 @@ export class AddSurveyModalComponent implements OnInit, OnChanges {
 		this.userRolesInput.options = this.userRolesOptions;
 		this.surveyInput.options = this.surveyOptions;
 		this.formReady = true;
+		this.addSurvey();
 	}
 
 	loadSurveys(params = {}): Observable<Surveys> {
@@ -157,7 +158,6 @@ export class AddSurveyModalComponent implements OnInit, OnChanges {
 		if (this.surveyInputs.length === this.userRolesOptions.length) {
 			this.toastService.show(this.translateService.instant('talent_acquisition.cant_add_more'), {
 				classname: 'bg-danger text-light',
-				delay: TOAST_DEFAULT_DELAY,
 			});
 			return;
 		}
@@ -193,7 +193,6 @@ export class AddSurveyModalComponent implements OnInit, OnChanges {
 			event.input.options = options;
 		});
 	}
-
 	onSubmit(): void {
 		this.formArrays.markAllAsTouched();
 		const surveyData = { application_id: this.application._id, data: {} };
@@ -203,18 +202,23 @@ export class AddSurveyModalComponent implements OnInit, OnChanges {
 		if (!this.formArrays.value.length) {
 			this.toastService.show(this.translateService.instant('settings.survey.submit_survey_error'), {
 				classname: 'bg-danger text-light',
-				delay: TOAST_DEFAULT_DELAY,
 			});
 			return;
 		}
 		if (this.formArrays.valid) {
-			this.surveyService.sendSurvey(surveyData).subscribe(data => {
-				this.toastService.show(this.translateService.instant('settings.survey.surveys_sent_successfully'), {
-					classname: 'bg-success text-light',
-					delay: TOAST_DEFAULT_DELAY,
-				});
-				this.modalService.dismissAll(data);
-			});
+			this.isLoading = true;
+			this.surveyService.sendSurvey(surveyData).subscribe(
+				data => {
+					this.toastService.show(this.translateService.instant('settings.survey.surveys_sent_successfully'), {
+						classname: 'bg-success text-light',
+					});
+					this.modalService.dismissAll(data);
+					this.isLoading = false;
+				},
+				() => {
+					this.isLoading = false;
+				},
+			);
 		}
 	}
 }

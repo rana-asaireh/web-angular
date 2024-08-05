@@ -28,7 +28,7 @@ export class JobPostImportComponent implements OnInit {
 	}
 
 	downloadBulkJobPostTemplate(): void {
-		this.modalService.open(OrgStructeSelectionModalComponent).result.then(
+		this.modalService.open(OrgStructeSelectionModalComponent, { centered: true }).result.then(
 			selectedOrgStructId => {
 				this.jobPostListService
 					.getBulkJobPostTemplate({ org_structure: selectedOrgStructId })
@@ -44,7 +44,7 @@ export class JobPostImportComponent implements OnInit {
 	}
 
 	openJobPostImportModal(): void {
-		this.modalService.open(JobPostImportModalComponent).result.then(
+		this.modalService.open(JobPostImportModalComponent, { centered: true }).result.then(
 			() => {
 				setTimeout(() => {
 					this.importedJobs.emit();

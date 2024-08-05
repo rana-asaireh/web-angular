@@ -82,6 +82,7 @@ export interface JobSeeker {
 	date_of_birth: Date;
 	mobile_number: string;
 	expected_monthly_salary: number;
+	expected_monthly_salary_to_sys_currency: number;
 	ex_employee: boolean;
 	prior_work_experience: boolean;
 	confirmed: boolean;
@@ -167,6 +168,7 @@ export interface CurrentStage {
 	inviews_job: string;
 	by: string;
 	at: Date;
+	stage_clone: Stage;
 }
 
 export interface Stage2 {
@@ -222,7 +224,7 @@ export interface Applicant {
 	by?: any[];
 	uploaded_by?: UploadedBy;
 	rank?: number;
-	questionnaire: JobQuestionsGroup;
+	questionnaires: JobQuestionsGroup[];
 	selected?: boolean;
 	interview_slot?: Slot | string;
 	interview?: { _id: string; interviewers: InterviewerInfo[] };
@@ -242,6 +244,8 @@ export interface Applicant {
 	matching_score?: number;
 	next_application?: string;
 	previous_application?: string;
+	interviews?: InterviewGETModel[];
+	documents?: ApplicantDocument[];
 }
 
 export interface UploadedBy {
@@ -343,6 +347,15 @@ export interface InterviewerInfo {
 		type: string;
 		full_name: string;
 	};
+}
+
+export interface sharedApplication {
+	reason: string;
+	accepted?: boolean;
+	by?: string;
+	at: string;
+	stage: string;
+	shared_at: string;
 }
 
 export interface SharedStatus {

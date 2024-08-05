@@ -1,6 +1,13 @@
-.scroll {
-	height: 300px;
-	overflow-y: scroll;
+.scrollable-container {
+	max-height: 30vh;
+}
+
+.icon-container {
+	width: 40px;
+}
+
+.material-icons {
+	direction: ltr;
 }
 
 .icon-container {

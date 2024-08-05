@@ -1,36 +1,67 @@
-<div class="text-headings fs-14 h-100">
-	<h6 class="mb-3 fs-16">{{ 'man_power_plan.details' | translate }}</h6>
-	<div *ngFor="let level of levels">
-		<div class="row" *ngIf="level.unitsStr">
-			<span class="col-sm-6 text-headings text-capitalize fs-14">{{ level.name }}</span>
-			<span class="col-sm-6 text-body fs-14">{{ level.unitsStr }}</span>
+<div class="status float-right">
+	<hyr-job-post-pretty-status
+		[status]="status"
+		[reason]="this.jobPost?.latest_status?.reason"
+	></hyr-job-post-pretty-status>
+</div>
+
+<div class="d-flex flex-column text-left">
+	<hyr-job-post-number [jobPostNumber]="jobPost?.job_post_number"></hyr-job-post-number>
+	<div class="font-weight-bolder fs-24 pr-5 text-wrap">
+		{{ jobPost.basic_details.title }}
+	</div>
+	<div class="title-separator my-2"></div>
+	<div class="py-2" *ngIf="jobPost.created_at">
+		<span class="text-capitalize text-heading font-weight-bolder fs-16">
+			{{ 'man_power_plan.date_created' | translate }}
+		</span>
+		<div class="d-flex fs-14">
+			<span class="text-color"
+				><hyr-date [date]="jobPost.created_at" formatType="date"></hyr-date>
+				{{ 'others.by' | translate }} &nbsp;
+			</span>
+			<span class="text-primary"> {{ jobPost?.created_by?.full_name }}</span>
 		</div>
 	</div>
-
-	<div class="row">
-		<span class="col-sm-6 text-headings text-capitalize fs-14">{{
-			'man_power_plan.date_created' | translate
-		}}</span>
-		<span class="col-sm-6 text-body fs-14">:{{ jobPost.created_at | localizedDate: 'd MMMM, y' }}</span>
+	<div class="py-2 fs-14">
+		<span class="text-capitalize text-heading font-weight-bolder fs-16">
+			{{ 'man_power_plan.date_requested' | translate }}
+		</span>
+		<div class="text-color" *ngIf="jobPost.requisition_date; else notRequested">
+			<hyr-date [date]="jobPost.publishing_date" formatType="date"></hyr-date>
+		</div>
+		<ng-template #notRequested
+			><div class="text-danger mt-1">{{ 'man_power_plan.job_not_requested' | translate }}</div>
+		</ng-template>
 	</div>
-	<div class="row" *ngIf="jobPost.requisition_date">
-		<span class="col-sm-6 text-headings text-capitalize fs-14">{{
-			'man_power_plan.date_requested' | translate
-		}}</span>
-		<span class="col-sm-6 text-body col-sm-6 fs-14"
-			>:{{ jobPost.requisition_date | localizedDate: 'd MMMM, y' }}</span
-		>
+	<div class="py-2 fs-14">
+		<span class="text-capitalize text-heading font-weight-bolder fs-16">
+			{{ 'man_power_plan.date_published' | translate }}
+		</span>
+		<div class="text-color" *ngIf="jobPost.publishing_date; else notPublished">
+			<hyr-date [date]="jobPost.publishing_date" formatType="date"></hyr-date>
+		</div>
+		<ng-template #notPublished
+			><div class="text-danger mt-1">{{ 'man_power_plan.job_not_published' | translate }}</div>
+		</ng-template>
 	</div>
-	<div class="row" *ngIf="jobPost.publishing_date">
-		<span class="col-sm-6 text-headings text-capitalize fs-14">{{
-			'man_power_plan.date_published' | translate
-		}}</span>
-		<span class="col-sm-6 text-body col-sm-6 fs-14"
-			>:{{ jobPost.publishing_date | localizedDate: 'd MMMM, y' }}</span
-		>
+	<div *ngIf="jobPost.created_at || jobPost.basic_details.title" class="border-bottom p-2"></div>
+	<div *ngIf="levels.length" class="text-capitalize text-heading font-weight-bolder fs-16 pt-4 mb-2">
+		{{ 'man_power_plan.org_structure_levels' | translate }}
 	</div>
-	<div class="row" *ngIf="jobPost.closing_date">
-		<span class="col-sm-6 text-headings text-capitalize fs-14">{{ 'man_power_plan.date_closed' | translate }}</span>
-		<span class="col-sm-6 text-body col-sm-6 fs-14">:{{ jobPost.closing_date | localizedDate: 'd MMMM, y' }}</span>
+	<!-- <hyr-secondary-stepper
+		*ngIf="levels.length"
+		[steps]="levels"
+		[title]="'talent_acquisition.level'"
+	></hyr-secondary-stepper> -->
+	<div class="my-3 border-bottom">
+		<hyr-org-structure-info [jobPost]="jobPost" [lang]="currentUserLanguage"></hyr-org-structure-info>
+	</div>
+	<div class="mt-2 fit-width-content">
+		<hyr-job-approvers-section
+			[showApproversComponent]="true"
+			alignment="justify-content-start"
+			[jobPost]="jobPost"
+		></hyr-job-approvers-section>
 	</div>
 </div>

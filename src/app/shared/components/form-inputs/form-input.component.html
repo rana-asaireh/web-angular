@@ -1,11 +1,16 @@
-<div class="form-inputs-container" [ngClass]="input?.config?.inputClasses" *ngIf="input">
-	<label [attr.for]="input.key" [ngClass]="input?.config?.labelSize" *ngIf="!input?.config?.hideTopLabel">
+<div class="form-inputs-container text-left" *ngIf="input">
+	<label
+		[attr.for]="input.key"
+		[ngClass]="[
+			input?.config?.labelSize ? input?.config?.labelSize : '',
+			input?.config?.boldLabel ? 'font-weight-bolder' : ''
+		]"
+		*ngIf="!input?.config?.hideTopLabel"
+	>
 		<span *ngIf="input?.config?.translationsPrefix">
-			{{ input?.config?.translationsPrefix + '.' + getInputLabel() | translate }}
-		</span>
-		<span *ngIf="!input?.config?.translationsPrefix">
-			{{ getInputLabel() | translate }}
-		</span>
+			{{ input?.config?.translationsPrefix + '.' + getInputLabel() | translate }}</span
+		>
+		<span *ngIf="!input?.config?.translationsPrefix"> {{ getInputLabel() | translate }}</span>
 		<span *ngIf="input['subLabel']" class="text-body">({{ input['subLabel'] | translate }})</span>
 		<span
 			*ngIf="
@@ -19,6 +24,7 @@
 			{{ input?.config?.description | translate }}
 		</div>
 	</label>
+
 	<div [ngSwitch]="input.controlType">
 		<!-- normal text input
 		     accept any input type[text, email, number] by providing input schema
@@ -30,11 +36,11 @@
 			<div class="input-group-prepend p-0" *ngIf="input?.config?.prefix">
 				<span
 					class="input-group-text text-gray border-gray-light"
-					[ngClass]="document.dir === 'rtl' ? 'rounded-left-0' : 'rounded-right-0'"
+					[ngClass]="[document.dir === 'rtl' ? 'rounded-left-0' : ' rounded-right-0']"
 					>{{ input?.config?.prefix }}</span
 				>
 			</div>
-			<div [ngClass]="[input?.config?.prefix ? 'p-0 flex-grow-1 ' : '']">
+			<div [ngClass]="[input?.config?.prefix ? 'p-0 flex-grow-1' : '']">
 				<hyr-text-box
 					[controlName]="controlName"
 					[fGroupName]="fGroupName"
@@ -44,6 +50,8 @@
 					(inputChange)="textBoxInputChange($event)"
 					(inputBlur)="textBoxInputBlur($event)"
 					[keyReference]="keyReference"
+					(inputKeypress)="inputKeypress.emit($event)"
+					[size]="size"
 				>
 				</hyr-text-box>
 			</div>
@@ -57,6 +65,7 @@
 			*ngSwitchCase="CONTROLLER_TYPES.DROPDOWN"
 			[input]="input"
 			[form]="form"
+			[size]="size"
 			[controlName]="controlName"
 			(dropdownSearch)="onSearchDropDown($event)"
 			(dropdownChanged)="dropdownChanged.emit($event)"
@@ -86,6 +95,7 @@
 			[input]="input"
 			[form]="form"
 			(inputUpdated)="radioInputUpdated($event)"
+			[block]="block"
 		>
 		</hyr-radio>
 
@@ -96,6 +106,7 @@
 			[disabled]="datepickerDisabled"
 			(dateSelected)="dateInputUpdated($event)"
 			(inputUpdated)="datepickerInputUpdated($event)"
+			[size]="size"
 		>
 		</hyr-datepicker>
 
@@ -121,6 +132,7 @@
 			[fGroupName]="fGroupName"
 			(inputIncremented)="counterInputIncremented()"
 			(inputDecremented)="counterInputDecremented()"
+			[size]="size"
 		>
 		</hyr-counter>
 
@@ -154,15 +166,14 @@
 	</div>
 
 	<!-- Hint message -->
-	<div *ngIf="this.input.config?.custom_hint" class=".text-secondary fs-11 mt-1">
+	<div *ngIf="this.input.config?.custom_hint" class="text-secondary fs-11 mt-1">
 		{{ this.input.config?.custom_hint | translate }} {{ this.input.config?.custom_hint_variable }}
 	</div>
 	<!--Validation messages-->
-	<div class="text-danger fs-11 text-lowercase capitalize-first-letter mt-1" *ngIf="!input.config?.isReadOnly">
-		<!--<div *ngIf="!isFormValid && (form.dirty || form.touched)">Form Invalid</div>-->
+	<div *ngIf="!input.config?.isDisabled" class="fs-11">
 		<div
 			*ngIf="field?.touched && form!.controls[controlName ? controlName : input.key]?.errors?.pattern"
-			class="my-1"
+			class="invalid-feedback"
 		>
 			<div
 				class="capitalize-first-letter"
@@ -185,13 +196,13 @@
 		</div>
 		<div
 			*ngIf="field?.touched && form!.controls[controlName ? controlName : input.key]?.errors?.required"
-			class="my-1 capitalize-first-letter"
+			class="invalid-feedback"
 		>
 			{{ 'validation.is_required' | translate }}
 		</div>
 		<div
 			*ngIf="field?.touched && form!.controls[controlName ? controlName : input.key]?.errors?.maxlength"
-			class="my-1 capitalize-first-letter"
+			class="invalid-feedback"
 		>
 			{{
 				input?.config?.translationsPrefix
@@ -202,7 +213,7 @@
 		</div>
 		<div
 			*ngIf="field?.touched && form!.controls[controlName ? controlName : input.key]?.errors?.minlength"
-			class="my-1 capitalize-first-letter"
+			class="invalid-feedback"
 		>
 			{{
 				input?.config?.translationsPrefix
@@ -216,29 +227,40 @@
 				(form.dirty || form.touched) &&
 				form!.controls[controlName ? controlName : input.key]?.errors?.noSpacesOnly
 			"
-			class="my-1 capitalize-first-letter"
+			class="invalid-feedback"
 		>
 			{{ 'validation.no_spaces_only' | translate }}
 		</div>
-		<div *ngIf="checkForShouldMatchCase()" class="my-1 capitalize-first-letter">
+		<div *ngIf="checkForShouldMatchCase()" class="invalid-feedback">
 			{{ 'validation.should_match' | translate }} {{ 'validation.' + input.validation?.shouldMatch | translate }}
 		</div>
 
 		<div
 			*ngIf="field?.touched && form!.controls[controlName ? controlName : input.key]?.errors?.phone"
-			class="my-1 capitalize-first-letter"
+			class="invalid-feedback"
 		>
 			{{ 'validation.phone_should_be_valid_syntax' | translate }}
 		</div>
 		<div
+			*ngIf="field?.touched && form!.controls[controlName ? controlName : input.key]?.errors?.lengthError"
+			class="invalid-feedback"
+		>
+			{{
+				input?.config?.translationsPrefix
+					? (input?.config?.translationsPrefix + '.' + input.label | translate)
+					: (input.label | translate)
+			}}
+			{{ 'validation.should_be_num_characters' | translate: { value: input.validation?.number_of_characters } }}
+		</div>
+		<div
 			*ngIf="field?.touched && form!.controls[controlName ? controlName : input.key]?.errors?.email"
-			class="my-1 capitalize-first-letter"
+			class="invalid-feedback"
 		>
 			{{ 'validation.should_be_a_valid_email' | translate }}
 		</div>
 		<div
 			*ngIf="field?.touched && form.controls[controlName ? controlName : input.key]?.errors?.custom"
-			class="my-1 capitalize-first-letter"
+			class="invalid-feedback"
 		>
 			<ng-container
 				*ngFor="let item of form.controls[controlName ? controlName : input.key]?.errors?.custom | keyvalue"

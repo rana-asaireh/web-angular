@@ -1,171 +1,134 @@
 <div *ngIf="!fGroupName && !input.config?.values">
 	<div
-		[ngClass]="input.config?.isCheckboxButton ? 'btn-group btn-group-toggle' : 'form-check form-switch'"
+		[ngClass]="[input.config?.direction || '', input.config?.vertical ? 'flex-column' : 'flex-row']"
 		[formGroup]="form"
 	>
-		<label
-			ngbButtonLabel
-			class="mb-0"
+		<div
+			class="custom-control"
 			[ngClass]="[
-				form.controls[this.input.key]?.value ? 'checked' : '',
-				input.config?.isCard ? 'is-card lg border primary-radius' : '',
-				input.config?.additionalClasses ? input.config?.additionalClasses : '',
-				input.config?.icon || input.config?.withImage
-					? 'is-icon d-flex flex-column p-4 m-1 font-weight-bold text-capitalize'
-					: '',
-				input.config?.isSwitch ? 'switch-checkbox switch p-0' : '',
-				input.config?.isCheckboxButton ? 'btn-outline-primary' : 'container-checkbox',
-				input.config?.filterStyle ? 'w-100 justify-content-between px-0 py-1 flex-row' : ''
+				input.config?.isSwitch ? 'custom-switch' : 'custom-checkbox',
+				input.config?.asButton ? 'as-button' : ''
 			]"
 		>
-			<span
-				class="image-container d-flex justify-content-center align-items-center mb-2"
-				*ngIf="input.config?.withImage"
-			>
-				<img
-					*ngIf="!imageLoadError"
-					[src]="
-						input.config?.imageSrc ||
-						apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(input.config?.image))
-					"
-					alt=""
-					(error)="imageLoadError = true"
-				/>
-			</span>
-			<span
-				class="fs-14 label mt-1 mx-1"
-				[ngClass]="
-					input.config?.isCard
-						? 'px-4 ' + input.config?.labelClasses
-						: input.config?.noSpacing
-						? 'px-2 m-0'
-						: 'px-2 ' + input.config?.labelClasses
-				"
-			>
-				{{ (input.config?.placeHolder | translate) || (input['label'] | translate) }}
-			</span>
 			<input
 				type="checkbox"
-				ngbButton
-				[formControlName]="input['key']"
-				[disabled]="input.config?.isReadOnly"
-				[id]="input['key']"
-				[value]="input['value']"
-				[ngClass]="input.config?.classes"
-				(change)="inputChanged()"
-			/>
-			<span
+				[disabled]="input.config?.isDisabled || form.disabled"
 				[ngClass]="[
-					input.config?.isSwitch ? 'slider' : 'checkmark position-absolute ml-n2',
-					input.config?.switchSize ? input.config?.switchSize : ''
+					input.config?.isSwitch ? 'switch' : '',
+					input.config?.size ? 'checkbox-' + input.config?.size : 'checkbox-md'
 				]"
-			></span>
-			<div class="ml-3">
-				<ng-container
-					*ngIf="input.config?.labelTemplate"
-					[ngTemplateOutlet]="input.config?.labelTemplate"
-				></ng-container>
-			</div>
-		</label>
+				class="custom-control-input"
+				[id]="uniqueKey"
+				[value]="input['value']"
+				[checked]="!!input['value']"
+				(change)="inputChanged()"
+				[formControlName]="input['key']"
+			/>
+			<label
+				class="custom-control-label"
+				[ngClass]="[
+					input.config?.isSwitch ? 'switch' : '',
+					input.config?.size ? ' checkbox-' + input.config?.size : 'fs-16 checkbox-md'
+				]"
+				[for]="uniqueKey"
+			>
+				{{ (input.config?.placeHolder | translate) || input['label'] | translate }}
+				<span
+					*ngIf="input?.validation?.required && input.label && input.config?.showRequiredValidation"
+					[ngbTooltip]="'validation.is_required' | translate"
+					class="text-danger fs-13"
+					>*</span
+				>
+			</label>
+			<!-- For customized checkbox label -->
+			<ng-container
+				*ngIf="input.config?.labelTemplate"
+				[ngTemplateOutlet]="input.config?.labelTemplate"
+			></ng-container>
+		</div>
 	</div>
 </div>
 
 <!--For nested form groups-->
 <div *ngIf="fGroupName">
-	<div class="form-check form-switch" [formGroup]="form">
-		<label
-			class="container-checkbox"
-			[ngClass]="[
-				form.controls[controlName].value ? 'checked' : '',
-				input.config?.isCard ? 'is-card lg border primary-radius' : '',
-				input.config?.icon ? 'is-icon d-flex flex-column p-4 m-1 font-weight-bold text-capitalize' : '',
-				input.config?.isSwitch ? 'switch' : '',
-				input.config?.filterStyle ? 'w-100 justify-content-between px-0 flex-row' : ''
-			]"
-		>
-			<div class="w-100">
-				<span class="material-icons d-block">
-					{{ input.config?.icon }}
-				</span>
-				<span
-					class="fs-14 label text-truncate d-block"
-					[ngClass]="input.config?.isCard && !input.config?.icon ? 'px-4' : ''"
-				>
-					{{ input['label'] | translate }}
-				</span>
-				<input
-					type="checkbox"
-					[formControlName]="controlName"
-					[id]="input['key']"
-					[ngClass]="input.config?.classes"
-					(change)="inputChanged()"
-					[value]="input['value']"
-				/>
-				<span
-					[ngClass]="{
-						slider: input.config?.isSwitch,
-						'checkmark position-absolute mt-n1': !input.config?.isSwitch,
-						'd-none': input.config?.isDot
-					}"
-				></span>
-				<div [ngClass]="input.config?.isDot ? '' : 'd-none'" class="active-dot"></div>
-			</div>
+	<div class="custom-control custom-checkbox" [formGroup]="form">
+		<input
+			class="custom-control-input"
+			type="checkbox"
+			[formControlName]="controlName"
+			[id]="input['key']"
+			(change)="inputChanged()"
+			[value]="input['value']"
+		/>
+		<label class="custom-control-label fs-16" [for]="input['key']">
+			<i>
+				{{ input.config?.icon }}
+			</i>
+			<span class="word-break">
+				{{ input['label'] | translate }}
+			</span>
 		</label>
 	</div>
 </div>
 
 <!--for group pf related set of checkboxes -->
 <div
-	*ngIf="input.config?.values && input.config?.values.length"
+	[ngClass]="[input.config?.direction || '', input?.config?.vertical ? 'flex-column' : 'flex-row  flex-wrap gap-2']"
 	class="d-flex"
-	[ngClass]="input.config?.checkboxListClasses"
+	*ngIf="input.config?.values && input.config?.values.length"
 >
-	<div *ngFor="let checkBox of input.config?.values">
+	<ng-container *ngFor="let checkBox of input.config?.values">
+		<!-- Default switch -->
 		<div
-			class="btn-group form-check form-switch d-flex"
-			[ngClass]="input.config?.checkboxListClasses"
+			class="custom-control"
+			[ngClass]="input.config?.isSwitch ? 'custom-switch' : 'custom-checkbox'"
 			[formGroup]="form"
+			[class.custom-control-filter]="input.config?.filterStyle"
 			*ngIf="checkBox?.isCheckBoxShown"
 		>
-			<label class="container-checkbox mb-0 filter-style">
-				<input
-					[disabled]="input.config?.isReadOnly || form.disabled"
-					(change)="onCheckboxChange($event)"
-					type="checkbox"
-					[name]="checkBox['key']"
-					[id]="checkBox['key']"
-					[value]="checkBox['value']"
-					[checked]="selectedCheckboxes.includes(checkBox.value)"
-					[ngClass]="input.config?.classes"
-				/>
-				<span
-					class="fs-16 label mt-1 mx-1"
-					style="max-width: 90%"
-					[ngClass]="'px-1' + ' ' + input.config?.labelClasses"
-				>
-					<span *ngIf="input?.config?.translationsPrefix" class="title-header">
-						{{
-							(checkBox.label
-								? input?.config?.translationsPrefix + '.' + checkBox.label
-								: input?.config?.translationsPrefix + '.' + checkBox.value
-							) | translate
-						}}
-					</span>
-					<span *ngIf="!input?.config?.translationsPrefix" class="break-word">
-						{{ (checkBox.label ? checkBox.label : checkBox.value) | translate }}
-					</span>
-					<span class="text-primary" *ngIf="checkBox?.secondary_label || checkBox?.secondary_label === 0">
-						({{ checkBox.secondary_label | translate }})
-					</span>
-				</span>
-				<span
-					[ngClass]="{
-						slider: input.config?.isSwitch,
-						checkmark: !input.config?.isSwitch,
-						'd-none': input.config?.isDot
-					}"
-				></span>
+			<input
+				type="checkbox"
+				class="custom-control-input d-none"
+				[disabled]="input.config?.isDisabled || form.disabled"
+				(change)="onCheckboxChange($event)"
+				[name]="checkBox['key'] + input['key']"
+				[id]="checkBox['key'] + input['key']"
+				[value]="checkBox['value']"
+				[checked]="selectedCheckboxes.includes(checkBox.value)"
+				[ngClass]="input.config?.isSwitch ? 'switch' : ''"
+			/>
+			<label
+				class="custom-control-label fs-16 position-relative"
+				[class.custom-control-label-filter]="input.config?.filterStyle"
+				[ngClass]="[input.config?.isSwitch ? 'switch' : '', input.config?.filterStyle ? 'w-100' : '']"
+				[for]="checkBox['key'] + input['key']"
+			>
+				<ng-container [ngTemplateOutlet]="checkboxLabel" [ngTemplateOutletContext]="{ $implicit: checkBox }">
+				</ng-container>
 			</label>
 		</div>
-	</div>
+	</ng-container>
 </div>
+
+<ng-template #checkboxLabel let-checkBox>
+	<span class="d-flex fs-14">
+		<span *ngIf="input?.config?.translationsPrefix">
+			{{
+				(checkBox.label
+					? input?.config?.translationsPrefix + '.' + checkBox.label
+					: input?.config?.translationsPrefix + '.' + checkBox.value
+				) | translate
+			}}
+		</span>
+		<span
+			*ngIf="!input?.config?.translationsPrefix"
+			class="break-word"
+			[ngClass]="[input.config?.filterStyle ? 'max-width-81' : '']"
+		>
+			{{ (checkBox.label ? checkBox.label : checkBox.value) | translate }}
+		</span>
+		<span class="text-primary px-1" *ngIf="checkBox?.secondary_label || checkBox?.secondary_label === 0">
+			({{ checkBox.secondary_label | translate }})
+		</span>
+	</span>
+</ng-template>

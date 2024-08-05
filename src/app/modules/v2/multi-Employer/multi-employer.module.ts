@@ -13,6 +13,7 @@ import { MultiEmployerJobsItemComponent } from './multi-employer-jobs/multi-empl
 import { SearchV2Module } from '@v2/search/search-v2.module';
 import { JobsModule } from '../../job-seeker/jobs/jobs.module';
 import { MultiEmployerJobsItemDetailsComponent } from './multi-employer-jobs/multi-employer-jobs-item-details/multi-employer-jobs-item-details.component';
+import { AnalyticsModule } from '@shared/components/analytics/analytics.module';
 
 @NgModule({
 	declarations: [
@@ -33,6 +34,7 @@ import { MultiEmployerJobsItemDetailsComponent } from './multi-employer-jobs/mul
 		NgbTooltipModule,
 		JobsModule,
 		SearchV2Module,
+		AnalyticsModule,
 	],
 })
 export class MultiEmployerModule {}

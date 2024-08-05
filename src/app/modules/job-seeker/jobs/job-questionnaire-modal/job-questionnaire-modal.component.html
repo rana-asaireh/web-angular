@@ -1,31 +1,9 @@
-<div class="modal-header">
-	<h6 class="modal-title w-100 fs-20 font-weight-bold gray-text-600 mb-3 text-center">
-		{{ 'settings.job_questions.questionnaire_form' | translate }}
-	</h6>
-</div>
-<div class="modal-body">
-	<form (ngSubmit)="submitQuestionnaire()" class="d-flex flex-column" [formGroup]="formGroup">
-		<span>{{ 'settings.job_questions.please_answer_following_questions_before_apply_job' | translate }}</span>
-		<div class="d-flex flex-column mt-3" *ngFor="let input of questionsList; index as i">
-			<hyr-dynamic-input-painter
-				[index]="i"
-				[formGroup]="formGroup"
-				[inputData]="input"
-			></hyr-dynamic-input-painter>
-		</div>
-	</form>
-</div>
-<div class="modal-footer d-flex justify-content-center">
-	<hyr-button
-		(clicked)="activeModal.dismiss()"
-		type="button"
-		classes="btn-outline-primary"
-		label="others.cancel"
-	></hyr-button>
-	<hyr-button
-		(clicked)="submitQuestionnaire()"
-		type="button"
-		classes="btn-primary"
-		label="others.submit"
-	></hyr-button>
-</div>
+<hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="submitQuestionnaire()">
+	<ng-template #itemTemplate>
+		<hyr-questionnaires
+			[questionnaires]="questionnaires"
+			[formGroup]="formGroup"
+			[showAnswerHint]="true"
+		></hyr-questionnaires>
+	</ng-template>
+</hyr-modal-wrapper>

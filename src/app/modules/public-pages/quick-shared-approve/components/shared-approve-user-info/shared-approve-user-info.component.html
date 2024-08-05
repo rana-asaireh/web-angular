@@ -4,13 +4,11 @@
 		<div class="d-flex">
 			<hyr-button
 				classes="btn-primary mr-2"
-				type="button"
 				(clicked)="navigateToUserDetailsPage()"
 				label="talent_acquisition.view_candidate_details"
 			></hyr-button>
 			<hyr-button
 				classes="btn-primary mr-2"
-				type="button"
 				label="talent_acquisition.view_evaluation_forms"
 				(click)="viewEvaluationForms()"
 				*ngIf="interviews?.length"
@@ -18,7 +16,6 @@
 			</hyr-button>
 			<hyr-button
 				classes="btn-primary"
-				type="button"
 				label="talent_acquisition.view_uploaded_documents"
 				(click)="viewUploadedDocuments()"
 				*ngIf="documents?.length"

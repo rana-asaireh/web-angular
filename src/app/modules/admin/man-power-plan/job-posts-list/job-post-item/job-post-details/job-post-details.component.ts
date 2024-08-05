@@ -1,7 +1,8 @@
 import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
-import { JobPost } from '@shared/models/job-post-item.model';
+import { JobPost, Status } from '@shared/models/job-post-item.model';
 import { OrgStructure } from '@shared/models/org-structure';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-job-post-details',
@@ -12,13 +13,24 @@ export class JobPostDetailsComponent implements OnInit, OnChanges {
 	@Input() jobPost!: JobPost;
 	@Input() userOrgStructures: OrgStructure[] = [];
 	levels: { name: string; id: string; selectedUnits: any[]; unitsStr: string }[] = [];
+	currentUserLanguage = '';
+	status!: Status;
 
-	constructor(public translateService: TranslateService) {}
+	constructor(public translateService: TranslateService, private currentUserService: CurrentUserService) {}
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
+	}
 
 	ngOnChanges(changes: SimpleChanges): void {
-		if (changes.userOrgStructures && this.jobPost.basic_details.org_structure) {
+		if (changes.jobPost) {
+			this.getStatus();
+		}
+		this.levels = [];
+		if (
+			(changes.userOrgStructures || this.userOrgStructures) &&
+			changes?.jobPost?.currentValue?.basic_details?.org_structure
+		) {
 			const jobPostOrgStructure = this.userOrgStructures.find(
 				org => this.jobPost.basic_details.org_structure._id === org._id,
 			);
@@ -28,6 +40,12 @@ export class JobPostDetailsComponent implements OnInit, OnChanges {
 				}
 				this.addSelectedUnits();
 			}
+		}
+	}
+	getStatus(): void {
+		const status_history = this.jobPost.status_history;
+		if (status_history?.length) {
+			this.status = status_history[status_history.length - 1].status;
 		}
 	}
 

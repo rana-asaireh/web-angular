@@ -37,11 +37,9 @@ export class MainBenefitItemFormComponent implements OnChanges {
 	getDynamicNameInput(nameIndex: number): InputBase<string> {
 		return new TextBox({
 			key: 'name',
-			label: `settings.offer_settings.names_of_benefit_in_${this.availableLanguages[nameIndex].abbreviation}`,
-			placeholder: `settings.offer_settings.names_of_benefit_in_${this.availableLanguages[nameIndex].abbreviation}`,
-			validation: {
-				required: true,
-			},
+			label: `settings.offer_settings.names_of_benefit_in_v1_${this.availableLanguages[nameIndex].abbreviation}`,
+			placeholder: `others.enter`,
+			validation: { required: true },
 		});
 	}
 }

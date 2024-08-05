@@ -1,28 +1,14 @@
-<div class="modal-header">
-	<h6 class="modal-title w-100 fs-15 font-weight-bold gray-text-600 mb-3 text-center">
-		{{ 'others.orgstruct_selection' | translate }}
-	</h6>
-</div>
-
-<div class="modal-body">
-	<div class="form-group">
+<hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="submitForm()">
+	<ng-template #itemTemplate>
 		<hyr-skeleton-loader *ngIf="isLoading"></hyr-skeleton-loader>
-		<hyr-form-input
-			[input]="orgStructDropdown"
-			[form]="formGroup"
-			(dropdownChanged)="orgStructureChange($event)"
-			(dropDownSearch)="orgStructureSearch($event)"
-		>
-		</hyr-form-input>
-	</div>
-</div>
-<div class="modal-footer d-flex justify-content-center">
-	<hyr-button
-		type="button"
-		classes="btn-outline-primary"
-		label="others.cancel"
-		(clicked)="modal.dismiss()"
-	></hyr-button>
-	<hyr-button classes="btn-primary mx-1" label="others.submit" (clicked)="submitForm()" [disabled]="this.isLoading">
-	</hyr-button>
-</div>
+		<div class="pt-3">
+			<hyr-form-input
+				[input]="orgStructDropdown"
+				[form]="formGroup"
+				(dropdownChanged)="orgStructureChange($event)"
+				(dropDownSearch)="orgStructureSearch($event)"
+			>
+			</hyr-form-input>
+		</div>
+	</ng-template>
+</hyr-modal-wrapper>

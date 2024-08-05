@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -14,7 +14,8 @@ import { JobPostGETModel } from '@shared/models/job-post.model';
 import { ChecklistWithUploadModalComponent } from '../../application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-modal/checklist-with-upload-action-modal.component';
 import { ADMIN_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
-import { TagsService } from 'src/app/modules/job-seeker/profile/profile-components/tags/services/tags.service';
+import { TagsService } from '@v2/profile-v2/services/tags.service';
+import { APPLICATION_STAGES } from '@shared/constants/stages';
 
 @Component({
 	selector: 'hyr-applicant-card',
@@ -33,9 +34,10 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 	@Input() interviewStage = false;
 	@Input() query: any;
 	@Input() websiteSettings!: WebsiteSettings;
+	@Input() activeStage!: Stage;
 	@Output() applicantToggled = new EventEmitter();
 	@Output() reloadApplication = new EventEmitter();
-	@ViewChild('addTagModal') addTagModal: any;
+
 	internalDatabaseSectionCollapsed = true;
 	defaultCurrency = '';
 	currentStageName: Stage | undefined;
@@ -46,7 +48,6 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 		value: this.isSelected,
 		config: {
 			hideTopLabel: true,
-			classes: 'text-headings fs-14',
 		},
 	});
 	isTagSubmitButtonDisabled = false;
@@ -54,6 +55,9 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 	canViewApplicantDetails = false;
 	isSuperAdmin = false;
 	isSiteEmployer = false;
+	numberOfSkillsToShow = 3;
+	APPLICATION_STAGES = APPLICATION_STAGES;
+	canViewInternalDatabaseDetails = false;
 
 	constructor(
 		private router: Router,
@@ -68,6 +72,9 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.isSuperAdmin = this.currentUserService.isSuperAdmin();
 		this.isSiteEmployer = this.currentUserService.isSiteEmployer();
+		this.canViewInternalDatabaseDetails = this.currentUserService.hasPermission(
+			ADMIN_ROLES.INTERNAL_DATABASE_VIEW_DETAILS,
+		);
 		this.formGroup.addControl('selectApplicant', this.inputsGenerator.generateFormControl(this.selectApplicant));
 		this.formatTags(this.applicantData.jobseeker?.tags);
 		this.setCurrentStage();
@@ -82,15 +89,6 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 		}
 		this.defaultCurrency =
 			this.applicantData?.jobseeker?.preferred_currency?.abbreviation || this.websiteSettings?.default_currency;
-	}
-
-	canAddtags(): boolean {
-		return (
-			this.isSuperAdmin ||
-			this.isSiteEmployer ||
-			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_ADD_TAG) ||
-			this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.RECRUITER)
-		);
 	}
 
 	ngOnChanges(simpleChanges: SimpleChanges): void {
@@ -119,18 +117,6 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 		});
 	}
 
-	confirmRemoveTag($event: Tag): void {
-		this.applicantData.jobseeker.tags.splice($event.index as number, 1);
-		this.submitTags(this.applicantData.jobseeker.tags);
-	}
-
-	showAddTagsModal(): void {
-		this.modalService.open(this.addTagModal, { centered: true }).result.then(
-			() => {},
-			() => {},
-		);
-	}
-
 	hasActiveInterview(): boolean {
 		if (this.applicantData.interview) {
 			return this.applicantData.interview_object?.stage === this.applicantData?.current_stage?.stage?._id;
@@ -146,7 +132,7 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 
 	submitTags(tags: any): void {
 		this.talentAcquisitionService.submitTags(this.applicantData._id, tags).subscribe(
-			(data: any) => {
+			data => {
 				this.formatTags(data);
 				this.isTagSubmitButtonDisabled = false;
 				this.closeModal();

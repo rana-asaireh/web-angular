@@ -11,10 +11,10 @@ import { DndDropEvent } from 'ngx-drag-drop';
 import { StagesBuilderService } from '../stages-builder.service';
 import { upperCase } from '@shared/utilities/string';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { getPaginationInitials } from '@shared/constants/general';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
-import { PaginationService } from '@shared/components/pagination/pagination.service';
+import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { Subscription } from 'rxjs';
 
 @Component({
@@ -23,7 +23,7 @@ import { Subscription } from 'rxjs';
 	styleUrls: ['./stages-builder-list.component.scss'],
 })
 export class StagesBuilderListComponent implements OnInit, OnDestroy {
-	@Input() hideDragPlaceholder = false;
+	@Input() isStageTemplate = false;
 	list: StagesList | null = null;
 	canCreate = false;
 	canUpdate = false;
@@ -58,7 +58,7 @@ export class StagesBuilderListComponent implements OnInit, OnDestroy {
 				const queryParams = this.activatedRoute.snapshot.queryParams;
 				this.searchQuery = {
 					status: queryParams?.filter || FilterStatusOptions.ACTIVE,
-					name: queryParams?.query || '',
+					name: queryParams?.term || '',
 				};
 				this.templateId = param.get('templateId') || '';
 
@@ -159,23 +159,15 @@ export class StagesBuilderListComponent implements OnInit, OnDestroy {
 
 	onDelete(item: Stage): void {
 		this.openDeleteConfirmation(
-			item.deleted ? this.translate.instant('Restore') : this.translate.instant('Delete'),
-			item.deleted
-				? this.translate.instant('settings.stages_builder.are_you_sure_you_want_to_restore')
-				: this.translate.instant('settings.stages_builder.are_you_sure_you_want_to_delete'),
+			this.translate.instant('others.delete'),
+			this.translate.instant('settings.stages_builder.are_you_sure_you_want_to_delete'),
 		).result.then(
 			() => {
 				this.stagesBuilderService.deleteStage(item._id, item.deleted).subscribe(
 					() => {
-						this.toastService.show(
-							item.deleted
-								? this.translate.instant('settings.stages_builder.restored_successfully')
-								: this.translate.instant('settings.stages_builder.deleted_successfully'),
-							{
-								classname: 'bg-success text-light',
-								delay: TOAST_DEFAULT_DELAY,
-							},
-						);
+						this.toastService.show(this.translate.instant('settings.stages_builder.deleted_successfully'), {
+							classname: 'bg-success text-light',
+						});
 						this.loadStages();
 					},
 					_ => {},
@@ -187,7 +179,7 @@ export class StagesBuilderListComponent implements OnInit, OnDestroy {
 	}
 
 	openDeleteConfirmation(header: string, message: string): NgbModalRef {
-		const modalReference = this.modalService.open(ModalComponent);
+		const modalReference = this.modalService.open(ModalComponent, { centered: true });
 		modalReference.componentInstance.header = header;
 		modalReference.componentInstance.body = message;
 		return modalReference;

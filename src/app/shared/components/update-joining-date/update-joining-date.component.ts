@@ -4,6 +4,7 @@ import { NgbActiveModal, NgbDate } from '@ng-bootstrap/ng-bootstrap';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { Applicant, JobOffer } from '@shared/models/applicant';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { generateDateObject } from '@shared/utilities/dates';
 
 @Component({
@@ -18,7 +19,11 @@ export class UpdateJoiningDateComponent implements OnInit {
 	form: FormGroup = new FormGroup({});
 	allowedJoiningDates: number[] | undefined = [];
 	joiningDate: DynamicInput | undefined;
-
+	modalSchema: ModalWrapper = {
+		title: 'job_seeker.update_joining_date',
+		submitLabel: 'others.update',
+		closeLabel: 'others.cancel',
+	};
 	constructor(public activeModal: NgbActiveModal) {}
 
 	ngOnInit(): void {

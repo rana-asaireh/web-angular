@@ -13,14 +13,18 @@ import { VisaStatus } from './visa-status.model';
 import { Approver } from '@shared/models/approver.model';
 import { NominatedCandidate } from './nominated-candidate.model';
 import { Stage, StageTemplate } from './stages.model';
-import { StatusHistory } from './job-post-item.model';
+import { SharedWith, StatusHistory } from './job-post-item.model';
 import { JobExtraFieldInput } from './job-extra-fields.model';
 import { User } from './user.model';
 import { DropdownItem, DropdownListItem } from './dropdown-list-item.model';
 import { Currency } from './currency.model';
+import { CreatedBy } from './created-by.model';
 import { LogoTheme } from './web-site-settings.model';
 import { InviewsJobIds } from './inviews.model';
 import { SortingCriteriaModel } from './sorting-criteria.model';
+import { PaginatedResponse } from './paginated.model';
+import { JobQuestionsGroup } from './job-questions.model';
+import { SalaryScaleUnit } from './salary-scale-units.model';
 
 export interface UnitApprover {
 	unit_id: string;
@@ -130,6 +134,7 @@ export interface JobPost {
 	translations: FieldsTranslations;
 	inviews_job?: InviewsJobIds[];
 	stages_clone?: string[];
+	job_post_number?: number;
 }
 
 export interface JobPostField {
@@ -156,7 +161,7 @@ export interface JobPostField {
 	validation?: {
 		[key: string]: any;
 	};
-	values?: { value: any; label: string; classes?: string }[];
+	values?: { value: any; label: string; spaceBetweenRadioValues?: boolean }[];
 	disabled?: boolean;
 	lastRequestedPage?: number;
 	lastScroll?: number;
@@ -214,6 +219,7 @@ export interface Admin {
 	first_name: string;
 	middle_name: string;
 	last_name: string;
+	full_name: string;
 	email: string;
 	created_at: string;
 	updated_at: string;
@@ -250,6 +256,7 @@ export interface BasicDetailsPopulated {
 	final_approvers?: Approver[];
 	requisition_type?: string;
 	applicants_names?: string[];
+	hiringManagers?: string[];
 }
 
 export interface ExtraDetailsPopulated {
@@ -279,7 +286,7 @@ export interface ExtraDetailsPopulated {
 	joining_date: string;
 	targeted_date_internal_hiring: string;
 	immediately: boolean;
-	salary_scale_units: any;
+	salary_scale_units: SalaryScaleUnit[];
 	age_group?: DropdownItem;
 	jobseeker_registration_form: string[];
 	certifications?: DropdownItem[];
@@ -345,7 +352,7 @@ export interface JobPostGETModel {
 	extra_details: ExtraDetailsPopulated;
 	preferable: PreferablePopulated;
 	selection_criteria: SelectionCriteriaPopulated;
-	created_by: string;
+	created_by: CreatedBy;
 	status_history: any[];
 	created_at: string;
 	updated_at: string;
@@ -353,10 +360,11 @@ export interface JobPostGETModel {
 	job_template: JobTemplate;
 	applied?: boolean;
 	publishing_date?: Date;
+	requisition_date?: Date;
 	job_post_number: number;
 	nominated_candidates: NominatedCandidate[];
 	visible_to_jobseeker: boolean;
-	questionnaire: any;
+	questionnaires: JobQuestionsGroup[];
 	hidden_fields?: HiddenFields;
 	stage_template?: StageTemplate;
 	stages_clone: Stage[];
@@ -364,7 +372,19 @@ export interface JobPostGETModel {
 	external_shares?: ExternalShare[];
 	latest_status: StatusHistory;
 	job_extra_fields?: JobExtraFieldInput[];
-	comment?: string;
+	comment: {
+		_id: string;
+		by: {
+			first_name: string;
+			full_name: string;
+			last_name: string;
+			middle_name: string;
+			type: string;
+			_id: string;
+		};
+		body: string;
+		at: Date;
+	};
 	translations: {
 		[key in string]: { job_description: string; job_requirements: string; title: string };
 	};
@@ -378,6 +398,13 @@ export interface JobPostGETModel {
 	inviews_job: InviewsJobIds[];
 	scoring_criteria_clone: SortingCriteriaModel[];
 	scoring_criteria_size: number;
+	closed_vacancies: number;
+	shared_with: SharedWith[];
+	requested_by: Admin;
+	published_by: Admin;
+	closed_by: Admin;
+	closing_date?: Date;
+	suggested_by: CreatedBy;
 }
 
 export interface JobPosts {
@@ -394,6 +421,10 @@ export interface JobPosts {
 export interface ExcelOrgStructureAdminsUnit {
 	unit_id: string;
 	admins: string[];
+}
+
+export interface JobPostsTitlesList extends PaginatedResponse {
+	docs: { title: string }[];
 }
 
 export interface ExportableFieldsType {

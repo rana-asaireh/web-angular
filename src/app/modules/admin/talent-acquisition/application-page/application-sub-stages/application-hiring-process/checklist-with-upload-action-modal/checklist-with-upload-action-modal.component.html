@@ -1,29 +1,41 @@
-<div class="modal-header">
-	<h6 class="modal-title w-100 fs-20 font-weight-bold gray-text-600 mb-3 text-center">
-		<span>{{ currentStage?.translations?.[currentLanguage]?.name || currentStage?.name }}</span>
-	</h6>
-</div>
-<div *ngIf="loaded" class="p-3">
-	<div
-		class=" w-100 {{ categoriesIndex ? 'mt-1' : '' }}"
-		*ngFor="let category of currentStage?.categories; let categoriesIndex = index"
-	>
-		<hyr-checklist-category
-			[category]="category"
-			[currentStage]="currentStage"
-			[application]="application"
-			[checklistValues]="checklistValues[category._id]"
-			(checklistItemUpdated)="loadChecklistValues()"
-			[jobPost]="jobPost"
-		></hyr-checklist-category>
-	</div>
-</div>
-
-<div class="modal-footer d-flex justify-content-center">
-	<hyr-button
-		(clicked)="activeModal.dismiss()"
-		type="button"
-		classes="btn-outline-primary"
-		label="others.close"
-	></hyr-button>
-</div>
+<hyr-modal-wrapper [modalSchema]="modalSchema">
+	<ng-template #itemTemplate>
+		<hyr-scrollable-container-wrapper [withPadding]="false">
+			<ng-template #itemTemplate>
+				<div class="modal-scrollable-container">
+					<div class="bg-primary-5 p-3 rounded-lg" *ngIf="!categories || (showEmptyMessage && loaded)">
+						<hyr-no-results-found
+							label="others.no_form_found"
+							[withMinVH100]="false"
+							[noResultsFound]="!categories || (showEmptyMessage && loaded)"
+						></hyr-no-results-found>
+					</div>
+					<div class="bg-primary-5 p-3 rounded-lg">
+						<div class="rounded-lg">
+							<ng-container
+								*ngFor="let category of categories; let categoriesIndex = index; let last = last"
+							>
+								<div
+									*ngIf="category?.check_list?.length && loaded"
+									class="checklist-container"
+									[ngClass]="[!last ? 'border-bottom' : '']"
+								>
+									<div class="w-100">
+										<hyr-checklist-category
+											[category]="category"
+											[currentStage]="currentStage"
+											[application]="application"
+											[checklistValues]="checklistValues[category._id]"
+											(checklistItemUpdated)="loadChecklistValues()"
+											[jobPost]="jobPost"
+										></hyr-checklist-category>
+									</div>
+								</div>
+							</ng-container>
+						</div>
+					</div>
+				</div>
+			</ng-template>
+		</hyr-scrollable-container-wrapper>
+	</ng-template>
+</hyr-modal-wrapper>

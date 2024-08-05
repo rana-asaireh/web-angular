@@ -61,11 +61,10 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				config: { hideTopLabel: true },
 				key: 'company_name',
 				label: 'company_name',
-				placeholder: 'fields_list.enter_company_name',
 				options: [],
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 				answer: [],
-				filterConfig: {
+				schemaConfig: {
 					dependsOnWebsiteSettingKeys: ['internal_database'],
 					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 				},
@@ -76,7 +75,7 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				label: 'matching_score',
 				type: EXTENDED_INPUT_BUILDER_TYPES.SLIDER,
 				answer: [],
-				filterConfig: {
+				schemaConfig: {
 					dependsOnWebsiteSettingKeys: ['matching_score_enabled'],
 					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 				},
@@ -359,7 +358,6 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				config: { hideTopLabel: true },
 				key: 'name',
 				label: 'name',
-				placeholder: 'fields_list.name',
 				options: [],
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 				answer: [],
@@ -376,7 +374,6 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				config: { hideTopLabel: true },
 				key: 'email',
 				label: 'Email',
-				placeholder: 'fields_list.Email',
 				options: [],
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 				answer: [],
@@ -385,7 +382,6 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				config: { hideTopLabel: true },
 				key: 'reference_id_number',
 				label: 'reference_id_number',
-				placeholder: 'fields_list.reference_id_number',
 				options: [],
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 				answer: [],
@@ -400,7 +396,6 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				config: { hideTopLabel: true },
 				key: 'last_active',
 				label: 'last_active',
-				placeholder: 'fields_list.enter_last_active_in_days',
 				options: [],
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 				answer: [],
@@ -434,7 +429,7 @@ export const jobsStagesSchema: FiltersSchema[] = [
 						_id: '3',
 						option: 'inactive',
 						label: 'fields_list.inactive',
-						filterConfig: {
+						schemaConfig: {
 							dependsOnWebsiteSettingKeys: ['show_unconfirmed_candidates'],
 							fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 						},
@@ -443,7 +438,7 @@ export const jobsStagesSchema: FiltersSchema[] = [
 						_id: '4',
 						option: 'from_internal_database',
 						label: 'fields_list.internal_database',
-						filterConfig: {
+						schemaConfig: {
 							dependsOnWebsiteSettingKeys: ['internal_database'],
 							fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 						},
@@ -451,7 +446,7 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				],
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
-				filterConfig: {
+				schemaConfig: {
 					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 				},
 			},
@@ -465,11 +460,10 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				config: { hideTopLabel: true },
 				key: 'current_project',
 				label: 'current_project',
-				placeholder: 'fields_list.current_project',
 				options: [],
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 				answer: [],
-				filterConfig: {
+				schemaConfig: {
 					dependsOnWebsiteSettingKeys: ['internal_database'],
 					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 				},
@@ -478,11 +472,10 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				config: { hideTopLabel: true },
 				key: 'latest_position',
 				label: 'latest_position',
-				placeholder: 'fields_list.latest_position',
 				options: [],
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 				answer: [],
-				filterConfig: {
+				schemaConfig: {
 					dependsOnWebsiteSettingKeys: ['internal_database'],
 					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 				},
@@ -491,11 +484,10 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				config: { hideTopLabel: true },
 				key: 'grade',
 				label: 'Grade',
-				placeholder: 'fields_list.Grade',
 				options: [],
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 				answer: [],
-				filterConfig: {
+				schemaConfig: {
 					dependsOnWebsiteSettingKeys: ['internal_database'],
 					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 				},
@@ -504,11 +496,10 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				config: { hideTopLabel: true },
 				key: 'latest_key_talent',
 				label: 'latest_key_talent',
-				placeholder: 'fields_list.latest_key_talent',
 				options: [],
 				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],
-				filterConfig: {
+				schemaConfig: {
 					dependsOnWebsiteSettingKeys: ['internal_database'],
 					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 				},
@@ -517,11 +508,10 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				config: { hideTopLabel: true },
 				key: 'latest_evaluation_rating',
 				label: 'latest_evaluation_rating',
-				placeholder: 'fields_list.latest_evaluation_rating',
 				options: [],
 				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],
-				filterConfig: {
+				schemaConfig: {
 					dependsOnWebsiteSettingKeys: ['internal_database'],
 					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 				},
@@ -533,7 +523,7 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				options: [],
 				type: EXTENDED_INPUT_BUILDER_TYPES.SLIDER,
 				answer: [],
-				filterConfig: {
+				schemaConfig: {
 					dependsOnWebsiteSettingKeys: ['internal_database'],
 					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 				},
@@ -556,7 +546,7 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				],
 				type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
 				answer: [],
-				filterConfig: {
+				schemaConfig: {
 					dependsOnWebsiteSettingKeys: ['internal_database'],
 					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 				},
@@ -571,10 +561,9 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				config: { hideTopLabel: true },
 				key: 'demob_date_from',
 				label: 'demob_date_from',
-				placeholder: 'fields_list.demob_date_from',
 				type: INPUT_BUILDER_TYPES.DATE,
 				answer: [],
-				filterConfig: {
+				schemaConfig: {
 					dependsOnWebsiteSettingKeys: ['internal_database'],
 					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 				},
@@ -583,10 +572,9 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				config: { hideTopLabel: true },
 				key: 'demob_date_to',
 				label: 'demob_date_to',
-				placeholder: 'fields_list.demob_date_to',
 				type: INPUT_BUILDER_TYPES.DATE,
 				answer: [],
-				filterConfig: {
+				schemaConfig: {
 					dependsOnWebsiteSettingKeys: ['internal_database'],
 					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 				},

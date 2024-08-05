@@ -1,7 +1,8 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { InputBase } from './input-base';
-import { FormGroup } from '@angular/forms';
+import { AbstractControl, FormGroup } from '@angular/forms';
 import { CONTROLLER_TYPES } from '@shared/constants/inputs';
+import { formInputSize } from '@shared/models/form-input.model';
 import { isNotNullable } from '@shared/utilities/object';
 
 @Component({
@@ -13,11 +14,13 @@ export class FormInputComponent implements OnInit {
 	@Input() input: InputBase<any>;
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() datepickerDisabled = false;
+	@Input() block = false;
 	@Input() isLoading = false;
 	@Input() keyReference?: number;
 	@Output() textBoxUpdated = new EventEmitter<any>();
 	@Output() textBoxChange = new EventEmitter<any>();
 	@Output() textBoxBlur = new EventEmitter<any>();
+	@Output() inputKeypress = new EventEmitter<any>();
 	@Output() checkboxUpdated = new EventEmitter<any>();
 	@Output() radioUpdated = new EventEmitter<any>();
 	@Output() dateUpdated = new EventEmitter<any>();
@@ -45,6 +48,7 @@ export class FormInputComponent implements OnInit {
 	@Output() valueChanged = new EventEmitter<any>();
 	@Input() controlName: any;
 	@Input() fGroupName = '';
+	@Input() size: formInputSize = 'lg';
 	CONTROLLER_TYPES = CONTROLLER_TYPES;
 	document = document;
 	// for tags dropdown menu
@@ -172,7 +176,7 @@ export class FormInputComponent implements OnInit {
 
 	ngOnInit(): void {}
 
-	get field(): any {
+	get field(): AbstractControl | null {
 		return this.form.get(this.input.key);
 	}
 }

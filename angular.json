@@ -26,14 +26,7 @@
 						"polyfills": "src/polyfills.ts",
 						"tsConfig": "tsconfig.app.json",
 						"assets": ["src/favicon.ico", "src/assets"],
-						"styles": [
-							"src/styles.scss",
-							{
-								"input": "src/assets/styles.rtl.css",
-								"inject": false
-							},
-							"node_modules/intl-tel-input/build/css/intlTelInput.css"
-						],
+						"styles": ["src/styles.scss", "node_modules/intl-tel-input/build/css/intlTelInput.css"],
 						"scripts": [
 							"node_modules/intl-tel-input/build/js/utils.js",
 							"src/app/shared/scripts/ResizeSensor.js",
@@ -45,7 +38,10 @@
 						"buildOptimizer": false,
 						"sourceMap": true,
 						"optimization": false,
-						"namedChunks": true
+						"namedChunks": true,
+						"stylePreprocessorOptions": {
+							"includePaths": ["src/app/styles"]
+						}
 					},
 					"configurations": {
 						"production": {
@@ -69,13 +65,13 @@
 							"budgets": [
 								{
 									"type": "initial",
-									"maximumWarning": "4mb",
-									"maximumError": "7mb"
+									"maximumWarning": "7mb",
+									"maximumError": "8mb"
 								},
 								{
 									"type": "anyComponentStyle",
 									"maximumWarning": "2kb",
-									"maximumError": "12kb"
+									"maximumError": "28kb"
 								}
 							]
 						}

@@ -1,20 +1,8 @@
-<div class="modal-header">
-	<h6 class="modal-title w-100 fs-20 font-weight-bold gray-text-600 mb-3 text-center">
-		{{ 'talent_acquisition.on_site_candidate_signature' | translate }}
-	</h6>
-</div>
-<div class="modal-body">
-	<hyr-signature-form [formGroup]="formGroup"></hyr-signature-form>
-	<ng-container *ngIf="initialSignatureRequired">
-		<hyr-signature-form [formGroup]="formGroup" controlName="initial"></hyr-signature-form>
-	</ng-container>
-</div>
-<div class="modal-footer d-flex justify-content-center">
-	<hyr-button
-		(clicked)="activeModal.dismiss()"
-		type="button"
-		classes="btn-outline-primary"
-		label="others.cancel"
-	></hyr-button>
-	<hyr-button (clicked)="submit()" type="button" classes="btn-outline-primary" label="others.submit"></hyr-button>
-</div>
+<hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="submit()">
+	<ng-template #itemTemplate>
+		<hyr-signature-form [formGroup]="formGroup"></hyr-signature-form>
+		<ng-container *ngIf="initialSignatureRequired">
+			<hyr-signature-form [formGroup]="formGroup" controlName="initial"></hyr-signature-form>
+		</ng-container>
+	</ng-template>
+</hyr-modal-wrapper>

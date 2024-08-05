@@ -6,7 +6,6 @@ import { TranslateService } from '@ngx-translate/core';
 import * as ace from 'ace-builds';
 import { Ace } from 'ace-builds';
 import Editor = Ace.Editor;
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { FileUpload } from '@shared/components/form-inputs/components/file-upload/file-upload';
 import { EXCEL_EXTENSIONS } from '@shared/constants/inputs';
 import { Observable } from 'rxjs';
@@ -48,6 +47,10 @@ export class LandingSettingsComponent implements OnInit, AfterViewInit {
 				hideTopLabel: true,
 				asButton: true,
 				showPreviewContainer: false,
+				fileUploadType: 'as-button',
+				blockOn: 'sm',
+				block: true,
+				fileUploadBtnIcon: 'ri-file-upload-fill',
 				customValidator: (file: File): Observable<boolean> => {
 					return this.landingService.validateTranslationFile(file);
 				},
@@ -93,7 +96,6 @@ export class LandingSettingsComponent implements OnInit, AfterViewInit {
 					this.translateService.instant('technical_settings.landing_page_updated_successfully'),
 					{
 						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
 					},
 				);
 			});

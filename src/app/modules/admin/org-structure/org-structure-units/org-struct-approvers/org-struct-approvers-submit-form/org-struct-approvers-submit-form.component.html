@@ -1,5 +1,5 @@
 <section class="bg-white h-100">
-	<form (ngSubmit)="onSubmit()" [formGroup]="formGroup">
+	<form [formGroup]="formGroup">
 		<div class="row flex-column no-gutters">
 			<div class="w-100 mb-3">
 				<hyr-form-input
@@ -11,7 +11,7 @@
 			</div>
 			<div class="w-100">
 				<div class="form-group" *ngFor="let level of levels?.controls; let index = index">
-					<label class="col-12 px-0 text-capitalize">
+					<label class="col-12 px-0 text-capitalize text-left">
 						{{ 'settings.offer_settings.approver' | translate }} {{ index + 1 }}
 					</label>
 					<hyr-form-input
@@ -21,15 +21,6 @@
 						[form]="levelGroup(index)"
 					></hyr-form-input>
 				</div>
-			</div>
-
-			<div class="border-top mt-4 d-flex justify-content-end">
-				<hyr-button
-					label="settings.offer_settings.update"
-					classes="btn-primary mt-3 px-3 text-capitalize"
-					[disabled]="!formGroup.valid"
-				>
-				</hyr-button>
 			</div>
 		</div>
 	</form>

@@ -1,0 +1,50 @@
+<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false">
+	<ng-template #itemTemplate>
+		<div>
+			<div class="offer-image-container">
+				<img
+					class="w-100 h-100"
+					src="/assets/images/settings-page/offer-letter/offer-letter.png"
+					alt="offer-letter"
+				/>
+			</div>
+
+			<div class="p-4">
+				<div class="d-flex flex-column mb-3">
+					<span
+						class="text-heading font-weight-bold mb-2 text-truncate-one-line text-wrap"
+						[ngbTooltip]="offerLetterItem.name"
+						placement="top"
+					>
+						{{ offerLetterItem.name }}</span
+					>
+					<div class="mb-1 fs-14">
+						<span class="text-color mr-1"> {{ 'settings.created_on' | translate }}</span>
+						<hyr-date class="text-heading" [date]="offerLetterItem.created_at" formatType="date">
+						</hyr-date>
+					</div>
+				</div>
+
+				<div class="d-flex">
+					<hyr-button
+						type="btn-outline-dark"
+						icon="ri-eye-line"
+						class="mr-2"
+						(clicked)="onUpdate(true)"
+						*ngIf="canUpdate && !offerLetterItem.deleted"
+					>
+					</hyr-button>
+					<hyr-update-delete-restore
+						[canUpdate]="canUpdate && !offerLetterItem.deleted"
+						[canDelete]="canDelete && !offerLetterItem.deleted"
+						[canRestore]="canRestore && offerLetterItem.deleted"
+						(updateButtonClicked)="onUpdate()"
+						(deleteButtonClicked)="deleteRestoreClicked.emit()"
+						(restoreButtonClicked)="deleteRestoreClicked.emit()"
+					>
+					</hyr-update-delete-restore>
+				</div>
+			</div>
+		</div>
+	</ng-template>
+</hyr-primary-card-wrapper>

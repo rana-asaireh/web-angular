@@ -1,66 +1,101 @@
-<div [formGroup]="form" class="d-flex flex-column" [ngClass]="input.config?.classes" *ngIf="!input.config?.isNgbRadio">
-	<div class="d-flex flex-wrap custom-radio-container" [ngClass]="input.config?.radioListClasses">
-		<div
-			*ngFor="let radio of input?.config?.values; index as i"
-			[ngClass]="radio.classes"
-			class="custom-control custom-radio mx-2 mb-1"
+<div
+	class="d-flex row-gap-1 flex-wrap"
+	[ngClass]="[
+		input.config?.direction || '',
+		input.config?.vertical ? 'flex-column' : 'flex-row',
+		input.config?.radioStyle === 'containerBackground' ? 'bg-primary-300 p-3 rounded fit-width-content' : '',
+		input.config?.radioStyle === 'individualBackground' ? 'gap-1' : '',
+		input.config?.horizontalOn ? 'flex-column flex-' + input.config?.horizontalOn + '-row' : ''
+	]"
+	[formGroup]="form"
+	*ngIf="!input.config?.isNgbRadio"
+>
+	<label
+		[for]="radio.key"
+		class="custom-control custom-radio mb-0"
+		[ngClass]="{
+			'mr-4': !last && input.config?.radioStyle !== 'individualBackground',
+			'bg-primary-100 p-3 individual-background rounded': input.config?.radioStyle === 'individualBackground',
+			'm-0': input.config?.radioStyle === 'containerBackground',
+			'border-primary': currentActive === radio.value,
+			'border-transparent': currentActive !== radio.value && input.config?.radioStyle === 'individualBackground',
+			'd-flex algin-items-center justify-content-center': !!input.config?.radioStyle,
+			'flex-grow-1': radio.spaceBetweenRadioValues,
+			col: input.config?.withSameSize
+		}"
+		[class.custom-control-filter]="input.config?.filterStyle"
+		*ngFor="let radio of input?.config?.values; index as i; let last = last"
+	>
+		<ngb-progressbar
+			height="10px"
+			[value]="getProgressBarValue(radio)"
+			class="mb-1 ml-n4 bar"
+			*ngIf="input.config?.with_bar"
+		></ngb-progressbar>
+		<input
+			class="custom-control-input"
+			type="radio"
+			[id]="radio.key"
+			[formControlName]="input.key"
+			[value]="radio.value"
+			aria-label="radio"
+			(change)="inputChanged(radio.value)"
+			[attr.disabled]="input?.config?.isDisabled ? input.config?.isDisabled : null"
+		/>
+		<label
+			class="custom-control-label text-capitalize"
+			[class.custom-control-label-filter]="input.config?.filterStyle"
+			[ngClass]="{
+				clickable: !input?.config?.isDisabled,
+				'd-flex align-items-center justify-content-center': !!input.config?.radioStyle
+			}"
+			[for]="radio.key"
+			*ngIf="radio.label !== '' || radio.imageSrc"
 		>
-			<ngb-progressbar
-				height="10px"
-				[value]="getProgressBarValue(radio)"
-				class="mb-1 ml-n4 bar"
-				*ngIf="input.config?.with_bar"
-			></ngb-progressbar>
-			<input
-				type="radio"
-				[id]="radio.key"
-				[formControlName]="input.key"
-				[value]="radio.value"
-				aria-label="radio"
-				(change)="inputChanged(radio.value)"
-				[attr.disabled]="input?.config?.isReadOnly ? false : null"
-				class="custom-control-input"
-			/>
-			<label
-				[ngClass]="input?.config?.isReadOnly ? '' : 'clickable'"
-				[for]="radio.key"
-				*ngIf="radio.label !== '' || radio.imageSrc"
-				class="custom-control-label"
-			>
-				<span *ngIf="input?.config?.translationsPrefix">
-					{{ input?.config?.translationsPrefix + '.' + radio.label | translate }}
-				</span>
-				<span *ngIf="!input?.config?.translationsPrefix">
-					{{ input.label + radio.label | translate }}
-				</span>
-				<img *ngIf="radio.imageSrc" [src]="radio.imageSrc" [ngClass]="radio.imageClasses" />
-			</label>
-			<span class="checkmark"></span>
-		</div>
-	</div>
+			<span *ngIf="input?.config?.translationsPrefix">
+				{{ input?.config?.translationsPrefix + '.' + radio.label | translate }}
+			</span>
+			<span *ngIf="!input?.config?.translationsPrefix">
+				{{ input.label + radio.label | translate }}
+			</span>
+			<img style="height: 32px" *ngIf="radio.imageSrc" [src]="radio.imageSrc" />
+		</label>
+	</label>
 </div>
 
 <!-- ngb radio -->
-<div [formGroup]="form" *ngIf="input.config?.isNgbRadio">
+<div
+	[ngClass]="[input.config?.direction || '', input.config?.vertical ? 'flex-column' : 'flex-row']"
+	[formGroup]="form"
+	*ngIf="input.config?.isNgbRadio"
+>
 	<div
-		class="btn-group btn-group-toggle"
+		class="btn-group btn-group-toggle w-100"
 		ngbRadioGroup
 		[formControlName]="input.key"
-		[ngClass]="input.config?.classes"
+		[ngClass]="[
+			input.config?.classes ? input.config?.classes : '',
+			block ? 'w-100' : '',
+		]"
 	>
-		<label ngbButtonLabel class="btn-outline-primary" *ngFor="let radio of input?.config?.values; index as i">
+		<div
+			ngbButtonLabel
+			class="btn-custom-outline-dark d-flex align-items-center justify-content-center btn-custom-primary"
+			*ngFor="let radio of input?.config?.values; index as i"
+			[ngClass]="[input.config?.withSameSize ? 'col' : '']"
+		>
 			<input
+				class="custom-control-input"
 				ngbButton
 				type="radio"
 				[value]="radio.value"
 				[id]="input.key + i"
-				[ngClass]="radio.classes"
-				[disabled]="input?.config?.isReadOnly"
+				[attr.disabled]="input?.config?.isDisabled ? input.config?.isDisabled : null"
 				(change)="inputChanged(radio.value)"
 			/>
-			<span class="radio-btn-label">
-				{{ radio.label | translate }}
-			</span>
-		</label>
+			<label class="m-0 cursor-pointer" [for]="input.key + i">
+				<span [ngClass]="radio.icon"></span> {{ radio.label | translate }}
+			</label>
+		</div>
 	</div>
 </div>

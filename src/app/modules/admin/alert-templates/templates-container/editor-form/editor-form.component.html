@@ -1,31 +1,39 @@
 <form (ngSubmit)="onSubmit()" [formGroup]="formGroup">
-	<div class="pb-4 pt-0">
-		<div class="mb-4">
-			<div class="d-flex p-15 justify-content-between mb-4">
-				<h5>{{ 'settings.email_templates.template_editor' | translate }}</h5>
+	<div class="mx-n3 pb-4 pt-0 text-left position-relative primary-scrollbar">
+		<div class="border-bottom">
+			<div class="d-flex p-15 justify-content-between align-items-center px-3 py-4 pb-3">
+				<h5 class="my-0">{{ 'settings.email_templates.template_editor' | translate }}</h5>
 				<hyr-form-input [input]="alertEnabled" [form]="formGroup"></hyr-form-input>
 			</div>
 
-			<div class="mb-4">
+			<div class="bg-primary-100 py-3">
 				<hyr-languages-tabs
 					(changeLanguage)="changeLanguage($event)"
 					[selectedLanguage]="selectedLanguage"
 				></hyr-languages-tabs>
 			</div>
 
-			<div class="d-flex align-items-start flex-column mb-4" *ngIf="isDelayShown">
+			<div class="d-flex flex-column align-items-start p-4 gap-1" *ngIf="isDelayShown">
 				<hyr-dynamic-input-painter
 					[formGroup]="formGroup"
 					[inputData]="delayEnabledToggle"
 					(change)="onCheckboxIsDelayChange()"
 				></hyr-dynamic-input-painter>
-				<hyr-dynamic-input-painter
-					*ngIf="delayEnabledToggle.value"
-					[inputData]="delay"
-					[formGroup]="formGroup"
-				></hyr-dynamic-input-painter>
+				<div class="d-flex align-items-center gap-1 w-100">
+					<span *ngIf="!!delayEnabledToggle.value"
+						>{{ 'settings.days.after' | translate }} <sup class="text-danger">*</sup></span
+					>
+					<hyr-dynamic-input-painter
+						*ngIf="!!delayEnabledToggle.value"
+						[inputData]="delay"
+						[formGroup]="formGroup"
+						class="col-4"
+					></hyr-dynamic-input-painter>
+				</div>
 			</div>
-			<p class="fs-14">
+		</div>
+		<div class="p-3 mb-3 document-variables-container">
+			<p class="text-heading fs-14">
 				{{
 					(alertType === ALERT_TYPE.NOTIFICATION
 						? 'settings.notification_templates.template_editor_hint'
@@ -33,18 +41,17 @@
 					) | translate
 				}}
 			</p>
-			<div class="variables-list">
-				<div
-					class="d-inline-block gray-text primary-radius py-1 px-2 mr-2 my-1 fs-13"
+			<div class="d-flex flex-wrap gap-1 variables">
+				<hyr-copy
 					*ngFor="let variable of emailTemplateVariables"
-				>
-					{{ variable }}
-				</div>
+					[label]="variable"
+					[valueToCopy]="variable"
+				></hyr-copy>
 			</div>
 		</div>
-		<div class="bg-body p-3 p-lg-5">
-			<div class="bg-white m-md-3 p-2 p-md-4 primary-radius primary-border">
-				<div class="d-flex justify-content-center my-5">
+		<div class="bg-white py-4 px-3">
+			<div>
+				<div class="d-flex justify-content-center">
 					<hyr-logo *ngIf="logo" [logoUrl]="logo.translations?.[selectedLanguage] || logo.logo"></hyr-logo>
 				</div>
 				<div class="my-2 height-md">
@@ -54,32 +61,30 @@
 					<hyr-editor [editorData]="editorContent" (changed)="editorContentChanged($event)"></hyr-editor>
 				</div>
 			</div>
-			<div class="d-flex col-12 justify-content-end border-top mt-4">
-				<hyr-button
-					*ngIf="canResetTemplate && templateData._id"
-					classes="btn-primary mt-3 px-3"
-					type="button"
-					label="others.reset"
-					(clicked)="resetEmailTemplate()"
-				></hyr-button>
-				<hyr-button
-					label="settings.email_templates.preview"
-					type="button"
-					(clicked)="preview()"
-					classes="btn-primary mx-3 mt-3 px-3"
-					*ngIf="alertType === ALERT_TYPE.EMAIL"
-					[disabled]="!formGroup.valid || !editorContent"
-				>
-				</hyr-button>
-				<hyr-button
-					*ngIf="canUpdate"
-					[label]="templateData._id ? 'settings.email_templates.update' : 'others.create'"
-					classes="btn-primary mt-3 px-3"
-					[loading]="isLoading"
-					[disabled]="!formGroup.valid || !editorContent"
-				>
-				</hyr-button>
-			</div>
 		</div>
 	</div>
 </form>
+<div class="d-flex no-gutters justify-content-end px-0 mt-3 gap-1">
+	<hyr-button
+		type="btn-secondary"
+		*ngIf="canResetTemplate && templateData._id"
+		label="others.reset"
+		(clicked)="resetEmailTemplate()"
+	></hyr-button>
+	<hyr-button
+		type="btn-secondary"
+		label="settings.email_templates.preview"
+		(clicked)="preview()"
+		*ngIf="alertType === ALERT_TYPE.EMAIL"
+		[disabled]="!formGroup.valid || !editorContent"
+	>
+	</hyr-button>
+	<hyr-button
+		*ngIf="canUpdate"
+		[label]="templateData._id ? 'settings.email_templates.update' : 'others.create'"
+		[loading]="isLoading"
+		[disabled]="!formGroup.valid || !editorContent"
+		(clicked)="onSubmit()"
+	>
+	</hyr-button>
+</div>

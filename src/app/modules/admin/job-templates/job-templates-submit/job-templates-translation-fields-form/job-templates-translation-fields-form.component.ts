@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { AbstractControl, FormGroup } from '@angular/forms';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
@@ -11,7 +11,8 @@ import { InputBase } from '@shared/components/form-inputs/input-base';
 })
 export class JobTemplatesTranslationFieldsFormComponent {
 	@Input() formGroup: FormGroup = new FormGroup({});
-
+	@Input() selectedLanguage = '';
+	@Output() changeLanguage = new EventEmitter();
 	jobTitle: InputBase<string> = new TextBox({
 		key: 'job_title',
 		type: 'text',

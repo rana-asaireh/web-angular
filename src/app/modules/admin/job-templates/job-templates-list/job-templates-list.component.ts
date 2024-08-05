@@ -15,9 +15,8 @@ import { Observable } from 'rxjs';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { OrgStructeSelectionModalComponent } from '@shared/components/orgstructe-selection/orgstructe-selection-modal.component';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { EXCEL_EXTENSIONS } from '@shared/constants/inputs';
-import { PaginationService } from '@shared/components/pagination/pagination.service';
+import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { apiPaths } from '@shared/api-paths';
 
 @Component({
@@ -27,7 +26,6 @@ import { apiPaths } from '@shared/api-paths';
 })
 export class JobTemplatesListComponent implements OnInit {
 	templates!: JobTemplateResponse;
-	noResultsFound = false;
 	searchQuery = {
 		name: '',
 		status: FilterStatusOptions.ACTIVE,
@@ -39,6 +37,7 @@ export class JobTemplatesListComponent implements OnInit {
 	canDelete = false;
 	canDownload = false;
 	canUpload = false;
+	isLoading = true;
 
 	constructor(
 		public modalService: NgbModal,
@@ -58,7 +57,7 @@ export class JobTemplatesListComponent implements OnInit {
 			const queryParams = this.route.snapshot.queryParams;
 			this.searchQuery = {
 				status: queryParams?.filter || FilterStatusOptions.ACTIVE,
-				name: queryParams?.query || '',
+				name: queryParams?.term || '',
 			};
 
 			this.paginationService.pagination.page = +(params.get('page') || '1');
@@ -75,10 +74,15 @@ export class JobTemplatesListComponent implements OnInit {
 			config: {
 				accept: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel',
 				extensions: EXCEL_EXTENSIONS,
+				tooltip: 'man_power_plan.import_jobs_template',
 				hideTopLabel: true,
-				asButton: true,
-				buttonClasses: 'btn-primary w-100',
+				fileUploadType: 'as-button',
 				showPreviewContainer: false,
+				showValidationMsg: false,
+				hideLabelOn: 'lg-xl-d-none xl-xxl-d-none xxl-xxxl-d-none',
+				blockOn: 'sm',
+				block: true,
+				fileUploadBtnIcon: 'ri-file-upload-fill',
 				customValidator: (file: File): Observable<boolean> => {
 					const validateJobTemplateFileObservable = this.jobTemplateService.validateJobTemplateFile(file);
 					validateJobTemplateFileObservable.subscribe(() => {
@@ -86,14 +90,13 @@ export class JobTemplatesListComponent implements OnInit {
 					});
 					return validateJobTemplateFileObservable;
 				},
-				classes: 'w-100',
 			},
 		});
 		this.formGroup = this.inputsGeneratorService.generateFormGroup([this.bulkCvs]);
 	}
 
 	downloadBulkJobTemplate(): void {
-		this.modalService.open(OrgStructeSelectionModalComponent).result.then(
+		this.modalService.open(OrgStructeSelectionModalComponent, { centered: true }).result.then(
 			selectedOrgStructId => {
 				this.jobTemplateService
 					.getBulkJobTemplate({ org_structure: selectedOrgStructId })
@@ -128,12 +131,12 @@ export class JobTemplatesListComponent implements OnInit {
 
 	getJobTemplates(page = 1, params = {}): void {
 		this.jobTemplateService.get({ ...params, page, ...this.searchQuery }).subscribe(
-			(templates: any) => {
+			templates => {
 				this.paginationService.setPagination(page, templates.totalDocs, templates.limit);
 				this.templates = templates;
-				this.noResultsFound = !templates.docs.length;
+				this.isLoading = false;
 			},
-			() => (this.noResultsFound = true),
+			() => (this.isLoading = false),
 		);
 	}
 
@@ -143,7 +146,7 @@ export class JobTemplatesListComponent implements OnInit {
 
 	deleteModal(template: any): void {
 		const modal = this.modalService.open(ModalComponent, { centered: true });
-
+		modal.componentInstance.header = template.deleted ? 'settings.dropdown_values.restore' : 'settings.delete';
 		modal.componentInstance.body = this.translateService.instant(
 			template.deleted
 				? 'settings.job_templates.restore_form_modal_text_new'
@@ -164,7 +167,7 @@ export class JobTemplatesListComponent implements OnInit {
 									? 'settings.job_templates.restored_successfully'
 									: 'settings.job_templates.deleted_successfully',
 							),
-							{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
+							{ classname: 'bg-success text-light' },
 						);
 					});
 				}
@@ -184,5 +187,11 @@ export class JobTemplatesListComponent implements OnInit {
 
 	creatTemplate(): void {
 		this.router.navigateByUrl('/admin/job-templates/create');
+	}
+
+	reset($event: FormGroup): void {
+		$event.reset();
+		this.searchQuery.status = FilterStatusOptions.ACTIVE;
+		this.router.navigate([], { queryParams: {} });
 	}
 }

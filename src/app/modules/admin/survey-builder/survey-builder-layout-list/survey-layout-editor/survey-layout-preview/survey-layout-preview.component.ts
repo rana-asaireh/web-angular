@@ -2,10 +2,9 @@ import { Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
+import { EvaluationContentToBeViewed } from '@shared/models/evaluation-forms.model';
 import { Category, SurveyMarkingCriterion, RecommendationOption } from '@shared/models/survey.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { print } from '@shared/utilities/print';
-
 @Component({
 	selector: 'hyr-survey-layout-preview',
 	templateUrl: './survey-layout-preview.component.html',
@@ -26,7 +25,7 @@ export class SurveyLayoutPreviewComponent implements OnInit {
 	@Input() themeContent = '';
 	@Input() surveyId = '';
 	@Input() layoutVariables: { [key: string]: string } = {};
-	contentToBeViewed: any = null;
+	@Input() contentToBeViewed?: EvaluationContentToBeViewed;
 
 	constructor(
 		private websiteSettingsService: WebsiteSettingsService,
@@ -70,9 +69,5 @@ export class SurveyLayoutPreviewComponent implements OnInit {
 				themeContent: this.themeContent,
 			},
 		};
-	}
-
-	print(): void {
-		print({ areaIdName: 'survey' });
 	}
 }

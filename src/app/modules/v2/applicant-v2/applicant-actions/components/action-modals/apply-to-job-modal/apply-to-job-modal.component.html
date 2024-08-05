@@ -1,0 +1,14 @@
+<hyr-modal-wrapper
+	[modalSchema]="modalSchema"
+	[isLoading]="isLoading"
+	(submitClicked)="applyToJob()"
+	(closeButtonClicked)="closeModal.emit()"
+>
+	<ng-template #itemTemplate>
+		<p>{{ 'talent_acquisition.shortlist_candidate_to_job' | translate }}</p>
+		<hyr-form-input
+			[input]="jobsList"
+			[form]="formGroup"
+			(dropDownSearch)="getJobsList($event)"
+		></hyr-form-input> </ng-template
+></hyr-modal-wrapper>

@@ -1,0 +1,26 @@
+<div
+	class="d-flex flex-column justify-content-center card-container rounded-lg p-4 w-100 h-100 position-relative"
+	[ngClass]="[
+		cardInfoSchema.bgColor ? cardInfoSchema.bgColor : '',
+		cardInfoSchema.isFade ? 'bg-fade' : '',
+		cardInfoSchema.isActive ? 'bg-links' : '',
+		cardInfoSchema.isCenter ? 'align-items-center' : '',
+	]"
+>
+	<span
+		*ngIf="cardInfoSchema.value !== undefined && cardInfoSchema.value !== null"
+		class="font-weight-bolder pb-2 fs-18"
+		[ngClass]="[
+		cardInfoSchema.isActive ? 'text-white' :  cardInfoSchema.valueColor,
+		]"
+	>
+		{{ cardInfoSchema.value }}
+	</span>
+	<span
+		class="fs-14"
+		*ngIf="cardInfoSchema.label"
+		[ngClass]="[cardInfoSchema.isActive ? 'text-white' : cardInfoSchema.labelColor]"
+	>
+		{{ cardInfoSchema.label | translate }}
+	</span>
+</div>

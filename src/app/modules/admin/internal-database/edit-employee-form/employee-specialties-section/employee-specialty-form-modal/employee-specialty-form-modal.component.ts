@@ -5,6 +5,7 @@ import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dro
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { SelectedSpecialtyItem } from '@shared/models/internal-database.model';
 import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
 	selector: 'hyr-employee-specialty-form-modal',
@@ -25,6 +26,11 @@ export class EmployeeSpecialtyFormModalComponent implements OnInit, AfterViewIni
 	specialty: DynamicInput | undefined;
 	specialtyType: DynamicInput | undefined;
 	specialtyLevel: DynamicInput | undefined;
+	modalSchema: ModalWrapper = {
+		title: 'internal_database.specialties',
+		isSubmitButtonShown: false,
+		isCloseButtonShown: false,
+	};
 
 	constructor(public modal: NgbActiveModal) {
 		this.initializeInputs();

@@ -1,22 +1,8 @@
-<div class="modal-header border-0">
-	<h5 class="modal-title m-auto" *ngIf="!currentFinalApprovers!.length">
-		{{ 'settings.org_structure.unit.add_extra_approvers' | translate }}
-	</h5>
-	<h5 class="modal-title m-auto" *ngIf="currentFinalApprovers!.length">
-		{{ 'settings.org_structure.unit.edit_extra_approvers' | translate }}
-	</h5>
-</div>
-<div class="modal-body w-100">
-	<hyr-org-struct-approvers-submit-form
-		(formSubmitted)="submitExtraApprovers($event)"
-		[currentFinalApprovers]="currentFinalApprovers"
-	></hyr-org-struct-approvers-submit-form>
-</div>
-<div class="modal-footer justify-content-center border-0 py-3">
-	<button type="button" class="btn btn-outline-primary" (click)="modal.dismiss(false)">
-		{{ 'others.cancel' | translate }}
-	</button>
-	<button type="button" ngbAutofocus class="btn btn-primary" (click)="closeModal()">
-		{{ 'others.ok' | translate }}
-	</button>
-</div>
+<hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="submitExtraApprovers()">
+	<ng-template #itemTemplate>
+		<hyr-org-struct-approvers-submit-form
+			(approversUpdated)="updateApprovers($event)"
+			[currentFinalApprovers]="currentFinalApprovers"
+		></hyr-org-struct-approvers-submit-form>
+	</ng-template>
+</hyr-modal-wrapper>

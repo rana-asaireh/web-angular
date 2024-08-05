@@ -5,16 +5,17 @@ import { TranslateService } from '@ngx-translate/core';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import { Folder } from '@shared/models/folder.model';
+import { Folder, FoldersList } from '@shared/models/folder.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TalentAcquisitionService } from '../services/talent-acquisition.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
-import { ActivatedRoute, ParamMap } from '@angular/router';
-import { PaginationService } from '@shared/components/pagination/pagination.service';
+import { ActivatedRoute, ParamMap, Router } from '@angular/router';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
+import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { FolderModalComponent } from '../candidate-search/folder-modal/folder-modal.component';
 import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
+import { JOB_POST_GENERAL } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-folders',
@@ -24,20 +25,25 @@ import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
 export class FoldersComponent implements OnInit {
 	selectedFolderId = '';
 	form = new FormGroup({});
-	folderList: any;
+	folderList?: FoldersList;
 	editFolder = false;
 	folderToEditId = '';
 	createNewFolderModalReference: NgbModalRef | null = null;
 	folderName: TextBox = new TextBox({
 		key: 'folderName',
-		label: 'talent_acquisition.folder_name',
-		placeholder: '',
+		label: 'talent_acquisition.folder_name_v1',
+		placeholder: 'others.enter_v2',
 		validation: { required: true },
 	});
 	canCreate = false;
 	canUpdate = false;
 	canDelete = false;
+	modalSchema: ModalWrapper = {
+		title: 'talent_acquisition.folder',
+		isCloseButtonShown: false,
+	};
 	searchQuery = { status: FilterStatusOptions.ACTIVE, term: '' };
+	searchInputValue = '';
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -47,6 +53,7 @@ export class FoldersComponent implements OnInit {
 		private inputsGeneratorService: InputsGeneratorService,
 		private currentUserService: CurrentUserService,
 		private route: ActivatedRoute,
+		private router: Router,
 		public paginationService: PaginationService,
 	) {}
 
@@ -56,9 +63,10 @@ export class FoldersComponent implements OnInit {
 			const queryParams = this.route.snapshot.queryParams;
 			this.searchQuery = {
 				status: queryParams.filter || FilterStatusOptions.ACTIVE,
-				term: queryParams?.query || '',
+				term: queryParams?.term || '',
 			};
 			this.paginationService.pagination.page = +(params.get('page') || '1');
+			this.searchInputValue = params.get(JOB_POST_GENERAL.TERM) || '';
 			this.getFolders();
 		});
 		this.initRoles();
@@ -92,9 +100,7 @@ export class FoldersComponent implements OnInit {
 			centered: true,
 		});
 		modalReference.componentInstance.header = this.translateService.instant(
-			folder.deleted
-				? 'talent_acquisition.restore_folder_confirmation_title'
-				: 'talent_acquisition.delete_folder_confirmation_title',
+			folder.deleted ? 'settings.dropdown_values.restore' : 'settings.dropdown_values.delete',
 		);
 		modalReference.componentInstance.body = this.translateService.instant(
 			folder.deleted
@@ -112,7 +118,6 @@ export class FoldersComponent implements OnInit {
 						),
 						{
 							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
 						},
 					);
 					this.getFolders();
@@ -121,7 +126,7 @@ export class FoldersComponent implements OnInit {
 			.catch(() => {});
 	}
 
-	createUpdateFolder(folder?: Folder) {
+	createUpdateFolder(folder?: Folder): void {
 		const modalReference = this.modalService.open(FolderModalComponent);
 		if (!folder) {
 			modalReference.result.then(
@@ -132,7 +137,6 @@ export class FoldersComponent implements OnInit {
 							this.translateService.instant('talent_acquisition.folder_added_successfully'),
 							{
 								classname: 'bg-success text-light',
-								delay: TOAST_DEFAULT_DELAY,
 							},
 						);
 					});
@@ -148,7 +152,6 @@ export class FoldersComponent implements OnInit {
 							this.translateService.instant('talent_acquisition.folder_updated_successfully'),
 							{
 								classname: 'bg-success text-light',
-								delay: TOAST_DEFAULT_DELAY,
 							},
 						);
 						this.getFolders();
@@ -161,5 +164,10 @@ export class FoldersComponent implements OnInit {
 
 	changePage(event: any): void {
 		this.paginationService.changePage(event);
+	}
+
+	reset($event: FormGroup): void {
+		$event.reset();
+		this.router.navigate([], { queryParams: {} });
 	}
 }

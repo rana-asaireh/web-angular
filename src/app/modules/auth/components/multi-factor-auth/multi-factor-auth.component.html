@@ -1,0 +1,74 @@
+<div
+	*ngIf="!isMfaUpdated"
+	class="d-flex flex-wrap justify-content-between align-items-center auth-page-wrapper text-left"
+>
+	<div class="col-lg-6 p-2">
+		<hyr-auth-info-section>
+			<ng-template #infoSectionTemplate>
+				<h1 class="font-weight-bolder fs-48">
+					{{ 'reset_multi_factor_authentication.create_a_new' | translate }}
+					<span class="text-primary">{{
+						'reset_multi_factor_authentication.multi_factor_code' | translate
+					}}</span>
+				</h1>
+				<span class="fs-18 mt-3">{{
+					'reset_multi_factor_authentication.mfa_code_note_key_new' | translate
+				}}</span>
+			</ng-template>
+		</hyr-auth-info-section>
+	</div>
+	<div class="col-lg-5 px-0">
+		<form class="w-100 pt-5" (ngSubmit)="onSubmit()" [formGroup]="form">
+			<div class="d-flex align-items-center justify-content-center">
+				<img [src]="qrCode" />
+			</div>
+			<div class="mt-4">
+				<span>{{ 'reset_multi_factor_authentication.new_code_key' | translate }}</span>
+				<div class="mfa-inputs d-flex justify-content-between mt-2">
+					<hyr-dynamic-input-painter
+						*ngFor="let mfaInput of mfaNums.controls; let i = index"
+						[ngClass]="'mfa' + i"
+						formArrayName="mfaInputs"
+						class="mfa-input"
+						[inputData]="mfaNum"
+						[formGroup]="$any(mfaInput)"
+						(textBoxInputChanged)="focusNext($event, i)"
+						(textBoxInputKeypress)="mfaInputUpdated($event)"
+					></hyr-dynamic-input-painter>
+				</div>
+			</div>
+			<div class="my-4">
+				<span>{{ 'reset_multi_factor_authentication.confirm_code_key' | translate }}</span>
+				<div class="mfa-inputs d-flex justify-content-between mt-2">
+					<hyr-dynamic-input-painter
+						*ngFor="let mfaInput of confirmMfaInputs.controls; let i = index"
+						formArrayName="confirmMfaInputs"
+						class="mfa-input"
+						[ngClass]="'mfa' + (i + MFA_NUMBER_OF_INPUTS)"
+						[inputData]="mfaNum"
+						[formGroup]="$any(mfaInput)"
+						(textBoxInputChanged)="focusNext($event, i + MFA_NUMBER_OF_INPUTS)"
+						(textBoxInputKeypress)="mfaInputUpdated($event)"
+					></hyr-dynamic-input-painter>
+				</div>
+			</div>
+			<hyr-button
+				buttonType="submit"
+				label="reset_multi_factor_authentication.reset_mfa_submit_label"
+				id="submit-btn"
+				class="submit-btn"
+				[loading]="isLoading"
+				[disabled]="!form.valid || isLoading"
+				size="btn-lg"
+				[block]="true"
+			></hyr-button>
+		</form>
+	</div>
+</div>
+
+<div class="auth-page-wrapper" *ngIf="isMfaUpdated">
+	<hyr-reset-success
+		[isEmailSent]="false"
+		successMsg="reset_multi_factor_authentication.reset_multi_factor_updated_successfully"
+	></hyr-reset-success>
+</div>

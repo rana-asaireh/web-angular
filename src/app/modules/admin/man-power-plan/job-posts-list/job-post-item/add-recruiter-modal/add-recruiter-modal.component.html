@@ -1,60 +1,75 @@
-<div class="modal-header">
-	<h6 class="modal-title w-100 fs-15 font-weight-bold gray-text-600 mb-3 text-center">
-		{{ 'man_power_plan.add_recruiters_to_this_job' | translate }}
-	</h6>
-</div>
-<div *ngIf="isLoading" class="modal-body d-flex justify-content-center align-items-center">
-	<div class="spinner-border text-primary" role="status"></div>
-	<span class="mx-2">{{ 'others.loading' | translate }}</span>
-</div>
-<ng-container *ngIf="!isLoading">
-	<div class="mt-2 modal-body fs-14" *ngIf="!jobsListExists">
-		{{ 'man_power_plan.no_job_selected' | translate }}
-	</div>
-	<div class="mt-2 modal-body fs-14" *ngIf="bulkApprove && jobsListExists">
-		<ul>
-			<li class="ml-1 mb-1 border-bottom" *ngFor="let orgStructure of orgStructureList; let index = index">
-				<div>
-					<span class="font-weight-bold">{{ 'man_power_plan.org_structure' | translate }}</span>
-					{{ orgStructure.orgStructure.name }}
+<hyr-modal-wrapper [modalSchema]="modalSchema">
+	<ng-template #itemTemplate>
+		<div class="pb-4">
+			<div *ngIf="isLoading" class="modal-body d-flex justify-content-center align-items-center">
+				<div class="spinner-border text-primary" role="status"></div>
+				<span class="mx-2">{{ 'others.loading' | translate }}</span>
+			</div>
+			<ng-container *ngIf="!isLoading">
+				<div *ngIf="!jobsListExists" class="px-4">
+					{{ 'man_power_plan.no_job_selected' | translate }}
 				</div>
-				<div class="font-weight-bold mt-2">{{ 'man_power_plan.jobs' | translate }}:</div>
-				<div *ngFor="let jobPost of orgStructure.jobs" class="ml-5 mt-1">
-					{{ jobPost?.translations?.[currentUserLanguage]?.title || jobPost.basic_details.title }}
-				</div>
-				<div class="font-weight-bold mt-2">{{ 'man_power_plan.recruiters' | translate }}</div>
-				<div class="mt-1">
-					<div>
-						<hyr-form-input
-							*ngIf="controls[index]"
-							[input]="controls[index]"
-							[form]="orgStructureRecruitersGroup(index)"
-						></hyr-form-input>
+
+				<div
+					*ngIf="bulkApprove && jobsListExists"
+					class="px-4"
+					[ngClass]="[orgStructureList.length > 2 ? 'jobs-list-container overflow-auto' : '']"
+				>
+					<div
+						*ngFor="let orgStructure of orgStructureList; let index = index; let last = last"
+						[ngClass]="[!last ? 'border-bottom pb-3 mb-3' : '']"
+					>
+						<span class="font-weight-bold text-heading">
+							{{ 'man_power_plan.org_structure' | translate }}:
+						</span>
+						<span class="text-color">{{ orgStructure.orgStructure.name }}</span>
+						<div class="d-flex align-items-baseline gap-1 mt-2">
+							<div class="font-weight-bold text-heading">{{ 'man_power_plan.jobs' | translate }}:</div>
+							<div class="d-flex align-items-center flex-wrap">
+								<p
+									class="d-flex text-color m-0"
+									*ngFor="let jobPost of orgStructure.jobs; let last = last"
+								>
+									<span>
+										{{ jobPost?.translations?.[currentUserLanguage]?.title || jobPost.basic_details.title }}
+									</span>
+									<span *ngIf="!last">{{ 'others.comma_v3' | translate }}</span>
+								</p>
+							</div>
+						</div>
+
+						<div class="font-weight-bold text-heading mt-2">
+							{{ 'man_power_plan.recruiters_v2' | translate }}
+						</div>
+						<div class="mt-1">
+							<hyr-form-input
+								*ngIf="controls[index]"
+								[input]="controls[index]"
+								[form]="orgStructureRecruitersGroup(index)"
+							></hyr-form-input>
+						</div>
 					</div>
 				</div>
-			</li>
-		</ul>
-	</div>
-	<div class="modal-body fs-14" *ngIf="!bulkApprove">
-		<hyr-form-input [input]="recruiters" [form]="form"></hyr-form-input>
-	</div>
-</ng-container>
 
-<div class="modal-footer justify-content-center">
-	<hyr-button
-		type="button"
-		classes="btn-outline-primary"
-		label="others.cancel"
-		(clicked)="activeModal.close(0)"
-		[disabled]="isLoading || isSubmitting"
-	></hyr-button>
-	<hyr-button
-		*ngIf="jobsListExists && !isLoading"
-		type="button"
-		classes="btn-primary"
-		label="man_power_plan.approve_job_and_assign_recruiter"
-		(clicked)="onSubmit()"
-		[loading]="isSubmitting"
-		[disabled]="isSubmitting"
-	></hyr-button>
-</div>
+				<div class="fs-14 px-4" *ngIf="!bulkApprove">
+					<hyr-form-input [input]="recruiters" [form]="form"></hyr-form-input>
+				</div>
+			</ng-container>
+		</div>
+	</ng-template>
+	<ng-template #buttonsTemplate>
+		<hyr-button
+			type="btn-secondary"
+			label="others.cancel"
+			(clicked)="activeModal.close(0)"
+			[disabled]="isLoading || isSubmitting"
+		></hyr-button>
+		<hyr-button
+			*ngIf="jobsListExists && !isLoading"
+			label="man_power_plan.approve_job_and_assign_recruiter"
+			(clicked)="onSubmit()"
+			[loading]="isSubmitting"
+			[disabled]="isSubmitting"
+		></hyr-button>
+	</ng-template>
+</hyr-modal-wrapper>

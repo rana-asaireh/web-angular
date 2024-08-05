@@ -1,25 +1,6 @@
-@import '../../../../styles/variables.scss';
-
-.list-card {
-	&:hover {
-		background-color: $body-bg !important;
-		.btn {
-			background-color: $body-bg !important;
-		}
-	}
-
-	transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out,
-		box-shadow 0.15s ease-in-out;
-}
-
-.border-bottom-primary {
-	border-bottom: 2px solid var(--primary);
-}
-
+@import 'variables.scss';
 .selected {
 	font-weight: bold;
-	background-color: $body-bg !important;
-	.btn {
-		background-color: $body-bg !important;
-	}
+	background-color: var(--primary-100) !important;
+	color: var(--primary) !important;
 }

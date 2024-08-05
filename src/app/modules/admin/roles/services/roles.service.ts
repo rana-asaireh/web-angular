@@ -13,6 +13,7 @@ export class RolesService {
 	get(options: FilterOptions): Observable<any> {
 		const id = options?.id;
 		delete options.id;
+		options.sort = 'fixed:-1';
 		return this.http.get(`${apiPaths.admin.roles}` + (id ? `/${id}` : ''), { params: options as any });
 	}
 	delete(role: Role): Observable<any> {

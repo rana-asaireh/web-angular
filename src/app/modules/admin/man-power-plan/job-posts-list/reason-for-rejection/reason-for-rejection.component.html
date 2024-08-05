@@ -1,21 +1,7 @@
-<div>
-	<div class="modal-header">
-		<h6 class="modal-title w-100 fs-15 font-weight-bold gray-text-600 mb-3 text-center">
-			{{ 'man_power_plan.reason_for_rejection_title' | translate }}
-		</h6>
-		<hyr-button type="button" classes="btn-sm text-primary" icon="close" (clicked)="modal.dismiss()"></hyr-button>
-	</div>
-	<form [formGroup]="form">
-		<div class="modal-body">
+<hyr-modal-wrapper [modalSchema]="modalSchema" [submitButtonIsDisabled]="!form.valid" (submitClicked)="modal.close()">
+	<ng-template #itemTemplate>
+		<form [formGroup]="form">
 			<hyr-form-input [input]="reason" [form]="form"></hyr-form-input>
-		</div>
-		<div *ngIf="editable" class="modal-footer">
-			<hyr-button
-				label="man_power_plan.save"
-				classes="btn-outline-primary"
-				[disabled]="!form.valid"
-				(clicked)="modal.close()"
-			></hyr-button>
-		</div>
-	</form>
-</div>
+		</form>
+	</ng-template>
+</hyr-modal-wrapper>

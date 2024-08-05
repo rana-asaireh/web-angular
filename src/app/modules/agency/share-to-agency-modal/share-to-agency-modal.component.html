@@ -1,29 +1,27 @@
-<div class="modal-header">
-	<h6 class="modal-title w-100 fs-20 font-weight-bold gray-text-600 mb-3 text-center">
-		{{ 'agency.share_with_agency' | translate }}
-	</h6>
-</div>
-<div class="modal-body">
-	<form [formGroup]="formGroup" *ngIf="formGroup && agencies">
-		<hyr-form-input
-			[form]="formGroup"
-			[input]="agencies"
-			(dropDownSearch)="dropDownSearch($event)"
-			(dropdownScrolledToEnd)="dropdownScrolledToEnd()"
-		></hyr-form-input>
-	</form>
-</div>
-<div class="modal-footer d-flex justify-content-center">
+<hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="activeModal.close(formGroup.value)">
+	<ng-template #itemTemplate>
+		<form [formGroup]="formGroup" *ngIf="formGroup && agencies">
+			<hyr-form-input
+				[form]="formGroup"
+				[input]="agencies"
+				(dropDownSearch)="dropDownSearch($event)"
+				(dropdownScrolledToEnd)="dropdownScrolledToEnd()"
+			></hyr-form-input>
+		</form>
+	</ng-template>
+</hyr-modal-wrapper>
+<!-- <TODO>check what to sent instead of .close(form.value)</TODO> -->
+<!-- <div class="modal-footer d-flex justify-content-center">
 	<hyr-button
 		(clicked)="activeModal.dismiss()"
-		type="button"
+		 
 		classes="btn-outline-primary"
 		label="others.cancel"
 	></hyr-button>
 	<hyr-button
 		(clicked)="activeModal.close(formGroup.value)"
-		type="button"
+		 
 		classes="btn-primary"
 		label="others.add"
 	></hyr-button>
-</div>
+</div> -->

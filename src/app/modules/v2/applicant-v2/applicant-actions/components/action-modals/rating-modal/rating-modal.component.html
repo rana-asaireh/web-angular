@@ -1,0 +1,14 @@
+<hyr-modal-wrapper
+	[modalSchema]="modalSchema"
+	[submitButtonIsDisabled]="isLoading"
+	(submitClicked)="submitRating()"
+	(closeButtonClicked)="onClose()"
+>
+	<ng-template #itemTemplate>
+		<div class="fs-45 mb-3">
+			<hyr-rating [readonly]="false" [rate]="ratingValue" (rateChanged)="rateChanged($event)"></hyr-rating>
+		</div>
+
+		<hyr-form-input [input]="comments" [form]="formGroup"></hyr-form-input>
+	</ng-template>
+</hyr-modal-wrapper>

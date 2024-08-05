@@ -1,35 +1,22 @@
 @import 'src/app/styles/variables';
-
-.permission {
-	overflow-wrap: anywhere;
-}
-
-.category {
-	&.active {
-		::ng-deep {
-			label {
-				border: $border-width solid var(--primary) !important;
-			}
-		}
-
-		.bar-tab {
-			background-color: var(--primary);
-		}
-	}
-
-	&:not(.active) {
-		::ng-deep {
-			label {
-				&.checked {
-					border: none;
-				}
-			}
-		}
+.active {
+	background-color: var(--primary-100);
+	color: $white !important;
+	#icon {
+		background-color: var(--primary-100) !important;
+		filter: brightness(1.2);
 	}
 }
+.container {
+	width: 140px;
+	height: 140px;
+}
 
-.bar-tab {
-	height: 6px;
-	border-radius: 2px;
-	background-color: $light-blue-300;
+.icon-container {
+	min-width: 40px;
+	min-height: 40px;
+	> icon {
+		width: inherit;
+		height: inherit;
+	}
 }

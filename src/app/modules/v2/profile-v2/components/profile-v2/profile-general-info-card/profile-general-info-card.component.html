@@ -1,0 +1,42 @@
+<div class="d-flex flex-column flex-md-row row-gap-2 align-items-md-center">
+	<div class="mr-3 fit-height-content">
+		<hyr-image [url]="this.applicantData?.profile_picture"></hyr-image>
+	</div>
+
+	<div class="d-flex flex-column row-gap-1">
+		<span
+			>{{ 'talent_acquisition.reference_id' | translate }}:
+			<span class="text-primary">{{ applicantData?.job_seeker_sequential_id }}</span></span
+		>
+		<span
+			class="font-weight-bolder text-heading text-truncate-sm-one-line"
+			*ngIf="applicantData?.full_name || (applicantData?.first_name && applicantData?.last_name)"
+		>
+			{{ applicantData?.full_name || applicantData.first_name + ' ' + applicantData.last_name }}
+		</span>
+		<span *ngIf="showJobTitle && currentCompany.job">
+			{{ currentCompany.job }}
+		</span>
+		<span *ngIf="applicantData?.sector_experience">
+			{{ applicantData?.sector_experience?.translations?.[currentLanguage]?.job_post || applicantData?.sector_experience?.name}}
+		</span>
+		<span>
+			{{applicantData.current_city_of_residence?.translations?.[currentLanguage]?.job_post ||
+            applicantData.current_city_of_residence?.job_post
+			}}
+			<span *ngIf="applicantData?.current_country_of_residence && applicantData?.current_city_of_residence"
+				>,</span
+			>
+			{{ applicantData.current_country_of_residence?.translations?.[currentLanguage]?.job_post
+            ||applicantData.current_country_of_residence?.job_post }}
+		</span>
+		<span *ngIf="applicantData.blacklisted" class="text-danger">
+			{{ 'talent_acquisition.blacklisted' | translate }}
+		</span>
+		<hyr-user-tag [profile]="applicantData" *ngIf="!applicantData.completed || applicantData?.uploaded_by">
+		</hyr-user-tag>
+		<span class="text-primary bg-primary-100 fit-width-content p-2 rounded fs-14" *ngIf="uploadedByAgency">
+			{{ 'job_seeker.agency' | translate }} - {{ uploadedByAgency?.name }}
+		</span>
+	</div>
+</div>

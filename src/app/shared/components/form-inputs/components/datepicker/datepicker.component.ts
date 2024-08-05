@@ -8,23 +8,39 @@ import {
 	KeyValueDiffers,
 	DoCheck,
 } from '@angular/core';
-import { NgbDateStruct } from '@ng-bootstrap/ng-bootstrap';
+import {
+	NgbCalendar,
+	NgbDate,
+	NgbDateParserFormatter,
+	NgbDateStruct,
+	NgbDatepickerI18n,
+} from '@ng-bootstrap/ng-bootstrap';
 import { InputBase } from '../../input-base';
 import { FormGroup } from '@angular/forms';
 
-import { fromNgbDateToDate, generateDateObject, yearMonthDay } from '@shared/utilities/dates';
+import { fromNgbDateToDate, generateDateObject, getDateString, yearMonthDay } from '@shared/utilities/dates';
 import { NOW } from '@shared/constants/general';
+import { formInputSize } from '@shared/models/form-input.model';
+import { CustomDatepickerI18nService } from './datepicker-18n';
+import { CustomDateParserFormatter } from './adapters/custom-date-parser-formatter';
 
 @Component({
 	selector: 'hyr-datepicker',
 	templateUrl: './datepicker.component.html',
 	styleUrls: ['./datepicker.component.scss'],
+	providers: [
+		{ provide: NgbDatepickerI18n, useClass: CustomDatepickerI18nService },
+		{
+			provide: NgbDateParserFormatter,
+			useClass: CustomDateParserFormatter,
+		},
+	],
 })
 export class DatepickerComponent implements OnInit, DoCheck {
-	dateModel: NgbDateStruct | null;
 	@Input() input: InputBase<string | number[]>;
 	@Input() disabled = false;
 	@Input() form: FormGroup = new FormGroup({});
+	@Input() size: formInputSize = 'md';
 	@Output() dateSelected = new EventEmitter<any>();
 	@Output() inputUpdated = new EventEmitter<any>();
 	minErrorMsg = false;
@@ -32,11 +48,22 @@ export class DatepickerComponent implements OnInit, DoCheck {
 	minDateFormatted = '';
 	maxDateFormatted = '';
 	isMinDateGreaterThanMaxDate = false;
+	dateModel = generateDateObject(new Date());
+	// for months range datePicker
+	hoveredDate: NgbDate | null = null;
+	fromDate: NgbDate | null;
+	toDate: NgbDate | null;
+
 	// to detect changes in min and max properties inside this.input.validation
 	private validationDiffer: KeyValueDiffer<string, number> | undefined;
 
-	constructor(private differs: KeyValueDiffers) {
-		this.dateModel = generateDateObject(new Date());
+	constructor(
+		private differs: KeyValueDiffers,
+		private calendar: NgbCalendar,
+		public formatter: NgbDateParserFormatter,
+	) {
+		this.fromDate = calendar.getToday();
+		this.toDate = calendar.getNext(calendar.getToday(), 'd', 10);
 		this.input = {
 			value: generateDateObject(new Date()),
 			controlType: '',
@@ -50,6 +77,11 @@ export class DatepickerComponent implements OnInit, DoCheck {
 		};
 	}
 	ngOnInit(): void {
+		//for testing between(single and range)
+		this.input.config = {
+			dateType: 'single',
+			...this.input.config,
+		};
 		if (this.input.config && this.input.config.defaultEmpty) {
 			this.dateModel = null;
 		}
@@ -135,8 +167,10 @@ export class DatepickerComponent implements OnInit, DoCheck {
 			this.isMinDateGreaterThanMaxDate = new Date(this.minDateFormatted) > new Date(this.maxDateFormatted);
 		}
 	}
-
-	onDayClicked(date: NgbDateStruct): void {
+	dateSelect(date: NgbDateStruct): void {
+		if (!this.input.config?.days) {
+			this.dateSelected.emit({ date, input: this.input });
+		}
 		const value = [...(this.input.value || [])];
 		const index = value.indexOf(date.day);
 		if (index === -1) {
@@ -147,18 +181,70 @@ export class DatepickerComponent implements OnInit, DoCheck {
 		this.form.patchValue({
 			[this.input.key]: value,
 		});
+		this.input.value = value as number[];
 	}
 
-	isSelected(date: NgbDateStruct): boolean {
-		const currentValue = this.form.value[this.input.key];
-		if (currentValue) {
-			return currentValue.findIndex((day: number) => day === date.day) >= 0;
+	isSelected(date: NgbDate): boolean {
+		if (this.input.config?.days) {
+			const currentValue = this.form.value[this.input.key];
+			if (currentValue) {
+				return currentValue.findIndex((day: number) => day === date.day) >= 0;
+			}
+		} else {
+			if (this.input.config?.selectedDates) {
+				return !!this.input.config?.selectedDates[getDateString(date)];
+			}
 		}
-
 		return false;
 	}
 
 	defaultMarkDisabled(): boolean {
 		return false;
+	}
+
+	// months range picker methods
+	onDateSelection(date: NgbDate) {
+		if (!this.fromDate && !this.toDate) {
+			this.fromDate = date;
+		} else if (this.fromDate && !this.toDate && date && date.after(this.fromDate)) {
+			this.toDate = date;
+		} else {
+			this.toDate = null;
+			this.fromDate = date;
+		}
+		if (this.fromDate && !this.toDate) {
+			this.dateSelected.emit({ date: this.fromDate, input: this.input });
+		} else {
+			this.dateSelected.emit({ date: this.fromDate, input: this.input });
+			this.dateSelected.emit({ date: this.toDate, input: this.input });
+		}
+	}
+
+	isHovered(date: NgbDate) {
+		return (
+			this.fromDate &&
+			!this.toDate &&
+			this.hoveredDate &&
+			date.after(this.fromDate) &&
+			date.before(this.hoveredDate)
+		);
+	}
+
+	isInside(date: NgbDate) {
+		return this.toDate && date.after(this.fromDate) && date.before(this.toDate);
+	}
+
+	isRange(date: NgbDate) {
+		return (
+			date.equals(this.fromDate) ||
+			(this.toDate && date.equals(this.toDate)) ||
+			this.isInside(date) ||
+			this.isHovered(date)
+		);
+	}
+
+	validateInput(currentValue: NgbDate | null, input: string): NgbDate | null {
+		const parsed = this.formatter.parse(input);
+		return parsed && this.calendar.isValid(NgbDate.from(parsed)) ? NgbDate.from(parsed) : currentValue;
 	}
 }

@@ -11,7 +11,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { PaginationService } from '@shared/components/pagination/pagination.service';
+import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 
 @Component({
 	selector: 'hyr-evaluation-forms-list',
@@ -48,7 +48,7 @@ export class EvaluationFormsListComponent implements OnInit {
 			const queryParams = this.route.snapshot.queryParams;
 			this.searchQuery = {
 				status: queryParams?.filter || FilterStatusOptions.ACTIVE,
-				name: queryParams?.query || '',
+				name: queryParams?.term || '',
 			};
 
 			this.paginationService.pagination.page = +(params.get('page') || '1');
@@ -90,7 +90,7 @@ export class EvaluationFormsListComponent implements OnInit {
 	}
 
 	onEdit(id: string): void {
-		this.router.navigate([`admin/evaluation-form/update/${id}`]);
+		this.router.navigate([`admin/evaluation-form/list/update/${id}`]);
 	}
 
 	changePage(event: any): void {
@@ -108,7 +108,9 @@ export class EvaluationFormsListComponent implements OnInit {
 				value: name,
 			},
 		);
-
+		modal.componentInstance.header = this.translateService.instant(
+			!form.deleted ? 'settings.dropdown_values.delete' : 'settings.dropdown_values.restore',
+		);
 		modal.result
 			.then(result => {
 				if (result) {
@@ -131,5 +133,9 @@ export class EvaluationFormsListComponent implements OnInit {
 			})
 			.catch(() => {})
 			.finally();
+	}
+
+	createClicked(): void {
+		this.router.navigate(['admin/evaluation-form/list/create']);
 	}
 }

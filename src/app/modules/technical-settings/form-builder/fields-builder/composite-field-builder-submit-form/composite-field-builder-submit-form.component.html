@@ -1,5 +1,5 @@
 <div class="h-100 d-flex flex-column">
-	<div class="page-head">
+	<div class="d-flex justify-content-between">
 		<h2 class="fs-20 text-capitalize mb-2 mb-md-0 text-headings">
 			{{ 'settings.form_builder.manage_composite_fields' | translate }}
 		</h2>
@@ -7,7 +7,7 @@
 	</div>
 	<form class="row no-gutters flex-column flex-md-row pt-1">
 		<div class="col-md-9">
-			<div class="list-container bg-white mr-3 p-4 mt-2">
+			<div class="bg-white mr-3 p-4 mt-2">
 				<form class="row no-gutters flex-column pt-1">
 					<div class="d-flex align-items-center justify-content-between w-100">
 						<div class="col-md-5 px-0">
@@ -51,7 +51,7 @@
 							(dndStart)="updateMoveFieldType(moveTypes.INTERNAL)"
 							class="d-flex flex-column my-3"
 						>
-							<div class="d-flex flex-row w-100">
+							<div class="d-flex flex-row w-100 gap-1">
 								<hyr-dynamic-input-painter
 									[formGroup]="compositeFormGroup"
 									[inputData]="item"
@@ -61,17 +61,15 @@
 									translationsPrefix="fields_list"
 								></hyr-dynamic-input-painter>
 								<hyr-button
-									classes="btn-none btn-sm border-body mx-md-2"
-									type="button"
-									icon="edit"
+									icon="ri-pencil-fill"
+									type="btn-outline-dark"
 									*ngIf="!item.pre_defined"
 									(clicked)="showInputConfigModal(item, index)"
 								>
 								</hyr-button>
 								<hyr-button
-									classes="btn-none btn-sm border-body"
-									type="button"
-									icon="delete"
+									icon="ri-delete-bin-fill"
+									type="btn-outline-danger"
 									(clicked)="removeFieldFromComposite(index)"
 								>
 								</hyr-button>
@@ -84,16 +82,22 @@
 				<hyr-button
 					(clicked)="submitCompositeForm()"
 					[disabled]="isButtonDisabled"
-					type="button"
-					classes="btn-primary mt-2 px-3"
 					[label]="this.compositeFieldId ? 'others.update' : 'others.create'"
 				></hyr-button>
 			</div>
 		</div>
 
-		<div class="col-md-3 bg-white list-container p-1 mt-2 custom-scroll-bar">
-			<hyr-form-builder-available-inputs-list [availableInputsList]="availableInputsList">
-			</hyr-form-builder-available-inputs-list>
+		<div class="col-md-3">
+			<div class="w-100 bg-white mt-2" *hyrStickySideBar="{}">
+				<hyr-scrollable-container-wrapper>
+					<ng-template #itemTemplate>
+						<div class="form-builder-available-inputs-list-container">
+							<hyr-form-builder-available-inputs-list [availableInputsList]="availableInputsList">
+							</hyr-form-builder-available-inputs-list>
+						</div>
+					</ng-template>
+				</hyr-scrollable-container-wrapper>
+			</div>
 		</div>
 	</form>
 </div>

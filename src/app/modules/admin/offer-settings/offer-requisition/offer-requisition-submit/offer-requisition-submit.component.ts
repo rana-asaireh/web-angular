@@ -4,7 +4,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { OfferRequisition } from '@shared/models/offer-requisition.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { OfferRequisitionService } from '../services/offer-requisition.service';
-import { REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { REDIRECT_AFTER_TIME } from '@shared/constants/general';
 import { OFFER_REQUISITION_TYPE } from '@shared/constants/stages';
 
 @Component({
@@ -79,7 +79,6 @@ export class OfferRequisitionSubmitComponent implements OnInit {
 			() => {
 				this.toast.show(this.translate.instant('settings.offer_settings.offer_requisition_success'), {
 					classname: 'bg-success text-light',
-					delay: TOAST_DEFAULT_DELAY,
 				});
 				setTimeout(() => {
 					this.loading = false;
@@ -90,7 +89,6 @@ export class OfferRequisitionSubmitComponent implements OnInit {
 				this.loading = false;
 				this.toast.show(this.translate.instant('settings.offer_settings.offer_requisition_failed'), {
 					classname: 'bg-danger text-light',
-					delay: TOAST_DEFAULT_DELAY,
 				});
 			},
 		);

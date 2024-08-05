@@ -1,4 +1,11 @@
+@import 'variables.scss';
+
 .service-image {
 	width: 40px;
 	height: 40px;
+}
+
+.input-group {
+	align-items: inherit;
+	flex-wrap: nowrap;
 }

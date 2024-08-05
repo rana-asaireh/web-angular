@@ -212,7 +212,7 @@ export class ItemsList {
 		if (!isObject(option)) {
 			return option;
 		}
-		if (key.indexOf('.') === -1) {
+		if (key?.indexOf('.') === -1) {
 			return option[key];
 		} else {
 			const keys: string[] = key.split('.');

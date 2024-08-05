@@ -11,15 +11,15 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { DictionaryService } from '../../dictionary/services/dictionary.service';
 import { DynamicInput, Validations } from '@shared/models/dynamic-input.model';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import {
 	DROPDOWN_VALUES_SECTION_TYPES,
 	DROPDOWN_VALUES_SECTIONS_ROUTES,
-	LIMIT_10,
 	LIMIT_1000,
+	LIMIT_50,
 } from '@shared/constants/inputs';
-import { PaginationService } from '@shared/components/pagination/pagination.service';
+import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { isNotNullable } from '@shared/utilities/object';
+import { FormGroup } from '@angular/forms';
 import { FormInputConfig } from '@shared/components/form-inputs/input-base';
 import { SKILL_REGEX, STUDY_MAJOR_REGEX } from '@shared/constants/regex';
 
@@ -29,6 +29,7 @@ import { SKILL_REGEX, STUDY_MAJOR_REGEX } from '@shared/constants/regex';
 	styleUrls: ['./list.component.scss'],
 })
 export class ListComponent implements OnInit, OnChanges {
+	formGroup = new FormGroup({});
 	@Input() apiPathsObject: ApiPaths = {
 		create: '',
 		get: '',
@@ -62,11 +63,14 @@ export class ListComponent implements OnInit, OnChanges {
 	canDelete = false;
 	languages: any[] = [];
 	isAgeGroup = false;
+	searchInputValue = '';
 	language = '';
 	isEmployer = false;
+	isReset = false;
 	isExpectedMonthlySalaryPercentageRanges = false;
 	nameValidations: Validations = {};
 	nameConfig: FormInputConfig<unknown>['config'] = {};
+	currentUserLanguage = '';
 
 	constructor(
 		private listService: ListService,
@@ -88,6 +92,7 @@ export class ListComponent implements OnInit, OnChanges {
 	}
 
 	ngOnInit(): void {
+		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.type = this.route.url.includes(DROPDOWN_VALUES_SECTIONS_ROUTES.JOB_SEEKER)
 			? DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER
 			: this.route.url.includes(DROPDOWN_VALUES_SECTIONS_ROUTES.EMPLOYER)
@@ -99,8 +104,9 @@ export class ListComponent implements OnInit, OnChanges {
 			// read selected filter or search query from url if exist
 			const queryParams = this.activatedRoute.snapshot.queryParams;
 			this.selectedFilter = queryParams?.filter || FilterStatusOptions.ACTIVE;
-			this.searchQuery = { status: this.selectedFilter, name: queryParams?.query || '' };
-
+			this.searchQuery = { status: this.selectedFilter, name: queryParams?.term || '' };
+			this.searchInputValue = queryParams?.term || '';
+			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.loadItems({ page: +(params.get('page') || '1') });
 		});
 		this.initRoles();
@@ -150,7 +156,7 @@ export class ListComponent implements OnInit, OnChanges {
 					status: this.searchQuery.status,
 					start_with: this.startWith,
 					sort: this.isDragAndDrop ? 'order:asc' : 'created_at:desc',
-					limit: this.isDragAndDrop ? LIMIT_1000 : LIMIT_10,
+					limit: this.isDragAndDrop ? LIMIT_1000 : LIMIT_50,
 				},
 				this.type,
 			)
@@ -198,6 +204,7 @@ export class ListComponent implements OnInit, OnChanges {
 				const translationFields = this.languages?.map((language: any) => {
 					return {
 						inputName: language.abbreviation,
+						inputLabel: language.translations?.[this.currentUserLanguage]?.input_label || language.name,
 						inputValue: '',
 					};
 				});
@@ -225,12 +232,11 @@ export class ListComponent implements OnInit, OnChanges {
 				field.value = '';
 			});
 
+			const translateTitle = this.translate.instant('settings.dropdown_values.create_new_dropdown_value', {
+				dropdown_value: this.translate.instant(this.headerTitle),
+			});
 			this.dropdownValuesPopupService
-				.openCreatePopup(
-					this.translate.instant('settings.dropdown_values.add'),
-					[...extraInputFields, nameFields],
-					this.extraFields,
-				)
+				.openCreatePopup(translateTitle, [...extraInputFields, nameFields], this.extraFields, 'others.submit')
 				.result.then(
 					(result: any) => {
 						let objectToSave = {};
@@ -303,6 +309,7 @@ export class ListComponent implements OnInit, OnChanges {
 				const translationFields = this.languages?.map((language: any) => {
 					return {
 						inputName: language.abbreviation,
+						inputLabel: language.translations?.[this.currentUserLanguage]?.input_label || language.name,
 						inputValue: item?.translations?.[language.abbreviation]?.[this.type] || item?.[this.type] || '',
 					};
 				});
@@ -373,7 +380,6 @@ export class ListComponent implements OnInit, OnChanges {
 									this.translate.instant('settings.dropdown_values.updated_successfully'),
 									{
 										classname: 'bg-success text-light',
-										delay: TOAST_DEFAULT_DELAY,
 									},
 								);
 								this.loadItems();
@@ -418,7 +424,6 @@ export class ListComponent implements OnInit, OnChanges {
 										: this.translate.instant('settings.dropdown_values.restored_successfully'),
 									{
 										classname: 'bg-success text-light',
-										delay: TOAST_DEFAULT_DELAY,
 									},
 								);
 
@@ -443,7 +448,7 @@ export class ListComponent implements OnInit, OnChanges {
 				this.newItemIndex = list.length;
 			}
 
-			list.splice(this.newItemIndex, 0, event.data);
+			list.splice(this.newItemIndex - 1, 0, event.data);
 		}
 	}
 
@@ -457,6 +462,7 @@ export class ListComponent implements OnInit, OnChanges {
 			if (typeof this.newItemIndex === 'undefined') {
 				this.newItemIndex = list.length;
 			}
+
 			// handled ordering with it's special cases
 			this.objectToSave = {
 				...item,
@@ -466,7 +472,7 @@ export class ListComponent implements OnInit, OnChanges {
 						? this.newItemIndex
 						: oldItemIndex - this.newItemIndex === 1
 						? oldItemIndex
-						: this.newItemIndex + 1) - 1
+						: this.newItemIndex + 1) - 2
 				].order,
 			};
 			this.dndEffectAllowed = 'none';
@@ -485,5 +491,16 @@ export class ListComponent implements OnInit, OnChanges {
 		this.startWith = letter;
 		this.paginationService.pagination.page = 1;
 		this.loadItems();
+	}
+
+	reset($event: FormGroup): void {
+		if (this.startWith) {
+			this.letterSelected('');
+		}
+		$event.reset();
+		this.searchQuery.status = FilterStatusOptions.ACTIVE;
+		this.formGroup.reset();
+		this.route.navigate([], { queryParams: {} });
+		this.formGroup.patchValue({ status: FilterStatusOptions.ACTIVE });
 	}
 }

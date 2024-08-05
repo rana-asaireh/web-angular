@@ -1,10 +1,12 @@
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { Translation } from '@shared/models/translations.model';
+import { ProfileSchemaBuilderCustomView } from './profile-schema-builder.model';
 
 export interface RegistrationFormSection {
 	_id?: string;
 	title?: string;
 	fields: DynamicInput[];
+	modalTitle?: string;
 }
 
 export interface RegistrationFormStep {
@@ -31,4 +33,12 @@ export interface RegistrationForm {
 	translations: Translation;
 	created_at?: Date;
 	updated_at?: Date;
+}
+
+export interface Schema extends RegistrationFormSection {
+	fullWidth?: boolean;
+	customView?: ProfileSchemaBuilderCustomView;
+	section?: string;
+	apiCallKey: string;
+	editModalButtonType: 'section' | 'perCard';
 }

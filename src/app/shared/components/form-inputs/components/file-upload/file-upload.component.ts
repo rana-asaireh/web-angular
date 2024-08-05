@@ -1,34 +1,41 @@
 import {
 	AfterViewInit,
 	Component,
+	ElementRef,
 	EventEmitter,
 	Input,
 	OnChanges,
+	OnDestroy,
 	OnInit,
 	Output,
 	SimpleChanges,
 	ViewChild,
 } from '@angular/core';
 import { InputBase } from '../../input-base';
-import { FormGroup } from '@angular/forms';
+import { AbstractControl, FormGroup } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
-import { FilePickerComponent, ValidationError } from 'ngx-awesome-uploader';
+import { UploaderCaptions, ValidationError } from 'ngx-awesome-uploader';
 import { FileUploadAdapter } from './file-upload.adapter';
 import { FilePreviewModel } from '@shared/models/FilePreview.model';
 import { UploadService } from './file-upload.service';
-import { Observable, of } from 'rxjs';
+import { Observable, Subscription, of } from 'rxjs';
 import { downloadFileUsingBlob } from '@shared/utilities/download-file';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+
 import { ALL_EXTENSIONS, FILE_MAX_SIZE } from '@shared/constants/inputs';
+import { environment } from 'src/environments/environment';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { PictureModalComponent } from '@shared/components/picture-modal/picture-modal.component';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 @Component({
 	selector: 'hyr-file-upload',
 	templateUrl: './file-upload.component.html',
 	styleUrls: ['./file-upload.component.scss'],
 })
-export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit {
+export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit, OnDestroy {
 	@Input() input: InputBase<any>;
 	@Input() isLoading = false;
 	@Input() form: FormGroup = new FormGroup({});
@@ -36,13 +43,36 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit {
 	@Output() fileRemoved = new EventEmitter<any>();
 	@Output() uploadStarted = new EventEmitter<any>();
 	@Output() uploadFailed = new EventEmitter<void>();
-	@ViewChild('uploader', { static: true }) uploader: FilePickerComponent | undefined;
+	// TODO:: add type instead of any
+	@ViewChild('uploader') uploader: any;
+	@ViewChild('dropzoneTemplate', { read: ElementRef }) dropzoneTemplate!: ElementRef;
 	maxFileSize = FILE_MAX_SIZE;
 	ALL_EXTENSIONS = ALL_EXTENSIONS;
 	isButtonDisabled = false;
 	showDeleteIcon = false;
+	environment = environment;
+	uploadedFile: any;
 	adapter = new FileUploadAdapter(this.httpClient, this.currentUserService);
 	isCursorNotAllowed = false;
+	cropperOptions = { minCropBoxWidth: 55, minCropBoxHeight: 55 };
+	captions: UploaderCaptions = {
+		dropzone: {
+			title: 'title',
+			or: 'or',
+			browse: 'browse',
+		},
+		cropper: {
+			crop: 'crop',
+			cancel: 'cancel',
+		},
+		previewCard: {
+			remove: 'remove',
+			uploadError: 'uploadError',
+		},
+	};
+	closeListenerSubscription?: Subscription;
+	isImgBroken = false;
+	fileSrcs: SafeResourceUrl[] = [];
 
 	constructor(
 		public httpClient: HttpClient,
@@ -50,6 +80,9 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit {
 		private toastService: ToastService,
 		public translateService: TranslateService,
 		private currentUserService: CurrentUserService,
+		private sanitizer: DomSanitizer,
+		private modalService: NgbModal,
+		private websiteSettignsService: WebsiteSettingsService,
 	) {
 		this.input = {
 			value: '',
@@ -69,13 +102,31 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit {
 	}
 
 	ngOnInit(): void {
+		this.input.config = {
+			fileUploadType: 'drag',
+			...this.input.config,
+		};
 		this.adapter.persist = this.input?.config?.persist || false;
 		this.adapter.publicActionId = this.input?.config?.publicActionId || '';
+		this.translateService
+			.stream(['others.crop', 'others.cancel'])
+			.subscribe((text: { ['others.crop']: string; ['others.cancel']: string }) => {
+				this.captions.cropper.crop = text?.['others.crop'];
+				this.captions.cropper.cancel = text?.['others.cancel'];
+			});
+	}
+
+	truncate(str: string, num: number): string {
+		return str.length > num ? str.slice(0, num - 1) : str;
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
 		this.isButtonDisabled =
-			this.form?.controls[this.input?.key]?.disabled || this.input?.config?.disabled || this.isLoading;
+			this.form?.controls[this.input?.key]?.disabled ||
+			this.input?.config?.disabled ||
+			this.isLoading ||
+			this.input.config?.isDisabled;
+
 		this.isCursorNotAllowed =
 			this.input?.config?.asButton && (this.isButtonDisabled || this.input?.config?.isReadOnly);
 
@@ -90,10 +141,43 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit {
 						},
 					] as FilePreviewModel[];
 					this.uploader.setFiles(files);
+					this.fileSrcs = this.uploader.files.map((fileItem: FilePreviewModel) =>
+						this.sanitizeURL(fileItem.file),
+					);
+					this.adapter.uploadProgress = 100;
 				}
 			});
 		} else if (!this.input.value && !this.form.value?.[this.input.key] && this.uploader) {
+			this.fileSrcs = [];
 			this.uploader.setFiles([]);
+		}
+		if (changes?.input?.currentValue?.config?.isCropEnabled) {
+			if (!document.getElementById('cropper-js')) {
+				const cropper = document.createElement('script');
+				cropper.setAttribute('src', 'https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.4.3/cropper.min.js');
+				cropper.setAttribute('id', 'cropper-js');
+				cropper.async = true;
+				const cropperCSS = document.createElement('link');
+				cropperCSS.setAttribute('rel', 'stylesheet');
+				cropperCSS.setAttribute('href', 'https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.4.3/cropper.css');
+				document.body.appendChild(cropper);
+				document.body.appendChild(cropperCSS);
+			}
+			if (
+				this.input?.config?.extensions &&
+				Array.isArray(this.input?.config?.extensions) &&
+				this.input?.config?.extensions.includes('jfif')
+			) {
+				this.input.config.extensions = this.input.config.extensions.filter(extension => extension !== 'jfif');
+			} else if (this.ALL_EXTENSIONS.includes('jfif')) {
+				this.ALL_EXTENSIONS = this.ALL_EXTENSIONS.filter(extension => extension !== 'jfif');
+			}
+		}
+		if (changes?.input?.currentValue && this.input?.config?.accept === 'image/*') {
+			this.input.config.fileMaxSize =
+				this.websiteSettignsService.getWebsiteSettings().picture_size ||
+				this.input?.config?.fileMaxSize ||
+				FILE_MAX_SIZE;
 		}
 	}
 
@@ -110,22 +194,39 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit {
 	fileAdded(): void {
 		if (this.uploader) {
 			this.uploadStarted.emit({});
+			this.fileSrcs = this.uploader.files.map((fileItem: FilePreviewModel) => this.sanitizeURL(fileItem.file));
+			this.isImgBroken = false;
 		}
 	}
 
 	fileUploaded(data: any): void {
+		this.uploadedFile = data;
 		this.form?.controls[this.input?.key]?.setValue(data.uploadResponse.file_key);
 		this.inputUpdated.emit(data);
 	}
 
 	validationFailed(validationError: ValidationError): void {
 		if (this.input.config?.showValidationMsg !== false) {
-			this.toastService.show(
-				this.translateService.instant(`validation.${validationError.error.toLowerCase()}`, {
-					size: this.input?.config?.fileMaxSize || this.maxFileSize,
-				}),
-				{ classname: 'bg-danger text-light', delay: TOAST_DEFAULT_DELAY },
-			);
+			if (validationError.error === 'UPLOAD_TYPE' && !this.input.config?.multiple) {
+				if (!this.uploader.isValidExtension(validationError.file, validationError.file.name)) {
+					return;
+				}
+				const previousFile = this.getFiles();
+				this.removeFiles();
+				this.uploader?.handleInputFile(validationError.file, 0);
+				this.closeListenerSubscription = this.uploader._cropClosed$.subscribe(() => {
+					if (this.getFiles()?.length === 0) {
+						this.uploader.setFiles(previousFile);
+					}
+				});
+			} else {
+				this.toastService.show(
+					this.translateService.instant(`validation.${validationError.error.toLowerCase()}`, {
+						size: this.input?.config?.fileMaxSize || this.maxFileSize,
+					}),
+					{ classname: 'bg-danger text-light' },
+				);
+			}
 		}
 	}
 
@@ -142,7 +243,7 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit {
 		this.fileRemoved.emit(this.input);
 	}
 	showUploadFileDialog(): void {
-		document.getElementById('dropzoneTemplate')?.click();
+		this.dropzoneTemplate.nativeElement.click();
 	}
 
 	defaultValidator(): Observable<boolean> {
@@ -153,5 +254,32 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit {
 		this.uploadService.loadFile(this.fileName).subscribe((data: any) => {
 			downloadFileUsingBlob(this.fileName, data);
 		});
+	}
+
+	sanitizeURL(blob: Blob): SafeResourceUrl {
+		const imageUrl = URL.createObjectURL(blob);
+		return this.sanitizer.bypassSecurityTrustResourceUrl(imageUrl);
+	}
+
+	viewClick({ index }: { index: number }): void {
+		const modalReference = this.modalService.open(PictureModalComponent, {
+			centered: true,
+			size: 'lg',
+		});
+		modalReference.componentInstance.imgSrc = this.fileSrcs[index];
+		modalReference.componentInstance.title = `${this.translateService.instant(
+			'talent_acquisition.view',
+		)} ${this.translateService.instant(
+			this.input?.config?.translationsPrefix
+				? this.input?.config?.translationsPrefix + '.' + this.input.label
+				: this.input.label,
+		)}`;
+	}
+
+	ngOnDestroy(): void {
+		this.closeListenerSubscription?.unsubscribe();
+	}
+	get field(): AbstractControl | null {
+		return this.form.get(this.input.key);
 	}
 }

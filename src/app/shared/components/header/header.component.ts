@@ -1,7 +1,7 @@
-import { LeftNavService } from '@shared/components/left-nav/left-nav.service';
 import { Component, Input, OnInit } from '@angular/core';
-import { CurrentUserService } from '../../services/current-user/current-user.service';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { NotificationsService } from '@shared/services/notifications/notifications.service';
+import { NavigationEnd, Router } from '@angular/router';
 import { NotificationsList } from '@shared/models/notification.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { USER_TYPES } from '@shared/constants/users';
@@ -9,7 +9,7 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { AuthService } from 'src/app/modules/auth/auth.service';
 import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
-import { NavigationEnd, Router } from '@angular/router';
+import { MainNavMenuService } from '../hyr-ui/components/main-nav-menu/main-nav-menu.service';
 
 @Component({
 	selector: 'hyr-header',
@@ -17,8 +17,7 @@ import { NavigationEnd, Router } from '@angular/router';
 	styleUrls: ['./header.component.scss'],
 })
 export class HeaderComponent implements OnInit {
-	@Input() showBurgerMenu = false;
-	isNavbarCollapsed = true;
+	@Input() isFlat = false;
 	isAuthenticated = false;
 	isNotificationPanelShown = false;
 	isHelpPanelShown = false;
@@ -35,22 +34,33 @@ export class HeaderComponent implements OnInit {
 
 	constructor(
 		private currentUserService: CurrentUserService,
-		private leftNavService: LeftNavService,
 		private notificationsService: NotificationsService,
+		public router: Router,
 		private websiteSettingsService: WebsiteSettingsService,
 		private authService: AuthService,
 		private localStorageService: LocalStorageService,
-		private router: Router,
+		public mainNavService: MainNavMenuService,
 	) {}
 
 	ngOnInit(): void {
 		this.isAuthenticated = this.currentUserService.isCurrentUserLoggedIn();
 		this.isDesignNotificationHidden = !!this.localStorageService.getLocalStorageItem('isDesignNotificationHidden');
+		this.router.events.subscribe(() => {
+			this.isAuthenticated = this.currentUserService.isCurrentUserLoggedIn();
+		});
 		this.loadNotificationsPermissions();
 		this.getWebsiteSettings();
 		this.initializeSwitch();
 		this.initializeNavigationListener();
-		this.checkIfLoginPageOrSignupPage();
+		this.checkIfLoginPageOrSignupPage(this.router.url);
+	}
+
+	notificationPanelShown(value: boolean): void {
+		this.isNotificationPanelShown = value;
+	}
+
+	helpPanelShown(value: boolean): void {
+		this.isHelpPanelShown = value;
 	}
 
 	initializeSwitch(): void {
@@ -70,7 +80,7 @@ export class HeaderComponent implements OnInit {
 	initializeNavigationListener(): void {
 		this.router.events.subscribe(event => {
 			if (event instanceof NavigationEnd) {
-				this.checkIfLoginPageOrSignupPage();
+				this.checkIfLoginPageOrSignupPage(event.url);
 			}
 		});
 	}
@@ -81,15 +91,11 @@ export class HeaderComponent implements OnInit {
 		});
 	}
 
-	triggerLeftNavDisplay(): void {
-		this.leftNavService.triggerLeftNavDisplay();
-	}
-
 	getWebsiteSettings(): void {
-		const websiteSettings = this.websiteSettingsService.getWebsiteSettings();
-		this.systemRemainingDays = websiteSettings.system_remaining_days;
+		const settings = this.websiteSettingsService.getWebsiteSettings();
+		this.systemRemainingDays = settings.system_remaining_days;
 		this.isJobseekerViewShown =
-			websiteSettings?.jobseeker_view_enabled &&
+			settings?.jobseeker_view_enabled &&
 			!(
 				this.currentUserService?.getUserType() === USER_TYPES.SYSTEM ||
 				this.currentUserService?.getUserType() === USER_TYPES.AGENCY ||
@@ -97,24 +103,28 @@ export class HeaderComponent implements OnInit {
 					!this.currentUserService?.getUserData().user.is_user_switched)
 			);
 		this.isShowSystemExpirationDateMsg =
-			websiteSettings.enable_expired_system &&
-			websiteSettings.system_remaining_days <= 14 &&
+			settings.enable_expired_system &&
+			settings.system_remaining_days <= 14 &&
 			this.isAuthenticated &&
 			this.currentUserService.getUserType() !== USER_TYPES.SYSTEM &&
 			this.currentUserService.getUserType() !== USER_TYPES.JOB_SEEKER;
-		this.isDesignButtonShown = websiteSettings.show_switch_design_button;
+		this.isDesignButtonShown = settings.show_switch_design_button;
 	}
 
 	switchUser(): void {
 		this.authService.toggleUser().subscribe();
 	}
 
-	switchToNewDesign(): void {
-		window.location.href = `${window.location.origin}/v2${this.currentUserService.getUserDefaultPage()}`;
+	triggerMainSideBar(): void {
+		this.mainNavService.triggerMainSideBarDisplay();
 	}
 
-	checkIfLoginPageOrSignupPage(): void {
-		const lastPath = this.router.url?.split('/')?.slice(-1)?.[0];
+	switchToOldDesign(): void {
+		window.location.href = `${window.location.origin}/${this.currentUserService.getUserDefaultPage(true)}`;
+	}
+
+	checkIfLoginPageOrSignupPage(url: string): void {
+		const lastPath = url?.split('?')[0].split('/').pop();
 		this.isAuthenticationPage = lastPath === 'auth' ? true : false;
 		this.isSignupPage = lastPath === 'signup' ? true : false;
 	}

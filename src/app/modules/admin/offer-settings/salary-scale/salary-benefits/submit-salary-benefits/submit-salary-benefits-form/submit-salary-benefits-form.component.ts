@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
-import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
+import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { SalaryBenefitsService } from '../../service/salary-benefits.service';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { InputBase } from '@shared/components/form-inputs/input-base';
@@ -9,7 +9,6 @@ import { ADMIN_ROLES } from '@shared/constants/roles';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { ScaleLevel } from '@shared/models/salary-scale';
 import { SalaryScaleService } from '../../../service/salary-scale.service';
 import { Language } from '@shared/models/language';
 import { combineLatest } from 'rxjs';
@@ -19,7 +18,8 @@ import { convertNameToVariable } from '@shared/utilities/string';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { BenefitFormValue } from '@shared/models/benefits.model';
 import { TranslateService } from '@ngx-translate/core';
-import { SALARY_TO_BE_OFFERED, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { SALARY_TO_BE_OFFERED } from '@shared/constants/general';
+import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
 
 @Component({
 	selector: 'hyr-submit-salary-benefits-form',
@@ -43,7 +43,8 @@ export class SubmitSalaryBenefitsFormComponent implements OnInit {
 	@Input() action = 'create';
 	@Input() isLoading = false;
 	@Input() benefitId = '';
-	salaryScaleLevels: ScaleLevel[] = [];
+	activeTab = '';
+	salaryScaleLevels: SalaryScaleLevel[] = [];
 	benefitDetails!: BenefitItem;
 	canCreate = false;
 	canUpdate = false;
@@ -52,6 +53,7 @@ export class SubmitSalaryBenefitsFormComponent implements OnInit {
 	percentage: InputBase<string> = new TextBox({
 		key: 'percentage',
 		label: 'settings.offer_settings.percentage_100',
+		placeholder: 'others.enter',
 		type: 'number',
 		validation: {
 			required: true,
@@ -62,6 +64,7 @@ export class SubmitSalaryBenefitsFormComponent implements OnInit {
 	amount: InputBase<string> = new TextBox({
 		key: 'amount',
 		label: 'settings.offer_settings.amount',
+		placeholder: 'others.enter',
 		type: 'number',
 		validation: {
 			required: true,
@@ -70,6 +73,7 @@ export class SubmitSalaryBenefitsFormComponent implements OnInit {
 	formula: InputBase<string> = new TextArea({
 		key: 'formula',
 		label: 'settings.offer_settings.formula',
+		placeholder: 'others.enter',
 		type: 'text',
 		validation: {
 			required: true,
@@ -135,7 +139,7 @@ export class SubmitSalaryBenefitsFormComponent implements OnInit {
 								this.availableLanguages.map((language: Language) => {
 									return new FormGroup({
 										[language.abbreviation]: new FormGroup({
-											name: new FormControl(),
+											name: new FormControl(undefined, Validators.required),
 										}),
 									});
 								}),
@@ -155,7 +159,7 @@ export class SubmitSalaryBenefitsFormComponent implements OnInit {
 											this.availableLanguages.map((language: Language) => {
 												return new FormGroup({
 													[language.abbreviation]: new FormGroup({
-														name: new FormControl(),
+														name: new FormControl(undefined, Validators.required),
 													}),
 												});
 											}),
@@ -171,7 +175,7 @@ export class SubmitSalaryBenefitsFormComponent implements OnInit {
 								this.availableLanguages.map((language: Language) => {
 									return new FormGroup({
 										[language.abbreviation]: new FormGroup({
-											name: new FormControl(),
+											name: new FormControl(undefined, Validators.required),
 										}),
 									});
 								}),
@@ -191,7 +195,7 @@ export class SubmitSalaryBenefitsFormComponent implements OnInit {
 								this.availableLanguages.map((language: Language) => {
 									return new FormGroup({
 										[language.abbreviation]: new FormGroup({
-											name: new FormControl(),
+											name: new FormControl(undefined, Validators.required),
 										}),
 									});
 								}),
@@ -211,7 +215,7 @@ export class SubmitSalaryBenefitsFormComponent implements OnInit {
 								this.availableLanguages.map((language: Language) => {
 									return new FormGroup({
 										[language.abbreviation]: new FormGroup({
-											name: new FormControl(),
+											name: new FormControl(undefined, Validators.required),
 										}),
 									});
 								}),
@@ -262,11 +266,29 @@ export class SubmitSalaryBenefitsFormComponent implements OnInit {
 		});
 	}
 
-	onSubmit(): void {
+	onSubmit($event: { benefitsToShow: { [key: string]: FormGroup[] } }): void {
 		this.formGroup.markAllAsTouched();
 		scrollToFirstInvalidControl();
 		if (this.formGroup.valid && this.validateVariables()) {
 			this.formSubmitted.emit(this.formGroup.value);
+		} else {
+			const errorMessages: string[] = [];
+			Object.entries($event.benefitsToShow).forEach(([key, value]) => {
+				const benefitStatus = value.every(formGroup => {
+					return !!formGroup.valid;
+				});
+				if (!benefitStatus) {
+					errorMessages.push(key);
+				}
+			});
+			errorMessages.slice(0, 3).forEach(type => {
+				this.toastService.show(
+					this.translateService.instant('validation.please_check_section_fields_value', {
+						section: this.translateService.instant('settings.offer_settings.' + type),
+					}),
+					{ classname: 'bg-danger text-light' },
+				);
+			});
 		}
 	}
 
@@ -293,7 +315,6 @@ export class SubmitSalaryBenefitsFormComponent implements OnInit {
 		allowedVariables.push('${' + SALARY_TO_BE_OFFERED + '}');
 		if (new Set(allowedVariables).size !== allowedVariables.length) {
 			this.toastService.show(this.translateService.instant('settings.offer_settings.duplicate_benefits'), {
-				delay: TOAST_DEFAULT_DELAY,
 				classname: 'bg-danger text-light',
 			});
 			return false;
@@ -333,7 +354,6 @@ export class SubmitSalaryBenefitsFormComponent implements OnInit {
 		if (errors.length) {
 			this.toastService.show(errors.join(', '), {
 				classname: 'bg-danger text-light',
-				delay: TOAST_DEFAULT_DELAY,
 			});
 		}
 		return !errors.length;

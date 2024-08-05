@@ -1,12 +1,8 @@
 <div class="row text-headings">
 	<div class="col-12 mb-4">
-		<div class="d-flex justify-content-between align-items-center pb-2 border-bottom">
-			<div class="fs-14 d-flex justify-content-center align-items-center">
-				<span class="opacity-3 mr-1"> {{ jobTitle }} / </span>
-				<span class="font-weight-bold">{{ 'talent_acquisition.suggested_candidates' | translate }}</span>
-			</div>
-			<hyr-button type="button" classes="btn-primary btn-sm" label="talent_acquisition.back" (clicked)="goBack()">
-			</hyr-button>
+		<div class="d-flex justify-content-between align-items-center flex-wrap row-gap-2">
+			<h4 class="font-weight-bold mb-0">{{ 'talent_acquisition.suggested_candidates' | translate }}</h4>
+			<hyr-back class="w-lg-100"></hyr-back>
 		</div>
 	</div>
 	<!-- TODO: add filter when ready from BE side -->
@@ -17,16 +13,19 @@
 		<hyr-no-results-found
 			[noResultsFound]="!suggestedCandidates || !suggestedCandidates.docs.length"
 		></hyr-no-results-found>
-		<div *ngIf="suggestedCandidates">
-			<hyr-candidate-card
-				[score]="suggestedCandidate.score"
-				[profile]="suggestedCandidate.jobseekers"
-				[showScore]="true"
-				(tagsAdded)="addTags($event, suggestedCandidate.jobseekers)"
-				[websiteSettings]="websiteSettings"
-				*ngFor="let suggestedCandidate of suggestedCandidates.docs"
-			></hyr-candidate-card>
-		</div>
+		<ng-container *ngIf="suggestedCandidates">
+			<div class="mb-3" *ngFor="let suggestedCandidate of suggestedCandidates.docs">
+				<hyr-suggested-candidate-card
+					[websiteSettings]="websiteSettings"
+					[currentLang]="currentUserLanguage"
+					[score]="suggestedCandidate.score"
+					[profile]="suggestedCandidate.jobseekers"
+					(tagsAdded)="addTags($event, suggestedCandidate.jobseekers)"
+					(applicationUpdated)="getSuggestedCandidates(this.jobId, this.paginationService.pagination.page)"
+				>
+				</hyr-suggested-candidate-card>
+			</div>
+		</ng-container>
 		<hyr-pagination
 			*ngIf="suggestedCandidates"
 			(valueChange)="changePage($event)"
@@ -34,7 +33,6 @@
 			[collectionSize]="paginationService.pagination.collectionSize"
 			[pageSize]="paginationService.pagination.pageSize"
 			class="d-flex align-items-end justify-content-end flex-fill text-capitalize my-3"
-			[maxSize]="2"
 		></hyr-pagination>
 	</div>
 </div>

@@ -6,17 +6,17 @@ import { map } from 'rxjs/operators';
 import {
 	Agency,
 	AgencyDocument,
-	AgencyDocuments,
 	AgencyStatistics,
 	BulkCVObject,
 	CandidateData,
+	PaginatedAgencyDocument,
 } from '@shared/models/agency.model';
 import { JobCity } from '@shared/models/agency-shared-jobs.model';
 import * as Excel from 'exceljs';
 import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { ErrorResponse } from '@shared/models/errors.model';
 import { ModalComponent, MODAL_TYPES } from '@shared/components/modal/modal.component';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -26,25 +26,32 @@ import {
 	BULK_CANDIDATE_UPLOAD_SHEET_NAME,
 	BULK_UPLOAD_SHEET_NAME,
 	SUPPRESS_ERRORS_FLAG,
-	TOAST_DEFAULT_DELAY,
 } from '@shared/constants/general';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { Params } from '@angular/router';
 import { AgencyCandidate, AgencyCandidates } from '@shared/models/applicant';
+import { UploadCvSubmitComponent } from '../shared-jobs-list/shared-job-item/upload-cv-submit/upload-cv-submit.component';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { TalentAcquisitionService } from '../../admin/talent-acquisition/services/talent-acquisition.service';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class AgencyService {
 	optionsList: any[] = [];
-
+	websiteSettings!: WebsiteSettings;
 	constructor(
 		private http: HttpClient,
 		private modalService: NgbModal,
 		private translateService: TranslateService,
 		private toastService: ToastService,
 		private currentUserService: CurrentUserService,
-	) {}
+		private websiteSettingsService: WebsiteSettingsService,
+		private talentAcquisitionService: TalentAcquisitionService,
+	) {
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+	}
 
 	fieldsMap: any = {
 		first_name: 'First Name',
@@ -70,6 +77,7 @@ export class AgencyService {
 		visa_expiry_date: 'Visa Expiry Date / Optional',
 		job_post: 'Job Post',
 		expected_monthly_salary_percentage_range: 'Expected Monthly Salary Percentage Range',
+		summary: 'Summary',
 	};
 	agencyCandidateFieldsMap = {
 		first_name: 'First Name',
@@ -293,7 +301,7 @@ export class AgencyService {
 									this.translateService.instant(
 										'agency.bulk_upload_completed_successfully_check_your_email_for_detailed_report',
 									),
-									{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
+									{ classname: 'bg-success text-light' },
 								);
 							},
 							(error: any) => {
@@ -376,8 +384,10 @@ export class AgencyService {
 		modal.componentInstance.type = MODAL_TYPES.ERROR;
 	}
 
-	getDocuments(id: string, params: { [param: string]: string | number }): Observable<AgencyDocuments> {
-		return this.http.get<AgencyDocuments>(apiPaths.agency.documents.getAll.replace('{id}', id), { params });
+	getDocuments(data: { id: string; params: any }): Observable<PaginatedAgencyDocument> {
+		return this.http.get(apiPaths.agency.documents.getAll.replace('{id}', data.id), {
+			params: data.params,
+		}) as Observable<PaginatedAgencyDocument>;
 	}
 
 	createDocument(document: AgencyDocument): Observable<AgencyDocument> {
@@ -430,5 +440,44 @@ export class AgencyService {
 			return { jobId: params.jobId, jobTitle: params.jobTitle };
 		}
 		return undefined;
+	}
+	openApplyToJobModal({ jobId, isAdmin = false }: { jobId?: string; isAdmin?: boolean }): Promise<any> {
+		const modalReference = this.modalService.open(UploadCvSubmitComponent, { size: 'xl' });
+		modalReference.componentInstance.formValue = {};
+		modalReference.componentInstance.isAgency = true;
+		modalReference.componentInstance.websiteSettings = this.websiteSettings;
+		if (isAdmin) {
+			modalReference.result.then(
+				formData => {
+					const candidateCvData = {
+						jobseeker: formData,
+						job_post: jobId,
+					};
+					this.talentAcquisitionService.uploadCandidateCV(candidateCvData).subscribe(() => {
+						this.toastService.show(
+							this.translateService.instant('talent_acquisition.new_job_seeker_has_been_created'),
+							{
+								classname: 'bg-success text-light',
+							},
+						);
+					});
+				},
+				() => {},
+			);
+		} else {
+			modalReference.componentInstance.jobPostId = jobId;
+		}
+		return modalReference.result;
+	}
+	modalApiSuccessMessage(data: {
+		message: string;
+		isSubmitButtonDisabled: boolean;
+		modalInstance: NgbActiveModal;
+	}): void {
+		data.isSubmitButtonDisabled = false;
+		this.toastService.show(this.translateService.instant(data.message), {
+			classname: 'bg-success text-light',
+		});
+		data.modalInstance.close(true);
 	}
 }

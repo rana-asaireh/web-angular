@@ -1,92 +1,93 @@
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
-import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormGroup } from '@angular/forms';
-import { JobQuestionsFilter, JobQuestionsFilterResult, JobQuestionsGroup } from '@shared/models/job-questions.model';
-import { JobQuestionsService } from '../../../job-questions-builder/service/job-questions.service';
+import { JobQuestionsFilterResult, JobQuestionsGroup } from '@shared/models/job-questions.model';
 import { JobPostSubmitService } from '../../../man-power-plan/job-posts-list/job-submit/job-post-submit.service';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
 	selector: 'hyr-job-questionnaire-filter-modal',
 	templateUrl: './job-questionnaire-filter-modal.component.html',
 	styleUrls: ['./job-questionnaire-filter-modal.component.scss'],
 })
-export class JobQuestionnaireFilterModalComponent implements OnInit, OnChanges {
+export class JobQuestionnaireFilterModalComponent implements OnChanges {
 	@Input() jobId = '';
-	@Output() formSubmitted = new EventEmitter<JobQuestionsFilterResult>();
+	@Input() questionnaireFilters?: JobQuestionsFilterResult[];
+	@Output() formSubmitted = new EventEmitter<JobQuestionsFilterResult[]>();
 	@Output() closeModal = new EventEmitter();
-	inputData: DynamicInput | undefined;
+	isLoading = false;
 	formGroup: FormGroup = new FormGroup({});
-	questionsList: DynamicInput[] = [];
-	questionnaireData: JobQuestionsGroup | undefined;
+	questionnaires: JobQuestionsGroup[] | undefined;
 	supportedTypes = [
 		INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		INPUT_BUILDER_TYPES.SINGLE_CHOICES,
 		INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 		INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 	];
-	questionnaireId = '';
-	questionnaireName = '';
+	modalSchema: ModalWrapper = {
+		title: 'settings.job_questions.questionnaire_form_v1',
+		submitLabel: 'others.submit',
+		closeLabel: 'others.cancel',
+		isHeaderWithBorder: true,
+		withPadding: false,
+	};
 
-	constructor(
-		public activeModal: NgbActiveModal,
-		private jobQuestionsService: JobQuestionsService,
-		private jobPostSubmitService: JobPostSubmitService,
-	) {}
-
-	ngOnInit(): void {}
+	constructor(public activeModal: NgbActiveModal, private jobPostSubmitService: JobPostSubmitService) {}
 
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes?.jobId?.currentValue) {
-			this.jobPostSubmitService.getJobPost(this.jobId).subscribe(response => {
-				this.questionnaireId = response.questionnaire._id;
-				this.questionnaireName = response.questionnaire.name;
-				this.getJobQuestionGroupDetails();
-			});
+			this.generateQuestionnaires();
 		}
 	}
 
-	getJobQuestionGroupDetails(): void {
-		this.questionsList = [];
-		if (this.questionnaireId) {
-			this.jobQuestionsService.getItem(this.questionnaireId).subscribe((data: JobQuestionsGroup) => {
-				this.questionnaireData = data;
-				data?.questions.forEach((question: DynamicInput) => {
-					if (this.supportedTypes.includes(question.type)) {
-						if (question.validations) {
-							question.validations.exists = false;
-						} else {
-							question.validations = {
-								exists: false,
-							};
+	generateQuestionnaires(): void {
+		this.isLoading = true;
+		this.jobPostSubmitService.getJobPost(this.jobId).subscribe(
+			jobPost => {
+				jobPost.questionnaires.forEach(({ questions }, index) => {
+					questions.forEach(question => {
+						question.validations = {
+							...question.validations,
+							exists: false,
+						};
+						if (this.supportedTypes.includes(question.type)) {
+							question.type = 'multiple_choices';
+							question.config = { ...question.config, boldLabel: true };
 						}
-						question.type = 'multiple_choices';
-						this.questionsList.push(question);
+						question.answer = this.questionnaireFilters?.[index]?.filters.find(filter => {
+							return question.label === filter.label;
+						})?.answer;
+					});
+				});
+				this.questionnaires = jobPost.questionnaires;
+				this.isLoading = false;
+			},
+			() => {
+				this.isLoading = false;
+			},
+		);
+	}
+
+	submitQuestionnaireFilter(isReset = false): void {
+		const questionnaires: JobQuestionsFilterResult[] = [];
+		const formValue = this.formGroup.value;
+		this.questionnaires?.forEach(({ questions, _id, name }, index) => {
+			questionnaires.push({ id: _id, name, filters: [] });
+			if (!isReset) {
+				questions.forEach(({ label }) => {
+					let value = formValue?.[label];
+					if (value && !Array.isArray(value)) {
+						value = [value];
+					}
+					if (Array.isArray(value) && value.length) {
+						questionnaires[index].filters.push({ label, answer: value });
 					}
 				});
-			});
-		}
-	}
-
-	submitQuestionnaireFilter(): void {
-		const filters: JobQuestionsFilter[] = [];
-		// eslint-disable-next-line prefer-const
-		for (let [key, value] of Object.entries(this.formGroup.value)) {
-			if (value && !Array.isArray(value)) {
-				value = [value];
 			}
-			if (Array.isArray(value) && value.length) {
-				filters.push({ label: key, answer: value });
-			}
-		}
-		if (this.questionnaireData) {
-			const result: JobQuestionsFilterResult = {
-				id: this.questionnaireData?._id,
-				name: this.questionnaireData?.name,
-				filters,
-			};
-			this.formSubmitted.emit(result);
+		});
+		if (questionnaires) {
+			this.formSubmitted.emit(questionnaires);
 			this.closeModal.emit();
 		}
 	}

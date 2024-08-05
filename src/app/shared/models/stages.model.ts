@@ -3,7 +3,7 @@ import { Translation } from '@shared/models/translations.model';
 import { User } from './user.model';
 import { OfferLetter } from './hiring-offer.model';
 import { AlertTemplate } from './templates';
-import { SalaryRangeUnit } from './salary-scale.model';
+import { SalaryScaleUnit } from './salary-scale-units.model';
 
 export interface Stage {
 	total_job_applications?: number;
@@ -122,7 +122,7 @@ export interface CheckListItem {
 	level2_incharge?: string[];
 	custom_emails?: CustomEmail[];
 	is_exportable?: boolean;
-	salary_scale_units?: SalaryRangeUnit[];
+	salary_scale_units?: SalaryScaleUnit[];
 	is_sensitive_data?: boolean;
 }
 
@@ -141,6 +141,7 @@ export interface StageTemplate {
 	name: string;
 	translations: Translation;
 	deleted?: boolean;
+	created_at?: string;
 }
 
 export interface StageTemplateList {
@@ -179,7 +180,7 @@ export interface StageDto {
 	on_site_candidate_signature: boolean;
 	order: number;
 	cc_stakeholders_on_reject: boolean;
-	allowed_joining_days: boolean;
+	allowed_joining_days: number[];
 	stage_template?: string;
 	offer_letters: string[];
 	salary_scale_approvers: boolean;

@@ -4,7 +4,6 @@ import { Profile } from '@shared/models/profile.model';
 import { Stage } from '@shared/models/stages.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { FormGroup } from '@angular/forms';
-import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { USER_TYPES } from '@shared/constants/users';
 
 @Component({
@@ -18,6 +17,7 @@ export class ApplicationSubStagesComponent implements OnInit {
 	@Input() stages: Stage[] = [];
 	@Input() jobPost!: any;
 	@Input() stageToView: Stage | undefined;
+	@Input() applicationId = '';
 	@Output() refreshApplicant: EventEmitter<any> = new EventEmitter();
 	HIRING_PROCESS = 'hiring_process';
 	PROFILE = 'profile';
@@ -35,7 +35,7 @@ export class ApplicationSubStagesComponent implements OnInit {
 	isQuestionnaireTabVisible = false;
 	isDocumentsTabVisible = false;
 	formGroup: FormGroup = new FormGroup({});
-	questionsList: DynamicInput[] = [];
+	document = document;
 
 	constructor(private currentUserService: CurrentUserService) {}
 
@@ -47,11 +47,6 @@ export class ApplicationSubStagesComponent implements OnInit {
 		this.isRatingTabVisible = this.canAccessTab(this.RATING);
 		this.isQuestionnaireTabVisible = this.canAccessTab(this.QUESTIONNAIRE);
 		this.isDocumentsTabVisible = this.canAccessTab(this.DOCUMENTS);
-
-		// generate questions list
-		this.application.questionnaire?.questions?.forEach((question: DynamicInput) => {
-			this.questionsList.push(question);
-		});
 	}
 
 	changeTab(tabId: string): void {

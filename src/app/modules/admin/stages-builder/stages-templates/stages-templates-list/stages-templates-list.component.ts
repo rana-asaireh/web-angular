@@ -3,7 +3,7 @@ import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import { PaginationService } from '@shared/components/pagination/pagination.service';
+import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
@@ -12,6 +12,9 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { ToastService } from '@shared/services/toast/toast.service';
 import { CreatePopupComponent } from '../../../dropdown-values/popups/popup.component';
 import { StagesBuilderService } from '../../stages-builder.service';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
+import { FormGroup } from '@angular/forms';
+import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 
 @Component({
 	selector: 'hyr-stages-templates-list',
@@ -35,13 +38,14 @@ export class StagesTemplatesListComponent implements OnInit {
 		private router: Router,
 		private route: ActivatedRoute,
 		public paginationService: PaginationService,
+		private filterV2Service: FiltersV2Service,
 	) {}
 
 	ngOnInit(): void {
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
 			// read selected filter or search query from url if exist
 			const queryParams = this.route.snapshot.queryParams;
-			this.filter = { filter: queryParams?.filter || this.ACTIVE, query: queryParams?.query || '' };
+			this.filter = { filter: queryParams?.filter || this.ACTIVE, query: queryParams?.term || '' };
 
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.getTemplates();
@@ -74,19 +78,24 @@ export class StagesTemplatesListComponent implements OnInit {
 				inputName: 'translations',
 				fields: [
 					{
-						inputName: 'EN',
+						inputName: 'AR',
+						inputLabel: 'others.name_in_AR',
 					},
 					{
-						inputName: 'AR',
+						inputName: 'EN',
+						inputLabel: 'others.name_in_EN',
 					},
 				],
 			},
 		];
 		const modalRef = this.modalService.open(CreatePopupComponent);
 		modalRef.componentInstance.inputs = fields;
-		modalRef.componentInstance.header = this.translateService.instant(
-			'settings.stages_builder.templates.create_new_templeate',
-		);
+		(modalRef.componentInstance.modalSchema as ModalWrapper) = {
+			title: 'settings.stages_builder.templates.create',
+			submitLabel: 'others.submit',
+			closeLabel: 'others.cancel',
+			isHeaderWithBorder: true,
+		};
 		modalRef.result
 			.then((formValue: any) => {
 				const template: StageTemplate = {
@@ -94,9 +103,11 @@ export class StagesTemplatesListComponent implements OnInit {
 					translations: {
 						AR: {
 							name: formValue?.translations?.AR,
+							inputLabel: 'others.name_in_AR',
 						},
 						EN: {
 							name: formValue?.translations?.EN,
+							inputLabel: 'others.name_in_EN',
 						},
 					},
 				};
@@ -159,5 +170,10 @@ export class StagesTemplatesListComponent implements OnInit {
 
 	changePage(event: any): void {
 		this.paginationService.changePage(event);
+	}
+
+	reset($event: FormGroup): void {
+		$event.reset();
+		this.filterV2Service.resetFilters($event);
 	}
 }

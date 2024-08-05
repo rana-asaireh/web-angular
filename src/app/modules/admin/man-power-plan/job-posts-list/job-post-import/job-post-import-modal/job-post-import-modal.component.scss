@@ -1,6 +1,13 @@
-.bulk-import {
-	hyr-form-input {
-		width: 360px;
+.job-template-type {
+	::ng-deep {
+		hyr-radio > div:first-child {
+			justify-content: center;
+			gap: 12px !important;
+			margin-bottom: 16px;
+			.custom-radio {
+				margin-right: 0 !important;
+			}
+		}
 	}
 }
 .error-log {

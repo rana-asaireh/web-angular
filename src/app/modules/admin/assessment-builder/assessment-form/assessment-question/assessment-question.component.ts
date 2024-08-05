@@ -12,6 +12,7 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 export class AssessmentQuestionComponent implements OnInit, AfterViewInit {
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() index = 0;
+	@Input() totalQuestions = 0;
 	@Input() questionData!: AssessmentQuestion;
 	@Output() deleteClicked: EventEmitter<number> = new EventEmitter<number>();
 	questionsFormGroup: FormGroup = new FormGroup({});
@@ -52,7 +53,7 @@ export class AssessmentQuestionComponent implements OnInit, AfterViewInit {
 		};
 		this.timeInput = {
 			key: 'time',
-			label: 'assessment_builder.assessment.question.time',
+			label: 'assessment_builder.assessment.question.time_new',
 			type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 			validations: {
 				exists: true,

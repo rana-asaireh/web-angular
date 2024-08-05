@@ -1,0 +1,14 @@
+@import 'variables';
+
+.profile-image {
+	width: 108px;
+	max-height: 116px;
+
+	@media (min-width: $md) {
+		width: 216px;
+		max-height: 232px;
+	}
+	> img {
+		object-fit: contain;
+	}
+}

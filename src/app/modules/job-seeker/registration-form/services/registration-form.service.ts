@@ -44,6 +44,10 @@ export class RegistrationFormService {
 		);
 	}
 
+	getRegistrationFormSteps(): Observable<RegistrationFormStep[]> {
+		return this.http.get<RegistrationFormStep[]>(`${apiPaths.jobSeeker.registrationForm.getStepsList}`);
+	}
+
 	/**
 	 * get job seeker profile data
 	 * @return Observable

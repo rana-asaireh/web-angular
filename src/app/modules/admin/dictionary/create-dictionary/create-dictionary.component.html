@@ -1,22 +1,15 @@
-<div class="modal-header d-flex justify-content-center align-items-center">
-	<h4 class="text-headings" *ngIf="!formValue">{{ 'settings.dictionary.add_new_dictionary' | translate }}</h4>
-	<h4 class="text-headings" *ngIf="formValue">{{ 'settings.dictionary.edit_dictionary' | translate }}</h4>
-</div>
-<div class="text-headings p-5">
-	<div class="my-3">
-		<hyr-form-input [input]="key" [form]="form"></hyr-form-input>
-	</div>
-	<div class="my-3" *ngFor="let languageSchema of languageSchemas">
-		<hyr-form-input [input]="languageSchema" [form]="form"></hyr-form-input>
-	</div>
-</div>
-<div class="d-flex justify-content-center align-items-center my-3">
-	<hyr-button
-		type="button"
-		classes="btn-outline-primary mx-1"
-		label="settings.dictionary.cancel"
-		(clicked)="modal.dismiss()"
-	>
-	</hyr-button>
-	<hyr-button classes="btn-primary mx-1" label="settings.dictionary.submit" (clicked)="submitForm()"> </hyr-button>
-</div>
+<hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="submitForm()">
+	<ng-template #itemTemplate>
+		<div class="text-headings">
+			<div class="my-3">
+				<hyr-dynamic-input-painter [inputData]="category" [formGroup]="form"></hyr-dynamic-input-painter>
+			</div>
+			<div class="my-3">
+				<hyr-form-input [input]="key" [form]="form"></hyr-form-input>
+			</div>
+			<div [ngClass]="{ 'my-3': !last }" *ngFor="let languageSchema of languageSchemas; let last = last">
+				<hyr-form-input [input]="languageSchema" [form]="form"></hyr-form-input>
+			</div>
+		</div>
+	</ng-template>
+</hyr-modal-wrapper>

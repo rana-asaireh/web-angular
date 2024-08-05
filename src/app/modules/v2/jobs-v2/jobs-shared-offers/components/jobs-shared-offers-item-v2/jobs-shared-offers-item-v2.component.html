@@ -1,0 +1,303 @@
+<hyr-primary-card-wrapper>
+	<ng-template #headerTemplate>
+		<div class="d-flex flex-row justify-content-between w-100 no-gutters flex-column-reverse flex-xl-row">
+			<hyr-profile-mini-card [applicantData]="sharedOffersItem.jobseeker"></hyr-profile-mini-card>
+
+			<div class="d-flex flex-column align-items-end col-auto">
+				<div class="d-flex justify-content-lg-end mb-md-2">
+					<ng-container *ngIf="!isSharedWithCandidate && isCanAcceptRejectOffer">
+						<div class="d-none d-md-flex mr-2">
+							<div>
+								<hyr-button
+									label="talent_acquisition.reject"
+									(clicked)="openRejectModal(sharedOffersItem)"
+									type="btn-pink-light"
+									[disabled]="isLoading"
+								>
+								</hyr-button>
+							</div>
+							<div class="ml-2">
+								<hyr-button
+									label="talent_acquisition.accept"
+									(clicked)="openAcceptOfferModal(sharedOffersItem)"
+									type="btn-green-light"
+									[disabled]="isLoading || isRequiredApproveOfferFieldsLoading"
+								>
+								</hyr-button>
+							</div>
+						</div>
+					</ng-container>
+
+					<div>
+						<hyr-jobs-shared-offers-actions-modal-v2
+							[jobPost]="sharedOffersItem.job_post"
+							[jobApplication]="sharedOffersItem.job_application"
+							[jobSeeker]="sharedOffersItem.jobseeker"
+							[isCanAcceptRejectOffer]="isCanAcceptRejectOffer"
+							[isSharedWithCandidate]="isSharedWithCandidate"
+							[canViewEvaluationForms]="canViewEvaluationForms"
+							(openAcceptOfferModal)="openAcceptOfferModal(sharedOffersItem)"
+							(openRejectModal)="openRejectModal(sharedOffersItem)"
+						></hyr-jobs-shared-offers-actions-modal-v2>
+					</div>
+				</div>
+
+				<div class="d-flex justify-content-lg-end pt-2 pt-md-0">
+					<div
+						class="d-flex align-items-center align-self-start justify-content-center font-weight-bold cursor-pointer"
+						(click)="openReasonMessageModal()"
+						*ngIf="
+							(!isSharedWithCandidate && isStatusRejected) ||
+							(isSharedWithCandidate && isCandidateStatusRejected)
+						"
+					>
+						<span class="text-danger mr-1"> {{ 'talent_acquisition.rejected' | translate }}</span>
+						<span class="text-danger">
+							({{ 'talent_acquisition.reason_v2' | translate }} {{ 'others.question_mark' | translate }})
+						</span>
+					</div>
+
+					<div
+						class="d-flex align-items-center align-self-start justify-content-center"
+						*ngIf="!isSharedWithCandidate && isStatusApproved"
+					>
+						<span class="text-success font-weight-bold">
+							{{ 'talent_acquisition.approved' | translate }}
+						</span>
+					</div>
+
+					<div
+						class="d-flex align-items-center text-warning justify-content-center"
+						*ngIf="
+							(!isSharedWithCandidate && isStatusPending) ||
+							(isSharedWithCandidate && isCandidateStatusPending)
+						"
+					>
+						<span class="font-weight-bold">
+							{{ 'talent_acquisition.pending' | translate }}
+						</span>
+					</div>
+
+					<div
+						class="d-flex align-items-center align-self-start justify-content-center"
+						*ngIf="isSharedWithCandidate && isCandidateStatusAccepted"
+					>
+						<span class="text-success font-weight-bold">
+							{{ 'talent_acquisition.accepted' | translate }}
+						</span>
+					</div>
+				</div>
+			</div>
+		</div>
+	</ng-template>
+
+	<ng-template #itemTemplate>
+		<div class="d-flex flex-column align-items-center align-items-xl-start flex-xl-row flex-wrap no-gutters">
+			<div class="col-12 col-xl-6 col-xxl-4 pr-2">
+				<div>
+					<div class="d-flex flex-column mb-3">
+						<span class="font-weight-bolder text-heading mb-2">
+							{{ 'talent_acquisition.application_date' | translate }}
+						</span>
+						<span class="text-color" *ngIf="sharedOffersItem?.job_application?.created_at">
+							<hyr-date
+								[date]="sharedOffersItem?.job_application?.created_at"
+								formatType="date"
+							></hyr-date>
+						</span>
+					</div>
+
+					<div class="d-flex flex-column">
+						<span class="font-weight-bolder text-heading mb-2">
+							{{ 'talent_acquisition.org_structure' | translate }}</span
+						>
+						<span class="text-color">{{ sharedOffersItem?.org_structure }}</span>
+					</div>
+
+					<div
+						class="d-flex flex-column my-3"
+						*ngIf="sharedOffersItem?.recruiters && sharedOffersItem.recruiters.length"
+					>
+						<div class="font-weight-bolder text-headings mb-2">
+							{{ 'man_power_plan.recruiters_v2' | translate }}
+						</div>
+						<hyr-name-container background="bg-primary-100" [names]="sharedOffersItem.recruiters">
+						</hyr-name-container>
+					</div>
+
+					<div
+						class="d-flex flex-column mt-3"
+						*ngIf="sharedOffersItem?.hiring_managers && sharedOffersItem.hiring_managers.length"
+					>
+						<div class="font-weight-bolder text-headings mb-2">
+							{{ 'talent_acquisition.hiring_managers' | translate }}
+						</div>
+						<hyr-name-container background="bg-success-100" [names]="sharedOffersItem.hiring_managers">
+						</hyr-name-container>
+					</div>
+				</div>
+			</div>
+
+			<div class="col-12 col-xl-6 col-xxl-4 py-3 py-xl-0 my-3 my-xl-0 px-xl-4 job-card-border align-self-stretch">
+				<div class="d-flex flex-column">
+					<span class="font-weight-bolder mb-2 text-capitalize line-break-auto"
+						>{{
+							'talent_acquisition.stage_name_moved_to_offer_date'
+								| translate: { stageName: getCurrentStageName(sharedOffersItem) }
+						}}
+					</span>
+					<span class="text-color"> <hyr-date [date]="moveToOfferStageTime"></hyr-date></span>
+				</div>
+
+				<div class="d-flex flex-column my-3">
+					<span class="font-weight-bolder mb-2 text-capitalize line-break-auto">
+						{{
+							'talent_acquisition.stage_name_generated_offer_date'
+								| translate: { stageName: getCurrentStageName(sharedOffersItem) }
+						}}
+					</span>
+					<span class="text-color">
+						<hyr-date [date]="sharedOffersItem.created_at"></hyr-date>
+					</span>
+				</div>
+
+				<div class="d-flex flex-column fit-width-content">
+					<div class="mb-2">
+						<hyr-button
+							*ngIf="sharedOffersItem.offer_letter || sharedOffersItem.routing_doc"
+							(click)="
+								previewOffer(
+									sharedOffersItem.routing_doc_file
+										? sharedOffersItem.routing_doc_file
+										: sharedOffersItem.offer_file
+								)
+							"
+							[ngbTooltip]="
+								sharedOffersItem.routing_doc_file
+									? sharedOffersItem?.routing_doc?.name
+									: sharedOffersItem?.offer_letter?.name
+							"
+							[label]="'talent_acquisition.download' | translate"
+							type="btn-outline-primary"
+							icon="ri-download-cloud-line"
+							[block]="true"
+							[isCenter]="false"
+						>
+						</hyr-button>
+					</div>
+
+					<div>
+						<hyr-button
+							type="btn-outline-primary"
+							(clicked)="openOfferLetterModal(sharedOffersItem)"
+							icon="ri-eye-line"
+							[ngbTooltip]="
+								sharedOffersItem.routing_doc_file
+									? sharedOffersItem?.routing_doc?.name
+									: sharedOffersItem?.offer_letter?.name
+							"
+							[label]="'talent_acquisition.view' | translate"
+							[block]="true"
+							[isCenter]="false"
+						>
+						</hyr-button>
+					</div>
+				</div>
+			</div>
+
+			<div
+				class="col-12 col-xl-6 col-xxl-4 d-flex flex-column justify-content-xxl-end align-items-xxl-end pl-xxl-3"
+			>
+				<ng-container *ngIf="!isSharedWithCandidate">
+					<div *ngIf="sharedOffersItem?.approvers?.length" class="text-color mb-1">
+						{{ 'talent_acquisition.approvers_status' | translate }}
+					</div>
+					<ng-container *ngIf="sharedOffersItem?.approvers?.length">
+						<div class="d-flex justify-content-xxl-end mb-1">
+							<hyr-colored-arrow-stepper [steps]="steps"></hyr-colored-arrow-stepper>
+						</div>
+
+						<div *ngIf="isStatusPending && pendingApprover" class="font-italic text-gray-light2 mb-1">
+							<span>
+								{{ 'talent_acquisition.pending' | translate }}
+								{{ pendingApprover.approver | joinArray: 'full_name':('others.comma_v3' | translate) }}
+							</span>
+						</div>
+
+						<div
+							*ngIf="isStatusApproved && approvedApprover"
+							class="font-italic text-gray-light2 d-flex flex-column align-items-end"
+						>
+							<span class="mb-1">
+								{{ 'talent_acquisition.last_approved_by' | translate }}
+								{{ approvedApprover?.action_by?.full_name }}
+							</span>
+							<span class="mb-1">
+								{{ 'talent_acquisition.on' | translate }}
+								<hyr-date [date]="approvedApprover?.action_at"></hyr-date>
+							</span>
+						</div>
+
+						<div
+							*ngIf="isStatusRejected && rejectedApprover"
+							class="d-flex flex-column align-items-end font-italic text-gray-light2"
+						>
+							<span class="mb-1">
+								{{ 'talent_acquisition.rejected_by' | translate }}
+								{{ rejectedApprover?.action_by?.full_name }}
+							</span>
+							<span>
+								{{ 'talent_acquisition.on' | translate }}
+								<hyr-date [date]="rejectedApprover?.action_at"></hyr-date>
+							</span>
+						</div>
+
+						<div class="mt-2 text-info">
+							<span class="cursor-pointer" (click)="openApproversModal()">
+								{{ 'man_power_plan.view_details' | translate }}
+							</span>
+						</div>
+					</ng-container>
+				</ng-container>
+				<ng-container *ngIf="isSharedWithCandidate">
+					<div
+						*ngIf="isCandidateStatusRejected"
+						class="d-flex flex-column align-items-xxl-end font-italic text-gray-light2"
+					>
+						<span class="mb-1">
+							{{ 'talent_acquisition.offer_rejected_by_candidate_on' | translate }}
+						</span>
+						<span>
+							<hyr-date [date]="sharedOffersItem.approved_by_jobseeker.action_at"></hyr-date>
+						</span>
+					</div>
+
+					<div
+						*ngIf="isCandidateStatusAccepted"
+						class="d-flex flex-column align-items-xxl-end font-italic text-gray-light2"
+					>
+						<span class="mb-1">
+							{{ 'talent_acquisition.offer_accepted_by_candidate_on' | translate }}
+						</span>
+						<span>
+							<hyr-date [date]="sharedOffersItem.approved_by_jobseeker.action_at"></hyr-date>
+						</span>
+					</div>
+
+					<div
+						*ngIf="isCandidateStatusPending"
+						class="d-flex flex-column align-items-xxl-end font-italic text-gray-light2"
+					>
+						{{ 'talent_acquisition.pending_candidate_acceptance' | translate }}
+					</div>
+					<div
+						class="d-flex align-items-center text-color justify-content-xxl-end align-items-xxl-end font-weight-bold pt-2 pt-md-0"
+						*ngIf="!isCandidateStatusAccepted && !isCandidateStatusPending && !isCandidateStatusRejected"
+					>
+						{{ 'others.not_found' | translate }}
+					</div>
+				</ng-container>
+			</div>
+		</div>
+	</ng-template>
+</hyr-primary-card-wrapper>

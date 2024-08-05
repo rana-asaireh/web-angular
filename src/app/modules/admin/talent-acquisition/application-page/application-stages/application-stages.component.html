@@ -2,6 +2,7 @@
 	[steps]="stages"
 	size="sm"
 	[activatePrevious]="true"
-	[activeStepIndex]="getActiveStageIndex()"
+	[highlightedStep]="currentActiveStageIndex"
+	[activeStepIndex]="currentActiveStageIndex"
 	(stepSelected)="stageToViewChange.emit($event)"
 ></hyr-arrow-stepper>

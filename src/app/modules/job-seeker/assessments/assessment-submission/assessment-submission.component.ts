@@ -5,7 +5,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { AssessmentSubmission, AssessmentSubmissionAnswer } from '@shared/models/assessment.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { AssessmentsService } from 'src/app/modules/admin/assessment-builder/services/assessments.service';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+
 import { ASSESSMENT_ACTIONS, SUBMISSION_STATUS } from '@shared/constants/stages';
 
 @Component({
@@ -18,7 +18,7 @@ export class AssessmentSubmissionComponent implements OnInit {
 	question?: AssessmentSubmissionAnswer;
 	SUBMISSION_STATUS = SUBMISSION_STATUS;
 	questionFormGroup: FormGroup = new FormGroup({});
-
+	isLoading = false;
 	constructor(
 		private assessmentsService: AssessmentsService,
 		private route: ActivatedRoute,
@@ -58,7 +58,6 @@ export class AssessmentSubmissionComponent implements OnInit {
 		this.assessmentsService.performAction(this.submission?._id || '', ASSESSMENT_ACTIONS.START).subscribe(() => {
 			this.toastService.show(this.translateService.instant('job_seeker.assessment_started_successfully'), {
 				classname: 'bg-success text-light',
-				delay: TOAST_DEFAULT_DELAY,
 			});
 			this.loadData(this.submission?._id || '');
 		});
@@ -71,18 +70,26 @@ export class AssessmentSubmissionComponent implements OnInit {
 				return;
 			}
 		}
-
+		this.isLoading = true;
 		this.assessmentsService
 			.performAction(this.submission?._id || '', ASSESSMENT_ACTIONS.NEXT_QUESTION, {
 				answer: this.questionFormGroup.value.answer,
 			})
-			.subscribe(() => {
-				this.toastService.show(this.translateService.instant('job_seeker.question_submitted_successfully'), {
-					classname: 'bg-success text-light',
-					delay: TOAST_DEFAULT_DELAY,
-				});
-				this.loadData(this.submission?._id || '');
-			});
+			.subscribe(
+				() => {
+					this.toastService.show(
+						this.translateService.instant('job_seeker.question_submitted_successfully'),
+						{
+							classname: 'bg-success text-light',
+						},
+					);
+					this.loadData(this.submission?._id || '');
+					this.isLoading = false;
+				},
+				() => {
+					this.isLoading = false;
+				},
+			);
 	}
 
 	completeAssessment(): void {
@@ -93,7 +100,6 @@ export class AssessmentSubmissionComponent implements OnInit {
 						? 'job_seeker.the_assessment_time_has_ended_and_your_status_is_incomplete'
 						: 'job_seeker.assessment_completed_successfully',
 					{
-						delay: TOAST_DEFAULT_DELAY,
 						classname:
 							this.submission?.status === SUBMISSION_STATUS.INCOMPLETE
 								? 'bg-warning text-light'

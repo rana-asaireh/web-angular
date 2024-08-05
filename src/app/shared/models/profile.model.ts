@@ -138,6 +138,7 @@ export interface Profile {
 	nationality: DropdownListItem;
 	visa_status: DropdownListItem;
 	expected_monthly_salary: string;
+	expected_monthly_salary_to_sys_currency: string;
 	experience_level: ExperienceLevel;
 	functional_area: DropdownListItem;
 	job_by_title: string;
@@ -165,10 +166,12 @@ export interface Profile {
 	last_login_date?: Date;
 	preferred_currency?: Currency;
 	uploaded_by: UploadedBy;
+	from_internal_database?: boolean;
 	blacklisted: boolean;
 	uae_pass_profile_id?: string;
 	skype_id?: string;
 	linkedin_url?: string;
 	facebook_url?: string;
 	twitter_url?: string;
+	grandfather_name?: string;
 }

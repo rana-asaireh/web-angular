@@ -1,23 +1,18 @@
-<div class="modal-header">
-	<h6 class="modal-title w-100 fs-20 font-weight-bold gray-text-600 mb-3 text-center">
-		{{ employee?._id ? 'agency.employees.update_employee' : ('agency.employees.create_new_employee' | translate) }}
-	</h6>
-</div>
-<div class="modal-body">
-	<form [formGroup]="formGroup">
-		<div class="my-1 row">
-			<hyr-form-input class="col-md-6 px-2" [input]="firstName" [form]="formGroup"></hyr-form-input>
-			<hyr-form-input class="col-md-6 px-2" [input]="lastName" [form]="formGroup"></hyr-form-input>
-		</div>
-		<div class="my-1 row">
-			<hyr-form-input class="col-md-6 px-2" [input]="email" [form]="formGroup"></hyr-form-input>
-			<hyr-form-input class="col-md-6 px-2" [input]="phoneNumber" [form]="formGroup"></hyr-form-input>
-		</div>
-	</form>
-</div>
-<div class="modal-footer d-flex justify-content-center">
-	<hyr-button (clicked)="activeModal.dismiss()" type="button" classes="btn-outline-primary" label="others.cancel">
-	</hyr-button>
-	<hyr-button (clicked)="createOrUpdateEmployee()" type="button" classes="btn-primary" label="others.save">
-	</hyr-button>
-</div>
+<hyr-modal-wrapper
+	[modalSchema]="modalSchema"
+	(submitClicked)="createOrUpdateEmployee()"
+	[isLoading]="isSubmitButtonDisabled"
+>
+	<ng-template #itemTemplate>
+		<form [formGroup]="formGroup">
+			<div class="my-1 row">
+				<hyr-form-input class="col-md-6" [input]="firstName" [form]="formGroup"></hyr-form-input>
+				<hyr-form-input class="col-md-6" [input]="lastName" [form]="formGroup"></hyr-form-input>
+			</div>
+			<div class="my-3 row">
+				<hyr-form-input class="col-md-6" [input]="email" [form]="formGroup"></hyr-form-input>
+				<hyr-form-input class="col-md-6" [input]="phoneNumber" [form]="formGroup"></hyr-form-input>
+			</div>
+		</form>
+	</ng-template>
+</hyr-modal-wrapper>

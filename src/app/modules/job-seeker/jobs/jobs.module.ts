@@ -21,6 +21,9 @@ import { AnalyticsModule } from '@shared/components/analytics/analytics.module';
 import { SuggestedJobItemComponent } from './suggested-jobs/suggested-job-item/suggested-job-item.component';
 import { JobQuestionnaireModalComponent } from './job-questionnaire-modal/job-questionnaire-modal.component';
 import { MyJobAssessmentStageComponent } from './my-jobs/my-job-assessment-stage/my-job-assessment-stage.component';
+import { ManPowerPlanModule } from '../../admin/man-power-plan/man-power-plan.module';
+import { JobDetailsV2Component } from '@v2/jobs-v2/job-details-v2/job-details-v2.component';
+import { ApplicantActionsModule } from '@v2/applicant-v2/applicant-actions/applicant-actions.module';
 
 @NgModule({
 	declarations: [
@@ -38,7 +41,9 @@ import { MyJobAssessmentStageComponent } from './my-jobs/my-job-assessment-stage
 		SuggestedJobItemComponent,
 		JobQuestionnaireModalComponent,
 		MyJobAssessmentStageComponent,
+		JobDetailsV2Component,
 	],
+	exports: [JobListItemComponent, MyJobItemComponent, MyJobsStatisticsComponent, JobDetailsComponent],
 	imports: [
 		CommonModule,
 		JobsRoutingModule,
@@ -49,7 +54,8 @@ import { MyJobAssessmentStageComponent } from './my-jobs/my-job-assessment-stage
 		NgbModule,
 		TalentAcquisitionModule,
 		AnalyticsModule,
+		ManPowerPlanModule,
+		ApplicantActionsModule,
 	],
-	exports: [JobListItemComponent, MyJobItemComponent, MyJobsStatisticsComponent, JobDetailsComponent],
 })
 export class JobsModule {}

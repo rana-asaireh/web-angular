@@ -6,6 +6,7 @@ import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dro
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { List } from '@shared/models/dropdown-values.model';
 import { CompensationAndBenefitItem } from '@shared/models/internal-database.model';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { CurrenciesService } from '@shared/services/currencies/currencies.service';
 import { fromNgbDateToDate, generateDateObject } from '@shared/utilities/dates';
 
@@ -24,14 +25,18 @@ export class EmployeeCompensationAndBenefitFormModalComponent implements OnInit,
 	showFormEmptyMsg = false;
 	showStartDateShouldBeLessThanEndDateMsg = false;
 	showFillBothDatesMsg = false;
+	modalSchema: ModalWrapper = {
+		title: 'internal_database.compensation_and_benefit',
+		isSubmitButtonShown: false,
+		isCloseButtonShown: false,
+	};
 
 	benefitCurrency = new Dropdown({
 		key: 'currency',
 		label: 'internal_database.currency',
-		placeholder: 'internal_database.currency',
+		placeholder: 'others.select',
 		value: '',
 		config: {
-			hideTopLabel: true,
 			isSearchable: true,
 		},
 		options: [],

@@ -2,7 +2,6 @@
     "privacy": {
         "ats_privacy_policy": "ATS Privacy Policy",
         "introduction_v2": "Introduction",
-        "introduction_content": "Welcome to HYRDD by KABi, we are committed to protecting the privacy and security of the personal information of our users. This Privacy Policy applies to information we collect and process through our Applicant Tracking System (ATS) used for our hiring process.",
         "introduction_content_v2": "Welcome to HYRDD by KABi. We are committed to protecting the privacy and security of the personal information of our users. This Privacy Policy applies to information we collect and process through our Applicant Tracking System (ATS) used for our hiring process.",
         "information_we_collect_v2": "Information We Collect",
         "information_we_collect_types": "The types of information we collect through our ATS include:",
@@ -20,6 +19,9 @@
         "information_Sharing_content_one": "Service providers who help with our business operations and assist in the recruitment process.",
         "information_Sharing_content_two": "Law enforcement or other governmental agencies to comply with legal requirements.",
         "information_Sharing_content_three": "Other third parties with your consent.",
+        "security_v2": "Security",
+        
+
         "cookies_and_Tracking_Technologies_v2":"Cookies and Tracking Technologies",
         "cookies_and_Tracking_Technologies_personal_information_v2":"We use cookies and similar tracking technologies to enhance your experience on our website. These include:",
         "google_Analytics":"Google Analytics: ",
@@ -28,11 +30,14 @@
         "cookies_and_Tracking_Technologies_content_two_v2":"Our site uses Google reCAPTCHA to protect against spam and abuse. reCAPTCHA collects hardware and software information, such as device and application data, and sends it to Google for analysis. For more details, visit Google's Privacy Policy.",
         "cookies_and_Tracking_Technologies_content_three_v2":"You can manage your cookie preferences through our cookie consent banner, which allows you to accept or reject non-essential cookies.",
         "consent_Management":"Consent Management: ",
-        "security_v2": "Security",
-        "security_content": "We employ a variety of physical and electronic measures to protect your information from unauthorized access, use, or disclosure. However, no system can be completely secure, and we cannot guarantee that unauthorized access, hacking, data loss, or other breaches will never occur.",
+
         "access_update_and_removal_of_information_v2": "Access, Update, and Removal of Information ",
         "access_update_and_removal_of_information_content_v2": "You have the right to request access to, correction, or deletion of your personal information. To exercise these rights, you may contact us at [hello@kabi.ai].",
+
         "policy_updates_v2": "Policy Updates ",
+
+
+        "security_content": "We employ a variety of physical and electronic measures to protect your information from unauthorized access, use, or disclosure. However, no system can be completely secure, and we cannot guarantee that unauthorized access, hacking, data loss, or other breaches will never occur.",
         "policy_updates_content": "We reserve the right to modify this Privacy Policy at any time. Any changes to this Privacy Policy will be posted on this page.",
         "if_you_have_any_questions_regarding_this_privacy_policy_please_contact_us_at_company_contact_information": " If you have any questions regarding this Privacy Policy, please contact us at [hello@kabi.ai] .",
         "rights_of_data_owner_and_how_to_exercise_these_rights_v2":"Rights of Data Owners and How to Exercise These Rights",

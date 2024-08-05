@@ -1,31 +1,30 @@
 <form>
-	<section class="bg-white p-4">
-		<div class="col-md-6">
+	<section class="bg-white pt-2">
+		<div class="col-12">
 			<div class="col-md-6 px-0 mb-3">
 				<hyr-form-input [input]="sharingImage" [form]="formGroup" id="avatar"></hyr-form-input>
 			</div>
-			<div class="row flex-column no-gutters my-5 fs-14">
-				<div class="col-md-6 mb-3 mx-1">
+			<div class="row flex-column no-gutters my-3 fs-14">
+				<div class="col-md-6 mb-3">
 					<hyr-form-input [input]="siteTitle" [form]="formGroup"></hyr-form-input>
 				</div>
-				<div class="col-12 col-md-6 mb-3 mx-1">
+				<div class="col-12 col-md-6 mb-3">
 					<hyr-form-input [input]="siteKeywords" [form]="formGroup"></hyr-form-input>
 				</div>
-				<div class="col-12 col-md-6 mx-1">
+				<div class="col-12">
 					<hyr-form-input [input]="siteDescription" [form]="formGroup"></hyr-form-input>
 				</div>
 			</div>
 		</div>
 	</section>
-	<div class="px-4 py-3 border-top bg-white d-flex justify-content-end" *ngIf="canUpdate">
+	<div class="col-12 d-flex justify-content-end" *ngIf="canUpdate">
 		<hyr-button
 			label="{{ 'settings.theme.update' | translate }}"
-			type="button"
 			(clicked)="onSubmit()"
-			class="my-2 w-100 w-sm-auto"
 			id="submit-btn"
+			size="btn-lg"
 			[disabled]="isDisabled"
-			[classes]="'btn-primary px-3 w-100'"
+			[loading]="isDisabled"
 		></hyr-button>
 	</div>
 </form>

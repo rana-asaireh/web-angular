@@ -1,27 +1,14 @@
-<div class="modal-header border-0">
-	<h5 class="modal-title m-auto text-capitalize" id="modal-title">
-		{{
-			(selectedUnit ? 'settings.offer_settings.update_unit' : 'settings.offer_settings.add_new_unit') | translate
-		}}
-	</h5>
-</div>
-<form [formGroup]="formGroup">
-	<div class="modal-body text-center px-3 py-3">
-		<hyr-salary-scale-units-submit-form
-			[levels]="levels"
-			[units]="units"
-			[formGroup]="formGroup"
-			[selectedUnit]="selectedUnit"
-			[availableLanguages]="availableLanguages"
-		>
-		</hyr-salary-scale-units-submit-form>
-	</div>
-</form>
-<div class="modal-footer justify-content-center border-0 py-3">
-	<button type="button" class="btn btn-outline-primary text-capitalize" (click)="modal.dismiss()">
-		{{ 'others.cancel' | translate }}
-	</button>
-	<button type="button" ngbAutofocus class="btn btn-primary text-capitalize" (click)="submit()">
-		{{ (selectedUnit ? 'others.update' : 'others.add') | translate }}
-	</button>
-</div>
+<hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="submit()">
+	<ng-template #itemTemplate>
+		<form [formGroup]="formGroup">
+			<hyr-salary-scale-units-submit-form
+				[levels]="levels"
+				[units]="units"
+				[formGroup]="formGroup"
+				[selectedUnit]="selectedUnit"
+				[availableLanguages]="availableLanguages"
+			>
+			</hyr-salary-scale-units-submit-form>
+		</form>
+	</ng-template>
+</hyr-modal-wrapper>

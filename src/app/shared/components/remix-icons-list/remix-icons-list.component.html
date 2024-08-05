@@ -1,0 +1,12 @@
+<hyr-scrollable-container-wrapper [withPadding]="false">
+	<ng-template #itemTemplate>
+		<div class="d-flex icons-container py-2 gap-1">
+			<hyr-button
+				*ngFor="let icon of iconsList"
+				[icon]="icon"
+				(clicked)="iconSelected.emit(icon)"
+				[type]="selectedIcon === icon ? 'btn-primary' : 'btn-light'"
+			></hyr-button>
+		</div>
+	</ng-template>
+</hyr-scrollable-container-wrapper>

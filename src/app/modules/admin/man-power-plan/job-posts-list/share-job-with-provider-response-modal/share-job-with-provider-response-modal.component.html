@@ -1,36 +1,27 @@
-<div class="overflow-auto">
-	<div class="modal-header">
-		<h6 class="modal-title w-100 fs-20 mb-3 text-center">
-			{{ 'man_power_plan.share_with_job_posting_services_response' | translate }}
-		</h6>
-	</div>
-	<div class="fs-15 modal-body">
-		<ng-container *ngFor="let response of responses">
-			<div
-				class="bg-body p-2 mb-2 rounded primary-border light-shadow"
-				*ngFor="let service of response.job_posting_services"
-			>
-				<div class="row my-1">
-					<div class="col-md-4 text-headings">{{ 'man_power_plan.service_name' | translate }}:</div>
-					<div class="col-md-8 text-primary text-capitalize">
-						{{ service.name }}
+<hyr-modal-wrapper [modalSchema]="modalSchema">
+	<ng-template #itemTemplate>
+		<div class="overflow-auto">
+			<div class="fs-15">
+				<ng-container *ngFor="let response of responses">
+					<div
+						class="bg-body p-2 mb-2 rounded primary-border light-shadow"
+						*ngFor="let service of response.job_posting_services"
+					>
+						<div class="row my-1">
+							<div class="col-md-4 text-headings">{{ 'man_power_plan.service_name' | translate }}:</div>
+							<div class="col-md-8 text-primary text-capitalize">
+								{{ service.name }}
+							</div>
+						</div>
+						<div class="row my-1" *ngIf="service.response">
+							<div class="col-md-4 text-headings">{{ 'man_power_plan.response' | translate }}:</div>
+							<div class="col-md-8">
+								{{ service.response }}
+							</div>
+						</div>
 					</div>
-				</div>
-				<div class="row my-1" *ngIf="service.response">
-					<div class="col-md-4 text-headings">{{ 'man_power_plan.response' | translate }}:</div>
-					<div class="col-md-8">
-						{{ service.response }}
-					</div>
-				</div>
+				</ng-container>
 			</div>
-		</ng-container>
-	</div>
-	<div class="modal-footer d-flex justify-content-center">
-		<hyr-button
-			type="button"
-			classes="btn-primary"
-			label="others.close"
-			(clicked)="activeModal.dismiss()"
-		></hyr-button>
-	</div>
-</div>
+		</div>
+	</ng-template>
+</hyr-modal-wrapper>

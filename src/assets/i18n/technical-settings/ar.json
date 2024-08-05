@@ -1,6 +1,13 @@
 {
     "technical_settings": {
-        "separate_users_login" : "تفعيل صفحة تسجيل دخول منفصلة",
+        "hide_job_request_action":"إخفاء إجراء طلب الوظيفة",
+        "form_builder_email_trigger" : "منشىء النموذج - مشغل البريد الإلكتروني",
+        "picture_size" : "الحد الأقصى لحجم تحميل الصورة",
+        "hide_jobs_status_from_candidate_side": "إخفاء حالة الوظائف عن المرشح",
+        "separate_users_login" : "تفعيل صفحة تسجيل دخول منفصلة للمسؤولين",
+        "cv_customization" : "مخصص السيرة الذاتية",
+        "required_fields" : "الحقول المطلوبة",
+        "optional_fields" : "الحقول الاختيارية",
         "show_switch_design_button" : "إظهار/إخفاء زر تبديل التصميم",
         "evaluation_form_refill" : "إعادة تعبئة نموذج التقييم",
         "no_login_options" : "لا يوجد خيارات لتسجيل الدخول",
@@ -10,6 +17,7 @@
         "agency": "الوكالة",
         "apply_new_agency_work_flow": "تفعيل  تغيير آلية عمل الوكيل",
         "hiring_manager_suggesting_job": "تمكين إنشاء وظائف مقترحة من مدير التوظيف",
+        "enable_salary_percentage_calculation": "تمكين حساب نسبة الراتب من الراتب الحالي والسابق",
         "ability_to_show_is_ex_employee": "اخفاء سؤال هل أنت موظف سابق",
         "languages": "اللغات",
         "language_name": "اسم اللغة",
@@ -18,7 +26,6 @@
         "language_direction": "اتجاه اللغة",
         "rtl": "من اليمين إلى اليسار",
         "ltr": "من اليسار إلى اليمين",
-        "add_language": "اضافة لغة",
         "update_language": "تحديث اللغة",
         "is_default_language": "تعيين لغة افتراضية؟",
         "dictionary_language_added_successfully": "تم إضافة اللغة بنجاح",
@@ -125,10 +132,12 @@
         "currency_exchange_url": "رابط خدمة تبادل العملات",
         "currency_exchange_key": "مفتاح خدمة تبادل العملات",
         "filter_by_org_structure": "الفلترة حسب الهيكل التنظيمي",
+        "lock_job_code": "قفل رمز الوظيفة",
         "can_assign_recruiter": "يمكن للموافق إعادة تعيين مسؤول تؤظيف إلى الوظيفة",
         "default_language": "اللغة الافتراضية",
         "mfa_enable": "تفعيل المصادقة متعددة العوامل",
-        "security_settings": "اعدادات الامن",
+        "security_settings_v1": "إعدادات الأمان",
+        "privacy_settings": "إعدادات الخصوصية",
         "offer_acceptance_reason_required": "سبب قبول العرض هو حقل اجباري",
         "acceptance_reason_required": "سبب القبول هو حقل اجباري",
         "sharing_settings": "اعدادت المشاركة",
@@ -155,6 +164,8 @@
         "company_website": "موقع الشركة الالكتروني",
         "interview_evaluation_approval_enabled": "تفعيل الموافقة على التقييمات",
         "can_fill_evaluation_before_time": "يستطيع ملئ التقييم قبل وقت المقابلة",
+        "enable_interviewer_suggested_dates_v1":"المُقابِل - تفعيل التواريخ المقترحة",
+        "enable_automatic_detection_timezone":"الكشف التلقائي عن المنطقة الزمنية",
         "default_number_of_vacancies": "العدد الافتراضي للوظائف الشاغرة",
         "zoom_api_link": "زووم لينك Api",
         "zoom_client_id": "رقم الزووم للعميل",
@@ -215,6 +226,18 @@
          "token_expired_time_in_minutes":"وقت انتهاء صلاحية رمز الوصول / الدقائق",
          "outlook_provider_url": "رابط الoutlook",
         "company_url_allow_list": "قائمة السماح لعناوين url الخاصة بالشركة",
-        "calculate_years_of_experience_automatically": "حساب عدد سنوات الخبرة تلقائياً"
+        "calculate_years_of_experience_automatically": "حساب عدد سنوات الخبرة تلقائياً",
+        "job_customization": "مخصص الوظائف",
+        "add_new_job_post": "إضافة وظيفة جديدة",
+        "suggest_job_post": "اقتراح وظيفة",
+        "updated_successfully": "تم التحديث بنجاح",
+        "included_fields": "الحقول المدرجة",
+        "all_jobs": "جميع الوظائف",
+        "my_jobs": "وظائفي",
+        "filter_customization": "مخصص الفلتر",
+        "job_seeker_filter_configuration": "الباحث عن عمل - خصائص الفلتر",
+        "customization": "المخصص"
+
+
     }
 }

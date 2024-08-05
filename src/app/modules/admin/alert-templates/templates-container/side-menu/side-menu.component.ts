@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { CUSTOM_EMAIL_KEY } from '@shared/constants/general';
 import { AlertTemplate, AlertTemplateGroup } from '@shared/models/templates';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
@@ -9,7 +9,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 	templateUrl: './side-menu.component.html',
 	styleUrls: ['./side-menu.component.scss'],
 })
-export class SideMenuComponent implements OnInit, OnChanges {
+export class SideMenuComponent implements OnInit {
 	@Input() alertTemplateList: AlertTemplateGroup = {};
 	@Input() alertTemplateDetails?: AlertTemplate;
 	@Input() websiteSettings!: WebsiteSettings;
@@ -24,8 +24,6 @@ export class SideMenuComponent implements OnInit, OnChanges {
 	ngOnInit(): void {
 		this.getCurrentLang();
 	}
-
-	ngOnChanges(): void {}
 
 	showEmailTemplate(emailTemplateData: AlertTemplate): void {
 		this.showEmailClicked.emit(emailTemplateData);

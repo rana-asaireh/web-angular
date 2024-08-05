@@ -1,26 +1,28 @@
-<div class="h-100 text-headings fs-14 wrapper">
-	<div *ngFor="let approver of approvers" class="d-flex justify-content-between align-items-center flex-wrap">
-		<div class="flex-shrink-0 w-100">
+<div class="h-100 wrapper">
+	<hyr-job-post-status
+		class="d-md-flex justify-content-md-start"
+		[alignment]="alignment"
+		[jobPost]="jobPost"
+		*ngIf="showStepper"
+	></hyr-job-post-status>
+	<div
+		*ngFor="let approver of approvers; let i = index"
+		class="d-flex justify-content-between align-items-center flex-wrap"
+	>
+		<div class="w-100 fs-16">
 			<div class="text-headings font-weight-bold mb-1 appr-count">
 				{{ 'man_power_plan.approvers' | translate }}
 			</div>
 			<div class="text-primary">{{ formatAdminsStr(approver.admins) }}</div>
-			<div *ngIf="approver.status" class="text-headings opacity-4">
-				{{ approver.status.at | localizedDate: 'd MMMM y, h:mm a' }}
+			<div class="text-headings opacity-4 mt-1">
+				<span class="text-capitalize font-italic">{{
+					displayApproverStatus(approver?.status?.status?.name ?? '') | translate
+				}}</span>
+				<span *ngIf="approver?.status?.at">
+					{{ 'others.on' | translate }} <hyr-date [date]="approver?.status?.at"></hyr-date>
+				</span>
 			</div>
-		</div>
-		<div *ngIf="approver.status" class="d-flex flex-wrap justify-content-end">
-			<span class="text-capitalize" [class]="getStatusColor(approver.status.status.name)">{{
-				displayApproverStatus(approver.status.status.name)
-			}}</span>
-			<small
-				*ngIf="approver.status.reason"
-				class="text-headings opacity-4"
-				[ngbTooltip]="approver.status.reason"
-				placement="bottom"
-			>
-				- {{ 'man_power_plan.reason_for_rejection' | translate }}
-			</small>
+			<hr *ngIf="approvers && i !== approvers.length - 1" />
 		</div>
 	</div>
 </div>

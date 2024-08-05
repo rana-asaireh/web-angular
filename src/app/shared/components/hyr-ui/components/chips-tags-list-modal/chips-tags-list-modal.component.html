@@ -1,0 +1,38 @@
+<div
+	class="d-flex flex-wrap row-gap-1"
+	[ngClass]="[
+		alignItems,
+		justifyContent,
+		noWrapBreakPoint ? 'flex-' + noWrapBreakPoint + '-nowrap' : '',
+		withH100 ? 'h-100' : ''
+	]"
+>
+	<ng-container [ngTemplateOutlet]="itemTemplateRef"></ng-container>
+
+	<div
+		[ngClass]="{
+			'px-3 ml-auto': alignMoreButtonWithColAndAlignRight,
+			'w-100': moreButtonWithW100,
+			'align-self-end': alignButtonBottom
+		}"
+	>
+		<hyr-button
+			*ngIf="itemsLength > showMoreLength"
+			type="btn-secondary"
+			[icon]="showMoreLabel ? '' : 'ri-more-fill'"
+			[label]="showMoreLabel ?? ''"
+			(clicked)="showMoreClicked($event)"
+			class="fs-22"
+			[block]="true"
+		>
+		</hyr-button>
+	</div>
+
+	<ng-template #modal>
+		<hyr-modal-wrapper [modalSchema]="modalSchema" (closeButtonClicked)="closeModalClicked()">
+			<ng-template #itemTemplate>
+				<ng-container [ngTemplateOutlet]="modalTemplateRef"></ng-container>
+			</ng-template>
+		</hyr-modal-wrapper>
+	</ng-template>
+</div>

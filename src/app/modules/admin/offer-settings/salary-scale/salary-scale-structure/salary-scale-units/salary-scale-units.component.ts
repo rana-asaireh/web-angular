@@ -1,6 +1,5 @@
 import { Component, OnInit } from '@angular/core';
 import { SalaryScaleService } from '../../service/salary-scale.service';
-import { ScaleLevel } from '@shared/models/salary-scale';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ModalComponent } from '@shared/components/modal/modal.component';
@@ -12,11 +11,11 @@ import { FormGroup } from '@angular/forms';
 import { FilterStatusOptions } from '@shared/models/user.model';
 import { Language } from '@shared/models/language';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { ActivatedRoute, ParamMap } from '@angular/router';
-import { PaginationService } from '@shared/components/pagination/pagination.service';
+import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { isNotNullable } from '@shared/utilities/object';
+import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
 
 @Component({
 	selector: 'hyr-salary-scale-units',
@@ -24,7 +23,7 @@ import { isNotNullable } from '@shared/utilities/object';
 	styleUrls: ['./salary-scale-units.component.scss'],
 })
 export class SalaryScaleUnitsComponent implements OnInit {
-	levels: ScaleLevel[] | undefined;
+	levels: SalaryScaleLevel[] | undefined;
 	units!: SalaryScaleUnitsModel;
 	selectedLevelId = '';
 	selectedLevelIndex = 0;
@@ -35,6 +34,7 @@ export class SalaryScaleUnitsComponent implements OnInit {
 	canDelete = false;
 	form: FormGroup = new FormGroup({});
 	availableLanguages: Language[] = [];
+	stepperSalaryScaleLevelsData: { levelName: string }[] = [];
 
 	constructor(
 		private salaryScaleService: SalaryScaleService,
@@ -53,7 +53,7 @@ export class SalaryScaleUnitsComponent implements OnInit {
 			// read selected filter or search query from url if exist
 			const queryParams = this.route.snapshot.queryParams;
 			this.selectedFilter = queryParams?.filter || FilterStatusOptions.ACTIVE;
-			this.query = queryParams?.query || '';
+			this.query = queryParams?.term || '';
 			this.selectedLevelId = queryParams?.levelId || '';
 
 			this.paginationService.pagination.page = +(params.get('page') || '1');
@@ -69,7 +69,8 @@ export class SalaryScaleUnitsComponent implements OnInit {
 	}
 
 	loadScaleLevels(): void {
-		this.salaryScaleService.getSalaryScaleLevels().subscribe((levels: ScaleLevel[]) => {
+		this.salaryScaleService.getSalaryScaleLevels().subscribe(levels => {
+			this.stepperSalaryScaleLevelsData = levels.map(({ name }) => ({ levelName: name }));
 			this.levels = levels;
 			if (levels.length) {
 				if (isNotNullable(this.selectedLevelId)) {
@@ -115,11 +116,12 @@ export class SalaryScaleUnitsComponent implements OnInit {
 	}
 
 	onDelete(unit: SalaryScaleUnit): void {
-		const modalReference = this.modalService.open(ModalComponent, { ariaLabelledBy: 'modal-basic-title' });
+		const modalReference = this.modalService.open(ModalComponent, {
+			ariaLabelledBy: 'modal-basic-title',
+			centered: true,
+		});
 		modalReference.componentInstance.header = this.translate.instant(
-			unit.deleted
-				? 'settings.offer_settings.restore_unit'
-				: 'settings.offer_settings.delete_unit_confirmation_header',
+			unit.deleted ? 'settings.dropdown_values.restore' : 'settings.dropdown_values.delete',
 		);
 		modalReference.componentInstance.body = this.translate.instant(
 			unit.deleted
@@ -137,7 +139,6 @@ export class SalaryScaleUnitsComponent implements OnInit {
 						),
 						{
 							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
 						},
 					);
 					this.getSalaryScaleUnitsByLevel();
@@ -148,7 +149,6 @@ export class SalaryScaleUnitsComponent implements OnInit {
 	}
 	openCreateModal(): void {
 		const createModal = this.modalService.open(SalaryScaleUnitsSubmitComponent, {
-			ariaLabelledBy: 'modal-basic-title',
 			centered: true,
 		});
 		createModal.componentInstance.levels = this.levels;
@@ -160,7 +160,6 @@ export class SalaryScaleUnitsComponent implements OnInit {
 					this.salaryScaleService.createSalaryScaleUnits(result).subscribe(() => {
 						this.toastService.show(this.translate.instant('settings.offer_settings.unit.created'), {
 							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
 						});
 						this.getSalaryScaleUnitsByLevel();
 					});
@@ -185,7 +184,6 @@ export class SalaryScaleUnitsComponent implements OnInit {
 					this.salaryScaleService.updateSalaryScaleUnits(unit._id, result).subscribe(() => {
 						this.toastService.show(this.translate.instant('settings.offer_settings.unit.updated'), {
 							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
 						});
 						this.getSalaryScaleUnitsByLevel();
 					});
@@ -195,12 +193,12 @@ export class SalaryScaleUnitsComponent implements OnInit {
 		);
 	}
 
-	salaryLevelSelected(level: ScaleLevel): void {
-		if (level.index) {
-			this.selectedLevelIndex = level.index;
+	salaryLevelSelected({ index }: { index: number }): void {
+		if (index) {
+			this.selectedLevelIndex = index;
 		}
-		this.selectedLevelId = level?._id;
-		this.filtersV2Service.addSearchBarValuesToUrl([{ key: 'levelId', value: level?._id }]);
+		this.selectedLevelId = this.levels?.[index]?._id || '';
+		this.filtersV2Service.addSearchBarValuesToUrl([{ key: 'levelId', value: this.selectedLevelId }]);
 	}
 
 	changePage(event: any): void {

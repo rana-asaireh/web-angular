@@ -1,0 +1,22 @@
+<ngb-toast
+	*ngFor="let toast of toastService.toasts"
+	class="shadow-lg"
+	[class]="toast.classname"
+	(hidden)="toastService.remove(toast)"
+	[autohide]="toast.autohide"
+>
+	<div class="toast-content d-flex align-items-center text-left">
+		<div class="d-flex p-0 align-items-center col-10 fs-15 text-capitalize">
+			{{ toast.toastMessage | translate }}
+		</div>
+		<div class="col-2">
+			<hyr-button
+				[curve]="true"
+				size="btn-sm"
+				(clicked)="toastService.remove(toast)"
+				type="btn-darkness"
+				icon="ri-close-line"
+			></hyr-button>
+		</div>
+	</div>
+</ngb-toast>

@@ -1,0 +1,95 @@
+import { Component, OnInit, ViewChild } from '@angular/core';
+import { ActivatedRoute, ParamMap, Router } from '@angular/router';
+import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
+import { SHARED_ITEM_STATUS, getPaginationInitials } from '@shared/constants/general';
+import { LANGUAGE } from '@shared/constants/website-settings';
+import { Pagination } from '@shared/models/pagination.model';
+import { SharedApplicationsList } from '@shared/models/shared-application.model';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { objectWithoutNullableDataV2 } from '@shared/utilities/object';
+import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
+import { scrollTo } from '@shared/utilities/scroll-to';
+import { apiPaths } from '@shared/api-paths';
+import { downloadFile } from '@shared/utilities/download-file';
+import { getJobsSharedOffersOrProfilesSchema } from '@v2/search/schemas/jobs-shared-offers-and-profiles-schema';
+@Component({
+	selector: 'hyr-shared-profile-v2',
+	templateUrl: './shared-profile-v2.component.html',
+	styleUrls: ['./shared-profile-v2.component.scss'],
+})
+export class SharedProfileV2Component implements OnInit {
+	@ViewChild('jobsSharedProfileFilterBuilder') jobsSharedProfileFilterBuilder: any;
+	sharedProfileSchema = getJobsSharedOffersOrProfilesSchema({ isSharedProfile: true });
+	websiteSettings!: WebsiteSettings;
+	sharedApplicationsList?: SharedApplicationsList;
+	pagination: Pagination = getPaginationInitials();
+	currentLang = LANGUAGE.EN;
+	numberOfSkillsToShow = 3;
+	defaultValues = { status: `${SHARED_ITEM_STATUS.PENDING}` };
+	searchInputValue = '';
+	isLoading = true;
+
+	constructor(
+		private websiteSettingService: WebsiteSettingsService,
+		public paginationService: PaginationService,
+		private activatedRoute: ActivatedRoute,
+		private talentAcquisitionService: TalentAcquisitionService,
+		private currentUserService: CurrentUserService,
+		private router: Router,
+		private route: ActivatedRoute,
+	) {}
+
+	ngOnInit(): void {
+		this.websiteSettings = this.websiteSettingService.getWebsiteSettings();
+		this.setUpLoadSharedApplications();
+		this.getUserCurrentLanguage();
+	}
+
+	changePage(event: any): void {
+		this.paginationService.changePage(event);
+	}
+	getUserCurrentLanguage(): void {
+		this.currentLang = this.currentUserService.getCurrentLanguage().toUpperCase();
+	}
+
+	loadSharedApplications(): void {
+		this.talentAcquisitionService.getSharedApplications({ ...this.route.snapshot.queryParams }).subscribe(
+			response => {
+				this.sharedApplicationsList = response;
+				this.paginationService.setPagination(response.page, response.totalDocs, response.limit);
+				scrollTo();
+				this.isLoading = false;
+			},
+			() => {
+				this.isLoading = false;
+			},
+		);
+	}
+	setUpLoadSharedApplications(): void {
+		const queryParams = this.route.snapshot.queryParams;
+		this.router
+			.navigate([], {
+				queryParams: { ...queryParams, status: queryParams.status || `${SHARED_ITEM_STATUS.PENDING}` },
+			})
+			.then(() => {
+				this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
+					this.searchInputValue = params.get('term') || '';
+					this.loadSharedApplications();
+				});
+			});
+	}
+	exportExcel(): void {
+		this.talentAcquisitionService
+			.exportExcelSharedProfile(
+				objectWithoutNullableDataV2({
+					...this.route.snapshot.queryParams,
+					page: undefined,
+				}),
+			)
+			.subscribe((file: { file_key: string }) => {
+				downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(file.file_key)));
+			});
+	}
+}

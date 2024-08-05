@@ -1,0 +1,74 @@
+@import 'variables.scss';
+.full-calender {
+	::ng-deep {
+		.fc-toolbar-chunk {
+			display: flex;
+			padding-right: 16px;
+		}
+		.fc-header-toolbar.fc-toolbar {
+			display: flex;
+			justify-content: center !important;
+			align-items: center !important;
+		}
+		.fc-toolbar-title {
+			font-size: 16px !important;
+		}
+		.fc-prev-button,
+		.fc-next-button {
+			background-color: $white !important;
+			color: $gray-light !important;
+			border: solid $border-width $border-color !important;
+			box-shadow: $box-shadow-sm !important;
+		}
+		.fc-button-group {
+			display: flex !important;
+			gap: 4px !important;
+		}
+		.fc-col-header-cell {
+			font-size: 14px;
+			background-color: white !important;
+			height: 80px !important;
+			.fc-scrollgrid-sync-inner {
+				height: 100%;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				.fc-col-header-cell-cushion {
+					color: black !important;
+				}
+			}
+		}
+		.fc-timegrid-slots {
+			tbody {
+				tr {
+					height: 40px !important;
+				}
+			}
+		}
+		.fc .fc-timegrid-slot-minor {
+			border-top-style: none !important;
+		}
+		.fc-timegrid-slot-label-cushion {
+			color: $gray-light2 !important;
+		}
+		.fc-scroller {
+			overflow: overlay;
+		}
+
+		.fc-scroller::-webkit-scrollbar-track {
+			background-color: var(--primary-100);
+		}
+
+		.fc-scroller::-webkit-scrollbar {
+			width: 4px;
+		}
+
+		.fc-scroller::-webkit-scrollbar-thumb {
+			background-color: var(--primary);
+		}
+		.fc-event {
+			background-color: rgba($green, 0.2) !important;
+			border: solid 2px $green !important;
+		}
+	}
+}

@@ -1,105 +1,105 @@
-<div class="d-flex flex-column modal-header">
-	<h6 class="modal-title w-100 fs-20 font-weight-bold gray-text-600 text-center">
-		{{ 'talent_acquisition.bulk_feedback' | translate }}
-	</h6>
-</div>
-<div class="modal-body">
-	<form class="row" [formGroup]="formGroup">
-		<div class="col-12">
-			<hyr-form-input
-				[form]="formGroup"
-				[input]="stage"
-				(dropdownChanged)="stageChanged($event)"
-			></hyr-form-input>
-		</div>
-		<div class="mx-2 mt-3">
-			<hyr-dynamic-input-painter
-				[formGroup]="formGroup"
-				[inputData]="selectionCriteria"
-				(checkboxUpdated)="selectionCriteriaChanged()"
-			></hyr-dynamic-input-painter>
-		</div>
-		<div
-			class="w-100 mx-2 mt-2"
-			*ngIf="formGroup.getRawValue().selectionCriteria === BULK_FEEDBACK_SELECTION_CRITERIA.FILTER_BY"
-		>
-			<hyr-dynamic-input-painter
-				[formGroup]="formGroup"
-				[inputData]="filter"
-				(checkboxUpdated)="filterChanged()"
-			></hyr-dynamic-input-painter>
-		</div>
-		<div
-			class="col-12 d-flex mt-4"
-			*ngIf="formGroup.value.selectionCriteria === BULK_FEEDBACK_SELECTION_CRITERIA.FILE_UPLOAD"
-		>
-			<hyr-button
-				type="button"
-				classes="btn-outline-primary"
-				label="talent_acquisition.download_bulk_feedback_template_v2"
-				icon="file_download"
-				(clicked)="downloadBulkFeedBackTemplate()"
-			></hyr-button>
-			<div class="mx-2">
+<hyr-modal-wrapper [modalSchema]="modalSchema" (closeButtonClicked)="closeModal.emit()">
+	<ng-template #itemTemplate>
+		<form class="row" [formGroup]="formGroup">
+			<div class="col-12">
 				<hyr-form-input
 					[form]="formGroup"
-					[input]="bulkFileUpload"
-					(fileUpdated)="validateBulkUploadFile($event)"
-					[isLoading]="isLoading"
+					[input]="stage"
+					(dropdownChanged)="stageChanged($event)"
 				></hyr-form-input>
 			</div>
-		</div>
-		<div
-			class="col-12 my-3"
-			*ngIf="formGroup.value.selectionCriteria === BULK_FEEDBACK_SELECTION_CRITERIA.FILTER_BY"
-		>
-			<hyr-slider-range
-				[min]="0"
-				[max]="sliderRangeMax"
-				class="w-100"
-				(changed)="sliderRangeChanged($event)"
-			></hyr-slider-range>
-		</div>
-		<div class="col-12 my-2">
-			<hyr-dynamic-input-painter
-				*ngIf="showNotifyCandidateInput"
-				[inputData]="notifyCandidate"
-				[formGroup]="formGroup"
-			></hyr-dynamic-input-painter>
-		</div>
-	</form>
-	<div
-		*ngIf="
-			isFileUploadedSuccessfully &&
-			formGroup.value.selectionCriteria === BULK_FEEDBACK_SELECTION_CRITERIA.FILE_UPLOAD
-		"
-		class="text-success"
-	>
-		{{
-			'talent_acquisition.file_uploaded_successfully'
-				| translate: { count: fileUploadCandidatesEmailListCheck?.success?.length }
-		}}
-	</div>
-</div>
-<div class="modal-footer d-flex justify-content-center">
-	<hyr-button
-		(clicked)="closeModal.emit()"
-		type="button"
-		classes="btn-outline-primary"
-		label="talent_acquisition.cancel"
-		[disabled]="isLoading"
-	></hyr-button>
-	<hyr-button
-		(clicked)="onSubmit()"
-		[disabled]="
-			!formGroup.value.stage ||
-			(formGroup.value.selectionCriteria === BULK_FEEDBACK_SELECTION_CRITERIA.FILTER_BY &&
-				!formGroup.value.filter) ||
-			(formGroup.value.selectionCriteria === BULK_FEEDBACK_SELECTION_CRITERIA.FILE_UPLOAD &&
-				!isFileUploadedSuccessfully)
-		"
-		type="button"
-		classes="btn-primary"
-		label="talent_acquisition.send"
-	></hyr-button>
-</div>
+			<div class="col-12 pb-3">
+				<hyr-dynamic-input-painter
+					[formGroup]="formGroup"
+					[inputData]="selectionCriteria"
+					(checkboxUpdated)="selectionCriteriaChanged()"
+				></hyr-dynamic-input-painter>
+			</div>
+			<div
+				class="col-12"
+				*ngIf="formGroup.getRawValue().selectionCriteria === BULK_FEEDBACK_SELECTION_CRITERIA.FILTER_BY"
+			>
+				<hr class="mt-0" />
+				<hyr-dynamic-input-painter
+					[formGroup]="formGroup"
+					[inputData]="filter"
+					(checkboxUpdated)="filterChanged()"
+				></hyr-dynamic-input-painter>
+			</div>
+
+			<div
+				class="col-12 px-3 pb-4"
+				*ngIf="formGroup.value.selectionCriteria === BULK_FEEDBACK_SELECTION_CRITERIA.FILE_UPLOAD"
+			>
+				<hr class="mt-0 mb-4" />
+				<div class="d-flex flex-wrap flex-md-nowrap col-gap-2 row-gap-1">
+					<hyr-button
+						type="btn-secondary"
+						icon="ri-download-fill"
+						label="talent_acquisition.download_bulk_feedback_template_v2"
+						[block]="true"
+						class="w-100"
+						(clicked)="downloadBulkFeedBackTemplate()"
+					></hyr-button>
+					<hyr-form-input
+						[form]="formGroup"
+						[input]="bulkFileUpload"
+						(fileUpdated)="validateBulkUploadFile($event)"
+						[isLoading]="isLoading"
+						class="w-100"
+					></hyr-form-input>
+				</div>
+			</div>
+			<div
+				class="col-12 mt-3 mb-4"
+				*ngIf="formGroup.value.selectionCriteria === BULK_FEEDBACK_SELECTION_CRITERIA.FILTER_BY"
+			>
+				<hyr-slider-range
+					[min]="0"
+					[max]="sliderRangeMax"
+					class="w-100"
+					(changed)="sliderRangeChanged($event)"
+				></hyr-slider-range>
+			</div>
+			<div class="col-12">
+				<hr class="mt-0" />
+				<hyr-dynamic-input-painter
+					*ngIf="showNotifyCandidateInput"
+					[inputData]="notifyCandidate"
+					[formGroup]="formGroup"
+				></hyr-dynamic-input-painter>
+			</div>
+			<div
+				*ngIf="
+					isFileUploadedSuccessfully &&
+					formGroup.value.selectionCriteria === BULK_FEEDBACK_SELECTION_CRITERIA.FILE_UPLOAD
+				"
+				class="text-success"
+			>
+				{{
+					'talent_acquisition.file_uploaded_successfully'
+						| translate: { count: fileUploadCandidatesEmailListCheck?.success?.length }
+				}}
+			</div>
+		</form>
+		<ng-template #buttonsTemplate>
+			<hyr-button
+				type="btn-secondary"
+				(clicked)="closeModal.emit()"
+				label="talent_acquisition.cancel"
+				[disabled]="isLoading"
+			></hyr-button>
+			<hyr-button
+				(clicked)="onSubmit()"
+				[disabled]="
+					!formGroup.value.stage ||
+					(formGroup.value.selectionCriteria === BULK_FEEDBACK_SELECTION_CRITERIA.FILTER_BY &&
+						!formGroup.value.filter) ||
+					(formGroup.value.selectionCriteria === BULK_FEEDBACK_SELECTION_CRITERIA.FILE_UPLOAD &&
+						!isFileUploadedSuccessfully)
+				"
+				label="talent_acquisition.send"
+			></hyr-button>
+		</ng-template>
+	</ng-template>
+</hyr-modal-wrapper>

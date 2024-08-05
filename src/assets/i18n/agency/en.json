@@ -27,7 +27,7 @@
         "current_location": "Current Location",
         "country": "Country",
         "city": "City",
-        "experience": "Experience",
+        "experience_v1": "Experience Sector",
         "current_salary": "Current Salary",
         "expected_salary": "Expected Salary",
         "availability": "Availability",
@@ -46,8 +46,6 @@
         "add_certificates": "Add Certificates",
         "cv_uploaded_successfully": "CV uploaded successfully",
         "all_agencies": "All Agencies",
-        "add_new_agency": "Add New Agency",
-        "update_agency": "Update Agency",
         "personal_information": "Personal Information",
         "general_information": "General Information",
         "enter_first_name": "Enter First Name",
@@ -96,8 +94,16 @@
             "update_document": "Update document",
             "upload_document": "Upload document",
             "document_updated_successfully": "Document was updated successfully!",
-            "document_uploaded_successfully": "Document was uploaded successfully!"
+            "document_uploaded_successfully": "Document was uploaded successfully!",
+            "file": "File"
         },
-        "salary_percentage_range":"Salary percentage range"
+        "upload_certificate":"Upload Certificate",
+        "certificate_name":"{{name}} Certificate",
+        "institute_name":"{{name}} institute",
+        "attachment":"Attachment",
+        "start_date":"Start Date",
+        "salary_percentage_range":"Salary percentage range",
+        "profile":"Profile",
+        "number_of_vacancies": "Number Of Vacancies"
     }
 }

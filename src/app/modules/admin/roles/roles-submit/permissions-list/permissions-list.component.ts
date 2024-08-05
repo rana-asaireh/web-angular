@@ -12,10 +12,9 @@ import { RolesService } from '../../services/roles.service';
 })
 export class PermissionsListComponent implements OnInit {
 	@Input() formGroup: FormGroup = new FormGroup({});
-	@Input() categoriesList = [];
+	@Input() categoriesList: any[] = [];
 	@Input() permissionsList: string[] = [];
 	@Input() isViewMode = false;
-
 	checkBox = new Checkbox({
 		key: 'perm._id',
 		label: `settings.roles.${'perm.name'}`,
@@ -109,7 +108,6 @@ export class PermissionsListComponent implements OnInit {
 				config: {
 					hideTopLabel: true,
 					isCard: true,
-					icon: 'vpn_key',
 					isDot: true,
 				},
 			});

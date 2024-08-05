@@ -23,7 +23,7 @@
 		"noUnusedParameters": true /* Report errors on unused parameters. */,
 		"paths": {
 			"@shared/*": ["src/app/shared/*"],
-			"@shared-v2/*": ["src/app/shared-v2/*"],
+			"@hyr-ui/*": ["src/app/shared/hyr-ui/*"],
 			"@shared-features/*": ["src/app/shared-features/*"],
 			"@v2/*": ["src/app/modules/v2/*"],
 			"crypto": ["./node_modules/crypto-browserify"],

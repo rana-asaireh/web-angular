@@ -1,6 +1,7 @@
+@import 'variables.scss';
+
 .event-image {
-	width: 200px;
-	> img {
-		max-width: 100%;
-	}
+	object-fit: cover;
+	width: 123px;
+	height: 123px;
 }

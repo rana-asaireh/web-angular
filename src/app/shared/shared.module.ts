@@ -19,7 +19,6 @@ import { AlertComponent } from './components/alert/alert.component';
 import { ArrowStepperComponent } from './components/arrow-stepper/arrow-stepper.component';
 import { FooterComponent } from './components/footer/footer.component';
 import {
-	ButtonComponent,
 	CheckboxComponent,
 	CounterComponent,
 	DatepickerComponent,
@@ -33,17 +32,14 @@ import {
 } from './components/form-inputs';
 import { PhoneInputComponent } from './components/form-inputs/components/phone-input';
 import { HeaderComponent } from './components/header/header.component';
-import { LeftNavChildComponent } from './components/left-nav/left-nav-child/left-nav-child.component';
-import { LeftNavComponent } from './components/left-nav/left-nav.component';
+import { MainNavMenuChildComponent } from './components/hyr-ui/components/main-nav-menu/main-nav-menu-child/main-nav-menu-child.component';
 import { LettersSelectorComponent } from './components/letters-selector/letters-selector.component';
 import { ListCardComponent } from './components/list-card/list-card.component';
 import { LogoComponent } from './components/logo/logo.component';
 import { ModalComponent } from './components/modal/modal.component';
-import { PaginationComponent } from './components/pagination/pagination.component';
-import { SearchBarComponent } from './components/search-bar/search-bar.component';
-import { loaderSpinnerComponent } from './components/spinners/loader-spinner/loader-spinner.component';
+import { SharedFiltersComponent } from './components/shared-filters/shared-filters.component';
 import { SpinnerComponent } from './components/spinners/spinner/spinner.component';
-import { ToastsContainerComponent } from './components/toast/toast.component';
+import { ToastsContainerComponent } from './components/hyr-ui/components/toast/toast.component';
 import { UserCardComponent } from './components/user-card/user-card.component';
 import { FullNamePipe } from './pipes/full-name.pipe';
 import { BoxCardComponent } from './components/box-card/box-card.component';
@@ -78,8 +74,8 @@ import { InputDependencyFormComponent } from './components/input-builder/input-b
 import { SocialButtonsContentComponent } from './components/social-buttons/social-buttons-container/social-buttons-content.component';
 import { DateRangeComponent } from './components/left-side-filter/date-range/date-range.component';
 import { JobPostPrettyStatusComponent } from './components/job-post-pretty-status/job-post-pretty-status.component';
-import { MaterialIconsListComponent } from '@shared/components/material-icons-list/material-icons-list.component';
-import { JobExtraInputFieldModalComponent } from '../modules/admin/job-extra-fields/submit-job-extra-fields-group-form/job-extra-input-field-modal/job-extra-input-field-modal.component';
+import { RemixIconsListComponent } from './components/remix-icons-list/remix-icons-list.component';
+import { JobExtraInputFieldModalComponent } from '../modules/admin/job-extra-fields/components/job-extra-input-field-modal/job-extra-input-field-modal.component';
 import { ExportableFieldCardComponent } from '../modules/admin/exportable-fields/exportable-field-card/exportable-field-card.component';
 import { CKEditorModule } from 'ckeditor4-angular';
 import { SelectionBarComponent } from './components/selection-bar/selection-bar.component';
@@ -97,20 +93,38 @@ import { AddCategoryFormComponent } from '@shared/components/survey-components/s
 import { InterviewSlotDetailsComponent } from '@shared/components/interviews/interview-slot-details/interview-slot-details.component';
 import { InterviewActionDetailsComponent } from '@shared/components/interview-action-details/interview-action-details.component';
 import { JobInterviewStageComponent } from '@shared/components/interviews/job-interview-stage/job-interview-stage.component';
+import { ModalWrapperComponent } from './components/hyr-ui/components/modal-wrapper/modal-wrapper.component';
+import { ButtonComponent } from './components/hyr-ui/components/button/button.component';
+import { PrimaryCardWrapperComponent } from './components/hyr-ui/components/primary-card-wrapper/primary-card-wrapper.component';
+import { PaginationComponent } from './components/hyr-ui/components/pagination/pagination.component';
+import { PrimarySpinnerComponent } from './components/hyr-ui/components/primary-spinner/primary-spinner.component';
 import { NotificationPanelComponent } from './components/notification-panel/notification-panel.component';
+import { OffcanvasWrapperComponent } from './components/hyr-ui/components/offcanvas-wrapper/offcanvas-wrapper.component';
+import { MainNavMenuComponent } from './components/hyr-ui/components/main-nav-menu/main-nav-menu.component';
+import { JobActionsComponent } from '@v2/jobs-v2/job-actions/job-actions.component';
+import { ExpiryDateModalComponent } from './components/expiry-date-modal/expiry-date-modal.component';
+import { secondaryStepperComponent } from './components/hyr-ui/components/secondary-stepper/secondary-stepper.component';
+import { ActionsSheetModalComponent } from './components/hyr-ui/components/actions-sheet-modal/actions-sheet-modal.component';
+import { SearchInputComponent } from '@v2/search/components/search-input/search-input.component';
+import { PageHeaderWrapperComponent } from './components/hyr-ui/components/page-header-wrapper/page-header-wrapper.component';
 import { ConvertScorePipe } from './pipes/convert-score.pipe';
+import { CountdownTimerComponent } from './components/hyr-ui/components/countdown-timer/countdown-timer.component';
+import { NameContainerComponent } from './components/hyr-ui/components/name-container/name-container.component';
+import { FadeCardWrapperComponent } from './components/hyr-ui/components/fade-card-wrapper/fade-card-wrapper.component';
 import { UpdateJoiningDateComponent } from './components/update-joining-date/update-joining-date.component';
 import { InfoCardComponent } from './components/info-card/info-card.component';
-import { DashboardModalComponent } from './components/dashboard-modal/dashboard-modal.component';
+import { DashboardModalComponent } from '../modules/v2/dashboard-v2/components/shared-analytics/dashboard-modal/dashboard-modal.component';
+import { UpdateDeleteRestoreComponent } from './components/hyr-ui/components/update-delete-restore/update-delete-restore.component';
+import { CopyComponent } from './components/hyr-ui/components/copy/copy.component';
 import { RegistrationFormSectionFormComponent } from '../modules/job-seeker/registration-form/components/registration-form-section-form/registration-form-section-form.component';
 import { HelpPanelComponent } from './components/help-panel/help-panel.component';
 import { FocusRemoverDirective } from './directives/focus-remover.directive';
+import { ChipsTagsListModalComponent } from './components/hyr-ui/components/chips-tags-list-modal/chips-tags-list-modal.component';
 import { AgencyCandidateModalComponent } from '../modules/agency/agency-candidate-modal/agency-candidate-modal.component';
 import { AgencyCandidatesListItemComponent } from '../modules/agency/agency-candidates-list/agency-candidates-list-item/agency-candidates-list-item.component';
 import { AgencyCandidatesComponent } from '../modules/agency/agency-candidates/agency-candidates.component';
 import { AgencySharedButtonsComponent } from '../modules/agency/agency-shared-buttons/agency-shared-buttons.component';
 import { AgencyCandidatesFilterComponent } from '../modules/agency/agency-candidates-filter/agency-candidates-filter.component';
-import { ProfileImageComponent } from './profile-image/profile-image.component';
 import { AgencyApplicantInfoComponent } from '../modules/agency/agency-applications-list/agency-applications-list-item/agency-applicant-info/agency-applicant-info.component';
 import { LanguagesTabsComponent } from './components/languages-tabs/languages-tabs.component';
 import { FilesViewerComponent } from './components/files-viewer/files-viewer.component';
@@ -118,17 +132,49 @@ import { NgxDocViewerModule } from 'ngx-doc-viewer';
 import { SignatureFormComponent } from '../modules/admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/offer-action-form/signature-form/signature-form.component';
 import { MultiFactorAuthenticationEmailModalComponent } from './components/multi-factor-authentication-email-modal/multi-factor-authentication-email-modal.component';
 import { TextTimerComponent } from './components/text-timer/text-timer.component';
-import { CopyComponent } from './components/copy/copy.component';
+import { ScrollableContainerWrapperComponent } from './components/hyr-ui/components/scrollable-container-wrapper/scrollable-container-wrapper.component';
+import { FlatCardWrapperComponent } from './components/hyr-ui/components/flat-card-wrapper/flat-card-wrapper.component';
+import { FolderShapedButtonComponent } from './components/folder-shaped-button/folder-shaped-button.component';
+import { IconCardComponent } from './components/icon-card/icon-card.component';
+import { ProfileImageComponent } from '@v2/profile-v2/components/profile-v2/profile-image/profile-image.component';
+import { InterviewDateTimePopUpComponent } from './components/interviews/interview-slot-details/interview-date-time-pop-up/interview-date-time-pop-up.component';
+import { DateComponent } from './components/date/date.component';
 import { ReloadModalComponent } from './components/reload-modal/reload-modal.component';
 import { HtmlPreviewComponent } from './components/html-preview/html-preview.component';
-import { DashboardExportComponent } from '../modules/admin/dashboard/dashboard-wrapper/dashboard-export/dashboard-export.component';
+import { DashboardExportComponent } from '../modules/v2/dashboard-v2/components/shared-analytics/dashboard-export/dashboard-export.component';
+import { SocialMediaButtonsComponent } from './components/hyr-ui/components/social-media-buttons/social-media-buttons.component';
 import { WildSliderComponent } from './components/form-inputs/components/wild-slider/wild-slider.component';
+import { StepperComponent } from './components/hyr-ui/components/stepper/stepper.component';
+import { MapModalComponent } from './components/map/map-modal/map-modal.component';
+import { BreadCrumbsComponent } from './components/hyr-ui/components/bread-crumbs/bread-crumbs.component';
+import { ScrollLazyLoadingComponent } from './components/hyr-ui/components/scroll-lazy-loading-wrapper/scroll-lazy-loading-wrapper.component';
+import { LazyLoadingTemplateComponent } from './components/hyr-ui/components/lazy-loading-template/lazy-loading-template.component';
+import { ObserveVisibilityDirective } from './directives/observe-visibility.directive';
+import { JobRenderActionComponent } from '@v2/jobs-v2/job-render-action/job-render-action.component';
 import { PluralTranslatePipe } from './pipes/plural-translate.pipe';
+import { InterviewTypesWithIconComponent } from './components/interviews/interview-types-with-icon/interview-types-with-icon.component';
+import { ImageComponent } from './components/hyr-ui/components/image/image.component';
+import { NoDataAvailableComponent } from './components/hyr-ui/components/no-data-available/no-data-available.component';
+import { FiltersV2Component } from './components/hyr-ui/components/filters-v2/filters-v2.component';
+import { SearchSchemaBuilderComponent } from './components/hyr-ui/components/search-schema-builder/search-schema-builder.component';
 import { PictureModalComponent } from './components/picture-modal/picture-modal.component';
+import { JobPostNumberComponent } from './components/hyr-ui/components/job-post-number/job-post-number.component';
+import { loaderSpinnerComponent } from './components/spinners/loader-spinner/loader-spinner.component';
+import { CapitalizeFirstLetterPipe } from './pipes/capitalize-first-letter.pipe';
+import { SelectSuggestedDatesComponent } from './components/hyr-ui/components/select-suggested-dates/select-suggested-dates.component';
+import { ExportableTableComponent } from './components/hyr-ui/components/exportable-table/exportable-table.component';
+import { QuestionnairesComponent } from './components/hyr-ui/components/questionnaires/questionnaires.component';
 import { PdfViewerModule } from 'ng2-pdf-viewer';
 import { JobPostLanguagesKnownFormComponent } from '../modules/admin/man-power-plan/job-posts-list/job-submit/job-post-languages-known-form/job-post-languages-known-form.component';
 import { DynamicInputSchemaFillAnswerPipe } from './pipes/dynamic-Input-schema-fill-answer-pip';
 const components = [
+	LazyLoadingTemplateComponent,
+	ScrollLazyLoadingComponent,
+	secondaryStepperComponent,
+	PrimarySpinnerComponent,
+	PrimaryCardWrapperComponent,
+	ModalWrapperComponent,
+	PaginationComponent,
 	InterviewActionDetailsComponent,
 	TextBoxComponent,
 	DropdownComponent,
@@ -138,10 +184,11 @@ const components = [
 	DatepickerComponent,
 	TimePickerComponent,
 	ButtonComponent,
+	ToastsContainerComponent,
 	FormInputComponent,
-	loaderSpinnerComponent,
 	JobInterviewStageComponent,
 	InterviewSlotDetailsComponent,
+	InterviewTypesWithIconComponent,
 	HeaderComponent,
 	LogoComponent,
 	ModalComponent,
@@ -150,12 +197,10 @@ const components = [
 	UserCardComponent,
 	FooterComponent,
 	FullNamePipe,
-	LeftNavComponent,
 	FileUploadComponent,
 	CounterComponent,
-	LeftNavChildComponent,
-	PaginationComponent,
-	SearchBarComponent,
+	MainNavMenuChildComponent,
+	SharedFiltersComponent,
 	PhoneInputComponent,
 	ListCardComponent,
 	ExportableFieldCardComponent,
@@ -198,7 +243,7 @@ const components = [
 	BackComponent,
 	InputDependencyComponent,
 	InputDependencyFormComponent,
-	MaterialIconsListComponent,
+	RemixIconsListComponent,
 	SelectionBarComponent,
 	AcceptOfferModalComponent,
 	SignaturePadComponent,
@@ -211,13 +256,27 @@ const components = [
 	FormTopSectionComponent,
 	NotificationPanelComponent,
 	AddCategoryFormComponent,
+	OffcanvasWrapperComponent,
+	MainNavMenuComponent,
+	JobActionsComponent,
+	ExpiryDateModalComponent,
+	ActionsSheetModalComponent,
+	SearchInputComponent,
+	PageHeaderWrapperComponent,
 	ConvertScorePipe,
 	InfoCardComponent,
 	DashboardModalComponent,
 	DashboardExportComponent,
 	UpdateJoiningDateComponent,
+	CountdownTimerComponent,
+	NameContainerComponent,
+	FadeCardWrapperComponent,
+	UpdateDeleteRestoreComponent,
+	CopyComponent,
+	UpdateDeleteRestoreComponent,
 	RegistrationFormSectionFormComponent,
 	FocusRemoverDirective,
+	ChipsTagsListModalComponent,
 	AgencyCandidatesComponent,
 	AgencyCandidatesListItemComponent,
 	AgencySharedButtonsComponent,
@@ -233,16 +292,40 @@ const components = [
 	FilesViewerComponent,
 	MultiFactorAuthenticationEmailModalComponent,
 	TextTimerComponent,
-	CopyComponent,
+	ScrollableContainerWrapperComponent,
+	FlatCardWrapperComponent,
+	FolderShapedButtonComponent,
+	IconCardComponent,
+	DateComponent,
 	ReloadModalComponent,
 	HtmlPreviewComponent,
+	SocialMediaButtonsComponent,
 	WildSliderComponent,
+	StepperComponent,
+	BreadCrumbsComponent,
+	ObserveVisibilityDirective,
+	JobRenderActionComponent,
+	InterviewDateTimePopUpComponent,
+	PluralTranslatePipe,
+	MapModalComponent,
+	ImageComponent,
+	NoDataAvailableComponent,
+	FiltersV2Component,
+	SearchSchemaBuilderComponent,
+	PluralTranslatePipe,
+	PictureModalComponent,
+	JobPostNumberComponent,
+	loaderSpinnerComponent,
+	SelectSuggestedDatesComponent,
+	ExportableTableComponent,
+	CapitalizeFirstLetterPipe,
+	QuestionnairesComponent,
 	JobPostLanguagesKnownFormComponent,
 	DynamicInputSchemaFillAnswerPipe,
 ];
 
 @NgModule({
-	declarations: [components, PluralTranslatePipe, PictureModalComponent],
+	declarations: [components],
 	imports: [
 		CommonModule,
 		FormsModule,

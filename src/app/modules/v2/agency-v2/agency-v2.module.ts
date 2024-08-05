@@ -11,6 +11,7 @@ import { AgencyWrapperComponent } from './components/agency-wrapper/agency-wrapp
 import { RouterModule } from '@angular/router';
 import { SharedJobUploadedCvsListV2Component } from './components/shared-job-uploaded-cvs-list-v2/shared-job-uploaded-cvs-list-v2.component';
 import { AgencyApplicationsListItemsComponent } from './components/agency-applications-list-items/agency-applications-list-items.component';
+import { AgencyProfileComponent } from './components/agency-profile/agency-profile.component';
 
 @NgModule({
 	declarations: [
@@ -20,6 +21,7 @@ import { AgencyApplicationsListItemsComponent } from './components/agency-applic
 		AgencyWrapperComponent,
 		SharedJobUploadedCvsListV2Component,
 		AgencyApplicationsListItemsComponent,
+		AgencyProfileComponent,
 	],
 	imports: [CommonModule, SearchV2Module, AgencyModule, SharedModule, NgbModule, RouterModule],
 })

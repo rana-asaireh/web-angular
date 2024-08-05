@@ -1,0 +1,31 @@
+<hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="submitInput()">
+	<ng-template #itemTemplate>
+		<hyr-input-builder-form
+			[formGroup]="formGroup"
+			[inputData]="inputData"
+			[showValidations]="showValidations"
+			[isInputRequired]="isInputRequired"
+		></hyr-input-builder-form>
+		<div class="d-flex flex-column align-items-start mt-3">
+			<hyr-form-input
+				(checkboxUpdated)="checkboxUpdated($event, isExportable)"
+				[input]="isExportable"
+				[form]="formGroup"
+			>
+			</hyr-form-input>
+			<hyr-form-input
+				(checkboxUpdated)="checkboxUpdated($event, isImportable)"
+				[input]="isImportable"
+				[form]="formGroup"
+				class="my-2"
+			>
+			</hyr-form-input>
+			<hyr-form-input
+				(checkboxUpdated)="checkboxUpdated($event, isVisibleForJobSeeker)"
+				[input]="isVisibleForJobSeeker"
+				[form]="formGroup"
+			>
+			</hyr-form-input>
+		</div>
+	</ng-template>
+</hyr-modal-wrapper>

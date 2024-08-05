@@ -1,0 +1,74 @@
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { apiPaths } from '@shared/api-paths';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { ActionButtonClickedType, SchemaUtilsType } from '@shared/models/profile-schema-builder.model';
+import { Profile } from '@shared/models/profile.model';
+import { Schema } from '@shared/models/registration-form.model';
+import { isVideo } from '@shared/utilities/download-file';
+
+@Component({
+	selector: 'hyr-profile-schema-builder-singular',
+	templateUrl: './profile-schema-builder-singular.component.html',
+	styleUrls: ['./profile-schema-builder-singular.component.scss'],
+})
+export class ProfileSchemaBuilderSingularComponent implements OnInit {
+	@Input() schema!: Schema;
+	@Input() fields!: Profile;
+	@Input() field!: DynamicInput;
+	@Input() schemaUtils!: SchemaUtilsType;
+	@Input() fieldValue?: any;
+	@Input() isComposite = false;
+	@Input() compositeField?: DynamicInput;
+	@Input() canEdit?: boolean;
+	@Input() compositeIndex = -1;
+	@Input() INPUT_BUILDER_TYPES?: typeof INPUT_BUILDER_TYPES;
+	@Output() actionButtonClicked = new EventEmitter<ActionButtonClickedType>();
+	@Output() openModalButtonClicked = new EventEmitter<{ schema: Schema }>();
+	seconderyInputsValues: string[] = [];
+
+	ngOnInit(): void {
+		if (this.field.seconderyInputs) {
+			this.initializeSeconderyInputValues();
+		}
+	}
+
+	initializeSeconderyInputValues(): void {
+		this.field.subLabel = this.field.subLabel ? ` (${this.field.subLabel})` : '';
+		if (this.field.formatterKey === 'salary') {
+			this.fieldValue = this.schemaUtils.pipe.salary({
+				value: this.fields[this.field.key],
+				currency: this.field.currency,
+			});
+		}
+		this.field.seconderyInputs?.forEach(input => {
+			input.subLabel = input.subLabel ? ` (${input.subLabel})` : '';
+			this.seconderyInputsValues.push(
+				this.schemaUtils.pipe[input?.formatterKey || 'text'](
+					input?.formatterKey === 'salary'
+						? { value: this.fields[input.key], currency: input.currency }
+						: this.fields[input.key],
+				),
+			);
+		});
+	}
+
+	openModalClicked(): void {
+		let clonedSchema = JSON.parse(JSON.stringify(this.schema));
+		if (this.isComposite) {
+			clonedSchema = { ...clonedSchema, fields: [this.compositeField] };
+		} else {
+			clonedSchema = { ...clonedSchema, fields: [this.field] };
+		}
+		this.openModalButtonClicked.emit({ schema: clonedSchema });
+	}
+	checkIfVideo(fieldValue: string): boolean {
+		if (fieldValue && typeof fieldValue === 'string') {
+			return isVideo(fieldValue);
+		}
+		return false;
+	}
+	getProfileVideo(video: string): string {
+		return apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(video));
+	}
+}

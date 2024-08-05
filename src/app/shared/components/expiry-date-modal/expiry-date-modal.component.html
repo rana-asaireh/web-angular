@@ -1,0 +1,5 @@
+<hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="submitForm()">
+	<ng-template #itemTemplate>
+		<hyr-dynamic-input-painter [inputData]="expiryDate" [formGroup]="formGroup"></hyr-dynamic-input-painter>
+	</ng-template>
+</hyr-modal-wrapper>

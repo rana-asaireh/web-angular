@@ -21,7 +21,6 @@ import {
 	DEFAULT_EVALUATION_FORM_SCORE,
 	EVALUATION_FORM_QUESTION_TYPES,
 	EVALUATION_TYPE,
-	TOAST_DEFAULT_DELAY,
 } from '@shared/constants/general';
 import { ConvertScorePipe } from '@shared/pipes/convert-score.pipe';
 import { lowerCaseTrim } from '@shared/utilities/string';
@@ -39,6 +38,7 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 	@Input() evaluationFormDetails: EvaluationFormGetModel | undefined;
 	@Input() evaluationFormScore = 100;
 	@Input() enableLineScore = true;
+	@Input() isLoading = false;
 	@Output() removeSectionClicked = new EventEmitter<any>();
 	@Output() moveUpSectionClicked = new EventEmitter<any>();
 	@Output() moveDownSectionClicked = new EventEmitter<any>();
@@ -125,7 +125,6 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 		if (newCategory) {
 			this.toastService.show(this.translate.instant('settings.evaluation_form.the_category_already_exist'), {
 				classname: 'bg-danger text-light',
-				delay: TOAST_DEFAULT_DELAY,
 			});
 			return;
 		}
@@ -238,7 +237,6 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 					this.translate.instant('settings.evaluation_form.category_with_yes_no_questions_only_weight_error'),
 					{
 						classname: 'bg-danger text-light',
-						delay: TOAST_DEFAULT_DELAY,
 					},
 				);
 				return false;
@@ -256,7 +254,6 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 					}),
 					{
 						classname: 'bg-danger text-light',
-						delay: TOAST_DEFAULT_DELAY,
 					},
 				);
 				return false;
@@ -313,7 +310,6 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 					}),
 					{
 						classname: 'bg-danger text-light',
-						delay: TOAST_DEFAULT_DELAY,
 					},
 				);
 				return;
@@ -333,7 +329,6 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 				}),
 				{
 					classname: 'bg-danger text-light',
-					delay: TOAST_DEFAULT_DELAY,
 				},
 			);
 			return;
@@ -346,7 +341,6 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 			centered: true,
 			scrollable: true,
 			size: 'xl',
-			windowClass: 'modal-dialog-scrollable',
 		});
 		modal.componentInstance.categories = categories;
 		modal.componentInstance.content = this.evaluationFormLayoutContent;
@@ -405,7 +399,6 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 				this.removeCategory(this.criteriaFormsList.categories[index].name);
 				this.toastService.show(this.translate.instant('settings.form_builder.section_deleted_successfully'), {
 					classname: 'bg-success text-light',
-					delay: TOAST_DEFAULT_DELAY,
 				});
 			})
 			.catch(() => {});

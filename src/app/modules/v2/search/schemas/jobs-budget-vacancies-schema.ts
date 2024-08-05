@@ -43,7 +43,7 @@ export const jobsBudgetVacanciesSchema: FiltersSchema[] = [
 				options: [],
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
-				filterConfig: {
+				schemaConfig: {
 					affectedFiltersToReset: ['contract_period'],
 				},
 			},
@@ -53,7 +53,7 @@ export const jobsBudgetVacanciesSchema: FiltersSchema[] = [
 					cachedOptions: [],
 					hideTopLabel: true,
 				},
-				filterConfig: {
+				schemaConfig: {
 					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.FIELD_VALUE,
 				},
 				key: 'contract_period',
@@ -86,7 +86,7 @@ export const jobsBudgetVacanciesSchema: FiltersSchema[] = [
 				options: [],
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
-				filterConfig: {
+				schemaConfig: {
 					affectedFiltersToReset: ['org_structure_levels'],
 					abilityToShowDeletedItems: true,
 					deletedOptions: [],
@@ -98,7 +98,7 @@ export const jobsBudgetVacanciesSchema: FiltersSchema[] = [
 					cachedOptions: [],
 					hideTopLabel: true,
 				},
-				filterConfig: {
+				schemaConfig: {
 					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.FIELD_VALUE,
 					deletedOptions: [],
 					affectedFiltersToReset: ['org_structure_units'],
@@ -115,7 +115,7 @@ export const jobsBudgetVacanciesSchema: FiltersSchema[] = [
 					cachedOptions: [],
 					hideTopLabel: true,
 				},
-				filterConfig: {
+				schemaConfig: {
 					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.FIELD_VALUE,
 					deletedOptions: [],
 				},
@@ -136,7 +136,7 @@ export const jobsBudgetVacanciesSchema: FiltersSchema[] = [
 				options: [],
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
-				filterConfig: {
+				schemaConfig: {
 					dependsOnWebsiteSettingKeys: ['enable_contract_type'],
 					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 				},
@@ -156,6 +156,21 @@ export const jobsBudgetVacanciesSchema: FiltersSchema[] = [
 				placeholder: 'fields_list.joining_date_to',
 				type: INPUT_BUILDER_TYPES.DATE,
 				answer: [],
+			},
+			{
+				key: 'jobType',
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+				label: 'vacancy_type',
+				answer: ['planned'],
+				options: [
+					{ _id: 'planned', option: 'man_power_plan.planned' },
+					{ _id: 'suggested', option: 'man_power_plan.suggested' },
+				],
+				config: {
+					checkboxListClasses: 'flex-column filter-style-wrapper',
+					cachedOptions: [],
+					hideTopLabel: true,
+				},
 			},
 		] as DynamicInput[],
 	},

@@ -1,16 +1,14 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { FormGroup } from '@angular/forms';
 import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { ExternalShare } from '@shared/models/job-post.model';
 import { JobPostingServiceGetModel, ShareJobRequestModel } from '@shared/models/job-posting-service.model';
 import { JobPostListService } from '../job-post-list.service';
-import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { SocialMediaSettings } from '@shared/models/social-media-settings';
-import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
-import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
+import { getAlpha } from '@shared/utilities/url';
 
 @Component({
 	selector: 'hyr-share-with-job-providers-modal',
@@ -20,17 +18,6 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 export class ShareWithJobProvidersModalComponent implements OnInit {
 	@Input() jobPostId = '';
 	@Input() jobExternalShares: ExternalShare[] | undefined;
-	form: FormGroup = new FormGroup({});
-	email: DynamicInput = {
-		key: 'email',
-		placeholder: 'man_power_plan.email',
-		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-		label: '',
-		validations: {
-			exists: true,
-		},
-	};
-	formGroup: FormGroup = new FormGroup({});
 	jobPostingServices: JobPostingServiceGetModel[] = [];
 	isLoading = false;
 	socialMediaSettings: SocialMediaSettings = {
@@ -41,21 +28,19 @@ export class ShareWithJobProvidersModalComponent implements OnInit {
 		show_email_icon: false,
 		show_gulf_icon: false,
 	};
-	isAllShareOptionsOff = false;
+	modalSchema: ModalWrapper = { title: 'man_power_plan.share', isSubmitButtonShown: false };
+
 	constructor(
 		public activeModal: NgbActiveModal,
 		private jobPostListService: JobPostListService,
 		public translateService: TranslateService,
 		private modalService: NgbModal,
 		private websiteSettingsService: WebsiteSettingsService,
-		public currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
 		this.getJobPostingProviders();
-		const websiteSettings = this.websiteSettingsService.getWebsiteSettings();
-		this.socialMediaSettings = websiteSettings.social_media;
-		this.isAllShareOptionsOff = this.websiteSettingsService.isAllSharingOptionsOff();
+		this.socialMediaSettings = this.websiteSettingsService.getWebsiteSettings().social_media;
 	}
 
 	getJobPostingProviders(): void {
@@ -69,6 +54,8 @@ export class ShareWithJobProvidersModalComponent implements OnInit {
 		modal.componentInstance.body = this.translateService.instant(
 			'man_power_plan.share_with_job_posting_services_confirmation',
 		);
+		modal.componentInstance.header = 'man_power_plan.share_with_job_posting_services';
+		modal.componentInstance.confirmationType = 'submit';
 		modal.result
 			.then(() => {
 				const payload = this.formatShareJobPayload(this.jobPostId, [{ name }]);
@@ -108,7 +95,7 @@ export class ShareWithJobProvidersModalComponent implements OnInit {
 	}
 
 	get url(): string {
-		return window.location.origin + '/jobs/details/' + this.jobPostId;
+		return window.location.origin + getAlpha() + '/jobs/details/' + this.jobPostId;
 	}
 
 	getLatestShare(service: JobPostingServiceGetModel): ExternalShare | undefined {

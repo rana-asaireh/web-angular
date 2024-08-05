@@ -9,6 +9,7 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { generateDateObject } from '@shared/utilities/dates';
 import { Observable } from 'rxjs';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { TranslateService } from '@ngx-translate/core';
 
@@ -26,14 +27,17 @@ export class AcceptProfileModalComponent implements OnInit {
 	date: DynamicInput = {
 		key: 'date',
 		label: 'talent_acquisition.interview_suggested_date',
-		placeholder: 'talent_acquisition.interview_suggested_date',
 		type: INPUT_BUILDER_TYPES.DATE,
 		validations: {
 			exists: true,
 			min: generateDateObject(new Date()),
 		},
 	};
-
+	modalSchema: ModalWrapper = {
+		title: 'talent_acquisition.accept_profile',
+		submitLabel: 'others.save',
+		closeLabel: 'others.cancel',
+	};
 	comment: DynamicInput | undefined;
 
 	timeZone: DynamicInput | undefined;
@@ -64,6 +68,12 @@ export class AcceptProfileModalComponent implements OnInit {
 	ngOnInit(): void {
 		this.getWebsiteSettings();
 		this.initialComment();
+		this.modalSchema = {
+			submitLabel: !this.fromCandidateSite ? 'talent_acquisition.save' : 'talent_acquisition.request',
+			title: !this.fromCandidateSite
+				? 'talent_acquisition.accept_profile'
+				: 'talent_acquisition.reschedule_interview',
+		};
 		this.language = this.currentUserService.getCurrentLanguage().toUpperCase();
 	}
 
@@ -84,7 +94,7 @@ export class AcceptProfileModalComponent implements OnInit {
 		this.timeZone = {
 			key: 'timezone',
 			label: 'talent_acquisition.time_zone',
-			answer: [this.websiteSettings.default_values?.interview_time_zone?.name ?? ''],
+			answer: [this.timezonesService.getUserTimeZone(this.timezones) ?? ''],
 			type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 			options: this.timezones.map((timezone, index) => {
 				return {
@@ -104,7 +114,7 @@ export class AcceptProfileModalComponent implements OnInit {
 	initialComment(): void {
 		this.comment = {
 			key: !this.fromCandidateSite ? 'comment' : 'reason',
-			label: !this.fromCandidateSite ? 'talent_acquisition.comment' : 'talent_acquisition.reason',
+			label: !this.fromCandidateSite ? 'talent_acquisition.comment' : 'talent_acquisition.reason_v2',
 			type: INPUT_BUILDER_TYPES.FREE_TEXT,
 			config: {
 				rows: 5,

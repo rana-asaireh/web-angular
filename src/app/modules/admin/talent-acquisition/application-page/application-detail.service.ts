@@ -11,12 +11,13 @@ import {
 	CalculatedBenefits,
 	CalculatedBenefitsResponse,
 } from '@shared/models/benefits.model';
-import { JobOffer } from '@shared/models/applicant';
+import { ApplicantDocument, JobOffer } from '@shared/models/applicant';
 import { JOB_OFFER_LINK_TYPES } from '@shared/constants/general';
 import { isNotNullable } from '@shared/utilities/object';
 
 import { TranslateService } from '@ngx-translate/core';
 import { Stage } from '@shared/models/stages.model';
+import { USER_TYPES } from '@shared/constants/users';
 @Injectable({
 	providedIn: 'root',
 })
@@ -316,5 +317,19 @@ export class ApplicationDetailService {
 		return this.http.post<void>(apiPaths.admin.offerSettings.createOfferBenefits.replace('{id}', job_offer), {
 			...payload,
 		});
+	}
+
+	translateRoles(documents: ApplicantDocument[]): ApplicantDocument[] {
+		const lang = this.currentUserService.getCurrentLanguage()?.toUpperCase() || 'EN';
+		documents.forEach(document => {
+			if (document.created_by.type === USER_TYPES.ADMIN) {
+				document.roles = document.created_by.roles
+					.map(role => (role?.translations ? role.translations[lang].name : role.name))
+					.join(', ');
+			} else {
+				document.roles = document.created_by.type;
+			}
+		});
+		return [...documents];
 	}
 }

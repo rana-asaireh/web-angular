@@ -4,6 +4,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { SocialButtonsComponent } from '@shared/components/social-buttons/social-buttons.component';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { SuggestedJobItem } from '@shared/models/suggested-jobs.model';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
@@ -14,6 +15,7 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 })
 export class SuggestedJobItemComponent implements OnInit {
 	@Input() suggestedJobItem!: SuggestedJobItem;
+	@Input() WebsiteSettings!: WebsiteSettings;
 	jobPost!: JobPostGETModel;
 	isAllShareOptionsOff = false;
 	currentUserLanguage = '';

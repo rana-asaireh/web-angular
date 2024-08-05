@@ -1,0 +1,13 @@
+@import 'src/app/styles/variables.scss';
+
+.text-success {
+	font-size: 70px;
+}
+
+::ng-deep {
+	.go-home-btn {
+		.btn {
+			width: 10.875rem !important;
+		}
+	}
+}

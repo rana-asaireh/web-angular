@@ -1,38 +1,11 @@
-<div *ngIf="header" class="modal-header border-0">
-	<h5 class="modal-title m-auto text-nowrap" id="modal-title">{{ header }}</h5>
-</div>
-<div class="modal-body text-center font-weight-bold">
-	<div [innerHTML]="body | safeHtml"></div>
-	<form [formGroup]="formGroup" *ngIf="type === modalTypes.FORM && inputs?.length" class="text-left">
-		<div *ngFor="let dynamicInput of inputs; let last = last" class="w-100" [ngClass]="[!last ? 'mb-3' : '']">
-			<hyr-dynamic-input-painter [formGroup]="formGroup" [inputData]="dynamicInput"> </hyr-dynamic-input-painter>
-		</div>
-	</form>
-</div>
-<div class="modal-footer justify-content-center border-0">
-	<hyr-button
-		type="button"
-		classes="btn-outline-primary px-2"
-		(clicked)="modal.dismiss(false)"
-		[label]="'others.cancel' | translate"
-		ngbAutofocus
-		*ngIf="showCancelButton"
-	>
-	</hyr-button>
-	<hyr-button
-		*ngIf="type === modalTypes.CONFIRMATION"
-		type="button"
-		classes="btn-primary px-4"
-		(clicked)="modal.close(true)"
-		[label]="'others.ok' | translate"
-	>
-	</hyr-button>
-	<hyr-button
-		*ngIf="type === modalTypes.FORM"
-		type="button"
-		classes="btn-primary px-4"
-		(clicked)="submitForm()"
-		[label]="submitLabel || 'others.submit' | translate"
-	>
-	</hyr-button>
-</div>
+<hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="submitForm()">
+	<ng-template #itemTemplate>
+		<div class="text-break" [innerHTML]="body | safeHtml"></div>
+		<form [formGroup]="formGroup" *ngIf="type === modalTypes.FORM && inputs?.length" class="text-left">
+			<div *ngFor="let dynamicInput of inputs; let last = last" class="w-100" [ngClass]="[!last ? 'mb-3' : '']">
+				<hyr-dynamic-input-painter [formGroup]="formGroup" [inputData]="dynamicInput">
+				</hyr-dynamic-input-painter>
+			</div>
+		</form>
+	</ng-template>
+</hyr-modal-wrapper>

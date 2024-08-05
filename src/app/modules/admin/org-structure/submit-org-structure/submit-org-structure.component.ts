@@ -4,8 +4,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { OrgStructure } from '@shared/models/org-structure';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
-import { PaginationService } from '@shared/components/pagination/pagination.service';
+import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { DictionaryLanguagesService } from 'src/app/modules/technical-settings/system-languages/dictionary-languages.service';
 import { SystemLanguage } from '@shared/models/system-languages.model';
 import { HttpErrorResponse } from '@angular/common/http';
@@ -74,7 +73,6 @@ export class SubmitOrgStructureComponent implements OnInit {
 						this.translate.instant('settings.org_structure.new_org_structure_form_added_successfully'),
 						{
 							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
 						},
 					);
 					this.isLoading = false;
@@ -91,7 +89,6 @@ export class SubmitOrgStructureComponent implements OnInit {
 						this.translate.instant('settings.org_structure.org_structure_form_updated_successfully'),
 						{
 							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
 						},
 					);
 					this.isLoading = false;

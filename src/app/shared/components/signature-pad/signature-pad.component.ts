@@ -14,8 +14,8 @@ export class SignaturePadComponent implements AfterViewInit {
 	@Output() drawStarted = new EventEmitter<any>();
 	@Output() drawCompleted = new EventEmitter<any>();
 	signaturePadOptions = {
-		canvasWidth: 420,
-		canvasHeight: 220,
+		canvasWidth: 450,
+		canvasHeight: 120,
 		backgroundColor: 'white',
 	};
 

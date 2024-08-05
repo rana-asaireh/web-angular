@@ -1,6 +1,5 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
-import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 @Component({
 	selector: 'hyr-root',
@@ -11,9 +10,7 @@ export class JobsComponent {
 	activeId = '/job-seeker/jobs';
 	showJobSuggestions = false;
 	websiteSettings!: WebsiteSettings;
-	constructor(public router: Router, private websiteSettingsService: WebsiteSettingsService) {
+	constructor(public router: Router) {
 		this.activeId = router.url.split('?')[0];
-		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
-		this.showJobSuggestions = this.websiteSettings.show_job_suggestions;
 	}
 }

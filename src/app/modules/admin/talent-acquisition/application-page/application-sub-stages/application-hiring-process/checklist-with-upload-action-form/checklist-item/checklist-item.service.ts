@@ -1,5 +1,5 @@
 import { InputBase } from '@shared/components/form-inputs/input-base';
-import { CheckListItem } from '@shared/models/stages.model';
+import { ActionCategory, Approver, CheckListItem } from '@shared/models/stages.model';
 import { Injectable } from '@angular/core';
 import { FileUpload } from '@shared/components/form-inputs/components/file-upload/file-upload';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
@@ -8,7 +8,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
 import { IN_CHARGE, USER_TYPES } from '@shared/constants/users';
 import { JobPostGETModel } from '@shared/models/job-post.model';
-import { SalaryRangeUnitJobPost } from '@shared/models/salary-scale.model';
+import { ChecklistResponse } from '@shared/models/checklist.mode';
 
 @Injectable({
 	providedIn: 'root',
@@ -25,8 +25,10 @@ export class ChecklistItemService {
 				config: {
 					accept: '*',
 					hideTopLabel: true,
-					asButton: true,
+					fileUploadType: 'as-button',
 					showPreviewContainer: false,
+					fileUploadBtnSize: 'btn-md',
+					fileUploadBtnWithoutInputLabel: true,
 				},
 			});
 		}
@@ -75,9 +77,10 @@ export class ChecklistItemService {
 			// check if salary scale units in checklist item exact matches salary scale units in jobPost
 			(!item.salary_scale_units?.length ||
 				item.salary_scale_units?.length ===
-					jobPost?.extra_details.salary_scale_units?.filter((unit: SalaryRangeUnitJobPost) =>
+					jobPost?.extra_details.salary_scale_units?.filter(unit =>
 						item.salary_scale_units?.some(
-							unitItem => unitItem.level === (unit.level._id || unit.level) && unitItem._id === unit._id,
+							unitItem =>
+								unitItem?.level === (unit?.level?._id || unit.level) && unitItem._id === unit._id,
 						),
 					)?.length)
 		) {
@@ -128,5 +131,37 @@ export class ChecklistItemService {
 			}
 		}
 		return false;
+	}
+
+	fillItems(
+		category: ActionCategory,
+		application: Applicant,
+		jobPost: JobPostGETModel,
+		checklistValues: ChecklistResponse[],
+	): ActionCategory {
+		const checkListWithCurrentApprover = category?.check_list?.map((checkListItem: CheckListItem) => {
+			const checklist = checklistValues?.find(
+				checklistValuesItem => checklistValuesItem?.checklist?._id === checkListItem?._id,
+			)?.checklist;
+
+			return {
+				...checkListItem,
+				current_approver: checklist?.current_approver as Approver,
+				can_confirm: checklist?.can_confirm as Approver[],
+			};
+		});
+
+		category = {
+			...category,
+			check_list:
+				checkListWithCurrentApprover?.filter(item => {
+					if (item && item.input_definition) {
+						item.input_definition.value = item.input_definition.answer;
+					}
+					return this.showChecklistItem(item, jobPost, application);
+				}) || [],
+		};
+
+		return category;
 	}
 }

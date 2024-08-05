@@ -5,7 +5,7 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { Counter } from '@shared/components/form-inputs/components/counter/counter';
 import { ALERT_TYPES } from '@shared/components/alert/alert.component';
-import { ScaleLevel } from '@shared/models/salary-scale';
+import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
 
 @Component({
 	selector: 'hyr-submit-salary-structure-form',
@@ -17,11 +17,13 @@ export class SubmitSalaryStructureFormComponent implements OnInit, OnChanges {
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Input() alertType = ALERT_TYPES.SUCCESS;
 	@Input() isLoading = false;
-	@Input() salaryScaleLevels: ScaleLevel[] = [
+	@Input() salaryScaleLevels: SalaryScaleLevel[] = [
 		{
 			name: '',
 			order: 0,
 			_id: '',
+			deleted: false,
+			units: [],
 		},
 	];
 
@@ -36,12 +38,13 @@ export class SubmitSalaryStructureFormComponent implements OnInit, OnChanges {
 	salaryScaleLevelsCounter = new Counter({
 		key: 'salaryScaleLevelsCounter',
 		value: 1,
-		label: '',
+		label: 'settings.offer_settings.number_of_levels',
 		validation: {
 			required: true,
 		},
 		config: {
-			isReadOnly: true,
+			isDisabled: true,
+			hideTopLabel: true,
 		},
 	});
 
@@ -60,14 +63,14 @@ export class SubmitSalaryStructureFormComponent implements OnInit, OnChanges {
 
 	constructor(private inputsGenerator: InputsGeneratorService, private fb: FormBuilder) {}
 
-	ngOnInit(): void {}
-
-	ngOnChanges(changes: SimpleChanges): void {
+	ngOnInit(): void {
 		this.formGroup.addControl(
 			'salaryScaleLevelsCounter',
 			this.inputsGenerator.generateFormControl(this.salaryScaleLevelsCounter),
 		);
+	}
 
+	ngOnChanges(changes: SimpleChanges): void {
 		// generate and populate update form
 		if (changes?.salaryScaleLevels?.currentValue) {
 			this.populateSalaryScaleFormData();

@@ -1,5 +1,5 @@
-import { ChangeDetectorRef, Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
-import { FormGroup, Validators } from '@angular/forms';
+import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
+import { FormGroup } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { apiPaths } from '@shared/api-paths';
 import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
@@ -7,7 +7,7 @@ import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dro
 import { FileUpload } from '@shared/components/form-inputs/components/file-upload/file-upload';
 import { PhoneInput } from '@shared/components/form-inputs/components/phone-input/phone-input';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
-import { InputBase } from '@shared/components/form-inputs/input-base';
+import { InputBase, Option } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { Certificate } from '@shared/models/certificate.model';
 import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
@@ -15,7 +15,6 @@ import { VisaStatus } from '@shared/models/visa-status.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CountriesAndCitiesService } from 'src/app/modules/admin/dropdown-values/countries-and-cities/countries-and-cities.service';
 import { ListService } from 'src/app/modules/admin/dropdown-values/list/list.service';
-import { CertificatesModalComponent } from 'src/app/modules/job-seeker/profile/profile-components/certificates/certificates-modal/certificates-modal.component';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { TranslateService } from '@ngx-translate/core';
 import {
@@ -25,14 +24,17 @@ import {
 	PDF_EXTENSIONS,
 	VISA_STATUSES_KEYS,
 } from '@shared/constants/inputs';
+import { CertificatesModalComponent } from '../../certificates-modal/certificates-modal.component';
+import { isNotNullable } from '@shared/utilities/object';
 import { NAME_REGEX } from '@shared/constants/regex';
+import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
 
 @Component({
 	selector: 'hyr-upload-cv-submit-form',
 	templateUrl: './upload-cv-submit-form.component.html',
 	styleUrls: ['./upload-cv-submit-form.component.scss'],
 })
-export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
+export class UploadCvSubmitFormComponent implements OnInit {
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() filesUploaded!: { profilePictureUploaded: boolean; cvUploaded: boolean };
 	@Input() isAgency = true;
@@ -41,37 +43,37 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 	@Input() websiteSettings!: WebsiteSettings;
 	@Input() emailDisabled = false;
 	@Input() isEmailRequired = true;
-	@Input() currentOptions = {};
+	@Input() currentOptions: { [key: string]: Option } = {};
 	@Input() candidateId = '';
+	@Input() customizedRequiredFieldsValidations: { [key: string]: boolean } = {};
 
 	schemas: InputBase<string>[] = [];
-
+	applyCvCustomizationValidation = false;
 	fileUploadInputs: FileUpload[] = [
 		new FileUpload({
 			key: 'profile_picture',
-			label: '',
+			label: 'talent_acquisition.profile_picture',
 			value: '',
 			config: {
 				hideTopLabel: true,
 				accept: 'image/*',
 				extensions: IMAGE_EXTENSIONS,
-				icon: 'portrait',
-				classes: 'text-primary fs-40',
+				icon: 'ri-user-line',
 				mainHint: 'agency.profile_picture',
 				fileMaxSize: 3,
 				showPreviewContainer: true,
 			},
+			validation: { required: false },
 		}),
 		new FileUpload({
 			key: 'cv',
-			label: '',
+			label: 'talent_acquisition.cv',
 			value: '',
 			config: {
 				hideTopLabel: true,
 				accept: '.pdf,.doc,.docx',
 				extensions: [...PDF_EXTENSIONS, ...DOC_EXTENSIONS],
-				icon: 'upload_file',
-				classes: 'text-primary fs-40',
+				icon: 'ri-file-pdf-line',
 				mainHint: 'agency.upload_cv',
 				fileMaxSize: 3,
 				showPreviewContainer: true,
@@ -79,6 +81,15 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 			validation: { required: false },
 		}),
 	];
+	summary = new TextArea({
+		key: 'summary',
+		label: 'talent_acquisition.summary',
+		config: {
+			rows: 12,
+			autoResize: true,
+			maxRows: 20,
+		},
+	});
 	selectedCountry = '';
 	citizenVisaStatusObj: VisaStatus | undefined;
 
@@ -93,8 +104,13 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 	) {}
 
 	ngOnInit(): void {
+		this.applyCvCustomizationValidation = !(
+			this.websiteSettings.apply_new_agency_work_flow &&
+			this.isAgency &&
+			!this.candidateId
+		);
 		this.generateInputsSchemas();
-		this.convertHiddenFieldsIntoOptional();
+		this.attachValidationToInputs();
 		this.initializeForm();
 		this.loadCountries(1, 'current_country_of_residence');
 		this.loadCountries(1, 'nationality');
@@ -105,55 +121,16 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 		this.loadExpectedMonthlySalaryRange(1);
 	}
 
-	ngOnChanges(changes: SimpleChanges): void {
-		this.generateInputsSchemas();
-		if (typeof changes.isEmailRequired?.currentValue === 'boolean') {
-			const emailSchema = this.schemas?.find(schema => {
-				return schema.key === 'email';
-			});
-			if (emailSchema) {
-				this.form
-					.get('email')
-					?.setValidators(this.isEmailRequired ? [Validators.required, Validators.email] : Validators.email);
-				this.form.get('email')?.updateValueAndValidity();
-			}
-		}
-		if (changes.currentOptions?.currentValue) {
-			this.schemas.forEach((schema, index) => {
-				if (schema.config?.currentOption) {
-					schema.config.currentOption = this.currentOptions[schema.key];
-					this.schemas[index] = { ...schema };
-				}
-			});
-			this.fileUploadInputs.forEach((fileUploadInput, index) => {
-				if (fileUploadInput.key === 'cv' && this.formValue?.cv) {
-					fileUploadInput.value = this.formValue.cv;
-					this.filesUploaded.cvUploaded = true;
-				} else if (fileUploadInput.key === 'profile_picture' && this.formValue?.profile_picture) {
-					fileUploadInput.value = this.formValue.profile_picture;
-					this.filesUploaded.profilePictureUploaded = true;
-				}
-				this.fileUploadInputs[index] = { ...fileUploadInput };
-			});
-			this.ref.detectChanges();
-			this.form.patchValue(this.formValue);
-		}
-	}
-
 	generateInputsSchemas(): void {
-		const {
-			upload_cv_years_of_experience_required,
-			upload_cv_educational_qualification_required,
-			apply_new_agency_work_flow,
-			upload_cv_expected_salary_percentage_range_enabled,
-		} = this.websiteSettings;
-		const candidateIdAndisAgency = this.candidateId && this.isAgency;
-
+		const { apply_new_agency_work_flow, upload_cv_expected_salary_percentage_range_enabled } = this.websiteSettings;
+		const { years_of_experience, highest_education } = this.customizedRequiredFieldsValidations;
+		const candidateIdAndIsAgency = this.candidateId && this.isAgency;
 		this.schemas = [
 			new TextBox({
 				key: 'first_name',
 				value: '',
 				label: 'agency.first_name',
+				placeholder: 'others.enter_v2',
 				validation: {
 					required: true,
 					min: 2,
@@ -168,6 +145,7 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 				key: 'last_name',
 				value: '',
 				label: 'agency.last_name',
+				placeholder: 'others.enter_v2',
 				validation: {
 					required: true,
 					min: 2,
@@ -182,12 +160,14 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 				key: 'email',
 				type: 'email',
 				label: 'agency.email_id',
+				placeholder: 'others.enter_v2',
 				validation: { required: this.isEmailRequired },
 			}),
 			new TextBox({
 				key: 'job_title',
 				value: '',
 				label: 'agency.title',
+				placeholder: 'others.enter_v2',
 				validation: {
 					required: false,
 				},
@@ -195,9 +175,11 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 			new Datepicker({
 				key: 'date_of_birth',
 				label: 'agency.date_of_birth',
+				placeholder: 'others.select',
 				validation: { required: false },
 				config: {
 					hideField: true,
+					defaultEmpty: !this.customizedRequiredFieldsValidations?.date_of_birth,
 				},
 			}),
 			new Dropdown({
@@ -205,9 +187,10 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 				label: 'agency.gender',
 				config: {
 					isSearchable: true,
-					currentOption: {},
+					currentOption: this.currentOptions?.gender,
 				},
 				options: [],
+				placeholder: 'others.select',
 				validation: { required: false },
 			}),
 			new Dropdown({
@@ -215,29 +198,31 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 				label: 'agency.nationality',
 				config: {
 					isSearchable: true,
-					currentOption: {},
+					currentOption: this.currentOptions?.nationality,
 				},
 				options: [],
 				validation: { required: false },
+				placeholder: 'others.select',
 			}),
 			new Dropdown({
 				key: 'highest_education',
 				label: 'agency.educational_qualification',
 				config: {
 					isSearchable: true,
-					currentOption: {},
+					currentOption: this.currentOptions?.highest_education,
 				},
 				options: [],
 				validation: {
 					required: apply_new_agency_work_flow
-						? (candidateIdAndisAgency || !this.isAgency) && !!upload_cv_educational_qualification_required
-						: !!upload_cv_educational_qualification_required,
+						? (candidateIdAndIsAgency || !this.isAgency) && highest_education
+						: highest_education,
 				},
+				placeholder: 'others.select',
 			}),
 			new Dropdown({
 				key: 'current_country_of_residence',
 				label: 'agency.current_location',
-				placeholder: 'agency.country',
+				placeholder: 'others.select',
 				config: {
 					isSearchable: true,
 					currentOption: {},
@@ -256,16 +241,18 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 				},
 				options: [],
 				validation: { required: false },
+				placeholder: 'others.select',
 			}),
 			new Dropdown({
 				key: 'sector_experience',
-				label: 'agency.experience',
+				label: 'agency.experience_v1',
 				config: {
 					isSearchable: true,
 					currentOption: {},
 					hideField: true,
 				},
 				options: [],
+				placeholder: 'others.select',
 				validation: { required: false },
 			}),
 			new TextBox({
@@ -274,11 +261,12 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 				label: 'agency.years_of_experience',
 				validation: {
 					required: apply_new_agency_work_flow
-						? (candidateIdAndisAgency || !this.isAgency) && !!upload_cv_years_of_experience_required
-						: !!upload_cv_years_of_experience_required,
+						? (candidateIdAndIsAgency || !this.isAgency) && years_of_experience
+						: years_of_experience,
 					min: 0,
 					max: 60,
 				},
+				placeholder: 'others.enter_v2',
 			}),
 			new TextBox({
 				key: 'current_salary',
@@ -286,11 +274,13 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 				label: 'agency.current_salary',
 				validation: { required: false, min: 0, max: 9999999999 },
 				config: { hideField: true },
+				placeholder: 'others.enter_v2',
 			}),
 			upload_cv_expected_salary_percentage_range_enabled
 				? new Dropdown({
 						key: 'expected_monthly_salary_percentage_range',
 						label: 'agency.salary_percentage_range',
+						placeholder: 'others.select',
 						config: {
 							isSearchable: true,
 							currentOption: {},
@@ -305,6 +295,7 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 						label: 'agency.expected_salary',
 						validation: { required: false, min: 0, max: 9999999999 },
 						config: { hideField: true },
+						placeholder: 'others.enter_v2',
 				  }),
 
 			new Datepicker({
@@ -312,6 +303,7 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 				label: 'agency.availability',
 				validation: { required: false },
 				config: { hideField: true },
+				placeholder: 'others.select',
 			}),
 			new PhoneInput({
 				key: 'mobile_number',
@@ -319,6 +311,7 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 				label: 'agency.phone',
 				value: '',
 				validation: { required: false },
+				placeholder: 'others.enter_v2',
 			}),
 			new Dropdown({
 				key: 'visa_status',
@@ -330,23 +323,43 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 				},
 				options: [],
 				validation: { required: false },
+				placeholder: 'others.select',
 			}),
 			new Datepicker({
 				key: 'visa_expiry_date',
 				label: 'agency.visa_expiry_date_if_any',
 				config: { defaultEmpty: true, hideField: true },
+				placeholder: 'others.enter_v2',
+				validation: {},
 			}),
 		];
 	}
-	convertHiddenFieldsIntoOptional(): void {
-		this.schemas.forEach((schema: InputBase<string>, index: number) => {
-			if (this.websiteSettingsService.isHiddenField(schema.key)) {
-				this.schemas[index].validation = {
-					...this.schemas[index].validation,
-					required: false,
-				};
-			}
+	attachValidationToInputs(): void {
+		this.schemas.forEach((schema: InputBase<string>) => {
+			const isFieldHidden = this.websiteSettingsService.isHiddenField(schema.key);
+			const isCustomizedValidationRequired = this.customizedRequiredFieldsValidations[schema.key];
+			const isSchemaValidationRequired = schema.validation?.required;
+			schema.validation = {
+				...schema?.validation,
+				required: isFieldHidden
+					? false
+					: this.applyCvCustomizationValidation
+					? isCustomizedValidationRequired
+					: isSchemaValidationRequired,
+			};
 		});
+		if (this.applyCvCustomizationValidation) {
+			this.fileUploadInputs.forEach(input => {
+				input.validation = {
+					...input.validation,
+					required: this.customizedRequiredFieldsValidations[input.key],
+				};
+			});
+			this.summary.validation = {
+				...this.summary?.validation,
+				required: !!this.customizedRequiredFieldsValidations.summary,
+			};
+		}
 	}
 
 	setDefaultValues(websiteSettings: WebsiteSettings): void {
@@ -399,18 +412,33 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 			}
 			this.form.addControl(fileUploadInput.key, this.inputGeneratorService.generateFormControl(fileUploadInput));
 		});
-		this.ref.detectChanges();
-		if (this.formValue) {
-			this.form.patchValue(this.formValue);
+		if (this.applyCvCustomizationValidation) {
+			this.form.addControl(this.summary.key, this.inputGeneratorService.generateFormControl(this.summary));
 		}
+		this.fileUploadInputs.forEach((fileUploadInput, index) => {
+			const fileUploadInputKey = fileUploadInput.key;
+			const formValueKey = this.formValue?.[fileUploadInputKey];
+			if (fileUploadInputKey === 'cv' && formValueKey) {
+				fileUploadInput.value = formValueKey;
+				this.filesUploaded.cvUploaded = true;
+			} else if (fileUploadInputKey === 'profile_picture' && formValueKey) {
+				fileUploadInput.value = formValueKey;
+				this.filesUploaded.profilePictureUploaded = true;
+			}
+			this.fileUploadInputs[index] = { ...fileUploadInput };
+		});
+		this.ref.detectChanges();
 		if (this.websiteSettings) {
 			this.setDefaultValues(this.websiteSettings);
+		}
+		if (this.formValue) {
+			this.form.patchValue(this.formValue);
 		}
 		if (this.emailDisabled) {
 			this.schemas.forEach(input => {
 				if (input.key === 'email') {
 					input.config = {
-						isReadOnly: this.emailDisabled,
+						isDisabled: this.emailDisabled,
 					};
 				}
 			});
@@ -528,7 +556,7 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 					return {
 						id: index,
 						key: fieldObject._id,
-						value: fieldObject.translations[currentLang]?.job_seeker,
+						value: fieldObject?.translations?.[currentLang]?.job_seeker || fieldObject.job_seeker,
 					};
 				}),
 			);
@@ -603,23 +631,22 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 		}
 	}
 
-	openCertificatesModal(): void {
+	openCertificatesModal(index?: number): void {
 		const modal = this.modalService.open(CertificatesModalComponent, {
-			ariaLabelledBy: 'modal-basic-title',
-			centered: true,
-			scrollable: true,
 			size: 'xl',
-			animation: true,
-			windowClass: 'modal-dialog-scrollable w-100 text-capitalize',
 		});
-		modal.componentInstance.submitCertificates = false;
-		modal.componentInstance.sectionData = { value: this.certificates };
-		modal.result.then(
-			certificates => {
-				this.certificates.splice(0, this.certificates.length, ...certificates);
-			},
-			() => {},
-		);
+
+		if (isNotNullable(index) && index !== undefined) {
+			modal.componentInstance.sectionData = this.certificates[index];
+			modal.componentInstance.isEdit = true;
+		}
+		modal.result.then(({ certificate, isEdit }) => {
+			if (isEdit && isNotNullable(index) && index !== undefined && this.certificates?.[index]) {
+				this.certificates[index] = certificate;
+			} else {
+				this.certificates.push(certificate);
+			}
+		});
 	}
 
 	checkCountryAndNationality(): void {
@@ -633,5 +660,9 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 		} else {
 			this.form.get('visa_status')?.enable();
 		}
+	}
+
+	certificateDeleted($event: { index: number }): void {
+		this.certificates.splice($event.index, 1);
 	}
 }

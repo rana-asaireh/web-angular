@@ -11,6 +11,7 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { Admin } from '@shared/models/admin.model';
 
 @Component({
@@ -26,11 +27,29 @@ export class ShareOfferModalComponent implements OnInit {
 	@Input() stageName = '';
 	@Output() formSubmitted = new EventEmitter<any>();
 	formGroup: FormGroup = new FormGroup({});
+	canUpdateApprovers = false;
+	modalSchema: ModalWrapper = {
+		title: this.isApproversFirst
+			? 'talent_acquisition.share_with_approvers'
+			: 'talent_acquisition.share_with_candidate',
+		submitLabel:
+			this.isApproversFirstFromActiveOffer &&
+			!this.isApproversFirst &&
+			this.canUpdateApprovers &&
+			!this.approversUpdated &&
+			this.levels?.length
+				? 'talent_acquisition.update_and_share_approvers'
+				: !this.isApproversFirst && this.canUpdateApprovers && !this.approversUpdated && this.levels?.length
+				? 'talent_acquisition.update_approvers'
+				: this.isApproversFirst && this.canUpdateApprovers && !this.approversUpdated && this.levels?.length
+				? 'talent_acquisition.update_and_share'
+				: 'others.share',
+		isHeaderWithBorder: true,
+	};
 	users = [];
 	keyReference = 0;
 	approversListClone: Admin[][] = [];
 	selectedUsers: any[] = [];
-	canUpdateApprovers = false;
 	approversLevelsCounter = new Counter({
 		key: 'approversLevelsCounter',
 		value: 0,
@@ -39,7 +58,7 @@ export class ShareOfferModalComponent implements OnInit {
 			required: true,
 		},
 		config: {
-			isReadOnly: true,
+			isDisabled: true,
 		},
 	});
 	approvers: DynamicInput = {

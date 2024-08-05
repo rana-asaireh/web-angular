@@ -76,6 +76,9 @@
         "performance_measurement": "Performance Measurement",
         "position": "Position",
         "function": "Function",
-        "duty": "Duty"
+        "duty": "Duty",
+        "no_result_note": "There is no items in this dropdown values list",
+        "no_records": "No Records Found",
+        "create_new": "Create New"
     }
 }

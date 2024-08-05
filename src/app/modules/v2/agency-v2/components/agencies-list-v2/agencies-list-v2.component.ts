@@ -11,13 +11,13 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+
 import { AgencyService } from 'src/app/modules/agency/services/agency.service';
 import { SubmitAgencyModalComponent } from 'src/app/modules/agency/submit-agency-modal/submit-agency-modal.component';
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { agenciesSchema } from '@v2/search/schemas/agencies-schema';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { PaginationService } from '@shared/components/pagination/pagination.service';
+import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { scrollTo } from '@shared/utilities/scroll-to';
 @Component({
@@ -40,6 +40,7 @@ export class AgenciesListV2Component implements OnInit {
 	searchData!: ElasticResponse;
 	withDynamicFilter = false;
 	agenciesSchema = [...agenciesSchema];
+	searchInputValue = '';
 
 	constructor(
 		private translateService: TranslateService,
@@ -56,8 +57,8 @@ export class AgenciesListV2Component implements OnInit {
 	ngOnInit(): void {
 		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
 			this.selectedFilter = params.get('filter') || FilterStatusOptions.ACTIVE;
-
 			this.paginationService.pagination.page = +(params.get('page') || '1');
+			this.searchInputValue = params.get('term') || '';
 			this.getAgenciesList();
 		});
 		this.initRoles();
@@ -70,9 +71,8 @@ export class AgenciesListV2Component implements OnInit {
 		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.AGENCY_DELETE);
 	}
 
-	reset(event: FormGroup): void {
+	reset(): void {
 		this.selectedFilter = FilterStatusOptions.ACTIVE;
-		this.filtersV2Service.resetFilters(event);
 		if (!this.filtersV2Service.checkEmptyRoutes()) {
 			this.paginationService.updateURL();
 		}
@@ -102,8 +102,8 @@ export class AgenciesListV2Component implements OnInit {
 
 	showAddNewAgencyModal($event: Agency | null = null): void {
 		this.addAgencyModalReference = this.modalService.open(SubmitAgencyModalComponent, {
-			size: 'lg',
 			centered: true,
+			size: 'lg',
 		});
 
 		this.addAgencyModalReference.componentInstance.agency = $event;
@@ -126,6 +126,9 @@ export class AgenciesListV2Component implements OnInit {
 				? 'agency.are_you_sure_want_to_restore_this_agency'
 				: 'agency.are_you_sure_want_to_remove_this_agency',
 		);
+		modal.componentInstance.header = this.translateService.instant(
+			$event.deleted ? 'settings.dropdown_values.restore' : 'settings.dropdown_values.delete',
+		);
 
 		modal.result
 			.then(result => {
@@ -139,7 +142,6 @@ export class AgenciesListV2Component implements OnInit {
 							),
 							{
 								classname: 'bg-success text-light',
-								delay: TOAST_DEFAULT_DELAY,
 							},
 						);
 						this.getAgenciesList();

@@ -24,7 +24,8 @@ export class RegistrationFormsListComponent implements OnInit {
 	isRegistrationShown = false;
 	apiPaths = apiPaths;
 	encodeURIComponent = encodeURIComponent;
-
+	isOnLandingPage = false;
+	isOnRegistrationFormListPage = false;
 	constructor(
 		private registrationFormService: RegistrationFormService,
 		public router: Router,
@@ -36,6 +37,7 @@ export class RegistrationFormsListComponent implements OnInit {
 		this.isUserLoggedIn = this.currentUserService.isCurrentUserLoggedIn();
 		this.isRegistrationShown = this.websiteSettingsService.getWebsiteSettings()?.login_and_signup_section_visibility;
 		this.getRegistrationFormsList();
+		this.init();
 	}
 
 	getRegistrationFormsList(): void {
@@ -57,7 +59,7 @@ export class RegistrationFormsListComponent implements OnInit {
 
 		// from landing page redirect to sign up form
 		if (url === '/') {
-			this.router.navigate(['./auth/jobseeker/signup'], {
+			this.router.navigate(['auth/jobseeker/signup'], {
 				queryParams: {
 					id: form._id,
 				},
@@ -70,15 +72,13 @@ export class RegistrationFormsListComponent implements OnInit {
 					_id: form._id,
 					dynamic_registration_form: form.dynamic_registration_form,
 				};
-
 				localStorage.setItem('user', JSON.stringify(userData));
-
-				this.router.navigate(['/job-seeker'], {
-					queryParams: {
-						id: form._id,
-					},
-				});
+				this.router.navigate(['/auth/job-seeker']);
 			});
 		}
+	}
+	init(): void {
+		this.isOnLandingPage = !this.isUserLoggedIn && this.isRegistrationShown;
+		this.isOnRegistrationFormListPage = this.isUserLoggedIn && this.router.url === '/auth/registration-forms-list';
 	}
 }

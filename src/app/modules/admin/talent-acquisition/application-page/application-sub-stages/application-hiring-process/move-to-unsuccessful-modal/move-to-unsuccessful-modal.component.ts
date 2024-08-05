@@ -8,6 +8,9 @@ import { AlertTemplatesService } from 'src/app/modules/admin/alert-templates/ser
 import { ALL_OPTIONS_ID, EMAIL } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES, REJECTION_REASON } from '@shared/constants/inputs';
 import { CAUSED_BY } from '@shared/constants/stages';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
+import { Stage } from '@shared/models/stages.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-move-to-unsuccessful-modal',
@@ -15,21 +18,30 @@ import { CAUSED_BY } from '@shared/constants/stages';
 	styleUrls: ['./move-to-unsuccessful-modal.component.scss'],
 })
 export class MoveToUnsuccessfulModalComponent implements OnInit {
-	@Input() stage?: string;
+	@Input() stage?: Stage;
 	@Input() notifyCandidateWebsiteSettings!: boolean;
 	ALL_OPTIONS_ID = ALL_OPTIONS_ID;
 	alertTemplate?: AlertTemplate;
+	modalSchema!: ModalWrapper;
+	emailTemplate: AlertTemplate = {
+		_id: '',
+		content: '',
+		name: '',
+		subject: '',
+		email_variables: [],
+		email_enabled: false,
+	};
 	enableNotifyCandidate = false;
 	reason: DynamicInput = {
 		key: 'reason',
 		type: INPUT_BUILDER_TYPES.FREE_TEXT,
-		label: 'talent_acquisition.reason',
+		label: 'talent_acquisition.reason_v2',
 		validations: {
 			exists: true,
 		},
 	};
-	causedBy: DynamicInput = {
-		label: 'talent_acquisition.caused_by',
+	rejectedBy: DynamicInput = {
+		label: 'talent_acquisition.rejected_by',
 		type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
 		key: 'caused_by',
 		config: {
@@ -68,18 +80,28 @@ export class MoveToUnsuccessfulModalComponent implements OnInit {
 		},
 	};
 	formGroup: FormGroup = new FormGroup({});
+	currentLanguage = '';
 
 	constructor(
 		public modal: NgbActiveModal,
 		private translateService: TranslateService,
 		private ref: ChangeDetectorRef,
 		private alertTemplatesService: AlertTemplatesService,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
+		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
+		this.modalSchema = {
+			title: this.translateService.instant('talent_acquisition.move_to_stage', {
+				stage: this.stage?.translations?.[this.currentLanguage].name || this.stage?.name,
+			}),
+			submitLabel: 'talent_acquisition.move',
+			closeLabel: 'others.cancel',
+		};
 		this.ref.detectChanges();
 		this.formGroup.patchValue({
-			[this.causedBy.key]: CAUSED_BY.APPLICANT,
+			[this.rejectedBy.key]: CAUSED_BY.APPLICANT,
 		});
 		this.getEmailTemplate();
 		if (this.notifyCandidateWebsiteSettings) {
@@ -87,7 +109,7 @@ export class MoveToUnsuccessfulModalComponent implements OnInit {
 		}
 	}
 
-	changeNotifyCandidateValue() {
+	changeNotifyCandidateValue(): void {
 		this.notifyCandidate = { ...this.notifyCandidate, value: false };
 	}
 

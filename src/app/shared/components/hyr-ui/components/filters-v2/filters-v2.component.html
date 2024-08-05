@@ -1,0 +1,36 @@
+<div class="section-body" [ngClass]="[withPadding ? 'pt-3 pb-2 pl-1' : '']">
+	<hyr-dynamic-input-painter
+		*ngIf="searchData.type !== extendedInputBuilderTypes.SLIDER"
+		[formGroup]="formGroup"
+		[inputData]="searchData"
+		(dropDownSearch)="dropDownSearched($event)"
+		(dateChanged)="dateUpdated($event)"
+		(textBoxChanged)="textBoxUpdated($event)"
+		(dropDownChanged)="dropDownUpdated($event)"
+		(dropDownCleared)="dropDownUpdated($event)"
+		(dropdownScrolledToEnd)="dropdownScrolledToEndUpdated($event)"
+		(checkboxUpdated)="checkboxUpdated($event)"
+		(phoneChanged)="phoneUpdated($event)"
+		(sliderRangeChanged)="sliderRangeUpdated($event, searchData)"
+		[keyReference]="searchData.keyReference"
+		[renderCountryWithCity]="false"
+		size="lg"
+		[selectedCountry]="
+			searchData.dropdown_values_key === DROPDOWN_VALUES.CITIES
+				? getCountryId({ countryKey: searchData.schemaConfig?.countryKey || '' }) || ''
+				: ''
+		"
+	></hyr-dynamic-input-painter>
+
+	<div *ngIf="searchData.type === extendedInputBuilderTypes.SLIDER">
+		<hyr-slider-range
+			[fromValue]="searchData.schemaConfig?.min"
+			[from]="searchData.config?.min"
+			[toValue]="searchData.schemaConfig?.max"
+			[to]="searchData.config?.max"
+			[max]="searchData.config?.max"
+			class="w-100"
+			(changed)="sliderRangeUpdated($event, searchData)"
+		></hyr-slider-range>
+	</div>
+</div>

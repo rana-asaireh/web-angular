@@ -1,11 +1,12 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, OnChanges, SimpleChanges } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { AbstractControl, FormGroup } from '@angular/forms';
 import { InputBase, Option } from '../../input-base';
 import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
 import { Subject } from 'rxjs';
 import { SkillsService } from 'src/app/modules/admin/dropdown-values/skills/skills.service';
 import { USER_TYPES } from '@shared/constants/users';
 import { DEBOUNCE_TIME } from '@shared/constants/general';
+import { formInputSize } from '@shared/models/form-input.model';
 
 @Component({
 	selector: 'hyr-dropdown',
@@ -27,11 +28,13 @@ export class DropdownComponent implements OnInit, OnChanges {
 	@Output() addTag = new EventEmitter<any>();
 	@Input() tagsList: any[] = [];
 	@Input() controlName: any;
+	@Input() size: formInputSize = 'md';
 	@ViewChild('select') select!: any;
+	@ViewChild('searchBarElement') searchBarElement: any;
 	searchChanged: Subject<string> = new Subject<string>();
+	term = '';
 	maxTimeToHideLoader = 4000;
 	isLoaderHidden = false;
-
 	constructor(private skillService: SkillsService) {
 		this.input = {
 			value: '',
@@ -52,22 +55,27 @@ export class DropdownComponent implements OnInit, OnChanges {
 
 	searched(event: any): any {
 		// scroll all the way up before firing the dropdownSearch event
-		const scrollContainer = this.select.element.querySelector('.ng-dropdown-panel-items');
+		const scrollContainer = this.select?.element?.querySelector('.ng-dropdown-panel-items');
 		scrollContainer?.scrollTo({
 			left: 0,
 			top: 0,
 			behavior: 'auto',
 		});
-
 		if (this.searchChanged.observers.length === 0) {
 			this.searchChanged.pipe(debounceTime(DEBOUNCE_TIME), distinctUntilChanged()).subscribe(filterQuery => {
 				this.dropdownSearch.emit({ data: { term: filterQuery, items: event.items }, input: this.input });
 			});
 		}
+		this.term = event.term;
 		this.searchChanged.next(event.term);
 	}
 
-	changed(id: string): void {
+	changed(id: string | Event): void {
+		// To prevent emitting form control event bubbling
+		if (typeof id === 'object' && 'bubbles' in id) {
+			return;
+		}
+
 		if (
 			this.input.config?.allOption &&
 			this.input.config?.multiple &&
@@ -93,6 +101,12 @@ export class DropdownComponent implements OnInit, OnChanges {
 	}
 
 	opened(id: string): void {
+		setTimeout(() => {
+			if (this.searchBarElement) {
+				this.searchBarElement.nativeElement.focus();
+			}
+		});
+
 		this.dropdownOpened.emit({ id, input: this.input });
 	}
 
@@ -140,7 +154,7 @@ export class DropdownComponent implements OnInit, OnChanges {
 	}
 
 	scrolledToEnd(): void {
-		this.dropdownScrolledToEnd.emit({ input: this.input });
+		this.dropdownScrolledToEnd.emit({ input: this.input, term: this.term });
 	}
 
 	scrolled(event: any): void {
@@ -181,5 +195,16 @@ export class DropdownComponent implements OnInit, OnChanges {
 					}
 				});
 		}
+
+		if (!this.input.value && this.input?.config?.isFilterField) {
+			this.form.patchValue({ [this.input.key]: this.input.value });
+		}
+	}
+
+	get field(): AbstractControl | null {
+		return this.form.get(this.input.key);
+	}
+	searchInputUpdated(event: any): void {
+		this.select.filter(event.target.value);
 	}
 }

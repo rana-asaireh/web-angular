@@ -8,10 +8,10 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { LocationFormComponent } from './location-form/location-form.component';
 import { LocationsService } from './locations.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
-import { ActivatedRoute, ParamMap } from '@angular/router';
+import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
-import { PaginationService } from '@shared/components/pagination/pagination.service';
+import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
+import { FormGroup } from '@angular/forms';
 
 @Component({
 	selector: 'hyr-locations',
@@ -27,6 +27,7 @@ export class LocationsComponent implements OnInit {
 		name: '',
 		status: '',
 	};
+	searchInputValue = '';
 
 	constructor(
 		private modalService: NgbModal,
@@ -36,6 +37,7 @@ export class LocationsComponent implements OnInit {
 		private toastService: ToastService,
 		private route: ActivatedRoute,
 		public paginationService: PaginationService,
+		private router: Router,
 	) {}
 
 	ngOnInit(): void {
@@ -47,8 +49,9 @@ export class LocationsComponent implements OnInit {
 			const queryParams = this.route.snapshot.queryParams;
 			this.searchQuery = {
 				status: queryParams?.filter || FilterStatusOptions.ACTIVE,
-				name: queryParams?.query ? queryParams?.query : '',
+				name: queryParams?.term || '',
 			};
+			this.searchInputValue = queryParams?.term || '';
 
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.loadLocationList(this.paginationService.pagination.page);
@@ -69,7 +72,7 @@ export class LocationsComponent implements OnInit {
 	}
 
 	openAddNewLocationModal(location?: LocationGetModel): void {
-		const modalReference = this.modalService.open(LocationFormComponent, { size: 'lg' });
+		const modalReference = this.modalService.open(LocationFormComponent, { centered: true });
 		if (location) {
 			modalReference.componentInstance.locationInformation = location;
 		}
@@ -101,7 +104,7 @@ export class LocationsComponent implements OnInit {
 		this.locationsService.createLocation(locationInformation).subscribe(() => {
 			this.toastService.show(
 				this.translateService.instant('settings.dropdown_values.locations.created_successfully'),
-				{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
+				{ classname: 'bg-success text-light' },
 			);
 			this.loadLocationList(this.paginationService.pagination.page);
 		});
@@ -112,23 +115,25 @@ export class LocationsComponent implements OnInit {
 		this.locationsService.updateLocation(locationId, locationInformation).subscribe(() => {
 			this.toastService.show(
 				this.translateService.instant('settings.dropdown_values.locations.updated_successfully'),
-				{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
+				{ classname: 'bg-success text-light' },
 			);
 			this.loadLocationList(this.paginationService.pagination.page);
 		});
 	}
 
 	deleteLocation(location: LocationGetModel): void {
-		const modalReference = this.modalService.open(ModalComponent);
+		const modalReference = this.modalService.open(ModalComponent, { centered: true });
 		const restore = location.deleted;
 		if (restore) {
 			modalReference.componentInstance.body = this.translateService.instant(
 				'settings.dropdown_values.locations.restore_confirmation',
 			);
+			modalReference.componentInstance.header = this.translateService.instant('settings.dropdown_values.restore');
 		} else {
 			modalReference.componentInstance.body = this.translateService.instant(
 				'settings.dropdown_values.locations.delete_confirmation',
 			);
+			modalReference.componentInstance.header = this.translateService.instant('settings.dropdown_values.delete');
 		}
 		modalReference.result.then(
 			() => {
@@ -136,12 +141,12 @@ export class LocationsComponent implements OnInit {
 					if (restore) {
 						this.toastService.show(
 							this.translateService.instant('settings.dropdown_values.locations.restored_successfully'),
-							{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
+							{ classname: 'bg-success text-light' },
 						);
 					} else {
 						this.toastService.show(
 							this.translateService.instant('settings.dropdown_values.locations.deleted_successfully'),
-							{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
+							{ classname: 'bg-success text-light' },
 						);
 					}
 					this.loadLocationList(this.paginationService.pagination.page);
@@ -149,5 +154,11 @@ export class LocationsComponent implements OnInit {
 			},
 			() => {},
 		);
+	}
+	reset($event: FormGroup): void {
+		$event.reset();
+		this.searchQuery.status = 'active';
+		this.searchQuery = { ...this.searchQuery };
+		this.router.navigate([], { queryParams: {} });
 	}
 }

@@ -1,233 +1,264 @@
-<div
-	class="align-items-md-center justify-content-md-between"
-	[ngClass]="{ 'd-md-flex': !fullWidth || item.document || item.input_definition?.type === DYNAMIC_DOCUMENT }"
->
-	<label class="mr-4 mb-0 min-width-100" *ngIf="item.document || item.input_definition?.type === DYNAMIC_DOCUMENT">
-		{{ item.name }}
-		<span *ngIf="item.required_field" [ngbTooltip]="'validation.is_required' | translate" class="text-danger fs-13"
-			>*</span
-		>
-		<span
-			*ngIf="itemValue?.fixed_document"
-			(click)="viewDefaultDocument()"
-			class="fs-12 font-italic text-primary cursor-pointer"
-		>
-			{{ 'talent_acquisition.download_template' | translate }}
-		</span>
-	</label>
-	<form *ngIf="formGroup" [formGroup]="formGroup" class="d-flex">
-		<div class="d-flex w-100" *ngIf="isFileUploaded() && !item.input_definition?.type">
-			<ng-container>
-				<hyr-button
-					label="talent_acquisition.view"
-					classes="mx-1 btn-outline-primary"
-					(clicked)="viewFile()"
-				></hyr-button>
-				<hyr-button
-					label="talent_acquisition.confirm"
-					classes="mx-1 btn-outline-primary"
-					(clicked)="checklistItemApproval(true)"
-					*ngIf="editableMode && canConfirm()"
-				></hyr-button>
-
-				<!-- rejected action allows lower role to re upload doc -->
-				<hyr-button
-					label="talent_acquisition.approve"
-					classes="mx-1 btn-outline-success"
-					(clicked)="checklistItemApproval(true)"
-					*ngIf="getFieldStatus() === CHECKLIST_STATUS.PENDING && canApproveReject()"
-				></hyr-button>
-				<hyr-button
-					label="talent_acquisition.reject"
-					classes="mx-1 btn-outline-danger"
-					(clicked)="showChecklistItemRejectionModal()"
-					*ngIf="getFieldStatus() === CHECKLIST_STATUS.PENDING && canApproveReject()"
-				></hyr-button>
-			</ng-container>
+<div class="d-flex justify-content-between flex-wrap flex-lg-nowrap no-gutters row-gap-2 text-left">
+	<div class="align-items-md-center justify-content-md-between w-100">
+		<div *ngIf="item.document || item.input_definition?.type === DYNAMIC_DOCUMENT">
+			<label class="mr-1 mb-0">
+				{{ item.name }}
+				<span
+					*ngIf="item.required_field"
+					[ngbTooltip]="'validation.is_required' | translate"
+					class="text-danger fs-13"
+					>*</span
+				>
+			</label>
 		</div>
-		<hyr-dynamic-input-painter
-			*ngIf="item.input_definition?.type === DYNAMIC_DOCUMENT && item.input_definition?.is_hospital"
-			[inputData]="hospitalsInput"
-			[formGroup]="formGroup"
-			(dropDownChanged)="saveItem()"
-			[disabled]="!enabledChecklistItem || !editableMode"
-		></hyr-dynamic-input-painter>
-		<hyr-form-input
-			*ngIf="(!item.document || enabledChecklistItem) && !item.input_definition?.type && editableMode"
-			[form]="formGroup"
-			[input]="inputField"
-			class="d-flex"
-			(checkboxUpdated)="checkboxUpdated($event)"
-			(fileUpdated)="checkboxUpdated($event)"
-		></hyr-form-input>
-		<div
-			[ngClass]="{ 'w-100': fullWidth }"
-			*ngIf="
-				item.input_definition?.type &&
-				(!isVisaDropdown || needsVisa) &&
-				(!isBayanatiGrade || (bayanatiGradeAvailable && !itemValue?.actions?.length))
-			"
-		>
-			<div class="d-flex align-items-center my-1" *ngIf="visa">
-				{{ 'settings.visa_management.selected_visa' | translate }}:
-				<a class="cursor-pointer text-decoration-underline-hover mx-2" (click)="openVisaDetailsModal(visa)">{{
-					visa.visa_number
-				}}</a>
-			</div>
-			<div *ngIf="checklistItemInputDefinition">
-				<hyr-dynamic-input-painter
-					[formGroup]="formGroup"
-					[inputData]="checklistItemInputDefinition"
-					[disabled]="!enabledChecklistItem || !editableMode"
-				></hyr-dynamic-input-painter>
-			</div>
+		<form *ngIf="formGroup" [formGroup]="formGroup" class="d-flex flex-wrap no-gutters mt-3 gap-1">
+			<div class="d-flex gap-1" *ngIf="isFileUploaded() && !item.input_definition?.type">
+				<ng-container>
+					<hyr-button
+						label="talent_acquisition.view"
+						type="btn-secondary"
+						(clicked)="viewFile()"
+					></hyr-button>
+					<hyr-button
+						label="talent_acquisition.confirm"
+						(clicked)="checklistItemApproval(true)"
+						*ngIf="editableMode && canConfirm()"
+						type="btn-secondary"
+					></hyr-button>
 
-			<div class="d-flex justify-content-end my-2 mr-1">
-				<hyr-button
-					*ngIf="editableMode && enabledChecklistItem && item.input_definition?.type !== DYNAMIC_DOCUMENT"
-					classes="btn-outline-primary btn-sm"
-					(clicked)="onSaveClicked()"
-					label="talent_acquisition.save"
-					[disabled]="(isVisaDropdown && isCandidate) || isLoading || !editableMode"
-				></hyr-button>
-				<hyr-button
-					*ngIf="
-						editableMode &&
-						enabledChecklistItem &&
-						item.input_definition?.type === DYNAMIC_DOCUMENT &&
-						(!item.input_definition?.is_hospital || itemValue?.hospital) &&
-						canDoActionOnJobApplication
-					"
-					classes="btn-primary mx-1"
-					(clicked)="openDynamicDocumentModal()"
-					label="talent_acquisition.fill"
-				></hyr-button>
-				<hyr-button
-					*ngIf="canViewDynamicDocument()"
-					classes="btn-outline-primary mx-1"
-					(clicked)="viewFile()"
-					label="talent_acquisition.view"
-				></hyr-button>
+					<!-- rejected action allows lower role to re upload doc -->
+					<hyr-button
+						label="talent_acquisition.approve"
+						(clicked)="checklistItemApproval(true)"
+						type="btn-green-light"
+						*ngIf="getFieldStatus() === CHECKLIST_STATUS.PENDING && canApproveReject()"
+					></hyr-button>
+					<hyr-button
+						label="talent_acquisition.reject"
+						(clicked)="showChecklistItemRejectionModal()"
+						type="btn-pink-light"
+						*ngIf="getFieldStatus() === CHECKLIST_STATUS.PENDING && canApproveReject()"
+					></hyr-button>
+				</ng-container>
 			</div>
-			<div class="d-flex justify-content-end my-2" *ngIf="item.input_definition?.type">
-				<hyr-button
-					label="talent_acquisition.approve"
-					classes="mx-1 btn-outline-success btn-sm"
-					(clicked)="checklistItemApproval(true)"
-					*ngIf="getFieldStatus() === CHECKLIST_STATUS.PENDING && canApproveReject()"
-				></hyr-button>
-				<hyr-button
-					label="talent_acquisition.reject"
-					classes="mx-1 btn-outline-danger btn-sm"
-					(clicked)="showChecklistItemRejectionModal()"
-					*ngIf="getFieldStatus() === CHECKLIST_STATUS.PENDING && canApproveReject()"
-				></hyr-button>
-			</div>
-			<div
-				class="my-1 text-warning fs-12"
-				*ngIf="isVisaDropdown && needsVisa && !isCandidate && !item.input_definition?.options?.length"
+			<hyr-dynamic-input-painter
+				*ngIf="item.input_definition?.type === DYNAMIC_DOCUMENT && item.input_definition?.is_hospital"
+				[inputData]="hospitalsInput"
+				[formGroup]="formGroup"
+				(dropDownChanged)="saveItem()"
+				size="md"
+				class="col-12 mr-2"
+				[disabled]="!enabledChecklistItem || !editableMode"
+			></hyr-dynamic-input-painter>
+			<hyr-button
+				*ngIf="itemValue?.fixed_document"
+				type="btn-secondary"
+				(clicked)="viewDefaultDocument()"
+				class="mr-1"
+				icon="ri-download-line"
+				label="talent_acquisition.download_template"
 			>
-				{{ 'settings.visa_management.no_suitable_visas_for_application' | translate }}
+			</hyr-button>
+			<ng-container *ngIf="item.document" [ngTemplateOutlet]="showApproversButton"></ng-container>
+			<hyr-form-input
+				*ngIf="(!item.document || enabledChecklistItem) && !item.input_definition?.type && editableMode"
+				[form]="formGroup"
+				[input]="inputField"
+				class="d-flex"
+				(checkboxUpdated)="checkboxUpdated($event)"
+				(fileUpdated)="checkboxUpdated($event)"
+			></hyr-form-input>
+			<div
+				class="w-100 d-flex flex-column row-gap-1"
+				*ngIf="
+					item.input_definition?.type &&
+					(!isVisaDropdown || needsVisa) &&
+					(!isBayanatiGrade || (bayanatiGradeAvailable && !itemValue?.actions?.length))
+				"
+			>
+				<div class="d-flex align-items-center my-1" *ngIf="visa">
+					{{ 'settings.visa_management.selected_visa' | translate }}:
+					<a
+						class="cursor-pointer text-decoration-underline-hover mx-2"
+						(click)="openVisaDetailsModal(visa)"
+						>{{ visa.visa_number }}</a
+					>
+				</div>
+				<div *ngIf="checklistItemInputDefinition && item.input_definition?.type !== DYNAMIC_DOCUMENT">
+					<hyr-dynamic-input-painter
+						[formGroup]="formGroup"
+						[inputData]="checklistItemInputDefinition"
+						[disabled]="!enabledChecklistItem || !editableMode"
+					></hyr-dynamic-input-painter>
+				</div>
+
+				<div class="d-flex mr-1 gap-1">
+					<hyr-button
+						*ngIf="editableMode && enabledChecklistItem && item.input_definition?.type !== DYNAMIC_DOCUMENT"
+						(clicked)="onSaveClicked()"
+						label="talent_acquisition.save"
+						[disabled]="(isVisaDropdown && isCandidate) || isLoading || !editableMode"
+						type="btn-secondary"
+					></hyr-button>
+					<hyr-button
+						label="talent_acquisition.approve"
+						type="btn-green-light"
+						(clicked)="checklistItemApproval(true)"
+						*ngIf="getFieldStatus() === CHECKLIST_STATUS.PENDING && canApproveReject()"
+					></hyr-button>
+					<hyr-button
+						label="talent_acquisition.reject"
+						type="btn-pink-light"
+						(clicked)="showChecklistItemRejectionModal()"
+						*ngIf="getFieldStatus() === CHECKLIST_STATUS.PENDING && canApproveReject()"
+					></hyr-button>
+
+					<ng-container [ngTemplateOutlet]="showApproversButton"></ng-container>
+					<hyr-button
+						*ngIf="
+							editableMode &&
+							enabledChecklistItem &&
+							item.input_definition?.type === DYNAMIC_DOCUMENT &&
+							(!item.input_definition?.is_hospital || itemValue?.hospital) &&
+							(canDoActionOnJobApplication || this.isCandidate)
+						"
+						(clicked)="openDynamicDocumentModal()"
+						type="btn-secondary"
+						label="talent_acquisition.fill"
+					></hyr-button>
+					<hyr-button
+						*ngIf="canViewDynamicDocument()"
+						(clicked)="viewFile()"
+						label="talent_acquisition.view"
+						type="btn-secondary"
+					></hyr-button>
+				</div>
+				<div
+					class="my-1 text-warning fs-12"
+					*ngIf="isVisaDropdown && needsVisa && !isCandidate && !item.input_definition?.options?.length"
+				>
+					{{ 'settings.visa_management.no_suitable_visas_for_application' | translate }}
+				</div>
 			</div>
-		</div>
-		<div class="my-1" *ngIf="isVisaDropdown && !needsVisa">
-			{{ 'settings.visa_management.no_visa_needed_for_application' | translate }}
-		</div>
-		<div class="my-1" *ngIf="isBayanatiGrade && !bayanatiGradeAvailable">
-			{{ 'settings.job_templates.no_bayanati_grades_available' | translate }}
-		</div>
-		<div class="my-1 d-flex flex-column" *ngIf="isBayanatiGrade && itemValue?.actions?.length">
-			<span> {{ item?.input_definition?.label }} </span>
-			<div class="ml-2 d-flex flex-column">
-				<span class="fs-12">
-					{{ 'settings.job_templates.bayanati_grade_pushed_by' | translate }}:
-					{{ getCreatedByFromLatestAction() }}
-				</span>
-				<span class="fs-12" *ngIf="getCreatedAtFromLatestAction()">
-					{{ 'settings.job_templates.bayanati_grade_pushed_at' | translate }}:
-					{{ getCreatedAtFromLatestAction() | date: 'dd MMM, yyyy - HH:mma' }}
-				</span>
+			<div class="my-1" *ngIf="isVisaDropdown && !needsVisa">
+				{{ 'settings.visa_management.no_visa_needed_for_application' | translate }}
 			</div>
-		</div>
-	</form>
-</div>
-<!-- STATUS -->
-<ng-container *ngIf="!isBayanatiGrade">
-	<label
-		class="font-weight-bold text-warning mb-0 align-self-end"
-		*ngIf="
-			((item.document && !isFileUploaded()) ||
-				(item.input_definition?.type === DYNAMIC_DOCUMENT && !lastAction?.file) ||
-				(item.document && item.two_way_upload && !isSecondUploaderDone()) ||
-				!lastAction) &&
-			(!isVisaDropdown || (needsVisa && !isCandidate))
-		"
-	>
-		{{ 'talent_acquisition.pending' | translate }}
-		<span class="fs-12 font-italic">
-			{{ 'talent_acquisition.waiting_to_be_handled' | translate: { incharge: waitingMessage } }}
-		</span>
-		<span class="fs-12 font-italic" *ngIf="item.two_way_upload && isCurrentUserTheFirstUploader()">
-			{{ 'talent_acquisition.first' | translate }}
-		</span>
-	</label>
-	<label
-		class="mb-0 px-2 fs-12 font-italic text-success align-self-end"
-		[ngClass]="{ 'align-self-center': item.document }"
-		*ngIf="
-			(lastAction?.created_by?.name || lastAction?.created_by?.full_name) &&
-			(!isVisaDropdown || needsVisa) &&
-			(item.input_definition?.type !== DYNAMIC_DOCUMENT || lastAction?.file) &&
-			lastAction?.created_by?._id !== currentUserObject?._id
-		"
-	>
-		{{
-			'talent_acquisition.handled_by'
-				| translate: { handledBy: lastAction?.created_by?.name || lastAction?.created_by?.full_name }
-		}}
-	</label>
-	<label
-		class="mb-0 px-2 fs-12 font-italic text-warning align-self-end"
-		[ngClass]="{ 'align-self-center': item.document }"
-		*ngIf="
-			lastAction &&
-			getFieldStatus() === CHECKLIST_STATUS.PENDING &&
-			item.can_confirm?.length &&
-			(item.input_definition?.type !== DYNAMIC_DOCUMENT || lastAction?.file)
-		"
-	>
-		{{ 'talent_acquisition.waiting_confirmation' | translate }}
-	</label>
-	<label
-		class="mb-0 px-2 fs-12 font-italic text-success align-self-end"
-		[ngClass]="{ 'align-self-center': item.document }"
-		*ngIf="isConfirmedStatusVisible()"
-	>
-		{{
-			'talent_acquisition.confirmed_by'
-				| translate
-					: {
-							confirmedBy: lastAction?.response?.by?.name
-					  }
-		}}
-		({{ lastAction?.response?.at | date: 'dd MMM, yyyy - HH:mma' }})
-	</label>
-	<div *ngIf="isFieldStatusVisible()">
-		<label class="font-weight-bold text-danger px-2 mb-0" *ngIf="getFieldStatus() === CHECKLIST_STATUS.REJECTED"
-			>{{ 'talent_acquisition.rejected' | translate }}
-			<span class="font-italic" *ngIf="hasReason()"> ({{ getReason() }}) </span></label
-		>
-		<label class="text-success px-2 mb-0" *ngIf="getFieldStatus() === CHECKLIST_STATUS.ACCEPTED"
-			>{{ 'talent_acquisition.approved_by' | translate }}
-			{{ lastAction?.response?.by?.name }}
-			({{ lastAction?.response?.at | date: 'dd MMM, yyyy - HH:mma' }})
-		</label>
+			<div class="my-1" *ngIf="isBayanatiGrade && !bayanatiGradeAvailable">
+				{{ 'settings.job_templates.no_bayanati_grades_available' | translate }}
+			</div>
+			<div class="my-1 d-flex flex-column" *ngIf="isBayanatiGrade && itemValue?.actions?.length">
+				<span> {{ item?.input_definition?.label }} </span>
+				<div class="ml-2 d-flex flex-column">
+					<span class="fs-12">
+						{{ 'settings.job_templates.bayanati_grade_pushed_by' | translate }}:
+						{{ getCreatedByFromLatestAction() }}
+					</span>
+					<span class="fs-12" *ngIf="getCreatedAtFromLatestAction()">
+						{{ 'settings.job_templates.bayanati_grade_pushed_at' | translate }}:
+						{{ getCreatedAtFromLatestAction() | date: DEFAULT_DATE_TIME_FORMAT }}
+					</span>
+				</div>
+			</div>
+		</form>
 	</div>
-</ng-container>
-<div class="mt-2" *ngIf="this.itemValue && this.currentUserObject?.type !== USER_TYPES.JOB_SEEKER && haveApprovers">
+	<!-- STATUS -->
+	<ng-container *ngIf="!isBayanatiGrade">
+		<div class="d-flex flex-column row-gap-1 col-auto ml-lg-3 text-right">
+			<div *ngIf="isFieldStatusVisible()" class="mb-0">
+				<div
+					*ngIf="getFieldStatus() === CHECKLIST_STATUS.REJECTED"
+					class="d-flex flex-column justify-content-end"
+				>
+					<p class="font-weight-bold text-danger m-0">
+						<i class="ri-close-circle-fill fs-16 mr-1"></i>
+						{{ 'talent_acquisition.rejected' | translate }}
+					</p>
+					<p
+						*ngIf="hasReason()"
+						(click)="openReasonModal()"
+						class="text-underlined cursor-pointer m-0 fs-14 text-primary"
+					>
+						{{ 'talent_acquisition.reason_v2' | translate }}
+					</p>
+				</div>
+				<span *ngIf="getFieldStatus() === CHECKLIST_STATUS.ACCEPTED" class="font-weight-bold text-success">
+					<i class="ri-checkbox-circle-fill fs-16 mr-1"></i>
+					{{ 'talent_acquisition.approved' | translate }}
+				</span>
+			</div>
+			<label
+				class="mb-0 d-flex flex-column row-gap-1 align-items-end"
+				*ngIf="
+					((item.document && !isFileUploaded()) ||
+						(item.input_definition?.type === DYNAMIC_DOCUMENT && !lastAction?.file) ||
+						(item.document && item.two_way_upload && !isSecondUploaderDone()) ||
+						!lastAction) &&
+					(!isVisaDropdown || (needsVisa && !isCandidate))
+				"
+			>
+				<span class="text-warning font-weight-bold">{{ 'talent_acquisition.pending' | translate }}</span>
+				<span class="fs-12 font-italic text-color">
+					{{ 'talent_acquisition.waiting_to_be_handled_v1' | translate: { incharge: waitingMessage } }}
+					<span
+						class="fs-12 font-italic text-color"
+						*ngIf="item.two_way_upload && isCurrentUserTheFirstUploader()"
+					>
+						{{ 'talent_acquisition.first' | translate }}
+					</span>
+				</span>
+			</label>
+			<label
+				class="mb-0 fs-12 font-italic align-self-end text-color"
+				*ngIf="
+					(lastAction?.created_by?.name || lastAction?.created_by?.full_name) &&
+					(!isVisaDropdown || needsVisa) &&
+					(item.input_definition?.type !== DYNAMIC_DOCUMENT || lastAction?.file) &&
+					lastAction?.created_by?._id !== currentUserObject?._id
+				"
+			>
+				{{
+					'talent_acquisition.handled_by'
+						| translate: { handledBy: lastAction?.created_by?.name || lastAction?.created_by?.full_name }
+				}}
+			</label>
+			<label
+				class="mb-0 fs-12 font-italic align-self-end text-color"
+				*ngIf="
+					lastAction &&
+					getFieldStatus() === CHECKLIST_STATUS.PENDING &&
+					item.can_confirm?.length &&
+					(item.input_definition?.type !== DYNAMIC_DOCUMENT || lastAction?.file)
+				"
+			>
+				<span class="text-warning">{{ 'talent_acquisition.waiting_confirmation' | translate }}</span>
+			</label>
+			<label class="mb-0 fs-12 font-italic text-color align-self-end" *ngIf="isConfirmedStatusVisible()">
+				{{
+					'talent_acquisition.confirmed_by'
+						| translate
+							: {
+									confirmedBy: lastAction?.response?.by?.name
+							  }
+				}}
+				(<hyr-date [date]="lastAction?.response?.at"></hyr-date>)
+			</label>
+			<label
+				*ngIf="isFieldStatusVisible() && getFieldStatus() === CHECKLIST_STATUS.ACCEPTED"
+				class="mb-0 fs-12 text-color font-italic"
+			>
+				<span class="text-success font-weight-bold">{{ 'talent_acquisition.approved' | translate }}</span>
+				{{ 'talent_acquisition.by' | translate }}
+				{{ lastAction?.response?.by?.name }}
+				(<hyr-date [date]="lastAction?.response?.at"></hyr-date>)
+			</label>
+		</div>
+	</ng-container>
+</div>
+<ng-template #showApproversButton>
 	<hyr-button
+		*ngIf="this.itemValue && this.currentUserObject?.type !== USER_TYPES.JOB_SEEKER && haveApprovers"
 		label="talent_acquisition.show_approvers"
-		classes="mx-1 btn-primary"
+		type="btn-secondary"
 		(clicked)="showApprovers()"
 	></hyr-button>
-</div>
+</ng-template>

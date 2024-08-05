@@ -1,0 +1,75 @@
+<form [formGroup]="formGroup" class="h-100 text-left">
+	<div class="h-100 no-gutters position-relative primary-scrollbar">
+		<div class="col-12">
+			<hyr-form-input *ngIf="name" [input]="name" [form]="formGroup"></hyr-form-input>
+		</div>
+
+		<div class="col-12 document-variables-container my-4 pb-4">
+			<div class="mb-3">{{ 'settings.offer_settings.list_of_variables' | translate }}</div>
+			<div class="d-flex flex-wrap gap-1 variables">
+				<hyr-copy
+					[valueToCopy]="variable.name"
+					[label]="variable.name"
+					*ngFor="let variable of offerLetterVariables"
+				>
+				</hyr-copy>
+			</div>
+		</div>
+
+		<div class="col-12">
+			<div class="d-flex flex-wrap mt-3 mx-n3" *ngIf="offerType === OFFER_LETTER_TYPES.OFFER_LETTER">
+				<hyr-dynamic-input-painter
+					*ngFor="
+						let salaryScaleLevelsSchema of salaryScaleLevelsSchemas;
+						index as targetIndex;
+						let last = last
+					"
+					[inputData]="salaryScaleLevelsSchema"
+					[formGroup]="salaryScaleLevelsFormGroup"
+					class="mb-3 col-12 col-lg-6"
+					(dropDownChanged)="
+						!last &&
+							salaryRangeService.onLevelChanged({
+								event: $event,
+								targetIndex,
+								salaryScaleLevelsSchemas,
+								salaryScaleLevels
+							})
+					"
+				></hyr-dynamic-input-painter>
+			</div>
+			<div class="my-3">
+				<hyr-editor
+					*ngIf="
+						(offerType === OFFER_LETTER_TYPES.OFFER_LETTER && !formGroup.value?.is_document) ||
+						offerType === OFFER_LETTER_TYPES.ROUTING_DOCS
+					"
+					(changed)="editorInputChanged($event)"
+					[editorData]="offerLetterItemDetails?.content || ''"
+				></hyr-editor>
+			</div>
+		</div>
+
+		<div class="d-flex col-12 mt-4 justify-content-end">
+			<hyr-button label="others.cancel" type="btn-secondary" (clicked)="goBack()" [disabled]="isLoading">
+			</hyr-button>
+
+			<hyr-button
+				label="settings.offer_settings.preview"
+				type="btn-secondary"
+				(clicked)="preview()"
+				[disabled]="!editorContent || isLoading"
+				class="mx-2"
+			>
+			</hyr-button>
+
+			<hyr-button
+				[label]="action === 'create' ? 'others.save' : 'settings.offer_settings.update'"
+				[loading]="isLoading"
+				[disabled]="formGroup.invalid || !editorContent || isLoading"
+				(clicked)="onSubmit()"
+			>
+			</hyr-button>
+		</div>
+	</div>
+</form>

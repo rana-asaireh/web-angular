@@ -1,0 +1,22 @@
+.content {
+	min-width: 100px;
+	.copy {
+		display: none;
+	}
+	&:hover {
+		.copy {
+			display: flex;
+			right: 0;
+			left: 0;
+			bottom: 0;
+			top: 0;
+			z-index: 10;
+		}
+		.message {
+			visibility: hidden;
+		}
+	}
+}
+.tag-direction {
+	direction: ltr;
+}

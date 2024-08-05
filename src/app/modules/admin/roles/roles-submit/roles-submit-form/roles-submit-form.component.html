@@ -1,6 +1,6 @@
-<section class="bg-white p-3 border-top">
+<section class="bg-white p-4 text-left">
 	<form (ngSubmit)="onSubmit()" [formGroup]="formGroup">
-		<div class="row mb-2 border-bottom pb-3">
+		<div class="row mb-2 pb-3">
 			<hyr-form-input
 				class="col-12 col-md-4 text-headings font-weight-bold d-block"
 				[input]="name"
@@ -14,12 +14,12 @@
 			*ngIf="(roleId && permissionsList.length) || !roleId"
 		></hyr-permissions-list>
 
-		<div class="mt-5" *ngIf="(canCreate || canUpdate) && !isViewMode">
+		<div class="d-flex justify-content-end mt-4" *ngIf="(canCreate || canUpdate) && !isViewMode">
 			<hyr-button
-				type="submit"
-				classes="btn-primary btn-block text-capitalize"
-				[disabled]="!formGroup.valid"
-				label="{{ 'settings.admin.forms.' + (roleId ? 'edit' : 'create_to') | translate }}"
+				[disabled]="!formGroup.valid || isLoading"
+				[loading]="isLoading"
+				label="{{ 'others.' + (roleId ? 'update' : 'create') | translate }}"
+				buttonType="submit"
 			>
 			</hyr-button>
 		</div>

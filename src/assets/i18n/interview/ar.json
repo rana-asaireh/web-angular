@@ -12,7 +12,16 @@
             "Africa/Cairo" : "أفريقيا/ القاهرة",
             "America/New_York" : "أمريكا/ نيويورك",
             "Asia/Kolkata" : "آسيا/ نيودلهي",
-            "Asia/Seoul" : "آسيا/ سيول"
-        }
+            "Asia/Calcutta" : "آسيا/ نيودلهي",
+            "Asia/Seoul" : "آسيا/ سيول",
+            "America/Mexico_City":"أمريكا الشمالية/ مدينة المكسيك",
+            "Africa/Algiers":"إفريقيا/ الجزائر",
+            "Asia/Qatar":"آسيا/ الدوحة",
+            "Asia/Muscat":"آسيا/ مسقط",
+            "Asia/Bangkok":"آسيا/ بانكوك",
+            "Asia/Jakarta":"آسيا/ جاكرتا",
+            "Asia/Singapore":"آسيا/ كوالالمبور"
+        },
+        "suggested_dates":"تم اضافة تواريخ مقترحة"
     }
 }

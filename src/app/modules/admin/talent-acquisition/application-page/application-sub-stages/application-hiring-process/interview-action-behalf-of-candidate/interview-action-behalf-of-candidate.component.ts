@@ -6,7 +6,7 @@ import { InterviewGETModel } from '@shared/models/interview.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { AcceptRejectInterviewModalComponent } from '../../../../stages/action-modals/accept-reject-interview-modal/accept-reject-interview-modal.component';
+import { AcceptRejectInterviewModalComponent } from '@v2/applicant-v2/applicant-actions/components/action-modals/accept-reject-interview-modal/accept-reject-interview-modal.component';
 
 @Component({
 	selector: 'hyr-interview-action-behalf-of-candidate',
@@ -15,6 +15,7 @@ import { AcceptRejectInterviewModalComponent } from '../../../../stages/action-m
 })
 export class InterviewActionBehalfOfCandidateComponent implements OnInit {
 	@Input() editableMode = false;
+	@Input() interviewSlot = false;
 	@Input() interview!: InterviewGETModel | InterviewSlotGET;
 	@Input() application!: Applicant;
 	@Output() refreshApplicant: EventEmitter<any> = new EventEmitter();
@@ -46,6 +47,7 @@ export class InterviewActionBehalfOfCandidateComponent implements OnInit {
 		modalReference.componentInstance.modalHeader = this.translateService.instant(
 			'job_seeker.accept_reject_interview_title',
 		);
+		modalReference.componentInstance.interviewSlot = this.interviewSlot;
 		modalReference.componentInstance.jobApplication = this.application;
 		modalReference.result.then(
 			(data: boolean) => {

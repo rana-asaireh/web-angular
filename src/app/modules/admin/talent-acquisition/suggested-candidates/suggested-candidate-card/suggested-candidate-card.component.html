@@ -1,0 +1,125 @@
+<hyr-primary-card-wrapper [withPadding]="false" headerBackground="bg-body">
+	<ng-template #headerTemplate>
+		<div class="d-flex justify-content-end w-100 gap-2 no-gutters">
+			<hyr-applicant-actions-list
+				*ngIf="applicant && websiteSettings"
+				[applicantData]="applicant"
+				[actions]="actions"
+				[websiteSettings]="websiteSettings"
+				(tagsAdded)="tagsAdded.emit($event)"
+				(removedFromFolder)="removedFromFolder.emit()"
+				(movedToInternalDatabase)="movedToInternalDatabase.emit()"
+				(applicationUpdated)="applicationUpdated.emit()"
+			></hyr-applicant-actions-list>
+		</div>
+	</ng-template>
+	<ng-template #itemTemplate>
+		<div class="text-left">
+			<div class="d-flex flex-wrap p-3 justify-content-between row-gap-2 no-gutters">
+				<div class="d-flex col-12 col-lg-7 col-xl-6">
+					<hyr-profile-general-info-card
+						[applicantData]="profile"
+						[currentLanguage]="currentLang"
+						*ngIf="profile"
+					>
+					</hyr-profile-general-info-card>
+				</div>
+				<a class="col-12 col-lg-4 col-xxl-2" *ngIf="profile?.skills?.length">
+					<h6 class="pb-1">{{ 'talent_acquisition.skills' | translate }}</h6>
+					<hyr-chips-tags-list-modal
+						[itemsLength]="profile.skills.length"
+						[showMoreLength]="numberOfSkillsToShow"
+						showMoreLabel="fields_list.show_more"
+						alignItems="align-items-end"
+						class="w-100"
+						justifyContent="justify-content-end"
+						modalTitle="talent_acquisition.skills"
+					>
+						<ng-template #itemTemplate>
+							<div class="w-100" *ngFor="let field of profile.skills?.slice(0, numberOfSkillsToShow)">
+								<hyr-skills-languages-form-item
+									[field]="{ primaryLabel: field.skill, secondaryLabel: field.level }"
+								>
+								</hyr-skills-languages-form-item>
+							</div>
+						</ng-template>
+						<ng-template #modalTemplate>
+							<hyr-scrollable-container-wrapper [withPadding]="false">
+								<ng-template #itemTemplate>
+									<div class="d-flex flex-column mr-2 skills-scroll-container">
+										<div
+											class="w-100"
+											[ngClass]="{ 'mb-4': !last }"
+											*ngFor="let field of profile.skills; let last = last"
+										>
+											<hyr-skills-languages-form-item
+												[field]="{ primaryLabel: field.skill, secondaryLabel: field.level }"
+											>
+											</hyr-skills-languages-form-item>
+										</div>
+									</div>
+								</ng-template>
+							</hyr-scrollable-container-wrapper>
+						</ng-template>
+					</hyr-chips-tags-list-modal>
+				</a>
+				<a
+					class="d-flex flex-wrap flex-lg-nowrap col-12 col-xxl-2 gap-1 align-items-center justify-content-center align-items-md-start justify-content-md-start px-xl-3"
+				>
+					<div
+						class="px-md-3 fs-12 text-center bg-info-5 analytic-container p-2 rounded-lg col-12"
+						*ngIf="websiteSettings?.matching_score_enabled"
+					>
+						<hyr-circle-progress-bar
+							*ngIf="score || score === 0"
+							[value]="score || 0"
+							color="#0577E4"
+						></hyr-circle-progress-bar>
+						<span class="text-headings fs-14">{{ 'talent_acquisition.matching_score' | translate }}</span>
+					</div>
+				</a>
+				<div class="col-xxl-2">
+					<hyr-job-applicant-looking-status [loginDate]="profile?.last_login_date">
+					</hyr-job-applicant-looking-status>
+				</div>
+			</div>
+			<div class="d-flex flex-column bg-body w-100 p-3 gap-2 border-top border-bottom rounded-0">
+				<div class="d-flex gap-2 flex-wrap flex-xxl-nowrap">
+					<hyr-icon-card
+						class="w-100"
+						icon="ri-graduation-cap-line"
+						header="talent_acquisition.highest_education"
+						[value]="profile?.highest_education?.translations?.[currentLang]?.job_post"
+						type="string"
+					>
+					</hyr-icon-card>
+					<hyr-icon-card
+						class="w-100"
+						icon="ri-shield-user-line"
+						header="talent_acquisition.years_of_experience"
+						[value]="profile?.years_of_experience"
+						type="string"
+					>
+					</hyr-icon-card>
+					<hyr-icon-card
+						*ngIf="defaultCurrency"
+						class="w-100"
+						icon="ri-currency-line"
+						header="talent_acquisition.salary_expectations"
+						[value]="profile?.expected_monthly_salary"
+						type="currency"
+						[valueSecondaryLabel]="defaultCurrency"
+					></hyr-icon-card>
+					<hyr-icon-card
+						class="w-100"
+						icon="ri-flag-line"
+						header="talent_acquisition.nationality"
+						[value]="profile?.nationality?.translations?.[currentLang]?.job_post"
+						type="string"
+					>
+					</hyr-icon-card>
+				</div>
+			</div>
+		</div>
+	</ng-template>
+</hyr-primary-card-wrapper>

@@ -1,0 +1,21 @@
+<div
+	class="d-flex w-100 justify-content-between flex-wrap row-gap-2 align-items-center"
+	[ngClass]="sectionTitle !== '-' || schema?.customView?.actionButton ? 'mb-lg-3 mb-0' : ''"
+>
+	<h5 class="fs-16 text-wrap m-0" *ngIf="sectionTitle && sectionTitle !== '-'">
+		{{ sectionTitle | translate }}
+	</h5>
+	<hyr-button
+		*ngIf="schema?.customView?.actionButton && schema.customView?.actionButton?.label && section?.document"
+		type="btn-outline-dark"
+		[label]="schema.customView!.actionButton!.label"
+		[icon]="schema.customView!.actionButton!.icon || ''"
+		(clicked)="
+			schema.customView!.actionButton!.actionKey &&
+				actionButtonClicked.emit({
+					action: schema.customView!.actionButton!.actionKey,
+					fieldValue: section?.document
+				})
+		"
+	></hyr-button>
+</div>

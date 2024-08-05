@@ -1,0 +1,327 @@
+@use "sass:map";
+@import 'variables.scss';
+::ng-deep {
+	.input-group-append {
+		button {
+			border-top-left-radius: 0 !important;
+			border-bottom-left-radius: 0 !important;
+		}
+	}
+	[dir='rtl'] {
+		.input-group-append {
+			button {
+				border-top-right-radius: 0 !important;
+				border-bottom-right-radius: 0 !important;
+				border-top-left-radius: 0.25rem !important;
+				border-bottom-left-radius: 0.25rem !important;
+			}
+		}
+	}
+}
+.btn-icon {
+	margin-top: -1px;
+}
+.btn-icon-only {
+	margin-top: 0 !important;
+}
+.btn {
+	font-size: inherit;
+	min-width: max-content !important;
+	line-height: $line-height-sm;
+	&:focus {
+		box-shadow: none;
+	}
+	&:disabled {
+		color: var(--text);
+		background-color: var(--primary-100);
+		border-color: var(--primary-100);
+		cursor: not-allowed;
+	}
+	&:active:not(.disabled) {
+		-moz-transform: scale(0.97);
+		-webkit-transform: scale(0.97);
+		-o-transform: scale(0.97);
+	}
+	&.curve {
+		border-radius: 50%;
+		&.btn-sm {
+			width: $input-sm;
+			font-size: 0.9rem;
+		}
+		&.btn-md {
+			width: $input-md;
+			font-size: 1.25rem;
+		}
+		&.btn-lg {
+			width: $input-lg;
+			font-size: 1.5rem;
+		}
+	}
+}
+
+$types: primary, success, danger, warning, dark, 'gold';
+
+@each $type in $types {
+	.btn-outline-#{$type} {
+		color: var(--#{$type}) !important;
+		background-color: #ffffff !important;
+		border-color: var(--#{$type});
+		&:hover,
+		&:active,
+		&:focus,
+		:active:focus {
+			background-color: #ffffff !important;
+			color: var(--#{$type}) !important;
+			border-color: var(--#{$type});
+		}
+	}
+}
+
+.btn-outline-dark {
+	border-color: $gray-300 !important ;
+}
+.btn-outline-dark-primary {
+	@extend .btn-outline-dark;
+	color: var(--primary) !important;
+}
+.btn-outline-dark-border-primary-icon {
+	@extend .btn-outline-dark;
+	& .btn-icon {
+		color: var(--primary);
+	}
+}
+
+.btn-darkness {
+	background: rgba(0, 0, 0, 0.2);
+	color: white;
+	border: 0 !important;
+}
+.btn-pink-light {
+	background: $pink-light;
+	color: $pinkish-red;
+	border: 0 !important;
+}
+.btn-green-light {
+	background: $green-light;
+	color: $green-lime;
+	border: 0 !important;
+}
+.btn-purple-light {
+	background: $purple-light;
+	color: $purple;
+	border: 0 !important;
+}
+.btn-light2 {
+	color: $black;
+	background-color: $gray-100;
+	border-color: $gray-100;
+	&:hover {
+		background-color: $gray-200;
+		border-color: $gray-200;
+	}
+}
+.btn-light {
+	color: $black;
+	background-color: $gray-100;
+	border-color: $gray-100;
+	&:hover {
+		background-color: $gray-200;
+		border-color: $gray-200;
+	}
+}
+
+.btn-outline-gold {
+	border-color: mix(white, $gold, 50) !important ;
+	i {
+		color: mix(white, $gold, 50) !important ;
+	}
+}
+
+.btn-outline-dark:not(:disabled):not(.disabled):active:focus,
+.show > .btn-outline-dark.dropdown-toggle:focus {
+	box-shadow: none;
+}
+
+@each $type in $types {
+	.btn-#{$type},
+	.btn-#{$type}:active,
+	.btn-#{$type}:active:focus,
+	.btn-#{$type}:not(:disabled):not(.disabled):active {
+		color: #ffffff;
+		background-color: var(--#{$type});
+		border-color: var(--#{$type});
+		&:not(:disabled):not(.disabled):active:focus {
+			box-shadow: none;
+		}
+		outline: none;
+	}
+}
+
+.btn-link,
+.btn-link:active,
+.btn-link:active:focus,
+.btn-link:not(:disabled):not(.disabled):active {
+	&:not(:disabled):not(.disabled):active:focus {
+		box-shadow: none;
+	}
+	&:hover:not(.disabled) {
+		box-shadow: none;
+	}
+}
+.btn-link-danger,
+.btn-link-danger:active,
+.btn-link-danger:active:focus,
+.btn-link-danger:not(:disabled):not(.disabled):active {
+	color: $danger;
+	&:not(:disabled):not(.disabled):active:focus {
+		box-shadow: none;
+	}
+	&:hover:not(.disabled) {
+		box-shadow: none;
+		text-decoration: underline;
+	}
+}
+
+.btn-danger-light {
+	background-color: $danger-color-light !important;
+}
+
+.btn-dark-green,
+.btn-dark-green:active,
+.btn-dark-green:active:focus,
+.btn-dark-green:not(:disabled):not(.disabled):active {
+	color: white;
+	background-color: $dark-green;
+	&:not(:disabled):not(.disabled):active:focus {
+		box-shadow: none;
+	}
+	outline: none;
+}
+
+.btn-primary {
+	&:active:disabled {
+		color: var(--text);
+		background-color: var(--primary-100);
+		border-color: var(--primary-100);
+	}
+}
+.btn-secondary,
+.btn-secondary:active,
+.btn-secondary:active:focus,
+.btn-secondary:not(:disabled):not(.disabled):active {
+	color: var(--primary);
+	background-color: var(--primary-100);
+	border: none;
+	&:not(:disabled):not(.disabled):active:focus {
+		box-shadow: none;
+	}
+}
+.btn-outline-dark-danger-text,
+.btn-outline-dark-danger-text:not(:disabled):not(.disabled):active,
+.btn-outline-dark-danger-text:not(:disabled):not(.disabled):active:active,
+.btn-outline-dark-danger-text:not(:disabled):not(.disabled):active:active:focus,
+.btn-outline-dark-danger-text:not(:disabled):not(.disabled):active:not(:disabled):not(.disabled):active {
+	color: red;
+	background-color: white;
+	border-color: $bg-light3-border-color;
+	&:hover {
+		background-color: $bg-light2-background-color;
+		border-color: $bg-light2-border-color;
+	}
+	&:not(:disabled):not(.disabled):active:focus {
+		box-shadow: none;
+	}
+}
+//btn-sizes
+// TODO: to inhance later
+.btn-sm {
+	height: $input-sm;
+	font-size: $font-size-base;
+	border-radius: $border-radius-md;
+	&.icon-button {
+		width: $input-sm;
+	}
+}
+
+.btn-md {
+	height: $input-md;
+	font-size: $font-size-base;
+	border-radius: $border-radius-md;
+	&.icon-button {
+		width: $input-md;
+	}
+}
+.btn-lg {
+	height: $input-lg;
+	border-radius: $border-radius-md;
+	&.icon-button {
+		width: $input-lg;
+	}
+}
+.btn-xl {
+	height: $input-xl;
+	border-radius: 0.25rem;
+	&.icon-button {
+		width: $input-lg;
+	}
+}
+
+.xs-sm-d-none {
+	@media (min-width: $xs) and (max-width: $sm) {
+		display: none;
+	}
+}
+
+.sm-md-d-none {
+	@media (min-width: $sm) and (max-width: $md) {
+		display: none;
+	}
+}
+
+.md-lg-d-none {
+	@media (min-width: $md) and (max-width: $lg) {
+		display: none;
+	}
+}
+
+.lg-xl-d-none {
+	@media (min-width: $lg) and (max-width: $xl) {
+		display: none;
+	}
+}
+
+.xl-xxl-d-none {
+	@media (min-width: $xl) and (max-width: $xxl) {
+		display: none;
+	}
+}
+
+.xxl-xxxl-d-none {
+	@media (min-width: $xxl) and (max-width: $xxxl) {
+		display: none;
+	}
+}
+
+.min-lg-d-none {
+	@media (min-width: $lg) {
+		display: none;
+	}
+}
+.min-xl-d-none {
+	@media (min-width: $xl) {
+		display: none;
+	}
+}
+.others-no,
+.others-yes {
+	min-width: 55px !important;
+}
+
+.btn-gradient {
+	background-image: linear-gradient(to right, #336c99, #42a679, #6ac2c8) !important;
+	border: 1px solid azure;
+	span {
+		color: #fff;
+		font-size: 16px;
+	}
+}

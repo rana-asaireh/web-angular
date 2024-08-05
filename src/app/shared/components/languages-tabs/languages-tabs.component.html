@@ -1,4 +1,4 @@
-<ul ngbNav #nav="ngbNav" class="nav-tabs" [activeId]="selectedLanguage" [ngClass]="{ 'cursor-not-allowed': isLoading }">
+<ul ngbNav #nav="ngbNav" [activeId]="selectedLanguage" [ngClass]="{ 'cursor-not-allowed': isLoading }">
 	<li
 		ngbNavItem
 		*ngFor="let dictionaryLanguage of dictionaryLanguages"
@@ -6,7 +6,9 @@
 		[disabled]="isLoading"
 	>
 		<a ngbNavLink (click)="!isLoading && changeLanguage.emit(dictionaryLanguage.abbreviation)">
-			{{ dictionaryLanguage?.native_name || dictionaryLanguage?.name }}
+			<p class="m-0">
+				{{ dictionaryLanguage?.native_name || dictionaryLanguage?.name }}
+			</p>
 		</a>
 	</li>
 </ul>

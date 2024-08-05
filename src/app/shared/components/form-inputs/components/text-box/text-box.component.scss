@@ -1,82 +1,54 @@
 @import 'src/app/styles/variables';
-
-.form-control[readonly],
-.input-group-text {
-	background-color: $readonly-bg;
-}
-.input-group-text {
-	border-left: 0;
-	border-top-left-radius: 0;
-	border-bottom-left-radius: 0;
-}
-.form-control,
-.input-group-text {
-	font-size: inherit;
-}
-
 ::ng-deep {
-	[dir='rtl'] {
-		.input-group-with-prefix {
-			.textbox-wrapper {
-				height: 100%;
-				> div {
-					height: 100%;
-					input {
-						border-top-right-radius: 0 !important;
-						border-bottom-right-radius: 0 !important;
-						height: 100%;
-					}
-				}
-			}
+	.input-group {
+		input {
+			border-top-right-radius: 0 !important;
+			border-bottom-right-radius: 0 !important;
 		}
 	}
+
 	[dir='ltr'] {
 		.input-group-with-prefix {
-			.textbox-wrapper {
-				height: 100%;
-				> div {
-					height: 100%;
-					input {
-						border-top-left-radius: 0 !important;
-						border-bottom-left-radius: 0 !important;
-						height: 100%;
-					}
-				}
+			input {
+				border-top-left-radius: 0 !important;
+				border-bottom-left-radius: 0 !important;
 			}
 		}
 	}
-}
-
-:host-context([dir='rtl']) {
-	.input-group-text {
-		border-right: 0;
-		border-top-right-radius: 0;
-		border-bottom-right-radius: 0;
-		border-left: 1px solid #ced4da;
+	[dir='rtl'] {
+		.input-group-with-prefix {
+			input {
+				border-top-right-radius: 0 !important;
+				border-bottom-right-radius: 0 !important;
+			}
+		}
+	}
+	ngb-typeahead-window {
+		width: 100%;
+		margin-top: 0.25rem !important;
 	}
 }
 
-.textbox-wrapper {
-	::ng-deep {
-		.dropdown-item {
-			overflow-x: hidden;
-			text-overflow: ellipsis;
-		}
-		.dropdown-item.active,
-		.dropdown-item:active {
-			color: $black;
-			background-color: $body-bg;
-		}
-		.dropdown-item:hover,
-		.dropdown-item:focus {
-			background-color: $body-bg !important;
-		}
-		.dropdown-menu {
-			width: 100%;
-		}
-		ngb-typeahead-window.dropdown-menu {
-			max-height: 200px;
-			overflow-y: auto;
+.sm {
+	height: $input-sm !important;
+	font-size: 16px;
+	border-radius: 0.25rem;
+}
+
+.md {
+	height: $input-md !important;
+	border-radius: 0.25rem;
+}
+.lg {
+	height: $input-lg !important;
+	border-radius: 0.25rem;
+}
+
+@supports (-moz-appearance: none) {
+	input[type='number'] {
+		-moz-appearance: textfield;
+		&:hover {
+			-moz-appearance: auto;
 		}
 	}
 }

@@ -5,7 +5,6 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { SurveyLayoutPreviewComponent } from '../../survey-builder-layout-list/survey-layout-editor/survey-layout-preview/survey-layout-preview.component';
 import { SurveyLayoutService } from '../../service/survey-layout.service';
 import {
 	SurveyGetModel,
@@ -16,8 +15,9 @@ import {
 import { CategoriesService } from '@shared/components/survey-components/select-category/categories.service';
 import { removeSpaces } from '@shared/utilities/string';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { INPUT_ACTION, SURVEY_QUESTION_TYPES, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { INPUT_ACTION, SURVEY_QUESTION_TYPES } from '@shared/constants/general';
 import { ModalComponent } from '@shared/components/modal/modal.component';
+import { SurveyLayoutPreviewModalComponent } from '../../survey-builder-layout-list/survey-layout-editor/survey-layout-preview/survey-layout-preview-modal/survey-layout-preview-modal.component';
 
 @Component({
 	selector: 'hyr-submit-survey-form',
@@ -27,6 +27,7 @@ import { ModalComponent } from '@shared/components/modal/modal.component';
 export class SubmitSurveyFormComponent implements OnInit, OnChanges {
 	@Input() action = INPUT_ACTION.CREATE;
 	@Input() surveyDetails: SurveyGetModel | undefined;
+	@Input() isLoading = false;
 	@Output() formSubmitted = new EventEmitter<any>();
 	formGroup: FormGroup = new FormGroup({});
 	criteriaFormsList = { name: '', categories: [] as any };
@@ -190,7 +191,6 @@ export class SubmitSurveyFormComponent implements OnInit, OnChanges {
 					this.translate.instant('settings.survey.category_with_yes_no_questions_only_weight_error'),
 					{
 						classname: 'bg-danger text-light',
-						delay: TOAST_DEFAULT_DELAY,
 					},
 				);
 				return false;
@@ -203,7 +203,6 @@ export class SubmitSurveyFormComponent implements OnInit, OnChanges {
 				// total weight of weighted questions should be exactly 100
 				this.toastService.show(this.translate.instant('settings.survey.inner_weights_should_equal_100'), {
 					classname: 'bg-danger text-light',
-					delay: TOAST_DEFAULT_DELAY,
 				});
 				return false;
 			}
@@ -257,7 +256,6 @@ export class SubmitSurveyFormComponent implements OnInit, OnChanges {
 					this.translate.instant('settings.survey.total_category_weight_should_equal_100'),
 					{
 						classname: 'bg-danger text-light',
-						delay: TOAST_DEFAULT_DELAY,
 					},
 				);
 				return;
@@ -273,7 +271,6 @@ export class SubmitSurveyFormComponent implements OnInit, OnChanges {
 		if (this.generateSurveyPayload().msg === 'totalShouldBeEqual100') {
 			this.toastService.show(this.translate.instant('settings.survey.total_category_weight_should_equal_100'), {
 				classname: 'bg-danger text-light',
-				delay: TOAST_DEFAULT_DELAY,
 			});
 			return;
 		}
@@ -281,7 +278,7 @@ export class SubmitSurveyFormComponent implements OnInit, OnChanges {
 			return;
 		}
 		const categories = this.generateSurveyPayload().categories;
-		const modal = this.modalService.open(SurveyLayoutPreviewComponent, {
+		const modal = this.modalService.open(SurveyLayoutPreviewModalComponent, {
 			centered: true,
 			scrollable: true,
 			size: 'xl',
@@ -302,12 +299,14 @@ export class SubmitSurveyFormComponent implements OnInit, OnChanges {
 		removeSectionModalReference.componentInstance.body = this.translate.instant(
 			'settings.form_builder.are_you_sure_want_to_delete_this_section',
 		);
+		removeSectionModalReference.componentInstance.header = this.translate.instant(
+			'settings.dropdown_values.delete',
+		);
 		removeSectionModalReference.result
 			.then(() => {
 				this.removeCategory(index);
 				this.toastService.show(this.translate.instant('settings.form_builder.section_deleted_successfully'), {
 					classname: 'bg-success text-light',
-					delay: TOAST_DEFAULT_DELAY,
 				});
 			})
 			.catch(() => {});

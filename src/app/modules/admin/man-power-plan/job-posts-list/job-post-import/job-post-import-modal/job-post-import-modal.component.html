@@ -1,49 +1,32 @@
-<div class="modal-header">
-	<h6 class="modal-title w-100 fs-15 font-weight-bold gray-text-600 mb-3 text-center">
-		{{ 'man_power_plan.import_jobs_modal_title' | translate }}
-	</h6>
-</div>
-<div class="modal-body fs-14">
-	<form [formGroup]="formGroup" *ngIf="formGroup">
+<hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="uploadJobPostsAction()">
+	<ng-template #itemTemplate>
+		<form [formGroup]="formGroup" *ngIf="formGroup">
+			<div class="job-template-type d-flex justify-content-center">
+				<hyr-form-input [input]="importType" [form]="formGroup"></hyr-form-input>
+			</div>
+			<div class="d-flex">
+				<hyr-form-input
+					[form]="formGroup"
+					[input]="bulkJobPosts"
+					(fileUpdated)="validateJobPostsFile($event)"
+					class="w-100"
+				></hyr-form-input>
+			</div>
+		</form>
 		<div class="d-flex justify-content-center">
-			<hyr-form-input [input]="importType" [form]="formGroup"></hyr-form-input>
+			<ngb-progressbar
+				*ngIf="loading"
+				type="success"
+				[value]="progress * 100"
+				[ngClass]="[document.dir === 'ltr' ? 'ltr' : 'rtl']"
+				class="job-bulk-loader"
+			>
+			</ngb-progressbar>
 		</div>
-		<div class="d-flex justify-content-center bulk-import">
-			<hyr-form-input
-				[form]="formGroup"
-				[input]="bulkJobPosts"
-				(fileUpdated)="validateJobPostsFile($event)"
-			></hyr-form-input>
+		<div class="bg-danger rounded text-white p-2 overflow-auto error-log" *ngIf="errorsList?.length">
+			<div *ngFor="let error of errorsList">
+				{{ error.line ? '#' + (error.line + 1) + ':' : '' }} {{ error.message || error.msg }}
+			</div>
 		</div>
-	</form>
-	<div class="d-flex justify-content-center">
-		<ngb-progressbar
-			*ngIf="loading"
-			type="success"
-			[value]="progress * 100"
-			[ngClass]="[document.dir === 'ltr' ? 'ltr' : 'rtl']"
-			class="job-bulk-loader"
-		>
-		</ngb-progressbar>
-	</div>
-	<div class="bg-danger rounded text-white p-2 overflow-auto error-log" *ngIf="errorsList?.length">
-		<div *ngFor="let error of errorsList">
-			{{ error.line ? '#' + (error.line + 1) + ':' : '' }} {{ error.message || error.msg }}
-		</div>
-	</div>
-</div>
-<div class="modal-footer justify-content-center">
-	<hyr-button
-		type="button"
-		classes="btn-outline-primary"
-		label="others.cancel"
-		(clicked)="modalService.dismiss()"
-	></hyr-button>
-	<hyr-button
-		type="button"
-		classes="btn-primary"
-		label="others.import"
-		[disabled]="!jobsList.length"
-		(clicked)="uploadJobPostsAction()"
-	></hyr-button>
-</div>
+	</ng-template>
+</hyr-modal-wrapper>

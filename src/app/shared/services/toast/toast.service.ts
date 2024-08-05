@@ -4,8 +4,8 @@ import { Injectable, TemplateRef } from '@angular/core';
 export class ToastService {
 	toasts: any[] = [];
 
-	show(textOrTpl: string | TemplateRef<any>, options: any = {}): void {
-		this.toasts.push({ textOrTpl, autohide: true, ...options });
+	show(toastMessage: string | TemplateRef<any>, options: any = {}): void {
+		this.toasts.push({ toastMessage, autohide: true, ...options });
 	}
 
 	remove(toast: any): void {

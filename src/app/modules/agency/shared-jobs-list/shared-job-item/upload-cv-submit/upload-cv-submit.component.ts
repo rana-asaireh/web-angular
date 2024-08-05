@@ -1,4 +1,3 @@
-import { Location } from '@angular/common';
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
@@ -12,10 +11,13 @@ import { Certificate } from '@shared/models/certificate.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { isNotNullable, objectWithoutNullableData } from '@shared/utilities/object';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Translation } from '@shared/models/translations.model';
 import { Option } from '@shared/components/form-inputs/input-base';
+import { TechnicalSettingsService } from 'src/app/modules/technical-settings/services/technical-settings.service';
+import { FIELD_CUSTOMIZATION_TYPES } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-upload-cv-submit',
@@ -28,20 +30,20 @@ export class UploadCvSubmitComponent implements OnInit {
 	@Input() isLoading = false;
 	@Input() isAgency = true;
 	@Input() emailDisabled = false;
+	@Input() jobPostId = '';
+	@Input() candidateId = '';
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Output() closeModal = new EventEmitter<any>();
 	form: FormGroup = new FormGroup({});
-	jobPostId = '';
-	candidateId = '';
 	currentOptions: any;
 	language = '';
 	isEmailRequired = true;
-
+	customizedRequiredFieldsValidations!: { [key: string]: boolean };
 	filesUploaded = { profilePictureUploaded: true, cvUploaded: true };
 	certificates: Certificate[] = [];
+	modalSchema!: ModalWrapper;
 
 	constructor(
-		private location: Location,
 		private route: ActivatedRoute,
 		private translateService: TranslateService,
 		private toastService: ToastService,
@@ -49,11 +51,12 @@ export class UploadCvSubmitComponent implements OnInit {
 		public modal: NgbActiveModal,
 		private websiteSettingsService: WebsiteSettingsService,
 		private currentUserService: CurrentUserService,
+		private technicalSettingsService: TechnicalSettingsService,
 	) {}
 
 	ngOnInit(): void {
-		this.jobPostId = this.route?.snapshot?.params?.jobPost;
-		this.candidateId = this.route?.snapshot?.params?.candidate;
+		this.jobPostId = this.jobPostId || this.route?.snapshot?.params?.jobPost;
+		this.candidateId = this.candidateId || this.route?.snapshot?.params?.candidate;
 		this.language = this.currentUserService.getCurrentLanguage().toUpperCase();
 		if (this.candidateId) {
 			this.loadCandidateInitialValues();
@@ -62,39 +65,43 @@ export class UploadCvSubmitComponent implements OnInit {
 			this.filesUploaded.cvUploaded = true;
 		}
 		this.getWebsiteSettings();
+		this.modalSchema = {
+			title: 'agency.upload_cv',
+			submitLabel: !this.candidateId ? 'agency.upload_now' : 'agency.convert_candidate',
+			isCloseButtonShown: false,
+		};
+		this.loadMandotaryCvFields();
+	}
+
+	loadMandotaryCvFields(): void {
+		this.technicalSettingsService
+			.getListOfIncludedAndExcludedFieldsTemplate({ type: FIELD_CUSTOMIZATION_TYPES.cv })
+			.subscribe(response => {
+				this.customizedRequiredFieldsValidations = response;
+				this.customizedRequiredFieldsValidations.expected_monthly_salary_percentage_range =
+					response.expected_monthly_salary;
+			});
 	}
 
 	loadCandidateInitialValues(): void {
-		this.agencyService.getAgencyCandidate(this.candidateId).subscribe(data => {
-			this.formValue = {
-				first_name: data.first_name,
-				last_name: data.last_name,
-				email: data.email,
-				job_title: data.job_title,
-				gender: data.gender?._id,
-				nationality: data.nationality?._id,
-				highest_education: data.highest_education?._id,
-				years_of_experience: data.years_of_experience,
-				mobile_number: data.mobile_number,
-				profile_picture: data.profile_picture,
-				cv: data.cv_link,
-			};
-
-			this.currentOptions = {
-				...(isNotNullable(data.gender?._id) && { gender: this.convertToOption(data.gender) }),
-				...(isNotNullable(data.nationality?._id) && { nationality: this.convertToOption(data.nationality) }),
-				...(isNotNullable(data.highest_education?._id) && {
-					highest_education: this.convertToOption(data.highest_education),
-				}),
-			};
-			if (this.formValue && this.formValue.cv) {
-				this.filesUploaded.cvUploaded = true;
-			}
-		});
+		this.currentOptions = {
+			...(isNotNullable(this.formValue.gender_object?._id) && {
+				gender: this.convertToOption(this.formValue.gender_object),
+			}),
+			...(isNotNullable(this.formValue.nationality_object?._id) && {
+				nationality: this.convertToOption(this.formValue.nationality_object),
+			}),
+			...(isNotNullable(this.formValue.highest_education_object?._id) && {
+				highest_education: this.convertToOption(this.formValue.highest_education_object),
+			}),
+		};
+		if (this.formValue && this.formValue.cv) {
+			this.filesUploaded.cvUploaded = true;
+		}
 	}
 
 	convertToOption(data: { _id: string; translations?: Translation }): Option {
-		return { id: -1, key: data._id, value: data.translations?.[this.language]?.job_seeker };
+		return { id: -1, key: data._id, value: data.translations?.[this.language]?.job_seeker || '' };
 	}
 
 	upload(): void {
@@ -103,7 +110,6 @@ export class UploadCvSubmitComponent implements OnInit {
 			if (!this.filesUploaded.profilePictureUploaded || !this.filesUploaded.cvUploaded) {
 				this.toastService.show(this.translateService.instant('agency.file_upload_not_complete'), {
 					classname: 'bg-danger text-light',
-					delay: TOAST_DEFAULT_DELAY,
 				});
 				return;
 			}
@@ -138,6 +144,7 @@ export class UploadCvSubmitComponent implements OnInit {
 				...(expected_monthly_salary_percentage_range && {
 					expected_monthly_salary_percentage_range,
 				}),
+				summary: submittedFormValue.summary,
 			};
 
 			// remove nullable object properties
@@ -162,12 +169,8 @@ export class UploadCvSubmitComponent implements OnInit {
 
 	cancel(): void {
 		this.isLoading = false;
-		if (this.isAgency) {
-			this.location.back();
-		} else {
-			this.closeModal.emit();
-			this.modal.dismiss();
-		}
+		this.closeModal.emit();
+		this.modal.dismiss();
 	}
 
 	uploadCV(candidateData: CandidateData, isConvert = false): void {
@@ -177,9 +180,8 @@ export class UploadCvSubmitComponent implements OnInit {
 					this.isLoading = false;
 					this.toastService.show(this.translateService.instant('agency.cv_uploaded_successfully'), {
 						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
 					});
-					this.location.back();
+					this.modal.close();
 				},
 				_ => (this.isLoading = false),
 			);
@@ -189,9 +191,8 @@ export class UploadCvSubmitComponent implements OnInit {
 					this.isLoading = false;
 					this.toastService.show(this.translateService.instant('agency.candidate_converted_successfully'), {
 						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
 					});
-					this.location.back();
+					this.modal.close();
 				},
 				_ => (this.isLoading = false),
 			);

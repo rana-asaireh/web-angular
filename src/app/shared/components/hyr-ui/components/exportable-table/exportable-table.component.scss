@@ -1,0 +1,26 @@
+.drag-tip {
+	background: rgb(213, 228, 252);
+	background: linear-gradient(180deg, rgba(213, 228, 252, 1) 0%, rgba(255, 255, 255, 1) 100%);
+	height: 300px;
+}
+
+.scroll {
+	max-height: 615px;
+	overflow-y: auto;
+}
+
+.flip {
+	transform: scaleX(-1);
+}
+
+.draggable {
+	border: 1px dashed var(--primary) !important;
+	border-radius: 0.5rem;
+}
+.exportable-fields-container {
+	max-height: 700px;
+}
+
+.list-dnd-placeholder {
+	height: 60px;
+}

@@ -26,7 +26,7 @@ export class CareerFairEventsFormComponent implements OnInit {
 	isUploading = false;
 	imageInput: DynamicInput = {
 		key: 'image',
-		label: '',
+		label: 'career_fair_events.event_image',
 		type: INPUT_BUILDER_TYPES.UPLOAD,
 		config: {
 			mainHint: 'career_fair_events.job_image',
@@ -34,7 +34,7 @@ export class CareerFairEventsFormComponent implements OnInit {
 			extensions: IMAGE_EXTENSIONS,
 			showPreviewContainer: true,
 			hideTopLabel: true,
-			icon: 'school',
+			icon: 'ri-user-line',
 			classes: 'text-primary fs-40',
 		},
 	};
@@ -77,6 +77,9 @@ export class CareerFairEventsFormComponent implements OnInit {
 		validations: {
 			exists: true,
 		},
+		config: {
+			rows: 6,
+		},
 	};
 	genderInput: DynamicInput = {
 		key: 'gender',
@@ -102,7 +105,7 @@ export class CareerFairEventsFormComponent implements OnInit {
 	};
 	endDateInput: DynamicInput = {
 		key: 'end_date',
-		label: 'career_fair_events.end_date',
+		label: 'career_fair_events.end_date_v2',
 		type: INPUT_BUILDER_TYPES.DATE,
 		validations: {
 			exists: true,
@@ -111,7 +114,7 @@ export class CareerFairEventsFormComponent implements OnInit {
 	};
 	activeInput: DynamicInput = {
 		key: 'active',
-		label: 'career_fair_events.active',
+		label: 'career_fair_events.status',
 		type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
 		options: [
 			{

@@ -22,6 +22,16 @@ export const JOBS_TABS = {
 	SHARED_APPLICANTS: 'shared_applicants',
 	SHARED_SURVEYS: 'shared_surveys',
 };
+export const INTERVIEWS_ACTION = {
+	CV: 'cv',
+	TEAM_FEEDS: 'team_feeds',
+	VIEW_EVALUATION_FORM: 'view_evaluation_form',
+	VIEW_JOB_DETAILS: 'view_job_details',
+	SET_UPDATE_REMINDER: 'set_update_reminder',
+	REJECT: 'reject',
+	ACCEPT: 'accept',
+	FILL_EVALUATION: 'fill_evaluation',
+};
 
 export const JOB_DETAILS_FIELDS = {
 	LANGUAGES: 'languages',
@@ -78,6 +88,14 @@ export const JOB_CURRENCY = {
 	SYSTEM_CURRENCY: 'SYSTEM',
 };
 
+export const NOMINATED_CANDIDATE_ACTIONS = {
+	INVITE: 'invite',
+	Apply: 'apply',
+	VIEW_CV: 'view_cv',
+	UPDATE: 'update',
+	REMOVE: 'remove',
+};
+
 export const DASHBOARD_JOB_STATUS = {
 	PUBLISHED: 'published',
 	SUCCESSFUL: 'successful',
@@ -88,6 +106,17 @@ export const DASHBOARD_JOB_STATUS = {
 	SOURCING: 'sourcing',
 	BALANCE: 'balance',
 	PUBLISHED_ACTIVE: 'published-active',
+};
+
+export const SHARED_OFFERS_ACTIONS = {
+	VIEW_CV: 'view_cv',
+	VIEW_PROFILE: 'view_profile',
+	VIEW_JOB_DETAILS: 'view_job_details',
+	VIEW_EVALUATION_FORM: 'view_evaluation_form',
+	VIEW_UPLOADED_DOCUMENTS: 'view_uploaded_documents',
+	ACCEPT: 'accept',
+	REJECT: 'reject',
+	TEAM_FEEDS: 'team_feeds',
 };
 
 export const APPLICATIONS_SOURCE = {

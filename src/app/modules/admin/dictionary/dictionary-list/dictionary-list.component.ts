@@ -1,5 +1,4 @@
 import { Component, OnInit } from '@angular/core';
-import { FormGroup } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import {
 	DictionaryItemGetModel,
@@ -15,11 +14,12 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import { LeftNavService } from '@shared/components/left-nav/left-nav.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
-import { PaginationService } from '@shared/components/pagination/pagination.service';
+import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { upperCase } from '@shared/utilities/string';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { dictionarySchema } from '../schemas/dictionary-schema';
 
 @Component({
 	selector: 'hyr-dictionary-list',
@@ -34,9 +34,11 @@ export class DictionaryListComponent implements OnInit {
 	category = '';
 	dictionaryItemsList!: CategoryDictionaryItemsGetModel;
 	searchQuery = '';
-	form: FormGroup = new FormGroup({});
 	noResultsFound = false;
 	languages: DictionaryLanguage[] = [];
+	dictionarySchema = dictionarySchema;
+	websiteSettings!: WebsiteSettings;
+	searchInputValue = '';
 
 	constructor(
 		private currentUserService: CurrentUserService,
@@ -45,8 +47,8 @@ export class DictionaryListComponent implements OnInit {
 		private toastService: ToastService,
 		private translateService: TranslateService,
 		private route: ActivatedRoute,
-		private leftNavService: LeftNavService,
 		public paginationService: PaginationService,
+		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 
 	ngOnInit(): void {
@@ -54,24 +56,21 @@ export class DictionaryListComponent implements OnInit {
 		this.canEdit = this.currentUserService.hasPermission(ADMIN_ROLES.DICTIONARY_UPDATE);
 		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.DICTIONARY_DELETE);
 		this.canSync = this.currentUserService.hasPermission(ADMIN_ROLES.DICTIONARY_SYNC);
-
-		this.route.paramMap.subscribe((param: ParamMap) => {
-			this.category = param.get('category') as string;
-			this.form.reset();
-			this.route.queryParamMap.subscribe((params: ParamMap) => {
-				// read selected filter or search query from url if exist
-				const queryParams = this.route.snapshot.queryParams;
-				this.searchQuery = queryParams?.query ? queryParams?.query : '';
-
-				this.paginationService.pagination.page = +(params.get('page') || '1');
-				this.loadDictionaryItems(this.paginationService.pagination.page);
-			});
+		this.route.queryParamMap.subscribe((params: ParamMap) => {
+			// read selected filter or search query from url if exist
+			const queryParams = this.route.snapshot.queryParams;
+			this.searchQuery = queryParams?.term || '';
+			this.category = queryParams?.category || '';
+			this.searchInputValue = queryParams.term || '';
+			this.paginationService.pagination.page = +(params.get('page') || '1');
+			this.loadDictionaryItems(this.paginationService.pagination.page);
 		});
 		this.getAllLanguages();
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 	}
 
 	openCreateDictionaryModal(formValue?: any, dictionaryItem?: DictionaryItemGetModel): void {
-		const modal = this.modalService.open(CreateDictionaryComponent);
+		const modal = this.modalService.open(CreateDictionaryComponent, { size: 'lg' });
 		modal.componentInstance.languages = this.languages;
 		if (formValue) {
 			modal.componentInstance.formValue = formValue;
@@ -97,6 +96,7 @@ export class DictionaryListComponent implements OnInit {
 	openEditDictionaryModal(dictionaryItem: DictionaryItemGetModel): void {
 		const formValue = {
 			key: dictionaryItem.key,
+			category: dictionaryItem.category,
 		};
 		dictionaryItem.value.forEach(langValue => {
 			formValue[langValue.lang._id] = langValue.value;
@@ -107,10 +107,10 @@ export class DictionaryListComponent implements OnInit {
 	createDictionaryItem(formValue: any): void {
 		const requests: Observable<any>[] = [];
 		Object.keys(formValue).forEach(formValueKey => {
-			if (formValueKey !== 'key') {
+			if (formValueKey !== 'key' && formValueKey !== 'category') {
 				const dictionaryEntry: Dictionary = {
 					lang: formValueKey,
-					category: this.category,
+					category: formValue.category,
 					key: formValue.key,
 					value: formValue[formValueKey],
 				};
@@ -120,7 +120,7 @@ export class DictionaryListComponent implements OnInit {
 		combineLatest(requests).subscribe(([]) => {
 			this.toastService.show(
 				this.translateService.instant('settings.dictionary.dictionary_entry_created_successfully'),
-				{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
+				{ classname: 'bg-success text-light' },
 			);
 			this.loadDictionaryItems(this.paginationService.pagination.page);
 			this.refreshTranslations();
@@ -132,7 +132,7 @@ export class DictionaryListComponent implements OnInit {
 		this.languages.forEach(language => {
 			const dictionaryEntry: Dictionary = {
 				lang: language._id,
-				category: this.category,
+				category: dictionaryItem.category,
 				key: dictionaryItem.key,
 				value: formValue[language._id],
 			};
@@ -147,7 +147,7 @@ export class DictionaryListComponent implements OnInit {
 		combineLatest(requests).subscribe(([]) => {
 			this.toastService.show(
 				this.translateService.instant('settings.dictionary.dictionary_entry_updated_successfully'),
-				{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
+				{ classname: 'bg-success text-light' },
 			);
 			this.loadDictionaryItems(this.paginationService.pagination.page);
 			this.refreshTranslations();
@@ -155,10 +155,11 @@ export class DictionaryListComponent implements OnInit {
 	}
 
 	deleteDictionaryItem(dictionaryItem: DictionaryItemGetModel): void {
-		const modal = this.modalService.open(ModalComponent);
+		const modal = this.modalService.open(ModalComponent, { centered: true });
 		modal.componentInstance.body = this.translateService.instant(
 			'settings.dictionary.delete_dictionary_confirmation_body',
 		);
+		modal.componentInstance.header = this.translateService.instant('settings.dropdown_values.delete');
 		modal.result
 			.then(
 				() => {
@@ -170,7 +171,7 @@ export class DictionaryListComponent implements OnInit {
 					combineLatest(requests).subscribe(([]) => {
 						this.toastService.show(
 							this.translateService.instant('settings.dictionary.dictionary_entry_deleted_successfully'),
-							{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
+							{ classname: 'bg-success text-light' },
 						);
 						this.loadDictionaryItems(this.paginationService.pagination.page);
 						this.refreshTranslations();
@@ -184,7 +185,12 @@ export class DictionaryListComponent implements OnInit {
 
 	loadDictionaryItems(page?: number): void {
 		this.dictionaryService
-			.getItemsByCategory(this.category, { sort: 'key:asc', page: page || 1, term: this.searchQuery })
+			.getTranslations({
+				sort: 'category:asc,key:asc',
+				page: page || 1,
+				term: this.searchQuery,
+				category: this.category,
+			})
 			.subscribe(res => {
 				this.dictionaryItemsList = res;
 				this.noResultsFound = !res.docs.length;
@@ -200,11 +206,9 @@ export class DictionaryListComponent implements OnInit {
 		this.dictionaryService.syncTranslations().subscribe(() => {
 			this.toastService.show(
 				this.translateService.instant('settings.dictionary.dictionary_synced_successfully'),
-				{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
+				{ classname: 'bg-success text-light' },
 			);
 			this.refreshTranslations();
-			// let left-nav component reload dictionary categories after sync
-			this.leftNavService.reloadDictionaryCategories();
 			this.loadDictionaryItems();
 		});
 	}

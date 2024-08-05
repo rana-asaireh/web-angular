@@ -23,6 +23,7 @@ import {
 	WILD_SLIDER,
 } from '@shared/constants/inputs';
 import { isNotNullable } from '@shared/utilities/object';
+import { formInputSize } from '@shared/models/form-input.model';
 import { WildSlider } from '@shared/components/form-inputs/components/wild-slider/wild-slider';
 
 @Component({
@@ -38,9 +39,12 @@ export class DynamicInputPainterComponent implements OnChanges {
 	@Input() renderCountryWithCity = true;
 	@Input() translationsPrefix = '';
 	@Input() showComment = true;
+	@Input() isApiCallDisabled = false;
 	// this is used for loading cities and universities when a country is selected
 	@Input() selectedCountry = '';
 	@Input() keyReference: number | undefined;
+	@Input() block = false;
+	@Input() size: formInputSize = 'lg';
 	@Output() dropDownCleared: EventEmitter<any> = new EventEmitter();
 	@Output() dropDownChanged: EventEmitter<any> = new EventEmitter();
 	@Output() dropdownValueAssignedOnLoad = new EventEmitter();
@@ -53,11 +57,14 @@ export class DynamicInputPainterComponent implements OnChanges {
 	@Output() phoneChanged: EventEmitter<any> = new EventEmitter();
 	@Output() sliderRangeChanged: EventEmitter<any> = new EventEmitter();
 	@Output() textBoxChanged: EventEmitter<any> = new EventEmitter();
+	@Output() textBoxInputChanged: EventEmitter<any> = new EventEmitter();
+	@Output() textBoxInputKeypress: EventEmitter<any> = new EventEmitter();
 	@Output() fileUpdated: EventEmitter<any> = new EventEmitter();
 	// TODO:: to be removed "temporary solution for fix block tel # until convert all profile to dynamic"
 	@Input() acceptMultiplePhoneControl = true;
 	@Output() radioChanged: EventEmitter<any> = new EventEmitter();
 	@Output() dropDownSearch: EventEmitter<any> = new EventEmitter();
+	@Output() dropdownScrolledToEnd = new EventEmitter();
 	@Output() valueChanged: EventEmitter<any> = new EventEmitter();
 	inputSchema: InputBase<any> = {
 		config: undefined,
@@ -101,7 +108,6 @@ export class DynamicInputPainterComponent implements OnChanges {
 				},
 				config: {
 					hideTopLabel: true,
-					classes: 'mt-2',
 				},
 			});
 			if (
@@ -131,9 +137,13 @@ export class DynamicInputPainterComponent implements OnChanges {
 							: Array.isArray(this.inputData.answer)
 							? this.inputData.answer[0]
 							: '',
-					placeholder: this.inputData.placeholder ? this.inputData.placeholder : this.inputData.label,
+					placeholder: this.inputData.placeholder
+						? this.inputData.placeholder
+						: this.inputData.config?.translationsPrefix
+						? 'enter'
+						: 'others.enter_v2',
 					config: {
-						isReadOnly: this.disabled,
+						isDisabled: this.disabled,
 						...this.inputData?.config,
 					},
 					type: this.inputData?.validations?.isFloat
@@ -168,7 +178,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 								: this.inputData?.answer?.toString()
 							: '',
 					config: {
-						isReadOnly: this.disabled,
+						isDisabled: this.disabled,
 						mainRadioLabel: this.inputData.label,
 						hideTopLabel: this.inputData?.config?.hideTopLabel,
 						radioListClasses:
@@ -193,10 +203,10 @@ export class DynamicInputPainterComponent implements OnChanges {
 					value: this.inputData.value ? this.inputData.value : false,
 					config: {
 						checkboxListClasses: this.inputData?.config?.vertical ? 'flex-column' : 'flex-row',
-						isReadOnly: this.disabled,
+						isDisabled: this.disabled,
 						checkedValues: this.inputData?.answer,
 						values: this.inputData?.options?.map((option: any) => {
-							const isShown = option?.filterConfig?.isCheckBoxShown;
+							const isShown = option?.schemaConfig?.isCheckBoxShown;
 							return {
 								key: option._id,
 								value: option.option,
@@ -214,7 +224,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 
 				this.addSchemaControl(this.inputData?.options ? 'array' : 'control');
 				if (this.inputData?.answer) {
-					this.inputData?.answer.forEach(optionAnswer => {
+					this.inputData?.answer?.forEach(optionAnswer => {
 						const selectedOption = this.inputData?.options?.find(option => option.option === optionAnswer);
 						if (selectedOption?.with_comment) {
 							this.selectedWithCommentOptions.push(optionAnswer);
@@ -239,10 +249,10 @@ export class DynamicInputPainterComponent implements OnChanges {
 						this.countrySchema = new Dropdown({
 							key: 'countryForCityOrUniversity',
 							label: 'talent_acquisition.country',
-							placeholder: this.inputData.placeholder || '',
+							placeholder: this.inputData.placeholder,
 							value: this.selectedCountry,
 							config: {
-								isReadOnly: this.disabled,
+								isDisabled: this.disabled,
 								isSearchable: true,
 							},
 							validation: {
@@ -254,11 +264,11 @@ export class DynamicInputPainterComponent implements OnChanges {
 				this.inputSchema = new Dropdown({
 					key: this.inputData.key || this.inputData.label,
 					label: this.inputData.label,
-					placeholder: this.inputData.placeholder || '',
+					placeholder: this.inputData.placeholder,
 					value: this.inputData?.config?.multiple || this.inputData.multiple ? this.inputData.answer : answer,
 					config: {
 						multiple: this.inputData.multiple,
-						isReadOnly: this.disabled,
+						isDisabled: this.disabled,
 						isSearchable: true,
 						...this.inputData?.config,
 					},
@@ -281,7 +291,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 				this.inputSchema = new Dropdown({
 					key: this.inputData.key || this.inputData.label,
 					label: this.inputData.label,
-					placeholder: this.inputData.placeholder ? this.inputData.placeholder : this.inputData.label,
+					placeholder: this.inputData.placeholder,
 					value:
 						this.inputData?.answer &&
 						Array.isArray(this.inputData?.answer) &&
@@ -290,7 +300,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 							? this.inputData?.answer?.[0]
 							: this.inputData?.answer,
 					config: {
-						isReadOnly: this.disabled,
+						isDisabled: this.disabled,
 						multiple: this.inputData.multiple,
 						isSearchable: true,
 						addTag: this.inputData.multiple && !this.inputData.config?.disableAddTag,
@@ -326,7 +336,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 							: '',
 					label: this.inputData.label,
 					config: {
-						isReadOnly: this.disabled,
+						isDisabled: this.disabled,
 						accept: this.inputData?.validations?.isIn?.length
 							? this.inputData?.validations?.isIn.join(', ')
 							: 'video/*, image/*, .pdf, .doc, .docx',
@@ -345,9 +355,13 @@ export class DynamicInputPainterComponent implements OnChanges {
 					key: this.inputData.key || this.inputData.label,
 					value: this.generateDateValue(this.inputData.answer),
 					label: this.inputData.label,
-					placeholder: this.inputData.placeholder || this.inputData.label,
+					placeholder: this.inputData.placeholder
+						? this.inputData.placeholder
+						: this.inputData.config?.translationsPrefix
+						? 'select'
+						: 'others.select',
 					config: {
-						isReadOnly: this.disabled,
+						isDisabled: this.disabled,
 						defaultEmpty: this.inputData.config?.defaultEmpty ? this.inputData.config.defaultEmpty : true,
 						...this.inputData?.config,
 					},
@@ -367,7 +381,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 					config: {
 						acceptMultiplePhoneControl: this.acceptMultiplePhoneControl,
 						...this.inputData?.config,
-						isReadOnly: this.disabled,
+						isDisabled: this.disabled,
 					},
 					value: this.inputData.answer
 						? Array.isArray(this.inputData.answer?.[0])
@@ -387,7 +401,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 						required: this.inputData?.validations?.exists,
 					},
 					config: {
-						isReadOnly: this.disabled,
+						isDisabled: this.disabled,
 						setCurrentTimeAsValueForTimePicker: true,
 						...this.inputData?.config,
 					},
@@ -477,6 +491,14 @@ export class DynamicInputPainterComponent implements OnChanges {
 		this.textBoxChanged.emit({ event: $event, input: inputData });
 	}
 
+	textBoxInputUpdated($event: any, inputData: DynamicInput): void {
+		this.textBoxInputChanged.emit({ event: $event, input: inputData });
+	}
+
+	textBoxKeypress($event: any, inputData: DynamicInput): void {
+		this.textBoxInputKeypress.emit({ event: $event, input: inputData });
+	}
+
 	phoneUpdated($event: any, inputData: DynamicInput): void {
 		this.phoneChanged.emit({ event: $event, input: inputData });
 	}
@@ -501,7 +523,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 		if (this.inputData) {
 			this.comment.value = this.inputData.comment;
 			if (this.comment.config) {
-				this.comment.config.isReadOnly = this.disabled;
+				this.comment.config.isDisabled = this.disabled;
 			}
 			this.formGroup.addControl(
 				this.inputData.label + '_comment',

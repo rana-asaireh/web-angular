@@ -2,10 +2,12 @@ import { Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { SalaryRange, SalaryScaleLevel } from '@shared/models/salary-scale.model';
+import { SalaryRange, SalaryRangePayLoad, SalaryScaleLevel } from '@shared/models/salary-scale.model';
 import { SalaryScaleService } from '../../service/salary-scale.service';
 import { SalaryRangeService } from '../salary-range.service';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-submit-salary-range',
@@ -13,30 +15,49 @@ import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 	styleUrls: ['./submit-salary-range.component.scss'],
 })
 export class SubmitSalaryRangeComponent implements OnInit {
-	levels: SalaryScaleLevel[] = [];
+	salaryScaleLevels: SalaryScaleLevel[] = [];
 	loading = false;
 	form: FormGroup = new FormGroup({});
 	modal: NgbActiveModal;
 	salaryRange: SalaryRange | null = null;
-	title!: string;
+	title = '';
+	modalSchema: ModalWrapper = {};
+	currentLang = '';
 
 	constructor(
 		private salaryScaleService: SalaryScaleService,
 		public activeModal: NgbActiveModal,
 		private salaryRangeService: SalaryRangeService,
 		private toastService: ToastService,
+		private currentUserService: CurrentUserService,
 	) {
 		this.modal = activeModal;
 	}
 
 	ngOnInit(): void {
-		this.salaryScaleService.getSalaryScaleLevels().subscribe(result => {
-			this.levels = result;
-		});
+		this.currentLang = this.currentUserService?.getCurrentLanguage()?.toUpperCase();
+		this.getSalaryScaleLevels();
+		this.modalSchema = { title: this.title, submitLabel: 'others.ok' };
 	}
 
 	onFormSubmitted(): void {
 		this.closeModal();
+	}
+
+	getSalaryScaleLevels(): void {
+		this.salaryScaleService.getSalaryScaleLevels().subscribe(result => {
+			this.salaryScaleLevels = result.map(level => {
+				return {
+					...level,
+					units: level.units.map(unit => {
+						return {
+							...unit,
+							name: unit?.translations[this.currentLang]?.name || unit.name,
+						};
+					}),
+				};
+			});
+		});
 	}
 
 	closeModal(): void {
@@ -45,12 +66,12 @@ export class SubmitSalaryRangeComponent implements OnInit {
 			if (!this.form.invalid) {
 				const formData = this.form.value;
 				this.loading = true;
-				const range: SalaryRange = {
-					units: this.levels
-						.map(level => {
-							return formData[this.salaryRangeService.getLevelControlName(level)];
-						})
-						.filter((unit: string) => unit),
+				const units = this.salaryRangeService.getSelectedUnitsFromFormValue({
+					salaryScaleUnitsformGroupValue: formData.units,
+					salaryScaleLevels: this.salaryScaleLevels,
+				});
+				const range: SalaryRangePayLoad = {
+					units,
 					range_from: formData.salaryFrom,
 					range_to: formData.salaryTo,
 				};
@@ -61,7 +82,6 @@ export class SubmitSalaryRangeComponent implements OnInit {
 							this.loading = false;
 							this.toastService.show('settings.offer_settings.salary_scale.range_updated_successfully', {
 								classname: 'bg-success text-light',
-								delay: TOAST_DEFAULT_DELAY,
 							});
 							this.modal.close();
 						},
@@ -75,7 +95,6 @@ export class SubmitSalaryRangeComponent implements OnInit {
 							this.loading = false;
 							this.toastService.show('settings.offer_settings.salary_scale.range_created_successfully', {
 								classname: 'bg-success text-light',
-								delay: TOAST_DEFAULT_DELAY,
 							});
 							this.modal.close();
 						},

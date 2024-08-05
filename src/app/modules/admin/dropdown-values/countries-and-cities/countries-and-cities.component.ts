@@ -11,11 +11,14 @@ import { Observable } from 'rxjs';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { DictionaryService } from '../../dictionary/services/dictionary.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { getPaginationInitials } from '@shared/constants/general';
 import { DROPDOWN_VALUES_SECTION_TYPES, DROPDOWN_VALUES_SECTIONS_ROUTES } from '@shared/constants/inputs';
 import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
-import { PaginationService } from '@shared/components/pagination/pagination.service';
+import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
+import { FormGroup } from '@angular/forms';
+import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { UNIVERSITY_REGEX } from '@shared/constants/regex';
+import { DictionaryLanguage } from '@shared/models/dictionary.model';
 
 @Component({
 	selector: 'hyr-countries-and-cities',
@@ -51,7 +54,10 @@ export class CountriesAndCitiesComponent implements OnInit {
 	canUpdateUniversity = false;
 	canDeleteUniversity = false;
 	filterKey = 'custom_filter';
-	languages: any[] = [];
+	languages: DictionaryLanguage[] = [];
+	sort = '';
+	currentUserLanguage = '';
+
 	constructor(
 		private countriesAndCitiesService: CountriesAndCitiesService,
 		private route: Router,
@@ -63,9 +69,12 @@ export class CountriesAndCitiesComponent implements OnInit {
 		private dictionaryService: DictionaryService,
 		private activatedRoute: ActivatedRoute,
 		public paginationService: PaginationService,
+		private filtersV2Service: FiltersV2Service,
 	) {}
 
 	ngOnInit(): void {
+		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
+		this.sort = `created_at:desc`;
 		this.type = this.route.url.includes(DROPDOWN_VALUES_SECTIONS_ROUTES.JOB_SEEKER)
 			? DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER
 			: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST;
@@ -73,7 +82,7 @@ export class CountriesAndCitiesComponent implements OnInit {
 			// read selected filter or search query from url if exist
 			const queryParams = this.activatedRoute.snapshot.queryParams;
 			this.countriesSelectedFilter = queryParams?.filter || FilterStatusOptions.ACTIVE;
-			this.countrySearchQuery = { status: this.countriesSelectedFilter, name: queryParams?.query };
+			this.countrySearchQuery = { status: this.countriesSelectedFilter, name: this.countrySearchQuery.name };
 
 			this.countriesPagination.page = +(params.get('page') || '1');
 			this.citiesPagination.page =
@@ -109,6 +118,7 @@ export class CountriesAndCitiesComponent implements OnInit {
 					page: this.countriesPagination.page,
 					name: this.countrySearchQuery.name,
 					status: this.countrySearchQuery.status,
+					sort: this.sort,
 				},
 				this.type,
 			)
@@ -126,6 +136,17 @@ export class CountriesAndCitiesComponent implements OnInit {
 					this.loading = false;
 				},
 			);
+	}
+
+	submitCountriesSearch($event: { term: string; status: boolean }): void {
+		if ($event.term !== undefined) {
+			this.countrySearchQuery.name = $event.term;
+		}
+		if ($event.status !== undefined) {
+			this.countrySearchQuery.status = $event.status;
+		}
+		this.countriesPagination.page = 1;
+		this.loadCountries();
 	}
 
 	changeCountriesPage(event: any): void {
@@ -153,6 +174,7 @@ export class CountriesAndCitiesComponent implements OnInit {
 						page: this.citiesPagination.page,
 						name: this.citySearchQuery.name,
 						status: this.citySearchQuery.status,
+						sort: this.sort,
 					},
 					this.selectedCountry?._id,
 					this.type,
@@ -164,6 +186,7 @@ export class CountriesAndCitiesComponent implements OnInit {
 						page: this.citiesPagination.page,
 						name: this.citySearchQuery.name,
 						status: this.citySearchQuery.status,
+						sort: this.sort,
 					},
 					this.type,
 				);
@@ -183,9 +206,14 @@ export class CountriesAndCitiesComponent implements OnInit {
 			);
 		}
 	}
-	submitCitiesSearch(data: { query: any; [key: string]: string }): void {
-		this.citySearchQuery.name = data.query;
-		this.citySearchQuery.status = data[this.filterKey];
+	submitCitiesSearch(data: { term: string; [key: string]: unknown }): void {
+		if (data.term !== undefined) {
+			this.citySearchQuery.name = data.term;
+		}
+		if (data?.[this.filterKey] !== undefined) {
+			this.citySearchQuery.status = data[this.filterKey];
+			this.citiesSelectedFilter = this.citySearchQuery.status;
+		}
 		this.citiesPagination.page = 1;
 		this.loadCountryCities();
 	}
@@ -196,14 +224,24 @@ export class CountriesAndCitiesComponent implements OnInit {
 			let observable: Observable<CountriesList>;
 			if (this.isUniversity) {
 				observable = this.universitiesService.geUniversitiesList(
-					{ page: event, name: this.citySearchQuery.name, status: this.citySearchQuery.status },
+					{
+						page: event,
+						name: this.citySearchQuery.name,
+						status: this.citySearchQuery.status,
+						sort: this.sort,
+					},
 					this.selectedCountry?._id,
 					this.type,
 				);
 			} else {
 				observable = this.countriesAndCitiesService.getCitiesList(
 					this.selectedCountry?._id,
-					{ page: event, name: this.citySearchQuery.name, status: this.citySearchQuery.status },
+					{
+						page: event,
+						name: this.citySearchQuery.name,
+						status: this.citySearchQuery.status,
+						sort: this.sort,
+					},
 					this.type,
 				);
 			}
@@ -224,20 +262,29 @@ export class CountriesAndCitiesComponent implements OnInit {
 	}
 
 	createNewCountry(): void {
-		const translationFields = this.languages?.map((language: any) => {
+		const translationFields = this.languages?.map(language => {
 			return {
 				inputName: language.abbreviation,
+				inputLabel: language.translations?.[this.currentUserLanguage]?.input_label || language.name,
 				inputValue: '',
 			};
 		});
+		const translateTitle = this.translate.instant('settings.dropdown_values.create_new_dropdown_value', {
+			dropdown_value: this.translate.instant('settings.dropdown_values.country'),
+		});
 		this.dropdownValuesPopupService
-			.openCreatePopup(this.translate.instant('settings.dropdown_values.add'), [
-				{
-					inputName: 'translations',
-					inputValue: '',
-					fields: translationFields,
-				},
-			])
+			.openCreatePopup(
+				translateTitle,
+				[
+					{
+						inputName: 'translations',
+						inputValue: '',
+						fields: translationFields,
+					},
+				],
+				undefined,
+				'others.submit',
+			)
 			.result.then(
 				(result: any) => {
 					this.loading = true;
@@ -255,7 +302,6 @@ export class CountriesAndCitiesComponent implements OnInit {
 								this.translate.instant('settings.dropdown_values.created_successfully'),
 								{
 									classname: 'bg-success text-light',
-									delay: TOAST_DEFAULT_DELAY,
 								},
 							);
 							this.loading = false;
@@ -276,6 +322,7 @@ export class CountriesAndCitiesComponent implements OnInit {
 		const translationFields = this.languages?.map((language: any) => {
 			return {
 				inputName: language.abbreviation,
+				inputLabel: language.translations?.[this.currentUserLanguage]?.input_label || language.name,
 				inputValue: item.translations[language.abbreviation][this.type] || '',
 			};
 		});
@@ -304,7 +351,6 @@ export class CountriesAndCitiesComponent implements OnInit {
 									this.translate.instant('settings.dropdown_values.updated_successfully'),
 									{
 										classname: 'bg-success text-light',
-										delay: TOAST_DEFAULT_DELAY,
 									},
 								);
 								this.loading = false;
@@ -330,8 +376,8 @@ export class CountriesAndCitiesComponent implements OnInit {
 		this.dropdownValuesPopupService
 			.openDeleteConfirmation(
 				item[this.type + '_enabled']
-					? this.translate.instant('settings.dropdown_values.are_you_sure_you_want_to_delete')
-					: this.translate.instant('Restore'),
+					? this.translate.instant('settings.dropdown_values.delete')
+					: this.translate.instant('settings.dropdown_values.restore'),
 				item[this.type + '_enabled']
 					? this.translate.instant(deleteMsg)
 					: this.translate.instant('settings.dropdown_values.are_you_sure_you_want_to_restore'),
@@ -348,7 +394,6 @@ export class CountriesAndCitiesComponent implements OnInit {
 										: this.translate.instant('settings.dropdown_values.restored_successfully'),
 									{
 										classname: 'bg-success text-light',
-										delay: TOAST_DEFAULT_DELAY,
 									},
 								);
 								this.selectedCountry = null;
@@ -369,6 +414,7 @@ export class CountriesAndCitiesComponent implements OnInit {
 		const translationFields = this.languages?.map((language: any) => {
 			return {
 				inputName: language.abbreviation,
+				inputLabel: language.translations?.[this.currentUserLanguage]?.input_label || language.name,
 				inputValue: '',
 			};
 		});
@@ -420,7 +466,6 @@ export class CountriesAndCitiesComponent implements OnInit {
 									this.translate.instant('settings.dropdown_values.created_successfully'),
 									{
 										classname: 'bg-success text-light',
-										delay: TOAST_DEFAULT_DELAY,
 									},
 								);
 								this.loading = false;
@@ -442,6 +487,7 @@ export class CountriesAndCitiesComponent implements OnInit {
 		const translationFields = this.languages?.map((language: any) => {
 			return {
 				inputName: language.abbreviation,
+				inputLabel: language.translations?.[this.currentUserLanguage]?.input_label || language.name,
 				inputValue: item.translations[language.abbreviation][this.type] || '',
 			};
 		});
@@ -492,7 +538,6 @@ export class CountriesAndCitiesComponent implements OnInit {
 								this.translate.instant('settings.dropdown_values.updated_successfully'),
 								{
 									classname: 'bg-success text-light',
-									delay: TOAST_DEFAULT_DELAY,
 								},
 							);
 							this.loading = false;
@@ -513,7 +558,9 @@ export class CountriesAndCitiesComponent implements OnInit {
 	onDeleteCity(item: any): void {
 		this.dropdownValuesPopupService
 			.openDeleteConfirmation(
-				item[this.type + '_enabled'] ? this.translate.instant('Delete') : this.translate.instant('Restore'),
+				item[this.type + '_enabled']
+					? this.translate.instant('settings.dropdown_values.delete')
+					: this.translate.instant('settings.dropdown_values.restore'),
 				item[this.type + '_enabled']
 					? this.translate.instant('settings.dropdown_values.are_you_sure_you_want_to_delete')
 					: this.translate.instant('settings.dropdown_values.are_you_sure_you_want_to_restore'),
@@ -542,7 +589,6 @@ export class CountriesAndCitiesComponent implements OnInit {
 									: this.translate.instant('settings.dropdown_values.restored_successfully'),
 								{
 									classname: 'bg-success text-light',
-									delay: TOAST_DEFAULT_DELAY,
 								},
 							);
 							this.loadCountryCities();
@@ -557,5 +603,18 @@ export class CountriesAndCitiesComponent implements OnInit {
 				},
 				() => {},
 			);
+	}
+	reset($event: { event: FormGroup; source: 'country' | 'city' }): void {
+		$event.event.reset();
+		if ($event.source === 'country') {
+			this.filtersV2Service.resetFilters($event.event);
+			this.countrySearchQuery = { status: 'active' };
+			this.countriesSelectedFilter = FilterStatusOptions.ACTIVE;
+			this.submitCountriesSearch({ term: '', status: this.countrySearchQuery.status });
+		} else {
+			this.citySearchQuery = { status: 'active' };
+			this.citiesSelectedFilter = FilterStatusOptions.ACTIVE;
+			this.submitCitiesSearch({ term: '', status: this.citySearchQuery.status });
+		}
 	}
 }

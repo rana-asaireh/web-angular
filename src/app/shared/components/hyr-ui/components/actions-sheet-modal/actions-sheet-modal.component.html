@@ -1,0 +1,20 @@
+<hyr-modal-wrapper [modalSchema]="modalSchema">
+	<ng-template #itemTemplate>
+		<div
+			class="d-flex align-items-center cursor-pointer p-3"
+			[ngClass]="[action.color ? action.color : 'text-color']"
+			*ngFor="let action of actionsList"
+			(click)="actionClickedFunction(action)"
+		>
+			<i
+				[ngClass]="[
+					action.icon,
+					action.color ? action.color : 'text-color',
+					action.rotateIcon ? 'rotate-180' : ''
+				]"
+				class="mr-3 fs-17"
+			></i>
+			<span class="fs-15">{{ action.label | translate }}</span>
+		</div>
+	</ng-template>
+</hyr-modal-wrapper>

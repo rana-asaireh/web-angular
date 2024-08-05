@@ -1,0 +1,132 @@
+@import 'variables.scss';
+.heading-color {
+	color: var(--heading) !important;
+}
+.text-primary {
+	color: var(--primary) !important;
+	&-hover {
+		&:hover {
+			@extend .text-primary;
+		}
+	}
+}
+.text-warning {
+	color: var(--warning) !important;
+}
+.text-success {
+	color: var(--success) !important;
+}
+.text-dark {
+	color: var(--dark) !important;
+}
+.text-danger {
+	color: var(--danger) !important;
+}
+.text-info {
+	color: var(--blue) !important;
+}
+.text-gray-light2 {
+	color: $gray-light2 !important;
+}
+.text-gray {
+	color: $text-color !important;
+}
+
+.text-wrap {
+	line-break: anywhere;
+}
+.text-underlined {
+	text-decoration: underline !important;
+	text-underline-position: under;
+}
+.text-black {
+	color: $black !important;
+}
+
+.line-break-auto {
+	line-break: auto;
+}
+
+.text-heading {
+	color: var(--headings) !important;
+}
+
+.text-color {
+	color: var(--body-color) !important;
+}
+.text-decoration-none {
+	text-decoration: none !important;
+}
+
+@mixin text-truncate-one-line {
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 1;
+	overflow: hidden;
+}
+
+.text-truncate-one-line {
+	@include text-truncate-one-line;
+}
+
+@mixin text-truncate {
+	white-space: nowrap;
+	text-overflow: ellipsis;
+	overflow: hidden;
+}
+
+@mixin table-truncate-cell {
+	@include text-truncate;
+	max-width: 1px;
+}
+
+.table-truncate-cell {
+	@include table-truncate-cell;
+}
+
+@each $name, $value in $break-points {
+	@media (min-width: $value) {
+		.text-#{$name}-truncate {
+			@include text-truncate;
+			white-space-collapse: collapse;
+			//text-wrap: nowrap;
+		}
+
+		.text-truncate-#{$name}-one-line {
+			@include text-truncate-one-line;
+		}
+
+		.table-truncate-cell-#{$name} {
+			@include table-truncate-cell;
+		}
+	}
+}
+
+.word-break-all {
+	word-break: break-all;
+}
+.break-word {
+	word-break: break-word;
+}
+.marker {
+	background-color: yellow;
+}
+.text-blue {
+	color: var(--blue);
+}
+.text-transform-none {
+	text-transform: none !important;
+}
+.flex-truncate {
+	min-width: 0;
+}
+.text-purple {
+	color: $purple;
+}
+
+.text-ltr {
+	direction: ltr !important;
+}
+.text-darker-green {
+	color: $darker-green;
+}

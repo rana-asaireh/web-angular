@@ -32,7 +32,7 @@ export class OfferRequisitionSubmitFormComponent implements OnInit {
 			required: true,
 		},
 		config: {
-			isReadOnly: true,
+			isDisabled: true,
 		},
 	});
 
@@ -40,7 +40,7 @@ export class OfferRequisitionSubmitFormComponent implements OnInit {
 		key: 'approvers',
 		label: '',
 		value: '',
-		placeholder: '',
+		placeholder: 'others.select',
 		validation: {
 			required: true,
 		},

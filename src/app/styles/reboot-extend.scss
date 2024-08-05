@@ -12,27 +12,16 @@ body {
 	max-width: 340px;
 	overflow-x: auto;
 }
-
-.btn {
-	line-height: 1.4 !important;
-}
-
-#modal-title {
-	white-space: normal !important;
-}
-
-// fix button style in safari
-button,
-[type='button'],
-[type='reset'],
-[type='submit'] {
-	-webkit-appearance: none !important;
-	-moz-appearance: none !important;
-	appearance: none !important;
-}
-ngb-modal-backdrop {
-	z-index: 1050 !important;
-}
 .visually-hidden {
 	display: none;
+}
+
+[dir='ltr'] {
+	html,
+	body {
+		line-height: normal !important;
+		p {
+			line-height: 1.25;
+		}
+	}
 }

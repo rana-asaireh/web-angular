@@ -1,0 +1,89 @@
+@import 'src/app/styles/variables.scss';
+
+.steps {
+	width: 172px;
+	height: 63px;
+	outline: 1px solid $gray-light;
+	background-color: $light-bg3;
+}
+.first-step {
+	border-radius: $border-radius-md 0 0 $border-radius-md;
+}
+
+.triangle {
+	// using clip-path
+	height: 18px;
+	width: 18px;
+	background-color: inherit;
+	right: -5%;
+	transform: rotate(-45deg);
+	border-radius: 0;
+	z-index: 10;
+	border-width: 0 1px 1px 0;
+	border-style: solid;
+	border-color: #e5e5e5;
+}
+.first-step.last-step {
+	border-radius: $border-radius-md;
+}
+.last-step {
+	border-radius: 0 $border-radius-md $border-radius-md 0;
+	.triangle {
+		display: none;
+	}
+}
+
+@media (max-width: $xl) {
+	.last-step {
+		border-radius: 0 0 $border-radius-md $border-radius-md;
+	}
+	.first-step {
+		border-radius: $border-radius-md $border-radius-md 0 0;
+	}
+	.first-step.last-step {
+		border-radius: $border-radius-md;
+	}
+}
+:host-context([dir='rtl']) {
+	.first-step.last-step {
+		border-radius: $border-radius-md;
+	}
+	@media (min-width: $xl) {
+		.triangle {
+			right: inherit;
+			left: -5%;
+			transform: rotate(135deg);
+		}
+		.first-step {
+			border-radius: 0 $border-radius-md $border-radius-md 0;
+		}
+		.last-step {
+			border-radius: $border-radius-md 0 0 $border-radius-md;
+		}
+	}
+	@media (max-width: $md) {
+		.triangle {
+			right: 45%;
+			bottom: -9px;
+		}
+		.last-step {
+			border-radius: 0 0 $border-radius-md $border-radius-md;
+		}
+		.first-step {
+			border-radius: $border-radius-md $border-radius-md 0 0;
+		}
+	}
+}
+
+@media (max-width: $xl) {
+	.steps {
+		width: 100%;
+		margin-bottom: 0;
+	}
+
+	.triangle {
+		right: 45%;
+		bottom: -9px;
+		border-width: 0 0 1px 1px;
+	}
+}

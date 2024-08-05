@@ -5,8 +5,9 @@ import { FormGroup } from '@angular/forms';
 import { InputBuilderService } from '../input-builder.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
 	selector: 'hyr-input-builder-modal',
@@ -35,7 +36,7 @@ export class InputBuilderModalComponent implements OnInit {
 	@Input() disableOnEdit = false;
 	@Output() formSubmitted = new EventEmitter<any>();
 	formGroup: FormGroup = new FormGroup({});
-
+	modalSchema!: ModalWrapper;
 	constructor(
 		public activeModal: NgbActiveModal,
 		private inputBuilderService: InputBuilderService,
@@ -47,6 +48,12 @@ export class InputBuilderModalComponent implements OnInit {
 		if (this.inputData && this.inputData.label) {
 			this.action = 'update';
 		}
+
+		this.modalSchema = {
+			title:
+				this.action === 'create' ? 'settings.form_builder.add_new_input' : 'settings.form_builder.update_input',
+			submitLabel: this.action === 'create' ? 'others.create' : 'others.update',
+		};
 	}
 
 	submitInput(): void {
@@ -67,7 +74,6 @@ export class InputBuilderModalComponent implements OnInit {
 				this.translate.instant('settings.form_builder.please_make_sure_all_dependencies_are_valid'),
 				{
 					classname: 'bg-danger text-light',
-					delay: TOAST_DEFAULT_DELAY,
 				},
 			);
 		}

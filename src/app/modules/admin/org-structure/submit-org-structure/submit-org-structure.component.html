@@ -1,12 +1,14 @@
-<div class="h-100 light-shadow bg-white d-flex flex-column">
-	<header class="page-head">
+<div class="h-100 light-shadow d-flex flex-column">
+	<header class="page-head d-flex gap-1 fs-20 pt-3 pb-2 justify-content-between align-items-center">
 		<h2 class="fs-20 text-headings mb-2 mb-md-0" *ngIf="action === 'create'">
 			{{ 'settings.org_structure.create_new_org_structure' | translate }}
 		</h2>
 		<h2 class="fs-20 text-headings mb-2 mb-md-0" *ngIf="action === 'update'">
 			{{ 'settings.org_structure.update_org_structure' | translate }}
 		</h2>
+		<hyr-back></hyr-back>
 	</header>
+
 	<hyr-submit-org-structure-form
 		*ngIf="selectedLanguage"
 		(formSubmitted)="submitOrgStructureForm($event)"

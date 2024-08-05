@@ -1,6 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { ActivatedRoute, ParamMap } from '@angular/router';
-import { PaginationService } from '@shared/components/pagination/pagination.service';
+import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { USER_TYPES } from '@shared/constants/users';
 import { AgencyCandidates } from '@shared/models/applicant';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';

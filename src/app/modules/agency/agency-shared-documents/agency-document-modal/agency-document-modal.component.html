@@ -1,38 +1,27 @@
-<div class="modal-header">
-	<h6 class="modal-title w-100 fs-20 font-weight-bold gray-text-600 mb-3 text-center">
-		{{ (document?._id ? 'agency.documents.update_document' : 'agency.documents.upload_document') | translate }}
-	</h6>
-</div>
-<div class="modal-body">
-	<form [formGroup]="formGroup">
-		<div class="my-1 row" *ngIf="!document?._id">
-			<hyr-form-input
-				class="w-100"
-				[input]="documentUpload"
-				[form]="formGroup"
-				(fileUpdated)="fileUpdated()"
-				(fileRemoved)="fileRemoved()"
-				(uploadStarted)="uploadStarted()"
-			>
-			</hyr-form-input>
-		</div>
-		<div class="my-1 row">
-			<hyr-form-input class="w-100" [input]="documentName" [form]="formGroup"> </hyr-form-input>
-		</div>
-		<div class="my-1 row">
+<hyr-modal-wrapper
+	[modalSchema]="modalSchema"
+	(submitClicked)="createOrUpdateDocument()"
+	[submitButtonIsDisabled]="uploadInProgress"
+	[isLoading]="this.isSubmitButtonDisabled || uploadInProgress"
+>
+	">
+	<ng-template #itemTemplate>
+		<form [formGroup]="formGroup">
+			<div class="mx-1 mb-3" *ngIf="!document?._id">
+				<hyr-form-input
+					class="w-100"
+					[input]="documentUpload"
+					[form]="formGroup"
+					(fileUpdated)="fileUpdated()"
+					(fileRemoved)="fileRemoved()"
+					(uploadStarted)="uploadStarted()"
+				>
+				</hyr-form-input>
+			</div>
+			<div class="mb-3">
+				<hyr-form-input class="w-100" [input]="documentName" [form]="formGroup"> </hyr-form-input>
+			</div>
 			<hyr-form-input class="w-100" [input]="documentDescription" [form]="formGroup"> </hyr-form-input>
-		</div>
-	</form>
-</div>
-<div class="modal-footer d-flex justify-content-center">
-	<hyr-button (clicked)="activeModal.dismiss()" type="button" classes="btn-outline-primary" label="others.cancel">
-	</hyr-button>
-	<hyr-button
-		(clicked)="createOrUpdateDocument()"
-		type="button"
-		[disabled]="loading || uploadInProgress"
-		classes="btn-primary"
-		label="others.save"
-	>
-	</hyr-button>
-</div>
+		</form>
+	</ng-template>
+</hyr-modal-wrapper>

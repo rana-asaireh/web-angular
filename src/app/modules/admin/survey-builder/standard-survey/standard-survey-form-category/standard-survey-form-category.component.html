@@ -1,10 +1,10 @@
-<div class="mb-4 border-bottom pb-4 evaluation-category">
-	<div class="d-flex evaluation-category-header">
+<div class="mb-4 border-bottom pb-4 evaluation-category text-left">
+	<div class="d-flex align-items-center evaluation-category-header">
 		<div class="d-flex justify-content-center align-items-center category-header">
 			<h4 class="my-2 category-name">{{ category.name }}</h4>
 		</div>
-		<div class="d-none criteria-header">
-			<p *ngFor="let criteria of markingCriteria">
+		<div class="d-none criteria-header align-items-center">
+			<p *ngFor="let criteria of markingCriteria" class="m-0">
 				{{ criteria.name }}
 			</p>
 		</div>

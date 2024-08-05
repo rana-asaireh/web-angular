@@ -1,27 +1,17 @@
-<div class="page-head py-2 mb-2">
-	<h2 class="fs-18 mb-0">
-		<ng-container *ngIf="suggestedJob === JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION">
-			{{ id ? ('man_power_plan.edit_job' | translate) : ('man_power_plan.add_new_job' | translate) }}
-		</ng-container>
-		<ng-container *ngIf="suggestedJob !== JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION">
-			{{ id ? ('man_power_plan.convert_suggested_job' | translate) : ('man_power_plan.suggest_job' | translate) }}
-		</ng-container>
-	</h2>
-	<hyr-button
-		type="button"
-		classes="btn-primary btn-sm mt-3 mt-md-0"
-		label="talent_acquisition.back"
-		(clicked)="goBack()"
+<div class="d-flex justify-content-between mb-3 align-items-center">
+	<span
+		class="text-capitalize font-weight-bolder fs-18"
+		*ngIf="suggestedJob === JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION"
 	>
-	</hyr-button>
-</div>
-
-<div class="languages-tabs-container p-2 mb-2">
-	<hyr-languages-tabs
-		(changeLanguage)="changeLanguage($event)"
-		[selectedLanguage]="selectedLanguage"
-		[isLoading]="isLoading"
-	></hyr-languages-tabs>
+		{{ id ? ('man_power_plan.update_job' | translate) : ('man_power_plan.create_new_job' | translate) }}
+	</span>
+	<span
+		class="text-capitalize font-weight-bolder fs-18"
+		*ngIf="suggestedJob !== JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION"
+	>
+		{{ id ? ('man_power_plan.convert_suggested_job' | translate) : ('man_power_plan.suggest_job' | translate) }}
+	</span>
+	<hyr-back></hyr-back>
 </div>
 
 <hyr-job-submit-form
@@ -49,6 +39,7 @@
 	[canEditOnPublish]="canEditOnPublish"
 	[languagesKnownData]="languagesKnownData"
 	[isPublish]="isPublish"
+	(changeLanguage)="changeLanguage($event)"
 	(isFullDetailsChanged)="isFullDetailsChanged($event)"
 	(updateOrgStructureList)="updateOrgStructureList($event)"
 	(isFormDisabled)="formDisabled($event)"
@@ -58,6 +49,8 @@
 	(extraFieldUploadStarted)="inProgressFileUploads = inProgressFileUploads + 1"
 	(extraFieldUploadEnded)="inProgressFileUploads = inProgressFileUploads - 1"
 	[selectedInviewsData]="selectedInviewsData"
+	[isLoading]="isLoading"
+	[visibilityFormStatus]="visibilityFormStatus"
 ></hyr-job-submit-form>
 
 <hyr-job-post-translation-fields
@@ -67,24 +60,24 @@
 	[isDisabled]="isDisabled"
 	[canEditOnPublish]="canEditOnPublish"
 	[isPublish]="isPublish"
+	[selectedLanguage]="selectedLanguage"
+	(changeLanguage)="changeLanguage($event)"
+	[isLoading]="isLoading"
+	[visibilityFormStatus]="visibilityFormStatus"
 ></hyr-job-post-translation-fields>
 
-<div
-	class="d-flex flex-column flex-md-row justify-content-md-end bg-white primary-border primary-radius light-shadow mt-3 p-4"
-	*ngIf="!hideSaveButton && defaultLanguage === selectedLanguage"
->
+<div class="d-flex justify-content-end w-100 mt-4 pb-3" *ngIf="!hideSaveButton && defaultLanguage === selectedLanguage">
 	<hyr-button
-		*ngIf="!isFullDetails"
-		classes="fs-17 light-shadow primary-radius primary-border primary-text font-weight-bold mw-sm-100 mx-0 mx-md-3 mb-3 mb-md-0"
+		*ngIf="!isFullDetails && haveOtherThanBasicKeys"
+		type="btn-secondary"
 		label="man_power_plan.show_full_form_details"
-		icon="add"
 		id="full-details"
 		(clicked)="seeFullDetails()"
+		size="btn-lg"
+		class="mr-2"
 	></hyr-button>
 	<hyr-button
 		*ngIf="!isCopy && !hideSaveButton && suggestedJob === JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION"
-		type="button"
-		classes="btn-primary mw-sm-100 font-weight-bold fs-17 px-5"
 		(clicked)="checkForCommentAndSubmitJobForm()"
 		[label]="
 			requestJob
@@ -95,15 +88,16 @@
 		"
 		[loading]="loading"
 		[disabled]="loading"
+		size="btn-lg"
 	>
 	</hyr-button>
 	<hyr-button
 		*ngIf="isCopy"
-		classes="btn-primary fs-17 light-shadow primary-radius primary-border primary-text font-weight-bold mw-sm-100 mx-0 mx-md-3 mb-3 mb-md-0"
 		label="man_power_plan.copy_job_button"
 		icon="content_copy"
 		(clicked)="submitJobForm()"
 		[disabled]="loading"
+		size="btn-lg"
 	></hyr-button>
 	<hyr-button
 		*ngIf="suggestedJob !== JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION"
@@ -116,5 +110,6 @@
 		(clicked)="submitJobForm()"
 		icon="add"
 		[disabled]="loading"
+		size="btn-lg"
 	></hyr-button>
 </div>

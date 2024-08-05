@@ -1,76 +1,97 @@
-<ul class="list-unstyled">
+<ul class="list-unstyled tree pr-3">
 	<ng-container *ngTemplateOutlet="recursiveListTmpl; context: { list: itemsList }"></ng-container>
 </ul>
 
 <ng-template #recursiveListTmpl let-list="list">
 	<li
-		*ngFor="let listItem of list"
-		class="d-flex flex-column my-3"
+		*ngFor="let listItem of list; let index = index"
+		class="d-flex flex-column position-relative"
 		[ngClass]="'_' + listItem._id"
 		(mouseover)="activateItemsRoute('._' + listItem._id)"
 		(mouseout)="unActivateItemsRoute('._' + listItem._id)"
 	>
-		<div class="d-lg-flex">
-			<hyr-button
-				[icon]="listItem.children?.length ? 'remove' : 'add'"
-				classes="btn-outline-primary"
-				(click)="toggleItem($event, listItem)"
-				[ngClass]="listItem.number_of_children ? 'visible d-block mr-2' : 'invisible d-none'"
-			></hyr-button>
-			<div class="d-md-flex flex-md-column item-container p-3 mr-lg-3 primary-radius">
-				<div class="d-md-flex justify-content-md-between w-100 mb-3">
-					<label class="fs-14 font-weight-bold text-primary">
+		<div
+			class="d-lg-flex position-relative py-2"
+			[ngClass]="[listItem.number_of_children && listItem.children?.length ? 'has-children' : '']"
+		>
+			<div
+				class="position-relative pb-2 pb-lg-0"
+				*ngIf="listItem.number_of_children"
+				[ngClass]="listItem.children?.length ? 'pr-lg-4 pl-0' : ''"
+			>
+				<hyr-button
+					[icon]="listItem.children?.length ? 'ri-subtract-line' : 'ri-add-line'"
+					(click)="toggleItem($event, listItem)"
+					[ngClass]="[
+						listItem.number_of_children ? 'visible mr-lg-2 collapse-button' : 'invisible d-none',
+						!listItem.children?.length ? 'ml-lg-n4' : ''
+					]"
+					[type]="listItem.children?.length ? 'btn-outline-primary' : 'btn-primary'"
+				>
+				</hyr-button>
+			</div>
+			<div class="d-flex flex-column item-container text-left p-3 w-100 rounded-lg">
+				<div class="d-flex justify-content-between w-100 mb-3 mb-md-0">
+					<label class="fs-14 font-weight-bold text-primary text-left">
 						{{ listItem.name }}
 					</label>
-					<div class="d-flex">
+					<div class="d-flex gap-1">
 						<hyr-button
-							icon="delete"
-							classes="bg-white primary-border mx-2 text-danger"
+							type="btn-outline-danger"
+							icon="ri-delete-bin-line"
+							size="btn-sm"
 							(clicked)="deleteBtnClicked.emit(listItem)"
 						></hyr-button>
 						<hyr-button
-							icon="edit"
-							classes="btn bg-white primary-border text-primary"
+							type="btn-outline-dark"
+							icon="ri-pencil-fill"
+							size="btn-sm"
 							(clicked)="editBtnClicked.emit(listItem)"
 						></hyr-button>
 					</div>
 				</div>
-				<label class="d-flex flex-wrap justify-content-between fs-14 mb-2">
+				<label class="d-flex flex-wrap flex-column fs-14 gap-1 row-gap-1">
 					<span class="text-capitalize text-headings">{{
 						'settings.org_structure.hiring_managers' | translate
 					}}</span>
 					<ng-container *ngIf="listItem.hiring_managers.length">
-						<span
-							class="d-inline-block fs-12 badge-pill bg-white py-1 px-2 ml-1 primary-border"
-							*ngFor="let employee of listItem.hiring_managers"
-						>
-							{{ employee.full_name }}
-						</span>
+						<hyr-name-container
+							[names]="getHiringApproversNames(listItem.hiring_managers)"
+							curveType="rounded"
+							textColor="text-color"
+							background="bg-gray-700-light"
+							size="fs-14"
+						></hyr-name-container>
 					</ng-container>
-					<span class="fs-12" *ngIf="!listItem.hiring_managers.length">
+					<span class="fs-14" *ngIf="!listItem.hiring_managers.length">
 						{{ 'settings.org_structure.no_hiring_managers' | translate }}
 					</span>
 				</label>
-				<label class="d-flex justify-content-between fs-14 m-0">
+				<label class="d-flex flex-wrap flex-column fs-14 m-0 gap-1 row-gap-1">
 					<span class="text-capitalize text-headings">
 						{{ 'settings.org_structure.approvers' | translate }}
 					</span>
 					<ng-container *ngIf="listItem.approvers.length">
-						<span
-							class="d-inline-block fs-12 badge-pill bg-white py-1 px-2 ml-1 mb-2 primary-border"
-							*ngFor="let employee of listItem.approvers"
-						>
-							{{ employee.full_name }}
-						</span>
+						<hyr-name-container
+							[names]="getHiringApproversNames(listItem.approvers)"
+							curveType="rounded"
+							background="bg-gray-700-light"
+							textColor="text-color"
+							size="fs-14"
+						></hyr-name-container>
 					</ng-container>
-					<span class="fs-12" *ngIf="!listItem.approvers.length">
+					<span class="fs-14" *ngIf="!listItem.approvers.length">
 						{{ 'settings.org_structure.no_approvers' | translate }}
 					</span>
 				</label>
 			</div>
 		</div>
 
-		<ul class="mx-lg-5 px-0 px-lg-2 pl-lg-4" *ngIf="listItem.children?.length > 0">
+		<ul
+			class="
+		"
+			*ngIf="listItem.children?.length"
+		>
 			<ng-container *ngTemplateOutlet="recursiveListTmpl; context: { list: listItem.children }"></ng-container>
 		</ul>
 	</li>

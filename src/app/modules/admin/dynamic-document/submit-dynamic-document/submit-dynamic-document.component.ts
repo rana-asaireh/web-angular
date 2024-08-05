@@ -8,7 +8,6 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { DynamicDocument, DynamicDocumentVariable } from '@shared/models/dynamic-document.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { DynamicDocumentService } from '../dynamic-document.service';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-submit-dynamic-document',
@@ -24,6 +23,7 @@ export class SubmitDynamicDocumentComponent implements OnInit {
 	name: InputBase<string> = new TextBox({
 		key: 'name',
 		label: 'settings.dynamic_document.name',
+		placeholder: 'others.enter_v2',
 		validation: {
 			required: true,
 		},
@@ -85,7 +85,6 @@ export class SubmitDynamicDocumentComponent implements OnInit {
 						),
 						{
 							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
 						},
 					);
 					this.isLoading = false;
@@ -104,7 +103,6 @@ export class SubmitDynamicDocumentComponent implements OnInit {
 						),
 						{
 							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
 						},
 					);
 					this.isLoading = false;

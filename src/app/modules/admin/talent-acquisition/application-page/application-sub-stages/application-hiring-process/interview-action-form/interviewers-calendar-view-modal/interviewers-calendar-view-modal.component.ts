@@ -6,6 +6,7 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { CALENDAR_EVENTS_COLORS } from '@shared/constants/general';
 import { LANGUAGE } from '@shared/constants/website-settings';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { UserEvent, UserEventCalendar } from '@shared/models/user.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import spacetime from 'spacetime';
@@ -24,6 +25,7 @@ export class InterviewersCalendarViewModalComponent implements OnInit {
 	startDate!: Date;
 	endDate!: Date;
 	loading = false;
+	modalSchema: ModalWrapper = { title: 'talent_acquisition.schedule', isSubmitButtonShown: false };
 
 	constructor(
 		public modal: NgbActiveModal,

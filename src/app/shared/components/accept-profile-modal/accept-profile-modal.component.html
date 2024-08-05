@@ -1,77 +1,55 @@
-<div class="modal-header">
-	<h6 class="modal-title w-100 fs-15 font-weight-bold gray-text-600 mb-3 text-center">
-		{{
-			(!fromCandidateSite ? 'talent_acquisition.accept_profile' : 'talent_acquisition.reschedule_interview')
-				| translate
-		}}
-	</h6>
-</div>
-<div class="modal-body">
-	<div class="form-group">
-		<hyr-dynamic-input-painter
-			*ngIf="comment"
-			[inputData]="comment"
-			[formGroup]="formGroup"
-		></hyr-dynamic-input-painter>
-		<ng-container *ngIf="websiteSettings.suggest_interview_date || fromCandidateSite">
-			<div
-				*ngFor="let suggestDate of suggestedDates?.controls; let index = index"
-				class="d-flex flex-column mt-2 border-bottom"
-			>
-				<div class="position-absolute remove-btn z-index-1">
+<hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="confirmClicked()">
+	<ng-template #itemTemplate>
+		<div class="form-group">
+			<hyr-dynamic-input-painter
+				*ngIf="comment"
+				[inputData]="comment"
+				[formGroup]="formGroup"
+			></hyr-dynamic-input-painter>
+			<ng-container *ngIf="websiteSettings.suggest_interview_date || fromCandidateSite">
+				<div *ngFor="let suggestDate of suggestedDates?.controls; let index = index">
+					<hr class="mt-4 mx-n4" />
+					<div class="d-flex flex-column">
+						<div class="position-absolute remove-btn z-index-1">
+							<hyr-button
+								type="btn-outline-danger"
+								size="btn-sm"
+								icon="ri-delete-bin-fill"
+								(clicked)="removeFormGroup(index)"
+								*ngIf="suggestedDates.length !== 1"
+							></hyr-button>
+						</div>
+						<div class="mt-2 w-100">
+							<hyr-dynamic-input-painter
+								[inputData]="date"
+								[formGroup]="$any(suggestDate)"
+								(dropDownChanged)="removeFormGroup(index)"
+							></hyr-dynamic-input-painter>
+						</div>
+						<div class="my-3">
+							<hyr-dynamic-input-painter
+								[inputData]="time"
+								[formGroup]="$any(suggestDate)"
+							></hyr-dynamic-input-painter>
+						</div>
+					</div>
+				</div>
+				<div class="mt-3" *ngIf="suggestedDates.length">
+					<hyr-dynamic-input-painter
+						*ngIf="timeZone"
+						[inputData]="timeZone"
+						[formGroup]="formGroup"
+					></hyr-dynamic-input-painter>
+				</div>
+				<div class="d-flex mt-2">
 					<hyr-button
-						type="button"
-						icon="close"
-						classes="text-danger px-1"
-						(clicked)="removeFormGroup(index)"
-						*ngIf="suggestedDates.length !== 1"
+						type="btn-secondary"
+						icon="ri-add-fill"
+						label="talent_acquisition.suggest_interview_date"
+						(clicked)="addNewDate()"
 					></hyr-button>
 				</div>
-				<div class="mt-2 w-100">
-					<hyr-dynamic-input-painter
-						[inputData]="date"
-						[formGroup]="$any(suggestDate)"
-						(dropDownChanged)="removeFormGroup(index)"
-					></hyr-dynamic-input-painter>
-				</div>
-				<div class="my-3">
-					<hyr-dynamic-input-painter
-						[inputData]="time"
-						[formGroup]="$any(suggestDate)"
-					></hyr-dynamic-input-painter>
-				</div>
-			</div>
-			<div class="mt-3" *ngIf="suggestedDates.length">
-				<hyr-dynamic-input-painter
-					*ngIf="timeZone"
-					[inputData]="timeZone"
-					[formGroup]="formGroup"
-				></hyr-dynamic-input-painter>
-			</div>
-			<div class="d-flex mt-2">
-				<hyr-button
-					type="button"
-					icon="add"
-					label="talent_acquisition.suggest_interview_date"
-					classes="btn-primary btn-sm"
-					(clicked)="addNewDate()"
-				></hyr-button>
-			</div>
-		</ng-container>
-	</div>
-</div>
-
-<div class="modal-footer d-flex justify-content-center">
-	<hyr-button
-		type="button"
-		classes="btn-outline-primary"
-		label="talent_acquisition.cancel"
-		(clicked)="closeClicked()"
-	></hyr-button>
-	<hyr-button
-		type="button"
-		classes="btn-primary"
-		[label]="!fromCandidateSite ? 'talent_acquisition.save' : 'talent_acquisition.request'"
-		(clicked)="confirmClicked()"
-	></hyr-button>
-</div>
+			</ng-container>
+		</div>
+	</ng-template>
+</hyr-modal-wrapper>

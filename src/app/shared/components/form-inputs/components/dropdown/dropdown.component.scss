@@ -1,40 +1,163 @@
-.select-menu {
-	min-width: 200px;
+@import 'src/app/styles/variables.scss';
+
+.select-input-md {
+	min-height: $input-md;
+	line-height: $line-height-lg;
+	::ng-deep {
+		.ng-select-container {
+			height: $input-md;
+		}
+	}
 }
 
-.dropdown-loader {
-	color: #333;
-	border-radius: 4px;
-	border: 1px solid #ccc;
-	height: 40px;
+.select-input-lg {
+	min-height: $input-lg;
+	font-size: 1rem;
+	line-height: $line-height-lg;
+	::ng-deep {
+		.ng-select-container {
+			height: $input-lg;
+		}
+		.ng-dropdown-panel {
+			border-radius: $border-radius-lg !important;
+		}
+	}
+}
+.select-input-sm {
+	min-height: $input-sm;
+	font-size: $font-size-sm;
+	line-height: $line-height-lg;
+	::ng-deep {
+		.ng-select-container {
+			height: $input-sm;
+		}
+		.ng-dropdown-panel {
+			border-radius: $border-radius-sm !important;
+		}
+	}
 }
 
-::ng-deep .ng-select.ng-select-single .ng-select-container .ng-value-container .ng-input {
-	top: initial !important;
+.input-group-append {
+	right: 0;
+	font-size: $font-size-md;
+	color: $text-color;
+	width: 2rem;
 }
-::ng-deep .ng-select.ng-select-single .ng-select-container {
-	height: 40px !important;
+
+.ri-search-2-line {
+	opacity: 0.3;
 }
 
 ::ng-deep {
-	.ng-select .ng-arrow-wrapper .ng-arrow {
-		display: none !important;
-	}
+	.select-input {
+		.text-wrap {
+			font-size: $font-size-base;
+			font-weight: $font-weight-normal;
+		}
+		.is-invalid {
+			border-color: $danger-color !important;
+		}
 
-	.ng-select span.ng-arrow-wrapper:before {
-		content: '\e5cf';
-		display: inline-block;
-		font: normal normal normal 14px/2 Material Icons;
-		font-size: inherit;
-		text-rendering: auto;
+		.is-untouched {
+			border: $border-width solid $border-color !important;
+		}
+
+		.ng-dropdown-header {
+			padding: 0.625rem !important;
+			border-bottom: 0 !important;
+		}
+		.ng-placeholder {
+			color: $text-color !important;
+			opacity: 0.4;
+		}
+		.ng-select-container {
+			border-radius: $border-radius-md !important;
+		}
+		.ng-dropdown-panel {
+			margin-top: 0.25rem !important;
+			border: $border-width solid $border-color !important;
+			border-radius: $border-radius-md !important;
+			box-shadow: $box-shadow-lg !important;
+			padding: 3px 0 3px 0 !important;
+		}
+		.ng-option.ng-option-selected {
+			background-color: rgba($light-bg2, 0.19) !important;
+			line-height: $line-height-lg !important;
+		}
+		.ng-option-marked {
+			background-color: rgba($light-bg2, 0.19) !important;
+		}
+		.ng-clear {
+			font-weight: $font-weight-normal !important;
+			margin-right: 8px !important;
+		}
+
+		//tag style
+		&.ng-select.ng-select-multiple .ng-select-container .ng-value-container .ng-value {
+			background: var(--primary-100);
+			border-radius: $border-radius-sm !important;
+			color: var(--primary);
+		}
+		.ng-select.ng-select-multiple .ng-select-container .ng-value-container .text-wrap {
+			font-weight: $font-weight-normal;
+			font-size: $font-size-xs;
+			line-height: 9px;
+			color: var(--primary);
+		}
+		.ng-value-icon {
+			border-right: 0 !important;
+			color: var(--primary);
+		}
+		.ng-clear-wrapper {
+			width: 25px !important;
+			color: $heading-color !important;
+			font-weight: $font-weight-bold !important;
+			display: flex !important;
+			justify-content: center !important;
+			align-items: center !important;
+		}
+		&.ng-invalid.ng-touched {
+			> .ng-select-container {
+				border-color: $danger-color !important;
+			}
+		}
 	}
 }
 
-// TODO: improve the design more to hide the extra white space incase no options found
-.has-add-tag {
+.select-input.is-flat {
 	::ng-deep {
-		.total-padding {
-			min-height: 80px;
+		.ng-select-container {
+			border: 0 !important;
+			&:hover {
+				box-shadow: none !important;
+			}
 		}
+		.ng-clear-wrapper {
+			display: none !important;
+		}
+		.ng-arrow-wrapper {
+			font-size: 1rem !important;
+		}
+		ng-dropdown-panel {
+			min-width: 200px !important;
+		}
+		.ng-value {
+			::ng-deep {
+				.text-wrap {
+					font-size: 14px !important;
+					color: var(--primary) !important;
+				}
+			}
+		}
+		.ng-placeholder {
+			color: var(--heading);
+			opacity: 0.8;
+		}
+	}
+}
+:host-context([dir='rtl']) {
+	.input-group-append {
+		right: inherit !important;
+		left: 0 !important;
 	}
 }

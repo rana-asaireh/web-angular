@@ -1,16 +1,24 @@
-<div class="d-md-flex mt-2 mt-xl-0" *ngIf="canImport">
+<div class="d-flex flex-wrap flex-md-nowrap row-gap-1 gap-1 w-100" *ngIf="canImport">
 	<hyr-button
-		type="button"
-		classes="btn-outline-primary mr-md-1 bg-white"
-		label="man_power_plan.download_template"
-		icon="file_download"
+		label="man_power_plan.download_template_new"
+		icon="ri-download-line"
 		(clicked)="downloadBulkJobPostTemplate()"
+		size="btn-lg"
+		type="btn-secondary"
+		class="w-lg-100"
+		[block]="true"
+		[ngbTooltip]="'man_power_plan.download_template_new' | translate"
+		hideLabelOn="xl-xxl-d-none xxl-xxxl-d-none"
 	></hyr-button>
 	<hyr-button
-		type="button"
-		classes="btn-outline-primary mr-md-1 bg-white"
-		label="man_power_plan.import_jobs"
-		fontIcon="icomoon-export-to-excel fs-20"
+		icon="ri-upload-line"
+		label="man_power_plan.import_jobs_new"
 		(clicked)="openJobPostImportModal()"
+		size="btn-lg"
+		[block]="true"
+		class="w-lg-100"
+		type="btn-secondary"
+		[ngbTooltip]="'man_power_plan.import_jobs_new' | translate"
+		hideLabelOn="xl-xxl-d-none xxl-xxxl-d-none"
 	></hyr-button>
 </div>

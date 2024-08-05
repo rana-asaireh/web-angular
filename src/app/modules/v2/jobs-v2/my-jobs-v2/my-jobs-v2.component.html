@@ -1,23 +1,20 @@
-<div class="mb-3">
-	<hyr-my-jobs-statistics [isMyJobsUpdated]="isMyJobsUpdated"></hyr-my-jobs-statistics>
-</div>
-<div class="mx-1">
-	<div class="d-flex flex-column flex-md-row">
-		<div *ngIf="!websiteSettings.hide_jobs_filter_from_candidate_side" class="col-md-4 col-lg-3">
-			<hyr-search-schema-builder
-				[searchData]="searchData"
-				[withDynamicFilter]="withDynamicFilter"
-				[searchSchema]="myJobsSchema"
-				[isSearchInputVisible]="true"
-				(resetSearch)="reset($event)"
-				[websiteSettings]="websiteSettings"
-			></hyr-search-schema-builder>
-		</div>
-		<div
-			[ngClass]="[
-				!websiteSettings.hide_jobs_filter_from_candidate_side ? 'col-md-8 col-lg-9' : 'col-md-11 col-lg-12'
-			]"
-		>
+<hyr-page-header-wrapper
+	*ngIf="!websiteSettings.hide_jobs_filter_from_candidate_side"
+	[canShowFilter]="true"
+	[canShowSearch]="true"
+	[searchData]="searchData"
+	[customizedFilter]="true"
+	[listOfCustomizedFilters]="listOfCustomizedFilters"
+	[withDynamicFilter]="withDynamicFilter"
+	[searchSchema]="myJobsSchema"
+	[websiteSettings]="websiteSettings"
+	[searchInputValue]="searchInputValue"
+	(resetSearch)="reset()"
+></hyr-page-header-wrapper>
+<hyr-my-jobs-statistics *ngIf="canSeeJobsStatus" [isMyJobsUpdated]="isMyJobsUpdated"></hyr-my-jobs-statistics>
+<div>
+	<div class="d-flex flex-column flex-md-row w-100">
+		<div class="d-flex flex-column w-100 row-gap-2">
 			<hyr-no-results-found
 				[noResultsFound]="!myJobsList?.totalDocs"
 				wraperClasses="min-vh-100"
@@ -34,7 +31,6 @@
 				[page]="paginationService.pagination.page"
 				[collectionSize]="paginationService.pagination.collectionSize"
 				[pageSize]="paginationService.pagination.pageSize"
-				[maxSize]="5"
 			></hyr-pagination>
 		</div>
 	</div>

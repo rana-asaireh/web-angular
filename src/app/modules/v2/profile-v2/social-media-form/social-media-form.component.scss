@@ -1,0 +1,45 @@
+@import 'variables.scss';
+::ng-deep {
+	hyr-social-media-form {
+		.input-group {
+			input {
+				border-radius: 0 !important;
+				border-color: $bg-light3-border-color !important;
+			}
+
+			.input-group-prepend > .input-group-text,
+			.input-group-append > .input-group-text {
+				border-color: $bg-light3-border-color !important;
+				background-color: #ffffff;
+			}
+		}
+
+		.social-input-container {
+			.invalid-feedback {
+				position: absolute !important;
+				top: 46px;
+				left: -48px !important;
+				margin: 0 !important;
+				width: auto !important;
+			}
+		}
+	}
+	[dir='rtl'] {
+		hyr-social-media-form {
+			.social-input-container {
+				.invalid-feedback {
+					left: auto !important;
+					right: -48px;
+				}
+			}
+		}
+	}
+}
+
+.social-input-container {
+	z-index: 3;
+}
+
+.social-icon {
+	height: $input-lg;
+}

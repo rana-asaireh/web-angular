@@ -1,35 +1,35 @@
-<div class="modal-header align-items-center">
-	<h6 class="modal-title w-100 fs-15 font-weight-bold gray-text-600 mb-3 text-center">
-		{{ title | translate }}
-	</h6>
-	<hyr-button type="button" classes="fs-18" icon="close" (clicked)="modal.dismiss()"></hyr-button>
-</div>
-<div class="modal-body">
-	<hyr-evaluation-results
-		[evaluationResults]="evaluationResults"
-		[jobPost]="jobPost"
-		[interviewers]="interviewers"
-		[application]="application"
-		[interview]="interview"
-		[isEvaluationFormHistory]="isEvaluationFormHistory"
-	></hyr-evaluation-results>
-
-	<div class="border">
-		<hyr-evaluation-approvers
-			*ngIf="showApprovers"
-			[activeInterview]="interview"
-			[editableMode]="false"
-		></hyr-evaluation-approvers>
-	</div>
-</div>
-
-<div
-	class="modal-footer d-flex justify-content-end px-5"
-	*ngIf="canRequestRefillEvaluations && !isEvaluationFormHistory"
->
-	<hyr-button
-		label="talent_acquisition.refill"
-		classes="btn-lg btn-primary fs-13"
-		(clicked)="openRefillModal()"
-	></hyr-button>
-</div>
+<hyr-modal-wrapper [modalSchema]="modalSchema">
+	<ng-template #itemTemplate>
+		<hyr-evaluation-results
+			[evaluationResults]="evaluationResults"
+			[jobPost]="jobPost"
+			[interviewers]="interviewers"
+			[application]="application"
+			[isEvaluationFormHistory]="isEvaluationFormHistory"
+			[interview]="interview"
+		></hyr-evaluation-results>
+		<div class="border">
+			<hyr-evaluation-approvers
+				*ngIf="showApprovers"
+				[activeInterview]="interview"
+				[editableMode]="false"
+			></hyr-evaluation-approvers>
+		</div>
+	</ng-template>
+	<ng-template #buttonsTemplate>
+		<div class="d-flex flex-grow-1">
+			<div
+				class="bg-white d-flex align-items-center px-3 mr-auto h-md rounded-lg"
+				*ngIf="!isEvaluationFormHistory"
+			>
+				<h6 class="mb-0 mr-2">{{ 'talent_acquisition.average_score' | translate }}:</h6>
+				<h6 class="mb-0 text-primary">
+					{{ calculatedAverageScore | number: NUMBER_ROUND_2_DIGITS }} / {{ scoreFullMark }}
+				</h6>
+			</div>
+			<div *ngIf="canRequestRefillEvaluations && !isEvaluationFormHistory">
+				<hyr-button label="talent_acquisition.refill" (clicked)="openRefillModal()"></hyr-button>
+			</div>
+		</div>
+	</ng-template>
+</hyr-modal-wrapper>

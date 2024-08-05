@@ -11,7 +11,6 @@ import {
 } from '@angular/core';
 import { Level, OrgStructure, OrgStructureDocs, Unit } from '@shared/models/org-structure';
 import { Admin, AdminsList } from '@shared/models/admin.model';
-import { ScaleLevel } from '@shared/models/salary-scale';
 import { AbstractControl, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { InputBase, Option } from '@shared/components/form-inputs/input-base';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
@@ -76,6 +75,8 @@ import { JobPostGETModel } from '@shared/models/job-post.model';
 import { InviewsService } from '@v2/inviews/services/inviews.service';
 import { InviewsTargetedProfileGetModel, SelectedInviewsData } from '@shared/models/inviews.model';
 import { ActivatedRoute } from '@angular/router';
+import { SalaryRangeService } from 'src/app/modules/admin/offer-settings/salary-scale/salary-range/salary-range.service';
+import { SalaryScaleUnit } from '@shared/models/salary-scale-units.model';
 
 @Component({
 	selector: 'hyr-job-submit-form',
@@ -90,7 +91,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	@Input() formInitialValue: any = null;
 	@Input() orgStructureList: OrgStructure[] = [];
 	@Input() adminList: AdminsList | null = null;
-	@Input() salaryScaleLevels: ScaleLevel[] = [];
+	@Input() salaryScaleLevels: SalaryScaleLevel[] = [];
 	@Input() nominatedCandidatesCVsUploaded: boolean[] = [];
 	@Input() nominatedCandidatesEmailsUnique!: boolean[];
 	@Input() form: FormGroup = new FormGroup({});
@@ -106,6 +107,8 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	@Input() isPublish = false;
 	@Input() suggestedJob = JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION;
 	@Input() selectedInviewsData!: SelectedInviewsData;
+	@Input() isLoading = false;
+	@Input() visibilityFormStatus: { [key: string]: boolean } = {};
 	@Input() languagesKnownData: LanguageWithLevel[] | undefined;
 	@Output() isFullDetailsChanged: EventEmitter<boolean> = new EventEmitter();
 	@Output() nominatedCandidateUpdated = new EventEmitter<any>();
@@ -115,6 +118,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	@Output() canEditOnPublishChanged: EventEmitter<any> = new EventEmitter();
 	@Output() extraFieldUploadStarted: EventEmitter<void> = new EventEmitter();
 	@Output() extraFieldUploadEnded: EventEmitter<void> = new EventEmitter();
+	@Output() changeLanguage = new EventEmitter<any>();
 	stageTemplateId = '';
 	keyReference = 0;
 	registrationFormsData: RegistrationForm[] = [];
@@ -142,6 +146,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	title: InputBase<string> = new TextBox({
 		key: 'title',
 		label: 'man_power_plan.job_title',
+		placeholder: 'others.enter_v2',
 		validation: { required: true, max: 256 },
 		config: {
 			inputClasses: 'mb-3',
@@ -152,6 +157,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		key: 'job_code',
 		label: 'man_power_plan.job_code',
 		validation: { required: true, max: 256 },
+		placeholder: 'others.enter_v2',
 		config: {
 			inputClasses: 'mb-3',
 			labelSize: 'fs-15',
@@ -160,6 +166,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	jobTemplates: InputBase<string> = new Dropdown({
 		key: 'job_template',
 		label: 'man_power_plan.job_templates',
+		placeholder: 'others.select',
 		config: {
 			inputClasses: 'mb-3',
 			labelSize: 'fs-15',
@@ -169,6 +176,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	orgStructure: InputBase<string> = new Dropdown({
 		key: 'orgStructure',
 		label: 'man_power_plan.org_structure',
+		placeholder: 'others.select',
 		validation: { required: true },
 		config: {
 			inputClasses: 'mb-3',
@@ -179,6 +187,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	approvers: InputBase<string> = new Dropdown({
 		key: 'approvers',
 		label: '',
+		placeholder: 'others.select',
 		config: {
 			inputClasses: 'mb-3',
 			labelSize: 'fs-15',
@@ -189,6 +198,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		key: 'numberOfVacancies',
 		type: 'number',
 		label: 'man_power_plan.number_of_vacancies',
+		placeholder: 'others.enter_v2',
 		validation: {
 			required: true,
 			min: 1,
@@ -203,9 +213,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		value: false,
 		label: 'man_power_plan.budgeted',
 		config: {
+			hideTopLabel: true,
 			values: [
-				{ value: true, label: '.yes', classes: 'flex-grow-1' },
-				{ value: false, label: '.no', classes: 'flex-grow-1' },
+				{ value: true, label: '.yes' },
+				{ value: false, label: '.no' },
 			],
 			classes: 'flex-grow-0',
 		},
@@ -241,6 +252,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			defaultEmpty: true,
 		},
 	});
+	canShowExtraDetailsSection = false;
 	orgStructureLevelSchemas: Dropdown<{}>[] = [];
 	orgStructureVisibilityLevels: Checkbox[] = [];
 	selectedOrgStructure: OrgStructure | null = null;
@@ -250,7 +262,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	visibilityOnJobSeekersFields = {
 		isGenderVisible: new Checkbox({
 			key: 'isGenderVisible',
-			label: 'man_power_plan.is_visible_on_job_seeker_side',
+			label: 'man_power_plan.visibility',
 			value: false,
 			config: {
 				labelClasses: 'mx-0 ',
@@ -261,7 +273,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		}),
 		isMonthlySalaryVisible: new Checkbox({
 			key: 'isMonthlySalaryVisible',
-			label: 'man_power_plan.is_visible_on_job_seeker_side',
+			label: 'man_power_plan.visibility',
 			value: false,
 			config: {
 				labelClasses: 'mx-0 ',
@@ -272,7 +284,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		}),
 		isMaritalStatusVisible: new Checkbox({
 			key: 'isMaritalStatusVisible',
-			label: 'man_power_plan.is_visible_on_job_seeker_side',
+			label: 'man_power_plan.visibility',
 			value: false,
 			config: {
 				labelClasses: 'mx-0 ',
@@ -283,7 +295,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		}),
 		isJoiningDateVisible: new Checkbox({
 			key: 'isJoiningDateVisible',
-			label: 'man_power_plan.is_visible_on_job_seeker_side',
+			label: 'man_power_plan.visibility',
 			value: false,
 			config: {
 				labelClasses: 'mx-0 ',
@@ -298,7 +310,8 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		{
 			key: 'jobType',
 			label: 'job_type',
-			classes: 'col-md-3 mb-3',
+			placeHolder: 'select',
+			classes: 'col-md-6  col-xl-4 col-xxl-3 mb-3',
 			options: [],
 			dropDownSearch: (event: any, field: JobPostField) => {
 				field.lastRequestedPage = 0;
@@ -323,7 +336,8 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		{
 			key: 'contractPeriod',
 			label: 'contract_periods',
-			classes: 'col-md-3 mb-3',
+			placeHolder: 'select',
+			classes: 'col-md-6  col-xl-4 col-xxl-3 mb-3',
 			options: [],
 			isHidden: true,
 			dropDownSearch: (event: any, field: JobPostField) => {
@@ -354,7 +368,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		{
 			key: 'jobStartDate',
 			label: 'job_start_date',
-			classes: 'col-md-3 mb-3',
+			classes: 'col-md-6  col-xl-4 col-xxl-3 mb-3',
 			validation: {
 				required: true,
 				custom: {
@@ -372,7 +386,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		{
 			key: 'jobExpiryDate',
 			label: 'job_expiry_date',
-			classes: 'col-md-3 mb-3',
+			classes: 'col-md-6  col-xl-4 col-xxl-3 mb-3',
 			value: generateDateObject(new Date().setDate(this.dayOfTommorow)),
 			validation: {
 				required: true,
@@ -383,7 +397,8 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		{
 			key: 'countryOfTheJob',
 			label: 'country_of_the_job',
-			classes: 'col-md-3 mb-3',
+			placeHolder: 'select',
+			classes: 'col-md-6  col-xl-4 col-xxl-3 mb-3',
 			options: [],
 			dropDownSearch: (event: any, field: JobPostField) => {
 				field.lastRequestedPage = 0;
@@ -420,7 +435,8 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		{
 			key: 'cityOfTheJob',
 			label: 'city_of_the_job',
-			classes: 'col-md-3 mb-3',
+			placeHolder: 'select',
+			classes: 'col-md-6  col-xl-4 col-xxl-3 mb-3',
 			dropDownSearch: (event: any, field: JobPostField) => {
 				field.lastRequestedPage = 0;
 				this.loadCountryCities(1, false, event.data.term);
@@ -456,20 +472,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			},
 		},
 		{
-			key: 'jobQuestionsGroups',
-			label: 'job_question_groups',
-			classes: 'col-md-3 mb-3',
-			options: [],
-			dropDownSearch: ($event: any) => {
-				this.loadJobQuestionGroups($event.data.term);
-			},
-			lastRequestedPage: 0,
-			lastScroll: 0,
-		},
-		{
 			key: 'sector',
 			label: 'sector',
-			classes: 'col-md-3 mb-3',
+			placeHolder: 'select',
+			classes: 'col-md-6  col-xl-4 col-xxl-3 mb-3',
 			options: [],
 			dropDownSearch: (event: any, field: JobPostField) => {
 				field.lastRequestedPage = 0;
@@ -493,13 +499,14 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			lastRequestedPage: 0,
 			lastScroll: 0,
 			configs: {
-				isReadOnly: false,
+				isDisabled: false,
 			},
 		},
 		{
 			key: 'functionalArea',
 			label: 'functional_area',
-			classes: 'col-md-3 mb-3',
+			placeHolder: 'select',
+			classes: 'col-md-6  col-xl-4 col-xxl-3 mb-3',
 			dropDownSearch: (event: any, field: JobPostField) => {
 				field.lastRequestedPage = 0;
 				this.loadFunctionalArea(1, false, event.data.term);
@@ -524,7 +531,8 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		{
 			key: 'minimumEducation',
 			label: 'minimum_education',
-			classes: 'col-md-3 mb-3',
+			placeHolder: 'select',
+			classes: 'col-md-6  col-xl-4 col-xxl-3 mb-3',
 			options: [],
 			dropDownSearch: (event: any, field: JobPostField) => {
 				field.lastRequestedPage = 0;
@@ -550,7 +558,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		{
 			key: 'yearsOfExperience',
 			groupLabel: 'years_of_experience',
-			groupClasses: 'col-md-3 mb-3',
+			groupClasses: 'col-md-6  col-xl-4 col-xxl-3 mb-3',
 			children: [
 				{
 					classes: 'col-md-6',
@@ -567,9 +575,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			],
 		},
 		{
-			classes: 'col-md-3 mb-3',
+			classes: 'col-md-6  col-xl-4 col-xxl-3 mb-3',
 			key: 'experienceLevel',
 			label: 'experience_level',
+			placeHolder: 'select',
 			options: [],
 			dropDownSearch: (event: any, field: JobPostField) => {
 				field.lastRequestedPage = 0;
@@ -594,7 +603,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		{
 			key: 'monthly_salary_range',
 			groupLabel: 'monthly_salary_range',
-			groupClasses: 'col-md-3 mb-3',
+			groupClasses: 'col-md-6  col-xl-4 col-xxl-3 mb-3',
 			visibilityField: 'isMonthlySalaryVisible',
 			children: [
 				{
@@ -614,12 +623,12 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		{
 			key: 'salaryCurrency',
 			label: 'salary_currency',
-			placeHolder: 'salary_currency',
+			placeHolder: 'select',
 			options: [],
 			dropDownSearch: (event: any) => {
 				this.loadCurrencies({ term: event.data.term });
 			},
-			classes: 'col-md-3',
+			classes: 'col-md-6  col-xl-4 col-xxl-3 mb-3',
 		},
 		{
 			key: 'joining_date',
@@ -628,14 +637,14 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			visibilityField: 'isJoiningDateVisible',
 			children: [
 				{
-					classes: 'col-md-7',
+					classes: 'col-md-6',
 					key: 'joiningDate',
 					placeHolder: 'joining_date',
 					validation: {
 						min: generateDateObject(new Date()),
 					},
 				},
-				{ classes: 'col-md-5', key: 'immediately' },
+				{ classes: 'col-md-5 mt-2', key: 'immediately' },
 			],
 			disabled: false,
 		},
@@ -643,6 +652,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			classes: 'col-md-6 mb-3',
 			key: 'skills',
 			label: 'skills',
+			placeHolder: 'select',
 			// its important to define options here so the field take it when you edit on it
 			options: [],
 			dropDownSearch: (event: any, field: JobPostField) => {
@@ -666,9 +676,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		},
 
 		{
-			classes: 'col-md-3 mb-3',
+			classes: 'col-md-6  col-xl-4 col-xxl-3 mb-3',
 			key: 'visaStatus',
 			label: 'visa_status',
+			placeHolder: 'select',
 			// its important to define options here so the field take it when you edit on it
 			options: [],
 			dropDownSearch: (event: any, field: JobPostField) => {
@@ -688,9 +699,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			lastScroll: 0,
 		},
 		{
-			classes: 'col-md-3 mb-3',
+			classes: 'col-md-6  col-xl-4 col-xxl-3 mb-3',
 			key: 'nationalities',
 			label: 'nationalities',
+			placeHolder: 'select',
 			// its important to define options here so the field take it when you edit on it
 			options: [],
 			dropDownSearch: (event: any, field: JobPostField) => {
@@ -719,9 +731,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			lastScroll: 0,
 		},
 		{
-			classes: 'col-md-3 mb-3',
+			classes: 'col-md-6  col-xl-4 col-xxl-3 mb-3',
 			key: 'country',
 			label: 'country_of_residence',
+			placeHolder: 'select',
 			// its important to define options here so the field take it when you edit on it
 			options: [],
 			dropDownSearch: (event: any, field: JobPostField) => {
@@ -741,9 +754,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			lastScroll: 0,
 		},
 		{
-			classes: 'col-md-3 mb-3',
+			classes: 'col-md-6  col-xl-4 col-xxl-3 mb-3',
 			key: 'gender',
 			label: 'gender',
+			placeHolder: 'select',
 			// its important to define options here so the field take it when you edit on it
 			options: [],
 			visibilityField: 'isGenderVisible',
@@ -764,9 +778,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			lastScroll: 0,
 		},
 		{
-			classes: 'col-md-3 mb-3',
+			classes: 'col-md-6  col-xl-4 col-xxl-3 mb-3',
 			key: 'maritalStatus',
 			label: 'marital_status',
+			placeHolder: 'select',
 			// its important to define options here so the field take it when you edit on it
 			options: [],
 			visibilityField: 'isMaritalStatusVisible',
@@ -791,12 +806,28 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			lastScroll: 0,
 		},
 		{
-			classes: 'col-md-3',
+			classes: 'col-md-6  col-xl-4 col-xxl-3',
 			key: 'drivingLicense',
 			label: 'driving_license',
 			configs: {
 				placeHolder: 'man_power_plan.i_have_driving_license',
 				classes: 'd-flex align-content-center mt-4',
+				hideTopLabel: true,
+			},
+		},
+		{
+			key: 'jobQuestionsGroups',
+			label: 'job_question_groups',
+			placeHolder: 'select',
+			classes: 'col-md-6 mb-3',
+			options: [],
+			dropDownSearch: ($event: any) => {
+				this.loadJobQuestionGroups($event.data.term);
+			},
+			lastRequestedPage: 0,
+			lastScroll: 0,
+			configs: {
+				multiple: true,
 			},
 		},
 	];
@@ -808,47 +839,40 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				{
 					value: 'yes',
 					label: 'yes',
-					classes: 'flex-grow-1',
 				},
 				{
 					value: 'no',
 					label: 'no',
-					classes: 'flex-grow-1',
 				},
 				{
 					value: 'both',
 					label: 'both',
-					classes: 'flex-grow-1',
 				},
 			],
-			classes: 'w-100',
 			validation: { required: true },
 		},
 	];
 	// visibleToJobseeker radio button
 	visibleToJobseekerField: JobPostField = {
-		classes: 'col-12 mb-3',
 		key: 'visibleToJobseeker',
 		label: '',
 		values: [
 			{
 				value: true,
 				label: 'yes',
-				classes: 'flex-grow-1',
 			},
 			{
 				value: false,
 				label: 'no',
-				classes: 'flex-grow-1',
 			},
 		],
 		validation: { required: true },
 	};
 	selectedCountry = '';
 	benefitsCheckBoxes: Checkbox[] = [];
+	benefitsList: List | undefined = undefined;
 	selectionCriteria: JobPostField[] = [
 		{
-			classes: 'col-md-3 mb-3',
 			dependentFormKey: 'countryOfTheJob',
 			key: 'criteriaApplicantLocation',
 			configs: {
@@ -856,7 +880,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			},
 		},
 		{
-			classes: 'col-md-3 mb-3',
 			dependentFormKey: 'cityOfTheJob',
 			key: 'criteriaApplicantCity',
 			configs: {
@@ -864,7 +887,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			},
 		},
 		{
-			classes: 'col-md-3 mb-3',
 			dependentFormKey: 'yearsOfExperience',
 			key: 'criteriaYearOfExperience',
 			configs: {
@@ -872,7 +894,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			},
 		},
 		{
-			classes: 'col-md-3 mb-3',
 			dependentFormKey: 'nationalities',
 			key: 'criteriaApplicantNationality',
 			configs: {
@@ -880,7 +901,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			},
 		},
 		{
-			classes: 'col-md-3 mb-3',
 			dependentFormKey: 'experienceLevel',
 			key: 'criteriaExperienceLevel',
 			configs: {
@@ -888,7 +908,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			},
 		},
 		{
-			classes: 'col-md-3 mb-3',
 			dependentFormKey: 'gender',
 			key: 'criteriaGender',
 			configs: {
@@ -896,7 +915,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			},
 		},
 		{
-			classes: 'col-md-3 mb-3',
 			dependentFormKey: 'languagesKnown',
 			key: 'criteriaLanguage',
 			configs: {
@@ -904,7 +922,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			},
 		},
 		{
-			classes: 'col-md-3 mb-3',
 			dependentFormKey: 'jobseeker_registration_form',
 			key: 'criteriaJobseekerRegistrationForm',
 			configs: {
@@ -912,7 +929,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			},
 		},
 		{
-			classes: 'col-md-3 mb-3',
 			dependentFormKey: 'age_group',
 			key: 'criteriaAgeGroup',
 			configs: {
@@ -920,7 +936,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			},
 		},
 		{
-			classes: 'col-md-3 mb-3',
 			dependentFormKey: 'minimumEducation',
 			key: 'criteriaEducationLevel',
 			configs: {
@@ -928,7 +943,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			},
 		},
 		{
-			classes: 'col-md-3 mb-3',
 			dependentFormKey: 'sector',
 			key: 'criteriaSector',
 			configs: {
@@ -936,7 +950,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			},
 		},
 		{
-			classes: 'col-md-3 mb-3',
 			dependentFormKey: 'functionalArea',
 			key: 'criteriaFunctionArea',
 			configs: {
@@ -945,7 +958,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		},
 	];
 	dropdownValuesLoaded = false;
-	salaryScaleLevelsSchemas: Dropdown[] = [];
+	salaryScaleLevelsSchemas: DynamicInput[] = [];
 	sectorsInfo!: { sectorList: List; term: string };
 	functionalAreaInfo!: { functionalAreaList: List; term: string };
 	minEducationInfo!: { minEducationList: List; term: string };
@@ -974,6 +987,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	registrationFormsDropdown = new Dropdown({
 		key: 'jobseeker_registration_form',
 		label: 'man_power_plan.targeted_jobseeker_registration_forms',
+		placeholder: 'others.select',
 		options: [],
 		config: {
 			isSearchable: true,
@@ -1013,29 +1027,31 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	similarJobTitles = new Dropdown({
 		key: 'similar_job_titles',
 		label: 'settings.sorting_criteria.similar_job_titles',
+		placeholder: 'others.select',
 		options: [],
 		config: {
-			isTagMenu: true,
 			canClearAll: false,
 			isSearchable: true,
 			multiple: true,
+			addTag: true,
 		},
 	});
 	similarMajors = new Dropdown({
 		key: 'similar_majors',
 		label: 'settings.sorting_criteria.similar_majors',
+		placeholder: 'others.select',
 		options: [],
 		config: {
-			isTagMenu: true,
 			canClearAll: false,
 			isSearchable: true,
 			multiple: true,
+			addTag: true,
 		},
 	});
 	targetedOrgStructures: DynamicInput = {
 		key: 'targetedOrgStructures',
 		label: '',
-		placeholder: 'man_power_plan.targeted_org_structures',
+		placeholder: 'man_power_plan.select_organization',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		options: [],
 		config: {
@@ -1114,6 +1130,8 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	isNomineeShown = true;
 	isSuperAdmin = false;
 	isSiteEmployer = false;
+	apiPaths = apiPaths;
+	encodeURIComponent = encodeURIComponent;
 	inviewsDropdowns: DynamicInput[] = [];
 	inviewsLanguageDropdowns: DynamicInput[] = [];
 	inviewsLanguages: DynamicOption[] = [];
@@ -1145,6 +1163,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		private changeDetectorRef: ChangeDetectorRef,
 		private inviewsService: InviewsService,
 		private activatedRoute: ActivatedRoute,
+		public salaryRangeService: SalaryRangeService,
 	) {}
 
 	ngOnInit(): void {
@@ -1152,47 +1171,16 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		this.language = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.isSuperAdmin = this.currentUserService.isSuperAdmin();
 		this.isSiteEmployer = this.currentUserService.isSiteEmployer();
-		this.form.addControl('job_code', this.inputsGenerator.generateFormControl(this.jobCode));
-		this.form.addControl('job_template', new FormControl(''));
-		this.form.addControl('job_questions_groups', new FormControl(''));
-		this.form.addControl('orgStructure', this.inputsGenerator.generateFormControl(this.orgStructure));
-		this.form.addControl('title', this.inputsGenerator.generateFormControl(this.title));
-		this.form.addControl('numberOfVacancies', this.inputsGenerator.generateFormControl(this.numberOfVacancies));
-		this.form.addControl('budgeted', this.inputsGenerator.generateFormControl(this.budgeted));
-		this.form.addControl('isJobRequestLimited', this.inputsGenerator.generateFormControl(this.isJobRequestLimited));
-		this.form.addControl('jobRequestStartDate', this.inputsGenerator.generateFormControl(this.jobRequestStartDate));
-		this.form.addControl('jobRequestEndDate', this.inputsGenerator.generateFormControl(this.jobRequestEndDate));
-		this.form.addControl(
-			'isGenderVisible',
-			this.inputsGenerator.generateFormControl(this.visibilityOnJobSeekersFields.isGenderVisible),
-		);
-		this.form.addControl(
-			'isMonthlySalaryVisible',
-			this.inputsGenerator.generateFormControl(this.visibilityOnJobSeekersFields.isMonthlySalaryVisible),
-		);
-		this.form.addControl(
-			'isMaritalStatusVisible',
-			this.inputsGenerator.generateFormControl(this.visibilityOnJobSeekersFields.isMaritalStatusVisible),
-		);
-		this.form.addControl(
-			'isJoiningDateVisible',
-			this.inputsGenerator.generateFormControl(this.visibilityOnJobSeekersFields.isJoiningDateVisible),
-		);
-		this.form.addControl('similar_job_titles', this.inputsGenerator.generateFormControl(this.similarJobTitles));
-		this.form.addControl('similar_majors', this.inputsGenerator.generateFormControl(this.similarMajors));
-		// in full details mode
-		this.form.addControl('jobDescription', new FormControl(''));
-		this.form.addControl('jobRequirements', new FormControl(''));
-		this.form.addControl(
-			this.registrationFormsDropdown.key,
-			this.inputsGenerator.generateFormControl(this.registrationFormsDropdown),
-		);
+
 		if (this.orgStructureList) {
 			this.fillOrgStructValues();
 		}
 		if (this.isFullDetails) {
 			this.loadFullDetailsDropdownValues();
-			this.addSalaryScaleLevels(this.salaryScaleLevels);
+			this.addSalaryScaleLevels({
+				salaryScaleLevels: this.salaryScaleLevels,
+				selectedUnits: this.formInitialValue?.salaryScaleLevels,
+			});
 		}
 		this.loadJobTemplates();
 		this.finishAddingBasicDetailsControls = true;
@@ -1206,7 +1194,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		this.targetedOrgStructureEnabled = websiteSettings.targeted_org_structure_enabled;
 		this.stageTemplatesEnabled = websiteSettings.stage_templates_enabled;
 		this.enableVisibiltyBoxOrgStructureUnits = websiteSettings.show_org_structure_unit;
-		this.form.controls.numberOfVacancies.patchValue(websiteSettings.number_of_vacancies);
+		this.form.controls.numberOfVacancies?.patchValue(websiteSettings.number_of_vacancies);
 		this.inviewsApiLink = websiteSettings?.inviews_settings?.required_fields?.api_link;
 		websiteSettings.enable_contract_type &&
 		!this.extraDetailsFields.some((item: any) => {
@@ -1444,19 +1432,16 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		this.jobQuestionsService.getAll(1, { query: term || '' }).subscribe((questionsList: JobQuestions) => {
 			this.jobQuestionsInfo = { jobQuestionsList: questionsList, term: term || '' };
 
-			let questionIndex = 0;
-			if (
-				this.formInitialValue &&
-				this.formInitialValue.selectedQuestionnaire &&
-				this.formInitialValue.selectedQuestionnaire._id
-			) {
-				questionIndex = questionsList.docs.findIndex((question: JobQuestionsGroup) => {
-					return question._id === this.formInitialValue.selectedQuestionnaire?._id;
+			if (this.formInitialValue && this.formInitialValue.selectedQuestionnaires?.length) {
+				this.formInitialValue.selectedQuestionnaires?.forEach((selectedQuestionnaire: JobQuestionsGroup) => {
+					if (
+						!questionsList.docs.find((question: JobQuestionsGroup) => {
+							return question._id === selectedQuestionnaire?._id;
+						})
+					) {
+						questionsList.docs.push(selectedQuestionnaire);
+					}
 				});
-
-				if (questionIndex < 0) {
-					questionsList.docs.push(this.formInitialValue.selectedQuestionnaire);
-				}
 			}
 
 			this.populateDropdownValues(questionsList, 'jobQuestionsGroups', false);
@@ -1471,7 +1456,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		if (event?.id) {
 			this.isFullDetails = true;
 			this.isFullDetailsChanged.emit(this.isFullDetails);
-			this.addSalaryScaleLevels(this.salaryScaleLevels);
+			this.addSalaryScaleLevels({
+				salaryScaleLevels: this.salaryScaleLevels,
+				selectedUnits: this.formInitialValue?.salaryScaleLevels,
+			});
 			this.loadFullDetailsDropdownValues();
 
 			this.jobTemplatesService.getTemplate(event?.id).subscribe((template: JobTemplate) => {
@@ -1480,7 +1468,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				this.jobHiringManagers = template.hiring_managers;
 				const sector = this.getExtraDetailsFieldSchema('sector');
 				const functionalArea = this.getExtraDetailsFieldSchema('functionalArea');
-
+				const salaryScaleUnits = template.salary_scale_units;
 				if (template.sector) {
 					this.selectedInviewsData.sector = template.sector?.inviews_id || '';
 				}
@@ -1522,20 +1510,12 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 						});
 					}
 				});
-				const salaryScaleLevels = (this.salaryScaleLevels as SalaryScaleLevel[])?.reduce(
-					(acc: any, current) => {
-						const key = this.jobPostSubmitService.getLevelControlName('salaryScaleLevels', current);
-						const salaryScaleUnit = template.salary_scale_units?.find((unit: Unit) => {
-							return unit.level === current._id;
-						});
-						if (salaryScaleUnit) {
-							acc[key] = salaryScaleUnit._id;
-						}
-						return acc;
-					},
-					{},
-				);
-				this.addSalaryScaleLevels(this.salaryScaleLevels);
+				if (salaryScaleUnits) {
+					this.addSalaryScaleLevels({
+						salaryScaleLevels: this.salaryScaleLevels,
+						selectedUnits: salaryScaleUnits,
+					});
+				}
 				this.ref.detectChanges();
 				this.form.patchValue({
 					title: template?.translations?.[this.selectedLanguage]?.job_title || template.job_title,
@@ -1547,12 +1527,14 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					job_code: template.job_code,
 					functionalArea: template.functional_area?._id,
 					orgStructure: template.org_structure,
-					salaryScaleLevels,
 					minimumEducation: template.minimum_education ? template.minimum_education?._id : null,
 					skills: template.skills ? template.skills?.map(skill => skill._id) : null,
 					yearsOfExperienceFrom: template.years_of_experience_from,
 					yearsOfExperienceTo: template.years_of_experience_to,
 				});
+				if (this.websiteSettings?.template_job_code_immutable) {
+					this.form?.controls?.job_code?.disable();
+				}
 				const orgExists = this.orgStructure.options?.some(option => option.key === template.org_structure);
 				if (orgExists || !template.org_structure) {
 					this.assignTemplateOrgStructure(template);
@@ -1569,11 +1551,83 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					});
 				}
 				this.languagesKnownData = template.languages;
+				if (salaryScaleUnits) {
+					this.salaryScaleUnitChanged();
+				}
 				this.templateChanged.emit(template);
 			});
 		}
 	}
 	ngOnChanges(changes: SimpleChanges): void {
+		if (this.visibilityFormStatus) {
+			this.addFormControlToFormGroup({ name: 'job_code', schema: this.jobCode, key: 'job_code' });
+			this.addFormControlToFormGroup({ name: 'job_template', key: 'job_template' });
+			this.addFormControlToFormGroup({ name: 'job_questions_groups', key: 'jobQuestionsGroups' });
+			this.addFormControlToFormGroup({ name: 'orgStructure', key: 'org_structure', schema: this.orgStructure });
+			this.addFormControlToFormGroup({ name: 'title', key: 'title', schema: this.title });
+			this.addFormControlToFormGroup({
+				name: 'numberOfVacancies',
+				key: 'number_of_vacancies',
+				schema: this.numberOfVacancies,
+			});
+			this.addFormControlToFormGroup({ name: 'budgeted', key: 'budgeted', schema: this.budgeted });
+			this.addFormControlToFormGroup({
+				name: 'isJobRequestLimited',
+				key: 'jobRequestLimited',
+				schema: this.isJobRequestLimited,
+			});
+			this.addFormControlToFormGroup({
+				name: 'jobRequestStartDate',
+				key: 'jobRequestLimited',
+				schema: this.jobRequestStartDate,
+			});
+			this.addFormControlToFormGroup({
+				name: 'jobRequestEndDate',
+				key: 'jobRequestLimited',
+				schema: this.jobRequestEndDate,
+			});
+			this.addFormControlToFormGroup({
+				name: 'isGenderVisible',
+				key: 'gender',
+				schema: this.visibilityOnJobSeekersFields.isGenderVisible,
+			});
+			this.addFormControlToFormGroup({
+				name: 'isMonthlySalaryVisible',
+				key: 'monthly_salary_range',
+				schema: this.visibilityOnJobSeekersFields.isMonthlySalaryVisible,
+			});
+			this.addFormControlToFormGroup({
+				name: 'isMaritalStatusVisible',
+				key: 'maritalStatus',
+				schema: this.visibilityOnJobSeekersFields.isMaritalStatusVisible,
+			});
+			this.addFormControlToFormGroup({
+				name: 'isJoiningDateVisible',
+				key: 'joining_date',
+				schema: this.visibilityOnJobSeekersFields.isJoiningDateVisible,
+			});
+			this.addFormControlToFormGroup({
+				name: 'similar_job_titles',
+				key: 'similar_job_titles',
+				schema: this.similarJobTitles,
+			});
+			this.addFormControlToFormGroup({
+				name: 'similar_majors',
+				key: 'similar_majors',
+				schema: this.similarMajors,
+			});
+			// in full details mode
+			this.addFormControlToFormGroup({ name: 'jobDescription', key: 'jobDescription' });
+			this.addFormControlToFormGroup({ name: 'jobRequirements', key: 'jobRequirements' });
+			this.addFormControlToFormGroup({
+				name: this.registrationFormsDropdown.key,
+				key: this.registrationFormsDropdown.key,
+				schema: this.registrationFormsDropdown,
+			});
+			this.canShowExtraDetailsSection = this.jobExtraFields.some(jobExtraField => {
+				return this.visibilityFormStatus?.[jobExtraField.key];
+			});
+		}
 		if (this.jobPost) {
 			const jobType = this.jobPost.extra_details?.job_type;
 			if (jobType?.job_seeker?.includes('Contract')) {
@@ -1651,7 +1705,12 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			this.fillOrgStructValues(changes?.formInitialValue?.currentValue?.orgStructure);
 		}
 
-		if (changes.formInitialValue?.currentValue && changes.jobHiringManagers?.currentValue) {
+		if (changes.formInitialValue?.currentValue) {
+			this.ref.detectChanges();
+			this.form.patchValue({
+				...this.formInitialValue,
+				job_template: this.formInitialValue?.job_template?._id,
+			});
 			this.form.patchValue({
 				isGenderVisible: this.formInitialValue.hiddenFields?.gender,
 				isMaritalStatusVisible: this.formInitialValue.hiddenFields?.marital_status,
@@ -1675,6 +1734,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 						},
 					},
 				};
+				if (this.websiteSettings?.template_job_code_immutable) {
+					this.form?.controls?.job_code?.disable();
+				}
 			}
 			if (this.formInitialValue?.jobExpiryDate) {
 				const jobExpiryDate: Date = fromNgbDateToDate(this.formInitialValue.jobExpiryDate);
@@ -1709,9 +1771,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			if (!this.jobPost?.extra_details?.targeted_date_internal_hiring) {
 				this.formInitialValue = { ...this.formInitialValue, convertToBePublicDate: null };
 			}
-			this.form.patchValue({
-				...this.formInitialValue,
-			});
 
 			[...this.jobPostFieldService.dropdownFields, ...this.jobPostFieldService.tagsFields].forEach(fieldName => {
 				const fieldObject = this.getExtraDetailsFieldSchema(fieldName);
@@ -1747,12 +1806,18 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		if (changes.isFullDetails?.currentValue) {
 			this.loadFullDetailsDropdownValues();
 			if (this.salaryScaleLevels.length) {
-				this.addSalaryScaleLevels(this.salaryScaleLevels);
+				this.addSalaryScaleLevels({
+					salaryScaleLevels: this.salaryScaleLevels,
+					selectedUnits: this.formInitialValue?.salaryScaleLevels,
+				});
 			}
 		}
 		if (changes.salaryScaleLevels?.currentValue?.length && this.isFullDetails) {
 			// add salaryScaleLevels
-			this.addSalaryScaleLevels(changes.salaryScaleLevels.currentValue);
+			this.addSalaryScaleLevels({
+				salaryScaleLevels: this.salaryScaleLevels,
+				selectedUnits: this.formInitialValue?.salaryScaleLevels,
+			});
 		}
 		if (changes.websiteSettings?.currentValue) {
 			// this means this is a new job, set the default values according to website settings
@@ -1887,6 +1952,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	}
 
 	assignTemplateOrgStructure(template: JobTemplate): void {
+		if (!this.visibilityFormStatus?.org_structure) {
+			return;
+		}
 		this.updateOrgStructureRelatedData({ id: template.org_structure }, true).subscribe(() => {
 			this.ref.detectChanges();
 			const orgStructureLevels = this.selectedOrgStructure?.levels.reduce((acc: any, current, index) => {
@@ -2145,7 +2213,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			this.selectedOrgStructure.levels.forEach((level, index) => {
 				const orgStructureVisibilityUnit = new Checkbox({
 					key: this.jobPostSubmitService.getLevelControlName('orgStructureVisibilityLevels', level),
-					label: 'man_power_plan.is_visible_on_job_seeker_side',
+					label: 'man_power_plan.visibility',
 					value: false,
 					config: {
 						labelClasses: 'mx-0 ',
@@ -2158,9 +2226,13 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				const schema = new Dropdown({
 					key: this.jobPostSubmitService.getLevelControlName('orgStructureLevels', level),
 					label: level.name,
+					placeholder: 'others.select',
 					// only the first level is required
 					validation: {
 						required: index === 0,
+					},
+					config: {
+						hideTopLabel: this.enableVisibiltyBoxOrgStructureUnits,
 					},
 					// show units for the first level only, other levels' units will be shown based on the parent level selection
 					options:
@@ -2206,6 +2278,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				const schema = new Dropdown({
 					key: this.jobPostSubmitService.getLevelControlName('orgStructureLevelApprovers', level),
 					label: '',
+					placeholder: 'others.select',
 					config: {
 						multiple: true,
 						isSearchable: true,
@@ -2251,6 +2324,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				const schema = new Dropdown({
 					key: this.jobPostSubmitService.getLevelControlName('orgStructureLevelHiringManagers', level),
 					label: '',
+					placeholder: 'others.select',
 					config: {
 						multiple: true,
 						hideTopLabel: true,
@@ -2519,40 +2593,19 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		return this.form.get('salaryScaleLevels') as FormGroup;
 	}
 
-	addSalaryScaleLevels(salaryScaleLevels: ScaleLevel[]): void {
-		// delete all salaryScaleLevel controls
-		this.form.removeControl('salaryScaleLevels');
-		// add Approvers controls from the new selected ogr structure
-		this.salaryScaleLevelsSchemas = [];
-		const formGroup = {};
-
-		salaryScaleLevels.forEach(level => {
-			const salaryScaleLevelKey = this.jobPostSubmitService.getLevelControlName(
-				'salaryScaleLevels',
-				level as SalaryScaleLevel,
-			);
-			const schema = new Dropdown({
-				key: salaryScaleLevelKey,
-				label: '',
-				config: {
-					hideTopLabel: true,
-					isSearchable: true,
-				},
-				validation: {},
-				// here we need to filter approvers dropdown to show the selected
-				options: level.units?.map((unit, unitIndex) => {
-					return {
-						id: unitIndex,
-						key: unit._id,
-						value: unit.name,
-					};
-				}),
-			});
-			this.salaryScaleLevelsSchemas.push(schema);
-			formGroup[salaryScaleLevelKey] = this.inputsGenerator.generateFormControl(schema);
+	addSalaryScaleLevels({
+		salaryScaleLevels,
+		selectedUnits,
+	}: {
+		salaryScaleLevels: SalaryScaleLevel[];
+		selectedUnits: SalaryScaleUnit[];
+	}): void {
+		this.salaryScaleLevelsSchemas = this.salaryRangeService.generateSalaryScaleLevels({
+			salaryScaleLevels,
+			selectedUnits,
+			formGroup: this.form,
+			controlName: 'salaryScaleLevels',
 		});
-		const levelsFormControlsGroup = this.fb.group(formGroup);
-		this.form.addControl('salaryScaleLevels', levelsFormControlsGroup);
 	}
 
 	onSubmit(): void {}
@@ -2603,6 +2656,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		this.recruiters = new Dropdown({
 			key: 'recruiters',
 			label: '',
+			placeholder: 'others.select',
 			config: {
 				hideTopLabel: true,
 				multiple: true,
@@ -2839,6 +2893,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
 			)
 			.subscribe(response => {
+				this.benefitsList = response;
 				const benefitsControls: {
 					[key: string]: FormControl;
 				} = {};
@@ -3108,21 +3163,21 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 
 	setJobRequestEndDateValidators(enabled: boolean): void {
 		if (enabled) {
-			this.form.controls.jobRequestStartDate.setValidators(Validators.required);
-			this.form.controls.jobRequestStartDate.updateValueAndValidity();
-			this.form.controls.jobRequestEndDate.setValidators([Validators.required]);
+			this.form.controls.jobRequestStartDate?.setValidators(Validators.required);
+			this.form.controls.jobRequestStartDate?.updateValueAndValidity();
+			this.form.controls.jobRequestEndDate?.setValidators([Validators.required]);
 			const minDate = fromNgbDateToDate(
 				this.form.controls.jobRequestStartDate.value || generateDateObject(new Date(), true),
 			);
 			minDate.setDate(minDate.getDate() + 1);
 			this.changeValidationMinOnSchema(this.jobRequestEndDateSchema, minDate);
-			this.form.controls.jobRequestEndDate.markAsTouched();
-			this.form.controls.jobRequestEndDate.updateValueAndValidity();
+			this.form.controls.jobRequestEndDate?.markAsTouched();
+			this.form.controls.jobRequestEndDate?.updateValueAndValidity();
 		} else {
-			this.form.controls.jobRequestStartDate.clearValidators();
-			this.form.controls.jobRequestStartDate.updateValueAndValidity();
-			this.form.controls.jobRequestEndDate.clearValidators();
-			this.form.controls.jobRequestEndDate.updateValueAndValidity();
+			this.form.controls.jobRequestStartDate?.clearValidators();
+			this.form.controls.jobRequestStartDate?.updateValueAndValidity();
+			this.form.controls.jobRequestEndDate?.clearValidators();
+			this.form.controls.jobRequestEndDate?.updateValueAndValidity();
 		}
 	}
 	checkboxUpdated(event: any, field: JobPostField): void {
@@ -3141,12 +3196,12 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			} else {
 				field.children = [
 					{
-						classes: 'col-md-7',
+						classes: 'col-md-6',
 						key: 'joiningDate',
 						placeHolder: 'joining_date',
 						validation: { min: this.form.get('jobStartDate')?.value },
 					},
-					{ classes: 'col-md-5 p-0', key: 'immediately' },
+					{ classes: 'col-md-5 p-0 mt-2', key: 'immediately' },
 				];
 				this.extraDetailsFields.splice(joiningDateIndex, 1, { ...field });
 				field.disabled = false;
@@ -3330,8 +3385,8 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	}
 
 	loadExtraFields(): void {
-		this.jobExtraFieldsService.getAll({ limit: 100 }).subscribe(response => {
-			this.jobExtraFields = response?.docs;
+		this.jobExtraFieldsService.getAll({ limit: 100 }).subscribe(data => {
+			this.jobExtraFields = data?.docs;
 		});
 	}
 
@@ -3481,5 +3536,15 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	deleteStageTemplate(): void {
 		delete this.formInitialValue?.stage_template;
 		delete this.formInitialValue?.stages;
+	}
+
+	benefitCheckboxUpdated({ input }: { input: InputBase }) {
+		this.benefitsFormGroup.patchValue({ [input.key]: !this.benefitsFormGroup.getRawValue()[input.key] });
+	}
+
+	addFormControlToFormGroup({ name, schema, key }: { name: string; schema?: InputBase<any>; key: string }): void {
+		if (this.visibilityFormStatus?.[key]) {
+			this.form.addControl(name, schema ? this.inputsGenerator.generateFormControl(schema) : new FormControl(''));
+		}
 	}
 }

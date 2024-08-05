@@ -4,8 +4,8 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { CreateSurveySubmitModel, SurveyGetModel } from '@shared/models/survey.model';
 import { SurveyService } from '../service/survey.service';
-import { INPUT_ACTION, REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
-import { PaginationService } from '@shared/components/pagination/pagination.service';
+import { INPUT_ACTION, REDIRECT_AFTER_TIME } from '@shared/constants/general';
+import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 @Component({
 	selector: 'hyr-submit-survey',
 	templateUrl: './submit-survey.component.html',
@@ -59,17 +59,15 @@ export class SubmitSurveyComponent implements OnInit {
 				this.isLoading = true;
 				this.surveyService.create(surveyData).subscribe(
 					() => {
-						this.isLoading = false;
 						this.toastService.show(
 							this.translate.instant('settings.survey.new_survey_added_successfully'),
 							{
 								classname: 'bg-success text-light',
-								delay: TOAST_DEFAULT_DELAY,
 							},
 						);
 
 						setTimeout(() => {
-							this.router.navigate(['/admin/survey-builder'], {
+							this.router.navigate(['/admin/survey-builder/survey-builder-list'], {
 								queryParams: {
 									...this.activatedRoute.snapshot.queryParams,
 									page: this.paginationService.getSelectedPage(),
@@ -87,7 +85,6 @@ export class SubmitSurveyComponent implements OnInit {
 						this.isLoading = false;
 						this.toastService.show(this.translate.instant('settings.survey.survey_updated_successfully'), {
 							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
 						});
 						this.getSurveyDetails();
 					},

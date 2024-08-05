@@ -1,142 +1,145 @@
-// Color system
+// Colors
 $white: #ffffff;
-$headings-color: #333333;
-$black: $headings-color;
-$primary: #3177f6;
-$secondary: #594bcd;
-$success: #1dd1a1;
-$success-alpha: rgba(29 209 161 / 20%);
-$info: #1dd1a1;
-$warning: #f7b44a;
-$danger: #ef5d5d;
-$light-danger: #f3babd;
-$border-color: #f1f1f1;
-$text-color: $headings-color;
-$input-color: $headings-color;
-$body-bg: #f4f7fc;
-$light-blue: #e7f0ff;
-$light-blue-200: #e2e9f2;
-$light-blue-300: #d2dde8;
-$border-color: #f1f1f1;
-$body-color: #808d93;
-$prefix-color: #f2f3f9;
-$blue: #3177f6;
-$light: #f1f2f4;
-$light-grey: #f8f9fb;
-$gray-800: #343a40;
+$red: #fd6b6d;
+$gold: #f6ab40;
+$green: #5bc039;
+$blue: #2f96f9;
 $purple: #7b67fb;
-$dark: $gray-800;
-$readonly-bg: #ededed61;
-$link-hover-color: $headings-color;
-$gold: #edb249;
-$facebook: #1877f2;
-$linkedin: #0077b5;
+$light-blue: #f4f7fc;
+$black: #000000;
+$primary: #7b67fb;
+$success: $green;
+$success-alpha: rgba(29 209 161 / 20%);
+$warning: $gold;
+$danger: $red;
+$links: $blue;
+$gray: #333333;
+$gray-soft: #e0e4eb;
+$light-grey: #f8f9fb;
+$gray-light: #e5e5e5;
+$gray-light2: #837d7d;
+$gray-50: #d9d9d9;
+$gray-100: #fcfbfd;
+$gray-200: #ecf0f4e1;
+$gray-300: #8080805e;
+$gray-350: #c8c8c8;
+$gray-400: #515151;
+$custom-gray-600: #f5f7fb;
+$gray-700: #1f1f1f;
+$gray-700-light: #1f1f1f1a;
+$white-smoke: #f1f1f1;
+$whiteout: #fbfbfb;
+$text-color: $gray-400;
+$border-color: #e5e5e5;
+$gradient-border: #e1e1e1;
+$heading-color: $gray-700;
+$danger-color: $red;
+$danger-color-light: rgba($red, 0.4);
+$success-color: $green;
+$light-bg: #ecf0f4e1;
+$light-bg2: rgb(206, 211, 234);
+$light-bg3: #f6f7fb;
+$half-dark: #b6cdcb; //TODO: to talk about this color
+$facebook-color: #60a4f5;
+$twitter-color: #2aa2ef;
+$linkedin-color: #2c69af;
+$transparent: transparent;
 $uaepass-hover: rgba(0, 172, 117, 0.3);
 $theme-colors: () !default;
-$placeholder-color: #999;
+$body: #f2f3f9;
+$bg-light2-border-color: #e3d9ec;
+$bg-light2-background-color: #e9e2f0;
+$folder-header: #d2d4e5;
+$dark-green: #96b38a;
+$darker-green: #326a1f;
+$green-light: #eff9eb;
+$green-light-200: #d2edca;
+$green-lime: #7fe55c;
 $squid-ink: #2d2f39;
+$bg-light3-border-color: #ced3ea;
+$pink-light: #fff0f0;
+$pinkish-red: #fd8485;
+$purple: #7b61ff;
+$purple-light: #e5e0fe;
 $light-pink: #f5e8ee;
 
 $theme-colors: map-merge(
 	(
 		'primary': $primary,
-		'secondary': $secondary,
 		'success': $success,
-		'info': $info,
 		'warning': $warning,
 		'danger': $danger,
-		'light': $light,
-		'dark': $dark,
-		'body': $body-bg,
-		'headings': $headings-color,
-		'black': $black,
-		'body-color': $body-color,
-		'gold': $gold,
-		'placeholder-color': $placeholder-color,
+		'text': $text-color,
+		'heading': $heading-color,
+		'border': $border-color,
+		'links': $links,
+		'gray': $gray,
+		'dark': $gray-700,
 		'squid-ink': $squid-ink,
 		'light-pink': $light-pink,
 	),
 	$theme-colors
 );
 
-// Font
-$font-family-sans-serif: 'Ubuntu', 'FS-Albert-Arabic-Web', sans-serif /*rtl:prepend:"Noto Kufi Arabic",*/;
+$spacer: 1rem !default;
+$spacers: () !default;
+$spacers: map-merge(
+	(
+		0: 0,
+		1: (
+			$spacer * 0.25,
+		),
+		2: (
+			$spacer * 0.5,
+		),
+		3: $spacer,
+		4: (
+			$spacer * 1.5,
+		),
+		5: (
+			$spacer * 3,
+		),
+	),
+	$spacers
+);
 
-$font-family-monospace: 'Ubuntu', 'FS-Albert-Arabic-Web', monospace /*rtl:prepend:"Noto Kufi Arabic",*/;
+//Shadows
+$box-shadow-sm: 0rem 0.25rem 0.375rem rgba(179, 155, 210, 0.07);
+$box-shadow: 0rem 0.5rem 0.625rem rgba(179, 155, 210, 0.07);
+$box-shadow-lg: 0rem 1rem 2.5rem rgba(179, 155, 210, 0.07);
 
-$font-family-base: $font-family-sans-serif;
-
-$font-size-base: 1rem; // Assumes the browser default, typically `16px`
-$font-size-lg: $font-size-base * 1.25;
-$font-size-sm: $font-size-base * 0.875;
-
-// shadows
-$box-shadow: 0.0625rem 0.0625rem 0.125rem $black;
-$box-shadow-sm: $box-shadow;
-$box-shadow-lg: $box-shadow;
-$light-shadow: 0px 3px 30px rgba(0, 0, 0, 0.06);
-
-//border
+//Borders
+$border-color: $border-color;
 $border-width: 1px;
-$border: $border-width solid $border-color;
+$border-radius-xl: 1rem;
+$border-radius-lg: 0.5rem;
+$border-radius-md: 0.375rem;
+$border-radius-sm: 0.25rem;
 
-//card
-$card-border-color: #e9ecf2;
-$card-box-shadow: 0rem 0.1875rem 1.875rem rgba(0, 0, 0, 0.06);
-$card-border: $border-width solid $card-border-color;
+//Fonts
+$font-family: 'Roboto', 'FS-Albert-Arabic-Web';
+$font-family-base: 'Roboto', 'FS-Albert-Arabic-Web';
 
-//modal
-$modal-footer-bg: #f4f7fc;
-$header-height: 90px;
-$navbar-padding-y: 18px;
-$navbar-padding-x: 22px;
+//z-index
+$zindex-modal: 1055;
+$zindex-offCanvas: 1038;
+$zindex-sidebar: 5000;
+$zindex-toast: 6000;
+$zindex-sidebar-arrow: 1016;
 
-//nav
-$navbar-light-brand-hover-color: $headings-color;
-$navbar-light-hover-color: $headings-color;
-$navbar-light-active-color: $headings-color;
-$navbar-dark-hover-color: $headings-color;
-$navbar-dark-active-color: $headings-color;
-$page-heading-bg-color: #fbfcfe;
-$action-buttons-color: #333333;
-
-$pagination-bg: transparent;
-$pagination-border-width: 0;
-
-$pagination-color: #818e94;
-
-$pagination-padding-y: 9px;
-$pagination-padding-x: 18px;
-
-$modal-content-border-radius: 10px;
-$modal-content-border-width: none;
+//breakpoints
 
 $grid-breakpoints: (
 	xs: 0,
-	sm: 480px,
+	sm: 576px,
 	md: 768px,
-	lg: 1025px,
-	xl: 1440px,
+	lg: 992px,
+	xl: 1200px,
+	xxl: 1400px,
+	xxxl: 1600px,
 );
 
-$input-btn-padding-y: 0.6rem;
-
-// This variable affects the `.h-*` and `.w-*` classes.
-$sizes: ();
-// stylelint-disable-next-line scss/dollar-variable-default
-$sizes: map-merge(
-	(
-		12_5: 12.5%,
-		25: 25%,
-		50: 50%,
-		75: 75%,
-		100: 100%,
-		auto: auto,
-	),
-	$sizes
-);
-$btn-padding-x: 10px;
-
+$xs: 0;
 $sm: 576px;
 $md: 768px;
 $lg: 992px;
@@ -152,3 +155,34 @@ $break-points: (
 	xxl: $xxl,
 	xxxl: $xxxl,
 );
+
+//line heights
+$line-height-base: 1.25;
+$line-height-sm: 1;
+$line-height-lg: 1.5;
+
+//font wieghts
+$font-weight-lighter: lighter;
+$font-weight-light: 300;
+$font-weight-normal: 400;
+$font-weight-bold: 500;
+$font-weight-bolder: bolder;
+
+$font-weight-base: $font-weight-normal;
+
+//font sizes
+$font-size-root: null;
+$font-size-base: 1rem; // Assumes the browser default, typically `16px`
+$font-size-xs: $font-size-base * 0.75; // 12px
+$font-size-sm: $font-size-base * 0.875; // 14px
+$font-size-md: $font-size-base * 1.125; // 18px
+$font-size-lg: $font-size-base * 1.25; // 20 px
+$font-size-xl: $font-size-base * 1.375; // 22 px
+$font-size-xxl: $font-size-base * 1.75; // 28 px
+
+$input-sm: 1.7rem;
+$input-md: 2.2rem;
+$input-lg: 2.7rem;
+$input-xl: 3rem;
+
+$nav-height: 77px;

@@ -1,35 +1,35 @@
-@import '../../../../styles/variables.scss';
+// @import '../../../../styles/variables.scss';
 
-.list-card {
-	&:hover {
-		background-color: $body-bg !important;
-		.btn {
-			background-color: $body-bg !important;
-		}
-	}
+// .list-card {
+// 	&:hover {
+// 		background-color: $body-bg !important;
+// 		.btn {
+// 			background-color: $body-bg !important;
+// 		}
+// 	}
 
-	transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out,
-		box-shadow 0.15s ease-in-out;
-}
+// 	transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out,
+// 		box-shadow 0.15s ease-in-out;
+// }
 
-.border-bottom-primary {
-	border-bottom: 2px solid var(--primary);
-}
+// .border-bottom-primary {
+// 	border-bottom: 2px solid var(--primary);
+// }
 
-.selected {
-	font-weight: bold;
-	background-color: $body-bg !important;
-	.btn {
-		background-color: $body-bg !important;
-	}
-}
+// .selected {
+// 	font-weight: bold;
+// 	background-color: $body-bg !important;
+// 	.btn {
+// 		background-color: $body-bg !important;
+// 	}
+// }
 
-.city-item {
-	&:nth-child(odd) {
-		background-color: $body-bg;
-	}
+// .city-item {
+// 	&:nth-child(odd) {
+// 		background-color: $body-bg;
+// 	}
 
-	&:nth-child(even) {
-		background-color: $white;
-	}
-}
+// 	&:nth-child(even) {
+// 		background-color: $white;
+// 	}
+// }

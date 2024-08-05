@@ -7,13 +7,12 @@ import { USER_TYPES } from '@shared/constants/users';
 import { AgencyService } from 'src/app/modules/agency/services/agency.service';
 
 import { ElasticResponse } from '@shared/models/elastic.model';
-import { FormGroup } from '@angular/forms';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { agencySharedJobsSchema } from '@v2/search/schemas/agency-shared-jobs-schema';
 import { scrollTo } from '@shared/utilities/scroll-to';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { PaginationService } from '@shared/components/pagination/pagination.service';
+import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 
 @Component({
@@ -31,6 +30,7 @@ export class SharedJobsListV2Component implements OnInit {
 	withDynamicFilter = false;
 	agencySharedJobsSchema = [...agencySharedJobsSchema];
 	websiteSettings!: WebsiteSettings;
+	searchInputValue = '';
 
 	constructor(
 		private agencyService: AgencyService,
@@ -45,6 +45,7 @@ export class SharedJobsListV2Component implements OnInit {
 		this.agencyId = this.activatedRoute.parent?.snapshot.params?.id;
 		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
 			this.paginationService.pagination.page = +(params.get('page') || '1');
+			this.searchInputValue = params.get('term') || '';
 			this.loadSharedJobs(this.paginationService.pagination.page);
 		});
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
@@ -59,10 +60,6 @@ export class SharedJobsListV2Component implements OnInit {
 					fileData.file_key,
 				);
 			});
-	}
-
-	reset(event: FormGroup): void {
-		this.filtersV2Service.resetFilters(event);
 	}
 
 	loadSharedJobs(page: number = 1): void {

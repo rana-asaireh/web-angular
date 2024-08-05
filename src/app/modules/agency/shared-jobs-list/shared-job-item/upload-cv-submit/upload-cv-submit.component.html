@@ -1,40 +1,29 @@
-<div class="light-shadow">
-	<div class="text-headings p-4 fs-18" *ngIf="isAgency">
-		{{ 'agency.upload_cv' | translate }}
-	</div>
-	<div
-		class="d-flex justify-content-center align-items-center font-weight-bold text-headings p-4 fs-18"
-		*ngIf="!isAgency"
-	>
-		{{ 'agency.upload_cv' | translate }}
-	</div>
-	<div class="bg-white" [ngClass]="{ 'p-4': isAgency, 'p-5': !isAgency }">
-		<hyr-upload-cv-submit-form
-			*ngIf="websiteSettings"
-			[form]="form"
-			[isAgency]="true"
-			[emailDisabled]="emailDisabled"
-			[isEmailRequired]="isEmailRequired"
-			[filesUploaded]="filesUploaded"
-			[isAgency]="isAgency"
-			[formValue]="formValue"
-			[certificates]="certificates"
-			[websiteSettings]="websiteSettings"
-			[currentOptions]="currentOptions"
-			[candidateId]="candidateId"
-		></hyr-upload-cv-submit-form>
-	</div>
-</div>
-
-<div class="modal-footer justify-content-center border-0 p-4" [ngClass]="{ 'justify-content-center': !isAgency }">
-	<hyr-button classes="btn-outline-primary" label="agency.cancel" (clicked)="cancel()"> </hyr-button>
-	<hyr-button
-		type="button"
-		classes="btn-primary"
-		[label]="!candidateId ? 'agency.upload_now' : 'agency.convert_candidate'"
-		(clicked)="upload()"
-		[loading]="isLoading"
-		[disabled]="isLoading"
-	>
-	</hyr-button>
-</div>
+<hyr-modal-wrapper
+	[modalSchema]="modalSchema"
+	(submitClicked)="upload()"
+	[isLoading]="isLoading"
+	(closeButtonClicked)="cancel()"
+	[submitButtonIsDisabled]="!(filesUploaded?.cvUploaded && filesUploaded?.profilePictureUploaded)"
+>
+	<ng-template #itemTemplate>
+		<div class="bg-white">
+			<hyr-upload-cv-submit-form
+				*ngIf="customizedRequiredFieldsValidations"
+				[form]="form"
+				[emailDisabled]="emailDisabled"
+				[isEmailRequired]="isEmailRequired"
+				[filesUploaded]="filesUploaded"
+				[isAgency]="isAgency"
+				[formValue]="formValue"
+				[certificates]="certificates"
+				[websiteSettings]="websiteSettings"
+				[currentOptions]="currentOptions"
+				[candidateId]="candidateId"
+				[customizedRequiredFieldsValidations]="customizedRequiredFieldsValidations"
+			></hyr-upload-cv-submit-form>
+		</div>
+	</ng-template>
+	<ng-template #buttonsTemplate>
+		<hyr-button label="others.cancel" type="btn-secondary" (clicked)="cancel()"></hyr-button>
+	</ng-template>
+</hyr-modal-wrapper>

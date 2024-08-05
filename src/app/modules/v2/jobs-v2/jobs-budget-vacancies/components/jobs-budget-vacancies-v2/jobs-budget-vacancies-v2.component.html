@@ -1,97 +1,123 @@
-<div class="row mx-n1">
-	<div class="col-md-12 col-lg-3 px-1">
-		<hyr-search-schema-builder
-			[searchData]="searchData"
-			[withDynamicFilter]="withDynamicFilter"
-			[searchSchema]="budgetVacanciesSchema"
-			[isSearchInputVisible]="true"
-			(resetSearch)="reset($event)"
-			[websiteSettings]="websiteSettings"
-		></hyr-search-schema-builder>
-	</div>
-	<div class="col-md-12 col-lg-9">
-		<div class="d-xl-flex justify-content-xl-between align-items-xl-center mt-3 mt-m-0 mb-2">
-			<div class="w-100 d-md-flex align-items-md-center">
-				<div class="d-md-flex justify-content-md-center align-items-md-center mr-md-1 mt-1 mt-md-0">
-					<!-- #TODO: as discussed with business , we'll remove the comment in case of client report -->
-					<!-- <hyr-form-input
-						*ngIf="userOrgStructures"
-						[input]="orgStructDropdown"
-						[form]="form"
-						(dropdownScrolledToEnd)="loadOrganizationStructures(CURRENT_PAGE, true)"
-						(dropdownChanged)="orgStructureChange($event)"
-					>
-					</hyr-form-input> -->
-					<hyr-dynamic-input-painter
-						*ngIf="canSuggest || canSeeVacancyDropDown"
-						[inputData]="jobType"
-						(dropDownChanged)="jobTypeChanged($event)"
-						class="ml-2"
-					></hyr-dynamic-input-painter>
-				</div>
-			</div>
-			<div class="w-100 d-lg-flex justify-content-xl-end mt-4">
-				<hyr-job-post-import (importedJobs)="loadPosts()"></hyr-job-post-import>
+<hyr-page-header-wrapper
+	[canShowFilter]="true"
+	[canShowSearch]="true"
+	[searchData]="searchData"
+	[withDynamicFilter]="withDynamicFilter"
+	[searchSchema]="budgetVacanciesSchema"
+	[websiteSettings]="websiteSettings"
+	(resetSearch)="reset()"
+	class="w-100"
+>
+	<ng-template #item>
+		<div class="d-flex align-items-center gap-1 flex-wrap flex-lg-nowrap w-100">
+			<hyr-job-post-import (importedJobs)="loadPosts()" class="w-lg-100"></hyr-job-post-import>
+			<div class="d-flex flex-wrap flex-md-nowrap gap-1 w-100">
 				<hyr-button
 					*ngIf="canSuggest"
-					classes="btn-primary mt-2 mt-xl-0 mr-1"
+					size="btn-lg"
+					icon="ri-briefcase-4-fill"
 					label="man_power_plan.suggest_job"
 					(clicked)="suggestJob()"
+					class="w-lg-100"
+					[block]="true"
+					type="btn-secondary"
+					hideLabelOn=" xl-xxl-d-none "
 				></hyr-button>
 				<hyr-button
 					*ngIf="canCreate"
-					classes="btn-primary mt-2 mt-xl-0"
-					label="man_power_plan.add_new_job"
+					icon="ri-add-circle-fill"
+					label="man_power_plan.create_new_job"
 					(clicked)="addBudgetedVacancies()"
+					size="btn-lg"
+					class="w-lg-100"
+					[block]="true"
+					hideLabelOn=" xl-xxl-d-none "
 				></hyr-button>
 			</div>
 		</div>
-		<hyr-job-post-selection
-			*ngIf="received && jobPostList?.docs?.length"
-			[websiteSettings]="websiteSettings"
-			[totalPages]="jobPostList.totalPages"
-			[selectedJobs]="selectedJobs"
-			[jobPostList]="jobPostList.docs"
-			(selectCurrentPage)="onSelectFirstPage($event)"
-			(selectAllPages)="onSelectAllPages()"
-			(resetFormData)="resetFormData()"
-		>
-		</hyr-job-post-selection>
-		<div class="w-100">
-			<hyr-no-results-found
-				[noResultsFound]="jobPostList?.docs?.length === 0"
-				wraperClasses="min-vh-100"
-				[icon]="{ name: 'work_outline', size: 'fs-40' }"
-				label="man_power_plan.no_budgeted_vacancies_found"
-			>
-			</hyr-no-results-found>
-			<div *ngFor="let jobPost of jobPostList?.docs">
-				<hyr-job-post-item
-					*ngIf="userOrgStructures"
-					[jobPost]="jobPost"
-					[form]="postsFormGroup"
-					[type]="type"
-					[received]="received"
-					(editJobPostItem)="openJobPostSubmit($event.jobPost._id, $event.requestJob)"
-					(deleteJobPostItem)="deleteJobPostItem($event._id)"
-					(jobPostUpdated)="jobPostUpdated()"
-					(jobPostSelectionUpdated)="jobPostSelectionUpdated($event)"
-					[userOrgStructures]="userOrgStructures"
-					[websiteSettings]="websiteSettings"
-					[canUpdate]="canUpdate"
-					[canDelete]="canDelete"
-				></hyr-job-post-item>
-			</div>
-			<hyr-pagination
-				*ngIf="jobPostList"
-				(valueChange)="changePage($event)"
-				[page]="paginationService.pagination.page"
-				[collectionSize]="paginationService.pagination.collectionSize"
-				[pageSize]="paginationService.pagination.pageSize"
-				class="d-flex align-items-end justify-content-end flex-fill text-capitalize m-1"
-				[maxSize]="5"
-			>
-			</hyr-pagination>
-		</div>
+	</ng-template>
+</hyr-page-header-wrapper>
+
+<hyr-job-post-selection
+	*ngIf="jobPostList && received && jobPostList?.docs?.length"
+	[websiteSettings]="websiteSettings"
+	[totalPages]="jobPostList.totalPages"
+	[selectedJobs]="selectedJobs"
+	[jobPostList]="jobPostList.docs"
+	(selectCurrentPage)="onSelectFirstPage($event)"
+	(selectAllPages)="onSelectAllPages()"
+	(resetFormData)="resetFormData()"
+>
+</hyr-job-post-selection>
+<div class="mt-4 font-weight-bold text-left">
+	{{ searchData?.hits?.total?.value }} <span class="text-color">{{ 'man_power_plan.vacancies' | translate }}</span>
+</div>
+<div class="w-100 mt-4">
+	<hyr-no-results-found *ngIf="!jobPostList?.docs?.length" [noResultsFound]="!jobPostList?.docs?.length">
+	</hyr-no-results-found>
+	<div *ngFor="let jobPost of jobPostList?.docs" class="mb-2">
+		<hyr-primary-card-wrapper [withPadding]="false">
+			<ng-template #headerTemplate>
+				<div class="align-items-center d-flex w-100 justify-content-between gap-2 no-gutters">
+					<div class="d-flex flex-wrap flex-sm-nowrap align-items-baseline gap-1">
+						<hyr-job-post-number [jobPostNumber]="jobPost?.job_post_number"></hyr-job-post-number>
+						<div class="fs-17 text-capitalize text-left font-weight-bold">
+							<span
+								class="text-truncate-sm-one-line tooltip-sm-none fit-width-content"
+								[ngbTooltip]="jobPost?.translations?.[currentUserLanguage]?.title || jobPost?.basic_details?.title"
+								>{{ jobPost?.translations?.[currentUserLanguage]?.title || jobPost?.basic_details?.title }}</span
+							>
+						</div>
+					</div>
+					<div class="d-flex gap-1 flex-row-reverse align-self-baseline col-auto">
+						<hyr-job-actions
+							[jobPost]="jobPost"
+							[type]="type"
+							[received]="received"
+							[websiteSettings]="websiteSettings"
+							(clickedAction)="clickedAction($event)"
+						></hyr-job-actions>
+						<hyr-main-job-post-action
+							class="d-none d-lg-block"
+							[jobPost]="jobPost"
+							[websiteSettings]="websiteSettings"
+							(editJobPostItem)="openJobPostSubmit($event.jobPost._id, $event.requestJob)"
+							(jobPostUpdated)="jobPostUpdated()"
+						></hyr-main-job-post-action>
+						<hyr-job-post-pretty-status
+							[status]="jobPost?.latest_status?.status"
+							[showInRow]="true"
+						></hyr-job-post-pretty-status>
+					</div>
+				</div>
+			</ng-template>
+			<ng-template #itemTemplate>
+				<div class="cursor-pointer" (click)="openDetails(jobPost)">
+					<hyr-job-post-item
+						*ngIf="userOrgStructures"
+						[jobPost]="jobPost"
+						[form]="postsFormGroup"
+						[received]="received"
+						(editJobPostItem)="openJobPostSubmit($event.jobPost._id, $event.requestJob)"
+						(deleteJobPostItem)="deleteJobPostItem($event._id)"
+						(jobPostUpdated)="jobPostUpdated()"
+						(jobPostSelectionUpdated)="jobPostSelectionUpdated($event)"
+						[userOrgStructures]="userOrgStructures"
+						[canUpdate]="canUpdate"
+						[canDelete]="canDelete"
+						[hideRequisitionViewDetails]="true"
+					></hyr-job-post-item>
+				</div>
+			</ng-template>
+		</hyr-primary-card-wrapper>
 	</div>
+	<hyr-pagination
+		*ngIf="jobPostList"
+		(valueChange)="changePage($event)"
+		[page]="paginationService.pagination.page"
+		[collectionSize]="paginationService.pagination.collectionSize"
+		[pageSize]="paginationService.pagination.pageSize"
+		class="d-flex align-items-end justify-content-end flex-fill text-capitalize m-1"
+	>
+	</hyr-pagination>
 </div>

@@ -3,25 +3,28 @@
 </div>
 <hyr-button
 	*ngIf="isDesignButtonShown"
-	class="d-flex d-lg-none full-width-container w-100"
-	label="others.new_version"
-	classes="btn-primary align-self-center w-100"
-	(clicked)="switchToNewDesign()"
+	class="d-flex d-lg-none w-100"
+	[block]="true"
+	label="others.classic_version"
+	type="btn-primary"
+	icon="ri-arrow-right-circle-line"
+	iconPosition="right"
+	(clicked)="switchToOldDesign()"
 ></hyr-button>
-<nav class="navbar navbar-expand-lg navbar-light bg-white w-100 light-shadow px-2 py-0">
+<nav class="py-2 nav-container" [ngClass]="[isFlat ? '' : 'border-bottom']">
 	<div class="d-flex justify-content-between align-items-center w-100">
-		<div class="d-flex align-items-center">
+		<div class="d-flex align-items-center gap-2 logo-container" [ngClass]="isFlat ? '' : 'px-3'">
 			<hyr-button
-				*ngIf="showBurgerMenu"
-				classes="btn-edit primary-border d-md-none"
-				icon="menu"
-				(clicked)="triggerLeftNavDisplay()"
+				class="d-lg-none"
+				type="btn-outline-dark"
+				icon="ri-menu-line"
+				(clicked)="triggerMainSideBar()"
+				*ngIf="isAuthenticated && mainNavService.isMainMenuAvailable"
 			></hyr-button>
-			<hyr-logo></hyr-logo>
+			<hyr-logo [loadDefaultLogo]="true"></hyr-logo>
 		</div>
-
-		<div class="d-flex align-items-center justify-content-center">
-			<div
+		<div class="d-flex align-items-center px-3 px-lg-0">
+			<!-- <div
 				*ngIf="isAuthenticated && isJobseekerViewShown"
 				class="d-none d-lg-flex border rounded p-3 toggle-user-border"
 			>
@@ -29,80 +32,63 @@
 					[inputData]="userSwitch"
 					(checkboxUpdated)="switchUser()"
 				></hyr-dynamic-input-painter>
+			</div> -->
+			<div class="d-flex mr-2" *ngIf="!isAuthenticated">
+				<a *ngIf="!isAuthenticationPage" routerLink="/auth" class="mr-3 text-dark">{{
+					'login.login' | translate
+				}}</a>
+				<a *ngIf="!isSignupPage" routerLink="/auth/jobseeker/signup" class="mr-3 text-dark">{{
+					'login.sign_up' | translate
+				}}</a>
 			</div>
-			<hyr-user-card *ngIf="isAuthenticated"></hyr-user-card>
-			<div class="seperator"></div>
-			<div class="px-2 cursor-pointer" *ngIf="isAuthenticated">
-				<span
-					class="icon material-icons p-2 rounded-circle bg-body fs-32"
-					(click)="isHelpPanelShown = !isHelpPanelShown"
-				>
-					help
-				</span>
-			</div>
-			<div
-				*ngIf="isAuthenticated"
-				class="position-relative clickable"
-				(click)="isNotificationPanelShown = !isNotificationPanelShown"
-			>
+			<hyr-language-selector
+				class="d-lg-block shadow-none"
+				[showTwoButtons]="false"
+				[isOnLandingPage]="false"
+				showFullText="true"
+				[ngClass]="{ 'd-none': isAuthenticated }"
+			></hyr-language-selector>
+			<div class="d-inline-flex justify-content-end position-relative fs-22 ml-4" *ngIf="isAuthenticated">
+				<div class="notification-button">
+					<hyr-button
+						[curve]="true"
+						icon="ri-notification-2-line"
+						type="btn-light2"
+						(clicked)="notificationPanelShown(!isNotificationPanelShown)"
+					></hyr-button>
+				</div>
 				<span
 					*ngIf="unseenNotificationsCount"
 					class="rounded-circle position-absolute bg-danger notification-count text-center text-white fs-12"
-					>{{ unseenNotificationsCount >= 100 ? '99+' : unseenNotificationsCount }}</span
-				>
-				<span class="icon material-icons p-2 rounded-circle bg-body fs-32"> notifications </span>
+				></span>
 			</div>
-			<div class="seperator"></div>
-			<ng-container *ngIf="!isAuthenticated">
+			<div class="px-2 cursor-pointer" *ngIf="isAuthenticated">
 				<hyr-button
-					*ngIf="!isAuthenticationPage"
-					label="login.login"
-					classes="btn-primary"
-					[ngClass]="[isSignupPage ? 'mx-2' : '']"
-					routerLink="/auth"
-				>
-				</hyr-button>
-				<hyr-button
-					label="login.sign_up"
-					classes="btn-primary"
-					class="mx-2"
-					*ngIf="!isSignupPage"
-					routerLink="/auth/jobseeker/signup"
-				>
-				</hyr-button>
-			</ng-container>
-
-			<hyr-language-selector
-				class="d-flex align-items-center"
-				showFullText="true"
-				[canChangeLanguageSelectorType]="true"
-				[showTwoButtons]="false"
-				[isOnLandingPage]="false"
-			></hyr-language-selector>
+					[curve]="true"
+					icon="ri-question-line"
+					type="btn-light"
+					(clicked)="helpPanelShown(!isHelpPanelShown)"
+				></hyr-button>
+			</div>
+			<hyr-user-card [isOnLandingPage]="false" *ngIf="isAuthenticated"></hyr-user-card>
 			<hyr-button
 				*ngIf="isDesignButtonShown"
 				class="d-none d-lg-flex px-2"
-				label="others.new_version"
-				classes="btn-primary align-self-center"
-				(clicked)="switchToNewDesign()"
+				label="others.classic_version"
+				type="btn-primary"
+				(clicked)="switchToOldDesign()"
 			></hyr-button>
 		</div>
 	</div>
-	<div
-		[ngbCollapse]="isNavbarCollapsed"
-		class="collapse navbar-collapse justify-content-between d-flex"
-		id="navbarSupportedContent"
+	<hyr-notification-panel
 		*ngIf="isAuthenticated"
-	></div>
+		[isNotificationPanelShown]="isNotificationPanelShown"
+		(showNotificationPanelClicked)="isNotificationPanelShown = false"
+		[unseenNotificationsCount]="unseenNotificationsCount"
+	></hyr-notification-panel>
+	<hyr-help-panel
+		*ngIf="isAuthenticated"
+		[isHelpPanelShown]="isHelpPanelShown"
+		(showHelpPanelClicked)="isHelpPanelShown = false"
+	></hyr-help-panel>
 </nav>
-<hyr-notification-panel
-	*ngIf="isAuthenticated"
-	[isNotificationPanelShown]="isNotificationPanelShown"
-	[unseenNotificationsCount]="unseenNotificationsCount"
-	(showNotificationPanelClicked)="isNotificationPanelShown = false"
-></hyr-notification-panel>
-
-<hyr-help-panel
-	[isHelpPanelShown]="isHelpPanelShown"
-	(showHelpPanelClicked)="isHelpPanelShown = false"
-></hyr-help-panel>

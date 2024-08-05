@@ -1,0 +1,5 @@
+<hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="shortToJob()" (closeButtonClicked)="onClose()">
+	<ng-template #itemTemplate>
+		<hyr-form-input [input]="jobsList" [form]="formGroup"></hyr-form-input>
+	</ng-template>
+</hyr-modal-wrapper>

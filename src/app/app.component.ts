@@ -5,8 +5,12 @@ import { environment } from 'src/environments/environment';
 import { ActivatedRoute, Router } from '@angular/router';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { PhoneInputService } from '@shared/components/form-inputs/components/phone-input/phone-input.service';
+import { NgbModalConfig, NgbTooltipConfig } from '@ng-bootstrap/ng-bootstrap';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { InactivityService } from '@shared/services/inactivity.service';
+import { apiPaths } from '@shared/api-paths';
+import { DictionaryLanguagesService } from './modules/technical-settings/system-languages/dictionary-languages.service';
+import { BackButtonService } from '@shared/components/back/back.service';
 
 @Component({
 	selector: 'hyr-root',
@@ -22,12 +26,21 @@ export class AppComponent implements OnInit {
 		private route: ActivatedRoute,
 		private phoneInputService: PhoneInputService,
 		private inactivityService: InactivityService,
+		private modalConfig: NgbModalConfig,
+		private toolTipConfig: NgbTooltipConfig,
+		private dictionaryLanguagesService: DictionaryLanguagesService,
 		private router: Router,
+		private backButtonService: BackButtonService,
 	) {}
 
 	ngOnInit(): void {
 		this.getWebsiteSettings();
+		this.currentUserService.addGtmToDom();
 		this.loadRecpatchScript();
+		this.loadModalDefaultConfig();
+		this.loadToolTipConfig();
+		this.loadSystemLanguages();
+		this.backButtonService.generatePreviousUrl();
 	}
 
 	readLanguageFromUrl(): void {
@@ -85,5 +98,28 @@ export class AppComponent implements OnInit {
 				}
 			},
 		);
+	}
+
+	loadModalDefaultConfig(): void {
+		this.modalConfig.centered = true;
+		this.modalConfig.backdropClass = 'w-100 h-100';
+		this.modalConfig.backdrop = 'static';
+		this.modalConfig.keyboard = false;
+	}
+
+	loadToolTipConfig(): void {
+		this.toolTipConfig.placement = `${
+			this.currentUserService.getCurrentLanguage().toUpperCase() === 'AR' ? 'left' : 'right'
+		} auto`;
+		//displayed when the user hovers over the element
+		this.toolTipConfig.triggers = 'hover';
+		// used to make sure the ngToolTip overflow over an element
+		this.toolTipConfig.container = 'body';
+	}
+
+	loadSystemLanguages(): void {
+		this.dictionaryLanguagesService
+			.getDictionaryLanguagesList(apiPaths?.dictionaryLanguages?.dictionaryLanguagesList)
+			.subscribe();
 	}
 }

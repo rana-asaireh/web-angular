@@ -1,3 +1,37 @@
-.folder-name {
-	max-width: 200px;
+.folder {
+	height: 50px;
+	width: 65px;
+	border-radius: 0;
+	transform: perspective(11em) rotateX(-40deg);
+}
+.folder-head {
+	width: 60px;
+	height: 5px;
+	position: relative;
+	margin-left: -0.5px;
+
+	&::before {
+		content: '';
+		clip-path: polygon(75% 0, 100% 100%, 100% 100%, 0 100%, 0 0);
+		position: absolute;
+		top: -6px;
+		left: 0;
+		width: 39px;
+		height: 8px;
+		background: var(--primary);
+		border-top-left-radius: 2px;
+		margin: 0;
+	}
+
+	&::after {
+		content: '';
+		position: absolute;
+		top: -5px;
+		left: 0;
+		width: 1px;
+		height: 8px;
+		background: var(--primary);
+		margin: 0;
+		border-top-left-radius: 1px;
+	}
 }

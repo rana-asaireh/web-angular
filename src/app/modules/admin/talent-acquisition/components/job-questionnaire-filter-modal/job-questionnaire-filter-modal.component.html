@@ -1,37 +1,27 @@
-<div class="modal-header">
-	<h6 class="modal-title w-100 fs-20 font-weight-bold gray-text-600 mb-3 text-center">
-		{{ 'settings.job_questions.questionnaire_form' | translate }}
-	</h6>
-</div>
-<div class="modal-body">
-	<div class="d-flex border-bottom">
-		<div>{{ 'settings.job_questions.questionnaire' | translate }}</div>
-		:
-		<div class="mx-2">
-			{{ questionnaireName }}
+<hyr-modal-wrapper
+	[modalSchema]="modalSchema"
+	(submitClicked)="submitQuestionnaireFilter()"
+	(closeButtonClicked)="closeModal.emit()"
+	[submitButtonIsDisabled]="isLoading"
+>
+	<ng-template #itemTemplate>
+		<div class="d-flex justify-content-center align-items-center h-100 w-100 pt-3" *ngIf="isLoading">
+			<hyr-primary-spinner size="spinner-lg"></hyr-primary-spinner>
 		</div>
-	</div>
-	<form class="d-flex flex-column" [formGroup]="formGroup">
-		<div class="d-flex flex-column mt-3" *ngFor="let input of questionsList; index as i">
-			<hyr-dynamic-input-painter
-				[formGroup]="formGroup"
-				[inputData]="input"
-				[showComment]="false"
-			></hyr-dynamic-input-painter>
-		</div>
-	</form>
-</div>
-<div class="modal-footer d-flex justify-content-center">
-	<hyr-button
-		(clicked)="closeModal.emit()"
-		type="button"
-		classes="btn-outline-primary"
-		label="others.cancel"
-	></hyr-button>
-	<hyr-button
-		(clicked)="submitQuestionnaireFilter()"
-		type="button"
-		classes="btn-primary"
-		label="others.submit"
-	></hyr-button>
-</div>
+		<hyr-questionnaires
+			*ngIf="!isLoading && questionnaires"
+			[questionnaires]="questionnaires"
+			[isShowQuestionComment]="false"
+			[formGroup]="formGroup"
+		></hyr-questionnaires>
+	</ng-template>
+	<ng-template #buttonsTemplate>
+		<hyr-button
+			type="btn-secondary"
+			(clicked)="submitQuestionnaireFilter(true)"
+			label="talent_acquisition.reset_all"
+			class="mr-auto"
+			[disabled]="isLoading"
+		></hyr-button>
+	</ng-template>
+</hyr-modal-wrapper>

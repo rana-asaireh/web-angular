@@ -18,6 +18,7 @@ import { InputBase } from '../form-inputs/input-base';
 import { InputsGeneratorService } from '../form-inputs/services/inputs-generator.service';
 import { isNotNullable } from '@shared/utilities/object';
 import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, REJECTION_REASON } from '@shared/constants/inputs';
+import { formInputSize } from '@shared/models/form-input.model';
 
 @Component({
 	selector: 'hyr-dropdown-values-renderer',
@@ -32,6 +33,7 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges {
 	// this is used for loading cities and universities when a country is selected
 	@Input() selectedCountry = '';
 	@Input() keyReference: number | undefined;
+	@Input() isApiCallDisabled = false;
 	@Input() inputSchema: InputBase = {
 		value: '',
 		controlType: '',
@@ -46,8 +48,10 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges {
 		},
 	};
 	@Input() optionsExist = false;
+	@Input() size: formInputSize = 'md';
 	@Output() dropDownChanged: EventEmitter<any> = new EventEmitter();
 	@Output() dropDownCleared: EventEmitter<any> = new EventEmitter();
+	@Output() dropdownScrolledToEnd = new EventEmitter();
 	@Output() dropdownValueAssignedOnLoad: EventEmitter<any> = new EventEmitter();
 	fieldSchema!: Dropdown<{}>;
 	formattedResponseData: any;
@@ -145,7 +149,7 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges {
 		if (this.dropdownKey === DROPDOWN_VALUES.NATIONALITIES) {
 			this.dropdownKey = DROPDOWN_VALUES.COUNTRIES;
 		}
-		if (this.dropdownKey) {
+		if (this.dropdownKey && !this.isApiCallDisabled) {
 			if (this.dropdownKey && this.dropdownType === DROPDOWN_VALUES_SECTION_TYPES.INTERNAL_DATABASE) {
 				this.dropdownListService.getList(this.dropdownKey, { name: term }, true).subscribe(data => {
 					this.setupDropDownOptions(data.docs);

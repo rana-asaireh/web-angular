@@ -1,8 +1,12 @@
-<div class="input-group" [formGroup]="form">
+<div [formGroup]="form">
 	<textarea
-		class="form-control"
+		class="form-control shadow-none"
 		[rows]="input?.config?.rows || 3"
 		[id]="input['key']"
+		[ngClass]="[
+				input.config?.textInputSize || '',
+				field?.invalid && (field?.dirty || field?.touched) ? 'is-invalid' : '',
+			]"
 		[formControlName]="input['key']"
 		[placeholder]="
 			input['placeholder']
@@ -13,10 +17,9 @@
 				? (input?.config?.translationsPrefix + '.' + input['label'] | translate)
 				: (input['label'] | translate)
 		"
-		[ngClass]="input.config?.classes"
 		aria-label="textarea"
-		[readOnly]="input.config?.isReadOnly"
-		[class.no-resize]="input.config?.disableResize"
+		[attr.disabled]="input.config?.isDisabled ? input.config?.isDisabled : null"
+		[class.no-resize]="input.config?.disableResize || input.config?.isDisabled"
 		(ngModelChange)="onChange()"
 		(input)="autoResizing($event)"
 		[class.no-resize]="input.config?.autoResize"

@@ -64,11 +64,11 @@ export class StandardEvaluationFormCriteriaComponent implements OnInit {
 			key: inputKey,
 			label: '',
 			config: {
-				isReadOnly: this.isPreview,
-				classes: 'w-100',
+				isDisabled: this.isPreview,
 				hideTopLabel: true,
 				isNgbRadio: this.themeVariables.isRadio,
 				values: this.getValues(this.criterion.type),
+				isThemedRadioGroup: true,
 			},
 			validation: { required: !this.criterion?.not_calculated && !this.criterion.optional },
 		});
@@ -126,7 +126,7 @@ export class StandardEvaluationFormCriteriaComponent implements OnInit {
 					label:
 						(!this.hideQuestionWeight
 							? this.convertScore.transform(markingCriterion.value, this.evaluationFormScore) +
-							  (this.evaluationFormScore === 100 ? ' % ' : ' ')
+							  (this.evaluationFormScore === 100 ? '% ' : ' ')
 							: '') + markingCriterion.name,
 				};
 			});

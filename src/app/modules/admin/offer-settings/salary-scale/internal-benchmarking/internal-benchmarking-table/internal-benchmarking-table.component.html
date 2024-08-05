@@ -1,10 +1,10 @@
 <div class="bg-white h-100 p-4 d-flex flex-column">
-	<hyr-search-bar
+	<hyr-shared-filters
 		(formSubmitted)="submitSearch($event)"
 		class="mb-3 align-self-end form-control-md"
 		[filterOptions]="filterOptions"
 	>
-	</hyr-search-bar>
+	</hyr-shared-filters>
 
 	<table class="table">
 		<tr>
@@ -37,16 +37,11 @@
 				<td>{{ row.allowances }}</td>
 				<td>{{ row.gross }}</td>
 				<td class="d-flex justify-content-end">
-					<!-- <hyr-button *ngIf="canDelete" type="button" [classes]="'btn btn-link p-0'"
+					<!-- <hyr-button *ngIf="canDelete"   [classes]="'btn btn-link p-0'"
 						label="settings.internal_benchmarking.delete" (clicked)="deleteRow(row)">
 					</hyr-button> -->
 
-					<hyr-button
-						(clicked)="deleteRow(row)"
-						classes="btn-delete bg-white mr-1 btn-sm p-2 fs-16 primary-border text-danger w-auto"
-						*ngIf="canDelete"
-						icon="delete"
-					>
+					<hyr-button type="btn-outline-primary" (clicked)="deleteRow(row)" *ngIf="canDelete" icon="delete">
 					</hyr-button>
 				</td>
 			</tr>
@@ -63,7 +58,6 @@
 		[collectionSize]="pagination.collectionSize"
 		[pageSize]="pagination.pageSize"
 		class="d-flex align-items-end justify-content-end flex-fill text-capitalize"
-		[maxSize]="5"
 	>
 	</hyr-pagination>
 </div>

@@ -10,13 +10,14 @@ import { FormGroup } from '@angular/forms';
 export class RadioComponent implements OnChanges {
 	@Input() input: InputBase<string>;
 	@Input() form: FormGroup = new FormGroup({});
+	@Input() block = false;
 	@Output() inputUpdated = new EventEmitter<any>();
 	// unique value for each radio button in group
 	@Input() controlName: any;
 	// this is used to make sure we always get a unique id for the radio buttons
 	id = Date.now();
 	document = document;
-
+	currentActive? = null;
 	constructor() {
 		this.input = {
 			value: '',
@@ -59,6 +60,9 @@ export class RadioComponent implements OnChanges {
 	}
 
 	inputChanged(value: any): void {
+		if (this.input.config?.radioStyle === 'individualBackground') {
+			this.currentActive = value;
+		}
 		this.inputUpdated.emit({ input: this.input, value });
 	}
 }

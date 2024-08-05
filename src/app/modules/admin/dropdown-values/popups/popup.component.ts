@@ -9,8 +9,8 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { DynamicInput, Validations } from '@shared/models/dynamic-input.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { DictionaryService } from '../../dictionary/services/dictionary.service';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { IMAGE_EXTENSIONS } from '@shared/constants/inputs';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
 	selector: 'hyr-create-popup',
@@ -28,7 +28,7 @@ export class CreatePopupComponent implements OnInit {
 		config: FormInputConfig<unknown>['config'];
 	}[] = [];
 	@Input() extraFields?: DynamicInput[];
-
+	@Input() modalSchema: ModalWrapper = {};
 	inputNames: string[] = [];
 	form: FormGroup = new FormGroup({});
 	showFromToErrorMsg = false;
@@ -40,45 +40,30 @@ export class CreatePopupComponent implements OnInit {
 		type: 'text',
 		label: 'settings.dropdown_values.name',
 		validation: { required: true },
-		config: {
-			classes: 'w-100',
-		},
 	});
 	experienceTo: InputBase<string> = new TextBox({
 		key: 'experienceTo',
 		type: 'number',
 		label: 'settings.dropdown_values.experience_to',
 		validation: { required: true, min: 0 },
-		config: {
-			classes: 'w-100',
-		},
 	});
 	experienceFrom: InputBase<string> = new TextBox({
 		key: 'experienceFrom',
 		type: 'number',
 		label: 'settings.dropdown_values.experience_from',
 		validation: { required: true, min: 0 },
-		config: {
-			classes: 'w-100',
-		},
 	});
 	min: InputBase<string> = new TextBox({
 		key: 'min',
 		type: 'number',
 		label: 'others.min',
 		validation: { required: true, min: 0, max: 100 },
-		config: {
-			classes: 'w-100',
-		},
 	});
 	max: InputBase<string> = new TextBox({
 		key: 'max',
 		type: 'number',
 		label: 'others.max',
 		validation: { required: true, min: 0, max: 100 },
-		config: {
-			classes: 'w-100',
-		},
 	});
 
 	icon: InputBase<string> = new FileUpload({
@@ -98,9 +83,6 @@ export class CreatePopupComponent implements OnInit {
 		type: 'text',
 		label: '',
 		validation: { required: true },
-		config: {
-			classes: 'w-100',
-		},
 	});
 	constructor(
 		public activeModal: NgbActiveModal,
@@ -114,6 +96,9 @@ export class CreatePopupComponent implements OnInit {
 	}
 
 	ngOnInit(): void {
+		if (this.header) {
+			this.modalSchema.title = this.header;
+		}
 		this.dictonaryService.getAllLanguages().subscribe();
 		this.inputNames = this.inputs.map(input => input.inputName);
 		const inputsArray: InputBase<any>[] = [];
@@ -140,7 +125,8 @@ export class CreatePopupComponent implements OnInit {
 						return {
 							...this.translationInputSchema,
 							key: field.inputName,
-							label: field.inputName,
+							label: field.inputLabel || field.inputName,
+							placeholder: 'others.enter',
 							value: field.inputValue,
 							validation: {
 								...this.translationInputSchema.validation,
@@ -189,7 +175,6 @@ export class CreatePopupComponent implements OnInit {
 		if (this.uploadInProgress) {
 			this.toast.show(this.translate.instant('settings.upload_not_done'), {
 				classname: 'bg-danger text-light',
-				delay: TOAST_DEFAULT_DELAY,
 			});
 			return;
 		}

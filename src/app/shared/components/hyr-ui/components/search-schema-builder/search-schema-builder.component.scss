@@ -1,0 +1,18 @@
+::ng-deep {
+	hyr-search-schema-builder {
+		.accordion-item {
+			padding-bottom: 0.5rem;
+		}
+	}
+}
+
+.section-header {
+	height: 3.063rem !important;
+	border-radius: 0.375rem !important;
+	text-align: left;
+}
+.sticky {
+	position: sticky;
+	bottom: -28px;
+	z-index: 1078;
+}

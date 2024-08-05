@@ -55,6 +55,8 @@ import { NgDropdownPanelService } from './ng-dropdown-panel.service';
 import { SanitizerService } from '@shared/services/sanitizer/sanitizer.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
+import { ModalComponent } from '@shared/components/modal/modal.component';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 
 export const SELECTION_MODEL_FACTORY = new InjectionToken<SelectionModelFactory>('ng-select-selection-model');
 export type AddTagFn = (term: string) => any | Promise<any>;
@@ -112,14 +114,16 @@ export class NgSelectComponent implements OnDestroy, OnChanges, OnInit, AfterVie
 	@Input() minTermLength = 0;
 	@Input() editableSearchTerm = false;
 	@Input() keyDownFn = (_: KeyboardEvent) => true;
-
+	@Input() isInvalid = false;
+	@Input() isWithClearAfterSelect = false;
+	@Input() isWithCancelSelectedItemConfirmation = false;
+	@Input() cancelConfirmationMessage = '';
 	@Input() @HostBinding('class.ng-select-typeahead') typeahead: any;
 	@Input() @HostBinding('class.ng-select-multiple') multiple = false;
 	@Input() @HostBinding('class.ng-select-taggable') addTag: boolean | AddTagFn = false;
 	@Input() @HostBinding('class.ng-select-searchable') searchable = true;
 	@Input() @HostBinding('class.ng-select-clearable') clearable = true;
 	@Input() @HostBinding('class.ng-select-opened') isOpen = false;
-
 	@Input()
 	get items(): any[] {
 		return this._items;
@@ -247,6 +251,7 @@ export class NgSelectComponent implements OnDestroy, OnChanges, OnInit, AfterVie
 		private sanitizer: SanitizerService,
 		private toastService: ToastService,
 		private translateService: TranslateService,
+		private modalService: NgbModal,
 	) {
 		this._mergeGlobalConfig(config);
 		this.itemsList = new ItemsList(this, newSelectionModel());
@@ -393,11 +398,7 @@ export class NgSelectComponent implements OnDestroy, OnChanges, OnInit, AfterVie
 			this.focus();
 		}
 
-		if (this.searchable) {
-			this.open();
-		} else {
-			this.toggle();
-		}
+		this.toggle();
 	}
 
 	handleArrowClick() {
@@ -523,6 +524,10 @@ export class NgSelectComponent implements OnDestroy, OnChanges, OnInit, AfterVie
 		if (this.closeOnSelect || this.itemsList.noItemsToSelect) {
 			this.close();
 		}
+
+		if (this.isWithClearAfterSelect) {
+			this.handleClearClick();
+		}
 	}
 
 	focus() {
@@ -537,7 +542,22 @@ export class NgSelectComponent implements OnDestroy, OnChanges, OnInit, AfterVie
 		if (!item) {
 			return;
 		}
+		if (this.isWithCancelSelectedItemConfirmation) {
+			this.isOpen = false;
+			const modalReference = this.modalService.open(ModalComponent);
+			modalReference.componentInstance.header = 'others.cancel';
+			modalReference.componentInstance.body = this.translateService.instant(this.cancelConfirmationMessage);
+			modalReference.result.then(result => {
+				if (result) {
+					this.unselectss(item);
+				}
+			});
+		} else {
+			this.unselectss(item);
+		}
+	}
 
+	unselectss(item: NgOption): void {
 		this.itemsList.unselect(item);
 		this.focus();
 		this._updateNgModel();
@@ -626,7 +646,6 @@ export class NgSelectComponent implements OnDestroy, OnChanges, OnInit, AfterVie
 		if (this._isComposing && !this.searchWhileComposing) {
 			return;
 		}
-
 		this.searchTerm = term;
 		if (this._isTypeahead && (this._validTerm || this.minTermLength === 0)) {
 			this.typeahead.next(term);
@@ -908,7 +927,7 @@ export class NgSelectComponent implements OnDestroy, OnChanges, OnInit, AfterVie
 	}
 
 	private _handleTab($event: KeyboardEvent) {
-		if (this.isOpen === false && !this.addTag) {
+		if (!this.isOpen && !this.addTag) {
 			return;
 		}
 

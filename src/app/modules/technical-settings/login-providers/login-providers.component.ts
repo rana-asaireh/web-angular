@@ -8,7 +8,6 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { ServiceProvider } from '@shared/models/service-provider.model';
 import { ServiceProviderService } from '@shared/services/service-provider/service-provider.service';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
 
 @Component({
@@ -90,7 +89,6 @@ export class LoginProvidersComponent implements OnInit {
 			this.serviceProviderService.updateLoginProviders(this.formGroup.getRawValue()).subscribe(() => {
 				this.toastService.show(this.translateService.instant('technical_settings.submitted_successfully'), {
 					classname: 'bg-success text-light',
-					delay: TOAST_DEFAULT_DELAY,
 				});
 			});
 		}

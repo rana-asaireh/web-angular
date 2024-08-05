@@ -1,5 +1,4 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
 import { apiPaths } from '@shared/api-paths';
 import { USER_TYPES } from '@shared/constants/users';
 import { LANGUAGE } from '@shared/constants/website-settings';
@@ -31,7 +30,6 @@ export class BurgerMenuComponent implements OnInit {
 
 	constructor(
 		public currentUserService: CurrentUserService,
-		private router: Router,
 		private websiteSettingsService: WebsiteSettingsService,
 		private socketService: SocketService,
 	) {}
@@ -62,12 +60,8 @@ export class BurgerMenuComponent implements OnInit {
 	}
 
 	logout(): void {
-		const userAuthenticationPath = this.currentUserService.getUserAuthenticationPage();
-		this.currentUserService.removeUserData();
 		this.socketService?.disconnectSocket();
-		this.websiteSettingsService.loadWebsiteSettings().subscribe(() => {
-			this.router.navigateByUrl(userAuthenticationPath);
-		});
+		this.currentUserService.handleUserLoggingOut({ path: this.currentUserService.getUserAuthenticationPage() });
 	}
 
 	userInit(): void {

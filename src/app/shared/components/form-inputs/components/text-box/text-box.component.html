@@ -1,8 +1,17 @@
-<div *ngIf="!fGroupName" class="textbox-wrapper">
-	<div class="input-group" [formGroup]="form">
+<div *ngIf="!fGroupName">
+	<div
+		[ngClass]="[input.config?.direction || '', input.config?.vertical ? 'flex-column' : 'flex-row']"
+		class="position-relative"
+		[formGroup]="form"
+	>
 		<input
-			class="form-control"
-			[readOnly]="input.config?.isReadOnly"
+			class="form-control shadow-none"
+			[ngClass]="[
+				input.config?.textInputSize || '',
+				field?.invalid && (field?.dirty || field?.touched) ? 'is-invalid' : '',
+				size
+			]"
+			[attr.disabled]="input.config?.isDisabled ? input.config?.isDisabled : null"
 			[name]="input.key"
 			autocomplete="off"
 			[type]="input['type'] || 'text'"
@@ -17,8 +26,8 @@
 					: (input['label'] | translate)
 			"
 			aria-label="text-box"
-			[ngClass]="input.config?.classes"
 			(keydown)="keyDown($event)"
+			(keypress)="keypress($event)"
 			(keyup)="keyup()"
 			(change)="onChange()"
 			(blur)="onBlur()"
@@ -30,27 +39,32 @@
 			[ngbTypeahead]="input.config?.typeAheadOperatorFunction || typeAheadOperatorFunction"
 			(selectItem)="onItemSelected($event)"
 			[pattern]="input?.validation?.pattern || '.*'"
+			[maxlength]="input?.validation?.maxNumberLength ? input?.validation?.maxNumberLength : null"
 		/>
-		<span class="input-group-text" *ngIf="input.config?.addonLabel">
-			{{ input.config?.addonLabel }}
-		</span>
 	</div>
-
-	<label *ngIf="minErrorMsg" class="text-danger fs-11 my-1"
-		>{{ 'validation.minimum_value_should_be_or_more' | translate: { value: this.input?.validation?.min } }}
-	</label>
-	<label *ngIf="maxErrorMsg" class="text-danger fs-11 my-1">{{
-		'validation.maximum_value_should_be_or_less' | translate: { value: this.input?.validation?.max }
-	}}</label>
+	<ng-container [ngTemplateOutlet]="errorMsg"> </ng-container>
 </div>
 
 <!--For nested form groups-->
 <div *ngIf="fGroupName">
-	<div class="input-group" [formGroup]="form">
-		<div formGroupName="{{ fGroupName }}" class="w-100">
+	<div
+		[ngClass]="[
+			input.config?.direction || '',
+			input.config?.vertical ? 'flex-column' : 'flex-row',
+			input.config?.textInputSize || '',
+			field?.invalid && (field?.dirty || field?.touched)
+				? 'is-invalid'
+				: field?.valid && field?.touched
+				? 'is-valid'
+				: ''
+		]"
+		[formGroup]="form"
+	>
+		<div formGroupName="{{ fGroupName }}">
 			<input
-				class="form-control"
-				[readOnly]="input.config?.isReadOnly"
+				class="form-control shadow-none"
+				[ngClass]="[input.config?.textInputSize || '']"
+				[attr.disabled]="input.config?.isDisabled ? input.config?.isDisabled : null"
 				[name]="input.key"
 				autocomplete="off"
 				[min]="input?.validation?.min"
@@ -67,20 +81,20 @@
 						: (input['label'] | translate)
 				"
 				aria-label="text-box"
-				[ngClass]="input.config?.classes"
 				(keyup)="keyup()"
 				(blur)="onBlur()"
 				aria-describedby="ats-text-input"
 			/>
-			<span class="input-group-text" *ngIf="input.config?.addonLabel">
-				{{ input.config?.addonLabel }}
-			</span>
 		</div>
 	</div>
-	<label *ngIf="minErrorMsg" class="text-danger fs-11 my-1"
-		>{{ 'validation.minimum_value_should_be' | translate }} {{ input?.validation?.min }}</label
-	>
-	<label *ngIf="maxErrorMsg" class="text-danger fs-11 my-1"
-		>{{ 'validation.maximum_value_should_be' | translate }} {{ input?.validation?.max }}</label
-	>
+	<ng-container [ngTemplateOutlet]="errorMsg"> </ng-container>
 </div>
+
+<ng-template #errorMsg>
+	<label *ngIf="minErrorMsg" class="text-danger fs-11 my-1"
+		>{{ 'validation.minimum_value_should_be_or_more' | translate: { value: this.input?.validation?.min } }}
+	</label>
+	<label *ngIf="maxErrorMsg" class="text-danger fs-11 my-1">{{
+		'validation.maximum_value_should_be_or_less' | translate: { value: this.input?.validation?.max }
+	}}</label>
+</ng-template>

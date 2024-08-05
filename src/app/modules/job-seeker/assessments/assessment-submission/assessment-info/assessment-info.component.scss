@@ -1,0 +1,10 @@
+@import 'variables.scss';
+@media (min-width: ($lg)) {
+	.info-container {
+		min-width: 250px;
+		min-height: 80px;
+	}
+}
+p {
+	margin: 0;
+}

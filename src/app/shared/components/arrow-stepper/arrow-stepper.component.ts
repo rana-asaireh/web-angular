@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, Output, EventEmitter } from '@angular/core';
+import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
@@ -6,21 +6,20 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 	templateUrl: './arrow-stepper.component.html',
 	styleUrls: ['./arrow-stepper.component.scss'],
 })
-export class ArrowStepperComponent implements OnInit {
-	@Input() subTitle = '';
+export class ArrowStepperComponent {
 	@Input() size = 'lg';
 	@Input() activatePrevious = false;
 	@Input() activeStepIndex = -1;
 	@Input() steps: any;
 	@Input() highlightedStep = -1;
 	@Input() clickable = false;
+	@Input() background = 'bg-white';
+
 	@Output() stepSelected = new EventEmitter();
 	@Input() showSubTitle = true;
 	LANGUAGE = this.currentUserService.getCurrentLanguage().toUpperCase();
 
 	constructor(private currentUserService: CurrentUserService) {}
-
-	ngOnInit(): void {}
 
 	setActiveStep(step: any, index: number): void {
 		this.highlightedStep = index;

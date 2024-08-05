@@ -20,6 +20,7 @@ import { DropdownItem } from '@shared/models/dropdown-list-item.model';
 })
 export class RegistrationFormComponent implements OnInit {
 	profileData!: Profile;
+	steps: RegistrationFormStep[] = [];
 	registrationFormStep: RegistrationFormStep | undefined;
 	registrationStepFormGroup = new FormGroup({
 		id: new FormControl(''),
@@ -47,6 +48,7 @@ export class RegistrationFormComponent implements OnInit {
 	ngOnInit(): void {
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.getRegistrationFormData();
+		this.getRegistrationFormSteps();
 		const userData = this.currentUserService.getUserData();
 		if (!userData.user.registration_form?.dynamic_registration_form) {
 			this.router.navigate(['/job-seeker/complete-registration']);
@@ -73,6 +75,12 @@ export class RegistrationFormComponent implements OnInit {
 		});
 	}
 
+	getRegistrationFormSteps(): void {
+		this.registrationFormService.getRegistrationFormSteps().subscribe((steps: RegistrationFormStep[]) => {
+			this.steps = steps;
+		});
+	}
+
 	getRegistrationFormStep(activeStep: number = 1, data: Profile): any {
 		this.registrationFormService
 			.getRegistrationFormStep(activeStep + 1)
@@ -84,6 +92,7 @@ export class RegistrationFormComponent implements OnInit {
 						}
 					});
 				});
+
 				this.profileData = data;
 				this.registrationFormStep = stepData;
 				this.stepsCount = stepData.steps_count;

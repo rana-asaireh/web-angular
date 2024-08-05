@@ -14,7 +14,7 @@ import { SurveyThemeService } from '../../service/survey-theme.service';
 import { ThemeVariables } from '@shared/models/evaluation-form-theme.model';
 import { SurveyService } from '../../service/survey.service';
 import { Router } from '@angular/router';
-import { NUMBER_ROUND_2_DIGITS, SURVEY_QUESTION_TYPES, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { NUMBER_ROUND_2_DIGITS, SURVEY_QUESTION_TYPES } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-standard-survey-form',
@@ -40,7 +40,7 @@ export class StandardSurveyFormComponent implements OnInit, AfterViewInit, OnDes
 		label: '',
 		config: {
 			rows: 7,
-			isReadOnly: false,
+			isDisabled: false,
 		},
 	});
 	recommendationOptionsInput = new Radio({
@@ -51,7 +51,7 @@ export class StandardSurveyFormComponent implements OnInit, AfterViewInit, OnDes
 			hideTopLabel: true,
 			isNgbRadio: true,
 			values: [],
-			isReadOnly: false,
+			isDisabled: false,
 		},
 		validation: { required: true },
 	});
@@ -87,10 +87,10 @@ export class StandardSurveyFormComponent implements OnInit, AfterViewInit, OnDes
 
 	preparePreviewForm(): void {
 		if (this.recommendationOptionsInput?.config) {
-			this.recommendationOptionsInput.config.isReadOnly = this.isPreview;
+			this.recommendationOptionsInput.config.isDisabled = this.isPreview;
 		}
 		if (this.generalComments?.config) {
-			this.generalComments.config.isReadOnly = this.isPreview;
+			this.generalComments.config.isDisabled = this.isPreview;
 		}
 	}
 
@@ -218,13 +218,14 @@ export class StandardSurveyFormComponent implements OnInit, AfterViewInit, OnDes
 		this.form.markAllAsTouched();
 		scrollToFirstInvalidControl();
 		if (this.form.valid && this.freeQuestionsNamesValid(this.categories)) {
-			const modalReference = this.modalService.open(ModalComponent);
+			const modalReference = this.modalService.open(ModalComponent, { centered: true });
 			modalReference.componentInstance.header = this.translateService.instant(
 				'talent_acquisition.submit_survey_confirmation_header',
 			);
 			modalReference.componentInstance.body = this.translateService.instant(
 				'talent_acquisition.submit_survey_confirmation_body',
 			);
+			modalReference.componentInstance.confirmationType = 'submit';
 			modalReference.result.then(
 				() => {
 					if (this.surveyName) {
@@ -293,7 +294,6 @@ export class StandardSurveyFormComponent implements OnInit, AfterViewInit, OnDes
 		this.surveyService.fillSurvey(surveyData).subscribe(() => {
 			this.toastService.show(this.translateService.instant('talent_acquisition.survey_submitted_successfully'), {
 				classname: 'bg-success text-light',
-				delay: TOAST_DEFAULT_DELAY,
 			});
 			this.router.navigate(['/']);
 		});

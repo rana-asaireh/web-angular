@@ -5,13 +5,14 @@
         "show_job_details": "Show job details",
         "all_candidates": "All candidates",
         "search_by": "Search by Reference ID, Mobile ...",
-        "show_profile": "Show profile",
+        "show_profile_key": "Show Profile",
         "details": "candidate details",
         "results": "Results",
         "tags_success": "Tags has been added successfully",
         "apply": "Apply candidate",
-        "shortlist_against_a_job": "Shortlist Against a Job",
+        "shortlist_against_job": "Shortlist Against Job",
         "select_job": "Select job",
+        "select_job_key": "Select Job",
         "no_video_found": "no video was uploaded for this profile",
         "candidate_added_to_job_successfully": "Candidate added to job successfully",
         "candidate_search": "Candidate Search",
@@ -20,7 +21,7 @@
         "org_name": "Org. Name",
         "internal_database": "Internal Database",
         "internal_database_fields": "Internal Database Fields",
-        "current_last_project": "Current/Last Project",
+        "current_last_project_v1": "Current / Last Project",
         "function": "Function",
         "subfunction": "Subfunction",
         "duty": "Duty",
@@ -31,11 +32,13 @@
         "base_salary": "Base Salary",
         "recommendation_yes_no": "Recommendation (Yes/No)",
         "demob_date": "Demob Date",
-        "new_project_nomination_assignment": "New Project Nomination/Assignment",
+        "new_project_nomination_assignment_v1": "New Project Nomination / Assignment",
         "status": "Status",
         "current_project": "Current Project",
         "last_project": "Last Project",
         "sector": "Sector",
-        "recommendation": "Recommendation"
+        "recommendation": "Recommendation",
+        "shortlist_against_another_job":"Shortlist Against Another Job"
+
     }
 }

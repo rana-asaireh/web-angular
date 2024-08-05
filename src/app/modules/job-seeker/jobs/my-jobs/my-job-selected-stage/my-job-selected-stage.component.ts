@@ -4,7 +4,6 @@ import { TranslateService } from '@ngx-translate/core';
 import { Applicant, ListItem } from '@shared/models/applicant';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { JobsService } from '../../services/jobs.service';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-my-job-selected-stage',
@@ -48,7 +47,6 @@ export class MyJobSelectedStageComponent implements OnInit, AfterViewInit {
 		this.jobsService.uploadDocument(applicationId, arr).subscribe(data => {
 			this.toast.show(this.translate.instant('job_seeker.files_uploaded_successfully'), {
 				classname: 'bg-success text-light',
-				delay: TOAST_DEFAULT_DELAY,
 			});
 			this.jobItem = data;
 			this.getdocumentList();

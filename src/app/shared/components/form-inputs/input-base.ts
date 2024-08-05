@@ -1,3 +1,14 @@
+import { breakPoints } from '@shared/constants/general';
+import { fileUpload } from '@shared/models/file-upload.model';
+import {
+	datePickerSize,
+	dateType,
+	direction,
+	inputGroupSize,
+	ngSelectInputSize,
+	selectInputSize,
+	textInputSize,
+} from '@shared/models/ui.model';
 export interface FormInputConfig<T> {
 	value?: T;
 	key: string;
@@ -13,8 +24,23 @@ export interface FormInputConfig<T> {
 	withDelete?: boolean;
 	custom_hint?: string;
 	custom_hint_variable?: any;
+	textInputSize?: textInputSize;
+	selectInputSize?: selectInputSize;
+	ngSelectInputSize?: ngSelectInputSize;
+	inputGroupSize?: inputGroupSize;
+	datePickerSize?: datePickerSize;
+	isDisabled?: boolean;
+	direction?: direction;
+	fileUploadType?: fileUpload;
+	isSwitch?: boolean;
+	dateType?: dateType;
+	filterStyle?: boolean;
 	custom_error_msg?: string[];
 	custom_error_variable?: number | string;
+	isFilterField?: boolean;
+	isCropEnabled?: boolean;
+	dropdownTextTurncate?: boolean;
+	horizontalOn?: breakPoints;
 }
 
 export class InputBase<T = {}> {

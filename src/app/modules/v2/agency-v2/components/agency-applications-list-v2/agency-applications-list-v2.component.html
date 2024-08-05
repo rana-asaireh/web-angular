@@ -1,29 +1,30 @@
 <div class="my-3">
 	<div *ngIf="jobInfo" class="d-flex justify-content-between align-items-center pb-3 my-3 border-bottom">
-		<span class="text-black font-weight-bold text-capitalize">{{ jobInfo.jobTitle }}</span>
-		<div class="d-flex">
-			<hyr-button
-				type="button"
-				label="agency.view_job_details"
-				classes="btn-primary mr-2 btn-sm"
-				(clicked)="redirectToJobDetails()"
-			></hyr-button>
-			<hyr-button
-				type="button"
-				label="agency.back"
-				classes="btn-primary btn-sm"
-				(clicked)="goBack()"
-			></hyr-button>
+		<div class="d-flex flex-column text-left">
+			<span class="text-black font-weight-bold text-capitalize">{{ jobInfo.jobTitle }}</span>
+			<span (click)="redirectToJobDetails()" class="text-primary text-underlined cursor-pointer">{{
+				'agency.view_job_details' | translate
+			}}</span>
 		</div>
+		<hyr-back></hyr-back>
 	</div>
 	<ng-container *ngIf="jobInfo && agencyCandidateProtectedWorkFlow">
-		<ul ngbNav class="nav-tabs my-4 border-bottom" [activeId]="activeId">
-			<li *ngFor="let route of routing; index as i" ngbNavItem [domId]="route.route">
-				<a ngbNavLink [routerLink]="['./' + route.route, jobInfo]">{{
-					'fields_list.' + route.label | translate
-				}}</a>
-			</li>
-		</ul>
+		<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false">
+			<ng-template #itemTemplate>
+				<ul ngbNav class="border-bottom nav" [activeId]="activeId">
+					<li
+						class="agency-tab nav-item py-2"
+						*ngFor="let route of routing; index as i"
+						ngbNavItem
+						[domId]="route.route"
+					>
+						<a ngbNavLink [routerLink]="['./' + route.route,jobInfo,]">{{
+							'fields_list.' + route.label | translate
+						}}</a>
+					</li>
+				</ul>
+			</ng-template>
+		</hyr-primary-card-wrapper>
 	</ng-container>
 	<router-outlet></router-outlet>
 </div>

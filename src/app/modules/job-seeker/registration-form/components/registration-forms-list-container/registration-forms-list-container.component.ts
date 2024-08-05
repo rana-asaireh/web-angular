@@ -13,7 +13,7 @@ export class RegistrationFormsListContainerComponent implements OnInit {
 	ngOnInit(): void {
 		const userData = this.currentUserService.getUserData();
 		if (userData?.user?.registration_form?._id) {
-			this.router.navigate(['/job-seeker']);
+			this.router.navigate(['auth/job-seeker']);
 		}
 	}
 }

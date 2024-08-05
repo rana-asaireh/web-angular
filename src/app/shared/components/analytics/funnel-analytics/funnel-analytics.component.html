@@ -34,7 +34,6 @@
 		</div>
 		<hyr-button
 			*ngIf="mainItemsLength > defaultListLimit"
-			classes="btn-light btn-sm mt-3"
 			(clicked)="limit === defaultListLimit ? showMore() : showLess()"
 			[label]="limit === defaultListLimit ? 'dashboard.show_more' : 'dashboard.show_less'"
 		></hyr-button>

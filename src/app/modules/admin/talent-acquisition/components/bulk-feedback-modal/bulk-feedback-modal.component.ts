@@ -11,6 +11,7 @@ import { MoveToUnsuccessfulModalComponent } from '../../application-page/applica
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { BULK_FEEDBACK_SELECTION_CRITERIA, BULK_FEEDBACK_UPLOAD_SHEET_NAME } from '@shared/constants/general';
 import { EXCEL_EXTENSIONS, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { STAGE_ACTIONS, STAGE_ORDER } from '@shared/constants/stages';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { TranslateService } from '@ngx-translate/core';
@@ -51,6 +52,11 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 	@Input() selectedApplicantsIds: string[] = [];
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Output() closeModal = new EventEmitter<any>();
+	modalSchema: ModalWrapper = {
+		title: 'talent_acquisition.bulk_feedback',
+		isSubmitButtonShown: false,
+		isCloseButtonShown: false,
+	};
 	showNotifyCandidateInput = true;
 	showPreviousStage = false;
 	nextStage!: Stage;
@@ -107,6 +113,7 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 		},
 		config: {
 			vertical: true,
+			hideTopLabel: true,
 		},
 		options: [
 			{
@@ -188,9 +195,14 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 				accept: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel',
 				extensions: EXCEL_EXTENSIONS,
 				hideTopLabel: true,
-				asButton: true,
+				fileUploadType: 'as-button',
 				showPreviewContainer: false,
 				showValidationMsg: false,
+				fileUploadBtnSize: 'btn-md',
+				withoutUploadPrefix: true,
+				block: true,
+				blockOn: 'lg',
+				fileUploadBtnIcon: 'ri-upload-fill',
 				customValidator: (file: File): Observable<boolean> => {
 					return this.validateBulkUploadFile(file);
 				},
@@ -290,7 +302,7 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 			let modalReference: NgbModalRef;
 			if (unsuccessfulStage?._id === this.formGroup.value.stage) {
 				modalReference = this.modalService.open(MoveToUnsuccessfulModalComponent);
-				modalReference.componentInstance.stage = unsuccessfulStage?.name;
+				modalReference.componentInstance.stage = unsuccessfulStage;
 				modalReference.result.then(
 					(rejectionReason: { reason?: string; caused_by: string; rejection_reason: string }) => {
 						this.submitForm(rejectionReason);
@@ -305,6 +317,7 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 				modalReference.componentInstance.body = this.translateService.instant('man_power_plan.move_back_body', {
 					stage: this.previousStage.translations?.[this.language]?.name || this.previousStage.name,
 				});
+				modalReference.componentInstance.confirmationType = 'submit';
 				modalReference.componentInstance.type = MODAL_TYPES.CONFIRMATION;
 				modalReference.result.then(() => {
 					this.submitForm();

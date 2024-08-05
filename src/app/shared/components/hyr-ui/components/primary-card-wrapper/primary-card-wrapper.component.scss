@@ -1,0 +1,7 @@
+::ng-deep {
+	hyr-primary-card-wrapper {
+		#card-body-container > :not([class*='border']) {
+			border-radius: 0.5rem !important;
+		}
+	}
+}

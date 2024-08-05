@@ -9,8 +9,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { ToastService } from '@shared/services/toast/toast.service';
 import { EvaluationFormLayoutService } from './evaluation-form-layout.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
-import { PaginationService } from '@shared/components/pagination/pagination.service';
+import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 
 @Component({
 	selector: 'hyr-evaluation-form-layout-list',
@@ -22,9 +21,10 @@ export class EvaluationFormLayoutListComponent implements OnInit {
 	canDelete = false;
 	canEdit = false;
 	layoutList!: EvaluationFormLayoutList;
-	query = '';
-	selectedFilter = FilterStatusOptions.ACTIVE;
-
+	searchQuery: any = {
+		name: '',
+		status: FilterStatusOptions.ACTIVE,
+	};
 	constructor(
 		private router: Router,
 		private translateService: TranslateService,
@@ -41,8 +41,8 @@ export class EvaluationFormLayoutListComponent implements OnInit {
 		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
 			// read selected filter or search query from url if exist
 			const queryParams = this.activatedRoute.snapshot.queryParams;
-			this.selectedFilter = queryParams?.filter || FilterStatusOptions.ACTIVE;
-			this.query = queryParams?.query || '';
+			this.searchQuery.status = queryParams?.filter || FilterStatusOptions.ACTIVE;
+			this.searchQuery.name = queryParams?.term || '';
 
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.getAllLayouts(this.paginationService.pagination.page);
@@ -57,7 +57,7 @@ export class EvaluationFormLayoutListComponent implements OnInit {
 
 	getAllLayouts(page = 1): void {
 		this.evaluationFormLayoutService
-			.getAllLayouts({ page, name: this.query, status: this.selectedFilter })
+			.getAllLayouts({ page, name: this.searchQuery.name, status: this.searchQuery.status })
 			.subscribe(data => {
 				this.layoutList = data;
 				this.paginationService.setPagination(data.page || 1, data.totalDocs, data.limit);
@@ -69,7 +69,7 @@ export class EvaluationFormLayoutListComponent implements OnInit {
 	}
 
 	onDeleteLayout(layout: EvaluationFormLayoutGetModel): void {
-		const modal = this.modalService.open(ModalComponent);
+		const modal = this.modalService.open(ModalComponent, { centered: true });
 		if (layout.deleted) {
 			// restore
 			modal.componentInstance.body = this.translateService.instant('settings.theme.layout_restore_confirmation');
@@ -94,13 +94,13 @@ export class EvaluationFormLayoutListComponent implements OnInit {
 				// restored
 				this.toastService.show(
 					this.translateService.instant('settings.theme.evaluation_form_layout_restored_successfully'),
-					{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
+					{ classname: 'bg-success text-light' },
 				);
 			} else {
 				// deleted
 				this.toastService.show(
 					this.translateService.instant('settings.theme.evaluation_form_layout_deleted_successfully'),
-					{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
+					{ classname: 'bg-success text-light' },
 				);
 			}
 			this.getAllLayouts();
@@ -111,8 +111,7 @@ export class EvaluationFormLayoutListComponent implements OnInit {
 		this.paginationService.changePage(event);
 	}
 
-	searchSubmitted($event: any): void {
-		this.query = $event.query;
-		this.selectedFilter = $event.filter;
+	createButtonClicked(): void {
+		this.router.navigateByUrl('/admin/evaluation-form/layout/create');
 	}
 }

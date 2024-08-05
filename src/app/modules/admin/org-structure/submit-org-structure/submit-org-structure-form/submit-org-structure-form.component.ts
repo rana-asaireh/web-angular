@@ -10,10 +10,10 @@ import { TranslateService } from '@ngx-translate/core';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { LogoTheme, WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+
 import { IMAGE_EXTENSIONS, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { MODAL_TYPES, ModalComponent } from '@shared/components/modal/modal.component';
+import { ModalComponent } from '@shared/components/modal/modal.component';
 
 @Component({
 	selector: 'hyr-submit-org-structure-form',
@@ -40,7 +40,7 @@ export class SubmitOrgStructureFormComponent implements OnInit, OnChanges {
 	name: InputBase<string> = new TextBox({
 		key: 'name',
 		label: 'settings.org_structure.name_of_organization_structure',
-		placeholder: 'settings.org_structure.enter_org_name',
+		placeholder: 'others.enter_v2',
 		validation: {
 			required: true,
 		},
@@ -53,7 +53,7 @@ export class SubmitOrgStructureFormComponent implements OnInit, OnChanges {
 			required: true,
 		},
 		config: {
-			isReadOnly: true,
+			isDisabled: true,
 		},
 	});
 
@@ -61,7 +61,7 @@ export class SubmitOrgStructureFormComponent implements OnInit, OnChanges {
 		key: 'name',
 		label: '',
 		value: '',
-		placeholder: 'settings.org_structure.level_name',
+		placeholder: 'others.enter_v2',
 		validation: {
 			required: true,
 		},
@@ -156,7 +156,6 @@ export class SubmitOrgStructureFormComponent implements OnInit, OnChanges {
 		if (this.levels.controls.length < 1) {
 			this.toastService.show(this.translate.instant('settings.org_structure.at_least_one_level_required'), {
 				classname: 'bg-danger text-light',
-				delay: TOAST_DEFAULT_DELAY,
 			});
 			return;
 		}
@@ -166,12 +165,13 @@ export class SubmitOrgStructureFormComponent implements OnInit, OnChanges {
 			this.orgItemDetails.levels.length > this.formGroup.value.levels?.length
 		) {
 			const modal = this.modalService.open(ModalComponent, { centered: true });
-			modal.componentInstance.type = MODAL_TYPES.FORM;
 			modal.componentInstance.body = this.translate.instant(
 				'settings.org_structure.are_you_sure_you_want_to_update',
 			);
-			modal.componentInstance.header = this.translate.instant('settings.dropdown_values.update');
-			modal.componentInstance.submitLabel = this.translate.instant('settings.dropdown_values.update');
+			modal.componentInstance.header = 'settings.dropdown_values.update';
+			modal.componentInstance.confirmationType = 'submit';
+			modal.componentInstance.submitLabel = 'others.update';
+
 			modal.result.then(result => {
 				if (result) {
 					this.submitForm();
@@ -197,15 +197,16 @@ export class SubmitOrgStructureFormComponent implements OnInit, OnChanges {
 	initializeUploadLogo(patchValue: boolean = false): void {
 		this.logoUpload = {
 			key: 'logo',
-			label: '',
+			label: 'settings.theme.logo',
 			type: INPUT_BUILDER_TYPES.UPLOAD,
 			config: {
 				accept: 'image/*',
 				extensions: IMAGE_EXTENSIONS,
 				hideTopLabel: true,
 				icon: 'upload_file',
-				classes: 'text-primary fs-40',
 				showPreviewContainer: true,
+				fileUploadType: 'with-button',
+				isCropEnabled: true,
 			},
 		};
 		if (patchValue) {

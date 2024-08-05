@@ -1,44 +1,25 @@
-<div class="modal-header">
-	<h6 class="modal-title w-100 fs-15 font-weight-bold gray-text-600 mb-3 text-center">
-		{{ 'talent_acquisition.move_to_stage' | translate: { stage: stage } }}
-	</h6>
-</div>
-<div class="modal-body">
-	<div class="form-group">
-		<div class="mb-2">
-			<hyr-dynamic-input-painter [inputData]="causedBy" [formGroup]="formGroup"></hyr-dynamic-input-painter>
-		</div>
-		<div class="mb-2">
+<hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="confirmClicked()">
+	<ng-template #itemTemplate>
+		<div class="d-flex flex-column gap-2 m-0 form-group">
+			<hyr-dynamic-input-painter [inputData]="rejectedBy" [formGroup]="formGroup"></hyr-dynamic-input-painter>
+			<hr class="w-100 m-0" />
+
 			<hyr-dynamic-input-painter
 				[inputData]="rejectionReason"
 				[formGroup]="formGroup"
 				(dropDownChanged)="rejectionReasonChanged()"
 			></hyr-dynamic-input-painter>
-		</div>
-		<hyr-dynamic-input-painter
-			[inputData]="reason"
-			[formGroup]="formGroup"
-			*ngIf="formGroup.value.rejection_reason === ALL_OPTIONS_ID"
-		></hyr-dynamic-input-painter>
-		<div class="d-flex w-100" *ngIf="enableNotifyCandidate && alertTemplate?.email_enabled">
 			<hyr-dynamic-input-painter
-				[inputData]="notifyCandidate"
+				[inputData]="reason"
 				[formGroup]="formGroup"
+				*ngIf="formGroup.value.rejection_reason === ALL_OPTIONS_ID"
 			></hyr-dynamic-input-painter>
+			<div class="d-flex w-100" *ngIf="enableNotifyCandidate && alertTemplate?.email_enabled">
+				<hyr-dynamic-input-painter
+					[inputData]="notifyCandidate"
+					[formGroup]="formGroup"
+				></hyr-dynamic-input-painter>
+			</div>
 		</div>
-	</div>
-</div>
-<div class="modal-footer d-flex justify-content-center">
-	<hyr-button
-		type="button"
-		classes="btn-outline-primary"
-		label="talent_acquisition.cancel"
-		(clicked)="closeClicked()"
-	></hyr-button>
-	<hyr-button
-		type="button"
-		classes="btn-primary"
-		label="talent_acquisition.move"
-		(clicked)="confirmClicked()"
-	></hyr-button>
-</div>
+	</ng-template>
+</hyr-modal-wrapper>

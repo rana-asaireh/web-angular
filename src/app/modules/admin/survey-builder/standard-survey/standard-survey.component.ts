@@ -3,7 +3,6 @@ import { SurveyService } from '../../survey-builder/service/survey.service';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-standard-survey',
@@ -32,7 +31,6 @@ export class StandardSurveyComponent implements OnInit {
 			() => {
 				this.toastService.show(this.translateService.instant('settings.survey.failed_to_load_form'), {
 					classname: 'bg-dark text-danger',
-					delay: TOAST_DEFAULT_DELAY,
 				});
 			},
 		);

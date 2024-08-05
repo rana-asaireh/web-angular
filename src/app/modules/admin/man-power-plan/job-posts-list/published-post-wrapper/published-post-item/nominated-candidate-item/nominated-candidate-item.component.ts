@@ -1,18 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateService } from '@ngx-translate/core';
-import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NominatedCandidate } from '@shared/models/nominated-candidate.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
-import { ToastService } from '@shared/services/toast/toast.service';
-import { downloadFile } from '@shared/utilities/download-file';
-import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
-import { UploadCvSubmitComponent } from 'src/app/modules/agency/shared-jobs-list/shared-job-item/upload-cv-submit/upload-cv-submit.component';
-import { JobPostListService } from '../../../job-post-list.service';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
-import { UpdateNominationFormModalComponent } from '../../../job-submit/job-post-nomination-form/nominated-candidate-item-wrapper/update-nomination-form-modal/update-nomination-form-modal.component';
-import { apiPaths } from '@shared/api-paths';
 
 @Component({
 	selector: 'hyr-nominated-candidate-item',
@@ -24,18 +13,12 @@ export class NominatedCandidateItemComponent implements OnInit {
 	@Input() formInitialValue: any;
 	@Input() nominatedCandidateFormGroup: FormGroup | undefined;
 	@Input() jobPostId = '';
-	@Input() showActions = true;
+	@Input() showDeleteButton = false;
+	@Input() showInviteAndApplyButtons = true;
 	@Input() websiteSettings!: WebsiteSettings;
 	@Output() nominatedCandidateUpdated = new EventEmitter<any>();
 	@Output() nominatedCandidateInvited = new EventEmitter<any>();
-
-	constructor(
-		private modalService: NgbModal,
-		private talentAcquisitionService: TalentAcquisitionService,
-		private toastService: ToastService,
-		private translateService: TranslateService,
-		private jobPostListService: JobPostListService,
-	) {}
+	@Output() nominatedCandidateRemoved = new EventEmitter<any>();
 
 	ngOnInit(): void {
 		if (this.formInitialValue && this.nominatedCandidateFormGroup) {
@@ -82,92 +65,5 @@ export class NominatedCandidateItemComponent implements OnInit {
 			};
 		}
 		return null;
-	}
-
-	downloadCandidateCV(): void {
-		const fileKey = this.nominatedCandidate.cv;
-		downloadFile(apiPaths.files.getFile.replace('{file_key}', fileKey));
-	}
-
-	openApplyToJobModal(): void {
-		const modalReference = this.modalService.open(UploadCvSubmitComponent, { centered: true, size: 'xl' });
-		modalReference.componentInstance.formValue = {
-			first_name: this.nominatedCandidate.first_name,
-			last_name: this.nominatedCandidate.last_name,
-			mobile_number: this.nominatedCandidate.phone_number,
-			email: this.nominatedCandidate.email,
-			cv: this.nominatedCandidate.cv,
-		};
-		modalReference.componentInstance.emailDisabled = true;
-		modalReference.componentInstance.isAgency = false;
-		modalReference.componentInstance.websiteSettings = this.websiteSettings;
-		modalReference.result.then(
-			formData => {
-				const candidateCvData = {
-					jobseeker: formData,
-					job_post: this.jobPostId,
-				};
-				this.talentAcquisitionService.uploadCandidateCV(candidateCvData).subscribe(() => {
-					this.toastService.show(
-						this.translateService.instant('talent_acquisition.new_job_seeker_has_been_created'),
-						{
-							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
-						},
-					);
-					this.nominatedCandidateUpdated.emit();
-				});
-			},
-			() => {},
-		);
-	}
-
-	inviteNominatedCandidate(): void {
-		const modal = this.modalService.open(ModalComponent);
-		modal.componentInstance.body = this.translateService.instant('man_power_plan.invite_nominee_confirmation');
-		modal.result
-			.then(
-				() => {
-					// invite
-					this.jobPostListService
-						.inviteNominatedCandidate(this.jobPostId, this.nominatedCandidate.email)
-						.subscribe(() => {
-							this.toastService.show(
-								this.translateService.instant(
-									'man_power_plan.nominated_candidate_invited_successfully',
-								),
-								{
-									classname: 'bg-success text-light',
-									delay: TOAST_DEFAULT_DELAY,
-								},
-							);
-							this.nominatedCandidateInvited.emit();
-						});
-				},
-				() => {},
-			)
-			.catch(() => {})
-			.finally();
-	}
-
-	updateNominationModal(): void {
-		const modalReference = this.modalService.open(UpdateNominationFormModalComponent, {
-			ariaLabelledBy: 'update-nominee-modal-title',
-			centered: true,
-		});
-		modalReference.componentInstance.nominatedCandidate = this.nominatedCandidate;
-		modalReference.result
-			.then(formValues => {
-				const param = { ...formValues, applied: this.nominatedCandidate.applied || false };
-				this.talentAcquisitionService
-					.updateJobNominee(this.jobPostId, this.nominatedCandidate._id, param)
-					.subscribe(_ => {
-						this.toastService.show('man_power_plan.nominee_updated', {
-							classname: 'bg-success text-light',
-						});
-						this.nominatedCandidateUpdated.emit();
-					});
-			})
-			.catch(() => {});
 	}
 }

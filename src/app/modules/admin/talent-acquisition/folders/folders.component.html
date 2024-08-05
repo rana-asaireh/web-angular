@@ -1,62 +1,103 @@
 <div class="page-head mb-1">
-	<h2 class="fs-20 text-capitalize m-0">
-		{{ 'talent_acquisition.folders' | translate }}
-	</h2>
-	<div
-		class="d-flex form-control-md flex-column flex-md-row align-content-start align-items-md-center w-100 w-sm-auto"
-	>
-		<hyr-search-bar class="mr-1" [filter]="searchQuery.status"> </hyr-search-bar>
-		<hyr-button
-			type="button"
-			classes="btn-primary"
-			label="talent_acquisition.create_new"
-			(clicked)="createUpdateFolder()"
-			*ngIf="canCreate"
-		>
-		</hyr-button>
-	</div>
+	<hyr-page-header-wrapper [canShowSearch]="true" (resetSearch)="reset($event)" [searchInputValue]="searchInputValue">
+		<ng-template #item>
+			<div class="d-flex align-items-center">
+				<hyr-shared-filters [filter]="searchQuery.status" class="mr-2 flex-grow-1"> </hyr-shared-filters>
+				<hyr-button
+					label="others.create_new_v2"
+					icon="ri-add-circle-fill"
+					size="btn-lg"
+					blockOn="lg"
+					(clicked)="createUpdateFolder()"
+					*ngIf="canCreate"
+				>
+				</hyr-button>
+			</div>
+		</ng-template>
+	</hyr-page-header-wrapper>
 </div>
-<hyr-spinner *ngIf="!folderList"></hyr-spinner>
-<div *ngIf="folderList" class="row mx-n1">
-	<div class="p-1 col-md-6" [class.bg-body]="selectedFolderId === folder._id" *ngFor="let folder of folderList.docs">
-		<div class="d-flex justify-content-between align-items-center p-3 bg-white">
-			<div class="d-flex align-items-center p-1">
-				<div>
-					<div class="folder-head rounded-top"></div>
-					<div class="folder rounded-right rounded-bottom"></div>
+<div class="pt-3" *ngIf="!folderList">
+	<hyr-spinner></hyr-spinner>
+</div>
+<div *ngIf="folderList" class="row no-gutters mt-3 mx-n2">
+	<div class="p-2 col-md-6 col-lg-4 col-xl-3" *ngFor="let folder of folderList?.docs">
+		<hyr-primary-card-wrapper [withPadding]="false" [withH100]="true">
+			<ng-template #headerTemplate>
+				<div class="d-flex flex-column w-100">
+					<div class="d-flex justify-content-between">
+						<div class="pt-1">
+							<div class="folder-head rounded-top bg-primary"></div>
+							<div class="folder rounded-right rounded-bottom bg-primary"></div>
+						</div>
+						<div class="d-flex gap-1">
+							<hyr-button
+								type="btn-outline-dark"
+								icon="ri-pencil-fill"
+								size="btn-sm"
+								(clicked)="createUpdateFolder(folder)"
+								*ngIf="canDelete && !folder.deleted"
+							></hyr-button>
+							<hyr-button
+								type="btn-outline-danger"
+								icon="ri-delete-bin-line"
+								size="btn-sm"
+								(clicked)="deleteFolder(folder)"
+								*ngIf="canUpdate && !folder.deleted"
+							></hyr-button>
+							<hyr-button
+								*ngIf="folder.deleted"
+								icon="ri-history-fill"
+								size="btn-sm"
+								type="btn-outline-dark"
+								(clicked)="deleteFolder(folder)"
+							>
+							</hyr-button>
+						</div>
+					</div>
+					<a
+						class="text-truncate mb-0 text-body font-weight-bolder fs-18 text-left"
+						[title]="folder.name"
+						[routerLink]="'./folder/' + folder._id"
+					>
+						{{ folder.name }}
+					</a>
 				</div>
-				<a
-					class="folder-name text-truncate mb-0 mt-2 mx-3"
-					[title]="folder.name"
-					[routerLink]="'./folder/' + folder._id"
-				>
-					{{ folder.name }}
-				</a>
-			</div>
-			<div class="d-flex">
-				<hyr-button
-					type="button"
-					classes="p-1 m-1 border-body text-danger"
-					icon="delete"
-					(clicked)="deleteFolder(folder)"
-					*ngIf="canUpdate && !folder.deleted"
-				></hyr-button>
-				<hyr-button
-					type="button"
-					classes="p-1 m-1 text-body border-body text-primary"
-					icon="edit"
-					(clicked)="createUpdateFolder(folder)"
-					*ngIf="canDelete && !folder.deleted"
-				></hyr-button>
-				<button
-					*ngIf="folder.deleted"
-					(click)="deleteFolder(folder)"
-					class="btn btn-delete p-0 bg-white primary-border mr-1"
-				>
-					<span class="p-2 material-icons fs-16 text-danger">restore</span>
-				</button>
-			</div>
-		</div>
+			</ng-template>
+			<ng-template #itemTemplate>
+				<div class="d-flex flex-column p-3 mx-1 fs-14 text-left">
+					<span *ngIf="folder?.created_by?.full_name || folder?.created_by?.at" class="font-weight-bolder">{{
+						(folder?.created_by?.full_name
+							? 'talent_acquisition.created_by'
+							: 'talent_acquisition.created_at'
+						) | translate
+					}}</span>
+					<div class="text-black-50">
+						<span *ngIf="folder?.created_by?.full_name">{{ folder?.created_by?.full_name }}</span>
+						<span *ngIf="folder?.created_by?.full_name">
+							{{ (folder?.created_by?.full_name ? 'others.on' : '') | translate }}
+						</span>
+						<hyr-date [date]="folder?.created_at"></hyr-date>
+					</div>
+					<span
+						*ngIf="folder?.updated_by?.full_name || folder?.updated_by?.at"
+						class="font-weight-bolder mt-2"
+						>{{
+							(folder?.updated_by?.full_name
+								? 'talent_acquisition.last_modified_by'
+								: 'talent_acquisition.last_modified_at'
+							) | translate
+						}}
+					</span>
+					<div class="text-black-50">
+						<span *ngIf="folder?.updated_by?.full_name">{{ folder?.updated_by?.full_name }}</span>
+						<span *ngIf="folder?.updated_by?.full_name">
+							{{ (folder?.updated_by?.full_name ? 'others.on' : '') | translate }}
+						</span>
+						<span *ngIf="folder?.updated_by?.at"> <hyr-date [date]="folder?.updated_at"></hyr-date></span>
+					</div>
+				</div>
+			</ng-template>
+		</hyr-primary-card-wrapper>
 	</div>
 	<hyr-pagination
 		*ngIf="folderList"
@@ -65,7 +106,6 @@
 		[collectionSize]="paginationService.pagination.collectionSize"
 		[pageSize]="paginationService.pagination.pageSize"
 		class="d-flex align-items-end justify-content-end flex-fill text-capitalize w-100"
-		[maxSize]="5"
 	></hyr-pagination>
 </div>
 <hyr-no-results-found [noResultsFound]="!folderList?.docs?.length"></hyr-no-results-found>

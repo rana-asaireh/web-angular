@@ -1,273 +1,139 @@
-@import 'src/app/styles/variables';
+@import 'src/app/styles/variables.scss';
 
-/* The container */
-.container-checkbox {
-	display: flex;
-	position: relative;
-	cursor: pointer;
-	-webkit-user-select: none;
-	-moz-user-select: none;
-	-ms-user-select: none;
-	user-select: none;
-	align-items: center;
-	justify-content: start;
-	flex-direction: row-reverse;
-
-	/* Hide the browser's default checkbox */
-	input {
-		position: absolute;
-		opacity: 0;
-		cursor: pointer;
+.custom-control-input:checked ~ .custom-control-label::before {
+	border-color: var(--primary);
+	background-color: var(--primary);
+}
+.custom-checkbox {
+	//checkbox-md is the default
+	//checkbox-lg
+	.custom-control-input.checkbox-lg {
+		width: 1.2rem;
+		height: 1.2rem;
 	}
-
-	.label {
-		margin-left: 20px;
-	}
-
-	&.is-card {
-		display: flex;
-		align-items: center;
-		min-height: 40px;
-
-		.checkmark {
-			top: 15px;
-			left: 12px;
-		}
-
-		&.checked {
-			border: 1px solid var(--primary);
+	.custom-control-label.checkbox-lg {
+		font-size: 17px !important;
+		&::before,
+		&::after {
+			width: 1.2rem;
+			height: 1.2rem;
 		}
 	}
+}
 
-	&.is-icon {
-		.label {
-			margin-left: 0;
-		}
-
-		justify-content: center;
-		min-height: 100px;
-
-		&.checked {
-			color: var(--primary);
-		}
-	}
-
-	.image-container {
-		height: 45px;
-
-		img {
-			height: 100%;
-		}
-	}
-
-	/* Create a custom checkbox */
-	.checkmark {
-		//position: absolute;
-		//top: 50%;
-		transform: translateY(0);
-		//left: 2px;
-		height: 17px;
-		width: 17px;
-		background-color: #f1f1f1;
-		border-radius: 2px;
-
-		/* Style the checkmark/indicator */
-		&:after {
-			right: 6px;
-			top: 3px;
-			width: 5px;
-			height: 10px;
-			content: '';
-			position: absolute;
-			display: none;
-			border: solid white;
-			border-width: 0 3px 3px 0;
-			-webkit-transform: rotate(45deg);
-			-ms-transform: rotate(45deg);
-			transform: rotate(45deg);
-		}
-	}
-
-	&.lg {
-		.checkmark {
-			height: 22px;
-			width: 22px;
-			border-radius: 4px;
-
-			&:after {
-				right: 8px;
-				top: 6px;
-				width: 5px;
-				height: 10px;
-			}
-		}
-	}
-
-	/* On mouse-over, add a grey background color */
-	&:hover input ~ .checkmark {
-		background-color: #ccc;
-	}
-
-	/* When the checkbox is checked, add a blue background */
-	input:checked ~ .checkmark {
+.custom-switch {
+	padding-left: 2.75rem !important;
+	.custom-control-input:checked ~ .custom-control-label::after {
 		background-color: var(--primary);
 	}
-
-	/* Show the checkmark when checked */
-	input:checked ~ .checkmark:after {
-		display: block;
-	}
-}
-
-.form-check {
-	padding-left: 0;
-}
-
-.switch-checkbox {
-	display: flex;
-	justify-content: center;
-	flex-direction: row-reverse;
-
-	/* Hide default HTML checkbox */
-	input {
-		opacity: 0;
-		width: 0;
-		height: 0;
-	}
-
-	/* The slider */
-	.slider {
-		position: relative;
-		cursor: pointer;
-		height: 24px;
-		min-width: 50px;
-		top: 0;
-		right: 0;
-		bottom: 0;
-		background-color: #ccc;
-		-webkit-transition: 0.4s;
-		transition: 0.4s;
-
+	.custom-control-label {
 		&::before {
-			position: absolute;
-			content: '';
-			height: 18px;
-			width: 18px;
-			left: 4px;
-			bottom: 3px;
-			background-color: white;
-			-webkit-transition: 0.4s;
-			transition: 0.4s;
+			left: -2.75rem;
+			width: 2rem;
 		}
+		&::after {
+			width: calc(1rem - 4px);
+			height: calc(1rem - 4px);
+			left: -2.6rem;
+		}
+	}
+	.switch {
+		&.custom-control-input[disabled] ~ .switch.custom-control-label::before,
+		&.custom-control-input:disabled ~ .switch.custom-control-label::before {
+			background-color: rgba($text-color, 0.1) !important;
+		}
+		&.custom-control-input:checked ~ .switch.custom-control-label::before {
+			background-color: $white;
+		}
+		&.custom-control-input:checked ~ .switch.custom-control-label::after {
+			left: -2.4rem !important;
+		}
+	}
 
-		&.sm {
-			height: 18px;
-			min-width: 40px;
-			margin-top: 4px;
+	&.as-button {
+		.custom-control-label {
+			&::before {
+				pointer-events: none;
+			}
+		}
+	}
+}
+.custom-control-filter {
+	padding-left: 0 !important;
+	padding-bottom: 1rem;
+}
 
-			&:before {
-				height: 12px;
-				width: 12px;
-				left: 2px;
+.custom-control-label-filter::before {
+	right: 4px !important;
+	left: auto !important;
+}
+.custom-control-label-filter::after {
+	right: 4px !important;
+	left: auto !important;
+}
+:host-context([dir='rtl']) {
+	.custom-switch {
+		padding-left: 0 !important;
+		padding-right: 2.75rem !important;
+		.custom-control-input:checked ~ .custom-control-label::after {
+			background-color: var(--primary);
+			transform: translateX(-0.75rem);
+		}
+		.custom-control-label {
+			&::before {
+				left: inherit !important;
+				right: -2.1rem;
+				width: 2rem;
+			}
+		}
+		.switch {
+			&.custom-control-input[disabled] ~ .switch.custom-control-label::before,
+			&.custom-control-input:disabled ~ .switch.custom-control-label::before {
+				background-color: rgba($text-color, 0.1) !important;
+			}
+			&.custom-control-input ~ .switch.custom-control-label::before {
+				background-color: $white;
+				left: inherit !important;
+				right: -2.6rem;
+			}
+			&.custom-control-input ~ .switch.custom-control-label::after {
+				left: inherit !important;
+				right: -2.4rem;
+			}
+			&.custom-control-input:checked ~ .switch.custom-control-label::after {
+				left: inherit !important;
+				right: -2.3rem;
 			}
 		}
 	}
 
-	input:checked + .slider {
-		background-color: var(--primary);
+	.custom-checkbox {
+		padding-right: 1.5rem;
+		padding-left: 0 !important;
 	}
-
-	input:focus + .slider {
-		box-shadow: 0 0 1px var(--primary);
+	.custom-control-label::before {
+		left: inherit;
+		right: -1.5rem;
 	}
-
-	input:checked + .slider:before {
-		-webkit-transform: translateX(4px);
-		-ms-transform: translateX(24px);
-		transform: translateX(24px);
+	.custom-control-label::after {
+		left: inherit;
+		right: -1.5rem;
 	}
-
-	/* Rounded sliders */
-	.slider {
-		border-radius: 34px;
+	.custom-control-filter {
+		padding: 0px !important;
 	}
-
-	.slider:before {
-		border-radius: 50%;
+	.custom-control-label-filter::before {
+		left: 4px !important;
+		right: auto !important;
 	}
-}
-
-.btn:focus,
-.btn.focus {
-	box-shadow: none;
-}
-
-.btn-group-toggle {
-	min-height: 45px;
-}
-
-:host-context([dir='rtl']) {
-	.container-checkbox {
-		.checkmark {
-			left: auto;
-			right: 2px;
-		}
-
-		.label {
-			margin-left: inherit;
-			margin-right: 20px;
-		}
-
-		&.is-card {
-			.checkmark {
-				left: auto;
-				right: 12px;
-			}
-		}
-	}
-
-	.form-check {
-		padding-right: 0;
+	.custom-control-label-filter::after {
+		left: 4px !important;
+		right: auto !important;
 	}
 }
-
-.btn-group {
-	input {
-		height: initial;
-	}
+.word-break {
+	word-break: break-word;
 }
-
-.active-dot {
-	width: 10px;
-	height: 10px;
-	background-color: $light-blue-300;
-	border-radius: 160px;
-	position: absolute;
-	top: 10px;
-	left: 10px;
-}
-
-.checked {
-	.active-dot {
-		background-color: orange;
-	}
-}
-
-:host-context([dir='rtl']) {
-	.active-dot {
-		left: auto;
-		right: 10px;
-	}
-}
-
-.filter-style-wrapper .filter-style {
-	display: flex;
-	justify-content: space-between;
-	flex-direction: row;
-	> span {
-		margin: 0 !important;
-	}
-	.title-header {
-		font-weight: bold;
-	}
+.max-width-81 {
+	max-width: 81%;
 }

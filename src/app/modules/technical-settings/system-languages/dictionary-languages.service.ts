@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { FilterOptions } from '@shared/models/dropdown-values.model';
-import { Observable } from 'rxjs';
+import { BehaviorSubject, Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { AddUpdateSystemLanguage, SystemLanguage, SystemLanguages } from '@shared/models/system-languages.model';
 import { apiPaths } from '@shared/api-paths';
@@ -10,6 +10,8 @@ import { apiPaths } from '@shared/api-paths';
 	providedIn: 'root',
 })
 export class DictionaryLanguagesService {
+	private languageObservable = new BehaviorSubject<any>({});
+	languageObservable$ = this.languageObservable.asObservable();
 	constructor(private http: HttpClient) {}
 
 	getDictionaryLanguagesList(apiPath: string, params?: FilterOptions): Observable<SystemLanguages> {
@@ -17,6 +19,7 @@ export class DictionaryLanguagesService {
 			.get<SystemLanguages>(apiPath, { params: params as any })
 			.pipe(
 				map((data: SystemLanguages) => {
+					this.languageObservable.next(data);
 					return data;
 				}),
 			);

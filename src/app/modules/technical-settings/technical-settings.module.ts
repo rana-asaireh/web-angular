@@ -5,7 +5,7 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { TechnicalSettingsRoutingModule } from './technical-settings-routing.module';
 import { SettingsFormComponent } from './settings-form/settings-form.component';
 import { LandingSettingsComponent } from './landing-settings/landing-settings.component';
-import { NgbCollapseModule } from '@ng-bootstrap/ng-bootstrap';
+import { NgbCollapseModule, NgbNavModule } from '@ng-bootstrap/ng-bootstrap';
 import { SmsSettingsComponent } from './sms-settings/sms-settings.component';
 import { LoginProvidersComponent } from './login-providers/login-providers.component';
 import { SocialMediaSettingsComponent } from './settings-form/social-media-settings/social-media-settings.component';
@@ -17,6 +17,11 @@ import { SystemLanguagesComponent } from './system-languages/system-languages.co
 import { AddUpdateSettingsLanguageModalComponent } from './add-update-settings-language-modal/add-update-settings-language-modal.component';
 import { RenewModalComponent } from './settings-form/renew-modal/renew-modal.component';
 import { InviewsSettingsComponent } from './settings-form/inviews-settings/inviews-settings.component';
+import { JobCustomizationComponent } from './job-customization/job-customization.component';
+import { JobCustomizationWrapperComponent } from './job-customization/job-customization-wrapper/job-customization-wrapper.component';
+import { FilterCustomizationWrapperComponent } from './filter-customization/filter-customization-wrapper/filter-customization-wrapper.component';
+import { FilterCustomizationComponent } from './filter-customization/filter-customization.component';
+import { CvCustomizationComponent } from './cv-customization/cv-customization.component';
 
 @NgModule({
 	declarations: [
@@ -33,7 +38,19 @@ import { InviewsSettingsComponent } from './settings-form/inviews-settings/invie
 		AddUpdateSettingsLanguageModalComponent,
 		RenewModalComponent,
 		InviewsSettingsComponent,
+		JobCustomizationComponent,
+		JobCustomizationWrapperComponent,
+		FilterCustomizationWrapperComponent,
+		FilterCustomizationComponent,
+		CvCustomizationComponent,
 	],
-	imports: [CommonModule, TechnicalSettingsRoutingModule, SharedModule, ReactiveFormsModule, NgbCollapseModule],
+	imports: [
+		CommonModule,
+		TechnicalSettingsRoutingModule,
+		SharedModule,
+		ReactiveFormsModule,
+		NgbCollapseModule,
+		NgbNavModule,
+	],
 })
 export class TechnicalSettingsModule {}

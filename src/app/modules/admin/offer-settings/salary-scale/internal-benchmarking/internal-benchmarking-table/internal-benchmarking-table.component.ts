@@ -10,7 +10,7 @@ import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { getPaginationInitials } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-internal-benchmarking-table',
@@ -23,7 +23,7 @@ export class InternalBenchmarkingTableComponent implements OnInit, OnChanges {
 	tableRows: any = {};
 	pagination: Pagination = getPaginationInitials();
 	filterOptions: { id: number; key: string; value: string }[] = [
-		{ id: 1, key: 'unit_name', value: 'settings.internal_benchmarking.unit_name_filter' },
+		{ id: 1, key: 'unit_name', value: 'settings.internal_benchmarking.unit_name_filter_v1' },
 		{ id: 2, key: 'basic', value: 'settings.internal_benchmarking.basic_filter' },
 		{ id: 3, key: 'allowances', value: 'settings.internal_benchmarking.allowances_filter' },
 		{ id: 4, key: 'gross', value: 'settings.internal_benchmarking.gross_filter' },
@@ -81,7 +81,6 @@ export class InternalBenchmarkingTableComponent implements OnInit, OnChanges {
 			() => {
 				this.toastService.show(this.translate.instant('settings.internal_benchmarking.failed_to_load_data'), {
 					classname: 'bg-dark text-danger',
-					delay: TOAST_DEFAULT_DELAY,
 				});
 			},
 		);
@@ -104,7 +103,6 @@ export class InternalBenchmarkingTableComponent implements OnInit, OnChanges {
 						this.translate.instant('settings.internal_benchmarking.failed_to_load_data'),
 						{
 							classname: 'bg-dark text-danger',
-							delay: TOAST_DEFAULT_DELAY,
 						},
 					);
 				},
@@ -124,7 +122,10 @@ export class InternalBenchmarkingTableComponent implements OnInit, OnChanges {
 	}
 
 	deleteRow(row: any): void {
-		const modalReference = this.modalService.open(ModalComponent, { ariaLabelledBy: 'modal-basic-title' });
+		const modalReference = this.modalService.open(ModalComponent, {
+			ariaLabelledBy: 'modal-basic-title',
+			centered: true,
+		});
 		modalReference.componentInstance.header = this.translate.instant('settings.internal_benchmarking.delete');
 		modalReference.componentInstance.body = this.translate.instant(
 			'settings.internal_benchmarking.are_you_sure_you_want_to_delete',
@@ -137,7 +138,6 @@ export class InternalBenchmarkingTableComponent implements OnInit, OnChanges {
 							this.translate.instant('settings.internal_benchmarking.deleted_successfully'),
 							{
 								classname: 'bg-success text-light',
-								delay: TOAST_DEFAULT_DELAY,
 							},
 						);
 						this.loadTableRows();
@@ -147,7 +147,6 @@ export class InternalBenchmarkingTableComponent implements OnInit, OnChanges {
 							this.translate.instant('settings.internal_benchmarking.failed_to_delete'),
 							{
 								classname: 'bg-dark text-danger',
-								delay: TOAST_DEFAULT_DELAY,
 							},
 						);
 					},

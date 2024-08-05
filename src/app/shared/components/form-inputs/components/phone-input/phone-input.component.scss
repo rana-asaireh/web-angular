@@ -1,7 +1,14 @@
+@import 'src/app/styles/variables';
+::ng-deep {
+	.iti {
+		width: 100%;
+	}
+	.iti__selected-flag {
+		border-right: 1px solid #e5e5e5;
+	}
+}
 .input-group {
-	::ng-deep {
-		ul {
-			z-index: 3;
-		}
+	input {
+		border-radius: $border-radius-md !important;
 	}
 }

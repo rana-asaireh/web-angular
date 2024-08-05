@@ -1,15 +1,23 @@
-<div class="h-100 light-shadow bg-white">
-	<header class="page-head">
-		<span class="text-capitalize text-headings fs-20 font-weight-bold">{{
-			'settings.offer_settings.offer_requisition' | translate
-		}}</span>
-	</header>
-	<hyr-offer-requisition-submit-form
-		*ngIf="loaded"
-		(formSubmitted)="submitOfferRequisition($event)"
-		[currentOfferRequisition]="currentOfferRequisition"
-		[type]="type"
-		[loading]="loading"
-		[inRange]="inRange"
-	></hyr-offer-requisition-submit-form>
+<div>
+	<hyr-primary-card-wrapper [showHeader]="false">
+		<ng-template #itemTemplate>
+			<div class="d-flex justify-content-between mb-2">
+				<div class="text-capitalize fs-18 font-weight-bold">
+					{{ 'settings.offer_settings.offer_requisition' | translate }}
+				</div>
+				<div class="d-flex justify-content-end">
+					<hyr-back></hyr-back>
+				</div>
+			</div>
+
+			<hyr-offer-requisition-submit-form
+				*ngIf="loaded"
+				(formSubmitted)="submitOfferRequisition($event)"
+				[currentOfferRequisition]="currentOfferRequisition"
+				[type]="type"
+				[loading]="loading"
+				[inRange]="inRange"
+			></hyr-offer-requisition-submit-form>
+		</ng-template>
+	</hyr-primary-card-wrapper>
 </div>

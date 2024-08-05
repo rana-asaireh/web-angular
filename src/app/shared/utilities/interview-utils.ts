@@ -1,7 +1,7 @@
 import { NgbTimeStruct } from '@ng-bootstrap/ng-bootstrap';
-import { SelectedDates } from 'src/app/modules/admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/interview-action-form/interview-action-form.component';
 import { dateToTimeZoneUTC } from './dates';
 import { INTERVIEW_CHANNEL, INTERVIEW_DURATIONS_CUSTOM, INTERVIEW_TIME_TYPE } from '@shared/constants/stages';
+import { SelectedDates } from '@shared/models/dynamic-input.model';
 
 export function getInterviewPayloadSlots(formValue: any, selectedDates?: SelectedDates): any {
 	if (formValue.interviewTimeType === INTERVIEW_TIME_TYPE.FIXED) {
@@ -97,8 +97,4 @@ export function listToHtmlTable(data: string[][]): string {
 	}
 	result.push('</table>');
 	return result.join('');
-}
-
-export function getClickableLink(link: string): string {
-	return link?.startsWith('http://') || link?.startsWith('https://') ? link : `http://${link}`;
 }

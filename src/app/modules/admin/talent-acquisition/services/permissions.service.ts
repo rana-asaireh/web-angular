@@ -86,7 +86,11 @@ export class PermissionsService {
 				this.router.url.includes('candidate-search') &&
 				!this.router.url.includes('profile') &&
 				additionalData?.websiteSettings?.internal_database &&
-				additionalData?.applicationData?.jobseeker?.from_internal_database
+				additionalData?.applicationData?.jobseeker?.from_internal_database &&
+				((this.currentUserService.hasPermission(ADMIN_ROLES.INTERNAL_DATABASE_EDIT_DETAILS) &&
+					action === 'edit_internal_database_fields') ||
+					(this.currentUserService.hasPermission(ADMIN_ROLES.INTERNAL_DATABASE_VIEW_DETAILS) &&
+						action === 'view_internal_database_fields'))
 			);
 		} else if (action === 'move_to_internal_database') {
 			return (
@@ -203,5 +207,16 @@ export class PermissionsService {
 
 	isApplicationPages(): boolean {
 		return this.router.url.includes('application-details') || this.router.url.includes('application');
+	}
+
+	canAccessCandidateProfile(): boolean {
+		return (
+			this.currentUserService.hasPermission(ADMIN_ROLES.CANDIDATE_SEARCH_LIST) ||
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_SHOW_PROFILE) ||
+			this.currentUserService.hasPermission(ADMIN_ROLES.CAREER_FAIR_EVENTS_DETAILS) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.RECRUITER) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.HIRING_MANAGER) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.INTERVIEWER)
+		);
 	}
 }

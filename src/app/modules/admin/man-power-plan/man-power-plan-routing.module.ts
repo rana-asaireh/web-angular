@@ -1,22 +1,24 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
-import { JobPostDetailsPageComponent } from './job-posts-list/job-post-details-page/job-post-details-page.component';
 import { JobSubmitComponent } from './job-posts-list/job-submit/job-submit/job-submit.component';
 import { JobDetailsComponent } from '../../job-seeker/jobs/job-details/job-details.component';
 import { JobTabsGuard } from './job-posts-list/guards/job-tabs.guard';
 import { JobCreateGuard } from './job-posts-list/job-submit/guards/job-create.guard';
 import { JobUpdateGuard } from './job-posts-list/job-submit/guards/job-update.guard';
-import { SharedApplicationsListComponent } from './job-posts-list/shared-applications-list/shared-applications-list.component';
-import { SharedOfferActionsListComponent } from '../talent-acquisition/application-page/application-sub-stages/application-hiring-process/offer-action-form/shared-offer-actions-list/shared-offer-actions-list.component';
 import { JobsBudgetVacanciesV2Component } from '@v2/jobs-v2/jobs-budget-vacancies/components/jobs-budget-vacancies-v2/jobs-budget-vacancies-v2.component';
 import { JobsRoutingListComponent } from '@v2/jobs-v2/jobs-routing-list/jobs-routing-list.component';
 import { JobsRequisitionsV2Component } from '@v2/jobs-v2/jobs-requestions/components/jobs-requisitions-v2/jobs-requisitions-v2.component';
 import { PublishedPostWrapperV2Component } from '@v2/jobs-v2/published-jobs/components/published-post-wrapper-v2/published-post-wrapper-v2.component';
-import { ScheduledInterviewsV2Component } from '@v2/jobs-v2/interviews/components/scheduled-interviews-v2/scheduled-interviews-v2.component';
-import { AdvancedSharedApplicantsV2Component } from '@v2/jobs-v2/shared-applicants/components/advanced-shared-applicants-v2/advanced-shared-applicants-v2.component';
+import { InterviewsV2Component } from '@v2/jobs-v2/interviews/components/interviews-v2/interviews-v2.component';
+import { AdvancedSharedApplicantsV2Component } from '@v2/applicant-v2/shared-applicants/components/advanced-shared-applicants-v2/shared-applicants/components/advanced-shared-applicants-v2/advanced-shared-applicants-v2.component';
+import { JobDetailsV2Component } from '@v2/jobs-v2/job-details-v2/job-details-v2.component';
+import { JobsSharedOffersListV2Component } from '@v2/jobs-v2/jobs-shared-offers/components/jobs-shared-offers-list-v2/jobs-shared-offers-list-v2.component';
 import { JobSuggestGuard } from './job-posts-list/job-submit/guards/job-suggest.guard';
 import { JobConvertGuard } from './job-posts-list/job-submit/guards/job-convert.guard';
-import { ViewSharedProfilesGuard } from './job-posts-list/shared-applications-list/guards/view-shared-profiles.guard';
+import { ViewSharedProfilesGuard } from '@v2/jobs-v2/shared-profile-v2/guards/view-shared-profiles.guard';
+import { SharedProfileV2Component } from '@v2/jobs-v2/shared-profile-v2/components/shared-profile-v2/shared-profile-v2.component';
+import { SuggestionDateRequestListComponent } from '@v2/jobs-v2/interviews/components/suggestion-date-request/suggestion-date-request-list.component';
+import { SuggestionDateRequestGuard } from './job-posts-list/guards/suggestion-date-request.guard';
 
 const routes: Routes = [
 	{
@@ -28,13 +30,31 @@ const routes: Routes = [
 			{ path: 'budget-vacancies', component: JobsBudgetVacanciesV2Component },
 			{ path: 'jobs-requisitions', component: JobsRequisitionsV2Component },
 			{ path: 'published-jobs', component: PublishedPostWrapperV2Component },
-			{ path: 'interviews', component: ScheduledInterviewsV2Component },
+			{
+				path: 'interviews/suggested-dates-request',
+				component: SuggestionDateRequestListComponent,
+				canActivate: [SuggestionDateRequestGuard],
+			},
+			{ path: 'interviews/:interviewType', component: InterviewsV2Component },
+
 			{
 				path: 'shared-profiles',
-				component: SharedApplicationsListComponent,
+				component: SharedProfileV2Component,
 				canActivate: [ViewSharedProfilesGuard],
 			},
-			{ path: 'shared-offers', component: SharedOfferActionsListComponent },
+			{
+				path: 'shared-offers',
+				children: [
+					{
+						path: 'offer-requisitions',
+						component: JobsSharedOffersListV2Component,
+					},
+					{
+						path: 'with-candidates',
+						component: JobsSharedOffersListV2Component,
+					},
+				],
+			},
 			{ path: 'shared-applicants', component: AdvancedSharedApplicantsV2Component },
 		],
 	},
@@ -42,7 +62,7 @@ const routes: Routes = [
 	{ path: 'suggest-vacancy', component: JobSubmitComponent, canActivate: [JobSuggestGuard] },
 	{ path: 'suggest-vacancy/:id', component: JobSubmitComponent, canActivate: [JobConvertGuard] },
 	{ path: 'edit-vacancy/:id', component: JobSubmitComponent, canActivate: [JobUpdateGuard] },
-	{ path: 'details', component: JobPostDetailsPageComponent },
+	{ path: 'details', component: JobDetailsV2Component },
 	{ path: 'job-details/:id', component: JobDetailsComponent },
 ];
 

@@ -12,14 +12,13 @@ import {
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal, NgbModal, NgbTimeStruct } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { Applicant, CurrentStage, InterviewSlotGET, Stage2 } from '@shared/models/applicant';
+import { Applicant, CurrentStage, InterviewSlotGET } from '@shared/models/applicant';
 import { InterviewGETModel, Slot } from '@shared/models/interview.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { combineLatest, Observable } from 'rxjs';
 import { TalentAcquisitionService } from '../../../services/talent-acquisition.service';
-import { SelectedDates } from './interview-action-form/interview-action-form.component';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { Evaluation } from '@shared/models/evaluation.model';
 import { CheckListItem, Stage, StageAction } from '@shared/models/stages.model';
@@ -36,7 +35,7 @@ import { ActionCategory } from '@shared/models/stages.model';
 import { AssessmentsService } from 'src/app/modules/admin/assessment-builder/services/assessments.service';
 import { MoveToUnsuccessfulModalComponent } from './move-to-unsuccessful-modal/move-to-unsuccessful-modal.component';
 import { AddSurveyModalComponent } from '../../../../survey-builder/add-survey-modal/add-survey-modal.component';
-import { MoveCandidateToNextStageModalComponent } from '../../../stages/action-modals/move-candidate-to-next-stage-modal/move-candidate-to-next-stage-modal.component';
+import { MoveCandidateToNextStageModalComponent } from '@v2/applicant-v2/applicant-actions/components/action-modals/move-candidate-to-next-stage-modal/move-candidate-to-next-stage-modal.component';
 import { AssessmentSubmission } from '@shared/models/assessment.model';
 import {
 	convertTo12HFormat,
@@ -46,8 +45,8 @@ import {
 	yearMonthDay,
 } from '@shared/utilities/dates';
 import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
-import { MoveCandidateToPreviousStageModalComponent } from '../../../stages/action-modals/move-candidate-to-previous-stage-modal/move-candidate-to-previous-stage-modal.component';
-import { EVALUATION_APPROVAL_STATUS, INACTIVE_INVIEWS_ACCOUNT, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { MoveCandidateToPreviousStageModalComponent } from '@v2/applicant-v2/applicant-actions/components/action-modals/move-candidate-to-previous-stage-modal/move-candidate-to-previous-stage-modal.component';
+import { EVALUATION_APPROVAL_STATUS, INACTIVE_INVIEWS_ACCOUNT } from '@shared/constants/general';
 import { DYNAMIC_DOCUMENT, TIME_PICKER_KEYS, VISA_MANAGEMENT } from '@shared/constants/inputs';
 import { CALENDAR_AVAILABILITY } from '@shared/constants/users';
 import {
@@ -78,12 +77,14 @@ import { downloadFileUsingBlob } from '@shared/utilities/download-file';
 import { INVIEWS_INVITATION_STATUS } from '@shared/constants/inviews';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Router } from '@angular/router';
+import { SelectedDates } from '@shared/models/dynamic-input.model';
 @Component({
 	selector: 'hyr-application-hiring-process',
 	templateUrl: './application-hiring-process.component.html',
 	styleUrls: ['./application-hiring-process.component.scss'],
 })
 export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
+	@Input() applicationId = '';
 	@Input() stageToView: Stage | undefined;
 	@Input() application!: Applicant;
 	@Input() jobPost!: JobPostGETModel;
@@ -111,7 +112,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	unsuccessfulModalConfigInput = {
 		labels: {
 			modalTitle: '',
-			textAreaLabel: 'talent_acquisition.reason',
+			textAreaLabel: 'talent_acquisition.reason_v2',
 			confirmButtonLabel: 'talent_acquisition.move',
 			cancelButtonLabel: 'talent_acquisition.cancel',
 		},
@@ -126,6 +127,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	isOfferCycleActionVisible = false;
 	isBoardingListActionVisible = false;
 	isProfileApprovalActionVisible = false;
+	isStagesActionsMessageVisible = false;
 	isInviewsActionVisible = false;
 	isInviewsLoading = true;
 	interviewSlot!: InterviewSlotGET;
@@ -152,6 +154,8 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	isSuperAdmin = false;
 	isSiteEmployer = false;
 	isRefillEvaluationsEnabled = false;
+	isLoadingActiveInterview = false;
+	isCanShowAddSurveysButton = false;
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -200,7 +204,6 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				this.currentStage = currentStage;
 				this.stageToView = currentStage;
 			}
-			this.canShowAddSurveysButton();
 			this.setRequiredItems();
 		}
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
@@ -255,6 +258,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		this.isBoardingListActionVisible = false;
 		this.isProfileApprovalActionVisible = false;
 		this.isAssessmentActionVisible = false;
+		this.isStagesActionsMessageVisible = false;
 		this.isInviewsActionVisible = false;
 		const currentStage = this.application.current_stage.stage;
 		if (this.stageToView) {
@@ -281,6 +285,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		this.isBoardingListActionVisible = false;
 		this.isProfileApprovalActionVisible = false;
 		this.isAssessmentActionVisible = false;
+		this.isStagesActionsMessageVisible = false;
 		this.isInviewsActionVisible = false;
 		// Reset interview form
 		this.resetInterviewToDefault();
@@ -298,6 +303,16 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 			if (!stageToViewId) {
 				stageToViewId = this.application.current_stage.stage._id;
 			}
+			this.isStagesActionsMessageVisible = this.stageToView
+				? !this.stageToView?.actions?.length &&
+				  this.stageToView?.order !== STAGE_ORDER.SUCCESSFUL &&
+				  this.stageToView?.order !== STAGE_ORDER.UNSUCCESSFUL &&
+				  this.stageToView?.order !== STAGE_ORDER.JUNK
+				: !this.application?.current_stage?.actions?.length &&
+				  this.application?.current_stage?.stage?.order !== STAGE_ORDER.SUCCESSFUL &&
+				  this.application?.current_stage?.stage?.order !== STAGE_ORDER.UNSUCCESSFUL &&
+				  this.application?.current_stage?.stage?.order !== STAGE_ORDER.JUNK;
+
 			if (
 				this.checkActionVisible(STAGE_ACTIONS.INTERVIEW, this.application.current_stage) ||
 				this.stageToView?.actions?.find((act: StageAction) => act.name === STAGE_ACTIONS.INTERVIEW)
@@ -347,7 +362,6 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 			this.setRequiredItems();
 		}
 	}
-
 	ngOnChanges(simpleChanges: SimpleChanges): void {
 		if (simpleChanges.stageToView?.currentValue) {
 			this.viewStageChange();
@@ -355,6 +369,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		if (simpleChanges.application?.currentValue) {
 			this.setUpStageData();
 		}
+		this.isCanShowAddSurveysButton = this.canShowAddSurveysButton();
 	}
 
 	loadInviewsSubscription(): void {
@@ -371,37 +386,48 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	}
 
 	loadActiveInterviewAndEvaluationResults(applicationId: string, stageId: string): void {
+		this.isLoadingActiveInterview = true;
 		this.talentAcquisitionService
 			.getInterviews({ sort: 'created_at', limit: 100 }, applicationId, '', stageId)
-			.subscribe(activeInterview => {
-				const responseData = this.processFilterService.parseResponse({ data: activeInterview, page: 1 })
-					.responseData;
-				if (responseData.docs.length) {
-					this.interviewsHistory = responseData.docs;
-					if (responseData.docs[0]?.active) {
-						this.activeInterview = responseData.docs[0];
-						if (
-							!this.websiteSettings.interview_evaluation_approval_enabled ||
-							!this.activeInterview?.approvers?.length
-						) {
-							this.canShareInterview = false;
+			.subscribe(
+				activeInterview => {
+					const interviewsHistory = this.processFilterService.parseResponse({
+						data: activeInterview,
+						page: 1,
+					}).responseData?.docs;
+					if (interviewsHistory.length) {
+						this.interviewsHistory = interviewsHistory;
+						if (interviewsHistory?.[0]?.active) {
+							this.activeInterview = interviewsHistory[0];
+							if (
+								!this.websiteSettings.interview_evaluation_approval_enabled ||
+								!this.activeInterview?.approvers?.length
+							) {
+								this.canShareInterview = false;
+							} else {
+								this.canShareInterview = this.isAllEvaluationsFilled();
+							}
+							this.talentAcquisitionService
+								.getEvaluationResults(interviewsHistory[0]._id)
+								.subscribe(data => {
+									this.evaluationResults = data;
+								});
 						} else {
-							this.canShareInterview = this.isAllEvaluationsFilled();
+							this.activeInterview = undefined;
+							this.evaluationResults = [];
 						}
-						this.talentAcquisitionService.getEvaluationResults(responseData.docs[0]._id).subscribe(data => {
-							this.evaluationResults = data;
-						});
 					} else {
+						this.interviewsHistory = [];
 						this.activeInterview = undefined;
 						this.evaluationResults = [];
 					}
-				} else {
-					this.interviewsHistory = [];
-					this.activeInterview = undefined;
-					this.evaluationResults = [];
-				}
-				this.interviewActionFromEditMode = !responseData?.docs?.length || !responseData?.docs[0]?.active;
-			});
+					this.interviewActionFromEditMode = !interviewsHistory?.length || !interviewsHistory?.[0]?.active;
+					this.isLoadingActiveInterview = false;
+				},
+				() => {
+					this.isLoadingActiveInterview = false;
+				},
+			);
 	}
 
 	loadInviewsStatus(): void {
@@ -569,7 +595,8 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 
 	moveToThePreviousStage(): void {
 		const modalReference = this.modalService.open(MoveCandidateToPreviousStageModalComponent, {
-			size: 'lg',
+			size: 'md',
+			centered: true,
 		});
 		modalReference.componentInstance.jobDetails = this.jobPost;
 		modalReference.componentInstance.applicantData = this.application;
@@ -585,7 +612,6 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 								this.translateService.instant('talent_acquisition.candidate_moved_successfully'),
 								{
 									classname: 'bg-success text-light',
-									delay: TOAST_DEFAULT_DELAY,
 								},
 							);
 							this.router.navigate([], { queryParams: {} });
@@ -604,7 +630,8 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 
 	moveToTheNextStage(): void {
 		const modalReference = this.modalService.open(MoveCandidateToNextStageModalComponent, {
-			size: 'lg',
+			size: 'md',
+			centered: true,
 		});
 		modalReference.componentInstance.jobDetails = this.jobPost;
 		modalReference.componentInstance.applicantData = this.application;
@@ -629,7 +656,6 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 								this.translateService.instant('talent_acquisition.candidate_moved_successfully'),
 								{
 									classname: 'bg-success text-light',
-									delay: TOAST_DEFAULT_DELAY,
 								},
 							);
 							this.checkIfStageHasAnyDocuments();
@@ -732,15 +758,10 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		});
 		if (
 			application.stages &&
-			(application.current_stage.stage.order === STAGE_ORDER.JUNK ||
-				application.current_stage.stage.order === STAGE_ORDER.UNSUCCESSFUL)
+			[STAGE_ORDER.JUNK, STAGE_ORDER.UNSUCCESSFUL].some(stage => stage === application.current_stage.stage.order)
 		) {
-			const applicationCurrentStage = application.stages.findIndex((stage: Stage2) => {
-				return stage.stage._id === application.current_stage.stage._id;
-			});
-			const previousStageId = application.stages[applicationCurrentStage - 1].stage._id;
 			const previousStageIndex = stages.findIndex((stage: Stage) => {
-				return stage._id === previousStageId;
+				return stage._id === application?.stages?.[application.stages.length - 2].stage._id;
 			});
 			// If the current stage = scrap stage, then the previous stage is the revision stage
 			if (application.current_stage.stage.order === STAGE_ORDER.JUNK && previousStageIndex !== -1) {
@@ -936,7 +957,6 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 						this.translateService.instant('talent_acquisition.invitation_to_interview_sent'),
 						{
 							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
 						},
 					);
 					this.refreshApplicant.emit();
@@ -1092,10 +1112,9 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	}
 
 	openMoveToUnsuccessfulModal(): void {
-		const modalReference = this.modalService.open(MoveToUnsuccessfulModalComponent);
+		const modalReference = this.modalService.open(MoveToUnsuccessfulModalComponent, { centered: true });
 		modalReference.componentInstance.enableNotifyCandidate = true;
-		modalReference.componentInstance.stage =
-			this.unsuccessfulStage?.translations?.[this.cuurentLanguage].name || this.unsuccessfulStage?.name;
+		modalReference.componentInstance.stage = this.unsuccessfulStage;
 		modalReference.componentInstance.notifyCandidateWebsiteSettings = this.websiteSettings.notify_candidate;
 		modalReference.result.then(
 			(rejectionReason: {
@@ -1111,7 +1130,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	}
 
 	openAddSurveyModal(): void {
-		const modalReference = this.modalService.open(AddSurveyModalComponent);
+		const modalReference = this.modalService.open(AddSurveyModalComponent, { centered: true });
 		modalReference.componentInstance.application = this.application;
 		modalReference.result.then(
 			() => {},
@@ -1175,7 +1194,6 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 					this.translateService.instant('talent_acquisition.you_must_select_a_future_date_and_time'),
 					{
 						classname: 'bg-danger text-light',
-						delay: TOAST_DEFAULT_DELAY,
 					},
 				);
 				return;
@@ -1193,7 +1211,6 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 						this.translateService.instant('talent_acquisition.invitation_to_assessment_sent'),
 						{
 							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
 						},
 					);
 					this.loadActiveAssessment(this.application._id, this.currentStage._id);
@@ -1249,7 +1266,6 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 					this.translateService.instant('talent_acquisition.interview_shared_with_approvers'),
 					{
 						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
 					},
 				);
 				this.refreshApplicant.emit({});

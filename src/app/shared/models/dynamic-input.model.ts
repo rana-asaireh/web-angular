@@ -2,7 +2,13 @@ import { InputBase } from '@shared/components/form-inputs/input-base';
 import { NgbDate } from '@ng-bootstrap/ng-bootstrap';
 import { EffectAllowed } from 'ngx-drag-drop';
 import { DROPDOWN_VALUES } from '@shared/constants/inputs';
+import { fileUpload } from './file-upload.model';
+import { DropdownPosition } from '@ng-select/ng-select';
+import { breakPoints } from '@shared/constants/general';
+import { FormArray } from '@angular/forms';
+import { formInputSize } from './form-input.model';
 import { TemplateRef } from '@angular/core';
+import { Translation } from './translations.model';
 
 export interface DynamicInput {
 	_id?: string;
@@ -10,6 +16,7 @@ export interface DynamicInput {
 	key: string;
 	dataSource?: string; // for use it in filling filter options from api
 	label: string;
+	subLabel?: string;
 	type: string;
 	options?: Option[];
 	answer?: string[];
@@ -38,15 +45,20 @@ export interface DynamicInput {
 	is_hospital?: boolean;
 	isShowMore?: boolean;
 	isShowDeleted?: boolean;
-	filterConfig?: FilterConfig;
+	schemaConfig?: SchemaConfig;
+	is_card?: boolean;
+	formatterKey?: string; // used to format profile schema builder fields
 	isNew?: boolean;
+	seconderyInputs?: DynamicInput[];
+	currency?: string;
 	is_sensitive_data?: boolean;
 }
 
 export interface DynamicInputConfigs {
+	showRequiredValidation?: boolean;
 	prefix?: string;
-	isFilterField?: boolean;
 	mainHint?: string;
+	isConvertedCurrency?: boolean;
 	hideTopLabel?: boolean;
 	labelTemplate?: TemplateRef<any>;
 	classes?: string;
@@ -54,6 +66,7 @@ export interface DynamicInputConfigs {
 	labelClasses?: string;
 	isSwitch?: boolean;
 	switchSize?: string;
+	size?: formInputSize;
 	focus?: boolean;
 	multiple?: boolean;
 	isReadOnly?: boolean;
@@ -65,6 +78,7 @@ export interface DynamicInputConfigs {
 	with_bar?: boolean;
 	vertical?: boolean;
 	enum?: true;
+	dropdownPosition?: DropdownPosition;
 	accept?: string;
 	showPreviewContainer?: boolean;
 	currentOption?: {};
@@ -79,6 +93,8 @@ export interface DynamicInputConfigs {
 	withDeleted?: boolean;
 	markDisabled?: (date: NgbDate) => boolean;
 	days?: boolean; // Used for day picker
+	customDatePicker?: boolean; // Used to change design Date picker
+	selectedDates?: SelectedDates; // Used for select multiple dates
 	can_accept_custom_values?: boolean;
 	submitNewValueOnInsert?: boolean;
 	withCheckboxes?: boolean;
@@ -92,13 +108,35 @@ export interface DynamicInputConfigs {
 	is_birth_date?: boolean;
 	cachedOptions?: Option[];
 	disableAddTag?: boolean;
+	filterStyle?: boolean;
+	isFlat?: boolean;
 	relatedRangeFilterKey?: string;
+	fileUploadType?: fileUpload;
+	isCropEnabled?: boolean;
+	isFilterField?: boolean;
+	isSearchable?: boolean;
+	canClearAll?: boolean;
+	isDisabled?: boolean;
+	isTagMenu?: boolean;
 	publicActionId?: string;
+	fileMaxSize?: string;
+	uploadButtonLabel?: string;
 	disableResize?: boolean;
 	autoResize?: boolean;
 	maxRows?: number;
 	setCurrentTimeAsValueForTimePicker?: boolean;
+	customTagHint?: string;
+	dropdownTextTurncate?: boolean;
+	boldLabel?: boolean;
+	radioStyle?: 'individualBackgroundWithColor' | 'containerBackground';
+	horizontalOn?: breakPoints;
+	dateType?: 'range' | 'single';
+	isSearchableByApiDisabled?: boolean;
+	withSameSize?: boolean;
+	isWithClearAfterSelect?: boolean;
+	asButton?: boolean;
 	custom_error_msg?: string[];
+	isWithCancelSelectedItemConfirmation?: boolean;
 }
 
 export interface Validations {
@@ -117,6 +155,7 @@ export interface Validations {
 	number_of_characters?: number;
 	min_date?: 'now';
 	max_date?: 'now';
+	maxNumberLength?: number;
 }
 
 export interface Option {
@@ -127,8 +166,9 @@ export interface Option {
 	with_comment?: boolean;
 	with_checkbox?: boolean;
 	secondary_label?: string | number;
-	filterConfig?: FilterConfig;
+	schemaConfig?: SchemaConfig;
 	details?: any;
+	translations?: Translation;
 }
 
 export interface Dependency {
@@ -140,13 +180,13 @@ export interface Dependency {
 	other_field_to_be_equaled: any;
 }
 
-export interface FieldData {
-	dependency: Dependency[];
-	checkboxTargetValue?: any;
-	inputType: string;
-	value: string | string[];
-	options?: any[];
-	mainCompositeFieldIndex?: number;
+export interface SelectedDate extends NgbDate {
+	slots: FormArray;
+	dateString: string;
+}
+
+export interface SelectedDates {
+	[key: string]: SelectedDate;
 }
 
 export interface SearchEvent {
@@ -156,7 +196,7 @@ export interface SearchEvent {
 	input: InputBase;
 }
 
-export interface FilterConfig {
+export interface SchemaConfig {
 	/* Hide filter sections or options using website setting keys for example
 	Performance measurement takes two fields to show the section so we pass in
 	['internal_database','performance_measurement_enabled']
@@ -175,4 +215,13 @@ export interface FilterConfig {
 	isCheckBoxShown?: boolean;
 	min?: number;
 	max?: number;
+	scrollToEndEnabled?: boolean;
+	currentPage?: number;
+	isLastPage?: boolean;
+	fullWidth?: boolean;
+	hideSubTitle?: boolean;
+	isSearchable?: boolean;
+	affectedFiltersToResetWithPrefix?: string[];
+	countryKey?: string;
+	checkAffectedFiltersToResetOnSubmit?: boolean;
 }

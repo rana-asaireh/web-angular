@@ -1,26 +1,7 @@
-<div class="modal-header">
-	<h5 class="modal-title w-100 font-weight-bold gray-text-600 text-center">
-		{{ 'talent_acquisition.folder' | translate }}
-	</h5>
-</div>
-<form [formGroup]="form">
-	<div class="modal-body">
-		<hyr-dynamic-input-painter [inputData]="folderName" [formGroup]="form"></hyr-dynamic-input-painter>
-	</div>
-	<div class="modal-footer d-flex justify-content-center">
-		<hyr-button
-			label="talent_acquisition.cancel"
-			classes="btn-outline-primary"
-			type="button"
-			(clicked)="modal.dismiss()"
-		>
-		</hyr-button>
-		<hyr-button
-			label="talent_acquisition.save"
-			classes="btn-primary"
-			[disabled]="!form.valid"
-			(clicked)="onSubmit()"
-		>
-		</hyr-button>
-	</div>
-</form>
+<hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="onSubmit()">
+	<ng-template #itemTemplate>
+		<form [formGroup]="form">
+			<hyr-dynamic-input-painter [inputData]="folderName" [formGroup]="form"></hyr-dynamic-input-painter>
+		</form>
+	</ng-template>
+</hyr-modal-wrapper>

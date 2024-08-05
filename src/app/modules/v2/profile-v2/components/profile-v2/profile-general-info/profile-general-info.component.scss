@@ -1,0 +1,26 @@
+.profile-pic-overlay {
+	background: rgb(0, 0, 0);
+	background: linear-gradient(0deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0) 100%);
+	z-index: 2;
+}
+.profile-actions {
+	z-index: 2;
+}
+.profile-pic-container {
+	height: 367px;
+	max-height: 367px;
+	object-fit: cover;
+}
+.default-profile-pic {
+	font-size: 394px;
+	transform: translateY(34px);
+}
+.mobile-no-container {
+	direction: ltr;
+}
+
+.social-media-icon:hover {
+	text-decoration: none;
+	box-shadow: 0 0 12px 1.5px rgb(0 0 0 / 7%);
+	color: var(--primary) !important;
+}

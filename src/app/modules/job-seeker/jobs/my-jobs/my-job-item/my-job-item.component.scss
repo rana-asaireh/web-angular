@@ -1,0 +1,23 @@
+@import 'variables.scss';
+
+.stepper-container {
+	background-color: $body;
+}
+
+::ng-deep {
+	hyr-my-job-item {
+		.org-img-container {
+			width: clamp(38px, 38px, 38px);
+			height: clamp(38px, 38px, 38px);
+			i {
+				padding: 0 !important;
+				height: inherit !important;
+			}
+		}
+	}
+}
+
+.employer-feedback-circle {
+	width: 24px;
+	height: 24px;
+}

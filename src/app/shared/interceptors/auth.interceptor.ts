@@ -6,7 +6,6 @@ import { catchError, filter, switchMap, take } from 'rxjs/operators';
 import { AuthService } from 'src/app/modules/auth/auth.service';
 import { apiPaths } from '../api-paths';
 import { CurrentUserService } from '../services/current-user/current-user.service';
-import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 @Injectable()
 export class AuthInterceptor implements HttpInterceptor {
 	refreshingInProgress = false;
@@ -20,7 +19,7 @@ export class AuthInterceptor implements HttpInterceptor {
 		'assets',
 	];
 	token = '';
-	constructor(private injector: Injector, private websiteSettingsService: WebsiteSettingsService) {
+	constructor(private injector: Injector) {
 		this.currentUserService = this.injector.get(CurrentUserService);
 		this.router = this.injector.get(Router);
 		this.authService = this.injector.get(AuthService);
@@ -37,14 +36,14 @@ export class AuthInterceptor implements HttpInterceptor {
 				catchError(err => {
 					// in case of 401 http error
 					if (err instanceof HttpErrorResponse && err.status === 401) {
+						const currentUrl = this.router?.url || '';
+						const isNotUaePassOrAdmin =
+							!currentUrl.startsWith('/auth/uae-pass') && !currentUrl.startsWith('/auth/admin');
 						// get refresh tokens
 						if (token) {
 							return this.refreshToken(requestWithAuthHeader, next, token);
 						}
-						if (
-							!this.router?.url.startsWith('/auth/uae-pass') &&
-							!this.router?.url.startsWith('/auth/admin')
-						) {
+						if (isNotUaePassOrAdmin) {
 							// otherwise logout and redirect to login page
 							return this.logoutAndRedirect(err);
 						}
@@ -61,11 +60,10 @@ export class AuthInterceptor implements HttpInterceptor {
 		}
 	}
 	private logoutAndRedirect(err: HttpErrorResponse): Observable<HttpEvent<any>> {
-		if (this.currentUserService) {
-			const userAuthenticationPath = this.currentUserService.getUserAuthenticationPage();
-			this.currentUserService.removeUserData();
-			this.websiteSettingsService.loadWebsiteSettings().subscribe(() => {
-				this.router?.navigateByUrl(userAuthenticationPath);
+		if (this.currentUserService?.isCurrentUserLoggedIn()) {
+			this.currentUserService.handleUserLoggingOut({
+				isLogoutClick: false,
+				path: this.currentUserService.getUserAuthenticationPage(),
 			});
 		}
 		return throwError(err);

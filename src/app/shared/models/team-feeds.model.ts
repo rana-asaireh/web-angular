@@ -1,4 +1,5 @@
 import { DropdownItem } from './dropdown-list-item.model';
+import { InterviewerSuggestedDate } from './interview.model';
 
 export interface By {
 	type: string;
@@ -19,6 +20,7 @@ export interface Comment {
 	rejection_reason?: DropdownItem;
 	type?: string;
 	suggested_dates: string[];
+	interviewer_suggested_dates?: InterviewerSuggestedDate[];
 }
 
 export interface TeamFeed {

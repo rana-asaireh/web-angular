@@ -1,5 +1,11 @@
 {
     "forget_password": {
+        "dont_worry": "لا تقلق، قد تحدث.",
+        "reset_your": "أعد تعيين",
+        "password": "كلمة سرك",
+        "mfa": "المعامل الثنائي",
+        "here": "هنا",
+        "forget_pass_note": "الرجاء إدخال البريد المرتبط بعنوانك.",
         "password_expired_message": "كلمة المرور انتهت صلاحيتها، الرجاء إعادة تعيينها",
         "forget_password": "نسيت كلمة المرور",
         "your_email": "بريدك الالكتروني",

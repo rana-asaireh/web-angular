@@ -8,7 +8,7 @@ import { RegistrationForm, RegistrationFormStep } from '@shared/models/registrat
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { CareerFairEventsService } from '@v2/career-fair/services/career-fair-events.service';
-import { ProfileService } from '../../job-seeker/profile/services/profile.service';
+import { ProfileService } from '@v2/profile-v2/services/profile.service';
 import { RegistrationFormService } from '../../job-seeker/registration-form/services/registration-form.service';
 
 @Component({
@@ -26,7 +26,7 @@ export class CareerFairEventRegistrationComponent implements OnInit {
 		id: new FormControl(''),
 		sections: new FormArray([]),
 	});
-	regitrationResultMessage = '';
+	registrationResultMessage = '';
 
 	get sectionsFormArray(): FormArray {
 		return this.registrationStepFormGroup.controls.sections as FormArray;
@@ -51,7 +51,7 @@ export class CareerFairEventRegistrationComponent implements OnInit {
 	loadCareerFairRegistrationForm(id: string): void {
 		this.careerFairEventsService.getForm(id).subscribe(
 			(data: CareerFairEvent) => {
-				this.regitrationResultMessage = '';
+				this.registrationResultMessage = '';
 				this.careerFairEvent = data;
 				if (data.registration_form) {
 					this.registrationForm = data.registration_form;
@@ -63,7 +63,7 @@ export class CareerFairEventRegistrationComponent implements OnInit {
 				}
 			},
 			(error: HttpErrorResponse) => {
-				this.regitrationResultMessage = error?.error?.message ? error?.error?.message : 'others.api_error';
+				this.registrationResultMessage = error?.error?.message ? error?.error?.message : 'others.api_error';
 			},
 		);
 	}
@@ -77,7 +77,7 @@ export class CareerFairEventRegistrationComponent implements OnInit {
 					this.registrationFormService.formatRegistraionFormData(this.registrationStepFormGroup.value),
 				)
 				.subscribe((msg: { message: string }) => {
-					this.regitrationResultMessage = msg.message;
+					this.registrationResultMessage = msg.message;
 				});
 		}
 	}

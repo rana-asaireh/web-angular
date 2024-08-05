@@ -12,7 +12,6 @@ import { ModalComponent } from '@shared/components/modal/modal.component';
 import { TranslateService } from '@ngx-translate/core';
 import { AlertTemplatesService } from '../../service/alert-templates.service';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { ALERT_TYPE } from '@shared/constants/alert';
 import { DictionaryLanguage } from '@shared/models/dictionary.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
@@ -91,6 +90,9 @@ export class EditorFormComponent implements OnInit, OnChanges {
 			{ _id: '6', option: 'settings.days.six_days' },
 			{ _id: '7', option: 'settings.days.seven_days' },
 		],
+		config: {
+			hideTopLabel: true,
+		},
 	};
 	ALERT_TYPE = ALERT_TYPE;
 
@@ -219,19 +221,22 @@ export class EditorFormComponent implements OnInit, OnChanges {
 	}
 
 	resetEmailTemplate(): void {
-		const modalReference = this.modalService.open(ModalComponent, { ariaLabelledBy: 'modal-basic-title' });
+		const modalReference = this.modalService.open(ModalComponent, {
+			ariaLabelledBy: 'modal-basic-title',
+			centered: true,
+		});
 		modalReference.componentInstance.header = this.translateService.instant(
 			'settings.email_templates.reset_email_confirmation_header',
 		);
 		modalReference.componentInstance.body = this.translateService.instant(
 			'settings.email_templates.reset_email_confirmation_body',
 		);
+		modalReference.componentInstance.confirmationType = 'submit';
 		modalReference.result
 			.then(() => {
 				this.alertTemplatesService.resetEmailTemplate(this.templateData._id).subscribe((res: AlertTemplate) => {
 					this.toastService.show('settings.email_templates.email_reset_success', {
 						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
 					});
 					this.templateData.content = '';
 					this.templateData._id = res._id;

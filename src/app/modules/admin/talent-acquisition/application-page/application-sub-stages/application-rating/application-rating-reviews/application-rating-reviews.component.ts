@@ -1,7 +1,6 @@
 import { ToastService } from '@shared/services/toast/toast.service';
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { ApplicationRatingService } from '../services/application-rating.service';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
@@ -29,7 +28,6 @@ export class ApplicationRatingReviewsComponent implements OnInit {
 			this.ratingSubmitted.emit(result);
 			this.toastService.show('talent_acquisition.rating_submit_success', {
 				classname: 'bg-success text-light',
-				delay: TOAST_DEFAULT_DELAY,
 			});
 		});
 	}

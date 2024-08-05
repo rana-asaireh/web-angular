@@ -7,9 +7,11 @@ import { FilterStatusOptions, Role, Roles } from '@shared/models/user.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { RolesService } from '../services/roles.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { JOB_POST_GENERAL, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { PaginationService } from '@shared/components/pagination/pagination.service';
+import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
+import { FormGroup } from '@angular/forms';
+import { scrollTo } from '@shared/utilities/scroll-to';
 
 @Component({
 	selector: 'hyr-roles-list',
@@ -17,16 +19,16 @@ import { PaginationService } from '@shared/components/pagination/pagination.serv
 	styleUrls: ['./roles-list.component.scss'],
 })
 export class RolesListComponent implements OnInit {
+	formGroup = new FormGroup({});
 	roles!: Roles;
-	loading = false;
+	isLoading = false;
 	searchQuery: any = {
-		name: '',
 		status: FilterStatusOptions.ACTIVE,
 	};
-	loaded = false;
 	canCreate = false;
 	canEdit = false;
 	canDelete = false;
+	searchInputValue = '';
 
 	constructor(
 		private rolesService: RolesService,
@@ -45,9 +47,9 @@ export class RolesListComponent implements OnInit {
 			const queryParams = this.route.snapshot.queryParams;
 			this.searchQuery = {
 				status: queryParams?.filter || FilterStatusOptions.ACTIVE,
-				name: queryParams?.query || '',
+				name: queryParams?.term || '',
 			};
-
+			this.searchInputValue = params.get(JOB_POST_GENERAL.TERM) || '';
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.getRoles();
 		});
@@ -55,6 +57,7 @@ export class RolesListComponent implements OnInit {
 	}
 
 	getRoles(): void {
+		this.isLoading = true;
 		this.rolesService
 			.get({
 				page: this.paginationService.pagination.page,
@@ -63,8 +66,7 @@ export class RolesListComponent implements OnInit {
 			})
 			.subscribe(
 				roles => {
-					this.loaded = true;
-					this.loading = false;
+					this.isLoading = true;
 					this.roles = {
 						...roles,
 						docs: roles.docs.map((role: Role) => {
@@ -78,14 +80,11 @@ export class RolesListComponent implements OnInit {
 							};
 						}),
 					};
-					this.paginationService.setPagination(
-						this.paginationService.pagination.page,
-						roles.totalDocs,
-						roles.limit,
-					);
+					this.paginationService.setPagination(roles.page, roles.totalDocs, roles.limit);
+					this.isLoading = false;
 				},
 				() => {
-					this.loaded = true;
+					this.isLoading = false;
 				},
 			);
 	}
@@ -98,11 +97,12 @@ export class RolesListComponent implements OnInit {
 
 	changePage(event: any): void {
 		this.paginationService.changePage(event);
-		this.loading = true;
 	}
+
 	onDelete(role: Role): void {
 		this.deleteModal(role);
 	}
+
 	deleteModal(role: Role): void {
 		const modal = this.modalService.open(ModalComponent, { centered: true });
 		const alertText = role.deleted
@@ -111,11 +111,12 @@ export class RolesListComponent implements OnInit {
 		modal.componentInstance.body = this.translateService.instant(alertText, {
 			role: role.name,
 		});
-
+		modal.componentInstance.header = role.deleted
+			? 'settings.dropdown_values.restore'
+			: 'settings.dropdown_values.delete';
 		modal.result
 			.then(result => {
 				if (result) {
-					this.loading = true;
 					this.rolesService.delete(role).subscribe(
 						() => {
 							this.toastService.show(
@@ -126,12 +127,11 @@ export class RolesListComponent implements OnInit {
 								{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
 							);
 						},
-						() => {
-							this.loading = false;
-						},
+						() => {},
 						() => {
 							this.getRoles();
-							this.loading = false;
+							scrollTo();
+							this.isLoading = false;
 						},
 					);
 				}
@@ -139,7 +139,17 @@ export class RolesListComponent implements OnInit {
 			.catch(() => {})
 			.finally();
 	}
+
 	onEdit(id: string): void {
 		this.router.navigate([`/admin/roles/update/${id}`]);
+	}
+
+	reset($event: FormGroup): void {
+		$event.reset();
+		this.searchQuery.status = FilterStatusOptions.ACTIVE;
+		this.searchQuery = { ...this.searchQuery };
+		this.formGroup.reset();
+		this.router.navigate([], { queryParams: {} });
+		this.formGroup.patchValue({ status: FilterStatusOptions.ACTIVE });
 	}
 }

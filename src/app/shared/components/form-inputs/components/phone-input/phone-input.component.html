@@ -1,16 +1,18 @@
 <div class="input-group ltr" [formGroup]="form" *ngIf="form" #containerDiv>
 	<input
-		class="form-control"
+		class="form-control shadow-none"
+		[ngClass]="[
+			input.config?.textInputSize || '',
+			field?.invalid && (field?.dirty || field?.touched) ? 'is-invalid' : ''
+		]"
 		[name]="input.key"
 		[formControlName]="input.key"
 		[required]="input.validation?.required"
-		[readOnly]="input.config?.isReadOnly"
 		#intlTelInput
 		(change)="onChange()"
 		(keypress)="numberInputValidator($event)"
+		[attr.disabled]="input?.config?.isDisabled ? input?.config?.isDisabled : null"
 		(blur)="isValidNumber()"
-		[attr.readOnly]="input?.config?.isReadOnly ? false : null"
-		[attr.disabled]="input?.config?.disabled ? false : null"
 	/>
 </div>
 <label *ngIf="!validNumber" class="text-danger fs-11 my-1">{{ 'validation.invalid_number' | translate }}</label>

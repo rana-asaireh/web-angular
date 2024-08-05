@@ -1,5 +1,5 @@
 import { NgbDate, NgbTimeStruct } from '@ng-bootstrap/ng-bootstrap';
-import { DATE_REGEX } from '@shared/constants/regex';
+import { DATE_REGEX } from '@shared/constants/general';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 import spacetime from 'spacetime';
 
@@ -93,6 +93,22 @@ export function UTCToTimezone(
 	);
 }
 
+export function getDays(ms: number, daysInHour: boolean): number {
+	if (daysInHour) {
+		return Math.floor(ms / (1000 * 60 * 60));
+	}
+	return Math.floor(ms / (1000 * 60 * 60 * 24));
+}
+export function getHours(ms: number): number {
+	return Math.floor((ms % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+}
+export function getMinutes(ms: number): number {
+	return Math.floor((ms % (1000 * 60 * 60)) / (1000 * 60));
+}
+export function getSeconds(ms: number): number {
+	return Math.floor((ms / 1000) % 60);
+}
+
 export function convertTo12HFormat(hour: number): number {
 	return hour > 12 ? hour - 12 : hour;
 }
@@ -101,4 +117,8 @@ export function transformDate(data: string, format: string, localizedDatePipe: L
 	const dateRegex: RegExp = DATE_REGEX;
 	const isValidDate = dateRegex.test(data);
 	return isValidDate ? localizedDatePipe.transform(yearMonthDay(data), format) : data;
+}
+
+export function getDateString(date: NgbDate): string {
+	return `a${date.day}a${date.month}a${date.year}a`;
 }

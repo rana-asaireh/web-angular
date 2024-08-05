@@ -11,7 +11,6 @@ import { Observable } from 'rxjs';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { Role } from '@shared/models/user.model';
 
 @Component({
@@ -29,13 +28,15 @@ export class RolesSubmitFormComponent implements OnInit {
 	name: InputBase<string> = new TextBox({
 		key: 'name',
 		label: 'settings.admin.roles.role_name',
+		placeholder: 'others.enter_v2',
 		validation: { required: true },
 		config: {
-			isReadOnly: false,
+			isDisabled: false,
 		},
 	});
 	canCreate = false;
 	canUpdate = false;
+	isLoading = false;
 
 	constructor(
 		private rolesService: RolesService,
@@ -62,7 +63,7 @@ export class RolesSubmitFormComponent implements OnInit {
 				);
 				this.permissionsList = role.permissions;
 				if (role.fixed && this.name.config) {
-					this.name.config.isReadOnly = true;
+					this.name.config.isDisabled = true;
 				}
 			});
 		}
@@ -78,6 +79,7 @@ export class RolesSubmitFormComponent implements OnInit {
 	}
 
 	onSubmit(): void {
+		this.isLoading = true;
 		const permissions: { _id: string }[] = [];
 		this.formGroup?.value?.categories?.forEach((category: any) => {
 			category?.groups?.forEach((group: any) => {
@@ -107,11 +109,14 @@ export class RolesSubmitFormComponent implements OnInit {
 							? 'settings.admin.roles.edited_success_message'
 							: 'settings.admin.roles.created_success_message',
 					),
-					{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
+					{ classname: 'bg-success text-light' },
 				);
+				scrollTo();
+				this.isLoading = false;
 			},
 			() => {
 				scrollTo();
+				this.isLoading = false;
 			},
 		);
 	}

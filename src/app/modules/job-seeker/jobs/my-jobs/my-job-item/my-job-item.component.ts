@@ -8,11 +8,14 @@ import { Applicant, JobOffer } from '@shared/models/applicant';
 import { Stage } from '@shared/models/stages.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { USER_TYPES } from '@shared/constants/users';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { JOB_SEEKER_ACTIONS_KEYS, USER_TYPES } from '@shared/constants/users';
+
 import { STAGE_ACTIONS, STAGE_ORDER } from '@shared/constants/stages';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { UpdateJoiningDateComponent } from '@shared/components/update-joining-date/update-joining-date.component';
+import { SheetModalActionsList } from '@shared/models/actions-sheet-modal';
+import { Router } from '@angular/router';
+import { isNotNullable } from '@shared/utilities/object';
 @Component({
 	selector: 'hyr-my-job-item',
 	templateUrl: './my-job-item.component.html',
@@ -31,11 +34,26 @@ export class MyJobItemComponent implements OnInit, OnChanges {
 	websiteSettings!: WebsiteSettings;
 	candidateCanUpdateJoiningDate = true;
 	language = '';
-	@ViewChild('viewDocumentsModal') viewDocumentsModal: any;
+	rejectedInterview = false;
+	acceptedInterview = false;
+	@ViewChild('viewDocumentsModal') viewDocumentsModal!: Element;
+	@ViewChild('interviewStage') interviewStage!: Element;
 	lastOffer!: JobOffer | undefined;
 	activeOffer: JobOffer | undefined;
+	userActions?: SheetModalActionsList;
+	jobDetailsCard!: {
+		canShow: boolean;
+		title: string;
+		value?: Date | string;
+		action?: {
+			label: string;
+			icon: string;
+			key: string;
+		};
+	}[];
+	JOINING_DATE_KEY = 'joining_date';
 	isWithdrawButtonLoading = false;
-
+	JOB_SEEKER_ACTIONS_KEYS = JOB_SEEKER_ACTIONS_KEYS;
 	constructor(
 		private currentUserService: CurrentUserService,
 		private modalService: NgbModal,
@@ -43,6 +61,7 @@ export class MyJobItemComponent implements OnInit, OnChanges {
 		private toastService: ToastService,
 		public translateService: TranslateService,
 		private websiteSettingsService: WebsiteSettingsService,
+		private router: Router,
 	) {}
 
 	ngOnInit(): void {
@@ -96,6 +115,8 @@ export class MyJobItemComponent implements OnInit, OnChanges {
 		this.canSeeCurrentProcessStage = this.websiteSettings.job_seeker_can_see_current_process_stage;
 		this.candidateCanUpdateJoiningDate = this.websiteSettings.job_seeker_can_update_joining_date;
 		this.canRescheduleInterview = this.websiteSettings.job_seeker_can_reschedule_interview;
+		this.setUpActionList();
+		this.setUpJobDetailsCard();
 	}
 
 	getActiveStageIndex(): number {
@@ -116,7 +137,7 @@ export class MyJobItemComponent implements OnInit, OnChanges {
 	async withdrawJobApplication(): Promise<void> {
 		const confirmationModal = this.modalService.open(ModalComponent);
 		confirmationModal.componentInstance.body = this.translateService.instant(
-			'job_seeker.withdraw_confirmation_message',
+			'job_seeker.withdraw_confirmation_message_v1',
 		);
 		if (await confirmationModal.result.catch(() => {})) {
 			this.isWithdrawButtonLoading = true;
@@ -125,7 +146,6 @@ export class MyJobItemComponent implements OnInit, OnChanges {
 					this.myJobsUpdated.emit();
 					this.toastService.show(this.translateService.instant('job_seeker.withdraw_success_message'), {
 						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
 					});
 				},
 				() => {
@@ -170,5 +190,93 @@ export class MyJobItemComponent implements OnInit, OnChanges {
 					},
 				);
 		});
+	}
+	rejectInterview(): void {
+		this.rejectedInterview = true;
+	}
+	acceptInterview(): void {
+		this.acceptedInterview = true;
+	}
+
+	actionClicked(event: { key: string }): void {
+		switch (event.key) {
+			case JOB_SEEKER_ACTIONS_KEYS.JOB_DETAILS:
+				this.router.navigate(['/jobs/details/' + this.jobItem.job_post._id]);
+				break;
+
+			case JOB_SEEKER_ACTIONS_KEYS.VIEW_DOCUMENTS:
+				this.openDocsModal();
+				break;
+
+			case JOB_SEEKER_ACTIONS_KEYS.WITHDRAW_APPLICATION:
+				this.withdrawJobApplication();
+				break;
+			case this.JOINING_DATE_KEY:
+				this.openUpdateJoiningDateModal();
+				break;
+			default:
+				break;
+		}
+	}
+
+	setUpActionList(): void {
+		this.userActions = [
+			{
+				label: 'job_seeker.withdraw_button_title',
+				icon: 'ri-close-circle-fill',
+				key: JOB_SEEKER_ACTIONS_KEYS.WITHDRAW_APPLICATION,
+				isAllowed: this.jobItem?.current_stage?.stage?.order === 1,
+			},
+			{
+				label: 'job_seeker.view_job_details_button',
+				icon: 'ri-article-line',
+				key: JOB_SEEKER_ACTIONS_KEYS.JOB_DETAILS,
+			},
+			{
+				label: 'job_seeker.view_documents',
+				icon: 'ri-eye-line',
+				key: JOB_SEEKER_ACTIONS_KEYS.VIEW_DOCUMENTS,
+				isAllowed: this.canSeeAllUploadedDocuments,
+			},
+		];
+		this.userActions = this.userActions.filter(action => {
+			return (isNotNullable(action.isAllowed) && action.isAllowed) || action.isAllowed === undefined;
+		});
+	}
+
+	setUpJobDetailsCard(): void {
+		this.jobDetailsCard = [
+			{
+				title: 'job_seeker.posted_on',
+				value: this.jobItem?.job_post?.publishing_date,
+				canShow: true,
+			},
+			{
+				title: 'job_seeker.closes_on',
+				value: this.jobItem?.job_post?.extra_details?.expiry_date,
+				canShow: true,
+			},
+			{
+				title: 'job_seeker.applied_on',
+				value: this.jobItem?.created_at,
+				canShow: true,
+			},
+			{
+				title: 'job_seeker.joining_date_new',
+				value: this.lastOffer?.approved_by_jobseeker?.joining_date,
+				canShow: !!(
+					this.lastOffer &&
+					this.lastOffer?.approved_by_jobseeker?.joining_date &&
+					this.currentStage?.actions?.length &&
+					this.jobItem?.job_offers?.length &&
+					this.candidateCanUpdateJoiningDate
+				),
+				action: {
+					label: 'others.update',
+					icon: 'ri-calendar-event-line',
+					key: this.JOINING_DATE_KEY,
+				},
+			},
+		];
 	}
 }

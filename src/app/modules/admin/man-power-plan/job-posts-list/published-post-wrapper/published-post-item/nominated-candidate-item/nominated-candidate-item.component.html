@@ -1,48 +1,25 @@
-<div
-	class="d-md-flex justify-content-md-between align-items-md-start my-1"
-	[ngClass]="{ 'border-bottom p-3': showActions }"
-	*ngIf="nominatedCandidate"
->
-	<div class="d-md-flex flex-md-column">
-		<span class="font-weight-bold text-capitalize fs-14">{{ $any(nominatedCandidate) | fullName }}</span>
-		<span class="fs-14 text-body">{{ nominatedCandidate.email }}</span>
-		<span class="fs-14 ltr text-body">{{ nominatedCandidate.phone_number }}</span>
+<div class="d-flex justify-content-between align-items-start text-left row-gap-1" *ngIf="nominatedCandidate">
+	<div class="d-flex flex-column">
+		<span class="font-weight-bold text-capitalize mb-2">{{ $any(nominatedCandidate) | fullName }}</span>
+		<span class="fs-14 mb-1 text-color">{{ nominatedCandidate.email }}</span>
+		<span class="fs-14 text-ltr text-color">{{ nominatedCandidate.phone_number }}</span>
 	</div>
-	<div class="d-flex mx-n1 mt-1 mt-md-0">
-		<div class="text-success font-weight-bold mx-1" *ngIf="nominatedCandidate.applied">
-			{{ 'man_power_plan.applied' | translate }}
-		</div>
-		<hyr-button
-			*ngIf="!nominatedCandidate?.applied && showActions"
-			type="button"
-			classes="btn-outline-primary btn-sm w-100 mx-1"
-			label="man_power_plan.invite"
-			(clicked)="inviteNominatedCandidate()"
+
+	<div class="d-flex flex-column align-items-end row-gap-1">
+		<hyr-nominated-candidate-actions
+			[nominatedCandidate]="nominatedCandidate"
+			[jobPostId]="jobPostId"
+			[websiteSettings]="websiteSettings"
+			[showDeleteButton]="showDeleteButton"
+			[showInviteAndApplyButtons]="showInviteAndApplyButtons"
+			(nominatedCandidateUpdated)="nominatedCandidateUpdated.emit()"
+			(nominatedCandidateInvited)="nominatedCandidateInvited.emit()"
+			(nominatedCandidateRemoved)="nominatedCandidateRemoved.emit()"
 		>
-		</hyr-button>
-		<hyr-button
-			*ngIf="!nominatedCandidate.applied && showActions"
-			type="button"
-			classes="btn-outline-primary btn-sm w-100 mx-1"
-			label="man_power_plan.apply"
-			(clicked)="openApplyToJobModal()"
-		>
-		</hyr-button>
-		<hyr-button
-			*ngIf="nominatedCandidate.cv"
-			type="button"
-			classes="btn-outline-primary btn-sm w-100 mx-1"
-			label="man_power_plan.view_cv"
-			(clicked)="downloadCandidateCV()"
-		>
-		</hyr-button>
-		<hyr-button
-			*ngIf="!nominatedCandidate.applied"
-			type="button"
-			classes="btn-outline-primary btn-sm w-100 mx-1"
-			label="man_power_plan.update"
-			(clicked)="updateNominationModal()"
-		>
-		</hyr-button>
+		</hyr-nominated-candidate-actions>
+
+		<span class="text-success font-weight-bold" *ngIf="nominatedCandidate.applied">
+			{{ 'man_power_plan.applied_v1' | translate }}
+		</span>
 	</div>
 </div>

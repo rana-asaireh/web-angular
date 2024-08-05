@@ -5,6 +5,7 @@ import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dro
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { SelectedTalent } from '@shared/models/internal-database.model';
 import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
 	selector: 'hyr-employee-talent-form-modal',
@@ -27,6 +28,12 @@ export class EmployeeTalentFormModalComponent implements OnInit, AfterViewInit {
 	performanceResult: DynamicInput | undefined;
 	performanceResultRemark: DynamicInput | undefined;
 	year: DynamicInput | undefined;
+
+	modalSchema: ModalWrapper = {
+		title: 'internal_database.key_talents',
+		isSubmitButtonShown: false,
+		isCloseButtonShown: false,
+	};
 
 	constructor(public modal: NgbActiveModal) {
 		this.initializeInputs();

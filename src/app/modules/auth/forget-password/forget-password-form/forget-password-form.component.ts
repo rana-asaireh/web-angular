@@ -34,7 +34,6 @@ export class ForgetPasswordFormComponent implements OnInit {
 		key: 'emailType',
 		label: '',
 		config: {
-			classes: 'mt-2',
 			hideTopLabel: true,
 			isNgbRadio: false,
 			vertical: true,

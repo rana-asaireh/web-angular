@@ -9,6 +9,7 @@ import { InputBase } from '@shared/components/form-inputs/input-base';
 })
 export class InputColorComponent implements OnInit {
 	@Input() colorInput = new InputBase<string>();
+	@Input() secondaryLabel = '';
 	@Input() form: FormGroup = new FormGroup({});
 
 	constructor() {

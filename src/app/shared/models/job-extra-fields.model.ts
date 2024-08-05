@@ -9,16 +9,15 @@ export interface JobExtraFieldInput extends DynamicInput {
 	visible_to_jobseeker?: boolean;
 	deleted?: boolean;
 }
-export interface JobExtraFieldsGroup {
-	deleted: boolean;
+
+export interface JobExtraFieldItem extends JobExtraFieldInput {
 	_id: string;
 	name: string;
-	job_extra_fields: JobExtraFieldInput[];
 	created_at: Date;
 	updated_at: Date;
+	deleted: boolean;
 	__v: number;
 }
-
-export interface JobExtraFields extends PaginatedResponse {
-	docs: JobExtraFieldInput[];
+export interface JobExtraFieldsList extends PaginatedResponse {
+	docs: JobExtraFieldItem[];
 }

@@ -7,11 +7,11 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { OrgStructure, OrgStructureDocs } from '@shared/models/org-structure';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { JOB_POST_GENERAL, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
-import { PaginationService } from '@shared/components/pagination/pagination.service';
-
+import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
+import { FormGroup } from '@angular/forms';
 @Component({
 	selector: 'hyr-organizations-list',
 	templateUrl: './org-list.component.html',
@@ -28,6 +28,7 @@ export class OrgListComponent implements OnInit {
 	canUpdateUnit = false;
 	canDelete = false;
 	noResultsFound = false;
+	searchInputValue = '';
 
 	constructor(
 		private orgStructureService: OrgStructureService,
@@ -46,9 +47,9 @@ export class OrgListComponent implements OnInit {
 			const queryParams = this.route.snapshot.queryParams;
 			this.searchFilter = {
 				filter: queryParams?.filter || FilterStatusOptions.ACTIVE,
-				query: queryParams?.query || '',
+				query: queryParams?.term || '',
 			};
-
+			this.searchInputValue = params.get(JOB_POST_GENERAL.TERM) || '';
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			// get org list
 			this.getAllList();
@@ -101,7 +102,9 @@ export class OrgListComponent implements OnInit {
 				value: orgItem.name,
 			},
 		);
-
+		modal.componentInstance.header = orgItem.deleted
+			? 'settings.dropdown_values.restore'
+			: 'settings.dropdown_values.delete';
 		modal.result
 			.then(result => {
 				if (result) {
@@ -130,5 +133,12 @@ export class OrgListComponent implements OnInit {
 			})
 			.catch(() => {})
 			.finally();
+	}
+
+	reset($event: FormGroup): void {
+		$event.reset();
+		this.searchFilter.status = 'active';
+		this.searchFilter = { ...this.searchFilter };
+		this.router.navigate([], { queryParams: {} });
 	}
 }

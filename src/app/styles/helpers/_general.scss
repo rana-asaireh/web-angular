@@ -1,0 +1,230 @@
+// Overflow
+.overflow-y-auto {
+	overflow-y: auto;
+}
+
+.overflow-x-auto {
+	overflow-x: auto;
+}
+
+.overflow-y-hidden {
+	overflow-y: hidden;
+}
+
+.overflow-x-hidden {
+	overflow-x: hidden;
+}
+.ltr {
+	direction: ltr;
+}
+
+//Cursor
+.cursor-pointer {
+	cursor: pointer;
+}
+.cursor-move {
+	cursor: move;
+}
+
+.cursor-select {
+	cursor: default;
+}
+
+.cursor-default {
+	cursor: default;
+}
+
+//Print
+.print-only {
+	display: none;
+}
+
+@media print {
+	.hide-on-print {
+		display: none !important;
+	}
+
+	.print-only {
+		display: block !important;
+	}
+}
+
+.fit-height-content {
+	height: fit-content;
+}
+.fit-width-content {
+	width: fit-content;
+}
+
+.smooth-scroll {
+	scroll-behavior: smooth;
+}
+
+.hidden-scroll {
+	&::-webkit-scrollbar {
+		display: none;
+	}
+}
+
+.opacity-50 {
+	opacity: 0.5;
+}
+.opacity-10 {
+	opacity: 0.1;
+}
+
+.svg-fill-to-primary-color {
+	fill: var(--primary);
+}
+
+@each $breakPoint, $value in $break-points {
+	.w-#{$breakPoint}-auto {
+		@media (min-width: $value) {
+			width: auto !important;
+		}
+		.h-#{$breakPoint}-100 {
+			@media (min-width: $value) {
+				height: 100% !important;
+			}
+		}
+	}
+	.h-#{$breakPoint}-100 {
+		@media (min-width: $value) {
+			height: 100%;
+		}
+	}
+}
+
+@each $name, $value in $break-points {
+	@media (max-width: $value) {
+		.w-#{$name}-100 {
+			width: 100% !important;
+		}
+	}
+}
+@each $name, $value in $break-points {
+	@media (max-width: $value) {
+		.tooltip-#{$name}-none {
+			pointer-events: none;
+		}
+	}
+}
+
+.h-sm {
+	height: $input-sm;
+}
+.h-md {
+	height: $input-md;
+}
+.h-lg {
+	height: $input-lg;
+}
+
+.cursor-not-allowed {
+	cursor: not-allowed;
+}
+.min-vh-50 {
+	min-height: 50vh !important;
+}
+
+.min-width-fit-content {
+	min-width: fit-content !important;
+}
+
+.pointer-events-none {
+	pointer-events: none;
+}
+
+.width-max-content {
+	width: max-content;
+}
+
+.table-container {
+	.table-row {
+		&:nth-child(odd) {
+			background-color: $white;
+		}
+
+		&:nth-child(even) {
+			@extend .bg-primary-5;
+		}
+
+		td {
+			padding: 16px 6px;
+			@media (min-width: $xl) {
+				padding: 16px;
+			}
+			vertical-align: inherit;
+		}
+	}
+
+	.table-header-item {
+		&:first-child {
+			border-radius: $border-radius-md 0 0 0;
+		}
+		&:last-child {
+			border-radius: 0 $border-radius-md 0 0;
+		}
+		@extend .bg-primary-5;
+		padding: 16px 6px;
+		@media (min-width: $xl) {
+			padding: 16px;
+		}
+		border: 0;
+	}
+}
+
+.tabs-container {
+	@extend .bg-primary-5;
+	.nav {
+		border-bottom: 0 !important;
+		.nav-link,
+		.nav-link.active {
+			border: 0 !important;
+			border-top-left-radius: 0 !important;
+			border-top-right-radius: 0 !important;
+			border-color: var(--primary-300) !important;
+			padding: 8px 0 !important;
+			margin-right: 20px;
+			background-color: unset !important;
+		}
+		.nav-link.active {
+			background-color: unset !important;
+			color: var(--primary) !important;
+			font-weight: 500 !important;
+		}
+		.nav-link {
+			@extend .text-color;
+		}
+	}
+}
+
+.rotate-180 {
+	transform: rotate(180deg);
+}
+.skills-scroll-container {
+	max-height: 22rem;
+}
+
+.modal-w-full {
+	width: 99%;
+	max-width: 99%;
+}
+.min-h-100 {
+	min-height: 100%;
+}
+.max-h-100vh {
+	max-height: 100vh;
+}
+
+.document-variables-container {
+	@extend .top-main-sidebar;
+	position: sticky;
+	z-index: 1;
+	background-color: $white;
+	@extend .border-bottom;
+	.variables {
+		overflow: auto;
+		max-height: 135px;
+	}
+}

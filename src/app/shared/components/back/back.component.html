@@ -1,2 +1,12 @@
-<hyr-button type="button" classes="btn-primary btn-sm" label="talent_acquisition.back" (clicked)="goBack()">
+<hyr-button
+	*ngIf="isShowBackButton"
+	type="btn-outline-dark"
+	[size]="size"
+	hideLabelOn="min-lg-d-none "
+	blockOn="lg"
+	[icon]="'ri-arrow-left-line fs-21 mx-n1'"
+	label="others.back"
+	(clicked)="goBack()"
+	class="w-lg-100"
+>
 </hyr-button>

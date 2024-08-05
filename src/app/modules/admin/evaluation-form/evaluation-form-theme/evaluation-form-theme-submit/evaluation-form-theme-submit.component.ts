@@ -8,7 +8,7 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { EvaluationFormThemeService } from '../evaluation-form-theme.service';
-import { INPUT_ACTION, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { INPUT_ACTION } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 
 @Component({
@@ -105,7 +105,7 @@ export class EvaluationFormThemeSubmitComponent implements OnInit {
 					this.translateService.instant(
 						'settings.evaluation_form.theme.evaluation_form_theme_updated_successfully',
 					),
-					{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
+					{ classname: 'bg-success text-light' },
 				);
 				window.history.back();
 			});
@@ -115,7 +115,7 @@ export class EvaluationFormThemeSubmitComponent implements OnInit {
 					this.translateService.instant(
 						'settings.evaluation_form.theme.evaluation_form_theme_created_successfully',
 					),
-					{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
+					{ classname: 'bg-success text-light' },
 				);
 				window.history.back();
 			});

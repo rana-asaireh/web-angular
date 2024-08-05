@@ -1,54 +1,64 @@
 <hyr-spinner *ngIf="!organizationList"></hyr-spinner>
 <div class="h-100" *ngIf="organizationList">
 	<div class="h-100 d-flex flex-column">
-		<div class="page-head mb-2">
-			<h2 class="fs-20 text-headings mb-2 mb-md-0">
-				{{ 'settings.org_structure.project_based_structure' | translate }}
-			</h2>
-			<div class="d-flex form-control-md flex-column flex-md-row align-content-start align-items-md-center">
-				<hyr-search-bar class="mr-1" [isLoading]="false" [filter]="searchFilter.filter"></hyr-search-bar>
-				<hyr-button
-					classes="btn-primary mt-2 mt-md-0"
-					routerLink="./create"
-					label="settings.org_structure.create_new_org_structure"
-					*ngIf="canCreate"
-				>
-				</hyr-button>
-			</div>
-		</div>
-
+		<hyr-page-header-wrapper
+			[canShowSearch]="true"
+			(resetSearch)="reset($event)"
+			[searchInputValue]="searchInputValue"
+		>
+			<ng-template #item>
+				<div class="d-flex align-items-center">
+					<hyr-shared-filters
+						[filter]="searchFilter.filter"
+						[isLoading]="false"
+						class="mr-2 flex-grow-1"
+					></hyr-shared-filters>
+					<hyr-button
+						icon="ri-add-circle-fill"
+						size="btn-lg"
+						label="others.create_new_v2"
+						routerLink="./create"
+						*ngIf="canCreate"
+					>
+					</hyr-button>
+				</div>
+			</ng-template>
+		</hyr-page-header-wrapper>
 		<hyr-no-results-found [noResultsFound]="noResultsFound" wraperClasses="min-vh-100"></hyr-no-results-found>
 
-		<div class="row mx-0">
-			<div
-				class="col-12 d-flex flex-column py-4 bg-white mb-1"
-				[ngClass]="[index ? 'border-top' : '']"
-				*ngFor="let orgItem of organizationList.docs; let index = index"
-			>
-				<h5 class="w-100 fs-16">{{ orgItem.name }}</h5>
-				<div class="row justify-content-between">
-					<div class="col-md-9">
-						<hyr-arrow-stepper class="w-100" [steps]="orgItem.levels"></hyr-arrow-stepper>
-					</div>
-					<div class="d-flex flex-row col-md-3 justify-content-md-end mt-3 mt-md-0">
-						<div class="mx-1" *ngIf="canUpdateUnit && !orgItem.deleted">
-							<hyr-button
-								icon="create"
-								(clicked)="onEdit(orgItem._id)"
-								classes="w-100 fs-12 px-2 light-shadow text-primary primary-border"
-							>
-							</hyr-button>
+		<div class="row mx-0 mt-3">
+			<div class="col-12 px-0 py-2" *ngFor="let orgItem of organizationList.docs; let index = index">
+				<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="true">
+					<ng-template #itemTemplate>
+						<div class="d-flex justify-content-between gap-2 text-left w-100">
+							<hyr-org-profile-info
+								[orgItem]="orgItem"
+								[steps]="orgItem.levels"
+								class="w-100"
+							></hyr-org-profile-info>
+							<div class="d-flex flex-row justify-content-md-end mt-3 mt-md-0 gap-1">
+								<div *ngIf="canUpdateUnit && !orgItem.deleted">
+									<hyr-button
+										type="btn-outline-dark"
+										size="btn-sm"
+										icon="ri-pencil-fill"
+										(clicked)="onEdit(orgItem._id)"
+									>
+									</hyr-button>
+								</div>
+								<div *ngIf="canDelete">
+									<hyr-button
+										[type]="!orgItem.deleted ? 'btn-outline-danger' : 'btn-outline-dark'"
+										size="btn-sm"
+										[icon]="!orgItem.deleted ? 'ri-delete-bin-fill' : 'ri-history-fill'"
+										(clicked)="deleteModal(orgItem)"
+									>
+									</hyr-button>
+								</div>
+							</div>
 						</div>
-						<div class="mx-1" *ngIf="canDelete">
-							<hyr-button
-								[icon]="!orgItem.deleted ? 'delete' : 'restore'"
-								(clicked)="deleteModal(orgItem)"
-								classes="w-100 fs-12 px-2 light-shadow text-danger primary-border"
-							>
-							</hyr-button>
-						</div>
-					</div>
-				</div>
+					</ng-template>
+				</hyr-primary-card-wrapper>
 			</div>
 		</div>
 		<hyr-pagination
@@ -58,7 +68,6 @@
 			[page]="paginationService.pagination.page"
 			[collectionSize]="paginationService.pagination.collectionSize"
 			[pageSize]="paginationService.pagination.pageSize"
-			[maxSize]="5"
 		></hyr-pagination>
 	</div>
 </div>

@@ -1,66 +1,71 @@
-<div class="d-flex align-items-center pl-2">
+<div class="d-flex align-items-center">
 	<div class="d-flex flex-column justify-content-center position-relative">
-		<ul
-			class="list-container list-unstyled m-0 p-0 z-index-1"
-			(mouseout)="isMenuActive = false"
-			(mouseover)="isMenuActive = true"
-			(click)="isMenuActive = true"
-			*ngIf="selectorType === 'dropdown'"
-		>
-			<li class="w-100 m-0 p-0 cursor-pointer">
-				<a class="menu">
-					<div class="d-flex justify-content-end menu-title align-items-center language-switch">
-						<div class="font-weight-bold d-flex align-items-center">
-							<div class="gray-text d-none d-md-block">
-								{{ 'others.' + currentUserService.getCurrentLanguage() | translate }}
-							</div>
-							<i class="material-icons d-md-none px-3">language</i>
-						</div>
-						<span class="material-icons fs-22 ml-md-2 d-none d-md-block"> arrow_drop_down </span>
-					</div>
-					<ul
-						class="position-absolute w-100 m-0 p-0"
-						[ngClass]="isMenuActive ? 'menu-dropdown light-shadow bg-white' : 'd-none'"
-					>
-						<li
-							class="m-0 p-0 font-weight-bold d-flex justify-content-center align-items-center"
-							(click)="currentUserService.switchLanguage(getNotSelectedLanguage())"
-						>
-							<span class="px-3 py-2 text-body">{{
-								'others.' + getNotSelectedLanguage() | translate
-							}}</span>
-						</li>
-					</ul>
-				</a>
-			</li>
-		</ul>
 		<div
-			class="language-btn-container d-flex justify-content-end align-items-center"
+			*ngIf="selectorType === 'dropdown'"
+			ngbDropdown
+			#myDrop="ngbDropdown"
+			(mouseover)="myDrop.open()"
+			(mouseout)="myDrop.close()"
+			(click)="myDrop.open()"
+			class="d-inline-block dropdown-container language-switch-btn-container language-switch"
+		>
+			<div>
+				<button
+					class="btn no-rtl"
+					id="languageDropdown"
+					[ngClass]="[document.dir === 'ltr' ? 'pr-2' : 'pl-2', !isOnLandingPage ? 'btn-outline-dark' : '']"
+				>
+					<p class="gray-text m-0">
+						{{ 'others.' + currentLang | translate }}<i class="ri-arrow-drop-down-fill"></i>
+					</p>
+				</button>
+				<div ngbDropdownMenu class="w-100" aria-labelledby="languageDropdown">
+					<button
+						ngbDropdownItem
+						(click)="currentUserService.switchLanguage(getNotSelectedLanguage())"
+						class="text-center"
+					>
+						<p class="m-0">
+							{{ 'others.' + getNotSelectedLanguage() | translate }}
+						</p>
+					</button>
+				</div>
+			</div>
+		</div>
+
+		<div
+			class="language-btn-container d-flex justify-content-end align-items-center gap-1"
 			*ngIf="selectorType === 'button'"
 			[ngClass]="[showTwoButtons ? 'mr-2 mr-md-5' : '']"
 		>
 			<hyr-button
+				[type]="isOnLandingPage ? 'btn-unstyled' : 'btn-outline-dark'"
 				[label]="allLanguagesNamesTypes?.[languages.EN.toUpperCase()]?.[matchTextType()]"
 				[disabled]="getNotSelectedLanguage() === languages.AR"
 				*ngIf="showTwoButtons || getNotSelectedLanguage() === languages.EN"
 				(clicked)="currentUserService.switchLanguage(getNotSelectedLanguage())"
-				[classes]="
-					'd-flex align-items-center justify-content-center text-decoration-none cursor-pointer language-button' +
-					(!isOnLandingPage ? 'btn bg-white border rounded' : 'text-white')
-				"
+				class="language-button"
 			>
 			</hyr-button>
 			<hyr-button
+				[type]="isOnLandingPage ? 'btn-unstyled' : 'btn-outline-dark'"
 				[label]="allLanguagesNamesTypes?.[languages.AR.toUpperCase()]?.[matchTextType()]"
 				[disabled]="getNotSelectedLanguage() === languages.EN"
 				*ngIf="showTwoButtons || getNotSelectedLanguage() === languages.AR"
 				(clicked)="currentUserService.switchLanguage(getNotSelectedLanguage())"
-				[classes]="
-					'd-flex align-items-center justify-content-center text-decoration-none cursor-pointer language-button' +
-					(!isOnLandingPage ? 'btn bg-white border rounded' : 'text-white')
-				"
+				class="language-button"
 			>
 			</hyr-button>
+		</div>
+		<div class="language-list-container d-flex flex-column" *ngIf="selectorType === 'list'">
+			<select [ngModel]="currentLang" (ngModelChange)="selectChanged($event)" class="border-0">
+				<option [value]="currentLang">
+					{{ 'others.' + currentLang | translate }}
+				</option>
+				<option [value]="getNotSelectedLanguage()">
+					{{ 'others.' + getNotSelectedLanguage() | translate }}
+				</option>
+			</select>
 		</div>
 	</div>
 </div>

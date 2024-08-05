@@ -6,13 +6,14 @@ import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { JobBenefit } from '@shared/models/job-benefit.model';
+import { BenefitItem, JobBenefit } from '@shared/models/job-benefit.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { SALARY_BENEFITS, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { ActivatedRoute, ParamMap } from '@angular/router';
-import { PaginationService } from '@shared/components/pagination/pagination.service';
+import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
+import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
 
 @Component({
@@ -31,6 +32,7 @@ export class SalaryBenefitsListComponent implements OnInit {
 		private toastService: ToastService,
 		private route: ActivatedRoute,
 		public paginationService: PaginationService,
+		private filtersV2Service: FiltersV2Service,
 	) {}
 
 	benefitsList!: JobBenefit;
@@ -41,17 +43,17 @@ export class SalaryBenefitsListComponent implements OnInit {
 	formGroup: FormGroup = new FormGroup({});
 	defaultCurrency = '';
 	searchQuery = { status: FilterStatusOptions.ACTIVE, name: '' };
+	SALARY_BENEFITS_TYPES_LIST = SALARY_BENEFITS;
 	currentLanguage = '';
-
 	ngOnInit(): void {
 		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
 			// read selected filter or search query from url if exist
 			const queryParams = this.route.snapshot.queryParams;
-			this.searchQuery = { status: queryParams?.filter, name: queryParams?.query || '' };
+			this.searchQuery = { status: queryParams?.filter, name: queryParams?.term || '' };
 
 			this.paginationService.pagination.page = +(params.get('page') || '1');
-			this.getSalaryBenefits(this.searchQuery.status || FilterStatusOptions.ACTIVE);
+			this.getSalaryBenefits(this.searchQuery.status || FilterStatusOptions.ACTIVE, this.searchQuery.name);
 		});
 		this.initRoles();
 		this.defaultCurrency = this.websiteSettingsService.getWebsiteSettings().default_currency;
@@ -63,9 +65,9 @@ export class SalaryBenefitsListComponent implements OnInit {
 		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.SALARY_BENEFITS_DELETE);
 	}
 
-	getSalaryBenefits(status: string = FilterStatusOptions.ACTIVE): void {
+	getSalaryBenefits(status: string = FilterStatusOptions.ACTIVE, term?: string): void {
 		this.salaryBenefitsService
-			.getSalaryBenefits(status, this.paginationService.pagination.page)
+			.getSalaryBenefits(status, this.paginationService.pagination.page, term)
 			.subscribe((data: any) => {
 				this.paginationService.setPagination(data.page, data.totalDocs, data.limit);
 				this.benefitsList = data;
@@ -85,6 +87,9 @@ export class SalaryBenefitsListComponent implements OnInit {
 				: 'settings.offer_settings.are_you_sure_want_to_delete_this_benefit',
 		);
 
+		modal.componentInstance.header = this.translateService.instant(
+			`settings.dropdown_values.${benefit.deleted ? 'restore' : 'delete'}`,
+		);
 		modal.result
 			.then(result => {
 				if (result) {
@@ -94,7 +99,7 @@ export class SalaryBenefitsListComponent implements OnInit {
 						this.toastService.show(
 							this.translateService.instant(
 								benefit.deleted ? 'settings.restore_value_success' : 'settings.delete_value_success',
-								{ value: 'Benefit' },
+								{ value: this.translateService.instant('settings.offer_settings.benefits_deleted') },
 							),
 							{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
 						);
@@ -104,14 +109,17 @@ export class SalaryBenefitsListComponent implements OnInit {
 			.catch(() => {})
 			.finally();
 	}
-	getBenefitNationalities(benefit: any): string {
+	getBenefitNationalities(benefit: BenefitItem): string {
 		return (
 			benefit?.candidate_nationalities
 				?.map((nationality: DropdownListItem) => {
 					return nationality.translations?.[this.currentLanguage]?.job_post || nationality.job_post;
 				})
-				.join(this.translateService.instant('others.comma') + ' ') ||
-			this.translateService.instant('settings.offer_settings.all_nationalities')
+				.join(', ') || 'others.all'
 		);
+	}
+
+	searchReset(event: FormGroup): void {
+		this.filtersV2Service.resetFilters(event);
 	}
 }

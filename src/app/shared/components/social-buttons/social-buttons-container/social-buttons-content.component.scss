@@ -1,8 +1,37 @@
-.material-icons-link {
-	background-color: var(--primary);
-	color: white;
+@import 'variables.scss';
+.social-media-icons-container {
+	border-radius: 6px;
+	width: 60px;
+	height: 60px;
 }
-.material-icons-link:hover {
-	color: white;
-	background-color: #2d2f39;
+.facebook-bg {
+	background: $facebook-color;
+}
+.twitter-bg {
+	background: $twitter-color;
+}
+.linkedin-bg {
+	background: $linkedin-color;
+}
+.whatsapp-bg {
+	background: $success;
+}
+.icomoon-facebook:before,
+.icomoon-whatsapp:before,
+.icomoon-twitter:before,
+.icomoon-linkedin2:before {
+	position: absolute;
+	top: 50%;
+	left: 16px;
+	transform: translateY(-50%);
+}
+::ng-deep {
+	[dir='rtl'] {
+		.input-group input {
+			border-top-left-radius: 0 !important;
+			border-bottom-left-radius: 0 !important;
+			border-top-right-radius: 6px !important;
+			border-bottom-right-radius: 6px !important;
+		}
+	}
 }

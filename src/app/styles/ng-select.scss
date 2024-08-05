@@ -1,47 +1,13 @@
-@import 'src/app/styles/variables';
-
-.ng-select.ng-select-single {
-	.ng-select-container {
-		height: 40px;
+[dir='rtl'] {
+	.ng-select.ng-select-multiple .ng-select-container .ng-value-container .ng-value.ng-value-disabled .ng-value-label {
+		padding-left: 5px !important;
+		padding-right: 5px;
+	}
+	.ng-select .ng-arrow-wrapper {
+		padding-left: 10px !important;
+		padding-right: 0 !important;
 	}
 }
-
-.ng-option-label {
-	font-size: 14px;
-}
-
-.ng-select.ng-select-multiple {
-	.ng-select-container {
-		min-height: 40px;
-	}
-}
-
-.form-control-md {
-	.ng-select.ng-select-single {
-		.ng-select-container {
-			height: 40px;
-		}
-	}
-
-	.ng-select.ng-select-multiple {
-		.ng-select-container {
-			min-height: 40px;
-			height: 40px;
-			align-items: flex-start;
-			.ng-clear-wrapper {
-				display: none;
-			}
-			.ng-value-container {
-				padding-top: 0;
-			}
-		}
-	}
-
-	.ng-value-container {
-		font-size: 16px;
-	}
-}
-
-.ng-value-container .ng-value-disabled .ng-value-label {
-	color: var(--placeholder-color);
+.ng-select .ng-arrow-wrapper {
+	padding-right: 8px !important;
 }

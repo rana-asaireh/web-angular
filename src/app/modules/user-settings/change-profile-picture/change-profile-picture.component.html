@@ -1,16 +1,9 @@
-<div class="h-100 light-shadow bg-white d-flex flex-column">
-	<header class="page-head">
-		<span class="font-weight-bold text-headings">{{ 'user_settings.change_profile_picture' | translate }}</span>
-	</header>
-	<div class="p-4">
-		<form [formGroup]="formGroup">
-			<hyr-form-input
-				[form]="formGroup"
-				[input]="uploadInput"
-				(fileUpdated)="onFileUpdated($event)"
-				(fileRemoved)="onFileUpdated('')"
-			>
-			</hyr-form-input>
-		</form>
-	</div>
-</div>
+<form [formGroup]="formGroup">
+	<hyr-form-input
+		[form]="formGroup"
+		[input]="uploadInput"
+		(fileUpdated)="onFileUpdated($event)"
+		(fileRemoved)="onFileUpdated('')"
+	>
+	</hyr-form-input>
+</form>

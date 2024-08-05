@@ -6,13 +6,17 @@ import { map } from 'rxjs/operators';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { EXTENDED_INPUT_BUILDER_TYPES, INPUT_BUILDER_TYPES, SLIDER_INITIAL_VALUES } from '@shared/constants/inputs';
 import { AggregationBucket, Aggregations, ElasticResponse, Hit, Hits } from '@shared/models/elastic.model';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Params, Router } from '@angular/router';
 import { FormGroup } from '@angular/forms';
 import { environment } from 'src/environments/environment';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { FIELDS_VISIBILTY_DEPENDS_ON } from '@shared/constants/filter';
-import { PaginationService } from '@shared/components/pagination/pagination.service';
+import { SelectedFilterTag, SchemaFilterTag } from '@shared/models/tag.model';
+import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
+import { TranslateService } from '@ngx-translate/core';
+import { candidateSearchSchema } from '@v2/search/schemas/candidate-search-schema';
+import { isNotNullable } from '@shared/utilities/object';
 
 @Injectable({
 	providedIn: 'root',
@@ -23,21 +27,183 @@ export class FiltersV2Service {
 	OPTIONS_LIMIT = 5;
 	PAGE = 1;
 	PAGE_LIMIT = 10;
-	EXTENDE_INPUT_TYPES = EXTENDED_INPUT_BUILDER_TYPES;
+	EXTENDED_INPUT_TYPES = EXTENDED_INPUT_BUILDER_TYPES;
 	queryKeyTypes = {
 		SPECIFIC: 'specific',
 		RANGE: 'range',
 	};
+	generatedSelectedFilterTags: SelectedFilterTag[] = [];
+	cachedDynamicInputs: { [key: string]: DynamicInput } = {};
 
 	constructor(
 		private http: HttpClient,
 		private router: Router,
 		private route: ActivatedRoute,
 		private paginationService: PaginationService,
+		private translateService: TranslateService,
 	) {}
+
+	findDataSourceOption({ key, id }: { key: string; id: string }): string {
+		return (
+			this.cachedDynamicInputs[key]?.options?.find(option => {
+				return option._id === id;
+			})?.option || ''
+		);
+	}
+
+	addTagFromDataSourceInput({ input }: { input: DynamicInput }): void {
+		this.cachedDynamicInputs[input.key] = input;
+		const id = this.route.snapshot.queryParams[input.key];
+		if (!id) {
+			return;
+		}
+		const tagIndex = this.generatedSelectedFilterTags.findIndex(tag => tag.key === input.key);
+		if (this.generatedSelectedFilterTags[tagIndex]?.label || !input.options?.length) {
+			return;
+		}
+		if (this.generatedSelectedFilterTags[tagIndex]) {
+			this.generatedSelectedFilterTags[tagIndex] = {
+				...this.generatedSelectedFilterTags[tagIndex],
+				label: this.findDataSourceOption({ key: input.key, id }),
+			};
+		}
+	}
+
+	generateSchemaFilterTag({
+		schemaCandidateSearch,
+	}: {
+		schemaCandidateSearch: typeof candidateSearchSchema;
+	}): SchemaFilterTag {
+		const schemaFilterTag: SchemaFilterTag = {};
+
+		schemaCandidateSearch.forEach((filter: { filter_inputs: any[] }) => {
+			filter.filter_inputs.forEach((section: { key: string | number; type: string }) => {
+				schemaFilterTag[section.key] = section.type;
+			});
+		});
+		return schemaFilterTag;
+	}
+
+	generateSelectedTags({
+		params,
+		searchData,
+		schemaFilterTag,
+	}: {
+		params: any;
+		searchData: ElasticResponse;
+		schemaFilterTag: SchemaFilterTag;
+	}): void {
+		const paramsKeys = Object.keys(params);
+		const aggregation = searchData?.all_aggregations;
+		let formattedTags: SelectedFilterTag[] = [];
+		// the value that get from aggregation is the min / max value in list
+		// but we need to show the exact value that we filter on it
+		// so we should read from URl
+		const skippedKeysFromAggregation = [
+			'years_of_experience_from',
+			'years_of_experience_to',
+			'expected_monthly_salary_from',
+			'expected_monthly_salary_to',
+			'last_month_salary_from',
+			'last_month_salary_to',
+			'date_of_birth_from',
+			'date_of_birth_to',
+		];
+		const handleBucketsHelper = ({ key, buckets }: { key: string; buckets: any }) => {
+			const tags = buckets.reduce((formattedFilterTags: SelectedFilterTag[], bucket: any) => {
+				if (params[key].includes(bucket.key)) {
+					return [
+						{
+							key,
+							label: bucket.value.buckets[0].key,
+							id: bucket.key,
+						},
+						...formattedFilterTags,
+					];
+				}
+				return formattedFilterTags;
+			}, [] as SelectedFilterTag[]);
+
+			formattedTags = [...tags, ...formattedTags];
+		};
+
+		paramsKeys.forEach((key: string) => {
+			//  excluded params
+			if (['candidatesNumber', 'page'].includes(key) || params[key].length < 1) {
+				return;
+			}
+			if (aggregation?.[key] && !skippedKeysFromAggregation.includes(key)) {
+				if (aggregation[key].buckets) {
+					handleBucketsHelper({ key, buckets: aggregation[key]?.buckets });
+				} else if (!aggregation[key].buckets && aggregation[key].value instanceof Object) {
+					handleBucketsHelper({ key, buckets: aggregation[key]?.value.buckets });
+				} else {
+					formattedTags.push({
+						key,
+						label: aggregation[key].value,
+						id: aggregation[key].value,
+					});
+				}
+			} else {
+				const isDataSourceInputOptions = ['performance_result', 'latest_key_talent'].includes(key);
+				if (Array.isArray(params[key])) {
+					const tags = params[key].map((value: string) => {
+						return {
+							key,
+							label: isDataSourceInputOptions ? this.findDataSourceOption({ key, id: value }) : value,
+							id: value,
+						};
+					});
+					formattedTags = [...tags, ...formattedTags];
+				} else {
+					formattedTags.push({
+						key,
+						label: isDataSourceInputOptions
+							? this.findDataSourceOption({ key, id: params[key] })
+							: params[key],
+						id: params[key],
+					});
+				}
+			}
+		});
+		formattedTags.forEach(formattedTag => {
+			const field = this.translateService.instant('fields_list.' + formattedTag.label);
+			if (
+				[INPUT_BUILDER_TYPES.MULTIPLE_CHOICES, INPUT_BUILDER_TYPES.SINGLE_CHOICES].includes(
+					schemaFilterTag[formattedTag.key],
+				) &&
+				field !== 'fields_list.' + formattedTag.label
+			) {
+				formattedTag.label = this.translateService.instant('fields_list.' + formattedTag.label);
+			}
+			if (['expected_monthly_salary_from', 'expected_monthly_salary_to'].includes(formattedTag.key)) {
+				formattedTag.key = `${formattedTag.key}_v1`;
+			}
+		});
+		this.generatedSelectedFilterTags = [...formattedTags];
+	}
+
+	cancelSelectedFilterTags(tag: { key: string; id: string }): void {
+		const params = { ...this.route.snapshot.queryParams };
+		let value = params[tag.key];
+		if (Array.isArray(value)) {
+			value = value.filter(id => id !== tag.id);
+			params[tag.key] = value;
+		} else {
+			delete params[tag.key];
+		}
+
+		this.router.navigate([], {
+			relativeTo: this.route,
+			queryParams: { ...params },
+			skipLocationChange: false,
+			replaceUrl: false,
+		});
+	}
 
 	// method for get Dynamic Filter Fields
 	getDynamicFilterFields(searchData: ElasticResponse): Observable<any> {
+		this.cachedDynamicInputs = {};
 		return this.http.get<DynamicInput[]>(`${apiPaths.filters.getDynamicSearchableFields}`).pipe(
 			map((searchableFields: DynamicInput[]) => {
 				const fields: DynamicInput[] = [];
@@ -101,6 +267,7 @@ export class FiltersV2Service {
 					} else {
 						delete field.validations;
 					}
+					this.cachedDynamicInputs[field.key] = field;
 				});
 				return fields;
 			}),
@@ -108,7 +275,7 @@ export class FiltersV2Service {
 	}
 
 	getElasticFieldOptions(data: { elasticData: ElasticResponse; field: DynamicInput }): any {
-		if (!data.elasticData.aggregations?.[data.field.key]?.buckets) {
+		if (!data?.elasticData?.aggregations?.[data?.field?.key]?.buckets) {
 			return [];
 		}
 		return data.elasticData.aggregations[data.field.key]?.buckets.map((bucket: AggregationBucket) => {
@@ -138,9 +305,9 @@ export class FiltersV2Service {
 	fillFilterAnswers(filter: DynamicInput, route: ActivatedRoute): void {
 		filter.answer = [];
 		const routeParam = route.snapshot.queryParams;
-		if (filter.type === this.EXTENDE_INPUT_TYPES.SLIDER) {
-			filter.filterConfig = {
-				...filter.filterConfig,
+		if (filter.type === this.EXTENDED_INPUT_TYPES.SLIDER) {
+			filter.schemaConfig = {
+				...filter.schemaConfig,
 				min: routeParam[filter.key + '_from']
 					? routeParam[filter.key + '_from']
 					: filter.config?.min ?? SLIDER_INITIAL_VALUES.MIN,
@@ -176,12 +343,20 @@ export class FiltersV2Service {
 
 	submitSearch(
 		searchQuery: { key: string; value?: any; type?: string } | { key: string; value?: any; type?: string }[],
+		input?: DynamicInput,
 	): void {
 		this.paginationService.pagination.page = 1;
+		let params = { ...this.route.snapshot.queryParams };
+		if (input?.schemaConfig?.checkAffectedFiltersToResetOnSubmit) {
+			const { manipulatedParams, isUpdated } = this.deleteParams({ input });
+			if (isUpdated) {
+				params = { ...manipulatedParams };
+			}
+		}
 		this.router.navigate([], {
-			relativeTo: this.route,
-			queryParams:
-				!Array.isArray(searchQuery) && searchQuery.type === this.queryKeyTypes.RANGE
+			queryParams: {
+				...params,
+				...(!Array.isArray(searchQuery) && searchQuery.type === this.queryKeyTypes.RANGE
 					? {
 							...searchQuery.value,
 							...(this.route.snapshot.queryParamMap.get('page') && {
@@ -195,8 +370,8 @@ export class FiltersV2Service {
 								page: this.paginationService.pagination.page,
 							}),
 					  }
-					: this.convertArrayToObject(searchQuery),
-			queryParamsHandling: 'merge',
+					: this.convertArrayToObject(searchQuery)),
+			},
 			skipLocationChange: false,
 			replaceUrl: false,
 		});
@@ -213,11 +388,12 @@ export class FiltersV2Service {
 		return convertedObject;
 	}
 
-	resetFilters(event: FormGroup): void {
+	resetFilters(event: FormGroup, defaultValues?: { [key in string]: string }): void {
 		event.reset();
 		this.latestActiveFilter = '';
 		this.paginationService.pagination.page = 1;
-		this.router.navigate([], { queryParams: {} });
+		this.router.navigate([], { queryParams: { ...(defaultValues || {}) } });
+		this.generatedSelectedFilterTags = [];
 	}
 
 	setSearchInputValue(): string {
@@ -245,12 +421,44 @@ export class FiltersV2Service {
 		};
 	}
 
-	deleteQueryParameterFromCurrentRoute(filterName: string): void {
+	deleteQueryParameterFromCurrentRoute({ filterName }: { filterName: string }): void {
+		let updated = false;
 		const params = { ...this.route.snapshot.queryParams };
+
 		if (params?.[filterName]) {
 			delete params?.[filterName];
+			updated = true;
+		}
+
+		if (updated) {
 			this.router.navigate([], { queryParams: params });
 		}
+	}
+
+	deleteParams({ input }: { input: DynamicInput }): { manipulatedParams: Params; isUpdated: boolean } {
+		let isUpdated = false;
+		const params = { ...this.route.snapshot.queryParams };
+		const affectedFiltersToReset = input?.schemaConfig?.affectedFiltersToReset;
+		const affectedFiltersToResetWithPrefix = input?.schemaConfig?.affectedFiltersToResetWithPrefix;
+		if (affectedFiltersToReset?.length || affectedFiltersToResetWithPrefix?.length) {
+			for (const param in params) {
+				if (Object.prototype.hasOwnProperty.call(params, param)) {
+					affectedFiltersToReset?.forEach((affectedFiltersToResetItem: string) => {
+						if (param === affectedFiltersToResetItem) {
+							delete params?.[param];
+							isUpdated = true;
+						}
+					});
+					affectedFiltersToResetWithPrefix?.forEach((affectedFilterToResetWithPrefixItem: string) => {
+						if (param.includes(affectedFilterToResetWithPrefixItem)) {
+							delete params?.[param];
+							isUpdated = true;
+						}
+					});
+				}
+			}
+		}
+		return { manipulatedParams: params, isUpdated };
 	}
 
 	deleteQueryParamWithRemoveFromBrowserHistory(param: string) {
@@ -271,38 +479,41 @@ export class FiltersV2Service {
 
 	/* This function is used to hide sections and sections options based on website settings keys or based on dependsOn attr */
 	canShowSectionFilter(props: {
-		fieldVisibiltyDependsOn?: string;
+		fieldVisibilityDependsOn?: string;
 		websiteSettings?: WebsiteSettings;
 		section: DynamicInput;
+		listOfCustomizedFilters?: { [key: string]: boolean };
 	}): boolean {
 		if (
-			props?.fieldVisibiltyDependsOn === FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS &&
+			props?.fieldVisibilityDependsOn === FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS &&
 			props.websiteSettings &&
 			Object.keys(props.websiteSettings).length
 		) {
 			if (props?.section?.options?.length) {
 				props.section.options = props.section.options.filter(data => {
-					const keys = data.filterConfig?.dependsOnWebsiteSettingKeys?.map((key: string) => {
+					const keys = data.schemaConfig?.dependsOnWebsiteSettingKeys?.map((key: string) => {
 						return props.websiteSettings?.[key];
 					});
-					if (keys && keys.length && data?.filterConfig?.dependsOnWebsiteSettingKeys) {
+					if (keys && keys.length && data?.schemaConfig?.dependsOnWebsiteSettingKeys) {
 						return keys.every((value: boolean) => value);
 					}
 					return true;
 				});
 			}
-			if (Array.isArray(props?.section?.filterConfig?.dependsOnWebsiteSettingKeys)) {
-				const keys = props?.section?.filterConfig?.dependsOnWebsiteSettingKeys?.map((key: string) => {
+			if (Array.isArray(props?.section?.schemaConfig?.dependsOnWebsiteSettingKeys)) {
+				const keys = props?.section?.schemaConfig?.dependsOnWebsiteSettingKeys?.map((key: string) => {
 					return props.websiteSettings?.[key];
 				});
-				if (keys && keys.length && props.section?.filterConfig?.dependsOnWebsiteSettingKeys) {
+				if (keys && keys.length && props.section?.schemaConfig?.dependsOnWebsiteSettingKeys) {
 					return keys.every((value: boolean) => value);
 				}
 			}
 			return true;
-		} else if (props.fieldVisibiltyDependsOn === FIELDS_VISIBILTY_DEPENDS_ON.FIELD_VALUE) {
+		} else if (props.fieldVisibilityDependsOn === FIELDS_VISIBILTY_DEPENDS_ON.FIELD_VALUE) {
 			// return true if there is options and false if there is not
 			return !!props?.section?.options?.length;
+		} else if (isNotNullable(props?.listOfCustomizedFilters?.[props.section.key])) {
+			return !!props?.listOfCustomizedFilters?.[props.section.key];
 		}
 		return true;
 	}
@@ -347,7 +558,7 @@ export class FiltersV2Service {
 					}
 				}
 			}
-			filter?.filterConfig?.affectedFiltersToReset?.forEach(affectedFilterKey => {
+			filter?.schemaConfig?.affectedFiltersToReset?.forEach(affectedFilterKey => {
 				searchSchema.forEach(section => {
 					section.filter_inputs.forEach(filterInput => {
 						if (filterInput.key === affectedFilterKey) {
@@ -366,14 +577,14 @@ export class FiltersV2Service {
 	deleteParamWithValue(filter: DynamicInput, params: Object) {
 		const relatedOptions = params[filter.key];
 		if (Array.isArray(relatedOptions)) {
-			const newValues = relatedOptions.filter(value => !filter?.filterConfig?.deletedOptions?.includes(value));
+			const newValues = relatedOptions.filter(value => !filter?.schemaConfig?.deletedOptions?.includes(value));
 			if (newValues.length === 0) {
 				filter.options = [];
 				delete params[filter.key];
 			} else {
 				params[filter.key] = newValues;
 			}
-		} else if (relatedOptions === filter?.filterConfig?.deletedOptions?.[0]) {
+		} else if (relatedOptions === filter?.schemaConfig?.deletedOptions?.[0]) {
 			delete params[filter.key];
 		}
 	}

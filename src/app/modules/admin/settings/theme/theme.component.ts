@@ -8,7 +8,6 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-theme',
@@ -54,7 +53,6 @@ export class ThemeComponent implements OnInit {
 				this.websiteSettingsService.loadWebsiteSettings().subscribe(() => {});
 				this.toastService.show(this.translateService.instant('settings.theme.theme_updated_successfully'), {
 					classname: 'bg-success text-light',
-					delay: TOAST_DEFAULT_DELAY,
 				});
 			},
 			() => {
@@ -72,7 +70,6 @@ export class ThemeComponent implements OnInit {
 				this.websiteSettingsService.loadWebsiteSettings().subscribe(() => {});
 				this.toastService.show(this.translateService.instant('settings.dropdown_values.updated_successfully'), {
 					classname: 'bg-success text-light',
-					delay: TOAST_DEFAULT_DELAY,
 				});
 			},
 			() => {

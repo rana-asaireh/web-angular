@@ -6,7 +6,7 @@ import { Router, ActivatedRoute } from '@angular/router';
 import { Location } from '@angular/common';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { REDIRECT_AFTER_TIME } from '@shared/constants/general';
 import { FormGroup, Validators } from '@angular/forms';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { JobTemplate } from '@shared/models/job-template.model';
@@ -118,7 +118,6 @@ export class JobTemplatesSubmitComponent implements OnInit, AfterViewInit {
 						this.translateService.instant('settings.job_templates.updated_successfully'),
 						{
 							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
 						},
 					);
 					setTimeout(() => {
@@ -136,7 +135,6 @@ export class JobTemplatesSubmitComponent implements OnInit, AfterViewInit {
 						this.translateService.instant('settings.job_templates.created_successfully'),
 						{
 							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
 						},
 					);
 					setTimeout(() => {

@@ -31,32 +31,4 @@ export class StagesListComponent {
 
 	APPLICATION_STAGES = APPLICATION_STAGES;
 	CURRENT_LANGUAGE = this.currentUserService?.getCurrentLanguage()?.toUpperCase();
-
-	getStageHeadClass(stage: string = ''): string {
-		if (stage === APPLICATION_STAGES.JUNK) {
-			return 'btn-danger';
-		} else if (stage === APPLICATION_STAGES.APPLICATION) {
-			return 'btn-primary';
-		} else {
-			return 'bg-light-blue-300';
-		}
-	}
-
-	getStageClass(stage: string = ''): string {
-		if (stage === APPLICATION_STAGES.JUNK) {
-			return 'bg-light-danger';
-		} else if (stage === APPLICATION_STAGES.APPLICATION) {
-			return 'bg-primary';
-		} else {
-			return 'bg-light-blue-200';
-		}
-	}
-
-	getTextClass(stage: string = ''): string {
-		if (stage === APPLICATION_STAGES.APPLICATION) {
-			return 'text-white';
-		} else {
-			return 'text-primary';
-		}
-	}
 }

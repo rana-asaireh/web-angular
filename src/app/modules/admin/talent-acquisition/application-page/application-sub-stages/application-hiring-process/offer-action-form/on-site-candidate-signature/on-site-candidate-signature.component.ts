@@ -6,7 +6,8 @@ import { ModalComponent } from '@shared/components/modal/modal.component';
 import { JobOffer } from '@shared/models/applicant';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { ApplicationDetailService } from '../../../../application-detail.service';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
 	selector: 'hyr-on-site-candidate-signature',
@@ -17,6 +18,9 @@ export class OnSiteCandidateSignatureComponent {
 	@Input() jobOffer?: JobOffer;
 	@Input() initialSignatureRequired = false;
 	formGroup: FormGroup = new FormGroup({});
+	modalSchema: ModalWrapper = {
+		title: 'talent_acquisition.on_site_candidate_signature_v2',
+	};
 
 	constructor(
 		public activeModal: NgbActiveModal,
@@ -35,15 +39,15 @@ export class OnSiteCandidateSignatureComponent {
 		) {
 			this.toastService.show(this.translateService.instant('talent_acquisition.please_add_your_signature'), {
 				classname: 'bg-danger text-light',
-				delay: TOAST_DEFAULT_DELAY,
 			});
 			return;
 		}
-		const confirmRef = this.modalService.open(ModalComponent);
+		const confirmRef = this.modalService.open(ModalComponent, { centered: true });
 		confirmRef.componentInstance.header = this.translateService.instant('talent_acquisition.disclaimer');
 		confirmRef.componentInstance.body = this.translateService.instant(
 			'talent_acquisition.on_site_candidate_disclaimer',
 		);
+		confirmRef.componentInstance.confirmationType = 'submit';
 		confirmRef.result
 			.then(() => {
 				this.applicationDetailService
@@ -53,7 +57,6 @@ export class OnSiteCandidateSignatureComponent {
 							this.translateService.instant('talent_acquisition.offer_signed_successfully'),
 							{
 								classname: 'bg-success text-light',
-								delay: TOAST_DEFAULT_DELAY,
 							},
 						);
 						this.activeModal.close();

@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormArray, FormControl, FormGroup } from '@angular/forms';
+import { FormArray, FormControl, FormGroup, Validators } from '@angular/forms';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -17,7 +17,7 @@ import {
 	RegistrationFormStep,
 } from '@shared/models/registration-form.model';
 import { combineLatest } from 'rxjs';
-import { REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { REDIRECT_AFTER_TIME } from '@shared/constants/general';
 import { DROPDOWN_VALUES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 
 @Component({
@@ -87,7 +87,7 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 	}
 
 	get formSectionArray(): FormArray {
-		return this.formStepsArray.controls[this.activeStepNumber] as FormArray;
+		return (this.formStepsArray.controls?.[this.activeStepNumber] as FormGroup)?.controls?.sections as FormArray;
 	}
 
 	initFormDetailsAndAvailableInputsList(): void {
@@ -141,7 +141,7 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 	}
 
 	addNewStep(
-		step: RegistrationFormStep = { order: 1, steps_count: 1, sections: [{ title: '', fields: [] }] },
+		step: RegistrationFormStep = { order: 1, steps_count: 1, title: '', sections: [{ title: '', fields: [] }] },
 		selectLastStep = true,
 	): void {
 		// when add new step if the step don't have data[sections] we need to init new section
@@ -158,7 +158,12 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 		if (selectLastStep) {
 			this.activeStepNumber = this.formSteps.length - 1;
 		}
-		this.formStepsArray.push(new FormArray([...sectionsGroups]));
+		this.formStepsArray.push(
+			new FormGroup({
+				title: new FormControl(step.title, [Validators.required]),
+				sections: new FormArray([...sectionsGroups]),
+			}),
+		);
 	}
 
 	addNewSection(): void {
@@ -171,7 +176,7 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 	}
 
 	openAdvancedRegistrationFormSettingsModal(): void {
-		const modalReference = this.modalService.open(RegistrationFormSettingsModalComponent);
+		const modalReference = this.modalService.open(RegistrationFormSettingsModalComponent, { centered: true });
 		modalReference.componentInstance.header = this.translateService.instant(
 			'settings.form_builder.add_new_registration_form',
 		);
@@ -330,12 +335,12 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 		// validate sections to have titles and at least each section one field
 		const isSectionsFormValid = this.formSteps.every((step: RegistrationFormStep, stepIndex: number) => {
 			return step.sections.every((section: RegistrationFormSection, index: number) => {
-				return this.formStepsArray.value[stepIndex][index]?.sectionTitle && section.fields.length;
+				return this.formStepsArray.value[stepIndex]?.sections?.[index]?.sectionTitle && section.fields.length;
 			});
 		});
 
-		const isAllStepsContainsSections = this.formSteps.every((step: RegistrationFormStep) => {
-			return step.sections.length;
+		const isAllStepsContainsSections = this.formSteps.every((step: RegistrationFormStep, stepIndex: number) => {
+			return step.sections.length && this.formStepsArray.value[stepIndex]?.title;
 		});
 
 		if (isSectionsFormValid && isAllStepsContainsSections && this.mainRegistrationFormGroup.value.formName) {
@@ -358,9 +363,10 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 					return {
 						order: stepIndex + 1,
 						steps_count: this.formSteps.length,
+						title: this.formStepsArray.value[stepIndex]?.title,
 						sections: step.sections.map((section: RegistrationFormSection, index: number) => {
 							return {
-								title: this.formStepsArray.value[stepIndex][index]?.sectionTitle,
+								title: this.formStepsArray.value[stepIndex]?.sections?.[index]?.sectionTitle,
 								fields: section.fields,
 							};
 						}),
@@ -376,15 +382,15 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 					),
 					{
 						classname: 'bg-danger text-light',
-						delay: TOAST_DEFAULT_DELAY,
 					},
 				);
 			} else if (!isAllStepsContainsSections) {
 				this.toastService.show(
-					this.translateService.instant('settings.form_builder.please_make_sure_all_steps_contains_sections'),
+					this.translateService.instant(
+						'settings.form_builder.please_make_sure_all_steps_contains_sections_and_titles',
+					),
 					{
 						classname: 'bg-danger text-light',
-						delay: TOAST_DEFAULT_DELAY,
 					},
 				);
 			}
@@ -394,7 +400,6 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 					this.translateService.instant('settings.form_builder.please_fill_registration_form_name'),
 					{
 						classname: 'bg-danger text-light',
-						delay: TOAST_DEFAULT_DELAY,
 					},
 				);
 			}
@@ -409,7 +414,6 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 					this.translateService.instant('settings.form_builder.new_registration_form_added_successfully'),
 					{
 						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
 					},
 				);
 
@@ -431,7 +435,6 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 					this.translateService.instant('settings.form_builder.registration_form_updated_successfully'),
 					{
 						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
 					},
 				);
 				setTimeout(() => {
@@ -463,7 +466,6 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 					this.translateService.instant('settings.form_builder.step_deleted_successfully'),
 					{
 						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
 					},
 				);
 			})
@@ -487,7 +489,6 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 					this.translateService.instant('settings.form_builder.section_deleted_successfully'),
 					{
 						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
 					},
 				);
 			})

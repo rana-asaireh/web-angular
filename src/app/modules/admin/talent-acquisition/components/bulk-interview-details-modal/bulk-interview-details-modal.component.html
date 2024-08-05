@@ -1,29 +1,22 @@
-<div class="modal-header">
-	<h6 class="modal-title fs-20 font-weight-bold gray-text-600 mb-3 text-center">
-		{{ 'talent_acquisition.Invitations_details' | translate }}
-	</h6>
-</div>
-<div class="modal-body" *ngFor="let interview of interviewSlotList">
-	<hyr-interview-slot-details
-		[interviewForm]="interviewForm"
-		[activeInterview]="interview"
-	></hyr-interview-slot-details>
-</div>
-<hyr-no-results-found [noResultsFound]="!interviewSlotList?.length" wraperClasses="min-vh-50"></hyr-no-results-found>
-<hyr-pagination
-	*ngIf="interviewSlotList?.length && interviewSlots?.totalDocs"
-	(valueChange)="changePage($event)"
-	[page]="pagination.page"
-	[collectionSize]="pagination.collectionSize"
-	[pageSize]="pagination.pageSize"
-	class="d-flex align-items-end justify-content-end flex-fill"
-	[maxSize]="50"
-></hyr-pagination>
-<div class="modal-footer d-flex justify-content-center">
-	<hyr-button
-		(clicked)="closeModal.emit()"
-		type="button"
-		classes="btn-outline-primary"
-		label="talent_acquisition.cancel"
-	></hyr-button>
-</div>
+<hyr-modal-wrapper [modalSchema]="modalSchema" (closeButtonClicked)="closeModal.emit()">
+	<ng-template #itemTemplate>
+		<hyr-interview-slot-details
+			*ngFor="let interview of interviewSlotList; let last = last"
+			[interviewForm]="interviewForm"
+			[isLast]="last"
+			[activeInterview]="interview"
+		></hyr-interview-slot-details>
+		<hyr-no-results-found
+			[noResultsFound]="!interviewSlotList?.length"
+			wraperClasses="min-vh-50"
+		></hyr-no-results-found>
+		<hyr-pagination
+			*ngIf="interviewSlotList?.length && interviewSlots?.totalDocs"
+			(valueChange)="changePage($event)"
+			[page]="pagination.page"
+			[collectionSize]="pagination.collectionSize"
+			[pageSize]="pagination.pageSize"
+			class="d-flex align-items-end justify-content-end flex-fill"
+		></hyr-pagination>
+	</ng-template>
+</hyr-modal-wrapper>

@@ -1,9 +1,10 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Applicant } from '@shared/models/applicant';
 import { Evaluation } from '@shared/models/evaluation.model';
 import { Interviewer, InterviewGETModel } from '@shared/models/interview.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { EvaluationApproversModalComponent } from '../evaluation-approvers/evaluation-approvers-modal/evaluation-approvers-modal.component';
 import { EvaluationResultsModalComponent } from '../evaluation-results/evaluation-results-modal/evaluation-results-modal.component';
 import { Stage } from '@shared/models/stages.model';
@@ -14,13 +15,15 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 	templateUrl: './interview-list-history-modal.component.html',
 	styleUrls: ['./interview-list-history-modal.component.scss'],
 })
-export class InterviewListHistoryModalComponent {
+export class InterviewListHistoryModalComponent implements OnInit {
 	@Input() interviewsHistory: InterviewGETModel[] | undefined;
 	@Input() evaluationResults!: Evaluation[];
 	@Input() jobPost!: JobPostGETModel;
 	@Input() interviewersForActiveInterview!: Interviewer[];
 	@Input() application!: Applicant;
+	@Input() isEvaluation = false;
 	@Input() currentStage: Stage | undefined;
+	modalSchema!: ModalWrapper;
 	@Input() canViewEvaluationFormHistory = true;
 
 	constructor(
@@ -28,6 +31,13 @@ export class InterviewListHistoryModalComponent {
 		public modal: NgbActiveModal,
 		private currentUserService: CurrentUserService,
 	) {}
+
+	ngOnInit(): void {
+		this.modalSchema = {
+			title: this.isEvaluation ? 'talent_acquisition.evaluation' : 'talent_acquisition.interviews_history_list',
+			isSubmitButtonShown: false,
+		};
+	}
 
 	viewEvaluationForms(interview: InterviewGETModel): void {
 		const modal = this.modalService.open(EvaluationResultsModalComponent, {
@@ -51,8 +61,8 @@ export class InterviewListHistoryModalComponent {
 	viewApprovers(interview: InterviewGETModel): void {
 		const modal = this.modalService.open(EvaluationApproversModalComponent, {
 			centered: true,
-			size: 'xl',
 			scrollable: true,
+			size: 'lg',
 			windowClass: 'modal-dialog-scrollable',
 		});
 

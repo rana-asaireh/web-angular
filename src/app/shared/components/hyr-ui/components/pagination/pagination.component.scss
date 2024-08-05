@@ -1,0 +1,52 @@
+@import 'variables.scss';
+
+::ng-deep {
+	.hyr-pagination {
+		.page-link {
+			border: none;
+			border-radius: 0.25rem;
+			margin: 0.1rem;
+			color: var(--text-color);
+
+			&:hover {
+				color: var(--primary);
+			}
+
+			&:focus {
+				box-shadow: none;
+			}
+		}
+
+		.page-item {
+			min-width: 40px;
+			min-height: 40px;
+			text-align: center;
+		}
+
+		.page-item.active .page-link {
+			background-color: var(--primary);
+			color: #ffffff;
+		}
+
+		.page-item .page-link {
+			background-color: transparent;
+		}
+
+		.pagination {
+			padding: 0 !important;
+		}
+
+		ul {
+			margin: 0;
+		}
+		@media (max-width: $lg) {
+			.page-item {
+				&.active {
+					& ~ .disabled + .page-item:not(.active) {
+						display: none;
+					}
+				}
+			}
+		}
+	}
+}

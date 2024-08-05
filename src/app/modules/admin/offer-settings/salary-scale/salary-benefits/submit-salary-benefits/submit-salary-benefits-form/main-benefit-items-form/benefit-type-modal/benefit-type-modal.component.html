@@ -1,25 +1,7 @@
-<div class="modal-header">
-	<h6 class="modal-title w-100 fs-15 font-weight-bold gray-text-600 mb-3 text-center">
-		{{ 'settings.offer_settings.select_benefit_type' | translate }}
-	</h6>
-</div>
-<div class="modal-body">
-	<form [formGroup]="formGroup">
-		<hyr-form-input *ngIf="benefitTypes" [input]="benefitTypes" [form]="formGroup"></hyr-form-input>
-	</form>
-</div>
-<div class="modal-footer d-flex justify-content-center">
-	<hyr-button
-		(clicked)="activeModal.dismiss()"
-		type="button"
-		classes="btn-outline-primary"
-		label="others.cancel"
-	></hyr-button>
-	<hyr-button
-		(clicked)="confirmSelection(formGroup.value)"
-		type="button"
-		classes="btn-primary"
-		label="others.add"
-		[disabled]="formGroup.invalid"
-	></hyr-button>
-</div>
+<hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="confirmSelection(formGroup.value)">
+	<ng-template #itemTemplate>
+		<form [formGroup]="formGroup">
+			<hyr-form-input *ngIf="benefitTypes" [input]="benefitTypes" [form]="formGroup"></hyr-form-input>
+		</form>
+	</ng-template>
+</hyr-modal-wrapper>

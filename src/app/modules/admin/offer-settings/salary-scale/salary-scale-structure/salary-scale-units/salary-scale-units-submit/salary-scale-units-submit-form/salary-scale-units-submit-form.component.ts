@@ -4,13 +4,15 @@ import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dro
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { ScaleLevel } from '@shared/models/salary-scale';
 import { Language } from '@shared/models/language';
-import { DynamicInput, SearchEvent } from '@shared/models/dynamic-input.model';
+import { DynamicInput, Option, SearchEvent } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { UsersService } from 'src/app/modules/admin/users/services/users.service';
 import { User, UsersList } from '@shared/models/user.model';
 import { Observable } from 'rxjs';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
+import { SalaryScaleUnit } from '@shared/models/salary-scale-units.model';
 
 @Component({
 	selector: 'hyr-salary-scale-units-submit-form',
@@ -18,19 +20,20 @@ import { Observable } from 'rxjs';
 	styleUrls: ['./salary-scale-units-submit-form.component.scss'],
 })
 export class SalaryScaleUnitsSubmitFormComponent implements OnChanges, OnInit {
-	@Input() levels: any[] = [];
-	@Input() units: any[] = [];
+	@Input() levels: SalaryScaleLevel[] = [];
+	@Input() units: SalaryScaleUnit[] = [];
 	@Input() selectedUnit: any;
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() availableLanguages: Language[] = [];
 	levelsInput: InputBase<string> = new Dropdown({
 		key: 'level',
 		label: 'settings.offer_settings.modal_level_label',
+		placeholder: 'others.select',
 		validation: {
 			required: true,
 		},
 		config: {
-			isReadOnly: false,
+			isDisabled: false,
 		},
 	});
 	approvers: DynamicInput = {
@@ -42,16 +45,24 @@ export class SalaryScaleUnitsSubmitFormComponent implements OnChanges, OnInit {
 			multiple: true,
 		},
 	};
+	parentInput: DynamicInput | undefined;
+	currentLanguage = '';
+	selectedLevel?: SalaryScaleLevel;
+	selectedLevelId = '';
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		private fb: FormBuilder,
 		private usersService: UsersService,
 		private ref: ChangeDetectorRef,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
+		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.fillApproversDropdown();
+		this.generateParentInput();
+		this.handleParentControl();
 	}
 
 	ngOnChanges(): void {
@@ -68,7 +79,7 @@ export class SalaryScaleUnitsSubmitFormComponent implements OnChanges, OnInit {
 			),
 		);
 		this.levelsInput.value = this.selectedUnit?.level;
-		this.levelsInput.options = this.levels?.map((level: ScaleLevel, index: number) => {
+		this.levelsInput.options = this.levels?.map((level, index: number) => {
 			return {
 				id: index,
 				key: level._id,
@@ -100,7 +111,21 @@ export class SalaryScaleUnitsSubmitFormComponent implements OnChanges, OnInit {
 					}),
 				},
 			};
+			this.selectedLevelId = this.selectedUnit.level;
 		}
+	}
+
+	generateParentInput(): void {
+		this.parentInput = {
+			key: 'parent',
+			label: 'settings.org_structure.unit.parent_v1',
+			type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+			options: [],
+			config: {
+				isSearchable: true,
+			},
+			answer: [this.selectedUnit?.parent || ''],
+		};
 	}
 
 	loadApprovers(term?: string): Observable<UsersList> {
@@ -131,7 +156,7 @@ export class SalaryScaleUnitsSubmitFormComponent implements OnChanges, OnInit {
 		return new TextBox({
 			key: 'name',
 			label: `settings.org_structure.unit_name_in_${this.availableLanguages[nameIndex].abbreviation}`,
-			placeholder: `settings.org_structure.unit_name_in_${this.availableLanguages[nameIndex].abbreviation}`,
+			placeholder: `others.enter_v2`,
 		});
 	}
 
@@ -153,5 +178,40 @@ export class SalaryScaleUnitsSubmitFormComponent implements OnChanges, OnInit {
 				};
 			});
 		});
+	}
+
+	onLevelChanged($event: { id: string }): void {
+		this.selectedLevelId = $event.id;
+		this.handleParentControl();
+	}
+
+	handleParentControl(): void {
+		if (!this.parentInput) {
+			return;
+		}
+		const selectedLevelIndex = this.levels.findIndex(level => {
+			return level._id === this.selectedLevelId;
+		});
+		this.selectedLevel = this.levels[selectedLevelIndex];
+		if (!this.selectedLevel || this.selectedLevel?.order === 1) {
+			this.parentInput.options = [];
+			this.formGroup.removeControl('parent');
+			return;
+		}
+		this.formGroup.addControl('parent', new FormControl(''));
+		const selectedLevelParent = this.levels[selectedLevelIndex - 1];
+		this.parentInput = {
+			...this.parentInput,
+			options: this.generateParentControlOptions({ selectedLevelParent }),
+		};
+	}
+
+	generateParentControlOptions({ selectedLevelParent }: { selectedLevelParent: SalaryScaleLevel }): Option[] {
+		return (
+			selectedLevelParent?.units?.map(({ _id, translations }) => ({
+				_id,
+				option: translations?.[this.currentLanguage]?.name || '',
+			})) || []
+		);
 	}
 }

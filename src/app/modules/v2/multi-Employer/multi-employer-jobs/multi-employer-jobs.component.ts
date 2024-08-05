@@ -1,6 +1,5 @@
 import { Component, OnInit } from '@angular/core';
 import { MultiEmployerService } from '../service/multi-employer.service';
-import { FormGroup } from '@angular/forms';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { ElasticResponse } from '@shared/models/elastic.model';
@@ -8,9 +7,9 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { employerJobsSchema } from '@v2/search/schemas/employer-jobs-schema';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { JobSeekerJobsService } from 'src/app/modules/job-seeker/jobs/job-seeker-jobs.service';
-import { PaginationService } from '@shared/components/pagination/pagination.service';
 import { JOB_POST_GENERAL } from '@shared/constants/general';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 
 @Component({
 	selector: 'hyr-multi-employer-jobs',
@@ -20,13 +19,14 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 export class MultiEmployerJobsComponent implements OnInit {
 	searchData!: ElasticResponse;
 	withDynamicFilter = false;
-	employerJobsSchema = employerJobsSchema;
+	employerJobsSchema = [...employerJobsSchema];
 	websiteSettings!: WebsiteSettings;
 	jobPostList: any = {};
 	postCount = 0;
 	currentUserLanguage = '';
-	stats: { count: number; label: string }[] = [];
+	stats: { count: number; label: string; icon: string; isExpiredJobs?: boolean }[] = [];
 	isLoading = false;
+	searchInputValue = '';
 
 	constructor(
 		private multiEmployerService: MultiEmployerService,
@@ -44,6 +44,7 @@ export class MultiEmployerJobsComponent implements OnInit {
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
 			this.paginationService.pagination.page = +(params.get('page') || '1');
+			this.searchInputValue = params.get(JOB_POST_GENERAL.TERM) || '';
 			this.getJobsList();
 		});
 	}
@@ -69,24 +70,34 @@ export class MultiEmployerJobsComponent implements OnInit {
 						data?.hits?.total?.value,
 						this.paginationService.pagination.pageSize,
 					);
+
 					this.stats = [
 						{
 							count: data.multi_employer_module_total_number_of_jobs || 0,
 							label: 'multi_employer.total_number_jobs',
+							icon: 'ri-briefcase-fill',
 						},
 						{
 							count: data.multi_employer_module_total_number_of_published_jobs || 0,
 							label: 'multi_employer.total_number_published_jobs',
+							icon: 'ri-checkbox-circle-fill',
 						},
 						{
 							count: data.multi_employer_module_total_number_of_pending_jobs || 0,
-							label: 'multi_employer.total_number_pending_approval_jobs',
+							label: 'multi_employer.total_number_pending_jobs',
+							icon: 'ri-file-warning-fill',
 						},
 						{
 							count: data.total_expired_count || 0,
 							label: 'multi_employer.total_number_expired_jobs',
+							icon: 'ri-close-circle-fill',
+							isExpiredJobs: true,
 						},
-						{ count: data.total_job_applications || 0, label: 'multi_employer.total_number_applications' },
+						{
+							count: data.total_job_applications || 0,
+							label: 'multi_employer.total_number_applications',
+							icon: 'ri-file-list-fill',
+						},
 					];
 					this.isLoading = false;
 				},
@@ -102,8 +113,7 @@ export class MultiEmployerJobsComponent implements OnInit {
 		});
 	}
 
-	reset(event: FormGroup): void {
-		this.filtersV2Service.resetFilters(event);
+	reset(): void {
 		if (!this.filtersV2Service.checkEmptyRoutes()) {
 			this.getJobsList();
 		}

@@ -15,6 +15,8 @@ export class TimePickerComponent implements OnInit {
 	@Input() input: InputBase<NgbTimeStruct | string>;
 	@Input() form: FormGroup = new FormGroup({});
 	@Output() inputUpdated = new EventEmitter<any>();
+	time = '';
+	show = false;
 	timePickerFormGroup = new FormGroup({});
 	timeModel!: { hour: number; minute: number; second: number; hourIn12Format: number };
 	isPM = false;
@@ -185,6 +187,10 @@ export class TimePickerComponent implements OnInit {
 			}
 		}
 	}
+	showHideTimePicker(): boolean {
+		return (this.show = !this.show);
+	}
+
 	onBlur(key: string): void {
 		if (this.input.config?.isReadOnly) {
 			return;

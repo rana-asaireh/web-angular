@@ -12,7 +12,16 @@
             "Africa/Cairo" : "Africa/Cairo",
             "America/New_York" : "America/New York",
             "Asia/Kolkata" : "Asia/New Delhi",
-            "Asia/Seoul" : "Asia/Seoul"
-        }
+            "Asia/Calcutta" : "Asia/New Delhi",
+            "Asia/Seoul" : "Asia/Seoul",
+            "America/Mexico_City":"North America/Mexico City",
+            "Africa/Algiers":"Africa/Algiers",
+            "Asia/Qatar":"Asia/Doha",
+            "Asia/Muscat":"Asia/Muscat",
+            "Asia/Bangkok":"Asia/Bangkok",
+            "Asia/Jakarta":"Asia/Jakarta",
+            "Asia/Singapore":"Asia/Kuala Lumpur"
+        },
+        "suggested_dates":"Added suggested dates"
     }
 }

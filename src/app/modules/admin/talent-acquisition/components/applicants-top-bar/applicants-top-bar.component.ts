@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { JobQuestionsFilterResult } from '@shared/models/job-questions.model';
+import { JobQuestionsFilterResult, JobQuestionsGroup } from '@shared/models/job-questions.model';
 import { Stage } from '@shared/models/stages.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -11,7 +11,7 @@ import { SortingCriteriaModel } from '@shared/models/sorting-criteria.model';
 import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { APPLICATION_STAGES } from '@shared/constants/stages';
-import { ActivatedRoute, ParamMap } from '@angular/router';
+import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 
 @Component({
@@ -26,6 +26,7 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 		private currentUserService: CurrentUserService,
 		private route: ActivatedRoute,
 		private filtersV2Service: FiltersV2Service,
+		private router: Router,
 	) {}
 	@Input() selectedApplicantsIds: string[] = [];
 	@Input() jobId = '';
@@ -48,9 +49,10 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() selectedApplicantsIdsLength = 0;
 	@Input() websiteSettings!: WebsiteSettings;
-	@Input() jobQuestionnaireId: string | undefined;
+	@Input() jobQuestionnaires: JobQuestionsGroup[] | undefined;
 	@Input() scoringCriteriaClone!: SortingCriteriaModel[];
 	@Input() isLoading = false;
+	@Input() buttonsToShow: 'besideBackButton' | 'topBarButtons' | 'besideSearchAndFilter' | '' = '';
 	@Output() bulkFeedbackSubmitted = new EventEmitter<any>();
 	@Output() cvUploaded = new EventEmitter<any>();
 	@Output() sortApplicantsClicked = new EventEmitter<any>();
@@ -62,8 +64,6 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 	@ViewChild('bulkInterviewDetailsModal') bulkInterviewDetailsModal: any;
 	@ViewChild('sortingCriteriaModal') sortingCriteriaModal: any;
 	canViewUploadedByAgency = false;
-	filters: string[] = [];
-	questionnaireName = '';
 	interviewStage = false;
 	sortType = 'desc';
 	sortBy = '';
@@ -74,6 +74,7 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 	canBulkFeedback = false;
 	canAccessApplicantAnalysis = false;
 	canUpdateScoringCriteria = false;
+	canShowBulkFeedBack = false;
 	sortApplicantsByList: DynamicInput = {
 		key: 'sort_applicants_by',
 		label: '',
@@ -82,7 +83,6 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 		options: [],
 		config: {
 			hideTopLabel: true,
-			classes: 'w-100',
 		},
 	};
 	sortTypeInput: DynamicInput = {
@@ -90,18 +90,19 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 		key: 'sort_type',
 		label: '',
 		config: {
-			classes: 'w-100',
 			hideTopLabel: true,
 			isNgbRadio: true,
 			values: [
-				{ value: 'asc', label: this.translate.instant('others.asc') },
-				{ value: 'desc', label: this.translate.instant('others.desc') },
+				{ value: 'asc', label: this.translate.instant('others.asc'), icon: 'ri-arrow-up-line' },
+				{ value: 'desc', label: this.translate.instant('others.desc'), icon: 'ri-arrow-down-line' },
 			],
+			classes: 'h-md',
 		},
 		validations: { exists: true },
 	};
 	isSuperAdmin = false;
 	isSiteEmployer = false;
+	questionnairesFilters?: JobQuestionsFilterResult[];
 
 	ngOnInit(): void {
 		this.initRoles();
@@ -113,9 +114,10 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 	splitAndSortApplicantsParams(params: ParamMap): void {
 		const sort_params = (params.get('sort') || '').split(':');
 		this.sortBy = sort_params[0] ? sort_params[0] : '';
-		this.sortApplicantsByList.answer = [this.sortBy];
-		this.formGroup.patchValue({ sort_applicants_by: this.sortBy });
+
 		if (this.sortBy) {
+			this.sortApplicantsByList.answer = [this.sortBy];
+			this.formGroup.patchValue({ sort_applicants_by: this.sortBy });
 			this.sortType = sort_params[1] ? sort_params[1] : this.sortType;
 			this.sortTypeInput.answer = [this.sortType];
 			this.formGroup.patchValue({ sort_type: this.sortType });
@@ -127,6 +129,12 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 			this.interviewStage = !!this.activeStage?.actions?.filter(
 				action => action.name === APPLICATION_STAGES.INTERVIEW,
 			)?.length;
+			this.initRoles();
+			this.canShowBulkFeedBack = !!(
+				this.activeStage?._id &&
+				this.canBulkFeedback &&
+				(!this.activeStage?.final_stage || this.websiteSettings.allow_move_to_previous_stage)
+			);
 		}
 
 		if (changes?.websiteSettings?.currentValue) {
@@ -203,22 +211,9 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) || this.isSuperAdmin || this.isSiteEmployer;
 		this.canUpdateScoringCriteria = this.currentUserService.hasPermission(ADMIN_ROLES.SCORING_CRITERIA);
 	}
-	questionnaireFilterSubmit(questionnaireFilter: JobQuestionsFilterResult): void {
-		this.filters = questionnaireFilter.filters.map(
-			filter => `${this.translate.instant(filter?.label || '')} : ${filter.answer.join(', ')}`,
-		);
-		this.questionnaireName = questionnaireFilter?.name || '';
-
-		this.questionnaireFilterSubmitted.emit(this.formatData(questionnaireFilter));
-	}
-	// this used to customize the data which will be sent through request query.
-	// remove not needed params.
-	formatData(data: JobQuestionsFilterResult): JobQuestionsFilterResult {
-		delete data.name;
-		data.filters = data.filters.map(filter => {
-			return { label: filter.label, answer: filter.answer };
-		});
-		return data;
+	questionnaireFilterSubmit(questionnairesFilter: JobQuestionsFilterResult[]): void {
+		this.questionnairesFilters = questionnairesFilter;
+		this.questionnaireFilterSubmitted.emit(questionnairesFilter);
 	}
 
 	canViewSuggestedCandidates(): boolean {
@@ -262,6 +257,8 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 		if (this.sortBy) {
 			this.filtersV2Service.submitSearch({ key: 'sort', value: `${this.sortBy}:${this.sortType}` });
 			this.sortApplicantsClicked.emit({ rank: this.sortBy, sortType: this.sortType });
+		} else {
+			this.router.navigate([], { queryParams: {} });
 		}
 	}
 

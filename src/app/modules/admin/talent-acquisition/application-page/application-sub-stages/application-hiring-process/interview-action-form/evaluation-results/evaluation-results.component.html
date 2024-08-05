@@ -1,50 +1,42 @@
 <div
-	class="bg-white p-4 primary-border primary-radius mb-3 w-100"
-	*ngFor="let evaluationResult of allEvaluationResults; index as index"
+	[ngClass]="{ 'border-bottom mb-4 pb-4 ': !last }"
+	*ngFor="let evaluationResult of allEvaluationResults; index as index; let last = last"
 >
 	<div class="d-flex justify-content-between">
 		<div class="row w-75">
-			<h6 class="fs-16 mx-2">{{ 'talent_acquisition.evaluation_details' | translate }}</h6>
-			<div class="col-12 d-flex flex-column fs-13">
-				<div class="d-flex">
-					<div class="col-3">{{ 'talent_acquisition.name_of_evaluator' | translate }}:</div>
+			<div class="col-12 d-flex flex-column fs-13 gap-1">
+				<div class="fs-16">
+					<div class="font-weight-bolder mb-1">{{ 'talent_acquisition.name_of_evaluator' | translate }}:</div>
 					<span>{{ evaluationResult.by | fullName }}</span>
 				</div>
-				<div class="d-flex">
-					<div class="col-3">{{ 'talent_acquisition.score' | translate }}:</div>
+				<div class="fs-16">
+					<div class="font-weight-bolder mb-1">{{ 'talent_acquisition.score' | translate }}:</div>
 					<span *ngIf="evaluationResult.score">
 						{{ calculateScore(evaluationResult.score) | number: NUMBER_ROUND_2_DIGITS }}/{{ scoreFullMark }}
 					</span>
 					<span *ngIf="!evaluationResult.score">-</span>
 				</div>
-				<div class="d-flex">
-					<div class="col-3">{{ 'talent_acquisition.date_submitted' | translate }}:</div>
-					<span *ngIf="evaluationResult.created_at">{{
-						evaluationResult.created_at | localizedDate: 'd MMMM, y'
-					}}</span>
+				<div class="fs-16">
+					<div class="font-weight-bolder mb-1">{{ 'talent_acquisition.date_submitted' | translate }}:</div>
+					<span *ngIf="evaluationResult.created_at"
+						><hyr-date [date]="evaluationResult.created_at" formatType="date"></hyr-date
+					></span>
 					<span *ngIf="!evaluationResult.created_at">-</span>
 				</div>
 			</div>
 		</div>
-		<div class="d-flex flex-column align-items-md-end w-75">
-			<label
-				*ngIf="evaluationResult.score && evaluationResult.submitted"
-				class="fs-14 font-weight-bold text-success mx-1"
-			>
+		<div class="d-flex flex-column align-items-end">
+			<label *ngIf="evaluationResult.score && evaluationResult.submitted" class="font-weight-bold text-success">
 				{{ 'talent_acquisition.completed' | translate }}
 			</label>
-			<label
-				*ngIf="!evaluationResult.score || !evaluationResult.submitted"
-				class="fs-14 font-weight-bold text-warning mx-1"
-			>
+			<label *ngIf="!evaluationResult.score || !evaluationResult.submitted" class="font-weight-bold text-warning">
 				{{ 'talent_acquisition.pending' | translate }}
 			</label>
-			<div class="d-flex">
+			<div class="d-flex gap-1">
 				<hyr-button
-					*ngIf="!index && interviewsHistory.length > 1"
+					*ngIf="!index && interviewsHistory.length > 1 && showInterviewsHistory"
 					label="talent_acquisition.interviews_history"
 					(clicked)="openInterviewHistoryModal()"
-					classes="btn-sm btn-outline-primary mx-1"
 				></hyr-button>
 				<hyr-button
 					*ngIf="
@@ -58,9 +50,9 @@
 					(clicked)="openEvaluationHistory(evaluationResult)"
 				></hyr-button>
 				<hyr-button
-					*ngIf="canViewEvaluation && evaluationResult.score && evaluationResult.submitted"
+					type="btn-secondary"
+					[disabled]="!(canViewEvaluation && evaluationResult.score && evaluationResult.submitted)"
 					label="talent_acquisition.view_evaluation_form"
-					classes="btn-sm btn-outline-primary fs-13 mx-1"
 					(clicked)="
 						evaluationResultsService.viewEvaluationForm(
 							evaluationResult,
@@ -78,15 +70,11 @@
 	</div>
 	<div class="d-flex flex-column fs-13">
 		<div
-			class="mx-md-3 mt-3 bg-body px-2 pt-2"
+			class="mx-md-3 mt-3 bg-body px-2 pt-2 rounded-lg"
 			*ngIf="evaluationResult.evaluation_form && evaluationResult.evaluation_form.comment"
 		>
 			<h6>{{ 'talent_acquisition.comments' | translate }}</h6>
 			<p>{{ evaluationResult.evaluation_form.comment }}</p>
 		</div>
 	</div>
-</div>
-<div *ngIf="!isEvaluationFormHistory" class="bg-white d-flex align-items-baseline mt-3 p-3">
-	<h6 class="mr-2">{{ 'talent_acquisition.average_score' | translate }}:</h6>
-	{{ averageScore | number: NUMBER_ROUND_2_DIGITS }}/{{ scoreFullMark }}
 </div>

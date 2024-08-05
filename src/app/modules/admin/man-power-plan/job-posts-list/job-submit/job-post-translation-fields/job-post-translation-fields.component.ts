@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { AbstractControl, FormGroup } from '@angular/forms';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from '@shared/components/form-inputs/input-base';
@@ -14,6 +14,11 @@ export class JobPostTranslationFieldsComponent {
 	@Input() isDisabled = false;
 	@Input() canEditOnPublish = true;
 	@Input() isPublish = false;
+	@Input() selectedLanguage = '';
+	@Input() isLoading = false;
+	@Input() visibilityFormStatus: { [key: string]: boolean } = {};
+
+	@Output() changeLanguage = new EventEmitter<any>();
 
 	title: InputBase<string> = new TextBox({
 		key: 'title',

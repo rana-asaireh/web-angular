@@ -1,5 +1,6 @@
 import { Component, Input } from '@angular/core';
-import { TranslateService } from '@ngx-translate/core';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { ModalComponent } from '@shared/components/modal/modal.component';
 import { HireOfferModel } from '@shared/models/hiring-offer.model';
 
 @Component({
@@ -12,5 +13,12 @@ export class SubmittedOfferStatusCardComponent {
 	@Input() stageName = '';
 	document = document;
 
-	constructor(public translateService: TranslateService) {}
+	constructor(private modalService: NgbModal) {}
+
+	openReasonModal({ reason }: { reason: string }): void {
+		const modalReference = this.modalService.open(ModalComponent);
+		modalReference.componentInstance.header = 'talent_acquisition.reason_v2';
+		modalReference.componentInstance.isSubmitButtonShown = false;
+		modalReference.componentInstance.body = reason;
+	}
 }

@@ -8,9 +8,10 @@ import { JobQuestionsService } from '../service/job-questions.service';
 import { JobQuestions, JobQuestionsGroup } from '@shared/models/job-questions.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { JOB_POST_GENERAL, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { PaginationService } from '@shared/components/pagination/pagination.service';
+import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
+import { FormGroup } from '@angular/forms';
 
 @Component({
 	selector: 'hyr-job-questions-builder-list',
@@ -22,11 +23,12 @@ export class JobQuestionsBuilderListComponent implements OnInit {
 	searchQuery: any = {
 		query: '',
 	};
-	loaded = false;
+	isLoading = false;
 	canCreate = false;
 	canUpdate = false;
 	canDelete = false;
 	selectedFilter = FilterStatusOptions.ACTIVE;
+	searchInputValue = '';
 
 	constructor(
 		public modalService: NgbModal,
@@ -46,10 +48,10 @@ export class JobQuestionsBuilderListComponent implements OnInit {
 			const queryParams = this.route.snapshot.queryParams;
 			this.selectedFilter = queryParams?.filter || FilterStatusOptions.ACTIVE;
 			this.searchQuery = {
-				query: queryParams?.query ? queryParams?.query : '',
+				query: queryParams?.term ? queryParams?.term : '',
 				status: this.selectedFilter,
 			};
-
+			this.searchInputValue = params.get(JOB_POST_GENERAL.TERM) || '';
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.getJobQuestionGroupsList(this.paginationService.pagination.page);
 		});
@@ -62,19 +64,20 @@ export class JobQuestionsBuilderListComponent implements OnInit {
 	}
 
 	getJobQuestionGroupsList(page: number = 1): void {
+		this.isLoading = true;
 		this.jobQuestionsService.getAll(page, this.searchQuery).subscribe(
 			(data: JobQuestions) => {
 				this.paginationService.setPagination(page, data.totalDocs, data.limit);
-				this.loaded = true;
 				this.jobQuestionGroupsList = data;
+				this.isLoading = false;
 			},
 			() => {
-				this.loaded = true;
+				this.isLoading = false;
 			},
 		);
 	}
 
-	onEdit(id: string): void {
+	onUpdate(id: string): void {
 		this.router.navigate([`admin/job-question-builder/update/${id}`]);
 	}
 
@@ -82,7 +85,7 @@ export class JobQuestionsBuilderListComponent implements OnInit {
 		this.paginationService.changePage(event);
 	}
 
-	deleteModal(form: JobQuestionsGroup): void {
+	handleDeleteRestoreModal(form: JobQuestionsGroup): void {
 		const modal = this.modalService.open(ModalComponent, { centered: true });
 		modal.componentInstance.body = this.translateService.instant(
 			!form.deleted ? 'settings.delete_value_modal_text_confirm' : 'settings.restore_value_modal_text',
@@ -91,6 +94,9 @@ export class JobQuestionsBuilderListComponent implements OnInit {
 			},
 		);
 
+		modal.componentInstance.header = this.translateService.instant(
+			!form.deleted ? 'settings.dropdown_values.delete' : 'settings.dropdown_values.restore',
+		);
 		modal.result
 			.then(result => {
 				if (result) {
@@ -113,5 +119,11 @@ export class JobQuestionsBuilderListComponent implements OnInit {
 			})
 			.catch(() => {})
 			.finally();
+	}
+
+	reset($event: FormGroup): void {
+		$event.reset();
+		this.searchQuery.status = FilterStatusOptions.ACTIVE;
+		this.router.navigate([], { queryParams: {} });
 	}
 }

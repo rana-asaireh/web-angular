@@ -24,6 +24,7 @@ export class AuthenticatedGuard implements CanActivate {
 
 	setRouteToRedirect(setRouteToRedirect: string): UrlTree {
 		this.localStorageService.setSessionStorageItem('routeToRedirect', setRouteToRedirect);
+
 		return this.router.parseUrl(
 			`/auth${
 				this.websiteSettingsService.getWebsiteSettings().separate_users_login_enabled &&

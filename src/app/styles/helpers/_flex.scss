@@ -1,0 +1,26 @@
+.flex-auto-basis {
+	flex-basis: auto;
+}
+
+.flex-grow-3 {
+	flex: 3;
+}
+
+.flex-grow-auto {
+	flex: auto;
+}
+
+.flex-grow-initial {
+	flex: initial;
+}
+
+.d-contents {
+	display: contents;
+}
+
+.flex-grow-all-children {
+	[class^='col'] {
+		flex-grow: 1;
+		max-width: 100%;
+	}
+}

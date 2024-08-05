@@ -1,12 +1,13 @@
-.card-container {
-	width: 200px;
-	height: 200px;
-	background-position: center;
-	background-repeat: no-repeat;
-	background-size: cover;
+.forms-container {
+	width: 260px;
+	height: 230px;
 }
 
 img {
-	max-height: 100px;
+	max-height: 50px;
 	max-width: 100px;
+}
+
+.registration-card-body {
+	min-height: 100px;
 }

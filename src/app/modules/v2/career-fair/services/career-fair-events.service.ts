@@ -6,14 +6,15 @@ import { LANGUAGE } from '@shared/constants/website-settings';
 import { CareerFairEvent, CareerFairEventList } from '@shared/models/career-fair-event.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { yearMonthDay } from '@shared/utilities/dates';
+import { getAlpha } from '@shared/utilities/url';
 import { map, Observable } from 'rxjs';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class CareerFairEventsService {
+	registrationLink = `${window.location.origin}${getAlpha()}/jobs/career-fair-event-registration/`;
 	constructor(private http: HttpClient, private currentUserService: CurrentUserService) {}
-
 	getAll(params: { [key: string]: string | number }): Observable<CareerFairEventList> {
 		params.sort = 'created_at:-1';
 		const currentLanguage = this.currentUserService.getCurrentLanguage()?.toUpperCase() || LANGUAGE.EN;
@@ -23,7 +24,7 @@ export class CareerFairEventsService {
 				map((data: CareerFairEventList) => {
 					data.docs.forEach((event: CareerFairEvent) => {
 						this.translateDropdownValues(event, currentLanguage);
-						event.link = window.location.origin + '/jobs/career-fair-event-registration/' + event._id;
+						event.link = `${this.registrationLink}${event._id}`;
 					});
 					return data;
 				}),
@@ -35,6 +36,7 @@ export class CareerFairEventsService {
 			.get<CareerFairEvent>(apiPaths.careerFairEvents.getById.replace('{id}', id), { params })
 			.pipe(
 				map((data: CareerFairEvent) => {
+					data.link = `${this.registrationLink}${data._id}`;
 					this.translateDropdownValues(
 						data,
 						this.currentUserService.getCurrentLanguage()?.toUpperCase() || LANGUAGE.EN,

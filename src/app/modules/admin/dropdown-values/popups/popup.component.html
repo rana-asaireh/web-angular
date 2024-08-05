@@ -1,77 +1,72 @@
-<div *ngIf="header" class="modal-header border-0">
-	<h5 class="modal-title m-auto" id="modal-title">{{ header }}</h5>
-</div>
-<div class="modal-body">
-	<form (ngSubmit)="onSubmit()" class="d-flex flex-row align-content-center" [formGroup]="form">
-		<div class="d-flex flex-column w-100">
-			<hyr-form-input
-				*ngFor="let input of translationInputs"
-				[input]="input"
-				[form]="translationsFormGroup"
-				class="mb-3"
-			></hyr-form-input>
-			<hyr-form-input
-				*ngIf="inputNames.indexOf('name') > -1"
-				[input]="name"
-				[form]="form"
-				class="mb-3"
-			></hyr-form-input>
-			<hyr-form-input
-				*ngIf="inputNames.indexOf('experienceFrom') > -1"
-				[input]="experienceFrom"
-				[form]="form"
-				class="mb-3"
-			></hyr-form-input>
-			<hyr-form-input
-				*ngIf="inputNames.indexOf('experienceTo') > -1"
-				[input]="experienceTo"
-				[form]="form"
-				class="mb-3"
-			></hyr-form-input>
-			<hyr-form-input
-				*ngIf="inputNames.indexOf('icon') > -1"
-				[input]="icon"
-				[form]="form"
-				class="mb-3"
-				(fileUpdated)="fileUpdated()"
-				(fileRemoved)="fileRemoved()"
-				(uploadStarted)="uploadStarted()"
-			></hyr-form-input>
-			<hyr-form-input
-				*ngIf="inputNames.indexOf('min') > -1"
-				[input]="min"
-				[form]="form"
-				class="mb-3"
-			></hyr-form-input>
-			<hyr-form-input
-				*ngIf="inputNames.indexOf('max') > -1"
-				[input]="max"
-				[form]="form"
-				class="mb-3"
-			></hyr-form-input>
-			<hyr-dynamic-input-painter
-				*ngFor="let input of extraFields"
-				[inputData]="input"
-				[formGroup]="form"
-				(uploadEnded)="fileUpdated()"
-				(fileRemoved)="fileRemoved()"
-				(uploadStarted)="uploadStarted()"
-			></hyr-dynamic-input-painter>
+<hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="onSubmit()">
+	<ng-template #itemTemplate>
+		<form
+			(ngSubmit)="onSubmit()"
+			class="d-flex flex-row align-content-center"
+			[formGroup]="form"
+			[ngClass]="modalSchema.isHeaderWithBorder ? 'mt-4' : ''"
+		>
+			<div class="d-flex flex-column w-100">
+				<hyr-form-input
+					*ngFor="let input of translationInputs"
+					[input]="input"
+					[form]="translationsFormGroup"
+					class="mb-3"
+				></hyr-form-input>
+				<hyr-form-input
+					*ngIf="inputNames.indexOf('name') > -1"
+					[input]="name"
+					[form]="form"
+					class="mb-3"
+				></hyr-form-input>
+				<hyr-form-input
+					*ngIf="inputNames.indexOf('experienceFrom') > -1"
+					[input]="experienceFrom"
+					[form]="form"
+					class="mb-3"
+				></hyr-form-input>
+				<hyr-form-input
+					*ngIf="inputNames.indexOf('experienceTo') > -1"
+					[input]="experienceTo"
+					[form]="form"
+					class="mb-3"
+				></hyr-form-input>
+				<hyr-form-input
+					*ngIf="inputNames.indexOf('icon') > -1"
+					[input]="icon"
+					[form]="form"
+					class="mb-3"
+					(fileUpdated)="fileUpdated()"
+					(fileRemoved)="fileRemoved()"
+					(uploadStarted)="uploadStarted()"
+				></hyr-form-input>
+				<hyr-form-input
+					*ngIf="inputNames.indexOf('min') > -1"
+					[input]="min"
+					[form]="form"
+					class="mb-3"
+				></hyr-form-input>
+				<hyr-form-input
+					*ngIf="inputNames.indexOf('max') > -1"
+					[input]="max"
+					[form]="form"
+					class="mb-3"
+				></hyr-form-input>
+				<hyr-dynamic-input-painter
+					*ngFor="let input of extraFields"
+					[inputData]="input"
+					[formGroup]="form"
+					(uploadEnded)="fileUpdated()"
+					(fileRemoved)="fileRemoved()"
+					(uploadStarted)="uploadStarted()"
+				></hyr-dynamic-input-painter>
+			</div>
+		</form>
+		<div class="text-danger fs-12 my-1" *ngIf="showFromToErrorMsg">
+			{{ showFromToErrorMsglabel }}
 		</div>
-	</form>
-	<div class="text-danger fs-12 my-1" *ngIf="showFromToErrorMsg">
-		{{ showFromToErrorMsglabel }}
-	</div>
-	<div class="text-danger fs-12 my-1" *ngIf="showMinMaxErrorMsg">
-		{{ 'settings.dropdown_values.min_should_be_less_than_max' | translate }}
-	</div>
-</div>
-
-<div class="modal-footer justify-content-center border-0 py-3">
-	<button type="button" class="btn btn-outline-primary" (click)="modal.dismiss(false)">
-		{{ 'others.cancel' | translate }}
-	</button>
-	<button type="button" ngbAutofocus class="btn btn-primary" (click)="closeModal()">
-		{{ 'others.ok' | translate }}
-	</button>
-</div>
+		<div class="text-danger fs-12 my-1" *ngIf="showMinMaxErrorMsg">
+			{{ 'settings.dropdown_values.min_should_be_less_than_max' | translate }}
+		</div>
+	</ng-template>
+</hyr-modal-wrapper>

@@ -1,0 +1,12 @@
+@import 'variables.scss';
+
+.nav {
+	.nav-item {
+		a {
+			padding: 0 !important;
+			&.active {
+				font-weight: bold;
+			}
+		}
+	}
+}

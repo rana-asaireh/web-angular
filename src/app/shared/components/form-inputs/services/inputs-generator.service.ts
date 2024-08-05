@@ -9,11 +9,7 @@ import {
 	Validators,
 } from '@angular/forms';
 import { Injectable } from '@angular/core';
-import { FileUpload } from '../components/file-upload/file-upload';
-import { DOC_EXTENSIONS, PDF_EXTENSIONS } from '@shared/constants/inputs';
-import { TextBox } from '../components/text-box/text-box';
-import { PhoneInput } from '../components/phone-input/phone-input';
-import { EMAIL_REGEX, NAME_REGEX } from '@shared/constants/regex';
+import { EMAIL_REGEX } from '@shared/constants/regex';
 
 @Injectable({ providedIn: 'root' })
 export class InputsGeneratorService extends InputBase<string> {
@@ -72,14 +68,14 @@ export class InputsGeneratorService extends InputBase<string> {
 
 	emailValidator(): ValidatorFn {
 		return (control: AbstractControl): ValidationErrors | null => {
-			return EMAIL_REGEX.test(control.value?.toLowerCase()) ? null : { email: true };
+			return !control.value || EMAIL_REGEX.test(control.value?.toLowerCase()) ? null : { email: true };
 		};
 	}
 
 	textLengthValidator(length: number): ValidatorFn {
 		return (control: AbstractControl) => {
 			const value: string = control.value;
-			if (value && value.length !== +length) {
+			if (value && value.length !== length) {
 				return { lengthError: true };
 			}
 			return null;
@@ -93,61 +89,5 @@ export class InputsGeneratorService extends InputBase<string> {
 					noSpacesOnly: true,
 			  }
 			: null;
-	}
-
-	nominationInputs(): any {
-		return [
-			new TextBox({
-				key: 'first_name',
-				value: '',
-				label: 'man_power_plan.first_name',
-				validation: {
-					required: true,
-					min: 2,
-					max: 50,
-					pattern: NAME_REGEX,
-				},
-			}),
-			new TextBox({
-				key: 'last_name',
-				value: '',
-				label: 'man_power_plan.last_name',
-				validation: {
-					required: true,
-					min: 2,
-					max: 50,
-					pattern: NAME_REGEX,
-				},
-			}),
-			new PhoneInput({
-				key: 'phone_number',
-				type: 'phone-input',
-				label: 'man_power_plan.phone_number',
-				value: '',
-				validation: { required: true },
-			}),
-			new TextBox({
-				key: 'email',
-				type: 'email',
-				label: 'man_power_plan.email',
-				validation: { required: true },
-			}),
-			new FileUpload({
-				key: 'cv',
-				label: '',
-				value: '',
-				config: {
-					hideTopLabel: true,
-					accept: '.pdf,.doc,.docx',
-					extensions: [...PDF_EXTENSIONS, ...DOC_EXTENSIONS],
-					icon: 'upload_file',
-					classes: 'text-primary fs-40',
-					mainHint: 'man_power_plan.upload_cv',
-					fileMaxSize: 3,
-					disableDeleteButton: false,
-					showPreviewContainer: true,
-				},
-			}),
-		];
 	}
 }

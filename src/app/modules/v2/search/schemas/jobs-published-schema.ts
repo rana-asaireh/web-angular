@@ -43,7 +43,7 @@ export const jobsPublishedSchema: FiltersSchema[] = [
 				options: [],
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
-				filterConfig: {
+				schemaConfig: {
 					affectedFiltersToReset: ['contract_period'],
 				},
 			},
@@ -53,7 +53,7 @@ export const jobsPublishedSchema: FiltersSchema[] = [
 					cachedOptions: [],
 					hideTopLabel: true,
 				},
-				filterConfig: {
+				schemaConfig: {
 					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.FIELD_VALUE,
 				},
 				key: 'contract_period',
@@ -82,11 +82,10 @@ export const jobsPublishedSchema: FiltersSchema[] = [
 				},
 				key: 'org_structure',
 				label: 'org_structure',
-				placeholder: 'fields_list.org_structure',
 				options: [],
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
-				filterConfig: {
+				schemaConfig: {
 					affectedFiltersToReset: ['org_structure_levels'],
 					abilityToShowDeletedItems: true,
 					deletedOptions: [],
@@ -98,7 +97,7 @@ export const jobsPublishedSchema: FiltersSchema[] = [
 					cachedOptions: [],
 					hideTopLabel: true,
 				},
-				filterConfig: {
+				schemaConfig: {
 					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.FIELD_VALUE,
 					deletedOptions: [],
 					affectedFiltersToReset: ['org_structure_units'],
@@ -115,7 +114,7 @@ export const jobsPublishedSchema: FiltersSchema[] = [
 					cachedOptions: [],
 					hideTopLabel: true,
 				},
-				filterConfig: {
+				schemaConfig: {
 					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.FIELD_VALUE,
 					deletedOptions: [],
 				},
@@ -136,7 +135,7 @@ export const jobsPublishedSchema: FiltersSchema[] = [
 				options: [],
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
-				filterConfig: {
+				schemaConfig: {
 					dependsOnWebsiteSettingKeys: ['enable_contract_type'],
 					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 				},
@@ -151,7 +150,6 @@ export const jobsPublishedSchema: FiltersSchema[] = [
 				config: { hideTopLabel: true },
 				key: 'published_date_from',
 				label: 'published_date_from',
-				placeholder: 'fields_list.published_date_from',
 				type: INPUT_BUILDER_TYPES.DATE,
 				answer: [],
 			},
@@ -159,7 +157,6 @@ export const jobsPublishedSchema: FiltersSchema[] = [
 				config: { hideTopLabel: true },
 				key: 'published_date_to',
 				label: 'published_date_to',
-				placeholder: 'fields_list.published_date_to',
 				type: INPUT_BUILDER_TYPES.DATE,
 				answer: [],
 			},

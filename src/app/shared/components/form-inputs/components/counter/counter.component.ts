@@ -12,6 +12,7 @@ export class CounterComponent implements OnInit, OnChanges {
 	@Output() inputIncremented = new EventEmitter<any>();
 	@Output() inputDecremented = new EventEmitter<any>();
 	@Input() fGroupName = '';
+	@Input() size = 'md';
 	counterValue = 0;
 
 	constructor() {

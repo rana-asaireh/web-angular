@@ -11,6 +11,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { USER_TYPES } from '@shared/constants/users';
 import { EMAIL } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
 	selector: 'hyr-reason-input-modal',
@@ -30,6 +31,7 @@ export class ReasonInputModalComponent implements OnInit {
 	@Input() enableNotifyCandidate = false;
 	@Output() confirm = new EventEmitter<any>();
 	@Output() closeModal = new EventEmitter<any>();
+	modalSchema!: ModalWrapper;
 	formGroup = new FormGroup({});
 	comment!: InputBase<string>;
 	alertTemplate?: AlertTemplate;
@@ -53,8 +55,15 @@ export class ReasonInputModalComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
+		this.modalSchema = {
+			title: this.config.labels.modalTitle || 'talent_acquisition.reason_v2',
+			submitLabel: this.config.labels.confirmButtonLabel,
+			isCloseButtonShown: true,
+		};
+
 		this.comment = new TextArea({
 			key: 'comment',
+			placeholder: 'others.enter_v2',
 			label: this.config.labels.textAreaLabel,
 			config: {
 				rows: 5,

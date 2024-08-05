@@ -1,4 +1,4 @@
-import { SalaryRangeUnit } from './salary-scale.model';
+import { SalaryScaleUnit } from './salary-scale-units.model';
 
 export interface OfferLetterVariables {
 	_id: string;
@@ -11,7 +11,8 @@ export interface OfferLetter {
 	_id: string;
 	name: string;
 	content?: string;
-	salary_scale_units?: SalaryRangeUnit[];
+	created_at?: string;
+	salary_scale_units?: SalaryScaleUnit[];
 }
 export interface OfferLetters {
 	_id: string;
@@ -20,3 +21,10 @@ export interface OfferLetters {
 	totalDocs: number;
 	limit: number;
 }
+
+export interface OfferLetterContent {
+	routing_doc_content: string;
+	offer_letter_content: string;
+}
+
+export type OfferLettersType = 'OFFER_LETTER' | 'ROUTING_DOCS';

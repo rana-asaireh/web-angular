@@ -5,7 +5,7 @@ import { catchError } from 'rxjs/operators';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { DomSanitizer } from '@angular/platform-browser';
 import { TranslateService } from '@ngx-translate/core';
-import { SUPPRESS_ERRORS_FLAG, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { SUPPRESS_ERRORS_FLAG } from '@shared/constants/general';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -36,6 +36,26 @@ export class ErrorsInterceptor implements HttpInterceptor {
 		const translation = this.translateService?.instant(key);
 		return translation !== key && translation !== '';
 	}
+
+	sendToastMessage(errorMessage: string, isSessionOrExpiredMessage: boolean): void {
+		this.domSanitizer.bypassSecurityTrustHtml(errorMessage);
+		const translatedErrorMessage = this.translateService?.instant('validation.' + errorMessage);
+		if (!translatedErrorMessage.includes('validation.')) {
+			errorMessage = translatedErrorMessage;
+		}
+		errorMessage = errorMessage || this.translateService?.instant('others.api_error');
+
+		if (this.isShowErrorMessage) {
+			this.toastService.show(errorMessage, {
+				classname: 'bg-danger text-light',
+				html: true,
+			});
+		}
+		if (isSessionOrExpiredMessage) {
+			this.isShowErrorMessage = false;
+		}
+	}
+
 	intercept(request: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
 		let suppressErrors = false;
 		// do not send suppressErrors param to backend, we need to use it here only
@@ -76,51 +96,21 @@ export class ErrorsInterceptor implements HttpInterceptor {
 				}
 				// if TokenExpiredError, do not show error, refresh token will happen
 				if (error.status !== 401 && !suppressErrors) {
-					let errorMessage = error?.error?.message || '';
-					if (errorMessage) {
-						errorMessage =
-							this.translateService?.instant(
-								this.hasTranslation('validation.' + error?.error?.message)
-									? 'validation.' + error?.error?.message
-									: error?.error?.message,
-							) || '';
-					}
-
+					let errorMessage = error?.error?.errors?.length ? '' : error?.error?.message;
 					if (error?.error?.errors?.length) {
 						error?.error?.errors.forEach((er: any, index: number) => {
 							// limit mat errors to 3 at once
-							if (index <= 2) {
-								errorMessage +=
-									'<br>' +
-									(index + 1) +
-									'. ' +
-									this.translateService?.instant(
-										this.hasTranslation('validation.' + er?.msg)
-											? 'validation.' + er?.msg
-											: er?.msg,
-										{ value: er?.value },
-									);
+							if (index <= 1) {
+								errorMessage = this.translateService?.instant(
+									this.hasTranslation('validation.' + er?.msg) ? 'validation.' + er?.msg : er?.msg,
+									{ value: er?.value },
+								);
+								this.sendToastMessage(errorMessage, isSessionOrExpiredMessage);
 							}
 							return;
 						});
-					}
-
-					this.domSanitizer.bypassSecurityTrustHtml(errorMessage);
-					const translatedErrorMessage = this.translateService?.instant('validation.' + errorMessage);
-					if (!translatedErrorMessage.includes('validation.')) {
-						errorMessage = translatedErrorMessage;
-					}
-					errorMessage = errorMessage || this.translateService?.instant('others.api_error');
-					if (this.isShowErrorMessage) {
-						this.toastService.show(errorMessage, {
-							classname: 'bg-danger text-light',
-							delay: TOAST_DEFAULT_DELAY,
-							html: true,
-						});
-					}
-
-					if (isSessionOrExpiredMessage) {
-						this.isShowErrorMessage = false;
+					} else {
+						this.sendToastMessage(errorMessage, isSessionOrExpiredMessage);
 					}
 				}
 				return throwError(error);

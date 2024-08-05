@@ -8,7 +8,6 @@ import { downloadFile } from '@shared/utilities/download-file';
 import { AcceptOfferModalComponent } from '@shared/components/accept-offer-modal/accept-offer-modal.component';
 import { apiPaths } from '@shared/api-paths';
 import { Stage } from '@shared/models/stages.model';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { capitalizeSentences } from '@shared/utilities/string';
@@ -85,7 +84,6 @@ export class MyJobOfferStageComponent implements OnInit {
 						}),
 						{
 							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
 						},
 					);
 				},
@@ -118,13 +116,13 @@ export class MyJobOfferStageComponent implements OnInit {
 			.subscribe(
 				() => {
 					this.isOfferActionButtonShown = false;
+					this.offerUpdated.emit();
 					this.toastService.show(
 						this.translateService.instant('talent_acquisition.stage_name_rejected_successfully', {
 							stageName: capitalizeSentences(this.stageName),
 						}),
 						{
 							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
 						},
 					);
 				},
@@ -146,7 +144,7 @@ export class MyJobOfferStageComponent implements OnInit {
 		this.modalConfigInput.labels.textAreaLabel = 'talent_acquisition.reject_reason';
 		this.modalConfigInput.labels.confirmButtonLabel = 'talent_acquisition.reject';
 		this.modalConfigInput.validation.required = true;
-		const modalReference = this.modalService.open(this.reasonModal);
+		const modalReference = this.modalService.open(this.reasonModal, { centered: true });
 		modalReference.result.then(
 			() => {},
 			() => {},
@@ -163,6 +161,9 @@ export class MyJobOfferStageComponent implements OnInit {
 				modal.componentInstance.isJoiningDateRequired = data.joining_date;
 				modal.componentInstance.isApproveReasonRequired = this.websiteSettings?.acceptance_reason_required;
 				modal.componentInstance.stageName = this.stageName;
+				modal.componentInstance.config.labels.confirmButtonLabel = this.translateService.instant(
+					'job_seeker.accept',
+				);
 
 				this.isActionButtonDisabled = true;
 				if (data.joining_date) {

@@ -32,7 +32,7 @@ export class InterviewerInformationFormComponent implements OnInit {
 			required: true,
 		},
 		config: {
-			isReadOnly: true,
+			isDisabled: true,
 		},
 	});
 	lastName = new TextBox({
@@ -42,7 +42,7 @@ export class InterviewerInformationFormComponent implements OnInit {
 			required: true,
 		},
 		config: {
-			isReadOnly: true,
+			isDisabled: true,
 		},
 	});
 	date = new Datepicker({
@@ -75,8 +75,8 @@ export class InterviewerInformationFormComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.initializeForm();
-		this.name.config = { isReadOnly: this.isPreview };
-		this.role.config = { isReadOnly: this.isPreview };
+		this.name.config = { isDisabled: this.isPreview };
+		this.role.config = { isDisabled: this.isPreview };
 	}
 
 	initializeForm(): void {

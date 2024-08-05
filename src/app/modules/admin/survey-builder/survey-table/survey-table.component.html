@@ -1,18 +1,16 @@
-<table class="w-100 mt-3" *ngIf="rows.length">
-	<thead class="w-100 border-bottom border-primary">
-		<tr>
-			<th
-				*ngFor="let column of columnLabels; index as i"
-				class="column-header py-3 px-2 page-heading-bg-color text-headings"
-			>
+<table class="w-100 table-container" *ngIf="rows.length">
+	<tr>
+		<th *ngFor="let column of columnLabels; index as i" class="heading-color table-header-item text-capitalize">
+			<div class="width-max-content">
 				{{ column.label }}
-			</th>
-		</tr>
-	</thead>
+			</div>
+		</th>
+	</tr>
 	<tbody>
-		<tr *ngFor="let row of rows; index as i">
-			<td *ngFor="let cell of row" class="row-cell py-3 px-2">
-				<span
+		<tr *ngFor="let row of rows; index as i" class="table-row">
+			<td *ngFor="let cell of row" class="text-color">
+				<p
+					class="m-0"
 					*ngIf="!cell?.isLink"
 					[ngClass]="{
 						'text-warning': cell.value === pendingStatusTranslations,
@@ -20,11 +18,14 @@
 					}"
 				>
 					{{ cell.value }}
-				</span>
-				<a class="fs-14 cursor-pointer" *ngIf="cell?.isLink" (click)="getThemeContent(cell.value)">{{
-					'talent_acquisition.click_here' | translate
-				}}</a>
+				</p>
+				<a class="fs-14 cursor-pointer" *ngIf="cell?.isLink" (click)="getThemeContent(cell.value)">
+					{{ 'talent_acquisition.click_here' | translate }}
+				</a>
 			</td>
 		</tr>
 	</tbody>
 </table>
+<div class="h-100 d-flex justify-content-center align-items-center" *ngIf="!rows.length">
+	<hyr-no-data-available></hyr-no-data-available>
+</div>

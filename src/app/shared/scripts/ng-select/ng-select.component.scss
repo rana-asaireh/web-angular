@@ -1,3 +1,5 @@
+@import 'src/app/styles/variables';
+
 @mixin box-sizing() {
 	-webkit-box-sizing: border-box;
 	-moz-box-sizing: border-box;
@@ -132,7 +134,14 @@
 				}
 			}
 		}
-
+		&.select-input-lg {
+			.ng-select-container {
+				min-height: 44px !important;
+				&.ng-has-value {
+					align-items: baseline;
+				}
+			}
+		}
 		.ng-select-container {
 			.ng-value-container {
 				flex-wrap: wrap;
@@ -152,6 +161,9 @@
 
 					.ng-value-icon {
 						cursor: pointer;
+						&:hover {
+							border-radius: 0.2rem;
+						}
 					}
 				}
 
@@ -245,7 +257,7 @@
 	position: absolute;
 	opacity: 0;
 	width: 100%;
-	z-index: 1050;
+	z-index: 1080;
 	-webkit-overflow-scrolling: touch;
 
 	.ng-dropdown-panel-items {
@@ -265,6 +277,9 @@
 			box-sizing: border-box;
 			cursor: pointer;
 			display: block;
+			font-size: 15px;
+			padding-left: 1rem;
+			padding-right: 1rem;
 			@include wrap-text();
 
 			.ng-option-label:empty:before {
@@ -300,5 +315,14 @@
 	.total-padding {
 		width: 1px;
 		opacity: 0;
+		max-height: 426px !important;
 	}
+}
+
+.fit-height-content {
+	height: fit-content !important;
+}
+
+.ng-select.ng-select-multiple .ng-select-container .ng-value-container .ng-placeholder {
+	top: inherit !important;
 }

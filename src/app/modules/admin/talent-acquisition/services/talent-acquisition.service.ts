@@ -21,11 +21,16 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { upperCase } from '@shared/utilities/string';
 import { translateDropDownField } from '@shared/utilities/translate-dropdown-fields';
 import { JobCity } from '@shared/models/agency-shared-jobs.model';
-import { TranslateFieldService } from '@shared/services/translations/translate-field.service';
 import { TranslateService } from '@ngx-translate/core';
 import { DownloadProcessLogs, ProcessLog } from '@shared/models/process-logs.model';
 import { Comment } from '@shared/models/team-feeds.model';
-import { InterviewGETModel } from '@shared/models/interview.model';
+import {
+	InterviewGETModel,
+	InterviewGETModelPaginated,
+	InterviewerPayload,
+	InterviewerSuggestedDate,
+	interviewerSuggestedDatesList,
+} from '@shared/models/interview.model';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { ALL_OPTIONS_ID } from '@shared/constants/general';
 import { APPLICATION_STAGES } from '@shared/constants/stages';
@@ -38,8 +43,10 @@ import { ApplicationDocumentsModalComponent } from '../application-page/applicat
 import { UpdateNominatedCandidate } from '@shared/models/nominated-candidate.model';
 import { isNotNullable } from '@shared/utilities/object';
 import { ApplicantHistory } from '@shared/models/applicant-history';
-import { ApplicationTeamFeedsComponent } from '../application-page/application-sub-stages/application-team-feeds/application-team-feeds.component';
+import { ApplicationTeamFeedsModalComponent } from '../application-page/application-sub-stages/application-team-feeds-modal/application-team-feeds-modal.component';
+import { Tag } from '@shared/models/tag.model';
 import { ExportableFieldsType } from '@shared/models/job-post.model';
+import { apiResponse } from '@shared/models/api-response';
 import { RatingPayload } from '@shared/models/ratings.model';
 
 @Injectable({
@@ -52,8 +59,11 @@ export class TalentAcquisitionService {
 	optionsList: any[] = [];
 	MORE_ANALYSIS = {
 		REVIEWED_STAGES: 'Applications Received By Stage',
-		SUCCESS_RATIO: 'Success Ratio',
-		DAYS_TO_HIRE: 'Days To Hire',
+		SUCCESS_RATIO: 'success_ratio',
+		DAYS_TO_HIRE: 'days_to_hire',
+		AVG_COST_PER_HIRE: 'avg_cost_per_hire',
+		RECRUITMENT_FUNNEL: 'Recruitment Funnel',
+		LENGTH_OF_RECRUITMENT_FUNNEL: 'lengthOfRecruitmentProcess',
 	};
 
 	propagatestageToViewObservable(stageToView: Stage): void {
@@ -63,7 +73,6 @@ export class TalentAcquisitionService {
 	constructor(
 		private http: HttpClient,
 		private currentUserService: CurrentUserService,
-		private translateFieldService: TranslateFieldService,
 		private translateService: TranslateService,
 		private processFilterService: ProcessFiltersService,
 		private modalService: NgbModal,
@@ -155,7 +164,7 @@ export class TalentAcquisitionService {
 	 * update tags
 	 * @return Observable
 	 */
-	submitTags(jobApplicationId: string, tagsList: any): Observable<Applicants> {
+	submitTags(jobApplicationId: string, tagsList: any): Observable<Tag[]> {
 		return this.http
 			.put(`${apiPaths.jobSeeker.submitTags}`, { job_application: jobApplicationId, tags: tagsList })
 			.pipe(
@@ -616,53 +625,13 @@ export class TalentAcquisitionService {
 	}
 
 	getApplicantAnalysis(jobId: string): Observable<any> {
-		const otherBars = [
-			this.MORE_ANALYSIS.REVIEWED_STAGES,
-			this.MORE_ANALYSIS.SUCCESS_RATIO,
-			this.MORE_ANALYSIS.DAYS_TO_HIRE,
-		];
-
 		return this.http.get(`${apiPaths.admin.talentAcquisition.getApplicantAnalysis.replace('{id}', jobId)}`).pipe(
 			map((data: any) => {
-				const otherBarsData = data.filter((item: any) => {
-					return otherBars.includes(item.name);
+				let idealObject = {};
+				data.forEach((item: any): any => {
+					idealObject = { ...idealObject, ...item };
 				});
-
-				const mainBarsData = data.filter((item: any) => {
-					return !otherBars.includes(item.name);
-				});
-
-				mainBarsData.forEach((item: any) => {
-					item.name = this.translateFieldService.translateField(item, 'name');
-					if (Array.isArray(item.values)) {
-						item.values?.forEach((value: any) => {
-							if (value.name === 'Unknown') {
-								value.name = this.translateService.instant('others.unknown');
-							} else if (!value.translations) {
-								if (item.name !== 'Applications Received By Age Group') {
-									value.name = this.translateService.instant(`others.${value.name}`);
-								}
-							} else {
-								value.name = this.translateFieldService.translateField(value);
-							}
-						});
-					}
-				});
-				// calculate total and other value
-				mainBarsData.forEach((value: any) => {
-					value.total = 0;
-					value.values.forEach((item: any) => {
-						value.total += Number(item.percentage);
-					});
-
-					if (100 - Math.ceil(value.total)) {
-						value.values.push({
-							name: this.translateService.instant('others.other'),
-							percentage: 100 - value.total,
-						});
-					}
-				});
-				return { mainBarsData, otherBarsData };
+				return idealObject;
 			}),
 		);
 	}
@@ -919,19 +888,84 @@ export class TalentAcquisitionService {
 	}
 
 	openTeamFeedsModal(applicationId: string): void | undefined {
-		const modalReference = this.modalService.open(ApplicationTeamFeedsComponent, {
+		const modalReference = this.modalService.open(ApplicationTeamFeedsModalComponent, {
 			centered: true,
-			scrollable: true,
 			size: 'xl',
-			windowClass: 'modal-dialog-scrollable',
 		});
 		modalReference.componentInstance.applicationId = applicationId;
-		modalReference.componentInstance.isModal = true;
 	}
 
 	getExportableFieldsList({ job_id }: { job_id: string }): Observable<ExportableFieldsType> {
 		return this.http.get<ExportableFieldsType>(
 			apiPaths.admin.talentAcquisition.getExportableFieldsList.replace('{jobPostId}', job_id),
+		);
+	}
+
+	saveSelectedInterviewersDataOnCahnge({
+		applicationId,
+		interviewers,
+	}: {
+		applicationId: string;
+		interviewers: InterviewerPayload[];
+	}): Observable<interviewerSuggestedDatesList> {
+		return this.http.put<interviewerSuggestedDatesList>(
+			apiPaths.admin.talentAcquisition.interviewerSuggestedDates.saveInterviewers.replace(
+				'{application_id}',
+				applicationId,
+			),
+			{ interviewers },
+		);
+	}
+
+	requestSuggestedDate({
+		applicationId,
+		interviewer,
+	}: {
+		applicationId: string;
+		interviewer: string;
+	}): Observable<apiResponse> {
+		return this.http.post<apiResponse>(
+			apiPaths.admin.talentAcquisition.interviewerSuggestedDates.requestSuggestedDate.replace(
+				'{application_id}',
+				applicationId,
+			),
+			{ interviewer },
+		);
+	}
+
+	getInterviewersSuggestedDates({
+		applicationId,
+	}: {
+		applicationId: string;
+	}): Observable<interviewerSuggestedDatesList> {
+		return this.http.get<interviewerSuggestedDatesList>(
+			apiPaths.admin.talentAcquisition.interviewerSuggestedDates.getInterviewersSuggestedDates.replace(
+				'{application_id}',
+				applicationId,
+			),
+		);
+	}
+
+	saveSuggestedDates({
+		application,
+		suggested_dates,
+	}: {
+		application: string;
+		suggested_dates: InterviewerSuggestedDate[];
+	}): Observable<apiResponse> {
+		return this.http.post<apiResponse>(
+			apiPaths.admin.talentAcquisition.interviewerSuggestedDates.saveSuggestedDates.replace(
+				'{application_id}',
+				application,
+			),
+			{ suggested_dates },
+		);
+	}
+
+	getInterviewersSuggestedDatesList(params: HttpParams): Observable<InterviewGETModelPaginated> {
+		return this.http.get<InterviewGETModelPaginated>(
+			apiPaths.admin.talentAcquisition.interviewerSuggestedDates.list,
+			{ params },
 		);
 	}
 }

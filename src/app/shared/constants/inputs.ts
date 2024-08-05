@@ -32,6 +32,7 @@ export const GRADES = [4, 5, 7, 100];
 // max file upload size in MB
 export const FILE_MAX_SIZE = 10;
 export const MAX_FLOAT_LENGTH = 16;
+
 export const SEARCH_BAR_FILTER_OPTIONS = [
 	{ id: 1, key: 'all', value: 'all' },
 	{ id: 2, key: 'active', value: 'active' },
@@ -76,16 +77,17 @@ export const INPUT_DEPENDENCY_CONDITIONS = {
 	TWO_INPUTS_SAME_VALUE: 'two_inputs_same_value',
 };
 export const INPUT_BUILDER_INPUTS_ICONS = {
-	text_input: 'description',
-	date: 'event_available',
-	upload: 'upload_file',
-	composite: 'widgets',
-	phone: 'phone_in_talk',
-	single_choices: 'radio_button_checked',
-	dropdown_values: 'list_alt',
-	dropdown_list: 'list_alt',
-	free_text: 'text_snippet',
-	multiple_choices: 'library_add_check',
+	text_input: 'ri-file-text-line',
+	date: 'ri-calendar-event-line',
+	upload: 'ri-file-upload-line',
+	composite: 'ri-microsoft-line',
+	phone: 'ri-phone-line',
+	single_choices: 'ri-list-radio',
+	dropdown_values: 'ri-list-check',
+	dropdown_list: 'ri-list-check',
+	free_text: 'ri-file-text-fill',
+	multiple_choices: 'ri-checkbox-multiple-fill',
+	timePicker: 'ri-time-line',
 };
 
 export enum DROPDOWN_VALUES {
@@ -173,6 +175,7 @@ export const REMINDERS_LIST = [
 	{ _id: 'year', option: 'settings.reminders.year/s' },
 ];
 export const LIMIT_10 = 10;
+export const LIMIT_50 = 50;
 export const LIMIT_1000 = 1000;
 export const UNLIMITED = 1000;
 export const VISA_MANAGEMENT = 'visa_management';

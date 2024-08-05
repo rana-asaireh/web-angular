@@ -7,11 +7,6 @@
 	<hyr-dynamic-input-painter [formGroup]="formGroup" [inputData]="systemRemainingDays"></hyr-dynamic-input-painter>
 </div>
 <div class="modal-footer d-flex justify-content-center">
-	<hyr-button
-		(clicked)="closeModal.emit()"
-		type="button"
-		classes="btn-outline-primary"
-		label="others.cancel"
-	></hyr-button>
-	<hyr-button (clicked)="onSubmit()" type="button" classes="btn-primary" label="others.submit"></hyr-button>
+	<hyr-button (clicked)="closeModal.emit()" classes="btn-outline-primary" label="others.cancel"></hyr-button>
+	<hyr-button (clicked)="onSubmit()" classes="btn-primary" label="others.submit"></hyr-button>
 </div>

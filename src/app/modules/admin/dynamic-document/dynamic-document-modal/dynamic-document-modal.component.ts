@@ -4,6 +4,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { Applicant } from '@shared/models/applicant';
 import { DynamicDocument } from '@shared/models/dynamic-document.model';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { CheckListItem, Stage } from '@shared/models/stages.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { DynamicDocumentService } from 'src/app/modules/admin/dynamic-document/dynamic-document.service';
@@ -20,6 +21,7 @@ export class DynamicDocumentModalComponent implements OnInit {
 	@Input() currentStage!: Stage;
 	@Input() hospital?: string;
 	dynamicDocument?: DynamicDocument;
+	modalSchema: ModalWrapper = { isSubmitButtonShown: false };
 
 	constructor(
 		public activeModal: NgbActiveModal,
@@ -44,6 +46,11 @@ export class DynamicDocumentModalComponent implements OnInit {
 				)
 				.subscribe((data: DynamicDocument) => {
 					this.dynamicDocument = data;
+					this.modalSchema = {
+						...this.modalSchema,
+						title: this.dynamicDocument?.name,
+					};
+
 					setTimeout(() => {
 						if (this.readOnly) {
 							this.disableInputs();

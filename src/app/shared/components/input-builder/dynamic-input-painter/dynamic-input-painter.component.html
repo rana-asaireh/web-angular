@@ -9,6 +9,8 @@
 	(dropdownCleared)="dropDownItemCleared($event, inputData)"
 	(dropdownValueAssignedOnLoad)="dropdownValueAssignedOnLoadUpdated($event, inputData)"
 	(textBoxChange)="textBoxUpdated($event, inputData)"
+	(textBoxUpdated)="textBoxInputUpdated($event, inputData)"
+	(inputKeypress)="textBoxKeypress($event, inputData)"
 	(phoneInputChange)="phoneUpdated($event, inputData)"
 	[datepickerDisabled]="disabled"
 	(uploadStarted)="uploadStarted.emit()"
@@ -16,6 +18,9 @@
 	(fileRemoved)="fileRemoved.emit($event)"
 	(uploadFailed)="uploadFailed.emit()"
 	(dropDownSearch)="dropDownSearch.emit($event)"
+	(dropdownScrolledToEnd)="dropdownScrolledToEnd.emit($event)"
+	[block]="block"
+	[size]="size"
 	(valueChanged)="valueChanged.emit($event)"
 ></hyr-form-input>
 <hyr-dropdown-values-renderer
@@ -27,6 +32,8 @@
 	(dropDownChanged)="countryChanged($event)"
 	(dropDownCleared)="countryCleared()"
 	[keyReference]="keyReference"
+	[isApiCallDisabled]="isApiCallDisabled"
+	[size]="size"
 ></hyr-dropdown-values-renderer>
 <hyr-dropdown-values-renderer
 	*ngIf="
@@ -41,6 +48,11 @@
 	[keyReference]="keyReference"
 	[optionsExist]="inputData?.dropdown_values_options_exist || false"
 	(dropDownChanged)="dropDownItemChanged($event, inputData)"
+	(dropdownScrolledToEnd)="dropdownScrolledToEnd.emit($event)"
+	[isApiCallDisabled]="isApiCallDisabled"
+	[size]="size"
 	(dropdownValueAssignedOnLoad)="dropdownValueAssignedOnLoadUpdated($event, inputData)"
 ></hyr-dropdown-values-renderer>
-<hyr-form-input [input]="comment" [form]="formGroup" *ngIf="isCommentBoxShown && showComment"></hyr-form-input>
+<div class="mt-2" *ngIf="isCommentBoxShown && showComment">
+	<hyr-form-input [input]="comment" [form]="formGroup" [size]="size"></hyr-form-input>
+</div>

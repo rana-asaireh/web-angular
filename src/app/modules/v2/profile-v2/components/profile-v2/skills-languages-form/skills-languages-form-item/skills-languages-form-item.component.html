@@ -1,0 +1,13 @@
+<div *ngIf="field && field.primaryLabel">
+	<div class="d-flex justify-content-between mb-1">
+		<span class="primary-label fs-14 font-weight-bold">{{ field.primaryLabel.job_seeker }}</span>
+		<span class="secondary-label text-color fs-14 col-auto pl-1 pr-0" *ngIf="field.secondaryLabel">{{
+			'job_seeker.' + field.secondaryLabel | translate
+		}}</span>
+	</div>
+	<div class="d-flex progessbar-gap" *ngIf="field.secondaryLabel">
+		<ngb-progressbar [height]="height" class="w-100" [value]="total[0]" type="primary"></ngb-progressbar>
+		<ngb-progressbar [height]="height" class="w-100" [value]="total[1]" type="primary"></ngb-progressbar>
+		<ngb-progressbar [height]="height" class="w-100" [value]="total[2]" type="primary"></ngb-progressbar>
+	</div>
+</div>

@@ -1,0 +1,996 @@
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { FormGroup } from '@angular/forms';
+import { ActivatedRoute, Params } from '@angular/router';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
+import { getDashboardSchema } from '@v2/search/schemas/dashboard-schema';
+import { OffcanvasWrapper } from '@shared/models/offcanvas.modal';
+import { DashboardV2Service } from '@v2/dashboard-v2/dashboard-v2.service';
+import { apiPaths } from '@shared/api-paths';
+import { DASHBOARD_JOB_STATUS } from '@shared/constants/jobs';
+import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
+import { getPaginationInitials } from '@shared/constants/general';
+import { objectWithoutNullableDataV2 } from '@shared/utilities/object';
+import { ElasticResponse } from '@shared/models/elastic.model';
+import { yearMonthDay } from '@shared/utilities/dates';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { STAGE_ORDER } from '@shared/constants/stages';
+import { StageTemplate, StageTemplateList } from '@shared/models/stages.model';
+import { MODAL_TYPES, ModalComponent } from '@shared/components/modal/modal.component';
+import { TranslateService } from '@ngx-translate/core';
+import { StagesBuilderService } from 'src/app/modules/admin/stages-builder/stages-builder.service';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { SelectedFilterTag } from '@shared/models/tag.model';
+import { ADMIN_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
+import { FiltersSchema } from '@shared/models/filters-schema.model';
+import { OrgStructureService } from 'src/app/modules/admin/org-structure/service/org-structure.service';
+import { OrgStructure } from '@shared/models/org-structure';
+import { UsersService } from 'src/app/modules/admin/users/services/users.service';
+import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
+import { UsersList } from '@shared/models/user.model';
+import { Subject, Subscription } from 'rxjs';
+import { takeUntil } from 'rxjs/operators';
+
+@Component({
+	selector: 'hyr-job-analytics',
+	templateUrl: './job-analytics.component.html',
+	styleUrls: ['./job-analytics.component.scss'],
+})
+export class JobAnalyticsComponent implements OnInit, OnDestroy {
+	allData: any;
+	currentLang = this.currentUserService.getCurrentLanguage().toUpperCase();
+	STAGE_ORDER = STAGE_ORDER;
+	Object = Object;
+	apiPaths = apiPaths;
+	jobDetails!: { description: string; total: number; icon: string; status: string }[];
+	applicationsStats!: { name: string; path: string }[];
+	modal!: NgbModalRef;
+	pagination = getPaginationInitials();
+	percentagesGender!: {
+		key: string;
+		percentage: number;
+		iconClass: { icon: string; color: string };
+		class: string;
+	}[];
+	dropdownYears = ['vacancyAnalysisYear', 'applicationStatsYearFilter', 'jobsByCountriesAndCitiesYearFilter'];
+	dropdownStageTemplates = ['recruitmentFunnelStageTemplate', 'hiringStatusStageTemplate'];
+	selectedRecruiters: { [key: string]: SelectedFilterTag } = {};
+	selectedJobs: { [key: string]: SelectedFilterTag } = {};
+	selectedRecruitersTags: SelectedFilterTag[] = [];
+	selectedJobsTags: SelectedFilterTag[] = [];
+	websiteSettings!: WebsiteSettings;
+	formGroup = new FormGroup({});
+	isDestroyed = new Subject();
+	vacancyAnalysisCountryCity: DynamicInput = {
+		key: 'vacancy_analysis_type',
+		type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
+		label: '',
+		config: {
+			hideTopLabel: true,
+			isNgbRadio: true,
+			values: [
+				{ value: 'country', label: 'dashboard.country' },
+				{ value: 'city', label: 'dashboard.city' },
+			],
+			classes: 'h-md',
+		},
+		answer: ['country'],
+	};
+	vacancyAnalysisYear: DynamicInput = {
+		key: 'vacancy_analysis_year',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		label: '',
+		config: {
+			hideTopLabel: true,
+			canClearAll: false,
+			isSearchable: false,
+		},
+	};
+	applicationStatsFilter: DynamicInput = {
+		key: 'time_frame',
+		type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
+		label: '',
+		config: {
+			hideTopLabel: true,
+			isNgbRadio: true,
+			withSameSize: true,
+			values: [
+				{ value: 'all_time', label: 'dashboard.all_time' },
+				{ value: 'yearly', label: 'dashboard.yearly_v1' },
+				{ value: 'quarterly', label: 'dashboard.quarterly' },
+				{ value: 'custom', label: 'dashboard.custom' },
+			],
+		},
+		answer: ['all_time'],
+	};
+	applicationStatsYearFilter: DynamicInput = {
+		key: 'year',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		label: '',
+		config: {
+			hideTopLabel: true,
+			canClearAll: false,
+			isSearchable: false,
+		},
+	};
+
+	jobsByCountriesAndCitiesYearFilter: DynamicInput = {
+		key: 'jobs_by_country_year',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		label: '',
+		placeholder: 'others.from',
+		config: {
+			hideTopLabel: true,
+			canClearAll: false,
+			isSearchable: false,
+		},
+	};
+
+	jobsByCountryFrom: DynamicInput = {
+		key: 'jobs_by_country_from',
+		type: INPUT_BUILDER_TYPES.DATE,
+		label: '',
+		placeholder: 'others.from',
+		config: {
+			hideTopLabel: true,
+		},
+	};
+	jobsByCountryTo: DynamicInput = {
+		key: 'jobs_by_country_to',
+		type: INPUT_BUILDER_TYPES.DATE,
+		label: '',
+		placeholder: 'others.to',
+		config: {
+			hideTopLabel: true,
+		},
+	};
+
+	applicationStatsDateFrom: DynamicInput = {
+		key: 'custom_from',
+		type: INPUT_BUILDER_TYPES.DATE,
+		label: '',
+		placeholder: 'dashboard.from',
+		config: {
+			hideTopLabel: true,
+		},
+	};
+
+	applicationStatsDateTo: DynamicInput = {
+		key: 'custom_to',
+		type: INPUT_BUILDER_TYPES.DATE,
+		label: '',
+		placeholder: 'dashboard.to',
+		config: {
+			hideTopLabel: true,
+		},
+	};
+	jobsByCountriesAndCitiesFilter: DynamicInput = {
+		key: 'jobsByCountriesAndCitiesFilter',
+		type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
+		label: '',
+		config: {
+			hideTopLabel: true,
+			isNgbRadio: true,
+			values: [
+				{ value: 'yearly', label: 'dashboard.yearly_v1' },
+				{ value: 'custom', label: 'dashboard.custom' },
+			],
+			classes: 'h-md',
+		},
+		answer: ['yearly'],
+	};
+	jobsByCountriesAndCitiesStatus: DynamicInput = {
+		key: 'jobs_by_country_status',
+		placeholder: 'dashboard.job_status',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		label: '',
+		config: {
+			hideTopLabel: true,
+			classes: 'h-md',
+		},
+	};
+	activitiesFilter: DynamicInput = {
+		key: 'activity_days_limit',
+		type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
+		label: '',
+		config: {
+			hideTopLabel: true,
+			isNgbRadio: true,
+			values: [
+				{ value: '1', label: 'dashboard.last_24hr' },
+				{ value: '2', label: 'dashboard.last_48hr' },
+				{ value: '7', label: 'dashboard.last_week' },
+			],
+			classes: 'h-md',
+		},
+		answer: ['1'],
+	};
+	recruitmentRecruiter: DynamicInput = {
+		key: 'sort',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		label: 'dashboard.recruiter',
+		config: {
+			classes: 'h-md',
+			isWithClearAfterSelect: true,
+		},
+	};
+	recruitmentJobs: DynamicInput = {
+		key: 'sort',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		label: 'dashboard.job',
+		config: {
+			classes: 'h-md',
+			isWithClearAfterSelect: true,
+		},
+	};
+	recruitmentFunnelStageTemplate: DynamicInput = {
+		key: 'funnel_analytics_stage_template',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		label: '',
+		config: {
+			hideTopLabel: true,
+			classes: 'h-md',
+		},
+	};
+	hiringStatusStageTemplate: DynamicInput = {
+		key: 'hiring_status_stage_template',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		label: '',
+		config: {
+			hideTopLabel: true,
+			classes: 'h-md',
+		},
+	};
+	dashboardSchema: FiltersSchema[] = [];
+	offCanvasSchema: OffcanvasWrapper = {
+		title: 'dashboard.side_filter',
+	};
+	isFilterOpen = false;
+	orgStructure: any | undefined;
+	orgStructureLevelSchemas: DynamicInput[] = [];
+	orgStructureLevelSwitchSchemas: DynamicInput[] = [];
+	isHiringManager = false;
+	dashboardShowMyJobs = false;
+	showMyJobsPermission = false;
+	OrgStructuresList: OrgStructure[] = [];
+	selectedOrgStructure: OrgStructure | undefined | null = undefined;
+	lastActivitiesPage = 1;
+	sectionsParams = {
+		jobsVsApplicationsParams: {},
+		jobsByCountriesAndCities: {},
+		vacancyAnalysisParams: {},
+		currentHiringStatusParams: {},
+		funnelAnalytics: {},
+		recruitmentConversions: {},
+	};
+	isFilterLoaded = false;
+	allDataSubscription: Subscription | undefined;
+	userPermissions: { [key: string]: boolean } = {};
+	ADMIN_ROLES = ADMIN_ROLES;
+	unitsChildernFormGroup = new FormGroup({});
+
+	constructor(
+		private dashboardV2Service: DashboardV2Service,
+		private currentUserService: CurrentUserService,
+		public route: ActivatedRoute,
+		private translateService: TranslateService,
+		private modalService: NgbModal,
+		private stagesBuilderService: StagesBuilderService,
+		private toastService: ToastService,
+		private websiteSettingsService: WebsiteSettingsService,
+		private orgStructureService: OrgStructureService,
+		private usersService: UsersService,
+		public paginationService: PaginationService,
+	) {}
+
+	ngOnInit(): void {
+		this.initData();
+		this.userPermissions = this.currentUserService.getUserDashboardPermissions();
+		this.route.queryParamMap.subscribe(() => {
+			const orgStructureId = this.route.snapshot.queryParams?.org_structure;
+			this.getOrgStructure({ orgStructureId });
+		});
+		this.getDataAnalytics();
+	}
+	initData(): void {
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		this.showMyJobsPermission = this.currentUserService.hasPermission(ADMIN_ROLES.DASHBOARD_SHOW_MY_JOBS);
+		this.dashboardShowMyJobs = this.currentUserService.hasPermission(ADMIN_ROLES.DASHBOARD_SHOW_MY_JOBS);
+		this.isHiringManager = this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.HIRING_MANAGER);
+		this.getRecruitersList();
+		this.getJobstitlesList();
+
+		this.allDataSubscription = this.dashboardV2Service.allDataObservable$
+			.pipe(takeUntil(this.isDestroyed))
+			.subscribe(data => {
+				this.allData = data;
+				this.dropdownYears.forEach(dropdownYear => {
+					if (this.allData?.years_dropdown && !this[dropdownYear]?.options?.length) {
+						this[dropdownYear] = {
+							...this[dropdownYear],
+							options: this.allData?.years_dropdown?.map((item: any) => {
+								return {
+									_id: item,
+									option: item,
+								};
+							}),
+							answer: [this.allData?.years_dropdown.at(-1)],
+						};
+					}
+				});
+
+				this.jobsByCountriesAndCitiesStatus.options = this.allData?.job_status?.map((item: any) => {
+					return {
+						_id: item?._id,
+						option: item?.translations?.[this.currentLang].name,
+					};
+				});
+				// for initial load
+				const jobStatus = this.route.snapshot.queryParams?.job_status;
+				if (jobStatus && !this.formGroup.getRawValue()?.jobs_by_country_status) {
+					this.handleJobStatus({ jobStatus });
+				}
+				this.jobsByCountriesAndCitiesStatus = { ...this.jobsByCountriesAndCitiesStatus };
+
+				this.dropdownStageTemplates.forEach(stageTemplateInput => {
+					this[stageTemplateInput].options = this.allData?.template_list?.docs?.map((stages: any) => {
+						return {
+							_id: stages?._id,
+							option: stages?.translations?.[this.currentLang]?.name,
+						};
+					});
+					this[stageTemplateInput] = { ...this[stageTemplateInput] };
+				});
+
+				this.jobDetails = [
+					{
+						description: 'dashboard.total_no_of_requested_jobs',
+						total: this.allData?.total_number_of_requisitions,
+						icon: 'ri-arrow-right-line',
+						status: DASHBOARD_JOB_STATUS.REQUESTED,
+					},
+					{
+						description: 'dashboard.total_no_of_successful',
+						total: this.allData?.total_number_of_successful,
+						icon: 'ri-checkbox-circle-line',
+						status: DASHBOARD_JOB_STATUS.SUCCESSFUL,
+					},
+					{
+						description: 'dashboard.total_no_of_published',
+						total: this.allData?.total_published_jobs,
+						icon: 'ri-check-double-line',
+						status: DASHBOARD_JOB_STATUS.PUBLISHED,
+					},
+					{
+						description: 'dashboard.total_no_of_balance',
+						total: this.allData?.total_number_of_balance,
+						icon: 'ri-checkbox-blank-circle-fill',
+						status: DASHBOARD_JOB_STATUS.BALANCE,
+					},
+					{
+						description: 'dashboard.total_no_of_on_hold',
+						total: this.allData?.total_on_hold_count,
+						icon: 'ri-file-shield-line',
+						status: DASHBOARD_JOB_STATUS.HOLD,
+					},
+					{
+						description: 'dashboard.total_no_of_cancelled',
+						total: this.allData?.cancelled_job,
+						icon: 'ri-close-circle-fill',
+						status: DASHBOARD_JOB_STATUS.CANCELED,
+					},
+					{
+						description: 'dashboard.total_no_of_transfer',
+						total: this.allData?.total_number_of_transfer,
+						icon: 'ri-send-plane-fill',
+						status: DASHBOARD_JOB_STATUS.TRANSFER,
+					},
+					{
+						description: 'dashboard.total_no_of_sourcing',
+						total: this.allData?.total_number_of_sourcing,
+						icon: 'ri-list-check-3',
+						status: DASHBOARD_JOB_STATUS.SOURCING,
+					},
+					{
+						description: 'dashboard.total_number_of_open_vacancies',
+						total: this.allData?.total_number_of_vacancies,
+						icon: 'ri-briefcase-fill',
+						status: DASHBOARD_JOB_STATUS.PUBLISHED_ACTIVE,
+					},
+				];
+
+				this.applicationsStats = [
+					{ name: 'dashboard.by_country', path: this.allData?.percentages?.applications?.country },
+					{ name: 'dashboard.by_city', path: this.allData?.percentages?.applications?.city },
+					{ name: 'dashboard.by_nationality', path: this.allData?.percentages?.applications?.nationality },
+					{ name: 'dashboard.by_age_groups', path: this.allData?.percentages?.applications?.age_group },
+					{
+						name: 'dashboard.by_education_backgrounds',
+						path: this.allData?.percentages?.applications?.education,
+					},
+				];
+
+				this.allData.common_keywords = this.allData?.search?.common_keywords?.docs?.map((item: any) => {
+					return { name: item._id, percentage: (item.count / this.allData.search.total_searches).toFixed(2) };
+				});
+
+				this.paginationService.setPagination(
+					this.paginationService.pagination.page,
+					this.allData.latest_activities?.totalDocs,
+					this.allData.latest_activities?.limit,
+				);
+			});
+	}
+
+	handleJobStatus({ jobStatus }: { jobStatus: string }) {
+		this.jobsByCountriesAndCitiesStatus = {
+			...this.jobsByCountriesAndCitiesStatus,
+			config: {
+				...this.jobsByCountriesAndCitiesStatus.config,
+				isDisabled: !!jobStatus,
+			},
+		};
+		this.formGroup.patchValue({ jobs_by_country_status: jobStatus });
+	}
+
+	handelFilterButton() {
+		this.isFilterOpen = true;
+		if (!this.isFilterLoaded) {
+			this.getDashboardSchema();
+			this.isFilterLoaded = true;
+		}
+	}
+
+	getDashboardSchema(): void {
+		this.dashboardSchema = getDashboardSchema({
+			isByUserDisabled:
+				this.isHiringManager &&
+				!this.currentUserService.isSuperAdmin() &&
+				!this.dashboardShowMyJobs &&
+				!this.showMyJobsPermission,
+			isOrgStructureDisabled: !this.dashboardShowMyJobs && !this.isHiringManager && !this.showMyJobsPermission,
+		});
+	}
+
+	getOrgStructure({ orgStructureId }: { orgStructureId: string }): void {
+		if (!orgStructureId) {
+			this.orgStructureLevelSchemas = [];
+			return;
+		}
+		this.orgStructureService.getItem(orgStructureId).subscribe(
+			orgStructure => {
+				this.selectedOrgStructure = orgStructure;
+				if (orgStructure.levels.length) {
+					this.generateOrgStructuresLevels();
+				}
+			},
+			() => {
+				this.orgStructureLevelSchemas = [];
+			},
+		);
+	}
+
+	generateOrgStructuresLevels(): void {
+		const params = this.route.snapshot.queryParams;
+		const levelInputs: DynamicInput[] = [];
+		const levelSwitchInputs: DynamicInput[] = [];
+		let isParentLevelHasValue = false;
+		const orgStructureUnitKeys: string[] = [];
+		const selectedLevelKeys: string[] = [];
+		this.selectedOrgStructure?.levels.forEach((level, index) => {
+			orgStructureUnitKeys.push(`org_structure_units_l${index}`);
+			selectedLevelKeys.push(`selected_level_${level._id}`);
+		});
+		this.selectedOrgStructure?.levels.forEach((level, index) => {
+			const orgStructureUnitKey = `org_structure_units_l${index}`;
+			const selectedLevelKey = `selected_level_${level._id}`;
+			const currentLevelValue = params[orgStructureUnitKey];
+			const canShowCurrentLevelOptions = index === 0 || isParentLevelHasValue;
+			const selectedParentLevelUintId = levelInputs?.[index - 1]?.answer?.[0];
+			const orgStructureUnitOptions: Option[] = canShowCurrentLevelOptions
+				? level.units
+						.filter(unit => unit.parent === selectedParentLevelUintId)
+						.map(unit => ({ _id: unit._id || '', option: unit.name || '', label: unit.name || '' }))
+				: [];
+			const schema: DynamicInput = {
+				config: { hideTopLabel: true, isFilterField: true },
+				key: orgStructureUnitKey,
+				label: level.name,
+				searchable: true,
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+				options: orgStructureUnitOptions,
+				answer: canShowCurrentLevelOptions && currentLevelValue ? [currentLevelValue] : [],
+				schemaConfig: {
+					affectedFiltersToReset: [...orgStructureUnitKeys.slice(index + 1), ...selectedLevelKeys],
+					checkAffectedFiltersToResetOnSubmit: true,
+				},
+			};
+
+			const levelSwitchInput: DynamicInput = {
+				key: selectedLevelKey,
+				label: '',
+				value: params[selectedLevelKey] === 'true',
+				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				config: {
+					hideTopLabel: true,
+					isSwitch: true,
+					switchSize: 'sm',
+				},
+				answer: [],
+			};
+			isParentLevelHasValue = canShowCurrentLevelOptions && currentLevelValue;
+			levelInputs.push(schema);
+			levelSwitchInputs.push(levelSwitchInput);
+		});
+		this.orgStructureLevelSchemas = levelInputs;
+		this.orgStructureLevelSwitchSchemas = levelSwitchInputs;
+	}
+
+	sectionsFilterApiTemplate({
+		sectionKey,
+		apiPath,
+		wantedKey,
+	}: {
+		sectionKey: string;
+		apiPath: string;
+		wantedKey?: string;
+	}): void {
+		this.generateSectionsParams();
+		this.dashboardV2Service.templateApi(
+			apiPath,
+			objectWithoutNullableDataV2(this.getSectionParams({ sectionKey })),
+			wantedKey,
+		);
+	}
+
+	showComponentTemplate(data: { dependentInput: DynamicInput; equalValueToHide: string[] }): boolean {
+		return data.equalValueToHide.includes(this.formGroup?.value?.[data.dependentInput.key]);
+	}
+
+	getSectionParams({ sectionKey }: { sectionKey?: string }): { [key: string]: string | string[] } {
+		return { ...this.route.snapshot.queryParams, ...((sectionKey && this.sectionsParams[sectionKey]) || {}) };
+	}
+
+	openDashboardModal(status: string): void {
+		if (status === DASHBOARD_JOB_STATUS.TRANSFER) {
+			this.modal = this.dashboardV2Service.openJobApplicationsModal('dashboard.' + status + '_applications');
+			this.initApplications();
+			return;
+		}
+		this.modal = this.dashboardV2Service.openJobDetailsModal(status);
+		this.initJobDetails(status);
+	}
+
+	initApplications(): void {
+		this.modal.componentInstance.path = apiPaths.dashboard.exportApplicationsDetailsToExcel;
+		this.modal.componentInstance.paramInput = { internal: true, searchInput: 'email' };
+		this.modal.componentInstance.dashboardFilterQueryString = this.route.snapshot.queryParams;
+		this.loadApplications({ params: { internal: true } });
+		this.modal.componentInstance.pageChanged.subscribe((event: [number, string]) => {
+			this.loadApplications({ params: { page: event?.[0] || 1, email: event?.[1] || '', internal: true } });
+		});
+		this.modal.componentInstance.searchChanged.subscribe((search: string) => {
+			this.loadApplications({ params: { page: 1, email: search, internal: true } });
+		});
+	}
+
+	loadApplications({
+		params,
+		withCurrentHiringStatusParams,
+	}: {
+		params: {
+			stage?: string;
+			page?: number;
+			email?: string;
+			internal?: boolean;
+		};
+		withCurrentHiringStatusParams?: boolean;
+	}): void {
+		this.modal.componentInstance.loading = true;
+		this.dashboardV2Service
+			.getApplicationsDetails({
+				...objectWithoutNullableDataV2({
+					...params,
+					...(withCurrentHiringStatusParams && { ...this.sectionsParams.currentHiringStatusParams }),
+				}),
+				...this.route.snapshot.queryParams,
+			})
+			.subscribe(
+				(data: ElasticResponse) => {
+					if (this.modal) {
+						this.modal.componentInstance.rows = this.dashboardV2Service.mapApplicationsToDashboardColumns(
+							data,
+						);
+						this.pagination.page = params.page || 1;
+						this.pagination.collectionSize = data.hits.total.value;
+						this.pagination.pageSize = 10;
+						this.modal.componentInstance.pagination = this.pagination;
+						this.modal.componentInstance.loading = false;
+					}
+				},
+				() => {
+					this.modal.componentInstance.loading = false;
+				},
+			);
+	}
+
+	initJobDetails(status: string): void {
+		this.modal.componentInstance.path = apiPaths.dashboard.exportJobPostDetailsToExcel.replace('{status}', status);
+		this.modal.componentInstance.paramInput = { searchInput: 'name' };
+		this.modal.componentInstance.dashboardFilterQueryString = this.route.snapshot.queryParams;
+		this.loadJobsDetails(status);
+		this.modal.componentInstance.pageChanged.subscribe((event: [number, string]) => {
+			const [page, name] = event;
+			this.loadJobsDetails(status, { page, name });
+		});
+		this.modal.componentInstance.searchChanged.subscribe((search: string) => {
+			this.loadJobsDetails(status, { page: 1, name: search });
+		});
+	}
+
+	loadJobsDetails(status: string, params: { page?: number; name?: string } = {}): void {
+		this.modal.componentInstance.loading = true;
+		this.dashboardV2Service
+			.getJobsDetails(status, { ...objectWithoutNullableDataV2(params), ...this.route.snapshot.queryParams })
+			.subscribe(
+				(elastic: ElasticResponse) => {
+					if (this.modal) {
+						this.modal.componentInstance.rows = this.dashboardV2Service.mapJobsDetailsToDashboardColumns(
+							elastic,
+						);
+						this.pagination.page = params?.page || 1;
+						this.pagination.collectionSize = elastic?.hits?.total?.value;
+						this.pagination.pageSize = 10;
+						this.modal.componentInstance.pagination = this.pagination;
+						this.modal.componentInstance.loading = false;
+					}
+				},
+				() => {
+					this.modal.componentInstance.loading = false;
+				},
+			);
+	}
+
+	openOffersDetailsModal({ isRejectedOfferType = true }: { isRejectedOfferType?: boolean }): void {
+		isRejectedOfferType;
+		this.modal = this.dashboardV2Service.openOffersModal({ isRejectedOfferType });
+		this.modal.componentInstance.dashboardFilterQueryString = this.route.snapshot.queryParams;
+		this.modal.componentInstance.isShowSearchInput = false;
+		this.loadOffers({ page: 1 }, isRejectedOfferType);
+		this.modal.componentInstance.searchButtonClicked.subscribe(
+			({
+				job_title,
+				rejection_date_from,
+				rejection_date_to,
+				acceptance_date_from,
+				acceptance_date_to,
+				page,
+				active,
+			}: {
+				job_title: string;
+				rejection_date_from?: { [key in string]: number };
+				rejection_date_to?: { [key in string]: number };
+				acceptance_date_from?: { [key in string]: number };
+				acceptance_date_to?: { [key in string]: number };
+				page: number;
+				active: boolean;
+			}) => {
+				const params = {
+					job_title,
+					page,
+					active,
+					...(rejection_date_from?.day && {
+						rejection_date_from: yearMonthDay(rejection_date_from),
+					}),
+					...(rejection_date_to?.day && { rejection_date_to: yearMonthDay(rejection_date_to) }),
+					...(acceptance_date_from?.day && { acceptance_date_from: yearMonthDay(acceptance_date_from) }),
+					...(acceptance_date_to?.day && { acceptance_date_to: yearMonthDay(acceptance_date_to) }),
+				};
+				this.loadOffers(objectWithoutNullableDataV2(params), isRejectedOfferType);
+			},
+		);
+	}
+
+	loadOffers(params: { page?: number; job_title?: string }, isRejectedOfferType: boolean): void {
+		this.modal.componentInstance.loading = true;
+		this.dashboardV2Service
+			.getOffersData({ params, ...this.route.snapshot.queryParams }, isRejectedOfferType)
+			.subscribe(
+				data => {
+					if (this.modal) {
+						this.modal.componentInstance.rows = this.dashboardV2Service.mapOffersDetailsToDashboardColumns(
+							data,
+							isRejectedOfferType,
+						);
+						this.pagination.page = params.page || 1;
+						this.pagination.collectionSize = data.totalDocs;
+						this.pagination.pageSize = 10;
+						this.modal.componentInstance.pagination = this.pagination;
+						this.modal.componentInstance.loading = false;
+					}
+				},
+				() => {
+					this.modal.componentInstance.loading = false;
+				},
+			);
+	}
+
+	exportToExcel(): void {
+		if (this.websiteSettings.stage_templates_enabled) {
+			this.stagesBuilderService
+				.getTemplates({ limit: '1000' })
+				.subscribe((stageTemplateList: StageTemplateList) => {
+					const stageTemplateInput: DynamicInput = {
+						key: 'stage_templates',
+						label: 'man_power_plan.stage_template',
+						type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+						options: stageTemplateList.docs.map((template: StageTemplate) => {
+							return {
+								_id: template._id || '',
+								option: template.name,
+							};
+						}),
+						config: {
+							multiple: true,
+							closeOnSelect: false,
+						},
+					};
+					const modalReference = this.modalService.open(ModalComponent);
+					modalReference.componentInstance.type = MODAL_TYPES.FORM;
+					modalReference.componentInstance.inputs = [stageTemplateInput];
+					modalReference.componentInstance.header = this.translateService.instant(
+						'man_power_plan.stage_template',
+					);
+					modalReference.componentInstance.confirmationType = 'submit';
+					modalReference.result
+						.then((formValue: { stage_templates: string[] }) => {
+							this.submitExportRequest(formValue.stage_templates);
+						})
+						.catch(() => {});
+				});
+		} else {
+			this.submitExportRequest();
+		}
+	}
+
+	submitExportRequest(stageTemplates?: string[]): void {
+		let params = this.route.snapshot.queryParams;
+		if (stageTemplates?.length) {
+			params = { ...params, stage_templates: stageTemplates };
+		}
+		this.dashboardV2Service
+			.exportToExcel({
+				params,
+				path: apiPaths.dashboard.exportDashboardJobs,
+			})
+			.subscribe(() => {
+				this.toastService.show(this.translateService.instant('dashboard.export_dashboard_to_excel'), {
+					classname: 'bg-success text-light',
+				});
+			});
+	}
+
+	addValuesToArray(data: { selectedArrayKey: string; selectedArrayTagsKey: string; $event: any }): void {
+		if (data.$event.event.id && !this[data.selectedArrayKey][data.$event.event.id]) {
+			this[data.selectedArrayKey][data.$event.event.id] = {
+				key: '',
+				label: data?.$event?.input?.options?.find((item: any) => item._id === data.$event.event.id)?.option,
+				id: data?.$event?.event?.id,
+			};
+			this[data.selectedArrayTagsKey] = this.Object.values(this[data.selectedArrayKey]);
+		}
+	}
+
+	removeValueFromArray(data: { selectedArrayKey: string; selectedArrayTagsKey: string; $event: any }): void {
+		delete this[data.selectedArrayKey][data.$event.id];
+		this[data.selectedArrayTagsKey] = this.Object.values(this[data.selectedArrayKey]);
+	}
+
+	compareButtonClicked(): void {
+		this.dashboardV2Service.templateApi(
+			apiPaths.dashboard.recruitmentConversions,
+			{
+				job_posts: Object.keys(this.selectedJobs),
+				recruiters: Object.keys(this.selectedRecruiters),
+				...this.route.snapshot.queryParams,
+				limit: '3',
+			},
+			'recruitment_conversions',
+		);
+		this.generateSectionsParams();
+	}
+
+	resetSearch(): void {
+		this.orgStructureLevelSchemas = [];
+		this.getDataAnalytics(true);
+	}
+
+	searchSubmit(): void {
+		this.getDataAnalytics();
+	}
+
+	generateDataAnalyticsParams({ params }: { params: Params }): Params {
+		const org_structure_units: string[] = [];
+		let org_structure_selected_level = '';
+		for (const param in params) {
+			if (Object.prototype.hasOwnProperty.call(params, param)) {
+				if (param.includes('org_structure_units')) {
+					org_structure_units.push(params[param]);
+					delete params[param];
+				}
+				if (param.includes('selected_level')) {
+					org_structure_selected_level = params[param] === 'true' ? param.replace('selected_level_', '') : '';
+					delete params[param];
+				}
+			}
+		}
+		return {
+			...params,
+			org_structure_units,
+			...(org_structure_selected_level && { org_structure_selected_level }),
+		};
+	}
+
+	getDataAnalytics(reset = false): void {
+		const params = !reset ? { ...this.route.snapshot.queryParams } : {};
+		this.handleJobStatus({ jobStatus: params?.job_status });
+		this.generateSectionsParams();
+		this.dashboardV2Service.prepareApi.call({
+			filterParams: {
+				...this.generateDataAnalyticsParams({ params }),
+			},
+			sectionsParams: this.sectionsParams,
+		});
+		this.lastActivitiesApiCall({});
+	}
+
+	getRecruitersList(event?: { data: { term: string } }): void {
+		this.usersService
+			.getUsersList({ name: event?.data?.term || '', role_key: 'recruiter', status: 'all' })
+			.subscribe((data: UsersList) => {
+				this.recruitmentRecruiter = {
+					...this.recruitmentRecruiter,
+					options: data.docs?.map(recruiter => {
+						return {
+							_id: recruiter._id,
+							option: recruiter.full_name || '',
+						};
+					}),
+				};
+			});
+	}
+
+	getJobstitlesList(event?: { data: { term: string } }): void {
+		this.dashboardV2Service
+			.getJobstitles({
+				term: event?.data?.term || '',
+				has_closed_vacancies: true,
+				has_recruiters: true,
+			})
+			.subscribe(data => {
+				this.recruitmentJobs = {
+					...this.recruitmentJobs,
+					options: data.docs?.map(item => {
+						return {
+							_id: item._id,
+							option: item?.translations?.[this.currentLang]?.title || item?.basic_details?.title,
+						};
+					}),
+				};
+			});
+	}
+
+	selectedLastActivitiesChange(): void {
+		this.paginationService.setPagination(1);
+		this.lastActivitiesPage = 1;
+		this.lastActivitiesApiCall({});
+	}
+
+	lastActivitiesApiCall({ params }: { params?: { [key in string]: string | number } }) {
+		this.dashboardV2Service.templateApi(
+			apiPaths.dashboard.lastActivities,
+			{
+				...params,
+				activity_days_limit: this.formGroup.getRawValue().activity_days_limit || '1',
+				...this.route.snapshot.queryParams,
+			},
+			'latest_activities',
+		);
+	}
+
+	changePage(page: number): void {
+		this.lastActivitiesPage = page;
+		this.lastActivitiesApiCall({ params: { ...(page && { page }) } });
+	}
+
+	generateSectionsParams(): void {
+		const {
+			vacancy_analysis_type,
+			vacancy_analysis_year,
+			jobsByCountriesAndCitiesFilter,
+			jobs_by_country_year,
+			jobs_by_country_from,
+			jobs_by_country_to,
+			jobs_by_country_status,
+			time_frame,
+			year,
+			custom_from,
+			custom_to,
+			hiring_status_stage_template,
+			funnel_analytics_stage_template,
+		} = this.formGroup.getRawValue();
+		const customFrom = yearMonthDay(custom_from);
+		const customTo = yearMonthDay(custom_to);
+		const jobsByCountryFrom = yearMonthDay(jobs_by_country_from);
+		const jobsByCountryTo = yearMonthDay(jobs_by_country_to);
+
+		this.sectionsParams = {
+			jobsVsApplicationsParams: {
+				time_frame: time_frame || 'all_time',
+				...(['yearly', 'quarterly'].some(type => type === time_frame) && { year }),
+				...(time_frame === 'custom' && {
+					...(customFrom && { custom_from: customFrom }),
+					...(customTo && { custom_to: customTo }),
+				}),
+			},
+			jobsByCountriesAndCities: {
+				...(jobsByCountriesAndCitiesFilter === 'yearly' && jobs_by_country_year && { jobs_by_country_year }),
+				...(jobsByCountriesAndCitiesFilter === 'custom' &&
+					jobsByCountryFrom && { jobs_by_country_from: jobsByCountryFrom }),
+				...(jobsByCountriesAndCitiesFilter === 'custom' &&
+					jobsByCountryTo && { jobs_by_country_to: jobsByCountryTo }),
+				...(jobs_by_country_status && { jobs_by_country_status }),
+			},
+			vacancyAnalysisParams: {
+				vacancy_analysis_type: vacancy_analysis_type || 'country',
+				...(vacancy_analysis_year && { vacancy_analysis_year }),
+			},
+			currentHiringStatusParams: {
+				...(hiring_status_stage_template && { hiring_status_stage_template }),
+			},
+			funnelAnalytics: {
+				...(funnel_analytics_stage_template && { funnel_analytics_stage_template }),
+			},
+			recruitmentConversions: {
+				job_posts: Object.keys(this.selectedJobs),
+				recruiters: Object.keys(this.selectedRecruiters),
+			},
+		};
+	}
+	openApplicationsModal(stage: any): void {
+		this.modal = this.dashboardV2Service.openJobApplicationsModal(stage?.value?.buckets[0]?.key as string);
+		this.modal.componentInstance.dashboardFilterQueryString = this.route.snapshot.queryParams;
+		this.modal.componentInstance.path = apiPaths.dashboard.exportApplicationsDetailsToExcel;
+		this.modal.componentInstance.paramInput = { stage: stage.key as string, searchInput: 'email' };
+		this.modal.componentInstance.pagination = this.pagination;
+		this.modal.componentInstance.defaultParams = { ...this.sectionsParams.currentHiringStatusParams };
+		this.loadApplications({ params: { stage: stage.key as string }, withCurrentHiringStatusParams: true });
+		this.modal.componentInstance.pageChanged.subscribe((event: [number, string]) => {
+			this.loadApplications({
+				params: { stage: stage.key as string, page: event?.[0] || 1, email: event?.[1] || '' },
+				withCurrentHiringStatusParams: true,
+			});
+		});
+		this.modal.componentInstance.searchChanged.subscribe((search: string) => {
+			this.loadApplications({
+				params: { stage: stage.key as string, page: 1, email: search },
+				withCurrentHiringStatusParams: true,
+			});
+		});
+	}
+
+	isShowLevelCheckbox({ isLastItem, index }: { isLastItem: boolean; index: number }): boolean {
+		return !!(
+			!isLastItem &&
+			this.orgStructureLevelSchemas[index]?.answer?.length &&
+			!this.orgStructureLevelSchemas[index + 1]?.answer?.length
+		);
+	}
+
+	ngOnDestroy() {
+		this.dashboardV2Service.destroyApiCall();
+		this.allDataSubscription?.unsubscribe();
+	}
+}

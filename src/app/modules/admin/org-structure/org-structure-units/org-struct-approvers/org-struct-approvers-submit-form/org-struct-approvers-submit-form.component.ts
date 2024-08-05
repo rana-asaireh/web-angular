@@ -11,7 +11,6 @@ import { User } from '@shared/models/user.model';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { UsersService } from 'src/app/modules/admin/users/services/users.service';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-org-struct-approvers-submit-form',
@@ -20,7 +19,7 @@ import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 })
 export class OrgUnitExtraApproversFormComponent implements OnInit {
 	formGroup: FormGroup = new FormGroup({});
-	@Output() formSubmitted = new EventEmitter<any>();
+	@Output() approversUpdated = new EventEmitter<any>();
 	@Input() currentFinalApprovers: FinalApprovers[] = [];
 	adminOptions: DropDownValue[] = [];
 	selectedUsers: string[] = [];
@@ -32,7 +31,7 @@ export class OrgUnitExtraApproversFormComponent implements OnInit {
 			required: true,
 		},
 		config: {
-			isReadOnly: true,
+			isDisabled: true,
 		},
 	});
 
@@ -131,6 +130,7 @@ export class OrgUnitExtraApproversFormComponent implements OnInit {
 			this.adminsDropdown.options.length,
 			...this.adminOptions.filter(option => !this.selectedUsers.includes(option?.key)),
 		);
+		this.updateApprovers();
 	}
 
 	get levels(): FormArray {
@@ -153,7 +153,6 @@ export class OrgUnitExtraApproversFormComponent implements OnInit {
 			this.formGroup.controls.approverLevelsCounter.patchValue(this.levels.length);
 			this.toastService.show(this.translateService.instant('settings.org_structure.no_approvers'), {
 				classname: 'bg-danger text-light',
-				delay: TOAST_DEFAULT_DELAY,
 			});
 		}
 	}
@@ -164,10 +163,10 @@ export class OrgUnitExtraApproversFormComponent implements OnInit {
 		this.levels.removeAt(this.levels.length - 1);
 	}
 
-	onSubmit(): void {
+	updateApprovers(): void {
 		this.formGroup.value.currentFinalApprovers.forEach((level: { order: number }, index: number) => {
 			level.order = index + 1;
 		});
-		this.formSubmitted.emit(this.formGroup.controls.currentFinalApprovers.value);
+		this.approversUpdated.emit(this.formGroup.controls.currentFinalApprovers.value);
 	}
 }

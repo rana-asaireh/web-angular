@@ -4,7 +4,7 @@ import { Location } from '@angular/common';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
-import { REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { REDIRECT_AFTER_TIME } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-submit-salary-benefits',
@@ -46,7 +46,6 @@ export class SubmitSalaryBenefitsComponent implements OnInit {
 						this.translate.instant('settings.offer_settings.new_benefit_created_successfully'),
 						{
 							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
 						},
 					);
 
@@ -66,7 +65,6 @@ export class SubmitSalaryBenefitsComponent implements OnInit {
 						this.translate.instant('settings.offer_settings.benefit_updated_successfully'),
 						{
 							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
 						},
 					);
 

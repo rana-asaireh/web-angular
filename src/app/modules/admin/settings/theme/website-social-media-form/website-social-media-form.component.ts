@@ -22,22 +22,27 @@ export class WebsiteSocialMediaFormComponent implements OnInit, OnChanges {
 	sharingImage: InputBase<string> = new FileUpload({
 		key: 'default_social_sharing_image',
 		label: 'settings.website_social_media.sharing_image',
+		subLabel: 'settings.theme.upload_square_photo',
 		config: {
 			hideTopLabel: true,
 			accept: 'image/*',
 			extensions: IMAGE_EXTENSIONS,
 			showPreviewContainer: true,
+			fileUploadType: 'with-button',
+			uploadButtonLabel: 'settings.website_social_media.sharing_image_button_label',
 		},
 		validation: { required: true },
 	});
 	siteTitle: InputBase<string> = new TextBox({
 		key: 'main_site_title',
+		placeholder: 'others.enter_v2',
 		value: '',
 		label: 'settings.website_social_media.main_site_title',
 		validation: { required: true },
 	});
 	siteKeywords: InputBase<string> = new Dropdown({
 		key: 'site_keywords',
+		placeholder: 'others.select',
 		label: 'settings.website_social_media.site_keywords',
 		options: [],
 		config: {
@@ -51,6 +56,7 @@ export class WebsiteSocialMediaFormComponent implements OnInit, OnChanges {
 	});
 	siteDescription: InputBase<string> = new TextArea({
 		key: 'site_description',
+		placeholder: 'others.enter_v2',
 		value: '',
 		label: 'settings.website_social_media.site_description',
 		config: {

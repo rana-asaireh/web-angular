@@ -6,16 +6,16 @@ import { PhoneInput } from '@shared/components/form-inputs/components/phone-inpu
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { CountriesAndCitiesService } from '../../admin/dropdown-values/countries-and-cities/countries-and-cities.service';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { AgencyService } from '../services/agency.service';
 import { Agency } from '@shared/models/agency.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { ListService } from '../../admin/dropdown-values/list/list.service';
 import { apiPaths } from '@shared/api-paths';
-import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants/inputs';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
+import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
 	selector: 'hyr-submit-agency-modal',
@@ -25,6 +25,12 @@ import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 export class SubmitAgencyModalComponent implements OnInit {
 	@Input() agency!: Agency;
 	@Input() websiteSettings!: WebsiteSettings;
+	modalSchema: ModalWrapper = {
+		submitLabel: 'others.add',
+		size: 'lg',
+		isSubmitButtonShown: true,
+	};
+	isSubmitButtonDisabled = false;
 	formGroup!: FormGroup;
 	name: InputBase<string> = new TextBox({
 		key: 'name',
@@ -97,23 +103,30 @@ export class SubmitAgencyModalComponent implements OnInit {
 	constructor(
 		private countriesAndCitiesService: CountriesAndCitiesService,
 		private inputsGenerator: InputsGeneratorService,
-		public activeModal: NgbActiveModal,
 		private agencyService: AgencyService,
 		private ref: ChangeDetectorRef,
 		private listService: ListService,
-		private toastService: ToastService,
 		private translateService: TranslateService,
+		private modal: NgbActiveModal,
 	) {}
 
 	ngOnInit(): void {
 		this.getCountriesList();
 		if (this.agency) {
 			this.action = 'update';
+			this.modalSchema.title = 'settings.dropdown_values.update';
+			this.modalSchema.submitLabel = 'others.update';
 			this.fillFormValues();
 			if (this.email.config) {
-				this.email.config.isReadOnly = true;
+				this.email.config.isDisabled = true;
 			}
 		} else {
+			this.modalSchema.title = this.translateService.instant(
+				'settings.dropdown_values.create_new_dropdown_value',
+				{
+					dropdown_value: this.translateService.instant('agency.agency'),
+				},
+			);
 			this.initializeForm();
 			if (this.websiteSettings) {
 				this.setDefaultValues(this.websiteSettings);
@@ -229,22 +242,32 @@ export class SubmitAgencyModalComponent implements OnInit {
 	}
 
 	createOrUpdateAgency(): void {
+		this.formGroup.markAllAsTouched();
+		if (this.formGroup.valid) {
+			this.isSubmitButtonDisabled = true;
+		}
 		if (this.action === 'create') {
-			this.agencyService.addNewAgency(this.formGroup.value).subscribe(() => {
-				this.toastService.show(this.translateService.instant('agency.agency_added_successfully'), {
-					classname: 'bg-success text-light',
-					delay: TOAST_DEFAULT_DELAY,
-				});
-				this.activeModal.close();
-			});
+			this.agencyService.addNewAgency(this.formGroup.value).subscribe(
+				() => {
+					this.agencyService.modalApiSuccessMessage({
+						message: 'agency.agency_added_successfully',
+						isSubmitButtonDisabled: this.isSubmitButtonDisabled,
+						modalInstance: this.modal,
+					});
+				},
+				() => (this.isSubmitButtonDisabled = false),
+			);
 		} else if (this.agency) {
-			this.agencyService.updateAgency(this.formGroup.value, this.agency._id).subscribe(() => {
-				this.toastService.show(this.translateService.instant('agency.agency_updated_successfully'), {
-					classname: 'bg-success text-light',
-					delay: TOAST_DEFAULT_DELAY,
-				});
-				this.activeModal.close();
-			});
+			this.agencyService.updateAgency(this.formGroup.value, this.agency._id).subscribe(
+				() => {
+					this.agencyService.modalApiSuccessMessage({
+						message: 'agency.agency_updated_successfully',
+						isSubmitButtonDisabled: this.isSubmitButtonDisabled,
+						modalInstance: this.modal,
+					});
+				},
+				() => (this.isSubmitButtonDisabled = false),
+			);
 		}
 	}
 }

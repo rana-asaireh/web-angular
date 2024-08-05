@@ -1,3 +1,4 @@
+import { CreatedBy } from './created-by.model';
 import { PaginatedResponse } from './paginated.model';
 import { JobSeeker } from '@shared/models/applicant';
 export interface Folder {
@@ -7,6 +8,8 @@ export interface Folder {
 	created_at: string;
 	updated_at: string;
 	__v: number;
+	created_by: CreatedBy;
+	updated_by: CreatedBy;
 	deleted?: boolean;
 }
 

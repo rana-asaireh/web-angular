@@ -41,10 +41,17 @@ export class ThemeService {
 		this.themeObservable.next(themeData);
 	}
 
+	setColor(color: string, opacity: number): string {
+		const opacity1 = Math.round(Math.min(Math.max(opacity || 1, 0), 1) * 255);
+		return color + opacity1.toString(16).toUpperCase();
+	}
+
 	applyTheme(themeData: Theme): void {
 		document.documentElement.style.setProperty(COLORS.primary, themeData.primary_color);
 		document.documentElement.style.setProperty(COLORS.secondary, themeData.secondary_color);
 		document.documentElement.style.setProperty(COLORS.headings, themeData.heading_color);
 		document.documentElement.style.setProperty(COLORS.bodyColor, themeData.text_color);
+		document.documentElement.style.setProperty(COLORS.primary100, this.setColor(themeData.primary_color, 0.1));
+		document.documentElement.style.setProperty(COLORS.primary300, this.setColor(themeData.primary_color, 0.3));
 	}
 }

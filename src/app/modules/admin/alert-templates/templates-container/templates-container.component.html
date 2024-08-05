@@ -1,113 +1,155 @@
-<div class="bg-white light-shadow">
-	<header class="page-head text-headings font-weight-bold">
-		{{ 'settings.templates' | translate }}
-	</header>
-	<div class="d-flex justify-content-start mt-3" *ngIf="canResetAllEmailsTemplate">
-		<hyr-button
-			classes="btn-sm btn-primary mt-3 ml-3"
-			(click)="resetAllTemplates()"
-			label="settings.email_templates.reset_all_emails"
+<div class="h-100">
+	<div
+		class="flex-wrap flex-xl-nowrap no-gutters justify-content-between h-100 gap-2 pr-3"
+		[ngClass]="[mode === 'preview' ? 'd-none' : 'd-flex']"
+	>
+		<div class="col-12 col-xl-4 col-xxxl-3">
+			<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false">
+				<ng-template #itemTemplate>
+					<header
+						class="d-flex justify-content-start align-items-center text-heading font-weight-bold fs-20 border-bottom p-3"
+					>
+						{{ 'settings.templates' | translate }}
+					</header>
+					<ul ngbNav #nav="ngbNav" class="nav-tabs mt-3 border-0" *ngIf="isCustomEmailsShown">
+						<li ngbNavItem>
+							<a ngbNavLink class="border-0" (click)="getAlertTemplatesList({ pre_defined: true }, true)">
+								{{ 'settings.email_templates.email_templates' | translate }}
+							</a>
+						</li>
+						<li ngbNavItem>
+							<a
+								ngbNavLink
+								class="border-0"
+								(click)="getAlertTemplatesList({ pre_defined: false }, true)"
+							>
+								{{ 'settings.email_templates.custom_templates' | translate }}
+							</a>
+						</li>
+					</ul>
+					<div class="d-flex justify-content-center py-4" *ngIf="canResetAllEmailsTemplate">
+						<hyr-button
+							class="col-12 w-lg-100"
+							[block]="true"
+							(click)="resetAllTemplates()"
+							label="settings.email_templates.reset_all_emails"
+							type="btn-secondary"
+							icon="ri-loop-left-line"
+							iconPosition="right"
+						>
+						</hyr-button>
+					</div>
+					<hyr-scrollable-container-wrapper>
+						<ng-template #itemTemplate>
+							<hyr-email-templates-side-menu
+								[alertTemplateDetails]="selectedAlertTemplate"
+								[alertTemplateList]="alertTemplatesList"
+								[isCustomTemplates]="isCustomTemplates"
+								[websiteSettings]="websiteSettings"
+								(showEmailClicked)="showAlertTemplate($event)"
+								(deleteEmailClicked)="deleteAlertTemplate($event)"
+							>
+							</hyr-email-templates-side-menu>
+						</ng-template>
+					</hyr-scrollable-container-wrapper>
+				</ng-template>
+			</hyr-primary-card-wrapper>
+		</div>
+		<hyr-primary-card-wrapper
+			[withPadding]="false"
+			[showHeader]="true"
+			*ngIf="selectedAlertTemplate"
+			class="col-12 col-xl-8 col-xxxl-9"
 		>
-		</hyr-button>
-	</div>
-
-	<div class="row no-gutters justify-content-between h-100" [ngClass]="{ 'd-none': mode === 'preview' }">
-		<div class="col-12 col-md-4 col-lg-3 border-right">
-			<ul ngbNav #nav="ngbNav" class="nav-tabs border-bottom mt-3" *ngIf="isCustomEmailsShown">
-				<li ngbNavItem>
-					<a ngbNavLink (click)="getAlertTemplatesList({ pre_defined: true }, true)">
-						{{ 'settings.email_templates.email_templates' | translate }}
-					</a>
-				</li>
-				<li ngbNavItem>
-					<a ngbNavLink (click)="getAlertTemplatesList({ pre_defined: false }, true)">
-						{{ 'settings.email_templates.custom_templates' | translate }}
-					</a>
-				</li>
-			</ul>
-			<div>
-				<hyr-email-templates-side-menu
-					[alertTemplateDetails]="selectedAlertTemplate"
-					[alertTemplateList]="alertTemplatesList"
-					(showEmailClicked)="showAlertTemplate($event)"
-					(deleteEmailClicked)="deleteAlertTemplate($event)"
-					[websiteSettings]="websiteSettings"
-					[isCustomTemplates]="isCustomTemplates"
-				>
-				</hyr-email-templates-side-menu>
-			</div>
-		</div>
-		<div class="col-12 col-md-8 px-0 pt-3 mr-5" *ngIf="selectedAlertTemplate">
-			<div *ngIf="isCustomTemplates" class="d-flex pb-5">
-				<hyr-dynamic-input-painter
-					[inputData]="name"
-					[formGroup]="formGroup"
-					class="col-12 col-md-6 pl-0"
-				></hyr-dynamic-input-painter>
-
-				<hyr-dynamic-input-painter
-					[inputData]="associatedAction"
-					[formGroup]="formGroup"
-					class="col-12 col-md-6"
-				></hyr-dynamic-input-painter>
-			</div>
-
-			<ul ngbNav #nav="ngbNav" class="nav-tabs mb-4 border-bottom">
-				<li ngbNavItem>
-					<a ngbNavLink>
-						{{ 'settings.email_templates.email_templates' | translate }}
-					</a>
-					<ng-template ngbNavContent>
-						<hyr-alerts-center-editor-form
-							[templateData]="selectedAlertTemplate"
-							[isLoading]="isLoading"
-							[dictionaryLanguages]="dictionaryLanguages"
-							[(selectedLanguage)]="selectedLanguage"
-							[canResetTemplate]="canResetAllEmailsTemplate && !isCustomTemplates"
+			<ng-template #headerTemplate>
+				<h5>{{ 'settings.email_templates.template_details' | translate }}</h5>
+			</ng-template>
+			<ng-template #itemTemplate>
+				<div class="px-3 pb-3">
+					<div *ngIf="isCustomTemplates" class="d-flex py-4 border-bottom mx-n3 px-3">
+						<hyr-dynamic-input-painter
+							[inputData]="name"
 							[formGroup]="formGroup"
-							[backgroundColorButton]="primaryColor"
-							(previewEmailClicked)="preview($event)"
-							(formSubmitted)="submitAlertTemplate($event)"
-						>
-						</hyr-alerts-center-editor-form>
-					</ng-template>
-				</li>
-				<li ngbNavItem *ngIf="smsEnabled">
-					<a ngbNavLink>
-						{{ 'settings.sms_templates.sms_templates' | translate }}
-					</a>
-					<ng-template ngbNavContent>
-						<hyr-sms-template-editor-form
-							[(selectedLanguage)]="selectedLanguage"
-							[formGroup]="smsFormGroup"
-							[smsData]="selectedAlertTemplate"
-							[isLoading]="isLoading"
-							(formSubmitted)="submitSmsTemplate($event)"
-						>
-						</hyr-sms-template-editor-form>
-					</ng-template>
-				</li>
-				<li ngbNavItem>
-					<a ngbNavLink>
-						{{ 'settings.notification_templates.notification_templates' | translate }}
-					</a>
-					<ng-template ngbNavContent>
-						<hyr-alerts-center-editor-form
-							[templateData]="selectedAlertTemplate"
-							[(selectedLanguage)]="selectedLanguage"
-							[isLoading]="isLoading"
-							[canResetTemplate]="false"
+							class="col-12 col-md-6 pl-0"
+						></hyr-dynamic-input-painter>
+
+						<hyr-dynamic-input-painter
+							[inputData]="associatedAction"
 							[formGroup]="formGroup"
-							(formSubmitted)="submitAlertTemplate($event, ALERT_TYPE.NOTIFICATION)"
-							[alertType]="ALERT_TYPE.NOTIFICATION"
-							[backgroundColorButton]="primaryColor"
-						>
-						</hyr-alerts-center-editor-form>
-					</ng-template>
-				</li>
-			</ul>
-			<div [ngbNavOutlet]="nav"></div>
-		</div>
+							class="col-12 col-md-6"
+						></hyr-dynamic-input-painter>
+					</div>
+					<ul ngbNav #nav="ngbNav" class="bg-white py-4 px-2 mx-n3 border-bottom">
+						<li ngbNavItem>
+							<a ngbNavLink class="text-heading pl-2">
+								{{ 'settings.email_templates.email_templates' | translate }}
+							</a>
+							<ng-template ngbNavContent>
+								<hyr-alerts-center-editor-form
+									[templateData]="selectedAlertTemplate"
+									[isLoading]="isLoading"
+									[dictionaryLanguages]="dictionaryLanguages"
+									[(selectedLanguage)]="selectedLanguage"
+									[canResetTemplate]="canResetAllEmailsTemplate && !isCustomTemplates"
+									[formGroup]="formGroup"
+									[backgroundColorButton]="primaryColor"
+									(previewEmailClicked)="preview($event)"
+									(formSubmitted)="submitAlertTemplate($event)"
+								>
+								</hyr-alerts-center-editor-form>
+							</ng-template>
+						</li>
+						<li ngbNavItem *ngIf="smsEnabled">
+							<a ngbNavLink class="text-heading">
+								{{ 'settings.sms_templates.sms_templates' | translate }}
+							</a>
+							<ng-template ngbNavContent>
+								<hyr-sms-template-editor-form
+									[(selectedLanguage)]="selectedLanguage"
+									[formGroup]="smsFormGroup"
+									[smsData]="selectedAlertTemplate"
+									[isLoading]="isLoading"
+									[formGroup]="formGroup"
+									(formSubmitted)="submitSmsTemplate($event)"
+								>
+								</hyr-sms-template-editor-form>
+							</ng-template>
+						</li>
+						<li ngbNavItem>
+							<a ngbNavLink class="text-heading">
+								{{ 'settings.notification_templates.notification_templates' | translate }}
+							</a>
+							<ng-template ngbNavContent>
+								<hyr-alerts-center-editor-form
+									[templateData]="selectedAlertTemplate"
+									[(selectedLanguage)]="selectedLanguage"
+									[isLoading]="isLoading"
+									[canResetTemplate]="false"
+									[formGroup]="formGroup"
+									(formSubmitted)="submitAlertTemplate($event, ALERT_TYPE.NOTIFICATION)"
+									[alertType]="ALERT_TYPE.NOTIFICATION"
+									[backgroundColorButton]="primaryColor"
+								>
+								</hyr-alerts-center-editor-form>
+							</ng-template>
+						</li>
+					</ul>
+					<div [ngbNavOutlet]="nav"></div>
+				</div>
+			</ng-template>
+		</hyr-primary-card-wrapper>
+		<hyr-no-results-found
+			[noResultsFound]="
+				!!(
+					!isLoading &&
+					isCustomTemplates &&
+					selectedAlertTemplate &&
+					!this.alertTemplatesList?.custom_email?.length
+				)
+			"
+			label="settings.email_templates.no_templates_found"
+			class="flex-grow-1"
+		></hyr-no-results-found>
 	</div>
 
 	<div *ngIf="mode === 'preview' && selectedAlertTemplateForPreview">

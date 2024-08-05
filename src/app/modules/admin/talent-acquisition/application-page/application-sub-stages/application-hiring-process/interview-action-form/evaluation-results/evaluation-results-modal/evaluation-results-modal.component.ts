@@ -1,9 +1,11 @@
 import { Component, Input } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+import { NUMBER_ROUND_2_DIGITS } from '@shared/constants/general';
 import { Applicant } from '@shared/models/applicant';
 import { Evaluation } from '@shared/models/evaluation.model';
 import { InterviewGETModel, Interviewer } from '@shared/models/interview.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { EvaluationFormService } from 'src/app/modules/admin/evaluation-form/service/evaluation-form.service';
 
 @Component({
@@ -17,6 +19,13 @@ export class EvaluationResultsModalComponent {
 	@Input() jobPost!: JobPostGETModel;
 	@Input() interviewers: Interviewer[] = [];
 	@Input() application!: Applicant;
+	calculatedAverageScore = 0;
+	scoreFullMark = 5;
+	NUMBER_ROUND_2_DIGITS = NUMBER_ROUND_2_DIGITS;
+	modalSchema: ModalWrapper = {
+		title: 'talent_acquisition.evaluation_details',
+		isSubmitButtonShown: false,
+	};
 	@Input() interview?: InterviewGETModel;
 	@Input() showApprovers = false;
 	@Input() isEvaluationFormHistory = false;

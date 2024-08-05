@@ -1,5 +1,12 @@
 {
     "reset_multi_factor_authentication":{
+        "mfa_not_matched_key": "الرمز السري غير متطابق",
+        "new_code_key": "الرمز السري جديد",
+        "confirm_code_key": "تأكيد الرمز السري",
+        "reset_mfa_submit_label": "تغيير المعامل الثنائي",
+        "create_a_new": "إعادة تعريف",
+        "multi_factor_code": "معامل ثنائي جديد",
+        "mfa_code_note_key_new": "الرمز السري يجب أن يكون مختلف عن الرموز السريّة السابقة المستعملة",
         "reset_multi_factor_updated_successfully": "تم اعادة ضبط المصادقة متعددة العوامل"
     }
 }

@@ -28,7 +28,6 @@ import {
 	MAX_FLOAT_LENGTH,
 	TEXT_INPUT_DEFAULT_MIN_MAX,
 } from '@shared/constants/inputs';
-import { NOW } from '@shared/constants/general';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 
 @Component({
@@ -57,6 +56,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 	@Input() disableOnEdit = false;
 	@Input() showPrefix = false;
 	@Input() showNumberOfCharacters = false;
+	@Input() resetOnChangeInputType = true;
 	@Output() inputTypeChanged = new EventEmitter();
 	@Input() showIsSensitiveDataCheckbox = false;
 	@Input() showConfirmationMessageForSensitiveDataCheckbox = true;
@@ -66,9 +66,11 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 	inputBuilderTypes = INPUT_BUILDER_TYPES;
 	textInputMinMax = TEXT_INPUT_DEFAULT_MIN_MAX;
 	document = document;
+
 	inputTypes: InputBase<string> = new Dropdown({
 		key: 'inputTypes',
 		label: 'input_type',
+		placeholder: 'select',
 		value: 'text_input',
 		options: [],
 		validation: {
@@ -80,10 +82,9 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			hideTopLabel: true,
 		},
 	});
-
 	isSensitiveDataCheckbox: InputBase<boolean> = new Checkbox({
 		key: 'is_sensitive_data',
-		label: 'settings.form_builder.sensitive_data',
+		label: 'settings.form_builder.is_sensitive_data',
 		config: {
 			hideTopLabel: true,
 		},
@@ -92,6 +93,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 	dropdownValues: InputBase<string> = new Dropdown({
 		key: 'dropdownValues',
 		label: 'settings.form_builder.dropdown_values',
+		placeholder: 'others.select',
 		options: Object.values(DROPDOWN_VALUES_INPUTS).map((value: string, index: number) => {
 			return {
 				id: index,
@@ -125,7 +127,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 	inputLabel: InputBase<string> = new TextArea({
 		key: 'inputLabel',
 		label: 'settings.form_builder.label',
-		placeholder: 'settings.form_builder.label',
+		placeholder: 'others.enter_v2',
 		validation: {
 			required: true,
 		},
@@ -196,7 +198,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 	inputPlaceHolder: InputBase<string> = new TextBox({
 		key: 'inputPlaceHolder',
 		label: 'settings.form_builder.placeholder',
-		placeholder: 'settings.form_builder.placeholder',
+		placeholder: 'others.enter_v2',
 	});
 	isRequired: InputBase<boolean> = new Checkbox({
 		value: false,
@@ -228,17 +230,23 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		label: 'settings.form_builder.length',
 		config: { hideTopLabel: true },
 	});
+	enableNumberOfCharactersLength: InputBase<boolean> = new Checkbox({
+		value: false,
+		key: 'numberOfCharactersEnabled',
+		label: 'settings.form_builder.max_number_of_characters_v2',
+		config: { hideTopLabel: true },
+	});
 	min: InputBase<number> = new TextBox({
 		value: TEXT_INPUT_DEFAULT_MIN_MAX.min,
 		label: 'others.min',
 		key: 'min',
 		type: 'number',
-		placeholder: 'others.min',
+		placeholder: 'other.enter',
 	});
 	max: InputBase<number> = new TextBox({
 		value: TEXT_INPUT_DEFAULT_MIN_MAX.max,
 		label: 'others.max',
-		placeholder: 'others.max',
+		placeholder: 'others.enter_v2',
 		key: 'max',
 		type: 'number',
 	});
@@ -287,6 +295,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 	minAge: DynamicInput = {
 		key: 'minAge',
 		label: 'settings.form_builder.minimum_age',
+		placeholder: 'others.select',
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 		config: {
 			labelClasses: 'font-weight-bold mx-1',
@@ -302,27 +311,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		label: 'settings.form_builder.pattern',
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 	};
-	choice: InputBase | undefined = undefined;
-	selectedCountryId = '';
-	inputBuilderInputs = INPUT_BUILDER_TYPES;
-	isBirthDate: DynamicInput = {
-		key: 'is_birth_date',
-		label: 'settings.form_builder.is_birth_date',
-		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
-		value: false,
-		config: {
-			labelClasses: 'font-weight-bold mx-1',
-			hideTopLabel: true,
-			isSwitch: true,
-			switchSize: 'sm',
-		},
-	};
-	enableNumberOfCharactersLength: InputBase<boolean> = new Checkbox({
-		value: false,
-		key: 'numberOfCharactersEnabled',
-		label: 'settings.form_builder.max_number_of_characters_v2',
-		config: { hideTopLabel: true },
-	});
+
 	numberOfCharacters: DynamicInput = {
 		key: 'number_of_characters',
 		label: 'settings.form_builder.max_number_of_characters_v2',
@@ -335,6 +324,21 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		key: 'prefix',
 		label: 'settings.form_builder.prefix',
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+	};
+
+	choice: InputBase | undefined = undefined;
+	inputBuilderInputs = INPUT_BUILDER_TYPES;
+	isBirthDate: DynamicInput = {
+		key: 'is_birth_date',
+		label: 'settings.form_builder.is_birth_date',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
 	};
 
 	constructor(
@@ -393,13 +397,14 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		this.choice = new TextArea({
 			key: 'choice',
 			label: 'settings.form_builder.answer_choice',
+			placeholder: 'others.enter_v2',
 			validation: {
 				required: true,
 			},
 			config: {
 				hideTopLabel: true,
 				rows: 1,
-				isReadOnly: this.inputData?.pre_defined && this.inputData?.validations?.isBoolean,
+				isDisabled: this.inputData?.pre_defined && this.inputData?.validations?.isBoolean,
 			},
 		});
 
@@ -430,8 +435,9 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			this.inputLength.value = !!this.inputData.validations?.min || !!this.inputData.validations?.max;
 			this.min.value = this.inputData.validations?.min || TEXT_INPUT_DEFAULT_MIN_MAX.min;
 			this.max.value = this.inputData.validations?.max || TEXT_INPUT_DEFAULT_MIN_MAX.max;
-			this.minDate.value = this.inputData.validations?.min_date === NOW;
-			this.maxDate.value = this.inputData.validations?.max_date === NOW;
+			this.minDate.value = !!this.inputData.validations?.min;
+			this.maxDate.value = !!this.inputData.validations?.max;
+
 			this.inputTypes.value = this.inputData.type || this.availableInputTypes[0];
 			this.inputPlaceHolder.value = this.inputData.placeholder;
 			this.inputLabel.value = this.inputData.label;
@@ -473,14 +479,14 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		this.formGroup.addControl('max', this.inputsGenerator.generateFormControl(this.max));
 		this.formGroup.addControl('withComment', this.inputsGenerator.generateFormControl(this.withComment));
 		this.formGroup.addControl('withCheckbox', this.inputsGenerator.generateFormControl(this.withCheckbox));
+		this.formGroup.addControl(
+			'is_sensitive_data',
+			this.inputsGenerator.generateFormControl(this.isSensitiveDataCheckbox),
+		);
 		this.formGroup.addControl('inputValues', this.fb.array([]));
 		this.formGroup.addControl(
 			'accepted_upload_types',
 			this.inputsGenerator.generateFormControl(this.acceptedUploadTypes),
-		);
-		this.formGroup.addControl(
-			'is_sensitive_data',
-			this.inputsGenerator.generateFormControl(this.isSensitiveDataCheckbox),
 		);
 		// in update case init choices list values
 		this.inputData?.options?.forEach((option: any) => {
@@ -527,21 +533,6 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 				this.inputBuilderInputs.TEXT_INPUT,
 				this.inputBuilderInputs.PHONE,
 			].includes(this.formGroup.getRawValue().inputTypes);
-	}
-
-	updateNumberOfCharactersValidation(): void {
-		if (this.numberOfCharacters.validations) {
-			if (this.formGroup.get('isFloat')?.value) {
-				this.numberOfCharacters.validations.max = MAX_FLOAT_LENGTH;
-				const numberOfCharactersFormControl = this.formGroup.get('number_of_characters');
-				if (numberOfCharactersFormControl?.value > MAX_FLOAT_LENGTH) {
-					numberOfCharactersFormControl?.patchValue(undefined);
-				}
-			} else {
-				this.numberOfCharacters.validations.max = undefined;
-			}
-		}
-		this.numberOfCharacters = { ...this.numberOfCharacters };
 	}
 
 	removeAllControls(): void {
@@ -630,9 +621,24 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 	}
 
 	isFloatUpdated(): void {
-		this.initShowFilterAsInput();
 		this.updateNumberOfCharactersValidation();
+		this.initShowFilterAsInput();
 		this.formGroup.get('prefix')?.patchValue(undefined);
+	}
+
+	updateNumberOfCharactersValidation(): void {
+		if (this.numberOfCharacters.validations) {
+			if (this.formGroup.get('isFloat')?.value) {
+				this.numberOfCharacters.validations.max = MAX_FLOAT_LENGTH;
+				const numberOfCharactersFormControl = this.formGroup.get('number_of_characters');
+				if (numberOfCharactersFormControl?.value > MAX_FLOAT_LENGTH) {
+					numberOfCharactersFormControl?.patchValue(undefined);
+				}
+			} else {
+				this.numberOfCharacters.validations.max = undefined;
+			}
+		}
+		this.numberOfCharacters = { ...this.numberOfCharacters };
 	}
 
 	insertAnswer(): void {
@@ -652,6 +658,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 	removeInputValue(index: number): void {
 		this.inputValues.removeAt(index);
 	}
+
 	resetInputLength(): void {
 		this.min.value = TEXT_INPUT_DEFAULT_MIN_MAX.min;
 		this.max.value = TEXT_INPUT_DEFAULT_MIN_MAX.max;
@@ -689,6 +696,9 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 
 	inputTypesChanged($event: any): void {
 		this.selectedInputTypeValue = $event.id;
+		if (this.resetOnChangeInputType) {
+			this.formGroup.reset({ inputTypes: this.selectedInputTypeValue });
+		}
 		if ($event.id === INPUT_BUILDER_TYPES.DROPDOWN_VALUES) {
 			this.formGroup.addControl('dropdownValues', this.inputsGenerator.generateFormControl(this.dropdownValues));
 		} else if (this.formGroup.contains('dropdownValues')) {

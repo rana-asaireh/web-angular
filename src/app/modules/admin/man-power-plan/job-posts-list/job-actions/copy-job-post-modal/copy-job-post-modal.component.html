@@ -1,19 +1,7 @@
-<div class="modal-header">
-	<h6 class="modal-title w-100 fs-20 font-weight-bold gray-text-600 mb-3 text-center">
-		{{ 'man_power_plan.copy_job' | translate }}
-	</h6>
-</div>
-<div class="modal-body">
-	<form [formGroup]="formGroup" *ngIf="formGroup">
-		<hyr-job-requisition-form [formGroup]="formGroup"></hyr-job-requisition-form>
-	</form>
-</div>
-<div class="modal-footer d-flex justify-content-center">
-	<hyr-button
-		(clicked)="activeModal.dismiss()"
-		type="button"
-		classes="btn-outline-primary"
-		label="others.cancel"
-	></hyr-button>
-	<hyr-button type="button" classes="btn-primary" label="others.ok" (clicked)="submitModal()"></hyr-button>
-</div>
+<hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="submitModal()">
+	<ng-template #itemTemplate>
+		<form [formGroup]="formGroup" *ngIf="formGroup">
+			<hyr-job-requisition-form [formGroup]="formGroup"></hyr-job-requisition-form>
+		</form>
+	</ng-template>
+</hyr-modal-wrapper>

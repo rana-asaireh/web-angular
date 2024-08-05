@@ -1,0 +1,88 @@
+@import 'variables.scss';
+
+@mixin active-state() {
+	background-color: var(--primary);
+	color: white;
+	outline: none;
+}
+
+.active-folder {
+	.folder,
+	.folder-head,
+	.folder-head::after,
+	.folder-head::before {
+		@include active-state;
+	}
+}
+
+.folder {
+	width: 175px;
+	border-left: 2px;
+	border-radius: 0;
+}
+
+.folder-container {
+	&:hover {
+		.folder,
+		.folder-head,
+		.folder-head::after,
+		.folder-head::before {
+			@include active-state;
+		}
+	}
+}
+
+.folder-head {
+	width: 60px;
+	height: 5px;
+	position: relative;
+	background-color: $folder-header;
+	border-top-right-radius: 3px;
+
+	&::before {
+		content: '';
+		clip-path: polygon(75% 0, 100% 100%, 100% 100%, 0 100%, 0 0);
+		position: absolute;
+		top: -6px;
+		left: 0;
+		width: 39px;
+		height: 8px;
+		background: $folder-header;
+		border-top-left-radius: 2px;
+		margin: 0;
+	}
+
+	&::after {
+		content: '';
+		position: absolute;
+		top: -5px;
+		left: 0;
+		width: 1px;
+		height: 8px;
+		background: $folder-header;
+		margin: 0;
+		border-top-left-radius: 1px;
+	}
+}
+
+.folder-name {
+	max-width: 175px;
+}
+
+.folder-btn {
+	background: $white;
+}
+
+:host-context([dir='rtl']) {
+	.folder-head {
+		&::before {
+			transform: rotateY(180deg);
+			left: unset;
+			right: 0;
+		}
+		&::after {
+			left: unset;
+			right: 0;
+		}
+	}
+}

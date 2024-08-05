@@ -1,5 +1,6 @@
 import { DropdownListItem } from './dropdown-list-item.model';
 import { Translation } from '@shared/models/translations.model';
+import { SalaryScaleUnit } from './salary-scale-units.model';
 
 export interface Level {
 	_id: string;
@@ -8,16 +9,6 @@ export interface Level {
 	name: string;
 	order: number;
 	__v: number;
-}
-
-export interface SalaryScaleUnit {
-	_id: string;
-	deleted: boolean;
-	name: string;
-	level: Level;
-	parent: string;
-	__v: number;
-	translations?: Translation;
 }
 
 export interface City extends DropdownListItem {
@@ -57,6 +48,7 @@ export interface CreatedBy {
 	first_name: string;
 	middle_name: string;
 	last_name: string;
+	at?: string;
 }
 
 export interface BenefitItem {
@@ -68,7 +60,7 @@ export interface BenefitItem {
 	city: City;
 	organization_structure: OrganizationStructure;
 	candidate_nationalities: DropdownListItem[];
-	benefits: Benefit[];
+	benefits: Benefit[][];
 	created_by: CreatedBy;
 }
 

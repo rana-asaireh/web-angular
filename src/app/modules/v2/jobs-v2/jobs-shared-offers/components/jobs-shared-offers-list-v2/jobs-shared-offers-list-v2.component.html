@@ -1,0 +1,50 @@
+<div *ngIf="sharedOffersList">
+	<div class="d-flex flex-column">
+		<hyr-page-header-wrapper
+			[canShowSearch]="true"
+			[canShowFilter]="true"
+			[searchInputValue]="searchInputValue"
+			[withDynamicFilter]="false"
+			[searchSchema]="jobsSharedOffersSchema"
+			[websiteSettings]="websiteSettings"
+			(resetSearch)="reset()"
+			class="mb-4"
+		>
+			<ng-template #item>
+				<hyr-button
+					class="align-self-end"
+					label="talent_acquisition.export_to_excel"
+					icon="ri-file-excel-2-fill fs-20"
+					size="btn-lg"
+					class="w-lg-100"
+					[block]="true"
+					(clicked)="exportExcel()"
+					type="btn-outline-primary"
+				></hyr-button> </ng-template
+		></hyr-page-header-wrapper>
+		<hyr-jobs-shared-offers-group-v2
+			[sharedOffers]="sharedOffers"
+			[websiteSettings]="websiteSettings"
+			(offerUpdated)="offerUpdated()"
+			[isSharedWithCandidate]="isSharedWithCandidate"
+			*ngFor="let sharedOffers of sharedOffersList.docs; let i = index"
+		></hyr-jobs-shared-offers-group-v2>
+	</div>
+
+	<div class="w-100">
+		<hyr-pagination
+			(valueChange)="changePage($event)"
+			[page]="paginationService.pagination.page"
+			[collectionSize]="paginationService.pagination.collectionSize"
+			[pageSize]="paginationService.pagination.pageSize"
+			class="d-flex align-items-end justify-content-end flex-fill text-capitalize"
+		></hyr-pagination>
+	</div>
+</div>
+
+<hyr-no-results-found
+	label="talent_acquisition.no_shared_Offers"
+	[icon]="{ size: 'fs-30', name: 'description' }"
+	[noResultsFound]="!sharedOffersList || !sharedOffersList.docs.length"
+	wraperClasses="min-vh-100"
+></hyr-no-results-found>

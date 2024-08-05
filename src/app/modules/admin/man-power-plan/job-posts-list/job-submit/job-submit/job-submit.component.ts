@@ -3,7 +3,6 @@ import { Component, Input, OnDestroy, OnInit } from '@angular/core';
 import { FormGroup, Validators } from '@angular/forms';
 import { OrgStructure } from '@shared/models/org-structure';
 import { AdminsList } from '@shared/models/admin.model';
-import { ScaleLevel } from '@shared/models/salary-scale';
 import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { JobPostListService } from '../../job-post-list.service';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -13,11 +12,11 @@ import { SalaryScaleService } from '../../../../offer-settings/salary-scale/serv
 import { TranslateService } from '@ngx-translate/core';
 import { combineLatest, Observable } from 'rxjs';
 import {
+	FieldsTranslations,
 	HiringManager,
 	JobPost,
-	UnitApprover,
 	JobPostGETModel,
-	FieldsTranslations,
+	UnitApprover,
 } from '@shared/models/job-post.model';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
@@ -26,10 +25,11 @@ import { JobPostSubmitService } from '../job-post-submit.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { JobExtraFieldsService } from 'src/app/modules/admin/job-extra-fields/service/job-extra-fields.service';
-import { JobExtraFieldInput, JobExtraFields } from '@shared/models/job-extra-fields.model';
+import { JobExtraFieldInput, JobExtraFieldsList } from '@shared/models/job-extra-fields.model';
 import { yearMonthDay } from '@shared/utilities/dates';
 import {
 	INACTIVE_INVIEWS_ACCOUNT,
+	FIELD_CUSTOMIZATION_TYPES,
 	JOB_SUGGESTION_ACTION,
 	REDIRECT_AFTER_TIME,
 	TOAST_DEFAULT_DELAY,
@@ -53,6 +53,10 @@ import {
 } from '@shared/models/inviews.model';
 import { InviewsService } from '@v2/inviews/services/inviews.service';
 import { HttpErrorResponse } from '@angular/common/http';
+import { MainNavMenuService } from '@shared/components/hyr-ui/components/main-nav-menu/main-nav-menu.service';
+import { removeAlpha } from '@shared/utilities/url';
+import { TechnicalSettingsService } from '../../../../../technical-settings/services/technical-settings.service';
+import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
 
 @Component({
 	selector: 'hyr-job-submit',
@@ -72,7 +76,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 	admins: AdminsList | null = null;
 	recruitersList: AdminsList | null = null;
 	hiringManagersList: AdminsList | null = null;
-	salaryScaleLevels: ScaleLevel[] = [];
+	salaryScaleLevels: SalaryScaleLevel[] = [];
 	nominatedCandidatesCVsUploaded: boolean[] = [];
 	nominatedCandidatesEmailsUnique: boolean[] = [];
 	jobHiringManagers: HiringManager[] | undefined;
@@ -82,7 +86,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 	numberOfApplications = 0;
 	fixedStages: string[] = [];
 	jobExtraFields: JobExtraFieldInput[];
-	hiringManagerComment?: string;
+	isHiringManagerComment?: boolean;
 	hideSaveButton = false;
 	isPublish = false;
 	canEditOnPublish = true;
@@ -100,6 +104,10 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 	isInviewsExpired = false;
 	isInviewsSuspended = false;
 	isInviewsInActive = false;
+	extraFieldsLimit = 100;
+	visibilityFormStatusType?: string;
+	visibilityFormStatus: { [key: string]: boolean } = {};
+	haveOtherThanBasicKeys = false;
 	languagesKnownData: LanguageWithLevel[] | undefined;
 
 	constructor(
@@ -121,11 +129,14 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 		private dictionaryLanguagesService: DictionaryLanguagesService,
 		private localStorageService: LocalStorageService,
 		private inviewsService: InviewsService,
+		public mainNavService: MainNavMenuService,
+		private technicalSettingsService: TechnicalSettingsService,
 	) {
 		this.jobExtraFields = [];
 	}
 
 	ngOnInit(): void {
+		this.mainNavService.hideSlider = true;
 		this.getDictionaryDefaultLanguage();
 		this.jobPostSubmitService.initPermissions();
 		this.isCopy = this.activatedRoute?.snapshot?.queryParams?.requisition_type;
@@ -179,80 +190,54 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 
 	loadData(): void {
 		this.isLoading = true;
+
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		combineLatest([
 			this.orgStructureService.getCurrentUserOrgStructures({ deleted: false }),
 			this.orgStructureUnitsService.getAdmins({ status: 'active' }),
 			// here we need to load salary scale levels
 			this.salaryScaleService.getSalaryScaleLevels(),
-			this.jobExtraFieldsService.getAll({ limit: 100 }),
+			this.jobExtraFieldsService.getAll({ limit: this.extraFieldsLimit }),
 		]).subscribe(
-			([currentUserOrgStructures, admins, salaryScaleStructure, jobExtraFields]) => {
+			([currentUserOrgStructures, admins, salaryScaleStructure, jobExtraFieldsList]) => {
 				this.orgStructureList = currentUserOrgStructures.docs;
 				this.admins = admins;
 				// if id passed, then we are editing job post
 				this.salaryScaleLevels = salaryScaleStructure;
 				if (!this.id) {
 					this.isLoading = false;
+					this.loadJobTemplateFields({ jobExtraFieldsList: undefined });
 					return;
 				}
 				// here we need to load job post data
 				this.jobPostSubmitService.getJobPost(this.id).subscribe(
 					(response: JobPostGETModel) => {
 						this.jobPost = response;
-						this.translations = response.translations || {};
-						this.isFullDetails =
-							!!response.extra_details || this.activatedRoute?.snapshot?.queryParams?.publish === 'true';
-						this.orgStructureService.getItem(response.basic_details.org_structure._id, true).subscribe(
-							(orgStructure: OrgStructure) => {
-								const orgExists = this.orgStructureList.some(org => org._id === orgStructure._id);
-								if (!orgExists) {
-									this.orgStructureList = [orgStructure, ...this.orgStructureList];
-								}
-								const websiteSettings = this.websiteSettingsService.getWebsiteSettings();
-								this.isDisabled = !!(
-									this.currentUserService.isHiringManager() &&
-									!this.currentUserService.isSuperAdmin() &&
-									!this.currentUserService.isSiteEmployer() &&
-									!this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE) &&
-									(!websiteSettings?.edit_job_on_request ||
-										this.jobPost?.latest_status?.status?.name?.includes('Published')) &&
-									this.suggestedJob === JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION &&
-									((this.jobPostSubmitService.isEditOnBudgetedVacancies &&
-										!this.currentUserService.isRecruiter()) ||
-										this.requestJob ||
-										(!this.isPublish && this.jobPost?.latest_status))
-								);
-								this.isPublish = this.activatedRoute?.snapshot?.queryParams?.publish === 'true';
-								this.websiteSettings = websiteSettings;
-								this.formInitialValue = this.jobPostSubmitService.fromAPIModelToFormModel(
-									response,
-									websiteSettings,
-									this.activatedRoute?.snapshot?.queryParams,
-									this.defaultLanguage,
-									this.selectedInviewsData,
-								);
-								this.jobHiringManagers = response.basic_details.hiring_managers;
-								this.jobApprovers = response.basic_details.approvers;
-								this.numberOfApplications = response.applicants_count;
-								if (this.isFullDetails) {
-									if (response?.job_extra_fields?.length) {
-										this.fillExtraFieldsValuesFromResponse(
-											jobExtraFields.docs,
-											response?.job_extra_fields,
+						this.loadJobTemplateFields({ jobExtraFieldsList });
+
+						if (response?.basic_details?.org_structure?._id) {
+							this.orgStructureService
+								.getItem(response?.basic_details?.org_structure?._id, true)
+								.subscribe(
+									(orgStructure: OrgStructure) => {
+										const orgExists = this.orgStructureList.some(
+											org => org._id === orgStructure._id,
 										);
-									} else {
-										this.jobExtraFields = jobExtraFields.docs;
-									}
-								}
-								setTimeout(() => {
-									this.isLoading = false;
-								}, 2000);
-							},
-							() => {
-								this.isLoading = false;
-							},
-						);
-						this.hiringManagerComment = response.comment;
+										if (!orgExists) {
+											this.orgStructureList = [orgStructure, ...this.orgStructureList];
+										}
+										this.loadFormInitialValue();
+
+										setTimeout(() => {
+											this.isLoading = false;
+										}, 2000);
+									},
+									() => {
+										this.isLoading = false;
+									},
+								);
+						}
+						this.isHiringManagerComment = !!response.comment;
 						this.languagesKnownData = this.jobPost?.preferable?.languages?.map(({ language, level }) => ({
 							...language,
 							level,
@@ -284,7 +269,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 	}
 
 	checkForCommentAndSubmitJobForm(): void {
-		if (this.websiteSettings?.comment_on_request_job && !this.hiringManagerComment && this.requestJob) {
+		if (this.websiteSettings?.comment_on_request_job && !this.isHiringManagerComment && this.requestJob) {
 			const reasonModal = this.modalService.open(ReasonInputModalComponent, { centered: true });
 			reasonModal.componentInstance.config.labels.modalTitle = 'man_power_plan.comment';
 			reasonModal.componentInstance.config.labels.textAreaLabel = 'man_power_plan.comment';
@@ -307,7 +292,8 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 		}
 		this.form.markAllAsTouched();
 		scrollToFirstInvalidControl();
-		if (this.form.valid && this.allNominatedCandidatesEmailsUnique()) {
+
+		if ((this.isDisabled ? !this.form.errors : this.form.valid) && this.allNominatedCandidatesEmailsUnique()) {
 			const formData = this.form.getRawValue();
 			if (this.isFullDetails && this.websiteSettings.multi_employer_enabled) {
 				formData.internalHiring = 'both';
@@ -320,10 +306,9 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 			const orgStructure = this.orgStructureList?.find(org => {
 				return formData.orgStructure === org._id;
 			});
-
+			const levelsApprovers: UnitApprover[] = [];
+			const hiringManagers: any[] = [];
 			if (orgStructure) {
-				const levelsApprovers: UnitApprover[] = [];
-				const hiringManagers: any[] = [];
 				orgStructure.levels.forEach(level => {
 					const levelHiringManagersControlName = this.jobPostSubmitService.getLevelControlName(
 						'orgStructureLevelHiringManagers',
@@ -356,16 +341,17 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 						}
 					}
 				});
-				this.loading = true;
-				if (
-					this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_INVIEWS_JOBS) &&
-					this.websiteSettings?.inviews_settings?.enabled &&
-					formData?.stages
-				) {
-					this.createInviewsJobs(formData, levelsApprovers, hiringManagers);
-				} else {
-					this.hitJobPostApi(formData, levelsApprovers, hiringManagers);
-				}
+			}
+
+			this.loading = true;
+			if (
+				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_INVIEWS_JOBS) &&
+				this.websiteSettings?.inviews_settings?.enabled &&
+				formData?.stages
+			) {
+				this.createInviewsJobs(formData, levelsApprovers, hiringManagers);
+			} else {
+				this.hitJobPostApi(formData, levelsApprovers, hiringManagers);
 			}
 		}
 	}
@@ -399,6 +385,9 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 								this.translations,
 						  ));
 				} else {
+					this.visibilityFormStatusType === FIELD_CUSTOMIZATION_TYPES['suggest-job']
+						? (formData.suggested = true)
+						: '';
 					this.updateJobPost(
 						formData,
 						levelsApprovers,
@@ -565,7 +554,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 		jobExtraFields: JobExtraFieldInput[],
 		translations: FieldsTranslations,
 	): void {
-		formData.stages = formData.stages.filter((stage: string) => this.fixedStages.indexOf(stage) === -1);
+		formData.stages = formData?.stages?.filter((stage: string) => this.fixedStages.indexOf(stage) === -1);
 		if (this.websiteSettings.inviews_settings?.enabled) {
 		}
 		let data = this.jobPostSubmitService.fromFormModelToAPIModel(
@@ -592,7 +581,6 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 					),
 					{
 						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
 					},
 				);
 				this.doExtraActions().then(() => {
@@ -628,11 +616,10 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 				() => {
 					this.toastService.show(this.translateService.instant('man_power_plan.create_successful'), {
 						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
 					});
 					this.activeModal.close();
 					setTimeout(() => {
-						this.router.navigate(['/admin/man-power-plan'], {
+						this.router.navigate(['admin/man-power-plan'], {
 							queryParams: {
 								...this.activatedRoute.snapshot.queryParams,
 								page: '1',
@@ -675,7 +662,6 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 			() => {
 				this.toastService.show(this.translateService.instant('man_power_plan.updated_successfully'), {
 					classname: 'bg-success text-light',
-					delay: TOAST_DEFAULT_DELAY,
 				});
 				this.doExtraActions({ comment: formData.comment }).then(() => {
 					this.activeModal.close();
@@ -701,9 +687,11 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 		// when full details button is clicked => new job post => load website settings
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		if (!this.jobExtraFields.length) {
-			this.jobExtraFieldsService.getAll({ limit: 1000 }).subscribe((extraFields: JobExtraFields) => {
-				this.jobExtraFields = extraFields?.docs || [];
-			});
+			this.jobExtraFieldsService
+				.getAll({ limit: this.extraFieldsLimit })
+				.subscribe((data: JobExtraFieldsList) => {
+					this.jobExtraFields = data?.docs || [];
+				});
 		}
 	}
 
@@ -718,11 +706,10 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 						resolve({});
 						this.toastService.show(this.translateService.instant('man_power_plan.request_successfully'), {
 							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
 						});
 
 						setTimeout(() => {
-							this.router.navigate(['/admin/man-power-plan/budget-vacancies'], {
+							this.router.navigate(['admin/man-power-plan/budget-vacancies'], {
 								queryParams: {
 									...this.activatedRoute.snapshot.queryParams,
 									page: '1',
@@ -738,12 +725,11 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 						this.translateService.instant('man_power_plan.job_post_published_successfully'),
 						{
 							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
 						},
 					);
 
 					setTimeout(() => {
-						this.router.navigate(['/admin/man-power-plan/jobs-requisitions'], {
+						this.router.navigate(['admin/man-power-plan/jobs-requisitions'], {
 							queryParams: {
 								...this.activatedRoute.snapshot.queryParams,
 								page: '1',
@@ -760,14 +746,15 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 						const queryParams = JSON.parse(this.localStorageService.getLocalStorageItem('queryParams'));
 						this.localStorageService.removeLocalStorageItem('path');
 						this.localStorageService.removeLocalStorageItem('queryParams');
-						this.router.navigate([routeToRedirect], {
+						this.router.navigate([removeAlpha(routeToRedirect)], {
 							queryParams: {
 								...queryParams,
 								scrollTop: true,
 							},
 						});
 					} else {
-						this.router.navigate(['/admin/man-power-plan/budget-vacancies'], {
+						const redirectTo = this.jobPost?.requisition_date ? 'jobs-requisitions' : 'budget-vacancies';
+						this.router.navigate([`admin/man-power-plan/${redirectTo}`], {
 							queryParams: {
 								...this.activatedRoute.snapshot.queryParams,
 								page: '1',
@@ -862,6 +849,10 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 		return new Observable(subscribe => {
 			const modalReference = this.modalService.open(ModalComponent, { ariaLabelledBy: 'modal-basic-title' });
 			modalReference.componentInstance.body = this.translateService.instant(title);
+			modalReference.componentInstance.header = this.translateService.instant(
+				'man_power_plan.publish_job_post_confirmation_title_v2',
+			);
+			modalReference.componentInstance.confirmationType = 'submit';
 			modalReference.result
 				.then(() => {
 					subscribe.next();
@@ -914,7 +905,85 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 		this.generateTranslations();
 	}
 
+	loadFormInitialValue(): void {
+		if (this.jobPost) {
+			this.formInitialValue = this.jobPostSubmitService.fromAPIModelToFormModel(
+				this.jobPost,
+				this.websiteSettings,
+				this.activatedRoute?.snapshot?.queryParams,
+				this.defaultLanguage,
+				this.selectedInviewsData,
+			);
+		}
+	}
+
+	loadJobTemplateFields({ jobExtraFieldsList }: { jobExtraFieldsList?: JobExtraFieldsList }): void {
+		this.visibilityFormStatusType =
+			(this.jobPost?.suggested_by?._id &&
+				!this.jobPost?.created_by?._id &&
+				!this.requestJob &&
+				this.suggestedJob !== JOB_SUGGESTION_ACTION.CONVERT_SUGGESTED_JOB) ||
+			this.suggestedJob === JOB_SUGGESTION_ACTION.SUGGEST_JOB
+				? FIELD_CUSTOMIZATION_TYPES['suggest-job']
+				: FIELD_CUSTOMIZATION_TYPES['add-job'];
+		this.technicalSettingsService
+			.getListOfIncludedAndExcludedFieldsTemplate({ type: this.visibilityFormStatusType })
+			.subscribe(data => {
+				this.visibilityFormStatus = data;
+				this.checkHaveOtherThanBasicKeys();
+				this.loadFormInitialValue();
+				if (jobExtraFieldsList !== undefined) {
+					this.translations = this.jobPost.translations || {};
+					this.isFullDetails =
+						!!this.jobPost.extra_details || this.activatedRoute?.snapshot?.queryParams?.publish === 'true';
+					this.isDisabled = !!(
+						this.currentUserService.isHiringManager() &&
+						!this.currentUserService.isSuperAdmin() &&
+						!this.currentUserService.isSiteEmployer() &&
+						!this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE) &&
+						(!this.websiteSettings?.edit_job_on_request ||
+							this.jobPost?.latest_status?.status?.name?.includes('Published')) &&
+						this.suggestedJob === JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION &&
+						((this.jobPostSubmitService.isEditOnBudgetedVacancies &&
+							!this.currentUserService.isRecruiter()) ||
+							this.requestJob ||
+							(!this.isPublish && this.jobPost?.latest_status))
+					);
+					this.isPublish = this.activatedRoute?.snapshot?.queryParams?.publish === 'true';
+					this.jobHiringManagers = this.jobPost.basic_details.hiring_managers;
+					this.jobApprovers = this.jobPost.basic_details.approvers;
+					this.numberOfApplications = this.jobPost.applicants_count;
+					if (this.isFullDetails) {
+						if (this.jobPost?.job_extra_fields?.length) {
+							this.fillExtraFieldsValuesFromResponse(
+								jobExtraFieldsList.docs,
+								this.jobPost?.job_extra_fields,
+							);
+						} else {
+							this.jobExtraFields = jobExtraFieldsList?.docs || [];
+						}
+					}
+				}
+			});
+	}
+
+	checkHaveOtherThanBasicKeys() {
+		const basicKeys = {
+			job_template: true,
+			job_code: true,
+			title: true,
+			org_structure: true,
+			number_of_vacancies: true,
+			budgeted: true,
+			jobRequestLimited: true,
+		};
+		this.haveOtherThanBasicKeys = Object.keys(this.visibilityFormStatus).some(
+			key => !basicKeys[key] && this.visibilityFormStatus[key],
+		);
+	}
+
 	ngOnDestroy(): void {
 		this.jobPostSubmitService.isEditOnBudgetedVacancies = false;
+		this.mainNavService.hideSlider = false;
 	}
 }

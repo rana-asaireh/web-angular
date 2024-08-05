@@ -1,0 +1,15 @@
+@import 'src/app/styles/variables.scss';
+
+.auth-info-section {
+	background-image: url('/assets/images/login/bg-login.png');
+	background-repeat: no-repeat;
+	min-height: 300px;
+}
+
+::ng-deep {
+	.auth-info-section {
+		h1 {
+			color: var(--heading);
+		}
+	}
+}

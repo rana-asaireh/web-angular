@@ -1,0 +1,19 @@
+@import 'variables.scss';
+
+.header-btn {
+	max-width: fit-content;
+}
+
+.col-border-separator {
+	border-right: 1px solid $border-color;
+}
+
+@media (max-width: $md) {
+	.col-border-separator {
+		border-right: 0 !important;
+		border-bottom: 1px solid $border-color;
+	}
+}
+p {
+	margin: 0;
+}

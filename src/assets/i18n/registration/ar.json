@@ -1,7 +1,9 @@
 {
     
     "registration": {
-        "select_registration_form": "اختر نموذج التسجيل",
-        "register": "تسجيل"
+        "select_registration_form": "اختر نموذج التسجيل الخاص بك",
+        "register": "تسجيل",
+        "fill_in_your_details":"املأ بياناتك",
+        "sign_up_to_activate_your_account":"بمجرد التسجيل ، ستتلقى بريدًا إلكترونيًا لتنشيط حسابك."
     }
 }

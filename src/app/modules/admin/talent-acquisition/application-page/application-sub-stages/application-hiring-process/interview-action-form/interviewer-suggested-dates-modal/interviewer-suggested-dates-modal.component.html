@@ -1,0 +1,13 @@
+<hyr-modal-wrapper [modalSchema]="modalSchema">
+	<ng-template #itemTemplate>
+		<div class="d-flex flex-wrap mx-n1 row-gap-1">
+			<div *ngFor="let suggestedDateItem of suggestedDates" class="px-1">
+				<div class="d-flex px-3 py-2 fs-14 border-solid-green bg-success-10 text-darker-green rounded">
+					<hyr-date [date]="suggestedDateItem.date" [gmt]="'GMT+'"></hyr-date>
+					<span>{{ 'others.comma_v3' | translate }}</span>
+					<span>{{ 'interview.timezone.' + suggestedDateItem.timezone | translate }}</span>
+				</div>
+			</div>
+		</div>
+	</ng-template>
+</hyr-modal-wrapper>
