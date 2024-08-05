@@ -99,7 +99,7 @@ export class SalaryBenefitsListComponent implements OnInit {
 						this.toastService.show(
 							this.translateService.instant(
 								benefit.deleted ? 'settings.restore_value_success' : 'settings.delete_value_success',
-								{ value: 'Benefit' },
+								{ value: this.translateService.instant('settings.offer_settings.benefits_deleted') },
 							),
 							{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
 						);

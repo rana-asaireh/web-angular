@@ -320,6 +320,13 @@
 						<hyr-dynamic-input-painter
 							[formGroup]="formGroup"
 							[inputData]="hiringManagerSuggestedJob"
+							(checkboxUpdated)="hiringManagerSuggestedJobUpdated()"
+						></hyr-dynamic-input-painter>
+					</div>
+					<div class="d-flex w-100">
+						<hyr-dynamic-input-painter
+							[formGroup]="formGroup"
+							[inputData]="hideJobRequestAction"
 						></hyr-dynamic-input-painter>
 					</div>
 					<div class="d-flex w-100">
@@ -538,6 +545,12 @@
 						[formGroup]="formGroup"
 					></hyr-dynamic-input-painter>
 				</div>
+				<div class="d-flex w-100 my-3">
+					<hyr-dynamic-input-painter
+						[inputData]="formBuilderEmailTrigger"
+						[formGroup]="formGroup"
+					></hyr-dynamic-input-painter>
+				</div>
 				<div class="border-top mt-4 mb-3 pt-3">
 					<h6 class="fs-16">
 						{{ 'technical_settings.security_settings_v1' | translate }}
@@ -669,6 +682,12 @@
 						<hyr-dynamic-input-painter
 							[formGroup]="formGroup"
 							[inputData]="numberOfDecimalsDigitsForBenefits"
+						></hyr-dynamic-input-painter>
+					</div>
+					<div class="d-flex w-100 my-3">
+						<hyr-dynamic-input-painter
+							[formGroup]="formGroup"
+							[inputData]="enableSalaryPercentageCalculation"
 						></hyr-dynamic-input-painter>
 					</div>
 				</div>

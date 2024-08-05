@@ -34,6 +34,15 @@
 					</li>
 					<li
 						ngbNavItem
+						domId="/user-settings/change-privacy-settings"
+						*ngIf="currentUserService.getUserType() === USER_TYPES.JOB_SEEKER"
+					>
+						<a ngbNavLink routerLink="change-privacy-settings">
+							{{ 'technical_settings.privacy_settings' | translate }}
+						</a>
+					</li>
+					<li
+						ngbNavItem
 						domId="/user-settings/integration-settings"
 						*ngIf="
 							currentUserService.getUserType() === USER_TYPES.ADMIN &&

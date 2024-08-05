@@ -150,6 +150,8 @@ export class JobPostSubmitService {
 							to: yearMonthDay(formData.jobRequestEndDate),
 						},
 					}),
+					requisition_type: formData.requisition_type,
+					applicants_names: formData.applicants_names,
 				},
 				hidden_fields: {
 					gender: formData.isGenderVisible ? formData.isGenderVisible : false,
@@ -358,13 +360,6 @@ export class JobPostSubmitService {
 			] = unitHiringManagers;
 		});
 
-		// create salaryScaleLevels form group
-		const salaryScaleLevels = {};
-		if (jobPost?.extra_details?.salary_scale_units) {
-			jobPost.extra_details.salary_scale_units.forEach((unit: any) => {
-				salaryScaleLevels[this.getLevelControlName('salaryScaleLevels', unit.level)] = unit._id;
-			});
-		}
 		const extraDetails = jobPost?.extra_details
 			? {
 					convertToBePublicDate: generateDateObject(jobPost.extra_details?.targeted_date_internal_hiring),
@@ -413,7 +408,7 @@ export class JobPostSubmitService {
 						? generateDateObject(jobPost.extra_details.start_date)
 						: generateDateObject(jobPost.extra_details.joining_date),
 					immediately: jobPost.extra_details.immediately,
-					salaryScaleLevels,
+					salaryScaleLevels: jobPost?.extra_details?.salary_scale_units || [],
 					age_group: jobPost.extra_details.age_group?._id,
 					jobseeker_registration_form: jobPost.extra_details.jobseeker_registration_form,
 					certificates: jobPost.extra_details.certifications?.map(certificate => certificate._id),
