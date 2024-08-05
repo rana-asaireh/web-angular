@@ -86,7 +86,8 @@ export class MultiFactorAuthenticationEmailModalComponent implements OnInit {
 				.execute(environment.recaptchaSiteKey, { action: 'VERIFY_TOKEN' })
 				.then((token: string) => {
 					this.authService.verifyMFAEmailCode({ id: this.userId, code: allValues, token }).subscribe(
-						({ code: userCode }: { code: string }) => {
+						({ code }: { code: string }) => {
+							const userCode = this.authService.decrypt(code);
 							if (userCode === allValues) {
 								this.modal.close(true);
 								this.isLoading = false;

@@ -58,7 +58,8 @@ export class MultiFactorAuthenticationModalComponent {
 							this.authService
 								.verifyCode({ formGroup: this.formGroup.value, user_id: this.user._id, token })
 								.subscribe(
-									({ code: userCode }: { code: string }) => {
+									({ code }: { code: string }) => {
+										const userCode = this.authService.decrypt(code);
 										if (userCode === this.formGroup.value.multi_factor_authentication_code) {
 											this.isLoading = false;
 											this.modal.close({ action: 'enabled' });
