@@ -40,7 +40,6 @@ export class AssessmentSubmissionComponent implements OnInit {
 		this.assessmentsService.getSubmissionById(id).subscribe(
 			(submissionRes: AssessmentSubmission) => {
 				this.submission = submissionRes;
-				this.isLoading = false;
 				if (this.submission.status === SUBMISSION_STATUS.STARTED) {
 					this.assessmentsService
 						.getQuestion(id)
@@ -50,9 +49,11 @@ export class AssessmentSubmissionComponent implements OnInit {
 								this.submission.current_question = questionRes.index;
 							}
 							this.questionFormGroup.reset();
+							this.isLoading = false;
 						});
 				} else {
 					this.question = undefined;
+					this.isLoading = false;
 				}
 			},
 			() => {
