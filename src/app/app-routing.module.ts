@@ -231,7 +231,7 @@ const routes: Routes = [
 			{
 				path: 'extra-fields',
 				loadChildren: () =>
-					import('./modules/v2/extra-fields/extra-fields.module').then(m => m.ExtraFieldsModule),
+					import('./modules/v2/extra-fields-v2/extra-fields-v2.module').then(m => m.ExtraFieldsV2Module),
 				canActivate: [IsNotEmployerSystemGuard],
 			},
 			{

@@ -10,7 +10,7 @@ import { INPUT_BUILDER_INPUTS_ICONS } from '@shared/constants/inputs';
 import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
 import { ExtraField, ExtraFieldsList } from '@shared/models/extra-field.model';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { ExtraFieldsServiceInterface } from '@v2/extra-fields/services/extra-fields-interface.service';
+import { ExtraFieldsServiceInterface } from '@v2/extra-fields-v2/services/extra-fields-interface.service';
 
 @Component({
 	selector: 'hyr-extra-fields-list',
@@ -28,7 +28,7 @@ export class ExtraFieldsListComponent implements OnInit {
 	INPUT_ACTION = INPUT_ACTION;
 	selectedFilter = FilterStatusOptions.ACTIVE;
 	isLoading = false;
-	searchQuery: any = {
+	searchQuery: { [key: string]: string } = {
 		term: '',
 		status: FilterStatusOptions.ACTIVE,
 	};

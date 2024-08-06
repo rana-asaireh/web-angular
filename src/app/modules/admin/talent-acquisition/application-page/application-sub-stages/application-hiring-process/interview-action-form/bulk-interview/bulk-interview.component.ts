@@ -67,10 +67,10 @@ import { InterviewerSuggestedDatesModalComponent } from '../interviewer-suggeste
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { INTERVIEWER_SUGGESTED_DATES_REQUEST_STATUS } from '@shared/constants/interviews';
 import { InterviewService } from 'src/app/modules/admin/talent-acquisition/services/interview.service';
-import { ExtraFieldsService } from '@v2/extra-fields/services/extra-fields.service';
+import { ExtraFieldsService } from '@v2/extra-fields-v2/services/extra-fields.service';
 import { ExtraFieldValue } from '@shared/models/extra-field.model';
 import { EXTRA_FIELD_GROUP } from '@shared/constants/extra-fields';
-import { ExtraFieldValuesModalComponent } from '@v2/extra-fields/components/extra-field-values-modal/extra-field-values-modal.component';
+import { ExtraFieldValuesModalComponent } from '@v2/extra-fields-v2/components/extra-field-values-modal/extra-field-values-modal.component';
 
 @Component({
 	selector: 'hyr-bulk-interview',
@@ -1214,7 +1214,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 
 	openExtraFieldValuesModal(): void {
 		const modalRef = this.modalService.open(ExtraFieldValuesModalComponent);
-		modalRef.componentInstance.title = 'settings.extra_fields.' + EXTRA_FIELD_GROUP.INTERVIEW + '_details';
+		modalRef.componentInstance.title = `settings.extra_fields.${EXTRA_FIELD_GROUP.INTERVIEW}_details`;
 		modalRef.componentInstance.extraFieldValues = this.extraFieldValues;
 		modalRef.result.then(() => {}).catch(() => {});
 	}

@@ -18,10 +18,32 @@ export class ExtraFieldValuesModalComponent implements OnInit {
 	modalSchema!: ModalWrapper;
 	parsedValues: { label: string; value: string }[] = [];
 	localizedDate = new LocalizedDatePipe(this.translateService);
+	extraFieldsParser = {
+		[INPUT_BUILDER_TYPES.TEXT_INPUT]: (field: ExtraField) => {
+			return field.value;
+		},
+		[INPUT_BUILDER_TYPES.FREE_TEXT]: (field: ExtraField) => {
+			return field.value;
+		},
+		[INPUT_BUILDER_TYPES.PHONE]: (field: ExtraField) => {
+			return field.value;
+		},
+		[INPUT_BUILDER_TYPES.DROPDOWN_LIST]: (field: ExtraField) => this.parseDropdownValue(field),
+		[INPUT_BUILDER_TYPES.DROPDOWN_VALUES]: (field: ExtraField) => this.parseDropdownValue(field),
+		[INPUT_BUILDER_TYPES.DATE]: (field: ExtraField) =>
+			this.localizedDate.transform(field.value, DEFAULT_DATE_FORMAT) + '',
+		[INPUT_BUILDER_TYPES.UPLOAD]: (field: ExtraField) =>
+			`<a href='${apiPaths.files.getFile.replace('{file_key}', field.value)}' target='_blank'>${field.value}</a>`,
+	};
 
 	constructor(private translateService: TranslateService) {}
 
 	ngOnInit(): void {
+		this.initModal();
+		this.prepareValues();
+	}
+
+	initModal(): void {
 		this.modalSchema = {
 			title: this.title,
 			type: 'danger',
@@ -30,11 +52,9 @@ export class ExtraFieldValuesModalComponent implements OnInit {
 			withPadding: false,
 			isHeaderWithBorder: true,
 		};
-		this.prepareValues();
 	}
 
 	prepareValues(): void {
-		console.log('Preparing');
 		this.extraFieldValues.forEach(field => {
 			this.parsedValues.push({
 				label: field.input.label,
@@ -43,35 +63,18 @@ export class ExtraFieldValuesModalComponent implements OnInit {
 		});
 	}
 
+	parseDropdownValue(field: ExtraField): string {
+		return (Array.isArray(field.value) ? field.value : [field.value])
+			.map(dropdown => dropdown.job_seeker)
+			.join(',');
+	}
+
 	parseFieldValue(field: ExtraField): string {
 		if (!field.value) {
 			return this.translateService.instant('job_seeker.empty_section');
 		}
 
-		let value = '';
-		switch (field.type) {
-			case INPUT_BUILDER_TYPES.TEXT_INPUT:
-			case INPUT_BUILDER_TYPES.FREE_TEXT:
-			case INPUT_BUILDER_TYPES.PHONE:
-				value = field.value;
-				break;
-			case INPUT_BUILDER_TYPES.DROPDOWN_LIST:
-			case INPUT_BUILDER_TYPES.DROPDOWN_VALUES:
-				value = (Array.isArray(field.value) ? field.value : [field.value])
-					.map(dropdown => dropdown.job_seeker)
-					.join(',');
-				break;
-			case INPUT_BUILDER_TYPES.DATE:
-				value = this.localizedDate.transform(field.value, DEFAULT_DATE_FORMAT) + '';
-				break;
-			case INPUT_BUILDER_TYPES.UPLOAD:
-				return `<a href='${apiPaths.files.getFile.replace('{file_key}', field.value)}' target='_blank'>${
-					field.value
-				}</a>`;
-			default:
-				value = field.value;
-				break;
-		}
+		let value = this.extraFieldsParser[field.type] ? this.extraFieldsParser[field.type](field) : field.value;
 
 		if (field.comment) {
 			value += ' - ' + field.comment;

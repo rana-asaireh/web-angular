@@ -3,7 +3,7 @@ import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import { HttpClient } from '@angular/common/http';
-import { ExtraFieldsServiceInterface } from '@v2/extra-fields/services/extra-fields-interface.service';
+import { ExtraFieldsServiceInterface } from '@v2/extra-fields-v2/services/extra-fields-interface.service';
 import { JobExtraFieldInput, JobExtraFieldItem, JobExtraFieldsList } from '@shared/models/job-extra-fields.model';
 
 @Injectable({

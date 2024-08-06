@@ -9,7 +9,7 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { REDIRECT_AFTER_TIME } from '@shared/constants/general';
-import { ExtraFieldsServiceInterface } from '@v2/extra-fields/services/extra-fields-interface.service';
+import { ExtraFieldsServiceInterface } from '@v2/extra-fields-v2/services/extra-fields-interface.service';
 import { ExtraField } from '@shared/models/extra-field.model';
 
 @Component({

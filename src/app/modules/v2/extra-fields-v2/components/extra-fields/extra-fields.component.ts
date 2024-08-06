@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { ExtraFieldsService } from '@v2/extra-fields/services/extra-fields.service';
+import { ExtraFieldsService } from '@v2/extra-fields-v2/services/extra-fields.service';
 
 @Component({
 	selector: 'hyr-extra-fields',

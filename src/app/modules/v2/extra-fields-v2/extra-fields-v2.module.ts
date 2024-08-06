@@ -1,7 +1,7 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ExtraFieldsListComponent } from './components/extra-fields-list/extra-fields-list.component';
-import { ExtraFieldsRoutingModule } from './extra-fields-routing.module';
+import { ExtraFieldsV2RoutingModule } from './extra-fields-v2-routing.module';
 import { SharedModule } from '@shared/shared.module';
 import { ReactiveFormsModule } from '@angular/forms';
 import { ExtraFieldsComponent } from './components/extra-fields/extra-fields.component';
@@ -18,7 +18,7 @@ import { ExtraFieldSubmissionFormComponent } from './components/extra-field-subm
 		ExtraFieldFormComponent,
 		ExtraFieldSubmissionFormComponent,
 	],
-	imports: [CommonModule, ExtraFieldsRoutingModule, SharedModule, ReactiveFormsModule, ProfileV2Module],
+	imports: [CommonModule, ExtraFieldsV2RoutingModule, SharedModule, ReactiveFormsModule, ProfileV2Module],
 	exports: [ExtraFieldsListComponent, ExtraFieldValuesModalComponent, ExtraFieldSubmissionFormComponent],
 })
-export class ExtraFieldsModule {}
+export class ExtraFieldsV2Module {}

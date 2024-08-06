@@ -40,7 +40,7 @@ import { InterviewService } from 'src/app/modules/admin/talent-acquisition/servi
 import { TimezonesService } from '@shared/services/timezones/timezones.service';
 import { InterviewDateTimePopUpComponent } from '../interview-slot-details/interview-date-time-pop-up/interview-date-time-pop-up.component';
 import { LocationsService } from 'src/app/modules/admin/dropdown-values/locations/locations.service';
-import { ExtraFieldsService } from '@v2/extra-fields/services/extra-fields.service';
+import { ExtraFieldsService } from '@v2/extra-fields-v2/services/extra-fields.service';
 import { EXTRA_FIELD_GROUP } from '@shared/constants/extra-fields';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { Observable } from 'rxjs';
@@ -312,10 +312,7 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 		this.slotForm.markAllAsTouched();
 		if (this.slotForm.valid) {
 			this.getExtraFields(this.interview._id).subscribe((fields: DynamicInput[]) => {
-				const modalReference = this.modalService.open(ModalComponent, {
-					ariaLabelledBy: 'modal-basic-title',
-					centered: true,
-				});
+				const modalReference = this.modalService.open(ModalComponent);
 				modalReference.componentInstance.type = MODAL_TYPES.FORM;
 				modalReference.componentInstance.inputs = fields;
 				modalReference.componentInstance.submitLabel = 'others.accept';
@@ -330,7 +327,7 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 					.then(formValue => {
 						formValue = this.parseValue(formValue, fields);
 						// accept interview
-						if (this.interview.type === 'fixed') {
+						if (this.interview.type === INTERVIEW_TIME_TYPE.FIXED) {
 							this.acceptOrRejectInterview('accept', this.interview.slots[0]._id, '', formValue);
 						} else {
 							this.acceptOrRejectInterview('accept', this.slotForm.value.slotsRadio, '', formValue);
