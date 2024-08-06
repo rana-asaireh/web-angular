@@ -30,8 +30,8 @@ export class ShareOfferModalComponent implements OnInit {
 	canUpdateApprovers = false;
 	modalSchema: ModalWrapper = {
 		title: this.isApproversFirst
-			? 'talent_acquisition.share_with_approvers'
-			: 'talent_acquisition.share_with_candidate',
+			? 'talent_acquisition.share_with_candidate'
+			: 'talent_acquisition.share_with_approvers',
 		submitLabel:
 			this.isApproversFirstFromActiveOffer &&
 			!this.isApproversFirst &&
