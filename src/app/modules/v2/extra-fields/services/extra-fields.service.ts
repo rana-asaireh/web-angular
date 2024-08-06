@@ -42,4 +42,10 @@ export class ExtraFieldsService implements ExtraFieldsServiceInterface {
 			apiPaths.admin.extraFields.values.replace('{group}', group).replace('{id}', id),
 		);
 	}
+
+	getItem(id: string, group: string): Observable<ExtraField> {
+		return this.http.get<ExtraField>(
+			apiPaths.admin.extraFields.getItem.replace('{group}', group).replace('{id}', id),
+		);
+	}
 }

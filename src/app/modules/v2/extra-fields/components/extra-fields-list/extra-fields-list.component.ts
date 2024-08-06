@@ -11,7 +11,6 @@ import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
 import { ExtraField, ExtraFieldsList } from '@shared/models/extra-field.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { ExtraFieldsServiceInterface } from '@v2/extra-fields/services/extra-fields-interface.service';
-import { ExtraFieldModalComponent } from '../extra-field-modal/extra-field-modal.component';
 
 @Component({
 	selector: 'hyr-extra-fields-list',
@@ -81,39 +80,10 @@ export class ExtraFieldsListComponent implements OnInit {
 			);
 	}
 
-	showExtraFieldsBuilderModal(input: ExtraField | null = null): void {
-		const inputBuilderModalReference = this.modalService.open(ExtraFieldModalComponent, {
-			centered: true,
+	goToEdit(input: ExtraField | null = null): void {
+		this.router.navigate(['update/' + input?._id], {
+			relativeTo: this.route,
 		});
-		inputBuilderModalReference.componentInstance.action = input
-			? this.INPUT_ACTION.UPDATE
-			: this.INPUT_ACTION.CREATE;
-		inputBuilderModalReference.componentInstance.inputData = input;
-		inputBuilderModalReference.componentInstance.showValidations = true;
-		inputBuilderModalReference.componentInstance.showExtraInputs = this.showExtraInputs;
-
-		inputBuilderModalReference.result.then(
-			(modalData: { value: ExtraField; action: string }) => {
-				this.isLoading = true;
-				if (modalData.action === this.INPUT_ACTION.UPDATE) {
-					this.extraFieldsService
-						.update(modalData.value, modalData.value._id || '', this.group)
-						.subscribe(() => {
-							this.onActionSuccess({ message: 'settings.extra_fields.extra_field_updated_successfully' });
-						});
-				} else {
-					this.extraFieldsService.create(modalData.value, this.group).subscribe(() => {
-						this.onActionSuccess({
-							message: 'settings.extra_fields.extra_field_added_successfully',
-						});
-					});
-				}
-			},
-
-			() => {
-				this.isLoading = false;
-			},
-		);
 	}
 
 	onDeleteRestore(extraField: ExtraField): void {

@@ -8,6 +8,8 @@ import { IntegrationSettingsComponent } from './integration-settings/integration
 import { UserSettingsComponent } from './user-settings.component';
 import { UpdateEmployerProfileComponent } from './update-employer-profile/update-profile.component';
 import { IsEmployerGuard } from 'src/app/app-guards/is-employer-guard/is-employer-guard.guard';
+import { JobseekerPrivacySettingsComponent } from './jobseeker-privacy-settings/jobseeker-privacy-settings.component';
+import { IsJobSeekerGuard } from '../job-seeker/guards/is-job-seeker.guard';
 
 const routes: Routes = [
 	{
@@ -17,6 +19,11 @@ const routes: Routes = [
 			{ path: 'change-password', component: ChangePasswordComponent },
 			{ path: 'change-profile-picture', component: ChangeProfilePictureComponent },
 			{ path: 'change-security-settings', component: ChangeSecuritySettingsComponent },
+			{
+				path: 'change-privacy-settings',
+				component: JobseekerPrivacySettingsComponent,
+				canActivate: [IsJobSeekerGuard],
+			},
 			{ path: 'integration-settings', canActivate: [IsAdminGuard], component: IntegrationSettingsComponent },
 			{
 				path: 'update-employer-profile',

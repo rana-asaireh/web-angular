@@ -16,7 +16,7 @@
 					icon="ri-add-circle-fill"
 					size="btn-lg"
 					*ngIf="canCreate"
-					(clicked)="showExtraFieldsBuilderModal()"
+					routerLink="./create"
 				>
 				</hyr-button>
 			</div>
@@ -48,7 +48,7 @@
 					[canRestore]="canDelete"
 					[canEdit]="canUpdate && !extraField.deleted"
 					[iconClass]="INPUT_BUILDER_INPUTS_ICONS[extraField.type]"
-					(edit)="showExtraFieldsBuilderModal(extraField)"
+					(edit)="goToEdit(extraField)"
 					(delete)="onDeleteRestore(extraField)"
 					[inputType]="'settings.form_builder.' + extraField.type"
 				></hyr-list-card>

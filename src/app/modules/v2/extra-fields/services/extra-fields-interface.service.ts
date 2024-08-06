@@ -9,4 +9,6 @@ export interface ExtraFieldsServiceInterface {
 	update(field: ExtraField, id: string, group?: string): Observable<ExtraField>;
 
 	delete(id: string, restore: boolean, group?: string): Observable<ExtraField>;
+
+	getItem(id: string | null, group?: string): Observable<ExtraField>;
 }

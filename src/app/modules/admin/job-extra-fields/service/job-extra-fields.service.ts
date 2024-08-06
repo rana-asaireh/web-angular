@@ -3,8 +3,8 @@ import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import { HttpClient } from '@angular/common/http';
-import { JobExtraFieldItem, JobExtraFieldsList } from '@shared/models/job-extra-fields.model';
 import { ExtraFieldsServiceInterface } from '@v2/extra-fields/services/extra-fields-interface.service';
+import { JobExtraFieldInput, JobExtraFieldItem, JobExtraFieldsList } from '@shared/models/job-extra-fields.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -40,7 +40,7 @@ export class JobExtraFieldsService implements ExtraFieldsServiceInterface {
 	 * create new job extra field input
 	 * @return Observable
 	 */
-	create(jobExtraFieldItem: JobExtraFieldItem): Observable<JobExtraFieldItem> {
+	create(jobExtraFieldItem: JobExtraFieldInput): Observable<JobExtraFieldItem> {
 		return this.http.post(apiPaths.admin.jobExtraFields.create, jobExtraFieldItem).pipe(
 			map((data: any) => {
 				return data;
@@ -52,7 +52,7 @@ export class JobExtraFieldsService implements ExtraFieldsServiceInterface {
 	 * update job extra field input
 	 * @return Observable
 	 */
-	update(jobExtraFieldItem: JobExtraFieldItem, id: string): Observable<JobExtraFieldItem> {
+	update(jobExtraFieldItem: JobExtraFieldInput, id: string): Observable<JobExtraFieldItem> {
 		return this.http.put(apiPaths.admin.jobExtraFields.update.replace('{id}', id), jobExtraFieldItem).pipe(
 			map((data: any) => {
 				return data;

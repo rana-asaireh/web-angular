@@ -1,19 +1,19 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { ExtraFieldModalComponent } from './extra-field-modal.component';
+import { ExtraFieldFormComponent } from './extra-field-form.component';
 
-describe('ExtraFieldModalComponent', () => {
-	let component: ExtraFieldModalComponent;
-	let fixture: ComponentFixture<ExtraFieldModalComponent>;
+describe('ExtraFieldFormComponent', () => {
+	let component: ExtraFieldFormComponent;
+	let fixture: ComponentFixture<ExtraFieldFormComponent>;
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
-			declarations: [ExtraFieldModalComponent],
+			declarations: [ExtraFieldFormComponent],
 		}).compileComponents();
 	});
 
 	beforeEach(() => {
-		fixture = TestBed.createComponent(ExtraFieldModalComponent);
+		fixture = TestBed.createComponent(ExtraFieldFormComponent);
 		component = fixture.componentInstance;
 		fixture.detectChanges();
 	});

@@ -6,6 +6,7 @@ import { ExcelOrgStructureAdminsUnit, HiringManager } from './job-post.model';
 import { Approver } from './approver.model';
 import { Admin } from './admin.model';
 import { CreatedBy } from './hiring-offer.model';
+import { SalaryScaleUnit } from './salary-scale-units.model';
 
 export interface JobTemplates extends PaginatedResponse {
 	docs: JobTemplate[];
@@ -26,7 +27,7 @@ export interface JobTemplate {
 	languages?: LanguageWithLevel[];
 	skills?: DropdownListItem[];
 	org_structure_units?: any[];
-	salary_scale_units?: any[];
+	salary_scale_units?: SalaryScaleUnit[];
 	org_structure?: any;
 	job_degrees?: JobDegree[];
 	recruiters?: Admin[];

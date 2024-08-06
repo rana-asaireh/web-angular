@@ -19,7 +19,7 @@ export class OnSiteCandidateSignatureComponent {
 	@Input() initialSignatureRequired = false;
 	formGroup: FormGroup = new FormGroup({});
 	modalSchema: ModalWrapper = {
-		title: 'talent_acquisition.on_site_candidate_signature',
+		title: 'talent_acquisition.on_site_candidate_signature_v2',
 	};
 
 	constructor(

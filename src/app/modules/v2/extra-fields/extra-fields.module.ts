@@ -5,18 +5,20 @@ import { ExtraFieldsRoutingModule } from './extra-fields-routing.module';
 import { SharedModule } from '@shared/shared.module';
 import { ReactiveFormsModule } from '@angular/forms';
 import { ExtraFieldsComponent } from './components/extra-fields/extra-fields.component';
-import { ExtraFieldModalComponent } from './components/extra-field-modal/extra-field-modal.component';
 import { ExtraFieldValuesModalComponent } from './components/extra-field-values-modal/extra-field-values-modal.component';
 import { ProfileV2Module } from '@v2/profile-v2/profile-v2.module';
+import { ExtraFieldFormComponent } from './components/extra-field-form/extra-field-form.component';
+import { ExtraFieldSubmissionFormComponent } from './components/extra-field-submission-form/extra-field-submission-form.component';
 
 @NgModule({
 	declarations: [
 		ExtraFieldsListComponent,
 		ExtraFieldsComponent,
-		ExtraFieldModalComponent,
 		ExtraFieldValuesModalComponent,
+		ExtraFieldFormComponent,
+		ExtraFieldSubmissionFormComponent,
 	],
 	imports: [CommonModule, ExtraFieldsRoutingModule, SharedModule, ReactiveFormsModule, ProfileV2Module],
-	exports: [ExtraFieldsListComponent, ExtraFieldValuesModalComponent],
+	exports: [ExtraFieldsListComponent, ExtraFieldValuesModalComponent, ExtraFieldSubmissionFormComponent],
 })
 export class ExtraFieldsModule {}

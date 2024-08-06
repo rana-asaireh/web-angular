@@ -1,17 +1,18 @@
 import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { SalaryBenefitsService } from '../../../service/salary-benefits.service';
-import { FormBuilder, FormGroup } from '@angular/forms';
+import { FormGroup } from '@angular/forms';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { CountriesAndCitiesService } from '../../../../../../dropdown-values/countries-and-cities/countries-and-cities.service';
 import { BenefitItem } from '@shared/models/job-benefit.model';
 import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
 import { WebsiteSettings, WebsiteSettingsDefaultValues } from '@shared/models/web-site-settings.model';
-import { ScaleLevel } from '@shared/models/salary-scale';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { HIDDEN_FIELDS } from '@shared/constants/general';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { SalaryRangeService } from '../../../../salary-range/salary-range.service';
+import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
 
 @Component({
 	selector: 'hyr-benefits-main-inputs',
@@ -20,11 +21,11 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 })
 export class BenefitsMainInputsComponent implements OnInit, OnChanges {
 	constructor(
-		private fb: FormBuilder,
 		private salaryBenefitsService: SalaryBenefitsService,
 		private inputsGenerator: InputsGeneratorService,
 		private countriesAndCitiesService: CountriesAndCitiesService,
 		public websiteSettingsService: WebsiteSettingsService,
+		public salaryRangeService: SalaryRangeService,
 	) {}
 
 	@Input() formGroup: FormGroup = new FormGroup({});
@@ -32,8 +33,8 @@ export class BenefitsMainInputsComponent implements OnInit, OnChanges {
 	@Input() atLeastOneUnitRequired = false;
 	@Input() benefitDetails!: BenefitItem;
 	@Input() websiteSettings: WebsiteSettings | undefined;
-	@Input() salaryScaleLevels: ScaleLevel[] = [];
-	salaryScaleLevelsSchemas: Dropdown[] = [];
+	@Input() salaryScaleLevels: SalaryScaleLevel[] = [];
+	salaryScaleLevelsSchemas: DynamicInput[] = [];
 	selectedCountryId = '';
 	hiddenFields = HIDDEN_FIELDS;
 	offerLettersInput = new Dropdown({
@@ -52,14 +53,6 @@ export class BenefitsMainInputsComponent implements OnInit, OnChanges {
 			exists: true,
 		},
 	};
-	/* orgStructure = new Dropdown({
-		key: 'org_structure',
-		label: 'settings.offer_settings.organization_structure',
-		options: [],
-		config: {
-			isSearchable: true,
-		},
-	}); */
 	country = new Dropdown({
 		key: 'country',
 		label: 'settings.offer_settings.country',
@@ -90,10 +83,8 @@ export class BenefitsMainInputsComponent implements OnInit, OnChanges {
 			multiple: true,
 		},
 	});
-	levelSchemas: any = [];
 
 	ngOnInit(): void {
-		// this.getOrgStructuresList();
 		this.getCountriesList();
 		this.getNationalitiesList();
 		this.generateMainInfoControls();
@@ -171,38 +162,14 @@ export class BenefitsMainInputsComponent implements OnInit, OnChanges {
 		);
 	}
 
-	addSalaryScaleLevels(salaryScaleLevels: ScaleLevel[]): void {
-		this.formGroup.removeControl('salary_scale_units');
-		this.salaryScaleLevelsSchemas = [];
-		const formGroup = {};
-		let currentOption = [];
-		salaryScaleLevels.forEach(level => {
-			currentOption = this.benefitDetails?.salary_scale_units?.filter(
-				unit => unit.level.toString() === level._id,
-			);
-			const schema = new Dropdown({
-				key: level._id,
-				label: 'others.select',
-				value: currentOption?.length && currentOption[0]._id,
-				options: level.units?.map((unit, unitIndex) => {
-					return {
-						id: unitIndex,
-						key: unit._id,
-						value: unit.name,
-					};
-				}),
-				config: {
-					hideTopLabel: true,
-					isSearchable: true,
-				},
-			});
-			this.salaryScaleLevelsSchemas.push(schema);
-			formGroup[level._id] = this.inputsGenerator.generateFormControl(schema);
+	addSalaryScaleLevels(salaryScaleLevels: SalaryScaleLevel[]): void {
+		this.salaryScaleLevelsSchemas = this.salaryRangeService.generateSalaryScaleLevels({
+			salaryScaleLevels,
+			selectedUnits: this.benefitDetails?.salary_scale_units,
+			formGroup: this.formGroup,
+			controlName: 'salary_scale_units',
 		});
-		const levelsFormControlsGroup = this.fb.group(formGroup);
-		this.formGroup.addControl('salary_scale_units', levelsFormControlsGroup);
 	}
-
 	get salaryScaleLevelsFormGroup(): FormGroup {
 		return this.formGroup.get('salary_scale_units') as FormGroup;
 	}

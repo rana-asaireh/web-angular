@@ -13,8 +13,8 @@ import { map, Observable } from 'rxjs';
 	providedIn: 'root',
 })
 export class CareerFairEventsService {
+	registrationLink = `${window.location.origin}${getAlpha()}/jobs/career-fair-event-registration/`;
 	constructor(private http: HttpClient, private currentUserService: CurrentUserService) {}
-
 	getAll(params: { [key: string]: string | number }): Observable<CareerFairEventList> {
 		params.sort = 'created_at:-1';
 		const currentLanguage = this.currentUserService.getCurrentLanguage()?.toUpperCase() || LANGUAGE.EN;
@@ -24,8 +24,7 @@ export class CareerFairEventsService {
 				map((data: CareerFairEventList) => {
 					data.docs.forEach((event: CareerFairEvent) => {
 						this.translateDropdownValues(event, currentLanguage);
-						event.link =
-							window.location.origin + getAlpha() + '/jobs/career-fair-event-registration/' + event._id;
+						event.link = `${this.registrationLink}${event._id}`;
 					});
 					return data;
 				}),
@@ -37,7 +36,7 @@ export class CareerFairEventsService {
 			.get<CareerFairEvent>(apiPaths.careerFairEvents.getById.replace('{id}', id), { params })
 			.pipe(
 				map((data: CareerFairEvent) => {
-					data.link = window.location.origin + '/jobs/career-fair-event-registration/' + data._id;
+					data.link = `${this.registrationLink}${data._id}`;
 					this.translateDropdownValues(
 						data,
 						this.currentUserService.getCurrentLanguage()?.toUpperCase() || LANGUAGE.EN,

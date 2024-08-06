@@ -462,8 +462,8 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 					(filterInput.options = data?.map(status => {
 						return {
 							_id: status._id,
-							option: status?.translations?.[this.userLanguage]?.[name] || status.name,
-							label: status?.translations?.[this.userLanguage]?.[name] || status.name,
+							option: status?.translations?.[this.userLanguage]?.[name] || status.name || '',
+							label: status?.translations?.[this.userLanguage]?.[name] || status.name || '',
 						};
 					})),
 						(filterInput.keyReference = Math.random());
