@@ -5,10 +5,10 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 	name: 'DynamicInputSchemaFillAnswer',
 })
 export class DynamicInputSchemaFillAnswerPipe implements PipeTransform {
-	transform(schema: DynamicInput, answer: string | undefined): DynamicInput {
+	transform(schema: DynamicInput, answer: string | boolean): DynamicInput {
 		return {
 			...schema,
-			answer: [answer || ''],
+			...(typeof answer === 'boolean' ? { value: answer } : { answer: [answer || ''] }),
 		};
 	}
 }

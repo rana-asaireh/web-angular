@@ -15,7 +15,7 @@
 					label="others.create_new_v2"
 					icon="ri-add-circle-fill"
 					size="btn-lg"
-					(clicked)="showExtraFieldsBuilderModal()"
+					routerLink="./create"
 					*ngIf="canCreate"
 				>
 				</hyr-button>
@@ -45,7 +45,7 @@
 					[canDelete]="canDelete"
 					[canRestore]="canDelete"
 					[canEdit]="canUpdate && !extraField.deleted"
-					(edit)="showExtraFieldsBuilderModal(extraField)"
+					(edit)="onExtraFieldItemUpdate({ itemId: extraField._id })"
 					(delete)="onDeleteRestore(extraField)"
 					[iconClass]="INPUT_BUILDER_INPUTS_ICONS[extraField.type]"
 					[inputType]="'settings.form_builder.' + extraField.type"

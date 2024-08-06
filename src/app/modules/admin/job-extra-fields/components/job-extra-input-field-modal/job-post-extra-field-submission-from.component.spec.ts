@@ -1,19 +1,19 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { JobExtraInputFieldModalComponent } from './job-extra-input-field-modal.component';
+import { JobPostExtraFieldSubmissionFromComponent } from './job-post-extra-field-submission-from.component';
 
 describe('InputBuilderModalComponent', () => {
-	let component: JobExtraInputFieldModalComponent;
-	let fixture: ComponentFixture<JobExtraInputFieldModalComponent>;
+	let component: JobPostExtraFieldSubmissionFromComponent;
+	let fixture: ComponentFixture<JobPostExtraFieldSubmissionFromComponent>;
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
-			declarations: [JobExtraInputFieldModalComponent],
+			declarations: [JobPostExtraFieldSubmissionFromComponent],
 		}).compileComponents();
 	});
 
 	beforeEach(() => {
-		fixture = TestBed.createComponent(JobExtraInputFieldModalComponent);
+		fixture = TestBed.createComponent(JobPostExtraFieldSubmissionFromComponent);
 		component = fixture.componentInstance;
 		fixture.detectChanges();
 	});

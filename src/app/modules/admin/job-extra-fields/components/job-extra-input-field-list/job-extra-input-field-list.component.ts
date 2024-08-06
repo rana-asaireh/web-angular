@@ -8,7 +8,6 @@ import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { JobExtraFieldsList, JobExtraFieldItem } from '@shared/models/job-extra-fields.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { JobExtraInputFieldModalComponent } from '../job-extra-input-field-modal/job-extra-input-field-modal.component';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { INPUT_ACTION, JOB_POST_GENERAL } from '@shared/constants/general';
 import { FilterStatusOptions } from '@shared/models/user.model';
@@ -89,38 +88,6 @@ export class JobExtraInputFieldListComponent implements OnInit {
 			);
 	}
 
-	showExtraFieldsBuilderModal(input: JobExtraFieldItem | null = null): void {
-		this.inputBuilderModalReference = this.modalService.open(JobExtraInputFieldModalComponent, {
-			centered: true,
-		});
-		this.inputBuilderModalReference.componentInstance.action = input
-			? this.INPUT_ACTION.UPDATE
-			: this.INPUT_ACTION.CREATE;
-		this.inputBuilderModalReference.componentInstance.inputData = input;
-		this.inputBuilderModalReference.componentInstance.showValidations = true;
-
-		this.inputBuilderModalReference.result.then(
-			(modalData: { value: JobExtraFieldItem; action: string }) => {
-				this.isLoading = true;
-				if (modalData.action === this.INPUT_ACTION.UPDATE) {
-					this.jobExtraFieldsService.update(modalData.value, modalData.value._id).subscribe(() => {
-						this.onActionSuccess({ message: 'settings.extra_fields.extra_field_updated_successfully' });
-					});
-				} else {
-					this.jobExtraFieldsService.create(modalData.value).subscribe(() => {
-						this.onActionSuccess({
-							message: 'settings.extra_fields.extra_field_added_successfully',
-						});
-					});
-				}
-			},
-
-			() => {
-				this.isLoading = false;
-			},
-		);
-	}
-
 	onDeleteRestore(jobExtraFieldInputItem: JobExtraFieldItem): void {
 		const deleted = jobExtraFieldInputItem.deleted;
 		const name = jobExtraFieldInputItem.label;
@@ -186,5 +153,9 @@ export class JobExtraInputFieldListComponent implements OnInit {
 		$event.reset();
 		this.searchQuery.status = FilterStatusOptions.ACTIVE;
 		this.router.navigate([], { queryParams: {} });
+	}
+
+	onExtraFieldItemUpdate({ itemId }: { itemId: string }): void {
+		this.router.navigate([`admin/job-extra-fields/update/${itemId}`]);
 	}
 }
