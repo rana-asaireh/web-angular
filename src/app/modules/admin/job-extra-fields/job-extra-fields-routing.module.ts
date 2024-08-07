@@ -3,11 +3,13 @@ import { Routes, RouterModule } from '@angular/router';
 import { ViewGuard } from './guards/view.guard';
 import { JobExtraInputFieldListComponent } from './components/job-extra-input-field-list/job-extra-input-field-list.component';
 import { JobPostExtraFieldSubmissionFromComponent } from './components/job-post-extra-field-submission-from/job-post-extra-field-submission-from.component';
+import { CreateGuard } from './guards/create.guard';
+import { UpdateGuard } from './guards/update.guard';
 
 const routes: Routes = [
 	{ path: '', component: JobExtraInputFieldListComponent, canActivate: [ViewGuard] },
-	{ path: 'create', component: JobPostExtraFieldSubmissionFromComponent, canActivate: [ViewGuard] },
-	{ path: 'update/:id', component: JobPostExtraFieldSubmissionFromComponent, canActivate: [ViewGuard] },
+	{ path: 'create', component: JobPostExtraFieldSubmissionFromComponent, canActivate: [CreateGuard] },
+	{ path: 'update/:id', component: JobPostExtraFieldSubmissionFromComponent, canActivate: [UpdateGuard] },
 ];
 
 @NgModule({

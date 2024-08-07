@@ -5,7 +5,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import { INPUT_ACTION, JOB_POST_GENERAL } from '@shared/constants/general';
+import { JOB_POST_GENERAL } from '@shared/constants/general';
 import { INPUT_BUILDER_INPUTS_ICONS } from '@shared/constants/inputs';
 import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
 import { ExtraField, ExtraFieldsList } from '@shared/models/extra-field.model';
@@ -25,7 +25,6 @@ export class ExtraFieldsListComponent implements OnInit {
 	@Input() showExtraInputs = false;
 	@Input() translationsPrefix?: string;
 	extraFieldsList!: ExtraFieldsList;
-	INPUT_ACTION = INPUT_ACTION;
 	selectedFilter = FilterStatusOptions.ACTIVE;
 	isLoading = false;
 	searchQuery: { [key: string]: string } = {
@@ -34,7 +33,7 @@ export class ExtraFieldsListComponent implements OnInit {
 	};
 	searchInputValue = '';
 	INPUT_BUILDER_INPUTS_ICONS = INPUT_BUILDER_INPUTS_ICONS;
-	group!: string;
+	extraFieldGroup!: string;
 
 	constructor(
 		public modalService: NgbModal,
@@ -46,7 +45,7 @@ export class ExtraFieldsListComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.group = this.route.snapshot.params.group;
+		this.extraFieldGroup = this.route.snapshot.params.group;
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
 			const queryParams = this.route.snapshot.queryParams;
 			this.selectedFilter = queryParams?.filter || FilterStatusOptions.ACTIVE;
@@ -66,7 +65,7 @@ export class ExtraFieldsListComponent implements OnInit {
 					status: this.searchQuery.status,
 					term: this.searchQuery.term || '',
 				},
-				this.group,
+				this.extraFieldGroup,
 			)
 			.subscribe(
 				data => {
@@ -113,7 +112,7 @@ export class ExtraFieldsListComponent implements OnInit {
 			.then(result => {
 				if (result) {
 					this.isLoading = true;
-					this.extraFieldsService.delete(extraField._id || '', deleted, this.group).subscribe(
+					this.extraFieldsService.delete(extraField._id || '', deleted, this.extraFieldGroup).subscribe(
 						() => {
 							this.onActionSuccess({
 								message: extraField.deleted

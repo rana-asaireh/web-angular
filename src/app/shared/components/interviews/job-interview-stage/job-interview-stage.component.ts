@@ -327,11 +327,14 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 					.then(formValue => {
 						formValue = this.parseValue(formValue, fields);
 						// accept interview
-						if (this.interview.type === INTERVIEW_TIME_TYPE.FIXED) {
-							this.acceptOrRejectInterview('accept', this.interview.slots[0]._id, '', formValue);
-						} else {
-							this.acceptOrRejectInterview('accept', this.slotForm.value.slotsRadio, '', formValue);
-						}
+						this.acceptOrRejectInterview(
+							'accept',
+							this.interview.type === INTERVIEW_TIME_TYPE.FIXED
+								? this.interview.slots[0]._id
+								: this.slotForm.value.slotsRadio,
+							'',
+							formValue,
+						);
 					})
 					.catch(() => {});
 			});

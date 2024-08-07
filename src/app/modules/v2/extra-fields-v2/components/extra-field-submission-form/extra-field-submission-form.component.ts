@@ -2,7 +2,6 @@ import { Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { InputBuilderService } from '@shared/components/input-builder/input-builder.service';
-import { JobExtraFieldInput } from '@shared/models/job-extra-fields.model';
 import { ActivatedRoute, Router } from '@angular/router';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
@@ -90,10 +89,14 @@ export class ExtraFieldSubmissionFormComponent implements OnInit {
 		);
 	}
 
-	generateJobExtraFieldPayload(): JobExtraFieldInput {
+	generateJobExtraFieldPayload(): ExtraField {
+		const inputBuilderData = this.inputBuilderService.formatPayLoad(this.formGroup, this.extraField);
+		if (!this.showExtraInputs) {
+			return inputBuilderData;
+		}
 		const formValues = this.formGroup.value;
 		return {
-			...this.inputBuilderService.formatPayLoad(this.formGroup, this.extraField),
+			...inputBuilderData,
 			is_exportable: !!formValues.is_exportable,
 			is_importable: !!formValues.is_importable,
 			visible_to_jobseeker: !!formValues.visible_to_jobseeker,
@@ -103,28 +106,39 @@ export class ExtraFieldSubmissionFormComponent implements OnInit {
 	submitInput(): void {
 		this.isSubmiting = true;
 		this.formGroup.markAllAsTouched();
-		const formData: JobExtraFieldInput = this.generateJobExtraFieldPayload();
-		if (this.extraFieldItemId) {
-			this.extraFieldsService.update(formData, this.extraFieldItemId, this.group).subscribe(
-				() => {
-					this.onActionSuccess({ message: 'settings.extra_fields.extra_field_updated_successfully' });
-				},
-				() => {
-					this.isSubmiting = false;
-				},
-			);
-		} else {
-			this.extraFieldsService.create(formData, this.group).subscribe(
-				() => {
-					this.onActionSuccess({
-						message: 'settings.extra_fields.extra_field_added_successfully',
-					});
-				},
-				() => {
-					this.isSubmiting = false;
-				},
-			);
+		if (!this.formGroup.valid) {
+			return;
 		}
+		const formData: ExtraField = this.generateJobExtraFieldPayload();
+		if (this.extraFieldItemId) {
+			this.updateExtraField(formData);
+		} else {
+			this.createExtraField(formData);
+		}
+	}
+
+	createExtraField(formData: ExtraField): void {
+		this.extraFieldsService.create(formData, this.group).subscribe(
+			() => {
+				this.onActionSuccess({
+					message: 'settings.extra_fields.extra_field_added_successfully',
+				});
+			},
+			() => {
+				this.isSubmiting = false;
+			},
+		);
+	}
+
+	updateExtraField(formData: ExtraField): void {
+		this.extraFieldsService.update(formData, this.extraFieldItemId, this.group).subscribe(
+			() => {
+				this.onActionSuccess({ message: 'settings.extra_fields.extra_field_updated_successfully' });
+			},
+			() => {
+				this.isSubmiting = false;
+			},
+		);
 	}
 
 	onActionSuccess({ message }: { message: string; value?: string }): void {
