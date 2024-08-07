@@ -15,8 +15,9 @@ import { REQUISITION_TYPES } from '@shared/constants/jobs';
 import { NAME_REGEX } from '@shared/constants/regex';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
-import { JobExtraFieldInput } from '@shared/models/job-extra-fields.model';
+
 import { RegistrationForm } from '@shared/models/registration-form.model';
+import { ExtraField } from '@shared/models/extra-field.model';
 
 export function loadJobFormSchema({
 	jobPost,
@@ -40,7 +41,7 @@ export function loadJobFormSchema({
 	jobPost?: JobPostGETModel;
 	websiteSettings: WebsiteSettings;
 	formatDropdownAnswer: Function;
-	jobExtraFields: JobExtraFieldInput[];
+	jobExtraFields: ExtraField[];
 	selectedOrgStructure: any;
 	currentLang: string;
 	getApproversPrimaryFieldsAnswer: Function;

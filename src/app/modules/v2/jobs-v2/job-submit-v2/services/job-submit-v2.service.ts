@@ -57,7 +57,6 @@ import { STAGE_ACTIONS } from '@shared/constants/stages';
 import { TechnicalSettingsService } from '../../../../technical-settings/services/technical-settings.service';
 import { ReasonInputModalComponent } from '@shared/components/reason-input-modal/reason-input-modal.component';
 import { NgbActiveModal, NgbDate, NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { JobExtraFieldInput } from '@shared/models/job-extra-fields.model';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { InviewsService } from '@v2/inviews/services/inviews.service';
 import { TranslateService } from '@ngx-translate/core';
@@ -69,6 +68,7 @@ import { removeAlpha } from '@shared/utilities/url';
 import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
 import { loadJobFormSchema } from '@v2/jobs-v2/job-submit-v2/schemas/job-submit-form-schema';
 import { pascalCase } from '@shared/utilities/string';
+import { ExtraField } from '@shared/models/extra-field.model';
 @Injectable({
 	providedIn: 'root',
 })
@@ -112,7 +112,7 @@ export class JobSubmitV2Service {
 	jobId = '';
 	stages: Stage[] = [];
 	mainButtonInfoObject?: { label: string; actionName: string };
-	jobExtraFields: JobExtraFieldInput[] = [];
+	jobExtraFields: ExtraField[] = [];
 	salaryScaleLevel: any[] = [];
 	isSuperAdmin = false;
 	isSiteEmployer = false;
@@ -1603,7 +1603,7 @@ export class JobSubmitV2Service {
 		if (!this.jobExtraFields.length) {
 			return;
 		}
-		const fields: JobExtraFieldInput[] = [];
+		const fields: ExtraField[] = [];
 		const formInputValue: any = this.jobSubmitForm.getRawValue();
 		this.jobExtraFields.forEach(field => {
 			// get controlInputValues from form values
@@ -1651,7 +1651,7 @@ export class JobSubmitV2Service {
 		formData: any,
 		levelsApprovers: UnitApprover[],
 		hiringManagers: any[],
-		jobExtraFields: JobExtraFieldInput[],
+		jobExtraFields: ExtraField[],
 		translations: FieldsTranslations,
 	): void {
 		formData.stages = formData.stages?.filter((stage: string) => this.fixedStages.indexOf(stage) === -1);
@@ -1696,7 +1696,7 @@ export class JobSubmitV2Service {
 		translations: FieldsTranslations,
 	): void {
 		this.isLoading = true;
-		const jobExtraFields: JobExtraFieldInput[] = [];
+		const jobExtraFields: ExtraField[] = [];
 		this.jobPostListService
 			.createWithBasicDetails(
 				this.fromFormModelToAPIModel(
@@ -1733,7 +1733,7 @@ export class JobSubmitV2Service {
 		formData: any,
 		levelsApprovers: UnitApprover[],
 		hiringManagers: any[],
-		jobExtraFields: JobExtraFieldInput[],
+		jobExtraFields: ExtraField[],
 		translations: FieldsTranslations,
 	): void {
 		formData.stages = formData?.stages?.filter((stage: string) => this.fixedStages.indexOf(stage) === -1);
@@ -1779,7 +1779,7 @@ export class JobSubmitV2Service {
 		formData: any,
 		levelsApprovers: any[],
 		hiringManagers: any[],
-		jobExtraFields: JobExtraFieldInput[],
+		jobExtraFields: ExtraField[],
 		translations: FieldsTranslations,
 		basicDetailsOnly?: boolean,
 		isInviewsEnabled?: boolean,

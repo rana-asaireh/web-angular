@@ -4,7 +4,7 @@
 	[jobSubmitV2Service]="jobSubmitV2Service"
 ></hyr-nominee-card>
 <ng-container *ngFor="let compositeFormArray of compositeFormArrays?.controls; let last = last; let index = index">
-	<ng-container *ngFor="let childSchema of schema?.children">
+	<!-- <ng-container *ngFor="let childSchema of schema?.children">
 		<div [ngClass]="childSchema.config?.classes ?? []" *ngIf="childSchema?.children?.length">
 			<ng-container *ngFor="let subChildSchema of childSchema.children">
 				<ng-container
@@ -18,7 +18,7 @@
 			[ngTemplateOutletContext]="{childSchema :childSchema | DynamicInputSchemaFillAnswer: schema?.compositeFieldAnswer?.[index]?.[childSchema.key],compositeFormArray}"
 			*ngIf="!childSchema?.children?.length"
 		></ng-container>
-	</ng-container>
+	</ng-container> -->
 	<hyr-button
 		type="btn-outline-danger"
 		icon="ri-delete-bin-line"
