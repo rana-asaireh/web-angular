@@ -129,7 +129,7 @@ export class AddSurveyModalComponent implements OnInit, OnChanges {
 		if (this.isApplicationHasOnboardingOfficer) {
 			this.userRolesOptions.push({
 				_id: SURVEY_USER_ROLES_OPTIONS.OFFICER,
-				option: SURVEY_USER_ROLES_OPTIONS.OFFICER,
+				option: SURVEY_USER_ROLES_OPTIONS.ONBORDING_OFFICER,
 			});
 		}
 		// if the job application shared with agency then add agency as option to user roles dropdown list

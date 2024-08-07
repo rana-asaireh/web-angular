@@ -33,7 +33,7 @@ export class SurveyTableComponent implements OnInit, OnChanges {
 	roleTranslations = {
 		[SURVEY_USER_ROLES_OPTIONS.HIRING_MANAGER]: 'talent_acquisition.hiring_managers',
 		[SURVEY_USER_ROLES_OPTIONS.AGENCY]: 'talent_acquisition.agency',
-		[SURVEY_USER_ROLES_OPTIONS.OFFICER]: 'talent_acquisition.officer',
+		[SURVEY_USER_ROLES_OPTIONS.OFFICER]: 'talent_acquisition.onboarding_officer',
 		[SURVEY_USER_ROLES_OPTIONS.CANDIDATE]: 'talent_acquisition.candidates',
 		[SURVEY_USER_ROLES_OPTIONS.RECRUITER]: 'talent_acquisition.recruiter',
 	};
