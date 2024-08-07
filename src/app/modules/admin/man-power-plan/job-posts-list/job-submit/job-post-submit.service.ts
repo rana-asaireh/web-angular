@@ -16,7 +16,6 @@ import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { removeSpaces } from '@shared/utilities/string';
 import { Observable } from 'rxjs';
 import { Stage } from '@shared/models/stages.model';
-import { JobExtraFieldInput } from '@shared/models/job-extra-fields.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { City } from '@shared/models/countries-and-cities.model';
 import { Params } from '@angular/router';
@@ -26,6 +25,7 @@ import { isNotNullable, objectWithoutNullableDataV2 } from '@shared/utilities/ob
 import { NominatedCandidate } from '@shared/models/nominated-candidate.model';
 import { SelectedInviewsData } from '@shared/models/inviews.model';
 import { ALL_OPTIONS_ID } from '@shared/constants/general';
+import { ExtraField } from '@shared/models/extra-field.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -120,7 +120,7 @@ export class JobPostSubmitService {
 		formData: any,
 		levelsApprovers: any[],
 		hiringManagers: any[],
-		jobExtraFields: JobExtraFieldInput[],
+		jobExtraFields: ExtraField[],
 		translations: FieldsTranslations,
 		basicDetailsOnly?: boolean,
 		isInviewsEnabled?: boolean,

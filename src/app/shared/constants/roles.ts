@@ -348,6 +348,11 @@ export const ADMIN_ROLES = {
 	INVIEWS_TARGETED_PROFILE_CREATE: 'inviewsTargetedProfile_create',
 	INVIEWS_TARGETED_PROFILE_UPDATE: 'inviewsTargetedProfile_update',
 	INVIEWS_TARGETED_PROFILE_DELETE: 'inviewsTargetedProfile_delete',
+	EXTRA_FIELDS_LIST: 'ExtraFields_list',
+	EXTRA_FIELDS_CREATE: 'ExtraFields_create',
+	EXTRA_FIELDS_UPDATE: 'ExtraFields_update',
+	EXTRA_FIELDS_DELETE: 'ExtraFields_delete',
+	INTERVIEW_EXTRA_FIELDS_LIST: 'interviewExtraFields_list',
 };
 
 export const FIXED_ROLES = {

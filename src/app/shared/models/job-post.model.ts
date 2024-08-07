@@ -14,7 +14,6 @@ import { Approver } from '@shared/models/approver.model';
 import { NominatedCandidate } from './nominated-candidate.model';
 import { Stage, StageTemplate } from './stages.model';
 import { SharedWith, StatusHistory } from './job-post-item.model';
-import { JobExtraFieldInput } from './job-extra-fields.model';
 import { User } from './user.model';
 import { DropdownItem, DropdownListItem } from './dropdown-list-item.model';
 import { Currency } from './currency.model';
@@ -25,6 +24,7 @@ import { SortingCriteriaModel } from './sorting-criteria.model';
 import { PaginatedResponse } from './paginated.model';
 import { JobQuestionsGroup } from './job-questions.model';
 import { SalaryScaleUnit } from './salary-scale-units.model';
+import { ExtraField } from './extra-field.model';
 
 export interface UnitApprover {
 	unit_id: string;
@@ -129,7 +129,7 @@ export interface JobPost {
 	preferable?: Preferable;
 	selection_criteria?: SelectionCriteria;
 	hidden_fields?: HiddenFields;
-	job_extra_fields?: JobExtraFieldInput[];
+	job_extra_fields?: ExtraField[];
 	suggested?: boolean;
 	translations: FieldsTranslations;
 	inviews_job?: InviewsJobIds[];
@@ -376,7 +376,7 @@ export interface JobPostGETModel {
 	applicants_count: number;
 	external_shares?: ExternalShare[];
 	latest_status: StatusHistory;
-	job_extra_fields?: JobExtraFieldInput[];
+	job_extra_fields?: ExtraField[];
 	comment: {
 		_id: string;
 		by: {

@@ -835,6 +835,11 @@ export class MainNavMenuService {
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.JOB_EXTRA_FIELDS_LIST),
 					},
 					{
+						title: 'settings.extra_fields.face_to_face_interview',
+						link: '/admin/extra-fields/interview',
+						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.INTERVIEW_EXTRA_FIELDS_LIST),
+					},
+					{
 						title: 'settings.exportable_fields.exportable_fields_menu_item',
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.EXPORTABLE_FIELDS_LIST),
 						link: '/admin/exportable-fields/',
