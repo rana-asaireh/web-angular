@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { AuthService } from '../auth.service';
 import { environment } from 'src/environments/environment';
 import { FormGroup } from '@angular/forms';
@@ -7,12 +7,13 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { EXTERNAL_PAGES_CONSTANTS } from '@shared/constants/general';
 import { ActivatedRoute } from '@angular/router';
+import { RecaptchaService } from '../recaptcha.service';
 @Component({
 	selector: 'hyr-forget-password',
 	templateUrl: './forget-password.component.html',
 	styleUrls: ['./forget-password.component.scss'],
 })
-export class ForgetPasswordComponent implements OnInit {
+export class ForgetPasswordComponent implements OnInit, OnDestroy {
 	isLoading = false;
 	formSubmittedSuccessfully = false;
 	errorMsg = '';
@@ -35,9 +36,11 @@ export class ForgetPasswordComponent implements OnInit {
 		private authService: AuthService,
 		private inputsGenerator: InputsGeneratorService,
 		private route: ActivatedRoute,
+		private recaptchaService: RecaptchaService,
 	) {}
 
 	ngOnInit(): void {
+		this.recaptchaService.loadScript().then();
 		// generate the password form
 		this.form = this.inputsGenerator.generateFormGroup([this.email]);
 		const type = this.route.snapshot.paramMap.get('type');
@@ -92,4 +95,8 @@ export class ForgetPasswordComponent implements OnInit {
 		this.forgetPasswordSubmitted(this.formData);
 		this.isLoading = true;
 	};
+
+	ngOnDestroy(): void {
+		this.recaptchaService.removeRecaptchaScript();
+	}
 }
