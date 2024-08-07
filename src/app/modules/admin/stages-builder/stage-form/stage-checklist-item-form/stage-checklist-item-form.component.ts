@@ -391,6 +391,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 	dynamicDocEmailsInput: DynamicInput = {
 		key: 'dynamic_doc_emails',
 		label: 'settings.stages_builder.dynamic_doc_emails',
+		placeholder: 'settings.stages_builder.dynamic_doc_emails_placeholder',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		config: {
 			classes: 'mb-2',
