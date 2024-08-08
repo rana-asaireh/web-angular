@@ -7,7 +7,7 @@
 					}}<span [ngbTooltip]="'validation.is_required' | translate" class="text-danger fs-13">*</span></span
 				>
 				<hyr-form-input
-					*ngIf="isSensitiveCheckboxShown"
+					*ngIf="isInputTypeCanShowIsSensitiveCheckbox && showIsSensitiveDataCheckbox"
 					[input]="isSensitiveDataCheckbox"
 					[form]="formGroup"
 					(checkboxUpdated)="isSensitiveDataUpdated()"
@@ -19,7 +19,12 @@
 				(dropdownChanged)="inputTypesChanged($event)"
 			></hyr-form-input>
 		</div>
-
+		<hyr-form-input
+			*ngIf="isInputTypeCanShowIsSensitiveCheckbox && hideMainFields && inputData?.pre_defined"
+			[input]="isSensitiveDataCheckbox"
+			[form]="formGroup"
+			(checkboxUpdated)="isSensitiveDataUpdated()"
+		></hyr-form-input>
 		<!--  Validations  -->
 		<div *ngIf="showValidations">
 			<div class="w-100">

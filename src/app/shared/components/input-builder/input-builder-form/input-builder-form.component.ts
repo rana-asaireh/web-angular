@@ -60,7 +60,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 	@Output() inputTypeChanged = new EventEmitter();
 	@Input() showIsSensitiveDataCheckbox = false;
 	@Input() showConfirmationMessageForSensitiveDataCheckbox = true;
-	isSensitiveCheckboxShown = false;
+	isInputTypeCanShowIsSensitiveCheckbox = false;
 	selectedDropDownValue: DROPDOWN_VALUES | string | undefined;
 	selectedInputTypeValue: string | undefined;
 	inputBuilderTypes = INPUT_BUILDER_TYPES;
@@ -525,14 +525,12 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 	}
 
 	checkIfCanShowSensitiveCheckbox(): void {
-		this.isSensitiveCheckboxShown =
-			this.showIsSensitiveDataCheckbox &&
-			[
-				this.inputBuilderInputs.UPLOAD,
-				this.inputBuilderInputs.FREE_TEXT,
-				this.inputBuilderInputs.TEXT_INPUT,
-				this.inputBuilderInputs.PHONE,
-			].includes(this.formGroup.getRawValue().inputTypes);
+		this.isInputTypeCanShowIsSensitiveCheckbox = [
+			this.inputBuilderInputs.UPLOAD,
+			this.inputBuilderInputs.FREE_TEXT,
+			this.inputBuilderInputs.TEXT_INPUT,
+			this.inputBuilderInputs.PHONE,
+		].includes(this.formGroup.getRawValue().inputTypes);
 	}
 
 	removeAllControls(): void {
