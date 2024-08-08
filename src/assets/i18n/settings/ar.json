@@ -162,7 +162,7 @@
         "users.can_receive_applicant": "استقبال طلب",
         "users.can_request_job": "طلب وظيفة",
         "users.job_title": "مسمى وظيفي",
-        "users.user_roles_title":"مسمى ادوار المستخدم",
+        "users.user_roles_title_v1":"مسمى أدوار المستخدم",
         "granted_delegation":"التفويض الممنوح",
         "delegate_user_roles_title":"مسمى أدوار المستخدم المفوض",
         "delegate_to":"يُفَوِّض إلى",

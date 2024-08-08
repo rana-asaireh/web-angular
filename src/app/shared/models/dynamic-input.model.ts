@@ -137,6 +137,7 @@ export interface DynamicInputConfigs {
 	asButton?: boolean;
 	custom_error_msg?: string[];
 	isWithCancelSelectedItemConfirmation?: boolean;
+	datepickerPosition?: 'top-left' | 'top-right';
 }
 
 export interface Validations {

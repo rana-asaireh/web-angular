@@ -165,7 +165,7 @@
         "users.can_receive_applicant": "Receive Applicant",
         "users.can_request_job": "Request job",
         "users.job_title": "User Job Title",
-        "users.user_roles_title":"User Roles Title",
+        "users.user_roles_title_v1":"User Roles Title",
         "granted_delegation":"Granted Delegation",
         "delegate_user_roles_title":"Delegate User Roles Title",
         "delegate_to":"Delegate to",

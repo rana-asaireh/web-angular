@@ -27,11 +27,17 @@ export class DelegateFormComponent implements OnInit, OnDestroy {
 		key: 'delegate_period_from',
 		label: 'others.from',
 		type: INPUT_BUILDER_TYPES.DATE,
+		config: {
+			datepickerPosition: 'top-right',
+		},
 	};
 	delegatePeriodTo: DynamicInput = {
 		key: 'delegate_period_to',
 		label: 'others.to',
 		type: INPUT_BUILDER_TYPES.DATE,
+		config: {
+			datepickerPosition: 'top-left',
+		},
 	};
 	delegateRole: DynamicInput = {
 		key: 'delegate_role',
