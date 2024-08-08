@@ -992,7 +992,11 @@ export class StageChecklistItemFormComponent implements OnInit {
 		// Handle Document upload
 		this.showCanApprove = formValue[this.documentUpload.key] || dynamicDocument;
 
-		if (dynamicDocument) {
+		this.changeDynamicDocumentValidation(dynamicDocument);
+	}
+
+	changeDynamicDocumentValidation(isInputTypeDynamicDocument: boolean): void {
+		if (isInputTypeDynamicDocument) {
 			this.dynamicDocument.validation = { required: true };
 			this.form?.get(this.dynamicDocument.key)?.setValidators(Validators.required);
 		} else {
@@ -1464,6 +1468,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 		} else {
 			this.showCanApprove = false;
 		}
+		this.changeDynamicDocumentValidation(this.form?.getRawValue()?.inputTypes === DYNAMIC_DOCUMENT);
 		if (this.selectedInputType === BAYANATI_GRADE) {
 			// reset incharge to be only recruiter
 			this.resetCheckboxes();
