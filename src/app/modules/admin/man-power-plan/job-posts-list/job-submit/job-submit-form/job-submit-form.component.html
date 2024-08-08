@@ -615,9 +615,7 @@
 				<div
 					class="mb-3 col-12 col-md-6 col-lg-3"
 					*ngIf="
-						visibilityFormStatus?.jobseeker_registration_form &&
-						registrationFormsDropdown.options &&
-						registrationFormsDropdown.options.length > 1
+						visibilityFormStatus?.jobseeker_registration_form && registrationFormsDropdown?.options?.length
 					"
 				>
 					<hyr-form-input [form]="form" [input]="registrationFormsDropdown"></hyr-form-input>
