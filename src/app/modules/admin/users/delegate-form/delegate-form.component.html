@@ -1,0 +1,31 @@
+<div class="d-flex flex-column row-gap-2">
+	<hyr-dynamic-input-painter
+		*ngIf="!isGrantedUsersListType"
+		[inputData]="delegateTo"
+		[formGroup]="delegateFormGroup"
+		(dropDownSearch)="getUsersList($event)"
+	>
+	</hyr-dynamic-input-painter>
+	<hyr-dynamic-input-painter [inputData]="delegateRole" [formGroup]="delegateFormGroup"> </hyr-dynamic-input-painter>
+	<div class="d-flex flex-column row-gap-2">
+		<div class="d-flex justify-content-between w-100">
+			<div>{{ 'settings.admin.delegate_period' | translate }}</div>
+			<hyr-dynamic-input-painter
+				[inputData]="notSpecified"
+				[formGroup]="delegateFormGroup"
+				(checkboxUpdated)="notSpecifiedUpdated()"
+			>
+			</hyr-dynamic-input-painter>
+		</div>
+		<div class="d-flex justify-content-between mx-n2">
+			<hyr-dynamic-input-painter
+				class="w-50 px-2"
+				[inputData]="delegatePeriodFrom"
+				[formGroup]="delegateFormGroup"
+			>
+			</hyr-dynamic-input-painter>
+			<hyr-dynamic-input-painter class="w-50 px-2" [inputData]="delegatePeriodTo" [formGroup]="delegateFormGroup">
+			</hyr-dynamic-input-painter>
+		</div>
+	</div>
+</div>

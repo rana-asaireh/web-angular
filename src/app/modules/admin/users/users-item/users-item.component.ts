@@ -22,6 +22,7 @@ export class UserItemComponent implements OnInit {
 	@Input() canEdit = false;
 	@Input() canDelete = false;
 	@Input() currentLang!: string;
+	@Input() isGrantedUsersListType = false;
 	@Output() deleteModal = new EventEmitter<any>();
 	@Output() openUserModal = new EventEmitter<any>();
 	profileImage: SafeUrl | undefined = undefined;

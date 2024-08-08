@@ -12,6 +12,7 @@ import {
 } from '@shared/models/user.model';
 import { apiResponse } from '@shared/models/api-response';
 import { WorkExperience } from '@shared/models/work-experience.model';
+import { Admin } from '@shared/models/admin.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -39,8 +40,8 @@ export class UsersService {
 			},
 		});
 	}
-	getUserData(id: string): Observable<any> {
-		return this.http.get(`${apiPaths.admin.users.find}/${id}`);
+	getUserData(id: string): Observable<Admin> {
+		return this.http.get<Admin>(`${apiPaths.admin.users.find}/${id}`);
 	}
 
 	createUser(data: {}): Observable<any> {

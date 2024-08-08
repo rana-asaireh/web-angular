@@ -21,6 +21,7 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+import { Admin } from '@shared/models/admin.model';
 type actionType = 'edit' | 'create';
 
 @Component({
@@ -119,6 +120,20 @@ export class UserModalComponent implements OnInit {
 	};
 	modalSchema!: ModalWrapper;
 	isSiteManager = false;
+	delegationFeature: DynamicInput = {
+		key: 'is_delegate_to',
+		label: 'settings.admin.delegate',
+		value: false,
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+	userData?: Admin;
+	isGrantedUsersListType = false;
+
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		public translateService: TranslateService,
@@ -139,9 +154,9 @@ export class UserModalComponent implements OnInit {
 			title: this.userId ? 'settings.update_user_details' : 'settings.create_new_user',
 			submitLabel: this.userId ? 'others.update' : 'others.create',
 			type: 'submit',
+			withPadding: false,
 		};
 	}
-
 	loadData(id?: string): void {
 		const rolesServiceCall = this.userService.getRolesList();
 		const orgStructuresCall = this.orgStructureService.getAll();
@@ -152,6 +167,7 @@ export class UserModalComponent implements OnInit {
 				dropdownLoaders.push(orgStructuresCall);
 			}
 			combineLatest(dropdownLoaders).subscribe(([userData, roles, hiringManagerRoles, orgStructures]) => {
+				this.userData = userData;
 				this.hiringManagerId = (hiringManagerRoles.docs as Role[]).find(role => role.fixed)?._id;
 				const rolesList: Role[] = roles.docs;
 				const cleanUserRoles = userData.roles.filter(

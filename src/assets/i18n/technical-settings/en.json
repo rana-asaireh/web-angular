@@ -1,5 +1,6 @@
 {
     "technical_settings": {
+        "delegation_feature":"Delegation Feature",
         "hide_job_request_action":"Hide Job Request Action",
         "form_builder_email_trigger" : "Form Builder Email Trigger",
         "picture_size" : "Maximum Picture Upload Size",

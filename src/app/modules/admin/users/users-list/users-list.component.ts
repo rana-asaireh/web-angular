@@ -14,8 +14,10 @@ import { UserModalComponent } from '../user-modal/user-modal.component';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
-import { usersSchema } from '@v2/search/schemas/users-schema';
 import { objectWithoutNullableDataV2 } from '@shared/utilities/object';
+import { DelegateFormModalComponent } from '../delegate-form-modal/delegate-form-modal.component';
+import { FiltersSchema } from '@shared/models/filters-schema.model';
+import { getusersSchema } from '@v2/search/schemas/users-schema';
 @Component({
 	selector: 'hyr-users-list',
 	templateUrl: './users-list.component.html',
@@ -30,9 +32,14 @@ export class UsersListComponent implements OnInit {
 	canDelete = false;
 	isLoading = false;
 	noResultsFound = false;
-	usersSchema = [...usersSchema];
+	usersSchema: FiltersSchema[] = [];
 	currentLang!: string;
 	searchInputValue = '';
+	isGrantedUsersListType = false;
+	filterOptions = [
+		{ id: 0, key: 'active', value: 'active' },
+		{ id: 1, key: 'inactive', value: 'inactive' },
+	];
 
 	constructor(
 		private usersService: UsersService,
@@ -47,6 +54,7 @@ export class UsersListComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
+		this.isGrantedUsersListType = this.route.snapshot.data.isGrantedUsersListType;
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
 			this.paginationService.pagination.page = +(params.get('page') || '1');
@@ -90,15 +98,22 @@ export class UsersListComponent implements OnInit {
 	}
 
 	openUserModal(user?: User): void {
-		const modalReference = this.modalService.open(UserModalComponent);
-		if (user) {
-			modalReference.componentInstance.userId = user._id;
-		}
-		modalReference.result.then(({ isOnSubmitSuccess }) => {
-			if (isOnSubmitSuccess) {
-				this.loadUsers();
+		if (this.isGrantedUsersListType) {
+			const modalReference = this.modalService.open(DelegateFormModalComponent);
+			modalReference.componentInstance.isGrantedUsersListType = this.isGrantedUsersListType;
+			modalReference.componentInstance.userData = user;
+		} else {
+			const modalReference = this.modalService.open(UserModalComponent);
+			modalReference.componentInstance.isGrantedUsersListType = this.isGrantedUsersListType;
+			if (user) {
+				modalReference.componentInstance.userId = user._id;
 			}
-		});
+			modalReference.result.then(({ isOnSubmitSuccess }) => {
+				if (isOnSubmitSuccess) {
+					this.loadUsers();
+				}
+			});
+		}
 	}
 
 	deleteModal(user: User): void {
@@ -165,5 +180,9 @@ export class UsersListComponent implements OnInit {
 					classname: 'bg-success text-light',
 				});
 			});
+	}
+
+	getusersSchema(): void {
+		this.usersSchema = getusersSchema({ isGrantedUsersListType: this.isGrantedUsersListType });
 	}
 }
