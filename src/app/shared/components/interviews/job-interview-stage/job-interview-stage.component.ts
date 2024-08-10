@@ -50,7 +50,6 @@ import { LocationsService } from 'src/app/modules/admin/dropdown-values/location
 export class JobInterviewStageComponent implements OnInit, OnChanges {
 	@Input() jobItem!: Applicant;
 	@Output() actionClicked: EventEmitter<any> = new EventEmitter();
-	@Output() resetValue: EventEmitter<any> = new EventEmitter();
 	@Input() approver!: Admin | JobSeeker;
 	@Input() interviewSlot!: InterviewSlotGET;
 	@Input() interview!: InterviewGETModel;
