@@ -23,7 +23,7 @@ export class SharedApproveInterviewComponent implements OnInit, OnChanges {
 	@Output() actionClicked = new EventEmitter();
 	@Output() interviewAccepted = new EventEmitter();
 	@Output() interviewRejected = new EventEmitter();
-	@Output() resettValues = new EventEmitter();
+	@Output() rejectAcceptInterviewDefault = new EventEmitter();
 	interviewers?: string[];
 	hiringManagers: string[] = [];
 	recruiters: string[] = [];
@@ -43,9 +43,6 @@ export class SharedApproveInterviewComponent implements OnInit, OnChanges {
 		if (changes?.currentLang?.currentValue) {
 			this.currentLang = changes.currentLang.currentValue.toUpperCase();
 		}
-	}
-	resetAcceptRejectValues() {
-		this.resettValues.emit();
 	}
 	formatInterviewerStr(): void {
 		const interviewers: string[] = [];
