@@ -1231,11 +1231,6 @@ export class SettingsFormComponent implements OnInit {
 		label: 'technical_settings.picture_size',
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 	};
-	cvSize: DynamicInput = {
-		key: 'maximum_cv_upload_size',
-		label: 'technical_settings.maximum_cv_upload_size',
-		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-	};
 	hideJobsStatusFromCandidateSide: DynamicInput = {
 		key: 'hide_jobs_status_from_candidate_side',
 		label: 'technical_settings.hide_jobs_status_from_candidate_side',
@@ -1260,6 +1255,11 @@ export class SettingsFormComponent implements OnInit {
 		},
 	};
 
+	cvSize: DynamicInput = {
+		key: 'maximum_cv_upload_size',
+		label: 'technical_settings.maximum_cv_upload_size',
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+	};
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
 		private technicalSettingsService: TechnicalSettingsService,
