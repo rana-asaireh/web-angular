@@ -101,7 +101,7 @@ export class SharedApproveOfferInfoComponent implements OnInit {
 	}
 
 	findMoveToOfferStageTime(sharedOffer: Applicant): Date | undefined {
-		const offerStage = sharedOffer?.stages?.reverse()?.find(stage => {
+		const offerStage = [...(sharedOffer?.stages || [])]?.reverse()?.find(stage => {
 			return stage.stage === this.offerStage?._id;
 		});
 		return offerStage?.at;
