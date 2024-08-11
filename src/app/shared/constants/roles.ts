@@ -395,7 +395,6 @@ export const SURVEY_USER_ROLES_OPTIONS = {
 	OFFICER: 'Officer',
 	CANDIDATE: 'Candidate',
 	RECRUITER: 'Recruiter',
-	ONBORDING_OFFICER: 'onboarding officer',
 };
 
 export const FIXED_ROLES_KEYS = {
