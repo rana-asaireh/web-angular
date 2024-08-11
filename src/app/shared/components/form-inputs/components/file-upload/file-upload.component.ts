@@ -179,6 +179,11 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit, On
 				this.input?.config?.fileMaxSize ||
 				FILE_MAX_SIZE;
 		}
+		if (changes?.input?.currentValue && this.input?.config && this.input?.key === 'cv') {
+			this.input.config.fileMaxSize =
+				this.websiteSettignsService.getWebsiteSettings().maximum_cv_upload_size ||
+				this.input?.config?.fileMaxSize;
+		}
 	}
 
 	ngAfterViewInit(): void {
