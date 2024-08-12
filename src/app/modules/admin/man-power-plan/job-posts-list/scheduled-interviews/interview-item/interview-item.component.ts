@@ -87,7 +87,6 @@ export class InterviewItemComponent implements OnInit {
 	timeZoneOffset?: string;
 	isSuperAdmin = false;
 	isSiteEmployer = false;
-	documentDirection: string = document.dir;
 	getClickableLink = getClickableLink;
 	MEETING_LINK_TYPES = [
 		{

@@ -4,16 +4,18 @@
 	max-width: fit-content;
 }
 
-.col-border-separator-ltr {
+:host-context([dir='ltr']) .col-border-separator {
 	border-right: 1px solid $border-color;
 }
-.col-border-separator-rtl {
+:host-context([dir='rtl']) .col-border-separator {
 	border-left: 1px solid $border-color;
 }
 
+.col-border-separator {
+}
+
 @media (max-width: $md) {
-	.col-border-separator-ltr,
-	.col-border-separator-rtl {
+	.col-border-separator {
 		border-right: 0 !important;
 		border-left: 0 !important;
 		border-bottom: 1px solid $border-color;
