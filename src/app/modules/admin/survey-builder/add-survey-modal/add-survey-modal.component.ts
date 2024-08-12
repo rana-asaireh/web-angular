@@ -117,32 +117,32 @@ export class AddSurveyModalComponent implements OnInit, OnChanges {
 		this.userRolesOptions = [
 			{
 				_id: SURVEY_USER_ROLES_OPTIONS.HIRING_MANAGER,
-				option: 'settings.roles.' + SURVEY_USER_ROLES_OPTIONS.HIRING_MANAGER,
+				option: `settings.roles.${SURVEY_USER_ROLES_OPTIONS.HIRING_MANAGER}`,
 			},
 			{
 				_id: SURVEY_USER_ROLES_OPTIONS.CANDIDATE,
-				option: 'settings.roles.' + SURVEY_USER_ROLES_OPTIONS.CANDIDATE,
+				option: `settings.roles.${SURVEY_USER_ROLES_OPTIONS.CANDIDATE}`,
 			},
 		];
 		// if the job application has recruiter then add recruiter as option to user roles dropdown list
 		if (this.application.job_post.basic_details.recruiters.length) {
 			this.userRolesOptions.push({
 				_id: SURVEY_USER_ROLES_OPTIONS.RECRUITER,
-				option: 'settings.roles.' + SURVEY_USER_ROLES_OPTIONS.RECRUITER,
+				option: `settings.roles.${SURVEY_USER_ROLES_OPTIONS.RECRUITER}`,
 			});
 		}
 		// if the job application has onboarding officer then add officer as option to user roles dropdown list
 		if (this.isApplicationHasOnboardingOfficer) {
 			this.userRolesOptions.push({
 				_id: SURVEY_USER_ROLES_OPTIONS.OFFICER,
-				option: 'settings.roles.' + SURVEY_USER_ROLES_OPTIONS.OFFICER + '_v2',
+				option: `settings.roles.${SURVEY_USER_ROLES_OPTIONS.OFFICER}_v2`,
 			});
 		}
 		// if the job application shared with agency then add agency as option to user roles dropdown list
 		if (this.isApplicationSharedWithAgency) {
 			this.userRolesOptions.push({
 				_id: SURVEY_USER_ROLES_OPTIONS.AGENCY,
-				option: 'settings.roles.' + SURVEY_USER_ROLES_OPTIONS.AGENCY,
+				option: `settings.roles.${SURVEY_USER_ROLES_OPTIONS.AGENCY}`,
 			});
 		}
 		this.userRolesInput.options = this.userRolesOptions;
