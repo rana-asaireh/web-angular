@@ -996,13 +996,10 @@ export class StageChecklistItemFormComponent implements OnInit {
 	}
 
 	changeDynamicDocumentValidation({ isDynamicDocumentRequired }: { isDynamicDocumentRequired: boolean }): void {
-		if (isDynamicDocumentRequired) {
-			this.dynamicDocument.validation = { required: true };
-			this.form?.get(this.dynamicDocument.key)?.setValidators(Validators.required);
-		} else {
-			this.dynamicDocument.validation = { required: false };
-			this.form?.get(this.dynamicDocument.key)?.clearValidators();
-		}
+		this.dynamicDocument.validation = { required: isDynamicDocumentRequired };
+		isDynamicDocumentRequired
+			? this.form?.get(this.dynamicDocument.key)?.setValidators(Validators.required)
+			: this.form?.get(this.dynamicDocument.key)?.clearValidators();
 	}
 
 	enableDisableControl(controlKey: any, enabled: boolean, setEnabled = false): void {
