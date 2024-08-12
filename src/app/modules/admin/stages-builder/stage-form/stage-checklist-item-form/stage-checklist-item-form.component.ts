@@ -394,20 +394,11 @@ export class StageChecklistItemFormComponent implements OnInit {
 		placeholder: 'settings.stages_builder.dynamic_doc_emails_placeholder',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		config: {
-			classes: 'mb-2',
-			addTag: (text: string) => {
-				if (EMAIL_REGEX.test(text?.toLowerCase())) {
-					return Promise.resolve(text);
-				}
-
-				return Promise.reject();
-			},
+			addTag: this.validateEmail,
 			multiple: true,
 		},
 	};
 
-	dynamicDocumentPage = 1;
-	dynamicDocumentLastPage = 1;
 	inChargeRequiredError = false;
 	canApproveError = false;
 	selectedProjectLocations: any[] = [];
@@ -1655,5 +1646,13 @@ export class StageChecklistItemFormComponent implements OnInit {
 			);
 		});
 		this.ref.detectChanges();
+	}
+
+	validateEmail(email: string): Promise<string> {
+		if (EMAIL_REGEX.test(email?.toLowerCase())) {
+			return Promise.resolve(email);
+		}
+
+		return Promise.reject();
 	}
 }
