@@ -62,7 +62,7 @@ export interface DynamicInputConfigs {
 	hideTopLabel?: boolean;
 	labelTemplate?: TemplateRef<any>;
 	classes?: string;
-	addTag?: boolean;
+	addTag?: boolean | ((term: string) => Promise<unknown>);
 	labelClasses?: string;
 	isSwitch?: boolean;
 	switchSize?: string;

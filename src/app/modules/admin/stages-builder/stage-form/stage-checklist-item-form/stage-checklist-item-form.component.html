@@ -417,5 +417,14 @@
 				</div>
 			</div>
 		</div>
+		<div class="col-12 p-4 border-top" *ngIf="form && form.value?.inputTypes === DYNAMIC_DOCUMENT">
+			<label class="font-weight-bolder mb-2">
+				{{ 'settings.stages_builder.send_by_email' | translate }}
+			</label>
+			<hyr-dynamic-input-painter
+				[inputData]="dynamicDocEmailsInput"
+				[formGroup]="form"
+			></hyr-dynamic-input-painter>
+		</div>
 	</ng-template>
 </hyr-modal-wrapper>
