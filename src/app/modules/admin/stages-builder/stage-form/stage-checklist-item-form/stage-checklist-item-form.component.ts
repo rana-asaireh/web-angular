@@ -719,7 +719,6 @@ export class StageChecklistItemFormComponent implements OnInit {
 					option: email,
 				};
 			}),
-			value: this.itemObject?.dynamic_doc_emails,
 			answer: this.itemObject?.dynamic_doc_emails,
 		};
 		this.dynamicDocument = {
