@@ -139,8 +139,15 @@ export class InterviewService {
 	sendWebexRequest(websiteSettings: WebsiteSettings): Observable<string | undefined> {
 		return new Observable(subscribe =>
 			this.authService.webexAuth(websiteSettings.webex_settings.required_fields).subscribe(
-				response => {
-					subscribe.next(response);
+				code => {
+					this.authService.sendWebexCodeAuth({ webexCode: code }).subscribe(
+						result => {
+							subscribe.next(result.data.access_token);
+						},
+						error => {
+							subscribe.error(error);
+						},
+					);
 				},
 				error => {
 					subscribe.error(error);
