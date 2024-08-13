@@ -867,14 +867,17 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 					formValue.meetingLinkType === MEETING_LINK_TYPES.WEBEX &&
 					formValue.meetingLinkSource === MEETING_LINK_SOURCE.GENERATED
 				) {
-					this.interviewService
-						.sendWebexRequest(this.websiteSettings)
-						.subscribe((accessToken: string | undefined) => {
+					this.interviewService.sendWebexRequest(this.websiteSettings).subscribe(
+						accessToken => {
 							if (accessToken) {
 								formValue.access_token = accessToken;
 								this.submitInviteInterview(formValue);
 							}
-						});
+						},
+						() => {
+							this.inviteBtnDisabled = false;
+						},
+					);
 				} else {
 					this.submitInviteInterview(formValue);
 				}

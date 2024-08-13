@@ -143,7 +143,8 @@ export class InterviewService {
 					subscribe.next(response);
 				},
 				error => {
-					this.toastService.show(error?.message, {
+					subscribe.error(error);
+					this.toastService.show(error, {
 						classname: 'bg-danger text-light',
 					});
 				},

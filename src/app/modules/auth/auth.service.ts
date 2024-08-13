@@ -284,7 +284,7 @@ export class AuthService {
 					if (response.data) {
 						subscribe.next(response.data);
 					} else {
-						subscribe.error(response.data);
+						subscribe.error('interview.there_is_a_problem_with_webex');
 					}
 					this.webexChannel?.close();
 				};

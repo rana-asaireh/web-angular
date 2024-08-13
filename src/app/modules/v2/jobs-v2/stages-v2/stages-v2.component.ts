@@ -605,17 +605,15 @@ export class StagesV2Component implements OnInit, OnDestroy {
 			});
 		} else if (
 			this.websiteSettings?.webex_settings?.enabled &&
-			data.interview_details.webex_settings === MEETING_LINK_TYPES.WEBEX &&
-			data.interview_details.webex_settings === MEETING_LINK_SOURCE.GENERATED
+			data.interview_details.meetingLinkType === MEETING_LINK_TYPES.WEBEX &&
+			data.interview_details.meetingLinkSource === MEETING_LINK_SOURCE.GENERATED
 		) {
-			this.interviewService
-				.sendWebexRequest(this.websiteSettings)
-				.subscribe((accessToken: string | undefined) => {
-					if (accessToken) {
-						data.interview_details.access_token = accessToken;
-						this.submitBulkInterview(data);
-					}
-				});
+			this.interviewService.sendWebexRequest(this.websiteSettings).subscribe(accessToken => {
+				if (accessToken) {
+					data.interview_details.access_token = accessToken;
+					this.submitBulkInterview(data);
+				}
+			});
 		} else {
 			this.submitBulkInterview(data);
 		}
