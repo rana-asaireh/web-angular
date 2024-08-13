@@ -30,6 +30,7 @@ import { UaePassModalComponent } from './uae-pass-modal/uae-pass-modal.component
 import { LOGIN_USER_TYPES } from '@shared/constants/users';
 import { Subscription } from 'rxjs';
 import { getAlpha } from '@shared/utilities/url';
+import { RecaptchaService } from '../recaptcha.service';
 @Component({
 	selector: 'hyr-login',
 	templateUrl: './login.component.html',
@@ -93,9 +94,11 @@ export class LoginComponent implements OnInit, OnDestroy {
 		private modalService: NgbModal,
 		private ngZone: NgZone,
 		private websiteSettingsService: WebsiteSettingsService,
+		private recaptchaService: RecaptchaService,
 	) {}
 
 	ngOnInit(): void {
+		this.recaptchaService.loadScript();
 		// generate the login form
 		this.form = this.inputsGenerator.generateFormGroup([this.email, this.password, this.rememberMe]);
 		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
@@ -135,6 +138,7 @@ export class LoginComponent implements OnInit, OnDestroy {
 		if (this.queryParamsSubscription) {
 			this.queryParamsSubscription.unsubscribe();
 		}
+		this.recaptchaService.removeRecaptchaScript();
 	}
 
 	loadLoginProviders(): void {
