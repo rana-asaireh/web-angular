@@ -159,7 +159,7 @@
         "can_see_all_uploaded_documents": "Can see all uploaded documents",
         "google_meet": "Google Meet",
         "zoom": "Zoom",
-        "webex": "Cisco Webex",
+        "webex_v1": "Cisco Webex",
         "other": "Other",
         "evaluation_form_settings": "Evaluation Form Settings",
         "evaluation_form_score": "Evaluation Form Score",
