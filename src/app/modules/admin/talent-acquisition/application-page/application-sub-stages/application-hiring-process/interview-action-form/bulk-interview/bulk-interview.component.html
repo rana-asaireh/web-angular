@@ -496,14 +496,14 @@
 					</div>
 					<div class="mt-3 px-3 pb-3">
 						<label
-							*ngIf="msteamsIntegrationEnabled() || zoomIntegrationEnabled()"
+							*ngIf="canShowMeetingLinkSourceType()"
 							class="text-capitalize text-black font-weight-bold w-100 mb-3"
 						>
 							{{ 'talent_acquisition.meeting_link_source' | translate }}
 							<span [ngbTooltip]="'validation.is_required' | translate" class="text-danger fs-13">*</span>
 						</label>
 						<hyr-dynamic-input-painter
-							*ngIf="msteamsIntegrationEnabled() || zoomIntegrationEnabled()"
+							*ngIf="canShowMeetingLinkSourceType()"
 							[inputData]="meetingLinkSource"
 							[formGroup]="interviewForm"
 							(checkboxUpdated)="meetingTypeUpdated()"

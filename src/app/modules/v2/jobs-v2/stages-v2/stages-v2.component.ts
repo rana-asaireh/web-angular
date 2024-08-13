@@ -603,6 +603,19 @@ export class StagesV2Component implements OnInit, OnDestroy {
 					this.submitBulkInterview(data);
 				}
 			});
+		} else if (
+			this.websiteSettings?.webex_settings?.enabled &&
+			data.interview_details.webex_settings === MEETING_LINK_TYPES.WEBEX &&
+			data.interview_details.webex_settings === MEETING_LINK_SOURCE.GENERATED
+		) {
+			this.interviewService
+				.sendWebexRequest(this.websiteSettings)
+				.subscribe((accessToken: string | undefined) => {
+					if (accessToken) {
+						data.interview_details.access_token = accessToken;
+						this.submitBulkInterview(data);
+					}
+				});
 		} else {
 			this.submitBulkInterview(data);
 		}

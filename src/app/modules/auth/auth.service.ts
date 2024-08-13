@@ -41,8 +41,11 @@ export class AuthService {
 	msalLoginWindow: any;
 	zoomChannel: BroadcastChannel | null = null;
 	zoomLoginWindow: any;
+	webexChannel: BroadcastChannel | null = null;
+	webexLoginWindow: any;
 	oAuthService!: OAuthService;
 	translateService!: TranslateService;
+
 	constructor(
 		private http: HttpClient,
 		private currentUser: CurrentUserService,
@@ -253,6 +256,37 @@ export class AuthService {
 						subscribe.error('interview.there_is_a_problem_with_zoom_code');
 					}
 					this.zoomChannel?.close();
+				};
+			}
+		});
+	}
+
+	webexAuth({ client_id, scope }: { client_id: string; scope: string }): Observable<string> {
+		try {
+			this.webexChannel = new BroadcastChannel('webex');
+		} catch (error) {
+			return new Observable(subscribe => {
+				subscribe.error(error);
+			});
+		}
+		if (this.webexLoginWindow) {
+			this.webexLoginWindow.close();
+		}
+		return new Observable(subscribe => {
+			const redirectUri = encodeURIComponent(`${window.location.origin}/assets/html/redirect.html`);
+			// const webexAuthUrl = `https://webexapis.com/v1/authorize?client_id=${clientId}&response_type=code&redirect_uri=${redirectUri}&scope=${scope}`;
+			console.log(redirectUri, client_id, scope);
+			this.webexLoginWindow = window.open(
+				`https://webexapis.com/v1/authorize?client_id=${client_id}&response_type=code&redirect_uri=http%3A%2F%2Flocalhost%3A4200%2Fassets%2Fhtml%2Fwebex-login.html&scope=spark%3Akms%20meeting%3Aschedules_read%20meeting%3Aschedules_write`,
+			);
+			if (this.webexChannel) {
+				this.webexChannel.onmessage = (response: MessageEvent) => {
+					if (response.data) {
+						subscribe.next(response.data);
+					} else {
+						subscribe.error(response.data);
+					}
+					this.webexChannel?.close();
 				};
 			}
 		});

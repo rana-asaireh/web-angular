@@ -145,6 +145,7 @@ export interface WebsiteSettings {
 	picture_size: string;
 	hide_jobs_status_from_candidate_side: boolean;
 	hide_job_request_action: boolean;
+	webex_settings: ActiveService;
 }
 
 export interface WebsiteSettingsDefaultValues {

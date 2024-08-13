@@ -22,6 +22,7 @@ import { JobCustomizationWrapperComponent } from './job-customization/job-custom
 import { FilterCustomizationWrapperComponent } from './filter-customization/filter-customization-wrapper/filter-customization-wrapper.component';
 import { FilterCustomizationComponent } from './filter-customization/filter-customization.component';
 import { CvCustomizationComponent } from './cv-customization/cv-customization.component';
+import { WebexSettingsComponent } from './settings-form/webex-settings/webex-settings.component';
 
 @NgModule({
 	declarations: [
@@ -43,6 +44,7 @@ import { CvCustomizationComponent } from './cv-customization/cv-customization.co
 		FilterCustomizationWrapperComponent,
 		FilterCustomizationComponent,
 		CvCustomizationComponent,
+		WebexSettingsComponent,
 	],
 	imports: [
 		CommonModule,

@@ -14,7 +14,12 @@ import { InterviewListHistoryModalComponent } from '../application-page/applicat
 import { Applicant } from '@shared/models/applicant';
 import { HttpClient } from '@angular/common/http';
 import { apiPaths } from '@shared/api-paths';
-import { INTERVIEW_CHANNEL, RESCHEDULE_INTERVIEW_ACTIONS } from '@shared/constants/stages';
+import {
+	INTERVIEW_CHANNEL,
+	MEETING_LINK_SOURCE,
+	MEETING_LINK_TYPES,
+	RESCHEDULE_INTERVIEW_ACTIONS,
+} from '@shared/constants/stages';
 import { FormGroup } from '@angular/forms';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { InputBase } from '@shared/components/form-inputs/input-base';
@@ -131,6 +136,20 @@ export class InterviewService {
 		);
 	}
 
+	sendWebexRequest(websiteSettings: WebsiteSettings): Observable<string | undefined> {
+		return new Observable(subscribe =>
+			this.authService.webexAuth(websiteSettings.webex_settings.required_fields).subscribe(
+				response => {
+					subscribe.next(response);
+				},
+				error => {
+					this.toastService.show(error?.message, {
+						classname: 'bg-danger text-light',
+					});
+				},
+			),
+		);
+	}
 	openEvaluationFormsModal(
 		application: Applicant,
 		interviews?: InterviewGETModel[],
@@ -218,5 +237,86 @@ export class InterviewService {
 			data.interviewForm.removeControl(data.meetingLinkSource.key);
 			data.interviewForm.removeControl(data.locationDropdown.key);
 		}
+	}
+
+	canShowMeetingLinkSourceType({
+		websiteSettings,
+		meetingLinkType,
+	}: {
+		websiteSettings: WebsiteSettings;
+		meetingLinkType: string;
+	}): boolean {
+		return (
+			this.msteamsIntegrationEnabled({ websiteSettings, meetingLinkType }) ||
+			this.zoomIntegrationEnabled({ websiteSettings, meetingLinkType }) ||
+			this.webexIntegrationEnabled({ websiteSettings, meetingLinkType })
+		);
+	}
+
+	msteamsIntegrationEnabled({
+		websiteSettings,
+		meetingLinkType,
+	}: {
+		websiteSettings: WebsiteSettings;
+		meetingLinkType: string;
+	}): boolean {
+		return websiteSettings.msteams_settings?.enabled && meetingLinkType === MEETING_LINK_TYPES.MICROSOFT_TEAMS;
+	}
+
+	zoomIntegrationEnabled({
+		websiteSettings,
+		meetingLinkType,
+	}: {
+		websiteSettings: WebsiteSettings;
+		meetingLinkType: string;
+	}): boolean {
+		return websiteSettings?.zoom_settings?.enabled && meetingLinkType === MEETING_LINK_TYPES.ZOOM;
+	}
+
+	webexIntegrationEnabled({
+		websiteSettings,
+		meetingLinkType,
+	}: {
+		websiteSettings: WebsiteSettings;
+		meetingLinkType: string;
+	}): boolean {
+		return websiteSettings?.webex_settings?.enabled && meetingLinkType === MEETING_LINK_TYPES.WEBEX;
+	}
+
+	meetingTypeUpdated({
+		websiteSettings,
+		interviewForm,
+		interviewIdKey,
+		meetingLinkSourceKey,
+		interviewPassCodeKey,
+	}: {
+		websiteSettings: WebsiteSettings;
+		interviewForm: FormGroup;
+		interviewIdKey: string;
+		meetingLinkSourceKey: string;
+		interviewPassCodeKey: string;
+	}): void {
+		const interviewFormValue = interviewForm.value;
+		const meetingLinkType = interviewFormValue.meetingLinkType;
+		const canShowMeetingLinkSourceType = this.canShowMeetingLinkSourceType({
+			websiteSettings,
+			meetingLinkType,
+		});
+		if (!canShowMeetingLinkSourceType) {
+			interviewForm.removeControl(meetingLinkSourceKey);
+		}
+		if (canShowMeetingLinkSourceType && interviewFormValue.meetingLinkSource === MEETING_LINK_SOURCE.GENERATED) {
+			interviewForm.get(interviewIdKey)?.disable();
+			interviewForm.get(interviewPassCodeKey)?.disable();
+		} else {
+			interviewForm.get(interviewIdKey)?.enable();
+			interviewForm.get(interviewPassCodeKey)?.enable();
+		}
+		interviewForm.controls?.interviewPassCode?.patchValue(
+			websiteSettings?.online_meeting?.[interviewForm?.value?.meetingLinkType]?.passcode,
+		);
+		interviewForm.controls?.interviewId?.patchValue(
+			websiteSettings?.online_meeting?.[interviewForm?.value?.meetingLinkType]?.link,
+		);
 	}
 }

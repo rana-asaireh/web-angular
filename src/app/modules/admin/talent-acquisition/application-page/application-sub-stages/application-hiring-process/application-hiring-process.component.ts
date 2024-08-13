@@ -862,6 +862,19 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 							this.submitInviteInterview(formValue);
 						}
 					});
+				} else if (
+					this.websiteSettings?.webex_settings?.enabled &&
+					formValue.meetingLinkType === MEETING_LINK_TYPES.WEBEX &&
+					formValue.meetingLinkSource === MEETING_LINK_SOURCE.GENERATED
+				) {
+					this.interviewService
+						.sendWebexRequest(this.websiteSettings)
+						.subscribe((accessToken: string | undefined) => {
+							if (accessToken) {
+								formValue.access_token = accessToken;
+								this.submitInviteInterview(formValue);
+							}
+						});
 				} else {
 					this.submitInviteInterview(formValue);
 				}
