@@ -98,7 +98,7 @@ export class LoginComponent implements OnInit, OnDestroy {
 	) {}
 
 	ngOnInit(): void {
-		this.recaptchaService.loadScript().then();
+		this.recaptchaService.loadScript();
 		// generate the login form
 		this.form = this.inputsGenerator.generateFormGroup([this.email, this.password, this.rememberMe]);
 		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {

@@ -45,7 +45,7 @@ export class EmployerSignupComponent implements OnInit, OnDestroy {
 	) {}
 
 	ngOnInit(): void {
-		this.recaptchaService.loadScript().then();
+		this.recaptchaService.loadScript();
 		this.registrationFormStep = this.employerRegistrationFromStepsSchema[0];
 		this.formSections = this.employerRegistrationFromStepsSchema[0].sections;
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();

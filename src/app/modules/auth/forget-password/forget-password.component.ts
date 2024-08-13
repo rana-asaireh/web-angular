@@ -40,7 +40,7 @@ export class ForgetPasswordComponent implements OnInit, OnDestroy {
 	) {}
 
 	ngOnInit(): void {
-		this.recaptchaService.loadScript().then();
+		this.recaptchaService.loadScript();
 		// generate the password form
 		this.form = this.inputsGenerator.generateFormGroup([this.email]);
 		const type = this.route.snapshot.paramMap.get('type');

@@ -77,7 +77,7 @@ export class AcceptOfferModalComponent implements OnInit, OnDestroy {
 	ngOnInit(): void {
 		this.isUserLoggedIn = this.currentuserService.isCurrentUserLoggedIn();
 		if (!this.isUserLoggedIn) {
-			this.recaptchaService.loadScript().then();
+			this.recaptchaService.loadScript();
 		}
 		this.modalSchema = {
 			title:

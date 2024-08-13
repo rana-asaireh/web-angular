@@ -142,7 +142,7 @@ export class SignupFormComponent implements OnInit, AfterViewInit, OnDestroy {
 
 	ngOnInit(): void {
 		this.registrationFormId = this.route.snapshot.queryParamMap.get('id');
-		this.recaptchaService.loadScript().then();
+		this.recaptchaService.loadScript();
 		if (this.currentUserService.isCurrentUserLoggedIn()) {
 			this.router.navigate([this.currentUserService.getUserDefaultPage()]);
 		}
