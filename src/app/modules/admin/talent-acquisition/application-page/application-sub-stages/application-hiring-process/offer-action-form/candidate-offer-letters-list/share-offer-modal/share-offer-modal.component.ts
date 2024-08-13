@@ -83,24 +83,7 @@ export class ShareOfferModalComponent implements OnInit {
 			'approversLevelsCounter',
 			this.inputsGenerator.generateFormControl(this.approversLevelsCounter),
 		);
-		this.modalSchema = {
-			title: this.isApproversFirst
-				? 'talent_acquisition.share_with_approvers'
-				: 'talent_acquisition.share_with_candidate',
-			submitLabel:
-				this.isApproversFirstFromActiveOffer &&
-				!this.isApproversFirst &&
-				this.canUpdateApprovers &&
-				!this.approversUpdated &&
-				this.levels?.length
-					? 'talent_acquisition.update_and_share_approvers'
-					: !this.isApproversFirst && this.canUpdateApprovers && !this.approversUpdated && this.levels?.length
-					? 'talent_acquisition.update_approvers'
-					: this.isApproversFirst && this.canUpdateApprovers && !this.approversUpdated && this.levels?.length
-					? 'talent_acquisition.update_and_share'
-					: 'others.share',
-			isHeaderWithBorder: true,
-		};
+		this.modalSchema = this.generateModalSchema();
 	}
 
 	get levels(): FormArray {
@@ -220,5 +203,25 @@ export class ShareOfferModalComponent implements OnInit {
 		if (this.levels.valid) {
 			this.activeModal.close(this.formGroup.value.levels);
 		}
+	}
+	generateModalSchema() {
+		const isApproversFirstCondition = this.isApproversFirst;
+		const isUpdateApproversCondition = this.canUpdateApprovers && !this.approversUpdated && this.levels?.length;
+		const isUpdateAndShareCondition =
+			this.isApproversFirstFromActiveOffer && !this.isApproversFirst && isUpdateApproversCondition;
+
+		return {
+			title: isApproversFirstCondition
+				? 'talent_acquisition.share_with_approvers'
+				: 'talent_acquisition.share_with_candidate',
+			submitLabel: isUpdateAndShareCondition
+				? 'talent_acquisition.update_and_share_approvers'
+				: !isApproversFirstCondition && isUpdateApproversCondition
+				? 'talent_acquisition.update_approvers'
+				: isApproversFirstCondition && isUpdateApproversCondition
+				? 'talent_acquisition.update_and_share'
+				: 'others.share',
+			isHeaderWithBorder: true,
+		};
 	}
 }
