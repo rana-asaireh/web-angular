@@ -36,7 +36,7 @@ export class PhoneInputComponent implements AfterViewInit, OnChanges, OnDestroy 
 	private privateIntlTelInput!: intlTelInput.Plugin;
 	MAX_FIELD_LENGTH = 16;
 	validNumber = true;
-	valueChangeSubscription!: Subscription;
+	valueChangeSubscription: Subscription | undefined;
 
 	constructor(private phoneInputService: PhoneInputService) {
 		this.input = {
@@ -145,7 +145,7 @@ export class PhoneInputComponent implements AfterViewInit, OnChanges, OnDestroy 
 
 	ngOnDestroy(): void {
 		this.phoneInputService.countyCodeObservable$.unsubscribe();
-		this.valueChangeSubscription.unsubscribe();
+		this.valueChangeSubscription?.unsubscribe();
 	}
 
 	isValidNumber() {
