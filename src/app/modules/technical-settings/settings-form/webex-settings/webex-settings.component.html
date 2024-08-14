@@ -1,0 +1,23 @@
+<h6 class="fs-16">
+	{{ 'technical_settings.webex_v1' | translate }}
+</h6>
+<hyr-dynamic-input-painter
+	[inputData]="webexEnabled"
+	[formGroup]="formGroup"
+	(checkboxUpdated)="webexEnabledChanged({ value: $event.event.control.value })"
+>
+</hyr-dynamic-input-painter>
+<div class="row mt-2 row-gap-1">
+	<div class="col-md-4">
+		<hyr-dynamic-input-painter [inputData]="webexApiLink" [formGroup]="formGroup"> </hyr-dynamic-input-painter>
+	</div>
+	<div class="col-md-4">
+		<hyr-dynamic-input-painter [inputData]="webexClientId" [formGroup]="formGroup"> </hyr-dynamic-input-painter>
+	</div>
+	<div class="col-md-4">
+		<hyr-dynamic-input-painter [inputData]="webexClientSecret" [formGroup]="formGroup"> </hyr-dynamic-input-painter>
+	</div>
+	<div class="col-md-4">
+		<hyr-dynamic-input-painter [inputData]="webexScope" [formGroup]="formGroup"> </hyr-dynamic-input-painter>
+	</div>
+</div>
