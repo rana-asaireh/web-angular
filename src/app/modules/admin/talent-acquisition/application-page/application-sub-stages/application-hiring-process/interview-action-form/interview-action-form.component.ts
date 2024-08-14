@@ -173,6 +173,8 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	};
 	canDoActionOnJobApplication = false;
 	isHiringManagerHasViewOnly = false;
+	isShowMeetingLinkSourceType = false;
+	isShowGeneratedHint = false;
 
 	constructor(
 		public activeModal: NgbActiveModal,
@@ -1001,21 +1003,25 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		}
 	}
 
-	msteamsIntegrationEnabled(): boolean {
-		return this.interviewService.msteamsIntegrationEnabled({
-			websiteSettings: this.websiteSettings,
-			meetingLinkType: this.interviewForm.value.meetingLinkType,
-		});
+	canShowGeneratedHint() {
+		this.isShowGeneratedHint =
+			this.interviewForm.value.meetingLinkSource === MEETING_LINK_SOURCE.GENERATED &&
+			this.interviewService.isMsteamsIntegrationEnabled({
+				websiteSettings: this.websiteSettings,
+				meetingLinkType: this.interviewForm.value.meetingLinkType,
+			});
 	}
 
-	canShowMeetingLinkSourceType(): boolean {
-		return this.interviewService.canShowMeetingLinkSourceType({
+	canShowMeetingLinkSourceType() {
+		this.isShowMeetingLinkSourceType = this.interviewService.canShowMeetingLinkSourceType({
 			websiteSettings: this.websiteSettings,
 			meetingLinkType: this.interviewForm.value.meetingLinkType,
 		});
 	}
 
 	meetingTypeUpdated(): void {
+		this.canShowMeetingLinkSourceType();
+		this.canShowGeneratedHint();
 		this.interviewService.meetingTypeUpdated({
 			websiteSettings: this.websiteSettings,
 			interviewForm: this.interviewForm,

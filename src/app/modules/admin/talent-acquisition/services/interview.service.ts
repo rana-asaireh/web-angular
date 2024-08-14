@@ -255,13 +255,13 @@ export class InterviewService {
 		meetingLinkType: string;
 	}): boolean {
 		return (
-			this.msteamsIntegrationEnabled({ websiteSettings, meetingLinkType }) ||
-			this.zoomIntegrationEnabled({ websiteSettings, meetingLinkType }) ||
-			this.webexIntegrationEnabled({ websiteSettings, meetingLinkType })
+			this.isMsteamsIntegrationEnabled({ websiteSettings, meetingLinkType }) ||
+			this.iszoomIntegrationEnabled({ websiteSettings, meetingLinkType }) ||
+			this.isWebexIntegrationEnabled({ websiteSettings, meetingLinkType })
 		);
 	}
 
-	msteamsIntegrationEnabled({
+	isMsteamsIntegrationEnabled({
 		websiteSettings,
 		meetingLinkType,
 	}: {
@@ -271,7 +271,7 @@ export class InterviewService {
 		return websiteSettings.msteams_settings?.enabled && meetingLinkType === MEETING_LINK_TYPES.MICROSOFT_TEAMS;
 	}
 
-	zoomIntegrationEnabled({
+	iszoomIntegrationEnabled({
 		websiteSettings,
 		meetingLinkType,
 	}: {
@@ -281,7 +281,7 @@ export class InterviewService {
 		return websiteSettings?.zoom_settings?.enabled && meetingLinkType === MEETING_LINK_TYPES.ZOOM;
 	}
 
-	webexIntegrationEnabled({
+	isWebexIntegrationEnabled({
 		websiteSettings,
 		meetingLinkType,
 	}: {
