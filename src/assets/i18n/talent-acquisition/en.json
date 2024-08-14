@@ -1,5 +1,8 @@
 {
     "talent_acquisition": {
+        "onsite_invitation_header" :"On-site Signature Invitation",
+        "onsite_invitation_body" : "Are you sure you want to send the on-site signature invitation to the candidate?",
+        "send_onside_invitation" : "Send On-Site Signature Invitation",
         "back_to_landing_page" : "Back to Home Page",
         "summary": "Summary",
         "published" : "Published",

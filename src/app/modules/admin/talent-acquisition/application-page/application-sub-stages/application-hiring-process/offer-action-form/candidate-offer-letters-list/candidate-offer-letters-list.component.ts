@@ -1,4 +1,4 @@
-import { Component, Input, EventEmitter, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, Input, EventEmitter, OnInit, Output, ViewChild, OnChanges, SimpleChanges } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { Approver, HireOfferModel, HiringOfferModel } from '@shared/models/hiring-offer.model';
@@ -11,19 +11,22 @@ import { JobPostGETModel } from '@shared/models/job-post.model';
 import { Applicant } from '@shared/models/applicant';
 import { OnSiteCandidateSignatureComponent } from '../on-site-candidate-signature/on-site-candidate-signature.component';
 import { ShareOfferModalComponent } from './share-offer-modal/share-offer-modal.component';
-import { SHARED_ITEM_STATUS, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { OFFER_INVITATION_STATUS, SHARED_ITEM_STATUS, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { ApplicationDetailService } from '../../../../application-detail.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { capitalizeSentences } from '@shared/utilities/string';
+import { MODAL_TYPES, ModalComponent } from '@shared/components/modal/modal.component';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-candidate-offer-letters-list',
 	templateUrl: './candidate-offer-letters-list.component.html',
 	styleUrls: ['./candidate-offer-letters-list.component.scss'],
 })
-export class CandidateOfferLettersListComponent implements OnInit {
+export class CandidateOfferLettersListComponent implements OnInit, OnChanges {
 	@Output() offerShared = new EventEmitter<any>();
 	@Output() offerApproversUpdated = new EventEmitter<any>();
 	@Output() regenerateNewOfferClicked = new EventEmitter<any>();
@@ -36,6 +39,10 @@ export class CandidateOfferLettersListComponent implements OnInit {
 	@Input() currentStageId = '';
 	@Input() jobPost!: JobPostGETModel;
 	@Input() stageName = '';
+	canShareOfferToApprovers = false;
+	canShareOfferToCandidate = false;
+	canSendOfferInvitation = false;
+	isOfferInvitationEnabled = false;
 
 	canUpdateApprovers = false;
 	@ViewChild('offersHistoryListModal') offersHistoryListModal: any;
@@ -58,6 +65,11 @@ export class CandidateOfferLettersListComponent implements OnInit {
 		private toastService: ToastService,
 		private translationService: TranslateService,
 	) {}
+	ngOnChanges(changes: SimpleChanges): void {
+		if (changes?.activeOffer?.currentValue) {
+			this.checkOfferActions();
+		}
+	}
 
 	ngOnInit(): void {
 		this.initRoles();
@@ -83,6 +95,7 @@ export class CandidateOfferLettersListComponent implements OnInit {
 
 	getWebsiteSettings(): void {
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		this.isOfferInvitationEnabled = this.websiteSettings.enable_onsite_offer_invitation;
 		if (this.websiteSettings.show_routing_docs) {
 			this.isOfferWithRoutingDoc();
 		}
@@ -157,8 +170,8 @@ export class CandidateOfferLettersListComponent implements OnInit {
 		);
 	}
 
-	canShareOfferToApprovers(): boolean {
-		return (
+	checkIfcanShareOfferToApprovers(): boolean {
+		const canShareOffer = !!(
 			((this.activeOffer.approvers_first || this.currentStageClone?.skip_candidate_action) &&
 				!this.activeOffer.shared_with_approvers) ||
 			(!this.activeOffer.approvers_first &&
@@ -166,21 +179,73 @@ export class CandidateOfferLettersListComponent implements OnInit {
 				this.activeOffer.approved_by_jobseeker.approved !== 1 &&
 				this.activeOffer.approved_by_approvers !== 1)
 		);
+
+		return this.checkIfCanShareOffer({ canShareOffer });
 	}
 
-	canShareOfferToCandidate(): boolean {
+	checkIfCanShareOffer({ canShareOffer }: { canShareOffer: boolean }): boolean {
+		return !!(
+			((this.isOfferInvitationEnabled &&
+				this.activeOffer?.onsite_invitation?.status === OFFER_INVITATION_STATUS.ACCEPTED) ||
+				!this.isOfferInvitationEnabled) &&
+			canShareOffer
+		);
+	}
+
+	inviteCandidate(): void {
+		const modalReference = this.modalService.open(ModalComponent);
+		modalReference.componentInstance.header = this.translateService.instant(
+			'talent_acquisition.onsite_invitation_header',
+		);
+		modalReference.componentInstance.body = this.translateService.instant(
+			'talent_acquisition.onsite_invitation_body',
+		);
+		modalReference.componentInstance.type = MODAL_TYPES.FORM;
+		modalReference.componentInstance.inputs = [
+			{
+				key: 'location',
+				label: 'talent_acquisition.location',
+				type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+				dropdown_values_key: DROPDOWN_VALUES.LOCATIONS,
+				dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+			},
+			{
+				key: 'date',
+				label: 'talent_acquisition.date',
+				type: INPUT_BUILDER_TYPES.DATE,
+				validations: { min_date: 'now' },
+			},
+			{
+				key: 'time',
+				label: 'talent_acquisition.time',
+				type: INPUT_BUILDER_TYPES.TIME_PICKER,
+			},
+		] as DynamicInput[];
+	}
+
+	checkIfCanSendInvitationOffer(): boolean {
+		return this.isOfferInvitationEnabled && !this.activeOffer?.onsite_invitation?.status;
+	}
+
+	checkOfferActions(): void {
+		this.canShareOfferToApprovers = this.checkIfcanShareOfferToApprovers();
+		this.canShareOfferToCandidate = this.checkIfcanShareOfferToCandidate();
+		this.canSendOfferInvitation = this.checkIfCanSendInvitationOffer();
+	}
+
+	checkIfcanShareOfferToCandidate(): boolean {
 		if (this.currentStageClone?.skip_candidate_action) {
 			return false;
 		}
-		return (
+		const canShareOffer =
 			(!this.activeOffer.approvers_first &&
 				this.activeOffer.approved_by_jobseeker.approved === SHARED_ITEM_STATUS.WAITING &&
 				this.activeOffer.approved_by_approvers !== 0) ||
 			(this.activeOffer.approvers_first &&
 				this.activeOffer.shared_with_approvers === true &&
 				this.activeOffer.approved_by_approvers === 1 &&
-				this.activeOffer.approved_by_jobseeker.approved === SHARED_ITEM_STATUS.WAITING)
-		);
+				this.activeOffer.approved_by_jobseeker.approved === SHARED_ITEM_STATUS.WAITING);
+		return this.checkIfCanShareOffer({ canShareOffer });
 	}
 
 	showOffersHistoryModal(): void {

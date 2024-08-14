@@ -1,6 +1,7 @@
 import { WithFullName } from './with-full-name.model';
 import { RoutingDoc } from '@shared/models/routing-doc';
 import { Admin } from './admin.model';
+import { LocationGetModel } from './locations.model';
 
 export interface ApprovedByJobseeker {
 	approved: number;
@@ -69,6 +70,7 @@ export interface HiringOfferModel {
 	created_by: CreatedBy;
 	approvers: Approver[];
 	salary_to_be_offered: number;
+	onsite_invitation?: { status: number; time: Date; timezone: string; reason?: string; location: LocationGetModel };
 	created_at: Date;
 	shared_with_approvers: boolean;
 	shared_with_candidate: boolean;

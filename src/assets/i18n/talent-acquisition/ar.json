@@ -1,5 +1,8 @@
 {
     "talent_acquisition": {
+        "onsite_invitation_header" :"دعوة للتوقيع في الموقع",
+        "onsite_invitation_body":"هل أنت متأكد أنك تريد إرسال دعوة التوقيع في الموقع إلى المرشح؟",
+        "send_onside_invitation" : "إرسال دعوة للتوقيع في الموقع", 
         "back_to_landing_page" : "العودة إلى الصفحة الرئيسية",
         "summary": "ملخص",
         "published" : "تم النشر",
