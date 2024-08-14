@@ -6,7 +6,6 @@ import {
 	Input,
 	OnChanges,
 	OnDestroy,
-	OnInit,
 	Output,
 	ViewChild,
 } from '@angular/core';
@@ -14,13 +13,14 @@ import { AbstractControl, FormGroup } from '@angular/forms';
 import { InputBase } from '../../input-base';
 import * as intlTelInput from 'intl-tel-input';
 import { PhoneInputService } from './phone-input.service';
+import { Subscription } from 'rxjs';
 
 @Component({
 	selector: 'hyr-phone-input',
 	templateUrl: './phone-input.component.html',
 	styleUrls: ['./phone-input.component.scss'],
 })
-export class PhoneInputComponent implements OnInit, AfterViewInit, OnChanges, OnDestroy {
+export class PhoneInputComponent implements AfterViewInit, OnChanges, OnDestroy {
 	@Input() input: InputBase<string>;
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() public options: intlTelInput.Options = {
@@ -36,6 +36,7 @@ export class PhoneInputComponent implements OnInit, AfterViewInit, OnChanges, On
 	private privateIntlTelInput!: intlTelInput.Plugin;
 	MAX_FIELD_LENGTH = 16;
 	validNumber = true;
+	valueChangeSubscription!: Subscription;
 
 	constructor(private phoneInputService: PhoneInputService) {
 		this.input = {
@@ -56,12 +57,10 @@ export class PhoneInputComponent implements OnInit, AfterViewInit, OnChanges, On
 		}
 	}
 
-	ngOnInit(): void {}
-
 	ngAfterViewInit(): void {
 		this.privateIntlTelInput = intlTelInput(this.inputElement.nativeElement, this.options);
 		if (this.form.controls) {
-			this.form.controls[this.input.key].valueChanges.subscribe(value => {
+			this.valueChangeSubscription = this.form.controls[this.input.key].valueChanges.subscribe(value => {
 				this.syncValueWithNationalNumberValue(value);
 			});
 		}
@@ -146,6 +145,7 @@ export class PhoneInputComponent implements OnInit, AfterViewInit, OnChanges, On
 
 	ngOnDestroy(): void {
 		this.phoneInputService.countyCodeObservable$.unsubscribe();
+		this.valueChangeSubscription.unsubscribe();
 	}
 
 	isValidNumber() {
