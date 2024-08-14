@@ -64,6 +64,7 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 	@Input() acceptedInterview = false;
 	@ContentChild('rejectAcceptInterviewButton') rejectAcceptInterviewButtonRef!: TemplateRef<any>;
 	@Output() rejectAcceptInterviewDefault: EventEmitter<any> = new EventEmitter();
+	@Output() interviewModalClosed: EventEmitter<void> = new EventEmitter();
 	@ViewChild('interviewDateTimePopup') interviewDateTimePopup: any;
 	selectedInterview: InterviewGETModel | null = null;
 	dateTimeDetailsForInterviewModalReference: any;
@@ -291,21 +292,26 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 			body.extra_fields = extraFieldValues;
 		}
 
-		this.jobsService.acceptOrRejectInterview(this.interview._id, body).subscribe(data => {
-			if (data) {
-				const msg =
-					action === 'accept'
-						? 'job_seeker.interview_accepted_successfully'
-						: 'job_seeker.interview_rejected_successfully';
-				this.toastService.show(this.translate.instant(msg), {
-					classname: 'bg-success text-light',
-				});
-				if (!this.easyApproval) {
-					this.loadInterview(this.jobItem._id);
+		this.jobsService.acceptOrRejectInterview(this.interview._id, body).subscribe(
+			data => {
+				if (data) {
+					const msg =
+						action === 'accept'
+							? 'job_seeker.interview_accepted_successfully'
+							: 'job_seeker.interview_rejected_successfully';
+					this.toastService.show(this.translate.instant(msg), {
+						classname: 'bg-success text-light',
+					});
+					if (!this.easyApproval) {
+						this.loadInterview(this.jobItem._id);
+					}
 				}
-			}
-			this.actionClicked.emit();
-		});
+				this.actionClicked.emit();
+			},
+			() => {
+				this.interviewModalClosed.emit();
+			},
+		);
 	}
 
 	acceptInterview(): void {
@@ -336,7 +342,9 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 							formValue,
 						);
 					})
-					.catch(() => {});
+					.catch(() => {
+						this.interviewModalClosed.emit();
+					});
 			});
 		}
 	}
@@ -351,7 +359,9 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 			.then(() => {
 				this.acceptOrRejectInterview('reject', '', this.reasonForm.value.reason);
 			})
-			.catch(() => {});
+			.catch(() => {
+				this.interviewModalClosed.emit();
+			});
 	}
 
 	reasonFormSubmitted(modal: NgbActiveModal): void {
