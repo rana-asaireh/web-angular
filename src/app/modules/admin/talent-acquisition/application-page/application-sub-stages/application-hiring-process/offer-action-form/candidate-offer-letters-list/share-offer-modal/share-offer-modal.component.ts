@@ -83,7 +83,7 @@ export class ShareOfferModalComponent implements OnInit {
 			'approversLevelsCounter',
 			this.inputsGenerator.generateFormControl(this.approversLevelsCounter),
 		);
-		this.modalSchema = this.generateModalSchema();
+		this.generateModalSchema();
 	}
 
 	get levels(): FormArray {
@@ -204,13 +204,14 @@ export class ShareOfferModalComponent implements OnInit {
 			this.activeModal.close(this.formGroup.value.levels);
 		}
 	}
+
 	generateModalSchema() {
 		const isApproversFirstCondition = this.isApproversFirst;
 		const isUpdateApproversCondition = this.canUpdateApprovers && !this.approversUpdated && this.levels?.length;
 		const isUpdateAndShareCondition =
 			this.isApproversFirstFromActiveOffer && !this.isApproversFirst && isUpdateApproversCondition;
 
-		return {
+		this.modalSchema = {
 			title: isApproversFirstCondition
 				? 'talent_acquisition.share_with_approvers'
 				: 'talent_acquisition.share_with_candidate',
