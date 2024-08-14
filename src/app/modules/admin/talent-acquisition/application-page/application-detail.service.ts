@@ -332,4 +332,8 @@ export class ApplicationDetailService {
 		});
 		return [...documents];
 	}
+
+	// 	inviteCandidateForOnsideSignature() : Observable<HiringOfferModel> {
+	// return this.http.post(apiPaths)
+	// 	}
 }

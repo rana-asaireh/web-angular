@@ -1,5 +1,5 @@
 import { Component, Input, EventEmitter, OnInit, Output, ViewChild, OnChanges, SimpleChanges } from '@angular/core';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { Approver, HireOfferModel, HiringOfferModel } from '@shared/models/hiring-offer.model';
 import { downloadFile } from '@shared/utilities/download-file';
@@ -20,6 +20,9 @@ import { capitalizeSentences } from '@shared/utilities/string';
 import { MODAL_TYPES, ModalComponent } from '@shared/components/modal/modal.component';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { Timezone } from '@shared/models/timezones.model';
+import { TimezonesService } from '@shared/services/timezones/timezones.service';
+import { dateToTimeZoneUTC } from '@shared/utilities/dates';
 
 @Component({
 	selector: 'hyr-candidate-offer-letters-list',
@@ -30,6 +33,7 @@ export class CandidateOfferLettersListComponent implements OnInit, OnChanges {
 	@Output() offerShared = new EventEmitter<any>();
 	@Output() offerApproversUpdated = new EventEmitter<any>();
 	@Output() regenerateNewOfferClicked = new EventEmitter<any>();
+	@Output() candidateInvited = new EventEmitter<any>();
 	@Output() offerUpdated = new EventEmitter<void>();
 	@Input() stageToView: Stage | undefined;
 	@Input() editableMode = true;
@@ -39,13 +43,13 @@ export class CandidateOfferLettersListComponent implements OnInit, OnChanges {
 	@Input() currentStageId = '';
 	@Input() jobPost!: JobPostGETModel;
 	@Input() stageName = '';
+	@ViewChild('offersHistoryListModal') offersHistoryListModal: any;
 	canShareOfferToApprovers = false;
 	canShareOfferToCandidate = false;
 	canSendOfferInvitation = false;
 	isOfferInvitationEnabled = false;
-
+	timezoneOptions: Timezone[] = [];
 	canUpdateApprovers = false;
-	@ViewChild('offersHistoryListModal') offersHistoryListModal: any;
 	currentStageClone?: Stage;
 	selectedOfferId = '';
 	websiteSettings!: WebsiteSettings;
@@ -64,6 +68,7 @@ export class CandidateOfferLettersListComponent implements OnInit, OnChanges {
 		private applicationDetailService: ApplicationDetailService,
 		private toastService: ToastService,
 		private translationService: TranslateService,
+		private timezoneService: TimezonesService,
 	) {}
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes?.activeOffer?.currentValue) {
@@ -74,6 +79,9 @@ export class CandidateOfferLettersListComponent implements OnInit, OnChanges {
 	ngOnInit(): void {
 		this.initRoles();
 		this.getWebsiteSettings();
+		if (this.isOfferInvitationEnabled) {
+			this.loadTimeZones();
+		}
 		this.currentStageClone = this.jobPost.stages_clone.find((stage: Stage) => {
 			return stage._id === this.application?.current_stage.stage._id;
 		});
@@ -83,6 +91,13 @@ export class CandidateOfferLettersListComponent implements OnInit, OnChanges {
 		});
 		this.showStageToView();
 	}
+
+	loadTimeZones(): void {
+		this.timezoneService.loadTimeZones().subscribe(data => {
+			this.timezoneOptions = data;
+		});
+	}
+
 	initRoles() {
 		this.canDoActionOnJobApplication = this.currentUserService.canDoActionOnJobApplication();
 	}
@@ -193,6 +208,20 @@ export class CandidateOfferLettersListComponent implements OnInit, OnChanges {
 	}
 
 	inviteCandidate(): void {
+		const modalReference = this.loadInvitationModal();
+		modalReference.result
+			.then(data => {
+				console.log(data);
+				const date = dateToTimeZoneUTC(
+					Date.UTC(data.date.year, data.date.month - 1, data.date.day, data.time.hour, data.time.minute, 0),
+					data.timezone,
+				);
+				this.candidateInvited.emit({ location: data.location, date });
+			})
+			.catch();
+	}
+
+	loadInvitationModal(): NgbModalRef {
 		const modalReference = this.modalService.open(ModalComponent);
 		modalReference.componentInstance.header = this.translateService.instant(
 			'talent_acquisition.onsite_invitation_header',
@@ -201,6 +230,7 @@ export class CandidateOfferLettersListComponent implements OnInit, OnChanges {
 			'talent_acquisition.onsite_invitation_body',
 		);
 		modalReference.componentInstance.type = MODAL_TYPES.FORM;
+		modalReference.componentInstance.confirmationType = 'submit';
 		modalReference.componentInstance.inputs = [
 			{
 				key: 'location',
@@ -220,7 +250,20 @@ export class CandidateOfferLettersListComponent implements OnInit, OnChanges {
 				label: 'talent_acquisition.time',
 				type: INPUT_BUILDER_TYPES.TIME_PICKER,
 			},
+			{
+				key: 'timezone',
+				label: 'talent_acquisition.timezone',
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+				options: this.timezoneOptions.map(timezone => {
+					return {
+						_id: timezone.name,
+						option: this.translateService.instant(`interview.timezone.${timezone.name}`),
+					};
+				}),
+			},
 		] as DynamicInput[];
+
+		return modalReference;
 	}
 
 	checkIfCanSendInvitationOffer(): boolean {

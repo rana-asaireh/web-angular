@@ -74,6 +74,10 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 		}
 	}
 
+	inviteCandidate({ date, location }: { date: string; location: string }): void {
+		console.log(date, location);
+	}
+
 	getStageToView(): void {
 		if (!this.editableMode) {
 			this.talentAcquisitionService.stageToViewObservable$.subscribe((stageToView: any) => {

@@ -541,6 +541,7 @@ export const apiPaths = {
 			offerActionForApprovers: `${environment.apiPath}/job-offer/{id}/approver-action`,
 			offerActionForSeeker: `${environment.apiPath}/job-offer/{id}/candidate-action`,
 			onSiteCandidateSign: `${environment.apiPath}/job-offer/{id}/on-site-candidate-sign`,
+			onSiteSignatureInvitation: `${environment.apiPath}/job-offer/`,
 			updateChecklistItem: `${environment.apiPath}/job-applications/{id}/checklist`,
 			getChecklistItems: `${environment.apiPath}/job-applications/{application_id}/checklist/{stage_id}`,
 			rejectedItemEmail: `${environment.apiPath}/job-applications/rejected-item-email`,
