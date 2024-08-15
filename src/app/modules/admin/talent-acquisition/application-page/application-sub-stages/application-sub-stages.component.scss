@@ -43,6 +43,11 @@
 					border-radius: $border-radius-lg !important;
 				}
 			}
+			@media (min-width: $xxxl) {
+				& {
+					flex-basis: auto;
+				}
+			}
 		}
 	}
 
