@@ -163,7 +163,7 @@
 	</div>
 	<!-- STATUS -->
 	<ng-container *ngIf="!isBayanatiGrade">
-		<div class="d-flex flex-column row-gap-1 col-auto ml-lg-3 text-right">
+		<div class="d-flex flex-column row-gap-1 ml-lg-3 text-right w-100">
 			<div *ngIf="isFieldStatusVisible()" class="mb-0">
 				<div
 					*ngIf="getFieldStatus() === CHECKLIST_STATUS.REJECTED"
@@ -197,7 +197,7 @@
 				"
 			>
 				<span class="text-warning font-weight-bold">{{ 'talent_acquisition.pending' | translate }}</span>
-				<span class="fs-12 font-italic text-color">
+				<span class="fs-12 font-italic text-color text-break">
 					{{ 'talent_acquisition.waiting_to_be_handled_v1' | translate: { incharge: waitingMessage } }}
 					<span
 						class="fs-12 font-italic text-color"
