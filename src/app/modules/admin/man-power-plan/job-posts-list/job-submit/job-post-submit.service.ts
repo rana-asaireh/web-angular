@@ -198,8 +198,14 @@ export class JobPostSubmitService {
 				}),
 				job_type: formData.jobType,
 				contract_period: formData.contractPeriod,
-				similar_job_titles: formData?.similar_job_titles?.map((title: { label: string }) => title.label) || [],
-				similar_majors: formData?.similar_majors?.map((majors: { label: string }) => majors.label) || [],
+				similar_job_titles:
+					formData?.similar_job_titles
+						.map((title: { label: string }) => title.label || title)
+						.filter((label: string) => label) || [],
+				similar_majors:
+					formData?.similar_majors
+						.map((major: { label: string }) => major.label || major)
+						.filter((label: string) => label) || [],
 				job_country: formData.countryOfTheJob,
 				job_city: formData.cityOfTheJob,
 				sector: formData.sector,
