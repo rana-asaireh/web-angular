@@ -74,8 +74,10 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 		}
 	}
 
-	inviteCandidate({ date, location }: { date: string; location: string }): void {
-		console.log(date, location);
+	inviteCandidate(data: { job_offer_id: string; time: string; time_zone: string; location: string }): void {
+		this.applicationDetailService.inviteCandidateForOnsideSignature(data).subscribe(() => {
+			this.getApplicationOffers();
+		});
 	}
 
 	getStageToView(): void {

@@ -333,7 +333,12 @@ export class ApplicationDetailService {
 		return [...documents];
 	}
 
-	// 	inviteCandidateForOnsideSignature() : Observable<HiringOfferModel> {
-	// return this.http.post(apiPaths)
-	// 	}
+	inviteCandidateForOnsideSignature(body: {
+		job_offer_id: string;
+		time: string;
+		time_zone: string;
+		location: string;
+	}): Observable<HiringOfferModel> {
+		return this.http.post<HiringOfferModel>(apiPaths.admin.talentAcquisition.onSiteSignatureInvitation, body);
+	}
 }

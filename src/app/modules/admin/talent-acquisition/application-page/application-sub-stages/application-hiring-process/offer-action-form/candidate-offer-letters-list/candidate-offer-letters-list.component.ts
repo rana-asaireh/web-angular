@@ -111,6 +111,7 @@ export class CandidateOfferLettersListComponent implements OnInit, OnChanges {
 	getWebsiteSettings(): void {
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.isOfferInvitationEnabled = this.websiteSettings.enable_onsite_offer_invitation;
+		console.log(this.isOfferInvitationEnabled);
 		if (this.websiteSettings.show_routing_docs) {
 			this.isOfferWithRoutingDoc();
 		}
@@ -211,12 +212,16 @@ export class CandidateOfferLettersListComponent implements OnInit, OnChanges {
 		const modalReference = this.loadInvitationModal();
 		modalReference.result
 			.then(data => {
-				console.log(data);
-				const date = dateToTimeZoneUTC(
+				const time = dateToTimeZoneUTC(
 					Date.UTC(data.date.year, data.date.month - 1, data.date.day, data.time.hour, data.time.minute, 0),
 					data.timezone,
 				);
-				this.candidateInvited.emit({ location: data.location, date });
+				this.candidateInvited.emit({
+					location: data.location,
+					time,
+					time_zone: data.timezone,
+					job_offer_id: this.activeOffer._id,
+				});
 			})
 			.catch();
 	}
