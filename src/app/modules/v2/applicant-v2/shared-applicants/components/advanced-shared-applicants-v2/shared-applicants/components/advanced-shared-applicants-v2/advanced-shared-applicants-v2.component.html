@@ -294,7 +294,7 @@
 					[actions]="actions"
 					[applicantData]="applicantData"
 					[jobDetails]="applicantData.job_post"
-					(applicationUpdated)="getApplicantsList(paginationService.pagination.page)"
+					(actionPerformed)="getApplicantsList(paginationService.pagination.page)"
 					size="btn-md"
 				></hyr-applicant-actions-list>
 			</div>

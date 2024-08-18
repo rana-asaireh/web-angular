@@ -42,7 +42,7 @@
 				[applicantData]="applicantObject"
 				[actions]="actions"
 				(tagsAdded)="addTags($event)"
-				(applicationUpdated)="this.profileUpdated.emit()"
+				(actionPerformed)="this.profileUpdated.emit()"
 				size="btn-md"
 			></hyr-applicant-actions-list>
 		</div>

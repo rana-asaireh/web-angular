@@ -7,11 +7,11 @@
 					[applicantData]="applicantObject"
 					[actions]="actions"
 					[websiteSettings]="websiteSettings"
-					(tagsAdded)="tagsAdded.emit($event)"
+					(tagsAdded)="addTags({ event: $event })"
 					(removedFromFolder)="removedFromFolder.emit()"
-					(movedToInternalDatabase)="movedToInternalDatabase.emit()"
+					(movedToInternalDatabase)="loadCandidate()"
 					size="btn-md"
-					(applicationUpdated)="searchSubmitted.emit()"
+					(actionPerformed)="loadCandidate()"
 				></hyr-applicant-actions-list>
 			</div>
 			<div class="col-auto" *ngIf="!hideStatus && profile.last_login_date">
