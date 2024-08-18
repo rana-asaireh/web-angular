@@ -1,5 +1,8 @@
 {
     "talent_acquisition": {
+        "this_invitation_has_been_rejected" :"تم رفض الدعوة",
+        "this_invitation_has_been_accepted" :"تم قبول الدعوة",
+        "this_invitation_has_been_expired" : "انتهت صلاحية هذه الدعوة",
         "onsite_invitation_header" :"دعوة للتوقيع في الموقع",
         "onsite_invitation_body":"هل أنت متأكد أنك تريد إرسال دعوة التوقيع في الموقع إلى المرشح؟",
         "send_onside_invitation" : "إرسال دعوة للتوقيع في الموقع", 

@@ -22,7 +22,7 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { Timezone } from '@shared/models/timezones.model';
 import { TimezonesService } from '@shared/services/timezones/timezones.service';
-import { dateToTimeZoneUTC } from '@shared/utilities/dates';
+import { dateToTimeZoneUTC, generateDateObject } from '@shared/utilities/dates';
 
 @Component({
 	selector: 'hyr-candidate-offer-letters-list',
@@ -72,6 +72,7 @@ export class CandidateOfferLettersListComponent implements OnInit, OnChanges {
 	) {}
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes?.activeOffer?.currentValue) {
+			this.getWebsiteSettings();
 			this.checkOfferActions();
 		}
 	}
@@ -111,7 +112,6 @@ export class CandidateOfferLettersListComponent implements OnInit, OnChanges {
 	getWebsiteSettings(): void {
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.isOfferInvitationEnabled = this.websiteSettings.enable_onsite_offer_invitation;
-		console.log(this.isOfferInvitationEnabled);
 		if (this.websiteSettings.show_routing_docs) {
 			this.isOfferWithRoutingDoc();
 		}
@@ -186,8 +186,8 @@ export class CandidateOfferLettersListComponent implements OnInit, OnChanges {
 		);
 	}
 
-	checkIfcanShareOfferToApprovers(): boolean {
-		const canShareOffer = !!(
+	checkIfCanShareOfferToApprovers(): boolean {
+		return !!(
 			((this.activeOffer.approvers_first || this.currentStageClone?.skip_candidate_action) &&
 				!this.activeOffer.shared_with_approvers) ||
 			(!this.activeOffer.approvers_first &&
@@ -195,8 +195,6 @@ export class CandidateOfferLettersListComponent implements OnInit, OnChanges {
 				this.activeOffer.approved_by_jobseeker.approved !== 1 &&
 				this.activeOffer.approved_by_approvers !== 1)
 		);
-
-		return this.checkIfCanShareOffer({ canShareOffer });
 	}
 
 	checkIfCanShareOffer({ canShareOffer }: { canShareOffer: boolean }): boolean {
@@ -236,6 +234,8 @@ export class CandidateOfferLettersListComponent implements OnInit, OnChanges {
 		);
 		modalReference.componentInstance.type = MODAL_TYPES.FORM;
 		modalReference.componentInstance.confirmationType = 'submit';
+		const minDate = new Date();
+		minDate.setDate(minDate.getDate() + 2);
 		modalReference.componentInstance.inputs = [
 			{
 				key: 'location',
@@ -251,7 +251,10 @@ export class CandidateOfferLettersListComponent implements OnInit, OnChanges {
 				key: 'date',
 				label: 'talent_acquisition.date',
 				type: INPUT_BUILDER_TYPES.DATE,
-				validations: { min_date: 'now', exists: true },
+				validations: {
+					min: generateDateObject(minDate),
+					exists: true,
+				},
 			},
 			{
 				key: 'time',
@@ -281,28 +284,35 @@ export class CandidateOfferLettersListComponent implements OnInit, OnChanges {
 	}
 
 	checkIfCanSendInvitationOffer(): boolean {
-		return this.isOfferInvitationEnabled && !this.activeOffer?.onsite_invitation?.status;
+		return (
+			this.isOfferInvitationEnabled &&
+			(!this.activeOffer?.onsite_invitation?.status ||
+				this.activeOffer?.onsite_invitation?.status === OFFER_INVITATION_STATUS.EXPIRED)
+		);
 	}
 
 	checkOfferActions(): void {
-		this.canShareOfferToApprovers = this.checkIfcanShareOfferToApprovers();
-		this.canShareOfferToCandidate = this.checkIfcanShareOfferToCandidate();
-		this.canSendOfferInvitation = this.checkIfCanSendInvitationOffer();
+		const canShareOfferToSeeker = this.checkIfcanShareOfferToCandidate();
+		this.canShareOfferToApprovers = this.checkIfCanShareOfferToApprovers();
+		this.canShareOfferToCandidate = this.checkIfCanShareOffer({
+			canShareOffer: canShareOfferToSeeker,
+		});
+		this.canSendOfferInvitation = canShareOfferToSeeker && this.checkIfCanSendInvitationOffer();
 	}
 
 	checkIfcanShareOfferToCandidate(): boolean {
 		if (this.currentStageClone?.skip_candidate_action) {
 			return false;
 		}
-		const canShareOffer =
+		return (
 			(!this.activeOffer.approvers_first &&
 				this.activeOffer.approved_by_jobseeker.approved === SHARED_ITEM_STATUS.WAITING &&
 				this.activeOffer.approved_by_approvers !== 0) ||
 			(this.activeOffer.approvers_first &&
 				this.activeOffer.shared_with_approvers === true &&
 				this.activeOffer.approved_by_approvers === 1 &&
-				this.activeOffer.approved_by_jobseeker.approved === SHARED_ITEM_STATUS.WAITING);
-		return this.checkIfCanShareOffer({ canShareOffer });
+				this.activeOffer.approved_by_jobseeker.approved === SHARED_ITEM_STATUS.WAITING)
+		);
 	}
 
 	showOffersHistoryModal(): void {
