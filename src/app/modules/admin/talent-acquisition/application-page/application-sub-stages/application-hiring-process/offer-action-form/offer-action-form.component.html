@@ -47,15 +47,53 @@
 		>
 			<ng-template #itemTemplate>
 				<div class="py-3">
-					<div class="d-flex flex-column flex-wrap px-3 pb-3 mb-3 border-bottom">
-						<h6 class="mb-1">{{ activeOffer.offer_letter?.name }}</h6>
-						<span class="fs-14 mb-1 text-color">
-							{{ 'talent_acquisition.requested_at' | translate }}
-							<hyr-date [date]="activeOffer.created_at" class="text-color"></hyr-date>
-						</span>
-						<span class="d-flex flex-md-nowrap fs-14 text-color">
-							{{ 'talent_acquisition.created_by' | translate }}: {{ activeOffer.created_by | fullName }}
-						</span>
+					<div class="d-flex justify-content-between border-bottom">
+						<div class="d-flex flex-column flex-wrap px-3 pb-3 mb-3">
+							<h6 class="mb-1">{{ activeOffer.offer_letter?.name }}</h6>
+							<span class="fs-14 mb-1 text-color">
+								{{ 'talent_acquisition.requested_at' | translate }}
+								<hyr-date [date]="activeOffer.created_at" class="text-color"></hyr-date>
+							</span>
+							<span class="d-flex flex-md-nowrap fs-14 text-color">
+								{{ 'talent_acquisition.created_by' | translate }}:
+								{{ activeOffer.created_by | fullName }}
+							</span>
+						</div>
+						<div
+							*ngIf="
+								activeOffer?.onsite_invitation?.status || activeOffer?.onsite_invitation?.status === 0
+							"
+							class="px-2 pb-3 mb-3 d-flex align-items-end"
+						>
+							<span
+								*ngIf="activeOffer?.onsite_invitation?.status === OFFER_INVITATION_STATUS.ACCEPTED"
+								class="text-success font-weight-bold"
+							>
+								{{ 'talent_acquisition.accepted' | translate }}
+							</span>
+							<span
+								*ngIf="activeOffer?.onsite_invitation?.status === OFFER_INVITATION_STATUS.REJECTED"
+								class="text-danger font-weight-bold"
+							>
+								{{ 'talent_acquisition.rejected' | translate }}
+							</span>
+							<span
+								*ngIf="activeOffer?.onsite_invitation?.status === OFFER_INVITATION_STATUS.EXPIRED"
+								class="text-danger font-weight-bold"
+							>
+								{{ 'talent_acquisition.expired' | translate }}
+							</span>
+							<div
+								class="d-flex align-items-center pl-1 justify-content-end cursor-pointer"
+								*ngIf="activeOffer?.onsite_invitation?.reason"
+								(click)="openReasonMessageModal()"
+							>
+								<span class="text-danger">
+									({{ 'talent_acquisition.reason_v2' | translate }}
+									{{ 'others.question_mark' | translate }})
+								</span>
+							</div>
+						</div>
 					</div>
 
 					<div

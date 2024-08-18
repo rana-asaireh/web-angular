@@ -47,6 +47,7 @@ export class CandidateOfferLettersListComponent implements OnInit, OnChanges {
 	canShareOfferToApprovers = false;
 	canShareOfferToCandidate = false;
 	canSendOfferInvitation = false;
+	isResendOfferInvitation = false;
 	isOfferInvitationEnabled = false;
 	timezoneOptions: Timezone[] = [];
 	canUpdateApprovers = false;
@@ -201,7 +202,8 @@ export class CandidateOfferLettersListComponent implements OnInit, OnChanges {
 		return !!(
 			((this.isOfferInvitationEnabled &&
 				this.activeOffer?.onsite_invitation?.status === OFFER_INVITATION_STATUS.ACCEPTED) ||
-				!this.isOfferInvitationEnabled) &&
+				!this.isOfferInvitationEnabled ||
+				!this.currentStageClone?.on_site_candidate_signature) &&
 			canShareOffer
 		);
 	}
@@ -298,6 +300,11 @@ export class CandidateOfferLettersListComponent implements OnInit, OnChanges {
 			canShareOffer: canShareOfferToSeeker,
 		});
 		this.canSendOfferInvitation = canShareOfferToSeeker && this.checkIfCanSendInvitationOffer();
+		this.isResendOfferInvitation =
+			this.isOfferInvitationEnabled &&
+			[OFFER_INVITATION_STATUS.REJECTED, OFFER_INVITATION_STATUS.EXPIRED].includes(
+				this.activeOffer.onsite_invitation?.status ?? OFFER_INVITATION_STATUS.ACCEPTED,
+			);
 	}
 
 	checkIfcanShareOfferToCandidate(): boolean {

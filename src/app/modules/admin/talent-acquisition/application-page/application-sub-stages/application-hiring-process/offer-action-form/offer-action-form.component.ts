@@ -18,9 +18,11 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { TalentAcquisitionService } from '../../../../services/talent-acquisition.service';
 import { Stage } from '@shared/models/stages.model';
-import { JOB_OFFER_LINK_TYPES } from '@shared/constants/general';
+import { JOB_OFFER_LINK_TYPES, OFFER_INVITATION_STATUS } from '@shared/constants/general';
 import { capitalizeSentences } from '@shared/utilities/string';
 import { BenefitsDetails } from '@shared/models/benefits.model';
+import { ModalComponent } from '@shared/components/modal/modal.component';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
 	selector: 'hyr-offer-action-form',
@@ -46,6 +48,7 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 	stageToView!: Stage;
 	currentStageName = '';
 	canDoActionOnJobApplication = false;
+	OFFER_INVITATION_STATUS = OFFER_INVITATION_STATUS;
 
 	constructor(
 		private applicationDetailService: ApplicationDetailService,
@@ -54,6 +57,7 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 		private currentUserService: CurrentUserService,
 		private talentAcquisitionService: TalentAcquisitionService,
 		private ref: ChangeDetectorRef,
+		private modalService: NgbModal,
 	) {}
 
 	ngOnInit(): void {
@@ -292,5 +296,12 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 		job_offer: string;
 	}): void {
 		this.applicationDetailService.createOfferBenefits({ payload, job_offer }).subscribe();
+	}
+
+	openReasonMessageModal(): void {
+		const modalReference = this.modalService.open(ModalComponent, { size: 'md' });
+		modalReference.componentInstance.header = this.translationService.instant('talent_acquisition.reason_v2');
+		modalReference.componentInstance.isSubmitButtonShown = false;
+		modalReference.componentInstance.body = this.activeOffer?.onsite_invitation?.reason;
 	}
 }

@@ -1,11 +1,13 @@
 {
     "talent_acquisition": {
+        "expired":"Expired",
         "this_invitation_has_been_rejected" :"Invitation has been rejected",
         "this_invitation_has_been_accepted" :"Invitation has been accepted",
         "this_invitation_has_been_expired" : "Invitation has been expired",
         "onsite_invitation_header" :"On-site Signature Invitation",
         "onsite_invitation_body" : "Are you sure you want to send the on-site signature invitation to the candidate?",
-        "send_onside_invitation" : "Send On-Site Signature Invitation",
+        "send_onsite_invitation" : "Send On-Site Signature Invitation",
+        "resend_onsite_invitation" : "Resend On-Site Signature Invitation",
         "back_to_landing_page" : "Back to Home Page",
         "summary": "Summary",
         "published" : "Published",

@@ -17,7 +17,11 @@
 		</hyr-button>
 		<hyr-button
 			*ngIf="canSendOfferInvitation && editableMode && canDoActionOnJobApplication"
-			label="talent_acquisition.send_onside_invitation"
+			[label]="
+				isResendOfferInvitation
+					? 'talent_acquisition.resend_onsite_invitation'
+					: 'talent_acquisition.send_onsite_invitation'
+			"
 			(clicked)="inviteCandidate()"
 			type="btn-secondary"
 			size="btn-lg"
