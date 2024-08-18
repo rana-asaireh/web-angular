@@ -243,17 +243,23 @@ export class CandidateOfferLettersListComponent implements OnInit, OnChanges {
 				type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 				dropdown_values_key: DROPDOWN_VALUES.LOCATIONS,
 				dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+				validations: {
+					exists: true,
+				},
 			},
 			{
 				key: 'date',
 				label: 'talent_acquisition.date',
 				type: INPUT_BUILDER_TYPES.DATE,
-				validations: { min_date: 'now' },
+				validations: { min_date: 'now', exists: true },
 			},
 			{
 				key: 'time',
 				label: 'talent_acquisition.time',
 				type: INPUT_BUILDER_TYPES.TIME_PICKER,
+				validations: {
+					exists: true,
+				},
 			},
 			{
 				key: 'timezone',
@@ -265,6 +271,9 @@ export class CandidateOfferLettersListComponent implements OnInit, OnChanges {
 						option: this.translateService.instant(`interview.timezone.${timezone.name}`),
 					};
 				}),
+				validations: {
+					exists: true,
+				},
 			},
 		] as DynamicInput[];
 

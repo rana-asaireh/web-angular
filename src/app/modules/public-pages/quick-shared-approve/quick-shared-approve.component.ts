@@ -22,6 +22,7 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { Stage } from '@shared/models/stages.model';
 import { capitalizeSentences } from '@shared/utilities/string';
+import { OFFER_INVITATION_STATUS } from '@shared/constants/general';
 @Component({
 	selector: 'hyr-quick-shared-approve',
 	templateUrl: './quick-shared-approve.component.html',
@@ -34,6 +35,7 @@ export class QuickSharedApproveComponent implements OnInit {
 		JOB_REQUISITION_ACTION: 'job-requisition-action',
 		INTERVIEW_ACTION: 'interview-action',
 		CANDIDATE_OFFER_ACTION: 'candidate-offer-action',
+		ON_SITE_SIGNATURE: 'on-site-signature',
 	};
 	application!: Applicant;
 	jobSeeker!: JobSeeker;
@@ -512,6 +514,33 @@ export class QuickSharedApproveComponent implements OnInit {
 				}
 				break;
 		}
+	}
+
+	doActionOnInvitation(event: { action: number; reason?: string }): void {
+		this.applicationDetailService
+			.doActionOnSiteSignatureInvitation({
+				action: event.action,
+				reason: event.reason,
+				public_action_id: this.actionToken,
+			})
+			.subscribe(
+				() => {
+					this.toastService.show(
+						this.translateService.instant(
+							`talent_acquisition.invitation_${
+								event.action === OFFER_INVITATION_STATUS.ACCEPTED ? 'accepted' : 'rejected'
+							}_successfully`,
+						),
+						{
+							classname: 'bg-success text-light',
+						},
+					);
+					this.setupPageData(this.actionToken);
+				},
+				() => {
+					this.offer = { ...this.offer };
+				},
+			);
 	}
 
 	viewProfileAndTakeAction(): void {

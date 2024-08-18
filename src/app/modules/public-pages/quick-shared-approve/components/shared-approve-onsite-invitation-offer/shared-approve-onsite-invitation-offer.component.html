@@ -1,0 +1,34 @@
+<div class="d-flex justify-content-center w-100">
+	<hyr-primary-card-wrapper [withPadding]="false" [showHeader]="false" class="w-50">
+		<ng-template #itemTemplate>
+			<div class="d-flex flex-column flex-wrap p-3 mb-3">
+				<h6 class="mb-4">
+					{{ 'talent_acquisition.are_you_sure_you_want_to_accept_this_invitation' | translate }}
+				</h6>
+
+				<h6 class="mb-2">{{ 'talent_acquisition.date' | translate }}</h6>
+				<hyr-date [date]="offer.onsite_invitation?.time" class="text-color" formatType="date"></hyr-date>
+				<h6 class="my-2">{{ 'talent_acquisition.time' | translate }}</h6>
+				<hyr-date [date]="offer.onsite_invitation?.time" class="text-color" formatType="time"></hyr-date></div
+		></ng-template>
+	</hyr-primary-card-wrapper>
+</div>
+<div class="d-flex justify-content-center w-100">
+	<div class="gap-1 d-flex justify-content-end mt-3 w-50">
+		<hyr-button
+			type="btn-secondary"
+			label="talent_acquisition.reject"
+			size="btn-lg"
+			[disabled]="isLoading"
+			(clicked)="doActionOnInvitation({ action: OFFER_INVITATION_STATUS.REJECTED })"
+		>
+		</hyr-button>
+		<hyr-button
+			label="talent_acquisition.accept"
+			size="btn-lg"
+			[disabled]="isLoading"
+			(clicked)="doActionOnInvitation({ action: OFFER_INVITATION_STATUS.ACCEPTED })"
+		>
+		</hyr-button>
+	</div>
+</div>

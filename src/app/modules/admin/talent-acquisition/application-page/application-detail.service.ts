@@ -341,4 +341,12 @@ export class ApplicationDetailService {
 	}): Observable<HiringOfferModel> {
 		return this.http.post<HiringOfferModel>(apiPaths.admin.talentAcquisition.onSiteSignatureInvitation, body);
 	}
+
+	doActionOnSiteSignatureInvitation(body: {
+		action: number;
+		public_action_id: string;
+		reason?: string;
+	}): Observable<HiringOfferModel> {
+		return this.http.post<HiringOfferModel>(apiPaths.admin.talentAcquisition.onSiteSignatureInvitationAction, body);
+	}
 }

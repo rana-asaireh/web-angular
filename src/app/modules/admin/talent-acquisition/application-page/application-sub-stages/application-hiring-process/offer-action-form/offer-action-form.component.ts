@@ -77,6 +77,12 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 	inviteCandidate(data: { job_offer_id: string; time: string; time_zone: string; location: string }): void {
 		this.applicationDetailService.inviteCandidateForOnsideSignature(data).subscribe(() => {
 			this.getApplicationOffers();
+			this.toastService.show(
+				this.translationService.instant('talent_acquisition.candidate_invited_successfully'),
+				{
+					classname: 'bg-success text-light',
+				},
+			);
 		});
 	}
 
