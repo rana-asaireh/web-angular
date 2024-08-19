@@ -267,7 +267,7 @@ export class CompositeFieldBuilderSubmitFormComponent implements OnInit {
 		const inputConfigModalReference = this.modalService.open(InputBuilderModalComponent, {
 			centered: true,
 		});
-
+		const clonedField = JSON.parse(JSON.stringify(field));
 		inputConfigModalReference.componentInstance.inputData = field;
 		inputConfigModalReference.componentInstance.showValidations = !field.pre_defined;
 		inputConfigModalReference.componentInstance.showWithComment = false;
@@ -282,10 +282,13 @@ export class CompositeFieldBuilderSubmitFormComponent implements OnInit {
 				return inputType;
 			})
 			.filter(value => value !== INPUT_BUILDER_TYPES.TIME_PICKER);
+
 		inputConfigModalReference.result.then(
 			(data: DynamicInput) => {
 				if (this.compositeFieldsChildren.children) {
-					this.compositeFieldsChildren.children[fieldIndex] = data.value;
+					this.compositeFieldsChildren.children[fieldIndex] = field.pre_defined
+						? { ...clonedField, is_sensitive_data: data?.value?.is_sensitive_data }
+						: data.value;
 				}
 			},
 			() => {},
