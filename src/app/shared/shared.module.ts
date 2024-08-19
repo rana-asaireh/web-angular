@@ -166,7 +166,7 @@ import { QuestionnairesComponent } from './components/hyr-ui/components/question
 import { PdfViewerModule } from 'ng2-pdf-viewer';
 import { JobPostLanguagesKnownFormComponent } from '../modules/admin/man-power-plan/job-posts-list/job-submit/job-post-languages-known-form/job-post-languages-known-form.component';
 import { DynamicInputSchemaFillAnswerPipe } from './pipes/dynamic-Input-schema-fill-answer.pipe';
-
+import { viewToolTipPipe } from './pipes/veiw-tooltips.pipe';
 const components = [
 	LazyLoadingTemplateComponent,
 	ScrollLazyLoadingComponent,
@@ -211,6 +211,7 @@ const components = [
 	EditorComponent,
 	HeaderComponent,
 	AgePipe,
+	viewToolTipPipe,
 	PeriodPipe,
 	ColoredArrowStepperComponent,
 	AgePipe,
