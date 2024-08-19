@@ -29,10 +29,10 @@
 
 @media (max-width: $md) {
 	.excludeBtn {
-		transform: rotate(-90deg);
+		transform: rotate(90deg);
 	}
 	.includeBtn {
-		transform: rotate(-90deg);
+		transform: rotate(90deg);
 	}
 }
 @media (min-width: $md) {
