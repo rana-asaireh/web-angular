@@ -128,10 +128,13 @@ export class JobActionsComponent implements OnInit {
 			this.status = status_history[status_history.length - 1].status;
 		}
 	}
-	jobRequisitionsSentShowDetails(): void {
+	setPathToLocalStorage(): void {
 		const queryParams = this.route.snapshot.queryParams;
 		this.localStorageService.setLocalStorageItem('path', location.pathname);
 		this.localStorageService.setLocalStorageItem('queryParams', JSON.stringify(queryParams));
+	}
+	jobRequisitionsSentShowDetails(): void {
+		this.setPathToLocalStorage();
 		this.router.navigate([`admin/man-power-plan/details`, { jobPostId: this.jobPost._id }]);
 	}
 
@@ -452,6 +455,7 @@ export class JobActionsComponent implements OnInit {
 	}
 
 	openJobPostSubmit(): void {
+		this.setPathToLocalStorage();
 		this.router.navigate([`/admin/man-power-plan/edit-vacancy/${this.jobPost._id}`]);
 	}
 }
