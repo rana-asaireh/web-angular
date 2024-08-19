@@ -60,38 +60,55 @@
 							</span>
 						</div>
 						<div
+							class="d-flex flex-column px-2 pb-3"
 							*ngIf="
-								activeOffer?.onsite_invitation?.status || activeOffer?.onsite_invitation?.status === 0
+								isOnsiteSignatureInvitationEnabled &&
+								(activeOffer?.onsite_invitation?.status || activeOffer?.onsite_invitation?.status === 0)
 							"
-							class="px-2 pb-3 mb-3 d-flex align-items-end"
 						>
-							<span
-								*ngIf="activeOffer?.onsite_invitation?.status === OFFER_INVITATION_STATUS.ACCEPTED"
-								class="text-success font-weight-bold"
-							>
-								{{ 'talent_acquisition.accepted' | translate }}
-							</span>
-							<span
-								*ngIf="activeOffer?.onsite_invitation?.status === OFFER_INVITATION_STATUS.REJECTED"
-								class="text-danger font-weight-bold"
-							>
-								{{ 'talent_acquisition.rejected' | translate }}
-							</span>
-							<span
-								*ngIf="activeOffer?.onsite_invitation?.status === OFFER_INVITATION_STATUS.EXPIRED"
-								class="text-danger font-weight-bold"
-							>
-								{{ 'talent_acquisition.expired' | translate }}
-							</span>
+							<div class="mb-2">
+								<hyr-button
+									label="talent_acquisition.offer_invitation_history"
+									(clicked)="OpenOfferInvitationHistory()"
+									type="btn-secondary"
+									size="btn-lg"
+								></hyr-button>
+							</div>
 							<div
-								class="d-flex align-items-center pl-1 justify-content-end cursor-pointer"
-								*ngIf="activeOffer?.onsite_invitation?.reason"
-								(click)="openReasonMessageModal()"
+								*ngIf="
+									activeOffer?.onsite_invitation?.status ||
+									activeOffer?.onsite_invitation?.status === 0
+								"
+								class="d-flex align-items-end flex-grow-1 justify-content-end"
 							>
-								<span class="text-danger">
-									({{ 'talent_acquisition.reason_v2' | translate }}
-									{{ 'others.question_mark' | translate }})
+								<span
+									*ngIf="activeOffer?.onsite_invitation?.status === OFFER_INVITATION_STATUS.ACCEPTED"
+									class="text-success font-weight-bold"
+								>
+									{{ 'talent_acquisition.accepted' | translate }}
 								</span>
+								<span
+									*ngIf="activeOffer?.onsite_invitation?.status === OFFER_INVITATION_STATUS.REJECTED"
+									class="text-danger font-weight-bold"
+								>
+									{{ 'talent_acquisition.rejected' | translate }}
+								</span>
+								<span
+									*ngIf="activeOffer?.onsite_invitation?.status === OFFER_INVITATION_STATUS.EXPIRED"
+									class="text-danger font-weight-bold"
+								>
+									{{ 'talent_acquisition.expired' | translate }}
+								</span>
+								<div
+									class="d-flex align-items-center pl-1 justify-content-end cursor-pointer"
+									*ngIf="activeOffer?.onsite_invitation?.reason"
+									(click)="openReasonMessageModal()"
+								>
+									<span class="text-danger">
+										({{ 'talent_acquisition.reason_v2' | translate }}
+										{{ 'others.question_mark' | translate }})
+									</span>
+								</div>
 							</div>
 						</div>
 					</div>

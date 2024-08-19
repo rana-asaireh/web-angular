@@ -70,7 +70,7 @@ export interface HiringOfferModel {
 	created_by: CreatedBy;
 	approvers: Approver[];
 	salary_to_be_offered: number;
-	onsite_invitation?: { status: number; time: Date; timezone: string; reason?: string; location: LocationGetModel };
+	onsite_invitation?: OnsiteInvitationModel;
 	created_at: Date;
 	shared_with_approvers: boolean;
 	shared_with_candidate: boolean;
@@ -82,4 +82,12 @@ export interface HiringOfferModel {
 }
 export interface HireOfferModel extends Omit<HiringOfferModel, 'approvers'> {
 	approvers: Approvers[];
+}
+
+export interface OnsiteInvitationModel {
+	status: number;
+	time: Date;
+	timezone: string;
+	reason?: string;
+	location: LocationGetModel;
 }

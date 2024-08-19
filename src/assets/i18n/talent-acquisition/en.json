@@ -1,5 +1,6 @@
 {
     "talent_acquisition": {
+        "offer_invitation_history" : "Offer Invitation History",
         "expired":"Expired",
         "this_invitation_has_been_rejected" :"Invitation has been rejected",
         "this_invitation_has_been_accepted" :"Invitation has been accepted",

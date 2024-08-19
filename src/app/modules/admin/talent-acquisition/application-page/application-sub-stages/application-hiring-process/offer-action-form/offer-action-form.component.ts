@@ -23,6 +23,8 @@ import { capitalizeSentences } from '@shared/utilities/string';
 import { BenefitsDetails } from '@shared/models/benefits.model';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { OfferInvitationHistoryModalComponent } from './offer-invitation-history-modal/offer-invitation-history-modal.component';
 
 @Component({
 	selector: 'hyr-offer-action-form',
@@ -45,6 +47,7 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 	isOfferApprovedByApprovers = false;
 	isOfferApprovedByJobseeker = false;
 	isOfferEditModeActive = false;
+	isOnsiteSignatureInvitationEnabled = false;
 	stageToView!: Stage;
 	currentStageName = '';
 	canDoActionOnJobApplication = false;
@@ -56,6 +59,7 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 		private translationService: TranslateService,
 		private currentUserService: CurrentUserService,
 		private talentAcquisitionService: TalentAcquisitionService,
+		private websiteSettingsService: WebsiteSettingsService,
 		private ref: ChangeDetectorRef,
 		private modalService: NgbModal,
 	) {}
@@ -63,6 +67,12 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 	ngOnInit(): void {
 		this.getStageToView();
 		this.initRoles();
+		this.loadWebsiteSettings();
+	}
+
+	loadWebsiteSettings(): void {
+		const websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		this.isOnsiteSignatureInvitationEnabled = websiteSettings?.enable_onsite_offer_invitation;
 	}
 
 	initRoles() {
@@ -88,6 +98,14 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 				},
 			);
 		});
+	}
+
+	OpenOfferInvitationHistory(): void {
+		const modalReference = this.modalService.open(OfferInvitationHistoryModalComponent, { size: 'xl' });
+		modalReference.componentInstance.onsiteInvitations = [
+			this.activeOffer.onsite_invitation,
+			this.activeOffer.onsite_invitation,
+		];
 	}
 
 	getStageToView(): void {

@@ -5,8 +5,11 @@
 				<h6 class="mb-4">
 					{{ 'talent_acquisition.are_you_sure_you_want_to_accept_this_invitation' | translate }}
 				</h6>
-
-				<h6 class="mb-2">{{ 'talent_acquisition.date' | translate }}</h6>
+				<h6 class="mb-2">
+					{{ 'talent_acquisition.location' | translate }}
+				</h6>
+				<span class="d-block text-color mb-2">{{ offer.onsite_invitation?.location?.name }}</span>
+				<h6 class="my-2">{{ 'talent_acquisition.date' | translate }}</h6>
 				<hyr-date [date]="offer.onsite_invitation?.time" class="text-color" formatType="date"></hyr-date>
 				<h6 class="my-2">{{ 'talent_acquisition.time' | translate }}</h6>
 				<hyr-date [date]="offer.onsite_invitation?.time" class="text-color" formatType="time"></hyr-date></div

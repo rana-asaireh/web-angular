@@ -1,5 +1,6 @@
 {
     "talent_acquisition": {
+        "offer_invitation_history" : "تاريخ دعوة العقد",
         "expired":"منتهي الصلاحية",
         "this_invitation_has_been_rejected" :"تم رفض الدعوة",
         "this_invitation_has_been_accepted" :"تم قبول الدعوة",
