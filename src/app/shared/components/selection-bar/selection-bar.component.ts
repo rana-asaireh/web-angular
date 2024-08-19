@@ -70,15 +70,15 @@ export class SelectionBarComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
+		const activeStagePreviousValue = changes?.activeStage?.previousValue;
 		if (changes?.selectedItems?.currentValue) {
 			this.updateSelectionCounter();
 		}
 		if (
-			(changes?.activeStage?.previousValue && changes?.activeStage?.previousValue._id !== this.activeStage._id) ||
+			(activeStagePreviousValue && activeStagePreviousValue._id !== this.activeStage._id) ||
 			(this.selectFirstPage.value && !this.selectedItems.length)
 		) {
 			this.resetView();
-			this.resetValues.emit();
 		}
 	}
 
@@ -112,6 +112,7 @@ export class SelectionBarComponent implements OnInit, OnChanges {
 		this.selectFirstPage.label = 'man_power_plan.select_first_page';
 		this.selectedItems = [];
 		this.allSelected = false;
+		this.resetValues.emit();
 	}
 
 	openActionConfirmationModal(action: SelectionAction): void {
