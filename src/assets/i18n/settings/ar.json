@@ -1882,7 +1882,7 @@
         "job_title": "المسمى الوظيفي",
         "email": "الإيميل",
         "phone_number": "رقم الهاتف",
-        "no_organization_structure_assigned":"لا يوجد هيكل تنظيمي.",
+        "no_organization_structure_assigned_v1":"لا يوجد هيكل تنظيمي",
         "no_roles_assigned":"لا يوجد ادوار.",
         "role_description":"وصف الدور",
         "create_new_user": "انشاء مستخدم جديد",
