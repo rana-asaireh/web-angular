@@ -267,7 +267,7 @@
 		wraperClasses="min-vh-100"
 	></hyr-no-results-found>
 	<hyr-primary-card-wrapper
-		[ngClass]="[applicantsList && applicantsList.totalPages < 1 ? 'd-none' : '']"
+		[ngClass]="[applicantsList && applicantsList.totalPages <= 1 ? 'd-none' : '']"
 		[showHeader]="false"
 		class="sticky-bottom"
 	>
