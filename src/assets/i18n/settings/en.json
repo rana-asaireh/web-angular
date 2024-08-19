@@ -351,6 +351,8 @@
     "change_logo": "Change Logo",
     "templates": "Templates",
     "roles": {
+        "agency": "Agency",
+        "Officer_v2":"Onbording Officer",
         "admins_export":"Export users details report",
         "dropdownValues" : "Dropdown Values",
         "dropdownValues_list" : "Dropdown Values - List",
