@@ -1,0 +1,65 @@
+<div class="h-100 d-flex flex-column text-left text-wrap">
+	<hyr-page-header-wrapper [canShowSearch]="true" (resetSearch)="reset($event)" [searchInputValue]="searchQuery.name">
+		<ng-template #item>
+			<div
+				class="d-flex flex-wrap justify-content-lg-end align-items-center flex-lg-nowrap align-items-lg-end no-gutters mx-n1 mx-lg-0"
+			>
+				<div class="col-12 col-sm-6 col-lg-auto p-1 p-lg-0">
+					<hyr-shared-filters [filter]="searchQuery.status"></hyr-shared-filters>
+				</div>
+				<div class="col-12 col-sm-6 col-lg-auto p-1 p-lg-0 pl-lg-2">
+					<hyr-button
+						label="others.create_new_v2"
+						icon="ri-add-circle-fill"
+						size="btn-lg"
+						(click)="openUpsertModal()"
+						[block]="true"
+					>
+					</hyr-button>
+				</div>
+			</div>
+		</ng-template>
+	</hyr-page-header-wrapper>
+
+	<div
+		class="d-md-flex flex-md-wrap align-items-stretch row-cols-lg-1 row-cols-xxl-2 mt-3 mx-n2"
+		*ngIf="categories?.docs?.length"
+	>
+		<hyr-primary-card-wrapper
+			[showHeader]="false"
+			[withPadding]="false"
+			class="w-100 p-2 d-block"
+			*ngFor="let category of categories.docs; index as i"
+		>
+			<ng-template #itemTemplate>
+				<hyr-list-card
+					[label]="category.name"
+					[id]="category._id"
+					(delete)="deleteModal(category)"
+					(edit)="openUpsertModal(category)"
+					[deleted]="!!category.deleted"
+					[canEdit]="!category.deleted"
+					[createdOn]="category?.created_by?.at"
+					[canDelete]="!category.deleted"
+					[canRestore]="!!category.deleted"
+				>
+				</hyr-list-card>
+			</ng-template>
+		</hyr-primary-card-wrapper>
+	</div>
+
+	<hyr-no-results-found
+		*ngIf="!isLoading && !categories.docs.length"
+		wraperClasses="min-vh-100"
+		[noResultsFound]="!isLoading && !categories.docs.length"
+	></hyr-no-results-found>
+
+	<hyr-pagination
+		*ngIf="categories"
+		class="d-flex justify-content-end text-capitalize flex-fill"
+		(valueChange)="changePage($event)"
+		[page]="paginationService.pagination.page"
+		[collectionSize]="paginationService.pagination.collectionSize"
+		[pageSize]="paginationService.pagination.pageSize"
+	></hyr-pagination>
+</div>

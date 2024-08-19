@@ -6,6 +6,11 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { apiPaths } from '@shared/api-paths';
 import { upperCase } from '@shared/utilities/string';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { FormGroup } from '@angular/forms';
+import { DynamicInput, SearchEvent } from '@shared/models/dynamic-input.model';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { RegistrationFormCategoriesService } from 'src/app/modules/technical-settings/form-builder/registration-form-categories/services/registration-form-categories.service';
+import { RegistrationFormCategoryList } from '@shared/models/registration-form-category.model';
 
 @Component({
 	selector: 'hyr-registration-forms-list',
@@ -22,33 +27,77 @@ export class RegistrationFormsListComponent implements OnInit {
 	registrationFormList!: RegistrationForm[];
 	isUserLoggedIn = false;
 	isRegistrationShown = false;
+	isCategoriesEnabled = false;
 	apiPaths = apiPaths;
 	encodeURIComponent = encodeURIComponent;
 	isOnLandingPage = false;
 	isOnRegistrationFormListPage = false;
+	formGroup = new FormGroup({});
+	categoryInput: DynamicInput = {
+		key: 'category',
+		label: '',
+		placeholder: 'settings.form_builder.category',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		config: {
+			hideTopLabel: true,
+		},
+	};
+
 	constructor(
 		private registrationFormService: RegistrationFormService,
 		public router: Router,
 		private currentUserService: CurrentUserService,
 		private websiteSettingsService: WebsiteSettingsService,
+		private registrationFormCategoriesService: RegistrationFormCategoriesService,
 	) {}
 
 	ngOnInit(): void {
 		this.isUserLoggedIn = this.currentUserService.isCurrentUserLoggedIn();
-		this.isRegistrationShown = this.websiteSettingsService.getWebsiteSettings()?.login_and_signup_section_visibility;
+		this.loadWebsiteSettings();
 		this.getRegistrationFormsList();
+		if (this.isCategoriesEnabled) {
+			this.loadCategories();
+		}
 		this.init();
 	}
 
+	loadWebsiteSettings(): void {
+		const websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		this.isRegistrationShown = websiteSettings?.login_and_signup_section_visibility;
+		this.isCategoriesEnabled = websiteSettings?.registration_form_categories_enabled;
+	}
+
 	getRegistrationFormsList(): void {
-		this.registrationFormService.getRegistrationFormList().subscribe((registrationForms: RegistrationForm[]) => {
-			registrationForms.forEach((form: RegistrationForm) => {
-				form.name = form.translations?.[upperCase(this.currentUserService.getCurrentLanguage())]?.name
-					? form.translations?.[upperCase(this.currentUserService.getCurrentLanguage())]?.name
-					: form.name;
+		this.registrationFormService
+			.getRegistrationFormList({
+				category: this.formGroup.value[this.categoryInput.key] || '',
+			})
+			.subscribe((registrationForms: RegistrationForm[]) => {
+				registrationForms.forEach((form: RegistrationForm) => {
+					form.name = form.translations?.[upperCase(this.currentUserService.getCurrentLanguage())]?.name
+						? form.translations?.[upperCase(this.currentUserService.getCurrentLanguage())]?.name
+						: form.name;
+				});
+				this.registrationFormList = registrationForms;
 			});
-			this.registrationFormList = registrationForms;
-		});
+	}
+
+	loadCategories($event?: SearchEvent): void {
+		this.registrationFormCategoriesService
+			.getList({
+				name: $event?.data?.term || '',
+			})
+			.subscribe((categories: RegistrationFormCategoryList) => {
+				this.categoryInput = {
+					...this.categoryInput,
+					options: categories.docs.map(category => {
+						return {
+							_id: category._id || '',
+							option: category.name,
+						};
+					}),
+				};
+			});
 	}
 
 	registrationFormClicked(url: string, form: RegistrationForm, navigateByButton: boolean): void {

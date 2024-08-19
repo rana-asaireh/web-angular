@@ -1,6 +1,7 @@
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { Translation } from '@shared/models/translations.model';
 import { ProfileSchemaBuilderCustomView } from './profile-schema-builder.model';
+import { RegistrationFormCategory } from './registration-form-category.model';
 
 export interface RegistrationFormSection {
 	_id?: string;
@@ -19,6 +20,7 @@ export interface RegistrationFormStep {
 
 export interface RegistrationForm {
 	_id: string;
+	category?: string | RegistrationFormCategory;
 	main?: boolean;
 	selected?: boolean;
 	deleted?: boolean;

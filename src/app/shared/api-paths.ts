@@ -94,6 +94,12 @@ export const apiPaths = {
 			updateRegistrationFormSelectionStatus: `${environment.apiPath}/job-seeker-registration-form/{id}/action/{action}`,
 			reorderRegistrationForms: `${environment.apiPath}/job-seeker-registration-form/reorder`,
 			copyRegistrationForm: `${environment.apiPath}/job-seeker-registration-form/{id}/copy`,
+			categories: {
+				list: `${environment.apiPath}/registration-form-categories`,
+				create: `${environment.apiPath}/registration-form-categories`,
+				update: `${environment.apiPath}/registration-form-categories/{id}`,
+				delete: `${environment.apiPath}/registration-form-categories/{id}`,
+			},
 		},
 		roles: `${environment.apiPath}/roles`,
 		role: `${environment.apiPath}/roles/{id}`,

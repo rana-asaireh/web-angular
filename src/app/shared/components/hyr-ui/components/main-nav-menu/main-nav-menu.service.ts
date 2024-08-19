@@ -938,6 +938,13 @@ export class MainNavMenuService {
 						link: '/system-admin/form-builder/registration-form',
 						hasPermission: this.currentUserService.getUserType() === USER_TYPES.SYSTEM,
 					},
+					{
+						title: 'settings.form_builder.reg_form_categories',
+						link: '/system-admin/form-builder/categories',
+						hasPermission:
+							websiteSettings.registration_form_categories_enabled &&
+							this.currentUserService.getUserType() === USER_TYPES.SYSTEM,
+					},
 				],
 			},
 			{

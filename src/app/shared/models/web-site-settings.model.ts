@@ -146,6 +146,7 @@ export interface WebsiteSettings {
 	picture_size: string;
 	hide_jobs_status_from_candidate_side: boolean;
 	hide_job_request_action: boolean;
+	registration_form_categories_enabled: boolean;
 }
 
 export interface WebsiteSettingsDefaultValues {
