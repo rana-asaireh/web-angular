@@ -9,7 +9,7 @@
 					[websiteSettings]="websiteSettings"
 					(tagsAdded)="addTags({ event: $event })"
 					(removedFromFolder)="removedFromFolder.emit()"
-					(movedToInternalDatabase)="loadCandidate()"
+					(movedToInternalDatabase)="movedToInternalDatabase()"
 					size="btn-md"
 					(actionPerformed)="loadCandidate()"
 				></hyr-applicant-actions-list>

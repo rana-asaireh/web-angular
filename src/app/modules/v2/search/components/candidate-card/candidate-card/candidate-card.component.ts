@@ -166,4 +166,9 @@ export class CandidateCardComponent implements OnInit {
 			this.loadCandidate();
 		});
 	}
+
+	movedToInternalDatabase(): void {
+		this.filtersV2Service.latestActiveFilter = '';
+		this.loadCandidate();
+	}
 }
