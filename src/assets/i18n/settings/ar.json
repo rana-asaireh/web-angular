@@ -351,6 +351,8 @@
     "change_logo": "تغيير الشعار",
     "templates": "القوالب",
     "roles": {
+        "agency": "وكالة",
+        "Officer_v2":"اخصائي التهيئة",
         "admins_export":"إصدار تقرير تفاصيل المستخدمين",
         "dropdownValues" : "القيم المنسدلة",
         "dropdownValues_list" : "عرض القيم المنسدلة",
