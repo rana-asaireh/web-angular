@@ -6,6 +6,7 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { User } from '@shared/models/user.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { AuthService } from '../../auth.service';
+import { environment } from 'src/environments/environment';
 @Component({
 	selector: 'hyr-multi-factor-auth',
 	templateUrl: './multi-factor-auth.component.html',
@@ -92,18 +93,29 @@ export class MultiFactorAuthComponent implements OnInit {
 		}
 
 		// sent request to reset mfa
+
 		if (!isCodeNotMatched) {
-			this.authService
-				.verifyCode({ formGroup: { multi_factor_authentication_code: mfaCode }, user_id: this.userId || '' })
-				.subscribe(
-					() => {
-						this.isLoading = false;
-						this.isMfaUpdated = true;
-					},
-					() => {
-						this.isLoading = false;
-					},
-				);
+			grecaptcha.enterprise.ready(() => {
+				grecaptcha.enterprise
+					.execute(environment.recaptchaSiteKey, { action: 'VERIFY_TOKEN' })
+					.then((token: string) => {
+						this.authService
+							.verifyCode({
+								formGroup: { multi_factor_authentication_code: mfaCode },
+								user_id: this.userId || '',
+								token,
+							})
+							.subscribe(
+								() => {
+									this.isLoading = false;
+									this.isMfaUpdated = true;
+								},
+								() => {
+									this.isLoading = false;
+								},
+							);
+					});
+			});
 		}
 	}
 
