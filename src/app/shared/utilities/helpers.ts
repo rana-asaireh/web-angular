@@ -7,6 +7,6 @@ export const convertFromStringToBoolean = (value?: string | null): boolean => {
 	return false;
 };
 
-export const trackById = <T extends { _id: string }>(_: number, item: T): string => {
+export const trackById = (_: number, item: { _id: string }): string => {
 	return item._id;
 };
