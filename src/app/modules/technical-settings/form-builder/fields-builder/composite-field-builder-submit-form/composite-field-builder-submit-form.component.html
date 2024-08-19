@@ -63,7 +63,13 @@
 								<hyr-button
 									icon="ri-pencil-fill"
 									type="btn-outline-dark"
-									*ngIf="!item.pre_defined"
+									*ngIf="
+										item.type === INPUT_BUILDER_TYPES.UPLOAD ||
+										item.type === INPUT_BUILDER_TYPES.FREE_TEXT ||
+										item.type === INPUT_BUILDER_TYPES.TEXT_INPUT ||
+										item.type === INPUT_BUILDER_TYPES.PHONE ||
+										!item.pre_defined
+									"
 									(clicked)="showInputConfigModal(item, index)"
 								>
 								</hyr-button>
