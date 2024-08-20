@@ -30,7 +30,7 @@ export class SubmitJobQuestionGroupFormComponent implements OnInit {
 	isSubmiting = false;
 	questionGroupName: InputBase<string> = new TextBox({
 		key: 'questionGroupName',
-		label: 'settings.job_questions.name',
+		label: 'settings.job_questions.name_v1',
 		placeholder: 'others.enter_v2',
 		validation: {
 			required: true,

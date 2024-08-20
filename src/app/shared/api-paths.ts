@@ -30,6 +30,7 @@ export const apiPaths = {
 		signupEmployer: environment.apiPath + '/employers/register',
 		changePassword: environment.apiPath + '/users/change-password',
 		withdrawConsent: environment.apiPath + '/job-seeker/withdraw',
+		deleteAccount: environment.apiPath + '/job-seeker/account',
 		linkedin: environment.apiPath + '/auth/linkedin',
 		facebook: environment.apiPath + '/auth/facebook',
 		facebookStatus: environment.apiPath + '/auth/facebook-status',
@@ -720,6 +721,14 @@ export const apiPaths = {
 				nextQuestion: `${environment.apiPath}/assessment-submissions/{id}/next`,
 				performAction: `${environment.apiPath}/assessment-submissions/{id}/{action}`,
 			},
+		},
+		extraFields: {
+			list: `${environment.apiPath}/extra-fields/{group}`,
+			create: `${environment.apiPath}/extra-fields/{group}`,
+			update: `${environment.apiPath}/extra-fields/{group}/{id}`,
+			delete: `${environment.apiPath}/extra-fields/{group}/{id}`,
+			values: `${environment.apiPath}/extra-fields/{group}/values/{id}`,
+			getItem: `${environment.apiPath}/extra-fields/{group}/{id}`,
 		},
 	},
 	jobSeeker: {

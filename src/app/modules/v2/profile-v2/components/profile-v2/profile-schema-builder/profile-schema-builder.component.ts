@@ -91,7 +91,12 @@ export class ProfileSchemaBuilderComponent implements OnChanges {
 			};
 			this.customSection.forEach(section => {
 				section.fields.forEach(field => {
-					field.formatterKey = this.schemaUtils?.pipe?.[field.type] ? `${field.type}` : 'text';
+					field.formatterKey = this.getFormatterKey({ field });
+					if (field.children?.length) {
+						field.children?.forEach(childField => {
+							childField.formatterKey = this.getFormatterKey({ field: childField });
+						});
+					}
 					otherInformationSectionSchema.fields.push(field);
 				});
 			});
@@ -100,11 +105,20 @@ export class ProfileSchemaBuilderComponent implements OnChanges {
 			this.schemas[customSectionIndex].fields = [];
 			this.customSection.forEach(section => {
 				section.fields.forEach(field => {
-					field.formatterKey = this.schemaUtils?.pipe?.[field.type] ? `${field.type}` : 'text';
+					field.formatterKey = this.getFormatterKey({ field });
+					if (field.children?.length) {
+						field.children?.forEach(childField => {
+							childField.formatterKey = this.getFormatterKey({ field: childField });
+						});
+					}
 					this.schemas?.[customSectionIndex]?.fields.push(field);
 				});
 			});
 		}
+	}
+
+	getFormatterKey({ field }: { field: DynamicInput }): string {
+		return this.schemaUtils?.pipe?.[field.type] ? `${field.type}` : 'text';
 	}
 
 	addDependencies(field: DynamicInput, currentSection?: string): void {

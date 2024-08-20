@@ -25,7 +25,6 @@ import { JobPostSubmitService } from '../job-post-submit.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { JobExtraFieldsService } from 'src/app/modules/admin/job-extra-fields/service/job-extra-fields.service';
-import { JobExtraFieldInput, JobExtraFieldsList } from '@shared/models/job-extra-fields.model';
 import { yearMonthDay } from '@shared/utilities/dates';
 import {
 	INACTIVE_INVIEWS_ACCOUNT,
@@ -57,6 +56,7 @@ import { MainNavMenuService } from '@shared/components/hyr-ui/components/main-na
 import { removeAlpha } from '@shared/utilities/url';
 import { TechnicalSettingsService } from '../../../../../technical-settings/services/technical-settings.service';
 import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
+import { ExtraField, ExtraFieldsList } from '@shared/models/extra-field.model';
 
 @Component({
 	selector: 'hyr-job-submit',
@@ -85,7 +85,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 	isCopy = false;
 	numberOfApplications = 0;
 	fixedStages: string[] = [];
-	jobExtraFields: JobExtraFieldInput[];
+	jobExtraFields: ExtraField[];
 	isHiringManagerComment?: boolean;
 	hideSaveButton = false;
 	isPublish = false;
@@ -551,7 +551,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 		formData: any,
 		levelsApprovers: UnitApprover[],
 		hiringManagers: any[],
-		jobExtraFields: JobExtraFieldInput[],
+		jobExtraFields: ExtraField[],
 		translations: FieldsTranslations,
 	): void {
 		formData.stages = formData?.stages?.filter((stage: string) => this.fixedStages.indexOf(stage) === -1);
@@ -600,7 +600,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 		translations: FieldsTranslations,
 	): void {
 		this.loading = true;
-		const jobExtraFields: JobExtraFieldInput[] = [];
+		const jobExtraFields: ExtraField[] = [];
 		this.jobPostListService
 			.createWithBasicDetails(
 				this.jobPostSubmitService.fromFormModelToAPIModel(
@@ -638,7 +638,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 		formData: any,
 		levelsApprovers: UnitApprover[],
 		hiringManagers: any[],
-		jobExtraFields: JobExtraFieldInput[],
+		jobExtraFields: ExtraField[],
 		translations: FieldsTranslations,
 	): void {
 		formData.stages = formData.stages?.filter((stage: string) => this.fixedStages.indexOf(stage) === -1);
@@ -687,11 +687,9 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 		// when full details button is clicked => new job post => load website settings
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		if (!this.jobExtraFields.length) {
-			this.jobExtraFieldsService
-				.getAll({ limit: this.extraFieldsLimit })
-				.subscribe((data: JobExtraFieldsList) => {
-					this.jobExtraFields = data?.docs || [];
-				});
+			this.jobExtraFieldsService.getAll({ limit: this.extraFieldsLimit }).subscribe((data: ExtraFieldsList) => {
+				this.jobExtraFields = data?.docs || [];
+			});
 		}
 	}
 
@@ -783,7 +781,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 		if (!this.jobExtraFields.length) {
 			return;
 		}
-		const fields: JobExtraFieldInput[] = [];
+		const fields: ExtraField[] = [];
 		const formInputValue: any = this.form.getRawValue();
 		this.jobExtraFields.forEach(field => {
 			// get controlInputValues from form values
@@ -809,8 +807,8 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 	}
 
 	fillExtraFieldsValuesFromResponse(
-		jobExtraFieldsSource: JobExtraFieldInput[],
-		jobExtraFieldsFromJobPost: JobExtraFieldInput[],
+		jobExtraFieldsSource: ExtraField[],
+		jobExtraFieldsFromJobPost: ExtraField[],
 	): void {
 		if (!jobExtraFieldsSource?.length) {
 			// TBDiscuss: if the extra fields are deleted, it remove the old one.
@@ -819,7 +817,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 		}
 		// keeps the old extra fields if the extra fields are deleted
 		this.jobExtraFields = jobExtraFieldsFromJobPost;
-		jobExtraFieldsSource.forEach((field: JobExtraFieldInput) => {
+		jobExtraFieldsSource.forEach((field: ExtraField) => {
 			// find index from JobPostExtraFields, if field from JobExtraFields is exists
 			const index = jobExtraFieldsFromJobPost.findIndex(currentField => currentField.label === field.label);
 			if (
@@ -917,7 +915,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 		}
 	}
 
-	loadJobTemplateFields({ jobExtraFieldsList }: { jobExtraFieldsList?: JobExtraFieldsList }): void {
+	loadJobTemplateFields({ jobExtraFieldsList }: { jobExtraFieldsList?: ExtraFieldsList }): void {
 		this.visibilityFormStatusType =
 			(this.jobPost?.suggested_by?._id &&
 				!this.jobPost?.created_by?._id &&

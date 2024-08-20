@@ -11,7 +11,7 @@
         "assessment_details": "تفاصيل التقييمات",
         "no_assessments_found": "لم يتم العثور على تقييمات",
         "assessment": {
-            "name": "الإسم",
+            "name_v1": "الاسم",
             "time": "الوقت (Min)",
             "time_new": "الوقت (دقائق)",
             "score": "النتيجة/القيمة العظمى",

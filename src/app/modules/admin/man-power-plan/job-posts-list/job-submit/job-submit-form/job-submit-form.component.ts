@@ -47,7 +47,6 @@ import { ApplicationDetailService } from 'src/app/modules/admin/talent-acquisiti
 import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
 import { RegistrationFormService } from 'src/app/modules/job-seeker/registration-form/services/registration-form.service';
 import { DynamicInput, SearchEvent } from '@shared/models/dynamic-input.model';
-import { JobExtraFieldInput } from '@shared/models/job-extra-fields.model';
 import { UsersService } from 'src/app/modules/admin/users/services/users.service';
 import { combineLatest, Observable } from 'rxjs';
 import { JobExtraFieldsService } from 'src/app/modules/admin/job-extra-fields/service/job-extra-fields.service';
@@ -77,6 +76,7 @@ import { InviewsTargetedProfileGetModel, SelectedInviewsData } from '@shared/mod
 import { ActivatedRoute } from '@angular/router';
 import { SalaryRangeService } from 'src/app/modules/admin/offer-settings/salary-scale/salary-range/salary-range.service';
 import { SalaryScaleUnit } from '@shared/models/salary-scale-units.model';
+import { ExtraField } from '@shared/models/extra-field.model';
 
 @Component({
 	selector: 'hyr-job-submit-form',
@@ -100,7 +100,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	@Input() websiteSettings!: WebsiteSettings;
 	@Input() numberOfApplications!: number;
 	@Input() fixedStages!: string[];
-	@Input() jobExtraFields: JobExtraFieldInput[] = [];
+	@Input() jobExtraFields: ExtraField[] = [];
 	@Input() selectedLanguage = '';
 	@Input() isDisabled = false;
 	@Input() canEditOnPublish = true;
