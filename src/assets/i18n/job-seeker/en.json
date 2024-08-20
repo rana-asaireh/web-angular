@@ -1,5 +1,8 @@
 {
     "job_seeker": {
+        "delete_account" : "Delete My Account",
+        "are_you_sure_you_want_to_delete_account" : "Are you sure you want to delete your account?",
+        "if_you_delete_the_data" : " If you delete the data, your account will be immediately deactivated",
         "withdraw_consent" : "Withdraw Consent",
         "withdraw_my_consent" : "Withdraw my consent",
         "are_you_sure_you_want_to_withdraw" : "Are you sure you want to withdraw the consent?",
