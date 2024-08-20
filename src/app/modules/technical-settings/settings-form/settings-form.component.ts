@@ -1255,6 +1255,11 @@ export class SettingsFormComponent implements OnInit {
 		},
 	};
 
+	cvSize: DynamicInput = {
+		key: 'maximum_cv_upload_size',
+		label: 'technical_settings.maximum_cv_upload_size',
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+	};
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
 		private technicalSettingsService: TechnicalSettingsService,
@@ -1591,6 +1596,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.career_fair_enabled = websiteSettings?.career_fair_enabled;
 			formValue.password_life_time = websiteSettings?.password_life_time?.toString() || '0';
 			formValue.picture_size = websiteSettings?.picture_size?.toString() || '1';
+			formValue.maximum_cv_upload_size = websiteSettings?.maximum_cv_upload_size?.toString() || '3';
 			this.passwordLifeTime.answer = [websiteSettings?.picture_size?.toString() || '0'];
 			this.limitedSessions.answer = [websiteSettings?.limited_sessions?.toString()];
 			this.enablePasswordLifeTime.answer = [websiteSettings?.password_life_time_enabled?.toString()];
@@ -1942,6 +1948,7 @@ export class SettingsFormComponent implements OnInit {
 				edit_job_on_request: this.formGroup.value.edit_job_on_request,
 				password_life_time: this.formGroup.value.password_life_time,
 				picture_size: this.formGroup.value.picture_size,
+				maximum_cv_upload_size: this.formGroup.value.maximum_cv_upload_size,
 				password_life_time_excluded_users: this.formGroup.getRawValue().password_life_time_excluded_users,
 				session_excluded_users: this.formGroup.value.session_excluded_users,
 				multi_factor_authentication_excluded_users: this.formGroup.getRawValue()
