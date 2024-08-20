@@ -3,7 +3,11 @@ import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import { HttpClient } from '@angular/common/http';
-import { HiringOfferModel, OnsiteInvitationModel } from '@shared/models/hiring-offer.model';
+import {
+	HiringOfferModel,
+	InviteCandidateForOnsideSignaturePayload,
+	OnsiteInvitationModel,
+} from '@shared/models/hiring-offer.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import {
 	BenefitsDetails,
@@ -18,6 +22,12 @@ import { isNotNullable } from '@shared/utilities/object';
 import { TranslateService } from '@ngx-translate/core';
 import { Stage } from '@shared/models/stages.model';
 import { USER_TYPES } from '@shared/constants/users';
+import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
+import { MODAL_TYPES, ModalComponent } from '@shared/components/modal/modal.component';
+import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { generateDateObject } from '@shared/utilities/dates';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { Timezone } from '@shared/models/timezones.model';
 @Injectable({
 	providedIn: 'root',
 })
@@ -26,6 +36,7 @@ export class ApplicationDetailService {
 		private http: HttpClient,
 		private currentUserService: CurrentUserService,
 		private translationService: TranslateService,
+		public modalService: NgbModal,
 	) {}
 
 	getCurrentStageName(stages_clone: Stage[], id: string): string {
@@ -333,12 +344,7 @@ export class ApplicationDetailService {
 		return [...documents];
 	}
 
-	inviteCandidateForOnsideSignature(body: {
-		job_offer_id: string;
-		date: string;
-		time_zone: string;
-		location: string;
-	}): Observable<HiringOfferModel> {
+	inviteCandidateForOnsideSignature(body: InviteCandidateForOnsideSignaturePayload): Observable<HiringOfferModel> {
 		return this.http.post<HiringOfferModel>(apiPaths.admin.talentAcquisition.onSiteSignatureInvitation, body);
 	}
 
@@ -350,9 +356,68 @@ export class ApplicationDetailService {
 		return this.http.post<HiringOfferModel>(apiPaths.admin.talentAcquisition.onSiteSignatureInvitationAction, body);
 	}
 
-	getOfferHistoryInvitations(data: { offerId: string }): Observable<OnsiteInvitationModel[]> {
+	getOfferHistoryInvitations({ offerId }: { offerId: string }): Observable<OnsiteInvitationModel[]> {
 		return this.http.get<OnsiteInvitationModel[]>(
-			apiPaths.admin.talentAcquisition.offerInvitationsHistory.replace('{id}', data.offerId),
+			apiPaths.admin.talentAcquisition.offerInvitationsHistory.replace('{id}', offerId),
 		);
+	}
+
+	loadInvitationModal({ timezones }: { timezones: Timezone[] }): NgbModalRef {
+		const modalReference = this.modalService.open(ModalComponent);
+		modalReference.componentInstance.header = this.translationService.instant(
+			'talent_acquisition.onsite_invitation_header',
+		);
+		modalReference.componentInstance.body = this.translationService.instant(
+			'talent_acquisition.onsite_invitation_body',
+		);
+		modalReference.componentInstance.type = MODAL_TYPES.FORM;
+		modalReference.componentInstance.confirmationType = 'submit';
+		const minDate = new Date();
+		minDate.setDate(minDate.getDate() + 2);
+		modalReference.componentInstance.inputs = [
+			{
+				key: 'location',
+				label: 'talent_acquisition.location',
+				type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+				dropdown_values_key: DROPDOWN_VALUES.LOCATIONS,
+				dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+				validations: {
+					exists: true,
+				},
+			},
+			{
+				key: 'date',
+				label: 'talent_acquisition.date',
+				type: INPUT_BUILDER_TYPES.DATE,
+				validations: {
+					min: generateDateObject(minDate),
+					exists: true,
+				},
+			},
+			{
+				key: 'time',
+				label: 'talent_acquisition.time',
+				type: INPUT_BUILDER_TYPES.TIME_PICKER,
+				validations: {
+					exists: true,
+				},
+			},
+			{
+				key: 'timezone',
+				label: 'talent_acquisition.timezone',
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+				options: timezones.map(timezone => {
+					return {
+						_id: timezone.name,
+						option: this.translationService.instant(`interview.timezone.${timezone.name}`),
+					};
+				}),
+				validations: {
+					exists: true,
+				},
+			},
+		] as DynamicInput[];
+
+		return modalReference;
 	}
 }

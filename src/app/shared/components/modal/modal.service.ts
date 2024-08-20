@@ -9,7 +9,7 @@ import { ModalComponent } from './modal.component';
 export class ModalService {
 	constructor(private translateService: TranslateService, private modalService: NgbModal) {}
 
-	openReasonMessageModal(reason: string): void {
+	openReasonMessageModal({ reason }: { reason: string }): void {
 		const modalReference = this.modalService.open(ModalComponent, { size: 'md' });
 		modalReference.componentInstance.header = this.translateService.instant('talent_acquisition.reason_v2');
 		modalReference.componentInstance.isSubmitButtonShown = false;

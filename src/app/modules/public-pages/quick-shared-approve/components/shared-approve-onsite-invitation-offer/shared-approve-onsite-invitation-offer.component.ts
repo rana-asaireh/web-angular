@@ -16,6 +16,7 @@ export class SharedApproveOnsiteInvitationOfferComponent implements OnChanges {
 	@Output() InvitationAction = new EventEmitter();
 	OFFER_INVITATION_STATUS = OFFER_INVITATION_STATUS;
 	isLoading = false;
+
 	constructor(public modalService: NgbModal, public translateService: TranslateService) {}
 
 	ngOnChanges(changes: SimpleChanges): void {
@@ -44,6 +45,7 @@ export class SharedApproveOnsiteInvitationOfferComponent implements OnChanges {
 				config: { hideTopLabel: true },
 				validations: {
 					exists: true,
+					min: 10,
 				},
 			},
 		];

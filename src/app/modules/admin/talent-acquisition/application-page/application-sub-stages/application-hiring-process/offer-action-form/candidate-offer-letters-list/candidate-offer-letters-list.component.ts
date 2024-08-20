@@ -33,7 +33,7 @@ export class CandidateOfferLettersListComponent implements OnInit, OnChanges {
 	@Output() offerShared = new EventEmitter<any>();
 	@Output() offerApproversUpdated = new EventEmitter<any>();
 	@Output() regenerateNewOfferClicked = new EventEmitter<any>();
-	@Output() candidateInvited = new EventEmitter<any>();
+	@Output() inviteCandidateClicked = new EventEmitter();
 	@Output() offerUpdated = new EventEmitter<void>();
 	@Input() stageToView: Stage | undefined;
 	@Input() editableMode = true;
@@ -71,6 +71,7 @@ export class CandidateOfferLettersListComponent implements OnInit, OnChanges {
 		private translationService: TranslateService,
 		private timezoneService: TimezonesService,
 	) {}
+
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes?.activeOffer?.currentValue) {
 			this.getWebsiteSettings();
@@ -200,9 +201,9 @@ export class CandidateOfferLettersListComponent implements OnInit, OnChanges {
 	}
 
 	checkIfCanShareOffer({ canShareOffer }: { canShareOffer: boolean }): boolean {
+		const onsiteInvitationStatus = this.activeOffer?.onsite_invitation?.status;
 		return !!(
-			((this.isOfferInvitationEnabled &&
-				this.activeOffer?.onsite_invitation?.status === OFFER_INVITATION_STATUS.ACCEPTED) ||
+			((this.isOfferInvitationEnabled && onsiteInvitationStatus === OFFER_INVITATION_STATUS.ACCEPTED) ||
 				!this.isOfferInvitationEnabled ||
 				!this.currentStageClone?.on_site_candidate_signature) &&
 			canShareOffer
@@ -217,7 +218,7 @@ export class CandidateOfferLettersListComponent implements OnInit, OnChanges {
 					Date.UTC(data.date.year, data.date.month - 1, data.date.day, data.time.hour, data.time.minute, 0),
 					data.timezone,
 				);
-				this.candidateInvited.emit({
+				this.inviteCandidateClicked.emit({
 					location: data.location,
 					date,
 					time_zone: data.timezone,
@@ -287,10 +288,11 @@ export class CandidateOfferLettersListComponent implements OnInit, OnChanges {
 	}
 
 	checkIfCanSendInvitationOffer(): boolean {
+		const activeOfferOnsiteInvitationStatus = this.activeOffer?.onsite_invitation?.status;
 		return (
 			this.isOfferInvitationEnabled &&
-			(!this.activeOffer?.onsite_invitation?.status ||
-				this.activeOffer?.onsite_invitation?.status === OFFER_INVITATION_STATUS.EXPIRED)
+			(!activeOfferOnsiteInvitationStatus ||
+				activeOfferOnsiteInvitationStatus === OFFER_INVITATION_STATUS.EXPIRED)
 		);
 	}
 

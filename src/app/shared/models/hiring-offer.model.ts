@@ -91,3 +91,9 @@ export interface OnsiteInvitationModel {
 	reason?: string;
 	location: LocationGetModel;
 }
+export interface InviteCandidateForOnsideSignaturePayload {
+	job_offer_id: string;
+	date: string;
+	time_zone: string;
+	location: string;
+}

@@ -59,13 +59,7 @@
 								{{ activeOffer.created_by | fullName }}
 							</span>
 						</div>
-						<div
-							class="d-flex flex-column px-2 pb-3"
-							*ngIf="
-								isOnsiteSignatureInvitationEnabled &&
-								(activeOffer?.onsite_invitation?.status || activeOffer?.onsite_invitation?.status === 0)
-							"
-						>
+						<div class="d-flex flex-column px-2 pb-3" *ngIf="hasOnsiteInvitationStatus">
 							<div class="d-flex justify-content-end mb-2">
 								<hyr-button
 									label="talent_acquisition.offer_invitation_history"
@@ -75,45 +69,13 @@
 								></hyr-button>
 							</div>
 							<div
-								*ngIf="
-									activeOffer?.onsite_invitation?.status ||
-									activeOffer?.onsite_invitation?.status === 0
-								"
+								*ngIf="hasOnsiteInvitationStatus"
 								class="d-flex align-items-end flex-grow-1 justify-content-end"
 							>
-								<span
-									*ngIf="activeOffer?.onsite_invitation?.status === OFFER_INVITATION_STATUS.ACCEPTED"
-									class="text-success font-weight-bold"
-								>
-									{{ 'talent_acquisition.invitation_accepted' | translate }}
-								</span>
-								<div
-									class="d-flex align-items-end flex-column"
-									*ngIf="activeOffer?.onsite_invitation?.status === OFFER_INVITATION_STATUS.REJECTED"
-								>
-									<span class="font-weight-bold pl-1 mb-2 text-danger">
-										{{ 'talent_acquisition.invitation_rejected' | translate }}
-									</span>
-									<span
-										*ngIf="activeOffer?.onsite_invitation?.reason"
-										class="fs-14 text-primary text-underlined cursor-pointer"
-										(click)="openReasonMessageModal()"
-									>
-										{{ 'talent_acquisition.reason_v2' | translate }}</span
-									>
-								</div>
-								<span
-									*ngIf="activeOffer?.onsite_invitation?.status === OFFER_INVITATION_STATUS.EXPIRED"
-									class="text-danger font-weight-bold"
-								>
-									{{ 'talent_acquisition.invitation_expired' | translate }}
-								</span>
-								<span
-									*ngIf="activeOffer?.onsite_invitation?.status === OFFER_INVITATION_STATUS.PENDING"
-									class="text-warning font-weight-bold"
-								>
-									{{ 'talent_acquisition.invitation_pending' | translate }}
-								</span>
+								<hyr-onsite-invitation-offer-status
+									[status]="activeOffer?.onsite_invitation?.status"
+									[reason]="activeOffer?.onsite_invitation?.reason"
+								></hyr-onsite-invitation-offer-status>
 							</div>
 						</div>
 					</div>
@@ -145,7 +107,7 @@
 							[editableMode]="editableMode"
 							(offerShared)="offerShared($event)"
 							(offerApproversUpdated)="offerApproversUpdated($event)"
-							(candidateInvited)="inviteCandidate($event)"
+							(inviteCandidateClicked)="inviteCandidate($event)"
 							(regenerateNewOfferClicked)="regenerateNewOfferClicked()"
 							(offerUpdated)="getApplicationOffers()"
 							[activeOffer]="activeOffer"

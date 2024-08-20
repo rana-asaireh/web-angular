@@ -1,0 +1,12 @@
+<span *ngIf="status" class="text-success font-weight-bold" [ngClass]="[offerInvitationStatusesClasses[status]]">
+	{{ offerInvitationStatusesTranslation[status] | translate }}
+</span>
+
+<div class="d-flex align-items-end flex-column" *ngIf="!status">
+	<span class="font-weight-bold pl-1 mb-2 text-danger">
+		{{ 'talent_acquisition.invitation_rejected' | translate }}
+	</span>
+	<span *ngIf="reason" class="fs-14 text-primary text-underlined cursor-pointer" (click)="openReasonMessageModal()">
+		{{ 'talent_acquisition.reason_v2' | translate }}</span
+	>
+</div>

@@ -11,7 +11,11 @@ import {
 import { ApplicationDetailService } from '../../../application-detail.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
-import { Approver, HiringOfferModel } from '@shared/models/hiring-offer.model';
+import {
+	Approver,
+	HiringOfferModel,
+	InviteCandidateForOnsideSignaturePayload,
+} from '@shared/models/hiring-offer.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { Applicant } from '@shared/models/applicant';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -24,7 +28,6 @@ import { BenefitsDetails } from '@shared/models/benefits.model';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { OfferInvitationHistoryModalComponent } from './offer-invitation-history-modal/offer-invitation-history-modal.component';
-import { ModalService } from '@shared/components/modal/modal.service';
 
 @Component({
 	selector: 'hyr-offer-action-form',
@@ -48,6 +51,7 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 	isOfferApprovedByJobseeker = false;
 	isOfferEditModeActive = false;
 	isOnsiteSignatureInvitationEnabled = false;
+	hasOnsiteInvitationStatus = false;
 	stageToView!: Stage;
 	currentStageName = '';
 	canDoActionOnJobApplication = false;
@@ -62,7 +66,6 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 		private websiteSettingsService: WebsiteSettingsService,
 		private ref: ChangeDetectorRef,
 		private ngbModalService: NgbModal,
-		private modalService: ModalService,
 	) {}
 
 	ngOnInit(): void {
@@ -89,7 +92,7 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 		}
 	}
 
-	inviteCandidate(data: { job_offer_id: string; date: string; time_zone: string; location: string }): void {
+	inviteCandidate(data: InviteCandidateForOnsideSignaturePayload): void {
 		this.applicationDetailService.inviteCandidateForOnsideSignature(data).subscribe(() => {
 			this.getApplicationOffers();
 			this.toastService.show(
@@ -193,6 +196,11 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 							this.activeOffer = data.find((offer: HiringOfferModel) => {
 								return offer.active_offer;
 							});
+
+							this.hasOnsiteInvitationStatus =
+								this.isOnsiteSignatureInvitationEnabled &&
+								(this.activeOffer?.onsite_invitation?.status ||
+									this.activeOffer?.onsite_invitation?.status === 0);
 
 							// if no active offer then show offer form
 							if (!this.activeOffer) {
@@ -316,9 +324,5 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 		job_offer: string;
 	}): void {
 		this.applicationDetailService.createOfferBenefits({ payload, job_offer }).subscribe();
-	}
-
-	openReasonMessageModal(): void {
-		this.modalService.openReasonMessageModal(this.activeOffer?.onsite_invitation?.reason);
 	}
 }

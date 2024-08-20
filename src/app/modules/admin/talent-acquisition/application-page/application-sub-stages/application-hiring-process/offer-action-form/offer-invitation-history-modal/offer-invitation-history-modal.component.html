@@ -24,39 +24,10 @@
 								<hyr-date [date]="invitation?.date" class="text-color" formatType="time"></hyr-date>
 							</div>
 							<div class="p-3">
-								<span
-									*ngIf="invitation?.status === OFFER_INVITATION_STATUS.ACCEPTED"
-									class="text-success font-weight-bold"
-								>
-									{{ 'talent_acquisition.invitation_accepted' | translate }}
-								</span>
-								<div
-									class="d-flex align-items-end flex-column"
-									*ngIf="invitation?.status === OFFER_INVITATION_STATUS.REJECTED"
-								>
-									<span class="font-weight-bold mb-2 text-danger">
-										{{ 'talent_acquisition.invitation_rejected' | translate }}
-									</span>
-									<span
-										*ngIf="invitation?.reason"
-										class="fs-14 text-primary text-underlined cursor-pointer"
-										(click)="openReasonMessageModal(invitation?.reason)"
-									>
-										{{ 'talent_acquisition.reason_v2' | translate }}</span
-									>
-								</div>
-								<span
-									*ngIf="invitation?.status === OFFER_INVITATION_STATUS.EXPIRED"
-									class="text-danger font-weight-bold"
-								>
-									{{ 'talent_acquisition.invitation_expired' | translate }}
-								</span>
-								<span
-									*ngIf="invitation?.status === OFFER_INVITATION_STATUS.PENDING"
-									class="text-warning font-weight-bold"
-								>
-									{{ 'talent_acquisition.invitation_pending' | translate }}
-								</span>
+								<hyr-onsite-invitation-offer-status
+									[status]="invitation.status"
+									[reason]="invitation.reason || ''"
+								></hyr-onsite-invitation-offer-status>
 							</div>
 						</div>
 					</div>

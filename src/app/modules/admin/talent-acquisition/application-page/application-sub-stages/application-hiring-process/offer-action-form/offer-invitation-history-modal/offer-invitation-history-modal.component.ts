@@ -17,6 +17,6 @@ export class OfferInvitationHistoryModalComponent {
 	constructor(private modalService: ModalService) {}
 
 	openReasonMessageModal(reason: string | undefined): void {
-		this.modalService.openReasonMessageModal(reason || '');
+		this.modalService.openReasonMessageModal({ reason: reason || '' });
 	}
 }
