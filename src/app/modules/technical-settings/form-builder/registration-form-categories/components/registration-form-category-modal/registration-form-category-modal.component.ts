@@ -41,7 +41,7 @@ export class RegistrationFormCategoryModalComponent implements OnInit {
 
 	initModalSchema(): void {
 		this.modalSchema = {
-			title: `settings.form_builder.categories.${this.category?._id ? 'add_new' : 'update'}`,
+			title: `settings.form_builder.categories.${this.category?._id ? 'update' : 'add_new'}`,
 			submitLabel: `others.${this.category?._id ? 'update' : 'create'}`,
 		};
 	}
