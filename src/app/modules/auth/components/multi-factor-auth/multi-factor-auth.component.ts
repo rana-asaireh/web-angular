@@ -7,6 +7,7 @@ import { User } from '@shared/models/user.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { AuthService } from '../../auth.service';
 import { environment } from 'src/environments/environment';
+import { RecaptchaService } from '../../recaptcha.service';
 @Component({
 	selector: 'hyr-multi-factor-auth',
 	templateUrl: './multi-factor-auth.component.html',
@@ -39,9 +40,11 @@ export class MultiFactorAuthComponent implements OnInit {
 		private authService: AuthService,
 		private activatedRoute: ActivatedRoute,
 		private toastService: ToastService,
+		private recaptchaService: RecaptchaService,
 	) {}
 
 	ngOnInit(): void {
+		this.recaptchaService.loadScript();
 		// TODO: To take from path header pack from backend
 		this.userId = this.activatedRoute.snapshot.paramMap.get('id');
 		this.token = this.activatedRoute.snapshot.paramMap.get('token');
@@ -93,7 +96,6 @@ export class MultiFactorAuthComponent implements OnInit {
 		}
 
 		// sent request to reset mfa
-
 		if (!isCodeNotMatched) {
 			grecaptcha.enterprise.ready(() => {
 				grecaptcha.enterprise
