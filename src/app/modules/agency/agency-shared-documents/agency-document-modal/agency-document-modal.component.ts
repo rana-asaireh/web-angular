@@ -39,7 +39,7 @@ export class AgencyDocumentModalComponent implements OnInit {
 	});
 	documentName: InputBase<string> = new TextBox({
 		key: 'file_name',
-		label: 'agency.documents.name',
+		label: 'agency.documents.name_v1',
 		placeholder: 'others.enter_v2',
 		validation: { required: true },
 		config: {},

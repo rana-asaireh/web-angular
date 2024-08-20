@@ -1,5 +1,8 @@
 {
     "job_seeker": {
+        "delete_account" : "حذف حسابي",
+        "are_you_sure_you_want_to_delete_account" : "هل أنت متأكدأنك تريد حذف الحساب؟",
+        "if_you_delete_the_data" : "إذا قمت بحذف البيانات، سيتم تعطيل حسابك فوراً",
         "withdraw_consent" : "سحب الموافقة",
         "withdraw_my_consent" : "سحب موافقتي",
         "are_you_sure_you_want_to_withdraw" : "هل أنت متأكد أنك تريد سحب الموافقة؟",
@@ -53,7 +56,7 @@
         "experience": "خبرة",
         "enter_title": "أدخل العنوان",
         "sector": "القطاع",
-        "country": "دولة",
+        "country": "دولة",       
         "city": "مدينة",
         "start_date": "تاريخ البدء",
         "start_date_certificate": "تاريخ البدء",
@@ -258,7 +261,9 @@
         "rejected_interview": "مقابلة مرفوضة",
         "pending_recruiter_action": "في انتظار إجراء مسؤول التوظيف",
         "accept_interview_confirmation_title": "قبول المقابلة",
+        "fill_and_accept_interview_confirmation_title": "تعبئة وقبول المقابلة",
         "accept_interview_confirmation_body": "هل أنت متأكد أنك تريد قبول هذه المقابلة؟",
+        "fill_and_accept_interview_confirmation_body": "هل أنت متأكد أنك تريد تعبئة وقبول هذه المقابلة؟",
         "select_time_slot": "اختر وقت مناسب",
         "select_time": "اختر وقت",
         "selected_time_slot": "الوقت الذي تم اختياره",

@@ -29,7 +29,11 @@ export class SharedApproveInterviewComponent implements OnInit, OnChanges {
 	recruiters: string[] = [];
 	fullNamePipe = new FullNamePipe();
 	interviewTitle!: string;
+	accepting = false;
+	rejecting = false;
+
 	constructor(private orgStructure: OrgStructureService, private router: Router) {}
+
 	ngOnInit(): void {
 		this.formatInterviewerStr();
 		this.hiringManagers = this.orgStructure.fillHiringMangers(this.jobItem?.job_post);

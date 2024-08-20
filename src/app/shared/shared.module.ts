@@ -75,7 +75,6 @@ import { SocialButtonsContentComponent } from './components/social-buttons/socia
 import { DateRangeComponent } from './components/left-side-filter/date-range/date-range.component';
 import { JobPostPrettyStatusComponent } from './components/job-post-pretty-status/job-post-pretty-status.component';
 import { RemixIconsListComponent } from './components/remix-icons-list/remix-icons-list.component';
-import { JobExtraInputFieldModalComponent } from '../modules/admin/job-extra-fields/components/job-extra-input-field-modal/job-extra-input-field-modal.component';
 import { ExportableFieldCardComponent } from '../modules/admin/exportable-fields/exportable-field-card/exportable-field-card.component';
 import { CKEditorModule } from 'ckeditor4-angular';
 import { SelectionBarComponent } from './components/selection-bar/selection-bar.component';
@@ -167,7 +166,8 @@ import { QuestionnairesComponent } from './components/hyr-ui/components/question
 import { PdfViewerModule } from 'ng2-pdf-viewer';
 import { viewToolTipPipe } from './pipes/veiw-tooltips.pipe';
 import { JobPostLanguagesKnownFormComponent } from '../modules/admin/man-power-plan/job-posts-list/job-submit/job-post-languages-known-form/job-post-languages-known-form.component';
-import { DynamicInputSchemaFillAnswerPipe } from './pipes/dynamic-Input-schema-fill-answer-pip';
+import { DynamicInputSchemaFillAnswerPipe } from './pipes/dynamic-Input-schema-fill-answer.pipe';
+
 const components = [
 	LazyLoadingTemplateComponent,
 	ScrollLazyLoadingComponent,
@@ -227,7 +227,6 @@ const components = [
 	ReasonInputModalComponent,
 	MapComponent,
 	InputBuilderModalComponent,
-	JobExtraInputFieldModalComponent,
 	InputBuilderFormComponent,
 	DynamicInputPainterComponent,
 	TreeViewComponent,

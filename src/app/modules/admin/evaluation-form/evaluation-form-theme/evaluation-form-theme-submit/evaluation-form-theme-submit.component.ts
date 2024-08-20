@@ -20,8 +20,8 @@ export class EvaluationFormThemeSubmitComponent implements OnInit {
 	formGroup: FormGroup = new FormGroup({});
 	nameInput: DynamicInput = {
 		key: 'name',
-		placeholder: 'settings.evaluation_form.theme.name',
-		label: 'settings.evaluation_form.theme.name',
+		placeholder: 'others.enter_v2',
+		label: 'settings.evaluation_form.theme.name_v1',
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 		validations: {
 			exists: true,

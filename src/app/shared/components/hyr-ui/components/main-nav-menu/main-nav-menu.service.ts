@@ -835,6 +835,11 @@ export class MainNavMenuService {
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.JOB_EXTRA_FIELDS_LIST),
 					},
 					{
+						title: 'settings.extra_fields.face_to_face_interview',
+						link: '/admin/extra-fields/interview',
+						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.INTERVIEW_EXTRA_FIELDS_LIST),
+					},
+					{
 						title: 'settings.exportable_fields.exportable_fields_menu_item',
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.EXPORTABLE_FIELDS_LIST),
 						link: '/admin/exportable-fields/',
@@ -939,6 +944,13 @@ export class MainNavMenuService {
 						title: 'settings.form_builder.reg_form_builder',
 						link: '/system-admin/form-builder/registration-form',
 						hasPermission: this.currentUserService.getUserType() === USER_TYPES.SYSTEM,
+					},
+					{
+						title: 'settings.form_builder.reg_form_categories',
+						link: '/system-admin/form-builder/categories',
+						hasPermission:
+							websiteSettings.registration_form_categories_enabled &&
+							this.currentUserService.getUserType() === USER_TYPES.SYSTEM,
 					},
 				],
 			},

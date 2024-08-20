@@ -1243,6 +1243,23 @@ export class SettingsFormComponent implements OnInit {
 		},
 	};
 
+	registrationFormCategoriesInput: DynamicInput = {
+		key: 'registration_form_categories_enabled',
+		label: 'technical_settings.registration_form_categories_enabled',
+		value: false,
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+
+	cvSize: DynamicInput = {
+		key: 'maximum_cv_upload_size',
+		label: 'technical_settings.maximum_cv_upload_size',
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+	};
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
 		private technicalSettingsService: TechnicalSettingsService,
@@ -1578,6 +1595,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.career_fair_enabled = websiteSettings?.career_fair_enabled;
 			formValue.password_life_time = websiteSettings?.password_life_time?.toString() || '0';
 			formValue.picture_size = websiteSettings?.picture_size?.toString() || '1';
+			formValue.maximum_cv_upload_size = websiteSettings?.maximum_cv_upload_size?.toString() || '3';
 			this.passwordLifeTime.answer = [websiteSettings?.picture_size?.toString() || '0'];
 			this.limitedSessions.answer = [websiteSettings?.limited_sessions?.toString()];
 			this.enablePasswordLifeTime.answer = [websiteSettings?.password_life_time_enabled?.toString()];
@@ -1601,6 +1619,12 @@ export class SettingsFormComponent implements OnInit {
 				websiteSettings.enable_automatic_years_of_experience_calculation;
 			formValue.hide_jobs_status_from_candidate_side = websiteSettings.hide_jobs_status_from_candidate_side;
 			formValue.hide_job_request_action = websiteSettings.hide_job_request_action;
+			formValue.registration_form_categories_enabled = websiteSettings.registration_form_categories_enabled;
+			formValue.webex_enabled = !!websiteSettings.webex_settings?.enabled;
+			formValue.webex_api_link = websiteSettings.webex_settings?.required_fields?.api_link;
+			formValue.webex_client_id = websiteSettings.webex_settings?.required_fields?.client_id;
+			formValue.webex_client_secret = websiteSettings.webex_settings?.required_fields?.client_secret;
+			formValue.webex_scope = websiteSettings.webex_settings?.required_fields?.scope;
 
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
@@ -1928,6 +1952,7 @@ export class SettingsFormComponent implements OnInit {
 				edit_job_on_request: this.formGroup.value.edit_job_on_request,
 				password_life_time: this.formGroup.value.password_life_time,
 				picture_size: this.formGroup.value.picture_size,
+				maximum_cv_upload_size: this.formGroup.value.maximum_cv_upload_size,
 				password_life_time_excluded_users: this.formGroup.getRawValue().password_life_time_excluded_users,
 				session_excluded_users: this.formGroup.value.session_excluded_users,
 				multi_factor_authentication_excluded_users: this.formGroup.getRawValue()
@@ -1963,6 +1988,12 @@ export class SettingsFormComponent implements OnInit {
 					.enable_automatic_years_of_experience_calculation,
 				hide_jobs_status_from_candidate_side: this.formGroup.value.hide_jobs_status_from_candidate_side,
 				hide_job_request_action: this.formGroup.value.hide_job_request_action,
+				registration_form_categories_enabled: this.formGroup.value.registration_form_categories_enabled,
+				webex_enabled: this.formGroup.value.webex_enabled,
+				webex_api_link: this.formGroup.value.webex_api_link,
+				webex_client_id: this.formGroup.value.webex_client_id,
+				webex_client_secret: this.formGroup.value.webex_client_secret,
+				webex_scope: this.formGroup.value.webex_scope,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(() => {
 				// in order to update observable

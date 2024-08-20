@@ -42,13 +42,20 @@ export class JobSeekerSettingsService {
 		);
 	}
 
-	openSubmitModal(data: { header: string; body: string }): NgbModalRef {
+	deleteAccount(): Observable<{}> {
+		return this.http.delete(apiPaths.auth.deleteAccount);
+	}
+
+	openSubmitModal(data: { header: string; body: string; hint?: string }): NgbModalRef {
 		const modalReference = this.modalService.open(ModalComponent, {
 			ariaLabelledBy: 'modal-basic-title',
 			centered: true,
 		});
 		modalReference.componentInstance.header = this.translateService.instant(data.header);
 		modalReference.componentInstance.body = this.translateService.instant(data.body);
+		if (data.hint) {
+			modalReference.componentInstance.hint = this.translateService.instant(data.hint);
+		}
 		modalReference.componentInstance.confirmationType = 'submit';
 		modalReference.componentInstance.submitLabel = 'others.yes';
 		modalReference.componentInstance.closeLabel = 'others.no';

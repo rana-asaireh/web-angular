@@ -21,6 +21,9 @@ export class AcceptRejectInterviewModalComponent implements OnInit {
 	};
 	rejectedInterview = false;
 	acceptedInterview = false;
+	accepting = false;
+	rejecting = false;
+
 	constructor(public modal: NgbActiveModal) {}
 	ngOnInit(): void {
 		this.modalSchema.title = this.modalHeader;
@@ -30,12 +33,18 @@ export class AcceptRejectInterviewModalComponent implements OnInit {
 	}
 
 	closeModal(refreshApplication: boolean): void {
+		this.accepting = false;
+		this.rejecting = false;
 		this.modal.close(refreshApplication);
 	}
+
 	rejectInterview(): void {
 		this.rejectedInterview = true;
+		this.rejecting = true;
 	}
+
 	acceptInterview(): void {
 		this.acceptedInterview = true;
+		this.accepting = true;
 	}
 }

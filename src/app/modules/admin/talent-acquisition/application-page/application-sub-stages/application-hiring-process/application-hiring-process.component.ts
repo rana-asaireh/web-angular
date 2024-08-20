@@ -843,30 +843,56 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 					formValue.meetingLinkType === MEETING_LINK_TYPES.ZOOM &&
 					formValue.meetingLinkSource === MEETING_LINK_SOURCE.GENERATED
 				) {
-					this.interviewService
-						.sendZoomRequest(this.websiteSettings)
-						.subscribe((accessToken: string | undefined) => {
-							if (accessToken) {
-								formValue.access_token = accessToken;
-								this.submitInviteInterview(formValue);
-							}
-						});
+					this.sendZoomRequest({ formValue });
 				} else if (
 					this.websiteSettings?.msteams_settings?.enabled &&
 					formValue.meetingLinkType === MEETING_LINK_TYPES.MICROSOFT_TEAMS &&
 					formValue.meetingLinkSource === MEETING_LINK_SOURCE.GENERATED
 				) {
-					this.interviewService.sendMsRequest(this.websiteSettings).subscribe(response => {
-						if (response) {
-							formValue.access_token = response.accessToken;
-							this.submitInviteInterview(formValue);
-						}
-					});
+					this.sendMsRequest({ formValue });
+				} else if (
+					this.websiteSettings?.webex_settings?.enabled &&
+					formValue.meetingLinkType === MEETING_LINK_TYPES.WEBEX &&
+					formValue.meetingLinkSource === MEETING_LINK_SOURCE.GENERATED
+				) {
+					this.sendWebexRequest({ formValue });
 				} else {
 					this.submitInviteInterview(formValue);
 				}
 			});
 		}
+	}
+
+	sendWebexRequest({ formValue }: { formValue: any }): void {
+		this.interviewService.sendWebexRequest(this.websiteSettings).subscribe(
+			accessToken => {
+				if (accessToken) {
+					formValue.access_token = accessToken;
+					this.submitInviteInterview(formValue);
+				}
+			},
+			() => {
+				this.inviteBtnDisabled = false;
+			},
+		);
+	}
+
+	sendMsRequest({ formValue }: { formValue: any }): void {
+		this.interviewService.sendMsRequest(this.websiteSettings).subscribe(response => {
+			if (response) {
+				formValue.access_token = response.accessToken;
+				this.submitInviteInterview(formValue);
+			}
+		});
+	}
+
+	sendZoomRequest({ formValue }: { formValue: any }): void {
+		this.interviewService.sendZoomRequest(this.websiteSettings).subscribe((accessToken: string | undefined) => {
+			if (accessToken) {
+				formValue.access_token = accessToken;
+				this.submitInviteInterview(formValue);
+			}
+		});
 	}
 
 	checkInterviewersAvailability(): Observable<void> {
