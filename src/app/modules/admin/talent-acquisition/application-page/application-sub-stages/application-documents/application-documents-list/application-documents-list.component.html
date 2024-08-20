@@ -8,13 +8,12 @@
 				<span>{{ 'talent_acquisition.uploaded_by' | translate }}:</span>
 				<span class="font-weight-bold">
 					{{ document.created_by.name }}
-					({{(document?.created_by?.roles?.[0]?.translations?.[currentLanguage]?.name
+					{{( document?.created_by?.roles?.[0]?.translations?.[currentLanguage]?.name 
 					?
-					document?.created_by?.roles?.[0]?.translations?.[currentLanguage]
-					?.name
+					"(" +document?.created_by?.roles?.[0]?.translations?.[currentLanguage]
+					?.name+")"
 					: document?.created_by?.roles?.[0]?.name) ?? (document?.created_by?.type===USER_TYPES.JOB_SEEKER?('others.job_seeker' | translate ):'')
 					}}
-					)
 				</span>
 			</div>
 			<div class="text-gray-light2 mb-3 fs-14">
