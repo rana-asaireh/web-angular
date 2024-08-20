@@ -135,7 +135,6 @@ export interface WebsiteSettings {
 	token_expiry_time: number;
 	token_refresh_enabled: boolean;
 	ai_powered_cv_download: boolean;
-	show_switch_design_button: boolean;
 	outlook_provider_url: string;
 	enable_automatic_years_of_experience_calculation: boolean;
 	company_url_allow_list: string[];
@@ -147,6 +146,7 @@ export interface WebsiteSettings {
 	maximum_cv_upload_size: string;
 	hide_jobs_status_from_candidate_side: boolean;
 	hide_job_request_action: boolean;
+	webex_settings: ActiveService;
 }
 
 export interface WebsiteSettingsDefaultValues {

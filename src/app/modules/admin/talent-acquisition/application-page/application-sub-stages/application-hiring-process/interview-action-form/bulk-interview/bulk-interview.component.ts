@@ -213,6 +213,8 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 	INTERVIEWER_SUGGESTED_DATES_REQUEST_STATUS = INTERVIEWER_SUGGESTED_DATES_REQUEST_STATUS;
 	interviewersSuggestedDatesList: interviewerSuggestedDatesList = [];
 	selectedInterviewers: string[] = [];
+	isShowMeetingLinkSourceType = false;
+	isShowGeneratedHint = false;
 	extraFieldValues: ExtraFieldValue[] = [];
 
 	constructor(
@@ -1103,39 +1105,32 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 		}
 	}
 
-	msteamsIntegrationEnabled(): boolean {
-		return (
-			this.websiteSettings?.msteams_settings?.enabled &&
-			this.interviewForm.value.meetingLinkType === MEETING_LINK_TYPES.MICROSOFT_TEAMS
-		);
+	canShowGeneratedHint() {
+		this.isShowGeneratedHint =
+			this.interviewForm.value.meetingLinkSource === MEETING_LINK_SOURCE.GENERATED &&
+			this.interviewService.isMsteamsIntegrationEnabled({
+				websiteSettings: this.websiteSettings,
+				meetingLinkType: this.interviewForm.value.meetingLinkType,
+			});
 	}
-	zoomIntegrationEnabled(): boolean {
-		return (
-			this.websiteSettings?.zoom_settings?.enabled &&
-			this.interviewForm.value.meetingLinkType === MEETING_LINK_TYPES.ZOOM
-		);
+
+	canShowMeetingLinkSourceType() {
+		this.isShowMeetingLinkSourceType = this.interviewService.canShowMeetingLinkSourceType({
+			websiteSettings: this.websiteSettings,
+			meetingLinkType: this.interviewForm.value.meetingLinkType,
+		});
 	}
 
 	meetingTypeUpdated(): void {
-		if (!this.msteamsIntegrationEnabled() && !this.zoomIntegrationEnabled()) {
-			this.interviewForm.removeControl(this.meetingLinkSource.key);
-		}
-		if (
-			(this.msteamsIntegrationEnabled() || this.zoomIntegrationEnabled()) &&
-			this.interviewForm.value.meetingLinkSource === MEETING_LINK_SOURCE.GENERATED
-		) {
-			this.interviewForm.get(this.interviewId.key)?.disable();
-			this.interviewForm.get(this.interviewPassCode.key)?.disable();
-		} else {
-			this.interviewForm.get(this.interviewId.key)?.enable();
-			this.interviewForm.get(this.interviewPassCode.key)?.enable();
-		}
-		this.interviewForm.controls?.interviewPassCode?.patchValue(
-			this.websiteSettings?.online_meeting?.[this.interviewForm?.value?.meetingLinkType]?.passcode,
-		);
-		this.interviewForm.controls?.interviewId?.patchValue(
-			this.websiteSettings?.online_meeting?.[this.interviewForm?.value?.meetingLinkType]?.link,
-		);
+		this.canShowGeneratedHint();
+		this.canShowMeetingLinkSourceType();
+		this.interviewService.meetingTypeUpdated({
+			websiteSettings: this.websiteSettings,
+			interviewForm: this.interviewForm,
+			interviewIdKey: this.interviewId.key,
+			meetingLinkSourceKey: this.meetingLinkSource.key,
+			interviewPassCodeKey: this.interviewPassCode.key,
+		});
 	}
 
 	openInterviewHistoryModal(): void {
