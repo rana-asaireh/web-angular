@@ -29,6 +29,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { PictureModalComponent } from '@shared/components/picture-modal/picture-modal.component';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 @Component({
 	selector: 'hyr-file-upload',
 	templateUrl: './file-upload.component.html',
@@ -81,6 +82,7 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit, On
 		private currentUserService: CurrentUserService,
 		private sanitizer: DomSanitizer,
 		private modalService: NgbModal,
+		private websiteSettignsService: WebsiteSettingsService,
 	) {
 		this.input = {
 			value: '',
@@ -171,6 +173,12 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit, On
 				this.ALL_EXTENSIONS = this.ALL_EXTENSIONS.filter(extension => extension !== 'jfif');
 			}
 		}
+		if (changes?.input?.currentValue && this.input?.config?.accept === 'image/*') {
+			this.input.config.fileMaxSize =
+				this.websiteSettignsService.getWebsiteSettings().picture_size ||
+				this.input?.config?.fileMaxSize ||
+				FILE_MAX_SIZE;
+		}
 	}
 
 	ngAfterViewInit(): void {
@@ -198,6 +206,7 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit, On
 	}
 
 	validationFailed(validationError: ValidationError): void {
+		let errorMessage = this.translateService.instant(`validation.${validationError.error.toLowerCase()}`);
 		if (this.input.config?.showValidationMsg !== false) {
 			if (validationError.error === 'UPLOAD_TYPE' && !this.input.config?.multiple) {
 				if (!this.uploader.isValidExtension(validationError.file, validationError.file.name)) {
@@ -212,12 +221,15 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit, On
 					}
 				});
 			} else {
-				this.toastService.show(
-					this.translateService.instant(`validation.${validationError.error.toLowerCase()}`, {
-						size: this.input?.config?.fileMaxSize || this.maxFileSize,
-					}),
-					{ classname: 'bg-danger text-light' },
-				);
+				if (validationError.error === 'FILE_MAX_SIZE') {
+					errorMessage = this.translateService.instant(
+						`validation.${validationError.error.toLowerCase()}_v1`,
+						{
+							size: this.input?.config?.fileMaxSize || this.maxFileSize,
+						},
+					);
+				}
+				this.toastService.show(errorMessage, { classname: 'bg-danger text-light' });
 			}
 		}
 	}

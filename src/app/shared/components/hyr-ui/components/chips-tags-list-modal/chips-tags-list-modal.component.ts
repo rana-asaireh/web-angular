@@ -10,7 +10,7 @@ import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 })
 export class ChipsTagsListModalComponent implements OnInit {
 	@Input() modalTitle!: string;
-	@Input() itemsLength!: number;
+	@Input() itemsLength!: number | undefined;
 	@Input() showMoreLength!: number;
 	@Input() alignItems: '' | 'align-items-end' = '';
 	@Input() justifyContent: '' | 'justify-content-end' = '';

@@ -18,6 +18,8 @@ export const apiPaths = {
 	},
 	auth: {
 		login: environment.apiPath + '/auth/login/',
+		confirmConsentUser: environment.apiPath + '/job-seeker/confirm/',
+		confirmUser: environment.apiPath + '/job-seeker/confirm/',
 		adminLogin: environment.apiPath + '/auth/admin/',
 		getCryptoSettings: environment.apiPath + '/auth/public-key',
 		forgetPassword: environment.apiPath + '/users/forget-password/',
@@ -27,6 +29,7 @@ export const apiPaths = {
 		signupJobseeker: environment.apiPath + '/job-seeker',
 		signupEmployer: environment.apiPath + '/employers/register',
 		changePassword: environment.apiPath + '/users/change-password',
+		withdrawConsent: environment.apiPath + '/job-seeker/withdraw',
 		linkedin: environment.apiPath + '/auth/linkedin',
 		facebook: environment.apiPath + '/auth/facebook',
 		facebookStatus: environment.apiPath + '/auth/facebook-status',

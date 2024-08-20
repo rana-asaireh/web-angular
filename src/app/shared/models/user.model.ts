@@ -58,6 +58,8 @@ export interface User {
 	address_line_2?: string;
 	p_o_box?: string;
 	employer_company?: EmployerCompany;
+	confirmation_date: Date;
+	consent_withdrawal_date?: Date;
 }
 export interface UsersList extends PaginatedResponse {
 	docs?: User[];
@@ -113,10 +115,12 @@ export interface EncryptedUserData {
 	user: string;
 	token: string;
 }
+export interface ConsestUserPravicy {
+	confirmation_date: Date;
+}
 
-export interface EncryptedUserData {
-	user: string;
-	token: string;
+export interface ConfirmedUserPravicy {
+	confirmation_date: Date;
 }
 
 export interface CryptoSettings {
@@ -183,4 +187,5 @@ export interface SignupData {
 	password: string;
 	password_confirmation: string;
 	national_id?: number;
+	confirmation_date: string;
 }

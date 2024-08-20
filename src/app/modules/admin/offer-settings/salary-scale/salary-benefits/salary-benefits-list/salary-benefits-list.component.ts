@@ -86,7 +86,10 @@ export class SalaryBenefitsListComponent implements OnInit {
 				? 'settings.offer_settings.are_you_sure_want_to_restore_this_benefit'
 				: 'settings.offer_settings.are_you_sure_want_to_delete_this_benefit',
 		);
-		modal.componentInstance.header = this.translateService.instant('settings.dropdown_values.delete');
+
+		modal.componentInstance.header = this.translateService.instant(
+			`settings.dropdown_values.${benefit.deleted ? 'restore' : 'delete'}`,
+		);
 		modal.result
 			.then(result => {
 				if (result) {
@@ -96,7 +99,7 @@ export class SalaryBenefitsListComponent implements OnInit {
 						this.toastService.show(
 							this.translateService.instant(
 								benefit.deleted ? 'settings.restore_value_success' : 'settings.delete_value_success',
-								{ value: 'Benefit' },
+								{ value: this.translateService.instant('settings.offer_settings.benefits_deleted') },
 							),
 							{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
 						);

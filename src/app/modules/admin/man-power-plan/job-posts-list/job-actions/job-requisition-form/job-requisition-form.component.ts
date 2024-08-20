@@ -47,6 +47,7 @@ export class JobRequisitionFormComponent implements OnInit, OnChanges {
 	});
 	applicantsNamesInputs: InputBase[] = [];
 	REQUISITION_TYPES = REQUISITION_TYPES;
+	isFormControlsCreated = false;
 
 	constructor(private inputsGenerator: InputsGeneratorService, private fb: FormBuilder) {}
 
@@ -68,7 +69,8 @@ export class JobRequisitionFormComponent implements OnInit, OnChanges {
 		if (
 			changes?.initialValue?.currentValue &&
 			this.initialValue.requisition_type === REQUISITION_TYPES.REPLACEMENT &&
-			this.formGroup.getRawValue().requisition_type === REQUISITION_TYPES.REPLACEMENT
+			this.formGroup.getRawValue().requisition_type === REQUISITION_TYPES.REPLACEMENT &&
+			!this.isFormControlsCreated
 		) {
 			this.formGroup.addControl(
 				'number_of_applicants',
@@ -78,6 +80,7 @@ export class JobRequisitionFormComponent implements OnInit, OnChanges {
 			this.initialValue.applicants_names?.forEach(() => {
 				this.addApplicant();
 			});
+			this.isFormControlsCreated = true;
 		}
 	}
 
@@ -89,10 +92,12 @@ export class JobRequisitionFormComponent implements OnInit, OnChanges {
 			);
 			this.formGroup.addControl('applicants_names', this.fb.array([]));
 			this.addApplicant();
+			this.isFormControlsCreated = true;
 		} else {
 			this.formGroup.removeControl('number_of_applicants');
 			this.formGroup.removeControl('applicants_names');
 			this.applicantsNamesInputs = [];
+			this.isFormControlsCreated = false;
 		}
 	}
 

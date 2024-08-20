@@ -71,15 +71,15 @@ export class StageFormComponent implements OnInit {
 	});
 	informCandidateToResign: InputBase<boolean> = new Checkbox({
 		key: 'inform_candidate_to_resign',
-		label: 'settings.stages_builder.inform_candidate_to_resign_v1',
-		placeholder: 'settings.stages_builder.inform_candidate_to_resign_v1',
+		label: 'settings.stages_builder.inform_candidate_to_resign_v3',
+		placeholder: 'settings.stages_builder.inform_candidate_to_resign_v3',
 		config: {
 			hideTopLabel: true,
 		},
 	});
 	initialSigniture: InputBase<boolean> = new Checkbox({
 		key: 'initial_signature',
-		label: 'settings.stages_builder.initial_signature',
+		label: 'settings.stages_builder.initial_signature_v3',
 		config: {
 			hideTopLabel: true,
 		},
@@ -92,14 +92,14 @@ export class StageFormComponent implements OnInit {
 	});
 	withRoutingDoc: InputBase<boolean> = new Checkbox({
 		key: 'with_routing_doc',
-		label: 'settings.stages_builder.with_routing_doc',
+		label: 'settings.stages_builder.with_routing_doc_v2',
 		config: {
 			hideTopLabel: true,
 		},
 	});
 	joiningDateRequired: InputBase<boolean> = new Checkbox({
 		key: 'joining_date_required',
-		label: 'settings.stages_builder.joining_date_required',
+		label: 'settings.stages_builder.joining_date_required_v2',
 		config: {
 			hideTopLabel: true,
 		},
@@ -113,7 +113,7 @@ export class StageFormComponent implements OnInit {
 	});
 	finalApproverSignatureRequired: InputBase<boolean> = new Checkbox({
 		key: 'final_approver_signature_required',
-		label: 'settings.stages_builder.final_approver_signature_required',
+		label: 'settings.stages_builder.final_approver_signature_required_v3',
 		config: {
 			hideTopLabel: true,
 		},
@@ -127,7 +127,7 @@ export class StageFormComponent implements OnInit {
 	});
 	onSiteCandidateSignature: InputBase<boolean> = new Checkbox({
 		key: 'on_site_candidate_signature',
-		label: 'settings.stages_builder.on_site_candidate_signature',
+		label: 'settings.stages_builder.on_site_candidate_signature_v3',
 		config: {
 			hideTopLabel: true,
 		},
@@ -142,7 +142,7 @@ export class StageFormComponent implements OnInit {
 	};
 	salaryScaleApprovers: DynamicInput = {
 		key: 'salary_scale_approvers',
-		label: 'settings.stages_builder.salary_scale_approvers',
+		label: 'settings.stages_builder.salary_scale_approvers_v2',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {
 			hideTopLabel: true,
@@ -150,7 +150,7 @@ export class StageFormComponent implements OnInit {
 	};
 	skipCandidateAction: DynamicInput = {
 		key: 'skip_candidate_action',
-		label: 'settings.stages_builder.skip_candidate_action',
+		label: 'settings.stages_builder.skip_candidate_action_v2',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {
 			hideTopLabel: true,
@@ -158,7 +158,7 @@ export class StageFormComponent implements OnInit {
 	};
 	allApproversSignaturesRequired: DynamicInput = {
 		key: 'all_approvers_signature_required',
-		label: 'settings.stages_builder.all_approvers_signature_required',
+		label: 'settings.stages_builder.all_approvers_signature_required_v3',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {
 			hideTopLabel: true,
@@ -166,7 +166,7 @@ export class StageFormComponent implements OnInit {
 	};
 	salaryToBeOffered: DynamicInput = {
 		key: 'salary_to_be_offered',
-		label: 'settings.stages_builder.salary_to_be_offered',
+		label: 'settings.stages_builder.salary_to_be_offered_v2',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {
 			hideTopLabel: true,
@@ -315,7 +315,7 @@ export class StageFormComponent implements OnInit {
 		}
 		if (this.stageDetails?.skip_candidate_action) {
 			this.form?.get(this.candidateSignatureRequired.key)?.disable();
-		} else if (this.stageDetails?.initial_signature || this.stageDetails?.candidate_signature_required) {
+		} else if (this.stageDetails?.candidate_signature_required) {
 			this.form?.get(this.skipCandidateAction.key)?.disable();
 		}
 
@@ -655,7 +655,7 @@ export class StageFormComponent implements OnInit {
 		};
 	}
 
-	openAddNewCheckListItem(category: any, categoryIndex: number): void {
+	openAddNewCheckListItem(category: any): void {
 		const modalReference = this.modalService.open(StageChecklistItemFormComponent, {
 			size: 'xl',
 			centered: true,
@@ -671,11 +671,8 @@ export class StageFormComponent implements OnInit {
 							category._id,
 							this.getCheckListItemPayload(cheListItem),
 						)
-						.subscribe(response => {
-							this.stageDetails?.categories?.splice(categoryIndex, 1, response);
-							if (this.stageDetails) {
-								this.categories = this.parseCategoriesFromAPIToFormModel(this.stageDetails);
-							}
+						.subscribe(() => {
+							this.loadStageData();
 							this.toastService.show(
 								this.translate.instant('settings.stages_builder.created_successfully'),
 								{

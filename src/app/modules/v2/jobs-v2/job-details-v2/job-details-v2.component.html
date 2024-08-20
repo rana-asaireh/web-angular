@@ -26,7 +26,7 @@
 					</div>
 
 					<div
-						class="mb-2 text-color fs-24 text-wrap"
+						class="mb-2 text-color fs-24 text-wrap text-capitalize"
 						[ngbTooltip]="jobDetails?.translations?.[currentUserLanguage]?.title || jobDetails?.basic_details?.title"
 						placement="top"
 					>
@@ -533,7 +533,7 @@
 					<div class="mb-2 font-weight-bolder">{{ 'man_power_plan.extra_fields' | translate }}</div>
 					<div class="d-flex flex-wrap no-gutters mx-n2">
 						<div class="col-12 col-md-6 p-2" *ngFor="let extraField of extraFields">
-							<hyr-primary-card-wrapper [showHeader]="false">
+							<hyr-primary-card-wrapper [withH100]="true" [showHeader]="false">
 								<ng-template #itemTemplate>
 									<div class="mb-2 font-weight-bolder">
 										{{ extraField.label | translate }}

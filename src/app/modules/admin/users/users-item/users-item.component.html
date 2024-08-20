@@ -109,14 +109,13 @@
 				</div>
 			</div>
 
-			<div class="fs-14" *ngIf="!isSiteManager && formattedOrgStructures?.length">
+			<div class="fs-14" *ngIf="!isSiteManager">
 				<div class="text-heading font-weight-bold mb-2">
 					{{ 'settings.admin.users.org_structures_title' | translate }}
 				</div>
-
 				<hyr-chips-tags-list-modal
 					[modalTitle]="'settings.admin.users.org_structures_title'"
-					[itemsLength]="formattedOrgStructures.length"
+					[itemsLength]="formattedOrgStructures?.length"
 					[showMoreLength]="3"
 					[moreButtonWithW100]="true"
 					[noWrapBreakPoint]="'lg'"
@@ -147,12 +146,11 @@
 						</div>
 					</ng-template>
 				</hyr-chips-tags-list-modal>
-
 				<div
 					*ngIf="!(user.admin_org_structures && user.admin_org_structures.length)"
 					class="text-warning p-2 rounded bg-gold-100 fit-width-content"
 				>
-					{{ 'settings.no_organization_structure_assigned' | translate }}
+					{{ 'settings.no_organization_structure_assigned_v1' | translate }}
 				</div>
 			</div>
 		</div>

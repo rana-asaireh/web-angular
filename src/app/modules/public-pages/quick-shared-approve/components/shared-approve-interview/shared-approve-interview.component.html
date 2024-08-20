@@ -107,7 +107,7 @@
 						[approver]="approver"
 						[rejectedInterview]="rejectedInterview"
 						[acceptedInterview]="acceptedInterview"
-						(rejectAcceptInterviewDefault)="rejectedInterview = false; acceptedInterview = false"
+						(rejectAcceptInterviewDefault)="rejectAcceptInterviewDefault.emit()"
 						(actionClicked)="actionClicked.emit()"
 					>
 					</hyr-job-interview-stage>

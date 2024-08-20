@@ -56,16 +56,16 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 	@Input() disableOnEdit = false;
 	@Input() showPrefix = false;
 	@Input() showNumberOfCharacters = false;
-	@Input() showIsSensitiveDataCheckbox = false;
-	@Input() showConfirmationMessageForSensitiveDataCheckbox = true;
 	@Input() resetOnChangeInputType = true;
 	@Output() inputTypeChanged = new EventEmitter();
+	@Input() showIsSensitiveDataCheckbox = false;
+	@Input() showConfirmationMessageForSensitiveDataCheckbox = true;
+	isSensitiveCheckboxShown = false;
 	selectedDropDownValue: DROPDOWN_VALUES | string | undefined;
 	selectedInputTypeValue: string | undefined;
 	inputBuilderTypes = INPUT_BUILDER_TYPES;
 	textInputMinMax = TEXT_INPUT_DEFAULT_MIN_MAX;
 	document = document;
-	isSensitiveCheckboxShown = false;
 
 	inputTypes: InputBase<string> = new Dropdown({
 		key: 'inputTypes',
@@ -488,7 +488,6 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			'accepted_upload_types',
 			this.inputsGenerator.generateFormControl(this.acceptedUploadTypes),
 		);
-
 		// in update case init choices list values
 		this.inputData?.options?.forEach((option: any) => {
 			if (this.choice) {
@@ -551,6 +550,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			'is_sensitive_data',
 		].forEach(control => this.formGroup.removeControl(control));
 	}
+
 	resetInputValidations(): void {
 		this.formGroup.patchValue({ isRequired: true });
 		this.formGroup.patchValue({ isFloat: false });

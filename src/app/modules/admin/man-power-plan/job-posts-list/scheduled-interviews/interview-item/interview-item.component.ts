@@ -125,6 +125,11 @@ export class InterviewItemComponent implements OnInit {
 	canRequestRefillEvaluations = false;
 	refillReason = '';
 	jobTitle = '';
+	interviewTypeTranslations = {
+		[INTERVIEW_CHANNEL.ONLINE]: 'talent_acquisition.interview_channel.online_interview',
+		[INTERVIEW_CHANNEL.FACE_TO_FACE]: 'talent_acquisition.interview_channel.face_to_face_interview',
+		[INTERVIEW_CHANNEL.TELEPHONIC]: 'talent_acquisition.interview_channel.telephonic',
+	};
 
 	constructor(
 		private datePipe: LocalizedDatePipe,

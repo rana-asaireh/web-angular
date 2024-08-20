@@ -12,28 +12,48 @@
 		<div class="d-flex justify-content-center">
 			<a
 				class="p-4 text-white icomoon-facebook facebook-bg primary-radius d-block overflow-hidden position-relative mx-2 social-media-icons-container cursor-pointer"
-				(click)="onSocialIconClicked('https://www.facebook.com/sharer/sharer.php?u=')"
+				(click)="
+					onSocialIconClicked({
+						href: SOCIAL_BUTTONS_URL.FACEBOOK,
+						source: APPLICATIONS_SOURCE.FACEBOOK
+					})
+				"
 				*ngIf="socialMediaSettings.show_facebook_icon"
 			></a>
 			<a
 				class="p-3 text-white icomoon-twitter-x bg-dark primary-radius d-block overflow-hidden position-relative social-media-icons-container cursor-pointer"
-				(click)="onSocialIconClicked('https://x.com/intent/tweet?url=')"
+				(click)="
+					onSocialIconClicked({
+						href: SOCIAL_BUTTONS_URL.TWITTER,
+						source: APPLICATIONS_SOURCE.TWITTER
+					})
+				"
 				*ngIf="socialMediaSettings.show_twitter_icon"
 			></a>
 		</div>
 		<div class="d-flex justify-content-center">
 			<a
 				class="p-4 text-white icomoon-linkedin2 linkedin-bg primary-radius d-block overflow-hidden position-relative mx-2 social-media-icons-container cursor-pointer"
-				(click)="onSocialIconClicked('https://www.linkedin.com/sharing/share-offsite/?url=')"
+				(click)="
+					onSocialIconClicked({
+						href: SOCIAL_BUTTONS_URL.LINKEDIN,
+						source: APPLICATIONS_SOURCE.LINKEDIN
+					})
+				"
 				*ngIf="socialMediaSettings.show_linkedIn_icon"
 			></a>
 			<a
 				class="p-4 text-white icomoon-whatsapp whatsapp-bg primary-radius d-block overflow-hidden position-relative social-media-icons-container cursor-pointer"
-				(click)="onSocialIconClicked('https://api.whatsapp.com/send?text=')"
+				(click)="
+					onSocialIconClicked({
+						href: SOCIAL_BUTTONS_URL.WHATSAPP,
+						source: APPLICATIONS_SOURCE.WHATSAPP
+					})
+				"
 				*ngIf="socialMediaSettings.show_whatsapp_icon"
 			></a>
 		</div>
-		<span class="fs-16 mt-4">{{ 'others.share_on_social_media' | translate }}</span>
+		<span class="fs-16 mt-4">{{ 'others.share_on_social_media_v2' | translate }}</span>
 	</div>
 </div>
 <div class="input-group flex-wrap flex-lg-nowrap mt-4" *ngIf="!isAllShareOptionsOff">

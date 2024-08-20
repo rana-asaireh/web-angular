@@ -42,23 +42,24 @@
 				</div>
 			</div>
 			<div
-				class="d-flex flex-wrap py-2"
+				class="d-flex flex-wrap py-2 align-items-baseline"
 				*ngFor="let selectedCriteria of selectedCriterias.controls; let index = index"
 			>
 				<div class="col-12 py-2 font-weight-bold d-lg-none">
 					{{ 'settings.sorting_criteria.selected_criterias' | translate }}
 				</div>
 				<div class="col-12 col-lg-6 col-xxl-9">
-					<span class="bg-primary-10 align-items-center d-flex py-3 py-lg-0 rounded px-3 h-100">{{
-						selectedCriteriaGroup(index)?.value?.label | translate
-					}}</span>
+					<span
+						class="bg-primary-10 align-items-center d-flex py-3 py-lg-0 rounded px-3 h-100 criteriaLabel"
+						>{{ selectedCriteriaGroup(index)?.value?.label | translate }}</span
+					>
 				</div>
 				<div class="col-12 py-2 font-weight-bold d-lg-none">
 					{{ 'settings.sorting_criteria.percent_v1' | translate }}
 				</div>
 
 				<div
-					class="col-12 col-lg-6 col-xxl-3 d-flex flex-wrap flex-md-nowrap row-gap-2 align-items-center gap-2"
+					class="col-12 col-lg-6 col-xxl-3 d-flex flex-wrap flex-md-nowrap row-gap-2 align-items-baseline gap-2"
 				>
 					<hyr-form-input
 						class="w-100"

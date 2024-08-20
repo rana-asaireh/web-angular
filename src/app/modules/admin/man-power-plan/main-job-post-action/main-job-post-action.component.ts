@@ -43,17 +43,7 @@ export class MainJobPostActionComponent implements OnChanges {
 	ngOnChanges(change: SimpleChanges): void {
 		if (change?.jobPost?.currentValue) {
 			this.getStatus();
-			this.mainActions = this.jobListService.getJobMainActionButton(this.status?.name ?? '', this.jobPost);
-			if (this.websiteSettings?.multi_employer_enabled) {
-				this.mainActions = this.mainActions?.filter(action => {
-					if (action.key === JOB_POST_ITEM_ACTIONS.PUBLISH_JOB) {
-						return (
-							this.jobPost?.site_manager_approval?.status?.status?.name === JOB_STATUS.REQUESTED_APPROVED
-						);
-					}
-					return action.key !== JOB_POST_ITEM_ACTIONS.SHARE_TO_AGENCY;
-				});
-			}
+			this.getMainActions();
 		}
 	}
 
@@ -94,6 +84,7 @@ export class MainJobPostActionComponent implements OnChanges {
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.PUBLISH_JOB) {
 			if (
 				this.currentUserService.isSuperAdmin() ||
+				this.currentUserService.isSiteEmployer() ||
 				this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.RECRUITER) ||
 				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE)
 			) {
@@ -123,6 +114,27 @@ export class MainJobPostActionComponent implements OnChanges {
 		const status_history = this.jobPost.status_history;
 		if (status_history?.length) {
 			this.status = status_history[status_history.length - 1].status;
+		}
+	}
+
+	getMainActions(): void {
+		const status =
+			!this.status &&
+			this.jobPost?.suggested_by?._id &&
+			!this.jobPost?.created_by?.type &&
+			this.websiteSettings?.hiring_manager_suggesting_job
+				? JOB_STATUS.SUGGESTED_JOB
+				: this.status?.name;
+
+		this.mainActions = this.jobListService.getJobMainActionButton(status ?? '', this.jobPost);
+
+		if (this.websiteSettings?.multi_employer_enabled) {
+			this.mainActions = this.mainActions?.filter(action => {
+				if (action.key === JOB_POST_ITEM_ACTIONS.PUBLISH_JOB) {
+					return this.jobPost?.site_manager_approval?.status?.status?.name === JOB_STATUS.REQUESTED_APPROVED;
+				}
+				return action.key !== JOB_POST_ITEM_ACTIONS.SHARE_TO_AGENCY;
+			});
 		}
 	}
 }

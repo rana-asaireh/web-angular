@@ -1,26 +1,30 @@
-<div>
+<div class="mb-3" [ngClass]="{ 'px-3': isJobPostView }">
 	<hyr-form-input
 		[input]="requisitionType"
 		[form]="formGroup"
 		(radioUpdated)="requisitionTypeChanged()"
 	></hyr-form-input>
 </div>
-<div *ngIf="formGroup.getRawValue()?.requisition_type === REQUISITION_TYPES.REPLACEMENT">
-	<div class="mt-2 no-gutters">
-		<div [ngClass]="{ 'col-12 col-sm-4 ': isJobPostView }">
-			<hyr-form-input
-				*ngIf="!disabled"
-				[input]="numberOfApplicants"
-				[form]="formGroup"
-				(increment)="addApplicant()"
-				(decrement)="removeLastApplicant()"
-			>
-			</hyr-form-input>
-		</div>
 
-		<div [formGroup]="formGroup" class="mt-4">
-			<div formArrayName="applicants_names" class="d-flex flex-wrap row-cols-2 row-gap-1 mx-n2">
-				<div *ngFor="let input of applicantsNamesInputs" class="px-2">
+<div *ngIf="isFormControlsCreated" [ngClass]="{ 'px-3': isJobPostView }">
+	<div [ngClass]="{ ' d-flex row-cols-4': isJobPostView }">
+		<hyr-form-input
+			*ngIf="!disabled"
+			[input]="numberOfApplicants"
+			[form]="formGroup"
+			(increment)="addApplicant()"
+			(decrement)="removeLastApplicant()"
+		></hyr-form-input>
+	</div>
+
+	<div [formGroup]="formGroup" class="mt-3 col-12 px-0">
+		<div
+			formArrayName="applicants_names"
+			class="d-flex mx-n2 flex-wrap"
+			[ngClass]="[isJobPostView ? 'row-cols-1 row-cols-sm-2 row-cols-lg-4 mb-3' : 'row-cols-2']"
+		>
+			<div class="flex-grow-0 gap-1" *ngFor="let input of applicantsNamesInputs">
+				<div class="px-2 mb-2">
 					<hyr-form-input [input]="input" [form]="applicantNamesFormGroup"></hyr-form-input>
 				</div>
 			</div>

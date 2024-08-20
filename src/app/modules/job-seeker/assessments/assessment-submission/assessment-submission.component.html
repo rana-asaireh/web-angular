@@ -3,7 +3,11 @@
 		{{ 'assessment_builder.no_assessments_found' | translate }}
 	</h4>
 </div>
+
 <div class="text-left" *ngIf="submission">
+	<div class="d-flex mb-2 justify-content-end w-lg-100">
+		<hyr-back></hyr-back>
+	</div>
 	<hyr-primary-card-wrapper
 		[showHeader]="
 			submission?.status === SUBMISSION_STATUS.COMPLETED || submission?.status === SUBMISSION_STATUS.STARTED
@@ -49,6 +53,7 @@
 					class="w-lg-100"
 				></hyr-button>
 			</div>
+
 			<div
 				class="w-100 d-flex flex-column justify-content-between vh-100"
 				*ngIf="submission?.status === SUBMISSION_STATUS.STARTED"
@@ -60,12 +65,14 @@
 					(timerEnd)="nextQuestion(false)"
 				></hyr-assessment-submission-question>
 			</div>
+
 			<div
 				class="vh-70 d-flex flex-column justify-content-center align-items-center"
 				*ngIf="submission?.status === SUBMISSION_STATUS.COMPLETED"
 			>
 				<i class="ri-checkbox-circle-line text-success fs-59"></i>
 				<p class="text-success fs-39">{{ 'assessment_builder.completed' | translate }}</p>
+
 				<div
 					class="d-flex flex-column info-container w-lg-100 rounded-lg py-3 px-4 justify-content-center align-items-center bg-primary-10"
 				>

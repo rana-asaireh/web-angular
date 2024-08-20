@@ -147,7 +147,7 @@ export class PermissionsService {
 			return (
 				this.currentUserService.isSuperAdmin() ||
 				this.userService.isSiteEmployer() ||
-				this.userService.isSiteEmployer() ||
+				this.userService.isSiteManager() ||
 				this.currentUserService.isRecruiter() ||
 				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_SHOW_PROFILE) ||
 				this.currentUserService.hasPermission(ADMIN_ROLES.CANDIDATE_SEARCH_LIST)

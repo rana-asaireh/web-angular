@@ -5,7 +5,6 @@ import { EducationLevel } from './education-levels.model';
 import { ExperienceLevel } from './experience-levels.model';
 import { FunctionalArea } from './functional-areas.model';
 import { Gender } from './genders.model';
-import { Language } from './languages.model';
 import { MaritalStatus } from './marital.model';
 import { Level } from './org-structure';
 import { Sector } from './sectors.model';
@@ -17,7 +16,7 @@ import { Stage, StageTemplate } from './stages.model';
 import { SharedWith, StatusHistory } from './job-post-item.model';
 import { JobExtraFieldInput } from './job-extra-fields.model';
 import { User } from './user.model';
-import { DropdownItem } from './dropdown-list-item.model';
+import { DropdownItem, DropdownListItem } from './dropdown-list-item.model';
 import { Currency } from './currency.model';
 import { CreatedBy } from './created-by.model';
 import { LogoTheme } from './web-site-settings.model';
@@ -25,6 +24,7 @@ import { InviewsJobIds } from './inviews.model';
 import { SortingCriteriaModel } from './sorting-criteria.model';
 import { PaginatedResponse } from './paginated.model';
 import { JobQuestionsGroup } from './job-questions.model';
+import { SalaryScaleUnit } from './salary-scale-units.model';
 
 export interface UnitApprover {
 	unit_id: string;
@@ -98,7 +98,7 @@ export interface ExtraDetails {
 
 export interface Preferable {
 	skills: any[];
-	languages: any[];
+	languages: { language: string; level: string }[];
 	nationalities: any[];
 	visa_status: string;
 	driving_license: boolean;
@@ -256,6 +256,7 @@ export interface BasicDetailsPopulated {
 	final_approvers?: Approver[];
 	requisition_type?: string;
 	applicants_names?: string[];
+	hiringManagers?: string[];
 }
 
 export interface ExtraDetailsPopulated {
@@ -285,7 +286,7 @@ export interface ExtraDetailsPopulated {
 	joining_date: string;
 	targeted_date_internal_hiring: string;
 	immediately: boolean;
-	salary_scale_units: any;
+	salary_scale_units: SalaryScaleUnit[];
 	age_group?: DropdownItem;
 	jobseeker_registration_form: string[];
 	certifications?: DropdownItem[];
@@ -298,7 +299,7 @@ export interface ExtraDetailsPopulated {
 export interface PreferablePopulated {
 	driving_license: boolean;
 	skills: Skill[];
-	languages: Language[];
+	languages: PreferablePopulatedLanguage[];
 	nationalities: Country[];
 	_id: string;
 	visa_status: VisaStatus;
@@ -307,6 +308,10 @@ export interface PreferablePopulated {
 	marital_status: MaritalStatus;
 }
 
+export interface PreferablePopulatedLanguage {
+	language: DropdownListItem;
+	level: string;
+}
 export interface SelectionCriteriaPopulated {
 	applicant_location: boolean;
 	age: boolean;

@@ -1,6 +1,5 @@
 import { Component, OnInit } from '@angular/core';
 import { SalaryScaleService } from '../../service/salary-scale.service';
-import { ScaleLevel } from '@shared/models/salary-scale';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ModalComponent } from '@shared/components/modal/modal.component';
@@ -16,6 +15,7 @@ import { ActivatedRoute, ParamMap } from '@angular/router';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { isNotNullable } from '@shared/utilities/object';
+import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
 
 @Component({
 	selector: 'hyr-salary-scale-units',
@@ -23,7 +23,7 @@ import { isNotNullable } from '@shared/utilities/object';
 	styleUrls: ['./salary-scale-units.component.scss'],
 })
 export class SalaryScaleUnitsComponent implements OnInit {
-	levels: ScaleLevel[] | undefined;
+	levels: SalaryScaleLevel[] | undefined;
 	units!: SalaryScaleUnitsModel;
 	selectedLevelId = '';
 	selectedLevelIndex = 0;
@@ -69,7 +69,7 @@ export class SalaryScaleUnitsComponent implements OnInit {
 	}
 
 	loadScaleLevels(): void {
-		this.salaryScaleService.getSalaryScaleLevels().subscribe((levels: ScaleLevel[]) => {
+		this.salaryScaleService.getSalaryScaleLevels().subscribe(levels => {
 			this.stepperSalaryScaleLevelsData = levels.map(({ name }) => ({ levelName: name }));
 			this.levels = levels;
 			if (levels.length) {
@@ -193,12 +193,12 @@ export class SalaryScaleUnitsComponent implements OnInit {
 		);
 	}
 
-	salaryLevelSelected(level: ScaleLevel): void {
-		if (level.index) {
-			this.selectedLevelIndex = level.index;
+	salaryLevelSelected({ index }: { index: number }): void {
+		if (index) {
+			this.selectedLevelIndex = index;
 		}
-		this.selectedLevelId = level?._id;
-		this.filtersV2Service.addSearchBarValuesToUrl([{ key: 'levelId', value: level?._id }]);
+		this.selectedLevelId = this.levels?.[index]?._id || '';
+		this.filtersV2Service.addSearchBarValuesToUrl([{ key: 'levelId', value: this.selectedLevelId }]);
 	}
 
 	changePage(event: any): void {

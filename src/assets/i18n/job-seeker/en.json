@@ -1,5 +1,10 @@
 {
     "job_seeker": {
+        "withdraw_consent" : "Withdraw Consent",
+        "withdraw_my_consent" : "Withdraw my consent",
+        "are_you_sure_you_want_to_withdraw" : "Are you sure you want to withdraw the consent?",
+        "your_data_will_be_deleted" : "Your data will be deleted 14 days after the date of withdrawal.",
+        "accept_data_collection" : "Consent to data collection and processing for recruitment.",
         "apply_to_job_header" :"Apply for Job",
         "apply_to_job_body" :"Are you sure you want to apply for the {{name}} position?",
         "grandfather_name" :"Grandfather name",
@@ -55,6 +60,7 @@
         "end_date_certificate": "End Date",
         "end_date_education": "End Date",
         "currently_working": "Currently Working",
+        "currently_working_v1": "Currently Working",
         "default": "Default",
         "role_and_responsibilities": "Roles and Responsibilities",
         "select": "Select",
@@ -135,9 +141,9 @@
         "years": "Years",
         "current_job_type": "Current Job Type",
         "notice_period": "Notice Period",
-        "professional_information_update_success": "Professional Information updated successfully",
-        "personal_information_update_success": "Personal Information updated successfully",
-        "general_information_update_success": "General Information updated successfully",
+        "professional_information_v2_update_success": "Professional Information updated successfully",
+        "personal_information_v2_update_success": "Personal Information updated successfully",
+        "general_information_v2_update_success": "General Information updated successfully",
         "residency_id": "Residency Id",
         "residency_id_new": "Residency Id",
         "address": "address",
@@ -311,7 +317,6 @@
         "other_information_update_success": "Other Information updated successfully",
         "candidate_details":"Candidate Details",
         "create_tags":"Create #Tags",
-        "social_media":"Social Media",
         "applied_on":"Applied On:",
         "accept":"Accept",
         "reject":"Reject",
@@ -332,10 +337,11 @@
         "name_hint": "Must only contain alphabetical characters, up to one space or hyphens (-)",
         "job_by_title_hint": "Must only contain alphabetical characters, numbers, spaces and hyphens (-)",
         "job_hint": "Must only contain alphabetical characters and numbers",
-        "company_hint": "Must only contain alphabetical characters and numbers",
         "add_new_name_button": "Add New {{name}} Button",
         "add_new_name": "Add New {{name}}",
         "add_new_button_popover_content": "You can Add New {{name}} When You Fill All Required Fields",
-        "summary_update_success": "Summary updated successfully"
+        "summary_update_success": "Summary updated successfully",
+        "company_hint": "Must only contain alphabetical characters and numbers",  
+        "social_media":"Social Media"
     }
 }
