@@ -18,12 +18,10 @@ import { yearMonthDay } from '@shared/utilities/dates';
 export class RegistrationFormService {
 	constructor(private http: HttpClient) {}
 
-	getRegistrationFormList(): Observable<RegistrationForm[]> {
-		return this.http.get(`${apiPaths.jobSeeker.getRegistrationFormsList}?selected=true`).pipe(
-			map((data: any) => {
-				return data;
-			}),
-		);
+	getRegistrationFormList(params?: { [key: string]: string }): Observable<RegistrationForm[]> {
+		return this.http.get<RegistrationForm[]>(`${apiPaths.jobSeeker.getRegistrationFormsList}?selected=true`, {
+			params,
+		});
 	}
 
 	activateRegistrationForm(registrationFormId: string): Observable<any> {

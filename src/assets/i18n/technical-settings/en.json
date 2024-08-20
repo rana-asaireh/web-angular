@@ -245,6 +245,8 @@
         "my_jobs": "My Job",
         "filter_customization": "Filter Customization",
         "job_seeker_filter_configuration": "Job Seeker - Filter Configuration",
-        "customization": "Customization"
+        "customization": "Customization",
+        "registration_form_settings": "Registration Form Settings",
+        "registration_form_categories_enabled": "Registration form categories enabled"
     }
 }

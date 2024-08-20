@@ -1663,7 +1663,19 @@
         "select":"Select",
         "timePicker" : "Time Picker",
         "step_title": "Step title",
-        "pattern": "Pattern"
+        "pattern": "Pattern",
+        "reg_form_categories": "Registration form categories",
+        "category": "Category",
+        "categories": {
+            "add_new": "Add a new registration form category",
+            "update": "Update registration form category",
+            "restored_successfully": "Registration form category was restored successfully!",
+            "deleted_successfully": "Registration form category was deleted successfully!",
+            "updated_successfully": "Registration form category has been updated successfully",
+            "created_successfully": "Registration form category has been created successfully",
+            "delete_form_modal_text": "Are you sure you want to delete {{category}}?",
+            "restore_form_modal_text": "Are you sure you want to restore {{category}}?"
+        }
     },
     "dictionary": {
         "Multi employer":"Multi Employer",

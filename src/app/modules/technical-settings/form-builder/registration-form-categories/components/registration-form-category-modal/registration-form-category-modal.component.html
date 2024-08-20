@@ -1,0 +1,11 @@
+<hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="submitForm()" [isLoading]="saving">
+	<ng-template #itemTemplate>
+		<div class="d-flex flex-column gap-2">
+			<hyr-dynamic-input-painter
+				*ngFor="let input of inputs"
+				[inputData]="input | DynamicInputSchemaFillAnswer: category?.translations?.[input.key]?.name || ''"
+				[formGroup]="formGroup"
+			></hyr-dynamic-input-painter>
+		</div>
+	</ng-template>
+</hyr-modal-wrapper>

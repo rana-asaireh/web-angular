@@ -731,6 +731,18 @@
 				<hr />
 				<div class="my-3">
 					<h6 class="fs-16">
+						{{ 'technical_settings.registration_form_settings' | translate }}
+					</h6>
+					<div class="d-flex flex-column align-items-baseline">
+						<hyr-dynamic-input-painter
+							[formGroup]="formGroup"
+							[inputData]="registrationFormCategoriesInput"
+						></hyr-dynamic-input-painter>
+					</div>
+				</div>
+				<hr />
+				<div class="my-3">
+					<h6 class="fs-16">
 						{{ 'technical_settings.career_fair_settings' | translate }}
 					</h6>
 					<div class="d-flex flex-column align-items-baseline">

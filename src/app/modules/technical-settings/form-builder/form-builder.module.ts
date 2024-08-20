@@ -14,6 +14,8 @@ import { RegistrationFormBuilderSubmitFormComponent } from './registration-form-
 import { NgbNavModule, NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
 import { RegistrationFormSettingsModalComponent } from './registration-form-builder/components/registration-form-settings-modal/registration-form-settings-modal.component';
 import { JobSeekerFieldsListComponent } from './fields-builder/job-seeker-fields-list/job-seeker-fields-list.component';
+import { RegistrationFormCategoriesListComponent } from './registration-form-categories/components/registration-form-categories-list/registration-form-categories-list.component';
+import { RegistrationFormCategoryModalComponent } from './registration-form-categories/components/registration-form-category-modal/registration-form-category-modal.component';
 
 @NgModule({
 	declarations: [
@@ -26,6 +28,8 @@ import { JobSeekerFieldsListComponent } from './fields-builder/job-seeker-fields
 		CompositeFieldBuilderSubmitFormComponent,
 		RegistrationFormSettingsModalComponent,
 		JobSeekerFieldsListComponent,
+		RegistrationFormCategoriesListComponent,
+		RegistrationFormCategoryModalComponent,
 	],
 	imports: [
 		CommonModule,

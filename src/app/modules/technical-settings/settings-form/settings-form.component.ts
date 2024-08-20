@@ -1243,6 +1243,18 @@ export class SettingsFormComponent implements OnInit {
 		},
 	};
 
+	registrationFormCategoriesInput: DynamicInput = {
+		key: 'registration_form_categories_enabled',
+		label: 'technical_settings.registration_form_categories_enabled',
+		value: false,
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+
 	cvSize: DynamicInput = {
 		key: 'maximum_cv_upload_size',
 		label: 'technical_settings.maximum_cv_upload_size',
@@ -1607,6 +1619,7 @@ export class SettingsFormComponent implements OnInit {
 				websiteSettings.enable_automatic_years_of_experience_calculation;
 			formValue.hide_jobs_status_from_candidate_side = websiteSettings.hide_jobs_status_from_candidate_side;
 			formValue.hide_job_request_action = websiteSettings.hide_job_request_action;
+			formValue.registration_form_categories_enabled = websiteSettings.registration_form_categories_enabled;
 			formValue.webex_enabled = !!websiteSettings.webex_settings?.enabled;
 			formValue.webex_api_link = websiteSettings.webex_settings?.required_fields?.api_link;
 			formValue.webex_client_id = websiteSettings.webex_settings?.required_fields?.client_id;
@@ -1975,6 +1988,7 @@ export class SettingsFormComponent implements OnInit {
 					.enable_automatic_years_of_experience_calculation,
 				hide_jobs_status_from_candidate_side: this.formGroup.value.hide_jobs_status_from_candidate_side,
 				hide_job_request_action: this.formGroup.value.hide_job_request_action,
+				registration_form_categories_enabled: this.formGroup.value.registration_form_categories_enabled,
 				webex_enabled: this.formGroup.value.webex_enabled,
 				webex_api_link: this.formGroup.value.webex_api_link,
 				webex_client_id: this.formGroup.value.webex_client_id,

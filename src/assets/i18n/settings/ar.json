@@ -1652,7 +1652,19 @@
             "timePicker" : "منتقي الوقت",
             "add_new_submit":"أنشئ الآن",
             "step_title": "عنوان الخطوة",
-            "pattern": "النمط"
+            "pattern": "النمط",
+            "reg_form_categories": "تصنيفات نماذج التسجيل",
+            "category": "التصنيف",
+            "categories": {
+                "add_new": "إضافة تصنيف جديد لنماذج التسجيل",
+                "update": "تعديل التصنيف",
+                "restored_successfully": "تم استعادة التصنيف بنجاح!",
+                "deleted_successfully": "تم حذف التصنيف بنجاح!",
+                "updated_successfully": "تم تعديل التصنيف بنجاح!",
+                "created_successfully": "تم إنشاء التصنيف الجديد بنجاح!",
+                "delete_form_modal_text": "هل أنت متأكد أنك تريد حذف التصنيف {{category}}؟",
+                "restore_form_modal_text": "هل أنت متأكد أنك تريد استعادة التصنيف {{category}}؟"
+            }
         },
         "dictionary": {
             "Multi employer":"أرباب العمل",
