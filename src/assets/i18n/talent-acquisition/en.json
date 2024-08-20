@@ -1,7 +1,10 @@
 {
     "talent_acquisition": {
         "offer_invitation_history" : "Offer Invitation History",
-        "expired":"Expired",
+        "invitation_accepted" : "Invitation Accepted",
+        "invitation_expired" : "Invitation Expired",
+        "invitation_pending" : "Pending Invitation Acceptance",
+        "invitation_rejected" : "Invitation Rejected",
         "this_invitation_has_been_rejected" :"Invitation has been rejected",
         "this_invitation_has_been_accepted" :"Invitation has been accepted",
         "this_invitation_has_been_expired" : "Invitation has been expired",
@@ -417,7 +420,7 @@
         "stage_name_approved_successfully": "{{stageName}} Approved Successfully",
         "stage_name_rejected_successfully": "{{stageName}} Rejected Successfully",
         "invitation_rejected_successfully": "Invitation Rejected Successfully",
-        "invitation_approved_successfully": "Invitation Approved Successfully",
+        "invitation_accepted_successfully": "Invitation Accepted Successfully",
         "requested_at": "Requested at:",
         "waiting_to_offer_stage_name_to_be_shared": "Waiting {{stageName}} to be shared",
         "waiting_to_be_shared": "Waiting to be shared",

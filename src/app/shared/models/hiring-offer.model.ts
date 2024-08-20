@@ -86,7 +86,7 @@ export interface HireOfferModel extends Omit<HiringOfferModel, 'approvers'> {
 
 export interface OnsiteInvitationModel {
 	status: number;
-	time: Date;
+	date: Date;
 	timezone: string;
 	reason?: string;
 	location: LocationGetModel;

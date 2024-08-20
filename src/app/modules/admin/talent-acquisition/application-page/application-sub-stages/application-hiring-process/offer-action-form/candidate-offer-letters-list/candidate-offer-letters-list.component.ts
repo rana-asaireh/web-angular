@@ -92,6 +92,7 @@ export class CandidateOfferLettersListComponent implements OnInit, OnChanges {
 			return stage._id === this.application?.current_stage.stage._id;
 		});
 		this.showStageToView();
+		this.checkOfferActions();
 	}
 
 	loadTimeZones(): void {
@@ -212,13 +213,13 @@ export class CandidateOfferLettersListComponent implements OnInit, OnChanges {
 		const modalReference = this.loadInvitationModal();
 		modalReference.result
 			.then(data => {
-				const time = dateToTimeZoneUTC(
+				const date = dateToTimeZoneUTC(
 					Date.UTC(data.date.year, data.date.month - 1, data.date.day, data.time.hour, data.time.minute, 0),
 					data.timezone,
 				);
 				this.candidateInvited.emit({
 					location: data.location,
-					time,
+					date,
 					time_zone: data.timezone,
 					job_offer_id: this.activeOffer._id,
 				});

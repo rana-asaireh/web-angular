@@ -3,7 +3,7 @@ import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import { HttpClient } from '@angular/common/http';
-import { HiringOfferModel } from '@shared/models/hiring-offer.model';
+import { HiringOfferModel, OnsiteInvitationModel } from '@shared/models/hiring-offer.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import {
 	BenefitsDetails,
@@ -335,7 +335,7 @@ export class ApplicationDetailService {
 
 	inviteCandidateForOnsideSignature(body: {
 		job_offer_id: string;
-		time: string;
+		date: string;
 		time_zone: string;
 		location: string;
 	}): Observable<HiringOfferModel> {
@@ -348,5 +348,11 @@ export class ApplicationDetailService {
 		reason?: string;
 	}): Observable<HiringOfferModel> {
 		return this.http.post<HiringOfferModel>(apiPaths.admin.talentAcquisition.onSiteSignatureInvitationAction, body);
+	}
+
+	getOfferHistoryInvitations(data: { offerId: string }): Observable<OnsiteInvitationModel[]> {
+		return this.http.get<OnsiteInvitationModel[]>(
+			apiPaths.admin.talentAcquisition.offerInvitationsHistory.replace('{id}', data.offerId),
+		);
 	}
 }

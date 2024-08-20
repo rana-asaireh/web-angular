@@ -21,10 +21,10 @@ import { Stage } from '@shared/models/stages.model';
 import { JOB_OFFER_LINK_TYPES, OFFER_INVITATION_STATUS } from '@shared/constants/general';
 import { capitalizeSentences } from '@shared/utilities/string';
 import { BenefitsDetails } from '@shared/models/benefits.model';
-import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { OfferInvitationHistoryModalComponent } from './offer-invitation-history-modal/offer-invitation-history-modal.component';
+import { ModalService } from '@shared/components/modal/modal.service';
 
 @Component({
 	selector: 'hyr-offer-action-form',
@@ -61,7 +61,8 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 		private talentAcquisitionService: TalentAcquisitionService,
 		private websiteSettingsService: WebsiteSettingsService,
 		private ref: ChangeDetectorRef,
-		private modalService: NgbModal,
+		private ngbModalService: NgbModal,
+		private modalService: ModalService,
 	) {}
 
 	ngOnInit(): void {
@@ -88,7 +89,7 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 		}
 	}
 
-	inviteCandidate(data: { job_offer_id: string; time: string; time_zone: string; location: string }): void {
+	inviteCandidate(data: { job_offer_id: string; date: string; time_zone: string; location: string }): void {
 		this.applicationDetailService.inviteCandidateForOnsideSignature(data).subscribe(() => {
 			this.getApplicationOffers();
 			this.toastService.show(
@@ -101,11 +102,12 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 	}
 
 	OpenOfferInvitationHistory(): void {
-		const modalReference = this.modalService.open(OfferInvitationHistoryModalComponent, { size: 'xl' });
-		modalReference.componentInstance.onsiteInvitations = [
-			this.activeOffer.onsite_invitation,
-			this.activeOffer.onsite_invitation,
-		];
+		this.applicationDetailService
+			.getOfferHistoryInvitations({ offerId: this.activeOffer._id })
+			.subscribe(onsiteInvitations => {
+				const modalReference = this.ngbModalService.open(OfferInvitationHistoryModalComponent, { size: 'xl' });
+				modalReference.componentInstance.onsiteInvitations = onsiteInvitations;
+			});
 	}
 
 	getStageToView(): void {
@@ -317,9 +319,6 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 	}
 
 	openReasonMessageModal(): void {
-		const modalReference = this.modalService.open(ModalComponent, { size: 'md' });
-		modalReference.componentInstance.header = this.translationService.instant('talent_acquisition.reason_v2');
-		modalReference.componentInstance.isSubmitButtonShown = false;
-		modalReference.componentInstance.body = this.activeOffer?.onsite_invitation?.reason;
+		this.modalService.openReasonMessageModal(this.activeOffer?.onsite_invitation?.reason);
 	}
 }

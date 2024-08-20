@@ -66,7 +66,7 @@
 								(activeOffer?.onsite_invitation?.status || activeOffer?.onsite_invitation?.status === 0)
 							"
 						>
-							<div class="mb-2">
+							<div class="d-flex justify-content-end mb-2">
 								<hyr-button
 									label="talent_acquisition.offer_invitation_history"
 									(clicked)="OpenOfferInvitationHistory()"
@@ -85,30 +85,35 @@
 									*ngIf="activeOffer?.onsite_invitation?.status === OFFER_INVITATION_STATUS.ACCEPTED"
 									class="text-success font-weight-bold"
 								>
-									{{ 'talent_acquisition.accepted' | translate }}
+									{{ 'talent_acquisition.invitation_accepted' | translate }}
 								</span>
-								<span
+								<div
+									class="d-flex align-items-end flex-column"
 									*ngIf="activeOffer?.onsite_invitation?.status === OFFER_INVITATION_STATUS.REJECTED"
-									class="text-danger font-weight-bold"
 								>
-									{{ 'talent_acquisition.rejected' | translate }}
-								</span>
+									<span class="font-weight-bold pl-1 mb-2 text-danger">
+										{{ 'talent_acquisition.invitation_rejected' | translate }}
+									</span>
+									<span
+										*ngIf="activeOffer?.onsite_invitation?.reason"
+										class="fs-14 text-primary text-underlined cursor-pointer"
+										(click)="openReasonMessageModal()"
+									>
+										{{ 'talent_acquisition.reason_v2' | translate }}</span
+									>
+								</div>
 								<span
 									*ngIf="activeOffer?.onsite_invitation?.status === OFFER_INVITATION_STATUS.EXPIRED"
 									class="text-danger font-weight-bold"
 								>
-									{{ 'talent_acquisition.expired' | translate }}
+									{{ 'talent_acquisition.invitation_expired' | translate }}
 								</span>
-								<div
-									class="d-flex align-items-center pl-1 justify-content-end cursor-pointer"
-									*ngIf="activeOffer?.onsite_invitation?.reason"
-									(click)="openReasonMessageModal()"
+								<span
+									*ngIf="activeOffer?.onsite_invitation?.status === OFFER_INVITATION_STATUS.PENDING"
+									class="text-warning font-weight-bold"
 								>
-									<span class="text-danger">
-										({{ 'talent_acquisition.reason_v2' | translate }}
-										{{ 'others.question_mark' | translate }})
-									</span>
-								</div>
+									{{ 'talent_acquisition.invitation_pending' | translate }}
+								</span>
 							</div>
 						</div>
 					</div>

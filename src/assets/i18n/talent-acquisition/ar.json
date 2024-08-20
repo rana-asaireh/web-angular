@@ -1,7 +1,10 @@
 {
     "talent_acquisition": {
+        "invitation_accepted" : "تم قبول الدعوة",
+        "invitation_expired" : "انتهت صلاحية الدعوة",
+        "invitation_pending" : "بانتظار قبول الدعوة",
+        "invitation_rejected" : "تم رفض الدعوة",
         "offer_invitation_history" : "تاريخ دعوة العقد",
-        "expired":"منتهي الصلاحية",
         "this_invitation_has_been_rejected" :"تم رفض الدعوة",
         "this_invitation_has_been_accepted" :"تم قبول الدعوة",
         "this_invitation_has_been_expired" : "انتهت صلاحية هذه الدعوة",
@@ -423,7 +426,7 @@
         "stage_name_approved_successfully": "تمت الموافقة على {{stageName}}",
         "stage_name_rejected_successfully":  "تم رفض {{stageName}}",
         "invitation_rejected_successfully": "تم رفض الدعوة بنجاح",
-        "invitation_approved_successfully": "تم قبول الدعوة بنجاح",
+        "invitation_accepted_successfully": "تم قبول الدعوة بنجاح",
         "requested_at": "مطلوب في:",
         "waiting_to_be_shared": "انتظار ليتم مشاركته",
         "waiting_to_offer_stage_name_to_be_shared": "انتظار {{stageName}} ليتم مشاركته",
