@@ -187,7 +187,6 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 
 	closeModal(): void {
 		this.isLoading = false;
-		this.sortingCriteriaUpdated.emit();
 		this.modalService.dismissAll();
 	}
 
