@@ -51,7 +51,10 @@ export class SharedActionDataComponent implements OnInit {
 			this.setPageDetails();
 		});
 	}
-
+	resetAcceptRejectValues() {
+		this.rejectedInterview = false;
+		this.acceptedInterview = false;
+	}
 	actionClickedEvent(): void {
 		this.actionClicked.emit();
 	}
