@@ -1480,7 +1480,10 @@
          "approver": "Approver",
          "hiring manager":"Hiring Manager",
          "level1_incharge": "Level 1",
-         "level2_incharge": "Level 2"
+         "level2_incharge": "Level 2",
+         "send_by_email": "Send by Email",
+         "dynamic_doc_emails": "Emails",
+         "dynamic_doc_emails_placeholder": "Type email addresses and press 'Enter'"
     },
     "job_questions": {
         "name": "Name",
