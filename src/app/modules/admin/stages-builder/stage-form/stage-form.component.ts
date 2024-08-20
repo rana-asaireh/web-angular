@@ -315,7 +315,7 @@ export class StageFormComponent implements OnInit {
 		}
 		if (this.stageDetails?.skip_candidate_action) {
 			this.form?.get(this.candidateSignatureRequired.key)?.disable();
-		} else if (this.stageDetails?.initial_signature || this.stageDetails?.candidate_signature_required) {
+		} else if (this.stageDetails?.candidate_signature_required) {
 			this.form?.get(this.skipCandidateAction.key)?.disable();
 		}
 
