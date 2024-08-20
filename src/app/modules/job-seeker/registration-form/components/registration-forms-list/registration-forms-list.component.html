@@ -97,6 +97,12 @@
 							</ng-template>
 						</hyr-primary-card-wrapper>
 					</div>
+					<div class="w-100" *ngIf="!registrationFormList?.length">
+						<hyr-no-results-found
+							[noResultsFound]="!registrationFormList?.length"
+							[withMinVH100]="false"
+						></hyr-no-results-found>
+					</div>
 				</div>
 			</div>
 		</div>
