@@ -12,6 +12,11 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { getAlpha } from '@shared/utilities/url';
 import { ADMIN_ROLES } from '@shared/constants/roles';
+import { CandidateSearchService } from 'src/app/modules/admin/talent-acquisition/candidate-search/services/candidate-search.service';
+import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { TagsService } from '@v2/profile-v2/services/tags.service';
+import { Tag } from '@shared/models/tag.model';
 
 @Component({
 	selector: 'hyr-candidate-card',
@@ -25,10 +30,7 @@ export class CandidateCardComponent implements OnInit {
 	@Input() showScore = false;
 	@Input() websiteSettings!: WebsiteSettings;
 	@Input() isConvertedMonthlySalaryShown = false;
-	@Output() tagsAdded = new EventEmitter<any>();
 	@Output() removedFromFolder = new EventEmitter<any>();
-	@Output() movedToInternalDatabase = new EventEmitter<any>();
-	@Output() searchSubmitted = new EventEmitter<any>();
 	currency = '';
 	applicantObject!: any;
 	currentExperience: WorkExperience | undefined;
@@ -67,6 +69,10 @@ export class CandidateCardComponent implements OnInit {
 		private sanitizer: DomSanitizer,
 		private currentUserService: CurrentUserService,
 		public translateService: TranslateService,
+		private candidateSearchService: CandidateSearchService,
+		private filtersV2Service: FiltersV2Service,
+		private toastService: ToastService,
+		private tagsService: TagsService,
 	) {}
 
 	ngOnInit(): void {
@@ -138,5 +144,31 @@ export class CandidateCardComponent implements OnInit {
 		window.open(
 			`${getAlpha()}/admin/talent-acquisition/candidate-search/profile/${this.applicantObject.jobseeker._id}`,
 		);
+	}
+
+	loadCandidate(): void {
+		this.candidateSearchService.get({ email: this.profile.email }).subscribe(data => {
+			this.profile = this.filtersV2Service.formatElasticHits(data.hits)?.docs?.[0];
+			this.applicantObject = this.generateApplicantObject(this.profile);
+		});
+	}
+
+	addTags({ event }: { event: { tags: (string | { label: string })[] } }): void {
+		const tags = this.tagsService.generateTags(event);
+		this.submitTags({ tags, candidateId: this.profile._id });
+	}
+
+	submitTags({ tags, candidateId }: { tags: Tag[]; candidateId: string }): void {
+		this.candidateSearchService.submitTags(candidateId, tags).subscribe(() => {
+			this.toastService.show('candidate_search.tags_success', {
+				classname: 'bg-success text-light',
+			});
+			this.loadCandidate();
+		});
+	}
+
+	movedToInternalDatabase(): void {
+		this.filtersV2Service.latestActiveFilter = '';
+		this.loadCandidate();
 	}
 }

@@ -1,7 +1,7 @@
 import { FormGroup } from '@angular/forms';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { Component, Input, OnInit, Output, EventEmitter } from '@angular/core';
-import { JobSeeker, JobSeekers } from '@shared/models/applicant';
+import { JobSeekers } from '@shared/models/applicant';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { ElasticResponse } from '@shared/models/elastic.model';
@@ -9,7 +9,6 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES, LIMIT_10 } from '@shared/constants/inputs';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
 import { JOB_POST_GENERAL } from '@shared/constants/general';
-import { TagsService } from '@v2/profile-v2/services/tags.service';
 import { CandidateSearchService } from 'src/app/modules/admin/talent-acquisition/candidate-search/services/candidate-search.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
@@ -29,7 +28,6 @@ export class CandidatesListV2Component implements OnInit {
 	@Input() searchData!: ElasticResponse;
 	@Input() candidateSearchSchema: FiltersSchema[] = [];
 	@Input() isLoading = false;
-	@Output() searchSubmitted = new EventEmitter();
 	@Output() cardLimitUpdated = new EventEmitter();
 	@Output() pageChanged = new EventEmitter();
 	@Output() resetSearch = new EventEmitter();
@@ -62,7 +60,6 @@ export class CandidatesListV2Component implements OnInit {
 		private router: Router,
 		public paginationService: PaginationService,
 		public filtersV2Service: FiltersV2Service,
-		private tagsService: TagsService,
 		private candidateSearchService: CandidateSearchService,
 		private toastService: ToastService,
 		private route: ActivatedRoute,
@@ -85,10 +82,6 @@ export class CandidatesListV2Component implements OnInit {
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.isCandidateSearch = this.router.url.includes('candidate-search');
 	}
-	moveToInternal(): void {
-		this.filtersV2Service.latestActiveFilter = '';
-		this.searchSubmitted.emit();
-	}
 
 	reset(): void {
 		this.resetSearch.emit(true);
@@ -102,19 +95,6 @@ export class CandidatesListV2Component implements OnInit {
 		this.filtersV2Service.submitSearch({ key: 'candidatesNumber', value: selectedNumber });
 	}
 
-	addTags(event: { tags: (string | { label: string })[] }, candidate: JobSeeker): void {
-		const tags = this.tagsService.generateTags(event);
-		this.submitTags(tags, candidate._id);
-	}
-
-	submitTags(tags: any, id: string): void {
-		this.candidateSearchService.submitTags(id, tags).subscribe(() => {
-			this.toastService.show('candidate_search.tags_success', {
-				classname: 'bg-success text-light',
-			});
-			this.searchSubmitted.emit();
-		});
-	}
 	exportExcel(): void {
 		this.candidateSearchService
 			.exportExcelCandidateSearch(
