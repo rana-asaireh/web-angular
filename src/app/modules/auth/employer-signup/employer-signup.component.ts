@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { FormArray, FormControl, FormGroup } from '@angular/forms';
 import { Profile } from '@shared/models/profile.model';
 import { RegistrationFormSection, RegistrationFormStep } from '@shared/models/registration-form.model';
@@ -10,13 +10,14 @@ import { Router } from '@angular/router';
 import { formatStepSectionsFormToApiData } from '@shared/utilities/employer';
 import { environment } from 'src/environments/environment';
 import { objectWithoutNullableDataV2 } from '@shared/utilities/object';
+import { RecaptchaService } from '../recaptcha.service';
 
 @Component({
 	selector: 'hyr-employer-signup',
 	templateUrl: './employer-signup.component.html',
 	styleUrls: ['./employer-signup.component.scss'],
 })
-export class EmployerSignupComponent implements OnInit {
+export class EmployerSignupComponent implements OnInit, OnDestroy {
 	websiteSettings!: WebsiteSettings;
 	profileData: Profile | {} = {};
 	registrationFormStep: RegistrationFormStep | undefined;
@@ -40,9 +41,11 @@ export class EmployerSignupComponent implements OnInit {
 		public websiteSettingsService: WebsiteSettingsService,
 		private authService: AuthService,
 		private router: Router,
+		private recaptchaService: RecaptchaService,
 	) {}
 
 	ngOnInit(): void {
+		this.recaptchaService.loadScript();
 		this.registrationFormStep = this.employerRegistrationFromStepsSchema[0];
 		this.formSections = this.employerRegistrationFromStepsSchema[0].sections;
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
@@ -111,5 +114,9 @@ export class EmployerSignupComponent implements OnInit {
 
 	uploadEnded(): void {
 		this.isSubmitDisabled = false;
+	}
+
+	ngOnDestroy(): void {
+		this.recaptchaService.removeRecaptchaScript();
 	}
 }

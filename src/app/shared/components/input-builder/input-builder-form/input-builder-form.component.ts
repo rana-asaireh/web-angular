@@ -241,7 +241,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		label: 'others.min',
 		key: 'min',
 		type: 'number',
-		placeholder: 'other.enter',
+		placeholder: 'others.enter_v2',
 	});
 	max: InputBase<number> = new TextBox({
 		value: TEXT_INPUT_DEFAULT_MIN_MAX.max,

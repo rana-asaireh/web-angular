@@ -59,15 +59,41 @@ export class JobseekerPrivacySettingsComponent implements OnInit {
 		this.jobseekerSettingsService.withdrawConsent(body).subscribe(
 			() => {
 				formControl.enable();
-				this.socketService?.disconnectSocket();
-				this.currentUserService.handleUserLoggingOut({
-					path: this.currentUserService.getUserAuthenticationPage(),
-				});
+				this.logoutJobseeker();
 			},
 			() => {
 				formControl.patchValue(!body.undo ? undefined : true);
 				formControl.enable();
 			},
 		);
+	}
+
+	deleteJobseekerAccount(): void {
+		const modalReference = this.jobseekerSettingsService.openSubmitModal({
+			header: 'job_seeker.delete_account',
+			body: 'job_seeker.are_you_sure_you_want_to_delete_account',
+			hint: 'job_seeker.if_you_delete_the_data',
+		});
+		modalReference.result
+			.then(() => {
+				this.isLoading = true;
+				this.jobseekerSettingsService.deleteAccount().subscribe(
+					() => {
+						this.logoutJobseeker();
+						this.isLoading = false;
+					},
+					() => {
+						this.isLoading = false;
+					},
+				);
+			})
+			.catch(() => {});
+	}
+
+	logoutJobseeker(): void {
+		this.socketService?.disconnectSocket();
+		this.currentUserService.handleUserLoggingOut({
+			path: this.currentUserService.getUserAuthenticationPage(),
+		});
 	}
 }

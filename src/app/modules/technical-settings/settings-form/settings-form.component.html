@@ -120,12 +120,6 @@
 							[formGroup]="formGroup"
 						></hyr-dynamic-input-painter>
 					</div>
-					<div class="d-flex mb-2">
-						<hyr-dynamic-input-painter
-							[inputData]="showSwitchDesignButton"
-							[formGroup]="formGroup"
-						></hyr-dynamic-input-painter>
-					</div>
 				</div>
 				<h6 class="my-2 fs-16">{{ 'technical_settings.interviews' | translate }}:</h6>
 				<div class="row p-2">
@@ -474,6 +468,12 @@
 							[formGroup]="formGroup"
 						></hyr-dynamic-input-painter>
 					</div>
+					<div class="d-flex w-100 my-2">
+						<hyr-dynamic-input-painter
+							[inputData]="cvSize"
+							[formGroup]="formGroup"
+						></hyr-dynamic-input-painter>
+					</div>
 				</div>
 				<hr />
 				<div class="my-3">
@@ -502,6 +502,13 @@
 							[formGroup]="formGroup"
 							[websiteSettings]="websiteSettings"
 						></hyr-inviews-settings>
+					</div>
+					<div class="my-3">
+						<hr class="w-100" />
+						<hyr-webex-settings
+							[formGroup]="formGroup"
+							[websiteSettings]="websiteSettings"
+						></hyr-webex-settings>
 					</div>
 					<hr class="w-100" />
 					<h6>
