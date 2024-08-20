@@ -9,11 +9,20 @@
 		<div class="col-md-10">
 			<div class="d-flex flex-column mt-2 mb-3 pr-2 ml-n3">
 				<div class="d-flex justify-content-between">
-					<hyr-dynamic-input-painter
-						[formGroup]="mainRegistrationFormGroup"
-						[inputData]="formName"
-						class="col-md-6"
-					></hyr-dynamic-input-painter>
+					<div class="col-md-6">
+						<hyr-dynamic-input-painter
+							[formGroup]="mainRegistrationFormGroup"
+							[inputData]="formName"
+							class="col-md-6"
+						></hyr-dynamic-input-painter>
+						<hyr-dynamic-input-painter
+							*ngIf="websiteSettings?.registration_form_categories_enabled"
+							[formGroup]="mainRegistrationFormGroup"
+							[inputData]="categoryInput"
+							(dropDownSearch)="loadCategories($event)"
+							class="col-md-6"
+						></hyr-dynamic-input-painter>
+					</div>
 					<hyr-button
 						class="mr-3"
 						type="btn-outline-primary"

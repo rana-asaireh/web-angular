@@ -1248,6 +1248,18 @@ export class SettingsFormComponent implements OnInit {
 		label: 'technical_settings.maximum_cv_upload_size',
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 	};
+	registrationFormCategoriesInput: DynamicInput = {
+		key: 'registration_form_categories_enabled',
+		label: 'technical_settings.registration_form_categories_enabled',
+		value: false,
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
 		private technicalSettingsService: TechnicalSettingsService,
@@ -1612,6 +1624,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.webex_client_id = websiteSettings.webex_settings?.required_fields?.client_id;
 			formValue.webex_client_secret = websiteSettings.webex_settings?.required_fields?.client_secret;
 			formValue.webex_scope = websiteSettings.webex_settings?.required_fields?.scope;
+			formValue.registration_form_categories_enabled = websiteSettings.registration_form_categories_enabled;
 
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
@@ -1980,6 +1993,7 @@ export class SettingsFormComponent implements OnInit {
 				webex_client_id: this.formGroup.value.webex_client_id,
 				webex_client_secret: this.formGroup.value.webex_client_secret,
 				webex_scope: this.formGroup.value.webex_scope,
+				registration_form_categories_enabled: this.formGroup.value.registration_form_categories_enabled,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(() => {
 				// in order to update observable

@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { FormArray, FormControl, FormGroup, Validators } from '@angular/forms';
-import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { DynamicInput, SearchEvent } from '@shared/models/dynamic-input.model';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
@@ -19,6 +19,15 @@ import {
 import { combineLatest } from 'rxjs';
 import { REDIRECT_AFTER_TIME } from '@shared/constants/general';
 import { DROPDOWN_VALUES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { RegistrationFormCategoriesService } from '../../registration-form-categories/services/registration-form-categories.service';
+import {
+	RegistrationFormCategory,
+	RegistrationFormCategoryList,
+} from '@shared/models/registration-form-category.model';
+import { LANGUAGE } from '@shared/constants/website-settings';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-registration-form-builder',
@@ -53,11 +62,22 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 		image: '',
 		is_background: false,
 	};
+	categoryInput: DynamicInput = {
+		key: 'category',
+		label: '',
+		placeholder: 'settings.form_builder.category',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		config: {
+			hideTopLabel: true,
+		},
+	};
 	moveTypes = {
 		INTERNAL: 'internal',
 		EXTERNAL: 'external',
 	};
 	currentMoveType = this.moveTypes.EXTERNAL;
+	websiteSettings!: WebsiteSettings;
+	lang = LANGUAGE.EN;
 
 	constructor(
 		public modalService: NgbModal,
@@ -67,9 +87,14 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 		private toastService: ToastService,
 		private activatedRoute: ActivatedRoute,
 		private router: Router,
+		private webisteSettingsService: WebsiteSettingsService,
+		private registrationFormCategoriesService: RegistrationFormCategoriesService,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
+		this.initLang();
+		this.loadWebsiteSettings();
 		this.getAvailableInputsList();
 		this.defineStepsFormArray();
 		this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
@@ -80,6 +105,9 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 				this.addNewStep();
 			}
 		});
+		if (this.websiteSettings.registration_form_categories_enabled) {
+			this.loadCategories();
+		}
 	}
 
 	get formStepsArray(): FormArray {
@@ -90,13 +118,58 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 		return (this.formStepsArray.controls?.[this.activeStepNumber] as FormGroup)?.controls?.sections as FormArray;
 	}
 
+	initLang(): void {
+		this.lang = (this.currentUserService.getCurrentLanguage() || LANGUAGE.EN).toUpperCase();
+	}
+
+	loadWebsiteSettings(): void {
+		this.websiteSettings = this.webisteSettingsService.getWebsiteSettings();
+	}
+
+	loadCategories($event?: SearchEvent): void {
+		this.registrationFormCategoriesService
+			.getList({
+				name: $event?.data?.term || '',
+			})
+			.subscribe((categoryList: RegistrationFormCategoryList) => {
+				this.categoryInput = {
+					...this.categoryInput,
+					options: categoryList.docs.map((category: RegistrationFormCategory) => {
+						return {
+							_id: category._id || '',
+							option: category.translations?.[this.lang]?.name || category.name,
+						};
+					}),
+				};
+			});
+	}
+
 	initFormDetailsAndAvailableInputsList(): void {
 		combineLatest([
 			this.registrationFormBuilderService.getRegistrationFormDetails(this.registrationFormId),
 			this.fieldsBuilderService.getAvailableInputsList({ limit: 500 }),
 		]).subscribe(([registrationFormDetails, availableInputsList]) => {
 			this.registrationFormData = registrationFormDetails;
-			this.mainRegistrationFormGroup.patchValue({ formName: registrationFormDetails.name });
+			this.mainRegistrationFormGroup.patchValue({
+				formName: registrationFormDetails.name,
+				category:
+					typeof registrationFormDetails.category === 'string'
+						? registrationFormDetails.category
+						: registrationFormDetails.category?._id,
+			});
+			if (registrationFormDetails.category && typeof registrationFormDetails.category !== 'string') {
+				this.categoryInput = {
+					...this.categoryInput,
+					config: {
+						...(this.categoryInput.config || {}),
+						currentOption: {
+							id: -1,
+							key: registrationFormDetails.category._id,
+							value: registrationFormDetails.category.name,
+						},
+					},
+				};
+			}
 			this.advancedSettings.arabic_name = registrationFormDetails.translations?.AR.name || '';
 			this.advancedSettings.icon = registrationFormDetails.icon;
 			this.advancedSettings.image = registrationFormDetails.image;
@@ -351,6 +424,7 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 				icon: this.advancedSettings?.icon || '',
 				image: this.advancedSettings?.image || '',
 				is_background: this.advancedSettings?.is_background || false,
+				category: this.mainRegistrationFormGroup.value.category,
 				translations: {
 					AR: {
 						name: this.advancedSettings?.arabic_name || '',

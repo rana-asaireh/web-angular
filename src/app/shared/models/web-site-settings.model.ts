@@ -147,6 +147,7 @@ export interface WebsiteSettings {
 	hide_jobs_status_from_candidate_side: boolean;
 	hide_job_request_action: boolean;
 	webex_settings: ActiveService;
+	registration_form_categories_enabled: boolean;
 }
 
 export interface WebsiteSettingsDefaultValues {
