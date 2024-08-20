@@ -96,6 +96,7 @@ export interface SentSurveyGetModel {
 	submitted_survey: Survey;
 	user_role: string;
 	score: number;
+	_id: string;
 }
 
 export interface Survey {
