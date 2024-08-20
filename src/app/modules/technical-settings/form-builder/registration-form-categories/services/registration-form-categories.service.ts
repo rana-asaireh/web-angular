@@ -6,6 +6,7 @@ import {
 	RegistrationFormCategory,
 	RegistrationFormCategoryList,
 } from '@shared/models/registration-form-category.model';
+import { SystemLanguage } from '@shared/models/system-languages.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Observable, map } from 'rxjs';
 
@@ -49,5 +50,18 @@ export class RegistrationFormCategoriesService {
 				},
 			},
 		);
+	}
+
+	mapFormValueToRegistrationFormCategory(
+		formValue: { [key: string]: string },
+		defaultLang: SystemLanguage,
+	): RegistrationFormCategory {
+		return {
+			name: formValue[defaultLang.abbreviation.toUpperCase()],
+			translations: Object.keys(formValue).reduce((translations, langAbbreviation: string) => {
+				translations[langAbbreviation] = { name: formValue[langAbbreviation] };
+				return translations;
+			}, {}),
+		};
 	}
 }

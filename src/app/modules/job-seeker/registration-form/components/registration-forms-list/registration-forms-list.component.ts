@@ -11,6 +11,7 @@ import { DynamicInput, SearchEvent } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { RegistrationFormCategoriesService } from 'src/app/modules/technical-settings/form-builder/registration-form-categories/services/registration-form-categories.service';
 import { RegistrationFormCategoryList } from '@shared/models/registration-form-category.model';
+import { LANGUAGE } from '@shared/constants/website-settings';
 
 @Component({
 	selector: 'hyr-registration-forms-list',
@@ -68,15 +69,14 @@ export class RegistrationFormsListComponent implements OnInit {
 	}
 
 	getRegistrationFormsList(): void {
+		const lang = upperCase(this.currentUserService.getCurrentLanguage() || LANGUAGE.EN);
 		this.registrationFormService
 			.getRegistrationFormList({
 				category: this.formGroup.value[this.categoryInput.key] || '',
 			})
 			.subscribe((registrationForms: RegistrationForm[]) => {
 				registrationForms.forEach((form: RegistrationForm) => {
-					form.name = form.translations?.[upperCase(this.currentUserService.getCurrentLanguage())]?.name
-						? form.translations?.[upperCase(this.currentUserService.getCurrentLanguage())]?.name
-						: form.name;
+					form.name = form.translations?.[lang]?.name || form.name;
 				});
 				this.registrationFormList = registrationForms;
 			});
@@ -90,10 +90,10 @@ export class RegistrationFormsListComponent implements OnInit {
 			.subscribe((categories: RegistrationFormCategoryList) => {
 				this.categoryInput = {
 					...this.categoryInput,
-					options: categories.docs.map(category => {
+					options: categories.docs.map(({ _id, name }) => {
 						return {
-							_id: category._id || '',
-							option: category.name,
+							_id: _id || '',
+							option: name,
 						};
 					}),
 				};

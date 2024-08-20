@@ -75,13 +75,10 @@ export class RegistrationFormCategoryModalComponent implements OnInit {
 		}
 		this.saving = true;
 		const formValue = this.formGroup.value;
-		const category: RegistrationFormCategory = {
-			name: formValue[this.defaultLang.abbreviation.toUpperCase()],
-			translations: Object.keys(formValue).reduce((translations, langAbbreviation: string) => {
-				translations[langAbbreviation] = { name: formValue[langAbbreviation] };
-				return translations;
-			}, {}),
-		};
+		const category: RegistrationFormCategory = this.registrationFormCategoriesService.mapFormValueToRegistrationFormCategory(
+			formValue,
+			this.defaultLang,
+		);
 
 		(this.category?._id
 			? this.registrationFormCategoriesService.update(this.category._id, category)

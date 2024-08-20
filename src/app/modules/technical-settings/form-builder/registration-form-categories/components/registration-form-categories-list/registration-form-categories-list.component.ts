@@ -38,19 +38,23 @@ export class RegistrationFormCategoriesListComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
+		this.initQueryParams();
+	}
+
+	initQueryParams(): void {
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
-			const queryParams = this.route.snapshot.queryParams;
+			const { filter, term } = this.route.snapshot.queryParams;
 			this.searchQuery = {
-				status: queryParams?.filter || FilterStatusOptions.ACTIVE,
-				name: queryParams?.term || '',
+				status: filter || FilterStatusOptions.ACTIVE,
+				name: term || '',
 			};
 
 			this.paginationService.pagination.page = +(params.get('page') || '1');
-			this.getCategories(this.paginationService.pagination.page);
+			this.getRegistrationFormCategories(this.paginationService.pagination.page);
 		});
 	}
 
-	getCategories(page = 1, params = {}): void {
+	getRegistrationFormCategories(page = 1, params = {}): void {
 		this.isLoading = true;
 		this.registrationFormCategoriesService.getList({ ...params, page, ...this.searchQuery }).subscribe(
 			categories => {
@@ -84,7 +88,7 @@ export class RegistrationFormCategoriesListComponent implements OnInit {
 					this.registrationFormCategoriesService
 						.delete(category._id || '', category.deleted || false)
 						.subscribe(() => {
-							this.getCategories(this.paginationService.pagination.page);
+							this.getRegistrationFormCategories(this.paginationService.pagination.page);
 							this.toastService.show(
 								this.translateService.instant(
 									`settings.form_builder.categories.${
@@ -105,7 +109,7 @@ export class RegistrationFormCategoriesListComponent implements OnInit {
 		modal.result
 			.then(result => {
 				if (result) {
-					this.getCategories(this.paginationService.pagination.page);
+					this.getRegistrationFormCategories(this.paginationService.pagination.page);
 				}
 			})
 			.catch(() => {});
