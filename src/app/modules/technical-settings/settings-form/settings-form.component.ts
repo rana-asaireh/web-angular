@@ -1243,11 +1243,6 @@ export class SettingsFormComponent implements OnInit {
 		},
 	};
 
-	cvSize: DynamicInput = {
-		key: 'maximum_cv_upload_size',
-		label: 'technical_settings.maximum_cv_upload_size',
-		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-	};
 	registrationFormCategoriesInput: DynamicInput = {
 		key: 'registration_form_categories_enabled',
 		label: 'technical_settings.registration_form_categories_enabled',
@@ -1260,6 +1255,11 @@ export class SettingsFormComponent implements OnInit {
 		},
 	};
 
+	cvSize: DynamicInput = {
+		key: 'maximum_cv_upload_size',
+		label: 'technical_settings.maximum_cv_upload_size',
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+	};
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
 		private technicalSettingsService: TechnicalSettingsService,
@@ -1619,12 +1619,12 @@ export class SettingsFormComponent implements OnInit {
 				websiteSettings.enable_automatic_years_of_experience_calculation;
 			formValue.hide_jobs_status_from_candidate_side = websiteSettings.hide_jobs_status_from_candidate_side;
 			formValue.hide_job_request_action = websiteSettings.hide_job_request_action;
+			formValue.registration_form_categories_enabled = websiteSettings.registration_form_categories_enabled;
 			formValue.webex_enabled = !!websiteSettings.webex_settings?.enabled;
 			formValue.webex_api_link = websiteSettings.webex_settings?.required_fields?.api_link;
 			formValue.webex_client_id = websiteSettings.webex_settings?.required_fields?.client_id;
 			formValue.webex_client_secret = websiteSettings.webex_settings?.required_fields?.client_secret;
 			formValue.webex_scope = websiteSettings.webex_settings?.required_fields?.scope;
-			formValue.registration_form_categories_enabled = websiteSettings.registration_form_categories_enabled;
 
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
@@ -1988,12 +1988,12 @@ export class SettingsFormComponent implements OnInit {
 					.enable_automatic_years_of_experience_calculation,
 				hide_jobs_status_from_candidate_side: this.formGroup.value.hide_jobs_status_from_candidate_side,
 				hide_job_request_action: this.formGroup.value.hide_job_request_action,
+				registration_form_categories_enabled: this.formGroup.value.registration_form_categories_enabled,
 				webex_enabled: this.formGroup.value.webex_enabled,
 				webex_api_link: this.formGroup.value.webex_api_link,
 				webex_client_id: this.formGroup.value.webex_client_id,
 				webex_client_secret: this.formGroup.value.webex_client_secret,
 				webex_scope: this.formGroup.value.webex_scope,
-				registration_form_categories_enabled: this.formGroup.value.registration_form_categories_enabled,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(() => {
 				// in order to update observable

@@ -213,9 +213,9 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 	INTERVIEWER_SUGGESTED_DATES_REQUEST_STATUS = INTERVIEWER_SUGGESTED_DATES_REQUEST_STATUS;
 	interviewersSuggestedDatesList: interviewerSuggestedDatesList = [];
 	selectedInterviewers: string[] = [];
-	extraFieldValues: ExtraFieldValue[] = [];
 	isShowMeetingLinkSourceType = false;
 	isShowGeneratedHint = false;
+	extraFieldValues: ExtraFieldValue[] = [];
 
 	constructor(
 		public activeModal: NgbActiveModal,
