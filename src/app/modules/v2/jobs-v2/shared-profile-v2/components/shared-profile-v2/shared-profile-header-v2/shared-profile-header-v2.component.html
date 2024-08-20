@@ -93,7 +93,7 @@
 			[ngClass]="[shared.length <= 1 && isActionButtonsShown && !actionSubmitted ? '' : 'text-warning']"
 			*ngIf="sharedApplication.shared_status?.accepted === undefined"
 		>
-			<span class="font-weight-bold">
+			<span class="font-weight-bold text-warning">
 				{{
 					(isActionButtonsShown && !actionSubmitted
 						? 'talent_acquisition.pending'
