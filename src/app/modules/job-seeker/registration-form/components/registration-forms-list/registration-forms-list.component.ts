@@ -25,6 +25,7 @@ export class RegistrationFormsListComponent implements OnInit {
 	@Input() subtitle = '';
 	@Input() navigatebybutton = false;
 	@Input() btnlabel = 'registration.register';
+	allRegistrationFormList!: RegistrationForm[];
 	registrationFormList!: RegistrationForm[];
 	isUserLoggedIn = false;
 	isRegistrationShown = false;
@@ -70,16 +71,13 @@ export class RegistrationFormsListComponent implements OnInit {
 
 	getRegistrationFormsList(): void {
 		const lang = upperCase(this.currentUserService.getCurrentLanguage() || LANGUAGE.EN);
-		this.registrationFormService
-			.getRegistrationFormList({
-				category: this.formGroup.value[this.categoryInput.key] || '',
-			})
-			.subscribe((registrationForms: RegistrationForm[]) => {
-				registrationForms.forEach((form: RegistrationForm) => {
-					form.name = form.translations?.[lang]?.name || form.name;
-				});
-				this.registrationFormList = registrationForms;
+		this.registrationFormService.getRegistrationFormList().subscribe((registrationForms: RegistrationForm[]) => {
+			registrationForms.forEach((form: RegistrationForm) => {
+				form.name = form.translations?.[lang]?.name || form.name;
 			});
+			this.registrationFormList = registrationForms;
+			this.allRegistrationFormList = registrationForms;
+		});
 	}
 
 	loadCategories($event?: SearchEvent): void {
@@ -126,6 +124,18 @@ export class RegistrationFormsListComponent implements OnInit {
 			});
 		}
 	}
+
+	onCategorySelected(): void {
+		const selectedCategory = this.formGroup.value[this.categoryInput.key];
+		if (!selectedCategory) {
+			this.registrationFormList = this.allRegistrationFormList;
+		} else {
+			this.registrationFormList = this.allRegistrationFormList.filter(
+				(registrationForm: RegistrationForm) => registrationForm.category === selectedCategory,
+			);
+		}
+	}
+
 	init(): void {
 		this.isOnLandingPage = !this.isUserLoggedIn && this.isRegistrationShown;
 		this.isOnRegistrationFormListPage = this.isUserLoggedIn && this.router.url === '/auth/registration-forms-list';

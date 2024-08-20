@@ -23,8 +23,7 @@
 						*ngIf="!isOnLandingPage && isCategoriesEnabled"
 						[inputData]="categoryInput"
 						[formGroup]="formGroup"
-						(dropDownChanged)="getRegistrationFormsList()"
-						(dropDownCleared)="getRegistrationFormsList()"
+						(dropDownChanged)="onCategorySelected()"
 						(dropDownSearch)="loadCategories($event)"
 					></hyr-dynamic-input-painter>
 				</div>
