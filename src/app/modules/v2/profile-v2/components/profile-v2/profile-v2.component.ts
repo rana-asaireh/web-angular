@@ -79,12 +79,12 @@ export class ProfileV2Component implements OnInit {
 				professionalInformation: (data: { [key: string]: string }, index: number) =>
 					this.apiCallFunctionTemplate(
 						'submitProfessionalInformation',
-						'professional_information',
+						'professional_information_v2',
 						data,
 						index,
 					),
 				personalInformation: (data: { [key: string]: string }, index: number) =>
-					this.apiCallFunctionTemplate('submitPersonalInformation', 'personal_information', data, index),
+					this.apiCallFunctionTemplate('submitPersonalInformation', 'personal_information_v2', data, index),
 				workExperiences: (data: { [key: string]: { [key: string]: string }[] }, index: number) =>
 					this.apiCallFunctionTemplate('submitWorkExperiences', 'work_experiences', data, index),
 				education: (data: { [key: string]: { [key: string]: string }[] }, index: number) =>
