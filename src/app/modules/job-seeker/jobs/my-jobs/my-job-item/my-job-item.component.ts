@@ -54,6 +54,9 @@ export class MyJobItemComponent implements OnInit, OnChanges {
 	JOINING_DATE_KEY = 'joining_date';
 	isWithdrawButtonLoading = false;
 	JOB_SEEKER_ACTIONS_KEYS = JOB_SEEKER_ACTIONS_KEYS;
+	acceptingInterview = false;
+	rejectingInterview = false;
+
 	constructor(
 		private currentUserService: CurrentUserService,
 		private modalService: NgbModal,
@@ -192,9 +195,11 @@ export class MyJobItemComponent implements OnInit, OnChanges {
 		});
 	}
 	rejectInterview(): void {
+		this.rejectingInterview = true;
 		this.rejectedInterview = true;
 	}
 	acceptInterview(): void {
+		this.acceptingInterview = true;
 		this.acceptedInterview = true;
 	}
 
