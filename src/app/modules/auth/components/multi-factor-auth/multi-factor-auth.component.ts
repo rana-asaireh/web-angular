@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
@@ -13,7 +13,7 @@ import { RecaptchaService } from '../../recaptcha.service';
 	templateUrl: './multi-factor-auth.component.html',
 	styleUrls: ['./multi-factor-auth.component.scss'],
 })
-export class MultiFactorAuthComponent implements OnInit {
+export class MultiFactorAuthComponent implements OnInit, OnDestroy {
 	isLoading = false;
 	form: FormGroup = new FormGroup({});
 	isMfaUpdated = false;
@@ -138,5 +138,9 @@ export class MultiFactorAuthComponent implements OnInit {
 	isValidNumber(value: string): boolean {
 		const regex = new RegExp('^[0-9]{1}$');
 		return regex.test(value);
+	}
+
+	ngOnDestroy(): void {
+		this.recaptchaService.removeRecaptchaScript();
 	}
 }
