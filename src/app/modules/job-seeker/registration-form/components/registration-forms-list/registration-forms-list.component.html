@@ -1,8 +1,6 @@
 <div
 	class="d-flex flex-column justify-content-center h-100 pt-5 registration-section"
-	*ngIf="
-		(isOnRegistrationFormListPage || isOnLandingPage) && (registrationFormList?.length || formGroup.value.category)
-	"
+	*ngIf="(isOnRegistrationFormListPage || isOnLandingPage) && allRegistrationFormList"
 >
 	<div class="registration-container">
 		<div class="registration-header-container" *ngIf="maintitle || subtitle">
