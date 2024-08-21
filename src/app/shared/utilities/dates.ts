@@ -122,3 +122,8 @@ export function transformDate(data: string, format: string, localizedDatePipe: L
 export function getDateString(date: NgbDate): string {
 	return `a${date.day}a${date.month}a${date.year}a`;
 }
+
+export function adjustDateByDays({ date = new Date(), days }: { date?: Date; days: number }): Date {
+	date.setDate(date.getDate() + days);
+	return date;
+}

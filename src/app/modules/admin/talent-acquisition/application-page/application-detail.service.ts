@@ -5,7 +5,7 @@ import { map } from 'rxjs/operators';
 import { HttpClient } from '@angular/common/http';
 import {
 	HiringOfferModel,
-	InviteCandidateForOnsideSignaturePayload,
+	inviteCandidateForOnsiteSignaturePayload,
 	OnsiteInvitationModel,
 } from '@shared/models/hiring-offer.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -25,7 +25,7 @@ import { USER_TYPES } from '@shared/constants/users';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { MODAL_TYPES, ModalComponent } from '@shared/components/modal/modal.component';
 import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
-import { generateDateObject } from '@shared/utilities/dates';
+import { adjustDateByDays, generateDateObject } from '@shared/utilities/dates';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { Timezone } from '@shared/models/timezones.model';
 @Injectable({
@@ -344,14 +344,22 @@ export class ApplicationDetailService {
 		return [...documents];
 	}
 
-	inviteCandidateForOnsideSignature(body: InviteCandidateForOnsideSignaturePayload): Observable<HiringOfferModel> {
+	inviteCandidateForOnsiteSignature({
+		body,
+	}: {
+		body: inviteCandidateForOnsiteSignaturePayload;
+	}): Observable<HiringOfferModel> {
 		return this.http.post<HiringOfferModel>(apiPaths.admin.talentAcquisition.onSiteSignatureInvitation, body);
 	}
 
-	doActionOnSiteSignatureInvitation(body: {
-		action: number;
-		public_action_id: string;
-		reason?: string;
+	doActionOnSiteSignatureInvitation({
+		body,
+	}: {
+		body: {
+			action: number;
+			public_action_id: string;
+			reason?: string;
+		};
 	}): Observable<HiringOfferModel> {
 		return this.http.post<HiringOfferModel>(apiPaths.admin.talentAcquisition.onSiteSignatureInvitationAction, body);
 	}
@@ -372,9 +380,13 @@ export class ApplicationDetailService {
 		);
 		modalReference.componentInstance.type = MODAL_TYPES.FORM;
 		modalReference.componentInstance.confirmationType = 'submit';
-		const minDate = new Date();
-		minDate.setDate(minDate.getDate() + 2);
-		modalReference.componentInstance.inputs = [
+		modalReference.componentInstance.inputs = this.onsiteInvitationSchema({ timezones });
+
+		return modalReference;
+	}
+
+	onsiteInvitationSchema({ timezones }: { timezones: Timezone[] }): DynamicInput[] {
+		return [
 			{
 				key: 'location',
 				label: 'talent_acquisition.location',
@@ -390,7 +402,7 @@ export class ApplicationDetailService {
 				label: 'talent_acquisition.date',
 				type: INPUT_BUILDER_TYPES.DATE,
 				validations: {
-					min: generateDateObject(minDate),
+					min: generateDateObject(adjustDateByDays({ days: 2 })),
 					exists: true,
 				},
 			},
@@ -406,18 +418,16 @@ export class ApplicationDetailService {
 				key: 'timezone',
 				label: 'talent_acquisition.timezone',
 				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-				options: timezones.map(timezone => {
+				options: timezones.map(({ name }) => {
 					return {
-						_id: timezone.name,
-						option: this.translationService.instant(`interview.timezone.${timezone.name}`),
+						_id: name,
+						option: this.translationService.instant(`interview.timezone.${name}`),
 					};
 				}),
 				validations: {
 					exists: true,
 				},
 			},
-		] as DynamicInput[];
-
-		return modalReference;
+		];
 	}
 }

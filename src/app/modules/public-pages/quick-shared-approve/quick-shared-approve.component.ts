@@ -519,28 +519,31 @@ export class QuickSharedApproveComponent implements OnInit {
 	doActionOnInvitation(event: { action: number; reason?: string }): void {
 		this.applicationDetailService
 			.doActionOnSiteSignatureInvitation({
-				action: event.action,
-				reason: event.reason,
-				public_action_id: this.actionToken,
+				body: {
+					action: event.action,
+					reason: event.reason,
+					public_action_id: this.actionToken,
+				},
 			})
 			.subscribe(
 				() => {
-					this.toastService.show(
-						this.translateService.instant(
-							`talent_acquisition.invitation_${
-								event.action === OFFER_INVITATION_STATUS.ACCEPTED ? 'accepted' : 'rejected'
-							}_successfully`,
-						),
-						{
-							classname: 'bg-success text-light',
-						},
-					);
+					this.showSuccessToastMessage({
+						message: `talent_acquisition.invitation_${
+							event.action === OFFER_INVITATION_STATUS.ACCEPTED ? 'accepted' : 'rejected'
+						}_successfully`,
+					});
 					this.setupPageData(this.actionToken);
 				},
 				() => {
 					this.offer = { ...this.offer };
 				},
 			);
+	}
+
+	showSuccessToastMessage({ message }: { message: string }): void {
+		this.toastService.show(this.translateService.instant(message), {
+			classname: 'bg-success text-light',
+		});
 	}
 
 	viewProfileAndTakeAction(): void {

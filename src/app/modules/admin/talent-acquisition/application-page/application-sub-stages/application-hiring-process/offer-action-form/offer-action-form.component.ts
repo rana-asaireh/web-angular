@@ -14,7 +14,7 @@ import { TranslateService } from '@ngx-translate/core';
 import {
 	Approver,
 	HiringOfferModel,
-	InviteCandidateForOnsideSignaturePayload,
+	inviteCandidateForOnsiteSignaturePayload,
 } from '@shared/models/hiring-offer.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { Applicant } from '@shared/models/applicant';
@@ -26,8 +26,8 @@ import { JOB_OFFER_LINK_TYPES, OFFER_INVITATION_STATUS } from '@shared/constants
 import { capitalizeSentences } from '@shared/utilities/string';
 import { BenefitsDetails } from '@shared/models/benefits.model';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { OfferInvitationHistoryModalComponent } from './offer-invitation-history-modal/offer-invitation-history-modal.component';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Component({
 	selector: 'hyr-offer-action-form',
@@ -41,6 +41,7 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 	@Input() application!: Applicant;
 	@Input() jobPost!: JobPostGETModel;
 	@Input() activeOffer: any;
+	@Input() websiteSettings!: WebsiteSettings;
 	@Output() offerUpdated: EventEmitter<any> = new EventEmitter();
 	@Output() offerApproved = new EventEmitter<boolean>();
 	isOffersListShown = false;
@@ -63,7 +64,6 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 		private translationService: TranslateService,
 		private currentUserService: CurrentUserService,
 		private talentAcquisitionService: TalentAcquisitionService,
-		private websiteSettingsService: WebsiteSettingsService,
 		private ref: ChangeDetectorRef,
 		private ngbModalService: NgbModal,
 	) {}
@@ -71,12 +71,7 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 	ngOnInit(): void {
 		this.getStageToView();
 		this.initRoles();
-		this.loadWebsiteSettings();
-	}
-
-	loadWebsiteSettings(): void {
-		const websiteSettings = this.websiteSettingsService.getWebsiteSettings();
-		this.isOnsiteSignatureInvitationEnabled = websiteSettings?.enable_onsite_offer_invitation;
+		this.isOnsiteSignatureInvitationEnabled = this.websiteSettings?.enable_onsite_offer_invitation;
 	}
 
 	initRoles() {
@@ -92,8 +87,8 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 		}
 	}
 
-	inviteCandidate(data: InviteCandidateForOnsideSignaturePayload): void {
-		this.applicationDetailService.inviteCandidateForOnsideSignature(data).subscribe(() => {
+	inviteCandidateForOnsiteSignature(body: inviteCandidateForOnsiteSignaturePayload): void {
+		this.applicationDetailService.inviteCandidateForOnsiteSignature({ body }).subscribe(() => {
 			this.getApplicationOffers();
 			this.toastService.show(
 				this.translationService.instant('talent_acquisition.candidate_invited_successfully'),

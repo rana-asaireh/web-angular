@@ -14,8 +14,8 @@ export class OnsiteInvitationOfferStatusComponent {
 	OFFER_INVITATION_STATUS = OFFER_INVITATION_STATUS;
 	offerInvitationStatusesTranslation = {
 		[OFFER_INVITATION_STATUS.ACCEPTED]: 'talent_acquisition.invitation_accepted',
-		[OFFER_INVITATION_STATUS.PENDING]: 'talent_acquisition.invitation_accepted',
-		[OFFER_INVITATION_STATUS.EXPIRED]: 'talent_acquisition.invitation_accepted',
+		[OFFER_INVITATION_STATUS.PENDING]: 'talent_acquisition.invitation_pending',
+		[OFFER_INVITATION_STATUS.EXPIRED]: 'talent_acquisition.invitation_expired',
 	};
 	offerInvitationStatusesClasses = {
 		[OFFER_INVITATION_STATUS.ACCEPTED]: 'text-success',
