@@ -212,6 +212,9 @@ export class ItemsList {
 		if (!isObject(option)) {
 			return option;
 		}
+		if (isObject(option) && !isDefined(key)) {
+			return Object.values(option)[0];
+		}
 		if (key?.indexOf('.') === -1) {
 			return option[key];
 		} else {
