@@ -57,7 +57,7 @@ export class RegistrationFormsListComponent implements OnInit {
 		this.isUserLoggedIn = this.currentUserService.isCurrentUserLoggedIn();
 		this.loadWebsiteSettings();
 		this.getRegistrationFormsList();
-		if (this.isCategoriesEnabled) {
+		if (this.isCategoriesEnabled && this.isUserLoggedIn) {
 			this.loadCategories();
 		}
 		this.init();
@@ -75,7 +75,11 @@ export class RegistrationFormsListComponent implements OnInit {
 			registrationForms.forEach((form: RegistrationForm) => {
 				form.name = form.translations?.[lang]?.name || form.name;
 			});
-			this.registrationFormList = registrationForms?.filter(registration => !registration.category);
+
+			this.registrationFormList =
+				this.isOnRegistrationFormListPage && this.isCategoriesEnabled
+					? registrationForms?.filter(registration => !registration.category)
+					: registrationForms;
 			this.allRegistrationFormList = registrationForms;
 		});
 	}
