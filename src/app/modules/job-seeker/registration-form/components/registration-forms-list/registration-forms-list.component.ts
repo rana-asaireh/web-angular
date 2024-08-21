@@ -75,7 +75,7 @@ export class RegistrationFormsListComponent implements OnInit {
 			registrationForms.forEach((form: RegistrationForm) => {
 				form.name = form.translations?.[lang]?.name || form.name;
 			});
-			this.registrationFormList = registrationForms;
+			this.registrationFormList = registrationForms?.filter(registration => !registration.category);
 			this.allRegistrationFormList = registrationForms;
 		});
 	}
@@ -128,7 +128,7 @@ export class RegistrationFormsListComponent implements OnInit {
 	onCategorySelected(): void {
 		const selectedCategory = this.formGroup.value[this.categoryInput.key];
 		if (!selectedCategory) {
-			this.registrationFormList = this.allRegistrationFormList;
+			this.registrationFormList = this.allRegistrationFormList?.filter(registration => !registration.category);
 		} else {
 			this.registrationFormList = this.allRegistrationFormList.filter(
 				(registrationForm: RegistrationForm) => registrationForm.category === selectedCategory,
