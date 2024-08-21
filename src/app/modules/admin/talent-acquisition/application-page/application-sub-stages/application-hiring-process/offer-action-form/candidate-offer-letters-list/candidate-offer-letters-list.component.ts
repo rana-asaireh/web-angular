@@ -72,7 +72,7 @@ export class CandidateOfferLettersListComponent implements OnInit, OnChanges {
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes?.activeOffer?.currentValue) {
 			this.getWebsiteSettings();
-			this.getAllowedofferActions();
+			this.getAllowedOfferActions();
 		}
 	}
 
@@ -90,7 +90,7 @@ export class CandidateOfferLettersListComponent implements OnInit, OnChanges {
 			return stage._id === this.application?.current_stage.stage._id;
 		});
 		this.showStageToView();
-		this.getAllowedofferActions();
+		this.getAllowedOfferActions();
 	}
 
 	loadTimeZones(): void {
@@ -234,8 +234,8 @@ export class CandidateOfferLettersListComponent implements OnInit, OnChanges {
 		);
 	}
 
-	getAllowedofferActions(): void {
-		const canShareOfferToSeeker = this.checkIfcanShareOfferToCandidate();
+	getAllowedOfferActions(): void {
+		const canShareOfferToSeeker = this.checkIfCanShareOfferToCandidate();
 		this.canShareOfferToApprovers = this.checkIfCanShareOfferToApprovers();
 		this.canShareOfferToCandidate = this.checkIfCanShareOffer({
 			canShareOffer: canShareOfferToSeeker,
@@ -248,7 +248,7 @@ export class CandidateOfferLettersListComponent implements OnInit, OnChanges {
 			);
 	}
 
-	checkIfcanShareOfferToCandidate(): boolean {
+	checkIfCanShareOfferToCandidate(): boolean {
 		if (this.currentStageClone?.skip_candidate_action) {
 			return false;
 		}

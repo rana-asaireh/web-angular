@@ -516,12 +516,12 @@ export class QuickSharedApproveComponent implements OnInit {
 		}
 	}
 
-	doActionOnInvitation(event: { action: number; reason?: string }): void {
+	doActionOnInvitation({ action, reason = '' }: { action: number; reason?: string }): void {
 		this.applicationDetailService
 			.doActionOnSiteSignatureInvitation({
 				body: {
-					action: event.action,
-					reason: event.reason,
+					action,
+					reason,
 					public_action_id: this.actionToken,
 				},
 			})
@@ -529,7 +529,7 @@ export class QuickSharedApproveComponent implements OnInit {
 				() => {
 					this.showSuccessToastMessage({
 						message: `talent_acquisition.invitation_${
-							event.action === OFFER_INVITATION_STATUS.ACCEPTED ? 'accepted' : 'rejected'
+							action === OFFER_INVITATION_STATUS.ACCEPTED ? 'accepted' : 'rejected'
 						}_successfully`,
 					});
 					this.setupPageData(this.actionToken);

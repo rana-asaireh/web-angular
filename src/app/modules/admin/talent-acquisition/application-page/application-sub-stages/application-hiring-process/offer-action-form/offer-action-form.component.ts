@@ -22,7 +22,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { TalentAcquisitionService } from '../../../../services/talent-acquisition.service';
 import { Stage } from '@shared/models/stages.model';
-import { JOB_OFFER_LINK_TYPES, OFFER_INVITATION_STATUS } from '@shared/constants/general';
+import { JOB_OFFER_LINK_TYPES } from '@shared/constants/general';
 import { capitalizeSentences } from '@shared/utilities/string';
 import { BenefitsDetails } from '@shared/models/benefits.model';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -56,7 +56,6 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 	stageToView!: Stage;
 	currentStageName = '';
 	canDoActionOnJobApplication = false;
-	OFFER_INVITATION_STATUS = OFFER_INVITATION_STATUS;
 
 	constructor(
 		private applicationDetailService: ApplicationDetailService,
@@ -191,11 +190,10 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 							this.activeOffer = data.find((offer: HiringOfferModel) => {
 								return offer.active_offer;
 							});
-
+							const onsiteInvitationStatus = this.activeOffer?.onsite_invitation?.status;
 							this.hasOnsiteInvitationStatus =
 								this.isOnsiteSignatureInvitationEnabled &&
-								(this.activeOffer?.onsite_invitation?.status ||
-									this.activeOffer?.onsite_invitation?.status === 0);
+								(onsiteInvitationStatus || onsiteInvitationStatus === 0);
 
 							// if no active offer then show offer form
 							if (!this.activeOffer) {
