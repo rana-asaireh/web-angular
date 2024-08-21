@@ -11,7 +11,6 @@ export class OnsiteInvitationOfferStatusComponent {
 	@Input() status!: number;
 	@Input() reason = '';
 
-	OFFER_INVITATION_STATUS = OFFER_INVITATION_STATUS;
 	offerInvitationStatusesTranslation = {
 		[OFFER_INVITATION_STATUS.ACCEPTED]: 'talent_acquisition.invitation_accepted',
 		[OFFER_INVITATION_STATUS.PENDING]: 'talent_acquisition.invitation_pending',
