@@ -43,6 +43,7 @@ export class CandidateOfferLettersListComponent implements OnInit, OnChanges {
 	@ViewChild('offersHistoryListModal') offersHistoryListModal: any;
 	canShareOfferToApprovers = false;
 	canShareOfferToCandidate = false;
+	canDoOnsiteSignatureAction = false;
 	canSendOfferInvitation = false;
 	isResendOfferInvitation = false;
 	isOfferInvitationEnabled = false;
@@ -229,18 +230,19 @@ export class CandidateOfferLettersListComponent implements OnInit, OnChanges {
 		const activeOfferOnsiteInvitationStatus = this.activeOffer?.onsite_invitation?.status;
 		return (
 			this.isOfferInvitationEnabled &&
+			!!this.currentStageClone?.on_site_candidate_signature &&
 			(!activeOfferOnsiteInvitationStatus ||
 				activeOfferOnsiteInvitationStatus === OFFER_INVITATION_STATUS.EXPIRED)
 		);
 	}
 
 	getAllowedOfferActions(): void {
-		const canShareOfferToSeeker = this.checkIfCanShareOfferToCandidate();
 		this.canShareOfferToApprovers = this.checkIfCanShareOfferToApprovers();
-		this.canShareOfferToCandidate = this.checkIfCanShareOffer({
-			canShareOffer: canShareOfferToSeeker,
+		this.canShareOfferToCandidate = this.checkIfCanShareOfferToCandidate();
+		this.canDoOnsiteSignatureAction = this.checkIfCanShareOffer({
+			canShareOffer: this.canShareOfferToCandidate,
 		});
-		this.canSendOfferInvitation = canShareOfferToSeeker && this.checkIfCanSendInvitationOffer();
+		this.canSendOfferInvitation = this.canShareOfferToCandidate && this.checkIfCanSendInvitationOffer();
 		this.isResendOfferInvitation =
 			this.isOfferInvitationEnabled &&
 			[OFFER_INVITATION_STATUS.REJECTED, OFFER_INVITATION_STATUS.EXPIRED].includes(
