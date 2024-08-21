@@ -68,3 +68,9 @@
 		[websiteSettings]="websiteSettings"
 	></hyr-shared-approve-profile-info>
 </div>
+<div class="px-0" *ngIf="actionType === pageActions.ON_SITE_SIGNATURE">
+	<hyr-shared-approve-onsite-invitation-offer
+		[offer]="offer"
+		(InvitationAction)="invitationAction.emit($event)"
+	></hyr-shared-approve-onsite-invitation-offer>
+</div>
