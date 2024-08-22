@@ -244,7 +244,9 @@ export class ProfileV2Component implements OnInit {
 				});
 			// flatten all steps sections into one array
 			this.customSections = [].concat.apply([], customSteps as any);
-			this.clonedApiResponse = { ...this.profile };
+			const tags = this.profile.tags.map(tag => tag.name);
+
+			this.clonedApiResponse = { ...JSON.parse(JSON.stringify(this.profile)), tags };
 			this.schema = this.profileSchemaService.getProfileSchema({
 				isHiringProcessProfile: false,
 				profileData: this.profile,
