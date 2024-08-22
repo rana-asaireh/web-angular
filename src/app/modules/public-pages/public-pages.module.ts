@@ -20,6 +20,7 @@ import { ProfileV2Module } from '@v2/profile-v2/profile-v2.module';
 import { SharedApproveInterviewComponent } from './quick-shared-approve/components/shared-approve-interview/shared-approve-interview.component';
 import { ManPowerPlanModule } from '../admin/man-power-plan/man-power-plan.module';
 import { SharedApproveProfileInfoComponent } from './quick-shared-approve/components/shared-approve-profile-info/shared-approve-profile-info.component';
+import { SharedApproveOnsiteInvitationOfferComponent } from './quick-shared-approve/components/shared-approve-onsite-invitation-offer/shared-approve-onsite-invitation-offer.component';
 
 @NgModule({
 	declarations: [
@@ -34,6 +35,7 @@ import { SharedApproveProfileInfoComponent } from './quick-shared-approve/compon
 		PublicAllJobsComponent,
 		SharedApproveInterviewComponent,
 		SharedApproveProfileInfoComponent,
+		SharedApproveOnsiteInvitationOfferComponent,
 	],
 	imports: [
 		CommonModule,

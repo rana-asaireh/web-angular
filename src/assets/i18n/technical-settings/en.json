@@ -1,5 +1,6 @@
 {
     "technical_settings": {
+        "enable_onsite_offer_invitation": "Enable On-Site Signature Invitation",
         "hide_job_request_action":"Hide Job Request Action",
         "form_builder_email_trigger" : "Form Builder Email Trigger",
         "picture_size" : "Maximum Picture Upload Size",

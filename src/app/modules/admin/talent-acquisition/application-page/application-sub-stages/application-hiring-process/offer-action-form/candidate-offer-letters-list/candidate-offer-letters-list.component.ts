@@ -1,4 +1,4 @@
-import { Component, Input, EventEmitter, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, Input, EventEmitter, OnInit, Output, ViewChild, OnChanges, SimpleChanges } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { Approver, HireOfferModel, HiringOfferModel } from '@shared/models/hiring-offer.model';
@@ -11,22 +11,26 @@ import { JobPostGETModel } from '@shared/models/job-post.model';
 import { Applicant } from '@shared/models/applicant';
 import { OnSiteCandidateSignatureComponent } from '../on-site-candidate-signature/on-site-candidate-signature.component';
 import { ShareOfferModalComponent } from './share-offer-modal/share-offer-modal.component';
-import { SHARED_ITEM_STATUS, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { OFFER_INVITATION_STATUS, SHARED_ITEM_STATUS, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { ApplicationDetailService } from '../../../../application-detail.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { capitalizeSentences } from '@shared/utilities/string';
+import { Timezone } from '@shared/models/timezones.model';
+import { TimezonesService } from '@shared/services/timezones/timezones.service';
+import { dateToTimeZoneUTC } from '@shared/utilities/dates';
 
 @Component({
 	selector: 'hyr-candidate-offer-letters-list',
 	templateUrl: './candidate-offer-letters-list.component.html',
 	styleUrls: ['./candidate-offer-letters-list.component.scss'],
 })
-export class CandidateOfferLettersListComponent implements OnInit {
+export class CandidateOfferLettersListComponent implements OnInit, OnChanges {
 	@Output() offerShared = new EventEmitter<any>();
 	@Output() offerApproversUpdated = new EventEmitter<any>();
 	@Output() regenerateNewOfferClicked = new EventEmitter<any>();
+	@Output() inviteCandidateClicked = new EventEmitter();
 	@Output() offerUpdated = new EventEmitter<void>();
 	@Input() stageToView: Stage | undefined;
 	@Input() editableMode = true;
@@ -36,9 +40,15 @@ export class CandidateOfferLettersListComponent implements OnInit {
 	@Input() currentStageId = '';
 	@Input() jobPost!: JobPostGETModel;
 	@Input() stageName = '';
-
-	canUpdateApprovers = false;
 	@ViewChild('offersHistoryListModal') offersHistoryListModal: any;
+	canShareOfferToApprovers = false;
+	canShareOfferToCandidate = false;
+	canDoOnsiteSignatureAction = false;
+	canSendOfferInvitation = false;
+	isResendOfferInvitation = false;
+	isOfferInvitationEnabled = false;
+	timezoneOptions: Timezone[] = [];
+	canUpdateApprovers = false;
 	currentStageClone?: Stage;
 	selectedOfferId = '';
 	websiteSettings!: WebsiteSettings;
@@ -57,11 +67,22 @@ export class CandidateOfferLettersListComponent implements OnInit {
 		private applicationDetailService: ApplicationDetailService,
 		private toastService: ToastService,
 		private translationService: TranslateService,
+		private timezoneService: TimezonesService,
 	) {}
+
+	ngOnChanges(changes: SimpleChanges): void {
+		if (changes?.activeOffer?.currentValue) {
+			this.getWebsiteSettings();
+			this.getAllowedOfferActions();
+		}
+	}
 
 	ngOnInit(): void {
 		this.initRoles();
 		this.getWebsiteSettings();
+		if (this.isOfferInvitationEnabled) {
+			this.loadTimeZones();
+		}
 		this.currentStageClone = this.jobPost.stages_clone.find((stage: Stage) => {
 			return stage._id === this.application?.current_stage.stage._id;
 		});
@@ -70,7 +91,15 @@ export class CandidateOfferLettersListComponent implements OnInit {
 			return stage._id === this.application?.current_stage.stage._id;
 		});
 		this.showStageToView();
+		this.getAllowedOfferActions();
 	}
+
+	loadTimeZones(): void {
+		this.timezoneService.loadTimeZones().subscribe(data => {
+			this.timezoneOptions = data;
+		});
+	}
+
 	initRoles() {
 		this.canDoActionOnJobApplication = this.currentUserService.canDoActionOnJobApplication();
 	}
@@ -83,6 +112,7 @@ export class CandidateOfferLettersListComponent implements OnInit {
 
 	getWebsiteSettings(): void {
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		this.isOfferInvitationEnabled = this.websiteSettings.enable_onsite_offer_invitation;
 		if (this.websiteSettings.show_routing_docs) {
 			this.isOfferWithRoutingDoc();
 		}
@@ -157,8 +187,8 @@ export class CandidateOfferLettersListComponent implements OnInit {
 		);
 	}
 
-	canShareOfferToApprovers(): boolean {
-		return (
+	checkIfCanShareOfferToApprovers(): boolean {
+		return !!(
 			((this.activeOffer.approvers_first || this.currentStageClone?.skip_candidate_action) &&
 				!this.activeOffer.shared_with_approvers) ||
 			(!this.activeOffer.approvers_first &&
@@ -168,7 +198,59 @@ export class CandidateOfferLettersListComponent implements OnInit {
 		);
 	}
 
-	canShareOfferToCandidate(): boolean {
+	checkIfCanShareOffer({ canShareOffer }: { canShareOffer: boolean }): boolean {
+		const onsiteInvitationStatus = this.activeOffer?.onsite_invitation?.status;
+		return !!(
+			((this.isOfferInvitationEnabled && onsiteInvitationStatus === OFFER_INVITATION_STATUS.ACCEPTED) ||
+				!this.isOfferInvitationEnabled ||
+				!this.currentStageClone?.on_site_candidate_signature) &&
+			canShareOffer
+		);
+	}
+
+	inviteCandidate(): void {
+		const modalReference = this.applicationDetailService.loadInvitationModal({ timezones: this.timezoneOptions });
+		modalReference.result
+			.then(data => {
+				const date = dateToTimeZoneUTC(
+					Date.UTC(data.date.year, data.date.month - 1, data.date.day, data.time.hour, data.time.minute, 0),
+					data.timezone,
+				);
+				this.inviteCandidateClicked.emit({
+					location: data.location,
+					date,
+					time_zone: data.timezone,
+					job_offer_id: this.activeOffer._id,
+				});
+			})
+			.catch();
+	}
+
+	checkIfCanSendInvitationOffer(): boolean {
+		const activeOfferOnsiteInvitationStatus = this.activeOffer?.onsite_invitation?.status;
+		return (
+			this.isOfferInvitationEnabled &&
+			!!this.currentStageClone?.on_site_candidate_signature &&
+			(!activeOfferOnsiteInvitationStatus ||
+				activeOfferOnsiteInvitationStatus === OFFER_INVITATION_STATUS.EXPIRED)
+		);
+	}
+
+	getAllowedOfferActions(): void {
+		this.canShareOfferToApprovers = this.checkIfCanShareOfferToApprovers();
+		this.canShareOfferToCandidate = this.checkIfCanShareOfferToCandidate();
+		this.canDoOnsiteSignatureAction = this.checkIfCanShareOffer({
+			canShareOffer: this.canShareOfferToCandidate,
+		});
+		this.canSendOfferInvitation = this.canShareOfferToCandidate && this.checkIfCanSendInvitationOffer();
+		this.isResendOfferInvitation =
+			this.isOfferInvitationEnabled &&
+			[OFFER_INVITATION_STATUS.REJECTED, OFFER_INVITATION_STATUS.EXPIRED].includes(
+				this.activeOffer.onsite_invitation?.status ?? OFFER_INVITATION_STATUS.ACCEPTED,
+			);
+	}
+
+	checkIfCanShareOfferToCandidate(): boolean {
 		if (this.currentStageClone?.skip_candidate_action) {
 			return false;
 		}

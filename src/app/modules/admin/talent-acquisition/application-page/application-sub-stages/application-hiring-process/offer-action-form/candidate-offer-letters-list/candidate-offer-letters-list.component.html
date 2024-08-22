@@ -15,22 +15,36 @@
 			size="btn-lg"
 		>
 		</hyr-button>
+		<ng-container *ngIf="editableMode && canDoActionOnJobApplication">
+			<hyr-button
+				*ngIf="canSendOfferInvitation"
+				[label]="
+					isResendOfferInvitation
+						? 'talent_acquisition.resend_onsite_invitation'
+						: 'talent_acquisition.send_onsite_invitation'
+				"
+				(clicked)="inviteCandidate()"
+				type="btn-secondary"
+				size="btn-lg"
+			></hyr-button>
+			<hyr-button
+				*ngIf="canShareOfferToApprovers"
+				label="talent_acquisition.share_with_approvers"
+				(clicked)="showShareOfferModal(activeOffer._id, true)"
+				type="btn-secondary"
+				size="btn-lg"
+			></hyr-button>
+			<hyr-button
+				*ngIf="canShareOfferToCandidate"
+				label="talent_acquisition.share_with_candidate"
+				(clicked)="showShareOfferModal(activeOffer._id, false)"
+				type="btn-secondary"
+				size="btn-lg"
+			></hyr-button>
+		</ng-container>
+
 		<hyr-button
-			*ngIf="canShareOfferToApprovers() && editableMode && canDoActionOnJobApplication"
-			label="talent_acquisition.share_with_approvers"
-			(clicked)="showShareOfferModal(activeOffer._id, true)"
-			type="btn-secondary"
-			size="btn-lg"
-		></hyr-button>
-		<hyr-button
-			*ngIf="canShareOfferToCandidate() && editableMode && canDoActionOnJobApplication"
-			label="talent_acquisition.share_with_candidate"
-			(clicked)="showShareOfferModal(activeOffer._id, false)"
-			type="btn-secondary"
-			size="btn-lg"
-		></hyr-button>
-		<hyr-button
-			*ngIf="canShareOfferToCandidate() && this.currentStageClone?.on_site_candidate_signature && editableMode"
+			*ngIf="canDoOnsiteSignatureAction && this.currentStageClone?.on_site_candidate_signature && editableMode"
 			label="talent_acquisition.on_site_candidate_signature_v2"
 			(clicked)="showSignatureModal(activeOffer._id)"
 			type="btn-secondary"
