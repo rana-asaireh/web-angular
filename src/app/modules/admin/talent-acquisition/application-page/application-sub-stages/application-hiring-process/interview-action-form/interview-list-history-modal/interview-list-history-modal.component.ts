@@ -47,7 +47,7 @@ export class InterviewListHistoryModalComponent implements OnInit {
 			windowClass: 'modal-dialog-scrollable',
 		});
 
-		modal.componentInstance.evaluationResults = interview.evaluation?.filter(evaluation => evaluation.submitted);
+		modal.componentInstance.evaluationResults = interview.evaluation;
 		modal.componentInstance.jobPost = this.jobPost;
 		modal.componentInstance.interviewers = interview.interviewers;
 		modal.componentInstance.application = this.application;
