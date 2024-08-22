@@ -14,13 +14,14 @@ import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { JobPostListService } from 'src/app/modules/admin/man-power-plan/job-posts-list/job-post-list.service';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { jobsBudgetVacanciesSchema } from 'src/app/modules/v2/search/schemas/jobs-budget-vacancies-schema';
+import { getJobsBudgetVacanciesSchema } from 'src/app/modules/v2/search/schemas/jobs-budget-vacancies-schema';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { isNotNullable } from '@shared/utilities/object';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { scrollTo } from '@shared/utilities/scroll-to';
+import { FiltersSchema } from '@shared/models/filters-schema.model';
 
 @Component({
 	selector: 'hyr-jobs-budget-vacancies-v2',
@@ -47,7 +48,7 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 	casAssignRecruiterJobsCount = 0;
 	searchData!: ElasticResponse;
 	withDynamicFilter = false;
-	budgetVacanciesSchema = [...jobsBudgetVacanciesSchema];
+	budgetVacanciesSchema: FiltersSchema[] = [];
 	type = JOBS_TABS.BUDGETED_VACANCIES;
 	selectedJobPost!: JobPost;
 	isOrgStructureLastPage = false;
@@ -72,6 +73,9 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 	ngOnInit(): void {
 		this.getWebsiteSettings();
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
+		this.budgetVacanciesSchema = getJobsBudgetVacanciesSchema({
+			canShowJobType: this.canSuggest || this.canSeeVacancyDropDown,
+		});
 	}
 
 	getWebsiteSettings(): void {

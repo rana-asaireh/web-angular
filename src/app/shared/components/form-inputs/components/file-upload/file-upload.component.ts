@@ -179,6 +179,15 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit, On
 				this.input?.config?.fileMaxSize ||
 				FILE_MAX_SIZE;
 		}
+		if (
+			this.input.config &&
+			((this.input.key.toLowerCase() === 'file' && this.input.label.toLowerCase() === 'cv') ||
+				this.input.key.toLowerCase() === 'cv')
+		) {
+			this.input.config.fileMaxSize =
+				this.websiteSettignsService.getWebsiteSettings().maximum_cv_upload_size ||
+				this.input?.config?.fileMaxSize;
+		}
 	}
 
 	ngAfterViewInit(): void {
@@ -206,6 +215,7 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit, On
 	}
 
 	validationFailed(validationError: ValidationError): void {
+		let errorMessage = this.translateService.instant(`validation.${validationError.error.toLowerCase()}`);
 		if (this.input.config?.showValidationMsg !== false) {
 			if (validationError.error === 'UPLOAD_TYPE' && !this.input.config?.multiple) {
 				if (!this.uploader.isValidExtension(validationError.file, validationError.file.name)) {
@@ -220,12 +230,15 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit, On
 					}
 				});
 			} else {
-				this.toastService.show(
-					this.translateService.instant(`validation.${validationError.error.toLowerCase()}`, {
-						size: this.input?.config?.fileMaxSize || this.maxFileSize,
-					}),
-					{ classname: 'bg-danger text-light' },
-				);
+				if (validationError.error === 'FILE_MAX_SIZE') {
+					errorMessage = this.translateService.instant(
+						`validation.${validationError.error.toLowerCase()}_v1`,
+						{
+							size: this.input?.config?.fileMaxSize || this.maxFileSize,
+						},
+					);
+				}
+				this.toastService.show(errorMessage, { classname: 'bg-danger text-light' });
 			}
 		}
 	}

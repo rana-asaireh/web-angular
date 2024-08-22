@@ -64,19 +64,25 @@
         "add_new_job_extra_field": "Submit Changes",
         "warning": "Warning",
         "warning_msg": "You have made some changes, do you want to leave without saving?",
-        "create_new_job_extra_fields": "Create New Job Extra Fields",
-        "update_job_extra_fields": "Update Job Extra Fields",
+        "create_new_job_extra_field": "Create New Job Post Extra Field",
+        "create_new_interview_extra_field": "Create New Interview Extra Field",
+        "update_job_extra_field": "Update Job Post Extra Field",
+        "update_interview_extra_field": "Update Interview Extra Field",
         "you_have_made_some_changes": "you have made some changes, press on Submit button to save",
         "insert_new_field": "Create New Extra Field",
-        "extra_field_added_successfully": "New Job Extra Field Added Successfully",
-        "extra_field_updated_successfully": "Job Extra Field Updated Successfully",
+        "extra_field_added_successfully": "New Extra Field Added Successfully",
+        "extra_field_updated_successfully": "Extra Field Updated Successfully",
         "extra_field_form": "Extra Fields Form",
         "field_deleted_successfully": "Field Deleted Successfully",
         "cant_add_field": "You Can not add fields with same label",
         "group_deleted_successfully": "Field Group Deleted Successfully",
         "immediately": "Immediately",
         "are_you_sure_want_to_remove_field": "Are you sure you want to remove this field?",
-        "please_fill_following_fields_before_create_job": "Please fill the following fields before post a new job"
+        "please_fill_following_fields_before_create_job": "Please fill the following fields before post a new job",
+        "extra_fields": "Extra Fields",
+        "interview": "Interview",
+        "interview_details": "Interview details",
+        "face_to_face_interview": "Face to Face Interview Questions"
     },
     "reminders": {
         "reminders": "Reminders",
@@ -345,6 +351,8 @@
     "change_logo": "Change Logo",
     "templates": "Templates",
     "roles": {
+        "agency": "Agency",
+        "Officer_v2":"Onbording Officer",
         "admins_export":"Export users details report",
         "dropdownValues" : "Dropdown Values",
         "dropdownValues_list" : "Dropdown Values - List",
@@ -849,8 +857,12 @@
         "jobApplication_bulk_feedback_download_template":"job Application bulk feedback download template",
         "companyType":"Company Type",
         "companySize":"Company Size",
-        "companyClassification":"Company Classification"
-
+        "companyClassification":"Company Classification",
+        "interviewExtraFields": "Face to Face Interview Questions",
+        "interviewExtraFields_list": "Face to Face Interview Questions - List",
+        "interviewExtraFields_create": "Face to Face Interview Questions - Create",
+        "interviewExtraFields_update": "Face to Face Interview Questions - Update",
+        "interviewExtraFields_delete": "Face to Face Interview Questions - Delete"
     },
     "evaluation_form": {
         "maximum_weight_value_massage" : "Maximum weight should be {{value}} or less ",
@@ -938,7 +950,7 @@
             "evaluation_form_theme_restore_confirmation": "Are you sure you want to restore this theme?",
             "create": "Create new theme",
             "update": "Update theme",
-            "name": "Name",
+            "name_v1": "Name",
             "active": "Active",
             "content": "Content"
         },
@@ -1470,10 +1482,13 @@
          "approver": "Approver",
          "hiring manager":"Hiring Manager",
          "level1_incharge": "Level 1",
-         "level2_incharge": "Level 2"
+         "level2_incharge": "Level 2",
+         "send_by_email": "Send by Email",
+         "dynamic_doc_emails": "Emails",
+         "dynamic_doc_emails_placeholder": "Type email addresses and press 'Enter'"
     },
     "job_questions": {
-        "name": "Name",
+        "name_v1": "Name",
         "questionnaire": "Questionnaire",
         "questionnaires": "Questionnaires",
         "no_job_questions": "No Job Questions",
@@ -1650,7 +1665,19 @@
         "select":"Select",
         "timePicker" : "Time Picker",
         "step_title": "Step title",
-        "pattern": "Pattern"
+        "pattern": "Pattern",
+        "reg_form_categories": "Registration form categories",
+        "category": "Category",
+        "categories": {
+            "add_new": "Add a new registration form category",
+            "update": "Update registration form category",
+            "restored_successfully": "Registration form category was restored successfully!",
+            "deleted_successfully": "Registration form category was deleted successfully!",
+            "updated_successfully": "Registration form category has been updated successfully",
+            "created_successfully": "Registration form category has been created successfully",
+            "delete_form_modal_text": "Are you sure you want to delete {{category}}?",
+            "restore_form_modal_text": "Are you sure you want to restore {{category}}?"
+        }
     },
     "dictionary": {
         "Multi employer":"Multi Employer",
@@ -1879,7 +1906,7 @@
     "job_title":"Job Title",
     "email":"Email",
     "phone_number":"Phone Number",
-    "no_organization_structure_assigned":"No organization structure assigned.",
+    "no_organization_structure_assigned_v1":"No organization structure assigned",
     "no_roles_assigned":"No Roles Assigned.",
     "role_description":"Role Description",
     "create_new_user": "Create New User",

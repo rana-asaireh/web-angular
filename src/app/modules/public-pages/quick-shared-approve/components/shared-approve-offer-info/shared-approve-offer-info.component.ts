@@ -32,6 +32,7 @@ export class SharedApproveOfferInfoComponent implements OnInit {
 	recruiters: string[] = [];
 	hiringManagers: string[] = [];
 	canShowDetails = false;
+	moveToOfferStageTime: Date | undefined;
 
 	constructor(
 		private router: Router,
@@ -49,6 +50,7 @@ export class SharedApproveOfferInfoComponent implements OnInit {
 		if (this.canShowDetails) {
 			this.generateRecruitersAndHiringManagers();
 		}
+		this.findMoveToOfferStageTime();
 	}
 
 	generateRecruitersAndHiringManagers(): void {
@@ -100,11 +102,10 @@ export class SharedApproveOfferInfoComponent implements OnInit {
 		}
 	}
 
-	findMoveToOfferStageTime(sharedOffer: Applicant): Date | undefined {
-		const offerStage = sharedOffer?.stages?.reverse()?.find(stage => {
+	findMoveToOfferStageTime(): void {
+		this.moveToOfferStageTime = [...(this.jobApplication?.stages || [])]?.reverse()?.find(stage => {
 			return stage.stage === this.offerStage?._id;
-		});
-		return offerStage?.at;
+		})?.at;
 	}
 	previewOffer(fileName?: string): void {
 		if (fileName) {

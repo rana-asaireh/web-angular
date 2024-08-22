@@ -17,8 +17,8 @@
 						<p class="border-bottom pb-3 font-weight-bold">
 							<span *ngIf="this.reminderCategory !== REMINDERS_CATEGORY.INTERVIEW; else reminderInterview"
 								>{{ 'settings.reminders.will_start' | translate }}
-								{{ 'settings.reminders.' + selectedAction?.when | translate }}</span
-							>
+								{{ 'settings.reminders.' + (selectedAction?.when || 'After') | translate }}
+							</span>
 
 							<ng-template #reminderInterview>
 								<span>

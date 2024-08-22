@@ -14,7 +14,7 @@
 					[applicantData]="applicantData"
 					[jobDetails]="jobDetails"
 					(tagsAdded)="generateTags($event)"
-					(applicationUpdated)="reloadApplication.emit($event)"
+					(actionPerformed)="reloadApplication.emit($event)"
 				></hyr-applicant-actions-list>
 				<span
 					class="text-primary font-weight-bold current-stage-container w-lg-100 text-truncate-lg-one-line text-wrap tooltip-lg-none"
@@ -87,7 +87,7 @@
 					</hyr-chips-tags-list-modal>
 				</a>
 				<a
-					class="d-flex flex-wrap flex-lg-nowrap col-12 col-xxl-4 gap-1 align-items-center justify-content-center align-items-md-start justify-content-md-start px-3 mx-n2"
+					class="d-flex flex-wrap flex-lg-nowrap align-items-center align-items-md-start justify-content-center justify-content-md-start justify-content-xxl-end col-12 col-xxl-4 gap-1 px-3 mx-n2"
 					(click)="openApplication()"
 				>
 					<div

@@ -9,6 +9,8 @@ import { UpdateGuard } from './registration-form-builder/guards/update.guard';
 import { ListRegistrationFieldGuard } from './fields-builder/guards/list-registration-field.guard';
 import { CreateRegistrationFieldGuard } from './fields-builder/guards/create-registration-field.guard';
 import { UpdateRegistrationFieldGuard } from './fields-builder/guards/update-registration-field.guard';
+import { RegistrationFormCategoriesListComponent } from './registration-form-categories/components/registration-form-categories-list/registration-form-categories-list.component';
+import { IsSystemUserGuard } from '../guards/is-system-user.guard';
 
 const routes: Routes = [
 	{ path: 'registration-form', component: RegistrationFormBuilderListComponent },
@@ -32,6 +34,11 @@ const routes: Routes = [
 		path: 'fields-builder/update/:id',
 		component: CompositeFieldBuilderSubmitFormComponent,
 		canActivate: [UpdateRegistrationFieldGuard],
+	},
+	{
+		path: 'categories',
+		canActivate: [IsSystemUserGuard],
+		component: RegistrationFormCategoriesListComponent,
 	},
 ];
 

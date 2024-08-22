@@ -9,6 +9,8 @@ import { SurveyThemeService } from '../service/survey-theme.service';
 import { SurveyService } from '../service/survey.service';
 import { REQUEST_STATUS } from '@shared/constants/general';
 import { SurveyLayoutPreviewModalComponent } from '../survey-builder-layout-list/survey-layout-editor/survey-layout-preview/survey-layout-preview-modal/survey-layout-preview-modal.component';
+import { ROLE_TRANSLATIONS } from '@shared/constants/roles';
+
 @Component({
 	selector: 'hyr-survey-table',
 	templateUrl: './survey-table.component.html',
@@ -24,10 +26,12 @@ export class SurveyTableComponent implements OnInit, OnChanges {
 	defaultCurrency = '';
 	tableReady = false;
 	SURVEY_STATUS = REQUEST_STATUS;
+	roleTranslations = ROLE_TRANSLATIONS;
 	sentSurvey!: SurveyGetModel;
 	surveyThemeContent = '';
 	pendingStatusTranslations = REQUEST_STATUS.PENDING;
 	doneStatusTranslations = REQUEST_STATUS.DONE;
+
 	constructor(
 		private websiteSettingsService: WebsiteSettingsService,
 		private surveyService: SurveyService,
@@ -62,26 +66,25 @@ export class SurveyTableComponent implements OnInit, OnChanges {
 	}
 
 	getTableData(): void {
-		this.surveyService.getSubmitted({ application: this.applicationId }).subscribe((res: any) => {
-			this.surveysList = res;
-			this.rows = res.map((survey: any) => {
+		this.surveyService.getSubmitted({ application: this.applicationId }).subscribe(res => {
+			this.rows = res.map(({ sent_to, status, survey_id, user_role, _id }) => {
 				return [
 					{
-						value: survey.sent_to.full_name,
+						value: sent_to.full_name,
 					},
 					{
-						value: survey.user_role,
+						value: this.translateService.instant(this.roleTranslations[user_role] || 'others.not_found'),
 					},
 					{
-						value: survey.survey_id.name,
+						value: survey_id.name,
 					},
 					{
-						value: this.translateService.instant(`settings.survey.${survey.status}`),
+						value: this.translateService.instant(`settings.survey.${status}`),
 					},
-					survey.status === REQUEST_STATUS.DONE
+					status === REQUEST_STATUS.DONE
 						? {
 								isLink: true,
-								value: survey._id,
+								value: _id,
 						  }
 						: {},
 				];

@@ -4,6 +4,7 @@
         "multipe_forms_found_please_select": "Please select evaluation form to fill",
         "no_interviewers_selected": "No Interviewers Selected",
         "there_is_a_problem_with_zoom_code":"There is a problem with the zoom code",
+        "there_is_a_problem_with_webex":"There is a problem with the webex",
         "timezone": {
             "Asia/Jerusalem" : "Asia/Jerusalem",
             "Asia/Dubai" : "Asia/Dubai",

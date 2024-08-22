@@ -21,8 +21,8 @@ export class ProfileGeneralInfoCardComponent implements OnChanges {
 	}
 
 	getCurrentCompany(): any {
-		const currentCompany = this.applicantData?.work_experiences.find((company: any) => {
-			return company.curently_working;
+		const currentCompany = this.applicantData?.work_experiences?.find(company => {
+			return company.currently_working;
 		});
 
 		// if there is currently working company
@@ -30,7 +30,7 @@ export class ProfileGeneralInfoCardComponent implements OnChanges {
 			return currentCompany;
 		}
 		// if no currently working company then select first one as default
-		else if (this.applicantData?.work_experiences.length) {
+		else if (this.applicantData?.work_experiences?.length) {
 			return this.applicantData?.work_experiences[0];
 		}
 

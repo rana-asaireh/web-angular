@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
@@ -6,12 +6,14 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { User } from '@shared/models/user.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { AuthService } from '../../auth.service';
+import { environment } from 'src/environments/environment';
+import { RecaptchaService } from '../../recaptcha.service';
 @Component({
 	selector: 'hyr-multi-factor-auth',
 	templateUrl: './multi-factor-auth.component.html',
 	styleUrls: ['./multi-factor-auth.component.scss'],
 })
-export class MultiFactorAuthComponent implements OnInit {
+export class MultiFactorAuthComponent implements OnInit, OnDestroy {
 	isLoading = false;
 	form: FormGroup = new FormGroup({});
 	isMfaUpdated = false;
@@ -38,9 +40,11 @@ export class MultiFactorAuthComponent implements OnInit {
 		private authService: AuthService,
 		private activatedRoute: ActivatedRoute,
 		private toastService: ToastService,
+		private recaptchaService: RecaptchaService,
 	) {}
 
 	ngOnInit(): void {
+		this.recaptchaService.loadScript();
 		// TODO: To take from path header pack from backend
 		this.userId = this.activatedRoute.snapshot.paramMap.get('id');
 		this.token = this.activatedRoute.snapshot.paramMap.get('token');
@@ -93,17 +97,27 @@ export class MultiFactorAuthComponent implements OnInit {
 
 		// sent request to reset mfa
 		if (!isCodeNotMatched) {
-			this.authService
-				.verifyCode({ formGroup: { multi_factor_authentication_code: mfaCode }, user_id: this.userId || '' })
-				.subscribe(
-					() => {
-						this.isLoading = false;
-						this.isMfaUpdated = true;
-					},
-					() => {
-						this.isLoading = false;
-					},
-				);
+			grecaptcha.enterprise.ready(() => {
+				grecaptcha.enterprise
+					.execute(environment.recaptchaSiteKey, { action: 'VERIFY_TOKEN' })
+					.then((token: string) => {
+						this.authService
+							.verifyCode({
+								formGroup: { multi_factor_authentication_code: mfaCode },
+								user_id: this.userId || '',
+								token,
+							})
+							.subscribe(
+								() => {
+									this.isLoading = false;
+									this.isMfaUpdated = true;
+								},
+								() => {
+									this.isLoading = false;
+								},
+							);
+					});
+			});
 		}
 	}
 
@@ -124,5 +138,9 @@ export class MultiFactorAuthComponent implements OnInit {
 	isValidNumber(value: string): boolean {
 		const regex = new RegExp('^[0-9]{1}$');
 		return regex.test(value);
+	}
+
+	ngOnDestroy(): void {
+		this.recaptchaService.removeRecaptchaScript();
 	}
 }

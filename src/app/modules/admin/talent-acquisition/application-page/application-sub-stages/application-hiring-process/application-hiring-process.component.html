@@ -140,7 +140,8 @@
 								previousStage &&
 								canShowMoveToPreviousStageButton(application.current_stage) &&
 								editableMode &&
-								canDoActionOnJobApplication
+								canDoActionOnJobApplication &&
+								!application.jobseeker.account_deleted
 							"
 							[label]="'talent_acquisition.back_to_stage' | translate: { stage: previousStage?.translations?.[cuurentLanguage]?.name || previousStage?.name }"
 							(clicked)="moveToThePreviousStage()"
@@ -168,7 +169,8 @@
 								nextStage &&
 								canShowMoveToNextStageButton(application.current_stage) &&
 								editableMode &&
-								canDoActionOnJobApplication
+								canDoActionOnJobApplication &&
+								!application.jobseeker.account_deleted
 							"
 							[label]="'talent_acquisition.move_to_stage' | translate: { stage: nextStage?.translations?.[cuurentLanguage]?.name || nextStage?.name }"
 							(clicked)="moveToTheNextStage()"
