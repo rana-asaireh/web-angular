@@ -1,5 +1,6 @@
 {
     "talent_acquisition": {
+        "accept_invitation": "قبول الدعوة",
         "invitation_accepted" : "تم قبول الدعوة",
         "invitation_expired" : "انتهت صلاحية الدعوة",
         "invitation_pending" : "بانتظار قبول الدعوة",
