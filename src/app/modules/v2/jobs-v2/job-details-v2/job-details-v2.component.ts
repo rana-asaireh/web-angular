@@ -307,7 +307,7 @@ export class JobDetailsV2Component implements OnInit {
 			// if questionnaire answer required
 			if (this.jobDetails?.questionnaires?.filter(({ deleted }) => !deleted)?.length) {
 				this.openQuestionModal();
-			} else {
+			} else if (this.currentUserService.isProfileCompleted()) {
 				this.openConfirmationModal();
 			}
 		} else {
