@@ -244,14 +244,17 @@ export class ProfileV2Component implements OnInit {
 				});
 			// flatten all steps sections into one array
 			this.customSections = [].concat.apply([], customSteps as any);
-			const tags = this.profile.tags.map(tag => tag.name);
-
-			this.clonedApiResponse = { ...JSON.parse(JSON.stringify(this.profile)), tags };
+			this.mapTagsInResponse();
 			this.schema = this.profileSchemaService.getProfileSchema({
 				isHiringProcessProfile: false,
 				profileData: this.profile,
 			});
 		});
+	}
+
+	mapTagsInResponse(): void {
+		const tags = this.profile.tags.map(tag => tag.name);
+		this.clonedApiResponse = { ...JSON.parse(JSON.stringify(this.profile)), tags };
 	}
 
 	openAcceptRejectModal(accept: boolean): void {
