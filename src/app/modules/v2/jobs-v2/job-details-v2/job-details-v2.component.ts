@@ -303,6 +303,7 @@ export class JobDetailsV2Component implements OnInit {
 		if (this.router.url.includes('job-seeker') || this.currentUserService.isCurrentUserLoggedIn()) {
 			if (!this.currentUserService.isProfileCompleted()) {
 				this.router.navigate(['/auth/job-seeker']);
+				return;
 			}
 			// if questionnaire answer required
 			if (this.jobDetails?.questionnaires?.filter(({ deleted }) => !deleted)?.length) {
