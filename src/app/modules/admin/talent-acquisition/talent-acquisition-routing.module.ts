@@ -13,7 +13,6 @@ import { ApplicantAnalysisGuard } from './guards/applicant-analysis.guard';
 import { ApplicantDetailsGuard } from './guards/applicant-details.guard';
 import { CandidateSearchV2Component } from '@v2/search/components/candidate-search-v2/candidate-search-v2.component';
 import { StagesV2Component } from '@v2/jobs-v2/stages-v2/stages-v2.component';
-import { FoldersDetailsV2Component } from '@v2/search/components/folders-details-v2/folders-details-v2.component';
 import { ProfileV2Component } from '@v2/profile-v2/components/profile-v2/profile-v2.component';
 
 const routes: Routes = [
@@ -23,7 +22,12 @@ const routes: Routes = [
 		canActivate: [SuggestedCandidatesGuard],
 	},
 	{ path: 'folders', component: FoldersComponent, canActivate: [FoldersListGuard] },
-	{ path: 'folders/folder/:id', component: FoldersDetailsV2Component, canActivate: [FoldersListGuard] },
+	{
+		path: 'folders/folder/:id',
+		component: CandidateSearchV2Component,
+		canActivate: [FoldersListGuard],
+		data: { isFolderView: true },
+	},
 	{ path: 'applicant-analysis/:jobId', component: ApplicantAnalysisComponent, canActivate: [ApplicantAnalysisGuard] },
 	{ path: 'application/:jobId', canActivate: [AccessGuard], component: StagesV2Component },
 	{

@@ -28,7 +28,6 @@ export class CandidatesListV2Component implements OnInit {
 	@Input() searchData!: ElasticResponse;
 	@Input() candidateSearchSchema: FiltersSchema[] = [];
 	@Input() isLoading = false;
-	@Output() cardLimitUpdated = new EventEmitter();
 	@Output() pageChanged = new EventEmitter();
 	@Output() resetSearch = new EventEmitter();
 	numberOfApplications: DynamicInput = {
@@ -81,10 +80,6 @@ export class CandidatesListV2Component implements OnInit {
 		});
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.isCandidateSearch = this.router.url.includes('candidate-search');
-	}
-
-	reset(): void {
-		this.resetSearch.emit(true);
 	}
 
 	numberOfCardsUpdated(selectedNumber: number): void {

@@ -473,7 +473,7 @@ export class StagesV2Component implements OnInit, OnDestroy {
 
 	searchReset(): void {
 		this.reset();
-		if (!this.filtersV2Service.checkEmptyRoutes()) {
+		if (!this.filtersV2Service.checkIsRouteHasQueryParams()) {
 			this.getApplicantsList(this.jobId, this.activeStage, 1, this.urlParams);
 		}
 	}
