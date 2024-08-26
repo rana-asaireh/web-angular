@@ -95,6 +95,8 @@ import { ApplicationTeamFeedsModalComponent } from './application-page/applicati
 import { SuggestedCandidateCardComponent } from './suggested-candidates/suggested-candidate-card/suggested-candidate-card.component';
 import { ApplicantCardTagsComponent } from './stages/applicant-card/applicant-card-tags/applicant-card-tags.component';
 import { InterviewerSuggestedDatesModalComponent } from './application-page/application-sub-stages/application-hiring-process/interview-action-form/interviewer-suggested-dates-modal/interviewer-suggested-dates-modal.component';
+import { OfferInvitationHistoryModalComponent } from './application-page/application-sub-stages/application-hiring-process/offer-action-form/offer-invitation-history-modal/offer-invitation-history-modal.component';
+import { OnsiteInvitationOfferStatusComponent } from './application-page/application-sub-stages/application-hiring-process/offer-action-form/onsite-invitation-offer-status/onsite-invitation-offer-status.component';
 import { ExtraFieldsV2Module } from '@v2/extra-fields-v2/extra-fields-v2.module';
 import { OfferInvitationHistoryModalComponent } from './application-page/application-sub-stages/application-hiring-process/offer-action-form/offer-invitation-history-modal/offer-invitation-history-modal.component';
 import { OnsiteInvitationOfferStatusComponent } from './application-page/application-sub-stages/application-hiring-process/offer-action-form/onsite-invitation-offer-status/onsite-invitation-offer-status.component';
