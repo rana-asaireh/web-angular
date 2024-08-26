@@ -1,7 +1,7 @@
 <hyr-modal-wrapper [modalSchema]="modalSchema" (closeButtonClicked)="onClose()">
 	<ng-template #itemTemplate>
-		<div class="embed-responsive embed-responsive-16by9">
-			<video class="w-100" [src]="video" controls *ngIf="video"></video>
+		<div class="embed-responsive embed-responsive-16by9" *ngIf="video">
+			<video class="w-100" [src]="video" controls></video>
 		</div>
 		<div
 			*ngIf="!video"
