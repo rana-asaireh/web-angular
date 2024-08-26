@@ -28,6 +28,7 @@ import { SocketService } from '@shared/services/socket/socket.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
+import { GenerateAccessTokenResponse } from '@shared/models/virtual-meeting-platforms-integration.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -40,9 +41,12 @@ export class AuthService {
 	msalAuthChannel: BroadcastChannel | null = null;
 	msalLoginWindow: any;
 	zoomChannel: BroadcastChannel | null = null;
-	zoomLoginWindow: any;
+	zoomLoginWindow: WindowProxy | null = null;
+	webexChannel: BroadcastChannel | null = null;
+	webexLoginWindow: WindowProxy | null = null;
 	oAuthService!: OAuthService;
 	translateService!: TranslateService;
+
 	constructor(
 		private http: HttpClient,
 		private currentUser: CurrentUserService,
@@ -256,6 +260,55 @@ export class AuthService {
 				};
 			}
 		});
+	}
+
+	webexAuth({ client_id, scope }: { client_id: string; scope: string }): Observable<string> {
+		try {
+			this.webexChannel = new BroadcastChannel('webex');
+		} catch (error) {
+			return new Observable(subscribe => {
+				subscribe.error(error);
+			});
+		}
+		if (this.webexLoginWindow) {
+			this.webexLoginWindow.close();
+		}
+		return new Observable(subscribe => {
+			const encodeRedirectUri = encodeURI(`${window.location.origin}/assets/html/webex-login.html`);
+			const encodeScope = encodeURI(`${scope} spark:kms`);
+			this.webexLoginWindow = window.open(
+				`https://webexapis.com/v1/authorize?client_id=${client_id}&response_type=code&redirect_uri=${encodeRedirectUri}&scope=${encodeScope}`,
+			);
+			if (this.webexChannel) {
+				this.webexChannel.onmessage = (response: MessageEvent) => {
+					if (response.data) {
+						subscribe.next(response.data);
+					} else {
+						subscribe.error('interview.there_is_a_problem_with_webex');
+					}
+					this.webexChannel?.close();
+				};
+			}
+		});
+	}
+
+	sendWebexCodeAuth({
+		webexCode,
+	}: {
+		webexCode: string;
+	}): Observable<{
+		data: GenerateAccessTokenResponse;
+	}> {
+		return this.http
+			.post<{
+				data: GenerateAccessTokenResponse;
+			}>(apiPaths.auth.sendWebexCodeAuth, {
+				code: webexCode,
+				redirect_uri: `${window.location.origin}/assets/html/webex-login.html`,
+			})
+			.pipe(data => {
+				return data;
+			});
 	}
 
 	linkedinLogin(code: string): Observable<UserData> {

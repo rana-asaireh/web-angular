@@ -9,6 +9,7 @@ export function getPaginationInitials(): Pagination {
 		maxSize: 100,
 	};
 }
+export const JOB_TITLE_LENGTH_THRESHOLD = 25;
 export const DEFAULT_EVALUATION_FORM_SCORE = 100;
 export const ALL_OPTIONS_ID = '000000000000000000000000';
 export const TOAST_DEFAULT_DELAY = 5000;
@@ -184,6 +185,13 @@ export const STATUS = {
 	REJECTED: 0,
 	ACCEPTED: 1,
 	PENDING: 2,
+};
+
+export const OFFER_INVITATION_STATUS = {
+	REJECTED: 0,
+	ACCEPTED: 1,
+	PENDING: 2,
+	EXPIRED: 3,
 };
 
 export const EMAIL = {

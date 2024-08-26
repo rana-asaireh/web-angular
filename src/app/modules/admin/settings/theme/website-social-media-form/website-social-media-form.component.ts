@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { FileUpload } from '@shared/components/form-inputs/components/file-upload/file-upload';
@@ -14,7 +14,7 @@ import { IMAGE_EXTENSIONS } from '@shared/constants/inputs';
 	templateUrl: './website-social-media-form.component.html',
 	styleUrls: ['./website-social-media-form.component.scss'],
 })
-export class WebsiteSocialMediaFormComponent implements OnInit, OnChanges {
+export class WebsiteSocialMediaFormComponent implements OnInit {
 	@Input() isDisabled = false;
 	@Input() canUpdate = false;
 	@Output() formSubmitted = new EventEmitter<any>();
@@ -77,9 +77,6 @@ export class WebsiteSocialMediaFormComponent implements OnInit, OnChanges {
 			this.siteDescription,
 			this.sharingImage,
 		]);
-	}
-
-	ngOnChanges(): void {
 		const websiteSetting = this.websiteSettingsService.getWebsiteSettings();
 		this.siteTitle.value = websiteSetting.main_site_title;
 		this.siteKeywords.options = websiteSetting.site_keywords?.map((keyword: string, index: number) => {

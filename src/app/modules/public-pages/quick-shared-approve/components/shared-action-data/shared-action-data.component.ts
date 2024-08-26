@@ -31,11 +31,13 @@ export class SharedActionDataComponent implements OnInit {
 		JOB_REQUISITION_ACTION: string;
 		INTERVIEW_ACTION: string;
 		CANDIDATE_OFFER_ACTION: string;
+		ON_SITE_SIGNATURE: string;
 	};
 	@Input() currentStageName!: string;
 	@Input() showJustLastOrgUnit = true;
 	@Input() websiteSettings!: WebsiteSettings;
 	@Output() actionClicked: EventEmitter<any> = new EventEmitter();
+	@Output() invitationAction = new EventEmitter();
 	pageTitle = '';
 	actionModalInit!: any;
 	showCandidateDetails = true;
@@ -51,7 +53,10 @@ export class SharedActionDataComponent implements OnInit {
 			this.setPageDetails();
 		});
 	}
-
+	resetAcceptRejectValues() {
+		this.rejectedInterview = false;
+		this.acceptedInterview = false;
+	}
 	actionClickedEvent(): void {
 		this.actionClicked.emit();
 	}

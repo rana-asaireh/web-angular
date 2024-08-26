@@ -272,7 +272,7 @@
 				[itemObject]="itemObject"
 			></hyr-custom-emails-checklist>
 		</div>
-		<div class="col-12 p-4 border-bottom" *ngIf="!isFormLoading && form && !form.value.document">
+		<div class="col-12 p-4 border-bottom" *ngIf="form && !form.value.document">
 			<div class="mb-3">
 				<label class="font-weight-bolder">{{ 'settings.stages_builder.form_details' | translate }} </label>
 			</div>
@@ -416,6 +416,15 @@
 					{{ 'settings.stages_builder.can_confirmed_required_v1' | translate }}
 				</div>
 			</div>
+		</div>
+		<div class="col-12 p-4 border-top" *ngIf="form && form.value?.inputTypes === DYNAMIC_DOCUMENT">
+			<label class="font-weight-bolder mb-2">
+				{{ 'settings.stages_builder.send_by_email' | translate }}
+			</label>
+			<hyr-dynamic-input-painter
+				[inputData]="dynamicDocEmailsInput"
+				[formGroup]="form"
+			></hyr-dynamic-input-painter>
 		</div>
 	</ng-template>
 </hyr-modal-wrapper>

@@ -67,6 +67,10 @@ import { InterviewerSuggestedDatesModalComponent } from '../interviewer-suggeste
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { INTERVIEWER_SUGGESTED_DATES_REQUEST_STATUS } from '@shared/constants/interviews';
 import { InterviewService } from 'src/app/modules/admin/talent-acquisition/services/interview.service';
+import { ExtraFieldsService } from '@v2/extra-fields-v2/services/extra-fields.service';
+import { ExtraFieldValue } from '@shared/models/extra-field.model';
+import { EXTRA_FIELD_GROUP } from '@shared/constants/extra-fields';
+import { ExtraFieldValuesModalComponent } from '@v2/extra-fields-v2/components/extra-field-values-modal/extra-field-values-modal.component';
 
 @Component({
 	selector: 'hyr-bulk-interview',
@@ -209,6 +213,9 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 	INTERVIEWER_SUGGESTED_DATES_REQUEST_STATUS = INTERVIEWER_SUGGESTED_DATES_REQUEST_STATUS;
 	interviewersSuggestedDatesList: interviewerSuggestedDatesList = [];
 	selectedInterviewers: string[] = [];
+	isShowMeetingLinkSourceType = false;
+	isShowGeneratedHint = false;
+	extraFieldValues: ExtraFieldValue[] = [];
 
 	constructor(
 		public activeModal: NgbActiveModal,
@@ -226,6 +233,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 		private talentAcquisitionService: TalentAcquisitionService,
 		private ref: ChangeDetectorRef,
 		private interviewService: InterviewService,
+		private extraFieldsService: ExtraFieldsService,
 	) {
 		this.fullNamePipe = new FullNamePipe();
 		this.localizedDatePipe = new LocalizedDatePipe(translateService);
@@ -297,6 +305,9 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 		}
 		if (simpleChanges.activeInterview && this.activeInterview) {
 			this.interviewersForActiveInterview = this.activeInterview?.interviewers || [];
+			if (this.activeInterview?.details?.response?.accepted) {
+				this.loadExtraFieldValues();
+			}
 		}
 		if (this.application && (simpleChanges.application || (this.stageToView && simpleChanges.stageToView))) {
 			// fixes the case where 2 interview stages are after each other
@@ -327,6 +338,14 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 				}
 			}
 		}
+	}
+
+	loadExtraFieldValues(): void {
+		this.extraFieldsService
+			.getValues(this.activeInterview?._id || '', EXTRA_FIELD_GROUP.INTERVIEW)
+			.subscribe(values => {
+				this.extraFieldValues = values;
+			});
 	}
 
 	// to load dates he requested from reschecule interview requests
@@ -1086,39 +1105,32 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 		}
 	}
 
-	msteamsIntegrationEnabled(): boolean {
-		return (
-			this.websiteSettings?.msteams_settings?.enabled &&
-			this.interviewForm.value.meetingLinkType === MEETING_LINK_TYPES.MICROSOFT_TEAMS
-		);
+	canShowGeneratedHint() {
+		this.isShowGeneratedHint =
+			this.interviewForm.value.meetingLinkSource === MEETING_LINK_SOURCE.GENERATED &&
+			this.interviewService.isMsteamsIntegrationEnabled({
+				websiteSettings: this.websiteSettings,
+				meetingLinkType: this.interviewForm.value.meetingLinkType,
+			});
 	}
-	zoomIntegrationEnabled(): boolean {
-		return (
-			this.websiteSettings?.zoom_settings?.enabled &&
-			this.interviewForm.value.meetingLinkType === MEETING_LINK_TYPES.ZOOM
-		);
+
+	canShowMeetingLinkSourceType() {
+		this.isShowMeetingLinkSourceType = this.interviewService.canShowMeetingLinkSourceType({
+			websiteSettings: this.websiteSettings,
+			meetingLinkType: this.interviewForm.value.meetingLinkType,
+		});
 	}
 
 	meetingTypeUpdated(): void {
-		if (!this.msteamsIntegrationEnabled() && !this.zoomIntegrationEnabled()) {
-			this.interviewForm.removeControl(this.meetingLinkSource.key);
-		}
-		if (
-			(this.msteamsIntegrationEnabled() || this.zoomIntegrationEnabled()) &&
-			this.interviewForm.value.meetingLinkSource === MEETING_LINK_SOURCE.GENERATED
-		) {
-			this.interviewForm.get(this.interviewId.key)?.disable();
-			this.interviewForm.get(this.interviewPassCode.key)?.disable();
-		} else {
-			this.interviewForm.get(this.interviewId.key)?.enable();
-			this.interviewForm.get(this.interviewPassCode.key)?.enable();
-		}
-		this.interviewForm.controls?.interviewPassCode?.patchValue(
-			this.websiteSettings?.online_meeting?.[this.interviewForm?.value?.meetingLinkType]?.passcode,
-		);
-		this.interviewForm.controls?.interviewId?.patchValue(
-			this.websiteSettings?.online_meeting?.[this.interviewForm?.value?.meetingLinkType]?.link,
-		);
+		this.canShowGeneratedHint();
+		this.canShowMeetingLinkSourceType();
+		this.interviewService.meetingTypeUpdated({
+			websiteSettings: this.websiteSettings,
+			interviewForm: this.interviewForm,
+			interviewIdKey: this.interviewId.key,
+			meetingLinkSourceKey: this.meetingLinkSource.key,
+			interviewPassCodeKey: this.interviewPassCode.key,
+		});
 	}
 
 	openInterviewHistoryModal(): void {
@@ -1193,5 +1205,12 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 					});
 			}
 		});
+	}
+
+	openExtraFieldValuesModal(): void {
+		const modalRef = this.modalService.open(ExtraFieldValuesModalComponent);
+		modalRef.componentInstance.title = `settings.extra_fields.${EXTRA_FIELD_GROUP.INTERVIEW}_details`;
+		modalRef.componentInstance.extraFieldValues = this.extraFieldValues;
+		modalRef.result.then(() => {}).catch(() => {});
 	}
 }

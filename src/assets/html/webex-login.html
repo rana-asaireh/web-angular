@@ -1,0 +1,12 @@
+<html>
+    <head>
+        <script>
+        const urlSearchParams = new URLSearchParams(window.location.search);
+        const params = Object.fromEntries(urlSearchParams.entries());
+        let broadcastChannel =  new BroadcastChannel('webex')
+        broadcastChannel.postMessage(params.code)
+        broadcastChannel.close()
+        window.close()
+        </script>
+</head>
+</html>

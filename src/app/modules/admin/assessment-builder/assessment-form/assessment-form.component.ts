@@ -79,7 +79,7 @@ export class AssessmentFormComponent implements OnInit, OnDestroy {
 	initialInputs(): void {
 		this.nameInput = {
 			key: 'name',
-			label: 'assessment_builder.assessment.name',
+			label: 'assessment_builder.assessment.name_v1',
 			type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 			validations: {
 				exists: true,

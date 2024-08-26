@@ -348,6 +348,11 @@ export const ADMIN_ROLES = {
 	INVIEWS_TARGETED_PROFILE_CREATE: 'inviewsTargetedProfile_create',
 	INVIEWS_TARGETED_PROFILE_UPDATE: 'inviewsTargetedProfile_update',
 	INVIEWS_TARGETED_PROFILE_DELETE: 'inviewsTargetedProfile_delete',
+	EXTRA_FIELDS_LIST: 'ExtraFields_list',
+	EXTRA_FIELDS_CREATE: 'ExtraFields_create',
+	EXTRA_FIELDS_UPDATE: 'ExtraFields_update',
+	EXTRA_FIELDS_DELETE: 'ExtraFields_delete',
+	INTERVIEW_EXTRA_FIELDS_LIST: 'interviewExtraFields_list',
 };
 
 export const FIXED_ROLES = {
@@ -478,4 +483,12 @@ export const ROLES_NAVIGATIONS_FROM_WEBSITE_SETTINGS = {
 	[ADMIN_ROLES.ROUTING_DOC_LIST]: { link: '/admin/offer-settings/routing-docs', key: 'show_routing_docs' },
 	[ADMIN_ROLES.INVIEWS_TARGETED_PROFILE_LIST]: { link: '/admin/inviews', key: 'inviews_settings' },
 	[ADMIN_ROLES.DROPDOWN_LIST]: { link: '/admin/dropdown-values/internal-database', key: 'internal_database' },
+};
+
+export const ROLE_TRANSLATIONS = {
+	[SURVEY_USER_ROLES_OPTIONS.HIRING_MANAGER]: 'talent_acquisition.hiring_managers',
+	[SURVEY_USER_ROLES_OPTIONS.AGENCY]: 'talent_acquisition.agency',
+	[SURVEY_USER_ROLES_OPTIONS.OFFICER]: 'talent_acquisition.onboarding_officer',
+	[SURVEY_USER_ROLES_OPTIONS.CANDIDATE]: 'talent_acquisition.candidates',
+	[SURVEY_USER_ROLES_OPTIONS.RECRUITER]: 'talent_acquisition.recruiter',
 };

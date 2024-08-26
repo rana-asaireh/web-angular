@@ -42,6 +42,7 @@ import { InterviewGETModel } from '@shared/models/interview.model';
 import { InterviewService } from '../../../../../admin/talent-acquisition/services/interview.service';
 import { getAlpha } from '@shared/utilities/url';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { LANGUAGE } from '@shared/constants/website-settings';
 
 @Component({
 	selector: 'hyr-applicant-actions-list',
@@ -72,7 +73,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 	@Input() websiteSettings: WebsiteSettings | undefined;
 	@Output() tagsAdded = new EventEmitter<any>();
 	@Output() removedFromFolder = new EventEmitter<any>();
-	@Output() applicationUpdated = new EventEmitter<{ actionName: string } | undefined>();
+	@Output() actionPerformed = new EventEmitter<{ actionName: string } | undefined>();
 	@Output() movedToInternalDatabase = new EventEmitter<any>();
 	@Output() navigateToAnotherApplication = new EventEmitter();
 	@ViewChild('videoModal') videoModal: any;
@@ -107,8 +108,10 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 	generatedActions: ApplicantAction[] = [];
 	isFirstLoad = true;
 	isAllowedCheck: { [key in string]: Function } = {};
-
+	language = '';
+	LANGUAGE = LANGUAGE;
 	ngOnInit(): void {
+		this.language = this.currentUserService.getCurrentLanguage();
 		this.generateIsAllowedCheck();
 	}
 	// to take the changes when some inputs change like in the profile mainly when add to blacklist or remove
@@ -581,7 +584,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 			this.toastService.show('talent_acquisition.candidate_rejected_successfully', {
 				classname: 'bg-success text-light',
 			});
-			this.applicationUpdated.emit({ actionName: APPLICANT_ACTIONS_KEYS.REJECT_APPLICANT });
+			this.actionPerformed.emit({ actionName: APPLICANT_ACTIONS_KEYS.REJECT_APPLICANT });
 		});
 	}
 
@@ -593,7 +596,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 				this.toastService.show('talent_acquisition.candidate_rated_successfully', {
 					classname: 'bg-success text-light',
 				});
-				this.applicationUpdated.emit({ actionName: APPLICANT_ACTIONS_KEYS.RATE_APPLICANT });
+				this.actionPerformed.emit({ actionName: APPLICANT_ACTIONS_KEYS.RATE_APPLICANT });
 				this.closeModal();
 			},
 			() => {
@@ -765,7 +768,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 					classname: 'bg-success text-light',
 				},
 			);
-			this.applicationUpdated.emit({ actionName: APPLICANT_ACTIONS_KEYS.RANK_APPLICATION });
+			this.actionPerformed.emit({ actionName: APPLICANT_ACTIONS_KEYS.RANK_APPLICATION });
 			this.closeModal();
 		});
 	}
@@ -809,7 +812,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 						classname: 'bg-success text-light',
 					},
 				);
-				this.applicationUpdated.emit({
+				this.actionPerformed.emit({
 					actionName: isBlacklist
 						? APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_BLACKLIST
 						: APPLICANT_ACTIONS_KEYS.REMOVE_CANDIDATE_FROM_BLACKLIST,
@@ -863,7 +866,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 						classname: 'bg-success text-light',
 					},
 				);
-				this.applicationUpdated.emit({ actionName: APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_NEXT_STAGE });
+				this.actionPerformed.emit({ actionName: APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_NEXT_STAGE });
 			});
 	}
 

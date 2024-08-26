@@ -315,7 +315,7 @@ export class StageFormComponent implements OnInit {
 		}
 		if (this.stageDetails?.skip_candidate_action) {
 			this.form?.get(this.candidateSignatureRequired.key)?.disable();
-		} else if (this.stageDetails?.initial_signature || this.stageDetails?.candidate_signature_required) {
+		} else if (this.stageDetails?.candidate_signature_required) {
 			this.form?.get(this.skipCandidateAction.key)?.disable();
 		}
 
@@ -418,6 +418,7 @@ export class StageFormComponent implements OnInit {
 							custom_emails,
 							is_exportable,
 							salary_scale_units,
+							dynamic_doc_emails,
 						}) => {
 							return {
 								_id,
@@ -462,6 +463,7 @@ export class StageFormComponent implements OnInit {
 								is_exportable,
 								salary_scale_units,
 								is_sensitive_data,
+								dynamic_doc_emails,
 							};
 						},
 					),

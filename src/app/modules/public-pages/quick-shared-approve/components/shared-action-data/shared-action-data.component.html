@@ -17,8 +17,10 @@
 			(actionClicked)="actionClickedEvent()"
 			(interviewAccepted)="acceptInterview()"
 			(interviewRejected)="rejectInterview()"
+			(rejectAcceptInterviewDefault)="acceptedInterview = false; rejectedInterview = false"
 			[showJustLastOrgUnit]="showJustLastOrgUnit"
 			[currentLang]="language"
+			(rejectAcceptInterviewDefault)="resetAcceptRejectValues()"
 		>
 		</hyr-shared-approve-interview>
 	</div>
@@ -65,4 +67,10 @@
 		[interviews]="interviews"
 		[websiteSettings]="websiteSettings"
 	></hyr-shared-approve-profile-info>
+</div>
+<div class="px-0" *ngIf="actionType === pageActions.ON_SITE_SIGNATURE">
+	<hyr-shared-approve-onsite-invitation-offer
+		[offer]="offer"
+		(InvitationAction)="invitationAction.emit($event)"
+	></hyr-shared-approve-onsite-invitation-offer>
 </div>

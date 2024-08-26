@@ -1,9 +1,11 @@
 {
     "technical_settings": {
+        "enable_onsite_offer_invitation": "Enable On-Site Signature Invitation",
         "delegation_feature":"Delegation Feature",
         "hide_job_request_action":"Hide Job Request Action",
         "form_builder_email_trigger" : "Form Builder Email Trigger",
         "picture_size" : "Maximum Picture Upload Size",
+        "maximum_cv_upload_size" : "Maximum CV Upload Size",
         "hide_jobs_status_from_candidate_side": "Hide Jobs Status from Candidate",
         "separate_users_login" : "Enable Separate Login Page For Admins",
         "cv_customization" : "CV Customization",
@@ -160,7 +162,7 @@
         "can_see_all_uploaded_documents": "Can see all uploaded documents",
         "google_meet": "Google Meet",
         "zoom": "Zoom",
-        "webex": "Cisco Webex",
+        "webex_v1": "Cisco Webex",
         "other": "Other",
         "evaluation_form_settings": "Evaluation Form Settings",
         "evaluation_form_score": "Evaluation Form Score",
@@ -175,6 +177,11 @@
         "zoom_client_id": "Zoom Client Id",
         "zoom_secret_id": "Zoom Secret Id",
         "zoom_enabled": "Enabled",
+        "webex_api_link": "Webex Api Link",
+        "webex_client_id": "Webex Client Id",
+        "webex_secret_id": "Webex Client Secret Id",
+        "webex_scope": "Webex Scope",
+        "webex_enabled": "Enabled",
         "hide_salary_scale": "Hide salary scale for hiring manager",
         "hiring_manager_settings": "Hiring Manager Settings",
         "edit_job_on_request": "Enable Edit Job Request",
@@ -240,6 +247,8 @@
         "my_jobs": "My Job",
         "filter_customization": "Filter Customization",
         "job_seeker_filter_configuration": "Job Seeker - Filter Configuration",
-        "customization": "Customization"
+        "customization": "Customization",
+        "registration_form_settings": "Registration Form Settings",
+        "registration_form_categories_enabled": "Registration form categories enabled"
     }
 }

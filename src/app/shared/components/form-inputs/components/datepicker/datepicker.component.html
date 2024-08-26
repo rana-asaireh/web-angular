@@ -125,7 +125,7 @@
 	</ngb-datepicker>
 
 	<ng-template #dayTemplate let-date let-focused="focused">
-		<div class="custom-day rounded-circle h-100" [ngClass]="{ 'bg-primary text-white': isSelected(date) }">
+		<div class="h-100 custom-day rounded-circle" [ngClass]="{ 'bg-primary text-white': isSelected(date) }">
 			{{ date.day }}
 		</div>
 	</ng-template>

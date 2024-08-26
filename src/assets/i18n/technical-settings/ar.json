@@ -1,9 +1,11 @@
 {
     "technical_settings": {
+        "enable_onsite_offer_invitation": "تمكين دعوة التوقيع في الموقع",
         "delegation_feature":"خاصية التفويض",
         "hide_job_request_action":"إخفاء إجراء طلب الوظيفة",
         "form_builder_email_trigger" : "منشىء النموذج - مشغل البريد الإلكتروني",
         "picture_size" : "الحد الأقصى لحجم تحميل الصورة",
+        "maximum_cv_upload_size" : "الحد الأقصى لحجم تحميل السيرة الذاتية",
         "hide_jobs_status_from_candidate_side": "إخفاء حالة الوظائف عن المرشح",
         "separate_users_login" : "تفعيل صفحة تسجيل دخول منفصلة للمسؤولين",
         "cv_customization" : "مخصص السيرة الذاتية",
@@ -155,7 +157,7 @@
         "can_see_all_uploaded_documents": "يستطيع رؤية جميع المستندات المرفوعة",
         "google_meet": "جوجل ميت",
         "zoom": "زووم",
-        "webex": "سيسكو ويب اكس",
+        "webex_v1": "سيسكو ويبيكس",
         "other": "اخرى",
         "suggest_interview_date": "اقتراح موعد المقابلة",
         "evaluation_form_settings": "اعدادات نموذج التقييم",
@@ -171,6 +173,11 @@
         "zoom_client_id": "رقم الزووم للعميل",
         "zoom_secret_id": "رقم الزووم السري",
         "zoom_enabled": "مفعل",
+        "webex_api_link": "رابط ويبيكس واجهة برمجة التطبيقات",
+        "webex_client_id": "رقم ويبيكس للعميل",
+        "webex_secret_id": "رقم ويبيكس العميل السري",
+        "webex_scope": "مجال ويبيكس",
+        "webex_enabled": "مفعل",
         "hide_salary_scale": "إخفاء مقياس الراتب عن مدير التوظيف",
         "edit_job_on_publish": "يستطيع مسؤول التوظيف تعديل الوظيفة عند النشر",
         "notify_candidate_once_moved": "امنح المستخدم القدرة على إخطار المرشح بمجرد نقله من مرحلة إلى أخرى",
@@ -236,7 +243,9 @@
         "my_jobs": "وظائفي",
         "filter_customization": "مخصص الفلتر",
         "job_seeker_filter_configuration": "الباحث عن عمل - خصائص الفلتر",
-        "customization": "المخصص"
+        "customization": "المخصص",
+        "registration_form_settings": "إعدادات نماذج التسجيل",
+        "registration_form_categories_enabled": "تصنيفات نماذج التسجيل"
 
 
     }

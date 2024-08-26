@@ -111,6 +111,7 @@ export interface WebsiteSettings {
 	show_full_job_details?: boolean;
 	hiring_manager_suggesting_job: boolean;
 	enable_salary_percentage_calculation: boolean;
+	enable_onsite_offer_invitation: boolean;
 	enable_multi_factor_authentication_through_email: boolean;
 	multi_factor_authentication_excluded_users: { user: { _id: string; email: String } }[];
 	enable_expired_system: boolean;
@@ -143,8 +144,11 @@ export interface WebsiteSettings {
 	separate_users_login_enabled: boolean;
 	form_builder_email_trigger: boolean;
 	picture_size: string;
+	maximum_cv_upload_size: string;
 	hide_jobs_status_from_candidate_side: boolean;
 	hide_job_request_action: boolean;
+	registration_form_categories_enabled: boolean;
+	webex_settings: ActiveService;
 	delegation_feature: boolean;
 }
 

@@ -47,15 +47,37 @@
 		>
 			<ng-template #itemTemplate>
 				<div class="py-3">
-					<div class="d-flex flex-column flex-wrap px-3 pb-3 mb-3 border-bottom">
-						<h6 class="mb-1">{{ activeOffer.offer_letter?.name }}</h6>
-						<span class="fs-14 mb-1 text-color">
-							{{ 'talent_acquisition.requested_at' | translate }}
-							<hyr-date [date]="activeOffer.created_at" class="text-color"></hyr-date>
-						</span>
-						<span class="d-flex flex-md-nowrap fs-14 text-color">
-							{{ 'talent_acquisition.created_by' | translate }}: {{ activeOffer.created_by | fullName }}
-						</span>
+					<div class="d-flex justify-content-between border-bottom">
+						<div class="d-flex flex-column flex-wrap px-3 pb-3 mb-3">
+							<h6 class="mb-1">{{ activeOffer.offer_letter?.name }}</h6>
+							<span class="fs-14 mb-1 text-color">
+								{{ 'talent_acquisition.requested_at' | translate }}
+								<hyr-date [date]="activeOffer.created_at" class="text-color"></hyr-date>
+							</span>
+							<span class="d-flex flex-md-nowrap fs-14 text-color">
+								{{ 'talent_acquisition.created_by' | translate }}:
+								{{ activeOffer.created_by | fullName }}
+							</span>
+						</div>
+						<div class="d-flex flex-column px-2 pb-3" *ngIf="hasOnsiteInvitationStatus">
+							<div class="d-flex justify-content-end mb-2">
+								<hyr-button
+									label="talent_acquisition.offer_invitation_history"
+									(clicked)="OpenOfferInvitationHistory()"
+									type="btn-secondary"
+									size="btn-lg"
+								></hyr-button>
+							</div>
+							<div
+								*ngIf="hasOnsiteInvitationStatus"
+								class="d-flex align-items-end flex-grow-1 justify-content-end"
+							>
+								<hyr-onsite-invitation-offer-status
+									[status]="activeOffer?.onsite_invitation?.status"
+									[reason]="activeOffer?.onsite_invitation?.reason"
+								></hyr-onsite-invitation-offer-status>
+							</div>
+						</div>
 					</div>
 
 					<div
@@ -85,6 +107,7 @@
 							[editableMode]="editableMode"
 							(offerShared)="offerShared($event)"
 							(offerApproversUpdated)="offerApproversUpdated($event)"
+							(inviteCandidateClicked)="inviteCandidateForOnsiteSignature($event)"
 							(regenerateNewOfferClicked)="regenerateNewOfferClicked()"
 							(offerUpdated)="getApplicationOffers()"
 							[activeOffer]="activeOffer"
