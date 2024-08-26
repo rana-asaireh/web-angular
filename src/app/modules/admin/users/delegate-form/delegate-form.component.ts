@@ -30,6 +30,9 @@ export class DelegateFormComponent implements OnInit, OnDestroy {
 		config: {
 			datepickerPosition: 'top-right',
 		},
+		validations: {
+			min_date: 'now',
+		},
 	};
 	delegatePeriodTo: DynamicInput = {
 		key: 'delegate_period_to',
@@ -37,6 +40,9 @@ export class DelegateFormComponent implements OnInit, OnDestroy {
 		type: INPUT_BUILDER_TYPES.DATE,
 		config: {
 			datepickerPosition: 'top-left',
+		},
+		validations: {
+			min_date: 'now',
 		},
 	};
 	delegateRole: DynamicInput = {
@@ -59,7 +65,7 @@ export class DelegateFormComponent implements OnInit, OnDestroy {
 		},
 	};
 	currentUserLanguage = '';
-	rolesValueChangesSubScriptions?: Subscription;
+	rolesValueChangesSubScription?: Subscription;
 
 	constructor(private currentUserService: CurrentUserService, private usersService: UsersService) {}
 
@@ -69,28 +75,31 @@ export class DelegateFormComponent implements OnInit, OnDestroy {
 		this.generateDelegateRoleOptions();
 
 		if (!this.isGrantedUsersListType) {
-			this.handelDelegateRoleWhenUserRoleChange();
+			this.handelDelegateRoleWhenUserRoleChangeSubScription();
 		}
 	}
 
 	getUsersList(event?: { data: { term: string } }): void {
 		this.usersService.getUsersList({ status: 'all', name: event?.data?.term }).subscribe((usersList: UsersList) => {
-			const options = usersList?.docs?.map(user => {
-				return {
-					_id: user._id,
-					option: user.full_name || '',
-					label: user.full_name,
-				};
-			});
+			this.generateDelegateToOptions({ usersList });
+		});
+	}
 
-			this.delegateTo = {
-				...this.delegateTo,
-				options,
-				config: {
-					currentOption: [],
-				},
+	generateDelegateToOptions({ usersList }: { usersList: UsersList }): void {
+		const options = usersList?.docs?.map(({ _id, full_name }) => {
+			return {
+				_id,
+				option: full_name || '',
 			};
 		});
+		this.delegateTo = {
+			...this.delegateTo,
+			options,
+			config: {
+				// TODO: fill currentOption
+				currentOption: [],
+			},
+		};
 	}
 
 	notSpecifiedUpdated(): void {
@@ -112,8 +121,8 @@ export class DelegateFormComponent implements OnInit, OnDestroy {
 			})) || [];
 	}
 
-	handelDelegateRoleWhenUserRoleChange(): void {
-		this.rolesValueChangesSubScriptions = this.delegateFormGroup
+	handelDelegateRoleWhenUserRoleChangeSubScription(): void {
+		this.rolesValueChangesSubScription = this.delegateFormGroup
 			.get('roles')
 			?.valueChanges?.subscribe((userRolesValue: string[]) => {
 				this.generateDelegateRoleOptionsWhenUserRoleChanged({ userRolesValue });
@@ -143,6 +152,6 @@ export class DelegateFormComponent implements OnInit, OnDestroy {
 	}
 
 	ngOnDestroy(): void {
-		this.rolesValueChangesSubScriptions?.unsubscribe();
+		this.rolesValueChangesSubScription?.unsubscribe();
 	}
 }

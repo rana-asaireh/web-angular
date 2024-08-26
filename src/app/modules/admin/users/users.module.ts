@@ -12,6 +12,7 @@ import { SearchV2Module } from '@v2/search/search-v2.module';
 import { UserItemDetailsComponent } from './users-details/users-item-details.component';
 import { DelegateFormComponent } from './delegate-form/delegate-form.component';
 import { DelegateFormModalComponent } from './delegate-form-modal/delegate-form-modal.component';
+import { RolesChipsTagsListModalComponent } from './users-item/roles-chips-tags-list-modal/roles-chips-tags-list-modal.component';
 
 @NgModule({
 	declarations: [
@@ -22,6 +23,7 @@ import { DelegateFormModalComponent } from './delegate-form-modal/delegate-form-
 		UserItemDetailsComponent,
 		DelegateFormComponent,
 		DelegateFormModalComponent,
+		RolesChipsTagsListModalComponent,
 	],
 	imports: [CommonModule, NgbModule, UsersRoutingModule, SharedModule, SearchV2Module, ReactiveFormsModule],
 })

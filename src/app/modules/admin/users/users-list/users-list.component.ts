@@ -54,7 +54,7 @@ export class UsersListComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.isGrantedUsersListType = this.route.snapshot.data.isGrantedUsersListType;
+		this.getIsGrantedUsersListType();
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
 			this.paginationService.pagination.page = +(params.get('page') || '1');
@@ -63,6 +63,10 @@ export class UsersListComponent implements OnInit {
 		});
 		this.initRoles();
 		this.currentLang = this.currentUserService?.getCurrentLanguage()?.toUpperCase();
+	}
+
+	getIsGrantedUsersListType(): void {
+		this.isGrantedUsersListType = this.route.snapshot.data.isGrantedUsersListType;
 	}
 
 	initRoles(): void {

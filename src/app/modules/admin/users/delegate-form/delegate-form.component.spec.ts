@@ -1,5 +1,4 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
 import { DelegateFormComponent } from './delegate-form.component';
 
 describe('DelegateFormComponent', () => {
