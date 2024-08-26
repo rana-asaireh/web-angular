@@ -64,7 +64,7 @@ import {
 	DROPDOWN_VALUES,
 	DROPDOWN_VALUES_SECTION_TYPES,
 	INPUT_BUILDER_TYPES,
-	UNLIMITED,
+	UNLIMITED_LIST_LIMIT,
 } from '@shared/constants/inputs';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { LOOKUPS } from '@shared/constants/jobs';
@@ -2893,7 +2893,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				apiPaths.admin.dropdownValues.benefits,
 				{
 					name: term,
-					limit: UNLIMITED,
+					limit: UNLIMITED_LIST_LIMIT,
 				},
 				DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
 			)
