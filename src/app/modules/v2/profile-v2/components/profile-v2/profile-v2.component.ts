@@ -57,6 +57,8 @@ export class ProfileV2Component implements OnInit {
 	approver?: Admin;
 	websiteSettings!: WebsiteSettings;
 	showBack = true;
+	tagsNames: string[] = [];
+
 	constructor(
 		private route: ActivatedRoute,
 		private candidateSearchService: CandidateSearchService,
@@ -164,6 +166,7 @@ export class ProfileV2Component implements OnInit {
 		this.candidateSearchService.profile(id, this.action).subscribe(result => {
 			this.profile = result;
 			this.clonedApiResponse = JSON.parse(JSON.stringify(this.profile));
+			this.generateTagsName();
 			// call dynamic registration form fields schema just for new dynamic reg forms
 			if (result.registration_form?.dynamic_registration_form) {
 				this.getRegistrationFormDetails(result.registration_form._id);
@@ -244,7 +247,8 @@ export class ProfileV2Component implements OnInit {
 				});
 			// flatten all steps sections into one array
 			this.customSections = [].concat.apply([], customSteps as any);
-			this.mapTagsInResponse();
+			this.clonedApiResponse = { ...JSON.parse(JSON.stringify(this.profile)) };
+			this.generateTagsName();
 			this.schema = this.profileSchemaService.getProfileSchema({
 				isHiringProcessProfile: false,
 				profileData: this.profile,
@@ -252,9 +256,8 @@ export class ProfileV2Component implements OnInit {
 		});
 	}
 
-	mapTagsInResponse(): void {
-		const tags = this.profile.tags.map(tag => tag.name);
-		this.clonedApiResponse = { ...JSON.parse(JSON.stringify(this.profile)), tags };
+	generateTagsName(): void {
+		this.tagsNames = this.clonedApiResponse.tags.map(({ name }) => name);
 	}
 
 	openAcceptRejectModal(accept: boolean): void {
@@ -325,7 +328,10 @@ export class ProfileV2Component implements OnInit {
 	openEditModal($event: { schema: Schema; index: number }): void {
 		this.editModal = this.modalService.open(ProfileSubmitModalComponent, { size: 'xl' });
 		this.editModal.componentInstance.schema = $event.schema;
-		this.editModal.componentInstance.fields = JSON.parse(JSON.stringify(this.clonedApiResponse));
+		this.editModal.componentInstance.fields = {
+			...JSON.parse(JSON.stringify(this.clonedApiResponse)),
+			tags: this.tagsNames,
+		};
 		this.editModal.componentInstance.websiteSettings = this.websiteSettings;
 		this.editModal.componentInstance.schemaUtils = this.schemaUtils.apiCalls;
 		this.editModal.componentInstance.isLoading = this.isLoading;
