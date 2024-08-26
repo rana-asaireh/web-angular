@@ -2,11 +2,11 @@ import { Component, Input, OnInit } from '@angular/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { TranslateService } from '@ngx-translate/core';
 import { Applicant } from '@shared/models/applicant';
-import { Stage } from '@shared/models/stages.model';
 import { isString } from '@shared/utilities/string';
 import { Comment } from '@shared/models/team-feeds.model';
 import { ApplicantHistory } from '@shared/models/applicant-history';
 import { STAGE_ACTIONS } from '@shared/constants/stages';
+import { Stage } from '@shared/models/stages.model';
 
 @Component({
 	selector: 'hyr-candidate-history-item',
@@ -63,7 +63,8 @@ export class CandidateHistoryItemComponent implements OnInit {
 	}
 
 	getStage(stageName: string): Stage | undefined {
-		return this.applicant?.job_post?.stages_clone?.find(
+		console.log(this.historyItem?.job_post);
+		return this.historyItem?.job_post?.stages_clone?.find(
 			stage => stage?.name?.toLowerCase() === stageName?.toLowerCase(),
 		);
 	}
