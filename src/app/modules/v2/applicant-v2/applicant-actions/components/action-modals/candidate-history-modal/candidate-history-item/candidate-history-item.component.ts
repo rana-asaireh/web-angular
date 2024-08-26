@@ -63,7 +63,6 @@ export class CandidateHistoryItemComponent implements OnInit {
 	}
 
 	getStage(stageName: string): Stage | undefined {
-		console.log(this.historyItem?.job_post);
 		return this.historyItem?.job_post?.stages_clone?.find(
 			stage => stage?.name?.toLowerCase() === stageName?.toLowerCase(),
 		);
