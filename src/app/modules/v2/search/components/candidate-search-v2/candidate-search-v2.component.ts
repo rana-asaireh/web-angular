@@ -1,8 +1,8 @@
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { Component, OnInit } from '@angular/core';
 import { JobSeekers } from '@shared/models/applicant';
-import { ActivatedRoute, ParamMap, Params } from '@angular/router';
-import { LIMIT_10 } from '@shared/constants/inputs';
+import { ActivatedRoute, Data, ParamMap, Params } from '@angular/router';
+import { DEFAULT_LIST_LIMIT } from '@shared/constants/inputs';
 import { CandidateSearchService } from 'src/app/modules/admin/talent-acquisition/candidate-search/services/candidate-search.service';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { candidateSearchSchema } from '@v2/search/schemas/candidate-search-schema';
@@ -19,16 +19,18 @@ import { ADMIN_ROLES } from '@shared/constants/roles';
 export class CandidateSearchV2Component implements OnInit {
 	candidates!: JobSeekers | undefined;
 	searchData!: ElasticResponse;
-	limit = LIMIT_10;
+	limit = DEFAULT_LIST_LIMIT;
 	candidateSearchSchema = [...candidateSearchSchema];
 	withDynamicFilter = true;
 	isEmployerSystem = false;
 	employerUserAbilityToSearchJobSeekers = false;
 	isLoading = false;
 	folderId = '';
-	isFolderView = false;
+	isFolderRelated = false;
 	isInitialLoad = true;
 	canShowCandidateSearch = false;
+	isShowCandidatesByDefault = false;
+	routeData: Data = {};
 
 	constructor(
 		protected candidateSearchService: CandidateSearchService,
@@ -40,18 +42,26 @@ export class CandidateSearchV2Component implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.checkIsFolderView();
+		this.getRouteData();
+		this.checkIsFolderRelated();
+		this.checkIsShowCandidatesByDefault();
 		this.checkCanShowCandidateSearch();
-		if (this.canShowCandidateSearch) {
-			this.routeQueryParamMapSubscribe();
+	}
+
+	getRouteData(): void {
+		this.routeData = this.route.snapshot.data;
+	}
+
+	checkIsFolderRelated(): void {
+		this.isFolderRelated = this.routeData.isFolderRelated;
+		if (this.isFolderRelated) {
+			this.getFolderId();
 		}
 	}
 
-	checkIsFolderView(): void {
-		this.isFolderView = this.route.snapshot.data.isFolderView;
-		if (this.isFolderView) {
-			this.getFolderId();
-		} else {
+	checkIsShowCandidatesByDefault(): void {
+		this.isShowCandidatesByDefault = this.routeData.isShowCandidatesByDefault;
+		if (!this.isShowCandidatesByDefault) {
 			this.checkIsEmployerSystem();
 			this.checkIsEmployerUserAbilityToSearchJobSeekers();
 		}
@@ -73,13 +83,16 @@ export class CandidateSearchV2Component implements OnInit {
 
 	checkCanShowCandidateSearch(): void {
 		this.canShowCandidateSearch =
-			this.isFolderView || !this.isEmployerSystem || this.employerUserAbilityToSearchJobSeekers;
+			this.isShowCandidatesByDefault || !this.isEmployerSystem || this.employerUserAbilityToSearchJobSeekers;
+		if (this.canShowCandidateSearch) {
+			this.routeQueryParamMapSubscribe();
+		}
 	}
 
 	routeQueryParamMapSubscribe(): void {
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
 			this.paginationService.pagination.page = +(params.get('page') || '1');
-			this.limit = +(params.get('candidatesNumber') || LIMIT_10);
+			this.limit = +(params.get('candidatesNumber') || DEFAULT_LIST_LIMIT);
 			this.loadCandidates();
 		});
 	}
@@ -96,7 +109,7 @@ export class CandidateSearchV2Component implements OnInit {
 			...queryParams,
 			page: this.paginationService.pagination?.page,
 			limit: this.limit,
-			...(this.isFolderView && { folder: this.folderId }),
+			...(this.isFolderRelated && { folder: this.folderId }),
 		};
 	}
 
@@ -111,7 +124,7 @@ export class CandidateSearchV2Component implements OnInit {
 					this.searchData = data;
 					this.filtersV2Service.allAggregations = data?.all_aggregations;
 					if (
-						this.isFolderView ||
+						this.isShowCandidatesByDefault ||
 						!this.isInitialLoad ||
 						this.filtersV2Service.checkIsRouteHasQueryParams()
 					) {

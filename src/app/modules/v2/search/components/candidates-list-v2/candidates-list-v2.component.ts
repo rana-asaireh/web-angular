@@ -6,7 +6,7 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
-import { INPUT_BUILDER_TYPES, LIMIT_10 } from '@shared/constants/inputs';
+import { INPUT_BUILDER_TYPES, DEFAULT_LIST_LIMIT } from '@shared/constants/inputs';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
 import { JOB_POST_GENERAL } from '@shared/constants/general';
 import { CandidateSearchService } from 'src/app/modules/admin/talent-acquisition/candidate-search/services/candidate-search.service';
@@ -49,7 +49,7 @@ export class CandidatesListV2Component implements OnInit {
 	searchBarForm: FormGroup = new FormGroup({});
 	websiteSettings!: WebsiteSettings;
 	isCandidateSearch = false;
-	numberOfSelectedCards = LIMIT_10;
+	numberOfSelectedCards = DEFAULT_LIST_LIMIT;
 	searchInputValue = '';
 	JOB_POST_GENERAL = JOB_POST_GENERAL;
 	isConvertedMonthlySalaryShown = false;
@@ -67,7 +67,7 @@ export class CandidatesListV2Component implements OnInit {
 
 	ngOnInit(): void {
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
-			this.numberOfSelectedCards = +(params.get('candidatesNumber') || LIMIT_10);
+			this.numberOfSelectedCards = +(params.get('candidatesNumber') || DEFAULT_LIST_LIMIT);
 			this.isConvertedMonthlySalaryShown = !!(
 				params.get('expected_monthly_salary_from') ||
 				params.get('expected_monthly_salary_to') ||
@@ -84,7 +84,7 @@ export class CandidatesListV2Component implements OnInit {
 
 	numberOfCardsUpdated(selectedNumber: number): void {
 		if (Number.isNaN(selectedNumber) || selectedNumber === undefined) {
-			selectedNumber = LIMIT_10;
+			selectedNumber = DEFAULT_LIST_LIMIT;
 		}
 		this.numberOfSelectedCards = selectedNumber;
 		this.filtersV2Service.submitSearch({ key: 'candidatesNumber', value: selectedNumber });

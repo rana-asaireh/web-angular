@@ -26,7 +26,7 @@ const routes: Routes = [
 		path: 'folders/folder/:id',
 		component: CandidateSearchV2Component,
 		canActivate: [FoldersListGuard],
-		data: { isFolderView: true },
+		data: { isFolderRelated: true, isShowCandidatesByDefault: true },
 	},
 	{ path: 'applicant-analysis/:jobId', component: ApplicantAnalysisComponent, canActivate: [ApplicantAnalysisGuard] },
 	{ path: 'application/:jobId', canActivate: [AccessGuard], component: StagesV2Component },
