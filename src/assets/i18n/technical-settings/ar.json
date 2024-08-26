@@ -1,6 +1,14 @@
 {
     "technical_settings": {
         "enable_onsite_offer_invitation": "تمكين دعوة التوقيع في الموقع",
+        "set_password" : "وضع كلمة المرور",
+        "change_email" :"تغيير البريد الالكتروني",
+        "user_email" : "البريد الالكتروني للمستخدم",
+        "technical_support_settings" : "اعدادات الدعم الفني",
+        "new_email" : "البريد الالكتروني الجديد",
+        "temprorary_password" : "كلمة المرور المؤقتة",
+        "email_changed_successfully" :"تم تغير البريد الالكتروني بنجاح",
+        "temporary_password_set_successfully" :"تم وضع كلمة المرور المؤقتة بنجاح",
         "hide_job_request_action":"إخفاء إجراء طلب الوظيفة",
         "form_builder_email_trigger" : "منشىء النموذج - مشغل البريد الإلكتروني",
         "picture_size" : "الحد الأقصى لحجم تحميل الصورة",

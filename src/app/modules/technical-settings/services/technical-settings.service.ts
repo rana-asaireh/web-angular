@@ -87,4 +87,11 @@ export class TechnicalSettingsService {
 				}),
 			);
 	}
+
+	changeUserEmail({ body }: { body: { email: string; new_email: string } }): Observable<{}> {
+		return this.http.post(apiPaths.technicalSupport.changeUserEmail, body);
+	}
+	setUserPassword({ body }: { body: { email: string; password: string } }): Observable<{}> {
+		return this.http.post(apiPaths.technicalSupport.setTemproraryPassword, body);
+	}
 }
