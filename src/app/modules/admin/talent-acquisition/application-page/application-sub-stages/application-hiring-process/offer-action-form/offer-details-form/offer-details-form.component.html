@@ -74,7 +74,7 @@
 						<div class="border p-3 rounded">
 							<h6>{{ 'talent_acquisition.project_name' | translate }}</h6>
 							<span class="fs-14">
-								{{ offerInformation?.job_post?.basic_details?.org_structure?.name }}
+								{{ offerInformation?.job_post?.basic_details?.org_structure?.translations?.[LANGUAGE]?.name||offerInformation?.job_post?.basic_details?.org_structure?.name }}
 							</span>
 						</div>
 						<div class="border p-3 rounded">

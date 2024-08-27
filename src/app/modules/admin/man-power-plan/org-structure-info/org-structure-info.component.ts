@@ -25,6 +25,7 @@ export class OrgStructureInfoComponent implements OnChanges {
 	lastOrgUnit?: string;
 	modalSchema!: ModalWrapper;
 	activeModal?: NgbModalRef;
+	currentUserLanguage = '';
 	constructor(public translateService: TranslateService, private modal: NgbModal) {}
 
 	ngOnChanges(change: SimpleChanges): void {
@@ -78,10 +79,11 @@ export class OrgStructureInfoComponent implements OnChanges {
 	}
 
 	openOrgModal(): void {
+		const orgStructure = this.jobPost?.basic_details?.org_structure;
 		this.modalSchema = {
 			isSubmitButtonShown: false,
 			title: this.translateService.instant('man_power_plan.org_structure_name_details', {
-				orgStructureName: this.jobPost?.basic_details?.org_structure?.name,
+				orgStructureName: orgStructure?.translations?.[this.lang]?.name || orgStructure?.name,
 			}),
 			closeLabel: 'others.close',
 		};

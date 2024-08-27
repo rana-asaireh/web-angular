@@ -1,6 +1,9 @@
 <div class="d-flex flex-column fs-16 mb-2 text-left" *ngIf="jobPost?.basic_details?.org_structure?.name">
 	<span class="text-primary font-weight-bold">{{ 'man_power_plan.org_structure' | translate }}</span>
-	<span class="heading-color">{{ jobPost?.basic_details?.org_structure?.name }}</span>
+	<span
+		class="heading-color"
+		>{{ jobPost?.basic_details?.org_structure?.translations?.[lang]?.name|| jobPost?.basic_details?.org_structure?.name }}</span
+	>
 </div>
 <div
 	class="d-flex flex-column heading-color fs-16 mb-2 text-left"
