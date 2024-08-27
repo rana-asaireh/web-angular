@@ -898,7 +898,7 @@ export class MainNavMenuService {
 			},
 			{
 				section: 'technical-support',
-				title: 'technical_settings.website_settings',
+				title: 'technical_settings.technical_support',
 				id: '21',
 				icon: 'ri-settings-6-fill',
 				children: [],

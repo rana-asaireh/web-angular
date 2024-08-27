@@ -1,5 +1,6 @@
 {
     "technical_settings": {
+        "technical_support" : "Technical Support",
         "enable_onsite_offer_invitation": "Enable On-Site Signature Invitation",
         "set_password" : "Set Password",
         "change_email" :"Change Email",

@@ -1,5 +1,6 @@
 {
     "technical_settings": {
+        "technical_support" : "الدعم الفني",
         "enable_onsite_offer_invitation": "تمكين دعوة التوقيع في الموقع",
         "set_password" : "وضع كلمة المرور",
         "change_email" :"تغيير البريد الالكتروني",
