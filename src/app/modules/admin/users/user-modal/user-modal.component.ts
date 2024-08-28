@@ -5,7 +5,7 @@ import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dro
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
 import { FormGroup, FormControl } from '@angular/forms';
 import { UsersService } from '../services/users.service';
 import { Role, User } from '@shared/models/user.model';
@@ -29,7 +29,8 @@ type actionType = 'edit' | 'create';
 	styleUrls: ['./user-modal.component.scss'],
 })
 export class UserModalComponent implements OnInit {
-	userId = '';
+	@Input() userId = '';
+	@Input() isGrantedUsersListType = false;
 	action: actionType = 'create';
 	loading = false;
 	errors: any = [];
@@ -131,8 +132,7 @@ export class UserModalComponent implements OnInit {
 		},
 	};
 	userData?: User;
-	isGrantedUsersListType = false;
-	delegateFormGroup: FormGroup = new FormGroup({});
+	delegateUserFormGroup: FormGroup = new FormGroup({});
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -282,7 +282,7 @@ export class UserModalComponent implements OnInit {
 			is_delegated,
 			...(is_delegated && {
 				granted_roles: this.userService.generateUserDelegationPayload({
-					delegateFormGroup: this.delegateFormGroup,
+					delegateUserFormGroup: this.delegateUserFormGroup,
 				}),
 			}),
 			[this.canReceiveApplicant.key]: this.form.getRawValue()[this.canReceiveApplicant.key],
@@ -293,13 +293,13 @@ export class UserModalComponent implements OnInit {
 	markAllAsTouched({ is_delegated }: { is_delegated: boolean }): void {
 		this.form.markAllAsTouched();
 		if (is_delegated) {
-			this.delegateFormGroup.markAllAsTouched();
+			this.delegateUserFormGroup.markAllAsTouched();
 		}
 	}
 
 	isValidForm({ is_delegated }: { is_delegated: boolean }): boolean {
 		const isUserFormValid = this.form.valid;
-		return is_delegated ? isUserFormValid : isUserFormValid && this.delegateFormGroup.valid;
+		return is_delegated ? isUserFormValid : isUserFormValid && this.delegateUserFormGroup.valid;
 	}
 
 	onSubmit(): void {

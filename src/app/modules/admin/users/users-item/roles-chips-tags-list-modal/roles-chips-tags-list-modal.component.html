@@ -16,9 +16,8 @@
 				[ngClass]="['text-primary', 'bg-primary-100', formattedRole.isClickable ? 'cursor-pointer' : '']"
 			>
 				<a
-					class="flex-grow-1"
+					class="flex-grow-1 text-truncate"
 					(click)="formattedRole.isClickable && viewRole({ roleId: formattedRole._id! })"
-					class="text-truncate"
 					[ngbTooltip]="formattedRole.label"
 				>
 					{{ formattedRole.label }}
@@ -33,33 +32,31 @@
 			</div>
 		</ng-template>
 		<ng-template #modalTemplate>
-			<div class="d-flex flex-wrap text-capitalize">
-				<div class="d-flex flex-grow-all-children flex-wrap row-gap-1 mx-n1">
-					<div class="col-auto tag-item text-center px-1" *ngFor="let formattedRole of formattedRoles">
-						<div
-							class="d-flex align-items-center justify-content-center h-100 rounded"
-							[ngClass]="[
-								'text-primary',
-								'bg-primary-100',
-								'px-2',
-								formattedRole.isClickable ? 'cursor-pointer' : ''
-							]"
+			<div class="d-flex flex-grow-all-children flex-wrap row-gap-1 mx-n1 text-capitalize">
+				<div class="col-auto tag-item text-center px-1" *ngFor="let formattedRole of formattedRoles">
+					<div
+						class="d-flex align-items-center justify-content-center h-100 rounded"
+						[ngClass]="[
+							'text-primary',
+							'bg-primary-100',
+							'px-2',
+							formattedRole.isClickable ? 'cursor-pointer' : ''
+						]"
+					>
+						<a
+							class="flex-grow-1"
+							(click)="formattedRole.isClickable && viewRole({ roleId: formattedRole._id! })"
 						>
-							<a
-								class="flex-grow-1"
-								(click)="formattedRole.isClickable && viewRole({ roleId: formattedRole._id! })"
-							>
-								{{ formattedRole.label }}
-							</a>
+							{{ formattedRole.label }}
+						</a>
 
-							<i
-								class="ri-question-fill cursor-pointer px-1"
-								[ngClass]="[formattedRole.icon]"
-								(click)="showFixedRoleDescription({ roleDescription: formattedRole.description! })"
-								*ngIf="formattedRole.icon && formattedRole.isShowIcon"
-							>
-							</i>
-						</div>
+						<i
+							class="ri-question-fill cursor-pointer px-1"
+							[ngClass]="[formattedRole.icon]"
+							(click)="showFixedRoleDescription({ roleDescription: formattedRole.description! })"
+							*ngIf="formattedRole.icon && formattedRole.isShowIcon"
+						>
+						</i>
 					</div>
 				</div>
 			</div>

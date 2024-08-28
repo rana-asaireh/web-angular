@@ -124,15 +124,19 @@ export class UsersService {
 		return this.http.put<User>(apiPaths.admin.users.updateDelegation.replace('{id}', userId), payload);
 	}
 
-	generateUserDelegationPayload({ delegateFormGroup }: { delegateFormGroup: FormGroup }): UserDelegationPayload {
-		const delegateFormGroupValue = delegateFormGroup.value;
-		const not_specified = !!delegateFormGroupValue.not_specified;
-		const delegatee = delegateFormGroupValue.delegatee;
+	generateUserDelegationPayload({
+		delegateUserFormGroup,
+	}: {
+		delegateUserFormGroup: FormGroup;
+	}): UserDelegationPayload {
+		const delegateUserFormGroupValue = delegateUserFormGroup.value;
+		const not_specified = !!delegateUserFormGroupValue.not_specified;
+		const delegatee = delegateUserFormGroupValue.delegatee;
 		return {
-			roles: delegateFormGroupValue.roles,
+			roles: delegateUserFormGroupValue.roles,
 			...(delegatee && { delegatee }),
-			delegation_from: yearMonthDay(delegateFormGroupValue.delegation_from),
-			...(!not_specified && { delegation_to: yearMonthDay(delegateFormGroupValue.delegation_to) }),
+			delegation_from: yearMonthDay(delegateUserFormGroupValue.delegation_from),
+			...(!not_specified && { delegation_to: yearMonthDay(delegateUserFormGroupValue.delegation_to) }),
 			not_specified,
 		};
 	}

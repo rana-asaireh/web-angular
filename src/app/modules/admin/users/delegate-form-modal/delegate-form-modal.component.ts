@@ -14,14 +14,14 @@ import { User } from '@shared/models/user.model';
 })
 export class DelegateFormModalComponent {
 	@Input() userData!: User;
+	@Input() isGrantedUsersListType = false;
 	modalSchema: ModalWrapper = {
 		title: 'settings.admin.edit_user_delegation',
 		submitLabel: 'others.update',
 		type: 'submit',
 	};
 	isLoading = false;
-	isGrantedUsersListType = false;
-	delegateFormGroup: FormGroup = new FormGroup({});
+	delegateUserFormGroup: FormGroup = new FormGroup({});
 
 	constructor(
 		private userService: UsersService,
@@ -31,8 +31,8 @@ export class DelegateFormModalComponent {
 	) {}
 
 	onSubmit(): void {
-		this.delegateFormGroup.markAllAsTouched();
-		if (!this.delegateFormGroup.valid) {
+		this.delegateUserFormGroup.markAllAsTouched();
+		if (!this.delegateUserFormGroup.valid) {
 			return;
 		}
 		this.isLoading = true;
@@ -40,7 +40,7 @@ export class DelegateFormModalComponent {
 			.updateUserDelegation({
 				userId: this.userData?._id,
 				payload: this.userService.generateUserDelegationPayload({
-					delegateFormGroup: this.delegateFormGroup,
+					delegateUserFormGroup: this.delegateUserFormGroup,
 				}),
 			})
 			.subscribe(

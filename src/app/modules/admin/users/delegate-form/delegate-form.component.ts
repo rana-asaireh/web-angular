@@ -6,6 +6,8 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { Subscription } from 'rxjs';
 import { UsersService } from '../services/users.service';
 import { User, UsersList } from '@shared/models/user.model';
+import { Option } from '@shared/components/form-inputs/input-base';
+import { generateDateObject } from '@shared/utilities/dates';
 
 @Component({
 	selector: 'hyr-delegate-form',
@@ -13,11 +15,11 @@ import { User, UsersList } from '@shared/models/user.model';
 	styleUrls: ['./delegate-form.component.scss'],
 })
 export class DelegateFormComponent implements OnInit, OnDestroy {
-	@Input() delegateFormGroup: FormGroup = new FormGroup({});
+	@Input() delegateUserFormGroup: FormGroup = new FormGroup({});
 	@Input() userFormGroup: FormGroup = new FormGroup({});
 	@Input() isGrantedUsersListType = false;
 	@Input() userData?: User;
-	@Input() rolesOptions?: { id: number; key: string; value: string }[];
+	@Input() rolesOptions?: Option[];
 	delegatee: DynamicInput = {
 		key: 'delegatee',
 		label: 'settings.admin.delegate_to',
@@ -26,7 +28,7 @@ export class DelegateFormComponent implements OnInit, OnDestroy {
 			exists: true,
 		},
 	};
-	delegatePeriodFrom: DynamicInput = {
+	delegationPeriodDateFrom: DynamicInput = {
 		key: 'delegation_from',
 		label: 'others.from',
 		type: INPUT_BUILDER_TYPES.DATE,
@@ -38,18 +40,7 @@ export class DelegateFormComponent implements OnInit, OnDestroy {
 			exists: true,
 		},
 	};
-	delegatePeriodTo: DynamicInput = {
-		key: 'delegation_to',
-		label: 'others.to',
-		type: INPUT_BUILDER_TYPES.DATE,
-		config: {
-			datepickerPosition: 'top-left',
-		},
-		validations: {
-			min_date: 'now',
-			exists: true,
-		},
-	};
+	delegationPeriodDateTo!: DynamicInput;
 	delegateRole: DynamicInput = {
 		key: 'roles',
 		label: 'settings.admin.users.role',
@@ -61,7 +52,7 @@ export class DelegateFormComponent implements OnInit, OnDestroy {
 			exists: true,
 		},
 	};
-	notSpecified: DynamicInput = {
+	notSpecifiedCheckbox: DynamicInput = {
 		key: 'not_specified',
 		label: 'settings.admin.not_specified',
 		value: false,
@@ -73,7 +64,7 @@ export class DelegateFormComponent implements OnInit, OnDestroy {
 		},
 	};
 	currentUserLanguage = '';
-	rolesValueChangesSubScription?: Subscription;
+	rolesValueChangesSubscription?: Subscription;
 	roles: string[] = [];
 	notSpecifiedValue = false;
 
@@ -81,17 +72,35 @@ export class DelegateFormComponent implements OnInit, OnDestroy {
 
 	ngOnInit(): void {
 		this.generateFormValue();
+		this.generateDelegationPeriodDateTo();
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.getUsersList();
 		this.generateDelegateRoleOptions();
 		if (!this.isGrantedUsersListType) {
-			this.handleDelegateRoleWhenUserRoleChangeSubScription();
+			this.handleDelegateRoleWhenUserRoleChangeSubscription();
 		}
 	}
 
 	generateFormValue(): void {
 		this.roles = this.userData?.granted_roles?.roles?.map(({ _id }) => _id) || [];
 		this.notSpecifiedValue = !!this.userData?.granted_roles?.not_specified;
+	}
+
+	generateDelegationPeriodDateTo(): void {
+		this.delegationPeriodDateTo = {
+			key: 'delegation_to',
+			label: 'others.to',
+			type: INPUT_BUILDER_TYPES.DATE,
+			config: {
+				datepickerPosition: 'top-left',
+				isReadOnly: this.notSpecifiedValue,
+			},
+			validations: {
+				min_date: 'now',
+				min: generateDateObject(this.userData?.granted_roles?.delegation_from),
+				exists: !this.notSpecifiedValue,
+			},
+		};
 	}
 
 	getUsersList(event?: { data: { term: string } }): void {
@@ -117,21 +126,12 @@ export class DelegateFormComponent implements OnInit, OnDestroy {
 	}
 
 	notSpecifiedUpdated(): void {
-		this.notSpecifiedValue = this.delegateFormGroup.getRawValue()?.[this.notSpecified.key];
-		const delegatePeriodToControl = this.delegateFormGroup.controls?.[this.delegatePeriodTo.key];
+		this.notSpecifiedValue = this.delegateUserFormGroup.getRawValue()?.[this.notSpecifiedCheckbox.key];
+		const delegationPeriodDateToControl = this.delegateUserFormGroup.controls?.[this.delegationPeriodDateTo.key];
 		if (this.notSpecifiedValue) {
-			delegatePeriodToControl.disable();
-			delegatePeriodToControl.reset();
-		} else {
-			delegatePeriodToControl.enable();
+			delegationPeriodDateToControl.reset();
 		}
-		this.delegatePeriodTo = {
-			...this.delegatePeriodTo,
-			validations: {
-				...this.delegatePeriodTo.validations,
-				exists: !this.notSpecifiedValue,
-			},
-		};
+		this.generateDelegationPeriodDateTo();
 	}
 
 	generateDelegateRoleOptions(): void {
@@ -142,8 +142,8 @@ export class DelegateFormComponent implements OnInit, OnDestroy {
 			})) || [];
 	}
 
-	handleDelegateRoleWhenUserRoleChangeSubScription(): void {
-		this.rolesValueChangesSubScription = this.userFormGroup
+	handleDelegateRoleWhenUserRoleChangeSubscription(): void {
+		this.rolesValueChangesSubscription = this.userFormGroup
 			.get('roles')
 			?.valueChanges?.subscribe((userRolesValue: string[]) => {
 				this.generateDelegateRoleOptionsWhenUserRoleChanged({ userRolesValue });
@@ -152,10 +152,10 @@ export class DelegateFormComponent implements OnInit, OnDestroy {
 	}
 
 	checkDelegateRoleValueWhenUserRoleChanged({ userRolesValue }: { userRolesValue: string[] }): void {
-		const filterdDelegateRoleValue = this.delegateFormGroup
+		const filteredDelegateRoleValue = this.delegateUserFormGroup
 			?.getRawValue()
 			?.roles?.filter((role: string) => userRolesValue?.includes(role));
-		this.delegateFormGroup?.patchValue({ roles: filterdDelegateRoleValue });
+		this.delegateUserFormGroup?.patchValue({ roles: filteredDelegateRoleValue });
 	}
 
 	generateDelegateRoleOptionsWhenUserRoleChanged({ userRolesValue }: { userRolesValue: string[] }): void {
@@ -173,16 +173,13 @@ export class DelegateFormComponent implements OnInit, OnDestroy {
 	}
 
 	delegatePeriodFromChange({ dateValue }: { dateValue: any }): void {
-		this.delegatePeriodTo = {
-			...this.delegatePeriodTo,
-			validations: {
-				...this.delegatePeriodTo.validations,
-				min: dateValue,
-			},
+		this.delegationPeriodDateTo.validations = {
+			...this.delegationPeriodDateTo.validations,
+			min: dateValue,
 		};
 	}
 
 	ngOnDestroy(): void {
-		this.rolesValueChangesSubScription?.unsubscribe();
+		this.rolesValueChangesSubscription?.unsubscribe();
 	}
 }
