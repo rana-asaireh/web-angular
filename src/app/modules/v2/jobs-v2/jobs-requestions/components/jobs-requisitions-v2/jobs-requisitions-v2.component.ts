@@ -92,6 +92,7 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 	ngOnInit(): void {
 		this.form.addControl('jobRequisitionType', this.inputsGenerator.generateFormControl(this.jobRequisitionType));
 		this.form.addControl('posts', this.postsFormGroup);
+		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
 			this.queryParams = this.activatedRoute.snapshot.queryParams;
 			this.selectedOrgStructId = this.queryParams?.org;
@@ -109,7 +110,6 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 		});
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.initRoles();
-		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 	}
 
 	checkPermissions(): void {
@@ -210,7 +210,7 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 				return {
 					id: index,
 					key: value._id,
-					value: value.name,
+					value: value?.translations?.[this.currentUserLanguage]?.name || value.name,
 				};
 			}),
 			value: this.selectedOrgStructId || null,

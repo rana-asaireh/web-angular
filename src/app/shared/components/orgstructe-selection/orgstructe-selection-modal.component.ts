@@ -7,6 +7,7 @@ import { OrgStructure, OrgStructureDocs } from '@shared/models/org-structure';
 import { OrgStructureService } from 'src/app/modules/admin/org-structure/service/org-structure.service';
 import { Dropdown } from '../form-inputs/components/dropdown/dropdown';
 import { InputsGeneratorService } from '../form-inputs/services/inputs-generator.service';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-orgstructe-selection-modal',
@@ -25,14 +26,17 @@ export class OrgStructeSelectionModalComponent implements OnInit {
 		closeLabel: 'others.cancel',
 		isHeaderWithBorder: true,
 	};
+	currentUserLanguage = '';
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		public modal: NgbActiveModal,
 		private orgStructureService: OrgStructureService,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
+		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.isLoading = true;
 		this.orgStructureService
 			.getCurrentUserOrgStructures({ populate: false })
@@ -47,7 +51,7 @@ export class OrgStructeSelectionModalComponent implements OnInit {
 							return {
 								id: index,
 								key: value._id,
-								value: value.name,
+								value: value.translations?.[this.currentUserLanguage].name || value.name,
 							};
 						}) || [],
 					validation: {

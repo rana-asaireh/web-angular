@@ -295,7 +295,7 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 						return {
 							_id: orgStructure._id,
 							label: orgStructure.name,
-							option: orgStructure.name,
+							option: orgStructure.translations?.[this.userLanguage]?.name || orgStructure.name,
 						};
 					});
 					this.loadDataOnScroll({
