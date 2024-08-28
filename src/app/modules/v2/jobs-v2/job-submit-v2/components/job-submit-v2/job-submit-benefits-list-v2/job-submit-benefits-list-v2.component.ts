@@ -1,6 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { Item, List } from '@shared/models/dropdown-values.model';
-import { DROPDOWN_VALUES_SECTION_TYPES, UNLIMITED } from '@shared/constants/inputs';
+import { DROPDOWN_VALUES_SECTION_TYPES, UNLIMITED_LIST_LIMIT } from '@shared/constants/inputs';
 import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { apiPaths } from '@shared/api-paths';
@@ -42,7 +42,7 @@ export class JobSubmitBenefitsListV2Component implements OnInit {
 				apiPaths.admin.dropdownValues.benefits,
 				{
 					name: term,
-					limit: UNLIMITED,
+					limit: UNLIMITED_LIST_LIMIT,
 				},
 				DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
 			)
