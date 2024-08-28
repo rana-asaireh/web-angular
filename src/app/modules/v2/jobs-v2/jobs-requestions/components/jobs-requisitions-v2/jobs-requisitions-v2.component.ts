@@ -158,7 +158,8 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 							this.currentOrgStructureOption = {
 								id: -1,
 								key: orgStructure._id,
-								value: orgStructure.name,
+								value:
+									orgStructure?.translations?.[this.currentUserLanguage]?.name || orgStructure.name,
 							};
 							this.initUserOrgStructuresDropdown();
 						},

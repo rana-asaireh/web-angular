@@ -5,7 +5,7 @@
 				{{ jobItem?.job_post?.translations?.[language]?.title || jobItem?.job_post?.basic_details?.title }}
 			</h6>
 			<p class="text-primary font-weight-bold mb-0">
-				{{ jobItem?.job_post?.basic_details?.org_structure?.name }}
+				{{jobItem?.job_post?.basic_details?.org_structure?.translations?.[language]?.name || jobItem?.job_post?.basic_details?.org_structure?.name }}
 			</p>
 			<span class="fs-14">
 				{{ jobItem.job_post.extra_details.job_city | joinArray

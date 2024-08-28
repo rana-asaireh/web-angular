@@ -61,7 +61,7 @@
 						}}</span>
 
 						<p class="pt-1 text-color">
-							{{ jobItem?.job_post?.basic_details?.org_structure?.name }}
+							{{ jobItem?.job_post?.basic_details?.org_structure?.translations?.[currentLang]?.name ||jobItem?.job_post?.basic_details?.org_structure?.name }}
 						</p>
 					</div>
 					<div

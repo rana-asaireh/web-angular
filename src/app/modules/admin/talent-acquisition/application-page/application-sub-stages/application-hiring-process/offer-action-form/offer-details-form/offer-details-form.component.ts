@@ -1174,9 +1174,10 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			},
 			{
 				name: '${Company_Name}',
-				value: this.jobPost.basic_details.org_structure?.name
-					? this.jobPost.basic_details.org_structure?.name
-					: '${Company_Name}',
+				value:
+					this.jobPost?.basic_details?.org_structure.translations?.[this.LANGUAGE]?.name ||
+					this.jobPost?.basic_details?.org_structure?.name ||
+					'${Company_Name}',
 			},
 			{ name: '${Applicant_Name}', value: this.application?.jobseeker?.full_name },
 			{

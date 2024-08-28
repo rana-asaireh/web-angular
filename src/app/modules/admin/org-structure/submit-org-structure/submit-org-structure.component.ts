@@ -24,6 +24,7 @@ export class SubmitOrgStructureComponent implements OnInit {
 		final_approvers: [],
 		_id: '',
 		logo: { logo: '', translations: {} },
+		translations: { AR: { name: '' }, EN: { name: '' } },
 	};
 	selectedLanguage = '';
 	constructor(

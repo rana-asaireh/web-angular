@@ -119,6 +119,8 @@ export class UserModalComponent implements OnInit {
 	};
 	modalSchema!: ModalWrapper;
 	isSiteManager = false;
+	currentLanguage = '';
+
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		public translateService: TranslateService,
@@ -132,6 +134,7 @@ export class UserModalComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
+		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.action = this.userId ? 'edit' : 'create';
 		this.isSiteManager = this.currentUserService.isSiteManager();
 		this.loadData(this.userId || undefined);
@@ -228,7 +231,7 @@ export class UserModalComponent implements OnInit {
 			return {
 				id: index,
 				key: orgStructure._id,
-				value: orgStructure.name,
+				value: orgStructure.translations?.[this.currentLanguage]?.name || orgStructure.name,
 			};
 		});
 	}
@@ -252,7 +255,7 @@ export class UserModalComponent implements OnInit {
 				this.orgStructures.options?.push({
 					id: this.orgStructures.options.length + 1,
 					key: orgStructure._id,
-					value: orgStructure.name,
+					value: orgStructure.translations?.[this.currentLanguage]?.name || orgStructure.name,
 				});
 			}
 		});

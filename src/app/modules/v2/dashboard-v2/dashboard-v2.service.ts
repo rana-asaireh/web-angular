@@ -192,7 +192,9 @@ export class DashboardV2Service {
 				city: data._source.extra_details?.job_city
 					?.map((city: DropdownItem) => city.translations?.[currentLang]?.job_post)
 					?.join(','),
-				org_structure: data._source.basic_details.org_structure?.name,
+				org_structure:
+					data._source.basic_details.org_structure?.translations?.[currentLang]?.name ||
+					data._source.basic_details?.org_structure?.name,
 				number_of_vacancies: numberOfVacancies,
 				number_of_open_vacancies: Math.max(0, numberOfVacancies - data._source.closed_vacancies),
 				salary_range:

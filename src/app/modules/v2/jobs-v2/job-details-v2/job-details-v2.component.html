@@ -384,7 +384,9 @@
 		<hyr-primary-card-wrapper [showHeader]="false" id="orgStructure">
 			<ng-template #itemTemplate>
 				<div class="font-weight-bolder mb-2">{{ 'talent_acquisition.org_structure' | translate }}</div>
-				<div class="text-color mb-3">{{ jobDetails?.basic_details?.org_structure?.name }}</div>
+				<div class="text-color mb-3">
+					{{jobDetails?.basic_details?.org_structure?.translations?.[currentUserLanguage]?.name || jobDetails?.basic_details?.org_structure?.name }}
+				</div>
 				<hyr-secondary-stepper [steps]="stepperOrgStructureLevelsData"></hyr-secondary-stepper>
 			</ng-template>
 		</hyr-primary-card-wrapper>

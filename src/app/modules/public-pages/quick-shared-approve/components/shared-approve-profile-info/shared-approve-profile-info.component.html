@@ -33,7 +33,7 @@
 							class="mt-1 mb-2 text-color"
 							*ngIf="jobApplication?.job_post?.basic_details?.org_structure?.name"
 						>
-							{{ jobApplication?.job_post?.basic_details?.org_structure?.name }}
+							{{ jobApplication?.job_post?.basic_details?.org_structure?.translations?.[currentLang]?.name|| jobApplication?.job_post?.basic_details?.org_structure?.name }}
 						</p>
 						<div
 							class="d-flex flex-column heading-color fs-16 text-left mb-2"

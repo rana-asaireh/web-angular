@@ -25,7 +25,7 @@
 				}}
 			</div>
 			<div class="text-capitalize fs-14 mb-1 text-truncate-sm-one-line">
-				{{ sharedJob.job_post.basic_details.org_structure.name }}
+				{{ sharedJob.job_post.basic_details.org_structure?.translations?.[currentUserLanguage]?.name ||sharedJob.job_post.basic_details.org_structure.name }}
 			</div>
 			<div
 				[ngbTooltip]="sharedJob.job_post.extra_details.job_country.job_post"

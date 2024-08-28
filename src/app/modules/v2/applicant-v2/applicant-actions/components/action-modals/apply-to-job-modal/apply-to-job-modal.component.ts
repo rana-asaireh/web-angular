@@ -7,6 +7,7 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-apply-to-job-modal',
@@ -20,6 +21,7 @@ export class ApplyToJobModalComponent implements OnInit {
 	@Output() appliedToJob = new EventEmitter<any>();
 	@Output() closeModal = new EventEmitter<any>();
 	formGroup = new FormGroup({});
+	currentUserLanguage = '';
 	jobsList: InputBase<string> = new Dropdown({
 		key: 'jobsList',
 		label: 'candidate_search.select_job_key',
@@ -40,9 +42,11 @@ export class ApplyToJobModalComponent implements OnInit {
 		private inputsGenerator: InputsGeneratorService,
 		private candidateSearchService: CandidateSearchService,
 		private translateService: TranslateService,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
+		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.formGroup.addControl('jobsList', this.inputsGenerator.generateFormControl(this.jobsList));
 		this.getJobsList();
 	}
@@ -77,7 +81,9 @@ export class ApplyToJobModalComponent implements OnInit {
 				: '') +
 			(job.basic_details.org_structure?.name
 				? `${this.translateService.instant('candidate_search.org_name')}: ${
-						job.basic_details.org_structure?.name || ''
+						job.basic_details.org_structure?.translations?.[this.currentUserLanguage]?.name ||
+						job.basic_details.org_structure?.name ||
+						''
 				  }`
 				: '') +
 			'</div>'

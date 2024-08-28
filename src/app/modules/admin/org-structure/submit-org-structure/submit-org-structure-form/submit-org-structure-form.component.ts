@@ -14,6 +14,7 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { IMAGE_EXTENSIONS, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ModalComponent } from '@shared/components/modal/modal.component';
+import { OrgStructureFieldsTranslations } from '@shared/models/job-post.model';
 
 @Component({
 	selector: 'hyr-submit-org-structure-form',
@@ -33,7 +34,9 @@ export class SubmitOrgStructureFormComponent implements OnInit, OnChanges {
 		final_approvers: [],
 		_id: '',
 		logo: { logo: '', translations: {} },
+		translations: { AR: { name: '' }, EN: { name: '' } },
 	};
+	translationFields: OrgStructureFieldsTranslations = { AR: { name: '' }, EN: { name: '' } };
 	isUploading = false;
 	websiteSetting!: WebsiteSettings;
 
@@ -103,6 +106,7 @@ export class SubmitOrgStructureFormComponent implements OnInit, OnChanges {
 				]),
 			);
 			this.initializeUploadLogo();
+			this.formGroup.value.translations = this.orgItemDetails.translations;
 		}
 	}
 
@@ -134,6 +138,7 @@ export class SubmitOrgStructureFormComponent implements OnInit, OnChanges {
 			this.levels.patchValue(this.orgItemDetails.levels);
 		}
 		this.logoData = this.orgItemDetails.logo;
+		this.translationFields = this.orgItemDetails.translations || { AR: { name: '' }, EN: { name: '' } };
 		this.initializeUploadLogo(true);
 	}
 
@@ -231,13 +236,18 @@ export class SubmitOrgStructureFormComponent implements OnInit, OnChanges {
 	}
 
 	changeLanguage(language: string) {
+		this.modifyFormTranslationsOnLanguageChange({ language });
 		this.selectedLanguage = language;
-
 		this.logoUpload = {
 			...this.logoUpload,
 			answer: [this.logoData.translations?.[language]],
 		};
 		this.logoForm?.patchValue(this.logoData?.translations?.[language]);
+	}
+
+	modifyFormTranslationsOnLanguageChange({ language }: { language: string }): void {
+		this.translationFields[this.selectedLanguage].name = this.formGroup.value.name;
+		this.formGroup.controls.name.patchValue(this.translationFields?.[language]?.name);
 	}
 
 	updateLogo($event: any): void {

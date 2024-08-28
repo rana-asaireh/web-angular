@@ -1322,7 +1322,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			const deletedTag = orgStructure.deleted ? ' - ' + this.translateService.instant('others.deleted') : '';
 			return {
 				key: orgStructure._id,
-				value: orgStructure.name + deletedTag,
+				value: (orgStructure.translations?.[this.language]?.name || orgStructure.name) + deletedTag,
 				id: index,
 			};
 		});
@@ -1545,7 +1545,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 						this.orgStructure.options?.unshift({
 							id: -1,
 							key: orgStructure._id,
-							value: orgStructure.name,
+							value: orgStructure.translations?.[this.language]?.name || orgStructure.name,
 						});
 						this.assignTemplateOrgStructure(template);
 					});
@@ -1861,7 +1861,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					return {
 						id: index,
 						key: orgStructure._id,
-						value: orgStructure.name,
+						value: orgStructure.translations?.[this.language]?.name || orgStructure.name,
 					};
 				},
 			);
@@ -3449,7 +3449,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					return {
 						id: index,
 						key: orgStructure._id,
-						value: orgStructure.name,
+						value: orgStructure.translations?.[this.language]?.name || orgStructure.name,
 					};
 				});
 			});
@@ -3483,7 +3483,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					return {
 						id: index,
 						key: orgStructure._id,
-						value: orgStructure.name,
+						value: orgStructure.translations?.[this.language]?.name || orgStructure.name,
 					};
 				});
 			});
@@ -3498,7 +3498,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					.map(orgStructure => {
 						return {
 							_id: orgStructure._id,
-							option: orgStructure.name,
+							option: orgStructure.translations?.[this.language]?.name || orgStructure.name,
 						};
 					}),
 			};
