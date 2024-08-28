@@ -1,12 +1,11 @@
 import { Component, Input, OnDestroy, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
-import { Admin } from '@shared/models/admin.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Subscription } from 'rxjs';
 import { UsersService } from '../services/users.service';
-import { UsersList } from '@shared/models/user.model';
+import { User, UsersList } from '@shared/models/user.model';
 
 @Component({
 	selector: 'hyr-delegate-form',
@@ -15,16 +14,20 @@ import { UsersList } from '@shared/models/user.model';
 })
 export class DelegateFormComponent implements OnInit, OnDestroy {
 	@Input() delegateFormGroup: FormGroup = new FormGroup({});
+	@Input() userFormGroup: FormGroup = new FormGroup({});
 	@Input() isGrantedUsersListType = false;
-	@Input() userData?: Admin;
+	@Input() userData?: User;
 	@Input() rolesOptions?: { id: number; key: string; value: string }[];
-	delegateTo: DynamicInput = {
-		key: 'delegat_to',
+	delegatee: DynamicInput = {
+		key: 'delegatee',
 		label: 'settings.admin.delegate_to',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		validations: {
+			exists: true,
+		},
 	};
 	delegatePeriodFrom: DynamicInput = {
-		key: 'delegate_period_from',
+		key: 'delegation_from',
 		label: 'others.from',
 		type: INPUT_BUILDER_TYPES.DATE,
 		config: {
@@ -32,10 +35,11 @@ export class DelegateFormComponent implements OnInit, OnDestroy {
 		},
 		validations: {
 			min_date: 'now',
+			exists: true,
 		},
 	};
 	delegatePeriodTo: DynamicInput = {
-		key: 'delegate_period_to',
+		key: 'delegation_to',
 		label: 'others.to',
 		type: INPUT_BUILDER_TYPES.DATE,
 		config: {
@@ -43,18 +47,22 @@ export class DelegateFormComponent implements OnInit, OnDestroy {
 		},
 		validations: {
 			min_date: 'now',
+			exists: true,
 		},
 	};
 	delegateRole: DynamicInput = {
-		key: 'delegate_role',
+		key: 'roles',
 		label: 'settings.admin.users.role',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		config: {
 			multiple: true,
 		},
+		validations: {
+			exists: true,
+		},
 	};
 	notSpecified: DynamicInput = {
-		key: 'not_specified ',
+		key: 'not_specified',
 		label: 'settings.admin.not_specified',
 		value: false,
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
@@ -66,51 +74,64 @@ export class DelegateFormComponent implements OnInit, OnDestroy {
 	};
 	currentUserLanguage = '';
 	rolesValueChangesSubScription?: Subscription;
+	roles: string[] = [];
+	notSpecifiedValue = false;
 
 	constructor(private currentUserService: CurrentUserService, private usersService: UsersService) {}
 
 	ngOnInit(): void {
+		this.generateFormValue();
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.getUsersList();
 		this.generateDelegateRoleOptions();
-
 		if (!this.isGrantedUsersListType) {
-			this.handelDelegateRoleWhenUserRoleChangeSubScription();
+			this.handleDelegateRoleWhenUserRoleChangeSubScription();
 		}
+	}
+
+	generateFormValue(): void {
+		this.roles = this.userData?.granted_roles?.roles?.map(({ _id }) => _id) || [];
+		this.notSpecifiedValue = !!this.userData?.granted_roles?.not_specified;
 	}
 
 	getUsersList(event?: { data: { term: string } }): void {
 		this.usersService.getUsersList({ status: 'all', name: event?.data?.term }).subscribe((usersList: UsersList) => {
-			this.generateDelegateToOptions({ usersList });
+			this.generateDelegateeOptions({ usersList });
 		});
 	}
 
-	generateDelegateToOptions({ usersList }: { usersList: UsersList }): void {
-		const options = usersList?.docs?.map(({ _id, full_name }) => {
-			return {
-				_id,
-				option: full_name || '',
-			};
-		});
-		this.delegateTo = {
-			...this.delegateTo,
-			options,
-			config: {
-				// TODO: fill currentOption
-				currentOption: [],
-			},
+	generateDelegateeOptions({ usersList }: { usersList: UsersList }): void {
+		const delegatee = this.userData?.granted_roles?.delegatee;
+		const filterdUsers = usersList.docs?.filter(({ _id }) => _id !== this.userData?._id);
+		const options =
+			filterdUsers?.map(({ _id, full_name }) => {
+				return {
+					_id,
+					option: full_name || '',
+				};
+			}) || [];
+		this.delegatee = {
+			...this.delegatee,
+			options: [...options, { _id: delegatee?._id || '', option: delegatee?.full_name || '' }],
 		};
 	}
 
 	notSpecifiedUpdated(): void {
-		const notSpecifiedValue = this.delegateFormGroup.getRawValue()?.[this.notSpecified.key];
+		this.notSpecifiedValue = this.delegateFormGroup.getRawValue()?.[this.notSpecified.key];
 		const delegatePeriodToControl = this.delegateFormGroup.controls?.[this.delegatePeriodTo.key];
-		if (notSpecifiedValue) {
+		if (this.notSpecifiedValue) {
 			delegatePeriodToControl.disable();
 			delegatePeriodToControl.reset();
 		} else {
 			delegatePeriodToControl.enable();
 		}
+		this.delegatePeriodTo = {
+			...this.delegatePeriodTo,
+			validations: {
+				...this.delegatePeriodTo.validations,
+				exists: !this.notSpecifiedValue,
+			},
+		};
 	}
 
 	generateDelegateRoleOptions(): void {
@@ -121,8 +142,8 @@ export class DelegateFormComponent implements OnInit, OnDestroy {
 			})) || [];
 	}
 
-	handelDelegateRoleWhenUserRoleChangeSubScription(): void {
-		this.rolesValueChangesSubScription = this.delegateFormGroup
+	handleDelegateRoleWhenUserRoleChangeSubScription(): void {
+		this.rolesValueChangesSubScription = this.userFormGroup
 			.get('roles')
 			?.valueChanges?.subscribe((userRolesValue: string[]) => {
 				this.generateDelegateRoleOptionsWhenUserRoleChanged({ userRolesValue });
@@ -133,8 +154,8 @@ export class DelegateFormComponent implements OnInit, OnDestroy {
 	checkDelegateRoleValueWhenUserRoleChanged({ userRolesValue }: { userRolesValue: string[] }): void {
 		const filterdDelegateRoleValue = this.delegateFormGroup
 			?.getRawValue()
-			?.delegate_role?.filter((role: string) => userRolesValue?.includes(role));
-		this.delegateFormGroup?.patchValue({ delegate_role: filterdDelegateRoleValue });
+			?.roles?.filter((role: string) => userRolesValue?.includes(role));
+		this.delegateFormGroup?.patchValue({ roles: filterdDelegateRoleValue });
 	}
 
 	generateDelegateRoleOptionsWhenUserRoleChanged({ userRolesValue }: { userRolesValue: string[] }): void {
@@ -148,6 +169,16 @@ export class DelegateFormComponent implements OnInit, OnDestroy {
 		this.delegateRole = {
 			...this.delegateRole,
 			options,
+		};
+	}
+
+	delegatePeriodFromChange({ dateValue }: { dateValue: any }): void {
+		this.delegatePeriodTo = {
+			...this.delegatePeriodTo,
+			validations: {
+				...this.delegatePeriodTo.validations,
+				min: dateValue,
+			},
 		};
 	}
 

@@ -28,8 +28,6 @@ export class WebsiteSettingsService {
 	) {}
 
 	getWebsiteSettings(): WebsiteSettings {
-		// TODO:to be removed
-		this.websiteSettings.delegation_feature = true;
 		return this.websiteSettings;
 	}
 

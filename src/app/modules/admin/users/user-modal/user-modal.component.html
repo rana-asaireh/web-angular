@@ -74,10 +74,11 @@
 								[inputData]="delegationFeature"
 							></hyr-dynamic-input-painter>
 						</div>
-						<div class="mt-3" *ngIf="form.getRawValue()?.is_delegate_to">
+						<div class="mt-3" *ngIf="form.getRawValue()?.is_delegated">
 							<hyr-delegate-form
 								[isGrantedUsersListType]="isGrantedUsersListType"
-								[delegateFormGroup]="form"
+								[delegateFormGroup]="delegateFormGroup"
+								[userFormGroup]="form"
 								[userData]="userData"
 								[rolesOptions]="roles.options"
 							></hyr-delegate-form>

@@ -60,6 +60,15 @@ export interface User {
 	employer_company?: EmployerCompany;
 	confirmation_date: Date;
 	consent_withdrawal_date?: Date;
+	is_delegated: boolean;
+	granted_roles?: GrantedRoles;
+}
+interface GrantedRoles {
+	roles: Role[];
+	delegatee: User;
+	delegation_from: string;
+	delegation_to: string;
+	not_specified: boolean;
 }
 export interface UsersList extends PaginatedResponse {
 	docs?: User[];
@@ -188,4 +197,12 @@ export interface SignupData {
 	password_confirmation: string;
 	national_id?: number;
 	confirmation_date: string;
+}
+
+export interface UserDelegationPayload {
+	roles: string[];
+	delegatee?: string;
+	delegation_from: string;
+	delegation_to?: string;
+	not_specified: boolean;
 }

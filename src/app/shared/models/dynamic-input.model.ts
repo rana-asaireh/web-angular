@@ -226,3 +226,9 @@ export interface SchemaConfig {
 	countryKey?: string;
 	checkAffectedFiltersToResetOnSubmit?: boolean;
 }
+
+export interface DateObjectFormat {
+	year: number;
+	month: number;
+	day: number;
+}

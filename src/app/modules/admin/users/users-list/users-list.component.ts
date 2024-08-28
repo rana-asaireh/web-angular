@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { UsersService } from '../services/users.service';
 import { UsersList, User, FilterStatusOptions } from '@shared/models/user.model';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { TranslateService } from '@ngx-translate/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -83,6 +83,7 @@ export class UsersListComponent implements OnInit {
 				name: this.route.snapshot.queryParams.term || '',
 				email: this.route.snapshot.queryParams.term || '',
 				...this.route.snapshot.queryParams,
+				...(this.isGrantedUsersListType && { is_delegated: true }),
 			})
 			.subscribe(
 				(res: UsersList) => {
@@ -102,22 +103,22 @@ export class UsersListComponent implements OnInit {
 	}
 
 	openUserModal(user?: User): void {
+		let modalReference!: NgbModalRef;
 		if (this.isGrantedUsersListType) {
-			const modalReference = this.modalService.open(DelegateFormModalComponent);
-			modalReference.componentInstance.isGrantedUsersListType = this.isGrantedUsersListType;
+			modalReference = this.modalService.open(DelegateFormModalComponent);
 			modalReference.componentInstance.userData = user;
 		} else {
-			const modalReference = this.modalService.open(UserModalComponent);
-			modalReference.componentInstance.isGrantedUsersListType = this.isGrantedUsersListType;
+			modalReference = this.modalService.open(UserModalComponent);
 			if (user) {
 				modalReference.componentInstance.userId = user._id;
 			}
-			modalReference.result.then(({ isOnSubmitSuccess }) => {
-				if (isOnSubmitSuccess) {
-					this.loadUsers();
-				}
-			});
 		}
+		modalReference.componentInstance.isGrantedUsersListType = this.isGrantedUsersListType;
+		modalReference.result.then(isOnSubmitSuccess => {
+			if (isOnSubmitSuccess) {
+				this.loadUsers();
+			}
+		});
 	}
 
 	deleteModal(user: User): void {

@@ -1,17 +1,23 @@
 <div class="d-flex flex-column row-gap-2">
 	<hyr-dynamic-input-painter
 		*ngIf="!isGrantedUsersListType"
-		[inputData]="delegateTo"
+		[inputData]="delegatee | DynamicInputSchemaFillAnswer: userData?.granted_roles?.delegatee?._id || ''"
 		[formGroup]="delegateFormGroup"
 		(dropDownSearch)="getUsersList($event)"
 	>
 	</hyr-dynamic-input-painter>
-	<hyr-dynamic-input-painter [inputData]="delegateRole" [formGroup]="delegateFormGroup"> </hyr-dynamic-input-painter>
+	<hyr-dynamic-input-painter
+		[inputData]="delegateRole | DynamicInputSchemaFillAnswer: roles"
+		[formGroup]="delegateFormGroup"
+	>
+	</hyr-dynamic-input-painter>
 	<div class="d-flex flex-column row-gap-1">
 		<div class="d-flex justify-content-between w-100">
 			<div>{{ 'settings.admin.delegate_period' | translate }}</div>
 			<hyr-dynamic-input-painter
-				[inputData]="notSpecified"
+				[inputData]="
+					notSpecified | DynamicInputSchemaFillAnswer: userData?.granted_roles?.not_specified || false
+				"
 				[formGroup]="delegateFormGroup"
 				(checkboxUpdated)="notSpecifiedUpdated()"
 			>
@@ -20,11 +26,22 @@
 		<div class="d-flex justify-content-between mx-n2">
 			<hyr-dynamic-input-painter
 				class="w-50 px-2"
-				[inputData]="delegatePeriodFrom"
+				[inputData]="
+					delegatePeriodFrom | DynamicInputSchemaFillAnswer: userData?.granted_roles?.delegation_from || ''
+				"
 				[formGroup]="delegateFormGroup"
+				(dateChanged)="delegatePeriodFromChange({ dateValue: $event.event.date })"
 			>
 			</hyr-dynamic-input-painter>
-			<hyr-dynamic-input-painter class="w-50 px-2" [inputData]="delegatePeriodTo" [formGroup]="delegateFormGroup">
+			<hyr-dynamic-input-painter
+				class="w-50 px-2"
+				[inputData]="
+					delegatePeriodTo
+						| DynamicInputSchemaFillAnswer
+							: (!notSpecifiedValue ? userData?.granted_roles?.delegation_to || '' : '')
+				"
+				[formGroup]="delegateFormGroup"
+			>
 			</hyr-dynamic-input-painter>
 		</div>
 	</div>

@@ -21,7 +21,6 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
-import { Admin } from '@shared/models/admin.model';
 type actionType = 'edit' | 'create';
 
 @Component({
@@ -121,7 +120,7 @@ export class UserModalComponent implements OnInit {
 	modalSchema!: ModalWrapper;
 	isSiteManager = false;
 	delegationFeature: DynamicInput = {
-		key: 'is_delegate_to',
+		key: 'is_delegated',
 		label: 'settings.admin.delegate',
 		value: false,
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
@@ -131,8 +130,9 @@ export class UserModalComponent implements OnInit {
 			switchSize: 'sm',
 		},
 	};
-	userData?: Admin;
+	userData?: User;
 	isGrantedUsersListType = false;
+	delegateFormGroup: FormGroup = new FormGroup({});
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -274,39 +274,72 @@ export class UserModalComponent implements OnInit {
 		});
 	}
 
-	onSubmit(): void {
+	generateFormData(): void {
+		const userFormValue = this.form.value;
+		const is_delegated = !!userFormValue.is_delegated;
+		this.formData = {
+			...userFormValue,
+			is_delegated,
+			...(is_delegated && {
+				granted_roles: this.userService.generateUserDelegationPayload({
+					delegateFormGroup: this.delegateFormGroup,
+				}),
+			}),
+			[this.canReceiveApplicant.key]: this.form.getRawValue()[this.canReceiveApplicant.key],
+			[this.canRequestJob.key]: this.form.getRawValue()[this.canRequestJob.key],
+		};
+	}
+
+	markAllAsTouched({ is_delegated }: { is_delegated: boolean }): void {
 		this.form.markAllAsTouched();
-		if (this.form.valid) {
-			this.formData = {
-				...this.form.value,
-				[this.canReceiveApplicant.key]: this.form.getRawValue()[this.canReceiveApplicant.key],
-				[this.canRequestJob.key]: this.form.getRawValue()[this.canRequestJob.key],
-			};
-			if (this.action === 'create') {
-				this.loading = true;
-				this.userService.createUser(this.formData).subscribe(
-					() => {
-						this.onSubmitSuccess({ message: 'settings.admin.users.create.user_created_success' });
-					},
-					() => {
-						this.loading = false;
-					},
-				);
-			} else if (this.action === 'edit') {
-				this.loading = true;
-				this.userService.updateUser(this.userId, this.formData).subscribe(
-					(result: User) => {
-						this.onSubmitSuccess({
-							message: 'settings.admin.users.create.user_updated_success',
-						});
-						this.setUserData(result);
-					},
-					() => {
-						this.loading = false;
-					},
-				);
-			}
+		if (is_delegated) {
+			this.delegateFormGroup.markAllAsTouched();
 		}
+	}
+
+	isValidForm({ is_delegated }: { is_delegated: boolean }): boolean {
+		const isUserFormValid = this.form.valid;
+		return is_delegated ? isUserFormValid : isUserFormValid && this.delegateFormGroup.valid;
+	}
+
+	onSubmit(): void {
+		const { is_delegated } = this.form.value;
+		this.markAllAsTouched({ is_delegated });
+		if (!this.isValidForm({ is_delegated })) {
+			return;
+		}
+		this.generateFormData();
+		this.loading = true;
+		if (this.action === 'create') {
+			this.createUser();
+		} else if (this.action === 'edit') {
+			this.updateUser();
+		}
+	}
+
+	createUser(): void {
+		this.userService.createUser(this.formData).subscribe(
+			() => {
+				this.onSubmitSuccess({ message: 'settings.admin.users.create.user_created_success' });
+			},
+			() => {
+				this.loading = false;
+			},
+		);
+	}
+
+	updateUser(): void {
+		this.userService.updateUser(this.userId, this.formData).subscribe(
+			(result: User) => {
+				this.onSubmitSuccess({
+					message: 'settings.admin.users.create.user_updated_success',
+				});
+				this.setUserData(result);
+			},
+			() => {
+				this.loading = false;
+			},
+		);
 	}
 
 	onSubmitSuccess({ message }: { message: string }): void {

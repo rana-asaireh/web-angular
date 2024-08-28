@@ -1244,7 +1244,7 @@ export class SettingsFormComponent implements OnInit {
 	};
 
 	delegationFeature: DynamicInput = {
-		key: 'delegation_feature ',
+		key: 'delegation_feature',
 		label: 'technical_settings.delegation_feature',
 		value: false,
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,

@@ -5,6 +5,7 @@ import { apiPaths } from '@shared/api-paths';
 import {
 	FilterStatusOptions,
 	Role,
+	UserDelegationPayload,
 	User,
 	UserEventCalendar,
 	UserSchedule,
@@ -13,6 +14,8 @@ import {
 import { apiResponse } from '@shared/models/api-response';
 import { WorkExperience } from '@shared/models/work-experience.model';
 import { Admin } from '@shared/models/admin.model';
+import { FormGroup } from '@angular/forms';
+import { yearMonthDay } from '@shared/utilities/dates';
 
 @Injectable({
 	providedIn: 'root',
@@ -20,7 +23,7 @@ import { Admin } from '@shared/models/admin.model';
 export class UsersService {
 	constructor(private http: HttpClient) {}
 
-	getUsersList(params?: { [param: string]: number | string | string[] | undefined }): Observable<any> {
+	getUsersList(params?: { [param: string]: number | string | string[] | boolean | undefined }): Observable<any> {
 		if (params) {
 			Object.keys(params).forEach(param => {
 				if (params[param] === undefined || params[param] === null) {
@@ -115,5 +118,22 @@ export class UsersService {
 				sortedWorkExperiences?.[0]
 			)?.job || ''
 		);
+	}
+
+	updateUserDelegation({ userId, payload }: { userId: string; payload: UserDelegationPayload }): Observable<User> {
+		return this.http.put<User>(apiPaths.admin.users.updateDelegation.replace('{id}', userId), payload);
+	}
+
+	generateUserDelegationPayload({ delegateFormGroup }: { delegateFormGroup: FormGroup }): UserDelegationPayload {
+		const delegateFormGroupValue = delegateFormGroup.value;
+		const not_specified = !!delegateFormGroupValue.not_specified;
+		const delegatee = delegateFormGroupValue.delegatee;
+		return {
+			roles: delegateFormGroupValue.roles,
+			...(delegatee && { delegatee }),
+			delegation_from: yearMonthDay(delegateFormGroupValue.delegation_from),
+			...(!not_specified && { delegation_to: yearMonthDay(delegateFormGroupValue.delegation_to) }),
+			not_specified,
+		};
 	}
 }

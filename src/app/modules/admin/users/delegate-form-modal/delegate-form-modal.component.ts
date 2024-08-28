@@ -1,15 +1,19 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { Admin } from '@shared/models/admin.model';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
+import { UsersService } from '../services/users.service';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+import { TranslateService } from '@ngx-translate/core';
+import { User } from '@shared/models/user.model';
 
 @Component({
 	selector: 'hyr-delegate-form-modal',
 	templateUrl: './delegate-form-modal.component.html',
 	styleUrls: ['./delegate-form-modal.component.scss'],
 })
-export class DelegateFormModalComponent implements OnInit {
-	@Input() userData?: Admin;
+export class DelegateFormModalComponent {
+	@Input() userData!: User;
 	modalSchema: ModalWrapper = {
 		title: 'settings.admin.edit_user_delegation',
 		submitLabel: 'others.update',
@@ -18,12 +22,42 @@ export class DelegateFormModalComponent implements OnInit {
 	isLoading = false;
 	isGrantedUsersListType = false;
 	delegateFormGroup: FormGroup = new FormGroup({});
-	//TODO: handle integration
-	constructor() {}
 
-	ngOnInit(): void {}
+	constructor(
+		private userService: UsersService,
+		private toastService: ToastService,
+		private activeModal: NgbActiveModal,
+		private translateService: TranslateService,
+	) {}
 
 	onSubmit(): void {
-		console.log(this.delegateFormGroup.getRawValue());
+		this.delegateFormGroup.markAllAsTouched();
+		if (!this.delegateFormGroup.valid) {
+			return;
+		}
+		this.isLoading = true;
+		this.userService
+			.updateUserDelegation({
+				userId: this.userData?._id,
+				payload: this.userService.generateUserDelegationPayload({
+					delegateFormGroup: this.delegateFormGroup,
+				}),
+			})
+			.subscribe(
+				() => {
+					this.onSubmitSuccess();
+				},
+				() => {
+					this.isLoading = false;
+				},
+			);
+	}
+
+	onSubmitSuccess(): void {
+		this.activeModal.close({ isOnSubmitSuccess: true });
+		this.toastService.show(this.translateService.instant('settings.admin.users.create.user_updated_success'), {
+			classname: 'bg-success text-light',
+		});
+		this.isLoading = false;
 	}
 }
