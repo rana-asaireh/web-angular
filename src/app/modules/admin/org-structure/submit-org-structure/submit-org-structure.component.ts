@@ -66,7 +66,6 @@ export class SubmitOrgStructureComponent implements OnInit {
 
 	submitOrgStructureForm(orgStructureFormData: any): void {
 		this.isLoading = true;
-
 		if (this.action === 'create') {
 			this.orgStructureService.create(orgStructureFormData).subscribe(
 				() => {

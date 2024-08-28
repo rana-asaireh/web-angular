@@ -122,7 +122,7 @@ export class SubmitOrgStructureFormComponent implements OnInit, OnChanges {
 	populateOrgStructureFormData(): void {
 		if (this.orgItemDetails.levels) {
 			this.formGroup = this.fb.group({
-				name: new FormControl(this.orgItemDetails.name),
+				name: new FormControl(this.orgItemDetails.translations?.[this.selectedLanguage]?.name),
 				orgLevelsCounter: this.inputsGenerator.generateFormControl(this.orgLevelsCounter),
 				levels: this.fb.array(
 					this.orgItemDetails.levels.map(() => {
@@ -138,7 +138,7 @@ export class SubmitOrgStructureFormComponent implements OnInit, OnChanges {
 			this.levels.patchValue(this.orgItemDetails.levels);
 		}
 		this.logoData = this.orgItemDetails.logo;
-		this.translationFields = this.orgItemDetails.translations || { AR: { name: '' }, EN: { name: '' } };
+		this.translationFields = this.orgItemDetails.translations;
 		this.initializeUploadLogo(true);
 	}
 
@@ -188,6 +188,7 @@ export class SubmitOrgStructureFormComponent implements OnInit, OnChanges {
 	}
 
 	submitForm(): void {
+		this.translationFields[this.selectedLanguage].name = this.formGroup?.value?.name;
 		this.formGroup.value.levels.map((level: any, index: number) => {
 			level.order = index + 1;
 			if (this.action === 'update') {
@@ -196,7 +197,7 @@ export class SubmitOrgStructureFormComponent implements OnInit, OnChanges {
 		});
 		this.formGroup.value.logo = this.logoData;
 		this.formGroup.value.main = false;
-		this.formSubmitted.emit(this.formGroup.value);
+		this.formSubmitted.emit({ ...this.formGroup.value, translations: this.translationFields });
 	}
 
 	initializeUploadLogo(patchValue: boolean = false): void {
@@ -246,6 +247,7 @@ export class SubmitOrgStructureFormComponent implements OnInit, OnChanges {
 	}
 
 	modifyFormTranslationsOnLanguageChange({ language }: { language: string }): void {
+		console.log(this.selectedLanguage);
 		this.translationFields[this.selectedLanguage].name = this.formGroup.value.name;
 		this.formGroup.controls.name.patchValue(this.translationFields?.[language]?.name);
 	}
