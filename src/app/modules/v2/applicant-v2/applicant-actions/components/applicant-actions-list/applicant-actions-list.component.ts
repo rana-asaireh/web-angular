@@ -245,7 +245,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 			},
 			{
 				key: APPLICANT_ACTIONS_KEYS.SHOW_PROFILE,
-				icon: 'ri-user-2-fill',
+				icon: 'ri-user-fill',
 				type: 'custom',
 				action: () => {
 					window.open(
@@ -254,7 +254,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 						}`,
 					);
 				},
-				label: 'candidate_search.show_profile_key',
+				label: 'talent_acquisition.view_profile',
 				isAllowed: this.isAllowedCheck[APPLICANT_ACTIONS_KEYS.SHOW_PROFILE](),
 			},
 			{
@@ -277,8 +277,8 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 			},
 			{
 				key: APPLICANT_ACTIONS_KEYS.SHOW_APPLICANT_CV,
-				icon: 'ri-attachment-2',
-				label: 'talent_acquisition.view_cv',
+				icon: 'ri-file-text-fill',
+				label: 'man_power_plan.view_cv',
 				actionName: 'showCV',
 				type: 'link',
 				isAllowed: this.isAllowedCheck[APPLICANT_ACTIONS_KEYS.SHOW_APPLICANT_CV](),
@@ -371,22 +371,22 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 			},
 			{
 				key: APPLICANT_ACTIONS_KEYS.SHOW_JOB_DETAILS,
-				icon: 'ri-article-line',
+				icon: 'ri-briefcase-4-fill',
 				type: 'custom',
 				action: () => {
 					window.open(`${getAlpha()}/admin/man-power-plan/job-details/${this.applicantData.job_post._id}`);
 				},
-				label: 'candidate_search.show_job_details',
+				label: 'talent_acquisition.view_job_details',
 				isAllowed: this.isAllowedCheck[APPLICANT_ACTIONS_KEYS.SHOW_JOB_DETAILS](),
 			},
 			{
 				key: APPLICANT_ACTIONS_KEYS.SHOW_EVALUATION_FORMS,
-				icon: 'ri-file-text-line',
+				icon: 'ri-file-2-fill',
 				type: 'custom',
 				action: () => {
 					this.openEvaluationFormsModal();
 				},
-				label: 'talent_acquisition.show_evaluation_form',
+				label: 'talent_acquisition.view_evaluation_forms',
 				isAllowed: this.isAllowedCheck[APPLICANT_ACTIONS_KEYS.SHOW_EVALUATION_FORMS](),
 			},
 		];
