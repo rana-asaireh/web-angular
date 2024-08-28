@@ -18,14 +18,16 @@ import { LANGUAGE, META_TAGS_NAMES } from '@shared/constants/website-settings';
 export class WebsiteSettingsService {
 	hiddenFields: string[] = [];
 	private websiteSettings!: WebsiteSettings;
-
+	currentUserLanguage = '';
 	constructor(
 		private http: HttpClient,
 		private metaService: MetaService,
 		private titleService: Title,
 		private themeService: ThemeService,
 		private currentUserService: CurrentUserService,
-	) {}
+	) {
+		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
+	}
 
 	getWebsiteSettings(): WebsiteSettings {
 		return this.websiteSettings;
@@ -44,6 +46,10 @@ export class WebsiteSettingsService {
 							upperCase(this.currentUserService.getCurrentLanguage())
 						].name;
 				}
+				data.company_name =
+					data.tranlations[this.currentUserLanguage].company_name ||
+					data.tranlations[LANGUAGE.EN.toUpperCase()].company_name ||
+					data.tranlations[LANGUAGE.AR.toUpperCase()].company_name;
 				this.hiddenFields = data.hidden_fields;
 				data.default_currency = data?.default_currency.abbreviation || data?.default_currency || '';
 				this.updateTheme({

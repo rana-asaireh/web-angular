@@ -149,7 +149,12 @@ export interface WebsiteSettings {
 	hide_job_request_action: boolean;
 	registration_form_categories_enabled: boolean;
 	webex_settings: ActiveService;
+	translations: WebsiteSettingsTranslationsFields;
 }
+
+export type WebsiteSettingsTranslationsFields = {
+	[key in string]: { company_name: string };
+};
 
 export interface WebsiteSettingsDefaultValues {
 	_id: string;
