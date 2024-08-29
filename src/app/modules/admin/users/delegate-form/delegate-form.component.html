@@ -31,17 +31,17 @@
 						| DynamicInputSchemaFillAnswer: userData?.granted_roles?.delegation_from || ''
 				"
 				[formGroup]="delegateUserFormGroup"
-				(dateChanged)="delegatePeriodFromChange({ dateValue: $event.event.date })"
+				(dateChanged)="delegatePeriodDateFromChange({ dateValue: $event.event.date })"
 			>
 			</hyr-dynamic-input-painter>
 			<hyr-dynamic-input-painter
 				class="w-50 px-2"
 				[inputData]="
 					delegationPeriodDateTo
-						| DynamicInputSchemaFillAnswer
-							: (!notSpecifiedValue ? userData?.granted_roles?.delegation_to || '' : '')
+						| DynamicInputSchemaFillAnswer: (!notSpecifiedValue ? delegationPeriodDateToValue || '' : '')
 				"
 				[formGroup]="delegateUserFormGroup"
+				(dateChanged)="delegatePeriodDateToChange({ dateValue: $event.event.date })"
 			>
 			</hyr-dynamic-input-painter>
 		</div>

@@ -299,7 +299,7 @@ export class UserModalComponent implements OnInit {
 
 	isValidForm({ is_delegated }: { is_delegated: boolean }): boolean {
 		const isUserFormValid = this.form.valid;
-		return is_delegated ? isUserFormValid : isUserFormValid && this.delegateUserFormGroup.valid;
+		return is_delegated ? isUserFormValid && this.delegateUserFormGroup.valid : isUserFormValid;
 	}
 
 	onSubmit(): void {
