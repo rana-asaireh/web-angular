@@ -37,6 +37,7 @@ export class TechnicalSupportSettingsComponent implements OnInit {
 		validations: { min: 9, exists: true },
 	};
 	keyReference = -1;
+
 	constructor(
 		private technicalSettingsService: TechnicalSettingsService,
 		private toastService: ToastService,
