@@ -2015,7 +2015,7 @@ export class SettingsFormComponent implements OnInit {
 				webex_client_id: this.formGroup.value.webex_client_id,
 				webex_client_secret: this.formGroup.value.webex_client_secret,
 				webex_scope: this.formGroup.value.webex_scope,
-				tranlations: {
+				translations: {
 					[LANGUAGE.AR.toUpperCase()]: { company_name: this.formGroup.value.company_name_ar },
 					[LANGUAGE.EN.toUpperCase()]: { company_name: this.formGroup.value.company_name_en },
 				},

@@ -47,9 +47,9 @@ export class WebsiteSettingsService {
 						].name;
 				}
 				data.company_name =
-					data.tranlations?.[this.currentUserLanguage]?.company_name ||
-					data.tranlations?.[LANGUAGE.EN.toUpperCase()]?.company_name ||
-					data.tranlations?.[LANGUAGE.AR.toUpperCase()]?.company_name;
+					data.translations?.[this.currentUserLanguage]?.company_name ||
+					data.translations?.[LANGUAGE.EN.toUpperCase()]?.company_name ||
+					data.translations?.[LANGUAGE.AR.toUpperCase()]?.company_name;
 				this.hiddenFields = data.hidden_fields;
 				data.default_currency = data?.default_currency.abbreviation || data?.default_currency || '';
 				this.updateTheme({
