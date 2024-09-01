@@ -202,13 +202,26 @@
 					</hyr-button>
 				</div>
 			</div>
-			<div class="row m-0">
+			<div
+				class="row m-0"
+				[dndDropzone]
+				[dndHorizontal]="true"
+				dndEffectAllowed="move"
+				(dndDrop)="onDrop($event, category.check_list)"
+			>
+				<div></div>
+				<div dndPlaceholderRef class="list-dnd-placeholder bg-body col-12 col-xl-6"></div>
 				<div
 					class="col-12 col-xl-6 d-flex flex-column p-3 flex-grow-auto"
 					*ngFor="let checkListItem of category.check_list; let itemIndex = index"
 				>
 					<div class="row align-items-start flex-grow-auto bg-primary-5 pt-3 px-3 m-0 rounded">
-						<div class="col-12 col-xxl-8 d-flex flex-column">
+						<div
+							class="col-12 col-xxl-8 d-flex flex-column"
+							dndEffectAllowed="move"
+							[dndDraggable]="checkListItem"
+							dndDraggingSourceClass="draggable"
+						>
 							<h6 class="fs-14 d-flex align-items-center mb-0 font-weight-bolder">
 								{{ checkListItem.name }}
 							</h6>

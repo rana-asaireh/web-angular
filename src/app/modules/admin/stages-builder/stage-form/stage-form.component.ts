@@ -844,4 +844,20 @@ export class StageFormComponent implements OnInit {
 			})
 			.join(this.translate.instant('others.comma_v3'));
 	}
+
+	onDrop(event: any, list?: any[]): void {
+		if (list && (event.dropEffect === 'copy' || event.dropEffect === 'move')) {
+			const itemToRemove = list.find(item => item._id === event.data._id);
+			itemToRemove.toBeDeleted = true;
+			if (typeof event.index === 'undefined') {
+				event.index = list.length;
+			}
+
+			list.splice(event.index - 1, 0, event.data);
+			list.splice(
+				list.find(item => item.itemToRemove),
+				1,
+			);
+		}
+	}
 }
