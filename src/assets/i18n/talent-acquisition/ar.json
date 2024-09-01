@@ -1,5 +1,6 @@
 {
     "talent_acquisition": {
+        "other_item":"عنصر آخر",
         "accept_invitation": "قبول الدعوة",
         "invitation_accepted" : "تم قبول الدعوة",
         "invitation_expired" : "انتهت صلاحية الدعوة",

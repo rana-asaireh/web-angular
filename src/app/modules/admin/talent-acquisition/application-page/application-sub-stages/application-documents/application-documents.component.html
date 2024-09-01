@@ -1,21 +1,43 @@
 <hyr-modal-wrapper [modalSchema]="schema" (closeButtonClicked)="closeButtonClicked.emit()">
 	<ng-template #itemTemplate>
-		<div class="h-100 d-flex flex-column">
-			<hyr-no-results-found [noResultsFound]="!documents?.length && !isLoading" wraperClasses="min-vh-50">
-			</hyr-no-results-found>
-			<div class="mx-n1" *ngIf="documents?.length && !isLoading">
-				<hyr-application-documents-list [documents]="documents"></hyr-application-documents-list>
+		<div class="h-100 d-flex flex-column pb-3">
+			<div class="border-bottom p-2">
+				<ul ngbNav #nav="ngbNav" class="mx-n1" [(activeId)]="documentsType" (activeIdChange)="loadDocuments()">
+					<li ngbNavItem="routing_doc" class="px-1">
+						<a ngbNavLink>{{ 'talent_acquisition.routing_doc' | translate }} </a>
+					</li>
+					<li ngbNavItem="offer_letter" class="px-1">
+						<a ngbNavLink>{{ 'talent_acquisition.offer_letter' | translate }}</a>
+					</li>
+					<li ngbNavItem="other_item" class="px-1">
+						<a ngbNavLink>{{ 'talent_acquisition.other_item' | translate }}</a>
+					</li>
+				</ul>
 			</div>
-			<ng-template #buttonsTemplate>
-				<hyr-button
-					*ngIf="documents.length > 0"
-					label="others.download_all"
-					class="mr-auto"
-					type="btn-secondary"
-					(clicked)="downloadAllFiles()"
-				>
-				</hyr-button>
-			</ng-template>
+			<div *ngIf="isLoading" class="text-primary pt-3">
+				<hyr-primary-spinner
+					class="d-flex align-items-center justify-content-center h-100"
+					size="spinner-lg"
+				></hyr-primary-spinner>
+			</div>
+			<hyr-no-results-found
+				*ngIf="!documents?.length && !isLoading"
+				[noResultsFound]="!documents?.length && !isLoading"
+				[withMinVH100]="false"
+				[withPadding]="false"
+			>
+			</hyr-no-results-found>
+			<hyr-scrollable-container-wrapper [withPadding]="false" *ngIf="documents?.length && !isLoading">
+				<ng-template #itemTemplate>
+					<div class="px-2 mt-3 documents-container">
+						<hyr-application-documents-list [documents]="documents"></hyr-application-documents-list>
+					</div>
+				</ng-template>
+			</hyr-scrollable-container-wrapper>
 		</div>
+	</ng-template>
+	<ng-template #buttonsTemplate>
+		<hyr-button label="others.download_all" class="mr-auto" type="btn-secondary" (clicked)="downloadAllFiles()">
+		</hyr-button>
 	</ng-template>
 </hyr-modal-wrapper>

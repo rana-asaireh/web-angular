@@ -20,7 +20,9 @@ export class ApplicationDocumentsComponent implements OnInit {
 	schema: ModalWrapper = {
 		title: 'talent_acquisition.view_documents',
 		isSubmitButtonShown: false,
+		withPadding: false,
 	};
+	documentsType = 'routing_doc';
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -35,16 +37,18 @@ export class ApplicationDocumentsComponent implements OnInit {
 
 	loadDocuments(): void {
 		this.isLoading = true;
-		this.talentAcquisitionService.getApplicationDocuments(this.applicationId).subscribe(
-			(data: ApplicantDocument[]) => {
-				this.isLoading = false;
-				this.documents = this.applicationDetailService.translateRoles(data);
-				this.documentUpdated.emit({ count: data.length, type: 'updateCounterFromDataBase' });
-			},
-			() => {
-				this.isLoading = false;
-			},
-		);
+		this.talentAcquisitionService
+			.getApplicationDocuments({ applicationId: this.applicationId, type: this.documentsType })
+			.subscribe(
+				(data: ApplicantDocument[]) => {
+					this.isLoading = false;
+					this.documents = this.applicationDetailService.translateRoles(data);
+					this.documentUpdated.emit({ count: data.length, type: 'updateCounterFromDataBase' });
+				},
+				() => {
+					this.isLoading = false;
+				},
+			);
 	}
 
 	downloadAllFiles(): void {
