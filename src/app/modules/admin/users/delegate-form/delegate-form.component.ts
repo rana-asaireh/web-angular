@@ -28,18 +28,7 @@ export class DelegateFormComponent implements OnInit, OnDestroy {
 			exists: true,
 		},
 	};
-	delegationPeriodDateFrom: DynamicInput = {
-		key: 'delegation_from',
-		label: 'others.from',
-		type: INPUT_BUILDER_TYPES.DATE,
-		config: {
-			datepickerPosition: 'top-right',
-		},
-		validations: {
-			min_date: 'now',
-			exists: true,
-		},
-	};
+	delegationPeriodDateFrom!: DynamicInput;
 	delegationPeriodDateTo!: DynamicInput;
 	delegateRole: DynamicInput = {
 		key: 'roles',
@@ -73,7 +62,7 @@ export class DelegateFormComponent implements OnInit, OnDestroy {
 
 	ngOnInit(): void {
 		this.generateFormValue();
-		this.generateDelegationPeriodDateTo();
+		this.generateDelegationPeriodDates({ isInitialLoad: true });
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.getUsersList();
 		this.generateDelegateRoleOptions();
@@ -89,8 +78,11 @@ export class DelegateFormComponent implements OnInit, OnDestroy {
 		this.delegationPeriodDateToValue = delegation_to || '';
 	}
 
-	generateDelegationPeriodDateTo(): void {
+	generateDelegationPeriodDates({ isInitialLoad = false }: { isInitialLoad?: boolean }): void {
 		const delegationPeriodDateFromValue = this.userData?.granted_roles?.delegation_from;
+		const minDate = (delegationPeriodDateFromValue
+			? { min: generateDateObject(delegationPeriodDateFromValue) }
+			: { min_date: 'now' }) as {};
 		this.delegationPeriodDateTo = {
 			key: 'delegation_to',
 			label: 'others.to',
@@ -100,12 +92,25 @@ export class DelegateFormComponent implements OnInit, OnDestroy {
 				isReadOnly: this.notSpecifiedValue,
 			},
 			validations: {
-				...(delegationPeriodDateFromValue
-					? { min: generateDateObject(this.userData?.granted_roles?.delegation_from) }
-					: { min_date: 'now' }),
+				...minDate,
 				exists: !this.notSpecifiedValue,
 			},
 		};
+
+		if (isInitialLoad) {
+			this.delegationPeriodDateFrom = {
+				key: 'delegation_from',
+				label: 'others.from',
+				type: INPUT_BUILDER_TYPES.DATE,
+				config: {
+					datepickerPosition: 'top-right',
+				},
+				validations: {
+					...minDate,
+					exists: true,
+				},
+			};
+		}
 	}
 
 	getUsersList(event?: { data: { term: string } }): void {
@@ -140,7 +145,7 @@ export class DelegateFormComponent implements OnInit, OnDestroy {
 			delegationPeriodDateToControl.enable();
 		}
 
-		this.generateDelegationPeriodDateTo();
+		this.generateDelegationPeriodDates({});
 	}
 
 	generateDelegateRoleOptions(): void {
