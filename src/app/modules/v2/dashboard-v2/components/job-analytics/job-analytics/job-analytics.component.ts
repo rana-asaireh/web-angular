@@ -286,7 +286,6 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 	) {}
 
 	ngOnInit(): void {
-		console.log('test')
 		this.initData();
 		this.userPermissions = this.currentUserService.getUserDashboardPermissions();
 		this.route.queryParamMap.subscribe(() => {
