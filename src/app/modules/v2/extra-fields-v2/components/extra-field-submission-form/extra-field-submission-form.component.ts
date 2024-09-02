@@ -104,11 +104,11 @@ export class ExtraFieldSubmissionFormComponent implements OnInit {
 	}
 
 	submitInput(): void {
-		this.isSubmiting = true;
 		this.formGroup.markAllAsTouched();
 		if (!this.formGroup.valid) {
 			return;
 		}
+		this.isSubmiting = true;
 		const formData: ExtraField = this.generateJobExtraFieldPayload();
 		if (this.extraFieldItemId) {
 			this.updateExtraField(formData);
