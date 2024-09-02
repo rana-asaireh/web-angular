@@ -38,7 +38,7 @@ export class JobPostNominationFormComponent implements OnInit, OnChanges {
 		if (this.isCopy && this.formInitialValue) {
 			this.formInitialValue.nominated_candidates = [];
 		}
-		if (changes.formInitialValue && this.formInitialValue && this.formInitialValue.nominated_candidates.length) {
+		if (changes.formInitialValue && this.formInitialValue && this.formInitialValue?.nominated_candidates?.length) {
 			this.nominatedCandidatesFormArray.clear();
 			this.formInitialValue.nominated_candidates.forEach((nominatedCandidateFormValue: any) => {
 				this.addNewNominateCandidateForm(nominatedCandidateFormValue);
