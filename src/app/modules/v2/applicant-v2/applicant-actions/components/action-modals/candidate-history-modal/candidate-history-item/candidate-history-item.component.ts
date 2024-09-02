@@ -62,9 +62,9 @@ export class CandidateHistoryItemComponent implements OnInit {
 		});
 	}
 
-	getStage(stageName: string): Stage | undefined {
+	getStage(targetStageName: string): Stage | undefined {
 		return this.historyItem?.job_post?.stages_clone?.find(
-			stage => stage?.name?.toLowerCase() === stageName?.toLowerCase(),
+			({ name }) => name?.toLowerCase() === targetStageName?.toLowerCase(),
 		);
 	}
 	customComments(comment: Comment, stageName: string): string {
