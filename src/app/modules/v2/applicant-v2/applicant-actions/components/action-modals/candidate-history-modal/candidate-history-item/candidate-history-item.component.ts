@@ -54,7 +54,10 @@ export class CandidateHistoryItemComponent implements OnInit {
 					return {
 						...processLogComment,
 						comment: processLogComment.comment.map(commentItem => {
-							return this.getStage(commentItem)?.translations?.[this.currentLanguage].name || commentItem;
+							return (
+								this.getStage({ targetStageName: commentItem })?.translations?.[this.currentLanguage]
+									.name || commentItem
+							);
 						}),
 					};
 				}),
@@ -62,7 +65,7 @@ export class CandidateHistoryItemComponent implements OnInit {
 		});
 	}
 
-	getStage(targetStageName: string): Stage | undefined {
+	getStage({ targetStageName }: { targetStageName: string }): Stage | undefined {
 		return this.historyItem?.job_post?.stages_clone?.find(
 			({ name }) => name?.toLowerCase() === targetStageName?.toLowerCase(),
 		);
