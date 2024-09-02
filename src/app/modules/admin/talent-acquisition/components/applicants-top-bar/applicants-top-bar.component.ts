@@ -57,7 +57,7 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 	@Output() cvUploaded = new EventEmitter<any>();
 	@Output() sortApplicantsClicked = new EventEmitter<any>();
 	@Output() questionnaireFilterSubmitted = new EventEmitter<any>();
-	@Output() sortingCriteriaUpdated = new EventEmitter<any>();
+	@Output() actionPerformed = new EventEmitter<any>();
 	@ViewChild('uploadCvModal') uploadCvModal: any;
 	@ViewChild('bulkFeedbackModal') bulkFeedbackModal: any;
 	@ViewChild('jobQuestionnaireFilterModal') jobQuestionnaireFilterModal: any;
@@ -188,7 +188,7 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 	closeModal(isWithCallActionPerformed: boolean = true): void {
 		this.isLoading = false;
 		if (isWithCallActionPerformed) {
-			this.sortingCriteriaUpdated.emit();
+			this.actionPerformed.emit();
 		}
 		this.modalService.dismissAll();
 	}
