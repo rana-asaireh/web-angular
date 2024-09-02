@@ -907,7 +907,7 @@ export const apiPaths = {
 	},
 	technicalSupport: {
 		changeUserEmail: `${environment.apiPath}/technical-support/change-email`,
-		setTemproraryPassword: `${environment.apiPath}/technical-support/change-password`,
+		setTemporaryPassword: `${environment.apiPath}/technical-support/temporary-password`,
 	},
 	currency: {
 		getAll: `${environment.apiPath}/currency`,

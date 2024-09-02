@@ -6,6 +6,8 @@ import { TechnicalSettingsService } from '../services/technical-settings.service
 import { UserEmail } from '@shared/models/system-users.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
+import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
+import { ModalComponent } from '@shared/components/modal/modal.component';
 
 @Component({
 	selector: 'hyr-technical-support-settings',
@@ -33,22 +35,23 @@ export class TechnicalSupportSettingsComponent implements OnInit {
 	password: DynamicInput = {
 		key: 'password',
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-		label: 'technical_settings.temprorary_password',
+		label: 'technical_settings.temporary_password',
 		validations: { min: 9, exists: true },
 	};
-	keyReference = -1;
+	keyReference = 0;
 
 	constructor(
 		private technicalSettingsService: TechnicalSettingsService,
 		private toastService: ToastService,
 		private translateService: TranslateService,
+		private modalService: NgbModal,
 	) {}
 
 	ngOnInit(): void {
-		this.loadUserEmails({ term: '' });
+		this.loadUserEmails({});
 	}
 
-	loadUserEmails({ term = '' }: { term: string }): void {
+	loadUserEmails({ term = '' }: { term?: string }): void {
 		this.technicalSettingsService.getSystemUsersEmails(term).subscribe(emails => {
 			this.currentEmail.options = emails.docs.map((email: UserEmail) => {
 				return {
@@ -67,36 +70,44 @@ export class TechnicalSupportSettingsComponent implements OnInit {
 		currentEmailFormControl.markAllAsTouched();
 		emailFormControl.markAllAsTouched();
 		if (emailFormControl.valid && currentEmailFormControl.valid) {
-			this.isLoading = true;
-			this.technicalSettingsService
-				.changeUserEmail({ body: { email: currentEmailFormControl.value, new_email: emailFormControl.value } })
-				.subscribe(
-					() => {
-						this.showSuccessToasMessage({ message: 'technical_settings.email_changed_successfully' });
-						this.isLoading = false;
-					},
-					() => {
-						this.isLoading = false;
-					},
-				);
+			this.showConfirmationModal()
+				.result.then(() => {
+					this.isLoading = true;
+					this.technicalSettingsService
+						.changeUserEmail({
+							body: { email: currentEmailFormControl.value, new_email: emailFormControl.value },
+						})
+						.subscribe(
+							() => {
+								this.showSuccessToastMessage({
+									message: 'technical_settings.email_changed_successfully',
+								});
+								this.isLoading = false;
+							},
+							() => {
+								this.isLoading = false;
+							},
+						);
+				})
+				.catch(() => {});
 		}
 	}
 
-	changeUserTemproraryPassword(): void {
+	changeUserTemporaryPassword(): void {
 		const formControls = this.formGroup.controls;
-		const passwordfFormControl = formControls.password;
+		const passwordFormControl = formControls.password;
 		const currentEmailFormControl = formControls.email;
 		currentEmailFormControl.markAllAsTouched();
-		passwordfFormControl.markAllAsTouched();
-		if (passwordfFormControl.valid && currentEmailFormControl.valid) {
+		passwordFormControl.markAllAsTouched();
+		if (passwordFormControl.valid && currentEmailFormControl.valid) {
 			this.isLoading = true;
 			this.technicalSettingsService
-				.setUserPassword({
-					body: { email: currentEmailFormControl.value, password: passwordfFormControl.value },
+				.setTemporaryUserPassword({
+					body: { email: currentEmailFormControl.value, password: passwordFormControl.value },
 				})
 				.subscribe(
 					() => {
-						this.showSuccessToasMessage({
+						this.showSuccessToastMessage({
 							message: 'technical_settings.temporary_password_set_successfully',
 						});
 						this.isLoading = false;
@@ -108,7 +119,20 @@ export class TechnicalSupportSettingsComponent implements OnInit {
 		}
 	}
 
-	showSuccessToasMessage({ message }: { message: string }): void {
+	showConfirmationModal(): NgbModalRef {
+		const modalReference = this.modalService.open(ModalComponent, {
+			ariaLabelledBy: 'modal-basic-title',
+			centered: true,
+		});
+
+		modalReference.componentInstance.body = this.translateService.instant(
+			'technical_settings.are_you_sure_you_want_to_change_email',
+		);
+		modalReference.componentInstance.confirmationType = 'submit';
+		return modalReference;
+	}
+
+	showSuccessToastMessage({ message }: { message: string }): void {
 		this.toastService.show(this.translateService.instant(message), { classname: 'bg-success text-light' });
 	}
 }
