@@ -2,11 +2,11 @@ import { Component, Input, OnInit } from '@angular/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { TranslateService } from '@ngx-translate/core';
 import { Applicant } from '@shared/models/applicant';
-import { Stage } from '@shared/models/stages.model';
 import { isString } from '@shared/utilities/string';
 import { Comment } from '@shared/models/team-feeds.model';
 import { ApplicantHistory } from '@shared/models/applicant-history';
 import { STAGE_ACTIONS } from '@shared/constants/stages';
+import { Stage } from '@shared/models/stages.model';
 
 @Component({
 	selector: 'hyr-candidate-history-item',
@@ -54,7 +54,10 @@ export class CandidateHistoryItemComponent implements OnInit {
 					return {
 						...processLogComment,
 						comment: processLogComment.comment.map(commentItem => {
-							return this.getStage(commentItem)?.translations?.[this.currentLanguage].name || commentItem;
+							return (
+								this.getStage({ targetStageName: commentItem })?.translations?.[this.currentLanguage]
+									.name || commentItem
+							);
 						}),
 					};
 				}),
@@ -62,9 +65,9 @@ export class CandidateHistoryItemComponent implements OnInit {
 		});
 	}
 
-	getStage(stageName: string): Stage | undefined {
-		return this.applicant?.job_post?.stages_clone?.find(
-			stage => stage?.name?.toLowerCase() === stageName?.toLowerCase(),
+	getStage({ targetStageName }: { targetStageName: string }): Stage | undefined {
+		return this.historyItem?.job_post?.stages_clone?.find(
+			({ name }) => name?.toLowerCase() === targetStageName?.toLowerCase(),
 		);
 	}
 	customComments(comment: Comment, stageName: string): string {
