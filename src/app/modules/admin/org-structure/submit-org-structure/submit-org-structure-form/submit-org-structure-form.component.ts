@@ -15,6 +15,7 @@ import { IMAGE_EXTENSIONS, INPUT_BUILDER_TYPES } from '@shared/constants/inputs'
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { OrgStructureFieldsTranslations } from '@shared/models/job-post.model';
+import { objectWithoutNullableDataV2 } from '@shared/utilities/object';
 
 @Component({
 	selector: 'hyr-submit-org-structure-form',
@@ -197,7 +198,11 @@ export class SubmitOrgStructureFormComponent implements OnInit, OnChanges {
 		});
 		this.formGroup.value.logo = this.logoData;
 		this.formGroup.value.main = false;
-		this.formSubmitted.emit({ ...this.formGroup.value, translations: this.translationFields });
+		this.formSubmitted.emit({
+			...this.formGroup.value,
+			name: this.translationFields?.[this.defaultLanguage]?.name,
+			translations: objectWithoutNullableDataV2(this.translationFields),
+		});
 	}
 
 	initializeUploadLogo(patchValue: boolean = false): void {
@@ -247,7 +252,7 @@ export class SubmitOrgStructureFormComponent implements OnInit, OnChanges {
 	}
 
 	modifyFormTranslationsOnLanguageChange({ language }: { language: string }): void {
-		console.log(this.selectedLanguage);
+		this.name = { ...this.name, validation: { required: this.defaultLanguage === language } };
 		this.translationFields[this.selectedLanguage].name = this.formGroup.value.name;
 		this.formGroup.controls.name.patchValue(this.translationFields?.[language]?.name);
 	}
