@@ -8,7 +8,6 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { AuthService } from '../auth.service';
 import { Router } from '@angular/router';
 import { formatStepSectionsFormToApiData } from '@shared/utilities/employer';
-import { environment } from 'src/environments/environment';
 import { objectWithoutNullableDataV2 } from '@shared/utilities/object';
 import { RecaptchaService } from '../recaptcha.service';
 
@@ -78,33 +77,30 @@ export class EmployerSignupComponent implements OnInit, OnDestroy {
 			...this.filledData,
 			mother_company_location: null,
 		};
-		grecaptcha.enterprise.ready(() => {
-			grecaptcha.enterprise.execute(environment.recaptchaSiteKey, { action: 'SIGNUP' }).then((token: string) => {
-				this.authService
-					.signupEmployer({
-						step: this.activeStepNumber + 1,
-						...objectWithoutNullableDataV2(this.profileData),
-						token,
-					})
-					.subscribe(
-						() => {
-							if (this.activeStepNumber === 1) {
-								this.isSuccessfullyRegistered = true;
-								return;
-							}
-							this.registrationStepFormGroup.setControl('sections', new FormArray([]));
-							this.activeStepNumber = this.activeStepNumber + 1;
-							this.registrationFormStep = employerRegistrationFromStepsSchema[this.activeStepNumber];
-							this.formSections = this.employerRegistrationFromStepsSchema[
-								this.activeStepNumber
-							].sections;
-							this.isSubmitDisabled = false;
-						},
-						() => {
-							this.isSubmitDisabled = false;
-						},
-					);
-			});
+
+		this.recaptchaService.executeRecaptcha({ action: 'SIGNUP' }).then(({ token }) => {
+			this.authService
+				.signupEmployer({
+					step: this.activeStepNumber + 1,
+					...objectWithoutNullableDataV2(this.profileData),
+					token,
+				})
+				.subscribe(
+					() => {
+						if (this.activeStepNumber === 1) {
+							this.isSuccessfullyRegistered = true;
+							return;
+						}
+						this.registrationStepFormGroup.setControl('sections', new FormArray([]));
+						this.activeStepNumber = this.activeStepNumber + 1;
+						this.registrationFormStep = employerRegistrationFromStepsSchema[this.activeStepNumber];
+						this.formSections = this.employerRegistrationFromStepsSchema[this.activeStepNumber].sections;
+						this.isSubmitDisabled = false;
+					},
+					() => {
+						this.isSubmitDisabled = false;
+					},
+				);
 		});
 	}
 
