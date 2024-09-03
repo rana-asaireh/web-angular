@@ -334,12 +334,12 @@ export class MainNavMenuService {
 								{
 									title: 'settings.admin.users',
 									link: '/admin/users/list',
-									hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.ADMINS_LIST),
+									hasPermission: true,
 								},
 								{
 									title: 'settings.admin.granted_delegation',
 									link: '/admin/users/granted-users',
-									hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.ADMINS_LIST),
+									hasPermission: true,
 								},
 							],
 						}),
