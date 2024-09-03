@@ -363,6 +363,9 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			this.formGroup.get(this.isSensitiveDataCheckbox.key)?.disable();
 			this.formGroup.get(this.isSearchable.key)?.disable();
 		}
+		if (this.inputData?.validations?.isFloat) {
+			this.formGroup.get(this.isSensitiveDataCheckbox.key)?.disable();
+		}
 	}
 
 	minValueChanges(event: any): void {
@@ -599,6 +602,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			const onSwitchSensitiveDataToTrue = () => {
 				this.formGroup.controls?.searchable?.patchValue(false);
 				this.formGroup.controls?.show_filter_as?.patchValue(undefined);
+				this.formGroup.controls?.isFloat?.patchValue(undefined);
 			};
 			if (this.showConfirmationMessageForSensitiveDataCheckbox) {
 				const modalReference = this.modalService.open(ModalComponent, { ariaLabelledBy: 'modal-basic-title' });
@@ -623,6 +627,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		this.updateNumberOfCharactersValidation();
 		this.initShowFilterAsInput();
 		this.formGroup.get('prefix')?.patchValue(undefined);
+		this.formGroup.controls?.is_sensitive_data?.patchValue(false);
 	}
 
 	updateNumberOfCharactersValidation(): void {
