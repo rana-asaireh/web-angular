@@ -10,11 +10,11 @@ import { Option } from '@shared/components/form-inputs/input-base';
 import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 
 @Component({
-	selector: 'hyr-delegate-form',
-	templateUrl: './delegate-form.component.html',
-	styleUrls: ['./delegate-form.component.scss'],
+	selector: 'hyr-delegate-user-role-form',
+	templateUrl: './delegate-user-role-form.component.html',
+	styleUrls: ['./delegate-user-role-form.component.scss'],
 })
-export class DelegateFormComponent implements OnInit, OnDestroy {
+export class DelegateUserRoleFormComponent implements OnInit, OnDestroy {
 	@Input() delegateUserFormGroup: FormGroup = new FormGroup({});
 	@Input() userFormGroup: FormGroup = new FormGroup({});
 	@Input() isGrantedUsersListType = false;

@@ -8,11 +8,11 @@ import { TranslateService } from '@ngx-translate/core';
 import { User } from '@shared/models/user.model';
 
 @Component({
-	selector: 'hyr-delegate-form-modal',
-	templateUrl: './delegate-form-modal.component.html',
-	styleUrls: ['./delegate-form-modal.component.scss'],
+	selector: 'hyr-delegate-user-role-form-modal',
+	templateUrl: './delegate-user-role-form-modal.component.html',
+	styleUrls: ['./delegate-user-role-form-modal.component.scss'],
 })
-export class DelegateFormModalComponent {
+export class DelegateUserRoleFormModalComponent {
 	@Input() userData!: User;
 	@Input() isGrantedUsersListType = false;
 	modalSchema: ModalWrapper = {

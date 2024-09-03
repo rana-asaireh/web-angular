@@ -15,9 +15,9 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { objectWithoutNullableDataV2 } from '@shared/utilities/object';
-import { DelegateFormModalComponent } from '../delegate-form-modal/delegate-form-modal.component';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
 import { getusersSchema } from '@v2/search/schemas/users-schema';
+import { DelegateUserRoleFormModalComponent } from '../delegate-user-role-form-modal/delegate-user-role-form-modal.component';
 @Component({
 	selector: 'hyr-users-list',
 	templateUrl: './users-list.component.html',
@@ -105,7 +105,7 @@ export class UsersListComponent implements OnInit {
 	openUserModal(user?: User): void {
 		let modalReference!: NgbModalRef;
 		if (this.isGrantedUsersListType) {
-			modalReference = this.modalService.open(DelegateFormModalComponent);
+			modalReference = this.modalService.open(DelegateUserRoleFormModalComponent);
 			modalReference.componentInstance.userData = user;
 		} else {
 			modalReference = this.modalService.open(UserModalComponent);

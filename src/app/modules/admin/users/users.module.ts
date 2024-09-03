@@ -10,9 +10,9 @@ import { UsersRoutingModule } from './users-routing.module';
 import { UserItemComponent } from './users-item/users-item.component';
 import { SearchV2Module } from '@v2/search/search-v2.module';
 import { UserItemDetailsComponent } from './users-details/users-item-details.component';
-import { DelegateFormComponent } from './delegate-form/delegate-form.component';
-import { DelegateFormModalComponent } from './delegate-form-modal/delegate-form-modal.component';
 import { RolesChipsTagsListModalComponent } from './users-item/roles-chips-tags-list-modal/roles-chips-tags-list-modal.component';
+import { DelegateUserRoleFormComponent } from './delegate-user-role-form/delegate-user-role-form.component';
+import { DelegateUserRoleFormModalComponent } from './delegate-user-role-form-modal/delegate-user-role-form-modal.component';
 
 @NgModule({
 	declarations: [
@@ -21,8 +21,8 @@ import { RolesChipsTagsListModalComponent } from './users-item/roles-chips-tags-
 		UserModalComponent,
 		UserItemComponent,
 		UserItemDetailsComponent,
-		DelegateFormComponent,
-		DelegateFormModalComponent,
+		DelegateUserRoleFormComponent,
+		DelegateUserRoleFormModalComponent,
 		RolesChipsTagsListModalComponent,
 	],
 	imports: [CommonModule, NgbModule, UsersRoutingModule, SharedModule, SearchV2Module, ReactiveFormsModule],
