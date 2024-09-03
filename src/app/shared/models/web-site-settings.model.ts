@@ -149,6 +149,7 @@ export interface WebsiteSettings {
 	hide_job_request_action: boolean;
 	registration_form_categories_enabled: boolean;
 	webex_settings: ActiveService;
+	delegation_feature: boolean;
 }
 
 export interface WebsiteSettingsDefaultValues {

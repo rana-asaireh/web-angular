@@ -316,7 +316,7 @@ export class MainNavMenuService {
 				title: 'others.settings',
 				id: '10',
 				icon: 'ri-settings-fill',
-				link: '/admin/users',
+				link: `/admin/users${websiteSettings.delegation_feature ? '/list' : ''}`,
 				userType: USER_TYPES.ADMIN,
 				// TODO:: this need to be discussed
 				children: [
@@ -329,6 +329,20 @@ export class MainNavMenuService {
 						title: 'settings.admin.users',
 						link: '/admin/users',
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.ADMINS_LIST),
+						...(websiteSettings.delegation_feature && {
+							children: [
+								{
+									title: 'settings.admin.users',
+									link: '/admin/users/list',
+									hasPermission: true,
+								},
+								{
+									title: 'settings.admin.granted_delegation',
+									link: '/admin/users/granted-users',
+									hasPermission: true,
+								},
+							],
+						}),
 					},
 					{
 						title: 'settings.org_structure.organization_settings',

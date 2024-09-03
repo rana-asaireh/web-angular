@@ -1243,6 +1243,18 @@ export class SettingsFormComponent implements OnInit {
 		},
 	};
 
+	delegationFeature: DynamicInput = {
+		key: 'delegation_feature',
+		label: 'technical_settings.delegation_feature',
+		value: false,
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+
 	registrationFormCategoriesInput: DynamicInput = {
 		key: 'registration_form_categories_enabled',
 		label: 'technical_settings.registration_form_categories_enabled',
@@ -1637,6 +1649,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.webex_client_id = websiteSettings.webex_settings?.required_fields?.client_id;
 			formValue.webex_client_secret = websiteSettings.webex_settings?.required_fields?.client_secret;
 			formValue.webex_scope = websiteSettings.webex_settings?.required_fields?.scope;
+			formValue.delegation_feature = websiteSettings.delegation_feature;
 
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
@@ -2007,6 +2020,7 @@ export class SettingsFormComponent implements OnInit {
 				webex_client_id: this.formGroup.value.webex_client_id,
 				webex_client_secret: this.formGroup.value.webex_client_secret,
 				webex_scope: this.formGroup.value.webex_scope,
+				delegation_feature: this.formGroup.value.delegation_feature,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(() => {
 				// in order to update observable

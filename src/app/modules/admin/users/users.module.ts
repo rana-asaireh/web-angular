@@ -10,9 +10,21 @@ import { UsersRoutingModule } from './users-routing.module';
 import { UserItemComponent } from './users-item/users-item.component';
 import { SearchV2Module } from '@v2/search/search-v2.module';
 import { UserItemDetailsComponent } from './users-details/users-item-details.component';
+import { RolesChipsTagsListModalComponent } from './users-item/roles-chips-tags-list-modal/roles-chips-tags-list-modal.component';
+import { DelegateUserRoleFormComponent } from './delegate-user-role-form/delegate-user-role-form.component';
+import { DelegateUserRoleFormModalComponent } from './delegate-user-role-form-modal/delegate-user-role-form-modal.component';
 
 @NgModule({
-	declarations: [UsersComponent, UsersListComponent, UserModalComponent, UserItemComponent, UserItemDetailsComponent],
+	declarations: [
+		UsersComponent,
+		UsersListComponent,
+		UserModalComponent,
+		UserItemComponent,
+		UserItemDetailsComponent,
+		DelegateUserRoleFormComponent,
+		DelegateUserRoleFormModalComponent,
+		RolesChipsTagsListModalComponent,
+	],
 	imports: [CommonModule, NgbModule, UsersRoutingModule, SharedModule, SearchV2Module, ReactiveFormsModule],
 })
 export class UsersModule {}

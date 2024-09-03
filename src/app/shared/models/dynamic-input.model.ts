@@ -141,6 +141,7 @@ export interface DynamicInputConfigs {
 	hideAddMoreButton?: boolean;
 	ignoreBorderBetweenCompositeFields?: boolean;
 	answerTemplate?: string;
+	datepickerPosition?: 'top-left' | 'top-right';
 }
 
 export interface Validations {
@@ -228,4 +229,10 @@ export interface SchemaConfig {
 	affectedFiltersToResetWithPrefix?: string[];
 	countryKey?: string;
 	checkAffectedFiltersToResetOnSubmit?: boolean;
+}
+
+export interface DateObjectFormat {
+	year: number;
+	month: number;
+	day: number;
 }

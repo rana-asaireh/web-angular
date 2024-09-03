@@ -5,6 +5,7 @@ import { apiPaths } from '@shared/api-paths';
 import {
 	FilterStatusOptions,
 	Role,
+	UserDelegationPayload,
 	User,
 	UserEventCalendar,
 	UserSchedule,
@@ -12,6 +13,9 @@ import {
 } from '@shared/models/user.model';
 import { apiResponse } from '@shared/models/api-response';
 import { WorkExperience } from '@shared/models/work-experience.model';
+import { Admin } from '@shared/models/admin.model';
+import { FormGroup } from '@angular/forms';
+import { yearMonthDay } from '@shared/utilities/dates';
 
 @Injectable({
 	providedIn: 'root',
@@ -19,7 +23,7 @@ import { WorkExperience } from '@shared/models/work-experience.model';
 export class UsersService {
 	constructor(private http: HttpClient) {}
 
-	getUsersList(params?: { [param: string]: number | string | string[] | undefined }): Observable<any> {
+	getUsersList(params?: { [param: string]: number | string | string[] | boolean | undefined }): Observable<any> {
 		if (params) {
 			Object.keys(params).forEach(param => {
 				if (params[param] === undefined || params[param] === null) {
@@ -39,8 +43,8 @@ export class UsersService {
 			},
 		});
 	}
-	getUserData(id: string): Observable<any> {
-		return this.http.get(`${apiPaths.admin.users.find}/${id}`);
+	getUserData(id: string): Observable<Admin> {
+		return this.http.get<Admin>(`${apiPaths.admin.users.find}/${id}`);
 	}
 
 	createUser(data: {}): Observable<any> {
@@ -114,5 +118,26 @@ export class UsersService {
 				sortedWorkExperiences?.[0]
 			)?.job || ''
 		);
+	}
+
+	updateUserDelegation({ userId, payload }: { userId: string; payload: UserDelegationPayload }): Observable<User> {
+		return this.http.put<User>(apiPaths.admin.users.updateDelegation.replace('{id}', userId), payload);
+	}
+
+	generateUserDelegationPayload({
+		delegateUserFormGroup,
+	}: {
+		delegateUserFormGroup: FormGroup;
+	}): UserDelegationPayload {
+		const delegateUserFormGroupValue = delegateUserFormGroup.value;
+		const not_specified = !!delegateUserFormGroupValue.not_specified;
+		const delegatee = delegateUserFormGroupValue.delegatee;
+		return {
+			roles: delegateUserFormGroupValue.roles,
+			...(delegatee && { delegatee }),
+			delegation_from: yearMonthDay(delegateUserFormGroupValue.delegation_from),
+			...(!not_specified && { delegation_to: yearMonthDay(delegateUserFormGroupValue.delegation_to) }),
+			not_specified,
+		};
 	}
 }
