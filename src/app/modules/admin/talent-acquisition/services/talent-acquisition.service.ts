@@ -45,7 +45,7 @@ import { Tag } from '@shared/models/tag.model';
 import { ExportableFieldsType } from '@shared/models/job-post.model';
 import { apiResponse } from '@shared/models/api-response';
 import { RatingPayload } from '@shared/models/ratings.model';
-import { ApplicationDocumentsComponent } from '../application-page/application-sub-stages/application-documents/application-documents.component';
+import { ApplicationDocumentsModalComponent } from '../application-page/application-sub-stages/application-documents/application-documents-modal.component';
 
 @Injectable({
 	providedIn: 'root',
@@ -807,6 +807,12 @@ export class TalentAcquisitionService {
 			) as Observable<ApplicantDocument[]>;
 	}
 
+	downloadApplicationDocuments({ applicationId }: { applicationId: string }): Observable<{ file_key: string }> {
+		return this.http.get<{ file_key: string }>(
+			apiPaths.admin.talentAcquisition.downloadApplicationDocuments.replace('{id}', applicationId),
+		);
+	}
+
 	exportApplications(params: { [key: string]: string | string[] } = {}): Observable<{ file_key: string }> {
 		const { job_post, ...exportable_fields } = params;
 		return this.http.post<{ file_key: string }>(
@@ -834,7 +840,7 @@ export class TalentAcquisitionService {
 	}
 
 	viewUploadedDocuments({ applicationId }: { applicationId: string }): void {
-		const modalReference = this.modalService.open(ApplicationDocumentsComponent, { size: 'lg' });
+		const modalReference = this.modalService.open(ApplicationDocumentsModalComponent, { size: 'lg' });
 		modalReference.componentInstance.applicationId = applicationId;
 	}
 

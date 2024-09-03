@@ -332,13 +332,12 @@ export class ApplicationDetailService {
 
 	translateRoles(documents: ApplicantDocument[]): ApplicantDocument[] {
 		const lang = this.currentUserService.getCurrentLanguage()?.toUpperCase() || 'EN';
+		const comma = this.translationService.instant('others.comma_v3');
 		documents.forEach(document => {
 			if (document.created_by.type === USER_TYPES.ADMIN) {
 				document.roles = document.created_by.roles
-					.map(role => (role?.translations ? role.translations[lang].name : role.name))
-					.join(', ');
-			} else {
-				document.roles = document.created_by.type;
+					.map(({ translations, name }) => translations?.[lang]?.name || name)
+					.join(comma);
 			}
 		});
 		return [...documents];

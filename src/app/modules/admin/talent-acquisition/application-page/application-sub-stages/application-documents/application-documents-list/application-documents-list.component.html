@@ -1,4 +1,4 @@
-<div *ngFor="let document of documents; let last = last" class="px-3" [ngClass]="{ 'border-bottom pb-3 mb-3': !last }">
+<div *ngFor="let document of documents; let last = last" [ngClass]="{ 'border-bottom pb-3 mb-3': !last }">
 	<div class="d-flex justify-content-between align-items-center">
 		<div>
 			<div class="text-heading font-weight-bold text-capitalize">
@@ -9,11 +9,10 @@
 				<span>
 					{{ document.created_by.name }}
 					(
-					{{( document?.created_by?.roles?.[0]?.translations?.[currentLanguage]?.name 
-					?
-					document?.created_by?.roles?.[0]?.translations?.[currentLanguage]
-					?.name
-					: document?.created_by?.roles?.[0]?.name) ?? (document?.created_by?.type===USER_TYPES.JOB_SEEKER?('others.job_seeker' | translate ):'')
+					{{
+						document?.created_by?.type === USER_TYPES.JOB_SEEKER
+							? ('others.job_seeker' | translate)
+							: document.roles
 					}}
 					)
 				</span>

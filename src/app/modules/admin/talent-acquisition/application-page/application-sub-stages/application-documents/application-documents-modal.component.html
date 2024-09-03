@@ -3,33 +3,34 @@
 		<div class="h-100 d-flex flex-column pb-3">
 			<div class="border-bottom p-2">
 				<ul ngbNav #nav="ngbNav" class="mx-n1" [(activeId)]="documentsType" (activeIdChange)="loadDocuments()">
-					<li ngbNavItem="routing_doc" class="px-1">
+					<li *ngIf="isShowRoutingDocTab" [ngbNavItem]="DOCUMENT_TYPE.ROUTING_DOC" class="px-1">
 						<a ngbNavLink>{{ 'talent_acquisition.routing_doc' | translate }} </a>
 					</li>
-					<li ngbNavItem="offer_letter" class="px-1">
+					<li [ngbNavItem]="DOCUMENT_TYPE.OFFER_LETTER" class="px-1">
 						<a ngbNavLink>{{ 'talent_acquisition.offer_letter' | translate }}</a>
 					</li>
-					<li ngbNavItem="other_item" class="px-1">
+					<li [ngbNavItem]="DOCUMENT_TYPE.OTHER_ITEM" class="px-1">
 						<a ngbNavLink>{{ 'talent_acquisition.other_item' | translate }}</a>
 					</li>
 				</ul>
 			</div>
-			<div *ngIf="isLoading" class="text-primary pt-3">
-				<hyr-primary-spinner
-					class="d-flex align-items-center justify-content-center h-100"
-					size="spinner-lg"
-				></hyr-primary-spinner>
-			</div>
-			<hyr-no-results-found
-				*ngIf="!documents?.length && !isLoading"
-				[noResultsFound]="!documents?.length && !isLoading"
-				[withMinVH100]="false"
-				[withPadding]="false"
+			<div
+				*ngIf="isLoading || (!documents?.length && !isLoading)"
+				class="d-flex align-items-center justify-content-center documents-container"
 			>
-			</hyr-no-results-found>
+				<hyr-primary-spinner *ngIf="isLoading" class="text-primary" size="spinner-lg"></hyr-primary-spinner>
+				<hyr-no-results-found
+					*ngIf="!documents?.length && !isLoading"
+					[noResultsFound]="true"
+					[withMinVH100]="false"
+					[withPadding]="false"
+				>
+				</hyr-no-results-found>
+			</div>
+
 			<hyr-scrollable-container-wrapper [withPadding]="false" *ngIf="documents?.length && !isLoading">
 				<ng-template #itemTemplate>
-					<div class="px-2 mt-3 documents-container">
+					<div class="px-4 pt-3 documents-container">
 						<hyr-application-documents-list [documents]="documents"></hyr-application-documents-list>
 					</div>
 				</ng-template>
@@ -37,7 +38,14 @@
 		</div>
 	</ng-template>
 	<ng-template #buttonsTemplate>
-		<hyr-button label="others.download_all" class="mr-auto" type="btn-secondary" (clicked)="downloadAllFiles()">
+		<hyr-button
+			label="others.download_all"
+			class="mr-auto"
+			type="btn-secondary"
+			(clicked)="downloadAllFiles()"
+			[loading]="isDownloadingApplicationDocuments"
+			[disabled]="isDownloadingApplicationDocuments"
+		>
 		</hyr-button>
 	</ng-template>
 </hyr-modal-wrapper>
