@@ -14,6 +14,7 @@ import { JobPostGETModel } from '@shared/models/job-post.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { SHARED_OFFERS_ACTIONS } from '@shared/constants/jobs';
+import { PermissionsService } from 'src/app/modules/admin/talent-acquisition/services/permissions.service';
 
 @Component({
 	selector: 'hyr-jobs-shared-offers-actions-modal-v2',
@@ -45,6 +46,7 @@ export class JobsSharedOffersActionsModalV2Component implements OnInit {
 	};
 
 	hasTeamFeedsPermission = false;
+	hasViewProfilePermission = false;
 
 	constructor(
 		private router: Router,
@@ -55,6 +57,7 @@ export class JobsSharedOffersActionsModalV2Component implements OnInit {
 		private toastService: ToastService,
 		private translateService: TranslateService,
 		private route: ActivatedRoute,
+		private permissionsService: PermissionsService,
 	) {}
 
 	ngOnInit(): void {
@@ -68,11 +71,15 @@ export class JobsSharedOffersActionsModalV2Component implements OnInit {
 				label: 'man_power_plan.view_cv',
 				icon: 'ri-file-text-fill',
 			},
-			{
-				key: SHARED_OFFERS_ACTIONS.VIEW_PROFILE,
-				label: 'talent_acquisition.view_profile',
-				icon: 'ri-user-fill',
-			},
+			...(this.hasViewProfilePermission
+				? [
+						{
+							key: SHARED_OFFERS_ACTIONS.VIEW_PROFILE,
+							label: 'talent_acquisition.view_profile',
+							icon: 'ri-user-fill',
+						},
+				  ]
+				: []),
 			{
 				key: SHARED_OFFERS_ACTIONS.VIEW_JOB_DETAILS,
 				label: 'talent_acquisition.view_job_details',
@@ -134,6 +141,7 @@ export class JobsSharedOffersActionsModalV2Component implements OnInit {
 			ADMIN_ROLES.JOB_OFFER_VIEW_UPLOADED_DOCUMENTS,
 		);
 		this.hasTeamFeedsPermission = this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_TEAM_FEEDS);
+		this.hasViewProfilePermission = this.permissionsService.canAccessCandidateProfile();
 		this.setUpActionsList();
 	}
 
