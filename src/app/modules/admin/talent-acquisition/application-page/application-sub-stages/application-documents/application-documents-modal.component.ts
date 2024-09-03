@@ -70,8 +70,8 @@ export class ApplicationDocumentsModalComponent implements OnInit {
 		this.talentAcquisitionService.downloadApplicationDocuments({ applicationId: this.applicationId }).subscribe(
 			({ file_key }: { file_key: string }) => {
 				downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(file_key)));
+				this.isDownloadingApplicationDocuments = false;
 			},
-			() => {},
 			() => {
 				this.isDownloadingApplicationDocuments = false;
 			},
