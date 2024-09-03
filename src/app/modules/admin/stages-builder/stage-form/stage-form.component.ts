@@ -652,7 +652,9 @@ export class StageFormComponent implements OnInit {
 			name: category.name,
 			check_list:
 				category.check_list && category.check_list.length
-					? category.check_list.map((checkList: any) => this.getCheckListItemPayload(checkList))
+					? category.check_list.map((checkList: any, index: number) => {
+							return { ...this.getCheckListItemPayload(checkList), order: index };
+					  })
 					: undefined,
 		};
 	}
@@ -665,13 +667,14 @@ export class StageFormComponent implements OnInit {
 		modalReference.componentInstance.category = category;
 		modalReference.componentInstance.salaryScaleLevels = this.salaryScaleLevels;
 		modalReference.result.then(
-			cheListItem => {
+			checkListItem => {
+				checkListItem.order = category.check_list?.length || 0;
 				if (this.stageDetails?._id) {
 					this.stagesBuilderService
 						.createStageCategoryItem(
 							this.stageDetails._id,
 							category._id,
-							this.getCheckListItemPayload(cheListItem),
+							this.getCheckListItemPayload(checkListItem),
 						)
 						.subscribe(() => {
 							this.loadStageData();
@@ -683,7 +686,9 @@ export class StageFormComponent implements OnInit {
 							);
 						});
 				} else {
-					category.check_list ? category.check_list.push(cheListItem) : (category.check_list = [cheListItem]);
+					category.check_list
+						? category.check_list.push(checkListItem)
+						: (category.check_list = [checkListItem]);
 				}
 			},
 			() => {},
@@ -848,14 +853,12 @@ export class StageFormComponent implements OnInit {
 	onDrop(event: any, list?: any[]): void {
 		if (list && (event.dropEffect === 'copy' || event.dropEffect === 'move')) {
 			const itemToRemove = list.find(item => item._id === event.data._id);
-			itemToRemove.toBeDeleted = true;
 			if (typeof event.index === 'undefined') {
 				event.index = list.length;
 			}
-
 			list.splice(event.index - 1, 0, event.data);
 			list.splice(
-				list.find(item => item.itemToRemove),
+				list.findIndex(item => item === itemToRemove),
 				1,
 			);
 		}

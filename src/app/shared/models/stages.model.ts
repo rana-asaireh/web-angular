@@ -125,6 +125,7 @@ export interface CheckListItem {
 	salary_scale_units?: SalaryScaleUnit[];
 	is_sensitive_data?: boolean;
 	dynamic_doc_emails?: string[];
+	order: number;
 }
 
 export interface ActionCategory {

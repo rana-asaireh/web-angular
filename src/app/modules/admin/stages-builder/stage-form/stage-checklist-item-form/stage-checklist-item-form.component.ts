@@ -1160,6 +1160,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 				salary_scale_units: selectedUnits,
 				is_sensitive_data: !!formValue.is_sensitive_data,
 				[this.dynamicDocEmailsInput.key]: formValue[this.dynamicDocEmailsInput.key] || [],
+				order: this.itemObject?.order,
 			});
 		}
 	}
