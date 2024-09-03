@@ -6,6 +6,7 @@ import { LocationGetModel } from './locations.model';
 export interface ApprovedByJobseeker {
 	approved: number;
 	reason?: string;
+	action_at: Date;
 }
 
 export interface CreatedBy {
