@@ -14,17 +14,17 @@
 			<div class="d-flex flex-column align-items-end row-gap-1">
 				<div class="d-flex justify-content-end">
 					<hyr-button
-						type="btn-green-light"
-						label="talent_acquisition.approve"
-						(clicked)="approveJob()"
-						*ngIf="canApproveReject"
-					>
-					</hyr-button>
-					<hyr-button
 						type="btn-pink-light"
 						label="talent_acquisition.reject"
 						class="mx-1"
 						(clicked)="openRejectModal()"
+						*ngIf="canApproveReject"
+					>
+					</hyr-button>
+					<hyr-button
+						type="btn-green-light"
+						label="talent_acquisition.approve"
+						(clicked)="approveJob()"
 						*ngIf="canApproveReject"
 					>
 					</hyr-button>

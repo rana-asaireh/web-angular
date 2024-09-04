@@ -124,17 +124,17 @@
 							"
 						>
 							<hyr-button
-								type="btn-green-light"
-								label="talent_acquisition.approve"
-								(clicked)="approveJob()"
-								[disabled]="isLoading"
-							>
-							</hyr-button>
-							<hyr-button
 								class="ml-2"
 								type="btn-pink-light"
 								label="talent_acquisition.reject"
 								(clicked)="openRejectModal()"
+								[disabled]="isLoading"
+							>
+							</hyr-button>
+							<hyr-button
+								type="btn-green-light"
+								label="talent_acquisition.approve"
+								(clicked)="approveJob()"
 								[disabled]="isLoading"
 							>
 							</hyr-button>
