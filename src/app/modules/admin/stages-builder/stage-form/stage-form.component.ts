@@ -495,7 +495,7 @@ export class StageFormComponent implements OnInit {
 					this.templateId,
 				),
 				categories: this.categories?.length
-					? this.categories.map((category: any) => this.getCategoryPayload(category))
+					? this.categories.map((category: any) => this.getCategoryPayload(category, true))
 					: undefined,
 			};
 			this.creatingNewStage = true;
@@ -660,13 +660,17 @@ export class StageFormComponent implements OnInit {
 		);
 	}
 
-	getCategoryPayload(category: any): any {
+	getCategoryPayload(category: any, removeId = false): any {
 		return {
 			name: category.name,
 			check_list:
 				category.check_list && category.check_list.length
 					? category.check_list.map((checkList: any, index: number) => {
-							return { ...this.getCheckListItemPayload(checkList), order: index };
+							return {
+								...this.getCheckListItemPayload(checkList),
+								order: index,
+								...(removeId && { _id: undefined }),
+							};
 					  })
 					: undefined,
 		};
@@ -699,6 +703,7 @@ export class StageFormComponent implements OnInit {
 							);
 						});
 				} else {
+					checkListItem._id = Date.now().toString(36);
 					category.check_list
 						? category.check_list.push(checkListItem)
 						: (category.check_list = [checkListItem]);

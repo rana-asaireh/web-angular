@@ -126,6 +126,7 @@ export interface CheckListItem {
 	is_sensitive_data?: boolean;
 	dynamic_doc_emails?: string[];
 	order: number;
+	toBeRemoved?: boolean;
 }
 
 export interface ActionCategory {
