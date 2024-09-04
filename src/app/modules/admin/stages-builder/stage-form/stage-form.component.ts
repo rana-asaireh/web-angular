@@ -868,10 +868,14 @@ export class StageFormComponent implements OnInit {
 			.join(this.translate.instant('others.comma_v3'));
 	}
 
-	onDrop(event: DndDropEvent, list: ActionCategory): void {
-		const checkLists = list.check_list || [];
+	onDrop(event: DndDropEvent, category: ActionCategory): void {
+		const checkLists = category.check_list || [];
+
 		if (checkLists && (event.dropEffect === 'copy' || event.dropEffect === 'move')) {
 			const checklistToRemove = checkLists.find(checklist => checklist._id === event.data._id);
+			if (!checklistToRemove) {
+				return;
+			}
 			if (typeof event.index === 'undefined') {
 				event.index = checkLists.length;
 			}
@@ -884,7 +888,7 @@ export class StageFormComponent implements OnInit {
 				this.stagesBuilderService
 					.reOrderChecklistItem({
 						stageId: this.stageDetails._id,
-						categoryId: list._id,
+						categoryId: category._id,
 						checklistItemId: event.data._id,
 						order: checkLists.findIndex(item => item === event.data),
 					})
