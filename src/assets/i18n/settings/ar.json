@@ -1031,13 +1031,6 @@
                 "content": "المحتوى"
             },
             "justification": "(سبب القبول أو الرفض)",
-            "cool_inc": {
-                "personal_information": "المعلومات الشخصية ",
-                "interview_assessment": "تقييم المقابلة",
-                "recruitment_use_only": "(لاستخدام فريق التوظيف فقط)",
-                "candidate_interview": "مقابلة المرشح",
-                "evaluation_form": "استمارة تقييم"
-            },
             "save_as_draft": "حفظ كمسودة",
              "select": "اختر",
             "the_category_already_exist": "الفئة موجودة بالفعل!"
@@ -1795,11 +1788,7 @@
             "Universities": "الجامعات",
             "Visastatuses": "حالة التأشيرة",
             "category": "الفئة",
-            "Fahr": "FAHR",
             "Inviews": "انفيوز",
-            "Ntis": "NTIS",
-            "Snb": "SNB",
-            "Tadawul": "تداول",
             "Career fair events": "فعاليات معرض التوظيف",
             "Nouns": "أسماء",
             "Terms and conditions": "الشروط والأحكام",
