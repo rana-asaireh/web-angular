@@ -44,20 +44,18 @@
 			<hyr-button
 				*ngIf="websiteSettings?.must_view_profile_before_action"
 				label="talent_acquisition.view_profile_and_take_action"
-				type="btn-outline-dark"
 				(clicked)="openCandidateProfileForAccept(sharedApplication.jobseeker)"
 			></hyr-button>
 			<hyr-button
 				*ngIf="!websiteSettings?.must_view_profile_before_action"
 				label="talent_acquisition.reject"
 				(clicked)="openAcceptRejectModal(false)"
-				type="btn-pink-light"
+				type="btn-secondary"
 			></hyr-button>
 			<hyr-button
 				*ngIf="!websiteSettings?.must_view_profile_before_action"
 				label="talent_acquisition.accept"
 				(clicked)="openAcceptRejectModal(true)"
-				type="btn-green-light"
 			></hyr-button>
 		</div>
 	</div>
