@@ -194,4 +194,25 @@ export class StagesBuilderService {
 			};
 		});
 	}
+
+	reOrderChecklistItem({
+		stageId,
+		categoryId,
+		checklistItemId,
+		order,
+	}: {
+		stageId: string;
+		categoryId: string;
+		checklistItemId: string;
+		order: number;
+	}): Observable<any> {
+		return this.http.put(
+			`${apiPaths.admin.stagesBuilder.reOrderChecklistItem
+				.replace('{id}', stageId)
+				.replace('{categoryId}', categoryId)
+				.replace('{checklistItemId}', checklistItemId)
+				.replace('{order}', order + '')}`,
+			{},
+		);
+	}
 }

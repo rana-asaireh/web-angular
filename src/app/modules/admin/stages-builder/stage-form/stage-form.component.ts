@@ -29,6 +29,7 @@ import { NotificationsStageModalComponent } from '../notifications-stage-modal/n
 import { AlertTemplate } from '@shared/models/templates';
 import { SalaryScaleService } from '../../offer-settings/salary-scale/service/salary-scale.service';
 import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
+import { DndDropEvent } from 'ngx-drag-drop';
 
 @Component({
 	selector: 'hyr-stage-form',
@@ -391,58 +392,14 @@ export class StageFormComponent implements OnInit {
 				return {
 					_id: category._id,
 					name: category.name,
-					check_list: category.check_list?.map(
-						({
-							_id,
-							project_locations,
-							name,
-							candidate_nationalities,
-							countries_of_residence,
-							document,
-							exclude_project_locations,
-							exclude_candidate_nationalities,
-							exclude_countries_of_residence,
-							two_way_upload,
-							available_for_job_seeker,
-							can_confirm,
-							incharge,
-							required_field,
-							input_definition,
-							is_sensitive_data,
-							incharge_officers,
-							current_approver,
-							document_upload,
-							is_multi_levels_approvers,
-							level1_incharge,
-							level2_incharge,
-							custom_emails,
-							is_exportable,
-							salary_scale_units,
-							dynamic_doc_emails,
-						}) => {
-							return {
+					check_list: category.check_list
+						?.map(
+							({
 								_id,
+								project_locations,
 								name,
-								selectedProjectLocations: project_locations?.map((projectLocation: any) => {
-									return {
-										key: projectLocation._id,
-										value: projectLocation.translations?.[currentLang]?.job_seeker,
-									};
-								}),
-								selectedCandidateNationalities: candidate_nationalities?.map(
-									(candidateNationality: any) => {
-										return {
-											key: candidateNationality._id,
-											value: candidateNationality.translations?.[currentLang]?.job_seeker,
-										};
-									},
-								),
-								selectedCountryOfResidence: countries_of_residence?.map((countryOfResidence: any) => {
-									return {
-										key: countryOfResidence._id,
-										value: countryOfResidence.translations?.[currentLang]?.job_seeker,
-									};
-								}),
+								candidate_nationalities,
+								countries_of_residence,
 								document,
 								exclude_project_locations,
 								exclude_candidate_nationalities,
@@ -452,9 +409,10 @@ export class StageFormComponent implements OnInit {
 								can_confirm,
 								incharge,
 								required_field,
-								input_definition: { ...input_definition, is_sensitive_data },
+								input_definition,
+								is_sensitive_data,
 								incharge_officers,
-								officer_approvers: current_approver?.officer_approvers,
+								current_approver,
 								document_upload,
 								is_multi_levels_approvers,
 								level1_incharge,
@@ -462,11 +420,66 @@ export class StageFormComponent implements OnInit {
 								custom_emails,
 								is_exportable,
 								salary_scale_units,
-								is_sensitive_data,
 								dynamic_doc_emails,
-							};
-						},
-					),
+								order,
+							}) => {
+								return {
+									_id,
+									name,
+									selectedProjectLocations: project_locations?.map((projectLocation: any) => {
+										return {
+											key: projectLocation._id,
+											value: projectLocation.translations?.[currentLang]?.job_seeker,
+										};
+									}),
+									selectedCandidateNationalities: candidate_nationalities?.map(
+										(candidateNationality: any) => {
+											return {
+												key: candidateNationality._id,
+												value: candidateNationality.translations?.[currentLang]?.job_seeker,
+											};
+										},
+									),
+									selectedCountryOfResidence: countries_of_residence?.map(
+										(countryOfResidence: any) => {
+											return {
+												key: countryOfResidence._id,
+												value: countryOfResidence.translations?.[currentLang]?.job_seeker,
+											};
+										},
+									),
+									document,
+									exclude_project_locations,
+									exclude_candidate_nationalities,
+									exclude_countries_of_residence,
+									two_way_upload,
+									available_for_job_seeker,
+									can_confirm,
+									incharge,
+									required_field,
+									input_definition: { ...input_definition, is_sensitive_data },
+									incharge_officers,
+									officer_approvers: current_approver?.officer_approvers,
+									document_upload,
+									is_multi_levels_approvers,
+									level1_incharge,
+									level2_incharge,
+									custom_emails,
+									is_exportable,
+									salary_scale_units,
+									is_sensitive_data,
+									dynamic_doc_emails,
+									order,
+								};
+							},
+						)
+						.sort((checklist1, checklist2) => {
+							return checklist1.order > checklist2.order
+								? 1
+								: checklist1.order === checklist2.order
+								? 0
+								: -1;
+						}),
 				};
 			}) || []
 		);
@@ -850,17 +863,30 @@ export class StageFormComponent implements OnInit {
 			.join(this.translate.instant('others.comma_v3'));
 	}
 
-	onDrop(event: any, list?: any[]): void {
-		if (list && (event.dropEffect === 'copy' || event.dropEffect === 'move')) {
-			const itemToRemove = list.find(item => item._id === event.data._id);
+	onDrop(event: DndDropEvent, list: ActionCategory): void {
+		const checkLists = list.check_list || [];
+		if (checkLists && (event.dropEffect === 'copy' || event.dropEffect === 'move')) {
+			const checklistToRemove = checkLists.find(checklist => checklist._id === event.data._id);
 			if (typeof event.index === 'undefined') {
-				event.index = list.length;
+				event.index = checkLists.length;
 			}
-			list.splice(event.index - 1, 0, event.data);
-			list.splice(
-				list.findIndex(item => item === itemToRemove),
+			checkLists.splice(event.index - 1, 0, event.data);
+			checkLists.splice(
+				checkLists.findIndex(checklist => checklist === checklistToRemove),
 				1,
 			);
+			if (this.stageDetails?._id) {
+				this.stagesBuilderService
+					.reOrderChecklistItem({
+						stageId: this.stageDetails._id,
+						categoryId: list._id,
+						checklistItemId: event.data._id,
+						order: checkLists.findIndex(item => item === event.data),
+					})
+					.subscribe(() => {
+						this.loadStageData();
+					});
+			}
 		}
 	}
 }
