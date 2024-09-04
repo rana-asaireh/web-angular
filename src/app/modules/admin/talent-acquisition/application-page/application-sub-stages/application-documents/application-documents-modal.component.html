@@ -3,14 +3,8 @@
 		<div class="h-100 d-flex flex-column pb-3">
 			<div class="border-bottom p-2">
 				<ul ngbNav #nav="ngbNav" class="mx-n1" [(activeId)]="documentsType" (activeIdChange)="loadDocuments()">
-					<li *ngIf="isShowRoutingDocTab" [ngbNavItem]="DOCUMENT_TYPE.ROUTING_DOC" class="px-1">
-						<a ngbNavLink>{{ 'talent_acquisition.routing_doc' | translate }} </a>
-					</li>
-					<li [ngbNavItem]="DOCUMENT_TYPE.OFFER_LETTER" class="px-1">
-						<a ngbNavLink>{{ 'talent_acquisition.offer_letter' | translate }}</a>
-					</li>
-					<li [ngbNavItem]="DOCUMENT_TYPE.OTHER_ITEM" class="px-1">
-						<a ngbNavLink>{{ 'talent_acquisition.other_item' | translate }}</a>
+					<li *ngFor="let documentTab of documentsTabs" [ngbNavItem]="documentTab.type" class="px-1">
+						<a ngbNavLink>{{ documentTab.label | translate }}</a>
 					</li>
 				</ul>
 			</div>
@@ -42,9 +36,9 @@
 			label="others.download_all"
 			class="mr-auto"
 			type="btn-secondary"
-			(clicked)="downloadAllFiles()"
 			[loading]="isDownloadingApplicationDocuments"
 			[disabled]="isDownloadingApplicationDocuments"
+			(clicked)="downloadAllFiles()"
 		>
 		</hyr-button>
 	</ng-template>

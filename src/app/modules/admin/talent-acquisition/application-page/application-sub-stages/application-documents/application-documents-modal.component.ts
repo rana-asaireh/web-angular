@@ -27,8 +27,8 @@ export class ApplicationDocumentsModalComponent implements OnInit {
 	};
 	documentsType = '';
 	DOCUMENT_TYPE = DOCUMENT_TYPE;
-	isShowRoutingDocTab = false;
 	isDownloadingApplicationDocuments = false;
+	documentsTabs: { label: string; type: string }[] = [];
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -37,15 +37,22 @@ export class ApplicationDocumentsModalComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.generateIsShowRoutingDocTab();
+		this.generateDocumentsTabs();
 		if (this.applicationId) {
 			this.loadDocuments();
 		}
 	}
 
-	generateIsShowRoutingDocTab(): void {
-		this.isShowRoutingDocTab = this.currentUserService.getUserType() !== USER_TYPES.JOB_SEEKER;
-		this.documentsType = this.isShowRoutingDocTab ? DOCUMENT_TYPE.ROUTING_DOC : DOCUMENT_TYPE.OFFER_LETTER;
+	generateDocumentsTabs(): void {
+		const isShowRoutingDocTab = this.currentUserService.getUserType() !== USER_TYPES.JOB_SEEKER;
+		this.documentsType = isShowRoutingDocTab ? DOCUMENT_TYPE.ROUTING_DOC : DOCUMENT_TYPE.OFFER_LETTER;
+		this.documentsTabs = [
+			...(isShowRoutingDocTab
+				? [{ label: 'talent_acquisition.routing_doc', type: DOCUMENT_TYPE.ROUTING_DOC }]
+				: []),
+			{ label: 'talent_acquisition.offer_letter', type: DOCUMENT_TYPE.OFFER_LETTER },
+			{ label: 'talent_acquisition.other_item', type: DOCUMENT_TYPE.OTHER_ITEM },
+		];
 	}
 
 	loadDocuments(): void {
