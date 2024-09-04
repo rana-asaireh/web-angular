@@ -23,6 +23,7 @@ import { FilterCustomizationWrapperComponent } from './filter-customization/filt
 import { FilterCustomizationComponent } from './filter-customization/filter-customization.component';
 import { CvCustomizationComponent } from './cv-customization/cv-customization.component';
 import { WebexSettingsComponent } from './settings-form/webex-settings/webex-settings.component';
+import { TechnicalSupportSettingsComponent } from './technical-support-settings/technical-support-settings.component';
 
 @NgModule({
 	declarations: [
@@ -45,6 +46,7 @@ import { WebexSettingsComponent } from './settings-form/webex-settings/webex-set
 		FilterCustomizationComponent,
 		CvCustomizationComponent,
 		WebexSettingsComponent,
+		TechnicalSupportSettingsComponent,
 	],
 	imports: [
 		CommonModule,

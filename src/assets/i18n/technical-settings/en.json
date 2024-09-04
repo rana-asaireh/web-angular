@@ -1,7 +1,17 @@
 {
     "technical_settings": {
+        "technical_support" : "Technical Support",
         "disable_recaptcha" : "Disable ReCAPTCHA",
         "enable_onsite_offer_invitation": "Enable On-Site Signature Invitation",
+        "set_password" : "Set Password",
+        "change_email" :"Change Email",
+        "user_email" : "User Email",
+        "new_email" : "New Email",
+        "technical_support_settings" : "Technical Support Settings",
+        "temporary_password" : "Temporary Password",
+        "email_changed_successfully" :"Email Changed Successfully",
+        "temporary_password_set_successfully" :"Temporary Password Set Successfully",
+        "are_you_sure_you_want_to_change_email" :"Are you sure you want to change the email?",
         "delegation_feature":"Delegation Feature",
         "hide_job_request_action":"Hide Job Request Action",
         "form_builder_email_trigger" : "Form Builder Email Trigger",
