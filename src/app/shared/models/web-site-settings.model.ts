@@ -150,6 +150,7 @@ export interface WebsiteSettings {
 	registration_form_categories_enabled: boolean;
 	webex_settings: ActiveService;
 	delegation_feature: boolean;
+	disable_recaptcha: boolean;
 }
 
 export interface WebsiteSettingsDefaultValues {

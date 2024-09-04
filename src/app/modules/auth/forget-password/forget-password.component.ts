@@ -1,6 +1,5 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { AuthService } from '../auth.service';
-import { environment } from 'src/environments/environment';
 import { FormGroup } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
@@ -58,13 +57,9 @@ export class ForgetPasswordComponent implements OnInit, OnDestroy {
 			token: '',
 			emailType: forgetPasswordData.emailType,
 		};
-		grecaptcha.enterprise.ready(() => {
-			grecaptcha.enterprise
-				.execute(environment.recaptchaSiteKey, { action: 'FORGET_PASSWORD' })
-				.then((token: any) => {
-					data.token = token;
-					this.submitForgetPassword(data);
-				});
+		this.recaptchaService.executeRecaptcha({ action: 'FORGET_PASSWORD' }).then(({ token }) => {
+			data.token = token;
+			this.submitForgetPassword(data);
 		});
 	}
 

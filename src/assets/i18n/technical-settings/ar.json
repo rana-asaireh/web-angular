@@ -1,5 +1,6 @@
 {
     "technical_settings": {
+        "disable_recaptcha" : "تعطيل ReCAPTCHA",
         "enable_onsite_offer_invitation": "تمكين دعوة التوقيع في الموقع",
         "delegation_feature":"خاصية التفويض",
         "hide_job_request_action":"إخفاء إجراء طلب الوظيفة",

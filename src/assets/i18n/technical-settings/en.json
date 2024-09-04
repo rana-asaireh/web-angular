@@ -1,5 +1,6 @@
 {
     "technical_settings": {
+        "disable_recaptcha" : "Disable ReCAPTCHA",
         "enable_onsite_offer_invitation": "Enable On-Site Signature Invitation",
         "delegation_feature":"Delegation Feature",
         "hide_job_request_action":"Hide Job Request Action",

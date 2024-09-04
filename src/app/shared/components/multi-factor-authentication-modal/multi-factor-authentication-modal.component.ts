@@ -6,7 +6,7 @@ import { AuthService } from 'src/app/modules/auth/auth.service';
 import { User } from '@shared/models/user.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
-import { environment } from '../../../../environments/environment';
+import { RecaptchaService } from 'src/app/modules/auth/recaptcha.service';
 export enum actions {
 	disableMultiFactorAuthentication,
 	verifyMultiFactorAuthentication,
@@ -27,7 +27,11 @@ export class MultiFactorAuthenticationModalComponent {
 		title: 'login.mfa_header',
 	};
 
-	constructor(public modal: NgbActiveModal, private authService: AuthService) {}
+	constructor(
+		public modal: NgbActiveModal,
+		private authService: AuthService,
+		private recaptchaService: RecaptchaService,
+	) {}
 	multiFactorAuthenticationCode: DynamicInput = {
 		key: 'multi_factor_authentication_code',
 		label: 'login.mfa_label',
@@ -51,25 +55,21 @@ export class MultiFactorAuthenticationModalComponent {
 		if (this.formGroup.valid && !this.isLoading) {
 			this.isLoading = true;
 			if (this.action === actions.verifyMultiFactorAuthentication) {
-				grecaptcha.enterprise.ready(() => {
-					grecaptcha.enterprise
-						.execute(environment.recaptchaSiteKey, { action: 'VERIFY_TOKEN' })
-						.then((token: string) => {
-							this.authService
-								.verifyCode({ formGroup: this.formGroup.value, user_id: this.user._id, token })
-								.subscribe(
-									({ code }: { code: string }) => {
-										const userCode = this.authService.decrypt(code);
-										if (userCode === this.formGroup.value.multi_factor_authentication_code) {
-											this.isLoading = false;
-											this.modal.close({ action: 'enabled' });
-										}
-									},
-									() => {
-										this.isLoading = false;
-									},
-								);
-						});
+				this.recaptchaService.executeRecaptcha({ action: 'VERIFY_TOKEN' }).then(({ token }) => {
+					this.authService
+						.verifyCode({ formGroup: this.formGroup.value, user_id: this.user._id, token })
+						.subscribe(
+							({ code }: { code: string }) => {
+								const userCode = this.authService.decrypt(code);
+								if (userCode === this.formGroup.value.multi_factor_authentication_code) {
+									this.isLoading = false;
+									this.modal.close({ action: 'enabled' });
+								}
+							},
+							() => {
+								this.isLoading = false;
+							},
+						);
 				});
 			} else if (this.action === actions.disableMultiFactorAuthentication) {
 				this.authService
