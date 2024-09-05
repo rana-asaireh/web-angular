@@ -167,8 +167,10 @@ import { PdfViewerModule } from 'ng2-pdf-viewer';
 import { viewToolTipPipe } from './pipes/veiw-tooltips.pipe';
 import { JobPostLanguagesKnownFormComponent } from '../modules/admin/man-power-plan/job-posts-list/job-submit/job-post-languages-known-form/job-post-languages-known-form.component';
 import { DynamicInputSchemaFillAnswerPipe } from './pipes/dynamic-Input-schema-fill-answer.pipe';
+import { CustomCarouselComponent } from '../modules/landing-page/components/custom-carousel/custom-carousel.component';
 
 const components = [
+	CustomCarouselComponent,
 	LazyLoadingTemplateComponent,
 	ScrollLazyLoadingComponent,
 	secondaryStepperComponent,

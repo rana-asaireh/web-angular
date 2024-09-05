@@ -1,0 +1,22 @@
+<div class="carousel-container overflow-hidden w-100">
+	<div
+		class="d-flex carousel-wrapper"
+		[ngClass]="['mx-n' + spacing]"
+		(mouseenter)="stopAutoplay()"
+		(mouseleave)="startAutoplay()"
+	>
+		<div
+			*ngFor="let item of jobs"
+			[ngStyle]="{
+				flex: '0 0 calc(100% / ' + slidesToShow + ')'
+			}"
+			[ngClass]="['px-' + spacing]"
+		>
+			<ng-container *ngTemplateOutlet="cardTemplateRef; context: { $implicit: item }"></ng-container>
+		</div>
+	</div>
+	<div class="d-flex justify-content-center gap-1 mt-3">
+		<button (click)="prevSlide()">&#10094;</button>
+		<button (click)="nextSlide()">&#10095;</button>
+	</div>
+</div>
