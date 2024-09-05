@@ -872,31 +872,33 @@ export class StageFormComponent implements OnInit {
 	onDrop(event: DndDropEvent, category: ActionCategory): void {
 		const checkLists = category.check_list || [];
 
-		if (checkLists && (event.dropEffect === 'copy' || event.dropEffect === 'move')) {
-			const checklistToRemove = checkLists.find(checklist => checklist._id === event.data._id);
-			if (!checklistToRemove) {
-				return;
-			}
-			if (typeof event.index === 'undefined') {
-				event.index = checkLists.length;
-			}
-			checkLists.splice(event.index - 1, 0, event.data);
-			checkLists.splice(
-				checkLists.findIndex(checklist => checklist === checklistToRemove),
-				1,
-			);
-			if (this.stageDetails?._id) {
-				this.stagesBuilderService
-					.reOrderChecklistItem({
-						stageId: this.stageDetails._id,
-						categoryId: category._id,
-						checklistItemId: event.data._id,
-						order: checkLists.findIndex(item => item === event.data),
-					})
-					.subscribe(() => {
-						this.loadStageData();
-					});
-			}
+		if (!checkLists.length || !(event.dropEffect === 'copy' || event.dropEffect === 'move')) {
+			return;
+		}
+
+		const checklistToRemove = checkLists.find(checklist => checklist._id === event.data._id);
+		if (!checklistToRemove) {
+			return;
+		}
+		if (typeof event.index === 'undefined') {
+			event.index = checkLists.length;
+		}
+		checkLists.splice(event.index - 1, 0, event.data);
+		checkLists.splice(
+			checkLists.findIndex(checklist => checklist === checklistToRemove),
+			1,
+		);
+		if (this.stageDetails?._id) {
+			this.stagesBuilderService
+				.reOrderChecklistItem({
+					stageId: this.stageDetails._id,
+					categoryId: category._id,
+					checklistItemId: event.data._id,
+					order: checkLists.findIndex(item => item === event.data),
+				})
+				.subscribe(() => {
+					this.loadStageData();
+				});
 		}
 	}
 }
