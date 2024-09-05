@@ -185,6 +185,7 @@ export class DashboardV2Service {
 		const currentLang = this.currentUserService.getCurrentLanguage()?.toUpperCase() || LANGUAGE.EN;
 		return jobsDetails.hits.hits.map((data: Hit) => {
 			const numberOfVacancies = data._source.basic_details.number_of_vacancies;
+			const orgStructure = data._source?.basic_details?.org_structure;
 			return {
 				job_number: data._source.job_post_number,
 				job_title: data._source.basic_details.title,
@@ -192,9 +193,7 @@ export class DashboardV2Service {
 				city: data._source.extra_details?.job_city
 					?.map((city: DropdownItem) => city.translations?.[currentLang]?.job_post)
 					?.join(','),
-				org_structure:
-					data._source.basic_details.org_structure?.translations?.[currentLang]?.name ||
-					data._source.basic_details?.org_structure?.name,
+				org_structure: orgStructure?.translations?.[currentLang]?.name || orgStructure?.name,
 				number_of_vacancies: numberOfVacancies,
 				number_of_open_vacancies: Math.max(0, numberOfVacancies - data._source.closed_vacancies),
 				salary_range:

@@ -47,11 +47,11 @@ export class OrgStructeSelectionModalComponent implements OnInit {
 					placeholder: 'others.enter_v2',
 					value: data?.[0]?._id,
 					options:
-						data?.docs.map((value: any, index: any) => {
+						data?.docs.map(({ _id, translations, name }: OrgStructure, index: any) => {
 							return {
 								id: index,
-								key: value._id,
-								value: value.translations?.[this.currentUserLanguage].name || value.name,
+								key: _id,
+								value: translations?.[this.currentUserLanguage].name || name,
 							};
 						}) || [],
 					validation: {

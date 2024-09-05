@@ -61,7 +61,7 @@
 								{{ 'talent_acquisition.org_structure' | translate }}</span
 							>
 							<span class="text-color">{{
-								jobApplication?.job_post?.basic_details?.org_structure?.translations?.[currentLang]?.name||jobApplication?.job_post?.basic_details?.org_structure?.name
+								jobApplication?.job_post?.basic_details?.org_structure | getFieldTranslation
 							}}</span>
 						</div>
 

@@ -227,11 +227,11 @@ export class UserModalComponent implements OnInit {
 	}
 
 	setOrgStructuresOptions(orgStructures: OrgStructure[]): void {
-		this.orgStructures.options = orgStructures.map((orgStructure: OrgStructure, index: number) => {
+		this.orgStructures.options = orgStructures.map(({ _id, translations, name }: OrgStructure, index: number) => {
 			return {
 				id: index,
-				key: orgStructure._id,
-				value: orgStructure.translations?.[this.currentLanguage]?.name || orgStructure.name,
+				key: _id,
+				value: translations?.[this.currentLanguage]?.name || name,
 			};
 		});
 	}
@@ -249,13 +249,13 @@ export class UserModalComponent implements OnInit {
 		});
 		this.canRequestJobUpdated();
 		this.canReceiveApplicantUpdated();
-		user.admin_org_structures?.forEach(orgStructure => {
-			const orgStructureFoundedInOptions = this.orgStructures.options?.some(el => el.key === orgStructure._id);
+		user.admin_org_structures?.forEach(({ _id, translations, name }) => {
+			const orgStructureFoundedInOptions = this.orgStructures.options?.some(el => el.key === _id);
 			if (!orgStructureFoundedInOptions) {
 				this.orgStructures.options?.push({
 					id: this.orgStructures.options.length + 1,
-					key: orgStructure._id,
-					value: orgStructure.translations?.[this.currentLanguage]?.name || orgStructure.name,
+					key: _id,
+					value: translations?.[this.currentLanguage]?.name || name,
 				});
 			}
 		});

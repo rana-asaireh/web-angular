@@ -24,7 +24,7 @@
 					<div class="mt-1">
 						<h6 class="mb-1">{{ 'man_power_plan.org_structure' | translate }}</h6>
 						<p class="text-color mb-0">
-							{{ jobPost?.basic_details?.org_structure?.translations?.[lang]?.name ||jobPost?.basic_details?.org_structure?.name }}
+							{{ jobPost?.basic_details?.org_structure | getFieldTranslation }}
 						</p>
 					</div>
 

@@ -46,7 +46,7 @@
 							{{ 'man_power_plan.org_structure' | translate }}
 						</p>
 						<p class="mb-2 text-color">
-							{{applicantData?.job_post?.basic_details?.org_structure?.translations?.[currentLanguage]?.name || applicantData?.job_post?.basic_details?.org_structure?.name }}
+							{{ applicantData?.job_post?.basic_details?.org_structure | getFieldTranslation }}
 						</p>
 						<ng-container *ngIf="applicantData?.job_post?.basic_details?.hiringManagers?.length">
 							<p class="m-0 mb-1 font-weight-bold">

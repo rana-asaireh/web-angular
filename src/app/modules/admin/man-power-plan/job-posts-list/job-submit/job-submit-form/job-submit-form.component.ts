@@ -1318,11 +1318,11 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		if (selected) {
 			options = options.filter(option => !option.deleted || (option.deleted && option._id === selected));
 		}
-		this.orgStructure.options = options.map((orgStructure, index) => {
-			const deletedTag = orgStructure.deleted ? ' - ' + this.translateService.instant('others.deleted') : '';
+		this.orgStructure.options = options.map(({ _id, translations, name, deleted }, index) => {
+			const deletedTag = deleted ? ' - ' + this.translateService.instant('others.deleted') : '';
 			return {
-				key: orgStructure._id,
-				value: (orgStructure.translations?.[this.language]?.name || orgStructure.name) + deletedTag,
+				key: _id,
+				value: (translations?.[this.language]?.name || name) + deletedTag,
 				id: index,
 			};
 		});
@@ -1857,11 +1857,11 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		}
 		if (this.formInitialValue?.targetedOrgStructuresItems) {
 			const currentOption = this.formInitialValue.targetedOrgStructuresItems?.map(
-				(orgStructure: OrgStructure, index: number) => {
+				({ _id, translations, name }: OrgStructure, index: number) => {
 					return {
 						id: index,
-						key: orgStructure._id,
-						value: orgStructure.translations?.[this.language]?.name || orgStructure.name,
+						key: _id,
+						value: translations?.[this.language]?.name || name,
 					};
 				},
 			);
@@ -3445,13 +3445,15 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			.subscribe((orgStructureList: OrgStructureDocs) => {
 				this.orgStructureList = orgStructureList.docs;
 				this.updateOrgStructureList.emit(orgStructureList.docs);
-				event.input.options = orgStructureList.docs.map((orgStructure: OrgStructure, index: number) => {
-					return {
-						id: index,
-						key: orgStructure._id,
-						value: orgStructure.translations?.[this.language]?.name || orgStructure.name,
-					};
-				});
+				event.input.options = orgStructureList.docs.map(
+					({ _id, translations, name }: OrgStructure, index: number) => {
+						return {
+							id: index,
+							key: _id,
+							value: translations?.[this.language]?.name || name,
+						};
+					},
+				);
 			});
 	}
 	changeValidationMinOnSchema(schema: InputBase | undefined, date: Date): void {
@@ -3479,13 +3481,15 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		this.orgStructureService
 			.getAll({ name: $event?.data?.term || '' })
 			.subscribe((orgStructures: OrgStructureDocs) => {
-				$event.input.options = orgStructures?.docs?.map((orgStructure: OrgStructure, index: number) => {
-					return {
-						id: index,
-						key: orgStructure._id,
-						value: orgStructure.translations?.[this.language]?.name || orgStructure.name,
-					};
-				});
+				$event.input.options = orgStructures?.docs?.map(
+					({ _id, translations, name }: OrgStructure, index: number) => {
+						return {
+							id: index,
+							key: _id,
+							value: translations?.[this.language]?.name || name,
+						};
+					},
+				);
 			});
 	}
 

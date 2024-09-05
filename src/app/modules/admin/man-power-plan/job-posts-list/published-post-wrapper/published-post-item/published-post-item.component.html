@@ -69,7 +69,7 @@
 
 					<div class="my-1 text-color">
 						{{ 'man_power_plan.relates_to' | translate }}
-						{{ jobPost?.basic_details?.org_structure?.translations?.[lang]?.name ||jobPost?.basic_details?.org_structure?.name }}
+						{{ jobPost?.basic_details?.org_structure | getFieldTranslation }}
 					</div>
 					<div class="text-color">
 						{{ 'man_power_plan.expires_on' | translate }}

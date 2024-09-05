@@ -192,7 +192,7 @@
 					}}</span>
 
 					<p class="pt-1 text-color">
-						{{interview?.job_application?.job_post?.basic_details?.org_structure?.translations?.[currentUserLanguage]?.name || interview?.job_application?.job_post?.basic_details?.org_structure?.name }}
+						{{ interview?.job_application?.job_post?.basic_details?.org_structure | getFieldTranslation }}
 					</p>
 				</div>
 

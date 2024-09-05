@@ -52,6 +52,7 @@ import { HiringOfferModel } from '@shared/models/hiring-offer.model';
 import { isNotNullable } from '@shared/utilities/object';
 import { UsersService } from 'src/app/modules/admin/users/services/users.service';
 import { SalaryRangeService } from 'src/app/modules/admin/offer-settings/salary-scale/salary-range/salary-range.service';
+import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 @Component({
 	selector: 'hyr-offer-details-form',
 	templateUrl: './offer-details-form.component.html',
@@ -1148,6 +1149,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	replaceOfferVariables(offer: string): string {
 		const formattedDate = new LocalizedDatePipe(this.translateService);
 		const pluralTranslate = new PluralTranslatePipe(this.currentUserService);
+		const getFieldTranslation = new getFieldTranslationPipe(this.currentUserService);
 		const variablesToReplace = [
 			{
 				name: '${Job_Title}',
@@ -1174,10 +1176,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			},
 			{
 				name: '${Company_Name}',
-				value:
-					this.jobPost?.basic_details?.org_structure.translations?.[this.LANGUAGE]?.name ||
-					this.jobPost?.basic_details?.org_structure?.name ||
-					'${Company_Name}',
+				value: getFieldTranslation.transform(this.jobPost?.basic_details?.org_structure) || '${Company_Name}',
 			},
 			{ name: '${Applicant_Name}', value: this.application?.jobseeker?.full_name },
 			{

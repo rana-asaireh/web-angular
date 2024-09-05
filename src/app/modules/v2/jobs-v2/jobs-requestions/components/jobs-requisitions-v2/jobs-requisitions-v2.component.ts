@@ -206,11 +206,11 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 		this.orgStructDropdown = new Dropdown({
 			key: JOB_POST_GENERAL.ORG_STRUCT_DROPDOWN,
 			label: 'man_power_plan.org_structure',
-			options: this.userOrgStructures.map((value: any, index: any) => {
+			options: this.userOrgStructures.map(({ _id, translations, name }: OrgStructure, index: any) => {
 				return {
 					id: index,
-					key: value._id,
-					value: value?.translations?.[this.currentUserLanguage]?.name || value.name,
+					key: _id,
+					value: translations?.[this.currentUserLanguage]?.name || name,
 				};
 			}),
 			value: this.selectedOrgStructId || null,

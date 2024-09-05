@@ -7,7 +7,7 @@
 						{{ item?.job_application?.job_post?.basic_details?.title }}
 					</p>
 					<p class="color-text font-weight-lighter">
-						{{item?.job_application?.job_post?.basic_details?.org_structure?.translations?.[currentLang]?.name|| item?.job_application?.job_post?.basic_details?.org_structure?.name }}
+						{{ item?.job_application?.job_post?.basic_details?.org_structure | getFieldTranslation }}
 					</p>
 					<p class="color-text font-weight-lighter">
 						{{ 'dashboard.published_on' | translate }}
