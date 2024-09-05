@@ -1,0 +1,98 @@
+<div class="d-flex justify-content-center">
+	<img src="/assets/images/tech-talent/logo.png" class="w-50" />
+</div>
+<section class="py-5">
+	<div class="container">
+		<div class="fs-18 text-black text-center line-h-24">
+			{{ 'talent_hub.registration_form' | translate }}
+		</div>
+		<div class="fs-14 mt-4 text-color line-h-24 text-left">
+			{{ 'talent_hub.employment_services_initiative' | translate }}
+		</div>
+		<div class="fs-14 mt-2 text-color line-h-24 text-left">
+			{{ 'talent_hub.initiative_description_1' | translate }}
+		</div>
+		<div class="fs-14 mt-2 text-color line-h-24 text-left">
+			{{ 'talent_hub.initiative_description_2' | translate }}
+		</div>
+		<div class="fs-14 mt-2 text-color line-h-24 text-left">
+			{{ 'talent_hub.initiative_description_3' | translate }}
+		</div>
+		<div class="fs-14 mt-2 text-color line-h-24 text-left mb-4">
+			{{ 'talent_hub.initiative_description_4' | translate }}
+		</div>
+		<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false">
+			<ng-template #itemTemplate>
+				<div class="d-flex flex-wrap row-gap-1 mx-n3 pb-4">
+					<div class="col-12 col-md-6">
+						<hyr-dynamic-input-painter
+							[inputData]="alreadyRegisteredInput"
+							[formGroup]="formGroup"
+						></hyr-dynamic-input-painter>
+					</div>
+					<div class="col-12 col-md-6">
+						<hyr-dynamic-input-painter
+							[inputData]="nameInput"
+							[formGroup]="formGroup"
+						></hyr-dynamic-input-painter>
+					</div>
+					<div class="col-12 col-md-6">
+						<hyr-dynamic-input-painter
+							[inputData]="companyRegisterInput"
+							[formGroup]="formGroup"
+						></hyr-dynamic-input-painter>
+					</div>
+					<div class="col-12 col-md-6">
+						<hyr-dynamic-input-painter
+							[inputData]="contactPersonInput"
+							[formGroup]="formGroup"
+						></hyr-dynamic-input-painter>
+					</div>
+					<div class="col-12 col-md-6">
+						<hyr-dynamic-input-painter
+							[inputData]="phoneNumberInput"
+							[formGroup]="formGroup"
+						></hyr-dynamic-input-painter>
+					</div>
+					<div class="col-12 col-md-6">
+						<hyr-dynamic-input-painter
+							[inputData]="emailInput"
+							[formGroup]="formGroup"
+						></hyr-dynamic-input-painter>
+					</div>
+					<div class="col-12 col-md-6">
+						<hyr-dynamic-input-painter
+							[inputData]="websiteInput"
+							[formGroup]="formGroup"
+						></hyr-dynamic-input-painter>
+					</div>
+					<div class="col-12 col-md-6">
+						<hyr-dynamic-input-painter
+							[inputData]="companySizeInput"
+							[formGroup]="formGroup"
+						></hyr-dynamic-input-painter>
+					</div>
+					<div class="col-12 col-md-6">
+						<hyr-dynamic-input-painter
+							[inputData]="companyFieldInput"
+							[formGroup]="formGroup"
+						></hyr-dynamic-input-painter>
+					</div>
+					<div class="col-12 col-md-6">
+						<hyr-dynamic-input-painter
+							[inputData]="communicationChannelInput"
+							[formGroup]="formGroup"
+						></hyr-dynamic-input-painter>
+					</div>
+				</div>
+				<hyr-button
+					type="btn-primary"
+					label="others.submit"
+					size="btn-lg"
+					[loading]="saving"
+					(clicked)="saveSubmission()"
+				></hyr-button>
+			</ng-template>
+		</hyr-primary-card-wrapper>
+	</div>
+</section>
