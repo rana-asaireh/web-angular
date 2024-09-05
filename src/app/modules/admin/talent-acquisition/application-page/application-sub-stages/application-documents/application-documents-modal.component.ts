@@ -5,9 +5,9 @@ import { downloadFile } from '@shared/utilities/download-file';
 import { TalentAcquisitionService } from '../../../services/talent-acquisition.service';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { ApplicationDetailService } from '../../application-detail.service';
-import { DOCUMENT_TYPE } from '@shared/constants/document';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { USER_TYPES } from '@shared/constants/users';
+import { DOCUMENT_TYPE } from '@shared/constants/offer-letter';
 
 @Component({
 	selector: 'hyr-application-documents-modal',
@@ -26,7 +26,6 @@ export class ApplicationDocumentsModalComponent implements OnInit {
 		withPadding: false,
 	};
 	documentsType = '';
-	DOCUMENT_TYPE = DOCUMENT_TYPE;
 	isDownloadingApplicationDocuments = false;
 	documentsTabs: { label: string; type: string }[] = [];
 
