@@ -1,6 +1,6 @@
 import { ChecklistResponse } from '@shared/models/checklist.mode';
 import { ActionCategory, CheckListItem, Stage } from '@shared/models/stages.model';
-import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { Applicant } from '@shared/models/applicant';
 
@@ -10,7 +10,7 @@ import { Applicant } from '@shared/models/applicant';
 	styleUrls: ['./checklist-category.component.scss'],
 	changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class ChecklistCategoryComponent {
+export class ChecklistCategoryComponent implements OnInit {
 	@Input() editableMode = true;
 	@Input() canDoActionOnJobApplication = true;
 	@Input() category!: ActionCategory;
@@ -20,6 +20,16 @@ export class ChecklistCategoryComponent {
 	@Input() jobPost: JobPostGETModel | null = null;
 	@Output() checklistItemUpdated = new EventEmitter();
 	@Output() documentUpdated = new EventEmitter();
+
+	ngOnInit(): void {
+		this.sortChecklistsByOrder();
+	}
+
+	sortChecklistsByOrder(): void {
+		this.category.check_list = this.category.check_list?.sort((checklist1, checklist2) => {
+			return checklist1.order > checklist2.order ? 1 : checklist1.order === checklist2.order ? 0 : -1;
+		});
+	}
 
 	getChecklistItemValueById(checklistItemId: string): ChecklistResponse | undefined {
 		return this.checklistValues?.find((item: ChecklistResponse) => item.checklist._id === checklistItemId);

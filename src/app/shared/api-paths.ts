@@ -628,6 +628,9 @@ export const apiPaths = {
 				environment.apiPath + '/application-stages/{id}/category/{categoryId}/category-item/{itemId}',
 			deleteCategoryItem:
 				environment.apiPath + '/application-stages/{id}/category/{categoryId}/category-item/{itemId}',
+			reOrderChecklistItem:
+				environment.apiPath +
+				'/application-stages/{id}/category/{categoryId}/category-item/{checklistItemId}/reorder/{order}',
 			getActions: environment.apiPath + '/application-stages/actions',
 			templates: {
 				list: `${environment.apiPath}/stage-templates`,
