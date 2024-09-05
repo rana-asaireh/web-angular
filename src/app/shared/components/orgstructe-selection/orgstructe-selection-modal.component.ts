@@ -78,13 +78,15 @@ export class OrgStructeSelectionModalComponent implements OnInit {
 		this.orgStructureService
 			.getCurrentUserOrgStructures({ search: $event?.data?.term || '', populate: false })
 			.subscribe((orgStructures: OrgStructureDocs) => {
-				$event.input.options = orgStructures.docs.map((orgStructure: OrgStructure, index: number) => {
-					return {
-						id: index,
-						key: orgStructure._id,
-						value: orgStructure.name,
-					};
-				});
+				$event.input.options = orgStructures.docs.map(
+					({ _id, translations, name }: OrgStructure, index: number) => {
+						return {
+							id: index,
+							key: _id,
+							value: translations?.[this.currentUserLanguage].name || name,
+						};
+					},
+				);
 			});
 	}
 
