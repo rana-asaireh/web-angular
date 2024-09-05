@@ -107,7 +107,6 @@ export class SubmitOrgStructureFormComponent implements OnInit, OnChanges {
 				]),
 			);
 			this.initializeUploadLogo();
-			this.formGroup.value.translations = this.orgItemDetails.translations;
 		}
 	}
 
