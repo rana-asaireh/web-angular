@@ -2,6 +2,8 @@
     "technical_settings": {
         "technical_support" : "الدعم الفني",
         "disable_recaptcha" : "تعطيل ReCAPTCHA",
+        "company_name_en" : "اسم الشركة (الإنجليزية)",
+        "company_name_ar" : "اسم الشركة (العربية)",
         "enable_onsite_offer_invitation": "تمكين دعوة التوقيع في الموقع",
         "set_password" : "وضع كلمة المرور",
         "change_email" :"تغيير البريد الالكتروني",

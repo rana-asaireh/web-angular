@@ -151,7 +151,12 @@ export interface WebsiteSettings {
 	webex_settings: ActiveService;
 	delegation_feature: boolean;
 	disable_recaptcha: boolean;
+	translations: WebsiteSettingsTranslationsFields;
 }
+
+export type WebsiteSettingsTranslationsFields = {
+	[key in string]: { company_name: string };
+};
 
 export interface WebsiteSettingsDefaultValues {
 	_id: string;
