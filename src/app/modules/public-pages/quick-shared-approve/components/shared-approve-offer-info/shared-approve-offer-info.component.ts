@@ -1,6 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { apiPaths } from '@shared/api-paths';
 import { USER_TYPES } from '@shared/constants/users';
 import { Applicant, JobSeeker } from '@shared/models/applicant';
@@ -10,8 +9,8 @@ import { Stage } from '@shared/models/stages.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { downloadFile } from '@shared/utilities/download-file';
 import { replaceAllTemplateVariablesOccurrences } from '@shared/utilities/string';
-import { ApplicationDocumentsComponent } from 'src/app/modules/admin/talent-acquisition/application-page/application-sub-stages/application-documents/application-documents.component';
 import { InterviewService } from 'src/app/modules/admin/talent-acquisition/services/interview.service';
+import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 
 @Component({
 	selector: 'hyr-shared-approve-offer-info',
@@ -37,8 +36,8 @@ export class SharedApproveOfferInfoComponent implements OnInit {
 	constructor(
 		private router: Router,
 		private currentUserService: CurrentUserService,
-		private modalService: NgbModal,
 		private interviewService: InterviewService,
+		private talentAcquisitionService: TalentAcquisitionService,
 	) {}
 
 	ngOnInit(): void {
@@ -123,7 +122,6 @@ export class SharedApproveOfferInfoComponent implements OnInit {
 	}
 
 	viewUploadedDocuments(): void {
-		const modalReference = this.modalService.open(ApplicationDocumentsComponent);
-		modalReference.componentInstance.applicationId = this.jobApplication._id;
+		this.talentAcquisitionService.viewUploadedDocuments({ applicationId: this.jobApplication._id });
 	}
 }

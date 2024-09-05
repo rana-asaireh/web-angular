@@ -528,6 +528,7 @@ export const apiPaths = {
 			sharedJobApplications: environment.apiPath + '/job-applications/current-user/shared',
 			checklistWithDocumentAction: environment.apiPath + '/job-applications/{id}/stage-action',
 			findApplicationDocuments: `${environment.apiPath}/job-applications/{id}/documents`,
+			downloadApplicationDocuments: `${environment.apiPath}/job-applications/{id}/documents/download`,
 			getPublicSharedAction: environment.apiPath + '/public-action/{id}',
 			generateJobOffer: environment.apiPath + '/job-offer/{id}',
 			previewJobOfferDocument: environment.apiPath + '/job-offer/{id}/preview',

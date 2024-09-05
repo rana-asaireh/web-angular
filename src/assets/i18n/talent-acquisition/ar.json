@@ -2,6 +2,7 @@
     "talent_acquisition": {
         "approve_date" : "تاريخ الموافقة",
         "reject_date" : "تاريخ الرفض",
+        "other_item":"عنصر آخر",
         "accept_invitation": "قبول الدعوة",
         "invitation_accepted" : "تم قبول الدعوة",
         "invitation_expired" : "انتهت صلاحية الدعوة",

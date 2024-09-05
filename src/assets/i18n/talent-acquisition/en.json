@@ -2,6 +2,7 @@
     "talent_acquisition": {
         "approve_date" : "Approve Date",
         "reject_date" : "Reject Date",
+        "other_item":"Other Item",
         "offer_invitation_history" : "Offer Invitation History",
         "invitation_accepted" : "Invitation Accepted",
         "invitation_expired" : "Invitation Expired",
