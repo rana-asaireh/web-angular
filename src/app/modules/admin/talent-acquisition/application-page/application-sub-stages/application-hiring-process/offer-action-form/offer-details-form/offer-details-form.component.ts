@@ -72,6 +72,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		private currentUserService: CurrentUserService,
 		private usersService: UsersService,
 		public salaryRangeService: SalaryRangeService,
+		private getFieldTranslation: getFieldTranslationPipe,
 	) {}
 	@Input() editableMode = true;
 	@Output() offerShared = new EventEmitter<any>();
@@ -1149,7 +1150,6 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	replaceOfferVariables(offer: string): string {
 		const formattedDate = new LocalizedDatePipe(this.translateService);
 		const pluralTranslate = new PluralTranslatePipe(this.currentUserService);
-		const getFieldTranslation = new getFieldTranslationPipe(this.currentUserService);
 		const variablesToReplace = [
 			{
 				name: '${Job_Title}',
@@ -1176,7 +1176,8 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			},
 			{
 				name: '${Company_Name}',
-				value: getFieldTranslation.transform(this.jobPost?.basic_details?.org_structure) || '${Company_Name}',
+				value:
+					this.getFieldTranslation.transform(this.jobPost?.basic_details?.org_structure) || '${Company_Name}',
 			},
 			{ name: '${Applicant_Name}', value: this.application?.jobseeker?.full_name },
 			{

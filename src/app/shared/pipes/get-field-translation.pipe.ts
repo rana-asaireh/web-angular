@@ -5,15 +5,13 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 	name: 'getFieldTranslation',
 })
 export class getFieldTranslationPipe implements PipeTransform {
-	constructor(private currentUserService: CurrentUserService) {}
+	currentUserLanguage = '';
 
-	/**
-	 * convert date of birth to age
-	 * @param value string - date of birth
-	 * @returns age
-	 */
+	constructor(private currentUserService: CurrentUserService) {
+		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
+	}
+
 	transform(field: any, key = 'name'): string {
-		const currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
-		return field?.translations?.[currentUserLanguage]?.[key] || field?.[key] || '';
+		return field?.translations?.[this.currentUserLanguage]?.[key] || field?.[key] || '';
 	}
 }
