@@ -23,7 +23,7 @@
 					(checkboxUpdated)="switchUser()"
 				></hyr-dynamic-input-painter>
 			</div> -->
-			<div class="d-flex mr-2" *ngIf="!isAuthenticated">
+			<div class="d-flex mr-2" *ngIf="!isAuthenticated && !hideLoginSection">
 				<a *ngIf="!isAuthenticationPage" routerLink="/auth" class="mr-3 text-dark">{{
 					'login.login' | translate
 				}}</a>
@@ -38,7 +38,10 @@
 				showFullText="true"
 				[ngClass]="{ 'd-none': isAuthenticated }"
 			></hyr-language-selector>
-			<div class="d-inline-flex justify-content-end position-relative fs-22 ml-4" *ngIf="isAuthenticated">
+			<div
+				class="d-inline-flex justify-content-end position-relative fs-22 ml-4"
+				*ngIf="isAuthenticated && !hideLoginSection"
+			>
 				<div class="notification-button">
 					<hyr-button
 						[curve]="true"
@@ -52,7 +55,7 @@
 					class="rounded-circle position-absolute bg-danger notification-count text-center text-white fs-12"
 				></span>
 			</div>
-			<div class="px-2 cursor-pointer" *ngIf="isAuthenticated">
+			<div class="px-2 cursor-pointer" *ngIf="isAuthenticated && !hideLoginSection">
 				<hyr-button
 					[curve]="true"
 					icon="ri-question-line"
@@ -60,7 +63,7 @@
 					(clicked)="helpPanelShown(!isHelpPanelShown)"
 				></hyr-button>
 			</div>
-			<hyr-user-card [isOnLandingPage]="false" *ngIf="isAuthenticated"></hyr-user-card>
+			<hyr-user-card [isOnLandingPage]="false" *ngIf="isAuthenticated && !hideLoginSection"></hyr-user-card>
 		</div>
 	</div>
 	<hyr-notification-panel

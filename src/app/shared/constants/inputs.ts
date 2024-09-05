@@ -151,6 +151,8 @@ export enum DROPDOWN_VALUES {
 	COMPANY_TYPE = 'companyType',
 	EXPECTED_MONTHLY_SALARY_PERCENTAGE_RANGES = 'expectedMonthlySalaryPercentageRanges',
 	INVIEWS_JOBS = 'inviews_jobs',
+	HUB_COMPANY_SIZE = 'hub_company_size',
+	COMMUNICATION_CHANNEL = 'communication_channel',
 }
 
 export enum DROPDOWN_VALUES_INPUTS {

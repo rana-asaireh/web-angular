@@ -978,4 +978,9 @@ export const apiPaths = {
 			delete: `${environment.apiPath}/employers-jobs/{id}`,
 		},
 	},
+	talentHub: {
+		submissions: {
+			create: `${environment.apiPath}/talent-hub-submission`,
+		},
+	},
 };
