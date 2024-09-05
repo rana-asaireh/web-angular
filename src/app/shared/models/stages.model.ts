@@ -4,6 +4,7 @@ import { User } from './user.model';
 import { OfferLetter } from './hiring-offer.model';
 import { AlertTemplate } from './templates';
 import { SalaryScaleUnit } from './salary-scale-units.model';
+import { DropdownListItem } from './dropdown-list-item.model';
 
 export interface Stage {
 	total_job_applications?: number;
@@ -99,7 +100,7 @@ export interface CheckListItem {
 	exclude_project_locations: boolean;
 	candidate_nationalities: string[];
 	exclude_candidate_nationalities: boolean;
-	countries_of_residence: string[];
+	countries_of_residence: DropdownListItem[];
 	exclude_countries_of_residence: boolean;
 	document: boolean;
 	two_way_upload: boolean;

@@ -30,6 +30,7 @@ import { AlertTemplate } from '@shared/models/templates';
 import { SalaryScaleService } from '../../offer-settings/salary-scale/service/salary-scale.service';
 import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
 import { DndDropEvent } from 'ngx-drag-drop';
+import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
 
 @Component({
 	selector: 'hyr-stage-form',
@@ -441,7 +442,7 @@ export class StageFormComponent implements OnInit {
 										},
 									),
 									selectedCountryOfResidence: countries_of_residence?.map(
-										(countryOfResidence: any) => {
+										(countryOfResidence: DropdownListItem) => {
 											return {
 												key: countryOfResidence._id,
 												value: countryOfResidence.translations?.[currentLang]?.job_seeker,
@@ -495,7 +496,7 @@ export class StageFormComponent implements OnInit {
 					this.templateId,
 				),
 				categories: this.categories?.length
-					? this.categories.map((category: any) => this.getCategoryPayload(category, true))
+					? this.categories.map((category: ActionCategory) => this.getCategoryPayload(category, true))
 					: undefined,
 			};
 			this.creatingNewStage = true;
