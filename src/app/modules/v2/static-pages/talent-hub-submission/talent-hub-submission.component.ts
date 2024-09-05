@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { TranslateService } from '@ngx-translate/core';
 import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
@@ -7,13 +7,14 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { TalentHubService } from '../services/talent-hub.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { environment } from 'src/environments/environment';
+import { RecaptchaService } from 'src/app/modules/auth/recaptcha.service';
 
 @Component({
 	selector: 'hyr-talent-hub-submission',
 	templateUrl: './talent-hub-submission.component.html',
 	styleUrls: ['./talent-hub-submission.component.scss'],
 })
-export class TalentHubSubmissionComponent {
+export class TalentHubSubmissionComponent implements OnInit, OnDestroy {
 	formGroup = new FormGroup({});
 	saving = false;
 	nameInput: DynamicInput = {
@@ -122,7 +123,12 @@ export class TalentHubSubmissionComponent {
 		private translateService: TranslateService,
 		private talentHubService: TalentHubService,
 		private toastService: ToastService,
+		private recaptchaService: RecaptchaService,
 	) {}
+
+	ngOnInit(): void {
+		this.recaptchaService.loadScript();
+	}
 
 	saveSubmission(): void {
 		this.formGroup.markAllAsTouched();
@@ -130,11 +136,11 @@ export class TalentHubSubmissionComponent {
 			return;
 		}
 
+		this.saving = true;
 		grecaptcha.enterprise.ready(() => {
 			grecaptcha.enterprise
 				.execute(environment.recaptchaSiteKey, { action: 'HUB_SUBMISSION' })
 				.then((token: String) => {
-					this.saving = true;
 					const formValue = this.formGroup.value;
 					formValue.token = token;
 					this.talentHubService.create(formValue).subscribe(
@@ -149,7 +155,14 @@ export class TalentHubSubmissionComponent {
 							this.saving = false;
 						},
 					);
+				})
+				.catch(() => {
+					this.saving = false;
 				});
 		});
+	}
+
+	ngOnDestroy(): void {
+		this.recaptchaService.removeRecaptchaScript();
 	}
 }

@@ -15,11 +15,8 @@
 		<div class="fs-14 mt-2 text-color line-h-24 text-left">
 			{{ 'talent_hub.initiative_description_2' | translate }}
 		</div>
-		<div class="fs-14 mt-2 text-color line-h-24 text-left">
-			{{ 'talent_hub.initiative_description_3' | translate }}
-		</div>
 		<div class="fs-14 mt-2 text-color line-h-24 text-left mb-4">
-			{{ 'talent_hub.initiative_description_4' | translate }}
+			{{ 'talent_hub.initiative_description_3' | translate }}
 		</div>
 		<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false">
 			<ng-template #itemTemplate>
@@ -90,9 +87,13 @@
 					label="others.submit"
 					size="btn-lg"
 					[loading]="saving"
+					[disabled]="saving"
 					(clicked)="saveSubmission()"
 				></hyr-button>
 			</ng-template>
 		</hyr-primary-card-wrapper>
+		<div class="fs-14 mt-4 text-color line-h-24 text-left">
+			{{ 'talent_hub.initiative_description_4' | translate }}
+		</div>
 	</div>
 </section>
