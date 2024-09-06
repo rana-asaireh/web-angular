@@ -4,7 +4,7 @@
 
 export const environment = {
 	production: false,
-	apiPath: 'https://api-master-staging.hyrddbh.com/api',
+	apiPath: 'https://master.hyrddbh.com/api',
 	recaptchaSiteKey: '6LfvIXYcAAAAAMeWmzy5MajN9LK7sLBbbe6cZpM5',
 	googleTagManagerId: 'GTM-PFGKJSV5',
 	googleMapsApiKey: 'AIzaSyARNR0nd7PxryzgmXmivhpfWCFvnNBQWT0',

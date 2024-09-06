@@ -9,12 +9,19 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { BenefitItem, JobBenefit } from '@shared/models/job-benefit.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { SALARY_BENEFITS, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import {
+	SALARY_BENEFITS,
+	SALARY_BENEFITS_TYPES,
+	SALARY_BENEFITS_VALUES,
+	TOAST_DEFAULT_DELAY,
+} from '@shared/constants/general';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { USER_TYPES } from '@shared/constants/users';
 
 @Component({
 	selector: 'hyr-salary-benefits-list',
@@ -22,6 +29,7 @@ import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
 	styleUrls: ['./salary-benefits-list.component.scss'],
 })
 export class SalaryBenefitsListComponent implements OnInit {
+	filteredBenefits: any;
 	constructor(
 		private salaryBenefitsService: SalaryBenefitsService,
 		public modalService: NgbModal,
@@ -33,6 +41,7 @@ export class SalaryBenefitsListComponent implements OnInit {
 		private route: ActivatedRoute,
 		public paginationService: PaginationService,
 		private filtersV2Service: FiltersV2Service,
+		private websiteSettingService: WebsiteSettingsService,
 	) {}
 
 	benefitsList!: JobBenefit;
@@ -45,10 +54,18 @@ export class SalaryBenefitsListComponent implements OnInit {
 	searchQuery = { status: FilterStatusOptions.ACTIVE, name: '' };
 	SALARY_BENEFITS_TYPES_LIST = SALARY_BENEFITS;
 	currentLanguage = '';
+	USER_TYPES = USER_TYPES;
+	websiteSettings!: WebsiteSettings;
+	isSiteEmployer = false;
+	SALARY_BENEFITS_TYPES = SALARY_BENEFITS_TYPES;
+	SALARY_BENEFITS_VALUES = SALARY_BENEFITS_VALUES;
+	selectedTab = 'All';
+	percentages: number[] = [];
+	benefits: any[] = []; // بيانات الفوائد
+	selectedBenefits: any[] = []; // Array to store selected benefits
 	ngOnInit(): void {
 		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
-			// read selected filter or search query from url if exist
 			const queryParams = this.route.snapshot.queryParams;
 			this.searchQuery = { status: queryParams?.filter, name: queryParams?.term || '' };
 
@@ -63,6 +80,17 @@ export class SalaryBenefitsListComponent implements OnInit {
 		this.canCreate = this.currentUserService.hasPermission(ADMIN_ROLES.SALARY_BENEFITS_CREATE);
 		this.canUpdate = this.currentUserService.hasPermission(ADMIN_ROLES.SALARY_BENEFITS_UPDATE);
 		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.SALARY_BENEFITS_DELETE);
+		this.websiteSettings = this.websiteSettingService.getWebsiteSettings();
+		this.isSiteEmployer = this.currentUserService.isSiteEmployer();
+	}
+
+	selectTab(tab: string): void {
+		this.selectedTab = tab;
+		this.getFilteredBenefits();
+	}
+
+	isTabSelected(tab: string): boolean {
+		return this.selectedTab === tab;
 	}
 
 	getSalaryBenefits(status: string = FilterStatusOptions.ACTIVE, term?: string): void {
@@ -71,10 +99,17 @@ export class SalaryBenefitsListComponent implements OnInit {
 			.subscribe((data: any) => {
 				this.paginationService.setPagination(data.page, data.totalDocs, data.limit);
 				this.benefitsList = data;
+				console.log(this.benefitsList); // Inspect data structure here
 				this.searchLoading = false;
 			});
 	}
 
+	getFilteredBenefits(): BenefitItem[] {
+		if (this.selectedTab === 'All') {
+			return this.benefitsList?.docs || [];
+		}
+		return this.benefitsList?.docs.filter(benefit => benefit?.type === this.selectedTab);
+	}
 	changePage(event: any): void {
 		this.paginationService.changePage(event);
 	}
@@ -109,6 +144,7 @@ export class SalaryBenefitsListComponent implements OnInit {
 			.catch(() => {})
 			.finally();
 	}
+
 	getBenefitNationalities(benefit: BenefitItem): string {
 		return (
 			benefit?.candidate_nationalities
@@ -121,5 +157,15 @@ export class SalaryBenefitsListComponent implements OnInit {
 
 	searchReset(event: FormGroup): void {
 		this.filtersV2Service.resetFilters(event);
+	}
+
+	selectBenefit(benefit: any) {
+		if (this.selectedBenefits.includes(benefit)) {
+			// If already selected, remove it
+			this.selectedBenefits = this.selectedBenefits.filter(b => b !== benefit);
+		} else {
+			// Otherwise, add it
+			this.selectedBenefits.push(benefit);
+		}
 	}
 }
