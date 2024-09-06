@@ -61,8 +61,8 @@ export class SalaryBenefitsListComponent implements OnInit {
 	SALARY_BENEFITS_VALUES = SALARY_BENEFITS_VALUES;
 	selectedTab = 'All';
 	percentages: number[] = [];
-	benefits: any[] = []; // بيانات الفوائد
-	selectedBenefits: any[] = []; // Array to store selected benefits
+	benefits: any[] = [];
+	selectedBenefits: any[] = [];
 	ngOnInit(): void {
 		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
