@@ -1,5 +1,10 @@
 {
     "talent_acquisition": {
+        "all": "الجميع",
+        "free_text": "نص حر",
+        "amount": "مقدار",
+        "combined": "مدمج",
+        "percentage": "النسبة المئوية",
         "accept_invitation": "قبول الدعوة",
         "invitation_accepted" : "تم قبول الدعوة",
         "invitation_expired" : "انتهت صلاحية الدعوة",

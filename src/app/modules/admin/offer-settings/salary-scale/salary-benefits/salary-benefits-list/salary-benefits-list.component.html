@@ -107,7 +107,7 @@
 									(click)="selectTab('All')"
 									[ngClass]="{ 'active-tab': isTabSelected('All') }"
 								>
-									{{ 'talent_acquisition.All' | translate }}
+									{{ 'talent_acquisition.all' | translate }}
 								</a>
 							</li>
 							<li ngbNavItem *ngIf="!isSiteEmployer">
@@ -116,7 +116,7 @@
 									(click)="selectTab(SALARY_BENEFITS_TYPES.FREE_TEXT)"
 									[ngClass]="{ 'active-tab': isTabSelected('Free Text') }"
 								>
-									{{ 'talent_acquisition.Free_Text' | translate }}
+									{{ 'talent_acquisition.free_text' | translate }}
 								</a>
 							</li>
 							<li ngbNavItem>
@@ -125,7 +125,7 @@
 									(click)="selectTab(SALARY_BENEFITS_TYPES.AMOUNT)"
 									[ngClass]="{ 'active-tab': isTabSelected('Amount') }"
 								>
-									{{ 'talent_acquisition.Amount' | translate }}
+									{{ 'talent_acquisition.amount' | translate }}
 								</a>
 							</li>
 							<li ngbNavItem>
@@ -134,7 +134,7 @@
 									(click)="selectTab(SALARY_BENEFITS_TYPES.COMBINED)"
 									[ngClass]="{ 'active-tab': isTabSelected('Combinede') }"
 								>
-									{{ 'talent_acquisition.Combinede' | translate }}
+									{{ 'talent_acquisition.combined' | translate }}
 								</a>
 							</li>
 							<li ngbNavItem *ngIf="websiteSettings?.microsoft_settings?.enabled">
@@ -143,7 +143,7 @@
 									(click)="selectTab(SALARY_BENEFITS_TYPES.PERCENTAGE)"
 									[ngClass]="{ 'active-tab': isTabSelected('Percentage') }"
 								>
-									{{ 'talent_acquisition.Percentage' | translate }}
+									{{ 'talent_acquisition.percentage' | translate }}
 								</a>
 							</li>
 						</ul>
@@ -151,11 +151,18 @@
 				</div>
 				<div class="pl-2 d-flex flex-wrap mx-n3">
 					<ng-container *ngFor="let jobBenefits of benefit.benefits">
+						<!--<div *ngIf="!(['All', SALARY_BENEFITS_TYPES_LIST?.[jobBenefits[0].type]].includes(selectedTab))" class="w-100">
+							<div class="d-flex align-items-center justify-content-center h-100 text-center cu	stom-min-height ">
+								<div class="w-100">
+									{{ 'No ' + selectedTab + ' add' }}
+								</div>
+							</div>
+						</div>-->
 						<div
 							class="flex-column col-12 col-md-6 col-xl-3"
 							*ngIf="['All',SALARY_BENEFITS_TYPES_LIST?.[jobBenefits[0].type]].includes(selectedTab)"
 						>
-							<div class="bg-primary-100 flex-column py-2 p-3 fs-14 mx-n2 row-gap-2 yazan">
+							<div class="bg-primary-100 flex-column py-2 p-3 fs-14 mx-n2 row-gap-2 custom-min-height">
 								<ng-container *ngFor="let jobBenefit of jobBenefits; let i = index">
 									<div *ngIf="i === 0" class="mb-3">
 										<label class="m-0">
