@@ -1,22 +1,48 @@
-<div class="carousel-container overflow-hidden w-100">
+<div class="carousel-container overflow-hidden w-100" *ngIf="!isLoading">
 	<div
 		class="d-flex carousel-wrapper"
 		[ngClass]="['mx-n' + spacing]"
-		(mouseenter)="stopAutoplay()"
-		(mouseleave)="startAutoplay()"
+		(mouseenter)="autoplay && stopAutoplay()"
+		(mouseleave)="autoplay && startAutoplay()"
 	>
 		<div
-			*ngFor="let item of jobs"
+			*ngFor="let jobPostSlide of jobPostSlides"
 			[ngStyle]="{
 				flex: '0 0 calc(100% / ' + slidesToShow + ')'
 			}"
 			[ngClass]="['px-' + spacing]"
 		>
-			<ng-container *ngTemplateOutlet="cardTemplateRef; context: { $implicit: item }"></ng-container>
+			<div class="d-flex gap-1 bg-border p-4 rounded-lg">
+				<div>
+					<hyr-logo
+						[clickable]="false"
+						[logoUrl]="jobPostSlide?.basic_details?.org_structure?.logo?.translations?.[currentUserLanguage] ||jobPostSlide?.basic_details?.org_structure?.logo?.logo"
+					>
+					</hyr-logo>
+				</div>
+
+				<div>
+					<h5 class="card-title">
+						{{ jobPostSlide ?.translations?.[currentUserLanguage]?.title || jobPostSlide.basic_details.title }}
+					</h5>
+					<p class="card-text">
+						{{ jobPostSlide.extra_details?.job_city | joinArray }}{{ 'others.comma_v3' | translate }}
+						{{ jobPostSlide.extra_details?.job_country?.job_post }}
+					</p>
+					<div class="text-left">
+						<hyr-date [date]="jobPostSlide?.publishing_date" formatType="date"></hyr-date>
+					</div>
+					<hyr-button
+						label="job_seeker.view_and_apply_v2"
+						[routerLink]="['/jobs/details', jobPostSlide._id]"
+					></hyr-button>
+				</div>
+			</div>
+			<!-- <ng-container *ngTemplateOutlet="cardTemplateRef; context: { $implicit: item }"></ng-container> -->
 		</div>
 	</div>
-	<div class="d-flex justify-content-center gap-1 mt-3">
-		<button (click)="prevSlide()">&#10094;</button>
-		<button (click)="nextSlide()">&#10095;</button>
+	<div class="d-flex justify-content-center gap-1 mt-3" [ngClass]="{ 'flex-row-reverse': isDocumentDirRTL }">
+		<hyr-button [curve]="true" icon="ri-arrow-left-s-line" (clicked)="prevSlide()"></hyr-button>
+		<hyr-button [curve]="true" icon="ri-arrow-right-s-line" (clicked)="nextSlide()"> </hyr-button>
 	</div>
 </div>
