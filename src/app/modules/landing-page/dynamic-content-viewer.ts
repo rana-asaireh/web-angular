@@ -22,7 +22,7 @@ import { QuickSearchBoxComponent } from '@shared/components/quick-search-box/qui
 import { JobPostDropDownValuesCardComponent } from './job-post-dropdown-values-card/job-post-dropdown-values-card.component';
 import { ButtonComponent } from '@shared/components/hyr-ui/components/button';
 import { getAlpha } from '@shared/utilities/url';
-import { CustomCarouselComponent } from './components/custom-carousel/custom-carousel.component';
+import { JobPostSliderComponent } from './components/job-post-slider/job-post-slider.component';
 
 @Component({
 	selector: 'hyr-dynamic-content-viewer',
@@ -43,7 +43,7 @@ export class ContentViewerComponent implements OnDestroy, DoCheck {
 		RegistrationFormsListComponent,
 		QuickSearchBoxComponent,
 		JobPostDropDownValuesCardComponent,
-		CustomCarouselComponent,
+		JobPostSliderComponent,
 		ButtonComponent,
 	];
 	xmlDoc: Document | null = null;
