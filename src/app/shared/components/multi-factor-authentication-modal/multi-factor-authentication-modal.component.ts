@@ -55,7 +55,7 @@ export class MultiFactorAuthenticationModalComponent {
 		if (this.formGroup.valid && !this.isLoading) {
 			this.isLoading = true;
 			if (this.action === actions.verifyMultiFactorAuthentication) {
-				this.recaptchaService.executeRecaptcha({ action: 'VERIFY_TOKEN' }).then(({ token }) => {
+				this.recaptchaService.executeRecaptcha({ action: 'VERIFY_TOKEN' }).then(({ token }: any) => {
 					this.authService
 						.verifyCode({ formGroup: this.formGroup.value, user_id: this.user._id, token })
 						.subscribe(

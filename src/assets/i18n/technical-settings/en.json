@@ -1,6 +1,6 @@
 {
     "technical_settings": {
-        "disable_recaptcha" : "Disable ReCAPTCHA",
+        "switch_to_cloudflare_recaptcha" : "Switch to Cloudflare ReCAPTCHA",
         "enable_onsite_offer_invitation": "Enable On-Site Signature Invitation",
         "hide_job_request_action":"Hide Job Request Action",
         "form_builder_email_trigger" : "Form Builder Email Trigger",
