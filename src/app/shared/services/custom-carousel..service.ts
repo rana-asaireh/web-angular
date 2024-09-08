@@ -19,13 +19,27 @@ export class CustomCarouselService {
 
 	constructor(private currentUserService: CurrentUserService) {}
 
-	initCustomCarousel({ items, slidesToShow, autoplay }: { items: any; slidesToShow: number; autoplay: boolean }) {
+	initCustomCarousel({
+		items,
+		slidesToShow,
+		autoplay,
+		transitionSpeed,
+		autoplaySpeed,
+	}: {
+		items: any;
+		slidesToShow: number;
+		autoplay: boolean;
+		transitionSpeed: number;
+		autoplaySpeed: number;
+	}) {
 		this.isDocumentDirRTL = document.dir === 'rtl';
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.currentSlide = this.slidesToShow;
 		this.slides = [...items.slice(-this.slidesToShow), ...items, ...items.slice(0, this.slidesToShow)]; //to handle infinite scrolling
 		this.slidesToShow = slidesToShow;
 		this.autoplay = autoplay;
+		this.transitionSpeed = transitionSpeed;
+		this.autoplaySpeed = autoplaySpeed;
 		if (this.autoplay === true) {
 			this.startAutoplay();
 		}
@@ -51,10 +65,10 @@ export class CustomCarouselService {
 		this.currentSlide--;
 		this.updateSlidePosition();
 
-		if (this.currentSlide < this.slidesToShow) {
+		if (this.currentSlide < this.slidesToShow - (this.slidesToShow - 1)) {
 			setTimeout(() => {
 				this.disableTransition();
-				this.currentSlide = this.slides.length - 2 * this.slidesToShow; // Jump to the last real slide
+				this.currentSlide = this.slides.length - (this.slidesToShow - 1) * this.slidesToShow; // Jump to the last real slide
 				this.updateSlidePosition(false);
 				this.finishTransition();
 			}, this.transitionSpeed);
@@ -115,5 +129,8 @@ export class CustomCarouselService {
 
 	setIsHovering({ isHovering }: { isHovering: boolean }): void {
 		this.isHovering = isHovering;
+		if (this.autoplay) {
+			isHovering ? this.stopAutoplay() : this.startAutoplay();
+		}
 	}
 }
