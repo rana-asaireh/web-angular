@@ -10,6 +10,7 @@ import { Stage } from '@shared/models/stages.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { downloadFile } from '@shared/utilities/download-file';
 import { replaceAllTemplateVariablesOccurrences } from '@shared/utilities/string';
+import { OfferLetterService } from 'src/app/modules/admin/offer-settings/offer-letter/service/offer-letter.service';
 import { ApplicationDocumentsComponent } from 'src/app/modules/admin/talent-acquisition/application-page/application-sub-stages/application-documents/application-documents.component';
 import { InterviewService } from 'src/app/modules/admin/talent-acquisition/services/interview.service';
 
@@ -39,6 +40,7 @@ export class SharedApproveOfferInfoComponent implements OnInit {
 		private currentUserService: CurrentUserService,
 		private modalService: NgbModal,
 		private interviewService: InterviewService,
+		private offerLetterService: OfferLetterService,
 	) {}
 
 	ngOnInit(): void {
@@ -62,20 +64,6 @@ export class SharedApproveOfferInfoComponent implements OnInit {
 		});
 	}
 
-	replaceOfferLetterVariables(offerLetterContent: string): string {
-		return [
-			'${Candidate_Joining_Date}',
-			'${Long_Candidate_Joining_Date}',
-			'${Candidate_Signature}',
-			'${Final_Approver_Signature}',
-			'${Initial_Signature}',
-			'${Approver[0-9]+_Signature}',
-		].reduce(
-			(content, varibale) => replaceAllTemplateVariablesOccurrences(content, varibale, ''),
-			offerLetterContent,
-		);
-	}
-
 	replaceInitialSignature(): void {
 		if (!this.offerStage?.initial_signature) {
 			return;
@@ -95,10 +83,14 @@ export class SharedApproveOfferInfoComponent implements OnInit {
 	replaceOfferVariables(): void {
 		this.replaceInitialSignature();
 		if (this.offer.offer_letter_content) {
-			this.offer.offer_letter_content = this.replaceOfferLetterVariables(this.offer.offer_letter_content);
+			this.offer.offer_letter_content = this.offerLetterService.replaceOfferLetterVariables(
+				this.offer.offer_letter_content,
+			);
 		}
 		if (this.offerStage?.with_routing_doc && this.offer.routing_doc_content) {
-			this.offer.routing_doc_content = this.replaceOfferLetterVariables(this.offer.routing_doc_content);
+			this.offer.routing_doc_content = this.offerLetterService.replaceOfferLetterVariables(
+				this.offer.routing_doc_content,
+			);
 		}
 	}
 
