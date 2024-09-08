@@ -1672,7 +1672,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		}
 
 		if (this.form.controls.internalHiring) {
-			this.form.controls.internalHiring.patchValue('both');
+			this.form.controls.internalHiring.patchValue(this.formInitialValue?.internalHiring || 'both');
 		}
 		if (changes?.formInitialValue?.currentValue?.jobseeker_registration_form) {
 			this.registrationFormsData = [...this.formInitialValue?.jobseeker_registration_form];
