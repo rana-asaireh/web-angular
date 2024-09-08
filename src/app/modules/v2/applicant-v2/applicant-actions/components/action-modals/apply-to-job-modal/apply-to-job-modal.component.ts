@@ -7,7 +7,7 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
-import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 
 @Component({
 	selector: 'hyr-apply-to-job-modal',
@@ -42,11 +42,10 @@ export class ApplyToJobModalComponent implements OnInit {
 		private inputsGenerator: InputsGeneratorService,
 		private candidateSearchService: CandidateSearchService,
 		private translateService: TranslateService,
-		private currentUserService: CurrentUserService,
+		private getFieldTranslation: getFieldTranslationPipe,
 	) {}
 
 	ngOnInit(): void {
-		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.formGroup.addControl('jobsList', this.inputsGenerator.generateFormControl(this.jobsList));
 		this.getJobsList();
 	}
@@ -81,9 +80,9 @@ export class ApplyToJobModalComponent implements OnInit {
 				? `${this.translateService.instant('candidate_search.job_id')}: ${job.job_post_number || ''},`
 				: '') +
 			(orgStructure?.name
-				? `${this.translateService.instant('candidate_search.org_name')}: ${
-						orgStructure?.translations?.[this.currentUserLanguage]?.name || orgStructure?.name || ''
-				  }`
+				? `${this.translateService.instant('candidate_search.org_name')}: ${this.getFieldTranslation.transform(
+						orgStructure,
+				  )}`
 				: '') +
 			'</div>'
 		);

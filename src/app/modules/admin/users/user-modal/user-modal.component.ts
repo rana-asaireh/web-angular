@@ -21,6 +21,7 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 type actionType = 'edit' | 'create';
 
 @Component({
@@ -119,7 +120,6 @@ export class UserModalComponent implements OnInit {
 	};
 	modalSchema!: ModalWrapper;
 	isSiteManager = false;
-	currentLanguage = '';
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -131,10 +131,10 @@ export class UserModalComponent implements OnInit {
 		private orgStructureService: OrgStructureService,
 		private toastService: ToastService,
 		public activeModal: NgbActiveModal,
+		private getFieldTranslation: getFieldTranslationPipe,
 	) {}
 
 	ngOnInit(): void {
-		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.action = this.userId ? 'edit' : 'create';
 		this.isSiteManager = this.currentUserService.isSiteManager();
 		this.loadData(this.userId || undefined);
@@ -227,11 +227,11 @@ export class UserModalComponent implements OnInit {
 	}
 
 	setOrgStructuresOptions(orgStructures: OrgStructure[]): void {
-		this.orgStructures.options = orgStructures.map(({ _id, translations, name }: OrgStructure, index: number) => {
+		this.orgStructures.options = orgStructures.map((orgStructure: OrgStructure, index: number) => {
 			return {
 				id: index,
-				key: _id,
-				value: translations?.[this.currentLanguage]?.name || name,
+				key: orgStructure._id,
+				value: this.getFieldTranslation.transform(orgStructure),
 			};
 		});
 	}
@@ -249,13 +249,13 @@ export class UserModalComponent implements OnInit {
 		});
 		this.canRequestJobUpdated();
 		this.canReceiveApplicantUpdated();
-		user.admin_org_structures?.forEach(({ _id, translations, name }) => {
-			const orgStructureFoundedInOptions = this.orgStructures.options?.some(el => el.key === _id);
+		user.admin_org_structures?.forEach(orgStructure => {
+			const orgStructureFoundedInOptions = this.orgStructures.options?.some(el => el.key === orgStructure._id);
 			if (!orgStructureFoundedInOptions) {
 				this.orgStructures.options?.push({
 					id: this.orgStructures.options.length + 1,
-					key: _id,
-					value: translations?.[this.currentLanguage]?.name || name,
+					key: orgStructure._id,
+					value: this.getFieldTranslation.transform(orgStructure),
 				});
 			}
 		});

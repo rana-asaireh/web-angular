@@ -7,7 +7,7 @@ import { OrgStructure, OrgStructureDocs } from '@shared/models/org-structure';
 import { OrgStructureService } from 'src/app/modules/admin/org-structure/service/org-structure.service';
 import { Dropdown } from '../form-inputs/components/dropdown/dropdown';
 import { InputsGeneratorService } from '../form-inputs/services/inputs-generator.service';
-import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 
 @Component({
 	selector: 'hyr-orgstructe-selection-modal',
@@ -32,11 +32,10 @@ export class OrgStructeSelectionModalComponent implements OnInit {
 		private inputsGenerator: InputsGeneratorService,
 		public modal: NgbActiveModal,
 		private orgStructureService: OrgStructureService,
-		private currentUserService: CurrentUserService,
+		private getFieldTranslation: getFieldTranslationPipe,
 	) {}
 
 	ngOnInit(): void {
-		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.isLoading = true;
 		this.orgStructureService
 			.getCurrentUserOrgStructures({ populate: false })
@@ -47,11 +46,11 @@ export class OrgStructeSelectionModalComponent implements OnInit {
 					placeholder: 'others.enter_v2',
 					value: data?.[0]?._id,
 					options:
-						data?.docs.map(({ _id, translations, name }: OrgStructure, index: any) => {
+						data?.docs.map((orgStructure: OrgStructure, index: any) => {
 							return {
 								id: index,
-								key: _id,
-								value: translations?.[this.currentUserLanguage].name || name,
+								key: orgStructure._id,
+								value: this.getFieldTranslation.transform(orgStructure),
 							};
 						}) || [],
 					validation: {
@@ -78,15 +77,13 @@ export class OrgStructeSelectionModalComponent implements OnInit {
 		this.orgStructureService
 			.getCurrentUserOrgStructures({ search: $event?.data?.term || '', populate: false })
 			.subscribe((orgStructures: OrgStructureDocs) => {
-				$event.input.options = orgStructures.docs.map(
-					({ _id, translations, name }: OrgStructure, index: number) => {
-						return {
-							id: index,
-							key: _id,
-							value: translations?.[this.currentUserLanguage].name || name,
-						};
-					},
-				);
+				$event.input.options = orgStructures.docs.map((orgStructure: OrgStructure, index: number) => {
+					return {
+						id: index,
+						key: orgStructure._id,
+						value: this.getFieldTranslation.transform(orgStructure),
+					};
+				});
 			});
 	}
 

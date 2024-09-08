@@ -77,6 +77,7 @@ import { ActivatedRoute } from '@angular/router';
 import { SalaryRangeService } from 'src/app/modules/admin/offer-settings/salary-scale/salary-range/salary-range.service';
 import { SalaryScaleUnit } from '@shared/models/salary-scale-units.model';
 import { ExtraField } from '@shared/models/extra-field.model';
+import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 
 @Component({
 	selector: 'hyr-job-submit-form',
@@ -1164,6 +1165,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		private inviewsService: InviewsService,
 		private activatedRoute: ActivatedRoute,
 		public salaryRangeService: SalaryRangeService,
+		private getFieldTranslation: getFieldTranslationPipe,
 	) {}
 
 	ngOnInit(): void {
@@ -1318,8 +1320,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		if (selected) {
 			options = options.filter(option => !option.deleted || (option.deleted && option._id === selected));
 		}
+		const deletedTranslation = this.translateService.instant('others.deleted');
 		this.orgStructure.options = options.map(({ _id, translations, name, deleted }, index) => {
-			const deletedTag = deleted ? ' - ' + this.translateService.instant('others.deleted') : '';
+			const deletedTag = deleted ? ' - ' + deletedTranslation : '';
 			return {
 				key: _id,
 				value: (translations?.[this.language]?.name || name) + deletedTag,
@@ -1545,7 +1548,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 						this.orgStructure.options?.unshift({
 							id: -1,
 							key: orgStructure._id,
-							value: orgStructure.translations?.[this.language]?.name || orgStructure.name,
+							value: this.getFieldTranslation.transform(orgStructure),
 						});
 						this.assignTemplateOrgStructure(template);
 					});
@@ -1857,11 +1860,11 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		}
 		if (this.formInitialValue?.targetedOrgStructuresItems) {
 			const currentOption = this.formInitialValue.targetedOrgStructuresItems?.map(
-				({ _id, translations, name }: OrgStructure, index: number) => {
+				(orgStructure: OrgStructure, index: number) => {
 					return {
 						id: index,
-						key: _id,
-						value: translations?.[this.language]?.name || name,
+						key: orgStructure._id,
+						value: this.getFieldTranslation.transform(orgStructure),
 					};
 				},
 			);
@@ -3445,15 +3448,13 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			.subscribe((orgStructureList: OrgStructureDocs) => {
 				this.orgStructureList = orgStructureList.docs;
 				this.updateOrgStructureList.emit(orgStructureList.docs);
-				event.input.options = orgStructureList.docs.map(
-					({ _id, translations, name }: OrgStructure, index: number) => {
-						return {
-							id: index,
-							key: _id,
-							value: translations?.[this.language]?.name || name,
-						};
-					},
-				);
+				event.input.options = orgStructureList.docs.map((orgStructure: OrgStructure, index: number) => {
+					return {
+						id: index,
+						key: orgStructure._id,
+						value: this.getFieldTranslation.transform(orgStructure),
+					};
+				});
 			});
 	}
 	changeValidationMinOnSchema(schema: InputBase | undefined, date: Date): void {
@@ -3481,15 +3482,13 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		this.orgStructureService
 			.getAll({ name: $event?.data?.term || '' })
 			.subscribe((orgStructures: OrgStructureDocs) => {
-				$event.input.options = orgStructures?.docs?.map(
-					({ _id, translations, name }: OrgStructure, index: number) => {
-						return {
-							id: index,
-							key: _id,
-							value: translations?.[this.language]?.name || name,
-						};
-					},
-				);
+				$event.input.options = orgStructures?.docs?.map((orgStructure: OrgStructure, index: number) => {
+					return {
+						id: index,
+						key: orgStructure._id,
+						value: this.getFieldTranslation.transform(orgStructure),
+					};
+				});
 			});
 	}
 
@@ -3502,7 +3501,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					.map(orgStructure => {
 						return {
 							_id: orgStructure._id,
-							option: orgStructure.translations?.[this.language]?.name || orgStructure.name,
+							option: this.getFieldTranslation.transform(orgStructure),
 						};
 					}),
 			};
