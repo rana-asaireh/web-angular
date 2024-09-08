@@ -21,6 +21,7 @@ import { UsersService } from 'src/app/modules/admin/users/services/users.service
 import { ADMIN_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { INTERVIEW_TYPES } from '@shared/constants/general';
 import { Subscription } from 'rxjs';
+import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 
 @Component({
 	selector: 'hyr-search-schema-builder',
@@ -75,6 +76,7 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 		private translateService: TranslateService,
 		private usersService: UsersService,
 		private jobPostListService: JobPostListService,
+		private getFieldTranslation: getFieldTranslationPipe,
 	) {}
 
 	ngOnChanges(): void {
@@ -295,7 +297,7 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 						return {
 							_id: orgStructure._id,
 							label: orgStructure.name,
-							option: orgStructure.translations?.[this.userLanguage]?.name || orgStructure.name,
+							option: this.getFieldTranslation.transform(orgStructure),
 						};
 					});
 					this.loadDataOnScroll({

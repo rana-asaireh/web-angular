@@ -25,6 +25,7 @@ import { PaginationService } from '@shared/components/hyr-ui/components/paginati
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { scrollTo } from '@shared/utilities/scroll-to';
 import { Option } from '@shared/components/form-inputs/input-base';
+import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 @Component({
 	selector: 'hyr-jobs-requisitions-v2',
 	templateUrl: './jobs-requisitions-v2.component.html',
@@ -87,6 +88,7 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 		private jobPostListService: JobPostListService,
 		private translate: TranslateService,
 		private toastService: ToastService,
+		private getFieldTranslation: getFieldTranslationPipe,
 	) {}
 
 	ngOnInit(): void {
@@ -154,11 +156,11 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 					})
 				) {
 					this.orgStructureService.getItem(this.selectedOrgStructId).subscribe(
-						({ _id, translations, name }) => {
+						orgStructure => {
 							this.currentOrgStructureOption = {
 								id: -1,
-								key: _id,
-								value: translations?.[this.currentUserLanguage]?.name || name,
+								key: orgStructure?._id,
+								value: this.getFieldTranslation.transform(orgStructure),
 							};
 							this.initUserOrgStructuresDropdown();
 						},
@@ -209,7 +211,7 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 				return {
 					id: index,
 					key: value._id,
-					value: value?.translations?.[this.currentUserLanguage]?.name || value.name,
+					value: this.getFieldTranslation.transform(value),
 				};
 			}),
 			value: this.selectedOrgStructId || null,

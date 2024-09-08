@@ -1321,11 +1321,11 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			options = options.filter(option => !option.deleted || (option.deleted && option._id === selected));
 		}
 		const deletedTranslation = this.translateService.instant('others.deleted');
-		this.orgStructure.options = options.map(({ _id, translations, name, deleted }, index) => {
-			const deletedTag = deleted ? ' - ' + deletedTranslation : '';
+		this.orgStructure.options = options.map((orgStructure, index) => {
+			const deletedTag = orgStructure?.deleted ? ' - ' + deletedTranslation : '';
 			return {
-				key: _id,
-				value: (translations?.[this.language]?.name || name) + deletedTag,
+				key: orgStructure?._id,
+				value: this.getFieldTranslation.transform(orgStructure) + deletedTag,
 				id: index,
 			};
 		});
