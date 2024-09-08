@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, TemplateRef, ContentChild, Input } from '@angular/core';
+import { Component, OnInit, OnDestroy, Input } from '@angular/core';
 import { JobSeekerJobsService } from 'src/app/modules/job-seeker/jobs/job-seeker-jobs.service';
 import { CustomCarouselService } from '../../../../shared/services/custom-carousel..service';
 
@@ -11,10 +11,9 @@ export class JobPostSliderComponent implements OnInit, OnDestroy {
 	@Input() spacing: '1' | '2' | '3' | '4' | '5' = '3';
 	@Input() slidesToShow = 3;
 	@Input() autoplay: boolean | 'false' | 'true' = true;
-	@Input() autoplaySpeed = 3000;
-	@Input() transitionSpeed = 500;
+	@Input() autoplaySpeed = '3000';
+	@Input() transitionSpeed = '500';
 	@Input() limit = '5';
-	@ContentChild('cardTemplate') cardTemplateRef!: TemplateRef<any>;
 	currentUserLanguage = '';
 	isLoading = true;
 
@@ -35,6 +34,8 @@ export class JobPostSliderComponent implements OnInit, OnDestroy {
 					items: data.docs,
 					slidesToShow: this.slidesToShow,
 					autoplay: this.autoplay === true || this.autoplay === 'true',
+					autoplaySpeed: +this.autoplaySpeed,
+					transitionSpeed: +this.transitionSpeed,
 				});
 				this.isLoading = false;
 			});
@@ -50,16 +51,10 @@ export class JobPostSliderComponent implements OnInit, OnDestroy {
 
 	mouseenter() {
 		this.customCarouselService.setIsHovering({ isHovering: true });
-		if (this.autoplay === true || this.autoplay === 'true') {
-			this.customCarouselService.stopAutoplay();
-		}
 	}
 
 	mouseleave() {
 		this.customCarouselService.setIsHovering({ isHovering: false });
-		if (this.autoplay === true || this.autoplay === 'true') {
-			this.customCarouselService.startAutoplay();
-		}
 	}
 
 	ngOnDestroy() {
