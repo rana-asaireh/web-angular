@@ -348,7 +348,15 @@ const components = [
 		NgxDocViewerModule,
 		PdfViewerModule,
 	],
-	providers: [NgbActiveModal, NgbAlert, FullNamePipe, ReverseArrayPipe, JoinArrayPipe, ConvertScorePipe],
+	providers: [
+		NgbActiveModal,
+		NgbAlert,
+		FullNamePipe,
+		ReverseArrayPipe,
+		JoinArrayPipe,
+		ConvertScorePipe,
+		getFieldTranslationPipe,
+	],
 	exports: [...components, TranslateModule, SafeHtmlPipe],
 })
 export class SharedModule {}
