@@ -19,9 +19,14 @@ export class RecaptchaService {
 				resolve();
 				return;
 			}
-			const div = document.createElement('div');
-			div.id = 'example-container';
-			document.body.appendChild(div);
+			if (this.isCloudflareRecaptcha) {
+				const div = document.createElement('div');
+				div.id = 'example-container';
+				div.className = 'd-none';
+				document.body.appendChild(div);
+				this.scriptLoaded = true;
+				return;
+			}
 
 			const script = document.createElement('script');
 			script.src = `https://www.google.com/recaptcha/enterprise.js?render=${environment.recaptchaSiteKey}`;
@@ -36,12 +41,14 @@ export class RecaptchaService {
 	}
 
 	removeRecaptchaScript(): void {
-		const script = document.querySelector(
-			`script[src="https://www.google.com/recaptcha/enterprise.js?render=${environment.recaptchaSiteKey}"]`,
-		);
-		if (script) {
-			script.remove();
-			this.scriptLoaded = false; // Reset the flag in the service
+		if (!this.isCloudflareRecaptcha) {
+			const script = document.querySelector(
+				`script[src="https://www.google.com/recaptcha/enterprise.js?render=${environment.recaptchaSiteKey}"]`,
+			);
+			if (script) {
+				script.remove();
+				this.scriptLoaded = false; // Reset the flag in the service
+			}
 		}
 	}
 
@@ -50,7 +57,7 @@ export class RecaptchaService {
 			if (this.isCloudflareRecaptcha) {
 				turnstile.ready(function () {
 					turnstile.render('#example-container', {
-						sitekey: `0x4AAAAAAAitm_NAAYvPHU1G`,
+						sitekey: environment.cloudFlareRecaptchaSiteKey,
 						action,
 						callback(token: any) {
 							resolve({ token });
