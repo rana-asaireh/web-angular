@@ -102,15 +102,15 @@
 						type="btn-secondary"
 					></hyr-button>
 					<hyr-button
-						label="talent_acquisition.approve"
-						type="btn-green-light"
-						(clicked)="checklistItemApproval(true)"
-						*ngIf="getFieldStatus() === CHECKLIST_STATUS.PENDING && canApproveReject()"
-					></hyr-button>
-					<hyr-button
 						label="talent_acquisition.reject"
 						type="btn-pink-light"
 						(clicked)="showChecklistItemRejectionModal()"
+						*ngIf="getFieldStatus() === CHECKLIST_STATUS.PENDING && canApproveReject()"
+					></hyr-button>
+					<hyr-button
+						label="talent_acquisition.approve"
+						type="btn-green-light"
+						(clicked)="checklistItemApproval(true)"
 						*ngIf="getFieldStatus() === CHECKLIST_STATUS.PENDING && canApproveReject()"
 					></hyr-button>
 
