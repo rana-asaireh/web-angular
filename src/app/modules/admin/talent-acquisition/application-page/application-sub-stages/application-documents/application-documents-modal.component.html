@@ -4,7 +4,9 @@
 			<div class="border-bottom p-2">
 				<ul ngbNav #nav="ngbNav" class="mx-n1" [(activeId)]="documentsType" (activeIdChange)="loadDocuments()">
 					<li *ngFor="let documentTab of documentsTabs" [ngbNavItem]="documentTab.type" class="px-1">
-						<a ngbNavLink>{{ documentTab.label | translate }}</a>
+						<a [ngClass]="{ 'font-weight-bold': documentsType === documentTab.type }" ngbNavLink>{{
+							documentTab.label | translate
+						}}</a>
 					</li>
 				</ul>
 			</div>
