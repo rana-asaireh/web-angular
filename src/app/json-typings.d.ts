@@ -5,6 +5,3 @@ declare module '*.json' {
 declare let grecaptcha: any;
 declare let turnstile: any;
 declare let FB: any;
-interface Window {
-	onloadTurnstileCallback: () => void;
-}
