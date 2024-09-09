@@ -191,6 +191,7 @@
         "permissions_change":"تم تغيير أذوناتك الرجاء إعادة التحميل",
         "switch_to_jobseeker" :"تبديل الى باحث عن العمل",
         "switch_to_admin" :"تبديل الى المسؤول",
+        "back_to_my_account" :"العودة إلى حسابي",
         "restore": "استرجاع",
         "view_details":"مشاهدة التفاصيل",
         "copy_url": "نسخ الرابط",

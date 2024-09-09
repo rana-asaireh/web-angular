@@ -43,12 +43,11 @@
 		</div>
 	</ng-template>
 </hyr-offcanvas-wrapper>
+
 <div class="d-flex align-items-center menu">
 	<a
 		*ngIf="user"
 		class="d-flex align-items-center user-card-container mx-2 mx-lg-0 position-relative menu-title"
-		(mouseout)="dropdown.close()"
-		(mouseover)="dropdown.open()"
 		(click)="dropDownButtonClicked(dropdown)"
 	>
 		<ng-container
@@ -123,6 +122,42 @@
 			</ng-container>
 		</span>
 	</button>
+	<div
+		*ngIf="
+			currentUserService.getUserType() !== userTypes.JOB_SEEKER &&
+			websiteSettings?.delegation_feature &&
+			user?.delegated_users?.length
+		"
+		class="py-2"
+		(click)="isShowDelegatedUsersSection = !isShowDelegatedUsersSection"
+	>
+		<div class="d-flex px-2 cursor-pointer">
+			<i class="ri-user-2-fill fs-16"></i>
+			<span class="fs-16 px-2">{{ 'others.users_delegations' | translate }}</span>
+			<i class="fs-18" [ngClass]="[isShowDelegatedUsersSection ? 'ri-arrow-up-s-line' : 'ri-arrow-down-s-line']">
+			</i>
+		</div>
+
+		<div class="d-flex flex-column w-100 pt-2" *ngIf="isShowDelegatedUsersSection">
+			<p
+				*ngIf="user?.on_behalf"
+				class="m-0 cursor-pointer dropdown-item py-2 text-truncate"
+				(click)="switchAdmins({})"
+			>
+				{{ 'others.back_to_my_account' | translate }}
+			</p>
+			<ng-container *ngFor="let delegationUser of user?.delegated_users">
+				<p
+					*ngIf="delegationUser.user._id !== user?.on_behalf?._id"
+					class="m-0 cursor-pointer dropdown-item py-2 text-truncate"
+					(click)="switchAdmins({ delegationUserId: delegationUser?.user?._id || '' })"
+				>
+					{{ delegationUser.user | fullName }}
+				</p>
+			</ng-container>
+		</div>
+	</div>
+
 	<button
 		ngbDropdownItem
 		class="d-flex flex-row align-items-center px-0 py-2"

@@ -38,6 +38,7 @@ export class UserCardComponent implements OnInit {
 	isAdminOnSystem = false;
 	isJobseekerOnSystemOrRegistration = false;
 	isUserOnSettingsPage = false;
+	isShowDelegatedUsersSection = false;
 
 	constructor(
 		public currentUserService: CurrentUserService,
@@ -157,5 +158,9 @@ export class UserCardComponent implements OnInit {
 
 	redirectUserToDefaultPage(): void {
 		this.router.navigateByUrl(this.currentUserService.getUserDefaultPage());
+	}
+
+	switchAdmins({ delegationUserId }: { delegationUserId?: string }): void {
+		this.authService.switchAdmins({ delegation_user: delegationUserId }).subscribe();
 	}
 }
