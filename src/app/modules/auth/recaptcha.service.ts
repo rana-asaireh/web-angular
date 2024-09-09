@@ -20,12 +20,7 @@ export class RecaptchaService {
 				return;
 			}
 			if (this.isCloudflareRecaptcha) {
-				const div = document.createElement('div');
-				div.id = 'example-container';
-				div.className = 'd-none';
-				document.body.appendChild(div);
-				this.scriptLoaded = true;
-				return;
+				this.initializeDivTagForCloudflareRecaptcha();
 			}
 
 			const script = document.createElement('script');
@@ -38,6 +33,15 @@ export class RecaptchaService {
 
 			document.body.appendChild(script);
 		});
+	}
+
+	initializeDivTagForCloudflareRecaptcha(): void {
+		const div = document.createElement('div');
+		div.id = 'example-container';
+		div.className = 'd-none';
+		document.body.appendChild(div);
+		this.scriptLoaded = true;
+		return;
 	}
 
 	removeRecaptchaScript(): void {
@@ -59,7 +63,7 @@ export class RecaptchaService {
 					turnstile.render('#example-container', {
 						sitekey: environment.cloudFlareRecaptchaSiteKey,
 						action,
-						callback(token: any) {
+						callback(token: string) {
 							resolve({ token });
 						},
 					});
@@ -68,7 +72,7 @@ export class RecaptchaService {
 				grecaptcha.enterprise.ready(() => {
 					grecaptcha.enterprise
 						.execute(environment.recaptchaSiteKey, { action })
-						.then((recaptchaToken: any) => {
+						.then((recaptchaToken: string) => {
 							resolve({ token: recaptchaToken });
 						});
 				});
