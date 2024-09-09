@@ -1,6 +1,6 @@
 {
     "talent_hub": {
-        "name": "اسم الشركة التقنية",
+        "name": "اسم الشركة",
         "already_registered": "هل أنت مسجل في منصة-تك؟",
         "company_register": "رقم السجل التجاري",
         "contact_person": "المسؤول عن التواصل",
@@ -11,6 +11,14 @@
         "company_field": "مجال الشركة",
         "required_service": "ما هي الخدمة المطلوبة",
         "communication_channel": "كيف سمعت عن المبادرة",
+        "name_placeholder": "مثال: شركة كابي لتقنيات المعلومات",
+        "company_register_placeholder": "مثال: 1001010101",
+        "contact_person_placeholder": "مثال: سعيد احمد",
+        "email_placeholder": "مثال: someone@example.com",
+        "website_placeholder": "مثال: www.example.com",
+        "company_size_placeholder": "اختر من القائمة",
+        "company_field_placeholder": "مثال: تقنية المعلومات",
+        "communication_channel_placeholder": "اختر من القائمة",
         "other_channel": "أخرى",
         "submission_successful": "تم تقديم الطلب بنجاح",
         "numbers_only": "يجب أن يتكون من أرقام فقط",

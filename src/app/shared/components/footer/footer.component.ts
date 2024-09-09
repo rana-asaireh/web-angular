@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component } from '@angular/core';
 
 @Component({
 	selector: 'hyr-footer',
@@ -6,7 +6,6 @@ import { Component, Input } from '@angular/core';
 	styleUrls: ['./footer.component.scss'],
 })
 export class FooterComponent {
-	@Input() showLanguageSelector = false;
 	copyRightDate: number = new Date().getFullYear();
 	constructor() {}
 }

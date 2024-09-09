@@ -29,28 +29,26 @@
 			<ng-container *ngIf="!isSuccess">
 				<div class="d-flex justify-content-center my-3">
 					<img
-						src="https://tth.hyrddsa.com/api/files?fileKey=66dedc3596b7e097ad5a244f/8367181_logo.png"
-						class="w-50"
+						src="https://tth.hyrddsa.com/api/files?fileKey=66dedc3596b7e097ad5a244f/123302_TechTalent-MCIT-logo2 2.png"
+						class="w-50 w-md-100"
 					/>
 				</div>
 				<div class="top-section"></div>
-				<section class="py-5">
+				<section class="py-3">
 					<div class="container">
-						<div class="fs-18 text-black text-center line-h-24">
-							{{ 'talent_hub.registration_form' | translate }}
-						</div>
 						<div class="fs-26 font-weight-bold mt-4 text-color text-center">
 							{{ 'talent_hub.tech_talent' | translate }}
 						</div>
 						<div class="fs-22 font-weight-bold text-color text-center my-4">
 							{{ 'talent_hub.employment_services_initiative' | translate }}
 						</div>
-						<div class="fs-14 mt-2 text-color line-h-24 text-left">
+						<div class="fs-14 mt-2 text-black line-h-24 text-left">
 							{{ 'talent_hub.initiative_description_1' | translate }}
 						</div>
-						<div class="fs-14 mt-2 text-color line-h-24 text-left mb-4">
+						<div class="fs-14 mt-2 text-black line-h-24 text-left mb-4">
 							{{ 'talent_hub.initiative_description_2' | translate }}
 						</div>
+						<hr />
 						<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false">
 							<ng-template #itemTemplate>
 								<div class="d-flex flex-wrap row-gap-2 mx-n3 pb-4">
@@ -130,7 +128,14 @@
 			</ng-container>
 		</div>
 	</div>
-	<div class="w-100 mt-auto py-3">
-		<hyr-footer [showLanguageSelector]="true"></hyr-footer>
+	<div class="w-100 mt-auto py-3 d-flex flex-column flex-md-row justify-content-between align-items-end">
+		<hyr-footer></hyr-footer>
+		<hyr-language-selector
+			class="shadow-none mb-4"
+			[showTwoButtons]="false"
+			[isOnLandingPage]="false"
+			selectorType="button"
+			showFullText="true"
+		></hyr-language-selector>
 	</div>
 </div>
