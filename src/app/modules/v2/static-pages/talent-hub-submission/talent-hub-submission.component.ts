@@ -17,9 +17,11 @@ import { RecaptchaService } from 'src/app/modules/auth/recaptcha.service';
 export class TalentHubSubmissionComponent implements OnInit, OnDestroy {
 	formGroup = new FormGroup({});
 	saving = false;
+	isSuccess = false;
 	nameInput: DynamicInput = {
 		key: 'name',
 		label: 'talent_hub.name',
+		placeholder: 'talent_hub.name',
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 		validations: {
 			exists: true,
@@ -48,6 +50,7 @@ export class TalentHubSubmissionComponent implements OnInit, OnDestroy {
 	companyRegisterInput: DynamicInput = {
 		key: 'company_register',
 		label: 'talent_hub.company_register',
+		placeholder: 'talent_hub.company_register',
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 		validations: {
 			exists: true,
@@ -60,6 +63,7 @@ export class TalentHubSubmissionComponent implements OnInit, OnDestroy {
 	contactPersonInput: DynamicInput = {
 		key: 'contact_person',
 		label: 'talent_hub.contact_person',
+		placeholder: 'talent_hub.contact_person',
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 		validations: {
 			exists: true,
@@ -76,6 +80,7 @@ export class TalentHubSubmissionComponent implements OnInit, OnDestroy {
 	emailInput: DynamicInput = {
 		key: 'email',
 		label: 'talent_hub.email',
+		placeholder: 'talent_hub.email',
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 		validations: {
 			exists: true,
@@ -85,6 +90,7 @@ export class TalentHubSubmissionComponent implements OnInit, OnDestroy {
 	websiteInput: DynamicInput = {
 		key: 'website',
 		label: 'talent_hub.website',
+		placeholder: 'talent_hub.website',
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 		validations: {
 			pattern: URL_REGEX,
@@ -93,6 +99,7 @@ export class TalentHubSubmissionComponent implements OnInit, OnDestroy {
 	companySizeInput: DynamicInput = {
 		key: 'company_size',
 		label: 'talent_hub.company_size',
+		placeholder: 'talent_hub.company_size',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 		dropdown_values_key: DROPDOWN_VALUES.HUB_COMPANY_SIZE,
 		dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.INTERNAL_DATABASE,
@@ -103,6 +110,7 @@ export class TalentHubSubmissionComponent implements OnInit, OnDestroy {
 	companyFieldInput: DynamicInput = {
 		key: 'company_field',
 		label: 'talent_hub.company_field',
+		placeholder: 'talent_hub.company_field',
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 		validations: {
 			exists: true,
@@ -111,6 +119,7 @@ export class TalentHubSubmissionComponent implements OnInit, OnDestroy {
 	communicationChannelInput: DynamicInput = {
 		key: 'communication_channel',
 		label: 'talent_hub.communication_channel',
+		placeholder: 'talent_hub.communication_channel',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 		dropdown_values_key: DROPDOWN_VALUES.COMMUNICATION_CHANNEL,
 		dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.INTERNAL_DATABASE,
@@ -150,6 +159,7 @@ export class TalentHubSubmissionComponent implements OnInit, OnDestroy {
 							});
 							this.formGroup.reset();
 							this.saving = false;
+							this.isSuccess = true;
 						},
 						() => {
 							this.saving = false;

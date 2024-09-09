@@ -13,6 +13,7 @@ export class LogoComponent implements OnInit {
 	@Input() clickable: boolean | string = true;
 	@Input() logoUrl? = '';
 	@Input() loadDefaultLogo = true;
+	@Input() offline = false;
 	failedToLoadImage = false;
 	logoFullPath: any = undefined;
 
@@ -37,7 +38,11 @@ export class LogoComponent implements OnInit {
 	loadImage() {
 		const language = this.currentUserService.getCurrentLanguage().toUpperCase();
 		if (this.logoUrl?.length) {
-			this.logoFullPath = apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(this.logoUrl));
+			if (this.offline) {
+				this.logoFullPath = this.logoUrl;
+			} else {
+				this.logoFullPath = apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(this.logoUrl));
+			}
 		} else if (this.loadDefaultLogo) {
 			this.themeService.themeObservable$.subscribe(theme => {
 				if (theme && theme.logo) {
