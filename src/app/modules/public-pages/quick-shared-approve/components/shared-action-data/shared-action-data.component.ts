@@ -105,9 +105,6 @@ export class SharedActionDataComponent implements OnInit {
 	}
 
 	replaceInitialSignature(): void {
-		if (!this.offerStage?.initial_signature) {
-			return;
-		}
 		const approversReverse = this.offer.approvers.slice().reverse();
 		for (const approver of approversReverse) {
 			if (approver?.initial_pad_signature) {
@@ -122,7 +119,9 @@ export class SharedActionDataComponent implements OnInit {
 	}
 
 	replaceOfferVariables(): void {
-		this.replaceInitialSignature();
+		if (this.offerStage?.initial_signature) {
+			this.replaceInitialSignature();
+		}
 		if (this.offer?.offer_letter_content) {
 			this.offer.offer_letter_content = this.offerLetterService.replaceOfferLetterVariables(
 				this.offer.offer_letter_content,
