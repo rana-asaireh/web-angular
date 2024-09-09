@@ -4,6 +4,7 @@ import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import { HttpClient } from '@angular/common/http';
 import { OfferLetterContent } from '@shared/models/offer-letter';
+import { replaceAllTemplateVariablesOccurrences } from '@shared/utilities/string';
 
 @Injectable({
 	providedIn: 'root',
@@ -91,5 +92,20 @@ export class OfferLetterService {
 					return data;
 				}),
 			);
+	}
+
+	replaceOfferLetterVariables(offerLetterContent: string): string {
+		return [
+			'${Candidate_Joining_Date}',
+			'${Long_Candidate_Joining_Date}',
+			'${Candidate_Signature}',
+			'${Final_Approver_Signature}',
+			'${Initial_Signature}',
+			'${Approver[0-9]+_Signature}',
+			'${Final_Approver_Name}',
+		].reduce(
+			(content, varibale) => replaceAllTemplateVariablesOccurrences(content, varibale, ''),
+			offerLetterContent,
+		);
 	}
 }
