@@ -51,7 +51,7 @@ export class TalentHubSubmissionComponent implements OnInit, OnDestroy {
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 		validations: {
 			exists: true,
-			pattern: /[0-9]+/,
+			pattern: /^[0-9]+$/,
 		},
 		config: {
 			custom_error_msg: ['talent_hub.numbers_only'],
