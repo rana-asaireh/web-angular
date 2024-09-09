@@ -8,7 +8,7 @@
 		<div
 			*ngFor="let jobPostSlide of customCarouselService.slides"
 			[ngStyle]="{
-				flex: '0 0 calc(100% / ' + slidesToShow + ')'
+				flex: '0 0 calc(100% / ' + customCarouselService.slidesToShow + ')'
 			}"
 			[ngClass]="['px-' + spacing]"
 		>

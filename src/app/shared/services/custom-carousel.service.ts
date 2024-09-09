@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { BREAK_POINTS } from '@shared/constants/general';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Injectable({
@@ -40,8 +41,18 @@ export class CustomCarouselService {
 		this.autoplay = autoplay;
 		this.transitionSpeed = transitionSpeed;
 		this.autoplaySpeed = autoplaySpeed;
+		this.adjustSlidesToShowBasedOnWindowWidthSize();
 		if (this.autoplay === true) {
 			this.startAutoplay();
+		}
+	}
+
+	adjustSlidesToShowBasedOnWindowWidthSize(): void {
+		const screenWidth = window.innerWidth;
+		if (screenWidth <= BREAK_POINTS.md) {
+			this.slidesToShow = 1;
+		} else if (screenWidth <= BREAK_POINTS.xl) {
+			this.slidesToShow = 2;
 		}
 	}
 
