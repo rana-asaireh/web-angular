@@ -9,8 +9,6 @@ import { InterviewGETModel } from '@shared/models/interview.model';
 import { Stage } from '@shared/models/stages.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { downloadFile } from '@shared/utilities/download-file';
-import { replaceAllTemplateVariablesOccurrences } from '@shared/utilities/string';
-import { OfferLetterService } from 'src/app/modules/admin/offer-settings/offer-letter/service/offer-letter.service';
 import { ApplicationDocumentsComponent } from 'src/app/modules/admin/talent-acquisition/application-page/application-sub-stages/application-documents/application-documents.component';
 import { InterviewService } from 'src/app/modules/admin/talent-acquisition/services/interview.service';
 
@@ -40,11 +38,9 @@ export class SharedApproveOfferInfoComponent implements OnInit {
 		private currentUserService: CurrentUserService,
 		private modalService: NgbModal,
 		private interviewService: InterviewService,
-		private offerLetterService: OfferLetterService,
 	) {}
 
 	ngOnInit(): void {
-		this.replaceOfferVariables();
 		this.currentLang = this.currentLang.toUpperCase();
 		this.canShowDetails =
 			this.currentUserService.isCurrentUserLoggedIn() &&
@@ -62,36 +58,6 @@ export class SharedApproveOfferInfoComponent implements OnInit {
 		this.hiringManagers = this.jobApplication?.job_post?.basic_details?.hiring_managers.map(hiringManager => {
 			return hiringManager?.admins?.[0]?.full_name;
 		});
-	}
-
-	replaceInitialSignature(): void {
-		if (!this.offerStage?.initial_signature) {
-			return;
-		}
-		const approversReverse = this.offer.approvers.slice().reverse();
-		for (const approver of approversReverse) {
-			if (approver?.initial_pad_signature) {
-				this.offer.offer_letter_content = replaceAllTemplateVariablesOccurrences(
-					this.offer.offer_letter_content,
-					'${Initial_Signature}',
-					`<img width="120" src="${approver?.initial_pad_signature}" alt="initial signature"/>`,
-				);
-				break;
-			}
-		}
-	}
-	replaceOfferVariables(): void {
-		this.replaceInitialSignature();
-		if (this.offer.offer_letter_content) {
-			this.offer.offer_letter_content = this.offerLetterService.replaceOfferLetterVariables(
-				this.offer.offer_letter_content,
-			);
-		}
-		if (this.offerStage?.with_routing_doc && this.offer.routing_doc_content) {
-			this.offer.routing_doc_content = this.offerLetterService.replaceOfferLetterVariables(
-				this.offer.routing_doc_content,
-			);
-		}
 	}
 
 	findMoveToOfferStageTime(): void {
