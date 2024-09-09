@@ -167,6 +167,7 @@ import { PdfViewerModule } from 'ng2-pdf-viewer';
 import { viewToolTipPipe } from './pipes/veiw-tooltips.pipe';
 import { JobPostLanguagesKnownFormComponent } from '../modules/admin/man-power-plan/job-posts-list/job-submit/job-post-languages-known-form/job-post-languages-known-form.component';
 import { DynamicInputSchemaFillAnswerPipe } from './pipes/dynamic-Input-schema-fill-answer.pipe';
+import { getFieldTranslationPipe } from './pipes/get-field-translation.pipe';
 
 const components = [
 	LazyLoadingTemplateComponent,
@@ -323,6 +324,7 @@ const components = [
 	QuestionnairesComponent,
 	JobPostLanguagesKnownFormComponent,
 	DynamicInputSchemaFillAnswerPipe,
+	getFieldTranslationPipe,
 ];
 
 @NgModule({
@@ -346,7 +348,15 @@ const components = [
 		NgxDocViewerModule,
 		PdfViewerModule,
 	],
-	providers: [NgbActiveModal, NgbAlert, FullNamePipe, ReverseArrayPipe, JoinArrayPipe, ConvertScorePipe],
+	providers: [
+		NgbActiveModal,
+		NgbAlert,
+		FullNamePipe,
+		ReverseArrayPipe,
+		JoinArrayPipe,
+		ConvertScorePipe,
+		getFieldTranslationPipe,
+	],
 	exports: [...components, TranslateModule, SafeHtmlPipe],
 })
 export class SharedModule {}

@@ -1,5 +1,5 @@
 import { PaginatedResponse } from '@shared/models/paginated.model';
-import { FinalApprovers } from './job-post.model';
+import { FinalApprovers, OrgStructureFieldsTranslations } from './job-post.model';
 import { Translation } from '@shared/models/translations.model';
 import { LogoTheme } from './web-site-settings.model';
 
@@ -22,6 +22,7 @@ export interface OrgStructure {
 	created_by?: string;
 	created_at?: string;
 	logo: LogoTheme;
+	translations: OrgStructureFieldsTranslations;
 }
 export interface OrgStructureDocs {
 	docs: OrgStructure[];
