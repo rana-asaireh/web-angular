@@ -23,7 +23,9 @@ export class TechnicalSettingsService {
 
 	getSystemUsersEmails(term?: string): Observable<UsersEmailsData> {
 		return this.http
-			.get<UsersEmailsData>(apiPaths.technical_settings.UsersEmailsList + '?email=' + (term || ''))
+			.get<UsersEmailsData>(
+				apiPaths.technical_settings.UsersEmailsList + '?email=' + (term || '') + `&include_deleted=false`,
+			)
 			.pipe(
 				map(data => {
 					return data;
