@@ -3,6 +3,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Status } from '@shared/models/job-post-item.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ModalComponent } from '../modal/modal.component';
+import { User } from '@shared/models/user.model';
 
 @Component({
 	selector: 'hyr-job-post-pretty-status',
@@ -15,6 +16,7 @@ export class JobPostPrettyStatusComponent implements OnInit, OnChanges {
 	@Input() isSiteManager?: boolean = false;
 	@Input() showInRow = false;
 	@Input() showLeftLabel = true;
+	@Input() onBehalf?: User;
 	statusTextArr: string[] = [];
 	statusClass = '';
 

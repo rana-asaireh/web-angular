@@ -8,11 +8,12 @@
 							class="d-flex align-items-center"
 							*ngIf="approver.approved === CHECKLIST_STATUS_CODE.REJECTED"
 						>
-							<span class="d-flex align-items-center">
-								<span class="font-weight-bold text-danger">
-									{{ 'talent_acquisition.rejected' | translate }}
-								</span>
-							</span>
+							<hyr-approval-status
+								[status]="-1"
+								[approver]="approver?.action_by"
+								[delegatee]="approver?.on_behalf"
+							>
+							</hyr-approval-status>
 							<p
 								*ngIf="approver?.reason"
 								class="fs-14 text-primary px-1 text-underlined cursor-pointer m-0"
@@ -22,12 +23,15 @@
 							</p>
 						</div>
 						<div
-							class="d-flex align-items-center text-success"
+							class="d-flex align-items-center"
 							*ngIf="approver.approved === CHECKLIST_STATUS_CODE.ACCEPTED"
 						>
-							<span class="font-weight-bold">
-								{{ 'talent_acquisition.approved' | translate }}
-							</span>
+							<hyr-approval-status
+								[status]="1"
+								[approver]="approver?.action_by"
+								[delegatee]="approver?.on_behalf"
+							>
+							</hyr-approval-status>
 							<p
 								*ngIf="approver?.reason"
 								class="fs-14 text-primary px-1 text-underlined cursor-pointer m-0"
@@ -63,8 +67,6 @@
 							</span>
 						</div>
 						<div class="d-flex" *ngIf="approver?.action_by">
-							{{ 'talent_acquisition.by' | translate }}
-							<span class="mx-1">{{ approver?.action_by?.full_name }}</span>
 							{{ 'others.at' | translate }}
 							<hyr-date class="mx-1" [date]="approver?.action_at"></hyr-date>
 						</div>

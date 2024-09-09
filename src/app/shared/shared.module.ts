@@ -167,6 +167,7 @@ import { PdfViewerModule } from 'ng2-pdf-viewer';
 import { viewToolTipPipe } from './pipes/veiw-tooltips.pipe';
 import { JobPostLanguagesKnownFormComponent } from '../modules/admin/man-power-plan/job-posts-list/job-submit/job-post-languages-known-form/job-post-languages-known-form.component';
 import { DynamicInputSchemaFillAnswerPipe } from './pipes/dynamic-Input-schema-fill-answer.pipe';
+import { ApprovalStatusComponent } from './components/hyr-ui/components/approval-status/approval-status.component';
 
 const components = [
 	LazyLoadingTemplateComponent,
@@ -323,6 +324,7 @@ const components = [
 	QuestionnairesComponent,
 	JobPostLanguagesKnownFormComponent,
 	DynamicInputSchemaFillAnswerPipe,
+	ApprovalStatusComponent,
 ];
 
 @NgModule({

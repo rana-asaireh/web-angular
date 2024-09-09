@@ -13,11 +13,17 @@
 			<div class="text-headings font-weight-bold mb-1 appr-count">
 				{{ 'man_power_plan.approvers' | translate }}
 			</div>
-			<div class="text-primary">{{ formatAdminsStr(approver.admins) }}</div>
+			<div class="text-primary">
+				{{ approver.admins | joinArray: 'full_name':translatedComma }}
+			</div>
 			<div class="text-headings opacity-4 mt-1">
-				<span class="text-capitalize font-italic">{{
-					displayApproverStatus(approver?.status?.status?.name ?? '') | translate
-				}}</span>
+				<span class="text-capitalize font-italic">
+					<hyr-approval-status
+						[status]="jobStatus[approver?.status?.status?.name || ''] || 2"
+						[approver]="approver?.status?.by"
+						[delegatee]="approver?.status?.on_behalf"
+					></hyr-approval-status>
+				</span>
 				<span *ngIf="approver?.status?.at">
 					{{ 'others.on' | translate }} <hyr-date [date]="approver?.status?.at"></hyr-date>
 				</span>

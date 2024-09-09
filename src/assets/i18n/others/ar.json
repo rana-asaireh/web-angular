@@ -1,5 +1,9 @@
 {
     "others": {
+        "on_behalf_approved_status":"تمت الموافقة عليه من قبل {{delegateeName}}، نيابة عن {{approverName}}",
+        "on_behalf_rejected_status":"تم الرفض من قبل {{delegateeName}}، نيابة عن {{approverName}}",
+        "on_behalf_accepted_status":"تم القبول من قبل {{delegateeName}}، نيابة عن {{approverName}}",
+        "on_behalf":"نيابة عن",
         "classic_version" :"التصميم السابق",
         "delete_composite_field": "حذف",
         "design_notification" : "أخبار رائعة! سيصدر الإصدار الجديد من HYRDD قريبًا. ترقبوا!",
@@ -209,10 +213,12 @@
         "export_to_excel_message": "جاري إنشاء التقرير، سيتم إرساله إلى بريدك الالكتروني",
         "mb_are_accepted_v1":"ميغا بايت مسموحة",
         "approved": "تمت الموافقة",
+        "last_approved":"الموافقة الأخيرة",
         "name_in_EN":"الاسم باللغة الإنجليزية",
         "name_in_AR":"الاسم باللغة العربية",
         ",": "،",
         "start_date":"تاريخ البداية",
-        "end_date":"تاريخ النهاية"
+        "end_date":"تاريخ النهاية",
+        "users_delegations":"المستخدمون المفوضون"
     }
 }

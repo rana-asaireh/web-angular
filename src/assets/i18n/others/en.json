@@ -1,5 +1,9 @@
 {
     "others": {
+        "on_behalf_approved_status":"Approved By {{delegateeName}}, On Behalf of {{approverName}}",
+        "on_behalf_rejected_status":"Rejected By {{delegateeName}}, On Behalf of {{approverName}}",
+        "on_behalf_accepted_status":"Accepted By {{delegateeName}}, On Behalf of {{approverName}}",
+        "on_behalf":"On Behalf of",
         "classic_version" :"Classic Version",
         "delete_composite_field": "Delete Field",
         "save_changes": "Save Changes",
@@ -216,10 +220,12 @@
         "export_to_excel_message": "Generating report is in progress, It will be send to your email",
         "mb_are_accepted_v1":"MB are accepted",
         "approved": "Approved",
+        "last_approved":"Last Approved",
         "name_in_EN":"Name in English",
         "name_in_AR":"Name in Arabic",
         ",": ",",
         "end_date":"End Date",
-        "start_date":"Start Date"
+        "start_date":"Start Date",
+        "users_delegations":"Users Delegations"
     }
 }

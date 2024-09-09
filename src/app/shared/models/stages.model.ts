@@ -4,6 +4,7 @@ import { User } from './user.model';
 import { OfferLetter } from './hiring-offer.model';
 import { AlertTemplate } from './templates';
 import { SalaryScaleUnit } from './salary-scale-units.model';
+import { Admin } from './admin.model';
 
 export interface Stage {
 	total_job_applications?: number;
@@ -164,6 +165,7 @@ export interface Approver {
 	action_by?: User;
 	action_at?: Date;
 	shared_at?: Date;
+	on_behalf?: Admin;
 }
 
 export interface StageDto {

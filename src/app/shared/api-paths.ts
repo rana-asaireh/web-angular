@@ -47,6 +47,7 @@ export const apiPaths = {
 		me: environment.apiPath + '/me',
 		uaePassLogin: environment.apiPath + '/auth/uae-pass',
 		toggleUser: environment.apiPath + '/users/switch',
+		switchAdmins: environment.apiPath + '/admins/switch',
 		saml: {
 			getLoginUrl: environment.apiPath + '/auth/saml',
 			login: environment.apiPath + '/auth/saml-login',

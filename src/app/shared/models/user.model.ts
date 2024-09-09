@@ -62,7 +62,16 @@ export interface User {
 	consent_withdrawal_date?: Date;
 	is_delegated: boolean;
 	granted_roles?: GrantedRoles;
+	delegated_users?: DelegatedUser[];
+	on_behalf?: User;
 }
+
+type DelegatedUser = {
+	_id: string;
+	user: User;
+	delegation_from: string;
+	not_specified: true;
+};
 interface GrantedRoles {
 	roles: Role[];
 	delegatee: User;

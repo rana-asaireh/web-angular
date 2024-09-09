@@ -751,4 +751,19 @@ export class AuthService {
 			)
 			.toString('base64');
 	}
+
+	switchAdmins({ delegation_user }: { delegation_user?: string }): Observable<UserData> {
+		return this.http
+			.post<UserData>(apiPaths.auth.switchAdmins, { ...(delegation_user && { delegation_user }) })
+			.pipe(
+				map((userData: EncryptedUserData | UserData) => {
+					const token = userData.token;
+					userData = this.prepareUserData(userData);
+					this.currentUserService.setUserData(userData, true);
+					this.currentUserService?.setToken(token);
+					location.replace(this.currentUserService.getUserDefaultPage());
+					return { user: userData.user, token };
+				}),
+			);
+	}
 }

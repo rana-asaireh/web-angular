@@ -1,6 +1,5 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
-import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { JOB_STATUS } from '@shared/constants/jobs';
 import { JobPost } from '@shared/models/job-post-item.model';
 import { Approver } from '@shared/models/approver.model';
@@ -11,29 +10,20 @@ import { JobPostGETModel } from '@shared/models/job-post.model';
 	templateUrl: './job-post-approvers.component.html',
 	styleUrls: ['./job-post-approvers.component.scss'],
 })
-export class JobPostApproversComponent {
+export class JobPostApproversComponent implements OnInit {
 	@Input() approvers: Approver[] | undefined;
 	@Input() jobPost!: JobPost | JobPostGETModel;
 	@Input() alignment: 'justify-content-start' | 'justify-content-end' = 'justify-content-end';
 	@Input() showStepper = true;
+	translatedComma = '';
+	jobStatus: { [key in string]: -1 | 1 } = {
+		[JOB_STATUS.REQUESTED_APPROVED]: 1,
+		[JOB_STATUS.REQUESTED_REJECTED]: -1,
+	};
 
 	constructor(public translateService: TranslateService) {}
-	formatAdminsStr(admins: any[]): string {
-		const arr = [];
-		const fullNamePipe = new FullNamePipe();
-		for (const admin of admins) {
-			const adminSt = fullNamePipe.transform(admin);
-			arr.push(adminSt);
-		}
-		return arr.join(', ');
-	}
 
-	displayApproverStatus(status: string): string {
-		if (status === JOB_STATUS.REQUESTED_APPROVED) {
-			return 'others.approved';
-		} else if (status === JOB_STATUS.REQUESTED_REJECTED) {
-			return 'others.rejected';
-		}
-		return 'others.pending';
+	ngOnInit(): void {
+		this.translatedComma = this.translateService.instant('others.comma_v3');
 	}
 }
