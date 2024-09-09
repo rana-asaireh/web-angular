@@ -18,10 +18,13 @@
         "created_at": "Created At",
         "tech_partners": "Tech Talent Hub Partners",
         "registration_form": "Registration form for tech companies who want to join",
-        "employment_services_initiative": "Tech Talent - The largest gathering for national competencies in IT",
-        "initiative_description_1": "\"Tech Talent\" aims to Empower tech companies and business owners to reach the best local competencies in all different technical areas. the platform holds more than thirty thousand national talent that aims to exceed in technical speciality.",
+        "tech_talent": "Tech Talents",
+        "employment_services_initiative": "The largest gathering for national competencies in IT",
+        "initiative_description_1": "\"Tech Talents\" aims to Empower tech companies and business owners to reach the best local competencies in all different technical areas. the platform holds more than thirty thousand national talent that aims to exceed in technical speciality.",
         "initiative_description_2": "The platform provides a group of completed services, like posting jobs, recieving thousands of resumes. and categorizing them by using advance AI to provide you with the best possible candidates. in addition, the platform provides tools for psychometric evaluation supported with AI to make sure the candidates are fit to work with your organization.",
         "initiative_description_3": "When filling this form, you will have priority to join the platform as soon as its launched, and you will recieve a special invitation to signup using your registered email.",
-        "initiative_description_4": "Thank you for your interest and sharing this form"
+        "initiative_description_4": "Thank you for your interest and sharing this form",
+        "success_title": "Submission sent successfully",
+        "success_note":"Thank you for your interest and sharing this form"
     }
 }

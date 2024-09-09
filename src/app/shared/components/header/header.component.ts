@@ -31,7 +31,6 @@ export class HeaderComponent implements OnInit {
 	isDesignButtonShown = false;
 	isAuthenticationPage = false;
 	isSignupPage = false;
-	hideLoginSection = false;
 
 	constructor(
 		private currentUserService: CurrentUserService,
@@ -127,6 +126,5 @@ export class HeaderComponent implements OnInit {
 		const lastPath = url?.split('?')[0].split('/').pop();
 		this.isAuthenticationPage = lastPath === 'auth' ? true : false;
 		this.isSignupPage = lastPath === 'signup' ? true : false;
-		this.hideLoginSection = lastPath === 'talent-hub';
 	}
 }

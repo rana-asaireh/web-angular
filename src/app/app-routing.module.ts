@@ -62,7 +62,6 @@ const routes: Routes = [
 	},
 	{
 		path: 'talent-hub',
-		component: AuthLayoutComponent,
 		children: [
 			{
 				path: '',
