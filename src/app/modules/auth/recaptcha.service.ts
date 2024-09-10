@@ -21,6 +21,7 @@ export class RecaptchaService {
 			}
 			if (this.isCloudflareRecaptcha) {
 				this.initializeDivTagForCloudflareRecaptcha();
+				return;
 			}
 
 			const script = document.createElement('script');
@@ -41,7 +42,6 @@ export class RecaptchaService {
 		div.className = 'd-none';
 		document.body.appendChild(div);
 		this.scriptLoaded = true;
-		return;
 	}
 
 	removeRecaptchaScript(): void {
