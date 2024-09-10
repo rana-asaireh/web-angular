@@ -266,7 +266,11 @@
 		[noResultsFound]="!applicantsList?.totalDocs"
 		wraperClasses="min-vh-100"
 	></hyr-no-results-found>
-	<hyr-primary-card-wrapper [showHeader]="false" class="sticky-bottom">
+	<hyr-primary-card-wrapper
+		[ngClass]="[applicantsList && applicantsList.totalPages <= 1 ? 'd-none' : '']"
+		[showHeader]="false"
+		class="sticky-bottom"
+	>
 		<ng-template #itemTemplate>
 			<hyr-pagination
 				class="d-flex align-items-end justify-content-end flex-fill mt-n2"
