@@ -9,7 +9,7 @@ export function getPaginationInitials(): Pagination {
 		maxSize: 100,
 	};
 }
-export const JOB_TITLE_LENGTH_THRESHOLD = 25;
+export const JOB_TITLE_LENGTH_THRESHOLD = 10;
 export const DEFAULT_EVALUATION_FORM_SCORE = 100;
 export const ALL_OPTIONS_ID = '000000000000000000000000';
 export const TOAST_DEFAULT_DELAY = 5000;
