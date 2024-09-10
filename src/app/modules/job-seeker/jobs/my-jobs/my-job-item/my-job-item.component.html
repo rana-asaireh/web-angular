@@ -83,6 +83,7 @@
 					[rejectedInterview]="rejectedInterview"
 					[acceptedInterview]="acceptedInterview"
 					(rejectAcceptInterviewDefault)="rejectedInterview = false; acceptedInterview = false"
+					(interviewModalClosed)="rejectingInterview = false; acceptingInterview = false"
 					[canRescheduleInterview]="canRescheduleInterview"
 					#interviewStage
 				>
@@ -95,8 +96,15 @@
 						type="btn-secondary"
 						label="talent_acquisition.reject"
 						(clicked)="rejectInterview()"
+						[loading]="rejectingInterview"
+						[disabled]="acceptingInterview || rejectingInterview"
 					></hyr-button>
-					<hyr-button label="talent_acquisition.accept" (clicked)="acceptInterview()"></hyr-button>
+					<hyr-button
+						label="talent_acquisition.accept"
+						(clicked)="acceptInterview()"
+						[loading]="acceptingInterview"
+						[disabled]="acceptingInterview || rejectingInterview"
+					></hyr-button>
 				</div>
 			</div>
 			<div *ngIf="isStage(stageActions.CHECKLIST_WITH_UPLOAD)">
@@ -161,10 +169,3 @@
 		</div>
 	</ng-template>
 </hyr-primary-card-wrapper>
-
-<ng-template #viewDocumentsModal>
-	<hyr-application-documents
-		[applicationId]="jobItem._id"
-		(closeButtonClicked)="closeViewDocumentsModal()"
-	></hyr-application-documents>
-</ng-template>

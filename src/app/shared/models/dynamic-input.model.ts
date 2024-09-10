@@ -8,6 +8,7 @@ import { breakPoints } from '@shared/constants/general';
 import { FormArray } from '@angular/forms';
 import { formInputSize } from './form-input.model';
 import { TemplateRef } from '@angular/core';
+import { Translation } from './translations.model';
 
 export interface DynamicInput {
 	_id?: string;
@@ -54,13 +55,14 @@ export interface DynamicInput {
 }
 
 export interface DynamicInputConfigs {
+	showRequiredValidation?: boolean;
 	prefix?: string;
 	mainHint?: string;
 	isConvertedCurrency?: boolean;
 	hideTopLabel?: boolean;
 	labelTemplate?: TemplateRef<any>;
 	classes?: string;
-	addTag?: boolean;
+	addTag?: boolean | ((term: string) => Promise<unknown>);
 	labelClasses?: string;
 	isSwitch?: boolean;
 	switchSize?: string;
@@ -166,6 +168,7 @@ export interface Option {
 	secondary_label?: string | number;
 	schemaConfig?: SchemaConfig;
 	details?: any;
+	translations?: Translation;
 }
 
 export interface Dependency {

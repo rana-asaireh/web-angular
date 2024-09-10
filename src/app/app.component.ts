@@ -1,7 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { environment } from 'src/environments/environment';
 import { ActivatedRoute, Router } from '@angular/router';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { PhoneInputService } from '@shared/components/form-inputs/components/phone-input/phone-input.service';
@@ -36,7 +35,6 @@ export class AppComponent implements OnInit {
 	ngOnInit(): void {
 		this.getWebsiteSettings();
 		this.currentUserService.addGtmToDom();
-		this.loadRecpatchScript();
 		this.loadModalDefaultConfig();
 		this.loadToolTipConfig();
 		this.loadSystemLanguages();
@@ -75,14 +73,6 @@ export class AppComponent implements OnInit {
 			this.readLanguageFromUrl();
 			this.router.initialNavigation();
 		});
-	}
-
-	loadRecpatchScript(): void {
-		const recaptchaSrc = document.createElement('script');
-		recaptchaSrc.src = 'https://www.google.com/recaptcha/enterprise.js?render=' + environment.recaptchaSiteKey;
-		recaptchaSrc.async = true;
-		recaptchaSrc.defer = true;
-		document.head.appendChild(recaptchaSrc);
 	}
 
 	checkCountryCodeFromCookies(): void {

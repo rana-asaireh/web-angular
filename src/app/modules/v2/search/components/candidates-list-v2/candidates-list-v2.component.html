@@ -10,7 +10,7 @@
 			[searchSchema]="candidateSearchSchema"
 			[websiteSettings]="websiteSettings"
 			[isCandidateSearch]="true"
-			(resetSearch)="reset()"
+			(resetSearch)="resetSearch.emit()"
 		>
 			<ng-template #item>
 				<hyr-button
@@ -65,9 +65,6 @@
 						[profile]="candidate"
 						[websiteSettings]="websiteSettings"
 						[isConvertedMonthlySalaryShown]="isConvertedMonthlySalaryShown"
-						(tagsAdded)="addTags($event, candidate)"
-						(movedToInternalDatabase)="moveToInternal()"
-						(searchSubmitted)="searchSubmitted.emit()"
 					></hyr-candidate-card>
 				</div>
 

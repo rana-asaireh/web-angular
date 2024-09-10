@@ -33,6 +33,18 @@ export const sharedApplicantsSchema: FiltersSchema[] = [
 					cachedOptions: [],
 					hideTopLabel: true,
 				},
+				key: 'org_structure',
+				label: 'org_structure',
+				options: [],
+				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				answer: [],
+			},
+			{
+				config: {
+					checkboxListClasses: 'flex-column filter-style-wrapper',
+					cachedOptions: [],
+					hideTopLabel: true,
+				},
 				key: 'country',
 				label: 'Country',
 				options: [],

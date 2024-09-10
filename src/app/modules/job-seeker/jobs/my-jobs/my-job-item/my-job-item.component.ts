@@ -16,6 +16,7 @@ import { UpdateJoiningDateComponent } from '@shared/components/update-joining-da
 import { SheetModalActionsList } from '@shared/models/actions-sheet-modal';
 import { Router } from '@angular/router';
 import { isNotNullable } from '@shared/utilities/object';
+import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 @Component({
 	selector: 'hyr-my-job-item',
 	templateUrl: './my-job-item.component.html',
@@ -54,6 +55,9 @@ export class MyJobItemComponent implements OnInit, OnChanges {
 	JOINING_DATE_KEY = 'joining_date';
 	isWithdrawButtonLoading = false;
 	JOB_SEEKER_ACTIONS_KEYS = JOB_SEEKER_ACTIONS_KEYS;
+	acceptingInterview = false;
+	rejectingInterview = false;
+
 	constructor(
 		private currentUserService: CurrentUserService,
 		private modalService: NgbModal,
@@ -62,6 +66,7 @@ export class MyJobItemComponent implements OnInit, OnChanges {
 		public translateService: TranslateService,
 		private websiteSettingsService: WebsiteSettingsService,
 		private router: Router,
+		private talentAcquisitionService: TalentAcquisitionService,
 	) {}
 
 	ngOnInit(): void {
@@ -155,11 +160,8 @@ export class MyJobItemComponent implements OnInit, OnChanges {
 		}
 	}
 
-	openDocsModal(): void {
-		this.modalService.open(this.viewDocumentsModal);
-	}
-	closeViewDocumentsModal(): void {
-		this.modalService.dismissAll();
+	viewUploadedDocuments(): void {
+		this.talentAcquisitionService.viewUploadedDocuments({ applicationId: this.jobItem._id });
 	}
 
 	openUpdateJoiningDateModal(): void {
@@ -192,9 +194,11 @@ export class MyJobItemComponent implements OnInit, OnChanges {
 		});
 	}
 	rejectInterview(): void {
+		this.rejectingInterview = true;
 		this.rejectedInterview = true;
 	}
 	acceptInterview(): void {
+		this.acceptingInterview = true;
 		this.acceptedInterview = true;
 	}
 
@@ -205,7 +209,7 @@ export class MyJobItemComponent implements OnInit, OnChanges {
 				break;
 
 			case JOB_SEEKER_ACTIONS_KEYS.VIEW_DOCUMENTS:
-				this.openDocsModal();
+				this.viewUploadedDocuments();
 				break;
 
 			case JOB_SEEKER_ACTIONS_KEYS.WITHDRAW_APPLICATION:

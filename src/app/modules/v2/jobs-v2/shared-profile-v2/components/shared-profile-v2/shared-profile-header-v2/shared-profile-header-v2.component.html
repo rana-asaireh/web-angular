@@ -44,20 +44,18 @@
 			<hyr-button
 				*ngIf="websiteSettings?.must_view_profile_before_action"
 				label="talent_acquisition.view_profile_and_take_action"
-				type="btn-outline-dark"
 				(clicked)="openCandidateProfileForAccept(sharedApplication.jobseeker)"
 			></hyr-button>
 			<hyr-button
 				*ngIf="!websiteSettings?.must_view_profile_before_action"
 				label="talent_acquisition.accept"
 				(clicked)="openAcceptRejectModal(true)"
-				type="btn-green-light"
 			></hyr-button>
 			<hyr-button
 				*ngIf="!websiteSettings?.must_view_profile_before_action"
 				label="talent_acquisition.reject"
 				(clicked)="openAcceptRejectModal(false)"
-				type="btn-pink-light"
+				type="btn-secondary"
 			></hyr-button>
 		</div>
 	</div>
@@ -80,12 +78,12 @@
 	<div class="mt-2">
 		<p
 			class="m-0 mb-lg-2 d-flex justify-content-end"
-			*ngIf="sharedApplication?.current_stage?.stage_clone?.translations?.[currentLang].name || sharedApplication?.current_stage?.stage_clone?.name"
+			*ngIf="sharedApplication?.current_stage?.stage_clone?.translations?.[currentLang]?.name || sharedApplication?.current_stage?.stage_clone?.name"
 		>
 			{{ 'talent_acquisition.current_stage' | translate }}:
 			<span
 				class="text-primary"
-				>{{ sharedApplication?.current_stage?.stage_clone?.translations?.[currentLang].name || sharedApplication?.current_stage?.stage_clone?.name }}</span
+				>{{ sharedApplication?.current_stage?.stage_clone?.translations?.[currentLang]?.name || sharedApplication?.current_stage?.stage_clone?.name }}</span
 			>
 		</p>
 		<div

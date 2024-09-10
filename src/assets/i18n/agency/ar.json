@@ -86,7 +86,7 @@
 		"documents": {
 			"documents": "الملفات",
 			"upload_new": "رفع ملف جديد",
-			"name": "الإسم",
+			"name_v1": "الاسم",
 			"description": "الوصف",
 			"action": "إجراء",
 			"are_you_sure_want_to_delete_this_document": "هل أنت متأكد أنك تريد إزالة هذا الملف؟",

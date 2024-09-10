@@ -6,7 +6,6 @@ import { JobsModule } from '../job-seeker/jobs/jobs.module';
 import { FillSurveyComponent } from './fill-survey/fill-survey.component';
 import { SurveyBuilderModule } from '../admin/survey-builder/survey-builder.module';
 import { QuickSharedApproveComponent } from './quick-shared-approve/quick-shared-approve.component';
-import { SharedApproveUserInfoComponent } from './quick-shared-approve/components/shared-approve-user-info/shared-approve-user-info.component';
 import { SharedApproveJobInfoComponent } from './quick-shared-approve/components/shared-approve-job-info/shared-approve-job-info.component';
 import { SharedApproveOfferInfoComponent } from './quick-shared-approve/components/shared-approve-offer-info/shared-approve-offer-info.component';
 import { SharedActionDataComponent } from './quick-shared-approve/components/shared-action-data/shared-action-data.component';
@@ -20,12 +19,12 @@ import { ProfileV2Module } from '@v2/profile-v2/profile-v2.module';
 import { SharedApproveInterviewComponent } from './quick-shared-approve/components/shared-approve-interview/shared-approve-interview.component';
 import { ManPowerPlanModule } from '../admin/man-power-plan/man-power-plan.module';
 import { SharedApproveProfileInfoComponent } from './quick-shared-approve/components/shared-approve-profile-info/shared-approve-profile-info.component';
+import { SharedApproveOnsiteInvitationOfferComponent } from './quick-shared-approve/components/shared-approve-onsite-invitation-offer/shared-approve-onsite-invitation-offer.component';
 
 @NgModule({
 	declarations: [
 		FillSurveyComponent,
 		QuickSharedApproveComponent,
-		SharedApproveUserInfoComponent,
 		SharedApproveJobInfoComponent,
 		SharedApproveOfferInfoComponent,
 		SharedActionDataComponent,
@@ -34,6 +33,7 @@ import { SharedApproveProfileInfoComponent } from './quick-shared-approve/compon
 		PublicAllJobsComponent,
 		SharedApproveInterviewComponent,
 		SharedApproveProfileInfoComponent,
+		SharedApproveOnsiteInvitationOfferComponent,
 	],
 	imports: [
 		CommonModule,

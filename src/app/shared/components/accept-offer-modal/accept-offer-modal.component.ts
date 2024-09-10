@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnDestroy, OnInit } from '@angular/core';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal, NgbDate } from '@ng-bootstrap/ng-bootstrap';
@@ -8,13 +8,15 @@ import { TranslateService } from '@ngx-translate/core';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { isNotNullable } from '@shared/utilities/object';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
+import { RecaptchaService } from 'src/app/modules/auth/recaptcha.service';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-accept-offer-modal',
 	templateUrl: './accept-offer-modal.component.html',
 	styleUrls: ['./accept-offer-modal.component.scss'],
 })
-export class AcceptOfferModalComponent implements OnInit {
+export class AcceptOfferModalComponent implements OnInit, OnDestroy {
 	@Input() config = {
 		labels: {
 			modalTitle: '',
@@ -31,7 +33,7 @@ export class AcceptOfferModalComponent implements OnInit {
 	@Input() allowedJoiningDates?: number[];
 	@Input() publicActionId!: string;
 	@Input() stageName!: string;
-
+	isUserLoggedIn = false;
 	formGroup: FormGroup = new FormGroup({});
 	modalSchema!: ModalWrapper;
 
@@ -39,7 +41,10 @@ export class AcceptOfferModalComponent implements OnInit {
 		public activeModal: NgbActiveModal,
 		private toastService: ToastService,
 		private translateService: TranslateService,
+		private currentuserService: CurrentUserService,
+		private recaptchaService: RecaptchaService,
 	) {}
+
 	reason: DynamicInput = {
 		key: 'reason',
 		placeholder: 'talent_acquisition.approve_comment',
@@ -70,6 +75,10 @@ export class AcceptOfferModalComponent implements OnInit {
 	initialSignatureImage!: DynamicInput;
 
 	ngOnInit(): void {
+		this.isUserLoggedIn = this.currentuserService.isCurrentUserLoggedIn();
+		if (!this.isUserLoggedIn) {
+			this.recaptchaService.loadScript();
+		}
 		this.modalSchema = {
 			title:
 				this.translateService.instant('talent_acquisition.stage_name_approve_offer', {
@@ -134,6 +143,11 @@ export class AcceptOfferModalComponent implements OnInit {
 			this.toastService.show(this.translateService.instant('talent_acquisition.please_add_your_signature'), {
 				classname: 'bg-danger text-light',
 			});
+		}
+	}
+	ngOnDestroy(): void {
+		if (!this.isUserLoggedIn) {
+			this.recaptchaService.removeRecaptchaScript();
 		}
 	}
 }

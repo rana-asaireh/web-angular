@@ -16,7 +16,6 @@ import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { removeSpaces } from '@shared/utilities/string';
 import { Observable } from 'rxjs';
 import { Stage } from '@shared/models/stages.model';
-import { JobExtraFieldInput } from '@shared/models/job-extra-fields.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { City } from '@shared/models/countries-and-cities.model';
 import { Params } from '@angular/router';
@@ -26,6 +25,7 @@ import { isNotNullable, objectWithoutNullableDataV2 } from '@shared/utilities/ob
 import { NominatedCandidate } from '@shared/models/nominated-candidate.model';
 import { SelectedInviewsData } from '@shared/models/inviews.model';
 import { ALL_OPTIONS_ID } from '@shared/constants/general';
+import { ExtraField } from '@shared/models/extra-field.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -120,7 +120,7 @@ export class JobPostSubmitService {
 		formData: any,
 		levelsApprovers: any[],
 		hiringManagers: any[],
-		jobExtraFields: JobExtraFieldInput[],
+		jobExtraFields: ExtraField[],
 		translations: FieldsTranslations,
 		basicDetailsOnly?: boolean,
 		isInviewsEnabled?: boolean,
@@ -150,6 +150,8 @@ export class JobPostSubmitService {
 							to: yearMonthDay(formData.jobRequestEndDate),
 						},
 					}),
+					requisition_type: formData.requisition_type,
+					applicants_names: formData.applicants_names,
 				},
 				hidden_fields: {
 					gender: formData.isGenderVisible ? formData.isGenderVisible : false,
@@ -196,8 +198,14 @@ export class JobPostSubmitService {
 				}),
 				job_type: formData.jobType,
 				contract_period: formData.contractPeriod,
-				similar_job_titles: formData.similar_job_titles || [],
-				similar_majors: formData.similar_majors || [],
+				similar_job_titles:
+					formData?.similar_job_titles
+						?.map((title: { label: string }) => title?.label || title)
+						?.filter((label: string) => label) || [],
+				similar_majors:
+					formData?.similar_majors
+						?.map((major: { label: string }) => major?.label || major)
+						?.filter((label: string) => label) || [],
 				job_country: formData.countryOfTheJob,
 				job_city: formData.cityOfTheJob,
 				sector: formData.sector,
@@ -358,13 +366,6 @@ export class JobPostSubmitService {
 			] = unitHiringManagers;
 		});
 
-		// create salaryScaleLevels form group
-		const salaryScaleLevels = {};
-		if (jobPost?.extra_details?.salary_scale_units) {
-			jobPost.extra_details.salary_scale_units.forEach((unit: any) => {
-				salaryScaleLevels[this.getLevelControlName('salaryScaleLevels', unit.level)] = unit._id;
-			});
-		}
 		const extraDetails = jobPost?.extra_details
 			? {
 					convertToBePublicDate: generateDateObject(jobPost.extra_details?.targeted_date_internal_hiring),
@@ -413,7 +414,7 @@ export class JobPostSubmitService {
 						? generateDateObject(jobPost.extra_details.start_date)
 						: generateDateObject(jobPost.extra_details.joining_date),
 					immediately: jobPost.extra_details.immediately,
-					salaryScaleLevels,
+					salaryScaleLevels: jobPost?.extra_details?.salary_scale_units || [],
 					age_group: jobPost.extra_details.age_group?._id,
 					jobseeker_registration_form: jobPost.extra_details.jobseeker_registration_form,
 					certificates: jobPost.extra_details.certifications?.map(certificate => certificate._id),

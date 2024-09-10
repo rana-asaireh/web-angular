@@ -12,8 +12,9 @@
 				(clicked)="action.type !== 'custom' ? showModal(action) : action?.action()"
 				type="btn-outline-dark-primary"
 				[ngbTooltip]="action!.label ? (action.label | translate) : ('man_power_plan.actions' | translate)"
-				[placement]="[last ? 'left' : 'top']"
+				[placement]="last ? (language === LANGUAGE.AR ? 'top-start' : 'top-end') : 'top'"
 			>
+				>
 			</hyr-button>
 		</ng-container>
 	</ng-template>
@@ -106,10 +107,10 @@
 </ng-template>
 
 <ng-template #viewDocumentsModal>
-	<hyr-application-documents
+	<hyr-application-documents-modal
 		[applicationId]="applicantData._id"
 		(closeButtonClicked)="closeModal()"
-	></hyr-application-documents>
+	></hyr-application-documents-modal>
 </ng-template>
 
 <ng-template #moveCandidateToNextStageModal>

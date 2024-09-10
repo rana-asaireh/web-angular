@@ -148,7 +148,7 @@ export class SalaryRangeComponent implements OnInit {
 	buildRow(salaryRange: SalaryRange): TableRow {
 		const rowData: TableRow = [
 			...this.levels.map(level => {
-				const salaryRangeUnit = salaryRange.units.find(unit => unit.level === level._id);
+				const salaryRangeUnit = salaryRange.units.find(unit => unit?.level?._id === level._id);
 				return {
 					value: salaryRangeUnit
 						? this.translateFieldService.translateField(salaryRangeUnit as any, 'name')
@@ -240,7 +240,7 @@ export class SalaryRangeComponent implements OnInit {
 	}
 
 	reset(): void {
-		if (!this.filtersV2Service.checkEmptyRoutes()) {
+		if (!this.filtersV2Service.checkIsRouteHasQueryParams()) {
 			this.getSalaryScaleLevels();
 		}
 	}

@@ -110,6 +110,8 @@ export interface WebsiteSettings {
 	show_nominee_section?: boolean;
 	show_full_job_details?: boolean;
 	hiring_manager_suggesting_job: boolean;
+	enable_salary_percentage_calculation: boolean;
+	enable_onsite_offer_invitation: boolean;
 	enable_multi_factor_authentication_through_email: boolean;
 	multi_factor_authentication_excluded_users: { user: { _id: string; email: String } }[];
 	enable_expired_system: boolean;
@@ -134,15 +136,19 @@ export interface WebsiteSettings {
 	token_expiry_time: number;
 	token_refresh_enabled: boolean;
 	ai_powered_cv_download: boolean;
-	show_switch_design_button: boolean;
 	outlook_provider_url: string;
 	enable_automatic_years_of_experience_calculation: boolean;
 	company_url_allow_list: string[];
 	enable_interviewer_suggested_dates: boolean;
 	enable_automatic_detection_timezone: boolean;
 	separate_users_login_enabled: boolean;
+	form_builder_email_trigger: boolean;
 	picture_size: string;
+	maximum_cv_upload_size: string;
 	hide_jobs_status_from_candidate_side: boolean;
+	hide_job_request_action: boolean;
+	registration_form_categories_enabled: boolean;
+	webex_settings: ActiveService;
 }
 
 export interface WebsiteSettingsDefaultValues {

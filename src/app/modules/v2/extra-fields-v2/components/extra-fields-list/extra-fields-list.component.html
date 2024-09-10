@@ -1,0 +1,66 @@
+<div class="text-left">
+	<hyr-page-header-wrapper
+		[canShowFilter]="false"
+		[canShowSearch]="true"
+		class="mb-2"
+		(resetSearch)="reset($event)"
+		[searchInputValue]="searchInputValue"
+	>
+		<ng-template #item>
+			<div class="d-flex justify-content-lg-end align-items-center align-items-lg-end no-gutters">
+				<div class="pr-2 w-100">
+					<hyr-shared-filters [filter]="selectedFilter"></hyr-shared-filters>
+				</div>
+				<hyr-button
+					label="others.create_new_v2"
+					icon="ri-add-circle-fill"
+					size="btn-lg"
+					*ngIf="canCreate"
+					routerLink="./create"
+				>
+				</hyr-button>
+			</div>
+		</ng-template>
+	</hyr-page-header-wrapper>
+
+	<hyr-no-results-found
+		*ngIf="!isLoading && !extraFieldsList.docs.length"
+		[noResultsFound]="!isLoading && !extraFieldsList.docs.length"
+	>
+	</hyr-no-results-found>
+
+	<div class="d-flex flex-wrap row-gap-2 mx-n2 py-3" *ngIf="extraFieldsList && extraFieldsList.docs.length">
+		<hyr-primary-card-wrapper
+			[showHeader]="false"
+			class="col-12 col-lg-6 px-2"
+			[withPadding]="false"
+			*ngFor="let extraField of extraFieldsList.docs"
+		>
+			<ng-template #itemTemplate>
+				<hyr-list-card
+					[label]="
+						translationsPrefix ? (translationsPrefix + extraField.label | translate) : extraField.label
+					"
+					[showActiveLabel]="false"
+					[id]="extraField._id"
+					[deleted]="!!extraField.deleted"
+					[canDelete]="canDelete"
+					[canRestore]="canDelete"
+					[canEdit]="canUpdate && !extraField.deleted"
+					[iconClass]="INPUT_BUILDER_INPUTS_ICONS[extraField.type]"
+					(edit)="goToEdit(extraField)"
+					(delete)="onDeleteRestore(extraField)"
+					[inputType]="'settings.form_builder.' + extraField.type"
+				></hyr-list-card>
+			</ng-template>
+		</hyr-primary-card-wrapper>
+	</div>
+	<hyr-no-results-found [noResultsFound]="!extraFieldsList || !extraFieldsList.docs.length"></hyr-no-results-found>
+	<hyr-pagination
+		class="d-flex align-items-end justify-content-end text-capitalize"
+		(valueChange)="changePage($event)"
+		[page]="paginationService.pagination.page"
+		[collectionSize]="paginationService.pagination.collectionSize"
+		[pageSize]="paginationService.pagination.pageSize"
+	></hyr-pagination>
+</div>

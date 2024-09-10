@@ -1,6 +1,6 @@
 <div
 	class="d-flex flex-column justify-content-center h-100 pt-5 registration-section"
-	*ngIf="(isOnRegistrationFormListPage || isOnLandingPage) && registrationFormList?.length"
+	*ngIf="(isOnRegistrationFormListPage || isOnLandingPage) && allRegistrationFormList"
 >
 	<div class="registration-container">
 		<div class="registration-header-container" *ngIf="maintitle || subtitle">
@@ -9,12 +9,22 @@
 		</div>
 		<div class="registration-wrapper">
 			<div class="d-flex flex-column registration-form-list-container">
-				<h4
-					[ngClass]="[isOnLandingPage && !isOnRegistrationFormListPage ? 'text-center' : 'text-left']"
-					class="my-4 font-weight-bolder"
-				>
-					{{ title | translate }}
-				</h4>
+				<div class="d-flex justify-content-between align-items-center flex-column flex-md-row my-4">
+					<h4
+						[ngClass]="[isOnLandingPage && !isOnRegistrationFormListPage ? 'text-center' : 'text-left']"
+						class="font-weight-bolder"
+					>
+						{{ title | translate }}
+					</h4>
+					<hyr-dynamic-input-painter
+						class="col-sm-4 col-md-3"
+						*ngIf="!isOnLandingPage && isCategoriesEnabled"
+						[inputData]="categoryInput"
+						[formGroup]="formGroup"
+						(dropDownChanged)="onCategorySelected()"
+						(dropDownSearch)="loadCategories($event)"
+					></hyr-dynamic-input-painter>
+				</div>
 				<div
 					class="row row-gap-4"
 					[ngClass]="
@@ -84,6 +94,12 @@
 								</div>
 							</ng-template>
 						</hyr-primary-card-wrapper>
+					</div>
+					<div class="w-100" *ngIf="!registrationFormList?.length">
+						<hyr-no-results-found
+							[noResultsFound]="!registrationFormList?.length"
+							[withMinVH100]="false"
+						></hyr-no-results-found>
 					</div>
 				</div>
 			</div>

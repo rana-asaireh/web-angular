@@ -118,13 +118,13 @@ export class InterviewItemComponent implements OnInit {
 	INTERVIEW_TYPES = INTERVIEW_TYPES;
 	currentUserLanguage = '';
 	isApproverView = false;
-	interviewTitle = '';
 	websiteSettingsSubscription!: Subscription;
 	hasShowProfilePermission = false;
 	hasTeamFeedsPermission = false;
 	msPerDay = 1000 * 60 * 60 * 24;
 	canRequestRefillEvaluations = false;
 	refillReason = '';
+	jobTitle = '';
 	interviewTypeTranslations = {
 		[INTERVIEW_CHANNEL.ONLINE]: 'talent_acquisition.interview_channel.online_interview',
 		[INTERVIEW_CHANNEL.FACE_TO_FACE]: 'talent_acquisition.interview_channel.face_to_face_interview',
@@ -161,11 +161,13 @@ export class InterviewItemComponent implements OnInit {
 		this.hiringManagers = this.orgStructure.fillHiringMangers(this.interview.job_application.job_post);
 		this.recruiters = this.orgStructure.fillRecruiters(this.interview.job_application.job_post);
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
-		this.interviewTitle =
-			this.interview?.job_application?.job_post?.translations?.[this.currentUserLanguage]?.title ||
-			this.interview?.job_application?.job_post?.basic_details?.title;
+		this.generateInterviewJobTitle();
 	}
 
+	generateInterviewJobTitle() {
+		const { basic_details, translations } = this.interview?.job_application?.job_post || {};
+		this.jobTitle = translations?.[this.currentUserLanguage]?.title || basic_details?.title;
+	}
 	loadWebsiteSettings(): void {
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		if (this.websiteSettings.interview_evaluation_approval_enabled) {
@@ -193,8 +195,8 @@ export class InterviewItemComponent implements OnInit {
 		this.interviewActions = [
 			{
 				key: INTERVIEWS_ACTION.CV,
-				label: 'job_seeker.view_cv',
-				icon: 'ri-attachment-2',
+				label: 'man_power_plan.view_cv',
+				icon: 'ri-file-text-fill',
 				disabled: false,
 				conditions: true,
 			},
@@ -207,7 +209,7 @@ export class InterviewItemComponent implements OnInit {
 			},
 			{
 				key: INTERVIEWS_ACTION.VIEW_EVALUATION_FORM,
-				label: 'talent_acquisition.view_evaluation_form',
+				label: 'talent_acquisition.view_evaluation_forms',
 				icon: 'ri-file-2-fill',
 				disabled: false,
 				conditions: !!(
@@ -220,7 +222,7 @@ export class InterviewItemComponent implements OnInit {
 			{
 				key: INTERVIEWS_ACTION.VIEW_JOB_DETAILS,
 				label: 'talent_acquisition.view_job_details',
-				icon: 'ri-eye-fill',
+				icon: 'ri-briefcase-4-fill',
 				disabled: false,
 				conditions: true,
 			},
@@ -245,6 +247,7 @@ export class InterviewItemComponent implements OnInit {
 				conditions: !this.evaluationFilled && this.hasPermission && !this.interview.shared_with_approvers,
 				popover: true,
 				withText: true,
+				type: 'btn-primary',
 			},
 			{
 				key: INTERVIEWS_ACTION.REJECT,

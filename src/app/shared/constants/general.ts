@@ -9,6 +9,7 @@ export function getPaginationInitials(): Pagination {
 		maxSize: 100,
 	};
 }
+export const JOB_TITLE_LENGTH_THRESHOLD = 25;
 export const DEFAULT_EVALUATION_FORM_SCORE = 100;
 export const ALL_OPTIONS_ID = '000000000000000000000000';
 export const TOAST_DEFAULT_DELAY = 5000;
@@ -100,6 +101,13 @@ export const TIME_ZONES: TimeZones = {
 	'America/New_York': -5,
 	'Asia/Kolkata': '5:30',
 	'Asia/Seoul': 9,
+	'America/Mexico_City': -6,
+	'Africa/Algiers': 1,
+	'Asia/Qatar': 3,
+	'Asia/Muscat': 4,
+	'Asia/Bangkok': 7,
+	'Asia/Jakarta': 7,
+	'Asia/Singapore': 8,
 };
 
 export const SERVICE_PROVIDER_GROUPS = {
@@ -177,6 +185,13 @@ export const STATUS = {
 	REJECTED: 0,
 	ACCEPTED: 1,
 	PENDING: 2,
+};
+
+export const OFFER_INVITATION_STATUS = {
+	REJECTED: 0,
+	ACCEPTED: 1,
+	PENDING: 2,
+	EXPIRED: 3,
 };
 
 export const EMAIL = {

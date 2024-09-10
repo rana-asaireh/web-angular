@@ -107,8 +107,9 @@
 						[approver]="approver"
 						[rejectedInterview]="rejectedInterview"
 						[acceptedInterview]="acceptedInterview"
-						(rejectAcceptInterviewDefault)="rejectedInterview = false; acceptedInterview = false"
+						(rejectAcceptInterviewDefault)="rejectAcceptInterviewDefault.emit()"
 						(actionClicked)="actionClicked.emit()"
+						(interviewModalClosed)="accepting = false; rejecting = false"
 					>
 					</hyr-job-interview-stage>
 				</div>
@@ -123,14 +124,18 @@
 			size="btn-lg"
 			class="w-lg-100"
 			[block]="true"
-			(clicked)="interviewRejected.emit()"
+			[loading]="accepting"
+			[disabled]="rejecting || accepting"
+			(clicked)="accepting = true; interviewRejected.emit()"
 		></hyr-button>
 		<hyr-button
 			label="talent_acquisition.accept"
 			size="btn-lg"
 			class="w-lg-100"
 			[block]="true"
-			(clicked)="interviewAccepted.emit()"
+			[loading]="rejecting"
+			[disabled]="rejecting || accepting"
+			(clicked)="rejecting = true; interviewAccepted.emit()"
 		></hyr-button>
 	</div>
 </div>

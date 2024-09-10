@@ -11,7 +11,7 @@
 								<hyr-button
 									label="talent_acquisition.reject"
 									(clicked)="openRejectModal(sharedOffersItem)"
-									type="btn-pink-light"
+									type="btn-secondary"
 									[disabled]="isLoading"
 								>
 								</hyr-button>
@@ -20,7 +20,6 @@
 								<hyr-button
 									label="talent_acquisition.accept"
 									(clicked)="openAcceptOfferModal(sharedOffersItem)"
-									type="btn-green-light"
 									[disabled]="isLoading || isRequiredApproveOfferFieldsLoading"
 								>
 								</hyr-button>
@@ -209,7 +208,9 @@
 				class="col-12 col-xl-6 col-xxl-4 d-flex flex-column justify-content-xxl-end align-items-xxl-end pl-xxl-3"
 			>
 				<ng-container *ngIf="!isSharedWithCandidate">
-					<div class="text-color mb-1">{{ 'talent_acquisition.approvers_status' | translate }}</div>
+					<div *ngIf="sharedOffersItem?.approvers?.length" class="text-color mb-1">
+						{{ 'talent_acquisition.approvers_status' | translate }}
+					</div>
 					<ng-container *ngIf="sharedOffersItem?.approvers?.length">
 						<div class="d-flex justify-content-xxl-end mb-1">
 							<hyr-colored-arrow-stepper [steps]="steps"></hyr-colored-arrow-stepper>
@@ -256,9 +257,6 @@
 							</span>
 						</div>
 					</ng-container>
-					<div class="text-gray-light2" *ngIf="!sharedOffersItem?.approvers?.length">
-						{{ 'others.not_found' | translate }}
-					</div>
 				</ng-container>
 				<ng-container *ngIf="isSharedWithCandidate">
 					<div

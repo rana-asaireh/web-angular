@@ -28,24 +28,7 @@ export class ShareOfferModalComponent implements OnInit {
 	@Output() formSubmitted = new EventEmitter<any>();
 	formGroup: FormGroup = new FormGroup({});
 	canUpdateApprovers = false;
-	modalSchema: ModalWrapper = {
-		title: this.isApproversFirst
-			? 'talent_acquisition.share_with_approvers'
-			: 'talent_acquisition.share_with_candidate',
-		submitLabel:
-			this.isApproversFirstFromActiveOffer &&
-			!this.isApproversFirst &&
-			this.canUpdateApprovers &&
-			!this.approversUpdated &&
-			this.levels?.length
-				? 'talent_acquisition.update_and_share_approvers'
-				: !this.isApproversFirst && this.canUpdateApprovers && !this.approversUpdated && this.levels?.length
-				? 'talent_acquisition.update_approvers'
-				: this.isApproversFirst && this.canUpdateApprovers && !this.approversUpdated && this.levels?.length
-				? 'talent_acquisition.update_and_share'
-				: 'others.share',
-		isHeaderWithBorder: true,
-	};
+	modalSchema!: ModalWrapper;
 	users = [];
 	keyReference = 0;
 	approversListClone: Admin[][] = [];
@@ -100,6 +83,7 @@ export class ShareOfferModalComponent implements OnInit {
 			'approversLevelsCounter',
 			this.inputsGenerator.generateFormControl(this.approversLevelsCounter),
 		);
+		this.generateModalSchema();
 	}
 
 	get levels(): FormArray {
@@ -219,5 +203,26 @@ export class ShareOfferModalComponent implements OnInit {
 		if (this.levels.valid) {
 			this.activeModal.close(this.formGroup.value.levels);
 		}
+	}
+
+	generateModalSchema() {
+		const isApproversFirstCondition = this.isApproversFirst;
+		const isUpdateApproversCondition = this.canUpdateApprovers && !this.approversUpdated && this.levels?.length;
+		const isUpdateAndShareCondition =
+			this.isApproversFirstFromActiveOffer && !this.isApproversFirst && isUpdateApproversCondition;
+
+		this.modalSchema = {
+			title: isApproversFirstCondition
+				? 'talent_acquisition.share_with_approvers'
+				: 'talent_acquisition.share_with_candidate',
+			submitLabel: isUpdateAndShareCondition
+				? 'talent_acquisition.update_and_share_approvers'
+				: !isApproversFirstCondition && isUpdateApproversCondition
+				? 'talent_acquisition.update_approvers'
+				: isApproversFirstCondition && isUpdateApproversCondition
+				? 'talent_acquisition.update_and_share'
+				: 'others.share',
+			isHeaderWithBorder: true,
+		};
 	}
 }

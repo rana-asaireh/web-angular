@@ -68,7 +68,6 @@ import { EvaluationResultsModalComponent } from './application-page/application-
 import { EvaluationApproversModalComponent } from './application-page/application-sub-stages/application-hiring-process/interview-action-form/evaluation-approvers/evaluation-approvers-modal/evaluation-approvers-modal.component';
 import { InterviewSlotDetailsWithActionComponent } from './application-page/application-sub-stages/application-hiring-process/interview-slot-details-with-action/interview-slot-details-with-action.component';
 import { InterviewActionBehalfOfCandidateComponent } from './application-page/application-sub-stages/application-hiring-process/interview-action-behalf-of-candidate/interview-action-behalf-of-candidate.component';
-import { ApplicationDocumentsModalComponent } from './application-page/application-sub-stages/application-documents/application-documents-modal/application-documents-modal.component';
 import { FolderModalComponent } from './candidate-search/folder-modal/folder-modal.component';
 import { ProfileV2Module } from '@v2/profile-v2/profile-v2.module';
 import { ApplicantActionsModule } from '@v2/applicant-v2/applicant-actions/applicant-actions.module';
@@ -95,6 +94,9 @@ import { ApplicationTeamFeedsModalComponent } from './application-page/applicati
 import { SuggestedCandidateCardComponent } from './suggested-candidates/suggested-candidate-card/suggested-candidate-card.component';
 import { ApplicantCardTagsComponent } from './stages/applicant-card/applicant-card-tags/applicant-card-tags.component';
 import { InterviewerSuggestedDatesModalComponent } from './application-page/application-sub-stages/application-hiring-process/interview-action-form/interviewer-suggested-dates-modal/interviewer-suggested-dates-modal.component';
+import { OfferInvitationHistoryModalComponent } from './application-page/application-sub-stages/application-hiring-process/offer-action-form/offer-invitation-history-modal/offer-invitation-history-modal.component';
+import { OnsiteInvitationOfferStatusComponent } from './application-page/application-sub-stages/application-hiring-process/offer-action-form/onsite-invitation-offer-status/onsite-invitation-offer-status.component';
+import { ExtraFieldsV2Module } from '@v2/extra-fields-v2/extra-fields-v2.module';
 
 const declarations = [
 	StagesListComponent,
@@ -171,7 +173,6 @@ const declarations = [
 		EvaluationApproversModalComponent,
 		InterviewSlotDetailsWithActionComponent,
 		InterviewActionBehalfOfCandidateComponent,
-		ApplicationDocumentsModalComponent,
 		InterviewerAvailabilityModalComponent,
 		AssessmentProcessLogComponent,
 		AssessmentHistoryModalComponent,
@@ -184,6 +185,8 @@ const declarations = [
 		SuggestedCandidateCardComponent,
 		ApplicantCardTagsComponent,
 		InterviewerSuggestedDatesModalComponent,
+		OfferInvitationHistoryModalComponent,
+		OnsiteInvitationOfferStatusComponent,
 	],
 	imports: [
 		CommonModule,
@@ -204,6 +207,7 @@ const declarations = [
 		FullCalendarModule,
 		InviewsModule,
 		SettingsV2Module,
+		ExtraFieldsV2Module,
 	],
 	exports: [declarations],
 	providers: [DatePipe],

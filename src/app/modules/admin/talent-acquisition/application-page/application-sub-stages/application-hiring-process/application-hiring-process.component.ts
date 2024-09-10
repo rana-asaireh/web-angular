@@ -12,7 +12,7 @@ import {
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal, NgbModal, NgbTimeStruct } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { Applicant, CurrentStage, InterviewSlotGET, Stage2 } from '@shared/models/applicant';
+import { Applicant, CurrentStage, InterviewSlotGET } from '@shared/models/applicant';
 import { InterviewGETModel, Slot } from '@shared/models/interview.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -758,15 +758,10 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		});
 		if (
 			application.stages &&
-			(application.current_stage.stage.order === STAGE_ORDER.JUNK ||
-				application.current_stage.stage.order === STAGE_ORDER.UNSUCCESSFUL)
+			[STAGE_ORDER.JUNK, STAGE_ORDER.UNSUCCESSFUL].some(stage => stage === application.current_stage.stage.order)
 		) {
-			const applicationCurrentStage = application.stages.findIndex((stage: Stage2) => {
-				return stage.stage._id === application.current_stage.stage._id;
-			});
-			const previousStageId = application.stages[applicationCurrentStage - 1].stage._id;
 			const previousStageIndex = stages.findIndex((stage: Stage) => {
-				return stage._id === previousStageId;
+				return stage._id === application?.stages?.[application.stages.length - 2].stage._id;
 			});
 			// If the current stage = scrap stage, then the previous stage is the revision stage
 			if (application.current_stage.stage.order === STAGE_ORDER.JUNK && previousStageIndex !== -1) {
@@ -848,30 +843,56 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 					formValue.meetingLinkType === MEETING_LINK_TYPES.ZOOM &&
 					formValue.meetingLinkSource === MEETING_LINK_SOURCE.GENERATED
 				) {
-					this.interviewService
-						.sendZoomRequest(this.websiteSettings)
-						.subscribe((accessToken: string | undefined) => {
-							if (accessToken) {
-								formValue.access_token = accessToken;
-								this.submitInviteInterview(formValue);
-							}
-						});
+					this.sendZoomRequest({ formValue });
 				} else if (
 					this.websiteSettings?.msteams_settings?.enabled &&
 					formValue.meetingLinkType === MEETING_LINK_TYPES.MICROSOFT_TEAMS &&
 					formValue.meetingLinkSource === MEETING_LINK_SOURCE.GENERATED
 				) {
-					this.interviewService.sendMsRequest(this.websiteSettings).subscribe(response => {
-						if (response) {
-							formValue.access_token = response.accessToken;
-							this.submitInviteInterview(formValue);
-						}
-					});
+					this.sendMsRequest({ formValue });
+				} else if (
+					this.websiteSettings?.webex_settings?.enabled &&
+					formValue.meetingLinkType === MEETING_LINK_TYPES.WEBEX &&
+					formValue.meetingLinkSource === MEETING_LINK_SOURCE.GENERATED
+				) {
+					this.sendWebexRequest({ formValue });
 				} else {
 					this.submitInviteInterview(formValue);
 				}
 			});
 		}
+	}
+
+	sendWebexRequest({ formValue }: { formValue: any }): void {
+		this.interviewService.sendWebexRequest(this.websiteSettings).subscribe(
+			accessToken => {
+				if (accessToken) {
+					formValue.access_token = accessToken;
+					this.submitInviteInterview(formValue);
+				}
+			},
+			() => {
+				this.inviteBtnDisabled = false;
+			},
+		);
+	}
+
+	sendMsRequest({ formValue }: { formValue: any }): void {
+		this.interviewService.sendMsRequest(this.websiteSettings).subscribe(response => {
+			if (response) {
+				formValue.access_token = response.accessToken;
+				this.submitInviteInterview(formValue);
+			}
+		});
+	}
+
+	sendZoomRequest({ formValue }: { formValue: any }): void {
+		this.interviewService.sendZoomRequest(this.websiteSettings).subscribe((accessToken: string | undefined) => {
+			if (accessToken) {
+				formValue.access_token = accessToken;
+				this.submitInviteInterview(formValue);
+			}
+		});
 	}
 
 	checkInterviewersAvailability(): Observable<void> {

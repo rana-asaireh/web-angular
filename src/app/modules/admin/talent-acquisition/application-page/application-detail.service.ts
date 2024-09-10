@@ -3,7 +3,11 @@ import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import { HttpClient } from '@angular/common/http';
-import { HiringOfferModel } from '@shared/models/hiring-offer.model';
+import {
+	HiringOfferModel,
+	inviteCandidateForOnsiteSignaturePayload,
+	OnsiteInvitationModel,
+} from '@shared/models/hiring-offer.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import {
 	BenefitsDetails,
@@ -18,6 +22,12 @@ import { isNotNullable } from '@shared/utilities/object';
 import { TranslateService } from '@ngx-translate/core';
 import { Stage } from '@shared/models/stages.model';
 import { USER_TYPES } from '@shared/constants/users';
+import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
+import { MODAL_TYPES, ModalComponent } from '@shared/components/modal/modal.component';
+import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { adjustDateByDays, generateDateObject } from '@shared/utilities/dates';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { Timezone } from '@shared/models/timezones.model';
 @Injectable({
 	providedIn: 'root',
 })
@@ -26,6 +36,7 @@ export class ApplicationDetailService {
 		private http: HttpClient,
 		private currentUserService: CurrentUserService,
 		private translationService: TranslateService,
+		public modalService: NgbModal,
 	) {}
 
 	getCurrentStageName(stages_clone: Stage[], id: string): string {
@@ -321,15 +332,101 @@ export class ApplicationDetailService {
 
 	translateRoles(documents: ApplicantDocument[]): ApplicantDocument[] {
 		const lang = this.currentUserService.getCurrentLanguage()?.toUpperCase() || 'EN';
+		const comma = this.translationService.instant('others.comma_v3');
 		documents.forEach(document => {
 			if (document.created_by.type === USER_TYPES.ADMIN) {
 				document.roles = document.created_by.roles
-					.map(role => (role?.translations ? role.translations[lang].name : role.name))
-					.join(', ');
-			} else {
-				document.roles = document.created_by.type;
+					.map(({ translations, name }) => translations?.[lang]?.name || name)
+					.join(comma);
 			}
 		});
 		return [...documents];
+	}
+
+	inviteCandidateForOnsiteSignature({
+		body,
+	}: {
+		body: inviteCandidateForOnsiteSignaturePayload;
+	}): Observable<HiringOfferModel> {
+		return this.http.post<HiringOfferModel>(apiPaths.admin.talentAcquisition.onSiteSignatureInvitation, body);
+	}
+
+	doActionOnSiteSignatureInvitation({
+		body,
+	}: {
+		body: {
+			action: number;
+			public_action_id: string;
+			reason?: string;
+		};
+	}): Observable<HiringOfferModel> {
+		return this.http.post<HiringOfferModel>(apiPaths.admin.talentAcquisition.onSiteSignatureInvitationAction, body);
+	}
+
+	getOfferHistoryInvitations({ offerId }: { offerId: string }): Observable<OnsiteInvitationModel[]> {
+		return this.http.get<OnsiteInvitationModel[]>(
+			apiPaths.admin.talentAcquisition.offerInvitationsHistory.replace('{id}', offerId),
+		);
+	}
+
+	loadInvitationModal({ timezones }: { timezones: Timezone[] }): NgbModalRef {
+		const modalReference = this.modalService.open(ModalComponent);
+		modalReference.componentInstance.header = this.translationService.instant(
+			'talent_acquisition.onsite_invitation_header',
+		);
+		modalReference.componentInstance.body = this.translationService.instant(
+			'talent_acquisition.onsite_invitation_body',
+		);
+		modalReference.componentInstance.type = MODAL_TYPES.FORM;
+		modalReference.componentInstance.confirmationType = 'submit';
+		modalReference.componentInstance.inputs = this.onsiteInvitationSchema({ timezones });
+
+		return modalReference;
+	}
+
+	onsiteInvitationSchema({ timezones }: { timezones: Timezone[] }): DynamicInput[] {
+		return [
+			{
+				key: 'location',
+				label: 'talent_acquisition.location',
+				type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+				dropdown_values_key: DROPDOWN_VALUES.LOCATIONS,
+				dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+				validations: {
+					exists: true,
+				},
+			},
+			{
+				key: 'date',
+				label: 'talent_acquisition.date',
+				type: INPUT_BUILDER_TYPES.DATE,
+				validations: {
+					min: generateDateObject(adjustDateByDays({ days: 2 })),
+					exists: true,
+				},
+			},
+			{
+				key: 'time',
+				label: 'talent_acquisition.time',
+				type: INPUT_BUILDER_TYPES.TIME_PICKER,
+				validations: {
+					exists: true,
+				},
+			},
+			{
+				key: 'timezone',
+				label: 'talent_acquisition.timezone',
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+				options: timezones.map(({ name }) => {
+					return {
+						_id: name,
+						option: this.translationService.instant(`interview.timezone.${name}`),
+					};
+				}),
+				validations: {
+					exists: true,
+				},
+			},
+		];
 	}
 }

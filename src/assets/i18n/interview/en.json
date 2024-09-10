@@ -4,6 +4,7 @@
         "multipe_forms_found_please_select": "Please select evaluation form to fill",
         "no_interviewers_selected": "No Interviewers Selected",
         "there_is_a_problem_with_zoom_code":"There is a problem with the zoom code",
+        "there_is_a_problem_with_webex":"There is a problem with the webex",
         "timezone": {
             "Asia/Jerusalem" : "Asia/Jerusalem",
             "Asia/Dubai" : "Asia/Dubai",
@@ -13,7 +14,14 @@
             "America/New_York" : "America/New York",
             "Asia/Kolkata" : "Asia/New Delhi",
             "Asia/Calcutta" : "Asia/New Delhi",
-            "Asia/Seoul" : "Asia/Seoul"
+            "Asia/Seoul" : "Asia/Seoul",
+            "America/Mexico_City":"North America/Mexico City",
+            "Africa/Algiers":"Africa/Algiers",
+            "Asia/Qatar":"Asia/Doha",
+            "Asia/Muscat":"Asia/Muscat",
+            "Asia/Bangkok":"Asia/Bangkok",
+            "Asia/Jakarta":"Asia/Jakarta",
+            "Asia/Singapore":"Asia/Kuala Lumpur"
         },
         "suggested_dates":"Added suggested dates"
     }

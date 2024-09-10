@@ -14,7 +14,6 @@ import { Approver } from '@shared/models/approver.model';
 import { NominatedCandidate } from './nominated-candidate.model';
 import { Stage, StageTemplate } from './stages.model';
 import { SharedWith, StatusHistory } from './job-post-item.model';
-import { JobExtraFieldInput } from './job-extra-fields.model';
 import { User } from './user.model';
 import { DropdownItem, DropdownListItem } from './dropdown-list-item.model';
 import { Currency } from './currency.model';
@@ -24,6 +23,8 @@ import { InviewsJobIds } from './inviews.model';
 import { SortingCriteriaModel } from './sorting-criteria.model';
 import { PaginatedResponse } from './paginated.model';
 import { JobQuestionsGroup } from './job-questions.model';
+import { SalaryScaleUnit } from './salary-scale-units.model';
+import { ExtraField } from './extra-field.model';
 
 export interface UnitApprover {
 	unit_id: string;
@@ -128,7 +129,7 @@ export interface JobPost {
 	preferable?: Preferable;
 	selection_criteria?: SelectionCriteria;
 	hidden_fields?: HiddenFields;
-	job_extra_fields?: JobExtraFieldInput[];
+	job_extra_fields?: ExtraField[];
 	suggested?: boolean;
 	translations: FieldsTranslations;
 	inviews_job?: InviewsJobIds[];
@@ -255,6 +256,7 @@ export interface BasicDetailsPopulated {
 	final_approvers?: Approver[];
 	requisition_type?: string;
 	applicants_names?: string[];
+	hiringManagers?: string[];
 }
 
 export interface ExtraDetailsPopulated {
@@ -284,7 +286,7 @@ export interface ExtraDetailsPopulated {
 	joining_date: string;
 	targeted_date_internal_hiring: string;
 	immediately: boolean;
-	salary_scale_units: any;
+	salary_scale_units: SalaryScaleUnit[];
 	age_group?: DropdownItem;
 	jobseeker_registration_form: string[];
 	certifications?: DropdownItem[];
@@ -369,7 +371,7 @@ export interface JobPostGETModel {
 	applicants_count: number;
 	external_shares?: ExternalShare[];
 	latest_status: StatusHistory;
-	job_extra_fields?: JobExtraFieldInput[];
+	job_extra_fields?: ExtraField[];
 	comment: {
 		_id: string;
 		by: {

@@ -412,7 +412,7 @@ export const jobsStagesSchema: FiltersSchema[] = [
 					cachedOptions: [],
 					hideTopLabel: true,
 				},
-				key: 'availability_status',
+				key: 'status',
 				label: 'status',
 				options: [
 					{

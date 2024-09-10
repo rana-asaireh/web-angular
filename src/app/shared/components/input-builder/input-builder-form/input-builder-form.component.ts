@@ -241,7 +241,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		label: 'others.min',
 		key: 'min',
 		type: 'number',
-		placeholder: 'other.enter',
+		placeholder: 'others.enter_v2',
 	});
 	max: InputBase<number> = new TextBox({
 		value: TEXT_INPUT_DEFAULT_MIN_MAX.max,
@@ -487,10 +487,6 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		this.formGroup.addControl(
 			'accepted_upload_types',
 			this.inputsGenerator.generateFormControl(this.acceptedUploadTypes),
-		);
-		this.formGroup.addControl(
-			'is_sensitive_data',
-			this.inputsGenerator.generateFormControl(this.isSensitiveDataCheckbox),
 		);
 		// in update case init choices list values
 		this.inputData?.options?.forEach((option: any) => {

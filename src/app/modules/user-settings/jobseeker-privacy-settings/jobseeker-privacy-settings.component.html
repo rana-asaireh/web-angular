@@ -1,0 +1,19 @@
+<div class="p-3">
+	<h5>{{ 'job_seeker.withdraw_consent' | translate }}</h5>
+	<hyr-dynamic-input-painter
+		[inputData]="withdrawConsentSwitch"
+		[formGroup]="formGroup"
+		(checkboxUpdated)="updateJobseekerWithdrawalConsent($event)"
+	></hyr-dynamic-input-painter>
+
+	<div class="mt-5 gap-1">
+		<h5 class="mb-3">{{ 'job_seeker.delete_account' | translate }}</h5>
+		<hyr-button
+			(clicked)="deleteJobseekerAccount()"
+			label="job_seeker.delete_account"
+			type="btn-primary"
+			[disabled]="isLoading"
+		>
+		</hyr-button>
+	</div>
+</div>

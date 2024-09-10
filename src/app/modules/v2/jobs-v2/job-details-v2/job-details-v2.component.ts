@@ -11,7 +11,6 @@ import { LANGUAGE, META_TAGS_NAMES } from '@shared/constants/website-settings';
 import { JobCity } from '@shared/models/agency-shared-jobs.model';
 import { Benefit } from '@shared/models/benefits.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
-import { JobExtraFieldInput } from '@shared/models/job-extra-fields.model';
 import { JobPostGETModel, OrgStructureUnit } from '@shared/models/job-post.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -30,6 +29,7 @@ import { EMPLOYER_JOBS_ACTIONS } from '@shared/constants/employer';
 import { MultiEmployerService } from '@v2/multi-Employer/service/multi-employer.service';
 import { SocialButtonsComponent } from '@shared/components/social-buttons/social-buttons.component';
 import { getAlpha } from '@shared/utilities/url';
+import { ExtraField } from '@shared/models/extra-field.model';
 @Component({
 	selector: 'hyr-job-details-v2',
 	templateUrl: './job-details-v2.component.html',
@@ -62,7 +62,7 @@ export class JobDetailsV2Component implements OnInit {
 	type = '';
 	inputBuilderModalReference: NgbModalRef | null = null;
 	inputBuilderTypes = INPUT_BUILDER_TYPES;
-	extraFields: JobExtraFieldInput[] | undefined = [];
+	extraFields: ExtraField[] | undefined = [];
 	USER_TYPES = USER_TYPES;
 	websiteSettingsData!: WebsiteSettings;
 	canApply = false;
@@ -272,7 +272,7 @@ export class JobDetailsV2Component implements OnInit {
 			{ property: 'og:' + META_TAGS_NAMES.TYPE, content: 'article' },
 			{
 				property: 'og:' + META_TAGS_NAMES.URL,
-				content: window.location.origin + '/jobs/details/' + data?._id,
+				content: `${window.location.origin}${getAlpha()}/jobs/details/${data?._id}`,
 			},
 			{
 				property: 'og:' + META_TAGS_NAMES.KEYWORDS,
@@ -353,19 +353,30 @@ export class JobDetailsV2Component implements OnInit {
 		);
 	}
 
+	getJobSource(): string | null {
+		return this.route.snapshot.queryParamMap.get('source');
+	}
+
 	sendApplyRequest(
 		questionnairesAnswers: { _id: string; name: string; questions: DynamicInput[] }[] | null = null,
 	): void {
 		this.isLoading = true;
-		this.jobSeekerJobsService.applyForJob(this.jobId, questionnairesAnswers).subscribe(
-			() => {
-				this.jobDetails.applied = true;
-				this.isLoading = false;
-			},
-			() => {
-				this.isLoading = false;
-			},
-		);
+		const source = this.getJobSource();
+		this.jobSeekerJobsService
+			.applyForJob({
+				job_post: this.jobId,
+				...(questionnairesAnswers && { questionnaires: questionnairesAnswers }),
+				...(source && { source }),
+			})
+			.subscribe(
+				() => {
+					this.jobDetails.applied = true;
+					this.isLoading = false;
+				},
+				() => {
+					this.isLoading = false;
+				},
+			);
 	}
 
 	openSocialSharePopup(): void {

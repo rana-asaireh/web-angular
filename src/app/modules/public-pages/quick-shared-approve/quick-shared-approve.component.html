@@ -23,6 +23,7 @@
 			[showJustLastOrgUnit]="showJustLastOrgUnit"
 			[websiteSettings]="websiteSettings"
 			(actionClicked)="setVariablesFromRouter()"
+			(invitationAction)="doActionOnInvitation($event)"
 		></hyr-shared-action-data>
 	</div>
 	<div *ngIf="!showPublicAction && !invalidStage && actionStatus !== undefined" class="bg-white p-4">
@@ -56,6 +57,7 @@
 		*ngIf="
 			showPublicAction &&
 			actionType !== PUBLIC_PAGE_ACTIONS.INTERVIEW_ACTION &&
+			actionType !== PUBLIC_PAGE_ACTIONS.ON_SITE_SIGNATURE &&
 			(actionType !== PUBLIC_PAGE_ACTIONS.PROFILE_ACTION || !websiteSettings.must_view_profile_before_action) &&
 			!invalidStage
 		"

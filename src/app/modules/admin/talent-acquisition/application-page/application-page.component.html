@@ -44,7 +44,7 @@
 				<hyr-applicant-actions-list
 					[applicantData]="application"
 					[jobDetails]="jobPost"
-					(applicationUpdated)="loadApplication()"
+					(actionPerformed)="loadApplication()"
 					*ngIf="isAdmin && jobPost"
 					[actions]="actions"
 					(tagsAdded)="addTags($event)"

@@ -1,4 +1,4 @@
-import { AfterViewInit, ChangeDetectorRef, Component, OnInit, TemplateRef, ViewChild } from '@angular/core';
+import { AfterViewInit, ChangeDetectorRef, Component, OnDestroy, OnInit, TemplateRef, ViewChild } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from '@shared/components/form-inputs/input-base';
@@ -25,13 +25,14 @@ import { NAME_REGEX } from '@shared/constants/regex';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
+import { RecaptchaService } from '../../recaptcha.service';
 
 @Component({
 	selector: 'hyr-signup-form',
 	templateUrl: './signup-form.component.html',
 	styleUrls: ['./signup-form.component.scss'],
 })
-export class SignupFormComponent implements OnInit, AfterViewInit {
+export class SignupFormComponent implements OnInit, AfterViewInit, OnDestroy {
 	errorMsg = '';
 	isLoading = false;
 	registrationFormId: string | null = '';
@@ -110,6 +111,15 @@ export class SignupFormComponent implements OnInit, AfterViewInit {
 
 	acceptDataCollectionCheckbox: DynamicInput = {
 		key: 'acceptDataCollection',
+		label: 'signup.i_agree_to_the_use_of_my_information_full_sentence',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: { hideTopLabel: true, showRequiredValidation: true },
+		validations: { exists: true },
+	};
+
+	agreeOfPrivacyPolicyCheckbox: DynamicInput = {
+		key: 'agreeOfPrivacyPolicy',
 		label: '',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		value: false,
@@ -127,11 +137,12 @@ export class SignupFormComponent implements OnInit, AfterViewInit {
 		private route: ActivatedRoute,
 		public currentUserService: CurrentUserService,
 		private ref: ChangeDetectorRef,
+		private recaptchaService: RecaptchaService,
 	) {}
 
 	ngOnInit(): void {
 		this.registrationFormId = this.route.snapshot.queryParamMap.get('id');
-
+		this.recaptchaService.loadScript();
 		if (this.currentUserService.isCurrentUserLoggedIn()) {
 			this.router.navigate([this.currentUserService.getUserDefaultPage()]);
 		}
@@ -180,9 +191,9 @@ export class SignupFormComponent implements OnInit, AfterViewInit {
 	}
 
 	ngAfterViewInit(): void {
-		if (this.acceptDataCollectionCheckbox.config) {
-			this.acceptDataCollectionCheckbox.config.labelTemplate = this.CheckboxLabelTemplateRef;
-			this.acceptDataCollectionCheckbox = { ...this.acceptDataCollectionCheckbox };
+		if (this.agreeOfPrivacyPolicyCheckbox.config) {
+			this.agreeOfPrivacyPolicyCheckbox.config.labelTemplate = this.CheckboxLabelTemplateRef;
+			this.agreeOfPrivacyPolicyCheckbox = { ...this.agreeOfPrivacyPolicyCheckbox };
 			this.ref.detectChanges();
 		}
 	}
@@ -210,7 +221,7 @@ export class SignupFormComponent implements OnInit, AfterViewInit {
 
 	checkAcceptTermsValue(event: { event: { control: FormControl } }): void {
 		if (!event.event.control.value) {
-			this.form.controls.acceptDataCollection.patchValue(undefined);
+			event.event.control.patchValue(undefined);
 		}
 	}
 
@@ -296,5 +307,9 @@ export class SignupFormComponent implements OnInit, AfterViewInit {
 
 			this.signupJobseeker(signupData);
 		});
+	}
+
+	ngOnDestroy(): void {
+		this.recaptchaService.removeRecaptchaScript();
 	}
 }

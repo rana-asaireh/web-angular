@@ -38,8 +38,10 @@ import { Counter } from '@shared/components/form-inputs/components/counter/count
 import { AlertTemplatesService } from '../../../alert-templates/service/alert-templates.service';
 import { AlertTemplate, AlertTemplatesResponse } from '@shared/models/templates';
 import { EMAIL_ACTION, USER_ACTION } from '@shared/constants/stages';
-import { SalaryRangeUnit, SalaryScaleLevel } from '@shared/models/salary-scale.model';
+import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { SalaryRangeService } from '../../../offer-settings/salary-scale/salary-range/salary-range.service';
+import { EMAIL_REGEX } from '@shared/constants/regex';
 
 @Component({
 	selector: 'hyr-stage-checklist-item-form',
@@ -386,9 +388,17 @@ export class StageChecklistItemFormComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	};
+	dynamicDocEmailsInput: DynamicInput = {
+		key: 'dynamic_doc_emails',
+		label: 'settings.stages_builder.dynamic_doc_emails',
+		placeholder: 'settings.stages_builder.dynamic_doc_emails_placeholder',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		config: {
+			addTag: this.validateEmail,
+			multiple: true,
+		},
+	};
 
-	dynamicDocumentPage = 1;
-	dynamicDocumentLastPage = 1;
 	inChargeRequiredError = false;
 	canApproveError = false;
 	selectedProjectLocations: any[] = [];
@@ -420,7 +430,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 	};
 	multiEmployerEnabled = false;
 	hasApprovers = false;
-	salaryScaleLevelsInputs: DynamicInput[] = [];
+	salaryScaleLevelsSchemas: DynamicInput[] = [];
 	currentLanguage = '';
 
 	constructor(
@@ -434,6 +444,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 		private ref: ChangeDetectorRef,
 		private alertTemplatesService: AlertTemplatesService,
 		private currentUserService: CurrentUserService,
+		public salaryRangeService: SalaryRangeService,
 	) {}
 
 	ngOnInit(): void {
@@ -691,6 +702,20 @@ export class StageChecklistItemFormComponent implements OnInit {
 			is_exportable,
 			is_sensitive_data,
 		});
+		this.dynamicDocEmailsInput = {
+			...this.dynamicDocEmailsInput,
+			options: this.itemObject?.dynamic_doc_emails?.map(email => {
+				return {
+					_id: email,
+					option: email,
+				};
+			}),
+			answer: this.itemObject?.dynamic_doc_emails,
+		};
+		this.dynamicDocument = {
+			...this.dynamicDocument,
+			value: this.itemObject?.input_definition?.dynamic_document,
+		};
 	}
 
 	buildForm(): void {
@@ -788,34 +813,16 @@ export class StageChecklistItemFormComponent implements OnInit {
 	}
 
 	initializeSalaryScaleLevels(): void {
-		const salaryInputs: DynamicInput[] = [];
-		this.salaryScaleLevels.forEach((level: SalaryScaleLevel) => {
-			const currentSelectedUnit = this.itemObject?.salary_scale_units?.find(unit => unit.level === level._id);
-			salaryInputs.push({
-				key: `salaryScaleUnit${level._id}`,
-				label: level.name,
-				placeholder: 'others.select',
-				answer: [currentSelectedUnit?._id || ''],
-				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-				options: level.units.map((unit: SalaryRangeUnit) => {
-					return {
-						_id: unit._id,
-						option: unit.name,
-					};
-				}),
-				config: {
-					isSearchable: true,
-					currentOption: currentSelectedUnit
-						? {
-								id: 0,
-								key: currentSelectedUnit._id,
-								value: currentSelectedUnit.translations?.[this.currentLanguage]?.name,
-						  }
-						: [],
-				},
-			});
+		this.salaryScaleLevelsSchemas = this.salaryRangeService.generateSalaryScaleLevels({
+			salaryScaleLevels: this.salaryScaleLevels,
+			selectedUnits: this.itemObject?.salary_scale_units,
+			formGroup: this.form,
+			controlName: 'salary_scale_units',
 		});
-		this.salaryScaleLevelsInputs = salaryInputs;
+	}
+
+	get salaryScaleLevelsFormGroup(): FormGroup {
+		return this.form?.get('salary_scale_units') as FormGroup;
 	}
 
 	documentUploadUpdated($event: any): void {
@@ -993,13 +1000,14 @@ export class StageChecklistItemFormComponent implements OnInit {
 		// Handle Document upload
 		this.showCanApprove = formValue[this.documentUpload.key] || dynamicDocument;
 
-		if (dynamicDocument) {
-			this.dynamicDocument.validation = { required: true };
-			this.form?.get(this.dynamicDocument.key)?.setValidators(Validators.required);
-		} else {
-			this.dynamicDocument.validation = { required: false };
-			this.form?.get(this.dynamicDocument.key)?.clearValidators();
-		}
+		this.changeDynamicDocumentValidation({ isDynamicDocumentRequired: dynamicDocument });
+	}
+
+	changeDynamicDocumentValidation({ isDynamicDocumentRequired }: { isDynamicDocumentRequired: boolean }): void {
+		this.dynamicDocument.validation = { required: isDynamicDocumentRequired };
+		isDynamicDocumentRequired
+			? this.form?.get(this.dynamicDocument.key)?.setValidators(Validators.required)
+			: this.form?.get(this.dynamicDocument.key)?.clearValidators();
 	}
 
 	enableDisableControl(controlKey: any, enabled: boolean, setEnabled = false): void {
@@ -1116,6 +1124,10 @@ export class StageChecklistItemFormComponent implements OnInit {
 			if ((incharge.length && incharge.every(role => role === IN_CHARGE.CANDIDATE)) || formValue.two_way_upload) {
 				formValue.available_for_job_seeker = false;
 			}
+			const selectedUnits = this.salaryRangeService.getSelectedUnitsFromFormValue({
+				salaryScaleUnitsformGroupValue: formValue.salary_scale_units,
+				salaryScaleLevels: this.salaryScaleLevels,
+			});
 			this.modal.close({
 				_id: this.itemObject?._id,
 				name: formValue.name,
@@ -1145,10 +1157,9 @@ export class StageChecklistItemFormComponent implements OnInit {
 				level2_incharge: formValue.level2_incharge,
 				custom_emails: this.prepareCustomEmails(),
 				is_exportable: !!formValue.is_exportable,
-				salary_scale_units: this.salaryScaleLevels
-					.filter(level => formValue[`salaryScaleUnit${level._id}`])
-					.map(level => formValue[`salaryScaleUnit${level._id}`]),
+				salary_scale_units: selectedUnits,
 				is_sensitive_data: !!formValue.is_sensitive_data,
+				[this.dynamicDocEmailsInput.key]: formValue[this.dynamicDocEmailsInput.key] || [],
 			});
 		}
 	}
@@ -1465,6 +1476,10 @@ export class StageChecklistItemFormComponent implements OnInit {
 		} else {
 			this.showCanApprove = false;
 		}
+		this.changeDynamicDocumentValidation({
+			isDynamicDocumentRequired: !!(this.form?.getRawValue()?.inputTypes === DYNAMIC_DOCUMENT),
+		});
+
 		if (this.selectedInputType === BAYANATI_GRADE) {
 			// reset incharge to be only recruiter
 			this.resetCheckboxes();
@@ -1636,5 +1651,13 @@ export class StageChecklistItemFormComponent implements OnInit {
 			);
 		});
 		this.ref.detectChanges();
+	}
+
+	validateEmail(email: string): Promise<string> {
+		if (EMAIL_REGEX.test(email?.toLowerCase())) {
+			return Promise.resolve(email);
+		}
+
+		return Promise.reject();
 	}
 }

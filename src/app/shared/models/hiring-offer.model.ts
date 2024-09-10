@@ -1,10 +1,12 @@
 import { WithFullName } from './with-full-name.model';
 import { RoutingDoc } from '@shared/models/routing-doc';
 import { Admin } from './admin.model';
+import { LocationGetModel } from './locations.model';
 
 export interface ApprovedByJobseeker {
 	approved: number;
 	reason?: string;
+	action_at: Date;
 }
 
 export interface CreatedBy {
@@ -69,6 +71,7 @@ export interface HiringOfferModel {
 	created_by: CreatedBy;
 	approvers: Approver[];
 	salary_to_be_offered: number;
+	onsite_invitation?: OnsiteInvitationModel;
 	created_at: Date;
 	shared_with_approvers: boolean;
 	shared_with_candidate: boolean;
@@ -80,4 +83,18 @@ export interface HiringOfferModel {
 }
 export interface HireOfferModel extends Omit<HiringOfferModel, 'approvers'> {
 	approvers: Approvers[];
+}
+
+export interface OnsiteInvitationModel {
+	status: number;
+	date: Date;
+	timezone: string;
+	reason?: string;
+	location: LocationGetModel;
+}
+export interface inviteCandidateForOnsiteSignaturePayload {
+	job_offer_id: string;
+	date: string;
+	time_zone: string;
+	location: string;
 }

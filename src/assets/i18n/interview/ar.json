@@ -4,6 +4,7 @@
         "multipe_forms_found_please_select": "الرجاء اختيار اختبار التقييم الذي تريد ملؤه",
         "no_interviewers_selected": "لا يوجد مقابلين مختارين",
         "there_is_a_problem_with_zoom_code":"هناك مشكلة في كوود الزووم",
+        "there_is_a_problem_with_webex":"هناك مشكلة في ويبكس",
         "timezone": {
             "Asia/Jerusalem" : "آسيا/ القدس",
             "Asia/Dubai" : "آسيا/ دبي",
@@ -13,7 +14,14 @@
             "America/New_York" : "أمريكا/ نيويورك",
             "Asia/Kolkata" : "آسيا/ نيودلهي",
             "Asia/Calcutta" : "آسيا/ نيودلهي",
-            "Asia/Seoul" : "آسيا/ سيول"
+            "Asia/Seoul" : "آسيا/ سيول",
+            "America/Mexico_City":"أمريكا الشمالية/ مدينة المكسيك",
+            "Africa/Algiers":"إفريقيا/ الجزائر",
+            "Asia/Qatar":"آسيا/ الدوحة",
+            "Asia/Muscat":"آسيا/ مسقط",
+            "Asia/Bangkok":"آسيا/ بانكوك",
+            "Asia/Jakarta":"آسيا/ جاكرتا",
+            "Asia/Singapore":"آسيا/ كوالالمبور"
         },
         "suggested_dates":"تم اضافة تواريخ مقترحة"
     }

@@ -7,6 +7,8 @@ import { Admin, JobPostGETModel } from '@shared/models/job-post.model';
 import { Stage } from '@shared/models/stages.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { replaceAllTemplateVariablesOccurrences } from '@shared/utilities/string';
+import { OfferLetterService } from 'src/app/modules/admin/offer-settings/offer-letter/service/offer-letter.service';
 
 @Component({
 	selector: 'hyr-shared-action-data',
@@ -31,18 +33,24 @@ export class SharedActionDataComponent implements OnInit {
 		JOB_REQUISITION_ACTION: string;
 		INTERVIEW_ACTION: string;
 		CANDIDATE_OFFER_ACTION: string;
+		ON_SITE_SIGNATURE: string;
 	};
 	@Input() currentStageName!: string;
 	@Input() showJustLastOrgUnit = true;
 	@Input() websiteSettings!: WebsiteSettings;
 	@Output() actionClicked: EventEmitter<any> = new EventEmitter();
+	@Output() invitationAction = new EventEmitter();
 	pageTitle = '';
 	actionModalInit!: any;
 	showCandidateDetails = true;
 	language = '';
 	rejectedInterview = false;
 	acceptedInterview = false;
-	constructor(private translateService: TranslateService, private currentUserService: CurrentUserService) {}
+	constructor(
+		private translateService: TranslateService,
+		private currentUserService: CurrentUserService,
+		private offerLetterService: OfferLetterService,
+	) {}
 
 	ngOnInit(): void {
 		this.showCandidateDetails = this.canShowCandidateDetails();
@@ -50,6 +58,14 @@ export class SharedActionDataComponent implements OnInit {
 		this.translateService.getTranslation(this.language).subscribe(() => {
 			this.setPageDetails();
 		});
+		if (this.offer) {
+			this.replaceOfferVariables();
+		}
+	}
+
+	resetAcceptRejectValues() {
+		this.rejectedInterview = false;
+		this.acceptedInterview = false;
 	}
 
 	actionClickedEvent(): void {
@@ -79,10 +95,43 @@ export class SharedActionDataComponent implements OnInit {
 			},
 		};
 	}
+
 	rejectInterview(): void {
 		this.rejectedInterview = true;
 	}
+
 	acceptInterview(): void {
 		this.acceptedInterview = true;
+	}
+
+	replaceInitialSignature(): void {
+		const approversReverse = this.offer.approvers.slice().reverse();
+		for (const approver of approversReverse) {
+			if (approver?.initial_pad_signature) {
+				this.offer.offer_letter_content = replaceAllTemplateVariablesOccurrences(
+					this.offer.offer_letter_content,
+					'${Initial_Signature}',
+					`<img width="120" src="${approver?.initial_pad_signature}" alt="initial signature"/>`,
+				);
+				break;
+			}
+		}
+	}
+
+	replaceOfferVariables(): void {
+		if (this.offerStage?.initial_signature) {
+			this.replaceInitialSignature();
+		}
+		if (this.offer?.offer_letter_content) {
+			this.offer.offer_letter_content = this.offerLetterService.replaceOfferLetterVariables(
+				this.offer.offer_letter_content,
+			);
+		}
+
+		if (this.offer?.routing_doc_content) {
+			this.offer.routing_doc_content = this.offerLetterService.replaceOfferLetterVariables(
+				this.offer.routing_doc_content,
+			);
+		}
 	}
 }

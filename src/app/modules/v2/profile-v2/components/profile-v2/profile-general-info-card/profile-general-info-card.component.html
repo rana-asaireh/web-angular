@@ -14,7 +14,7 @@
 		>
 			{{ applicantData?.full_name || applicantData.first_name + ' ' + applicantData.last_name }}
 		</span>
-		<span *ngIf="showJobTitle && currentCompany.job">
+		<span *ngIf="showJobTitle && currentCompany?.job">
 			{{ currentCompany.job }}
 		</span>
 		<span *ngIf="applicantData?.sector_experience">

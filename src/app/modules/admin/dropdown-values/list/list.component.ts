@@ -14,8 +14,8 @@ import { ADMIN_ROLES } from '@shared/constants/roles';
 import {
 	DROPDOWN_VALUES_SECTION_TYPES,
 	DROPDOWN_VALUES_SECTIONS_ROUTES,
-	LIMIT_1000,
-	LIMIT_50,
+	UNLIMITED_LIST_LIMIT,
+	LIST_LIMIT_50,
 } from '@shared/constants/inputs';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { isNotNullable } from '@shared/utilities/object';
@@ -156,7 +156,7 @@ export class ListComponent implements OnInit, OnChanges {
 					status: this.searchQuery.status,
 					start_with: this.startWith,
 					sort: this.isDragAndDrop ? 'order:asc' : 'created_at:desc',
-					limit: this.isDragAndDrop ? LIMIT_1000 : LIMIT_50,
+					limit: this.isDragAndDrop ? UNLIMITED_LIST_LIMIT : LIST_LIMIT_50,
 				},
 				this.type,
 			)

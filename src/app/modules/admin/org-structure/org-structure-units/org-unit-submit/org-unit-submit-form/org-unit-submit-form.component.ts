@@ -50,7 +50,7 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 	});
 	parent: InputBase<string> = new Dropdown({
 		key: 'parent',
-		label: 'settings.org_structure.unit.parent',
+		label: 'settings.org_structure.unit.parent_v1',
 		placeholder: 'others.select',
 		validation: { required: true },
 		config: {

@@ -1,5 +1,5 @@
 <div
-	*ngIf="isEmployerSystem && !employerUserAbilityToSearchJobSeekers"
+	*ngIf="!canShowCandidateSearch"
 	class="h-100 d-flex justify-content-center flex-column align-items-center w-lg-25 text-center m-auto"
 >
 	<img class="service-image" [src]="'/assets/svg/warning.svg'" />
@@ -13,14 +13,13 @@
 </div>
 
 <hyr-candidates-list-v2
-	*ngIf="!isEmployerSystem || employerUserAbilityToSearchJobSeekers"
+	*ngIf="canShowCandidateSearch"
 	searchTitle="candidate_search.all_candidates"
 	[candidates]="candidates"
 	[searchData]="searchData"
 	[withDynamicFilter]="withDynamicFilter"
 	[candidateSearchSchema]="candidateSearchSchema"
 	[isLoading]="isLoading"
-	(resetSearch)="resetEventHandle($event)"
+	(resetSearch)="resetEventHandle()"
 	(pageChanged)="changePage($event)"
-	(searchSubmitted)="loadCandidates(true)"
 ></hyr-candidates-list-v2>
