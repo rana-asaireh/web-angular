@@ -1,5 +1,7 @@
 {
     "technical_settings": {
+        "company_name_en" : "Company Name (English)",
+        "company_name_ar" : "Company Name (Arabic)",
         "enable_onsite_offer_invitation": "Enable On-Site Signature Invitation",
         "hide_job_request_action":"Hide Job Request Action",
         "form_builder_email_trigger" : "Form Builder Email Trigger",
