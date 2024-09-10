@@ -6,7 +6,7 @@ import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisiti
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { InterviewGETModel } from '@shared/models/interview.model';
 import { InterviewService } from 'src/app/modules/admin/talent-acquisition/services/interview.service';
-import { Applicant, ApplicantDocument, JobSeeker, sharedApplicant } from '@shared/models/applicant';
+import { Applicant, JobSeeker, sharedApplicant } from '@shared/models/applicant';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { JobPost } from '@shared/models/job-post-item.model';
@@ -37,7 +37,7 @@ export class JobsSharedOffersActionsModalV2Component implements OnInit {
 		[SHARED_OFFERS_ACTIONS.VIEW_PROFILE]: () => this.viewProfile(this.jobSeeker._id),
 		[SHARED_OFFERS_ACTIONS.VIEW_JOB_DETAILS]: () => this.viewJobDetails(this.jobPost._id),
 		[SHARED_OFFERS_ACTIONS.VIEW_EVALUATION_FORM]: () => this.viewEvaluationForms(this.jobApplication._id),
-		[SHARED_OFFERS_ACTIONS.VIEW_UPLOADED_DOCUMENTS]: () => this.viewUploadedDocuments(this.jobApplication._id),
+		[SHARED_OFFERS_ACTIONS.VIEW_UPLOADED_DOCUMENTS]: () => this.viewUploadedDocuments(),
 		[SHARED_OFFERS_ACTIONS.ACCEPT]: () => this.openAcceptOfferModal.emit(),
 		[SHARED_OFFERS_ACTIONS.REJECT]: () => this.openAcceptOfferModal.emit(),
 		[SHARED_OFFERS_ACTIONS.TEAM_FEEDS]: () =>
@@ -166,13 +166,10 @@ export class JobsSharedOffersActionsModalV2Component implements OnInit {
 		});
 	}
 
-	viewUploadedDocuments(jobApplication: string): void {
-		this.talentAcquisitionService
-			.getApplicationDocuments(jobApplication)
-			.subscribe((documents: ApplicantDocument[]) => {
-				this.talentAcquisitionService.openApplicantDocumentsService(documents);
-			});
+	viewUploadedDocuments(): void {
+		this.talentAcquisitionService.viewUploadedDocuments({ applicationId: this.jobApplication._id });
 	}
+
 	actionClicked({ action }: { action: { key: string } }): void {
 		this.SharedOffersActions[action?.key]?.();
 	}

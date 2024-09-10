@@ -1,5 +1,6 @@
 {
     "talent_acquisition": {
+        "other_item":"عنصر آخر",
         "approve_date" : "تاريخ الموافقة",
         "reject_date" : "تاريخ الرفض",
         "accept_invitation": "قبول الدعوة",

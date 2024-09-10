@@ -21,7 +21,6 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { upperCase } from '@shared/utilities/string';
 import { translateDropDownField } from '@shared/utilities/translate-dropdown-fields';
 import { JobCity } from '@shared/models/agency-shared-jobs.model';
-import { TranslateService } from '@ngx-translate/core';
 import { DownloadProcessLogs, ProcessLog } from '@shared/models/process-logs.model';
 import { Comment } from '@shared/models/team-feeds.model';
 import {
@@ -38,8 +37,6 @@ import { LANGUAGE } from '@shared/constants/website-settings';
 import { Filters } from '@shared/models/filterAccordionSection.model';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { ToastService } from '@shared/services/toast/toast.service';
-import { ApplicationDocumentsModalComponent } from '../application-page/application-sub-stages/application-documents/application-documents-modal/application-documents-modal.component';
 import { UpdateNominatedCandidate } from '@shared/models/nominated-candidate.model';
 import { isNotNullable } from '@shared/utilities/object';
 import { ApplicantHistory } from '@shared/models/applicant-history';
@@ -48,6 +45,7 @@ import { Tag } from '@shared/models/tag.model';
 import { ExportableFieldsType } from '@shared/models/job-post.model';
 import { apiResponse } from '@shared/models/api-response';
 import { RatingPayload } from '@shared/models/ratings.model';
+import { ApplicationDocumentsModalComponent } from '../application-page/application-sub-stages/application-documents/application-documents-modal.component';
 
 @Injectable({
 	providedIn: 'root',
@@ -73,10 +71,8 @@ export class TalentAcquisitionService {
 	constructor(
 		private http: HttpClient,
 		private currentUserService: CurrentUserService,
-		private translateService: TranslateService,
 		private processFilterService: ProcessFiltersService,
 		private modalService: NgbModal,
-		private toastService: ToastService,
 	) {}
 
 	/**
@@ -786,9 +782,17 @@ export class TalentAcquisitionService {
 			);
 	}
 
-	getApplicationDocuments(applicationId: string): Observable<ApplicantDocument[]> {
+	getApplicationDocuments({
+		applicationId,
+		type,
+	}: {
+		applicationId: string;
+		type?: string;
+	}): Observable<ApplicantDocument[]> {
 		return this.http
-			.get(apiPaths.admin.talentAcquisition.findApplicationDocuments.replace('{id}', applicationId))
+			.get(apiPaths.admin.talentAcquisition.findApplicationDocuments.replace('{id}', applicationId), {
+				params: { ...(type && { type }) },
+			})
 			.pipe(
 				map((data: any) => {
 					const lang = upperCase(this.currentUserService.getCurrentLanguage());
@@ -801,6 +805,12 @@ export class TalentAcquisitionService {
 					return data;
 				}),
 			) as Observable<ApplicantDocument[]>;
+	}
+
+	downloadApplicationDocuments({ applicationId }: { applicationId: string }): Observable<{ file_key: string }> {
+		return this.http.get<{ file_key: string }>(
+			apiPaths.admin.talentAcquisition.downloadApplicationDocuments.replace('{id}', applicationId),
+		);
 	}
 
 	exportApplications(params: { [key: string]: string | string[] } = {}): Observable<{ file_key: string }> {
@@ -829,19 +839,9 @@ export class TalentAcquisitionService {
 		);
 	}
 
-	openApplicantDocumentsService(documents: ApplicantDocument[]): void {
-		if (documents?.length) {
-			const modal = this.modalService.open(ApplicationDocumentsModalComponent);
-			modal.componentInstance.documents = documents;
-			modal.result.then(() => {}).catch(() => {});
-		} else {
-			this.toastService.show(
-				this.translateService.instant('talent_acquisition.no_evaluation_forms_for_this_candidate'),
-				{
-					classname: 'bg-danger text-light',
-				},
-			);
-		}
+	viewUploadedDocuments({ applicationId }: { applicationId: string }): void {
+		const modalReference = this.modalService.open(ApplicationDocumentsModalComponent, { size: 'lg' });
+		modalReference.componentInstance.applicationId = applicationId;
 	}
 
 	bulkFeedBackDownloadFile(): Observable<{ file_key: string }> {
