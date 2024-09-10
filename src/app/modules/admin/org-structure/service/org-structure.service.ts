@@ -103,6 +103,7 @@ export class OrgStructureService {
 			map((data: OrgStructureDocs) => {
 				const currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 				data.docs?.forEach((orgStructure: OrgStructure) => {
+					orgStructure.name = orgStructure?.translations?.[currentLanguage]?.name || orgStructure.name;
 					this.translateUnits(orgStructure, currentLanguage);
 				});
 				return data;

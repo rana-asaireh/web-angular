@@ -68,7 +68,7 @@
 			{{ 'talent_acquisition.org_structure' | translate }}
 		</p>
 		<p class="mt-1 mb-0 text-color" *ngIf="sharedApplication?.org_structure">
-			{{ sharedApplication?.org_structure }}
+			{{ sharedApplication?.org_structure | getFieldTranslation }}
 		</p>
 		<p class="mt-1 mb-0 font-weight-bold" *ngIf="sharedApplication?.recruiter?.length">
 			{{ 'talent_acquisition.recruiters' | translate }}
