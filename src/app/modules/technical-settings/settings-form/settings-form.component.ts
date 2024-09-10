@@ -1422,8 +1422,8 @@ export class SettingsFormComponent implements OnInit {
 		},
 	};
 	disableRecaptcha: DynamicInput = {
-		key: 'disable_recaptcha',
-		label: 'technical_settings.disable_recaptcha',
+		key: 'switch_to_cloudflare_recaptcha',
+		label: 'technical_settings.switch_to_cloudflare_recaptcha',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {
 			labelClasses: 'font-weight-bold mx-1',
@@ -1596,7 +1596,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.hiring_manager_suggesting_job = websiteSettings.hiring_manager_suggesting_job;
 			formValue.enable_salary_percentage_calculation = websiteSettings.enable_salary_percentage_calculation;
 			formValue.enable_onsite_offer_invitation = websiteSettings.enable_onsite_offer_invitation;
-			formValue.disable_recaptcha = websiteSettings.disable_recaptcha;
+			formValue.switch_to_cloudflare_recaptcha = websiteSettings.switch_to_cloudflare_recaptcha;
 			formValue.show_job_suggestions = websiteSettings.show_job_suggestions;
 			formValue.evaluation_form_score = websiteSettings.evaluation_form_score;
 			formValue.company_name_en = websiteSettings.translations[LANGUAGE.EN.toUpperCase()].company_name;
@@ -1966,7 +1966,7 @@ export class SettingsFormComponent implements OnInit {
 				stage_templates_enabled: !!this.formGroup.value.stage_templates_enabled,
 				hiring_manager_suggesting_job: !!this.formGroup.value.hiring_manager_suggesting_job,
 				enable_salary_percentage_calculation: !!this.formGroup.value.enable_salary_percentage_calculation,
-				disable_recaptcha: !!this.formGroup.value.disable_recaptcha,
+				switch_to_cloudflare_recaptcha: !!this.formGroup.value.switch_to_cloudflare_recaptcha,
 				evaluation_form_score: this.formGroup.value.evaluation_form_score + '',
 				hide_jobs_from_candidate_side: !!this.formGroup.value.hide_jobs_from_candidate_side,
 				company_website: this.formGroup.value.company_website,

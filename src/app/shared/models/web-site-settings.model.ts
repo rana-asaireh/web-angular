@@ -150,7 +150,7 @@ export interface WebsiteSettings {
 	registration_form_categories_enabled: boolean;
 	webex_settings: ActiveService;
 	delegation_feature: boolean;
-	disable_recaptcha: boolean;
+	switch_to_cloudflare_recaptcha: boolean;
 	translations: WebsiteSettingsTranslationsFields;
 }
 

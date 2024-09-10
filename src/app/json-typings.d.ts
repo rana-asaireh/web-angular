@@ -3,4 +3,5 @@ declare module '*.json' {
 	export default value;
 }
 declare let grecaptcha: any;
+declare let turnstile: any;
 declare let FB: any;
