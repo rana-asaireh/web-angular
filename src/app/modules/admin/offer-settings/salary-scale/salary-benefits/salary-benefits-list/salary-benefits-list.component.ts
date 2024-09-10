@@ -59,7 +59,7 @@ export class SalaryBenefitsListComponent implements OnInit {
 	isSiteEmployer = false;
 	SALARY_BENEFITS_TYPES = SALARY_BENEFITS_TYPES;
 	SALARY_BENEFITS_VALUES = SALARY_BENEFITS_VALUES;
-	selectedTab = 'All';
+	selectedTab = 'all';
 	percentages: number[] = [];
 	benefits: any[] = [];
 	selectedBenefits: any[] = [];

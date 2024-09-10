@@ -1,5 +1,6 @@
 {
     "talent_acquisition": {
+        "no_selected_add":"لم يتم إضافة {{selectedTab}}",
         "all": "الجميع",
         "free_text": "نص حر",
         "amount": "مقدار",

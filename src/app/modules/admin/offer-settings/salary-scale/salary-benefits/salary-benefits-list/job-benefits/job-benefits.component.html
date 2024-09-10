@@ -2,7 +2,7 @@
 	<div class="tabs-container fs-14 py-3 px-3">
 		<ul ngbNav>
 			<li ngbNavItem>
-				<a ngbNavLink (click)="selectTab('All')" [ngClass]="{ 'active-tab': isTabSelected('All') }">
+				<a ngbNavLink (click)="selectTab('all')" [ngClass]="{ 'active-tab': isTabSelected('all') }">
 					{{ 'talent_acquisition.all' | translate }}
 				</a>
 			</li>
@@ -45,18 +45,23 @@
 		</ul>
 	</div>
 </div>
+<ng-container *ngIf="hasShownMessage">
+	<div class="w-100">
+		<div class="d-flex align-items-center justify-content-center h-100 text-center custom-min-height">
+			<div>
+				{{
+					'talent_acquisition.no_selected_add'
+						| translate: { selectedTab: 'talent_acquisition.' + selectedTab | translate }
+				}}
+			</div>
+		</div>
+	</div>
+</ng-container>
 <div class="pl-2 d-flex flex-wrap mx-n3">
 	<ng-container *ngFor="let jobBenefits of benefitsList">
-		<!--  <div *ngIf="!(['All', SALARY_BENEFITS_TYPES_LIST?.[jobBenefits[0].type]].includes(selectedTab))" class="w-100">
-            <div class="d-flex align-items-center justify-content-center h-100 text-center custom-min-height ">
-                <div >
-                {{'talent_acquisition.no_selected_add' | translate :{selectedTab:'talent_acquisition.'+selectedTab| translate }  }}
-                </div>
-            </div>
-        </div>-->
 		<div
 			class="flex-column col-12 col-md-6 col-xl-3"
-			*ngIf="['All',SALARY_BENEFITS_TYPES_LIST?.[jobBenefits[0].type]].includes(selectedTab)"
+			*ngIf="['all',SALARY_BENEFITS_TYPES_LIST?.[jobBenefits[0].type]].includes(selectedTab)"
 		>
 			<div class="bg-primary-100 flex-column py-2 p-3 fs-14 mx-n2 row-gap-2 custom-min-height mt-4">
 				<ng-container *ngFor="let jobBenefit of jobBenefits; let i = index">
@@ -82,17 +87,13 @@
 						</span>
 					</div>
 
-					<div
-						class="border-bottom rounded-bottom mb-3"
-						*ngIf="jobBenefit.sub_benefits && jobBenefit.sub_benefits.length"
-					>
-						<label class="font-weight-bold m-0">
+					<div class="rounded-bottom mb-3" *ngIf="jobBenefit.sub_benefits && jobBenefit.sub_benefits.length">
+						<hr class="mx-lg-n3" />
+
+						<label class="font-weight-bold m-0 mt-1">
 							{{ 'settings.offer_settings.sub_benefits_new' | translate }}
 						</label>
-						<div
-							class="d-flex justify-content-between mt-3"
-							*ngFor="let subBenefits of jobBenefit.sub_benefits"
-						>
+						<div class="ustify-content-between mt-3" *ngFor="let subBenefits of jobBenefit.sub_benefits">
 							<label class="m-0 break-word col-9 px-0">
 								{{ subBenefits?.translations?.[currentLanguage]?.name || subBenefits.name }}
 							</label>
