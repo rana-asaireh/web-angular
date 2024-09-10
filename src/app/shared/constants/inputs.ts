@@ -174,10 +174,9 @@ export const REMINDERS_LIST = [
 	{ _id: 'month', option: 'settings.reminders.month/s' },
 	{ _id: 'year', option: 'settings.reminders.year/s' },
 ];
-export const LIMIT_10 = 10;
-export const LIMIT_50 = 50;
-export const LIMIT_1000 = 1000;
-export const UNLIMITED = 1000;
+export const DEFAULT_LIST_LIMIT = 10;
+export const LIST_LIMIT_50 = 50;
+export const UNLIMITED_LIST_LIMIT = 1000;
 export const VISA_MANAGEMENT = 'visa_management';
 export const DYNAMIC_DOCUMENT = 'dynamic_document';
 export const BAYANATI_GRADE = 'bayanati_grade';

@@ -92,23 +92,6 @@
 						label="talent_acquisition.download_cv"
 						(clicked)="downloadCV(this.jobApplication?.jobseeker?.cvs?.[0]?.file)"
 					></hyr-button>
-					<hyr-button
-						label="talent_acquisition.view_evaluation_forms"
-						class="d-flex justify-content-xl-end mb-2"
-						[block]="true"
-						(click)="viewEvaluationForms()"
-						*ngIf="interviews?.length"
-						type="btn-secondary"
-					>
-					</hyr-button>
-					<hyr-button
-						label="talent_acquisition.view_uploaded_documents"
-						class="d-flex justify-content-xl-end mb-2"
-						(click)="viewUploadedDocuments()"
-						*ngIf="documents?.length"
-						[block]="true"
-						type="btn-secondary"
-					></hyr-button>
 				</div>
 			</div>
 		</ng-template>

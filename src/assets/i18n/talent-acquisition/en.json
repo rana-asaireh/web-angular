@@ -1,5 +1,8 @@
 {
     "talent_acquisition": {
+        "other_item":"Other Item",
+        "approve_date" : "Approve Date",
+        "reject_date" : "Reject Date",
         "offer_invitation_history" : "Offer Invitation History",
         "invitation_accepted" : "Invitation Accepted",
         "invitation_expired" : "Invitation Expired",
@@ -651,7 +654,6 @@
         "date_from": "Date From",
         "date_to": "Date to",
         "accepted": "Accepted",
-        "view_cv": "View CV",
         "view_profile": "View Profile",
         "stage_name_moved_to_offer_date": "Moved To {{stageName}} Stage Date",
         "moved_to_profile_date":"Moved To Profile Stage Date",

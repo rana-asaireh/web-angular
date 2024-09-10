@@ -195,8 +195,8 @@ export class InterviewItemComponent implements OnInit {
 		this.interviewActions = [
 			{
 				key: INTERVIEWS_ACTION.CV,
-				label: 'job_seeker.view_cv',
-				icon: 'ri-attachment-2',
+				label: 'man_power_plan.view_cv',
+				icon: 'ri-file-text-fill',
 				disabled: false,
 				conditions: true,
 			},
@@ -209,7 +209,7 @@ export class InterviewItemComponent implements OnInit {
 			},
 			{
 				key: INTERVIEWS_ACTION.VIEW_EVALUATION_FORM,
-				label: 'talent_acquisition.view_evaluation_form',
+				label: 'talent_acquisition.view_evaluation_forms',
 				icon: 'ri-file-2-fill',
 				disabled: false,
 				conditions: !!(
@@ -222,7 +222,7 @@ export class InterviewItemComponent implements OnInit {
 			{
 				key: INTERVIEWS_ACTION.VIEW_JOB_DETAILS,
 				label: 'talent_acquisition.view_job_details',
-				icon: 'ri-eye-fill',
+				icon: 'ri-briefcase-4-fill',
 				disabled: false,
 				conditions: true,
 			},
@@ -247,6 +247,7 @@ export class InterviewItemComponent implements OnInit {
 				conditions: !this.evaluationFilled && this.hasPermission && !this.interview.shared_with_approvers,
 				popover: true,
 				withText: true,
+				type: 'btn-primary',
 			},
 			{
 				key: INTERVIEWS_ACTION.REJECT,

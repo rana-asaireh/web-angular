@@ -10,7 +10,7 @@
 			[searchSchema]="candidateSearchSchema"
 			[websiteSettings]="websiteSettings"
 			[isCandidateSearch]="true"
-			(resetSearch)="reset()"
+			(resetSearch)="resetSearch.emit()"
 		>
 			<ng-template #item>
 				<hyr-button

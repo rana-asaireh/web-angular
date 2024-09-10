@@ -70,7 +70,7 @@
 												: (action.label | translate)
 										"
 										[label]="action.withText ? action.label : ''"
-										type="btn-outline-dark-primary"
+										[type]="action?.type || 'btn-outline-dark-primary'"
 										[disabled]="action.disabled"
 										(clicked)="performAction(action.key)"
 									>
