@@ -1,0 +1,19 @@
+@import 'variables.scss';
+.carousel-container {
+	.carousel-wrapper {
+		transition: transform 0.5s ease-in-out;
+	}
+}
+
+.logo {
+	width: 75px;
+	height: 75px;
+	border: 1px $white solid;
+}
+
+.slide {
+	background: #eff0f1;
+	.slide-header {
+		border-bottom: 1px $white solid;
+	}
+}
