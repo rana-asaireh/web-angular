@@ -12,7 +12,7 @@ import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { FormGroup } from '@angular/forms';
-import { LIMIT_50 } from '@shared/constants/inputs';
+import { LIST_LIMIT_50 } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-dropdown-list',
@@ -77,10 +77,10 @@ export class DropdownListComponent implements OnInit {
 				page: page || this.paginationService.pagination.page,
 				name: this.searchQuery.name,
 				status: this.searchQuery.status,
-				limit: LIMIT_50,
+				limit: LIST_LIMIT_50,
 			})
 			.subscribe(data => {
-				this.paginationService.setPagination(data.page || 1, data.totalDocs, LIMIT_50);
+				this.paginationService.setPagination(data.page || 1, data.totalDocs, LIST_LIMIT_50);
 				this.list = data;
 			});
 	}
