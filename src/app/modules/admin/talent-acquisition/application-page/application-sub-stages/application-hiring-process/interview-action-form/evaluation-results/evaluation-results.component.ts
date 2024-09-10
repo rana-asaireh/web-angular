@@ -77,6 +77,9 @@ export class EvaluationResultsComponent implements OnInit, OnChanges {
 	}
 
 	prepareAllEvaluationResultsArray(): void {
+		// Called websiteSettings here , because this method is called before loadWebsiteSetting method
+		this.scoreFullMark = this.websiteSettingService.getWebsiteSettings().evaluation_form_score;
+		this.evaluationResults = this.evaluationResults?.filter(evaluation => evaluation.submitted);
 		this.allEvaluationResults = [];
 		this.averageScore = 0;
 		this.evaluationResults.forEach(evaluationResult => {
