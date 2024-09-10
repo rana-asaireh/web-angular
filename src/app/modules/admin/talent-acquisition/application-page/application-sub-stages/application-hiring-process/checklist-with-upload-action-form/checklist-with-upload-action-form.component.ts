@@ -8,6 +8,7 @@ import { TalentAcquisitionService } from '../../../../services/talent-acquisitio
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { USER_TYPES } from '@shared/constants/users';
 import { ChecklistItemService } from './checklist-item/checklist-item.service';
+import { trackById } from '@shared/utilities/helpers';
 
 @Component({
 	selector: 'hyr-checklist-with-upload-action-form',
@@ -26,6 +27,7 @@ export class ChecklistWithUploadFormComponent implements OnInit, OnChanges {
 	canDoActionOnJobApplication = true;
 	categories: ActionCategory[] = [];
 	emptyCheckList = false;
+	trackById = trackById;
 
 	constructor(
 		private checklistActionService: ChecklistActionService,
