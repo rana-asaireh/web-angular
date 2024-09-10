@@ -48,14 +48,14 @@
 			></hyr-button>
 			<hyr-button
 				*ngIf="!websiteSettings?.must_view_profile_before_action"
-				label="talent_acquisition.accept"
-				(clicked)="openAcceptRejectModal(true)"
+				label="talent_acquisition.reject"
+				type="btn-secondary"
+				(clicked)="openAcceptRejectModal(false)"
 			></hyr-button>
 			<hyr-button
 				*ngIf="!websiteSettings?.must_view_profile_before_action"
-				label="talent_acquisition.reject"
-				(clicked)="openAcceptRejectModal(false)"
-				type="btn-secondary"
+				label="talent_acquisition.accept"
+				(clicked)="openAcceptRejectModal(true)"
 			></hyr-button>
 		</div>
 	</div>

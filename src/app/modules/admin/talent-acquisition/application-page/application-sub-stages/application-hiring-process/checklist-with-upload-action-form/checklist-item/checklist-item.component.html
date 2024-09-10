@@ -27,16 +27,17 @@
 					></hyr-button>
 
 					<!-- rejected action allows lower role to re upload doc -->
-					<hyr-button
-						label="talent_acquisition.approve"
-						(clicked)="checklistItemApproval(true)"
-						type="btn-green-light"
-						*ngIf="getFieldStatus() === CHECKLIST_STATUS.PENDING && canApproveReject()"
-					></hyr-button>
+
 					<hyr-button
 						label="talent_acquisition.reject"
 						(clicked)="showChecklistItemRejectionModal()"
 						type="btn-pink-light"
+						*ngIf="getFieldStatus() === CHECKLIST_STATUS.PENDING && canApproveReject()"
+					></hyr-button>
+					<hyr-button
+						label="talent_acquisition.approve"
+						(clicked)="checklistItemApproval(true)"
+						type="btn-green-light"
 						*ngIf="getFieldStatus() === CHECKLIST_STATUS.PENDING && canApproveReject()"
 					></hyr-button>
 				</ng-container>
@@ -101,15 +102,15 @@
 						type="btn-secondary"
 					></hyr-button>
 					<hyr-button
-						label="talent_acquisition.approve"
-						type="btn-green-light"
-						(clicked)="checklistItemApproval(true)"
-						*ngIf="getFieldStatus() === CHECKLIST_STATUS.PENDING && canApproveReject()"
-					></hyr-button>
-					<hyr-button
 						label="talent_acquisition.reject"
 						type="btn-pink-light"
 						(clicked)="showChecklistItemRejectionModal()"
+						*ngIf="getFieldStatus() === CHECKLIST_STATUS.PENDING && canApproveReject()"
+					></hyr-button>
+					<hyr-button
+						label="talent_acquisition.approve"
+						type="btn-green-light"
+						(clicked)="checklistItemApproval(true)"
 						*ngIf="getFieldStatus() === CHECKLIST_STATUS.PENDING && canApproveReject()"
 					></hyr-button>
 

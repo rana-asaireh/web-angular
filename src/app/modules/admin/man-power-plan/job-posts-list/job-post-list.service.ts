@@ -163,20 +163,20 @@ export class JobPostListService {
 
 	receivedJobActionsArr = [
 		{
-			key: JOB_POST_ITEM_ACTIONS.APPROVE_JOB,
-			label: 'man_power_plan.approve_job',
-			labelAll: 'man_power_plan.approve_selected_jobs',
-			roles: [FIXED_ROLES.recruiter.key],
-			confirmationLabel: 'man_power_plan.approve_job_post_confirmation',
-			icon: 'ri-check-double-line',
-		},
-		{
 			key: JOB_POST_ITEM_ACTIONS.REJECT_JOB,
 			label: 'man_power_plan.reject_job',
 			labelAll: 'man_power_plan.reject_selected_jobs',
 			confirmationLabel: 'man_power_plan.reject_job_post_confirmation',
 			roles: [FIXED_ROLES.recruiter.key],
 			icon: 'ri-close-circle-fill',
+		},
+		{
+			key: JOB_POST_ITEM_ACTIONS.APPROVE_JOB,
+			label: 'man_power_plan.approve_job',
+			labelAll: 'man_power_plan.approve_selected_jobs',
+			roles: [FIXED_ROLES.recruiter.key],
+			confirmationLabel: 'man_power_plan.approve_job_post_confirmation',
+			icon: 'ri-check-double-line',
 		},
 		{
 			key: JOB_POST_ITEM_ACTIONS.PUBLISH_JOB,
