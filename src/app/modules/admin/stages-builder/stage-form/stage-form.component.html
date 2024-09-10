@@ -210,9 +210,9 @@
 				(dndDrop)="onDrop($event, category)"
 			>
 				<div></div>
-				<div dndPlaceholderRef class="list-dnd-placeholder bg-body col-12 col-md-6"></div>
+				<div dndPlaceholderRef class="list-dnd-placeholder bg-body col-12 col-xl-6"></div>
 				<div
-					class="col-12 col-md-6 d-flex flex-column p-3 flex-grow-auto"
+					class="col-12 col-xl-6 d-flex flex-column p-3 flex-grow-auto"
 					*ngFor="let checkListItem of category.check_list; let itemIndex = index"
 					dndEffectAllowed="move"
 					[dndDraggable]="checkListItem"
