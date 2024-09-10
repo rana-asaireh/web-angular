@@ -74,9 +74,9 @@ export class JobPostListService {
 		},
 		{
 			key: JOB_POST_ITEM_ACTIONS.DETAILS,
-			label: 'man_power_plan.details',
+			label: 'talent_acquisition.view_job_details',
 			roles: [FIXED_ROLES.hiring_manager.key],
-			icon: 'ri-eye-fill',
+			icon: 'ri-briefcase-4-fill',
 			permission: ADMIN_ROLES.JOB_POST_DETAILS,
 		},
 		{
@@ -189,9 +189,9 @@ export class JobPostListService {
 		},
 		{
 			key: JOB_POST_ITEM_ACTIONS.RECEIVE_DETAILS,
-			label: 'man_power_plan.details',
+			label: 'talent_acquisition.view_job_details',
 			roles: [FIXED_ROLES.hiring_manager.key || FIXED_ROLES.recruiter.key],
-			icon: 'ri-eye-fill',
+			icon: 'ri-briefcase-4-fill',
 		},
 	];
 
