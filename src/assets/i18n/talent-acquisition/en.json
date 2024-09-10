@@ -1,5 +1,6 @@
 {
     "talent_acquisition": {
+        "no_selected_add":"No {{selectedTab}} Add",
         "offer_invitation_history" : "Offer Invitation History",
         "invitation_accepted" : "Invitation Accepted",
         "invitation_expired" : "Invitation Expired",
@@ -737,6 +738,11 @@
         "pending_candidate_acceptance":"Pending Candidate Acceptance",
         "offer_rejected_by_candidate_on":"Offer Rejected by Applicant on",
         "levels":"Levels",
+        "all":"All",
+        "free_Text":"Free Text",
+        "amount":"Amount",
+        "combined":"Combined",
+        "percentage":"Percentage",
         "benefits_and_deductions":"Benefits and Deductions",
         "registration_date": "Registration date",
         "onboarding_form":"OnBoarding Form",

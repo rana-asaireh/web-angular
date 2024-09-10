@@ -9,7 +9,12 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { BenefitItem, JobBenefit } from '@shared/models/job-benefit.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { SALARY_BENEFITS, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import {
+	SALARY_BENEFITS,
+	SALARY_BENEFITS_TYPES,
+	SALARY_BENEFITS_VALUES,
+	TOAST_DEFAULT_DELAY,
+} from '@shared/constants/general';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
@@ -22,6 +27,7 @@ import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
 	styleUrls: ['./salary-benefits-list.component.scss'],
 })
 export class SalaryBenefitsListComponent implements OnInit {
+	filteredBenefits: any;
 	constructor(
 		private salaryBenefitsService: SalaryBenefitsService,
 		public modalService: NgbModal,
@@ -45,10 +51,12 @@ export class SalaryBenefitsListComponent implements OnInit {
 	searchQuery = { status: FilterStatusOptions.ACTIVE, name: '' };
 	SALARY_BENEFITS_TYPES_LIST = SALARY_BENEFITS;
 	currentLanguage = '';
+	SALARY_BENEFITS_TYPES = SALARY_BENEFITS_TYPES;
+	SALARY_BENEFITS_VALUES = SALARY_BENEFITS_VALUES;
+	selectedTab = 'all';
 	ngOnInit(): void {
 		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
-			// read selected filter or search query from url if exist
 			const queryParams = this.route.snapshot.queryParams;
 			this.searchQuery = { status: queryParams?.filter, name: queryParams?.term || '' };
 
@@ -65,6 +73,15 @@ export class SalaryBenefitsListComponent implements OnInit {
 		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.SALARY_BENEFITS_DELETE);
 	}
 
+	selectTab(tab: string): void {
+		this.selectedTab = tab;
+		this.getFilteredBenefits();
+	}
+
+	isTabSelected(tab: string): boolean {
+		return this.selectedTab === tab;
+	}
+
 	getSalaryBenefits(status: string = FilterStatusOptions.ACTIVE, term?: string): void {
 		this.salaryBenefitsService
 			.getSalaryBenefits(status, this.paginationService.pagination.page, term)
@@ -73,6 +90,13 @@ export class SalaryBenefitsListComponent implements OnInit {
 				this.benefitsList = data;
 				this.searchLoading = false;
 			});
+	}
+
+	getFilteredBenefits(): BenefitItem[] {
+		if (this.selectedTab === 'All') {
+			return this.benefitsList?.docs || [];
+		}
+		return this.benefitsList?.docs.filter(benefit => benefit?.type === this.selectedTab);
 	}
 
 	changePage(event: any): void {
