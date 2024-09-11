@@ -14,6 +14,8 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { IMAGE_EXTENSIONS, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ModalComponent } from '@shared/components/modal/modal.component';
+import { OrgStructureFieldsTranslations } from '@shared/models/job-post.model';
+import { objectWithoutNullableDataV2 } from '@shared/utilities/object';
 
 @Component({
 	selector: 'hyr-submit-org-structure-form',
@@ -33,7 +35,9 @@ export class SubmitOrgStructureFormComponent implements OnInit, OnChanges {
 		final_approvers: [],
 		_id: '',
 		logo: { logo: '', translations: {} },
+		translations: { AR: { name: '' }, EN: { name: '' } },
 	};
+	translationFields: OrgStructureFieldsTranslations = { AR: { name: '' }, EN: { name: '' } };
 	isUploading = false;
 	websiteSetting!: WebsiteSettings;
 
@@ -118,7 +122,7 @@ export class SubmitOrgStructureFormComponent implements OnInit, OnChanges {
 	populateOrgStructureFormData(): void {
 		if (this.orgItemDetails.levels) {
 			this.formGroup = this.fb.group({
-				name: new FormControl(this.orgItemDetails.name),
+				name: new FormControl(this.orgItemDetails.translations?.[this.selectedLanguage]?.name),
 				orgLevelsCounter: this.inputsGenerator.generateFormControl(this.orgLevelsCounter),
 				levels: this.fb.array(
 					this.orgItemDetails.levels.map(() => {
@@ -134,6 +138,7 @@ export class SubmitOrgStructureFormComponent implements OnInit, OnChanges {
 			this.levels.patchValue(this.orgItemDetails.levels);
 		}
 		this.logoData = this.orgItemDetails.logo;
+		this.translationFields = this.orgItemDetails.translations;
 		this.initializeUploadLogo(true);
 	}
 
@@ -183,6 +188,7 @@ export class SubmitOrgStructureFormComponent implements OnInit, OnChanges {
 	}
 
 	submitForm(): void {
+		this.translationFields[this.selectedLanguage].name = this.formGroup?.value?.name;
 		this.formGroup.value.levels.map((level: any, index: number) => {
 			level.order = index + 1;
 			if (this.action === 'update') {
@@ -191,7 +197,11 @@ export class SubmitOrgStructureFormComponent implements OnInit, OnChanges {
 		});
 		this.formGroup.value.logo = this.logoData;
 		this.formGroup.value.main = false;
-		this.formSubmitted.emit(this.formGroup.value);
+		this.formSubmitted.emit({
+			...this.formGroup.value,
+			name: this.translationFields?.[this.defaultLanguage]?.name,
+			translations: objectWithoutNullableDataV2(this.translationFields),
+		});
 	}
 
 	initializeUploadLogo(patchValue: boolean = false): void {
@@ -231,13 +241,19 @@ export class SubmitOrgStructureFormComponent implements OnInit, OnChanges {
 	}
 
 	changeLanguage(language: string) {
+		this.modifyFormTranslationsOnLanguageChange({ language });
 		this.selectedLanguage = language;
-
 		this.logoUpload = {
 			...this.logoUpload,
 			answer: [this.logoData.translations?.[language]],
 		};
 		this.logoForm?.patchValue(this.logoData?.translations?.[language]);
+	}
+
+	modifyFormTranslationsOnLanguageChange({ language }: { language: string }): void {
+		this.name = { ...this.name, validation: { required: this.defaultLanguage === language } };
+		this.translationFields[this.selectedLanguage].name = this.formGroup.value.name;
+		this.formGroup.controls.name.patchValue(this.translationFields?.[language]?.name);
 	}
 
 	updateLogo($event: any): void {

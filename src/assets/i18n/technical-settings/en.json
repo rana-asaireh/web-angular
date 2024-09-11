@@ -1,5 +1,6 @@
 {
     "technical_settings": {
+        "switch_to_cloudflare_recaptcha" : "Switch to Cloudflare ReCAPTCHA",
         "company_name_en" : "Company Name (English)",
         "company_name_ar" : "Company Name (Arabic)",
         "enable_onsite_offer_invitation": "Enable On-Site Signature Invitation",

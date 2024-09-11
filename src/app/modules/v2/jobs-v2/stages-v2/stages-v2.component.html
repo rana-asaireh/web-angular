@@ -9,7 +9,7 @@
 					{{ 'man_power_plan.organization_structure' | translate }}
 				</h6>
 				<span *ngIf="jobDetails?.basic_details?.org_structure?.name" class="fs-14 text-body mt-1 text-wrap">
-					{{ jobDetails?.basic_details?.org_structure?.name }}</span
+					{{ jobDetails?.basic_details?.org_structure | getFieldTranslation }}</span
 				>
 				<span
 					*ngIf="jobDetails?._id"
