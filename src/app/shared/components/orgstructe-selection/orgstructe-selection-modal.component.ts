@@ -7,6 +7,7 @@ import { OrgStructure, OrgStructureDocs } from '@shared/models/org-structure';
 import { OrgStructureService } from 'src/app/modules/admin/org-structure/service/org-structure.service';
 import { Dropdown } from '../form-inputs/components/dropdown/dropdown';
 import { InputsGeneratorService } from '../form-inputs/services/inputs-generator.service';
+import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 
 @Component({
 	selector: 'hyr-orgstructe-selection-modal',
@@ -25,11 +26,13 @@ export class OrgStructeSelectionModalComponent implements OnInit {
 		closeLabel: 'others.cancel',
 		isHeaderWithBorder: true,
 	};
+	currentUserLanguage = '';
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		public modal: NgbActiveModal,
 		private orgStructureService: OrgStructureService,
+		private getFieldTranslation: getFieldTranslationPipe,
 	) {}
 
 	ngOnInit(): void {
@@ -43,11 +46,11 @@ export class OrgStructeSelectionModalComponent implements OnInit {
 					placeholder: 'others.enter_v2',
 					value: data?.[0]?._id,
 					options:
-						data?.docs.map((value: any, index: any) => {
+						data?.docs.map((orgStructure: OrgStructure, index: any) => {
 							return {
 								id: index,
-								key: value._id,
-								value: value.name,
+								key: orgStructure._id,
+								value: this.getFieldTranslation.transform(orgStructure),
 							};
 						}) || [],
 					validation: {
@@ -78,7 +81,7 @@ export class OrgStructeSelectionModalComponent implements OnInit {
 					return {
 						id: index,
 						key: orgStructure._id,
-						value: orgStructure.name,
+						value: this.getFieldTranslation.transform(orgStructure),
 					};
 				});
 			});

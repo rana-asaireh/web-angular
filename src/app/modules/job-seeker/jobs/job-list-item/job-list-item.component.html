@@ -31,10 +31,10 @@
 
 					<span
 						class="font-weight-bold fs-14 text-primary text-truncate-one-line text-wrap fit-width-content"
-						[ngbTooltip]="jobPost?.basic_details?.org_structure?.name"
+						[ngbTooltip]="jobPost?.basic_details?.org_structure | getFieldTranslation"
 						placement="top"
 					>
-						{{ jobPost?.basic_details?.org_structure?.name }}
+						{{ jobPost?.basic_details?.org_structure | getFieldTranslation }}
 					</span>
 
 					<span

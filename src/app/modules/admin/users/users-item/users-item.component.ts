@@ -10,6 +10,7 @@ import { Router } from '@angular/router';
 import { OrgStructure } from '@shared/models/org-structure';
 import { ChipsTagsList } from '@shared/models/chips-tags-list-modal-model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 
 @Component({
 	selector: 'hyr-users-item',
@@ -38,6 +39,7 @@ export class UserItemComponent implements OnInit {
 		private sanitizer: DomSanitizer,
 		private router: Router,
 		private currentUserService: CurrentUserService,
+		private getFieldTranslation: getFieldTranslationPipe,
 	) {}
 
 	ngOnInit(): void {
@@ -62,7 +64,7 @@ export class UserItemComponent implements OnInit {
 	formatOrgStructures(): void {
 		this.formattedOrgStructures = this.user?.admin_org_structures?.map((orgStructures: OrgStructure) => {
 			return {
-				label: orgStructures.name,
+				label: this.getFieldTranslation.transform(orgStructures),
 				isClickable: false,
 			};
 		}) as ChipsTagsList;
