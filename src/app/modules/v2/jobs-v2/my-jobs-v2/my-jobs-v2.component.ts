@@ -75,7 +75,7 @@ export class MyJobsV2Component implements OnInit {
 	}
 
 	reset(): void {
-		if (!this.filtersV2Service.checkEmptyRoutes()) {
+		if (!this.filtersV2Service.checkIsRouteHasQueryParams()) {
 			this.loadMyJobs(1);
 		}
 	}

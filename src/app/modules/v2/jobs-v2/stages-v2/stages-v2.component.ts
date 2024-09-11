@@ -19,7 +19,7 @@ import { ElasticResponse } from '@shared/models/elastic.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { APPLICANT_ACTIONS_KEYS, FIXED_ROLES } from '@shared/constants/roles';
 import { BULK_FEEDBACK_SELECTION_CRITERIA, JOB_POST_GENERAL } from '@shared/constants/general';
-import { INPUT_BUILDER_TYPES, LIMIT_10 } from '@shared/constants/inputs';
+import { INPUT_BUILDER_TYPES, DEFAULT_LIST_LIMIT } from '@shared/constants/inputs';
 import {
 	APPLICATION_STAGES,
 	BULK_ACTIONS,
@@ -127,7 +127,7 @@ export class StagesV2Component implements OnInit, OnDestroy {
 	selectionBarInfo: { stage_id?: string; job_post?: string } = {};
 	searchData!: ElasticResponse;
 	selectedStageInUrl = '';
-	applicationsLimits = LIMIT_10;
+	applicationsLimits = DEFAULT_LIST_LIMIT;
 	stageUpdated = false;
 	jobsStagesSchema = [...jobsStagesSchema];
 	withDynamicFilter = true;
@@ -318,9 +318,9 @@ export class StagesV2Component implements OnInit, OnDestroy {
 	numberOfApplicationsToShow($event: any): void {
 		this.applicationsLimits = parseInt($event.event.id, 10);
 		if (Number.isNaN(this.applicationsLimits)) {
-			this.applicationsLimits = LIMIT_10;
+			this.applicationsLimits = DEFAULT_LIST_LIMIT;
 		}
-		if (this.applicationsLimits > LIMIT_10) {
+		if (this.applicationsLimits > DEFAULT_LIST_LIMIT) {
 			this.paginationService.pagination.page = 1;
 		}
 		this.getApplicantsList(this.jobId, this.activeStage, undefined, this.urlParams);
@@ -473,7 +473,7 @@ export class StagesV2Component implements OnInit, OnDestroy {
 
 	searchReset(): void {
 		this.reset();
-		if (!this.filtersV2Service.checkEmptyRoutes()) {
+		if (!this.filtersV2Service.checkIsRouteHasQueryParams()) {
 			this.getApplicantsList(this.jobId, this.activeStage, 1, this.urlParams);
 		}
 	}

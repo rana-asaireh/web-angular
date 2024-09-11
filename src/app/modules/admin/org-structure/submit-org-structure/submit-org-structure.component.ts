@@ -24,6 +24,7 @@ export class SubmitOrgStructureComponent implements OnInit {
 		final_approvers: [],
 		_id: '',
 		logo: { logo: '', translations: {} },
+		translations: { AR: { name: '' }, EN: { name: '' } },
 	};
 	selectedLanguage = '';
 	constructor(
@@ -65,7 +66,6 @@ export class SubmitOrgStructureComponent implements OnInit {
 
 	submitOrgStructureForm(orgStructureFormData: any): void {
 		this.isLoading = true;
-
 		if (this.action === 'create') {
 			this.orgStructureService.create(orgStructureFormData).subscribe(
 				() => {

@@ -240,7 +240,7 @@ export class SalaryRangeComponent implements OnInit {
 	}
 
 	reset(): void {
-		if (!this.filtersV2Service.checkEmptyRoutes()) {
+		if (!this.filtersV2Service.checkIsRouteHasQueryParams()) {
 			this.getSalaryScaleLevels();
 		}
 	}

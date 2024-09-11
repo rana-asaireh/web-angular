@@ -30,7 +30,7 @@ export class ApplicationDocumentsListDetailsComponent implements OnInit {
 
 	loadDocuments(): void {
 		this.isLoading = true;
-		this.talentAcquisitionService.getApplicationDocuments(this.applicationId).subscribe(
+		this.talentAcquisitionService.getApplicationDocuments({ applicationId: this.applicationId }).subscribe(
 			(data: ApplicantDocument[]) => {
 				this.isLoading = false;
 				this.documents = this.applicationDetailService.translateRoles(data);

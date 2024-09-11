@@ -7,7 +7,7 @@ import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
 import { map } from 'rxjs/operators';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { apiPaths } from '@shared/api-paths';
-import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, LIMIT_10 } from '@shared/constants/inputs';
+import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, DEFAULT_LIST_LIMIT } from '@shared/constants/inputs';
 
 @Injectable({
 	providedIn: 'root',
@@ -24,7 +24,7 @@ export class ListService {
 			? apiPathsObject.list.replace('{type}', type).replace('{country_id}', params.selectedCountry)
 			: apiPathsObject.list.replace('{type}', type);
 		if (!params.limit) {
-			params.limit = LIMIT_10;
+			params.limit = DEFAULT_LIST_LIMIT;
 		}
 		if (!params.sort && type) {
 			params.sort = `${type}:asc`;

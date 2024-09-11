@@ -1,9 +1,10 @@
-import { FieldsTranslations } from './job-post.model';
+import { FieldsTranslations, OrgStructureFieldsTranslations } from './job-post.model';
 import { PaginatedResponse } from './paginated.model';
 
 export interface OrgStructure {
 	_id: string;
 	name: string;
+	translations: OrgStructureFieldsTranslations;
 }
 
 export interface BasicDetails {

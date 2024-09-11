@@ -202,10 +202,21 @@
 					</hyr-button>
 				</div>
 			</div>
-			<div class="row m-0">
+			<div
+				class="row m-0 pb-3"
+				[dndDropzone]
+				[dndHorizontal]="true"
+				dndEffectAllowed="move"
+				(dndDrop)="onDrop($event, category)"
+			>
+				<div></div>
+				<div dndPlaceholderRef class="list-dnd-placeholder bg-body col-12 col-xl-6"></div>
 				<div
 					class="col-12 col-xl-6 d-flex flex-column p-3 flex-grow-auto"
 					*ngFor="let checkListItem of category.check_list; let itemIndex = index"
+					dndEffectAllowed="move"
+					[dndDraggable]="checkListItem"
+					dndDraggingSourceClass="drag-container"
 				>
 					<div class="row align-items-start flex-grow-auto bg-primary-5 pt-3 px-3 m-0 rounded">
 						<div class="col-12 col-xxl-8 d-flex flex-column">
@@ -272,6 +283,7 @@
 								icon="ri-pencil-fill"
 								ngbTooltip="{{ 'settings.stages_builder.edit_check_list_item_v1' | translate }}"
 							></hyr-button>
+							<hyr-button icon="ri-drag-move-2-fill" type="btn-outline-dark"></hyr-button>
 							<hyr-button
 								type="btn-outline-danger"
 								*ngIf="canDeleteCheckListItem"

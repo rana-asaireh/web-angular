@@ -1,6 +1,8 @@
 {
     "technical_settings": {
         "switch_to_cloudflare_recaptcha" : "تحويل الى تحقق الامان الخاص بكلاود فلير",
+        "company_name_en" : "اسم الشركة (الإنجليزية)",
+        "company_name_ar" : "اسم الشركة (العربية)",
         "enable_onsite_offer_invitation": "تمكين دعوة التوقيع في الموقع",
         "hide_job_request_action":"إخفاء إجراء طلب الوظيفة",
         "form_builder_email_trigger" : "منشىء النموذج - مشغل البريد الإلكتروني",
