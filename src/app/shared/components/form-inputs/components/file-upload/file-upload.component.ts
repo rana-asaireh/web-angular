@@ -30,6 +30,7 @@ import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { PictureModalComponent } from '@shared/components/picture-modal/picture-modal.component';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { RecaptchaService } from 'src/app/modules/auth/recaptcha.service';
 @Component({
 	selector: 'hyr-file-upload',
 	templateUrl: './file-upload.component.html',
@@ -52,7 +53,7 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit, On
 	showDeleteIcon = false;
 	environment = environment;
 	uploadedFile: any;
-	adapter = new FileUploadAdapter(this.httpClient, this.currentUserService);
+	adapter = new FileUploadAdapter(this.httpClient, this.currentUserService, this.recaptchaService);
 	isCursorNotAllowed = false;
 	cropperOptions = { minCropBoxWidth: 55, minCropBoxHeight: 55 };
 	captions: UploaderCaptions = {
@@ -83,6 +84,7 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit, On
 		private sanitizer: DomSanitizer,
 		private modalService: NgbModal,
 		private websiteSettignsService: WebsiteSettingsService,
+		private recaptchaService: RecaptchaService,
 	) {
 		this.input = {
 			value: '',

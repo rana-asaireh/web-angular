@@ -1,5 +1,6 @@
 {
     "technical_settings": {
+        "switch_to_cloudflare_recaptcha" : "تحويل الى تحقق الامان الخاص بكلاود فلير",
         "company_name_en" : "اسم الشركة (الإنجليزية)",
         "company_name_ar" : "اسم الشركة (العربية)",
         "enable_onsite_offer_invitation": "تمكين دعوة التوقيع في الموقع",
