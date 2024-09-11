@@ -44,6 +44,7 @@ export class OrgStructureService {
 			.pipe(
 				map((data: OrgStructure) => {
 					const currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
+					data.name = this.getFieldTranslation.transform(data);
 					this.translateUnits(data, currentLanguage);
 					if (!data?.logo) {
 						data.logo = { logo: '', translations: {} };
