@@ -230,3 +230,7 @@
 		max-height: 135px;
 	}
 }
+
+.flip {
+	transform: scaleX(-1);
+}

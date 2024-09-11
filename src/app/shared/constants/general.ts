@@ -281,6 +281,7 @@ export const BREAK_POINTS = {
 	sm: 576,
 	md: 768,
 	lg: 992,
+	xl: 1200,
 };
 
 export const PROFILE_SOCIAL_MEDIA = {

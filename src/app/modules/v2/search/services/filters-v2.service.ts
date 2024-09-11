@@ -518,7 +518,7 @@ export class FiltersV2Service {
 		return true;
 	}
 
-	checkEmptyRoutes(): boolean {
+	checkIsRouteHasQueryParams(): boolean {
 		return !!Object.keys(this.route.snapshot.queryParams).length;
 	}
 
