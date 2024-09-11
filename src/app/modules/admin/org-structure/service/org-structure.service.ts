@@ -8,12 +8,17 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { JobPost } from '@shared/models/job-post-item.model';
+import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class OrgStructureService {
-	constructor(private http: HttpClient, private currentUserService: CurrentUserService) {}
+	constructor(
+		private http: HttpClient,
+		private currentUserService: CurrentUserService,
+		private getFieldTranslation: getFieldTranslationPipe,
+	) {}
 
 	/**
 	 * get org structure list
@@ -103,7 +108,7 @@ export class OrgStructureService {
 			map((data: OrgStructureDocs) => {
 				const currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 				data.docs?.forEach((orgStructure: OrgStructure) => {
-					orgStructure.name = orgStructure?.translations?.[currentLanguage]?.name || orgStructure.name;
+					orgStructure.name = this.getFieldTranslation.transform(orgStructure);
 					this.translateUnits(orgStructure, currentLanguage);
 				});
 				return data;
