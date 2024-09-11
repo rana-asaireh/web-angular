@@ -19,7 +19,12 @@ export class ApprovalStatusComponent implements OnInit {
 	constructor(private joinArrayPipe: JoinArrayPipe, private translateService: TranslateService) {}
 
 	ngOnInit(): void {
-		console.log(this.delegatee, this.approver, this.status);
+		if (this.approver) {
+			this.generateApproverName();
+		}
+	}
+
+	generateApproverName(): void {
 		this.approverName = this.joinArrayPipe.transform(
 			Array.isArray(this.approver) ? this.approver : [this.approver],
 			this.approverNameKey,

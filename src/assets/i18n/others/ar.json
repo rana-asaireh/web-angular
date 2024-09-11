@@ -1,8 +1,5 @@
 {
     "others": {
-        "on_behalf_approved_status":"تمت الموافقة عليه من قبل {{delegateeName}}، نيابة عن {{approverName}}",
-        "on_behalf_rejected_status":"تم الرفض من قبل {{delegateeName}}، نيابة عن {{approverName}}",
-        "on_behalf_accepted_status":"تم القبول من قبل {{delegateeName}}، نيابة عن {{approverName}}",
         "on_behalf":"نيابة عن",
         "classic_version" :"التصميم السابق",
         "delete_composite_field": "حذف",
