@@ -520,7 +520,7 @@ export class DashboardV2Service {
 					city: city
 						?.map((cityItem: DropdownItem) => cityItem.translations?.[currentLang]?.job_post)
 						?.join(comma),
-					org_structure,
+					org_structure: this.getFieldTranslation.transform(org_structure),
 					ref_number: reference_number,
 					candidate_name,
 					candidate_nationality: candidate_nationality?.job_post,
