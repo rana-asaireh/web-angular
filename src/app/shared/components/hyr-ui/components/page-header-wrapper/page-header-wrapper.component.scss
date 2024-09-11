@@ -1,0 +1,9 @@
+.custom-flex {
+	flex-direction: column;
+}
+
+@media (min-width: 577px) {
+	.custom-flex {
+		flex-direction: row;
+	}
+}
