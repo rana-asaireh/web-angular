@@ -6,6 +6,7 @@
         "multi_factor_settings": "اعدادت المصادقة متعددة العوامل",
         "please_fill_both_dates": "يرجى ملء كلا التاريخين",
         "multi_factor_authentication_enable_button_label": "تفعيل المصادقة متعددة العوامل",
+        "multi_factor_authentication_disable_button_label": "تعطيل المصادقة متعددة العوامل",
         "integration_settings": "إعدادات الخدمات",
         "mircosot_authentication": "مصادقة مايكروسوفت",
         "login": "تسجيل الدخول",

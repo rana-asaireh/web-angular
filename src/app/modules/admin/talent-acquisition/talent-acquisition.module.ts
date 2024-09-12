@@ -68,7 +68,6 @@ import { EvaluationResultsModalComponent } from './application-page/application-
 import { EvaluationApproversModalComponent } from './application-page/application-sub-stages/application-hiring-process/interview-action-form/evaluation-approvers/evaluation-approvers-modal/evaluation-approvers-modal.component';
 import { InterviewSlotDetailsWithActionComponent } from './application-page/application-sub-stages/application-hiring-process/interview-slot-details-with-action/interview-slot-details-with-action.component';
 import { InterviewActionBehalfOfCandidateComponent } from './application-page/application-sub-stages/application-hiring-process/interview-action-behalf-of-candidate/interview-action-behalf-of-candidate.component';
-import { ApplicationDocumentsModalComponent } from './application-page/application-sub-stages/application-documents/application-documents-modal/application-documents-modal.component';
 import { FolderModalComponent } from './candidate-search/folder-modal/folder-modal.component';
 import { ProfileV2Module } from '@v2/profile-v2/profile-v2.module';
 import { ApplicantActionsModule } from '@v2/applicant-v2/applicant-actions/applicant-actions.module';
@@ -174,7 +173,6 @@ const declarations = [
 		EvaluationApproversModalComponent,
 		InterviewSlotDetailsWithActionComponent,
 		InterviewActionBehalfOfCandidateComponent,
-		ApplicationDocumentsModalComponent,
 		InterviewerAvailabilityModalComponent,
 		AssessmentProcessLogComponent,
 		AssessmentHistoryModalComponent,

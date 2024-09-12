@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import {
@@ -9,13 +9,14 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { USER_TYPES } from '@shared/constants/users';
 import { UserData } from '@shared/models/user.model';
 import { AuthService } from 'src/app/modules/auth/auth.service';
+import { RecaptchaService } from 'src/app/modules/auth/recaptcha.service';
 
 @Component({
 	selector: 'hyr-change-multi-factor-form',
 	templateUrl: './change-multi-factor-form.component.html',
 	styleUrls: ['./change-multi-factor-form.component.scss'],
 })
-export class ChangeMultiFactorFormComponent implements OnInit {
+export class ChangeMultiFactorFormComponent implements OnInit, OnDestroy {
 	webSiteSettingsMultiFactorIsEnabled = false;
 	userData!: UserData;
 	userType = USER_TYPES;
@@ -25,11 +26,13 @@ export class ChangeMultiFactorFormComponent implements OnInit {
 		public websiteSettingsService: WebsiteSettingsService,
 		private modalService: NgbModal,
 		private authService: AuthService,
+		private recaptchaService: RecaptchaService,
 	) {}
 
 	ngOnInit(): void {
 		this.webSiteSettingsMultiFactorIsEnabled = this.websiteSettingsService.getWebsiteSettings().multi_factor_authentication;
 		this.userData = this.currentUserService.getUserData();
+		this.recaptchaService.loadScript();
 	}
 
 	enableMultiFactorAuthentication(): void {
@@ -58,5 +61,9 @@ export class ChangeMultiFactorFormComponent implements OnInit {
 			}
 		});
 		this.isLoading = false;
+	}
+
+	ngOnDestroy(): void {
+		this.recaptchaService.removeRecaptchaScript();
 	}
 }

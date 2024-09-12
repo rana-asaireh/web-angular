@@ -128,7 +128,7 @@ export class CareerFairEventDetailsComponent implements OnInit {
 	}
 
 	reset(): void {
-		if (!this.filtersV2Service.checkEmptyRoutes()) {
+		if (!this.filtersV2Service.checkIsRouteHasQueryParams()) {
 			this.loadCandidates();
 		}
 	}

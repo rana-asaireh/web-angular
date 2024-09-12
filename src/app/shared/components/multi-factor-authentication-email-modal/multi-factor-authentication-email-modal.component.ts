@@ -5,7 +5,7 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { AuthService } from 'src/app/modules/auth/auth.service';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
-import { environment } from '../../../../environments/environment';
+import { RecaptchaService } from 'src/app/modules/auth/recaptcha.service';
 
 @Component({
 	selector: 'hyr-multi-factor-authentication-email-modal',
@@ -34,7 +34,12 @@ export class MultiFactorAuthenticationEmailModalComponent implements OnInit {
 		title: 'login.please_enter_2FA_code',
 		submitLabel: 'others.verify',
 	};
-	constructor(private fb: FormBuilder, public modal: NgbActiveModal, private authService: AuthService) {}
+	constructor(
+		private fb: FormBuilder,
+		public modal: NgbActiveModal,
+		private authService: AuthService,
+		private recaptchaService: RecaptchaService,
+	) {}
 
 	@HostListener('document:keydown.enter')
 	enterIsPressed(): void {
@@ -81,21 +86,17 @@ export class MultiFactorAuthenticationEmailModalComponent implements OnInit {
 				return value.mfa_input;
 			})
 			.join('');
-		grecaptcha.enterprise.ready(() => {
-			grecaptcha.enterprise
-				.execute(environment.recaptchaSiteKey, { action: 'VERIFY_TOKEN' })
-				.then((token: string) => {
-					this.authService.verifyMFAEmailCode({ id: this.userId, code: allValues, token }).subscribe(
-						({ code }: { code: string }) => {
-							const userCode = this.authService.decrypt(code);
-							if (userCode === allValues) {
-								this.modal.close(true);
-								this.isLoading = false;
-							}
-						},
-						_ => (this.isLoading = false),
-					);
-				});
+		this.recaptchaService.executeRecaptcha({ action: 'VERIFY_TOKEN' }).then(({ token }) => {
+			this.authService.verifyMFAEmailCode({ id: this.userId, code: allValues, token }).subscribe(
+				({ code }: { code: string }) => {
+					const userCode = this.authService.decrypt(code);
+					if (userCode === allValues) {
+						this.modal.close(true);
+						this.isLoading = false;
+					}
+				},
+				_ => (this.isLoading = false),
+			);
 		});
 	}
 

@@ -41,4 +41,9 @@ export class EvaluationResultsModalComponent {
 			this.modal.close(result);
 		});
 	}
+
+	fillAverageScore({ score, scoreFullMark }: { score: number; scoreFullMark: number }): void {
+		this.calculatedAverageScore = score;
+		this.scoreFullMark = scoreFullMark;
+	}
 }

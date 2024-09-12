@@ -44,20 +44,18 @@
 			<hyr-button
 				*ngIf="websiteSettings?.must_view_profile_before_action"
 				label="talent_acquisition.view_profile_and_take_action"
-				type="btn-outline-dark"
 				(clicked)="openCandidateProfileForAccept(sharedApplication.jobseeker)"
+			></hyr-button>
+			<hyr-button
+				*ngIf="!websiteSettings?.must_view_profile_before_action"
+				label="talent_acquisition.reject"
+				type="btn-secondary"
+				(clicked)="openAcceptRejectModal(false)"
 			></hyr-button>
 			<hyr-button
 				*ngIf="!websiteSettings?.must_view_profile_before_action"
 				label="talent_acquisition.accept"
 				(clicked)="openAcceptRejectModal(true)"
-				type="btn-green-light"
-			></hyr-button>
-			<hyr-button
-				*ngIf="!websiteSettings?.must_view_profile_before_action"
-				label="talent_acquisition.reject"
-				(clicked)="openAcceptRejectModal(false)"
-				type="btn-pink-light"
 			></hyr-button>
 		</div>
 	</div>
@@ -68,7 +66,7 @@
 			{{ 'talent_acquisition.org_structure' | translate }}
 		</p>
 		<p class="mt-1 mb-0 text-color" *ngIf="sharedApplication?.org_structure">
-			{{ sharedApplication?.org_structure }}
+			{{ sharedApplication?.org_structure | getFieldTranslation }}
 		</p>
 		<p class="mt-1 mb-0 font-weight-bold" *ngIf="sharedApplication?.recruiter?.length">
 			{{ 'talent_acquisition.recruiters' | translate }}
@@ -93,7 +91,7 @@
 			[ngClass]="[shared.length <= 1 && isActionButtonsShown && !actionSubmitted ? '' : 'text-warning']"
 			*ngIf="sharedApplication.shared_status?.accepted === undefined"
 		>
-			<span class="font-weight-bold">
+			<span class="font-weight-bold text-warning">
 				{{
 					(isActionButtonsShown && !actionSubmitted
 						? 'talent_acquisition.pending'

@@ -19,7 +19,6 @@ import { RegistrationForm } from '@shared/models/registration-form.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { AuthService } from '../../auth.service';
-import { environment } from 'src/environments/environment';
 import { UserData, User, SignupData } from '@shared/models/user.model';
 import { NAME_REGEX } from '@shared/constants/regex';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
@@ -210,12 +209,10 @@ export class SignupFormComponent implements OnInit, AfterViewInit, OnDestroy {
 		}
 	}
 	signupFormSubmitted = () => {
-		grecaptcha.enterprise.ready(() => {
-			grecaptcha.enterprise.execute(environment.recaptchaSiteKey, { action: 'SIGNUP' }).then((token: any) => {
-				const signupData = this.form.getRawValue();
-				signupData.token = token;
-				this.submitSignup(signupData);
-			});
+		this.recaptchaService.executeRecaptcha({ action: 'SIGNUP' }).then(({ token }) => {
+			const signupData = this.form.getRawValue();
+			signupData.token = token;
+			this.submitSignup(signupData);
 		});
 	};
 

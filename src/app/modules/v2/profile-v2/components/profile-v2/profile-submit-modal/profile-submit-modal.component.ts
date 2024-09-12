@@ -15,7 +15,7 @@ import { isNotNullable } from '@shared/utilities/object';
 })
 export class ProfileSubmitModalComponent implements OnInit {
 	@Input() schema!: Schema;
-	@Input() fields!: Profile;
+	@Input() fields!: Omit<Profile, 'tags'> & { tags: string[] };
 	@Output() submitButtonClicked = new EventEmitter();
 	modalSchema!: ModalWrapper;
 	isLoading = false;

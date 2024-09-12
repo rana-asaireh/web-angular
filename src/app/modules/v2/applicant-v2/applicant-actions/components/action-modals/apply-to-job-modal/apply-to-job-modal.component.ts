@@ -7,6 +7,7 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
+import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 
 @Component({
 	selector: 'hyr-apply-to-job-modal',
@@ -20,6 +21,7 @@ export class ApplyToJobModalComponent implements OnInit {
 	@Output() appliedToJob = new EventEmitter<any>();
 	@Output() closeModal = new EventEmitter<any>();
 	formGroup = new FormGroup({});
+	currentUserLanguage = '';
 	jobsList: InputBase<string> = new Dropdown({
 		key: 'jobsList',
 		label: 'candidate_search.select_job_key',
@@ -40,6 +42,7 @@ export class ApplyToJobModalComponent implements OnInit {
 		private inputsGenerator: InputsGeneratorService,
 		private candidateSearchService: CandidateSearchService,
 		private translateService: TranslateService,
+		private getFieldTranslation: getFieldTranslationPipe,
 	) {}
 
 	ngOnInit(): void {
@@ -69,16 +72,17 @@ export class ApplyToJobModalComponent implements OnInit {
 	}
 
 	formatDropdownItemLabel(job: JobPostGETModel): string {
+		const orgStructure = job.basic_details.org_structure;
 		return (
 			job.basic_details.title +
 			"<div class='font-italic fs-13'>" +
 			(job.job_post_number
 				? `${this.translateService.instant('candidate_search.job_id')}: ${job.job_post_number || ''},`
 				: '') +
-			(job.basic_details.org_structure?.name
-				? `${this.translateService.instant('candidate_search.org_name')}: ${
-						job.basic_details.org_structure?.name || ''
-				  }`
+			(orgStructure?.name
+				? `${this.translateService.instant('candidate_search.org_name')}: ${this.getFieldTranslation.transform(
+						orgStructure,
+				  )}`
 				: '') +
 			'</div>'
 		);

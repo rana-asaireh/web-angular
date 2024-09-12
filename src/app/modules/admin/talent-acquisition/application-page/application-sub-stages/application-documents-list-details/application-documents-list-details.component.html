@@ -16,7 +16,7 @@
 	<ng-template #itemTemplate>
 		<hyr-no-results-found [noResultsFound]="!documents?.length && !isLoading" wraperClasses="min-vh-100">
 		</hyr-no-results-found>
-		<div class="mt-3" *ngIf="documents?.length && !isLoading">
+		<div class="p-3" *ngIf="documents?.length && !isLoading">
 			<hyr-application-documents-list [documents]="documents"></hyr-application-documents-list>
 		</div>
 	</ng-template>

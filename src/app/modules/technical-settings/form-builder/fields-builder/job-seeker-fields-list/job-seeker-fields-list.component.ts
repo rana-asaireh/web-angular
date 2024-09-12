@@ -154,12 +154,13 @@ export class JobSeekerFieldsListComponent implements OnInit, OnDestroy {
 				this.getJobSeekerFieldsList();
 			}
 
-			this.toastService.show(
-				this.translateService.instant('settings.form_builder.single_field_added_successfully'),
-				{
-					classname: 'bg-success text-light',
-				},
-			);
+			this.translateService
+				.get('settings.form_builder.single_field_added_successfully')
+				.subscribe(translatedMessage => {
+					this.toastService.show(translatedMessage, {
+						classname: 'bg-success text-light',
+					});
+				});
 		});
 	}
 
