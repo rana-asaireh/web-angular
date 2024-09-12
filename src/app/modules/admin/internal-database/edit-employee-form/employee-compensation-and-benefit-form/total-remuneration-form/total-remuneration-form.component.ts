@@ -37,12 +37,14 @@ export class TotalRemunerationFormComponent implements OnInit {
 		key: 'others',
 		label: 'internal_database.others',
 		type: 'number',
+		placeholder: 'internal_database.enter',
 		validation: { min: 0 },
 	});
 	totalRemuneration = new TextBox({
 		key: 'total_remuneration',
 		label: 'internal_database.total_remuneration',
 		type: 'number',
+		placeholder: 'internal_database.enter',
 		config: {
 			isDisabled: true,
 			hideTopLabel: true,

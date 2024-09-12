@@ -36,6 +36,7 @@ export class FixedMonthlyCashFormComponent implements OnInit {
 	fixedMonthlyCash = new TextBox({
 		key: 'fixed_monthly_cash',
 		label: 'internal_database.fixed_monthly_cash',
+		placeholder: 'internal_database.enter',
 		type: 'number',
 		config: {
 			hideTopLabel: true,

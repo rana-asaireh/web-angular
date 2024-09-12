@@ -36,6 +36,7 @@ export class BasePayFormComponent implements OnInit {
 	basePay = new TextBox({
 		key: 'base_pay',
 		label: 'internal_database.base_pay',
+		placeholder: 'internal_database.enter',
 		type: 'number',
 		config: {
 			isDisabled: true,
