@@ -909,6 +909,10 @@ export const apiPaths = {
 			updateJobTemplate: `${environment.apiPath}/field-customization`,
 		},
 	},
+	technicalSupport: {
+		changeUserEmail: `${environment.apiPath}/technical-support/change-email`,
+		setTemporaryPassword: `${environment.apiPath}/technical-support/temporary-password`,
+	},
 	currency: {
 		getAll: `${environment.apiPath}/currency`,
 	},
