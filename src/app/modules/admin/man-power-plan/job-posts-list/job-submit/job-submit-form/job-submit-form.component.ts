@@ -1812,6 +1812,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			);
 		}
 		if (changes.isFullDetails?.currentValue) {
+			this.setDefaultValues(this.websiteSettings);
 			this.loadFullDetailsDropdownValues();
 			if (this.salaryScaleLevels.length) {
 				this.addSalaryScaleLevels({
