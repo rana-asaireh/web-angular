@@ -24,7 +24,7 @@
 							</span>
 							<span class="col-auto">
 								{{
-									value?.percentage !== undefined
+									!!value?.percentage
 										? (value?.percentage | number: NUMBER_ROUND_2_DIGITS)
 										: (((value?.doc_count || value?.count) / total) * 100
 												| number: NUMBER_ROUND_2_DIGITS) || '0.00'
@@ -36,11 +36,7 @@
 						<ngb-progressbar
 							height="8px"
 							[type]="type"
-							[value]="
-								value?.percentage !== undefined
-									? value?.percentage
-									: ((value?.doc_count || value?.count) / total) * 100
-							"
+							[value]="value?.percentage || ((value?.doc_count || value?.count) / total) * 100"
 						></ngb-progressbar>
 					</div>
 				</div>
