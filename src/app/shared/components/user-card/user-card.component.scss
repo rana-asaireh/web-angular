@@ -17,6 +17,7 @@
 .drop-menu {
 	margin-top: 25px !important;
 	min-width: 230px;
+	padding: 0 !important;
 }
 .user-card-container::after {
 	content: '';
@@ -73,6 +74,6 @@
 	}
 }
 
-.dropdown-item:hover {
-	border-radius: $border-radius-lg;
+.users-delegations-item :hover {
+	background-color: $gray-100;
 }
