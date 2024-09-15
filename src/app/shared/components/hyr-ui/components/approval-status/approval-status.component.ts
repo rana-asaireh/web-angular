@@ -10,7 +10,7 @@ import { JoinArrayPipe } from '@shared/pipes/join-array.pipe';
 })
 export class ApprovalStatusComponent implements OnInit {
 	@Input() approver?: Admin[] | Admin | any;
-	@Input() delegatee?: Admin | any;
+	@Input() onBehalf?: Admin | any;
 	@Input() status: -1 | 1 | 2 = 1;
 	@Input() isShowLast = false;
 	@Input() approverNameKey = 'full_name';

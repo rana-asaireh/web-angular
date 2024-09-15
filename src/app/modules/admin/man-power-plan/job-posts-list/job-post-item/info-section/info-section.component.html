@@ -78,7 +78,7 @@
 					<hyr-approval-status
 						[status]="-1"
 						[approver]="jobPost?.latest_status?.by"
-						[delegatee]="jobPost?.latest_status?.on_behalf"
+						[onBehalf]="jobPost?.latest_status?.on_behalf"
 					>
 					</hyr-approval-status>
 					<span class="ml-1">
@@ -164,7 +164,7 @@
 					<hyr-approval-status
 						[status]="1"
 						[approver]="jobPost?.latest_status?.by"
-						[delegatee]="jobPost?.latest_status?.on_behalf"
+						[onBehalf]="jobPost?.latest_status?.on_behalf"
 					></hyr-approval-status>
 					<span class="ml-1">
 						{{ 'others.on' | translate }}

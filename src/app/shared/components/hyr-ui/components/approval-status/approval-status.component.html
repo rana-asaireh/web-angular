@@ -6,12 +6,14 @@
 					| translate
 			}}
 		</span>
-		<span class="ml-1" *ngIf="approverName || delegatee">{{ 'others.by' | translate }}</span>
-		<span class="ml-1" *ngIf="delegatee">
-			{{ delegatee | fullName }}
-			{{ 'others.on_behalf' | translate }}
+		<span class="ml-1" *ngIf="approverName || onBehalf">{{ 'others.by' | translate }}</span>
+		<span class="ml-1" *ngIf="approverName">
+			{{ approverName }}
 		</span>
-		<span class="ml-1" *ngIf="approverName">{{ approverName }}</span>
+		<span class="ml-1" *ngIf="onBehalf">
+			{{ 'others.on_behalf' | translate }}
+			{{ onBehalf | fullName }}
+		</span>
 	</ng-container>
 	<ng-container *ngIf="status === 2">
 		<span class="text-warning ml-1">{{ 'others.pending' | translate }} </span>

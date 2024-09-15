@@ -232,7 +232,7 @@
 								<hyr-approval-status
 									[status]="1"
 									[approver]="approvedApprover?.action_by"
-									[delegatee]="approvedApprover?.on_behalf"
+									[onBehalf]="approvedApprover?.on_behalf"
 									[isShowLast]="true"
 								>
 								</hyr-approval-status>
@@ -251,7 +251,7 @@
 								<hyr-approval-status
 									[status]="-1"
 									[approver]="rejectedApprover?.action_by"
-									[delegatee]="rejectedApprover?.on_behalf"
+									[onBehalf]="rejectedApprover?.on_behalf"
 								>
 								</hyr-approval-status>
 							</span>

@@ -21,7 +21,7 @@
 					<hyr-approval-status
 						[status]="jobStatus[approver?.status?.status?.name || ''] || 2"
 						[approver]="approver?.status?.by"
-						[delegatee]="approver?.status?.on_behalf"
+						[onBehalf]="approver?.status?.on_behalf"
 					></hyr-approval-status>
 				</span>
 				<span *ngIf="approver?.status?.at">

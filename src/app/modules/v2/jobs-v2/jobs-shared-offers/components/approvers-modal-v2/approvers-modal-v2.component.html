@@ -19,7 +19,7 @@
 					*ngIf="sharedOffersStatus[approver.approved]"
 					[status]="sharedOffersStatus[approver.approved]"
 					[approver]="approver.action_by"
-					[delegatee]="approver.on_behalf"
+					[onBehalf]="approver.on_behalf"
 				>
 				</hyr-approval-status>
 				<span *ngIf="approver?.action_at">
