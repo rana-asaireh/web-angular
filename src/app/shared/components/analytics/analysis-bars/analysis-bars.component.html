@@ -18,13 +18,16 @@
 										value?.value?.buckets[0]?.key ||
 										value?.key ||
 										value._id ||
-										value?.percentage
-								}}</span
-							>
+										value?.percentage ||
+										'0'
+								}}
+							</span>
 							<span class="col-auto">
 								{{
-									value?.percentage || ((value?.doc_count || value?.count) / total) * 100
-										| number: NUMBER_ROUND_2_DIGITS
+									value?.percentage !== undefined
+										? (value?.percentage | number: NUMBER_ROUND_2_DIGITS)
+										: (((value?.doc_count || value?.count) / total) * 100
+												| number: NUMBER_ROUND_2_DIGITS) || '0.00'
 								}}
 								<span *ngIf="!value?.percentage && total === 0"> 0 </span>
 								%
@@ -33,7 +36,11 @@
 						<ngb-progressbar
 							height="8px"
 							[type]="type"
-							[value]="value?.percentage || ((value?.doc_count || value?.count) / total) * 100"
+							[value]="
+								value?.percentage !== undefined
+									? value?.percentage
+									: ((value?.doc_count || value?.count) / total) * 100
+							"
 						></ngb-progressbar>
 					</div>
 				</div>
