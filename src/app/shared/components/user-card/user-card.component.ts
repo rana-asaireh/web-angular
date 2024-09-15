@@ -160,7 +160,7 @@ export class UserCardComponent implements OnInit {
 		this.router.navigateByUrl(this.currentUserService.getUserDefaultPage());
 	}
 
-	switchAdmins({ delegationUserId }: { delegationUserId?: string }): void {
-		this.authService.switchAdmins({ delegation_user: delegationUserId }).subscribe();
+	switchToUsersDelegations({ delegationUserId }: { delegationUserId?: string }): void {
+		this.authService.switchToUsersDelegations({ delegation_user: delegationUserId }).subscribe();
 	}
 }

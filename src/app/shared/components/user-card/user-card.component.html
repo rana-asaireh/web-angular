@@ -142,7 +142,7 @@
 			<p
 				*ngIf="user?.on_behalf"
 				class="m-0 cursor-pointer dropdown-item py-2 text-truncate"
-				(click)="switchAdmins({})"
+				(click)="switchToUsersDelegations({})"
 			>
 				{{ 'others.back_to_my_account' | translate }}
 			</p>
@@ -150,7 +150,7 @@
 				<p
 					*ngIf="delegationUser.user._id !== user?.on_behalf?._id"
 					class="m-0 cursor-pointer dropdown-item py-2 text-truncate"
-					(click)="switchAdmins({ delegationUserId: delegationUser?.user?._id || '' })"
+					(click)="switchToUsersDelegations({ delegationUserId: delegationUser?.user?._id || '' })"
 				>
 					{{ delegationUser.user | fullName }}
 				</p>

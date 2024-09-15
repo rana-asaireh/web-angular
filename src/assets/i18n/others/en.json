@@ -1,6 +1,7 @@
 {
     "others": {
         "on_behalf":"on Behalf of",
+        "working_on_behalf_of":"Working on Behalf of",
         "classic_version" :"Classic Version",
         "delete_composite_field": "Delete Field",
         "save_changes": "Save Changes",
@@ -224,6 +225,7 @@
         ",": ",",
         "end_date":"End Date",
         "start_date":"Start Date",
-        "users_delegations":"Users Delegations"
+        "users_delegations":"Users Delegations",
+        "delegation_transactions":"Delegation Transactions"
     }
 }

@@ -235,6 +235,15 @@ const routes: Routes = [
 				canActivate: [IsNotEmployerSystemGuard],
 			},
 			{
+				path: 'delegation-transactions',
+				loadChildren: () =>
+					import('./modules/v2/delegation-transactions/delegation-transactions.module').then(
+						m => m.DelegationTransactionsModule,
+					),
+				canActivate: [IsNotEmployerSystemGuard],
+			},
+
+			{
 				path: 'no-permission',
 				component: PermissionWarningComponent,
 			},
@@ -313,6 +322,7 @@ const routes: Routes = [
 		],
 		pathMatch: 'full',
 	},
+
 	{ path: '**', component: PageNotFoundLayoutComponent },
 ];
 

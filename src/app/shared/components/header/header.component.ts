@@ -10,6 +10,7 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { AuthService } from 'src/app/modules/auth/auth.service';
 import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
 import { MainNavMenuService } from '../hyr-ui/components/main-nav-menu/main-nav-menu.service';
+import { User } from '@shared/models/user.model';
 
 @Component({
 	selector: 'hyr-header',
@@ -31,6 +32,8 @@ export class HeaderComponent implements OnInit {
 	isDesignButtonShown = false;
 	isAuthenticationPage = false;
 	isSignupPage = false;
+	onBehalfUser?: User;
+	isDelegationFeatureEnabled = false;
 
 	constructor(
 		private currentUserService: CurrentUserService,
@@ -53,6 +56,7 @@ export class HeaderComponent implements OnInit {
 		this.initializeSwitch();
 		this.initializeNavigationListener();
 		this.checkIfLoginPageOrSignupPage(this.router.url);
+		this.onBehalfUser = this.currentUserService.getUserData().user.on_behalf;
 	}
 
 	notificationPanelShown(value: boolean): void {
@@ -108,6 +112,7 @@ export class HeaderComponent implements OnInit {
 			this.isAuthenticated &&
 			this.currentUserService.getUserType() !== USER_TYPES.SYSTEM &&
 			this.currentUserService.getUserType() !== USER_TYPES.JOB_SEEKER;
+		this.isDelegationFeatureEnabled = settings.delegation_feature;
 	}
 
 	switchUser(): void {

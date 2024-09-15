@@ -1,6 +1,7 @@
 {
     "others": {
         "on_behalf":"نيابة عن",
+        "working_on_behalf_of":"العمل بالنيابة عن",
         "classic_version" :"التصميم السابق",
         "delete_composite_field": "حذف",
         "design_notification" : "أخبار رائعة! سيصدر الإصدار الجديد من HYRDD قريبًا. ترقبوا!",
@@ -217,6 +218,7 @@
         ",": "،",
         "start_date":"تاريخ البداية",
         "end_date":"تاريخ النهاية",
-        "users_delegations":"المستخدمون المفوضون"
+        "users_delegations":"المستخدمون المفوضون",
+        "delegation_transactions":"Delegation Transactions"
     }
 }

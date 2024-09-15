@@ -31,6 +31,16 @@
 					'login.sign_up' | translate
 				}}</a>
 			</div>
+			<ngb-alert
+				*ngIf="isDelegationFeatureEnabled && isAuthenticated && onBehalfUser"
+				class="m-0 p-1 p-md-2 mr-md-5 fs-14"
+				[dismissible]="false"
+			>
+				<span class="d-flex flex-column flex-md-row text-warning">
+					<span class="mr-md-1">{{ 'others.working_on_behalf_of' | translate }} </span>
+					<span>{{ onBehalfUser | fullName }}</span>
+				</span>
+			</ngb-alert>
 			<hyr-language-selector
 				class="d-lg-block shadow-none"
 				[showTwoButtons]="false"
