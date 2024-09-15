@@ -19,13 +19,13 @@ export class MainNavMenuService {
 	userData?: User;
 	private triggerShowMainNavSubject: Subject<boolean> = new Subject();
 
-	constructor(private currentUserService: CurrentUserService) {
-		this.userData = this.currentUserService.getUserData().user;
-	}
+	constructor(private currentUserService: CurrentUserService) {}
 
 	dictionaryCategories: string[] = [];
 
 	getMainNavSections(websiteSettings: WebsiteSettings): MainNavItem[] {
+		this.userData = this.currentUserService?.getUserData()?.user;
+
 		const mainNavItems = [
 			{
 				section: 'dashboard',
@@ -326,6 +326,7 @@ export class MainNavMenuService {
 					websiteSettings.delegation_feature &&
 					![USER_TYPES.SYSTEM, USER_TYPES.JOB_SEEKER].some(userType => userType === this.userData?.type) &&
 					!!this.userData?.delegated_users?.length,
+				otherIncludedLinksInsideSection: ['/admin/delegation-transactions'],
 			},
 			{
 				section: 'settings',

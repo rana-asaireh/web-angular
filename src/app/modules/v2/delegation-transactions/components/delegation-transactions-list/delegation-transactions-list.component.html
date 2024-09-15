@@ -1,0 +1,38 @@
+<div class="table-responsive text-left">
+	<hyr-page-header-wrapper [canShowFilter]="false" [canShowSearch]="true" [searchInputValue]="searchInputValue">
+	</hyr-page-header-wrapper>
+
+	<table class="w-100 table-container mt-4">
+		<tr>
+			<th
+				scope="col"
+				class="heading-color table-header-item text-capitalize"
+				*ngFor="let tableHeader of tableHeaders"
+			>
+				<div class="width-max-content">
+					{{ 'audit_log.' + tableHeader | translate }}
+				</div>
+			</th>
+		</tr>
+		<tbody>
+			<tr *ngFor="let delegationTransactionItem of delegationTransactionsList" class="table-row">
+				<td
+					class="text-color fs-16 table-truncate-cell-lg"
+					[title]="
+						delegationTransactionItem.date
+							? (delegationTransactionItem.date | localizedDate: 'd MMMM, y  h:mm a')
+							: ''
+					"
+				>
+					<hyr-date [date]="delegationTransactionItem.date"></hyr-date>
+				</td>
+				<td class="text-color fs-16 table-truncate-cell-lg" [title]="delegationTransactionItem.name">
+					{{ delegationTransactionItem.name }}
+				</td>
+				<td width="50">
+					<hyr-button label="man_power_plan.action" type="btn-outline-primary" size="btn-md"></hyr-button>
+				</td>
+			</tr>
+		</tbody>
+	</table>
+</div>
