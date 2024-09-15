@@ -75,6 +75,9 @@
 							<i class="ri-checkbox-circle-fill fs-16 mr-1"></i>
 							{{ 'talent_acquisition.approved' | translate }}
 						</h6>
+						<h6 class="text-warning" *ngIf="activeInterview.details && !activeInterview.details?.response">
+							{{ 'talent_acquisition.pending' | translate }}
+						</h6>
 						<div
 							*ngIf="activeInterview.details.response && !activeInterview.details.response.accepted"
 							class="d-flex flex-column align-items-end"
@@ -94,8 +97,11 @@
 					<div class="d-flex justify-content-between">
 						<hyr-interview-details class="col-sm-9" [interview]="activeInterview"></hyr-interview-details>
 					</div>
-					<div class="border-top mt-2 pt-4" *ngIf="canRecruiterAcceptInterview()">
-						<div class="d-flex">
+					<div
+						class="border-top mt-2 pt-4"
+						*ngIf="canRecruiterAcceptInterview() || activeInterview?.details?.response"
+					>
+						<div class="d-flex" *ngIf="activeInterview?.details?.response">
 							<div class="col-sm-6">
 								<hyr-interview-action-details
 									[interview]="activeInterview"
@@ -114,6 +120,7 @@
 							[editableMode]="editableMode"
 							[application]="application"
 							(refreshApplicant)="refreshApplicant.emit()"
+							*ngIf="canRecruiterAcceptInterview()"
 						></hyr-interview-action-behalf-of-candidate>
 					</div>
 				</div>
