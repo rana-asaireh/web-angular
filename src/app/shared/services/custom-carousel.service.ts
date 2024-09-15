@@ -17,6 +17,7 @@ export class CustomCarouselService {
 	currentUserLanguage = '';
 	isDocumentDirRTL = false;
 	isHovering = false;
+	isCanSlides = false;
 
 	constructor(private currentUserService: CurrentUserService) {}
 
@@ -33,17 +34,22 @@ export class CustomCarouselService {
 		transitionSpeed: number;
 		autoplaySpeed: number;
 	}) {
+		this.slidesToShow = slidesToShow;
+		this.adjustSlidesToShowBasedOnWindowWidthSize();
 		this.isDocumentDirRTL = document.dir === 'rtl';
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
-		this.currentSlide = this.slidesToShow;
-		this.slides = [...items.slice(-this.slidesToShow), ...items, ...items.slice(0, this.slidesToShow)]; //to handle infinite scrolling
-		this.slidesToShow = slidesToShow;
-		this.autoplay = autoplay;
-		this.transitionSpeed = transitionSpeed;
-		this.autoplaySpeed = autoplaySpeed;
-		this.adjustSlidesToShowBasedOnWindowWidthSize();
-		if (this.autoplay === true) {
-			this.startAutoplay();
+		this.isCanSlides = items.length > this.slidesToShow;
+		if (this.isCanSlides) {
+			this.currentSlide = this.slidesToShow;
+			this.slides = [...items.slice(-this.slidesToShow), ...items, ...items.slice(0, this.slidesToShow)]; //to handle infinite scrolling
+			this.autoplay = autoplay;
+			this.transitionSpeed = transitionSpeed;
+			this.autoplaySpeed = autoplaySpeed;
+			if (this.autoplay === true) {
+				this.startAutoplay();
+			}
+		} else {
+			this.slides = items;
 		}
 	}
 
