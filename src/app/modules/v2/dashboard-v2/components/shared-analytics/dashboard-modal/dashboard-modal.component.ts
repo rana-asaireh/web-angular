@@ -9,6 +9,7 @@ import { objectWithoutNullableDataV2 } from '@shared/utilities/object';
 import { JobPostListService } from 'src/app/modules/admin/man-power-plan/job-posts-list/job-post-list.service';
 import { yearMonthDay } from '@shared/utilities/dates';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
 	selector: 'hyr-dashboard-modal',
@@ -36,12 +37,33 @@ export class DashboardModalComponent implements OnInit {
 	@Input() isShowJobTitleInput = false;
 	@Input() defaultParams = {};
 	@Input() isRejectedOfferType = false;
+	@Input() isWithSortingInput = false;
 	formGroup = new FormGroup({});
 	searchInput!: DynamicInput;
 	jobTitle: DynamicInput | undefined;
 	params!: any;
 	modalSchema!: ModalWrapper;
-	constructor(public modal: NgbActiveModal, private jobListService: JobPostListService) {}
+	sortTypeInput: DynamicInput = {
+		type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
+		key: 'order',
+		label: '',
+		config: {
+			hideTopLabel: true,
+			isNgbRadio: true,
+			values: [
+				{ value: 'asc', label: this.translateService.instant('others.asc'), icon: 'ri-arrow-up-line' },
+				{ value: 'desc', label: this.translateService.instant('others.desc'), icon: 'ri-arrow-down-line' },
+			],
+			classes: 'h-lg',
+		},
+		validations: { exists: true },
+	};
+
+	constructor(
+		public modal: NgbActiveModal,
+		private jobListService: JobPostListService,
+		private translateService: TranslateService,
+	) {}
 
 	ngOnInit(): void {
 		this.modalSchema = {
@@ -99,6 +121,9 @@ export class DashboardModalComponent implements OnInit {
 			...(searchParams?.acceptance_date_to?.day && {
 				acceptance_date_to: yearMonthDay(searchParams.acceptance_date_to),
 			}),
+			...(searchParams?.order && {
+				order: searchParams?.order,
+			}),
 			...(this.formGroup.value.search &&
 				this.paramInput?.searchInput && {
 					[this.paramInput.searchInput]: this.formGroup.value.search,
@@ -116,6 +141,12 @@ export class DashboardModalComponent implements OnInit {
 		this.searchChanged.emit(this.formGroup.value.search || '');
 		this.searchButtonClicked.emit(searchParams);
 		this.generateParams(searchParams, isReset);
+	}
+
+	sortTypeChanged(): void {
+		const searchParams = objectWithoutNullableDataV2(this.formGroup.value);
+		this.generateParams(searchParams, false);
+		this.searchButtonClicked.emit(searchParams);
 	}
 
 	jobTitleList(event?: { data: { term: string; items: [string] } }): void {
