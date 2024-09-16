@@ -1,0 +1,11 @@
+
+{
+    "delegation_transactions": {
+        "delegation_transactions":"Delegation Transactions",
+		"Date_&_Time":"Date & Time",
+        "email_subject":"Email Subject",
+		"action":"Action",
+        "on_behalf_of":"on Behalf of",
+        "switching":"Switching to {{user_name}}'s Account. Please wait..."
+    }
+}

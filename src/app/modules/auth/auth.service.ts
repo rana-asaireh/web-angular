@@ -752,7 +752,15 @@ export class AuthService {
 			.toString('base64');
 	}
 
-	switchToUsersDelegations({ delegation_user }: { delegation_user?: string }): Observable<UserData> {
+	switchToUsersDelegations({
+		delegation_user,
+		redirect,
+		withDelay = false,
+	}: {
+		delegation_user?: string;
+		redirect?: string;
+		withDelay?: boolean;
+	}): Observable<UserData> {
 		return this.http
 			.post<UserData>(apiPaths.auth.switchToUsersDelegations, { ...(delegation_user && { delegation_user }) })
 			.pipe(
@@ -761,7 +769,15 @@ export class AuthService {
 					userData = this.prepareUserData(userData);
 					this.currentUserService.setUserData(userData, true);
 					this.currentUserService?.setToken(token);
-					location.replace(this.currentUserService.getUserDefaultPage());
+					const redirectPath = redirect ?? this.currentUserService.getUserDefaultPage();
+					if (withDelay) {
+						setTimeout(() => {
+							location.replace(redirectPath);
+						}, 1500);
+					} else {
+						location.replace(redirectPath);
+					}
+
 					return { user: userData.user, token };
 				}),
 			);

@@ -1,0 +1,10 @@
+{
+    "delegation_transactions": {
+        "delegation_transactions":"حركات التفويض",
+        "Date_&_Time": "التاريخ والوقت",
+        "email_subject":"موضوع البريد الإلكتروني",
+		"action":"إجراء",
+        "on_behalf_of":"نيابة عن",
+        "switching":"جار التبديل إلى حساب {{user_name}}. يرجى الانتظار..."
+    }
+}

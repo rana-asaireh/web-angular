@@ -316,7 +316,7 @@ export class MainNavMenuService {
 			},
 			{
 				section: 'delegationTransactions',
-				title: 'others.delegation_transactions',
+				title: 'delegation_transactions.delegation_transactions',
 				id: '18',
 				icon: 'ri-organization-chart',
 				children: [],

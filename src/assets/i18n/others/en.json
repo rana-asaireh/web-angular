@@ -225,7 +225,6 @@
         ",": ",",
         "end_date":"End Date",
         "start_date":"Start Date",
-        "users_delegations":"Users Delegations",
-        "delegation_transactions":"Delegation Transactions"
+        "users_delegations":"Users Delegations"
     }
 }

@@ -1,38 +1,59 @@
-<div class="table-responsive text-left">
+<div class="text-left">
 	<hyr-page-header-wrapper [canShowFilter]="false" [canShowSearch]="true" [searchInputValue]="searchInputValue">
 	</hyr-page-header-wrapper>
-
-	<table class="w-100 table-container mt-4">
-		<tr>
-			<th
-				scope="col"
-				class="heading-color table-header-item text-capitalize"
-				*ngFor="let tableHeader of tableHeaders"
-			>
-				<div class="width-max-content">
-					{{ 'audit_log.' + tableHeader | translate }}
-				</div>
-			</th>
-		</tr>
-		<tbody>
-			<tr *ngFor="let delegationTransactionItem of delegationTransactionsList" class="table-row">
-				<td
-					class="text-color fs-16 table-truncate-cell-lg"
-					[title]="
-						delegationTransactionItem.date
-							? (delegationTransactionItem.date | localizedDate: 'd MMMM, y  h:mm a')
-							: ''
-					"
+	<div class="table-responsive">
+		<table class="w-100 table-container mt-4">
+			<tr>
+				<th
+					scope="col"
+					class="heading-color table-header-item text-capitalize"
+					*ngFor="let tableHeader of tableHeaders"
 				>
-					<hyr-date [date]="delegationTransactionItem.date"></hyr-date>
-				</td>
-				<td class="text-color fs-16 table-truncate-cell-lg" [title]="delegationTransactionItem.name">
-					{{ delegationTransactionItem.name }}
-				</td>
-				<td width="50">
-					<hyr-button label="man_power_plan.action" type="btn-outline-primary" size="btn-md"></hyr-button>
-				</td>
+					<div class="width-max-content">
+						{{ 'delegation_transactions.' + tableHeader | translate }}
+					</div>
+				</th>
 			</tr>
-		</tbody>
-	</table>
+			<tbody>
+				<tr *ngFor="let delegationTransactionItem of delegationTransactionsList" class="table-row">
+					<td class="text-color fs-16 table-truncate-cell-lg">
+						<hyr-date
+							[title]="
+								delegationTransactionItem.date
+									? (delegationTransactionItem.date | localizedDate: 'd MMMM, y  h:mm a')
+									: ''
+							"
+							[date]="delegationTransactionItem.date"
+						></hyr-date>
+					</td>
+					<td class="text-color fs-16 table-truncate-cell-lg">
+						<span [title]="delegationTransactionItem.name">
+							{{ delegationTransactionItem.name }}
+						</span>
+					</td>
+					<td class="text-color fs-16 table-truncate-cell-lg">
+						<span [title]="delegationTransactionItem.name">
+							{{ delegationTransactionItem.name }}
+						</span>
+					</td>
+					<td width="50">
+						<hyr-button
+							label="delegation_transactions.action"
+							type="btn-outline-primary"
+							size="btn-md"
+						></hyr-button>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+
+	<!-- *ngIf="delegationTransactionsList?.docs?.length && !isLoading" -->
+	<hyr-pagination
+		(valueChange)="changePage($event)"
+		[page]="paginationService.pagination.page"
+		[collectionSize]="paginationService.pagination.collectionSize"
+		[pageSize]="paginationService.pagination.pageSize"
+		class="mt-1 d-flex align-items-end justify-content-end flex-fill text-capitalize"
+	></hyr-pagination>
 </div>

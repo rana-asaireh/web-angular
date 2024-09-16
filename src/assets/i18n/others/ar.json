@@ -218,7 +218,6 @@
         ",": "،",
         "start_date":"تاريخ البداية",
         "end_date":"تاريخ النهاية",
-        "users_delegations":"المستخدمون المفوضون",
-        "delegation_transactions":"Delegation Transactions"
+        "users_delegations":"المستخدمون المفوضون"
     }
 }

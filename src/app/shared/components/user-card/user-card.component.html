@@ -128,7 +128,7 @@
 			websiteSettings?.delegation_feature &&
 			user?.delegated_users?.length
 		"
-		class="border-bottom"
+		class="border-bottom text-left"
 		(click)="isShowDelegatedUsersSection = !isShowDelegatedUsersSection"
 	>
 		<div class="users-delegations-item">
@@ -146,7 +146,7 @@
 		<div class="d-flex flex-column w-100 px-2 pb-3" *ngIf="isShowDelegatedUsersSection">
 			<p
 				*ngIf="user?.on_behalf"
-				class="m-0 cursor-pointer dropdown-item py-2 text-truncate fs-15"
+				class="m-0 cursor-pointer dropdown-item py-2 text-truncate fs-15 text-color"
 				(click)="switchToUsersDelegations({})"
 			>
 				{{ 'others.back_to_my_account' | translate }}
@@ -154,7 +154,7 @@
 			<ng-container *ngFor="let delegationUser of user?.delegated_users">
 				<p
 					*ngIf="delegationUser.user._id !== user?.on_behalf?._id"
-					class="m-0 cursor-pointer dropdown-item py-2 text-truncate fs-15"
+					class="m-0 cursor-pointer dropdown-item py-2 text-truncate fs-15 text-color"
 					(click)="switchToUsersDelegations({ delegationUserId: delegationUser?.user?._id || '' })"
 				>
 					{{ delegationUser.user | fullName }}

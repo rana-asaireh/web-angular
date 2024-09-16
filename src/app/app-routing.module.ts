@@ -27,6 +27,7 @@ import { IsNotSiteManagerSystemGuard } from './app-guards/not-siteManager-system
 import { IsDefaultSystemGuard } from './app-guards/Is-default-system-guard/Is-default-system-guard.guard';
 import { KabiPioneersCampaignComponent } from '@v2/static-pages/kabi-pioneers-campaign/kabi-pioneers-campaign.component';
 import { KabiGdpProgramComponent } from '@v2/static-pages/kabi-gdp-program/kabi-gdp-program.component';
+import { DelegationFeatureGuard } from './app-guards/delegation.guard';
 
 const routes: Routes = [
 	{
@@ -240,7 +241,7 @@ const routes: Routes = [
 					import('./modules/v2/delegation-transactions/delegation-transactions.module').then(
 						m => m.DelegationTransactionsModule,
 					),
-				canActivate: [IsNotEmployerSystemGuard],
+				canActivate: [DelegationFeatureGuard],
 			},
 
 			{

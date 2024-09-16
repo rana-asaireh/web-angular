@@ -1,3 +1,4 @@
+import { Admin } from './admin.model';
 import { PaginatedResponse } from './paginated.model';
 
 export interface Notification {
@@ -6,6 +7,7 @@ export interface Notification {
 	notification_content: string;
 	seen: boolean;
 	created_at: Date;
+	on_belhalf: Admin;
 }
 
 export interface NotificationsList extends PaginatedResponse {
