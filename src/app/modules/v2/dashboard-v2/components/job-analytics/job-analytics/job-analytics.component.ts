@@ -565,7 +565,7 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 
 	initApplications(): void {
 		this.modal.componentInstance.path = apiPaths.dashboard.exportApplicationsDetailsToExcel;
-		this.modal.componentInstance.paramInput = { internal: true, searchInput: 'email' };
+		this.modal.componentInstance.paramInput = { internal: true, searchInput: 'term' };
 		this.modal.componentInstance.dashboardFilterQueryString = this.route.snapshot.queryParams;
 		this.loadApplications({ params: { internal: true } });
 		this.modal.componentInstance.pageChanged.subscribe((event: [number, string]) => {
@@ -963,7 +963,7 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 		this.modal = this.dashboardV2Service.openJobApplicationsModal(stage?.value?.buckets[0]?.key as string);
 		this.modal.componentInstance.dashboardFilterQueryString = this.route.snapshot.queryParams;
 		this.modal.componentInstance.path = apiPaths.dashboard.exportApplicationsDetailsToExcel;
-		this.modal.componentInstance.paramInput = { stage: stage.key as string, searchInput: 'email' };
+		this.modal.componentInstance.paramInput = { stage: stage.key as string, searchInput: 'term' };
 		this.modal.componentInstance.pagination = this.pagination;
 		this.modal.componentInstance.defaultParams = { ...this.sectionsParams.currentHiringStatusParams };
 		this.loadApplications({ params: { stage: stage.key as string }, withCurrentHiringStatusParams: true });
