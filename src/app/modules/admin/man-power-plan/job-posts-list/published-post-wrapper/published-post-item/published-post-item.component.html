@@ -116,6 +116,17 @@
 							<hyr-name-container background="bg-info-5" [names]="agencies"></hyr-name-container>
 						</div>
 					</div>
+					<div class="text-left mt-3" *ngIf="jobPostingServices?.length">
+						<div class="text-capitalize font-weight-bold fs-16 mt-3 mb-2">
+							{{ 'man_power_plan.shared_with' | translate }}
+						</div>
+						<div class="d-flex flex-wrap row-gap-1">
+							<hyr-name-container
+								background="bg-success-100"
+								[names]="jobPostingServices"
+							></hyr-name-container>
+						</div>
+					</div>
 				</div>
 			</div>
 
