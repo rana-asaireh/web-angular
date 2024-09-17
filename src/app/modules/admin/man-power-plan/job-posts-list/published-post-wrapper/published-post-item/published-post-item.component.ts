@@ -24,7 +24,7 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() websiteSettings!: WebsiteSettings;
 	@Output() deleteJobPostItem: EventEmitter<JobPost> = new EventEmitter();
-	@Output() reloadJobPost: EventEmitter<JobPost> = new EventEmitter();
+	@Output() loadPublishedPosts: EventEmitter<JobPost> = new EventEmitter();
 	@ViewChild('expiryDateModal') expiryDateModal: any;
 	status!: Status;
 	id = '';
@@ -131,7 +131,16 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 		}
 	}
 
-	clickedAction(result: { action: string; jobPost?: JobPost; requestJob?: boolean }): void {
+	clickedAction(result: {
+		action: string;
+		jobPost?: JobPost;
+		requestJob?: boolean;
+		isReloadListOnSuccess?: boolean;
+	}): void {
+		if (result.isReloadListOnSuccess) {
+			this.loadPublishedPosts.emit();
+			return;
+		}
 		if (result?.action === INPUT_ACTION.UPDATE) {
 			this.loadJobPost();
 		}

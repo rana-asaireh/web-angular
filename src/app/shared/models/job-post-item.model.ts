@@ -139,6 +139,7 @@ export interface JobPost {
 		status: StatusHistory;
 		site_manager: User;
 	};
+	is_pinned?: boolean;
 }
 
 export interface SuggestedBy {
