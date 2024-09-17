@@ -24,7 +24,7 @@ export class DefaultParamsInterceptor implements HttpInterceptor {
 		if (!containsLangParam) {
 			defaultParams.lang = this.currentUserService.getCurrentLanguage().toUpperCase();
 		}
-		const publicActionId = this.activatedRoute.snapshot.queryParams.action;
+		const publicActionId = this.activatedRoute.snapshot.queryParams?.action;
 		if (publicActionId) {
 			defaultParams.public_action_id = publicActionId;
 		}

@@ -8,6 +8,7 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 })
 export class DelegationFeatureGuard implements CanActivate {
 	constructor(private websiteSettingsService: WebsiteSettingsService) {}
+
 	canActivate(): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
 		return this.websiteSettingsService.getWebsiteSettings()?.delegation_feature;
 	}

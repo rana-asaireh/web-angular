@@ -224,7 +224,6 @@
         "name_in_AR":"Name in Arabic",
         ",": ",",
         "end_date":"End Date",
-        "start_date":"Start Date",
-        "users_delegations":"Users Delegations"
+        "start_date":"Start Date"
     }
 }

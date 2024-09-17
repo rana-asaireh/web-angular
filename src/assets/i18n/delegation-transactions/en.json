@@ -6,6 +6,7 @@
         "email_subject":"Email Subject",
 		"action":"Action",
         "on_behalf_of":"on Behalf of",
-        "switching":"Switching to {{user_name}}'s Account. Please wait..."
+        "switching":"Switching to {{user_name}}'s Account. Please wait...",
+        "users_delegations":"Users Delegations"
     }
 }

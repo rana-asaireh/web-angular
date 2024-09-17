@@ -10,7 +10,7 @@ import { PublicAllJobsComponent } from './public-all-jobs/public-all-jobs.compon
 import { SwitchUserComponent } from './switch-user/switch-user.component';
 import { switchUserGuard } from './guards/switch-user.guard';
 import { AuthenticatedGuard } from 'src/app/guards/authenticated.guard';
-import { DelegationFeatureGuard } from 'src/app/app-guards/delegation.guard';
+import { DelegationFeatureGuard } from 'src/app/app-guards/delegation-feature.guard';
 const routes: Routes = [
 	{ path: '', component: PublicAllJobsComponent },
 	{ path: 'details/:id', component: JobDetailsComponent },

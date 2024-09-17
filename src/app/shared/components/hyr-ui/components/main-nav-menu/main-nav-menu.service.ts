@@ -314,6 +314,7 @@ export class MainNavMenuService {
 					(this.currentUserService.hasPermission(ADMIN_ROLES.EMPLOYERS_LIST) ||
 						this.currentUserService.hasPermission(ADMIN_ROLES.EMPLOYERS_JOBS_LIST)),
 			},
+			// TODO:Delegation Transactions
 			{
 				section: 'delegationTransactions',
 				title: 'delegation_transactions.delegation_transactions',
@@ -323,6 +324,7 @@ export class MainNavMenuService {
 				link: '/admin/delegation-transactions',
 				userType: USER_TYPES.ADMIN,
 				hasPermission:
+					false &&
 					websiteSettings.delegation_feature &&
 					![USER_TYPES.SYSTEM, USER_TYPES.JOB_SEEKER].some(userType => userType === this.userData?.type) &&
 					!!this.userData?.delegated_users?.length,

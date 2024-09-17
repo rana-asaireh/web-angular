@@ -15,7 +15,5 @@
 			{{ onBehalf | fullName }}
 		</span>
 	</ng-container>
-	<ng-container *ngIf="status === 2">
-		<span class="text-warning ml-1">{{ 'others.pending' | translate }} </span>
-	</ng-container>
+	<span *ngIf="status === 2" class="text-warning ml-1">{{ 'others.pending' | translate }} </span>
 </span>

@@ -7,6 +7,7 @@ import { PaginationService } from '@shared/components/hyr-ui/components/paginati
 	styleUrls: ['./delegation-transactions-list.component.scss'],
 })
 export class DelegationTransactionsListComponent implements OnInit {
+	// TODO:delegation transactions
 	tableHeaders = ['Date_&_Time', 'on_behalf_of', 'email_subject', 'action'];
 	delegationTransactionsList = [
 		{ date: '', name: 'name', action: '' },
@@ -15,14 +16,16 @@ export class DelegationTransactionsListComponent implements OnInit {
 		{ date: '', name: 'name', action: '' },
 	];
 	searchInputValue = '';
-	constructor(public paginationService: PaginationService) {}
 	isLoading = true;
+
+	constructor(public paginationService: PaginationService) {}
+
 	ngOnInit(): void {
 		this.getDelegationTransactionsList();
 	}
 
 	getDelegationTransactionsList(): void {
-		// this.auditLogService
+		// this.delegationTransactionsService
 		// 	.getDelegationTransactionsList({
 		// 		page: this.paginationService.pagination.page,
 		// 		query: this.searchInputValue,

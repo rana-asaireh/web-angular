@@ -17,13 +17,8 @@
 			>
 				<span class="d-flex align-items-center">
 					<i class="ri-close-circle-fill fs-18 text-danger pr-1"></i>
-					<span class="font-weight-bold text-danger">
-						<hyr-approval-status
-							[status]="-1"
-							[approver]="approver?.by"
-							[onBehalf]="approver?.on_behalf"
-						></hyr-approval-status>
-					</span>
+					<hyr-approval-status [status]="-1" [approver]="approver?.by" [onBehalf]="approver?.on_behalf">
+					</hyr-approval-status>
 				</span>
 				<span
 					*ngIf="approver.reason"
@@ -39,13 +34,8 @@
 			>
 				<span class="d-flex align-items-center">
 					<i class="ri-checkbox-circle-fill fs-18 text-success pr-1"></i>
-					<span class="font-weight-bold">
-						<hyr-approval-status
-							[status]="1"
-							[approver]="approver?.by"
-							[onBehalf]="approver?.on_behalf"
-						></hyr-approval-status>
-					</span>
+					<hyr-approval-status [status]="1" [approver]="approver?.by" [onBehalf]="approver?.on_behalf">
+					</hyr-approval-status>
 				</span>
 				<span
 					*ngIf="approver.reason"
