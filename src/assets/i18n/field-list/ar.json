@@ -1,5 +1,6 @@
 {
     "fields_list": {
+        "Stage_Name":"اسم المرحلة",
         "acceptance_date_from":"تاريخ القبول من",
         "acceptance_date_to":"تاريخ القبول إلى",
         "start_date_certificate": "تاريخ البدء",

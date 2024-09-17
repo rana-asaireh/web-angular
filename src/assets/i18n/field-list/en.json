@@ -1,5 +1,6 @@
 {
     "fields_list": {
+        "Stage_Name":"Stage Name",
         "acceptance_date_from":"Acceptance date from",
         "acceptance_date_to":"Acceptance date to",
         "start_date_certificate": "Start Date",
