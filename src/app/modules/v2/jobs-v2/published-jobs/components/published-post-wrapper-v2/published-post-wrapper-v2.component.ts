@@ -29,7 +29,6 @@ export class PublishedPostWrapperV2Component implements OnInit {
 	withDynamicFilter = false;
 	jobsPublishedSchema = [...jobsPublishedSchema];
 	searchInputValue = '';
-	isLoading = true;
 
 	constructor(
 		private jobPostListService: JobPostListService,
@@ -54,7 +53,6 @@ export class PublishedPostWrapperV2Component implements OnInit {
 	}
 
 	loadPublishedPosts(params = []): void {
-		this.isLoading = true;
 		this.jobSeekerJobsService
 			.getPublicJobsList({
 				page: this.paginationService.pagination.page,
@@ -63,27 +61,21 @@ export class PublishedPostWrapperV2Component implements OnInit {
 				activity_status: JOB_POST_GENERAL.PUBLISHED,
 				sort: JOB_POST_GENERAL.CREATED_AT,
 			})
-			.subscribe(
-				data => {
-					this.searchData = data;
-					this.filtersV2Service.allAggregations = data?.all_aggregations;
-					this.jobPostsList = this.filtersV2Service.formatElasticHits(data.hits);
-					this.postCount = data?.hits?.total?.value;
-					this.paginationService.setPagination(
-						this.paginationService.pagination?.page,
-						data?.hits?.total?.value,
-						this.paginationService.pagination.pageSize,
-					);
-					this.isLoading = false;
-					if (this.activatedRoute?.snapshot?.queryParams?.scrollTop) {
-						scrollTo();
-						this.filtersV2Service.deleteQueryParamWithRemoveFromBrowserHistory('scrollTop');
-					}
-				},
-				() => {
-					this.isLoading = false;
-				},
-			);
+			.subscribe(data => {
+				this.searchData = data;
+				this.filtersV2Service.allAggregations = data?.all_aggregations;
+				this.jobPostsList = this.filtersV2Service.formatElasticHits(data.hits);
+				this.postCount = data?.hits?.total?.value;
+				this.paginationService.setPagination(
+					this.paginationService.pagination?.page,
+					data?.hits?.total?.value,
+					this.paginationService.pagination.pageSize,
+				);
+				if (this.activatedRoute?.snapshot?.queryParams?.scrollTop) {
+					scrollTo();
+					this.filtersV2Service.deleteQueryParamWithRemoveFromBrowserHistory('scrollTop');
+				}
+			});
 	}
 
 	reset(): void {
