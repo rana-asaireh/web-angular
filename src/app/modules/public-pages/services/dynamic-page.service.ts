@@ -7,11 +7,12 @@ import { HttpClient } from '@angular/common/http';
 import * as Excel from 'exceljs';
 import { CRUD, DynamicExcelData, ExcelRowData } from '@shared/models/excel.model';
 import { FilesService } from '@shared/services/files.service';
+import { DynamicPage } from '@shared/models/landing-page.model';
 
 @Injectable({
 	providedIn: 'root',
 })
-export class LandingService {
+export class DynamicPageService {
 	constructor(
 		public translate: TranslateService,
 		private http: HttpClient,
@@ -26,10 +27,18 @@ export class LandingService {
 		);
 	}
 
-	updateLandingPage(template: string): Observable<any> {
-		return this.http.put(apiPaths.landing.update, {
+	updateLandingPage({ template, name }: { template: string; name: string }): Observable<any> {
+		return this.http.put(apiPaths.dynamicPages.getDynamicPage.replace('{name}', name), {
 			template,
 		});
+	}
+
+	getDynamicPages(): Observable<DynamicPage[]> {
+		return this.http.get<DynamicPage[]>(`${apiPaths.landing.getActiveLanding}`);
+	}
+
+	getDynamicPage({ name }: { name: string }): Observable<DynamicPage> {
+		return this.http.get<DynamicPage>(`${apiPaths.dynamicPages.getDynamicPage.replace('{name}', name)}`);
 	}
 
 	validateTranslationFile(file: File): Observable<boolean> {

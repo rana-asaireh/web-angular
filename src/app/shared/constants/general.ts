@@ -316,3 +316,9 @@ export const FIELD_CUSTOMIZATION_TYPES: {
 	'my-job': 'my_job',
 	cv: 'upload_cv',
 };
+
+export const PUBLIC_DYNAMIC_PAGES = {
+	LANDING_PAGE: 'landing-page',
+	TERMS_AND_CONDITIONS: 'terms-and-conditions',
+	PRIVACY_POLICY: 'privacy-policy',
+};

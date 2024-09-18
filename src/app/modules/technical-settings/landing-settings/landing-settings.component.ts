@@ -1,6 +1,6 @@
 import { AfterViewInit, Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { LandingService } from '../../landing-page/services/landing.service';
+import { DynamicPageService } from '../../public-pages/services/dynamic-page.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import * as ace from 'ace-builds';
@@ -10,6 +10,7 @@ import { FileUpload } from '@shared/components/form-inputs/components/file-uploa
 import { EXCEL_EXTENSIONS } from '@shared/constants/inputs';
 import { Observable } from 'rxjs';
 import { environment } from '../../../../environments/environment.prod';
+import { DynamicPage } from '@shared/models/landing-page.model';
 
 @Component({
 	selector: 'hyr-landing-settings',
@@ -26,15 +27,25 @@ export class LandingSettingsComponent implements OnInit, AfterViewInit {
 	isStyleCollapsed = false;
 	isJavascriptCollapsed = false;
 	bulkTranslations!: FileUpload;
+	selectedPageContent = 'landing-page';
+	dynamicPages: DynamicPage[] = [];
+	isLoading = false;
 
 	constructor(
-		private landingService: LandingService,
+		private dynamicPageService: DynamicPageService,
 		private translateService: TranslateService,
 		private toastService: ToastService,
 	) {}
 
 	ngOnInit(): void {
 		this.initForm();
+	}
+
+	changeDynamicPageContent(pageName: string): void {
+		this.selectedPageContent = pageName;
+		const currentPage = this.dynamicPages.find(page => page.name === pageName);
+		if (currentPage) {
+		}
 	}
 
 	initForm(): void {
@@ -52,7 +63,7 @@ export class LandingSettingsComponent implements OnInit, AfterViewInit {
 				block: true,
 				fileUploadBtnIcon: 'ri-file-upload-fill',
 				customValidator: (file: File): Observable<boolean> => {
-					return this.landingService.validateTranslationFile(file);
+					return this.dynamicPageService.validateTranslationFile(file);
 				},
 			},
 		});
@@ -76,21 +87,27 @@ export class LandingSettingsComponent implements OnInit, AfterViewInit {
 				editor.session.setMode('ace/mode/html');
 			});
 
-			this.landingService.getActiveLanding().subscribe((data: any) => {
+			this.dynamicPageService.getActiveLanding().subscribe((data: any) => {
 				// fetch code and fill style , html , javascript in their editors
-				this.htmlEditorContent.session.setValue(data.replace(new RegExp('<script[\\d\\D]*?/script>', 'g'), ''));
-				this.javascriptEditorContent.session.setValue(
-					data.includes('<script>')
-						? `<script>${data.split('<script>').pop().split('</script>')[0]}</script>`
-						: '<script></script>',
-				);
+				this.setEditorData(data);
 			});
 		}
 	}
 
+	setEditorData({ template }: { template: string }): void {
+		this.javascriptEditorContent.session.setValue(
+			template.includes('<script>')
+				? `<script>${template.split('<script>')?.pop()?.split('</script>')[0]}</script>`
+				: '<script></script>',
+		);
+	}
+
 	formSubmitted(): void {
-		this.landingService
-			.updateLandingPage(this.htmlEditorContent.getValue() + this.javascriptEditorContent.getValue())
+		this.dynamicPageService
+			.updateLandingPage({
+				name: this.selectedPageContent,
+				template: this.htmlEditorContent.getValue() + this.javascriptEditorContent.getValue(),
+			})
 			.subscribe(() => {
 				this.toastService.show(
 					this.translateService.instant('technical_settings.landing_page_updated_successfully'),
