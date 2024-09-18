@@ -338,6 +338,8 @@
         "no_items_available_for_export_at_the_moment": "لا توجد عناصر متاحة للتصدير في الوقت الراهن",
         "language_v1": "اللغة",
         "pin":"تثبيت",
-        "unpin":"إلغاء التثبيت"
+        "unpin":"إلغاء التثبيت",
+        "job_pinned_successfully": "تم تثبيت الوظيفة بنجاح",
+        "job_unpinned_successfully": "تم إلغاء تثبيت الوظيفة بنجاح"
     }
 }

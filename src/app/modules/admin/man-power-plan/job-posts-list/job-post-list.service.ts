@@ -32,6 +32,7 @@ export class JobPostListService {
 			confirmationLabel: 'man_power_plan.pin_job_post_confirmation',
 			icon: 'ri-pushpin-line',
 			isReloadListOnSuccess: true,
+			toastMessage: 'man_power_plan.job_pinned_successfully',
 		},
 		{
 			key: JOB_POST_ITEM_ACTIONS.UNPIN,
@@ -40,6 +41,7 @@ export class JobPostListService {
 			confirmationLabel: 'man_power_plan.unpin_job_post_confirmation',
 			icon: 'ri-unpin-line',
 			isReloadListOnSuccess: true,
+			toastMessage: 'man_power_plan.job_unpinned_successfully',
 		},
 		{
 			key: JOB_POST_ITEM_ACTIONS.GENERATE_REPORT,

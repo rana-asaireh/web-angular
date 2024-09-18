@@ -391,6 +391,8 @@
         "select_exportable_fields": "Select Exportable Fields",
         "no_items_available_for_export_at_the_moment": "No items available for export at the moment",
         "pin":"pin",
-        "unpin":"unpin"
+        "unpin":"unpin",
+        "job_pinned_successfully": "Job Post was  Pinned Successfully",
+        "job_unpinned_successfully": "Job Post was  Unpinned Successfully"
     }
 }

@@ -199,6 +199,7 @@ export class JobActionsComponent implements OnInit {
 		data?: string,
 		params?: { send_email: boolean; move_to_unsuccessful_stage: boolean },
 		isReloadListOnSuccess?: boolean,
+		toastMessage?: string,
 	): void {
 		let body = {};
 		if (action === JOB_POST_ITEM_ACTIONS.REJECT_JOB) {
@@ -220,7 +221,7 @@ export class JobActionsComponent implements OnInit {
 			if (!isReloadListOnSuccess) {
 				this.init();
 			}
-			this.toastService.show(this.translate.instant('man_power_plan.success'), {
+			this.toastService.show(this.translate.instant(toastMessage || 'man_power_plan.success'), {
 				classname: 'bg-success text-light',
 			});
 		});
@@ -328,7 +329,13 @@ export class JobActionsComponent implements OnInit {
 		modalReference.result
 			.then(() => {
 				// perform action on job
-				this.performActionOnJob(action.key, undefined, undefined, action.isReloadListOnSuccess);
+				this.performActionOnJob(
+					action.key,
+					undefined,
+					undefined,
+					action.isReloadListOnSuccess,
+					action.toastMessage,
+				);
 			})
 			.catch(() => {});
 	}
