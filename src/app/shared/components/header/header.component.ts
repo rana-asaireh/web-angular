@@ -56,7 +56,13 @@ export class HeaderComponent implements OnInit {
 		this.initializeSwitch();
 		this.initializeNavigationListener();
 		this.checkIfLoginPageOrSignupPage(this.router.url);
-		this.onBehalfUser = this.currentUserService.getUserData().user.on_behalf;
+		if (this.isAuthenticated) {
+			this.getOnBehalfUser();
+		}
+	}
+
+	getOnBehalfUser(): void {
+		this.onBehalfUser = this.currentUserService.getUserData()?.user?.on_behalf;
 	}
 
 	notificationPanelShown(value: boolean): void {

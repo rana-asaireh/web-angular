@@ -65,11 +65,17 @@ export class AppComponent implements OnInit {
 			if (!cachedCountryCode) {
 				this.checkCountryCodeFromCookies();
 			}
-			if (settings.token_refresh_enabled && this.currentUserService.isCurrentUserLoggedIn()) {
+			const isHandleTokenFefresh =
+				settings.token_refresh_enabled && this.currentUserService.isCurrentUserLoggedIn();
+			if (isHandleTokenFefresh) {
 				localStorage.setItem('lastActivityTime', JSON.stringify(new Date().getTime()));
 				this.inactivityService.clickListening(settings.token_expiry_time);
-				this.inactivityService.tabChangeRevalidation(settings.token_expiry_time);
 			}
+
+			this.inactivityService.tabChangeRevalidation({
+				expirdTokenTime: settings.token_expiry_time,
+				isHandleTokenFefresh,
+			});
 			this.readLanguageFromUrl();
 			this.router.initialNavigation();
 		});

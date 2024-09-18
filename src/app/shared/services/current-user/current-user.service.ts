@@ -45,6 +45,7 @@ export class CurrentUserService {
 	defaultLanguage = '';
 	websiteSettings!: WebsiteSettings;
 	hostname = window.location.hostname;
+	previousUserDataSetId?: number;
 
 	constructor(
 		private localStorageService: LocalStorageService,
@@ -52,7 +53,9 @@ export class CurrentUserService {
 		private http: HttpClient,
 		private dictionaryLanguagesService: DictionaryLanguagesService,
 		private gtmService: GoogleTagManagerService,
-	) {}
+	) {
+		this.previousUserDataSetId = this.getUserData()?.userDataSetId;
+	}
 
 	switchPreferredLanguage(lang: string): void {
 		this.dictionaryLanguagesService.setPreferredDictionaryLanguage(lang).subscribe(() => {
@@ -213,7 +216,14 @@ export class CurrentUserService {
 	 */
 	setUserData(userData: any, rememberUser: boolean | string): void {
 		this.clearUserDataAndSessionFromLocalStorage();
-
+		const random = Math.random();
+		if (!this.previousUserDataSetId) {
+			this.previousUserDataSetId = random;
+			userData.userDataSetId = random;
+		} else {
+			this.previousUserDataSetId = userData.previousUserDataSetId;
+			this.previousUserDataSetId = random;
+		}
 		if (rememberUser) {
 			this.localStorageService.setLocalStorageItem('user', JSON.stringify(userData));
 			this.updatedCurrentUser(JSON.parse(localStorage.getItem('user') as any));

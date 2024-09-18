@@ -7,7 +7,7 @@ export interface Notification {
 	notification_content: string;
 	seen: boolean;
 	created_at: Date;
-	on_belhalf: Admin;
+	on_behalf: Admin;
 }
 
 export interface NotificationsList extends PaginatedResponse {

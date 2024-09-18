@@ -634,11 +634,15 @@ export class AuthService {
 		this.translateService = this.injector.get(TranslateService);
 		const routeToRedirect = this.localStorageService.getSessionStorageItem('routeToRedirect');
 		this.websiteSettingsService.loadWebsiteSettings().subscribe((websiteSettings: WebsiteSettings) => {
-			if (websiteSettings.token_refresh_enabled) {
+			const isHandleTokenFefresh = websiteSettings.token_refresh_enabled;
+			if (isHandleTokenFefresh) {
 				localStorage.setItem('lastActivityTime', JSON.stringify(new Date().getTime()));
 				this.inactivityService.clickListening(websiteSettings.token_expiry_time);
-				this.inactivityService.tabChangeRevalidation(websiteSettings.token_expiry_time);
 			}
+			this.inactivityService.tabChangeRevalidation({
+				expirdTokenTime: websiteSettings.token_expiry_time,
+				isHandleTokenFefresh,
+			});
 			this.showLoginSuccessMessage();
 			if (returnUrl) {
 				this.router.navigate([returnUrl]).then(

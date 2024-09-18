@@ -18,11 +18,26 @@ export class InactivityService {
 		});
 	}
 
-	tabChangeRevalidation(ExpirdTokenTime: number) {
+	tabChangeRevalidation({
+		expirdTokenTime,
+		isHandleTokenFefresh,
+	}: {
+		isHandleTokenFefresh: boolean;
+		expirdTokenTime: number;
+	}) {
 		const documentClickObservable = fromEvent(window, 'visibilitychange');
 		this.documentVisibilityChangeSubscription = documentClickObservable.subscribe(() => {
-			this.validateUserLastActivity(ExpirdTokenTime);
+			this.handleUserDataWhenChanged();
+			if (isHandleTokenFefresh) {
+				this.validateUserLastActivity(expirdTokenTime);
+			}
 		});
+	}
+
+	handleUserDataWhenChanged(): void {
+		if (this.currentUserService.previousUserDataSetId !== this.currentUserService.getUserData()?.userDataSetId) {
+			location.replace(this.currentUserService.getUserDefaultPage());
+		}
 	}
 
 	validateUserLastActivity(ExpirdTokenTime: number) {

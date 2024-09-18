@@ -127,6 +127,7 @@ export interface RouteParams {
 export interface UserData {
 	user: User;
 	token: string;
+	userDataSetId?: number;
 }
 
 export interface EncryptedUserData {
