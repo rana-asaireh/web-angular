@@ -53,7 +53,7 @@ export class SubmitSalaryBenefitsFormComponent implements OnInit {
 	percentage: InputBase<string> = new TextBox({
 		key: 'percentage',
 		label: 'settings.offer_settings.percentage_100',
-		placeholder: 'others.enter',
+		placeholder: 'others.enter_v2',
 		type: 'number',
 		validation: {
 			required: true,
@@ -64,7 +64,7 @@ export class SubmitSalaryBenefitsFormComponent implements OnInit {
 	amount: InputBase<string> = new TextBox({
 		key: 'amount',
 		label: 'settings.offer_settings.amount',
-		placeholder: 'others.enter',
+		placeholder: 'others.enter_v2',
 		type: 'number',
 		validation: {
 			required: true,
@@ -73,7 +73,7 @@ export class SubmitSalaryBenefitsFormComponent implements OnInit {
 	formula: InputBase<string> = new TextArea({
 		key: 'formula',
 		label: 'settings.offer_settings.formula',
-		placeholder: 'others.enter',
+		placeholder: 'others.enter_v2',
 		type: 'text',
 		validation: {
 			required: true,

@@ -36,7 +36,7 @@ export class SubmitAgencyModalComponent implements OnInit {
 		key: 'name',
 		value: '',
 		label: 'agency.agency_name',
-		placeholder: 'agency.enter',
+		placeholder: 'others.enter_v2',
 		validation: {
 			required: true,
 		},
@@ -45,7 +45,7 @@ export class SubmitAgencyModalComponent implements OnInit {
 		key: 'first_name',
 		value: '',
 		label: 'agency.first_name',
-		placeholder: 'agency.enter',
+		placeholder: 'others.enter_v2',
 		validation: {
 			required: true,
 		},
@@ -54,7 +54,7 @@ export class SubmitAgencyModalComponent implements OnInit {
 		key: 'last_name',
 		value: '',
 		label: 'job_seeker.last_name',
-		placeholder: 'job_seeker.enter',
+		placeholder: 'others.enter_v2',
 		validation: {
 			required: true,
 		},
@@ -63,7 +63,7 @@ export class SubmitAgencyModalComponent implements OnInit {
 		key: 'email',
 		type: 'email',
 		label: 'others.input.label.email',
-		placeholder: 'job_seeker.enter',
+		placeholder: 'others.enter_v2',
 		config: {
 			hideTopLabel: false,
 		},
