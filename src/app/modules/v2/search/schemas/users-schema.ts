@@ -1,7 +1,6 @@
-import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { INPUT_BUILDER_TYPES, SEARCH_BAR_FILTER_OPTIONS_V2 } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
-import { SEARCH_BAR_FILTER_OPTIONS } from '@shared/constants/inputs';
 
 export const usersSchema: FiltersSchema[] = [
 	{
@@ -46,11 +45,12 @@ export const usersSchema: FiltersSchema[] = [
 				config: {
 					hideTopLabel: true,
 					isFilterField: true,
+					translationsPrefix: 'others',
 				},
 				key: 'status',
 				label: 'status',
 				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-				options: SEARCH_BAR_FILTER_OPTIONS.map(({ value }) => {
+				options: SEARCH_BAR_FILTER_OPTIONS_V2.map(({ value }) => {
 					return {
 						_id: value,
 						option: value,
