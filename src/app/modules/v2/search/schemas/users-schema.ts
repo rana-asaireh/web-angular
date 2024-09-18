@@ -46,7 +46,6 @@ export const usersSchema: FiltersSchema[] = [
 				config: {
 					hideTopLabel: true,
 					isFilterField: true,
-					translationsPrefix: 'others',
 				},
 				key: 'status',
 				label: 'status',
