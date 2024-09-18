@@ -24,10 +24,8 @@
 							</span>
 							<span class="col-auto">
 								{{
-									!!value?.percentage
-										? (value?.percentage | number: NUMBER_ROUND_2_DIGITS)
-										: (((value?.doc_count || value?.count) / total) * 100
-												| number: NUMBER_ROUND_2_DIGITS) || '0.00'
+									value?.percentage || ((value?.doc_count || value?.count || 0) / total) * 100
+										| number: NUMBER_ROUND_2_DIGITS
 								}}
 								<span *ngIf="!value?.percentage && total === 0"> 0 </span>
 								%
