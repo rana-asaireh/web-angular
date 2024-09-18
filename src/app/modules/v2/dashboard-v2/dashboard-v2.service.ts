@@ -51,6 +51,7 @@ export class DashboardV2Service {
 		});
 		modal.componentInstance.title = title;
 		modal.componentInstance.searchPlaceholder = 'dashboard.search_by_email_v1';
+		modal.componentInstance.isWithSortingInput = true;
 		modal.componentInstance.columns = [
 			{
 				header: 'dashboard.ref_number',

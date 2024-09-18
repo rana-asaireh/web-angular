@@ -252,3 +252,16 @@ export interface JobsTitleItem {
 	};
 	translations?: Translation;
 }
+
+export interface FilterPayload {
+	job_title?: string;
+	rejection_date_from?: { [key in string]: number };
+	rejection_date_to?: { [key in string]: number };
+	acceptance_date_from?: { [key in string]: number };
+	acceptance_date_to?: { [key in string]: number };
+	page?: number;
+	active?: boolean;
+	isRejectedOfferType?: boolean;
+	name?: string;
+	email?: string;
+}

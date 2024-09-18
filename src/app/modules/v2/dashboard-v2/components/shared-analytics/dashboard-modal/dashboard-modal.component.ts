@@ -46,6 +46,7 @@ export class DashboardModalComponent implements OnInit {
 	sortTypeInput: DynamicInput = {
 		type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
 		key: 'order',
+		answer: ['desc'],
 		label: '',
 		config: {
 			hideTopLabel: true,
@@ -94,8 +95,7 @@ export class DashboardModalComponent implements OnInit {
 	}
 
 	changePage($event: number): void {
-		this.pageChanged.emit([$event, this.formGroup.value.search]);
-		this.searchButtonClicked.emit({ page: $event, ...objectWithoutNullableDataV2(this.formGroup.value) });
+		this.pageChanged.emit({ page: $event, ...objectWithoutNullableDataV2(this.formGroup.value) });
 	}
 
 	generateParams(searchParams: any, isReset = false): void {
