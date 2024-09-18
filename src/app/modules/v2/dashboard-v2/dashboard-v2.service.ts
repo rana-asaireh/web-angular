@@ -127,7 +127,7 @@ export class DashboardV2Service {
 				candidate_name: jobseeker?.full_name,
 				candidate_email: jobseeker?.email,
 				years_of_experience: jobseeker?.years_of_experience,
-				nationality: jobseeker.nationality?.translations?.[currentLang]?.job_post,
+				nationality: jobseeker?.nationality?.translations?.[currentLang]?.job_post,
 				gender: jobseeker?.gender?.translations?.[currentLang]?.job_post,
 				age: jobseeker?.date_of_birth ? this.agePipe.transform(jobseeker?.date_of_birth + '') : '',
 				mobile_number: jobseeker?.mobile_number,

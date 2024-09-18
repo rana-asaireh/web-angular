@@ -585,6 +585,7 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 			page?: number;
 			email?: string;
 			internal?: boolean;
+			order?: string;
 		};
 		withCurrentHiringStatusParams?: boolean;
 	}): void {
@@ -965,8 +966,19 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 		this.modal.componentInstance.path = apiPaths.dashboard.exportApplicationsDetailsToExcel;
 		this.modal.componentInstance.paramInput = { stage: stage.key as string, searchInput: 'email' };
 		this.modal.componentInstance.pagination = this.pagination;
+		this.modal.componentInstance.isWithSortingInput = true;
 		this.modal.componentInstance.defaultParams = { ...this.sectionsParams.currentHiringStatusParams };
+
 		this.loadApplications({ params: { stage: stage.key as string }, withCurrentHiringStatusParams: true });
+		this.modal.componentInstance.searchButtonClicked.subscribe(
+			({ search, order }: { search: string; order: string }) => {
+				this.loadApplications({
+					params: { stage: stage.key as string, email: search, order },
+					withCurrentHiringStatusParams: true,
+				});
+			},
+		);
+
 		this.modal.componentInstance.pageChanged.subscribe((event: [number, string]) => {
 			this.loadApplications({
 				params: { stage: stage.key as string, page: event?.[0] || 1, email: event?.[1] || '' },
