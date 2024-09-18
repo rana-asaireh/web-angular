@@ -222,7 +222,7 @@ export class CurrentUserService {
 			userData.userDataSetId = random;
 		} else {
 			this.previousUserDataSetId = userData.previousUserDataSetId;
-			this.previousUserDataSetId = random;
+			userData.previousUserDataSetId = random;
 		}
 		if (rememberUser) {
 			this.localStorageService.setLocalStorageItem('user', JSON.stringify(userData));
