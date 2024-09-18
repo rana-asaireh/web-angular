@@ -50,7 +50,7 @@ export class DashboardV2Service {
 			centered: true,
 		});
 		modal.componentInstance.title = title;
-		modal.componentInstance.searchPlaceholder = 'dashboard.search_by_user_name';
+		modal.componentInstance.searchPlaceholder = 'dashboard.search_by_email_name_and_id_and_job_title';
 		modal.componentInstance.columns = [
 			{
 				header: 'dashboard.ref_number',
