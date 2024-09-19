@@ -973,7 +973,7 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 		this.modal.componentInstance.searchButtonClicked.subscribe(
 			({ search, order }: { search: string; order: string }) => {
 				this.loadApplications({
-					params: { stage: stage.key as string, email: search, order },
+					params: { stage: stage.key as string, term: search, order },
 					withCurrentHiringStatusParams: true,
 				});
 			},
