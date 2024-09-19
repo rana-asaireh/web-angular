@@ -3,7 +3,7 @@ import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { getPaginationInitials } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
-import { DashboardTableColumn } from '@shared/models/dashboard-data.model';
+import { DashboardTableColumn, FilterPayload } from '@shared/models/dashboard-data.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { objectWithoutNullableDataV2 } from '@shared/utilities/object';
 import { JobPostListService } from 'src/app/modules/admin/man-power-plan/job-posts-list/job-post-list.service';
@@ -31,7 +31,7 @@ export class DashboardModalComponent implements OnInit {
 	@Input() loading = true;
 	@Input() inputsFilterSchema: DynamicInput[] = [];
 	@Output() pageChanged: EventEmitter<[number, string]> = new EventEmitter();
-	@Output() searchChanged: EventEmitter<string> = new EventEmitter();
+	@Output() searchChanged: EventEmitter<FilterPayload> = new EventEmitter();
 	@Output() searchButtonClicked: EventEmitter<string> = new EventEmitter();
 	@Input() isShowSearchInput = true;
 	@Input() isShowJobTitleInput = false;
@@ -138,7 +138,7 @@ export class DashboardModalComponent implements OnInit {
 
 	searchClicked(isReset = false): void {
 		const searchParams = objectWithoutNullableDataV2(this.formGroup.value);
-		this.searchChanged.emit(this.formGroup.value.search || '');
+		this.searchChanged.emit({ search: this.formGroup.value.search || '', ...searchParams });
 		this.searchButtonClicked.emit(searchParams);
 		this.generateParams(searchParams, isReset);
 	}

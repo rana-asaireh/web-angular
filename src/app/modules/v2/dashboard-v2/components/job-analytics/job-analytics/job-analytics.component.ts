@@ -572,7 +572,7 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 		this.modal.componentInstance.pageChanged.subscribe(({ page = 1, email = '' }: FilterPayload) => {
 			this.loadApplications({ params: { page, email, internal: true } });
 		});
-		this.modal.componentInstance.searchChanged.subscribe((search: string) => {
+		this.modal.componentInstance.searchChanged.subscribe(({ search }: FilterPayload) => {
 			this.loadApplications({ params: { page: 1, email: search, internal: true } });
 		});
 	}
@@ -595,7 +595,6 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 			.getApplicationsDetails({
 				...objectWithoutNullableDataV2({
 					...params,
-					order: params.order || 'desc',
 					...(withCurrentHiringStatusParams && { ...this.sectionsParams.currentHiringStatusParams }),
 				}),
 				...this.route.snapshot.queryParams,
@@ -627,7 +626,7 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 		this.modal.componentInstance.pageChanged.subscribe(({ page, name }: FilterPayload) => {
 			this.loadJobsDetails(status, { page, name });
 		});
-		this.modal.componentInstance.searchChanged.subscribe((search: string) => {
+		this.modal.componentInstance.searchChanged.subscribe(({ search }: FilterPayload) => {
 			this.loadJobsDetails(status, { page: 1, name: search });
 		});
 	}
@@ -965,9 +964,13 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 		this.modal.componentInstance.path = apiPaths.dashboard.exportApplicationsDetailsToExcel;
 		this.modal.componentInstance.paramInput = { stage: stage.key as string, searchInput: 'email' };
 		this.modal.componentInstance.pagination = this.pagination;
+		this.modal.componentInstance.isWithSortingInput = true;
 		this.modal.componentInstance.defaultParams = { ...this.sectionsParams.currentHiringStatusParams };
 
-		this.loadApplications({ params: { stage: stage.key as string }, withCurrentHiringStatusParams: true });
+		this.loadApplications({
+			params: { stage: stage.key as string, order: 'desc' },
+			withCurrentHiringStatusParams: true,
+		});
 		this.modal.componentInstance.searchButtonClicked.subscribe(
 			({ search, order }: { search: string; order: string }) => {
 				this.loadApplications({
@@ -977,15 +980,15 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 			},
 		);
 
-		this.modal.componentInstance.pageChanged.subscribe(({ page = 1, email = '' }: FilterPayload) => {
+		this.modal.componentInstance.pageChanged.subscribe(({ page = 1, email = '', order }: FilterPayload) => {
 			this.loadApplications({
-				params: { stage: stage.key as string, page, email },
+				params: { stage: stage.key as string, page, email, order },
 				withCurrentHiringStatusParams: true,
 			});
 		});
-		this.modal.componentInstance.searchChanged.subscribe((search: string) => {
+		this.modal.componentInstance.searchChanged.subscribe(({ search, order }: FilterPayload) => {
 			this.loadApplications({
-				params: { stage: stage.key as string, page: 1, email: search },
+				params: { stage: stage.key as string, page: 1, email: search, order },
 				withCurrentHiringStatusParams: true,
 			});
 		});
