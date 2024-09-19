@@ -70,7 +70,7 @@ export const sharedApplicantsSchema: FiltersSchema[] = [
 					hideTopLabel: true,
 				},
 				key: 'stages',
-				label: 'Stage_Name',
+				label: 'stage_name',
 				options: [],
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
