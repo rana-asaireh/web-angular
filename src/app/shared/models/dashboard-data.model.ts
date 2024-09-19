@@ -263,7 +263,7 @@ export interface FilterPayload {
 	active?: boolean;
 	isRejectedOfferType?: boolean;
 	name?: string;
-	email?: string;
+	term?: string;
 	order?: string;
 	search?: string;
 }

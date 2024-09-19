@@ -566,14 +566,14 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 
 	initApplications(): void {
 		this.modal.componentInstance.path = apiPaths.dashboard.exportApplicationsDetailsToExcel;
-		this.modal.componentInstance.paramInput = { internal: true, searchInput: 'email' };
+		this.modal.componentInstance.paramInput = { internal: true, searchInput: 'term' };
 		this.modal.componentInstance.dashboardFilterQueryString = this.route.snapshot.queryParams;
 		this.loadApplications({ params: { internal: true } });
-		this.modal.componentInstance.pageChanged.subscribe(({ page = 1, email = '' }: FilterPayload) => {
-			this.loadApplications({ params: { page, email, internal: true } });
+		this.modal.componentInstance.pageChanged.subscribe(({ page = 1, term = '' }: FilterPayload) => {
+			this.loadApplications({ params: { page, term, internal: true } });
 		});
-		this.modal.componentInstance.searchChanged.subscribe(({ search }: FilterPayload) => {
-			this.loadApplications({ params: { page: 1, email: search, internal: true } });
+		this.modal.componentInstance.searchButtonClicked.subscribe(({ search }: FilterPayload) => {
+			this.loadApplications({ params: { page: 1, term: search, internal: true } });
 		});
 	}
 
@@ -584,7 +584,7 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 		params: {
 			stage?: string;
 			page?: number;
-			email?: string;
+			term?: string;
 			internal?: boolean;
 			order?: string;
 		};
@@ -626,7 +626,7 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 		this.modal.componentInstance.pageChanged.subscribe(({ page, name }: FilterPayload) => {
 			this.loadJobsDetails(status, { page, name });
 		});
-		this.modal.componentInstance.searchChanged.subscribe(({ search }: FilterPayload) => {
+		this.modal.componentInstance.searchButtonClicked.subscribe(({ search }: FilterPayload) => {
 			this.loadJobsDetails(status, { page: 1, name: search });
 		});
 	}
@@ -962,7 +962,7 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 		this.modal = this.dashboardV2Service.openJobApplicationsModal(stage?.value?.buckets[0]?.key as string);
 		this.modal.componentInstance.dashboardFilterQueryString = this.route.snapshot.queryParams;
 		this.modal.componentInstance.path = apiPaths.dashboard.exportApplicationsDetailsToExcel;
-		this.modal.componentInstance.paramInput = { stage: stage.key as string, searchInput: 'email' };
+		this.modal.componentInstance.paramInput = { stage: stage.key as string, searchInput: 'term' };
 		this.modal.componentInstance.pagination = this.pagination;
 		this.modal.componentInstance.isWithSortingInput = true;
 		this.modal.componentInstance.defaultParams = { ...this.sectionsParams.currentHiringStatusParams };
@@ -971,24 +971,16 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 			params: { stage: stage.key as string, order: 'desc' },
 			withCurrentHiringStatusParams: true,
 		});
-		this.modal.componentInstance.searchButtonClicked.subscribe(
-			({ search, order }: { search: string; order: string }) => {
-				this.loadApplications({
-					params: { stage: stage.key as string, email: search, order },
-					withCurrentHiringStatusParams: true,
-				});
-			},
-		);
 
-		this.modal.componentInstance.pageChanged.subscribe(({ page = 1, email = '', order }: FilterPayload) => {
+		this.modal.componentInstance.pageChanged.subscribe(({ page = 1, term = '', order }: FilterPayload) => {
 			this.loadApplications({
-				params: { stage: stage.key as string, page, email, order },
+				params: { stage: stage.key as string, page, term, order },
 				withCurrentHiringStatusParams: true,
 			});
 		});
-		this.modal.componentInstance.searchChanged.subscribe(({ search, order }: FilterPayload) => {
+		this.modal.componentInstance.searchButtonClicked.subscribe(({ search, order }: FilterPayload) => {
 			this.loadApplications({
-				params: { stage: stage.key as string, page: 1, email: search, order },
+				params: { stage: stage.key as string, page: 1, term: search, order },
 				withCurrentHiringStatusParams: true,
 			});
 		});
