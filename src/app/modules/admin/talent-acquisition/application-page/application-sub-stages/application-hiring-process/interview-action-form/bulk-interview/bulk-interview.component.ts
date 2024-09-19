@@ -216,6 +216,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 	isShowMeetingLinkSourceType = false;
 	isShowGeneratedHint = false;
 	extraFieldValues: ExtraFieldValue[] = [];
+	canRecruiterAcceptInterview = false;
 
 	constructor(
 		public activeModal: NgbActiveModal,
@@ -244,9 +245,10 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 		this.minDate = { year: this.today.getFullYear(), month: this.today.getMonth() + 1, day: this.today.getDate() };
 		this.loadWebsiteSettings();
 		this.showInterviewSetup();
+		this.canRecruiterAcceptInterview = this.checkIfRecruiterCanAcceptInterview();
 	}
 
-	canRecruiterAcceptInterview(): boolean {
+	checkIfRecruiterCanAcceptInterview(): boolean {
 		// this option is available to the super admin or recruiter if and only if the technical settings (can_recruiter_accept_interview) is enabled
 		return (
 			this.websiteSettings.can_recruiter_accept_interview &&
