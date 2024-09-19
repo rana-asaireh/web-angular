@@ -565,14 +565,14 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 
 	initApplications(): void {
 		this.modal.componentInstance.path = apiPaths.dashboard.exportApplicationsDetailsToExcel;
-		this.modal.componentInstance.paramInput = { internal: true, searchInput: 'email' };
+		this.modal.componentInstance.paramInput = { internal: true, searchInput: 'term' };
 		this.modal.componentInstance.dashboardFilterQueryString = this.route.snapshot.queryParams;
 		this.loadApplications({ params: { internal: true } });
 		this.modal.componentInstance.pageChanged.subscribe((event: [number, string]) => {
-			this.loadApplications({ params: { page: event?.[0] || 1, email: event?.[1] || '', internal: true } });
+			this.loadApplications({ params: { page: event?.[0] || 1, term: event?.[1] || '', internal: true } });
 		});
 		this.modal.componentInstance.searchChanged.subscribe((search: string) => {
-			this.loadApplications({ params: { page: 1, email: search, internal: true } });
+			this.loadApplications({ params: { page: 1, term: search, internal: true } });
 		});
 	}
 
@@ -583,7 +583,7 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 		params: {
 			stage?: string;
 			page?: number;
-			email?: string;
+			term?: string;
 			internal?: boolean;
 			order?: string;
 		};
@@ -964,7 +964,7 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 		this.modal = this.dashboardV2Service.openJobApplicationsModal(stage?.value?.buckets[0]?.key as string);
 		this.modal.componentInstance.dashboardFilterQueryString = this.route.snapshot.queryParams;
 		this.modal.componentInstance.path = apiPaths.dashboard.exportApplicationsDetailsToExcel;
-		this.modal.componentInstance.paramInput = { stage: stage.key as string, searchInput: 'email' };
+		this.modal.componentInstance.paramInput = { stage: stage.key as string, searchInput: 'term' };
 		this.modal.componentInstance.pagination = this.pagination;
 		this.modal.componentInstance.isWithSortingInput = true;
 		this.modal.componentInstance.defaultParams = { ...this.sectionsParams.currentHiringStatusParams };
@@ -981,13 +981,13 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 
 		this.modal.componentInstance.pageChanged.subscribe((event: [number, string]) => {
 			this.loadApplications({
-				params: { stage: stage.key as string, page: event?.[0] || 1, email: event?.[1] || '' },
+				params: { stage: stage.key as string, page: event?.[0] || 1, term: event?.[1] || '' },
 				withCurrentHiringStatusParams: true,
 			});
 		});
 		this.modal.componentInstance.searchChanged.subscribe((search: string) => {
 			this.loadApplications({
-				params: { stage: stage.key as string, page: 1, email: search },
+				params: { stage: stage.key as string, page: 1, term: search },
 				withCurrentHiringStatusParams: true,
 			});
 		});
