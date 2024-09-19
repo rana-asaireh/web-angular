@@ -20,7 +20,7 @@ export class DashboardModalComponent implements OnInit {
 	@Input() title = '';
 	@Input() searchLabel = '';
 	@Input() searchPlaceholder = '';
-	@Input() searchKey = '';
+	@Input() searchKey = 'search';
 	@Input() path!: string;
 	@Input() dashboardFilterQueryString: { [key: string]: string | number } = {};
 	@Input() paramInput!: any;
@@ -71,7 +71,7 @@ export class DashboardModalComponent implements OnInit {
 			type: 'info',
 		};
 		this.searchInput = {
-			key: this.searchKey || 'search',
+			key: this.searchKey,
 			type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 			label: this.searchLabel,
 			placeholder: this.searchPlaceholder,
@@ -123,13 +123,13 @@ export class DashboardModalComponent implements OnInit {
 			...(searchParams?.order && {
 				order: searchParams?.order,
 			}),
-			...(this.formGroup.value.search &&
+			...(this.formGroup.value?.[this.searchKey] &&
 				this.paramInput?.searchInput && {
-					[this.paramInput.searchInput]: this.formGroup.value.search,
+					[this.paramInput.searchInput]: this.formGroup.value[this.searchKey],
 				}),
-			...(this.formGroup.value.search &&
+			...(this.formGroup.value?.[this.searchKey] &&
 				!this.paramInput?.searchInput && {
-					name: this.formGroup.value.search,
+					name: this.formGroup.value[this.searchKey],
 				}),
 		};
 		this.params?.search ? delete this.params?.search : null;

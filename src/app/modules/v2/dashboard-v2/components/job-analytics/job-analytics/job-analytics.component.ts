@@ -567,13 +567,14 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 	initApplications(): void {
 		this.modal.componentInstance.path = apiPaths.dashboard.exportApplicationsDetailsToExcel;
 		this.modal.componentInstance.paramInput = { internal: true, searchInput: 'term' };
+		this.modal.componentInstance.searchKey = 'term';
 		this.modal.componentInstance.dashboardFilterQueryString = this.route.snapshot.queryParams;
 		this.loadApplications({ params: { internal: true } });
 		this.modal.componentInstance.pageChanged.subscribe(({ page = 1, term = '' }: FilterPayload) => {
 			this.loadApplications({ params: { page, term, internal: true } });
 		});
-		this.modal.componentInstance.searchButtonClicked.subscribe(({ search }: FilterPayload) => {
-			this.loadApplications({ params: { page: 1, term: search, internal: true } });
+		this.modal.componentInstance.searchButtonClicked.subscribe(({ term }: FilterPayload) => {
+			this.loadApplications({ params: { page: 1, term, internal: true } });
 		});
 	}
 
@@ -963,6 +964,7 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 		this.modal.componentInstance.dashboardFilterQueryString = this.route.snapshot.queryParams;
 		this.modal.componentInstance.path = apiPaths.dashboard.exportApplicationsDetailsToExcel;
 		this.modal.componentInstance.paramInput = { stage: stage.key as string, searchInput: 'term' };
+		this.modal.componentInstance.searchKey = 'term';
 		this.modal.componentInstance.pagination = this.pagination;
 		this.modal.componentInstance.isWithSortingInput = true;
 		this.modal.componentInstance.defaultParams = { ...this.sectionsParams.currentHiringStatusParams };
@@ -978,9 +980,9 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 				withCurrentHiringStatusParams: true,
 			});
 		});
-		this.modal.componentInstance.searchButtonClicked.subscribe(({ search, order }: FilterPayload) => {
+		this.modal.componentInstance.searchButtonClicked.subscribe(({ term, order }: FilterPayload) => {
 			this.loadApplications({
-				params: { stage: stage.key as string, page: 1, term: search, order },
+				params: { stage: stage.key as string, page: 1, term, order },
 				withCurrentHiringStatusParams: true,
 			});
 		});
