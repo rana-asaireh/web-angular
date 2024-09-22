@@ -11,6 +11,7 @@ import { EXCEL_EXTENSIONS } from '@shared/constants/inputs';
 import { Observable } from 'rxjs';
 import { environment } from '../../../../environments/environment.prod';
 import { DynamicPage } from '@shared/models/landing-page.model';
+import { DYNAMIC_PAGES_TRANSLATIONS_KEYS } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-landing-settings',
@@ -30,6 +31,7 @@ export class LandingSettingsComponent implements OnInit, AfterViewInit {
 	selectedPageContent = 'landing-page';
 	dynamicPages: DynamicPage[] = [];
 	isLoading = false;
+	DYNAMIC_PAGES_TRANSLATIONS_KEYS = DYNAMIC_PAGES_TRANSLATIONS_KEYS;
 
 	constructor(
 		private dynamicPageService: DynamicPageService,
@@ -39,13 +41,16 @@ export class LandingSettingsComponent implements OnInit, AfterViewInit {
 
 	ngOnInit(): void {
 		this.initForm();
+		this.getDynamicPages({ isFirstLoad: true });
 	}
 
-	changeDynamicPageContent(pageName: string): void {
-		this.selectedPageContent = pageName;
-		const currentPage = this.dynamicPages.find(page => page.name === pageName);
-		if (currentPage) {
-		}
+	changeDynamicPageContent({ code, content }: DynamicPage): void {
+		this.selectedPageContent = code;
+		this.setEditorData({ content });
+	}
+
+	getCurrentDynamicPage(): DynamicPage | undefined {
+		return this.dynamicPages.find(page => page.code === this.selectedPageContent);
 	}
 
 	initForm(): void {
@@ -86,29 +91,35 @@ export class LandingSettingsComponent implements OnInit, AfterViewInit {
 				editor.setTheme('ace/theme/twilight');
 				editor.session.setMode('ace/mode/html');
 			});
-
-			this.dynamicPageService.getActiveLanding().subscribe((data: any) => {
-				// fetch code and fill style , html , javascript in their editors
-				this.setEditorData(data);
-			});
 		}
 	}
 
-	setEditorData({ template }: { template: string }): void {
+	getDynamicPages({ isFirstLoad = false }: { isFirstLoad?: boolean }): void {
+		this.dynamicPageService.getDynamicPages().subscribe(dynamicPages => {
+			this.dynamicPages = dynamicPages;
+			this.changeDynamicPageContent(
+				isFirstLoad ? this.dynamicPages[0] : (this.getCurrentDynamicPage() as DynamicPage),
+			);
+		});
+	}
+
+	setEditorData({ content }: { content: string }): void {
+		this.htmlEditorContent.session.setValue(content.replace(new RegExp('<script[\\d\\D]*?/script>', 'g'), ''));
 		this.javascriptEditorContent.session.setValue(
-			template.includes('<script>')
-				? `<script>${template.split('<script>')?.pop()?.split('</script>')[0]}</script>`
-				: '<script></script>',
+			content.includes('<script>')
+				? `<script>${content.split('<script>')?.pop()?.split('</script>')[0]}</script>`
+				: '',
 		);
 	}
 
 	formSubmitted(): void {
 		this.dynamicPageService
 			.updateLandingPage({
-				name: this.selectedPageContent,
-				template: this.htmlEditorContent.getValue() + this.javascriptEditorContent.getValue(),
+				code: this.selectedPageContent,
+				content: this.htmlEditorContent.getValue() + this.javascriptEditorContent.getValue(),
 			})
 			.subscribe(() => {
+				this.getDynamicPages({});
 				this.toastService.show(
 					this.translateService.instant('technical_settings.landing_page_updated_successfully'),
 					{

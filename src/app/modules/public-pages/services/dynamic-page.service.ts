@@ -22,19 +22,17 @@ export class DynamicPageService {
 	getActiveLanding(): Observable<any> {
 		return this.http.get(`${apiPaths.landing.getActiveLanding}`).pipe(
 			map((result: any) => {
-				return result.template;
+				return result.content;
 			}),
 		);
 	}
 
-	updateLandingPage({ template, name }: { template: string; name: string }): Observable<any> {
-		return this.http.put(apiPaths.dynamicPages.getDynamicPage.replace('{name}', name), {
-			template,
-		});
+	updateLandingPage(body: { content: string; code: string }): Observable<any> {
+		return this.http.put(apiPaths.dynamicPages.updateDynamicPage, body);
 	}
 
 	getDynamicPages(): Observable<DynamicPage[]> {
-		return this.http.get<DynamicPage[]>(`${apiPaths.landing.getActiveLanding}`);
+		return this.http.get<DynamicPage[]>(`${apiPaths.dynamicPages.getDynamicPages}`);
 	}
 
 	getDynamicPage({ name }: { name: string }): Observable<DynamicPage> {

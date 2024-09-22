@@ -317,8 +317,8 @@ export const FIELD_CUSTOMIZATION_TYPES: {
 	cv: 'upload_cv',
 };
 
-export const PUBLIC_DYNAMIC_PAGES = {
-	LANDING_PAGE: 'landing-page',
-	TERMS_AND_CONDITIONS: 'terms-and-conditions',
-	PRIVACY_POLICY: 'privacy-policy',
+export const DYNAMIC_PAGES_TRANSLATIONS_KEYS: { [key: string]: string } = {
+	'landing-page': 'technical_settings.landing_page',
+	'terms-and-conditions': 'technical_settings.terms_and_conditions',
+	'privacy-policy': 'technical_settings.privacy_policy',
 };

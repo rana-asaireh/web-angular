@@ -5,6 +5,6 @@ export interface LandingPageTranslation {
 }
 export interface DynamicPage {
 	_id: string;
-	template: string;
-	name: string;
+	content: string;
+	code: string;
 }

@@ -1,5 +1,8 @@
 {
     "technical_settings": {
+        "terms_and_conditions": "Terms & Conditions",
+        "landing_page": "Landing Page",
+        "privacy_policy": "Privacy Policy",
         "technical_support" : "Technical Support",
         "switch_to_cloudflare_recaptcha" : "Switch to Cloudflare ReCAPTCHA",
         "company_name_en" : "Company Name (English)",
