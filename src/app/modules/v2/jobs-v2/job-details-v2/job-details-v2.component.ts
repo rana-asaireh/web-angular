@@ -197,7 +197,7 @@ export class JobDetailsV2Component implements OnInit {
 		this.jobDetails.shared_with?.forEach(agency => {
 			agencies.push(agency.agency?.name || '');
 		});
-		return agencies.join(this.translateService.instant('others.comma_v3'));
+		return agencies.join(this.translateService.instant('others.comma_v4'));
 	}
 
 	formatExtraFields(): void {

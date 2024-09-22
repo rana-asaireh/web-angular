@@ -120,7 +120,7 @@ export class JobSeekerJobsService {
 	// generate main info formatted array
 	generateMainInfoData(name: string, extraDetails: any, preferable: any): any {
 		const pluralTranslate = new PluralTranslatePipe(this.currentUserService);
-		const comma = this.translateService.instant('others.comma_v3');
+		const comma = this.translateService.instant('others.comma_v4');
 
 		if (
 			name === 'years_of_experience' &&
