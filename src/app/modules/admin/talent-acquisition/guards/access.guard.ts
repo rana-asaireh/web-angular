@@ -1,12 +1,13 @@
 import { Injectable } from '@angular/core';
 import { CanActivate, ActivatedRouteSnapshot, UrlTree } from '@angular/router';
-import { JobPost } from '@shared/models/job-post-item.model';
+import { JobPost, JobPostHiringManager } from '@shared/models/job-post-item.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { TalentAcquisitionService } from '../services/talent-acquisition.service';
 import { ADMIN_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { JOB_STATUS } from '@shared/constants/jobs';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Injectable({
 	providedIn: 'root',
@@ -15,6 +16,7 @@ export class AccessGuard implements CanActivate {
 	constructor(
 		private currentUserService: CurrentUserService,
 		private talentAcquisitionService: TalentAcquisitionService,
+		public websiteSettingsService: WebsiteSettingsService,
 	) {}
 	canActivate(
 		route: ActivatedRouteSnapshot,
@@ -53,7 +55,8 @@ export class AccessGuard implements CanActivate {
 
 				return (
 					this.checkRecruiters(data.basic_details.recruiters) ||
-					this.checkHiringManagers(data.basic_details.hiring_managers)
+					(this.websiteSettingsService.getWebsiteSettings()?.show_applications_by_hiring_manager &&
+						this.checkHiringManagers(data.basic_details.hiring_managers))
 				);
 			}),
 		);
@@ -92,18 +95,15 @@ export class AccessGuard implements CanActivate {
 		return false;
 	}
 
-	checkHiringManagers(hiringManagers: any[]): boolean {
+	checkHiringManagers(hiringManagers: JobPostHiringManager[]): boolean {
 		if (this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.HIRING_MANAGER)) {
 			// if the user is a hiring manager check if they are assigned for this job
 			if (!hiringManagers.length) {
 				// if no recruiters assigned, allow all recruiters to access
 				return true;
 			}
-			return !!hiringManagers.find(hiringManager => {
-				return (
-					(hiringManager.admins[0] ? hiringManager.admins[0]._id : hiringManager._id) ===
-					this.currentUserService.getUserData().user._id
-				);
+			return hiringManagers.some(({ admins }) => {
+				return admins.some(({ _id }) => _id === this.currentUserService.getUserData().user._id);
 			});
 		}
 		// if we reach here, the user does not have access to this page
