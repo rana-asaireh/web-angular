@@ -317,8 +317,14 @@ export const FIELD_CUSTOMIZATION_TYPES: {
 	cv: 'upload_cv',
 };
 
+export const DYNAMIC_PAGES_CODES = {
+	LANDING_PAGE: 'landing-page',
+	TERMS_AND_CONDITIONS_PAGE: 'terms-and-conditions-page',
+	PRIVACY_POLICY_PAGE: 'privacy-policy-page',
+};
+
 export const DYNAMIC_PAGES_TRANSLATIONS_KEYS: { [key: string]: string } = {
-	'landing-page': 'technical_settings.landing_page',
-	'terms-and-conditions': 'technical_settings.terms_and_conditions',
-	'privacy-policy': 'technical_settings.privacy_policy',
+	[DYNAMIC_PAGES_CODES.LANDING_PAGE]: 'technical_settings.landing_page',
+	[DYNAMIC_PAGES_CODES.TERMS_AND_CONDITIONS_PAGE]: 'technical_settings.terms_and_conditions',
+	[DYNAMIC_PAGES_CODES.PRIVACY_POLICY_PAGE]: 'technical_settings.privacy_policy',
 };

@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { DYNAMIC_PAGES_CODES } from '@shared/constants/general';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { DynamicPageService } from 'src/app/modules/public-pages/services/dynamic-page.service';
@@ -20,7 +21,7 @@ export class TermsOfServiceComponent implements OnInit {
 	}
 
 	loadTermsPage(): void {
-		this.dynamicPageService.getDynamicPage({ name: 'terms-and-conditions' }).subscribe(
+		this.dynamicPageService.getDynamicPage({ name: DYNAMIC_PAGES_CODES.TERMS_AND_CONDITIONS_PAGE }).subscribe(
 			({ content }) => {
 				this.isLoading = false;
 				this.termsContent = content;

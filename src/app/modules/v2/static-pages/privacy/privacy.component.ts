@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { DYNAMIC_PAGES_CODES } from '@shared/constants/general';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { DynamicPageService } from 'src/app/modules/public-pages/services/dynamic-page.service';
@@ -20,7 +21,7 @@ export class PrivacyComponent implements OnInit {
 	}
 
 	loadTermsPage(): void {
-		this.dynamicPageService.getDynamicPage({ name: 'privacy-policy' }).subscribe(
+		this.dynamicPageService.getDynamicPage({ name: DYNAMIC_PAGES_CODES.PRIVACY_POLICY_PAGE }).subscribe(
 			({ content }) => {
 				this.isLoading = false;
 				this.privacyContent = content;
