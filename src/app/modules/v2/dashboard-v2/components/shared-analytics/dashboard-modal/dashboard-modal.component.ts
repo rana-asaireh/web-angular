@@ -20,7 +20,7 @@ export class DashboardModalComponent implements OnInit {
 	@Input() title = '';
 	@Input() searchLabel = '';
 	@Input() searchPlaceholder = '';
-	@Input() searchKey = '';
+	@Input() searchKey = 'search';
 	@Input() path!: string;
 	@Input() dashboardFilterQueryString: { [key: string]: string | number } = {};
 	@Input() paramInput!: any;
@@ -31,7 +31,6 @@ export class DashboardModalComponent implements OnInit {
 	@Input() loading = true;
 	@Input() inputsFilterSchema: DynamicInput[] = [];
 	@Output() pageChanged: EventEmitter<[number, string]> = new EventEmitter();
-	@Output() searchChanged: EventEmitter<string> = new EventEmitter();
 	@Output() searchButtonClicked: EventEmitter<string> = new EventEmitter();
 	@Input() isShowSearchInput = true;
 	@Input() isShowJobTitleInput = false;
@@ -46,6 +45,7 @@ export class DashboardModalComponent implements OnInit {
 	sortTypeInput: DynamicInput = {
 		type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
 		key: 'order',
+		answer: ['desc'],
 		label: '',
 		config: {
 			hideTopLabel: true,
@@ -71,7 +71,7 @@ export class DashboardModalComponent implements OnInit {
 			type: 'info',
 		};
 		this.searchInput = {
-			key: this.searchKey || 'search',
+			key: this.searchKey,
 			type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 			label: this.searchLabel,
 			placeholder: this.searchPlaceholder,
@@ -94,8 +94,7 @@ export class DashboardModalComponent implements OnInit {
 	}
 
 	changePage($event: number): void {
-		this.pageChanged.emit([$event, this.formGroup.value.search]);
-		this.searchButtonClicked.emit({ page: $event, ...objectWithoutNullableDataV2(this.formGroup.value) });
+		this.pageChanged.emit({ page: $event, ...objectWithoutNullableDataV2(this.formGroup.value) });
 	}
 
 	generateParams(searchParams: any, isReset = false): void {
@@ -124,13 +123,13 @@ export class DashboardModalComponent implements OnInit {
 			...(searchParams?.order && {
 				order: searchParams?.order,
 			}),
-			...(this.formGroup.value.search &&
+			...(this.formGroup.value?.[this.searchKey] &&
 				this.paramInput?.searchInput && {
-					[this.paramInput.searchInput]: this.formGroup.value.search,
+					[this.paramInput.searchInput]: this.formGroup.value[this.searchKey],
 				}),
-			...(this.formGroup.value.search &&
+			...(this.formGroup.value?.[this.searchKey] &&
 				!this.paramInput?.searchInput && {
-					name: this.formGroup.value.search,
+					name: this.formGroup.value[this.searchKey],
 				}),
 		};
 		this.params?.search ? delete this.params?.search : null;
@@ -138,7 +137,6 @@ export class DashboardModalComponent implements OnInit {
 
 	searchClicked(isReset = false): void {
 		const searchParams = objectWithoutNullableDataV2(this.formGroup.value);
-		this.searchChanged.emit(this.formGroup.value.search || '');
 		this.searchButtonClicked.emit(searchParams);
 		this.generateParams(searchParams, isReset);
 	}
