@@ -30,6 +30,7 @@ import {
 	interviewerSuggestedDatesList,
 	InterviewGETModel,
 	SuggestedDate,
+	Response,
 } from '@shared/models/interview.model';
 import { TranslateService } from '@ngx-translate/core';
 import { fromNgbDateToDate, generateDateObject, getDateString } from '@shared/utilities/dates';
@@ -217,6 +218,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 	isShowGeneratedHint = false;
 	extraFieldValues: ExtraFieldValue[] = [];
 	canRecruiterAcceptInterview = false;
+	activeInterviewResponse!: Response | undefined;
 
 	constructor(
 		public activeModal: NgbActiveModal,
@@ -307,6 +309,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 		}
 		if (simpleChanges.activeInterview && this.activeInterview) {
 			this.interviewersForActiveInterview = this.activeInterview?.interviewers || [];
+			this.activeInterviewResponse = this.activeInterview?.details?.response;
 			if (this.activeInterview?.details?.response?.accepted) {
 				this.loadExtraFieldValues();
 			}
