@@ -148,6 +148,25 @@ export class SocialMediaFormComponent implements OnInit {
 		this.selectedSocials = this.selectedSocials.filter(item => item !== id);
 		this.formGroup.get(id)?.setValue('');
 		this.formGroup.get(id)?.markAsPristine();
+
+		if (this.selectedSocials.length === 0) {
+			const dropdownControl = this.formGroup.get('social_media');
+			if (dropdownControl) {
+				dropdownControl.setValue('');
+				dropdownControl.markAsPristine();
+			}
+		} else {
+			const firstSelected = this.selectedSocials[0];
+			const social = this.allSocialMedia.find(s => s.key === firstSelected);
+
+			if (social) {
+				const dropdownControl = this.formGroup.get('social_media');
+				if (dropdownControl) {
+					dropdownControl.setValue(social.key);
+					dropdownControl.markAsDirty();
+				}
+			}
+		}
 	}
 
 	fillFormControlValues(): void {
