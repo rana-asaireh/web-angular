@@ -634,14 +634,14 @@ export class AuthService {
 		this.translateService = this.injector.get(TranslateService);
 		const routeToRedirect = this.localStorageService.getSessionStorageItem('routeToRedirect');
 		this.websiteSettingsService.loadWebsiteSettings().subscribe((websiteSettings: WebsiteSettings) => {
-			const isHandleTokenFefresh = websiteSettings.token_refresh_enabled;
-			if (isHandleTokenFefresh) {
+			const isHandleTokenRefresh = websiteSettings.token_refresh_enabled;
+			if (isHandleTokenRefresh) {
 				localStorage.setItem('lastActivityTime', JSON.stringify(new Date().getTime()));
 				this.inactivityService.clickListening(websiteSettings.token_expiry_time);
 			}
 			this.inactivityService.tabChangeRevalidation({
-				expirdTokenTime: websiteSettings.token_expiry_time,
-				isHandleTokenFefresh,
+				expiredTokenTime: websiteSettings.token_expiry_time,
+				isHandleTokenRefresh,
 			});
 			this.showLoginSuccessMessage();
 			if (returnUrl) {
@@ -765,25 +765,24 @@ export class AuthService {
 		redirect?: string;
 		withDelay?: boolean;
 	}): Observable<UserData> {
-		return this.http
-			.post<UserData>(apiPaths.auth.switchToUsersDelegations, { ...(delegation_user && { delegation_user }) })
-			.pipe(
-				map((userData: EncryptedUserData | UserData) => {
-					const token = userData.token;
-					userData = this.prepareUserData(userData);
-					this.currentUserService.setUserData(userData, true);
-					this.currentUserService?.setToken(token);
-					const redirectPath = redirect ?? this.currentUserService.getUserDefaultPage();
-					if (withDelay) {
-						setTimeout(() => {
-							location.replace(redirectPath);
-						}, 1500);
-					} else {
+		const requestPayload = delegation_user ? { delegation_user } : {};
+		return this.http.post<UserData>(apiPaths.auth.switchToUsersDelegations, requestPayload).pipe(
+			map((userData: EncryptedUserData | UserData) => {
+				const token = userData.token;
+				userData = this.prepareUserData(userData);
+				this.currentUserService.setUserData(userData, true);
+				this.currentUserService?.setToken(token);
+				const redirectPath = redirect ?? this.currentUserService.getUserDefaultPage();
+				if (withDelay) {
+					setTimeout(() => {
 						location.replace(redirectPath);
-					}
+					}, 1500);
+				} else {
+					location.replace(redirectPath);
+				}
 
-					return { user: userData.user, token };
-				}),
-			);
+				return { user: userData.user, token };
+			}),
+		);
 	}
 }

@@ -6,7 +6,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 @Injectable({
 	providedIn: 'root',
 })
-export class switchUserGuard implements CanActivate {
+export class SwitchToDelegatedUserRolesGuard implements CanActivate {
 	constructor(private currentUserService: CurrentUserService, private router: Router) {}
 
 	canActivate(

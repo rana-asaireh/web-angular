@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Output } from '@angular/core';
-import { SHARED_ITEM_STATUS } from '@shared/constants/general';
+import { APPROVAL_STATUS, SHARED_ITEM_STATUS } from '@shared/constants/general';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { Approver } from '@shared/models/shared-offers.model';
 
@@ -17,9 +17,10 @@ export class ApproversModalV2Component {
 		isSubmitButtonShown: false,
 	};
 	steps: { status: string }[] = [];
-	sharedOffersStatus: { [key in string]: -1 | 1 | 2 } = {
-		[SHARED_ITEM_STATUS.REJECTED]: -1,
-		[SHARED_ITEM_STATUS.ACCEPTED]: 1,
-		[SHARED_ITEM_STATUS.PENDING]: 2,
+	APPROVAL_STATUS = APPROVAL_STATUS;
+	sharedOffersStatus: { [key in string]: APPROVAL_STATUS } = {
+		[SHARED_ITEM_STATUS.REJECTED]: APPROVAL_STATUS.REJECTED,
+		[SHARED_ITEM_STATUS.ACCEPTED]: APPROVAL_STATUS.APPROVED,
+		[SHARED_ITEM_STATUS.PENDING]: APPROVAL_STATUS.PENDING,
 	};
 }

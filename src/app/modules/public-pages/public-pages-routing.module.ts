@@ -7,10 +7,10 @@ import { PublicCandidateProfileViewGuard } from './guards/public-candidate-profi
 import { ProfileV2Component } from '@v2/profile-v2/components/profile-v2/profile-v2.component';
 import { CareerFairEventRegistrationComponent } from './career-fair-event-registration/career-fair-event-registration.component';
 import { PublicAllJobsComponent } from './public-all-jobs/public-all-jobs.component';
-import { SwitchUserComponent } from './switch-user/switch-user.component';
-import { switchUserGuard } from './guards/switch-user.guard';
+import { SwitchToDelegatedUserRolesComponent } from '../v2/delegation/components/switch-to-delegated-user-roles/switch-to-delegated-user-roles.component';
+import { SwitchToDelegatedUserRolesGuard } from '../v2/delegation/guards/switch-to-delegated-user-roles.guard';
 import { AuthenticatedGuard } from 'src/app/guards/authenticated.guard';
-import { DelegationFeatureGuard } from 'src/app/app-guards/delegation-feature.guard';
+import { DelegationFeatureGuard } from '@v2/delegation/guards/delegation-feature.guard';
 const routes: Routes = [
 	{ path: '', component: PublicAllJobsComponent },
 	{ path: 'details/:id', component: JobDetailsComponent },
@@ -20,8 +20,8 @@ const routes: Routes = [
 	{ path: 'career-fair-event-registration/:id', component: CareerFairEventRegistrationComponent },
 	{
 		path: 'switch-user',
-		component: SwitchUserComponent,
-		canActivate: [AuthenticatedGuard, DelegationFeatureGuard, switchUserGuard],
+		component: SwitchToDelegatedUserRolesComponent,
+		canActivate: [AuthenticatedGuard, DelegationFeatureGuard, SwitchToDelegatedUserRolesGuard],
 	},
 ];
 

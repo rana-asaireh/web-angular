@@ -1,13 +1,13 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { AuthService } from '../../auth/auth.service';
+import { AuthService } from '../../../../auth/auth.service';
 
 @Component({
 	selector: 'hyr-switch-user',
-	templateUrl: './switch-user.component.html',
-	styleUrls: ['./switch-user.component.scss'],
+	templateUrl: './switch-to-delegated-user-roles.component.html',
+	styleUrls: ['./switch-to-delegated-user-roles.component.scss'],
 })
-export class SwitchUserComponent implements OnInit {
+export class SwitchToDelegatedUserRolesComponent implements OnInit {
 	delegationUserName = '';
 	constructor(private activatedRoute: ActivatedRoute, private authService: AuthService) {}
 

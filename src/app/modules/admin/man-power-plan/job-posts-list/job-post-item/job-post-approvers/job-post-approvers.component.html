@@ -19,7 +19,7 @@
 			<div class="text-headings opacity-4 mt-1">
 				<span class="font-italic">
 					<hyr-approval-status
-						[status]="jobStatus[approver?.status?.status?.name || ''] || 2"
+						[status]="jobStatus[approver?.status?.status?.name || ''] || APPROVAL_STATUS.PENDING"
 						[approver]="approver?.status?.by"
 						[onBehalf]="approver?.status?.on_behalf"
 					></hyr-approval-status>

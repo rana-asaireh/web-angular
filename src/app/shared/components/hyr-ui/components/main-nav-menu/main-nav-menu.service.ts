@@ -315,21 +315,21 @@ export class MainNavMenuService {
 						this.currentUserService.hasPermission(ADMIN_ROLES.EMPLOYERS_JOBS_LIST)),
 			},
 			// TODO:Delegation Transactions
-			{
-				section: 'delegationTransactions',
-				title: 'delegation_transactions.delegation_transactions',
-				id: '18',
-				icon: 'ri-organization-chart',
-				children: [],
-				link: '/admin/delegation-transactions',
-				userType: USER_TYPES.ADMIN,
-				hasPermission:
-					false &&
-					websiteSettings.delegation_feature &&
-					![USER_TYPES.SYSTEM, USER_TYPES.JOB_SEEKER].some(userType => userType === this.userData?.type) &&
-					!!this.userData?.delegated_users?.length,
-				otherIncludedLinksInsideSection: ['/admin/delegation-transactions'],
-			},
+			// {
+			// 	section: 'delegationTransactions',
+			// 	title: 'delegation_transactions.delegation_transactions',
+			// 	id: '18',
+			// 	icon: 'ri-organization-chart',
+			// 	children: [],
+			// 	link: '/admin/delegation-transactions',
+			// 	userType: USER_TYPES.ADMIN,
+			// 	hasPermission:
+			// 		false &&
+			// 		websiteSettings.delegation_feature &&
+			// 		![USER_TYPES.SYSTEM, USER_TYPES.JOB_SEEKER].some(userType => userType === this.userData?.type) &&
+			// 		!!this.userData?.delegated_users?.length,
+			// 	otherIncludedLinksInsideSection: ['/admin/delegation-transactions'],
+			// },
 			{
 				section: 'settings',
 				title: 'others.settings',

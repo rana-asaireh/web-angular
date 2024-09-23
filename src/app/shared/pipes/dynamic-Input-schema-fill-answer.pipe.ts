@@ -10,7 +10,7 @@ export class DynamicInputSchemaFillAnswerPipe implements PipeTransform {
 			...schema,
 			...(typeof answer === 'boolean'
 				? { value: answer }
-				: { answer: typeof answer === 'string' ? [answer || ''] : answer }),
+				: answer && { answer: typeof answer === 'string' ? [answer] : answer }),
 		};
 	}
 }

@@ -15,7 +15,11 @@
 		<div class="d-flex align-items-end flex-column" *ngIf="approver.approved === 0">
 			<span class="d-flex mb-2">
 				<i class="ri-close-circle-fill fs-18 text-danger mr-1"></i>
-				<hyr-approval-status [status]="-1" [approver]="approver.action_by" [onBehalf]="approver.on_behalf">
+				<hyr-approval-status
+					[status]="APPROVAL_STATUS.REJECTED"
+					[approver]="approver.action_by"
+					[onBehalf]="approver.on_behalf"
+				>
 				</hyr-approval-status>
 			</span>
 			<span
@@ -30,7 +34,11 @@
 		<div class="d-flex align-items-end flex-column" *ngIf="approver.approved === 1">
 			<span class="d-flex mb-2">
 				<i class="ri-checkbox-circle-fill fs-18 text-success mr-1"></i>
-				<hyr-approval-status [status]="1" [approver]="approver.action_by" [onBehalf]="approver.on_behalf">
+				<hyr-approval-status
+					[status]="APPROVAL_STATUS.APPROVED"
+					[approver]="approver.action_by"
+					[onBehalf]="approver.on_behalf"
+				>
 				</hyr-approval-status>
 			</span>
 

@@ -4,7 +4,7 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DateObjectFormat, DynamicInput } from '@shared/models/dynamic-input.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Subscription } from 'rxjs';
-import { UsersService } from '../services/users.service';
+import { UsersService } from '../../../../admin/users/services/users.service';
 import { User, UsersList } from '@shared/models/user.model';
 import { Option } from '@shared/components/form-inputs/input-base';
 import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';

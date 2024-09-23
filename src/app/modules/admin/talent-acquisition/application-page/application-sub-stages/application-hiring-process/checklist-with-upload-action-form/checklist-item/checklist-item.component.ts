@@ -49,7 +49,7 @@ import {
 import { CHECKLIST_STATUS, CHECKLIST_STATUS_CODE } from '@shared/constants/stages';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { ChecklistItemApproversModalComponent } from './checklist-item-approvers-modal/checklist-item-approvers-modal.component';
-import { DEFAULT_DATE_TIME_FORMAT } from '@shared/constants/general';
+import { APPROVAL_STATUS, DEFAULT_DATE_TIME_FORMAT } from '@shared/constants/general';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 
 @Component({
@@ -108,6 +108,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	DEFAULT_DATE_TIME_FORMAT = DEFAULT_DATE_TIME_FORMAT;
 	isSuperAdmin = false;
 	isSiteEmployer = false;
+	APPROVAL_STATUS = APPROVAL_STATUS;
 
 	constructor(
 		private checklistItemService: ChecklistItemService,

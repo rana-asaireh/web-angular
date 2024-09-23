@@ -1,7 +1,7 @@
 {
     "others": {
         "on_behalf":"نيابة عن",
-        "working_on_behalf_of":"العمل بالنيابة عن",
+        "acting_on_behalf_of":"التصرف نيابةً عن",
         "classic_version" :"التصميم السابق",
         "delete_composite_field": "حذف",
         "design_notification" : "أخبار رائعة! سيصدر الإصدار الجديد من HYRDD قريبًا. ترقبوا!",

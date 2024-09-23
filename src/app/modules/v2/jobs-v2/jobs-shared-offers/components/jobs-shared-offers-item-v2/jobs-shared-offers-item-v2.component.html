@@ -230,7 +230,7 @@
 						>
 							<span class="mb-1">
 								<hyr-approval-status
-									[status]="1"
+									[status]="APPROVAL_STATUS.APPROVED"
 									[approver]="approvedApprover?.action_by"
 									[onBehalf]="approvedApprover?.on_behalf"
 									[isShowLast]="true"
@@ -249,7 +249,7 @@
 						>
 							<span class="mb-1">
 								<hyr-approval-status
-									[status]="-1"
+									[status]="APPROVAL_STATUS.REJECTED"
 									[approver]="rejectedApprover?.action_by"
 									[onBehalf]="rejectedApprover?.on_behalf"
 								>

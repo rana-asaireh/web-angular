@@ -17,7 +17,11 @@
 			>
 				<span class="d-flex align-items-center">
 					<i class="ri-close-circle-fill fs-18 text-danger pr-1"></i>
-					<hyr-approval-status [status]="-1" [approver]="approver?.by" [onBehalf]="approver?.on_behalf">
+					<hyr-approval-status
+						[status]="APPROVAL_STATUS.REJECTED"
+						[approver]="approver?.by"
+						[onBehalf]="approver?.on_behalf"
+					>
 					</hyr-approval-status>
 				</span>
 				<span
@@ -34,7 +38,11 @@
 			>
 				<span class="d-flex align-items-center">
 					<i class="ri-checkbox-circle-fill fs-18 text-success pr-1"></i>
-					<hyr-approval-status [status]="1" [approver]="approver?.by" [onBehalf]="approver?.on_behalf">
+					<hyr-approval-status
+						[status]="APPROVAL_STATUS.APPROVED"
+						[approver]="approver?.by"
+						[onBehalf]="approver?.on_behalf"
+					>
 					</hyr-approval-status>
 				</span>
 				<span

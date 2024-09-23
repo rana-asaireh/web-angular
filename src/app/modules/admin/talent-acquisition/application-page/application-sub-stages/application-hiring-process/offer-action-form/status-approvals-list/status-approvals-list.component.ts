@@ -2,6 +2,7 @@ import { Component, Input, OnInit } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
+import { APPROVAL_STATUS } from '@shared/constants/general';
 import { HireOfferModel } from '@shared/models/hiring-offer.model';
 import { capitalizeSentences } from '@shared/utilities/string';
 
@@ -14,6 +15,8 @@ export class StatusApprovalsListComponent implements OnInit {
 	@Input() activeOffer!: HireOfferModel;
 	@Input() stageName = '';
 	document = document;
+	APPROVAL_STATUS = APPROVAL_STATUS;
+
 	constructor(public translateService: TranslateService, private modalService: NgbModal) {}
 
 	ngOnInit(): void {

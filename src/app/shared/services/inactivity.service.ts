@@ -19,17 +19,17 @@ export class InactivityService {
 	}
 
 	tabChangeRevalidation({
-		expirdTokenTime,
-		isHandleTokenFefresh,
+		expiredTokenTime,
+		isHandleTokenRefresh,
 	}: {
-		isHandleTokenFefresh: boolean;
-		expirdTokenTime: number;
+		isHandleTokenRefresh: boolean;
+		expiredTokenTime: number;
 	}) {
 		const documentClickObservable = fromEvent(window, 'visibilitychange');
 		this.documentVisibilityChangeSubscription = documentClickObservable.subscribe(() => {
 			this.handleUserDataWhenChanged();
-			if (isHandleTokenFefresh) {
-				this.validateUserLastActivity(expirdTokenTime);
+			if (isHandleTokenRefresh) {
+				this.validateUserLastActivity(expiredTokenTime);
 			}
 		});
 	}

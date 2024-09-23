@@ -9,7 +9,7 @@
 							*ngIf="approver.approved === CHECKLIST_STATUS_CODE.REJECTED"
 						>
 							<hyr-approval-status
-								[status]="-1"
+								[status]="APPROVAL_STATUS.REJECTED"
 								[approver]="approver?.action_by"
 								[onBehalf]="approver?.on_behalf"
 							>
@@ -27,7 +27,7 @@
 							*ngIf="approver.approved === CHECKLIST_STATUS_CODE.ACCEPTED"
 						>
 							<hyr-approval-status
-								[status]="1"
+								[status]="APPROVAL_STATUS.APPROVED"
 								[approver]="approver?.action_by"
 								[onBehalf]="approver?.on_behalf"
 							>

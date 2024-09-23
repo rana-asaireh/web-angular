@@ -11,7 +11,7 @@
 			<div class="font-weight-bolder">
 				{{ 'man_power_plan.approver' | translate }} {{ (i + 1).toString().padStart(2, '0') }}
 			</div>
-			<div class="my-1" *ngIf="approver?.approver">
+			<div class="my-1" *ngIf="approver?.approver?.length">
 				{{ approver.approver | joinArray: 'full_name':('others.comma_v3' | translate) }}
 			</div>
 			<div class="text-color">

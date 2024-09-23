@@ -32,7 +32,7 @@
 					*ngIf="status.name === JOB_STATUS.REQUESTED_PENDING; else onHold"
 				>
 					<hyr-job-post-pretty-status
-						[status]="jobPost?.latest_status?.status"
+						[status]="statusOfjobPostLatestStatus"
 						[showLeftLabel]="false"
 					></hyr-job-post-pretty-status>
 					<span class="ml-1" *ngFor="let approver of jobPost.current_approvers; let index = index"
@@ -53,19 +53,19 @@
 					<span class="mr-1">{{ 'talent_acquisition.put' | translate }}</span>
 					<span class="mr-1"
 						><hyr-job-post-pretty-status
-							[status]="jobPost?.latest_status?.status"
+							[status]="statusOfjobPostLatestStatus"
 							[showLeftLabel]="false"
 						></hyr-job-post-pretty-status
 					></span>
 					<span> {{ 'talent_acquisition.by' | translate }}</span>
-					<span class="ml-1">{{ jobPost?.latest_status?.by?.full_name }}</span>
+					<span class="ml-1" *ngIf="jobPostLatestStatusBy">{{ jobPostLatestStatusBy | fullName }}</span>
 					<span class="ml-1"
 						>{{ 'others.on' | translate }}
-						<hyr-date formatType="date" [date]="jobPost?.latest_status?.at"></hyr-date>
+						<hyr-date formatType="date" [date]="jobPostLatestStatusAt"></hyr-date>
 					</span>
 					<span class="ml-1"
 						>{{ 'others.at' | translate }}
-						<hyr-date formatType="time" [date]="jobPost?.latest_status?.at"></hyr-date
+						<hyr-date formatType="time" [date]="jobPostLatestStatusAt"></hyr-date
 					></span>
 				</div>
 			</ng-template>
@@ -76,18 +76,18 @@
 					*ngIf="status.name === JOB_STATUS.REQUESTED_REJECTED; else cancelled"
 				>
 					<hyr-approval-status
-						[status]="-1"
-						[approver]="jobPost?.latest_status?.by"
-						[onBehalf]="jobPost?.latest_status?.on_behalf"
+						[status]="APPROVAL_STATUS.REJECTED"
+						[approver]="jobPostLatestStatusBy"
+						[onBehalf]="jobPostLatestStatusOnBehalf"
 					>
 					</hyr-approval-status>
 					<span class="ml-1">
 						{{ 'others.on' | translate }}
-						<hyr-date formatType="date" [date]="jobPost?.latest_status?.at"></hyr-date>
+						<hyr-date formatType="date" [date]="jobPostLatestStatusAt"></hyr-date>
 					</span>
 					<span class="ml-1">
 						{{ 'others.at' | translate }}
-						<hyr-date formatType="time" [date]="jobPost?.latest_status?.at"></hyr-date
+						<hyr-date formatType="time" [date]="jobPostLatestStatusAt"></hyr-date
 					></span>
 				</div>
 			</ng-template>
@@ -102,19 +102,19 @@
 				>
 					<span class="mr-1"
 						><hyr-job-post-pretty-status
-							[status]="jobPost?.latest_status?.status"
+							[status]="statusOfjobPostLatestStatus"
 							[showLeftLabel]="false"
 						></hyr-job-post-pretty-status
 					></span>
 					<span> {{ 'talent_acquisition.by' | translate }}</span>
-					<span class="ml-1">{{ jobPost?.latest_status?.by?.full_name }}</span>
+					<span class="ml-1" *ngIf="jobPostLatestStatusBy">{{ jobPostLatestStatusBy | fullName }}</span>
 					<span class="ml-1"
 						>{{ 'others.on' | translate }}
-						<hyr-date [date]="jobPost?.latest_status?.at" formatType="date"></hyr-date>
+						<hyr-date [date]="jobPostLatestStatusAt" formatType="date"></hyr-date>
 					</span>
 					<span class="ml-1"
 						>{{ 'others.at' | translate }}
-						<hyr-date [date]="jobPost?.latest_status?.at" formatType="time"></hyr-date>
+						<hyr-date [date]="jobPostLatestStatusAt" formatType="time"></hyr-date>
 					</span>
 				</div>
 			</ng-template>
@@ -126,17 +126,17 @@
 					<div class="d-flex">
 						<span
 							><hyr-job-post-pretty-status
-								[status]="jobPost?.latest_status?.status"
+								[status]="statusOfjobPostLatestStatus"
 								[showLeftLabel]="false"
 							></hyr-job-post-pretty-status>
 						</span>
 						<span class="ml-1"
 							>{{ 'others.on' | translate }}
-							<hyr-date formatType="date" [date]="jobPost?.latest_status?.at"></hyr-date>
+							<hyr-date formatType="date" [date]="jobPostLatestStatusAt"></hyr-date>
 						</span>
 						<span class="ml-1"
 							>{{ 'others.at' | translate }}
-							<hyr-date formatType="time" [date]="jobPost?.latest_status?.at"></hyr-date
+							<hyr-date formatType="time" [date]="jobPostLatestStatusAt"></hyr-date
 						></span>
 					</div>
 				</div>
@@ -148,31 +148,31 @@
 				>
 					<span class="text-success mr-1">{{ 'talent_acquisition.published' | translate }}</span>
 					<span> {{ 'talent_acquisition.by' | translate }}</span>
-					<span class="ml-1">{{ jobPost?.latest_status?.by?.full_name }}</span>
+					<span class="ml-1" *ngIf="jobPostLatestStatusBy">{{ jobPostLatestStatusBy | fullName }}</span>
 					<span class="ml-1"
 						>{{ 'others.on' | translate }}
-						<hyr-date formatType="date" [date]="jobPost?.latest_status?.at"></hyr-date>
+						<hyr-date formatType="date" [date]="jobPostLatestStatusAt"></hyr-date>
 					</span>
 					<span class="ml-1"
 						>{{ 'others.at' | translate }}
-						<hyr-date formatType="time" [date]="jobPost?.latest_status?.at"></hyr-date
+						<hyr-date formatType="time" [date]="jobPostLatestStatusAt"></hyr-date
 					></span>
 				</div>
 			</ng-template>
 			<ng-template #approved>
 				<div class="d-flex font-italic text-color">
 					<hyr-approval-status
-						[status]="1"
-						[approver]="jobPost?.latest_status?.by"
-						[onBehalf]="jobPost?.latest_status?.on_behalf"
+						[status]="APPROVAL_STATUS.APPROVED"
+						[approver]="jobPostLatestStatusBy"
+						[onBehalf]="jobPostLatestStatusOnBehalf"
 					></hyr-approval-status>
 					<span class="ml-1">
 						{{ 'others.on' | translate }}
-						<hyr-date formatType="date" [date]="jobPost?.latest_status?.at"></hyr-date>
+						<hyr-date formatType="date" [date]="jobPostLatestStatusAt"></hyr-date>
 					</span>
 					<span class="ml-1"
 						>{{ 'others.at' | translate }}
-						<hyr-date formatType="time" [date]="jobPost?.latest_status?.at"></hyr-date
+						<hyr-date formatType="time" [date]="jobPostLatestStatusAt"></hyr-date
 					></span>
 				</div>
 			</ng-template>

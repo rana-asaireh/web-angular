@@ -315,3 +315,9 @@ export const FIELD_CUSTOMIZATION_TYPES: {
 	'my-job': 'my_job',
 	cv: 'upload_cv',
 };
+
+export enum APPROVAL_STATUS {
+	REJECTED = -1,
+	APPROVED = 1,
+	PENDING = 2,
+}

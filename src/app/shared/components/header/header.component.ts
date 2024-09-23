@@ -7,7 +7,6 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { USER_TYPES } from '@shared/constants/users';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
-import { AuthService } from 'src/app/modules/auth/auth.service';
 import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
 import { MainNavMenuService } from '../hyr-ui/components/main-nav-menu/main-nav-menu.service';
 import { User } from '@shared/models/user.model';
@@ -23,13 +22,11 @@ export class HeaderComponent implements OnInit {
 	isNotificationPanelShown = false;
 	isHelpPanelShown = false;
 	unseenNotificationsCount = 0;
-	systemExpirationDateMsg = '';
 	isShowSystemExpirationDateMsg = false;
 	systemRemainingDays = 0;
 	isJobseekerViewShown = false;
 	isDesignNotificationHidden = false;
 	userSwitch!: DynamicInput;
-	isDesignButtonShown = false;
 	isAuthenticationPage = false;
 	isSignupPage = false;
 	onBehalfUser?: User;
@@ -40,7 +37,6 @@ export class HeaderComponent implements OnInit {
 		private notificationsService: NotificationsService,
 		public router: Router,
 		private websiteSettingsService: WebsiteSettingsService,
-		private authService: AuthService,
 		private localStorageService: LocalStorageService,
 		public mainNavService: MainNavMenuService,
 	) {}
@@ -121,16 +117,8 @@ export class HeaderComponent implements OnInit {
 		this.isDelegationFeatureEnabled = settings.delegation_feature;
 	}
 
-	switchUser(): void {
-		this.authService.toggleUser().subscribe();
-	}
-
 	triggerMainSideBar(): void {
 		this.mainNavService.triggerMainSideBarDisplay();
-	}
-
-	switchToOldDesign(): void {
-		window.location.href = `${window.location.origin}/${this.currentUserService.getUserDefaultPage(true)}`;
 	}
 
 	checkIfLoginPageOrSignupPage(url: string): void {

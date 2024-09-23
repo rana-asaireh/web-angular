@@ -168,6 +168,7 @@ import { viewToolTipPipe } from './pipes/veiw-tooltips.pipe';
 import { JobPostLanguagesKnownFormComponent } from '../modules/admin/man-power-plan/job-posts-list/job-submit/job-post-languages-known-form/job-post-languages-known-form.component';
 import { DynamicInputSchemaFillAnswerPipe } from './pipes/dynamic-Input-schema-fill-answer.pipe';
 import { ApprovalStatusComponent } from './components/hyr-ui/components/approval-status/approval-status.component';
+import { UsersDelegationsOptionsListComponent } from '@v2/delegation/components/users-delegations-options-list/users-delegations-options-list.component';
 
 const components = [
 	LazyLoadingTemplateComponent,
@@ -325,6 +326,7 @@ const components = [
 	JobPostLanguagesKnownFormComponent,
 	DynamicInputSchemaFillAnswerPipe,
 	ApprovalStatusComponent,
+	UsersDelegationsOptionsListComponent,
 ];
 
 @NgModule({

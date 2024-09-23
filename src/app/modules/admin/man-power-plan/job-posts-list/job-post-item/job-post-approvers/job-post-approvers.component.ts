@@ -3,6 +3,7 @@ import { JOB_STATUS } from '@shared/constants/jobs';
 import { JobPost } from '@shared/models/job-post-item.model';
 import { Approver } from '@shared/models/approver.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
+import { APPROVAL_STATUS } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-job-post-approvers',
@@ -14,9 +15,9 @@ export class JobPostApproversComponent {
 	@Input() jobPost!: JobPost | JobPostGETModel;
 	@Input() alignment: 'justify-content-start' | 'justify-content-end' = 'justify-content-end';
 	@Input() showStepper = true;
-	translatedComma = '';
-	jobStatus: { [key in string]: -1 | 1 } = {
-		[JOB_STATUS.REQUESTED_APPROVED]: 1,
-		[JOB_STATUS.REQUESTED_REJECTED]: -1,
+	APPROVAL_STATUS = APPROVAL_STATUS;
+	jobStatus: { [key in string]: APPROVAL_STATUS } = {
+		[JOB_STATUS.REQUESTED_APPROVED]: APPROVAL_STATUS.APPROVED,
+		[JOB_STATUS.REQUESTED_REJECTED]: APPROVAL_STATUS.REJECTED,
 	};
 }

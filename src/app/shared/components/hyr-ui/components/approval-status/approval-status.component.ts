@@ -1,5 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
+import { APPROVAL_STATUS } from '@shared/constants/general';
 import { Admin } from '@shared/models/admin.model';
 import { JoinArrayPipe } from '@shared/pipes/join-array.pipe';
 
@@ -9,12 +10,14 @@ import { JoinArrayPipe } from '@shared/pipes/join-array.pipe';
 	styleUrls: ['./approval-status.component.scss'],
 })
 export class ApprovalStatusComponent implements OnInit {
+	// TODO:unify user and Admin Types
 	@Input() approver?: Admin[] | Admin | any;
 	@Input() onBehalf?: Admin | any;
-	@Input() status: -1 | 1 | 2 = 1;
+	@Input() status: APPROVAL_STATUS = APPROVAL_STATUS.PENDING;
 	@Input() isShowLast = false;
 	@Input() approverNameKey = 'full_name';
 	approverName? = '';
+	APPROVAL_STATUS = APPROVAL_STATUS;
 
 	constructor(private joinArrayPipe: JoinArrayPipe, private translateService: TranslateService) {}
 

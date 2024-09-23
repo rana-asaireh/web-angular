@@ -1,0 +1,36 @@
+<div class="border-bottom text-left" (click)="isShowDelegatedUsersSection = !isShowDelegatedUsersSection">
+	<div class="users-delegations-item">
+		<div class="d-flex cursor-pointer p-3">
+			<i class="ri-user-2-fill fs-16"></i>
+			<span class="fs-16 px-2 font-weight-bold">
+				{{ 'delegation_transactions.users_delegations' | translate }}
+			</span>
+			<i
+				class="fs-18 ml-auto"
+				[ngClass]="[isShowDelegatedUsersSection ? 'ri-arrow-up-s-line' : 'ri-arrow-down-s-line']"
+			>
+			</i>
+		</div>
+	</div>
+
+	<div class="d-flex flex-column w-100 pb-3" *ngIf="isShowDelegatedUsersSection">
+		<p
+			ngbDropdownItem
+			*ngIf="user?.on_behalf"
+			class="m-0 cursor-pointer px-4 py-2 text-truncate fs-15 text-color font-weight-bold"
+			(click)="switchToUsersDelegations({})"
+		>
+			{{ 'others.back_to_my_account' | translate }}
+		</p>
+		<ng-container *ngFor="let delegationUser of user?.delegated_users">
+			<p
+				ngbDropdownItem
+				*ngIf="delegationUser.user._id !== user?.on_behalf?._id"
+				class="m-0 cursor-pointer px-4 py-2 text-truncate fs-15 text-color"
+				(click)="switchToUsersDelegations({ delegationUserId: delegationUser?.user?._id || '' })"
+			>
+				{{ delegationUser.user | fullName }}
+			</p>
+		</ng-container>
+	</div>
+</div>
