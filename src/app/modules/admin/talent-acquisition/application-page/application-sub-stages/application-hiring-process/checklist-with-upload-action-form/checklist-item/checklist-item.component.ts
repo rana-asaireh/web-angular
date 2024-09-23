@@ -638,8 +638,8 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			// If no approvers are stored dont show button
 			return false;
 		}
-		const officerApproversTurn = this.item?.current_approver?.officer_approvers?.some(
-			officer => officer._id === this.currentUserObject?._id,
+		const officerApproversTurn = this.item?.current_approver?.officer_approvers?.some(({ _id }) =>
+			[this.currentUserObject?._id, this.currentUserObject?.on_behalf?._id].includes(_id),
 		);
 
 		const hiringManagerTurns =
