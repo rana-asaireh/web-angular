@@ -17,7 +17,7 @@ import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { objectWithoutNullableDataV2 } from '@shared/utilities/object';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
 import { getusersSchema } from '@v2/search/schemas/users-schema';
-import { DelegateUserRoleFormModalComponent } from '../../../v2/delegation/components/delegate-user-role-form-modal/delegate-user-role-form-modal.component';
+import { DelegateUserRoleFormModalComponent } from '@v2/delegation/components/delegate-user-role-form-modal/delegate-user-role-form-modal.component';
 @Component({
 	selector: 'hyr-users-list',
 	templateUrl: './users-list.component.html',

@@ -24,6 +24,7 @@ export const CUSTOM_EMAIL_KEY = 'custom_email';
 export const MIN_DATE = -8640000000000000;
 export const MAX_DATE = 8640000000000000;
 export const NOW = 'now';
+export const SWITCH_TO_DELEGATED_USER_DELAY = 1500;
 
 export const REQUEST_STATUS = {
 	PENDING: 'pending',

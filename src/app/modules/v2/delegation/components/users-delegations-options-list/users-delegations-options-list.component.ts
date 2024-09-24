@@ -9,7 +9,7 @@ import { AuthService } from 'src/app/modules/auth/auth.service';
 })
 export class UsersDelegationsOptionsListComponent implements OnInit {
 	@Input() user: User | null = null;
-	isShowDelegatedUsersSection = false;
+	isDelegatedUsersSectionShown = false;
 
 	constructor(private authService: AuthService) {}
 

@@ -2,8 +2,12 @@
 	<ng-container *ngIf="status !== APPROVAL_STATUS.PENDING">
 		<span [ngClass]="[status === APPROVAL_STATUS.APPROVED ? 'text-success' : 'text-danger']">
 			{{
-				(status === 1 ? (isShowLast ? 'others.last_approved' : 'others.approved') : 'others.rejected')
-					| translate
+				(status === APPROVAL_STATUS.APPROVED
+					? isShowLast
+						? 'others.last_approved'
+						: 'others.approved'
+					: 'others.rejected'
+				) | translate
 			}}
 		</span>
 		<span class="ml-1" *ngIf="approverName">{{ 'others.by' | translate }}</span>

@@ -29,6 +29,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { GenerateAccessTokenResponse } from '@shared/models/virtual-meeting-platforms-integration.model';
+import { SWITCH_TO_DELEGATED_USER_DELAY } from '@shared/constants/general';
 
 @Injectable({
 	providedIn: 'root',
@@ -776,7 +777,7 @@ export class AuthService {
 				if (withDelay) {
 					setTimeout(() => {
 						location.replace(redirectPath);
-					}, 1500);
+					}, SWITCH_TO_DELEGATED_USER_DELAY);
 				} else {
 					location.replace(redirectPath);
 				}
