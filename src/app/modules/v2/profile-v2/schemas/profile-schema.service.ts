@@ -557,7 +557,7 @@ export class ProfileSchemaService {
 								formatterKey: 'date',
 								validations: {
 									exists: true,
-									max: generateDateObject(new Date()),
+									max_date: 'now',
 								},
 								config: {
 									is_birth_date: true,
