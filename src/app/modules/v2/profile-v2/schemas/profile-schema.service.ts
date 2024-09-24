@@ -766,13 +766,6 @@ export class ProfileSchemaService {
 								type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 								dropdown_values_key: DROPDOWN_VALUES.UNIVERSITIES,
 								dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
-								config: {
-									isTagMenu: true,
-									canClearAll: true,
-									can_accept_custom_values: true,
-									submitNewValueOnInsert: true,
-									customTagHint: 'others.press_enter_to_add',
-								},
 								validations: {
 									exists: true,
 								},
@@ -826,7 +819,7 @@ export class ProfileSchemaService {
 								type: INPUT_BUILDER_TYPES.DATE,
 								validations: {
 									exists: true,
-									max: generateDateObject(new Date()),
+									max_date: 'now',
 								},
 								config: {
 									is_birth_date: true,
