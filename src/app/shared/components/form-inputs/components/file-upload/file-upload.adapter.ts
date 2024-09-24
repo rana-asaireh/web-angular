@@ -5,13 +5,17 @@ import { FilePickerAdapter, UploadStatus } from 'ngx-awesome-uploader';
 import { apiPaths } from '@shared/api-paths';
 import { FilePreviewModel } from '@shared/models/FilePreview.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { environment } from 'src/environments/environment';
+import { RecaptchaService } from 'src/app/modules/auth/recaptcha.service';
 
 export class FileUploadAdapter extends FilePickerAdapter {
 	uploadProgress = 0;
 	public persist = false;
 	public publicActionId = '';
-	constructor(private http: HttpClient, private currentUserService: CurrentUserService) {
+	constructor(
+		private http: HttpClient,
+		private currentUserService: CurrentUserService,
+		private recaptchaService: RecaptchaService,
+	) {
 		super();
 	}
 
@@ -28,24 +32,22 @@ export class FileUploadAdapter extends FilePickerAdapter {
 				return this.sendRequest(form, this.publicActionId);
 			} else {
 				return new Observable(subscribe => {
-					grecaptcha.enterprise.ready(() => {
-						grecaptcha.enterprise
-							.execute(environment.recaptchaSiteKey, { action: 'UPLOAD_FILE' })
-							.then((token: any) => {
-								form.append('token', token);
-								this.sendRequest(form, this.publicActionId).subscribe(
-									response => {
-										subscribe.next(response);
-									},
-									error => {
-										subscribe.error(error);
-									},
-								);
-							})
-							.catch((err: any) => {
-								subscribe.error(err);
-							});
-					});
+					this.recaptchaService
+						.executeRecaptcha({ action: 'UPLOAD_FILE' })
+						.then(({ token }) => {
+							form.append('token', token);
+							this.sendRequest(form, this.publicActionId).subscribe(
+								response => {
+									subscribe.next(response);
+								},
+								error => {
+									subscribe.error(error);
+								},
+							);
+						})
+						.catch((err: any) => {
+							subscribe.error(err);
+						});
 				});
 			}
 		} else {

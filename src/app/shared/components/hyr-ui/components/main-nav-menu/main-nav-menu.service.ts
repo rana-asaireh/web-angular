@@ -930,6 +930,16 @@ export class MainNavMenuService {
 				hasPermission: this.currentUserService.getUserType() === USER_TYPES.SYSTEM,
 			},
 			{
+				section: 'technical-support',
+				title: 'technical_settings.technical_support',
+				id: '21',
+				icon: 'ri-settings-6-fill',
+				children: [],
+				link: '/system-admin/technical-support',
+				userType: USER_TYPES.SYSTEM,
+				hasPermission: this.currentUserService.getUserType() === USER_TYPES.SYSTEM,
+			},
+			{
 				section: 'home-page-edit',
 				title: 'technical_settings.edit_landing_page',
 				id: '12',

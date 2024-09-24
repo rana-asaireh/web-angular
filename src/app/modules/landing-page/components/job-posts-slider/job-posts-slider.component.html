@@ -1,0 +1,64 @@
+<div class="carousel-container overflow-hidden w-100" *ngIf="!isLoading">
+	<div
+		class="d-flex carousel-wrapper"
+		[ngClass]="['mx-n' + spacing]"
+		(mouseenter)="mouseenter()"
+		(mouseleave)="mouseleave()"
+	>
+		<div
+			*ngFor="let jobPostSlide of customCarouselService.slides"
+			[ngStyle]="{
+				flex: '0 0 calc(100% / ' + customCarouselService.slidesToShow + ')'
+			}"
+			[ngClass]="['px-' + spacing]"
+		>
+			<div class="slide py-4 rounded-lg">
+				<div class="d-flex px-4 pb-4 mb-4 gap-2 slide-header">
+					<div class="d-flex justify-content-center align-items-center logo rounded-lg p-2">
+						<hyr-logo
+							[clickable]="false"
+							[logoUrl]="jobPostSlide?.basic_details?.org_structure?.logo?.translations?.[currentUserLanguage] ||jobPostSlide?.basic_details?.org_structure?.logo?.logo"
+						>
+						</hyr-logo>
+					</div>
+
+					<div class="d-flex flex-column">
+						<h5 class="text-headings mb-2">
+							{{ jobPostSlide ?.translations?.[currentUserLanguage]?.title || jobPostSlide.basic_details.title }}
+						</h5>
+						<span class="text-color mb-1">
+							{{ jobPostSlide.extra_details?.job_city | joinArray }}{{ 'others.comma_v3' | translate }}
+							{{ jobPostSlide.extra_details?.job_country?.job_post }}
+						</span>
+						<hyr-date
+							class="text-color"
+							[date]="jobPostSlide?.publishing_date"
+							formatType="date"
+						></hyr-date>
+					</div>
+				</div>
+				<div class="px-4">
+					<hyr-button
+						label="job_seeker.view_and_apply_v2"
+						[routerLink]="['/jobs/details', jobPostSlide._id]"
+					></hyr-button>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="d-flex justify-content-center gap-1 mt-5">
+		<hyr-button
+			[curve]="true"
+			icon="ri-arrow-left-s-line"
+			(clicked)="customCarouselService.isDocumentDirRTL ? nextSlide() : prevSlide()"
+			[ngClass]="{ flip: customCarouselService.isDocumentDirRTL }"
+		></hyr-button>
+		<hyr-button
+			[curve]="true"
+			icon="ri-arrow-right-s-line"
+			(clicked)="customCarouselService.isDocumentDirRTL ? prevSlide() : nextSlide()"
+			[ngClass]="{ flip: customCarouselService.isDocumentDirRTL }"
+		>
+		</hyr-button>
+	</div>
+</div>

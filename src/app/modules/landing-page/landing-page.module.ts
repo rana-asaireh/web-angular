@@ -11,6 +11,7 @@ import { LoginBarComponent } from './components/login-bar/login-bar.component';
 import { BurgerMenuComponent } from './components/burger-menu/burger-menu.component';
 import { QuickSearchBoxComponent } from '@shared/components/quick-search-box/quick-search-box.component';
 import { JobPostDropDownValuesCardComponent } from './job-post-dropdown-values-card/job-post-dropdown-values-card.component';
+import { JobPostsSliderComponent } from './components/job-posts-slider/job-posts-slider.component';
 
 @NgModule({
 	declarations: [
@@ -22,6 +23,7 @@ import { JobPostDropDownValuesCardComponent } from './job-post-dropdown-values-c
 		BurgerMenuComponent,
 		QuickSearchBoxComponent,
 		JobPostDropDownValuesCardComponent,
+		JobPostsSliderComponent,
 	],
 	imports: [
 		CommonModule,

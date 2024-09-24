@@ -1,4 +1,4 @@
-<hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="submitForm()">
+<hyr-modal-wrapper [modalSchema]="modalSchema" [isLoading]="isLoading" (submitClicked)="submitForm()">
 	<ng-template #itemTemplate>
 		<p *ngIf="qrCode" class="text-color fs-14">{{ 'login.scan_qr_code_v1' | translate }}</p>
 		<p *ngIf="!qrCode" class="text-color fs-14">{{ 'login.enter_code_v1' | translate }}</p>

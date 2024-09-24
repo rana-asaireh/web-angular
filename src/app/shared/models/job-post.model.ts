@@ -209,7 +209,12 @@ export interface OrgStructure {
 	unit: string;
 	name?: string;
 	logo: LogoTheme;
+	translations: OrgStructureFieldsTranslations;
 }
+
+export type OrgStructureFieldsTranslations = {
+	[key in string]: { name: string };
+};
 
 export interface Admin {
 	roles: string[];

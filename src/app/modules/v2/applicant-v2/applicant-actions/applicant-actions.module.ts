@@ -20,7 +20,7 @@ import { TranslateModule } from '@ngx-translate/core';
 import { JobSeekerModule } from 'src/app/modules/job-seeker/job-seeker.module';
 import { CandidateHistoryItemComponent } from './components/action-modals/candidate-history-modal/candidate-history-item/candidate-history-item.component';
 import { ConfirmRankModalComponent } from './components/action-modals/add-rank-modal/confirm-rank-modal/confirm-rank-modal.component';
-import { ApplicationDocumentsComponent } from 'src/app/modules/admin/talent-acquisition/application-page/application-sub-stages/application-documents/application-documents.component';
+import { ApplicationDocumentsModalComponent } from 'src/app/modules/admin/talent-acquisition/application-page/application-sub-stages/application-documents/application-documents-modal.component';
 import { ApplicationDocumentsListComponent } from 'src/app/modules/admin/talent-acquisition/application-page/application-sub-stages/application-documents/application-documents-list/application-documents-list.component';
 
 const declarations = [
@@ -39,7 +39,7 @@ const declarations = [
 	AcceptRejectInterviewModalComponent,
 	CandidateHistoryItemComponent,
 	ConfirmRankModalComponent,
-	ApplicationDocumentsComponent,
+	ApplicationDocumentsModalComponent,
 	ApplicationDocumentsListComponent,
 ];
 

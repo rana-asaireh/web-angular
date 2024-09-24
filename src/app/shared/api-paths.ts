@@ -529,6 +529,7 @@ export const apiPaths = {
 			sharedJobApplications: environment.apiPath + '/job-applications/current-user/shared',
 			checklistWithDocumentAction: environment.apiPath + '/job-applications/{id}/stage-action',
 			findApplicationDocuments: `${environment.apiPath}/job-applications/{id}/documents`,
+			downloadApplicationDocuments: `${environment.apiPath}/job-applications/{id}/documents/download`,
 			getPublicSharedAction: environment.apiPath + '/public-action/{id}',
 			generateJobOffer: environment.apiPath + '/job-offer/{id}',
 			previewJobOfferDocument: environment.apiPath + '/job-offer/{id}/preview',
@@ -628,6 +629,9 @@ export const apiPaths = {
 				environment.apiPath + '/application-stages/{id}/category/{categoryId}/category-item/{itemId}',
 			deleteCategoryItem:
 				environment.apiPath + '/application-stages/{id}/category/{categoryId}/category-item/{itemId}',
+			reOrderChecklistItem:
+				environment.apiPath +
+				'/application-stages/{id}/category/{categoryId}/category-item/{checklistItemId}/reorder/{order}',
 			getActions: environment.apiPath + '/application-stages/actions',
 			templates: {
 				list: `${environment.apiPath}/stage-templates`,
@@ -907,6 +911,10 @@ export const apiPaths = {
 			updateJobTemplate: `${environment.apiPath}/field-customization`,
 		},
 	},
+	technicalSupport: {
+		changeUserEmail: `${environment.apiPath}/technical-support/change-email`,
+		setTemporaryPassword: `${environment.apiPath}/technical-support/temporary-password`,
+	},
 	currency: {
 		getAll: `${environment.apiPath}/currency`,
 	},
@@ -969,6 +977,11 @@ export const apiPaths = {
 			getById: `${environment.apiPath}/employers-jobs/{id}`,
 			update: `${environment.apiPath}/employers-jobs/{id}`,
 			delete: `${environment.apiPath}/employers-jobs/{id}`,
+		},
+	},
+	talentHub: {
+		submissions: {
+			create: `${environment.apiPath}/talent-hub-submission`,
 		},
 	},
 };

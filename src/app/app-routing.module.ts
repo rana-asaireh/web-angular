@@ -27,6 +27,7 @@ import { IsNotSiteManagerSystemGuard } from './app-guards/not-siteManager-system
 import { IsDefaultSystemGuard } from './app-guards/Is-default-system-guard/Is-default-system-guard.guard';
 import { KabiPioneersCampaignComponent } from '@v2/static-pages/kabi-pioneers-campaign/kabi-pioneers-campaign.component';
 import { KabiGdpProgramComponent } from '@v2/static-pages/kabi-gdp-program/kabi-gdp-program.component';
+import { TalentHubSubmissionComponent } from '@v2/static-pages/talent-hub-submission/talent-hub-submission.component';
 // import { DelegationFeatureGuard } from './app-guards/delegation-feature.guard';
 
 const routes: Routes = [
@@ -59,6 +60,15 @@ const routes: Routes = [
 		path: 'kabi-gdp',
 		component: AuthLayoutComponent,
 		children: [{ path: '', component: KabiGdpProgramComponent }],
+	},
+	{
+		path: 'talent-hub',
+		children: [
+			{
+				path: '',
+				component: TalentHubSubmissionComponent,
+			},
+		],
 	},
 	{
 		path: 'admin',

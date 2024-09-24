@@ -6,7 +6,6 @@ import { JobsModule } from '../job-seeker/jobs/jobs.module';
 import { FillSurveyComponent } from './fill-survey/fill-survey.component';
 import { SurveyBuilderModule } from '../admin/survey-builder/survey-builder.module';
 import { QuickSharedApproveComponent } from './quick-shared-approve/quick-shared-approve.component';
-import { SharedApproveUserInfoComponent } from './quick-shared-approve/components/shared-approve-user-info/shared-approve-user-info.component';
 import { SharedApproveJobInfoComponent } from './quick-shared-approve/components/shared-approve-job-info/shared-approve-job-info.component';
 import { SharedApproveOfferInfoComponent } from './quick-shared-approve/components/shared-approve-offer-info/shared-approve-offer-info.component';
 import { SharedActionDataComponent } from './quick-shared-approve/components/shared-action-data/shared-action-data.component';
@@ -27,7 +26,6 @@ import { SwitchToDelegatedUserRolesComponent } from '../v2/delegation/components
 	declarations: [
 		FillSurveyComponent,
 		QuickSharedApproveComponent,
-		SharedApproveUserInfoComponent,
 		SharedApproveJobInfoComponent,
 		SharedApproveOfferInfoComponent,
 		SharedActionDataComponent,

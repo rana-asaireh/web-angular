@@ -13,7 +13,7 @@
 		class="copy position-absolute align-items-center justify-content-center text-white rounded p-2"
 		[ngClass]="[isCopied ? 'bg-success' : 'bg-primary']"
 	>
-		<i class="ri-file-copy-line mr-1"></i>
+		<i [ngClass]="isCopied ? 'ri-checkbox-circle-fill' : 'ri-file-copy-line'" class="mr-1"></i>
 		<span>{{ (!isCopied ? 'others.copy' : 'others.copied') | translate }}</span>
 	</div>
 </div>

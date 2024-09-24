@@ -110,7 +110,13 @@
 					</div>
 					<div class="mb-2">
 						<hyr-dynamic-input-painter
-							[inputData]="companyName"
+							[inputData]="companyNameInEnglish"
+							[formGroup]="formGroup"
+						></hyr-dynamic-input-painter>
+					</div>
+					<div class="mb-2">
+						<hyr-dynamic-input-painter
+							[inputData]="companyNameInArabic"
 							[formGroup]="formGroup"
 						></hyr-dynamic-input-painter>
 					</div>
@@ -567,6 +573,12 @@
 					<h6 class="fs-16">
 						{{ 'technical_settings.security_settings_v1' | translate }}
 					</h6>
+					<div class="d-flex w-100 my-3">
+						<hyr-dynamic-input-painter
+							[formGroup]="formGroup"
+							[inputData]="disableRecaptcha"
+						></hyr-dynamic-input-painter>
+					</div>
 					<div class="d-flex w-100 my-3">
 						<hyr-dynamic-input-painter
 							[formGroup]="formGroup"

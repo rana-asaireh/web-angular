@@ -61,6 +61,7 @@ function moduleHttpLoaderFactory(http: HttpClient): any {
 			{ baseTranslateUrl, moduleName: 'privacy', pathTemplate },
 			{ baseTranslateUrl, moduleName: 'terms-and-conditions', pathTemplate },
 			{ baseTranslateUrl, moduleName: 'nouns', pathTemplate },
+			{ baseTranslateUrl, moduleName: 'talent-hub', pathTemplate },
 		],
 	};
 	return new ModuleTranslateLoader(http, options);

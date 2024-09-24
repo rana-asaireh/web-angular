@@ -49,6 +49,7 @@
 				type="btn-secondary"
 				icon="ri-arrow-right-double-line"
 				[ngClass]="{ flip: document.dir === 'rtl' }"
+				class="excludeBtn"
 				[ngbTooltip]="'settings.exportable_fields.exclude_all' | translate"
 				(clicked)="onExclude(true)"
 			></hyr-button>
@@ -56,6 +57,7 @@
 				type="btn-primary"
 				icon="ri-arrow-right-s-line"
 				[ngClass]="{ flip: document.dir === 'rtl' }"
+				class="excludeBtn"
 				[ngbTooltip]="'settings.exportable_fields.exclude_selected' | translate"
 				(clicked)="onExclude()"
 			></hyr-button>
@@ -65,6 +67,7 @@
 				[ngClass]="{ flip: document.dir === 'rtl' }"
 				[ngbTooltip]="'settings.exportable_fields.include_selected' | translate"
 				(clicked)="onInclude()"
+				class="includeBtn"
 			></hyr-button>
 			<hyr-button
 				type="btn-secondary"
@@ -72,6 +75,7 @@
 				[ngClass]="{ flip: document.dir === 'rtl' }"
 				[ngbTooltip]="'settings.exportable_fields.include_all' | translate"
 				(clicked)="onInclude(true)"
+				class="includeBtn"
 			></hyr-button>
 		</div>
 

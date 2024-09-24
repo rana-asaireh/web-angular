@@ -52,6 +52,7 @@ import { HiringOfferModel } from '@shared/models/hiring-offer.model';
 import { isNotNullable } from '@shared/utilities/object';
 import { UsersService } from 'src/app/modules/admin/users/services/users.service';
 import { SalaryRangeService } from 'src/app/modules/admin/offer-settings/salary-scale/salary-range/salary-range.service';
+import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 @Component({
 	selector: 'hyr-offer-details-form',
 	templateUrl: './offer-details-form.component.html',
@@ -71,6 +72,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		private currentUserService: CurrentUserService,
 		private usersService: UsersService,
 		public salaryRangeService: SalaryRangeService,
+		private getFieldTranslation: getFieldTranslationPipe,
 	) {}
 	@Input() editableMode = true;
 	@Output() offerShared = new EventEmitter<any>();
@@ -1174,9 +1176,8 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			},
 			{
 				name: '${Company_Name}',
-				value: this.jobPost.basic_details.org_structure?.name
-					? this.jobPost.basic_details.org_structure?.name
-					: '${Company_Name}',
+				value:
+					this.getFieldTranslation.transform(this.jobPost?.basic_details?.org_structure) || '${Company_Name}',
 			},
 			{ name: '${Applicant_Name}', value: this.application?.jobseeker?.full_name },
 			{

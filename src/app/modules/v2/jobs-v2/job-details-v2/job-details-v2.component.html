@@ -124,17 +124,17 @@
 							"
 						>
 							<hyr-button
-								type="btn-green-light"
-								label="talent_acquisition.approve"
-								(clicked)="approveJob()"
-								[disabled]="isLoading"
-							>
-							</hyr-button>
-							<hyr-button
 								class="ml-2"
 								type="btn-pink-light"
 								label="talent_acquisition.reject"
 								(clicked)="openRejectModal()"
+								[disabled]="isLoading"
+							>
+							</hyr-button>
+							<hyr-button
+								type="btn-green-light"
+								label="talent_acquisition.approve"
+								(clicked)="approveJob()"
 								[disabled]="isLoading"
 							>
 							</hyr-button>
@@ -384,7 +384,9 @@
 		<hyr-primary-card-wrapper [showHeader]="false" id="orgStructure">
 			<ng-template #itemTemplate>
 				<div class="font-weight-bolder mb-2">{{ 'talent_acquisition.org_structure' | translate }}</div>
-				<div class="text-color mb-3">{{ jobDetails?.basic_details?.org_structure?.name }}</div>
+				<div class="text-color mb-3">
+					{{ jobDetails?.basic_details?.org_structure | getFieldTranslation }}
+				</div>
 				<hyr-secondary-stepper [steps]="stepperOrgStructureLevelsData"></hyr-secondary-stepper>
 			</ng-template>
 		</hyr-primary-card-wrapper>

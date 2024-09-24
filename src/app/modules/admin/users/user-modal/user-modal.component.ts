@@ -21,6 +21,7 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 type actionType = 'edit' | 'create';
 
 @Component({
@@ -120,6 +121,7 @@ export class UserModalComponent implements OnInit {
 	};
 	modalSchema!: ModalWrapper;
 	isSiteManager = false;
+
 	delegationFeature: DynamicInput = {
 		key: 'is_delegated',
 		label: 'settings.admin.delegate',
@@ -144,6 +146,7 @@ export class UserModalComponent implements OnInit {
 		private orgStructureService: OrgStructureService,
 		private toastService: ToastService,
 		public activeModal: NgbActiveModal,
+		private getFieldTranslation: getFieldTranslationPipe,
 	) {}
 
 	ngOnInit(): void {
@@ -244,7 +247,7 @@ export class UserModalComponent implements OnInit {
 			return {
 				id: index,
 				key: orgStructure._id,
-				value: orgStructure.name,
+				value: this.getFieldTranslation.transform(orgStructure),
 			};
 		});
 	}
@@ -268,7 +271,7 @@ export class UserModalComponent implements OnInit {
 				this.orgStructures.options?.push({
 					id: this.orgStructures.options.length + 1,
 					key: orgStructure._id,
-					value: orgStructure.name,
+					value: this.getFieldTranslation.transform(orgStructure),
 				});
 			}
 		});

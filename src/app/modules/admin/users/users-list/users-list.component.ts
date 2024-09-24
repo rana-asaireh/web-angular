@@ -166,7 +166,7 @@ export class UsersListComponent implements OnInit {
 	}
 
 	reset(): void {
-		if (!this.filtersV2Service.checkEmptyRoutes()) {
+		if (!this.filtersV2Service.checkIsRouteHasQueryParams()) {
 			this.loadUsers();
 		}
 	}

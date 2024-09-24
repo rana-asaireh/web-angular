@@ -29,6 +29,7 @@ export class OrgListComponent implements OnInit {
 	canDelete = false;
 	noResultsFound = false;
 	searchInputValue = '';
+	currentUserLanguage = '';
 
 	constructor(
 		private orgStructureService: OrgStructureService,
@@ -61,6 +62,7 @@ export class OrgListComponent implements OnInit {
 		this.canCreate = this.currentUserService.hasPermission(ADMIN_ROLES.ORG_STRUCTURE_CREATE);
 		this.canUpdateUnit = this.currentUserService.hasPermission(ADMIN_ROLES.ORG_STRUCTURE_UPDATE);
 		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.ORG_STRUCTURE_DELETE);
+		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 	}
 
 	getAllList(): any {

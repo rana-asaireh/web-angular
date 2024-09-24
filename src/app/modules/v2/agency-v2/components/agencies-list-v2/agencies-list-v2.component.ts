@@ -73,7 +73,7 @@ export class AgenciesListV2Component implements OnInit {
 
 	reset(): void {
 		this.selectedFilter = FilterStatusOptions.ACTIVE;
-		if (!this.filtersV2Service.checkEmptyRoutes()) {
+		if (!this.filtersV2Service.checkIsRouteHasQueryParams()) {
 			this.paginationService.updateURL();
 		}
 	}

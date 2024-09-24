@@ -303,9 +303,9 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 						: sharedOffersItem?.offer_letter?.name,
 				},
 			);
-			modalReference.componentInstance.body = offer.routing_doc_content
-				? offer.routing_doc_content
-				: offer.offer_letter_content;
+			modalReference.componentInstance.body = this.offerService.replaceOfferLetterVariables(
+				offer.routing_doc_content ? offer.routing_doc_content : offer.offer_letter_content,
+			);
 			modalReference.componentInstance.isSubmitButtonShown = false;
 		});
 	}

@@ -11,57 +11,62 @@
 				<hyr-date [date]="approver.shared_at"></hyr-date>
 			</span>
 		</div>
-
-		<div class="d-flex align-items-end flex-column" *ngIf="approver.approved === 0">
-			<span class="d-flex mb-2">
-				<i class="ri-close-circle-fill fs-18 text-danger mr-1"></i>
-				<hyr-approval-status
-					[status]="APPROVAL_STATUS.REJECTED"
-					[approver]="approver.action_by"
-					[onBehalf]="approver.on_behalf"
+		<div>
+			<div class="d-flex align-items-end flex-column" *ngIf="approver.approved === 0">
+				<span class="d-flex mb-2">
+					<i class="ri-close-circle-fill fs-18 text-danger mr-1"></i>
+					<hyr-approval-status
+						[status]="APPROVAL_STATUS.REJECTED"
+						[approver]="approver.action_by"
+						[onBehalf]="approver.on_behalf"
+					>
+					</hyr-approval-status>
+				</span>
+				<span
+					*ngIf="approver.reason"
+					class="fs-14 text-primary text-underlined cursor-pointer"
+					(click)="openReasonModal({ reason: approver.reason, isApproved: false })"
 				>
-				</hyr-approval-status>
-			</span>
-			<span
-				*ngIf="approver.reason"
-				class="fs-14 text-primary text-underlined cursor-pointer"
-				(click)="openReasonModal({ reason: approver.reason, isApproved: false })"
-			>
-				{{ 'talent_acquisition.reason_v2' | translate }}</span
-			>
-		</div>
-
-		<div class="d-flex align-items-end flex-column" *ngIf="approver.approved === 1">
-			<span class="d-flex mb-2">
-				<i class="ri-checkbox-circle-fill fs-18 text-success mr-1"></i>
-				<hyr-approval-status
-					[status]="APPROVAL_STATUS.APPROVED"
-					[approver]="approver.action_by"
-					[onBehalf]="approver.on_behalf"
+					{{ 'talent_acquisition.reason_v2' | translate }}</span
 				>
-				</hyr-approval-status>
-			</span>
+			</div>
 
-			<span
-				class="fs-14 text-primary text-underlined cursor-pointer"
-				(click)="openReasonModal({ reason: approver?.reason || '', isApproved: true })"
-			>
-				{{ 'talent_acquisition.reason_v2' | translate }}</span
-			>
-		</div>
+			<div class="d-flex align-items-end flex-column" *ngIf="approver.approved === 1">
+				<span class="d-flex mb-2">
+					<i class="ri-checkbox-circle-fill fs-18 text-success mr-1"></i>
+					<hyr-approval-status
+						[status]="APPROVAL_STATUS.APPROVED"
+						[approver]="approver.action_by"
+						[onBehalf]="approver.on_behalf"
+					>
+					</hyr-approval-status>
+				</span>
 
-		<div class="d-flex align-items-center mx-1 text-warning" *ngIf="approver.approved === 2">
-			<i class="ri-pass-pending-fill fs-18 text-warning"></i>
-			<span class="font-weight-bold pl-1">
-				{{ 'talent_acquisition.waiting_approver_action' | translate }}
-			</span>
-		</div>
+				<span
+					class="fs-14 text-primary text-underlined cursor-pointer"
+					(click)="openReasonModal({ reason: approver?.reason || '', isApproved: true })"
+				>
+					{{ 'talent_acquisition.reason_v2' | translate }}</span
+				>
+			</div>
+			<div class="d-flex align-items-center mx-1 text-warning" *ngIf="approver.approved === 2">
+				<i class="ri-pass-pending-fill fs-18 text-warning"></i>
+				<span class="font-weight-bold pl-1">
+					{{ 'talent_acquisition.waiting_approver_action' | translate }}
+				</span>
+			</div>
 
-		<div class="d-flex align-items-center mx-1 text-black" *ngIf="approver.approved === 3">
-			<i class="ri-hourglass-fill fs-18 text-black"></i>
-			<span class="font-weight-bold pl-1">
-				{{ 'talent_acquisition.waiting_to_offer_stage_name_to_be_shared' | translate: { stageName }  }}
-			</span>
+			<div class="d-flex align-items-center mx-1 text-black" *ngIf="approver.approved === 3">
+				<i class="ri-hourglass-fill fs-18 text-black"></i>
+				<span class="font-weight-bold pl-1">
+					{{ 'talent_acquisition.waiting_to_offer_stage_name_to_be_shared' | translate: { stageName }  }}
+				</span>
+			</div>
+			<div class="fs-14 d-flex mt-2" *ngIf="approver?.action_at">
+				{{ 'talent_acquisition.' + (approver.approved ? 'approve_date' : 'reject_date') | translate }}:
+
+				<hyr-date class="mx-1" [date]="approver?.action_at"></hyr-date>
+			</div>
 		</div>
 	</div>
 </div>

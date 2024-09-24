@@ -7,6 +7,7 @@
 			[application]="application"
 			[isEvaluationFormHistory]="isEvaluationFormHistory"
 			[interview]="interview"
+			(averageScoreCalculated)="fillAverageScore($event)"
 		></hyr-evaluation-results>
 		<div class="border">
 			<hyr-evaluation-approvers

@@ -22,6 +22,7 @@ export class SelectionBarComponent implements OnInit, OnChanges {
 	@Input() showSelectAllPages = true;
 	@Input() form: FormGroup = new FormGroup({});
 	@Output() selectCurrentPage = new EventEmitter<{ checked: boolean }>();
+	@Output() resetValues = new EventEmitter();
 	@Output() selectAllPages = new EventEmitter<{ checked: boolean }>();
 	@Output() actionSubmit = new EventEmitter<{ action: string; data: any }>();
 	@Input() activeStage!: Stage;
@@ -69,10 +70,14 @@ export class SelectionBarComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
+		const activeStagePreviousValue = changes?.activeStage?.previousValue;
 		if (changes?.selectedItems?.currentValue) {
 			this.updateSelectionCounter();
 		}
-		if (changes?.activeStage?.currentValue || changes?.selectedItems?.currentValue?.length === 0) {
+		if (
+			(activeStagePreviousValue && activeStagePreviousValue._id !== this.activeStage._id) ||
+			(this.selectFirstPage.value && !this.selectedItems.length)
+		) {
 			this.resetView();
 		}
 	}
@@ -106,6 +111,8 @@ export class SelectionBarComponent implements OnInit, OnChanges {
 		this.selectFirstPage.value = false;
 		this.selectFirstPage.label = 'man_power_plan.select_first_page';
 		this.selectedItems = [];
+		this.allSelected = false;
+		this.resetValues.emit();
 	}
 
 	openActionConfirmationModal(action: SelectionAction): void {

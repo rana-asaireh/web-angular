@@ -302,7 +302,7 @@ export class JobDetailsV2Component implements OnInit {
 		// if it contains job-seeker, then we are authenticated and we are on job seeker account
 		if (this.router.url.includes('job-seeker') || this.currentUserService.isCurrentUserLoggedIn()) {
 			if (!this.currentUserService.isProfileCompleted()) {
-				this.router.navigate(['/job-seeker']);
+				this.router.navigate([this.currentUserService.getUserDefaultPage()]);
 				return;
 			}
 			// if questionnaire answer required
