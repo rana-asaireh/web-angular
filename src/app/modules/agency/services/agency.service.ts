@@ -80,7 +80,7 @@ export class AgencyService {
 		summary: 'Summary',
 	};
 
-	fieldsMapArabic: any = {
+	fieldsMapArabic = {
 		first_name: 'الإسم الأوّل',
 		last_name: 'الإسم الأخير',
 		email: 'البريد الإلكتروني',
