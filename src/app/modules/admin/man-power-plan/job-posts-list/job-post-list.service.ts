@@ -27,7 +27,7 @@ export class JobPostListService {
 	allJobPostActions = [
 		{
 			key: JOB_POST_ITEM_ACTIONS.PIN,
-			label: 'man_power_plan.pin',
+			label: 'man_power_plan.pin_v1',
 			roles: [],
 			confirmationLabel: 'man_power_plan.pin_job_post_confirmation',
 			icon: 'ri-pushpin-line',
@@ -36,7 +36,7 @@ export class JobPostListService {
 		},
 		{
 			key: JOB_POST_ITEM_ACTIONS.UNPIN,
-			label: 'man_power_plan.unpin',
+			label: 'man_power_plan.unpin_v1',
 			roles: [],
 			confirmationLabel: 'man_power_plan.unpin_job_post_confirmation',
 			icon: 'ri-unpin-line',
