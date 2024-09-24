@@ -201,6 +201,8 @@
         "close_job_post_confirmation": "Are you sure you want to close this job post?",
         "open_job_post_confirmation": "Are you sure you want to open this job post?",
         "save_and_request_job": "Save and request job",
+        "pin_job_post_confirmation": "Are you sure you want to pin this job post?",
+        "unpin_job_post_confirmation": "Are you sure you want to unpin this job post?",
         "request_successfully": "Request successfully",
         "salary_scale_structure": "Salary scale structure",
         "back": "Back",
@@ -387,6 +389,10 @@
         "form_builder_exportable_fields": "Form Builder Exportable Fields",
         "select_all": "Select All",
         "select_exportable_fields": "Select Exportable Fields",
-        "no_items_available_for_export_at_the_moment": "No items available for export at the moment"
+        "no_items_available_for_export_at_the_moment": "No items available for export at the moment",
+        "pin":"pin",
+        "unpin":"unpin",
+        "job_pinned_successfully": "Job Post was  Pinned Successfully",
+        "job_unpinned_successfully": "Job Post was  Unpinned Successfully"
     }
 }
