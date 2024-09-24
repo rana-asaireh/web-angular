@@ -608,6 +608,16 @@ export class SettingsFormComponent implements OnInit {
 			multiple: true,
 		},
 	};
+	fakeEmailsRestriction: DynamicInput = {
+		key: 'fake_emails_restriction',
+		label: 'technical_settings.fake_emails_restriction',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		config: {
+			classes: 'mb-2',
+			addTag: true,
+			multiple: true,
+		},
+	};
 	internalDatabase: DynamicInput = {
 		key: 'internal_database',
 		label: 'technical_settings.internal_database',
@@ -1550,6 +1560,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.default_currency = websiteSettings.default_currency_obj?._id;
 			formValue.company_domain = websiteSettings?.company_domain || [];
 			formValue.user_domain_restriction = websiteSettings?.user_domain_restriction || [];
+			formValue.fake_emails_restriction = websiteSettings?.fake_emails_restriction || [];
 			formValue.filter_by_org = websiteSettings.filter_by_org;
 			formValue.template_job_code_immutable = websiteSettings.template_job_code_immutable;
 			formValue.can_assign_recruiter = websiteSettings.can_assign_recruiter;
@@ -1686,6 +1697,15 @@ export class SettingsFormComponent implements OnInit {
 			this.signUpDomainRestriction = {
 				...this.signUpDomainRestriction,
 				options: websiteSettings?.user_domain_restriction?.map(domain => {
+					return {
+						_id: domain,
+						option: domain,
+					};
+				}),
+			};
+			this.fakeEmailsRestriction = {
+				...this.fakeEmailsRestriction,
+				options: websiteSettings?.fake_emails_restriction?.map(domain => {
 					return {
 						_id: domain,
 						option: domain,
@@ -1922,6 +1942,14 @@ export class SettingsFormComponent implements OnInit {
 				user_domain_restriction: this.formGroup
 					.getRawValue()
 					.user_domain_restriction?.map((domain: string | { label: string }) => {
+						if (typeof domain === 'string') {
+							return domain;
+						}
+						return domain.label;
+					}),
+				fake_emails_restriction: this.formGroup
+					.getRawValue()
+					.fake_emails_restriction?.map((domain: string | { label: string }) => {
 						if (typeof domain === 'string') {
 							return domain;
 						}
