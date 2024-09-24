@@ -22,6 +22,7 @@ import { ADMIN_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { INTERVIEW_TYPES } from '@shared/constants/general';
 import { Subscription } from 'rxjs';
 import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
+import { AuditLogService } from 'src/app/modules/admin/audit-log/services/audit-log.service';
 
 @Component({
 	selector: 'hyr-search-schema-builder',
@@ -77,6 +78,7 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 		private usersService: UsersService,
 		private jobPostListService: JobPostListService,
 		private getFieldTranslation: getFieldTranslationPipe,
+		private auditLogService: AuditLogService,
 	) {}
 
 	ngOnChanges(): void {
@@ -512,6 +514,17 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 							filterInput.keyReference = Math.random();
 						});
 				}
+			},
+			auditModule: () => {
+				return this.auditLogService.getModules().subscribe((data: string[]) => {
+					filterInput.options = data.map(module => {
+						return {
+							_id: module,
+							option: module,
+						};
+					});
+					filterInput.keyReference = Math.random();
+				});
 			},
 		};
 

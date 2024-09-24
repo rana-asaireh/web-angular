@@ -10,6 +10,10 @@ import { Observable } from 'rxjs';
 export class AuditLogService {
 	constructor(private http: HttpClient) {}
 
+	getModules(): Observable<string[]> {
+		return this.http.get<string[]>(apiPaths.auditLog.getModules);
+	}
+
 	getLogsList(query: { [param: string]: string | number } = {}): Observable<AuditLogList> {
 		return this.http.get<AuditLogList>(apiPaths.auditLog.getAll, { params: query });
 	}
