@@ -121,6 +121,7 @@ export class UserModalComponent implements OnInit {
 	};
 	modalSchema!: ModalWrapper;
 	isSiteManager = false;
+
 	delegationFeature: DynamicInput = {
 		key: 'is_delegated',
 		label: 'settings.admin.delegate',

@@ -11,7 +11,7 @@ import { viewFile } from '@shared/utilities/download-file';
 import { ApplicationDetailService } from '../../../../../admin/talent-acquisition/application-page/application-detail.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import { SHARED_ITEM_STATUS } from '@shared/constants/general';
+import { APPROVAL_STATUS, SHARED_ITEM_STATUS } from '@shared/constants/general';
 import { ApproversModalV2Component } from '../approvers-modal-v2/approvers-modal-v2.component';
 import { capitalizeSentences } from '@shared/utilities/string';
 import { OfferLetterService } from 'src/app/modules/admin/offer-settings/offer-letter/service/offer-letter.service';
@@ -44,6 +44,7 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 	};
 	SHARED_ITEM_STATUS = SHARED_ITEM_STATUS;
 	currentUserId = '';
+	onBehalfUserId?: string;
 	isSuperAdmin = false;
 	isCanAcceptRejectOffer = false;
 	isStatusRejected = false;
@@ -61,6 +62,7 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 	isRequiredApproveOfferFieldsLoading = false;
 	isSiteEmployer = false;
 	moveToOfferStageTime: Date | undefined;
+	APPROVAL_STATUS = APPROVAL_STATUS;
 
 	constructor(
 		private modalService: NgbModal,
@@ -81,7 +83,9 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 		if (!this.isSharedWithCandidate) {
 			this.isCanAcceptRejectOffer =
 				(this.sharedOffersItem?.current_approver &&
-					this.sharedOffersItem?.current_approver?.includes(this.currentUserId)) ||
+					this.sharedOffersItem?.current_approver?.some(approver =>
+						[this.currentUserId, this.onBehalfUserId].includes(approver),
+					)) ||
 				((this.isSuperAdmin || this.isSiteEmployer) &&
 					this.sharedOffersItem?.approved_by_approvers !== SHARED_ITEM_STATUS.ACCEPTED &&
 					this.sharedOffersItem?.approved_by_approvers !== SHARED_ITEM_STATUS.REJECTED);
@@ -117,7 +121,9 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 	}
 
 	loadPermissions(): void {
-		this.currentUserId = this.currentUserService.getUserData().user?._id;
+		const { _id: currentUserId, on_behalf } = this.currentUserService.getUserData()?.user || {};
+		this.currentUserId = currentUserId;
+		this.onBehalfUserId = on_behalf?._id;
 		this.isSuperAdmin = this.currentUserService.isSuperAdmin();
 		this.isSiteEmployer = this.currentUserService.isSiteEmployer();
 	}

@@ -1,7 +1,7 @@
 import { Component, Input } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
-import { UsersService } from '../services/users.service';
+import { UsersService } from '../../../../admin/users/services/users.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';

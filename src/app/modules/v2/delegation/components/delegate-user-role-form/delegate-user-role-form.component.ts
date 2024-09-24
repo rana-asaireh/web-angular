@@ -4,10 +4,11 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DateObjectFormat, DynamicInput } from '@shared/models/dynamic-input.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Subscription } from 'rxjs';
-import { UsersService } from '../services/users.service';
+import { UsersService } from '../../../../admin/users/services/users.service';
 import { User, UsersList } from '@shared/models/user.model';
 import { Option } from '@shared/components/form-inputs/input-base';
 import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
+import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
 
 @Component({
 	selector: 'hyr-delegate-user-role-form',
@@ -114,9 +115,11 @@ export class DelegateUserRoleFormComponent implements OnInit, OnDestroy {
 	}
 
 	getUsersList(event?: { data: { term: string } }): void {
-		this.usersService.getUsersList({ status: 'all', name: event?.data?.term }).subscribe((usersList: UsersList) => {
-			this.generateDelegateeOptions({ usersList });
-		});
+		this.usersService
+			.getUsersList({ status: FilterStatusOptions.ACTIVE, name: event?.data?.term })
+			.subscribe((usersList: UsersList) => {
+				this.generateDelegateeOptions({ usersList });
+			});
 	}
 
 	generateDelegateeOptions({ usersList }: { usersList: UsersList }): void {

@@ -4,6 +4,7 @@ import { Approver } from '@shared/models/stages.model';
 import { CHECKLIST_STATUS_CODE } from '@shared/constants/stages';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { ModalComponent } from '@shared/components/modal/modal.component';
+import { APPROVAL_STATUS } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-checklist-item-approvers-modal',
@@ -19,7 +20,10 @@ export class ChecklistItemApproversModalComponent implements OnInit {
 		isSubmitButtonShown: false,
 		closeLabel: 'others.cancel',
 	};
+	APPROVAL_STATUS = APPROVAL_STATUS;
+
 	constructor(public activeModal: NgbActiveModal, private modalService: NgbModal) {}
+
 	ngOnInit(): void {
 		this.generateApprovers();
 	}

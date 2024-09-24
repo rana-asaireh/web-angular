@@ -11,8 +11,8 @@ import { UserItemComponent } from './users-item/users-item.component';
 import { SearchV2Module } from '@v2/search/search-v2.module';
 import { UserItemDetailsComponent } from './users-details/users-item-details.component';
 import { RolesChipsTagsListModalComponent } from './users-item/roles-chips-tags-list-modal/roles-chips-tags-list-modal.component';
-import { DelegateUserRoleFormComponent } from './delegate-user-role-form/delegate-user-role-form.component';
-import { DelegateUserRoleFormModalComponent } from './delegate-user-role-form-modal/delegate-user-role-form-modal.component';
+import { DelegateUserRoleFormModalComponent } from '@v2/delegation/components/delegate-user-role-form-modal/delegate-user-role-form-modal.component';
+import { DelegateUserRoleFormComponent } from '@v2/delegation/components/delegate-user-role-form/delegate-user-role-form.component';
 
 @NgModule({
 	declarations: [

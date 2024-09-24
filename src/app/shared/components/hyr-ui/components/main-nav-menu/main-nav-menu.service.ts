@@ -7,6 +7,7 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { ADMIN_ROLES, FIXED_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { USER_TYPES } from '@shared/constants/users';
 import { EXPORTABLE_FIELD_TYPE, INTERVIEW_TYPES } from '@shared/constants/general';
+import { User } from '@shared/models/user.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -15,7 +16,7 @@ export class MainNavMenuService {
 	showMainNav = false;
 	hideSlider = false;
 	isMainMenuAvailable = false;
-
+	userData?: User;
 	private triggerShowMainNavSubject: Subject<boolean> = new Subject();
 
 	constructor(private currentUserService: CurrentUserService) {}
@@ -23,6 +24,8 @@ export class MainNavMenuService {
 	dictionaryCategories: string[] = [];
 
 	getMainNavSections(websiteSettings: WebsiteSettings): MainNavItem[] {
+		this.userData = this.currentUserService?.getUserData()?.user;
+
 		const mainNavItems = [
 			{
 				section: 'dashboard',
@@ -311,6 +314,22 @@ export class MainNavMenuService {
 					(this.currentUserService.hasPermission(ADMIN_ROLES.EMPLOYERS_LIST) ||
 						this.currentUserService.hasPermission(ADMIN_ROLES.EMPLOYERS_JOBS_LIST)),
 			},
+			// TODO:Delegation Transactions
+			// {
+			// 	section: 'delegationTransactions',
+			// 	title: 'delegation_transactions.delegation_transactions',
+			// 	id: '18',
+			// 	icon: 'ri-organization-chart',
+			// 	children: [],
+			// 	link: '/admin/delegation-transactions',
+			// 	userType: USER_TYPES.ADMIN,
+			// 	hasPermission:
+			// 		false &&
+			// 		websiteSettings.delegation_feature &&
+			// 		![USER_TYPES.SYSTEM, USER_TYPES.JOB_SEEKER].some(userType => userType === this.userData?.type) &&
+			// 		!!this.userData?.delegated_users?.length,
+			// 	otherIncludedLinksInsideSection: ['/admin/delegation-transactions'],
+			// },
 			{
 				section: 'settings',
 				title: 'others.settings',

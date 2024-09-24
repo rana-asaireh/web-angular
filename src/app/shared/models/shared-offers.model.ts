@@ -26,6 +26,7 @@ export interface Approver extends ApprovedByJobseeker {
 	approver: WithFullName[];
 	order: number;
 	action_by: Admin;
+	on_behalf: Admin;
 }
 
 export interface SharedOffersModel {
