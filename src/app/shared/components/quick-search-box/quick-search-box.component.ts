@@ -11,7 +11,10 @@ import { DROPDOWN_VALUES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 })
 export class QuickSearchBoxComponent implements OnInit {
 	@Input() selectedcountry = '';
-	@Input() showfunctionarea = false;
+	@Input() showdynamicdropdown: string | boolean = true;
+	@Input() showterm: string | boolean = false;
+	@Input() dynamicdropdownvaluekey = DROPDOWN_VALUES.SECTORS;
+	@Input() dynamicdropdownlabel = 'sector';
 	formGroup: FormGroup = new FormGroup({});
 	term: DynamicInput = {
 		key: 'term',
@@ -33,27 +36,43 @@ export class QuickSearchBoxComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	};
-	functionalArea: DynamicInput = {
-		key: 'functional_area',
-		label: 'landing_page.functional_area',
-		placeholder: 'landing_page.functional_area',
-		type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
-		options: [],
-		dropdown_values_key: DROPDOWN_VALUES.FUNCTIONAL_AREAS,
-		config: {
-			hideTopLabel: true,
-		},
-	};
+
+	dynamicDropdown!: DynamicInput;
+
 	constructor(public router: Router) {}
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		this.checkComponentConditions();
+		this.initializeDropdown();
+	}
+
+	checkComponentConditions(): void {
+		this.showdynamicdropdown = !(this.showdynamicdropdown === 'false');
+		this.showterm = this.showterm === 'true';
+	}
+
+	initializeDropdown(): void {
+		this.dynamicDropdown = {
+			key: this.dynamicdropdownlabel || 'sector',
+			label: `landing_page.${this.dynamicdropdownlabel || `sector`}`,
+			placeholder: `landing_page.${this.dynamicdropdownlabel || `sector`}`,
+			type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+			options: [],
+			dropdown_values_key: this.dynamicdropdownvaluekey,
+			config: {
+				hideTopLabel: true,
+			},
+		};
+	}
 
 	findJobs(): void {
 		this.router.navigate(['./jobs'], {
 			queryParams: {
 				...(this.formGroup.value.term && { term: this.formGroup.value.term }),
 				...(this.formGroup.value.city && { city: this.formGroup.value.city }),
-				...(this.formGroup.value.functional_area && { functional_area: this.formGroup.value.functional_area }),
+				...(this.formGroup.value?.[this.dynamicdropdownlabel] && {
+					[this.dynamicdropdownlabel]: this.formGroup.value[this.dynamicdropdownlabel],
+				}),
 			},
 		});
 	}
