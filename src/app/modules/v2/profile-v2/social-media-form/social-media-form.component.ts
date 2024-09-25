@@ -26,23 +26,30 @@ export class SocialMediaFormComponent implements OnInit {
 				id: 1,
 				key: PROFILE_SOCIAL_MEDIA.FACEBOOK.key,
 				value: 'job_seeker.facebook_url',
+				disabled: false,
 			},
 			{
 				id: 2,
 				key: PROFILE_SOCIAL_MEDIA.LINKEDIN.key,
 				value: 'job_seeker.linkedin_url',
+				disabled: false,
 			},
 			{
 				id: 3,
 				key: PROFILE_SOCIAL_MEDIA.TWITTER.key,
 				value: 'job_seeker.twitter_url',
+				disabled: false,
 			},
 			{
 				id: 4,
 				key: PROFILE_SOCIAL_MEDIA.SKYPE.key,
 				value: 'job_seeker.skype',
+				disabled: false,
 			},
 		],
+		config: {
+			isWithClearAfterSelect: true,
+		},
 	});
 
 	facebookUrl: InputBase<string> = new TextBox({
@@ -139,38 +146,26 @@ export class SocialMediaFormComponent implements OnInit {
 	}
 
 	changed(event: any): void {
-		if (!this.selectedSocials.includes(event.id)) {
-			this.selectedSocials.push(event.id);
+		if (!event.id) {
+			return;
 		}
+		this.selectedSocials.push(event.id);
+		this.handleSocialMediaOptions();
+	}
+
+	handleSocialMediaOptions(): void {
+		this.socialMedia.options?.forEach(option => {
+			option.disabled = this.selectedSocials.includes(option.key);
+		});
 	}
 
 	remove(id: any): void {
 		this.selectedSocials = this.selectedSocials.filter(item => item !== id);
 		this.formGroup.get(id)?.setValue('');
 		this.formGroup.get(id)?.markAsPristine();
-
-		this.updateDropdownControl();
+		this.handleSocialMediaOptions();
 	}
-	updateDropdownControl(): void {
-		const dropdownControl = this.formGroup.get('social_media');
 
-		if (!dropdownControl) {
-			return;
-		}
-
-		if (this.selectedSocials.length === 0) {
-			dropdownControl.setValue('');
-			dropdownControl.markAsPristine();
-		} else {
-			const firstSelected = this.selectedSocials[0];
-			const social = this.allSocialMedia.find(socialMedia => socialMedia.key === firstSelected);
-
-			if (social) {
-				dropdownControl.setValue(social.key);
-				dropdownControl.markAsDirty();
-			}
-		}
-	}
 	fillFormControlValues(): void {
 		this.allSocialMedia.forEach(social => {
 			const value = this.formData?.[social.key];
