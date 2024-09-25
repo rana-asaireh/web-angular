@@ -11,12 +11,12 @@ import { DynamicPageService } from 'src/app/modules/public-pages/services/dynami
 })
 export class TermsOfServiceComponent implements OnInit {
 	isLoading = true;
-	isCurrentLanuageArabic = false;
+	isCurrentLanguageArabic = false;
 	termsContent = '';
 	constructor(private dynamicPageService: DynamicPageService, private currentUserService: CurrentUserService) {}
 
 	ngOnInit(): void {
-		this.isCurrentLanuageArabic = this.currentUserService.getCurrentLanguage() === LANGUAGE.AR;
+		this.isCurrentLanguageArabic = this.currentUserService.getCurrentLanguage() === LANGUAGE.AR;
 		this.loadTermsPage();
 	}
 

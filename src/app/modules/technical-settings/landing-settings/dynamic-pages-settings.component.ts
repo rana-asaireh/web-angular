@@ -15,10 +15,10 @@ import { DYNAMIC_PAGES_TRANSLATIONS_KEYS } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-landing-settings',
-	templateUrl: './landing-settings.component.html',
-	styleUrls: ['./landing-settings.component.scss'],
+	templateUrl: './dynamic-pages-settings.component.html',
+	styleUrls: ['./dynamic-pages-settings.component.scss'],
 })
-export class LandingSettingsComponent implements OnInit, AfterViewInit {
+export class DynamicPagesSettingsComponent implements OnInit, AfterViewInit {
 	@ViewChild('htmlEditor') private htmlEditor!: ElementRef<HTMLElement>;
 	@ViewChild('javascriptEditor') private javascriptEditor!: ElementRef<HTMLElement>;
 	formGroup: FormGroup = new FormGroup({});

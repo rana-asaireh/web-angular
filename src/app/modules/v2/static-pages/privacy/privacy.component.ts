@@ -12,11 +12,11 @@ import { DynamicPageService } from 'src/app/modules/public-pages/services/dynami
 export class PrivacyComponent implements OnInit {
 	isLoading = true;
 	privacyContent = '';
-	isCurrentLanuageArabic = false;
+	isCurrentLanguageArabic = false;
 	constructor(private dynamicPageService: DynamicPageService, private currentUserService: CurrentUserService) {}
 
 	ngOnInit(): void {
-		this.isCurrentLanuageArabic = this.currentUserService.getCurrentLanguage() === LANGUAGE.AR;
+		this.isCurrentLanguageArabic = this.currentUserService.getCurrentLanguage() === LANGUAGE.AR;
 		this.loadTermsPage();
 	}
 

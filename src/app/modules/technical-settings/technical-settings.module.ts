@@ -4,7 +4,7 @@ import { SharedModule } from '@shared/shared.module';
 import { ReactiveFormsModule } from '@angular/forms';
 import { TechnicalSettingsRoutingModule } from './technical-settings-routing.module';
 import { SettingsFormComponent } from './settings-form/settings-form.component';
-import { LandingSettingsComponent } from './landing-settings/landing-settings.component';
+import { DynamicPagesSettingsComponent } from './landing-settings/dynamic-pages-settings.component';
 import { NgbCollapseModule, NgbNavModule } from '@ng-bootstrap/ng-bootstrap';
 import { SmsSettingsComponent } from './sms-settings/sms-settings.component';
 import { LoginProvidersComponent } from './login-providers/login-providers.component';
@@ -28,7 +28,7 @@ import { TechnicalSupportSettingsComponent } from './technical-support-settings/
 @NgModule({
 	declarations: [
 		SettingsFormComponent,
-		LandingSettingsComponent,
+		DynamicPagesSettingsComponent,
 		SmsSettingsComponent,
 		LoginProvidersComponent,
 		SocialMediaSettingsComponent,

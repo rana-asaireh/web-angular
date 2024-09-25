@@ -1,20 +1,21 @@
 import {
 	Component,
 	ComponentFactoryResolver,
-	Injector,
 	ElementRef,
 	Input,
 	ComponentFactory,
 	ComponentRef,
 	OnDestroy,
 	DoCheck,
+	Injector,
 } from '@angular/core';
 import { LogoComponent } from '@shared/components/logo/logo.component';
 import { LanguageSelectorComponent } from '@shared/components/language-selector/language-selector.component';
 import { TranslateService } from '@ngx-translate/core';
-import { camelCase } from '@shared/utilities/string';
 import { QuickSearchBoxComponent } from '@shared/components/quick-search-box/quick-search-box.component';
 import { ButtonComponent } from '@shared/components/hyr-ui/components/button';
+import { DynamicPageService } from 'src/app/modules/public-pages/services/dynamic-page.service';
+import { camelCase } from '@shared/utilities/string';
 
 @Component({
 	selector: 'hyr-dynamic-content-viewer',
@@ -31,13 +32,13 @@ export class DynamicContentViewerComponent implements OnDestroy, DoCheck {
 		QuickSearchBoxComponent,
 		ButtonComponent,
 	];
-	xmlDoc: Document | null = null;
 
 	constructor(
 		componentFactoryResolver: ComponentFactoryResolver,
 		elementRef: ElementRef,
 		private injector: Injector,
 		public translate: TranslateService,
+		private dynamicPageService: DynamicPageService,
 	) {
 		this.hostElement = elementRef.nativeElement;
 		this.componentsList.forEach((component: any) => {
@@ -78,17 +79,17 @@ export class DynamicContentViewerComponent implements OnDestroy, DoCheck {
 		setTimeout(() => {
 			this.translatePage();
 		});
-		this.compileCustomJavascript();
-		this.addMaterialIconCDN();
+		this.dynamicPageService.compileCustomJavascript(this.hostElement?.getElementsByTagName('script')[0]?.innerHTML);
+		this.dynamicPageService.addMaterialIconCDN();
 	}
 
-	compileCustomJavascript(): void {
-		const newScript = document?.createElement('script');
-		const scriptContents = document?.createTextNode(this.hostElement?.getElementsByTagName('script')[0]?.innerHTML);
-		if (scriptContents) {
-			newScript.appendChild(scriptContents);
-			document.body.appendChild(newScript);
-		}
+	ngDoCheck(): void {
+		this.dynamicPageService.detectChangesForComponents(this.embeddedComponents);
+	}
+
+	ngOnDestroy(): void {
+		// destroy these components else there will be memory leaks
+		this.dynamicPageService.destroyComponentAndRemoveTags(this.embeddedComponents);
 	}
 
 	translatePage(): void {
@@ -98,32 +99,5 @@ export class DynamicContentViewerComponent implements OnDestroy, DoCheck {
 				item.innerHTML = this.translate.instant(item.innerText.trim().toLowerCase());
 			}
 		});
-	}
-
-	addMaterialIconCDN() {
-		const linkTag = document?.createElement('link');
-		linkTag.href = 'https://fonts.googleapis.com/icon?family=Material+Icons';
-		linkTag.rel = 'stylesheet';
-		linkTag.id = 'materialIconCdn';
-		document.head.appendChild(linkTag);
-	}
-
-	ngDoCheck(): void {
-		this.embeddedComponents.forEach(comp => comp.changeDetectorRef.detectChanges());
-	}
-
-	ngOnDestroy(): void {
-		// destroy these components else there will be memory leaks
-		this.embeddedComponents.forEach(comp => comp.destroy());
-		this.embeddedComponents.length = 0;
-		this.removeTagFromHead({ tagId: 'materialIconCdn' });
-		this.removeTagFromHead({ tagId: 'customLandingPageCss' });
-	}
-
-	removeTagFromHead({ tagId }: { tagId: string }) {
-		const tag = document.getElementById(tagId);
-		if (tag) {
-			document.head.removeChild(tag);
-		}
 	}
 }
