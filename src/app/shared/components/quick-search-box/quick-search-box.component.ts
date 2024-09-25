@@ -15,6 +15,7 @@ export class QuickSearchBoxComponent implements OnInit {
 	@Input() showterm: string | boolean = false;
 	@Input() dynamicdropdownvaluekey = DROPDOWN_VALUES.SECTORS;
 	@Input() dynamicdropdownlabel = 'sector';
+	@Input() dynamicdropdownkey = 'sector';
 	formGroup: FormGroup = new FormGroup({});
 	term: DynamicInput = {
 		key: 'term',
@@ -53,9 +54,9 @@ export class QuickSearchBoxComponent implements OnInit {
 
 	initializeDropdown(): void {
 		this.dynamicDropdown = {
-			key: this.dynamicdropdownlabel || 'sector',
-			label: `landing_page.${this.dynamicdropdownlabel || `sector`}`,
-			placeholder: `landing_page.${this.dynamicdropdownlabel || `sector`}`,
+			key: this.dynamicdropdownkey,
+			label: `landing_page.${this.dynamicdropdownlabel}`,
+			placeholder: `landing_page.${this.dynamicdropdownlabel}`,
 			type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 			options: [],
 			dropdown_values_key: this.dynamicdropdownvaluekey,
@@ -70,8 +71,8 @@ export class QuickSearchBoxComponent implements OnInit {
 			queryParams: {
 				...(this.formGroup.value.term && { term: this.formGroup.value.term }),
 				...(this.formGroup.value.city && { city: this.formGroup.value.city }),
-				...(this.formGroup.value?.[this.dynamicdropdownlabel] && {
-					[this.dynamicdropdownlabel]: this.formGroup.value[this.dynamicdropdownlabel],
+				...(this.formGroup.value?.[this.dynamicdropdownkey] && {
+					[this.dynamicdropdownkey]: this.formGroup.value[this.dynamicdropdownkey],
 				}),
 			},
 		});
