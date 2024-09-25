@@ -43,7 +43,7 @@ export class SharedFiltersComponent implements OnInit, OnChanges {
 	@Input() form: FormGroup = new FormGroup({});
 	formData: any = {};
 	@Input() filterKey = '';
-	searchBarFilterOptions = objectDeepCopy(SEARCH_BAR_FILTER_OPTIONS);
+	SEARCH_BAR_FILTER_OPTIONS = objectDeepCopy(SEARCH_BAR_FILTER_OPTIONS);
 	filterInput: Dropdown = new Dropdown({
 		key: 'filter',
 		label: 'Search',
@@ -52,7 +52,7 @@ export class SharedFiltersComponent implements OnInit, OnChanges {
 			isSearchable: false,
 			isFilterField: true,
 		},
-		options: this.filterOptions && this.filterOptions.length ? this.filterOptions : this.searchBarFilterOptions,
+		options: this.filterOptions && this.filterOptions.length ? this.filterOptions : this.SEARCH_BAR_FILTER_OPTIONS,
 		validation: { required: false },
 		placeholder: this.filterPlaceHolder || 'settings.admin.user_status',
 		value: this.filter || '',
@@ -111,7 +111,7 @@ export class SharedFiltersComponent implements OnInit, OnChanges {
 		});
 
 		this.filterInput.options =
-			this.filterOptions && this.filterOptions.length ? this.filterOptions : this.searchBarFilterOptions;
+			this.filterOptions && this.filterOptions.length ? this.filterOptions : this.SEARCH_BAR_FILTER_OPTIONS;
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
@@ -130,7 +130,8 @@ export class SharedFiltersComponent implements OnInit, OnChanges {
 				hideTopLabel: true,
 				canClearAll: false,
 			},
-			options: this.filterOptions && this.filterOptions.length ? this.filterOptions : this.searchBarFilterOptions,
+			options:
+				this.filterOptions && this.filterOptions.length ? this.filterOptions : this.SEARCH_BAR_FILTER_OPTIONS,
 			validation: { required: false },
 			placeholder: this.filterPlaceHolder || 'settings.admin.user_status',
 			value: this.filter || '',
