@@ -1,7 +1,7 @@
 <ng-container *ngIf="!isLoading">
 	<ng-container *ngIf="isAutomaticParsingCvEnabled && !isFillManuallyTypeSelected && completeStep === 0">
 		<hyr-registration-form-fill-type
-			(handleShowingRegistrationForm)="handleShowingRegistrationForm()"
+			(handleShowingRegistrationForm)="setIsFillManuallyTypeSelectedValue({ value: true })"
 		></hyr-registration-form-fill-type>
 	</ng-container>
 	<div

@@ -60,8 +60,8 @@ export class RegistrationFormComponent implements OnInit {
 		}
 	}
 
-	handleShowingRegistrationForm(): void {
-		this.isFillManuallyTypeSelected = true;
+	setIsFillManuallyTypeSelectedValue({ value }: { value: boolean }): void {
+		this.isFillManuallyTypeSelected = value;
 	}
 
 	navigateToProfile(): void {
@@ -180,7 +180,7 @@ export class RegistrationFormComponent implements OnInit {
 
 	back(): void {
 		if (this.completeStep === 0) {
-			this.isFillManuallyTypeSelected = false;
+			this.setIsFillManuallyTypeSelectedValue({ value: false });
 			return;
 		}
 		this.isSubmitDisabled = true;

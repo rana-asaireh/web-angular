@@ -39,6 +39,11 @@ export class RegistrationFormFillTypeComponent implements OnInit {
 		},
 	];
 
+	fillRegistrationFormTypeActions = {
+		[this.fillRegistrationFormTypeKeys.cvParsing]: () => this.handleUploadCv(),
+		[this.fillRegistrationFormTypeKeys.fillManually]: () => this.handleShowingRegistrationForm.emit(),
+	};
+
 	constructor(
 		private registrationFormService: RegistrationFormService,
 		public modalService: NgbModal,
@@ -62,11 +67,7 @@ export class RegistrationFormFillTypeComponent implements OnInit {
 	}: {
 		fillRegistrationFormTypeKey: string;
 	}): void {
-		if (fillRegistrationFormTypeKey === this.fillRegistrationFormTypeKeys.fillManually) {
-			this.handleShowingRegistrationForm.emit();
-			return;
-		}
-		this.handleUploadCv();
+		this.fillRegistrationFormTypeActions[fillRegistrationFormTypeKey]();
 	}
 
 	openUploadCvModal(): NgbModalRef {
@@ -77,6 +78,7 @@ export class RegistrationFormFillTypeComponent implements OnInit {
 		modalReference.componentInstance.submitLabel = 'others.upload';
 		modalReference.componentInstance.type = MODAL_TYPES.FORM;
 		modalReference.componentInstance.confirmationType = 'submit';
+		this.generateUploadCvModalInputSchema({ modalReference });
 		return modalReference;
 	}
 
@@ -141,7 +143,6 @@ export class RegistrationFormFillTypeComponent implements OnInit {
 
 	handleUploadCv(): void {
 		const modalReference = this.openUploadCvModal();
-		this.generateUploadCvModalInputSchema({ modalReference });
 		modalReference.result
 			.then(() => {
 				this.submitFillDataByCvFile();
