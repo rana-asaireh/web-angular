@@ -61,7 +61,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 	@Output() inputTypeChanged = new EventEmitter();
 	@Input() showIsSensitiveDataCheckbox = false;
 	@Input() showConfirmationMessageForSensitiveDataCheckbox = true;
-	isInputTypeCanShowIsSensitiveCheckbox = false;
+	isSensitiveCheckboxShown = false;
 	selectedDropDownValue: DROPDOWN_VALUES | string | undefined;
 	selectedInputTypeValue: string | undefined;
 	inputBuilderTypes = INPUT_BUILDER_TYPES;
@@ -363,9 +363,6 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			this.formGroup.get(this.isSensitiveDataCheckbox.key)?.disable();
 			this.formGroup.get(this.isSearchable.key)?.disable();
 		}
-		if (this.inputData?.validations?.isFloat) {
-			this.formGroup.get(this.isSensitiveDataCheckbox.key)?.disable();
-		}
 	}
 
 	minValueChanges(event: any): void {
@@ -529,12 +526,14 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 	}
 
 	checkIfCanShowSensitiveCheckbox(): void {
-		this.isInputTypeCanShowIsSensitiveCheckbox = [
-			this.inputBuilderInputs.UPLOAD,
-			this.inputBuilderInputs.FREE_TEXT,
-			this.inputBuilderInputs.TEXT_INPUT,
-			this.inputBuilderInputs.PHONE,
-		].includes(this.formGroup.getRawValue().inputTypes);
+		this.isSensitiveCheckboxShown =
+			this.showIsSensitiveDataCheckbox &&
+			[
+				this.inputBuilderInputs.UPLOAD,
+				this.inputBuilderInputs.FREE_TEXT,
+				this.inputBuilderInputs.TEXT_INPUT,
+				this.inputBuilderInputs.PHONE,
+			].includes(this.formGroup.getRawValue().inputTypes);
 	}
 
 	removeAllControls(): void {
@@ -602,7 +601,6 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			const onSwitchSensitiveDataToTrue = () => {
 				this.formGroup.controls?.searchable?.patchValue(false);
 				this.formGroup.controls?.show_filter_as?.patchValue(undefined);
-				this.formGroup.controls?.isFloat?.patchValue(undefined);
 			};
 			if (this.showConfirmationMessageForSensitiveDataCheckbox) {
 				const modalReference = this.modalService.open(ModalComponent, { ariaLabelledBy: 'modal-basic-title' });
@@ -627,7 +625,6 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		this.updateNumberOfCharactersValidation();
 		this.initShowFilterAsInput();
 		this.formGroup.get('prefix')?.patchValue(undefined);
-		this.formGroup.controls?.is_sensitive_data?.patchValue(false);
 	}
 
 	updateNumberOfCharactersValidation(): void {

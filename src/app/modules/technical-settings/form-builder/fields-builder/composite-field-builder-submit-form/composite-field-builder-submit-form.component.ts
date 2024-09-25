@@ -44,7 +44,6 @@ export class CompositeFieldBuilderSubmitFormComponent implements OnInit {
 	compositeFieldsChildren: DynamicInput = { key: '', label: '', type: '', children: [] };
 	compositeFieldId = '';
 	isButtonDisabled = false;
-	INPUT_BUILDER_TYPES = INPUT_BUILDER_TYPES;
 
 	constructor(
 		private fieldsBuilderService: FieldsBuilderService,
@@ -267,28 +266,24 @@ export class CompositeFieldBuilderSubmitFormComponent implements OnInit {
 		const inputConfigModalReference = this.modalService.open(InputBuilderModalComponent, {
 			centered: true,
 		});
-		const clonedField = JSON.parse(JSON.stringify(field));
+
 		inputConfigModalReference.componentInstance.inputData = field;
-		inputConfigModalReference.componentInstance.showValidations = !field.pre_defined;
+		inputConfigModalReference.componentInstance.showValidations = true;
 		inputConfigModalReference.componentInstance.showWithComment = false;
 		inputConfigModalReference.componentInstance.showWithBar = true;
 		inputConfigModalReference.componentInstance.disableOnEdit = true;
 		inputConfigModalReference.componentInstance.showPrefix = true;
 		inputConfigModalReference.componentInstance.showNumberOfCharacters = true;
 		inputConfigModalReference.componentInstance.showIsSensitiveDataCheckbox = true;
-		inputConfigModalReference.componentInstance.hideMainFields = field.pre_defined;
 		inputConfigModalReference.componentInstance.availableInputTypes = Object.values(INPUT_BUILDER_TYPES)
 			.map((inputType: string) => {
 				return inputType;
 			})
 			.filter(value => value !== INPUT_BUILDER_TYPES.TIME_PICKER);
-
 		inputConfigModalReference.result.then(
 			(data: DynamicInput) => {
 				if (this.compositeFieldsChildren.children) {
-					this.compositeFieldsChildren.children[fieldIndex] = field.pre_defined
-						? { ...clonedField, is_sensitive_data: data?.value?.is_sensitive_data }
-						: data.value;
+					this.compositeFieldsChildren.children[fieldIndex] = data.value;
 				}
 			},
 			() => {},
