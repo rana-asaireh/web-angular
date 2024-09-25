@@ -145,7 +145,7 @@ export class SocialMediaFormComponent implements OnInit {
 		this.fillFormControlValues();
 	}
 
-	changed(event: any): void {
+	changed(event: Profile): void {
 		if (!event.id) {
 			return;
 		}
