@@ -98,7 +98,7 @@
         "sms_api_information": {
             "api_sid": "رقم حساب المزود",
             "api_username": "اسم مستخدم مزود الرسائل",
-            "api_link": "لنك الAPI"
+            "api_link": "رابط واجهة برمجة التطبيقات"
 
         },
         "website_settings": "إعدادات الموقع",
@@ -193,6 +193,7 @@
         "webex_api_link": "رابط ويبيكس واجهة برمجة التطبيقات",
         "webex_client_id": "رقم ويبيكس للعميل",
         "webex_secret_id": "رقم ويبيكس العميل السري",
+
         "webex_scope": "مجال ويبيكس",
         "webex_enabled": "مفعل",
         "hide_salary_scale": "إخفاء مقياس الراتب عن مدير التوظيف",
