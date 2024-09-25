@@ -751,10 +751,14 @@
 					<h6 class="fs-16">
 						{{ 'technical_settings.registration_form_settings' | translate }}
 					</h6>
-					<div class="d-flex flex-column align-items-baseline">
+					<div class="d-flex flex-column align-items-baseline gap-2">
 						<hyr-dynamic-input-painter
 							[formGroup]="formGroup"
 							[inputData]="registrationFormCategoriesInput"
+						></hyr-dynamic-input-painter>
+						<hyr-dynamic-input-painter
+							[formGroup]="formGroup"
+							[inputData]="automaticParsingCVInput"
 						></hyr-dynamic-input-painter>
 					</div>
 				</div>

@@ -29,7 +29,7 @@
 			[accept]="input.config?.accept ? input.config?.accept : ''"
 			[fileExtensions]="input?.config?.extensions || ALL_EXTENSIONS"
 			(uploadSuccess)="fileUploaded($event)"
-			(uploadFail)="uploadFailed.emit()"
+			(uploadFail)="uploadFail()"
 			(validationError)="validationFailed($event)"
 			class="m-0 justify-content-center align-items-center"
 			[showPreviewContainer]="

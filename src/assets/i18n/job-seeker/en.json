@@ -346,6 +346,13 @@
         "add_new_button_popover_content": "You can Add New {{name}} When You Fill All Required Fields",
         "summary_update_success": "Summary updated successfully",
         "company_hint": "Must only contain alphabetical characters and numbers",  
-        "social_media":"Social Media"
+        "social_media":"Social Media",
+        "complete_profile":"Complete Profile",
+        "complete_profile_message":"Create your complete profile by uploading your CV or creating it manually",
+        "fill_manually":"Fill Manually",
+        "upload_cv_&_Fill":"Upload CV & Fill",
+        "upload_your_cv_message":"The System Will Automatically Parse The Document To Extract Relevant Information.",
+        "upload_your_cv":"Upload your CV",
+        "parsing_process_message":"The CV parsing process may take 1-2 minutes to complete. please be patient."
     }
 }

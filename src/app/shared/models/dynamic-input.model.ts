@@ -137,6 +137,9 @@ export interface DynamicInputConfigs {
 	asButton?: boolean;
 	custom_error_msg?: string[];
 	isWithCancelSelectedItemConfirmation?: boolean;
+	uploadStarted?: ({ fileKey }: { fileKey: string }) => void;
+	fileUploaded?: () => void;
+	uploadFailed?: () => void;
 }
 
 export interface Validations {
