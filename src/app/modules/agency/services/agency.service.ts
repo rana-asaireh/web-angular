@@ -366,7 +366,7 @@ export class AgencyService {
 	parseRow(agencyCandidateProtectedWorkFlow = false, firstRow: Excel.Row, row: Excel.Row, jobPostId: string): any {
 		const newRow = {};
 
-		const currentLanguage = this.currentUserService.getCurrentLanguage(); // تعديل حسب خدمتك
+		const currentLanguage = this.currentUserService.getCurrentLanguage();
 		const fields = !agencyCandidateProtectedWorkFlow
 			? currentLanguage === 'ar'
 				? this.fieldsMapArabic
