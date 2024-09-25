@@ -1,6 +1,7 @@
-import { INPUT_BUILDER_TYPES, SEARCH_BAR_FILTER_OPTIONS_V2 } from '@shared/constants/inputs';
+import { INPUT_BUILDER_TYPES, SEARCH_BAR_FILTER_OPTIONS } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
+import { objectDeepCopy } from '@shared/utilities/object';
 
 export const usersSchema: FiltersSchema[] = [
 	{
@@ -50,7 +51,7 @@ export const usersSchema: FiltersSchema[] = [
 				key: 'status',
 				label: 'status',
 				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-				options: SEARCH_BAR_FILTER_OPTIONS_V2.map(({ value }) => {
+				options: objectDeepCopy(SEARCH_BAR_FILTER_OPTIONS).map(({ value }) => {
 					return {
 						_id: value,
 						option: value,

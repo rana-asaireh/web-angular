@@ -38,11 +38,7 @@ export const SEARCH_BAR_FILTER_OPTIONS = [
 	{ id: 2, key: 'active', value: 'active' },
 	{ id: 3, key: 'deleted', value: 'deleted' },
 ];
-export const SEARCH_BAR_FILTER_OPTIONS_V2 = [
-	{ id: 1, key: 'all', value: 'all' },
-	{ id: 2, key: 'active', value: 'active' },
-	{ id: 3, key: 'deleted', value: 'deleted' },
-];
+
 export const INPUT_BUILDER_TYPES = {
 	TEXT_INPUT: 'text_input',
 	FREE_TEXT: 'free_text',
