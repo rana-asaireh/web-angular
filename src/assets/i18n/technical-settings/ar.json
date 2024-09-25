@@ -193,7 +193,6 @@
         "webex_api_link": "رابط ويبيكس واجهة برمجة التطبيقات",
         "webex_client_id": "رقم ويبيكس للعميل",
         "webex_secret_id": "رقم ويبيكس العميل السري",
-
         "webex_scope": "مجال ويبيكس",
         "webex_enabled": "مفعل",
         "hide_salary_scale": "إخفاء مقياس الراتب عن مدير التوظيف",
