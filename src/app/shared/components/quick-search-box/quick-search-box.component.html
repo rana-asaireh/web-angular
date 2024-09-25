@@ -1,16 +1,20 @@
-<div class="d-flex flex-wrap quick-search-container">
-	<div class="col-12 search-input" *ngIf="showterm">
-		<hyr-dynamic-input-painter [formGroup]="formGroup" [inputData]="term"></hyr-dynamic-input-painter>
-	</div>
-	<div class="d-flex flex-wrap align-items-center justify-content-around w-100 inputs-container">
+<div class="d-flex flex-wrap quick-search-box-container">
+	<div class="col-12 quick-search-box-search-input" *ngIf="showterm">
 		<hyr-dynamic-input-painter
-			class="col-12 col-md-5 mt-3 dropdown-search"
+			class="quick-search-box-search-input-container"
+			[formGroup]="formGroup"
+			[inputData]="term"
+		></hyr-dynamic-input-painter>
+	</div>
+	<div class="d-flex flex-wrap align-items-center justify-content-around w-100 quick-search-box-inputs-container">
+		<hyr-dynamic-input-painter
+			class="col-12 col-md-5 mt-3 quick-search-box-dropdown-search"
 			[formGroup]="formGroup"
 			[inputData]="dynamicDropdown"
 			*ngIf="showdynamicdropdown && dynamicDropdown"
 		></hyr-dynamic-input-painter>
 		<hyr-dynamic-input-painter
-			class="col-12 col-md-5 mt-3 city-search"
+			class="col-12 col-md-5 mt-3 quick-search-box-city-search"
 			[renderCountryWithCity]="false"
 			[selectedCountry]="selectedcountry"
 			*ngIf="selectedcountry"
@@ -18,9 +22,9 @@
 			[inputData]="city"
 		>
 		</hyr-dynamic-input-painter>
-		<div class="col-md-2 mt-3 button-wrapper">
+		<div class="col-md-2 mt-3 quick-search-box-button-wrapper">
 			<hyr-button
-				class="button-container"
+				class="quick-search-box-button-container"
 				label="landing_page.find_jobs"
 				(clicked)="findJobs()"
 				[ngClass]="{ 'px-3': !showdynamicdropdown && !selectedcountry }"
