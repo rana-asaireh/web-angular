@@ -174,5 +174,4 @@ export interface Profile {
 	facebook_url?: string;
 	twitter_url?: string;
 	grandfather_name?: string;
-	id: number;
 }

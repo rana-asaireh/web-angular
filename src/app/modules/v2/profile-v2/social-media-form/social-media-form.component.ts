@@ -143,13 +143,14 @@ export class SocialMediaFormComponent implements OnInit {
 		this.formGroup.addControl('linkedin_url', this.inputsGenerator.generateFormControl(this.linkedin));
 		this.formGroup.addControl('skype_id', this.inputsGenerator.generateFormControl(this.skype));
 		this.fillFormControlValues();
+		this.initializeSelectedSocials();
 	}
 
-	changed(event: Profile): void {
-		if (!event.id) {
+	changed(socialMediaID: string): void {
+		if (!socialMediaID) {
 			return;
 		}
-		this.selectedSocials.push(event.id);
+		this.selectedSocials.push(socialMediaID);
 		this.handleSocialMediaOptions();
 	}
 
@@ -158,7 +159,14 @@ export class SocialMediaFormComponent implements OnInit {
 			option.disabled = this.selectedSocials.includes(option.key);
 		});
 	}
-
+	initializeSelectedSocials(): void {
+		this.allSocialMedia.forEach(social => {
+			const value = this.formData?.[social.key];
+			if (value) {
+				this.selectedSocials.push(social.key);
+			}
+		});
+	}
 	remove(id: any): void {
 		this.selectedSocials = this.selectedSocials.filter(item => item !== id);
 		this.formGroup.get(id)?.setValue('');
