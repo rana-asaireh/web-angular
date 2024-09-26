@@ -90,18 +90,19 @@ export class UsersListComponent implements OnInit {
 	}
 
 	openUserModal(user?: User): void {
-		const modalReference = this.modalService.open(UserModalComponent);
-		if (user) {
-			modalReference.componentInstance.userId = user._id;
-		}
-
-		modalReference.result
-			.then(({ isOnSubmitSuccess }) => {
-				if (isOnSubmitSuccess) {
-					this.loadUsers();
-				}
-			})
-			.catch(() => {});
+		try {
+			const modalReference = this.modalService.open(UserModalComponent);
+			if (user) {
+				modalReference.componentInstance.userId = user._id;
+			}
+			modalReference.result
+				.then(({ isOnSubmitSuccess }) => {
+					if (isOnSubmitSuccess) {
+						this.loadUsers();
+					}
+				})
+				.catch(() => {});
+		} catch (error) {}
 	}
 
 	deleteModal(user: User): void {
