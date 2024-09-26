@@ -94,11 +94,14 @@ export class UsersListComponent implements OnInit {
 		if (user) {
 			modalReference.componentInstance.userId = user._id;
 		}
-		modalReference.result.then(({ isOnSubmitSuccess }) => {
-			if (isOnSubmitSuccess) {
-				this.loadUsers();
-			}
-		});
+
+		modalReference.result
+			.then(({ isOnSubmitSuccess }) => {
+				if (isOnSubmitSuccess) {
+					this.loadUsers();
+				}
+			})
+			.catch(() => {});
 	}
 
 	deleteModal(user: User): void {
