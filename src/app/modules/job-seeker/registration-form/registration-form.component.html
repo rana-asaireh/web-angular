@@ -1,12 +1,18 @@
 <ng-container *ngIf="!isLoading">
-	<ng-container *ngIf="isAutomaticParsingCvEnabled && !isFillManuallyTypeSelected && completeStep === 0">
+	<ng-container
+		*ngIf="isAutomaticParsingCvEnabled && !isFillManuallyTypeSelected && completeStep === 0 && !isUploadedByAdmin"
+	>
 		<hyr-registration-form-fill-type
 			(handleShowingRegistrationForm)="setIsFillManuallyTypeSelectedValue({ value: true })"
 		></hyr-registration-form-fill-type>
 	</ng-container>
 	<div
 		class="d-flex flex-column w-100 pb-3"
-		*ngIf="isAutomaticParsingCvEnabled ? isFillManuallyTypeSelected || completeStep > 0 : stepsCount"
+		*ngIf="
+			isAutomaticParsingCvEnabled
+				? isFillManuallyTypeSelected || completeStep > 0 || isUploadedByAdmin
+				: stepsCount
+		"
 	>
 		<div class="d-flex justify-content-start px-3 px-md-0 my-4">
 			<a (click)="onViewAllJobsClick()" class="cursor-pointer">{{ 'job_seeker.view_all_jobs' | translate }}</a>

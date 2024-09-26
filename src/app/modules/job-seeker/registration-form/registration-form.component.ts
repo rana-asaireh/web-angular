@@ -39,6 +39,7 @@ export class RegistrationFormComponent implements OnInit {
 	isFillManuallyTypeSelected = false;
 	completeStep = 0;
 	isLoading = true;
+	isUploadedByAdmin = false;
 
 	constructor(
 		private registrationFormService: RegistrationFormService,
@@ -73,6 +74,7 @@ export class RegistrationFormComponent implements OnInit {
 			(data: Profile) => {
 				if (!data.completed) {
 					this.completeStep = data.complete_step;
+					this.isUploadedByAdmin = !!data.uploaded_by;
 					this.activeStepNumber =
 						actionType === this.formActionTypes.back ? --this.activeStepNumber : data.complete_step;
 					this.getRegistrationFormStep(this.activeStepNumber, data);
