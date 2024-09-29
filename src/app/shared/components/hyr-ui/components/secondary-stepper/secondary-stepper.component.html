@@ -25,7 +25,11 @@
 						class="text-left pl-0 text-truncate-lg-one-line word-break-all"
 						[ngbTooltip]="step.levelName"
 						[title]="step.levelName"
-						[ngClass]="[title ? 'fs-14 font-weight-bold' : 'fs-12 text-color']"
+						[ngClass]="[
+							title
+								? 'fs-14 font-weight-bold text-truncate-one-line text-left'
+								: 'fs-12 text-left text-color'
+						]"
 					>
 						{{ step.levelName }}
 					</span>
