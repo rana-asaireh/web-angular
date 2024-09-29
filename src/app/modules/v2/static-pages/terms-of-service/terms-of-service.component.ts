@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { DYNAMIC_PAGES_CODES } from '@shared/constants/general';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { DynamicPageService } from 'src/app/modules/public-pages/services/dynamic-page.service';
+import { DynamicPageService } from '../services/dynamic-page.service';
 
 @Component({
 	selector: 'hyr-terms-of-service',
@@ -17,10 +17,10 @@ export class TermsOfServiceComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.isCurrentLanguageArabic = this.currentUserService.getCurrentLanguage() === LANGUAGE.AR;
-		this.loadTermsPage();
+		this.loadTermsPageContent();
 	}
 
-	loadTermsPage(): void {
+	loadTermsPageContent(): void {
 		this.dynamicPageService.getDynamicPage({ name: DYNAMIC_PAGES_CODES.TERMS_AND_CONDITIONS_PAGE }).subscribe(
 			({ content }) => {
 				this.isLoading = false;

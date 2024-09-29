@@ -17,7 +17,7 @@ export const apiPaths = {
 		update: environment.apiPath + '/landing-page',
 	},
 	dynamicPages: {
-		getDynamicPages: environment.apiPath + '/dynamic-page/all',
+		getDynamicPages: environment.apiPath + '/dynamic-page',
 		updateDynamicPage: environment.apiPath + '/dynamic-page',
 		getDynamicPage: environment.apiPath + '/dynamic-page/{name}',
 	},

@@ -1,4 +1,4 @@
-import { ComponentRef, Injectable } from '@angular/core';
+import { Injectable } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
@@ -19,9 +19,9 @@ export class DynamicPageService {
 		private validateExcelFileService: FilesService,
 	) {}
 
-	getActiveLanding(): Observable<any> {
-		return this.http.get(`${apiPaths.landing.getActiveLanding}`).pipe(
-			map((result: any) => {
+	getActiveLanding(): Observable<string> {
+		return this.http.get<DynamicPage>(`${apiPaths.landing.getActiveLanding}`).pipe(
+			map((result: DynamicPage) => {
 				return result.content;
 			}),
 		);
@@ -64,40 +64,5 @@ export class DynamicPageService {
 			},
 		};
 		return this.validateExcelFileService.validateExcelFile(dynamicExcelData);
-	}
-
-	destroyComponentAndRemoveTags(embeddedComponents: ComponentRef<any>[]): void {
-		embeddedComponents.forEach(comp => comp.destroy());
-		embeddedComponents.length = 0;
-		this.removeTagFromHead({ tagId: 'materialIconCdn' });
-		this.removeTagFromHead({ tagId: 'customLandingPageCss' });
-	}
-
-	removeTagFromHead({ tagId }: { tagId: string }) {
-		const tag = document.getElementById(tagId);
-		if (tag) {
-			document.head.removeChild(tag);
-		}
-	}
-
-	addMaterialIconCDN() {
-		const linkTag = document?.createElement('link');
-		linkTag.href = 'https://fonts.googleapis.com/icon?family=Material+Icons';
-		linkTag.rel = 'stylesheet';
-		linkTag.id = 'materialIconCdn';
-		document.head.appendChild(linkTag);
-	}
-
-	compileCustomJavascript(script: string): void {
-		const newScript = document?.createElement('script');
-		const scriptContents = document?.createTextNode(script);
-		if (scriptContents) {
-			newScript.appendChild(scriptContents);
-			document.body.appendChild(newScript);
-		}
-	}
-
-	detectChangesForComponents(embeddedComponents: ComponentRef<any>[]): void {
-		embeddedComponents.forEach(comp => comp.changeDetectorRef.detectChanges());
 	}
 }

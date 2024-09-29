@@ -7,7 +7,7 @@ import { KabiGdpProgramComponent } from './kabi-gdp-program/kabi-gdp-program.com
 import { KabiPioneersCampaignComponent } from './kabi-pioneers-campaign/kabi-pioneers-campaign.component';
 import { TalentHubSubmissionComponent } from './talent-hub-submission/talent-hub-submission.component';
 import { SharedModule } from '@shared/shared.module';
-import { DynamicContentViewerComponent } from './dynamic-content-viewer/dynamic-content-viewer.component';
+import { LandingPageModule } from '../../landing-page/landing-page.module';
 @NgModule({
 	declarations: [
 		PrivacyComponent,
@@ -15,8 +15,7 @@ import { DynamicContentViewerComponent } from './dynamic-content-viewer/dynamic-
 		KabiGdpProgramComponent,
 		KabiPioneersCampaignComponent,
 		TalentHubSubmissionComponent,
-		DynamicContentViewerComponent,
 	],
-	imports: [CommonModule, TranslateModule, SharedModule],
+	imports: [CommonModule, TranslateModule, SharedModule, LandingPageModule],
 })
 export class StaticPagesModule {}

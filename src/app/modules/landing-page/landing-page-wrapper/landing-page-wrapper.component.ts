@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { DynamicPageService } from '../../public-pages/services/dynamic-page.service';
+import { DynamicPageService } from '../../v2/static-pages/services/dynamic-page.service';
 
 @Component({
 	selector: 'hyr-landing-page-wrapper',

@@ -1,6 +1,5 @@
 import { AfterViewInit, Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { DynamicPageService } from '../../public-pages/services/dynamic-page.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import * as ace from 'ace-builds';
@@ -12,6 +11,7 @@ import { Observable } from 'rxjs';
 import { environment } from '../../../../environments/environment.prod';
 import { DynamicPage } from '@shared/models/landing-page.model';
 import { DYNAMIC_PAGES_TRANSLATIONS_KEYS } from '@shared/constants/general';
+import { DynamicPageService } from '@v2/static-pages/services/dynamic-page.service';
 
 @Component({
 	selector: 'hyr-landing-settings',

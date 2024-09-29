@@ -1,19 +1,20 @@
 import {
 	Component,
 	ComponentFactoryResolver,
+	Injector,
 	ElementRef,
 	Input,
 	ComponentFactory,
 	ComponentRef,
 	OnDestroy,
 	DoCheck,
-	Injector,
 } from '@angular/core';
 import { LogoComponent } from '@shared/components/logo/logo.component';
 import { LanguageSelectorComponent } from '@shared/components/language-selector/language-selector.component';
 import { TranslateService } from '@ngx-translate/core';
 import { CarouselComponent } from './components/carousel/carousel.component';
 import { JobPostSmallCardComponent } from './components/job-post-small-card/job-post-small-card.component';
+import { camelCase } from '@shared/utilities/string';
 import { LoginBarComponent } from './components/login-bar/login-bar.component';
 import { BurgerMenuComponent } from './components/burger-menu/burger-menu.component';
 import { RegistrationFormsListComponent } from '../job-seeker/registration-form/components/registration-forms-list/registration-forms-list.component';
@@ -21,14 +22,12 @@ import { QuickSearchBoxComponent } from '@shared/components/quick-search-box/qui
 import { JobPostDropDownValuesCardComponent } from './job-post-dropdown-values-card/job-post-dropdown-values-card.component';
 import { ButtonComponent } from '@shared/components/hyr-ui/components/button';
 import { JobPostsSliderComponent } from './components/job-posts-slider/job-posts-slider.component';
-import { DynamicPageService } from '../public-pages/services/dynamic-page.service';
-import { camelCase } from '@shared/utilities/string';
 
 @Component({
 	selector: 'hyr-dynamic-content-viewer',
 	template: '',
 })
-export class ContentViewerComponent implements OnDestroy, DoCheck {
+export class DynamicPageContentViewerComponent implements OnDestroy, DoCheck {
 	private hostElement: HTMLElement;
 	private embeddedComponentFactories: Map<string, ComponentFactory<any>> = new Map();
 	private embeddedComponents: ComponentRef<any>[] = [];
@@ -52,7 +51,6 @@ export class ContentViewerComponent implements OnDestroy, DoCheck {
 		elementRef: ElementRef,
 		private injector: Injector,
 		public translate: TranslateService,
-		private dynamicPageService: DynamicPageService,
 	) {
 		this.hostElement = elementRef.nativeElement;
 		this.componentsList.forEach((component: any) => {
@@ -62,7 +60,7 @@ export class ContentViewerComponent implements OnDestroy, DoCheck {
 	}
 
 	@Input()
-	set content(content: any) {
+	set content(content: string) {
 		this.ngOnDestroy();
 		if (content) {
 			this.buildComponents(content);
@@ -93,19 +91,18 @@ export class ContentViewerComponent implements OnDestroy, DoCheck {
 		setTimeout(() => {
 			this.translatePage();
 		});
-		this.dynamicPageService.compileCustomJavascript(this.hostElement?.getElementsByTagName('script')[0]?.innerHTML);
-		this.dynamicPageService.addMaterialIconCDN();
-
+		this.compileCustomJavascript();
+		this.addMaterialIconCDN();
 		this.addCustomStyleOnlyForLandingPage();
 	}
 
-	ngDoCheck(): void {
-		this.dynamicPageService.detectChangesForComponents(this.embeddedComponents);
-	}
-
-	ngOnDestroy(): void {
-		// destroy these components else there will be memory leaks
-		this.dynamicPageService.destroyComponentAndRemoveTags(this.embeddedComponents);
+	compileCustomJavascript(): void {
+		const newScript = document?.createElement('script');
+		const scriptContents = document?.createTextNode(this.hostElement?.getElementsByTagName('script')[0]?.innerHTML);
+		if (scriptContents) {
+			newScript.appendChild(scriptContents);
+			document.body.appendChild(newScript);
+		}
 	}
 
 	translatePage(): void {
@@ -117,10 +114,37 @@ export class ContentViewerComponent implements OnDestroy, DoCheck {
 		});
 	}
 
+	addMaterialIconCDN() {
+		const linkTag = document?.createElement('link');
+		linkTag.href = 'https://fonts.googleapis.com/icon?family=Material+Icons';
+		linkTag.rel = 'stylesheet';
+		linkTag.id = 'materialIconCdn';
+		document.head.appendChild(linkTag);
+	}
+
+	ngDoCheck(): void {
+		this.embeddedComponents.forEach(comp => comp.changeDetectorRef.detectChanges());
+	}
+
+	ngOnDestroy(): void {
+		// destroy these components else there will be memory leaks
+		this.embeddedComponents.forEach(comp => comp.destroy());
+		this.embeddedComponents.length = 0;
+		this.removeTagFromHead({ tagId: 'materialIconCdn' });
+		this.removeTagFromHead({ tagId: 'customLandingPageCss' });
+	}
+
 	addCustomStyleOnlyForLandingPage() {
 		const styleTag = document?.createElement('style');
 		styleTag.id = 'customLandingPageCss';
 		styleTag.innerText = 'body,\n' + '.text-black,\n' + '.text-body {\n' + '    color: var(--body-color);\n' + '}';
 		document.head.appendChild(styleTag);
+	}
+
+	removeTagFromHead({ tagId }: { tagId: string }) {
+		const tag = document.getElementById(tagId);
+		if (tag) {
+			document.head.removeChild(tag);
+		}
 	}
 }
