@@ -1,5 +1,6 @@
 {
     "job_seeker": {
+        "view_job_details": "View Job Details",
         "delete_account" : "Delete My Account",
         "are_you_sure_you_want_to_delete_account" : "Are you sure you want to delete your account?",
         "if_you_delete_the_data" : " If you delete the data, your account will be immediately deactivated",

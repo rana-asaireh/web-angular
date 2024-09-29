@@ -32,8 +32,8 @@ export class JobListItemComponent implements OnInit {
 	currentUserLanguage = '';
 	logo: SafeUrl | undefined = undefined;
 	logoError = false;
-	// monthlySalaryRange = '';
-	// convertedMonthlySalaryRange = '';
+	monthlySalaryRange = '';
+	convertedMonthlySalaryRange = '';
 	publishingTime = {
 		publishingDatedDays: 0,
 		publishingDateHours: 0,
@@ -56,20 +56,20 @@ export class JobListItemComponent implements OnInit {
 		this.getWebsiteSettings();
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.getLogo();
-		// this.getMonthlySalaryRange();
+		this.getMonthlySalaryRange();
 		this.generatePublishDateTime();
 	}
 
-	// getMonthlySalaryRange(): void {
-	// 	this.monthlySalaryRange = `
-	// 	 ${this.jobPost?.extra_details?.expected_monthly_salary_from} -
-	// 	 ${this.jobPost?.extra_details?.expected_monthly_salary_to}`;
+	getMonthlySalaryRange(): void {
+		this.monthlySalaryRange = `
+		 ${this.jobPost?.extra_details?.expected_monthly_salary_from} -
+		 ${this.jobPost?.extra_details?.expected_monthly_salary_to}`;
 
-	// 	this.convertedMonthlySalaryRange = this.jobPost?.extra_details?.converted_expected_monthly_salary_from
-	// 		? `${this.jobPost?.extra_details?.converted_expected_monthly_salary_from} -
-	// 		 ${this.jobPost?.extra_details?.converted_expected_monthly_salary_to}`
-	// 		: '';
-	// }
+		this.convertedMonthlySalaryRange = this.jobPost?.extra_details?.converted_expected_monthly_salary_from
+			? `${this.jobPost?.extra_details?.converted_expected_monthly_salary_from} -
+			 ${this.jobPost?.extra_details?.converted_expected_monthly_salary_to}`
+			: '';
+	}
 
 	generatePublishDateTime(): void {
 		const publishingDate = this.jobPost.publishing_date;
