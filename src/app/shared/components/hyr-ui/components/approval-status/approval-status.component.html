@@ -1,6 +1,6 @@
 <span class="d-flex">
 	<ng-container *ngIf="status !== APPROVAL_STATUS.PENDING">
-		<span [ngClass]="[status === APPROVAL_STATUS.APPROVED ? 'text-success' : 'text-danger']">
+		<span class="d-contents" [ngClass]="[status === APPROVAL_STATUS.APPROVED ? 'text-success' : 'text-danger']">
 			{{
 				(status === APPROVAL_STATUS.APPROVED
 					? isShowLast
@@ -10,16 +10,16 @@
 				) | translate
 			}}
 		</span>
-		<span class="ml-1" *ngIf="approverName">{{ 'others.by' | translate }}</span>
-		<span class="ml-1" *ngIf="approverName">
+		<span class="ml-1 d-contents" *ngIf="approverName">{{ 'others.by' | translate }}</span>
+		<span class="ml-1 d-contents" *ngIf="approverName">
 			{{ approverName }}
 		</span>
-		<span class="ml-1" *ngIf="onBehalf">
+		<span class="ml-1 d-contents" *ngIf="onBehalf">
 			{{ 'others.on_behalf' | translate }}
 			{{ onBehalf | fullName }}
 		</span>
 	</ng-container>
-	<span *ngIf="status === APPROVAL_STATUS.PENDING" class="text-warning ml-1">
+	<span *ngIf="status === APPROVAL_STATUS.PENDING" class="text-warning ml-1 d-contents">
 		{{ 'others.pending' | translate }}
 	</span>
 </span>
