@@ -2,6 +2,10 @@ export function isObjectId(value: string): boolean {
 	return !!value.match(/^[0-9a-fA-F]{24}$/);
 }
 
+export function objectDeepCopy<T>(object: T): T {
+	return JSON.parse(JSON.stringify(object));
+}
+
 export function objectWithoutNullableData(object: any): any {
 	const objectWithoutEmptyData = {};
 	Object.keys(object)
