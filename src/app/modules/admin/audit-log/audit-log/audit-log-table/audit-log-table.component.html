@@ -1,31 +1,31 @@
 <table class="w-100 table-container">
 	<tr>
-		<th scope="col" class="heading-color table-header-item text-capitalize">
+		<th scope="col" class="heading-color table-header-item text-capitalize" width="250">
 			<div class="width-max-content">
 				{{ 'audit_log.date_and_time' | translate }}
 			</div>
 		</th>
-		<th scope="col" class="heading-color table-header-item text-capitalize">
+		<th scope="col" class="heading-color table-header-item text-capitalize" width="100">
 			<div class="width-max-content">
 				{{ 'audit_log.user_type' | translate }}
 			</div>
 		</th>
-		<th scope="col" class="heading-color table-header-item text-capitalize">
+		<th scope="col" class="heading-color table-header-item text-capitalize" width="250">
 			<div class="width-max-content">
 				{{ 'audit_log.user_name' | translate }}
 			</div>
 		</th>
-		<th scope="col" class="heading-color table-header-item text-capitalize">
+		<th scope="col" class="heading-color table-header-item text-capitalize" width="250">
 			<div class="width-max-content">
 				{{ 'audit_log.email_user' | translate }}
 			</div>
 		</th>
-		<th scope="col" class="heading-color table-header-item text-capitalize">
+		<th scope="col" class="heading-color table-header-item text-capitalize" width="150">
 			<div class="width-max-content">
 				{{ 'audit_log.addres_ip' | translate }}
 			</div>
 		</th>
-		<th scope="col" class="heading-color table-header-item text-capitalize">
+		<th scope="col" class="heading-color table-header-item text-capitalize" width="50">
 			<div class="width-max-content">
 				{{ 'audit_log.action_type' | translate }}
 			</div>
@@ -69,6 +69,7 @@
 			</td>
 			<td class="text-color fs-16 table-truncate-cell-lg" [title]="auditLog.object_name || ''">
 				{{ auditLog.object_name }}
+				<span *ngIf="auditLog.report_name"> - {{ 'audit_log.' + auditLog.report_name | translate }} </span>
 			</td>
 			<td width="50">
 				<hyr-button
