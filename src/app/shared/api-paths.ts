@@ -13,8 +13,13 @@ export const apiPaths = {
 		sync: environment.apiPath + '/translation/sync',
 	},
 	landing: {
-		getActiveLanding: environment.apiPath + '/landing-page',
+		getActiveLanding: environment.apiPath + '/dynamic-page/landing-page',
 		update: environment.apiPath + '/landing-page',
+	},
+	dynamicPages: {
+		getDynamicPages: environment.apiPath + '/dynamic-page',
+		updateDynamicPage: environment.apiPath + '/dynamic-page',
+		getDynamicPage: environment.apiPath + '/dynamic-page/{name}',
 	},
 	auth: {
 		login: environment.apiPath + '/auth/login/',

@@ -1,3 +1,20 @@
+<ul
+	ngbNav
+	#nav="ngbNav"
+	class="ml-n3"
+	[activeId]="selectedPageContent"
+	[ngClass]="{ 'cursor-not-allowed': isLoading }"
+	*ngIf="dynamicPages.length"
+>
+	<li ngbNavItem *ngFor="let dynamicPage of dynamicPages" [ngbNavItem]="dynamicPage.code" [disabled]="isLoading">
+		<a ngbNavLink (click)="!isLoading && changeDynamicPageContent(dynamicPage)">
+			<p class="m-0">
+				{{ DYNAMIC_PAGES_TRANSLATIONS_KEYS[dynamicPage.code] | translate }}
+			</p>
+		</a>
+	</li>
+</ul>
+
 <div class="d-flex flex-column">
 	<div class="d-flex justify-content-between align-items-center mb-3">
 		<h2 class="fs-20 text-capitalize">{{ 'technical_settings.update_landing_page_theme' | translate }}</h2>

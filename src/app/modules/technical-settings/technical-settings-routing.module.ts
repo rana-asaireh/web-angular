@@ -1,7 +1,7 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 import { SettingsFormComponent } from './settings-form/settings-form.component';
-import { LandingSettingsComponent } from './landing-settings/landing-settings.component';
+import { DynamicPagesSettingsComponent } from './landing-settings/dynamic-pages-settings.component';
 import { SmsSettingsComponent } from './sms-settings/sms-settings.component';
 import { LoginProvidersComponent } from './login-providers/login-providers.component';
 import { SystemLanguagesComponent } from './system-languages/system-languages.component';
@@ -14,7 +14,7 @@ import { TechnicalSupportSettingsComponent } from './technical-support-settings/
 
 const routes: Routes = [
 	{ path: 'website-settings', component: SettingsFormComponent },
-	{ path: 'landing', component: LandingSettingsComponent },
+	{ path: 'landing', component: DynamicPagesSettingsComponent },
 	{ path: 'sms-settings', component: SmsSettingsComponent },
 	{ path: 'technical-support', component: TechnicalSupportSettingsComponent },
 	{ path: 'login-providers', component: LoginProvidersComponent },

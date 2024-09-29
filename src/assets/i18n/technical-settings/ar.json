@@ -1,5 +1,8 @@
 {
     "technical_settings": {
+        "terms_and_conditions": "الشروط والأحكام",
+        "landing_page": "صفحة البداية",
+        "privacy_policy": "سياسة الخصوصية",
         "switch_to_cloudflare_recaptcha" : "تحويل الى تحقق الامان الخاص بكلاود فلير",
         "technical_support" : "الدعم الفني",
         "company_name_en" : "اسم الشركة (الإنجليزية)",

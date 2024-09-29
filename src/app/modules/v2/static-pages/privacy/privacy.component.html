@@ -1,171 +1,177 @@
-<div>
-	<h1 class="banner py-5 px-3 rounded-lg">{{ 'privacy.ats_privacy_policy' | translate }}</h1>
-	<div class="mx-5 break-word">
-		<div class="wrapper py-5 mt-3">
-			<div class="mt-3 mr-5">
-				<span class="mr-1 mt-4 ml-0 font-weight-bold text-headings"
-					>1. {{ 'privacy.introduction_v2' | translate }}</span
-				>
+<ng-container *ngIf="!isLoading">
+	<div *ngIf="!privacyContent">
+		<h1 class="banner py-5 px-3 rounded-lg">{{ 'privacy.ats_privacy_policy' | translate }}</h1>
+		<div class="mx-5 break-word">
+			<div class="wrapper py-5 mt-3">
+				<div class="mt-3 mr-5">
+					<span class="mr-1 mt-4 ml-0 font-weight-bold text-headings"
+						>1. {{ 'privacy.introduction_v2' | translate }}</span
+					>
 
-				<div class="mt-2 fs-16 text-color">{{ 'privacy.introduction_content_v2' | translate }}</div>
-			</div>
-
-			<div class="mt-3 mr-4">
-				<span class="mr-1 mt-4 ml-0 font-weight-bold text-headings"
-					>2. {{ 'privacy.information_we_collect_v2' | translate }}</span
-				>
-
-				<div class="mt-2 fs-16 text-color">
-					{{ 'privacy.information_we_collect_types' | translate }}
-					<ul>
-						<li>{{ 'privacy.information_we_collect_content_one' | translate }}</li>
-						<li>{{ 'privacy.information_we_collect_content_two' | translate }}</li>
-						<li>{{ 'privacy.information_we_collect_content_three' | translate }}</li>
-					</ul>
+					<div class="mt-2 fs-16 text-color">{{ 'privacy.introduction_content_v2' | translate }}</div>
 				</div>
-			</div>
 
-			<div class="mt-3 mr-4">
-				<span class="mr-1 mt-4 ml-0 font-weight-bold text-headings"
-					>3. {{ 'privacy.how_we_use_your_information_v2' | translate }}</span
-				>
-				<div class="mt-2 fs-16 text-color">
-					{{ 'privacy.how_we_use_your_information_purposes' | translate }}
-					<ul>
-						<li>{{ 'privacy.how_we_use_your_information_content_one' | translate }}</li>
-						<li>{{ 'privacy.how_we_use_your_information_content_two' | translate }}</li>
-						<li>{{ 'privacy.how_we_use_your_information_content_three' | translate }}</li>
-						<li>{{ 'privacy.how_we_use_your_information_content_four' | translate }}</li>
-					</ul>
-				</div>
-			</div>
-			<div class="mt-3 mr-4">
-				<span class="mr-1 mt-4 ml-0 font-weight-bold text-headings"
-					>4. {{ 'privacy.information_Sharing_v2' | translate }}</span
-				>
-				<div class="mt-2 fs-16 text-color">
-					{{ 'privacy.information_Sharing_personal_information' | translate }}
-					<ul>
-						<li>{{ 'privacy.information_Sharing_content_one' | translate }}</li>
-						<li>{{ 'privacy.information_Sharing_content_two' | translate }}</li>
-						<li>{{ 'privacy.information_Sharing_content_three' | translate }}</li>
-					</ul>
-				</div>
-			</div>
+				<div class="mt-3 mr-4">
+					<span class="mr-1 mt-4 ml-0 font-weight-bold text-headings"
+						>2. {{ 'privacy.information_we_collect_v2' | translate }}</span
+					>
 
-			<div class="mt-3 mr-4">
-				<span class="mr-1 mt-4 ml-0 font-weight-bold text-headings"
-					>5. {{ 'privacy.cookies_and_Tracking_Technologies_v2' | translate }}</span
-				>
-				<div class="mt-2 fs-16 text-color">
-					{{ 'privacy.cookies_and_Tracking_Technologies_personal_information_v2' | translate }}
-					<ul>
-						<li>
-							<span class="mt-2 mr-1 text-heading font-weight-bold fs-16">{{
-								'privacy.google_Analytics' | translate
-							}}</span
-							>{{ 'privacy.cookies_and_Tracking_Technologies_content_one_v2' | translate }}
-						</li>
-
-						<li>
-							<span class="mt-2 mr-1 text-heading font-weight-bold fs-16">{{
-								'privacy.google_reCAPTCHA' | translate
-							}}</span
-							>{{ 'privacy.cookies_and_Tracking_Technologies_content_two_v2' | translate }}
-						</li>
-					</ul>
-					<div>
-						<span class="mt-2 mr-1 text-heading font-weight-bold fs-16">{{
-							'privacy.consent_Management' | translate
-						}}</span
-						>{{ 'privacy.cookies_and_Tracking_Technologies_content_three_v2' | translate }}
+					<div class="mt-2 fs-16 text-color">
+						{{ 'privacy.information_we_collect_types' | translate }}
+						<ul>
+							<li>{{ 'privacy.information_we_collect_content_one' | translate }}</li>
+							<li>{{ 'privacy.information_we_collect_content_two' | translate }}</li>
+							<li>{{ 'privacy.information_we_collect_content_three' | translate }}</li>
+						</ul>
 					</div>
 				</div>
-			</div>
 
-			<div class="mt-3 mr-4">
-				<span class="mr-1 mt-4 ml-0 font-weight-bold text-headings"
-					>6. {{ 'privacy.security_v2' | translate }}</span
-				>
-				<div class="mt-2 fs-16 text-color">{{ 'privacy.security_content' | translate }}</div>
-			</div>
-
-			<div class="mt-3 mr-4">
-				<span class="mr-1 mt-4 ml-0 font-weight-bold text-headings"
-					>7. {{ 'privacy.access_update_and_removal_of_information_v2' | translate }}</span
-				>
-				<div class="mt-2 fs-16 text-color">
-					{{ 'privacy.access_update_and_removal_of_information_content_v2' | translate }}
+				<div class="mt-3 mr-4">
+					<span class="mr-1 mt-4 ml-0 font-weight-bold text-headings"
+						>3. {{ 'privacy.how_we_use_your_information_v2' | translate }}</span
+					>
+					<div class="mt-2 fs-16 text-color">
+						{{ 'privacy.how_we_use_your_information_purposes' | translate }}
+						<ul>
+							<li>{{ 'privacy.how_we_use_your_information_content_one' | translate }}</li>
+							<li>{{ 'privacy.how_we_use_your_information_content_two' | translate }}</li>
+							<li>{{ 'privacy.how_we_use_your_information_content_three' | translate }}</li>
+							<li>{{ 'privacy.how_we_use_your_information_content_four' | translate }}</li>
+						</ul>
+					</div>
 				</div>
-			</div>
+				<div class="mt-3 mr-4">
+					<span class="mr-1 mt-4 ml-0 font-weight-bold text-headings"
+						>4. {{ 'privacy.information_Sharing_v2' | translate }}</span
+					>
+					<div class="mt-2 fs-16 text-color">
+						{{ 'privacy.information_Sharing_personal_information' | translate }}
+						<ul>
+							<li>{{ 'privacy.information_Sharing_content_one' | translate }}</li>
+							<li>{{ 'privacy.information_Sharing_content_two' | translate }}</li>
+							<li>{{ 'privacy.information_Sharing_content_three' | translate }}</li>
+						</ul>
+					</div>
+				</div>
 
-			<div class="mt-3 mr-4">
-				<span class="mr-1 mt-4 ml-0 font-weight-bold text-headings"
-					>8. {{ 'privacy.rights_of_data_owner_and_how_to_exercise_these_rights_v2' | translate }}</span
-				>
-			</div>
-			<div class="mt-2 fs-16 text-color">
-				<ul>
-					<li>
-						<div class="mt-3 mr-4">
-							<strong>{{ 'privacy.right_to_access' | translate }}</strong>
-							{{ 'privacy.right_to_access_content_v2' | translate }}
-						</div>
-					</li>
-					<li>
-						<div class="mt-3 mr-4">
-							<strong>{{ 'privacy.right_to_rectification' | translate }}</strong>
-							{{ 'privacy.right_to_rectification_content_v2' | translate }}
-						</div>
-					</li>
-					<li>
-						<div class="mt-3 mr-4">
-							<strong>{{ 'privacy.right_to_erasure' | translate }}</strong>
-							{{ 'privacy.right_to_erasure_content' | translate }}
-						</div>
-					</li>
-					<li>
-						<div class="mt-3 mr-4">
-							<strong>{{ 'privacy.right_to_restrict_processing' | translate }}</strong>
-							{{ 'privacy.right_to_restrict_processing_content_v2' | translate }}
-						</div>
-					</li>
-					<li>
-						<div class="mt-3 mr-4">
-							<strong>{{ 'privacy.right_to_object' | translate }}</strong>
-							{{ 'privacy.right_to_object_content_v2' | translate }}
-						</div>
-					</li>
-					<li>
-						<div class="mt-3 mr-4">
-							<strong>{{ 'privacy.right_to_withdraw_consent' | translate }}</strong>
-							{{ 'privacy.right_to_withdraw_consent_content_v2' | translate }}
-						</div>
-					</li>
-					<li>
-						<div class="mt-3 mr-4">
-							<strong>{{ 'privacy.right_to_complain' | translate }}</strong>
-							{{ 'privacy.right_to_complain_content_v2' | translate }}
-						</div>
-					</li>
-					<li>
-						<div class="mt-3 mr-4">
-							<strong>{{
-								'privacy.right_to_not_be_subject_to_automated_decision_making' | translate
-							}}</strong>
-							{{ 'privacy.right_to_not_be_subject_to_automated_decision_making_content' | translate }}
-						</div>
-					</li>
-				</ul>
-			</div>
+				<div class="mt-3 mr-4">
+					<span class="mr-1 mt-4 ml-0 font-weight-bold text-headings"
+						>5. {{ 'privacy.cookies_and_Tracking_Technologies_v2' | translate }}</span
+					>
+					<div class="mt-2 fs-16 text-color">
+						{{ 'privacy.cookies_and_Tracking_Technologies_personal_information_v2' | translate }}
+						<ul>
+							<li>
+								<span class="mt-2 mr-1 text-heading font-weight-bold fs-16">{{
+									'privacy.google_Analytics' | translate
+								}}</span
+								>{{ 'privacy.cookies_and_Tracking_Technologies_content_one_v2' | translate }}
+							</li>
 
-			<div class="mt-3 mr-4">
-				<span class="mr-1 mt-4 ml-0 font-weight-bold text-headings"
-					>9. {{ 'privacy.policy_updates_v2' | translate }}</span
-				>
-				<div class="mt-2 fs-16 text-color">{{ 'privacy.policy_updates_content' | translate }}</div>
+							<li>
+								<span class="mt-2 mr-1 text-heading font-weight-bold fs-16">{{
+									'privacy.google_reCAPTCHA' | translate
+								}}</span
+								>{{ 'privacy.cookies_and_Tracking_Technologies_content_two_v2' | translate }}
+							</li>
+						</ul>
+						<div>
+							<span class="mt-2 mr-1 text-heading font-weight-bold fs-16">{{
+								'privacy.consent_Management' | translate
+							}}</span
+							>{{ 'privacy.cookies_and_Tracking_Technologies_content_three_v2' | translate }}
+						</div>
+					</div>
+				</div>
+
+				<div class="mt-3 mr-4">
+					<span class="mr-1 mt-4 ml-0 font-weight-bold text-headings"
+						>6. {{ 'privacy.security_v2' | translate }}</span
+					>
+					<div class="mt-2 fs-16 text-color">{{ 'privacy.security_content' | translate }}</div>
+				</div>
+
+				<div class="mt-3 mr-4">
+					<span class="mr-1 mt-4 ml-0 font-weight-bold text-headings"
+						>7. {{ 'privacy.access_update_and_removal_of_information_v2' | translate }}</span
+					>
+					<div class="mt-2 fs-16 text-color">
+						{{ 'privacy.access_update_and_removal_of_information_content_v2' | translate }}
+					</div>
+				</div>
+
+				<div class="mt-3 mr-4">
+					<span class="mr-1 mt-4 ml-0 font-weight-bold text-headings"
+						>8. {{ 'privacy.rights_of_data_owner_and_how_to_exercise_these_rights_v2' | translate }}</span
+					>
+				</div>
+				<div class="mt-2 fs-16 text-color">
+					<ul>
+						<li>
+							<div class="mt-3 mr-4">
+								<strong>{{ 'privacy.right_to_access' | translate }}</strong>
+								{{ 'privacy.right_to_access_content_v2' | translate }}
+							</div>
+						</li>
+						<li>
+							<div class="mt-3 mr-4">
+								<strong>{{ 'privacy.right_to_rectification' | translate }}</strong>
+								{{ 'privacy.right_to_rectification_content_v2' | translate }}
+							</div>
+						</li>
+						<li>
+							<div class="mt-3 mr-4">
+								<strong>{{ 'privacy.right_to_erasure' | translate }}</strong>
+								{{ 'privacy.right_to_erasure_content' | translate }}
+							</div>
+						</li>
+						<li>
+							<div class="mt-3 mr-4">
+								<strong>{{ 'privacy.right_to_restrict_processing' | translate }}</strong>
+								{{ 'privacy.right_to_restrict_processing_content_v2' | translate }}
+							</div>
+						</li>
+						<li>
+							<div class="mt-3 mr-4">
+								<strong>{{ 'privacy.right_to_object' | translate }}</strong>
+								{{ 'privacy.right_to_object_content_v2' | translate }}
+							</div>
+						</li>
+						<li>
+							<div class="mt-3 mr-4">
+								<strong>{{ 'privacy.right_to_withdraw_consent' | translate }}</strong>
+								{{ 'privacy.right_to_withdraw_consent_content_v2' | translate }}
+							</div>
+						</li>
+						<li>
+							<div class="mt-3 mr-4">
+								<strong>{{ 'privacy.right_to_complain' | translate }}</strong>
+								{{ 'privacy.right_to_complain_content_v2' | translate }}
+							</div>
+						</li>
+						<li>
+							<div class="mt-3 mr-4">
+								<strong>{{
+									'privacy.right_to_not_be_subject_to_automated_decision_making' | translate
+								}}</strong>
+								{{ 'privacy.right_to_not_be_subject_to_automated_decision_making_content' | translate }}
+							</div>
+						</li>
+					</ul>
+				</div>
+
+				<div class="mt-3 mr-4">
+					<span class="mr-1 mt-4 ml-0 font-weight-bold text-headings"
+						>9. {{ 'privacy.policy_updates_v2' | translate }}</span
+					>
+					<div class="mt-2 fs-16 text-color">{{ 'privacy.policy_updates_content' | translate }}</div>
+				</div>
+				<div class="mt-2 fs-16 text-color">{{ 'privacy.right_to_complain_content_v2' | translate }}</div>
 			</div>
-			<div class="mt-2 fs-16 text-color">{{ 'privacy.right_to_complain_content_v2' | translate }}</div>
 		</div>
 	</div>
-</div>
+
+	<div *ngIf="privacyContent" [ngClass]="{ 'arabic text-left': isCurrentLanguageArabic }">
+		<hyr-dynamic-content-viewer [content]="privacyContent"></hyr-dynamic-content-viewer>
+	</div>
+</ng-container>
