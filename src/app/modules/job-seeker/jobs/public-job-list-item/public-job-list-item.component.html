@@ -6,7 +6,7 @@
 >
 	<ng-template #itemTemplate>
 		<div class="d-flex flex-column justify-content-between h-100 w-100 text-capitalize">
-			<div class="d-flex justify-content-between no-gutters">
+			<div class="d-flex flex-wrap justify-content-between no-gutters">
 				<div class="d-flex gap-1">
 					<div class="border-gray-light rounded fit-height-content fit-width-content">
 						<div *ngIf="!logoError && logo" class="logo rounded p-1">
@@ -110,7 +110,7 @@
 						</div>
 					</div>
 				</div>
-				<div class="d-flex align-items-center gap-1">
+				<div class="d-flex align-items-center gap-1 my-2">
 					<hyr-button
 						type="btn-outline-dark"
 						icon="ri-share-forward-line"

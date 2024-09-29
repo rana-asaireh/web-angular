@@ -52,10 +52,10 @@
 						{{ jobPost?.extra_details?.job_country?.job_post }}
 					</span>
 
-					<!-- <span class="fs-14 text-color" *ngIf="jobPost?.publishing_date">
+					<span class="fs-14 text-color" *ngIf="jobPost?.publishing_date">
 						{{ 'job_seeker.posted_on' | translate }}
 						<hyr-date [date]="jobPost?.publishing_date" formatType="date"></hyr-date>
-					</span> -->
+					</span>
 
 					<!-- <span
 						class="fs-14"
@@ -72,62 +72,58 @@
 						<hyr-date [date]="jobPost?.extra_details?.start_date" formatType="date"></hyr-date>
 					</span> -->
 
-					<!-- <span class="fs-14 text-color" *ngIf="jobPost?.extra_details?.expiry_date">
+					<span class="fs-14 text-color" *ngIf="jobPost?.extra_details?.expiry_date">
 						{{ 'job_seeker.closes_on' | translate }}
 						<hyr-date [date]="jobPost?.extra_details?.expiry_date" formatType="date"></hyr-date>
-					</span> -->
-					<div class="fs-14 text-color">
-						<span *ngIf="publishingTime.publishingDatedDays >= 1; else hrs_and_min">
+					</span>
+				</div>
+				<div class="fs-14 text-color">
+					<span *ngIf="publishingTime.publishingDatedDays >= 1; else hrs_and_min">
+						{{
+							'job_seeker.days_ago'
+								| translate
+									: {
+											days: publishingTime.publishingDatedDays
+									  }
+						}}
+					</span>
+					<ng-template #hrs_and_min>
+						<span
+							*ngIf="publishingTime.publishingDateHours && publishingTime.publishingDateMinutes; else hrs"
+						>
 							{{
-								'job_seeker.days_ago'
+								'job_seeker.hr_and_min_ago'
 									| translate
 										: {
-												days: publishingTime.publishingDatedDays
+												hrs: publishingTime.publishingDateHours,
+												mins: publishingTime.publishingDateMinutes
 										  }
 							}}
 						</span>
-						<ng-template #hrs_and_min>
-							<span
-								*ngIf="
-									publishingTime.publishingDateHours && publishingTime.publishingDateMinutes;
-									else hrs
-								"
-							>
-								{{
-									'job_seeker.hr_and_min_ago'
-										| translate
-											: {
-													hrs: publishingTime.publishingDateHours,
-													mins: publishingTime.publishingDateMinutes
-											  }
-								}}
-							</span>
-						</ng-template>
-						<ng-template #hrs>
-							<span *ngIf="publishingTime.publishingDateHours; else min">
-								{{
-									'job_seeker.hr_ago'
-										| translate
-											: {
-													hrs: publishingTime.publishingDateHours
-											  }
-								}}
-							</span>
-						</ng-template>
-						<ng-template #min>
-							<span *ngIf="publishingTime.publishingDateMinutes">
-								{{
-									'job_seeker.min_ago'
-										| translate
-											: {
-													mins: publishingTime.publishingDateMinutes
-											  }
-								}}
-							</span>
-						</ng-template>
-					</div>
+					</ng-template>
+					<ng-template #hrs>
+						<span *ngIf="publishingTime.publishingDateHours; else min">
+							{{
+								'job_seeker.hr_ago'
+									| translate
+										: {
+												hrs: publishingTime.publishingDateHours
+										  }
+							}}
+						</span>
+					</ng-template>
+					<ng-template #min>
+						<span *ngIf="publishingTime.publishingDateMinutes">
+							{{
+								'job_seeker.min_ago'
+									| translate
+										: {
+												mins: publishingTime.publishingDateMinutes
+										  }
+							}}
+						</span>
+					</ng-template>
 				</div>
-
 				<div
 					class="d-flex flex-column align-items-center"
 					*ngIf="WebsiteSettings?.matching_score_enabled && score"

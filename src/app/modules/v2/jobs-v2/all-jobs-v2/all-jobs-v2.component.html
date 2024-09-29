@@ -1,9 +1,9 @@
-<div class="d-flex">
+<div class="d-flex flex-wrap">
 	<hyr-primary-card-wrapper
 		[showHeader]="true"
 		[withH100]="true"
 		*ngIf="searchData && !isCurrentUserLoggedIn"
-		class="col-12 col-md-3 px-0"
+		class="col-12 col-md-4 px-0"
 	>
 		<ng-template #headerTemplate>
 			<h6>{{ 'others.filter' | translate }}</h6>
@@ -21,7 +21,10 @@
 			></hyr-search-schema-builder>
 		</ng-template>
 	</hyr-primary-card-wrapper>
-	<div class="d-flex flex-column text-left col-12 col-md-9 px-0 pl-md-3">
+	<div
+		class="d-flex flex-column text-left"
+		[ngClass]="{ 'col-12 col-md-8 px-0 pl-md-3 mt-3 mt-md-0': !isCurrentUserLoggedIn }"
+	>
 		<hyr-page-header-wrapper
 			*ngIf="!websiteSettings.hide_jobs_filter_from_candidate_side && isCurrentUserLoggedIn"
 			[canShowFilter]="true"
@@ -37,7 +40,7 @@
 		</hyr-page-header-wrapper>
 
 		<div
-			class="d-flex flex-wrap align-items-stretch row-cols-1 row-cols-sm-2 row-cols-xxl-3 mt-3 mx-n2 row-gap-2"
+			class="d-flex flex-wrap align-items-stretch row-cols-1 row-cols-sm-2 row-cols-xxl-2 mt-3 mx-n2 row-gap-2"
 			*ngIf="!isLoading && jobPosts?.docs?.length && isCurrentUserLoggedIn"
 		>
 			<hyr-job-list-item
@@ -70,7 +73,7 @@
 
 		<hyr-pagination
 			*ngIf="!isLoading && jobPosts?.docs?.length"
-			class="d-flex align-items-end justify-content-end text-capitalize flex-fill"
+			class="d-flex justify-content-end text-capitalize flex-fill"
 			(valueChange)="changePage($event)"
 			[page]="paginationService.pagination.page"
 			[collectionSize]="paginationService.pagination.collectionSize"

@@ -1,5 +1,5 @@
 <div class="bg-white" *ngIf="!customizedFilter || (customizedFilter && listOfCustomizedFilters)">
-	<div *ngIf="withSearchFilter">
+	<div *ngIf="withSearchFilter" class="mb-3">
 		<hyr-search-input
 			[canShowFilter]="false"
 			[canShowSearch]="true"
