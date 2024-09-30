@@ -220,15 +220,10 @@ export class CurrentUserService {
 	/**
 	 * Set user data based where its add [local storage, session storage]
 	 */
-	setUserData(userData: any, rememberUser: boolean | string): void {
+	setUserData(userData: UserData, rememberUser: boolean | string, isWithHandlingUserDataSetId = true): void {
 		this.clearUserDataAndSessionFromLocalStorage();
-		const random = Math.random();
-		if (!this.previousUserDataSetId) {
-			this.previousUserDataSetId = random;
-			userData.userDataSetId = random;
-		} else {
-			this.previousUserDataSetId = userData.previousUserDataSetId;
-			userData.previousUserDataSetId = random;
+		if (isWithHandlingUserDataSetId) {
+			this.handleUserDataSetId(userData);
 		}
 		if (rememberUser) {
 			this.localStorageService.setLocalStorageItem('user', JSON.stringify(userData));
@@ -241,6 +236,17 @@ export class CurrentUserService {
 		this.pushDataLayer({
 			event: GOOGLE_TAGS_EVENTS.USER_LOGIN,
 		});
+	}
+
+	handleUserDataSetId(userData: UserData): void {
+		const random = Math.random();
+		if (!this.previousUserDataSetId) {
+			this.previousUserDataSetId = random;
+			userData.userDataSetId = random;
+		} else {
+			this.previousUserDataSetId = userData.userDataSetId;
+			userData.userDataSetId = random;
+		}
 	}
 
 	// clear user data and session from localStorage
@@ -278,7 +284,7 @@ export class CurrentUserService {
 		const currentUserData = this.getUserData();
 		currentUserData.user.profile_picture = profilePicture;
 		const rememberMe = !!currentUserData;
-		this.setUserData(currentUserData, rememberMe);
+		this.setUserData(currentUserData, rememberMe, false);
 		this.profilePictureObservable.next(profilePicture);
 	}
 
