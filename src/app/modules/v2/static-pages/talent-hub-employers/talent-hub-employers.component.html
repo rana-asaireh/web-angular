@@ -799,7 +799,7 @@
                         <a href="#" class="text-white translate">{{"talent_hub.translation_3" | translate}}</a> -->
 				</div>
 				<div class="d-flex align-items-center justify-content-end mt-2 mb-2">
-					<hyr-language-selector></hyr-language-selector>
+					<hyr-language-selector [showTwoButtons]="false" selectorType="button"></hyr-language-selector>
 				</div>
 			</div>
 		</nav>
@@ -1300,62 +1300,21 @@
 
 	<footer class="py-120">
 		<div class="container">
-			<div class="row">
-				<div class="col-lg-6">
-					<div>
-						<img src="https://techtalents.ai/api/files?fileKey=colord-logo.webp" alt="" class="pb-3" />
-						<!-- <div class="py-3">
-							<svg
-								width="124"
-								height="32"
-								viewBox="0 0 124 32"
-								fill="none"
-								xmlns="http://www.w3.org/2000/svg"
-							>
-								<rect width="32" height="32" rx="4" fill="#F8F7FE" />
-								<path
-									d="M13.4022 22C18.6855 22 21.5747 17.3837 21.5747 13.3807C21.5747 13.2495 21.5722 13.119 21.5666 12.9891C22.1287 12.5601 22.6139 12.0289 22.9993 11.4204C22.4847 11.6617 21.9308 11.8241 21.3499 11.8973C21.9429 11.5223 22.3982 10.929 22.6129 10.2218C22.0491 10.5746 21.4322 10.8233 20.789 10.9571C20.2649 10.3683 19.5187 10 18.6924 10C17.1062 10 15.8199 11.3567 15.8199 13.029C15.8199 13.2667 15.8451 13.4979 15.8944 13.7197C13.5071 13.593 11.3903 12.3876 9.9736 10.5546C9.71844 11.0169 9.58422 11.5423 9.58466 12.0772C9.58466 13.1282 10.0918 14.056 10.8629 14.5988C10.4067 14.5842 9.96063 14.4542 9.56201 14.2199C9.56159 14.2327 9.56159 14.2451 9.56159 14.2586C9.56159 15.7258 10.5517 16.9507 11.866 17.2282C11.6191 17.2992 11.3644 17.335 11.1086 17.3349C10.9274 17.3347 10.7466 17.3164 10.5687 17.2802C10.9344 18.4839 11.9948 19.3598 13.252 19.3843C12.2689 20.197 11.0304 20.681 9.68449 20.681C9.45293 20.681 9.22419 20.6671 8.99934 20.6391C10.2706 21.4984 11.78 21.9999 13.4023 21.9999"
-									fill="#263169"
-								/>
-								<rect x="46" width="32" height="32" rx="4" fill="#F8F7FE" />
-								<path
-									d="M65.4758 16.8545L65.8904 14.2201H63.2968V12.5106C63.2968 11.7899 63.6591 11.0875 64.8208 11.0875H66V8.84474C66 8.84474 64.9298 8.66675 63.9067 8.66675C61.7705 8.66675 60.3744 9.92836 60.3744 12.2124V14.2201H58V16.8545H60.3744V23.2227C60.8578 23.2965 61.3463 23.3335 61.8356 23.3334C62.3327 23.3334 62.8207 23.2955 63.2968 23.2227V16.8545H65.4758Z"
-									fill="#263169"
-								/>
-								<rect x="92" width="32" height="32" rx="4" fill="#F8F7FE" />
-								<path
-									fill-rule="evenodd"
-									clip-rule="evenodd"
-									d="M102.818 6.66675C102.784 6.66675 102.75 6.66717 102.716 6.66802H113.351C113.317 6.66717 113.283 6.66675 113.249 6.66675H102.818ZM113.279 25.3333H102.789C102.799 25.3334 102.808 25.3334 102.818 25.3334H113.249C113.259 25.3334 113.269 25.3334 113.279 25.3333ZM111.791 22.572H114.522L114.523 17.6856C114.523 15.2867 114.013 13.4428 111.245 13.4428C110.726 13.4232 110.211 13.5468 109.756 13.8001C109.3 14.0535 108.921 14.4273 108.659 14.8816H108.622V13.6643H106V22.5717H108.731V18.1653C108.731 17.0033 108.949 15.8779 110.371 15.8779C111.773 15.8779 111.791 17.2076 111.791 18.2405V22.572ZM102.038 12.1764C102.299 12.3527 102.605 12.4468 102.919 12.4468C103.127 12.4467 103.333 12.4052 103.525 12.3245C103.718 12.2438 103.892 12.1255 104.039 11.9764C104.187 11.8274 104.303 11.6504 104.383 11.4556C104.462 11.2609 104.503 11.0522 104.503 10.8414C104.503 10.5239 104.41 10.2136 104.236 9.94968C104.062 9.68576 103.814 9.48007 103.525 9.35864C103.235 9.23721 102.917 9.20548 102.609 9.26747C102.302 9.32946 102.019 9.48238 101.798 9.70689C101.576 9.93141 101.425 10.2174 101.364 10.5288C101.303 10.8402 101.335 11.1629 101.455 11.4562C101.575 11.7494 101.778 12.0001 102.038 12.1764ZM101.551 22.572H104.284V13.6643H101.551V22.572Z"
-									fill="#263169"
-								/>
-							</svg>
-						</div> -->
-						<p class="fs-16 gray-text py-3 translate">{{ 'talent_hub.translation_51' | translate }}</p>
-					</div>
+			<div class="d-flex justify-content-center">
+				<div class="w-50 d-flex justify-content-center flex-column align-items-center">
+					<img src="https://techtalents.ai/api/files?fileKey=colord-logo.webp" alt="" class="pb-3" />
+					<p class="fs-16 gray-text py-3 translate text-center">
+						{{ 'talent_hub.translation_51' | translate }}
+					</p>
+					<a href="#" class="fs-16 d-block gray-text mt-2 translate">{{
+						'talent_hub.translation_55' | translate
+					}}</a>
 				</div>
-				<div class="col-lg-6">
-					<div class="d-flex align-items-start justify-content-between flex-lg-row flex-column">
-						<div>
-							<p class="fs-24 black-color translate">{{ 'talent_hub.translation_52' | translate }}</p>
-							<a href="#" class="fs-16 d-block gray-text mt-2 translate">{{
-								'talent_hub.translation_53' | translate
-							}}</a>
-						</div>
-						<div>
-							<p class="fs-24 black-color translate">{{ 'talent_hub.translation_54' | translate }}</p>
-							<a href="#" class="fs-16 d-block gray-text mt-2 translate">{{
-								'talent_hub.translation_55' | translate
-							}}</a>
-							<a href="#" class="fs-16 d-block gray-text mt-2 translate">{{
-								'talent_hub.translation_56' | translate
-							}}</a>
-							<a href="#" class="fs-16 d-block gray-text mt-2 translate">{{
-								'talent_hub.translation_57' | translate
-							}}</a>
-						</div>
-					</div>
-				</div>
+			</div>
+			<div class="d-flex justify-content-end">
+				<a href="#" class="fs-16 d-block gray-text mt-2 translate">{{
+					'talent_hub.translation_57' | translate
+				}}</a>
 			</div>
 		</div>
 	</footer>
