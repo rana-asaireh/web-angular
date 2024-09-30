@@ -8,11 +8,9 @@ import { USER_TYPES } from '@shared/constants/users';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { getDifferenceInDays, getDifferenceInMS, getHours, getMinutes } from '@shared/utilities/dates';
 import { take } from 'rxjs';
 import { ThemeService } from 'src/app/modules/admin/settings/theme/theme.service';
 import { SocialButtonsComponent } from '@shared/components/social-buttons/social-buttons.component';
-import { getAlpha } from '@shared/utilities/url';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 @Component({
 	selector: 'hyr-job-list-item',
@@ -34,11 +32,6 @@ export class JobListItemComponent implements OnInit {
 	logoError = false;
 	monthlySalaryRange = '';
 	convertedMonthlySalaryRange = '';
-	publishingTime = {
-		publishingDatedDays: 0,
-		publishingDateHours: 0,
-		publishingDateMinutes: 0,
-	};
 	publishingDate!: Date;
 
 	constructor(
@@ -57,31 +50,22 @@ export class JobListItemComponent implements OnInit {
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.getLogo();
 		this.getMonthlySalaryRange();
-		this.generatePublishDateTime();
 	}
 
 	getMonthlySalaryRange(): void {
-		this.monthlySalaryRange = `
-		 ${this.jobPost?.extra_details?.expected_monthly_salary_from} -
-		 ${this.jobPost?.extra_details?.expected_monthly_salary_to}`;
-
-		this.convertedMonthlySalaryRange = this.jobPost?.extra_details?.converted_expected_monthly_salary_from
-			? `${this.jobPost?.extra_details?.converted_expected_monthly_salary_from} -
-			 ${this.jobPost?.extra_details?.converted_expected_monthly_salary_to}`
-			: '';
-	}
-
-	generatePublishDateTime(): void {
-		const publishingDate = this.jobPost.publishing_date;
-		if (!publishingDate) {
-			return;
+		const extraFields = this.jobPost?.extra_details;
+		if (extraFields.expected_monthly_salary_from && extraFields.expected_monthly_salary_to) {
+			this.monthlySalaryRange = `
+			 ${this.jobPost?.extra_details?.expected_monthly_salary_from} -
+			 ${this.jobPost?.extra_details?.expected_monthly_salary_to}`;
 		}
-		this.publishingDate = new Date(publishingDate);
-		const now = new Date();
-		const differenceInMSeconds = getDifferenceInMS(this.publishingDate, now);
-		this.publishingTime.publishingDatedDays = getDifferenceInDays(this.publishingDate, now);
-		this.publishingTime.publishingDateHours = getHours(differenceInMSeconds);
-		this.publishingTime.publishingDateMinutes = getMinutes(differenceInMSeconds);
+
+		if (extraFields.converted_expected_monthly_salary_from && extraFields.converted_expected_monthly_salary_to) {
+			this.convertedMonthlySalaryRange = this.jobPost?.extra_details?.converted_expected_monthly_salary_from
+				? `${this.jobPost?.extra_details?.converted_expected_monthly_salary_from} -
+				 ${this.jobPost?.extra_details?.converted_expected_monthly_salary_to}`
+				: '';
+		}
 	}
 
 	getWebsiteSettings(): void {
@@ -105,7 +89,7 @@ export class JobListItemComponent implements OnInit {
 		event.stopPropagation();
 		const modal = this.modalService.open(SocialButtonsComponent, { size: 'lg' });
 		modal.componentInstance.jobPostId = this.jobPost._id;
-		modal.componentInstance.url = window.location.origin + getAlpha() + '/jobs/details/' + this.jobPost._id;
+		modal.componentInstance.url = window.location.origin + '/jobs/details/' + this.jobPost._id;
 
 		modal.result.then(() => {}).catch(() => {});
 	}

@@ -77,69 +77,20 @@
 						<hyr-date [date]="jobPost?.extra_details?.expiry_date" formatType="date"></hyr-date>
 					</span>
 				</div>
-				<div class="fs-14 text-color">
-					<span *ngIf="publishingTime.publishingDatedDays >= 1; else hrs_and_min">
-						{{
-							'job_seeker.days_ago'
-								| translate
-									: {
-											days: publishingTime.publishingDatedDays
-									  }
-						}}
-					</span>
-					<ng-template #hrs_and_min>
-						<span
-							*ngIf="publishingTime.publishingDateHours && publishingTime.publishingDateMinutes; else hrs"
-						>
-							{{
-								'job_seeker.hr_and_min_ago'
-									| translate
-										: {
-												hrs: publishingTime.publishingDateHours,
-												mins: publishingTime.publishingDateMinutes
-										  }
-							}}
-						</span>
-					</ng-template>
-					<ng-template #hrs>
-						<span *ngIf="publishingTime.publishingDateHours; else min">
-							{{
-								'job_seeker.hr_ago'
-									| translate
-										: {
-												hrs: publishingTime.publishingDateHours
-										  }
-							}}
-						</span>
-					</ng-template>
-					<ng-template #min>
-						<span *ngIf="publishingTime.publishingDateMinutes">
-							{{
-								'job_seeker.min_ago'
-									| translate
-										: {
-												mins: publishingTime.publishingDateMinutes
-										  }
-							}}
-						</span>
-					</ng-template>
-				</div>
-				<div
-					class="d-flex flex-column align-items-center"
-					*ngIf="WebsiteSettings?.matching_score_enabled && score"
-				>
-					<hyr-circle-progress-bar
-						*ngIf="score || score === 0"
-						[value]="score"
-						size="md"
-					></hyr-circle-progress-bar>
-					<span class="text-color fs-14">{{ 'job_seeker.matching_score' | translate }}</span>
+				<div class="d-flex flex-column align-items-center">
+					<div class="fs-14 text-color">
+						{{ publishingDate | remainingTime }}
+					</div>
+					<ng-container *ngIf="WebsiteSettings?.matching_score_enabled && (score || score === 0)">
+						<hyr-circle-progress-bar class="mt-3" [value]="score" size="md"></hyr-circle-progress-bar>
+						<span class="text-color fs-14">{{ 'job_seeker.matching_score' | translate }}</span>
+					</ng-container>
 				</div>
 			</div>
 		</div>
 	</ng-template>
 	<ng-template #itemTemplate>
-		<div class="w-100 d-flex align-items-center gap-1">
+		<div class="w-100 d-flex align-items-center flex-wrap gap-1">
 			<hyr-button
 				type="btn-outline-dark"
 				icon="ri-share-forward-line"
@@ -160,7 +111,8 @@
 				class="ml-auto d-flex flex-column"
 				*ngIf="
 					jobPost?.hidden_fields?.monthly_salary_range &&
-						!websiteSettingsService.isHiddenField('monthly_salary_range');
+						!websiteSettingsService.isHiddenField('monthly_salary_range') &&
+						(monthlySalaryRange || convertedMonthlySalaryRange);
 					else no_salary
 				"
 			>
