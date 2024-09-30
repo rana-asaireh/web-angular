@@ -28,6 +28,7 @@ export class CandidatesListV2Component implements OnInit {
 	@Input() searchData!: ElasticResponse;
 	@Input() candidateSearchSchema: FiltersSchema[] = [];
 	@Input() isLoading = false;
+	@Input() folderId = '';
 	@Output() pageChanged = new EventEmitter();
 	@Output() resetSearch = new EventEmitter();
 	numberOfApplications: DynamicInput = {
@@ -95,6 +96,7 @@ export class CandidatesListV2Component implements OnInit {
 			.exportExcelCandidateSearch(
 				objectWithoutNullableDataV2({
 					...this.route.snapshot.queryParams,
+					folder: this.folderId,
 				}),
 			)
 			.subscribe(
