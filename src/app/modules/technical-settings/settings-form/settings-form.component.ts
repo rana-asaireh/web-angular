@@ -678,7 +678,7 @@ export class SettingsFormComponent implements OnInit {
 
 	allowMoveToPreviousStage: DynamicInput = {
 		key: 'allow_move_to_previous_stage',
-		label: 'technical_settings.allow_move_to_previous_stage',
+		label: 'technical_settings.allow_move_to_previous_stage_v1',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {
 			labelClasses: 'font-weight-bold mx-1',

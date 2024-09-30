@@ -1587,6 +1587,7 @@
             "field_updated_successfully": "تم تحديث الحقل بنجاح",
             "manage_composite_fields": "إدارة الحقول المركب",
             "drag_drop_fields_here": "اسحب الحقل هنا باستخدام Drag & Drop",
+            "drag_drop_fields_here_v1":"اسحب وأفلت الحقول هنا",
             "field_with_same_key_already_added": "حقل بنفس المفتاح مضاف مسبقا",
             "composite_field": "حقل مركب",
             "are_you_sure_want_to_delete_this_field": "هل انت متأكد انك تريد ازالة هذا الحقل ؟ ",
