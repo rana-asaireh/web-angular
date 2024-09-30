@@ -104,9 +104,9 @@ export class DynamicPagesSettingsComponent implements OnInit, AfterViewInit {
 	}
 
 	setEditorData({ content }: { content: string }): void {
-		this.htmlEditorContent.session.setValue(content.replace(new RegExp('<script[\\d\\D]*?/script>', 'g'), ''));
+		this.htmlEditorContent.session.setValue(content?.replace(new RegExp('<script[\\d\\D]*?/script>', 'g'), ''));
 		this.javascriptEditorContent.session.setValue(
-			content.includes('<script>')
+			content?.includes('<script>')
 				? `<script>${content.split('<script>')?.pop()?.split('</script>')[0]}</script>`
 				: '',
 		);
@@ -120,12 +120,9 @@ export class DynamicPagesSettingsComponent implements OnInit, AfterViewInit {
 			})
 			.subscribe(() => {
 				this.getDynamicPages({});
-				this.toastService.show(
-					this.translateService.instant('technical_settings.landing_page_updated_successfully'),
-					{
-						classname: 'bg-success text-light',
-					},
-				);
+				this.toastService.show(this.translateService.instant('technical_settings.page_updated_successfully'), {
+					classname: 'bg-success text-light',
+				});
 			});
 	}
 }
