@@ -241,17 +241,18 @@ export class DatepickerComponent implements OnInit, DoCheck {
 	}
 
 	handleMinMaxValidation(): void {
-		if (this.input.validation) {
-			const { min, max, max_date, min_date } = this.input?.validation || {};
-			const today = generateDateObject(new Date());
-			if (min || min_date) {
-				this.input.validation.min = min_date === NOW ? today : min;
-				this.minDateFormatted = yearMonthDay(this.input.validation.min);
-			}
-			if (max || max_date) {
-				this.input.validation.max = max_date === NOW ? today : max;
-				this.maxDateFormatted = yearMonthDay(this.input.validation.max);
-			}
+		if (!this.input?.validation) {
+			return;
+		}
+		const { min, max, max_date, min_date } = this.input.validation;
+		const today = generateDateObject(new Date());
+		if (min || min_date) {
+			this.input.validation.min = min_date === NOW ? today : min;
+			this.minDateFormatted = yearMonthDay(this.input.validation.min);
+		}
+		if (max || max_date) {
+			this.input.validation.max = max_date === NOW ? today : max;
+			this.maxDateFormatted = yearMonthDay(this.input.validation.max);
 		}
 	}
 }
