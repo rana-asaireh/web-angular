@@ -60,7 +60,7 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
 	criteriaName: InputBase<string> = new TextArea({
 		key: 'name',
 		label: 'settings.evaluation_form.criteria_name',
-		placeholder: 'others.enter',
+		placeholder: 'others.enter_v2',
 		validation: {
 			required: true,
 		},
@@ -129,7 +129,7 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
 		this.totalCriteriaWeight = new TextBox({
 			key: 'totalCriteriaWeight',
 			label: 'settings.evaluation_form.total_weight',
-			placeholder: 'others.enter',
+			placeholder: 'others.enter_v2',
 			type: 'number',
 			validation: {
 				required: true,
@@ -141,7 +141,7 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
 		this.criteriaWeight = new TextBox({
 			key: 'weight',
 			label: 'settings.evaluation_form.weight',
-			placeholder: 'others.enter',
+			placeholder: 'others.enter_v2',
 			type: 'number',
 			validation: {
 				required: true,

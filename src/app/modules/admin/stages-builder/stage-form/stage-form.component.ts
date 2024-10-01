@@ -44,7 +44,7 @@ export class StageFormComponent implements OnInit {
 	name: InputBase<string> = new TextBox({
 		key: 'name',
 		label: '',
-		placeholder: 'others.enter',
+		placeholder: 'others.enter_v2',
 		config: {
 			hideTopLabel: true,
 		},
@@ -55,7 +55,7 @@ export class StageFormComponent implements OnInit {
 	arabicName: InputBase<string> = new TextBox({
 		key: 'translationName',
 		label: 'settings.stages_builder.ar_stage_name',
-		placeholder: 'others.enter',
+		placeholder: 'others.enter_v2',
 		config: {
 			hideTopLabel: true,
 		},
