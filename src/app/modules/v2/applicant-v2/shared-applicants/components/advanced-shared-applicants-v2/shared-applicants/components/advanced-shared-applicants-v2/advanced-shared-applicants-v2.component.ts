@@ -54,8 +54,16 @@ export class AdvancedSharedApplicantsV2Component implements OnInit {
 		config: {
 			isNgbRadio: true,
 			values: [
-				{ value: 'shared_date:1', label: this.translateService.instant('others.asc') },
-				{ value: 'shared_date:-1', label: this.translateService.instant('others.desc') },
+				{
+					value: 'shared_date:1',
+					label: this.translateService.instant('others.asc'),
+					icon: 'ri-arrow-up-line',
+				},
+				{
+					value: 'shared_date:-1',
+					label: this.translateService.instant('others.desc'),
+					icon: 'ri-arrow-down-line',
+				},
 			],
 		},
 		answer: ['shared_date:-1'],
