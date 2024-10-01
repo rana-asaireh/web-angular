@@ -16,6 +16,7 @@
         "converting_to_external_note": "يجب أن يكون تاريخ الانتهاء اكبر بيومين على الأقل من تاريخ البدء للتمكن من تعبئة هذا المدخل",
         "targeted_org_structures": "الهيكل التنظيمي المستهدف",
         "select_organization": "اختر الهيكل التنظيمي",
+        "share_with_job_posting_services_confirmation": "هل أنت متأكد من رغبتك في النشر على خدمة نشر الوظائف هذه؟",
         "convert_to_be_public_date": "تحويل الوظيفة لتصبح عامة بتاريخ",
         "no_of_openings": "عدد الوظائف المتاحة",
         "contract_periods": "مدة العقود",

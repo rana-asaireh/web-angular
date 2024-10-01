@@ -702,4 +702,12 @@ export class JobPostListService {
 			params,
 		});
 	}
+
+	canSeeApplications({ showApplicationsByHiringManager }: { showApplicationsByHiringManager: boolean }): boolean {
+		return (
+			(showApplicationsByHiringManager && this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key)) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_LIST)
+		);
+	}
 }
