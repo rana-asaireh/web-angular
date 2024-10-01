@@ -2,7 +2,7 @@
     "technical_settings": {
         "allow_move_to_previous_stage_v1":"السماح بالانتقال إلى المرحلة السابقة",
         "scripts_to_be_added_to_body_v1":"البرامج النصية المراد إضافتها إلى النص",
-        "scripts_to_be_added_to_head":"البرامج النصية المراد إضافتها إلى الرأس",
+        "scripts_to_be_added_to_head_v1":"البرامج النصية المراد إضافتها إلى الرأس",
         "can_recruiter_accept_interview":"يمكن لمسؤول التوظيف قبول المقابلة",
         "profile_action_automated":"قبول/رفض الملف الشخصي بشكل تلقائي",
         "technical_support" : "الدعم الفني",
