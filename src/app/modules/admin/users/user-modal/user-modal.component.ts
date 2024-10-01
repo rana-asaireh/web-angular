@@ -237,32 +237,28 @@ export class UserModalComponent implements OnInit {
 	}
 
 	setUserData(user: User): void {
-		try {
-			this.form.patchValue({
-				...user,
-				roles: user.roles.map((role: Role) => role._id),
-				admin_org_structures: user.admin_org_structures?.map((orgStructure: OrgStructure) => orgStructure._id),
-			});
-			this.ref.detectChanges();
-			this.form.patchValue({
-				[this.canRequestJob.key]: user.can_request_job,
-				[this.canReceiveApplicant.key]: user.can_receive_applicant,
-			});
-			this.canRequestJobUpdated();
-			this.canReceiveApplicantUpdated();
-			user.admin_org_structures?.forEach(orgStructure => {
-				const orgStructureFoundedInOptions = this.orgStructures.options?.some(
-					el => el.key === orgStructure._id,
-				);
-				if (!orgStructureFoundedInOptions) {
-					this.orgStructures.options?.push({
-						id: this.orgStructures.options.length + 1,
-						key: orgStructure._id,
-						value: this.getFieldTranslation.transform(orgStructure),
-					});
-				}
-			});
-		} catch (error) {}
+		this.form.patchValue({
+			...user,
+			roles: user.roles.map((role: Role) => role._id),
+			admin_org_structures: user.admin_org_structures?.map((orgStructure: OrgStructure) => orgStructure._id),
+		});
+		this.ref.detectChanges();
+		this.form.patchValue({
+			[this.canRequestJob.key]: user.can_request_job,
+			[this.canReceiveApplicant.key]: user.can_receive_applicant,
+		});
+		this.canRequestJobUpdated();
+		this.canReceiveApplicantUpdated();
+		user.admin_org_structures?.forEach(orgStructure => {
+			const orgStructureFoundedInOptions = this.orgStructures.options?.some(el => el.key === orgStructure._id);
+			if (!orgStructureFoundedInOptions) {
+				this.orgStructures.options?.push({
+					id: this.orgStructures.options.length + 1,
+					key: orgStructure._id,
+					value: this.getFieldTranslation.transform(orgStructure),
+				});
+			}
+		});
 	}
 
 	onSubmit(): void {
