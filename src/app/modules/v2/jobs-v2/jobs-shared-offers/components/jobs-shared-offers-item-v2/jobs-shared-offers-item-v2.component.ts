@@ -43,8 +43,6 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 		},
 	};
 	SHARED_ITEM_STATUS = SHARED_ITEM_STATUS;
-	currentUserId = '';
-	onBehalfUserId?: string;
 	isSuperAdmin = false;
 	isCanAcceptRejectOffer = false;
 	isStatusRejected = false;
@@ -84,7 +82,7 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 			this.isCanAcceptRejectOffer =
 				(this.sharedOffersItem?.current_approver &&
 					this.sharedOffersItem?.current_approver?.some(approver =>
-						[this.currentUserId, this.onBehalfUserId].includes(approver),
+						this.currentUserService.isCurrentUserOrOnBehalfUserExist({ targetUserId: approver }),
 					)) ||
 				((this.isSuperAdmin || this.isSiteEmployer) &&
 					this.sharedOffersItem?.approved_by_approvers !== SHARED_ITEM_STATUS.ACCEPTED &&
@@ -121,9 +119,6 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 	}
 
 	loadPermissions(): void {
-		const { _id: currentUserId, on_behalf } = this.currentUserService.getUserData()?.user || {};
-		this.currentUserId = currentUserId;
-		this.onBehalfUserId = on_behalf?._id;
 		this.isSuperAdmin = this.currentUserService.isSuperAdmin();
 		this.isSiteEmployer = this.currentUserService.isSiteEmployer();
 	}
