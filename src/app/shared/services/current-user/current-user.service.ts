@@ -595,4 +595,8 @@ export class CurrentUserService {
 		const isSeparateAdminFeatureEnabled = this.websiteSettings.separate_users_login_enabled && isUserAdmin;
 		return `/auth${isSeparateAdminFeatureEnabled ? '/admin' : ''}`;
 	}
+
+	isLoggedInAndNotJobSeeker(): boolean {
+		return this.isCurrentUserLoggedIn() && this.getUserType() !== USER_TYPES.JOB_SEEKER;
+	}
 }

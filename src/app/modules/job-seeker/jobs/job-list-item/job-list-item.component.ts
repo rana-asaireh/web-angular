@@ -1,17 +1,14 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { SafeUrl } from '@angular/platform-browser';
-import { Router } from '@angular/router';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
-import { USER_TYPES } from '@shared/constants/users';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { take } from 'rxjs';
 import { ThemeService } from 'src/app/modules/admin/settings/theme/theme.service';
-import { SocialButtonsComponent } from '@shared/components/social-buttons/social-buttons.component';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { JobSeekerJobsService } from '../job-seeker-jobs.service';
 @Component({
 	selector: 'hyr-job-list-item',
 	templateUrl: './job-list-item.component.html',
@@ -19,7 +16,6 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 })
 export class JobListItemComponent implements OnInit {
 	@Input() jobPost!: JobPostGETModel;
-	@Input() isPublic = false;
 	@Input() isApplied = false;
 	@Input() score: number | undefined;
 	@Input() WebsiteSettings!: WebsiteSettings;
@@ -32,24 +28,24 @@ export class JobListItemComponent implements OnInit {
 	logoError = false;
 	monthlySalaryRange = '';
 	convertedMonthlySalaryRange = '';
-	publishingDate!: Date;
+	orgStructureUnitsName = '';
 
 	constructor(
-		private modalService: NgbModal,
 		public translateService: TranslateService,
 		public websiteSettingsService: WebsiteSettingsService,
 		private currentUserService: CurrentUserService,
-		private router: Router,
 		private themeService: ThemeService,
+		public jobSeekerJobsService: JobSeekerJobsService,
 	) {}
 
 	ngOnInit(): void {
-		this.canSeeStartDate = this.isLoggedInAndNotJobSeeker();
+		this.canSeeStartDate = this.currentUserService.isLoggedInAndNotJobSeeker();
 		this.isStartDateBiggerThanTodayDate = this.checkStartDateBiggerThanTodayDate();
 		this.getWebsiteSettings();
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.getLogo();
 		this.getMonthlySalaryRange();
+		this.orgStructureUnitsName = this.jobSeekerJobsService.getOrgStructureUnitsName({ jobPost: this.jobPost });
 	}
 
 	getMonthlySalaryRange(): void {
@@ -76,41 +72,6 @@ export class JobListItemComponent implements OnInit {
 
 	checkStartDateBiggerThanTodayDate(): boolean {
 		return new Date() < new Date(this.jobPost?.extra_details?.start_date);
-	}
-
-	isLoggedInAndNotJobSeeker(): boolean {
-		return (
-			this.currentUserService.isCurrentUserLoggedIn() &&
-			this.currentUserService.getUserType() !== USER_TYPES.JOB_SEEKER
-		);
-	}
-
-	openSocialSharePopup(event: MouseEvent): void {
-		event.stopPropagation();
-		const modal = this.modalService.open(SocialButtonsComponent, { size: 'lg' });
-		modal.componentInstance.jobPostId = this.jobPost._id;
-		modal.componentInstance.url = window.location.origin + '/jobs/details/' + this.jobPost._id;
-
-		modal.result.then(() => {}).catch(() => {});
-	}
-
-	getOrgStructureUnitsName(): string {
-		const orgStructureUnits: string[] = [];
-		const language = this.currentUserService.getCurrentLanguage().toUpperCase();
-		this.jobPost.basic_details?.org_structure_units?.forEach(unit => {
-			unit.name = this.translateField(unit, 'name', language);
-			if (this.jobPost.hidden_fields?.org_structure_units?.includes(unit._id)) {
-				orgStructureUnits.push(`${unit?.name.trim()}`);
-			}
-		});
-		return orgStructureUnits.join(this.translateService.instant('others.comma_v3'));
-	}
-	translateField(item: any, key: string, language: string): string {
-		return item.translations?.[language]?.[key] || item.name;
-	}
-
-	navigateToJobDetails(): void {
-		this.router.navigateByUrl('/jobs/details/' + this.jobPost._id);
 	}
 
 	getLogo(): void {

@@ -1,7 +1,22 @@
+@import 'variables.scss';
+
 .logo {
-	width: 100px;
-	height: 100px;
+	width: 40px;
+	height: 40px;
+	@media (min-width: $sm) {
+		width: 110px;
+		height: 110px;
+	}
+
 	img {
 		object-fit: contain;
+	}
+}
+
+.bottons-container {
+	border-top: $border-width solid $border-color;
+
+	@media (min-width: $sm) {
+		border: 0;
 	}
 }

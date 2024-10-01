@@ -19,7 +19,17 @@ export class RemainingTimePipe implements PipeTransform {
 			return '';
 		}
 		return this.translateService.instant(
-			`job_seeker.${dateInDays >= 1 ? 'days_ago' : dateInHours && dateInMinutes ? 'hr_and_min_ago' : 'hr_ago'}`,
+			`job_seeker.${
+				dateInDays >= 1
+					? 'days_ago'
+					: dateInHours && dateInMinutes
+					? 'hr_and_min_ago'
+					: dateInHours
+					? 'hr_ago'
+					: dateInMinutes
+					? 'min_ago'
+					: ''
+			}`,
 			{
 				days: dateInDays,
 				hrs: dateInHours,

@@ -1,4 +1,9 @@
-<hyr-primary-card-wrapper [showHeader]="true" [withH100]="true" (click)="navigateToJobDetails()" class="cursor-pointer">
+<hyr-primary-card-wrapper
+	[showHeader]="true"
+	[withH100]="true"
+	(click)="jobSeekerJobsService.navigateToJobDetails({ jobPostId: jobPost._id })"
+	class="cursor-pointer"
+>
 	<ng-template #headerTemplate>
 		<div class="d-flex flex-column justify-content-between h-100 w-100 text-capitalize">
 			<div class="d-flex justify-content-between no-gutters">
@@ -38,13 +43,13 @@
 					</span>
 
 					<span
-						class="fs-14 text-color"
-						*ngIf="isOrgStructureUnitsVisible && jobPost?.hidden_fields?.org_structure_units"
+						class="fs-14 text-color mt-1"
+						*ngIf="isOrgStructureUnitsVisible && jobPost?.hidden_fields?.org_structure_units?.length"
 					>
-						{{ getOrgStructureUnitsName() }}
+						{{ orgStructureUnitsName }}
 					</span>
 
-					<span class="d-flex fs-14 text-color">
+					<span class="d-flex fs-14 text-color mt-1">
 						{{ jobPost?.extra_details?.job_city | joinArray }}
 						<span *ngIf="jobPost?.extra_details?.job_country?.job_post">
 							{{ 'others.comma_v3' | translate }}
@@ -52,7 +57,7 @@
 						{{ jobPost?.extra_details?.job_country?.job_post }}
 					</span>
 
-					<span class="fs-14 text-color" *ngIf="jobPost?.publishing_date">
+					<span class="fs-14 text-color mt-1" *ngIf="jobPost?.publishing_date">
 						{{ 'job_seeker.posted_on' | translate }}
 						<hyr-date [date]="jobPost?.publishing_date" formatType="date"></hyr-date>
 					</span>
@@ -72,20 +77,28 @@
 						<hyr-date [date]="jobPost?.extra_details?.start_date" formatType="date"></hyr-date>
 					</span> -->
 
-					<span class="fs-14 text-color" *ngIf="jobPost?.extra_details?.expiry_date">
+					<span class="fs-14 text-color mt-1" *ngIf="jobPost?.extra_details?.expiry_date">
 						{{ 'job_seeker.closes_on' | translate }}
 						<hyr-date [date]="jobPost?.extra_details?.expiry_date" formatType="date"></hyr-date>
 					</span>
 				</div>
 				<div class="d-flex flex-column align-items-center">
-					<div class="fs-14 text-color">
-						{{ publishingDate | remainingTime }}
+					<div class="fs-14 text-color opacity-50" *ngIf="jobPost.publishing_date">
+						{{ jobPost.publishing_date | remainingTime }}
 					</div>
 					<ng-container *ngIf="WebsiteSettings?.matching_score_enabled && (score || score === 0)">
-						<hyr-circle-progress-bar class="mt-3" [value]="score" size="md"></hyr-circle-progress-bar>
+						<hyr-circle-progress-bar
+							class="mt-3"
+							textColor="text-black"
+							[value]="score"
+							size="md"
+						></hyr-circle-progress-bar>
 						<span class="text-color fs-14">{{ 'job_seeker.matching_score' | translate }}</span>
 					</ng-container>
 				</div>
+			</div>
+			<div class="d-flex d-md-none justify-content-center border mt-2 p-3">
+				<ng-container [ngTemplateOutlet]="salary"> </ng-container>
 			</div>
 		</div>
 	</ng-template>
@@ -94,7 +107,7 @@
 			<hyr-button
 				type="btn-outline-dark"
 				icon="ri-share-forward-line"
-				(click)="openSocialSharePopup($event)"
+				(click)="jobSeekerJobsService.openSocialSharePopup({ event: $event, jobPostId: this.jobPost._id })"
 				*ngIf="!isAllShareOptionsOff"
 			>
 			</hyr-button>
@@ -106,37 +119,42 @@
 				[routerLink]="'/jobs/details/' + jobPost._id"
 			>
 			</hyr-button>
-
-			<div
-				class="ml-auto d-flex flex-column"
-				*ngIf="
-					jobPost?.hidden_fields?.monthly_salary_range &&
-						!websiteSettingsService.isHiddenField('monthly_salary_range') &&
-						(monthlySalaryRange || convertedMonthlySalaryRange);
-					else no_salary
-				"
-			>
-				<div class="d-flex align-items-baseline justify-content-end fs-14">
-					<span class="font-weight-bold">
-						{{ jobPost?.extra_details?.salary_currency?.abbreviation }}
-					</span>
-					<span class="font-weight-bold mx-1">{{ monthlySalaryRange }}</span>
-					<span class="fs-12 text-color">/ {{ 'job_seeker.month' | translate }}</span>
-				</div>
-
-				<div *ngIf="convertedMonthlySalaryRange" class="d-flex align-items-baseline justify-content-end fs-14">
-					<span class="font-weight-bold">
-						{{ jobPost?.extra_details?.converted_currency }}
-					</span>
-					<span class="font-weight-bold mx-1">{{ convertedMonthlySalaryRange }}</span>
-					<span class="fs-12 text-color">/ {{ 'job_seeker.month' | translate }}</span>
-				</div>
+			<div class="d-none d-md-flex ml-auto">
+				<ng-container [ngTemplateOutlet]="salary"> </ng-container>
 			</div>
-			<ng-template #no_salary>
-				<span class="fs-14 font-weight-bold ml-auto">
-					{{ 'others.not_found' | translate }}
-				</span>
-			</ng-template>
 		</div>
 	</ng-template>
 </hyr-primary-card-wrapper>
+
+<ng-template #salary>
+	<div
+		class="d-flex flex-column"
+		*ngIf="
+			jobPost?.hidden_fields?.monthly_salary_range &&
+				!websiteSettingsService.isHiddenField('monthly_salary_range') &&
+				(monthlySalaryRange || convertedMonthlySalaryRange);
+			else no_salary
+		"
+	>
+		<div class="d-flex align-items-baseline justify-content-end fs-14">
+			<span class="font-weight-bold">
+				{{ jobPost?.extra_details?.salary_currency?.abbreviation }}
+			</span>
+			<span class="font-weight-bold mx-1">{{ monthlySalaryRange }}</span>
+			<span class="fs-12 text-color">/ {{ 'job_seeker.month' | translate }}</span>
+		</div>
+
+		<div *ngIf="convertedMonthlySalaryRange" class="d-flex align-items-baseline justify-content-end fs-14">
+			<span class="font-weight-bold">
+				{{ jobPost?.extra_details?.converted_currency }}
+			</span>
+			<span class="font-weight-bold mx-1">{{ convertedMonthlySalaryRange }}</span>
+			<span class="fs-12 text-color">/ {{ 'job_seeker.month' | translate }}</span>
+		</div>
+	</div>
+	<ng-template #no_salary>
+		<span class="fs-14 font-weight-bold">
+			{{ 'others.not_found' | translate }}
+		</span>
+	</ng-template>
+</ng-template>

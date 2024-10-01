@@ -22,7 +22,7 @@
 		</ng-template>
 	</hyr-primary-card-wrapper>
 	<div
-		class="d-flex flex-column text-left"
+		class="d-flex flex-column text-left w-100"
 		[ngClass]="{ 'col-12 col-md-8 px-0 pl-md-3 mt-3 mt-md-0': !isCurrentUserLoggedIn }"
 	>
 		<hyr-page-header-wrapper
@@ -40,25 +40,24 @@
 		</hyr-page-header-wrapper>
 
 		<div
-			class="d-flex flex-wrap align-items-stretch row-cols-1 row-cols-sm-2 mt-3 mx-n2 row-gap-2"
+			class="d-flex flex-wrap align-items-stretch mt-3 mx-n2 row-gap-2"
 			*ngIf="!isLoading && jobPosts?.docs?.length && isCurrentUserLoggedIn"
 		>
 			<hyr-job-list-item
 				[jobPost]="jobPost"
-				[isPublic]="true"
 				[WebsiteSettings]="websiteSettings"
-				class="w-100 px-2 d-block"
+				class="col-12 col-md-6 no-gutters w-100 px-2 d-block"
 				*ngFor="let jobPost of jobPosts.docs"
 			>
 			</hyr-job-list-item>
 		</div>
+		<h6 *ngIf="!isCurrentUserLoggedIn">{{ 'job_seeker.all_jobs' | translate }}</h6>
 		<div
-			class="d-flex flex-column gap-2 p-0"
+			class="d-flex flex-column gap-1 p-0"
 			*ngIf="!isLoading && jobPosts?.docs?.length && !isCurrentUserLoggedIn"
 		>
 			<hyr-public-job-list-item
 				[jobPost]="jobPost"
-				[isPublic]="true"
 				[WebsiteSettings]="websiteSettings"
 				class="w-100 d-block"
 				*ngFor="let jobPost of jobPosts.docs"
