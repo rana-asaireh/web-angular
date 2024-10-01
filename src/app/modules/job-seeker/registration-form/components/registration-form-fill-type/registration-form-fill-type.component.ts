@@ -122,9 +122,9 @@ export class RegistrationFormFillTypeComponent implements OnInit {
 		];
 	}
 
-	submitFillDataByCvFile(): void {
+	submitPopulateCv(): void {
 		this.isParsingCv = true;
-		this.registrationFormService.submitFillDataByCvFile({ fileKey: this.uploadedCvFileKey }).subscribe(
+		this.registrationFormService.submitPopulateCv({ fileKey: this.uploadedCvFileKey }).subscribe(
 			newUserData => {
 				const currentUserData = this.currentUserService.getUserData();
 				currentUserData.user = { ...currentUserData.user, ...newUserData };
@@ -145,7 +145,7 @@ export class RegistrationFormFillTypeComponent implements OnInit {
 		const modalReference = this.openUploadCvModal();
 		modalReference.result
 			.then(() => {
-				this.submitFillDataByCvFile();
+				this.submitPopulateCv();
 			})
 			.catch(() => {});
 	}

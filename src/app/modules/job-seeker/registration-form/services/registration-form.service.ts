@@ -119,7 +119,7 @@ export class RegistrationFormService {
 		return formValues;
 	}
 
-	submitFillDataByCvFile({ fileKey }: { fileKey: string }): Observable<User> {
-		return this.http.post<User>(apiPaths.jobSeeker.fillDataByCvFile, { file_key: fileKey });
+	submitPopulateCv({ fileKey }: { fileKey: string }): Observable<User> {
+		return this.http.post<User>(apiPaths.jobSeeker.populateCv, { file_key: fileKey });
 	}
 }
