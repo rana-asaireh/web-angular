@@ -639,7 +639,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			return false;
 		}
 		const officerApproversTurn = this.item?.current_approver?.officer_approvers?.some(({ _id }) =>
-			[this.currentUserObject?._id, this.currentUserObject?.on_behalf?._id].includes(_id),
+			this.currentUserService.isCurrentUserOrOnBehalfUserExist({ targetUserId: _id }),
 		);
 
 		const hiringManagerTurns =

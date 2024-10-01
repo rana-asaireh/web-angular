@@ -617,4 +617,9 @@ export class CurrentUserService {
 		const isSeparateAdminFeatureEnabled = this.websiteSettings.separate_users_login_enabled && isUserAdmin;
 		return `/auth${isSeparateAdminFeatureEnabled ? '/admin' : ''}`;
 	}
+
+	isCurrentUserOrOnBehalfUserExist({ targetUserId }: { targetUserId: string }): boolean {
+		const { _id: currentUserId, on_behalf } = this.getUserData()?.user || {};
+		return [currentUserId, ...(on_behalf?._id ? [on_behalf._id] : [])].includes(targetUserId);
+	}
 }
