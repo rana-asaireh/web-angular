@@ -45,7 +45,14 @@
 						(clicked)="formGroup.reset(); searchClicked(true)"
 					></hyr-button>
 				</div>
-				<div class="ml-auto px-3">
+				<div class="d-flex ml-auto px-3">
+					<hyr-dynamic-input-painter
+						class="mr-2"
+						*ngIf="isWithSortingInput"
+						[formGroup]="formGroup"
+						[inputData]="sortTypeInput"
+						(checkboxUpdated)="sortTypeChanged()"
+					></hyr-dynamic-input-painter>
 					<hyr-dashboard-export
 						[path]="path"
 						[params]="params"
