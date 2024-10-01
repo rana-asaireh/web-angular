@@ -2,6 +2,7 @@
 	<ng-template #headerTemplate>
 		<div class="d-flex align-items-baseline align-items-xl-center no-gutters w-100 gap-2">
 			<div class="d-flex gap-1 flex-wrap flex-sm-nowrap text-left align-items-baseline col-xl">
+				<i *ngIf="isShowPinIcon && jobPost?.is_pinned" class="ri-pushpin-2-fill fs-18 text-primary"></i>
 				<hyr-job-post-number [jobPostNumber]="jobPost?.job_post_number"></hyr-job-post-number>
 				<div class="fs-17 text-capitalize w-100 align-self-baseline">
 					<span
