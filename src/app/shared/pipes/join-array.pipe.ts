@@ -17,10 +17,10 @@ export class JoinArrayPipe implements PipeTransform {
 		const isFullNameKey = key === 'full_name';
 		if (data?.length) {
 			return data
-				.map(item =>
-					item.translations?.[this.currentLang]?.[key] || isFullNameKey
-						? this.fullNamePipe.transform(item)
-						: item[key],
+				.map(
+					item =>
+						item.translations?.[this.currentLang]?.[key] ||
+						(isFullNameKey ? this.fullNamePipe.transform(item) : item[key]),
 				)
 				.join(seperator);
 		}
