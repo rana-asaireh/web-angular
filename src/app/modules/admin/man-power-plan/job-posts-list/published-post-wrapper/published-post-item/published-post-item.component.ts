@@ -39,6 +39,7 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 	numberOfApplicationsCardInfoSchema!: InfoSectionCard;
 	hiringManagers: string[] = [];
 	type = JOBS_TABS.PUBLISHED_JOBS;
+	jobPostingServices: string[] = [];
 	isShowPinIcon = false;
 
 	constructor(
@@ -80,6 +81,7 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 		this.isShowPinIcon = this.currentUserService.isSuperAdmin() || this.currentUserService.isRecruiter();
 		this.hiringManagers = this.orgStructureService.fillHiringMangers(this.jobPost);
 		this.agencies = this.getAgencies(this.jobPost);
+		this.jobPostingServices = this.getJobPostingServices();
 		this.canSeeApplications =
 			(this.websiteSettings.show_applications_by_hiring_manager &&
 				this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key)) ||
@@ -92,6 +94,10 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 			this.jobPost = data as JobPost;
 			this.init();
 		});
+	}
+
+	getJobPostingServices(): string[] {
+		return this.jobPost.external_shares?.map(jobPostingService => jobPostingService.with) || [];
 	}
 
 	showDetails(): void {
