@@ -142,6 +142,9 @@ export interface DynamicInputConfigs {
 	ignoreBorderBetweenCompositeFields?: boolean;
 	answerTemplate?: string;
 	datepickerPosition?: 'top-left' | 'top-right';
+	uploadStarted?: ({ fileKey }: { fileKey: string }) => void;
+	fileUploaded?: () => void;
+	uploadFailed?: () => void;
 }
 
 export interface Validations {

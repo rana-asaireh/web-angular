@@ -11,6 +11,7 @@ import { map } from 'rxjs/operators';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { COMPOSITE } from '@shared/constants/general';
 import { yearMonthDay } from '@shared/utilities/dates';
+import { User } from '@shared/models/user.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -116,5 +117,9 @@ export class RegistrationFormService {
 			});
 		});
 		return formValues;
+	}
+
+	submitPopulateCv({ fileKey }: { fileKey: string }): Observable<User> {
+		return this.http.post<User>(apiPaths.jobSeeker.populateCv, { file_key: fileKey });
 	}
 }
