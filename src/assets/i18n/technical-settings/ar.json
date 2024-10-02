@@ -1,5 +1,10 @@
 {
     "technical_settings": {
+        "allow_move_to_previous_stage_v1":"السماح بالانتقال إلى المرحلة السابقة",
+        "scripts_to_be_added_to_body_v1":"البرامج النصية المراد إضافتها إلى النص",
+        "scripts_to_be_added_to_head_v1":"البرامج النصية المراد إضافتها إلى الرأس",
+        "can_recruiter_accept_interview":"يمكن لمسؤول التوظيف قبول المقابلة",
+        "profile_action_automated":"قبول/رفض الملف الشخصي بشكل تلقائي",
         "technical_support" : "الدعم الفني",
         "switch_to_cloudflare_recaptcha" : "تحويل الى تحقق الامان الخاص بكلاود فلير",
         "company_name_en" : "اسم الشركة (الإنجليزية)",
@@ -68,8 +73,6 @@
         "enable_visibility_of_organization_structure_units": "تفعيل إمكانية رؤية وحدات الهيكل",
         "offer_letters_settings": "إعدادات خطابات العرض",
         "prevent_salary_range_in_offer_latters": "منع الراتب خارج نطاق الرواتب",
-        "scripts_to_be_added_to_head": "Scripts to be added to head",
-        "scripts_to_be_added_to_body": "Scripts to be added to body",
         "company_domain": "دومين الشركة",
         "user_domain_restriction": "قيود نطاق البريد الإلكتروني عند الاشتراك",
         "interviews": "المقابلات",
@@ -94,7 +97,9 @@
         "sms_api_service": "موزد خدمة الرسائل",
         "sms_api_information": {
             "api_sid": "رقم حساب المزود",
-            "api_username": "اسم مستخدم مزود الرسائل"
+            "api_username": "اسم مستخدم مزود الرسائل",
+            "api_link": "رابط واجهة برمجة التطبيقات"
+
         },
         "website_settings": "إعدادات الموقع",
         "edit_landing_page": "تحرير الصفحة الرئيسية",
