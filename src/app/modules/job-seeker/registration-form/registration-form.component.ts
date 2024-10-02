@@ -74,7 +74,7 @@ export class RegistrationFormComponent implements OnInit {
 			(data: Profile) => {
 				if (!data.completed) {
 					this.completeStep = data.complete_step;
-					this.isUploadedByAdmin = !!data.uploaded_by;
+					this.isUploadedByAdmin = !!data.uploaded_by?.user;
 					this.activeStepNumber =
 						actionType === this.formActionTypes.back ? --this.activeStepNumber : data.complete_step;
 					this.getRegistrationFormStep(this.activeStepNumber, data);
