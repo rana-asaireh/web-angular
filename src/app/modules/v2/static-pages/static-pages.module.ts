@@ -8,6 +8,7 @@ import { KabiPioneersCampaignComponent } from './kabi-pioneers-campaign/kabi-pio
 import { TalentHubSubmissionComponent } from './talent-hub-submission/talent-hub-submission.component';
 import { SharedModule } from '@shared/shared.module';
 import { LandingPageModule } from '../../landing-page/landing-page.module';
+import { TalentHubEmployersComponent } from './talent-hub-employers/talent-hub-employers.component';
 @NgModule({
 	declarations: [
 		PrivacyComponent,
@@ -15,6 +16,7 @@ import { LandingPageModule } from '../../landing-page/landing-page.module';
 		KabiGdpProgramComponent,
 		KabiPioneersCampaignComponent,
 		TalentHubSubmissionComponent,
+		TalentHubEmployersComponent,
 	],
 	imports: [CommonModule, TranslateModule, SharedModule, LandingPageModule],
 })

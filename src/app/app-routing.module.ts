@@ -29,6 +29,7 @@ import { KabiPioneersCampaignComponent } from '@v2/static-pages/kabi-pioneers-ca
 import { KabiGdpProgramComponent } from '@v2/static-pages/kabi-gdp-program/kabi-gdp-program.component';
 import { TalentHubSubmissionComponent } from '@v2/static-pages/talent-hub-submission/talent-hub-submission.component';
 // import { DelegationFeatureGuard } from './app-guards/delegation-feature.guard';
+import { TalentHubEmployersComponent } from '@v2/static-pages/talent-hub-employers/talent-hub-employers.component';
 
 const routes: Routes = [
 	{
@@ -69,6 +70,10 @@ const routes: Routes = [
 				component: TalentHubSubmissionComponent,
 			},
 		],
+	},
+	{
+		path: 'employers',
+		component: TalentHubEmployersComponent,
 	},
 	{
 		path: 'admin',
