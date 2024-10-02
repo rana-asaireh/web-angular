@@ -601,4 +601,18 @@ export class CurrentUserService {
 		const isSeparateAdminFeatureEnabled = this.websiteSettings.separate_users_login_enabled && isUserAdmin;
 		return `/auth${isSeparateAdminFeatureEnabled ? '/admin' : ''}`;
 	}
+
+	updateUserDataInLocalStorage(dataToUpdate: { full_name: string; middle_name: string }): void {
+		const userData = this.getUserData();
+		this.localStorageService.setLocalStorageItem(
+			'user',
+			JSON.stringify({
+				token: userData.token,
+				user: {
+					...userData.user,
+					...dataToUpdate,
+				},
+			}),
+		);
+	}
 }
