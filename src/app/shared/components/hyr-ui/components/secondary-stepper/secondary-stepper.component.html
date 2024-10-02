@@ -19,21 +19,19 @@
 			>
 				{{ title | translate }}
 			</span>
-			<div class="container">
-				<div class="row">
-					<span
-						class="text-left pl-0 text-truncate-lg-one-line word-break-all"
-						[ngbTooltip]="step.levelName | viewToolTip"
-						placement="bottom"
-						[ngClass]="[
-							title
-								? 'fs-14 font-weight-bold text-truncate-one-line text-left pr-1'
-								: 'fs-12 text-left text-color'
-						]"
-					>
-						{{ step.levelName }}
-					</span>
-				</div>
+			<div>
+				<span
+					class="text-left pl-0 text-truncate-lg-one-line word-break-all"
+					[ngbTooltip]="step.levelName | viewToolTip"
+					placement="bottom"
+					[ngClass]="[
+						title
+							? 'fs-14 font-weight-bold text-truncate-one-line text-left pr-1'
+							: 'fs-12 text-left text-color'
+					]"
+				>
+					{{ step.levelName }}
+				</span>
 			</div>
 			<span
 				class="fs-14 font-weight-bold text-truncate-one-line text-left"
