@@ -75,7 +75,7 @@
         "prevent_salary_range_in_offer_latters": "Prevent out of range salaries",
         "allow_move_to_previous_stage_v1": "Allow move to previous stage",
         "profile_action_automated": "Accept/Reject profile action automated",
-        "scripts_to_be_added_to_head": "Scripts to be added to head",
+        "scripts_to_be_added_to_head_v1": "Scripts to be added to head",
         "scripts_to_be_added_to_body_v1": "Scripts to be added to body",
         "company_domain": "Company domain",
         "user_domain_restriction": "Sign up domain restriction",

@@ -1600,7 +1600,7 @@
         "new_composite_field_added_successfully": "New Composite Field Successfully Added",
         "field_updated_successfully": "Field Updated Successfully",
         "manage_composite_fields": "Manage Composite Fields",
-        "drag_drop_fields_here": "Drag Drop Fields Here",
+        "drag_drop_fields_here_v1": "Drag Drop Fields Here",
         "field_with_same_key_already_added": "Field with the same key already added",
         "composite_field": "Composite Field",
         "are_you_sure_want_to_delete_this_field": "Are you sure you want to remove this field?",
