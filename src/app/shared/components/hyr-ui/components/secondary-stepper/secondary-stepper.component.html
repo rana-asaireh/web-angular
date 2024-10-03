@@ -23,7 +23,11 @@
 				class="text-left pl-0 text-truncate-lg-one-line word-break-all"
 				[ngbTooltip]="step.levelName | viewToolTip"
 				placement="bottom"
-				[ngClass]="[title ? 'fs-14 font-weight-bold  pr-1' : 'fs-12 text-left text-color']"
+				[ngClass]="[
+					title
+						? 'fs-14 font-weight-bold ' + (currentLanguage === LANGUAGE.AR ? 'pl-2' : 'pr-2 ltr')
+						: 'fs-12 text-left text-color'
+				]"
 			>
 				{{ step.levelName }}
 			</span>
