@@ -1,5 +1,6 @@
 {
     "man_power_plan": {
+        "shared_with": "تمت المشاركة مع",
         "move_to_unsuccessful_stage" :"أغلق الوظيفة بدون تغيير في حالة المرشحين",
         "you_have_no_permissions":"ليس لديك حق الوصول إلى هذه الصفحة",
         "approval_cycle": "دائرة المعتمدين",
@@ -208,6 +209,8 @@
         "close_job_post_confirmation": "هل أنت متأكد أنك تريد إغلاق إعلان هذه الوظيفة؟",
         "open_job_post_confirmation": "هل أنت متأكد أنك تريد فتح إعلان هذه الوظيفة؟",
         "save_and_request_job": "حفظ وطلب الوظيفة",
+        "pin_job_post_confirmation": "هل أنت متأكد أنك تريد تثبيت  هذه الوظيفة؟",
+        "unpin_job_post_confirmation": "هل أنت متأكد أنك تريد  إلغاء تثبيت هذه الوظيفة؟",
         "request_successfully": "طلب بنجاح",
         "salary_scale_structure": "هيكل سلم الرواتب",
         "back": "عودة",
@@ -335,6 +338,10 @@
         "select_all": "حدد الكل",
         "select_exportable_fields": "اختر الحقول القابلة للتصدير",
         "no_items_available_for_export_at_the_moment": "لا توجد عناصر متاحة للتصدير في الوقت الراهن",
-        "language_v1": "اللغة"
+        "language_v1": "اللغة",
+        "pin_v1":"تثبيت",
+        "unpin_v1":"إلغاء التثبيت",
+        "job_pinned_successfully": "تم تثبيت الوظيفة بنجاح",
+        "job_unpinned_successfully": "تم إلغاء تثبيت الوظيفة بنجاح"
     }
 }

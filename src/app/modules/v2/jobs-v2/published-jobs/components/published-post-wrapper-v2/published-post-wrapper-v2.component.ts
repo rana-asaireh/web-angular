@@ -61,7 +61,7 @@ export class PublishedPostWrapperV2Component implements OnInit {
 				activity_status: JOB_POST_GENERAL.PUBLISHED,
 				sort: JOB_POST_GENERAL.CREATED_AT,
 			})
-			.subscribe((data: any) => {
+			.subscribe(data => {
 				this.searchData = data;
 				this.filtersV2Service.allAggregations = data?.all_aggregations;
 				this.jobPostsList = this.filtersV2Service.formatElasticHits(data.hits);

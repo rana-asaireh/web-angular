@@ -23,7 +23,7 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() websiteSettings!: WebsiteSettings;
 	@Output() deleteJobPostItem: EventEmitter<JobPost> = new EventEmitter();
-	@Output() reloadJobPost: EventEmitter<JobPost> = new EventEmitter();
+	@Output() loadPublishedPosts: EventEmitter<JobPost> = new EventEmitter();
 	@ViewChild('expiryDateModal') expiryDateModal: any;
 	status!: Status;
 	id = '';
@@ -38,6 +38,9 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 	numberOfApplicationsCardInfoSchema!: InfoSectionCard;
 	hiringManagers: string[] = [];
 	type = JOBS_TABS.PUBLISHED_JOBS;
+	jobPostingServices: string[] = [];
+	isShowPinIcon = false;
+
 	constructor(
 		private jobPostListService: JobPostListService,
 		private route: ActivatedRoute,
@@ -74,8 +77,10 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 	}
 
 	init(): void {
+		this.isShowPinIcon = this.currentUserService.isSuperAdmin() || this.currentUserService.isRecruiter();
 		this.hiringManagers = this.orgStructureService.fillHiringMangers(this.jobPost);
 		this.agencies = this.getAgencies(this.jobPost);
+		this.jobPostingServices = this.getJobPostingServices();
 		this.canSeeApplications = this.jobPostListService.canSeeApplications({
 			showApplicationsByHiringManager: this.websiteSettings.show_applications_by_hiring_manager,
 		});
@@ -86,6 +91,10 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 			this.jobPost = data as JobPost;
 			this.init();
 		});
+	}
+
+	getJobPostingServices(): string[] {
+		return this.jobPost.external_shares?.map(jobPostingService => jobPostingService.with) || [];
 	}
 
 	showDetails(): void {
@@ -128,7 +137,16 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 		}
 	}
 
-	clickedAction(result: { action: string; jobPost?: JobPost; requestJob?: boolean }): void {
+	clickedAction(result: {
+		action: string;
+		jobPost?: JobPost;
+		requestJob?: boolean;
+		isReloadListOnSuccess?: boolean;
+	}): void {
+		if (result.isReloadListOnSuccess) {
+			this.loadPublishedPosts.emit();
+			return;
+		}
 		if (result?.action === INPUT_ACTION.UPDATE) {
 			this.loadJobPost();
 		}

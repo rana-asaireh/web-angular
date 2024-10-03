@@ -71,6 +71,8 @@ export const JOB_POST_ITEM_ACTIONS = {
 	EXPORT_APPLICATIONS: 'export_applications',
 	GENERATE_REPORT: 'generate_report',
 	CONVERT_JOB: 'convert_job',
+	PIN: 'pin',
+	UNPIN: 'unpin',
 };
 export const BULK_JOB_POST_IMPORT_TYPE = {
 	REQUESTED: 'requested',
