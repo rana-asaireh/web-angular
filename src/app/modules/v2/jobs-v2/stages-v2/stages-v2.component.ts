@@ -110,7 +110,7 @@ export class StagesV2Component implements OnInit, OnDestroy {
 	searchQuery: {
 		page?: number;
 		job_post?: string;
-		stage?: string;
+		stages?: string;
 		questionnaires_filters?: string;
 		limit?: number;
 		page_load?: boolean;
@@ -289,7 +289,7 @@ export class StagesV2Component implements OnInit, OnDestroy {
 		if (stage._id) {
 			this.searchQuery = {
 				...this.searchQuery,
-				stage: stage._id,
+				stages: stage._id,
 				...(isNotNullable(stage?.actions?.[0]?.name) &&
 					[STAGE_ACTIONS.INTERVIEW, STAGE_ACTIONS.OFFER_CYCLE, STAGE_ACTIONS.PROFILE_APPROVAL].includes(
 						stage?.actions?.[0]?.name || '',
