@@ -34,7 +34,9 @@ export class UsersService {
 		return this.http.get(`${apiPaths.admin.users.list}`, {
 			params: {
 				...params,
-				status: params?.status?.toString() || params?.filter?.toString() || FilterStatusOptions.ACTIVE,
+				...(!params?.is_delegated && {
+					status: params?.status?.toString() || params?.filter?.toString() || FilterStatusOptions.ACTIVE,
+				}),
 				page: params?.page?.toString() || '1',
 				name: params?.name?.toString() || params?.query?.toString() || '',
 				email: params?.email?.toString() || params?.query?.toString() || '',

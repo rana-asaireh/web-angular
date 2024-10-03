@@ -614,6 +614,6 @@ export class CurrentUserService {
 
 	isCurrentUserOrOnBehalfUserExist({ targetUserId }: { targetUserId: string }): boolean {
 		const { _id: currentUserId, on_behalf } = this.getUserData()?.user || {};
-		return [currentUserId, ...(on_behalf?._id ? [on_behalf._id] : [])].includes(targetUserId);
+		return (on_behalf?._id ? on_behalf._id : currentUserId) === targetUserId;
 	}
 }
