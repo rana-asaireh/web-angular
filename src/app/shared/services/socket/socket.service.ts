@@ -4,8 +4,10 @@ import { io, Socket } from 'socket.io-client';
 import { environment } from 'src/environments/environment';
 import { NotificationsService } from '../notifications/notifications.service';
 import { BulkFeedbackService } from '../bullk-feedback/bulk-feedback.service';
-import { SocketData } from '@shared/models/socket.model';
+import { QueueMessageContent, QueueSocketCvPopulatingResponse, SocketData } from '@shared/models/socket.model';
 import { SOCKET_CHANNELS } from '@shared/constants/socket';
+import { RegistrationFormService } from 'src/app/modules/job-seeker/registration-form/services/registration-form.service';
+import { QUEUE_JOB_ACTION_TYPE } from '@shared/constants/general';
 
 @Injectable({
 	providedIn: 'root',
@@ -17,9 +19,15 @@ export class SocketService {
 		private currentUserService: CurrentUserService,
 		private notificationService: NotificationsService,
 		private bulkFeedbackService: BulkFeedbackService,
+		public registrationFormService: RegistrationFormService,
 	) {
 		this.initializeSocket();
 	}
+
+	takeActionsDependingOnQueueActionType = {
+		[QUEUE_JOB_ACTION_TYPE.CV_POPULATING]: ({ message_content }: { message_content: QueueMessageContent }) =>
+			this.registrationFormService.setIsPopulatingCv({ populatingCVMessageContent: message_content }),
+	};
 
 	initializeSocket(): void {
 		if (this.currentUserService.isCurrentUserLoggedIn() && (!this.socket || !this.socket.active)) {
@@ -35,6 +43,12 @@ export class SocketService {
 			this.socket.on(SOCKET_CHANNELS.INTERNALS, (socketData: SocketData) => {
 				this.bulkFeedbackService.updateJobDetails(socketData.message_content.job_post_id);
 			});
+			this.socket.on(
+				SOCKET_CHANNELS.QUEUE,
+				({ message_content, message_title }: QueueSocketCvPopulatingResponse) => {
+					this.takeActionsDependingOnQueueActionType[message_title]?.({ message_content });
+				},
+			);
 		}
 	}
 

@@ -1600,8 +1600,8 @@ export class SettingsFormComponent implements OnInit {
 			formValue.switch_to_cloudflare_recaptcha = websiteSettings.switch_to_cloudflare_recaptcha;
 			formValue.show_job_suggestions = websiteSettings.show_job_suggestions;
 			formValue.evaluation_form_score = websiteSettings.evaluation_form_score;
-			formValue.company_name_en = websiteSettings.translations[LANGUAGE.EN.toUpperCase()].company_name;
-			formValue.company_name_ar = websiteSettings.translations[LANGUAGE.AR.toUpperCase()].company_name;
+			// formValue.company_name_en = websiteSettings.translations[LANGUAGE.EN.toUpperCase()].company_name;
+			// formValue.company_name_ar = websiteSettings.translations[LANGUAGE.AR.toUpperCase()].company_name;
 			formValue.company_website = websiteSettings.company_website;
 			formValue.enable_salary_range = websiteSettings.enable_salary_range;
 			formValue.show_org_structure_unit = websiteSettings.show_org_structure_unit;

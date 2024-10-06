@@ -6,22 +6,26 @@
 	[submitButtonIsDisabled]="!(filesUploaded?.cvUploaded && filesUploaded?.profilePictureUploaded)"
 >
 	<ng-template #itemTemplate>
-		<div class="bg-white">
-			<hyr-upload-cv-submit-form
-				*ngIf="customizedRequiredFieldsValidations"
-				[form]="form"
-				[emailDisabled]="emailDisabled"
-				[isEmailRequired]="isEmailRequired"
-				[filesUploaded]="filesUploaded"
-				[isAgency]="isAgency"
-				[formValue]="formValue"
-				[certificates]="certificates"
-				[websiteSettings]="websiteSettings"
-				[currentOptions]="currentOptions"
-				[candidateId]="candidateId"
-				[customizedRequiredFieldsValidations]="customizedRequiredFieldsValidations"
-			></hyr-upload-cv-submit-form>
-		</div>
+		<hyr-process-status-indicator
+			*ngIf="isPopulatingCv"
+			message="job_seeker.parsing_process_message"
+			(cancelButtonClicked)="cancelPopulatingCv()"
+		></hyr-process-status-indicator>
+
+		<hyr-upload-cv-submit-form
+			*ngIf="customizedRequiredFieldsValidations && !isPopulatingCv"
+			[form]="form"
+			[emailDisabled]="emailDisabled"
+			[isEmailRequired]="isEmailRequired"
+			[filesUploaded]="filesUploaded"
+			[isAgency]="isAgency"
+			[formValue]="formValue"
+			[certificates]="certificates"
+			[websiteSettings]="websiteSettings"
+			[currentOptions]="currentOptions"
+			[candidateId]="candidateId"
+			[customizedRequiredFieldsValidations]="customizedRequiredFieldsValidations"
+		></hyr-upload-cv-submit-form>
 	</ng-template>
 	<ng-template #buttonsTemplate>
 		<hyr-button label="others.cancel" type="btn-secondary" (clicked)="cancel()"></hyr-button>
