@@ -7,7 +7,7 @@
 					}}<span [ngbTooltip]="'validation.is_required' | translate" class="text-danger fs-13">*</span></span
 				>
 				<hyr-form-input
-					*ngIf="isSensitiveCheckboxShown"
+					*ngIf="isInputTypeCanShowIsSensitiveCheckbox && showIsSensitiveDataCheckbox"
 					[input]="isSensitiveDataCheckbox"
 					[form]="formGroup"
 					(checkboxUpdated)="isSensitiveDataUpdated()"
@@ -19,7 +19,12 @@
 				(dropdownChanged)="inputTypesChanged($event)"
 			></hyr-form-input>
 		</div>
-
+		<hyr-form-input
+			*ngIf="isInputTypeCanShowIsSensitiveCheckbox && hideMainFields && showIsSensitiveDataCheckbox"
+			[input]="isSensitiveDataCheckbox"
+			[form]="formGroup"
+			(checkboxUpdated)="isSensitiveDataUpdated()"
+		></hyr-form-input>
 		<!--  Validations  -->
 		<div *ngIf="showValidations">
 			<div class="w-100">
@@ -172,12 +177,23 @@
 				"
 			></hyr-dynamic-input-painter>
 		</div>
-
 		<!--  Label -->
 		<div *ngIf="showLabel && !hideMainFields">
-			<hyr-form-input [form]="formGroup" [input]="inputLabel"></hyr-form-input>
+			<hyr-form-input *ngIf="!showTranslatedLabels" [form]="formGroup" [input]="inputLabel"></hyr-form-input>
+			<div *ngIf="showTranslatedLabels" class="d-flex flex-column gap-2">
+				<hyr-dynamic-input-painter
+					*ngIf="inputLabelEn"
+					[inputData]="inputLabelEn | DynamicInputSchemaFillAnswer: inputData?.translations?.EN?.name || ''"
+					[formGroup]="formGroup"
+				>
+				</hyr-dynamic-input-painter>
+				<hyr-dynamic-input-painter
+					*ngIf="inputLabelAr"
+					[inputData]="inputLabelAr | DynamicInputSchemaFillAnswer: inputData?.translations?.AR?.name || ''"
+					[formGroup]="formGroup"
+				></hyr-dynamic-input-painter>
+			</div>
 		</div>
-
 		<!--  PlaceHolder -->
 		<div
 			*ngIf="

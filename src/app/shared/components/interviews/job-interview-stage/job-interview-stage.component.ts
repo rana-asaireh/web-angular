@@ -46,6 +46,7 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { Observable, map } from 'rxjs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { ActivatedRoute } from '@angular/router';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-job-interview-stage',
@@ -86,6 +87,7 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 	slots: Slot[] = [];
 	slotsRadio!: Radio;
 	selectedSlot = '';
+	currentLanguage = '';
 	interviewTimeType = INTERVIEW_TIME_TYPE;
 	interviewChannel = INTERVIEW_CHANNEL;
 	interviewAvailableTime: InputBase<any> = new Dropdown({
@@ -115,6 +117,7 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 		public timeZoneService: TimezonesService,
 		private extraFieldsService: ExtraFieldsService,
 		private activatedRoute: ActivatedRoute,
+		private currentUserService: CurrentUserService,
 	) {
 		this.localizedDatePipe = new LocalizedDatePipe(translate);
 	}
@@ -131,6 +134,11 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 
 	ngOnInit(): void {
 		this.fillData();
+		this.getCurrentLanguage();
+	}
+
+	getCurrentLanguage(): void {
+		this.currentLanguage = this.currentUserService?.getCurrentLanguage()?.toUpperCase();
 	}
 
 	fillData(): void {
@@ -458,12 +466,13 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 			.pipe(
 				map(fields => {
 					return fields.map(field => {
+						const labelAR = field.input.translations?.AR?.name || field.input?.label || '';
+						const labelEN = field.input.translations?.EN?.name || field.input?.label || '';
+						const selectedLabel = this.currentLanguage === 'AR' ? labelAR : labelEN;
 						return {
 							...field.input,
 							key: field.input._id || '',
-							config: {
-								translationsPrefix: 'fields_list',
-							},
+							label: selectedLabel,
 						};
 					});
 				}),

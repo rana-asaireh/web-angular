@@ -32,7 +32,15 @@ export class InputBuilderService {
 										: '')),
 				  )?.replace(/[^أ-يa-zA-Z0-9_]/g, '')
 				: snakeCase(formValues.inputKey)?.replace(/[^أ-يa-zA-Z0-9_]/g, ''),
-			label: formValues.inputLabel,
+			label: formValues.inputLabel || formValues.inputLabelEN,
+			translations: {
+				AR: {
+					name: formValues.inputLabelAR,
+				},
+				EN: {
+					name: formValues.inputLabelEN,
+				},
+			},
 			type: formValues.inputTypes || INPUT_BUILDER_TYPES.FREE_TEXT,
 			...(isNotNullable(formValues.multiple) && { multiple: formValues.multiple }),
 			validations: {
