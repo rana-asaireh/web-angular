@@ -5,6 +5,12 @@
             "singular": "سنة",
             "two": "سنتين",
             "plural": "{{count}} سنوات"
+        },
+        "points": {
+            "none": "",
+            "singular": "{{count}} نقطة",
+            "two" : "نقطتان",
+            "plural": "{{count}} نقاط"
         }
     }
 }
