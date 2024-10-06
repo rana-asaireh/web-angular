@@ -43,8 +43,9 @@ import { LocationsService } from 'src/app/modules/admin/dropdown-values/location
 import { ExtraFieldsService } from '@v2/extra-fields-v2/services/extra-fields.service';
 import { EXTRA_FIELD_GROUP } from '@shared/constants/extra-fields';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
-import { Observable } from 'rxjs';
+import { Observable, map } from 'rxjs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
 	selector: 'hyr-job-interview-stage',
@@ -113,6 +114,7 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 		public locationsService: LocationsService,
 		public timeZoneService: TimezonesService,
 		private extraFieldsService: ExtraFieldsService,
+		private activatedRoute: ActivatedRoute,
 	) {
 		this.localizedDatePipe = new LocalizedDatePipe(translate);
 	}
@@ -447,10 +449,15 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 	}
 
 	getExtraFields(interviewId: string): Observable<DynamicInput[]> {
-		return new Observable(subscribe => {
-			this.extraFieldsService.getValues(interviewId, EXTRA_FIELD_GROUP.INTERVIEW).subscribe(fields => {
-				subscribe.next(
-					fields.map(field => {
+		return this.extraFieldsService
+			.getValues(
+				interviewId,
+				EXTRA_FIELD_GROUP.INTERVIEW,
+				this.easyApproval ? { action: this.activatedRoute.snapshot.queryParams.action } : {},
+			)
+			.pipe(
+				map(fields => {
+					return fields.map(field => {
 						return {
 							...field.input,
 							key: field.input._id || '',
@@ -458,10 +465,9 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 								translationsPrefix: 'fields_list',
 							},
 						};
-					}),
-				);
-			});
-		});
+					});
+				}),
+			);
 	}
 
 	parseValue(

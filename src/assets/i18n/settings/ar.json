@@ -600,6 +600,7 @@
         "jobApplication_show_applicant_history": "عرض تاريخ المقدم",
         "jobApplication_reject_applicant": "رفض المتقدم",
         "jobOffer": "عرض العمل",
+        "jobBenefits_combined": "مزايا الوظيفة - مدمجة",
         "jobOffer_generate": "إنشاء عرض العمل",
         "jobOffer_approver_action": "إجراء الموافقة على عرض العمل",
         "jobOffer_initial_signature": "إمكانية إضافة التوقيع الأولي",
@@ -867,7 +868,26 @@
         "interviewExtraFields_list": "اسئلة المقابلة الوجاهية - القائمة",
         "interviewExtraFields_create": "اسئلة المقابلة الوجاهية - إنشاء",
         "interviewExtraFields_update": "اسئلة المقابلة الوجاهية - تعديل",
-        "interviewExtraFields_delete": "اسئلة المقابلة الوجاهية - حذف"
+        "interviewExtraFields_delete": "اسئلة المقابلة الوجاهية - حذف",
+        "survey": "استبيان  ",
+        "survey_layouts_update": "تخطيطات الاستبيان - تحديث  ",
+        "survey_update":"استبيان - تحديث",
+        "survey_layouts_delete":"تخطيطات الاستبيان - حذف",
+        "survey_layouts_list":"تخطيطات الاستبيان - قائمة ",
+        "survey_delete":"استبيان - حذف",
+        "survey_create":"تخطيطات الاستبيان - إنشاء ",
+        "survey_list":"استبيان - قائمة",
+        "survey_layouts_create":"تخطيطات الاستبيان - إنشاء ",
+        "assessments":"التقييمات ",
+        "assessments_list":"التقييمات - قائمة",
+        "assessments_create":"التقييمات - إنشاء ",
+        "assessments_delete":"التقييمات - حذف",
+        "assessments_update":"التقييمات - تحديث",
+        "surveyThemes":"موضوعات الاستبيان",
+        "surveyThemes_list":"موضوعات الاستبيان - قائمة",
+        "surveyThemes_create":"موضوعات الاستبيان - إنشاء",
+        "surveyThemes_update":"موضوعات الاستبيان - تحديث",
+        "surveyThemes_delete":"موضوعات الاستبيان - حذف"
     },
         "survey": {
             "filled_survey_error_msg": "الاستبيان خاصتك معبأ من قبل",
@@ -945,7 +965,6 @@
             "survey_builder_list": "قائمة منشئ الاستبيانات",
             "update_survey_v2": "تعديل الاستبيان",
 			"create_survey": "إنشاء استبيان"
-
         },
         "evaluation_form": {
             "maximum_weight_value_massage" : "يجب أن تكون أكبر قيمة للوزن {{value}} أو أقل",
@@ -1574,7 +1593,7 @@
             "new_composite_field_added_successfully": "تم اضافة حقل مركب بنجاح",
             "field_updated_successfully": "تم تحديث الحقل بنجاح",
             "manage_composite_fields": "إدارة الحقول المركب",
-            "drag_drop_fields_here": "اسحب الحقل هنا باستخدام Drag & Drop",
+            "drag_drop_fields_here_v1":"اسحب وأفلت الحقول هنا",
             "field_with_same_key_already_added": "حقل بنفس المفتاح مضاف مسبقا",
             "composite_field": "حقل مركب",
             "are_you_sure_want_to_delete_this_field": "هل انت متأكد انك تريد ازالة هذا الحقل ؟ ",

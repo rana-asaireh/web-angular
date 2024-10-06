@@ -7,7 +7,6 @@ import { getDifferenceInMS } from '@shared/utilities/dates';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { Stage } from '@shared/models/stages.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
 import { JOBS_TABS, JOB_STATUS } from '@shared/constants/jobs';
 import { InfoSectionCard } from '@shared/models/info-section-card.model';
 import { OrgStructureService } from 'src/app/modules/admin/org-structure/service/org-structure.service';
@@ -24,7 +23,7 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() websiteSettings!: WebsiteSettings;
 	@Output() deleteJobPostItem: EventEmitter<JobPost> = new EventEmitter();
-	@Output() reloadJobPost: EventEmitter<JobPost> = new EventEmitter();
+	@Output() loadPublishedPosts: EventEmitter<JobPost> = new EventEmitter();
 	@ViewChild('expiryDateModal') expiryDateModal: any;
 	status!: Status;
 	id = '';
@@ -39,6 +38,9 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 	numberOfApplicationsCardInfoSchema!: InfoSectionCard;
 	hiringManagers: string[] = [];
 	type = JOBS_TABS.PUBLISHED_JOBS;
+	jobPostingServices: string[] = [];
+	isShowPinIcon = false;
+
 	constructor(
 		private jobPostListService: JobPostListService,
 		private route: ActivatedRoute,
@@ -75,13 +77,13 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 	}
 
 	init(): void {
+		this.isShowPinIcon = this.currentUserService.isSuperAdmin() || this.currentUserService.isRecruiter();
 		this.hiringManagers = this.orgStructureService.fillHiringMangers(this.jobPost);
 		this.agencies = this.getAgencies(this.jobPost);
-		this.canSeeApplications =
-			(this.websiteSettings.show_applications_by_hiring_manager &&
-				this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key)) ||
-			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
-			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_LIST);
+		this.jobPostingServices = this.getJobPostingServices();
+		this.canSeeApplications = this.jobPostListService.canSeeApplications({
+			showApplicationsByHiringManager: this.websiteSettings.show_applications_by_hiring_manager,
+		});
 	}
 
 	loadJobPost(): void {
@@ -89,6 +91,10 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 			this.jobPost = data as JobPost;
 			this.init();
 		});
+	}
+
+	getJobPostingServices(): string[] {
+		return this.jobPost.external_shares?.map(jobPostingService => jobPostingService.with) || [];
 	}
 
 	showDetails(): void {
@@ -131,7 +137,16 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 		}
 	}
 
-	clickedAction(result: { action: string; jobPost?: JobPost; requestJob?: boolean }): void {
+	clickedAction(result: {
+		action: string;
+		jobPost?: JobPost;
+		requestJob?: boolean;
+		isReloadListOnSuccess?: boolean;
+	}): void {
+		if (result.isReloadListOnSuccess) {
+			this.loadPublishedPosts.emit();
+			return;
+		}
 		if (result?.action === INPUT_ACTION.UPDATE) {
 			this.loadJobPost();
 		}

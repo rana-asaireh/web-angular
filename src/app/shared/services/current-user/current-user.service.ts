@@ -65,7 +65,13 @@ export class CurrentUserService {
 
 	onSwitchPreferredLanguage(lang: string) {
 		this.localStorageService.setLocalStorageItem('language', lang);
-		location.reload();
+		const currentUrl = new URL(location.href);
+		if (currentUrl?.searchParams?.get('lang')) {
+			currentUrl.searchParams.set('lang', lang);
+			location.replace(currentUrl.toString());
+		} else {
+			location.reload();
+		}
 	}
 
 	isCurrentUserLoggedIn(): boolean {

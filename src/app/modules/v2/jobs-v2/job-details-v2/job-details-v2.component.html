@@ -165,7 +165,7 @@
 						<span class="fs-24">{{ jobDetails?.applicants_count }}</span>
 						<span class="text-color mt-2">{{ 'man_power_plan.no_of_applicants' | translate }}</span>
 						<div
-							*ngIf="jobDetails?.applicants_count"
+							*ngIf="jobDetails?.applicants_count && canSeeApplications"
 							class="text-primary fs-12 position-absolute link cursor-pointer text-underlined"
 							(click)="routeToViewApplicants()"
 						>

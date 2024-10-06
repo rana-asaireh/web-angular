@@ -1,9 +1,9 @@
 <div class="carousel-container overflow-hidden w-100" *ngIf="!isLoading">
 	<div
-		class="d-flex carousel-wrapper"
-		[ngClass]="['mx-n' + spacing]"
-		(mouseenter)="mouseenter()"
-		(mouseleave)="mouseleave()"
+		class="d-flex w-100 carousel-wrapper"
+		[ngClass]="['mx-n' + spacing, isCanSlides ? '' : 'justify-content-center']"
+		(mouseenter)="isCanSlides && mouseenter()"
+		(mouseleave)="isCanSlides && mouseleave()"
 	>
 		<div
 			*ngFor="let jobPostSlide of customCarouselService.slides"
@@ -22,7 +22,7 @@
 						</hyr-logo>
 					</div>
 
-					<div class="d-flex flex-column">
+					<div class="d-flex flex-column align-items-start">
 						<h5 class="text-headings mb-2">
 							{{ jobPostSlide ?.translations?.[currentUserLanguage]?.title || jobPostSlide.basic_details.title }}
 						</h5>
@@ -48,12 +48,14 @@
 	</div>
 	<div class="d-flex justify-content-center gap-1 mt-5">
 		<hyr-button
+			*ngIf="isCanSlides"
 			[curve]="true"
 			icon="ri-arrow-left-s-line"
 			(clicked)="customCarouselService.isDocumentDirRTL ? nextSlide() : prevSlide()"
 			[ngClass]="{ flip: customCarouselService.isDocumentDirRTL }"
 		></hyr-button>
 		<hyr-button
+			*ngIf="isCanSlides"
 			[curve]="true"
 			icon="ri-arrow-right-s-line"
 			(clicked)="customCarouselService.isDocumentDirRTL ? prevSlide() : nextSlide()"

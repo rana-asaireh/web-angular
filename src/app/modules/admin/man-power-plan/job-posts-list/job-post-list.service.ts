@@ -26,6 +26,24 @@ import { LANGUAGE } from '@shared/constants/website-settings';
 export class JobPostListService {
 	allJobPostActions = [
 		{
+			key: JOB_POST_ITEM_ACTIONS.PIN,
+			label: 'man_power_plan.pin_v1',
+			roles: [],
+			confirmationLabel: 'man_power_plan.pin_job_post_confirmation',
+			icon: 'ri-pushpin-line',
+			isReloadListOnSuccess: true,
+			toastMessage: 'man_power_plan.job_pinned_successfully',
+		},
+		{
+			key: JOB_POST_ITEM_ACTIONS.UNPIN,
+			label: 'man_power_plan.unpin_v1',
+			roles: [],
+			confirmationLabel: 'man_power_plan.unpin_job_post_confirmation',
+			icon: 'ri-unpin-line',
+			isReloadListOnSuccess: true,
+			toastMessage: 'man_power_plan.job_unpinned_successfully',
+		},
+		{
 			key: JOB_POST_ITEM_ACTIONS.GENERATE_REPORT,
 			label: 'man_power_plan.generate_report',
 			roles: [FIXED_ROLES.hiring_manager.key],
@@ -424,7 +442,10 @@ export class JobPostListService {
 					action.key === JOB_POST_ITEM_ACTIONS.COPY_JOB_POST ||
 					action.key === JOB_POST_ITEM_ACTIONS.SHARE_WITH_JOB_PROVIDER ||
 					action.key === JOB_POST_ITEM_ACTIONS.EXPORT_APPLICATIONS ||
-					action.key === JOB_POST_ITEM_ACTIONS.GENERATE_REPORT
+					action.key === JOB_POST_ITEM_ACTIONS.GENERATE_REPORT ||
+					(jobPost?.is_pinned
+						? action.key === JOB_POST_ITEM_ACTIONS.UNPIN
+						: action.key === JOB_POST_ITEM_ACTIONS.PIN)
 				);
 			});
 		} else if (status === JOB_STATUS.PUBLISHED_EXPIRED || status === JOB_STATUS.PUBLISHED_CLOSED) {
@@ -683,5 +704,13 @@ export class JobPostListService {
 		return this.http.get<{ title: string; _id: string }[]>(apiPaths.admin.jobPosting.getInterviewsJobTitle, {
 			params,
 		});
+	}
+
+	canSeeApplications({ showApplicationsByHiringManager }: { showApplicationsByHiringManager: boolean }): boolean {
+		return (
+			(showApplicationsByHiringManager && this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key)) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_LIST)
+		);
 	}
 }

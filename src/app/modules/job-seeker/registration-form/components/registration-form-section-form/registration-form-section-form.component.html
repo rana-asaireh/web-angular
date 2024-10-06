@@ -259,6 +259,7 @@
 								? popoverContent
 								: ''
 						"
+						triggers="mouseenter:mouseleave"
 						placement="bottom auto"
 						(mouseenter)="
 							toggleDisabledButtonPopOver({ popover: popOverButton, name: 'fields_list.' + field.label })

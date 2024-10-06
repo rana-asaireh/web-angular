@@ -114,7 +114,9 @@ export class SystemLanguagesComponent implements OnInit {
 	onDelete(item: SystemLanguage): void {
 		this.dropdownValuesPopupService
 			.openDeleteConfirmation(
-				!item.deleted ? this.translateService.instant('Delete') : this.translateService.instant('Restore'),
+				!item.deleted
+					? this.translateService.instant('others.delete')
+					: this.translateService.instant('others.restore'),
 				!item.deleted
 					? this.translateService.instant('settings.dropdown_values.are_you_sure_you_want_to_delete')
 					: this.translateService.instant('settings.dropdown_values.are_you_sure_you_want_to_restore'),

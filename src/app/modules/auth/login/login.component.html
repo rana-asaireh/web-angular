@@ -73,9 +73,7 @@
 						>
 					</a>
 				</div>
-				<span class="text-danger fs-11" *ngIf="errorMsg && !isPasswordExpired">{{
-					'validation.' + errorMsg | translate
-				}}</span>
+				<span class="text-danger fs-11" *ngIf="errorMsg && !isPasswordExpired">{{ errorMsg | translate }}</span>
 				<hyr-button
 					buttonType="submit"
 					[label]="isUaePass ? 'login.link_with_uae_pass' : 'login.sign_in'"

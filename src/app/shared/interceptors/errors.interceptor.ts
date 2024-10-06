@@ -40,9 +40,11 @@ export class ErrorsInterceptor implements HttpInterceptor {
 	sendToastMessage({
 		errorMessage,
 		isHandleShowingMultipleErrorMessages,
+		messageType,
 	}: {
 		errorMessage: string;
 		isHandleShowingMultipleErrorMessages: boolean;
+		messageType: string;
 	}): void {
 		this.domSanitizer.bypassSecurityTrustHtml(errorMessage);
 		const translatedErrorMessage = this.translateService?.instant('validation.' + errorMessage);
@@ -53,7 +55,7 @@ export class ErrorsInterceptor implements HttpInterceptor {
 
 		if (this.isShowErrorMessage) {
 			this.toastService.show(errorMessage, {
-				classname: 'bg-danger text-light',
+				classname: `bg-${messageType || 'danger'} text-light`,
 				html: true,
 			});
 		}
@@ -109,6 +111,7 @@ export class ErrorsInterceptor implements HttpInterceptor {
 				// if TokenExpiredError, do not show error, refresh token will happen
 				if (error.status !== 401 && !suppressErrors) {
 					let errorMessage = error?.error?.errors?.length ? '' : error?.error?.message;
+					const messageType = error?.error?.message_type;
 					if (error?.error?.errors?.length) {
 						error?.error?.errors.forEach((er: any, index: number) => {
 							// limit mat errors to 3 at once
@@ -117,12 +120,16 @@ export class ErrorsInterceptor implements HttpInterceptor {
 									this.hasTranslation('validation.' + er?.msg) ? 'validation.' + er?.msg : er?.msg,
 									{ value: er?.value },
 								);
-								this.sendToastMessage({ errorMessage, isHandleShowingMultipleErrorMessages });
+								this.sendToastMessage({
+									errorMessage,
+									isHandleShowingMultipleErrorMessages,
+									messageType,
+								});
 							}
 							return;
 						});
 					} else {
-						this.sendToastMessage({ errorMessage, isHandleShowingMultipleErrorMessages });
+						this.sendToastMessage({ errorMessage, isHandleShowingMultipleErrorMessages, messageType });
 					}
 				}
 				return throwError(error);
