@@ -17,7 +17,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { Translation } from '@shared/models/translations.model';
 import { Option } from '@shared/components/form-inputs/input-base';
 import { TechnicalSettingsService } from 'src/app/modules/technical-settings/services/technical-settings.service';
-import { FIELD_CUSTOMIZATION_TYPES } from '@shared/constants/general';
+import { FIELD_CUSTOMIZATION_TYPES, QUEUE_JOB_ACTION_TYPE } from '@shared/constants/general';
 import { QueueService } from '@shared/services/queue.service';
 
 @Component({
@@ -237,6 +237,8 @@ export class UploadCvSubmitComponent implements OnInit {
 	}
 
 	cancelPopulatingCv(): void {
-		this.queueService.deleteJobFromQueue({ queueJobId: this.queueJobId }).subscribe();
+		this.queueService
+			.deleteJobFromQueue({ queueJobId: this.queueJobId, queueJobType: QUEUE_JOB_ACTION_TYPE.CV_POPULATING })
+			.subscribe();
 	}
 }

@@ -322,7 +322,7 @@ export enum QUEUE_JOB_STATUS {
 	ACTIVE = 'active',
 	COMPLETED = 'completed',
 	FAILED = 'failed',
-	CANCEL = 'cancel',
+	CANCELLED = 'cancelled',
 }
 
 export enum QUEUE_JOB_ACTION_TYPE {

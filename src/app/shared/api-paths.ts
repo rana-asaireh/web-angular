@@ -984,6 +984,6 @@ export const apiPaths = {
 		},
 	},
 	queue: {
-		deleteJob: `${environment.apiPath}/queue-job/{id}`,
+		deleteJob: `${environment.apiPath}/queue-jobs`,
 	},
 };

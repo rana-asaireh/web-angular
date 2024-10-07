@@ -7,7 +7,7 @@ import { DOC_EXTENSIONS, INPUT_BUILDER_TYPES, PDF_EXTENSIONS } from '@shared/con
 import { Router } from '@angular/router';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { QueueService } from '@shared/services/queue.service';
-import { QUEUE_JOB_STATUS } from '@shared/constants/general';
+import { QUEUE_JOB_ACTION_TYPE, QUEUE_JOB_STATUS } from '@shared/constants/general';
 import { Subscription } from 'rxjs';
 import { QueueMessageContent } from '@shared/models/socket.model';
 
@@ -51,14 +51,11 @@ export class RegistrationFormFillTypeComponent implements OnInit, OnDestroy {
 	populatingCvStatusSubjectSubscription = new Subscription();
 	takeActionsDependingOnPopulationCvStatus = {
 		[QUEUE_JOB_STATUS.WAITING]: () => console.log('s'),
-		[QUEUE_JOB_STATUS.ACTIVE]: ({ queueMessageContent }: { queueMessageContent: QueueMessageContent }) =>
-			this.onPopulatingCvRunning({ queueMessageContent }),
+		[QUEUE_JOB_STATUS.ACTIVE]: () => this.setIsPopulatingCv({ value: true }),
 		[QUEUE_JOB_STATUS.COMPLETED]: ({ queueMessageContent }: { queueMessageContent: QueueMessageContent }) =>
 			this.onPopulatingCvCompleted({ queueMessageContent }),
-		[QUEUE_JOB_STATUS.FAILED]: ({ queueMessageContent }: { queueMessageContent: QueueMessageContent }) =>
-			this.onPopulatingCvFailed({ queueMessageContent }),
-		[QUEUE_JOB_STATUS.CANCEL]: ({ queueMessageContent }: { queueMessageContent: QueueMessageContent }) =>
-			this.onPopulatingCvCanceled({ queueMessageContent }),
+		[QUEUE_JOB_STATUS.FAILED]: () => this.setIsPopulatingCv({ value: false }),
+		[QUEUE_JOB_STATUS.CANCELLED]: () => this.setIsPopulatingCv({ value: false }),
 	};
 
 	constructor(
@@ -87,29 +84,11 @@ export class RegistrationFormFillTypeComponent implements OnInit, OnDestroy {
 		this.isPopulatingCv = value;
 	}
 
-	onPopulatingCvRunning({ queueMessageContent }: { queueMessageContent: QueueMessageContent }): void {
-		console.log(queueMessageContent);
-
-		this.setIsPopulatingCv({ value: true });
-	}
-
 	onPopulatingCvCompleted({ queueMessageContent }: { queueMessageContent: QueueMessageContent }): void {
-		this.setIsPopulatingCv({ value: false });
 		const currentUserData = this.currentUserService.getUserData();
 		currentUserData.user = { ...currentUserData.user, ...queueMessageContent.jobseeker };
 		this.currentUserService.setUserData(currentUserData, true);
 		this.navigateToProfile();
-	}
-
-	onPopulatingCvFailed({ queueMessageContent }: { queueMessageContent: QueueMessageContent }): void {
-		console.log(queueMessageContent);
-
-		this.setIsPopulatingCv({ value: false });
-	}
-
-	onPopulatingCvCanceled({ queueMessageContent }: { queueMessageContent: QueueMessageContent }): void {
-		console.log(queueMessageContent);
-		this.setIsPopulatingCv({ value: false });
 	}
 
 	getSystemColors(): void {
@@ -200,7 +179,9 @@ export class RegistrationFormFillTypeComponent implements OnInit, OnDestroy {
 	}
 
 	cancelPopulatingCv(): void {
-		this.queueService.deleteJobFromQueue({ queueJobId: this.queueJobId }).subscribe();
+		this.queueService
+			.deleteJobFromQueue({ queueJobId: this.queueJobId, queueJobType: QUEUE_JOB_ACTION_TYPE.CV_POPULATING })
+			.subscribe();
 	}
 
 	ngOnDestroy(): void {

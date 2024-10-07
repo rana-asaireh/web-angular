@@ -10,7 +10,18 @@ import { Observable } from 'rxjs';
 export class QueueService {
 	constructor(private http: HttpClient) {}
 
-	deleteJobFromQueue({ queueJobId }: { queueJobId: string }): Observable<ApiResponse> {
-		return this.http.delete<ApiResponse>(apiPaths.queue.deleteJob.replace('{id}', queueJobId));
+	deleteJobFromQueue({
+		queueJobId,
+		queueJobType,
+	}: {
+		queueJobId: string;
+		queueJobType: string;
+	}): Observable<ApiResponse> {
+		return this.http.delete<ApiResponse>(apiPaths.queue.deleteJob, {
+			body: {
+				queue_job_id: queueJobId,
+				type: queueJobType,
+			},
+		});
 	}
 }
