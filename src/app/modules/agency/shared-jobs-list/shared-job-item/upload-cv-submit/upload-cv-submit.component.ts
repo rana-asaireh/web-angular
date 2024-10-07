@@ -33,6 +33,7 @@ export class UploadCvSubmitComponent implements OnInit {
 	@Input() emailDisabled = false;
 	@Input() jobPostId = '';
 	@Input() candidateId = '';
+	@Input() isPopulatingCv = false;
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Output() closeModal = new EventEmitter<any>();
 	form: FormGroup = new FormGroup({});
@@ -43,8 +44,13 @@ export class UploadCvSubmitComponent implements OnInit {
 	filesUploaded = { profilePictureUploaded: true, cvUploaded: true };
 	certificates: Certificate[] = [];
 	modalSchema!: ModalWrapper;
-	isPopulatingCv = false;
 	queueJobId = '';
+	statusIndicatorModalSchemas: ModalWrapper = {
+		title: 'agency.upload_cv',
+		isCloseButtonShown: false,
+		isSubmitButtonShown: false,
+		withDismissOnClose: false,
+	};
 
 	constructor(
 		private route: ActivatedRoute,

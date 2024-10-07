@@ -4,16 +4,11 @@
 	[isLoading]="isLoading"
 	(closeButtonClicked)="cancel()"
 	[submitButtonIsDisabled]="!(filesUploaded?.cvUploaded && filesUploaded?.profilePictureUploaded)"
+	[ngClass]="[isPopulatingCv ? 'd-none' : 'd-block']"
 >
 	<ng-template #itemTemplate>
-		<hyr-process-status-indicator
-			*ngIf="isPopulatingCv"
-			message="job_seeker.parsing_process_message"
-			(cancelButtonClicked)="cancelPopulatingCv()"
-		></hyr-process-status-indicator>
-
 		<hyr-upload-cv-submit-form
-			*ngIf="customizedRequiredFieldsValidations && !isPopulatingCv"
+			*ngIf="customizedRequiredFieldsValidations"
 			[form]="form"
 			[emailDisabled]="emailDisabled"
 			[isEmailRequired]="isEmailRequired"
@@ -29,5 +24,23 @@
 	</ng-template>
 	<ng-template #buttonsTemplate>
 		<hyr-button label="others.cancel" type="btn-secondary" (clicked)="cancel()"></hyr-button>
+	</ng-template>
+</hyr-modal-wrapper>
+
+<hyr-modal-wrapper
+	[modalSchema]="statusIndicatorModalSchemas"
+	[ngClass]="[isPopulatingCv ? 'd-block' : 'd-none']"
+	(closeButtonClicked)="cancelPopulatingCv()"
+>
+	<ng-template #itemTemplate>
+		<hyr-process-status-indicator
+			[ngClass]="[isPopulatingCv ? 'd-block' : 'd-none']"
+			[isShowCancelButton]="false"
+			message="job_seeker.parsing_process_message"
+			(cancelButtonClicked)="cancelPopulatingCv()"
+		></hyr-process-status-indicator>
+	</ng-template>
+	<ng-template #buttonsTemplate>
+		<hyr-button label="others.cancel" type="btn-secondary" (clicked)="cancelPopulatingCv()"></hyr-button>
 	</ng-template>
 </hyr-modal-wrapper>

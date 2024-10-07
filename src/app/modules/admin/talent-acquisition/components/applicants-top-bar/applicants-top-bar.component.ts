@@ -13,6 +13,7 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { APPLICATION_STAGES } from '@shared/constants/stages';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
+import { UploadCvSubmitComponent } from 'src/app/modules/agency/shared-jobs-list/shared-job-item/upload-cv-submit/upload-cv-submit.component';
 
 @Component({
 	selector: 'hyr-applicants-top-bar',
@@ -54,11 +55,10 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 	@Input() isLoading = false;
 	@Input() buttonsToShow: 'besideBackButton' | 'topBarButtons' | 'besideSearchAndFilter' | '' = '';
 	@Output() bulkFeedbackSubmitted = new EventEmitter<any>();
-	@Output() cvUploaded = new EventEmitter<any>();
+	@Output() cvUploadActionPerformed = new EventEmitter<any>();
 	@Output() sortApplicantsClicked = new EventEmitter<any>();
 	@Output() questionnaireFilterSubmitted = new EventEmitter<any>();
 	@Output() actionPerformed = new EventEmitter<any>();
-	@ViewChild('uploadCvModal') uploadCvModal: any;
 	@ViewChild('bulkFeedbackModal') bulkFeedbackModal: any;
 	@ViewChild('jobQuestionnaireFilterModal') jobQuestionnaireFilterModal: any;
 	@ViewChild('bulkInterviewDetailsModal') bulkInterviewDetailsModal: any;
@@ -183,6 +183,16 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 			() => {},
 			() => {},
 		);
+	}
+
+	openUploadCvSubmitModal(): void {
+		const modalReference = this.modalService.open(UploadCvSubmitComponent, { size: 'xl' });
+		modalReference.componentInstance.isLoading = this.isLoading;
+		modalReference.componentInstance.isAgency = false;
+		modalReference.componentInstance.websiteSettings = this.websiteSettings;
+		modalReference.componentInstance.formSubmitted.subscribe((candidateData: any) => {
+			this.cvUploadActionPerformed.emit({ candidateData, uploadCvModalReference: modalReference });
+		});
 	}
 
 	closeModal(isWithCallActionPerformed: boolean = true): void {

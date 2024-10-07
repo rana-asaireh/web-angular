@@ -88,6 +88,7 @@ export class RegistrationFormFillTypeComponent implements OnInit, OnDestroy {
 		const currentUserData = this.currentUserService.getUserData();
 		currentUserData.user = { ...currentUserData.user, ...queueMessageContent.jobseeker };
 		this.currentUserService.setUserData(currentUserData, true);
+		this.setIsPopulatingCv({ value: false });
 		this.navigateToProfile();
 	}
 

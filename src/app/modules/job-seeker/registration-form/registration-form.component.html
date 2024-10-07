@@ -1,6 +1,11 @@
 <ng-container *ngIf="!isLoading">
 	<ng-container
-		*ngIf="isAutomaticParsingCvEnabled && !isFillManuallyTypeSelected && completeStep === 0 && !isUploadedByAdmin"
+		*ngIf="
+			isAutomaticParsingCvEnabled &&
+			!isFillManuallyTypeSelected &&
+			completeStep === 0 &&
+			(isUploadedByAdmin ? !isUploadedByAdminWithCv : true)
+		"
 	>
 		<hyr-registration-form-fill-type
 			(handleShowingRegistrationForm)="setIsFillManuallyTypeSelectedValue({ value: true })"
@@ -10,7 +15,7 @@
 		class="d-flex flex-column w-100 pb-3"
 		*ngIf="
 			isAutomaticParsingCvEnabled
-				? isFillManuallyTypeSelected || completeStep > 0 || isUploadedByAdmin
+				? isFillManuallyTypeSelected || completeStep > 0 || (isUploadedByAdmin ? isUploadedByAdminWithCv : true)
 				: stepsCount
 		"
 	>

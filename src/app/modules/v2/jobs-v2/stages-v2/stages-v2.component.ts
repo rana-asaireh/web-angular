@@ -18,7 +18,7 @@ import { dateToTimeZoneUTC } from '@shared/utilities/dates';
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { APPLICANT_ACTIONS_KEYS, FIXED_ROLES } from '@shared/constants/roles';
-import { BULK_FEEDBACK_SELECTION_CRITERIA, JOB_POST_GENERAL } from '@shared/constants/general';
+import { BULK_FEEDBACK_SELECTION_CRITERIA, JOB_POST_GENERAL, QUEUE_JOB_STATUS } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES, DEFAULT_LIST_LIMIT } from '@shared/constants/inputs';
 import {
 	APPLICATION_STAGES,
@@ -38,6 +38,8 @@ import { scrollTo } from '@shared/utilities/scroll-to';
 import { isNotNullable } from '@shared/utilities/object';
 import { BulkFeedbackService } from '@shared/services/bullk-feedback/bulk-feedback.service';
 import { Subscription } from 'rxjs';
+import { CandidateData } from '@shared/models/agency.model';
+import { RegistrationFormService } from 'src/app/modules/job-seeker/registration-form/services/registration-form.service';
 @Component({
 	selector: 'hyr-stages-v2',
 	templateUrl: './stages-v2.component.html',
@@ -151,6 +153,7 @@ export class StagesV2Component implements OnInit, OnDestroy {
 		public filtersV2Service: FiltersV2Service,
 		private interviewService: InterviewService,
 		private bulkFeedbackService: BulkFeedbackService,
+		private registrationFormService: RegistrationFormService,
 	) {}
 
 	ngOnInit(): void {
@@ -331,30 +334,80 @@ export class StagesV2Component implements OnInit, OnDestroy {
 		scrollTo();
 	}
 
-	cvUploaded(formData: any): void {
+	cvUploaded({
+		candidateData,
+		uploadCvModalReference,
+	}: {
+		candidateData: CandidateData;
+		uploadCvModalReference: any;
+	}): void {
 		if (this.jobId) {
 			const candidateCvData = {
-				jobseeker: formData,
+				jobseeker: candidateData,
 				job_post: this.jobId,
 			};
 			this.isLoading = true;
 			this.talentAcquisitionService.uploadCandidateCV(candidateCvData).subscribe(
-				() => {
-					this.stagesList[0].applications_count++;
-					this.isLoading = false;
-					this.toastService.show(
-						this.translateService.instant('talent_acquisition.new_job_seeker_has_been_created'),
-						{
-							classname: 'bg-success text-light',
-						},
-					);
-
-					this.closeModal();
-					this.getJobDetails(this.jobId);
+				(data: any) => {
+					if (this.websiteSettings.automatic_parsing_cv_enabled && candidateData.cv_link) {
+						uploadCvModalReference.componentInstance.isPopulatingCv = true;
+						uploadCvModalReference.componentInstance.queueJobId = data.queue_job_id;
+						uploadCvModalReference.componentInstance.isLoading = false;
+						this.subscribePopulatingCvStatus({ uploadCvModalReference });
+					} else {
+						this.onUploadCandidateCVSuccessed();
+					}
 				},
-				(_: any) => (this.isLoading = false),
+				(_: any) => {
+					this.isLoading = false;
+					uploadCvModalReference.componentInstance.isLoading = false;
+				},
 			);
 		}
+	}
+
+	onUploadCandidateCVSuccessed(): void {
+		this.stagesList[0].applications_count++;
+		this.isLoading = false;
+		this.toastService.show(this.translateService.instant('talent_acquisition.new_job_seeker_has_been_created'), {
+			classname: 'bg-success text-light',
+		});
+		this.closeModal();
+		this.getJobDetails(this.jobId);
+	}
+
+	subscribePopulatingCvStatus({ uploadCvModalReference }: { uploadCvModalReference: any }): void {
+		const setIsPopulatingCv = ({ value }: { value: boolean }) => {
+			uploadCvModalReference.componentInstance.isPopulatingCv = value;
+		};
+		const takeActionsDependingOnPopulationCvStatus = {
+			[QUEUE_JOB_STATUS.WAITING]: () => console.log('s'),
+			[QUEUE_JOB_STATUS.ACTIVE]: () => setIsPopulatingCv({ value: true }),
+			[QUEUE_JOB_STATUS.COMPLETED]: () => this.onUploadCandidateCVSuccessed(),
+			[QUEUE_JOB_STATUS.FAILED]: () => setIsPopulatingCv({ value: false }),
+			[QUEUE_JOB_STATUS.CANCELLED]: () => setIsPopulatingCv({ value: false }),
+		};
+
+		this.populatingCvStatusSubjectSubscription = this.registrationFormService.populatingCVMessageContentSubject$.subscribe(
+			queueMessageContent => {
+				takeActionsDependingOnPopulationCvStatus[queueMessageContent.status]?.();
+			},
+		);
+	}
+	populatingCvStatusSubjectSubscription = new Subscription();
+
+	cvUploadActionPerformed({ isSuccessed }: { isSuccessed: boolean }): void {
+		if (!isSuccessed) {
+			this.isLoading = false;
+			return;
+		}
+		this.stagesList[0].applications_count++;
+		this.isLoading = false;
+		this.toastService.show(this.translateService.instant('talent_acquisition.new_job_seeker_has_been_created'), {
+			classname: 'bg-success text-light',
+		});
+		this.closeModal();
+		this.getJobDetails(this.jobId);
 	}
 
 	sortApplicantsClicked($event: any): void {

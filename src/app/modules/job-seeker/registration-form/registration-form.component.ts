@@ -40,6 +40,7 @@ export class RegistrationFormComponent implements OnInit {
 	completeStep = 0;
 	isLoading = true;
 	isUploadedByAdmin = false;
+	isUploadedByAdminWithCv = false;
 
 	constructor(
 		private registrationFormService: RegistrationFormService,
@@ -68,13 +69,13 @@ export class RegistrationFormComponent implements OnInit {
 	navigateToProfile(): void {
 		this.router.navigate(['/job-seeker/profile']);
 	}
-
 	getRegistrationFormData(actionType: string = this.formActionTypes.next): any {
 		this.registrationFormService.getRegistrationFormData().subscribe(
 			(data: Profile) => {
 				if (!data.completed) {
 					this.completeStep = data.complete_step;
 					this.isUploadedByAdmin = !!data.uploaded_by?.user;
+					this.isUploadedByAdminWithCv = !!data?.cvs?.length;
 					this.activeStepNumber =
 						actionType === this.formActionTypes.back ? --this.activeStepNumber : data.complete_step;
 					this.getRegistrationFormStep(this.activeStepNumber, data);
