@@ -1,5 +1,7 @@
 {
     "talent_acquisition": {
+        "profile_accept_reason" : "نقلت تلقائيا لقبول مدير التوظيف الملف الشخصي.",
+        "profile_reject_reason" : "نقلت تلقائيا لرفض مدير التوظيف الملف الشخصي.",
         "other_item":"عنصر آخر",
         "approve_date" : "تاريخ الموافقة",
         "reject_date" : "تاريخ الرفض",
