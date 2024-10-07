@@ -2221,7 +2221,7 @@ export class SettingsFormComponent implements OnInit {
 
 	evaluationFormScoreUpdated(event: { event: { control: FormControl; input: TextBox }; input: DynamicInput }): void {
 		const evaluationScore = event?.event?.control?.value;
-		this.showEnableLineScoreEvaluationForm = evaluationScore !== +'';
+		this.showEnableLineScoreEvaluationForm = evaluationScore !== DEFAULT_EVALUATION_FORM_SCORE + '';
 	}
 
 	multiFactorAuthenticationEmailUpdated(): void {
