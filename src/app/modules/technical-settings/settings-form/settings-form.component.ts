@@ -44,7 +44,6 @@ import { RenewModalComponent } from './renew-modal/renew-modal.component';
 import spacetime from 'spacetime';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
-import { PluralTranslatePipe } from '@shared/pipes/plural-translate.pipe';
 @Component({
 	selector: 'hyr-settings-form',
 	templateUrl: './settings-form.component.html',
@@ -64,7 +63,7 @@ export class SettingsFormComponent implements OnInit {
 	};
 	websiteSettings: any = {};
 	isMeetingFormValid = true;
-	pluralTranslatePipe!: PluralTranslatePipe;
+	evaluationFormScoreNumber = '0';
 	phoneDefaultCountry = new Dropdown({
 		key: 'phone_default_country',
 		value: '',
@@ -826,6 +825,7 @@ export class SettingsFormComponent implements OnInit {
 		validations: {
 			exists: true,
 			isFloat: true,
+			isInteger: true,
 			min: 1,
 			max: 100,
 		},
@@ -1289,9 +1289,7 @@ export class SettingsFormComponent implements OnInit {
 		private currentUserService: CurrentUserService,
 		private translateFieldService: TranslateFieldService,
 		private modalService: NgbModal,
-	) {
-		this.pluralTranslatePipe = new PluralTranslatePipe(this.currentUserService);
-	}
+	) {}
 
 	ngOnInit(): void {
 		this.language = this.currentUserService.getCurrentLanguage().toUpperCase();
@@ -1702,6 +1700,7 @@ export class SettingsFormComponent implements OnInit {
 				this.getCitiesList();
 			}
 			this.showEnableLineScoreEvaluationForm = formValue.evaluation_form_score !== DEFAULT_EVALUATION_FORM_SCORE;
+			this.evaluationFormScoreNumber = formValue.evaluation_form_score;
 			this.loadTimeZones();
 			this.setupFormInputsOptions(websiteSettings);
 
@@ -2220,8 +2219,9 @@ export class SettingsFormComponent implements OnInit {
 	}
 
 	evaluationFormScoreUpdated(event: { event: { control: FormControl; input: TextBox }; input: DynamicInput }): void {
-		const evaluationScore = event?.event?.control?.value;
-		this.showEnableLineScoreEvaluationForm = evaluationScore !== DEFAULT_EVALUATION_FORM_SCORE + '';
+		this.evaluationFormScoreNumber = event?.event?.control?.value;
+
+		this.showEnableLineScoreEvaluationForm = this.evaluationFormScoreNumber !== DEFAULT_EVALUATION_FORM_SCORE + '';
 	}
 
 	multiFactorAuthenticationEmailUpdated(): void {
