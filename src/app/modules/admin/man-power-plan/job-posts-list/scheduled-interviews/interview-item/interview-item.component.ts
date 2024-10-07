@@ -80,7 +80,6 @@ export class InterviewItemComponent implements OnInit {
 	scoreFullMark = 5;
 	NUMBER_ROUND_2_DIGITS = NUMBER_ROUND_2_DIGITS;
 	currentApprover?: InterviewApprover;
-	EVALUATION_APPROVAL_STATUS = EVALUATION_APPROVAL_STATUS;
 	canApprove = false;
 	allSubmitted = false;
 	websiteSettings!: WebsiteSettings;
@@ -112,7 +111,6 @@ export class InterviewItemComponent implements OnInit {
 	];
 	interviewActions: InterviewActions[] = [];
 	currentMeetingLinkType = -1;
-	GOOGLE_MAP_SVG = SVG_PATH.GOOGLE_MAPS;
 	hiringManagers: string[] = [];
 	recruiters: string[] = [];
 	INTERVIEW_TYPES = INTERVIEW_TYPES;
@@ -572,8 +570,9 @@ export class InterviewItemComponent implements OnInit {
 	}
 
 	checkApproval(): void {
-		const loggedInUser = this.currentUserService.getUserData().user;
-		this.currentApprover = this.interview.approvers?.find(approver => approver.approver._id === loggedInUser._id);
+		this.currentApprover = this.interview.approvers?.find(approver =>
+			this.currentUserService.isCurrentUserOrOnBehalfUserExist({ targetUserId: approver.approver._id }),
+		);
 		this.canApprove = !this.interview.approvers?.some(
 			(approver: InterviewApprover) => approver.status === EVALUATION_APPROVAL_STATUS.REJECTED,
 		);

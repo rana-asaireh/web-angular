@@ -1,19 +1,19 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { LandingSettingsComponent } from './landing-settings.component';
+import { JobSubmitV2FieldComponent } from './job-submit-v2-field.component';
 
-describe('LandingSettingsComponent', () => {
-	let component: LandingSettingsComponent;
-	let fixture: ComponentFixture<LandingSettingsComponent>;
+describe('JobSubmitV2FieldComponent', () => {
+	let component: JobSubmitV2FieldComponent;
+	let fixture: ComponentFixture<JobSubmitV2FieldComponent>;
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
-			declarations: [LandingSettingsComponent],
+			declarations: [JobSubmitV2FieldComponent],
 		}).compileComponents();
 	});
 
 	beforeEach(() => {
-		fixture = TestBed.createComponent(LandingSettingsComponent);
+		fixture = TestBed.createComponent(JobSubmitV2FieldComponent);
 		component = fixture.componentInstance;
 		fixture.detectChanges();
 	});

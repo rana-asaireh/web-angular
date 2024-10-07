@@ -137,6 +137,14 @@ export interface DynamicInputConfigs {
 	asButton?: boolean;
 	custom_error_msg?: string[];
 	isWithCancelSelectedItemConfirmation?: boolean;
+	placeHolder?: string;
+	hideAddMoreButton?: boolean;
+	ignoreBorderBetweenCompositeFields?: boolean;
+	answerTemplate?: string;
+	datepickerPosition?: 'top-left' | 'top-right';
+	uploadStarted?: ({ fileKey }: { fileKey: string }) => void;
+	fileUploaded?: () => void;
+	uploadFailed?: () => void;
 }
 
 export interface Validations {
@@ -224,4 +232,10 @@ export interface SchemaConfig {
 	affectedFiltersToResetWithPrefix?: string[];
 	countryKey?: string;
 	checkAffectedFiltersToResetOnSubmit?: boolean;
+}
+
+export interface DateObjectFormat {
+	year: number;
+	month: number;
+	day: number;
 }

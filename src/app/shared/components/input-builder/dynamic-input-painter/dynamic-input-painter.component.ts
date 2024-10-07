@@ -25,6 +25,7 @@ import {
 import { isNotNullable } from '@shared/utilities/object';
 import { formInputSize } from '@shared/models/form-input.model';
 import { WildSlider } from '@shared/components/form-inputs/components/wild-slider/wild-slider';
+import { Counter } from '@shared/components/form-inputs/components/counter/counter';
 
 @Component({
 	selector: 'hyr-dynamic-input-painter',
@@ -66,6 +67,8 @@ export class DynamicInputPainterComponent implements OnChanges {
 	@Output() dropDownSearch: EventEmitter<any> = new EventEmitter();
 	@Output() dropdownScrolledToEnd = new EventEmitter();
 	@Output() valueChanged: EventEmitter<any> = new EventEmitter();
+	@Output() inputIncremented: EventEmitter<any> = new EventEmitter();
+	@Output() inputDecremented: EventEmitter<any> = new EventEmitter();
 	inputSchema: InputBase<any> = {
 		config: undefined,
 		controlType: undefined,
@@ -417,6 +420,14 @@ export class DynamicInputPainterComponent implements OnChanges {
 				});
 				this.addSchemaControl();
 				break;
+			case this.inputBuilderTypes.COUNTER:
+				this.inputSchema = new Counter({
+					key: this.inputData.key,
+					label: this.inputData.label,
+					value: Number(this.inputData?.answer?.[0]) || 0,
+				});
+				this.addSchemaControl();
+				break;
 		}
 		this.ref.detectChanges();
 	}
@@ -582,5 +593,13 @@ export class DynamicInputPainterComponent implements OnChanges {
 	fileInputupdated(event: any): void {
 		this.uploadEnded.emit();
 		this.fileUpdated.emit(event);
+	}
+
+	counterInputIncremented(): void {
+		this.inputIncremented.emit();
+	}
+
+	counterInputDecremented(): void {
+		this.inputDecremented.emit();
 	}
 }

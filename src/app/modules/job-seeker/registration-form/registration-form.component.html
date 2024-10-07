@@ -1,52 +1,68 @@
-<div class="d-flex flex-column w-100 pb-3" *ngIf="stepsCount">
-	<div class="d-flex justify-content-start px-3 px-md-0 my-4">
-		<a (click)="onViewAllJobsClick()" class="cursor-pointer">{{ 'job_seeker.view_all_jobs' | translate }}</a>
-	</div>
-	<div class="d-flex flex-wrap justify-content-between auth-page-wrapper">
-		<div class="col-md-3 px-1 px-md-0 pt-3 justify-content-start align-items-start overflow-auto">
-			<hyr-registration-form-steps-generator
-				[steps]="steps"
-				[numberOfSteps]="stepsCount"
-				[activeStepNumber]="activeStepNumber"
-			></hyr-registration-form-steps-generator>
+<ng-container *ngIf="!isLoading">
+	<ng-container
+		*ngIf="isAutomaticParsingCvEnabled && !isFillManuallyTypeSelected && completeStep === 0 && !isUploadedByAdmin"
+	>
+		<hyr-registration-form-fill-type
+			(handleShowingRegistrationForm)="setIsFillManuallyTypeSelectedValue({ value: true })"
+		></hyr-registration-form-fill-type>
+	</ng-container>
+	<div
+		class="d-flex flex-column w-100 pb-3"
+		*ngIf="
+			isAutomaticParsingCvEnabled
+				? isFillManuallyTypeSelected || completeStep > 0 || isUploadedByAdmin
+				: stepsCount
+		"
+	>
+		<div class="d-flex justify-content-start px-3 px-md-0 my-4">
+			<a (click)="onViewAllJobsClick()" class="cursor-pointer">{{ 'job_seeker.view_all_jobs' | translate }}</a>
 		</div>
-		<div class="col-md-9">
-			<div *ngFor="let section of registrationFormStep?.sections; let sectionIndex = index">
-				<hyr-registration-form-section-form
-					[registrationSection]="section"
-					[formSections]="formSections"
-					[sectionIndex]="sectionIndex"
-					[registrationFormStep]="registrationFormStep"
-					[profileData]="profileData"
-					[sectionsFormArray]="sectionsFormArray"
-					[websiteSettings]="websiteSettings"
-					(uploadStarted)="uploadStarted()"
-					(uploadEnded)="uploadEnded()"
-				></hyr-registration-form-section-form>
+		<div class="d-flex flex-wrap justify-content-between auth-page-wrapper">
+			<div class="col-md-3 px-1 px-md-0 pt-3 justify-content-start align-items-start overflow-auto">
+				<hyr-registration-form-steps-generator
+					[steps]="steps"
+					[numberOfSteps]="stepsCount"
+					[activeStepNumber]="activeStepNumber"
+				></hyr-registration-form-steps-generator>
 			</div>
+			<div class="col-md-9">
+				<div *ngFor="let section of registrationFormStep?.sections; let sectionIndex = index">
+					<hyr-registration-form-section-form
+						[registrationSection]="section"
+						[formSections]="formSections"
+						[sectionIndex]="sectionIndex"
+						[registrationFormStep]="registrationFormStep"
+						[profileData]="profileData"
+						[sectionsFormArray]="sectionsFormArray"
+						[websiteSettings]="websiteSettings"
+						(uploadStarted)="uploadStarted()"
+						(uploadEnded)="uploadEnded()"
+					></hyr-registration-form-section-form>
+				</div>
 
-			<div class="d-flex border-top pt-4 justify-content-end">
-				<div class="move-btn mr-2">
-					<hyr-button
-						size="btn-lg"
-						type="btn-outline-primary"
-						(clicked)="back()"
-						label="others.back"
-						[disabled]="isSubmitDisabled"
-						*ngIf="activeStepNumber"
-						[block]="true"
-					></hyr-button>
-				</div>
-				<div class="move-btn">
-					<hyr-button
-						size="btn-lg"
-						(clicked)="submit()"
-						[disabled]="isSubmitDisabled"
-						[label]="stepsCount === activeStepNumber + 1 ? 'others.finish' : 'others.next'"
-						[block]="true"
-					></hyr-button>
+				<div class="d-flex border-top pt-4 justify-content-end">
+					<div class="move-btn mr-2">
+						<hyr-button
+							size="btn-lg"
+							type="btn-outline-primary"
+							(clicked)="back()"
+							label="others.back"
+							[disabled]="isSubmitDisabled"
+							*ngIf="activeStepNumber || (isAutomaticParsingCvEnabled && completeStep === 0)"
+							[block]="true"
+						></hyr-button>
+					</div>
+					<div class="move-btn">
+						<hyr-button
+							size="btn-lg"
+							(clicked)="submit()"
+							[disabled]="isSubmitDisabled"
+							[label]="stepsCount === activeStepNumber + 1 ? 'others.finish' : 'others.next'"
+							[block]="true"
+						></hyr-button>
+					</div>
 				</div>
 			</div>
 		</div>
 	</div>
-</div>
+</ng-container>

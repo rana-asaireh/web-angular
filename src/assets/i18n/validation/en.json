@@ -1,5 +1,6 @@
 {
     "validation": {
+        "user_not_found":"User Not Found",
         "session_interrupted": "Session interrupted, please login again",
         "should_be_at_least_characters" : "should be at least {{value}} characters",
         "should_be_a_valid_email" : "Should be a valid email",

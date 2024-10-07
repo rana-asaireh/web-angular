@@ -17,6 +17,7 @@ export class DropdownComponent implements OnInit, OnChanges {
 	menuModel: undefined | string | string[];
 	@Input() input: InputBase<string>;
 	@Input() form: FormGroup = new FormGroup({});
+	@Input() disabled = false;
 	@Output() dropdownChanged = new EventEmitter<any>();
 	@Output() dropdownOpened = new EventEmitter<any>();
 	@Output() dropdownCleared = new EventEmitter<any>();

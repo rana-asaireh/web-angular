@@ -12,6 +12,4 @@ export class JobApproversSectionComponent {
 	@Input() showExtraApprovers = true;
 	@Input() alignment: 'justify-content-start' | 'justify-content-end' = 'justify-content-end';
 	@Input() hideTopLabel = false;
-
-	constructor() {}
 }

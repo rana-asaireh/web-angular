@@ -5,6 +5,7 @@ import { ORG_STRUCTURE_SHOW_AS_OPTIONS } from '@shared/constants/general';
 import { JobPost } from '@shared/models/job-post-item.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
+import { UnitLevel } from '@shared/models/org-structure';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 
@@ -69,7 +70,7 @@ export class OrgStructureInfoComponent implements OnChanges {
 					unit.name
 				)
 					.trim()
-					.concat(unitsArr.length === i + 1 ? '' : this.translateService.instant('others.comma_v3')),
+					.concat(unitsArr.length === i + 1 ? '' : this.translateService.instant('others.comma_v4')),
 			);
 		} else {
 			this.jobPost?.basic_details?.org_structure_units.forEach(unit =>
@@ -77,7 +78,7 @@ export class OrgStructureInfoComponent implements OnChanges {
 					unitName:
 						(unit.translations && unit.translations?.[this.lang] && unit.translations?.[this.lang].name) ||
 						unit.name,
-					levelName: unit.level?.name,
+					levelName: (unit.level as UnitLevel)?.name,
 				}),
 			);
 		}

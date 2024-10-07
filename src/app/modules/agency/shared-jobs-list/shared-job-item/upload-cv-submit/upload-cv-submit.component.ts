@@ -114,6 +114,12 @@ export class UploadCvSubmitComponent implements OnInit {
 				return;
 			}
 			this.isLoading = true;
+			if (this.websiteSettings.automatic_parsing_cv_enabled) {
+				this.toastService.show(this.translateService.instant('job_seeker.parsing_process_message'), {
+					classname: 'bg-warning text-light',
+				});
+			}
+
 			const submittedFormValue = this.form.getRawValue();
 			const { expected_monthly_salary_percentage_range } = submittedFormValue;
 			let candidateData: CandidateData = {

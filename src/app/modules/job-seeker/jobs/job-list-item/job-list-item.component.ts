@@ -119,7 +119,7 @@ export class JobListItemComponent implements OnInit {
 				orgStructureUnits.push(`${unit?.name.trim()}`);
 			}
 		});
-		return orgStructureUnits.join(this.translateService.instant('others.comma_v3'));
+		return orgStructureUnits.join(this.translateService.instant('others.comma_v4'));
 	}
 	translateField(item: any, key: string, language: string): string {
 		return item.translations?.[language]?.[key] || item.name;

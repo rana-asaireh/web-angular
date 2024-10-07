@@ -1,4 +1,6 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { LANGUAGE } from '@shared/constants/website-settings';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-secondary-stepper',
@@ -12,6 +14,9 @@ export class secondaryStepperComponent {
 	@Input() clickableUpToIndex = -1;
 	@Input() clickable = false;
 	@Output() stepSelected = new EventEmitter();
+	currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
+	LANGUAGE = LANGUAGE;
+	constructor(private currentUserService: CurrentUserService) {}
 
 	setActiveStep({ index }: { index: number }): void {
 		this.highlightedStep = index;

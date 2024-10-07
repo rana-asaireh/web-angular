@@ -17,6 +17,7 @@ export class FormInputComponent implements OnInit {
 	@Input() block = false;
 	@Input() isLoading = false;
 	@Input() keyReference?: number;
+	@Input() disabled = false;
 	@Output() textBoxUpdated = new EventEmitter<any>();
 	@Output() textBoxChange = new EventEmitter<any>();
 	@Output() textBoxBlur = new EventEmitter<any>();

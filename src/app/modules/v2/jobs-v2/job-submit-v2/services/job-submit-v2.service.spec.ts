@@ -1,13 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 
-import { LandingService } from './landing.service';
+import { JobSubmitV2Service } from './job-submit-v2.service';
 
-describe('LandingService', () => {
-	let service: LandingService;
+describe('JobSubmitV2Service', () => {
+	let service: JobSubmitV2Service;
 
 	beforeEach(() => {
 		TestBed.configureTestingModule({});
-		service = TestBed.inject(LandingService);
+		service = TestBed.inject(JobSubmitV2Service);
 	});
 
 	it('should be created', () => {

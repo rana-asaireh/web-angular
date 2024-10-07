@@ -13,8 +13,13 @@ export const apiPaths = {
 		sync: environment.apiPath + '/translation/sync',
 	},
 	landing: {
-		getActiveLanding: environment.apiPath + '/landing-page',
+		getActiveLanding: environment.apiPath + '/dynamic-page/landing-page',
 		update: environment.apiPath + '/landing-page',
+	},
+	dynamicPages: {
+		getDynamicPages: environment.apiPath + '/dynamic-page',
+		updateDynamicPage: environment.apiPath + '/dynamic-page',
+		getDynamicPage: environment.apiPath + '/dynamic-page/{name}',
 	},
 	auth: {
 		login: environment.apiPath + '/auth/login/',
@@ -47,6 +52,7 @@ export const apiPaths = {
 		me: environment.apiPath + '/me',
 		uaePassLogin: environment.apiPath + '/auth/uae-pass',
 		toggleUser: environment.apiPath + '/users/switch',
+		switchToUsersDelegations: environment.apiPath + '/admins/switch',
 		saml: {
 			getLoginUrl: environment.apiPath + '/auth/saml',
 			login: environment.apiPath + '/auth/saml-login',
@@ -65,6 +71,7 @@ export const apiPaths = {
 			updateMicrosoftAuth: `${environment.apiPath}/users/microsoft-auth/{action}`,
 			getSchedule: `${environment.apiPath}/users/schedule`,
 			getCalendarView: `${environment.apiPath}/users/calendar`,
+			updateDelegation: environment.apiPath + '/admins/{id}/delegation',
 		},
 		reminders: {
 			actionsList: `${environment.apiPath}/sla-reminders/actions`,
@@ -788,6 +795,7 @@ export const apiPaths = {
 		blacklist: `${environment.apiPath}/job-seeker/{id}/blacklist`,
 		downloadCVAi: `${environment.apiPath}/job-seeker/{jobSeekerId}/generate-cv-with-ai`,
 		checkDownloadAiCVStatus: `${environment.apiPath}/job-seeker/{jobSeekerId}/ai-cv-status`,
+		populateCv: `${environment.apiPath}/job-seeker/populate-cv`,
 	},
 	files: {
 		upload: environment.apiPath + '/files/',

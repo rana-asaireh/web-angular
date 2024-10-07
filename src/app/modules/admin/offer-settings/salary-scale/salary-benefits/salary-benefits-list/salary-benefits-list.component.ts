@@ -84,7 +84,7 @@ export class SalaryBenefitsListComponent implements OnInit {
 		modal.componentInstance.body = this.translateService.instant(
 			benefit.deleted
 				? 'settings.offer_settings.are_you_sure_want_to_restore_this_benefit'
-				: 'settings.offer_settings.are_you_sure_want_to_delete_this_benefit',
+				: 'settings.offer_settings.are_you_sure_want_to_delete_this_benefit_v1',
 		);
 
 		modal.componentInstance.header = this.translateService.instant(

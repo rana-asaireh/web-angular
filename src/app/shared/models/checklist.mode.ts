@@ -1,6 +1,7 @@
 import { User } from '@shared/models/user.model';
 import { ActionCategory, CheckListItem } from '@shared/models/stages.model';
 import { DynamicInput } from './dynamic-input.model';
+import { Admin } from './admin.model';
 export interface ChecklistAction {
 	checked?: boolean;
 	file?: string;
@@ -20,6 +21,7 @@ export interface StatusResponse {
 	at: Date;
 	by: User;
 	reason: string;
+	on_behalf?: Admin;
 }
 export interface ChecklistResponse {
 	category: ActionCategory;
