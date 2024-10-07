@@ -31,6 +31,7 @@ import {
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { DictionaryLanguagesService } from 'src/app/modules/technical-settings/system-languages/dictionary-languages.service';
 import { SystemLanguage } from '@shared/models/system-languages.model';
+import { LANGUAGE } from '@shared/constants/website-settings';
 
 @Component({
 	selector: 'hyr-input-builder-form',
@@ -71,6 +72,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 	textInputMinMax = TEXT_INPUT_DEFAULT_MIN_MAX;
 	document = document;
 	defaultLanguage = '';
+	LANGUAGE = LANGUAGE;
 
 	inputTypes: InputBase<string> = new Dropdown({
 		key: 'inputTypes',
@@ -385,7 +387,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			placeholder: 'others.enter_v2',
 
 			validations: {
-				exists: this.defaultLanguage === 'AR',
+				exists: this.defaultLanguage === LANGUAGE.AR,
 			},
 		};
 
@@ -396,7 +398,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			placeholder: 'others.enter_v2',
 
 			validations: {
-				exists: this.defaultLanguage === 'EN',
+				exists: this.defaultLanguage === LANGUAGE.EN,
 			},
 		};
 	}

@@ -92,7 +92,6 @@ export class ExtraFieldSubmissionFormComponent implements OnInit {
 
 	generateJobExtraFieldPayload(): ExtraField {
 		const inputBuilderData = this.inputBuilderService.formatPayLoad(this.formGroup, this.extraField);
-		console.log(inputBuilderData);
 		if (!this.showExtraInputs) {
 			return inputBuilderData;
 		}
@@ -112,7 +111,6 @@ export class ExtraFieldSubmissionFormComponent implements OnInit {
 		}
 		this.isSubmiting = true;
 		const formData: ExtraField = this.generateJobExtraFieldPayload();
-		console.log(formData);
 		if (this.extraFieldItemId) {
 			this.updateExtraField(formData);
 		} else {

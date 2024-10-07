@@ -47,6 +47,7 @@ import { Observable, map } from 'rxjs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { ActivatedRoute } from '@angular/router';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { LANGUAGE } from '@shared/constants/website-settings';
 
 @Component({
 	selector: 'hyr-job-interview-stage',
@@ -70,6 +71,7 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 	@ViewChild('interviewDateTimePopup') interviewDateTimePopup: any;
 	selectedInterview: InterviewGETModel | null = null;
 	dateTimeDetailsForInterviewModalReference: any;
+	LANGUAGE = LANGUAGE;
 
 	RESCHEDULE_INTERVIEW_STATUS = RESCHEDULE_INTERVIEW_STATUS;
 	isLoading = false;
@@ -468,7 +470,7 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 					return fields.map(field => {
 						const labelAR = field.input.translations?.AR?.name || field.input?.label || '';
 						const labelEN = field.input.translations?.EN?.name || field.input?.label || '';
-						const selectedLabel = this.currentLanguage === 'AR' ? labelAR : labelEN;
+						const selectedLabel = this.currentLanguage === LANGUAGE.AR ? labelAR : labelEN;
 						return {
 							...field.input,
 							key: field.input._id || '',
