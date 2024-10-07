@@ -4,6 +4,11 @@
             "none": "",
             "singular": "1 Year",
             "plural": "{{count}} Years"
+        },
+        "points": {
+            "none": "",
+            "singular": "1 point",
+            "plural": "{{count}} points"
         }
     }
 }

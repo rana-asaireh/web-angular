@@ -670,7 +670,7 @@
 						<hyr-dynamic-input-painter
 							[formGroup]="formGroup"
 							[inputData]="evaluationFormScore"
-							(dropDownChanged)="evaluationFormScoreUpdated($event)"
+							(textBoxInputChanged)="evaluationFormScoreUpdated($event)"
 						></hyr-dynamic-input-painter>
 					</div>
 					<div class="d-flex w-100 my-3">
@@ -679,11 +679,22 @@
 							[inputData]="allowSkipEvaluationQuestion"
 						></hyr-dynamic-input-painter>
 					</div>
-					<div class="d-flex w-100 my-3" *ngIf="showEnableLineScoreEvaluationForm">
+					<div
+						class="d-flex w-100 my-3"
+						*ngIf="evaluationFormScoreNumber && showEnableLineScoreEvaluationForm"
+					>
 						<hyr-dynamic-input-painter
 							[formGroup]="formGroup"
 							[inputData]="enableFivePointsEvaluationQuestionFields"
 						></hyr-dynamic-input-painter>
+						<a (click)="changeEnableLineScoreValue()" class="font-weight-normal fs-16 cursor-default"
+							>{{ 'technical_settings.line_score_from' | translate }}
+							{{
+								'nouns.points'
+									| pluralTranslate: +evaluationFormScoreNumber
+									| translate: { count: +evaluationFormScoreNumber }
+							}}</a
+						>
 					</div>
 					<div class="d-flex w-100 my-3">
 						<hyr-dynamic-input-painter

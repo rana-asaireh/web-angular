@@ -71,7 +71,7 @@
         "at_least_one_row": "على الاقل يجب أن يكون صف واحد في الملف",
         "import_translation_file": "تحميل ملف الترجمة",
         "number_of_decimals_digits_for_benefits": "عدد الخانات العشرية للمزايا",
-        "line_score_from_5_points": "تفعيل خط النتيجة من 5 نقاط",
+        "line_score_from": "تفعيل خط النتيجة من",
         "enable_skip_evaluation_question": "تفعيل القدرة على تخطي سؤال التقييم",
         "uncheck_notify_candidate_checkbox": "إلغاء تحديد مربع الاختيار إعلام المرشح",
         "enable_visibility_of_organization_structure_units": "تفعيل إمكانية رؤية وحدات الهيكل",

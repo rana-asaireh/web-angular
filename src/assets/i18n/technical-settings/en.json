@@ -67,7 +67,7 @@
         "at_least_one_row": "At least one row should be in the file",
         "import_translation_file": "Import translations",
         "number_of_decimals_digits_for_benefits": "Number of decimal digits for benefits",
-        "line_score_from_5_points": "Line score from 5 points",
+        "line_score_from": "Line score from",
         "enable_skip_evaluation_question": "Enable the ability to skip evaluation question",
         "uncheck_notify_candidate_checkbox": "Uncheck notify candidate checkbox",
         "enable_visibility_of_organization_structure_units": "Enable visibility of organization structure units",

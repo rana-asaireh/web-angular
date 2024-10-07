@@ -1,5 +1,5 @@
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { FormControl, FormGroup } from '@angular/forms';
 import { TranslateService } from '@ngx-translate/core';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
@@ -43,6 +43,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { RenewModalComponent } from './renew-modal/renew-modal.component';
 import spacetime from 'spacetime';
 import { ModalComponent } from '@shared/components/modal/modal.component';
+import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 @Component({
 	selector: 'hyr-settings-form',
 	templateUrl: './settings-form.component.html',
@@ -62,6 +63,7 @@ export class SettingsFormComponent implements OnInit {
 	};
 	websiteSettings: any = {};
 	isMeetingFormValid = true;
+	evaluationFormScoreNumber = '0';
 	phoneDefaultCountry = new Dropdown({
 		key: 'phone_default_country',
 		value: '',
@@ -819,19 +821,13 @@ export class SettingsFormComponent implements OnInit {
 		key: 'evaluation_form_score',
 		label: 'technical_settings.evaluation_form_score',
 		placeholder: 'technical_settings.evaluation_form_score',
-		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-		options: [
-			{
-				_id: '5',
-				option: '5',
-			},
-			{
-				_id: '100',
-				option: '100',
-			},
-		],
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 		validations: {
 			exists: true,
+			isFloat: true,
+			isInteger: true,
+			min: 1,
+			max: 100,
 		},
 	};
 
@@ -1025,7 +1021,7 @@ export class SettingsFormComponent implements OnInit {
 	};
 	enableFivePointsEvaluationQuestionFields: DynamicInput = {
 		key: 'enable_line_score_evaluation_form',
-		label: 'technical_settings.line_score_from_5_points',
+		label: '',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {
 			labelClasses: 'font-weight-bold mx-1',
@@ -1731,6 +1727,7 @@ export class SettingsFormComponent implements OnInit {
 				this.getCitiesList();
 			}
 			this.showEnableLineScoreEvaluationForm = formValue.evaluation_form_score !== DEFAULT_EVALUATION_FORM_SCORE;
+			this.evaluationFormScoreNumber = formValue.evaluation_form_score;
 			this.loadTimeZones();
 			this.setupFormInputsOptions(websiteSettings);
 
@@ -2250,8 +2247,10 @@ export class SettingsFormComponent implements OnInit {
 		this.isMeetingFormValid = $event.valid;
 	}
 
-	evaluationFormScoreUpdated(event: { event: { id: string; input: Dropdown }; input: DynamicInput }): void {
-		this.showEnableLineScoreEvaluationForm = event?.event.id !== DEFAULT_EVALUATION_FORM_SCORE + '';
+	evaluationFormScoreUpdated(event: { event: { control: FormControl; input: TextBox }; input: DynamicInput }): void {
+		this.evaluationFormScoreNumber = event?.event?.control?.value;
+
+		this.showEnableLineScoreEvaluationForm = this.evaluationFormScoreNumber !== DEFAULT_EVALUATION_FORM_SCORE + '';
 	}
 
 	multiFactorAuthenticationEmailUpdated(): void {
@@ -2349,5 +2348,10 @@ export class SettingsFormComponent implements OnInit {
 		const hideJobRequestActionControl = this.formGroup.controls?.[this.hideJobRequestAction.key];
 		hiringManagerSuggestedJobValue ? hideJobRequestActionControl.enable() : hideJobRequestActionControl.disable();
 		hideJobRequestActionControl.patchValue(false);
+	}
+
+	changeEnableLineScoreValue(): void {
+		const formControl = this.formGroup.controls?.[this.enableFivePointsEvaluationQuestionFields.key];
+		formControl.patchValue(!!!formControl.value);
 	}
 }
