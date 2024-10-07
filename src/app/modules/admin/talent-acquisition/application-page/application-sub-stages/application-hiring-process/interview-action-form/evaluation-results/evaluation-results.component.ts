@@ -49,6 +49,7 @@ export class EvaluationResultsComponent implements OnInit, OnChanges {
 
 	ngOnInit(): void {
 		this.canViewEvaluation =
+			this.router.url?.includes('jobs/shared-profile-action?action') ||
 			this.router.url?.includes('jobs/shared-action?action') ||
 			this.currentUserService.isSuperAdmin() ||
 			this.currentUserService.isSiteEmployer() ||
