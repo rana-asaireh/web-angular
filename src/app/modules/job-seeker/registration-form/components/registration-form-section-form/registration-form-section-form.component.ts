@@ -42,7 +42,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 	@Input() acceptMultiplePhoneControl = true;
 	@Input() websiteSettings: any;
 	@Input() withTranslationPrefix = true;
-	@Input() assignDefaultValues = true;
+	@Input() assignDefaultValuesFromTechnicalSettings = true;
 	@Output() uploadStarted: EventEmitter<any> = new EventEmitter();
 	@Output() uploadEnded: EventEmitter<any> = new EventEmitter();
 	FORM_STATUS = FORM_STATUS;
@@ -94,7 +94,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 		this.registrationSection?.fields?.forEach((field: DynamicInput) => {
 			// if no value for field and there is default value for sector then init the field with the default
 			if (
-				this.assignDefaultValues &&
+				this.assignDefaultValuesFromTechnicalSettings &&
 				field.dropdown_values_key === DROPDOWN_VALUES.SECTORS &&
 				!this.profileData[field.key] &&
 				this.websiteSettings?.default_values?.jobseeker_sector
@@ -103,7 +103,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 			}
 			// if no value for field and there is default value for nationality then init the field with the default
 			else if (
-				this.assignDefaultValues &&
+				this.assignDefaultValuesFromTechnicalSettings &&
 				field.dropdown_values_key === DROPDOWN_VALUES.NATIONALITIES &&
 				!this.profileData[field.key] &&
 				this.websiteSettings?.default_values?.jobseeker_nationality
@@ -112,7 +112,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 			}
 			// if no value for field and there is default value for country then init the field with the default
 			else if (
-				this.assignDefaultValues &&
+				this.assignDefaultValuesFromTechnicalSettings &&
 				field.dropdown_values_key === DROPDOWN_VALUES.COUNTRIES &&
 				!this.profileData[field.key] &&
 				this.websiteSettings?.default_values?.jobseeker_country_of_residence
