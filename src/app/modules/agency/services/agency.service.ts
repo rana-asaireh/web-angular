@@ -367,13 +367,14 @@ export class AgencyService {
 		const newRow = {};
 
 		const currentLanguage = this.currentUserService.getCurrentLanguage();
-		const fields = !agencyCandidateProtectedWorkFlow
-			? currentLanguage === 'ar'
-				? this.fieldsMapArabic
-				: this.fieldsMap
-			: currentLanguage === 'ar'
-			? this.agencyCandidateFieldsMapArabic
-			: this.agencyCandidateFieldsMapEnglish;
+		const isArabic = currentLanguage === 'ar';
+		const fields = agencyCandidateProtectedWorkFlow
+			? isArabic
+				? this.agencyCandidateFieldsMapArabic
+				: this.agencyCandidateFieldsMapEnglish
+			: isArabic
+			? this.fieldsMapArabic
+			: this.fieldsMap;
 
 		Object.keys(fields).map(key => {
 			newRow[key] = this.getCellValue(firstRow, row, fields[key])?.text || undefined;
