@@ -114,11 +114,14 @@ export class UsersListComponent implements OnInit {
 			}
 		}
 		modalReference.componentInstance.isGrantedUsersListType = this.isGrantedUsersListType;
-		modalReference.result.then(isOnSubmitSuccess => {
-			if (isOnSubmitSuccess) {
-				this.loadUsers();
-			}
-		});
+		modalReference.result.then(
+			isOnSubmitSuccess => {
+				if (isOnSubmitSuccess) {
+					this.loadUsers();
+				}
+			},
+			() => {},
+		);
 	}
 
 	deleteModal(user: User): void {
