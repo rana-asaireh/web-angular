@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
-import { InterviewSlot, InterviewSlots, JobSeeker } from '@shared/models/applicant';
+import { InterviewSlot, InterviewSlots, JobSeeker, UploadCandidateCVForJobResponse } from '@shared/models/applicant';
 import { Applicant, ApplicantDocument, Applicants } from '@shared/models/applicant';
 import { Profile } from '@shared/models/profile.model';
 import { SharedApplicationsList } from '@shared/models/shared-application.model';
@@ -46,6 +46,7 @@ import { ExportableFieldsType } from '@shared/models/job-post.model';
 import { ApiResponse } from '@shared/models/api-response';
 import { RatingPayload } from '@shared/models/ratings.model';
 import { ApplicationDocumentsModalComponent } from '../application-page/application-sub-stages/application-documents/application-documents-modal.component';
+import { CandidateData } from '@shared/models/agency.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -406,12 +407,17 @@ export class TalentAcquisitionService {
 	 * upload and register new candidate to job post
 	 * @return Observable
 	 */
-	uploadCandidateCV(cvFormData: any): Observable<any> {
-		return this.http.post(`${apiPaths.admin.talentAcquisition.uploadCandidateCV}`, cvFormData).pipe(
-			map((data: any) => {
-				return data;
-			}),
-		);
+	uploadCandidateCV(cvFormData: {
+		jobseeker: CandidateData;
+		job_post?: string;
+	}): Observable<UploadCandidateCVForJobResponse> {
+		return this.http
+			.post<UploadCandidateCVForJobResponse>(`${apiPaths.admin.talentAcquisition.uploadCandidateCV}`, cvFormData)
+			.pipe(
+				map(data => {
+					return data;
+				}),
+			);
 	}
 
 	getApplicationById(id: string, params: { [key: string]: string | boolean }): Observable<Applicant> {

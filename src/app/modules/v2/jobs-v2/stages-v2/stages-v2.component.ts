@@ -5,7 +5,7 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { Applicant, Applicants, SelectionAction } from '@shared/models/applicant';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { Admin } from '@shared/models/admin.model';
 import { Stage } from '@shared/models/stages.model';
 import { JobPost } from '@shared/models/job-post-item.model';
@@ -139,6 +139,7 @@ export class StagesV2Component implements OnInit, OnDestroy {
 	searchInputValue = '';
 	socketSubscription!: Subscription;
 	isShowQuestionnairesFilters = false;
+	populatingCvStatusSubjectSubscription = new Subscription();
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -339,7 +340,7 @@ export class StagesV2Component implements OnInit, OnDestroy {
 		uploadCvModalReference,
 	}: {
 		candidateData: CandidateData;
-		uploadCvModalReference: any;
+		uploadCvModalReference: NgbModalRef;
 	}): void {
 		if (this.jobId) {
 			const candidateCvData = {
@@ -348,22 +349,32 @@ export class StagesV2Component implements OnInit, OnDestroy {
 			};
 			this.isLoading = true;
 			this.talentAcquisitionService.uploadCandidateCV(candidateCvData).subscribe(
-				(data: any) => {
-					if (this.websiteSettings.automatic_parsing_cv_enabled && candidateData.cv_link) {
-						uploadCvModalReference.componentInstance.isPopulatingCv = true;
-						uploadCvModalReference.componentInstance.queueJobId = data.queue_job_id;
-						uploadCvModalReference.componentInstance.isLoading = false;
-						this.subscribePopulatingCvStatus({ uploadCvModalReference });
+				({ queue_job_id }) => {
+					if (this.websiteSettings.automatic_parsing_cv_enabled && candidateData.cv_link && queue_job_id) {
+						this.handlePopulatingCv({ queueJobId: queue_job_id, uploadCvModalReference });
 					} else {
 						this.onUploadCandidateCVSuccessed();
 					}
 				},
-				(_: any) => {
+				() => {
 					this.isLoading = false;
 					uploadCvModalReference.componentInstance.isLoading = false;
 				},
 			);
 		}
+	}
+
+	handlePopulatingCv({
+		uploadCvModalReference,
+		queueJobId,
+	}: {
+		uploadCvModalReference: NgbModalRef;
+		queueJobId: string;
+	}): void {
+		uploadCvModalReference.componentInstance.isPopulatingCv = true;
+		uploadCvModalReference.componentInstance.queueJobId = queueJobId;
+		uploadCvModalReference.componentInstance.isLoading = false;
+		this.subscribePopulatingCvStatus({ uploadCvModalReference, queueJobId });
 	}
 
 	onUploadCandidateCVSuccessed(): void {
@@ -376,38 +387,29 @@ export class StagesV2Component implements OnInit, OnDestroy {
 		this.getJobDetails(this.jobId);
 	}
 
-	subscribePopulatingCvStatus({ uploadCvModalReference }: { uploadCvModalReference: any }): void {
+	subscribePopulatingCvStatus({
+		uploadCvModalReference,
+		queueJobId,
+	}: {
+		uploadCvModalReference: NgbModalRef;
+		queueJobId: string;
+	}): void {
 		const setIsPopulatingCv = ({ value }: { value: boolean }) => {
 			uploadCvModalReference.componentInstance.isPopulatingCv = value;
 		};
 		const takeActionsDependingOnPopulationCvStatus = {
-			[QUEUE_JOB_STATUS.WAITING]: () => console.log('s'),
+			[QUEUE_JOB_STATUS.WAITING]: () => setIsPopulatingCv({ value: false }),
 			[QUEUE_JOB_STATUS.ACTIVE]: () => setIsPopulatingCv({ value: true }),
 			[QUEUE_JOB_STATUS.COMPLETED]: () => this.onUploadCandidateCVSuccessed(),
 			[QUEUE_JOB_STATUS.FAILED]: () => setIsPopulatingCv({ value: false }),
 			[QUEUE_JOB_STATUS.CANCELLED]: () => setIsPopulatingCv({ value: false }),
 		};
 
-		this.populatingCvStatusSubjectSubscription = this.registrationFormService.populatingCVMessageContentSubject$.subscribe(
-			queueMessageContent => {
+		this.populatingCvStatusSubjectSubscription = this.registrationFormService
+			.getPopulatingCVMessageContentQueueSubjectByJobId({ queueJobId })
+			.subscribe(queueMessageContent => {
 				takeActionsDependingOnPopulationCvStatus[queueMessageContent.status]?.();
-			},
-		);
-	}
-	populatingCvStatusSubjectSubscription = new Subscription();
-
-	cvUploadActionPerformed({ isSuccessed }: { isSuccessed: boolean }): void {
-		if (!isSuccessed) {
-			this.isLoading = false;
-			return;
-		}
-		this.stagesList[0].applications_count++;
-		this.isLoading = false;
-		this.toastService.show(this.translateService.instant('talent_acquisition.new_job_seeker_has_been_created'), {
-			classname: 'bg-success text-light',
-		});
-		this.closeModal();
-		this.getJobDetails(this.jobId);
+			});
 	}
 
 	sortApplicantsClicked($event: any): void {
@@ -732,6 +734,7 @@ export class StagesV2Component implements OnInit, OnDestroy {
 	ngOnDestroy(): void {
 		this.modalService.dismissAll();
 		this.socketSubscription.unsubscribe();
+		this.populatingCvStatusSubjectSubscription.unsubscribe();
 	}
 
 	checkIfInterviewStage(): void {

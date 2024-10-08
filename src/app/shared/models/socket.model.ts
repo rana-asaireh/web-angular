@@ -18,10 +18,11 @@ export interface MessageContent {
 export interface QueueSocketCvPopulatingResponse {
 	name: string;
 	message_title: QUEUE_JOB_ACTION_TYPE;
-	message_content: QueueMessageContent;
+	message_content: QueueCvPopulatingMessageContent;
 }
-export interface QueueMessageContent {
+export interface QueueCvPopulatingMessageContent {
 	status: QUEUE_JOB_STATUS;
+	queue_job_id: string;
 	jobseeker?: User;
 	error?: string;
 }

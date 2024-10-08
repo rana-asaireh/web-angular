@@ -9,7 +9,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { QueueService } from '@shared/services/queue.service';
 import { QUEUE_JOB_ACTION_TYPE, QUEUE_JOB_STATUS } from '@shared/constants/general';
 import { Subscription } from 'rxjs';
-import { QueueMessageContent } from '@shared/models/socket.model';
+import { QueueCvPopulatingMessageContent } from '@shared/models/socket.model';
 
 @Component({
 	selector: 'hyr-registration-form-fill-type',
@@ -50,10 +50,13 @@ export class RegistrationFormFillTypeComponent implements OnInit, OnDestroy {
 	isPopulatingCv = false;
 	populatingCvStatusSubjectSubscription = new Subscription();
 	takeActionsDependingOnPopulationCvStatus = {
-		[QUEUE_JOB_STATUS.WAITING]: () => console.log('s'),
+		[QUEUE_JOB_STATUS.WAITING]: () => this.setIsPopulatingCv({ value: false }),
 		[QUEUE_JOB_STATUS.ACTIVE]: () => this.setIsPopulatingCv({ value: true }),
-		[QUEUE_JOB_STATUS.COMPLETED]: ({ queueMessageContent }: { queueMessageContent: QueueMessageContent }) =>
-			this.onPopulatingCvCompleted({ queueMessageContent }),
+		[QUEUE_JOB_STATUS.COMPLETED]: ({
+			queueMessageContent,
+		}: {
+			queueMessageContent: QueueCvPopulatingMessageContent;
+		}) => this.onPopulatingCvCompleted({ queueMessageContent }),
 		[QUEUE_JOB_STATUS.FAILED]: () => this.setIsPopulatingCv({ value: false }),
 		[QUEUE_JOB_STATUS.CANCELLED]: () => this.setIsPopulatingCv({ value: false }),
 	};
@@ -69,22 +72,21 @@ export class RegistrationFormFillTypeComponent implements OnInit, OnDestroy {
 
 	ngOnInit(): void {
 		this.getSystemColors();
-		this.subscribePopulatingCvStatus();
 	}
 
 	subscribePopulatingCvStatus(): void {
-		this.populatingCvStatusSubjectSubscription = this.registrationFormService.populatingCVMessageContentSubject$.subscribe(
-			queueMessageContent => {
+		this.populatingCvStatusSubjectSubscription = this.registrationFormService
+			.getPopulatingCVMessageContentQueueSubjectByJobId({ queueJobId: this.queueJobId })
+			.subscribe(queueMessageContent => {
 				this.takeActionsDependingOnPopulationCvStatus[queueMessageContent.status]?.({ queueMessageContent });
-			},
-		);
+			});
 	}
 
 	setIsPopulatingCv({ value }: { value: boolean }): void {
 		this.isPopulatingCv = value;
 	}
 
-	onPopulatingCvCompleted({ queueMessageContent }: { queueMessageContent: QueueMessageContent }): void {
+	onPopulatingCvCompleted({ queueMessageContent }: { queueMessageContent: QueueCvPopulatingMessageContent }): void {
 		const currentUserData = this.currentUserService.getUserData();
 		currentUserData.user = { ...currentUserData.user, ...queueMessageContent.jobseeker };
 		this.currentUserService.setUserData(currentUserData, true);
@@ -163,6 +165,7 @@ export class RegistrationFormFillTypeComponent implements OnInit, OnDestroy {
 			.submitPopulateCv({ fileKey: this.uploadedCvFileKey })
 			.subscribe(({ queue_job_id }) => {
 				this.queueJobId = queue_job_id;
+				this.subscribePopulatingCvStatus();
 			});
 	}
 

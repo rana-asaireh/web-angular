@@ -9,19 +9,39 @@ import {
 } from '@shared/models/registration-form.model';
 import { map } from 'rxjs/operators';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
-import { COMPOSITE, QUEUE_JOB_STATUS } from '@shared/constants/general';
+import { COMPOSITE } from '@shared/constants/general';
 import { yearMonthDay } from '@shared/utilities/dates';
-import { QueueMessageContent } from '@shared/models/socket.model';
+import { QueueCvPopulatingMessageContent } from '@shared/models/socket.model';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class RegistrationFormService {
-	constructor(private http: HttpClient) {}
-	populatingCVMessageContentSubject$ = new BehaviorSubject<QueueMessageContent>({ status: QUEUE_JOB_STATUS.WAITING });
+	populatingCVMessageContentQueueSubject$ = new BehaviorSubject<{ [key in string]: QueueCvPopulatingMessageContent }>(
+		{},
+	);
 
-	setIsPopulatingCv({ populatingCVMessageContent }: { populatingCVMessageContent: QueueMessageContent }): void {
-		this.populatingCVMessageContentSubject$.next(populatingCVMessageContent);
+	constructor(private http: HttpClient) {}
+
+	setPopulatingCVMessageContentQueue({
+		populatingCVMessageContent,
+	}: {
+		populatingCVMessageContent: QueueCvPopulatingMessageContent;
+	}): void {
+		this.populatingCVMessageContentQueueSubject$.next({
+			...this.populatingCVMessageContentQueueSubject$.getValue(),
+			[populatingCVMessageContent.queue_job_id]: populatingCVMessageContent,
+		});
+	}
+
+	getPopulatingCVMessageContentQueueSubjectByJobId({
+		queueJobId,
+	}: {
+		queueJobId: string;
+	}): Observable<QueueCvPopulatingMessageContent> {
+		return this.populatingCVMessageContentQueueSubject$.pipe(
+			map(populatingCVMessageContentQueue => populatingCVMessageContentQueue[queueJobId]),
+		);
 	}
 
 	getRegistrationFormList(params?: { [key: string]: string }): Observable<RegistrationForm[]> {

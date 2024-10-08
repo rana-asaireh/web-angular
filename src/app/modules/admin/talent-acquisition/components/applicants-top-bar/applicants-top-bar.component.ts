@@ -14,6 +14,7 @@ import { APPLICATION_STAGES } from '@shared/constants/stages';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { UploadCvSubmitComponent } from 'src/app/modules/agency/shared-jobs-list/shared-job-item/upload-cv-submit/upload-cv-submit.component';
+import { CandidateData } from '@shared/models/agency.model';
 
 @Component({
 	selector: 'hyr-applicants-top-bar',
@@ -190,7 +191,7 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 		modalReference.componentInstance.isLoading = this.isLoading;
 		modalReference.componentInstance.isAgency = false;
 		modalReference.componentInstance.websiteSettings = this.websiteSettings;
-		modalReference.componentInstance.formSubmitted.subscribe((candidateData: any) => {
+		modalReference.componentInstance.formSubmitted.subscribe((candidateData: CandidateData) => {
 			this.cvUploadActionPerformed.emit({ candidateData, uploadCvModalReference: modalReference });
 		});
 	}

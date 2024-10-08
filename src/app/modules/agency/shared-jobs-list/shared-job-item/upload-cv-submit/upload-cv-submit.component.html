@@ -34,10 +34,8 @@
 >
 	<ng-template #itemTemplate>
 		<hyr-process-status-indicator
-			[ngClass]="[isPopulatingCv ? 'd-block' : 'd-none']"
 			[isShowCancelButton]="false"
 			message="job_seeker.parsing_process_message"
-			(cancelButtonClicked)="cancelPopulatingCv()"
 		></hyr-process-status-indicator>
 	</ng-template>
 	<ng-template #buttonsTemplate>
