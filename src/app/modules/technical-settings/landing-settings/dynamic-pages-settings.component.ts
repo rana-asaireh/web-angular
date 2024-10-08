@@ -28,7 +28,7 @@ export class DynamicPagesSettingsComponent implements OnInit, AfterViewInit {
 	isStyleCollapsed = false;
 	isJavascriptCollapsed = false;
 	bulkTranslations!: FileUpload;
-	selectedPageContent = 'landing-page';
+	selectedPageCode = 'landing-page';
 	dynamicPages: DynamicPage[] = [];
 	isLoading = false;
 	DYNAMIC_PAGES_TRANSLATIONS_KEYS = DYNAMIC_PAGES_TRANSLATIONS_KEYS;
@@ -45,12 +45,12 @@ export class DynamicPagesSettingsComponent implements OnInit, AfterViewInit {
 	}
 
 	changeDynamicPageContent({ code, content }: DynamicPage): void {
-		this.selectedPageContent = code;
+		this.selectedPageCode = code;
 		this.setEditorData({ content });
 	}
 
 	getCurrentDynamicPage(): DynamicPage | undefined {
-		return this.dynamicPages.find(page => page.code === this.selectedPageContent);
+		return this.dynamicPages.find(page => page.code === this.selectedPageCode);
 	}
 
 	initForm(): void {
@@ -115,7 +115,7 @@ export class DynamicPagesSettingsComponent implements OnInit, AfterViewInit {
 	formSubmitted(): void {
 		this.dynamicPageService
 			.updateLandingPage({
-				code: this.selectedPageContent,
+				code: this.selectedPageCode,
 				content: this.htmlEditorContent.getValue() + this.javascriptEditorContent.getValue(),
 			})
 			.subscribe(() => {
