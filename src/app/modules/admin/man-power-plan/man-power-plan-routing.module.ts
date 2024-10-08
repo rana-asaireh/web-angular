@@ -20,6 +20,7 @@ import { SuggestionDateRequestListComponent } from '@v2/jobs-v2/interviews/compo
 import { SuggestionDateRequestGuard } from './job-posts-list/guards/suggestion-date-request.guard';
 import { JobSubmitV2Component } from '@v2/jobs-v2/job-submit-v2/components/job-submit-v2/job-submit-v2.component';
 import { JobSubmitComponent } from './job-posts-list/job-submit/job-submit/job-submit.component';
+import { JobsGuard } from './job-posts-list/guards/jobs.guard';
 
 const routes: Routes = [
 	{
@@ -27,10 +28,10 @@ const routes: Routes = [
 		component: JobsRoutingListComponent,
 		canActivate: [JobTabsGuard],
 		children: [
-			{ path: '', component: JobsBudgetVacanciesV2Component },
-			{ path: 'budget-vacancies', component: JobsBudgetVacanciesV2Component },
-			{ path: 'jobs-requisitions', component: JobsRequisitionsV2Component },
-			{ path: 'published-jobs', component: PublishedPostWrapperV2Component },
+			{ path: '', component: JobsBudgetVacanciesV2Component, canActivate: [JobsGuard] },
+			{ path: 'budget-vacancies', component: JobsBudgetVacanciesV2Component, canActivate: [JobsGuard] },
+			{ path: 'jobs-requisitions', component: JobsRequisitionsV2Component, canActivate: [JobsGuard] },
+			{ path: 'published-jobs', component: PublishedPostWrapperV2Component, canActivate: [JobsGuard] },
 			{
 				path: 'interviews/suggested-dates-request',
 				component: SuggestionDateRequestListComponent,
