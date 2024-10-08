@@ -16,7 +16,7 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { objectWithoutNullableDataV2 } from '@shared/utilities/object';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
-import { getusersSchema } from '@v2/search/schemas/users-schema';
+import { getUsersSchema } from '@v2/search/schemas/users-schema';
 import { DelegateUserRoleFormModalComponent } from '@v2/delegation/components/delegate-user-role-form-modal/delegate-user-role-form-modal.component';
 @Component({
 	selector: 'hyr-users-list',
@@ -187,7 +187,7 @@ export class UsersListComponent implements OnInit {
 			});
 	}
 
-	getusersSchema(): void {
-		this.usersSchema = getusersSchema({ isGrantedUsersListType: this.isGrantedUsersListType });
+	getUsersSchema(): void {
+		this.usersSchema = getUsersSchema({ isGrantedUsersListType: this.isGrantedUsersListType });
 	}
 }

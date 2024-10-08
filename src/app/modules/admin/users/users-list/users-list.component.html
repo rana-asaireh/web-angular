@@ -7,7 +7,7 @@
 		[searchSchema]="usersSchema"
 		[websiteSettings]="websiteSettings"
 		(resetSearch)="reset()"
-		(filterClicked)="getusersSchema()"
+		(filterClicked)="getUsersSchema()"
 	>
 		<ng-template #item>
 			<ng-container *ngIf="!isGrantedUsersListType">

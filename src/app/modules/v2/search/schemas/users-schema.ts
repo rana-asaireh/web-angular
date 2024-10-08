@@ -3,7 +3,7 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
 import { objectDeepCopy } from '@shared/utilities/object';
 
-export const getusersSchema = ({
+export const getUsersSchema = ({
 	isGrantedUsersListType = false,
 }: {
 	isGrantedUsersListType?: boolean;
