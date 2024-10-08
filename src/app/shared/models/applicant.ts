@@ -247,6 +247,7 @@ export interface Applicant {
 	previous_application?: string;
 	interviews?: InterviewGETModel[];
 	documents?: ApplicantDocument[];
+	application_reference_id: string;
 }
 
 export interface UploadedBy {
