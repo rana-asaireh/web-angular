@@ -64,7 +64,6 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 	@Input() showIsSensitiveDataCheckbox = false;
 	@Input() showConfirmationMessageForSensitiveDataCheckbox = true;
 	@Input() showTranslatedLabels = false;
-	isInputTypeCanShowIsSensitiveCheckbox = false;
 	isSensitiveCheckboxShown = false;
 	selectedDropDownValue: DROPDOWN_VALUES | string | undefined;
 	selectedInputTypeValue: string | undefined;
@@ -370,7 +369,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		}
 	}
 
-	genarateTranslatedLabel(): void {
+	generateTranslatedLabels(): void {
 		this.inputLabelAr = {
 			key: 'inputLabelAR',
 			label: 'settings.form_builder.label_ar',
@@ -403,7 +402,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 	getDictionaryDefaultLanguage(): void {
 		this.dictionaryLanguagesService.getDictionaryDefaultLanguage().subscribe((lang: SystemLanguage) => {
 			this.defaultLanguage = lang.abbreviation.toUpperCase();
-			this.genarateTranslatedLabel();
+			this.generateTranslatedLabels();
 		});
 	}
 
