@@ -317,6 +317,7 @@ export class AuthService {
 			map((userData: UserData) => {
 				userData = this.prepareUserData(userData);
 				this.currentUser.setUserData(userData, true);
+				this.currentUser.pushLoginEventToDataLayer();
 				return userData;
 			}),
 		);
@@ -362,6 +363,7 @@ export class AuthService {
 				userData = this.prepareUserData(userData);
 				if (userData.user.confirmed) {
 					this.currentUser.setUserData(userData, true);
+					this.currentUser.pushLoginEventToDataLayer();
 				}
 				return userData;
 			}),
@@ -399,6 +401,8 @@ export class AuthService {
 							map((userData: UserData) => {
 								userData = this.prepareUserData(userData);
 								this.currentUser.setUserData(userData, true);
+								this.currentUser.pushLoginEventToDataLayer();
+
 								return userData;
 							}),
 						)
@@ -616,6 +620,8 @@ export class AuthService {
 					if (encryptedUserData && 'user' in encryptedUserData && encryptedUserData.user) {
 						const userData = this.prepareUserData(encryptedUserData);
 						this.currentUser.setUserData(userData, true);
+						this.currentUser.pushLoginEventToDataLayer();
+
 						return userData;
 					} else {
 						return encryptedUserData as UaePassUser;
@@ -702,6 +708,8 @@ export class AuthService {
 			map((encryptedUserData?: EncryptedUserData) => {
 				const userData = this.prepareUserData(encryptedUserData);
 				this.currentUser.setUserData(userData, true);
+				this.currentUser.pushLoginEventToDataLayer();
+
 				return userData;
 			}),
 		);

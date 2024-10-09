@@ -233,9 +233,6 @@ export class CurrentUserService {
 			this.updatedCurrentUser(JSON.parse(sessionStorage.getItem('user') as any));
 		}
 		this.profilePictureObservable.next(userData.user?.profile_picture);
-		this.pushDataLayer({
-			event: GOOGLE_TAGS_EVENTS.USER_LOGIN,
-		});
 	}
 
 	handleUserDataSetId(userData: UserData): void {
@@ -621,5 +618,16 @@ export class CurrentUserService {
 	isCurrentUserOrOnBehalfUserExist({ targetUserId }: { targetUserId: string }): boolean {
 		const { _id: currentUserId, on_behalf } = this.getUserData()?.user || {};
 		return (on_behalf?._id ? on_behalf._id : currentUserId) === targetUserId;
+	}
+
+	updateUserDataInLocalStorage(dataToUpdate: { full_name: string; middle_name: string }): void {
+		const { token, user } = this.getUserData();
+		this.setUserData({ token, user: { ...user, ...dataToUpdate } }, true);
+	}
+
+	pushLoginEventToDataLayer(): void {
+		this.pushDataLayer({
+			event: GOOGLE_TAGS_EVENTS.USER_LOGIN,
+		});
 	}
 }
