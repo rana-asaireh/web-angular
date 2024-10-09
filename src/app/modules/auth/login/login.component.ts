@@ -490,6 +490,7 @@ export class LoginComponent implements OnInit, OnDestroy {
 	}
 	setUserData(data: any, rememberMe: boolean): void {
 		this.currentUserService.setUserData(data, rememberMe);
+		this.currentUserService.pushLoginEventToDataLayer();
 		this.authService.onLoginPassed(this.returnUrl);
 	}
 

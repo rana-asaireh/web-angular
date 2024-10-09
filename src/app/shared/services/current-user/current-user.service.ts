@@ -228,9 +228,6 @@ export class CurrentUserService {
 			this.updatedCurrentUser(JSON.parse(sessionStorage.getItem('user') as any));
 		}
 		this.profilePictureObservable.next(userData.user?.profile_picture);
-		this.pushDataLayer({
-			event: GOOGLE_TAGS_EVENTS.USER_LOGIN,
-		});
 	}
 
 	// clear user data and session from localStorage
@@ -603,16 +600,13 @@ export class CurrentUserService {
 	}
 
 	updateUserDataInLocalStorage(dataToUpdate: { full_name: string; middle_name: string }): void {
-		const userData = this.getUserData();
-		this.localStorageService.setLocalStorageItem(
-			'user',
-			JSON.stringify({
-				token: userData.token,
-				user: {
-					...userData.user,
-					...dataToUpdate,
-				},
-			}),
-		);
+		const { token, user } = this.getUserData();
+		this.setUserData({ token, user: { ...user, ...dataToUpdate } }, true);
+	}
+
+	pushLoginEventToDataLayer(): void {
+		this.pushDataLayer({
+			event: GOOGLE_TAGS_EVENTS.USER_LOGIN,
+		});
 	}
 }
