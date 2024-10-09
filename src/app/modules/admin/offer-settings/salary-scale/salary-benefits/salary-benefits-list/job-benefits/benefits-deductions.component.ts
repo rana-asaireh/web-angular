@@ -1,12 +1,14 @@
 import { Component, Input, OnInit, OnChanges, SimpleChanges } from '@angular/core';
 import { SALARY_BENEFITS, SALARY_BENEFITS_TYPES } from '@shared/constants/general';
+import { ADMIN_ROLES } from '@shared/constants/roles';
 import { Benefit } from '@shared/models/job-benefit.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
-	selector: 'hyr-job-benefits',
-	templateUrl: './job-benefits.component.html',
-	styleUrls: ['./job-benefits.component.scss'],
+	selector: 'hyr-benefits-deductions',
+	templateUrl: './benefits-deductions.component.html',
+	styleUrls: ['./benefits-deductions.component.scss'],
 })
 export class JobBenefitsComponent implements OnInit, OnChanges {
 	@Input() selectedTab = 'all';
@@ -17,32 +19,38 @@ export class JobBenefitsComponent implements OnInit, OnChanges {
 	SALARY_BENEFITS_TYPES_LIST = SALARY_BENEFITS;
 	currentLanguage = '';
 	defaultCurrency = '';
-	hasShownMessage = false;
+	benifitNotFound = false;
+	benefitTypesArray: string[] = [];
 
-	constructor() {}
+	constructor(private currentUserService: CurrentUserService) {}
 
 	ngOnInit(): void {
+		this.selectedTab = 'all' || this.selectedTab;
+		console.log(this.selectedTab);
+		this.benefitTypesArray = Object.keys(SALARY_BENEFITS_TYPES).filter((type: string) => {
+			return (
+				type.toLowerCase() !== SALARY_BENEFITS_TYPES.COMBINED ||
+				this.currentUserService.hasPermission(ADMIN_ROLES.SALARY_BENEFITS_COMBINED)
+			);
+		});
 		this.checkForMessageDisplay();
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
+		// Check for changes to selectedTab or benefitsList
 		if (changes.selectedTab || changes.benefitsList) {
 			this.checkForMessageDisplay();
 		}
 	}
 
 	selectTab(tab: string): void {
-		this.selectedTab = tab;
-		this.checkForMessageDisplay();
-	}
-
-	isTabSelected(tab: string): boolean {
-		return this.selectedTab === tab;
+		this.selectedTab = tab; // Update the selected tab
+		this.checkForMessageDisplay(); // Check for any messages to display
 	}
 
 	checkForMessageDisplay(): void {
 		if (!this.benefitsList || this.benefitsList.length === 0) {
-			this.hasShownMessage = false;
+			this.benifitNotFound = false;
 			return;
 		}
 		const hasMatchingData = this.benefitsList.some(jobBenefits => {
@@ -51,6 +59,6 @@ export class JobBenefitsComponent implements OnInit, OnChanges {
 			return isTypeIncluded;
 		});
 
-		this.hasShownMessage = !hasMatchingData;
+		this.benifitNotFound = !hasMatchingData; // Set benefit not found status
 	}
 }

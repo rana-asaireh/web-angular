@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { JobBenefitsComponent } from './job-benefits.component';
+import { JobBenefitsComponent } from './benefits-deductions.component';
 
 describe('JobBenefitsComponent', () => {
 	let component: JobBenefitsComponent;

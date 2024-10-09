@@ -1,9 +1,5 @@
 {
     "talent_acquisition": {
-        "no_selected_add":"لم يتم إضافة {{selectedTab}}",
-        "amount": "مقدار",
-        "combined": "مدمج",
-        "percentage": "النسبة المئوية",
         "accept_invitation": "قبول الدعوة",
         "invitation_accepted" : "تم قبول الدعوة",
         "invitation_expired" : "انتهت صلاحية الدعوة",
@@ -558,7 +554,6 @@
         "current_stage": "المرحلة الحالية",
         "visa_management": "قائمة تأشيرات منسدلة",
         "invite_candidate_to_apply": "دعوة المرشح للتقدم لوظيفة",
-        "free_text": "نص حر",
         "multiple_choices": "خيارات متعددة",
         "single_choices": "خيار واحد",
         "dropdown_values": "قيم قائمة منسدلة",

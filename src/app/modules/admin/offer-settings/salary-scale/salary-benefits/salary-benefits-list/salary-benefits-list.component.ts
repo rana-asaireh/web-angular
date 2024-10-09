@@ -27,7 +27,6 @@ import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
 	styleUrls: ['./salary-benefits-list.component.scss'],
 })
 export class SalaryBenefitsListComponent implements OnInit {
-	filteredBenefits: any;
 	constructor(
 		private salaryBenefitsService: SalaryBenefitsService,
 		public modalService: NgbModal,
@@ -53,7 +52,8 @@ export class SalaryBenefitsListComponent implements OnInit {
 	currentLanguage = '';
 	SALARY_BENEFITS_TYPES = SALARY_BENEFITS_TYPES;
 	SALARY_BENEFITS_VALUES = SALARY_BENEFITS_VALUES;
-	selectedTab = 'all';
+	selectedTab = '';
+
 	ngOnInit(): void {
 		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
@@ -73,15 +73,6 @@ export class SalaryBenefitsListComponent implements OnInit {
 		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.SALARY_BENEFITS_DELETE);
 	}
 
-	selectTab(tab: string): void {
-		this.selectedTab = tab;
-		this.getFilteredBenefits();
-	}
-
-	isTabSelected(tab: string): boolean {
-		return this.selectedTab === tab;
-	}
-
 	getSalaryBenefits(status: string = FilterStatusOptions.ACTIVE, term?: string): void {
 		this.salaryBenefitsService
 			.getSalaryBenefits(status, this.paginationService.pagination.page, term)
@@ -90,13 +81,6 @@ export class SalaryBenefitsListComponent implements OnInit {
 				this.benefitsList = data;
 				this.searchLoading = false;
 			});
-	}
-
-	getFilteredBenefits(): BenefitItem[] {
-		if (this.selectedTab === 'All') {
-			return this.benefitsList?.docs || [];
-		}
-		return this.benefitsList?.docs.filter(benefit => benefit?.type === this.selectedTab);
 	}
 
 	changePage(event: any): void {
