@@ -10,7 +10,6 @@ import { INPUT_BUILDER_INPUTS_ICONS } from '@shared/constants/inputs';
 import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
 import { ExtraField, ExtraFieldsList } from '@shared/models/extra-field.model';
 import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
-import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { ExtraFieldsServiceInterface } from '@v2/extra-fields-v2/services/extra-fields-interface.service';
 
@@ -35,7 +34,6 @@ export class ExtraFieldsListComponent implements OnInit {
 	searchInputValue = '';
 	INPUT_BUILDER_INPUTS_ICONS = INPUT_BUILDER_INPUTS_ICONS;
 	extraFieldGroup!: string;
-	currentLanguage = '';
 
 	constructor(
 		public modalService: NgbModal,
@@ -44,7 +42,6 @@ export class ExtraFieldsListComponent implements OnInit {
 		private router: Router,
 		private route: ActivatedRoute,
 		public paginationService: PaginationService,
-		private currentUserService: CurrentUserService,
 		private getFieldTranslation: getFieldTranslationPipe,
 	) {}
 
@@ -58,7 +55,6 @@ export class ExtraFieldsListComponent implements OnInit {
 			this.searchInputValue = params.get(JOB_POST_GENERAL.TERM) || '';
 			this.getJobExtraFieldsList();
 		});
-		this.getCurrentLang();
 	}
 
 	getJobExtraFieldsList(): void {
@@ -138,10 +134,6 @@ export class ExtraFieldsListComponent implements OnInit {
 			})
 			.catch(() => {})
 			.finally();
-	}
-
-	getCurrentLang(): void {
-		this.currentLanguage = this.currentUserService?.getCurrentLanguage()?.toUpperCase();
 	}
 
 	onActionSuccess({ message, value = '' }: { message: string; value?: string }): void {
