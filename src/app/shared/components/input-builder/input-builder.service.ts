@@ -33,7 +33,6 @@ export class InputBuilderService {
 				  )?.replace(/[^أ-يa-zA-Z0-9_]/g, '')
 				: snakeCase(formValues.inputKey)?.replace(/[^أ-يa-zA-Z0-9_]/g, ''),
 			label: formValues.inputLabel || formValues.inputLabelEN,
-
 			...(!!(formValues.inputLabelEN || formValues.inputLabelAR) && {
 				translations: {
 					AR: {

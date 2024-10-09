@@ -142,11 +142,8 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			rows: 2,
 		},
 	});
-
 	inputLabelAr: DynamicInput | undefined;
-
 	inputLabelEn: DynamicInput | undefined;
-
 	withComment = new Checkbox({
 		key: 'withComment',
 		label: 'settings.form_builder.with_comment',
@@ -373,19 +370,12 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		}
 	}
 
-	getDictionaryDefaultLanguage(): void {
-		this.dictionaryLanguagesService.getDictionaryDefaultLanguage().subscribe((lang: SystemLanguage) => {
-			this.defaultLanguage = lang.abbreviation.toUpperCase();
-			this.genarateTranslatedLabel();
-		});
-	}
 	genarateTranslatedLabel(): void {
 		this.inputLabelAr = {
 			key: 'inputLabelAR',
-			label: 'settings.form_builder.labelAR',
+			label: 'settings.form_builder.label_ar',
 			type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 			placeholder: 'others.enter_v2',
-
 			validations: {
 				exists: this.defaultLanguage === LANGUAGE.AR,
 			},
@@ -393,20 +383,28 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 
 		this.inputLabelEn = {
 			key: 'inputLabelEN',
-			label: 'settings.form_builder.labelEN',
+			label: 'settings.form_builder.label_en',
 			type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 			placeholder: 'others.enter_v2',
-
 			validations: {
 				exists: this.defaultLanguage === LANGUAGE.EN,
 			},
 		};
 	}
+
 	ngAfterViewInit(): void {
 		if (this.inputData?.is_sensitive_data && this.showConfirmationMessageForSensitiveDataCheckbox) {
 			this.formGroup.get(this.isSensitiveDataCheckbox.key)?.disable();
 			this.formGroup.get(this.isSearchable.key)?.disable();
 		}
+		this.getDictionaryDefaultLanguage();
+	}
+
+	getDictionaryDefaultLanguage(): void {
+		this.dictionaryLanguagesService.getDictionaryDefaultLanguage().subscribe((lang: SystemLanguage) => {
+			this.defaultLanguage = lang.abbreviation.toUpperCase();
+			this.genarateTranslatedLabel();
+		});
 	}
 
 	minValueChanges(event: any): void {

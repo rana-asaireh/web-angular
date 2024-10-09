@@ -140,7 +140,7 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 	}
 
 	getCurrentLanguage(): void {
-		this.currentLanguage = this.currentUserService?.getCurrentLanguage()?.toUpperCase();
+		this.currentLanguage = this.currentUserService?.getCurrentLanguage();
 	}
 
 	fillData(): void {

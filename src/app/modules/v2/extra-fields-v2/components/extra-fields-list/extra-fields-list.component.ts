@@ -9,6 +9,7 @@ import { JOB_POST_GENERAL } from '@shared/constants/general';
 import { INPUT_BUILDER_INPUTS_ICONS } from '@shared/constants/inputs';
 import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
 import { ExtraField, ExtraFieldsList } from '@shared/models/extra-field.model';
+import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { ExtraFieldsServiceInterface } from '@v2/extra-fields-v2/services/extra-fields-interface.service';
@@ -45,6 +46,7 @@ export class ExtraFieldsListComponent implements OnInit {
 		private route: ActivatedRoute,
 		public paginationService: PaginationService,
 		private currentUserService: CurrentUserService,
+		private getFieldTranslation: getFieldTranslationPipe,
 	) {}
 
 	ngOnInit(): void {
@@ -91,7 +93,7 @@ export class ExtraFieldsListComponent implements OnInit {
 
 	onDeleteRestore(extraField: ExtraField): void {
 		const deleted = !!extraField.deleted;
-		const name = extraField?.translations?.[this.currentLanguage]?.name;
+		const name = this.getFieldTranslation.transform(extraField);
 		const modal = this.modalService.open(ModalComponent, { centered: true });
 
 		if (deleted) {
