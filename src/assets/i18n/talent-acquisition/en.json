@@ -1,5 +1,7 @@
 {
     "talent_acquisition": {
+        "profile_accept_reason" : "Automatically moved due to the hiring manager’s acceptance of the profile.",
+        "profile_reject_reason" : "Automatically moved due to the hiring manager’s rejection of the profile.",
         "other_item":"Other Item",
         "approve_date" : "Approve Date",
         "reject_date" : "Reject Date",
