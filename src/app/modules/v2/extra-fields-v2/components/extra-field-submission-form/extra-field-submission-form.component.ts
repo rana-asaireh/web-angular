@@ -91,7 +91,11 @@ export class ExtraFieldSubmissionFormComponent implements OnInit {
 	}
 
 	generateJobExtraFieldPayload(): ExtraField {
-		const inputBuilderData = this.inputBuilderService.formatPayLoad(this.formGroup, this.extraField);
+		const inputBuilderData = this.inputBuilderService.formatPayLoad(
+			this.formGroup,
+			this.extraField,
+			this.showTranslatedLabels,
+		);
 		if (!this.showExtraInputs) {
 			return inputBuilderData;
 		}

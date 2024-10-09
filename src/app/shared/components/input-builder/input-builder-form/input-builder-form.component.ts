@@ -401,7 +401,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 
 	getDictionaryDefaultLanguage(): void {
 		this.dictionaryLanguagesService.getDictionaryDefaultLanguage().subscribe((lang: SystemLanguage) => {
-			this.defaultLanguage = lang.abbreviation.toUpperCase();
+			this.defaultLanguage = lang.abbreviation.toLowerCase();
 			this.generateTranslatedLabels();
 		});
 	}

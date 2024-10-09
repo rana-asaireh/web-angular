@@ -34,7 +34,6 @@ import { INTERVIEW_CHANNEL, INTERVIEW_TIME_TYPE, RESCHEDULE_INTERVIEW_STATUS } f
 import spacetime from 'spacetime';
 import { Admin } from '@shared/models/job-post.model';
 import { getClickableLink } from '@shared/utilities/url';
-
 import { AcceptProfileModalComponent } from '@shared/components/accept-profile-modal/accept-profile-modal.component';
 import { InterviewService } from 'src/app/modules/admin/talent-acquisition/services/interview.service';
 import { TimezonesService } from '@shared/services/timezones/timezones.service';
@@ -46,8 +45,8 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { Observable, map } from 'rxjs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { ActivatedRoute } from '@angular/router';
-import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { LANGUAGE } from '@shared/constants/website-settings';
+import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 
 @Component({
 	selector: 'hyr-job-interview-stage',
@@ -89,7 +88,6 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 	slots: Slot[] = [];
 	slotsRadio!: Radio;
 	selectedSlot = '';
-	currentLanguage = '';
 	interviewTimeType = INTERVIEW_TIME_TYPE;
 	interviewChannel = INTERVIEW_CHANNEL;
 	interviewAvailableTime: InputBase<any> = new Dropdown({
@@ -119,7 +117,7 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 		public timeZoneService: TimezonesService,
 		private extraFieldsService: ExtraFieldsService,
 		private activatedRoute: ActivatedRoute,
-		private currentUserService: CurrentUserService,
+		private getFieldTranslation: getFieldTranslationPipe,
 	) {
 		this.localizedDatePipe = new LocalizedDatePipe(translate);
 	}
@@ -136,11 +134,6 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 
 	ngOnInit(): void {
 		this.fillData();
-		this.getCurrentLanguage();
-	}
-
-	getCurrentLanguage(): void {
-		this.currentLanguage = this.currentUserService?.getCurrentLanguage();
 	}
 
 	fillData(): void {
@@ -468,13 +461,10 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 			.pipe(
 				map(fields => {
 					return fields.map(field => {
-						const labelAR = field.input.translations?.AR?.name || field.input?.label || '';
-						const labelEN = field.input.translations?.EN?.name || field.input?.label || '';
-						const selectedLabel = this.currentLanguage === LANGUAGE.AR ? labelAR : labelEN;
 						return {
 							...field.input,
 							key: field.input._id || '',
-							label: selectedLabel,
+							label: this.getFieldTranslation.transform(field.input, 'name', 'label'),
 						};
 					});
 				}),

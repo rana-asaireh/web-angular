@@ -25,7 +25,6 @@ export class ExtraFieldsListComponent implements OnInit {
 	@Input() canUpdate = false;
 	@Input() canDelete = false;
 	@Input() showExtraInputs = false;
-	@Input() translationsPrefix?: string;
 	extraFieldsList!: ExtraFieldsList;
 	selectedFilter = FilterStatusOptions.ACTIVE;
 	isLoading = false;
