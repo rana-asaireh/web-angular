@@ -39,6 +39,10 @@ export interface Translations {
 	AR: { name: string };
 	EN: { name: string };
 }
+export interface TranslationsFaceToFace {
+	AR: { label: string };
+	EN: { label: string };
+}
 export interface JobPostStatus {
 	name: string;
 	translations?: Translations;

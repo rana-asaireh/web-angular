@@ -178,13 +178,13 @@
 			<div *ngIf="showTranslatedLabels" class="d-flex flex-column gap-2">
 				<hyr-dynamic-input-painter
 					*ngIf="inputLabelEn"
-					[inputData]="inputLabelEn | DynamicInputSchemaFillAnswer: inputData?.translations?.EN?.name || ''"
+					[inputData]="inputLabelEn | DynamicInputSchemaFillAnswer: inputData?.translations?.EN?.label || ''"
 					[formGroup]="formGroup"
 				>
 				</hyr-dynamic-input-painter>
 				<hyr-dynamic-input-painter
 					*ngIf="inputLabelAr"
-					[inputData]="inputLabelAr | DynamicInputSchemaFillAnswer: inputData?.translations?.AR?.name || ''"
+					[inputData]="inputLabelAr | DynamicInputSchemaFillAnswer: inputData?.translations?.AR?.label || ''"
 					[formGroup]="formGroup"
 				></hyr-dynamic-input-painter>
 			</div>

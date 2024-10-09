@@ -40,10 +40,10 @@ export class InputBuilderService {
 			...(isWithTranslations && {
 				translations: {
 					AR: {
-						name: formValues.inputLabelAR,
+						label: formValues.inputLabelAR,
 					},
 					EN: {
-						name: formValues.inputLabelEN,
+						label: formValues.inputLabelEN,
 					},
 				},
 			}),
