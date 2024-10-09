@@ -45,9 +45,7 @@ export class MainNavMenuService {
 				title: 'man_power_plan.jobs',
 				id: '2',
 				icon: 'ri-briefcase-4-fill',
-				link: this.currentUserService.getUserDefaultPage().includes('/interviews/upcoming')
-					? '/admin/man-power-plan/jobs-requisitions'
-					: '/admin/man-power-plan/budget-vacancies',
+				link: this.getJobsDefaultPage(),
 				otherIncludedLinksInsideSection: ['/admin/talent-acquisition', 'agency/application-details'],
 				linksNotToInclude: ['/admin/talent-acquisition/folders', '/admin/talent-acquisition/candidate-search'],
 
@@ -60,7 +58,6 @@ export class MainNavMenuService {
 							this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
 							this.currentUserService.isSuperAdmin() ||
 							this.currentUserService.isSiteEmployer() ||
-							this.currentUserService.isOnBoarding() ||
 							this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_LIST),
 					},
 					{
@@ -71,7 +68,6 @@ export class MainNavMenuService {
 							this.currentUserService.isSiteEmployer() ||
 							this.currentUserService.hasFixedRole(FIXED_ROLES.approver.key) ||
 							this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
-							this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||
 							this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
 							this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_LIST),
 					},
@@ -1033,6 +1029,26 @@ export class MainNavMenuService {
 			settingsNavItem.hasPermission = !!settingsNavItem.children?.some(navItem => navItem.hasPermission);
 		}
 		return mainNavItems;
+	}
+
+	//TODO: to try unify with getUserDefaultPage function
+	getJobsDefaultPage(): string {
+		if (
+			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) &&
+			!this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key)
+		) {
+			return '/admin/man-power-plan/shared-profiles';
+		} else if (
+			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_TAB_VIEW)
+		) {
+			return '/admin/man-power-plan/budget-vacancies';
+		} else if (this.currentUserService.hasFixedRole(FIXED_ROLES.officer.key)) {
+			return '/admin/man-power-plan/shared-applicants';
+		} else if (this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key)) {
+			return '/admin/man-power-plan/interviews/upcoming';
+		}
+		return '/admin/man-power-plan/budget-vacancies';
 	}
 
 	triggerMainNavDisplay(showMainNav: boolean): void {
