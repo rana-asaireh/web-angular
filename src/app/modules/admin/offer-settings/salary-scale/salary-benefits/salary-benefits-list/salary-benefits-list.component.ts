@@ -9,12 +9,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { BenefitItem, JobBenefit } from '@shared/models/job-benefit.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import {
-	SALARY_BENEFITS,
-	SALARY_BENEFITS_TYPES,
-	SALARY_BENEFITS_VALUES,
-	TOAST_DEFAULT_DELAY,
-} from '@shared/constants/general';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
@@ -48,11 +43,7 @@ export class SalaryBenefitsListComponent implements OnInit {
 	formGroup: FormGroup = new FormGroup({});
 	defaultCurrency = '';
 	searchQuery = { status: FilterStatusOptions.ACTIVE, name: '' };
-	SALARY_BENEFITS_TYPES_LIST = SALARY_BENEFITS;
 	currentLanguage = '';
-	SALARY_BENEFITS_TYPES = SALARY_BENEFITS_TYPES;
-	SALARY_BENEFITS_VALUES = SALARY_BENEFITS_VALUES;
-	selectedTab = '';
 
 	ngOnInit(): void {
 		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
