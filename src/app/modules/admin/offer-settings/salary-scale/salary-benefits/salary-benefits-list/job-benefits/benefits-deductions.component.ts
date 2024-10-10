@@ -1,5 +1,5 @@
 import { Component, Input, OnInit, OnChanges, SimpleChanges } from '@angular/core';
-import { SALARY_BENEFITS, SALARY_BENEFITS_TYPES } from '@shared/constants/general';
+import { SALARY_BENEFITS_TYPES_TABS, SALARY_BENEFITS } from '@shared/constants/general';
 import { Benefit } from '@shared/models/job-benefit.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
@@ -12,16 +12,18 @@ export class JobBenefitsComponent implements OnInit, OnChanges {
 	@Input() benefitsList!: Benefit[][];
 	websiteSettings!: WebsiteSettings;
 	isSiteEmployer = false;
-	SALARY_BENEFITS_TYPES = SALARY_BENEFITS_TYPES;
-	SALARY_BENEFITS_TYPES_LIST = { All: 'all', ...SALARY_BENEFITS };
+	SALARY_BENEFITS = SALARY_BENEFITS;
+	SALARY_BENEFITS_TYPES_LIST = SALARY_BENEFITS_TYPES_TABS;
 	currentLanguage = '';
 	defaultCurrency = '';
 	benifitNotFound = false;
 	benefitTypesArray: string[] = [];
-	selectedTab = 'all';
+	selectedTab = SALARY_BENEFITS_TYPES_TABS.ALL;
+	fbenefitsList!: Benefit[][];
 
 	ngOnInit(): void {
 		this.benefitTypesArray = Object.values(this.SALARY_BENEFITS_TYPES_LIST);
+		this.fbenefitsList = [...this.benefitsList];
 		this.checkForMessageDisplay();
 	}
 
@@ -33,20 +35,25 @@ export class JobBenefitsComponent implements OnInit, OnChanges {
 
 	selectTab({ tab }: { tab: string }): void {
 		this.selectedTab = tab;
+		this.filter();
 		this.checkForMessageDisplay();
 	}
 
-	checkForMessageDisplay(): void {
-		if (!this.benefitsList || this.benefitsList.length === 0) {
-			this.benifitNotFound = false;
-			return;
-		}
-		const hasMatchingData = this.benefitsList.some(jobBenefits => {
-			const type = jobBenefits[0]?.type;
-			const isTypeIncluded = ['all', this.SALARY_BENEFITS_TYPES_LIST?.[type]].includes(this.selectedTab);
-			return isTypeIncluded;
-		});
+	filter(): void {
+		this.fbenefitsList =
+			this.selectedTab === this.SALARY_BENEFITS_TYPES_LIST.ALL
+				? [...this.benefitsList]
+				: this.benefitsList.filter(
+						jobBenefits => this.SALARY_BENEFITS[jobBenefits[0].type] === this.selectedTab,
+				  );
+	}
 
-		this.benifitNotFound = !hasMatchingData;
+	checkForMessageDisplay(): void {
+		this.benifitNotFound = !(
+			this.selectedTab === this.SALARY_BENEFITS_TYPES_LIST.ALL ||
+			this.benefitsList?.some(jobBenefits => {
+				return this.SALARY_BENEFITS?.[jobBenefits[0]?.type] === this.selectedTab;
+			})
+		);
 	}
 }

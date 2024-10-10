@@ -59,6 +59,11 @@ export const SALARY_BENEFITS = {
 	4: 'combined',
 };
 
+export const SALARY_BENEFITS_TYPES_TABS = {
+	ALL: 'all',
+	...SALARY_BENEFITS_TYPES,
+};
+
 export const SALARY_TO_BE_OFFERED = 'salary_to_be_offered';
 export const SUPPRESS_ERRORS_FLAG = 'suppressErrors';
 export const INACTIVE_INVIEWS_ACCOUNT = 'LOGOUT_USER_BECAUSE_INACTIVE';
