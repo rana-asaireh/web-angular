@@ -30,6 +30,9 @@ import {
 	TEXT_INPUT_DEFAULT_MIN_MAX,
 } from '@shared/constants/inputs';
 import { ModalComponent } from '@shared/components/modal/modal.component';
+import { DictionaryLanguagesService } from 'src/app/modules/technical-settings/system-languages/dictionary-languages.service';
+import { SystemLanguage } from '@shared/models/system-languages.model';
+import { LANGUAGE } from '@shared/constants/website-settings';
 
 @Component({
 	selector: 'hyr-input-builder-form',
@@ -61,12 +64,15 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 	@Output() inputTypeChanged = new EventEmitter();
 	@Input() showIsSensitiveDataCheckbox = false;
 	@Input() showConfirmationMessageForSensitiveDataCheckbox = true;
+	@Input() showTranslatedLabels = false;
 	isSensitiveCheckboxShown = false;
 	selectedDropDownValue: DROPDOWN_VALUES | string | undefined;
 	selectedInputTypeValue: string | undefined;
 	inputBuilderTypes = INPUT_BUILDER_TYPES;
 	textInputMinMax = TEXT_INPUT_DEFAULT_MIN_MAX;
 	document = document;
+	defaultLanguage = '';
+	LANGUAGE = LANGUAGE;
 
 	inputTypes: InputBase<string> = new Dropdown({
 		key: 'inputTypes',
@@ -136,6 +142,8 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			rows: 2,
 		},
 	});
+	inputLabelAr: DynamicInput | undefined;
+	inputLabelEn: DynamicInput | undefined;
 	withComment = new Checkbox({
 		key: 'withComment',
 		label: 'settings.form_builder.with_comment',
@@ -348,6 +356,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		public activeModal: NgbActiveModal,
 		private modalService: NgbModal,
 		private fb: FormBuilder,
+		private dictionaryLanguagesService: DictionaryLanguagesService,
 	) {}
 
 	ngOnInit(): void {
@@ -356,6 +365,31 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		this.max.validation = {
 			min: this.min.value,
 		};
+		if (this.showTranslatedLabels) {
+			this.getDictionaryDefaultLanguage();
+		}
+	}
+
+	generateTranslatedLabels(): void {
+		this.inputLabelAr = {
+			key: 'inputLabelAR',
+			label: 'settings.form_builder.label_ar',
+			type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+			placeholder: 'others.enter_v2',
+			validations: {
+				exists: this.defaultLanguage === LANGUAGE.AR,
+			},
+		};
+
+		this.inputLabelEn = {
+			key: 'inputLabelEN',
+			label: 'settings.form_builder.label_en',
+			type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+			placeholder: 'others.enter_v2',
+			validations: {
+				exists: this.defaultLanguage === LANGUAGE.EN,
+			},
+		};
 	}
 
 	ngAfterViewInit(): void {
@@ -363,6 +397,14 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			this.formGroup.get(this.isSensitiveDataCheckbox.key)?.disable();
 			this.formGroup.get(this.isSearchable.key)?.disable();
 		}
+		this.getDictionaryDefaultLanguage();
+	}
+
+	getDictionaryDefaultLanguage(): void {
+		this.dictionaryLanguagesService.getDictionaryDefaultLanguage().subscribe((lang: SystemLanguage) => {
+			this.defaultLanguage = lang.abbreviation.toLowerCase();
+			this.generateTranslatedLabels();
+		});
 	}
 
 	minValueChanges(event: any): void {
@@ -441,7 +483,9 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 
 			this.inputTypes.value = this.inputData.type || this.availableInputTypes[0];
 			this.inputPlaceHolder.value = this.inputData.placeholder;
-			this.inputLabel.value = this.inputData.label;
+			if (!this.showTranslatedLabels) {
+				this.inputLabel.value = this.inputData.label;
+			}
 			this.acceptedUploadTypes.value = this.inputData.validations?.isIn;
 			this.withBar.value = this.inputData.config?.with_bar;
 			this.isSearchable.value = this.inputData?.searchable;
@@ -463,7 +507,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		}
 
 		this.formGroup.addControl('inputTypes', this.inputsGenerator.generateFormControl(this.inputTypes));
-		if (this.showLabel) {
+		if (!this.showTranslatedLabels) {
 			this.formGroup.addControl('inputLabel', this.inputsGenerator.generateFormControl(this.inputLabel));
 		}
 		this.formGroup.addControl('inputPlaceHolder', this.inputsGenerator.generateFormControl(this.inputPlaceHolder));
@@ -539,7 +583,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 	removeAllControls(): void {
 		[
 			'inputTypes',
-			'inputLabel',
+			...(this.showTranslatedLabels ? ['inputLabelAR', 'inputLabelEN'] : ['inputLabel']),
 			'inputPlaceHolder',
 			'isRequired',
 			'isNumber',

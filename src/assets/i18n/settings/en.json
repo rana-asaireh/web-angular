@@ -1542,6 +1542,8 @@
         "use_as_filter": "Use as a filter",
         "show_filter_as": "Show  Filter As",
         "label": "Label",
+        "label_ar": "Label in Arabic",
+        "label_en": "Label in English",
         "placeholder": "Placeholder",
         "input_validation": "Input Validation",
         "number": "Number",

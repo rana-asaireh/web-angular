@@ -35,6 +35,7 @@ export interface DynamicInput {
 	multiple?: boolean;
 	deleted?: boolean;
 	dependency?: Dependency[];
+	translations?: Translation;
 	keyReference?: number;
 	isHidden?: boolean;
 	isHiddenByCompoField?: boolean;

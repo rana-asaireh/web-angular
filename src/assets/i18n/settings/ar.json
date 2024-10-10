@@ -1519,6 +1519,8 @@
             "number_of_questions":"عدد الأسئلة"
         },
         "form_builder": {
+            "label_ar": "التسمية باللغة العربية",
+            "label_en": "التسمية باللغة الإنجليزية",
             "career_fair":"معرض الوظائف",
             "is_sensitive_data": "بيانات حساسة",
             "prefix" : "البادئة",
