@@ -59,7 +59,7 @@
 						</label>
 						<div class="ustify-content-between mt-3" *ngFor="let subBenefits of jobBenefit.sub_benefits">
 							<label class="m-0 break-word col-9 px-0">
-								{{ subBenefits?.translations?.[currentLanguage]?.name || subBenefits.name }}
+								{{ subBenefits | getFieldTranslation: 'name' }}
 							</label>
 							<span class="d-block">{{ subBenefits.percentage }} %</span>
 						</div>
