@@ -110,7 +110,19 @@
 					</div>
 					<div class="mb-2">
 						<hyr-dynamic-input-painter
-							[inputData]="companyName"
+							[inputData]="fakeEmailsRestriction"
+							[formGroup]="formGroup"
+						></hyr-dynamic-input-painter>
+					</div>
+					<div class="mb-2">
+						<hyr-dynamic-input-painter
+							[inputData]="companyNameInEnglish"
+							[formGroup]="formGroup"
+						></hyr-dynamic-input-painter>
+					</div>
+					<div class="mb-2">
+						<hyr-dynamic-input-painter
+							[inputData]="companyNameInArabic"
 							[formGroup]="formGroup"
 						></hyr-dynamic-input-painter>
 					</div>
@@ -394,11 +406,11 @@
 						></hyr-dynamic-input-painter>
 					</div>
 					<div>
-						<h6 class="fs-16">{{ 'technical_settings.scripts_to_be_added_to_head' | translate }}:</h6>
+						<h6 class="fs-16">{{ 'technical_settings.scripts_to_be_added_to_head_v1' | translate }}:</h6>
 						<hyr-form-input [input]="headScriptsTextArea" [form]="formGroup"></hyr-form-input>
 					</div>
 					<div>
-						<h6 class="fs-16">{{ 'technical_settings.scripts_to_be_added_to_body' | translate }}:</h6>
+						<h6 class="fs-16">{{ 'technical_settings.scripts_to_be_added_to_body_v1' | translate }}:</h6>
 						<hyr-form-input [input]="bodyScriptsTextArea" [form]="formGroup"></hyr-form-input>
 					</div>
 				</div>
@@ -562,6 +574,12 @@
 					<h6 class="fs-16">
 						{{ 'technical_settings.security_settings_v1' | translate }}
 					</h6>
+					<div class="d-flex w-100 my-3">
+						<hyr-dynamic-input-painter
+							[formGroup]="formGroup"
+							[inputData]="disableRecaptcha"
+						></hyr-dynamic-input-painter>
+					</div>
 					<div class="d-flex w-100 my-3">
 						<hyr-dynamic-input-painter
 							[formGroup]="formGroup"

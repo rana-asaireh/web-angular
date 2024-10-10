@@ -1,19 +1,19 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { FoldersDetailsV2Component } from './folders-details-v2.component';
+import { JobPostsSliderComponent } from './job-posts-slider.component';
 
-describe('FoldersDetailsV2Component', () => {
-	let component: FoldersDetailsV2Component;
-	let fixture: ComponentFixture<FoldersDetailsV2Component>;
+describe('JobPostsSliderComponent', () => {
+	let component: JobPostsSliderComponent;
+	let fixture: ComponentFixture<JobPostsSliderComponent>;
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
-			declarations: [FoldersDetailsV2Component],
+			declarations: [JobPostsSliderComponent],
 		}).compileComponents();
 	});
 
 	beforeEach(() => {
-		fixture = TestBed.createComponent(FoldersDetailsV2Component);
+		fixture = TestBed.createComponent(JobPostsSliderComponent);
 		component = fixture.componentInstance;
 		fixture.detectChanges();
 	});

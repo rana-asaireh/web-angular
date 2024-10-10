@@ -30,6 +30,7 @@ import { MultiEmployerService } from '@v2/multi-Employer/service/multi-employer.
 import { SocialButtonsComponent } from '@shared/components/social-buttons/social-buttons.component';
 import { getAlpha } from '@shared/utilities/url';
 import { ExtraField } from '@shared/models/extra-field.model';
+import { JobPostListService } from 'src/app/modules/admin/man-power-plan/job-posts-list/job-post-list.service';
 @Component({
 	selector: 'hyr-job-details-v2',
 	templateUrl: './job-details-v2.component.html',
@@ -48,6 +49,7 @@ export class JobDetailsV2Component implements OnInit {
 		public orgStructureService: OrgStructureService,
 		public route: ActivatedRoute,
 		private multiEmployerService: MultiEmployerService,
+		private jobPostListService: JobPostListService,
 	) {}
 
 	@Input() isJobDetailsProvided = false;
@@ -85,6 +87,7 @@ export class JobDetailsV2Component implements OnInit {
 	daysToClose = -1;
 	agencies = '';
 	isRecruiter = false;
+	canSeeApplications = false;
 
 	init(): void {
 		this.canShowDetails =
@@ -103,7 +106,9 @@ export class JobDetailsV2Component implements OnInit {
 				this.websiteSettingsData.job_seeker_can_see_current_process_stage &&
 				!!this.jobDetails?.applied);
 		this.isCurrentUserLoggedIn = this.currentUserService.isCurrentUserLoggedIn();
-
+		this.canSeeApplications = this.jobPostListService.canSeeApplications({
+			showApplicationsByHiringManager: this.websiteSettingsData.show_applications_by_hiring_manager,
+		});
 		this.formatExtraFields();
 		// translate main sections
 		if (this.currentUserService.getCurrentLanguage() !== LANGUAGE.EN) {
@@ -302,7 +307,7 @@ export class JobDetailsV2Component implements OnInit {
 		// if it contains job-seeker, then we are authenticated and we are on job seeker account
 		if (this.router.url.includes('job-seeker') || this.currentUserService.isCurrentUserLoggedIn()) {
 			if (!this.currentUserService.isProfileCompleted()) {
-				this.router.navigate(['/auth/job-seeker']);
+				this.router.navigate([this.currentUserService.getUserDefaultPage()]);
 				return;
 			}
 			// if questionnaire answer required

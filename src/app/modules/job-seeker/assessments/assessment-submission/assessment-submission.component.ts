@@ -36,22 +36,30 @@ export class AssessmentSubmissionComponent implements OnInit {
 	}
 
 	loadData(id: string): void {
-		this.assessmentsService.getSubmissionById(id).subscribe((submissionRes: AssessmentSubmission) => {
-			this.submission = submissionRes;
-			if (this.submission.status === SUBMISSION_STATUS.STARTED) {
-				this.assessmentsService
-					.getQuestion(id)
-					.subscribe((questionRes: { question: AssessmentSubmissionAnswer; index: number }) => {
-						this.question = questionRes.question;
-						if (this.submission) {
-							this.submission.current_question = questionRes.index;
-						}
-						this.questionFormGroup.reset();
-					});
-			} else {
-				this.question = undefined;
-			}
-		});
+		this.isLoading = true;
+		this.assessmentsService.getSubmissionById(id).subscribe(
+			(submissionRes: AssessmentSubmission) => {
+				this.submission = submissionRes;
+				if (this.submission.status === SUBMISSION_STATUS.STARTED) {
+					this.assessmentsService
+						.getQuestion(id)
+						.subscribe((questionRes: { question: AssessmentSubmissionAnswer; index: number }) => {
+							this.question = questionRes.question;
+							if (this.submission) {
+								this.submission.current_question = questionRes.index;
+							}
+							this.questionFormGroup.reset();
+							this.isLoading = false;
+						});
+				} else {
+					this.question = undefined;
+					this.isLoading = false;
+				}
+			},
+			() => {
+				this.isLoading = false;
+			},
+		);
 	}
 
 	startAssessment(): void {

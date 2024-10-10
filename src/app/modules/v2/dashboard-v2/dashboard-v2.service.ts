@@ -21,6 +21,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
+import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 
 @Injectable({
 	providedIn: 'root',
@@ -35,6 +36,7 @@ export class DashboardV2Service {
 		private translateService: TranslateService,
 		private websiteSettingsService: WebsiteSettingsService,
 		private localizedDatePipe: LocalizedDatePipe,
+		private getFieldTranslation: getFieldTranslationPipe,
 	) {
 		this.showApplicationsByHiringManager = this.websiteSettingsService.getWebsiteSettings()?.show_applications_by_hiring_manager;
 	}
@@ -48,7 +50,7 @@ export class DashboardV2Service {
 			centered: true,
 		});
 		modal.componentInstance.title = title;
-		modal.componentInstance.searchPlaceholder = 'dashboard.search_by_email_v1';
+		modal.componentInstance.searchPlaceholder = 'dashboard.search_by_email_name_and_id_and_job_title';
 		modal.componentInstance.columns = [
 			{
 				header: 'dashboard.ref_number',
@@ -125,12 +127,12 @@ export class DashboardV2Service {
 				candidate_name: jobseeker?.full_name,
 				candidate_email: jobseeker?.email,
 				years_of_experience: jobseeker?.years_of_experience,
-				nationality: jobseeker.nationality?.translations?.[currentLang]?.job_post,
+				nationality: jobseeker?.nationality?.translations?.[currentLang]?.job_post,
 				gender: jobseeker?.gender?.translations?.[currentLang]?.job_post,
 				age: jobseeker?.date_of_birth ? this.agePipe.transform(jobseeker?.date_of_birth + '') : '',
 				mobile_number: jobseeker?.mobile_number,
 				highest_education: jobseeker?.highest_education?.translations?.[currentLang]?.job_post,
-				job_title: jobPost?.basic_details?.title,
+				job_title: jobPost?.translations?.[currentLang]?.title || jobPost?.basic_details?.title,
 				job_number: jobPost?.job_post_number,
 				candidate_profile: {
 					isButton: true,
@@ -185,6 +187,7 @@ export class DashboardV2Service {
 		const currentLang = this.currentUserService.getCurrentLanguage()?.toUpperCase() || LANGUAGE.EN;
 		return jobsDetails.hits.hits.map((data: Hit) => {
 			const numberOfVacancies = data._source.basic_details.number_of_vacancies;
+			const orgStructure = data._source?.basic_details?.org_structure;
 			return {
 				job_number: data._source.job_post_number,
 				job_title: data._source.basic_details.title,
@@ -192,7 +195,7 @@ export class DashboardV2Service {
 				city: data._source.extra_details?.job_city
 					?.map((city: DropdownItem) => city.translations?.[currentLang]?.job_post)
 					?.join(','),
-				org_structure: data._source.basic_details.org_structure?.name,
+				org_structure: this.getFieldTranslation.transform(orgStructure),
 				number_of_vacancies: numberOfVacancies,
 				number_of_open_vacancies: Math.max(0, numberOfVacancies - data._source.closed_vacancies),
 				salary_range:
@@ -517,7 +520,7 @@ export class DashboardV2Service {
 					city: city
 						?.map((cityItem: DropdownItem) => cityItem.translations?.[currentLang]?.job_post)
 						?.join(comma),
-					org_structure,
+					org_structure: this.getFieldTranslation.transform(org_structure),
 					ref_number: reference_number,
 					candidate_name,
 					candidate_nationality: candidate_nationality?.job_post,

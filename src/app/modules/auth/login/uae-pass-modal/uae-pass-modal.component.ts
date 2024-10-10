@@ -2,11 +2,11 @@ import { Component, Input } from '@angular/core';
 import { Router } from '@angular/router';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { UaePassUser, User, UserData } from '@shared/models/user.model';
-import { environment } from 'src/environments/environment';
 import { AuthService } from '../../auth.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { REDIRECT_AFTER_TIME } from '@shared/constants/general';
+import { RecaptchaService } from '../../recaptcha.service';
 
 @Component({
 	selector: 'hyr-uae-pass-modal',
@@ -24,6 +24,7 @@ export class UaePassModalComponent {
 		private authService: AuthService,
 		private toastService: ToastService,
 		private translateService: TranslateService,
+		private recaptchaService: RecaptchaService,
 	) {}
 
 	goToLogin(): void {
@@ -37,39 +38,37 @@ export class UaePassModalComponent {
 
 	registerUser(): void {
 		this.loading = true;
-		grecaptcha.enterprise.ready(() => {
-			grecaptcha.enterprise.execute(environment.recaptchaSiteKey, { action: 'SIGNUP' }).then((token: string) => {
-				const signupData = {
-					token,
-					uae_pass_token: this.user.access_token,
-					first_name: this.user.firstnameAR || this.user.firstnameEN,
-					last_name: this.user.lastnameAR || this.user.lastnameEN,
-					email: this.user.email,
-				};
-				this.authService.signupJobseeker(signupData).subscribe(
-					(userData: UserData | User) => {
-						this.modal.close();
-						if ('token' in userData && userData?.token) {
-							this.authService.onLoginPassed();
-						} else {
-							this.toastService.show(this.translateService.instant('signup.created_successfully'), {
-								classname: 'bg-success text-light',
-							});
-							// redirect to login after success
-							setTimeout(() => {
-								this.loading = false;
-								this.router.navigate(['/auth']);
-							}, REDIRECT_AFTER_TIME);
-						}
-					},
-					error => {
-						this.loading = false;
-						this.toastService.show(error?.error?.message, {
-							classname: 'bg-error text-lign',
+		this.recaptchaService.executeRecaptcha({ action: 'SIGNUP' }).then(({ token }) => {
+			const signupData = {
+				token,
+				uae_pass_token: this.user.access_token,
+				first_name: this.user.firstnameAR || this.user.firstnameEN,
+				last_name: this.user.lastnameAR || this.user.lastnameEN,
+				email: this.user.email,
+			};
+			this.authService.signupJobseeker(signupData).subscribe(
+				(userData: UserData | User) => {
+					this.modal.close();
+					if ('token' in userData && userData?.token) {
+						this.authService.onLoginPassed();
+					} else {
+						this.toastService.show(this.translateService.instant('signup.created_successfully'), {
+							classname: 'bg-success text-light',
 						});
-					},
-				);
-			});
+						// redirect to login after success
+						setTimeout(() => {
+							this.loading = false;
+							this.router.navigate(['/auth']);
+						}, REDIRECT_AFTER_TIME);
+					}
+				},
+				error => {
+					this.loading = false;
+					this.toastService.show(error?.error?.message, {
+						classname: 'bg-error text-lign',
+					});
+				},
+			);
 		});
 	}
 }

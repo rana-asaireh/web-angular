@@ -23,7 +23,9 @@ export class TechnicalSettingsService {
 
 	getSystemUsersEmails(term?: string): Observable<UsersEmailsData> {
 		return this.http
-			.get<UsersEmailsData>(apiPaths.technical_settings.UsersEmailsList + '?email=' + (term || ''))
+			.get<UsersEmailsData>(
+				`${apiPaths.technical_settings.UsersEmailsList}?email=${term || ''}&include_deleted=false`,
+			)
 			.pipe(
 				map(data => {
 					return data;
@@ -86,5 +88,13 @@ export class TechnicalSettingsService {
 					return data;
 				}),
 			);
+	}
+
+	changeUserEmail({ body }: { body: { email: string; new_email: string } }): Observable<{}> {
+		return this.http.post(apiPaths.technicalSupport.changeUserEmail, body);
+	}
+
+	setTemporaryUserPassword({ body }: { body: { email: string; password: string } }): Observable<{}> {
+		return this.http.post(apiPaths.technicalSupport.setTemporaryPassword, body);
 	}
 }

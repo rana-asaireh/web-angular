@@ -6,6 +6,7 @@ import { JobPost } from '@shared/models/job-post-item.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
+import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 
 @Component({
 	selector: 'hyr-org-structure-info',
@@ -25,7 +26,12 @@ export class OrgStructureInfoComponent implements OnChanges {
 	lastOrgUnit?: string;
 	modalSchema!: ModalWrapper;
 	activeModal?: NgbModalRef;
-	constructor(public translateService: TranslateService, private modal: NgbModal) {}
+	currentUserLanguage = '';
+	constructor(
+		public translateService: TranslateService,
+		private modal: NgbModal,
+		private getFieldTranslation: getFieldTranslationPipe,
+	) {}
 
 	ngOnChanges(change: SimpleChanges): void {
 		if (change.jobPost) {
@@ -81,7 +87,7 @@ export class OrgStructureInfoComponent implements OnChanges {
 		this.modalSchema = {
 			isSubmitButtonShown: false,
 			title: this.translateService.instant('man_power_plan.org_structure_name_details', {
-				orgStructureName: this.jobPost?.basic_details?.org_structure?.name,
+				orgStructureName: this.getFieldTranslation.transform(this.jobPost?.basic_details?.org_structure),
 			}),
 			closeLabel: 'others.close',
 		};

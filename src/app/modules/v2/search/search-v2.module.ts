@@ -7,7 +7,6 @@ import { TranslateModule } from '@ngx-translate/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { CandidateSearchV2Component } from './components/candidate-search-v2/candidate-search-v2.component';
 import { CandidatesListV2Component } from './components/candidates-list-v2/candidates-list-v2.component';
-import { FoldersDetailsV2Component } from './components/folders-details-v2/folders-details-v2.component';
 import { SearchTagsV2Component } from './components/search-tags-v2/search-tags-v2.component';
 import { SearchTagsContainerComponent } from './components/search-tags-v2/search-tags-container/search-tags-container.component';
 import { CandidateCardComponent } from '@v2/search/components/candidate-card/candidate-card/candidate-card.component';
@@ -18,7 +17,6 @@ import { ProfileV2Module } from '@v2/profile-v2/profile-v2.module';
 	declarations: [
 		CandidateSearchV2Component,
 		CandidatesListV2Component,
-		FoldersDetailsV2Component,
 		SearchTagsV2Component,
 		SearchTagsContainerComponent,
 		CandidateCardComponent,

@@ -44,7 +44,7 @@
 								: ''
 						}"
 						[ngClass]="{ 'cursor-pointer': !navigatebybutton }"
-						(click)="registrationFormClicked(router.url, form, !navigatebybutton)"
+						(click)="registrationFormClicked(form, !navigatebybutton)"
 					>
 						<hyr-primary-card-wrapper
 							class="w-100 h-100"
@@ -88,7 +88,7 @@
 											[label]="btnlabel"
 											*ngIf="navigatebybutton"
 											class="registration-form-button"
-											(clicked)="registrationFormClicked(router.url, form, true)"
+											(clicked)="registrationFormClicked(form, true)"
 										></hyr-button>
 									</div>
 								</div>

@@ -198,6 +198,8 @@ export class JobActionsComponent implements OnInit {
 		action: string,
 		data?: string,
 		params?: { send_email: boolean; move_to_unsuccessful_stage: boolean },
+		isReloadListOnSuccess?: boolean,
+		toastMessage?: string,
 	): void {
 		let body = {};
 		if (action === JOB_POST_ITEM_ACTIONS.REJECT_JOB) {
@@ -212,13 +214,14 @@ export class JobActionsComponent implements OnInit {
 				action === JOB_POST_ITEM_ACTIONS.APPROVE_JOB ||
 				action === JOB_POST_ITEM_ACTIONS.REJECT_JOB
 			) {
-				this.clickedAction.emit({ action: 'update' });
+				this.clickedAction.emit({ action: 'update', isReloadListOnSuccess });
 			} else {
-				this.clickedAction.emit({ action: 'update' });
+				this.clickedAction.emit({ action: 'update', isReloadListOnSuccess });
 			}
-
-			this.init();
-			this.toastService.show(this.translate.instant('man_power_plan.success'), {
+			if (!isReloadListOnSuccess) {
+				this.init();
+			}
+			this.toastService.show(this.translate.instant(toastMessage || 'man_power_plan.success'), {
 				classname: 'bg-success text-light',
 			});
 		});
@@ -326,7 +329,13 @@ export class JobActionsComponent implements OnInit {
 		modalReference.result
 			.then(() => {
 				// perform action on job
-				this.performActionOnJob(action.key);
+				this.performActionOnJob(
+					action.key,
+					undefined,
+					undefined,
+					action.isReloadListOnSuccess,
+					action.toastMessage,
+				);
 			})
 			.catch(() => {});
 	}
@@ -401,6 +410,8 @@ export class JobActionsComponent implements OnInit {
 			}
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.CONVERT_JOB) {
 			this.router.navigate([`/admin/man-power-plan/suggest-vacancy/${this.jobPost._id}`]);
+		} else if ([JOB_POST_ITEM_ACTIONS.PIN, JOB_POST_ITEM_ACTIONS.UNPIN].some(key => key === action.key)) {
+			this.openConfirmation(action);
 		} else {
 			this.openConfirmation(action);
 		}

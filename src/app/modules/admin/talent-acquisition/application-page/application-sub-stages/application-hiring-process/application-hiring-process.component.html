@@ -143,6 +143,7 @@
 								canDoActionOnJobApplication &&
 								!application.jobseeker.account_deleted
 							"
+							type="btn-secondary"
 							[label]="'talent_acquisition.back_to_stage' | translate: { stage: previousStage?.translations?.[cuurentLanguage]?.name || previousStage?.name }"
 							(clicked)="moveToThePreviousStage()"
 							[disabled]="isLoading"

@@ -14,6 +14,7 @@ export interface WebsiteSettings {
 	company_website: string;
 	company_domain: string[];
 	user_domain_restriction: string[];
+	fake_emails_restriction: string[];
 	internal_hiring_name: string;
 	email_sender_name: string;
 	email_sender_password: string;
@@ -149,7 +150,13 @@ export interface WebsiteSettings {
 	hide_job_request_action: boolean;
 	registration_form_categories_enabled: boolean;
 	webex_settings: ActiveService;
+	switch_to_cloudflare_recaptcha: boolean;
+	translations: WebsiteSettingsTranslationsFields;
 }
+
+export type WebsiteSettingsTranslationsFields = {
+	[key in string]: { company_name: string };
+};
 
 export interface WebsiteSettingsDefaultValues {
 	_id: string;

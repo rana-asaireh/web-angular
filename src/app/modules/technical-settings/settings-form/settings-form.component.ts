@@ -608,6 +608,16 @@ export class SettingsFormComponent implements OnInit {
 			multiple: true,
 		},
 	};
+	fakeEmailsRestriction: DynamicInput = {
+		key: 'fake_emails_restriction',
+		label: 'technical_settings.fake_emails_restriction',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		config: {
+			classes: 'mb-2',
+			addTag: true,
+			multiple: true,
+		},
+	};
 	internalDatabase: DynamicInput = {
 		key: 'internal_database',
 		label: 'technical_settings.internal_database',
@@ -668,7 +678,7 @@ export class SettingsFormComponent implements OnInit {
 
 	allowMoveToPreviousStage: DynamicInput = {
 		key: 'allow_move_to_previous_stage',
-		label: 'technical_settings.allow_move_to_previous_stage',
+		label: 'technical_settings.allow_move_to_previous_stage_v1',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {
 			labelClasses: 'font-weight-bold mx-1',
@@ -825,9 +835,17 @@ export class SettingsFormComponent implements OnInit {
 		},
 	};
 
-	companyName: DynamicInput = {
-		key: 'company_name',
-		label: 'technical_settings.company_name',
+	companyNameInEnglish: DynamicInput = {
+		key: 'company_name_en',
+		label: 'technical_settings.company_name_en',
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+		config: {
+			classes: 'mb-2',
+		},
+	};
+	companyNameInArabic: DynamicInput = {
+		key: 'company_name_ar',
+		label: 'technical_settings.company_name_ar',
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 		config: {
 			classes: 'mb-2',
@@ -1401,6 +1419,17 @@ export class SettingsFormComponent implements OnInit {
 			switchSize: 'sm',
 		},
 	};
+	disableRecaptcha: DynamicInput = {
+		key: 'switch_to_cloudflare_recaptcha',
+		label: 'technical_settings.switch_to_cloudflare_recaptcha',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
 
 	getWebsiteSettings(): void {
 		this.websiteSettingsService.loadWebsiteSettings().subscribe(websiteSettings => {
@@ -1519,6 +1548,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.default_currency = websiteSettings.default_currency_obj?._id;
 			formValue.company_domain = websiteSettings?.company_domain || [];
 			formValue.user_domain_restriction = websiteSettings?.user_domain_restriction || [];
+			formValue.fake_emails_restriction = websiteSettings?.fake_emails_restriction || [];
 			formValue.filter_by_org = websiteSettings.filter_by_org;
 			formValue.template_job_code_immutable = websiteSettings.template_job_code_immutable;
 			formValue.can_assign_recruiter = websiteSettings.can_assign_recruiter;
@@ -1565,9 +1595,11 @@ export class SettingsFormComponent implements OnInit {
 			formValue.hiring_manager_suggesting_job = websiteSettings.hiring_manager_suggesting_job;
 			formValue.enable_salary_percentage_calculation = websiteSettings.enable_salary_percentage_calculation;
 			formValue.enable_onsite_offer_invitation = websiteSettings.enable_onsite_offer_invitation;
+			formValue.switch_to_cloudflare_recaptcha = websiteSettings.switch_to_cloudflare_recaptcha;
 			formValue.show_job_suggestions = websiteSettings.show_job_suggestions;
 			formValue.evaluation_form_score = websiteSettings.evaluation_form_score;
-			formValue.company_name = websiteSettings.company_name;
+			formValue.company_name_en = websiteSettings.translations[LANGUAGE.EN.toUpperCase()].company_name;
+			formValue.company_name_ar = websiteSettings.translations[LANGUAGE.AR.toUpperCase()].company_name;
 			formValue.company_website = websiteSettings.company_website;
 			formValue.enable_salary_range = websiteSettings.enable_salary_range;
 			formValue.show_org_structure_unit = websiteSettings.show_org_structure_unit;
@@ -1652,6 +1684,15 @@ export class SettingsFormComponent implements OnInit {
 			this.signUpDomainRestriction = {
 				...this.signUpDomainRestriction,
 				options: websiteSettings?.user_domain_restriction?.map(domain => {
+					return {
+						_id: domain,
+						option: domain,
+					};
+				}),
+			};
+			this.fakeEmailsRestriction = {
+				...this.fakeEmailsRestriction,
+				options: websiteSettings?.fake_emails_restriction?.map(domain => {
 					return {
 						_id: domain,
 						option: domain,
@@ -1893,6 +1934,14 @@ export class SettingsFormComponent implements OnInit {
 						}
 						return domain.label;
 					}),
+				fake_emails_restriction: this.formGroup
+					.getRawValue()
+					.fake_emails_restriction?.map((domain: string | { label: string }) => {
+						if (typeof domain === 'string') {
+							return domain;
+						}
+						return domain.label;
+					}),
 				filter_by_org: this.formGroup.value.filter_by_org,
 				template_job_code_immutable: this.formGroup.value.template_job_code_immutable,
 				acceptance_reason_required: this.formGroup.value.acceptance_reason_required,
@@ -1932,9 +1981,8 @@ export class SettingsFormComponent implements OnInit {
 				stage_templates_enabled: !!this.formGroup.value.stage_templates_enabled,
 				hiring_manager_suggesting_job: !!this.formGroup.value.hiring_manager_suggesting_job,
 				enable_salary_percentage_calculation: !!this.formGroup.value.enable_salary_percentage_calculation,
-				enable_onsite_offer_invitation: !!this.formGroup.value.enable_onsite_offer_invitation,
+				switch_to_cloudflare_recaptcha: !!this.formGroup.value.switch_to_cloudflare_recaptcha,
 				evaluation_form_score: this.formGroup.value.evaluation_form_score + '',
-				company_name: this.formGroup.value.company_name,
 				hide_jobs_from_candidate_side: !!this.formGroup.value.hide_jobs_from_candidate_side,
 				company_website: this.formGroup.value.company_website,
 				enable_salary_range: this.formGroup.value.enable_salary_range,
@@ -2007,6 +2055,10 @@ export class SettingsFormComponent implements OnInit {
 				webex_client_id: this.formGroup.value.webex_client_id,
 				webex_client_secret: this.formGroup.value.webex_client_secret,
 				webex_scope: this.formGroup.value.webex_scope,
+				translations: {
+					[LANGUAGE.AR.toUpperCase()]: { company_name: this.formGroup.value.company_name_ar },
+					[LANGUAGE.EN.toUpperCase()]: { company_name: this.formGroup.value.company_name_en },
+				},
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(() => {
 				// in order to update observable

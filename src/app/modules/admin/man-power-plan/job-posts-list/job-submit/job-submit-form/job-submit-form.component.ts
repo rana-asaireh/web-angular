@@ -64,7 +64,7 @@ import {
 	DROPDOWN_VALUES,
 	DROPDOWN_VALUES_SECTION_TYPES,
 	INPUT_BUILDER_TYPES,
-	UNLIMITED,
+	UNLIMITED_LIST_LIMIT,
 } from '@shared/constants/inputs';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { LOOKUPS } from '@shared/constants/jobs';
@@ -77,6 +77,7 @@ import { ActivatedRoute } from '@angular/router';
 import { SalaryRangeService } from 'src/app/modules/admin/offer-settings/salary-scale/salary-range/salary-range.service';
 import { SalaryScaleUnit } from '@shared/models/salary-scale-units.model';
 import { ExtraField } from '@shared/models/extra-field.model';
+import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 
 @Component({
 	selector: 'hyr-job-submit-form',
@@ -1164,6 +1165,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		private inviewsService: InviewsService,
 		private activatedRoute: ActivatedRoute,
 		public salaryRangeService: SalaryRangeService,
+		private getFieldTranslation: getFieldTranslationPipe,
 	) {}
 
 	ngOnInit(): void {
@@ -1318,11 +1320,12 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		if (selected) {
 			options = options.filter(option => !option.deleted || (option.deleted && option._id === selected));
 		}
+		const deletedTranslation = this.translateService.instant('others.deleted');
 		this.orgStructure.options = options.map((orgStructure, index) => {
-			const deletedTag = orgStructure.deleted ? ' - ' + this.translateService.instant('others.deleted') : '';
+			const deletedTag = orgStructure?.deleted ? ' - ' + deletedTranslation : '';
 			return {
-				key: orgStructure._id,
-				value: orgStructure.name + deletedTag,
+				key: orgStructure?._id,
+				value: this.getFieldTranslation.transform(orgStructure) + deletedTag,
 				id: index,
 			};
 		});
@@ -1545,7 +1548,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 						this.orgStructure.options?.unshift({
 							id: -1,
 							key: orgStructure._id,
-							value: orgStructure.name,
+							value: this.getFieldTranslation.transform(orgStructure),
 						});
 						this.assignTemplateOrgStructure(template);
 					});
@@ -1804,6 +1807,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			);
 		}
 		if (changes.isFullDetails?.currentValue) {
+			this.setDefaultValues(this.websiteSettings);
 			this.loadFullDetailsDropdownValues();
 			if (this.salaryScaleLevels.length) {
 				this.addSalaryScaleLevels({
@@ -1861,7 +1865,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					return {
 						id: index,
 						key: orgStructure._id,
-						value: orgStructure.name,
+						value: this.getFieldTranslation.transform(orgStructure),
 					};
 				},
 			);
@@ -2888,7 +2892,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				apiPaths.admin.dropdownValues.benefits,
 				{
 					name: term,
-					limit: UNLIMITED,
+					limit: UNLIMITED_LIST_LIMIT,
 				},
 				DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
 			)
@@ -3449,7 +3453,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					return {
 						id: index,
 						key: orgStructure._id,
-						value: orgStructure.name,
+						value: this.getFieldTranslation.transform(orgStructure),
 					};
 				});
 			});
@@ -3483,7 +3487,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					return {
 						id: index,
 						key: orgStructure._id,
-						value: orgStructure.name,
+						value: this.getFieldTranslation.transform(orgStructure),
 					};
 				});
 			});
@@ -3498,7 +3502,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					.map(orgStructure => {
 						return {
 							_id: orgStructure._id,
-							option: orgStructure.name,
+							option: this.getFieldTranslation.transform(orgStructure),
 						};
 					}),
 			};

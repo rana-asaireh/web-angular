@@ -25,6 +25,7 @@ import { PaginationService } from '@shared/components/hyr-ui/components/paginati
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { scrollTo } from '@shared/utilities/scroll-to';
 import { Option } from '@shared/components/form-inputs/input-base';
+import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 @Component({
 	selector: 'hyr-jobs-requisitions-v2',
 	templateUrl: './jobs-requisitions-v2.component.html',
@@ -87,11 +88,13 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 		private jobPostListService: JobPostListService,
 		private translate: TranslateService,
 		private toastService: ToastService,
+		private getFieldTranslation: getFieldTranslationPipe,
 	) {}
 
 	ngOnInit(): void {
 		this.form.addControl('jobRequisitionType', this.inputsGenerator.generateFormControl(this.jobRequisitionType));
 		this.form.addControl('posts', this.postsFormGroup);
+		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
 			this.queryParams = this.activatedRoute.snapshot.queryParams;
 			this.selectedOrgStructId = this.queryParams?.org;
@@ -109,7 +112,6 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 		});
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.initRoles();
-		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 	}
 
 	checkPermissions(): void {
@@ -157,8 +159,8 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 						orgStructure => {
 							this.currentOrgStructureOption = {
 								id: -1,
-								key: orgStructure._id,
-								value: orgStructure.name,
+								key: orgStructure?._id,
+								value: this.getFieldTranslation.transform(orgStructure),
 							};
 							this.initUserOrgStructuresDropdown();
 						},
@@ -174,7 +176,7 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 	}
 
 	reset(): void {
-		if (!this.filtersV2Service.checkEmptyRoutes()) {
+		if (!this.filtersV2Service.checkIsRouteHasQueryParams()) {
 			this.loadPosts();
 		}
 	}
@@ -209,7 +211,7 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 				return {
 					id: index,
 					key: value._id,
-					value: value.name,
+					value: this.getFieldTranslation.transform(value),
 				};
 			}),
 			value: this.selectedOrgStructId || null,

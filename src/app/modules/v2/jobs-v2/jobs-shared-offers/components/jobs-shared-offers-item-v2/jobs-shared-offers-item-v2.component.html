@@ -11,7 +11,7 @@
 								<hyr-button
 									label="talent_acquisition.reject"
 									(clicked)="openRejectModal(sharedOffersItem)"
-									type="btn-pink-light"
+									type="btn-secondary"
 									[disabled]="isLoading"
 								>
 								</hyr-button>
@@ -20,7 +20,6 @@
 								<hyr-button
 									label="talent_acquisition.accept"
 									(clicked)="openAcceptOfferModal(sharedOffersItem)"
-									type="btn-green-light"
 									[disabled]="isLoading || isRequiredApproveOfferFieldsLoading"
 								>
 								</hyr-button>
@@ -111,7 +110,7 @@
 						<span class="font-weight-bolder text-heading mb-2">
 							{{ 'talent_acquisition.org_structure' | translate }}</span
 						>
-						<span class="text-color">{{ sharedOffersItem?.org_structure }}</span>
+						<span class="text-color">{{ sharedOffersItem?.org_structure | getFieldTranslation }}</span>
 					</div>
 
 					<div

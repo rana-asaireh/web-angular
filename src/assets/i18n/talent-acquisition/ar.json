@@ -1,5 +1,8 @@
 {
     "talent_acquisition": {
+        "other_item":"عنصر آخر",
+        "approve_date" : "تاريخ الموافقة",
+        "reject_date" : "تاريخ الرفض",
         "accept_invitation": "قبول الدعوة",
         "invitation_accepted" : "تم قبول الدعوة",
         "invitation_expired" : "انتهت صلاحية الدعوة",
@@ -637,7 +640,6 @@
         "date_from": "التاريخ من",
         "date_to": "التاريح الى",
         "accepted": "تم القبول",
-        "view_cv": "مشاهدة ملف السيرة الذاتية",
         "view_profile": "مشاهدة الملف الشخصي",
         "stage_name_moved_to_offer_date":  "تاريخ النقل الى مرحلة {{stageName}}",
         "moved_to_profile_date": " الوقت الذي تم فيه الانتقال الى مرحلة موافقة الملفات الشخصية ",
