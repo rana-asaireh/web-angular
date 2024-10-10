@@ -45,7 +45,6 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { Observable, map } from 'rxjs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { ActivatedRoute } from '@angular/router';
-import { LANGUAGE } from '@shared/constants/website-settings';
 import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 
 @Component({
@@ -70,8 +69,6 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 	@ViewChild('interviewDateTimePopup') interviewDateTimePopup: any;
 	selectedInterview: InterviewGETModel | null = null;
 	dateTimeDetailsForInterviewModalReference: any;
-	LANGUAGE = LANGUAGE;
-
 	RESCHEDULE_INTERVIEW_STATUS = RESCHEDULE_INTERVIEW_STATUS;
 	isLoading = false;
 	interviewEndTime!: Date;

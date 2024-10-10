@@ -88,7 +88,7 @@ export class ExtraFieldsListComponent implements OnInit {
 
 	onDeleteRestore(extraField: ExtraField): void {
 		const deleted = !!extraField.deleted;
-		const name = this.getFieldTranslation.transform(extraField);
+		const name = this.getFieldTranslation.transform(extraField, 'label');
 		const modal = this.modalService.open(ModalComponent, { centered: true });
 
 		if (deleted) {
