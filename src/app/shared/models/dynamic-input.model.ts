@@ -9,7 +9,6 @@ import { FormArray } from '@angular/forms';
 import { formInputSize } from './form-input.model';
 import { TemplateRef } from '@angular/core';
 import { Translation } from './translations.model';
-import { TranslationsFaceToFace } from './job-post.model';
 
 export interface DynamicInput {
 	_id?: string;
@@ -36,7 +35,7 @@ export interface DynamicInput {
 	multiple?: boolean;
 	deleted?: boolean;
 	dependency?: Dependency[];
-	translations?: TranslationsFaceToFace;
+	translations?: Translation;
 	keyReference?: number;
 	isHidden?: boolean;
 	isHiddenByCompoField?: boolean;

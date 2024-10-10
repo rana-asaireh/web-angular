@@ -464,7 +464,7 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 						return {
 							...field.input,
 							key: field.input._id || '',
-							label: this.getFieldTranslation.transform(field.input, 'name', 'label'),
+							label: this.getFieldTranslation.transform(field.input, 'label'),
 						};
 					});
 				}),

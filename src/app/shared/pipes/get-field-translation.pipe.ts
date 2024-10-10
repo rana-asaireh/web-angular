@@ -11,7 +11,7 @@ export class getFieldTranslationPipe implements PipeTransform {
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 	}
 
-	transform(field: any, translationsKey = 'name', mainKey = 'name'): string {
-		return field?.translations?.[this.currentUserLanguage]?.[translationsKey] || field?.[mainKey] || '';
+	transform(field: any, key = 'name'): string {
+		return field?.translations?.[this.currentUserLanguage]?.[key] || field?.[key] || '';
 	}
 }
