@@ -1189,11 +1189,8 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		this.finishAddingBasicDetailsControls = true;
 		this.loadLookups();
 		this.loadWebsiteSettings();
-		console.log(this.websiteSettings.job_post_visibility);
 	}
 	loadWebsiteSettings(): any {
-		console.log('yazan');
-		console.log(this.form.controls.visibleToJobseeker);
 		const websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.hideSalaryScale = websiteSettings.hide_salary_scale;
 		this.filterByOrg = websiteSettings.filter_by_org;
@@ -1203,7 +1200,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		this.job_post_visibility = websiteSettings.job_post_visibility;
 		this.form.controls.numberOfVacancies?.patchValue(websiteSettings.number_of_vacancies);
 		this.inviewsApiLink = websiteSettings?.inviews_settings?.required_fields?.api_link;
-		console.log(websiteSettings);
 		websiteSettings.enable_contract_type &&
 		!this.extraDetailsFields.some((item: any) => {
 			return item.key === 'contract_type';

@@ -1323,7 +1323,6 @@ export class SettingsFormComponent implements OnInit {
 		this.language = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.initializeForm();
 		this.getWebsiteSettings();
-		console.log(this.visibleToJobseekerField);
 	}
 
 	initializeForm(): void {
@@ -1869,7 +1868,6 @@ export class SettingsFormComponent implements OnInit {
 	}
 
 	formSubmitted(): void {
-		console.log(this.formGroup.value.job_post_visibility);
 		this.formGroup.markAllAsTouched();
 		scrollToFirstInvalidControl();
 		if (this.formGroup.valid && this.isMeetingFormValid) {
