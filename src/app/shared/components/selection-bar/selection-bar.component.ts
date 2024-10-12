@@ -15,7 +15,7 @@ import { Stage } from '@shared/models/stages.model';
 	styleUrls: ['./selection-bar.component.scss'],
 })
 export class SelectionBarComponent implements OnInit, OnChanges {
-	@Input() selectedItems: string[] = [];
+	@Input() numberOfSelectedItems = 0;
 	@Input() totalPages = 0;
 	@Input() actions: SelectionAction[] = [];
 	@Input() showSelectFirstPage = true;
@@ -65,25 +65,27 @@ export class SelectionBarComponent implements OnInit, OnChanges {
 			action =>
 				this.currentUserService.isSuperAdmin() ||
 				this.currentUserService.isSiteEmployer() ||
-				(action?.roles?.length && action.roles.every(role => this.currentUserService.hasFixedRole(role))),
+				(action?.roles?.length && action.roles.every(role => this.currentUserService.hasFixedRole(role))) ||
+				(action?.permissions?.length &&
+					action.permissions.every(permission => this.currentUserService.hasPermission(permission))),
 		);
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
 		const activeStagePreviousValue = changes?.activeStage?.previousValue;
-		if (changes?.selectedItems?.currentValue) {
+		if (changes?.numberOfSelectedItems?.currentValue) {
 			this.updateSelectionCounter();
 		}
 		if (
 			(activeStagePreviousValue && activeStagePreviousValue._id !== this.activeStage._id) ||
-			(this.selectFirstPage.value && !this.selectedItems.length)
+			(this.selectFirstPage.value && !this.numberOfSelectedItems)
 		) {
 			this.resetView();
 		}
 	}
 
 	updateSelectionCounter(): void {
-		this.selectedCount = this.selectedItems.length;
+		this.selectedCount = this.numberOfSelectedItems;
 		if (!this.selectedCount) {
 			this.selectFirstPage.label = 'man_power_plan.select_first_page';
 		}
@@ -110,7 +112,7 @@ export class SelectionBarComponent implements OnInit, OnChanges {
 		this.form?.controls?.selectAllPagesInput?.setValue(false);
 		this.selectFirstPage.value = false;
 		this.selectFirstPage.label = 'man_power_plan.select_first_page';
-		this.selectedItems = [];
+		this.numberOfSelectedItems = 0;
 		this.allSelected = false;
 		this.resetValues.emit();
 	}

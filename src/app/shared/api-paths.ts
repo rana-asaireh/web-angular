@@ -492,6 +492,8 @@ export const apiPaths = {
 			updateFolder: `${environment.apiPath}/folders/{id}`,
 			addToFolder: `${environment.apiPath}/folders/{id}/jobseekers`,
 			inviteCandidateToApply: `${environment.apiPath}/job-seeker/{job_seeker_id}/invite-to/{job_post_id}`,
+			inviteCandidatesToApply: `${environment.apiPath}/jobseekers/bulk-invite-to/{jobPostId}`,
+			bulkShortlistCandidates: `${environment.apiPath}/candidate-search/bulk-apply`,
 			removeFromFolder: `${environment.apiPath}/folders/{id}/jobseekers/{jobseekerId}`,
 			applicantsList: `${environment.apiPath}/job-applications`,
 			shortlistCandidate: `${environment.apiPath}/job-applications/{id}/shortlist`,

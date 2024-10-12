@@ -1,5 +1,8 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
+import { FormGroup } from '@angular/forms';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { JobSeeker } from '@shared/models/applicant';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Component({
@@ -7,13 +10,17 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 	templateUrl: './suggested-candidate-card.component.html',
 	styleUrls: ['./suggested-candidate-card.component.scss'],
 })
-export class SuggestedCandidateCardComponent implements OnInit {
+export class SuggestedCandidateCardComponent implements OnInit, OnChanges {
 	@Input() profile!: JobSeeker;
 	@Input() hideStatus = false;
 	@Input() score: number | undefined;
 	@Input() showScore = false;
 	@Input() websiteSettings!: WebsiteSettings;
 	@Input() currentLang!: string;
+	@Input() formGroup = new FormGroup({});
+	@Input() allCandidatesIds: string[] = [];
+	@Input() allSelected = false;
+	@Output() selectCandidateCheckboxUpdated = new EventEmitter();
 	@Output() tagsAdded = new EventEmitter<any>();
 	@Output() removedFromFolder = new EventEmitter<any>();
 	@Output() movedToInternalDatabase = new EventEmitter<any>();
@@ -36,6 +43,17 @@ export class SuggestedCandidateCardComponent implements OnInit {
 		'remove_candidate_from_blacklist',
 	];
 	defaultCurrency?: string;
+	selectCandidate: DynamicInput = {
+		key: 'selectedCandidatesIds',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		answer: [],
+		label: '',
+		options: [],
+		config: {
+			hideTopLabel: true,
+		},
+	};
+
 	generateApplicantObject(
 		profile: JobSeeker,
 	): {
@@ -49,7 +67,29 @@ export class SuggestedCandidateCardComponent implements OnInit {
 	}
 
 	ngOnInit(): void {
+		this.assignValueToCheckbox();
 		this.applicant = this.generateApplicantObject(this.profile);
 		this.defaultCurrency = this.profile?.preferred_currency?.abbreviation || this.websiteSettings?.default_currency;
+	}
+
+	ngOnChanges(changes: SimpleChanges): void {
+		// fill or clear checkboxes depending on page select checkbox
+		if (changes?.allSelected) {
+			this.selectCandidate.answer = this.allSelected ? this.allCandidatesIds : [];
+			this.selectCandidate = { ...this.selectCandidate };
+		}
+	}
+
+	assignValueToCheckbox(): void {
+		this.selectCandidate = {
+			key: 'selectedCandidatesIds',
+			type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+			answer: [],
+			label: '',
+			options: [{ option: this.profile._id, _id: this.profile._id, label: ' ' }],
+			config: {
+				hideTopLabel: true,
+			},
+		};
 	}
 }

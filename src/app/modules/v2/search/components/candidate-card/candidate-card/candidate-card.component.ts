@@ -1,6 +1,5 @@
 import { WorkExperience } from '@shared/models/work-experience.model';
-import { Component, Input, OnInit, Output, EventEmitter } from '@angular/core';
-import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
+import { Component, Input, OnInit, Output, EventEmitter, OnChanges, SimpleChanges } from '@angular/core';
 import { JobSeeker } from '@shared/models/applicant';
 import { FilesService } from '@shared/services/files.service';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
@@ -17,31 +16,31 @@ import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TagsService } from '@v2/profile-v2/services/tags.service';
 import { Tag } from '@shared/models/tag.model';
+import { FormGroup } from '@angular/forms';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-candidate-card',
 	templateUrl: './candidate-card.component.html',
 	styleUrls: ['./candidate-card.component.scss'],
 })
-export class CandidateCardComponent implements OnInit {
+export class CandidateCardComponent implements OnInit, OnChanges {
 	@Input() profile!: JobSeeker;
 	@Input() hideStatus = false;
 	@Input() score: number | undefined;
 	@Input() showScore = false;
 	@Input() websiteSettings!: WebsiteSettings;
 	@Input() isConvertedMonthlySalaryShown = false;
+	@Input() formGroup = new FormGroup({});
+	@Input() allCandidatesIds: string[] = [];
+	@Input() allSelected = false;
 	@Output() removedFromFolder = new EventEmitter<any>();
+	@Output() selectCandidateCheckboxUpdated = new EventEmitter();
 	currency = '';
 	applicantObject!: any;
 	currentExperience: WorkExperience | undefined;
-	selectApplicant = new Checkbox({
-		key: 'selectApplicant',
-		label: '',
-		value: false,
-		config: {
-			hideTopLabel: true,
-		},
-	});
+
 	actions = [
 		'rate_applicant',
 		'add_to_folder',
@@ -64,6 +63,17 @@ export class CandidateCardComponent implements OnInit {
 	currentLang!: string;
 	defaultCurrency = '';
 	canViewInternalDatabaseDetails = false;
+	selectCandidate: DynamicInput = {
+		key: 'selectedCandidatesIds',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		answer: [],
+		label: '',
+		options: [],
+		config: {
+			hideTopLabel: true,
+		},
+	};
+
 	constructor(
 		private filesService: FilesService,
 		private sanitizer: DomSanitizer,
@@ -76,6 +86,7 @@ export class CandidateCardComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
+		this.assignValueToCheckbox();
 		this.currentLang = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.currentExperience =
 			this.profile?.work_experiences?.find((item: any) => item.default) ??
@@ -105,10 +116,31 @@ export class CandidateCardComponent implements OnInit {
 		}
 	}
 
+	ngOnChanges(changes: SimpleChanges): void {
+		// fill or clear checkboxes depending on page select checkbox
+		if (changes?.allSelected) {
+			this.selectCandidate.answer = this.allSelected ? this.allCandidatesIds : [];
+			this.selectCandidate = { ...this.selectCandidate };
+		}
+	}
+
 	generateApplicantObject(profile: JobSeeker): any {
 		return {
 			_id: profile?._id,
 			jobseeker: profile,
+		};
+	}
+
+	assignValueToCheckbox(): void {
+		this.selectCandidate = {
+			key: 'selectedCandidatesIds',
+			type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+			answer: [],
+			label: '',
+			options: [{ option: this.profile._id, _id: this.profile._id, label: ' ' }],
+			config: {
+				hideTopLabel: true,
+			},
 		};
 	}
 

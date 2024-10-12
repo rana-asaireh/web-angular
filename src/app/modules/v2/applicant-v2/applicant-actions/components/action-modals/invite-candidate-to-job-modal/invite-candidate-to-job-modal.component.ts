@@ -9,6 +9,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
+import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
 	selector: 'hyr-invite-candidate-to-job-modal',
@@ -17,6 +18,7 @@ import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pip
 })
 export class InviteCandidateToJobModalComponent implements OnInit {
 	@Input() currentJobPost?: string;
+	@Input() isBulkAction = false;
 	@Output() invitedToJob = new EventEmitter<any>();
 	@Output() closeModal = new EventEmitter<any>();
 	currentUserLanguage = '';
@@ -41,10 +43,15 @@ export class InviteCandidateToJobModalComponent implements OnInit {
 		private translateService: TranslateService,
 		private currentUserService: CurrentUserService,
 		private getFieldTranslation: getFieldTranslationPipe,
+		private modalService: NgbActiveModal,
 	) {}
 
 	ngOnInit(): void {
+		this.modalSchema.title = `candidate_search.${
+			this.isBulkAction ? `invite_candidates_to_apply` : `invite_candidate_to_apply`
+		}`;
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
+
 		this.formGroup.addControl('jobsList', this.inputsGenerator.generateFormControl(this.jobsList));
 		this.getJobsList();
 	}
@@ -67,7 +74,14 @@ export class InviteCandidateToJobModalComponent implements OnInit {
 
 	inviteCandidate(): void {
 		// emit id of selected job
-		this.invitedToJob.emit(this.formGroup.value?.jobsList);
+
+		this.formGroup.markAllAsTouched();
+		if (this.formGroup.valid) {
+			const jobListValue = this.formGroup.value?.jobsList;
+			this.isBulkAction
+				? this.modalService.close(jobListValue)
+				: this.invitedToJob.emit(this.formGroup.value?.jobsList);
+		}
 	}
 
 	formatDropdownItemLabel(job: JobPostGETModel): string {

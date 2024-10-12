@@ -8,6 +8,7 @@ import { JobPostGETModel } from '@shared/models/job-post.model';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
+import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
 	selector: 'hyr-apply-to-job-modal',
@@ -17,6 +18,7 @@ import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pip
 export class ApplyToJobModalComponent implements OnInit {
 	@Input() currentJobPost?: string;
 	@Input() userId? = '';
+	@Input() isBulkAction = false;
 	@Input() isLoading = false;
 	@Output() appliedToJob = new EventEmitter<any>();
 	@Output() closeModal = new EventEmitter<any>();
@@ -43,10 +45,13 @@ export class ApplyToJobModalComponent implements OnInit {
 		private candidateSearchService: CandidateSearchService,
 		private translateService: TranslateService,
 		private getFieldTranslation: getFieldTranslationPipe,
+		private modalService: NgbActiveModal,
 	) {}
 
 	ngOnInit(): void {
 		this.formGroup.addControl('jobsList', this.inputsGenerator.generateFormControl(this.jobsList));
+		this.userId = this.isBulkAction ? '' : this.userId;
+
 		this.getJobsList();
 	}
 
@@ -68,7 +73,11 @@ export class ApplyToJobModalComponent implements OnInit {
 
 	applyToJob(): void {
 		// emit id of selected job
-		this.appliedToJob.emit(this.formGroup.value?.jobsList);
+		this.formGroup.markAllAsTouched();
+		if (this.formGroup.valid) {
+			const jobListValue = this.formGroup.value?.jobsList;
+			this.isBulkAction ? this.modalService.close(jobListValue) : this.appliedToJob.emit(jobListValue);
+		}
 	}
 
 	formatDropdownItemLabel(job: JobPostGETModel): string {

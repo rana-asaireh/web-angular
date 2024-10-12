@@ -17,7 +17,7 @@ import { getInterviewPayloadSlots } from '@shared/utilities/interview-utils';
 import { dateToTimeZoneUTC } from '@shared/utilities/dates';
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
-import { APPLICANT_ACTIONS_KEYS, FIXED_ROLES } from '@shared/constants/roles';
+import { ADMIN_ROLES, APPLICANT_ACTIONS_KEYS, FIXED_ROLES } from '@shared/constants/roles';
 import { BULK_FEEDBACK_SELECTION_CRITERIA, JOB_POST_GENERAL } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES, DEFAULT_LIST_LIMIT } from '@shared/constants/inputs';
 import {
@@ -73,6 +73,7 @@ export class StagesV2Component implements OnInit, OnDestroy {
 	jobDetails!: JobPost;
 	jobRecruiters: Admin[] = [];
 	formGroup: FormGroup = new FormGroup({});
+	canApplyCandidateToJob = false;
 	defaultStage = {
 		_id: '',
 		name: APPLICATION_STAGES.APPLICATION,
@@ -123,7 +124,6 @@ export class StagesV2Component implements OnInit, OnDestroy {
 	isLoading = false;
 	selectedAll = false;
 	interviewStage = false;
-	selectionActions: SelectionAction[] = [];
 	selectionBarInfo: { stage_id?: string; job_post?: string } = {};
 	searchData!: ElasticResponse;
 	selectedStageInUrl = '';
@@ -137,6 +137,13 @@ export class StagesV2Component implements OnInit, OnDestroy {
 	searchInputValue = '';
 	socketSubscription!: Subscription;
 	isShowQuestionnairesFilters = false;
+	bulkCandidateInvitation: SelectionAction = {
+		key: BULK_ACTIONS.INVITE_CANDIDATES,
+		label: 'talent_acquisition.send_invie_to_selected',
+		roles: [FIXED_ROLES.recruiter.key],
+		permissions: [ADMIN_ROLES.JOB_APPLICATION_APPLY_APPLICANT],
+	};
+	selectionActions = [this.bulkCandidateInvitation];
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -172,6 +179,10 @@ export class StagesV2Component implements OnInit, OnDestroy {
 		this.initializeUpdateJobDetailsListener();
 		this.lang = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		this.canApplyCandidateToJob = this.websiteSettings.can_apply_candidate_to_job;
+		this.bulkCandidateInvitation.label = this.canApplyCandidateToJob
+			? 'talent_acquisition.bulk_shortlist'
+			: 'talent_acquisition.send_invie_to_selected';
 	}
 
 	getJobDetails(jobId: string): void {
@@ -254,7 +265,7 @@ export class StagesV2Component implements OnInit, OnDestroy {
 		this.stageUpdated = true;
 		this.selectedApplicantsIds = [];
 		this.selectedApplicantsIdsForBulkInterview = [];
-		this.selectionActions = [];
+		this.selectionActions = [this.bulkCandidateInvitation];
 		this.activeStage = stage;
 		this.selectionBarInfo = { stage_id: stage._id, job_post: this.jobId };
 
@@ -535,15 +546,28 @@ export class StagesV2Component implements OnInit, OnDestroy {
 	selectionActionSubmit(event: { action: string; data: any }): void {
 		const numberOfInterviewees = this.numberOfApplicationWithActiveInterview(this.selectedApplicantsIds);
 		const allowedSelectedIds = this.selectedApplicantsIds.length - numberOfInterviewees;
-		if (event.action === BULK_ACTIONS.INTERVIEW) {
-			if (!allowedSelectedIds) {
-				this.toastService.show('talent_acquisition.cant_bulk_interview_msg', {
-					classname: 'bg-danger text-light',
-				});
-				return;
-			}
-			this.openBulkInterview(allowedSelectedIds);
+		switch (event.action) {
+			case BULK_ACTIONS.INTERVIEW:
+				if (!allowedSelectedIds) {
+					this.toastService.show('talent_acquisition.cant_bulk_interview_msg', {
+						classname: 'bg-danger text-light',
+					});
+					return;
+				}
+				this.openBulkInterview(allowedSelectedIds);
+				break;
+			case BULK_ACTIONS.INVITE_CANDIDATES:
+				this.openBulkInviteCandidates();
+				break;
 		}
+	}
+
+	openBulkInviteCandidates(): void {
+		this.talentAcquisitionService.openBulkInviteCandidates({
+			currentJobId: this.jobId,
+			canApplyCandidatesToJob: this.canApplyCandidateToJob,
+			selectedJobseekersIds: this.selectedApplicantsIds,
+		});
 	}
 
 	openBulkInterview(allowedSelectedIds: number): void {

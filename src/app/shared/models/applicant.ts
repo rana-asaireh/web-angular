@@ -300,6 +300,7 @@ export interface SelectionAction {
 	key: string;
 	label: string;
 	roles: string[];
+	permissions?: string[];
 	showConfirmationDialog?: boolean;
 	showRejectDialog?: boolean;
 	confirmationLabel?: string;

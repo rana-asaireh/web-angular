@@ -1,5 +1,5 @@
-<div class="d-flex align-items-center light-shadow primary-radius gap-1 w-100 w-lg-auto">
-	<div class="d-flex flex-wrap flex-lg-nowrap gap-2 w-auto text-color">
+<div class="d-flex align-items-center light-shadow primary-radius gap-1 w-100 w-lg-auto flex-wrap">
+	<div class="d-flex flex-wrap flex-lg-nowrap gap-2 w-auto text-color col-12 col-lg-auto px-0">
 		<div class="d-flex flex-wrap w-100 w-lg-auto">
 			<hyr-form-input
 				class="mr-1"
@@ -10,8 +10,8 @@
 				[ngbTooltip]="'man_power_plan.select_first_page_tooltip' | translate"
 			>
 			</hyr-form-input>
-			<span class="font-weight-bold" *ngIf="!allSelected && (selectFirstPage.value || selectedItems.length)">
-				({{ selectedItems?.length || selectedCount }})</span
+			<span class="font-weight-bold" *ngIf="!allSelected && (selectFirstPage.value || numberOfSelectedItems)">
+				({{ numberOfSelectedItems || selectedCount }})</span
 			>
 		</div>
 		<div class="d-flex flex-wrap w-100 w-lg-auto row-gap-1">
@@ -33,12 +33,13 @@
 		</div>
 	</div>
 	<div
-		class="d-flex p-0 flex-wrap"
-		*ngIf="allSelected || (selectedCount && selectFirstPage.value) || selectedItems?.length"
+		class="d-flex flex-column flex-lg-row gap-1 p-0 flex-wrap col-12 col-lg-auto p-0"
+		*ngIf="allSelected || (selectedCount && selectFirstPage.value) || numberOfSelectedItems"
 	>
 		<hyr-button
 			*ngFor="let action of actions"
-			classes="btn-outline-primary btn-sm mx-1"
+			class="col-12 col-lg-auto px-0"
+			[block]="true"
 			[label]="action.label"
 			(clicked)="performAction(action)"
 		></hyr-button>

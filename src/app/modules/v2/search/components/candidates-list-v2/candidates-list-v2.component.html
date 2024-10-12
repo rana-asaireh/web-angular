@@ -10,7 +10,7 @@
 			[searchSchema]="candidateSearchSchema"
 			[websiteSettings]="websiteSettings"
 			[isCandidateSearch]="true"
-			(resetSearch)="resetSearch.emit()"
+			(resetSearch)="resetFilter()"
 		>
 			<ng-template #item>
 				<hyr-button
@@ -35,6 +35,17 @@
 				<span class="py-2">{{ candidates.totalDocs }}</span>
 			</div>
 		</div>
+		<hyr-selection-bar
+			class="mb-4"
+			[form]="formGroup"
+			[showSelectFirstPage]="(candidates?.docs?.length || 0) > 0"
+			[showSelectAllPages]="(candidates?.totalPages || 1) > 1"
+			[numberOfSelectedItems]="numberOfSelectedCandidates"
+			[actions]="selectionActions"
+			(selectCurrentPage)="onSelectPage({ event: $event, isSelectAllPagesEvent: false })"
+			(selectAllPages)="onSelectPage({ event: $event, isSelectAllPagesEvent: true })"
+			(actionSubmit)="selectionActionSubmit()"
+		></hyr-selection-bar>
 	</div>
 
 	<hyr-spinner class="mt-3" *ngIf="isLoading"></hyr-spinner>
@@ -63,8 +74,12 @@
 					<hyr-candidate-card
 						*ngFor="let candidate of candidates?.docs"
 						[profile]="candidate"
+						[formGroup]="formGroup"
 						[websiteSettings]="websiteSettings"
+						[allCandidatesIds]="allCandidatesIds"
+						[allSelected]="pageSelected"
 						[isConvertedMonthlySalaryShown]="isConvertedMonthlySalaryShown"
+						(selectCandidateCheckboxUpdated)="updateNumberOfCandidates()"
 					></hyr-candidate-card>
 				</div>
 
