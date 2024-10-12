@@ -1128,6 +1128,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	filteredHiringManagers: { [param: string]: string } = {};
 	enableVisibiltyBoxOrgStructureUnits = false;
 	contratJobTypeId = '';
+	job_post_visibility = '';
 	isNomineeShown = true;
 	isSuperAdmin = false;
 	isSiteEmployer = false;
@@ -1188,16 +1189,21 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		this.finishAddingBasicDetailsControls = true;
 		this.loadLookups();
 		this.loadWebsiteSettings();
+		console.log(this.websiteSettings.job_post_visibility);
 	}
 	loadWebsiteSettings(): any {
+		console.log('yazan');
+		console.log(this.form.controls.visibleToJobseeker);
 		const websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.hideSalaryScale = websiteSettings.hide_salary_scale;
 		this.filterByOrg = websiteSettings.filter_by_org;
 		this.targetedOrgStructureEnabled = websiteSettings.targeted_org_structure_enabled;
 		this.stageTemplatesEnabled = websiteSettings.stage_templates_enabled;
 		this.enableVisibiltyBoxOrgStructureUnits = websiteSettings.show_org_structure_unit;
+		this.job_post_visibility = websiteSettings.job_post_visibility;
 		this.form.controls.numberOfVacancies?.patchValue(websiteSettings.number_of_vacancies);
 		this.inviewsApiLink = websiteSettings?.inviews_settings?.required_fields?.api_link;
+		console.log(websiteSettings);
 		websiteSettings.enable_contract_type &&
 		!this.extraDetailsFields.some((item: any) => {
 			return item.key === 'contract_type';
@@ -1677,6 +1683,13 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		if (this.form.controls.internalHiring) {
 			this.form.controls.internalHiring.patchValue(this.formInitialValue?.internalHiring || 'both');
 		}
+		if (this.form.controls.visibleToJobseeker) {
+			if (this.websiteSettings?.job_post_visibility !== 'neither') {
+				this.form.controls.visibleToJobseeker.patchValue(
+					this.websiteSettings?.job_post_visibility === 'Yes' ? true : false,
+				);
+			}
+		}
 		if (changes?.formInitialValue?.currentValue?.jobseeker_registration_form) {
 			this.registrationFormsData = [...this.formInitialValue?.jobseeker_registration_form];
 			this.formInitialValue.jobseeker_registration_form = (this.formInitialValue
@@ -1774,7 +1787,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			if (!this.jobPost?.extra_details?.targeted_date_internal_hiring) {
 				this.formInitialValue = { ...this.formInitialValue, convertToBePublicDate: null };
 			}
-
 			[...this.jobPostFieldService.dropdownFields, ...this.jobPostFieldService.tagsFields].forEach(fieldName => {
 				const fieldObject = this.getExtraDetailsFieldSchema(fieldName);
 				if (fieldObject) {

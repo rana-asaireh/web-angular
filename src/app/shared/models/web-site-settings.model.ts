@@ -152,6 +152,7 @@ export interface WebsiteSettings {
 	webex_settings: ActiveService;
 	switch_to_cloudflare_recaptcha: boolean;
 	translations: WebsiteSettingsTranslationsFields;
+	job_post_visibility: string;
 }
 
 export type WebsiteSettingsTranslationsFields = {
