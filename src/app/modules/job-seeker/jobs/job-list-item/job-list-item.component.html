@@ -62,21 +62,6 @@
 						<hyr-date [date]="jobPost?.publishing_date" formatType="date"></hyr-date>
 					</span>
 
-					<!-- <span
-						class="fs-14"
-						[ngClass]="isStartDateBiggerThanTodayDate ? 'text-warning' : 'text-color'"
-						*ngIf="canSeeStartDate && jobPost?.extra_details?.start_date"
-					>
-						<ng-container *ngIf="isStartDateBiggerThanTodayDate; else startedOn">
-							{{ 'job_seeker.starts_on' | translate }}
-						</ng-container>
-						<ng-template #startedOn>
-							{{ 'job_seeker.started_on' | translate }}
-						</ng-template>
-
-						<hyr-date [date]="jobPost?.extra_details?.start_date" formatType="date"></hyr-date>
-					</span> -->
-
 					<span class="fs-14 text-color mt-1" *ngIf="jobPost?.extra_details?.expiry_date">
 						{{ 'job_seeker.closes_on' | translate }}
 						<hyr-date [date]="jobPost?.extra_details?.expiry_date" formatType="date"></hyr-date>
@@ -86,7 +71,7 @@
 					<div class="fs-14 text-color opacity-50" *ngIf="jobPost.publishing_date">
 						{{ jobPost.publishing_date | remainingTime }}
 					</div>
-					<ng-container *ngIf="WebsiteSettings?.matching_score_enabled && (score || score === 0)">
+					<ng-container *ngIf="websiteSettings?.matching_score_enabled && (score || score === 0)">
 						<hyr-circle-progress-bar
 							class="mt-3"
 							textColor="text-black"

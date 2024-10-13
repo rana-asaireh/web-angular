@@ -18,7 +18,7 @@ export class JobListItemComponent implements OnInit {
 	@Input() jobPost!: JobPostGETModel;
 	@Input() isApplied = false;
 	@Input() score: number | undefined;
-	@Input() WebsiteSettings!: WebsiteSettings;
+	@Input() websiteSettings!: WebsiteSettings;
 	isAllShareOptionsOff = false;
 	isOrgStructureUnitsVisible = false;
 	canSeeStartDate = false;
@@ -52,14 +52,14 @@ export class JobListItemComponent implements OnInit {
 		const extraFields = this.jobPost?.extra_details;
 		if (extraFields.expected_monthly_salary_from && extraFields.expected_monthly_salary_to) {
 			this.monthlySalaryRange = `
-			 ${this.jobPost?.extra_details?.expected_monthly_salary_from} -
-			 ${this.jobPost?.extra_details?.expected_monthly_salary_to}`;
+			 ${extraFields?.expected_monthly_salary_from} -
+			 ${extraFields?.expected_monthly_salary_to}`;
 		}
 
 		if (extraFields.converted_expected_monthly_salary_from && extraFields.converted_expected_monthly_salary_to) {
-			this.convertedMonthlySalaryRange = this.jobPost?.extra_details?.converted_expected_monthly_salary_from
-				? `${this.jobPost?.extra_details?.converted_expected_monthly_salary_from} -
-				 ${this.jobPost?.extra_details?.converted_expected_monthly_salary_to}`
+			this.convertedMonthlySalaryRange = extraFields?.converted_expected_monthly_salary_from
+				? `${extraFields?.converted_expected_monthly_salary_from} -
+				 ${extraFields?.converted_expected_monthly_salary_to}`
 				: '';
 		}
 	}

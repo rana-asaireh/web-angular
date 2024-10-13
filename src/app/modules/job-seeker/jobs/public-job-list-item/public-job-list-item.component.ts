@@ -9,6 +9,7 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { take } from 'rxjs';
 import { ThemeService } from 'src/app/modules/admin/settings/theme/theme.service';
 import { JobSeekerJobsService } from '../job-seeker-jobs.service';
+import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 
 @Component({
 	selector: 'hyr-public-job-list-item',
@@ -18,15 +19,16 @@ import { JobSeekerJobsService } from '../job-seeker-jobs.service';
 export class PublicJobListItemComponent implements OnInit {
 	@Input() jobPost!: JobPostGETModel;
 	@Input() score: number | undefined;
-	@Input() WebsiteSettings!: WebsiteSettings;
+	@Input() websiteSettings!: WebsiteSettings;
 	isAllShareOptionsOff = false;
 	isOrgStructureUnitsVisible = false;
-	canSeeStartDate = false;
-	isStartDateBiggerThanTodayDate = true;
 	currentUserLanguage = '';
 	logo: SafeUrl | undefined = undefined;
 	logoError = false;
 	orgStructureUnitsName = '';
+	jobTitle = '';
+	orgStructureName = '';
+	jobCountry = '';
 	publishingDate!: Date | undefined;
 
 	constructor(
@@ -35,21 +37,27 @@ export class PublicJobListItemComponent implements OnInit {
 		private currentUserService: CurrentUserService,
 		private themeService: ThemeService,
 		public jobSeekerJobsService: JobSeekerJobsService,
+		public getFieldTranslation: getFieldTranslationPipe,
 	) {}
 
 	ngOnInit(): void {
-		this.canSeeStartDate = this.currentUserService.isLoggedInAndNotJobSeeker();
 		this.publishingDate = this.jobPost.publishing_date;
-		this.getWebsiteSettings();
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.getLogo();
+		this.initializeJobData();
+	}
+
+	initializeJobData(): void {
+		this.jobTitle =
+			this.jobPost?.translations?.[this.currentUserLanguage]?.title || this.jobPost?.basic_details?.title;
 		this.orgStructureUnitsName = this.jobSeekerJobsService.getOrgStructureUnitsName({ jobPost: this.jobPost });
+		this.orgStructureName = this.getFieldTranslation.transform(this.jobPost.basic_details.org_structure);
+		this.jobCountry = this.jobPost?.extra_details?.job_country?.job_post || '';
 	}
 
 	getWebsiteSettings(): void {
-		const websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.isAllShareOptionsOff = this.websiteSettingsService.isAllSharingOptionsOff();
-		this.isOrgStructureUnitsVisible = websiteSettings.show_org_structure_unit;
+		this.isOrgStructureUnitsVisible = this.websiteSettings.show_org_structure_unit;
 	}
 
 	getLogo(): void {

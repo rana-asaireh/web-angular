@@ -8,6 +8,7 @@ import { getDifferenceInDays, getDifferenceInMS, getHours, getMinutes } from '@s
 export class RemainingTimePipe implements PipeTransform {
 	constructor(private translateService: TranslateService) {}
 
+	//Will return the time in days, on hour and minutes, on hour or minutes
 	transform(field: Date | string): string {
 		const fieldDate = new Date(field);
 		const now = new Date();

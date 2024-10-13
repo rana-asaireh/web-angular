@@ -235,7 +235,6 @@ export class JobSeekerJobsService {
 		const modal = this.modalService.open(SocialButtonsComponent, { size: 'lg' });
 		modal.componentInstance.jobPostId = jobPostId;
 		modal.componentInstance.url = window.location.origin + '/jobs/details/' + jobPostId;
-
 		modal.result.then(() => {}).catch(() => {});
 	}
 
