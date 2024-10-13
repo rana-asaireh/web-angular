@@ -176,57 +176,53 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 	}
 
 	// 0 rejected 1 accepted 2 pending 3 waiting
-	getApplicationOffers(active: boolean = true): void {
+	getApplicationOffers(): void {
 		if (this.applicationId) {
 			this.isOfferApprovedByJobseeker = false;
 			this.isOfferApprovedByApprovers = false;
 			const currentStage = this.editableMode ? this.application.current_stage.stage._id : this.stageToView?._id;
 			if (currentStage) {
 				this.applicationDetailService
-					.getApplicationOffersHistory(this.applicationId, currentStage, active)
+					.getApplicationOffersHistory(this.applicationId, currentStage, this.editableMode)
 					.subscribe((data: HiringOfferModel[]) => {
 						// if the request to get active then fill active offer
-						if (active) {
-							this.activeOffer = data.find((offer: HiringOfferModel) => {
-								return offer.active_offer;
-							});
-							const onsiteInvitationStatus = this.activeOffer?.onsite_invitation?.status;
-							this.hasOnsiteInvitationStatus =
-								this.isOnsiteSignatureInvitationEnabled &&
-								(onsiteInvitationStatus || onsiteInvitationStatus === 0);
+						this.activeOffer = !this.editableMode
+							? data?.[0]
+							: data.find((offer: HiringOfferModel) => {
+									return offer.active_offer;
+							  });
+						const onsiteInvitationStatus = this.activeOffer?.onsite_invitation?.status;
+						this.hasOnsiteInvitationStatus =
+							this.isOnsiteSignatureInvitationEnabled &&
+							(onsiteInvitationStatus || onsiteInvitationStatus === 0);
 
-							// if no active offer then show offer form
-							if (!this.activeOffer) {
-								this.isOffersListShown = false;
+						// if no active offer then show offer form
+						if (!this.activeOffer) {
+							this.isOffersListShown = false;
+						} else {
+							this.isOffersListShown = true;
+							this.activeOffer?.approvers.sort((firstApprover: Approver, secondApprover: Approver) => {
+								return firstApprover.order - secondApprover.order;
+							});
+							const currentStageClone = this.jobPost.stages_clone?.find(
+								(stage: Stage) => stage._id === this.activeOffer.stage,
+							);
+							if (this.activeOffer.approved_by_approvers === 1 || !this.activeOffer.approvers.length) {
+								this.isOfferApprovedByApprovers = true;
+							}
+							if (
+								this.activeOffer.approved_by_jobseeker.approved === 1 ||
+								currentStageClone?.skip_candidate_action
+							) {
+								this.isOfferApprovedByJobseeker = true;
+							}
+							if (this.isOfferApprovedByApprovers && this.isOfferApprovedByJobseeker) {
+								this.offerApproved.emit(true);
 							} else {
-								this.isOffersListShown = true;
-								this.activeOffer?.approvers.sort(
-									(firstApprover: Approver, secondApprover: Approver) => {
-										return firstApprover.order - secondApprover.order;
-									},
-								);
-								const currentStageClone = this.jobPost.stages_clone?.find(
-									(stage: Stage) => stage._id === this.activeOffer.stage,
-								);
-								if (
-									this.activeOffer.approved_by_approvers === 1 ||
-									!this.activeOffer.approvers.length
-								) {
-									this.isOfferApprovedByApprovers = true;
-								}
-								if (
-									this.activeOffer.approved_by_jobseeker.approved === 1 ||
-									currentStageClone?.skip_candidate_action
-								) {
-									this.isOfferApprovedByJobseeker = true;
-								}
-								if (this.isOfferApprovedByApprovers && this.isOfferApprovedByJobseeker) {
-									this.offerApproved.emit(true);
-								} else {
-									this.offerApproved.emit(false);
-								}
+								this.offerApproved.emit(false);
 							}
 						}
+
 						this.loaded = true;
 					});
 			}
@@ -235,7 +231,7 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 
 	offerShared($event: any): void {
 		this.applicationDetailService.shareOfferLetter($event).subscribe((response: { data: any; type: string }) => {
-			this.getApplicationOffers(true);
+			this.getApplicationOffers();
 			if (response.type === JOB_OFFER_LINK_TYPES.SHARE_WITH_APPROVERS && $event.approvers?.length) {
 				this.toastMessage('talent_acquisition.stage_name_shared_with_approver');
 			}
@@ -269,7 +265,7 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 			this.applicationDetailService.updateOfferApprovers($event).subscribe(() => {
 				this.toastMessage('talent_acquisition.stage_name_approvers_updated_successfully'); //
 				if ($event.updatedApproversThroughShareWithCandidateModal) {
-					this.getApplicationOffers(true);
+					this.getApplicationOffers();
 					if (this.activeOffer?.approvers_first && $event.approvers?.length) {
 						this.toastMessage('talent_acquisition.stage_name_shared_with_approver');
 					}
@@ -281,7 +277,7 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 						canUpdateApprovers,
 					});
 				} else {
-					this.getApplicationOffers(true);
+					this.getApplicationOffers();
 				}
 			});
 		} else {
