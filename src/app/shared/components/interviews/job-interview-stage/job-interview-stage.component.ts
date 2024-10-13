@@ -34,7 +34,6 @@ import { INTERVIEW_CHANNEL, INTERVIEW_TIME_TYPE, RESCHEDULE_INTERVIEW_STATUS } f
 import spacetime from 'spacetime';
 import { Admin } from '@shared/models/job-post.model';
 import { getClickableLink } from '@shared/utilities/url';
-
 import { AcceptProfileModalComponent } from '@shared/components/accept-profile-modal/accept-profile-modal.component';
 import { InterviewService } from 'src/app/modules/admin/talent-acquisition/services/interview.service';
 import { TimezonesService } from '@shared/services/timezones/timezones.service';
@@ -45,6 +44,7 @@ import { EXTRA_FIELD_GROUP } from '@shared/constants/extra-fields';
 import { Observable, map } from 'rxjs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { ActivatedRoute } from '@angular/router';
+import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 
 @Component({
 	selector: 'hyr-job-interview-stage',
@@ -68,7 +68,6 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 	@ViewChild('interviewDateTimePopup') interviewDateTimePopup: any;
 	selectedInterview: InterviewGETModel | null = null;
 	dateTimeDetailsForInterviewModalReference: any;
-
 	RESCHEDULE_INTERVIEW_STATUS = RESCHEDULE_INTERVIEW_STATUS;
 	isLoading = false;
 	interviewEndTime!: Date;
@@ -114,6 +113,7 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 		public timeZoneService: TimezonesService,
 		private extraFieldsService: ExtraFieldsService,
 		private activatedRoute: ActivatedRoute,
+		private getFieldTranslation: getFieldTranslationPipe,
 	) {
 		this.localizedDatePipe = new LocalizedDatePipe(translate);
 	}
@@ -464,9 +464,7 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 						return {
 							...field.input,
 							key: field.input._id || '',
-							config: {
-								translationsPrefix: 'fields_list',
-							},
+							label: this.getFieldTranslation.transform(field.input, 'label'),
 						};
 					});
 				}),

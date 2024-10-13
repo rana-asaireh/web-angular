@@ -172,12 +172,23 @@
 				"
 			></hyr-dynamic-input-painter>
 		</div>
-
 		<!--  Label -->
 		<div *ngIf="showLabel && !hideMainFields">
-			<hyr-form-input [form]="formGroup" [input]="inputLabel"></hyr-form-input>
+			<hyr-form-input *ngIf="!showTranslatedLabels" [form]="formGroup" [input]="inputLabel"></hyr-form-input>
+			<div *ngIf="showTranslatedLabels" class="d-flex flex-column gap-2">
+				<hyr-dynamic-input-painter
+					*ngIf="inputLabelEn"
+					[inputData]="inputLabelEn | DynamicInputSchemaFillAnswer: inputData?.translations?.EN?.label || ''"
+					[formGroup]="formGroup"
+				>
+				</hyr-dynamic-input-painter>
+				<hyr-dynamic-input-painter
+					*ngIf="inputLabelAr"
+					[inputData]="inputLabelAr | DynamicInputSchemaFillAnswer: inputData?.translations?.AR?.label || ''"
+					[formGroup]="formGroup"
+				></hyr-dynamic-input-painter>
+			</div>
 		</div>
-
 		<!--  PlaceHolder -->
 		<div
 			*ngIf="

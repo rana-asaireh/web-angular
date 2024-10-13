@@ -9,6 +9,7 @@ import { JOB_POST_GENERAL } from '@shared/constants/general';
 import { INPUT_BUILDER_INPUTS_ICONS } from '@shared/constants/inputs';
 import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
 import { ExtraField, ExtraFieldsList } from '@shared/models/extra-field.model';
+import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { ExtraFieldsServiceInterface } from '@v2/extra-fields-v2/services/extra-fields-interface.service';
 import { Subscription } from 'rxjs';
@@ -24,7 +25,6 @@ export class ExtraFieldsListComponent implements OnInit {
 	@Input() canUpdate = false;
 	@Input() canDelete = false;
 	@Input() showExtraInputs = false;
-	@Input() translationsPrefix?: string;
 	extraFieldsList!: ExtraFieldsList;
 	selectedFilter = FilterStatusOptions.ACTIVE;
 	isLoading = false;
@@ -44,6 +44,7 @@ export class ExtraFieldsListComponent implements OnInit {
 		private router: Router,
 		private route: ActivatedRoute,
 		public paginationService: PaginationService,
+		private getFieldTranslation: getFieldTranslationPipe,
 	) {}
 
 	ngOnInit(): void {
@@ -94,7 +95,7 @@ export class ExtraFieldsListComponent implements OnInit {
 
 	onDeleteRestore(extraField: ExtraField): void {
 		const deleted = !!extraField.deleted;
-		const name = extraField.label;
+		const name = this.getFieldTranslation.transform(extraField, 'label');
 		const modal = this.modalService.open(ModalComponent, { centered: true });
 
 		if (deleted) {
