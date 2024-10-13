@@ -99,6 +99,40 @@
 						>
 							{{ 'settings.offer_settings.total_main_percentage_should_equal_100' | translate }}
 						</h5>
+						<div class="d-flex justify-content-between align-items-center pb-4 border-bottom">
+							<span class="font-weight-bold"
+								>{{ 'settings.offer_settings.benefit' | translate }}
+								{{ index + 1 | trailingZeros: 2 }}</span
+							>
+							<hyr-button
+								type="btn-outline-danger"
+								icon="ri-delete-bin-fill"
+								*ngIf="mainBenefits.controls.length > 0"
+								(clicked)="removeMainBenefit(benefit.value.index, benefitTypeTab)"
+							>
+							</hyr-button>
+						</div>
+
+						<hyr-main-benefit-item-form
+							*ngIf="availableLanguages.length"
+							[mainBenefits]="mainBenefits"
+							[availableLanguages]="availableLanguages"
+							[mainBenefitFormGroup]="
+								benefitsToShowFormGroup(index, SALARY_BENEFITS_TYPES[benefitTypeTab])
+							"
+							(percentageUpdated)="percentageUpdated()"
+							(showSelectBenefitType)="showSelectBenefitType()"
+							(nameUpdated)="nameUpdated()"
+							[amount]="amount"
+							[percentage]="percentage"
+							[formula]="formula"
+							class="py-4"
+							[ngClass]="
+								benefitsToShowFormGroup(index, SALARY_BENEFITS_TYPES[benefitTypeTab]).get('formula')
+									? 'd-flex flex-column no-gutters '
+									: 'row'
+							"
+						></hyr-main-benefit-item-form>
 					</div>
 				</div>
 			</div>

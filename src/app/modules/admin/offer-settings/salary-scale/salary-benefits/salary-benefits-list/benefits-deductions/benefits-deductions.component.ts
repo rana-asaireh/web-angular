@@ -8,7 +8,7 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 	templateUrl: './benefits-deductions.component.html',
 	styleUrls: ['./benefits-deductions.component.scss'],
 })
-export class JobBenefitsComponent implements OnInit, OnChanges {
+export class JobBenefitsAndDeductionSectionComponent implements OnInit, OnChanges {
 	@Input() benefitsList!: Benefit[][];
 	websiteSettings!: WebsiteSettings;
 	isSiteEmployer = false;
@@ -19,11 +19,11 @@ export class JobBenefitsComponent implements OnInit, OnChanges {
 	benifitNotFound = false;
 	benefitTypesArray: string[] = [];
 	selectedTab = SALARY_BENEFITS_TYPES_TABS.ALL;
-	fbenefitsList!: Benefit[][];
+	filterBenefitsList!: Benefit[][];
 
 	ngOnInit(): void {
 		this.benefitTypesArray = Object.values(this.SALARY_BENEFITS_TYPES_LIST);
-		this.fbenefitsList = [...this.benefitsList];
+		this.filterBenefitsList = [...this.benefitsList];
 		this.checkForMessageDisplay();
 	}
 
@@ -35,17 +35,20 @@ export class JobBenefitsComponent implements OnInit, OnChanges {
 
 	selectTab({ tab }: { tab: string }): void {
 		this.selectedTab = tab;
-		this.filter();
+		this.filterJobBenefits();
 		this.checkForMessageDisplay();
 	}
 
-	filter(): void {
-		this.fbenefitsList =
-			this.selectedTab === this.SALARY_BENEFITS_TYPES_LIST.ALL
-				? [...this.benefitsList]
-				: this.benefitsList.filter(
-						jobBenefits => this.SALARY_BENEFITS[jobBenefits[0].type] === this.selectedTab,
-				  );
+	filterJobBenefits(): void {
+		if (this.selectedTab === this.SALARY_BENEFITS_TYPES_LIST.ALL) {
+			this.filterBenefitsList = [...this.benefitsList];
+			this.benifitNotFound = false;
+		} else {
+			this.filterBenefitsList = this.benefitsList.filter(
+				jobBenefits => this.SALARY_BENEFITS?.[jobBenefits[0]?.type] === this.selectedTab,
+			);
+			this.benifitNotFound = this.filterBenefitsList.length === 0;
+		}
 	}
 
 	checkForMessageDisplay(): void {
