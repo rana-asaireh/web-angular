@@ -44,9 +44,7 @@ export class AgencyCandidatesComponent implements OnInit {
 	loadCandidates(): void {
 		this.agencyService.getAgencyCandidates(this.jobInfo?.jobId || '', this.params).subscribe(data => {
 			this.agencyCandidates = data;
-			//this.application_reference_id:this.applicant.application_reference_id
 			this.paginationService.setPagination(this.paginationService.pagination?.page, data.totalDocs, data.limit);
-			console.log(data);
 		});
 	}
 
