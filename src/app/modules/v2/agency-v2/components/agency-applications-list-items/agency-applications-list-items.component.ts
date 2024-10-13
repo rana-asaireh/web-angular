@@ -81,6 +81,7 @@ export class AgencyApplicationsListItemsComponent implements OnInit {
 			);
 			this.noResultFound = !this.applicationList.docs.length;
 			scrollTo();
+			console.log(this.applicationList);
 		});
 	}
 

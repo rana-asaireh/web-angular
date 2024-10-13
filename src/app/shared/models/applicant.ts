@@ -115,6 +115,7 @@ export interface AgencyCandidate extends JobSeeker {
 	cv_link?: string;
 	field_of_study?: string;
 	job_post?: string;
+	application_reference_id?: string;
 }
 
 export interface RecruiterResponse {

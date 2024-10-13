@@ -13,6 +13,7 @@ import { STATUS } from '@shared/constants/general';
 })
 export class AgencyApplicantInfoComponent implements OnInit {
 	@Input() applicant!: AgencyCandidate;
+	//@Input() applicant!: Applicant;
 	@Input() currentStageName = '';
 	@Input() hideRating = false;
 	STATUS = STATUS;
