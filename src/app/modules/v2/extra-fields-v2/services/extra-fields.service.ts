@@ -10,6 +10,10 @@ import { TranslateService } from '@ngx-translate/core';
 import { DEFAULT_DATE_FORMAT } from '@shared/constants/general';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { LANGUAGE } from '@shared/constants/website-settings';
+import { NgbModal, NgbTimeStruct } from '@ng-bootstrap/ng-bootstrap';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { hoursMinutesSeconds, yearMonthDay } from '@shared/utilities/dates';
+import { ExtraFieldValuesModalComponent } from '../components/extra-field-values-modal/extra-field-values-modal.component';
 
 @Injectable({
 	providedIn: 'root',
@@ -32,7 +36,10 @@ export class ExtraFieldsService implements ExtraFieldsServiceInterface {
 		[INPUT_BUILDER_TYPES.DATE]: (field: ExtraField) =>
 			this.localizedDate.transform(field.value, DEFAULT_DATE_FORMAT) + '',
 		[INPUT_BUILDER_TYPES.UPLOAD]: (field: ExtraField) =>
-			`<a href='${apiPaths.files.getFile.replace('{file_key}', field.value)}' target='_blank'>${field.value}</a>`,
+			`<a href='${apiPaths.files.getFile.replace(
+				'{file_key}',
+				field.value,
+			)}' target='_blank'>${this.translateService.instant('others.view')}</a>`,
 	};
 	localizedDate = new LocalizedDatePipe(this.translateService);
 
@@ -40,12 +47,29 @@ export class ExtraFieldsService implements ExtraFieldsServiceInterface {
 		private http: HttpClient,
 		private translateService: TranslateService,
 		private currentUserService: CurrentUserService,
+		private modalService: NgbModal,
 	) {}
 
 	getAll(params: { [key: string]: string | number }, group?: string): Observable<ExtraFieldsList> {
 		return this.http.get<ExtraFieldsList>(apiPaths.admin.extraFields.list.replace('{group}', group ?? ''), {
 			params,
 		});
+	}
+
+	getInputs(group: string): Observable<DynamicInput[]> {
+		return this.getAll({ limit: 1000 }, group).pipe(
+			map(extraFieldsList => {
+				return extraFieldsList.docs.map(extraField => {
+					return {
+						...extraField,
+						key: extraField._id || '',
+						config: {
+							translationsPrefix: 'fields_list',
+						},
+					};
+				});
+			}),
+		);
 	}
 
 	create(field: ExtraField, group?: string): Observable<ExtraField> {
@@ -110,5 +134,43 @@ export class ExtraFieldsService implements ExtraFieldsServiceInterface {
 		}
 
 		return value;
+	}
+
+	parseValues(extraFieldValues?: ExtraFieldValue[]): void {
+		if (!extraFieldValues?.length) {
+			return;
+		}
+		const langage = (this.currentUserService.getCurrentLanguage() || LANGUAGE.EN).toUpperCase();
+		extraFieldValues.forEach(value => {
+			value.input.value = this.parseFieldValue(value.input, langage);
+		});
+	}
+
+	openExtraFieldValuesModal(extraFieldValues: ExtraFieldValue[], title: string): void {
+		const modalRef = this.modalService.open(ExtraFieldValuesModalComponent);
+		modalRef.componentInstance.extraFieldValues = extraFieldValues;
+		modalRef.componentInstance.title = title;
+		modalRef.result.then(() => {}).catch(() => {});
+	}
+
+	formatPayloadToApi(
+		formValue: { [key: string]: string | undefined | NgbTimeStruct },
+		fields: DynamicInput[],
+	): { [key: string]: string | undefined | NgbTimeStruct } {
+		fields
+			.filter(
+				field => [INPUT_BUILDER_TYPES.DATE, INPUT_BUILDER_TYPES.TIME_PICKER].includes(field.type) && field._id,
+			)
+			.forEach(field => {
+				const fieldId = field._id || '';
+				if (field.type === INPUT_BUILDER_TYPES.DATE) {
+					formValue[fieldId] = formValue[fieldId] ? yearMonthDay(formValue[fieldId]) : undefined;
+				} else if (field.type === INPUT_BUILDER_TYPES.TIME_PICKER) {
+					formValue[fieldId] = formValue[fieldId]
+						? hoursMinutesSeconds(formValue[fieldId] as NgbTimeStruct)
+						: undefined;
+				}
+			});
+		return formValue;
 	}
 }

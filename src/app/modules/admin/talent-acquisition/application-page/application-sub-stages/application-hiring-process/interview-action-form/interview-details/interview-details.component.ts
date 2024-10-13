@@ -11,6 +11,9 @@ import { INTERVIEW_CHANNEL } from '@shared/constants/stages';
 import { TIME_ZONES } from '@shared/constants/general';
 import { getClickableLink } from '@shared/utilities/url';
 import { InterviewDateTimePopUpComponent } from '@shared/components/interviews/interview-slot-details/interview-date-time-pop-up/interview-date-time-pop-up.component';
+import { ExtraFieldsService } from '@v2/extra-fields-v2/services/extra-fields.service';
+import { EXTRA_FIELD_GROUP } from '@shared/constants/extra-fields';
+import { ExtraFieldValue } from '@shared/models/extra-field.model';
 @Component({
 	selector: 'hyr-interview-details',
 	templateUrl: './interview-details.component.html',
@@ -30,10 +33,13 @@ export class InterviewDetailsComponent implements OnChanges {
 	timeZoneOffset?: string;
 	interviewLink?: string;
 	interviewers?: string[];
+	extraFieldValues: ExtraFieldValue[] = [];
+
 	constructor(
 		public modalService: NgbModal,
 		public locationsService: LocationsService,
 		public translateService: TranslateService,
+		private extraFieldsService: ExtraFieldsService,
 	) {
 		this.fullNamePipe = new FullNamePipe();
 		this.localizedDatePipe = new LocalizedDatePipe(translateService);
@@ -55,6 +61,7 @@ export class InterviewDetailsComponent implements OnChanges {
 					return this.fullNamePipe.transform(interview.interviewer);
 				})
 				.filter(name => name.trim() !== '');
+			this.loadAdditionalInfo();
 		}
 	}
 
@@ -65,5 +72,13 @@ export class InterviewDetailsComponent implements OnChanges {
 			() => {},
 			() => {},
 		);
+	}
+
+	loadAdditionalInfo(): void {
+		this.extraFieldsService
+			.getValues(this.interview._id, EXTRA_FIELD_GROUP.INTERVIEW_FORM)
+			.subscribe(extraFieldValues => {
+				this.extraFieldValues = extraFieldValues;
+			});
 	}
 }

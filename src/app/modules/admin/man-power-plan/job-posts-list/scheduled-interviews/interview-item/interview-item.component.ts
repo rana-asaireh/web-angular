@@ -50,6 +50,7 @@ import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisiti
 import { INTERVIEWS_ACTION } from '@shared/constants/jobs';
 import { InterviewActions } from '@shared/models/interview.model';
 import { SelectSuggestedDatesComponent } from '@shared/components/hyr-ui/components/select-suggested-dates/select-suggested-dates.component';
+import { ExtraFieldsService } from '@v2/extra-fields-v2/services/extra-fields.service';
 
 @Component({
 	selector: 'hyr-interview-item',
@@ -146,6 +147,7 @@ export class InterviewItemComponent implements OnInit {
 		private orgStructure: OrgStructureService,
 		private toastService: ToastService,
 		public talentAcquisitionService: TalentAcquisitionService,
+		private extraFieldsService: ExtraFieldsService,
 	) {}
 
 	ngOnInit(): void {
@@ -162,6 +164,9 @@ export class InterviewItemComponent implements OnInit {
 		this.recruiters = this.orgStructure.fillRecruiters(this.interview.job_application.job_post);
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.generateInterviewJobTitle();
+		if (this.interview.additional_information) {
+			this.formatExtraFieldValues();
+		}
 	}
 
 	generateInterviewJobTitle() {
@@ -683,5 +688,18 @@ export class InterviewItemComponent implements OnInit {
 		modalReference.componentInstance.isSubmitButtonShown = false;
 		modalReference.componentInstance.header = 'talent_acquisition.refill_reason';
 		modalReference.componentInstance.body = this.refillReason;
+	}
+
+	formatExtraFieldValues(): void {
+		this.extraFieldsService.parseValues(this.interview.additional_information);
+	}
+
+	viewAdditionalInformation(): void {
+		if (this.interview.additional_information) {
+			this.extraFieldsService.openExtraFieldValuesModal(
+				this.interview.additional_information,
+				'talent_acquisition.additional_information',
+			);
+		}
 	}
 }

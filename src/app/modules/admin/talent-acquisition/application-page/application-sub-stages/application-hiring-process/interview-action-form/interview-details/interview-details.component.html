@@ -40,5 +40,12 @@
 			}}</span>
 		</div>
 	</div>
+	<div *ngIf="extraFieldValues?.length" class="w-50 w-md-100">
+		<label class="font-weight-bolder"> {{ 'talent_acquisition.additional_information' | translate }}: </label>
+		<div class="d-flex justify-content-between mb-2" *ngFor="let extraFieldValue of extraFieldValues">
+			<span class="font-weight-bold"> {{ 'fields_list.' + extraFieldValue.input?.label | translate }}</span>
+			<span class="text-color" [innerHTML]="extraFieldValue.input?.value | safeHtml"></span>
+		</div>
+	</div>
 	<hyr-interview-types-with-icon [interview]="interview"></hyr-interview-types-with-icon>
 </div>
