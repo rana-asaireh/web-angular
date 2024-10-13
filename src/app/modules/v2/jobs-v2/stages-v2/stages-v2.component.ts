@@ -566,7 +566,10 @@ export class StagesV2Component implements OnInit, OnDestroy {
 		this.talentAcquisitionService.openBulkInviteCandidates({
 			currentJobId: this.jobId,
 			canApplyCandidatesToJob: this.canApplyCandidateToJob,
-			selectedJobseekersIds: this.selectedApplicantsIds,
+			selectedJobseekersIds: this.selectedApplicantsIds.map(id => id.replace('EX-', '')),
+			allPagesSelected: this.selectedAll,
+			search_query: this.searchQuery,
+			type: 'job_applications',
 		});
 	}
 

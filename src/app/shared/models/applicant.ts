@@ -372,3 +372,15 @@ export type sharedApplicant = Omit<Applicant, 'current_stage' | 'shared_status'>
 	current_stage: Omit<CurrentStage, 'stage'> & { stage: string };
 	shared_status: Omit<SharedStatus, 'stage'> & { stage: Stage };
 };
+
+export interface BulkShortlistBodyModel {
+	currentJobId?: string;
+	selectedJobId?: string;
+	canApplyCandidatesToJob?: boolean;
+	selectedJobseekersIds: string[];
+	allPagesSelected?: boolean;
+	type?: bulkShortlistPagesType;
+	search_query?: { [key: string]: string | boolean | number | undefined };
+}
+
+export type bulkShortlistPagesType = 'candidate_search' | 'job_applications' | 'suggested_candidates';

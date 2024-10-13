@@ -17,7 +17,6 @@ import { objectWithoutNullableDataV2 } from '@shared/utilities/object';
 import { TranslateService } from '@ngx-translate/core';
 import { BULK_ACTIONS } from '@shared/constants/stages';
 import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
-import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
@@ -34,6 +33,7 @@ export class CandidatesListV2Component implements OnInit, OnChanges, OnDestroy {
 	@Input() isLoading = false;
 	@Output() pageChanged = new EventEmitter();
 	@Output() resetSearch = new EventEmitter();
+	@Output() bulkCandidateInvited = new EventEmitter();
 	pageSelected = false;
 	isAllPagesSelected = false;
 	formGroup = new FormGroup({});
@@ -80,7 +80,6 @@ export class CandidatesListV2Component implements OnInit, OnChanges, OnDestroy {
 		private toastService: ToastService,
 		private route: ActivatedRoute,
 		private translateService: TranslateService,
-		private talentAcquisitionService: TalentAcquisitionService,
 		private modalService: NgbModal,
 	) {}
 
@@ -122,10 +121,10 @@ export class CandidatesListV2Component implements OnInit, OnChanges, OnDestroy {
 	}
 
 	openBulkInviteCandidates(): void {
-		this.talentAcquisitionService.openBulkInviteCandidates({
-			currentJobId: '',
+		this.bulkCandidateInvited.emit({
 			canApplyCandidatesToJob: this.canApplyCandidateToJob,
 			selectedJobseekersIds: this.formGroup.value.selectedCandidatesIds,
+			allPagesSelected: this.isAllPagesSelected,
 		});
 	}
 

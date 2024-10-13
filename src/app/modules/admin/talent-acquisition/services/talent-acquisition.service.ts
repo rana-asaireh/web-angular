@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
-import { InterviewSlot, InterviewSlots, JobSeeker } from '@shared/models/applicant';
+import { BulkShortlistBodyModel, InterviewSlot, InterviewSlots, JobSeeker } from '@shared/models/applicant';
 import { Applicant, ApplicantDocument, Applicants } from '@shared/models/applicant';
 import { Profile } from '@shared/models/profile.model';
 import { SharedApplicationsList } from '@shared/models/shared-application.model';
@@ -976,24 +976,28 @@ export class TalentAcquisitionService {
 	}
 
 	openBulkInviteCandidates({
-		currentJobId,
+		currentJobId = '',
 		canApplyCandidatesToJob,
 		selectedJobseekersIds,
-	}: {
-		currentJobId: string;
-		canApplyCandidatesToJob: boolean;
-		selectedJobseekersIds: string[];
-	}): void {
+		allPagesSelected,
+		search_query,
+		type,
+	}: BulkShortlistBodyModel): void {
 		const modalReference = this.modalService.open(
 			canApplyCandidatesToJob ? ApplyToJobModalComponent : InviteCandidateToJobModalComponent,
 		);
+		delete search_query?.page;
+		delete search_query?.limit;
 		modalReference.componentInstance.isBulkAction = true;
 		modalReference.componentInstance.currentJobPost = currentJobId;
 		modalReference.result
 			.then((jobId: string) => {
 				this[canApplyCandidatesToJob ? 'bulkShortlistCandidates' : 'inviteCandidatesToApplyJob']({
-					jobPostId: jobId,
-					jobSeekersIds: selectedJobseekersIds,
+					selectedJobId: jobId,
+					selectedJobseekersIds,
+					allPagesSelected,
+					search_query,
+					type,
 				}).subscribe(() => {
 					this.toastService.show(
 						this.translateService.instant(
@@ -1011,28 +1015,31 @@ export class TalentAcquisitionService {
 	}
 
 	inviteCandidatesToApplyJob({
-		jobPostId,
-		jobSeekersIds,
-	}: {
-		jobPostId: string;
-		jobSeekersIds: string[];
-	}): Observable<any> {
+		selectedJobId,
+		selectedJobseekersIds,
+		allPagesSelected,
+		type,
+		search_query,
+	}: BulkShortlistBodyModel): Observable<{}> {
 		return this.http.post(
-			`${apiPaths.admin.talentAcquisition.inviteCandidatesToApply.replace('{jobPostId}', jobPostId)}`,
-			{ jobseekers: jobSeekersIds },
+			`${apiPaths.admin.talentAcquisition.inviteCandidatesToApply.replace('{jobPostId}', selectedJobId || '')}`,
+			{ jobseekers: selectedJobseekersIds, all_applications: allPagesSelected, type, search_query },
 		);
 	}
 
 	bulkShortlistCandidates({
-		jobPostId,
-		jobSeekersIds,
-	}: {
-		jobPostId: string;
-		jobSeekersIds: string[];
-	}): Observable<any> {
+		selectedJobId,
+		selectedJobseekersIds,
+		allPagesSelected,
+		type,
+		search_query,
+	}: BulkShortlistBodyModel): Observable<{}> {
 		return this.http.post(apiPaths.admin.talentAcquisition.bulkShortlistCandidates, {
-			job_post: jobPostId,
-			jobseekers: jobSeekersIds,
+			job_post: selectedJobId,
+			jobseekers: selectedJobseekersIds,
+			all_applications: allPagesSelected,
+			type,
+			search_query,
 		});
 	}
 }

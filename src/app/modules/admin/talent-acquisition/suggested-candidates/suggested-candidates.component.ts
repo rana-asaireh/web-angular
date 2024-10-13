@@ -90,11 +90,24 @@ export class SuggestedCandidatesComponent implements OnInit, OnDestroy {
 	}
 
 	openBulkInviteCandidates(): void {
+		const selectedJobseekersIds = this.formGroup.value.selectedCandidatesIds;
 		this.talentAcquisitionService.openBulkInviteCandidates({
 			currentJobId: this.jobId,
 			canApplyCandidatesToJob: this.canApplyCandidateToJob,
-			selectedJobseekersIds: this.formGroup.value.selectedCandidatesIds,
+			selectedJobseekersIds: this.isAllPagesSelected
+				? this.getNonSelectedSeekers(selectedJobseekersIds)
+				: selectedJobseekersIds,
+			allPagesSelected: this.isAllPagesSelected,
+			type: 'suggested_candidates',
 		});
+	}
+
+	getNonSelectedSeekers({ selectedJobseekersIds }: { selectedJobseekersIds: string[] }): string[] {
+		return (
+			this.suggestedCandidates?.docs
+				.map(candidate => candidate._id)
+				.filter(id => !selectedJobseekersIds.includes(id)) || []
+		);
 	}
 
 	goBack(): void {
