@@ -153,9 +153,6 @@ export class CandidateSearchV2Component implements OnInit {
 		selectedJobseekersIds,
 		allPagesSelected,
 	}: BulkShortlistBodyModel): void {
-		if (allPagesSelected) {
-		}
-
 		this.talentAcquisitionService.openBulkInviteCandidates({
 			canApplyCandidatesToJob,
 			selectedJobseekersIds: allPagesSelected
@@ -169,7 +166,7 @@ export class CandidateSearchV2Component implements OnInit {
 
 	getNonSelectedSeekers({ selectedJobseekersIds }: { selectedJobseekersIds: string[] }): string[] {
 		return (
-			this.candidates?.docs.map(candidate => candidate._id).filter(id => !selectedJobseekersIds.includes(id)) ||
+			this.candidates?.docs.map(candidate => candidate._id).filter(id => !selectedJobseekersIds?.includes(id)) ||
 			[]
 		);
 	}

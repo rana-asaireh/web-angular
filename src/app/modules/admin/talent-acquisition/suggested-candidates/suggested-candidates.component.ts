@@ -95,9 +95,10 @@ export class SuggestedCandidatesComponent implements OnInit, OnDestroy {
 			currentJobId: this.jobId,
 			canApplyCandidatesToJob: this.canApplyCandidateToJob,
 			selectedJobseekersIds: this.isAllPagesSelected
-				? this.getNonSelectedSeekers(selectedJobseekersIds)
+				? this.getNonSelectedSeekers({ selectedJobseekersIds })
 				: selectedJobseekersIds,
 			allPagesSelected: this.isAllPagesSelected,
+			search_query: { job_post: this.jobId },
 			type: 'suggested_candidates',
 		});
 	}
@@ -105,8 +106,8 @@ export class SuggestedCandidatesComponent implements OnInit, OnDestroy {
 	getNonSelectedSeekers({ selectedJobseekersIds }: { selectedJobseekersIds: string[] }): string[] {
 		return (
 			this.suggestedCandidates?.docs
-				.map(candidate => candidate._id)
-				.filter(id => !selectedJobseekersIds.includes(id)) || []
+				?.map(suggestedCandidate => suggestedCandidate.jobseekers._id)
+				?.filter(id => !selectedJobseekersIds?.includes(id)) || []
 		);
 	}
 
