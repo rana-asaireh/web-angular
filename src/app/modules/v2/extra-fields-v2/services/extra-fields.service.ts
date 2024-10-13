@@ -57,15 +57,14 @@ export class ExtraFieldsService implements ExtraFieldsServiceInterface {
 	}
 
 	getInputs(group: string): Observable<DynamicInput[]> {
+		const lang = (this.currentUserService.getCurrentLanguage() || LANGUAGE.EN)?.toUpperCase();
 		return this.getAll({ limit: 1000 }, group).pipe(
 			map(extraFieldsList => {
 				return extraFieldsList.docs.map(extraField => {
 					return {
 						...extraField,
+						label: extraField?.translations?.[lang]?.label || extraField?.label,
 						key: extraField._id || '',
-						config: {
-							translationsPrefix: 'fields_list',
-						},
 					};
 				});
 			}),
