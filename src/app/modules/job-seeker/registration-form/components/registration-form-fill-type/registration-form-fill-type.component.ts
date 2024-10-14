@@ -158,7 +158,7 @@ export class RegistrationFormFillTypeComponent implements OnInit, OnDestroy {
 	}
 
 	submitPopulateCv(): void {
-		this.registrationFormService.submitPopulateCv({ cvTraceId: this.uploadedCvFileKey }).subscribe(() => {
+		this.registrationFormService.submitPopulateCv({ fileKey: this.uploadedCvFileKey }).subscribe(() => {
 			this.subscribePopulatingCvStatus();
 		});
 	}
