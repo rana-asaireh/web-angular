@@ -50,8 +50,11 @@ export class SalaryBenefitsListComponent implements OnInit {
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
 			// read selected filter or search query from url if exist
 			const queryParams = this.route.snapshot.queryParams;
-			this.searchQuery = { status: queryParams?.filter, name: queryParams?.term || '' };
-
+			this.searchQuery = {
+				status: queryParams?.filter || FilterStatusOptions.ACTIVE,
+				name: queryParams?.term || '',
+			};
+			console.log(this.searchQuery);
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.getSalaryBenefits(this.searchQuery.status || FilterStatusOptions.ACTIVE, this.searchQuery.name);
 		});
