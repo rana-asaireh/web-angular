@@ -146,8 +146,8 @@ export class RegistrationFormService {
 		return formValues;
 	}
 
-	submitPopulateCv({ fileKey }: { fileKey: string }): Observable<{ queue_job_id: string }> {
-		return this.http.post<{ queue_job_id: string }>(apiPaths.jobSeeker.populateCv, { file_key: fileKey });
+	submitPopulateCv({ cvTraceId }: { cvTraceId: string }): Observable<ApiResponse> {
+		return this.http.post<ApiResponse>(apiPaths.jobSeeker.populateCv, { cv_trace_id: cvTraceId });
 	}
 
 	cancelPopulatingCv({ cvTraceId }: { cvTraceId: string }): Observable<ApiResponse> {
