@@ -350,7 +350,9 @@ export class StagesV2Component implements OnInit, OnDestroy {
 			};
 			this.isLoading = true;
 			if (this.websiteSettings.automatic_parsing_cv_enabled && candidateData.cv_link) {
-				this.handlePopulatingCv({ uploadCvModalReference });
+				this.subscribePopulatingCvStatus({
+					uploadCvModalReference,
+				});
 			}
 			this.uploadCandidateCVSubscription = this.talentAcquisitionService
 				.uploadCandidateCV(candidateCvData)
@@ -365,10 +367,6 @@ export class StagesV2Component implements OnInit, OnDestroy {
 					},
 				);
 		}
-	}
-
-	handlePopulatingCv({ uploadCvModalReference }: { uploadCvModalReference: NgbModalRef }): void {
-		this.subscribePopulatingCvStatus({ uploadCvModalReference });
 	}
 
 	onUploadCandidateCVSuccessed(): void {
@@ -390,6 +388,7 @@ export class StagesV2Component implements OnInit, OnDestroy {
 			[QUEUE_JOB_STATUS.CANCELLED]: () => {
 				setIsPopulatingCv({ value: false });
 				uploadCvModalReference.componentInstance.isLoading = false;
+				this.populatingCvStatusSubjectSubscription.unsubscribe();
 				this.uploadCandidateCVSubscription.unsubscribe();
 			},
 		};
