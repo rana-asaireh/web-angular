@@ -64,11 +64,10 @@ import {
 	DROPDOWN_VALUES,
 	DROPDOWN_VALUES_SECTION_TYPES,
 	INPUT_BUILDER_TYPES,
-	JOB_VISABILITY,
 	UNLIMITED_LIST_LIMIT,
 } from '@shared/constants/inputs';
 import { LANGUAGE } from '@shared/constants/website-settings';
-import { LOOKUPS } from '@shared/constants/jobs';
+import { JOB_VISABILITY, LOOKUPS } from '@shared/constants/jobs';
 import { OrgStructureService } from 'src/app/modules/admin/org-structure/service/org-structure.service';
 import { isNotNullable } from '@shared/utilities/object';
 import { JobPostGETModel } from '@shared/models/job-post.model';

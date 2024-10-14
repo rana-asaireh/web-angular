@@ -35,7 +35,7 @@ import {
 	TOAST_DEFAULT_DELAY,
 } from '@shared/constants/general';
 
-import { DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES, JOB_VISABILITY } from '@shared/constants/inputs';
+import { DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { UsersEmailsData } from '@shared/models/system-users.model';
 import { User } from '@shared/models/user.model';
@@ -43,6 +43,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { RenewModalComponent } from './renew-modal/renew-modal.component';
 import spacetime from 'spacetime';
 import { ModalComponent } from '@shared/components/modal/modal.component';
+import { JOB_VISABILITY } from '@shared/constants/jobs';
 @Component({
 	selector: 'hyr-settings-form',
 	templateUrl: './settings-form.component.html',
