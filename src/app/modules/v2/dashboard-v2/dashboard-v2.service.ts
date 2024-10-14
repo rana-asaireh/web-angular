@@ -190,7 +190,7 @@ export class DashboardV2Service {
 			const orgStructure = data._source?.basic_details?.org_structure;
 			return {
 				job_number: data._source.job_post_number,
-				job_title: data._source.basic_details.title,
+				job_title: data._source.translations?.[currentLang]?.title || data._source?.basic_details?.title,
 				country: data._source.extra_details?.job_country?.translations?.[currentLang]?.job_post,
 				city: data._source.extra_details?.job_city
 					?.map((city: DropdownItem) => city.translations?.[currentLang]?.job_post)
