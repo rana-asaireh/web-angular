@@ -22,7 +22,7 @@ export interface QueueSocketCvPopulatingResponse {
 }
 export interface QueueCvPopulatingMessageContent {
 	status: QUEUE_JOB_STATUS;
-	queue_job_id: string;
+	cv_file_key: string;
 	jobseeker?: User;
 	error?: string;
 }

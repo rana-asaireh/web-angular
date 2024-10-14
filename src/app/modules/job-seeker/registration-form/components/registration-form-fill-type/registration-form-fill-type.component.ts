@@ -6,8 +6,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { DOC_EXTENSIONS, INPUT_BUILDER_TYPES, PDF_EXTENSIONS } from '@shared/constants/inputs';
 import { Router } from '@angular/router';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { QueueService } from '@shared/services/queue.service';
-import { QUEUE_JOB_ACTION_TYPE, QUEUE_JOB_STATUS } from '@shared/constants/general';
+import { QUEUE_JOB_STATUS } from '@shared/constants/general';
 import { Subscription } from 'rxjs';
 import { QueueCvPopulatingMessageContent } from '@shared/models/socket.model';
 
@@ -46,7 +45,6 @@ export class RegistrationFormFillTypeComponent implements OnInit, OnDestroy {
 		[this.fillRegistrationFormTypeKeys.cvParsing]: () => this.handleUploadCv(),
 		[this.fillRegistrationFormTypeKeys.fillManually]: () => this.handleShowingRegistrationForm.emit(),
 	};
-	queueJobId = '';
 	isPopulatingCv = false;
 	populatingCvStatusSubjectSubscription = new Subscription();
 	takeActionsDependingOnPopulationCvStatus = {
@@ -67,7 +65,6 @@ export class RegistrationFormFillTypeComponent implements OnInit, OnDestroy {
 		private translateService: TranslateService,
 		private router: Router,
 		private currentUserService: CurrentUserService,
-		private queueService: QueueService,
 	) {}
 
 	ngOnInit(): void {
@@ -76,7 +73,7 @@ export class RegistrationFormFillTypeComponent implements OnInit, OnDestroy {
 
 	subscribePopulatingCvStatus(): void {
 		this.populatingCvStatusSubjectSubscription = this.registrationFormService
-			.getPopulatingCVMessageContentQueueSubjectByJobId({ queueJobId: this.queueJobId })
+			.getPopulatingCVMessageContentQueueSubjectByCvFileKey({ cvFileKey: this.uploadedCvFileKey })
 			.subscribe(queueMessageContent => {
 				this.takeActionsDependingOnPopulationCvStatus[queueMessageContent.status]?.({ queueMessageContent });
 			});
@@ -161,12 +158,9 @@ export class RegistrationFormFillTypeComponent implements OnInit, OnDestroy {
 	}
 
 	submitPopulateCv(): void {
-		this.registrationFormService
-			.submitPopulateCv({ fileKey: this.uploadedCvFileKey })
-			.subscribe(({ queue_job_id }) => {
-				this.queueJobId = queue_job_id;
-				this.subscribePopulatingCvStatus();
-			});
+		this.registrationFormService.submitPopulateCv({ fileKey: this.uploadedCvFileKey }).subscribe(() => {
+			this.subscribePopulatingCvStatus();
+		});
 	}
 
 	navigateToProfile(): void {
@@ -183,8 +177,10 @@ export class RegistrationFormFillTypeComponent implements OnInit, OnDestroy {
 	}
 
 	cancelPopulatingCv(): void {
-		this.queueService
-			.deleteJobFromQueue({ queueJobId: this.queueJobId, queueJobType: QUEUE_JOB_ACTION_TYPE.CV_POPULATING })
+		this.registrationFormService
+			.cancelPopulatingCv({
+				cvFileKey: this.uploadedCvFileKey,
+			})
 			.subscribe();
 	}
 

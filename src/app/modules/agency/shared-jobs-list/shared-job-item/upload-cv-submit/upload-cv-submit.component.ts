@@ -17,8 +17,8 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { Translation } from '@shared/models/translations.model';
 import { Option } from '@shared/components/form-inputs/input-base';
 import { TechnicalSettingsService } from 'src/app/modules/technical-settings/services/technical-settings.service';
-import { FIELD_CUSTOMIZATION_TYPES, QUEUE_JOB_ACTION_TYPE } from '@shared/constants/general';
-import { QueueService } from '@shared/services/queue.service';
+import { FIELD_CUSTOMIZATION_TYPES } from '@shared/constants/general';
+import { RegistrationFormService } from 'src/app/modules/job-seeker/registration-form/services/registration-form.service';
 
 @Component({
 	selector: 'hyr-upload-cv-submit',
@@ -44,7 +44,6 @@ export class UploadCvSubmitComponent implements OnInit {
 	filesUploaded = { profilePictureUploaded: true, cvUploaded: true };
 	certificates: Certificate[] = [];
 	modalSchema!: ModalWrapper;
-	queueJobId = '';
 	statusIndicatorModalSchemas: ModalWrapper = {
 		title: 'agency.upload_cv',
 		isCloseButtonShown: false,
@@ -61,7 +60,7 @@ export class UploadCvSubmitComponent implements OnInit {
 		private websiteSettingsService: WebsiteSettingsService,
 		private currentUserService: CurrentUserService,
 		private technicalSettingsService: TechnicalSettingsService,
-		private queueService: QueueService,
+		private registrationFormService: RegistrationFormService,
 	) {}
 
 	ngOnInit(): void {
@@ -243,8 +242,10 @@ export class UploadCvSubmitComponent implements OnInit {
 	}
 
 	cancelPopulatingCv(): void {
-		this.queueService
-			.deleteJobFromQueue({ queueJobId: this.queueJobId, queueJobType: QUEUE_JOB_ACTION_TYPE.CV_POPULATING })
+		this.registrationFormService
+			.cancelPopulatingCv({
+				cvFileKey: this.form.getRawValue().cv,
+			})
 			.subscribe();
 	}
 }

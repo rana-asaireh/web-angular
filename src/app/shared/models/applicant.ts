@@ -372,4 +372,4 @@ export type sharedApplicant = Omit<Applicant, 'current_stage' | 'shared_status'>
 	shared_status: Omit<SharedStatus, 'stage'> & { stage: Stage };
 };
 
-export type UploadCandidateCVForJobResponse = { jobseeker: string; job_application: string; queue_job_id?: string };
+export type UploadCandidateCVForJobResponse = { jobseeker: string; job_application: string };

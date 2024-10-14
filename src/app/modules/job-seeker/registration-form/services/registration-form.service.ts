@@ -7,11 +7,12 @@ import {
 	RegistrationFormSection,
 	RegistrationFormStep,
 } from '@shared/models/registration-form.model';
-import { map } from 'rxjs/operators';
+import { filter, map } from 'rxjs/operators';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { COMPOSITE } from '@shared/constants/general';
 import { yearMonthDay } from '@shared/utilities/dates';
 import { QueueCvPopulatingMessageContent } from '@shared/models/socket.model';
+import { ApiResponse } from '@shared/models/api-response';
 
 @Injectable({
 	providedIn: 'root',
@@ -30,17 +31,18 @@ export class RegistrationFormService {
 	}): void {
 		this.populatingCVMessageContentQueueSubject$.next({
 			...this.populatingCVMessageContentQueueSubject$.getValue(),
-			[populatingCVMessageContent.queue_job_id]: populatingCVMessageContent,
+			[populatingCVMessageContent.cv_file_key]: populatingCVMessageContent,
 		});
 	}
 
-	getPopulatingCVMessageContentQueueSubjectByJobId({
-		queueJobId,
+	getPopulatingCVMessageContentQueueSubjectByCvFileKey({
+		cvFileKey,
 	}: {
-		queueJobId: string;
+		cvFileKey: string;
 	}): Observable<QueueCvPopulatingMessageContent> {
 		return this.populatingCVMessageContentQueueSubject$.pipe(
-			map(populatingCVMessageContentQueue => populatingCVMessageContentQueue[queueJobId]),
+			filter(populatingCVMessageContentQueue => !!populatingCVMessageContentQueue[cvFileKey]),
+			map(populatingCVMessageContentQueue => populatingCVMessageContentQueue[cvFileKey]),
 		);
 	}
 
@@ -146,5 +148,13 @@ export class RegistrationFormService {
 
 	submitPopulateCv({ fileKey }: { fileKey: string }): Observable<{ queue_job_id: string }> {
 		return this.http.post<{ queue_job_id: string }>(apiPaths.jobSeeker.populateCv, { file_key: fileKey });
+	}
+
+	cancelPopulatingCv({ cvFileKey }: { cvFileKey: string }): Observable<ApiResponse> {
+		return this.http.delete<ApiResponse>(apiPaths.cancelPopulatingCvFile, {
+			body: {
+				cv_file_key: cvFileKey,
+			},
+		});
 	}
 }

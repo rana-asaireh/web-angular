@@ -983,7 +983,5 @@ export const apiPaths = {
 			create: `${environment.apiPath}/talent-hub-submission`,
 		},
 	},
-	queue: {
-		deleteJob: `${environment.apiPath}/queue-jobs`,
-	},
+	cancelPopulatingCvFile: `${environment.apiPath}/cancel-populating-cv-file`,
 };
