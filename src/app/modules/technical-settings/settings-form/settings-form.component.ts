@@ -35,7 +35,7 @@ import {
 	TOAST_DEFAULT_DELAY,
 } from '@shared/constants/general';
 
-import { DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES, JOB_VISABILITY } from '@shared/constants/inputs';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { UsersEmailsData } from '@shared/models/system-users.model';
 import { User } from '@shared/models/user.model';
@@ -1285,21 +1285,20 @@ export class SettingsFormComponent implements OnInit {
 		options: [
 			{
 				_id: '1',
-				option: 'yes',
+				option: JOB_VISABILITY.YES,
 				label: 'job_seeker.yes',
 			},
 			{
 				_id: '2',
-				option: 'no',
+				option: JOB_VISABILITY.NO,
 				label: 'job_seeker.no',
 			},
 			{
 				_id: '3',
-				option: 'neither',
+				option: JOB_VISABILITY.NEITHER,
 				label: 'dashboard.not_specified',
 			},
 		],
-		validations: { exists: false },
 		type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
 	};
 	constructor(

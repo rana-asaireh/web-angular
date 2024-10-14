@@ -64,6 +64,7 @@ import {
 	DROPDOWN_VALUES,
 	DROPDOWN_VALUES_SECTION_TYPES,
 	INPUT_BUILDER_TYPES,
+	JOB_VISABILITY,
 	UNLIMITED_LIST_LIMIT,
 } from '@shared/constants/inputs';
 import { LANGUAGE } from '@shared/constants/website-settings';
@@ -1128,7 +1129,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	filteredHiringManagers: { [param: string]: string } = {};
 	enableVisibiltyBoxOrgStructureUnits = false;
 	contratJobTypeId = '';
-	job_post_visibility = '';
 	isNomineeShown = true;
 	isSuperAdmin = false;
 	isSiteEmployer = false;
@@ -1678,9 +1678,12 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		if (this.form.controls.internalHiring) {
 			this.form.controls.internalHiring.patchValue(this.formInitialValue?.internalHiring || 'both');
 		}
-		if (this.form.controls.visibleToJobseeker && this.websiteSettings?.job_post_visibility !== 'neither') {
+		if (
+			this.form.controls.visibleToJobseeker &&
+			this.websiteSettings?.job_post_visibility !== JOB_VISABILITY.NEITHER
+		) {
 			this.form.controls.visibleToJobseeker.patchValue(
-				this.websiteSettings?.job_post_visibility === 'yes' ? true : false,
+				this.websiteSettings?.job_post_visibility === JOB_VISABILITY.YES,
 			);
 		}
 		if (changes?.formInitialValue?.currentValue?.jobseeker_registration_form) {
