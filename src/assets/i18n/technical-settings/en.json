@@ -22,6 +22,7 @@
         "form_builder_email_trigger" : "Form Builder Email Trigger",
         "picture_size" : "Maximum Picture Upload Size",
         "maximum_cv_upload_size" : "Maximum CV Upload Size",
+        "visible_To_Job_Seekers":"Job Post - Visible To Job Seekers",
         "hide_jobs_status_from_candidate_side": "Hide Jobs Status from Candidate",
         "separate_users_login" : "Enable Separate Login Page For Admins",
         "cv_customization" : "CV Customization",
