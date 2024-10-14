@@ -17,9 +17,7 @@
 		</span>
 		<span *ngIf="applicant?.application_reference_id" class="fs-13 text-capitalize mb-1">
 			{{ 'talent_acquisition.application_id' | translate }}:
-			<span class="text-primary">
-				{{ applicant?.application_reference_id }}
-			</span>
+			<span class="text-primary">#{{ applicant?.application_reference_id }} </span>
 		</span>
 		<h6 class="fs-15 mb-1">{{ applicant | fullName }}</h6>
 		<span
