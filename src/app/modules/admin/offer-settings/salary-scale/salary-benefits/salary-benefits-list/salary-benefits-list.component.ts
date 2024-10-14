@@ -7,7 +7,6 @@ import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { BenefitItem, JobBenefit } from '@shared/models/job-benefit.model';
-import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -28,7 +27,6 @@ export class SalaryBenefitsListComponent implements OnInit {
 		public translateService: TranslateService,
 		public activeModal: NgbActiveModal,
 		private currentUserService: CurrentUserService,
-		private websiteSettingsService: WebsiteSettingsService,
 		private toastService: ToastService,
 		private route: ActivatedRoute,
 		public paginationService: PaginationService,
@@ -41,7 +39,6 @@ export class SalaryBenefitsListComponent implements OnInit {
 	canUpdate = false;
 	canDelete = false;
 	formGroup: FormGroup = new FormGroup({});
-	defaultCurrency = '';
 	searchQuery = { status: FilterStatusOptions.ACTIVE, name: '' };
 	currentLanguage = '';
 
@@ -55,7 +52,6 @@ export class SalaryBenefitsListComponent implements OnInit {
 			this.getSalaryBenefits(this.searchQuery.status || FilterStatusOptions.ACTIVE, this.searchQuery.name);
 		});
 		this.initRoles();
-		this.defaultCurrency = this.websiteSettingsService.getWebsiteSettings().default_currency;
 	}
 
 	initRoles(): void {

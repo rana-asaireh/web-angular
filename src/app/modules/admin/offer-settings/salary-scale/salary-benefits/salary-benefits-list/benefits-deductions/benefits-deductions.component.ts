@@ -2,6 +2,8 @@ import { Component, Input, OnInit, OnChanges, SimpleChanges } from '@angular/cor
 import { SALARY_BENEFITS_TYPES_TABS, SALARY_BENEFITS } from '@shared/constants/general';
 import { Benefit } from '@shared/models/job-benefit.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Component({
 	selector: 'hyr-jobbenefits-deductions-section',
@@ -11,7 +13,6 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 export class JobBenefitsDeductionSectionComponent implements OnInit, OnChanges {
 	@Input() benefitsList!: Benefit[][];
 	websiteSettings!: WebsiteSettings;
-	isSiteEmployer = false;
 	SALARY_BENEFITS = SALARY_BENEFITS;
 	SALARY_BENEFITS_TYPES_LIST = SALARY_BENEFITS_TYPES_TABS;
 	currentLanguage = '';
@@ -21,9 +22,16 @@ export class JobBenefitsDeductionSectionComponent implements OnInit, OnChanges {
 	selectedTab = SALARY_BENEFITS_TYPES_TABS.ALL;
 	filterBenefitsList!: Benefit[][];
 
+	constructor(
+		private websiteSettingsService: WebsiteSettingsService,
+		private currentUserService: CurrentUserService,
+	) {}
+
 	ngOnInit(): void {
+		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.benefitTypesArray = Object.values(this.SALARY_BENEFITS_TYPES_LIST);
 		this.filterBenefitsList = [...this.benefitsList];
+		this.defaultCurrency = this.websiteSettingsService.getWebsiteSettings().default_currency;
 		this.checkForMessageDisplay();
 	}
 
