@@ -140,7 +140,9 @@ export class CandidateOfferLettersListComponent implements OnInit, OnChanges {
 			return stage._id === this.application?.current_stage.stage._id;
 		});
 
-		this.withRoutingDoc = currentClonedStage?.with_routing_doc ? currentClonedStage?.with_routing_doc : false;
+		this.withRoutingDoc = !!(this.editableMode
+			? currentClonedStage?.with_routing_doc
+			: this.stageToView?.with_routing_doc);
 	}
 
 	showShareOfferModal(offerId: string, isApproversFirst: boolean, isSiteSignature = false): void {
