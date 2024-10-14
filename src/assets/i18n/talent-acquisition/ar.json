@@ -213,6 +213,7 @@
         "last_seen": "اخر ظهور",
         "incomplete_profile": "الملف الشخصي غير مكتمل",
         "reference_id": "الرقم المرجعي",
+        "application_id":"معرّف الطلب",
         "ref_id": "الرقم المرجعي",
         "no_applicants_in_this_stage": "لا يوجد متقدمين في هذه المرحلة",
         "comments": "تعليقات",
