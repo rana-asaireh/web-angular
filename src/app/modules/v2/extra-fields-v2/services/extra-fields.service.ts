@@ -7,12 +7,12 @@ import { ExtraFieldsServiceInterface } from './extra-fields-interface.service';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 import { TranslateService } from '@ngx-translate/core';
-import { DEFAULT_DATE_FORMAT } from '@shared/constants/general';
+import { DEFAULT_DATE_FORMAT, DEFAULT_TIME_FORMAT } from '@shared/constants/general';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { NgbModal, NgbTimeStruct } from '@ng-bootstrap/ng-bootstrap';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
-import { hoursMinutesSeconds, yearMonthDay } from '@shared/utilities/dates';
+import { hoursMinutesSeconds, timeToDate, yearMonthDay } from '@shared/utilities/dates';
 import { ExtraFieldValuesModalComponent } from '../components/extra-field-values-modal/extra-field-values-modal.component';
 
 @Injectable({
@@ -20,26 +20,14 @@ import { ExtraFieldValuesModalComponent } from '../components/extra-field-values
 })
 export class ExtraFieldsService implements ExtraFieldsServiceInterface {
 	extraFieldsParser = {
-		[INPUT_BUILDER_TYPES.TEXT_INPUT]: (field: ExtraField) => {
-			return field.value;
-		},
-		[INPUT_BUILDER_TYPES.FREE_TEXT]: (field: ExtraField) => {
-			return field.value;
-		},
-		[INPUT_BUILDER_TYPES.PHONE]: (field: ExtraField) => {
-			return field.value;
-		},
 		[INPUT_BUILDER_TYPES.DROPDOWN_LIST]: (field: ExtraField, language: string) =>
 			this.parseDropdownValue(field, language),
 		[INPUT_BUILDER_TYPES.DROPDOWN_VALUES]: (field: ExtraField, language: string) =>
 			this.parseDropdownValue(field, language),
 		[INPUT_BUILDER_TYPES.DATE]: (field: ExtraField) =>
 			this.localizedDate.transform(field.value, DEFAULT_DATE_FORMAT) + '',
-		[INPUT_BUILDER_TYPES.UPLOAD]: (field: ExtraField) =>
-			`<a href='${apiPaths.files.getFile.replace(
-				'{file_key}',
-				field.value,
-			)}' target='_blank'>${this.translateService.instant('others.view')}</a>`,
+		[INPUT_BUILDER_TYPES.TIME_PICKER]: (field: ExtraField) =>
+			this.localizedDate.transform(timeToDate(field.value), DEFAULT_TIME_FORMAT) + '',
 	};
 	localizedDate = new LocalizedDatePipe(this.translateService);
 
@@ -121,7 +109,7 @@ export class ExtraFieldsService implements ExtraFieldsServiceInterface {
 
 	parseFieldValue(field: ExtraField, language: string): string {
 		if (!field.value) {
-			return this.translateService.instant('job_seeker.empty_section');
+			return '';
 		}
 
 		let value = this.extraFieldsParser[field.type]
