@@ -443,11 +443,11 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 	}
 
 	getDashboardSchema(): void {
+		const orgAndUserFilterDisabled =
+			this.isHiringManager || (!this.currentUserService.isSuperAdmin() && this.showMyJobsPermission);
 		this.dashboardSchema = getDashboardSchema({
-			isByUserDisabled:
-				this.isHiringManager || (!this.currentUserService.isSuperAdmin() && this.showMyJobsPermission),
-			isOrgStructureDisabled:
-				this.isHiringManager || (!this.currentUserService.isSuperAdmin() && this.showMyJobsPermission),
+			isByUserDisabled: orgAndUserFilterDisabled,
+			isOrgStructureDisabled: orgAndUserFilterDisabled,
 		});
 	}
 
