@@ -50,6 +50,7 @@ export class UploadCvSubmitComponent implements OnInit {
 		isSubmitButtonShown: false,
 		withDismissOnClose: false,
 	};
+	cvTraceId = '';
 
 	constructor(
 		private route: ActivatedRoute,
@@ -139,6 +140,12 @@ export class UploadCvSubmitComponent implements OnInit {
 			summary,
 			cv,
 		} = submittedFormValue || {};
+
+		const isWithCvTraceId = this.websiteSettings.automatic_parsing_cv_enabled && cv;
+		if (isWithCvTraceId) {
+			this.generateCvTraceId();
+		}
+
 		return {
 			first_name,
 			last_name,
@@ -168,6 +175,7 @@ export class UploadCvSubmitComponent implements OnInit {
 				expected_monthly_salary_percentage_range,
 			}),
 			summary,
+			...(isWithCvTraceId && { cv_trace_id: this.cvTraceId }),
 		};
 	}
 
@@ -244,8 +252,12 @@ export class UploadCvSubmitComponent implements OnInit {
 	cancelPopulatingCv(): void {
 		this.registrationFormService
 			.cancelPopulatingCv({
-				cvFileKey: this.form.getRawValue().cv,
+				cvTraceId: this.cvTraceId,
 			})
 			.subscribe();
+	}
+
+	generateCvTraceId(): void {
+		this.cvTraceId = Math.random().toString();
 	}
 }

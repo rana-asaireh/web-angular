@@ -395,8 +395,8 @@ export class StagesV2Component implements OnInit, OnDestroy {
 		};
 
 		this.populatingCvStatusSubjectSubscription = this.registrationFormService
-			.getPopulatingCVMessageContentQueueSubjectByCvFileKey({
-				cvFileKey: uploadCvModalReference.componentInstance.form.value.cv,
+			.getPopulatingCVMessageContentQueueSubjectByCvTraceId({
+				cvTraceId: uploadCvModalReference.componentInstance.form.value.cv,
 			})
 			.subscribe(queueMessageContent => {
 				takeActionsDependingOnPopulationCvStatus[queueMessageContent?.status]?.();

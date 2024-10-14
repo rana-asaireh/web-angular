@@ -73,7 +73,7 @@ export class RegistrationFormFillTypeComponent implements OnInit, OnDestroy {
 
 	subscribePopulatingCvStatus(): void {
 		this.populatingCvStatusSubjectSubscription = this.registrationFormService
-			.getPopulatingCVMessageContentQueueSubjectByCvFileKey({ cvFileKey: this.uploadedCvFileKey })
+			.getPopulatingCVMessageContentQueueSubjectByCvTraceId({ cvTraceId: this.uploadedCvFileKey })
 			.subscribe(queueMessageContent => {
 				this.takeActionsDependingOnPopulationCvStatus[queueMessageContent.status]?.({ queueMessageContent });
 			});
@@ -179,7 +179,7 @@ export class RegistrationFormFillTypeComponent implements OnInit, OnDestroy {
 	cancelPopulatingCv(): void {
 		this.registrationFormService
 			.cancelPopulatingCv({
-				cvFileKey: this.uploadedCvFileKey,
+				cvTraceId: this.uploadedCvFileKey,
 			})
 			.subscribe();
 	}

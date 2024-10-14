@@ -31,18 +31,18 @@ export class RegistrationFormService {
 	}): void {
 		this.populatingCVMessageContentQueueSubject$.next({
 			...this.populatingCVMessageContentQueueSubject$.getValue(),
-			[populatingCVMessageContent.cv_file_key]: populatingCVMessageContent,
+			[populatingCVMessageContent.cv_trace_id]: populatingCVMessageContent,
 		});
 	}
 
-	getPopulatingCVMessageContentQueueSubjectByCvFileKey({
-		cvFileKey,
+	getPopulatingCVMessageContentQueueSubjectByCvTraceId({
+		cvTraceId,
 	}: {
-		cvFileKey: string;
+		cvTraceId: string;
 	}): Observable<QueueCvPopulatingMessageContent> {
 		return this.populatingCVMessageContentQueueSubject$.pipe(
-			filter(populatingCVMessageContentQueue => !!populatingCVMessageContentQueue[cvFileKey]),
-			map(populatingCVMessageContentQueue => populatingCVMessageContentQueue[cvFileKey]),
+			filter(populatingCVMessageContentQueue => !!populatingCVMessageContentQueue[cvTraceId]),
+			map(populatingCVMessageContentQueue => populatingCVMessageContentQueue[cvTraceId]),
 		);
 	}
 
@@ -150,10 +150,10 @@ export class RegistrationFormService {
 		return this.http.post<{ queue_job_id: string }>(apiPaths.jobSeeker.populateCv, { file_key: fileKey });
 	}
 
-	cancelPopulatingCv({ cvFileKey }: { cvFileKey: string }): Observable<ApiResponse> {
+	cancelPopulatingCv({ cvTraceId }: { cvTraceId: string }): Observable<ApiResponse> {
 		return this.http.delete<ApiResponse>(apiPaths.jobSeeker.cancelPopulatingCv, {
 			body: {
-				cv_file_key: cvFileKey,
+				cv_trace_id: cvTraceId,
 			},
 		});
 	}
