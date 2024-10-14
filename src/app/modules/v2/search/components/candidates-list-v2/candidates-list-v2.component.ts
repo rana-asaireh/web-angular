@@ -106,7 +106,7 @@ export class CandidatesListV2Component implements OnInit, OnChanges, OnDestroy {
 
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes?.candidates?.currentValue) {
-			this.formGroup.reset();
+			this.resetSelectors();
 			this.allCandidatesIds = this.getCandidatesIds();
 			this.modalService.dismissAll();
 		}

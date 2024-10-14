@@ -979,6 +979,7 @@ export class TalentAcquisitionService {
 		currentJobId = '',
 		canApplyCandidatesToJob,
 		selectedJobseekersIds,
+		selectedApplicantsIds,
 		allPagesSelected,
 		search_query,
 		type,
@@ -996,6 +997,7 @@ export class TalentAcquisitionService {
 					selectedJobId: jobId,
 					selectedJobseekersIds,
 					allPagesSelected,
+					selectedApplicantsIds,
 					search_query,
 					type,
 				}).subscribe(() => {
@@ -1017,13 +1019,20 @@ export class TalentAcquisitionService {
 	inviteCandidatesToApplyJob({
 		selectedJobId,
 		selectedJobseekersIds,
+		selectedApplicantsIds,
 		allPagesSelected,
 		type,
 		search_query,
 	}: BulkShortlistBodyModel): Observable<{}> {
 		return this.http.post(
 			`${apiPaths.admin.talentAcquisition.inviteCandidatesToApply.replace('{jobPostId}', selectedJobId || '')}`,
-			{ jobseekers: selectedJobseekersIds, all_applications: allPagesSelected, type, search_query },
+			{
+				selected_applicants: selectedApplicantsIds,
+				jobseekers: selectedJobseekersIds,
+				all_applications: allPagesSelected,
+				type,
+				search_query,
+			},
 		);
 	}
 
@@ -1031,12 +1040,14 @@ export class TalentAcquisitionService {
 		selectedJobId,
 		selectedJobseekersIds,
 		allPagesSelected,
+		selectedApplicantsIds,
 		type,
 		search_query,
 	}: BulkShortlistBodyModel): Observable<{}> {
 		return this.http.post(apiPaths.admin.talentAcquisition.bulkShortlistCandidates, {
 			job_post: selectedJobId,
 			jobseekers: selectedJobseekersIds,
+			selected_applicants: selectedApplicantsIds,
 			all_applications: allPagesSelected,
 			type,
 			search_query,

@@ -39,7 +39,7 @@
 			class="mb-4"
 			[form]="formGroup"
 			[showSelectFirstPage]="(candidates?.docs?.length || 0) > 0"
-			[showSelectAllPages]="(candidates?.totalPages || 1) > 1"
+			[showSelectAllPages]="false"
 			[numberOfSelectedItems]="numberOfSelectedCandidates"
 			[actions]="selectionActions"
 			(selectCurrentPage)="onSelectPage({ event: $event, isSelectAllPagesEvent: false })"

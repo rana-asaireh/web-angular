@@ -164,7 +164,7 @@ export class CandidateSearchV2Component implements OnInit {
 		});
 	}
 
-	getNonSelectedSeekers({ selectedJobseekersIds }: { selectedJobseekersIds: string[] }): string[] {
+	getNonSelectedSeekers({ selectedJobseekersIds = [] }: { selectedJobseekersIds?: string[] }): string[] {
 		return (
 			this.candidates?.docs.map(candidate => candidate._id).filter(id => !selectedJobseekersIds?.includes(id)) ||
 			[]
