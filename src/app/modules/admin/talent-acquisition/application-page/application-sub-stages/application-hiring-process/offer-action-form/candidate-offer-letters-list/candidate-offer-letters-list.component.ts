@@ -120,7 +120,7 @@ export class CandidateOfferLettersListComponent implements OnInit, OnChanges {
 
 	previewOffer(offerType: string): void {
 		this.applicationDetailService
-			.getApplicationOffersHistory(this.applicationId, this.currentStageId, true)
+			.getApplicationOffersHistory(this.applicationId, this.currentStageId, this.editableMode)
 			.subscribe((data: HireOfferModel[]) => {
 				if (data?.[0]?.[offerType]) {
 					downloadFile(
