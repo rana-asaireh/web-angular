@@ -1,19 +1,19 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { JobBenefitsAndDeductionSectionComponent } from './benefits-deductions.component';
+import { JobBenefitsDeductionSectionComponent } from './benefits-deductions.component';
 
 describe('JobBenefitsAndDeductionSectionComponent', () => {
-	let component: JobBenefitsAndDeductionSectionComponent;
-	let fixture: ComponentFixture<JobBenefitsAndDeductionSectionComponent>;
+	let component: JobBenefitsDeductionSectionComponent;
+	let fixture: ComponentFixture<JobBenefitsDeductionSectionComponent>;
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
-			declarations: [JobBenefitsAndDeductionSectionComponent],
+			declarations: [JobBenefitsDeductionSectionComponent],
 		}).compileComponents();
 	});
 
 	beforeEach(() => {
-		fixture = TestBed.createComponent(JobBenefitsAndDeductionSectionComponent);
+		fixture = TestBed.createComponent(JobBenefitsDeductionSectionComponent);
 		component = fixture.componentInstance;
 		fixture.detectChanges();
 	});

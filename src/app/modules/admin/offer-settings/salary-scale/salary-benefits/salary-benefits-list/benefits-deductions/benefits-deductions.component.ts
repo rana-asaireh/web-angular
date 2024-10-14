@@ -4,11 +4,11 @@ import { Benefit } from '@shared/models/job-benefit.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Component({
-	selector: 'hyr-benefits-deductions',
+	selector: 'hyr-jobbenefits-deductions-section',
 	templateUrl: './benefits-deductions.component.html',
 	styleUrls: ['./benefits-deductions.component.scss'],
 })
-export class JobBenefitsAndDeductionSectionComponent implements OnInit, OnChanges {
+export class JobBenefitsDeductionSectionComponent implements OnInit, OnChanges {
 	@Input() benefitsList!: Benefit[][];
 	websiteSettings!: WebsiteSettings;
 	isSiteEmployer = false;
@@ -47,7 +47,7 @@ export class JobBenefitsAndDeductionSectionComponent implements OnInit, OnChange
 			this.filterBenefitsList = this.benefitsList.filter(
 				jobBenefits => this.SALARY_BENEFITS?.[jobBenefits[0]?.type] === this.selectedTab,
 			);
-			this.benifitNotFound = this.filterBenefitsList.length === 0;
+			this.benifitNotFound = !this.filterBenefitsList.length;
 		}
 	}
 
