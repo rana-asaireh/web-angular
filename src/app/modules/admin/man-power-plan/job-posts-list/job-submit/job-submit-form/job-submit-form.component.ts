@@ -1197,7 +1197,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		this.targetedOrgStructureEnabled = websiteSettings.targeted_org_structure_enabled;
 		this.stageTemplatesEnabled = websiteSettings.stage_templates_enabled;
 		this.enableVisibiltyBoxOrgStructureUnits = websiteSettings.show_org_structure_unit;
-		this.job_post_visibility = websiteSettings.job_post_visibility;
 		this.form.controls.numberOfVacancies?.patchValue(websiteSettings.number_of_vacancies);
 		this.inviewsApiLink = websiteSettings?.inviews_settings?.required_fields?.api_link;
 		websiteSettings.enable_contract_type &&
@@ -1679,12 +1678,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		if (this.form.controls.internalHiring) {
 			this.form.controls.internalHiring.patchValue(this.formInitialValue?.internalHiring || 'both');
 		}
-		if (this.form.controls.visibleToJobseeker) {
-			if (this.websiteSettings?.job_post_visibility !== 'neither') {
-				this.form.controls.visibleToJobseeker.patchValue(
-					this.websiteSettings?.job_post_visibility === 'Yes' ? true : false,
-				);
-			}
+		if (this.form.controls.visibleToJobseeker && this.websiteSettings?.job_post_visibility !== 'neither') {
+			this.form.controls.visibleToJobseeker.patchValue(
+				this.websiteSettings?.job_post_visibility === 'yes' ? true : false,
+			);
 		}
 		if (changes?.formInitialValue?.currentValue?.jobseeker_registration_form) {
 			this.registrationFormsData = [...this.formInitialValue?.jobseeker_registration_form];

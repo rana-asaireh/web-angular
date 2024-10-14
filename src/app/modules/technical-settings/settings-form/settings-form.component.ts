@@ -1285,12 +1285,12 @@ export class SettingsFormComponent implements OnInit {
 		options: [
 			{
 				_id: '1',
-				option: 'Yes',
+				option: 'yes',
 				label: 'job_seeker.yes',
 			},
 			{
 				_id: '2',
-				option: 'No',
+				option: 'no',
 				label: 'job_seeker.no',
 			},
 			{
