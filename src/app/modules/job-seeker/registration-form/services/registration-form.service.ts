@@ -151,7 +151,7 @@ export class RegistrationFormService {
 	}
 
 	cancelPopulatingCv({ cvFileKey }: { cvFileKey: string }): Observable<ApiResponse> {
-		return this.http.delete<ApiResponse>(apiPaths.cancelPopulatingCvFile, {
+		return this.http.delete<ApiResponse>(apiPaths.jobSeeker.cancelPopulatingCv, {
 			body: {
 				cv_file_key: cvFileKey,
 			},
