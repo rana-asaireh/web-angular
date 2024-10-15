@@ -29,6 +29,7 @@ export class JobListItemComponent implements OnInit {
 	monthlySalaryRange = '';
 	convertedMonthlySalaryRange = '';
 	orgStructureUnitsName = '';
+	canDisplayMonthlySalaryRange = false;
 
 	constructor(
 		public translateService: TranslateService,
@@ -45,23 +46,33 @@ export class JobListItemComponent implements OnInit {
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.getLogo();
 		this.getMonthlySalaryRange();
+		this.canDisplayMonthlySalaryRange = !!(
+			this.jobPost?.hidden_fields?.monthly_salary_range &&
+			!this.websiteSettingsService.isHiddenField('monthly_salary_range') &&
+			(this.monthlySalaryRange || this.convertedMonthlySalaryRange)
+		);
 		if (this.isOrgStructureUnitsVisible) {
 			this.orgStructureUnitsName = this.jobSeekerJobsService.getOrgStructureUnitsName({ jobPost: this.jobPost });
 		}
 	}
 
 	getMonthlySalaryRange(): void {
-		const extraFields = this.jobPost?.extra_details;
-		if (extraFields.expected_monthly_salary_from && extraFields.expected_monthly_salary_to) {
+		const {
+			expected_monthly_salary_from,
+			expected_monthly_salary_to,
+			converted_expected_monthly_salary_from,
+			converted_expected_monthly_salary_to,
+		} = this.jobPost?.extra_details || {};
+		if (expected_monthly_salary_from && expected_monthly_salary_to) {
 			this.monthlySalaryRange = `
-			 ${extraFields?.expected_monthly_salary_from} -
-			 ${extraFields?.expected_monthly_salary_to}`;
+			 ${expected_monthly_salary_from} -
+			 ${expected_monthly_salary_to}`;
 		}
 
-		if (extraFields.converted_expected_monthly_salary_from && extraFields.converted_expected_monthly_salary_to) {
-			this.convertedMonthlySalaryRange = extraFields?.converted_expected_monthly_salary_from
-				? `${extraFields?.converted_expected_monthly_salary_from} -
-				 ${extraFields?.converted_expected_monthly_salary_to}`
+		if (converted_expected_monthly_salary_from && converted_expected_monthly_salary_to) {
+			this.convertedMonthlySalaryRange = converted_expected_monthly_salary_from
+				? `${converted_expected_monthly_salary_from} -
+				 ${converted_expected_monthly_salary_to}`
 				: '';
 		}
 	}

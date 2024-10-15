@@ -88,7 +88,7 @@
 			<hyr-button
 				type="btn-outline-dark"
 				icon="ri-share-forward-line"
-				(click)="jobSeekerJobsService.openSocialSharePopup({ event: $event, jobPostId: this.jobPost._id })"
+				(clicked)="jobSeekerJobsService.openSocialSharePopup({ event: $event, jobPostId: this.jobPost._id })"
 				*ngIf="!isAllShareOptionsOff"
 			>
 			</hyr-button>
@@ -108,15 +108,7 @@
 </hyr-primary-card-wrapper>
 
 <ng-template #salary>
-	<div
-		class="d-flex flex-column"
-		*ngIf="
-			jobPost?.hidden_fields?.monthly_salary_range &&
-				!websiteSettingsService.isHiddenField('monthly_salary_range') &&
-				(monthlySalaryRange || convertedMonthlySalaryRange);
-			else no_salary
-		"
-	>
+	<div class="d-flex flex-column" *ngIf="canDisplayMonthlySalaryRange; else noSalary">
 		<div class="d-flex align-items-baseline justify-content-end fs-14">
 			<span class="font-weight-bold">
 				{{ jobPost?.extra_details?.salary_currency?.abbreviation }}
@@ -133,7 +125,7 @@
 			<span class="fs-12 text-color">/ {{ 'job_seeker.month' | translate }}</span>
 		</div>
 	</div>
-	<ng-template #no_salary>
+	<ng-template #noSalary>
 		<span class="fs-14 font-weight-bold">
 			{{ 'others.not_found' | translate }}
 		</span>

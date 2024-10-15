@@ -243,7 +243,7 @@ export class JobSeekerJobsService {
 
 		const orgStructureUnits =
 			jobPost.basic_details?.org_structure_units
-				?.filter(unit => hiddenUnits.has(unit._id))
+				?.filter(({ _id }) => hiddenUnits.has(_id))
 				.map(unit => this.getFieldTranslation.transform(unit)?.trim()) || [];
 
 		return orgStructureUnits.join(this.translateService.instant('others.comma_v3'));
