@@ -20,6 +20,7 @@ export class SuggestedCandidateCardComponent implements OnInit, OnChanges {
 	@Input() formGroup = new FormGroup({});
 	@Input() allCandidatesIds: string[] = [];
 	@Input() allSelected = false;
+	@Input() pageSelected = false;
 	@Output() selectCandidateCheckboxUpdated = new EventEmitter();
 	@Output() tagsAdded = new EventEmitter<any>();
 	@Output() removedFromFolder = new EventEmitter<any>();
@@ -67,29 +68,16 @@ export class SuggestedCandidateCardComponent implements OnInit, OnChanges {
 	}
 
 	ngOnInit(): void {
-		this.assignValueToCheckbox();
 		this.applicant = this.generateApplicantObject(this.profile);
 		this.defaultCurrency = this.profile?.preferred_currency?.abbreviation || this.websiteSettings?.default_currency;
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
 		// fill or clear checkboxes depending on page select checkbox
-		if (changes?.allSelected) {
-			this.selectCandidate.answer = this.allSelected ? this.allCandidatesIds : [];
+		if (changes?.allSelected || changes?.allCandidatesIds || changes?.pageSelected) {
+			this.selectCandidate.answer = this.allSelected || this.pageSelected ? this.allCandidatesIds : [];
+			this.selectCandidate.options = [{ option: this.profile._id, _id: this.profile._id, label: ' ' }];
 			this.selectCandidate = { ...this.selectCandidate };
 		}
-	}
-
-	assignValueToCheckbox(): void {
-		this.selectCandidate = {
-			key: 'selectedCandidatesIds',
-			type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
-			answer: [],
-			label: '',
-			options: [{ option: this.profile._id, _id: this.profile._id, label: ' ' }],
-			config: {
-				hideTopLabel: true,
-			},
-		};
 	}
 }

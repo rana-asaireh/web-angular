@@ -1,5 +1,7 @@
 {
     "candidate_search": {
+        "are_you_sure_bulk_shortlist_candidate":"Are you sure you want to shortlist the selected candidates",
+        "are_you_sure_invite_candidates":"Are you sure you want to invite the selected candidates?",
         "export_to_excel": "Generating report, It will be sent to your email.",
         "invite_candidate_to_apply" :"Invite Candidate to Apply",
         "invite_candidates_to_apply" :"Invite Candidates to Apply",

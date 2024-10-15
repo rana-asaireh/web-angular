@@ -166,7 +166,6 @@ export class SuggestedCandidatesComponent implements OnInit, OnDestroy {
 
 	resetSelectors(): void {
 		this.pageSelected = false;
-		this.isAllPagesSelected = false;
 		this.numberOfSelectedCandidates = 0;
 	}
 

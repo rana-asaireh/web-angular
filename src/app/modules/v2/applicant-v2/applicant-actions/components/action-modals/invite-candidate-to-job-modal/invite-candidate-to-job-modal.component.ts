@@ -10,6 +10,7 @@ import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+import { ModalService } from '@shared/components/modal/modal.service';
 
 @Component({
 	selector: 'hyr-invite-candidate-to-job-modal',
@@ -43,7 +44,8 @@ export class InviteCandidateToJobModalComponent implements OnInit {
 		private translateService: TranslateService,
 		private currentUserService: CurrentUserService,
 		private getFieldTranslation: getFieldTranslationPipe,
-		private modalService: NgbActiveModal,
+		private ngbModalService: NgbActiveModal,
+		private modalService: ModalService,
 	) {}
 
 	ngOnInit(): void {
@@ -79,7 +81,12 @@ export class InviteCandidateToJobModalComponent implements OnInit {
 		if (this.formGroup.valid) {
 			const jobListValue = this.formGroup.value?.jobsList;
 			this.isBulkAction
-				? this.modalService.close(jobListValue)
+				? this.modalService
+						.openConfirmationModal({ body: 'candidate_search.are_you_sure_invite_candidates' })
+						.result.then(() => {
+							this.ngbModalService.close(jobListValue);
+						})
+						.catch()
 				: this.invitedToJob.emit(this.formGroup.value?.jobsList);
 		}
 	}

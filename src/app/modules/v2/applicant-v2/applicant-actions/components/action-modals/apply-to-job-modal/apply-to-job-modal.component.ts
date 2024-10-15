@@ -9,6 +9,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+import { ModalService } from '@shared/components/modal/modal.service';
 
 @Component({
 	selector: 'hyr-apply-to-job-modal',
@@ -45,7 +46,8 @@ export class ApplyToJobModalComponent implements OnInit {
 		private candidateSearchService: CandidateSearchService,
 		private translateService: TranslateService,
 		private getFieldTranslation: getFieldTranslationPipe,
-		private modalService: NgbActiveModal,
+		private ngbModalService: NgbActiveModal,
+		private modalService: ModalService,
 	) {}
 
 	ngOnInit(): void {
@@ -76,7 +78,14 @@ export class ApplyToJobModalComponent implements OnInit {
 		this.formGroup.markAllAsTouched();
 		if (this.formGroup.valid) {
 			const jobListValue = this.formGroup.value?.jobsList;
-			this.isBulkAction ? this.modalService.close(jobListValue) : this.appliedToJob.emit(jobListValue);
+			this.isBulkAction
+				? this.modalService
+						.openConfirmationModal({ body: 'candidate_search.are_you_sure_bulk_shortlist_candidate' })
+						.result.then(() => {
+							this.ngbModalService.close(jobListValue);
+						})
+						.catch()
+				: this.appliedToJob.emit(jobListValue);
 		}
 	}
 
