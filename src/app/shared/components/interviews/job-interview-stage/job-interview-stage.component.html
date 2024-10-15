@@ -44,6 +44,14 @@
 				{{ interview.details.online_meetings[0].passcode }}
 			</div>
 		</div>
+		<div class="mb-1" *ngIf="interview.additional_information?.length">
+			<label class="font-weight-bolder m-0">
+				{{ 'talent_acquisition.additional_information' | translate }}:
+			</label>
+			<p class="mt-1 text-primary cursor-pointer text-underlined" (click)="viewAdditionalInformation()">
+				{{ 'others.view' | translate }}
+			</p>
+		</div>
 
 		<div
 			class="fs-16 mt-1"

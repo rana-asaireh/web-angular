@@ -67,8 +67,10 @@
         "warning_msg": "لقد أجريت بعض التغييرات ، هل انت متأكد انك تريد المغادرة دون حفظ؟",
         "create_new_job_extra_field": "إنشاء حقل إضافي لوظيفة شاغرة",
         "update_job_extra_field": "تحديث حقل إضافي لوظيفة شاغرة",
-        "create_new_interview_extra_field": "إنشاء حقل إضافي للمقابلة",
-        "update_interview_extra_field": "تحديث حقل إضافي للمقابلة",
+        "create_new_face-to-face-interview_extra_field": "إنشاء حقل إضافي للمقابلة الوجاهية",
+        "create_new_interview-form_extra_field": "إنشاء حقل إضافي للمقابلة",
+        "update_face-to-face-interview_extra_field": "تحديث حقل إضافي للمقابلة الوجاهية",
+        "update_interview-form_extra_field": "تحديث حقل إضافي للمقابلة",
         "insert_new_field": "إنشاء حقل إضافي جديد",
         "extra_field_added_successfully": "تم اضافة حقل اضافي جديد",
         "extra_field_updated_successfully": "تم تحديث الحقل الاضافي الجديد",
@@ -81,7 +83,8 @@
         "extra_fields": "الحقول الإضافية",
         "interview": "المقابلات",
         "interview_details": "تفاصيل المقابلة",
-        "face_to_face_interview": "اسئلة المقابلة الوجاهية"
+        "face_to_face_interview": "اسئلة المقابلة الوجاهية",
+        "interview_fields": "تخصيص حقول المقابلة"
     },
     "reminders": {
         "reminders": "المنبهات",
@@ -887,7 +890,17 @@
         "surveyThemes_list":"موضوعات الاستبيان - قائمة",
         "surveyThemes_create":"موضوعات الاستبيان - إنشاء",
         "surveyThemes_update":"موضوعات الاستبيان - تحديث",
-        "surveyThemes_delete":"موضوعات الاستبيان - حذف"
+        "surveyThemes_delete":"موضوعات الاستبيان - حذف",
+        "faceToFaceInterviewExtraFields": "أسئلة المقابلة الوجاهية",
+        "faceToFaceInterviewExtraFields_list": "أسئلة المقابلة الوجاهية - قائمة",
+        "faceToFaceInterviewExtraFields_create": "أسئلة المقابلة الوجاهية - إنشاء",
+        "faceToFaceInterviewExtraFields_update": "أسئلة المقابلة الوجاهية - تعديل",
+        "faceToFaceInterviewExtraFields_delete": "أسئلة المقابلة الوجاهية - حذف",
+        "interviewFormExtraFields": "حقول المقابلة الإضافية",
+        "interviewFormExtraFields_list": "حقول المقابلة الإضافية - قائمة",
+        "interviewFormExtraFields_create": "حقول المقابلة الإضافية - إنشاء",
+        "interviewFormExtraFields_update": "حقول المقابلة الإضافية - تعديل",
+        "interviewFormExtraFields_delete": "حقول المقابلة الإضافية - حذف"
     },
         "survey": {
             "filled_survey_error_msg": "الاستبيان خاصتك معبأ من قبل",
@@ -1279,7 +1292,9 @@
             "approvers": "الموافقون",
             "approval_flow":"مسار الموافقة"
         },
-
+        "interview_settings": {
+            "interview_settings": "إعدادات المقابلة"
+        },
         "email_templates": {
             "no_templates_found" : "لم يتم العثور على قوالب",
             "checklist_item": "عنصر القائمة",

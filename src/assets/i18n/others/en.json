@@ -225,6 +225,7 @@
         "name_in_AR":"Name in Arabic",
         ",": ",",
         "end_date":"End Date",
-        "start_date":"Start Date"
+        "start_date":"Start Date",
+        "view": "View"
     }
 }

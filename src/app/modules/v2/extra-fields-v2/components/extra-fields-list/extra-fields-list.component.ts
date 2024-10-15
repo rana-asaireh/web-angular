@@ -1,6 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { ActivatedRoute, ParamMap, Router } from '@angular/router';
+import { ActivatedRoute, Params, Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
@@ -12,6 +12,7 @@ import { ExtraField, ExtraFieldsList } from '@shared/models/extra-field.model';
 import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { ExtraFieldsServiceInterface } from '@v2/extra-fields-v2/services/extra-fields-interface.service';
+import { Subscription } from 'rxjs';
 
 @Component({
 	selector: 'hyr-extra-fields-list',
@@ -34,6 +35,7 @@ export class ExtraFieldsListComponent implements OnInit {
 	searchInputValue = '';
 	INPUT_BUILDER_INPUTS_ICONS = INPUT_BUILDER_INPUTS_ICONS;
 	extraFieldGroup!: string;
+	subscriptions: Subscription[] = [];
 
 	constructor(
 		public modalService: NgbModal,
@@ -46,14 +48,19 @@ export class ExtraFieldsListComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.extraFieldGroup = this.route.snapshot.params.group;
-		this.route.queryParamMap.subscribe((params: ParamMap) => {
-			const queryParams = this.route.snapshot.queryParams;
-			this.selectedFilter = queryParams?.filter || FilterStatusOptions.ACTIVE;
-			this.searchQuery = { term: queryParams?.term || '', status: this.selectedFilter };
-			this.paginationService.pagination.page = +(params.get('page') || '1');
-			this.searchInputValue = params.get(JOB_POST_GENERAL.TERM) || '';
-			this.getJobExtraFieldsList();
+		this.route.params.subscribe(params => {
+			this.subscriptions?.forEach(subscription => subscription.unsubscribe());
+			this.subscriptions = [];
+			this.extraFieldGroup = params.group;
+			this.subscriptions.push(
+				this.route.queryParamMap.subscribe((queryParams: Params) => {
+					this.selectedFilter = queryParams?.filter || FilterStatusOptions.ACTIVE;
+					this.searchQuery = { term: queryParams?.term || '', status: this.selectedFilter };
+					this.paginationService.pagination.page = +(queryParams.page || '1');
+					this.searchInputValue = queryParams[JOB_POST_GENERAL.TERM] || '';
+					this.getJobExtraFieldsList();
+				}),
+			);
 		});
 	}
 
