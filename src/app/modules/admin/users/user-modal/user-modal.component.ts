@@ -22,6 +22,7 @@ import { LANGUAGE } from '@shared/constants/website-settings';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 type actionType = 'edit' | 'create';
 
 @Component({
@@ -32,6 +33,7 @@ type actionType = 'edit' | 'create';
 export class UserModalComponent implements OnInit {
 	@Input() userId = '';
 	@Input() isGrantedUsersListType = false;
+	@Input() websiteSettings!: WebsiteSettings;
 	action: actionType = 'create';
 	loading = false;
 	errors: any = [];

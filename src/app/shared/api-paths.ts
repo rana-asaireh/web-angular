@@ -72,6 +72,7 @@ export const apiPaths = {
 			getSchedule: `${environment.apiPath}/users/schedule`,
 			getCalendarView: `${environment.apiPath}/users/calendar`,
 			updateDelegation: environment.apiPath + '/admins/{id}/delegation',
+			loginCheck: environment.apiPath + '/users/login-check',
 		},
 		reminders: {
 			actionsList: `${environment.apiPath}/sla-reminders/actions`,

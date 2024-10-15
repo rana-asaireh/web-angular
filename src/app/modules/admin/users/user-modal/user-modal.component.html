@@ -54,7 +54,7 @@
 							</hyr-dynamic-input-painter>
 						</div>
 
-						<div class="mb-3" *ngIf="!isSiteManager">
+						<div *ngIf="!isSiteManager">
 							<hyr-form-input
 								class="w-100"
 								[input]="orgStructures"
@@ -63,11 +63,13 @@
 							>
 							</hyr-form-input>
 						</div>
-						<hyr-dynamic-input-painter
-							*ngIf="!isGrantedUsersListType"
-							[formGroup]="form"
-							[inputData]="delegationFeature"
-						></hyr-dynamic-input-painter>
+						<div class="mt-3" *ngIf="websiteSettings.delegation_feature && !isGrantedUsersListType">
+							<hyr-dynamic-input-painter
+								[formGroup]="form"
+								[inputData]="delegationFeature"
+							></hyr-dynamic-input-painter>
+						</div>
+
 						<div class="mt-3" *ngIf="form.getRawValue()?.is_delegated">
 							<hyr-delegate-user-role-form
 								[isGrantedUsersListType]="isGrantedUsersListType"
