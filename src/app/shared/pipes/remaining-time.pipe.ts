@@ -19,23 +19,24 @@ export class RemainingTimePipe implements PipeTransform {
 		if (!(dateInDays || dateInHours || dateInMinutes)) {
 			return '';
 		}
-		return this.translateService.instant(
-			`job_seeker.${
-				dateInDays >= 1
-					? 'days_ago'
-					: dateInHours && dateInMinutes
-					? 'hr_and_min_ago'
-					: dateInHours
-					? 'hr_ago'
-					: dateInMinutes
-					? 'min_ago'
-					: ''
-			}`,
-			{
-				days: dateInDays,
-				hrs: dateInHours,
-				mins: dateInMinutes,
-			},
-		);
+		const translationKey = this.getTranslationKey({ days: dateInDays, hours: dateInHours, minutes: dateInMinutes });
+		return this.translateService.instant(translationKey, {
+			days: dateInDays,
+			hrs: dateInHours,
+			mins: dateInMinutes,
+		});
+	}
+
+	getTranslationKey({ days = 0, hours = 0, minutes = 0 }: { days: number; hours: number; minutes: number }): string {
+		if (days >= 1) {
+			return 'job_seeker.days_ago';
+		} else if (hours && minutes) {
+			return 'job_seeker.hr_and_min_ago';
+		} else if (hours) {
+			return 'job_seeker.hr_ago';
+		} else if (minutes) {
+			return 'job_seeker.min_ago';
+		}
+		return '';
 	}
 }

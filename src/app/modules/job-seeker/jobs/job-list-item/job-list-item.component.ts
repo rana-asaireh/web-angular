@@ -45,7 +45,9 @@ export class JobListItemComponent implements OnInit {
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.getLogo();
 		this.getMonthlySalaryRange();
-		this.orgStructureUnitsName = this.jobSeekerJobsService.getOrgStructureUnitsName({ jobPost: this.jobPost });
+		if (this.isOrgStructureUnitsVisible) {
+			this.orgStructureUnitsName = this.jobSeekerJobsService.getOrgStructureUnitsName({ jobPost: this.jobPost });
+		}
 	}
 
 	getMonthlySalaryRange(): void {
@@ -75,18 +77,16 @@ export class JobListItemComponent implements OnInit {
 	}
 
 	getLogo(): void {
-		const logoUrl =
-			this.jobPost?.basic_details?.org_structure?.logo?.translations?.[this.currentUserLanguage] ||
-			this.jobPost?.basic_details?.org_structure?.logo?.logo;
+		const logoDetails = this.jobPost?.basic_details?.org_structure?.logo;
+		const logoUrl = logoDetails?.translations?.[this.currentUserLanguage] || logoDetails?.logo;
+
 		if (logoUrl) {
 			this.logo = apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(logoUrl));
 		} else {
 			this.themeService.themeObservable$.pipe(take(1)).subscribe(theme => {
-				if (theme && theme.logo) {
-					this.logo = apiPaths.files.getFile.replace(
-						'{file_key}',
-						encodeURIComponent(theme.logo?.translations?.[this.currentUserLanguage] || theme.logo?.logo),
-					);
+				const themeLogoUrl = theme?.logo?.translations?.[this.currentUserLanguage] || theme?.logo?.logo;
+				if (themeLogoUrl) {
+					this.logo = apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(themeLogoUrl));
 				}
 			});
 		}

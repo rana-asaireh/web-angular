@@ -239,13 +239,13 @@ export class JobSeekerJobsService {
 	}
 
 	getOrgStructureUnitsName({ jobPost }: { jobPost: JobPostGETModel }): string {
-		const orgStructureUnits: string[] = [];
-		jobPost.basic_details?.org_structure_units?.forEach(unit => {
-			unit.name = this.getFieldTranslation.transform(unit);
-			if (jobPost.hidden_fields?.org_structure_units?.includes(unit._id)) {
-				orgStructureUnits.push(`${unit?.name.trim()}`);
-			}
-		});
+		const hiddenUnits = new Set(jobPost.hidden_fields?.org_structure_units || []);
+
+		const orgStructureUnits =
+			jobPost.basic_details?.org_structure_units
+				?.filter(unit => hiddenUnits.has(unit._id))
+				.map(unit => this.getFieldTranslation.transform(unit)?.trim()) || [];
+
 		return orgStructureUnits.join(this.translateService.instant('others.comma_v3'));
 	}
 

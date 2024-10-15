@@ -56,7 +56,12 @@
 			class="d-flex flex-column gap-1 p-0"
 			*ngIf="!isLoading && jobPosts?.docs?.length && !isCurrentUserLoggedIn"
 		>
-			<hyr-public-job-list-item [jobPost]="jobPost" class="w-100 d-block" *ngFor="let jobPost of jobPosts.docs">
+			<hyr-public-job-list-item
+				[jobPost]="jobPost"
+				[websiteSettings]="websiteSettings"
+				class="w-100 d-block"
+				*ngFor="let jobPost of jobPosts.docs"
+			>
 			</hyr-public-job-list-item>
 		</div>
 

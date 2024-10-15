@@ -1,5 +1,4 @@
 <hyr-primary-card-wrapper
-	[showHeader]="true"
 	[withH100]="true"
 	(click)="jobSeekerJobsService.navigateToJobDetails({ jobPostId: jobPost._id })"
 	class="cursor-pointer"
@@ -42,10 +41,7 @@
 						{{ jobPost?.basic_details?.org_structure | getFieldTranslation }}
 					</span>
 
-					<span
-						class="fs-14 text-color mt-1"
-						*ngIf="isOrgStructureUnitsVisible && jobPost?.hidden_fields?.org_structure_units?.length"
-					>
+					<span class="fs-14 text-color mt-1" *ngIf="orgStructureUnitsName">
 						{{ orgStructureUnitsName }}
 					</span>
 

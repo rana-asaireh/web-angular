@@ -27,7 +27,7 @@
 
 				<div class="d-flex flex-column align-self-sm-center pr-2">
 					<h6
-						class="font-weight-bold fs-16 text-truncate-one-line text-wrap fit-width-contnet mb-2"
+						class="font-weight-bold fs-16 text-truncate-one-line text-wrap fit-width-content mb-2"
 						[ngbTooltip]="jobTitle"
 						placement="top"
 					>
@@ -46,7 +46,7 @@
 						class="fs-14 text-color mt-1 text-wrap text-truncate-one-line"
 						[ngbTooltip]="orgStructureUnitsName"
 						placement="top"
-						*ngIf="isOrgStructureUnitsVisible && jobPost?.hidden_fields?.org_structure_units"
+						*ngIf="orgStructureUnitsName"
 					>
 						{{ orgStructureUnitsName }}
 					</span>
