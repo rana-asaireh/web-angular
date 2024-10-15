@@ -28,6 +28,7 @@ import { BenefitsDetails } from '@shared/models/benefits.model';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { OfferInvitationHistoryModalComponent } from './offer-invitation-history-modal/offer-invitation-history-modal.component';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { Subject, takeUntil } from 'rxjs';
 
 @Component({
 	selector: 'hyr-offer-action-form',
@@ -56,6 +57,7 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 	stageToView!: Stage;
 	currentStageName = '';
 	canDoActionOnJobApplication = false;
+	subscriptionSubject = new Subject<void>();
 
 	constructor(
 		private applicationDetailService: ApplicationDetailService,
@@ -79,9 +81,11 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes.currentStageToView && changes.currentStageToView.currentValue) {
+			this.subscriptionSubject.next();
 			this.getStageToView();
 		}
 		if (changes.application?.currentValue) {
+			this.subscriptionSubject.next();
 			this.getApplicationOffers();
 		}
 	}
@@ -184,6 +188,7 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 			if (currentStage) {
 				this.applicationDetailService
 					.getApplicationOffersHistory(this.applicationId, currentStage, this.editableMode)
+					.pipe(takeUntil(this.subscriptionSubject))
 					.subscribe((data: HiringOfferModel[]) => {
 						// if the request to get active then fill active offer
 						this.activeOffer = !this.editableMode
