@@ -55,7 +55,7 @@ export class SalaryBenefitsListComponent implements OnInit {
 				name: queryParams?.term || '',
 			};
 			this.paginationService.pagination.page = +(params.get('page') || '1');
-			this.getSalaryBenefits(this.searchQuery.status || FilterStatusOptions.ACTIVE, this.searchQuery.name);
+			this.getSalaryBenefits(this.searchQuery.status, this.searchQuery.name);
 		});
 		this.initRoles();
 		this.defaultCurrency = this.websiteSettingsService.getWebsiteSettings().default_currency;
