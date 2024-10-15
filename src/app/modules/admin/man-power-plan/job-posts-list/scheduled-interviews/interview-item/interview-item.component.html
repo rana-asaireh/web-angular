@@ -241,9 +241,12 @@
 					<span class="text-capitalize font-weight-bold">
 						{{ 'talent_acquisition.additional_information' | translate }}
 					</span>
-					<p class="mt-1 text-primary cursor-pointer text-underlined" (click)="viewAdditionalInformation()">
+					<a
+						class="d-block mt-1 text-primary cursor-pointer text-underlined"
+						(click)="viewAdditionalInformation()"
+					>
 						{{ 'others.view' | translate }}
-					</p>
+					</a>
 				</div>
 				<div class="mt-3" [ngClass]="{ 'opacity-50': evaluationFilled }">
 					<hyr-interview-types-with-icon

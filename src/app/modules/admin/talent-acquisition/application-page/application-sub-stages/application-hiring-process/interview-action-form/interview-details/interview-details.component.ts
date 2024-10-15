@@ -8,7 +8,6 @@ import { TranslateService } from '@ngx-translate/core';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 import spacetime from 'spacetime';
 import { INTERVIEW_CHANNEL } from '@shared/constants/stages';
-import { TIME_ZONES } from '@shared/constants/general';
 import { getClickableLink } from '@shared/utilities/url';
 import { InterviewDateTimePopUpComponent } from '@shared/components/interviews/interview-slot-details/interview-date-time-pop-up/interview-date-time-pop-up.component';
 import { ExtraFieldsService } from '@v2/extra-fields-v2/services/extra-fields.service';
@@ -23,9 +22,6 @@ export class InterviewDetailsComponent implements OnChanges {
 	@Input() stage?: string;
 	@Input() interview!: InterviewGETModel;
 	@ViewChild('interviewDateTimePopup') interviewDateTimePopup: any;
-	dateTimeDetailsForInterviewModalReference: any;
-	selectedInterview: InterviewGETModel | null = null;
-	TIME_ZONES = TIME_ZONES;
 	interviewLocation: LocationGetModel | undefined;
 	INTERVIEW_CHANNEL = INTERVIEW_CHANNEL;
 	fullNamePipe: FullNamePipe;

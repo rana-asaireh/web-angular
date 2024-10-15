@@ -80,7 +80,7 @@ export class ExtraFieldsService implements ExtraFieldsServiceInterface {
 	}
 
 	getValues(id: string, group: string, params?: { [key: string]: string }): Observable<ExtraFieldValue[]> {
-		const langage = (this.currentUserService.getCurrentLanguage() || LANGUAGE.EN).toUpperCase();
+		const language = (this.currentUserService.getCurrentLanguage() || LANGUAGE.EN).toUpperCase();
 		return this.http
 			.get<ExtraFieldValue[]>(apiPaths.admin.extraFields.values.replace('{group}', group).replace('{id}', id), {
 				params,
@@ -88,7 +88,7 @@ export class ExtraFieldsService implements ExtraFieldsServiceInterface {
 			.pipe(
 				map((data: ExtraFieldValue[]) => {
 					data.forEach(value => {
-						value.input.value = this.parseFieldValue(value.input, langage);
+						value.input.value = this.parseFieldValue(value.input, language);
 					});
 					return data;
 				}),
@@ -144,20 +144,25 @@ export class ExtraFieldsService implements ExtraFieldsServiceInterface {
 		formValue: { [key: string]: string | undefined | NgbTimeStruct },
 		fields: DynamicInput[],
 	): { [key: string]: string | undefined | NgbTimeStruct } {
-		fields
-			.filter(
-				field => [INPUT_BUILDER_TYPES.DATE, INPUT_BUILDER_TYPES.TIME_PICKER].includes(field.type) && field._id,
-			)
-			.forEach(field => {
-				const fieldId = field._id || '';
-				if (field.type === INPUT_BUILDER_TYPES.DATE) {
-					formValue[fieldId] = formValue[fieldId] ? yearMonthDay(formValue[fieldId]) : undefined;
-				} else if (field.type === INPUT_BUILDER_TYPES.TIME_PICKER) {
-					formValue[fieldId] = formValue[fieldId]
-						? hoursMinutesSeconds(formValue[fieldId] as NgbTimeStruct)
-						: undefined;
+		return fields.reduce(
+			(updatedFormValue, field) => {
+				const fieldId = field._id;
+				const value = updatedFormValue[fieldId || ''];
+				if (!value || !fieldId) {
+					return updatedFormValue;
 				}
-			});
-		return formValue;
+
+				switch (field.type) {
+					case INPUT_BUILDER_TYPES.DATE:
+						updatedFormValue[fieldId] = yearMonthDay(value);
+						break;
+					case INPUT_BUILDER_TYPES.TIME_PICKER:
+						updatedFormValue[fieldId] = hoursMinutesSeconds(value as NgbTimeStruct);
+						break;
+				}
+				return updatedFormValue;
+			},
+			{ ...formValue },
+		);
 	}
 }
