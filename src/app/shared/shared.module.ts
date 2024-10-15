@@ -170,6 +170,7 @@ import { DynamicInputSchemaFillAnswerPipe } from './pipes/dynamic-Input-schema-f
 import { getFieldTranslationPipe } from './pipes/get-field-translation.pipe';
 import { ApprovalStatusComponent } from './components/hyr-ui/components/approval-status/approval-status.component';
 import { UsersDelegationsOptionsListComponent } from '@v2/delegation/components/users-delegations-options-list/users-delegations-options-list.component';
+import { RemainingTimePipe } from './pipes/remaining-time.pipe';
 
 const components = [
 	LazyLoadingTemplateComponent,
@@ -311,6 +312,7 @@ const components = [
 	JobRenderActionComponent,
 	InterviewDateTimePopUpComponent,
 	PluralTranslatePipe,
+	RemainingTimePipe,
 	MapModalComponent,
 	ImageComponent,
 	NoDataAvailableComponent,

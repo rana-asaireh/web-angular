@@ -37,6 +37,7 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 	@Input() defaultValues: { [key in string]: string } = {};
 	@Input() schemaBuilderFormGroup: FormGroup = new FormGroup({});
 	@Input() customizedFilter = false;
+	@Input() withSearchFilter = false;
 	@Input() listOfCustomizedFilters?: { [key: string]: boolean };
 	@ContentChild('advancedSchemaFilterTemplate') advancedSchemaFilterTemplate!: TemplateRef<any>;
 	@Output() resetSearch = new EventEmitter();

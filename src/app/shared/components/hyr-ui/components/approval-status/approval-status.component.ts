@@ -31,7 +31,7 @@ export class ApprovalStatusComponent implements OnInit {
 		this.approverName = this.joinArrayPipe.transform(
 			Array.isArray(this.approver) ? this.approver : [this.approver],
 			this.approverNameKey,
-			this.translateService.instant('others.comma_v3'),
+			this.translateService.instant('others.comma_v4'),
 		);
 	}
 }

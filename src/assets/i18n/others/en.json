@@ -159,6 +159,7 @@
         "all_documents": "All documents",
         "notification" :"Notification",
         "side_filter_new":"Side Filter",
+        "filter":"Filter",
         "by":"by",
         "on":"on",
         "add_now":"Add now",

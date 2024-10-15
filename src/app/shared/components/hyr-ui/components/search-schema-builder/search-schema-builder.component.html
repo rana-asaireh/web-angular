@@ -1,4 +1,14 @@
 <div class="bg-white" *ngIf="!customizedFilter || (customizedFilter && listOfCustomizedFilters)">
+	<div *ngIf="withSearchFilter" class="mb-3">
+		<hyr-search-input
+			[canShowFilter]="false"
+			[canShowSearch]="true"
+			(resetSearch)="reset($event)"
+			(termUpdated)="searchSubmit.emit($event)"
+			[value]="searchInputValue"
+			[searchInputFormGroup]="schemaBuilderFormGroup"
+		></hyr-search-input>
+	</div>
 	<form [formGroup]="schemaBuilderFormGroup">
 		<div *ngFor="let filter of searchSchema">
 			<ng-container *ngFor="let section of filter.filter_inputs; index as i">
@@ -107,7 +117,10 @@
 			[ngTemplateOutlet]="advancedSchemaFilterTemplate"
 		></ng-container>
 	</form>
-	<div class="d-flex bg-white gap-1 justify-content-center sticky mx-n4 px-4">
+	<div
+		class="d-flex justify-content-center sticky gap-1 mx-n4 px-4"
+		[ngClass]="{ 'bg-white sticky': !withSearchFilter }"
+	>
 		<hyr-button
 			*ngIf="searchButton"
 			label="others.search"

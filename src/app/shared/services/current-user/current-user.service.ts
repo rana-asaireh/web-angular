@@ -630,4 +630,8 @@ export class CurrentUserService {
 			event: GOOGLE_TAGS_EVENTS.USER_LOGIN,
 		});
 	}
+
+	isLoggedInAndNotJobSeeker(): boolean {
+		return this.isCurrentUserLoggedIn() && this.getUserType() !== USER_TYPES.JOB_SEEKER;
+	}
 }
