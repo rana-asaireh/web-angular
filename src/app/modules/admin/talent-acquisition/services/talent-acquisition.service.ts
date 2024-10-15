@@ -1024,7 +1024,7 @@ export class TalentAcquisitionService {
 		return this.http.post(
 			`${apiPaths.admin.talentAcquisition.inviteCandidatesToApply.replace('{jobPostId}', selectedJobId || '')}`,
 			{
-				selected_applicants: selectedApplicantsIds,
+				selected_items: selectedApplicantsIds,
 				all_applications: allPagesSelected,
 				type,
 				search_query,
@@ -1041,7 +1041,7 @@ export class TalentAcquisitionService {
 	}: BulkShortlistBodyModel): Observable<{}> {
 		return this.http.post(apiPaths.admin.talentAcquisition.bulkShortlistCandidates, {
 			job_post: selectedJobId,
-			selected_applicants: selectedApplicantsIds,
+			selected_items: selectedApplicantsIds,
 			all_applications: allPagesSelected,
 			type,
 			search_query,
