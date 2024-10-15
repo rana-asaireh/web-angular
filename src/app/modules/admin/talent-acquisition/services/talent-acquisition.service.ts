@@ -978,7 +978,6 @@ export class TalentAcquisitionService {
 	openBulkInviteCandidates({
 		currentJobId = '',
 		canApplyCandidatesToJob,
-		selectedJobseekersIds,
 		selectedApplicantsIds,
 		allPagesSelected,
 		search_query,
@@ -995,7 +994,6 @@ export class TalentAcquisitionService {
 			.then((jobId: string) => {
 				this[canApplyCandidatesToJob ? 'bulkShortlistCandidates' : 'inviteCandidatesToApplyJob']({
 					selectedJobId: jobId,
-					selectedJobseekersIds,
 					allPagesSelected,
 					selectedApplicantsIds,
 					search_query,
@@ -1018,7 +1016,6 @@ export class TalentAcquisitionService {
 
 	inviteCandidatesToApplyJob({
 		selectedJobId,
-		selectedJobseekersIds,
 		selectedApplicantsIds,
 		allPagesSelected,
 		type,
@@ -1028,7 +1025,6 @@ export class TalentAcquisitionService {
 			`${apiPaths.admin.talentAcquisition.inviteCandidatesToApply.replace('{jobPostId}', selectedJobId || '')}`,
 			{
 				selected_applicants: selectedApplicantsIds,
-				jobseekers: selectedJobseekersIds,
 				all_applications: allPagesSelected,
 				type,
 				search_query,
@@ -1038,7 +1034,6 @@ export class TalentAcquisitionService {
 
 	bulkShortlistCandidates({
 		selectedJobId,
-		selectedJobseekersIds,
 		allPagesSelected,
 		selectedApplicantsIds,
 		type,
@@ -1046,7 +1041,6 @@ export class TalentAcquisitionService {
 	}: BulkShortlistBodyModel): Observable<{}> {
 		return this.http.post(apiPaths.admin.talentAcquisition.bulkShortlistCandidates, {
 			job_post: selectedJobId,
-			jobseekers: selectedJobseekersIds,
 			selected_applicants: selectedApplicantsIds,
 			all_applications: allPagesSelected,
 			type,

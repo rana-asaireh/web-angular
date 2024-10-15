@@ -123,7 +123,7 @@ export class CandidatesListV2Component implements OnInit, OnChanges, OnDestroy {
 	openBulkInviteCandidates(): void {
 		this.bulkCandidateInvited.emit({
 			canApplyCandidatesToJob: this.canApplyCandidateToJob,
-			selectedJobseekersIds: this.formGroup.value.selectedCandidatesIds,
+			selectedApplicantsIds: this.formGroup.value.selectedCandidatesIds,
 			allPagesSelected: this.isAllPagesSelected,
 		});
 	}

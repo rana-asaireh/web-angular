@@ -377,8 +377,7 @@ export interface BulkShortlistBodyModel {
 	currentJobId?: string;
 	selectedJobId?: string;
 	canApplyCandidatesToJob?: boolean;
-	selectedJobseekersIds?: string[];
-	selectedApplicantsIds?: string[];
+	selectedApplicantsIds: string[];
 	allPagesSelected?: boolean;
 	type?: bulkShortlistPagesType;
 	search_query?: { [key: string]: string | boolean | number | undefined };
