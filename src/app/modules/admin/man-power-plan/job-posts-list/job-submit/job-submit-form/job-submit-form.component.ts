@@ -1677,7 +1677,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		if (this.form.controls.internalHiring) {
 			this.form.controls.internalHiring.patchValue(this.formInitialValue?.internalHiring || 'both');
 		}
+
 		if (
+			this.formInitialValue?.visibleToJobseeker === undefined &&
 			this.form.controls.visibleToJobseeker &&
 			this.websiteSettings?.job_post_visibility !== JOB_VISABILITY.NEITHER
 		) {
