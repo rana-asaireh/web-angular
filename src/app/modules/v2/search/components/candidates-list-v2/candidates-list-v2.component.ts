@@ -34,18 +34,12 @@ export class CandidatesListV2Component implements OnInit, OnChanges, OnDestroy {
 	@Output() pageChanged = new EventEmitter();
 	@Output() resetSearch = new EventEmitter();
 	@Output() bulkCandidateInvited = new EventEmitter();
-	pageSelected = false;
+	isPageSelected = false;
 	isAllPagesSelected = false;
 	formGroup = new FormGroup({});
 	numberOfSelectedCandidates = 0;
 	allCandidatesIds: string[] = [];
-	bulkCandidateInvitation: SelectionAction = {
-		key: BULK_ACTIONS.INVITE_CANDIDATES,
-		label: 'talent_acquisition.send_invie_to_selected',
-		roles: [FIXED_ROLES.recruiter.key],
-		permissions: [ADMIN_ROLES.JOB_APPLICATION_APPLY_APPLICANT],
-	};
-	selectionActions = [this.bulkCandidateInvitation];
+	selectionActions: SelectionAction[] = [];
 	canApplyCandidateToJob = false;
 	numberOfApplications: DynamicInput = {
 		key: JOB_POST_GENERAL.SORT_APPLICATION_BY,
@@ -98,9 +92,7 @@ export class CandidatesListV2Component implements OnInit, OnChanges, OnDestroy {
 		});
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.canApplyCandidateToJob = this.websiteSettings.can_apply_candidate_to_job;
-		this.bulkCandidateInvitation.label = this.canApplyCandidateToJob
-			? 'talent_acquisition.bulk_shortlist'
-			: 'talent_acquisition.send_invie_to_selected';
+		this.selectionActions = [this.generateBulkCandidateInvitationButton()];
 		this.isCandidateSearch = this.router.url.includes('candidate-search');
 	}
 
@@ -112,8 +104,19 @@ export class CandidatesListV2Component implements OnInit, OnChanges, OnDestroy {
 		}
 	}
 
+	generateBulkCandidateInvitationButton(): SelectionAction {
+		return {
+			key: BULK_ACTIONS.JOB_INVITE_CANDIDATES,
+			label: this.canApplyCandidateToJob
+				? 'talent_acquisition.bulk_shortlist'
+				: 'talent_acquisition.send_invite_to_selected',
+			roles: [FIXED_ROLES.recruiter.key],
+			permissions: [ADMIN_ROLES.JOB_APPLICATION_APPLY_APPLICANT],
+		};
+	}
+
 	getCandidatesIds(): string[] {
-		return this.candidates?.docs?.map(candidate => candidate._id) || [];
+		return this.candidates?.docs?.map(({ _id }) => _id) || [];
 	}
 
 	selectionActionSubmit(): void {
@@ -160,16 +163,10 @@ export class CandidatesListV2Component implements OnInit, OnChanges, OnDestroy {
 			);
 	}
 
-	onSelectPage({
-		event,
-		isSelectAllPagesEvent,
-	}: {
-		event: { checked: boolean };
-		isSelectAllPagesEvent: boolean;
-	}): void {
-		this.pageSelected = event.checked;
-		this.isAllPagesSelected = isSelectAllPagesEvent && event.checked;
-		this.numberOfSelectedCandidates = this.pageSelected ? this.allCandidatesIds?.length : 0;
+	onSelectPage({ checked, isSelectAllPagesEvent }: { checked: boolean; isSelectAllPagesEvent: boolean }): void {
+		this.isPageSelected = checked;
+		this.isAllPagesSelected = isSelectAllPagesEvent && checked;
+		this.numberOfSelectedCandidates = this.isPageSelected ? this.allCandidatesIds?.length : 0;
 	}
 
 	updateNumberOfCandidates(): void {
@@ -177,7 +174,7 @@ export class CandidatesListV2Component implements OnInit, OnChanges, OnDestroy {
 	}
 
 	resetSelectors(): void {
-		this.pageSelected = false;
+		this.isPageSelected = false;
 		this.isAllPagesSelected = false;
 		this.numberOfSelectedCandidates = 0;
 	}

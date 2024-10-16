@@ -52,7 +52,6 @@ export class ApplyToJobModalComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.formGroup.addControl('jobsList', this.inputsGenerator.generateFormControl(this.jobsList));
-		this.userId = this.isBulkAction ? '' : this.userId;
 
 		this.getJobsList();
 	}
@@ -79,14 +78,18 @@ export class ApplyToJobModalComponent implements OnInit {
 		if (this.formGroup.valid) {
 			const jobListValue = this.formGroup.value?.jobsList;
 			this.isBulkAction
-				? this.modalService
-						.openConfirmationModal({ body: 'candidate_search.are_you_sure_bulk_shortlist_candidate' })
-						.result.then(() => {
-							this.ngbModalService.close(jobListValue);
-						})
-						.catch()
+				? this.openBulkConfirmationModal({ jobId: jobListValue })
 				: this.appliedToJob.emit(jobListValue);
 		}
+	}
+
+	openBulkConfirmationModal({ jobId }: { jobId: string }): void {
+		this.modalService
+			.openConfirmationModal({ body: 'candidate_search.are_you_sure_bulk_shortlist_candidate' })
+			.result.then(() => {
+				this.ngbModalService.close(jobId);
+			})
+			.catch();
 	}
 
 	formatDropdownItemLabel(job: JobPostGETModel): string {

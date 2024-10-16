@@ -379,8 +379,12 @@ export interface BulkShortlistBodyModel {
 	canApplyCandidatesToJob?: boolean;
 	selectedApplicantsIds: string[];
 	allPagesSelected?: boolean;
-	type?: bulkShortlistPagesType;
+	type?: BULK_SHORTLIST_PAGES_TYPE;
 	search_query?: { [key: string]: string | boolean | number | undefined };
 }
 
-export type bulkShortlistPagesType = 'candidate_search' | 'job_applications' | 'suggested_candidates';
+export enum BULK_SHORTLIST_PAGES_TYPE {
+	CANDIDATE_SEARCH = 'candidate_search',
+	JOB_APPLICATIONS = 'job_applications',
+	SUGGESTED_CANDIDATES = 'suggested_candidates',
+}

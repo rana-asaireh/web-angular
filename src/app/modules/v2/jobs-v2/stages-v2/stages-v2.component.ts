@@ -2,7 +2,7 @@ import { Component, OnDestroy, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { Applicant, Applicants, SelectionAction } from '@shared/models/applicant';
+import { Applicant, Applicants, BULK_SHORTLIST_PAGES_TYPE, SelectionAction } from '@shared/models/applicant';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -137,13 +137,8 @@ export class StagesV2Component implements OnInit, OnDestroy {
 	searchInputValue = '';
 	socketSubscription!: Subscription;
 	isShowQuestionnairesFilters = false;
-	bulkCandidateInvitation: SelectionAction = {
-		key: BULK_ACTIONS.INVITE_CANDIDATES,
-		label: 'talent_acquisition.send_invie_to_selected',
-		roles: [FIXED_ROLES.recruiter.key],
-		permissions: [ADMIN_ROLES.JOB_APPLICATION_APPLY_APPLICANT],
-	};
-	selectionActions = [this.bulkCandidateInvitation];
+
+	selectionActions: SelectionAction[] = [];
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -180,9 +175,18 @@ export class StagesV2Component implements OnInit, OnDestroy {
 		this.lang = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.canApplyCandidateToJob = this.websiteSettings.can_apply_candidate_to_job;
-		this.bulkCandidateInvitation.label = this.canApplyCandidateToJob
-			? 'talent_acquisition.bulk_shortlist'
-			: 'talent_acquisition.send_invie_to_selected';
+		this.selectionActions = [this.generateBulkCandidateInvitationButton()];
+	}
+
+	generateBulkCandidateInvitationButton(): SelectionAction {
+		return {
+			key: BULK_ACTIONS.JOB_INVITE_CANDIDATES,
+			label: this.canApplyCandidateToJob
+				? 'talent_acquisition.bulk_shortlist'
+				: 'talent_acquisition.send_invite_to_selected',
+			roles: [FIXED_ROLES.recruiter.key],
+			permissions: [ADMIN_ROLES.JOB_APPLICATION_APPLY_APPLICANT],
+		};
 	}
 
 	getJobDetails(jobId: string): void {
@@ -265,7 +269,7 @@ export class StagesV2Component implements OnInit, OnDestroy {
 		this.stageUpdated = true;
 		this.selectedApplicantsIds = [];
 		this.selectedApplicantsIdsForBulkInterview = [];
-		this.selectionActions = [this.bulkCandidateInvitation];
+		this.selectionActions = [this.generateBulkCandidateInvitationButton()];
 		this.activeStage = stage;
 		this.selectionBarInfo = { stage_id: stage._id, job_post: this.jobId };
 
@@ -548,15 +552,9 @@ export class StagesV2Component implements OnInit, OnDestroy {
 		const allowedSelectedIds = this.selectedApplicantsIds.length - numberOfInterviewees;
 		switch (event.action) {
 			case BULK_ACTIONS.INTERVIEW:
-				if (!allowedSelectedIds) {
-					this.toastService.show('talent_acquisition.cant_bulk_interview_msg', {
-						classname: 'bg-danger text-light',
-					});
-					return;
-				}
 				this.openBulkInterview(allowedSelectedIds);
 				break;
-			case BULK_ACTIONS.INVITE_CANDIDATES:
+			case BULK_ACTIONS.JOB_INVITE_CANDIDATES:
 				this.openBulkInviteCandidates();
 				break;
 		}
@@ -569,11 +567,17 @@ export class StagesV2Component implements OnInit, OnDestroy {
 			selectedApplicantsIds: this.selectedApplicantsIds?.map(id => id.replace('EX-', '')),
 			allPagesSelected: this.selectedAll,
 			search_query: this.searchQuery,
-			type: 'job_applications',
+			type: BULK_SHORTLIST_PAGES_TYPE.JOB_APPLICATIONS,
 		});
 	}
 
 	openBulkInterview(allowedSelectedIds: number): void {
+		if (!allowedSelectedIds) {
+			this.toastService.show('talent_acquisition.cant_bulk_interview_msg', {
+				classname: 'bg-danger text-light',
+			});
+			return;
+		}
 		const modalReference = this.modalService.open(InterviewActionComponent, {
 			centered: true,
 			size: 'lg',

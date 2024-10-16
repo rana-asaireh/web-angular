@@ -2,7 +2,7 @@
     "talent_acquisition": {
         "bulk_invite_candidate_success_message" : "Bulk invite is running in background, this may take some time",
         "bulk_shortlist_candidate_success_message" : "Bulk shortlist is running in background, this may take some time",
-        "send_invie_to_selected" :"Send Invite to Selected",
+        "send_invite_to_selected" :"Send Invite to Selected",
         "bulk_shortlist" : "Bulk Shortlist",
         "other_item":"Other Item",
         "approve_date" : "Approve Date",

@@ -19,8 +19,8 @@ export class SuggestedCandidateCardComponent implements OnInit, OnChanges {
 	@Input() currentLang!: string;
 	@Input() formGroup = new FormGroup({});
 	@Input() allCandidatesIds: string[] = [];
-	@Input() allSelected = false;
-	@Input() pageSelected = false;
+	@Input() isAllPagesSelected = false;
+	@Input() isPageSelected = false;
 	@Output() selectCandidateCheckboxUpdated = new EventEmitter();
 	@Output() tagsAdded = new EventEmitter<any>();
 	@Output() removedFromFolder = new EventEmitter<any>();
@@ -74,10 +74,14 @@ export class SuggestedCandidateCardComponent implements OnInit, OnChanges {
 
 	ngOnChanges(changes: SimpleChanges): void {
 		// fill or clear checkboxes depending on page select checkbox
-		if (changes?.allSelected || changes?.allCandidatesIds || changes?.pageSelected) {
-			this.selectCandidate.answer = this.allSelected || this.pageSelected ? this.allCandidatesIds : [];
-			this.selectCandidate.options = [{ option: this.profile._id, _id: this.profile._id, label: ' ' }];
-			this.selectCandidate = { ...this.selectCandidate };
+		if (changes?.isAllPagesSelected || changes?.allCandidatesIds || changes?.isPageSelected) {
+			this.assignSelectCandidateInputAnswer();
 		}
+	}
+
+	assignSelectCandidateInputAnswer(): void {
+		this.selectCandidate.answer = this.isAllPagesSelected || this.isPageSelected ? this.allCandidatesIds : [];
+		this.selectCandidate.options = [{ option: this.profile._id, _id: this.profile._id, label: ' ' }];
+		this.selectCandidate = { ...this.selectCandidate };
 	}
 }

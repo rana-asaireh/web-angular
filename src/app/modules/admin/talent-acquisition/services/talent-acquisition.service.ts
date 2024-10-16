@@ -1022,7 +1022,10 @@ export class TalentAcquisitionService {
 		search_query,
 	}: BulkShortlistBodyModel): Observable<{}> {
 		return this.http.post(
-			`${apiPaths.admin.talentAcquisition.inviteCandidatesToApply.replace('{jobPostId}', selectedJobId || '')}`,
+			`${apiPaths.admin.talentAcquisition.bulkInviteCandidatesToApply.replace(
+				'{jobPostId}',
+				selectedJobId || '',
+			)}`,
 			{
 				selected_items: selectedApplicantsIds,
 				all_applications: allPagesSelected,

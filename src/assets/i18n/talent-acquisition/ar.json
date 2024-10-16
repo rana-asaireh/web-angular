@@ -2,7 +2,7 @@
     "talent_acquisition": {
         "bulk_invite_candidate_success_message" : "تم دعوة المرشح (المرشحين) بنجاح, هذا الاجراء سيحتاج بعض الوقت.",
         "bulk_shortlist_candidate_success_message" : "تم اختيار المرشح (المرشحين) بنجاح, هذا الاجراء سيحتاج بعض الوقت.",
-        "send_invie_to_selected" :"إرسال دعوة للمرشحين المختارين",
+        "send_invite_to_selected" :"إرسال دعوة للمرشحين المختارين",
         "bulk_shortlist" : "اختيار مرشحين للوظيفة",
         "other_item":"عنصر آخر",
         "approve_date" : "تاريخ الموافقة",

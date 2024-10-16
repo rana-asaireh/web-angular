@@ -6,7 +6,7 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { TalentAcquisitionService } from '../services/talent-acquisition.service';
 import { SuggestedCandidates } from '@shared/models/suggested-candidates.model';
-import { JobSeeker, SelectionAction } from '@shared/models/applicant';
+import { BULK_SHORTLIST_PAGES_TYPE, JobSeeker, SelectionAction } from '@shared/models/applicant';
 import { CandidateSearchService } from '../candidate-search/services/candidate-search.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -25,7 +25,7 @@ import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
 export class SuggestedCandidatesComponent implements OnInit, OnDestroy {
 	jobId = '';
 	jobTitle = '';
-	pageSelected = false;
+	isPageSelected = false;
 	isAllPagesSelected = false;
 	formGroup = new FormGroup({});
 	numberOfSelectedCandidates = 0;
@@ -37,13 +37,7 @@ export class SuggestedCandidatesComponent implements OnInit, OnDestroy {
 	suggestedCandidates!: SuggestedCandidates;
 	currentUserLanguage = '';
 	websiteSettings!: WebsiteSettings;
-	bulkCandidateInvitation: SelectionAction = {
-		key: BULK_ACTIONS.INVITE_CANDIDATES,
-		label: 'talent_acquisition.send_invie_to_selected',
-		roles: [FIXED_ROLES.recruiter.key],
-		permissions: [ADMIN_ROLES.JOB_APPLICATION_APPLY_APPLICANT],
-	};
-	selectionActions = [this.bulkCandidateInvitation];
+	selectionActions: SelectionAction[] = [];
 
 	constructor(
 		private location: Location,
@@ -60,6 +54,7 @@ export class SuggestedCandidatesComponent implements OnInit, OnDestroy {
 	) {}
 
 	ngOnInit(): void {
+		this.generateBulkCandidateInvitationButton();
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
 			this.paginationService.pagination.page = +(params.get('page') || '1');
@@ -76,17 +71,22 @@ export class SuggestedCandidatesComponent implements OnInit, OnDestroy {
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.currency = this.websiteSettings.default_currency;
 		this.canApplyCandidateToJob = this.websiteSettings.can_apply_candidate_to_job;
-		this.bulkCandidateInvitation.label = this.canApplyCandidateToJob
-			? 'talent_acquisition.bulk_shortlist'
-			: 'talent_acquisition.send_invie_to_selected';
+		this.selectionActions = [this.generateBulkCandidateInvitationButton()];
+	}
+
+	generateBulkCandidateInvitationButton(): SelectionAction {
+		return {
+			key: BULK_ACTIONS.JOB_INVITE_CANDIDATES,
+			label: this.canApplyCandidateToJob
+				? 'talent_acquisition.bulk_shortlist'
+				: 'talent_acquisition.send_invite_to_selected',
+			roles: [FIXED_ROLES.recruiter.key],
+			permissions: [ADMIN_ROLES.JOB_APPLICATION_APPLY_APPLICANT],
+		};
 	}
 
 	getCandidatesIds(): string[] {
-		return this.suggestedCandidates?.docs?.map(suggestedCandidate => suggestedCandidate?.jobseekers?._id) || [];
-	}
-
-	selectionActionSubmit(): void {
-		this.openBulkInviteCandidates();
+		return this.suggestedCandidates?.docs?.map(({ jobseekers }) => jobseekers?._id) || [];
 	}
 
 	openBulkInviteCandidates(): void {
@@ -99,14 +99,14 @@ export class SuggestedCandidatesComponent implements OnInit, OnDestroy {
 				: selectedApplicantsIds,
 			allPagesSelected: this.isAllPagesSelected,
 			search_query: { job_post: this.jobId },
-			type: 'suggested_candidates',
+			type: BULK_SHORTLIST_PAGES_TYPE.SUGGESTED_CANDIDATES,
 		});
 	}
 
 	getNonSelectedSeekers({ selectedApplicantsIds }: { selectedApplicantsIds: string[] }): string[] {
 		return (
 			this.suggestedCandidates?.docs
-				?.map(suggestedCandidate => suggestedCandidate.jobseekers._id)
+				?.map(({ jobseekers }) => jobseekers?._id)
 				?.filter(id => !selectedApplicantsIds?.includes(id)) || []
 		);
 	}
@@ -148,16 +148,10 @@ export class SuggestedCandidatesComponent implements OnInit, OnDestroy {
 		this.modalService.dismissAll();
 	}
 
-	onSelectPage({
-		event,
-		isSelectAllPagesEvent,
-	}: {
-		event: { checked: boolean };
-		isSelectAllPagesEvent: boolean;
-	}): void {
-		this.pageSelected = event.checked;
-		this.isAllPagesSelected = isSelectAllPagesEvent && event.checked;
-		this.numberOfSelectedCandidates = this.pageSelected ? this.allCandidatesIds?.length : 0;
+	onSelectPage({ checked, isSelectAllPagesEvent }: { checked: boolean; isSelectAllPagesEvent: boolean }): void {
+		this.isPageSelected = checked;
+		this.isAllPagesSelected = isSelectAllPagesEvent && checked;
+		this.numberOfSelectedCandidates = this.isPageSelected ? this.allCandidatesIds?.length : 0;
 	}
 
 	updateNumberOfCandidates(): void {
@@ -165,7 +159,7 @@ export class SuggestedCandidatesComponent implements OnInit, OnDestroy {
 	}
 
 	resetSelectors(): void {
-		this.pageSelected = false;
+		this.isPageSelected = false;
 		this.numberOfSelectedCandidates = 0;
 	}
 

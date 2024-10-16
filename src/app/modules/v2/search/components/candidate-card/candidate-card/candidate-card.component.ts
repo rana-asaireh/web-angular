@@ -34,7 +34,7 @@ export class CandidateCardComponent implements OnInit, OnChanges {
 	@Input() isConvertedMonthlySalaryShown = false;
 	@Input() formGroup = new FormGroup({});
 	@Input() allCandidatesIds: string[] = [];
-	@Input() allSelected = false;
+	@Input() isPageSelected = false;
 	@Output() removedFromFolder = new EventEmitter<any>();
 	@Output() selectCandidateCheckboxUpdated = new EventEmitter();
 	currency = '';
@@ -118,10 +118,14 @@ export class CandidateCardComponent implements OnInit, OnChanges {
 
 	ngOnChanges(changes: SimpleChanges): void {
 		// fill or clear checkboxes depending on page select checkbox
-		if (changes?.allSelected) {
-			this.selectCandidate.answer = this.allSelected ? this.allCandidatesIds : [];
-			this.selectCandidate = { ...this.selectCandidate };
+		if (changes?.isPageSelected) {
+			this.assignSelectCandidateInputAnswer();
 		}
+	}
+
+	assignSelectCandidateInputAnswer(): void {
+		this.selectCandidate.answer = this.isPageSelected ? this.allCandidatesIds : [];
+		this.selectCandidate = { ...this.selectCandidate };
 	}
 
 	generateApplicantObject(profile: JobSeeker): any {

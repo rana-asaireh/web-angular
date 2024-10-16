@@ -1,6 +1,6 @@
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { Component, OnInit } from '@angular/core';
-import { BulkShortlistBodyModel, JobSeekers } from '@shared/models/applicant';
+import { BULK_SHORTLIST_PAGES_TYPE, BulkShortlistBodyModel, JobSeekers } from '@shared/models/applicant';
 import { ActivatedRoute, Data, ParamMap, Params } from '@angular/router';
 import { DEFAULT_LIST_LIMIT } from '@shared/constants/inputs';
 import { CandidateSearchService } from 'src/app/modules/admin/talent-acquisition/candidate-search/services/candidate-search.service';
@@ -160,7 +160,7 @@ export class CandidateSearchV2Component implements OnInit {
 				: selectedApplicantsIds,
 			allPagesSelected,
 			search_query: this.generateParams(),
-			type: 'candidate_search',
+			type: BULK_SHORTLIST_PAGES_TYPE.CANDIDATE_SEARCH,
 		});
 	}
 

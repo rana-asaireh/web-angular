@@ -42,8 +42,8 @@
 			[showSelectAllPages]="false"
 			[numberOfSelectedItems]="numberOfSelectedCandidates"
 			[actions]="selectionActions"
-			(selectCurrentPage)="onSelectPage({ event: $event, isSelectAllPagesEvent: false })"
-			(selectAllPages)="onSelectPage({ event: $event, isSelectAllPagesEvent: true })"
+			(selectCurrentPage)="onSelectPage({ checked: $event.checked, isSelectAllPagesEvent: false })"
+			(selectAllPages)="onSelectPage({ checked: $event.checked, isSelectAllPagesEvent: true })"
 			(actionSubmit)="selectionActionSubmit()"
 		></hyr-selection-bar>
 	</div>
@@ -77,7 +77,7 @@
 						[formGroup]="formGroup"
 						[websiteSettings]="websiteSettings"
 						[allCandidatesIds]="allCandidatesIds"
-						[allSelected]="pageSelected"
+						[isPageSelected]="isPageSelected"
 						[isConvertedMonthlySalaryShown]="isConvertedMonthlySalaryShown"
 						(selectCandidateCheckboxUpdated)="updateNumberOfCandidates()"
 					></hyr-candidate-card>

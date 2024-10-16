@@ -23,11 +23,7 @@ export class InviteCandidateToJobModalComponent implements OnInit {
 	@Output() invitedToJob = new EventEmitter<any>();
 	@Output() closeModal = new EventEmitter<any>();
 	currentUserLanguage = '';
-	modalSchema: ModalWrapper = {
-		title: 'candidate_search.invite_candidate_to_apply',
-		submitLabel: 'others.invite',
-		isCloseButtonShown: true,
-	};
+	modalSchema!: ModalWrapper;
 	formGroup = new FormGroup({});
 	jobsList: InputBase<string> = new Dropdown({
 		key: 'jobsList',
@@ -49,13 +45,18 @@ export class InviteCandidateToJobModalComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.modalSchema.title = `candidate_search.${
-			this.isBulkAction ? `invite_candidates_to_apply` : `invite_candidate_to_apply`
-		}`;
+		this.generateModalSchema();
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
-
 		this.formGroup.addControl('jobsList', this.inputsGenerator.generateFormControl(this.jobsList));
 		this.getJobsList();
+	}
+
+	generateModalSchema(): void {
+		this.modalSchema = {
+			title: `candidate_search.${this.isBulkAction ? `invite_candidates_to_apply` : `invite_candidate_to_apply`}`,
+			submitLabel: 'others.invite',
+			isCloseButtonShown: true,
+		};
 	}
 
 	// get list of jobs to select the applied stage destination
@@ -81,14 +82,18 @@ export class InviteCandidateToJobModalComponent implements OnInit {
 		if (this.formGroup.valid) {
 			const jobListValue = this.formGroup.value?.jobsList;
 			this.isBulkAction
-				? this.modalService
-						.openConfirmationModal({ body: 'candidate_search.are_you_sure_invite_candidates' })
-						.result.then(() => {
-							this.ngbModalService.close(jobListValue);
-						})
-						.catch()
+				? this.openBulkConfirmationModal({ jobId: jobListValue })
 				: this.invitedToJob.emit(this.formGroup.value?.jobsList);
 		}
+	}
+
+	openBulkConfirmationModal({ jobId }: { jobId: string }): void {
+		this.modalService
+			.openConfirmationModal({ body: 'candidate_search.are_you_sure_invite_candidates' })
+			.result.then(() => {
+				this.ngbModalService.close(jobId);
+			})
+			.catch();
 	}
 
 	formatDropdownItemLabel(job: JobPostGETModel): string {

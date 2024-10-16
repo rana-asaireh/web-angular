@@ -26,7 +26,6 @@ export class SelectionBarComponent implements OnInit, OnChanges {
 	@Output() selectAllPages = new EventEmitter<{ checked: boolean }>();
 	@Output() actionSubmit = new EventEmitter<{ action: string; data: any }>();
 	@Input() activeStage!: Stage;
-	selectedCount = 0;
 	allSelected = false;
 	selectFirstPage = new Checkbox({
 		key: 'selectFirstPage',
@@ -65,9 +64,8 @@ export class SelectionBarComponent implements OnInit, OnChanges {
 			action =>
 				this.currentUserService.isSuperAdmin() ||
 				this.currentUserService.isSiteEmployer() ||
-				(action?.roles?.length && action.roles.every(role => this.currentUserService.hasFixedRole(role))) ||
-				(action?.permissions?.length &&
-					action.permissions.every(permission => this.currentUserService.hasPermission(permission))),
+				action?.roles?.every(role => this.currentUserService.hasFixedRole(role)) ||
+				action?.permissions?.every(permission => this.currentUserService.hasPermission(permission)),
 		);
 	}
 
@@ -85,8 +83,7 @@ export class SelectionBarComponent implements OnInit, OnChanges {
 	}
 
 	updateSelectionCounter(): void {
-		this.selectedCount = this.numberOfSelectedItems;
-		if (!this.selectedCount) {
+		if (!this.numberOfSelectedItems) {
 			this.selectFirstPage.label = 'man_power_plan.select_first_page';
 		}
 	}
