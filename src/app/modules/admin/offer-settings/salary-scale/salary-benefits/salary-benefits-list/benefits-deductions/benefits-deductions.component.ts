@@ -30,10 +30,10 @@ export class JobBenefitsDeductionSectionComponent implements OnInit {
 		this.filterBenefitsList = [...this.benefitsList];
 		this.getCurrentLanguage();
 		this.generateBenefitTypeTabs();
-		this.setDefaultCurrency();
+		this.getDefaultCurrency();
 	}
-	
-	setDefaultCurrency(): void {
+
+	getDefaultCurrency(): void {
 		this.defaultCurrency = this.websiteSettingsService.getWebsiteSettings().default_currency;
 	}
 
