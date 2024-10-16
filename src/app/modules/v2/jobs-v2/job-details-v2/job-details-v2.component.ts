@@ -31,6 +31,7 @@ import { SocialButtonsComponent } from '@shared/components/social-buttons/social
 import { getAlpha } from '@shared/utilities/url';
 import { ExtraField } from '@shared/models/extra-field.model';
 import { JobPostListService } from 'src/app/modules/admin/man-power-plan/job-posts-list/job-post-list.service';
+import { AuthService } from 'src/app/modules/auth/auth.service';
 @Component({
 	selector: 'hyr-job-details-v2',
 	templateUrl: './job-details-v2.component.html',
@@ -50,6 +51,7 @@ export class JobDetailsV2Component implements OnInit {
 		public route: ActivatedRoute,
 		private multiEmployerService: MultiEmployerService,
 		private jobPostListService: JobPostListService,
+		private authService: AuthService,
 	) {}
 
 	@Input() isJobDetailsProvided = false;
@@ -307,6 +309,7 @@ export class JobDetailsV2Component implements OnInit {
 		// if it contains job-seeker, then we are authenticated and we are on job seeker account
 		if (this.router.url.includes('job-seeker') || this.currentUserService.isCurrentUserLoggedIn()) {
 			if (!this.currentUserService.isProfileCompleted()) {
+				this.setRedirectUrlAfterRegistration();
 				this.router.navigate([this.currentUserService.getUserDefaultPage()]);
 				return;
 			}
@@ -319,12 +322,17 @@ export class JobDetailsV2Component implements OnInit {
 		} else {
 			const urlTree = this.router.createUrlTree(['/auth'], {
 				queryParams: {
-					returnUrl: `/job-seeker/jobs/details/${this.jobId}`,
+					returnUrl: `/jobs/details/${this.jobId}`,
 				},
 				queryParamsHandling: 'merge',
 			});
+			this.setRedirectUrlAfterRegistration();
 			this.router.navigateByUrl(urlTree.toString());
 		}
+	}
+
+	setRedirectUrlAfterRegistration(): void {
+		this.authService.setRedirectUrlAfterRegistration(window.location.pathname);
 	}
 
 	openConfirmationModal(): void {

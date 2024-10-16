@@ -12,6 +12,7 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { DropdownItem } from '@shared/models/dropdown-list-item.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { AuthService } from '../../auth/auth.service';
 
 @Component({
 	selector: 'hyr-registration-form',
@@ -48,6 +49,7 @@ export class RegistrationFormComponent implements OnInit {
 		private router: Router,
 		private currentUserService: CurrentUserService,
 		public websiteSettingsService: WebsiteSettingsService,
+		private authService: AuthService,
 	) {}
 
 	ngOnInit(): void {
@@ -63,6 +65,20 @@ export class RegistrationFormComponent implements OnInit {
 
 	setIsFillManuallyTypeSelectedValue({ value }: { value: boolean }): void {
 		this.isFillManuallyTypeSelected = value;
+	}
+
+	onCompleteRegistration(): void {
+		const registrationRedirectRoute = this.authService.getRedirectUrlAfterRegistration();
+		if (registrationRedirectRoute) {
+			this.authService.removeRedirectUrlAfterRegistration();
+			this.router.navigate([registrationRedirectRoute]).then(isNavigationSuccessful => {
+				if (!isNavigationSuccessful) {
+					this.navigateToProfile();
+				}
+			});
+		} else {
+			this.navigateToProfile();
+		}
 	}
 
 	navigateToProfile(): void {
@@ -83,7 +99,7 @@ export class RegistrationFormComponent implements OnInit {
 						this.isSubmitDisabled = false;
 					}, 2000);
 				} else {
-					this.navigateToProfile();
+					this.onCompleteRegistration();
 				}
 				this.isLoading = false;
 			},
@@ -144,7 +160,7 @@ export class RegistrationFormComponent implements OnInit {
 					userData.user.middle_name = data.middle_name ?? '';
 					userData.user.last_name = data.last_name;
 					this.currentUserService.setUserData(userData, true);
-					this.navigateToProfile();
+					this.onCompleteRegistration();
 				}
 			},
 			() => {

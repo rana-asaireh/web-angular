@@ -335,3 +335,4 @@ export enum APPROVAL_STATUS {
 	APPROVED = 1,
 	PENDING = 2,
 }
+export const REGISTRARTION_REDIRECT_ROUTE = 'registrartionRedirectRoute';
