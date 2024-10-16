@@ -137,6 +137,8 @@ export interface DynamicInputConfigs {
 	asButton?: boolean;
 	custom_error_msg?: string[];
 	isWithCancelSelectedItemConfirmation?: boolean;
+	sliderRangeStep?: number;
+	withTextInputsRange?: boolean;
 }
 
 export interface Validations {

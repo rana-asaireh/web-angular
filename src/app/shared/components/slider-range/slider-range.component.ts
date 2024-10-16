@@ -12,8 +12,8 @@ import {
 	ViewChild,
 } from '@angular/core';
 import { isNotNullable } from '@shared/utilities/object';
-import { distinctUntilChanged, Subject } from 'rxjs';
-import { debounceTime } from 'rxjs/operators';
+import { distinctUntilChanged, fromEvent, Subject } from 'rxjs';
+import { debounceTime, tap } from 'rxjs/operators';
 import { DEBOUNCE_TIME } from '@shared/constants/general';
 
 @Component({
@@ -199,8 +199,23 @@ export class SliderRangeComponent implements OnInit, OnChanges, AfterViewInit, O
 		}
 	}
 
-	onInputBlur({ $event, fieldValue }: { $event: HTMLInputElement; fieldValue?: number }): void {
-		$event.value = `${fieldValue}`;
+	onInputBlur({
+		$event,
+		fieldValue,
+		inputElement,
+	}: {
+		$event: FocusEvent;
+		inputElement: HTMLInputElement;
+		fieldValue?: number;
+	}): void {
+		if ($event.target) {
+			fromEvent($event.target, 'blur').pipe(
+				debounceTime(DEBOUNCE_TIME),
+				tap(() => {
+					inputElement.value = `${fieldValue}`;
+				}),
+			);
+		}
 	}
 	numberInputValidator($event: KeyboardEvent): void {
 		['e', 'E', '+', '-'].includes($event.key) && $event.preventDefault();
