@@ -146,6 +146,8 @@ export interface DynamicInputConfigs {
 	uploadStarted?: ({ fileKey }: { fileKey: string }) => void;
 	fileUploaded?: () => void;
 	uploadFailed?: () => void;
+	sliderRangeStep?: number;
+	withTextInputsRange?: boolean;
 }
 
 export interface Validations {

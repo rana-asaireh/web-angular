@@ -252,7 +252,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				answer: [],
 			},
 			{
-				config: { min: 0, max: 100, hideTopLabel: true },
+				config: { min: 0, max: 100, hideTopLabel: true, sliderRangeStep: 0.01, withTextInputsRange: true },
 				key: 'education_grade',
 				label: 'education_grading_system_range',
 				type: EXTENDED_INPUT_BUILDER_TYPES.SLIDER,

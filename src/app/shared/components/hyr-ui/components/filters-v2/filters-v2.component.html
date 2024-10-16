@@ -29,6 +29,8 @@
 			[toValue]="searchData.schemaConfig?.max"
 			[to]="searchData.config?.max"
 			[max]="searchData.config?.max"
+			[step]="searchData.config?.sliderRangeStep || 1"
+			[withTextInputsRange]="searchData.config?.withTextInputsRange || false"
 			class="w-100"
 			(changed)="sliderRangeUpdated($event, searchData)"
 		></hyr-slider-range>
