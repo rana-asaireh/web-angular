@@ -104,6 +104,10 @@ export class LoginComponent implements OnInit, OnDestroy {
 			this.sessionInterruptedError = params.get('isSessionInterrupted') === 'true';
 			this.InviewsAccountInActiveError = params.get('isInviewsAccountInactive') === 'true';
 			this.isUaePass = !!params.get('token');
+			const redirectAfterRegistration = params.get('redirectAfterRegistration');
+			if (redirectAfterRegistration) {
+				this.authService.setRedirectUrlAfterRegistration(redirectAfterRegistration);
+			}
 		});
 		const confirmationToken = this.activatedRoute.snapshot.paramMap.get('confirmation-token');
 		this.returnUrl = this.activatedRoute.snapshot.queryParams.returnUrl || '';

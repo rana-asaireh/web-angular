@@ -316,3 +316,5 @@ export const FIELD_CUSTOMIZATION_TYPES: {
 	'my-job': 'my_job',
 	cv: 'upload_cv',
 };
+
+export const REGISTRARTION_REDIRECT_ROUTE = 'registrartionRedirectRoute';

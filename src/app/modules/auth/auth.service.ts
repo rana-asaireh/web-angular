@@ -29,6 +29,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { GenerateAccessTokenResponse } from '@shared/models/virtual-meeting-platforms-integration.model';
+import { REGISTRARTION_REDIRECT_ROUTE } from '@shared/constants/general';
 
 @Injectable({
 	providedIn: 'root',
@@ -750,5 +751,22 @@ export class AuthService {
 				Buffer.from(data.value, 'utf-8'),
 			)
 			.toString('base64');
+	}
+
+	/**
+	 * Stores a redirect URL to redirect the user to after he completes the registration form
+	 *
+	 * @param url Redirect URL
+	 */
+	setRedirectUrlAfterRegistration(url: string): void {
+		this.localStorageService.setSessionStorageItem(REGISTRARTION_REDIRECT_ROUTE, url);
+	}
+
+	getRedirectUrlAfterRegistration(): string {
+		return this.localStorageService.getSessionStorageItem(REGISTRARTION_REDIRECT_ROUTE);
+	}
+
+	removeRedirectUrlAfterRegistration(): void {
+		this.localStorageService.removeSessionStorageItem(REGISTRARTION_REDIRECT_ROUTE);
 	}
 }
