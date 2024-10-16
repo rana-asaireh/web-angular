@@ -58,11 +58,11 @@ export class RegistrationFormComponent implements OnInit {
 	}
 
 	onCompleteRegistration(): void {
-		const registrartionRedirectRoute = this.authService.getRedirectUrlAfterRegistration();
-		if (registrartionRedirectRoute) {
+		const registrationRedirectRoute = this.authService.getRedirectUrlAfterRegistration();
+		if (registrationRedirectRoute) {
 			this.authService.removeRedirectUrlAfterRegistration();
-			this.router.navigate([registrartionRedirectRoute]).then(isNavigationSuccessfull => {
-				if (!isNavigationSuccessfull) {
+			this.router.navigate([registrationRedirectRoute]).then(isNavigationSuccessful => {
+				if (!isNavigationSuccessful) {
 					this.navigateToProfile();
 				}
 			});
