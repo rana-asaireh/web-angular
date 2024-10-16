@@ -6,7 +6,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Component({
-	selector: 'hyr-jobbenefits-deductions-section',
+	selector: 'hyr-salary-benefits-and-deductions',
 	templateUrl: './benefits-deductions.component.html',
 	styleUrls: ['./benefits-deductions.component.scss'],
 })
@@ -19,7 +19,7 @@ export class JobBenefitsDeductionSectionComponent implements OnInit {
 	defaultCurrency = '';
 	benefitTypeTabs: string[] = [];
 	selectedTab = SALARY_BENEFITS_TYPES_TABS.ALL;
-	filterBenefitsList!: Benefit[][];
+	filteredBenefitsList!: Benefit[][];
 
 	constructor(
 		private websiteSettingsService: WebsiteSettingsService,
@@ -27,7 +27,7 @@ export class JobBenefitsDeductionSectionComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.filterBenefitsList = [...this.benefitsList];
+		this.filteredBenefitsList = [...this.benefitsList];
 		this.getCurrentLanguage();
 		this.generateBenefitTypeTabs();
 		this.getDefaultCurrency();
@@ -52,9 +52,9 @@ export class JobBenefitsDeductionSectionComponent implements OnInit {
 
 	getFilteredBenefitsList(): void {
 		if (this.selectedTab === this.SALARY_BENEFITS_TYPES_LIST.ALL) {
-			this.filterBenefitsList = [...this.benefitsList];
+			this.filteredBenefitsList = [...this.benefitsList];
 		} else {
-			this.filterBenefitsList = this.benefitsList.filter(
+			this.filteredBenefitsList = this.benefitsList.filter(
 				jobBenefits => this.SALARY_BENEFITS?.[jobBenefits[0]?.type] === this.selectedTab,
 			);
 		}

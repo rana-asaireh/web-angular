@@ -1,64 +1,48 @@
-<div class="mb-3">
-	<ul ngbNav #nav="ngbNav" class="bg-primary-100 py-3 rounded-lg">
-		<li ngbNavItem *ngFor="let benefitTypeTab of benefitTypeTabs" [ngbNavItem]="benefitTypeTab">
-			<a ngbNavLink (click)="selectTab({ tab: benefitTypeTab })">
-				{{ 'settings.offer_settings.' + benefitTypeTab | translate }}
-			</a>
-		</li>
-	</ul>
-</div>
-
-<div
-	*ngIf="!filterBenefitsList.length"
-	class="d-flex align-items-center justify-content-center text-center benefit-container"
->
-	<span>
-		{{
-			'settings.offer_settings.no_selected_add'
-				| translate: { selectedTab: 'settings.offer_settings.' + selectedTab | translate }
-		}}
-	</span>
-</div>
+<ul ngbNav #nav="ngbNav" class="bg-primary-100 py-3 mb-3 rounded-lg">
+	<li ngbNavItem *ngFor="let benefitTypeTab of benefitTypeTabs" [ngbNavItem]="benefitTypeTab">
+		<a ngbNavLink (click)="selectTab({ tab: benefitTypeTab })">
+			{{ 'settings.offer_settings.' + benefitTypeTab | translate }}
+		</a>
+	</li>
+</ul>
 
 <div class="pl-2 d-flex flex-wrap mx-n3">
-	<div *ngFor="let filteredBenefitsItem of filterBenefitsList" class="col-12 col-md-6 col-xl-3">
+	<div *ngFor="let filteredBenefitsItem of filteredBenefitsList" class="col-12 col-md-6 col-xl-3">
 		<div class="bg-primary-100 flex-column py-2 fs-14 mx-n2 row-gap-2 benefit-container rounded-lg">
 			<hyr-scrollable-container-wrapper [withPadding]="false">
 				<ng-template #itemTemplate>
 					<div class="p-3 benefit-scrollable-container">
-						<div class="mb-3">
-							<strong
-								>{{ "settings.offer_settings." + SALARY_BENEFITS?.[filteredBenefitsItem[0].type] | translate }}</strong
-							>
-						</div>
+						<p class="mb-3 font-weight-bold">
+							{{ "settings.offer_settings." + SALARY_BENEFITS?.[filteredBenefitsItem[0].type] | translate }}
+						</p>
 						<ng-container *ngFor="let jobBenefit of filteredBenefitsItem">
-							<div class="mb-3">
-								<label class="text-body m-0 break-word col-12 px-0">
-									{{ jobBenefit?.translations?.[currentLanguage]?.name || jobBenefit.name }}
-								</label>
-								<span class="text-body d-block pt-2" *ngIf="jobBenefit.details.amount">
+							<div class="d-flex flex-column mb-3">
+								<span class="text-color break-word">
+									{{ jobBenefit | getFieldTranslation: 'name' }}
+								</span>
+								<span class="text-color pt-2" *ngIf="jobBenefit.details.amount">
 									{{ jobBenefit.details.amount }} {{ defaultCurrency }}
 								</span>
-								<span class="text-body d-block pt-2" *ngIf="jobBenefit.details.percentage">
+								<span class="text-color pt-2" *ngIf="jobBenefit.details.percentage">
 									{{ jobBenefit.details.percentage }} %
 								</span>
-								<span class="text-body d-block text-wrap pt-2" *ngIf="jobBenefit.details.formula">
+								<span class="text-color text-wrap pt-2" *ngIf="jobBenefit.details.formula">
 									{{ jobBenefit.details.formula }}
 								</span>
 							</div>
 							<div *ngIf="jobBenefit.sub_benefits?.length" class="rounded-bottom mb-3">
 								<hr />
-								<label class="font-weight-bold m-0 mt-1">
+								<span class="font-weight-bold">
 									{{ 'settings.offer_settings.sub_benefits_new' | translate }}
-								</label>
+								</span>
 								<div
-									class="ustify-content-between mt-3"
+									class="d-flex flex-column mt-3 text-color"
 									*ngFor="let subBenefit of jobBenefit.sub_benefits"
 								>
-									<label class="m-0 break-word col-9 px-0">
+									<span class="break-word mb-2">
 										{{ subBenefit | getFieldTranslation: 'name' }}
-									</label>
-									<span class="d-block">{{ subBenefit.percentage }} %</span>
+									</span>
+									<span class="text-color">{{ subBenefit.percentage }} %</span>
 								</div>
 							</div>
 						</ng-container>
@@ -67,4 +51,15 @@
 			</hyr-scrollable-container-wrapper>
 		</div>
 	</div>
+</div>
+<div
+	*ngIf="!filteredBenefitsList.length"
+	class="d-flex align-items-center justify-content-center text-center benefit-container"
+>
+	<span>
+		{{
+			'settings.offer_settings.no_selected_add'
+				| translate: { selectedTab: 'settings.offer_settings.' + selectedTab | translate }
+		}}
+	</span>
 </div>
