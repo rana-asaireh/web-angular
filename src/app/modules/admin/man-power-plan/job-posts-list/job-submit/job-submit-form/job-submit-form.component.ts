@@ -308,7 +308,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		isJobExpiryDateVisible: new Checkbox({
 			key: 'isJobExpiryDateVisible',
 			label: 'man_power_plan.visibility',
-			value: false,
+			value: true,
 			config: {
 				labelClasses: 'mx-0 ',
 				hideTopLabel: true,
@@ -319,7 +319,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		isSectorVisible: new Checkbox({
 			key: 'isSectorVisible',
 			label: 'man_power_plan.visibility',
-			value: false,
+			value: true,
 			config: {
 				labelClasses: 'mx-0 ',
 				hideTopLabel: true,
