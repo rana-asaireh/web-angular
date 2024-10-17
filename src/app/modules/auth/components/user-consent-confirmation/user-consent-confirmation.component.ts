@@ -32,6 +32,7 @@ export class UserConsentConfirmationComponent implements AfterViewInit {
 		config: { hideTopLabel: true, labelTemplate: this.CheckboxLabelTemplateRef },
 		validations: { exists: true },
 	};
+
 	constructor(
 		private authService: AuthService,
 		private router: Router,
