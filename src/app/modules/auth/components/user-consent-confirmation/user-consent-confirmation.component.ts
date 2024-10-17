@@ -17,13 +17,21 @@ export class UserConsentConfirmationComponent implements AfterViewInit {
 	isLoading = false;
 	acceptDataCollectionCheckbox: DynamicInput = {
 		key: 'acceptDataCollection',
+		label: 'signup.i_agree_to_the_use_of_my_information_full_sentence',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: { hideTopLabel: true, showRequiredValidation: true },
+		validations: { exists: true },
+	};
+
+	agreeOfPrivacyPolicyCheckbox: DynamicInput = {
+		key: 'agreeOfPrivacyPolicy',
 		label: '',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		value: false,
 		config: { hideTopLabel: true, labelTemplate: this.CheckboxLabelTemplateRef },
 		validations: { exists: true },
 	};
-
 	constructor(
 		private authService: AuthService,
 		private router: Router,
@@ -31,9 +39,9 @@ export class UserConsentConfirmationComponent implements AfterViewInit {
 	) {}
 
 	ngAfterViewInit(): void {
-		if (this.acceptDataCollectionCheckbox.config) {
-			this.acceptDataCollectionCheckbox.config.labelTemplate = this.CheckboxLabelTemplateRef;
-			this.acceptDataCollectionCheckbox = { ...this.acceptDataCollectionCheckbox };
+		if (this.agreeOfPrivacyPolicyCheckbox.config) {
+			this.agreeOfPrivacyPolicyCheckbox.config.labelTemplate = this.CheckboxLabelTemplateRef;
+			this.agreeOfPrivacyPolicyCheckbox = { ...this.agreeOfPrivacyPolicyCheckbox };
 		}
 	}
 
