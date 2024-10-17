@@ -293,7 +293,7 @@
 				</ng-template>
 			</hyr-primary-card-wrapper>
 		</div>
-		<div class="py-2 px-2 col" *ngIf="!canShowDetails && jobDetails.hidden_fields?.expiry_date">
+		<div class="py-2 px-2 col" *ngIf="!canShowDetails && jobDetails?.hidden_fields?.expiry_date">
 			<hyr-primary-card-wrapper [showHeader]="false" [withH100]="true">
 				<ng-template #itemTemplate>
 					<div class="d-flex h-100">
@@ -331,7 +331,7 @@
 				</ng-template>
 			</hyr-primary-card-wrapper>
 		</div>
-		<div class="py-2 px-2 col" *ngIf="!canShowDetails && jobDetails.hidden_fields?.sector">
+		<div class="py-2 px-2 col" *ngIf="!canShowDetails && jobDetails?.hidden_fields?.sector">
 			<hyr-primary-card-wrapper [showHeader]="false" [withH100]="true">
 				<ng-template #itemTemplate>
 					<div class="d-flex h-100">
