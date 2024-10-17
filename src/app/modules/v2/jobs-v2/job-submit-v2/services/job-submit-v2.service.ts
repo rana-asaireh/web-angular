@@ -1821,6 +1821,8 @@ export class JobSubmitV2Service {
 						this.websiteSettings.show_org_structure_unit && this.orgStructureLevels?.length
 							? this.convertVisibilityObjectToIDArray(formData)
 							: [],
+					sector: !!formData.isSectorVisible,
+					expiry_date: !!formData.isJobExpiryDateVisible,
 				},
 				translations: objectWithoutNullableDataV2(translations),
 			};
@@ -1916,6 +1918,8 @@ export class JobSubmitV2Service {
 					this.websiteSettings.show_org_structure_unit && this.orgStructureLevels?.length
 						? this.convertVisibilityObjectToIDArray(formData)
 						: [],
+				sector: !!formData.isSectorVisible,
+				expiry_date: !!formData.isJobExpiryDateVisible,
 			},
 			preferable: {
 				skills: formData.skills,
