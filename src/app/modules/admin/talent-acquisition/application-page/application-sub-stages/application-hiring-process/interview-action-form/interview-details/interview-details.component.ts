@@ -72,7 +72,7 @@ export class InterviewDetailsComponent implements OnChanges {
 
 	loadAdditionalInfo(): void {
 		this.extraFieldsService
-			.getValues(this.interview._id, EXTRA_FIELD_GROUP.INTERVIEW_FORM)
+			.getValues(this.interview._id, EXTRA_FIELD_GROUP.INTERVIEW_FORM, { show_filled_fields_only: true })
 			.subscribe(extraFieldValues => {
 				this.extraFieldValues = extraFieldValues;
 			});
