@@ -143,7 +143,7 @@ export class UsersService {
 		};
 	}
 
-	loginCheck(): Observable<apiResponse> {
-		return this.http.get<apiResponse>(apiPaths.admin.users.loginCheck);
+	loginCheck(): Observable<ApiResponse> {
+		return this.http.get<ApiResponse>(apiPaths.admin.users.loginCheck);
 	}
 }
