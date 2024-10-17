@@ -353,6 +353,7 @@ export const ADMIN_ROLES = {
 	EXTRA_FIELDS_UPDATE: 'ExtraFields_update',
 	EXTRA_FIELDS_DELETE: 'ExtraFields_delete',
 	INTERVIEW_EXTRA_FIELDS_LIST: 'interviewExtraFields_list',
+	FACE_TO_FACE_INTERVIEW_EXTRA_FIELDS_LIST: 'faceToFaceInterviewExtraFields_list',
 };
 
 export const FIXED_ROLES = {

@@ -128,3 +128,16 @@ export function adjustDateByDays({ date = new Date(), days }: { date?: Date; day
 	date.setDate(date.getDate() + days);
 	return date;
 }
+
+/**
+ * Converts time string (HH:MM:SS) to a JS Date object
+ *
+ * @param time {string} String time (e.g: 10:00:00)
+ * @returns Date obj based on the passed time (e.g: 2024-10-15 10:00:00)
+ */
+export const timeToDate = (time: string): Date => {
+	const currentDate = new Date();
+	const timeParts = time.split(':');
+	currentDate.setHours(+timeParts[0], +timeParts[1], +timeParts[2]);
+	return currentDate;
+};
