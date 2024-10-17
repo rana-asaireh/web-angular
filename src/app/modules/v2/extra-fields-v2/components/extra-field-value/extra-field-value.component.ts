@@ -1,4 +1,5 @@
 import { Component, Input } from '@angular/core';
+import { apiPaths } from '@shared/api-paths';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { ExtraFieldValue } from '@shared/models/extra-field.model';
 
@@ -11,4 +12,5 @@ export class ExtraFieldValueComponent {
 	@Input() extraFieldValue!: ExtraFieldValue;
 	@Input() classes?: string;
 	INPUT_BUILDER_TYPES = INPUT_BUILDER_TYPES;
+	apiPaths = apiPaths;
 }
