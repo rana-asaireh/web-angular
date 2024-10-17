@@ -2,17 +2,19 @@
 	<hyr-primary-card-wrapper headerBackground="bg-body" [withPadding]="false">
 		<ng-template #headerTemplate>
 			<div class="d-flex flex-wrap justify-content-end align-items-baseline gap-2 w-100">
-				<span class="mb-1 text-color pl-0 mr-auto">
-					{{ 'talent_acquisition.application_id' | translate }}:
-					<span class="text-primary">#{{ applicantData?.application_reference_id }} </span>
-				</span>
-				<hyr-form-input
-					*ngIf="activeStage.name !== APPLICATION_STAGES.APPLICATION"
-					[input]="selectApplicant"
-					[form]="formGroup"
-					(checkboxUpdated)="checkboxUpdated($event)"
-					class="mr-auto"
-				></hyr-form-input>
+				<div class="d-flex flex-wrap flex-fill">
+					<hyr-form-input
+						*ngIf="activeStage.name !== APPLICATION_STAGES.APPLICATION"
+						[input]="selectApplicant"
+						[form]="formGroup"
+						(checkboxUpdated)="checkboxUpdated($event)"
+					></hyr-form-input>
+					<span class="mb-1 text-color">
+						{{ 'talent_acquisition.application_id' | translate }}:
+						<span class="text-primary">#{{ applicantData?.application_reference_id }} </span>
+					</span>
+				</div>
+
 				<hyr-applicant-actions-list
 					[actions]="actions"
 					[applicantData]="applicantData"
