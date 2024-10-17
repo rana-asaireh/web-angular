@@ -345,6 +345,8 @@ export interface HiddenFields {
 	marital_status: boolean;
 	joining_date: boolean;
 	org_structure_units: string[];
+	expiry_date: boolean;
+	sector: boolean;
 }
 
 export interface ExternalShare {
