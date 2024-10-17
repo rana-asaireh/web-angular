@@ -40,9 +40,9 @@ export const DAYS_OF_WEEK = [
 	'others.saturday',
 ];
 export const SALARY_BENEFITS_TYPES = {
-	FREE_TEXT: 'free_text',
 	PERCENTAGE: 'percentage',
 	AMOUNT: 'amount',
+	FREE_TEXT: 'free_text',
 	COMBINED: 'combined',
 };
 

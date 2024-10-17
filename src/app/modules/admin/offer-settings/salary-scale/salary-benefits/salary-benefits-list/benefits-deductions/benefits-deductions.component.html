@@ -5,18 +5,25 @@
 		</a>
 	</li>
 </ul>
-
-<div class="pl-2 d-flex flex-wrap mx-n3">
-	<div *ngFor="let filteredBenefitsItem of filteredBenefitsList" class="col-12 col-md-6 col-xl-3">
-		<div class="bg-primary-100 flex-column py-2 fs-14 mx-n2 row-gap-2 benefit-container rounded-lg">
+<div class="d-flex flex-wrap row-cols-1 row-cols-md-2 row-cols-xl-4 mx-n2">
+	<hyr-primary-card-wrapper
+		*ngFor="let filteredBenefitsItem of filteredBenefitsList"
+		[withPadding]="false"
+		[withH100]="true"
+		background="bg-primary-100"
+		class="px-2"
+	>
+		<ng-template #headerTemplate>
+			<p class="font-weight-bold mb-0">
+				{{ "settings.offer_settings." + SALARY_BENEFITS?.[filteredBenefitsItem[0].type] | translate }}
+			</p>
+		</ng-template>
+		<ng-template #itemTemplate>
 			<hyr-scrollable-container-wrapper [withPadding]="false">
 				<ng-template #itemTemplate>
-					<div class="p-3 benefit-scrollable-container">
-						<p class="mb-3 font-weight-bold">
-							{{ "settings.offer_settings." + SALARY_BENEFITS?.[filteredBenefitsItem[0].type] | translate }}
-						</p>
-						<ng-container *ngFor="let jobBenefit of filteredBenefitsItem">
-							<div class="d-flex flex-column mb-3">
+					<div class="p-3 fs-14 benefit-container">
+						<ng-container *ngFor="let jobBenefit of filteredBenefitsItem; let last = last">
+							<div class="d-flex flex-column" [ngClass]="{ 'pb-3': !last }">
 								<span class="text-color break-word">
 									{{ jobBenefit | getFieldTranslation: 'name' }}
 								</span>
@@ -30,7 +37,7 @@
 									{{ jobBenefit.details.formula }}
 								</span>
 							</div>
-							<div *ngIf="jobBenefit.sub_benefits?.length" class="rounded-bottom mb-3">
+							<div *ngIf="jobBenefit.sub_benefits?.length" class="rounded-bottom pb-3">
 								<hr />
 								<span class="font-weight-bold">
 									{{ 'settings.offer_settings.sub_benefits_new' | translate }}
@@ -49,8 +56,8 @@
 					</div>
 				</ng-template>
 			</hyr-scrollable-container-wrapper>
-		</div>
-	</div>
+		</ng-template>
+	</hyr-primary-card-wrapper>
 </div>
 <div
 	*ngIf="!filteredBenefitsList.length"
