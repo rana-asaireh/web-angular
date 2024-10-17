@@ -11,7 +11,7 @@ import {
 	UserSchedule,
 	UserScheduleStatus,
 } from '@shared/models/user.model';
-import { apiResponse } from '@shared/models/api-response';
+import { ApiResponse } from '@shared/models/api-response';
 import { WorkExperience } from '@shared/models/work-experience.model';
 import { Admin } from '@shared/models/admin.model';
 import { FormGroup } from '@angular/forms';
@@ -103,8 +103,8 @@ export class UsersService {
 		return this.http.get<UserEventCalendar[]>(apiPaths.admin.users.getCalendarView, { params });
 	}
 
-	exportExcelAdmins(params: HttpParams): Observable<apiResponse> {
-		return this.http.get<apiResponse>(apiPaths.admin.users.exportAdmins, { params });
+	exportExcelAdmins(params: HttpParams): Observable<ApiResponse> {
+		return this.http.get<ApiResponse>(apiPaths.admin.users.exportAdmins, { params });
 	}
 
 	getCurrentJobTitleFromWorkExperience(workExperiences: WorkExperience[]): string {
@@ -143,7 +143,7 @@ export class UsersService {
 		};
 	}
 
-	loginCheck(): Observable<apiResponse> {
-		return this.http.get<apiResponse>(apiPaths.admin.users.loginCheck);
+	loginCheck(): Observable<ApiResponse> {
+		return this.http.get<ApiResponse>(apiPaths.admin.users.loginCheck);
 	}
 }
