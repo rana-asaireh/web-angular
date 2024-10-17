@@ -3,7 +3,13 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
-import { BulkShortlistBodyModel, InterviewSlot, InterviewSlots, JobSeeker } from '@shared/models/applicant';
+import {
+	BulkShortlistBodyModel,
+	InterviewSlot,
+	InterviewSlots,
+	JobSeeker,
+	UploadCandidateCVForJobResponse,
+} from '@shared/models/applicant';
 import { Applicant, ApplicantDocument, Applicants } from '@shared/models/applicant';
 import { Profile } from '@shared/models/profile.model';
 import { SharedApplicationsList } from '@shared/models/shared-application.model';
@@ -43,13 +49,14 @@ import { ApplicantHistory } from '@shared/models/applicant-history';
 import { ApplicationTeamFeedsModalComponent } from '../application-page/application-sub-stages/application-team-feeds-modal/application-team-feeds-modal.component';
 import { Tag } from '@shared/models/tag.model';
 import { ExportableFieldsType } from '@shared/models/job-post.model';
-import { apiResponse } from '@shared/models/api-response';
+import { ApiResponse } from '@shared/models/api-response';
 import { RatingPayload } from '@shared/models/ratings.model';
 import { ApplicationDocumentsModalComponent } from '../application-page/application-sub-stages/application-documents/application-documents-modal.component';
 import { InviteCandidateToJobModalComponent } from '@v2/applicant-v2/applicant-actions/components/action-modals/invite-candidate-to-job-modal/invite-candidate-to-job-modal.component';
 import { ApplyToJobModalComponent } from '@v2/applicant-v2/applicant-actions/components/action-modals/apply-to-job-modal/apply-to-job-modal.component';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
+import { CandidateData } from '@shared/models/agency.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -412,12 +419,17 @@ export class TalentAcquisitionService {
 	 * upload and register new candidate to job post
 	 * @return Observable
 	 */
-	uploadCandidateCV(cvFormData: any): Observable<any> {
-		return this.http.post(`${apiPaths.admin.talentAcquisition.uploadCandidateCV}`, cvFormData).pipe(
-			map((data: any) => {
-				return data;
-			}),
-		);
+	uploadCandidateCV(cvFormData: {
+		jobseeker: CandidateData;
+		job_post?: string;
+	}): Observable<UploadCandidateCVForJobResponse> {
+		return this.http
+			.post<UploadCandidateCVForJobResponse>(`${apiPaths.admin.talentAcquisition.uploadCandidateCV}`, cvFormData)
+			.pipe(
+				map(data => {
+					return data;
+				}),
+			);
 	}
 
 	getApplicationById(id: string, params: { [key: string]: string | boolean }): Observable<Applicant> {
@@ -929,8 +941,8 @@ export class TalentAcquisitionService {
 	}: {
 		applicationId: string;
 		interviewer: string;
-	}): Observable<apiResponse> {
-		return this.http.post<apiResponse>(
+	}): Observable<ApiResponse> {
+		return this.http.post<ApiResponse>(
 			apiPaths.admin.talentAcquisition.interviewerSuggestedDates.requestSuggestedDate.replace(
 				'{application_id}',
 				applicationId,
@@ -958,8 +970,8 @@ export class TalentAcquisitionService {
 	}: {
 		application: string;
 		suggested_dates: InterviewerSuggestedDate[];
-	}): Observable<apiResponse> {
-		return this.http.post<apiResponse>(
+	}): Observable<ApiResponse> {
+		return this.http.post<ApiResponse>(
 			apiPaths.admin.talentAcquisition.interviewerSuggestedDates.saveSuggestedDates.replace(
 				'{application_id}',
 				application,

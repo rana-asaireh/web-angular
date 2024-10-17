@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
+import { BehaviorSubject, Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { HttpClient } from '@angular/common/http';
 import {
@@ -7,17 +7,44 @@ import {
 	RegistrationFormSection,
 	RegistrationFormStep,
 } from '@shared/models/registration-form.model';
-import { map } from 'rxjs/operators';
+import { filter, map } from 'rxjs/operators';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { COMPOSITE } from '@shared/constants/general';
 import { yearMonthDay } from '@shared/utilities/dates';
-import { User } from '@shared/models/user.model';
+import { QueueCvPopulatingMessageContent } from '@shared/models/socket.model';
+import { ApiResponse } from '@shared/models/api-response';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class RegistrationFormService {
+	populatingCVMessageContentQueueSubject$ = new BehaviorSubject<{ [key in string]: QueueCvPopulatingMessageContent }>(
+		{},
+	);
+
 	constructor(private http: HttpClient) {}
+
+	setPopulatingCVMessageContentQueue({
+		populatingCVMessageContent,
+	}: {
+		populatingCVMessageContent: QueueCvPopulatingMessageContent;
+	}): void {
+		this.populatingCVMessageContentQueueSubject$.next({
+			...this.populatingCVMessageContentQueueSubject$.getValue(),
+			[populatingCVMessageContent.cv_trace_id]: populatingCVMessageContent,
+		});
+	}
+
+	getPopulatingCVMessageContentQueueSubjectByCvTraceId({
+		cvTraceId,
+	}: {
+		cvTraceId: string;
+	}): Observable<QueueCvPopulatingMessageContent> {
+		return this.populatingCVMessageContentQueueSubject$.pipe(
+			filter(populatingCVMessageContentQueue => !!populatingCVMessageContentQueue[cvTraceId]),
+			map(populatingCVMessageContentQueue => populatingCVMessageContentQueue[cvTraceId]),
+		);
+	}
 
 	getRegistrationFormList(params?: { [key: string]: string }): Observable<RegistrationForm[]> {
 		return this.http.get<RegistrationForm[]>(`${apiPaths.jobSeeker.getRegistrationFormsList}?selected=true`, {
@@ -119,7 +146,18 @@ export class RegistrationFormService {
 		return formValues;
 	}
 
-	submitPopulateCv({ fileKey }: { fileKey: string }): Observable<User> {
-		return this.http.post<User>(apiPaths.jobSeeker.populateCv, { file_key: fileKey });
+	submitPopulateCv({ fileKey }: { fileKey: string }): Observable<ApiResponse> {
+		return this.http.post<ApiResponse>(apiPaths.jobSeeker.populateCv, {
+			cv_trace_id: fileKey,
+			file_key: fileKey,
+		});
+	}
+
+	cancelPopulatingCv({ cvTraceId }: { cvTraceId: string }): Observable<ApiResponse> {
+		return this.http.delete<ApiResponse>(apiPaths.jobSeeker.cancelPopulatingCv, {
+			body: {
+				cv_trace_id: cvTraceId,
+			},
+		});
 	}
 }

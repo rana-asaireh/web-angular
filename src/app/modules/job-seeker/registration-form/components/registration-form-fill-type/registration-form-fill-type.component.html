@@ -1,11 +1,10 @@
-<div *ngIf="isParsingCv" class="d-flex flex-column justify-content-center align-items-center gap-2 h-100">
-	<hyr-primary-spinner class="text-primary" size="spinner-lg"></hyr-primary-spinner>
-	<span class="fs-18 font-weight-bold">
-		{{ 'job_seeker.parsing_process_message' | translate }}
-	</span>
-</div>
+<hyr-process-status-indicator
+	*ngIf="isPopulatingCv"
+	message="job_seeker.parsing_process_message"
+	(cancelButtonClicked)="cancelPopulatingCv()"
+></hyr-process-status-indicator>
 <div
-	*ngIf="!isParsingCv"
+	*ngIf="!isPopulatingCv"
 	class="d-flex justify-content-center justify-content-xl-between align-items-center flex-wrap row-gap-3 no-gutters h-100"
 >
 	<div class="d-flex flex-column col-12 col-xl-5 text-center text-xl-left">

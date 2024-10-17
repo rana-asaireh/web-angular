@@ -1,4 +1,4 @@
-import { Component, EventEmitter, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, OnDestroy, OnInit, Output } from '@angular/core';
 import { RegistrationFormService } from '../../services/registration-form.service';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { MODAL_TYPES, ModalComponent } from '@shared/components/modal/modal.component';
@@ -6,18 +6,20 @@ import { TranslateService } from '@ngx-translate/core';
 import { DOC_EXTENSIONS, INPUT_BUILDER_TYPES, PDF_EXTENSIONS } from '@shared/constants/inputs';
 import { Router } from '@angular/router';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { QUEUE_JOB_STATUS } from '@shared/constants/general';
+import { Subscription } from 'rxjs';
+import { QueueCvPopulatingMessageContent } from '@shared/models/socket.model';
 
 @Component({
 	selector: 'hyr-registration-form-fill-type',
 	templateUrl: './registration-form-fill-type.component.html',
 	styleUrls: ['./registration-form-fill-type.component.scss'],
 })
-export class RegistrationFormFillTypeComponent implements OnInit {
+export class RegistrationFormFillTypeComponent implements OnInit, OnDestroy {
 	@Output() handleShowingRegistrationForm = new EventEmitter();
 	uploadedCvFileKey = '';
 	primaryColor = '';
 	textColor = '';
-	isParsingCv = false;
 	fillRegistrationFormTypeKeys = {
 		fillManually: 'fill_manually',
 		cvParsing: 'cv_parsing',
@@ -43,9 +45,22 @@ export class RegistrationFormFillTypeComponent implements OnInit {
 		[this.fillRegistrationFormTypeKeys.cvParsing]: () => this.handleUploadCv(),
 		[this.fillRegistrationFormTypeKeys.fillManually]: () => this.handleShowingRegistrationForm.emit(),
 	};
+	isPopulatingCv = false;
+	populatingCvStatusSubjectSubscription = new Subscription();
+	takeActionsDependingOnPopulationCvStatus = {
+		[QUEUE_JOB_STATUS.WAITING]: () => this.setIsPopulatingCv({ value: false }),
+		[QUEUE_JOB_STATUS.ACTIVE]: () => this.setIsPopulatingCv({ value: true }),
+		[QUEUE_JOB_STATUS.COMPLETED]: ({
+			queueMessageContent,
+		}: {
+			queueMessageContent: QueueCvPopulatingMessageContent;
+		}) => this.onPopulatingCvCompleted({ queueMessageContent }),
+		[QUEUE_JOB_STATUS.FAILED]: () => this.setIsPopulatingCv({ value: false }),
+		[QUEUE_JOB_STATUS.CANCELLED]: () => this.setIsPopulatingCv({ value: false }),
+	};
 
 	constructor(
-		private registrationFormService: RegistrationFormService,
+		public registrationFormService: RegistrationFormService,
 		public modalService: NgbModal,
 		private translateService: TranslateService,
 		private router: Router,
@@ -54,6 +69,26 @@ export class RegistrationFormFillTypeComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.getSystemColors();
+	}
+
+	subscribePopulatingCvStatus(): void {
+		this.populatingCvStatusSubjectSubscription = this.registrationFormService
+			.getPopulatingCVMessageContentQueueSubjectByCvTraceId({ cvTraceId: this.uploadedCvFileKey })
+			.subscribe(queueMessageContent => {
+				this.takeActionsDependingOnPopulationCvStatus[queueMessageContent.status]?.({ queueMessageContent });
+			});
+	}
+
+	setIsPopulatingCv({ value }: { value: boolean }): void {
+		this.isPopulatingCv = value;
+	}
+
+	onPopulatingCvCompleted({ queueMessageContent }: { queueMessageContent: QueueCvPopulatingMessageContent }): void {
+		const currentUserData = this.currentUserService.getUserData();
+		currentUserData.user = { ...currentUserData.user, ...queueMessageContent.jobseeker };
+		this.currentUserService.setUserData(currentUserData, true);
+		this.setIsPopulatingCv({ value: false });
+		this.navigateToProfile();
 	}
 
 	getSystemColors(): void {
@@ -123,18 +158,9 @@ export class RegistrationFormFillTypeComponent implements OnInit {
 	}
 
 	submitPopulateCv(): void {
-		this.isParsingCv = true;
-		this.registrationFormService.submitPopulateCv({ fileKey: this.uploadedCvFileKey }).subscribe(
-			newUserData => {
-				const currentUserData = this.currentUserService.getUserData();
-				currentUserData.user = { ...currentUserData.user, ...newUserData };
-				this.currentUserService.setUserData(currentUserData, true);
-				this.navigateToProfile();
-			},
-			() => {
-				this.isParsingCv = false;
-			},
-		);
+		this.registrationFormService.submitPopulateCv({ fileKey: this.uploadedCvFileKey }).subscribe(() => {
+			this.subscribePopulatingCvStatus();
+		});
 	}
 
 	navigateToProfile(): void {
@@ -148,5 +174,20 @@ export class RegistrationFormFillTypeComponent implements OnInit {
 				this.submitPopulateCv();
 			})
 			.catch(() => {});
+	}
+
+	cancelPopulatingCv(): void {
+		this.registrationFormService
+			.cancelPopulatingCv({
+				cvTraceId: this.uploadedCvFileKey,
+			})
+			.subscribe();
+	}
+
+	ngOnDestroy(): void {
+		if (this.isPopulatingCv) {
+			this.cancelPopulatingCv();
+		}
+		this.populatingCvStatusSubjectSubscription.unsubscribe();
 	}
 }
