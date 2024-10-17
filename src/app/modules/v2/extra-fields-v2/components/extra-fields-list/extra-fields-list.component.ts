@@ -53,7 +53,7 @@ export class ExtraFieldsListComponent implements OnInit {
 			this.subscriptions = [];
 			this.extraFieldGroup = params.group;
 			this.subscriptions.push(
-				this.route.queryParamMap.subscribe((queryParams: Params) => {
+				this.route.queryParams.subscribe((queryParams: Params) => {
 					this.selectedFilter = queryParams?.filter || FilterStatusOptions.ACTIVE;
 					this.searchQuery = { term: queryParams?.term || '', status: this.selectedFilter };
 					this.paginationService.pagination.page = +(queryParams.page || '1');
