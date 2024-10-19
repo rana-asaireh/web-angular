@@ -253,7 +253,6 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 	orgStructureLevelSchemas: DynamicInput[] = [];
 	orgStructureLevelSwitchSchemas: DynamicInput[] = [];
 	isHiringManager = false;
-	dashboardShowMyJobs = false;
 	showMyJobsPermission = false;
 	OrgStructuresList: OrgStructure[] = [];
 	selectedOrgStructure: OrgStructure | undefined | null = undefined;
@@ -298,7 +297,6 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 	initData(): void {
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.showMyJobsPermission = this.currentUserService.hasPermission(ADMIN_ROLES.DASHBOARD_SHOW_MY_JOBS);
-		this.dashboardShowMyJobs = this.currentUserService.hasPermission(ADMIN_ROLES.DASHBOARD_SHOW_MY_JOBS);
 		this.isHiringManager = this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.HIRING_MANAGER);
 		this.getRecruitersList();
 		this.getJobstitlesList();
@@ -445,13 +443,11 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 	}
 
 	getDashboardSchema(): void {
+		const orgAndUserFilterDisabled =
+			this.isHiringManager || (!this.currentUserService.isSuperAdmin() && this.showMyJobsPermission);
 		this.dashboardSchema = getDashboardSchema({
-			isByUserDisabled:
-				this.isHiringManager &&
-				!this.currentUserService.isSuperAdmin() &&
-				!this.dashboardShowMyJobs &&
-				!this.showMyJobsPermission,
-			isOrgStructureDisabled: !this.dashboardShowMyJobs && !this.isHiringManager && !this.showMyJobsPermission,
+			isByUserDisabled: orgAndUserFilterDisabled,
+			isOrgStructureDisabled: orgAndUserFilterDisabled,
 		});
 	}
 

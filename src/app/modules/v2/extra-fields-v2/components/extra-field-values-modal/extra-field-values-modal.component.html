@@ -1,10 +1,9 @@
 <hyr-modal-wrapper [modalSchema]="modalSchema">
 	<ng-template #itemTemplate>
-		<div *ngFor="let field of extraFieldValues" class="border-bottom p-3">
-			<p class="font-weight-bold mb-0">
-				{{ 'fields_list.' + field.input.label | translate }}
-			</p>
-			<span class="fs-14 text-color" [innerHTML]="field.input.value | safeHtml"> </span>
-		</div>
+		<hyr-extra-field-value
+			*ngFor="let field of extraFieldValues"
+			[extraFieldValue]="field"
+			classes="py-3 border-bottom"
+		></hyr-extra-field-value>
 	</ng-template>
 </hyr-modal-wrapper>

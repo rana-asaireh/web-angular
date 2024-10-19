@@ -18,7 +18,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { FormGroup } from '@angular/forms';
 import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { NgbActiveModal, NgbModal, NgbTimeStruct } from '@ng-bootstrap/ng-bootstrap';
+import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { MODAL_TYPES, ModalComponent } from '@shared/components/modal/modal.component';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 import { DatePipe } from '@angular/common';
@@ -27,14 +27,13 @@ import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dro
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { ReasonForRejectionComponent } from 'src/app/modules/admin/man-power-plan/job-posts-list/reason-for-rejection/reason-for-rejection.component';
-import { UTCToTimezone, hoursMinutesSeconds, yearMonthDay } from '@shared/utilities/dates';
+import { UTCToTimezone } from '@shared/utilities/dates';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 import { DAYS_OF_WEEK } from '@shared/constants/general';
 import { INTERVIEW_CHANNEL, INTERVIEW_TIME_TYPE, RESCHEDULE_INTERVIEW_STATUS } from '@shared/constants/stages';
 import spacetime from 'spacetime';
 import { Admin } from '@shared/models/job-post.model';
 import { getClickableLink } from '@shared/utilities/url';
-
 import { AcceptProfileModalComponent } from '@shared/components/accept-profile-modal/accept-profile-modal.component';
 import { InterviewService } from 'src/app/modules/admin/talent-acquisition/services/interview.service';
 import { TimezonesService } from '@shared/services/timezones/timezones.service';
@@ -42,10 +41,10 @@ import { InterviewDateTimePopUpComponent } from '../interview-slot-details/inter
 import { LocationsService } from 'src/app/modules/admin/dropdown-values/locations/locations.service';
 import { ExtraFieldsService } from '@v2/extra-fields-v2/services/extra-fields.service';
 import { EXTRA_FIELD_GROUP } from '@shared/constants/extra-fields';
-import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { Observable, map } from 'rxjs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { ActivatedRoute } from '@angular/router';
+import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 
 @Component({
 	selector: 'hyr-job-interview-stage',
@@ -69,7 +68,6 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 	@ViewChild('interviewDateTimePopup') interviewDateTimePopup: any;
 	selectedInterview: InterviewGETModel | null = null;
 	dateTimeDetailsForInterviewModalReference: any;
-
 	RESCHEDULE_INTERVIEW_STATUS = RESCHEDULE_INTERVIEW_STATUS;
 	isLoading = false;
 	interviewEndTime!: Date;
@@ -115,6 +113,7 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 		public timeZoneService: TimezonesService,
 		private extraFieldsService: ExtraFieldsService,
 		private activatedRoute: ActivatedRoute,
+		private getFieldTranslation: getFieldTranslationPipe,
 	) {
 		this.localizedDatePipe = new LocalizedDatePipe(translate);
 	}
@@ -227,6 +226,10 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 				this.interview.details.timezone,
 			);
 		}
+
+		if (this.interview.additional_information) {
+			this.extraFieldsService.parseValues(this.interview.additional_information);
+		}
 	}
 	openTimeDetailsForInterview(interview: InterviewGETModel): void {
 		const interviewDateTimePopUp = this.modalService.open(InterviewDateTimePopUpComponent);
@@ -333,7 +336,7 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 				);
 				modalReference.result
 					.then(formValue => {
-						formValue = this.parseValue(formValue, fields);
+						formValue = this.extraFieldsService.formatPayloadToApi(formValue, fields);
 						// accept interview
 						this.acceptOrRejectInterview(
 							'accept',
@@ -396,7 +399,7 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 			modalReference.componentInstance.inputs = fields;
 			modalReference.result
 				.then(formValue => {
-					formValue = this.parseValue(formValue, fields);
+					formValue = this.extraFieldsService.formatPayloadToApi(formValue, fields);
 					const body = {
 						interview_slot: this.easyApproval
 							? this.interviewSlot._id
@@ -452,7 +455,7 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 		return this.extraFieldsService
 			.getValues(
 				interviewId,
-				EXTRA_FIELD_GROUP.INTERVIEW,
+				EXTRA_FIELD_GROUP.FACE_TO_FACE_INTERVIEW,
 				this.easyApproval ? { action: this.activatedRoute.snapshot.queryParams.action } : {},
 			)
 			.pipe(
@@ -461,33 +464,19 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 						return {
 							...field.input,
 							key: field.input._id || '',
-							config: {
-								translationsPrefix: 'fields_list',
-							},
+							label: this.getFieldTranslation.transform(field.input, 'label'),
 						};
 					});
 				}),
 			);
 	}
 
-	parseValue(
-		formValue: { [key: string]: string | undefined | NgbTimeStruct },
-		fields: DynamicInput[],
-	): { [key: string]: string | undefined | NgbTimeStruct } {
-		fields
-			.filter(
-				field => [INPUT_BUILDER_TYPES.DATE, INPUT_BUILDER_TYPES.TIME_PICKER].includes(field.type) && field._id,
-			)
-			.forEach(field => {
-				const fieldId = field._id || '';
-				if (field.type === INPUT_BUILDER_TYPES.DATE) {
-					formValue[fieldId] = formValue[fieldId] ? yearMonthDay(formValue[fieldId]) : undefined;
-				} else if (field.type === INPUT_BUILDER_TYPES.TIME_PICKER) {
-					formValue[fieldId] = formValue[fieldId]
-						? hoursMinutesSeconds(formValue[fieldId] as NgbTimeStruct)
-						: undefined;
-				}
-			});
-		return formValue;
+	viewAdditionalInformation(): void {
+		if (this.interview.additional_information) {
+			this.extraFieldsService.openExtraFieldValuesModal(
+				this.interview.additional_information,
+				'talent_acquisition.additional_information',
+			);
+		}
 	}
 }

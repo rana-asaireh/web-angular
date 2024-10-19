@@ -12,7 +12,11 @@ import { NOW } from '@shared/constants/general';
 export class InputBuilderService {
 	constructor() {}
 
-	formatPayLoad(formGroup: FormGroup, inputData: DynamicInput | null = null): DynamicInput {
+	formatPayLoad(
+		formGroup: FormGroup,
+		inputData: DynamicInput | null = null,
+		isWithTranslations = false,
+	): DynamicInput {
 		const formValues = formGroup.getRawValue();
 		return {
 			placeholder: formValues.inputPlaceHolder ? formValues.inputPlaceHolder.trim() : '',
@@ -33,6 +37,16 @@ export class InputBuilderService {
 				  )?.replace(/[^أ-يa-zA-Z0-9_]/g, '')
 				: snakeCase(formValues.inputKey)?.replace(/[^أ-يa-zA-Z0-9_]/g, ''),
 			label: formValues.inputLabel,
+			...(isWithTranslations && {
+				translations: {
+					AR: {
+						label: formValues.inputLabelAR,
+					},
+					EN: {
+						label: formValues.inputLabelEN,
+					},
+				},
+			}),
 			type: formValues.inputTypes || INPUT_BUILDER_TYPES.FREE_TEXT,
 			...(isNotNullable(formValues.multiple) && { multiple: formValues.multiple }),
 			validations: {

@@ -12,6 +12,7 @@
 		<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="true">
 			<ng-template #itemTemplate>
 				<hyr-input-builder-form
+					[showTranslatedLabels]="showTranslatedLabels"
 					[formGroup]="formGroup"
 					[inputData]="extraField"
 					[showValidations]="true"

@@ -710,6 +710,29 @@ export class MainNavMenuService {
 						],
 					},
 					{
+						title: 'settings.interview_settings.interview_settings',
+						link: '/admin/extra-fields',
+						hasPermission:
+							this.currentUserService.hasPermission(ADMIN_ROLES.INTERVIEW_EXTRA_FIELDS_LIST) ||
+							this.currentUserService.hasPermission(ADMIN_ROLES.FACE_TO_FACE_INTERVIEW_EXTRA_FIELDS_LIST),
+						children: [
+							{
+								title: 'settings.extra_fields.interview_fields',
+								link: '/admin/extra-fields/interview-form',
+								hasPermission: this.currentUserService.hasPermission(
+									ADMIN_ROLES.FACE_TO_FACE_INTERVIEW_EXTRA_FIELDS_LIST,
+								),
+							},
+							{
+								title: 'settings.extra_fields.face_to_face_interview',
+								link: '/admin/extra-fields/face-to-face-interview',
+								hasPermission: this.currentUserService.hasPermission(
+									ADMIN_ROLES.INTERVIEW_EXTRA_FIELDS_LIST,
+								),
+							},
+						],
+					},
+					{
 						title: 'settings.email_templates.alert_templates',
 						link: '/admin/alert-templates',
 						hasPermission:
@@ -829,11 +852,6 @@ export class MainNavMenuService {
 						title: 'settings.extra_fields.extra_fields_menu_item',
 						link: '/admin/job-extra-fields',
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.JOB_EXTRA_FIELDS_LIST),
-					},
-					{
-						title: 'settings.extra_fields.face_to_face_interview',
-						link: '/admin/extra-fields/interview',
-						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.INTERVIEW_EXTRA_FIELDS_LIST),
 					},
 					{
 						title: 'settings.exportable_fields.exportable_fields_menu_item',

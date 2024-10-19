@@ -2,6 +2,7 @@
 	<form [formGroup]="schemaBuilderFormGroup">
 		<div *ngFor="let filter of searchSchema">
 			<ng-container *ngFor="let section of filter.filter_inputs; index as i">
+				<!-- TODO:move this code to a separate component to unify checks  -->
 				<ngb-accordion
 					*ngIf="
 						section?.schemaConfig?.fieldVisibiltyDependsOn || (customizedFilter && listOfCustomizedFilters)
@@ -16,7 +17,11 @@
 					[activeIds]="expandedPanelsIds"
 				>
 					<ngb-panel
-						[disabled]="!section?.options?.length && section.type === INPUTS_TYPES.MULTIPLE_CHOICES"
+						[disabled]="
+							!section?.options?.length &&
+							(section.type === INPUTS_TYPES.MULTIPLE_CHOICES ||
+								section.type === INPUTS_TYPES.SINGLE_CHOICES)
+						"
 						[id]="section.key"
 					>
 						<ng-template ngbPanelHeader let-opened="opened">
@@ -24,13 +29,21 @@
 								class="text-headings text-capitalize font-weight-bold fs-16 w-100 d-flex align-items-center justify-content-between section-header px-3 border-0 bg-primary-100"
 								[ngClass]="{
 									'text-muted':
-										!section?.options?.length && section.type === INPUTS_TYPES.MULTIPLE_CHOICES
+										!section?.options?.length &&
+										(section.type === INPUTS_TYPES.MULTIPLE_CHOICES ||
+											section.type === INPUTS_TYPES.SINGLE_CHOICES)
 								}"
 								ngbPanelToggle
 							>
 								{{ 'fields_list.' + section.label | translate }}
 
-								<div *ngIf="section?.options?.length || section.type !== INPUTS_TYPES.MULTIPLE_CHOICES">
+								<div
+									*ngIf="
+										section?.options?.length ||
+										(section.type !== INPUTS_TYPES.MULTIPLE_CHOICES &&
+											section.type !== INPUTS_TYPES.SINGLE_CHOICES)
+									"
+								>
 									<span class="ri-add-line" *ngIf="!opened"> </span>
 									<span class="ri-subtract-line" *ngIf="opened"></span>
 								</div>
