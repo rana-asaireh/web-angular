@@ -28,7 +28,7 @@ export class SharedJobItemComponent implements OnInit, OnDestroy {
 	USER_TYPES = USER_TYPES;
 	currentUserLanguage = '';
 	agencyCandidateProtectedWorkFlow = false;
-	subscription?: Subscription[];
+	subscriptions: Subscription[] = [];
 
 	constructor(
 		private inputsGeneratorService: InputsGeneratorService,
@@ -64,7 +64,7 @@ export class SharedJobItemComponent implements OnInit, OnDestroy {
 				},
 			},
 		});
-		this.subscription?.push(
+		this.subscriptions.push(
 			this.agenciesService.getCallBulk.subscribe(() => {
 				this.handelStatistics();
 			}),
@@ -90,10 +90,10 @@ export class SharedJobItemComponent implements OnInit, OnDestroy {
 	}
 
 	handelStatistics(): void {
-		this.subscription?.push(this.agenciesService.getAgencyStatistics(this.sharedJob.agency._id).subscribe());
+		this.subscriptions.push(this.agenciesService.getAgencyStatistics(this.sharedJob.agency._id).subscribe());
 	}
 
 	ngOnDestroy(): void {
-		this.subscription?.forEach(sub => sub.unsubscribe());
+		this.subscriptions.forEach((sub: Subscription) => sub.unsubscribe());
 	}
 }

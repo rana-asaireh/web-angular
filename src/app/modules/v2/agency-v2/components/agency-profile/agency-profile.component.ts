@@ -30,7 +30,7 @@ export class AgencyProfileComponent implements OnInit, OnDestroy {
 	agencyId = '';
 	addAgencyModalReference: NgbModalRef | null = null;
 	currentLang = LANGUAGE.EN;
-	statisticsSubscription?: Subscription;
+	statisticsSubscription!: Subscription;
 	constructor(
 		private currentUserService: CurrentUserService,
 		private agencyService: AgencyService,
@@ -136,6 +136,6 @@ export class AgencyProfileComponent implements OnInit, OnDestroy {
 	}
 
 	ngOnDestroy(): void {
-		this.statisticsSubscription?.unsubscribe();
+		this.statisticsSubscription.unsubscribe();
 	}
 }
