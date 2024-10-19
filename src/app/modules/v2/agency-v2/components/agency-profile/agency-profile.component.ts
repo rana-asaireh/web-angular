@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
@@ -11,6 +11,7 @@ import { Agency, AgencyStatistics } from '@shared/models/agency.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { translateDropDownField } from '@shared/utilities/translate-dropdown-fields';
+import { Subscription } from 'rxjs';
 import { AgencyService } from 'src/app/modules/agency/services/agency.service';
 import { SubmitAgencyModalComponent } from 'src/app/modules/agency/submit-agency-modal/submit-agency-modal.component';
 
@@ -19,7 +20,7 @@ import { SubmitAgencyModalComponent } from 'src/app/modules/agency/submit-agency
 	templateUrl: './agency-profile.component.html',
 	styleUrls: ['./agency-profile.component.scss'],
 })
-export class AgencyProfileComponent implements OnInit {
+export class AgencyProfileComponent implements OnInit, OnDestroy {
 	agency!: Agency;
 	agencyStatistics!: AgencyStatistics;
 	canUpdate = false;
@@ -29,6 +30,7 @@ export class AgencyProfileComponent implements OnInit {
 	agencyId = '';
 	addAgencyModalReference: NgbModalRef | null = null;
 	currentLang = LANGUAGE.EN;
+	statisticsSubscription?: Subscription;
 	constructor(
 		private currentUserService: CurrentUserService,
 		private agencyService: AgencyService,
@@ -71,7 +73,8 @@ export class AgencyProfileComponent implements OnInit {
 	}
 
 	getAgencyStatistics(agencyId: string | undefined): void {
-		this.agencyService.getAgencyStatistics(agencyId).subscribe(data => {
+		this.agencyService.getAgencyStatistics(agencyId).subscribe();
+		this.statisticsSubscription = this.agencyService.getStatisticsData.subscribe(data => {
 			this.agencyStatistics = data;
 		});
 	}
@@ -130,5 +133,9 @@ export class AgencyProfileComponent implements OnInit {
 				}
 			})
 			.catch(() => {});
+	}
+
+	ngOnDestroy(): void {
+		this.statisticsSubscription?.unsubscribe();
 	}
 }

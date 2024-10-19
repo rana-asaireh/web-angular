@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { Observable, Subject } from 'rxjs';
+import { BehaviorSubject, Observable, Subject } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import {
@@ -41,6 +41,8 @@ import { TalentAcquisitionService } from '../../admin/talent-acquisition/service
 export class AgencyService {
 	optionsList: any[] = [];
 	websiteSettings!: WebsiteSettings;
+	private _getStatistics: BehaviorSubject<any> = new BehaviorSubject<any>(null);
+	private _callBulk: BehaviorSubject<any> = new BehaviorSubject<any>(null);
 	constructor(
 		private http: HttpClient,
 		private modalService: NgbModal,
@@ -93,6 +95,13 @@ export class AgencyService {
 		job_post: 'Job Post',
 		profile_picture: 'Profile Picture / Optional',
 	};
+
+	get getStatisticsData(): Observable<any> {
+		return this._getStatistics.asObservable();
+	}
+	get getCallBulk(): Observable<any> {
+		return this._callBulk.asObservable();
+	}
 
 	getAgenciesList(params: { [key: string]: any }): Observable<any> {
 		params = {
@@ -186,6 +195,7 @@ export class AgencyService {
 		}
 		return this.http.get(`${apiPaths.agency.statistics}${param}`).pipe(
 			map((data: any) => {
+				this._getStatistics.next(data);
 				return data;
 			}),
 		);
@@ -296,6 +306,10 @@ export class AgencyService {
 					if (rows.length) {
 						this.validateBulkCvs(agencyCandidateProtectedWorkFlow, rows).subscribe(
 							() => {
+								//TODO: to discuss as there is latency from API response
+								setTimeout(() => {
+									this._callBulk.next(true);
+								}, 15000);
 								subject.next(false);
 								this.toastService.show(
 									this.translateService.instant(

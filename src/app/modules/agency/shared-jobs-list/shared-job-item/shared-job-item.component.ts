@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnDestroy, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { TranslateService } from '@ngx-translate/core';
 import { FileUpload } from '@shared/components/form-inputs/components/file-upload/file-upload';
@@ -8,7 +8,7 @@ import { AgencySharedJob } from '@shared/models/agency-shared-jobs.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { Observable } from 'rxjs';
+import { Observable, Subscription } from 'rxjs';
 import { AgencyService } from '../../services/agency.service';
 import { EXCEL_EXTENSIONS } from '@shared/constants/inputs';
 
@@ -17,7 +17,7 @@ import { EXCEL_EXTENSIONS } from '@shared/constants/inputs';
 	templateUrl: './shared-job-item.component.html',
 	styleUrls: ['./shared-job-item.component.scss'],
 })
-export class SharedJobItemComponent implements OnInit {
+export class SharedJobItemComponent implements OnInit, OnDestroy {
 	@Input() sharedJob!: AgencySharedJob;
 	@Input() agency = '';
 	@Output() cvAdded = new EventEmitter();
@@ -28,6 +28,7 @@ export class SharedJobItemComponent implements OnInit {
 	USER_TYPES = USER_TYPES;
 	currentUserLanguage = '';
 	agencyCandidateProtectedWorkFlow = false;
+	subscription?: Subscription[];
 
 	constructor(
 		private inputsGeneratorService: InputsGeneratorService,
@@ -63,6 +64,11 @@ export class SharedJobItemComponent implements OnInit {
 				},
 			},
 		});
+		this.subscription?.push(
+			this.agenciesService.getCallBulk.subscribe(() => {
+				this.handelStatistics();
+			}),
+		);
 		this.formGroup = this.inputsGeneratorService.generateFormGroup([this.bulkCvs]);
 
 		this.isAdmin = this.currentUserService.getUserType() === USER_TYPES.ADMIN;
@@ -73,6 +79,7 @@ export class SharedJobItemComponent implements OnInit {
 		this.agenciesService
 			.openApplyToJobModal({ jobId: this.sharedJob?.job_post?._id, isAdmin: this.isAdmin })
 			.then(() => {
+				this.handelStatistics();
 				this.cvAdded.emit();
 			});
 	}
@@ -80,5 +87,13 @@ export class SharedJobItemComponent implements OnInit {
 	getWebsiteSettings(): void {
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.agencyCandidateProtectedWorkFlow = this.websiteSettings.apply_new_agency_work_flow;
+	}
+
+	handelStatistics(): void {
+		this.subscription?.push(this.agenciesService.getAgencyStatistics(this.sharedJob.agency._id).subscribe());
+	}
+
+	ngOnDestroy(): void {
+		this.subscription?.forEach(sub => sub.unsubscribe());
 	}
 }
