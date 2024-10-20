@@ -7,6 +7,7 @@
         "profile_action_automated":"قبول/رفض الملف الشخصي بشكل تلقائي",
         "technical_support" : "الدعم الفني",
         "switch_to_cloudflare_recaptcha" : "تحويل الى تحقق الامان الخاص بكلاود فلير",
+        "enable_internal_job_publish_notification" : "تفعيل إشعار نشر الوظائف الداخلية اليومي",
         "company_name_en" : "اسم الشركة (الإنجليزية)",
         "company_name_ar" : "اسم الشركة (العربية)",
         "enable_onsite_offer_invitation": "تمكين دعوة التوقيع في الموقع",

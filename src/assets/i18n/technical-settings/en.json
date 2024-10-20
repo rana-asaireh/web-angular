@@ -2,6 +2,7 @@
     "technical_settings": {
         "technical_support" : "Technical Support",
         "switch_to_cloudflare_recaptcha" : "Switch to Cloudflare ReCAPTCHA",
+        "enable_internal_job_publish_notification" : "Enable Daily Internal Job Publish Notification",
         "company_name_en" : "Company Name (English)",
         "company_name_ar" : "Company Name (Arabic)",
         "enable_onsite_offer_invitation": "Enable On-Site Signature Invitation",
