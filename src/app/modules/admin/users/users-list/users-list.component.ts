@@ -109,9 +109,9 @@ export class UsersListComponent implements OnInit {
 			modalReference.componentInstance.userData = user;
 		} else {
 			modalReference = this.modalService.open(UserModalComponent);
+			modalReference.componentInstance.websiteSettings = this.websiteSettings;
 			if (user) {
 				modalReference.componentInstance.userId = user._id;
-				modalReference.componentInstance.websiteSettings = this.websiteSettings;
 			}
 		}
 		modalReference.componentInstance.isGrantedUsersListType = this.isGrantedUsersListType;
