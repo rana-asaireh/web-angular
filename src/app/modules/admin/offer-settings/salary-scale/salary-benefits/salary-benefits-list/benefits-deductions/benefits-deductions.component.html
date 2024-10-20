@@ -1,4 +1,4 @@
-<ul ngbNav #nav="ngbNav" class="bg-primary-100 py-3 mb-3 rounded-lg">
+<ul ngbNav #nav="ngbNav" class="bg-primary-5 py-3 mb-3 rounded-lg">
 	<li ngbNavItem *ngFor="let benefitTypeTab of benefitTypeTabs" [ngbNavItem]="benefitTypeTab">
 		<a ngbNavLink (click)="selectTab({ tab: benefitTypeTab })">
 			{{ 'settings.offer_settings.' + benefitTypeTab | translate }}
@@ -10,7 +10,7 @@
 		*ngFor="let filteredBenefitsItem of filteredBenefitsList"
 		[withPadding]="false"
 		[withH100]="true"
-		background="bg-primary-100"
+		background="bg-primary-5"
 		class="px-2"
 	>
 		<ng-template #headerTemplate>
@@ -21,9 +21,9 @@
 		<ng-template #itemTemplate>
 			<hyr-scrollable-container-wrapper [withPadding]="false">
 				<ng-template #itemTemplate>
-					<div class="p-3 fs-14 benefit-container">
-						<ng-container *ngFor="let jobBenefit of filteredBenefitsItem; let last = last">
-							<div class="d-flex flex-column" [ngClass]="{ 'pb-3': !last }">
+					<div class="py-3 fs-14 benefit-container">
+						<div *ngFor="let jobBenefit of filteredBenefitsItem; let last = last">
+							<div class="d-flex flex-column pb-3 px-3">
 								<span class="text-color break-word">
 									{{ jobBenefit | getFieldTranslation: 'name' }}
 								</span>
@@ -33,12 +33,11 @@
 								<span class="text-color pt-2" *ngIf="jobBenefit.details.percentage">
 									{{ jobBenefit.details.percentage }} %
 								</span>
-								<span class="text-color text-wrap pt-2" *ngIf="jobBenefit.details.formula">
+								<span class="text-color break-word pt-2" *ngIf="jobBenefit.details.formula">
 									{{ jobBenefit.details.formula }}
 								</span>
 							</div>
-							<div *ngIf="jobBenefit.sub_benefits?.length" class="rounded-bottom pb-3">
-								<hr />
+							<div *ngIf="jobBenefit.sub_benefits?.length" class="rounded-bottom py-3 p-3 border-top">
 								<span class="font-weight-bold">
 									{{ 'settings.offer_settings.sub_benefits_new' | translate }}
 								</span>
@@ -52,7 +51,7 @@
 									<span class="text-color">{{ subBenefit.percentage }} %</span>
 								</div>
 							</div>
-						</ng-container>
+						</div>
 					</div>
 				</ng-template>
 			</hyr-scrollable-container-wrapper>
