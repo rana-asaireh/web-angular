@@ -155,6 +155,7 @@ export interface WebsiteSettings {
 	translations: WebsiteSettingsTranslationsFields;
 	automatic_parsing_cv_enabled: boolean;
 	job_post_visibility: string;
+	enable_internal_job_publish_notification: boolean;
 }
 
 export type WebsiteSettingsTranslationsFields = {
