@@ -41,7 +41,8 @@ import { TalentAcquisitionService } from '../../admin/talent-acquisition/service
 export class AgencyService {
 	optionsList: any[] = [];
 	websiteSettings!: WebsiteSettings;
-	private _getStatistics: BehaviorSubject<any> = new BehaviorSubject<any>(null);
+	statisticsSubject: Subject<void> = new Subject<void>();
+
 	private _callBulk: BehaviorSubject<any> = new BehaviorSubject<any>(null);
 	constructor(
 		private http: HttpClient,
@@ -96,9 +97,6 @@ export class AgencyService {
 		profile_picture: 'Profile Picture / Optional',
 	};
 
-	get getStatisticsData(): Observable<any> {
-		return this._getStatistics.asObservable();
-	}
 	get getCallBulk(): Observable<any> {
 		return this._callBulk.asObservable();
 	}
@@ -195,7 +193,6 @@ export class AgencyService {
 		}
 		return this.http.get(`${apiPaths.agency.statistics}${param}`).pipe(
 			map((data: any) => {
-				this._getStatistics.next(data);
 				return data;
 			}),
 		);

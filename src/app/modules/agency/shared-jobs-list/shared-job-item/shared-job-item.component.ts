@@ -79,7 +79,7 @@ export class SharedJobItemComponent implements OnInit, OnDestroy {
 		this.agenciesService
 			.openApplyToJobModal({ jobId: this.sharedJob?.job_post?._id, isAdmin: this.isAdmin })
 			.then(() => {
-				this.handelStatistics();
+				this.agenciesService.statisticsSubject.next();
 				this.cvAdded.emit();
 			});
 	}
