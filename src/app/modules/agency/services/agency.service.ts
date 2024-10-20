@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { BehaviorSubject, Observable, Subject } from 'rxjs';
+import { Observable, Subject } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import {
@@ -43,7 +43,6 @@ export class AgencyService {
 	websiteSettings!: WebsiteSettings;
 	statisticsSubject: Subject<void> = new Subject<void>();
 
-	private _callBulk: BehaviorSubject<any> = new BehaviorSubject<any>(null);
 	constructor(
 		private http: HttpClient,
 		private modalService: NgbModal,
@@ -96,10 +95,6 @@ export class AgencyService {
 		job_post: 'Job Post',
 		profile_picture: 'Profile Picture / Optional',
 	};
-
-	get getCallBulk(): Observable<any> {
-		return this._callBulk.asObservable();
-	}
 
 	getAgenciesList(params: { [key: string]: any }): Observable<any> {
 		params = {
@@ -303,14 +298,16 @@ export class AgencyService {
 					if (rows.length) {
 						this.validateBulkCvs(agencyCandidateProtectedWorkFlow, rows).subscribe(
 							() => {
-								//TODO: to discuss as there is latency from API response
-								setTimeout(() => {
-									this._callBulk.next(true);
-								}, 15000);
 								subject.next(false);
 								this.toastService.show(
 									this.translateService.instant(
 										'agency.bulk_upload_completed_successfully_check_your_email_for_detailed_report',
+									),
+									{ classname: 'bg-success text-light' },
+								);
+								this.toastService.show(
+									this.translateService.instant(
+										'agency.please_note_that_it_may_take_a_few_moments_for_the_candidate_data_and_the_total_number_of_uploaded_profiles',
 									),
 									{ classname: 'bg-success text-light' },
 								);

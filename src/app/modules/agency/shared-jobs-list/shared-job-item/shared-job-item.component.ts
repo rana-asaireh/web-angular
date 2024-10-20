@@ -64,11 +64,7 @@ export class SharedJobItemComponent implements OnInit, OnDestroy {
 				},
 			},
 		});
-		this.subscriptions.push(
-			this.agenciesService.getCallBulk.subscribe(() => {
-				this.handelStatistics();
-			}),
-		);
+
 		this.formGroup = this.inputsGeneratorService.generateFormGroup([this.bulkCvs]);
 
 		this.isAdmin = this.currentUserService.getUserType() === USER_TYPES.ADMIN;
@@ -87,10 +83,6 @@ export class SharedJobItemComponent implements OnInit, OnDestroy {
 	getWebsiteSettings(): void {
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.agencyCandidateProtectedWorkFlow = this.websiteSettings.apply_new_agency_work_flow;
-	}
-
-	handelStatistics(): void {
-		this.subscriptions.push(this.agenciesService.getAgencyStatistics(this.sharedJob.agency._id).subscribe());
 	}
 
 	ngOnDestroy(): void {
