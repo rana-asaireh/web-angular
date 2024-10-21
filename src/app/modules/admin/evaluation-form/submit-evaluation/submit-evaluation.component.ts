@@ -83,18 +83,18 @@ export class SubmitEvaluationComponent implements OnInit {
 	): void {
 		evaluationFormData?.evaluation_marking_criteria.forEach(
 			(evaluationMarkingCriteria: EvaluationMarkingCriterion) => {
-				evaluationMarkingCriteria.value =
-					Math.round(
-						this.convertScore.transform(evaluationMarkingCriteria.value, fullScore, currentScore) * 100,
-					) / 100;
+				evaluationMarkingCriteria.value = this.convertScore.transform(
+					evaluationMarkingCriteria.value,
+					fullScore,
+					currentScore,
+				);
 			},
 		);
 		evaluationFormData?.categories.forEach((category: Category) => {
 			category.weight = this.convertScore.transform(category.weight, fullScore, currentScore);
 			category.criteria.forEach((criterion: Criterion) => {
 				if (criterion.weight) {
-					criterion.weight =
-						Math.round(this.convertScore.transform(criterion.weight, fullScore, currentScore) * 100) / 100;
+					criterion.weight = this.convertScore.transform(criterion.weight, fullScore, currentScore);
 				}
 			});
 		});
