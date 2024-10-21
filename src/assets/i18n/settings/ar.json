@@ -694,6 +694,7 @@
             "salaryRange_delete": "حذف نطاق الرواتب",
             "emailTemplates": "نماذج البريد الإلكتروني",
             "emailTemplates_list": "قائمة قوالب البريد الإلكتروني",
+            "emailTemplates_reset": "إعادة تعيين قوالب البريد الالكتروني",
             "folders": "المجلدات",
             "folders_create": "إنشاء مجلدات",
             "jobTemplates": "نماذج الوظائف",
