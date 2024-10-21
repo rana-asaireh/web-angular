@@ -34,6 +34,8 @@ export class AllJobsV2Component implements OnInit {
 	fitlerPanelId = 'filter';
 	expandedPanelId = '';
 	isMobileView = isMobileView();
+	canShowFilterForloggedInUser = false;
+	canShowFilterForNonLoggedInUser = false;
 
 	constructor(
 		private jobSeekerJobsService: JobSeekerJobsService,
@@ -49,6 +51,7 @@ export class AllJobsV2Component implements OnInit {
 		this.expandedPanelId = this.isMobileView ? '' : this.fitlerPanelId;
 		this.isCurrentUserLoggedIn = this.currentUserService.isCurrentUserLoggedIn();
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		this.checkFilterViewPermissions();
 		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.searchInputValue = params.get('term') || '';
@@ -80,6 +83,12 @@ export class AllJobsV2Component implements OnInit {
 				this.isLoading = false;
 			},
 		);
+	}
+
+	checkFilterViewPermissions(): void {
+		const showJobsFilterFromCandidateSide = !this.websiteSettings.hide_jobs_filter_from_candidate_side;
+		this.canShowFilterForloggedInUser = showJobsFilterFromCandidateSide && this.isCurrentUserLoggedIn;
+		this.canShowFilterForNonLoggedInUser = showJobsFilterFromCandidateSide && !this.isCurrentUserLoggedIn;
 	}
 
 	changePage(page: number): void {

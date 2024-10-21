@@ -2,7 +2,7 @@
 	<hyr-primary-card-wrapper
 		[showHeader]="false"
 		[withH100]="true"
-		*ngIf="searchData && !isCurrentUserLoggedIn"
+		*ngIf="canShowFilterForNonLoggedInUser"
 		[withPadding]="false"
 		class="col-12 col-md-4 px-0"
 	>
@@ -43,7 +43,7 @@
 		[ngClass]="{ 'col-12 col-md-8 px-0 pl-md-3 mt-3 mt-md-0': !isCurrentUserLoggedIn }"
 	>
 		<hyr-page-header-wrapper
-			*ngIf="!websiteSettings.hide_jobs_filter_from_candidate_side && isCurrentUserLoggedIn"
+			*ngIf="canShowFilterForloggedInUser"
 			[canShowFilter]="true"
 			[canShowSearch]="true"
 			[customizedFilter]="true"
