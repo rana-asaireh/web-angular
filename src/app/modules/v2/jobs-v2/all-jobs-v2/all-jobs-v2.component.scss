@@ -1,0 +1,9 @@
+@import 'variables.scss';
+
+.btn-lg {
+	height: $input-lg;
+	border-radius: $border-radius-md;
+	&.icon-button {
+		width: $input-lg;
+	}
+}

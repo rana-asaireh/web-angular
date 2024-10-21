@@ -12,6 +12,7 @@ import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { TechnicalSettingsService } from '../../../technical-settings/services/technical-settings.service';
 import { FIELD_CUSTOMIZATION_TYPES } from '@shared/constants/general';
 import { FormControl, FormGroup } from '@angular/forms';
+import { isMobileView } from '@shared/utilities/mobile-utils';
 
 @Component({
 	selector: 'hyr-all-jobs-v2',
@@ -30,6 +31,9 @@ export class AllJobsV2Component implements OnInit {
 	listOfCustomizedFilters?: { [key: string]: boolean };
 	isCurrentUserLoggedIn = false;
 	searchInputAndSchemaBuilderFormGroup = new FormGroup({ term: new FormControl('') });
+	fitlerPanelId = 'filter';
+	expandedPanelId = '';
+	isMobileView = isMobileView();
 
 	constructor(
 		private jobSeekerJobsService: JobSeekerJobsService,
@@ -42,6 +46,7 @@ export class AllJobsV2Component implements OnInit {
 	) {}
 
 	ngOnInit(): void {
+		this.expandedPanelId = this.isMobileView ? '' : this.fitlerPanelId;
 		this.isCurrentUserLoggedIn = this.currentUserService.isCurrentUserLoggedIn();
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
