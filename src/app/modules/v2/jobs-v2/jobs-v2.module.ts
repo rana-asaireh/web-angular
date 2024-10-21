@@ -6,7 +6,7 @@ import { JobsBudgetVacanciesV2Module } from './jobs-budget-vacancies/jobs-budget
 import { ManPowerPlanModule } from '../../admin/man-power-plan/man-power-plan.module';
 import { JobsRoutingListComponent } from './jobs-routing-list/jobs-routing-list.component';
 import { TranslateModule } from '@ngx-translate/core';
-import { NgbNavModule, NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
+import { NgbCollapseModule, NgbNavModule, NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
 import { RouterModule } from '@angular/router';
 import { JobsRequestionsV2Module } from './jobs-requestions/jobs-requestions-v2.module';
 import { PublishedJobsV2Module } from './published-jobs/published-jobs-v2.module';
@@ -40,6 +40,7 @@ import { JobSubmitV2Module } from '@v2/jobs-v2/job-submit-v2/job-submit-v2.modul
 		JobsSharedOffersV2Module,
 		NgbTooltipModule,
 		JobSubmitV2Module,
+		NgbCollapseModule,
 	],
 	exports: [AllJobsV2Component],
 })

@@ -1,24 +1,35 @@
 <div class="d-flex flex-wrap">
 	<hyr-primary-card-wrapper
-		[showHeader]="true"
+		[showHeader]="false"
 		[withH100]="true"
-		*ngIf="searchData && !isCurrentUserLoggedIn"
+		*ngIf="searchData && canShowFilterForNonLoggedInUser"
+		[withPadding]="false"
 		class="col-12 col-md-4 px-0"
 	>
-		<ng-template #headerTemplate>
-			<h6>{{ 'others.filter' | translate }}</h6>
-		</ng-template>
 		<ng-template #itemTemplate>
-			<hyr-search-schema-builder
-				[searchData]="searchData"
-				[withSearchFilter]="true"
-				[withDynamicFilter]="withDynamicFilter"
-				[searchSchema]="allJobsSchema"
-				[websiteSettings]="websiteSettings"
-				[customizedFilter]="true"
-				[listOfCustomizedFilters]="listOfCustomizedFilters"
-				[schemaBuilderFormGroup]="searchInputAndSchemaBuilderFormGroup"
-			></hyr-search-schema-builder>
+			<div class="d-flex justify-content-between align-items-center w-100 p-3 border-bottom">
+				<h6 class="m-0">{{ 'others.filter' | translate }}</h6>
+				<hyr-button
+					icon="ri-filter-line"
+					size="btn-lg"
+					type="btn-secondary"
+					class="d-inline d-md-none align-self-end ml-3"
+					(clicked)="isfilterSectionCollapsed = !isfilterSectionCollapsed"
+				>
+				</hyr-button>
+			</div>
+			<div #collapse="ngbCollapse" [(ngbCollapse)]="isfilterSectionCollapsed" class="p-3">
+				<hyr-search-schema-builder
+					[searchData]="searchData"
+					[withSearchFilter]="true"
+					[withDynamicFilter]="withDynamicFilter"
+					[searchSchema]="allJobsSchema"
+					[websiteSettings]="websiteSettings"
+					[customizedFilter]="true"
+					[listOfCustomizedFilters]="listOfCustomizedFilters"
+					[schemaBuilderFormGroup]="searchInputAndSchemaBuilderFormGroup"
+				></hyr-search-schema-builder>
+			</div>
 		</ng-template>
 	</hyr-primary-card-wrapper>
 	<div
@@ -26,7 +37,7 @@
 		[ngClass]="{ 'col-12 col-md-8 px-0 pl-md-3 mt-3 mt-md-0': !isCurrentUserLoggedIn }"
 	>
 		<hyr-page-header-wrapper
-			*ngIf="!websiteSettings.hide_jobs_filter_from_candidate_side && isCurrentUserLoggedIn"
+			*ngIf="canShowFilterForloggedInUser"
 			[canShowFilter]="true"
 			[canShowSearch]="true"
 			[customizedFilter]="true"

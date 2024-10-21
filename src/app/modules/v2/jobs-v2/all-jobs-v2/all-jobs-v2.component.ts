@@ -12,6 +12,7 @@ import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { TechnicalSettingsService } from '../../../technical-settings/services/technical-settings.service';
 import { FIELD_CUSTOMIZATION_TYPES } from '@shared/constants/general';
 import { FormControl, FormGroup } from '@angular/forms';
+import { isMobileView } from '@shared/utilities/mobile-utils';
 
 @Component({
 	selector: 'hyr-all-jobs-v2',
@@ -30,6 +31,9 @@ export class AllJobsV2Component implements OnInit {
 	listOfCustomizedFilters?: { [key: string]: boolean };
 	isCurrentUserLoggedIn = false;
 	searchInputAndSchemaBuilderFormGroup = new FormGroup({ term: new FormControl('') });
+	isfilterSectionCollapsed = true;
+	canShowFilterForloggedInUser = false;
+	canShowFilterForNonLoggedInUser = false;
 
 	constructor(
 		private jobSeekerJobsService: JobSeekerJobsService,
@@ -42,8 +46,10 @@ export class AllJobsV2Component implements OnInit {
 	) {}
 
 	ngOnInit(): void {
+		this.isfilterSectionCollapsed = isMobileView();
 		this.isCurrentUserLoggedIn = this.currentUserService.isCurrentUserLoggedIn();
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		this.checkFilterViewPermissions();
 		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.searchInputValue = params.get('term') || '';
@@ -75,6 +81,12 @@ export class AllJobsV2Component implements OnInit {
 				this.isLoading = false;
 			},
 		);
+	}
+
+	checkFilterViewPermissions(): void {
+		const canShowJobsFilterFromCandidateSide = !this.websiteSettings.hide_jobs_filter_from_candidate_side;
+		this.canShowFilterForloggedInUser = canShowJobsFilterFromCandidateSide && this.isCurrentUserLoggedIn;
+		this.canShowFilterForNonLoggedInUser = canShowJobsFilterFromCandidateSide && !this.isCurrentUserLoggedIn;
 	}
 
 	changePage(page: number): void {

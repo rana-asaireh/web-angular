@@ -23,6 +23,7 @@ import { INTERVIEW_TYPES } from '@shared/constants/general';
 import { Subscription } from 'rxjs';
 import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 import { AuditLogService } from 'src/app/modules/admin/audit-log/services/audit-log.service';
+import { isMobileView } from '@shared/utilities/mobile-utils';
 
 @Component({
 	selector: 'hyr-search-schema-builder',
@@ -50,9 +51,7 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 	EXTEND_INPUTS_TYPES = EXTENDED_INPUT_BUILDER_TYPES;
 	defaultGradingSystem = '100';
 	userLanguage = '';
-	isMobileView =
-		window.innerWidth <=
-		Number(getComputedStyle(document.body).getPropertyValue('--breakpoint-lg').replace('px', ''));
+	isMobileView = isMobileView();
 	interviewParams = {
 		[INTERVIEW_TYPES.UPCOMING]: {
 			status: INTERVIEW_TYPES.UPCOMING,
@@ -66,6 +65,7 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 		[INTERVIEW_TYPES.CANCELLED]: {},
 	};
 	routeSubscription?: Subscription;
+
 	constructor(
 		public paginationService: PaginationService,
 		public filtersV2Service: FiltersV2Service,
