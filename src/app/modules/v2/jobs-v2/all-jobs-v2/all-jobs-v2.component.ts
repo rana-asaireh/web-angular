@@ -31,9 +31,7 @@ export class AllJobsV2Component implements OnInit {
 	listOfCustomizedFilters?: { [key: string]: boolean };
 	isCurrentUserLoggedIn = false;
 	searchInputAndSchemaBuilderFormGroup = new FormGroup({ term: new FormControl('') });
-	fitlerPanelId = 'filter';
-	expandedPanelId = '';
-	isMobileView = isMobileView();
+	isfilterSectionCollapsed = true;
 	canShowFilterForloggedInUser = false;
 	canShowFilterForNonLoggedInUser = false;
 
@@ -48,7 +46,7 @@ export class AllJobsV2Component implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.expandedPanelId = this.isMobileView ? '' : this.fitlerPanelId;
+		this.isfilterSectionCollapsed = isMobileView();
 		this.isCurrentUserLoggedIn = this.currentUserService.isCurrentUserLoggedIn();
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.checkFilterViewPermissions();
@@ -86,9 +84,9 @@ export class AllJobsV2Component implements OnInit {
 	}
 
 	checkFilterViewPermissions(): void {
-		const showJobsFilterFromCandidateSide = !this.websiteSettings.hide_jobs_filter_from_candidate_side;
-		this.canShowFilterForloggedInUser = showJobsFilterFromCandidateSide && this.isCurrentUserLoggedIn;
-		this.canShowFilterForNonLoggedInUser = showJobsFilterFromCandidateSide && !this.isCurrentUserLoggedIn;
+		const canShowJobsFilterFromCandidateSide = !this.websiteSettings.hide_jobs_filter_from_candidate_side;
+		this.canShowFilterForloggedInUser = canShowJobsFilterFromCandidateSide && this.isCurrentUserLoggedIn;
+		this.canShowFilterForNonLoggedInUser = canShowJobsFilterFromCandidateSide && !this.isCurrentUserLoggedIn;
 	}
 
 	changePage(page: number): void {
