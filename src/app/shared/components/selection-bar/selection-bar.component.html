@@ -7,7 +7,7 @@
 				[input]="selectFirstPage"
 				[form]="form"
 				*ngIf="showSelectFirstPage"
-				[ngbTooltip]="'man_power_plan.select_first_page_tooltip' | translate"
+				[ngbTooltip]="canShowTooltip ? ('man_power_plan.select_first_page_tooltip' | translate) : ''"
 			>
 			</hyr-form-input>
 			<span class="font-weight-bold" *ngIf="!allSelected && (selectFirstPage.value || numberOfSelectedItems)">
@@ -21,13 +21,13 @@
 				(checkboxUpdated)="selectAllCheckboxUpdated($event)"
 				[input]="selectAllPagesInput"
 				[form]="form"
-				[ngbTooltip]="'man_power_plan.select_first_page_tooltip' | translate"
+				[ngbTooltip]="canShowTooltip ? ('man_power_plan.select_first_page_tooltip' | translate) : ''"
 			>
 			</hyr-form-input>
 			<span
 				class="font-weight-bold"
 				*ngIf="allSelected"
-				[ngbTooltip]="'man_power_plan.all_pages_selected_tooltip' | translate"
+				[ngbTooltip]="canShowTooltip ? ('man_power_plan.all_pages_selected_tooltip' | translate) : ''"
 				>( {{ 'man_power_plan.all_pages_selected' | translate }} )</span
 			>
 		</div>

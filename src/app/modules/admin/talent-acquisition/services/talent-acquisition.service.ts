@@ -1011,7 +1011,7 @@ export class TalentAcquisitionService {
 					);
 				});
 			})
-			.catch();
+			.catch(() => {});
 	}
 
 	inviteCandidatesToApplyJob({
