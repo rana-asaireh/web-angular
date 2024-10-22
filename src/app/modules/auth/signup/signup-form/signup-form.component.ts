@@ -1,4 +1,4 @@
-import { AfterViewInit, ChangeDetectorRef, Component, OnDestroy, OnInit, TemplateRef, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, TemplateRef, ViewChild } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from '@shared/components/form-inputs/input-base';
@@ -21,8 +21,6 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { AuthService } from '../../auth.service';
 import { UserData, User, SignupData } from '@shared/models/user.model';
 import { NAME_REGEX } from '@shared/constants/regex';
-import { DynamicInput } from '@shared/models/dynamic-input.model';
-import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { RecaptchaService } from '../../recaptcha.service';
 
@@ -31,7 +29,7 @@ import { RecaptchaService } from '../../recaptcha.service';
 	templateUrl: './signup-form.component.html',
 	styleUrls: ['./signup-form.component.scss'],
 })
-export class SignupFormComponent implements OnInit, AfterViewInit, OnDestroy {
+export class SignupFormComponent implements OnInit, OnDestroy {
 	errorMsg = '';
 	isLoading = false;
 	registrationFormId: string | null = '';
@@ -108,23 +106,6 @@ export class SignupFormComponent implements OnInit, AfterViewInit, OnDestroy {
 		config: { dateType: 'single' },
 	});
 
-	acceptDataCollectionCheckbox: DynamicInput = {
-		key: 'acceptDataCollection',
-		label: 'signup.i_agree_to_the_use_of_my_information_full_sentence',
-		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
-		value: false,
-		config: { hideTopLabel: true, showRequiredValidation: true },
-		validations: { exists: true },
-	};
-
-	agreeOfPrivacyPolicyCheckbox: DynamicInput = {
-		key: 'agreeOfPrivacyPolicy',
-		label: '',
-		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
-		value: false,
-		config: { hideTopLabel: true, labelTemplate: this.CheckboxLabelTemplateRef },
-		validations: { exists: true },
-	};
 	nationalId: InputBase<string> | undefined;
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -135,7 +116,6 @@ export class SignupFormComponent implements OnInit, AfterViewInit, OnDestroy {
 		private translationService: TranslateService,
 		private route: ActivatedRoute,
 		public currentUserService: CurrentUserService,
-		private ref: ChangeDetectorRef,
 		private recaptchaService: RecaptchaService,
 	) {}
 
@@ -186,14 +166,6 @@ export class SignupFormComponent implements OnInit, AfterViewInit, OnDestroy {
 			this.form.get(this.firstName.key)?.disable();
 			this.form.get(this.lastName.key)?.disable();
 			this.form.get(this.email.key)?.disable();
-		}
-	}
-
-	ngAfterViewInit(): void {
-		if (this.agreeOfPrivacyPolicyCheckbox.config) {
-			this.agreeOfPrivacyPolicyCheckbox.config.labelTemplate = this.CheckboxLabelTemplateRef;
-			this.agreeOfPrivacyPolicyCheckbox = { ...this.agreeOfPrivacyPolicyCheckbox };
-			this.ref.detectChanges();
 		}
 	}
 
