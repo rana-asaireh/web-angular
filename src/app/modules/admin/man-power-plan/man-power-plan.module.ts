@@ -1,5 +1,5 @@
 import { NgModule } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CommonModule, DecimalPipe } from '@angular/common';
 import { ManPowerPlanRoutingModule } from './man-power-plan-routing.module';
 import { SharedModule } from '@shared/shared.module';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
@@ -93,6 +93,7 @@ const components = [
 		ReactiveFormsModule,
 		TalentAcquisitionModule,
 	],
+	providers: [DecimalPipe],
 	exports: components,
 })
 export class ManPowerPlanModule {}
