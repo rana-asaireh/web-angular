@@ -24,6 +24,7 @@ export const CUSTOM_EMAIL_KEY = 'custom_email';
 export const MIN_DATE = -8640000000000000;
 export const MAX_DATE = 8640000000000000;
 export const NOW = 'now';
+export const LONG_DEBOUNCE_TIME = 800;
 
 export const REQUEST_STATUS = {
 	PENDING: 'pending',

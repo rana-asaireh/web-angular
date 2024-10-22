@@ -11,6 +11,7 @@ import {
 } from '@shared/constants/inputs';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { ActivatedRoute } from '@angular/router';
+import { DEBOUNCE_TIME } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-filters-v2',
@@ -27,6 +28,7 @@ export class FiltersV2Component implements OnInit {
 	INPUT_BUILDER_TYPES = INPUT_BUILDER_TYPES;
 	CONTROLLER_TYPES = CONTROLLER_TYPES;
 	DROPDOWN_VALUES = DROPDOWN_VALUES;
+	DEBOUNCE_TIME = DEBOUNCE_TIME;
 
 	constructor(private filtersV2Service: FiltersV2Service, private route: ActivatedRoute) {}
 

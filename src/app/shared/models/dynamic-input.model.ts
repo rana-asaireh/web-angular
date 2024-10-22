@@ -139,6 +139,8 @@ export interface DynamicInputConfigs {
 	isWithCancelSelectedItemConfirmation?: boolean;
 	sliderRangeStep?: number;
 	withTextInputsRange?: boolean;
+	debounceTime?: number;
+	numberOfAllowedDecimal?: number;
 }
 
 export interface Validations {

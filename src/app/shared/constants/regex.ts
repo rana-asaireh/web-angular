@@ -32,3 +32,15 @@ export const NAME_REGEX = /^\s*[a-zA-Z\u0621-\u064A]+([- ]?[a-zA-Z\u0621-\u064A]
 // this regular expression is used to validate that a string consists of one or more words,
 // with each word containing only alphanumeric characters (letters and numbers), including Arabic characters and dash symbol, and separated by one space
 export const ALPHA_NUM_DASH_REGEX = /^[A-Za-z0-9\u0621-\u064A\u0660-\u0669\-\s]+$/;
+
+// Only allow digits if decimalPlaces is 0)
+// Allow decimals if decimalPlaces > 0
+export const GET_NUMBER_REGEX = ({
+	numberOfAllowedDecimal,
+}: {
+	numberOfAllowedDecimal: number | undefined;
+}): RegExp => {
+	return new RegExp(
+		numberOfAllowedDecimal && numberOfAllowedDecimal > 0 ? `^\\d*\\.?\\d{0,${numberOfAllowedDecimal}}$` : `^\\d*$`,
+	);
+};

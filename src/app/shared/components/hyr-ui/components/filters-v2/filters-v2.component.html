@@ -31,6 +31,8 @@
 			[max]="searchData.config?.max"
 			[step]="searchData.config?.sliderRangeStep || 1"
 			[withTextInputsRange]="searchData.config?.withTextInputsRange || false"
+			[debounceTime]="searchData.config?.debounceTime || DEBOUNCE_TIME"
+			[numberOfAllowedDecimal]="searchData.config?.numberOfAllowedDecimal"
 			class="w-100"
 			(changed)="sliderRangeUpdated($event, searchData)"
 		></hyr-slider-range>

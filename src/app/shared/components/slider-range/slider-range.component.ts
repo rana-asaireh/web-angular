@@ -12,9 +12,10 @@ import {
 	ViewChild,
 } from '@angular/core';
 import { isNotNullable } from '@shared/utilities/object';
-import { distinctUntilChanged, fromEvent, Subject } from 'rxjs';
-import { debounceTime, tap } from 'rxjs/operators';
+import { distinctUntilChanged, Subject } from 'rxjs';
+import { debounceTime } from 'rxjs/operators';
 import { DEBOUNCE_TIME } from '@shared/constants/general';
+import { GET_NUMBER_REGEX } from '@shared/constants/regex';
 
 @Component({
 	selector: 'hyr-slider-range',
@@ -32,6 +33,8 @@ export class SliderRangeComponent implements OnInit, OnChanges, AfterViewInit, O
 	@Input() to: undefined | number = 10000;
 	@Input() withTextInputsRange = false;
 	@Input() canShowSliderTextInputs = false;
+	@Input() debounceTime = DEBOUNCE_TIME;
+	@Input() numberOfAllowedDecimal: undefined | number = 0;
 	@ViewChild('tooltipLeft') tooltipLeft!: ElementRef;
 	@ViewChild('tooltipRight') tooltipRight!: ElementRef;
 	@ViewChild('fromTextInput') fromTextInput!: ElementRef;
@@ -59,7 +62,7 @@ export class SliderRangeComponent implements OnInit, OnChanges, AfterViewInit, O
 
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes?.withTextInputsRange?.currentValue) {
-			this.range$.pipe(debounceTime(DEBOUNCE_TIME), distinctUntilChanged()).subscribe(value => {
+			this.range$.pipe(debounceTime(this.debounceTime), distinctUntilChanged()).subscribe(value => {
 				if (
 					this.min !== undefined &&
 					this.max !== undefined &&
@@ -115,7 +118,7 @@ export class SliderRangeComponent implements OnInit, OnChanges, AfterViewInit, O
 			isNotNullable(changedSliderValue)
 		) {
 			if (eventUpdated.key === 'from') {
-				if (changedSliderValue < this.toValue) {
+				if (Number(changedSliderValue) < this.toValue) {
 					this[eventUpdated.key] = Number(changedSliderValue);
 				} else {
 					this[eventUpdated.key] = this.toValue;
@@ -127,7 +130,7 @@ export class SliderRangeComponent implements OnInit, OnChanges, AfterViewInit, O
 				}
 			}
 			if (eventUpdated.key === 'to') {
-				if (changedSliderValue > this.fromValue) {
+				if (Number(changedSliderValue) > this.fromValue) {
 					this[eventUpdated.key] = Number(changedSliderValue);
 				} else {
 					this[eventUpdated.key] = this.fromValue;
@@ -199,27 +202,39 @@ export class SliderRangeComponent implements OnInit, OnChanges, AfterViewInit, O
 		}
 	}
 
-	onInputBlur({
-		$event,
-		fieldValue,
-		inputElement,
-	}: {
-		$event: FocusEvent;
-		inputElement: HTMLInputElement;
-		fieldValue?: number;
-	}): void {
-		if ($event.target) {
-			fromEvent($event.target, 'blur').pipe(
-				debounceTime(DEBOUNCE_TIME),
-				tap(() => {
-					inputElement.value = `${fieldValue}`;
-				}),
-			);
+	onInputBlur({ $event, fieldValue }: { $event: HTMLInputElement; fieldValue?: number }): void {
+		$event.value = `${fieldValue}`;
+	}
+
+	numberInputValidator($event: KeyboardEvent): void {
+		const inputElement = $event.target as HTMLInputElement;
+		const key = $event.key;
+
+		// Allow basic navigation and editing keys: Backspace, Delete, Arrow keys, Tab
+		const allowedKeys = ['Backspace', 'Delete', 'ArrowLeft', 'ArrowRight', 'Tab'];
+		if (allowedKeys.includes(key)) {
+			return;
+		}
+
+		const currentValue = inputElement.value;
+		const newValue = currentValue + key;
+
+		// Create regex dynamically for the allowed pattern with specified decimal places
+		const regex = new RegExp(GET_NUMBER_REGEX({ numberOfAllowedDecimal: this.numberOfAllowedDecimal }));
+		if (!regex.test(newValue)) {
+			$event.preventDefault();
+		}
+
+		// Prevent keypress if it exceeds min/max limits
+		const numericValue = parseFloat(newValue);
+		if (
+			(this.min !== undefined && numericValue < this.min) ||
+			(this.max !== undefined && numericValue > this.max)
+		) {
+			$event.preventDefault();
 		}
 	}
-	numberInputValidator($event: KeyboardEvent): void {
-		['e', 'E', '+', '-'].includes($event.key) && $event.preventDefault();
-	}
+
 	ngOnDestroy() {
 		this.range$.unsubscribe();
 	}
