@@ -20,6 +20,7 @@ export class SelectionBarComponent implements OnInit, OnChanges {
 	@Input() actions: SelectionAction[] = [];
 	@Input() showSelectFirstPage = true;
 	@Input() showSelectAllPages = true;
+	@Input() canShowTooltip = true;
 	@Input() form: FormGroup = new FormGroup({});
 	@Output() selectCurrentPage = new EventEmitter<{ checked: boolean }>();
 	@Output() resetValues = new EventEmitter();

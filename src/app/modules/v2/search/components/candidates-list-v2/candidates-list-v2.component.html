@@ -42,6 +42,7 @@
 			[showSelectAllPages]="false"
 			[numberOfSelectedItems]="numberOfSelectedCandidates"
 			[actions]="selectionActions"
+			[canShowTooltip]="false"
 			(selectCurrentPage)="onSelectPage({ checked: $event.checked, isSelectAllPagesEvent: false })"
 			(selectAllPages)="onSelectPage({ checked: $event.checked, isSelectAllPagesEvent: true })"
 			(actionSubmit)="selectionActionSubmit()"
