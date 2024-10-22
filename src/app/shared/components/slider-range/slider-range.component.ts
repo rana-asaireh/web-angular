@@ -15,7 +15,8 @@ import { isNotNullable } from '@shared/utilities/object';
 import { distinctUntilChanged, Subject } from 'rxjs';
 import { debounceTime } from 'rxjs/operators';
 import { DEBOUNCE_TIME } from '@shared/constants/general';
-import { GET_NUMBER_REGEX } from '@shared/constants/regex';
+import { GET_NUMBER_WITH_DECIMAL_LIMIT_REGEX } from '@shared/constants/regex';
+import { SliderRangeService } from './slider-range.service';
 
 @Component({
 	selector: 'hyr-slider-range',
@@ -48,9 +49,14 @@ export class SliderRangeComponent implements OnInit, OnChanges, AfterViewInit, O
 		event: number;
 		tooltipType: 'Right' | 'Left';
 	}>();
+	regex?: RegExp;
+
+	constructor(private sliderRangeService: SliderRangeService) {}
+
 	ngOnInit(): void {
 		this.from = this.fromValue ? this.fromValue : this.min;
 		this.to = this.toValue ? this.toValue : this.max;
+		this.generateRegex();
 	}
 
 	ngAfterViewInit(): void {
@@ -117,26 +123,27 @@ export class SliderRangeComponent implements OnInit, OnChanges, AfterViewInit, O
 			isNotNullable(this.to) &&
 			isNotNullable(changedSliderValue)
 		) {
+			const numericChangedSliderValue = Number(changedSliderValue);
 			if (eventUpdated.key === 'from') {
-				if (Number(changedSliderValue) < this.toValue) {
-					this[eventUpdated.key] = Number(changedSliderValue);
+				if (numericChangedSliderValue < this.toValue) {
+					this[eventUpdated.key] = numericChangedSliderValue;
 				} else {
 					this[eventUpdated.key] = this.toValue;
 					this.updateProgressBarAndToolTipPosition({
 						key: 'to',
-						event: Number(changedSliderValue),
+						event: numericChangedSliderValue,
 						tooltipType: 'Right',
 					});
 				}
 			}
 			if (eventUpdated.key === 'to') {
-				if (Number(changedSliderValue) > this.fromValue) {
-					this[eventUpdated.key] = Number(changedSliderValue);
+				if (numericChangedSliderValue > this.fromValue) {
+					this[eventUpdated.key] = numericChangedSliderValue;
 				} else {
 					this[eventUpdated.key] = this.fromValue;
 					this.updateProgressBarAndToolTipPosition({
 						key: 'from',
-						event: Number(changedSliderValue),
+						event: numericChangedSliderValue,
 						tooltipType: 'Left',
 					});
 				}
@@ -206,33 +213,13 @@ export class SliderRangeComponent implements OnInit, OnChanges, AfterViewInit, O
 		$event.value = `${fieldValue}`;
 	}
 
-	numberInputValidator($event: KeyboardEvent): void {
-		const inputElement = $event.target as HTMLInputElement;
-		const key = $event.key;
+	sliderInputNumberValidator($event: KeyboardEvent): void {
+		this.sliderRangeService.sliderInputNumberValidator({ $event, min: this.min, max: this.max, regex: this.regex });
+	}
 
-		// Allow basic navigation and editing keys: Backspace, Delete, Arrow keys, Tab
-		const allowedKeys = ['Backspace', 'Delete', 'ArrowLeft', 'ArrowRight', 'Tab'];
-		if (allowedKeys.includes(key)) {
-			return;
-		}
-
-		const currentValue = inputElement.value;
-		const newValue = currentValue + key;
-
+	generateRegex(): void {
 		// Create regex dynamically for the allowed pattern with specified decimal places
-		const regex = new RegExp(GET_NUMBER_REGEX({ numberOfAllowedDecimal: this.numberOfAllowedDecimal }));
-		if (!regex.test(newValue)) {
-			$event.preventDefault();
-		}
-
-		// Prevent keypress if it exceeds min/max limits
-		const numericValue = parseFloat(newValue);
-		if (
-			(this.min !== undefined && numericValue < this.min) ||
-			(this.max !== undefined && numericValue > this.max)
-		) {
-			$event.preventDefault();
-		}
+		this.regex = GET_NUMBER_WITH_DECIMAL_LIMIT_REGEX({ numberOfAllowedDecimal: this.numberOfAllowedDecimal });
 	}
 
 	ngOnDestroy() {

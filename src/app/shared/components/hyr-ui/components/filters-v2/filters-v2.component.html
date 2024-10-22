@@ -23,6 +23,7 @@
 	></hyr-dynamic-input-painter>
 
 	<div *ngIf="searchData.type === extendedInputBuilderTypes.SLIDER">
+		<!-- TODO: move searchData.config to const -->
 		<hyr-slider-range
 			[fromValue]="searchData.schemaConfig?.min"
 			[from]="searchData.config?.min"

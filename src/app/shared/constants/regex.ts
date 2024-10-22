@@ -35,7 +35,7 @@ export const ALPHA_NUM_DASH_REGEX = /^[A-Za-z0-9\u0621-\u064A\u0660-\u0669\-\s]+
 
 // Only allow digits if decimalPlaces is 0)
 // Allow decimals if decimalPlaces > 0
-export const GET_NUMBER_REGEX = ({
+export const GET_NUMBER_WITH_DECIMAL_LIMIT_REGEX = ({
 	numberOfAllowedDecimal,
 }: {
 	numberOfAllowedDecimal: number | undefined;

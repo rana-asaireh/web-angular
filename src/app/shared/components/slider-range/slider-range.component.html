@@ -46,11 +46,11 @@
 <div class="d-flex justify-content-between w-100 mt-4" *ngIf="canShowSliderTextInputs">
 	<div class="text-input">
 		<input
-			[value]="from"
 			class="form-control text-center shadow-none"
 			type="text"
+			[value]="from"
 			[ngModel]="from"
-			(keydown)="numberInputValidator($event)"
+			(keydown)="sliderInputNumberValidator($event)"
 			(blur)="onInputBlur({ $event: fromTextInput, fieldValue: from })"
 			(ngModelChange)="range$.next({ key: 'from', event: $event, tooltipType: 'Left' })"
 			#fromTextInput
@@ -58,11 +58,11 @@
 	</div>
 	<div class="text-input">
 		<input
-			[value]="to"
 			class="form-control text-center shadow-none"
 			type="text"
+			[value]="to"
 			[ngModel]="to"
-			(keydown)="numberInputValidator($event)"
+			(keydown)="sliderInputNumberValidator($event)"
 			(blur)="onInputBlur({ $event: toTextInput, fieldValue: to })"
 			(ngModelChange)="range$.next({ key: 'to', event: $event, tooltipType: 'Right' })"
 			#toTextInput
