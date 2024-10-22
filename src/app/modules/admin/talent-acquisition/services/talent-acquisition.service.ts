@@ -3,7 +3,13 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
-import { BulkShortlistBodyModel, InterviewSlot, InterviewSlots, JobSeeker } from '@shared/models/applicant';
+import {
+	BULK_SHORTLIST_PAGES_TYPE,
+	BulkShortlistBodyModel,
+	InterviewSlot,
+	InterviewSlots,
+	JobSeeker,
+} from '@shared/models/applicant';
 import { Applicant, ApplicantDocument, Applicants } from '@shared/models/applicant';
 import { Profile } from '@shared/models/profile.model';
 import { SharedApplicationsList } from '@shared/models/shared-application.model';
@@ -989,7 +995,9 @@ export class TalentAcquisitionService {
 		delete search_query?.page;
 		delete search_query?.limit;
 		modalReference.componentInstance.isBulkAction = true;
-		modalReference.componentInstance.currentJobPost = currentJobId;
+		if (type !== BULK_SHORTLIST_PAGES_TYPE.SUGGESTED_CANDIDATES) {
+			modalReference.componentInstance.currentJobPost = currentJobId;
+		}
 		modalReference.result
 			.then((jobId: string) => {
 				this[canApplyCandidatesToJob ? 'bulkShortlistCandidates' : 'inviteCandidatesToApplyJob']({
