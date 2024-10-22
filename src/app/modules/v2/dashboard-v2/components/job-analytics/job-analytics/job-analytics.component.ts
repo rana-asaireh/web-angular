@@ -300,9 +300,6 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 		this.isHiringManager = this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.HIRING_MANAGER);
 		if (this.userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_RECRUITMENT_CONVERSIONS]) {
 			this.getRecruitersList();
-		}
-
-		if (this.userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_RECRUITMENT_CONVERSIONS]) {
 			this.getJobstitlesList();
 		}
 

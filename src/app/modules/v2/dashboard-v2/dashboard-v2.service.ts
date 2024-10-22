@@ -284,15 +284,32 @@ export class DashboardV2Service {
 			sectionsParams: any;
 			userPermissions: { [key: string]: boolean };
 		}) => {
-			if (
+			const canShowJobPostData =
 				userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_PUBLISHED_JOBS_BREAKDOWN_AND_ACTIVE_JOBS_AGEING] ||
 				userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_ACTIVE_VACANCIES_BREAKDOWN_AND_VACANCY_ANALYSIS] ||
 				userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_EXPIRED_JOBS_STATUS_AND_CANDIDATE_SEARCHES] ||
 				userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_JOBS_BY_COUNTRIES_AND_CITIES] ||
 				userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_JOBS_DETAILS] ||
 				userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_AVERAGE_TIME_TO_APPROVE_REQUISITION] ||
-				userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_JOB_REQUISITION_BREAKDOWN]
-			) {
+				userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_JOB_REQUISITION_BREAKDOWN];
+
+			const canShowJobApplicationData =
+				userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_APPLICANTS_ANALYSIS] ||
+				userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_JOBS_DETAILS] ||
+				userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_OFFERS_DETALIS];
+
+			const canShowJobPostSearch =
+				userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_EXPIRED_JOBS] ||
+				userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_SOON_TO_EXPIRE_JOBS] ||
+				userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_RECENTLY_ADDED_JOBS];
+
+			const canShowTemplatesList =
+				userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_CURRENT_HIRING_STATUS] ||
+				userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_RECRUITMENT_METRICS] ||
+				userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_RECRUITMENT_FUNNEL] ||
+				userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_LENGTH_OF_RECRUITMENT_PROCESS];
+
+			if (canShowJobPostData) {
 				this.templateApi(apiPaths.dashboard.getJobPostData, {
 					...filterParams,
 					...sectionsParams.vacancyAnalysisParams,
@@ -300,11 +317,7 @@ export class DashboardV2Service {
 				});
 			}
 
-			if (
-				userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_APPLICANTS_ANALYSIS] ||
-				userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_JOBS_DETAILS] ||
-				userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_OFFERS_DETALIS]
-			) {
+			if (canShowJobApplicationData) {
 				this.templateApi(apiPaths.dashboard.getJobApplicationData, filterParams);
 			}
 
@@ -341,11 +354,7 @@ export class DashboardV2Service {
 				this.templateApi(apiPaths.dashboard.recruitmentPath, filterParams, 'recruitment_process');
 			}
 
-			if (
-				userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_EXPIRED_JOBS] ||
-				userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_SOON_TO_EXPIRE_JOBS] ||
-				userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_RECENTLY_ADDED_JOBS]
-			) {
+			if (canShowJobPostSearch) {
 				this.templateApi(apiPaths.dashboard.jobPostSearch, filterParams, 'job_post_search');
 			}
 
@@ -359,12 +368,7 @@ export class DashboardV2Service {
 
 			this.templateApi(apiPaths.admin.jobPosting.getStatuses, undefined, 'job_status');
 
-			if (
-				userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_CURRENT_HIRING_STATUS] ||
-				userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_RECRUITMENT_METRICS] ||
-				userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_RECRUITMENT_FUNNEL] ||
-				userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_LENGTH_OF_RECRUITMENT_PROCESS]
-			) {
+			if (canShowTemplatesList) {
 				this.templateApi(apiPaths.admin.stagesBuilder.templates.list, undefined, 'template_list');
 			}
 		},
@@ -387,6 +391,8 @@ export class DashboardV2Service {
 					this.allData = { ...this.allData, ...data };
 				}
 
+				// Sub key is in case we need to load data from a [wantedKey] but we need it to be in object root
+				// for example we have `years_dropdown`(subKey) inside `jobs_vs_applications`(wantedKey) that we need to load to all data
 				if (subKey) {
 					this.allData = { ...this.allData, [subKey]: data[subKey] };
 				}
