@@ -95,13 +95,8 @@ export class AgencyProfileComponent implements OnInit {
 		this.addAgencyModalReference.componentInstance.agency = this.agency;
 
 		this.addAgencyModalReference.result.then(
-			(value: any) => {
+			() => {
 				this.getAgencyDetails(this.agencyId);
-				this.agencyService.updateAgency(value.value, this.agencyId).subscribe(() => {
-					this.toastService.show(this.translateService.instant('agency.agency_updated_successfully'), {
-						classname: 'bg-success text-light',
-					});
-				});
 			},
 			() => {},
 		);
