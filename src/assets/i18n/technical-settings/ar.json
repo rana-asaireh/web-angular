@@ -1,5 +1,8 @@
 {
     "technical_settings": {
+        "terms_and_conditions": "الشروط والأحكام",
+        "landing_page": "صفحة البداية",
+        "privacy_policy": "سياسة الخصوصية",
         "allow_move_to_previous_stage_v1":"السماح بالانتقال إلى المرحلة السابقة",
         "scripts_to_be_added_to_body_v1":"البرامج النصية المراد إضافتها إلى النص",
         "scripts_to_be_added_to_head_v1":"البرامج النصية المراد إضافتها إلى الرأس",
@@ -91,7 +94,11 @@
         "login_and_signup_section_visibility" : "رؤية قسم تسجيل الدخول والاشتراك",
         "submitted_successfully": "تم الإرسال بنجاح",
         "scripts": "نصوص",
-        "landing_page_updated_successfully": "تم تحديث الصفحة الرئيسية بنجاح",
+        "page_updated_successfully": "تم تحديث الصفحة بنجاح",
+        "update_page_theme": "تحديث موضوع الصفحة",
+        "terms_and_conditions_update": "تحديث موضوع صفحة الشروط والأحكام",
+        "landing_page_update": "تحديث موضوع صفحة البداية",
+        "privacy_policy_update": "تحديث موضوع صفحة سياسة الخصوصية",
         "job_seeker_settings": "إعدادات الباحثين عن العمل",
         "can_see_stages": "يستطيع رؤية المراحل",
         "sms_settings": "إعدادات الرسائل",

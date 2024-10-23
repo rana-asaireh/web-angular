@@ -21,14 +21,13 @@ import { RegistrationFormsListComponent } from '../job-seeker/registration-form/
 import { QuickSearchBoxComponent } from '@shared/components/quick-search-box/quick-search-box.component';
 import { JobPostDropDownValuesCardComponent } from './job-post-dropdown-values-card/job-post-dropdown-values-card.component';
 import { ButtonComponent } from '@shared/components/hyr-ui/components/button';
-import { getAlpha } from '@shared/utilities/url';
 import { JobPostsSliderComponent } from './components/job-posts-slider/job-posts-slider.component';
 
 @Component({
 	selector: 'hyr-dynamic-content-viewer',
 	template: '',
 })
-export class ContentViewerComponent implements OnDestroy, DoCheck {
+export class DynamicPageContentViewerComponent implements OnDestroy, DoCheck {
 	private hostElement: HTMLElement;
 	private embeddedComponentFactories: Map<string, ComponentFactory<any>> = new Map();
 	private embeddedComponents: ComponentRef<any>[] = [];
@@ -46,7 +45,6 @@ export class ContentViewerComponent implements OnDestroy, DoCheck {
 		JobPostsSliderComponent,
 		ButtonComponent,
 	];
-	xmlDoc: Document | null = null;
 
 	constructor(
 		componentFactoryResolver: ComponentFactoryResolver,
@@ -62,7 +60,7 @@ export class ContentViewerComponent implements OnDestroy, DoCheck {
 	}
 
 	@Input()
-	set content(content: any) {
+	set content(content: string) {
 		this.ngOnDestroy();
 		if (content) {
 			this.buildComponents(content);
@@ -92,7 +90,6 @@ export class ContentViewerComponent implements OnDestroy, DoCheck {
 
 		setTimeout(() => {
 			this.translatePage();
-			this.handleAlpha();
 		});
 		this.compileCustomJavascript();
 		this.addMaterialIconCDN();
@@ -113,16 +110,6 @@ export class ContentViewerComponent implements OnDestroy, DoCheck {
 			item.classList.remove('translate');
 			if (item.innerText.trim()) {
 				item.innerHTML = this.translate.instant(item.innerText.trim().toLowerCase());
-			}
-		});
-	}
-
-	handleAlpha(): void {
-		document.querySelectorAll('a[href]').forEach((item: any) => {
-			const href = item.href as string;
-			if (href.includes(window.location.origin) && !href.includes('/v2')) {
-				const extractedPath = href.replace(window.location.origin, '');
-				item.href = `${window.location.origin}${getAlpha()}${extractedPath}`;
 			}
 		});
 	}
