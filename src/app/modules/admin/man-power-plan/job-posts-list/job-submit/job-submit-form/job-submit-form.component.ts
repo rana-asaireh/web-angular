@@ -305,6 +305,28 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				switchSize: 'sm',
 			},
 		}),
+		isJobExpiryDateVisible: new Checkbox({
+			key: 'isJobExpiryDateVisible',
+			label: 'man_power_plan.visibility',
+			value: true,
+			config: {
+				labelClasses: 'mx-0 ',
+				hideTopLabel: true,
+				isSwitch: true,
+				switchSize: 'sm',
+			},
+		}),
+		isSectorVisible: new Checkbox({
+			key: 'isSectorVisible',
+			label: 'man_power_plan.visibility',
+			value: true,
+			config: {
+				labelClasses: 'mx-0 ',
+				hideTopLabel: true,
+				isSwitch: true,
+				switchSize: 'sm',
+			},
+		}),
 	};
 
 	extraDetailsFields: JobPostField[] = [
@@ -388,6 +410,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			key: 'jobExpiryDate',
 			label: 'job_expiry_date',
 			classes: 'col-md-6  col-xl-4 col-xxl-3 mb-3',
+			visibilityField: 'isJobExpiryDateVisible',
 			value: generateDateObject(new Date().setDate(this.dayOfTommorow)),
 			validation: {
 				required: true,
@@ -477,6 +500,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			label: 'sector',
 			placeHolder: 'select',
 			classes: 'col-md-6  col-xl-4 col-xxl-3 mb-3',
+			visibilityField: 'isSectorVisible',
 			options: [],
 			dropDownSearch: (event: any, field: JobPostField) => {
 				field.lastRequestedPage = 0;
@@ -1610,6 +1634,16 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				schema: this.visibilityOnJobSeekersFields.isJoiningDateVisible,
 			});
 			this.addFormControlToFormGroup({
+				name: 'isJobExpiryDateVisible',
+				key: 'jobExpiryDate',
+				schema: this.visibilityOnJobSeekersFields.isJobExpiryDateVisible,
+			});
+			this.addFormControlToFormGroup({
+				name: 'isSectorVisible',
+				key: 'sector',
+				schema: this.visibilityOnJobSeekersFields.isSectorVisible,
+			});
+			this.addFormControlToFormGroup({
 				name: 'similar_job_titles',
 				key: 'similar_job_titles',
 				schema: this.similarJobTitles,
@@ -1719,6 +1753,8 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				isMaritalStatusVisible: this.formInitialValue.hiddenFields?.marital_status,
 				isMonthlySalaryVisible: this.formInitialValue.hiddenFields?.monthly_salary_range,
 				isJoiningDateVisible: this.formInitialValue.hiddenFields?.joining_date,
+				isSectorVisible: this.formInitialValue.hiddenFields?.sector,
+				isJobExpiryDateVisible: this.formInitialValue.hiddenFields?.expiry_date,
 			});
 			if (this.formInitialValue.orgStructure && this.adminList?.docs?.length) {
 				this.form.get('orgStructure')?.setValue(this.formInitialValue.orgStructure);
