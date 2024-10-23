@@ -13,7 +13,11 @@
 								(clicked)="collapseHtml.toggle()"
 								[attr.aria-expanded]="!isHtmlCollapsed"
 								aria-controls="collapseHtml"
-								[label]="isHtmlCollapsed ? 'Show HTML & Styles Editor' : 'Hide HTML & Styles Editor'"
+								[label]="
+									isHtmlCollapsed
+										? 'technical_settings.show_html_and_styles_editor'
+										: 'technical_settings.hide_html_and_styles_editor'
+								"
 							>
 							</hyr-button>
 						</div>
@@ -27,7 +31,11 @@
 								(clicked)="collapseScript.toggle()"
 								[attr.aria-expanded]="!isJavascriptCollapsed"
 								aria-controls="collapseScript"
-								[label]="isStyleCollapsed ? 'Show Javascript Editor' : 'Hide Javascript Editor'"
+								[label]="
+									isJavascriptCollapsed
+										? 'technical_settings.show_javascript_editor'
+										: 'technical_settings.hide_javascript_editor'
+								"
 							>
 							</hyr-button>
 						</div>
