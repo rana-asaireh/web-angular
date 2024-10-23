@@ -29,7 +29,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { GenerateAccessTokenResponse } from '@shared/models/virtual-meeting-platforms-integration.model';
-import { SWITCH_TO_DELEGATED_USER_DELAY, REGISTRARTION_REDIRECT_ROUTE } from '@shared/constants/general';
+import { REGISTRARTION_REDIRECT_ROUTE, SWITCH_TO_DELEGATED_USER_DELAY } from '@shared/constants/general';
 
 @Injectable({
 	providedIn: 'root',
@@ -765,6 +765,23 @@ export class AuthService {
 			.toString('base64');
 	}
 
+	/**
+	 * Stores a redirect URL to redirect the user to after he completes the registration form
+	 *
+	 * @param url Redirect URL
+	 */
+	setRedirectUrlAfterRegistration(url: string): void {
+		this.localStorageService.setSessionStorageItem(REGISTRARTION_REDIRECT_ROUTE, url);
+	}
+
+	getRedirectUrlAfterRegistration(): string {
+		return this.localStorageService.getSessionStorageItem(REGISTRARTION_REDIRECT_ROUTE);
+	}
+
+	removeRedirectUrlAfterRegistration(): void {
+		this.localStorageService.removeSessionStorageItem(REGISTRARTION_REDIRECT_ROUTE);
+	}
+
 	switchToUsersDelegations({
 		delegation_user,
 		redirect,
@@ -793,22 +810,5 @@ export class AuthService {
 				return { user: userData.user, token };
 			}),
 		);
-	}
-
-	/**
-	 * Stores a redirect URL to redirect the user to after he completes the registration form
-	 *
-	 * @param url Redirect URL
-	 */
-	setRedirectUrlAfterRegistration(url: string): void {
-		this.localStorageService.setSessionStorageItem(REGISTRARTION_REDIRECT_ROUTE, url);
-	}
-
-	getRedirectUrlAfterRegistration(): string {
-		return this.localStorageService.getSessionStorageItem(REGISTRARTION_REDIRECT_ROUTE);
-	}
-
-	removeRedirectUrlAfterRegistration(): void {
-		this.localStorageService.removeSessionStorageItem(REGISTRARTION_REDIRECT_ROUTE);
 	}
 }

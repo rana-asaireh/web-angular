@@ -43,8 +43,8 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { RenewModalComponent } from './renew-modal/renew-modal.component';
 import spacetime from 'spacetime';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import { JOB_VISABILITY } from '@shared/constants/jobs';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
+import { JOB_VISABILITY } from '@shared/constants/jobs';
 @Component({
 	selector: 'hyr-settings-form',
 	templateUrl: './settings-form.component.html',
@@ -1726,9 +1726,9 @@ export class SettingsFormComponent implements OnInit {
 			formValue.webex_client_id = websiteSettings.webex_settings?.required_fields?.client_id;
 			formValue.webex_client_secret = websiteSettings.webex_settings?.required_fields?.client_secret;
 			formValue.webex_scope = websiteSettings.webex_settings?.required_fields?.scope;
+			formValue.job_post_visibility = websiteSettings?.job_post_visibility;
 			formValue.delegation_feature = websiteSettings.delegation_feature;
 			formValue.automatic_parsing_cv_enabled = websiteSettings?.automatic_parsing_cv_enabled;
-			formValue.job_post_visibility = websiteSettings?.job_post_visibility;
 
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);

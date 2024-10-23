@@ -138,11 +138,11 @@ export interface DynamicInputConfigs {
 	asButton?: boolean;
 	custom_error_msg?: string[];
 	isWithCancelSelectedItemConfirmation?: boolean;
+	datepickerPosition?: 'top-left' | 'top-right';
 	placeHolder?: string;
 	hideAddMoreButton?: boolean;
 	ignoreBorderBetweenCompositeFields?: boolean;
 	answerTemplate?: string;
-	datepickerPosition?: 'top-left' | 'top-right';
 	uploadStarted?: ({ fileKey }: { fileKey: string }) => void;
 	fileUploaded?: () => void;
 	uploadFailed?: () => void;

@@ -614,11 +614,6 @@ export class CurrentUserService {
 		return `/auth${isSeparateAdminFeatureEnabled ? '/admin' : ''}`;
 	}
 
-	isCurrentUserOrOnBehalfUserExist({ targetUserId }: { targetUserId: string }): boolean {
-		const { _id: currentUserId, on_behalf } = this.getUserData()?.user || {};
-		return (on_behalf?._id ? on_behalf._id : currentUserId) === targetUserId;
-	}
-
 	updateUserDataInLocalStorage(dataToUpdate: { full_name: string; middle_name: string }): void {
 		const { token, user } = this.getUserData();
 		this.setUserData({ token, user: { ...user, ...dataToUpdate } }, true);
@@ -632,5 +627,10 @@ export class CurrentUserService {
 
 	isLoggedInAndNotJobSeeker(): boolean {
 		return this.isCurrentUserLoggedIn() && this.getUserType() !== USER_TYPES.JOB_SEEKER;
+	}
+
+	isCurrentUserOrOnBehalfUserExist({ targetUserId }: { targetUserId: string }): boolean {
+		const { _id: currentUserId, on_behalf } = this.getUserData()?.user || {};
+		return (on_behalf?._id ? on_behalf._id : currentUserId) === targetUserId;
 	}
 }

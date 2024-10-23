@@ -151,11 +151,11 @@ export interface WebsiteSettings {
 	registration_form_categories_enabled: boolean;
 	webex_settings: ActiveService;
 	switch_to_cloudflare_recaptcha: boolean;
-	delegation_feature: boolean;
 	translations: WebsiteSettingsTranslationsFields;
-	automatic_parsing_cv_enabled: boolean;
 	job_post_visibility: string;
+	delegation_feature: boolean;
 	enable_internal_job_publish_notification: boolean;
+	automatic_parsing_cv_enabled: boolean;
 }
 
 export type WebsiteSettingsTranslationsFields = {
