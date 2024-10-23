@@ -1,5 +1,9 @@
 {
     "talent_acquisition": {
+        "bulk_invite_candidate_success_message" : "تم دعوة المرشح (المرشحين) بنجاح, هذا الاجراء سيحتاج بعض الوقت.",
+        "bulk_shortlist_candidate_success_message" : "تم اختيار المرشح (المرشحين) بنجاح, هذا الاجراء سيحتاج بعض الوقت.",
+        "send_invite_to_selected" :"إرسال دعوة للمرشحين المختارين",
+        "bulk_shortlist" : "اختيار مرشحين للوظيفة",
         "other_item":"عنصر آخر",
         "approve_date" : "تاريخ الموافقة",
         "reject_date" : "تاريخ الرفض",
@@ -753,6 +757,7 @@
         "evaluation":"تقييم",
          "rank_this_candidate_manually_for_recruiter_preferences":"رتب هذا المرشح يدويًا لتفضيلات المجند",
          "shortlist_candidate_to_job":"مرشح مباشر للوظيفة",
+         "shortlist_candidates_to_job":"مرشحين مباشرين للوظيفة",
          "file_upload":"رفع ملف",
          "import_bulk_feedback_v2":"رفع النموذج المعبأ",
          "download_bulk_feedback_template_v2":"تحميل النموذج",
