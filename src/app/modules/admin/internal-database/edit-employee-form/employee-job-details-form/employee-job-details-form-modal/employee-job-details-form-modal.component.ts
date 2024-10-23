@@ -41,10 +41,12 @@ export class EmployeeJobDetailsFormModalComponent implements OnInit, AfterViewIn
 	position = new TextBox({
 		key: 'position',
 		label: 'internal_database.position',
+		placeholder: 'others.enter_v2',
 	});
 	function = new TextBox({
 		key: 'function',
 		label: 'internal_database.function',
+		placeholder: 'others.enter_v2',
 	});
 	duty = new TextBox({
 		key: 'duty',
@@ -162,7 +164,6 @@ export class EmployeeJobDetailsFormModalComponent implements OnInit, AfterViewIn
 		key: 'vacation',
 		label: 'internal_database.vacation_rotation',
 		placeholder: 'others.enter_v2',
-
 		type: 'number',
 		validation: { min: 0 },
 	});

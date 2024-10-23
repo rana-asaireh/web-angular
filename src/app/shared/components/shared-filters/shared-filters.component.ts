@@ -10,7 +10,7 @@ import { SEARCH_BAR_FILTER_OPTIONS } from '@shared/constants/inputs';
 import { ActivatedRoute, Router } from '@angular/router';
 import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
-import { isNotNullable } from '@shared/utilities/object';
+import { isNotNullable, objectDeepCopy } from '@shared/utilities/object';
 
 @Component({
 	selector: 'hyr-shared-filters',
@@ -43,6 +43,7 @@ export class SharedFiltersComponent implements OnInit, OnChanges {
 	@Input() form: FormGroup = new FormGroup({});
 	formData: any = {};
 	@Input() filterKey = '';
+	SEARCH_BAR_FILTER_OPTIONS = objectDeepCopy(SEARCH_BAR_FILTER_OPTIONS);
 	filterInput: Dropdown = new Dropdown({
 		key: 'filter',
 		label: 'Search',
@@ -51,7 +52,7 @@ export class SharedFiltersComponent implements OnInit, OnChanges {
 			isSearchable: false,
 			isFilterField: true,
 		},
-		options: this.filterOptions && this.filterOptions.length ? this.filterOptions : SEARCH_BAR_FILTER_OPTIONS,
+		options: this.filterOptions && this.filterOptions.length ? this.filterOptions : this.SEARCH_BAR_FILTER_OPTIONS,
 		validation: { required: false },
 		placeholder: this.filterPlaceHolder || 'settings.admin.user_status',
 		value: this.filter || '',
@@ -110,7 +111,7 @@ export class SharedFiltersComponent implements OnInit, OnChanges {
 		});
 
 		this.filterInput.options =
-			this.filterOptions && this.filterOptions.length ? this.filterOptions : SEARCH_BAR_FILTER_OPTIONS;
+			this.filterOptions && this.filterOptions.length ? this.filterOptions : this.SEARCH_BAR_FILTER_OPTIONS;
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
@@ -129,7 +130,8 @@ export class SharedFiltersComponent implements OnInit, OnChanges {
 				hideTopLabel: true,
 				canClearAll: false,
 			},
-			options: this.filterOptions && this.filterOptions.length ? this.filterOptions : SEARCH_BAR_FILTER_OPTIONS,
+			options:
+				this.filterOptions && this.filterOptions.length ? this.filterOptions : this.SEARCH_BAR_FILTER_OPTIONS,
 			validation: { required: false },
 			placeholder: this.filterPlaceHolder || 'settings.admin.user_status',
 			value: this.filter || '',

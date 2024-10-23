@@ -16,6 +16,7 @@ export class JobPostsSliderComponent implements OnInit, OnDestroy {
 	@Input() limit = '5';
 	currentUserLanguage = '';
 	isLoading = true;
+	isCanSlides = false;
 
 	constructor(
 		private jobSeekerJobsService: JobSeekerJobsService,
@@ -38,7 +39,12 @@ export class JobPostsSliderComponent implements OnInit, OnDestroy {
 					transitionSpeed: +this.transitionSpeed,
 				});
 				this.isLoading = false;
+				this.getIsCanSlides();
 			});
+	}
+
+	getIsCanSlides() {
+		this.isCanSlides = this.customCarouselService.isCanSlides;
 	}
 
 	prevSlide() {

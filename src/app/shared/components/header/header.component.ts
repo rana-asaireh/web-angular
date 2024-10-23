@@ -7,9 +7,9 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { USER_TYPES } from '@shared/constants/users';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
-import { AuthService } from 'src/app/modules/auth/auth.service';
 import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
 import { MainNavMenuService } from '../hyr-ui/components/main-nav-menu/main-nav-menu.service';
+import { User } from '@shared/models/user.model';
 
 @Component({
 	selector: 'hyr-header',
@@ -22,22 +22,21 @@ export class HeaderComponent implements OnInit {
 	isNotificationPanelShown = false;
 	isHelpPanelShown = false;
 	unseenNotificationsCount = 0;
-	systemExpirationDateMsg = '';
 	isShowSystemExpirationDateMsg = false;
 	systemRemainingDays = 0;
 	isJobseekerViewShown = false;
 	isDesignNotificationHidden = false;
 	userSwitch!: DynamicInput;
-	isDesignButtonShown = false;
 	isAuthenticationPage = false;
 	isSignupPage = false;
+	onBehalfUser?: User;
+	isDelegationFeatureEnabled = false;
 
 	constructor(
 		private currentUserService: CurrentUserService,
 		private notificationsService: NotificationsService,
 		public router: Router,
 		private websiteSettingsService: WebsiteSettingsService,
-		private authService: AuthService,
 		private localStorageService: LocalStorageService,
 		public mainNavService: MainNavMenuService,
 	) {}
@@ -53,6 +52,13 @@ export class HeaderComponent implements OnInit {
 		this.initializeSwitch();
 		this.initializeNavigationListener();
 		this.checkIfLoginPageOrSignupPage(this.router.url);
+		if (this.isAuthenticated) {
+			this.getOnBehalfUser();
+		}
+	}
+
+	getOnBehalfUser(): void {
+		this.onBehalfUser = this.currentUserService.getUserData()?.user?.on_behalf;
 	}
 
 	notificationPanelShown(value: boolean): void {
@@ -108,18 +114,11 @@ export class HeaderComponent implements OnInit {
 			this.isAuthenticated &&
 			this.currentUserService.getUserType() !== USER_TYPES.SYSTEM &&
 			this.currentUserService.getUserType() !== USER_TYPES.JOB_SEEKER;
-	}
-
-	switchUser(): void {
-		this.authService.toggleUser().subscribe();
+		this.isDelegationFeatureEnabled = settings.delegation_feature;
 	}
 
 	triggerMainSideBar(): void {
 		this.mainNavService.triggerMainSideBarDisplay();
-	}
-
-	switchToOldDesign(): void {
-		window.location.href = `${window.location.origin}/${this.currentUserService.getUserDefaultPage(true)}`;
 	}
 
 	checkIfLoginPageOrSignupPage(url: string): void {

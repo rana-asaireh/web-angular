@@ -52,6 +52,7 @@ export const apiPaths = {
 		me: environment.apiPath + '/me',
 		uaePassLogin: environment.apiPath + '/auth/uae-pass',
 		toggleUser: environment.apiPath + '/users/switch',
+		switchToUsersDelegations: environment.apiPath + '/admins/switch',
 		saml: {
 			getLoginUrl: environment.apiPath + '/auth/saml',
 			login: environment.apiPath + '/auth/saml-login',
@@ -70,6 +71,8 @@ export const apiPaths = {
 			updateMicrosoftAuth: `${environment.apiPath}/users/microsoft-auth/{action}`,
 			getSchedule: `${environment.apiPath}/users/schedule`,
 			getCalendarView: `${environment.apiPath}/users/calendar`,
+			updateDelegation: environment.apiPath + '/admins/{id}/delegation',
+			loginCheck: environment.apiPath + '/users/login-check',
 		},
 		reminders: {
 			actionsList: `${environment.apiPath}/sla-reminders/actions`,

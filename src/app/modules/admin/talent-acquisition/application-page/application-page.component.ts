@@ -233,7 +233,7 @@ export class ApplicationPageComponent implements OnInit, OnDestroy {
 			.getNextApplication(this.applicationId, {
 				...this.route.snapshot.queryParams,
 				...(isNotNullable(this.route.snapshot.queryParams?.['selected-stage']) && {
-					stage: this.route.snapshot.queryParams?.['selected-stage'],
+					stages: this.route.snapshot.queryParams?.['selected-stage'],
 				}),
 				job_post: this.application.job_post._id,
 				navigator: navigatorDirection,

@@ -32,6 +32,7 @@ import { PaginationService } from '@shared/components/hyr-ui/components/paginati
 import { UsersList } from '@shared/models/user.model';
 import { Subject, Subscription } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
+import { FilterPayload } from '@shared/models/dashboard-data.model';
 
 @Component({
 	selector: 'hyr-job-analytics',
@@ -565,14 +566,15 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 
 	initApplications(): void {
 		this.modal.componentInstance.path = apiPaths.dashboard.exportApplicationsDetailsToExcel;
-		this.modal.componentInstance.paramInput = { internal: true, searchInput: 'email' };
+		this.modal.componentInstance.paramInput = { internal: true, searchInput: 'term' };
+		this.modal.componentInstance.searchKey = 'term';
 		this.modal.componentInstance.dashboardFilterQueryString = this.route.snapshot.queryParams;
 		this.loadApplications({ params: { internal: true } });
-		this.modal.componentInstance.pageChanged.subscribe((event: [number, string]) => {
-			this.loadApplications({ params: { page: event?.[0] || 1, email: event?.[1] || '', internal: true } });
+		this.modal.componentInstance.pageChanged.subscribe(({ page = 1, term = '' }: FilterPayload) => {
+			this.loadApplications({ params: { page, term, internal: true } });
 		});
-		this.modal.componentInstance.searchChanged.subscribe((search: string) => {
-			this.loadApplications({ params: { page: 1, email: search, internal: true } });
+		this.modal.componentInstance.searchButtonClicked.subscribe(({ term }: FilterPayload) => {
+			this.loadApplications({ params: { page: 1, term, internal: true } });
 		});
 	}
 
@@ -583,8 +585,9 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 		params: {
 			stage?: string;
 			page?: number;
-			email?: string;
+			term?: string;
 			internal?: boolean;
+			order?: string;
 		};
 		withCurrentHiringStatusParams?: boolean;
 	}): void {
@@ -621,11 +624,10 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 		this.modal.componentInstance.paramInput = { searchInput: 'name' };
 		this.modal.componentInstance.dashboardFilterQueryString = this.route.snapshot.queryParams;
 		this.loadJobsDetails(status);
-		this.modal.componentInstance.pageChanged.subscribe((event: [number, string]) => {
-			const [page, name] = event;
+		this.modal.componentInstance.pageChanged.subscribe(({ page, name }: FilterPayload) => {
 			this.loadJobsDetails(status, { page, name });
 		});
-		this.modal.componentInstance.searchChanged.subscribe((search: string) => {
+		this.modal.componentInstance.searchButtonClicked.subscribe(({ search }: FilterPayload) => {
 			this.loadJobsDetails(status, { page: 1, name: search });
 		});
 	}
@@ -659,38 +661,36 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 		this.modal.componentInstance.dashboardFilterQueryString = this.route.snapshot.queryParams;
 		this.modal.componentInstance.isShowSearchInput = false;
 		this.loadOffers({ page: 1 }, isRejectedOfferType);
-		this.modal.componentInstance.searchButtonClicked.subscribe(
-			({
-				job_title,
-				rejection_date_from,
-				rejection_date_to,
-				acceptance_date_from,
-				acceptance_date_to,
-				page,
-				active,
-			}: {
-				job_title: string;
-				rejection_date_from?: { [key in string]: number };
-				rejection_date_to?: { [key in string]: number };
-				acceptance_date_from?: { [key in string]: number };
-				acceptance_date_to?: { [key in string]: number };
-				page: number;
-				active: boolean;
-			}) => {
-				const params = {
-					job_title,
-					page,
-					active,
-					...(rejection_date_from?.day && {
-						rejection_date_from: yearMonthDay(rejection_date_from),
-					}),
-					...(rejection_date_to?.day && { rejection_date_to: yearMonthDay(rejection_date_to) }),
-					...(acceptance_date_from?.day && { acceptance_date_from: yearMonthDay(acceptance_date_from) }),
-					...(acceptance_date_to?.day && { acceptance_date_to: yearMonthDay(acceptance_date_to) }),
-				};
-				this.loadOffers(objectWithoutNullableDataV2(params), isRejectedOfferType);
-			},
-		);
+		this.modal.componentInstance.searchButtonClicked.subscribe((data: FilterPayload) => {
+			this.prepareOfferForLoad(data);
+		});
+		this.modal.componentInstance.pageChanged.subscribe((data: FilterPayload) => {
+			this.prepareOfferForLoad(data);
+		});
+	}
+
+	prepareOfferForLoad({
+		job_title,
+		rejection_date_from,
+		rejection_date_to,
+		acceptance_date_from,
+		acceptance_date_to,
+		page,
+		active,
+		isRejectedOfferType,
+	}: FilterPayload): void {
+		const params = {
+			job_title,
+			page,
+			active,
+			...(rejection_date_from?.day && {
+				rejection_date_from: yearMonthDay(rejection_date_from),
+			}),
+			...(rejection_date_to?.day && { rejection_date_to: yearMonthDay(rejection_date_to) }),
+			...(acceptance_date_from?.day && { acceptance_date_from: yearMonthDay(acceptance_date_from) }),
+			...(acceptance_date_to?.day && { acceptance_date_to: yearMonthDay(acceptance_date_to) }),
+		};
+		this.loadOffers(objectWithoutNullableDataV2(params), isRejectedOfferType || true);
 	}
 
 	loadOffers(params: { page?: number; job_title?: string }, isRejectedOfferType: boolean): void {
@@ -963,19 +963,26 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 		this.modal = this.dashboardV2Service.openJobApplicationsModal(stage?.value?.buckets[0]?.key as string);
 		this.modal.componentInstance.dashboardFilterQueryString = this.route.snapshot.queryParams;
 		this.modal.componentInstance.path = apiPaths.dashboard.exportApplicationsDetailsToExcel;
-		this.modal.componentInstance.paramInput = { stage: stage.key as string, searchInput: 'email' };
+		this.modal.componentInstance.paramInput = { stage: stage.key as string, searchInput: 'term' };
+		this.modal.componentInstance.searchKey = 'term';
 		this.modal.componentInstance.pagination = this.pagination;
+		this.modal.componentInstance.isWithSortingInput = true;
 		this.modal.componentInstance.defaultParams = { ...this.sectionsParams.currentHiringStatusParams };
-		this.loadApplications({ params: { stage: stage.key as string }, withCurrentHiringStatusParams: true });
-		this.modal.componentInstance.pageChanged.subscribe((event: [number, string]) => {
+
+		this.loadApplications({
+			params: { stage: stage.key as string, order: 'desc' },
+			withCurrentHiringStatusParams: true,
+		});
+
+		this.modal.componentInstance.pageChanged.subscribe(({ page = 1, term = '', order }: FilterPayload) => {
 			this.loadApplications({
-				params: { stage: stage.key as string, page: event?.[0] || 1, email: event?.[1] || '' },
+				params: { stage: stage.key as string, page, term, order },
 				withCurrentHiringStatusParams: true,
 			});
 		});
-		this.modal.componentInstance.searchChanged.subscribe((search: string) => {
+		this.modal.componentInstance.searchButtonClicked.subscribe(({ term, order }: FilterPayload) => {
 			this.loadApplications({
-				params: { stage: stage.key as string, page: 1, email: search },
+				params: { stage: stage.key as string, page: 1, term, order },
 				withCurrentHiringStatusParams: true,
 			});
 		});

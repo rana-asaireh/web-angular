@@ -1,5 +1,8 @@
 {
     "others": {
+        "on_behalf":"on Behalf of",
+        "acting_on_behalf_of":"Acting on Behalf of",
+        "row": "row",
         "classic_version" :"Classic Version",
         "delete_composite_field": "Delete Field",
         "save_changes": "Save Changes",
@@ -169,7 +172,6 @@
         "change_key":"Change",
         "change_upload_key":"Change {{label}}",
         "add_new": "Add New",
-        "enter":"Enter",
         "enter_v2":"Enter",
         "copy":"Copy",
         "copied":"Copied",
@@ -192,6 +194,7 @@
         "warning": "Warning",
         "switch_to_jobseeker" :"Swtich to Jobseeker",
         "switch_to_admin" :"Switch to Admin",
+        "back_to_my_account" :"Back to My Account",
         "all":"All",
         "reload":"Reload",
         "permissions_change":"Your permissions was changed please reload",
@@ -216,8 +219,11 @@
         "export_to_excel_message": "Generating report is in progress, It will be send to your email",
         "mb_are_accepted_v1":"MB are accepted",
         "approved": "Approved",
+        "last_approved":"Last Approved",
         "name_in_EN":"Name in English",
         "name_in_AR":"Name in Arabic",
-        ",": ","
+        ",": ",",
+        "end_date":"End Date",
+        "start_date":"Start Date"
     }
 }
