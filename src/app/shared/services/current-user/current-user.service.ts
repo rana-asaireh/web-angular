@@ -228,9 +228,6 @@ export class CurrentUserService {
 			this.updatedCurrentUser(JSON.parse(sessionStorage.getItem('user') as any));
 		}
 		this.profilePictureObservable.next(userData.user?.profile_picture);
-		this.pushDataLayer({
-			event: GOOGLE_TAGS_EVENTS.USER_LOGIN,
-		});
 	}
 
 	// clear user data and session from localStorage
@@ -599,5 +596,16 @@ export class CurrentUserService {
 		const isUserAdmin = [USER_TYPES.ADMIN, USER_TYPES.SYSTEM].includes(this.getUserType());
 		const isSeparateAdminFeatureEnabled = this.websiteSettings.separate_users_login_enabled && isUserAdmin;
 		return `/auth${isSeparateAdminFeatureEnabled ? '/admin' : ''}`;
+	}
+
+	updateUserDataInLocalStorage(dataToUpdate: { full_name: string; middle_name: string }): void {
+		const { token, user } = this.getUserData();
+		this.setUserData({ token, user: { ...user, ...dataToUpdate } }, true);
+	}
+
+	pushLoginEventToDataLayer(): void {
+		this.pushDataLayer({
+			event: GOOGLE_TAGS_EVENTS.USER_LOGIN,
+		});
 	}
 }
