@@ -45,6 +45,7 @@ export class CurrentUserService {
 	defaultLanguage = '';
 	websiteSettings!: WebsiteSettings;
 	hostname = window.location.hostname;
+	previousUserDataSetId?: number;
 
 	constructor(
 		private localStorageService: LocalStorageService,
@@ -52,7 +53,9 @@ export class CurrentUserService {
 		private http: HttpClient,
 		private dictionaryLanguagesService: DictionaryLanguagesService,
 		private gtmService: GoogleTagManagerService,
-	) {}
+	) {
+		this.previousUserDataSetId = this.getUserData()?.userDataSetId;
+	}
 
 	switchPreferredLanguage(lang: string): void {
 		this.dictionaryLanguagesService.setPreferredDictionaryLanguage(lang).subscribe(() => {
@@ -217,9 +220,11 @@ export class CurrentUserService {
 	/**
 	 * Set user data based where its add [local storage, session storage]
 	 */
-	setUserData(userData: any, rememberUser: boolean | string): void {
+	setUserData(userData: UserData, rememberUser: boolean | string, isWithHandlingUserDataSetId = true): void {
 		this.clearUserDataAndSessionFromLocalStorage();
-
+		if (isWithHandlingUserDataSetId) {
+			this.handleUserDataSetId(userData);
+		}
 		if (rememberUser) {
 			this.localStorageService.setLocalStorageItem('user', JSON.stringify(userData));
 			this.updatedCurrentUser(JSON.parse(localStorage.getItem('user') as any));
@@ -231,6 +236,17 @@ export class CurrentUserService {
 		this.pushDataLayer({
 			event: GOOGLE_TAGS_EVENTS.USER_LOGIN,
 		});
+	}
+
+	handleUserDataSetId(userData: UserData): void {
+		const random = Math.random();
+		if (!this.previousUserDataSetId) {
+			this.previousUserDataSetId = random;
+			userData.userDataSetId = random;
+		} else {
+			this.previousUserDataSetId = userData.userDataSetId;
+			userData.userDataSetId = random;
+		}
 	}
 
 	// clear user data and session from localStorage
@@ -268,7 +284,7 @@ export class CurrentUserService {
 		const currentUserData = this.getUserData();
 		currentUserData.user.profile_picture = profilePicture;
 		const rememberMe = !!currentUserData;
-		this.setUserData(currentUserData, rememberMe);
+		this.setUserData(currentUserData, rememberMe, false);
 		this.profilePictureObservable.next(profilePicture);
 	}
 
@@ -481,8 +497,7 @@ export class CurrentUserService {
 	getUserDashboardAnalyticsPermissions(): { [key: string]: boolean } {
 		const seeAllDashboardSectionsPermission = this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW);
 		return {
-			[ADMIN_ROLES.DASHBOARD_VIEW_ADVANCED_FILTER]:
-				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_ADVANCED_FILTER) || seeAllDashboardSectionsPermission,
+			[ADMIN_ROLES.DASHBOARD_FILTER_CONTROL]: this.hasPermission(ADMIN_ROLES.DASHBOARD_FILTER_CONTROL),
 			[ADMIN_ROLES.DASHBOARD_VIEW_PUBLISHED_JOBS_BREAKDOWN_AND_ACTIVE_JOBS_AGEING]:
 				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_PUBLISHED_JOBS_BREAKDOWN_AND_ACTIVE_JOBS_AGEING) ||
 				seeAllDashboardSectionsPermission,
@@ -600,5 +615,14 @@ export class CurrentUserService {
 		const isUserAdmin = [USER_TYPES.ADMIN, USER_TYPES.SYSTEM].includes(this.getUserType());
 		const isSeparateAdminFeatureEnabled = this.websiteSettings.separate_users_login_enabled && isUserAdmin;
 		return `/auth${isSeparateAdminFeatureEnabled ? '/admin' : ''}`;
+	}
+
+	isLoggedInAndNotJobSeeker(): boolean {
+		return this.isCurrentUserLoggedIn() && this.getUserType() !== USER_TYPES.JOB_SEEKER;
+	}
+
+	isCurrentUserOrOnBehalfUserExist({ targetUserId }: { targetUserId: string }): boolean {
+		const { _id: currentUserId, on_behalf } = this.getUserData()?.user || {};
+		return (on_behalf?._id ? on_behalf._id : currentUserId) === targetUserId;
 	}
 }

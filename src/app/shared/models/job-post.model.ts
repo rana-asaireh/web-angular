@@ -48,6 +48,7 @@ export interface Status {
 	reason: string;
 	by: User;
 	at: Date;
+	on_behalf?: Admin;
 }
 export interface FinalApprovers {
 	admins: Admin[];
@@ -340,6 +341,8 @@ export interface HiddenFields {
 	marital_status: boolean;
 	joining_date: boolean;
 	org_structure_units: string[];
+	expiry_date: boolean;
+	sector: boolean;
 }
 
 export interface ExternalShare {

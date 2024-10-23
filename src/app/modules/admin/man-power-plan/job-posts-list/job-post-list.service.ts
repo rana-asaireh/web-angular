@@ -566,8 +566,10 @@ export class JobPostListService {
 	}
 
 	currentApproverExistsIn(approvers: Approver[] | FinalApprovers[]): boolean {
-		return approvers.some((approver: any) =>
-			approver.admins.some((admin: Admin) => admin._id === this.currentUserService.getUserData().user._id),
+		return approvers.some(approver =>
+			approver.admins.some(({ _id }) =>
+				this.currentUserService.isCurrentUserOrOnBehalfUserExist({ targetUserId: _id }),
+			),
 		);
 	}
 
@@ -576,8 +578,9 @@ export class JobPostListService {
 	}
 
 	isCurrentUserActionTurn(jobPost: JobPostGETModel): boolean {
-		const currentUserId = this.currentUserService.getUserData().user._id.toString();
-		return jobPost?.current_approvers?.some(admin => admin._id === currentUserId);
+		return jobPost?.current_approvers?.some(({ _id }) =>
+			this.currentUserService.isCurrentUserOrOnBehalfUserExist({ targetUserId: _id }),
+		);
 	}
 
 	isJobPostApproved(jobPost: JobPostGETModel): boolean {

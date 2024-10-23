@@ -3,7 +3,13 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
-import { InterviewSlot, InterviewSlots, JobSeeker } from '@shared/models/applicant';
+import {
+	BULK_SHORTLIST_PAGES_TYPE,
+	BulkShortlistBodyModel,
+	InterviewSlot,
+	InterviewSlots,
+	JobSeeker,
+} from '@shared/models/applicant';
 import { Applicant, ApplicantDocument, Applicants } from '@shared/models/applicant';
 import { Profile } from '@shared/models/profile.model';
 import { SharedApplicationsList } from '@shared/models/shared-application.model';
@@ -43,9 +49,13 @@ import { ApplicantHistory } from '@shared/models/applicant-history';
 import { ApplicationTeamFeedsModalComponent } from '../application-page/application-sub-stages/application-team-feeds-modal/application-team-feeds-modal.component';
 import { Tag } from '@shared/models/tag.model';
 import { ExportableFieldsType } from '@shared/models/job-post.model';
-import { apiResponse } from '@shared/models/api-response';
+import { ApiResponse } from '@shared/models/api-response';
 import { RatingPayload } from '@shared/models/ratings.model';
 import { ApplicationDocumentsModalComponent } from '../application-page/application-sub-stages/application-documents/application-documents-modal.component';
+import { InviteCandidateToJobModalComponent } from '@v2/applicant-v2/applicant-actions/components/action-modals/invite-candidate-to-job-modal/invite-candidate-to-job-modal.component';
+import { ApplyToJobModalComponent } from '@v2/applicant-v2/applicant-actions/components/action-modals/apply-to-job-modal/apply-to-job-modal.component';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { TranslateService } from '@ngx-translate/core';
 
 @Injectable({
 	providedIn: 'root',
@@ -73,6 +83,8 @@ export class TalentAcquisitionService {
 		private currentUserService: CurrentUserService,
 		private processFilterService: ProcessFiltersService,
 		private modalService: NgbModal,
+		private toastService: ToastService,
+		private translateService: TranslateService,
 	) {}
 
 	/**
@@ -923,8 +935,8 @@ export class TalentAcquisitionService {
 	}: {
 		applicationId: string;
 		interviewer: string;
-	}): Observable<apiResponse> {
-		return this.http.post<apiResponse>(
+	}): Observable<ApiResponse> {
+		return this.http.post<ApiResponse>(
 			apiPaths.admin.talentAcquisition.interviewerSuggestedDates.requestSuggestedDate.replace(
 				'{application_id}',
 				applicationId,
@@ -952,8 +964,8 @@ export class TalentAcquisitionService {
 	}: {
 		application: string;
 		suggested_dates: InterviewerSuggestedDate[];
-	}): Observable<apiResponse> {
-		return this.http.post<apiResponse>(
+	}): Observable<ApiResponse> {
+		return this.http.post<ApiResponse>(
 			apiPaths.admin.talentAcquisition.interviewerSuggestedDates.saveSuggestedDates.replace(
 				'{application_id}',
 				application,
@@ -967,5 +979,83 @@ export class TalentAcquisitionService {
 			apiPaths.admin.talentAcquisition.interviewerSuggestedDates.list,
 			{ params },
 		);
+	}
+
+	openBulkInviteCandidates({
+		currentJobId = '',
+		canApplyCandidatesToJob,
+		selectedApplicantsIds,
+		allPagesSelected,
+		search_query,
+		type,
+	}: BulkShortlistBodyModel): void {
+		const modalReference = this.modalService.open(
+			canApplyCandidatesToJob ? ApplyToJobModalComponent : InviteCandidateToJobModalComponent,
+		);
+		delete search_query?.page;
+		delete search_query?.limit;
+		modalReference.componentInstance.isBulkAction = true;
+		if (type !== BULK_SHORTLIST_PAGES_TYPE.SUGGESTED_CANDIDATES) {
+			modalReference.componentInstance.currentJobPost = currentJobId;
+		}
+		modalReference.result
+			.then((jobId: string) => {
+				this[canApplyCandidatesToJob ? 'bulkShortlistCandidates' : 'inviteCandidatesToApplyJob']({
+					selectedJobId: jobId,
+					allPagesSelected,
+					selectedApplicantsIds,
+					search_query,
+					type,
+				}).subscribe(() => {
+					this.toastService.show(
+						this.translateService.instant(
+							`talent_acquisition.bulk_${
+								canApplyCandidatesToJob ? 'shortlist' : 'invite'
+							}_candidate_success_message`,
+						),
+						{
+							classname: 'bg-success text-light',
+						},
+					);
+				});
+			})
+			.catch(() => {});
+	}
+
+	inviteCandidatesToApplyJob({
+		selectedJobId,
+		selectedApplicantsIds,
+		allPagesSelected,
+		type,
+		search_query,
+	}: BulkShortlistBodyModel): Observable<{}> {
+		return this.http.post(
+			`${apiPaths.admin.talentAcquisition.bulkInviteCandidatesToApply.replace(
+				'{jobPostId}',
+				selectedJobId || '',
+			)}`,
+			{
+				selected_items: selectedApplicantsIds,
+				all_applications: allPagesSelected,
+				type,
+				search_query,
+			},
+		);
+	}
+
+	bulkShortlistCandidates({
+		selectedJobId,
+		allPagesSelected,
+		selectedApplicantsIds,
+		type,
+		search_query,
+	}: BulkShortlistBodyModel): Observable<{}> {
+		return this.http.post(apiPaths.admin.talentAcquisition.bulkShortlistCandidates, {
+			job_post: selectedJobId,
+			selected_items: selectedApplicantsIds,
+			all_applications: allPagesSelected,
+			type,
+			search_query,
+		});
 	}
 }

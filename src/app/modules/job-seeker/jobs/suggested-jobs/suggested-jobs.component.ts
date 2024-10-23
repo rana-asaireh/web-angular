@@ -13,7 +13,7 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 })
 export class SuggestedJobsComponent implements OnInit {
 	suggestedJobs!: SuggestedJobs;
-	WebsiteSettings!: WebsiteSettings;
+	websiteSettings!: WebsiteSettings;
 	isLoading = true;
 
 	constructor(
@@ -24,7 +24,7 @@ export class SuggestedJobsComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.WebsiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.getSuggestedJobs(this.paginationService.pagination.page);

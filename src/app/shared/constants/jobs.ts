@@ -135,3 +135,8 @@ export const SOCIAL_BUTTONS_URL = {
 	WHATSAPP: 'https://api.whatsapp.com/send?text=',
 	LINKEDIN: 'https://www.linkedin.com/sharing/share-offsite/?url=',
 };
+export const JOB_VISABILITY = {
+	YES: 'yes',
+	NO: 'no',
+	NEITHER: 'neither',
+};

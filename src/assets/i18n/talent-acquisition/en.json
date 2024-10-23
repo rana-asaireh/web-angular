@@ -1,5 +1,9 @@
 {
     "talent_acquisition": {
+        "bulk_invite_candidate_success_message" : "Bulk invite is running in background, this may take some time",
+        "bulk_shortlist_candidate_success_message" : "Bulk shortlist is running in background, this may take some time",
+        "send_invite_to_selected" :"Send Invite to Selected",
+        "bulk_shortlist" : "Bulk Shortlist",
         "other_item":"Other Item",
         "approve_date" : "Approve Date",
         "reject_date" : "Reject Date",
@@ -209,6 +213,7 @@
         "last_seen": "Last Seen",
         "incomplete_profile": "Incomplete Profile",
         "reference_id": "Reference ID",
+        "application_id":"Application ID",
         "ref_id": "Ref ID",
         "no_applicants_in_this_stage": "no applicants in this stage",
         "comments": "Comments",
@@ -730,7 +735,6 @@
         "share_offer_with_candidate_message":"Are you sure you want to share this offer to candidate?",
         "offer_preview_v1":"{{stage_offer_name}} Preview",
         "approvers_status":"Approvers Status",
-        "last_approved_by":"Last Approved by",
         "rejected_by":"Rejected by",
         "enter_your_comments":"Enter Your Comments",
         "approver_status":"Approver  Status",
@@ -766,6 +770,7 @@
         "evaluation":"Evaluation",
          "rank_this_candidate_manually_for_recruiter_preferences":"Rank this candidate manually for recruiter preferences ",
          "shortlist_candidate_to_job":"Shortlist Candidate to a Job",
+         "shortlist_candidates_to_job":"Shortlist Candidates to a Job",
          "file_upload":"File Upload",
          "import_bulk_feedback_v2":"Import filled template",
          "download_bulk_feedback_template_v2":"Download bulk template",
@@ -815,6 +820,7 @@
         "stage_name_has_been_rejected_reason":"The {{stageName}} has been rejected, reason: {{reason}}",
         "stage_name_has_been_accepted_reason":"The {{stageName}} has been accepted, reason: {{reason}}",
         "suggested_dates_request_message":"The interviewer requested for suggested dates successfully",
-        "refill_reason":"Refill Reason"
+        "refill_reason":"Refill Reason",
+        "additional_information": "Additional Information"
     }
 }

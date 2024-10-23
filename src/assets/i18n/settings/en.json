@@ -65,9 +65,11 @@
         "warning": "Warning",
         "warning_msg": "You have made some changes, do you want to leave without saving?",
         "create_new_job_extra_field": "Create New Job Post Extra Field",
-        "create_new_interview_extra_field": "Create New Interview Extra Field",
+        "create_new_interview-form_extra_field": "Create New Interview Extra Field",
+        "create_new_face-to-face-interview_extra_field": "Create New Face to Face Interview Extra Field",
         "update_job_extra_field": "Update Job Post Extra Field",
-        "update_interview_extra_field": "Update Interview Extra Field",
+        "update_interview-form_extra_field": "Update Interview Extra Field",
+        "update_face-to-face-interview_extra_field": "Update Face to Face Interview Extra Field",
         "you_have_made_some_changes": "you have made some changes, press on Submit button to save",
         "insert_new_field": "Create New Extra Field",
         "extra_field_added_successfully": "New Extra Field Added Successfully",
@@ -82,7 +84,8 @@
         "extra_fields": "Extra Fields",
         "interview": "Interview",
         "interview_details": "Interview details",
-        "face_to_face_interview": "Face to Face Interview Questions"
+        "face_to_face_interview": "Face to Face Interview Questions",
+        "interview_fields": "Customizing Interview Fields"
     },
     "reminders": {
         "reminders": "Reminders",
@@ -158,6 +161,7 @@
         "status.active": "Active",
         "status.deleted": "Deleted",
         "status.all": "All",
+        "status.inactive": "Inactive",
         "forms.create": "Create",
         "forms.create_to": "Create",
         "forms.edit": "Update",
@@ -170,7 +174,14 @@
         "users.can_receive_applicant": "Receive Applicant",
         "users.can_request_job": "Request job",
         "users.job_title": "User Job Title",
-        "users.user_roles_title":"User Roles Title"
+        "users.user_roles_title_v1":"User Roles Title",
+        "granted_delegation":"Granted Delegation",
+        "delegate_user_roles_title":"Delegate User Roles Title",
+        "delegate_to":"Delegate to",
+        "delegate_period":"Delegate Period",
+        "delegate":"Delegate",
+        "not_specified":"Not Specified",
+        "edit_user_delegation":"Edit User Delegation"
     },
     "dropdown_values": {
         "create_new_dropdown_value": "Create New {{dropdown_value}}",
@@ -877,11 +888,16 @@
         "companyType":"Company Type",
         "companySize":"Company Size",
         "companyClassification":"Company Classification",
-        "interviewExtraFields": "Face to Face Interview Questions",
-        "interviewExtraFields_list": "Face to Face Interview Questions - List",
-        "interviewExtraFields_create": "Face to Face Interview Questions - Create",
-        "interviewExtraFields_update": "Face to Face Interview Questions - Update",
-        "interviewExtraFields_delete": "Face to Face Interview Questions - Delete"
+        "faceToFaceInterviewExtraFields": "Face to Face Interview Questions",
+        "faceToFaceInterviewExtraFields_list": "Face to Face Interview Questions - List",
+        "faceToFaceInterviewExtraFields_create": "Face to Face Interview Questions - Create",
+        "faceToFaceInterviewExtraFields_update": "Face to Face Interview Questions - Update",
+        "faceToFaceInterviewExtraFields_delete": "Face to Face Interview Questions - Delete",
+        "interviewFormExtraFields": "Interview Extra Fields",
+        "interviewFormExtraFields_list": "Interview Extra Fields - List",
+        "interviewFormExtraFields_create": "Interview Extra Fields - Create",
+        "interviewFormExtraFields_update": "Interview Extra Fields - Update",
+        "interviewFormExtraFields_delete": "Interview Extra Fields - Delete"
     },
     "evaluation_form": {
         "maximum_weight_value_massage" : "Maximum weight should be {{value}} or less ",
@@ -1285,6 +1301,9 @@
          "approvers": "Approvers",
           "approval_flow":"Approval Flow"
     },
+    "interview_settings": {
+        "interview_settings": "Interview Settings"
+    },
     "email_templates": {
         "no_templates_found" : "No Templates Found",
         "checklist_item": "Checklist Item",
@@ -1541,6 +1560,8 @@
         "use_as_filter": "Use as a filter",
         "show_filter_as": "Show  Filter As",
         "label": "Label",
+        "label_ar": "Label in Arabic",
+        "label_en": "Label in English",
         "placeholder": "Placeholder",
         "input_validation": "Input Validation",
         "number": "Number",

@@ -2,9 +2,8 @@ import { Component, Input, OnInit } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import { Admin } from '@shared/models/admin.model';
+import { APPROVAL_STATUS } from '@shared/constants/general';
 import { HireOfferModel } from '@shared/models/hiring-offer.model';
-import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { capitalizeSentences } from '@shared/utilities/string';
 
 @Component({
@@ -16,22 +15,12 @@ export class StatusApprovalsListComponent implements OnInit {
 	@Input() activeOffer!: HireOfferModel;
 	@Input() stageName = '';
 	document = document;
+	APPROVAL_STATUS = APPROVAL_STATUS;
+
 	constructor(public translateService: TranslateService, private modalService: NgbModal) {}
 
 	ngOnInit(): void {
 		this.stageName = capitalizeSentences(this.stageName);
-	}
-
-	formatAdminsStr(admins: Admin[]): string {
-		const approversNames: string[] = [];
-		const fullNamePipe = new FullNamePipe();
-
-		admins.forEach(admin => {
-			const adminSt = fullNamePipe.transform(admin);
-			approversNames.push(adminSt);
-		});
-
-		return approversNames.join(', ');
 	}
 
 	openReasonModal({ reason, isApproved }: { reason: string; isApproved: boolean }): void {

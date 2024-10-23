@@ -231,7 +231,8 @@ export class FiltersV2Service {
 					if (
 						field.type === INPUT_BUILDER_TYPES.DROPDOWN_VALUES ||
 						field.type === INPUT_BUILDER_TYPES.DROPDOWN_LIST ||
-						field.type === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES
+						field.type === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES ||
+						field.type === INPUT_BUILDER_TYPES.SINGLE_CHOICES
 					) {
 						field.options = this.getElasticFieldOptions({ elasticData: searchData, field });
 						field.config = {

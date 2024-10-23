@@ -44,6 +44,7 @@ import { RenewModalComponent } from './renew-modal/renew-modal.component';
 import spacetime from 'spacetime';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
+import { JOB_VISABILITY } from '@shared/constants/jobs';
 @Component({
 	selector: 'hyr-settings-form',
 	templateUrl: './settings-form.component.html',
@@ -1257,6 +1258,18 @@ export class SettingsFormComponent implements OnInit {
 		},
 	};
 
+	delegationFeature: DynamicInput = {
+		key: 'delegation_feature',
+		label: 'technical_settings.delegation_feature',
+		value: false,
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+
 	registrationFormCategoriesInput: DynamicInput = {
 		key: 'registration_form_categories_enabled',
 		label: 'technical_settings.registration_form_categories_enabled',
@@ -1273,6 +1286,29 @@ export class SettingsFormComponent implements OnInit {
 		key: 'maximum_cv_upload_size',
 		label: 'technical_settings.maximum_cv_upload_size',
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+	};
+
+	visibleToJobseekerField: DynamicInput = {
+		key: 'job_post_visibility',
+		label: 'technical_settings.visible_To_Job_Seekers',
+		options: [
+			{
+				_id: '1',
+				option: JOB_VISABILITY.YES,
+				label: 'job_seeker.yes',
+			},
+			{
+				_id: '2',
+				option: JOB_VISABILITY.NO,
+				label: 'job_seeker.no',
+			},
+			{
+				_id: '3',
+				option: JOB_VISABILITY.NEITHER,
+				label: 'dashboard.not_specified',
+			},
+		],
+		type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
 	};
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
@@ -1665,6 +1701,8 @@ export class SettingsFormComponent implements OnInit {
 			formValue.webex_client_id = websiteSettings.webex_settings?.required_fields?.client_id;
 			formValue.webex_client_secret = websiteSettings.webex_settings?.required_fields?.client_secret;
 			formValue.webex_scope = websiteSettings.webex_settings?.required_fields?.scope;
+			formValue.job_post_visibility = websiteSettings?.job_post_visibility;
+			formValue.delegation_feature = websiteSettings.delegation_feature;
 
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
@@ -1979,6 +2017,7 @@ export class SettingsFormComponent implements OnInit {
 				hiring_manager_suggesting_job: !!this.formGroup.value.hiring_manager_suggesting_job,
 				enable_salary_percentage_calculation: !!this.formGroup.value.enable_salary_percentage_calculation,
 				switch_to_cloudflare_recaptcha: !!this.formGroup.value.switch_to_cloudflare_recaptcha,
+				enable_onsite_offer_invitation: !!this.formGroup.value.enable_onsite_offer_invitation,
 				evaluation_form_score: this.formGroup.value.evaluation_form_score + '',
 				hide_jobs_from_candidate_side: !!this.formGroup.value.hide_jobs_from_candidate_side,
 				company_website: this.formGroup.value.company_website,
@@ -2000,6 +2039,7 @@ export class SettingsFormComponent implements OnInit {
 				comment_on_request_job: this.formGroup.value.comment_on_request_job,
 				must_view_profile_before_action: this.formGroup.value.must_view_profile_before_action,
 				matching_score_enabled: this.formGroup.value.matching_score_enabled,
+				job_post_visibility: this.formGroup.value.job_post_visibility,
 				connect_org_structure_with_job_template: this.formGroup.value.connect_org_structure_with_job_template,
 				apply_new_agency_work_flow: this.formGroup.value.apply_new_agency_work_flow,
 				show_last_org_unit_only_interview_easy_approval: this.formGroup.value
@@ -2056,6 +2096,7 @@ export class SettingsFormComponent implements OnInit {
 					[LANGUAGE.AR.toUpperCase()]: { company_name: this.formGroup.value.company_name_ar },
 					[LANGUAGE.EN.toUpperCase()]: { company_name: this.formGroup.value.company_name_en },
 				},
+				delegation_feature: this.formGroup.value.delegation_feature,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(() => {
 				// in order to update observable

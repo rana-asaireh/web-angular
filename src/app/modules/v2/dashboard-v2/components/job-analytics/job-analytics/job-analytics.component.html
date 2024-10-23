@@ -1,5 +1,5 @@
 <hyr-offcanvas-wrapper
-	*ngIf="userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_ADVANCED_FILTER]"
+	*ngIf="userPermissions[ADMIN_ROLES.DASHBOARD_FILTER_CONTROL]"
 	[offcanvasSchema]="offCanvasSchema"
 	[isCanvasOpen]="isFilterOpen"
 	(offcanvasClicked)="isFilterOpen = false"
@@ -62,7 +62,7 @@
 		</h5>
 		<div class="d-flex gap-1">
 			<hyr-button
-				*ngIf="userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_ADVANCED_FILTER]"
+				*ngIf="userPermissions[ADMIN_ROLES.DASHBOARD_FILTER_CONTROL]"
 				label="fields_list.filter"
 				icon="ri-filter-line"
 				type="btn-outline-primary"
