@@ -43,6 +43,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { RenewModalComponent } from './renew-modal/renew-modal.component';
 import spacetime from 'spacetime';
 import { ModalComponent } from '@shared/components/modal/modal.component';
+import { JOB_VISABILITY } from '@shared/constants/jobs';
 @Component({
 	selector: 'hyr-settings-form',
 	templateUrl: './settings-form.component.html',
@@ -1290,6 +1291,29 @@ export class SettingsFormComponent implements OnInit {
 		label: 'technical_settings.maximum_cv_upload_size',
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 	};
+
+	visibleToJobseekerField: DynamicInput = {
+		key: 'job_post_visibility',
+		label: 'technical_settings.visible_To_Job_Seekers',
+		options: [
+			{
+				_id: '1',
+				option: JOB_VISABILITY.YES,
+				label: 'job_seeker.yes',
+			},
+			{
+				_id: '2',
+				option: JOB_VISABILITY.NO,
+				label: 'job_seeker.no',
+			},
+			{
+				_id: '3',
+				option: JOB_VISABILITY.NEITHER,
+				label: 'dashboard.not_specified',
+			},
+		],
+		type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
+	};
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
 		private technicalSettingsService: TechnicalSettingsService,
@@ -1681,6 +1705,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.webex_client_id = websiteSettings.webex_settings?.required_fields?.client_id;
 			formValue.webex_client_secret = websiteSettings.webex_settings?.required_fields?.client_secret;
 			formValue.webex_scope = websiteSettings.webex_settings?.required_fields?.scope;
+			formValue.job_post_visibility = websiteSettings?.job_post_visibility;
 			formValue.delegation_feature = websiteSettings.delegation_feature;
 
 			this.ref.detectChanges();
@@ -2017,6 +2042,7 @@ export class SettingsFormComponent implements OnInit {
 				comment_on_request_job: this.formGroup.value.comment_on_request_job,
 				must_view_profile_before_action: this.formGroup.value.must_view_profile_before_action,
 				matching_score_enabled: this.formGroup.value.matching_score_enabled,
+				job_post_visibility: this.formGroup.value.job_post_visibility,
 				connect_org_structure_with_job_template: this.formGroup.value.connect_org_structure_with_job_template,
 				apply_new_agency_work_flow: this.formGroup.value.apply_new_agency_work_flow,
 				show_last_org_unit_only_interview_easy_approval: this.formGroup.value

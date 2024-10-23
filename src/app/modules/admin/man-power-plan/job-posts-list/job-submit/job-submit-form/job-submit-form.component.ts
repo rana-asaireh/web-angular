@@ -67,7 +67,7 @@ import {
 	UNLIMITED_LIST_LIMIT,
 } from '@shared/constants/inputs';
 import { LANGUAGE } from '@shared/constants/website-settings';
-import { LOOKUPS } from '@shared/constants/jobs';
+import { JOB_VISABILITY, LOOKUPS } from '@shared/constants/jobs';
 import { OrgStructureService } from 'src/app/modules/admin/org-structure/service/org-structure.service';
 import { isNotNullable } from '@shared/utilities/object';
 import { JobPostGETModel } from '@shared/models/job-post.model';
@@ -1711,6 +1711,16 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		if (this.form.controls.internalHiring) {
 			this.form.controls.internalHiring.patchValue(this.formInitialValue?.internalHiring || 'both');
 		}
+
+		if (
+			this.formInitialValue?.visibleToJobseeker === undefined &&
+			this.form.controls.visibleToJobseeker &&
+			this.websiteSettings?.job_post_visibility !== JOB_VISABILITY.NEITHER
+		) {
+			this.form.controls.visibleToJobseeker.patchValue(
+				this.websiteSettings?.job_post_visibility === JOB_VISABILITY.YES,
+			);
+		}
 		if (changes?.formInitialValue?.currentValue?.jobseeker_registration_form) {
 			this.registrationFormsData = [...this.formInitialValue?.jobseeker_registration_form];
 			this.formInitialValue.jobseeker_registration_form = (this.formInitialValue
@@ -1810,7 +1820,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			if (!this.jobPost?.extra_details?.targeted_date_internal_hiring) {
 				this.formInitialValue = { ...this.formInitialValue, convertToBePublicDate: null };
 			}
-
 			[...this.jobPostFieldService.dropdownFields, ...this.jobPostFieldService.tagsFields].forEach(fieldName => {
 				const fieldObject = this.getExtraDetailsFieldSchema(fieldName);
 				if (fieldObject) {
