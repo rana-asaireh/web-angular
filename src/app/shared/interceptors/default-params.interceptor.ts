@@ -2,10 +2,11 @@ import { Injectable } from '@angular/core';
 import { HttpRequest, HttpHandler, HttpEvent, HttpInterceptor, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { ActivatedRoute } from '@angular/router';
 
 @Injectable()
 export class DefaultParamsInterceptor implements HttpInterceptor {
-	constructor(private currentUserService: CurrentUserService) {}
+	constructor(private currentUserService: CurrentUserService, private activatedRoute: ActivatedRoute) {}
 
 	intercept(request: HttpRequest<unknown>, next: HttpHandler): Observable<HttpEvent<unknown>> {
 		const params = request.params;
@@ -22,6 +23,10 @@ export class DefaultParamsInterceptor implements HttpInterceptor {
 		const containsLangParam = urlObject.searchParams.get('lang');
 		if (!containsLangParam) {
 			defaultParams.lang = this.currentUserService.getCurrentLanguage().toUpperCase();
+		}
+		const publicActionId = this.activatedRoute.snapshot.queryParams?.action;
+		if (publicActionId) {
+			defaultParams.public_action_id = publicActionId;
 		}
 		return next.handle(this.addParams(request, defaultParams, clonedHttpParams));
 	}

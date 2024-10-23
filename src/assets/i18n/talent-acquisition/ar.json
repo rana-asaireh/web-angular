@@ -1,5 +1,9 @@
 {
     "talent_acquisition": {
+        "bulk_invite_candidate_success_message" : "تم دعوة المرشح (المرشحين) بنجاح, هذا الاجراء سيحتاج بعض الوقت.",
+        "bulk_shortlist_candidate_success_message" : "تم اختيار المرشح (المرشحين) بنجاح, هذا الاجراء سيحتاج بعض الوقت.",
+        "send_invite_to_selected" :"إرسال دعوة للمرشحين المختارين",
+        "bulk_shortlist" : "اختيار مرشحين للوظيفة",
         "other_item":"عنصر آخر",
         "approve_date" : "تاريخ الموافقة",
         "reject_date" : "تاريخ الرفض",
@@ -211,6 +215,7 @@
         "last_seen": "اخر ظهور",
         "incomplete_profile": "الملف الشخصي غير مكتمل",
         "reference_id": "الرقم المرجعي",
+        "application_id":"معرّف الطلب",
         "ref_id": "الرقم المرجعي",
         "no_applicants_in_this_stage": "لا يوجد متقدمين في هذه المرحلة",
         "comments": "تعليقات",
@@ -720,7 +725,6 @@
         "share_offer_with_candidate_message":"هل انت متاكد من مشاركة هاد العرض مع المرشح",
         "offer_preview_v1":"معاينة {{stage_offer_name}}",
         "approvers_status":"حالة المعتمدين",
-        "last_approved_by":"الموافقة الأخيرة تمت من قبل",
         "rejected_by":"تم الرفض من قبل ",
         "enter_your_comments":"أدخل ملاحظاتك",
         "approver_status":"حالة المعتمد",
@@ -756,6 +760,7 @@
         "evaluation":"تقييم",
          "rank_this_candidate_manually_for_recruiter_preferences":"رتب هذا المرشح يدويًا لتفضيلات المجند",
          "shortlist_candidate_to_job":"مرشح مباشر للوظيفة",
+         "shortlist_candidates_to_job":"مرشحين مباشرين للوظيفة",
          "file_upload":"رفع ملف",
          "import_bulk_feedback_v2":"رفع النموذج المعبأ",
          "download_bulk_feedback_template_v2":"تحميل النموذج",

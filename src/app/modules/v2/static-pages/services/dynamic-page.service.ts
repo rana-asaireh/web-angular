@@ -7,29 +7,36 @@ import { HttpClient } from '@angular/common/http';
 import * as Excel from 'exceljs';
 import { CRUD, DynamicExcelData, ExcelRowData } from '@shared/models/excel.model';
 import { FilesService } from '@shared/services/files.service';
+import { DynamicPage } from '@shared/models/landing-page.model';
 
 @Injectable({
 	providedIn: 'root',
 })
-export class LandingService {
+export class DynamicPageService {
 	constructor(
 		public translate: TranslateService,
 		private http: HttpClient,
 		private validateExcelFileService: FilesService,
 	) {}
 
-	getActiveLanding(): Observable<any> {
-		return this.http.get(`${apiPaths.landing.getActiveLanding}`).pipe(
-			map((result: any) => {
-				return result.template;
+	getActiveLanding(): Observable<string> {
+		return this.http.get<DynamicPage>(`${apiPaths.landing.getActiveLanding}`).pipe(
+			map((result: DynamicPage) => {
+				return result.content;
 			}),
 		);
 	}
 
-	updateLandingPage(template: string): Observable<any> {
-		return this.http.put(apiPaths.landing.update, {
-			template,
-		});
+	updateLandingPage(body: { content: string; code: string }): Observable<any> {
+		return this.http.put(apiPaths.dynamicPages.updateDynamicPage, body);
+	}
+
+	getDynamicPages(): Observable<DynamicPage[]> {
+		return this.http.get<DynamicPage[]>(`${apiPaths.dynamicPages.getDynamicPages}`);
+	}
+
+	getDynamicPage({ name }: { name: string }): Observable<DynamicPage> {
+		return this.http.get<DynamicPage>(`${apiPaths.dynamicPages.getDynamicPage.replace('{name}', name)}`);
 	}
 
 	validateTranslationFile(file: File): Observable<boolean> {

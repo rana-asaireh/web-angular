@@ -7,6 +7,10 @@ import { PublicCandidateProfileViewGuard } from './guards/public-candidate-profi
 import { ProfileV2Component } from '@v2/profile-v2/components/profile-v2/profile-v2.component';
 import { CareerFairEventRegistrationComponent } from './career-fair-event-registration/career-fair-event-registration.component';
 import { PublicAllJobsComponent } from './public-all-jobs/public-all-jobs.component';
+import { SwitchToDelegatedUserRolesComponent } from '../v2/delegation/components/switch-to-delegated-user-roles/switch-to-delegated-user-roles.component';
+import { SwitchToDelegatedUserRolesGuard } from '../v2/delegation/guards/switch-to-delegated-user-roles.guard';
+import { AuthenticatedGuard } from 'src/app/guards/authenticated.guard';
+import { DelegationFeatureGuard } from '@v2/delegation/guards/delegation-feature.guard';
 const routes: Routes = [
 	{ path: '', component: PublicAllJobsComponent },
 	{ path: 'details/:id', component: JobDetailsComponent },
@@ -15,6 +19,11 @@ const routes: Routes = [
 	{ path: 'shared-profile-action', component: QuickSharedApproveComponent },
 	{ path: 'jobseeker/:id', canActivate: [PublicCandidateProfileViewGuard], component: ProfileV2Component },
 	{ path: 'career-fair-event-registration/:id', component: CareerFairEventRegistrationComponent },
+	{
+		path: 'switch-user',
+		component: SwitchToDelegatedUserRolesComponent,
+		canActivate: [AuthenticatedGuard, DelegationFeatureGuard, SwitchToDelegatedUserRolesGuard],
+	},
 ];
 
 @NgModule({

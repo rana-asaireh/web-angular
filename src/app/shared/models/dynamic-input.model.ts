@@ -138,6 +138,11 @@ export interface DynamicInputConfigs {
 	asButton?: boolean;
 	custom_error_msg?: string[];
 	isWithCancelSelectedItemConfirmation?: boolean;
+	datepickerPosition?: 'top-left' | 'top-right';
+	sliderRangeStep?: number;
+	withTextInputsRange?: boolean;
+	debounceTime?: number;
+	numberOfAllowedDecimal?: number;
 }
 
 export interface Validations {
@@ -225,4 +230,10 @@ export interface SchemaConfig {
 	affectedFiltersToResetWithPrefix?: string[];
 	countryKey?: string;
 	checkAffectedFiltersToResetOnSubmit?: boolean;
+}
+
+export interface DateObjectFormat {
+	year: number;
+	month: number;
+	day: number;
 }

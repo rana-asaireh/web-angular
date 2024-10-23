@@ -1,6 +1,6 @@
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { Component, OnInit } from '@angular/core';
-import { JobSeekers } from '@shared/models/applicant';
+import { BULK_SHORTLIST_PAGES_TYPE, BulkShortlistBodyModel, JobSeekers } from '@shared/models/applicant';
 import { ActivatedRoute, Data, ParamMap, Params } from '@angular/router';
 import { DEFAULT_LIST_LIMIT } from '@shared/constants/inputs';
 import { CandidateSearchService } from 'src/app/modules/admin/talent-acquisition/candidate-search/services/candidate-search.service';
@@ -146,5 +146,28 @@ export class CandidateSearchV2Component implements OnInit {
 
 	changePage(event: number): void {
 		this.paginationService.changePage(event);
+	}
+
+	bulkInviteCandidates({
+		canApplyCandidatesToJob,
+		selectedApplicantsIds,
+		allPagesSelected,
+	}: BulkShortlistBodyModel): void {
+		this.talentAcquisitionService.openBulkInviteCandidates({
+			canApplyCandidatesToJob,
+			selectedApplicantsIds: allPagesSelected
+				? this.getNonSelectedSeekers({ selectedApplicantsIds })
+				: selectedApplicantsIds,
+			allPagesSelected,
+			search_query: this.generateParams(),
+			type: BULK_SHORTLIST_PAGES_TYPE.CANDIDATE_SEARCH,
+		});
+	}
+
+	getNonSelectedSeekers({ selectedApplicantsIds = [] }: { selectedApplicantsIds?: string[] }): string[] {
+		return (
+			this.candidates?.docs.map(candidate => candidate._id).filter(id => !selectedApplicantsIds?.includes(id)) ||
+			[]
+		);
 	}
 }

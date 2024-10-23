@@ -7,6 +7,7 @@ import { KabiGdpProgramComponent } from './kabi-gdp-program/kabi-gdp-program.com
 import { KabiPioneersCampaignComponent } from './kabi-pioneers-campaign/kabi-pioneers-campaign.component';
 import { TalentHubSubmissionComponent } from './talent-hub-submission/talent-hub-submission.component';
 import { SharedModule } from '@shared/shared.module';
+import { LandingPageModule } from '../../landing-page/landing-page.module';
 import { TalentHubEmployersComponent } from './talent-hub-employers/talent-hub-employers.component';
 @NgModule({
 	declarations: [
@@ -17,6 +18,6 @@ import { TalentHubEmployersComponent } from './talent-hub-employers/talent-hub-e
 		TalentHubSubmissionComponent,
 		TalentHubEmployersComponent,
 	],
-	imports: [CommonModule, TranslateModule, SharedModule],
+	imports: [CommonModule, TranslateModule, SharedModule, LandingPageModule],
 })
 export class StaticPagesModule {}

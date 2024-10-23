@@ -5,6 +5,18 @@
 			<hyr-back class="w-lg-100"></hyr-back>
 		</div>
 	</div>
+	<hyr-selection-bar
+		class="col-12 mb-4"
+		[form]="formGroup"
+		[showSelectFirstPage]="showSelectFirstPage"
+		[showSelectAllPages]="showSelectAllPages"
+		[numberOfSelectedItems]="numberOfSelectedCandidates"
+		[actions]="selectionActions"
+		[canShowTooltip]="false"
+		(selectCurrentPage)="onSelectPage({ checked: $event.checked, isSelectAllPagesEvent: false })"
+		(selectAllPages)="onSelectPage({ checked: $event.checked, isSelectAllPagesEvent: true })"
+		(actionSubmit)="openBulkInviteCandidates()"
+	></hyr-selection-bar>
 	<!-- TODO: add filter when ready from BE side -->
 	<!-- <div class="col-md-3">
 		<hyr-talent-acquisition-filters></hyr-talent-acquisition-filters>
@@ -20,6 +32,11 @@
 					[currentLang]="currentUserLanguage"
 					[score]="suggestedCandidate.score"
 					[profile]="suggestedCandidate.jobseekers"
+					[formGroup]="formGroup"
+					[allCandidatesIds]="allCandidatesIds"
+					[isPageSelected]="isPageSelected"
+					[isAllPagesSelected]="isAllPagesSelected"
+					(selectCandidateCheckboxUpdated)="updateNumberOfCandidates()"
 					(tagsAdded)="addTags($event, suggestedCandidate.jobseekers)"
 					(applicationUpdated)="getSuggestedCandidates(this.jobId, this.paginationService.pagination.page)"
 				>
