@@ -1150,6 +1150,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	replaceOfferVariables(offer: string): string {
 		const formattedDate = new LocalizedDatePipe(this.translateService);
 		const pluralTranslate = new PluralTranslatePipe(this.currentUserService);
+		const arabicLanguageKey = LANGUAGE.AR.toUpperCase();
 		const variablesToReplace = [
 			{
 				name: '${Job_Title}',
@@ -1245,6 +1246,13 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 					this.application?.jobseeker?.nationality?.job_seeker ||
 					'',
 			},
+			{
+				name: '${Candidate_Nationality_Arabic}',
+				value:
+					this.application?.jobseeker?.nationality?.translations?.[arabicLanguageKey]?.job_seeker ||
+					this.application?.jobseeker?.nationality?.job_seeker ||
+					'',
+			},
 			{ name: '${Candidate_ID_Number}', value: this.application?.jobseeker?.national_id || '' },
 			{
 				name: '${Candidate_Address}',
@@ -1336,6 +1344,13 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 				name: '${Candidate_Gender}',
 				value:
 					this.application.jobseeker?.gender?.translations?.[this.LANGUAGE]?.job_seeker ||
+					this.application.jobseeker?.gender?.job_seeker ||
+					'',
+			},
+			{
+				name: '${Candidate_Gender_Arabic}',
+				value:
+					this.application.jobseeker?.gender?.translations?.[arabicLanguageKey]?.job_seeker ||
 					this.application.jobseeker?.gender?.job_seeker ||
 					'',
 			},
