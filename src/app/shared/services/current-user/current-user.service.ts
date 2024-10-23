@@ -481,8 +481,7 @@ export class CurrentUserService {
 	getUserDashboardAnalyticsPermissions(): { [key: string]: boolean } {
 		const seeAllDashboardSectionsPermission = this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW);
 		return {
-			[ADMIN_ROLES.DASHBOARD_VIEW_ADVANCED_FILTER]:
-				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_ADVANCED_FILTER) || seeAllDashboardSectionsPermission,
+			[ADMIN_ROLES.DASHBOARD_FILTER_CONTROL]: this.hasPermission(ADMIN_ROLES.DASHBOARD_FILTER_CONTROL),
 			[ADMIN_ROLES.DASHBOARD_VIEW_PUBLISHED_JOBS_BREAKDOWN_AND_ACTIVE_JOBS_AGEING]:
 				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_PUBLISHED_JOBS_BREAKDOWN_AND_ACTIVE_JOBS_AGEING) ||
 				seeAllDashboardSectionsPermission,

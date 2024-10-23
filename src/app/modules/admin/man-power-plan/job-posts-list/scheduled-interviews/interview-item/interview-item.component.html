@@ -237,6 +237,17 @@
 						{{ interviewTypeTranslations[interview.details.type] | translate }}
 					</p>
 				</div>
+				<div class="mt-3" *ngIf="interview?.additional_information?.length">
+					<span class="text-capitalize font-weight-bold">
+						{{ 'talent_acquisition.additional_information' | translate }}
+					</span>
+					<a
+						class="d-block mt-1 text-primary cursor-pointer text-underlined"
+						(click)="viewAdditionalInformation()"
+					>
+						{{ 'others.view' | translate }}
+					</a>
+				</div>
 				<div class="mt-3" [ngClass]="{ 'opacity-50': evaluationFilled }">
 					<hyr-interview-types-with-icon
 						[interview]="interview"
