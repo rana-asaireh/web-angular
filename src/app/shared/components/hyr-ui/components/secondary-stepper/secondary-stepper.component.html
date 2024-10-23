@@ -20,10 +20,13 @@
 				{{ title | translate }}
 			</span>
 			<span
-				class="text-left"
-				[title]="step.levelName"
+				class="text-left pl-0 text-truncate-lg-one-line word-break-all"
+				[ngbTooltip]="step.levelName | viewToolTip"
+				placement="bottom"
 				[ngClass]="[
-					title ? 'fs-14 font-weight-bold text-truncate-one-line text-left' : 'fs-12 text-left text-color'
+					title
+						? 'fs-14 font-weight-bold ' + (currentLanguage === LANGUAGE.AR ? 'pl-2' : 'pr-2 ltr')
+						: 'fs-12 text-left text-color'
 				]"
 			>
 				{{ step.levelName }}
