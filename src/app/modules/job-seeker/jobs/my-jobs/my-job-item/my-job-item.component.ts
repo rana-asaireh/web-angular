@@ -251,7 +251,7 @@ export class MyJobItemComponent implements OnInit, OnChanges {
 	setUpJobDetailsCard(): void {
 		this.jobDetailsCard = [
 			{
-				title: 'job_seeker.posted_on',
+				title: 'job_seeker.posted_on_v1',
 				value: this.jobItem?.job_post?.publishing_date,
 				canShow: true,
 			},
@@ -261,7 +261,7 @@ export class MyJobItemComponent implements OnInit, OnChanges {
 				canShow: !!this.jobItem?.job_post?.hidden_fields?.expiry_date,
 			},
 			{
-				title: 'job_seeker.applied_on',
+				title: 'job_seeker.applied_on_v1',
 				value: this.jobItem?.created_at,
 				canShow: true,
 			},
