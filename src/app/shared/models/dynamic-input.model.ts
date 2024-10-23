@@ -138,6 +138,10 @@ export interface DynamicInputConfigs {
 	custom_error_msg?: string[];
 	isWithCancelSelectedItemConfirmation?: boolean;
 	datepickerPosition?: 'top-left' | 'top-right';
+	sliderRangeStep?: number;
+	withTextInputsRange?: boolean;
+	debounceTime?: number;
+	numberOfAllowedDecimal?: number;
 }
 
 export interface Validations {
