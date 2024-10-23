@@ -148,6 +148,8 @@ export interface DynamicInputConfigs {
 	uploadFailed?: () => void;
 	sliderRangeStep?: number;
 	withTextInputsRange?: boolean;
+	debounceTime?: number;
+	numberOfAllowedDecimal?: number;
 }
 
 export interface Validations {

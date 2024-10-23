@@ -12,9 +12,11 @@ import {
 	ViewChild,
 } from '@angular/core';
 import { isNotNullable } from '@shared/utilities/object';
-import { distinctUntilChanged, fromEvent, Subject } from 'rxjs';
-import { debounceTime, tap } from 'rxjs/operators';
+import { distinctUntilChanged, Subject } from 'rxjs';
+import { debounceTime } from 'rxjs/operators';
 import { DEBOUNCE_TIME } from '@shared/constants/general';
+import { GET_NUMBER_WITH_DECIMAL_LIMIT_REGEX } from '@shared/constants/regex';
+import { SliderRangeService } from './slider-range.service';
 
 @Component({
 	selector: 'hyr-slider-range',
@@ -32,6 +34,8 @@ export class SliderRangeComponent implements OnInit, OnChanges, AfterViewInit, O
 	@Input() to: undefined | number = 10000;
 	@Input() withTextInputsRange = false;
 	@Input() canShowSliderTextInputs = false;
+	@Input() debounceTime = DEBOUNCE_TIME;
+	@Input() numberOfAllowedDecimal: undefined | number = 0;
 	@ViewChild('tooltipLeft') tooltipLeft!: ElementRef;
 	@ViewChild('tooltipRight') tooltipRight!: ElementRef;
 	@ViewChild('fromTextInput') fromTextInput!: ElementRef;
@@ -45,9 +49,14 @@ export class SliderRangeComponent implements OnInit, OnChanges, AfterViewInit, O
 		event: number;
 		tooltipType: 'Right' | 'Left';
 	}>();
+	regex?: RegExp;
+
+	constructor(private sliderRangeService: SliderRangeService) {}
+
 	ngOnInit(): void {
 		this.from = this.fromValue ? this.fromValue : this.min;
 		this.to = this.toValue ? this.toValue : this.max;
+		this.generateRegex();
 	}
 
 	ngAfterViewInit(): void {
@@ -59,7 +68,7 @@ export class SliderRangeComponent implements OnInit, OnChanges, AfterViewInit, O
 
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes?.withTextInputsRange?.currentValue) {
-			this.range$.pipe(debounceTime(DEBOUNCE_TIME), distinctUntilChanged()).subscribe(value => {
+			this.range$.pipe(debounceTime(this.debounceTime), distinctUntilChanged()).subscribe(value => {
 				if (
 					this.min !== undefined &&
 					this.max !== undefined &&
@@ -114,26 +123,27 @@ export class SliderRangeComponent implements OnInit, OnChanges, AfterViewInit, O
 			isNotNullable(this.to) &&
 			isNotNullable(changedSliderValue)
 		) {
+			const numericChangedSliderValue = Number(changedSliderValue);
 			if (eventUpdated.key === 'from') {
-				if (changedSliderValue < this.toValue) {
-					this[eventUpdated.key] = Number(changedSliderValue);
+				if (numericChangedSliderValue < this.toValue) {
+					this[eventUpdated.key] = numericChangedSliderValue;
 				} else {
 					this[eventUpdated.key] = this.toValue;
 					this.updateProgressBarAndToolTipPosition({
 						key: 'to',
-						event: Number(changedSliderValue),
+						event: numericChangedSliderValue,
 						tooltipType: 'Right',
 					});
 				}
 			}
 			if (eventUpdated.key === 'to') {
-				if (changedSliderValue > this.fromValue) {
-					this[eventUpdated.key] = Number(changedSliderValue);
+				if (numericChangedSliderValue > this.fromValue) {
+					this[eventUpdated.key] = numericChangedSliderValue;
 				} else {
 					this[eventUpdated.key] = this.fromValue;
 					this.updateProgressBarAndToolTipPosition({
 						key: 'from',
-						event: Number(changedSliderValue),
+						event: numericChangedSliderValue,
 						tooltipType: 'Left',
 					});
 				}
@@ -199,27 +209,19 @@ export class SliderRangeComponent implements OnInit, OnChanges, AfterViewInit, O
 		}
 	}
 
-	onInputBlur({
-		$event,
-		fieldValue,
-		inputElement,
-	}: {
-		$event: FocusEvent;
-		inputElement: HTMLInputElement;
-		fieldValue?: number;
-	}): void {
-		if ($event.target) {
-			fromEvent($event.target, 'blur').pipe(
-				debounceTime(DEBOUNCE_TIME),
-				tap(() => {
-					inputElement.value = `${fieldValue}`;
-				}),
-			);
-		}
+	onInputBlur({ $event, fieldValue }: { $event: HTMLInputElement; fieldValue?: number }): void {
+		$event.value = `${fieldValue}`;
 	}
-	numberInputValidator($event: KeyboardEvent): void {
-		['e', 'E', '+', '-'].includes($event.key) && $event.preventDefault();
+
+	sliderInputNumberValidator($event: KeyboardEvent): void {
+		this.sliderRangeService.sliderInputNumberValidator({ $event, min: this.min, max: this.max, regex: this.regex });
 	}
+
+	generateRegex(): void {
+		// Create regex dynamically for the allowed pattern with specified decimal places
+		this.regex = GET_NUMBER_WITH_DECIMAL_LIMIT_REGEX({ numberOfAllowedDecimal: this.numberOfAllowedDecimal });
+	}
+
 	ngOnDestroy() {
 		this.range$.unsubscribe();
 	}
