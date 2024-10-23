@@ -1,7 +1,7 @@
 {
     "agency": {
-        "candidate_converted_successfully" : "Candidate converted successfully",
-        "agency_candidates" : "Agency Candidates",
+        "candidate_converted_successfully": "Candidate converted successfully",
+        "agency_candidates": "Agency Candidates",
         "no_of_jobs_active": "No. of Jobs Active",
         "no_of_jobs_assigned": "No. Of Jobs Assigned",
         "no_of_profiles_uploaded": "No. Of Profiles Uploaded",
@@ -16,7 +16,7 @@
         "professional_information": "Professional Information",
         "cancel": "Cancel",
         "upload_now": "Upload Now",
-        "convert_candidate" : "Convert Candidate",
+        "convert_candidate": "Convert Candidate",
         "upload_cv": "Upload CV",
         "first_name": "First Name",
         "enter":"Enter",
@@ -63,6 +63,7 @@
         "agency_removed_successfully": "Agency removed successfully",
         "agency_updated_successfully": "Agency Updated Successfully",
         "bulk_upload_completed_successfully_check_your_email_for_detailed_report": "Bulk upload completed successfully check your email for detailed report",
+        "please_note_that_it_may_take_a_few_moments_for_the_candidate_data_and_the_total_number_of_uploaded_profiles": "Please note that it may take a few moments for the candidate data and the total number of uploaded profiles to update",
         "agency": "Agency",
         "back": "Back",
         "view_job_details": "View Job Details",
@@ -98,13 +99,13 @@
             "document_uploaded_successfully": "Document was uploaded successfully!",
             "file": "File"
         },
-        "upload_certificate":"Upload Certificate",
-        "certificate_name":"{{name}} Certificate",
-        "institute_name":"{{name}} institute",
-        "attachment":"Attachment",
-        "start_date":"Start Date",
-        "salary_percentage_range":"Salary percentage range",
-        "profile":"Profile",
+        "upload_certificate": "Upload Certificate",
+        "certificate_name": "{{name}} Certificate",
+        "institute_name": "{{name}} institute",
+        "attachment": "Attachment",
+        "start_date": "Start Date",
+        "salary_percentage_range": "Salary percentage range",
+        "profile": "Profile",
         "number_of_vacancies": "Number Of Vacancies"
     }
 }
