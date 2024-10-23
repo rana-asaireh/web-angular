@@ -11,6 +11,7 @@ const routes: Routes = [
 	{ path: '', component: PublicAllJobsComponent },
 	{ path: 'details/:id', component: JobDetailsComponent },
 	{ path: 'survey/:id', component: FillSurveyComponent },
+	{ path: 'shared-action', component: QuickSharedApproveComponent },
 	{ path: 'shared-profile-action', component: QuickSharedApproveComponent },
 	{ path: 'jobseeker/:id', canActivate: [PublicCandidateProfileViewGuard], component: ProfileV2Component },
 	{ path: 'career-fair-event-registration/:id', component: CareerFairEventRegistrationComponent },
