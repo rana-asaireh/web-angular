@@ -19,7 +19,11 @@ export class AgencyApplicationsListItemComponent implements OnInit {
 	constructor(private router: Router, private currentUserService: CurrentUserService) {}
 
 	ngOnInit(): void {
-		this.jobSeekerInfo = { ...this.applicant?.jobseeker, uploaded_by: this.applicant?.uploaded_by as UploadedBy };
+		this.jobSeekerInfo = {
+			...this.applicant?.jobseeker,
+			application_reference_id: this.applicant.application_reference_id,
+			uploaded_by: this.applicant?.uploaded_by as UploadedBy,
+		};
 		this.LANGAUGE = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.isInOnboardingStage = this.applicant.current_stage.actions.some(
 			action => action.name === STAGE_ACTIONS.CHECKLIST_WITH_UPLOAD,

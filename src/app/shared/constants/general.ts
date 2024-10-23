@@ -24,6 +24,8 @@ export const CUSTOM_EMAIL_KEY = 'custom_email';
 export const MIN_DATE = -8640000000000000;
 export const MAX_DATE = 8640000000000000;
 export const NOW = 'now';
+export const SWITCH_TO_DELEGATED_USER_DELAY = 1500;
+export const LONG_DEBOUNCE_TIME = 800;
 
 export const REQUEST_STATUS = {
 	PENDING: 'pending',
@@ -318,3 +320,20 @@ export const FIELD_CUSTOMIZATION_TYPES: {
 };
 
 export const REGISTRARTION_REDIRECT_ROUTE = 'registrartionRedirectRoute';
+export const DYNAMIC_PAGES_CODES = {
+	LANDING_PAGE: 'landing-page',
+	TERMS_AND_CONDITIONS_PAGE: 'terms-and-conditions-page',
+	PRIVACY_POLICY_PAGE: 'privacy-policy-page',
+};
+
+export const DYNAMIC_PAGES_TRANSLATIONS_KEYS: { [key: string]: string } = {
+	[DYNAMIC_PAGES_CODES.LANDING_PAGE]: 'technical_settings.landing_page',
+	[DYNAMIC_PAGES_CODES.TERMS_AND_CONDITIONS_PAGE]: 'technical_settings.terms_and_conditions',
+	[DYNAMIC_PAGES_CODES.PRIVACY_POLICY_PAGE]: 'technical_settings.privacy_policy',
+};
+
+export enum APPROVAL_STATUS {
+	REJECTED = -1,
+	APPROVED = 1,
+	PENDING = 2,
+}

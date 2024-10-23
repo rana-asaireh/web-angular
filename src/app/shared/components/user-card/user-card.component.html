@@ -43,12 +43,11 @@
 		</div>
 	</ng-template>
 </hyr-offcanvas-wrapper>
+
 <div class="d-flex align-items-center menu">
 	<a
 		*ngIf="user"
 		class="d-flex align-items-center user-card-container mx-2 mx-lg-0 position-relative menu-title"
-		(mouseout)="dropdown.close()"
-		(mouseover)="dropdown.open()"
 		(click)="dropDownButtonClicked(dropdown)"
 	>
 		<ng-container
@@ -72,7 +71,7 @@
 			[placement]="document.dir === 'ltr' ? 'bottom-right' : 'bottom-left'"
 		>
 			<a class="btn mr-2 drop" id="userDropdown" ngbDropdownToggle></a>
-			<div class="p-2 drop-menu shadow-lg border-0" ngbDropdownMenu aria-labelledby="userDropdown">
+			<div class="drop-menu shadow-lg border-0 overflow-hidden" ngbDropdownMenu aria-labelledby="userDropdown">
 				<ng-container [ngTemplateOutlet]="userActions"></ng-container>
 			</div>
 		</div>
@@ -108,13 +107,13 @@
 <ng-template #userActions let-actionsClass="actionsClass" let-iconClass="iconClass">
 	<button
 		ngbDropdownItem
-		class="d-flex flex-row align-items-center px-0 py-2"
+		class="d-flex flex-row align-items-center px-2 py-3 border-bottom"
 		[ngClass]="actionsClass"
 		(click)="switchUser()"
 		*ngIf="isJobseekerViewShown"
 	>
 		<i class="ri-eye-fill fs-16 px-2" [ngClass]="iconClass"></i>
-		<span class="fs-16 px-2">
+		<span class="fs-16 px-2 font-weight-bold">
 			<ng-container *ngIf="currentUserService.getUserType() !== userTypes.JOB_SEEKER">
 				{{ 'others.switch_to_jobseeker' | translate }}
 			</ng-container>
@@ -123,29 +122,37 @@
 			</ng-container>
 		</span>
 	</button>
+	<hyr-users-delegations-options-list
+		*ngIf="
+			currentUserService.getUserType() !== userTypes.JOB_SEEKER &&
+			websiteSettings?.delegation_feature &&
+			user?.delegated_users?.length
+		"
+		[user]="user"
+	></hyr-users-delegations-options-list>
 	<button
 		ngbDropdownItem
-		class="d-flex flex-row align-items-center px-0 py-2"
+		class="d-flex flex-row align-items-center px-2 py-3 border-bottom"
 		[ngClass]="actionsClass"
 		*ngIf="currentUserService.getUserType() !== userTypes.JOB_SEEKER && !isAdminOnSystem"
 		(click)="redirectUserToDefaultPage()"
 	>
 		<i class="ri-home-3-line fs-16 px-2" [ngClass]="iconClass"></i>
-		<span class="fs-16 px-2">{{ 'others.to_the_system' | translate }}</span>
+		<span class="fs-16 px-2 font-weight-bold">{{ 'others.to_the_system' | translate }}</span>
 	</button>
 	<button
 		ngbDropdownItem
-		class="d-flex flex-row align-items-center px-0 py-2"
+		class="d-flex flex-row align-items-center px-2 py-3 border-bottom"
 		[ngClass]="actionsClass"
 		*ngIf="currentUserService.getUserType() === userTypes.JOB_SEEKER && !isJobseekerOnSystemOrRegistration"
 		(click)="redirectUserToDefaultPage()"
 	>
 		<i class="ri-user-2-fill fs-16 px-2" [ngClass]="iconClass"></i>
-		<span class="fs-16 px-2">{{ 'others.profile' | translate }}</span>
+		<span class="fs-16 px-2 font-weight-bold">{{ 'others.profile' | translate }}</span>
 	</button>
 	<button
 		ngbDropdownItem
-		class="d-flex flex-row align-items-center px-0 py-2"
+		class="d-flex flex-row align-items-center px-2 py-3 border-bottom"
 		[ngClass]="actionsClass"
 		*ngIf="
 			(currentUserService.isProfileCompleted() || currentUserService.getUserType() !== userTypes.JOB_SEEKER) &&
@@ -154,15 +161,15 @@
 		routerLink="/user-settings/change-password"
 	>
 		<i class="ri-settings-4-line fs-16 px-2" [ngClass]="iconClass"></i>
-		<span class="fs-16 text-body px-2">{{ 'others.settings' | translate }}</span>
+		<span class="fs-16 px-2 font-weight-bold">{{ 'others.settings' | translate }}</span>
 	</button>
 	<button
 		ngbDropdownItem
-		class="fs-16 d-flex flex-row align-items-center px-0 py-2"
+		class="fs-16 d-flex flex-row align-items-center px-2 py-3"
 		[ngClass]="actionsClass"
 		(click)="logout()"
 	>
 		<i class="ri-logout-circle-line px-2" [ngClass]="iconClass"></i>
-		<span class="fs-16 text-body px-2">{{ 'others.sign_out' | translate }}</span>
+		<span class="fs-16 px-2 font-weight-bold">{{ 'others.sign_out' | translate }}</span>
 	</button>
 </ng-template>

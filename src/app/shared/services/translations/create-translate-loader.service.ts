@@ -57,6 +57,7 @@ function moduleHttpLoaderFactory(http: HttpClient): any {
 			{ baseTranslateUrl, moduleName: 'career-fair-events', pathTemplate },
 			{ baseTranslateUrl, moduleName: 'multi-employer', pathTemplate },
 			{ baseTranslateUrl, moduleName: 'inviews', pathTemplate },
+			{ baseTranslateUrl, moduleName: 'delegation-transactions', pathTemplate },
 			{ baseTranslateUrl, moduleName: 'privacy', pathTemplate },
 			{ baseTranslateUrl, moduleName: 'terms-and-conditions', pathTemplate },
 			{ baseTranslateUrl, moduleName: 'nouns', pathTemplate },

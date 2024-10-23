@@ -1,6 +1,5 @@
 import { AfterViewInit, Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { LandingService } from '../../landing-page/services/landing.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import * as ace from 'ace-builds';
@@ -10,13 +9,16 @@ import { FileUpload } from '@shared/components/form-inputs/components/file-uploa
 import { EXCEL_EXTENSIONS } from '@shared/constants/inputs';
 import { Observable } from 'rxjs';
 import { environment } from '../../../../environments/environment.prod';
+import { DynamicPage } from '@shared/models/landing-page.model';
+import { DYNAMIC_PAGES_TRANSLATIONS_KEYS } from '@shared/constants/general';
+import { DynamicPageService } from '@v2/static-pages/services/dynamic-page.service';
 
 @Component({
 	selector: 'hyr-landing-settings',
-	templateUrl: './landing-settings.component.html',
-	styleUrls: ['./landing-settings.component.scss'],
+	templateUrl: './dynamic-pages-settings.component.html',
+	styleUrls: ['./dynamic-pages-settings.component.scss'],
 })
-export class LandingSettingsComponent implements OnInit, AfterViewInit {
+export class DynamicPagesSettingsComponent implements OnInit, AfterViewInit {
 	@ViewChild('htmlEditor') private htmlEditor!: ElementRef<HTMLElement>;
 	@ViewChild('javascriptEditor') private javascriptEditor!: ElementRef<HTMLElement>;
 	formGroup: FormGroup = new FormGroup({});
@@ -26,15 +28,29 @@ export class LandingSettingsComponent implements OnInit, AfterViewInit {
 	isStyleCollapsed = false;
 	isJavascriptCollapsed = false;
 	bulkTranslations!: FileUpload;
+	selectedPageCode = 'landing-page';
+	dynamicPages: DynamicPage[] = [];
+	isLoading = false;
+	DYNAMIC_PAGES_TRANSLATIONS_KEYS = DYNAMIC_PAGES_TRANSLATIONS_KEYS;
 
 	constructor(
-		private landingService: LandingService,
+		private dynamicPageService: DynamicPageService,
 		private translateService: TranslateService,
 		private toastService: ToastService,
 	) {}
 
 	ngOnInit(): void {
 		this.initForm();
+		this.getDynamicPages({ isFirstLoad: true });
+	}
+
+	changeDynamicPageContent({ code, content }: DynamicPage): void {
+		this.selectedPageCode = code;
+		this.setEditorData({ content });
+	}
+
+	getCurrentDynamicPage(): DynamicPage | undefined {
+		return this.dynamicPages.find(page => page.code === this.selectedPageCode);
 	}
 
 	initForm(): void {
@@ -52,7 +68,7 @@ export class LandingSettingsComponent implements OnInit, AfterViewInit {
 				block: true,
 				fileUploadBtnIcon: 'ri-file-upload-fill',
 				customValidator: (file: File): Observable<boolean> => {
-					return this.landingService.validateTranslationFile(file);
+					return this.dynamicPageService.validateTranslationFile(file);
 				},
 			},
 		});
@@ -75,29 +91,38 @@ export class LandingSettingsComponent implements OnInit, AfterViewInit {
 				editor.setTheme('ace/theme/twilight');
 				editor.session.setMode('ace/mode/html');
 			});
-
-			this.landingService.getActiveLanding().subscribe((data: any) => {
-				// fetch code and fill style , html , javascript in their editors
-				this.htmlEditorContent.session.setValue(data.replace(new RegExp('<script[\\d\\D]*?/script>', 'g'), ''));
-				this.javascriptEditorContent.session.setValue(
-					data.includes('<script>')
-						? `<script>${data.split('<script>').pop().split('</script>')[0]}</script>`
-						: '<script></script>',
-				);
-			});
 		}
 	}
 
+	getDynamicPages({ isFirstLoad = false }: { isFirstLoad?: boolean }): void {
+		this.dynamicPageService.getDynamicPages().subscribe(dynamicPages => {
+			this.dynamicPages = dynamicPages;
+			this.changeDynamicPageContent(
+				isFirstLoad ? this.dynamicPages[0] : (this.getCurrentDynamicPage() as DynamicPage),
+			);
+		});
+	}
+
+	setEditorData({ content }: { content: string }): void {
+		this.htmlEditorContent.session.setValue(content?.replace(new RegExp('<script[\\d\\D]*?/script>', 'g'), ''));
+		this.javascriptEditorContent.session.setValue(
+			content?.includes('<script>')
+				? `<script>${content.split('<script>')?.pop()?.split('</script>')[0]}</script>`
+				: '',
+		);
+	}
+
 	formSubmitted(): void {
-		this.landingService
-			.updateLandingPage(this.htmlEditorContent.getValue() + this.javascriptEditorContent.getValue())
+		this.dynamicPageService
+			.updateLandingPage({
+				code: this.selectedPageCode,
+				content: this.htmlEditorContent.getValue() + this.javascriptEditorContent.getValue(),
+			})
 			.subscribe(() => {
-				this.toastService.show(
-					this.translateService.instant('technical_settings.landing_page_updated_successfully'),
-					{
-						classname: 'bg-success text-light',
-					},
-				);
+				this.getDynamicPages({});
+				this.toastService.show(this.translateService.instant('technical_settings.page_updated_successfully'), {
+					classname: 'bg-success text-light',
+				});
 			});
 	}
 }

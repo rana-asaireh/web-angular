@@ -43,7 +43,7 @@ import { ApplicantHistory } from '@shared/models/applicant-history';
 import { ApplicationTeamFeedsModalComponent } from '../application-page/application-sub-stages/application-team-feeds-modal/application-team-feeds-modal.component';
 import { Tag } from '@shared/models/tag.model';
 import { ExportableFieldsType } from '@shared/models/job-post.model';
-import { apiResponse } from '@shared/models/api-response';
+import { ApiResponse } from '@shared/models/api-response';
 import { RatingPayload } from '@shared/models/ratings.model';
 import { ApplicationDocumentsModalComponent } from '../application-page/application-sub-stages/application-documents/application-documents-modal.component';
 
@@ -923,8 +923,8 @@ export class TalentAcquisitionService {
 	}: {
 		applicationId: string;
 		interviewer: string;
-	}): Observable<apiResponse> {
-		return this.http.post<apiResponse>(
+	}): Observable<ApiResponse> {
+		return this.http.post<ApiResponse>(
 			apiPaths.admin.talentAcquisition.interviewerSuggestedDates.requestSuggestedDate.replace(
 				'{application_id}',
 				applicationId,
@@ -952,8 +952,8 @@ export class TalentAcquisitionService {
 	}: {
 		application: string;
 		suggested_dates: InterviewerSuggestedDate[];
-	}): Observable<apiResponse> {
-		return this.http.post<apiResponse>(
+	}): Observable<ApiResponse> {
+		return this.http.post<ApiResponse>(
 			apiPaths.admin.talentAcquisition.interviewerSuggestedDates.saveSuggestedDates.replace(
 				'{application_id}',
 				application,

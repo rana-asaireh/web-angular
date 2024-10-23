@@ -1,19 +1,19 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { LandingSettingsComponent } from './landing-settings.component';
+import { ApprovalStatusComponent } from './approval-status.component';
 
-describe('LandingSettingsComponent', () => {
-	let component: LandingSettingsComponent;
-	let fixture: ComponentFixture<LandingSettingsComponent>;
+describe('ApprovalStatusComponent', () => {
+	let component: ApprovalStatusComponent;
+	let fixture: ComponentFixture<ApprovalStatusComponent>;
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
-			declarations: [LandingSettingsComponent],
+			declarations: [ApprovalStatusComponent],
 		}).compileComponents();
 	});
 
 	beforeEach(() => {
-		fixture = TestBed.createComponent(LandingSettingsComponent);
+		fixture = TestBed.createComponent(ApprovalStatusComponent);
 		component = fixture.componentInstance;
 		fixture.detectChanges();
 	});
