@@ -153,6 +153,7 @@ export interface WebsiteSettings {
 	switch_to_cloudflare_recaptcha: boolean;
 	translations: WebsiteSettingsTranslationsFields;
 	job_post_visibility: string;
+	delegation_feature: boolean;
 }
 
 export type WebsiteSettingsTranslationsFields = {

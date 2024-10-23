@@ -1,4 +1,4 @@
-export type apiResponse = {
+export type ApiResponse = {
 	success?: boolean;
 	message?: string;
 };

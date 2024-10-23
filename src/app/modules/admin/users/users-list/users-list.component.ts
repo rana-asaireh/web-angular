@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { UsersService } from '../services/users.service';
 import { UsersList, User, FilterStatusOptions } from '@shared/models/user.model';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { TranslateService } from '@ngx-translate/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -14,8 +14,10 @@ import { UserModalComponent } from '../user-modal/user-modal.component';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
-import { usersSchema } from '@v2/search/schemas/users-schema';
 import { objectWithoutNullableDataV2 } from '@shared/utilities/object';
+import { FiltersSchema } from '@shared/models/filters-schema.model';
+import { getUsersSchema } from '@v2/search/schemas/users-schema';
+import { DelegateUserRoleFormModalComponent } from '@v2/delegation/components/delegate-user-role-form-modal/delegate-user-role-form-modal.component';
 @Component({
 	selector: 'hyr-users-list',
 	templateUrl: './users-list.component.html',
@@ -30,9 +32,14 @@ export class UsersListComponent implements OnInit {
 	canDelete = false;
 	isLoading = false;
 	noResultsFound = false;
-	usersSchema = [...usersSchema];
+	usersSchema: FiltersSchema[] = [];
 	currentLang!: string;
 	searchInputValue = '';
+	isGrantedUsersListType = false;
+	filterOptions = [
+		{ id: 0, key: 'active', value: 'active' },
+		{ id: 1, key: 'inactive', value: 'inactive' },
+	];
 
 	constructor(
 		private usersService: UsersService,
@@ -47,6 +54,7 @@ export class UsersListComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
+		this.getIsGrantedUsersListType();
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
 			this.paginationService.pagination.page = +(params.get('page') || '1');
@@ -55,6 +63,10 @@ export class UsersListComponent implements OnInit {
 		});
 		this.initRoles();
 		this.currentLang = this.currentUserService?.getCurrentLanguage()?.toUpperCase();
+	}
+
+	getIsGrantedUsersListType(): void {
+		this.isGrantedUsersListType = this.route.snapshot.data.isGrantedUsersListType;
 	}
 
 	initRoles(): void {
@@ -71,6 +83,7 @@ export class UsersListComponent implements OnInit {
 				name: this.route.snapshot.queryParams.term || '',
 				email: this.route.snapshot.queryParams.term || '',
 				...this.route.snapshot.queryParams,
+				...(this.isGrantedUsersListType && { is_delegated: true }),
 			})
 			.subscribe(
 				(res: UsersList) => {
@@ -90,11 +103,19 @@ export class UsersListComponent implements OnInit {
 	}
 
 	openUserModal(user?: User): void {
-		const modalReference = this.modalService.open(UserModalComponent);
-		if (user) {
-			modalReference.componentInstance.userId = user._id;
+		let modalReference!: NgbModalRef;
+		if (this.isGrantedUsersListType) {
+			modalReference = this.modalService.open(DelegateUserRoleFormModalComponent);
+			modalReference.componentInstance.userData = user;
+		} else {
+			modalReference = this.modalService.open(UserModalComponent);
+			modalReference.componentInstance.websiteSettings = this.websiteSettings;
+			if (user) {
+				modalReference.componentInstance.userId = user._id;
+			}
 		}
-		modalReference.result.then(({ isOnSubmitSuccess }) => {
+		modalReference.componentInstance.isGrantedUsersListType = this.isGrantedUsersListType;
+		modalReference.result.then(isOnSubmitSuccess => {
 			if (isOnSubmitSuccess) {
 				this.loadUsers();
 			}
@@ -165,5 +186,9 @@ export class UsersListComponent implements OnInit {
 					classname: 'bg-success text-light',
 				});
 			});
+	}
+
+	getUsersSchema(): void {
+		this.usersSchema = getUsersSchema({ isGrantedUsersListType: this.isGrantedUsersListType });
 	}
 }

@@ -14,6 +14,7 @@
         "email_changed_successfully" :"Email Changed Successfully",
         "temporary_password_set_successfully" :"Temporary Password Set Successfully",
         "are_you_sure_you_want_to_change_email" :"Are you sure you want to change the email?",
+        "delegation_feature":"Delegation Feature",
         "hide_job_request_action":"Hide Job Request Action",
         "form_builder_email_trigger" : "Form Builder Email Trigger",
         "picture_size" : "Maximum Picture Upload Size",

@@ -158,6 +158,7 @@
         "status.active": "Active",
         "status.deleted": "Deleted",
         "status.all": "All",
+        "status.inactive": "Inactive",
         "forms.create": "Create",
         "forms.create_to": "Create",
         "forms.edit": "Update",
@@ -170,7 +171,14 @@
         "users.can_receive_applicant": "Receive Applicant",
         "users.can_request_job": "Request job",
         "users.job_title": "User Job Title",
-        "users.user_roles_title":"User Roles Title"
+        "users.user_roles_title_v1":"User Roles Title",
+        "granted_delegation":"Granted Delegation",
+        "delegate_user_roles_title":"Delegate User Roles Title",
+        "delegate_to":"Delegate to",
+        "delegate_period":"Delegate Period",
+        "delegate":"Delegate",
+        "not_specified":"Not Specified",
+        "edit_user_delegation":"Edit User Delegation"
     },
     "dropdown_values": {
         "create_new_dropdown_value": "Create New {{dropdown_value}}",

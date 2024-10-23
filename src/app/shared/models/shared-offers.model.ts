@@ -36,6 +36,7 @@ export interface Approver extends ApprovedByJobseeker {
 
 	order: number;
 	action_by: Admin;
+	on_behalf: Admin;
 }
 
 export interface SharedOffersModel {
