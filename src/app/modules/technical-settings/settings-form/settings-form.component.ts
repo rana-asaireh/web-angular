@@ -1995,6 +1995,7 @@ export class SettingsFormComponent implements OnInit {
 				hiring_manager_suggesting_job: !!this.formGroup.value.hiring_manager_suggesting_job,
 				enable_salary_percentage_calculation: !!this.formGroup.value.enable_salary_percentage_calculation,
 				switch_to_cloudflare_recaptcha: !!this.formGroup.value.switch_to_cloudflare_recaptcha,
+				enable_onsite_offer_invitation: !!this.formGroup.value.enable_onsite_offer_invitation,
 				evaluation_form_score: this.formGroup.value.evaluation_form_score + '',
 				hide_jobs_from_candidate_side: !!this.formGroup.value.hide_jobs_from_candidate_side,
 				company_website: this.formGroup.value.company_website,

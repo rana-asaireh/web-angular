@@ -6,6 +6,7 @@ import { LocationGetModel } from './locations.model';
 import { Evaluation } from './evaluation.model';
 import { CreatedBy } from './created-by.model';
 import { buttonType } from './button.model';
+import { ExtraFieldValue } from './extra-field.model';
 export interface OnlineMeeting {
 	_id: string;
 	link: string;
@@ -103,6 +104,7 @@ export interface InterviewGETModel {
 	evaluation_version?: { by: string; version: number }[];
 	reminder?: string;
 	updated_at?: string;
+	additional_information?: ExtraFieldValue[];
 }
 
 export interface InterviewActions {

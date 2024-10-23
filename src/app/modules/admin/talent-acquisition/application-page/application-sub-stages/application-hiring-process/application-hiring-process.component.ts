@@ -77,7 +77,9 @@ import { downloadFileUsingBlob } from '@shared/utilities/download-file';
 import { INVIEWS_INVITATION_STATUS } from '@shared/constants/inviews';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Router } from '@angular/router';
-import { SelectedDates } from '@shared/models/dynamic-input.model';
+import { DynamicInput, SelectedDates } from '@shared/models/dynamic-input.model';
+import { ExtraFieldsService } from '@v2/extra-fields-v2/services/extra-fields.service';
+import { EXTRA_FIELD_GROUP } from '@shared/constants/extra-fields';
 @Component({
 	selector: 'hyr-application-hiring-process',
 	templateUrl: './application-hiring-process.component.html',
@@ -156,6 +158,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	isRefillEvaluationsEnabled = false;
 	isLoadingActiveInterview = false;
 	isCanShowAddSurveysButton = false;
+	interviewAdditionalInputs: DynamicInput[] = [];
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -176,6 +179,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		private ref: ChangeDetectorRef,
 		private inviewsService: InviewsService,
 		private router: Router,
+		private extraFieldsService: ExtraFieldsService,
 	) {}
 
 	loadChecklistValues(): void {
@@ -319,6 +323,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 			) {
 				this.isInterviewActionVisible = true;
 				this.getInterviewSlotDetails();
+				this.loadInterviewExtraFields();
 				// load the active interview and its evaluation results
 				this.loadActiveInterviewAndEvaluationResults(
 					this.application._id,
@@ -428,6 +433,12 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 					this.isLoadingActiveInterview = false;
 				},
 			);
+	}
+
+	loadInterviewExtraFields(): void {
+		this.extraFieldsService.getInputs(EXTRA_FIELD_GROUP.INTERVIEW_FORM).subscribe(extraFields => {
+			this.interviewAdditionalInputs = extraFields;
+		});
 	}
 
 	loadInviewsStatus(): void {
@@ -976,6 +987,10 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				interviewers,
 				approvers: formValue.approvers,
 				slots: getInterviewPayloadSlots(formValue, this.selectedDates),
+				additional_information: this.extraFieldsService.formatPayloadToApi(
+					formValue.additional_information,
+					this.interviewAdditionalInputs,
+				),
 			})
 			.subscribe(
 				() => {

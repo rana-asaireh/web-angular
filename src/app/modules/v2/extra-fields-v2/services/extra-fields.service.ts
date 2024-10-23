@@ -7,32 +7,27 @@ import { ExtraFieldsServiceInterface } from './extra-fields-interface.service';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 import { TranslateService } from '@ngx-translate/core';
-import { DEFAULT_DATE_FORMAT } from '@shared/constants/general';
+import { DEFAULT_DATE_FORMAT, DEFAULT_TIME_FORMAT } from '@shared/constants/general';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { LANGUAGE } from '@shared/constants/website-settings';
+import { NgbModal, NgbTimeStruct } from '@ng-bootstrap/ng-bootstrap';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { hoursMinutesSeconds, timeToDate, yearMonthDay } from '@shared/utilities/dates';
+import { ExtraFieldValuesModalComponent } from '../components/extra-field-values-modal/extra-field-values-modal.component';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class ExtraFieldsService implements ExtraFieldsServiceInterface {
 	extraFieldsParser = {
-		[INPUT_BUILDER_TYPES.TEXT_INPUT]: (field: ExtraField) => {
-			return field.value;
-		},
-		[INPUT_BUILDER_TYPES.FREE_TEXT]: (field: ExtraField) => {
-			return field.value;
-		},
-		[INPUT_BUILDER_TYPES.PHONE]: (field: ExtraField) => {
-			return field.value;
-		},
 		[INPUT_BUILDER_TYPES.DROPDOWN_LIST]: (field: ExtraField, language: string) =>
 			this.parseDropdownValue(field, language),
 		[INPUT_BUILDER_TYPES.DROPDOWN_VALUES]: (field: ExtraField, language: string) =>
 			this.parseDropdownValue(field, language),
 		[INPUT_BUILDER_TYPES.DATE]: (field: ExtraField) =>
 			this.localizedDate.transform(field.value, DEFAULT_DATE_FORMAT) + '',
-		[INPUT_BUILDER_TYPES.UPLOAD]: (field: ExtraField) =>
-			`<a href='${apiPaths.files.getFile.replace('{file_key}', field.value)}' target='_blank'>${field.value}</a>`,
+		[INPUT_BUILDER_TYPES.TIME_PICKER]: (field: ExtraField) =>
+			this.localizedDate.transform(timeToDate(field.value), DEFAULT_TIME_FORMAT) + '',
 	};
 	localizedDate = new LocalizedDatePipe(this.translateService);
 
@@ -40,12 +35,28 @@ export class ExtraFieldsService implements ExtraFieldsServiceInterface {
 		private http: HttpClient,
 		private translateService: TranslateService,
 		private currentUserService: CurrentUserService,
+		private modalService: NgbModal,
 	) {}
 
 	getAll(params: { [key: string]: string | number }, group?: string): Observable<ExtraFieldsList> {
 		return this.http.get<ExtraFieldsList>(apiPaths.admin.extraFields.list.replace('{group}', group ?? ''), {
 			params,
 		});
+	}
+
+	getInputs(group: string): Observable<DynamicInput[]> {
+		const lang = (this.currentUserService.getCurrentLanguage() || LANGUAGE.EN)?.toUpperCase();
+		return this.getAll({ limit: 1000 }, group).pipe(
+			map(extraFieldsList => {
+				return extraFieldsList.docs.map(extraField => {
+					return {
+						...extraField,
+						label: extraField?.translations?.[lang]?.label || extraField?.label,
+						key: extraField._id || '',
+					};
+				});
+			}),
+		);
 	}
 
 	create(field: ExtraField, group?: string): Observable<ExtraField> {
@@ -68,8 +79,8 @@ export class ExtraFieldsService implements ExtraFieldsServiceInterface {
 		);
 	}
 
-	getValues(id: string, group: string, params?: { [key: string]: string }): Observable<ExtraFieldValue[]> {
-		const langage = (this.currentUserService.getCurrentLanguage() || LANGUAGE.EN).toUpperCase();
+	getValues(id: string, group: string, params?: { [key: string]: string | boolean }): Observable<ExtraFieldValue[]> {
+		const language = (this.currentUserService.getCurrentLanguage() || LANGUAGE.EN).toUpperCase();
 		return this.http
 			.get<ExtraFieldValue[]>(apiPaths.admin.extraFields.values.replace('{group}', group).replace('{id}', id), {
 				params,
@@ -77,7 +88,7 @@ export class ExtraFieldsService implements ExtraFieldsServiceInterface {
 			.pipe(
 				map((data: ExtraFieldValue[]) => {
 					data.forEach(value => {
-						value.input.value = this.parseFieldValue(value.input, langage);
+						value.input.value = this.parseFieldValue(value.input, language);
 					});
 					return data;
 				}),
@@ -98,7 +109,7 @@ export class ExtraFieldsService implements ExtraFieldsServiceInterface {
 
 	parseFieldValue(field: ExtraField, language: string): string {
 		if (!field.value) {
-			return this.translateService.instant('job_seeker.empty_section');
+			return '';
 		}
 
 		let value = this.extraFieldsParser[field.type]
@@ -110,5 +121,48 @@ export class ExtraFieldsService implements ExtraFieldsServiceInterface {
 		}
 
 		return value;
+	}
+
+	parseValues(extraFieldValues?: ExtraFieldValue[]): void {
+		if (!extraFieldValues?.length) {
+			return;
+		}
+		const langage = (this.currentUserService.getCurrentLanguage() || LANGUAGE.EN).toUpperCase();
+		extraFieldValues.forEach(value => {
+			value.input.value = this.parseFieldValue(value.input, langage);
+		});
+	}
+
+	openExtraFieldValuesModal(extraFieldValues: ExtraFieldValue[], title: string): void {
+		const modalRef = this.modalService.open(ExtraFieldValuesModalComponent);
+		modalRef.componentInstance.extraFieldValues = extraFieldValues;
+		modalRef.componentInstance.title = title;
+		modalRef.result.then(() => {}).catch(() => {});
+	}
+
+	formatPayloadToApi(
+		formValue: { [key: string]: string | undefined | NgbTimeStruct },
+		fields: DynamicInput[],
+	): { [key: string]: string | undefined | NgbTimeStruct } {
+		return fields.reduce(
+			(updatedFormValue, field) => {
+				const fieldId = field._id;
+				const value = updatedFormValue[fieldId || ''];
+				if (!value || !fieldId) {
+					return updatedFormValue;
+				}
+
+				switch (field.type) {
+					case INPUT_BUILDER_TYPES.DATE:
+						updatedFormValue[fieldId] = yearMonthDay(value);
+						break;
+					case INPUT_BUILDER_TYPES.TIME_PICKER:
+						updatedFormValue[fieldId] = hoursMinutesSeconds(value as NgbTimeStruct);
+						break;
+				}
+				return updatedFormValue;
+			},
+			{ ...formValue },
+		);
 	}
 }

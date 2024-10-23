@@ -223,6 +223,7 @@
         "name_in_EN":"Name in English",
         "name_in_AR":"Name in Arabic",
         ",": ",",
+        "view": "View",
         "end_date":"End Date",
         "start_date":"Start Date"
     }
