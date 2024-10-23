@@ -982,13 +982,6 @@
             "content": "Content"
         },
         "justification": "(JUSTIFICATION OF ACCEPTANCE OR REJECTION)",
-        "cool_inc": {
-            "personal_information": "Personal Information ",
-            "interview_assessment": "Interview assessment",
-            "recruitment_use_only": "(Recruitment Team use only)",
-            "candidate_interview": "Candidate Interview",
-            "evaluation_form": "Evaluation form"
-        },
         "save_as_draft": "Save as Draft",
         "select":"Select",
         "the_category_already_exist": "The Category already exist!"
@@ -1839,13 +1832,10 @@
         "Default":"Default",
         "Career fair events": "Career Fair Events",
         "category": "Category",
-        "Fahr": "FAHR",
         "Inviews": "Inviews",
         "Nouns": "Nouns",
-        "Ntis": "NTIS",
         "Privacy": "Privacy",
         "Snb": "SNB",
-        "Tadawul": "Tadawul",
         "Terms and conditions": "Terms and Conditions"
     },
     "job_templates": {
