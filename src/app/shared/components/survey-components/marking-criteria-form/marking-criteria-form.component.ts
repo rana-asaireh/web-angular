@@ -26,7 +26,7 @@ export class MarkingCriteriaFormComponent implements OnInit, OnChanges {
 	markingCriterionName = new TextBox({
 		key: 'name',
 		label: 'settings.survey.name',
-		placeholder: 'others.enter',
+		placeholder: 'others.enter_v2',
 		validation: {
 			required: true,
 		},
@@ -53,7 +53,7 @@ export class MarkingCriteriaFormComponent implements OnInit, OnChanges {
 			this.markingCriterionValue = new TextBox({
 				key: 'value',
 				label: 'settings.survey.value',
-				placeholder: 'others.enter',
+				placeholder: 'others.enter_v2',
 				type: 'number',
 				validation: {
 					required: true,

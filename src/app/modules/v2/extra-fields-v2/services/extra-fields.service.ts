@@ -68,10 +68,12 @@ export class ExtraFieldsService implements ExtraFieldsServiceInterface {
 		);
 	}
 
-	getValues(id: string, group: string): Observable<ExtraFieldValue[]> {
+	getValues(id: string, group: string, params?: { [key: string]: string }): Observable<ExtraFieldValue[]> {
 		const langage = (this.currentUserService.getCurrentLanguage() || LANGUAGE.EN).toUpperCase();
 		return this.http
-			.get<ExtraFieldValue[]>(apiPaths.admin.extraFields.values.replace('{group}', group).replace('{id}', id))
+			.get<ExtraFieldValue[]>(apiPaths.admin.extraFields.values.replace('{group}', group).replace('{id}', id), {
+				params,
+			})
 			.pipe(
 				map((data: ExtraFieldValue[]) => {
 					data.forEach(value => {

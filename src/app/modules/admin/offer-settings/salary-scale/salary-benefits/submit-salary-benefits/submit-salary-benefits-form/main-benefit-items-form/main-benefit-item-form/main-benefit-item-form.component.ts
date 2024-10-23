@@ -38,7 +38,7 @@ export class MainBenefitItemFormComponent implements OnChanges {
 		return new TextBox({
 			key: 'name',
 			label: `settings.offer_settings.names_of_benefit_in_v1_${this.availableLanguages[nameIndex].abbreviation}`,
-			placeholder: `others.enter`,
+			placeholder: `others.enter_v2`,
 			validation: { required: true },
 		});
 	}

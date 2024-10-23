@@ -110,6 +110,12 @@
 					</div>
 					<div class="mb-2">
 						<hyr-dynamic-input-painter
+							[inputData]="fakeEmailsRestriction"
+							[formGroup]="formGroup"
+						></hyr-dynamic-input-painter>
+					</div>
+					<div class="mb-2">
+						<hyr-dynamic-input-painter
 							[inputData]="companyNameInEnglish"
 							[formGroup]="formGroup"
 						></hyr-dynamic-input-painter>
@@ -203,6 +209,11 @@
 						</div>
 					</div>
 				</div>
+				<hyr-dynamic-input-painter
+					[formGroup]="formGroup"
+					[inputData]="delegationFeature"
+				></hyr-dynamic-input-painter>
+
 				<div class="row my-3">
 					<h6 class="fs-16 px-3">{{ 'technical_settings.sign_up' | translate }}:</h6>
 					<div class="col-md-12">
@@ -400,11 +411,11 @@
 						></hyr-dynamic-input-painter>
 					</div>
 					<div>
-						<h6 class="fs-16">{{ 'technical_settings.scripts_to_be_added_to_head' | translate }}:</h6>
+						<h6 class="fs-16">{{ 'technical_settings.scripts_to_be_added_to_head_v1' | translate }}:</h6>
 						<hyr-form-input [input]="headScriptsTextArea" [form]="formGroup"></hyr-form-input>
 					</div>
 					<div>
-						<h6 class="fs-16">{{ 'technical_settings.scripts_to_be_added_to_body' | translate }}:</h6>
+						<h6 class="fs-16">{{ 'technical_settings.scripts_to_be_added_to_body_v1' | translate }}:</h6>
 						<hyr-form-input [input]="bodyScriptsTextArea" [form]="formGroup"></hyr-form-input>
 					</div>
 				</div>

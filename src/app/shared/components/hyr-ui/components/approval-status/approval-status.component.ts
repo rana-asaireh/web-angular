@@ -1,0 +1,37 @@
+import { Component, Input, OnInit } from '@angular/core';
+import { TranslateService } from '@ngx-translate/core';
+import { APPROVAL_STATUS } from '@shared/constants/general';
+import { Admin } from '@shared/models/admin.model';
+import { JoinArrayPipe } from '@shared/pipes/join-array.pipe';
+
+@Component({
+	selector: 'hyr-approval-status',
+	templateUrl: './approval-status.component.html',
+	styleUrls: ['./approval-status.component.scss'],
+})
+export class ApprovalStatusComponent implements OnInit {
+	// TODO:unify user and Admin Types
+	@Input() approver?: Admin[] | Admin | any;
+	@Input() onBehalf?: Admin | any;
+	@Input() status: APPROVAL_STATUS = APPROVAL_STATUS.PENDING;
+	@Input() isShowLast = false;
+	@Input() approverNameKey = 'full_name';
+	approverName? = '';
+	APPROVAL_STATUS = APPROVAL_STATUS;
+
+	constructor(private joinArrayPipe: JoinArrayPipe, private translateService: TranslateService) {}
+
+	ngOnInit(): void {
+		if (this.approver) {
+			this.generateApproverName();
+		}
+	}
+
+	generateApproverName(): void {
+		this.approverName = this.joinArrayPipe.transform(
+			Array.isArray(this.approver) ? this.approver : [this.approver],
+			this.approverNameKey,
+			this.translateService.instant('others.comma_v3'),
+		);
+	}
+}

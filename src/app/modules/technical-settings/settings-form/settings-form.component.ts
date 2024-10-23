@@ -608,6 +608,16 @@ export class SettingsFormComponent implements OnInit {
 			multiple: true,
 		},
 	};
+	fakeEmailsRestriction: DynamicInput = {
+		key: 'fake_emails_restriction',
+		label: 'technical_settings.fake_emails_restriction',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		config: {
+			classes: 'mb-2',
+			addTag: true,
+			multiple: true,
+		},
+	};
 	internalDatabase: DynamicInput = {
 		key: 'internal_database',
 		label: 'technical_settings.internal_database',
@@ -668,7 +678,7 @@ export class SettingsFormComponent implements OnInit {
 
 	allowMoveToPreviousStage: DynamicInput = {
 		key: 'allow_move_to_previous_stage',
-		label: 'technical_settings.allow_move_to_previous_stage',
+		label: 'technical_settings.allow_move_to_previous_stage_v1',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {
 			labelClasses: 'font-weight-bold mx-1',
@@ -1251,6 +1261,18 @@ export class SettingsFormComponent implements OnInit {
 		},
 	};
 
+	delegationFeature: DynamicInput = {
+		key: 'delegation_feature',
+		label: 'technical_settings.delegation_feature',
+		value: false,
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+
 	registrationFormCategoriesInput: DynamicInput = {
 		key: 'registration_form_categories_enabled',
 		label: 'technical_settings.registration_form_categories_enabled',
@@ -1538,6 +1560,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.default_currency = websiteSettings.default_currency_obj?._id;
 			formValue.company_domain = websiteSettings?.company_domain || [];
 			formValue.user_domain_restriction = websiteSettings?.user_domain_restriction || [];
+			formValue.fake_emails_restriction = websiteSettings?.fake_emails_restriction || [];
 			formValue.filter_by_org = websiteSettings.filter_by_org;
 			formValue.template_job_code_immutable = websiteSettings.template_job_code_immutable;
 			formValue.can_assign_recruiter = websiteSettings.can_assign_recruiter;
@@ -1658,6 +1681,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.webex_client_id = websiteSettings.webex_settings?.required_fields?.client_id;
 			formValue.webex_client_secret = websiteSettings.webex_settings?.required_fields?.client_secret;
 			formValue.webex_scope = websiteSettings.webex_settings?.required_fields?.scope;
+			formValue.delegation_feature = websiteSettings.delegation_feature;
 
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
@@ -1673,6 +1697,15 @@ export class SettingsFormComponent implements OnInit {
 			this.signUpDomainRestriction = {
 				...this.signUpDomainRestriction,
 				options: websiteSettings?.user_domain_restriction?.map(domain => {
+					return {
+						_id: domain,
+						option: domain,
+					};
+				}),
+			};
+			this.fakeEmailsRestriction = {
+				...this.fakeEmailsRestriction,
+				options: websiteSettings?.fake_emails_restriction?.map(domain => {
 					return {
 						_id: domain,
 						option: domain,
@@ -1914,6 +1947,14 @@ export class SettingsFormComponent implements OnInit {
 						}
 						return domain.label;
 					}),
+				fake_emails_restriction: this.formGroup
+					.getRawValue()
+					.fake_emails_restriction?.map((domain: string | { label: string }) => {
+						if (typeof domain === 'string') {
+							return domain;
+						}
+						return domain.label;
+					}),
 				filter_by_org: this.formGroup.value.filter_by_org,
 				template_job_code_immutable: this.formGroup.value.template_job_code_immutable,
 				acceptance_reason_required: this.formGroup.value.acceptance_reason_required,
@@ -2031,6 +2072,7 @@ export class SettingsFormComponent implements OnInit {
 					[LANGUAGE.AR.toUpperCase()]: { company_name: this.formGroup.value.company_name_ar },
 					[LANGUAGE.EN.toUpperCase()]: { company_name: this.formGroup.value.company_name_en },
 				},
+				delegation_feature: this.formGroup.value.delegation_feature,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(() => {
 				// in order to update observable

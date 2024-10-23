@@ -50,7 +50,7 @@ export class DashboardV2Service {
 			centered: true,
 		});
 		modal.componentInstance.title = title;
-		modal.componentInstance.searchPlaceholder = 'dashboard.search_by_email_v1';
+		modal.componentInstance.searchPlaceholder = 'dashboard.search_by_email_name_and_id_and_job_title';
 		modal.componentInstance.columns = [
 			{
 				header: 'dashboard.ref_number',
@@ -127,12 +127,12 @@ export class DashboardV2Service {
 				candidate_name: jobseeker?.full_name,
 				candidate_email: jobseeker?.email,
 				years_of_experience: jobseeker?.years_of_experience,
-				nationality: jobseeker.nationality?.translations?.[currentLang]?.job_post,
+				nationality: jobseeker?.nationality?.translations?.[currentLang]?.job_post,
 				gender: jobseeker?.gender?.translations?.[currentLang]?.job_post,
 				age: jobseeker?.date_of_birth ? this.agePipe.transform(jobseeker?.date_of_birth + '') : '',
 				mobile_number: jobseeker?.mobile_number,
 				highest_education: jobseeker?.highest_education?.translations?.[currentLang]?.job_post,
-				job_title: jobPost?.basic_details?.title,
+				job_title: jobPost?.translations?.[currentLang]?.title || jobPost?.basic_details?.title,
 				job_number: jobPost?.job_post_number,
 				candidate_profile: {
 					isButton: true,

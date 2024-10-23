@@ -71,6 +71,7 @@ export interface StatusHistory {
 	by: Admin;
 	at: Date;
 	reason?: string;
+	on_behalf?: Admin;
 }
 
 export interface JobAction {
@@ -139,6 +140,7 @@ export interface JobPost {
 		status: StatusHistory;
 		site_manager: User;
 	};
+	is_pinned?: boolean;
 }
 
 export interface SuggestedBy {

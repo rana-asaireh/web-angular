@@ -102,14 +102,13 @@ export class RegistrationFormsListComponent implements OnInit {
 			});
 	}
 
-	registrationFormClicked(url: string, form: RegistrationForm, navigateByButton: boolean): void {
+	registrationFormClicked(form: RegistrationForm, navigateByButton: boolean): void {
 		// prevent navigation from card itself if has button
 		if (!navigateByButton) {
 			return;
 		}
-
 		// from landing page redirect to sign up form
-		if (url === '/') {
+		if (this.isOnLandingPage) {
 			this.router.navigate(['auth/jobseeker/signup'], {
 				queryParams: {
 					id: form._id,

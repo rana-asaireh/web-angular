@@ -14,7 +14,7 @@ import { yearMonthDay } from '@shared/utilities/dates';
 import { TranslateService } from '@ngx-translate/core';
 import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
 import { PluralTranslatePipe } from '@shared/pipes/plural-translate.pipe';
-import { apiResponse } from '@shared/models/api-response';
+import { ApiResponse } from '@shared/models/api-response';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { SocialButtonsComponent } from '@shared/components/social-buttons/social-buttons.component';
 import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
@@ -108,7 +108,7 @@ export class JobSeekerJobsService {
 		job_post: string | null;
 		questionnaires?: { _id: string; name: string; questions: DynamicInput[] }[];
 		source?: string;
-	}): Observable<apiResponse> {
+	}): Observable<ApiResponse> {
 		return this.http.post(apiPaths.jobSeeker.applyForJob, payload).pipe(
 			map(details => {
 				return details;
