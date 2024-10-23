@@ -1251,7 +1251,7 @@
             "select_benefit_type": "حدد نوع المزايا/ الخصومات",
             "total_main_percentage_should_equal_100": "يجب أن يساوي مجموع النسب المئوية 100",
             "total_sub_percentage_should_be_less_than_100": "يجب أن يكون إجمالي النسب المئوية الفرعية أقل من 100",
-            "are_you_sure_want_to_delete_this_benefit": "هل أنت متأكد أنك تريد حذف هذه المزايا/ الخصومات؟",
+            "are_you_sure_want_to_delete_this_benefit_v1": "هل أنت متأكد أنك تريد حذف هذه المزايا/ الخصومات؟",
             "project_name": "اسم المشروع",
             "project_location": "موقع المشروع",
             "all_cities" : "جميع المدن",
