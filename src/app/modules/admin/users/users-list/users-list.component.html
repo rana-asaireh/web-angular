@@ -7,26 +7,30 @@
 		[searchSchema]="usersSchema"
 		[websiteSettings]="websiteSettings"
 		(resetSearch)="reset()"
+		(filterClicked)="getUsersSchema()"
 	>
 		<ng-template #item>
-			<hyr-button
-				label="talent_acquisition.export_to_excel"
-				icon="ri-file-excel-2-fill"
-				size="btn-lg"
-				(clicked)="exportExcel()"
-				[block]="true"
-				class="w-lg-100"
-				type="btn-outline-primary"
-			></hyr-button>
-			<hyr-button
-				label="others.create_new_v2"
-				icon="ri-add-circle-fill"
-				size="btn-lg"
-				blockOn="sm"
-				(clicked)="openUserModal()"
-				*ngIf="canCreate"
-			>
-			</hyr-button>
+			<ng-container *ngIf="!isGrantedUsersListType">
+				<hyr-button
+					label="talent_acquisition.export_to_excel"
+					icon="ri-file-excel-2-fill"
+					size="btn-lg"
+					(clicked)="exportExcel()"
+					[block]="true"
+					class="w-lg-100"
+					type="btn-outline-primary"
+				></hyr-button>
+				<hyr-button
+					label="others.create_new_v2"
+					icon="ri-add-circle-fill"
+					size="btn-lg"
+					blockOn="sm"
+					(clicked)="openUserModal()"
+					*ngIf="canCreate"
+				>
+				</hyr-button>
+			</ng-container>
+			<hyr-shared-filters [filterOptions]="filterOptions" *ngIf="isGrantedUsersListType"></hyr-shared-filters>
 		</ng-template>
 	</hyr-page-header-wrapper>
 
@@ -40,6 +44,7 @@
 				[canEdit]="canEdit"
 				[canDelete]="canDelete"
 				[currentLang]="currentLang"
+				[isGrantedUsersListType]="isGrantedUsersListType"
 				(deleteModal)="deleteModal(user)"
 				(openUserModal)="openUserModal(user)"
 				*ngFor="let user of usersList?.docs"

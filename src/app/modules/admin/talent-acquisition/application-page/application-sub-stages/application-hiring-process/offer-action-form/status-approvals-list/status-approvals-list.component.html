@@ -5,7 +5,7 @@
 		*ngFor="let approver of activeOffer?.approvers; index as i; let last = last"
 	>
 		<div>
-			<h6 class="mb-1 fs-15">{{ formatAdminsStr(approver.approver) }}</h6>
+			<h6 class="mb-1 fs-15">{{ approver.approver | joinArray: 'full_name':('others.comma_v3' | translate) }}</h6>
 
 			<span class="fs-14">
 				<hyr-date [date]="approver.shared_at"></hyr-date>
@@ -13,12 +13,14 @@
 		</div>
 		<div>
 			<div class="d-flex align-items-end flex-column" *ngIf="approver.approved === 0">
-				<span class="mb-2">
-					<i class="ri-close-circle-fill fs-18 text-danger"></i>
-
-					<span class="font-weight-bold pl-1 text-danger">
-						{{ 'talent_acquisition.rejected' | translate }}
-					</span>
+				<span class="d-flex mb-2">
+					<i class="ri-close-circle-fill fs-18 text-danger mr-1"></i>
+					<hyr-approval-status
+						[status]="APPROVAL_STATUS.REJECTED"
+						[approver]="approver.action_by"
+						[onBehalf]="approver.on_behalf"
+					>
+					</hyr-approval-status>
 				</span>
 				<span
 					*ngIf="approver.reason"
@@ -30,12 +32,15 @@
 			</div>
 
 			<div class="d-flex align-items-end flex-column" *ngIf="approver.approved === 1">
-				<div class="mb-2">
-					<i class="ri-checkbox-circle-fill fs-18 text-success"></i>
-					<span class="font-weight-bold pl-1 text-success">
-						{{ 'talent_acquisition.approved' | translate }}
-					</span>
-				</div>
+				<span class="d-flex mb-2">
+					<i class="ri-checkbox-circle-fill fs-18 text-success mr-1"></i>
+					<hyr-approval-status
+						[status]="APPROVAL_STATUS.APPROVED"
+						[approver]="approver.action_by"
+						[onBehalf]="approver.on_behalf"
+					>
+					</hyr-approval-status>
+				</span>
 
 				<span
 					class="fs-14 text-primary text-underlined cursor-pointer"
