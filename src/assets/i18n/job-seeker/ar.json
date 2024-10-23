@@ -1,5 +1,6 @@
 {
     "job_seeker": {
+		"view_job_details": "عرض تفاصيل الوظيفة",
         "delete_account" : "حذف حسابي",
         "are_you_sure_you_want_to_delete_account" : "هل أنت متأكدأنك تريد حذف الحساب؟",
         "if_you_delete_the_data" : "إذا قمت بحذف البيانات، سيتم تعطيل حسابك فوراً",

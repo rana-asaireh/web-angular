@@ -1,43 +1,93 @@
-<div class="d-flex flex-column text-left">
-	<hyr-page-header-wrapper
-		*ngIf="!websiteSettings.hide_jobs_filter_from_candidate_side"
-		[canShowFilter]="true"
-		[canShowSearch]="true"
-		[customizedFilter]="true"
-		[listOfCustomizedFilters]="listOfCustomizedFilters"
-		[searchInputValue]="searchInputValue"
-		[searchData]="searchData"
-		[withDynamicFilter]="withDynamicFilter"
-		[searchSchema]="allJobsSchema"
-		[websiteSettings]="websiteSettings"
+<div class="d-flex flex-wrap">
+	<hyr-primary-card-wrapper
+		[showHeader]="false"
+		[withH100]="true"
+		*ngIf="searchData && canShowFilterForNonLoggedInUser"
+		[withPadding]="false"
+		class="col-12 col-md-4 px-0"
 	>
-	</hyr-page-header-wrapper>
-
+		<ng-template #itemTemplate>
+			<div class="d-flex justify-content-between align-items-center w-100 p-3 border-bottom">
+				<h6 class="m-0">{{ 'others.filter' | translate }}</h6>
+				<hyr-button
+					icon="ri-filter-line"
+					size="btn-lg"
+					type="btn-secondary"
+					class="d-inline d-md-none align-self-end ml-3"
+					(clicked)="isfilterSectionCollapsed = !isfilterSectionCollapsed"
+				>
+				</hyr-button>
+			</div>
+			<div #collapse="ngbCollapse" [(ngbCollapse)]="isfilterSectionCollapsed" class="p-3">
+				<hyr-search-schema-builder
+					[searchData]="searchData"
+					[withSearchFilter]="true"
+					[withDynamicFilter]="withDynamicFilter"
+					[searchSchema]="allJobsSchema"
+					[websiteSettings]="websiteSettings"
+					[customizedFilter]="true"
+					[listOfCustomizedFilters]="listOfCustomizedFilters"
+					[schemaBuilderFormGroup]="searchInputAndSchemaBuilderFormGroup"
+				></hyr-search-schema-builder>
+			</div>
+		</ng-template>
+	</hyr-primary-card-wrapper>
 	<div
-		class="d-flex flex-wrap align-items-stretch row-cols-1 row-cols-sm-2 row-cols-xxl-3 mt-3 mx-n2 row-gap-2"
-		*ngIf="!isLoading && jobPosts?.docs?.length"
+		class="d-flex flex-column text-left w-100"
+		[ngClass]="{ 'col-12 col-md-8 px-0 pl-md-3 mt-3 mt-md-0': !isCurrentUserLoggedIn }"
 	>
-		<hyr-job-list-item
-			[jobPost]="jobPost"
-			[isPublic]="true"
-			[WebsiteSettings]="websiteSettings"
-			class="w-100 px-2 d-block"
-			*ngFor="let jobPost of jobPosts.docs"
+		<hyr-page-header-wrapper
+			*ngIf="canShowFilterForloggedInUser"
+			[canShowFilter]="true"
+			[canShowSearch]="true"
+			[customizedFilter]="true"
+			[listOfCustomizedFilters]="listOfCustomizedFilters"
+			[searchInputValue]="searchInputValue"
+			[searchData]="searchData"
+			[withDynamicFilter]="withDynamicFilter"
+			[searchSchema]="allJobsSchema"
+			[websiteSettings]="websiteSettings"
 		>
-		</hyr-job-list-item>
+		</hyr-page-header-wrapper>
+
+		<div
+			class="d-flex flex-wrap align-items-stretch mt-3 mx-n2 row-gap-2"
+			*ngIf="!isLoading && jobPosts?.docs?.length && isCurrentUserLoggedIn"
+		>
+			<hyr-job-list-item
+				[jobPost]="jobPost"
+				[websiteSettings]="websiteSettings"
+				class="col-12 col-md-6 no-gutters w-100 px-2 d-block"
+				*ngFor="let jobPost of jobPosts.docs"
+			>
+			</hyr-job-list-item>
+		</div>
+		<h6 *ngIf="!isCurrentUserLoggedIn">{{ 'job_seeker.all_jobs' | translate }}</h6>
+		<div
+			class="d-flex flex-column gap-1 p-0"
+			*ngIf="!isLoading && jobPosts?.docs?.length && !isCurrentUserLoggedIn"
+		>
+			<hyr-public-job-list-item
+				[jobPost]="jobPost"
+				[websiteSettings]="websiteSettings"
+				class="w-100 d-block"
+				*ngFor="let jobPost of jobPosts.docs"
+			>
+			</hyr-public-job-list-item>
+		</div>
+
+		<hyr-no-results-found
+			*ngIf="!isLoading && !jobPosts?.docs?.length"
+			[noResultsFound]="!jobPosts?.docs?.length"
+		></hyr-no-results-found>
+
+		<hyr-pagination
+			*ngIf="!isLoading && jobPosts?.docs?.length"
+			class="d-flex justify-content-end text-capitalize flex-fill"
+			(valueChange)="changePage($event)"
+			[page]="paginationService.pagination.page"
+			[collectionSize]="paginationService.pagination.collectionSize"
+			[pageSize]="paginationService.pagination.pageSize"
+		></hyr-pagination>
 	</div>
-
-	<hyr-no-results-found
-		*ngIf="!isLoading && !jobPosts?.docs?.length"
-		[noResultsFound]="!jobPosts?.docs?.length"
-	></hyr-no-results-found>
-
-	<hyr-pagination
-		*ngIf="!isLoading && jobPosts?.docs?.length"
-		class="d-flex align-items-end justify-content-end text-capitalize flex-fill"
-		(valueChange)="changePage($event)"
-		[page]="paginationService.pagination.page"
-		[collectionSize]="paginationService.pagination.collectionSize"
-		[pageSize]="paginationService.pagination.pageSize"
-	></hyr-pagination>
 </div>

@@ -15,6 +15,10 @@ import { TranslateService } from '@ngx-translate/core';
 import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
 import { PluralTranslatePipe } from '@shared/pipes/plural-translate.pipe';
 import { ApiResponse } from '@shared/models/api-response';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { SocialButtonsComponent } from '@shared/components/social-buttons/social-buttons.component';
+import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
+import { Router } from '@angular/router';
 
 @Injectable({
 	providedIn: 'root',
@@ -28,6 +32,9 @@ export class JobSeekerJobsService {
 		private http: HttpClient,
 		private currentUserService: CurrentUserService,
 		private translateService: TranslateService,
+		private modalService: NgbModal,
+		private getFieldTranslation: getFieldTranslationPipe,
+		private router: Router,
 	) {
 		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 	}
@@ -221,5 +228,28 @@ export class JobSeekerJobsService {
 					return data;
 				}),
 			);
+	}
+
+	openSocialSharePopup({ event, jobPostId }: { event: MouseEvent; jobPostId: string }): void {
+		event.stopPropagation();
+		const modal = this.modalService.open(SocialButtonsComponent, { size: 'lg' });
+		modal.componentInstance.jobPostId = jobPostId;
+		modal.componentInstance.url = window.location.origin + '/jobs/details/' + jobPostId;
+		modal.result.then(() => {}).catch(() => {});
+	}
+
+	getOrgStructureUnitsName({ jobPost }: { jobPost: JobPostGETModel }): string {
+		const hiddenUnits = new Set(jobPost.hidden_fields?.org_structure_units || []);
+
+		const orgStructureUnits =
+			jobPost.basic_details?.org_structure_units
+				?.filter(({ _id }) => hiddenUnits.has(_id))
+				.map(unit => this.getFieldTranslation.transform(unit)?.trim()) || [];
+
+		return orgStructureUnits.join(this.translateService.instant('others.comma_v3'));
+	}
+
+	navigateToJobDetails({ jobPostId }: { jobPostId: string }): void {
+		this.router.navigateByUrl(`/jobs/details/${jobPostId}`);
 	}
 }

@@ -617,6 +617,10 @@ export class CurrentUserService {
 		return `/auth${isSeparateAdminFeatureEnabled ? '/admin' : ''}`;
 	}
 
+	isLoggedInAndNotJobSeeker(): boolean {
+		return this.isCurrentUserLoggedIn() && this.getUserType() !== USER_TYPES.JOB_SEEKER;
+	}
+
 	isCurrentUserOrOnBehalfUserExist({ targetUserId }: { targetUserId: string }): boolean {
 		const { _id: currentUserId, on_behalf } = this.getUserData()?.user || {};
 		return (on_behalf?._id ? on_behalf._id : currentUserId) === targetUserId;
