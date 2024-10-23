@@ -24,6 +24,7 @@ import {
 } from '@shared/constants/general';
 import { ConvertScorePipe } from '@shared/pipes/convert-score.pipe';
 import { lowerCaseTrim } from '@shared/utilities/string';
+import { correctPrecision } from '@shared/utilities/math-utils';
 
 @Component({
 	selector: 'hyr-submit-evaluation-form',
@@ -188,7 +189,7 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 			totalCount = totalCount + Number(criteriaForm.totalCriteriaWeight);
 		});
 
-		if (totalCount === this.evaluationFormScore) {
+		if (correctPrecision(totalCount) === this.evaluationFormScore) {
 			return {
 				name: this.formGroup.value.evaluationName,
 				categories: criteriaListArray.map((criteriaForm: any) => {
@@ -246,7 +247,11 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 				criterion => criterion.type === EVALUATION_FORM_QUESTION_TYPES.FREE_QUESTION,
 			).length;
 
-			if (!numberOfFreeQuestions && totalInnerWeight !== this.evaluationFormScore && !allQuestionsAreYesNo) {
+			if (
+				!numberOfFreeQuestions &&
+				correctPrecision(totalInnerWeight) !== this.evaluationFormScore &&
+				!allQuestionsAreYesNo
+			) {
 				// total weight of weighted questions should be exactly 100
 				this.toastService.show(
 					this.translate.instant('settings.evaluation_form.inner_weights_should_equal', {

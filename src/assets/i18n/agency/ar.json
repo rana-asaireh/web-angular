@@ -1,6 +1,6 @@
 {
-    "agency": {
-		"agency_candidates" : "المتقدمين من قبل الوكالة",
+	"agency": {
+		"agency_candidates": "المتقدمين من قبل الوكالة",
 		"no_of_jobs_active": "عدد الوظائف الفعالة",
 		"no_of_jobs_assigned": "عدد الوظائف المعينة",
 		"no_of_profiles_uploaded": "عدد الملفات الشخصية التي تم تحميلها",
@@ -16,8 +16,8 @@
 		"cancel": "الفاء",
 		"enter":"أدخل",
 		"upload_now": "تحميل الآن",
-		"convert_candidate" : "تحويل المرشح",
-		"candidate_converted_successfully" : "تم تحويل المرشح بنجاح",
+		"convert_candidate": "تحويل المرشح",
+		"candidate_converted_successfully": "تم تحويل المرشح بنجاح",
 		"upload_cv": "تحميل السيرة الذاتية",
 		"first_name": "الاسم الاول",
 		"last_name": "الكنية",
@@ -63,6 +63,7 @@
 		"agency_removed_successfully": "تمت إزالة الوكالة بنجاح",
 		"agency_updated_successfully": "تم تحديث الوكالة بنجاح",
 		"bulk_upload_completed_successfully_check_your_email_for_detailed_report": "اكتمل التحميل المجمع بنجاح تحقق من بريدك الإلكتروني للحصول على تقرير مفصل",
+		"please_note_that_it_may_take_a_few_moments_for_the_candidate_data_and_the_total_number_of_uploaded_profiles": "يرجى ملاحظة أنه قد يستغرق بضع لحظات لتحديث بيانات المرشحين وإجمالي عدد الملفات الشخصية المرفوعة",
 		"agency": "وكالة",
 		"back": "عودة",
 		"view_job_details": "عرض تفاصيل الوظيفة",
@@ -98,14 +99,13 @@
 			"document_uploaded_successfully": "تم رفع الملف بنجاح",
 			"file": "الملف"
 		},
-		"upload_certificate":"رفع شهادة",
-        "certificate_name":"{{name}} شهادة",
-        "institute_name":"{{name}} معهد",
-        "attachment":"مرفق",
-		"start_date":"تاريخ البدء",
-		"salary_percentage_range":"نسبة الراتب الشهري",
-		"profile":"حساب تعريفي",
-        "number_of_vacancies": "عدد الشواغر"
-
-    }
+		"upload_certificate": "رفع شهادة",
+		"certificate_name": "{{name}} شهادة",
+		"institute_name": "{{name}} معهد",
+		"attachment": "مرفق",
+		"start_date": "تاريخ البدء",
+		"salary_percentage_range": "نسبة الراتب الشهري",
+		"profile": "حساب تعريفي",
+		"number_of_vacancies": "عدد الشواغر"
+	}
 }
