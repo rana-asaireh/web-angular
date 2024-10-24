@@ -296,7 +296,7 @@ export class DashboardV2Service {
 			const canShowJobApplicationData =
 				userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_APPLICANTS_ANALYSIS] ||
 				userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_JOBS_DETAILS] ||
-				userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_OFFERS_DETALIS];
+				userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_OFFERS_DETAILS];
 
 			const canShowJobPostSearch =
 				userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_EXPIRED_JOBS] ||
