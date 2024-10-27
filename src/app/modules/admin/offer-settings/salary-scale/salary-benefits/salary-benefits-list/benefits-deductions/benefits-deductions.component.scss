@@ -1,0 +1,9 @@
+@import 'variables.scss';
+
+.benefit-container {
+	height: 350px;
+}
+.active {
+	color: $primary !important;
+	font-weight: bold;
+}

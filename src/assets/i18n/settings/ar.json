@@ -1265,6 +1265,8 @@
             "benefit": "مزايا",
             "deduction": "خصم",
             "free_text": "نص حر",
+            "all": "الجميع",
+            "no_selected_add":"لم يتم إضافة {{selectedTab}}",
             "benefit_name": "اسم الميزة",
             "variable_name_v1": "اسم المتغير",
             "formula": "المعادلة",
