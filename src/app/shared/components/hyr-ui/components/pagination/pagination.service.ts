@@ -20,6 +20,9 @@ export class PaginationService {
 	}
 
 	setPagination(page: number = 1, collectionSize?: number, pageSize?: number): void {
+		// we are setting this flag initially to false, as we don't use the navigation and the flag will remain true.
+		// and also to avoid changing URL, so when we click back from the browser, the replace url will be set.
+		this.replaceUrl = false;
 		if (this.pagination) {
 			this.pagination.page = page;
 			this.pagination.collectionSize = collectionSize ?? this.pagination.collectionSize;
@@ -46,6 +49,7 @@ export class PaginationService {
 			},
 			replaceUrl: this.replaceUrl,
 		});
+		console.log(page, this.replaceUrl);
 		this.replaceUrl = false;
 	}
 
