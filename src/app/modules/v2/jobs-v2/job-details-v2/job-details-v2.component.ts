@@ -548,4 +548,12 @@ export class JobDetailsV2Component implements OnInit {
 			() => {},
 		);
 	}
+
+	getFullNameTruncated(fullName: string | undefined, limit: number = 6): string {
+		if (!fullName) {
+			return '';
+		}
+		// limit is set by default here to 6, to match 'System' word
+		return fullName.length > limit ? `${fullName.slice(0, limit)}...` : fullName;
+	}
 }
