@@ -112,7 +112,6 @@ export class QuickSharedApproveComponent implements OnInit {
 	}
 
 	setupPageData(id: string): void {
-		this.showPublicAction = true;
 		this.applicationDetailService.getSharedActionDetails(id).subscribe((data: PublicAction) => {
 			if (data) {
 				if (
