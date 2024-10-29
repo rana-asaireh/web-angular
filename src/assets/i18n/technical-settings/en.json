@@ -134,7 +134,8 @@
             "title": "Microsoft Teams",
             "enabled": "Enabled",
             "api_link": "MSTeams API Link",
-            "client_id": "MSTeams Client Id"
+            "client_id": "MSTeams Client Id",
+            "authority": "MSTeams Authority Link"
         },
         "show_dynamic_registration_form": "Show dynamic registration form",
         "add_job": "Show add job buttons",
