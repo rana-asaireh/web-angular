@@ -122,7 +122,7 @@ export class InterviewService {
 	}
 
 	sendMsRequest(websiteSettings: WebsiteSettings): Observable<{ accessToken: string } | undefined> {
-		const msTeamsSettings = websiteSettings.msteams_settings.required_fields;
+		const msTeamsSettings = websiteSettings?.msteams_settings?.required_fields;
 		return new Observable(subscribe =>
 			this.authService.microsoftAuth(msTeamsSettings?.client_id, msTeamsSettings?.authority).subscribe(
 				(response: { accessToken: string }) => {
