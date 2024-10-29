@@ -133,7 +133,8 @@
             "title": "مايكروسوفت تيمز",
             "enabled": "فعال",
             "api_link": "لنك الAPI",
-            "client_id": "رقم العميل"
+            "client_id": "رقم العميل",
+            "authority": "رابط المصادقة"
         },
         "show_dynamic_registration_form": "عرض نموذج التسجيل الداينميكي",
         "add_job": "عرض ازرار اضافة وظيفة",

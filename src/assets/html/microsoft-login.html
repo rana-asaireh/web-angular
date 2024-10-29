@@ -15,11 +15,13 @@
 		<script>
 			const msalAuthChannel = new BroadcastChannel('msal');
 
-			window.msauth = id => {
+			window.msauth = (id, authority) => {
 				localStorage.setItem('MSAL_CLIENT_Id', id);
+				localStorage.setItem('MSAL_AUTHORITY', authority);
 				const msalInstance = new msal.PublicClientApplication({
 					auth: {
 						clientId: id,
+						...(authority ? { authority } : {})
 					},
 				});
 				msalInstance.loginRedirect({
@@ -27,12 +29,20 @@
 				});
 			};
 
+			const closeWindow = () => {
+				localStorage.removeItem('MSAL_CLIENT_Id');
+				localStorage.removeItem('MSAL_AUTHORITY')
+				window.close();
+			}
+
 			const loadToken = () => {
 				const id = localStorage.getItem('MSAL_CLIENT_Id');
+				const authority = localStorage.getItem('MSAL_AUTHORITY')
 				if (id) {
 					const msalInstance = new msal.PublicClientApplication({
 						auth: {
 							clientId: id,
+							...(authority ? { authority } : {})
 						},
 					});
 
@@ -50,16 +60,14 @@
 											result: true,
 											response: tokenResponse,
 										});
-										localStorage.removeItem('MSAL_CLIENT_Id');
-										window.close();
+										closeWindow();
 									})
 									.catch(tokenError => {
 										msalAuthChannel.postMessage({
 											result: false,
 											response: tokenError,
 										});
-										localStorage.removeItem('MSAL_CLIENT_Id');
-										window.close();
+										closeWindow();
 									});
 							}
 						})
@@ -68,8 +76,7 @@
 								result: false,
 								response: error,
 							});
-							localStorage.removeItem('MSAL_CLIENT_Id');
-							window.close();
+							closeWindow();
 						});
 				}
 			};
