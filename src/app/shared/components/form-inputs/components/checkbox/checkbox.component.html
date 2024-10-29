@@ -65,11 +65,11 @@
 				{{ input.config?.icon }}
 			</i>
 			<span
-				[ngbTooltip]="input?.config?.isWithTextTruncate ? (input['label'] | translate) : ''"
+				[ngbTooltip]="input?.config?.isWithTextTruncate ? (input.label | translate) : ''"
 				placement="top"
 				[ngClass]="[input?.config?.isWithTextTruncate ? 'text-truncate-one-line' : 'word-break']"
 			>
-				{{ input['label'] | translate }}
+				{{ input.label | translate }}
 			</span>
 		</label>
 	</div>
