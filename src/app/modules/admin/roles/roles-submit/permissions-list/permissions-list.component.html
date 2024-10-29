@@ -1,11 +1,11 @@
 <form [formGroup]="formGroup">
 	<div formArrayName="categories">
-		<span class="fs-16 text-headings font-weight-bold my-3"> {{ 'settings.roles.tabs' | translate }} </span>
+		<p class="text-heading my-4">{{ 'settings.roles.tabs' | translate }}</p>
 		<ul
 			ngbNav
 			#nav="ngbNav"
 			[(activeId)]="active"
-			class="nav d-flex flex-xl-nowrap gap-1 mt-2 p-0"
+			class="nav d-flex row-cols-1 row-cols-md-2 row-cols-xl-3 row-cols-xxl-4 row-gap-2 mx-n2 p-0"
 			[roles]="'tablist'"
 			[animation]="true"
 			[keyboard]="'changeWithArrows'"
@@ -13,75 +13,78 @@
 			<li
 				*ngFor="let category of categories().controls; let catIndex = index"
 				[ngbNavItem]="catIndex"
-				class="w-100"
+				class="px-2"
 			>
-				<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false" [withH100]="true">
+				<hyr-primary-card-wrapper
+					[showHeader]="false"
+					[withPadding]="false"
+					[withH100]="true"
+					[background]="catIndex === active ? ' bg-primary-100' : 'bg-white'"
+				>
 					<ng-template #itemTemplate>
 						<a
 							ngbNavLink
-							class="text-capitalize p-0 card-container m-0 heading-color border rounded w-100 h-100"
-							[ngClass]="{
-								border: !category.value.checked,
-								'border-primary': category.value.checked
-							}"
+							class="rounded-lg px-3 py-4"
+							[ngClass]="[
+								catIndex === active ? 'border-primary bg-primary-100' : 'border',
+								category.value.checked ? 'border-primary' : ''
+							]"
 						>
-							<div
-								class="d-flex flex-column justify-content-center align-items-center card-container py-4 text-center p-0"
-							>
-								<div class="icon-container d-flex align-items-center rounded">
-									<i id="icon" class="ri-key-fill p-3 rounded bg-light"></i>
-								</div>
-								<span class="my-2">{{ categoriesList?.[catIndex]?.label  | translate }}</span>
+							<div class="d-flex align-items-center">
+								<i
+									[class]="
+										'd-flex justify-content-center align-items-center icon-container rounded-lg fs-22 text-primary ' +
+										categoriesListIcons[catIndex]
+									"
+									[ngClass]="[catIndex === active ? 'bg-white ' : 'bg-primary-100']"
+								>
+								</i>
+								<span class="ml-3 fs-14 text-heading font-weight-bold">
+									{{ categoriesList?.[catIndex]?.label  | translate }}
+								</span>
 							</div>
 						</a>
 					</ng-template>
 				</hyr-primary-card-wrapper>
 				<ng-template ngbNavContent>
 					<div [formGroupName]="catIndex">
-						<span class="fs-16 text-headings font-weight-bold mt-3">
-							{{ 'settings.roles.tabs_content' | translate }}
-						</span>
-						<div formArrayName="groups" *ngIf="permissionGroups" class="row mt-2">
+						<div formArrayName="groups" *ngIf="permissionGroups" class="row row-gap-2 mt-2">
 							<div
 								*ngFor="let group of permissionGroups(catIndex).controls; index as groupIndex"
-								class="col-12"
+								class="w-100 pb-3 mx-3 border-bottom"
 							>
-								<div class="my-2">
-									<hyr-primary-card-wrapper [showHeader]="false" background="bg-primary-100">
-										<ng-template #itemTemplate>
-											<div class="fs-16 text-headings mb-3">
-												{{ 'settings.roles.' + group.get('key')?.value | translate }}
-											</div>
-											<div class="d-flex flex-wrap row-gap-3 no-gutters mx-n3">
-												<div
-													*ngFor="
-														let permission of groupPermissions(
-															catIndex,
-															group.get('key')?.value
-														).controls;
-														index as perIndex
-													"
-													class="px-3"
-												>
-													<hyr-form-input
-														controlName="checked"
-														class="text-capitalize text-headings font-weight-bold"
-														[input]="
-															getPermissionGroupControl(
-																permission.get('permission')?.value
-															)
-														"
-														fGroupName="permission"
-														[form]="getGroupItem(catIndex, groupIndex, perIndex)"
-														(checkboxUpdated)="
-															checkboxUpdated(categories().controls[catIndex])
-														"
-													>
-													</hyr-form-input>
-												</div>
-											</div>
-										</ng-template>
-									</hyr-primary-card-wrapper>
+								<hyr-primary-card-wrapper
+									[withPadding]="false"
+									[showHeader]="false"
+									background="bg-primary-100"
+								>
+									<ng-template #itemTemplate>
+										<div class="p-3 fs-14 text-heading font-weight-bold">
+											{{ 'settings.roles.' + group.get('key')?.value | translate }}
+										</div>
+									</ng-template>
+								</hyr-primary-card-wrapper>
+								<div
+									class="d-flex flex-wrap row-cols-1 row-cols-md-2 row-cols-xxl-3 row-cols-xxxl-4 row-gap-3 no-gutters mt-3 mx-n3"
+								>
+									<div
+										*ngFor="
+											let permission of groupPermissions(catIndex, group.get('key')?.value)
+												.controls;
+											index as perIndex
+										"
+										class="px-3"
+									>
+										<hyr-form-input
+											controlName="checked"
+											class="text-capitalize text-headings font-weight-bold"
+											[input]="getPermissionGroupControl(permission.get('permission')?.value)"
+											fGroupName="permission"
+											[form]="getGroupItem(catIndex, groupIndex, perIndex)"
+											(checkboxUpdated)="checkboxUpdated(categories().controls[catIndex])"
+										>
+										</hyr-form-input>
+									</div>
 								</div>
 							</div>
 						</div>
