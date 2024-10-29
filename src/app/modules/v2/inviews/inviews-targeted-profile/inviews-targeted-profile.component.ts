@@ -4,10 +4,16 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
-import { INPUT_BUILDER_TYPES, WILD_SLIDER } from '@shared/constants/inputs';
-import { CULTURE_FITS, INVIEWS_LEVEL } from '@shared/constants/inviews';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { CULTURE_FITS, INVIEWS_LEVEL, PROFESSIONALS_INVIEWS_TYPE } from '@shared/constants/inviews';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
-import { BigFiveMapper, InviewsTargetedProfileGetModel, calculationResult } from '@shared/models/inviews.model';
+import {
+	InviewsTargetedProfileGetModel,
+	InviewsType,
+	PostDescription,
+	calculationResult,
+} from '@shared/models/inviews.model';
+import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
@@ -21,59 +27,31 @@ import { InviewsService } from '@v2/inviews/services/inviews.service';
 export class InviewsTargetedProfileComponent implements OnInit {
 	formGroup = new FormGroup({});
 	inviewsId = '';
+	keyReference = 0;
 	jobTitle: DynamicInput = {
 		key: 'name',
 		label: 'inviews.targeted_profile_name',
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 		validations: { exists: true },
 	};
-	taregetedProfiles: DynamicInput[] = [
-		{
-			key: 'agreeableness',
-			label: '',
-			type: WILD_SLIDER,
-			config: {
-				hideTopLabel: true,
-			},
-		},
-		{
-			key: 'conscientiousness',
-			label: '',
-			type: WILD_SLIDER,
-			config: {
-				hideTopLabel: true,
-			},
-		},
-		{
-			key: 'extroversion',
-			label: '',
-			type: WILD_SLIDER,
-			config: {
-				hideTopLabel: true,
-			},
-		},
-		{
-			key: 'neuroticism',
-			label: '',
-			type: WILD_SLIDER,
-			config: {
-				hideTopLabel: true,
-			},
-		},
-		{
-			key: 'openness',
-			label: '',
-			type: WILD_SLIDER,
-			config: {
-				hideTopLabel: true,
-			},
-		},
-	];
+	PROFESSIONAL_INVIEWS_TYPE = PROFESSIONALS_INVIEWS_TYPE;
+	inviewsType: DynamicInput = {
+		key: 'type',
+		label: 'inviews.inviews_type',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		validations: { exists: true },
+		options: [],
+	};
+
 	CULTURE_FITS = CULTURE_FITS;
-	bigFive: BigFiveMapper | undefined;
 	calculation!: calculationResult;
 	INVIEWS_LEVEL = INVIEWS_LEVEL;
 	inviewsLoaded = false;
+	inviewsTypes: InviewsType[] = [];
+	currentLanguage = '';
+	postDescriptions: PostDescription[] = [];
+	selectedInviewsType!: InviewsType;
+
 	constructor(
 		public translateService: TranslateService,
 		public activeModal: NgbActiveModal,
@@ -84,49 +62,80 @@ export class InviewsTargetedProfileComponent implements OnInit {
 		private toastService: ToastService,
 		private translationService: TranslateService,
 		private router: Router,
+		private getFieldTranslation: getFieldTranslationPipe,
 	) {
 		this.inviewsId = this.activatedRoute.snapshot?.paramMap?.get('id') || '';
 	}
 
 	ngOnInit(): void {
-		this.loadWebsiteSettings();
+		this.currentLanguage = this.currentUserService.getCurrentLanguage();
+		this.loadInviewsTypes();
+		this.loadInviewsData();
+	}
+
+	loadInviewsData(): void {
 		if (this.inviewsId) {
 			this.inviewsService
 				.getOneTargetedProfile({ inviewsJobId: this.inviewsId })
 				.subscribe((targetProfile: InviewsTargetedProfileGetModel) => {
 					this.formGroup.patchValue(targetProfile, { emitEvent: true });
+					this.loadDataFromSelectedInviewsType({ selectedInviewsTypeId: targetProfile._id });
 				});
 		}
 	}
 
-	loadWebsiteSettings(): void {
-		const websiteSettings = this.websiteSettingsService.getWebsiteSettings();
-		if (websiteSettings?.inviews_settings?.required_fields?.api_link) {
-			this.loadInviewsBigFiveMapping(websiteSettings.inviews_settings.required_fields.api_link);
-		}
+	loadDataFromSelectedInviewsType({ selectedInviewsTypeId }: { selectedInviewsTypeId: string }): void {
+		this.selectedInviewsType = this.inviewsTypes.find(
+			inviewsType => inviewsType._id === selectedInviewsTypeId,
+		) as InviewsType;
+
+		this.inviewsService
+			.getDescriptionFromInviewsType({ type: this.selectedInviewsType.key, language: this.currentLanguage })
+			.subscribe(postDescriptions => {
+				this.postDescriptions = postDescriptions;
+			});
+	}
+
+	loadInviewsTypes(): void {
+		this.inviewsService.getInviewsTypes().subscribe(data => {
+			this.inviewsTypes = data.docs;
+			this.inviewsType.options = this.inviewsTypes.map(doc => {
+				return { _id: doc._id, option: this.getFieldTranslation.transform(doc) };
+			});
+			this.keyReference = Math.random();
+			if (!this.inviewsId) {
+				this.initializeInviewsProfileType();
+			}
+		});
+	}
+
+	initializeInviewsProfileType(): void {
+		this.selectedInviewsType = this.inviewsTypes.find(
+			inviewsType => inviewsType.key === PROFESSIONALS_INVIEWS_TYPE,
+		) as InviewsType;
+		const professionalTypeId = this.selectedInviewsType._id;
+
+		this.formGroup.patchValue({ type: professionalTypeId });
+		this.loadDataFromSelectedInviewsType({ selectedInviewsTypeId: professionalTypeId as string });
 	}
 
 	get values() {
 		return this.formGroup.value;
 	}
 
-	loadInviewsBigFiveMapping(apiLink: string): void {
-		this.inviewsService.getBigFiveMapping(apiLink).subscribe(data => {
-			this.bigFive = data;
-			this.calculateCultureFitsOnChange();
-		});
-	}
-
 	calculateCultureFitsOnChange(): void {
-		if (this.bigFive) {
-			this.calculation = this.inviewsService.calculateCultureFits(
-				this.values.agreeableness,
-				this.values.conscientiousness,
-				this.values.neuroticism,
-				this.values.extroversion,
-				this.values.openness,
-				this.bigFive,
-			);
+		if (this.postDescriptions) {
+			if (this.selectedInviewsType.key === PROFESSIONALS_INVIEWS_TYPE) {
+				const { agreeableness, conscientiousness, neuroticism, extroversion, openness } = this.values;
+				this.calculation = this.inviewsService.calculateCultureFits({
+					agreeableness,
+					conscientiousness,
+					neuroticism,
+					extroversion,
+					openness,
+					postDescriptions: this.postDescriptions,
+				});
+			}
 		}
 	}
 

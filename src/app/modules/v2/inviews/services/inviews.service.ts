@@ -16,8 +16,10 @@ import {
 	InviewsTargetedProfile,
 	InviewsTargetedProfileGetModel,
 	InviewsTargetedProfiles,
+	InviewsTypes,
 	InvitationBody,
 	InvitationResponse,
+	PostDescription,
 	TargetProfile,
 } from '@shared/models/inviews.model';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -138,6 +140,23 @@ export class InviewsService {
 		);
 	}
 
+	getInviewsTypes(): Observable<InviewsTypes> {
+		return this.http.get<InviewsTypes>(apiPaths.integrations.inviews.getInviewsTypes);
+	}
+
+	getDescriptionFromInviewsType({
+		type,
+		language,
+	}: {
+		type: string;
+		language: string;
+	}): Observable<PostDescription[]> {
+		return this.http.get<PostDescription[]>(
+			apiPaths.integrations.inviews.getDescriptionFromInviewsType.replace('{type}', type),
+			{ params: { language } },
+		);
+	}
+
 	cultureFitLevel(value: number): string {
 		return value <= 40 ? INVIEWS_LEVEL.LOW : INVIEWS_LEVEL.HIGH;
 	}
@@ -166,135 +185,104 @@ export class InviewsService {
 			90: [0, 1],
 			100: [1, 1],
 		};
+
 		const [evenResult, oddResult] = lookup[Math.floor(value / 10) * 10];
 		return value % 2 === 0 ? evenResult : oddResult;
 	}
 
-	private getLevels(
-		agreeableness: number,
-		conscientiousness: number,
-		extroversion: number,
-		neuroticism: number,
-		openness: number,
-		_levels: BigFiveMapper,
-	): TargetProfile {
-		/* eslint-disable */
-		const {
-			extroversion_low_min,
-			extroversion_low_max,
-			extroversion_Mid_min,
-			extroversion_Mid_max,
-			openness_low_min,
-			openness_low_max,
-			openness_Mid_min,
-			openness_Mid_max,
-			agreeableness_low_min,
-			agreeableness_low_max,
-			agreeableness_Mid_min,
-			agreeableness_Mid_max,
-			conscientiousness_low_min,
-			conscientiousness_low_max,
-			conscientiousness_Mid_min,
-			conscientiousness_Mid_max,
-			neuroticism_low_min,
-			neuroticism_low_max,
-			neuroticism_Mid_min,
-			neuroticism_Mid_max,
-		} = _levels;
-		/* eslint-disable */
-		return {
-			extroversion: this.levelComparison(
-				extroversion,
-				extroversion_low_min,
-				extroversion_low_max,
-				extroversion_Mid_min,
-				extroversion_Mid_max,
-			),
-			openness: this.levelComparison(
-				openness,
-				openness_low_min,
-				openness_low_max,
-				openness_Mid_min,
-				openness_Mid_max,
-			),
-			agreeableness: this.levelComparison(
-				agreeableness,
-				agreeableness_low_min,
-				agreeableness_low_max,
-				agreeableness_Mid_min,
-				agreeableness_Mid_max,
-			),
-			conscientiousness: this.levelComparison(
-				conscientiousness,
-				conscientiousness_low_min,
-				conscientiousness_low_max,
-				conscientiousness_Mid_min,
-				conscientiousness_Mid_max,
-			),
-			neuroticism: this.levelComparison(
-				neuroticism,
-				neuroticism_low_min,
-				neuroticism_low_max,
-				neuroticism_Mid_min,
-				neuroticism_Mid_max,
-			),
-		};
+	private getLevels(data: TargetProfile): { [key: string]: string } {
+		const personalityTargets: { [key: string]: string } = {};
+
+		(data.postDescriptions as PostDescription[]).forEach(level => {
+			const { level_1, level_2, level_3 } = level.percentages_for_level;
+			personalityTargets[level.key] = this.levelComparison({
+				value: (data?.[level.key] as number) || 0,
+				level_1,
+				level_2,
+				level_3,
+			});
+		});
+		return personalityTargets;
 	}
 
-	calculateCultureFits(
-		agreeableness: number,
-		conscientiousness: number,
-		neuroticism: number,
-		extroversion: number,
-		openness: number,
-		levels: BigFiveMapper,
-	) {
+	calculateCultureFits({
+		agreeableness,
+		conscientiousness,
+		neuroticism,
+		extroversion,
+		openness,
+		postDescriptions,
+	}: {
+		agreeableness: number;
+		conscientiousness: number;
+		neuroticism: number;
+		extroversion: number;
+		openness: number;
+		postDescriptions: PostDescription[];
+	}) {
 		agreeableness = Number(agreeableness);
 		conscientiousness = Number(conscientiousness);
 		neuroticism = Number(neuroticism);
 		extroversion = Number(extroversion);
 		openness = Number(openness);
-		if (agreeableness < 1) agreeableness = agreeableness * 100;
-		if (conscientiousness < 1) conscientiousness = conscientiousness * 100;
-		if (extroversion < 1) extroversion = extroversion * 100;
-		if (openness < 1) openness = openness * 100;
-		if (neuroticism < 1) neuroticism = neuroticism * 100;
-		let _levels = this.getLevels(agreeableness, conscientiousness, extroversion, neuroticism, openness, levels);
+		if (agreeableness < 1) {
+			agreeableness = agreeableness * 100;
+		}
+		if (conscientiousness < 1) {
+			conscientiousness = conscientiousness * 100;
+		}
+		if (extroversion < 1) {
+			extroversion = extroversion * 100;
+		}
+		if (openness < 1) {
+			openness = openness * 100;
+		}
+		if (neuroticism < 1) {
+			neuroticism = neuroticism * 100;
+		}
+		const levels = this.getLevels({
+			agreeableness,
+			conscientiousness,
+			neuroticism,
+			extroversion,
+			openness,
+			postDescriptions,
+		});
 		const calculate = () => {
-			let sum = Object.values({
+			const sum = Object.values({
 				agreeableness,
 				conscientiousness,
 				extroversion,
 				openness,
 			}).reduce((totalValue: number, currentValue: number) => totalValue + currentValue, 0);
-			let obj: any = {
-				..._levels,
+			const obj: any = {
+				...levels,
 				team_orientation:
-					_levels.extroversion === INVIEWS_LEVEL.HIGH
+					levels.extroversion === INVIEWS_LEVEL.HIGH
 						? this.randomHigh(extroversion, sum)
 						: this.randomLow(extroversion, sum),
 				stability:
-					_levels.openness === INVIEWS_LEVEL.MID || _levels.openness === INVIEWS_LEVEL.LOW
+					levels.openness === INVIEWS_LEVEL.MID || levels.openness === INVIEWS_LEVEL.LOW
 						? this.randomHigh(openness, sum)
 						: this.randomLow(openness, sum),
 				supportiveness:
-					_levels.agreeableness === INVIEWS_LEVEL.HIGH
+					levels.agreeableness === INVIEWS_LEVEL.HIGH
 						? this.randomHigh(agreeableness, sum)
 						: this.randomLow(agreeableness, sum),
 				innovation:
-					_levels.openness === INVIEWS_LEVEL.HIGH
+					levels.openness === INVIEWS_LEVEL.HIGH
 						? this.randomHigh(openness, sum)
 						: this.randomLow(openness, sum),
 				competition:
-					_levels.agreeableness === INVIEWS_LEVEL.MID || _levels.agreeableness === INVIEWS_LEVEL.LOW
+					levels.agreeableness === INVIEWS_LEVEL.MID || levels.agreeableness === INVIEWS_LEVEL.LOW
 						? this.randomHigh(agreeableness, sum)
 						: this.randomLow(agreeableness, sum),
 				attention_for_detail:
-					_levels.conscientiousness === INVIEWS_LEVEL.HIGH
+					levels.conscientiousness === INVIEWS_LEVEL.HIGH
 						? this.randomHigh(conscientiousness, sum)
 						: this.randomLow(conscientiousness, sum),
 				outcome_orientation:
-					_levels.conscientiousness === INVIEWS_LEVEL.HIGH
+					levels.conscientiousness === INVIEWS_LEVEL.HIGH
 						? this.randomHigh(conscientiousness, sum)
 						: this.randomLow(conscientiousness, sum),
 			};
@@ -303,13 +291,25 @@ export class InviewsService {
 		return calculate();
 	}
 
-	levelComparison(value: number, lowMin: number, lowMax: number, midMin: number, midMax: number): string {
-		if ((Number(value) > Number(lowMin) && Number(value) <= Number(lowMax)) || Number(value) === 0) {
+	levelComparison({
+		value,
+		level_1,
+		level_2,
+		level_3,
+	}: {
+		value: number;
+		level_1: number;
+		level_2: number;
+		level_3: number;
+	}): string {
+		if ((Number(value) >= 0 && Number(value) <= Number(level_1)) || Number(value) === 0) {
 			return INVIEWS_LEVEL.LOW;
-		} else if (Number(value) > Number(midMin) && Number(value) <= Number(midMax)) {
+		} else if (Number(value) > Number(level_1) && Number(value) <= Number(level_2)) {
 			return INVIEWS_LEVEL.MID;
+		} else if (Number(value) > Number(level_2) && Number(value) <= Number(level_3)) {
+			return INVIEWS_LEVEL.HIGH;
 		}
-		return INVIEWS_LEVEL.HIGH;
+		return INVIEWS_LEVEL.VERY_HIGH;
 	}
 
 	checkSubscription(subscription: InviewsSubscription): boolean {

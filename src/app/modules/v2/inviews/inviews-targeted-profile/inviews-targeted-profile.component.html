@@ -11,9 +11,16 @@
 	<ng-template #itemTemplate>
 		<div class="p-4 row">
 			<hyr-dynamic-input-painter
-				class="col-md-4"
+				class="col-md-6"
 				[inputData]="jobTitle"
 				[formGroup]="formGroup"
+			></hyr-dynamic-input-painter>
+			<hyr-dynamic-input-painter
+				class="col-md-6"
+				[inputData]="inviewsType"
+				[formGroup]="formGroup"
+				[keyReference]="keyReference"
+				(dropDownChanged)="loadDataFromSelectedInviewsType({ selectedInviewsTypeId: $event.event.id })"
 			></hyr-dynamic-input-painter>
 		</div>
 		<div class="p-3 border-top text-left">
@@ -24,15 +31,15 @@
 			<div class="fs-14 ml-2">{{ 'inviews.you_are_looking_for' | translate }}</div>
 			<div class="mt-3 pb-3 d-flex justify-content-between flex-wrap">
 				<hyr-inviews-slider-card
-					*ngFor="let targetProfile of taregetedProfiles"
+					*ngFor="let postDescription of postDescriptions"
 					[formGroup]="formGroup"
-					[input]="targetProfile"
-					[level]="calculation?.[targetProfile.key] || INVIEWS_LEVEL.MID"
+					[postDescription]="postDescription"
+					[level]="calculation?.[postDescription.key] || INVIEWS_LEVEL.MID"
 					class="col-md-12 col-lg-6 p-2"
 					(valueChanged)="calculateCultureFitsOnChange()"
 				></hyr-inviews-slider-card>
 			</div>
-			<div class="mt-5 pb-3 w-100">
+			<div *ngIf="selectedInviewsType.key === PROFESSIONAL_INVIEWS_TYPE" class="mt-5 pb-3 w-100">
 				<div class="w-100 fs-16 text-heading text-center font-weight-bolder mb-3">
 					{{ 'inviews.based_on_your_target' | translate }}
 				</div>

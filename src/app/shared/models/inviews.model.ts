@@ -8,7 +8,6 @@ export interface InviewsJob {
 	sector: string;
 	interview_lang: string;
 	target_profile: TargetProfile;
-	culture_fit: CultureFit;
 }
 
 export interface InviewsJobForm extends TargetProfile, CultureFit {
@@ -46,11 +45,7 @@ export interface InviewsStatusResponse {
 }
 
 export interface TargetProfile {
-	agreeableness: number | string;
-	conscientiousness: number | string;
-	extroversion: number | string;
-	neuroticism: number | string;
-	openness: number | string;
+	[key: string]: number | string | PostDescription[];
 }
 
 export interface InvitationResponse {
@@ -164,6 +159,56 @@ export interface inviewsInvitationStatus {
 export interface InviewsJobDetails {
 	name: string;
 }
+export interface InviewsTypes {
+	docs: InviewsType[];
+	totalDocs: number;
+	limit: number;
+	totalPages: number;
+	page: number;
+	pagingCounter: number;
+	hasPrevPage: boolean;
+	hasNextPage: boolean;
+	prevPage: any;
+	nextPage: any;
+}
+
+export interface InviewsType {
+	preferences: Preferences;
+	_id: string;
+	name: string;
+	__v: number;
+	created_at: string;
+	items: string[];
+	key: string;
+	translations: Translation;
+	updated_at: string;
+}
+
+export interface PostDescription {
+	levels: Levels;
+	percentages_for_level: PercentageForLevels;
+	key: string;
+	name: string;
+	value: number;
+}
+
+export interface Levels {
+	level_1: string;
+	level_2: string;
+	level_3: string;
+	level_4: string;
+}
+export interface PercentageForLevels {
+	level_1: number;
+	level_2: number;
+	level_3: number;
+	level_4: number;
+}
+
+export interface Preferences {
+	test_pass_percentage: boolean;
+	weight: boolean;
+}
 
 export interface InviewsTargetedProfiles {
 	_id: string;
@@ -177,6 +222,7 @@ export interface InviewsTargetedProfileGetModel extends InviewsTargetedProfile {
 	_id: string;
 	deleted: boolean;
 	created_at?: string;
+	type: string;
 }
 export interface InviewsTargetedProfile {
 	name: string;

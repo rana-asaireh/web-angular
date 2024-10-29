@@ -1,6 +1,6 @@
 <div *ngIf="input" class="h-100 p-4 d-flex flex-column border rounded">
-	<span class="fs-16 text-dark font-weight-bolder">{{ 'inviews.' + input.key + '.' + input.key | translate }}</span>
-	<span class="fs-14 d-block mt-2">{{ 'inviews.' + input.key + '.' + level | translate }}</span>
+	<span class="fs-16 text-dark font-weight-bolder">{{ postDescription.name }}</span>
+	<span class="fs-14 d-block mt-2">{{ postDescription.levels[level] }}</span>
 	<hyr-dynamic-input-painter
 		[inputData]="input"
 		[formGroup]="formGroup"
