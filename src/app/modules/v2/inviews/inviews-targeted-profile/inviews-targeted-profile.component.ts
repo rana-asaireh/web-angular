@@ -9,9 +9,9 @@ import { CULTURE_FITS, INVIEWS_LEVEL, PROFESSIONALS_INVIEWS_TYPE } from '@shared
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import {
 	InviewsTargetedProfileGetModel,
+	InviewsTargetedProfileItems,
 	InviewsType,
 	PostDescription,
-	calculationResult,
 } from '@shared/models/inviews.model';
 import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -36,7 +36,7 @@ export class InviewsTargetedProfileComponent implements OnInit {
 	};
 	PROFESSIONAL_INVIEWS_TYPE = PROFESSIONALS_INVIEWS_TYPE;
 	inviewsType: DynamicInput = {
-		key: 'type',
+		key: 'target_profile_type',
 		label: 'inviews.inviews_type',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		validations: { exists: true },
@@ -44,7 +44,7 @@ export class InviewsTargetedProfileComponent implements OnInit {
 	};
 
 	CULTURE_FITS = CULTURE_FITS;
-	calculation!: calculationResult;
+	calculation!: { [key: string]: string | INVIEWS_LEVEL };
 	INVIEWS_LEVEL = INVIEWS_LEVEL;
 	inviewsLoaded = false;
 	inviewsTypes: InviewsType[] = [];
@@ -93,6 +93,9 @@ export class InviewsTargetedProfileComponent implements OnInit {
 			.getDescriptionFromInviewsType({ type: this.selectedInviewsType.key, language: this.currentLanguage })
 			.subscribe(postDescriptions => {
 				this.postDescriptions = postDescriptions;
+				setTimeout(() => {
+					this.calculateCultureFitsOnChange();
+				});
 			});
 	}
 
@@ -135,8 +138,32 @@ export class InviewsTargetedProfileComponent implements OnInit {
 					openness,
 					postDescriptions: this.postDescriptions,
 				});
+			} else {
+				this.calculation = this.inviewsService.getInviewsLevels({
+					values: this.fillInviewsValues(),
+					postDescriptions: this.postDescriptions,
+				});
 			}
 		}
+	}
+
+	fillInviewsValues(): { [key: string]: number } {
+		const inviewsValuesObject: { [key: string]: number } = {};
+		this.postDescriptions.forEach(postDescription => {
+			inviewsValuesObject[postDescription.key] = this.values[postDescription.key];
+		});
+		return inviewsValuesObject;
+	}
+
+	fillInviewsValuesForSubmittion(): InviewsTargetedProfileItems {
+		const inviewsValues: InviewsTargetedProfileItems = {};
+		this.postDescriptions.forEach(postDescription => {
+			inviewsValues[postDescription.key] = {
+				value: this.values[postDescription.key],
+				weight: this.values?.[postDescription.key + 'Weight'],
+			};
+		});
+		return inviewsValues;
 	}
 
 	submit(): void {
@@ -145,11 +172,8 @@ export class InviewsTargetedProfileComponent implements OnInit {
 			const formData = this.formGroup.value;
 			const body = {
 				name: formData.name,
-				agreeableness: +formData.agreeableness,
-				conscientiousness: +formData.conscientiousness,
-				extroversion: +formData.extroversion,
-				neuroticism: +formData.neuroticism,
-				openness: +formData.openness,
+				items: this.fillInviewsValuesForSubmittion(),
+				target_profile_type: this.selectedInviewsType.key,
 			};
 			this.inviewsId
 				? this.inviewsService.updateTargetedProfile({ id: this.inviewsId, body }).subscribe(() => {

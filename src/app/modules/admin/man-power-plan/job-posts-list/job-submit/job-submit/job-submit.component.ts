@@ -46,7 +46,7 @@ import { LocalStorageService } from '@shared/services/local-storage/local-storag
 import {
 	InviewsJob,
 	InviewsSubscription,
-	InviewsTargetedProfileGetModel,
+	InviewsTargetedProfile,
 	SelectedInviewsData,
 } from '@shared/models/inviews.model';
 import { InviewsService } from '@v2/inviews/services/inviews.service';
@@ -435,7 +435,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 		const inviewsJobsCreation: InviewsJob[] = inviewsStages.map(stage => {
 			const tagetedProfile = this.selectedInviewsData?.[
 				`inviews_target_profile${stage}`
-			] as InviewsTargetedProfileGetModel;
+			] as InviewsTargetedProfile;
 			return {
 				...(!!!this.isCopy && { _id: this.selectedInviewsData?.[`inviews${stage}`] as string }),
 				title: formData.title,
@@ -443,13 +443,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 				city: this.selectedInviewsData.city,
 				sector: this.selectedInviewsData.sector,
 				interview_lang: formData?.[`inviews_language${stage}`],
-				target_profile: {
-					agreeableness: +tagetedProfile.agreeableness / 100,
-					conscientiousness: +tagetedProfile.conscientiousness / 100,
-					extroversion: +tagetedProfile.extroversion / 100,
-					neuroticism: +tagetedProfile.neuroticism / 100,
-					openness: +tagetedProfile.openness / 100,
-				},
+				target_profile: tagetedProfile.items,
 			};
 		});
 		if (inviewsJobsCreation.length) {

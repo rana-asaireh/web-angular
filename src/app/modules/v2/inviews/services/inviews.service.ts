@@ -190,13 +190,34 @@ export class InviewsService {
 		return value % 2 === 0 ? evenResult : oddResult;
 	}
 
-	private getLevels(data: TargetProfile): { [key: string]: string } {
+	getLevels(data: TargetProfile): { [key: string]: string } {
 		const personalityTargets: { [key: string]: string } = {};
 
 		(data.postDescriptions as PostDescription[]).forEach(level => {
 			const { level_1, level_2, level_3 } = level.percentages_for_level;
 			personalityTargets[level.key] = this.levelComparison({
 				value: (data?.[level.key] as number) || 0,
+				level_1,
+				level_2,
+				level_3,
+			});
+		});
+		return personalityTargets;
+	}
+
+	getInviewsLevels({
+		values,
+		postDescriptions,
+	}: {
+		values: { [key: string]: number };
+		postDescriptions: PostDescription[];
+	}): { [key: string]: string } {
+		const personalityTargets: { [key: string]: string } = {};
+
+		postDescriptions.forEach(level => {
+			const { level_1, level_2, level_3 } = level.percentages_for_level;
+			personalityTargets[level.key] = this.levelComparison({
+				value: (values?.[level.key] as number) || 0,
 				level_1,
 				level_2,
 				level_3,

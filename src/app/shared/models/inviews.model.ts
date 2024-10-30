@@ -7,7 +7,7 @@ export interface InviewsJob {
 	city: string;
 	sector: string;
 	interview_lang: string;
-	target_profile: TargetProfile;
+	target_profile: InviewsTargetedProfileItems | undefined;
 }
 
 export interface InviewsJobForm extends TargetProfile, CultureFit {
@@ -222,15 +222,15 @@ export interface InviewsTargetedProfileGetModel extends InviewsTargetedProfile {
 	_id: string;
 	deleted: boolean;
 	created_at?: string;
-	type: string;
 }
 export interface InviewsTargetedProfile {
 	name: string;
-	agreeableness: number;
-	conscientiousness: number;
-	extroversion: number;
-	neuroticism: number;
-	openness: number;
+	target_profile_type: string;
+	items?: InviewsTargetedProfileItems;
+}
+
+export interface InviewsTargetedProfileItems {
+	[key: string]: { value: number; weight?: number };
 }
 
 export interface SelectedInviewsData {
