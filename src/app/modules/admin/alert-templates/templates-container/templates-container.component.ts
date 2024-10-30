@@ -185,6 +185,7 @@ export class TemplatesContainerComponent implements OnInit, OnDestroy {
 				notification_enabled: alertTemplateData.notification_enabled,
 				notification_title: alertTemplateData.notification_title,
 				notification_content: alertTemplateData.notification_content,
+				notification_translations: alertTemplateData.notification_translations,
 			};
 		}
 		if (!request._id) {
