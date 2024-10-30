@@ -319,8 +319,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 
 			if (
 				this.checkActionVisible(STAGE_ACTIONS.INTERVIEW, this.application.current_stage) ||
-				(this.stageToView?.actions?.find((act: StageAction) => act.name === STAGE_ACTIONS.INTERVIEW) &&
-					!this.isLoadingActiveInterview)
+				this.stageToView?.actions?.find((act: StageAction) => act.name === STAGE_ACTIONS.INTERVIEW)
 			) {
 				this.isInterviewActionVisible = true;
 				this.getInterviewSlotDetails();
@@ -1001,12 +1000,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 							classname: 'bg-success text-light',
 						},
 					);
-					this.refreshApplicant.emit();
 					this.interviewActionFromEditMode = false;
-					this.loadActiveInterviewAndEvaluationResults(
-						this.application._id,
-						this.application.current_stage.stage._id,
-					);
 					this.inviteBtnDisabled = false;
 				},
 				() => (this.inviteBtnDisabled = false),
