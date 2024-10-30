@@ -9,7 +9,12 @@ import { DashboardV2Service } from '@v2/dashboard-v2/dashboard-v2.service';
 import { apiPaths } from '@shared/api-paths';
 import { DASHBOARD_JOB_STATUS } from '@shared/constants/jobs';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
-import { getPaginationInitials } from '@shared/constants/general';
+import {
+	getPaginationInitials,
+	JOB_SOURCING,
+	PROFILE_SOCIAL_MEDIA,
+	JOB_SOURCING_ICONS,
+} from '@shared/constants/general';
 import { objectWithoutNullableDataV2 } from '@shared/utilities/object';
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { yearMonthDay } from '@shared/utilities/dates';
@@ -43,6 +48,10 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 	allData: any;
 	currentLang = this.currentUserService.getCurrentLanguage().toUpperCase();
 	STAGE_ORDER = STAGE_ORDER;
+	JOB_SOURCING = JOB_SOURCING;
+	PROFILE_SOCIAL_MEDIA = PROFILE_SOCIAL_MEDIA;
+	JOB_SOURCING_ICONS = JOB_SOURCING_ICONS;
+
 	Object = Object;
 	apiPaths = apiPaths;
 	jobDetails!: { description: string; total: number; icon: string; status: string }[];
@@ -990,6 +999,21 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 			this.orgStructureLevelSchemas[index]?.answer?.length &&
 			!this.orgStructureLevelSchemas[index + 1]?.answer?.length
 		);
+	}
+	/**
+	 * This method takes a `source` string, and uses it as a key
+	 * to look up values in the `JOB_SOURCING_ICONS` object. It returns an object containing
+	 * the icon and background color associated with the specified source.
+	 *
+	 * @param source - The source used to determine the icon and background color.
+	 * @returns object containing the `icon` and `backgroundColor`
+	 * properties based on the provided source, or default values if the source is undefined.
+	 */
+	getIconAndBackground(source: string): { icon: string; backgroundColor: string } {
+		const key = source.toUpperCase() as keyof typeof JOB_SOURCING_ICONS;
+		const icon = JOB_SOURCING_ICONS[key]?.icon;
+		const backgroundColor = JOB_SOURCING_ICONS[key]?.backgroundColor || 'bg-primary-100';
+		return { icon, backgroundColor };
 	}
 
 	ngOnDestroy() {

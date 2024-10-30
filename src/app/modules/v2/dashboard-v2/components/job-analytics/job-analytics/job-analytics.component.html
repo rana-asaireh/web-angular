@@ -671,6 +671,50 @@
 			</div>
 		</div>
 	</ng-container>
+
+	<!-- JOB SOURCING SUMMARY -->
+	<ng-container *ngIf="userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_JOB_SOURCING_CHANNELS]">
+		<h5 class="text-primary my-0 text-uppercase">{{ 'dashboard.job_sourcing_summary' | translate }}</h5>
+		<div class="no-gutters row-gap-2 flex-wrap mx-n2">
+			<div class="d-flex flex-wrap row-gap-2 row-col-3 mx-n2">
+				<div
+					class="col-12"
+					[ngClass]="[
+						last && index % 3 === 1 && index % 3 !== 0
+							? 'col-lg-8'
+							: last && index % 3 === 0 && index % 3 !== 1
+							? 'col-lg-12'
+							: 'col-lg-4'
+					]"
+					*ngFor="
+						let sourceChannel of allData?.job_sourcing_channels?.docs;
+						let last = last;
+						let index = index
+					"
+				>
+					<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false" [withH100]="true">
+						<ng-template #itemTemplate>
+							<div class="px-4">
+								<hyr-info-with-icon
+									class="col-12 col-md-6"
+									[info]="{
+										icon: getIconAndBackground(sourceChannel.source).icon,
+										description: sourceChannel?.source,
+										count: sourceChannel?.count,
+										backgroundClass: getIconAndBackground(sourceChannel.source).backgroundColor,
+										textColor: 'text-light',
+										sectionName: 'jobSourcing'
+									}"
+								></hyr-info-with-icon>
+							</div>
+						</ng-template>
+					</hyr-primary-card-wrapper>
+				</div>
+			</div>
+		</div>
+	</ng-container>
+	<!-- END JOB SOURCING SUMMARY -->
+
 	<ng-container *ngIf="userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_APPLICANTS_ANALYSIS]">
 		<h5 class="text-primary my-0 text-uppercase">{{ 'dashboard.applicants_analysis' | translate }}</h5>
 		<div class="d-flex no-gutters row-gap-2 flex-wrap mx-n2">

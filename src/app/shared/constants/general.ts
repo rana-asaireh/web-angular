@@ -293,6 +293,13 @@ export const PROFILE_SOCIAL_MEDIA = {
 	SKYPE: { key: 'skype_id', icon: 'icomoon-skype' },
 };
 
+export const JOB_SOURCING_ICONS = {
+	FACEBOOK: { key: 'facebook', icon: 'ri-facebook-fill', backgroundColor: 'bg-facebook' },
+	EMAIL: { key: 'email', icon: 'ri-linkedin-fill', backgroundColor: 'bg-linkedin' },
+	TWITTER: { key: 'twitter', icon: 'ri-twitter-x-fill', backgroundColor: 'bg-twitter' },
+	WHATSAPP: { key: 'whatsapp', icon: 'ri-whatsapp-fill', backgroundColor: 'bg-whatsapp' },
+};
+
 export const LAZY_LOADING_SECTION = 'lazy-loading-section';
 export type breakPoints = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'xxl';
 export const NOT_AVAILABLE = 'N/A';
@@ -320,6 +327,7 @@ export const FIELD_CUSTOMIZATION_TYPES: {
 };
 
 export const REGISTRARTION_REDIRECT_ROUTE = 'registrartionRedirectRoute';
+export const JOB_SOURCING = 'jobSourcing';
 export const DYNAMIC_PAGES_CODES = {
 	LANDING_PAGE: 'landing-page',
 	TERMS_AND_CONDITIONS_PAGE: 'terms-and-conditions-page',
