@@ -49,7 +49,6 @@ export class PaginationService {
 			},
 			replaceUrl: this.replaceUrl,
 		});
-		console.log(page, this.replaceUrl);
 		this.replaceUrl = false;
 	}
 
