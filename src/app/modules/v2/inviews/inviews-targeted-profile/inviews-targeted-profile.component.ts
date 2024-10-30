@@ -222,7 +222,7 @@ export class InviewsTargetedProfileComponent implements OnInit {
 				name: formData.name,
 				items: this.fillInviewsValuesForSubmittion(),
 				target_profile_type: this.selectedInviewsType._id,
-				...(this.withTestPassPercentageInput && { test_pass_percentage: formData.test_pass_percentage }),
+				...(this.withTestPassPercentageInput && { test_pass_percentage: +formData.test_pass_percentage }),
 			};
 			this.inviewsId
 				? this.inviewsService.updateTargetedProfile({ id: this.inviewsId, body }).subscribe(() => {
