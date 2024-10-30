@@ -225,7 +225,7 @@ export interface InviewsTargetedProfileGetModel extends InviewsTargetedProfile {
 }
 export interface InviewsTargetedProfile {
 	name: string;
-	target_profile_type: string;
+	target_profile_type: string | InviewsType;
 	test_pass_percentage?: number;
 	items: InviewsTargetedProfileItems;
 }

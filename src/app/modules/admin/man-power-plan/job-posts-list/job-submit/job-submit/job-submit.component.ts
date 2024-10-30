@@ -47,6 +47,7 @@ import {
 	InviewsJob,
 	InviewsSubscription,
 	InviewsTargetedProfile,
+	InviewsType,
 	SelectedInviewsData,
 } from '@shared/models/inviews.model';
 import { InviewsService } from '@v2/inviews/services/inviews.service';
@@ -433,7 +434,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 			return;
 		}
 		const inviewsJobsCreation: InviewsJob[] = inviewsStages.map(stage => {
-			const tagetedProfile = this.selectedInviewsData?.[
+			const { target_profile_type, items, test_pass_percentage = undefined } = this.selectedInviewsData?.[
 				`inviews_target_profile${stage}`
 			] as InviewsTargetedProfile;
 			return {
@@ -443,7 +444,9 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 				city: this.selectedInviewsData.city,
 				sector: this.selectedInviewsData.sector,
 				interview_lang: formData?.[`inviews_language${stage}`],
-				target_profile: tagetedProfile.items,
+				target_profile: items,
+				type: (target_profile_type as InviewsType).key,
+				test_pass_percentage,
 			};
 		});
 		if (inviewsJobsCreation.length) {

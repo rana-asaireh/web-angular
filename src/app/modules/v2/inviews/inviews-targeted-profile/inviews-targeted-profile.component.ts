@@ -86,7 +86,7 @@ export class InviewsTargetedProfileComponent implements OnInit {
 				.getOneTargetedProfile({ inviewsJobId: this.inviewsId })
 				.subscribe((targetProfile: InviewsTargetedProfileGetModel) => {
 					this.loadDataFromSelectedInviewsType({
-						selectedInviewsTypeId: targetProfile.target_profile_type,
+						selectedInviewsTypeId: targetProfile.target_profile_type as string,
 						targetProfile,
 					});
 				});
