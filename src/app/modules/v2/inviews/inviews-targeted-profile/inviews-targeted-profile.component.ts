@@ -93,14 +93,19 @@ export class InviewsTargetedProfileComponent implements OnInit {
 		}
 	}
 
-	patchFormValues({ name, items, target_profile_type }: InviewsTargetedProfileGetModel): void {
+	patchFormValues({
+		name,
+		items,
+		target_profile_type,
+		test_pass_percentage = undefined,
+	}: InviewsTargetedProfileGetModel): void {
 		const itemObject: { [key: string]: number | undefined } = {};
 		Object.entries(items).forEach(item => {
 			itemObject[item[0]] = item[1].value;
 			itemObject[item[0] + 'Weight'] = item[1]?.weight;
 		});
 
-		this.formGroup.patchValue({ name, target_profile_type, ...itemObject });
+		this.formGroup.patchValue({ name, target_profile_type, test_pass_percentage, ...itemObject });
 	}
 
 	loadDataFromSelectedInviewsType({
