@@ -256,7 +256,7 @@ export class MyJobItemComponent implements OnInit, OnChanges {
 				canShow: true,
 			},
 			{
-				title: 'job_seeker.closes_on',
+				title: 'job_seeker.closes_on_v1',
 				value: this.jobItem?.job_post?.extra_details?.expiry_date,
 				canShow: !!this.jobItem?.job_post?.hidden_fields?.expiry_date,
 			},
