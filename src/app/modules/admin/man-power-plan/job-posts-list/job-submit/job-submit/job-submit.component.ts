@@ -446,7 +446,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 				interview_lang: formData?.[`inviews_language${stage}`],
 				target_profile: items,
 				type: (target_profile_type as InviewsType).key,
-				test_pass_percentage,
+				pass_score: test_pass_percentage,
 			};
 		});
 		if (inviewsJobsCreation.length) {
