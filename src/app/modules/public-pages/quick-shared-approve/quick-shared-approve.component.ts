@@ -22,7 +22,7 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { Stage } from '@shared/models/stages.model';
 import { capitalizeSentences } from '@shared/utilities/string';
-import { OFFER_INVITATION_STATUS } from '@shared/constants/general';
+import { OFFER_INVITATION_STATUS, SHARED_ITEM_STATUS } from '@shared/constants/general';
 @Component({
 	selector: 'hyr-quick-shared-approve',
 	templateUrl: './quick-shared-approve.component.html',
@@ -70,6 +70,9 @@ export class QuickSharedApproveComponent implements OnInit {
 	isActionButtonDisabled = false;
 	currentStageName!: string;
 	showJustLastOrgUnit = true;
+	SHARED_ITEM_STATUS = SHARED_ITEM_STATUS;
+	firstTimeCandidateOfferActionTakenStatus = this.SHARED_ITEM_STATUS.WAITING;
+
 	constructor(
 		private jobPostListService: JobPostListService,
 		private route: ActivatedRoute,
@@ -395,6 +398,7 @@ export class QuickSharedApproveComponent implements OnInit {
 						},
 					);
 					this.setupPageData(this.actionToken);
+					this.firstTimeCandidateOfferActionTakenStatus = this.SHARED_ITEM_STATUS.ACCEPTED;
 				},
 				_ => {
 					this.isActionButtonDisabled = false;
@@ -420,6 +424,7 @@ export class QuickSharedApproveComponent implements OnInit {
 					},
 				);
 				this.setupPageData(this.actionToken);
+				this.firstTimeCandidateOfferActionTakenStatus = this.SHARED_ITEM_STATUS.REJECTED;
 			});
 	}
 	performJobRequisitionAction(action: boolean, data: { comment: string } = { comment: '' }): void {
