@@ -1,5 +1,7 @@
 {
     "inviews": {
+        "test_pass_percentage" :"Test Pass Percentage (%)",
+        "weight": "Weight (%) ",
         "inviews_type" : "Inviews Profile Type",
         "inactive_error" : "Inviews Account is Deactivated",
         "your_account_is" : "Inviews Account is ",

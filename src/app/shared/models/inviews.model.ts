@@ -226,7 +226,7 @@ export interface InviewsTargetedProfileGetModel extends InviewsTargetedProfile {
 export interface InviewsTargetedProfile {
 	name: string;
 	target_profile_type: string;
-	items?: InviewsTargetedProfileItems;
+	items: InviewsTargetedProfileItems;
 }
 
 export interface InviewsTargetedProfileItems {

@@ -34,7 +34,6 @@ export class InviewsTargetedProfileComponent implements OnInit {
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 		validations: { exists: true },
 	};
-	PROFESSIONAL_INVIEWS_TYPE = PROFESSIONALS_INVIEWS_TYPE;
 	inviewsType: DynamicInput = {
 		key: 'target_profile_type',
 		label: 'inviews.inviews_type',
@@ -42,8 +41,15 @@ export class InviewsTargetedProfileComponent implements OnInit {
 		validations: { exists: true },
 		options: [],
 	};
+	testPassPercentage: DynamicInput = {
+		key: 'test_pass_percentage',
+		label: 'inviews.test_pass_percentage',
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+		validations: { isFloat: true, isInteger: true, exists: true, min: 0, max: 100 },
+	};
 
 	CULTURE_FITS = CULTURE_FITS;
+	PROFESSIONAL_INVIEWS_TYPE = PROFESSIONALS_INVIEWS_TYPE;
 	calculation!: { [key: string]: string | INVIEWS_LEVEL };
 	INVIEWS_LEVEL = INVIEWS_LEVEL;
 	inviewsLoaded = false;
@@ -51,6 +57,8 @@ export class InviewsTargetedProfileComponent implements OnInit {
 	currentLanguage = '';
 	postDescriptions: PostDescription[] = [];
 	selectedInviewsType!: InviewsType;
+	withWeightInput = false;
+	withTestPassPercentageInput = false;
 
 	constructor(
 		public translateService: TranslateService,
@@ -70,7 +78,6 @@ export class InviewsTargetedProfileComponent implements OnInit {
 	ngOnInit(): void {
 		this.currentLanguage = this.currentUserService.getCurrentLanguage();
 		this.loadInviewsTypes();
-		this.loadInviewsData();
 	}
 
 	loadInviewsData(): void {
@@ -78,25 +85,65 @@ export class InviewsTargetedProfileComponent implements OnInit {
 			this.inviewsService
 				.getOneTargetedProfile({ inviewsJobId: this.inviewsId })
 				.subscribe((targetProfile: InviewsTargetedProfileGetModel) => {
-					this.formGroup.patchValue(targetProfile, { emitEvent: true });
-					this.loadDataFromSelectedInviewsType({ selectedInviewsTypeId: targetProfile._id });
+					this.loadDataFromSelectedInviewsType({
+						selectedInviewsTypeId: targetProfile.target_profile_type,
+						targetProfile,
+					});
 				});
 		}
 	}
 
-	loadDataFromSelectedInviewsType({ selectedInviewsTypeId }: { selectedInviewsTypeId: string }): void {
+	patchFormValues({ name, items, target_profile_type }: InviewsTargetedProfileGetModel): void {
+		const itemObject: { [key: string]: number | undefined } = {};
+		Object.entries(items).forEach(item => {
+			itemObject[item[0]] = item[1].value;
+			itemObject[item[0] + 'Weight'] = item[1]?.weight;
+		});
+
+		this.formGroup.patchValue({ name, target_profile_type, ...itemObject });
+	}
+
+	loadDataFromSelectedInviewsType({
+		selectedInviewsTypeId,
+		targetProfile = undefined,
+	}: {
+		selectedInviewsTypeId: string;
+		targetProfile?: InviewsTargetedProfileGetModel;
+	}): void {
+		if (this.selectedInviewsType) {
+			this.removeFormControls();
+		}
+
 		this.selectedInviewsType = this.inviewsTypes.find(
 			inviewsType => inviewsType._id === selectedInviewsTypeId,
 		) as InviewsType;
-
-		this.inviewsService
-			.getDescriptionFromInviewsType({ type: this.selectedInviewsType.key, language: this.currentLanguage })
-			.subscribe(postDescriptions => {
-				this.postDescriptions = postDescriptions;
-				setTimeout(() => {
-					this.calculateCultureFitsOnChange();
+		this.checkIfHasWeightInputs();
+		if (this.selectedInviewsType) {
+			this.postDescriptions = [];
+			this.inviewsService
+				.getDescriptionFromInviewsType({ type: this.selectedInviewsType.key, language: this.currentLanguage })
+				.subscribe(postDescriptions => {
+					this.postDescriptions = postDescriptions;
+					setTimeout(() => {
+						if (targetProfile) {
+							this.patchFormValues(targetProfile);
+						}
+						this.calculateCultureFitsOnChange();
+					});
 				});
-			});
+		}
+	}
+
+	removeFormControls(): void {
+		Object.keys(this.formGroup.controls)
+			.filter(key => !['name', 'target_profile_type'].includes(key))
+			.forEach(key => this.formGroup.removeControl(key));
+	}
+
+	checkIfHasWeightInputs(): void {
+		const preferences = this.selectedInviewsType.preferences;
+		this.withTestPassPercentageInput = preferences.test_pass_percentage;
+		this.withWeightInput = preferences.weight;
 	}
 
 	loadInviewsTypes(): void {
@@ -106,9 +153,8 @@ export class InviewsTargetedProfileComponent implements OnInit {
 				return { _id: doc._id, option: this.getFieldTranslation.transform(doc) };
 			});
 			this.keyReference = Math.random();
-			if (!this.inviewsId) {
-				this.initializeInviewsProfileType();
-			}
+
+			this.inviewsId ? this.loadInviewsData() : this.initializeInviewsProfileType();
 		});
 	}
 
@@ -159,8 +205,10 @@ export class InviewsTargetedProfileComponent implements OnInit {
 		const inviewsValues: InviewsTargetedProfileItems = {};
 		this.postDescriptions.forEach(postDescription => {
 			inviewsValues[postDescription.key] = {
-				value: this.values[postDescription.key],
-				weight: this.values?.[postDescription.key + 'Weight'],
+				value: +this.values[postDescription.key],
+				...(this.selectedInviewsType?.preferences?.weight && {
+					weight: +this.values?.[postDescription.key + 'Weight'],
+				}),
 			};
 		});
 		return inviewsValues;
@@ -173,7 +221,8 @@ export class InviewsTargetedProfileComponent implements OnInit {
 			const body = {
 				name: formData.name,
 				items: this.fillInviewsValuesForSubmittion(),
-				target_profile_type: this.selectedInviewsType.key,
+				target_profile_type: this.selectedInviewsType._id,
+				...(this.withTestPassPercentageInput && { test_pass_percentage: formData.test_pass_percentage }),
 			};
 			this.inviewsId
 				? this.inviewsService.updateTargetedProfile({ id: this.inviewsId, body }).subscribe(() => {

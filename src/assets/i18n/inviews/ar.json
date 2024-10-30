@@ -1,5 +1,7 @@
 {
     "inviews": {
+        "test_pass_percentage" :"نسبة نجاح الاختبار (%)",
+        "weight": "الوزن (%) ",
         "inviews_type" : "Inviews Profile Type",
         "inactive_error" : "حساب الإنفيوز معطل",
         "your_account_is" : "حساب إنفيوز",
