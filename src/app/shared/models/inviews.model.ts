@@ -54,7 +54,7 @@ export interface InvitationResponse {
 }
 
 export interface InvitationBody {
-	job_post: string;
+	post_id: string;
 	job_application: string;
 	stage_id: string;
 	candidate: {

@@ -519,7 +519,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		this.isLoading = true;
 		const jobSeeker = this.application?.jobseeker;
 		const invitationBody: InvitationBody = {
-			job_post: this.application?.current_stage?.inviews_job,
+			post_id: this.application?.current_stage?.inviews_job,
 			job_application: this.application._id,
 			stage_id: this.application.current_stage.stage._id,
 			candidate: {
