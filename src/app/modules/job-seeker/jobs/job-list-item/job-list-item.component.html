@@ -47,7 +47,7 @@
 
 					<span class="d-flex fs-14 text-color mt-1">
 						{{ jobPost?.extra_details?.job_city | joinArray }}
-						<span *ngIf="jobPost?.extra_details?.job_country?.job_post">
+						<span *ngIf="jobPost?.extra_details?.job_country?.job_post" class="mr-1">
 							{{ 'others.comma_v4' | translate }}
 						</span>
 						{{ jobPost?.extra_details?.job_country?.job_post }}
