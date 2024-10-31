@@ -82,7 +82,7 @@
 
 <div class="d-flex justify-content-center mt-5">
 	<hyr-button
-		*ngIf="(!showPublicAction || invalidStage) && actionStatus"
+		*ngIf="!showPublicAction || invalidStage"
 		label="talent_acquisition.back_to_landing_page"
 		size="btn-lg"
 		routerLink="/"
