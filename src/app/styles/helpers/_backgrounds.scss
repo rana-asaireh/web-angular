@@ -101,6 +101,7 @@ $social-colors: (
 	linkedin: $strong-blue,
 	whatsapp: $strong-cyan,
 	twitter: $black,
+	email: $gray-300,
 );
 
 @mixin bg-social($jobSource) {
@@ -122,6 +123,10 @@ $social-colors: (
 
 .bg-twitter {
 	@include bg-social(twitter);
+}
+
+.bg-email {
+	@include bg-social(email);
 }
 
 @for $i from 1 through 9 {
