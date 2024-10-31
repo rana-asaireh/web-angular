@@ -4,18 +4,19 @@
 			isAutomaticParsingCvEnabled &&
 			!isFillManuallyTypeSelected &&
 			completeStep === 0 &&
-			(!isUploadedByAdmin || (isUploadedByAdmin && !isUploadedByAdminWithCv))
+			!isContainingCvPopulatedByAi
 		"
 	>
 		<hyr-registration-form-fill-type
 			(handleShowingRegistrationForm)="setIsFillManuallyTypeSelectedValue({ value: true })"
+			(populatingCvActionCompleted)="populatingCvActionCompleted()"
 		></hyr-registration-form-fill-type>
 	</ng-container>
 	<div
 		class="d-flex flex-column w-100 pb-3"
 		*ngIf="
 			isAutomaticParsingCvEnabled
-				? isFillManuallyTypeSelected || completeStep > 0 || (isUploadedByAdmin && isUploadedByAdminWithCv)
+				? isFillManuallyTypeSelected || completeStep > 0 || isContainingCvPopulatedByAi
 				: stepsCount
 		"
 	>
@@ -53,7 +54,10 @@
 							(clicked)="back()"
 							label="others.back"
 							[disabled]="isSubmitDisabled"
-							*ngIf="activeStepNumber || (isAutomaticParsingCvEnabled && completeStep === 0)"
+							*ngIf="
+								activeStepNumber ||
+								(isAutomaticParsingCvEnabled && completeStep === 0 && !isContainingCvPopulatedByAi)
+							"
 							[block]="true"
 						></hyr-button>
 					</div>

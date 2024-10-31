@@ -39,8 +39,7 @@ export class RegistrationFormComponent implements OnInit {
 	isFillManuallyTypeSelected = false;
 	completeStep = 0;
 	isLoading = true;
-	isUploadedByAdmin = false;
-	isUploadedByAdminWithCv = false;
+	isContainingCvPopulatedByAi = false;
 
 	constructor(
 		private registrationFormService: RegistrationFormService,
@@ -66,6 +65,12 @@ export class RegistrationFormComponent implements OnInit {
 		this.isFillManuallyTypeSelected = value;
 	}
 
+	populatingCvActionCompleted(): void {
+		this.setIsFillManuallyTypeSelectedValue({ value: true });
+		this.getRegistrationFormData();
+		this.getRegistrationFormSteps();
+	}
+
 	navigateToProfile(): void {
 		this.router.navigate(['/job-seeker/profile']);
 	}
@@ -74,8 +79,7 @@ export class RegistrationFormComponent implements OnInit {
 			(data: Profile) => {
 				if (!data.completed) {
 					this.completeStep = data.complete_step;
-					this.isUploadedByAdmin = !!data.uploaded_by?.user;
-					this.isUploadedByAdminWithCv = !!data?.cvs?.length;
+					this.isContainingCvPopulatedByAi = data?.cvs?.some(cv => cv.is_profile_ai_parsed);
 					this.activeStepNumber =
 						actionType === this.formActionTypes.back ? --this.activeStepNumber : data.complete_step;
 					this.getRegistrationFormStep(this.activeStepNumber, data);
