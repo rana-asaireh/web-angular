@@ -440,9 +440,9 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 			return {
 				...(!!!this.isCopy && { _id: this.selectedInviewsData?.[`inviews${stage}`] as string }),
 				title: formData.title,
-				country: this.selectedInviewsData.country,
-				city: this.selectedInviewsData.city,
-				sector: this.selectedInviewsData.sector,
+				country: this.selectedInviewsData.country || undefined,
+				city: this.selectedInviewsData.city || undefined,
+				sector: this.selectedInviewsData.sector || undefined,
 				interview_lang: formData?.[`inviews_language${stage}`],
 				target_profile: items,
 				type: (target_profile_type as InviewsType).key,

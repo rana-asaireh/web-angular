@@ -944,7 +944,7 @@ export const apiPaths = {
 			getJobs: `${environment.apiPath}/integrations/inviews/jobs`,
 			getSubscriptions: `${environment.apiPath}/integrations/inviews/subscriptions`,
 			getInvitationStatus: `${environment.apiPath}/integrations/inviews/invitation/{id}/status`,
-			getInterviewResult: `${environment.apiPath}/integrations/inviews/interview-result/{job_application}/{job_id}`,
+			getInterviewResult: `${environment.apiPath}/integrations/inviews/{id}/result`,
 			downloadInviewsReport: `${environment.apiPath}/integrations/inviews/pdf-report/{id}`,
 			inviewsJobDetails: `${environment.apiPath}/integrations/inviews/{id}`,
 			getAllTargetedProfiles: `${environment.apiPath}/target-profile/`,

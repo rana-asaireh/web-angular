@@ -81,11 +81,10 @@ export class InviewsService {
 		);
 	}
 
-	getInterviewResult(invitationId: string, job_id: string): Observable<InviewsInterviewResult> {
+	getInterviewResult({ invitationId }: { invitationId: string }): Observable<InviewsInterviewResult> {
 		return this.http.get<InviewsInterviewResult>(
-			apiPaths.integrations.inviews.getInterviewResult
-				.replace('{job_application}', invitationId)
-				.replace('{job_id}', job_id),
+			apiPaths.integrations.inviews.getInterviewResult.replace('{id}', invitationId),
+			{ params: { type: 'report' } },
 		);
 	}
 
@@ -94,7 +93,8 @@ export class InviewsService {
 	}
 
 	downloadInviewsReport(invitationId: string): Observable<Blob> {
-		return this.http.get(apiPaths.integrations.inviews.downloadInviewsReport.replace('{id}', invitationId), {
+		return this.http.get(apiPaths.integrations.inviews.getInterviewResult.replace('{id}', invitationId), {
+			params: { type: 'pdf' },
 			responseType: 'blob',
 		});
 	}

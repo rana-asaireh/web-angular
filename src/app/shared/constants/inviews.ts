@@ -10,6 +10,7 @@ export const INVIEWS_INVITATION_STATUS = {
 	REJECTED: 'rejected',
 	IN_PROGRESS: 'in_progress',
 	SUBMITTED: 'submitted',
+	COMPLETED: 'completed',
 	INCOMPLETE: 'incomplete',
 	WITHDRAWED: 'withdrawed',
 	INVITED: 'invited',

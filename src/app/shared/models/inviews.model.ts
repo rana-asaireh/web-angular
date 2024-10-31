@@ -3,9 +3,9 @@ import { Translation } from './translations.model';
 export interface InviewsJob {
 	_id?: string;
 	title: string;
-	country: string;
-	city: string;
-	sector: string;
+	country?: string;
+	city?: string;
+	sector?: string;
 	interview_lang: string;
 	target_profile: InviewsTargetedProfileItems | undefined;
 }
@@ -36,6 +36,7 @@ export interface InviewsInterviewResult {
 	message?: string;
 	report_link?: string;
 	report_data?: { candidate: { first_name: string; last_name: string } };
+	report_pdf_link?: string;
 }
 
 export interface InviewsStatusResponse {

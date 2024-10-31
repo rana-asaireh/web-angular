@@ -151,6 +151,7 @@
         "invited": "Invited",
         "in_progress": "In Progress",
         "submitted": "Submitted",
+        "completed": "Submitted",
         "incomplete": "Uncompleted Interview",
         "withdrawed": "Invitation Withdrawn",
         "accepted" : "Accepted",
