@@ -674,7 +674,7 @@
 
 	<!-- JOB SOURCING SUMMARY -->
 	<ng-container *ngIf="userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_JOB_SOURCING_CHANNELS]">
-		<h5 class="text-primary my-0 text-uppercase">{{ 'dashboard.job_sourcing_summary' | translate }}</h5>
+		<h5 class="text-primary my-0 text-uppercase">{{ 'dashboard.job_sourcing.summary' | translate }}</h5>
 		<div class="no-gutters row-gap-2 flex-wrap mx-n2">
 			<div class="d-flex flex-wrap row-gap-2 row-col-3 mx-n2">
 				<div
@@ -699,9 +699,9 @@
 									class="col-12 col-md-6"
 									[info]="{
 										icon: getIconAndBackground(sourceChannel.source).icon,
-										description: sourceChannel?.source,
+										description: ('dashboard.job_sourcing.' + sourceChannel?.source | translate),
 										count: sourceChannel?.count,
-										backgroundClass: getIconAndBackground(sourceChannel.source).backgroundColor,
+										backgroundClass: getIconAndBackground(sourceChannel?.source).backgroundColor,
 										textColor: 'text-light',
 										sectionName: 'jobSourcing'
 									}"

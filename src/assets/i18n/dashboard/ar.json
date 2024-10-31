@@ -269,6 +269,15 @@
         "applicants_analysis":"تحليل المتقدمين",
         "year":"السنة",
         "v2.avg_Inviews": "لانفيوز",
-        "include_all_sub_units":"تضمين جميع الوحدات الفرعية"
+        "include_all_sub_units":"تضمين جميع الوحدات الفرعية",
+        "job_sourcing": {
+        "summary": "ملخص مصادر التوظيف",
+        "linkedin": "لينكد ان",
+        "facebook" :"فيسبوك",
+        "twitter": "تويتر",
+        "whatsapp": "واتس اب",
+        "email": "البريد الالكتروني",
+        "gulf": "نوكري غلف"
         }
+    }
 }

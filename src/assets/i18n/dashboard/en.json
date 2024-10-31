@@ -270,6 +270,14 @@
     "year":"Year",
     "v2.avg_Inviews": "Inviews",
     "include_all_sub_units":"Include All Sub Units",
-    "job_sourcing_summary": "Job Sourcing Summary"
+    "job_sourcing": {
+    "summary": "Job Sourcing Summary",
+    "linkedin": "LinkedIn",
+    "facebook" :"Facebook",
+    "twitter": "Twitter",
+    "whatsapp": "Whatsapp",
+    "email": "Email",
+    "gulf": "Naukrigulf"
+    }
 }
 }
