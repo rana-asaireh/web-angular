@@ -26,11 +26,11 @@
 			(invitationAction)="doActionOnInvitation($event)"
 		></hyr-shared-action-data>
 	</div>
-	<div *ngIf="!showPublicAction && !invalidStage" class="bg-white p-4">
+	<div *ngIf="!showPublicAction && !invalidStage && !isLoading" class="bg-white p-4">
 		<span *ngIf="!actionStatus" class="w-100 text-center text-color fs-20">{{
 			'talent_acquisition.your_feedback_already_submitted' | translate
 		}}</span>
-		<span *ngIf="actionStatus && actionStatus !== undefined" class="w-100 text-center text-color fs-20">
+		<span *ngIf="actionStatus" class="w-100 text-center fs-20">
 			{{
 				'talent_acquisition.' + actionStatus?.status
 					| translate: { by: actionStatus?.by?.first_name + ' ' + actionStatus?.by?.last_name }
@@ -82,7 +82,7 @@
 
 <div class="d-flex justify-content-center mt-5">
 	<hyr-button
-		*ngIf="!showPublicAction || invalidStage"
+		*ngIf="(!showPublicAction || invalidStage) && !isLoading"
 		label="talent_acquisition.back_to_landing_page"
 		size="btn-lg"
 		routerLink="/"
