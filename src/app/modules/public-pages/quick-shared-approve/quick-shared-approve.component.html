@@ -30,7 +30,7 @@
 		<span *ngIf="!actionStatus" class="w-100 text-center text-color fs-20">{{
 			'talent_acquisition.your_feedback_already_submitted' | translate
 		}}</span>
-		<span *ngIf="actionStatus" class="w-100 text-center fs-20">
+		<span *ngIf="actionStatus" class="w-100 text-center text-color fs-20">
 			{{
 				'talent_acquisition.' + actionStatus?.status
 					| translate: { by: actionStatus?.by?.first_name + ' ' + actionStatus?.by?.last_name }
