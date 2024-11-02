@@ -875,6 +875,35 @@
 			</hyr-primary-card-wrapper>
 		</div>
 	</ng-container>
+
+	<!-- LAST STAGE STATUS -->
+
+	<ng-container *ngIf="userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_LAST_STAGE_STATUS]">
+		<div class="d-flex justify-content-between flex-wrap no-gutters align-items-baseline row-gap-2">
+			<h5 class="text-primary my-0 text-uppercase">{{ 'dashboard.last_stage_status' | translate }}</h5>
+			<div class="col-12 col-lg-2" *ngIf="this.websiteSettings?.stage_templates_enabled"></div>
+		</div>
+		<div class="d-flex flex-wrap align-items-center row-gap-2 mx-n2">
+			<hyr-primary-card-wrapper
+				[showHeader]="false"
+				[withPadding]="false"
+				class="col-12 px-2"
+				*ngIf="!allData?.last_stage_status?.length"
+			>
+				<ng-template #itemTemplate>
+					<hyr-no-results-found
+						class="w-100"
+						[withMinVH100]="false"
+						[withPadding]="true"
+						[noResultsFound]="!allData?.last_stage_status?.length"
+					></hyr-no-results-found>
+				</ng-template>
+			</hyr-primary-card-wrapper>
+		</div>
+	</ng-container>
+
+	<!-- END LAST STAGE STATUS -->
+
 	<ng-container
 		*ngIf="
 			userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_RECRUITMENT_FUNNEL] ||

@@ -269,6 +269,7 @@
         "applicants_analysis":"تحليل المتقدمين",
         "year":"السنة",
         "v2.avg_Inviews": "لانفيوز",
-        "include_all_sub_units":"تضمين جميع الوحدات الفرعية"
+        "include_all_sub_units":"تضمين جميع الوحدات الفرعية",
+        "last_stage_status":"حالة آخر مرحلة"
         }
 }

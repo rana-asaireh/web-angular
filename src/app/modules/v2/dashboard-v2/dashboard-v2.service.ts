@@ -307,7 +307,8 @@ export class DashboardV2Service {
 				userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_CURRENT_HIRING_STATUS] ||
 				userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_RECRUITMENT_METRICS] ||
 				userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_RECRUITMENT_FUNNEL] ||
-				userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_LENGTH_OF_RECRUITMENT_PROCESS];
+				userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_LENGTH_OF_RECRUITMENT_PROCESS] ||
+				userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_LAST_STAGE_STATUS];
 
 			if (canShowJobPostData) {
 				this.templateApi(apiPaths.dashboard.getJobPostData, {

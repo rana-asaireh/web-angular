@@ -269,6 +269,7 @@
     "applicants_analysis":"Applicants Analysis",
     "year":"Year",
     "v2.avg_Inviews": "Inviews",
-    "include_all_sub_units":"Include All Sub Units"
+    "include_all_sub_units":"Include All Sub Units",
+    "last_stage_status":"Last Stage Status"
 }
 }
