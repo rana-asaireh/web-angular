@@ -686,11 +686,7 @@
 							? 'col-lg-12'
 							: 'col-lg-4'
 					]"
-					*ngFor="
-						let sourceChannel of allData?.job_sourcing_channels?.docs;
-						let last = last;
-						let index = index
-					"
+					*ngFor="let sourceChannel of jobSourcing; let last = last; let index = index"
 				>
 					<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false" [withH100]="true">
 						<ng-template #itemTemplate>
@@ -700,8 +696,8 @@
 									[info]="{
 										icon: getIconAndBackground(sourceChannel.source).icon,
 										description: ('dashboard.job_sourcing.' + sourceChannel?.source | translate),
-										count: sourceChannel?.count,
-										backgroundClass: getIconAndBackground(sourceChannel?.source).backgroundColor,
+										count: sourceChannel?.count ?? 0,
+										backgroundClass: getIconAndBackground(sourceChannel?.source ?? '').backgroundColor,
 										textColor: 'text-light',
 										sectionName: 'jobSourcing'
 									}"

@@ -9,12 +9,8 @@ import { DashboardV2Service } from '@v2/dashboard-v2/dashboard-v2.service';
 import { apiPaths } from '@shared/api-paths';
 import { DASHBOARD_JOB_STATUS } from '@shared/constants/jobs';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
-import {
-	getPaginationInitials,
-	JOB_SOURCING,
-	PROFILE_SOCIAL_MEDIA,
-	JOB_SOURCING_ICONS,
-} from '@shared/constants/general';
+import { getPaginationInitials } from '@shared/constants/general';
+import { JOB_SOURCING_ICONS } from '@shared/constants/dashboard';
 import { objectWithoutNullableDataV2 } from '@shared/utilities/object';
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { yearMonthDay } from '@shared/utilities/dates';
@@ -48,9 +44,8 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 	allData: any;
 	currentLang = this.currentUserService.getCurrentLanguage().toUpperCase();
 	STAGE_ORDER = STAGE_ORDER;
-	JOB_SOURCING = JOB_SOURCING;
-	PROFILE_SOCIAL_MEDIA = PROFILE_SOCIAL_MEDIA;
 	JOB_SOURCING_ICONS = JOB_SOURCING_ICONS;
+	jobSourcing!: { count: number; source: string }[];
 
 	Object = Object;
 	apiPaths = apiPaths;
@@ -431,6 +426,7 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 					this.allData.latest_activities?.totalDocs,
 					this.allData.latest_activities?.limit,
 				);
+				this.jobSourcing = this.allData?.job_sourcing_channels?.docs;
 			});
 	}
 

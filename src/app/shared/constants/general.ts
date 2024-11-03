@@ -293,14 +293,6 @@ export const PROFILE_SOCIAL_MEDIA = {
 	SKYPE: { key: 'skype_id', icon: 'icomoon-skype' },
 };
 
-export const JOB_SOURCING_ICONS = {
-	FACEBOOK: { key: 'facebook', icon: 'ri-facebook-fill', backgroundColor: 'bg-facebook' },
-	LINKEDIN: { key: 'linkedin', icon: 'ri-linkedin-fill', backgroundColor: 'bg-linkedin' },
-	TWITTER: { key: 'twitter', icon: 'ri-twitter-x-fill', backgroundColor: 'bg-twitter' },
-	WHATSAPP: { key: 'whatsapp', icon: 'ri-whatsapp-fill', backgroundColor: 'bg-whatsapp' },
-	EMAIL: { key: 'email', icon: 'ri-mail-line', backgroundColor: 'bg-email' },
-};
-
 export const LAZY_LOADING_SECTION = 'lazy-loading-section';
 export type breakPoints = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'xxl';
 export const NOT_AVAILABLE = 'N/A';
