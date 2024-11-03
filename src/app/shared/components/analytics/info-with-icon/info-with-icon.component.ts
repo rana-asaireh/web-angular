@@ -22,6 +22,10 @@ export class InfoWithIconComponent implements OnInit {
 	descriptionTextTransformClass?: string;
 
 	ngOnInit(): void {
+		this.setSectionClassNames();
+	}
+
+	setSectionClassNames(): void {
 		this.containerClass =
 			this.info?.sectionName === JOB_SOURCING ? 'job-sourcing-icon-container' : 'icon-container';
 		this.iconFontSizeClass = this.info?.sectionName === JOB_SOURCING ? 'fs-32' : 'fs-18';
