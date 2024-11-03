@@ -169,7 +169,7 @@ export class InviewsTargetedProfileComponent implements OnInit {
 		) as InviewsType;
 		const professionalTypeId = this.selectedInviewsType._id;
 
-		this.formGroup.patchValue({ type: professionalTypeId });
+		this.formGroup.patchValue({ target_profile_type: professionalTypeId });
 		this.loadDataFromSelectedInviewsType({ selectedInviewsTypeId: professionalTypeId as string });
 	}
 
