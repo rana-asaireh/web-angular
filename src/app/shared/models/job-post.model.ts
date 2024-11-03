@@ -136,6 +136,7 @@ export interface JobPost {
 	inviews_job?: InviewsJobIds[];
 	stages_clone?: string[];
 	job_post_number?: number;
+	job_vacancy_approvers?: FinalApprovers[];
 }
 
 export interface JobPostField {
@@ -413,6 +414,7 @@ export interface JobPostGETModel {
 	closed_by: Admin;
 	closing_date?: Date;
 	suggested_by: CreatedBy;
+	job_vacancy_approvers?: FinalApprovers[];
 }
 
 export interface JobPosts {
@@ -437,4 +439,10 @@ export interface JobPostsTitlesList extends PaginatedResponse {
 
 export interface ExportableFieldsType {
 	[key: string]: { label: string; key: string }[];
+}
+
+export interface JobPostFormModel {
+	stages?: string[];
+	orgStructureLevels?: { [key: string]: string };
+	job_vacancy_approvers?: FinalApprovers[];
 }

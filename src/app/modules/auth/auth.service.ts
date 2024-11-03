@@ -224,6 +224,7 @@ export class AuthService {
 			};
 			if (this.msalAuthChannel) {
 				this.msalAuthChannel.onmessage = (response: MessageEvent<{ result: boolean; response: any }>) => {
+					console.log(response);
 					if (response.data.result) {
 						subscribe.next(response.data.response);
 					} else {

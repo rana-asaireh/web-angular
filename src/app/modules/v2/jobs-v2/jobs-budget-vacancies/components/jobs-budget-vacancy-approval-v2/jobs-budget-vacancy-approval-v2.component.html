@@ -1,0 +1,83 @@
+<hyr-page-header-wrapper
+	[canShowFilter]="true"
+	[canShowSearch]="true"
+	[searchData]="searchData"
+	[withDynamicFilter]="withDynamicFilter"
+	[searchSchema]="budgetVacanciesSchema"
+	[websiteSettings]="websiteSettings"
+	(resetSearch)="reset()"
+	class="w-100"
+>
+	<ng-template #item>
+		<div class="d-flex align-items-center gap-1 flex-wrap flex-lg-nowrap w-100">
+			<hyr-job-post-import (importedJobs)="loadPosts()" class="w-lg-100"></hyr-job-post-import>
+		</div>
+	</ng-template>
+</hyr-page-header-wrapper>
+
+<div class="mt-4 font-weight-bold text-left">
+	{{ searchData?.hits?.total?.value }} <span class="text-color">{{ 'man_power_plan.vacancies' | translate }}</span>
+</div>
+<div class="w-100 mt-4">
+	<hyr-no-results-found *ngIf="!jobPostList?.docs?.length" [noResultsFound]="!jobPostList?.docs?.length">
+	</hyr-no-results-found>
+	<div *ngFor="let jobPost of jobPostList?.docs" class="mb-2">
+		<hyr-primary-card-wrapper [withPadding]="false">
+			<ng-template #headerTemplate>
+				<div class="align-items-center d-flex w-100 justify-content-between gap-2 no-gutters">
+					<div class="d-flex flex-wrap flex-sm-nowrap align-items-baseline gap-1">
+						<hyr-job-post-number [jobPostNumber]="jobPost?.job_post_number"></hyr-job-post-number>
+						<div class="fs-17 text-capitalize text-left font-weight-bold">
+							<span
+								class="text-truncate-sm-one-line tooltip-sm-none fit-width-content"
+								[ngbTooltip]="jobPost?.translations?.[currentUserLanguage]?.title || jobPost?.basic_details?.title"
+								>{{ jobPost?.translations?.[currentUserLanguage]?.title || jobPost?.basic_details?.title }}</span
+							>
+						</div>
+					</div>
+					<div class="d-flex gap-1 flex-row-reverse align-self-baseline col-auto">
+						<hyr-job-actions
+							[jobPost]="jobPost"
+							[type]="type"
+							[websiteSettings]="websiteSettings"
+							(clickedAction)="clickedAction($event)"
+						></hyr-job-actions>
+						<hyr-main-job-post-action
+							class="d-none d-lg-block"
+							[jobPost]="jobPost"
+							[websiteSettings]="websiteSettings"
+							(editJobPostItem)="openJobPostSubmit($event.jobPost._id, $event.requestJob)"
+							(jobPostUpdated)="jobPostUpdated()"
+						></hyr-main-job-post-action>
+					</div>
+				</div>
+			</ng-template>
+			<ng-template #itemTemplate>
+				<div class="cursor-pointer" (click)="openDetails(jobPost)">
+					<hyr-job-post-item
+						*ngIf="userOrgStructures"
+						[jobPost]="jobPost"
+						[form]="postsFormGroup"
+						(editJobPostItem)="openJobPostSubmit($event.jobPost._id, $event.requestJob)"
+						(deleteJobPostItem)="deleteJobPostItem($event._id)"
+						(jobPostUpdated)="jobPostUpdated()"
+						(jobPostSelectionUpdated)="jobPostSelectionUpdated($event)"
+						[userOrgStructures]="userOrgStructures"
+						[canUpdate]="canUpdate"
+						[canDelete]="canDelete"
+						[hideRequisitionViewDetails]="true"
+					></hyr-job-post-item>
+				</div>
+			</ng-template>
+		</hyr-primary-card-wrapper>
+	</div>
+	<hyr-pagination
+		*ngIf="jobPostList"
+		(valueChange)="changePage($event)"
+		[page]="paginationService.pagination.page"
+		[collectionSize]="paginationService.pagination.collectionSize"
+		[pageSize]="paginationService.pagination.pageSize"
+		class="d-flex align-items-end justify-content-end flex-fill text-capitalize m-1"
+	>
+	</hyr-pagination>
+</div>

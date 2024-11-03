@@ -20,6 +20,7 @@ import { SharedProfileV2Component } from '@v2/jobs-v2/shared-profile-v2/componen
 import { SuggestionDateRequestListComponent } from '@v2/jobs-v2/interviews/components/suggestion-date-request/suggestion-date-request-list.component';
 import { SuggestionDateRequestGuard } from './job-posts-list/guards/suggestion-date-request.guard';
 import { JobsGuard } from './job-posts-list/guards/jobs.guard';
+import { JobsBudgetVacancyApprovalV2Component } from '@v2/jobs-v2/jobs-budget-vacancies/components/jobs-budget-vacancy-approval-v2/jobs-budget-vacancy-approval-v2.component';
 
 const routes: Routes = [
 	{
@@ -29,6 +30,11 @@ const routes: Routes = [
 		children: [
 			{ path: '', component: JobsBudgetVacanciesV2Component, canActivate: [JobsGuard] },
 			{ path: 'budget-vacancies', component: JobsBudgetVacanciesV2Component, canActivate: [JobsGuard] },
+			{
+				path: 'budget-vacancy-approval',
+				component: JobsBudgetVacancyApprovalV2Component,
+				canActivate: [JobsGuard],
+			},
 			{ path: 'jobs-requisitions', component: JobsRequisitionsV2Component, canActivate: [JobsGuard] },
 			{ path: 'published-jobs', component: PublishedPostWrapperV2Component, canActivate: [JobsGuard] },
 			{

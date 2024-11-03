@@ -1,0 +1,19 @@
+<div class="font-weight-bold mb-2">
+	{{ title || 'settings.offer_settings.above_range_offer_requisition' | translate }}
+</div>
+<div class="d-flex flex-wrap row-cols-md-2 mx-n2 mb-3">
+	<hyr-requisition-card
+		label="settings.offer_settings.org_structure"
+		icon="ri-flow-chart"
+		[selected]="formGroup.value.org_structure"
+		(itemClicked)="orgStructureModal()"
+		class="w-100 w-md-auto p-2"
+	></hyr-requisition-card>
+	<hyr-requisition-card
+		label="settings.offer_settings.fixed_structure"
+		icon="ri-list-settings-line"
+		[selected]="formGroup.value.fixed_structure"
+		(itemClicked)="viewFixed()"
+		class="w-100 w-md-auto p-2"
+	></hyr-requisition-card>
+</div>

@@ -272,8 +272,7 @@
         "job_seeker_filter_configuration": "الباحث عن عمل - خصائص الفلتر",
         "customization": "المخصص",
         "registration_form_settings": "إعدادات نماذج التسجيل",
-        "registration_form_categories_enabled": "تصنيفات نماذج التسجيل"
-
-
+        "registration_form_categories_enabled": "تصنيفات نماذج التسجيل",
+        "job_vacancy_approver_cycle_enabled": "Approver Cycle for Job Vacancy"
     }
 }

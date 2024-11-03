@@ -270,6 +270,7 @@
         "job_seeker_filter_configuration": "Job Seeker - Filter Configuration",
         "customization": "Customization",
         "registration_form_settings": "Registration Form Settings",
-        "registration_form_categories_enabled": "Registration form categories enabled"
+        "registration_form_categories_enabled": "Registration form categories enabled",
+        "job_vacancy_approver_cycle_enabled": "Approver Cycle for Job Vacancy"
     }
 }

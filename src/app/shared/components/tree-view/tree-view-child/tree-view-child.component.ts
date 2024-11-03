@@ -1,5 +1,6 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { Admin } from '@shared/models/admin.model';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Component({
 	selector: 'hyr-tree-view-child',
@@ -8,6 +9,7 @@ import { Admin } from '@shared/models/admin.model';
 })
 export class TreeViewChildComponent {
 	@Input() itemsList: any;
+	@Input() websiteSettings!: WebsiteSettings;
 	@Output() toggleBtnClicked = new EventEmitter<any>();
 	@Output() editBtnClicked = new EventEmitter<any>();
 	@Output() deleteBtnClicked = new EventEmitter<any>();

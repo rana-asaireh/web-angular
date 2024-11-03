@@ -166,6 +166,7 @@ export const ADMIN_ROLES = {
 	JOB_POST_SUGGESTED_CANDIDATES: 'jobPost_suggested_candidates',
 	JOB_POST_ANALYTICS: 'jobPost_analytics',
 	JOB_POST_RECRUITER_CAN_SEE_ALL_JOBS: 'jobPost_recruiter_can_see_all_jobs',
+	JOB_POST_UPDATE_VACANCY_APPROVERS: 'jobPost_update_vacancy_approvers',
 	JOB_REQUEST_LIMIT_UPDATE: 'jobPost_requestLimit_update',
 	PERMISSIONS_LIST: 'permissions_list',
 	JOB_APPLICATION_STAGES_CONTROL: 'jobApplication_stages_control',
@@ -353,6 +354,7 @@ export const ADMIN_ROLES = {
 	EXTRA_FIELDS_DELETE: 'ExtraFields_delete',
 	INTERVIEW_EXTRA_FIELDS_LIST: 'interviewExtraFields_list',
 	FACE_TO_FACE_INTERVIEW_EXTRA_FIELDS_LIST: 'faceToFaceInterviewExtraFields_list',
+	JOB_VACANCY_REQUISITIONS_UPDATE: 'Job Vacancy Requisition - Update',
 };
 
 export const FIXED_ROLES = {

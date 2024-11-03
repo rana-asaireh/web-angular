@@ -21,6 +21,9 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { AdminsList } from '@shared/models/admin.model';
 
 @Component({
 	selector: 'hyr-org-unit-submit-form',
@@ -33,7 +36,7 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 	@Input() organization: OrgStructure | null = null;
 	@Input() parentUintList: any | null = null;
 	@Input() hiringManagersList: any | null = null;
-	@Input() adminsList: any | null = null;
+	@Input() adminsList: AdminsList | null = null;
 	@Output() formSubmitted = new EventEmitter();
 	@Output() formCreated = new EventEmitter<NgForm | null>();
 	@Output() levelChanged = new EventEmitter<any>();
@@ -87,6 +90,14 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 			switchSize: 'sm',
 		},
 	});
+	jobVacancyApprovers: DynamicInput = {
+		key: 'job_vacancy_approvers',
+		label: 'settings.org_structure.job_vacancy_approvers',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		config: {
+			multiple: true,
+		},
+	};
 	selectedLevel: Level | undefined;
 	currentLanguage = '';
 
@@ -200,6 +211,7 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 				parent: this.unit?.parent,
 				hiringManagers: this.unit?.hiring_managers,
 				approvers: this.unit?.approvers,
+				job_vacancy_approvers: this.unit?.job_vacancy_approvers,
 				can_assign_recruiter: this.unit?.can_assign_recruiter,
 			});
 			if (this.level?.config) {
@@ -219,6 +231,15 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 		}
 		if (changes.adminsList && this.adminsList?.docs?.length) {
 			this.approvers.options = this.mapHiringMangersToDropOptions([...this.adminsList.docs]);
+			this.jobVacancyApprovers = {
+				...this.jobVacancyApprovers,
+				options: this.adminsList.docs.map(admin => {
+					return {
+						_id: admin._id,
+						option: admin.full_name,
+					};
+				}),
+			};
 		}
 	}
 

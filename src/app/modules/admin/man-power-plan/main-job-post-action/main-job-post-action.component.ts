@@ -126,7 +126,7 @@ export class MainJobPostActionComponent implements OnChanges {
 				? JOB_STATUS.SUGGESTED_JOB
 				: this.status?.name;
 
-		this.mainActions = this.jobListService.getJobMainActionButton(status ?? '', this.jobPost);
+		this.mainActions = this.jobListService.getJobMainActionButton(status ?? '', this.jobPost, this.websiteSettings);
 
 		if (this.websiteSettings?.multi_employer_enabled) {
 			this.mainActions = this.mainActions?.filter(action => {

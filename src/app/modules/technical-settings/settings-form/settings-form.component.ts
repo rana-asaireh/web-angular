@@ -1462,6 +1462,16 @@ export class SettingsFormComponent implements OnInit {
 			switchSize: 'sm',
 		},
 	};
+	jobVacancyApproverCycleEnabledInput: DynamicInput = {
+		key: 'job_vacancy_approver_cycle_enabled',
+		label: 'technical_settings.job_vacancy_approver_cycle_enabled',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			isSwitch: true,
+			switchSize: 'sm',
+			hideTopLabel: true,
+		},
+	};
 
 	getWebsiteSettings(): void {
 		this.websiteSettingsService.loadWebsiteSettings().subscribe(websiteSettings => {
@@ -1703,6 +1713,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.webex_scope = websiteSettings.webex_settings?.required_fields?.scope;
 			formValue.job_post_visibility = websiteSettings?.job_post_visibility;
 			formValue.delegation_feature = websiteSettings.delegation_feature;
+			formValue.job_vacancy_approver_cycle_enabled = websiteSettings.job_vacancy_approver_cycle_enabled;
 
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
@@ -2092,6 +2103,7 @@ export class SettingsFormComponent implements OnInit {
 				webex_client_id: this.formGroup.value.webex_client_id,
 				webex_client_secret: this.formGroup.value.webex_client_secret,
 				webex_scope: this.formGroup.value.webex_scope,
+				job_vacancy_approver_cycle_enabled: !!this.formGroup.value.job_vacancy_approver_cycle_enabled,
 				translations: {
 					[LANGUAGE.AR.toUpperCase()]: { company_name: this.formGroup.value.company_name_ar },
 					[LANGUAGE.EN.toUpperCase()]: { company_name: this.formGroup.value.company_name_en },

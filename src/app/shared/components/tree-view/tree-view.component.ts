@@ -1,4 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Component({
 	selector: 'hyr-tree-view',
@@ -10,10 +12,17 @@ export class TreeViewComponent implements OnInit {
 	@Output() toggleBtnClicked = new EventEmitter<any>();
 	@Output() editBtnClicked = new EventEmitter<any>();
 	@Output() deleteBtnClicked = new EventEmitter<any>();
+	websiteSettings!: WebsiteSettings;
 
-	constructor() {}
+	constructor(private websiteSettingsService: WebsiteSettingsService) {}
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		this.loadWebsiteSettings();
+	}
+
+	loadWebsiteSettings(): void {
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+	}
 
 	itemClicked($event: any): void {
 		this.toggleBtnClicked.emit($event);

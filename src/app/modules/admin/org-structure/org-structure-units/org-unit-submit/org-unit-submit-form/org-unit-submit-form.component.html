@@ -24,5 +24,11 @@
 			[form]="form"
 			class="mb-3"
 		></hyr-form-input>
+		<hyr-dynamic-input-painter
+			*ngIf="websiteSettings?.job_vacancy_approver_cycle_enabled"
+			[inputData]="jobVacancyApprovers"
+			[formGroup]="form"
+		>
+		</hyr-dynamic-input-painter>
 	</div>
 </form>

@@ -23,9 +23,24 @@
 	<div class="col-12 col-md-8 justify-content-end">
 		<div class="d-flex flex-column justify-content-end align-items-md-end mb-3 mt-2">
 			<hyr-job-post-status [jobPost]="jobPost" [showStepper]="!!status"></hyr-job-post-status>
-			<span class="text-danger text-capitalize" *ngIf="!status; else pending">
+			<span class="text-danger text-capitalize" *ngIf="!status; else vacancyPending">
 				{{ 'man_power_plan.not_requested' | translate }}
 			</span>
+			<ng-template #vacancyPending>
+				<div
+					class="d-flex font-italic text-color"
+					*ngIf="status.name === JOB_STATUS.VACANCY_REQUESTED_PENDING; else pending"
+				>
+					<hyr-job-post-pretty-status
+						[status]="jobPost?.latest_status?.status"
+						[showLeftLabel]="false"
+					></hyr-job-post-pretty-status>
+					<span class="ml-1" *ngFor="let approver of jobPost.current_job_vacancy_approvers; let last = last"
+						>{{ approver.full_name }}<span *ngIf="!last">,</span></span
+					>
+					<span class="ml-1">{{ 'man_power_plan.approval' | translate }}</span>
+				</div>
+			</ng-template>
 			<ng-template #pending>
 				<div
 					class="d-flex font-italic text-color"
@@ -73,7 +88,11 @@
 			<ng-template #rejected>
 				<div
 					class="d-flex font-italic text-color"
-					*ngIf="status.name === JOB_STATUS.REQUESTED_REJECTED; else cancelled"
+					*ngIf="
+						status.name === JOB_STATUS.REQUESTED_REJECTED ||
+							status.name === JOB_STATUS.VACANCY_REQUESTED_REJECTED;
+						else cancelled
+					"
 				>
 					<hyr-approval-status
 						[status]="APPROVAL_STATUS.REJECTED"
