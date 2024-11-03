@@ -46,6 +46,7 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 	STAGE_ORDER = STAGE_ORDER;
 	JOB_SOURCING_ICONS = JOB_SOURCING_ICONS;
 	jobSourcing!: { count: number; source: string }[];
+	jobSourcingWithIcons!: { count: number; source: string; icon: string; backgroundColor: string }[];
 
 	Object = Object;
 	apiPaths = apiPaths;
@@ -427,6 +428,14 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 					this.allData.latest_activities?.limit,
 				);
 				this.jobSourcing = this.allData?.job_sourcing_channels?.docs;
+				this.jobSourcingWithIcons = this.jobSourcing.map(sourceChannel => {
+					const { icon, backgroundColor } = this.getIconAndBackground(sourceChannel.source);
+					return {
+						...sourceChannel,
+						icon,
+						backgroundColor,
+					};
+				});
 			});
 	}
 

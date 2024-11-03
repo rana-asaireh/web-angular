@@ -1,20 +1,16 @@
 <div class="d-flex gap-2" *ngIf="info">
 	<div
 		class="d-flex justify-content-center align-items-center rounded-lg"
-		[ngClass]="[
-			info.backgroundClass,
-			info.textColor,
-			info.sectionName === JOB_SOURCING ? 'job-sourcing-icon-container' : 'icon-container'
-		]"
+		[ngClass]="[info.backgroundClass, info.textColor, containerClass]"
 	>
-		<i [ngClass]="[info.icon, info.sectionName === JOB_SOURCING ? 'fs-32' : 'fs-18']"></i>
+		<i [ngClass]="[info.icon, iconFontSizeClass]"></i>
 	</div>
 
 	<div>
-		<p class="m-0 font-weight-bold" [ngClass]="info.sectionName === JOB_SOURCING ? 'fs-32' : 'fs-20'">
+		<p class="m-0 font-weight-bold" [ngClass]="[countFontSizeClass]">
 			{{ info.count }}
 		</p>
-		<p class="m-0 fs-14 color-text" [ngClass]="info.sectionName === JOB_SOURCING ? 'text-capitalize' : ''">
+		<p class="m-0 fs-14 color-text" [ngClass]="[descriptionTextTransformClass]">
 			{{ info.description | translate }}
 		</p>
 	</div>

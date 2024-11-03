@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { JOB_SOURCING } from '@shared/constants/general';
 
 @Component({
@@ -6,7 +6,7 @@ import { JOB_SOURCING } from '@shared/constants/general';
 	templateUrl: './info-with-icon.component.html',
 	styleUrls: ['./info-with-icon.component.scss'],
 })
-export class InfoWithIconComponent {
+export class InfoWithIconComponent implements OnInit {
 	@Input() info?: {
 		count: number;
 		description: string;
@@ -16,5 +16,16 @@ export class InfoWithIconComponent {
 		sectionName?: string;
 	};
 	JOB_SOURCING = JOB_SOURCING;
-	constructor() {}
+	containerClass?: string;
+	iconFontSizeClass?: string;
+	countFontSizeClass?: string;
+	descriptionTextTransformClass?: string;
+
+	ngOnInit(): void {
+		this.containerClass =
+			this.info?.sectionName === JOB_SOURCING ? 'job-sourcing-icon-container' : 'icon-container';
+		this.iconFontSizeClass = this.info?.sectionName === JOB_SOURCING ? 'fs-32' : 'fs-18';
+		this.countFontSizeClass = this.info?.sectionName === JOB_SOURCING ? 'fs-32' : 'fs-20';
+		this.descriptionTextTransformClass = this.info?.sectionName === JOB_SOURCING ? 'text-capitalize' : '';
+	}
 }
