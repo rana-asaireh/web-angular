@@ -367,6 +367,14 @@ export class DashboardV2Service {
 				);
 			}
 
+			if (userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_LAST_STAGE_STATUS]) {
+				this.templateApi(
+					apiPaths.dashboard.lastStageStatus,
+					{ ...filterParams, ...sectionsParams.lastStageStatusParams },
+					'last_stage_status',
+				);
+			}
+
 			this.templateApi(apiPaths.admin.jobPosting.getStatuses, undefined, 'job_status');
 
 			if (canShowTemplatesList) {

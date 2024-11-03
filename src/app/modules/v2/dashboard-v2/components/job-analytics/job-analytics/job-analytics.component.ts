@@ -14,7 +14,7 @@ import { objectWithoutNullableDataV2 } from '@shared/utilities/object';
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { yearMonthDay } from '@shared/utilities/dates';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { STAGE_ORDER } from '@shared/constants/stages';
+import { STAGE_ORDER, STAGE_NAME } from '@shared/constants/stages';
 import { StageTemplate, StageTemplateList } from '@shared/models/stages.model';
 import { MODAL_TYPES, ModalComponent } from '@shared/components/modal/modal.component';
 import { TranslateService } from '@ngx-translate/core';
@@ -43,6 +43,7 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 	allData: any;
 	currentLang = this.currentUserService.getCurrentLanguage().toUpperCase();
 	STAGE_ORDER = STAGE_ORDER;
+	STAGE_NAME = STAGE_NAME;
 	Object = Object;
 	apiPaths = apiPaths;
 	jobDetails!: { description: string; total: number; icon: string; status: string }[];
@@ -56,7 +57,7 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 		class: string;
 	}[];
 	dropdownYears = ['vacancyAnalysisYear', 'applicationStatsYearFilter', 'jobsByCountriesAndCitiesYearFilter'];
-	dropdownStageTemplates = ['recruitmentFunnelStageTemplate', 'hiringStatusStageTemplate'];
+	dropdownStageTemplates = ['recruitmentFunnelStageTemplate', 'hiringStatusStageTemplate', 'lastStageStatusTemplate'];
 	selectedRecruiters: { [key: string]: SelectedFilterTag } = {};
 	selectedJobs: { [key: string]: SelectedFilterTag } = {};
 	selectedRecruitersTags: SelectedFilterTag[] = [];
@@ -244,6 +245,15 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 			classes: 'h-md',
 		},
 	};
+	lastStageStatusTemplate: DynamicInput = {
+		key: 'last_stage_status_template',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		label: '',
+		config: {
+			hideTopLabel: true,
+			classes: 'h-md',
+		},
+	};
 	dashboardSchema: FiltersSchema[] = [];
 	offCanvasSchema: OffcanvasWrapper = {
 		title: 'dashboard.side_filter',
@@ -264,12 +274,17 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 		currentHiringStatusParams: {},
 		funnelAnalytics: {},
 		recruitmentConversions: {},
+		lastStageStatusParams: {},
 	};
 	isFilterLoaded = false;
 	allDataSubscription: Subscription | undefined;
 	userPermissions: { [key: string]: boolean } = {};
 	ADMIN_ROLES = ADMIN_ROLES;
 	unitsChildernFormGroup = new FormGroup({});
+	lastStageStatus: { count: number; name: string }[] = [];
+	successfulClass?: string;
+	unsuccessfulClass?: string;
+	defaultClass?: string;
 
 	constructor(
 		private dashboardV2Service: DashboardV2Service,
@@ -416,6 +431,8 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 				this.allData.common_keywords = this.allData?.search?.common_keywords?.docs?.map((item: any) => {
 					return { name: item._id, percentage: (item.count / this.allData.search.total_searches).toFixed(2) };
 				});
+
+				this.lastStageStatus = this.allData?.last_stage_status || [];
 
 				this.paginationService.setPagination(
 					this.paginationService.pagination.page,
@@ -574,6 +591,7 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 	loadApplications({
 		params,
 		withCurrentHiringStatusParams,
+		withLastStageStatusParams,
 	}: {
 		params: {
 			stage?: string;
@@ -583,6 +601,7 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 			order?: string;
 		};
 		withCurrentHiringStatusParams?: boolean;
+		withLastStageStatusParams?: boolean;
 	}): void {
 		this.modal.componentInstance.loading = true;
 		this.dashboardV2Service
@@ -590,6 +609,7 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 				...objectWithoutNullableDataV2({
 					...params,
 					...(withCurrentHiringStatusParams && { ...this.sectionsParams.currentHiringStatusParams }),
+					...(withLastStageStatusParams && { ...this.sectionsParams.lastStageStatusParams }),
 				}),
 				...this.route.snapshot.queryParams,
 			})
@@ -916,6 +936,7 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 			custom_to,
 			hiring_status_stage_template,
 			funnel_analytics_stage_template,
+			last_stage_status_template,
 		} = this.formGroup.getRawValue();
 		const customFrom = yearMonthDay(custom_from);
 		const customTo = yearMonthDay(custom_to);
@@ -948,6 +969,9 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 			},
 			funnelAnalytics: {
 				...(funnel_analytics_stage_template && { funnel_analytics_stage_template }),
+			},
+			lastStageStatusParams: {
+				...(last_stage_status_template && { last_stage_status_template }),
 			},
 			recruitmentConversions: {
 				job_posts: Object.keys(this.selectedJobs),
@@ -990,6 +1014,17 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 			this.orgStructureLevelSchemas[index]?.answer?.length &&
 			!this.orgStructureLevelSchemas[index + 1]?.answer?.length
 		);
+	}
+
+	setStageClassName(item: any): string {
+		if (item === STAGE_NAME.SUCCESSFUL) {
+			return 'bg-success-100 text-success';
+		} else if (item === STAGE_NAME.UNSUCCESSFUL) {
+			return 'bg-danger-100 text-danger';
+		} else if (item !== STAGE_ORDER.UNSUCCESSFUL && item?.name !== STAGE_ORDER.SUCCESSFUL) {
+			return 'bg-primary-100';
+		}
+		return '';
 	}
 
 	ngOnDestroy() {
