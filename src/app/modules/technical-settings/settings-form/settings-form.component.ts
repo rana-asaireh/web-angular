@@ -1462,6 +1462,28 @@ export class SettingsFormComponent implements OnInit {
 			switchSize: 'sm',
 		},
 	};
+	hideResidencyId: DynamicInput = {
+		key: 'show_residency_id',
+		label: 'technical_settings.hide_residency_id',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+	hideNationalSecurityId: DynamicInput = {
+		key: 'show_national_security_id',
+		label: 'technical_settings.hide_national_security_id',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
 
 	getWebsiteSettings(): void {
 		this.websiteSettingsService.loadWebsiteSettings().subscribe(websiteSettings => {
@@ -1612,6 +1634,10 @@ export class SettingsFormComponent implements OnInit {
 				...this.performanceMeasurementEnabled,
 				value: websiteSettings.performance_measurement_enabled,
 			};
+			this.hideNationalSecurityId = {
+				...this.hideNationalSecurityId,
+				value: !websiteSettings.show_national_security_id,
+			};
 			formValue.hide_jobs_filter_from_candidate_side = websiteSettings.hide_jobs_filter_from_candidate_side;
 			formValue.hide_jobs_from_candidate_side = websiteSettings.hide_jobs_from_candidate_side;
 			formValue.hide_my_jobs_from_candidate_side = websiteSettings.hide_my_jobs_from_candidate_side;
@@ -1628,6 +1654,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.enable_salary_percentage_calculation = websiteSettings.enable_salary_percentage_calculation;
 			formValue.enable_onsite_offer_invitation = websiteSettings.enable_onsite_offer_invitation;
 			formValue.switch_to_cloudflare_recaptcha = websiteSettings.switch_to_cloudflare_recaptcha;
+			formValue.show_residency_id = !websiteSettings.show_residency_id;
 			formValue.show_job_suggestions = websiteSettings.show_job_suggestions;
 			formValue.evaluation_form_score = websiteSettings.evaluation_form_score;
 			formValue.company_name_en = websiteSettings.translations[LANGUAGE.EN.toUpperCase()].company_name;
@@ -2017,6 +2044,8 @@ export class SettingsFormComponent implements OnInit {
 				hiring_manager_suggesting_job: !!this.formGroup.value.hiring_manager_suggesting_job,
 				enable_salary_percentage_calculation: !!this.formGroup.value.enable_salary_percentage_calculation,
 				switch_to_cloudflare_recaptcha: !!this.formGroup.value.switch_to_cloudflare_recaptcha,
+				show_national_security_id: !!!this.formGroup.value.show_national_security_id,
+				show_residency_id: !!!this.formGroup.value.show_residency_id,
 				enable_onsite_offer_invitation: !!this.formGroup.value.enable_onsite_offer_invitation,
 				evaluation_form_score: this.formGroup.value.evaluation_form_score + '',
 				hide_jobs_from_candidate_side: !!this.formGroup.value.hide_jobs_from_candidate_side,

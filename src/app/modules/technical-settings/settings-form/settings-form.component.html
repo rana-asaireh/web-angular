@@ -429,6 +429,17 @@
 						[formGroup]="formGroup"
 					></hyr-dynamic-input-painter>
 					<hyr-dynamic-input-painter
+						*ngIf="formGroup.value.internal_database"
+						class="d-flex w-100"
+						[inputData]="hideNationalSecurityId"
+						[formGroup]="formGroup"
+					></hyr-dynamic-input-painter>
+					<hyr-dynamic-input-painter
+						class="d-flex w-100"
+						[inputData]="hideResidencyId"
+						[formGroup]="formGroup"
+					></hyr-dynamic-input-painter>
+					<hyr-dynamic-input-painter
 						class="d-flex w-100"
 						[inputData]="hideJobsFilterFromCandidateSide"
 						[formGroup]="formGroup"

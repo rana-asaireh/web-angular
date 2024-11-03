@@ -10,6 +10,8 @@
         "profile_action_automated":"قبول/رفض الملف الشخصي بشكل تلقائي",
         "technical_support" : "الدعم الفني",
         "switch_to_cloudflare_recaptcha" : "تحويل الى تحقق الامان الخاص بكلاود فلير",
+        "hide_national_security_id" : "إخفاء رقم الهوية الوطنية",
+        "hide_residency_id" : "إخفاء معرف الإقامة",
         "company_name_en" : "اسم الشركة (الإنجليزية)",
         "company_name_ar" : "اسم الشركة (العربية)",
         "enable_onsite_offer_invitation": "تمكين دعوة التوقيع في الموقع",
