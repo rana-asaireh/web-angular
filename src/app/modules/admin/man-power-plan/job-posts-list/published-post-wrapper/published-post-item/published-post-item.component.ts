@@ -12,6 +12,7 @@ import { InfoSectionCard } from '@shared/models/info-section-card.model';
 import { OrgStructureService } from 'src/app/modules/admin/org-structure/service/org-structure.service';
 import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
 import { INPUT_ACTION } from '@shared/constants/general';
+import { FIXED_ROLES_KEYS } from '@shared/constants/roles';
 
 @Component({
 	selector: 'hyr-published-post-item',
@@ -98,10 +99,30 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 	}
 
 	showDetails(): void {
+		if (
+			this.websiteSettings?.show_full_job_details &&
+			this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.HIRING_MANAGER)
+		) {
+			this.openJobPostSubmit();
+		} else {
+			this.jobRequisitionsSentShowDetails();
+		}
+	}
+
+	jobRequisitionsSentShowDetails(): void {
+		this.setPathToLocalStorage();
+		this.router.navigate([`admin/man-power-plan/details`, { jobPostId: this.jobPost._id }]);
+	}
+
+	setPathToLocalStorage(): void {
 		const queryParams = this.route.snapshot.queryParams;
 		this.localStorageService.setLocalStorageItem('path', location.pathname);
 		this.localStorageService.setLocalStorageItem('queryParams', JSON.stringify(queryParams));
-		this.router.navigate([`admin/man-power-plan/details`, { jobPostId: this.jobPost._id }]);
+	}
+
+	openJobPostSubmit(): void {
+		this.setPathToLocalStorage();
+		this.router.navigate([`/admin/man-power-plan/edit-vacancy/${this.jobPost._id}`]);
 	}
 
 	getAgencies(jobPost: JobPost): string[] {
