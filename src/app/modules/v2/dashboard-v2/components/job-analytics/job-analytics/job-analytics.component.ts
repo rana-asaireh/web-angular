@@ -10,7 +10,7 @@ import { apiPaths } from '@shared/api-paths';
 import { DASHBOARD_JOB_STATUS } from '@shared/constants/jobs';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { getPaginationInitials } from '@shared/constants/general';
-import { JOB_SOURCING_ICONS } from '@shared/constants/dashboard';
+import { JOB_SOURCING_STYLE_CONFIG } from '@shared/constants/dashboard';
 import { objectWithoutNullableDataV2 } from '@shared/utilities/object';
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { yearMonthDay } from '@shared/utilities/dates';
@@ -44,9 +44,8 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 	allData: any;
 	currentLang = this.currentUserService.getCurrentLanguage().toUpperCase();
 	STAGE_ORDER = STAGE_ORDER;
-	JOB_SOURCING_ICONS = JOB_SOURCING_ICONS;
-	jobSourcing!: { count: number; source: string }[];
-	jobSourcingWithIcons!: { count: number; source: string; icon: string; backgroundColor: string }[];
+	JOB_SOURCING_STYLE_CONFIG = JOB_SOURCING_STYLE_CONFIG;
+	jobSourcingDetailsWithStyles!: { count: number; source: string; icon: string; backgroundColor: string }[];
 
 	Object = Object;
 	apiPaths = apiPaths;
@@ -427,15 +426,16 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 					this.allData.latest_activities?.totalDocs,
 					this.allData.latest_activities?.limit,
 				);
-				this.jobSourcing = this.allData?.job_sourcing_channels?.docs;
-				this.jobSourcingWithIcons = this.jobSourcing.map(sourceChannel => {
-					const { icon, backgroundColor } = this.getIconAndBackground(sourceChannel.source);
-					return {
-						...sourceChannel,
-						icon,
-						backgroundColor,
-					};
-				});
+				this.jobSourcingDetailsWithStyles = this.allData?.job_sourcing_channels?.docs.map(
+					(sourceChannel: { source: string }) => {
+						const { icon, backgroundColor } = this.getIconAndBackground(sourceChannel?.source);
+						return {
+							...sourceChannel,
+							icon,
+							backgroundColor,
+						};
+					},
+				);
 			});
 	}
 
@@ -1007,7 +1007,7 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 	}
 	/**
 	 * This method takes a `source` string, and uses it as a key
-	 * to look up values in the `JOB_SOURCING_ICONS` object. It returns an object containing
+	 * to look up values in the `JOB_SOURCING_STYLE_CONFIG` object. It returns an object containing
 	 * the icon and background color associated with the specified source.
 	 *
 	 * @param source - The source used to determine the icon and background color.
@@ -1015,9 +1015,9 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 	 * properties based on the provided source, or default values if the source is undefined.
 	 */
 	getIconAndBackground(source: string): { icon: string; backgroundColor: string } {
-		const key = source.toUpperCase() as keyof typeof JOB_SOURCING_ICONS;
-		const icon = JOB_SOURCING_ICONS[key]?.icon;
-		const backgroundColor = JOB_SOURCING_ICONS[key]?.backgroundColor || 'bg-primary-100';
+		const key = source.toUpperCase() as keyof typeof JOB_SOURCING_STYLE_CONFIG;
+		const icon = JOB_SOURCING_STYLE_CONFIG[key]?.icon;
+		const backgroundColor = JOB_SOURCING_STYLE_CONFIG[key]?.backgroundColor || 'bg-primary-100';
 		return { icon, backgroundColor };
 	}
 
