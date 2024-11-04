@@ -274,7 +274,7 @@ export class CurrentUserService {
 		currentUserData = currentUserData ? currentUserData : sessionStorage.getItem('user');
 		const parsedCurrentUserData = JSON.parse(currentUserData as any);
 		parsedCurrentUserData.token = token;
-		this.setUserData(parsedCurrentUserData, rememberMe);
+		this.setUserData(parsedCurrentUserData, rememberMe, false);
 	}
 
 	setProfilePicture(profilePicture: string): void {
