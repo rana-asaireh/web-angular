@@ -5,68 +5,66 @@
 		</a>
 	</li>
 </ul>
-<div class="d-flex flex-wrap row-cols-1 row-cols-md-2 row-cols-xl-4 mx-n2">
-	<hyr-primary-card-wrapper
-		*ngFor="let filteredBenefitsItem of filteredBenefitsList"
+<div class="d-flex flex-wrap mx-n2">
+	<hyr-scrollable-container-wrapper
 		[withPadding]="false"
-		[withH100]="true"
-		background="bg-primary-5"
-		class="px-2"
+		*ngFor="let filteredBenefitsItem of filteredBenefitsList"
+		class="px-2 col-12 col-md-6 col-xl-3"
 	>
-		<ng-template #headerTemplate>
-			<p class="font-weight-bold mb-0">
-				{{ "settings.offer_settings." + SALARY_BENEFITS?.[filteredBenefitsItem[0].type] | translate }}
-			</p>
-		</ng-template>
 		<ng-template #itemTemplate>
-			<hyr-scrollable-container-wrapper [withPadding]="false">
-				<ng-template #itemTemplate>
-					<div class="pb-3 benefit-container">
-						<div class="py-3 fs-14">
-							<div *ngFor="let jobBenefit of filteredBenefitsItem; let last = last">
-								<div
-									class="d-flex align-items-baseline justify-content-between gap-1 px-3"
-									[ngClass]="last ? 'pb-3' : 'pb-1'"
-								>
-									<span class="text-color break-word">
-										{{ jobBenefit | getFieldTranslation: 'name' }}
-									</span>
-									<span class="text-color pt-2" *ngIf="jobBenefit.details.amount">
-										{{ jobBenefit.details.amount }} {{ defaultCurrency }}
-									</span>
-									<span class="text-color pt-2" *ngIf="jobBenefit.details.percentage">
-										{{ jobBenefit.details.percentage }} %
-									</span>
-									<span class="text-color break-word pt-2" *ngIf="jobBenefit.details.formula">
-										{{ jobBenefit.details.formula }}
-									</span>
-								</div>
-							</div>
-							<div *ngFor="let jobBenefit of filteredBenefitsItem; let index = index">
-								<div
-									*ngIf="jobBenefit.sub_benefits?.length"
-									class="rounded-bottom"
-									[ngClass]="index === 0 ? 'pt-3 border-top' : ''"
-								>
-									<span *ngIf="index === 0" class="font-weight-bold px-3">
-										{{ 'settings.offer_settings.sub_benefits_new' | translate }}
-									</span>
-									<div class="d-flex flex-column mt-2 gap-1 text-color px-3">
-										<div *ngFor="let subBenefit of jobBenefit.sub_benefits">
-											<p class="break-word mb-2">
-												{{ subBenefit | getFieldTranslation: 'name' }}
-											</p>
-											<p class="m-0 text-color">{{ subBenefit.percentage }} %</p>
+			<div class="d-flex flex-column row-gap-1 scroll-card">
+				<hyr-primary-card-wrapper
+					[withPadding]="false"
+					[withH100]="true"
+					[showHeader]="selectedTab === SALARY_BENEFITS_TYPES_LIST.ALL"
+					background="bg-primary-5"
+					*ngFor="let jobBenefit of filteredBenefitsItem; let last = last"
+				>
+					<ng-template #headerTemplate>
+						<p class="font-weight-bold mb-0">
+							{{ "settings.offer_settings." + SALARY_BENEFITS?.[filteredBenefitsItem[0].type] | translate }}
+						</p>
+					</ng-template>
+					<ng-template #itemTemplate>
+						<div class="">
+							<div class="py-3 fs-14 benefit-container">
+								<div>
+									<div class="d-flex align-items-baseline justify-content-between gap-1 px-3 pb-3">
+										<span class="text-color break-word">
+											{{ jobBenefit | getFieldTranslation: 'name' }}
+										</span>
+										<span class="text-color pt-2" *ngIf="jobBenefit.details.amount">
+											{{ jobBenefit.details.amount }} {{ defaultCurrency }}
+										</span>
+										<span class="text-color pt-2" *ngIf="jobBenefit.details.percentage">
+											{{ jobBenefit.details.percentage }} %
+										</span>
+										<span class="text-color break-word pt-2" *ngIf="jobBenefit.details.formula">
+											{{ jobBenefit.details.formula }}
+										</span>
+									</div>
+
+									<div *ngIf="jobBenefit.sub_benefits?.length" class="rounded-bottom pt-3 border-top">
+										<span class="font-weight-bold px-3">
+											{{ 'settings.offer_settings.sub_benefits_new' | translate }}
+										</span>
+										<div class="d-flex flex-column mt-2 gap-1 text-color px-3">
+											<div *ngFor="let subBenefit of jobBenefit.sub_benefits">
+												<p class="break-word mb-2">
+													{{ subBenefit | getFieldTranslation: 'name' }}
+												</p>
+												<p class="m-0 text-color">{{ subBenefit.percentage }} %</p>
+											</div>
 										</div>
 									</div>
 								</div>
 							</div>
 						</div>
-					</div>
-				</ng-template>
-			</hyr-scrollable-container-wrapper>
+					</ng-template>
+				</hyr-primary-card-wrapper>
+			</div>
 		</ng-template>
-	</hyr-primary-card-wrapper>
+	</hyr-scrollable-container-wrapper>
 </div>
 <div
 	*ngIf="!filteredBenefitsList.length"
