@@ -23,6 +23,7 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { Stage } from '@shared/models/stages.model';
 import { capitalizeSentences } from '@shared/utilities/string';
 import { OFFER_INVITATION_STATUS } from '@shared/constants/general';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 @Component({
 	selector: 'hyr-quick-shared-approve',
 	templateUrl: './quick-shared-approve.component.html',
@@ -70,6 +71,8 @@ export class QuickSharedApproveComponent implements OnInit {
 	isActionButtonDisabled = false;
 	currentStageName!: string;
 	showJustLastOrgUnit = true;
+	timeoutNavigation: NodeJS.Timeout | undefined;
+
 	constructor(
 		private jobPostListService: JobPostListService,
 		private route: ActivatedRoute,
@@ -80,6 +83,7 @@ export class QuickSharedApproveComponent implements OnInit {
 		private translateService: TranslateService,
 		private websiteSettingsService: WebsiteSettingsService,
 		private router: Router,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
@@ -139,6 +143,7 @@ export class QuickSharedApproveComponent implements OnInit {
 					}
 					if (data?.action_status) {
 						this.actionStatus = data.action_status;
+						this.automaticallyNavigateToUserPage();
 					}
 
 					this.offer = data?.offer;
@@ -149,6 +154,14 @@ export class QuickSharedApproveComponent implements OnInit {
 				}
 			}
 		});
+	}
+
+	automaticallyNavigateToUserPage(): void {
+		if (this.currentUserService.isCurrentUserLoggedIn()) {
+			this.timeoutNavigation = setTimeout(() => {
+				this.router.navigate([this.currentUserService.getUserDefaultPage()]);
+			}, 5000);
+		}
 	}
 
 	acceptOffer(
@@ -172,6 +185,7 @@ export class QuickSharedApproveComponent implements OnInit {
 						},
 					);
 					this.showPublicAction = false;
+					this.automaticallyNavigateToUserPage();
 				},
 				_ => {
 					this.isActionButtonDisabled = false;
@@ -198,6 +212,7 @@ export class QuickSharedApproveComponent implements OnInit {
 						},
 					);
 					this.showPublicAction = false;
+					this.automaticallyNavigateToUserPage();
 				},
 				_ => {
 					this.isActionButtonDisabled = false;
@@ -233,6 +248,7 @@ export class QuickSharedApproveComponent implements OnInit {
 									},
 								);
 								this.showPublicAction = false;
+								this.automaticallyNavigateToUserPage();
 								subscribe.next();
 							});
 					} else {
@@ -246,6 +262,7 @@ export class QuickSharedApproveComponent implements OnInit {
 									},
 								);
 								this.showPublicAction = false;
+								this.automaticallyNavigateToUserPage();
 								subscribe.next();
 							});
 					}
@@ -394,7 +411,8 @@ export class QuickSharedApproveComponent implements OnInit {
 							classname: 'bg-success text-light',
 						},
 					);
-					this.setupPageData(this.actionToken);
+					this.showPublicAction = false;
+					this.automaticallyNavigateToUserPage();
 				},
 				_ => {
 					this.isActionButtonDisabled = false;
@@ -419,7 +437,8 @@ export class QuickSharedApproveComponent implements OnInit {
 						classname: 'bg-success text-light',
 					},
 				);
-				this.setupPageData(this.actionToken);
+				this.showPublicAction = false;
+				this.automaticallyNavigateToUserPage();
 			});
 	}
 	performJobRequisitionAction(action: boolean, data: { comment: string } = { comment: '' }): void {
@@ -435,6 +454,7 @@ export class QuickSharedApproveComponent implements OnInit {
 				classname: 'bg-success text-light',
 			});
 			this.showPublicAction = false;
+			this.automaticallyNavigateToUserPage();
 		});
 	}
 
@@ -532,7 +552,8 @@ export class QuickSharedApproveComponent implements OnInit {
 							action === OFFER_INVITATION_STATUS.ACCEPTED ? 'accepted' : 'rejected'
 						}_successfully`,
 					});
-					this.setupPageData(this.actionToken);
+					this.showPublicAction = false;
+					this.automaticallyNavigateToUserPage();
 				},
 				() => {
 					this.offer = { ...this.offer };
@@ -553,5 +574,12 @@ export class QuickSharedApproveComponent implements OnInit {
 				action: this.actionToken,
 			},
 		});
+	}
+
+	navigateToLandingPage(): void {
+		if (this.timeoutNavigation) {
+			clearTimeout(this.timeoutNavigation);
+		}
+		this.router.navigate(['/']);
 	}
 }
