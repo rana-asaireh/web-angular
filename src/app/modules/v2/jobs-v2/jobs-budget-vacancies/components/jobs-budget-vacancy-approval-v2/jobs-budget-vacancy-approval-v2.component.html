@@ -3,17 +3,11 @@
 	[canShowSearch]="true"
 	[searchData]="searchData"
 	[withDynamicFilter]="withDynamicFilter"
-	[searchSchema]="budgetVacanciesSchema"
+	[searchSchema]="budgetVacanciesApprovalSchema"
 	[websiteSettings]="websiteSettings"
 	(resetSearch)="reset()"
 	class="w-100"
->
-	<ng-template #item>
-		<div class="d-flex align-items-center gap-1 flex-wrap flex-lg-nowrap w-100">
-			<hyr-job-post-import (importedJobs)="loadPosts()" class="w-lg-100"></hyr-job-post-import>
-		</div>
-	</ng-template>
-</hyr-page-header-wrapper>
+></hyr-page-header-wrapper>
 
 <div class="mt-4 font-weight-bold text-left">
 	{{ searchData?.hits?.total?.value }} <span class="text-color">{{ 'man_power_plan.vacancies' | translate }}</span>

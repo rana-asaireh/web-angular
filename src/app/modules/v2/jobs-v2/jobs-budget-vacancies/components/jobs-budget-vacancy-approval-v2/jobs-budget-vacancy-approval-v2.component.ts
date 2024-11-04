@@ -17,7 +17,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { ToastService } from '@shared/services/toast/toast.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { isNotNullable } from '@shared/utilities/object';
-import { getJobsBudgetVacanciesSchema } from '@v2/search/schemas/jobs-budget-vacancies-schema';
+import { getJobsBudgetVacanciesApprovalSchema } from '@v2/search/schemas/jobs-budget-vacancies-approval-schema';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { JobPostListService } from 'src/app/modules/admin/man-power-plan/job-posts-list/job-post-list.service';
 import { JobSeekerJobsService } from 'src/app/modules/job-seeker/jobs/job-seeker-jobs.service';
@@ -41,7 +41,7 @@ export class JobsBudgetVacancyApprovalV2Component implements OnInit {
 	canDelete = false;
 	searchData!: ElasticResponse;
 	withDynamicFilter = false;
-	budgetVacanciesSchema: FiltersSchema[] = [];
+	budgetVacanciesApprovalSchema: FiltersSchema[] = [];
 	type = JOBS_TABS.BUDGETED_VACANCY_APPROVAL;
 	currentUserLanguage = '';
 
@@ -62,9 +62,7 @@ export class JobsBudgetVacancyApprovalV2Component implements OnInit {
 	ngOnInit(): void {
 		this.getWebsiteSettings();
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
-		this.budgetVacanciesSchema = getJobsBudgetVacanciesSchema({
-			canShowJobType: false,
-		});
+		this.budgetVacanciesApprovalSchema = getJobsBudgetVacanciesApprovalSchema();
 	}
 
 	getWebsiteSettings(): void {

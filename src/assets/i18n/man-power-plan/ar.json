@@ -342,6 +342,12 @@
         "pin_v1":"تثبيت",
         "unpin_v1":"إلغاء التثبيت",
         "job_pinned_successfully": "تم تثبيت الوظيفة بنجاح",
-        "job_unpinned_successfully": "تم إلغاء تثبيت الوظيفة بنجاح"
+        "job_unpinned_successfully": "تم إلغاء تثبيت الوظيفة بنجاح",
+        "approve_vacancy": "الموافقة على الشاغر",
+        "reject_vacancy": "رفض الشاغر",
+        "approve_vacancy_confirmation": "هل أنت متأكد أنك تريد الموافقة على هذا الشاغر؟",
+        "reject_vacancy_confirmation": "هل أنت متأكد أنك تريد رفض هذا الشاغر؟",
+        "vacancy_approved_successfully": "تمت الموافقة على الشاغر بنجاح!",
+        "vacancy_rejected_successfully": "تم رفض الشاغر بنجاح!"
     }
 }

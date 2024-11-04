@@ -850,7 +850,12 @@
 						></hyr-button>
 					</div>
 				</div>
-				<hyr-button label="others.submit" (clicked)="formSubmitted()"></hyr-button>
+				<hyr-button
+					label="others.submit"
+					[loading]="saving"
+					[disabled]="saving"
+					(clicked)="formSubmitted()"
+				></hyr-button>
 			</form>
 		</ng-template>
 	</hyr-primary-card-wrapper>
