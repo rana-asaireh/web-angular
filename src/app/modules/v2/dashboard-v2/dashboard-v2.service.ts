@@ -8,7 +8,12 @@ import { ElasticResponse, Hit } from '@shared/models/elastic.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { AgePipe } from '@shared/pipes/age.pipe';
-import { DashboardOffersList, DashboardTableRow, JobsTitlesList } from '@shared/models/dashboard-data.model';
+import {
+	DashboardOffersList,
+	DashboardTableRow,
+	JobsTitlesList,
+	JobSourcingResponse,
+} from '@shared/models/dashboard-data.model';
 import { DASHBOARD_JOB_STATUS } from '@shared/constants/jobs';
 import { DropdownItem } from '@shared/models/dropdown-list-item.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
@@ -676,6 +681,59 @@ export class DashboardV2Service {
 					return data;
 				}),
 			);
+	}
+
+	getLastStageJobs(params: { [key: string]: string | number | boolean }): Observable<JobSourcingResponse> {
+		return this.http.get<JobSourcingResponse>(`${apiPaths.dashboard.getLastStageJobs}`, { params });
+	}
+
+	openLastStageStatusModal(title: string): NgbModalRef {
+		const modal = this.modalReference.open(DashboardModalComponent, {
+			modalDialogClass: 'modal-w-full',
+			centered: true,
+		});
+		modal.componentInstance.title = title;
+		modal.componentInstance.searchPlaceholder = 'dashboard.search';
+		modal.componentInstance.columns = [
+			{
+				header: 'dashboard.job_id',
+				key: 'job_number',
+			},
+			{
+				header: 'dashboard.job_title',
+				key: 'job_title',
+			},
+			{
+				header: 'dashboard.total_candidates_in_stage',
+				key: 'job_total_candidates',
+			},
+			{
+				header: '',
+				key: 'application_details',
+			},
+		];
+		modal.componentInstance.loading = false;
+		return modal;
+	}
+
+	mapLastStageDetailsToDashboardColumns(lastStagesData: JobSourcingResponse): DashboardTableRow[] {
+		return lastStagesData?.docs.map(data => {
+			return {
+				job_number: data?.job_post_number,
+				job_title: data?.basic_details?.title,
+				job_total_candidates: data?.jobseeker_count,
+
+				//TODO
+
+				// application_details: {
+				// 	isButton: true,
+				// 	icon: 'ri-eye-fill',
+				// 	clicked: () => {
+				// 		window.open(`${getAlpha()}/jobs/details/${data._id}`);
+				// 	},
+				// },
+			};
+		});
 	}
 
 	destroyApiCall(): void {

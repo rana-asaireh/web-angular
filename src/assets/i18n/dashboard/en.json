@@ -270,6 +270,8 @@
     "year":"Year",
     "v2.avg_Inviews": "Inviews",
     "include_all_sub_units":"Include All Sub Units",
-    "last_stage_status":"Last Stage Status"
+    "last_stage_status":"Last Stage Status",
+    "search": "Search",
+    "total_candidates_in_stage": "Total Candidates in Stage"
 }
 }

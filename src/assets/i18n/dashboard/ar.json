@@ -270,6 +270,9 @@
         "year":"السنة",
         "v2.avg_Inviews": "لانفيوز",
         "include_all_sub_units":"تضمين جميع الوحدات الفرعية",
-        "last_stage_status":"حالة آخر مرحلة"
+        "last_stage_status":"حالة آخر مرحلة",
+        "search": "بحث",
+        "total_candidates_in_stage": "إجمالي المرشحين في المرحلة"
+
         }
 }

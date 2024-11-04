@@ -267,3 +267,26 @@ export interface FilterPayload {
 	order?: string;
 	search?: string;
 }
+
+interface JobBasicDetails {
+	title: string;
+}
+
+interface JobDoc {
+	basic_details: JobBasicDetails;
+	job_post_number: number;
+	jobseeker_count: number;
+}
+
+export interface JobSourcingResponse {
+	docs: JobDoc[];
+	totalDocs: number;
+	limit: number;
+	page: number;
+	totalPages: number;
+	pagingCounter: number;
+	hasPrevPage: boolean;
+	hasNextPage: boolean;
+	prevPage: number | null;
+	nextPage: number | null;
+}

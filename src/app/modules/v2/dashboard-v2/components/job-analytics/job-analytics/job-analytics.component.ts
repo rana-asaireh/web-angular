@@ -32,7 +32,7 @@ import { PaginationService } from '@shared/components/hyr-ui/components/paginati
 import { UsersList } from '@shared/models/user.model';
 import { Subject, Subscription } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
-import { FilterPayload } from '@shared/models/dashboard-data.model';
+import { FilterPayload, JobSourcingResponse } from '@shared/models/dashboard-data.model';
 
 @Component({
 	selector: 'hyr-job-analytics',
@@ -591,7 +591,6 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 	loadApplications({
 		params,
 		withCurrentHiringStatusParams,
-		withLastStageStatusParams,
 	}: {
 		params: {
 			stage?: string;
@@ -601,7 +600,6 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 			order?: string;
 		};
 		withCurrentHiringStatusParams?: boolean;
-		withLastStageStatusParams?: boolean;
 	}): void {
 		this.modal.componentInstance.loading = true;
 		this.dashboardV2Service
@@ -609,7 +607,6 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 				...objectWithoutNullableDataV2({
 					...params,
 					...(withCurrentHiringStatusParams && { ...this.sectionsParams.currentHiringStatusParams }),
-					...(withLastStageStatusParams && { ...this.sectionsParams.lastStageStatusParams }),
 				}),
 				...this.route.snapshot.queryParams,
 			})
@@ -1025,6 +1022,73 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 			return 'bg-primary-100';
 		}
 		return '';
+	}
+
+	openLastStageStatusDetailsModal(statusItem: any): void {
+		this.modal = this.dashboardV2Service.openLastStageStatusModal(statusItem?.name as string);
+		this.modal.componentInstance.dashboardFilterQueryString = this.route.snapshot.queryParams;
+		this.modal.componentInstance.path = apiPaths.dashboard.exportApplicationsDetailsToExcel;
+		this.modal.componentInstance.paramInput = { searchInput: 'term' };
+		this.modal.componentInstance.searchKey = 'term';
+		this.modal.componentInstance.pagination = this.pagination;
+		this.modal.componentInstance.defaultParams = { ...this.sectionsParams.currentHiringStatusParams };
+
+		this.loadLastStage({
+			params: { last_stage: statusItem?._id },
+			withLastStageStatusParams: true,
+		});
+
+		this.modal.componentInstance.pageChanged.subscribe(({ page = 1, term = '' }: FilterPayload) => {
+			this.loadLastStage({
+				params: { last_stage: statusItem?._id, page, term },
+				withLastStageStatusParams: true,
+			});
+		});
+		this.modal.componentInstance.searchButtonClicked.subscribe(({ term }: FilterPayload) => {
+			this.loadLastStage({
+				params: { last_stage: statusItem?._id, page: 1, term },
+				withLastStageStatusParams: true,
+			});
+		});
+	}
+
+	loadLastStage({
+		params,
+		withLastStageStatusParams,
+	}: {
+		params: {
+			page?: number;
+			term?: string;
+			last_stage?: string;
+		};
+		withLastStageStatusParams?: boolean;
+	}): void {
+		this.modal.componentInstance.loading = true;
+		this.dashboardV2Service
+			.getLastStageJobs({
+				...objectWithoutNullableDataV2({
+					...params,
+					...(withLastStageStatusParams && { ...this.sectionsParams.lastStageStatusParams }),
+				}),
+				...this.route.snapshot.queryParams,
+			})
+			.subscribe(
+				(res: JobSourcingResponse) => {
+					if (this.modal) {
+						this.modal.componentInstance.rows = this.dashboardV2Service.mapLastStageDetailsToDashboardColumns(
+							res,
+						);
+						this.pagination.page = params.page || 1;
+						this.pagination.collectionSize = res.totalDocs;
+						this.pagination.pageSize = 10;
+						this.modal.componentInstance.pagination = this.pagination;
+						this.modal.componentInstance.loading = false;
+					}
+				},
+				() => {
+					this.modal.componentInstance.loading = false;
+				},
+			);
 	}
 
 	ngOnDestroy() {
