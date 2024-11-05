@@ -295,6 +295,7 @@ export const ADMIN_ROLES = {
 	DASHBOARD_VIEW_JOB_REQUISITION_BREAKDOWN: 'dashboardItems_view_job_requisition_breakdown',
 	DASHBOARD_VIEW_REJECTED_OFFERS: 'dashboardItems_view_rejected_offers',
 	DASHBOARD_SHOW_MY_JOBS: 'dashboard_show_my_jobs',
+	DASHBOARD_VIEW_JOB_SOURCING_CHANNELS: 'dashboardItems_view_job_sourcing_channels',
 	DASHBOARD_FILTER_CONTROL: 'dashboard_filter_control',
 	NOTICE_PERIODS_CREATE: 'noticePeriods_create',
 	NOTICE_PERIODS_UPDATE: 'noticePeriods_update',

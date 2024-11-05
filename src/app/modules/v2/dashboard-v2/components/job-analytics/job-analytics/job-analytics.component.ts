@@ -10,6 +10,7 @@ import { apiPaths } from '@shared/api-paths';
 import { DASHBOARD_JOB_STATUS } from '@shared/constants/jobs';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { getPaginationInitials } from '@shared/constants/general';
+import { JOB_SOURCING_STYLE_CONFIG } from '@shared/constants/dashboard';
 import { objectWithoutNullableDataV2 } from '@shared/utilities/object';
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { yearMonthDay } from '@shared/utilities/dates';
@@ -43,6 +44,7 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 	allData: any;
 	currentLang = this.currentUserService.getCurrentLanguage().toUpperCase();
 	STAGE_ORDER = STAGE_ORDER;
+	jobSourcingDetailsWithStyles!: { count: number; source: string; icon: string; backgroundColor: string }[];
 	Object = Object;
 	apiPaths = apiPaths;
 	jobDetails!: { description: string; total: number; icon: string; status: string }[];
@@ -422,6 +424,7 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 					this.allData.latest_activities?.totalDocs,
 					this.allData.latest_activities?.limit,
 				);
+				this.generateJobSourcingChannelsData();
 			});
 	}
 
@@ -989,6 +992,18 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 			!isLastItem &&
 			this.orgStructureLevelSchemas[index]?.answer?.length &&
 			!this.orgStructureLevelSchemas[index + 1]?.answer?.length
+		);
+	}
+
+	generateJobSourcingChannelsData(): void {
+		this.jobSourcingDetailsWithStyles = this.allData?.job_sourcing_channels?.docs.map(
+			(sourceChannel: { count: number; source: string }) => {
+				const key = sourceChannel?.source?.toUpperCase() as keyof typeof JOB_SOURCING_STYLE_CONFIG;
+				return {
+					...sourceChannel,
+					...JOB_SOURCING_STYLE_CONFIG[key],
+				};
+			},
 		);
 	}
 

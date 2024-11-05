@@ -899,6 +899,7 @@ export const apiPaths = {
 			vacancieStats: `${environment.apiPath}/dashboard/requested-vacancies-stats`,
 		},
 		jobstitles: `${environment.apiPath}/dashboard/jobs-titles`,
+		getJobsSources: `${environment.apiPath}/dashboard/jobs-sources`,
 	},
 	languages: {
 		getAvailableLanguages: `${environment.apiPath}/dictionary-languages`,

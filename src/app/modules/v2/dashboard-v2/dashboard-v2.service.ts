@@ -371,6 +371,10 @@ export class DashboardV2Service {
 			if (canShowTemplatesList) {
 				this.templateApi(apiPaths.admin.stagesBuilder.templates.list, undefined, 'template_list');
 			}
+
+			if (userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_JOB_SOURCING_CHANNELS]) {
+				this.templateApi(apiPaths.dashboard.getJobsSources, filterParams, 'job_sourcing_channels');
+			}
 		},
 		callJobRequisitionsApis: () => {
 			this.templateApi(apiPaths.dashboard.getJobPostData);
