@@ -1,16 +1,20 @@
 <div class="d-flex gap-2" *ngIf="info">
 	<div
 		class="d-flex justify-content-center align-items-center rounded-lg"
-		[ngClass]="[info.backgroundClass, info.textColor, containerClass]"
+		[ngClass]="[
+			info.backgroundClass,
+			info.textColor,
+			info.isLargeContainer ? 'large-icon-container' : 'default-icon-container'
+		]"
 	>
-		<i [ngClass]="[info.icon, iconFontSizeClass]"></i>
+		<i [ngClass]="[info.icon, info.isLargeContainer ? 'fs-32' : 'fs-18']"></i>
 	</div>
 
 	<div>
-		<p class="m-0 font-weight-bold" [ngClass]="[countFontSizeClass]">
+		<p class="m-0 font-weight-bold" [ngClass]="[info.isLargeContainer ? 'fs-32' : 'fs-20']">
 			{{ info.count }}
 		</p>
-		<p class="m-0 fs-14 color-text" [ngClass]="[descriptionTextTransformClass]">
+		<p class="m-0 fs-14 color-text">
 			{{ info.description | translate }}
 		</p>
 	</div>

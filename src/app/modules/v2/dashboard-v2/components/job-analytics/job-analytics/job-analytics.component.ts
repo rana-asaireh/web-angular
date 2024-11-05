@@ -426,16 +426,7 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 					this.allData.latest_activities?.totalDocs,
 					this.allData.latest_activities?.limit,
 				);
-				this.jobSourcingDetailsWithStyles = this.allData?.job_sourcing_channels?.docs.map(
-					(sourceChannel: { source: string }) => {
-						const { icon, backgroundColor } = this.getIconAndBackground(sourceChannel?.source);
-						return {
-							...sourceChannel,
-							icon,
-							backgroundColor,
-						};
-					},
-				);
+				this.generateJobSourcingChannelsData();
 			});
 	}
 
@@ -1005,20 +996,17 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 			!this.orgStructureLevelSchemas[index + 1]?.answer?.length
 		);
 	}
-	/**
-	 * This method takes a `source` string, and uses it as a key
-	 * to look up values in the `JOB_SOURCING_STYLE_CONFIG` object. It returns an object containing
-	 * the icon and background color associated with the specified source.
-	 *
-	 * @param source - The source used to determine the icon and background color.
-	 * @returns object containing the `icon` and `backgroundColor`
-	 * properties based on the provided source, or default values if the source is undefined.
-	 */
-	getIconAndBackground(source: string): { icon: string; backgroundColor: string } {
-		const key = source.toUpperCase() as keyof typeof JOB_SOURCING_STYLE_CONFIG;
-		const icon = JOB_SOURCING_STYLE_CONFIG[key]?.icon;
-		const backgroundColor = JOB_SOURCING_STYLE_CONFIG[key]?.backgroundColor || 'bg-primary-100';
-		return { icon, backgroundColor };
+
+	generateJobSourcingChannelsData(): void {
+		this.jobSourcingDetailsWithStyles = this.allData?.job_sourcing_channels?.docs.map(
+			(sourceChannel: { count: number; source: string }) => {
+				const key = sourceChannel?.source?.toUpperCase() as keyof typeof JOB_SOURCING_STYLE_CONFIG;
+				return {
+					...sourceChannel,
+					...JOB_SOURCING_STYLE_CONFIG[key],
+				};
+			},
+		);
 	}
 
 	ngOnDestroy() {
