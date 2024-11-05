@@ -268,18 +268,24 @@ export interface FilterPayload {
 	search?: string;
 }
 
-interface JobBasicDetails {
-	title: string;
-}
-
-interface JobDoc {
-	basic_details: JobBasicDetails;
-	job_post_number: number;
-	jobseeker_count: number;
-}
-
 export interface JobSourcingResponse {
-	docs: JobDoc[];
+	docs: {
+		_id: string;
+		basic_details: {
+			title: string;
+		};
+		translations: {
+			[key: string]:
+				| {
+						title: string;
+						job_description: string;
+						job_requirements: string;
+				  }
+				| undefined;
+		};
+		job_post_number: number;
+		jobseeker_count: number;
+	}[];
 	totalDocs: number;
 	limit: number;
 	page: number;
@@ -289,4 +295,16 @@ export interface JobSourcingResponse {
 	hasNextPage: boolean;
 	prevPage: number | null;
 	nextPage: number | null;
+}
+
+export interface LastStageStatusItem {
+	key: string;
+	doc_count: number;
+	value: {
+		buckets: {
+			key: string;
+			doc_count: number;
+		}[];
+	};
+	order: number;
 }

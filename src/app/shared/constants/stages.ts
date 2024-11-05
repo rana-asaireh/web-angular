@@ -76,11 +76,6 @@ export const STAGE_EMAIL = {
 	default: EMAIL.YOUR_JOB_APPLICATION_HAS_BEEN_MOVED_TO_NEXT_STAGE,
 };
 
-export const STAGE_NAME = {
-	UNSUCCESSFUL: 'unsuccessful',
-	SUCCESSFUL: 'successful',
-};
-
 export const EMAIL_ACTION = {
 	MOVE_TO_NEXT_STAGE: 'move to next stage',
 	REJECTED_CHECK_LIST_ITEM: 'rejected checklist item',

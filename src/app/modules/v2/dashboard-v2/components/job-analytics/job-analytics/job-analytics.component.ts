@@ -14,7 +14,7 @@ import { objectWithoutNullableDataV2 } from '@shared/utilities/object';
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { yearMonthDay } from '@shared/utilities/dates';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { STAGE_ORDER, STAGE_NAME } from '@shared/constants/stages';
+import { STAGE_ORDER } from '@shared/constants/stages';
 import { StageTemplate, StageTemplateList } from '@shared/models/stages.model';
 import { MODAL_TYPES, ModalComponent } from '@shared/components/modal/modal.component';
 import { TranslateService } from '@ngx-translate/core';
@@ -32,7 +32,7 @@ import { PaginationService } from '@shared/components/hyr-ui/components/paginati
 import { UsersList } from '@shared/models/user.model';
 import { Subject, Subscription } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
-import { FilterPayload, JobSourcingResponse } from '@shared/models/dashboard-data.model';
+import { FilterPayload, JobSourcingResponse, LastStageStatusItem } from '@shared/models/dashboard-data.model';
 
 @Component({
 	selector: 'hyr-job-analytics',
@@ -43,7 +43,6 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 	allData: any;
 	currentLang = this.currentUserService.getCurrentLanguage().toUpperCase();
 	STAGE_ORDER = STAGE_ORDER;
-	STAGE_NAME = STAGE_NAME;
 	Object = Object;
 	apiPaths = apiPaths;
 	jobDetails!: { description: string; total: number; icon: string; status: string }[];
@@ -281,10 +280,11 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 	userPermissions: { [key: string]: boolean } = {};
 	ADMIN_ROLES = ADMIN_ROLES;
 	unitsChildernFormGroup = new FormGroup({});
-	lastStageStatus: { count: number; name: string }[] = [];
+	stageStatusSummary: LastStageStatusItem[] = [];
 	successfulClass?: string;
 	unsuccessfulClass?: string;
 	defaultClass?: string;
+	stageClassNames: string[] = [];
 
 	constructor(
 		private dashboardV2Service: DashboardV2Service,
@@ -432,7 +432,10 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 					return { name: item._id, percentage: (item.count / this.allData.search.total_searches).toFixed(2) };
 				});
 
-				this.lastStageStatus = this.allData?.last_stage_status || [];
+				this.stageStatusSummary = this.allData?.last_stage_status?.stages?.last_stage_counts?.buckets;
+				if (this.stageStatusSummary && this.stageStatusSummary.length > 0) {
+					this.updateStageClassNames();
+				}
 
 				this.paginationService.setPagination(
 					this.paginationService.pagination.page,
@@ -1013,19 +1016,23 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 		);
 	}
 
-	setStageClassName(item: any): string {
-		if (item === STAGE_NAME.SUCCESSFUL) {
-			return 'bg-success-100 text-success';
-		} else if (item === STAGE_NAME.UNSUCCESSFUL) {
-			return 'bg-danger-100 text-danger';
-		} else if (item !== STAGE_ORDER.UNSUCCESSFUL && item?.name !== STAGE_ORDER.SUCCESSFUL) {
-			return 'bg-primary-100';
-		}
-		return '';
+	updateStageClassNames(): void {
+		this.stageClassNames = this.stageStatusSummary.map(statusItem => {
+			const order = statusItem?.order ?? 0;
+
+			switch (order) {
+				case STAGE_ORDER.SUCCESSFUL:
+					return 'bg-success-100 text-success';
+				case STAGE_ORDER.UNSUCCESSFUL:
+					return 'bg-danger-100 text-danger';
+				default:
+					return 'bg-primary-100';
+			}
+		});
 	}
 
 	openLastStageStatusDetailsModal(statusItem: any): void {
-		this.modal = this.dashboardV2Service.openLastStageStatusModal(statusItem?.name as string);
+		this.modal = this.dashboardV2Service.openLastStageStatusModal(statusItem?.value?.buckets[0]?.key as string);
 		this.modal.componentInstance.dashboardFilterQueryString = this.route.snapshot.queryParams;
 		this.modal.componentInstance.path = apiPaths.dashboard.exportApplicationsDetailsToExcel;
 		this.modal.componentInstance.paramInput = { searchInput: 'term' };
@@ -1034,19 +1041,19 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 		this.modal.componentInstance.defaultParams = { ...this.sectionsParams.currentHiringStatusParams };
 
 		this.loadLastStage({
-			params: { last_stage: statusItem?._id },
+			params: { last_stage: statusItem?.key },
 			withLastStageStatusParams: true,
 		});
 
 		this.modal.componentInstance.pageChanged.subscribe(({ page = 1, term = '' }: FilterPayload) => {
 			this.loadLastStage({
-				params: { last_stage: statusItem?._id, page, term },
+				params: { last_stage: statusItem?.key, page, term },
 				withLastStageStatusParams: true,
 			});
 		});
 		this.modal.componentInstance.searchButtonClicked.subscribe(({ term }: FilterPayload) => {
 			this.loadLastStage({
-				params: { last_stage: statusItem?._id, page: 1, term },
+				params: { last_stage: statusItem?.key, page: 1, term },
 				withLastStageStatusParams: true,
 			});
 		});

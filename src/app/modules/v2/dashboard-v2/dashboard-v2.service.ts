@@ -717,21 +717,20 @@ export class DashboardV2Service {
 	}
 
 	mapLastStageDetailsToDashboardColumns(lastStagesData: JobSourcingResponse): DashboardTableRow[] {
+		const currentLang = this.currentUserService.getCurrentLanguage()?.toUpperCase() || LANGUAGE.EN;
 		return lastStagesData?.docs.map(data => {
 			return {
 				job_number: data?.job_post_number,
-				job_title: data?.basic_details?.title,
+				job_title: data?.translations?.[currentLang]?.title || data?.basic_details?.title,
 				job_total_candidates: data?.jobseeker_count,
 
-				//TODO
-
-				// application_details: {
-				// 	isButton: true,
-				// 	icon: 'ri-eye-fill',
-				// 	clicked: () => {
-				// 		window.open(`${getAlpha()}/jobs/details/${data._id}`);
-				// 	},
-				// },
+				application_details: {
+					isButton: true,
+					icon: 'ri-eye-fill',
+					clicked: () => {
+						window.open(`${getAlpha()}/admin/talent-acquisition/application/${data._id}`);
+					},
+				},
 			};
 		});
 	}
