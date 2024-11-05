@@ -44,9 +44,7 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 	allData: any;
 	currentLang = this.currentUserService.getCurrentLanguage().toUpperCase();
 	STAGE_ORDER = STAGE_ORDER;
-	JOB_SOURCING_STYLE_CONFIG = JOB_SOURCING_STYLE_CONFIG;
 	jobSourcingDetailsWithStyles!: { count: number; source: string; icon: string; backgroundColor: string }[];
-
 	Object = Object;
 	apiPaths = apiPaths;
 	jobDetails!: { description: string; total: number; icon: string; status: string }[];
