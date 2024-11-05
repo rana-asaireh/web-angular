@@ -374,8 +374,8 @@ export class DashboardV2Service {
 
 			if (userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_LAST_STAGE_STATUS]) {
 				this.templateApi(
-					apiPaths.dashboard.lastStageStatus,
-					{ ...filterParams, ...sectionsParams.lastStageStatusParams },
+					apiPaths.dashboard.getLastStageStatus,
+					{ ...sectionsParams.lastStageStatusParams },
 					'last_stage_status',
 				);
 			}
@@ -683,7 +683,7 @@ export class DashboardV2Service {
 			);
 	}
 
-	getLastStageJobs(params: { [key: string]: string | number | boolean }): Observable<JobSourcingResponse> {
+	getLastStageJobs(params: { [key: string]: string }): Observable<JobSourcingResponse> {
 		return this.http.get<JobSourcingResponse>(`${apiPaths.dashboard.getLastStageJobs}`, { params });
 	}
 
@@ -723,7 +723,6 @@ export class DashboardV2Service {
 				job_number: data?.job_post_number,
 				job_title: data?.translations?.[currentLang]?.title || data?.basic_details?.title,
 				job_total_candidates: data?.jobseeker_count,
-
 				application_details: {
 					isButton: true,
 					icon: 'ri-eye-fill',

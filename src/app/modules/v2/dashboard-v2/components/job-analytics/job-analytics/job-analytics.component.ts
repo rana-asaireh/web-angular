@@ -281,9 +281,6 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 	ADMIN_ROLES = ADMIN_ROLES;
 	unitsChildernFormGroup = new FormGroup({});
 	stageStatusSummary: LastStageStatusItem[] = [];
-	successfulClass?: string;
-	unsuccessfulClass?: string;
-	defaultClass?: string;
 	stageClassNames: string[] = [];
 
 	constructor(
@@ -432,8 +429,8 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 					return { name: item._id, percentage: (item.count / this.allData.search.total_searches).toFixed(2) };
 				});
 
-				this.stageStatusSummary = this.allData?.last_stage_status?.stages?.last_stage_counts?.buckets;
-				if (this.stageStatusSummary && this.stageStatusSummary.length > 0) {
+				this.stageStatusSummary = this.allData?.last_stage_status?.stages?.last_stage_counts?.buckets || [];
+				if (this.stageStatusSummary.length > 0) {
 					this.updateStageClassNames();
 				}
 
@@ -1018,9 +1015,8 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 
 	updateStageClassNames(): void {
 		this.stageClassNames = this.stageStatusSummary.map(statusItem => {
-			const order = statusItem?.order ?? 0;
-
-			switch (order) {
+			const stageOrderCode = statusItem?.order ?? 0;
+			switch (stageOrderCode) {
 				case STAGE_ORDER.SUCCESSFUL:
 					return 'bg-success-100 text-success';
 				case STAGE_ORDER.UNSUCCESSFUL:

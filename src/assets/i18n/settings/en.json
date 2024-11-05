@@ -899,7 +899,6 @@
         "interviewFormExtraFields_create": "Interview Extra Fields - Create",
         "interviewFormExtraFields_update": "Interview Extra Fields - Update",
         "interviewFormExtraFields_delete": "Interview Extra Fields - Delete"
-
     },
     "evaluation_form": {
         "maximum_weight_value_massage" : "Maximum weight should be {{value}} or less ",
