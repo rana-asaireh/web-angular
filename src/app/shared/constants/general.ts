@@ -320,7 +320,6 @@ export const FIELD_CUSTOMIZATION_TYPES: {
 };
 
 export const REGISTRARTION_REDIRECT_ROUTE = 'registrartionRedirectRoute';
-export const JOB_SOURCING = 'jobSourcing';
 export const DYNAMIC_PAGES_CODES = {
 	LANDING_PAGE: 'landing-page',
 	TERMS_AND_CONDITIONS_PAGE: 'terms-and-conditions-page',
