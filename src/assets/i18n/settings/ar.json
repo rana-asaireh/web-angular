@@ -1393,7 +1393,7 @@
             "email" : "قالب البريد الالكتروني",
             "action" : "عمل المرحلة",
             "form_details" : "تفاصيل النموذج",
-            "document_file_upload_v1" : "القالب الافتراضي",
+            "default_template" : "القالب الافتراضي",
             "optional": "اختياري",
             "assessment": "تقييم",
             "officer": "ضابط التهيئة",
