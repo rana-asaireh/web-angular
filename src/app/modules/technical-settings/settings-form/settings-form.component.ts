@@ -45,6 +45,7 @@ import spacetime from 'spacetime';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { JOB_VISABILITY } from '@shared/constants/jobs';
+import { DynamicInputSchemaFillAnswerPipe } from '@shared/pipes/dynamic-Input-schema-fill-answer.pipe';
 @Component({
 	selector: 'hyr-settings-form',
 	templateUrl: './settings-form.component.html',
@@ -1325,6 +1326,7 @@ export class SettingsFormComponent implements OnInit {
 		private currentUserService: CurrentUserService,
 		private translateFieldService: TranslateFieldService,
 		private modalService: NgbModal,
+		private dynamicInputSchemaFillAnswerPipe: DynamicInputSchemaFillAnswerPipe,
 	) {}
 
 	ngOnInit(): void {
@@ -1634,10 +1636,10 @@ export class SettingsFormComponent implements OnInit {
 				...this.performanceMeasurementEnabled,
 				value: websiteSettings.performance_measurement_enabled,
 			};
-			this.hideNationalSecurityId = {
-				...this.hideNationalSecurityId,
-				value: !websiteSettings.show_national_security_id,
-			};
+			this.hideNationalSecurityId = this.dynamicInputSchemaFillAnswerPipe.transform(
+				this.hideNationalSecurityId,
+				!websiteSettings.show_national_security_id,
+			);
 			formValue.hide_jobs_filter_from_candidate_side = websiteSettings.hide_jobs_filter_from_candidate_side;
 			formValue.hide_jobs_from_candidate_side = websiteSettings.hide_jobs_from_candidate_side;
 			formValue.hide_my_jobs_from_candidate_side = websiteSettings.hide_my_jobs_from_candidate_side;
@@ -2044,7 +2046,7 @@ export class SettingsFormComponent implements OnInit {
 				hiring_manager_suggesting_job: !!this.formGroup.value.hiring_manager_suggesting_job,
 				enable_salary_percentage_calculation: !!this.formGroup.value.enable_salary_percentage_calculation,
 				switch_to_cloudflare_recaptcha: !!this.formGroup.value.switch_to_cloudflare_recaptcha,
-				show_national_security_id: !!!this.formGroup.value.show_national_security_id,
+				show_national_security_id: !this.formGroup.value.show_national_security_id,
 				show_residency_id: !!!this.formGroup.value.show_residency_id,
 				enable_onsite_offer_invitation: !!this.formGroup.value.enable_onsite_offer_invitation,
 				evaluation_form_score: this.formGroup.value.evaluation_form_score + '',
