@@ -431,7 +431,10 @@
 					<hyr-dynamic-input-painter
 						*ngIf="formGroup.value.internal_database"
 						class="w-100"
-						[inputData]="hideNationalSecurityId"
+						[inputData]="
+							hideNationalSecurityId
+								| DynamicInputSchemaFillAnswer: !websiteSettings.show_national_security_id
+						"
 						[formGroup]="formGroup"
 					></hyr-dynamic-input-painter>
 					<hyr-dynamic-input-painter

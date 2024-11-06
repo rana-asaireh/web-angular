@@ -45,7 +45,6 @@ import spacetime from 'spacetime';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { JOB_VISABILITY } from '@shared/constants/jobs';
-import { DynamicInputSchemaFillAnswerPipe } from '@shared/pipes/dynamic-Input-schema-fill-answer.pipe';
 @Component({
 	selector: 'hyr-settings-form',
 	templateUrl: './settings-form.component.html',
@@ -1326,7 +1325,6 @@ export class SettingsFormComponent implements OnInit {
 		private currentUserService: CurrentUserService,
 		private translateFieldService: TranslateFieldService,
 		private modalService: NgbModal,
-		private dynamicInputSchemaFillAnswerPipe: DynamicInputSchemaFillAnswerPipe,
 	) {}
 
 	ngOnInit(): void {
@@ -1636,10 +1634,6 @@ export class SettingsFormComponent implements OnInit {
 				...this.performanceMeasurementEnabled,
 				value: websiteSettings.performance_measurement_enabled,
 			};
-			this.hideNationalSecurityId = this.dynamicInputSchemaFillAnswerPipe.transform(
-				this.hideNationalSecurityId,
-				!websiteSettings.show_national_security_id,
-			);
 			formValue.hide_jobs_filter_from_candidate_side = websiteSettings.hide_jobs_filter_from_candidate_side;
 			formValue.hide_jobs_from_candidate_side = websiteSettings.hide_jobs_from_candidate_side;
 			formValue.hide_my_jobs_from_candidate_side = websiteSettings.hide_my_jobs_from_candidate_side;
