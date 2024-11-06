@@ -14,6 +14,7 @@ import { RequisitionsService } from '@v2/requisition-settings-v2/services/requis
 })
 export class RequisitionSubmitComponent implements OnInit {
 	@Input() type!: string;
+	@Input() title!: string;
 	structureType!: string;
 	loading = false;
 	currentRequisition!: Requisition;
@@ -60,7 +61,6 @@ export class RequisitionSubmitComponent implements OnInit {
 					classname: 'bg-success text-light',
 				});
 				this.location.back();
-				this.loading = false;
 			},
 			() => {
 				this.loading = false;

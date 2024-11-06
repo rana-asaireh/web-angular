@@ -122,6 +122,7 @@ export type FieldsTranslations = {
 	[key in string]: { job_description: string; job_requirements: string; title: string };
 };
 export interface JobPost {
+	_id?: string;
 	id: string;
 	basic_details: BasicDetails;
 	extra_details?: ExtraDetails;

@@ -40,7 +40,6 @@
 							class="d-none d-lg-block"
 							[jobPost]="jobPost"
 							[websiteSettings]="websiteSettings"
-							(editJobPostItem)="openJobPostSubmit($event.jobPost._id, $event.requestJob)"
 							(jobPostUpdated)="jobPostUpdated()"
 						></hyr-main-job-post-action>
 					</div>
@@ -52,10 +51,8 @@
 						*ngIf="userOrgStructures"
 						[jobPost]="jobPost"
 						[form]="postsFormGroup"
-						(editJobPostItem)="openJobPostSubmit($event.jobPost._id, $event.requestJob)"
 						(deleteJobPostItem)="deleteJobPostItem($event._id)"
 						(jobPostUpdated)="jobPostUpdated()"
-						(jobPostSelectionUpdated)="jobPostSelectionUpdated($event)"
 						[userOrgStructures]="userOrgStructures"
 						[canUpdate]="canUpdate"
 						[canDelete]="canDelete"

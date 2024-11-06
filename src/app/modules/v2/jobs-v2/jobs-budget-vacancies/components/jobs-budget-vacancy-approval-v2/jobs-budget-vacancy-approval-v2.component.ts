@@ -1,10 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { ActivatedRoute, ParamMap, Router } from '@angular/router';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateService } from '@ngx-translate/core';
+import { ActivatedRoute, ParamMap } from '@angular/router';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
-import { ModalComponent } from '@shared/components/modal/modal.component';
 import { JOB_POST_GENERAL } from '@shared/constants/general';
 import { JOBS_TABS } from '@shared/constants/jobs';
 import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
@@ -14,7 +11,6 @@ import { JobPost, JobPostList } from '@shared/models/job-post-item.model';
 import { OrgStructure } from '@shared/models/org-structure';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { ToastService } from '@shared/services/toast/toast.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { isNotNullable } from '@shared/utilities/object';
 import { getJobsBudgetVacanciesApprovalSchema } from '@v2/search/schemas/jobs-budget-vacancies-approval-schema';
@@ -46,16 +42,12 @@ export class JobsBudgetVacancyApprovalV2Component implements OnInit {
 	currentUserLanguage = '';
 
 	constructor(
-		private translate: TranslateService,
 		private currentUserService: CurrentUserService,
-		private router: Router,
 		private jobSeekerJobsService: JobSeekerJobsService,
 		private activatedRoute: ActivatedRoute,
 		public paginationService: PaginationService,
 		public filtersV2Service: FiltersV2Service,
-		private modalService: NgbModal,
 		private jobPostListService: JobPostListService,
-		private toastService: ToastService,
 		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 
@@ -147,71 +139,25 @@ export class JobsBudgetVacancyApprovalV2Component implements OnInit {
 		this.selectAllJobs = false;
 	}
 
-	addBudgetedVacancies(): void {
-		this.router.navigate(['admin/man-power-plan/add-vacancy']);
-	}
-
-	suggestJob(): void {
-		this.router.navigate(['admin/man-power-plan/suggest-vacancy']);
-	}
-
-	openJobPostSubmit(id: string, requestJob: boolean = false): void {
-		this.router.navigate(['/admin/man-power-plan/edit-vacancy/', id], {
-			queryParams: { requestJob: String(!!requestJob) },
-		});
-	}
-
 	deleteJobPostItem(jobPostId: string): void {
-		const modalReference = this.modalService.open(ModalComponent, { centered: true });
-		modalReference.componentInstance.header = this.translate.instant('settings.dropdown_values.delete');
-		modalReference.componentInstance.body = this.translate.instant(
-			'man_power_plan.delete_job_post_confirmation_body',
-		);
-		modalReference.result.then(
-			() => {
-				this.jobPostListService.deleteJobPost(jobPostId).subscribe(() => {
-					this.toastService.show(this.translate.instant('man_power_plan.deleted_successfully'), {
-						classname: 'bg-success text-light',
-					});
-					this.loadPosts();
-				});
-			},
-			() => {},
-		);
+		this.jobPostListService.deleteJobPostItem(jobPostId).subscribe(() => {
+			this.loadPosts();
+		});
 	}
 
 	jobPostUpdated(): void {
 		this.loadPosts();
 	}
 
-	jobPostSelectionUpdated(id: string): void {
-		if (this.selectAllJobs) {
-			// if select all, we add prefix for id to indicate that this IDS is excluded from the selections.
-			id = 'EX-' + id;
-		}
-		const index = this.selectedJobs.indexOf(id);
-		if (index === -1) {
-			this.selectedJobs.push(id);
-		} else {
-			this.selectedJobs.splice(index, 1);
-		}
-		// to force onchange in selection component, we need to change ref
-		this.selectedJobs = [...this.selectedJobs];
-	}
-
 	clickedAction(result: { action: string; jobPost?: JobPost; requestJob?: boolean }): void {
 		if (result?.action === 'update') {
 			this.jobPostUpdated();
-		} else if (result?.action === 'editJob' && result.jobPost) {
-			this.openJobPostSubmit(result.jobPost._id, result.requestJob);
-		} else if (result?.action === 'openModal' && result.jobPost) {
-			this.openDetails(result.jobPost);
-		} else if (result?.action === 'deleteJob' && result.jobPost) {
-			this.deleteJobPostItem(result.jobPost._id);
+		} else {
+			this.jobPostListService.clickedAction(result);
 		}
 	}
 
 	openDetails(jobPost: JobPost): void {
-		this.router.navigateByUrl(`admin/man-power-plan/details;jobPostId=${jobPost._id}`);
+		this.jobPostListService.openJobDetails(jobPost._id);
 	}
 }

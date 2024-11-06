@@ -20,6 +20,9 @@ import { JOB_POST_ITEM_ACTIONS, JOB_STATUS } from '@shared/constants/jobs';
 import { JobAction } from '@shared/models/job-post-item.model';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { ModalComponent } from '@shared/components/modal/modal.component';
+import { TranslateService } from '@ngx-translate/core';
+import { ToastService } from '@shared/services/toast/toast.service';
 
 @Injectable({
 	providedIn: 'root',
@@ -240,6 +243,8 @@ export class JobPostListService {
 		private currentUserService: CurrentUserService,
 		private modalService: NgbModal,
 		private router: Router,
+		private translateService: TranslateService,
+		private toastService: ToastService,
 	) {}
 
 	createWithBasicDetails(data: JobPost): Observable<any> {
@@ -746,6 +751,7 @@ export class JobPostListService {
 	getProfileJobTitles(params: { [key in string]: string | number | boolean }): Observable<JobPostsTitlesList> {
 		return this.http.get<JobPostsTitlesList>(apiPaths.admin.jobPosting.getProfileJobTitles, { params });
 	}
+
 	getJobMainActionButton(status: string, jobPost: JobPostItem, websiteSettings: WebsiteSettings): any {
 		return this.filterActionsBasedOnJobPostStatus(status, jobPost, websiteSettings).filter(
 			action => action.isMainActionButton,
@@ -773,5 +779,48 @@ export class JobPostListService {
 				org_structure_units: orgStructureUnits,
 			},
 		});
+	}
+
+	deleteJobPostItem(jobPostId: string): Observable<void> {
+		return new Observable(subscribe => {
+			const modalReference = this.modalService.open(ModalComponent, { centered: true });
+			modalReference.componentInstance.header = this.translateService.instant('settings.dropdown_values.delete');
+			modalReference.componentInstance.body = this.translateService.instant(
+				'man_power_plan.delete_job_post_confirmation_body',
+			);
+			modalReference.result.then(
+				() => {
+					this.deleteJobPost(jobPostId).subscribe(() => {
+						this.toastService.show(this.translateService.instant('man_power_plan.deleted_successfully'), {
+							classname: 'bg-success text-light',
+						});
+						subscribe.next();
+					});
+				},
+				() => {
+					subscribe.error();
+				},
+			);
+		});
+	}
+
+	openJobDetails(jobPostId: string): void {
+		this.router.navigateByUrl(`admin/man-power-plan/details;jobPostId=${jobPostId}`);
+	}
+
+	openJobPostSubmit(id: string, requestJob: boolean = false): void {
+		this.router.navigate(['/admin/man-power-plan/edit-vacancy/', id], {
+			queryParams: { requestJob: String(!!requestJob) },
+		});
+	}
+
+	clickedAction(result: { action: string; jobPost?: JobPostItem; requestJob?: boolean }): void {
+		if (result?.action === 'editJob' && result.jobPost) {
+			this.openJobPostSubmit(result.jobPost._id, result.requestJob);
+		} else if (result?.action === 'openModal' && result.jobPost) {
+			this.openJobDetails(result.jobPost?._id || '');
+		} else if (result?.action === 'deleteJob' && result.jobPost) {
+			this.deleteJobPostItem(result.jobPost?._id || '');
+		}
 	}
 }
