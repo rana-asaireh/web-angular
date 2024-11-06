@@ -27,6 +27,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
+import { getLastStageColumnsSchema } from '@v2/dashboard-v2/schemas/last-stage-columns-schema';
 
 @Injectable({
 	providedIn: 'root',
@@ -49,6 +50,7 @@ export class DashboardV2Service {
 	allDataObservable$ = new Subject();
 	showApplicationsByHiringManager = false;
 	isDestroyed = new Subject();
+	lastStageStatusSchema = getLastStageColumnsSchema();
 	openJobApplicationsModal(title: string): NgbModalRef {
 		const modal = this.modalReference.open(DashboardModalComponent, {
 			modalDialogClass: 'modal-w-full',
@@ -375,7 +377,7 @@ export class DashboardV2Service {
 			if (userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_LAST_STAGE_STATUS]) {
 				this.templateApi(
 					apiPaths.dashboard.getLastStageStatus,
-					{ ...sectionsParams.lastStageStatusParams },
+					{ ...filterParams, ...sectionsParams.lastStageStatusParams },
 					'last_stage_status',
 				);
 			}
@@ -694,40 +696,23 @@ export class DashboardV2Service {
 		});
 		modal.componentInstance.title = title;
 		modal.componentInstance.searchPlaceholder = 'dashboard.search';
-		modal.componentInstance.columns = [
-			{
-				header: 'dashboard.job_id',
-				key: 'job_number',
-			},
-			{
-				header: 'dashboard.job_title',
-				key: 'job_title',
-			},
-			{
-				header: 'dashboard.total_candidates_in_stage',
-				key: 'job_total_candidates',
-			},
-			{
-				header: '',
-				key: 'application_details',
-			},
-		];
+		modal.componentInstance.columns = this.lastStageStatusSchema;
 		modal.componentInstance.loading = false;
 		return modal;
 	}
 
 	mapLastStageDetailsToDashboardColumns(lastStagesData: JobSourcingResponse): DashboardTableRow[] {
 		const currentLang = this.currentUserService.getCurrentLanguage()?.toUpperCase() || LANGUAGE.EN;
-		return lastStagesData?.docs.map(data => {
+		return lastStagesData?.docs.map(({ job_post_number, translations, jobseeker_count, basic_details, _id }) => {
 			return {
-				job_number: data?.job_post_number,
-				job_title: data?.translations?.[currentLang]?.title || data?.basic_details?.title,
-				job_total_candidates: data?.jobseeker_count,
+				job_number: job_post_number,
+				job_title: translations?.[currentLang]?.title || basic_details?.title,
+				job_total_candidates: jobseeker_count,
 				application_details: {
 					isButton: true,
 					icon: 'ri-eye-fill',
 					clicked: () => {
-						window.open(`${getAlpha()}/admin/talent-acquisition/application/${data._id}`);
+						window.open(`${getAlpha()}/admin/talent-acquisition/application/${_id}`);
 					},
 				},
 			};
