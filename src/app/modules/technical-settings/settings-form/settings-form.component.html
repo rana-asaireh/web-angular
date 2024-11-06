@@ -323,6 +323,12 @@
 					></hyr-dynamic-input-painter>
 					<div class="d-flex w-100">
 						<hyr-dynamic-input-painter
+							[inputData]="restrictJobPostVisibilityByRegistrationForm"
+							[formGroup]="formGroup"
+						></hyr-dynamic-input-painter>
+					</div>
+					<div class="d-flex w-100">
+						<hyr-dynamic-input-painter
 							[formGroup]="formGroup"
 							[inputData]="showNominationSection"
 						></hyr-dynamic-input-painter>
