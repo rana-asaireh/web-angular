@@ -50,7 +50,7 @@ export class InviewsTargetedProfileComponent implements OnInit {
 
 	CULTURE_FITS = CULTURE_FITS;
 	PROFESSIONAL_INVIEWS_TYPE = PROFESSIONALS_INVIEWS_TYPE;
-	calculation!: { [key: string]: string | INVIEWS_LEVEL };
+	calculation!: { [key: string]: string | number | INVIEWS_LEVEL };
 	INVIEWS_LEVEL = INVIEWS_LEVEL;
 	inviewsLoaded = false;
 	inviewsTypes: InviewsType[] = [];
@@ -119,24 +119,27 @@ export class InviewsTargetedProfileComponent implements OnInit {
 			this.removeFormControls();
 		}
 
-		this.selectedInviewsType = this.inviewsTypes.find(
-			inviewsType => inviewsType._id === selectedInviewsTypeId,
-		) as InviewsType;
+		this.selectedInviewsType = this.inviewsTypes.find(({ _id }) => _id === selectedInviewsTypeId) as InviewsType;
 		this.checkIfHasWeightInputs();
 		if (this.selectedInviewsType) {
 			this.postDescriptions = [];
-			this.inviewsService
-				.getDescriptionFromInviewsType({ type: this.selectedInviewsType.key, language: this.currentLanguage })
-				.subscribe(postDescriptions => {
-					this.postDescriptions = postDescriptions;
-					setTimeout(() => {
-						if (targetProfile) {
-							this.patchFormValues(targetProfile);
-						}
-						this.calculateCultureFitsOnChange();
-					});
-				});
+			this.loadInviewsDescription({ targetProfile });
 		}
+	}
+
+	loadInviewsDescription({ targetProfile = undefined }: { targetProfile?: InviewsTargetedProfileGetModel }): void {
+		this.postDescriptions = [];
+		this.inviewsService
+			.getDescriptionFromInviewsType({ type: this.selectedInviewsType.key, language: this.currentLanguage })
+			.subscribe(postDescriptions => {
+				this.postDescriptions = postDescriptions;
+				setTimeout(() => {
+					if (targetProfile) {
+						this.patchFormValues(targetProfile);
+					}
+					this.calculateCultureFitsOnChange();
+				});
+			});
 	}
 
 	removeFormControls(): void {
@@ -158,7 +161,6 @@ export class InviewsTargetedProfileComponent implements OnInit {
 				return { _id: doc._id, option: this.getFieldTranslation.transform(doc) };
 			});
 			this.keyReference = Math.random();
-
 			this.inviewsId ? this.loadInviewsData() : this.initializeInviewsProfileType();
 		});
 	}

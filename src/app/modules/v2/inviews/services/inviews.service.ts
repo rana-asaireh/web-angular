@@ -16,10 +16,12 @@ import {
 	InviewsTargetedProfile,
 	InviewsTargetedProfileGetModel,
 	InviewsTargetedProfiles,
+	InviewsType,
 	InviewsTypes,
 	InvitationBody,
 	InvitationResponse,
 	PostDescription,
+	SelectedInviewsData,
 	TargetProfile,
 } from '@shared/models/inviews.model';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -157,6 +159,93 @@ export class InviewsService {
 		);
 	}
 
+	showExpirationInviewsToastMessage({
+		isInviewsExpired,
+		isInviewsSuspended,
+	}: {
+		isInviewsExpired: boolean;
+		isInviewsSuspended: boolean;
+	}): void {
+		this.toastService.show(
+			this.translateService.instant('inviews.your_account_is') +
+				(isInviewsExpired ? this.translateService.instant('inviews.expired') : '') +
+				(isInviewsExpired && isInviewsSuspended ? this.translateService.instant('inviews.and') : '') +
+				(isInviewsSuspended ? this.translateService.instant('inviews.suspended') : ''),
+			{
+				classname: 'bg-danger text-light',
+				delay: TOAST_DEFAULT_DELAY,
+			},
+		);
+	}
+
+	splitInviewsJobsForCreationAndUpdate({
+		inviewsJobs,
+	}: {
+		inviewsJobs: InviewsJob[];
+	}): { inviewsJobsCreatePayload: InviewsJob[]; inviewsJobsUpdatePayload: InviewsJob[] } {
+		return {
+			inviewsJobsCreatePayload: inviewsJobs.filter(({ _id }) => {
+				return !!!_id;
+			}),
+			inviewsJobsUpdatePayload: inviewsJobs.filter(({ _id }) => {
+				return !!_id;
+			}),
+		};
+	}
+
+	prepareInviewsJobsToSaveInJobPostAndShowSuccessToastMessage({
+		createdInviewsJobs,
+		selectedInviewsData,
+		inviewsStages,
+		isCopyJob,
+	}: {
+		createdInviewsJobs: InviewsJobResponse[];
+		selectedInviewsData: SelectedInviewsData;
+		inviewsStages: string[];
+		isCopyJob: boolean;
+	}): void {
+		inviewsStages
+			.filter(stage => {
+				return !!!selectedInviewsData[`inviews${stage}`] || isCopyJob;
+			})
+			.forEach((stage, index) => {
+				selectedInviewsData[`inviews${stage}`] = createdInviewsJobs[index]._id;
+			});
+		this.toastService.show(this.translateService.instant('inviews.inviews_data_saved'), {
+			classname: 'bg-success text-light',
+			delay: TOAST_DEFAULT_DELAY,
+		});
+	}
+
+	prepareInviewsDataForSubmition({
+		inviewsStages,
+		selectedInviewsData,
+		formData,
+		isCopyJob,
+	}: {
+		inviewsStages: string[];
+		selectedInviewsData: SelectedInviewsData;
+		formData: any;
+		isCopyJob: boolean;
+	}): InviewsJob[] {
+		return inviewsStages.map(stage => {
+			const { target_profile_type, items, test_pass_percentage = undefined } = selectedInviewsData?.[
+				`inviews_target_profile${stage}`
+			] as InviewsTargetedProfile;
+			return {
+				...(!isCopyJob && { _id: selectedInviewsData?.[`inviews${stage}`] as string }),
+				title: formData.title,
+				country: selectedInviewsData.country || undefined,
+				city: selectedInviewsData.city || undefined,
+				sector: selectedInviewsData.sector || undefined,
+				interview_lang: formData?.[`inviews_language${stage}`],
+				target_profile: items,
+				type: (target_profile_type as InviewsType).key,
+				pass_score: test_pass_percentage,
+			};
+		});
+	}
+
 	cultureFitLevel(value: number): string {
 		return value <= 40 ? INVIEWS_LEVEL.LOW : INVIEWS_LEVEL.HIGH;
 	}
@@ -276,7 +365,7 @@ export class InviewsService {
 				extroversion,
 				openness,
 			}).reduce((totalValue: number, currentValue: number) => totalValue + currentValue, 0);
-			const obj: any = {
+			const obj: { [key: string]: string | number } = {
 				...levels,
 				team_orientation:
 					levels.extroversion === INVIEWS_LEVEL.HIGH

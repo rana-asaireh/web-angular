@@ -479,16 +479,14 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		});
 	}
 
-	getInviewsStatus(inviewsInvitation: InviewsInvitation): void {
-		this.inviewsService.getInviewsStatus(inviewsInvitation.invitation_id).subscribe(status => {
+	getInviewsStatus({ invitation_id }: InviewsInvitation): void {
+		this.inviewsService.getInviewsStatus(invitation_id).subscribe(status => {
 			this.inviewsInvitationStatus = status;
 			if (status.status === INVIEWS_INVITATION_STATUS.COMPLETED) {
-				this.inviewsService
-					.getInterviewResult({ invitationId: inviewsInvitation.invitation_id })
-					.subscribe(result => {
-						this.inviewsInterviewResult = result;
-						this.isInviewsLoading = false;
-					});
+				this.inviewsService.getInterviewResult({ invitationId: invitation_id }).subscribe(result => {
+					this.inviewsInterviewResult = result;
+					this.isInviewsLoading = false;
+				});
 			} else {
 				this.isInviewsLoading = false;
 			}
@@ -567,7 +565,6 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		if (currentIniewsStage) {
 			this.inviewsService.downloadInviewsReport(currentIniewsStage.invitation_id).subscribe(data => {
 				const candidateInterview = this.inviewsInterviewResult?.report_data?.candidate;
-
 				const fileName = candidateInterview?.first_name
 					? `${candidateInterview.first_name} ${candidateInterview.last_name}`
 					: this.translateService.instant('inviews.candidate_report');

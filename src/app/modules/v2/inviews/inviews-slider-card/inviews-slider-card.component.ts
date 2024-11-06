@@ -16,7 +16,7 @@ export class InviewsSliderCardComponent implements OnChanges {
 	@Input() formGroup!: FormGroup;
 	@Input() value = -1;
 	@Input() name = '';
-	@Input() level: string | INVIEWS_LEVEL = INVIEWS_LEVEL.MID;
+	@Input() level: number | string | INVIEWS_LEVEL = INVIEWS_LEVEL.MID;
 	@Input() withWeightInput = false;
 
 	sliderInput!: DynamicInput;

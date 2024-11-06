@@ -1,3 +1,4 @@
+import { Pagination } from './pagination.model';
 import { Translation } from './translations.model';
 
 export interface InviewsJob {
@@ -7,7 +8,7 @@ export interface InviewsJob {
 	city?: string;
 	sector?: string;
 	interview_lang: string;
-	target_profile: InviewsTargetedProfileItems | undefined;
+	target_profile?: InviewsTargetedProfileItems;
 }
 
 export interface InviewsJobForm extends TargetProfile, CultureFit {
@@ -160,17 +161,8 @@ export interface inviewsInvitationStatus {
 export interface InviewsJobDetails {
 	name: string;
 }
-export interface InviewsTypes {
+export interface InviewsTypes extends Pagination {
 	docs: InviewsType[];
-	totalDocs: number;
-	limit: number;
-	totalPages: number;
-	page: number;
-	pagingCounter: number;
-	hasPrevPage: boolean;
-	hasNextPage: boolean;
-	prevPage: any;
-	nextPage: any;
 }
 
 export interface InviewsType {
