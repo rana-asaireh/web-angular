@@ -288,15 +288,3 @@ export interface JobSourcingResponse {
 	}[];
 	totalDocs: number;
 }
-
-export interface LastStageStatusItem {
-	key: string;
-	doc_count: number;
-	value: {
-		buckets: {
-			key: string;
-			doc_count: number;
-		}[];
-	};
-	order: number;
-}

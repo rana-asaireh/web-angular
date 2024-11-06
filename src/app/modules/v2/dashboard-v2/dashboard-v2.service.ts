@@ -20,7 +20,6 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { map, takeUntil } from 'rxjs/operators';
 import { downloadFile } from '@shared/utilities/download-file';
 import { DEFAULT_DATE_FORMAT, STATUS, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
-import { getAlpha } from '@shared/utilities/url';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
@@ -145,9 +144,7 @@ export class DashboardV2Service {
 					isButton: true,
 					icon: 'ri-eye-fill',
 					clicked: () => {
-						window.open(
-							`${getAlpha()}/admin/talent-acquisition/candidate-search/profile/${jobseeker?._id}`,
-						);
+						window.open(`/admin/talent-acquisition/candidate-search/profile/${jobseeker?._id}`);
 					},
 				},
 				application_details: {
@@ -183,11 +180,11 @@ export class DashboardV2Service {
 			this.currentUserService.isSiteEmployer() ||
 			this.currentUserService.isRecruiter()
 		) {
-			window.open(`${getAlpha()}/admin/talent-acquisition/application-details/${applicant_id}`);
+			window.open(`/admin/talent-acquisition/application-details/${applicant_id}`);
 		} else if (this.showApplicationsByHiringManager && this.currentUserService.isHiringManager()) {
-			window.open(`${getAlpha()}/admin/talent-acquisition/application/${job_id}`);
+			window.open(`/admin/talent-acquisition/application/${job_id}`);
 		} else {
-			window.open(`${getAlpha()}/admin/man-power-plan/published-jobs`);
+			window.open(`/admin/man-power-plan/published-jobs`);
 		}
 	}
 	mapJobsDetailsToDashboardColumns(jobsDetails: ElasticResponse): DashboardTableRow[] {
@@ -215,7 +212,7 @@ export class DashboardV2Service {
 					isButton: true,
 					icon: 'ri-eye-fill',
 					clicked: () => {
-						window.open(`${getAlpha()}/jobs/details/${data._id}`);
+						window.open(`/jobs/details/${data._id}`);
 					},
 				},
 			};
@@ -712,7 +709,7 @@ export class DashboardV2Service {
 					isButton: true,
 					icon: 'ri-eye-fill',
 					clicked: () => {
-						window.open(`${getAlpha()}/admin/talent-acquisition/application/${_id}`);
+						window.open(`/admin/talent-acquisition/application/${_id}`);
 					},
 				},
 			};

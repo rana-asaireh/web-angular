@@ -11,7 +11,7 @@ import { DASHBOARD_JOB_STATUS } from '@shared/constants/jobs';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { getPaginationInitials } from '@shared/constants/general';
 import { objectWithoutNullableDataV2 } from '@shared/utilities/object';
-import { ElasticResponse } from '@shared/models/elastic.model';
+import { AggregationBucket, ElasticResponse } from '@shared/models/elastic.model';
 import { yearMonthDay } from '@shared/utilities/dates';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { STAGE_ORDER } from '@shared/constants/stages';
@@ -32,7 +32,7 @@ import { PaginationService } from '@shared/components/hyr-ui/components/paginati
 import { UsersList } from '@shared/models/user.model';
 import { Subject, Subscription } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
-import { FilterPayload, JobSourcingResponse, LastStageStatusItem } from '@shared/models/dashboard-data.model';
+import { FilterPayload, JobSourcingResponse } from '@shared/models/dashboard-data.model';
 
 @Component({
 	selector: 'hyr-job-analytics',
@@ -280,8 +280,11 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 	userPermissions: { [key: string]: boolean } = {};
 	ADMIN_ROLES = ADMIN_ROLES;
 	unitsChildernFormGroup = new FormGroup({});
-	stageStatusSummary: LastStageStatusItem[] = [];
+	lastStageStatusSummary: { key: string; doc_count: number; order: number; bucketKey: string }[] = [];
 	stageClassNames: string[] = [];
+	lastStageStatusClasses: {
+		[key: string]: string;
+	} = {};
 
 	constructor(
 		private dashboardV2Service: DashboardV2Service,
@@ -429,8 +432,8 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 					return { name: item._id, percentage: (item.count / this.allData.search.total_searches).toFixed(2) };
 				});
 
-				this.stageStatusSummary = this.allData?.last_stage_status?.stages?.last_stage_counts?.buckets || [];
-				if (this.stageStatusSummary.length > 0) {
+				this.generateLastStageStatusSummary();
+				if (this.lastStageStatusSummary.length > 0) {
 					this.updateStageClassNames();
 				}
 
@@ -440,6 +443,19 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 					this.allData.latest_activities?.limit,
 				);
 			});
+	}
+	generateLastStageStatusSummary(): void {
+		this.lastStageStatusSummary = (this.allData?.last_stage_status?.stages?.last_stage_counts?.buckets || []).map(
+			({ value, order, key }: AggregationBucket & { order: number; key: string }) => {
+				const { key: bucketKey, doc_count } = value?.buckets?.[0];
+				return {
+					key,
+					doc_count,
+					order,
+					bucketKey,
+				};
+			},
+		);
 	}
 
 	handleJobStatus({ jobStatus }: { jobStatus: string }) {
@@ -1014,21 +1030,14 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 	}
 
 	updateStageClassNames(): void {
-		this.stageClassNames = this.stageStatusSummary.map(statusItem => {
-			const stageOrderCode = statusItem?.order ?? 0;
-			switch (stageOrderCode) {
-				case STAGE_ORDER.SUCCESSFUL:
-					return 'bg-success-100 text-success';
-				case STAGE_ORDER.UNSUCCESSFUL:
-					return 'bg-danger-100 text-danger';
-				default:
-					return 'bg-primary-100';
-			}
-		});
+		this.lastStageStatusClasses = {
+			[STAGE_ORDER.SUCCESSFUL]: 'bg-success-100 text-success',
+			[STAGE_ORDER.UNSUCCESSFUL]: 'bg-danger-100 text-danger',
+		};
 	}
 
-	openLastStageStatusDetailsModal(statusItem: any): void {
-		this.modal = this.dashboardV2Service.openLastStageStatusModal(statusItem?.value?.buckets[0]?.key as string);
+	openLastStageStatusDetailsModal(statusItem: { bucketKey: string; key: string }): void {
+		this.modal = this.dashboardV2Service.openLastStageStatusModal(statusItem?.bucketKey);
 		this.modal.componentInstance.dashboardFilterQueryString = this.route.snapshot.queryParams;
 		this.modal.componentInstance.path = apiPaths.dashboard.exportApplicationsDetailsToExcel;
 		this.modal.componentInstance.paramInput = { searchInput: 'term' };
