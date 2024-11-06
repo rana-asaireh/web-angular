@@ -22,7 +22,7 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { Stage } from '@shared/models/stages.model';
 import { capitalizeSentences } from '@shared/utilities/string';
-import { OFFER_INVITATION_STATUS } from '@shared/constants/general';
+import { LONG_DELAY_TIME, OFFER_INVITATION_STATUS } from '@shared/constants/general';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 @Component({
 	selector: 'hyr-quick-shared-approve',
@@ -72,7 +72,6 @@ export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 	currentStageName!: string;
 	showJustLastOrgUnit = true;
 	timeoutNavigation?: NodeJS.Timeout;
-	TIMEOUT_DURATION = 5000;
 
 	constructor(
 		private jobPostListService: JobPostListService,
@@ -161,7 +160,7 @@ export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 		if (this.currentUserService.isCurrentUserLoggedIn()) {
 			this.timeoutNavigation = setTimeout(() => {
 				this.router.navigate([this.currentUserService.getUserDefaultPage()]);
-			}, this.TIMEOUT_DURATION);
+			}, LONG_DELAY_TIME);
 		}
 	}
 
