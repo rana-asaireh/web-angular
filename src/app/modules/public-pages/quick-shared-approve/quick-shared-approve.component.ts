@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -29,7 +29,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 	templateUrl: './quick-shared-approve.component.html',
 	styleUrls: ['./quick-shared-approve.component.scss'],
 })
-export class QuickSharedApproveComponent implements OnInit {
+export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 	PUBLIC_PAGE_ACTIONS = {
 		PROFILE_ACTION: 'profile-action',
 		APPROVER_OFFER_ACTION: 'offer-action',
@@ -71,7 +71,8 @@ export class QuickSharedApproveComponent implements OnInit {
 	isActionButtonDisabled = false;
 	currentStageName!: string;
 	showJustLastOrgUnit = true;
-	timeoutNavigation: NodeJS.Timeout | undefined;
+	timeoutNavigation?: NodeJS.Timeout;
+	TIMEOUT_DURATION = 5000;
 
 	constructor(
 		private jobPostListService: JobPostListService,
@@ -160,7 +161,7 @@ export class QuickSharedApproveComponent implements OnInit {
 		if (this.currentUserService.isCurrentUserLoggedIn()) {
 			this.timeoutNavigation = setTimeout(() => {
 				this.router.navigate([this.currentUserService.getUserDefaultPage()]);
-			}, 5000);
+			}, this.TIMEOUT_DURATION);
 		}
 	}
 
@@ -577,9 +578,17 @@ export class QuickSharedApproveComponent implements OnInit {
 	}
 
 	navigateToLandingPage(): void {
+		this.destroyNavigationTimeout();
+		this.router.navigate(['/']);
+	}
+
+	destroyNavigationTimeout(): void {
 		if (this.timeoutNavigation) {
 			clearTimeout(this.timeoutNavigation);
 		}
-		this.router.navigate(['/']);
+	}
+
+	ngOnDestroy(): void {
+		this.destroyNavigationTimeout();
 	}
 }
