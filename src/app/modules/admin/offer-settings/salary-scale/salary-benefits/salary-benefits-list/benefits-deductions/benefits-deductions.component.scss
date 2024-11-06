@@ -1,11 +1,13 @@
 @import 'variables.scss';
 
 .benefit-container {
-	min-height: 200px;
+	height: 100px;
 }
-
+.benefit-card-section-container {
+	height: 200px;
+}
 .scroll-card {
-	max-height: 525px;
+	max-height: 420px;
 }
 
 .active {
