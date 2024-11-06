@@ -17,6 +17,7 @@ import { QueueCvPopulatingMessageContent } from '@shared/models/socket.model';
 })
 export class RegistrationFormFillTypeComponent implements OnInit, OnDestroy {
 	@Output() handleShowingRegistrationForm = new EventEmitter();
+	@Output() populatingCvActionCompleted = new EventEmitter();
 	uploadedCvFileKey = '';
 	primaryColor = '';
 	textColor = '';
@@ -88,7 +89,7 @@ export class RegistrationFormFillTypeComponent implements OnInit, OnDestroy {
 		currentUserData.user = { ...currentUserData.user, ...queueMessageContent.jobseeker };
 		this.currentUserService.setUserData(currentUserData, true);
 		this.setIsPopulatingCv({ value: false });
-		this.navigateToProfile();
+		this.populatingCvActionCompleted.emit();
 	}
 
 	getSystemColors(): void {
