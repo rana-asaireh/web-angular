@@ -2,7 +2,14 @@
 	<div class="col-12 mb-4">
 		<div class="d-flex justify-content-between align-items-center flex-wrap row-gap-2">
 			<h4 class="font-weight-bold mb-0">{{ 'talent_acquisition.suggested_candidates' | translate }}</h4>
-			<hyr-back class="w-lg-100"></hyr-back>
+			<div class="d-flex justify-content-end">
+				<hyr-shared-filters
+					class="w-lg-100 mr-3"
+					[filterOptions]="filterOptions"
+					[showClearIcon]="true"
+				></hyr-shared-filters>
+				<hyr-back class="w-lg-100"></hyr-back>
+			</div>
 		</div>
 	</div>
 	<hyr-selection-bar

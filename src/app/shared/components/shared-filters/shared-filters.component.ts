@@ -34,6 +34,7 @@ export class SharedFiltersComponent implements OnInit, OnChanges {
 	@Input() disableReset = false;
 	@Input() extraFilters: DynamicInput[] = [];
 	@Input() functionProvided = false;
+	@Input() showClearIcon = false;
 	// for cities search bar because search bar used twice in countries and cities page
 	@Input() shouldReflectOnUrl = true;
 	@Output() filterChange = new EventEmitter();
@@ -87,8 +88,13 @@ export class SharedFiltersComponent implements OnInit, OnChanges {
 		if (!this.functionProvided) {
 			this.route.queryParams.subscribe(param => {
 				this.filterInput.value = this.filterKey
-					? this.formData[this.filterKey] || FilterStatusOptions.ACTIVE
-					: param?.filter || FilterStatusOptions.ACTIVE;
+					? this.showClearIcon
+						? this.formData[this.filterKey]
+						: ''
+					: this.showClearIcon
+					? param?.filter
+					: FilterStatusOptions.ACTIVE;
+
 				this.rangeFrom.value = param?.rangeFrom || '';
 				this.rangeTo.value = param?.rangeTo || '';
 				this.filterInput = { ...this.filterInput };
@@ -128,13 +134,13 @@ export class SharedFiltersComponent implements OnInit, OnChanges {
 			label: 'Search',
 			config: {
 				hideTopLabel: true,
-				canClearAll: false,
+				canClearAll: this.showClearIcon ? true : false,
 			},
 			options:
 				this.filterOptions && this.filterOptions.length ? this.filterOptions : this.SEARCH_BAR_FILTER_OPTIONS,
 			validation: { required: false },
 			placeholder: this.filterPlaceHolder || 'settings.admin.status_key',
-			value: this.filter || '',
+			value: this.showClearIcon ? '' : this.filter,
 		});
 	}
 

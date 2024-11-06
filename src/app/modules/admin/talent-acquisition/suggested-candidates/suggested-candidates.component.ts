@@ -38,6 +38,12 @@ export class SuggestedCandidatesComponent implements OnInit, OnDestroy {
 	currentUserLanguage = '';
 	websiteSettings!: WebsiteSettings;
 	selectionActions: SelectionAction[] = [];
+	filterOptions = [
+		{ id: 1, key: 'not_looking', value: 'not_looking' },
+		{ id: 2, key: 'casually_looking', value: 'casually_looking' },
+		{ id: 3, key: 'actively_looking', value: 'actively_looking' },
+	];
+	selectedFilter = '';
 
 	constructor(
 		private location: Location,
@@ -57,6 +63,7 @@ export class SuggestedCandidatesComponent implements OnInit, OnDestroy {
 		this.generateBulkCandidateInvitationButton();
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
+			this.selectedFilter = params.get('filter') || '';
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.route.paramMap.subscribe((param: ParamMap) => {
 				this.jobId = param.get('jobId') as string;
@@ -116,7 +123,7 @@ export class SuggestedCandidatesComponent implements OnInit, OnDestroy {
 	}
 
 	getSuggestedCandidates(jobId: string, page = 1): void {
-		this.talentAcquisitionService.getSuggestedCandidates(jobId, page).subscribe(response => {
+		this.talentAcquisitionService.getSuggestedCandidates(jobId, this.selectedFilter, page).subscribe(response => {
 			this.suggestedCandidates = response;
 			this.allCandidatesIds = this.getCandidatesIds();
 			this.showSelectFirstPage = (this.suggestedCandidates?.docs?.length || 0) > 0;
