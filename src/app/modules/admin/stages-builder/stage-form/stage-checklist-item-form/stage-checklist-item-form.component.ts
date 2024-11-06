@@ -295,14 +295,14 @@ export class StageChecklistItemFormComponent implements OnInit {
 
 	documentFileCheckbox: DynamicInput = {
 		key: 'document_upload_checked',
-		label: 'settings.stages_builder.document_file_upload',
+		label: 'settings.stages_builder.document_file_upload_v1',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: { hideTopLabel: true },
 	};
 
 	documentFileUpload: DynamicInput = {
 		key: 'document_upload',
-		label: 'settings.stages_builder.document_file_upload',
+		label: 'settings.stages_builder.document_file_upload_v1',
 		type: INPUT_BUILDER_TYPES.UPLOAD,
 		validations: { exists: true },
 		config: {
