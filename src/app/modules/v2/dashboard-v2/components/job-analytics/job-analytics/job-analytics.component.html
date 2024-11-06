@@ -880,7 +880,7 @@
 	<ng-container *ngIf="userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_LAST_STAGE_STATUS]">
 		<div class="d-flex justify-content-between flex-wrap align-items-baseline row-gap-2">
 			<h5 class="text-primary my-0 text-uppercase">{{ 'dashboard.last_stage_status' | translate }}</h5>
-			<div class="col-12 col-lg-2" *ngIf="websiteSettings?.stage_templates_enabled">
+			<div class="col-12 col-lg-2 p-0 m-0" *ngIf="websiteSettings?.stage_templates_enabled">
 				<hyr-dynamic-input-painter
 					[inputData]="lastStageStatusTemplate"
 					[formGroup]="formGroup"
