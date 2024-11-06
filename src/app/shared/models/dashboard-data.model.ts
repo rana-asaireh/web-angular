@@ -268,7 +268,7 @@ export interface FilterPayload {
 	search?: string;
 }
 
-export interface JobSourcingResponse {
+export interface LastStageJobsResponse {
 	docs: {
 		_id: string;
 		basic_details: {

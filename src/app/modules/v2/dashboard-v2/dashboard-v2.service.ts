@@ -12,7 +12,7 @@ import {
 	DashboardOffersList,
 	DashboardTableRow,
 	JobsTitlesList,
-	JobSourcingResponse,
+	LastStageJobsResponse,
 } from '@shared/models/dashboard-data.model';
 import { DASHBOARD_JOB_STATUS } from '@shared/constants/jobs';
 import { DropdownItem } from '@shared/models/dropdown-list-item.model';
@@ -680,8 +680,8 @@ export class DashboardV2Service {
 			);
 	}
 
-	getLastStageJobs(params: { [key: string]: string }): Observable<JobSourcingResponse> {
-		return this.http.get<JobSourcingResponse>(`${apiPaths.dashboard.getLastStageJobs}`, { params });
+	getLastStageJobs(params: { [key: string]: string }): Observable<LastStageJobsResponse> {
+		return this.http.get<LastStageJobsResponse>(`${apiPaths.dashboard.getLastStageJobs}`, { params });
 	}
 
 	openLastStageStatusModal(title: string): NgbModalRef {
@@ -695,7 +695,7 @@ export class DashboardV2Service {
 		return modal;
 	}
 
-	mapLastStageDetailsToDashboardColumns(lastStagesData: JobSourcingResponse): DashboardTableRow[] {
+	mapLastStageDetailsToDashboardColumns(lastStagesData: LastStageJobsResponse): DashboardTableRow[] {
 		return lastStagesData?.docs.map(({ job_post_number, translations, jobseeker_count, basic_details, _id }) => {
 			return {
 				job_number: job_post_number,

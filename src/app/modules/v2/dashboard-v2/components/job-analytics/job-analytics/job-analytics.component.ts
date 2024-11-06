@@ -32,7 +32,7 @@ import { PaginationService } from '@shared/components/hyr-ui/components/paginati
 import { UsersList } from '@shared/models/user.model';
 import { Subject, Subscription } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
-import { FilterPayload, JobSourcingResponse } from '@shared/models/dashboard-data.model';
+import { FilterPayload, LastStageJobsResponse } from '@shared/models/dashboard-data.model';
 import { setPagination } from '@shared/utilities/pagination';
 
 @Component({
@@ -1042,26 +1042,23 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 
 		this.loadLastStage({
 			params: { last_stage: statusItem?.key },
-			withLastStageStatusParams: true,
 		});
 
 		this.modal.componentInstance.pageChanged.subscribe(({ page = 1, term = '' }: FilterPayload) => {
 			this.loadLastStage({
 				params: { last_stage: statusItem?.key, page, term },
-				withLastStageStatusParams: true,
 			});
 		});
 		this.modal.componentInstance.searchButtonClicked.subscribe(({ term }: FilterPayload) => {
 			this.loadLastStage({
 				params: { last_stage: statusItem?.key, page: 1, term },
-				withLastStageStatusParams: true,
 			});
 		});
 	}
 
 	loadLastStage({
 		params,
-		withLastStageStatusParams,
+		withLastStageStatusParams = true,
 	}: {
 		params: {
 			page?: number;
@@ -1080,7 +1077,7 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 				...this.route.snapshot.queryParams,
 			})
 			.subscribe(
-				(res: JobSourcingResponse) => {
+				(res: LastStageJobsResponse) => {
 					if (this.modal) {
 						this.modal.componentInstance.rows = this.dashboardV2Service.mapLastStageDetailsToDashboardColumns(
 							res,
