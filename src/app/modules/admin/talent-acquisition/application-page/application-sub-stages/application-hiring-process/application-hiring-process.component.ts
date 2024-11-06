@@ -480,17 +480,22 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	}
 
 	getInviewsStatus({ invitation_id }: InviewsInvitation): void {
-		this.inviewsService.getInviewsStatus(invitation_id).subscribe(status => {
-			this.inviewsInvitationStatus = status;
-			if (status.status === INVIEWS_INVITATION_STATUS.COMPLETED) {
-				this.inviewsService.getInterviewResult({ invitationId: invitation_id }).subscribe(result => {
-					this.inviewsInterviewResult = result;
+		this.inviewsService.getInviewsStatus(invitation_id).subscribe(
+			status => {
+				this.inviewsInvitationStatus = status;
+				if (status.status === INVIEWS_INVITATION_STATUS.COMPLETED) {
+					this.inviewsService.getInterviewResult({ invitationId: invitation_id }).subscribe(result => {
+						this.inviewsInterviewResult = result;
+						this.isInviewsLoading = false;
+					});
+				} else {
 					this.isInviewsLoading = false;
-				});
-			} else {
+				}
+			},
+			() => {
 				this.isInviewsLoading = false;
-			}
-		});
+			},
+		);
 	}
 
 	withdrawInviewsInvitation(currentInviewsInvitation: InviewsInvitation | undefined): void {

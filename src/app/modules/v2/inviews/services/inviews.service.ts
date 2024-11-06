@@ -185,10 +185,10 @@ export class InviewsService {
 	}): { inviewsJobsCreatePayload: InviewsJob[]; inviewsJobsUpdatePayload: InviewsJob[] } {
 		return {
 			inviewsJobsCreatePayload: inviewsJobs.filter(({ _id }) => {
-				return !!!_id;
+				return !_id;
 			}),
 			inviewsJobsUpdatePayload: inviewsJobs.filter(({ _id }) => {
-				return !!_id;
+				return _id;
 			}),
 		};
 	}
