@@ -1397,7 +1397,7 @@
             "email": "قالب البريد الالكتروني",
             "action": "عمل المرحلة",
             "form_details": "تفاصيل النموذج",
-            "document_file_upload": "رفع ملف",
+            "default_template": "القالب الافتراضي",
             "optional": "اختياري",
             "assessment": "تقييم",
             "officer": "ضابط التهيئة",
