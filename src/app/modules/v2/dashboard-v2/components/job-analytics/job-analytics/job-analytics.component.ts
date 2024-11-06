@@ -33,7 +33,6 @@ import { UsersList } from '@shared/models/user.model';
 import { Subject, Subscription } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 import { FilterPayload, LastStageJobsResponse } from '@shared/models/dashboard-data.model';
-import { setPagination } from '@shared/utilities/pagination';
 
 @Component({
 	selector: 'hyr-job-analytics',
@@ -283,9 +282,10 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 	unitsChildernFormGroup = new FormGroup({});
 	lastStageStatusSummary: { key: string; doc_count: number; order: number; bucketKey: string }[] = [];
 	stageClassNames: string[] = [];
-	lastStageStatusClasses: {
-		[key: string]: string;
-	} = {};
+	lastStageStatusClasses = {
+		[STAGE_ORDER.SUCCESSFUL]: 'bg-success-100 text-success',
+		[STAGE_ORDER.UNSUCCESSFUL]: 'bg-danger-100 text-danger',
+	};
 
 	constructor(
 		private dashboardV2Service: DashboardV2Service,
@@ -434,11 +434,6 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 				});
 
 				this.generateLastStageStatusSummary();
-				this.lastStageStatusClasses = {
-					[STAGE_ORDER.SUCCESSFUL]: 'bg-success-100 text-success',
-					[STAGE_ORDER.UNSUCCESSFUL]: 'bg-danger-100 text-danger',
-				};
-
 				this.paginationService.setPagination(
 					this.paginationService.pagination.page,
 					this.allData.latest_activities?.totalDocs,
@@ -1077,12 +1072,15 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 				...this.route.snapshot.queryParams,
 			})
 			.subscribe(
-				(res: LastStageJobsResponse) => {
+				(lastStageJobsResponse: LastStageJobsResponse) => {
 					if (this.modal) {
+						const { totalDocs, limit } = lastStageJobsResponse;
 						this.modal.componentInstance.rows = this.dashboardV2Service.mapLastStageDetailsToDashboardColumns(
-							res,
+							lastStageJobsResponse,
 						);
-						setPagination(this.pagination, this.modal.componentInstance, params, res.totalDocs);
+						this.paginationService.setPagination(this.paginationService.pagination.page, totalDocs, limit);
+						this.modal.componentInstance.pagination = this.paginationService.pagination;
+						this.modal.componentInstance.loading = false;
 					}
 				},
 				() => {

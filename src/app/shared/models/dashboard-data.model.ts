@@ -287,6 +287,7 @@ export interface LastStageJobsResponse {
 		jobseeker_count: number;
 	}[];
 	totalDocs: number;
+	limit: number;
 }
 
 export interface ColumnsSchema {
