@@ -143,7 +143,7 @@ export class QuickSharedApproveComponent implements OnInit {
 					}
 					if (data?.action_status) {
 						this.actionStatus = data.action_status;
-						this.automaticallyNavigateToUserPage();
+						this.automaticallyNavigateToDefaultUserPage();
 					}
 
 					this.offer = data?.offer;
@@ -156,7 +156,7 @@ export class QuickSharedApproveComponent implements OnInit {
 		});
 	}
 
-	automaticallyNavigateToUserPage(): void {
+	automaticallyNavigateToDefaultUserPage(): void {
 		if (this.currentUserService.isCurrentUserLoggedIn()) {
 			this.timeoutNavigation = setTimeout(() => {
 				this.router.navigate([this.currentUserService.getUserDefaultPage()]);
@@ -185,7 +185,7 @@ export class QuickSharedApproveComponent implements OnInit {
 						},
 					);
 					this.showPublicAction = false;
-					this.automaticallyNavigateToUserPage();
+					this.automaticallyNavigateToDefaultUserPage();
 				},
 				_ => {
 					this.isActionButtonDisabled = false;
@@ -212,7 +212,7 @@ export class QuickSharedApproveComponent implements OnInit {
 						},
 					);
 					this.showPublicAction = false;
-					this.automaticallyNavigateToUserPage();
+					this.automaticallyNavigateToDefaultUserPage();
 				},
 				_ => {
 					this.isActionButtonDisabled = false;
@@ -248,7 +248,7 @@ export class QuickSharedApproveComponent implements OnInit {
 									},
 								);
 								this.showPublicAction = false;
-								this.automaticallyNavigateToUserPage();
+								this.automaticallyNavigateToDefaultUserPage();
 								subscribe.next();
 							});
 					} else {
@@ -262,7 +262,7 @@ export class QuickSharedApproveComponent implements OnInit {
 									},
 								);
 								this.showPublicAction = false;
-								this.automaticallyNavigateToUserPage();
+								this.automaticallyNavigateToDefaultUserPage();
 								subscribe.next();
 							});
 					}
@@ -412,7 +412,7 @@ export class QuickSharedApproveComponent implements OnInit {
 						},
 					);
 					this.showPublicAction = false;
-					this.automaticallyNavigateToUserPage();
+					this.automaticallyNavigateToDefaultUserPage();
 				},
 				_ => {
 					this.isActionButtonDisabled = false;
@@ -438,7 +438,7 @@ export class QuickSharedApproveComponent implements OnInit {
 					},
 				);
 				this.showPublicAction = false;
-				this.automaticallyNavigateToUserPage();
+				this.automaticallyNavigateToDefaultUserPage();
 			});
 	}
 	performJobRequisitionAction(action: boolean, data: { comment: string } = { comment: '' }): void {
@@ -454,7 +454,7 @@ export class QuickSharedApproveComponent implements OnInit {
 				classname: 'bg-success text-light',
 			});
 			this.showPublicAction = false;
-			this.automaticallyNavigateToUserPage();
+			this.automaticallyNavigateToDefaultUserPage();
 		});
 	}
 
@@ -553,7 +553,7 @@ export class QuickSharedApproveComponent implements OnInit {
 						}_successfully`,
 					});
 					this.showPublicAction = false;
-					this.automaticallyNavigateToUserPage();
+					this.automaticallyNavigateToDefaultUserPage();
 				},
 				() => {
 					this.offer = { ...this.offer };
