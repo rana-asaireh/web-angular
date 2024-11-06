@@ -1,4 +1,4 @@
-import { ColumnsSchema } from '@shared/models/columns-schema.model';
+import { ColumnsSchema } from '@shared/models/dashboard-data.model';
 
 export const getLastStageColumnsSchema = (): ColumnsSchema[] => {
 	return [

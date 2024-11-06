@@ -33,6 +33,7 @@ import { UsersList } from '@shared/models/user.model';
 import { Subject, Subscription } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 import { FilterPayload, JobSourcingResponse } from '@shared/models/dashboard-data.model';
+import { setPagination } from '@shared/utilities/pagination';
 
 @Component({
 	selector: 'hyr-job-analytics',
@@ -433,9 +434,10 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 				});
 
 				this.generateLastStageStatusSummary();
-				if (this.lastStageStatusSummary.length > 0) {
-					this.updateStageClassNames();
-				}
+				this.lastStageStatusClasses = {
+					[STAGE_ORDER.SUCCESSFUL]: 'bg-success-100 text-success',
+					[STAGE_ORDER.UNSUCCESSFUL]: 'bg-danger-100 text-danger',
+				};
 
 				this.paginationService.setPagination(
 					this.paginationService.pagination.page,
@@ -1029,13 +1031,6 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 		);
 	}
 
-	updateStageClassNames(): void {
-		this.lastStageStatusClasses = {
-			[STAGE_ORDER.SUCCESSFUL]: 'bg-success-100 text-success',
-			[STAGE_ORDER.UNSUCCESSFUL]: 'bg-danger-100 text-danger',
-		};
-	}
-
 	openLastStageStatusDetailsModal(statusItem: { bucketKey: string; key: string }): void {
 		this.modal = this.dashboardV2Service.openLastStageStatusModal(statusItem?.bucketKey);
 		this.modal.componentInstance.dashboardFilterQueryString = this.route.snapshot.queryParams;
@@ -1090,11 +1085,7 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 						this.modal.componentInstance.rows = this.dashboardV2Service.mapLastStageDetailsToDashboardColumns(
 							res,
 						);
-						this.pagination.page = params.page || 1;
-						this.pagination.collectionSize = res.totalDocs;
-						this.pagination.pageSize = 10;
-						this.modal.componentInstance.pagination = this.pagination;
-						this.modal.componentInstance.loading = false;
+						setPagination(this.pagination, this.modal.componentInstance, params, res.totalDocs);
 					}
 				},
 				() => {

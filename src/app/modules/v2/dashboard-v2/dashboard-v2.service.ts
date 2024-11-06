@@ -50,6 +50,7 @@ export class DashboardV2Service {
 	showApplicationsByHiringManager = false;
 	isDestroyed = new Subject();
 	lastStageStatusSchema = getLastStageColumnsSchema();
+	currentLang = this.currentUserService.getCurrentLanguage()?.toUpperCase() || LANGUAGE.EN;
 	openJobApplicationsModal(title: string): NgbModalRef {
 		const modal = this.modalReference.open(DashboardModalComponent, {
 			modalDialogClass: 'modal-w-full',
@@ -124,7 +125,6 @@ export class DashboardV2Service {
 	}
 
 	mapApplicationsToDashboardColumns(applications: ElasticResponse): DashboardTableRow[] {
-		const currentLang = this.currentUserService.getCurrentLanguage()?.toUpperCase() || LANGUAGE.EN;
 		return applications.hits.hits.map((applicant: Hit) => {
 			const jobseeker = applicant?._source?.jobseeker;
 			const jobPost = applicant?._source?.job_post;
@@ -133,12 +133,12 @@ export class DashboardV2Service {
 				candidate_name: jobseeker?.full_name,
 				candidate_email: jobseeker?.email,
 				years_of_experience: jobseeker?.years_of_experience,
-				nationality: jobseeker?.nationality?.translations?.[currentLang]?.job_post,
-				gender: jobseeker?.gender?.translations?.[currentLang]?.job_post,
+				nationality: jobseeker?.nationality?.translations?.[this.currentLang]?.job_post,
+				gender: jobseeker?.gender?.translations?.[this.currentLang]?.job_post,
 				age: jobseeker?.date_of_birth ? this.agePipe.transform(jobseeker?.date_of_birth + '') : '',
 				mobile_number: jobseeker?.mobile_number,
-				highest_education: jobseeker?.highest_education?.translations?.[currentLang]?.job_post,
-				job_title: jobPost?.translations?.[currentLang]?.title || jobPost?.basic_details?.title,
+				highest_education: jobseeker?.highest_education?.translations?.[this.currentLang]?.job_post,
+				job_title: jobPost?.translations?.[this.currentLang]?.title || jobPost?.basic_details?.title,
 				job_number: jobPost?.job_post_number,
 				candidate_profile: {
 					isButton: true,
@@ -188,16 +188,15 @@ export class DashboardV2Service {
 		}
 	}
 	mapJobsDetailsToDashboardColumns(jobsDetails: ElasticResponse): DashboardTableRow[] {
-		const currentLang = this.currentUserService.getCurrentLanguage()?.toUpperCase() || LANGUAGE.EN;
 		return jobsDetails.hits.hits.map((data: Hit) => {
 			const numberOfVacancies = data._source.basic_details.number_of_vacancies;
 			const orgStructure = data._source?.basic_details?.org_structure;
 			return {
 				job_number: data._source.job_post_number,
-				job_title: data._source.translations?.[currentLang]?.title || data._source?.basic_details?.title,
-				country: data._source.extra_details?.job_country?.translations?.[currentLang]?.job_post,
+				job_title: data._source.translations?.[this.currentLang]?.title || data._source?.basic_details?.title,
+				country: data._source.extra_details?.job_country?.translations?.[this.currentLang]?.job_post,
 				city: data._source.extra_details?.job_city
-					?.map((city: DropdownItem) => city.translations?.[currentLang]?.job_post)
+					?.map((city: DropdownItem) => city.translations?.[this.currentLang]?.job_post)
 					?.join(','),
 				org_structure: this.getFieldTranslation.transform(orgStructure),
 				number_of_vacancies: numberOfVacancies,
@@ -563,7 +562,6 @@ export class DashboardV2Service {
 		rejectedOffersData: DashboardOffersList,
 		isRejectedOfferType: boolean,
 	): DashboardTableRow[] {
-		const currentLang = this.currentUserService.getCurrentLanguage()?.toUpperCase() || LANGUAGE.EN;
 		const candidateTypeTranslation = this.translateService.instant('dashboard.candidate');
 		const adminTypeTranslation = this.translateService.instant('dashboard.admin');
 		const comma = this.translateService.instant('others.comma_v3');
@@ -599,10 +597,10 @@ export class DashboardV2Service {
 
 				return {
 					job_number,
-					job_title: translations?.[currentLang]?.title || job_title,
-					country: country?.translations?.[currentLang]?.job_post,
+					job_title: translations?.[this.currentLang]?.title || job_title,
+					country: country?.translations?.[this.currentLang]?.job_post,
 					city: city
-						?.map((cityItem: DropdownItem) => cityItem.translations?.[currentLang]?.job_post)
+						?.map((cityItem: DropdownItem) => cityItem.translations?.[this.currentLang]?.job_post)
 						?.join(comma),
 					org_structure: this.getFieldTranslation.transform(org_structure),
 					ref_number: reference_number,
@@ -689,7 +687,6 @@ export class DashboardV2Service {
 	openLastStageStatusModal(title: string): NgbModalRef {
 		const modal = this.modalReference.open(DashboardModalComponent, {
 			modalDialogClass: 'modal-w-full',
-			centered: true,
 		});
 		modal.componentInstance.title = title;
 		modal.componentInstance.searchPlaceholder = 'dashboard.search';
@@ -699,11 +696,10 @@ export class DashboardV2Service {
 	}
 
 	mapLastStageDetailsToDashboardColumns(lastStagesData: JobSourcingResponse): DashboardTableRow[] {
-		const currentLang = this.currentUserService.getCurrentLanguage()?.toUpperCase() || LANGUAGE.EN;
 		return lastStagesData?.docs.map(({ job_post_number, translations, jobseeker_count, basic_details, _id }) => {
 			return {
 				job_number: job_post_number,
-				job_title: translations?.[currentLang]?.title || basic_details?.title,
+				job_title: translations?.[this.currentLang]?.title || basic_details?.title,
 				job_total_candidates: jobseeker_count,
 				application_details: {
 					isButton: true,
