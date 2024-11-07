@@ -281,7 +281,6 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 	ADMIN_ROLES = ADMIN_ROLES;
 	unitsChildernFormGroup = new FormGroup({});
 	lastStageStatusSummary: { key: string; doc_count: number; order: number; bucketKey: string }[] = [];
-	stageClassNames: string[] = [];
 	lastStageStatusClasses = {
 		[STAGE_ORDER.SUCCESSFUL]: 'bg-success-100 text-success',
 		[STAGE_ORDER.UNSUCCESSFUL]: 'bg-danger-100 text-danger',
