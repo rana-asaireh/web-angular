@@ -902,6 +902,66 @@
 			</hyr-primary-card-wrapper>
 		</div>
 	</ng-container>
+
+	<!-- LAST STAGE STATUS -->
+	<ng-container *ngIf="userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_LAST_STAGE_STATUS]">
+		<div class="d-flex justify-content-between flex-wrap align-items-baseline row-gap-2">
+			<h5 class="text-primary my-0 text-uppercase">{{ 'dashboard.last_stage_status' | translate }}</h5>
+			<div class="col-12 col-lg-2 p-0 m-0" *ngIf="websiteSettings?.stage_templates_enabled">
+				<hyr-dynamic-input-painter
+					[inputData]="lastStageStatusTemplate"
+					[formGroup]="formGroup"
+					(dropDownChanged)="
+						sectionsFilterApiTemplate({
+							sectionKey: 'lastStageStatusParams',
+							apiPath: apiPaths.dashboard.getLastStageStatus,
+							wantedKey: 'last_stage_status'
+						})
+					"
+				></hyr-dynamic-input-painter>
+			</div>
+		</div>
+		<div class="d-flex flex-wrap align-items-center row-gap-2 mx-n2">
+			<div class="col-12 col-lg-4 px-2" *ngFor="let lastStatusItem of lastStageStatusSummary">
+				<hyr-primary-card-wrapper [showHeader]="false">
+					<ng-template #itemTemplate>
+						<ng-container *ngIf="lastStatusItem">
+							<div
+								class="d-flex align-items-center gap-1 cursor-pointer"
+								(click)="openLastStageStatusDetailsModal(lastStatusItem)"
+							>
+								<div
+									class="d-flex align-items-center justify-content-center hiring-status-count-container rounded-lg"
+									[ngClass]="lastStageStatusClasses[lastStatusItem?.order ?? 0] ||'bg-primary-100'"
+								>
+									<span class="fs-34">{{ lastStatusItem?.doc_count }}</span>
+								</div>
+								<span>{{ lastStatusItem?.bucketKey }}</span>
+							</div>
+						</ng-container>
+					</ng-template>
+				</hyr-primary-card-wrapper>
+			</div>
+
+			<hyr-primary-card-wrapper
+				*ngIf="!lastStageStatusSummary?.length"
+				[showHeader]="false"
+				[withPadding]="false"
+				class="col-12 px-2"
+			>
+				<ng-template #itemTemplate>
+					<hyr-no-results-found
+						class="w-100"
+						[withMinVH100]="false"
+						[withPadding]="true"
+						[noResultsFound]="true"
+					></hyr-no-results-found>
+				</ng-template>
+			</hyr-primary-card-wrapper>
+		</div>
+	</ng-container>
+	<!-- END LAST STAGE STATUS -->
+
 	<ng-container
 		*ngIf="
 			userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_RECRUITMENT_FUNNEL] ||
