@@ -1053,21 +1053,19 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 
 	loadLastStage({
 		params,
-		withLastStageStatusParams = true,
 	}: {
 		params: {
 			page?: number;
 			term?: string;
 			last_stage?: string;
 		};
-		withLastStageStatusParams?: boolean;
 	}): void {
 		this.modal.componentInstance.loading = true;
 		this.dashboardV2Service
 			.getLastStageJobs({
 				...objectWithoutNullableDataV2({
 					...params,
-					...(withLastStageStatusParams && { ...this.sectionsParams.lastStageStatusParams }),
+					...this.sectionsParams.lastStageStatusParams,
 				}),
 				...this.route.snapshot.queryParams,
 			})
