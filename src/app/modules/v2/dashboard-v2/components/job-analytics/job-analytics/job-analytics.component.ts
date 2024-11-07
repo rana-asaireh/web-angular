@@ -1091,15 +1091,15 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 	}
 
 	generateJobSourcingChannelsData(): void {
-		this.jobSourcingDetailsWithStyles = this.allData?.job_sourcing_channels?.docs.map(
-			(sourceChannel: { count: number; source: string }) => {
+		this.jobSourcingDetailsWithStyles = this.allData?.job_sourcing_channels?.docs
+			.map((sourceChannel: { count: number; source: string }) => {
 				const key = sourceChannel?.source?.toUpperCase() as keyof typeof JOB_SOURCING_STYLE_CONFIG;
 				return {
 					...sourceChannel,
 					...JOB_SOURCING_STYLE_CONFIG[key],
 				};
-			},
-		);
+			})
+			.sort((a: { count: number }, b: { count: number }) => b.count - a.count);
 	}
 
 	ngOnDestroy() {
