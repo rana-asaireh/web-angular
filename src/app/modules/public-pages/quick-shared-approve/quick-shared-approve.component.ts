@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -22,13 +22,14 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { Stage } from '@shared/models/stages.model';
 import { capitalizeSentences } from '@shared/utilities/string';
-import { OFFER_INVITATION_STATUS, SHARED_ITEM_STATUS } from '@shared/constants/general';
+import { OFFER_INVITATION_STATUS, SHARED_ITEM_STATUS, REDIRECT_AFTER_LONG_TIME } from '@shared/constants/general';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 @Component({
 	selector: 'hyr-quick-shared-approve',
 	templateUrl: './quick-shared-approve.component.html',
 	styleUrls: ['./quick-shared-approve.component.scss'],
 })
-export class QuickSharedApproveComponent implements OnInit {
+export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 	PUBLIC_PAGE_ACTIONS = {
 		PROFILE_ACTION: 'profile-action',
 		APPROVER_OFFER_ACTION: 'offer-action',
@@ -73,6 +74,7 @@ export class QuickSharedApproveComponent implements OnInit {
 	SHARED_ITEM_STATUS = SHARED_ITEM_STATUS;
 	firstTimeCandidateOfferActionTakenStatus = this.SHARED_ITEM_STATUS.WAITING;
 	isLoading = true;
+	timeoutNavigation?: NodeJS.Timeout;
 
 	constructor(
 		private jobPostListService: JobPostListService,
@@ -84,6 +86,7 @@ export class QuickSharedApproveComponent implements OnInit {
 		private translateService: TranslateService,
 		private websiteSettingsService: WebsiteSettingsService,
 		private router: Router,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
@@ -144,6 +147,7 @@ export class QuickSharedApproveComponent implements OnInit {
 						}
 						if (data?.action_status) {
 							this.actionStatus = data.action_status;
+							this.automaticallyNavigateToDefaultUserPage();
 						}
 
 						this.offer = data?.offer;
@@ -159,6 +163,14 @@ export class QuickSharedApproveComponent implements OnInit {
 				this.isLoading = false;
 			},
 		);
+	}
+
+	automaticallyNavigateToDefaultUserPage(): void {
+		if (this.currentUserService.isCurrentUserLoggedIn()) {
+			this.timeoutNavigation = setTimeout(() => {
+				this.router.navigate([this.currentUserService.getUserDefaultPage()]);
+			}, REDIRECT_AFTER_LONG_TIME);
+		}
 	}
 
 	acceptOffer(
@@ -182,6 +194,7 @@ export class QuickSharedApproveComponent implements OnInit {
 						},
 					);
 					this.showPublicAction = false;
+					this.automaticallyNavigateToDefaultUserPage();
 				},
 				_ => {
 					this.isActionButtonDisabled = false;
@@ -208,6 +221,7 @@ export class QuickSharedApproveComponent implements OnInit {
 						},
 					);
 					this.showPublicAction = false;
+					this.automaticallyNavigateToDefaultUserPage();
 				},
 				_ => {
 					this.isActionButtonDisabled = false;
@@ -243,6 +257,7 @@ export class QuickSharedApproveComponent implements OnInit {
 									},
 								);
 								this.showPublicAction = false;
+								this.automaticallyNavigateToDefaultUserPage();
 								subscribe.next();
 							});
 					} else {
@@ -256,6 +271,7 @@ export class QuickSharedApproveComponent implements OnInit {
 									},
 								);
 								this.showPublicAction = false;
+								this.automaticallyNavigateToDefaultUserPage();
 								subscribe.next();
 							});
 					}
@@ -406,6 +422,8 @@ export class QuickSharedApproveComponent implements OnInit {
 					);
 					this.setupPageData(this.actionToken);
 					this.firstTimeCandidateOfferActionTakenStatus = this.SHARED_ITEM_STATUS.ACCEPTED;
+					this.showPublicAction = false;
+					this.automaticallyNavigateToDefaultUserPage();
 				},
 				_ => {
 					this.isActionButtonDisabled = false;
@@ -432,6 +450,8 @@ export class QuickSharedApproveComponent implements OnInit {
 				);
 				this.setupPageData(this.actionToken);
 				this.firstTimeCandidateOfferActionTakenStatus = this.SHARED_ITEM_STATUS.REJECTED;
+				this.showPublicAction = false;
+				this.automaticallyNavigateToDefaultUserPage();
 			});
 	}
 	performJobRequisitionAction(action: boolean, data: { comment: string } = { comment: '' }): void {
@@ -447,6 +467,7 @@ export class QuickSharedApproveComponent implements OnInit {
 				classname: 'bg-success text-light',
 			});
 			this.showPublicAction = false;
+			this.automaticallyNavigateToDefaultUserPage();
 		});
 	}
 
@@ -544,7 +565,8 @@ export class QuickSharedApproveComponent implements OnInit {
 							action === OFFER_INVITATION_STATUS.ACCEPTED ? 'accepted' : 'rejected'
 						}_successfully`,
 					});
-					this.setupPageData(this.actionToken);
+					this.showPublicAction = false;
+					this.automaticallyNavigateToDefaultUserPage();
 				},
 				() => {
 					this.offer = { ...this.offer };
@@ -565,5 +587,20 @@ export class QuickSharedApproveComponent implements OnInit {
 				action: this.actionToken,
 			},
 		});
+	}
+
+	navigateToLandingPage(): void {
+		this.destroyNavigationTimeout();
+		this.router.navigate(['/']);
+	}
+
+	destroyNavigationTimeout(): void {
+		if (this.timeoutNavigation) {
+			clearTimeout(this.timeoutNavigation);
+		}
+	}
+
+	ngOnDestroy(): void {
+		this.destroyNavigationTimeout();
 	}
 }

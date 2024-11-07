@@ -101,7 +101,7 @@
 		*ngIf="(!showPublicAction || invalidStage) && !isLoading"
 		label="talent_acquisition.back_to_landing_page"
 		size="btn-lg"
-		routerLink="/"
+		(clicked)="navigateToLandingPage()"
 	>
 	</hyr-button>
 </div>
