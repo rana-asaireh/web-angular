@@ -26,3 +26,8 @@ export const CULTURE_FITS = [
 ];
 
 export const PROFESSIONALS_INVIEWS_TYPE = 'PROFESSIONALS';
+
+export const INVIEWS_REPORT_TYPE = {
+	PDF: 'pdf',
+	REPORT: 'report',
+};

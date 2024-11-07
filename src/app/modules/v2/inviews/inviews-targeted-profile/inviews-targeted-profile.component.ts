@@ -120,14 +120,14 @@ export class InviewsTargetedProfileComponent implements OnInit {
 		}
 
 		this.selectedInviewsType = this.inviewsTypes.find(({ _id }) => _id === selectedInviewsTypeId) as InviewsType;
-		this.checkIfHasWeightInputs();
+		this.updateInviewsFieldsToPrefrences();
 		if (this.selectedInviewsType) {
 			this.postDescriptions = [];
 			this.loadInviewsDescription({ targetProfile });
 		}
 	}
 
-	loadInviewsDescription({ targetProfile = undefined }: { targetProfile?: InviewsTargetedProfileGetModel }): void {
+	loadInviewsDescription({ targetProfile }: { targetProfile?: InviewsTargetedProfileGetModel }): void {
 		this.postDescriptions = [];
 		this.inviewsService
 			.getDescriptionFromInviewsType({ type: this.selectedInviewsType.key, language: this.currentLanguage })
@@ -148,7 +148,7 @@ export class InviewsTargetedProfileComponent implements OnInit {
 			.forEach(key => this.formGroup.removeControl(key));
 	}
 
-	checkIfHasWeightInputs(): void {
+	updateInviewsFieldsToPrefrences(): void {
 		const preferences = this.selectedInviewsType.preferences;
 		this.withTestPassPercentageInput = preferences.test_pass_percentage;
 		this.withWeightInput = preferences.weight;
@@ -208,12 +208,13 @@ export class InviewsTargetedProfileComponent implements OnInit {
 		return inviewsValuesObject;
 	}
 
-	fillInviewsValuesForSubmittion(): InviewsTargetedProfileItems {
+	fillInviewsValuesForSubmitting(): InviewsTargetedProfileItems {
 		const inviewsValues: InviewsTargetedProfileItems = {};
+		const hasInviewsTypeWeight = this.selectedInviewsType?.preferences?.weight;
 		this.postDescriptions.forEach(postDescription => {
 			inviewsValues[postDescription.key] = {
 				value: +this.values[postDescription.key],
-				...(this.selectedInviewsType?.preferences?.weight && {
+				...(hasInviewsTypeWeight && {
 					weight: +this.values?.[postDescription.key + 'Weight'],
 				}),
 			};
@@ -227,7 +228,7 @@ export class InviewsTargetedProfileComponent implements OnInit {
 			const formData = this.formGroup.value;
 			const body = {
 				name: formData.name,
-				items: this.fillInviewsValuesForSubmittion(),
+				items: this.fillInviewsValuesForSubmitting(),
 				target_profile_type: this.selectedInviewsType._id,
 				...(this.withTestPassPercentageInput && { test_pass_percentage: +formData.test_pass_percentage }),
 			};

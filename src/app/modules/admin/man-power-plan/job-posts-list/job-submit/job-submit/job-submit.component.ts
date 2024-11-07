@@ -467,9 +467,9 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 		inviewsJobsCreatePayload: InviewsJob[];
 		inviewsJobsUpdatePayload: InviewsJob[];
 		inviewsStages: string[];
-		formData: any;
+		formData: { [key: string]: string };
 		levelsApprovers: UnitApprover[];
-		hiringManagers: any[];
+		hiringManagers: UnitApprover[];
 	}): void {
 		const inviewsSubscriptions = [];
 		if (inviewsJobsCreatePayload.length) {

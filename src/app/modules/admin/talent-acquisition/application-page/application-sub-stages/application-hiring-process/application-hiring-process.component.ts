@@ -570,8 +570,9 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		if (currentIniewsStage) {
 			this.inviewsService.downloadInviewsReport(currentIniewsStage.invitation_id).subscribe(data => {
 				const candidateInterview = this.inviewsInterviewResult?.report_data?.candidate;
-				const fileName = candidateInterview?.first_name
-					? `${candidateInterview.first_name} ${candidateInterview.last_name}`
+				const candidateFirstName = candidateInterview?.first_name;
+				const fileName = candidateFirstName
+					? `${candidateFirstName} ${candidateInterview.last_name}`
 					: this.translateService.instant('inviews.candidate_report');
 				downloadFileUsingBlob(fileName, data);
 			});

@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
 import { SUPPRESS_ERRORS_FLAG, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
-import { INVIEWS_LEVEL } from '@shared/constants/inviews';
+import { INVIEWS_LEVEL, INVIEWS_REPORT_TYPE } from '@shared/constants/inviews';
 import {
 	BigFiveMapper,
 	InviewsInterviewResult,
@@ -86,7 +86,7 @@ export class InviewsService {
 	getInterviewResult({ invitationId }: { invitationId: string }): Observable<InviewsInterviewResult> {
 		return this.http.get<InviewsInterviewResult>(
 			apiPaths.integrations.inviews.getInterviewResult.replace('{id}', invitationId),
-			{ params: { type: 'report' } },
+			{ params: { type: INVIEWS_REPORT_TYPE.REPORT } },
 		);
 	}
 
@@ -96,7 +96,7 @@ export class InviewsService {
 
 	downloadInviewsReport(invitationId: string): Observable<Blob> {
 		return this.http.get(apiPaths.integrations.inviews.getInterviewResult.replace('{id}', invitationId), {
-			params: { type: 'pdf' },
+			params: { type: INVIEWS_REPORT_TYPE.PDF },
 			responseType: 'blob',
 		});
 	}
@@ -225,7 +225,7 @@ export class InviewsService {
 	}: {
 		inviewsStages: string[];
 		selectedInviewsData: SelectedInviewsData;
-		formData: any;
+		formData: { [key: string]: string };
 		isCopyJob: boolean;
 	}): InviewsJob[] {
 		return inviewsStages.map(stage => {

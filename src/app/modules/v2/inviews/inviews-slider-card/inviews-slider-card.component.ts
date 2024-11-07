@@ -16,9 +16,9 @@ export class InviewsSliderCardComponent implements OnChanges {
 	@Input() formGroup!: FormGroup;
 	@Input() value = -1;
 	@Input() name = '';
+	// level is always of type INVIEWS_LEVEL , but the values assigned to it are from a variable of type number | string | INVIEWS_LEVEL
 	@Input() level: number | string | INVIEWS_LEVEL = INVIEWS_LEVEL.MID;
 	@Input() withWeightInput = false;
-
 	sliderInput!: DynamicInput;
 	weightInput!: DynamicInput;
 	@Output() valueChanged: EventEmitter<any> = new EventEmitter();
