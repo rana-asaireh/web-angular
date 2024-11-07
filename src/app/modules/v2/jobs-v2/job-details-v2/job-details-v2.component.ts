@@ -258,6 +258,7 @@ export class JobDetailsV2Component implements OnInit {
 		const expiryDate = new Date(this.jobDetails?.extra_details?.expiry_date);
 		const startDate = new Date(this.jobDetails?.extra_details?.start_date);
 		const currentDate = new Date();
+		expiryDate.setDate(expiryDate.getDate() + 1);
 		if (
 			expiryDate >= currentDate &&
 			startDate <= currentDate &&
