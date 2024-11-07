@@ -15,7 +15,7 @@ import { PaginatedResponse } from '@shared/models/paginated.model';
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { apiPaths } from '@shared/api-paths';
-import { Observable, combineLatest, of } from 'rxjs';
+import { Observable, of } from 'rxjs';
 import { JOB_POST_ITEM_ACTIONS, REQUISITION_TYPES } from '@shared/constants/jobs';
 import { map, mergeMap, tap } from 'rxjs/operators';
 import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
@@ -45,13 +45,7 @@ import {
 	OrgStructure,
 	UnitApprover,
 } from '@shared/models/job-post.model';
-import {
-	BigFiveMapper,
-	InviewsJob,
-	InviewsSubscription,
-	InviewsTargetedProfileGetModel,
-	SelectedInviewsData,
-} from '@shared/models/inviews.model';
+import { InviewsSubscription, InviewsTargetedProfileGetModel, SelectedInviewsData } from '@shared/models/inviews.model';
 import { DictionaryLanguagesService } from 'src/app/modules/technical-settings/system-languages/dictionary-languages.service';
 import { STAGE_ACTIONS } from '@shared/constants/stages';
 import { TechnicalSettingsService } from '../../../../technical-settings/services/technical-settings.service';
@@ -1410,7 +1404,7 @@ export class JobSubmitV2Service {
 				this.websiteSettings?.inviews_settings?.enabled &&
 				formData?.stages
 			) {
-				this.createInviewsJobs(formData, levelsApprovers, hiringManagers);
+				// this.createInviewsJobs(formData, levelsApprovers, hiringManagers);
 			} else {
 				this.hitJobPostApi(formData, levelsApprovers, hiringManagers);
 			}
@@ -1485,119 +1479,119 @@ export class JobSubmitV2Service {
 		}
 	}
 
-	createInviewsJobs(formData: any, levelsApprovers: UnitApprover[], hiringManagers: any[]): void {
-		const inviewsStages: string[] = formData?.stages?.filter((stage: string) => {
-			return !!this.selectedInviewsData?.[`inviews_target_profile${stage}`];
-		}) as string[];
-		if (inviewsStages?.length && this.isInviewsInActive) {
-			this.inviewsService.showInActiveToastMessage();
-			this.isLoading = false;
-			return;
-		}
-		this.inviewsService.getBigFiveMapping(this.websiteSettings.inviews_settings.required_fields.api_link).subscribe(
-			(bigFive: BigFiveMapper) => {
-				const inviewsJobsCreation: InviewsJob[] = inviewsStages.map(stage => {
-					const tagetedProfile = this.selectedInviewsData?.[
-						`inviews_target_profile${stage}`
-					] as InviewsTargetedProfileGetModel;
-					const data = this.inviewsService.calculateCultureFits(
-						tagetedProfile.agreeableness,
-						tagetedProfile.conscientiousness,
-						tagetedProfile.neuroticism,
-						tagetedProfile.extroversion,
-						tagetedProfile.openness,
-						bigFive,
-					);
-					return {
-						...(!!!this.isCopy && { _id: this.selectedInviewsData?.[`inviews${stage}`] as string }),
-						title: formData.title,
-						country: this.selectedInviewsData.country,
-						city: this.selectedInviewsData.city,
-						sector: this.selectedInviewsData.sector,
-						interview_lang: this.inviewsLanguages.find(
-							language => language._id === formData?.[`inviews_language${stage}`],
-						)?.key,
-						target_profile: {
-							agreeableness: +tagetedProfile.agreeableness / 100,
-							conscientiousness: +tagetedProfile.conscientiousness / 100,
-							extroversion: +tagetedProfile.extroversion / 100,
-							neuroticism: +tagetedProfile.neuroticism / 100,
-							openness: +tagetedProfile.openness / 100,
-						},
-						culture_fit: {
-							competition: data.competition / 100,
-							attention_for_detail: data.attention_for_detail / 100,
-							innovation: data.innovation / 100,
-							outcome_orientation: data.outcome_orientation / 100,
-							stability: data.stability / 100,
-							supportiveness: data.supportiveness / 100,
-							team_orientation: data.team_orientation / 100,
-						},
-					};
-				});
-				if (inviewsJobsCreation.length) {
-					if (this.isInviewsExpired || this.isInviewsSuspended) {
-						this.toastService.show(
-							this.translateService.instant('inviews.your_account_is') +
-								(this.isInviewsExpired ? this.translateService.instant('inviews.expired') : '') +
-								(this.isInviewsExpired && this.isInviewsSuspended
-									? this.translateService.instant('inviews.and')
-									: '') +
-								(this.isInviewsSuspended ? this.translateService.instant('inviews.suspended') : ''),
-							{
-								classname: 'bg-danger text-light',
-							},
-						);
-						this.isLoading = false;
-						return;
-					}
-					const inviewsJobCreate = inviewsJobsCreation.filter(inviewsJob => {
-						return !!!inviewsJob._id;
-					});
-					const inviewsJobUpdate = inviewsJobsCreation.filter(inviewsJob => {
-						return !!inviewsJob._id;
-					});
-					const inviewsSubscriptions = [];
-					if (inviewsJobCreate.length) {
-						inviewsSubscriptions.push(this.inviewsService.createJob(inviewsJobCreate));
-					}
-					if (inviewsJobUpdate.length) {
-						inviewsSubscriptions.push(this.inviewsService.updateJob({ body: inviewsJobUpdate }));
-					}
+	// createInviewsJobs(formData: any, levelsApprovers: UnitApprover[], hiringManagers: any[]): void {
+	// 	const inviewsStages: string[] = formData?.stages?.filter((stage: string) => {
+	// 		return !!this.selectedInviewsData?.[`inviews_target_profile${stage}`];
+	// 	}) as string[];
+	// 	if (inviewsStages?.length && this.isInviewsInActive) {
+	// 		this.inviewsService.showInActiveToastMessage();
+	// 		this.isLoading = false;
+	// 		return;
+	// 	}
+	// 	this.inviewsService.getBigFiveMapping(this.websiteSettings.inviews_settings.required_fields.api_link).subscribe(
+	// 		(bigFive: BigFiveMapper) => {
+	// 			const inviewsJobsCreation: InviewsJob[] = inviewsStages.map(stage => {
+	// 				const tagetedProfile = this.selectedInviewsData?.[
+	// 					`inviews_target_profile${stage}`
+	// 				] as InviewsTargetedProfileGetModel;
+	// 				const data = this.inviewsService.calculateCultureFits(
+	// 					tagetedProfile.agreeableness,
+	// 					tagetedProfile.conscientiousness,
+	// 					tagetedProfile.neuroticism,
+	// 					tagetedProfile.extroversion,
+	// 					tagetedProfile.openness,
+	// 					bigFive,
+	// 				);
+	// 				return {
+	// 					...(!!!this.isCopy && { _id: this.selectedInviewsData?.[`inviews${stage}`] as string }),
+	// 					title: formData.title,
+	// 					country: this.selectedInviewsData.country,
+	// 					city: this.selectedInviewsData.city,
+	// 					sector: this.selectedInviewsData.sector,
+	// 					interview_lang: this.inviewsLanguages.find(
+	// 						language => language._id === formData?.[`inviews_language${stage}`],
+	// 					)?.key,
+	// 					target_profile: {
+	// 						agreeableness: +tagetedProfile.agreeableness / 100,
+	// 						conscientiousness: +tagetedProfile.conscientiousness / 100,
+	// 						extroversion: +tagetedProfile.extroversion / 100,
+	// 						neuroticism: +tagetedProfile.neuroticism / 100,
+	// 						openness: +tagetedProfile.openness / 100,
+	// 					},
+	// 					culture_fit: {
+	// 						competition: data.competition / 100,
+	// 						attention_for_detail: data.attention_for_detail / 100,
+	// 						innovation: data.innovation / 100,
+	// 						outcome_orientation: data.outcome_orientation / 100,
+	// 						stability: data.stability / 100,
+	// 						supportiveness: data.supportiveness / 100,
+	// 						team_orientation: data.team_orientation / 100,
+	// 					},
+	// 				};
+	// 			});
+	// 			if (inviewsJobsCreation.length) {
+	// 				if (this.isInviewsExpired || this.isInviewsSuspended) {
+	// 					this.toastService.show(
+	// 						this.translateService.instant('inviews.your_account_is') +
+	// 							(this.isInviewsExpired ? this.translateService.instant('inviews.expired') : '') +
+	// 							(this.isInviewsExpired && this.isInviewsSuspended
+	// 								? this.translateService.instant('inviews.and')
+	// 								: '') +
+	// 							(this.isInviewsSuspended ? this.translateService.instant('inviews.suspended') : ''),
+	// 						{
+	// 							classname: 'bg-danger text-light',
+	// 						},
+	// 					);
+	// 					this.isLoading = false;
+	// 					return;
+	// 				}
+	// 				const inviewsJobCreate = inviewsJobsCreation.filter(inviewsJob => {
+	// 					return !!!inviewsJob._id;
+	// 				});
+	// 				const inviewsJobUpdate = inviewsJobsCreation.filter(inviewsJob => {
+	// 					return !!inviewsJob._id;
+	// 				});
+	// 				const inviewsSubscriptions = [];
+	// 				if (inviewsJobCreate.length) {
+	// 					inviewsSubscriptions.push(this.inviewsService.createJob(inviewsJobCreate));
+	// 				}
+	// 				if (inviewsJobUpdate.length) {
+	// 					inviewsSubscriptions.push(this.inviewsService.updateJob({ body: inviewsJobUpdate }));
+	// 				}
 
-					combineLatest(inviewsSubscriptions).subscribe(
-						([createdInviews]) => {
-							inviewsStages
-								.filter(stage => {
-									return !!!this.selectedInviewsData[`inviews${stage}`] || this.isCopy;
-								})
-								.forEach((stage, index) => {
-									this.selectedInviewsData[`inviews${stage}`] = createdInviews[index]._id;
-								});
-							this.toastService.show(this.translateService.instant('inviews.inviews_data_saved'), {
-								classname: 'bg-success text-light',
-							});
-							this.hitJobPostApi(formData, levelsApprovers, hiringManagers);
-						},
-						() => {
-							this.toastService.show(
-								this.translateService.instant('inviews.failed_to_save_inviews_jobs'),
-								{
-									classname: 'bg-danger text-light',
-								},
-							);
-							this.isLoading = false;
-						},
-					);
-				} else {
-					this.hitJobPostApi(formData, levelsApprovers, hiringManagers);
-				}
-			},
-			() => {
-				this.isLoading = false;
-			},
-		);
-	}
+	// 				combineLatest(inviewsSubscriptions).subscribe(
+	// 					([createdInviews]) => {
+	// 						inviewsStages
+	// 							.filter(stage => {
+	// 								return !!!this.selectedInviewsData[`inviews${stage}`] || this.isCopy;
+	// 							})
+	// 							.forEach((stage, index) => {
+	// 								this.selectedInviewsData[`inviews${stage}`] = createdInviews[index]._id;
+	// 							});
+	// 						this.toastService.show(this.translateService.instant('inviews.inviews_data_saved'), {
+	// 							classname: 'bg-success text-light',
+	// 						});
+	// 						this.hitJobPostApi(formData, levelsApprovers, hiringManagers);
+	// 					},
+	// 					() => {
+	// 						this.toastService.show(
+	// 							this.translateService.instant('inviews.failed_to_save_inviews_jobs'),
+	// 							{
+	// 								classname: 'bg-danger text-light',
+	// 							},
+	// 						);
+	// 						this.isLoading = false;
+	// 					},
+	// 				);
+	// 			} else {
+	// 				this.hitJobPostApi(formData, levelsApprovers, hiringManagers);
+	// 			}
+	// 		},
+	// 		() => {
+	// 			this.isLoading = false;
+	// 		},
+	// 	);
+	// }
 
 	fillExtraFieldsValuesFromForm(): void {
 		if (!this.jobExtraFields.length) {
