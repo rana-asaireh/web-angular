@@ -277,10 +277,10 @@
         "twitter": "تويتر",
         "whatsapp": "واتس اب",
         "email": "البريد الالكتروني",
-        "gulf": "نوكري غلف",
+        "gulf": "نوكري غلف"
+        },
         "last_stage_status":"حالة آخر مرحلة",
         "search": "بحث",
         "total_candidates_in_stage": "إجمالي المرشحين في المرحلة"
-        }
     }
 }

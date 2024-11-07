@@ -277,10 +277,10 @@
     "twitter": "Twitter",
     "whatsapp": "Whatsapp",
     "email": "Email",
-    "gulf": "Naukrigulf",
+    "gulf": "Naukrigulf"
+    },
     "last_stage_status":"Last Stage Status",
     "search": "Search",
     "total_candidates_in_stage": "Total Candidates in Stage"
-    }
 }
 }
