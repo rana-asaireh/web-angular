@@ -1485,6 +1485,17 @@ export class SettingsFormComponent implements OnInit {
 			switchSize: 'sm',
 		},
 	};
+	preventAgenciesFromAddingExistingCandidates: DynamicInput = {
+		key: 'prevent_agencies_from_adding_existing_candidates',
+		label: 'technical_settings.prevent_agencies_from_adding_existing_candidates',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
 
 	getWebsiteSettings(): void {
 		this.websiteSettingsService.loadWebsiteSettings().subscribe(websiteSettings => {
@@ -1654,6 +1665,8 @@ export class SettingsFormComponent implements OnInit {
 			formValue.switch_to_cloudflare_recaptcha = websiteSettings.switch_to_cloudflare_recaptcha;
 			formValue.enable_internal_job_publish_notification =
 				websiteSettings.enable_internal_job_publish_notification;
+			formValue.prevent_agencies_from_adding_existing_candidates =
+				websiteSettings.prevent_agencies_from_adding_existing_candidates;
 			formValue.show_job_suggestions = websiteSettings.show_job_suggestions;
 			formValue.evaluation_form_score = websiteSettings.evaluation_form_score;
 			formValue.company_name_en = websiteSettings.translations[LANGUAGE.EN.toUpperCase()].company_name;
@@ -2045,6 +2058,8 @@ export class SettingsFormComponent implements OnInit {
 				hiring_manager_suggesting_job: !!this.formGroup.value.hiring_manager_suggesting_job,
 				enable_salary_percentage_calculation: !!this.formGroup.value.enable_salary_percentage_calculation,
 				switch_to_cloudflare_recaptcha: !!this.formGroup.value.switch_to_cloudflare_recaptcha,
+				prevent_agencies_from_adding_existing_candidates: !!this.formGroup.value
+					.prevent_agencies_from_adding_existing_candidates,
 				enable_onsite_offer_invitation: !!this.formGroup.value.enable_onsite_offer_invitation,
 				enable_internal_job_publish_notification: !!this.formGroup.value
 					.enable_internal_job_publish_notification,

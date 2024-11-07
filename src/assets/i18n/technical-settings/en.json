@@ -6,6 +6,7 @@
         "switch_to_cloudflare_recaptcha" : "Switch to Cloudflare ReCAPTCHA",
         "technical_support" : "Technical Support",
         "enable_internal_job_publish_notification" : "Enable Daily Internal Job Publish Notification",
+        "prevent_agencies_from_adding_existing_candidates" : "Agency | Prevent Duplicate Candidate Accounts",
         "company_name_en" : "Company Name (English)",
         "company_name_ar" : "Company Name (Arabic)",
         "enable_onsite_offer_invitation": "Enable On-Site Signature Invitation",
