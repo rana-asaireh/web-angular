@@ -282,10 +282,10 @@ export class InviewsService {
 	getLevels(data: TargetProfile): { [key: string]: string } {
 		const personalityTargets: { [key: string]: string } = {};
 
-		(data.postDescriptions as PostDescription[]).forEach(level => {
-			const { level_1, level_2, level_3 } = level.percentages_for_level;
-			personalityTargets[level.key] = this.levelComparison({
-				value: (data?.[level.key] as number) || 0,
+		(data.postDescriptions as PostDescription[]).forEach(({ percentages_for_level, key }) => {
+			const { level_1, level_2, level_3 } = percentages_for_level;
+			personalityTargets[key] = this.levelComparison({
+				value: (data?.[key] as number) || 0,
 				level_1,
 				level_2,
 				level_3,
