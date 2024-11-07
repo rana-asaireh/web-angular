@@ -1496,6 +1496,28 @@ export class SettingsFormComponent implements OnInit {
 			switchSize: 'sm',
 		},
 	};
+	hideResidencyId: DynamicInput = {
+		key: 'show_residency_id',
+		label: 'technical_settings.hide_residency_id',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+	hideNationalSecurityId: DynamicInput = {
+		key: 'show_national_security_id',
+		label: 'technical_settings.hide_national_security_id',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
 
 	getWebsiteSettings(): void {
 		this.websiteSettingsService.loadWebsiteSettings().subscribe(websiteSettings => {
@@ -1667,6 +1689,7 @@ export class SettingsFormComponent implements OnInit {
 				websiteSettings.enable_internal_job_publish_notification;
 			formValue.prevent_agencies_from_adding_existing_candidates =
 				websiteSettings.prevent_agencies_from_adding_existing_candidates;
+			formValue.show_residency_id = !websiteSettings.show_residency_id;
 			formValue.show_job_suggestions = websiteSettings.show_job_suggestions;
 			formValue.evaluation_form_score = websiteSettings.evaluation_form_score;
 			formValue.company_name_en = websiteSettings.translations[LANGUAGE.EN.toUpperCase()].company_name;
@@ -2060,6 +2083,8 @@ export class SettingsFormComponent implements OnInit {
 				switch_to_cloudflare_recaptcha: !!this.formGroup.value.switch_to_cloudflare_recaptcha,
 				prevent_agencies_from_adding_existing_candidates: !!this.formGroup.value
 					.prevent_agencies_from_adding_existing_candidates,
+				show_national_security_id: !this.formGroup.value.show_national_security_id,
+				show_residency_id: !this.formGroup.value.show_residency_id,
 				enable_onsite_offer_invitation: !!this.formGroup.value.enable_onsite_offer_invitation,
 				enable_internal_job_publish_notification: !!this.formGroup.value
 					.enable_internal_job_publish_notification,

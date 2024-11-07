@@ -152,6 +152,8 @@ export interface WebsiteSettings {
 	webex_settings: ActiveService;
 	switch_to_cloudflare_recaptcha: boolean;
 	prevent_agencies_from_adding_existing_candidates: boolean;
+	show_national_security_id: boolean;
+	show_residency_id: boolean;
 	translations: WebsiteSettingsTranslationsFields;
 	job_post_visibility: string;
 	delegation_feature: boolean;
