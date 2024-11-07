@@ -22,7 +22,7 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { Stage } from '@shared/models/stages.model';
 import { capitalizeSentences } from '@shared/utilities/string';
-import { OFFER_INVITATION_STATUS, SHARED_ITEM_STATUS, REDIRECT_AFTER_LONG_TIME } from '@shared/constants/general';
+import { REDIRECT_AFTER_LONG_TIME, OFFER_INVITATION_STATUS, SHARED_ITEM_STATUS } from '@shared/constants/general';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 @Component({
 	selector: 'hyr-quick-shared-approve',
@@ -420,7 +420,6 @@ export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 							classname: 'bg-success text-light',
 						},
 					);
-					this.setupPageData(this.actionToken);
 					this.firstTimeCandidateOfferActionTakenStatus = this.SHARED_ITEM_STATUS.ACCEPTED;
 					this.showPublicAction = false;
 					this.automaticallyNavigateToDefaultUserPage();
@@ -448,7 +447,6 @@ export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 						classname: 'bg-success text-light',
 					},
 				);
-				this.setupPageData(this.actionToken);
 				this.firstTimeCandidateOfferActionTakenStatus = this.SHARED_ITEM_STATUS.REJECTED;
 				this.showPublicAction = false;
 				this.automaticallyNavigateToDefaultUserPage();
