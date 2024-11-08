@@ -694,6 +694,21 @@
 					</ng-template>
 				</hyr-primary-card-wrapper>
 			</div>
+			<hyr-primary-card-wrapper
+				*ngIf="noJobSourcingResults"
+				[showHeader]="false"
+				[withPadding]="false"
+				class="col-12 px-2"
+			>
+				<ng-template #itemTemplate>
+					<hyr-no-results-found
+						class="w-100"
+						[withMinVH100]="false"
+						[withPadding]="true"
+						[noResultsFound]="true"
+					></hyr-no-results-found>
+				</ng-template>
+			</hyr-primary-card-wrapper>
 		</div>
 	</ng-container>
 	<!-- END JOB SOURCING SUMMARY -->
