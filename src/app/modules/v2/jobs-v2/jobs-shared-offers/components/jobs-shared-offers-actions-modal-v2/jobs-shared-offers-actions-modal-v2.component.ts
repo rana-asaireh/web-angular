@@ -26,10 +26,12 @@ export class JobsSharedOffersActionsModalV2Component implements OnInit {
 	@Input() jobPost!: JobPost | JobPostGETModel;
 	@Input() jobApplication!: sharedApplicant | Applicant;
 	@Input() isSharedProfile = false;
+	@Input() isCanAcceptRejectOffer = false;
+	@Input() isSharedWithCandidate = false;
 	@Input() canViewEvaluationForms = false;
 	@Output() openAcceptOfferModal: EventEmitter<any> = new EventEmitter();
 	@Output() openRejectModal: EventEmitter<any> = new EventEmitter();
-	actionList!: { key: string; label: string; icon: string; color?: string }[];
+	actionList!: { key: string; label: string; icon: string; color?: string; isMainActionButton?: boolean }[];
 	canViewApplicationDocuments = false;
 	SharedOffersActions = {
 		[SHARED_OFFERS_ACTIONS.VIEW_CV]: () => this.downloadCV(this.jobSeeker?.cvs[0]?.file),
@@ -99,6 +101,24 @@ export class JobsSharedOffersActionsModalV2Component implements OnInit {
 							key: SHARED_OFFERS_ACTIONS.VIEW_UPLOADED_DOCUMENTS,
 							label: 'talent_acquisition.view_uploaded_documents',
 							icon: 'ri-file-copy-2-fill',
+						},
+				  ]
+				: []),
+			...(this.isCanAcceptRejectOffer && !this.isSharedWithCandidate && !this.isSharedProfile
+				? [
+						{
+							key: SHARED_OFFERS_ACTIONS.ACCEPT,
+							label: 'talent_acquisition.accept',
+							icon: 'ri-checkbox-circle-fill',
+							color: 'text-success',
+							isMainActionButton: false,
+						},
+						{
+							key: SHARED_OFFERS_ACTIONS.REJECT,
+							label: 'talent_acquisition.reject',
+							icon: 'ri-close-circle-fill',
+							color: 'text-danger',
+							isMainActionButton: false,
 						},
 				  ]
 				: []),

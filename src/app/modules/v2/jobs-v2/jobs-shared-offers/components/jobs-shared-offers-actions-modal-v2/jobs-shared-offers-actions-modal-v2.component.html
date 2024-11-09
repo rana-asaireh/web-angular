@@ -2,6 +2,7 @@
 	<ng-template #jobRenderActionsTemplate>
 		<ng-container *ngFor="let action of actionList">
 			<hyr-button
+				*ngIf="action.isMainActionButton !== false"
 				[ngbTooltip]="action.label | translate"
 				[icon]="action.icon"
 				type="btn-outline-dark-primary"
