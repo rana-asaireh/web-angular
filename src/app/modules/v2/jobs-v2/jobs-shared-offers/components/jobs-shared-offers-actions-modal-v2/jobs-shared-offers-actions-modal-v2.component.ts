@@ -70,6 +70,7 @@ export class JobsSharedOffersActionsModalV2Component implements OnInit {
 				key: SHARED_OFFERS_ACTIONS.VIEW_CV,
 				label: 'man_power_plan.view_cv',
 				icon: 'ri-file-text-fill',
+				isMainActionButton: true,
 			},
 			...(this.hasViewProfilePermission
 				? [
@@ -77,6 +78,7 @@ export class JobsSharedOffersActionsModalV2Component implements OnInit {
 							key: SHARED_OFFERS_ACTIONS.VIEW_PROFILE,
 							label: 'talent_acquisition.view_profile',
 							icon: 'ri-user-fill',
+							isMainActionButton: true,
 						},
 				  ]
 				: []),
@@ -84,6 +86,7 @@ export class JobsSharedOffersActionsModalV2Component implements OnInit {
 				key: SHARED_OFFERS_ACTIONS.VIEW_JOB_DETAILS,
 				label: 'talent_acquisition.view_job_details',
 				icon: 'ri-briefcase-4-fill',
+				isMainActionButton: true,
 			},
 
 			...(this.canViewEvaluationForms
@@ -92,6 +95,7 @@ export class JobsSharedOffersActionsModalV2Component implements OnInit {
 							key: SHARED_OFFERS_ACTIONS.VIEW_EVALUATION_FORM,
 							label: 'talent_acquisition.view_evaluation_forms',
 							icon: 'ri-file-2-fill',
+							isMainActionButton: true,
 						},
 				  ]
 				: []),
@@ -101,6 +105,7 @@ export class JobsSharedOffersActionsModalV2Component implements OnInit {
 							key: SHARED_OFFERS_ACTIONS.VIEW_UPLOADED_DOCUMENTS,
 							label: 'talent_acquisition.view_uploaded_documents',
 							icon: 'ri-file-copy-2-fill',
+							isMainActionButton: true,
 						},
 				  ]
 				: []),
@@ -129,6 +134,7 @@ export class JobsSharedOffersActionsModalV2Component implements OnInit {
 							label: 'talent_acquisition.team_feeds',
 							// TODO:add icon
 							icon: 'ri-team-fill',
+							isMainActionButton: true,
 						},
 				  ]
 				: []),
