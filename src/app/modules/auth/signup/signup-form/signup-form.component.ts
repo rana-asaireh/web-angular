@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit, TemplateRef, ViewChild } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { FormGroup } from '@angular/forms';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
@@ -187,12 +187,6 @@ export class SignupFormComponent implements OnInit, OnDestroy {
 			this.submitSignup(signupData);
 		});
 	};
-
-	checkAcceptTermsValue(event: { event: { control: FormControl } }): void {
-		if (!event.event.control.value) {
-			event.event.control.patchValue(undefined);
-		}
-	}
 
 	submitSignup = (signupData: any) => {
 		this.isLoading = true;

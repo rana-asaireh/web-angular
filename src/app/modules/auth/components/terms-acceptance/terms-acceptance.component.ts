@@ -8,7 +8,7 @@ import {
 	ChangeDetectorRef,
 	AfterViewInit,
 } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { FormControl, FormGroup } from '@angular/forms';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 
@@ -50,6 +50,12 @@ export class TermsAcceptanceComponent implements AfterViewInit {
 			this.agreeOfPrivacyPolicyCheckbox.config.labelTemplate = this.CheckboxLabelTemplateRef;
 			this.agreeOfPrivacyPolicyCheckbox = { ...this.agreeOfPrivacyPolicyCheckbox };
 			this.ref.detectChanges();
+		}
+	}
+
+	checkAcceptTermsValue(event: { event: { control: FormControl } }): void {
+		if (!event.event.control.value) {
+			event.event.control.patchValue(undefined);
 		}
 	}
 }

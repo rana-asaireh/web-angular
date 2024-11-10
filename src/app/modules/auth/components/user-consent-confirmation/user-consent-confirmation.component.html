@@ -1,7 +1,7 @@
 <div class="d-flex flex-wrap flex-column align-items-center justify-content-center auth-page-wrapper no-gutters">
 	<span class="fs-32 font-weight-bold w-75 text-center mb-2">{{ 'signup.confirmation_hint' | translate }}</span>
 	<div class="justify-content-end align-items-end">
-		<hyr-terms-acceptance [form]="form" (checkboxUpdated)="checkAcceptTermsValue($event)"></hyr-terms-acceptance>
+		<hyr-terms-acceptance [form]="form"></hyr-terms-acceptance>
 	</div>
 	<div class="w-25 mt-4">
 		<hyr-button

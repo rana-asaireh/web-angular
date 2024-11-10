@@ -1,5 +1,5 @@
 import { AfterViewInit, Component, TemplateRef, ViewChild } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { FormGroup } from '@angular/forms';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -33,12 +33,6 @@ export class UserConfirmationComponent implements AfterViewInit {
 		if (this.acceptDataCollectionCheckbox.config) {
 			this.acceptDataCollectionCheckbox.config.labelTemplate = this.CheckboxLabelTemplateRef;
 			this.acceptDataCollectionCheckbox = { ...this.acceptDataCollectionCheckbox };
-		}
-	}
-
-	checkAcceptTermsValue(event: { event: { control: FormControl } }): void {
-		if (!event.event.control.value) {
-			this.form.controls.acceptDataCollection.patchValue(undefined);
 		}
 	}
 

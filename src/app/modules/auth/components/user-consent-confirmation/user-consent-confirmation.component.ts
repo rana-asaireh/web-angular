@@ -1,5 +1,5 @@
 import { Component, TemplateRef, ViewChild } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { FormGroup } from '@angular/forms';
 import { AuthService } from '../../auth.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Router } from '@angular/router';
@@ -30,11 +30,5 @@ export class UserConsentConfirmationComponent {
 				this.isLoading = false;
 			},
 		);
-	}
-
-	checkAcceptTermsValue(event: { event: { control: FormControl } }): void {
-		if (!event.event.control.value) {
-			event.event.control.patchValue(undefined);
-		}
 	}
 }
