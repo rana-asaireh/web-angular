@@ -1,11 +1,15 @@
 @import 'variables.scss';
 
-.benefit-container {
-	height: 100px;
-}
 .benefit-card-section-container {
 	height: 200px;
+	.benefit-container {
+		max-height: 90px;
+	}
+	.benefit-container-not-header {
+		max-height: 140px;
+	}
 }
+
 .scroll-card {
 	max-height: 420px;
 }

@@ -15,8 +15,8 @@
 			<div class="d-flex flex-column row-gap-2 flex-grow-1">
 				<hyr-primary-card-wrapper
 					[withPadding]="false"
-					[withH100]="true"
 					[showHeader]="selectedTab === SALARY_BENEFITS_TYPES_LIST.ALL"
+					[withH100]="true"
 					background="bg-primary-5"
 					*ngFor="let jobBenefit of filteredBenefitsItem; let last = last"
 					class="d-flex flex-column flex-grow-1 benefit-card-section-container"
@@ -44,10 +44,14 @@
 											{{ jobBenefit.details.formula }}
 										</span>
 									</div>
-
 									<div
 										*ngIf="jobBenefit.sub_benefits?.length"
-										class="rounded-bottom pt-3 border-top benefit-container"
+										class="rounded-bottom pt-3 border-top"
+										[ngClass]="
+											selectedTab !== SALARY_BENEFITS_TYPES_LIST.ALL
+												? 'benefit-container-not-header'
+												: 'benefit-container'
+										"
 									>
 										<span class="font-weight-bold px-3">
 											{{ 'settings.offer_settings.sub_benefits_new' | translate }}
