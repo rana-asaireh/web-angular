@@ -42,6 +42,10 @@ export class TermsAcceptanceComponent implements AfterViewInit {
 	constructor(private ref: ChangeDetectorRef) {}
 
 	ngAfterViewInit(): void {
+		this.configurePrivacyPolicyCheckbox();
+	}
+
+	configurePrivacyPolicyCheckbox(): void {
 		if (this.agreeOfPrivacyPolicyCheckbox.config) {
 			this.agreeOfPrivacyPolicyCheckbox.config.labelTemplate = this.CheckboxLabelTemplateRef;
 			this.agreeOfPrivacyPolicyCheckbox = { ...this.agreeOfPrivacyPolicyCheckbox };
