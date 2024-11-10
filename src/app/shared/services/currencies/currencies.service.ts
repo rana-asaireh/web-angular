@@ -20,12 +20,12 @@ export class CurrenciesService {
 			.get<List>(apiPaths.currency.getAll, { params })
 			.pipe(
 				map(currencies => {
+					const language = this.currentUserLanguage;
 					currencies.docs.forEach(currency => {
-						currency.name = currency.translations?.[this.currentUserLanguage]?.name || currency?.name;
-						currency.job_post =
-							currency?.translations?.[this.currentUserLanguage]?.job_post || currency?.job_post;
-						currency.job_seeker =
-							currency?.translations?.[this.currentUserLanguage]?.job_seeker || currency?.job_seeker;
+						const translations = currency.translations?.[language] || {};
+						currency.name = translations.name || currency.name;
+						currency.job_post = translations.job_post || currency.job_post;
+						currency.job_seeker = translations.job_seeker || currency.job_seeker;
 					});
 					return currencies;
 				}),
