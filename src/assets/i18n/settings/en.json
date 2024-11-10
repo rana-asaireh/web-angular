@@ -1116,7 +1116,8 @@
         "no_units_found": "No Units Found",
         "no_approvers": "No Approvers",
         "no_hiring_managers": "No Hiring Managers",
-        "organization_settings": "Organization Settings"
+        "organization_settings": "Organization Settings",
+        "offer_approvers": "Offer Approvers"
     },
     "offer_settings": {
         "only_ar" : " فقط لا غير",

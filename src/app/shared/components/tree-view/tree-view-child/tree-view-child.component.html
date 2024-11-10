@@ -84,6 +84,26 @@
 						{{ 'settings.org_structure.no_approvers' | translate }}
 					</span>
 				</label>
+				<label
+					class="d-flex flex-wrap flex-column fs-14 mt-2 gap-1 row-gap-1"
+					*ngIf="websiteSettings.separate_offer_requisition_approvers"
+				>
+					<span class="text-capitalize text-headings">
+						{{ 'settings.org_structure.offer_approvers' | translate }}
+					</span>
+					<ng-container *ngIf="listItem.offer_requisition_approvers.length">
+						<hyr-name-container
+							[names]="getHiringApproversNames(listItem.offer_requisition_approvers)"
+							curveType="rounded"
+							background="bg-gray-700-light"
+							textColor="text-color"
+							size="fs-14"
+						></hyr-name-container>
+					</ng-container>
+					<span class="fs-14" *ngIf="!listItem.offer_requisition_approvers.length">
+						{{ 'settings.org_structure.no_approvers' | translate }}
+					</span>
+				</label>
 			</div>
 		</div>
 

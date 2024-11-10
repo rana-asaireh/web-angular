@@ -342,6 +342,7 @@
         "pin_v1":"تثبيت",
         "unpin_v1":"إلغاء التثبيت",
         "job_pinned_successfully": "تم تثبيت الوظيفة بنجاح",
-        "job_unpinned_successfully": "تم إلغاء تثبيت الوظيفة بنجاح"
+        "job_unpinned_successfully": "تم إلغاء تثبيت الوظيفة بنجاح",
+        "offer_requisition_approvers": "المعتمدون (العرض الوظيفي):"
     }
 }

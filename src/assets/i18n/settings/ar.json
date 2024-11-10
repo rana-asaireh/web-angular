@@ -1290,7 +1290,8 @@
              "approvers_list":"قائمة المعتمدين",
              "add_variable":"أضف {{variable}}",
             "approvers": "الموافقون",
-            "approval_flow":"مسار الموافقة"
+            "approval_flow":"مسار الموافقة",
+            "offer_approvers": "معتمدين العرض الوظيفي"
         },
         "interview_settings": {
             "interview_settings": "إعدادات المقابلة"

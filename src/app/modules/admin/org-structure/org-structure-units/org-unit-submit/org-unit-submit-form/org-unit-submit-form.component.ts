@@ -21,6 +21,9 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { Admin } from '@shared/models/admin.model';
 
 @Component({
 	selector: 'hyr-org-unit-submit-form',
@@ -87,6 +90,15 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 			switchSize: 'sm',
 		},
 	});
+	offerRequisitionApprovers: DynamicInput = {
+		key: 'offer_requisition_approvers',
+		label: 'man_power_plan.offer_requisition_approvers',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		config: {
+			multiple: true,
+		},
+	};
+
 	selectedLevel: Level | undefined;
 	currentLanguage = '';
 
@@ -178,6 +190,15 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 		});
 	}
 
+	mapApproversToDropOptions(approvers: Admin[]): Option[] {
+		return approvers.map(approver => {
+			return {
+				_id: approver._id,
+				option: approver.full_name,
+			};
+		});
+	}
+
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes.organization?.currentValue) {
 			this.level.options = this.organization?.levels.map((level, $index) => {
@@ -201,6 +222,7 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 				hiringManagers: this.unit?.hiring_managers,
 				approvers: this.unit?.approvers,
 				can_assign_recruiter: this.unit?.can_assign_recruiter,
+				offer_requisition_approvers: this.unit?.offer_requisition_approvers,
 			});
 			if (this.level?.config) {
 				this.level.config.isDisabled = true;
@@ -219,6 +241,11 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 		}
 		if (changes.adminsList && this.adminsList?.docs?.length) {
 			this.approvers.options = this.mapHiringMangersToDropOptions([...this.adminsList.docs]);
+			const approverOptions = this.mapApproversToDropOptions(this.adminsList.docs);
+			this.offerRequisitionApprovers = {
+				...this.offerRequisitionApprovers,
+				options: approverOptions,
+			};
 		}
 	}
 
