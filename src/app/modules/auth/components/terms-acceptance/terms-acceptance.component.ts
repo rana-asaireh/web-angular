@@ -36,7 +36,7 @@ export class TermsAcceptanceComponent implements AfterViewInit {
 	}
 
 	configurePrivacyPolicyCheckbox(): void {
-		if (this.agreeOfPrivacyPolicyCheckbox.config) {
+		if (this.agreeOfPrivacyPolicyCheckbox?.config) {
 			this.agreeOfPrivacyPolicyCheckbox.config.labelTemplate = this.CheckboxLabelTemplateRef;
 			this.agreeOfPrivacyPolicyCheckbox = { ...this.agreeOfPrivacyPolicyCheckbox };
 			this.ref.detectChanges();
@@ -44,8 +44,8 @@ export class TermsAcceptanceComponent implements AfterViewInit {
 	}
 
 	checkAcceptTermsValue(event: { event: { control: FormControl } }): void {
-		if (!event.event.control.value) {
-			event.event.control.patchValue(undefined);
+		if (!event.event?.control?.value) {
+			event?.event?.control?.patchValue(undefined);
 		}
 	}
 }

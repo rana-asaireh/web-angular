@@ -1,4 +1,4 @@
-import { Component, TemplateRef, ViewChild } from '@angular/core';
+import { Component } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { AuthService } from '../../auth.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -10,7 +10,6 @@ import { Router } from '@angular/router';
 	styleUrls: ['./user-consent-confirmation.component.scss'],
 })
 export class UserConsentConfirmationComponent {
-	@ViewChild('CheckboxLabelTemplate') CheckboxLabelTemplateRef!: TemplateRef<any>;
 	form: FormGroup = new FormGroup({});
 	isLoading = false;
 

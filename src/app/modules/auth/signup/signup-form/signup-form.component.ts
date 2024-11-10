@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, TemplateRef, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from '@shared/components/form-inputs/input-base';
@@ -43,7 +43,6 @@ export class SignupFormComponent implements OnInit, OnDestroy {
 	websiteSettingsNationalIdLength!: number;
 	weakPassword = true;
 	nationalIdLength = '6,';
-	@ViewChild('CheckboxLabelTemplate') CheckboxLabelTemplateRef!: TemplateRef<any>;
 	firstName: InputBase<string> = new TextBox({
 		key: 'first_name',
 		type: 'text',
