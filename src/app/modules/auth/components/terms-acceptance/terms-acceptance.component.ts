@@ -1,13 +1,4 @@
-import {
-	Component,
-	Input,
-	Output,
-	EventEmitter,
-	TemplateRef,
-	ViewChild,
-	ChangeDetectorRef,
-	AfterViewInit,
-} from '@angular/core';
+import { Component, Input, TemplateRef, ViewChild, ChangeDetectorRef, AfterViewInit } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
@@ -19,7 +10,6 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 })
 export class TermsAcceptanceComponent implements AfterViewInit {
 	@Input() form!: FormGroup;
-	@Output() checkboxUpdated = new EventEmitter();
 	@ViewChild('CheckboxLabelTemplate') CheckboxLabelTemplateRef!: TemplateRef<any>;
 	acceptDataCollectionCheckbox: DynamicInput = {
 		key: 'acceptDataCollection',
