@@ -18,7 +18,13 @@
 			(selectAllPages)="onSelectPage({ checked: $event.checked, isSelectAllPagesEvent: true })"
 			(actionSubmit)="openBulkInviteCandidates()"
 		></hyr-selection-bar>
-		<hyr-shared-filters class="w-lg-100 pl-2 shared-filter" [filterOptions]="filterOptions" [showClearIcon]="true">
+
+		<hyr-shared-filters
+			class="w-lg-100 p-0 col-3"
+			[filterOptions]="filterOptions"
+			[filter]="undefined"
+			[showClearIcon]="true"
+		>
 		</hyr-shared-filters>
 	</div>
 	<!-- TODO: add filter when ready from BE side -->

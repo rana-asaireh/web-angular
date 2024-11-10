@@ -87,14 +87,8 @@ export class SharedFiltersComponent implements OnInit, OnChanges {
 	ngOnInit(): void {
 		if (!this.functionProvided) {
 			this.route.queryParams.subscribe(param => {
-				this.filterInput.value = this.filterKey
-					? this.showClearIcon
-						? this.formData[this.filterKey]
-						: ''
-					: this.showClearIcon
-					? param?.filter
-					: FilterStatusOptions.ACTIVE;
-
+				this.filterInput.value =
+					(this.filterKey ? this.formData[this.filterKey] : param?.filter) || this.filter;
 				this.rangeFrom.value = param?.rangeFrom || '';
 				this.rangeTo.value = param?.rangeTo || '';
 				this.filterInput = { ...this.filterInput };
@@ -134,13 +128,13 @@ export class SharedFiltersComponent implements OnInit, OnChanges {
 			label: 'Search',
 			config: {
 				hideTopLabel: true,
-				canClearAll: this.showClearIcon ? true : false,
+				canClearAll: this.showClearIcon,
 			},
 			options:
 				this.filterOptions && this.filterOptions.length ? this.filterOptions : this.SEARCH_BAR_FILTER_OPTIONS,
 			validation: { required: false },
 			placeholder: this.filterPlaceHolder || 'settings.admin.status_key',
-			value: this.showClearIcon ? '' : this.filter,
+			value: this.filter || '',
 		});
 	}
 

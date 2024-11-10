@@ -1,5 +1,4 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { Location } from '@angular/common';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { JobPostSubmitService } from '../../man-power-plan/job-posts-list/job-submit/job-post-submit.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
@@ -46,7 +45,6 @@ export class SuggestedCandidatesComponent implements OnInit, OnDestroy {
 	selectedFilter = '';
 
 	constructor(
-		private location: Location,
 		private route: ActivatedRoute,
 		private jobPostSubmitService: JobPostSubmitService,
 		private websiteSettingsService: WebsiteSettingsService,
@@ -116,10 +114,6 @@ export class SuggestedCandidatesComponent implements OnInit, OnDestroy {
 				?.map(({ jobseekers }) => jobseekers?._id)
 				?.filter(id => !selectedApplicantsIds?.includes(id)) || []
 		);
-	}
-
-	goBack(): void {
-		this.location.back();
 	}
 
 	getSuggestedCandidates(jobId: string, page = 1): void {
