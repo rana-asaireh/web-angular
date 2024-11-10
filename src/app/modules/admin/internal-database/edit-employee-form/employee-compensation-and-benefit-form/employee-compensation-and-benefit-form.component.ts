@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
@@ -10,15 +10,13 @@ import { EmployeeCompensationAndBenefitFormModalComponent } from './employee-com
 	templateUrl: './employee-compensation-and-benefit-form.component.html',
 	styleUrls: ['./employee-compensation-and-benefit-form.component.scss'],
 })
-export class EmployeeCompensationAndBenefitFormComponent implements OnInit {
+export class EmployeeCompensationAndBenefitFormComponent {
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() isEditMode = false;
 	@Input() compensationAndBenefitItems: CompensationAndBenefitItem[] = [];
 	public cardsCollapsed = false;
 
 	constructor(private modalService: NgbModal, private translateService: TranslateService) {}
-
-	ngOnInit(): void {}
 
 	onEdit(index: number): void {
 		this.showFormModal(true, index);

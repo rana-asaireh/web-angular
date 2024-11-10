@@ -30,7 +30,6 @@ export class ListCardComponent implements OnInit {
 	iconError = false;
 	icon = '';
 	imageLoaded = false;
-	constructor() {}
 
 	ngOnInit(): void {
 		this.icon = apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(this.iconPath));

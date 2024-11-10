@@ -13,8 +13,6 @@ export class MsTeamsSettingsComponent implements OnChanges {
 	@Input() formGroup!: FormGroup;
 	@Input() websiteSettings!: WebsiteSettings;
 
-	constructor() {}
-
 	msTeamsEnabled: DynamicInput = {
 		key: 'msteams_enabled',
 		label: 'technical_settings.microsoft_teams.enabled',
