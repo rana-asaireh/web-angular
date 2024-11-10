@@ -2,7 +2,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { ProfileService } from '@v2/profile-v2/services/profile.service';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormGroup } from '@angular/forms';
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
@@ -10,7 +10,7 @@ import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 	templateUrl: './skills-languages-form-modal.component.html',
 	styleUrls: ['./skills-languages-form-modal.component.scss'],
 })
-export class SkillsLanguagesFormModalComponent implements OnInit {
+export class SkillsLanguagesFormModalComponent {
 	formGroup = new FormGroup({});
 	@Input() sectionData = [];
 	isLoading = false;
@@ -24,7 +24,6 @@ export class SkillsLanguagesFormModalComponent implements OnInit {
 		private toastService: ToastService,
 	) {}
 
-	ngOnInit(): void {}
 	submit(): void {
 		if (this.formGroup) {
 			this.formGroup.markAllAsTouched();

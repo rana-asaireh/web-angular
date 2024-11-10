@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { CommonKeyword } from '@shared/models/dashboard-data.model';
 
 @Component({
@@ -6,10 +6,6 @@ import { CommonKeyword } from '@shared/models/dashboard-data.model';
 	templateUrl: './top-words-search.component.html',
 	styleUrls: ['./top-words-search.component.scss'],
 })
-export class TopWordsSearchComponent implements OnInit {
+export class TopWordsSearchComponent {
 	@Input() keywordsList: CommonKeyword[] | undefined = [];
-
-	constructor() {}
-
-	ngOnInit(): void {}
 }

@@ -79,7 +79,8 @@
 				"@typescript-eslint/ban-types": "off",
 				"prefer-arrow/prefer-arrow-functions": "off",
 				"@typescript-eslint/no-unused-expressions": ["warn", { "allowTernary": true }],
-				"@typescript-eslint/explicit-function-return-type": "off"
+				"@typescript-eslint/explicit-function-return-type": "off",
+				"no-empty-function": ["error", { "allow": ["constructors", "arrowFunctions"] }]
 			}
 		},
 		{

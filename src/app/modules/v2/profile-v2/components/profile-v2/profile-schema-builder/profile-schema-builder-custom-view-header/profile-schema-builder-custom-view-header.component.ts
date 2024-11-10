@@ -11,5 +11,4 @@ export class ProfileSchemaBuilderCustomViewHeaderComponent {
 	@Input() schema!: Schema;
 	@Input() section: any;
 	@Output() actionButtonClicked = new EventEmitter();
-	constructor() {}
 }

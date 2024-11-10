@@ -87,8 +87,6 @@ export class MeetingInterviewDefaultValuesFormComponent implements OnInit, OnCha
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 	};
 
-	constructor() {}
-
 	ngOnChanges(): void {
 		if (this.websiteSettings?.online_meeting) {
 			this.zoomFormGroup.patchValue(this.websiteSettings.online_meeting[MEETING_LINK_TYPES.ZOOM] ?? {});

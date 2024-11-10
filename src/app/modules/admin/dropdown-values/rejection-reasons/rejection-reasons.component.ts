@@ -8,6 +8,4 @@ import { REJECTION_REASON } from '@shared/constants/inputs';
 })
 export class RejectionReasonsComponent {
 	rejectionReason = REJECTION_REASON;
-
-	constructor() {}
 }
