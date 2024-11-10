@@ -14,8 +14,6 @@ export class UpdateDeleteRestoreComponent {
 	@Output() deleteButtonClicked = new EventEmitter();
 	@Output() restoreButtonClicked = new EventEmitter();
 
-	constructor() {}
-
 	onUpdate(): void {
 		this.updateButtonClicked.emit();
 	}

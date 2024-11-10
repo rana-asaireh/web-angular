@@ -27,8 +27,6 @@ export class SurveyLayoutPreviewModalComponent {
 	@Input() contentToBeViewed?: EvaluationContentToBeViewed;
 	modalSchema: ModalWrapper = { submitLabel: 'others.print', title: 'settings.survey.survey_form' };
 
-	constructor() {}
-
 	print(): void {
 		print({ areaIdName: 'survey' });
 	}

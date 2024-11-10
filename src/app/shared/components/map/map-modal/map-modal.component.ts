@@ -11,6 +11,4 @@ export class MapModalComponent {
 	@Input() width = '';
 	@Input() height = '';
 	modalSchema: ModalWrapper = { title: 'others.interview_location_map', isSubmitButtonShown: false, type: 'info' };
-
-	constructor() {}
 }

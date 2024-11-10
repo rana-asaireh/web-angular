@@ -78,8 +78,6 @@ export class OrgUnitSubmitComponent implements OnInit {
 		this.form = from;
 	}
 
-	formSubmitted(): void {}
-
 	levelChanged(
 		dropdownChangeEvent: {
 			id: string;
