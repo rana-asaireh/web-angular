@@ -276,6 +276,7 @@
         "job_seeker_filter_configuration": "الباحث عن عمل - خصائص الفلتر",
         "customization": "المخصص",
         "registration_form_settings": "إعدادات نماذج التسجيل",
+        "restrict_job_post_visibility_by_registration_form": "تقييد ظهور الوظائف حسب استمارة التسجيل",
         "registration_form_categories_enabled": "تصنيفات نماذج التسجيل",
         "automatic_parsing_cv_enabled": "تمكين التحليل التلقائي للسيرة الذاتية",
          "show_html_and_styles_editor": "إظهار محرر HTML والتنسيقات",
