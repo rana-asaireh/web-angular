@@ -117,14 +117,16 @@ export class SuggestedCandidatesComponent implements OnInit, OnDestroy {
 	}
 
 	getSuggestedCandidates(jobId: string, page = 1): void {
-		this.talentAcquisitionService.getSuggestedCandidates(jobId, this.selectedFilter, page).subscribe(response => {
-			this.suggestedCandidates = response;
-			this.allCandidatesIds = this.getCandidatesIds();
-			this.showSelectFirstPage = (this.suggestedCandidates?.docs?.length || 0) > 0;
-			this.showSelectAllPages = (this.suggestedCandidates?.totalPages || 1) > 1;
-			this.resetSelectors();
-			this.paginationService.setPagination(response.page || 1, response.totalDocs || 0, response.limit || 10);
-		});
+		this.talentAcquisitionService
+			.getSuggestedCandidates({ jobPostId: jobId, activityStatus: this.selectedFilter, page })
+			.subscribe(response => {
+				this.suggestedCandidates = response;
+				this.allCandidatesIds = this.getCandidatesIds();
+				this.showSelectFirstPage = (this.suggestedCandidates?.docs?.length || 0) > 0;
+				this.showSelectAllPages = (this.suggestedCandidates?.totalPages || 1) > 1;
+				this.resetSelectors();
+				this.paginationService.setPagination(response.page || 1, response.totalDocs || 0, response.limit || 10);
+			});
 		this.modalService.dismissAll();
 	}
 

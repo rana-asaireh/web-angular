@@ -707,13 +707,19 @@ export class TalentAcquisitionService {
 		);
 	}
 
-	getSuggestedCandidates(jobPostId: string, activity_status: string, page: number): Observable<SuggestedCandidates> {
+	getSuggestedCandidates({
+		jobPostId,
+		activityStatus,
+		page,
+	}: {
+		jobPostId: string;
+		activityStatus: string;
+		page: number;
+	}): Observable<SuggestedCandidates> {
 		return this.http
-			.get(
-				`${apiPaths.admin.talentAcquisition.suggestedCandidates.replace('{id}', jobPostId)}?page=${page}${
-					activity_status ? `&activity_status=${activity_status}` : ''
-				}`,
-			)
+			.get(apiPaths.admin.talentAcquisition.suggestedCandidates.replace('{id}', jobPostId), {
+				params: { page, ...(activityStatus && { activity_status: activityStatus }) },
+			})
 			.pipe(
 				map((data: any) => {
 					return data as SuggestedCandidates;
