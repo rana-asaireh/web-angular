@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { InputBase } from './input-base';
 import { AbstractControl, FormGroup } from '@angular/forms';
 import { CONTROLLER_TYPES } from '@shared/constants/inputs';
@@ -10,7 +10,7 @@ import { isNotNullable } from '@shared/utilities/object';
 	templateUrl: './form-input.component.html',
 	styleUrls: ['./form-input.component.scss'],
 })
-export class FormInputComponent implements OnInit {
+export class FormInputComponent {
 	@Input() input: InputBase<any>;
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() datepickerDisabled = false;
@@ -174,8 +174,6 @@ export class FormInputComponent implements OnInit {
 		}
 		return shouldMatchCaseError;
 	}
-
-	ngOnInit(): void {}
 
 	get field(): AbstractControl | null {
 		return this.form.get(this.input.key);

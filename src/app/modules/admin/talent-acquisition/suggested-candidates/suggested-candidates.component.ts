@@ -1,5 +1,4 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { Location } from '@angular/common';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { JobPostSubmitService } from '../../man-power-plan/job-posts-list/job-submit/job-post-submit.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
@@ -38,9 +37,14 @@ export class SuggestedCandidatesComponent implements OnInit, OnDestroy {
 	currentUserLanguage = '';
 	websiteSettings!: WebsiteSettings;
 	selectionActions: SelectionAction[] = [];
+	filterOptions = [
+		{ id: 1, key: 'not_looking', value: 'not_looking' },
+		{ id: 2, key: 'casually_looking', value: 'casually_looking' },
+		{ id: 3, key: 'actively_looking', value: 'actively_looking' },
+	];
+	selectedFilter = '';
 
 	constructor(
-		private location: Location,
 		private route: ActivatedRoute,
 		private jobPostSubmitService: JobPostSubmitService,
 		private websiteSettingsService: WebsiteSettingsService,
@@ -57,6 +61,7 @@ export class SuggestedCandidatesComponent implements OnInit, OnDestroy {
 		this.generateBulkCandidateInvitationButton();
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
+			this.selectedFilter = params.get('filter') || '';
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.route.paramMap.subscribe((param: ParamMap) => {
 				this.jobId = param.get('jobId') as string;
@@ -111,19 +116,17 @@ export class SuggestedCandidatesComponent implements OnInit, OnDestroy {
 		);
 	}
 
-	goBack(): void {
-		this.location.back();
-	}
-
 	getSuggestedCandidates(jobId: string, page = 1): void {
-		this.talentAcquisitionService.getSuggestedCandidates(jobId, page).subscribe(response => {
-			this.suggestedCandidates = response;
-			this.allCandidatesIds = this.getCandidatesIds();
-			this.showSelectFirstPage = (this.suggestedCandidates?.docs?.length || 0) > 0;
-			this.showSelectAllPages = (this.suggestedCandidates?.totalPages || 1) > 1;
-			this.resetSelectors();
-			this.paginationService.setPagination(response.page || 1, response.totalDocs || 0, response.limit || 10);
-		});
+		this.talentAcquisitionService
+			.getSuggestedCandidates({ jobPostId: jobId, activityStatus: this.selectedFilter, page })
+			.subscribe(response => {
+				this.suggestedCandidates = response;
+				this.allCandidatesIds = this.getCandidatesIds();
+				this.showSelectFirstPage = (this.suggestedCandidates?.docs?.length || 0) > 0;
+				this.showSelectAllPages = (this.suggestedCandidates?.totalPages || 1) > 1;
+				this.resetSelectors();
+				this.paginationService.setPagination(response.page || 1, response.totalDocs || 0, response.limit || 10);
+			});
 		this.modalService.dismissAll();
 	}
 

@@ -4,37 +4,19 @@
 // /* Importing Font files. */
 @import 'assets/fonts/roboto/roboto.css';
 @import 'assets/fonts/arabic-fonts/arabic-font-faces.css';
-// // @import 'assets/fonts/arabic-fonts/arabic-font-faces.css';
-// // @import 'assets/fonts/ubuntu/ubuntu-font-faces.css';
-// @import 'assets/fonts/material-icons/material-icons-font-face.css';
 @import 'assets/fonts/icomoon-fonts/style.css';
-// // @import 'assets/fonts/cool-inc-fonts.css';
 // /* Apply variables. */
 @import 'app/styles/variables.scss';
-
 @import 'remixicon/fonts/remixicon.css';
-// //@import 'app/styles/variables-v2.scss';
-
-// /* Importing Bootstrap SCSS file. */
 @import '~bootstrap/scss/bootstrap';
-
 @import 'app/styles/customization.scss';
-
-// @import 'app/styles/animation.scss';
-
 @import '~@ng-select/ng-select/themes/default.theme.css';
-
 @import '~intl-tel-input/build/css/intlTelInput.css';
-
 // /*Helpers classes to be used directly in dom elements */
-/*Helpers classes to be used directly in dom elements */
 @import 'app/styles/helpers.scss';
 @import 'app/styles/reset.scss';
-//
-//@import 'app/styles/modal.scss';
 @import 'app/styles/ng-select.scss';
 @import 'app/styles/ngb-date.scss';
 @import 'app/styles/grecaptcha-badge.scss';
-// @import 'app/styles/ngx-loading-bar.scss';
 @import 'app/styles/rtl.scss';
 @import 'app/styles/fc.scss';

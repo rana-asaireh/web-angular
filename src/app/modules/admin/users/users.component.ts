@@ -4,6 +4,4 @@ import { Component } from '@angular/core';
 	selector: 'hyr-users',
 	templateUrl: './users.component.html',
 })
-export class UsersComponent {
-	constructor() {}
-}
+export class UsersComponent {}

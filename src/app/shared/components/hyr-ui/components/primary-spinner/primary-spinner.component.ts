@@ -8,6 +8,4 @@ import { spinnerSize } from '@shared/models/spinners.model';
 })
 export class PrimarySpinnerComponent {
 	@Input() size: spinnerSize = 'spinner-sm';
-
-	constructor() {}
 }

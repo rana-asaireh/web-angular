@@ -1,13 +1,4 @@
-import {
-	ChangeDetectorRef,
-	Component,
-	EventEmitter,
-	Input,
-	OnChanges,
-	OnInit,
-	Output,
-	SimpleChanges,
-} from '@angular/core';
+import { ChangeDetectorRef, Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
@@ -23,7 +14,7 @@ import { Checkbox } from '@shared/components/form-inputs/components/checkbox/che
 	templateUrl: './criteria-form.component.html',
 	styleUrls: ['./criteria-form.component.scss'],
 })
-export class CriteriaFormComponent implements OnInit, OnChanges {
+export class CriteriaFormComponent implements OnChanges {
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Input() criteriaFormItem = { _id: '', name: '', display_name: '' };
 	@Input() formGroup: FormGroup = new FormGroup({});
@@ -109,8 +100,6 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
 		private fb: FormBuilder,
 		private changeDetectRef: ChangeDetectorRef,
 	) {}
-
-	ngOnInit(): void {}
 
 	ngOnChanges(changes: SimpleChanges): void {
 		this.formGroup.addControl('criteriaForms', new FormGroup({}));
