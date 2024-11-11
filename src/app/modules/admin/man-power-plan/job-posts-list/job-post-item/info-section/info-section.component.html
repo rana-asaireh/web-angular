@@ -29,14 +29,14 @@
 			<ng-template #vacancyPending>
 				<div
 					class="d-flex font-italic text-color"
-					*ngIf="status.name === JOB_STATUS.VACANCY_REQUESTED_PENDING; else pending"
+					*ngIf="jobPostLatestStatusName === JOB_STATUS.VACANCY_REQUESTED_PENDING; else pending"
 				>
 					<hyr-job-post-pretty-status
 						[status]="jobPost?.latest_status?.status"
 						[showLeftLabel]="false"
 					></hyr-job-post-pretty-status>
 					<span class="ml-1" *ngFor="let approver of jobPost.current_job_vacancy_approvers; let last = last"
-						>{{ approver.full_name }}<span *ngIf="!last">,</span></span
+						>{{ approver.full_name }}<span *ngIf="!last">{{ 'others.comma_v3' | translate }}</span></span
 					>
 					<span class="ml-1">{{ 'man_power_plan.approval' | translate }}</span>
 				</div>
@@ -44,7 +44,7 @@
 			<ng-template #pending>
 				<div
 					class="d-flex font-italic text-color"
-					*ngIf="status.name === JOB_STATUS.REQUESTED_PENDING; else onHold"
+					*ngIf="jobPostLatestStatusName === JOB_STATUS.REQUESTED_PENDING; else onHold"
 				>
 					<hyr-job-post-pretty-status
 						[status]="statusOfjobPostLatestStatus"
@@ -52,7 +52,9 @@
 					></hyr-job-post-pretty-status>
 					<span class="ml-1" *ngFor="let approver of jobPost.current_approvers; let index = index"
 						>{{ approver.full_name
-						}}<span *ngIf="index !== jobPost.current_approvers.length - 1">,</span></span
+						}}<span *ngIf="index !== jobPost.current_approvers.length - 1">{{
+							'others.comma_v3' | translate
+						}}</span></span
 					>
 					<span class="ml-1">{{ 'man_power_plan.approval' | translate }}</span>
 				</div>
@@ -61,7 +63,8 @@
 				<div
 					class="d-flex font-italic text-color"
 					*ngIf="
-						status.name === JOB_STATUS.REQUESTED_ON_HOLD || status.name === JOB_STATUS.PUBLISHED_ON_HOLD;
+						jobPostLatestStatusName === JOB_STATUS.REQUESTED_ON_HOLD ||
+							jobPostLatestStatusName === JOB_STATUS.PUBLISHED_ON_HOLD;
 						else rejected
 					"
 				>
@@ -89,8 +92,8 @@
 				<div
 					class="d-flex font-italic text-color"
 					*ngIf="
-						status.name === JOB_STATUS.REQUESTED_REJECTED ||
-							status.name === JOB_STATUS.VACANCY_REQUESTED_REJECTED;
+						jobPostLatestStatusName === JOB_STATUS.REQUESTED_REJECTED ||
+							jobPostLatestStatusName === JOB_STATUS.VACANCY_REQUESTED_REJECTED;
 						else cancelled
 					"
 				>
@@ -114,8 +117,8 @@
 				<div
 					class="d-flex font-italic text-color"
 					*ngIf="
-						status.name === JOB_STATUS.REQUESTED_CANCELLED ||
-							status.name === JOB_STATUS.PUBLISHED_CANCELLED;
+						jobPostLatestStatusName === JOB_STATUS.REQUESTED_CANCELLED ||
+							jobPostLatestStatusName === JOB_STATUS.PUBLISHED_CANCELLED;
 						else expired
 					"
 				>
@@ -140,7 +143,7 @@
 			<ng-template #expired>
 				<div
 					class="d-flex flex-column align-items-md-end font-italic text-color"
-					*ngIf="status.name === JOB_STATUS.PUBLISHED_EXPIRED; else published"
+					*ngIf="jobPostLatestStatusName === JOB_STATUS.PUBLISHED_EXPIRED; else published"
 				>
 					<div class="d-flex">
 						<span
@@ -163,7 +166,7 @@
 			<ng-template #published>
 				<div
 					class="d-flex font-italic text-color"
-					*ngIf="status.name === JOB_STATUS.PUBLISHED_ACTIVE; else approved"
+					*ngIf="jobPostLatestStatusName === JOB_STATUS.PUBLISHED_ACTIVE; else approved"
 				>
 					<span class="text-success mr-1">{{ 'talent_acquisition.published' | translate }}</span>
 					<span> {{ 'talent_acquisition.by' | translate }}</span>

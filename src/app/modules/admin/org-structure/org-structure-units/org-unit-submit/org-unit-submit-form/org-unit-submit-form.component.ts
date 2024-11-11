@@ -24,6 +24,7 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { AdminsList } from '@shared/models/admin.model';
+import { UsersService } from 'src/app/modules/admin/users/services/users.service';
 
 @Component({
 	selector: 'hyr-org-unit-submit-form',
@@ -107,6 +108,7 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 		private fb: FormBuilder,
 		private currentUserService: CurrentUserService,
 		private websiteSettingsService: WebsiteSettingsService,
+		private usersService: UsersService,
 	) {}
 
 	ngOnInit(): void {
@@ -233,12 +235,7 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 			this.approvers.options = this.mapHiringMangersToDropOptions([...this.adminsList.docs]);
 			this.jobVacancyApprovers = {
 				...this.jobVacancyApprovers,
-				options: this.adminsList.docs.map(admin => {
-					return {
-						_id: admin._id,
-						option: this.fullNamePipe.transform(admin),
-					};
-				}),
+				options: this.usersService.mapUsersToOptions(this.adminsList.docs),
 			};
 		}
 	}

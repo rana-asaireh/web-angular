@@ -207,7 +207,7 @@ export class JobActionsComponent implements OnInit {
 		toastMessage?: string,
 	): void {
 		let body = {};
-		if (action === JOB_POST_ITEM_ACTIONS.REJECT_JOB || action === JOB_POST_ITEM_ACTIONS.REJECT_VACANCY) {
+		if ([JOB_POST_ITEM_ACTIONS.REJECT_JOB, JOB_POST_ITEM_ACTIONS.REJECT_VACANCY].includes(action)) {
 			body = { reason: data };
 		} else if (action === JOB_POST_ITEM_ACTIONS.RE_OPEN_JOB) {
 			body = { expiry_date: data };
@@ -277,7 +277,7 @@ export class JobActionsComponent implements OnInit {
 			);
 	}
 
-	openReasonForRejectionModal(action: string): void {
+	openReasonForRejectionModal({ action }: { action: string }): void {
 		const form = new FormGroup({});
 		const modal = this.modalService.open(ReasonForRejectionComponent, { centered: true });
 		modal.componentInstance.form = form;
@@ -373,11 +373,8 @@ export class JobActionsComponent implements OnInit {
 				requestJob: true,
 				action: 'editJob',
 			});
-		} else if (
-			action.key === JOB_POST_ITEM_ACTIONS.REJECT_JOB ||
-			action.key === JOB_POST_ITEM_ACTIONS.REJECT_VACANCY
-		) {
-			this.openReasonForRejectionModal(action.key);
+		} else if ([JOB_POST_ITEM_ACTIONS.REJECT_VACANCY, JOB_POST_ITEM_ACTIONS.REJECT_JOB].includes(action.key)) {
+			this.openReasonForRejectionModal({ action: action.key });
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.RE_OPEN_JOB) {
 			this.openExpiryDateModal(action);
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.COPY_JOB_POST) {

@@ -16,12 +16,15 @@ import { WorkExperience } from '@shared/models/work-experience.model';
 import { Admin } from '@shared/models/admin.model';
 import { FormGroup } from '@angular/forms';
 import { yearMonthDay } from '@shared/utilities/dates';
+import { Option } from '@shared/models/dynamic-input.model';
+import { FullNamePipe } from '@shared/pipes/full-name.pipe';
+import {} from '@shared/components/form-inputs/input-base';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class UsersService {
-	constructor(private http: HttpClient) {}
+	constructor(private http: HttpClient, private fullNamePipe: FullNamePipe) {}
 
 	getUsersList(params?: { [param: string]: number | string | string[] | boolean | undefined }): Observable<any> {
 		if (params) {
@@ -145,5 +148,26 @@ export class UsersService {
 
 	loginCheck(): Observable<ApiResponse> {
 		return this.http.get<ApiResponse>(apiPaths.admin.users.loginCheck);
+	}
+
+	mapUsersToOptions(users: User[] | Admin[]): Option[] {
+		return users.map(user => {
+			return {
+				_id: user._id,
+				option: this.fullNamePipe.transform(user),
+			};
+		});
+	}
+
+	mapUsersToCurrentOptions(
+		users: User[] | Admin[],
+	): { id: number; key: string; value: string; [key: string]: any }[] {
+		return users.map(({ _id, full_name }) => {
+			return {
+				id: -1,
+				key: _id,
+				value: full_name || '',
+			};
+		});
 	}
 }

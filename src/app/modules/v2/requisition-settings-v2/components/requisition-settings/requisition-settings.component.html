@@ -3,17 +3,11 @@
 </div>
 <div class="d-flex flex-wrap row-cols-md-2 mx-n2 mb-3">
 	<hyr-requisition-card
-		label="settings.offer_settings.org_structure"
+		*ngFor="let structureType of structureTypes"
+		[label]="'settings.offer_settings.' + structureType + '_structure'"
 		icon="ri-flow-chart"
-		[selected]="formGroup.value.org_structure"
-		(itemClicked)="orgStructureModal()"
-		class="w-100 w-md-auto p-2"
-	></hyr-requisition-card>
-	<hyr-requisition-card
-		label="settings.offer_settings.fixed_structure"
-		icon="ri-list-settings-line"
-		[selected]="formGroup.value.fixed_structure"
-		(itemClicked)="viewFixed()"
+		[selected]="formGroup.value[structureType + '_structure']"
+		(itemClicked)="itemClicked(structureType)"
 		class="w-100 w-md-auto p-2"
 	></hyr-requisition-card>
 </div>

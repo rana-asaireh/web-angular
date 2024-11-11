@@ -3,9 +3,9 @@ import { OrgStructure } from '@shared/models/org-structure';
 import { FormGroup } from '@angular/forms';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { JobPost, JobPostList } from '@shared/models/job-post-item.model';
+import { EditJobPostEvent, JobPost, JobPostList } from '@shared/models/job-post-item.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { ActivatedRoute, ParamMap, Router } from '@angular/router';
+import { ActivatedRoute, ParamMap } from '@angular/router';
 import { JobSeekerJobsService } from 'src/app/modules/job-seeker/jobs/job-seeker-jobs.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
@@ -15,11 +15,7 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { OrgStructureService } from 'src/app/modules/admin/org-structure/service/org-structure.service';
 import { jobsRequisitionsSchema } from '@v2/search/schemas/jobs-requisitions-schema';
 import { JOB_POST_GENERAL } from '@shared/constants/general';
-import { ModalComponent } from '@shared/components/modal/modal.component';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { JobPostListService } from 'src/app/modules/admin/man-power-plan/job-posts-list/job-post-list.service';
-import { TranslateService } from '@ngx-translate/core';
-import { ToastService } from '@shared/services/toast/toast.service';
 import { isNotNullable } from '@shared/utilities/object';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
@@ -77,17 +73,13 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 		private inputsGenerator: InputsGeneratorService,
 		private ref: ChangeDetectorRef,
 		private currentUserService: CurrentUserService,
-		private router: Router,
 		private jobSeekerJobsService: JobSeekerJobsService,
 		private activatedRoute: ActivatedRoute,
 		public paginationService: PaginationService,
 		public filtersV2Service: FiltersV2Service,
 		private websiteSettingsService: WebsiteSettingsService,
 		private orgStructureService: OrgStructureService,
-		private modalService: NgbModal,
 		private jobPostListService: JobPostListService,
-		private translate: TranslateService,
-		private toastService: ToastService,
 		private getFieldTranslation: getFieldTranslationPipe,
 	) {}
 
@@ -340,44 +332,32 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 		}
 	}
 
-	openJobPostSubmit(id: string, requestJob?: boolean): void {
-		this.router.navigate(['/admin/man-power-plan/edit-vacancy/', id], {
-			queryParams: { requestJob: String(!!requestJob) },
-		});
+	openJobPostSubmit({ jobPost, requestJob }: EditJobPostEvent): void {
+		this.jobPostListService.openJobPostSubmit({ id: jobPost._id, requestJob });
 	}
 
 	deleteJobPostItem(jobPostId: string): void {
-		const modalReference = this.modalService.open(ModalComponent, { centered: true });
-		modalReference.componentInstance.header = this.translate.instant('settings.dropdown_values.delete');
-		modalReference.componentInstance.body = this.translate.instant(
-			'man_power_plan.delete_job_post_confirmation_body',
-		);
-		modalReference.result.then(
+		this.jobPostListService.deleteJobPostItem({ jobPostId }).subscribe(
 			() => {
-				this.jobPostListService.deleteJobPost(jobPostId).subscribe(() => {
-					this.toastService.show(this.translate.instant('man_power_plan.deleted_successfully'), {
-						classname: 'bg-success text-light',
-					});
-					this.loadPosts();
-				});
+				this.loadPosts();
 			},
 			() => {},
 		);
 	}
-	clickedAction(result: { action: string; jobPost?: JobPost; requestJob?: boolean }): void {
-		if (result?.action === 'update') {
+	clickedAction({ action, jobPost, requestJob }: { action: string; jobPost?: JobPost; requestJob?: boolean }): void {
+		if (action === 'update') {
 			this.jobPostUpdated();
-		} else if (result?.action === 'editJob' && result.jobPost) {
-			this.openJobPostSubmit(result.jobPost._id, result.requestJob);
-		} else if (result?.action === 'openModal' && result.jobPost) {
-			this.openDetails(result.jobPost);
-		} else if (result?.action === 'deleteJob' && result.jobPost) {
-			this.deleteJobPostItem(result.jobPost._id);
+		} else if (action === 'editJob' && jobPost) {
+			this.openJobPostSubmit({ jobPost, requestJob });
+		} else if (action === 'openModal' && jobPost) {
+			this.openDetails(jobPost);
+		} else if (action === 'deleteJob' && jobPost) {
+			this.deleteJobPostItem(jobPost._id);
 		}
 	}
 
 	openDetails(jobPost: JobPost): void {
-		this.router.navigateByUrl(`/admin/man-power-plan/details;jobPostId=${jobPost._id}`);
+		this.jobPostListService.openJobDetails({ jobPostId: jobPost._id });
 	}
 
 	dataReseted(): void {

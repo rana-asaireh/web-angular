@@ -449,7 +449,7 @@ export interface JobPostFormModel {
 }
 
 export interface JobPostAction {
-	key?: string;
+	key: string;
 	label?: string;
 	roles?: string[] | (() => boolean | undefined);
 	confirmationLabel?: string;

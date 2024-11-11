@@ -92,13 +92,7 @@ export class ApproversFormComponent implements OnInit {
 			input.answer = approvers?.map(({ _id }) => _id) || [];
 			input.config = {
 				...(input.config || {}),
-				currentOption: approvers.map(({ _id, full_name }) => {
-					return {
-						id: -1,
-						key: _id,
-						value: full_name,
-					};
-				}),
+				currentOption: this.usersService.mapUsersToCurrentOptions(approvers),
 			};
 			this.approverInputs.push(input);
 		});

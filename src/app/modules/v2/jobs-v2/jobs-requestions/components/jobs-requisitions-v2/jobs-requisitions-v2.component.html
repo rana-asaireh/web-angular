@@ -95,7 +95,7 @@
 								class="d-none d-lg-block"
 								[jobPost]="jobPost"
 								[websiteSettings]="websiteSettings"
-								(editJobPostItem)="openJobPostSubmit($event.jobPost._id, $event.requestJob)"
+								(editJobPostItem)="openJobPostSubmit($event)"
 								(jobPostUpdated)="jobPostUpdated()"
 							></hyr-main-job-post-action>
 							<hyr-job-actions
@@ -117,7 +117,7 @@
 						[jobPost]="jobPost"
 						[form]="postsFormGroup"
 						[received]="received"
-						(editJobPostItem)="openJobPostSubmit($event.jobPost._id, $event.requestJob)"
+						(editJobPostItem)="openJobPostSubmit($event)"
 						(deleteJobPostItem)="deleteJobPostItem($event._id)"
 						(jobPostUpdated)="jobPostUpdated()"
 						(jobPostSelectionUpdated)="jobPostSelectionUpdated($event)"

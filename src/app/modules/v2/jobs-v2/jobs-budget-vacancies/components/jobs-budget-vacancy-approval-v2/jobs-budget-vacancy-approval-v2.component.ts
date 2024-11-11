@@ -6,7 +6,7 @@ import { JOB_POST_GENERAL } from '@shared/constants/general';
 import { JOBS_TABS } from '@shared/constants/jobs';
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
-import { JobPost, JobPostList } from '@shared/models/job-post-item.model';
+import { EditJobPostEvent, JobPost, JobPostList } from '@shared/models/job-post-item.model';
 import { OrgStructure } from '@shared/models/org-structure';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -56,14 +56,9 @@ export class JobsBudgetVacancyApprovalV2Component implements OnInit {
 	}
 
 	getWebsiteSettings(): void {
-		let subscriptionGotData = false;
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.initRoles();
-		// To not call listener twice.
-		if (Object.keys(this.websiteSettings).length && !subscriptionGotData) {
-			subscriptionGotData = true;
-			this.queryParamsListener();
-		}
+		this.queryParamsListener();
 	}
 
 	queryParamsListener(): void {
@@ -144,5 +139,9 @@ export class JobsBudgetVacancyApprovalV2Component implements OnInit {
 
 	openDetails(jobPost: JobPost): void {
 		this.jobPostListService.openJobDetails({ jobPostId: jobPost._id });
+	}
+
+	openJobPostSubmit({ jobPost, requestJob }: EditJobPostEvent): void {
+		this.jobPostListService.openJobPostSubmit({ id: jobPost._id, requestJob });
 	}
 }

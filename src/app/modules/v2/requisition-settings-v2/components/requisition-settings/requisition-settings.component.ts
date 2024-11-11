@@ -20,6 +20,7 @@ export class RequisitionSettingsComponent implements OnInit {
 		org_structure: new FormControl(),
 		fixed_structure: new FormControl(),
 	});
+	structureTypes = Object.values(REQUISITION_STRUCTURE_TYPE);
 
 	constructor(
 		private requisitionsService: RequisitionsService,
@@ -41,6 +42,14 @@ export class RequisitionSettingsComponent implements OnInit {
 				fixed_structure: !org_structure,
 			});
 		});
+	}
+
+	itemClicked(structureType: string): void {
+		if (structureType === REQUISITION_STRUCTURE_TYPE.FIXED) {
+			this.viewFixed();
+		} else {
+			this.orgStructureModal();
+		}
 	}
 
 	orgStructureModal(): void {

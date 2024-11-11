@@ -9,7 +9,7 @@
 			</div>
 		</div>
 
-		<div class="text-left no-gutters" *ngIf="currentRequisition">
+		<div class="text-left" *ngIf="currentRequisition">
 			<hyr-approvers-form
 				[formGroup]="formGroup"
 				[approvers]="currentRequisition.final_approvers"

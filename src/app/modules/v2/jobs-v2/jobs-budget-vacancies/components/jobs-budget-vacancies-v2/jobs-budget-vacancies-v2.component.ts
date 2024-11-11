@@ -1,7 +1,7 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { OrgStructure } from '@shared/models/org-structure';
 import { FormGroup } from '@angular/forms';
-import { JobPost, JobPostList } from '@shared/models/job-post-item.model';
+import { EditJobPostEvent, JobPost, JobPostList } from '@shared/models/job-post-item.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { JobSeekerJobsService } from 'src/app/modules/job-seeker/jobs/job-seeker-jobs.service';
@@ -254,10 +254,8 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 		this.router.navigate(['admin/man-power-plan/suggest-vacancy']);
 	}
 
-	openJobPostSubmit(id: string, requestJob: boolean = false): void {
-		this.router.navigate(['/admin/man-power-plan/edit-vacancy/', id], {
-			queryParams: { requestJob: String(!!requestJob) },
-		});
+	openJobPostSubmit({ jobPost, requestJob }: EditJobPostEvent): void {
+		this.jobPostListService.openJobPostSubmit({ id: jobPost._id, requestJob });
 	}
 
 	deleteJobPostItem(jobPostId: string): void {

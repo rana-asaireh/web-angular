@@ -845,10 +845,11 @@ export class JobPostListService {
 
 	generateJobPostApprovers({ jobPost }: { jobPost: JobPostItem | JobPostGETModel }): JobPostStatusApprover[] {
 		const latestStatusName = jobPost?.latest_status?.status?.name;
-		const isVacancyApprovers =
-			latestStatusName === JOB_STATUS.VACANCY_REQUESTED_PENDING ||
-			latestStatusName === JOB_STATUS.VACANCY_REQUESTED_APPROVED ||
-			latestStatusName === JOB_STATUS.VACANCY_REQUESTED_REJECTED;
+		const isVacancyApprovers = [
+			JOB_STATUS.VACANCY_REQUESTED_PENDING,
+			JOB_STATUS.VACANCY_REQUESTED_APPROVED,
+			JOB_STATUS.VACANCY_REQUESTED_REJECTED,
+		].includes(latestStatusName);
 
 		if (isVacancyApprovers) {
 			return (
@@ -877,9 +878,9 @@ export class JobPostListService {
 			return '';
 		}
 		const status = approver.status.status.name;
-		if (status === JOB_STATUS.REQUESTED_APPROVED || status === JOB_STATUS.VACANCY_REQUESTED_APPROVED) {
+		if ([JOB_STATUS.REQUESTED_APPROVED, JOB_STATUS.VACANCY_REQUESTED_APPROVED].includes(status)) {
 			return 'approved';
-		} else if (status === JOB_STATUS.REQUESTED_REJECTED || status === JOB_STATUS.VACANCY_REQUESTED_REJECTED) {
+		} else if ([JOB_STATUS.VACANCY_REQUESTED_REJECTED, JOB_STATUS.REQUESTED_REJECTED].includes(status)) {
 			return 'rejected';
 		}
 		return '';
