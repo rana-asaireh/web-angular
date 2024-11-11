@@ -411,8 +411,7 @@ export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 							classname: 'bg-success text-light',
 						},
 					);
-					this.showPublicAction = false;
-					this.automaticallyNavigateToDefaultUserPage();
+					this.setupPageData(this.actionToken);
 				},
 				_ => {
 					this.isActionButtonDisabled = false;
@@ -437,8 +436,7 @@ export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 						classname: 'bg-success text-light',
 					},
 				);
-				this.showPublicAction = false;
-				this.automaticallyNavigateToDefaultUserPage();
+				this.setupPageData(this.actionToken);
 			});
 	}
 	performJobRequisitionAction(action: boolean, data: { comment: string } = { comment: '' }): void {
