@@ -46,12 +46,7 @@
 									</div>
 									<div
 										*ngIf="jobBenefit.sub_benefits?.length"
-										class="rounded-bottom pt-3 border-top"
-										[ngClass]="
-											selectedTab !== SALARY_BENEFITS_TYPES_LIST.ALL
-												? 'benefit-container-not-header'
-												: 'benefit-container'
-										"
+										class="rounded-bottom pt-3 border-top benefit-container"
 									>
 										<span class="font-weight-bold px-3">
 											{{ 'settings.offer_settings.sub_benefits_new' | translate }}

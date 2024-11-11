@@ -1,13 +1,19 @@
 @import 'variables.scss';
+::ng-deep {
+	hyr-primary-card-wrapper {
+		#card-header-container + div {
+			.benefit-container {
+				max-height: 90px;
+			}
+		}
+	}
+}
+.benefit-container {
+	max-height: 140px;
+}
 
 .benefit-card-section-container {
 	height: 200px;
-	.benefit-container {
-		max-height: 90px;
-	}
-	.benefit-container-not-header {
-		max-height: 140px;
-	}
 }
 
 .scroll-card {
