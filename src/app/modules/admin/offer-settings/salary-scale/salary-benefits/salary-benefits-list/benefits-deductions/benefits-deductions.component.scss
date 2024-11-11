@@ -1,8 +1,21 @@
 @import 'variables.scss';
 
-.benefit-container {
-	height: 350px;
+.benefit-item-card-container {
+	height: 200px;
+	.sub-benefit-container {
+		max-height: 140px;
+	}
+	&.with-header {
+		.sub-benefit-container {
+			max-height: 90px;
+		}
+	}
 }
+
+.benefits-container {
+	max-height: 420px;
+}
+
 .active {
 	color: $primary !important;
 	font-weight: bold;
