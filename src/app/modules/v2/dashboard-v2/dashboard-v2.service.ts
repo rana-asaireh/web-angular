@@ -8,7 +8,12 @@ import { ElasticResponse, Hit } from '@shared/models/elastic.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { AgePipe } from '@shared/pipes/age.pipe';
-import { DashboardOffersList, DashboardTableRow, JobsTitlesList } from '@shared/models/dashboard-data.model';
+import {
+	DashboardOffersList,
+	DashboardTableRow,
+	JobsTitlesList,
+	JobSourcingItem,
+} from '@shared/models/dashboard-data.model';
 import { DASHBOARD_JOB_STATUS } from '@shared/constants/jobs';
 import { DropdownItem } from '@shared/models/dropdown-list-item.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
@@ -22,6 +27,8 @@ import { TranslateService } from '@ngx-translate/core';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
+import { JOB_SOURCING_DATA } from '@shared/constants/dashboard';
+import { SocialMediaSettings } from '@shared/models/social-media-settings';
 
 @Injectable({
 	providedIn: 'root',
@@ -671,6 +678,41 @@ export class DashboardV2Service {
 					return data;
 				}),
 			);
+	}
+
+	generateJobSourcingItemsToShow(jobSourcingData: JobSourcingItem[], socialMediaSettings: SocialMediaSettings) {
+		const results: JobSourcingItem[] = [];
+		this.checkCanShowJobSourcingSection(jobSourcingData, socialMediaSettings, results);
+		return results;
+	}
+
+	checkCanShowJobSourcingSection(
+		jobSourcingData: JobSourcingItem[],
+		socialMediaSettings: SocialMediaSettings,
+		results: JobSourcingItem[],
+	) {
+		const enabledSources = this.getEnabledSocialMediaSources(socialMediaSettings);
+		const hasJobSourcingData = jobSourcingData && jobSourcingData.length > 0;
+		const jobSourcingItemsToShow = hasJobSourcingData
+			? jobSourcingData
+			: enabledSources.map(source => ({ source, count: 0 }));
+
+		jobSourcingItemsToShow.forEach(item => {
+			const sourceKey = item.source.toUpperCase() as keyof typeof JOB_SOURCING_DATA;
+			if (sourceKey in JOB_SOURCING_DATA && (item.count > 0 || enabledSources.includes(sourceKey))) {
+				results.push({
+					count: item.count,
+					source: sourceKey.toLowerCase(),
+					...JOB_SOURCING_DATA[sourceKey],
+				});
+			}
+		});
+	}
+
+	getEnabledSocialMediaSources(socialMediaSettings: SocialMediaSettings): (keyof typeof JOB_SOURCING_DATA)[] {
+		return Object.keys(socialMediaSettings)
+			.filter(key => socialMediaSettings[key as keyof SocialMediaSettings])
+			.map(setting => setting.replace(/show_|_icon/g, '').toUpperCase()) as (keyof typeof JOB_SOURCING_DATA)[];
 	}
 
 	destroyApiCall(): void {

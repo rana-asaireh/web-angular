@@ -267,3 +267,10 @@ export interface FilterPayload {
 	order?: string;
 	search?: string;
 }
+
+export interface JobSourcingItem {
+	count: number;
+	source: string;
+	icon: string;
+	backgroundColor: string;
+}

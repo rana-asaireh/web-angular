@@ -10,7 +10,6 @@ import { apiPaths } from '@shared/api-paths';
 import { DASHBOARD_JOB_STATUS } from '@shared/constants/jobs';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { getPaginationInitials } from '@shared/constants/general';
-import { JOB_SOURCING_STYLE_CONFIG } from '@shared/constants/dashboard';
 import { objectWithoutNullableDataV2 } from '@shared/utilities/object';
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { yearMonthDay } from '@shared/utilities/dates';
@@ -33,7 +32,7 @@ import { PaginationService } from '@shared/components/hyr-ui/components/paginati
 import { UsersList } from '@shared/models/user.model';
 import { Subject, Subscription } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
-import { FilterPayload } from '@shared/models/dashboard-data.model';
+import { FilterPayload, JobSourcingItem } from '@shared/models/dashboard-data.model';
 import { SocialMediaSettings } from '@shared/models/social-media-settings';
 
 @Component({
@@ -45,7 +44,7 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 	allData: any;
 	currentLang = this.currentUserService.getCurrentLanguage().toUpperCase();
 	STAGE_ORDER = STAGE_ORDER;
-	jobSourcingDetailsWithStyles!: { count: number; source: string; icon: string; backgroundColor: string }[];
+	jobSourcingDetails!: JobSourcingItem[];
 	Object = Object;
 	apiPaths = apiPaths;
 	jobDetails!: { description: string; total: number; icon: string; status: string }[];
@@ -281,7 +280,7 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 		show_email_icon: false,
 		show_gulf_icon: false,
 	};
-	noJobSourcingResults = false;
+	hasJobSourcingData = false;
 
 	constructor(
 		private dashboardV2Service: DashboardV2Service,
@@ -305,7 +304,6 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 			this.getOrgStructure({ orgStructureId });
 		});
 		this.getDataAnalytics();
-		this.socialMediaSettings = this.websiteSettingsService.getWebsiteSettings().social_media;
 	}
 	initData(): void {
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
@@ -435,8 +433,9 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 					this.allData.latest_activities?.totalDocs,
 					this.allData.latest_activities?.limit,
 				);
-				this.generateJobSourcingChannelsData();
+				this.generateJobSourcingChannelsData(this.allData?.job_sourcing_channels?.docs);
 			});
+		this.socialMediaSettings = this.websiteSettings?.social_media;
 	}
 
 	handleJobStatus({ jobStatus }: { jobStatus: string }) {
@@ -1006,47 +1005,12 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 		);
 	}
 
-	generateJobSourcingChannelsData(): void {
-		const jobSourcingDocs = this.allData?.job_sourcing_channels?.docs;
-		this.jobSourcingDetailsWithStyles = this.getAllJobSummaryCardsToBeDisplayed(jobSourcingDocs);
-		this.noJobSourcingResults =
-			this.jobSourcingDetailsWithStyles.length === 0 &&
-			!Object.values(this.socialMediaSettings).some(value => value);
-	}
-	getAllJobSummaryCardsToBeDisplayed(
-		docs: { count: number; source: string }[],
-	): { count: number; source: string; icon: string; backgroundColor: string }[] {
-		const originalSocialMediaCardsSources = docs
-			.filter(card => this.shouldDisplaySocialMediaCard(card))
-			.map(card => this.applyJobSourcingStyle(card));
-
-		const defaultSocialMediaCardsSources = Object.keys(JOB_SOURCING_STYLE_CONFIG)
-			.map(key => ({
-				count: 0,
-				source: key.toLowerCase(),
-				...JOB_SOURCING_STYLE_CONFIG[key as keyof typeof JOB_SOURCING_STYLE_CONFIG],
-			}))
-			.filter(
-				({ source }) =>
-					this.socialMediaSettings[
-						`show_${source === 'linkedin' ? 'linkedIn' : source}_icon` as keyof SocialMediaSettings
-					] && !originalSocialMediaCardsSources.some(card => card.source === source),
-			);
-
-		return [...originalSocialMediaCardsSources, ...defaultSocialMediaCardsSources];
-	}
-	shouldDisplaySocialMediaCard({ count, source }: { count: number; source: string }): boolean {
-		const socialMediaSettingsKey = `show_${
-			source === 'linkedin' ? 'linkedIn' : source
-		}_icon` as keyof SocialMediaSettings;
-		return count > 0 || (this.socialMediaSettings[socialMediaSettingsKey] && count === 0);
-	}
-	applyJobSourcingStyle({ count, source }: { count: number; source: string }) {
-		return {
-			count,
-			source,
-			...JOB_SOURCING_STYLE_CONFIG[source.toUpperCase() as keyof typeof JOB_SOURCING_STYLE_CONFIG],
-		};
+	generateJobSourcingChannelsData(jobSourcingData: JobSourcingItem[]): void {
+		this.jobSourcingDetails = this.dashboardV2Service.generateJobSourcingItemsToShow(
+			jobSourcingData,
+			this.socialMediaSettings,
+		);
+		this.hasJobSourcingData = !this.jobSourcingDetails.length;
 	}
 
 	ngOnDestroy() {
