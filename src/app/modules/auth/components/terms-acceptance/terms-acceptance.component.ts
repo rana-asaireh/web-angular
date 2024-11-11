@@ -45,7 +45,7 @@ export class TermsAcceptanceComponent implements AfterViewInit {
 
 	checkAcceptTermsValue(event: { event: { control: FormControl } }): void {
 		if (!event.event?.control?.value) {
-			event?.event?.control?.patchValue(undefined);
+			event.event.control.patchValue(undefined);
 		}
 	}
 }
