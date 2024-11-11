@@ -421,8 +421,7 @@ export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 						},
 					);
 					this.firstTimeCandidateOfferActionTakenStatus = this.SHARED_ITEM_STATUS.ACCEPTED;
-					this.showPublicAction = false;
-					this.automaticallyNavigateToDefaultUserPage();
+					this.setupPageData(this.actionToken);
 				},
 				_ => {
 					this.isActionButtonDisabled = false;
@@ -448,8 +447,7 @@ export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 					},
 				);
 				this.firstTimeCandidateOfferActionTakenStatus = this.SHARED_ITEM_STATUS.REJECTED;
-				this.showPublicAction = false;
-				this.automaticallyNavigateToDefaultUserPage();
+				this.setupPageData(this.actionToken);
 			});
 	}
 	performJobRequisitionAction(action: boolean, data: { comment: string } = { comment: '' }): void {
