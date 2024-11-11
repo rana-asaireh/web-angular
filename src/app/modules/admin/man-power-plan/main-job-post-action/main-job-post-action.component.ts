@@ -10,6 +10,7 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { JobPostListService } from '../job-posts-list/job-post-list.service';
+import { JobPostAction } from '@shared/models/job-post.model';
 
 @Component({
 	selector: 'hyr-main-job-post-action',
@@ -21,15 +22,7 @@ export class MainJobPostActionComponent implements OnChanges {
 	@Input() websiteSettings!: WebsiteSettings;
 	@Output() jobPostUpdated = new EventEmitter<any>();
 	@Output() editJobPostItem = new EventEmitter<EditJobPostEvent>();
-	mainActions?: {
-		key: string;
-		label: string;
-		roles?: Function | string[];
-		permission: string[];
-		confirmationLabel: string;
-		icon: string;
-		isMainActionButton: boolean;
-	}[];
+	mainActions?: JobPostAction[];
 	status?: Status;
 	constructor(
 		private jobListService: JobPostListService,

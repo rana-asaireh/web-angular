@@ -3,7 +3,7 @@ import { FormArray, FormGroup } from '@angular/forms';
 import { Counter } from '@shared/components/form-inputs/components/counter/counter';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
-import { Admin } from '@shared/models/admin.model';
+import { Admin, AdminsList } from '@shared/models/admin.model';
 import { DynamicInput, SearchEvent } from '@shared/models/dynamic-input.model';
 import { FinalApprovers } from '@shared/models/offer-requisition.model';
 import { UsersList } from '@shared/models/user.model';
@@ -52,12 +52,12 @@ export class ApproversFormComponent implements OnInit {
 	}
 
 	loadUsers(): void {
-		this.usersService.getUsersList().subscribe((users: any) => {
+		this.usersService.getUsersList().subscribe((users: AdminsList) => {
 			this.users = users.docs;
-			this.defaultApproverInput.options = this.users.map((user: Admin) => {
+			this.defaultApproverInput.options = this.users.map(({ _id, full_name }: Admin) => {
 				return {
-					_id: user._id,
-					option: user.full_name,
+					_id,
+					option: full_name,
 				};
 			});
 
@@ -84,19 +84,19 @@ export class ApproversFormComponent implements OnInit {
 	}
 
 	populateApprovers(): void {
-		this.approvers?.forEach((finalApprover: FinalApprovers) => {
+		this.approvers?.forEach(({ approvers }: FinalApprovers) => {
 			this.levels.push(new FormGroup({}));
 			const input = {
 				...this.defaultApproverInput,
 			};
-			input.answer = finalApprover?.approvers?.map(approver => approver._id) || [];
+			input.answer = approvers?.map(({ _id }) => _id) || [];
 			input.config = {
 				...(input.config || {}),
-				currentOption: finalApprover.approvers.map(approver => {
+				currentOption: approvers.map(({ _id, full_name }) => {
 					return {
 						id: -1,
-						key: approver._id,
-						value: approver.full_name,
+						key: _id,
+						value: full_name,
 					};
 				}),
 			};
@@ -126,11 +126,11 @@ export class ApproversFormComponent implements OnInit {
 				name: $event.data?.term || '',
 			})
 			.subscribe((users: UsersList) => {
-				$event.input.options = users.docs?.map((user, userIndex: number) => {
+				$event.input.options = users.docs?.map(({ _id, full_name }, userIndex: number) => {
 					return {
 						id: userIndex,
-						key: user._id || '',
-						value: user.full_name || '',
+						key: _id || '',
+						value: full_name || '',
 					};
 				});
 			});

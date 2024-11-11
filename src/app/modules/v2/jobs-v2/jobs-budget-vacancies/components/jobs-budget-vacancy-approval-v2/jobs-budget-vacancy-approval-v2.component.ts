@@ -4,7 +4,6 @@ import { ActivatedRoute, ParamMap } from '@angular/router';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { JOB_POST_GENERAL } from '@shared/constants/general';
 import { JOBS_TABS } from '@shared/constants/jobs';
-import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
 import { JobPost, JobPostList } from '@shared/models/job-post-item.model';
@@ -30,16 +29,15 @@ export class JobsBudgetVacancyApprovalV2Component implements OnInit {
 	form: FormGroup = new FormGroup({});
 	postsFormGroup = new FormGroup({});
 	selectedOrgStructId = '';
-	params: any = {};
+	params: { [key: string]: boolean | string } = {};
 	selectedJobs: string[] = [];
 	selectAllJobs = false;
-	canUpdate = false;
-	canDelete = false;
 	searchData!: ElasticResponse;
 	withDynamicFilter = false;
 	budgetVacanciesApprovalSchema: FiltersSchema[] = [];
 	type = JOBS_TABS.BUDGETED_VACANCY_APPROVAL;
 	currentUserLanguage = '';
+	jobPermissions: { [key: string]: boolean } = {};
 
 	constructor(
 		private currentUserService: CurrentUserService,
@@ -84,20 +82,7 @@ export class JobsBudgetVacancyApprovalV2Component implements OnInit {
 	}
 
 	initRoles(): void {
-		const isSuperAdmin = this.currentUserService.isSuperAdmin();
-		const isSiteManager = this.currentUserService.isSiteManager();
-
-		this.canUpdate =
-			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE) ||
-			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
-			isSuperAdmin ||
-			isSiteManager;
-
-		this.canDelete =
-			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_DELETE) ||
-			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
-			isSuperAdmin ||
-			isSiteManager;
+		this.jobPermissions = this.jobPostListService.initRoles({ websiteSettings: this.websiteSettings });
 	}
 
 	loadPosts(): void {
@@ -134,13 +119,13 @@ export class JobsBudgetVacancyApprovalV2Component implements OnInit {
 	}
 
 	resetFormData(): void {
-		this.params = [];
+		this.params = {};
 		this.paginationService.pagination.page = 1;
 		this.selectAllJobs = false;
 	}
 
 	deleteJobPostItem(jobPostId: string): void {
-		this.jobPostListService.deleteJobPostItem(jobPostId).subscribe(() => {
+		this.jobPostListService.deleteJobPostItem({ jobPostId }).subscribe(() => {
 			this.loadPosts();
 		});
 	}
@@ -149,15 +134,15 @@ export class JobsBudgetVacancyApprovalV2Component implements OnInit {
 		this.loadPosts();
 	}
 
-	clickedAction(result: { action: string; jobPost?: JobPost; requestJob?: boolean }): void {
-		if (result?.action === 'update') {
+	clickedAction({ action, jobPost, requestJob }: { action: string; jobPost?: JobPost; requestJob?: boolean }): void {
+		if (action === 'update') {
 			this.jobPostUpdated();
 		} else {
-			this.jobPostListService.clickedAction(result);
+			this.jobPostListService.clickedAction({ action, jobPost, requestJob });
 		}
 	}
 
 	openDetails(jobPost: JobPost): void {
-		this.jobPostListService.openJobDetails(jobPost._id);
+		this.jobPostListService.openJobDetails({ jobPostId: jobPost._id });
 	}
 }

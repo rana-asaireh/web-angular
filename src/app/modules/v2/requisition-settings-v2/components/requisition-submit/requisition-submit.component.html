@@ -17,8 +17,8 @@
 			<div class="mt-5 d-flex justify-content-end">
 				<hyr-button
 					label="settings.offer_settings.update"
-					[disabled]="!formGroup.valid || loading"
-					[loading]="loading"
+					[disabled]="!formGroup.valid || isLoading"
+					[loading]="isLoading"
 					(clicked)="onSubmit()"
 				>
 				</hyr-button>

@@ -852,8 +852,8 @@
 				</div>
 				<hyr-button
 					label="others.submit"
-					[loading]="saving"
-					[disabled]="saving"
+					[loading]="isSubmitting"
+					[disabled]="isSubmitting"
 					(clicked)="formSubmitted()"
 				></hyr-button>
 			</form>

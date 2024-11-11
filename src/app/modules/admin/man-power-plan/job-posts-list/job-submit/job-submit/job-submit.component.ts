@@ -351,18 +351,22 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE_VACANCY_APPROVERS) &&
 				!this.id
 			) {
-				this.updateVacancyApprovers(formData, levelsApprovers, hiringManagers);
+				this.updateVacancyApprovers({ formData, levelsApprovers, hiringManagers });
 			} else {
 				this.checkInviewsIntegration(formData, levelsApprovers, hiringManagers);
 			}
 		}
 	}
 
-	updateVacancyApprovers(
-		formData: JobPostFormModel,
-		levelsApprovers: UnitApprover[],
-		hiringManagers: UnitApprover[],
-	): void {
+	updateVacancyApprovers({
+		formData,
+		levelsApprovers,
+		hiringManagers,
+	}: {
+		formData: JobPostFormModel;
+		levelsApprovers: UnitApprover[];
+		hiringManagers: UnitApprover[];
+	}): void {
 		const orgStructureUnits = Object.values(formData.orgStructureLevels || {});
 		this.jobPostListService.getVacancyApprovers(orgStructureUnits).subscribe(approvers => {
 			const modal = this.modalService.open(UpdateRequisitionApproversModalComponent);

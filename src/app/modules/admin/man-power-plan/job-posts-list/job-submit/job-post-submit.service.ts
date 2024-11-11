@@ -166,9 +166,9 @@ export class JobPostSubmitService {
 					expiry_date: !!formData.isJobExpiryDateVisible,
 				},
 				translations: objectWithoutNullableDataV2(translations),
-				job_vacancy_approvers: formData.job_vacancy_approvers?.map((approver: FinalApprovers) => {
+				job_vacancy_approvers: formData.job_vacancy_approvers?.map(({ approvers }: FinalApprovers) => {
 					return {
-						admins: approver.approvers,
+						admins: approvers,
 					};
 				}),
 			};
@@ -303,9 +303,9 @@ export class JobPostSubmitService {
 				selectedInviewsData && { inviews_job: this.generateInviewsJobsData(formData, selectedInviewsData) }),
 			job_extra_fields: jobExtraFields?.length ? jobExtraFields : undefined,
 			translations: objectWithoutNullableDataV2(translations),
-			job_vacancy_approvers: formData.job_vacancy_approvers?.map((approver: FinalApprovers) => {
+			job_vacancy_approvers: formData.job_vacancy_approvers?.map(({ approvers }: FinalApprovers) => {
 				return {
-					admins: approver.approvers,
+					admins: approvers,
 				};
 			}),
 		} as JobPost;

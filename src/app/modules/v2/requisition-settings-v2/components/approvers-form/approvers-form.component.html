@@ -1,11 +1,6 @@
 <hyr-fade-card-wrapper class="my-4 no-gutters" [withPadding]="true">
 	<ng-template #bodyTemplate>
-		<div
-			class="col-12"
-			[ngClass]="{
-				'col-md-5': !fullWidth
-			}"
-		>
+		<div [ngClass]="[fullWidth ? 'col-12' : 'col-md-5']">
 			<hyr-form-input
 				[input]="approversLevelsCounter"
 				(decrement)="removeLastLevel()"

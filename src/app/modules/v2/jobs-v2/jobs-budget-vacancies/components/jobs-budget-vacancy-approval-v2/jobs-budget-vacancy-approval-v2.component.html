@@ -13,12 +13,11 @@
 	{{ searchData?.hits?.total?.value }} <span class="text-color">{{ 'man_power_plan.vacancies' | translate }}</span>
 </div>
 <div class="w-100 mt-4">
-	<hyr-no-results-found *ngIf="!jobPostList?.docs?.length" [noResultsFound]="!jobPostList?.docs?.length">
-	</hyr-no-results-found>
+	<hyr-no-results-found *ngIf="!jobPostList?.docs?.length" [noResultsFound]="true"> </hyr-no-results-found>
 	<div *ngFor="let jobPost of jobPostList?.docs" class="mb-2">
 		<hyr-primary-card-wrapper [withPadding]="false">
 			<ng-template #headerTemplate>
-				<div class="align-items-center d-flex w-100 justify-content-between gap-2 no-gutters">
+				<div class="d-flex align-items-center justify-content-between w-100 gap-2 no-gutters">
 					<div class="d-flex flex-wrap flex-sm-nowrap align-items-baseline gap-1">
 						<hyr-job-post-number [jobPostNumber]="jobPost?.job_post_number"></hyr-job-post-number>
 						<div class="fs-17 text-capitalize text-left font-weight-bold">
@@ -29,7 +28,7 @@
 							>
 						</div>
 					</div>
-					<div class="d-flex gap-1 flex-row-reverse align-self-baseline col-auto">
+					<div class="d-flex flex-row-reverse align-self-baseline col-auto gap-1">
 						<hyr-job-actions
 							[jobPost]="jobPost"
 							[type]="type"
@@ -54,8 +53,8 @@
 						(deleteJobPostItem)="deleteJobPostItem($event._id)"
 						(jobPostUpdated)="jobPostUpdated()"
 						[userOrgStructures]="userOrgStructures"
-						[canUpdate]="canUpdate"
-						[canDelete]="canDelete"
+						[canUpdate]="jobPermissions.canUpdate"
+						[canDelete]="jobPermissions.canDelete"
 						[hideRequisitionViewDetails]="true"
 					></hyr-job-post-item>
 				</div>

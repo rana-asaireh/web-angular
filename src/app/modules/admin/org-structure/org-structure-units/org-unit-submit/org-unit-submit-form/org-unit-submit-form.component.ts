@@ -236,7 +236,7 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 				options: this.adminsList.docs.map(admin => {
 					return {
 						_id: admin._id,
-						option: admin.full_name,
+						option: this.fullNamePipe.transform(admin),
 					};
 				}),
 			};

@@ -5,7 +5,6 @@ import { JobPost, JobPostList } from '@shared/models/job-post-item.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { JobSeekerJobsService } from 'src/app/modules/job-seeker/jobs/job-seeker-jobs.service';
-import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
 import { JOBS_TABS, JOB_STATUS } from '@shared/constants/jobs';
 import { JOB_POST_GENERAL } from '@shared/constants/general';
 import { ElasticResponse } from '@shared/models/elastic.model';
@@ -36,11 +35,6 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 	params: any = {};
 	selectedJobs: string[] = [];
 	selectAllJobs = false;
-	canCreate = false;
-	canUpdate = false;
-	canDelete = false;
-	canSuggest = false;
-	canSeeVacancyDropDown = false;
 	casAssignRecruiterJobsCount = 0;
 	searchData!: ElasticResponse;
 	withDynamicFilter = false;
@@ -50,6 +44,7 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 	isOrgStructureLastPage = false;
 	currentUserLanguage = '';
 	vacancyType = 'planned';
+	jobPermissions: { [key: string]: boolean } = {};
 
 	constructor(
 		private currentUserService: CurrentUserService,
@@ -67,7 +62,7 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 		this.getWebsiteSettings();
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.budgetVacanciesSchema = getJobsBudgetVacanciesSchema({
-			canShowJobType: this.canSuggest || this.canSeeVacancyDropDown,
+			canShowJobType: this.jobPermissions.canSuggest || this.jobPermissions.canSeeVacancyDropDown,
 		});
 	}
 
@@ -155,33 +150,7 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 	}
 
 	initRoles(): void {
-		const isSuperAdmin = this.currentUserService.isSuperAdmin();
-		const isSiteManager = this.currentUserService.isSiteManager();
-		this.canCreate =
-			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_CREATE) ||
-			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
-			isSuperAdmin ||
-			isSiteManager;
-
-		this.canUpdate =
-			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE) ||
-			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
-			isSuperAdmin ||
-			isSiteManager;
-
-		this.canDelete =
-			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_DELETE) ||
-			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
-			isSuperAdmin ||
-			isSiteManager;
-
-		this.canSuggest =
-			this.websiteSettings.hiring_manager_suggesting_job &&
-			(this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) || isSuperAdmin || isSiteManager);
-
-		this.canSeeVacancyDropDown =
-			this.websiteSettings.hiring_manager_suggesting_job &&
-			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key);
+		this.jobPermissions = this.jobPostListService.initRoles({ websiteSettings: this.websiteSettings });
 	}
 
 	//  #TODO: as discussed with business , we'll remove the comment in case of client report
@@ -292,7 +261,7 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 	}
 
 	deleteJobPostItem(jobPostId: string): void {
-		this.jobPostListService.deleteJobPostItem(jobPostId).subscribe(() => {
+		this.jobPostListService.deleteJobPostItem({ jobPostId }).subscribe(() => {
 			this.loadPosts();
 		});
 	}
@@ -351,7 +320,7 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 	}
 
 	openDetails(jobPost: JobPost): void {
-		this.jobPostListService.openJobDetails(jobPost._id);
+		this.jobPostListService.openJobDetails({ jobPostId: jobPost._id });
 	}
 
 	ngOnDestroy(): void {

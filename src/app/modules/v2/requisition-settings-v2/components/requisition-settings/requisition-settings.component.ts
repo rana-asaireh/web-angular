@@ -35,10 +35,10 @@ export class RequisitionSettingsComponent implements OnInit {
 	}
 
 	loadRequisition(): void {
-		this.requisitionsService.get(this.type).subscribe(data => {
+		this.requisitionsService.get(this.type).subscribe(({ org_structure }) => {
 			this.formGroup.patchValue({
-				org_structure: !!data.org_structure,
-				fixed_structure: !data.org_structure,
+				org_structure: !!org_structure,
+				fixed_structure: !org_structure,
 			});
 		});
 	}

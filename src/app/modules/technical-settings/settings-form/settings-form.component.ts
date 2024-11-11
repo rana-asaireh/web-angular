@@ -52,7 +52,7 @@ import { JOB_VISABILITY } from '@shared/constants/jobs';
 })
 export class SettingsFormComponent implements OnInit {
 	formGroup!: FormGroup;
-	saving = false;
+	isSubmitting = false;
 	meetingSetting: OnlineMeetingOption | object = {};
 	showEnableLineScoreEvaluationForm!: boolean;
 	socialMediaFormGroupValue: SocialMediaSettings = {
@@ -1893,7 +1893,7 @@ export class SettingsFormComponent implements OnInit {
 		this.formGroup.markAllAsTouched();
 		scrollToFirstInvalidControl();
 		if (this.formGroup.valid && this.isMeetingFormValid) {
-			this.saving = true;
+			this.isSubmitting = true;
 			const body = {
 				default_values: {
 					...(this.formGroup.value.job_post_country_of_residence && {
@@ -2119,10 +2119,10 @@ export class SettingsFormComponent implements OnInit {
 					this.toastService.show(this.translateService.instant('technical_settings.submitted_successfully'), {
 						classname: 'bg-success text-light',
 					});
-					this.saving = false;
+					this.isSubmitting = false;
 				},
 				() => {
-					this.saving = false;
+					this.isSubmitting = false;
 				},
 			);
 		}

@@ -16,7 +16,7 @@ export class RequisitionSubmitComponent implements OnInit {
 	@Input() type!: string;
 	@Input() title!: string;
 	structureType!: string;
-	loading = false;
+	isLoading = false;
 	currentRequisition!: Requisition;
 	formGroup = new FormGroup({});
 
@@ -34,14 +34,14 @@ export class RequisitionSubmitComponent implements OnInit {
 	}
 
 	loadData(): void {
-		this.loading = true;
+		this.isLoading = true;
 		this.requisitionsService.get(this.type).subscribe(
 			(data: Requisition) => {
 				this.currentRequisition = data;
-				this.loading = false;
+				this.isLoading = false;
 			},
 			() => {
-				this.loading = false;
+				this.isLoading = false;
 			},
 		);
 	}
@@ -51,7 +51,7 @@ export class RequisitionSubmitComponent implements OnInit {
 		if (!this.formGroup.valid) {
 			return;
 		}
-		this.loading = true;
+		this.isLoading = true;
 		const formValue = this.formGroup.value;
 		formValue.org_structure = this.structureType === REQUISITION_STRUCTURE_TYPE.ORG;
 		formValue.final_approvers = formValue.levels;
@@ -63,7 +63,7 @@ export class RequisitionSubmitComponent implements OnInit {
 				this.location.back();
 			},
 			() => {
-				this.loading = false;
+				this.isLoading = false;
 			},
 		);
 	}

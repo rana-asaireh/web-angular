@@ -13,7 +13,7 @@
 			<hyr-job-post-import (importedJobs)="loadPosts()" class="w-lg-100"></hyr-job-post-import>
 			<div class="d-flex flex-wrap flex-md-nowrap gap-1 w-100">
 				<hyr-button
-					*ngIf="canSuggest"
+					*ngIf="jobPermissions.canSuggest"
 					size="btn-lg"
 					icon="ri-briefcase-4-fill"
 					label="man_power_plan.suggest_job"
@@ -24,7 +24,7 @@
 					hideLabelOn=" xl-xxl-d-none "
 				></hyr-button>
 				<hyr-button
-					*ngIf="canCreate"
+					*ngIf="jobPermissions.canCreate"
 					icon="ri-add-circle-fill"
 					label="man_power_plan.create_new_job"
 					(clicked)="addBudgetedVacancies()"
@@ -103,8 +103,8 @@
 						(jobPostUpdated)="jobPostUpdated()"
 						(jobPostSelectionUpdated)="jobPostSelectionUpdated($event)"
 						[userOrgStructures]="userOrgStructures"
-						[canUpdate]="canUpdate"
-						[canDelete]="canDelete"
+						[canUpdate]="jobPermissions.canUpdate"
+						[canDelete]="jobPermissions.canDelete"
 						[hideRequisitionViewDetails]="true"
 					></hyr-job-post-item>
 				</div>

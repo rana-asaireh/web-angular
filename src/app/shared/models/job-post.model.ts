@@ -447,3 +447,22 @@ export interface JobPostFormModel {
 	orgStructureLevels?: { [key: string]: string };
 	job_vacancy_approvers?: FinalApprovers[];
 }
+
+export interface JobPostAction {
+	key?: string;
+	label?: string;
+	roles?: string[] | (() => boolean | undefined);
+	confirmationLabel?: string;
+	icon?: string;
+	isReloadListOnSuccess?: boolean;
+	toastMessage?: string;
+	isMainActionButton?: boolean;
+	permission?: string | string[];
+	rotateIcon?: boolean;
+	color?: string;
+	type?: string;
+}
+
+export interface JobPostStatusApprover {
+	status: string;
+}
