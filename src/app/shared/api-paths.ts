@@ -900,6 +900,7 @@ export const apiPaths = {
 		exportDashboardJobs: `${environment.apiPath}/job-post/export-dashboard-jobs`,
 		getLastStageStatus: `${environment.apiPath}/dashboard/last-stage-status`,
 		getLastStageJobs: `${environment.apiPath}/dashboard/last-stage-jobs`,
+		exportJobPostsDetailsToExcel: `${environment.apiPath}/dashboard/export-job-posts-details`,
 		jobRequisitions: {
 			budgetedVacancies: `${environment.apiPath}/dashboard/job-requisitions-budgeted-vacancies`,
 			requisitionCalculation: `${environment.apiPath}/dashboard/requisition-calculation`,

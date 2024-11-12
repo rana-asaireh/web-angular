@@ -1042,11 +1042,14 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 	openLastStageStatusDetailsModal(statusItem: { bucketKey: string; key: string }): void {
 		this.modal = this.dashboardV2Service.openLastStageStatusModal(statusItem?.bucketKey);
 		this.modal.componentInstance.dashboardFilterQueryString = this.route.snapshot.queryParams;
-		this.modal.componentInstance.path = apiPaths.dashboard.exportApplicationsDetailsToExcel;
-		this.modal.componentInstance.paramInput = { stage: statusItem?.key, searchInput: 'term' };
+		this.modal.componentInstance.path = apiPaths.dashboard.exportJobPostsDetailsToExcel;
+		this.modal.componentInstance.paramInput = { searchInput: 'term' };
 		this.modal.componentInstance.searchKey = 'term';
 		this.modal.componentInstance.pagination = this.pagination;
-		this.modal.componentInstance.defaultParams = { ...this.sectionsParams.lastStageStatusParams };
+		this.modal.componentInstance.defaultParams = {
+			last_stage: statusItem?.key,
+			...this.sectionsParams.lastStageStatusParams,
+		};
 
 		this.loadLastStage({
 			params: { last_stage: statusItem?.key },
