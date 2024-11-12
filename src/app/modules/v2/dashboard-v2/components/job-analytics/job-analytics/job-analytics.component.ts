@@ -10,7 +10,6 @@ import { apiPaths } from '@shared/api-paths';
 import { DASHBOARD_JOB_STATUS } from '@shared/constants/jobs';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { getPaginationInitials } from '@shared/constants/general';
-import { JOB_SOURCING_STYLE_CONFIG } from '@shared/constants/dashboard';
 import { objectWithoutNullableDataV2 } from '@shared/utilities/object';
 import { AggregationBucket, ElasticResponse } from '@shared/models/elastic.model';
 import { yearMonthDay } from '@shared/utilities/dates';
@@ -33,7 +32,8 @@ import { PaginationService } from '@shared/components/hyr-ui/components/paginati
 import { UsersList } from '@shared/models/user.model';
 import { Subject, Subscription } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
-import { FilterPayload, LastStageJobsResponse } from '@shared/models/dashboard-data.model';
+import { FilterPayload, LastStageJobsResponse, JobSourcingItem } from '@shared/models/dashboard-data.model';
+import { SocialMediaSettings } from '@shared/models/social-media-settings';
 
 @Component({
 	selector: 'hyr-job-analytics',
@@ -44,7 +44,7 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 	allData: any;
 	currentLang = this.currentUserService.getCurrentLanguage().toUpperCase();
 	STAGE_ORDER = STAGE_ORDER;
-	jobSourcingDetailsWithStyles!: { count: number; source: string; icon: string; backgroundColor: string }[];
+	jobSourcingDetails!: JobSourcingItem[];
 	Object = Object;
 	apiPaths = apiPaths;
 	jobDetails!: { description: string; total: number; icon: string; status: string }[];
@@ -287,6 +287,15 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 		[STAGE_ORDER.SUCCESSFUL]: 'bg-success-100 text-success',
 		[STAGE_ORDER.UNSUCCESSFUL]: 'bg-danger-100 text-danger',
 	};
+	socialMediaSettings: SocialMediaSettings = {
+		show_facebook_icon: false,
+		show_twitter_icon: false,
+		show_whatsapp_icon: false,
+		show_linkedIn_icon: false,
+		show_email_icon: false,
+		show_gulf_icon: false,
+	};
+	hasJobSourcingData = false;
 
 	constructor(
 		private dashboardV2Service: DashboardV2Service,
@@ -440,8 +449,23 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 					this.allData.latest_activities?.totalDocs,
 					this.allData.latest_activities?.limit,
 				);
-				this.generateJobSourcingChannelsData();
+				this.generateJobSourcingChannelsData(this.allData?.job_sourcing_channels?.docs);
 			});
+		this.socialMediaSettings = this.websiteSettings?.social_media;
+	}
+
+	generateLastStageStatusSummary(): void {
+		this.lastStageStatusSummary = (this.allData?.last_stage_status?.stages?.last_stage_counts?.buckets || []).map(
+			({ value, order, key }: AggregationBucket & { order: number; key: string }) => {
+				const { key: bucketKey, doc_count } = value?.buckets?.[0];
+				return {
+					key,
+					doc_count,
+					order,
+					bucketKey,
+				};
+			},
+		);
 	}
 
 	generateLastStageStatusSummary(): void {
@@ -1090,16 +1114,12 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 			);
 	}
 
-	generateJobSourcingChannelsData(): void {
-		this.jobSourcingDetailsWithStyles = this.allData?.job_sourcing_channels?.docs
-			.map((sourceChannel: { count: number; source: string }) => {
-				const key = sourceChannel?.source?.toUpperCase() as keyof typeof JOB_SOURCING_STYLE_CONFIG;
-				return {
-					...sourceChannel,
-					...JOB_SOURCING_STYLE_CONFIG[key],
-				};
-			})
-			.sort((a: { count: number }, b: { count: number }) => b.count - a.count);
+	generateJobSourcingChannelsData(jobSourcingData: JobSourcingItem[]): void {
+		this.jobSourcingDetails = this.dashboardV2Service.generateJobSourcingItemsToShow(
+			jobSourcingData,
+			this.socialMediaSettings,
+		);
+		this.hasJobSourcingData = !this.jobSourcingDetails.length;
 	}
 
 	ngOnDestroy() {
