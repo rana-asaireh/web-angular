@@ -348,6 +348,7 @@
         "offer_benefits_exported": "المزايا المصدرة من العرض",
         "country_of_issue": "بلد الاصدار",
         "module": "الوحدة",
-        "action_type": "نوع اﻹجراء"
+        "action_type": "نوع اﻹجراء",
+        "budget_vacancy_approval": "الموافقة على الوظائف الشاغرة"
     }
 }

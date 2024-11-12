@@ -1,19 +1,14 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { OrgStructure } from '@shared/models/org-structure';
 import { FormGroup } from '@angular/forms';
-import { TranslateService } from '@ngx-translate/core';
-import { JobPost, JobPostList } from '@shared/models/job-post-item.model';
+import { EditJobPostEvent, JobPost, JobPostList } from '@shared/models/job-post-item.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { JobSeekerJobsService } from 'src/app/modules/job-seeker/jobs/job-seeker-jobs.service';
-import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
 import { JOBS_TABS, JOB_STATUS } from '@shared/constants/jobs';
 import { JOB_POST_GENERAL } from '@shared/constants/general';
 import { ElasticResponse } from '@shared/models/elastic.model';
-import { ModalComponent } from '@shared/components/modal/modal.component';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { JobPostListService } from 'src/app/modules/admin/man-power-plan/job-posts-list/job-post-list.service';
-import { ToastService } from '@shared/services/toast/toast.service';
 import { getJobsBudgetVacanciesSchema } from 'src/app/modules/v2/search/schemas/jobs-budget-vacancies-schema';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
@@ -40,11 +35,6 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 	params: any = {};
 	selectedJobs: string[] = [];
 	selectAllJobs = false;
-	canCreate = false;
-	canUpdate = false;
-	canDelete = false;
-	canSuggest = false;
-	canSeeVacancyDropDown = false;
 	casAssignRecruiterJobsCount = 0;
 	searchData!: ElasticResponse;
 	withDynamicFilter = false;
@@ -54,19 +44,17 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 	isOrgStructureLastPage = false;
 	currentUserLanguage = '';
 	vacancyType = 'planned';
+	jobPermissions: { [key: string]: boolean } = {};
 
 	constructor(
-		private translate: TranslateService,
 		private currentUserService: CurrentUserService,
 		private router: Router,
 		private jobSeekerJobsService: JobSeekerJobsService,
 		private activatedRoute: ActivatedRoute,
 		public paginationService: PaginationService,
 		public filtersV2Service: FiltersV2Service,
-		private modalService: NgbModal,
 		private jobPostListService: JobPostListService,
 		private route: ActivatedRoute,
-		private toastService: ToastService,
 		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 
@@ -74,7 +62,7 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 		this.getWebsiteSettings();
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.budgetVacanciesSchema = getJobsBudgetVacanciesSchema({
-			canShowJobType: this.canSuggest || this.canSeeVacancyDropDown,
+			canShowJobType: this.jobPermissions.canSuggest || this.jobPermissions.canSeeVacancyDropDown,
 		});
 	}
 
@@ -162,33 +150,7 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 	}
 
 	initRoles(): void {
-		const isSuperAdmin = this.currentUserService.isSuperAdmin();
-		const isSiteManager = this.currentUserService.isSiteManager();
-		this.canCreate =
-			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_CREATE) ||
-			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
-			isSuperAdmin ||
-			isSiteManager;
-
-		this.canUpdate =
-			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE) ||
-			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
-			isSuperAdmin ||
-			isSiteManager;
-
-		this.canDelete =
-			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_DELETE) ||
-			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
-			isSuperAdmin ||
-			isSiteManager;
-
-		this.canSuggest =
-			this.websiteSettings.hiring_manager_suggesting_job &&
-			(this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) || isSuperAdmin || isSiteManager);
-
-		this.canSeeVacancyDropDown =
-			this.websiteSettings.hiring_manager_suggesting_job &&
-			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key);
+		this.jobPermissions = this.jobPostListService.initRoles({ websiteSettings: this.websiteSettings });
 	}
 
 	//  #TODO: as discussed with business , we'll remove the comment in case of client report
@@ -292,29 +254,14 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 		this.router.navigate(['admin/man-power-plan/suggest-vacancy']);
 	}
 
-	openJobPostSubmit(id: string, requestJob: boolean = false): void {
-		this.router.navigate(['/admin/man-power-plan/edit-vacancy/', id], {
-			queryParams: { requestJob: String(!!requestJob) },
-		});
+	openJobPostSubmit({ jobPost, requestJob }: EditJobPostEvent): void {
+		this.jobPostListService.openJobPostSubmit({ jobPostId: jobPost._id, requestJob });
 	}
 
 	deleteJobPostItem(jobPostId: string): void {
-		const modalReference = this.modalService.open(ModalComponent, { centered: true });
-		modalReference.componentInstance.header = this.translate.instant('settings.dropdown_values.delete');
-		modalReference.componentInstance.body = this.translate.instant(
-			'man_power_plan.delete_job_post_confirmation_body',
-		);
-		modalReference.result.then(
-			() => {
-				this.jobPostListService.deleteJobPost(jobPostId).subscribe(() => {
-					this.toastService.show(this.translate.instant('man_power_plan.deleted_successfully'), {
-						classname: 'bg-success text-light',
-					});
-					this.loadPosts();
-				});
-			},
-			() => {},
-		);
+		this.jobPostListService.deleteJobPostItem({ jobPostId }).subscribe(() => {
+			this.loadPosts();
+		});
 	}
 
 	jobPostUpdated(): void {
@@ -361,19 +308,17 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 			this.selectedJobs = [];
 		}
 	}
-	clickedAction(result: { action: string; jobPost?: JobPost; requestJob?: boolean }): void {
+
+	jobPostActionClicked(result: { action: string; jobPost?: JobPost; requestJob?: boolean }): void {
 		if (result?.action === 'update') {
 			this.jobPostUpdated();
-		} else if (result?.action === 'editJob' && result.jobPost) {
-			this.openJobPostSubmit(result.jobPost._id, result.requestJob);
-		} else if (result?.action === 'openModal' && result.jobPost) {
-			this.openDetails(result.jobPost);
-		} else if (result?.action === 'deleteJob' && result.jobPost) {
-			this.deleteJobPostItem(result.jobPost._id);
+		} else {
+			this.jobPostListService.jobPostActionClicked(result);
 		}
 	}
+
 	openDetails(jobPost: JobPost): void {
-		this.router.navigateByUrl(`admin/man-power-plan/details;jobPostId=${jobPost._id}`);
+		this.jobPostListService.openJobDetails({ jobPostId: jobPost._id });
 	}
 
 	ngOnDestroy(): void {

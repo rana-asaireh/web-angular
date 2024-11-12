@@ -13,8 +13,10 @@ import { TranslateService } from '@ngx-translate/core';
 import { combineLatest, Observable } from 'rxjs';
 import {
 	FieldsTranslations,
+	FinalApprovers,
 	HiringManager,
 	JobPost,
+	JobPostFormModel,
 	JobPostGETModel,
 	UnitApprover,
 } from '@shared/models/job-post.model';
@@ -51,6 +53,7 @@ import { removeAlpha } from '@shared/utilities/url';
 import { TechnicalSettingsService } from '../../../../../technical-settings/services/technical-settings.service';
 import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
 import { ExtraField, ExtraFieldsList } from '@shared/models/extra-field.model';
+import { UpdateRequisitionApproversModalComponent } from '@v2/requisition-settings-v2/components/update-requisition-approvers-modal/update-requisition-approvers-modal.component';
 
 @Component({
 	selector: 'hyr-job-submit',
@@ -337,16 +340,54 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 				});
 			}
 
-			this.loading = true;
 			if (
-				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_INVIEWS_JOBS) &&
-				this.websiteSettings?.inviews_settings?.enabled &&
-				formData?.stages
+				this.websiteSettings?.job_vacancy_approver_cycle_enabled &&
+				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE_VACANCY_APPROVERS) &&
+				!this.id
 			) {
-				this.createInviewsJobs(formData, levelsApprovers, hiringManagers);
+				this.updateVacancyApprovers({ formData, levelsApprovers, hiringManagers });
 			} else {
-				this.hitJobPostApi(formData, levelsApprovers, hiringManagers);
+				this.checkInviewsIntegration(formData, levelsApprovers, hiringManagers);
 			}
+		}
+	}
+
+	updateVacancyApprovers({
+		formData,
+		levelsApprovers,
+		hiringManagers,
+	}: {
+		formData: JobPostFormModel;
+		levelsApprovers: UnitApprover[];
+		hiringManagers: UnitApprover[];
+	}): void {
+		const orgStructureUnits = Object.values(formData.orgStructureLevels || {});
+		this.jobPostListService.getVacancyApprovers({ orgStructureUnits }).subscribe(approvers => {
+			const modal = this.modalService.open(UpdateRequisitionApproversModalComponent);
+			modal.componentInstance.approvers = approvers;
+			modal.result
+				.then((newApprovers: FinalApprovers[]) => {
+					formData.job_vacancy_approvers = newApprovers;
+					this.checkInviewsIntegration(formData, levelsApprovers, hiringManagers);
+				})
+				.catch(() => {});
+		});
+	}
+
+	checkInviewsIntegration(
+		formData: JobPostFormModel,
+		levelsApprovers: UnitApprover[],
+		hiringManagers: UnitApprover[],
+	): void {
+		this.loading = true;
+		if (
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_INVIEWS_JOBS) &&
+			this.websiteSettings?.inviews_settings?.enabled &&
+			formData?.stages
+		) {
+			this.createInviewsJobs(formData, levelsApprovers, hiringManagers);
+		} else {
+			this.hitJobPostApi(formData, levelsApprovers, hiringManagers);
 		}
 	}
 

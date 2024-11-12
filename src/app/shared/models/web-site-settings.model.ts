@@ -160,6 +160,7 @@ export interface WebsiteSettings {
 	enable_internal_job_publish_notification: boolean;
 	automatic_parsing_cv_enabled: boolean;
 	restrict_job_post_visibility_by_registration_form: boolean;
+	job_vacancy_approver_cycle_enabled: boolean;
 }
 
 export type WebsiteSettingsTranslationsFields = {

@@ -39,6 +39,7 @@ import { TrailingZerosPipe } from '@shared/pipes/trailing-zeros.pipe';
 import { JobBenefitsDeductionSectionComponent } from './salary-scale/salary-benefits/salary-benefits-list/benefits-deductions/benefits-deductions.component';
 
 @NgModule({
+	exports: [offerRequisitionCardComponent],
 	declarations: [
 		OfferLettersListComponent,
 		OfferLettersItemComponent,
