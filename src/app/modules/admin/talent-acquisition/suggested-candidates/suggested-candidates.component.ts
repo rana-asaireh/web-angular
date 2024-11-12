@@ -42,7 +42,7 @@ export class SuggestedCandidatesComponent implements OnInit, OnDestroy {
 		{ id: 2, key: 'casually_looking', value: 'casually_looking' },
 		{ id: 3, key: 'actively_looking', value: 'actively_looking' },
 	];
-	selectedFilter = '';
+	selectedFilter?: string;
 
 	constructor(
 		private route: ActivatedRoute,
@@ -61,7 +61,7 @@ export class SuggestedCandidatesComponent implements OnInit, OnDestroy {
 		this.generateBulkCandidateInvitationButton();
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
-			this.selectedFilter = params.get('filter') || '';
+			this.selectedFilter = params.get('filter') || undefined;
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.route.paramMap.subscribe((param: ParamMap) => {
 				this.jobId = param.get('jobId') as string;
