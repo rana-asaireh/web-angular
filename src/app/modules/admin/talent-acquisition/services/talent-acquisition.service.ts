@@ -713,7 +713,7 @@ export class TalentAcquisitionService {
 		page,
 	}: {
 		jobPostId: string;
-		activityStatus: string;
+		activityStatus: string | undefined;
 		page: number;
 	}): Observable<SuggestedCandidates> {
 		return this.http
