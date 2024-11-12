@@ -63,8 +63,7 @@
 				<div
 					class="d-flex font-italic text-color"
 					*ngIf="
-						jobPostLatestStatusName === JOB_STATUS.REQUESTED_ON_HOLD ||
-							jobPostLatestStatusName === JOB_STATUS.PUBLISHED_ON_HOLD;
+						[JOB_STATUS.REQUESTED_ON_HOLD, JOB_STATUS.PUBLISHED_ON_HOLD].includes(jobPostLatestStatusName);
 						else rejected
 					"
 				>
@@ -92,8 +91,9 @@
 				<div
 					class="d-flex font-italic text-color"
 					*ngIf="
-						jobPostLatestStatusName === JOB_STATUS.REQUESTED_REJECTED ||
-							jobPostLatestStatusName === JOB_STATUS.VACANCY_REQUESTED_REJECTED;
+						[JOB_STATUS.REQUESTED_REJECTED, JOB_STATUS.VACANCY_REQUESTED_REJECTED].includes(
+							jobPostLatestStatusName
+						);
 						else cancelled
 					"
 				>
@@ -117,8 +117,9 @@
 				<div
 					class="d-flex font-italic text-color"
 					*ngIf="
-						jobPostLatestStatusName === JOB_STATUS.REQUESTED_CANCELLED ||
-							jobPostLatestStatusName === JOB_STATUS.PUBLISHED_CANCELLED;
+						[JOB_STATUS.REQUESTED_CANCELLED, JOB_STATUS.PUBLISHED_CANCELLED].includes(
+							jobPostLatestStatusName
+						);
 						else expired
 					"
 				>

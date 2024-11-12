@@ -41,7 +41,7 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 	jobPostLatestStatusBy?: Admin;
 	jobPostLatestStatusOnBehalf?: Admin;
 	jobPostLatestStatusAt?: Date;
-	jobPostLatestStatusName?: string;
+	jobPostLatestStatusName!: string;
 	APPROVAL_STATUS = APPROVAL_STATUS;
 
 	constructor(private modalService: NgbModal, private currentUserService: CurrentUserService) {}
