@@ -2,7 +2,6 @@ import { Component, Input, OnInit, Output, EventEmitter, ViewChild, SimpleChange
 import { FormGroup } from '@angular/forms';
 import { JobPost, Status } from '@shared/models/job-post-item.model';
 import { JobPostListService } from '../../job-post-list.service';
-import { ActivatedRoute, Router } from '@angular/router';
 import { getDifferenceInMS } from '@shared/utilities/dates';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { Stage } from '@shared/models/stages.model';
@@ -10,9 +9,8 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { JOBS_TABS, JOB_STATUS } from '@shared/constants/jobs';
 import { InfoSectionCard } from '@shared/models/info-section-card.model';
 import { OrgStructureService } from 'src/app/modules/admin/org-structure/service/org-structure.service';
-import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
 import { INPUT_ACTION } from '@shared/constants/general';
-import { FIXED_ROLES_KEYS } from '@shared/constants/roles';
+import { JobDetailsService } from '../services/job-details.service';
 
 @Component({
 	selector: 'hyr-published-post-item',
@@ -43,12 +41,10 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 	isShowPinIcon = false;
 
 	constructor(
+		private jobDetailsService: JobDetailsService,
 		private jobPostListService: JobPostListService,
-		private route: ActivatedRoute,
-		private router: Router,
 		private currentUserService: CurrentUserService,
 		private orgStructureService: OrgStructureService,
-		private localStorageService: LocalStorageService,
 	) {}
 
 	ngOnInit(): void {
@@ -99,30 +95,7 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 	}
 
 	showDetails(): void {
-		if (
-			this.websiteSettings?.show_full_job_details &&
-			this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.HIRING_MANAGER)
-		) {
-			this.openJobPostSubmit();
-		} else {
-			this.jobRequisitionsSentShowDetails();
-		}
-	}
-
-	jobRequisitionsSentShowDetails(): void {
-		this.setPathToLocalStorage();
-		this.router.navigate([`admin/man-power-plan/details`, { jobPostId: this.jobPost._id }]);
-	}
-
-	setPathToLocalStorage(): void {
-		const queryParams = this.route.snapshot.queryParams;
-		this.localStorageService.setLocalStorageItem('path', location.pathname);
-		this.localStorageService.setLocalStorageItem('queryParams', JSON.stringify(queryParams));
-	}
-
-	openJobPostSubmit(): void {
-		this.setPathToLocalStorage();
-		this.router.navigate([`/admin/man-power-plan/edit-vacancy/${this.jobPost._id}`]);
+		this.jobDetailsService.routeToJobDetails(this.websiteSettings, this.jobPost._id);
 	}
 
 	getAgencies(jobPost: JobPost): string[] {
