@@ -675,7 +675,7 @@
 	<!-- JOB SOURCING SUMMARY -->
 	<ng-container *ngIf="userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_JOB_SOURCING_CHANNELS]">
 		<h5 class="text-primary my-0 text-uppercase">{{ 'dashboard.job_sourcing.summary' | translate }}</h5>
-		<div class="d-flex flex-wrap row-gap-2 flex-grow-all-children mx-n2">
+		<div class="d-flex flex-wrap row-gap-2 mx-n2">
 			<div class="col-12 col-lg-4 px-2" *ngFor="let sourceChannel of jobSourcingDetails">
 				<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false" [withH100]="true">
 					<ng-template #itemTemplate>
