@@ -1,24 +1,6 @@
 <div class="d-flex flex-wrap flex-column align-items-center justify-content-center auth-page-wrapper no-gutters">
-	<span class="fs-32 font-weight-bold w-75 text-center">{{ 'signup.confirmation_hint' | translate }}</span>
-	<hyr-dynamic-input-painter
-		class="mt-4"
-		[inputData]="acceptDataCollectionCheckbox"
-		[formGroup]="form"
-		(checkboxUpdated)="checkAcceptTermsValue($event)"
-	></hyr-dynamic-input-painter>
-	<ng-template #CheckboxLabelTemplate>
-		<span class="fs-15 cursor-default"
-			>{{ 'signup.i_agree_to_the' | translate }}
-			<a target="blank" class="mr-1" routerLink="/privacy">{{ 'login.privacy_policy' | translate }}</a
-			>{{ 'login.and' | translate }}
-			<a target="blank" routerLink="/terms-and-conditions">{{
-				'terms_and_conditions.terms_and_conditions' | translate
-			}}</a>
-			.
-			<span [ngbTooltip]="'validation.is_required' | translate" class="text-danger">*</span>
-		</span>
-	</ng-template>
-
+	<span class="fs-32 font-weight-bold w-75 text-center mb-2">{{ 'signup.confirmation_hint' | translate }}</span>
+	<hyr-terms-acceptance [form]="form"></hyr-terms-acceptance>
 	<div class="w-25 mt-4">
 		<hyr-button
 			buttonType="submit"
