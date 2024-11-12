@@ -159,14 +159,12 @@ export class UsersService {
 		});
 	}
 
-	mapUsersToCurrentOptions(
-		users: User[] | Admin[],
-	): { id: number; key: string; value: string; [key: string]: any }[] {
-		return users.map(({ _id, full_name }) => {
+	mapUsersToCurrentOptions(users: User[] | Admin[]): { id: number; key: string; value: string }[] {
+		return users.map(user => {
 			return {
 				id: -1,
-				key: _id,
-				value: full_name || '',
+				key: user._id,
+				value: this.fullNamePipe.transform(user),
 			};
 		});
 	}

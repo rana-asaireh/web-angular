@@ -9,6 +9,7 @@ import { FinalApprovers } from '@shared/models/offer-requisition.model';
 import { UsersList } from '@shared/models/user.model';
 import { UsersService } from 'src/app/modules/admin/users/services/users.service';
 
+// TODO: Use SalaryRangeService to generate inputs
 @Component({
 	selector: 'hyr-approvers-form',
 	templateUrl: './approvers-form.component.html',

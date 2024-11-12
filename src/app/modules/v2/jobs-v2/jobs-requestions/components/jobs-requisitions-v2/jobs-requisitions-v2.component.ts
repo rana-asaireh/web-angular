@@ -68,6 +68,12 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 	selectedJobPost!: JobPost;
 	currentUserLanguage = '';
 	searchInputValue = '';
+	jobPostActions = {
+		update: this.jobPostUpdated,
+		editJob: this.openJobPostSubmit,
+		openModal: this.openDetails,
+		deleteJob: this.deleteJobPostItem,
+	};
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -333,30 +339,31 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 	}
 
 	openJobPostSubmit({ jobPost, requestJob }: EditJobPostEvent): void {
-		this.jobPostListService.openJobPostSubmit({ id: jobPost._id, requestJob });
+		this.jobPostListService.openJobPostSubmit({ jobPostId: jobPost._id, requestJob });
 	}
 
-	deleteJobPostItem(jobPostId: string): void {
-		this.jobPostListService.deleteJobPostItem({ jobPostId }).subscribe(
+	deleteJobPostItem({ jobPost }: { jobPost: JobPost }): void {
+		this.jobPostListService.deleteJobPostItem({ jobPostId: jobPost._id }).subscribe(
 			() => {
 				this.loadPosts();
 			},
 			() => {},
 		);
 	}
-	clickedAction({ action, jobPost, requestJob }: { action: string; jobPost?: JobPost; requestJob?: boolean }): void {
-		if (action === 'update') {
-			this.jobPostUpdated();
-		} else if (action === 'editJob' && jobPost) {
-			this.openJobPostSubmit({ jobPost, requestJob });
-		} else if (action === 'openModal' && jobPost) {
-			this.openDetails(jobPost);
-		} else if (action === 'deleteJob' && jobPost) {
-			this.deleteJobPostItem(jobPost._id);
-		}
+
+	jobPostActionClicked({
+		action,
+		jobPost,
+		requestJob,
+	}: {
+		action: string;
+		jobPost?: JobPost;
+		requestJob?: boolean;
+	}): void {
+		this.jobPostActions[action]({ jobPost, requestJob });
 	}
 
-	openDetails(jobPost: JobPost): void {
+	openDetails({ jobPost }: { jobPost: JobPost }): void {
 		this.jobPostListService.openJobDetails({ jobPostId: jobPost._id });
 	}
 

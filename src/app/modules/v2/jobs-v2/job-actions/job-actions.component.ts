@@ -47,7 +47,7 @@ export class JobActionsComponent implements OnInit {
 	shareToAgencyModalReference: NgbModalRef | null = null;
 	canAssignRecruiter: any;
 	addRecruiterModalRef: NgbModalRef | null = null;
-	@Output() clickedAction = new EventEmitter();
+	@Output() jobPostActionClicked = new EventEmitter();
 
 	constructor(
 		private jobPostListService: JobPostListService,
@@ -144,7 +144,7 @@ export class JobActionsComponent implements OnInit {
 	}
 
 	jobRequisitionsReceivedShowDetails(): void {
-		this.clickedAction.emit({ action: 'openModal', jobPost: this.jobPost });
+		this.jobPostActionClicked.emit({ action: 'openModal', jobPost: this.jobPost });
 	}
 
 	shareToAgency(): void {
@@ -160,7 +160,7 @@ export class JobActionsComponent implements OnInit {
 					},
 					() => {},
 					() => {
-						this.clickedAction.emit({ action: 'update' });
+						this.jobPostActionClicked.emit({ action: 'update' });
 					},
 				);
 			})
@@ -219,9 +219,9 @@ export class JobActionsComponent implements OnInit {
 				action === JOB_POST_ITEM_ACTIONS.APPROVE_JOB ||
 				action === JOB_POST_ITEM_ACTIONS.REJECT_JOB
 			) {
-				this.clickedAction.emit({ action: 'update', isReloadListOnSuccess });
+				this.jobPostActionClicked.emit({ action: 'update', isReloadListOnSuccess });
 			} else {
-				this.clickedAction.emit({ action: 'update', isReloadListOnSuccess });
+				this.jobPostActionClicked.emit({ action: 'update', isReloadListOnSuccess });
 			}
 			if (!isReloadListOnSuccess) {
 				this.init();
@@ -251,7 +251,7 @@ export class JobActionsComponent implements OnInit {
 		modalReference.result.then(
 			() => {},
 			() => {
-				this.clickedAction.emit({ action: 'update' });
+				this.jobPostActionClicked.emit({ action: 'update' });
 			},
 		);
 	}
@@ -368,7 +368,7 @@ export class JobActionsComponent implements OnInit {
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.SHARE_TO_AGENCY) {
 			this.shareToAgency();
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.REQUEST_JOB) {
-			this.clickedAction.emit({
+			this.jobPostActionClicked.emit({
 				jobPost: this.jobPost,
 				requestJob: true,
 				action: 'editJob',
@@ -384,12 +384,12 @@ export class JobActionsComponent implements OnInit {
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.CLOSE_JOB) {
 			this.openCloseJobPostModal();
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.DELETE_JOB) {
-			this.clickedAction.emit({
+			this.jobPostActionClicked.emit({
 				jobPost: this.jobPost,
 				action: 'deleteJob',
 			});
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.MODIFY_JOB) {
-			this.clickedAction.emit({
+			this.jobPostActionClicked.emit({
 				jobPost: this.jobPost,
 				requestJob: false,
 				action: 'editJob',

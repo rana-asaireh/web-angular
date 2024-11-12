@@ -255,7 +255,7 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 	}
 
 	openJobPostSubmit({ jobPost, requestJob }: EditJobPostEvent): void {
-		this.jobPostListService.openJobPostSubmit({ id: jobPost._id, requestJob });
+		this.jobPostListService.openJobPostSubmit({ jobPostId: jobPost._id, requestJob });
 	}
 
 	deleteJobPostItem(jobPostId: string): void {
@@ -309,11 +309,11 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 		}
 	}
 
-	clickedAction(result: { action: string; jobPost?: JobPost; requestJob?: boolean }): void {
+	jobPostActionClicked(result: { action: string; jobPost?: JobPost; requestJob?: boolean }): void {
 		if (result?.action === 'update') {
 			this.jobPostUpdated();
 		} else {
-			this.jobPostListService.clickedAction(result);
+			this.jobPostListService.jobPostActionClicked(result);
 		}
 	}
 

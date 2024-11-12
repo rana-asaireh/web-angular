@@ -113,12 +113,6 @@ export class JobsBudgetVacancyApprovalV2Component implements OnInit {
 		scrollTo();
 	}
 
-	resetFormData(): void {
-		this.params = {};
-		this.paginationService.pagination.page = 1;
-		this.selectAllJobs = false;
-	}
-
 	deleteJobPostItem(jobPostId: string): void {
 		this.jobPostListService.deleteJobPostItem({ jobPostId }).subscribe(() => {
 			this.loadPosts();
@@ -129,11 +123,19 @@ export class JobsBudgetVacancyApprovalV2Component implements OnInit {
 		this.loadPosts();
 	}
 
-	clickedAction({ action, jobPost, requestJob }: { action: string; jobPost?: JobPost; requestJob?: boolean }): void {
+	jobPostActionClicked({
+		action,
+		jobPost,
+		requestJob,
+	}: {
+		action: string;
+		jobPost?: JobPost;
+		requestJob?: boolean;
+	}): void {
 		if (action === 'update') {
 			this.jobPostUpdated();
 		} else {
-			this.jobPostListService.clickedAction({ action, jobPost, requestJob });
+			this.jobPostListService.jobPostActionClicked({ action, jobPost, requestJob });
 		}
 	}
 
@@ -142,6 +144,6 @@ export class JobsBudgetVacancyApprovalV2Component implements OnInit {
 	}
 
 	openJobPostSubmit({ jobPost, requestJob }: EditJobPostEvent): void {
-		this.jobPostListService.openJobPostSubmit({ id: jobPost._id, requestJob });
+		this.jobPostListService.openJobPostSubmit({ jobPostId: jobPost._id, requestJob });
 	}
 }

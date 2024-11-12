@@ -368,7 +368,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 		hiringManagers: UnitApprover[];
 	}): void {
 		const orgStructureUnits = Object.values(formData.orgStructureLevels || {});
-		this.jobPostListService.getVacancyApprovers(orgStructureUnits).subscribe(approvers => {
+		this.jobPostListService.getVacancyApprovers({ orgStructureUnits }).subscribe(approvers => {
 			const modal = this.modalService.open(UpdateRequisitionApproversModalComponent);
 			modal.componentInstance.approvers = approvers;
 			modal.result

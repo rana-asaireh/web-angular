@@ -245,6 +245,12 @@ export class JobPostListService {
 		},
 	];
 
+	jobPostActions = {
+		editJob: this.openJobPostSubmit,
+		openModal: this.openJobDetails,
+		deleteJob: this.deleteJobPostItem,
+	};
+
 	constructor(
 		private http: HttpClient,
 		private currentUserService: CurrentUserService,
@@ -534,7 +540,7 @@ export class JobPostListService {
 				(this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_REQUEST_JOB) ||
 					this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
 					jobPost?.basic_details?.hiring_managers?.some((hiringManager: JobPostHiringManager) =>
-						hiringManager?.admins?.some((admin: Admin) => admin._id === currentUserId),
+						hiringManager?.admins?.some(({ _id }: Admin) => _id === currentUserId),
 					)) &&
 				(!websiteSettings?.job_vacancy_approver_cycle_enabled ||
 					jobPost?.latest_status?.status?.name === JOB_STATUS.VACANCY_REQUESTED_APPROVED)
@@ -616,12 +622,11 @@ export class JobPostListService {
 
 		const superAdmin = this.currentUserService.isSuperAdmin();
 		const isSiteEmployer = this.currentUserService.isSiteEmployer();
-		const currentUser = this.currentUserService.getUserData()?.user;
 		const currentApprover = jobPost.job_vacancy_approvers?.find(
-			approver => !approver.status || approver.status?.status?.name === JOB_STATUS.VACANCY_REQUESTED_PENDING,
+			({ status }) => !status || status?.status?.name === JOB_STATUS.VACANCY_REQUESTED_PENDING,
 		);
-		const isCurrentUserTurn = currentApprover?.admins?.some(
-			({ _id }) => _id === currentUser._id || _id === currentUser.on_behalf?._id,
+		const isCurrentUserTurn = currentApprover?.admins?.some(({ _id }) =>
+			this.currentUserService.isCurrentUserOrOnBehalfUserExist({ targetUserId: _id }),
 		);
 
 		const canPerformAction = isCurrentUserTurn || superAdmin || isSiteEmployer;
@@ -784,7 +789,7 @@ export class JobPostListService {
 		);
 	}
 
-	getVacancyApprovers(orgStructureUnits: string[]): Observable<FinalApprovers[]> {
+	getVacancyApprovers({ orgStructureUnits }: { orgStructureUnits: string[] }): Observable<FinalApprovers[]> {
 		return this.http.get<FinalApprovers[]>(apiPaths.admin.jobPosting.getVacancyApprovers, {
 			params: {
 				org_structure_units: orgStructureUnits,
@@ -819,13 +824,13 @@ export class JobPostListService {
 		this.router.navigateByUrl(`admin/man-power-plan/details;jobPostId=${jobPostId}`);
 	}
 
-	openJobPostSubmit({ id, requestJob }: { id: string; requestJob?: boolean }): void {
-		this.router.navigate(['/admin/man-power-plan/edit-vacancy/', id], {
+	openJobPostSubmit({ jobPostId, requestJob }: { jobPostId: string; requestJob?: boolean }): void {
+		this.router.navigate(['/admin/man-power-plan/edit-vacancy/', jobPostId], {
 			queryParams: { requestJob: String(!!requestJob) },
 		});
 	}
 
-	clickedAction({
+	jobPostActionClicked({
 		action,
 		jobPost,
 		requestJob,
@@ -834,12 +839,8 @@ export class JobPostListService {
 		jobPost?: JobPostItem;
 		requestJob?: boolean;
 	}): void {
-		if (action === 'editJob' && jobPost) {
-			this.openJobPostSubmit({ id: jobPost._id, requestJob });
-		} else if (action === 'openModal' && jobPost) {
-			this.openJobDetails({ jobPostId: jobPost?._id || '' });
-		} else if (action === 'deleteJob' && jobPost) {
-			this.deleteJobPostItem({ jobPostId: jobPost?._id || '' });
+		if (jobPost) {
+			this.jobPostActions[action]({ jobPostId: jobPost._id, requestJob });
 		}
 	}
 
@@ -852,28 +853,24 @@ export class JobPostListService {
 		].includes(latestStatusName);
 
 		if (isVacancyApprovers) {
-			return (
-				jobPost.job_vacancy_approvers?.map(approver => {
-					return {
-						status: this.getStatus(approver),
-					};
-				}) || []
-			);
+			return this.mapApproversToStatusApprovers(jobPost.job_vacancy_approvers || []);
 		} else {
-			const approvers: JobPostStatusApprover[] = [];
-
-			jobPost?.basic_details?.approvers?.forEach(approver => {
-				approvers.push({ status: this.getStatus(approver) });
-			});
-			jobPost?.basic_details?.final_approvers?.forEach(approver => {
-				approvers.push({ status: this.getStatus(approver) });
-			});
-
-			return approvers;
+			return [
+				...this.mapApproversToStatusApprovers(jobPost?.basic_details?.approvers || []),
+				...this.mapApproversToStatusApprovers(jobPost?.basic_details?.final_approvers || []),
+			];
 		}
 	}
 
-	getStatus(approver: Approver | FinalApprovers): string {
+	mapApproversToStatusApprovers(approvers: FinalApprovers[] | Approver[]): JobPostStatusApprover[] {
+		return approvers.map(approver => {
+			return {
+				status: this.getJobApproverStatus(approver),
+			};
+		});
+	}
+
+	getJobApproverStatus(approver: Approver | FinalApprovers): string {
 		if (!approver.status) {
 			return '';
 		}
