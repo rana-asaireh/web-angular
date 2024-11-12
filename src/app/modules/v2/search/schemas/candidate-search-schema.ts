@@ -576,6 +576,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 	{
 		key: 'demob_date',
 		label: 'Demob Date',
+		isDateRangeSchema: true,
 		filter_inputs: [
 			{
 				config: { hideTopLabel: true },
@@ -604,6 +605,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 	{
 		key: 'registration_date',
 		label: 'Registration Date',
+		isDateRangeSchema: true,
 		filter_inputs: [
 			{
 				config: { hideTopLabel: true },

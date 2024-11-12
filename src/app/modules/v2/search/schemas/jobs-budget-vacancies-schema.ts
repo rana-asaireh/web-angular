@@ -161,6 +161,13 @@ export const getJobsBudgetVacanciesSchema = ({ canShowJobType }: { canShowJobTyp
 						fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 					},
 				},
+			] as DynamicInput[],
+		},
+		{
+			key: 'joining_date',
+			label: 'Joining Date',
+			isDateRangeSchema: true,
+			filter_inputs: [
 				{
 					config: { hideTopLabel: true },
 					key: 'joining_date_from',

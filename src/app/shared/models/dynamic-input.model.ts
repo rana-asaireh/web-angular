@@ -157,8 +157,9 @@ export interface Validations {
 	isEmail?: boolean;
 	isUnique?: boolean;
 	isFloat?: boolean;
-	max?: number;
-	min?: number;
+	// TODO:add types
+	max?: any;
+	min?: any;
 	isIn?: any;
 	isBoolean?: boolean;
 	pattern?: RegExp;
