@@ -722,14 +722,9 @@ export class JobPostListService {
 		{ websiteSettings }: { websiteSettings: WebsiteSettings },
 		{ jobPostId }: { jobPostId: string },
 	): void {
-		if (
-			websiteSettings?.show_full_job_details &&
-			this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.HIRING_MANAGER)
-		) {
-			this.openJobPostSubmit({ jobPostId });
-		} else {
-			this.ShowJobDetails({ jobPostId });
-		}
+		websiteSettings?.show_full_job_details && this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.HIRING_MANAGER)
+			? this.openJobPostSubmit({ jobPostId })
+			: this.ShowJobDetails({ jobPostId });
 	}
 
 	ShowJobDetails({ jobPostId }: { jobPostId: string }): void {
