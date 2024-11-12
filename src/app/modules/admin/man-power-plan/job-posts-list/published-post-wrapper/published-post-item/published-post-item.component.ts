@@ -93,7 +93,10 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 	}
 
 	showDetails(): void {
-		this.jobPostListService.routeToJobDetails(this.websiteSettings, this.jobPost._id);
+		this.jobPostListService.routeToJobDetails(
+			{ websiteSettings: this.websiteSettings },
+			{ jobPostId: this.jobPost._id },
+		);
 	}
 
 	getAgencies(jobPost: JobPost): string[] {

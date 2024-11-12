@@ -1,6 +1,6 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { ActivatedRoute, Router } from '@angular/router';
-import { Injectable, Input } from '@angular/core';
+import { Injectable } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { apiPaths } from '@shared/api-paths';
 import { FinalApprovers, JobPost, JobPostGETModel, JobPostsTitlesList } from '@shared/models/job-post.model';
@@ -26,8 +26,6 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 	providedIn: 'root',
 })
 export class JobPostListService {
-	@Input() jobPost!: JobPost;
-
 	allJobPostActions = [
 		{
 			key: JOB_POST_ITEM_ACTIONS.PIN,
@@ -719,18 +717,22 @@ export class JobPostListService {
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_LIST)
 		);
 	}
-	routeToJobDetails(websiteSettings: WebsiteSettings, jobPostId: string): void {
+
+	routeToJobDetails(
+		{ websiteSettings }: { websiteSettings: WebsiteSettings },
+		{ jobPostId }: { jobPostId: string },
+	): void {
 		if (
 			websiteSettings?.show_full_job_details &&
 			this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.HIRING_MANAGER)
 		) {
-			this.openJobPostSubmit(jobPostId);
+			this.openJobPostSubmit({ jobPostId });
 		} else {
-			this.jobRequisitionsSentShowDetails(jobPostId);
+			this.ShowJobDetails({ jobPostId });
 		}
 	}
 
-	jobRequisitionsSentShowDetails(jobPostId: string): void {
+	ShowJobDetails({ jobPostId }: { jobPostId: string }): void {
 		this.setPathToLocalStorage();
 		this.router.navigate([`admin/man-power-plan/details`, { jobPostId }]);
 	}
@@ -741,7 +743,7 @@ export class JobPostListService {
 		this.localStorageService.setLocalStorageItem('queryParams', JSON.stringify(queryParams));
 	}
 
-	openJobPostSubmit(jobPostId: string): void {
+	openJobPostSubmit({ jobPostId }: { jobPostId: string }): void {
 		this.setPathToLocalStorage();
 		this.router.navigate([`/admin/man-power-plan/edit-vacancy/${jobPostId}`]);
 	}
