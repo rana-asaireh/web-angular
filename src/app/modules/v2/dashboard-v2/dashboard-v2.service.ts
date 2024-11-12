@@ -722,7 +722,7 @@ export class DashboardV2Service {
 	generateJobSourcingItemsToShow(jobSourcingData: JobSourcingItem[], socialMediaSettings: SocialMediaSettings) {
 		const results: JobSourcingItem[] = [];
 		this.checkCanShowJobSourcingSection(jobSourcingData, socialMediaSettings, results);
-		return results;
+		return results.sort((a: { count: number }, b: { count: number }) => b.count - a.count);
 	}
 
 	checkCanShowJobSourcingSection(
