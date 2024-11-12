@@ -10,7 +10,6 @@ import { JOBS_TABS, JOB_STATUS } from '@shared/constants/jobs';
 import { InfoSectionCard } from '@shared/models/info-section-card.model';
 import { OrgStructureService } from 'src/app/modules/admin/org-structure/service/org-structure.service';
 import { INPUT_ACTION } from '@shared/constants/general';
-import { JobDetailsService } from '../services/job-details.service';
 
 @Component({
 	selector: 'hyr-published-post-item',
@@ -41,7 +40,6 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 	isShowPinIcon = false;
 
 	constructor(
-		private jobDetailsService: JobDetailsService,
 		private jobPostListService: JobPostListService,
 		private currentUserService: CurrentUserService,
 		private orgStructureService: OrgStructureService,
@@ -95,7 +93,7 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 	}
 
 	showDetails(): void {
-		this.jobDetailsService.routeToJobDetails(this.websiteSettings, this.jobPost._id);
+		this.jobPostListService.routeToJobDetails(this.websiteSettings, this.jobPost._id);
 	}
 
 	getAgencies(jobPost: JobPost): string[] {

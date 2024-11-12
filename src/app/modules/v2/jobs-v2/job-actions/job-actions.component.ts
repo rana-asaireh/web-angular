@@ -27,7 +27,6 @@ import { ModalComponent } from '@shared/components/modal/modal.component';
 import { JobAction, JobPost } from '@shared/models/job-post-item.model';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { ExportApplicationModalComponent } from '../../../admin/man-power-plan/job-posts-list/job-actions/generate-report-modal/export-application-modal.component';
-import { JobDetailsService } from 'src/app/modules/admin/man-power-plan/job-posts-list/published-post-wrapper/services/job-details.service';
 import { Router } from '@angular/router';
 @Component({
 	selector: 'hyr-job-actions',
@@ -50,7 +49,6 @@ export class JobActionsComponent implements OnInit {
 	@Output() clickedAction = new EventEmitter();
 
 	constructor(
-		private jobDetailsService: JobDetailsService,
 		private jobPostListService: JobPostListService,
 		private modalService: NgbModal,
 		private agencyService: AgencyService,
@@ -333,7 +331,7 @@ export class JobActionsComponent implements OnInit {
 	performAction(action: any): void {
 		// ::TODO: Convert to Object keys and values
 		if (action.key === JOB_POST_ITEM_ACTIONS.DETAILS) {
-			this.jobDetailsService.routeToJobDetails(this.websiteSettings, this.jobPost._id);
+			this.jobPostListService.routeToJobDetails(this.websiteSettings, this.jobPost._id);
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.RECEIVE_DETAILS) {
 			this.jobRequisitionsReceivedShowDetails();
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.SHARE_TO_AGENCY) {
