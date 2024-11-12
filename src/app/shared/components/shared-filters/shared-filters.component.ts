@@ -115,7 +115,7 @@ export class SharedFiltersComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
-		if (changes.filter?.currentValue) {
+		if (changes.filter) {
 			const key = this.filterKey || 'filter';
 			this.form.controls[key]?.setValue(this.filter);
 			this.filterInput.value = this.filter;
