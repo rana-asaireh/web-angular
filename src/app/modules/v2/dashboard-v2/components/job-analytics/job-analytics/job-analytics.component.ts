@@ -468,20 +468,6 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 		);
 	}
 
-	generateLastStageStatusSummary(): void {
-		this.lastStageStatusSummary = (this.allData?.last_stage_status?.stages?.last_stage_counts?.buckets || []).map(
-			({ value, order, key }: AggregationBucket & { order: number; key: string }) => {
-				const { key: bucketKey, doc_count } = value?.buckets?.[0];
-				return {
-					key,
-					doc_count,
-					order,
-					bucketKey,
-				};
-			},
-		);
-	}
-
 	handleJobStatus({ jobStatus }: { jobStatus: string }) {
 		this.jobsByCountriesAndCitiesStatus = {
 			...this.jobsByCountriesAndCitiesStatus,
@@ -1057,10 +1043,10 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 		this.modal = this.dashboardV2Service.openLastStageStatusModal(statusItem?.bucketKey);
 		this.modal.componentInstance.dashboardFilterQueryString = this.route.snapshot.queryParams;
 		this.modal.componentInstance.path = apiPaths.dashboard.exportApplicationsDetailsToExcel;
-		this.modal.componentInstance.paramInput = { searchInput: 'term' };
+		this.modal.componentInstance.paramInput = { stage: statusItem?.key, searchInput: 'term' };
 		this.modal.componentInstance.searchKey = 'term';
 		this.modal.componentInstance.pagination = this.pagination;
-		this.modal.componentInstance.defaultParams = { ...this.sectionsParams.currentHiringStatusParams };
+		this.modal.componentInstance.defaultParams = { ...this.sectionsParams.lastStageStatusParams };
 
 		this.loadLastStage({
 			params: { last_stage: statusItem?.key },

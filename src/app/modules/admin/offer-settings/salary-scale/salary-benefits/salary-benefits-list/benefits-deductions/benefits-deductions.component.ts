@@ -20,6 +20,7 @@ export class JobBenefitsDeductionSectionComponent implements OnInit {
 	benefitTypeTabs: string[] = [];
 	selectedTab = SALARY_BENEFITS_TYPES_TABS.ALL;
 	filteredBenefitsList!: Benefit[][];
+	isAllTabTypeSelected = true;
 
 	constructor(
 		private websiteSettingsService: WebsiteSettingsService,
@@ -47,6 +48,7 @@ export class JobBenefitsDeductionSectionComponent implements OnInit {
 
 	selectTab({ tab }: { tab: string }): void {
 		this.selectedTab = tab;
+		this.isAllTabTypeSelected = tab === this.SALARY_BENEFITS_TYPES_LIST.ALL;
 		this.getFilteredBenefitsList();
 	}
 
