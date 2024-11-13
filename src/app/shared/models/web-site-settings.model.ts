@@ -151,6 +151,8 @@ export interface WebsiteSettings {
 	registration_form_categories_enabled: boolean;
 	webex_settings: ActiveService;
 	switch_to_cloudflare_recaptcha: boolean;
+	show_national_security_id: boolean;
+	show_residency_id: boolean;
 	translations: WebsiteSettingsTranslationsFields;
 	job_post_visibility: string;
 	delegation_feature: boolean;
