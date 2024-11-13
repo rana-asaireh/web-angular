@@ -322,9 +322,8 @@ export class JobDetailsV2Component implements OnInit {
 		} else {
 			const urlTree = this.router.createUrlTree(['/auth'], {
 				queryParams: {
-					returnUrl: `/jobs/details/${this.jobId}`,
+					returnUrl: `/jobs/details/${this.jobId}${window.location.search}`,
 				},
-				queryParamsHandling: 'merge',
 			});
 			this.setRedirectUrlAfterRegistration();
 			this.router.navigateByUrl(urlTree.toString());
@@ -332,7 +331,7 @@ export class JobDetailsV2Component implements OnInit {
 	}
 
 	setRedirectUrlAfterRegistration(): void {
-		this.authService.setRedirectUrlAfterRegistration(window.location.pathname);
+		this.authService.setRedirectUrlAfterRegistration(`${window.location.pathname}${window.location.search}`);
 	}
 
 	openConfirmationModal(): void {
