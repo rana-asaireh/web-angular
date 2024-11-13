@@ -436,7 +436,6 @@
         "edit_role": "Update User Role",
         "view_role": "View User Role",
         "tabs": "Available Tabs",
-        "tabs_content": "Access Privileges",
         "roles_list": "Roles - List",
         "roles_create": "Roles - Create",
         "roles_update": "Roles - Update",
