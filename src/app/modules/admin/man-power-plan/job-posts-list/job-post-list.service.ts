@@ -7,6 +7,7 @@ import {
 	FinalApprovers,
 	JobPost,
 	JobPostAction,
+	JobPostActionClickedEvent,
 	JobPostGETModel,
 	JobPostStatusApprover,
 	JobPostsTitlesList,
@@ -246,9 +247,9 @@ export class JobPostListService {
 	];
 
 	jobPostActions = {
-		editJob: this.openJobPostSubmit,
-		openModal: this.openJobDetails,
-		deleteJob: this.deleteJobPostItem,
+		editJob: (event: JobPostActionClickedEvent) => this.openJobPostSubmit(event),
+		openModal: (event: JobPostActionClickedEvent) => this.openJobDetails(event),
+		deleteJob: (event: JobPostActionClickedEvent) => this.deleteJobPostItem(event),
 	};
 
 	constructor(
