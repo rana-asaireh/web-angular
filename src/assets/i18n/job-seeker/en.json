@@ -347,6 +347,7 @@
         "add_new_button_popover_content": "You can Add New {{name}} When You Fill All Required Fields",
         "summary_update_success": "Summary updated successfully",
         "company_hint": "Must only contain alphabetical characters and numbers",  
-        "social_media":"Social Media"
+        "social_media":"Social Media",
+        "years_of_experience_hint": "Calculated automatically based on your work experience"
     }
 }
