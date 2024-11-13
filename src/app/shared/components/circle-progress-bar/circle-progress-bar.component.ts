@@ -9,6 +9,7 @@ export class CircleProgressBarComponent implements AfterViewInit {
 	@Input() size: 'sm' | 'md' | 'lg' = 'md';
 	@Input() value = 0;
 	@Input() color = '';
+	@Input() textColor = '';
 	@ViewChild('canvas', { read: ElementRef }) canvas!: ElementRef;
 	sizeRadius = {
 		sm: 35,

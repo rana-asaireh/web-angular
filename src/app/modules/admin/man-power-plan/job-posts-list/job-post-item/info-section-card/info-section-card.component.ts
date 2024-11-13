@@ -19,8 +19,6 @@ export class InfoSectionCardComponent implements OnInit {
 		isCenter: true,
 	};
 
-	constructor() {}
-
 	ngOnInit(): void {
 		this.cardInfoSchema = {
 			valueColor: 'text-dark',

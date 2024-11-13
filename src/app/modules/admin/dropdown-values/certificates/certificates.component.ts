@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { apiPaths } from '@shared/api-paths';
 
 @Component({
@@ -6,10 +6,6 @@ import { apiPaths } from '@shared/api-paths';
 	templateUrl: './certificates.component.html',
 	styleUrls: ['./certificates.component.scss'],
 })
-export class CertificatesComponent implements OnInit {
+export class CertificatesComponent {
 	apiPathsObject = apiPaths.admin.dropdownValues.certificates;
-
-	constructor() {}
-
-	ngOnInit(): void {}
 }

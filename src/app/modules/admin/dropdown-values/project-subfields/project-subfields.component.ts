@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { DROPDOWN_VALUES } from '@shared/constants/inputs';
 
 @Component({
@@ -6,10 +6,6 @@ import { DROPDOWN_VALUES } from '@shared/constants/inputs';
 	templateUrl: './project-subfields.component.html',
 	styleUrls: ['./project-subfields.component.scss'],
 })
-export class ProjectSubfieldsComponent implements OnInit {
+export class ProjectSubfieldsComponent {
 	dropdownValues = DROPDOWN_VALUES;
-
-	constructor() {}
-
-	ngOnInit(): void {}
 }

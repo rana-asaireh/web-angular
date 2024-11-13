@@ -9,6 +9,4 @@ export class FadeCardWrapperComponent {
 	@ContentChild('bodyTemplate') bodyTemplateRef!: TemplateRef<any>;
 	@Input() withPadding = true;
 	@Input() withH100 = false;
-
-	constructor() {}
 }

@@ -71,6 +71,7 @@ export interface StatusHistory {
 	by: Admin;
 	at: Date;
 	reason?: string;
+	on_behalf?: Admin;
 }
 
 export interface JobAction {

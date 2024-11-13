@@ -1,0 +1,15 @@
+import { Injectable } from '@angular/core';
+import { CanActivate, UrlTree } from '@angular/router';
+import { Observable } from 'rxjs';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+
+@Injectable({
+	providedIn: 'root',
+})
+export class DelegationFeatureGuard implements CanActivate {
+	constructor(private websiteSettingsService: WebsiteSettingsService) {}
+
+	canActivate(): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
+		return this.websiteSettingsService.getWebsiteSettings()?.delegation_feature;
+	}
+}

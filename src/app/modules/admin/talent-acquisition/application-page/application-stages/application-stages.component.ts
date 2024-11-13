@@ -12,7 +12,6 @@ export class ApplicationStagesComponent implements OnChanges {
 	@Input() stages: Stage[] = [];
 	@Output() stageToViewChange = new EventEmitter();
 	currentActiveStageIndex = -1;
-	constructor() {}
 
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes?.stages?.currentValue) {

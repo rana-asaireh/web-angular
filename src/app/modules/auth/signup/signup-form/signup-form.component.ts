@@ -212,6 +212,7 @@ export class SignupFormComponent implements OnInit, AfterViewInit, OnDestroy {
 		this.recaptchaService.executeRecaptcha({ action: 'SIGNUP' }).then(({ token }) => {
 			const signupData = this.form.getRawValue();
 			signupData.token = token;
+			signupData.redirect_after_registration = this.authService.getRedirectUrlAfterRegistration();
 			this.submitSignup(signupData);
 		});
 	};

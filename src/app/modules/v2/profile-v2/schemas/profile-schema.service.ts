@@ -29,12 +29,13 @@ export class ProfileSchemaService {
 	getProfileSchema(
 		data: { isHiringProcessProfile: boolean; profileData?: Profile } = { isHiringProcessProfile: false },
 	): Schema[] {
-		const websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		const { default_currency_obj, enable_automatic_years_of_experience_calculation } =
+			this.websiteSettingsService.getWebsiteSettings() || {};
 		const canSeeConvertedCurrency =
 			this.currentUserService.getUserType() !== USER_TYPES.JOB_SEEKER &&
 			data.profileData?.expected_monthly_salary_to_sys_currency &&
 			data.profileData?.preferred_currency &&
-			data.profileData?.preferred_currency.abbreviation !== websiteSettings?.default_currency_obj?.abbreviation;
+			data.profileData?.preferred_currency.abbreviation !== default_currency_obj?.abbreviation;
 		const summaryFields: DynamicInput[] = [
 			{
 				key: 'summary',
@@ -92,22 +93,26 @@ export class ProfileSchemaService {
 						dropdown_values_key: DROPDOWN_VALUES.FUNCTIONAL_AREAS,
 						formatterKey: 'text',
 					},
-					...(!websiteSettings.enable_automatic_years_of_experience_calculation
-						? [
-								{
-									key: 'years_of_experience',
-									value: '',
-									label: 'job_seeker.year_of_experience',
-									type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-									validations: {
-										exists: true,
-										min: 0,
-										isFloat: true,
-									},
-									formatterKey: 'text',
-								},
-						  ]
-						: []),
+
+					{
+						key: 'years_of_experience',
+						value: '',
+						label: 'job_seeker.year_of_experience',
+						type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+						validations: {
+							exists: true,
+							min: 0,
+							isFloat: true,
+						},
+						formatterKey: 'text',
+						config: {
+							isReadOnly: enable_automatic_years_of_experience_calculation,
+							...(enable_automatic_years_of_experience_calculation && {
+								custom_hint: 'job_seeker.years_of_experience_hint',
+							}),
+						},
+					},
+
 					{
 						key: 'job_by_title',
 						value: '',
@@ -195,7 +200,7 @@ export class ProfileSchemaService {
 									{
 										key: 'expected_monthly_salary_to_sys_currency',
 										value: '',
-										subLabel: websiteSettings?.default_currency_obj?.abbreviation,
+										subLabel: default_currency_obj?.abbreviation,
 										type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 										config: { isConvertedCurrency: true },
 										label: 'job_seeker.expected_monthly_salary',
@@ -692,7 +697,7 @@ export class ProfileSchemaService {
 						{ fields: ['sector'], formatterKey: 'text' },
 						{
 							fields: ['country', 'city'],
-							separator: 'others.comma_v3',
+							separator: 'others.comma_v4',
 							withSpacing: 'mr-1',
 							formatterKey: 'text',
 						},
@@ -885,7 +890,7 @@ export class ProfileSchemaService {
 						{ fields: ['field_of_study'], formatterKey: 'text' },
 						{
 							fields: ['city', 'country'],
-							separator: 'others.comma_v3',
+							separator: 'others.comma_v4',
 							withSpacing: 'mr-1',
 							formatterKey: 'text',
 						},

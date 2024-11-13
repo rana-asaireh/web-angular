@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { apiPaths } from '@shared/api-paths';
 
 @Component({
@@ -6,10 +6,6 @@ import { apiPaths } from '@shared/api-paths';
 	templateUrl: './job-types.component.html',
 	styleUrls: ['./job-types.component.scss'],
 })
-export class JobTypesComponent implements OnInit {
+export class JobTypesComponent {
 	apiPathsObject = apiPaths.admin.dropdownValues.jobTypes;
-
-	constructor() {}
-
-	ngOnInit(): void {}
 }

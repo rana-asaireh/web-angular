@@ -14,6 +14,7 @@ import { jobsPublishedSchema } from '@v2/search/schemas/jobs-published-schema';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { scrollTo } from '@shared/utilities/scroll-to';
+import { UsersService } from 'src/app/modules/admin/users/services/users.service';
 
 @Component({
 	selector: 'hyr-published-post-wrapper-v2',
@@ -40,15 +41,17 @@ export class PublishedPostWrapperV2Component implements OnInit {
 		public paginationService: PaginationService,
 		public filtersV2Service: FiltersV2Service,
 		private websiteSettingsService: WebsiteSettingsService,
+		private usersService: UsersService,
 	) {}
 
 	ngOnInit(): void {
-		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
-
-		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
-			this.paginationService.pagination.page = +(params.get('page') || '1');
-			this.searchInputValue = params.get(JOB_POST_GENERAL.TERM) || '';
-			this.loadPublishedPosts();
+		this.usersService.loginCheck().subscribe(() => {
+			this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+			this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
+				this.paginationService.pagination.page = +(params.get('page') || '1');
+				this.searchInputValue = params.get(JOB_POST_GENERAL.TERM) || '';
+				this.loadPublishedPosts();
+			});
 		});
 	}
 

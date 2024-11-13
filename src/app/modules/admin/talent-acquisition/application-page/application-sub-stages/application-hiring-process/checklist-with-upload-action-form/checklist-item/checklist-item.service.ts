@@ -113,12 +113,12 @@ export class ChecklistItemService {
 			if (this.currentUserService.hasFixedRole(FIXED_ROLES.officer.key)) {
 				return (
 					(item?.incharge?.includes(IN_CHARGE.OFFICER) &&
-						!!item?.incharge_officers?.some(
-							officer => officer._id === this.currentUserService.getUserData().user._id,
+						!!item?.incharge_officers?.some(({ _id }) =>
+							this.currentUserService.isCurrentUserOrOnBehalfUserExist({ targetUserId: _id }),
 						)) ||
 					(item?.current_approver?.approvers?.includes(IN_CHARGE.OFFICER) &&
-						!!item?.current_approver?.officer_approvers?.some(
-							officer => officer._id === this.currentUserService.getUserData().user._id,
+						!!item?.current_approver?.officer_approvers?.some(({ _id }) =>
+							this.currentUserService.isCurrentUserOrOnBehalfUserExist({ targetUserId: _id }),
 						))
 				);
 			}

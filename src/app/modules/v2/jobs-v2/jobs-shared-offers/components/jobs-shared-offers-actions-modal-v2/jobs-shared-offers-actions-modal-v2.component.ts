@@ -40,7 +40,7 @@ export class JobsSharedOffersActionsModalV2Component implements OnInit {
 		[SHARED_OFFERS_ACTIONS.VIEW_EVALUATION_FORM]: () => this.viewEvaluationForms(this.jobApplication._id),
 		[SHARED_OFFERS_ACTIONS.VIEW_UPLOADED_DOCUMENTS]: () => this.viewUploadedDocuments(),
 		[SHARED_OFFERS_ACTIONS.ACCEPT]: () => this.openAcceptOfferModal.emit(),
-		[SHARED_OFFERS_ACTIONS.REJECT]: () => this.openAcceptOfferModal.emit(),
+		[SHARED_OFFERS_ACTIONS.REJECT]: () => this.openRejectModal.emit(),
 		[SHARED_OFFERS_ACTIONS.TEAM_FEEDS]: () =>
 			this.talentAcquisitionService.openTeamFeedsModal(this.jobApplication._id),
 	};

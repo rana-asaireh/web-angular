@@ -2,7 +2,7 @@ import { Employer } from './employer.model';
 import { Role } from './user.model';
 
 export interface Admin {
-	roles: string[] | Role[];
+	roles: Role[];
 	deleted: boolean;
 	type: string;
 	_id: string;

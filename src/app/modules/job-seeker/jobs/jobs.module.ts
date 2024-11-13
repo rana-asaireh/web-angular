@@ -24,6 +24,7 @@ import { MyJobAssessmentStageComponent } from './my-jobs/my-job-assessment-stage
 import { ManPowerPlanModule } from '../../admin/man-power-plan/man-power-plan.module';
 import { JobDetailsV2Component } from '@v2/jobs-v2/job-details-v2/job-details-v2.component';
 import { ApplicantActionsModule } from '@v2/applicant-v2/applicant-actions/applicant-actions.module';
+import { PublicJobListItemComponent } from './public-job-list-item/public-job-list-item.component';
 
 @NgModule({
 	declarations: [
@@ -42,8 +43,15 @@ import { ApplicantActionsModule } from '@v2/applicant-v2/applicant-actions/appli
 		JobQuestionnaireModalComponent,
 		MyJobAssessmentStageComponent,
 		JobDetailsV2Component,
+		PublicJobListItemComponent,
 	],
-	exports: [JobListItemComponent, MyJobItemComponent, MyJobsStatisticsComponent, JobDetailsComponent],
+	exports: [
+		JobListItemComponent,
+		MyJobItemComponent,
+		MyJobsStatisticsComponent,
+		JobDetailsComponent,
+		PublicJobListItemComponent,
+	],
 	imports: [
 		CommonModule,
 		JobsRoutingModule,
