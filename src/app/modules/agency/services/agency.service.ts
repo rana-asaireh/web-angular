@@ -41,6 +41,8 @@ import { TalentAcquisitionService } from '../../admin/talent-acquisition/service
 export class AgencyService {
 	optionsList: any[] = [];
 	websiteSettings!: WebsiteSettings;
+	statisticsSubject: Subject<void> = new Subject<void>();
+
 	constructor(
 		private http: HttpClient,
 		private modalService: NgbModal,
@@ -342,6 +344,12 @@ export class AgencyService {
 								this.toastService.show(
 									this.translateService.instant(
 										'agency.bulk_upload_completed_successfully_check_your_email_for_detailed_report',
+									),
+									{ classname: 'bg-success text-light' },
+								);
+								this.toastService.show(
+									this.translateService.instant(
+										'agency.please_note_that_it_may_take_a_few_moments_for_the_candidate_data_and_the_total_number_of_uploaded_profiles',
 									),
 									{ classname: 'bg-success text-light' },
 								);

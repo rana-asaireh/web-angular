@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { FormArray, FormGroup } from '@angular/forms';
 import { RegistrationFormStep } from '@shared/models/registration-form.model';
 
@@ -7,7 +7,7 @@ import { RegistrationFormStep } from '@shared/models/registration-form.model';
 	templateUrl: './form-builder-steps-container.component.html',
 	styleUrls: ['./form-builder-steps-container.component.scss'],
 })
-export class FormBuilderStepsContainerComponent implements OnInit {
+export class FormBuilderStepsContainerComponent {
 	@Input() formSteps: RegistrationFormStep[] = [];
 	@Input() formSectionArray!: FormArray;
 	@Input() mainRegistrationFormGroup: FormGroup = new FormGroup({});
@@ -22,8 +22,4 @@ export class FormBuilderStepsContainerComponent implements OnInit {
 	@Output() moveDownSectionClicked = new EventEmitter<any>();
 	@Output() sectionUpdated = new EventEmitter<any>();
 	@Output() dragStarted = new EventEmitter<any>();
-
-	constructor() {}
-
-	ngOnInit(): void {}
 }

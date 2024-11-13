@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { CompensationAndBenefitItem } from '@shared/models/internal-database.model';
 
 @Component({
@@ -6,13 +6,9 @@ import { CompensationAndBenefitItem } from '@shared/models/internal-database.mod
 	templateUrl: './compensation-and-benefit-card.component.html',
 	styleUrls: ['./compensation-and-benefit-card.component.scss'],
 })
-export class CompensationAndBenefitCardComponent implements OnInit {
+export class CompensationAndBenefitCardComponent {
 	@Input() compensationAndBenefitItem!: CompensationAndBenefitItem;
 	@Input() isEditMode = false;
 	@Output() edit = new EventEmitter<any>();
 	@Output() delete = new EventEmitter<any>();
-
-	constructor() {}
-
-	ngOnInit(): void {}
 }

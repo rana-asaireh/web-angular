@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { DEFAULT_USER_LOGO_CLASS } from '@shared/constants/users';
 
 @Component({
@@ -6,11 +6,7 @@ import { DEFAULT_USER_LOGO_CLASS } from '@shared/constants/users';
 	templateUrl: './rating-review.component.html',
 	styleUrls: ['./rating-review.component.scss'],
 })
-export class RatingReviewComponent implements OnInit {
+export class RatingReviewComponent {
 	@Input() profileFields: any;
 	DEFAULT_USER_LOGO_CLASS = DEFAULT_USER_LOGO_CLASS;
-
-	constructor() {}
-
-	ngOnInit(): void {}
 }

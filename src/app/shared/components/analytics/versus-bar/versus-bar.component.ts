@@ -17,7 +17,6 @@ export class VersusBarComponent implements OnChanges {
 	};
 	rational = 0;
 
-	constructor() {}
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes?.chartProperties?.currentValue) {
 			this.rational = this.getRational();

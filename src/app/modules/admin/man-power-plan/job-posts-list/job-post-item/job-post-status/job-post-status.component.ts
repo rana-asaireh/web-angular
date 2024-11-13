@@ -14,7 +14,6 @@ export class JobPostStatusComponent implements OnInit, OnChanges {
 	@Input() alignment: 'justify-content-start' | 'justify-content-end' = 'justify-content-end';
 	@Input() showStepper = true;
 	approvers: any[] = [];
-	constructor() {}
 
 	ngOnInit(): void {
 		this.initApproverArr();

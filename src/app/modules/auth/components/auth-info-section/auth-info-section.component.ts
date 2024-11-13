@@ -7,6 +7,4 @@ import { Component, ContentChild, TemplateRef } from '@angular/core';
 })
 export class AuthInfoSectionComponent {
 	@ContentChild('infoSectionTemplate') itemTemplateRef!: TemplateRef<any>;
-
-	constructor() {}
 }

@@ -191,7 +191,9 @@
         "view_and_apply_v2": "عرض و تقديم",
         "job_posted_on": "تم نشر الوظيفة في",
         "posted_on":"نشرت في",
+        "posted_on_v1":"نشرت في:",
         "closes_on": "يغلق في",
+        "closes_on_v1": "يغلق في:",
         "apply_now": "قدم الآن",
         "job_details": "تفاصيل الوظيفة",
         "job_description": "الوصف الوظيفي",
@@ -305,6 +307,7 @@
         "candidate_details":"تفاصيل المرشح",
         "create_tags":"انشاء #العلامات",
         "applied_on":"قدم في",
+        "applied_on_v1":"قدم في:",
         "accept":"قبول",
         "reject":"رفض",
         "you_have_no_scheduled_assessments_yet": "ليس لديك أي تقييمات مجدولة حتى الآن ",
@@ -350,6 +353,7 @@
         "rejected_this_interview_v1": "تم رفض هذه المقابلة من قبل {{name}}",
         "accepted_interview_v1": "المقابلة مقبولة",
         "rejected_interview_v1": "المقابلة مرفوضة",
-        "social_media":"وسائل التواصل الاجتماعي"
+        "social_media":"وسائل التواصل الاجتماعي",
+        "years_of_experience_hint": "يتم احتسابه تلقائيًا بناءً على خبرتك العملية"
     }
 }

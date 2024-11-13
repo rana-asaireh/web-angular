@@ -10,7 +10,6 @@ export class StepperComponent implements AfterViewInit {
 	@ContentChild('itemTemplate') itemTemplateRef!: TemplateRef<ElementRef>;
 	leftDisabled = true;
 	rightDisabled = true;
-	constructor() {}
 
 	ngAfterViewInit() {
 		/* Note: If the passed data is fetched or need sometime to be available

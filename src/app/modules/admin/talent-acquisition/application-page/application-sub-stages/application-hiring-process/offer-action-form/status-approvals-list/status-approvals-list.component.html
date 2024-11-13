@@ -5,7 +5,7 @@
 		*ngFor="let approver of activeOffer?.approvers; index as i; let last = last"
 	>
 		<div>
-			<h6 class="mb-1 fs-15">{{ approver.approver | joinArray: 'full_name':('others.comma_v3' | translate) }}</h6>
+			<h6 class="mb-1 fs-15">{{ approver.approver | joinArray: 'full_name':('others.comma_v4' | translate) }}</h6>
 
 			<span class="fs-14">
 				<hyr-date [date]="approver.shared_at"></hyr-date>

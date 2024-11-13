@@ -3,6 +3,4 @@ import { Injectable } from '@angular/core';
 @Injectable({
 	providedIn: 'root',
 })
-export class MockDataService {
-	constructor() {}
-}
+export class MockDataService {}

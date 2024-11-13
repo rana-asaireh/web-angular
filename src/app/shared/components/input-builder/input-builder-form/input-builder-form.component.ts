@@ -406,21 +406,6 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		});
 	}
 
-	minValueChanges(event: any): void {
-		this.min.value = event.control.value;
-		this.min.validation = { max: this.max.value };
-		this.max.validation = {
-			min: this.min.value,
-		};
-	}
-
-	maxValueChanges(event: any): void {
-		this.max.value = event.control.value;
-		this.max.validation = {
-			min: this.min.value,
-		};
-		this.min.validation = { max: this.max.value };
-	}
 	ngOnChanges(simpleChanges: SimpleChanges): void {
 		if (simpleChanges?.additionalInputOptions?.currentValue) {
 			this.additionalInputOptions.forEach((additionalOption, index) => {
