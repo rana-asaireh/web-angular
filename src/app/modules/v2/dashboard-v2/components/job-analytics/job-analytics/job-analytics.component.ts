@@ -11,7 +11,7 @@ import { DASHBOARD_JOB_STATUS } from '@shared/constants/jobs';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { getPaginationInitials } from '@shared/constants/general';
 import { objectWithoutNullableDataV2 } from '@shared/utilities/object';
-import { ElasticResponse } from '@shared/models/elastic.model';
+import { AggregationBucket, ElasticResponse } from '@shared/models/elastic.model';
 import { yearMonthDay } from '@shared/utilities/dates';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { STAGE_ORDER } from '@shared/constants/stages';
@@ -32,7 +32,7 @@ import { PaginationService } from '@shared/components/hyr-ui/components/paginati
 import { UsersList } from '@shared/models/user.model';
 import { Subject, Subscription } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
-import { FilterPayload } from '@shared/models/dashboard-data.model';
+import { FilterPayload, LastStageJobsResponse } from '@shared/models/dashboard-data.model';
 
 @Component({
 	selector: 'hyr-job-analytics',
@@ -56,7 +56,7 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 		class: string;
 	}[];
 	dropdownYears = ['vacancyAnalysisYear', 'applicationStatsYearFilter', 'jobsByCountriesAndCitiesYearFilter'];
-	dropdownStageTemplates = ['recruitmentFunnelStageTemplate', 'hiringStatusStageTemplate'];
+	dropdownStageTemplates = ['recruitmentFunnelStageTemplate', 'hiringStatusStageTemplate', 'lastStageStatusTemplate'];
 	selectedRecruiters: { [key: string]: SelectedFilterTag } = {};
 	selectedJobs: { [key: string]: SelectedFilterTag } = {};
 	selectedRecruitersTags: SelectedFilterTag[] = [];
@@ -244,6 +244,15 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 			classes: 'h-md',
 		},
 	};
+	lastStageStatusTemplate: DynamicInput = {
+		key: 'last_stage_status_template',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		label: '',
+		config: {
+			hideTopLabel: true,
+			classes: 'h-md',
+		},
+	};
 	dashboardSchema: FiltersSchema[] = [];
 	offCanvasSchema: OffcanvasWrapper = {
 		title: 'dashboard.side_filter',
@@ -264,12 +273,18 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 		currentHiringStatusParams: {},
 		funnelAnalytics: {},
 		recruitmentConversions: {},
+		lastStageStatusParams: {},
 	};
 	isFilterLoaded = false;
 	allDataSubscription: Subscription | undefined;
 	userPermissions: { [key: string]: boolean } = {};
 	ADMIN_ROLES = ADMIN_ROLES;
 	unitsChildernFormGroup = new FormGroup({});
+	lastStageStatusSummary: { key: string; doc_count: number; order: number; bucketKey: string }[] = [];
+	lastStageStatusClasses = {
+		[STAGE_ORDER.SUCCESSFUL]: 'bg-success-100 text-success',
+		[STAGE_ORDER.UNSUCCESSFUL]: 'bg-danger-100 text-danger',
+	};
 
 	constructor(
 		private dashboardV2Service: DashboardV2Service,
@@ -417,12 +432,26 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 					return { name: item._id, percentage: (item.count / this.allData.search.total_searches).toFixed(2) };
 				});
 
+				this.generateLastStageStatusSummary();
 				this.paginationService.setPagination(
 					this.paginationService.pagination.page,
 					this.allData.latest_activities?.totalDocs,
 					this.allData.latest_activities?.limit,
 				);
 			});
+	}
+	generateLastStageStatusSummary(): void {
+		this.lastStageStatusSummary = (this.allData?.last_stage_status?.stages?.last_stage_counts?.buckets || []).map(
+			({ value, order, key }: AggregationBucket & { order: number; key: string }) => {
+				const { key: bucketKey, doc_count } = value?.buckets?.[0];
+				return {
+					key,
+					doc_count,
+					order,
+					bucketKey,
+				};
+			},
+		);
 	}
 
 	handleJobStatus({ jobStatus }: { jobStatus: string }) {
@@ -916,6 +945,7 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 			custom_to,
 			hiring_status_stage_template,
 			funnel_analytics_stage_template,
+			last_stage_status_template,
 		} = this.formGroup.getRawValue();
 		const customFrom = yearMonthDay(custom_from);
 		const customTo = yearMonthDay(custom_to);
@@ -948,6 +978,9 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 			},
 			funnelAnalytics: {
 				...(funnel_analytics_stage_template && { funnel_analytics_stage_template }),
+			},
+			lastStageStatusParams: {
+				...(last_stage_status_template && { last_stage_status_template }),
 			},
 			recruitmentConversions: {
 				job_posts: Object.keys(this.selectedJobs),
@@ -990,6 +1023,70 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 			this.orgStructureLevelSchemas[index]?.answer?.length &&
 			!this.orgStructureLevelSchemas[index + 1]?.answer?.length
 		);
+	}
+
+	openLastStageStatusDetailsModal(statusItem: { bucketKey: string; key: string }): void {
+		this.modal = this.dashboardV2Service.openLastStageStatusModal(statusItem?.bucketKey);
+		this.modal.componentInstance.dashboardFilterQueryString = this.route.snapshot.queryParams;
+		this.modal.componentInstance.path = apiPaths.dashboard.exportJobPostsDetailsToExcel;
+		this.modal.componentInstance.paramInput = { searchInput: 'term' };
+		this.modal.componentInstance.searchKey = 'term';
+		this.modal.componentInstance.pagination = this.pagination;
+		this.modal.componentInstance.defaultParams = {
+			last_stage: statusItem?.key,
+			...this.sectionsParams.lastStageStatusParams,
+		};
+
+		this.loadLastStage({
+			params: { last_stage: statusItem?.key },
+		});
+
+		this.modal.componentInstance.pageChanged.subscribe(({ page = 1, term = '' }: FilterPayload) => {
+			this.loadLastStage({
+				params: { last_stage: statusItem?.key, page, term },
+			});
+		});
+		this.modal.componentInstance.searchButtonClicked.subscribe(({ term }: FilterPayload) => {
+			this.loadLastStage({
+				params: { last_stage: statusItem?.key, page: 1, term },
+			});
+		});
+	}
+
+	loadLastStage({
+		params,
+	}: {
+		params: {
+			page?: number;
+			term?: string;
+			last_stage?: string;
+		};
+	}): void {
+		this.modal.componentInstance.loading = true;
+		this.dashboardV2Service
+			.getLastStageJobs({
+				...objectWithoutNullableDataV2({
+					...params,
+					...this.sectionsParams.lastStageStatusParams,
+				}),
+				...this.route.snapshot.queryParams,
+			})
+			.subscribe(
+				(lastStageJobsResponse: LastStageJobsResponse) => {
+					if (this.modal) {
+						const { totalDocs, limit } = lastStageJobsResponse;
+						this.modal.componentInstance.rows = this.dashboardV2Service.mapLastStageDetailsToDashboardColumns(
+							lastStageJobsResponse,
+						);
+						this.paginationService.setPagination(this.paginationService.pagination.page, totalDocs, limit);
+						this.modal.componentInstance.pagination = this.paginationService.pagination;
+						this.modal.componentInstance.loading = false;
+					}
+				},
+				() => {
+					this.modal.componentInstance.loading = false;
+				},
+			);
 	}
 
 	ngOnDestroy() {

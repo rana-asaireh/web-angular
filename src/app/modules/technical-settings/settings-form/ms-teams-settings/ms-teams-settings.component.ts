@@ -45,13 +45,21 @@ export class MsTeamsSettingsComponent implements OnChanges {
 		},
 	};
 
+	msTeamsAuthority: DynamicInput = {
+		key: 'msteams_authority',
+		label: 'technical_settings.microsoft_teams.authority',
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+	};
+
 	msTeamsEnabledChanged(value: boolean): void {
 		if (value) {
 			this.formGroup.get(this.msTeamsApiLink.key)?.enable();
 			this.formGroup.get(this.msTeamsClientId.key)?.enable();
+			this.formGroup.get(this.msTeamsAuthority.key)?.enable();
 		} else {
 			this.formGroup.get(this.msTeamsApiLink.key)?.disable();
 			this.formGroup.get(this.msTeamsClientId.key)?.disable();
+			this.formGroup.get(this.msTeamsAuthority.key)?.disable();
 		}
 	}
 
