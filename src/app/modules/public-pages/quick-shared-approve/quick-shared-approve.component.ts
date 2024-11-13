@@ -22,7 +22,7 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { Stage } from '@shared/models/stages.model';
 import { capitalizeSentences } from '@shared/utilities/string';
-import { OFFER_INVITATION_STATUS } from '@shared/constants/general';
+import { OFFER_INVITATION_STATUS, SHARED_ITEM_STATUS } from '@shared/constants/general';
 @Component({
 	selector: 'hyr-quick-shared-approve',
 	templateUrl: './quick-shared-approve.component.html',
@@ -71,6 +71,9 @@ export class QuickSharedApproveComponent implements OnInit {
 	currentStageName!: string;
 	showJustLastOrgUnit = true;
 	isLoading = true;
+	SHARED_ITEM_STATUS = SHARED_ITEM_STATUS;
+	firstTimeCandidateOfferActionTakenStatus = this.SHARED_ITEM_STATUS.WAITING;
+
 	constructor(
 		private jobPostListService: JobPostListService,
 		private route: ActivatedRoute,
@@ -112,47 +115,48 @@ export class QuickSharedApproveComponent implements OnInit {
 			);
 	}
 
-setupPageData(id: string): void {
-		this.applicationDetailService.getSharedActionDetails(id).subscribe((data: PublicAction) => {
-			if (data) {
-				if (
-					data.action === this.PUBLIC_PAGE_ACTIONS.APPROVER_OFFER_ACTION &&
-					data.offer?.stage !== data.job_application?.current_stage?.stage?._id
-				) {
-					this.invalidStage = true;
-				} else {
-					if (data?.job_application && data.action !== this.PUBLIC_PAGE_ACTIONS.JOB_REQUISITION_ACTION) {
-						this.application = data.job_application;
-						this.jobSeeker = data?.job_application?.jobseeker;
-						this.jobPost = data?.job_application?.job_post;
-						this.interviews = data.interviews;
-						this.documents = data.documents;
-						this.offerStage = this.application?.job_post.stages_clone?.find((stage: Stage) => {
-							return stage._id === this.application?.current_stage.stage._id;
-						});
-					} else if (data?.job_post) {
-						this.jobPost = data.job_post;
-					}
-					if (data?.interview) {
-						this.interview = data?.interview;
-					} else if (data?.interview_slot) {
-						this.interviewSlot = data?.interview_slot;
-					}
-					if (data?.action_status) {
-						this.actionStatus = data.action_status;
-					}
+	setupPageData(id: string): void {
+		this.applicationDetailService.getSharedActionDetails(id).subscribe(
+			(data: PublicAction) => {
+				if (data) {
+					if (
+						data.action === this.PUBLIC_PAGE_ACTIONS.APPROVER_OFFER_ACTION &&
+						data.offer?.stage !== data.job_application?.current_stage?.stage?._id
+					) {
+						this.invalidStage = true;
+					} else {
+						if (data?.job_application && data.action !== this.PUBLIC_PAGE_ACTIONS.JOB_REQUISITION_ACTION) {
+							this.application = data.job_application;
+							this.jobSeeker = data?.job_application?.jobseeker;
+							this.jobPost = data?.job_application?.job_post;
+							this.interviews = data.interviews;
+							this.documents = data.documents;
+							this.offerStage = this.application?.job_post.stages_clone?.find((stage: Stage) => {
+								return stage._id === this.application?.current_stage.stage._id;
+							});
+						} else if (data?.job_post) {
+							this.jobPost = data.job_post;
+						}
+						if (data?.interview) {
+							this.interview = data?.interview;
+						} else if (data?.interview_slot) {
+							this.interviewSlot = data?.interview_slot;
+						}
+						if (data?.action_status) {
+							this.actionStatus = data.action_status;
+						}
 
-					this.offer = data?.offer;
-					this.approver = data?.approver;
-					this.actionType = data?.action;
-					this.showPublicAction = !!!data.action_status;
-					this.currentStageName = this.getCurrentStageName();
+						this.offer = data?.offer;
+						this.approver = data?.approver;
+						this.actionType = data?.action;
+						this.showPublicAction = !!!data.action_status;
+						this.currentStageName = this.getCurrentStageName();
+					}
+					this.isLoading = false;
 				}
+			},
+			() => {
 				this.isLoading = false;
-			}
-		},
-		() => {
-	      	this.isLoading = false;
 			},
 		);
 	}
@@ -401,6 +405,7 @@ setupPageData(id: string): void {
 						},
 					);
 					this.setupPageData(this.actionToken);
+					this.firstTimeCandidateOfferActionTakenStatus = this.SHARED_ITEM_STATUS.ACCEPTED;
 				},
 				_ => {
 					this.isActionButtonDisabled = false;
@@ -426,6 +431,7 @@ setupPageData(id: string): void {
 					},
 				);
 				this.setupPageData(this.actionToken);
+				this.firstTimeCandidateOfferActionTakenStatus = this.SHARED_ITEM_STATUS.REJECTED;
 			});
 	}
 	performJobRequisitionAction(action: boolean, data: { comment: string } = { comment: '' }): void {

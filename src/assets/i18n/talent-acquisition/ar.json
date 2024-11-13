@@ -661,6 +661,8 @@
         "stage_name_generated_offer_date":  "تاريخ إنشاء {{stageName}}",
         "interview_shared_with_approvers": "تم مشاركة المقابلة بنجاح!",
         "your_feedback_already_submitted": "شكرا لتقديم ردك",
+        "candidate_accepted_offer_message":"شكرًا لك على القرار الذي اتخذته للانضمام إلينا، سيتواصل معك فريق التوظيف لدينا لاتخاذ المزيد من الإجراءات",
+        "candidate_rejected_offer_message":"نأسف لسماع أنك قررت رفض العرض",
         "you_cant_submit_feedback_now": "لا يمكنك الرد الان",
         "approved_by": "تمت الموافقة من",
         "can_approve": "يستطيع الموافقة",

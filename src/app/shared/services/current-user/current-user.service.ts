@@ -537,6 +537,8 @@ export class CurrentUserService {
 				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_SOON_TO_EXPIRE_JOBS) || seeAllDashboardSectionsPermission,
 			[ADMIN_ROLES.DASHBOARD_VIEW_RECENTLY_ADDED_JOBS]:
 				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_RECENTLY_ADDED_JOBS) || seeAllDashboardSectionsPermission,
+			[ADMIN_ROLES.DASHBOARD_VIEW_LAST_STAGE_STATUS]:
+				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_LAST_STAGE_STATUS) || seeAllDashboardSectionsPermission,
 		};
 	}
 

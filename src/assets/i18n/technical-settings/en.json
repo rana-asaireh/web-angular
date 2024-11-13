@@ -6,6 +6,8 @@
         "technical_support" : "Technical Support",
         "switch_to_cloudflare_recaptcha" : "Switch to Cloudflare ReCAPTCHA",
         "prevent_agencies_from_adding_existing_candidates" : "Agency | Prevent Duplicate Candidate Accounts",
+        "hide_national_security_id" : "Hide National Security ID",
+        "hide_residency_id" : "Hide Residency ID",
         "company_name_en" : "Company Name (English)",
         "company_name_ar" : "Company Name (Arabic)",
         "enable_onsite_offer_invitation": "Enable On-Site Signature Invitation",
@@ -134,7 +136,8 @@
             "title": "Microsoft Teams",
             "enabled": "Enabled",
             "api_link": "MSTeams API Link",
-            "client_id": "MSTeams Client Id"
+            "client_id": "MSTeams Client Id",
+            "authority": "MSTeams Authority Link"
         },
         "show_dynamic_registration_form": "Show dynamic registration form",
         "add_job": "Show add job buttons",
