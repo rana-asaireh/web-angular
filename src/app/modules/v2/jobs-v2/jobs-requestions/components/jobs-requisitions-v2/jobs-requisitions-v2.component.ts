@@ -69,10 +69,10 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 	currentUserLanguage = '';
 	searchInputValue = '';
 	jobPostActions = {
-		update: this.jobPostUpdated,
-		editJob: this.openJobPostSubmit,
-		openModal: this.openDetails,
-		deleteJob: this.deleteJobPostItem,
+		update: () => this.jobPostUpdated(),
+		editJob: (event: EditJobPostEvent) => this.openJobPostSubmit(event),
+		openModal: (event: EditJobPostEvent) => this.openDetails(event),
+		deleteJob: (event: EditJobPostEvent) => this.deleteJobPostItem(event),
 	};
 
 	constructor(

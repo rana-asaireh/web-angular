@@ -463,6 +463,11 @@ export interface JobPostAction {
 	type?: string;
 }
 
+export interface JobPostActionClickedEvent {
+	jobPostId: string;
+	requestJob?: boolean;
+}
+
 export interface JobPostStatusApprover {
 	status: string;
 }
