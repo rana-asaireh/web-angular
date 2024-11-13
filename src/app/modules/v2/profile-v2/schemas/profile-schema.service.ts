@@ -697,7 +697,7 @@ export class ProfileSchemaService {
 						{ fields: ['sector'], formatterKey: 'text' },
 						{
 							fields: ['country', 'city'],
-							separator: 'others.comma_v3',
+							separator: 'others.comma_v4',
 							withSpacing: 'mr-1',
 							formatterKey: 'text',
 						},
@@ -890,7 +890,7 @@ export class ProfileSchemaService {
 						{ fields: ['field_of_study'], formatterKey: 'text' },
 						{
 							fields: ['city', 'country'],
-							separator: 'others.comma_v3',
+							separator: 'others.comma_v4',
 							withSpacing: 'mr-1',
 							formatterKey: 'text',
 						},

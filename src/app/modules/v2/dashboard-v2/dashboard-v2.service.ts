@@ -553,7 +553,7 @@ export class DashboardV2Service {
 		const currentLang = this.currentUserService.getCurrentLanguage()?.toUpperCase() || LANGUAGE.EN;
 		const candidateTypeTranslation = this.translateService.instant('dashboard.candidate');
 		const adminTypeTranslation = this.translateService.instant('dashboard.admin');
-		const comma = this.translateService.instant('others.comma_v3');
+		const comma = this.translateService.instant('others.comma_v4');
 		return rejectedOffersData.docs.map(
 			({
 				approved_by_approvers,
