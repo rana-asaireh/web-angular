@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { JobSeekerSettingsService } from '../../job-seeker/settings/job-seeker-settings.service';
@@ -10,7 +10,7 @@ import { AuthService } from '../../auth/auth.service';
 	templateUrl: './change-password.component.html',
 	styleUrls: ['./change-password.component.scss'],
 })
-export class ChangePasswordComponent implements OnInit {
+export class ChangePasswordComponent {
 	constructor(
 		private jobSeekerSettingsService: JobSeekerSettingsService,
 		private toastService: ToastService,
@@ -19,8 +19,6 @@ export class ChangePasswordComponent implements OnInit {
 	) {}
 	isLoading = false;
 	isPasswordUpdated = false;
-
-	ngOnInit(): void {}
 
 	submitResetPassword = (passwordData: any) => {
 		this.isLoading = true;

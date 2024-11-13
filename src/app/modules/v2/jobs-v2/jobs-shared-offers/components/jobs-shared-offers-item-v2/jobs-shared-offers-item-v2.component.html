@@ -219,7 +219,7 @@
 						<div *ngIf="isStatusPending && pendingApprover" class="font-italic text-gray-light2 mb-1">
 							<span>
 								{{ 'talent_acquisition.pending' | translate }}
-								{{ pendingApprover.approver | joinArray: 'full_name':('others.comma_v3' | translate) }}
+								{{ pendingApprover.approver | joinArray: 'full_name':('others.comma_v4' | translate) }}
 							</span>
 						</div>
 
@@ -228,8 +228,13 @@
 							class="font-italic text-gray-light2 d-flex flex-column align-items-end"
 						>
 							<span class="mb-1">
-								{{ 'talent_acquisition.last_approved_by' | translate }}
-								{{ approvedApprover?.action_by?.full_name }}
+								<hyr-approval-status
+									[status]="APPROVAL_STATUS.APPROVED"
+									[approver]="approvedApprover?.action_by"
+									[onBehalf]="approvedApprover?.on_behalf"
+									[isShowLast]="true"
+								>
+								</hyr-approval-status>
 							</span>
 							<span class="mb-1">
 								{{ 'talent_acquisition.on' | translate }}
@@ -242,8 +247,12 @@
 							class="d-flex flex-column align-items-end font-italic text-gray-light2"
 						>
 							<span class="mb-1">
-								{{ 'talent_acquisition.rejected_by' | translate }}
-								{{ rejectedApprover?.action_by?.full_name }}
+								<hyr-approval-status
+									[status]="APPROVAL_STATUS.REJECTED"
+									[approver]="rejectedApprover?.action_by"
+									[onBehalf]="rejectedApprover?.on_behalf"
+								>
+								</hyr-approval-status>
 							</span>
 							<span>
 								{{ 'talent_acquisition.on' | translate }}

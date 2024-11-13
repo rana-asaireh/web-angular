@@ -46,7 +46,9 @@ export class SubmitEvaluationComponent implements OnInit {
 	loadWebsiteSettings(): void {
 		const websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.enableLineScore = !!websiteSettings.enable_line_score_evaluation_form;
-		this.evaluationFormScore = websiteSettings.evaluation_form_score;
+		this.evaluationFormScore = this.enableLineScore
+			? websiteSettings.evaluation_form_score
+			: DEFAULT_EVALUATION_FORM_SCORE;
 		if (this.evaluationFormId) {
 			this.action = 'update';
 			this.checkIfUpdateAction();
@@ -101,12 +103,13 @@ export class SubmitEvaluationComponent implements OnInit {
 	submitEvaluationForm = (evaluationFormData: any) => {
 		if (!this.isLoading) {
 			this.isLoading = true;
+			const evaluationFormDataValue = JSON.parse(JSON.stringify(evaluationFormData));
 			if (this.evaluationFormScore !== DEFAULT_EVALUATION_FORM_SCORE) {
-				this.convertWeightScore(evaluationFormData, 100, this.evaluationFormScore);
+				this.convertWeightScore(evaluationFormDataValue, 100, this.evaluationFormScore);
 			}
 			if (this.action === 'create') {
 				this.isLoading = true;
-				this.evaluationForm.create(evaluationFormData).subscribe(
+				this.evaluationForm.create(evaluationFormDataValue).subscribe(
 					() => {
 						this.toastService.show(
 							this.translate.instant('settings.evaluation_form.new_evaluation_form_added_successfully'),
@@ -124,7 +127,7 @@ export class SubmitEvaluationComponent implements OnInit {
 					},
 				);
 			} else {
-				this.evaluationForm.update(evaluationFormData, this.evaluationFormId).subscribe(
+				this.evaluationForm.update(evaluationFormDataValue, this.evaluationFormId).subscribe(
 					() => {
 						this.toastService.show(
 							this.translate.instant('settings.evaluation_form.evaluation_form_updated_successfully'),

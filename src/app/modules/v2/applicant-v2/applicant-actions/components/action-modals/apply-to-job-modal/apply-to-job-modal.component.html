@@ -5,7 +5,14 @@
 	(closeButtonClicked)="closeModal.emit()"
 >
 	<ng-template #itemTemplate>
-		<p>{{ 'talent_acquisition.shortlist_candidate_to_job' | translate }}</p>
+		<p>
+			{{
+				(isBulkAction
+					? 'talent_acquisition.shortlist_candidates_to_job'
+					: 'talent_acquisition.shortlist_candidate_to_job'
+				) | translate
+			}}
+		</p>
 		<hyr-form-input
 			[input]="jobsList"
 			[form]="formGroup"

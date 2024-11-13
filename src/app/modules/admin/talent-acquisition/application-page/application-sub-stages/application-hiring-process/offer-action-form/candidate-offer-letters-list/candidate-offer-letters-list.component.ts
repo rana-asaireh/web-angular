@@ -70,28 +70,21 @@ export class CandidateOfferLettersListComponent implements OnInit, OnChanges {
 		private timezoneService: TimezonesService,
 	) {}
 
-	ngOnChanges(changes: SimpleChanges): void {
-		if (changes?.activeOffer?.currentValue) {
-			this.getWebsiteSettings();
-			this.getAllowedOfferActions();
-		}
-	}
-
 	ngOnInit(): void {
 		this.initRoles();
 		this.getWebsiteSettings();
 		if (this.isOfferInvitationEnabled) {
 			this.loadTimeZones();
 		}
-		this.currentStageClone = this.jobPost.stages_clone.find((stage: Stage) => {
-			return stage._id === this.application?.current_stage.stage._id;
-		});
 		this.canUpdateApprovers = this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_UPDATE_APPROVERS);
-		this.currentStageClone = this.jobPost.stages_clone.find((stage: Stage) => {
-			return stage._id === this.application?.current_stage.stage._id;
-		});
-		this.showStageToView();
 		this.getAllowedOfferActions();
+	}
+
+	ngOnChanges(changes: SimpleChanges): void {
+		if (changes?.activeOffer?.currentValue) {
+			this.getWebsiteSettings();
+			this.getAllowedOfferActions();
+		}
 	}
 
 	loadTimeZones(): void {
@@ -104,12 +97,6 @@ export class CandidateOfferLettersListComponent implements OnInit, OnChanges {
 		this.canDoActionOnJobApplication = this.currentUserService.canDoActionOnJobApplication();
 	}
 
-	showStageToView(): void {
-		if (!this.editableMode && this.stageToView) {
-			this.currentStageId = this.stageToView?._id;
-		}
-	}
-
 	getWebsiteSettings(): void {
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.isOfferInvitationEnabled = this.websiteSettings.enable_onsite_offer_invitation;
@@ -120,7 +107,11 @@ export class CandidateOfferLettersListComponent implements OnInit, OnChanges {
 
 	previewOffer(offerType: string): void {
 		this.applicationDetailService
-			.getApplicationOffersHistory(this.applicationId, this.currentStageId, true)
+			.getApplicationOffersHistory(
+				this.applicationId,
+				this.editableMode ? this.currentStageId : this.stageToView?._id || '',
+				this.editableMode,
+			)
 			.subscribe((data: HireOfferModel[]) => {
 				if (data?.[0]?.[offerType]) {
 					downloadFile(
@@ -140,7 +131,9 @@ export class CandidateOfferLettersListComponent implements OnInit, OnChanges {
 			return stage._id === this.application?.current_stage.stage._id;
 		});
 
-		this.withRoutingDoc = currentClonedStage?.with_routing_doc ? currentClonedStage?.with_routing_doc : false;
+		this.withRoutingDoc = !!(this.editableMode
+			? currentClonedStage?.with_routing_doc
+			: this.stageToView?.with_routing_doc);
 	}
 
 	showShareOfferModal(offerId: string, isApproversFirst: boolean, isSiteSignature = false): void {
@@ -237,6 +230,9 @@ export class CandidateOfferLettersListComponent implements OnInit, OnChanges {
 	}
 
 	getAllowedOfferActions(): void {
+		this.currentStageClone = this.jobPost.stages_clone.find((stage: Stage) => {
+			return stage._id === this.application?.current_stage.stage._id;
+		});
 		this.canShareOfferToApprovers = this.checkIfCanShareOfferToApprovers();
 		this.canShareOfferToCandidate = this.checkIfCanShareOfferToCandidate();
 		this.canDoOnsiteSignatureAction = this.checkIfCanShareOffer({

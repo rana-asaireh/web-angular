@@ -11,7 +11,7 @@ export class DateComponent implements OnChanges {
 	@Input() formatType: 'dateAndTime' | 'date' | 'time' = 'dateAndTime';
 	@Input() gmt?: string;
 	format = DEFAULT_DATE_TIME_FORMAT;
-	constructor() {}
+
 	ngOnChanges(change: SimpleChanges) {
 		if (change.formatType) {
 			if (change.formatType.currentValue === 'date') {

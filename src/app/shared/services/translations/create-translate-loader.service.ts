@@ -8,7 +8,6 @@ import { apiPaths } from '@shared/api-paths';
 	providedIn: 'root',
 })
 export class CreateTranslateLoader {
-	constructor() {}
 	static createTranslateLoader(http: HttpClient): TranslateHttpLoader | ModuleTranslateLoader {
 		if (window.location.origin.includes('localhost')) {
 			return moduleHttpLoaderFactory(http);
@@ -57,6 +56,7 @@ function moduleHttpLoaderFactory(http: HttpClient): any {
 			{ baseTranslateUrl, moduleName: 'career-fair-events', pathTemplate },
 			{ baseTranslateUrl, moduleName: 'multi-employer', pathTemplate },
 			{ baseTranslateUrl, moduleName: 'inviews', pathTemplate },
+			{ baseTranslateUrl, moduleName: 'delegation-transactions', pathTemplate },
 			{ baseTranslateUrl, moduleName: 'privacy', pathTemplate },
 			{ baseTranslateUrl, moduleName: 'terms-and-conditions', pathTemplate },
 			{ baseTranslateUrl, moduleName: 'nouns', pathTemplate },

@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { EvaluationMarkingCriterion } from '@shared/models/evaluation-forms.model';
 
 @Component({
@@ -6,11 +6,7 @@ import { EvaluationMarkingCriterion } from '@shared/models/evaluation-forms.mode
 	templateUrl: './standard-survey-form-head.component.html',
 	styleUrls: ['./standard-survey-form-head.component.scss'],
 })
-export class StandardSurveyFormHeadComponent implements OnInit {
+export class StandardSurveyFormHeadComponent {
 	@Input() showTitle = false;
 	@Input() markingCriteria: EvaluationMarkingCriterion[] = [];
-
-	constructor() {}
-
-	ngOnInit(): void {}
 }

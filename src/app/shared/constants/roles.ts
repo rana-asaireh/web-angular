@@ -268,7 +268,6 @@ export const ADMIN_ROLES = {
 	DYNAMIC_DOCUMENT_UPDATE: 'dynamicDocuments_update',
 	DYNAMIC_DOCUMENT_DELETE: 'dynamicDocuments_delete',
 	DASHBOARD_VIEW: 'dashboard_view',
-	DASHBOARD_VIEW_ADVANCED_FILTER: 'dashboardItems_view_advanced_filter',
 	DASHBOARD_VIEW_PUBLISHED_JOBS_BREAKDOWN_AND_ACTIVE_JOBS_AGEING:
 		'dashboardItems_view_published_jobs_breakdown_and_active_jobs_ageing',
 	DASHBOARD_VIEW_ACTIVE_VACANCIES_BREAKDOWN_AND_VACANCY_ANALYSIS:
@@ -296,6 +295,7 @@ export const ADMIN_ROLES = {
 	DASHBOARD_VIEW_JOB_REQUISITION_BREAKDOWN: 'dashboardItems_view_job_requisition_breakdown',
 	DASHBOARD_SHOW_MY_JOBS: 'dashboard_show_my_jobs',
 	DASHBOARD_FILTER_CONTROL: 'dashboard_filter_control',
+	DASHBOARD_VIEW_LAST_STAGE_STATUS: 'dashboardItems_view_last_stage_status',
 	NOTICE_PERIODS_CREATE: 'noticePeriods_create',
 	NOTICE_PERIODS_UPDATE: 'noticePeriods_update',
 	NOTICE_PERIODS_DELETE: 'noticePeriods_delete',
@@ -353,6 +353,7 @@ export const ADMIN_ROLES = {
 	EXTRA_FIELDS_UPDATE: 'ExtraFields_update',
 	EXTRA_FIELDS_DELETE: 'ExtraFields_delete',
 	INTERVIEW_EXTRA_FIELDS_LIST: 'interviewExtraFields_list',
+	FACE_TO_FACE_INTERVIEW_EXTRA_FIELDS_LIST: 'faceToFaceInterviewExtraFields_list',
 };
 
 export const FIXED_ROLES = {

@@ -7,5 +7,4 @@ import { Component, Input } from '@angular/core';
 })
 export class InfoWithIconComponent {
 	@Input() info?: { count: number; description: string; icon: string; backgroundClass: string; textColor: string };
-	constructor() {}
 }

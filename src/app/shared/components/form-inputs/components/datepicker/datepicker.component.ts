@@ -91,16 +91,7 @@ export class DatepickerComponent implements OnInit, DoCheck {
 		if (this.input.validation) {
 			// to detect changes in min and max properties inside this.input.validation
 			this.validationDiffer = this.differs.find(this.input.validation).create();
-			const { min, max, max_date, min_date } = this.input.validation;
-			const today = generateDateObject(new Date());
-			if (min || min_date) {
-				this.input.validation.min = min_date === NOW ? today : min;
-				this.minDateFormatted = yearMonthDay(this.input.validation.min);
-			}
-			if (max || max_date) {
-				this.input.validation.max = max_date === NOW ? today : max;
-				this.maxDateFormatted = yearMonthDay(this.input.validation.max);
-			}
+			this.handleMinMaxValidation();
 		}
 		if (this.input.config?.days) {
 			this.form.controls[this.input.key].valueChanges.subscribe(value => {
@@ -115,6 +106,7 @@ export class DatepickerComponent implements OnInit, DoCheck {
 			const changes = this.validationDiffer.diff(this.input.validation);
 			if (changes) {
 				this.validationChanged(changes);
+				this.handleMinMaxValidation();
 			}
 		}
 	}
@@ -246,5 +238,21 @@ export class DatepickerComponent implements OnInit, DoCheck {
 	validateInput(currentValue: NgbDate | null, input: string): NgbDate | null {
 		const parsed = this.formatter.parse(input);
 		return parsed && this.calendar.isValid(NgbDate.from(parsed)) ? NgbDate.from(parsed) : currentValue;
+	}
+
+	handleMinMaxValidation(): void {
+		if (!this.input?.validation) {
+			return;
+		}
+		const { min, max, max_date, min_date } = this.input.validation;
+		const today = generateDateObject(new Date());
+		if (min || min_date) {
+			this.input.validation.min = min_date === NOW ? today : min;
+			this.minDateFormatted = yearMonthDay(this.input.validation.min);
+		}
+		if (max || max_date) {
+			this.input.validation.max = max_date === NOW ? today : max;
+			this.maxDateFormatted = yearMonthDay(this.input.validation.max);
+		}
 	}
 }

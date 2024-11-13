@@ -36,6 +36,7 @@ export class RolesService {
 						key: item._id,
 						label: item._id,
 						permissions: item.permissions,
+						icon: item.icon,
 					};
 				});
 			}),

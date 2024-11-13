@@ -70,7 +70,7 @@
 		<hyr-offers-list-history
 			[withRoutingDoc]="withRoutingDoc"
 			[applicationId]="applicationId"
-			[currentStageId]="currentStageId"
+			[currentStageId]="editableMode ? currentStageId : stageToView?._id || ''"
 			[stageName]="stageName"
 		></hyr-offers-list-history>
 	</ng-template>

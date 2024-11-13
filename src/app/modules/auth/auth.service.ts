@@ -29,6 +29,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { GenerateAccessTokenResponse } from '@shared/models/virtual-meeting-platforms-integration.model';
+import { REGISTRARTION_REDIRECT_ROUTE, SWITCH_TO_DELEGATED_USER_DELAY } from '@shared/constants/general';
 
 @Injectable({
 	providedIn: 'root',
@@ -205,7 +206,7 @@ export class AuthService {
 		return this.http.get(apiPaths.jobSeeker.getRegistrationFormMainData.replace('{id}', formId));
 	}
 
-	microsoftAuth(clientId: string): Observable<{ accessToken: string }> {
+	microsoftAuth(clientId: string, authority: string): Observable<{ accessToken: string }> {
 		try {
 			this.msalAuthChannel = new BroadcastChannel('msal');
 		} catch (error) {
@@ -219,7 +220,7 @@ export class AuthService {
 		return new Observable(subscribe => {
 			this.msalLoginWindow = window.open(window.location.origin + '/assets/html/microsoft-login.html');
 			this.msalLoginWindow.onload = () => {
-				this.msalLoginWindow.msauth(clientId);
+				this.msalLoginWindow.msauth(clientId, authority || '');
 			};
 			if (this.msalAuthChannel) {
 				this.msalAuthChannel.onmessage = (response: MessageEvent<{ result: boolean; response: any }>) => {
@@ -316,6 +317,7 @@ export class AuthService {
 			map((userData: UserData) => {
 				userData = this.prepareUserData(userData);
 				this.currentUser.setUserData(userData, true);
+				this.currentUser.pushLoginEventToDataLayer();
 				return userData;
 			}),
 		);
@@ -361,6 +363,7 @@ export class AuthService {
 				userData = this.prepareUserData(userData);
 				if (userData.user.confirmed) {
 					this.currentUser.setUserData(userData, true);
+					this.currentUser.pushLoginEventToDataLayer();
 				}
 				return userData;
 			}),
@@ -398,6 +401,8 @@ export class AuthService {
 							map((userData: UserData) => {
 								userData = this.prepareUserData(userData);
 								this.currentUser.setUserData(userData, true);
+								this.currentUser.pushLoginEventToDataLayer();
+
 								return userData;
 							}),
 						)
@@ -615,6 +620,8 @@ export class AuthService {
 					if (encryptedUserData && 'user' in encryptedUserData && encryptedUserData.user) {
 						const userData = this.prepareUserData(encryptedUserData);
 						this.currentUser.setUserData(userData, true);
+						this.currentUser.pushLoginEventToDataLayer();
+
 						return userData;
 					} else {
 						return encryptedUserData as UaePassUser;
@@ -634,11 +641,15 @@ export class AuthService {
 		this.translateService = this.injector.get(TranslateService);
 		const routeToRedirect = this.localStorageService.getSessionStorageItem('routeToRedirect');
 		this.websiteSettingsService.loadWebsiteSettings().subscribe((websiteSettings: WebsiteSettings) => {
-			if (websiteSettings.token_refresh_enabled) {
+			const isHandleTokenRefresh = websiteSettings.token_refresh_enabled;
+			if (isHandleTokenRefresh) {
 				localStorage.setItem('lastActivityTime', JSON.stringify(new Date().getTime()));
 				this.inactivityService.clickListening(websiteSettings.token_expiry_time);
-				this.inactivityService.tabChangeRevalidation(websiteSettings.token_expiry_time);
 			}
+			this.inactivityService.tabChangeRevalidation({
+				expiredTokenTime: websiteSettings.token_expiry_time,
+				isHandleTokenRefresh,
+			});
 			this.showLoginSuccessMessage();
 			if (returnUrl) {
 				this.router.navigate([returnUrl]).then(
@@ -697,6 +708,8 @@ export class AuthService {
 			map((encryptedUserData?: EncryptedUserData) => {
 				const userData = this.prepareUserData(encryptedUserData);
 				this.currentUser.setUserData(userData, true);
+				this.currentUser.pushLoginEventToDataLayer();
+
 				return userData;
 			}),
 		);
@@ -750,5 +763,52 @@ export class AuthService {
 				Buffer.from(data.value, 'utf-8'),
 			)
 			.toString('base64');
+	}
+
+	/**
+	 * Stores a redirect URL to redirect the user to after he completes the registration form
+	 *
+	 * @param url Redirect URL
+	 */
+	setRedirectUrlAfterRegistration(url: string): void {
+		this.localStorageService.setSessionStorageItem(REGISTRARTION_REDIRECT_ROUTE, url);
+	}
+
+	getRedirectUrlAfterRegistration(): string {
+		return this.localStorageService.getSessionStorageItem(REGISTRARTION_REDIRECT_ROUTE);
+	}
+
+	removeRedirectUrlAfterRegistration(): void {
+		this.localStorageService.removeSessionStorageItem(REGISTRARTION_REDIRECT_ROUTE);
+	}
+
+	switchToUsersDelegations({
+		delegation_user,
+		redirect,
+		withDelay = false,
+	}: {
+		delegation_user?: string;
+		redirect?: string;
+		withDelay?: boolean;
+	}): Observable<UserData> {
+		const requestPayload = delegation_user ? { delegation_user } : {};
+		return this.http.post<UserData>(apiPaths.auth.switchToUsersDelegations, requestPayload).pipe(
+			map((userData: EncryptedUserData | UserData) => {
+				const token = userData.token;
+				userData = this.prepareUserData(userData);
+				this.currentUserService.setUserData(userData, true);
+				this.currentUserService?.setToken(token);
+				const redirectPath = redirect ?? this.currentUserService.getUserDefaultPage();
+				if (withDelay) {
+					setTimeout(() => {
+						location.replace(redirectPath);
+					}, SWITCH_TO_DELEGATED_USER_DELAY);
+				} else {
+					location.replace(redirectPath);
+				}
+
+				return { user: userData.user, token };
+			}),
+		);
 	}
 }

@@ -4,7 +4,7 @@ import { SharedModule } from '@shared/shared.module';
 import { LandingPageRoutingModule } from './landing-page-routing.module';
 import { LandingPageWrapperComponent } from './landing-page-wrapper/landing-page-wrapper.component';
 import { JobPostSmallCardComponent } from './components/job-post-small-card/job-post-small-card.component';
-import { ContentViewerComponent } from './dynamic-content-viewer';
+import { DynamicPageContentViewerComponent } from './dynamic-content-viewer';
 import { NgbCarouselModule, NgbCollapseModule, NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
 import { CarouselComponent } from './components/carousel/carousel.component';
 import { LoginBarComponent } from './components/login-bar/login-bar.component';
@@ -17,7 +17,7 @@ import { JobPostsSliderComponent } from './components/job-posts-slider/job-posts
 	declarations: [
 		LandingPageWrapperComponent,
 		JobPostSmallCardComponent,
-		ContentViewerComponent,
+		DynamicPageContentViewerComponent,
 		CarouselComponent,
 		LoginBarComponent,
 		BurgerMenuComponent,
@@ -33,5 +33,6 @@ import { JobPostsSliderComponent } from './components/job-posts-slider/job-posts
 		NgbCollapseModule,
 		NgbTooltipModule,
 	],
+	exports: [DynamicPageContentViewerComponent],
 })
 export class LandingPageModule {}

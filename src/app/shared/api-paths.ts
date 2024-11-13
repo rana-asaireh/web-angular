@@ -13,8 +13,13 @@ export const apiPaths = {
 		sync: environment.apiPath + '/translation/sync',
 	},
 	landing: {
-		getActiveLanding: environment.apiPath + '/landing-page',
+		getActiveLanding: environment.apiPath + '/dynamic-page/landing-page',
 		update: environment.apiPath + '/landing-page',
+	},
+	dynamicPages: {
+		getDynamicPages: environment.apiPath + '/dynamic-page',
+		updateDynamicPage: environment.apiPath + '/dynamic-page',
+		getDynamicPage: environment.apiPath + '/dynamic-page/{name}',
 	},
 	auth: {
 		login: environment.apiPath + '/auth/login/',
@@ -47,6 +52,7 @@ export const apiPaths = {
 		me: environment.apiPath + '/me',
 		uaePassLogin: environment.apiPath + '/auth/uae-pass',
 		toggleUser: environment.apiPath + '/users/switch',
+		switchToUsersDelegations: environment.apiPath + '/admins/switch',
 		saml: {
 			getLoginUrl: environment.apiPath + '/auth/saml',
 			login: environment.apiPath + '/auth/saml-login',
@@ -65,6 +71,8 @@ export const apiPaths = {
 			updateMicrosoftAuth: `${environment.apiPath}/users/microsoft-auth/{action}`,
 			getSchedule: `${environment.apiPath}/users/schedule`,
 			getCalendarView: `${environment.apiPath}/users/calendar`,
+			updateDelegation: environment.apiPath + '/admins/{id}/delegation',
+			loginCheck: environment.apiPath + '/users/login-check',
 		},
 		reminders: {
 			actionsList: `${environment.apiPath}/sla-reminders/actions`,
@@ -492,6 +500,8 @@ export const apiPaths = {
 			updateFolder: `${environment.apiPath}/folders/{id}`,
 			addToFolder: `${environment.apiPath}/folders/{id}/jobseekers`,
 			inviteCandidateToApply: `${environment.apiPath}/job-seeker/{job_seeker_id}/invite-to/{job_post_id}`,
+			bulkInviteCandidatesToApply: `${environment.apiPath}/job-seeker/bulk-invite/{jobPostId}`,
+			bulkShortlistCandidates: `${environment.apiPath}/candidate-search/bulk-apply`,
 			removeFromFolder: `${environment.apiPath}/folders/{id}/jobseekers/{jobseekerId}`,
 			applicantsList: `${environment.apiPath}/job-applications`,
 			shortlistCandidate: `${environment.apiPath}/job-applications/{id}/shortlist`,
@@ -881,6 +891,9 @@ export const apiPaths = {
 		recruitmentConversions: `${environment.apiPath}/dashboard/recruitment-conversions`,
 		vacanciesAnalysis: `${environment.apiPath}/dashboard/vacancies-analysis`,
 		exportDashboardJobs: `${environment.apiPath}/job-post/export-dashboard-jobs`,
+		getLastStageStatus: `${environment.apiPath}/dashboard/last-stage-status`,
+		getLastStageJobs: `${environment.apiPath}/dashboard/last-stage-jobs`,
+		exportJobPostsDetailsToExcel: `${environment.apiPath}/dashboard/export-job-posts-details`,
 		jobRequisitions: {
 			budgetedVacancies: `${environment.apiPath}/dashboard/job-requisitions-budgeted-vacancies`,
 			requisitionCalculation: `${environment.apiPath}/dashboard/requisition-calculation`,

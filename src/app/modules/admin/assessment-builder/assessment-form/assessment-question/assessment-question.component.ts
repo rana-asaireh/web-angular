@@ -21,8 +21,6 @@ export class AssessmentQuestionComponent implements OnInit, AfterViewInit {
 	weightInput: DynamicInput | undefined;
 	availableInputTypes = [INPUT_BUILDER_TYPES.SINGLE_CHOICES];
 
-	constructor() {}
-
 	ngOnInit(): void {
 		this.questionsFormGroup = this.questions.at(this.index) as FormGroup;
 		this.initializeInputs();

@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
@@ -7,12 +7,10 @@ import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 	templateUrl: './social-buttons.component.html',
 	styleUrls: ['./social-buttons.component.scss'],
 })
-export class SocialButtonsComponent implements OnInit {
+export class SocialButtonsComponent {
 	@Input() url = '';
 	@Input() jobPostId = '';
 	modalSchema: ModalWrapper = { title: 'others.share_on_social_media_v2', isSubmitButtonShown: false };
 
 	constructor(public modal: NgbActiveModal) {}
-
-	ngOnInit(): void {}
 }

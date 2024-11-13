@@ -10,6 +10,7 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
 import { ConvertScorePipe } from '@shared/pipes/convert-score.pipe';
+import { DecimalPipe } from '@angular/common';
 
 @Component({
 	selector: 'hyr-standard-evaluation-form-criteria',
@@ -34,7 +35,11 @@ export class StandardEvaluationFormCriteriaComponent implements OnInit {
 	criterionName!: InputBase<string>;
 	NUMBER_ROUND_2_DIGITS = NUMBER_ROUND_2_DIGITS;
 
-	constructor(private inputsGeneratorService: InputsGeneratorService, private convertScore: ConvertScorePipe) {}
+	constructor(
+		private inputsGeneratorService: InputsGeneratorService,
+		private convertScore: ConvertScorePipe,
+		private decimalPipe: DecimalPipe,
+	) {}
 
 	ngOnInit(): void {
 		this.isFreeQuestion = this.criterion.type === EVALUATION_FORM_QUESTION_TYPES.FREE_QUESTION;
@@ -125,8 +130,10 @@ export class StandardEvaluationFormCriteriaComponent implements OnInit {
 					value: markingCriterion.value,
 					label:
 						(!this.hideQuestionWeight
-							? this.convertScore.transform(markingCriterion.value, this.evaluationFormScore) +
-							  (this.evaluationFormScore === 100 ? '% ' : ' ')
+							? this.decimalPipe.transform(
+									this.convertScore.transform(markingCriterion.value, this.evaluationFormScore),
+									NUMBER_ROUND_2_DIGITS,
+							  ) + (this.evaluationFormScore === 100 ? '% ' : ' ')
 							: '') + markingCriterion.name,
 				};
 			});

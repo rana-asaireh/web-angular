@@ -7,5 +7,4 @@ import { Component, ContentChild, TemplateRef } from '@angular/core';
 })
 export class FlatCardWrapperComponent {
 	@ContentChild('flatItemTemplate') flatItemTemplateRef!: TemplateRef<any>;
-	constructor() {}
 }

@@ -39,11 +39,11 @@ export class ErrorsInterceptor implements HttpInterceptor {
 
 	sendToastMessage({
 		errorMessage,
-		isSessionOrExpiredMessage,
+		isHandleShowingMultipleErrorMessages,
 		messageType,
 	}: {
 		errorMessage: string;
-		isSessionOrExpiredMessage: boolean;
+		isHandleShowingMultipleErrorMessages: boolean;
 		messageType: string;
 	}): void {
 		this.domSanitizer.bypassSecurityTrustHtml(errorMessage);
@@ -59,7 +59,7 @@ export class ErrorsInterceptor implements HttpInterceptor {
 				html: true,
 			});
 		}
-		if (isSessionOrExpiredMessage) {
+		if (isHandleShowingMultipleErrorMessages) {
 			this.isShowErrorMessage = false;
 		}
 	}
@@ -70,18 +70,24 @@ export class ErrorsInterceptor implements HttpInterceptor {
 		suppressErrors = !!request.params.get(SUPPRESS_ERRORS_FLAG);
 		return next.handle(request).pipe(
 			catchError((error: HttpErrorResponse) => {
-				const isSessionOrExpiredMessage = ['expired_system', 'session_interrupted'].includes(
-					error?.error?.message,
-				);
+				const isHandleShowingMultipleErrorMessages = [
+					'expired_system',
+					'session_interrupted',
+					'user_not_found',
+				].includes(error?.error?.message);
 				if (error?.error?.message === 'login.needed') {
 					suppressErrors = true;
 					this.localStorageService.setSessionStorageItem('routeToRedirect', window.location.pathname);
 				}
 				// to handle when user session is interrupted or expired system
 				if (
-					['session_interrupted', 'Invalid token', 'expired_system', 'login.needed'].includes(
-						error?.error?.message,
-					)
+					[
+						'session_interrupted',
+						'Invalid token',
+						'expired_system',
+						'login.needed',
+						'user_not_found',
+					].includes(error?.error?.message)
 				) {
 					this.currentUserService.clearUserDataAndSessionFromLocalStorage();
 					this.socketService?.disconnectSocket();
@@ -94,7 +100,7 @@ export class ErrorsInterceptor implements HttpInterceptor {
 						})
 						.then(() => {
 							// because there is a delayed requests and we need to show expired error message one time
-							if (isSessionOrExpiredMessage) {
+							if (isHandleShowingMultipleErrorMessages) {
 								setTimeout(() => {
 									this.isShowErrorMessage = true;
 								}, 5000);
@@ -114,12 +120,16 @@ export class ErrorsInterceptor implements HttpInterceptor {
 									this.hasTranslation('validation.' + er?.msg) ? 'validation.' + er?.msg : er?.msg,
 									{ value: er?.value },
 								);
-								this.sendToastMessage({ errorMessage, isSessionOrExpiredMessage, messageType });
+								this.sendToastMessage({
+									errorMessage,
+									isHandleShowingMultipleErrorMessages,
+									messageType,
+								});
 							}
 							return;
 						});
 					} else {
-						this.sendToastMessage({ errorMessage, isSessionOrExpiredMessage, messageType });
+						this.sendToastMessage({ errorMessage, isHandleShowingMultipleErrorMessages, messageType });
 					}
 				}
 				return throwError(error);
