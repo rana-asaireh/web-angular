@@ -14,6 +14,4 @@ export class InterviewSlotDetailsWithActionComponent {
 	@Input() application!: Applicant;
 	@Input() editableMode = true;
 	@Output() refreshApplicant: EventEmitter<any> = new EventEmitter();
-
-	constructor() {}
 }

@@ -69,6 +69,4 @@ const interceptors = [
 	],
 	bootstrap: [AppComponent],
 })
-export class AppModule {
-	constructor() {}
-}
+export class AppModule {}

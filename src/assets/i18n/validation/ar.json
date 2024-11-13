@@ -1,5 +1,6 @@
 {
     "validation": {
+        "user_not_found":"لم يتم العثور على المستخدم",
         "session_interrupted": "الجلسة انتهت، تم الدخول من جهاز آخر إلى نفس الحساب، أعد تسجيل الدخول",
         "should_be_at_least_characters" : "يجب أن يكون على الأقل {{value}} أحرف",
         "should_be_a_valid_email" : "يجب أن يكون بريدًا إلكترونيًا صالحًا",

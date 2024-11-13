@@ -5,8 +5,6 @@ import { Meta } from '@shared/models/meta';
 	providedIn: 'root',
 })
 export class MetaService {
-	constructor() {}
-
 	updateMeta(metaDataList: Meta[]): void {
 		if (metaDataList.length) {
 			metaDataList.forEach((metaData: Meta) => {

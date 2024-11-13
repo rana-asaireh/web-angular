@@ -161,6 +161,7 @@
         "status.active": "Active",
         "status.deleted": "Deleted",
         "status.all": "All",
+        "status.inactive": "Inactive",
         "forms.create": "Create",
         "forms.create_to": "Create",
         "forms.edit": "Update",
@@ -173,7 +174,14 @@
         "users.can_receive_applicant": "Receive Applicant",
         "users.can_request_job": "Request job",
         "users.job_title": "User Job Title",
-        "users.user_roles_title":"User Roles Title"
+        "users.user_roles_title_v1":"User Roles Title",
+        "granted_delegation":"Granted Delegation",
+        "delegate_user_roles_title":"Delegate User Roles Title",
+        "delegate_to":"Delegate to",
+        "delegate_period":"Delegate Period",
+        "delegate":"Delegate",
+        "not_specified":"Not Specified",
+        "edit_user_delegation":"Edit User Delegation"
     },
     "dropdown_values": {
         "create_new_dropdown_value": "Create New {{dropdown_value}}",
@@ -834,7 +842,8 @@
         "dashboardItems_view_activities" :"View Activities",
         "dashboardItems_view_applicants_analysis":"View Applicants Analysis",
         "dashboardItems_view_jobs_details" :"View Job Details ",
-        "dashboardItems_view_offers_details" :"View Offers Details",
+        "dashboardItems_view_offers_detalis": "View Offers Details",
+        "dashboardItems_view_rejected_offers": "View Rejected Offers",
         "dashboardItems_view_current_hiring_status":"View Current Hiring Status",
         "dashboardItems_view_recruitment_funnel" :"View Recruitment Funnel",
         "dashboardItems_view_length_of_recruitment_process" :"View Length of Recruitment Process",
@@ -982,13 +991,6 @@
             "content": "Content"
         },
         "justification": "(JUSTIFICATION OF ACCEPTANCE OR REJECTION)",
-        "cool_inc": {
-            "personal_information": "Personal Information ",
-            "interview_assessment": "Interview assessment",
-            "recruitment_use_only": "(Recruitment Team use only)",
-            "candidate_interview": "Candidate Interview",
-            "evaluation_form": "Evaluation form"
-        },
         "save_as_draft": "Save as Draft",
         "select":"Select",
         "the_category_already_exist": "The Category already exist!"
@@ -1244,8 +1246,8 @@
         "select_benefit_type": "Select Benefit Type",
         "total_main_percentage_should_equal_100": "Total of main percentages should equal 100",
         "total_sub_percentage_should_be_less_than_100": "Total of sub percentages should be less than 100",
-        "are_you_sure_want_to_delete_this_benefit": "Are you sure you want to delete this benefit?",
         "project_name": "Project Name",
+        "are_you_sure_want_to_delete_this_benefit_v1":"Are You Sure You Want to Delete This Benefits?",
         "project_location": "Project Location",
         "all_cities" : "All Cities",
         "all_nationalities" : "All Nationalities",
@@ -1839,13 +1841,10 @@
         "Default":"Default",
         "Career fair events": "Career Fair Events",
         "category": "Category",
-        "Fahr": "FAHR",
         "Inviews": "Inviews",
         "Nouns": "Nouns",
-        "Ntis": "NTIS",
         "Privacy": "Privacy",
         "Snb": "SNB",
-        "Tadawul": "Tadawul",
         "Terms and conditions": "Terms and Conditions"
     },
     "job_templates": {

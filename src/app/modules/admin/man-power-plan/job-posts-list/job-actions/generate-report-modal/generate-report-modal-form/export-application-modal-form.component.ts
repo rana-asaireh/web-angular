@@ -14,7 +14,6 @@ export class ExportApplicationModalFormComponent implements OnInit {
 	@Input() dataInfo?: { label: string; key: string };
 	@Input() selectedByDefault = false;
 	schema?: DynamicInput;
-	constructor() {}
 
 	ngOnInit(): void {
 		if (this.dataInfo && isNotNullable(this.selectedByDefault)) {

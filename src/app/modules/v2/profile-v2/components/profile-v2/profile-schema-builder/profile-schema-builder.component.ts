@@ -218,7 +218,10 @@ export class ProfileSchemaBuilderComponent implements OnChanges {
 		section: string,
 	): boolean {
 		return !inputs.every(input => {
-			return ['-', 'N/A'].includes(this.schemaUtils.pipe[fields?.formatterKey || 'text'](section?.[input]));
+			const inputPipe = this.schemaUtils.pipe[fields?.formatterKey || 'text'];
+			return ['-', 'N/A'].includes(
+				fields?.formatterKey === 'date' ? inputPipe(input, section?.[input]) : inputPipe(section?.[input]),
+			);
 		});
 	}
 }

@@ -5,6 +5,4 @@ import { Component } from '@angular/core';
 	templateUrl: './permission-warning.component.html',
 	styleUrls: ['./permission-warning.component.scss'],
 })
-export class PermissionWarningComponent {
-	constructor() {}
-}
+export class PermissionWarningComponent {}

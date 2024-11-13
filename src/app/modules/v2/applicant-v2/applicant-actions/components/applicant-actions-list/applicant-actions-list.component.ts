@@ -551,8 +551,6 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 		return `${this.translateService.instant('talent_acquisition.hiring_managers')}: ${arr.join(', ')}`;
 	}
 
-	shareProfileVideo(): void {}
-
 	closeViewDocumentsModal(): void {
 		this.closeModal();
 	}

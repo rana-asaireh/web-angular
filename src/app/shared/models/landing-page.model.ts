@@ -3,3 +3,8 @@ export interface LandingPageTranslation {
 	en: string;
 	ar: string;
 }
+export interface DynamicPage {
+	_id: string;
+	content: string;
+	code: string;
+}

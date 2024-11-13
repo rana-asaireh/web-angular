@@ -268,7 +268,6 @@ export const ADMIN_ROLES = {
 	DYNAMIC_DOCUMENT_UPDATE: 'dynamicDocuments_update',
 	DYNAMIC_DOCUMENT_DELETE: 'dynamicDocuments_delete',
 	DASHBOARD_VIEW: 'dashboard_view',
-	DASHBOARD_VIEW_ADVANCED_FILTER: 'dashboardItems_view_advanced_filter',
 	DASHBOARD_VIEW_PUBLISHED_JOBS_BREAKDOWN_AND_ACTIVE_JOBS_AGEING:
 		'dashboardItems_view_published_jobs_breakdown_and_active_jobs_ageing',
 	DASHBOARD_VIEW_ACTIVE_VACANCIES_BREAKDOWN_AND_VACANCY_ANALYSIS:
@@ -294,6 +293,7 @@ export const ADMIN_ROLES = {
 	DASHBOARD_VIEW_REQUESTED_VACANCIES: 'dashboardItems_view_requested_vacancies',
 	DASHBOARD_VIEW_JOBS_AND_REQUISITION_TIME_CALCULATION: 'dashboardItems_view_jobs_and_requisition_time_calculation',
 	DASHBOARD_VIEW_JOB_REQUISITION_BREAKDOWN: 'dashboardItems_view_job_requisition_breakdown',
+	DASHBOARD_VIEW_REJECTED_OFFERS: 'dashboardItems_view_rejected_offers',
 	DASHBOARD_SHOW_MY_JOBS: 'dashboard_show_my_jobs',
 	DASHBOARD_FILTER_CONTROL: 'dashboard_filter_control',
 	NOTICE_PERIODS_CREATE: 'noticePeriods_create',

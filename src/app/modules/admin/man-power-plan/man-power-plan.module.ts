@@ -93,6 +93,7 @@ const components = [
 		ReactiveFormsModule,
 		TalentAcquisitionModule,
 	],
+	providers: [],
 	exports: components,
 })
 export class ManPowerPlanModule {}

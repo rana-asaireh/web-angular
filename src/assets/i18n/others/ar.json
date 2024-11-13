@@ -1,5 +1,7 @@
 {
     "others": {
+        "on_behalf":"نيابة عن",
+        "acting_on_behalf_of":"التصرف نيابةً عن",
         "classic_version" :"التصميم السابق",
         "delete_composite_field": "حذف",
         "design_notification" : "أخبار رائعة! سيصدر الإصدار الجديد من HYRDD قريبًا. ترقبوا!",
@@ -149,6 +151,7 @@
         "back": "عودة",
         "notification" :"الاشعارات",
         "side_filter_new":"تصنيفات",
+        "filter":"تصنيفات",
         "by":"بواسطة",
         "on":"في",
         "add_now":"إضافة الآن",
@@ -186,6 +189,7 @@
         "permissions_change":"تم تغيير أذوناتك الرجاء إعادة التحميل",
         "switch_to_jobseeker" :"تبديل الى باحث عن العمل",
         "switch_to_admin" :"تبديل الى المسؤول",
+        "back_to_my_account" :"العودة إلى حسابي",
         "restore": "استرجاع",
         "view_details":"مشاهدة التفاصيل",
         "copy_url": "نسخ الرابط",
@@ -204,13 +208,16 @@
         "no_data_available":"لا توجد معلومات متاحة",
         "type_something_and_search_for_candidates": "اكتب شيئًا وابحث عن المرشحين",
         "mb_are_accepted":"ميغا بايت مسموحة.",
-        "comma_v3":"، ",
+        "comma_v4":"، ",
         "export_to_excel_message": "جاري إنشاء التقرير، سيتم إرساله إلى بريدك الالكتروني",
         "mb_are_accepted_v1":"ميغا بايت مسموحة",
         "approved": "تمت الموافقة",
+        "last_approved":"الموافقة الأخيرة",
         "name_in_EN":"الاسم باللغة الإنجليزية",
         "name_in_AR":"الاسم باللغة العربية",
         ",": "،",
-        "view": "عرض"
+        "view": "عرض",
+        "start_date":"تاريخ البداية",
+        "end_date":"تاريخ النهاية"
     }
 }

@@ -27,6 +27,7 @@ export interface Approver {
 	initial_pad_signature?: string;
 	action_by: string;
 	action_at: Date;
+	on_behalf?: Admin;
 }
 
 export interface ApproversData extends WithFullName {

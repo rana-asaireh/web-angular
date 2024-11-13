@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, OnInit } from '@angular/core';
+import { Component, Input, OnChanges } from '@angular/core';
 import { InputBase } from '../form-inputs/input-base';
 import { Radio } from '../form-inputs/components/radio/radio';
 import { FormGroup } from '@angular/forms';
@@ -9,7 +9,7 @@ import { InputsGeneratorService } from '../form-inputs/services/inputs-generator
 	templateUrl: './degree-level.component.html',
 	styleUrls: ['./degree-level.component.scss'],
 })
-export class DegreeLevelComponent implements OnInit, OnChanges {
+export class DegreeLevelComponent implements OnChanges {
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() groupIndex = '';
 
@@ -28,8 +28,6 @@ export class DegreeLevelComponent implements OnInit, OnChanges {
 	});
 
 	constructor(private inputsGenerator: InputsGeneratorService) {}
-
-	ngOnInit(): void {}
 
 	get levelControl(): FormGroup {
 		return this.formGroup.get('level') as FormGroup;

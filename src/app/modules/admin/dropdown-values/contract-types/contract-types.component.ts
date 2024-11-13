@@ -8,5 +8,4 @@ import { apiPaths } from '@shared/api-paths';
 })
 export class ContractTypesComponent {
 	apiPathsObject = apiPaths.admin.dropdownValues.contract_types;
-	constructor() {}
 }
