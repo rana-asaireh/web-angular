@@ -1,5 +1,7 @@
 {
     "talent_acquisition": {
+        "profile_accept_reason" : "Automatically moved due to the hiring manager’s acceptance of the profile.",
+        "profile_reject_reason" : "Automatically moved due to the hiring manager’s rejection of the profile.",
         "bulk_invite_candidate_success_message" : "Bulk invite is running in background, this may take some time",
         "bulk_shortlist_candidate_success_message" : "Bulk shortlist is running in background, this may take some time",
         "send_invite_to_selected" :"Send Invite to Selected",
