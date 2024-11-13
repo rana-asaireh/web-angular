@@ -70,6 +70,7 @@ export class QuickSharedApproveComponent implements OnInit {
 	isActionButtonDisabled = false;
 	currentStageName!: string;
 	showJustLastOrgUnit = true;
+	isLoading = true;
 	constructor(
 		private jobPostListService: JobPostListService,
 		private route: ActivatedRoute,
@@ -111,7 +112,7 @@ export class QuickSharedApproveComponent implements OnInit {
 			);
 	}
 
-	setupPageData(id: string): void {
+setupPageData(id: string): void {
 		this.applicationDetailService.getSharedActionDetails(id).subscribe((data: PublicAction) => {
 			if (data) {
 				if (
@@ -147,8 +148,13 @@ export class QuickSharedApproveComponent implements OnInit {
 					this.showPublicAction = !!!data.action_status;
 					this.currentStageName = this.getCurrentStageName();
 				}
+				this.isLoading = false;
 			}
-		});
+		},
+		() => {
+	      	this.isLoading = false;
+			},
+		);
 	}
 
 	acceptOffer(
