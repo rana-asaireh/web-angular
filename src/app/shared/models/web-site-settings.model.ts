@@ -155,6 +155,7 @@ export interface WebsiteSettings {
 	show_national_security_id: boolean;
 	show_residency_id: boolean;
 	translations: WebsiteSettingsTranslationsFields;
+	enable_internal_job_publish_notification: boolean;
 	job_post_visibility: string;
 	delegation_feature: boolean;
 }

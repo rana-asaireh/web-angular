@@ -1462,6 +1462,17 @@ export class SettingsFormComponent implements OnInit {
 			switchSize: 'sm',
 		},
 	};
+	EnableInternalJobPublishNotification: DynamicInput = {
+		key: 'enable_internal_job_publish_notification',
+		label: 'technical_settings.enable_internal_job_publish_notification',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
 	preventAgenciesFromAddingExistingCandidates: DynamicInput = {
 		key: 'prevent_agencies_from_adding_existing_candidates',
 		label: 'technical_settings.prevent_agencies_from_adding_existing_candidates',
@@ -1662,6 +1673,8 @@ export class SettingsFormComponent implements OnInit {
 			formValue.enable_salary_percentage_calculation = websiteSettings.enable_salary_percentage_calculation;
 			formValue.enable_onsite_offer_invitation = websiteSettings.enable_onsite_offer_invitation;
 			formValue.switch_to_cloudflare_recaptcha = websiteSettings.switch_to_cloudflare_recaptcha;
+			formValue.enable_internal_job_publish_notification =
+				websiteSettings.enable_internal_job_publish_notification;
 			formValue.prevent_agencies_from_adding_existing_candidates =
 				websiteSettings.prevent_agencies_from_adding_existing_candidates;
 			formValue.show_residency_id = !websiteSettings.show_residency_id;
@@ -2055,6 +2068,8 @@ export class SettingsFormComponent implements OnInit {
 				hiring_manager_suggesting_job: !!this.formGroup.value.hiring_manager_suggesting_job,
 				enable_salary_percentage_calculation: !!this.formGroup.value.enable_salary_percentage_calculation,
 				switch_to_cloudflare_recaptcha: !!this.formGroup.value.switch_to_cloudflare_recaptcha,
+				enable_internal_job_publish_notification: !!this.formGroup.value
+					.enable_internal_job_publish_notification,
 				prevent_agencies_from_adding_existing_candidates: !!this.formGroup.value
 					.prevent_agencies_from_adding_existing_candidates,
 				show_national_security_id: !this.formGroup.value.show_national_security_id,

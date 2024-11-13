@@ -10,6 +10,7 @@
         "profile_action_automated":"قبول/رفض الملف الشخصي بشكل تلقائي",
         "technical_support" : "الدعم الفني",
         "switch_to_cloudflare_recaptcha" : "تحويل الى تحقق الامان الخاص بكلاود فلير",
+        "enable_internal_job_publish_notification" : "تفعيل إشعار نشر الوظائف الداخلية اليومي",
         "prevent_agencies_from_adding_existing_candidates" : "الوكالات | منع تكرار حسابات المرشحين",
         "hide_national_security_id" : "إخفاء رقم الهوية الوطنية",
         "hide_residency_id" : "إخفاء معرف الإقامة",
