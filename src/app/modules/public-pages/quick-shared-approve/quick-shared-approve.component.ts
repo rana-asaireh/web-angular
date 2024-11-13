@@ -127,6 +127,7 @@ export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 						data.offer?.stage !== data.job_application?.current_stage?.stage?._id
 					) {
 						this.invalidStage = true;
+						this.automaticallyNavigateToDefaultUserPage();
 					} else {
 						if (data?.job_application && data.action !== this.PUBLIC_PAGE_ACTIONS.JOB_REQUISITION_ACTION) {
 							this.application = data.job_application;
