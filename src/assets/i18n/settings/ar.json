@@ -693,6 +693,7 @@
         "dashboardItems_view_requested_vacancies" :"عرض طلبات الوظائف الشاغرة",
         "dashboardItems_view_jobs_and_requisition_time_calculation" :"عرض الوظائف وحساب وقت الطلب",
         "dashboardItems_view_job_requisition_breakdown" :"عرض تفاصيل طلب الوظيفة",
+        "dashboardItems_view_last_stage_status" :"عرض حالة آخر مرحلة",
         "dashboard_filter_control": "فلتر التحكم في صفحة المعلومات",
         "dashboard_advanced_filter": "الفلتر المتقدم لصفحة المعلومات",
         "salaryRange": "نطاق الرواتب",

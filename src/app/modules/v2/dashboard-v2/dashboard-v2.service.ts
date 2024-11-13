@@ -8,20 +8,25 @@ import { ElasticResponse, Hit } from '@shared/models/elastic.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { AgePipe } from '@shared/pipes/age.pipe';
-import { DashboardOffersList, DashboardTableRow, JobsTitlesList } from '@shared/models/dashboard-data.model';
+import {
+	DashboardOffersList,
+	DashboardTableRow,
+	JobsTitlesList,
+	LastStageJobsResponse,
+} from '@shared/models/dashboard-data.model';
 import { DASHBOARD_JOB_STATUS } from '@shared/constants/jobs';
 import { DropdownItem } from '@shared/models/dropdown-list-item.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { map, takeUntil } from 'rxjs/operators';
 import { downloadFile } from '@shared/utilities/download-file';
 import { DEFAULT_DATE_FORMAT, STATUS, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
-import { getAlpha } from '@shared/utilities/url';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
+import { getLastStageColumnsSchema } from '@v2/dashboard-v2/schemas/last-stage-columns-schema';
 
 @Injectable({
 	providedIn: 'root',
@@ -44,6 +49,8 @@ export class DashboardV2Service {
 	allDataObservable$ = new Subject();
 	showApplicationsByHiringManager = false;
 	isDestroyed = new Subject();
+	lastStageStatusSchema = getLastStageColumnsSchema();
+	currentLang = this.currentUserService.getCurrentLanguage()?.toUpperCase() || LANGUAGE.EN;
 	openJobApplicationsModal(title: string): NgbModalRef {
 		const modal = this.modalReference.open(DashboardModalComponent, {
 			modalDialogClass: 'modal-w-full',
@@ -118,7 +125,6 @@ export class DashboardV2Service {
 	}
 
 	mapApplicationsToDashboardColumns(applications: ElasticResponse): DashboardTableRow[] {
-		const currentLang = this.currentUserService.getCurrentLanguage()?.toUpperCase() || LANGUAGE.EN;
 		return applications.hits.hits.map((applicant: Hit) => {
 			const jobseeker = applicant?._source?.jobseeker;
 			const jobPost = applicant?._source?.job_post;
@@ -127,20 +133,18 @@ export class DashboardV2Service {
 				candidate_name: jobseeker?.full_name,
 				candidate_email: jobseeker?.email,
 				years_of_experience: jobseeker?.years_of_experience,
-				nationality: jobseeker?.nationality?.translations?.[currentLang]?.job_post,
-				gender: jobseeker?.gender?.translations?.[currentLang]?.job_post,
+				nationality: jobseeker?.nationality?.translations?.[this.currentLang]?.job_post,
+				gender: jobseeker?.gender?.translations?.[this.currentLang]?.job_post,
 				age: jobseeker?.date_of_birth ? this.agePipe.transform(jobseeker?.date_of_birth + '') : '',
 				mobile_number: jobseeker?.mobile_number,
-				highest_education: jobseeker?.highest_education?.translations?.[currentLang]?.job_post,
-				job_title: jobPost?.translations?.[currentLang]?.title || jobPost?.basic_details?.title,
+				highest_education: jobseeker?.highest_education?.translations?.[this.currentLang]?.job_post,
+				job_title: jobPost?.translations?.[this.currentLang]?.title || jobPost?.basic_details?.title,
 				job_number: jobPost?.job_post_number,
 				candidate_profile: {
 					isButton: true,
 					icon: 'ri-eye-fill',
 					clicked: () => {
-						window.open(
-							`${getAlpha()}/admin/talent-acquisition/candidate-search/profile/${jobseeker?._id}`,
-						);
+						window.open(`/admin/talent-acquisition/candidate-search/profile/${jobseeker?._id}`);
 					},
 				},
 				application_details: {
@@ -176,24 +180,23 @@ export class DashboardV2Service {
 			this.currentUserService.isSiteEmployer() ||
 			this.currentUserService.isRecruiter()
 		) {
-			window.open(`${getAlpha()}/admin/talent-acquisition/application-details/${applicant_id}`);
+			window.open(`/admin/talent-acquisition/application-details/${applicant_id}`);
 		} else if (this.showApplicationsByHiringManager && this.currentUserService.isHiringManager()) {
-			window.open(`${getAlpha()}/admin/talent-acquisition/application/${job_id}`);
+			window.open(`/admin/talent-acquisition/application/${job_id}`);
 		} else {
-			window.open(`${getAlpha()}/admin/man-power-plan/published-jobs`);
+			window.open(`/admin/man-power-plan/published-jobs`);
 		}
 	}
 	mapJobsDetailsToDashboardColumns(jobsDetails: ElasticResponse): DashboardTableRow[] {
-		const currentLang = this.currentUserService.getCurrentLanguage()?.toUpperCase() || LANGUAGE.EN;
 		return jobsDetails.hits.hits.map((data: Hit) => {
 			const numberOfVacancies = data._source.basic_details.number_of_vacancies;
 			const orgStructure = data._source?.basic_details?.org_structure;
 			return {
 				job_number: data._source.job_post_number,
-				job_title: data._source.translations?.[currentLang]?.title || data._source?.basic_details?.title,
-				country: data._source.extra_details?.job_country?.translations?.[currentLang]?.job_post,
+				job_title: data._source.translations?.[this.currentLang]?.title || data._source?.basic_details?.title,
+				country: data._source.extra_details?.job_country?.translations?.[this.currentLang]?.job_post,
 				city: data._source.extra_details?.job_city
-					?.map((city: DropdownItem) => city.translations?.[currentLang]?.job_post)
+					?.map((city: DropdownItem) => city.translations?.[this.currentLang]?.job_post)
 					?.join(','),
 				org_structure: this.getFieldTranslation.transform(orgStructure),
 				number_of_vacancies: numberOfVacancies,
@@ -208,7 +211,7 @@ export class DashboardV2Service {
 					isButton: true,
 					icon: 'ri-eye-fill',
 					clicked: () => {
-						window.open(`${getAlpha()}/jobs/details/${data._id}`);
+						window.open(`/jobs/details/${data._id}`);
 					},
 				},
 			};
@@ -307,7 +310,8 @@ export class DashboardV2Service {
 				userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_CURRENT_HIRING_STATUS] ||
 				userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_RECRUITMENT_METRICS] ||
 				userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_RECRUITMENT_FUNNEL] ||
-				userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_LENGTH_OF_RECRUITMENT_PROCESS];
+				userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_LENGTH_OF_RECRUITMENT_PROCESS] ||
+				userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_LAST_STAGE_STATUS];
 
 			if (canShowJobPostData) {
 				this.templateApi(apiPaths.dashboard.getJobPostData, {
@@ -363,6 +367,14 @@ export class DashboardV2Service {
 					apiPaths.dashboard.recruitmentConversions,
 					{ ...filterParams, ...sectionsParams.recruitmentConversions, limit: '3' },
 					'recruitment_conversions',
+				);
+			}
+
+			if (userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_LAST_STAGE_STATUS]) {
+				this.templateApi(
+					apiPaths.dashboard.getLastStageStatus,
+					{ ...filterParams, ...sectionsParams.lastStageStatusParams },
+					'last_stage_status',
 				);
 			}
 
@@ -550,7 +562,6 @@ export class DashboardV2Service {
 		rejectedOffersData: DashboardOffersList,
 		isRejectedOfferType: boolean,
 	): DashboardTableRow[] {
-		const currentLang = this.currentUserService.getCurrentLanguage()?.toUpperCase() || LANGUAGE.EN;
 		const candidateTypeTranslation = this.translateService.instant('dashboard.candidate');
 		const adminTypeTranslation = this.translateService.instant('dashboard.admin');
 		const comma = this.translateService.instant('others.comma_v3');
@@ -586,10 +597,10 @@ export class DashboardV2Service {
 
 				return {
 					job_number,
-					job_title: translations?.[currentLang]?.title || job_title,
-					country: country?.translations?.[currentLang]?.job_post,
+					job_title: translations?.[this.currentLang]?.title || job_title,
+					country: country?.translations?.[this.currentLang]?.job_post,
 					city: city
-						?.map((cityItem: DropdownItem) => cityItem.translations?.[currentLang]?.job_post)
+						?.map((cityItem: DropdownItem) => cityItem.translations?.[this.currentLang]?.job_post)
 						?.join(comma),
 					org_structure: this.getFieldTranslation.transform(org_structure),
 					ref_number: reference_number,
@@ -667,6 +678,38 @@ export class DashboardV2Service {
 					return data;
 				}),
 			);
+	}
+
+	getLastStageJobs(params: { [key: string]: string }): Observable<LastStageJobsResponse> {
+		return this.http.get<LastStageJobsResponse>(`${apiPaths.dashboard.getLastStageJobs}`, { params });
+	}
+
+	openLastStageStatusModal(title: string): NgbModalRef {
+		const modal = this.modalReference.open(DashboardModalComponent, {
+			modalDialogClass: 'modal-w-full',
+		});
+		modal.componentInstance.title = title;
+		modal.componentInstance.searchPlaceholder = 'dashboard.search';
+		modal.componentInstance.columns = this.lastStageStatusSchema;
+		modal.componentInstance.loading = false;
+		return modal;
+	}
+
+	mapLastStageDetailsToDashboardColumns(lastStagesData: LastStageJobsResponse): DashboardTableRow[] {
+		return lastStagesData?.docs.map(({ job_post_number, translations, jobseeker_count, basic_details, _id }) => {
+			return {
+				job_number: job_post_number,
+				job_title: translations?.[this.currentLang]?.title || basic_details?.title,
+				job_total_candidates: jobseeker_count,
+				application_details: {
+					isButton: true,
+					icon: 'ri-eye-fill',
+					clicked: () => {
+						window.open(`/admin/talent-acquisition/application/${_id}`);
+					},
+				},
+			};
+		});
 	}
 
 	destroyApiCall(): void {
