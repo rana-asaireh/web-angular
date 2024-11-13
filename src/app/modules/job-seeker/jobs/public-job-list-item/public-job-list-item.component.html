@@ -51,13 +51,10 @@
 						{{ orgStructureUnitsName }}
 					</span>
 
-					<span class="d-flex fs-14 text-color mt-1">
-						{{ jobPost?.extra_details?.job_city | joinArray }}
-						<span *ngIf="jobCountry" class="mr-1">
-							{{ 'others.comma_v4' | translate }}
-						</span>
-						{{ jobCountry }}
-					</span>
+					<span class="fs-14 text-color mt-1">
+						{{ jobPost?.extra_details?.job_city | joinArray
+						}}<span *ngIf="jobCountry">{{ 'others.comma_v4' | translate }} </span>{{ jobCountry }}</span
+					>
 
 					<div class="fs-14 text-color mt-1" *ngIf="jobPost.publishing_date">
 						<span class="ri-time-line"></span>
