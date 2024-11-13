@@ -1,11 +1,11 @@
-import { Component, ContentChild, Input, OnInit, TemplateRef } from '@angular/core';
+import { Component, ContentChild, Input, TemplateRef } from '@angular/core';
 
 @Component({
 	selector: 'hyr-no-results-found',
 	templateUrl: './no-results-found.component.html',
 	styleUrls: ['./no-results-found.component.scss'],
 })
-export class NoResultsFoundComponent implements OnInit {
+export class NoResultsFoundComponent {
 	@Input() noResultsFound = false;
 	@Input() label = 'others.no_results_found';
 	@Input() wraperClasses = '';
@@ -19,7 +19,4 @@ export class NoResultsFoundComponent implements OnInit {
 	@Input() withMinVH100 = true;
 	@Input() withPadding = true;
 	@ContentChild('customTemplate') customTemplateRef!: TemplateRef<any>;
-	constructor() {}
-
-	ngOnInit(): void {}
 }

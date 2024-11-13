@@ -13,5 +13,4 @@ export class AgencyCandidateModalComponent {
 		title: 'settings.agency_candidates',
 		isSubmitButtonShown: false,
 	};
-	constructor() {}
 }

@@ -68,8 +68,6 @@ export class JobPostFieldService {
 	// TODO: make sure they render correctly after getting Ihab
 	public radioButtons: string[] = ['internalHiring', 'assessmentTestForCandidatesFlag', 'visibleToJobseeker'];
 
-	constructor() {}
-
 	generateInputFieldSchema(field: JobPostField): InputBase {
 		if (field.key) {
 			if (this.datePickerFields.includes(field.key)) {

@@ -10,6 +10,4 @@ export class FolderShapedButtonComponent {
 	@Input() primaryLabel = '';
 	@Input() secondaryLabel: string | number = '';
 	@Output() selectedFolder = new EventEmitter();
-
-	constructor() {}
 }

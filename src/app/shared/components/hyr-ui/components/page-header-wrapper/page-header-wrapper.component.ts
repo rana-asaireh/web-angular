@@ -45,6 +45,7 @@ export class PageHeaderWrapperComponent implements OnChanges {
 	}
 
 	handelFilterButton() {
+		this.filterClicked.emit();
 		this.isFilterShown = true;
 		if (!this.isFilterLoaded) {
 			this.isFilterLoaded = true;

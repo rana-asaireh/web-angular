@@ -4,6 +4,7 @@
         "reset_password_note": "Your password must be different from previous used passwords.",
         "reset_password": "Reset Password",
         "password": "password",
+        "password_v1": "Password",
         "confirm_password": "Confirm Password",
         "change_password": "Change Password",
         "password_updated_successfully": "Your password has been updated successfully",

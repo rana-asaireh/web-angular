@@ -8,8 +8,6 @@ import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 	styleUrls: ['./profile-video-modal.component.scss'],
 })
 export class ProfileVideoModalComponent implements OnInit {
-	constructor() {}
-
 	@Input() video: any;
 	@Output() shareVideo = new EventEmitter<any>();
 	@Output() closeModal = new EventEmitter<any>();

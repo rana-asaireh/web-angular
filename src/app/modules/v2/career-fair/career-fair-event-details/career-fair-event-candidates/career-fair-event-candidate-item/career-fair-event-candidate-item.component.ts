@@ -75,7 +75,7 @@ export class CareerFairEventCandidateItemComponent implements OnInit {
 							''
 						);
 					})
-					.join(this.translateService.instant('others.comma_v3')),
+					.join(this.translateService.instant('others.comma_v4')),
 			},
 		];
 	}

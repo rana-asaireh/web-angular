@@ -1,6 +1,12 @@
 <hyr-primary-card-wrapper [withPadding]="false" headerBackground="bg-body">
 	<ng-template #headerTemplate>
-		<div class="d-flex justify-content-end w-100 gap-2 no-gutters">
+		<div class="d-flex justify-content-between w-100 gap-2 no-gutters">
+			<hyr-dynamic-input-painter
+				class="align-self-center"
+				[inputData]="selectCandidate"
+				[formGroup]="formGroup"
+				(checkboxUpdated)="selectCandidateCheckboxUpdated.emit()"
+			></hyr-dynamic-input-painter>
 			<hyr-applicant-actions-list
 				*ngIf="applicant && websiteSettings"
 				[applicantData]="applicant"

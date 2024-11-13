@@ -14,8 +14,6 @@ export class ZoomSettingsComponent implements OnChanges {
 	@Input() formGroup!: FormGroup;
 	@Input() websiteSettings!: WebsiteSettings;
 
-	constructor() {}
-
 	zoomClientId: DynamicInput = {
 		key: 'zoom_client_id',
 		label: 'technical_settings.zoom_client_id',

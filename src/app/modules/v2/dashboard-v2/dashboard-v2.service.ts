@@ -190,7 +190,7 @@ export class DashboardV2Service {
 			const orgStructure = data._source?.basic_details?.org_structure;
 			return {
 				job_number: data._source.job_post_number,
-				job_title: data._source.basic_details.title,
+				job_title: data._source.translations?.[currentLang]?.title || data._source?.basic_details?.title,
 				country: data._source.extra_details?.job_country?.translations?.[currentLang]?.job_post,
 				city: data._source.extra_details?.job_city
 					?.map((city: DropdownItem) => city.translations?.[currentLang]?.job_post)
@@ -275,38 +275,102 @@ export class DashboardV2Service {
 	}
 
 	prepareApi = {
-		call: ({ filterParams, sectionsParams }: { filterParams: any; sectionsParams: any }) => {
-			this.templateApi(apiPaths.dashboard.getJobPostData, {
-				...filterParams,
-				...sectionsParams.vacancyAnalysisParams,
-				...sectionsParams.jobsByCountriesAndCities,
-			});
-			this.templateApi(apiPaths.dashboard.getJobApplicationData, filterParams);
-			this.templateApi(
-				apiPaths.dashboard.jobVsApplications,
-				{ ...filterParams, ...sectionsParams.jobsVsApplicationsParams },
-				'jobs_vs_applications',
-			);
-			this.templateApi(apiPaths.dashboard.TotalKeywordSearch, filterParams);
-			this.templateApi(
-				apiPaths.dashboard.currentHiringStatus,
-				{ ...filterParams, ...sectionsParams.currentHiringStatusParams },
-				'current_hiring_status',
-			);
-			this.templateApi(
-				apiPaths.dashboard.funnelAnalytics,
-				{ ...filterParams, ...sectionsParams.funnelAnalytics },
-				'funnel_analytics',
-			);
-			this.templateApi(apiPaths.dashboard.recruitmentPath, filterParams, 'recruitment_process');
-			this.templateApi(apiPaths.dashboard.jobPostSearch, filterParams, 'job_post_search');
-			this.templateApi(
-				apiPaths.dashboard.recruitmentConversions,
-				{ ...filterParams, ...sectionsParams.recruitmentConversions, limit: '3' },
-				'recruitment_conversions',
-			);
+		call: ({
+			filterParams,
+			sectionsParams,
+			userPermissions = {},
+		}: {
+			filterParams: any;
+			sectionsParams: any;
+			userPermissions: { [key: string]: boolean };
+		}) => {
+			const canShowJobPostData =
+				userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_PUBLISHED_JOBS_BREAKDOWN_AND_ACTIVE_JOBS_AGEING] ||
+				userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_ACTIVE_VACANCIES_BREAKDOWN_AND_VACANCY_ANALYSIS] ||
+				userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_EXPIRED_JOBS_STATUS_AND_CANDIDATE_SEARCHES] ||
+				userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_JOBS_BY_COUNTRIES_AND_CITIES] ||
+				userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_JOBS_DETAILS] ||
+				userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_AVERAGE_TIME_TO_APPROVE_REQUISITION] ||
+				userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_JOB_REQUISITION_BREAKDOWN];
+
+			const canShowJobApplicationData =
+				userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_APPLICANTS_ANALYSIS] ||
+				userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_JOBS_DETAILS] ||
+				userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_OFFERS_DETALIS];
+
+			const canShowJobPostSearch =
+				userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_EXPIRED_JOBS] ||
+				userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_SOON_TO_EXPIRE_JOBS] ||
+				userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_RECENTLY_ADDED_JOBS];
+
+			const canShowTemplatesList =
+				userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_CURRENT_HIRING_STATUS] ||
+				userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_RECRUITMENT_METRICS] ||
+				userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_RECRUITMENT_FUNNEL] ||
+				userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_LENGTH_OF_RECRUITMENT_PROCESS];
+
+			if (canShowJobPostData) {
+				this.templateApi(apiPaths.dashboard.getJobPostData, {
+					...filterParams,
+					...sectionsParams.vacancyAnalysisParams,
+					...sectionsParams.jobsByCountriesAndCities,
+				});
+			}
+
+			if (canShowJobApplicationData) {
+				this.templateApi(apiPaths.dashboard.getJobApplicationData, filterParams);
+			}
+
+			if (userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_APPLICATION_STATS]) {
+				this.templateApi(
+					apiPaths.dashboard.jobVsApplications,
+					{ ...filterParams, ...sectionsParams.jobsVsApplicationsParams },
+					'jobs_vs_applications',
+					'years_dropdown',
+				);
+			}
+
+			if (userPermissions.viewjobVacancyStats) {
+				this.templateApi(apiPaths.dashboard.TotalKeywordSearch, filterParams);
+			}
+
+			if (userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_CURRENT_HIRING_STATUS]) {
+				this.templateApi(
+					apiPaths.dashboard.currentHiringStatus,
+					{ ...filterParams, ...sectionsParams.currentHiringStatusParams },
+					'current_hiring_status',
+				);
+			}
+
+			if (userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_RECRUITMENT_FUNNEL]) {
+				this.templateApi(
+					apiPaths.dashboard.funnelAnalytics,
+					{ ...filterParams, ...sectionsParams.funnelAnalytics },
+					'funnel_analytics',
+				);
+			}
+
+			if (userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_LENGTH_OF_RECRUITMENT_PROCESS]) {
+				this.templateApi(apiPaths.dashboard.recruitmentPath, filterParams, 'recruitment_process');
+			}
+
+			if (canShowJobPostSearch) {
+				this.templateApi(apiPaths.dashboard.jobPostSearch, filterParams, 'job_post_search');
+			}
+
+			if (userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_RECRUITMENT_CONVERSIONS]) {
+				this.templateApi(
+					apiPaths.dashboard.recruitmentConversions,
+					{ ...filterParams, ...sectionsParams.recruitmentConversions, limit: '3' },
+					'recruitment_conversions',
+				);
+			}
+
 			this.templateApi(apiPaths.admin.jobPosting.getStatuses, undefined, 'job_status');
-			this.templateApi(apiPaths.admin.stagesBuilder.templates.list, undefined, 'template_list');
+
+			if (canShowTemplatesList) {
+				this.templateApi(apiPaths.admin.stagesBuilder.templates.list, undefined, 'template_list');
+			}
 		},
 		callJobRequisitionsApis: () => {
 			this.templateApi(apiPaths.dashboard.getJobPostData);
@@ -316,7 +380,7 @@ export class DashboardV2Service {
 		},
 	};
 
-	templateApi(url: string, params?: { [key: string]: string | string[] }, wantedKey?: string): void {
+	templateApi(url: string, params?: { [key: string]: string | string[] }, wantedKey?: string, subKey?: string): void {
 		this.http
 			.get(url, { params })
 			.pipe(takeUntil(this.isDestroyed))
@@ -326,6 +390,13 @@ export class DashboardV2Service {
 				} else {
 					this.allData = { ...this.allData, ...data };
 				}
+
+				// Sub key is in case we need to load data from a [wantedKey] but we need it to be in object root
+				// for example we have `years_dropdown`(subKey) inside `jobs_vs_applications`(wantedKey) that we need to load to all data
+				if (subKey) {
+					this.allData = { ...this.allData, [subKey]: data[subKey] };
+				}
+
 				this.allDataObservable$.next(this.allData);
 			});
 	}
@@ -482,7 +553,7 @@ export class DashboardV2Service {
 		const currentLang = this.currentUserService.getCurrentLanguage()?.toUpperCase() || LANGUAGE.EN;
 		const candidateTypeTranslation = this.translateService.instant('dashboard.candidate');
 		const adminTypeTranslation = this.translateService.instant('dashboard.admin');
-		const comma = this.translateService.instant('others.comma_v3');
+		const comma = this.translateService.instant('others.comma_v4');
 		return rejectedOffersData.docs.map(
 			({
 				approved_by_approvers,

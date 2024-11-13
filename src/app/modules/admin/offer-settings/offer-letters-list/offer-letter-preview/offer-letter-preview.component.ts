@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { OfferLetter } from '@shared/models/offer-letter';
 
 @Component({
@@ -6,7 +6,7 @@ import { OfferLetter } from '@shared/models/offer-letter';
 	templateUrl: './offer-letter-preview.component.html',
 	styleUrls: ['./offer-letter-preview.component.scss'],
 })
-export class OfferLetterPreviewComponent implements OnInit {
+export class OfferLetterPreviewComponent {
 	@Output() exitPreviewClicked = new EventEmitter<any>();
 	@Input() offerLetterItemDetails: OfferLetter = {
 		_id: '',
@@ -14,10 +14,6 @@ export class OfferLetterPreviewComponent implements OnInit {
 		content: '',
 		deleted: false,
 	};
-
-	constructor() {}
-
-	ngOnInit(): void {}
 
 	exitPreview(): void {
 		this.exitPreviewClicked.emit();

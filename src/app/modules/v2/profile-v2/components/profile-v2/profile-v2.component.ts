@@ -71,6 +71,7 @@ export class ProfileV2Component implements OnInit {
 		private currentUser: CurrentUserService,
 		private location: Location,
 		private profileSchemaService: ProfileSchemaService,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
@@ -347,11 +348,14 @@ export class ProfileV2Component implements OnInit {
 
 	apiCallFunctionTemplate(apiName: string, messageName: string, data: unknown, index: number): void {
 		this.profileService?.[apiName](data).subscribe(
-			() => {
+			(userData: { full_name: string; middle_name: string }) => {
 				this.showToastMessage(messageName);
 				this.modalService.dismissAll();
 				this.loadProfileData();
 				this.isLoading = false;
+				if (userData) {
+					this.currentUserService.updateUserDataInLocalStorage(userData);
+				}
 				if (this.editModal) {
 					this.editModal.componentInstance.isLoading = this.isLoading;
 				}

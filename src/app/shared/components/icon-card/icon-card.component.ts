@@ -11,6 +11,4 @@ export class IconCardComponent {
 	@Input() value?: any = '';
 	@Input() valueSecondaryLabel = '';
 	@Input() icon = '';
-
-	constructor() {}
 }

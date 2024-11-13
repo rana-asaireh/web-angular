@@ -67,8 +67,10 @@
         "warning_msg": "لقد أجريت بعض التغييرات ، هل انت متأكد انك تريد المغادرة دون حفظ؟",
         "create_new_job_extra_field": "إنشاء حقل إضافي لوظيفة شاغرة",
         "update_job_extra_field": "تحديث حقل إضافي لوظيفة شاغرة",
-        "create_new_interview_extra_field": "إنشاء حقل إضافي للمقابلة",
-        "update_interview_extra_field": "تحديث حقل إضافي للمقابلة",
+        "create_new_face-to-face-interview_extra_field": "إنشاء حقل إضافي للمقابلة الوجاهية",
+        "create_new_interview-form_extra_field": "إنشاء حقل إضافي للمقابلة",
+        "update_face-to-face-interview_extra_field": "تحديث حقل إضافي للمقابلة الوجاهية",
+        "update_interview-form_extra_field": "تحديث حقل إضافي للمقابلة",
         "insert_new_field": "إنشاء حقل إضافي جديد",
         "extra_field_added_successfully": "تم اضافة حقل اضافي جديد",
         "extra_field_updated_successfully": "تم تحديث الحقل الاضافي الجديد",
@@ -81,7 +83,8 @@
         "extra_fields": "الحقول الإضافية",
         "interview": "المقابلات",
         "interview_details": "تفاصيل المقابلة",
-        "face_to_face_interview": "اسئلة المقابلة الوجاهية"
+        "face_to_face_interview": "اسئلة المقابلة الوجاهية",
+        "interview_fields": "تخصيص حقول المقابلة"
     },
     "reminders": {
         "reminders": "المنبهات",
@@ -156,6 +159,7 @@
         "status.active": "مفعل",
         "status.deleted": "تم الحذف",
         "status.all": "الجميع",
+        "status.inactive": "غير فعال",
         "forms.create": "إنشاء",
         "forms.create_to": "إنشاء",
         "forms.edit": "تحديث",
@@ -167,7 +171,14 @@
         "users.can_receive_applicant": "استقبال طلب",
         "users.can_request_job": "طلب وظيفة",
         "users.job_title": "مسمى وظيفي",
-        "users.user_roles_title":"مسمى ادوار المستخدم"
+        "users.user_roles_title_v1":"مسمى أدوار المستخدم",
+        "granted_delegation":"التفويض الممنوح",
+        "delegate_user_roles_title":"مسمى أدوار المستخدم المفوض",
+        "delegate_to":"يُفَوِّض إلى",
+        "delegate_period":"فترة التفويض",
+        "delegate":"تفويض",
+        "not_specified":"غير محدد المدة",
+        "edit_user_delegation":"تعديل تفويض المستخدم"
     },
     "dropdown_values": {
         "create_new_dropdown_value": "إنشاء {{dropdown_value}}",
@@ -879,7 +890,17 @@
         "surveyThemes_list":"موضوعات الاستبيان - قائمة",
         "surveyThemes_create":"موضوعات الاستبيان - إنشاء",
         "surveyThemes_update":"موضوعات الاستبيان - تحديث",
-        "surveyThemes_delete":"موضوعات الاستبيان - حذف"
+        "surveyThemes_delete":"موضوعات الاستبيان - حذف",
+        "faceToFaceInterviewExtraFields": "أسئلة المقابلة الوجاهية",
+        "faceToFaceInterviewExtraFields_list": "أسئلة المقابلة الوجاهية - قائمة",
+        "faceToFaceInterviewExtraFields_create": "أسئلة المقابلة الوجاهية - إنشاء",
+        "faceToFaceInterviewExtraFields_update": "أسئلة المقابلة الوجاهية - تعديل",
+        "faceToFaceInterviewExtraFields_delete": "أسئلة المقابلة الوجاهية - حذف",
+        "interviewFormExtraFields": "حقول المقابلة الإضافية",
+        "interviewFormExtraFields_list": "حقول المقابلة الإضافية - قائمة",
+        "interviewFormExtraFields_create": "حقول المقابلة الإضافية - إنشاء",
+        "interviewFormExtraFields_update": "حقول المقابلة الإضافية - تعديل",
+        "interviewFormExtraFields_delete": "حقول المقابلة الإضافية - حذف"
     },
         "survey": {
             "filled_survey_error_msg": "الاستبيان خاصتك معبأ من قبل",
@@ -1050,13 +1071,6 @@
                 "content": "المحتوى"
             },
             "justification": "(سبب القبول أو الرفض)",
-            "cool_inc": {
-                "personal_information": "المعلومات الشخصية ",
-                "interview_assessment": "تقييم المقابلة",
-                "recruitment_use_only": "(لاستخدام فريق التوظيف فقط)",
-                "candidate_interview": "مقابلة المرشح",
-                "evaluation_form": "استمارة تقييم"
-            },
             "save_as_draft": "حفظ كمسودة",
              "select": "اختر",
             "the_category_already_exist": "الفئة موجودة بالفعل!"
@@ -1238,7 +1252,7 @@
             "select_benefit_type": "حدد نوع المزايا/ الخصومات",
             "total_main_percentage_should_equal_100": "يجب أن يساوي مجموع النسب المئوية 100",
             "total_sub_percentage_should_be_less_than_100": "يجب أن يكون إجمالي النسب المئوية الفرعية أقل من 100",
-            "are_you_sure_want_to_delete_this_benefit": "هل أنت متأكد أنك تريد حذف هذه المزايا/ الخصومات؟",
+            "are_you_sure_want_to_delete_this_benefit_v1": "هل أنت متأكد أنك تريد حذف هذه المزايا/ الخصومات؟",
             "project_name": "اسم المشروع",
             "project_location": "موقع المشروع",
             "all_cities" : "جميع المدن",
@@ -1278,7 +1292,9 @@
             "approvers": "الموافقون",
             "approval_flow":"مسار الموافقة"
         },
-
+        "interview_settings": {
+            "interview_settings": "إعدادات المقابلة"
+        },
         "email_templates": {
             "no_templates_found" : "لم يتم العثور على قوالب",
             "checklist_item": "عنصر القائمة",
@@ -1518,6 +1534,8 @@
             "number_of_questions":"عدد الأسئلة"
         },
         "form_builder": {
+            "label_ar": "التسمية باللغة العربية",
+            "label_en": "التسمية باللغة الإنجليزية",
             "career_fair":"معرض الوظائف",
             "is_sensitive_data": "بيانات حساسة",
             "prefix" : "البادئة",
@@ -1814,11 +1832,7 @@
             "Universities": "الجامعات",
             "Visastatuses": "حالة التأشيرة",
             "category": "الفئة",
-            "Fahr": "FAHR",
             "Inviews": "انفيوز",
-            "Ntis": "NTIS",
-            "Snb": "SNB",
-            "Tadawul": "تداول",
             "Career fair events": "فعاليات معرض التوظيف",
             "Nouns": "أسماء",
             "Terms and conditions": "الشروط والأحكام",

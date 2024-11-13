@@ -22,6 +22,7 @@ import { ADMIN_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { INTERVIEW_TYPES } from '@shared/constants/general';
 import { Subscription } from 'rxjs';
 import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
+import { isMobileView } from '@shared/utilities/mobile-utils';
 
 @Component({
 	selector: 'hyr-search-schema-builder',
@@ -37,6 +38,7 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 	@Input() defaultValues: { [key in string]: string } = {};
 	@Input() schemaBuilderFormGroup: FormGroup = new FormGroup({});
 	@Input() customizedFilter = false;
+	@Input() withSearchFilter = false;
 	@Input() listOfCustomizedFilters?: { [key: string]: boolean };
 	@ContentChild('advancedSchemaFilterTemplate') advancedSchemaFilterTemplate!: TemplateRef<any>;
 	@Output() resetSearch = new EventEmitter();
@@ -48,9 +50,7 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 	EXTEND_INPUTS_TYPES = EXTENDED_INPUT_BUILDER_TYPES;
 	defaultGradingSystem = '100';
 	userLanguage = '';
-	isMobileView =
-		window.innerWidth <=
-		Number(getComputedStyle(document.body).getPropertyValue('--breakpoint-lg').replace('px', ''));
+	isMobileView = isMobileView();
 	interviewParams = {
 		[INTERVIEW_TYPES.UPCOMING]: {
 			status: INTERVIEW_TYPES.UPCOMING,
@@ -64,6 +64,7 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 		[INTERVIEW_TYPES.CANCELLED]: {},
 	};
 	routeSubscription?: Subscription;
+
 	constructor(
 		public paginationService: PaginationService,
 		public filtersV2Service: FiltersV2Service,

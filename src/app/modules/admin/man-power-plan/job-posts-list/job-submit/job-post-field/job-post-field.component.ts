@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
@@ -11,7 +11,7 @@ import { Checkbox } from '@shared/components/form-inputs/components/checkbox/che
 	templateUrl: './job-post-field.component.html',
 	styleUrls: ['./job-post-field.component.scss'],
 })
-export class JobPostFieldComponent implements OnInit, OnChanges {
+export class JobPostFieldComponent implements OnChanges {
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() field: JobPostField | null = null;
 	@Input() visibilityField: Checkbox | null = null;
@@ -42,8 +42,6 @@ export class JobPostFieldComponent implements OnInit, OnChanges {
 		public jobPostFieldService: JobPostFieldService,
 		private inputsGeneratorService: InputsGeneratorService,
 	) {}
-
-	ngOnInit(): void {}
 
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes.field?.currentValue) {

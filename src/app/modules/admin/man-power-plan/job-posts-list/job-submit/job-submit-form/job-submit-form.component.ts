@@ -67,7 +67,7 @@ import {
 	UNLIMITED_LIST_LIMIT,
 } from '@shared/constants/inputs';
 import { LANGUAGE } from '@shared/constants/website-settings';
-import { LOOKUPS } from '@shared/constants/jobs';
+import { JOB_VISABILITY, LOOKUPS } from '@shared/constants/jobs';
 import { OrgStructureService } from 'src/app/modules/admin/org-structure/service/org-structure.service';
 import { isNotNullable } from '@shared/utilities/object';
 import { JobPostGETModel } from '@shared/models/job-post.model';
@@ -305,6 +305,28 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				switchSize: 'sm',
 			},
 		}),
+		isJobExpiryDateVisible: new Checkbox({
+			key: 'isJobExpiryDateVisible',
+			label: 'man_power_plan.visibility',
+			value: true,
+			config: {
+				labelClasses: 'mx-0 ',
+				hideTopLabel: true,
+				isSwitch: true,
+				switchSize: 'sm',
+			},
+		}),
+		isSectorVisible: new Checkbox({
+			key: 'isSectorVisible',
+			label: 'man_power_plan.visibility',
+			value: true,
+			config: {
+				labelClasses: 'mx-0 ',
+				hideTopLabel: true,
+				isSwitch: true,
+				switchSize: 'sm',
+			},
+		}),
 	};
 
 	extraDetailsFields: JobPostField[] = [
@@ -388,6 +410,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			key: 'jobExpiryDate',
 			label: 'job_expiry_date',
 			classes: 'col-md-6  col-xl-4 col-xxl-3 mb-3',
+			visibilityField: 'isJobExpiryDateVisible',
 			value: generateDateObject(new Date().setDate(this.dayOfTommorow)),
 			validation: {
 				required: true,
@@ -477,6 +500,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			label: 'sector',
 			placeHolder: 'select',
 			classes: 'col-md-6  col-xl-4 col-xxl-3 mb-3',
+			visibilityField: 'isSectorVisible',
 			options: [],
 			dropDownSearch: (event: any, field: JobPostField) => {
 				field.lastRequestedPage = 0;
@@ -1610,6 +1634,16 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				schema: this.visibilityOnJobSeekersFields.isJoiningDateVisible,
 			});
 			this.addFormControlToFormGroup({
+				name: 'isJobExpiryDateVisible',
+				key: 'jobExpiryDate',
+				schema: this.visibilityOnJobSeekersFields.isJobExpiryDateVisible,
+			});
+			this.addFormControlToFormGroup({
+				name: 'isSectorVisible',
+				key: 'sector',
+				schema: this.visibilityOnJobSeekersFields.isSectorVisible,
+			});
+			this.addFormControlToFormGroup({
 				name: 'similar_job_titles',
 				key: 'similar_job_titles',
 				schema: this.similarJobTitles,
@@ -1677,6 +1711,16 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		if (this.form.controls.internalHiring) {
 			this.form.controls.internalHiring.patchValue(this.formInitialValue?.internalHiring || 'both');
 		}
+
+		if (
+			this.formInitialValue?.visibleToJobseeker === undefined &&
+			this.form.controls.visibleToJobseeker &&
+			this.websiteSettings?.job_post_visibility !== JOB_VISABILITY.NEITHER
+		) {
+			this.form.controls.visibleToJobseeker.patchValue(
+				this.websiteSettings?.job_post_visibility === JOB_VISABILITY.YES,
+			);
+		}
 		if (changes?.formInitialValue?.currentValue?.jobseeker_registration_form) {
 			this.registrationFormsData = [...this.formInitialValue?.jobseeker_registration_form];
 			this.formInitialValue.jobseeker_registration_form = (this.formInitialValue
@@ -1719,6 +1763,8 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				isMaritalStatusVisible: this.formInitialValue.hiddenFields?.marital_status,
 				isMonthlySalaryVisible: this.formInitialValue.hiddenFields?.monthly_salary_range,
 				isJoiningDateVisible: this.formInitialValue.hiddenFields?.joining_date,
+				isSectorVisible: this.formInitialValue.hiddenFields?.sector,
+				isJobExpiryDateVisible: this.formInitialValue.hiddenFields?.expiry_date,
 			});
 			if (this.formInitialValue.orgStructure && this.adminList?.docs?.length) {
 				this.form.get('orgStructure')?.setValue(this.formInitialValue.orgStructure);
@@ -1774,7 +1820,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			if (!this.jobPost?.extra_details?.targeted_date_internal_hiring) {
 				this.formInitialValue = { ...this.formInitialValue, convertToBePublicDate: null };
 			}
-
 			[...this.jobPostFieldService.dropdownFields, ...this.jobPostFieldService.tagsFields].forEach(fieldName => {
 				const fieldObject = this.getExtraDetailsFieldSchema(fieldName);
 				if (fieldObject) {
@@ -2611,8 +2656,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			controlName: 'salaryScaleLevels',
 		});
 	}
-
-	onSubmit(): void {}
 
 	setRecruitersInDropdown(fromTemplate: boolean): void {
 		const options = this.convertAdminsToOptions(this.recruitersList?.docs || []);

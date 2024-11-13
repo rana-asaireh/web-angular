@@ -1,5 +1,5 @@
-<div class="d-flex align-items-center light-shadow primary-radius gap-1 w-100 w-lg-auto">
-	<div class="d-flex flex-wrap flex-lg-nowrap gap-2 w-auto text-color">
+<div class="d-flex align-items-center flex-wrap w-100 w-lg-auto light-shadow primary-radius gap-1 no-gutters">
+	<div class="d-flex flex-wrap flex-lg-nowrap w-auto col-12 col-lg-auto gap-2 text-color">
 		<div class="d-flex flex-wrap w-100 w-lg-auto">
 			<hyr-form-input
 				class="mr-1"
@@ -7,11 +7,11 @@
 				[input]="selectFirstPage"
 				[form]="form"
 				*ngIf="showSelectFirstPage"
-				[ngbTooltip]="'man_power_plan.select_first_page_tooltip' | translate"
+				[ngbTooltip]="canShowTooltip ? ('man_power_plan.select_first_page_tooltip' | translate) : ''"
 			>
 			</hyr-form-input>
-			<span class="font-weight-bold" *ngIf="!allSelected && (selectFirstPage.value || selectedItems.length)">
-				({{ selectedItems?.length || selectedCount }})</span
+			<span class="font-weight-bold" *ngIf="!allSelected && (selectFirstPage.value || numberOfSelectedItems)">
+				({{ numberOfSelectedItems }})</span
 			>
 		</div>
 		<div class="d-flex flex-wrap w-100 w-lg-auto row-gap-1">
@@ -21,24 +21,25 @@
 				(checkboxUpdated)="selectAllCheckboxUpdated($event)"
 				[input]="selectAllPagesInput"
 				[form]="form"
-				[ngbTooltip]="'man_power_plan.select_first_page_tooltip' | translate"
+				[ngbTooltip]="canShowTooltip ? ('man_power_plan.select_first_page_tooltip' | translate) : ''"
 			>
 			</hyr-form-input>
 			<span
 				class="font-weight-bold"
 				*ngIf="allSelected"
-				[ngbTooltip]="'man_power_plan.all_pages_selected_tooltip' | translate"
+				[ngbTooltip]="canShowTooltip ? ('man_power_plan.all_pages_selected_tooltip' | translate) : ''"
 				>( {{ 'man_power_plan.all_pages_selected' | translate }} )</span
 			>
 		</div>
 	</div>
 	<div
-		class="d-flex p-0 flex-wrap"
-		*ngIf="allSelected || (selectedCount && selectFirstPage.value) || selectedItems?.length"
+		class="d-flex flex-column flex-lg-row p-0 flex-wrap col-12 col-lg-auto no-gutters gap-1"
+		*ngIf="allSelected || numberOfSelectedItems"
 	>
 		<hyr-button
 			*ngFor="let action of actions"
-			classes="btn-outline-primary btn-sm mx-1"
+			class="col-12 col-lg-auto"
+			[block]="true"
 			[label]="action.label"
 			(clicked)="performAction(action)"
 		></hyr-button>

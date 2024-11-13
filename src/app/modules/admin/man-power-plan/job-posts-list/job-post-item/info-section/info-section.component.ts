@@ -1,16 +1,14 @@
 import { Component, Input, OnInit, OnChanges, SimpleChanges, Output, EventEmitter } from '@angular/core';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { JobPost, Status } from '@shared/models/job-post-item.model';
-import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormGroup } from '@angular/forms';
-import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { InputBase } from '@shared/components/form-inputs/input-base';
-import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { Admin } from '@shared/models/admin.model';
 import { USER_TYPES } from '@shared/constants/users';
 import { JOBS_TABS, JOB_STATUS } from '@shared/constants/jobs';
 import { JobApproversModalComponent } from '../job-approvers-modal/job-approvers-modal.component';
+import { APPROVAL_STATUS } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-info-section',
@@ -31,28 +29,19 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 	status!: Status;
 	actions: any[] = [];
 	currency = '';
-	expiryDateForm: FormGroup = new FormGroup({});
-	expiryDate!: Datepicker;
-	shareToAgencyModalReference: NgbModalRef | null = null;
-	addRecruiterModalRef: NgbModalRef | null = null;
 	agenciesString = '';
 	JOB_STATUS = JOB_STATUS;
-	jobSelected: InputBase<string | boolean> = new Checkbox({
-		key: 'jobSelected',
-		label: '',
-		value: false,
-		config: {
-			hideTopLabel: true,
-			isSwitch: false,
-			switchSize: 'sm',
-		},
-	});
 	currentUserLanguage = '';
 	canAssignRecruiter = true;
 	isAssignRecruiterEnabled = false;
 	approvers: { admins: Admin[]; unit_id: string; _id: string }[] = [];
 	document = document;
 	JOBS_TABS = JOBS_TABS;
+	statusOfjobPostLatestStatus?: Status;
+	jobPostLatestStatusBy?: Admin;
+	jobPostLatestStatusOnBehalf?: Admin;
+	jobPostLatestStatusAt?: Date;
+	APPROVAL_STATUS = APPROVAL_STATUS;
 
 	constructor(private modalService: NgbModal, private currentUserService: CurrentUserService) {}
 
@@ -63,6 +52,7 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 		if (changes.jobPost) {
 			this.formatRecruiterStr();
 			this.formatHiringMgrStr();
+			this.getjobPostLatestStatusData();
 			if (this.currentUserService.getUserType() === USER_TYPES.ADMIN) {
 				this.agenciesString = this.getAgenciesString(this.jobPost);
 			}
@@ -129,5 +119,13 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 		if (status_history?.length) {
 			this.status = status_history[status_history.length - 1].status;
 		}
+	}
+
+	getjobPostLatestStatusData(): void {
+		const { on_behalf, by, at, status } = this.jobPost?.latest_status || {};
+		this.jobPostLatestStatusOnBehalf = on_behalf;
+		this.jobPostLatestStatusBy = by;
+		this.jobPostLatestStatusAt = at;
+		this.statusOfjobPostLatestStatus = status;
 	}
 }

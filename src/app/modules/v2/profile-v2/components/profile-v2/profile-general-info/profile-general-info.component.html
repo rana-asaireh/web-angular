@@ -149,18 +149,6 @@
 			<hyr-internal-database-section [candidateData]="profile"></hyr-internal-database-section>
 		</ng-template>
 	</hyr-primary-card-wrapper>
-
-	<!-- ::TODO: implement it with social media for profile -->
-	<!-- <div class="d-flex social-links mt-2">
-		<div *ngFor="let social of socials">
-			<a
-				target="_blank"
-				*ngIf="this.fields && this.fields[social.key]"
-				href="{{ getClickableLink(this.fields[social.key]) }}"
-				class="text-primary  mr-1 p-0 fs-30 icomoon-{{ social.icon }} rounded"
-			></a>
-		</div>
-	</div> -->
 </div>
 <ng-template #empty>
 	<span class="text-color">{{ 'others.not_found' | translate }}</span>
