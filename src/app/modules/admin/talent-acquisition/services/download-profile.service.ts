@@ -214,7 +214,7 @@ export class DownloadProfileService {
 		}
 		const translate = this.translate;
 		const currentLang = this.translate.currentLang.toUpperCase();
-		const comma = this.translate.instant('others.comma_v3');
+		const comma = this.translate.instant('others.comma_v4');
 
 		return Object.keys(jobSeeker?.custom_fields || {})
 			?.map((fieldKey: any) => {

@@ -5,6 +5,7 @@
         "privacy_policy": "Privacy Policy",
         "technical_support" : "Technical Support",
         "switch_to_cloudflare_recaptcha" : "Switch to Cloudflare ReCAPTCHA",
+        "prevent_agencies_from_adding_existing_candidates" : "Agency | Prevent Duplicate Candidate Accounts",
         "hide_national_security_id" : "Hide National Security ID",
         "hide_residency_id" : "Hide Residency ID",
         "company_name_en" : "Company Name (English)",

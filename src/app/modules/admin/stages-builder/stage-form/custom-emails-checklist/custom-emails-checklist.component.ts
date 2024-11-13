@@ -118,8 +118,6 @@ export class CustomEmailsChecklistComponent implements OnChanges {
 	};
 	keyReference = 0;
 
-	constructor() {}
-
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes?.customEmailsOptions.currentValue && this.customEmailsOptions) {
 			this.sharedWithAgencyCustomEmail.options = this.customEmailsOptions;

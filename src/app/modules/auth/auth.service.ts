@@ -220,7 +220,7 @@ export class AuthService {
 		return new Observable(subscribe => {
 			this.msalLoginWindow = window.open(window.location.origin + '/assets/html/microsoft-login.html');
 			this.msalLoginWindow.onload = () => {
-				this.msalLoginWindow.msauth(clientId, authority || "");
+				this.msalLoginWindow.msauth(clientId, authority || '');
 			};
 			if (this.msalAuthChannel) {
 				this.msalAuthChannel.onmessage = (response: MessageEvent<{ result: boolean; response: any }>) => {

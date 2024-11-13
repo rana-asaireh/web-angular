@@ -340,7 +340,7 @@ export class InterviewItemComponent implements OnInit {
 			this.isSiteEmployer ||
 			this.interview.interviewers.some(interviewer => {
 				return (
-					interviewer.interviewer._id === this.currentUserService.getUserData().user._id &&
+					interviewer.interviewer?._id === this.currentUserService.getUserData().user._id &&
 					!interviewer?.listener
 				);
 			});
@@ -352,6 +352,7 @@ export class InterviewItemComponent implements OnInit {
 			// if interview time passed and evaluation form not filled allow filling evaluation form
 			this.canFillEvaluation = true;
 		}
+
 		const differenceInMSeconds = getDifferenceInMS(this.interviewDate, now);
 		// if interview time hasn't passed yet set number of days until interview
 		this.daysUntilInterview =
@@ -373,7 +374,7 @@ export class InterviewItemComponent implements OnInit {
 		});
 		if (this.currentEvaluation) {
 			this.evaluator = this.fullNamePipe.transform(
-				this.interview.evaluation.find(evaluator => evaluator.by._id === currentUserId)?.by as any,
+				this.interview.evaluation.find(evaluator => evaluator.by?._id === currentUserId)?.by as any,
 			);
 			this.evaluationForm = this.currentEvaluation.evaluation_form;
 			return this.currentEvaluation.submitted;
@@ -594,7 +595,7 @@ export class InterviewItemComponent implements OnInit {
 	}
 
 	isInterviewerSubmittedEvalution(interviewers: Interviewer[], evaluation: Evaluation): boolean {
-		const evaluerId = evaluation.by._id;
+		const evaluerId = evaluation.by?._id;
 		return !!interviewers?.filter(interviewer => interviewer?.interviewer?._id === evaluerId).length;
 	}
 

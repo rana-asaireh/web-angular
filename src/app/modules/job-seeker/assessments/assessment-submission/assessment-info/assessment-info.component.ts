@@ -12,5 +12,4 @@ export class AssessmentInfoComponent {
 	@Input() status!: typeof SUBMISSION_STATUS;
 	@Input() alignItems: 'align-items-end' | 'align-items-center' = 'align-items-end';
 	@Output() assessmentCompleted = new EventEmitter();
-	constructor() {}
 }

@@ -1005,12 +1005,11 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 							classname: 'bg-success text-light',
 						},
 					);
-					this.refreshApplicant.emit();
-					this.interviewActionFromEditMode = false;
 					this.loadActiveInterviewAndEvaluationResults(
 						this.application._id,
 						this.application.current_stage.stage._id,
 					);
+					this.interviewActionFromEditMode = false;
 					this.inviteBtnDisabled = false;
 				},
 				() => (this.inviteBtnDisabled = false),

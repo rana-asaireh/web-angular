@@ -17,8 +17,6 @@ export class InviewsSliderCardComponent implements OnChanges {
 	@Output() valueChanged: EventEmitter<any> = new EventEmitter();
 	INVIEWS_LEVEL = INVIEWS_LEVEL;
 
-	constructor() {}
-
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes.value?.currentValue) {
 			this.level = this.cultureFitLevel(this.value);

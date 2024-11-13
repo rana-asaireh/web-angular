@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, Input, OnInit } from '@angular/core';
+import { AfterViewInit, Component, Input } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
@@ -15,7 +15,7 @@ import { fromNgbDateToDate, generateDateObject } from '@shared/utilities/dates';
 	templateUrl: './employee-compensation-and-benefit-form-modal.component.html',
 	styleUrls: ['./employee-compensation-and-benefit-form-modal.component.scss'],
 })
-export class EmployeeCompensationAndBenefitFormModalComponent implements OnInit, AfterViewInit {
+export class EmployeeCompensationAndBenefitFormModalComponent implements AfterViewInit {
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() isEditMode = false;
 	@Input() selectedItemForEdit: CompensationAndBenefitItem | undefined;
@@ -84,8 +84,6 @@ export class EmployeeCompensationAndBenefitFormModalComponent implements OnInit,
 			this.showFillBothDatesMsg = false;
 		}
 	}
-
-	ngOnInit(): void {}
 
 	addControlsToForm(): void {
 		this.compensationAndBenefitForm.addControl(
