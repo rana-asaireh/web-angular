@@ -1400,7 +1400,7 @@
         "email" : "Email Template",
         "action" : "Action",
         "form_details" : "Form Details",
-        "document_file_upload" : "Document file upload",
+        "default_template" : "Default Template",
         "officer" : "Officer",
         "optional": "Optional",
         "initial_signature" : "Initial Signiture",
