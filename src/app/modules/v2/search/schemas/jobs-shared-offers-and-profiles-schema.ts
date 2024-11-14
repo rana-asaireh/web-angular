@@ -12,6 +12,7 @@ export const getJobsSharedOffersOrProfilesSchema = ({
 		{
 			key: 'date',
 			label: 'Date',
+			isDateRangeSchema: true,
 			filter_inputs: [
 				{
 					config: { hideTopLabel: true },
