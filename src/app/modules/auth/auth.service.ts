@@ -652,7 +652,7 @@ export class AuthService {
 			});
 			this.showLoginSuccessMessage();
 			if (returnUrl) {
-				this.router.navigate([returnUrl]).then(
+				this.router.navigateByUrl(returnUrl).then(
 					success => {
 						if (!success) {
 							this.navigateToDefaultPage();

@@ -158,6 +158,7 @@ export interface WebsiteSettings {
 	enable_internal_job_publish_notification: boolean;
 	job_post_visibility: string;
 	delegation_feature: boolean;
+	restrict_job_post_visibility_by_registration_form: boolean;
 }
 
 export type WebsiteSettingsTranslationsFields = {

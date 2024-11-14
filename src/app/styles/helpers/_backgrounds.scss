@@ -96,6 +96,39 @@
 	background-color: $light-grey;
 }
 
+$social-colors: (
+	facebook: $vivid-blue,
+	linkedin: $strong-blue,
+	whatsapp: $strong-cyan,
+	twitter: $black,
+	email: $gray-300,
+);
+
+@mixin bg-social($jobSource) {
+	background: #ffffff;
+	background-color: map-get($social-colors, $jobSource);
+}
+
+.bg-facebook {
+	@include bg-social(facebook);
+}
+
+.bg-linkedin {
+	@include bg-social(linkedin);
+}
+
+.bg-whatsapp {
+	@include bg-social(whatsapp);
+}
+
+.bg-twitter {
+	@include bg-social(twitter);
+}
+
+.bg-email {
+	@include bg-social(email);
+}
+
 @for $i from 1 through 9 {
 	.bg-primary-#{$i*10} {
 		background-color: color-mix(in srgb, var(--primary), #0000 calc(90% - ($i * 10%)));

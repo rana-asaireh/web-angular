@@ -272,6 +272,15 @@
         "include_all_sub_units":"تضمين جميع الوحدات الفرعية",
         "last_stage_status":"حالة آخر مرحلة",
         "search": "بحث",
-        "total_candidates_in_stage": "إجمالي المرشحين في المرحلة"
+        "total_candidates_in_stage": "إجمالي المرشحين في المرحلة",
+         "job_sourcing": {
+        "summary": "ملخص مصادر التوظيف",
+        "linkedin": "لينكد ان",
+        "facebook" :"فيسبوك",
+        "twitter": "تويتر",
+        "whatsapp": "واتس اب",
+        "email": "البريد الالكتروني",
+        "gulf": "نوكري غلف"
+        }
         }
 }
