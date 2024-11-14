@@ -13,6 +13,7 @@ import {
 	DashboardTableRow,
 	JobsTitlesList,
 	LastStageJobsResponse,
+	JobSourcingItem,
 } from '@shared/models/dashboard-data.model';
 import { DASHBOARD_JOB_STATUS } from '@shared/constants/jobs';
 import { DropdownItem } from '@shared/models/dropdown-list-item.model';
@@ -27,6 +28,8 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 import { getLastStageColumnsSchema } from '@v2/dashboard-v2/schemas/last-stage-columns-schema';
+import { JOB_SOURCING_DATA } from '@shared/constants/dashboard';
+import { SocialMediaSettings } from '@shared/models/social-media-settings';
 
 @Injectable({
 	providedIn: 'root',
@@ -383,6 +386,10 @@ export class DashboardV2Service {
 			if (canShowTemplatesList) {
 				this.templateApi(apiPaths.admin.stagesBuilder.templates.list, undefined, 'template_list');
 			}
+
+			if (userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_JOB_SOURCING_CHANNELS]) {
+				this.templateApi(apiPaths.dashboard.getJobsSources, filterParams, 'job_sourcing_channels');
+			}
 		},
 		callJobRequisitionsApis: () => {
 			this.templateApi(apiPaths.dashboard.getJobPostData);
@@ -710,6 +717,41 @@ export class DashboardV2Service {
 				},
 			};
 		});
+	}
+
+	generateJobSourcingItemsToShow(jobSourcingData: JobSourcingItem[], socialMediaSettings: SocialMediaSettings) {
+		const results: JobSourcingItem[] = [];
+		this.checkCanShowJobSourcingSection(jobSourcingData, socialMediaSettings, results);
+		return results.sort((a: { count: number }, b: { count: number }) => b.count - a.count);
+	}
+
+	checkCanShowJobSourcingSection(
+		jobSourcingData: JobSourcingItem[],
+		socialMediaSettings: SocialMediaSettings,
+		results: JobSourcingItem[],
+	) {
+		const enabledSources = this.getEnabledSocialMediaSources(socialMediaSettings);
+		const hasJobSourcingData = jobSourcingData && jobSourcingData.length > 0;
+		const jobSourcingItemsToShow = hasJobSourcingData
+			? jobSourcingData
+			: enabledSources.map(source => ({ source, count: 0 }));
+
+		jobSourcingItemsToShow.forEach(item => {
+			const sourceKey = item.source.toUpperCase() as keyof typeof JOB_SOURCING_DATA;
+			if (sourceKey in JOB_SOURCING_DATA && (item.count > 0 || enabledSources.includes(sourceKey))) {
+				results.push({
+					count: item.count,
+					source: sourceKey.toLowerCase(),
+					...JOB_SOURCING_DATA[sourceKey],
+				});
+			}
+		});
+	}
+
+	getEnabledSocialMediaSources(socialMediaSettings: SocialMediaSettings): (keyof typeof JOB_SOURCING_DATA)[] {
+		return Object.keys(socialMediaSettings)
+			.filter(key => socialMediaSettings[key as keyof SocialMediaSettings])
+			.map(setting => setting.replace(/show_|_icon/g, '').toUpperCase()) as (keyof typeof JOB_SOURCING_DATA)[];
 	}
 
 	destroyApiCall(): void {

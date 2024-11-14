@@ -294,3 +294,10 @@ export interface ColumnsSchema {
 	key: string;
 	header: string;
 }
+
+export interface JobSourcingItem {
+	count: number;
+	source: string;
+	icon: string;
+	backgroundColor: string;
+}
