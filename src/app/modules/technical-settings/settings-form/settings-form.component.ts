@@ -1462,6 +1462,50 @@ export class SettingsFormComponent implements OnInit {
 			switchSize: 'sm',
 		},
 	};
+	EnableInternalJobPublishNotification: DynamicInput = {
+		key: 'enable_internal_job_publish_notification',
+		label: 'technical_settings.enable_internal_job_publish_notification',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+	preventAgenciesFromAddingExistingCandidates: DynamicInput = {
+		key: 'prevent_agencies_from_adding_existing_candidates',
+		label: 'technical_settings.prevent_agencies_from_adding_existing_candidates',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+	hideResidencyId: DynamicInput = {
+		key: 'show_residency_id',
+		label: 'technical_settings.hide_residency_id',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+	hideNationalSecurityId: DynamicInput = {
+		key: 'show_national_security_id',
+		label: 'technical_settings.hide_national_security_id',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
 
 	getWebsiteSettings(): void {
 		this.websiteSettingsService.loadWebsiteSettings().subscribe(websiteSettings => {
@@ -1570,6 +1614,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.msteams_enabled = !!websiteSettings.msteams_settings?.enabled;
 			formValue.msteams_api_link = websiteSettings.msteams_settings?.required_fields?.api_link;
 			formValue.msteams_client_id = websiteSettings.msteams_settings?.required_fields?.client_id;
+			formValue.msteams_authority = websiteSettings.msteams_settings?.required_fields?.authority;
 			formValue.zoom_enabled = !!websiteSettings.zoom_settings?.enabled;
 			formValue.zoom_api_link = websiteSettings.zoom_settings?.required_fields?.api_link;
 			formValue.zoom_client_id = websiteSettings.zoom_settings?.required_fields?.client_id;
@@ -1628,6 +1673,11 @@ export class SettingsFormComponent implements OnInit {
 			formValue.enable_salary_percentage_calculation = websiteSettings.enable_salary_percentage_calculation;
 			formValue.enable_onsite_offer_invitation = websiteSettings.enable_onsite_offer_invitation;
 			formValue.switch_to_cloudflare_recaptcha = websiteSettings.switch_to_cloudflare_recaptcha;
+			formValue.enable_internal_job_publish_notification =
+				websiteSettings.enable_internal_job_publish_notification;
+			formValue.prevent_agencies_from_adding_existing_candidates =
+				websiteSettings.prevent_agencies_from_adding_existing_candidates;
+			formValue.show_residency_id = !websiteSettings.show_residency_id;
 			formValue.show_job_suggestions = websiteSettings.show_job_suggestions;
 			formValue.evaluation_form_score = websiteSettings.evaluation_form_score;
 			formValue.company_name_en = websiteSettings.translations[LANGUAGE.EN.toUpperCase()].company_name;
@@ -1937,6 +1987,7 @@ export class SettingsFormComponent implements OnInit {
 				msteams_enabled: this.formGroup.value.msteams_enabled,
 				msteams_api_link: this.formGroup.getRawValue().msteams_api_link,
 				msteams_client_id: this.formGroup.getRawValue().msteams_client_id,
+				msteams_authority: this.formGroup.getRawValue().msteams_authority,
 				zoom_enabled: this.formGroup.value.zoom_enabled,
 				zoom_api_link: this.formGroup.getRawValue().zoom_api_link,
 				zoom_client_id: this.formGroup.getRawValue().zoom_client_id,
@@ -2017,6 +2068,12 @@ export class SettingsFormComponent implements OnInit {
 				hiring_manager_suggesting_job: !!this.formGroup.value.hiring_manager_suggesting_job,
 				enable_salary_percentage_calculation: !!this.formGroup.value.enable_salary_percentage_calculation,
 				switch_to_cloudflare_recaptcha: !!this.formGroup.value.switch_to_cloudflare_recaptcha,
+				enable_internal_job_publish_notification: !!this.formGroup.value
+					.enable_internal_job_publish_notification,
+				prevent_agencies_from_adding_existing_candidates: !!this.formGroup.value
+					.prevent_agencies_from_adding_existing_candidates,
+				show_national_security_id: !this.formGroup.value.show_national_security_id,
+				show_residency_id: !this.formGroup.value.show_residency_id,
 				enable_onsite_offer_invitation: !!this.formGroup.value.enable_onsite_offer_invitation,
 				evaluation_form_score: this.formGroup.value.evaluation_form_score + '',
 				hide_jobs_from_candidate_side: !!this.formGroup.value.hide_jobs_from_candidate_side,

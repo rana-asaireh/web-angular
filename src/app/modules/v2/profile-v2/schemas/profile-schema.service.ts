@@ -306,6 +306,10 @@ export class ProfileSchemaService {
 						validations: {
 							exists: true,
 						},
+						schemaConfig: {
+							dependsOnWebsiteSettingKeys: ['show_residency_id'],
+							fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
+						},
 						type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 						formatterKey: 'text',
 					},
@@ -406,7 +410,7 @@ export class ProfileSchemaService {
 						type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 						formatterKey: 'text',
 						schemaConfig: {
-							dependsOnWebsiteSettingKeys: ['internal_database'],
+							dependsOnWebsiteSettingKeys: ['internal_database', 'show_national_security_id'],
 							fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 						},
 					},

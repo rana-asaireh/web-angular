@@ -99,6 +99,8 @@
         "job_information": "Job Information",
         "approval_status": "Approval Status",
         "your_feedback_already_submitted": "Thank you for submitting your feedback",
+        "candidate_accepted_offer_message":"Thank you for the decision you've taken to join us, our recruitment team will reach out to you for further action",
+        "candidate_rejected_offer_message":"We're sorry to hear you've decided to decline the offer",
         "you_cant_submit_feedback_now": "You can't submit your feedback now",
         "accept_candidate_profile": "Accept candidate profile",
         "reject_candidate_profile": "Reject candidate profile",
