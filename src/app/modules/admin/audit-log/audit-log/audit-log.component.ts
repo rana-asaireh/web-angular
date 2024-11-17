@@ -41,13 +41,21 @@ export class AuditLogComponent implements OnInit, OnDestroy {
 	}
 
 	loadData(): void {
+		const queryParams = this.route.snapshot.queryParams;
 		this.auditLogService
 			.getLogsList({
 				query: this.searchInputValue,
-				...this.route.snapshot.queryParams,
+				...queryParams,
 			})
 			.subscribe(
 				(data: AuditLog[]) => {
+					if (!data.length && queryParams.prev_id) {
+						return this.updatePaginationParams({
+							next_id: undefined,
+							prev_id: undefined,
+						});
+					}
+
 					this.auditLogList = data;
 					this.isLoading = false;
 				},
