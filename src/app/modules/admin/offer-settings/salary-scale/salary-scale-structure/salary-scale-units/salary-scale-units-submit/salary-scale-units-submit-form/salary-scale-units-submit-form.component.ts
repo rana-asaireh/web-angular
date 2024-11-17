@@ -157,6 +157,9 @@ export class SalaryScaleUnitsSubmitFormComponent implements OnChanges, OnInit {
 			key: 'name',
 			label: `settings.org_structure.unit_name_in_${this.availableLanguages[nameIndex].abbreviation}`,
 			placeholder: `others.enter_v2`,
+			validation: {
+				required: true,
+			},
 		});
 	}
 
