@@ -91,7 +91,7 @@
 					<span class="text-capitalize text-headings">
 						{{ 'settings.org_structure.job_vacancy_approvers' | translate }}
 					</span>
-					<ng-container *ngIf="listItem.job_vacancy_approvers.length">
+					<ng-container *ngIf="listItem.job_vacancy_approvers?.length">
 						<hyr-name-container
 							[names]="getHiringApproversNames(listItem.job_vacancy_approvers)"
 							curveType="rounded"
@@ -100,7 +100,7 @@
 							size="fs-14"
 						></hyr-name-container>
 					</ng-container>
-					<span class="fs-14" *ngIf="!listItem.job_vacancy_approvers.length">
+					<span class="fs-14" *ngIf="!listItem.job_vacancy_approvers?.length">
 						{{ 'settings.org_structure.no_approvers' | translate }}
 					</span>
 				</label>
