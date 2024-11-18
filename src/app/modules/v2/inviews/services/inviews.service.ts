@@ -146,6 +146,10 @@ export class InviewsService {
 		return this.http.get<InviewsTypes>(apiPaths.integrations.inviews.getInviewsTypes);
 	}
 
+	getInviewsWeightInputKey({ key }: { key: string }): string {
+		return `${key}Weight`;
+	}
+
 	getDescriptionFromInviewsType({
 		type,
 		language,
