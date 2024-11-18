@@ -13,6 +13,7 @@
         "enable_internal_job_publish_notification" : "تفعيل إشعار نشر الوظائف الداخلية اليومي",
         "prevent_agencies_from_adding_existing_candidates" : "الوكالات | منع تكرار حسابات المرشحين",
         "hide_national_security_id" : "إخفاء رقم الهوية الوطنية",
+        "prevent_adding_job_without_recruiter" : "منع إضافة وظيفة بدون مسؤول توظيف",
         "hide_residency_id" : "إخفاء معرف الإقامة",
         "company_name_en": "اسم الشركة (الإنجليزية)",
         "company_name_ar": "اسم الشركة (العربية)",

@@ -13,6 +13,7 @@ import { JobPost } from '@shared/models/job-post-item.model';
 import { OrgStructure } from '@shared/models/job-post.model';
 import { FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 @Component({
 	selector: 'hyr-add-recruiter-modal',
 	templateUrl: './add-recruiter-modal.component.html',
@@ -37,22 +38,11 @@ export class AddRecruiterModalComponent implements OnInit {
 	listOfRecruiters: Admin[] | null = null;
 	selectedOrgStructures: string[] = [];
 	orgStructureRecruitersSchemas: any[] = [];
+	isRecruitersDropdownRequired = false;
 	recruitersListFormArray: FormArray = new FormArray([]);
 	controls: InputBase<string>[] = [];
 	jobsListExists = true;
-	recruiters: InputBase<string> = new Dropdown({
-		key: 'recruiters',
-		label: '',
-		value: '',
-		placeholder: 'man_power_plan.recruiters_v2',
-		options: [],
-		config: {
-			hideTopLabel: true,
-			multiple: true,
-			isSearchable: true,
-			currentOption: [],
-		},
-	});
+	recruiters!: InputBase<string>;
 	modalSchema: ModalWrapper = {
 		title: 'man_power_plan.add_recruiters_to_this_job',
 		isCloseButtonShown: false,
@@ -69,9 +59,12 @@ export class AddRecruiterModalComponent implements OnInit {
 		private usersService: UsersService,
 		private inputGeneratorService: InputsGeneratorService,
 		private jobPostListService: JobPostListService,
+		private websiteSettingService: WebsiteSettingsService,
 	) {}
 
 	ngOnInit(): void {
+		this.isRecruitersDropdownRequired = this.websiteSettingService.getWebsiteSettings().prevent_adding_job_without_recruiter;
+		this.initializeRecruiterDropdown();
 		if (!this.bulkApprove) {
 			this.setRecruitersInDropdown();
 			this.form.addControl('recruiters', this.inputGeneratorService.generateFormControl(this.recruiters));
@@ -85,6 +78,23 @@ export class AddRecruiterModalComponent implements OnInit {
 		}
 
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
+	}
+
+	initializeRecruiterDropdown(): void {
+		this.recruiters = new Dropdown({
+			key: 'recruiters',
+			label: '',
+			value: '',
+			placeholder: 'man_power_plan.recruiters_v2',
+			options: [],
+			config: {
+				hideTopLabel: true,
+				multiple: true,
+				isSearchable: true,
+				currentOption: [],
+			},
+			validation: { required: this.isRecruitersDropdownRequired },
+		});
 	}
 
 	checkIfJobsExcluded(): void {

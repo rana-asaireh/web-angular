@@ -113,6 +113,7 @@ export interface WebsiteSettings {
 	hiring_manager_suggesting_job: boolean;
 	enable_salary_percentage_calculation: boolean;
 	enable_onsite_offer_invitation: boolean;
+	prevent_adding_job_without_recruiter: boolean;
 	enable_multi_factor_authentication_through_email: boolean;
 	multi_factor_authentication_excluded_users: { user: { _id: string; email: String } }[];
 	enable_expired_system: boolean;

@@ -1009,6 +1009,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	registrationForms: RegistrationForm[] = [];
 	contractTypesInfo!: { contractTypeList: List; term: string };
 	contractPeriodsInfo!: { contractPeriodList: List; term: string };
+	isRecruiterDropdownRequired = false;
 	registrationFormsDropdown = new Dropdown({
 		key: 'jobseeker_registration_form',
 		label: 'man_power_plan.targeted_jobseeker_registration_forms',
@@ -1213,16 +1214,26 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		this.loadLookups();
 		this.loadWebsiteSettings();
 	}
+
 	loadWebsiteSettings(): any {
-		const websiteSettings = this.websiteSettingsService.getWebsiteSettings();
-		this.hideSalaryScale = websiteSettings.hide_salary_scale;
-		this.filterByOrg = websiteSettings.filter_by_org;
-		this.targetedOrgStructureEnabled = websiteSettings.targeted_org_structure_enabled;
-		this.stageTemplatesEnabled = websiteSettings.stage_templates_enabled;
-		this.enableVisibiltyBoxOrgStructureUnits = websiteSettings.show_org_structure_unit;
-		this.form.controls.numberOfVacancies?.patchValue(websiteSettings.number_of_vacancies);
-		this.inviewsApiLink = websiteSettings?.inviews_settings?.required_fields?.api_link;
-		websiteSettings.enable_contract_type &&
+		const {
+			filter_by_org,
+			targeted_org_structure_enabled,
+			stage_templates_enabled,
+			show_org_structure_unit,
+			number_of_vacancies,
+			inviews_settings,
+			enable_contract_type,
+			prevent_adding_job_without_recruiter,
+		} = this.websiteSettingsService.getWebsiteSettings();
+		this.isRecruiterDropdownRequired = prevent_adding_job_without_recruiter;
+		this.filterByOrg = filter_by_org;
+		this.targetedOrgStructureEnabled = targeted_org_structure_enabled;
+		this.stageTemplatesEnabled = stage_templates_enabled;
+		this.enableVisibiltyBoxOrgStructureUnits = show_org_structure_unit;
+		this.form.controls.numberOfVacancies?.patchValue(number_of_vacancies);
+		this.inviewsApiLink = inviews_settings?.required_fields?.api_link;
+		enable_contract_type &&
 		!this.extraDetailsFields.some((item: any) => {
 			return item.key === 'contract_type';
 		})
@@ -1254,7 +1265,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			  })
 			: '';
 
-		this.websiteSettings = websiteSettings;
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.canEditInviewsJobs = this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_INVIEWS_JOBS);
 		if (this.websiteSettings?.inviews_settings?.enabled) {
 			this.loadInviewsJobs();
@@ -2072,6 +2083,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 							};
 						}),
 					},
+					validation: { required: this.isRecruiterDropdownRequired },
 				};
 			}
 		});
@@ -2712,6 +2724,8 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				isSearchable: true,
 				currentOption,
 			},
+			validation: { required: this.isRecruiterDropdownRequired },
+
 			options,
 		});
 		this.form.addControl('recruiters', this.inputsGenerator.generateFormControl(this.recruiters));
