@@ -9,7 +9,7 @@
 	>
 	</hyr-page-header-wrapper>
 
-	<div class="d-flex flex-column mt-3" *ngIf="auditLogList?.docs?.length && !isLoading">
+	<div class="d-flex flex-column mt-3" *ngIf="auditLogList?.length && !isLoading">
 		<ngb-alert type="warning" [dismissible]="false">
 			<div class="d-flex align-items-center">
 				<i class="ri-error-warning-line text-warning fs-18"></i>
@@ -19,21 +19,29 @@
 			</div>
 		</ngb-alert>
 		<div class="table-responsive">
-			<hyr-audit-log-table [data]="auditLogList?.docs || []"></hyr-audit-log-table>
+			<hyr-audit-log-table [data]="auditLogList || []"></hyr-audit-log-table>
 		</div>
 	</div>
 
 	<hyr-no-results-found
-		*ngIf="!auditLogList?.docs?.length && !isLoading"
-		[noResultsFound]="!auditLogList?.docs?.length && !isLoading"
+		*ngIf="!auditLogList?.length && !isLoading"
+		[noResultsFound]="!auditLogList?.length && !isLoading"
 	></hyr-no-results-found>
 
-	<hyr-pagination
-		*ngIf="auditLogList?.docs?.length && !isLoading"
-		(valueChange)="changePage($event)"
-		[page]="paginationService.pagination.page"
-		[collectionSize]="paginationService.pagination.collectionSize"
-		[pageSize]="paginationService.pagination.pageSize"
-		class="mt-1 d-flex align-items-end justify-content-end flex-fill text-capitalize"
-	></hyr-pagination>
+	<div class="d-flex justify-content-end mt-1 gap-1" *ngIf="auditLogList?.length && !isLoading">
+		<hyr-button
+			label="others.shared.pagination.previous"
+			*ngIf="showPrevButton"
+			type="btn-secondary"
+			[loading]="isPageChanging"
+			[disabled]="isPageChanging"
+			(clicked)="prevPage()"
+		></hyr-button>
+		<hyr-button
+			label="others.shared.pagination.next"
+			(clicked)="nextPage()"
+			[loading]="isPageChanging"
+			[disabled]="isPageChanging"
+		></hyr-button>
+	</div>
 </div>
