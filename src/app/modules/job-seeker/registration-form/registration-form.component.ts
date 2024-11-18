@@ -9,10 +9,10 @@ import { Profile } from '@shared/models/profile.model';
 import { Router } from '@angular/router';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { DropdownItem } from '@shared/models/dropdown-list-item.model';
 import { AuthService } from '../../auth/auth.service';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-registration-form',
@@ -36,6 +36,11 @@ export class RegistrationFormComponent implements OnInit {
 		back: 'back',
 	};
 	websiteSettings: any;
+	isAutomaticParsingCvEnabled = false;
+	isFillManuallyTypeSelected = false;
+	completeStep = 0;
+	isLoading = true;
+	isContainingCvPopulatedByAi = false;
 
 	constructor(
 		private registrationFormService: RegistrationFormService,
@@ -49,6 +54,7 @@ export class RegistrationFormComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		this.isAutomaticParsingCvEnabled = this.websiteSettings.automatic_parsing_cv_enabled;
 		this.getRegistrationFormData();
 		this.getRegistrationFormSteps();
 		const userData = this.currentUserService.getUserData();
@@ -71,24 +77,41 @@ export class RegistrationFormComponent implements OnInit {
 		}
 	}
 
+	setIsFillManuallyTypeSelectedValue({ value }: { value: boolean }): void {
+		this.isFillManuallyTypeSelected = value;
+	}
+
+	populatingCvActionCompleted(): void {
+		this.setIsFillManuallyTypeSelectedValue({ value: true });
+		this.getRegistrationFormData();
+		this.getRegistrationFormSteps();
+	}
+
 	navigateToProfile(): void {
 		this.router.navigate(['/job-seeker/profile']);
 	}
-
 	getRegistrationFormData(actionType: string = this.formActionTypes.next): any {
-		this.registrationFormService.getRegistrationFormData().subscribe((data: Profile) => {
-			if (!data.completed) {
-				this.activeStepNumber =
-					actionType === this.formActionTypes.back ? --this.activeStepNumber : data.complete_step;
-				this.getRegistrationFormStep(this.activeStepNumber, data);
-				// delay enable submit buttons until stabilize reg form data
-				setTimeout(() => {
-					this.isSubmitDisabled = false;
-				}, 2000);
-			} else {
-				this.onCompleteRegistration();
-			}
-		});
+		this.registrationFormService.getRegistrationFormData().subscribe(
+			(data: Profile) => {
+				if (!data.completed) {
+					this.completeStep = data.complete_step;
+					this.isContainingCvPopulatedByAi = data?.cvs?.some(cv => cv.is_profile_ai_parsed);
+					this.activeStepNumber =
+						actionType === this.formActionTypes.back ? --this.activeStepNumber : data.complete_step;
+					this.getRegistrationFormStep(this.activeStepNumber, data);
+					// delay enable submit buttons until stabilize reg form data
+					setTimeout(() => {
+						this.isSubmitDisabled = false;
+					}, 2000);
+				} else {
+					this.onCompleteRegistration();
+				}
+				this.isLoading = false;
+			},
+			() => {
+				this.isLoading = false;
+			},
+		);
 	}
 
 	getRegistrationFormSteps(): void {
@@ -179,6 +202,10 @@ export class RegistrationFormComponent implements OnInit {
 	}
 
 	back(): void {
+		if (this.completeStep === 0) {
+			this.setIsFillManuallyTypeSelectedValue({ value: false });
+			return;
+		}
 		this.isSubmitDisabled = true;
 		this.registrationStepFormGroup.setControl('sections', new FormArray([]));
 		this.getRegistrationFormData(this.formActionTypes.back);

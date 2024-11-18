@@ -18,6 +18,7 @@ import { Translation } from '@shared/models/translations.model';
 import { Option } from '@shared/components/form-inputs/input-base';
 import { TechnicalSettingsService } from 'src/app/modules/technical-settings/services/technical-settings.service';
 import { FIELD_CUSTOMIZATION_TYPES } from '@shared/constants/general';
+import { RegistrationFormService } from 'src/app/modules/job-seeker/registration-form/services/registration-form.service';
 
 @Component({
 	selector: 'hyr-upload-cv-submit',
@@ -32,6 +33,7 @@ export class UploadCvSubmitComponent implements OnInit {
 	@Input() emailDisabled = false;
 	@Input() jobPostId = '';
 	@Input() candidateId = '';
+	@Input() isPopulatingCv = false;
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Output() closeModal = new EventEmitter<any>();
 	form: FormGroup = new FormGroup({});
@@ -42,6 +44,13 @@ export class UploadCvSubmitComponent implements OnInit {
 	filesUploaded = { profilePictureUploaded: true, cvUploaded: true };
 	certificates: Certificate[] = [];
 	modalSchema!: ModalWrapper;
+	statusIndicatorModalSchemas: ModalWrapper = {
+		title: 'agency.upload_cv',
+		isCloseButtonShown: false,
+		isSubmitButtonShown: false,
+		withDismissOnClose: false,
+	};
+	cvTraceId = '';
 
 	constructor(
 		private route: ActivatedRoute,
@@ -52,6 +61,7 @@ export class UploadCvSubmitComponent implements OnInit {
 		private websiteSettingsService: WebsiteSettingsService,
 		private currentUserService: CurrentUserService,
 		private technicalSettingsService: TechnicalSettingsService,
+		private registrationFormService: RegistrationFormService,
 	) {}
 
 	ngOnInit(): void {
@@ -104,6 +114,71 @@ export class UploadCvSubmitComponent implements OnInit {
 		return { id: -1, key: data._id, value: data.translations?.[this.language]?.job_seeker || '' };
 	}
 
+	prepareCandidateData(): CandidateData {
+		const submittedFormValue = this.form.getRawValue();
+		const {
+			expected_monthly_salary_percentage_range,
+			first_name,
+			last_name,
+			date_of_birth,
+			highest_education,
+			nationality,
+			current_country_of_residence,
+			current_city_of_residence,
+			years_of_experience,
+			current_salary,
+			expected_monthly_salary,
+			availability,
+			mobile_number,
+			email,
+			visa_status,
+			visa_expiry_date,
+			profile_picture,
+			job_title,
+			sector_experience,
+			gender,
+			summary,
+			cv,
+		} = submittedFormValue || {};
+
+		const isWithCvTraceId = this.websiteSettings.automatic_parsing_cv_enabled && cv;
+		if (isWithCvTraceId) {
+			this.generateCvTraceId();
+		}
+
+		return {
+			first_name,
+			last_name,
+			date_of_birth: yearMonthDay(date_of_birth),
+			nationality,
+			highest_education,
+			...(this.certificates.length && { certificates: this.certificates }),
+			current_country_of_residence,
+			current_city_of_residence,
+			years_of_experience,
+			last_month_salary: current_salary,
+			expected_monthly_salary,
+			availability: yearMonthDay(availability),
+			mobile_number,
+			email,
+			visa_status,
+			...(visa_expiry_date && {
+				visa_expiry_date: yearMonthDay(visa_expiry_date),
+			}),
+			profile_picture,
+			cvs: cv ? [{ file: cv, default: true }] : [],
+			job_title,
+			sector_experience,
+			gender,
+			cv_link: cv,
+			...(expected_monthly_salary_percentage_range && {
+				expected_monthly_salary_percentage_range,
+			}),
+			summary,
+			...(isWithCvTraceId && { cv_trace_id: this.cvTraceId }),
+		};
+	}
+
 	upload(): void {
 		this.form.markAllAsTouched();
 		if (this.form.valid) {
@@ -114,39 +189,7 @@ export class UploadCvSubmitComponent implements OnInit {
 				return;
 			}
 			this.isLoading = true;
-			const submittedFormValue = this.form.getRawValue();
-			const { expected_monthly_salary_percentage_range } = submittedFormValue;
-			let candidateData: CandidateData = {
-				first_name: submittedFormValue.first_name,
-				last_name: submittedFormValue.last_name,
-				date_of_birth: yearMonthDay(submittedFormValue.date_of_birth),
-				nationality: submittedFormValue.nationality,
-				highest_education: submittedFormValue.highest_education,
-				...(this.certificates.length && { certificates: this.certificates }),
-				current_country_of_residence: submittedFormValue.current_country_of_residence,
-				current_city_of_residence: submittedFormValue.current_city_of_residence,
-				years_of_experience: submittedFormValue.years_of_experience,
-				last_month_salary: submittedFormValue.current_salary,
-				expected_monthly_salary: submittedFormValue.expected_monthly_salary,
-				availability: yearMonthDay(submittedFormValue.availability),
-				mobile_number: submittedFormValue.mobile_number,
-				email: submittedFormValue.email,
-				visa_status: submittedFormValue.visa_status,
-				...(submittedFormValue.visa_expiry_date && {
-					visa_expiry_date: yearMonthDay(submittedFormValue.visa_expiry_date),
-				}),
-				profile_picture: submittedFormValue.profile_picture,
-				cvs: submittedFormValue.cv ? [{ file: submittedFormValue.cv, default: true }] : [],
-				job_title: submittedFormValue.job_title,
-				sector_experience: submittedFormValue.sector_experience,
-				gender: submittedFormValue.gender,
-				cv_link: submittedFormValue.cv,
-				...(expected_monthly_salary_percentage_range && {
-					expected_monthly_salary_percentage_range,
-				}),
-				summary: submittedFormValue.summary,
-			};
-
+			let candidateData = this.prepareCandidateData();
 			// remove nullable object properties
 			candidateData = objectWithoutNullableData(candidateData);
 			if (this.formValue && this.isAgency) {
@@ -204,5 +247,17 @@ export class UploadCvSubmitComponent implements OnInit {
 		if (this.websiteSettings?.apply_new_agency_work_flow) {
 			this.isEmailRequired = !!((this.isAgency && this.candidateId) || !this.isAgency);
 		}
+	}
+
+	cancelPopulatingCv(): void {
+		this.registrationFormService
+			.cancelPopulatingCv({
+				cvTraceId: this.cvTraceId,
+			})
+			.subscribe();
+	}
+
+	generateCvTraceId(): void {
+		this.cvTraceId = Math.random().toString();
 	}
 }

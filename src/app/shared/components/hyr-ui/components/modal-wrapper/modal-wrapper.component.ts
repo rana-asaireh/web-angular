@@ -30,11 +30,19 @@ export class ModalWrapperComponent implements OnInit {
 			isSubmitButtonShown: true,
 			isCloseButtonShown: true,
 			withPadding: true,
+			withDismissOnClose: true,
 			...this.modalSchema,
 		};
 	}
 
 	onSubmitClick(): void {
 		this.submitClicked.emit();
+	}
+
+	oncloseButtonClicked(): void {
+		this.closeButtonClicked.emit();
+		if (this.modalSchema.withDismissOnClose) {
+			this.activeModal.dismiss(false);
+		}
 	}
 }

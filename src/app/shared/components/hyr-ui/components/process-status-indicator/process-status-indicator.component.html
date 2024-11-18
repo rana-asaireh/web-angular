@@ -1,0 +1,12 @@
+<div class="d-flex flex-column justify-content-center align-items-center gap-2 h-100">
+	<hyr-primary-spinner class="text-primary" size="spinner-lg"></hyr-primary-spinner>
+	<span class="fs-18 font-weight-bold">
+		{{ message | translate }}
+	</span>
+	<hyr-button
+		*ngIf="isShowCancelButton"
+		type="btn-secondary"
+		label="others.cancel"
+		(clicked)="onCancelButtonClicked()"
+	></hyr-button>
+</div>

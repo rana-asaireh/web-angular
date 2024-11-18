@@ -9,6 +9,7 @@ import {
 	InterviewSlot,
 	InterviewSlots,
 	JobSeeker,
+	UploadCandidateCVForJobResponse,
 } from '@shared/models/applicant';
 import { Applicant, ApplicantDocument, Applicants } from '@shared/models/applicant';
 import { Profile } from '@shared/models/profile.model';
@@ -55,6 +56,7 @@ import { InviteCandidateToJobModalComponent } from '@v2/applicant-v2/applicant-a
 import { ApplyToJobModalComponent } from '@v2/applicant-v2/applicant-actions/components/action-modals/apply-to-job-modal/apply-to-job-modal.component';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
+import { CandidateData } from '@shared/models/agency.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -391,12 +393,17 @@ export class TalentAcquisitionService {
 	 * upload and register new candidate to job post
 	 * @return Observable
 	 */
-	uploadCandidateCV(cvFormData: any): Observable<any> {
-		return this.http.post(`${apiPaths.admin.talentAcquisition.uploadCandidateCV}`, cvFormData).pipe(
-			map((data: any) => {
-				return data;
-			}),
-		);
+	uploadCandidateCV(cvFormData: {
+		jobseeker: CandidateData;
+		job_post?: string;
+	}): Observable<UploadCandidateCVForJobResponse> {
+		return this.http
+			.post<UploadCandidateCVForJobResponse>(`${apiPaths.admin.talentAcquisition.uploadCandidateCV}`, cvFormData)
+			.pipe(
+				map(data => {
+					return data;
+				}),
+			);
 	}
 
 	getApplicationById(id: string, params: { [key: string]: string | boolean }): Observable<Applicant> {

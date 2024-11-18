@@ -143,6 +143,9 @@ export interface DynamicInputConfigs {
 	withTextInputsRange?: boolean;
 	debounceTime?: number;
 	numberOfAllowedDecimal?: number;
+	uploadStarted?: ({ fileKey }: { fileKey: string }) => void;
+	fileUploaded?: () => void;
+	uploadFailed?: () => void;
 }
 
 export interface Validations {

@@ -351,6 +351,13 @@
         "summary_update_success": "Summary updated successfully",
         "company_hint": "Must only contain alphabetical characters and numbers",
         "social_media": "Social Media",
-        "years_of_experience_hint": "Calculated automatically based on your work experience"
+        "years_of_experience_hint": "Calculated automatically based on your work experience",
+        "complete_profile":"Complete Profile",
+        "complete_profile_message":"Create your Profile by Uploading your CV or Creating it Manually",
+        "fill_manually":"Fill Manually",
+        "upload_cv_&_Fill":"Upload CV & Fill",
+        "upload_your_cv_message":"The system will automatically parse the document to extract relevant information.",
+        "upload_your_cv":"Upload your CV",
+        "parsing_process_message":"The CV parsing process may take 1-2 minutes to complete. please be patient."
     }
 }

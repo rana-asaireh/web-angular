@@ -69,7 +69,7 @@
 		[ngbTooltip]="'talent_acquisition.upload_cv' | translate"
 		placement="top"
 		class="w-lg-100"
-		(clicked)="showModal(uploadCvModal, 'xl')"
+		(clicked)="openUploadCvSubmitModal()"
 	></hyr-button>
 	<hyr-button
 		*ngIf="canViewUploadedByAgency"
@@ -114,17 +114,6 @@
 		(formSubmitted)="questionnaireFilterSubmit($event)"
 		(closeModal)="closeModal()"
 	></hyr-job-questionnaire-filter-modal>
-</ng-template>
-
-<!--Upload candidate cv-->
-<ng-template #uploadCvModal>
-	<hyr-upload-cv-submit
-		[isLoading]="isLoading"
-		[isAgency]="false"
-		[websiteSettings]="websiteSettings"
-		(formSubmitted)="cvUploaded.emit($event)"
-		(closeModal)="closeModal()"
-	></hyr-upload-cv-submit>
 </ng-template>
 
 <!--Bulk Feed back modal-->

@@ -5,7 +5,7 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { Applicant, Applicants, BULK_SHORTLIST_PAGES_TYPE, SelectionAction } from '@shared/models/applicant';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { Admin } from '@shared/models/admin.model';
 import { Stage } from '@shared/models/stages.model';
 import { JobPost } from '@shared/models/job-post-item.model';
@@ -18,7 +18,7 @@ import { dateToTimeZoneUTC } from '@shared/utilities/dates';
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { ADMIN_ROLES, APPLICANT_ACTIONS_KEYS, FIXED_ROLES } from '@shared/constants/roles';
-import { BULK_FEEDBACK_SELECTION_CRITERIA, JOB_POST_GENERAL } from '@shared/constants/general';
+import { BULK_FEEDBACK_SELECTION_CRITERIA, JOB_POST_GENERAL, QUEUE_JOB_STATUS } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES, DEFAULT_LIST_LIMIT } from '@shared/constants/inputs';
 import {
 	APPLICATION_STAGES,
@@ -38,6 +38,8 @@ import { scrollTo } from '@shared/utilities/scroll-to';
 import { isNotNullable } from '@shared/utilities/object';
 import { BulkFeedbackService } from '@shared/services/bullk-feedback/bulk-feedback.service';
 import { Subscription } from 'rxjs';
+import { CandidateData } from '@shared/models/agency.model';
+import { RegistrationFormService } from 'src/app/modules/job-seeker/registration-form/services/registration-form.service';
 @Component({
 	selector: 'hyr-stages-v2',
 	templateUrl: './stages-v2.component.html',
@@ -137,8 +139,9 @@ export class StagesV2Component implements OnInit, OnDestroy {
 	searchInputValue = '';
 	socketSubscription!: Subscription;
 	isShowQuestionnairesFilters = false;
-
 	selectionActions: SelectionAction[] = [];
+	populatingCvStatusSubjectSubscription = new Subscription();
+	uploadCandidateCVSubscription = new Subscription();
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -153,6 +156,7 @@ export class StagesV2Component implements OnInit, OnDestroy {
 		public filtersV2Service: FiltersV2Service,
 		private interviewService: InterviewService,
 		private bulkFeedbackService: BulkFeedbackService,
+		private registrationFormService: RegistrationFormService,
 	) {}
 
 	ngOnInit(): void {
@@ -346,30 +350,70 @@ export class StagesV2Component implements OnInit, OnDestroy {
 		scrollTo();
 	}
 
-	cvUploaded(formData: any): void {
+	cvUploaded({
+		candidateData,
+		uploadCvModalReference,
+	}: {
+		candidateData: CandidateData;
+		uploadCvModalReference: NgbModalRef;
+	}): void {
 		if (this.jobId) {
 			const candidateCvData = {
-				jobseeker: formData,
+				jobseeker: candidateData,
 				job_post: this.jobId,
 			};
 			this.isLoading = true;
-			this.talentAcquisitionService.uploadCandidateCV(candidateCvData).subscribe(
-				() => {
-					this.stagesList[0].applications_count++;
-					this.isLoading = false;
-					this.toastService.show(
-						this.translateService.instant('talent_acquisition.new_job_seeker_has_been_created'),
-						{
-							classname: 'bg-success text-light',
-						},
-					);
-
-					this.closeModal();
-					this.getJobDetails(this.jobId);
-				},
-				(_: any) => (this.isLoading = false),
-			);
+			if (this.websiteSettings.automatic_parsing_cv_enabled && candidateData.cv_link) {
+				this.subscribePopulatingCvStatus({
+					uploadCvModalReference,
+				});
+			}
+			this.uploadCandidateCVSubscription = this.talentAcquisitionService
+				.uploadCandidateCV(candidateCvData)
+				.subscribe(
+					() => {
+						this.onUploadCandidateCVSuccessed();
+					},
+					() => {
+						this.isLoading = false;
+						uploadCvModalReference.componentInstance.isLoading = false;
+						this.populatingCvStatusSubjectSubscription.unsubscribe();
+					},
+				);
 		}
+	}
+
+	onUploadCandidateCVSuccessed(): void {
+		this.stagesList[0].applications_count++;
+		this.isLoading = false;
+		this.toastService.show(this.translateService.instant('talent_acquisition.new_job_seeker_has_been_created'), {
+			classname: 'bg-success text-light',
+		});
+		this.closeModal();
+		this.getJobDetails(this.jobId);
+	}
+
+	subscribePopulatingCvStatus({ uploadCvModalReference }: { uploadCvModalReference: NgbModalRef }): void {
+		const setIsPopulatingCv = ({ value }: { value: boolean }) => {
+			uploadCvModalReference.componentInstance.isPopulatingCv = value;
+		};
+		const takeActionsDependingOnPopulationCvStatus = {
+			[QUEUE_JOB_STATUS.ACTIVE]: () => setIsPopulatingCv({ value: true }),
+			[QUEUE_JOB_STATUS.CANCELLED]: () => {
+				setIsPopulatingCv({ value: false });
+				uploadCvModalReference.componentInstance.isLoading = false;
+				this.populatingCvStatusSubjectSubscription.unsubscribe();
+				this.uploadCandidateCVSubscription.unsubscribe();
+			},
+		};
+
+		this.populatingCvStatusSubjectSubscription = this.registrationFormService
+			.getPopulatingCVMessageContentQueueSubjectByCvTraceId({
+				cvTraceId: uploadCvModalReference.componentInstance.cvTraceId,
+			})
+			.subscribe(queueMessageContent => {
+				takeActionsDependingOnPopulationCvStatus[queueMessageContent?.status]?.();
+			});
 	}
 
 	sortApplicantsClicked($event: any): void {
@@ -710,6 +754,7 @@ export class StagesV2Component implements OnInit, OnDestroy {
 	ngOnDestroy(): void {
 		this.modalService.dismissAll();
 		this.socketSubscription.unsubscribe();
+		this.populatingCvStatusSubjectSubscription.unsubscribe();
 	}
 
 	checkIfInterviewStage(): void {
