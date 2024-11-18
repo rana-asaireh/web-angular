@@ -1,14 +1,14 @@
+import { Pagination } from './pagination.model';
 import { Translation } from './translations.model';
 
 export interface InviewsJob {
 	_id?: string;
 	title: string;
-	country: string;
-	city: string;
-	sector: string;
+	country?: string;
+	city?: string;
+	sector?: string;
 	interview_lang: string;
-	target_profile: TargetProfile;
-	culture_fit: CultureFit;
+	target_profile?: InviewsTargetedProfileItems;
 }
 
 export interface InviewsJobForm extends TargetProfile, CultureFit {
@@ -37,6 +37,7 @@ export interface InviewsInterviewResult {
 	message?: string;
 	report_link?: string;
 	report_data?: { candidate: { first_name: string; last_name: string } };
+	report_pdf_link?: string;
 }
 
 export interface InviewsStatusResponse {
@@ -46,11 +47,7 @@ export interface InviewsStatusResponse {
 }
 
 export interface TargetProfile {
-	agreeableness: number | string;
-	conscientiousness: number | string;
-	extroversion: number | string;
-	neuroticism: number | string;
-	openness: number | string;
+	[key: string]: number | string | PostDescription[];
 }
 
 export interface InvitationResponse {
@@ -59,7 +56,7 @@ export interface InvitationResponse {
 }
 
 export interface InvitationBody {
-	job_post: string;
+	post_id: string;
 	job_application: string;
 	stage_id: string;
 	candidate: {
@@ -164,6 +161,47 @@ export interface inviewsInvitationStatus {
 export interface InviewsJobDetails {
 	name: string;
 }
+export interface InviewsTypes extends Pagination {
+	docs: InviewsType[];
+}
+
+export interface InviewsType {
+	preferences: Preferences;
+	_id: string;
+	name: string;
+	__v: number;
+	created_at: string;
+	items: string[];
+	key: string;
+	translations: Translation;
+	updated_at: string;
+}
+
+export interface PostDescription {
+	levels: Levels;
+	percentages_for_level: PercentageForLevels;
+	key: string;
+	name: string;
+	value: number;
+}
+
+export interface Levels {
+	level_1: string;
+	level_2: string;
+	level_3: string;
+	level_4: string;
+}
+export interface PercentageForLevels {
+	level_1: number;
+	level_2: number;
+	level_3: number;
+	level_4: number;
+}
+
+export interface Preferences {
+	test_pass_percentage: boolean;
+	weight: boolean;
+}
 
 export interface InviewsTargetedProfiles {
 	_id: string;
@@ -174,17 +212,20 @@ export interface InviewsTargetedProfiles {
 }
 
 export interface InviewsTargetedProfileGetModel extends InviewsTargetedProfile {
+	disabled: boolean;
 	_id: string;
 	deleted: boolean;
 	created_at?: string;
 }
 export interface InviewsTargetedProfile {
 	name: string;
-	agreeableness: number;
-	conscientiousness: number;
-	extroversion: number;
-	neuroticism: number;
-	openness: number;
+	target_profile_type: string | InviewsType;
+	test_pass_percentage?: number;
+	items: InviewsTargetedProfileItems;
+}
+
+export interface InviewsTargetedProfileItems {
+	[key: string]: { value: number; weight?: number };
 }
 
 export interface SelectedInviewsData {

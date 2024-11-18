@@ -1127,7 +1127,8 @@
             "unit.updated_successfully": "تم تحديث الوحدة بنجاح",
             "at_least_one_level_required": "مطلوب مستوى واحد على الأقل",
             "no_hiring_managers": "لا يوجد مدراء تسجيل",
-            "no_approvers": "لا يوجد معتمدين"
+            "no_approvers": "لا يوجد معتمدين",
+            "job_vacancy_approvers": "الموافقون على الشواغر الوظيفية"
         },
         "offer_settings": {
             "only_ar": " فقط لا غير",
@@ -1269,6 +1270,8 @@
             "benefit": "مزايا",
             "deduction": "خصم",
             "free_text": "نص حر",
+            "all": "الجميع",
+            "no_selected_add":"لم يتم إضافة {{selectedTab}}",
             "benefit_name": "اسم الميزة",
             "variable_name_v1": "اسم المتغير",
             "formula": "المعادلة",
@@ -1911,6 +1914,11 @@
             "dynamic_document_restore_confirmation": "هل أنت متأكد انك تريد استعادة الوثيقة؟",
             "list_of_variables": "قائمةالمتغيرات",
             "dynamic_document": "مستند ديناميكي"
+        },
+        "requisitions": {
+            "job_vacancy": "طلب شاغر وظيفي",
+            "update_msg": "تم تحديث الطلب بنجاح!",
+            "update_approvers": "تحديث الموافقين"
         },
         "days": {
             "one_day": "بعد يوم",

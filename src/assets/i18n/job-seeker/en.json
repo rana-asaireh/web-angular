@@ -40,6 +40,7 @@
         "company": "Company",
         "first_name": "First Name",
         "last_name": "Last Name",
+        "enter":"Enter",
         "email": "Email",
         "date_of_birth": "Date of Birth",
         "current_country_of_residence": "Current Country of Residence",

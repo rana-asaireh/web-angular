@@ -4,12 +4,12 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import {
-	BULK_SHORTLIST_PAGES_TYPE,
 	BulkShortlistBodyModel,
 	InterviewSlot,
 	InterviewSlots,
 	JobSeeker,
 	UploadCandidateCVForJobResponse,
+	BULK_SHORTLIST_PAGES_TYPE,
 } from '@shared/models/applicant';
 import { Applicant, ApplicantDocument, Applicants } from '@shared/models/applicant';
 import { Profile } from '@shared/models/profile.model';

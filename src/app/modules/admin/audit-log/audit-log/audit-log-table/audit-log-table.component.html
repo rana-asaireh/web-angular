@@ -69,6 +69,7 @@
 			</td>
 			<td class="text-color fs-16 table-truncate-cell-lg" [title]="auditLog.object_name || ''">
 				{{ auditLog.object_name }}
+				<span *ngIf="auditLog.report_name"> - {{ 'audit_log.' + auditLog.report_name | translate }} </span>
 			</td>
 			<td width="50">
 				<hyr-button

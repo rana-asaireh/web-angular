@@ -122,6 +122,7 @@ export type FieldsTranslations = {
 	[key in string]: { job_description: string; job_requirements: string; title: string };
 };
 export interface JobPost {
+	_id?: string;
 	id: string;
 	basic_details: BasicDetails;
 	extra_details?: ExtraDetails;
@@ -136,6 +137,7 @@ export interface JobPost {
 	inviews_job?: InviewsJobIds[];
 	stages_clone?: string[];
 	job_post_number?: number;
+	job_vacancy_approvers?: FinalApprovers[];
 }
 
 export interface JobPostField {
@@ -313,6 +315,10 @@ export interface PreferablePopulated {
 	gender: Gender;
 	marital_status: MaritalStatus;
 }
+export interface PreferablePopulatedLanguage {
+	language: DropdownListItem;
+	level: string;
+}
 
 export interface PreferablePopulatedLanguage {
 	language: DropdownListItem;
@@ -359,6 +365,7 @@ export interface JobPostGETModel {
 	basic_details: BasicDetailsPopulated;
 	extra_details: ExtraDetailsPopulated;
 	preferable: PreferablePopulated;
+	jobQuestionsGroups?: string;
 	selection_criteria: SelectionCriteriaPopulated;
 	created_by: CreatedBy;
 	status_history: any[];
@@ -413,6 +420,7 @@ export interface JobPostGETModel {
 	closed_by: Admin;
 	closing_date?: Date;
 	suggested_by: CreatedBy;
+	job_vacancy_approvers?: FinalApprovers[];
 }
 
 export interface JobPosts {
@@ -437,4 +445,34 @@ export interface JobPostsTitlesList extends PaginatedResponse {
 
 export interface ExportableFieldsType {
 	[key: string]: { label: string; key: string }[];
+}
+
+export interface JobPostFormModel {
+	stages?: string[];
+	orgStructureLevels?: { [key: string]: string };
+	job_vacancy_approvers?: FinalApprovers[];
+}
+
+export interface JobPostAction {
+	key: string;
+	label?: string;
+	roles?: string[] | (() => boolean | undefined);
+	confirmationLabel?: string;
+	icon?: string;
+	isReloadListOnSuccess?: boolean;
+	toastMessage?: string;
+	isMainActionButton?: boolean;
+	permission?: string | string[];
+	rotateIcon?: boolean;
+	color?: string;
+	type?: string;
+}
+
+export interface JobPostActionClickedEvent {
+	jobPostId: string;
+	requestJob?: boolean;
+}
+
+export interface JobPostStatusApprover {
+	status: string;
 }

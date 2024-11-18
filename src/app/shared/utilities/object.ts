@@ -24,6 +24,7 @@ export function isNotNullable(item: any): boolean {
 	}
 	return false;
 }
+
 export function compareObject(object1: any, object2: any): boolean {
 	if (object1 === undefined || object2 === undefined) {
 		return false;

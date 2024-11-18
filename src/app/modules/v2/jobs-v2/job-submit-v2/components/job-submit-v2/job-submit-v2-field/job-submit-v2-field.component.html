@@ -1,0 +1,31 @@
+<hyr-dynamic-input-painter
+	[inputData]="schema"
+	[formGroup]="form"
+	[renderCountryWithCity]="false"
+	[selectedCountry]="schema.key === 'job_city' ? form?.value?.job_country : ''"
+	[disabled]="checkIfDisabled() || schema.config?.isDisabled || false"
+	[ngClass]="schema.fieldClasses || []"
+	(inputIncremented)="actionChanged($event, 'inputIncremented')"
+	(inputDecremented)="actionChanged($event, 'inputDecremented')"
+	(dropDownChanged)="actionChanged($event, 'dropdownChanged')"
+	(checkboxUpdated)="actionChanged($event, 'checkboxUpdated')"
+	(dropDownSearch)="dropdownSearched({$event})"
+	(dropdownScrolledToEnd)="dropdownScrolled()"
+	(dropDownCleared)="dropdownCleared($event)"
+	(dateChanged)="actionChanged($event, 'dateChanged')"
+	[keyReference]="schema.keyReference"
+	class="w-100"
+	*ngIf="!schema.showAs || schema.showAs === 'input'"
+>
+</hyr-dynamic-input-painter>
+<div class="d-flex flex-wrap" *ngIf="schema.showAs === 'info'">
+	<label
+		class="w-100 p-2 d-flex badge-pill badge-primary text-primary fs-13 primary-border text-capitalize bg-primary-100 m-0"
+	>
+		<span> {{ schema.label }}</span>
+		<span class="text-black">
+			<span class="mx-1">:</span>
+			{{ schema.answer?.join(',') }}
+		</span>
+	</label>
+</div>

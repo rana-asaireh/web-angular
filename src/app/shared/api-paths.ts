@@ -620,6 +620,7 @@ export const apiPaths = {
 			getOfferJobTitles: `${environment.apiPath}/job-post/job-title`,
 			getProfileJobTitles: `${environment.apiPath}/job-applications/job-title`,
 			getInterviewsJobTitle: `${environment.apiPath}/interviews/job-titles`,
+			getVacancyApprovers: `${environment.apiPath}/job-post/vacancy-approvers`,
 		},
 		stagesBuilder: {
 			// TODO: update to the right paths
@@ -752,6 +753,10 @@ export const apiPaths = {
 			delete: `${environment.apiPath}/extra-fields/{group}/{id}`,
 			values: `${environment.apiPath}/extra-fields/{group}/values/{id}`,
 			getItem: `${environment.apiPath}/extra-fields/{group}/{id}`,
+		},
+		requisitions: {
+			get: `${environment.apiPath}/requisitions/{type}`,
+			update: `${environment.apiPath}/requisitions/{type}`,
 		},
 	},
 	jobSeeker: {
@@ -950,7 +955,7 @@ export const apiPaths = {
 			getJobs: `${environment.apiPath}/integrations/inviews/jobs`,
 			getSubscriptions: `${environment.apiPath}/integrations/inviews/subscriptions`,
 			getInvitationStatus: `${environment.apiPath}/integrations/inviews/invitation/{id}/status`,
-			getInterviewResult: `${environment.apiPath}/integrations/inviews/interview-result/{job_application}/{job_id}`,
+			getInterviewResult: `${environment.apiPath}/integrations/inviews/{id}/result`,
 			downloadInviewsReport: `${environment.apiPath}/integrations/inviews/pdf-report/{id}`,
 			inviewsJobDetails: `${environment.apiPath}/integrations/inviews/{id}`,
 			getAllTargetedProfiles: `${environment.apiPath}/target-profile/`,
@@ -958,6 +963,8 @@ export const apiPaths = {
 			getOneTargetedProfile: `${environment.apiPath}/target-profile/{id}`,
 			updateTargetedProfile: `${environment.apiPath}/target-profile/{id}`,
 			deleteTargetedProfile: `${environment.apiPath}/target-profile/{id}`,
+			getInviewsTypes: `${environment.apiPath}/target-profile/types`,
+			getDescriptionFromInviewsType: `${environment.apiPath}/integrations/inviews/{type}/post-description`,
 			withdrawInvitation: `${environment.apiPath}/integrations/inviews/invitation/{id}/withdraw`,
 		},
 	},
@@ -969,6 +976,7 @@ export const apiPaths = {
 	auditLog: {
 		getAll: `${environment.apiPath}/audit`,
 		getById: `${environment.apiPath}/audit/{id}`,
+		getModules: `${environment.apiPath}/audit/modules`,
 	},
 	careerFairEvents: {
 		getAll: `${environment.apiPath}/career-fair-events`,

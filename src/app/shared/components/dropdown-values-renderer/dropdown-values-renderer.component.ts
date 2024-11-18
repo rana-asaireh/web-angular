@@ -254,6 +254,7 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges {
 					this.ref.detectChanges();
 					// allow after the first check
 					this.checkValueExistsOnChange = true;
+					this.fieldSchema = { ...this.fieldSchema };
 				});
 			} else {
 				this.listService
@@ -272,11 +273,13 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges {
 						this.ref.detectChanges();
 						// allow after the first check
 						this.checkValueExistsOnChange = true;
+						this.fieldSchema = { ...this.fieldSchema };
 					});
 			}
 		} else if (currentOption) {
 			// allow after the first check
 			this.checkValueExistsOnChange = true;
+			this.fieldSchema = { ...this.fieldSchema };
 		}
 	}
 }

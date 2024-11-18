@@ -20,6 +20,21 @@
         "CREATE": "إنشاء",
         "DELETE": "حذف",
         "RESTORE": "إستعادة",
-        "data_will_be_saved_for_three_months": "سيتم حفظ هذه المعلومات لمدة ثلاثة اشهر فقط"
+        "EXPORT": "تصدير",
+        "data_will_be_saved_for_one_year": "سيتم حفظ هذه المعلومات لمدة سنة واحدة فقط",
+        "job_post_dashboard_report": "تقرير لوحة التحكم للوظائف",
+        "applications_by_stage": "الطلبات حسب المرحلة",
+        "job_post_details": "تفاصيل الوظيفة",
+        "rejected_job_offer_dashboard": "العروض الوظيفية المرفوضة",
+        "accepted_job_offer_dashboard": "العروض الوظيفية المقبولة",
+        "job_post_report": "تقرير الوظيفة",
+        "process_log_report": "تقرير سجلات العمليات",
+        "job_applications_report": "تقرير طلبات الوظائف",
+        "shared_profiles_report": "تقرير الملفات الشخصية المشاركة",
+        "job_offers_report": "تقرير العروض الوظيفية",
+        "interviews_report": "تقرير المقابلات",
+        "users_report": "تقرير المستخدمين",
+        "jobseekers_report": "تقرير الباحثين عن العمل",
+        "jobseeker_profile": "الملف الشخصي للباحث عن العمل"
     }
 }
