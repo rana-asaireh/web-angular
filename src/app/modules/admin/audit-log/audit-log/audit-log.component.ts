@@ -20,6 +20,7 @@ export class AuditLogComponent implements OnInit, OnDestroy {
 	withDynamicFilter = false;
 	auditLogSchema = [...auditLogSchema];
 	showPrevButton = false;
+	isPageChanging = false;
 
 	constructor(
 		private auditLogService: AuditLogService,
@@ -58,9 +59,11 @@ export class AuditLogComponent implements OnInit, OnDestroy {
 
 					this.auditLogList = data;
 					this.isLoading = false;
+					this.isPageChanging = false;
 				},
 				() => {
 					this.isLoading = false;
+					this.isPageChanging = false;
 				},
 			);
 	}
@@ -74,7 +77,7 @@ export class AuditLogComponent implements OnInit, OnDestroy {
 	}
 
 	nextPage(): void {
-		const lastDoc = this.auditLogList?.pop();
+		const lastDoc = this.auditLogList[this.auditLogList?.length - 1];
 		this.updatePaginationParams({
 			next_id: lastDoc?._id,
 			prev_id: undefined,
@@ -82,6 +85,7 @@ export class AuditLogComponent implements OnInit, OnDestroy {
 	}
 
 	updatePaginationParams(params: { next_id?: string; prev_id?: string }): void {
+		this.isPageChanging = true;
 		this.router.navigate([], {
 			queryParams: params,
 			replaceUrl: false,

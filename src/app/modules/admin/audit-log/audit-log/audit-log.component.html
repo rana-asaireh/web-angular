@@ -33,8 +33,15 @@
 			label="others.shared.pagination.previous"
 			*ngIf="showPrevButton"
 			type="btn-secondary"
+			[loading]="isPageChanging"
+			[disabled]="isPageChanging"
 			(clicked)="prevPage()"
 		></hyr-button>
-		<hyr-button label="others.shared.pagination.next" (clicked)="nextPage()"></hyr-button>
+		<hyr-button
+			label="others.shared.pagination.next"
+			(clicked)="nextPage()"
+			[loading]="isPageChanging"
+			[disabled]="isPageChanging"
+		></hyr-button>
 	</div>
 </div>
