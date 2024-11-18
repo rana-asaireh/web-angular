@@ -5,13 +5,7 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
-import {
-	CULTURE_FITS,
-	INVIEWS_LEVEL,
-	INVIEWS_TRAITS_TYPES,
-	MILITARY_TRAITS_LEVELS_DEFAULTS,
-	TEST_PASS_PERCENTAGE_DEFAULT_VALUE,
-} from '@shared/constants/inviews';
+import { CULTURE_FITS, INVIEWS_LEVEL, INVIEWS_TRAITS_TYPES } from '@shared/constants/inviews';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import {
 	InviewsTargetedProfileGetModel,
@@ -155,12 +149,7 @@ export class InviewsTargetedProfileComponent implements OnInit {
 	}
 
 	loadInviewsMilitaryTraitsDefaultValues(): void {
-		const inviewsFormValues: { [key: string]: number } = {};
-		Object.entries(MILITARY_TRAITS_LEVELS_DEFAULTS).forEach(trait => {
-			inviewsFormValues[trait[0]] = trait[1].value;
-			inviewsFormValues[this.inviewsService.getInviewsWeightInputKey({ key: trait[0] })] = trait[1].weight;
-		});
-		inviewsFormValues[this.testPassPercentage.key] = TEST_PASS_PERCENTAGE_DEFAULT_VALUE;
+		const inviewsFormValues = this.inviewsService.prepareInviewsMilitaryTraitsDefaultValues();
 		this.formGroup.patchValue(inviewsFormValues);
 	}
 

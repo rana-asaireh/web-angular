@@ -3,7 +3,13 @@ import { Injectable } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
 import { SUPPRESS_ERRORS_FLAG, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
-import { INVIEWS_LEVEL, INVIEWS_REPORT_TYPE } from '@shared/constants/inviews';
+import {
+	INVIEWS_LEVEL,
+	INVIEWS_REPORT_TYPE,
+	MILITARY_TRAITS_LEVELS_DEFAULTS,
+	TEST_PASS_PERCENTAGE_DEFAULT_VALUE,
+	TEST_PASS_PERCENTAGE_KEY,
+} from '@shared/constants/inviews';
 import {
 	BigFiveMapper,
 	InviewsInterviewResult,
@@ -148,6 +154,16 @@ export class InviewsService {
 
 	getInviewsWeightInputKey({ key }: { key: string }): string {
 		return `${key}Weight`;
+	}
+
+	prepareInviewsMilitaryTraitsDefaultValues(): { [key: string]: number } {
+		const inviewsFormValues: { [key: string]: number } = {};
+		Object.entries(MILITARY_TRAITS_LEVELS_DEFAULTS).forEach(trait => {
+			inviewsFormValues[trait[0]] = trait[1].value;
+			inviewsFormValues[this.getInviewsWeightInputKey({ key: trait[0] })] = trait[1].weight;
+		});
+		inviewsFormValues[TEST_PASS_PERCENTAGE_KEY] = TEST_PASS_PERCENTAGE_DEFAULT_VALUE;
+		return inviewsFormValues;
 	}
 
 	getDescriptionFromInviewsType({

@@ -39,6 +39,7 @@ export const INVIEWS_REPORT_TYPE = {
 };
 
 export const TEST_PASS_PERCENTAGE_DEFAULT_VALUE = 70;
+export const TEST_PASS_PERCENTAGE_KEY = 'test_pass_percentage';
 export const MILITARY_TRAITS_LEVELS_DEFAULTS = {
 	dominance: {
 		value: 100,
