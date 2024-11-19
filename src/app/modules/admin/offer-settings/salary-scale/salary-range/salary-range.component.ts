@@ -124,8 +124,8 @@ export class SalaryRangeComponent implements OnInit {
 			.getSalaryRanges({
 				page: this.paginationService.pagination.page,
 				...(this.searchQuery.name && { unit_name: this.searchQuery.name || '' }),
-				rangeFrom: this.searchQuery.rangeFrom || '',
-				rangeTo: this.searchQuery.rangeTo || '',
+				range_from: this.searchQuery.rangeFrom || '',
+				range_to: this.searchQuery.rangeTo || '',
 			})
 			.subscribe(
 				(salaryRanges: SalaryRangesList) => {
