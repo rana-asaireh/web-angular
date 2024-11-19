@@ -1,17 +1,26 @@
 <ng-container *ngIf="!isLoading">
-	<ng-container
+	<div
 		*ngIf="
 			isAutomaticParsingCvEnabled &&
 			!isFillManuallyTypeSelected &&
 			completeStep === 0 &&
 			!isContainingCvPopulatedByAi
 		"
+		class="d-flex justify-content-center align-items-center flex-wrap h-100 row-gap-3 no-gutters"
+		[ngClass]="{ 'justify-content-xl-between': !isPopulatingCv }"
 	>
-		<hyr-registration-form-fill-type
-			(handleShowingRegistrationForm)="setIsFillManuallyTypeSelectedValue({ value: true })"
-			(populatingCvActionCompleted)="populatingCvActionCompleted()"
-		></hyr-registration-form-fill-type>
-	</ng-container>
+		<div *ngIf="!isPopulatingCv" class="d-flex flex-column col-12 col-xl-5 text-center text-xl-left">
+			<h6 class="mb-4 fs-48">{{ 'job_seeker.complete_profile' | translate }}</h6>
+			<span class="text-color fs-19">{{ 'job_seeker.complete_profile_message' | translate }}</span>
+		</div>
+		<hyr-fill-form-type-selection
+			[jobseekerId]="jobseekerId"
+			(fillFormManuallyClicked)="setIsFillManuallyTypeSelectedValue({ value: true })"
+			(populatingCvActionCompleted)="populatingCvActionCompleted($event)"
+			(setIsPopulatingCvValue)="isPopulatingCv = $event"
+		>
+		</hyr-fill-form-type-selection>
+	</div>
 	<div
 		class="d-flex flex-column w-100 pb-3"
 		*ngIf="

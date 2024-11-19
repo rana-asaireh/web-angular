@@ -1,5 +1,5 @@
 import { Translation } from '@shared/models/translations.model';
-import { Agency } from './agency.model';
+import { Agency, Cv } from './agency.model';
 import { OrgStructure } from './org-structure';
 import { Employer, EmployerCompany } from './employer.model';
 import { Admin } from './admin.model';
@@ -60,7 +60,9 @@ export interface User {
 	employer_company?: EmployerCompany;
 	confirmation_date: Date;
 	consent_withdrawal_date?: Date;
+	cvs?: Cv[];
 }
+
 export interface UsersList extends PaginatedResponse {
 	docs?: User[];
 }

@@ -15,7 +15,7 @@ import { FormBuilderModule } from '../technical-settings/form-builder/form-build
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 import { AiCvDownloadOptionsModalComponent } from './profile/profile-components/general-information/ai-cv-download-options-modal/ai-cv-download-options-modal.component';
 import { UserConfirmationComponent } from './user-confirmation/user-confirmation.component';
-import { RegistrationFormFillTypeComponent } from './registration-form/components/registration-form-fill-type/registration-form-fill-type.component';
+import { AiCvParsingModule } from '@v2/ai-cv-parsing/ai-cv-parsing.module';
 
 const components = [
 	RegistrationFormsListComponent,
@@ -23,7 +23,6 @@ const components = [
 	RegistrationFormComponent,
 	AiCvDownloadOptionsModalComponent,
 	UserConfirmationComponent,
-	RegistrationFormFillTypeComponent,
 ];
 @NgModule({
 	declarations: [components],
@@ -35,6 +34,7 @@ const components = [
 		NgbNavModule,
 		NgbModule,
 		FormBuilderModule,
+		AiCvParsingModule,
 	],
 	providers: [AgePipe, LocalizedDatePipe],
 	exports: [components],

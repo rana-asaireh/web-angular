@@ -12,6 +12,7 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { DropdownItem } from '@shared/models/dropdown-list-item.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { QueueCvPopulatingMessageContent } from '@shared/models/socket.model';
 
 @Component({
 	selector: 'hyr-registration-form',
@@ -40,6 +41,8 @@ export class RegistrationFormComponent implements OnInit {
 	completeStep = 0;
 	isLoading = true;
 	isContainingCvPopulatedByAi = false;
+	jobseekerId = '';
+	isPopulatingCv = false;
 
 	constructor(
 		private registrationFormService: RegistrationFormService,
@@ -55,8 +58,13 @@ export class RegistrationFormComponent implements OnInit {
 		this.isAutomaticParsingCvEnabled = this.websiteSettings.automatic_parsing_cv_enabled;
 		this.getRegistrationFormData();
 		this.getRegistrationFormSteps();
-		const userData = this.currentUserService.getUserData();
-		if (!userData.user.registration_form?.dynamic_registration_form) {
+		this.getCurrentUserData();
+	}
+
+	getCurrentUserData(): void {
+		const { user } = this.currentUserService.getUserData();
+		this.jobseekerId = user._id;
+		if (!user.registration_form?.dynamic_registration_form) {
 			this.router.navigate(['/job-seeker/complete-registration']);
 		}
 	}
@@ -65,10 +73,15 @@ export class RegistrationFormComponent implements OnInit {
 		this.isFillManuallyTypeSelected = value;
 	}
 
-	populatingCvActionCompleted(): void {
-		this.setIsFillManuallyTypeSelectedValue({ value: true });
-		this.getRegistrationFormData();
-		this.getRegistrationFormSteps();
+	populatingCvActionCompleted({
+		queueCvPopulatingMessageContent,
+	}: {
+		queueCvPopulatingMessageContent: QueueCvPopulatingMessageContent;
+	}): void {
+		const currentUserData = this.currentUserService.getUserData();
+		currentUserData.user = { ...currentUserData.user, ...queueCvPopulatingMessageContent.jobseeker };
+		this.currentUserService.setUserData(currentUserData, true);
+		location.reload();
 	}
 
 	navigateToProfile(): void {
