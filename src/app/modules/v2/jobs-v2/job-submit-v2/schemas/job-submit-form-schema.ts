@@ -577,7 +577,13 @@ export function loadJobFormSchema({
 								key: 'minimum_education',
 								label: 'man_power_plan.minimum_education',
 								visibilityKey: 'minimumEducation',
-								answer: [`${jobPost?.extra_details?.minimum_education?._id || ''}`],
+								answer: [
+									`${
+										jobPost?.extra_details?.minimum_education?._id ||
+										websiteSettings.default_values?.job_post_minimum_education?._id ||
+										''
+									}`,
+								],
 								type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 								dropdown_values_key: DROPDOWN_VALUES.EDUCATION_LEVELS,
 								dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,

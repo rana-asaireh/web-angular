@@ -2123,6 +2123,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					? [websiteSettings.default_values.job_post_city?._id]
 					: [],
 				visaStatus: websiteSettings.default_values.job_post_visa_status?._id,
+				minimumEducation: websiteSettings.default_values?.job_post_minimum_education?._id,
 			});
 			if (websiteSettings.default_values.job_post_country_of_residence) {
 				this.selectedCountry = websiteSettings.default_values.job_post_country_of_residence._id;
@@ -2154,6 +2155,13 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			this.setupFieldCurrentOption(
 				countryOfTheJobField,
 				websiteSettings.default_values.job_post_country_of_residence,
+			);
+		}
+		const minimumEducationField = this.getExtraDetailsFieldSchema('minimumEducation');
+		if (websiteSettings.default_values?.job_post_minimum_education && minimumEducationField) {
+			this.setupFieldCurrentOption(
+				minimumEducationField,
+				websiteSettings.default_values.job_post_minimum_education,
 			);
 		}
 	}
