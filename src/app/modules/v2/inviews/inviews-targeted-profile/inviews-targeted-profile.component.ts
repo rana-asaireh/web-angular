@@ -5,7 +5,7 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
-import { CULTURE_FITS, INVIEWS_LEVEL, PROFESSIONALS_INVIEWS_TYPE } from '@shared/constants/inviews';
+import { CULTURE_FITS, INVIEWS_LEVEL, INVIEWS_TRAITS_TYPES } from '@shared/constants/inviews';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import {
 	InviewsTargetedProfileGetModel,
@@ -49,10 +49,9 @@ export class InviewsTargetedProfileComponent implements OnInit {
 	};
 
 	CULTURE_FITS = CULTURE_FITS;
-	PROFESSIONAL_INVIEWS_TYPE = PROFESSIONALS_INVIEWS_TYPE;
+	PROFESSIONAL_INVIEWS_TYPE = INVIEWS_TRAITS_TYPES.PROFESSIONALS;
 	calculation!: { [key: string]: string | number | INVIEWS_LEVEL };
 	INVIEWS_LEVEL = INVIEWS_LEVEL;
-	inviewsLoaded = false;
 	inviewsTypes: InviewsType[] = [];
 	currentLanguage = '';
 	postDescriptions: PostDescription[] = [];
@@ -133,13 +132,24 @@ export class InviewsTargetedProfileComponent implements OnInit {
 			.getDescriptionFromInviewsType({ type: this.selectedInviewsType.key, language: this.currentLanguage })
 			.subscribe(postDescriptions => {
 				this.postDescriptions = postDescriptions;
-				setTimeout(() => {
-					if (targetProfile) {
-						this.patchFormValues(targetProfile);
-					}
-					this.calculateCultureFitsOnChange();
-				});
+				this.patchTargetProfileValues({ targetProfile });
 			});
+	}
+
+	patchTargetProfileValues({ targetProfile }: { targetProfile?: InviewsTargetedProfileGetModel }): void {
+		setTimeout(() => {
+			if (targetProfile) {
+				this.patchFormValues(targetProfile);
+			} else if (this.selectedInviewsType.key === INVIEWS_TRAITS_TYPES.MILITARY) {
+				this.loadInviewsMilitaryTraitsDefaultValues();
+			}
+			this.calculateTargetProfilesOnChange();
+		});
+	}
+
+	loadInviewsMilitaryTraitsDefaultValues(): void {
+		const inviewsFormValues = this.inviewsService.prepareInviewsMilitaryTraitsDefaultValues();
+		this.formGroup.patchValue(inviewsFormValues);
 	}
 
 	removeFormControls(): void {
@@ -166,9 +176,7 @@ export class InviewsTargetedProfileComponent implements OnInit {
 	}
 
 	initializeInviewsProfileType(): void {
-		this.selectedInviewsType = this.inviewsTypes.find(
-			inviewsType => inviewsType.key === PROFESSIONALS_INVIEWS_TYPE,
-		) as InviewsType;
+		this.selectedInviewsType = this.inviewsService.getInviewsProfessionalType({ inviewsTypes: this.inviewsTypes });
 		const professionalTypeId = this.selectedInviewsType._id;
 
 		this.formGroup.patchValue({ target_profile_type: professionalTypeId });
@@ -179,9 +187,9 @@ export class InviewsTargetedProfileComponent implements OnInit {
 		return this.formGroup.value;
 	}
 
-	calculateCultureFitsOnChange(): void {
+	calculateTargetProfilesOnChange(): void {
 		if (this.postDescriptions) {
-			if (this.selectedInviewsType.key === PROFESSIONALS_INVIEWS_TYPE) {
+			if (this.selectedInviewsType.key === INVIEWS_TRAITS_TYPES.PROFESSIONALS) {
 				const { agreeableness, conscientiousness, neuroticism, extroversion, openness } = this.values;
 				this.calculation = this.inviewsService.calculateCultureFits({
 					agreeableness,
@@ -215,7 +223,7 @@ export class InviewsTargetedProfileComponent implements OnInit {
 			inviewsValues[postDescription.key] = {
 				value: +this.values[postDescription.key],
 				...(hasInviewsTypeWeight && {
-					weight: +this.values?.[postDescription.key + 'Weight'],
+					weight: +this.values?.[this.inviewsService.getInviewsWeightInputKey({ key: postDescription.key })],
 				}),
 			};
 		});

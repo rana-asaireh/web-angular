@@ -43,7 +43,7 @@
 					[postDescription]="postDescription"
 					[level]="calculation?.[postDescription.key] || INVIEWS_LEVEL.MID"
 					[withWeightInput]="withWeightInput"
-					(valueChanged)="calculateCultureFitsOnChange()"
+					(valueChanged)="calculateTargetProfilesOnChange()"
 				></hyr-inviews-slider-card>
 			</div>
 			<div *ngIf="selectedInviewsType?.key === PROFESSIONAL_INVIEWS_TYPE" class="mt-5 pb-3 w-100">

@@ -4,6 +4,7 @@ import { INPUT_BUILDER_TYPES, WILD_SLIDER } from '@shared/constants/inputs';
 import { INVIEWS_LEVEL } from '@shared/constants/inviews';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { PostDescription } from '@shared/models/inviews.model';
+import { InviewsService } from '../services/inviews.service';
 
 @Component({
 	selector: 'hyr-inviews-slider-card',
@@ -24,6 +25,8 @@ export class InviewsSliderCardComponent implements OnChanges {
 	@Output() valueChanged: EventEmitter<any> = new EventEmitter();
 	INVIEWS_LEVEL = INVIEWS_LEVEL;
 
+	constructor(private inviewsService: InviewsService) {}
+
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes.value?.currentValue) {
 			this.level = this.cultureFitLevel(this.value);
@@ -43,7 +46,7 @@ export class InviewsSliderCardComponent implements OnChanges {
 			},
 		};
 		this.weightInput = {
-			key: this.postDescription.key + 'Weight',
+			key: this.inviewsService.getInviewsWeightInputKey({ key: this.postDescription.key }),
 			label: 'inviews.weight',
 			type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 			validations: {

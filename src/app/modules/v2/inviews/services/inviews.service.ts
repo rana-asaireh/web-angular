@@ -3,7 +3,14 @@ import { Injectable } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
 import { SUPPRESS_ERRORS_FLAG, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
-import { INVIEWS_LEVEL, INVIEWS_REPORT_TYPE } from '@shared/constants/inviews';
+import {
+	INVIEWS_LEVEL,
+	INVIEWS_REPORT_TYPE,
+	INVIEWS_TRAITS_TYPES,
+	MILITARY_TRAITS_LEVELS_DEFAULTS,
+	TEST_PASS_PERCENTAGE_DEFAULT_VALUE,
+	TEST_PASS_PERCENTAGE_KEY,
+} from '@shared/constants/inviews';
 import {
 	BigFiveMapper,
 	InviewsInterviewResult,
@@ -146,6 +153,22 @@ export class InviewsService {
 		return this.http.get<InviewsTypes>(apiPaths.integrations.inviews.getInviewsTypes);
 	}
 
+	getInviewsWeightInputKey({ key }: { key: string }): string {
+		return `${key}Weight`;
+	}
+
+	prepareInviewsMilitaryTraitsDefaultValues(): { [key: string]: number } {
+		const inviewsFormValues: { [key: string]: number } = {};
+		Object.entries(MILITARY_TRAITS_LEVELS_DEFAULTS).forEach(trait => {
+			const traitKeyName = trait[0];
+			const traitValue = trait[1];
+			inviewsFormValues[traitKeyName] = traitValue.value;
+			inviewsFormValues[this.getInviewsWeightInputKey({ key: traitKeyName })] = traitValue.weight;
+		});
+		inviewsFormValues[TEST_PASS_PERCENTAGE_KEY] = TEST_PASS_PERCENTAGE_DEFAULT_VALUE;
+		return inviewsFormValues;
+	}
+
 	getDescriptionFromInviewsType({
 		type,
 		language,
@@ -244,6 +267,10 @@ export class InviewsService {
 				pass_score: test_pass_percentage,
 			};
 		});
+	}
+
+	getInviewsProfessionalType({ inviewsTypes }: { inviewsTypes: InviewsType[] }): InviewsType {
+		return inviewsTypes.find(inviewsType => inviewsType.key === INVIEWS_TRAITS_TYPES.PROFESSIONALS) as InviewsType;
 	}
 
 	cultureFitLevel(value: number): string {

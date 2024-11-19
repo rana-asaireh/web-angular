@@ -25,9 +25,104 @@ export const CULTURE_FITS = [
 	'team_orientation',
 ];
 
-export const PROFESSIONALS_INVIEWS_TYPE = 'PROFESSIONALS';
+export const INVIEWS_TRAITS_TYPES = {
+	PROFESSIONALS: 'PROFESSIONALS',
+	MILITARY: 'MILITARY',
+	AVIATION: 'AVIATION',
+	BLUE_COLLAR: 'BLUE_COLLAR',
+	SCHOOL_STUDENTS: 'SCHOOL_STUDENTS',
+};
 
 export const INVIEWS_REPORT_TYPE = {
 	PDF: 'pdf',
 	REPORT: 'report',
+};
+
+export const TEST_PASS_PERCENTAGE_DEFAULT_VALUE = 70;
+export const TEST_PASS_PERCENTAGE_KEY = 'test_pass_percentage';
+export const MILITARY_TRAITS_LEVELS_DEFAULTS = {
+	dominance: {
+		value: 100,
+		weight: 4,
+	},
+	sociability: {
+		value: 50,
+		weight: 4,
+	},
+	attention_seeking: {
+		value: 0,
+		weight: 3,
+	},
+	consideration: {
+		value: 50,
+		weight: 6,
+	},
+	generosity: {
+		value: 100,
+		weight: 4,
+	},
+	cooperation: {
+		value: 100,
+		weight: 6,
+	},
+	achievement: {
+		value: 100,
+		weight: 7,
+	},
+	order: {
+		value: 100,
+		weight: 5,
+	},
+	self_control: {
+		value: 100,
+		weight: 6,
+	},
+	responsibility: {
+		value: 100,
+		weight: 7,
+	},
+	non_delinquency: {
+		value: 100,
+		weight: 5,
+	},
+	virtue: {
+		value: 100,
+		weight: 3,
+	},
+	adjustment: {
+		value: 50,
+		weight: 5,
+	},
+	even_tempered: {
+		value: 100,
+		weight: 5,
+	},
+	optimism: {
+		value: 50,
+		weight: 6,
+	},
+	intellectual_efficiency: {
+		value: 100,
+		weight: 6,
+	},
+	ingenuity: {
+		value: 50,
+		weight: 3,
+	},
+	curiosity: {
+		value: 50,
+		weight: 4,
+	},
+	aesthetics: {
+		value: 0,
+		weight: 3,
+	},
+	tolerance: {
+		value: 50,
+		weight: 4,
+	},
+	depth: {
+		value: 50,
+		weight: 4,
+	},
 };
