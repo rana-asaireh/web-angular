@@ -6,6 +6,7 @@ import { SUPPRESS_ERRORS_FLAG, TOAST_DEFAULT_DELAY } from '@shared/constants/gen
 import {
 	INVIEWS_LEVEL,
 	INVIEWS_REPORT_TYPE,
+	INVIEWS_TRAITS_TYPES,
 	MILITARY_TRAITS_LEVELS_DEFAULTS,
 	TEST_PASS_PERCENTAGE_DEFAULT_VALUE,
 	TEST_PASS_PERCENTAGE_KEY,
@@ -159,8 +160,10 @@ export class InviewsService {
 	prepareInviewsMilitaryTraitsDefaultValues(): { [key: string]: number } {
 		const inviewsFormValues: { [key: string]: number } = {};
 		Object.entries(MILITARY_TRAITS_LEVELS_DEFAULTS).forEach(trait => {
-			inviewsFormValues[trait[0]] = trait[1].value;
-			inviewsFormValues[this.getInviewsWeightInputKey({ key: trait[0] })] = trait[1].weight;
+			const traitKeyName = trait[0];
+			const traitValue = trait[1];
+			inviewsFormValues[traitKeyName] = traitValue.value;
+			inviewsFormValues[this.getInviewsWeightInputKey({ key: traitKeyName })] = traitValue.weight;
 		});
 		inviewsFormValues[TEST_PASS_PERCENTAGE_KEY] = TEST_PASS_PERCENTAGE_DEFAULT_VALUE;
 		return inviewsFormValues;
@@ -264,6 +267,10 @@ export class InviewsService {
 				pass_score: test_pass_percentage,
 			};
 		});
+	}
+
+	getInviewsProfessionalType({ inviewsTypes }: { inviewsTypes: InviewsType[] }): InviewsType {
+		return inviewsTypes.find(inviewsType => inviewsType.key === INVIEWS_TRAITS_TYPES.PROFESSIONALS) as InviewsType;
 	}
 
 	cultureFitLevel(value: number): string {

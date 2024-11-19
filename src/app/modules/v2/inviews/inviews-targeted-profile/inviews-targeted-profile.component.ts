@@ -52,7 +52,6 @@ export class InviewsTargetedProfileComponent implements OnInit {
 	PROFESSIONAL_INVIEWS_TYPE = INVIEWS_TRAITS_TYPES.PROFESSIONALS;
 	calculation!: { [key: string]: string | number | INVIEWS_LEVEL };
 	INVIEWS_LEVEL = INVIEWS_LEVEL;
-	inviewsLoaded = false;
 	inviewsTypes: InviewsType[] = [];
 	currentLanguage = '';
 	postDescriptions: PostDescription[] = [];
@@ -177,9 +176,7 @@ export class InviewsTargetedProfileComponent implements OnInit {
 	}
 
 	initializeInviewsProfileType(): void {
-		this.selectedInviewsType = this.inviewsTypes.find(
-			inviewsType => inviewsType.key === INVIEWS_TRAITS_TYPES.PROFESSIONALS,
-		) as InviewsType;
+		this.selectedInviewsType = this.inviewsService.getInviewsProfessionalType({ inviewsTypes: this.inviewsTypes });
 		const professionalTypeId = this.selectedInviewsType._id;
 
 		this.formGroup.patchValue({ target_profile_type: professionalTypeId });
