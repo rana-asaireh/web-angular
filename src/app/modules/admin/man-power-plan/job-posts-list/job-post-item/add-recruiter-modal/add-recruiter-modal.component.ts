@@ -195,6 +195,10 @@ export class AddRecruiterModalComponent implements OnInit {
 		});
 	}
 	onSubmit(): void {
+		this.form.markAllAsTouched();
+		if (!this.form.valid) {
+			return;
+		}
 		this.isSubmitting = true;
 		if (this.bulkApprove) {
 			this.prepareApiDataForBulkApprove();
