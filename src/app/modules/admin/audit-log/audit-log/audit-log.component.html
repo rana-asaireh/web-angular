@@ -42,6 +42,7 @@
 			(clicked)="nextPage()"
 			[loading]="isPageChanging"
 			[disabled]="isPageChanging"
+			*ngIf="showNextButton"
 		></hyr-button>
 	</div>
 </div>
