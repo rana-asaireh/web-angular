@@ -76,12 +76,14 @@ export interface CultureFit {
 	team_orientation: number;
 }
 
-export interface InviewsJobResponse extends InviewsJob {
-	_id: string;
-	deleted: boolean;
-	shortId: string;
-	createdAt: string;
-	updatedAt: string;
+export interface InviewsJobResponse {
+	Succeeded: [
+		{
+			target_audiences: string;
+			title: string;
+			_id: string;
+		},
+	];
 }
 
 export interface InviewsJobView {
