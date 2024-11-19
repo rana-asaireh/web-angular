@@ -119,8 +119,8 @@ export class InviewsTargetedProfileComponent implements OnInit {
 		}
 
 		this.selectedInviewsType = this.inviewsTypes.find(({ _id }) => _id === selectedInviewsTypeId) as InviewsType;
-		this.updateInviewsFieldsToPrefrences();
 		if (this.selectedInviewsType) {
+			this.updateInviewsFieldsToPrefrences();
 			this.postDescriptions = [];
 			this.loadInviewsDescription({ targetProfile });
 		}

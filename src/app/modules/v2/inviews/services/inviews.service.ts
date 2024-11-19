@@ -44,14 +44,14 @@ export class InviewsService {
 		private translateService: TranslateService,
 	) {}
 
-	createJob(body: InviewsJob[]): Observable<InviewsJobResponse[]> {
-		return this.http.post<InviewsJobResponse[]>(apiPaths.integrations.inviews.createInviewsJob, body, {
+	createJob(body: InviewsJob[]): Observable<InviewsJobResponse> {
+		return this.http.post<InviewsJobResponse>(apiPaths.integrations.inviews.createInviewsJob, body, {
 			params: { [SUPPRESS_ERRORS_FLAG]: true },
 		});
 	}
 
-	updateJob(data: { body: InviewsJob[] }): Observable<InviewsJobResponse[]> {
-		return this.http.put<InviewsJobResponse[]>(apiPaths.integrations.inviews.createInviewsJob, data.body, {
+	updateJob(data: { body: InviewsJob[] }): Observable<InviewsJobResponse> {
+		return this.http.put<InviewsJobResponse>(apiPaths.integrations.inviews.createInviewsJob, data.body, {
 			params: { [SUPPRESS_ERRORS_FLAG]: true },
 		});
 	}
@@ -222,7 +222,7 @@ export class InviewsService {
 		inviewsStages,
 		isCopyJob,
 	}: {
-		createdInviewsJobs: InviewsJobResponse[];
+		createdInviewsJobs: InviewsJobResponse;
 		selectedInviewsData: SelectedInviewsData;
 		inviewsStages: string[];
 		isCopyJob: boolean;
@@ -232,7 +232,7 @@ export class InviewsService {
 				return !!!selectedInviewsData[`inviews${stage}`] || isCopyJob;
 			})
 			.forEach((stage, index) => {
-				selectedInviewsData[`inviews${stage}`] = createdInviewsJobs[index]._id;
+				selectedInviewsData[`inviews${stage}`] = createdInviewsJobs.Succeeded[index]._id;
 			});
 		this.toastService.show(this.translateService.instant('inviews.inviews_data_saved'), {
 			classname: 'bg-success text-light',
