@@ -17,6 +17,7 @@ export class BackComponent implements OnInit {
 	};
 	currentLang = '';
 	@Input() size: buttonSize = 'btn-md';
+	@Input() isDisabled = false;
 	isShowBackButton = false;
 
 	constructor(private location: Location, private router: Router, private backButtonService: BackButtonService) {}

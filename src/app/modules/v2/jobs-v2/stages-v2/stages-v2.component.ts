@@ -141,6 +141,7 @@ export class StagesV2Component implements OnInit, OnDestroy {
 	socketSubscription!: Subscription;
 	isShowQuestionnairesFilters = false;
 	isShowFillFormTypeSelection = false;
+	isPopulatingCv = false;
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,

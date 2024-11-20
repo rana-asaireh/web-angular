@@ -80,14 +80,15 @@ export class AiCvParsingService {
 		];
 	}
 
-	openAiUploadCvModal(): NgbModalRef {
+	openAiUploadCvModal({ isFromJobseekerSide }: { isFromJobseekerSide: boolean }): NgbModalRef {
 		const modalReference = this.modalService.open(ModalComponent);
-		modalReference.componentInstance.header = 'job_seeker.upload_your_cv';
+		modalReference.componentInstance.header = isFromJobseekerSide
+			? 'job_seeker.upload_your_cv'
+			: 'job_seeker.upload_cv_for_parsing';
 		modalReference.componentInstance.hint = 'job_seeker.upload_your_cv_message';
 		modalReference.componentInstance.confirmationType = 'submit';
 		modalReference.componentInstance.submitLabel = 'others.upload';
 		modalReference.componentInstance.type = MODAL_TYPES.FORM;
-		modalReference.componentInstance.confirmationType = 'submit';
 		this.generateUploadCvModalInputSchema({ modalReference });
 		return modalReference;
 	}
@@ -107,6 +108,15 @@ export class AiCvParsingService {
 			...(jobPost && { job_post: jobPost }),
 			...(jobseekerId && { jobseeker_id: jobseekerId }),
 		});
+	}
+
+	opemCancelPopulatingCvModal({ body }: { body: string }): NgbModalRef {
+		const modalReference = this.modalService.open(ModalComponent);
+		modalReference.componentInstance.header = 'job_seeker.cancel_cv_parsing';
+		modalReference.componentInstance.body = body;
+		modalReference.componentInstance.confirmationType = 'submit';
+		modalReference.componentInstance.type = MODAL_TYPES.CONFIRMATION;
+		return modalReference;
 	}
 
 	cancelPopulatingCv(): Observable<ApiResponse> {

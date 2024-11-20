@@ -353,6 +353,9 @@
         "upload_cv_&_Fill":"Upload CV & Fill",
         "upload_your_cv_message":"The system will automatically parse the document to extract relevant information.",
         "upload_your_cv":"Upload your CV",
-        "parsing_process_message":"The CV parsing process may take 1-2 minutes to complete. please be patient."
+        "parsing_process_message":"The CV parsing process may take 1-2 minutes to complete. please be patient.",
+        "upload_cv_for_parsing":"Upload CV for Parsing",
+        "cancel_cv_parsing":"Cancel CV Parsing",
+        "cancel_cv_parsing_message":"Are you sure you want to cancel the CV parsing process?"
     }
 }

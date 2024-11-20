@@ -3,20 +3,36 @@
 		<div class="d-flex flex-wrap light-bg rounded-lg p-3 justify-content-between mx-2 no-gutters">
 			<div class="d-flex flex-column flex-wrap gap-1 col-10">
 				<h5 class="font-weight-bolder fs-14 text-heading m-0">
-					{{ 'agency.certificate_name' | translate: { name: certificate?.certificate } }}
+					{{
+						certificate?.certificate
+							? ('agency.certificate_name' | translate: { name: certificate?.certificate })
+							: ('others.not_found' | translate)
+					}}
 				</h5>
 				<p class="m-0 text-color">
-					{{ 'agency.institute_name' | translate: { name: certificate?.institute_name } }}
+					{{
+						certificate?.institute_name
+							? ('agency.institute_name' | translate: { name: certificate?.institute_name })
+							: ('others.not_found' | translate)
+					}}
 				</p>
 				<p class="m-0 text-color">
 					{{ 'agency.start_date' | translate }}:
-					<span> {{ certificate?.start_date | localizedDate: 'd MMM, y' }}</span>
+					<span>
+						{{
+							certificate?.start_date
+								? (certificate?.start_date | localizedDate: 'd MMM, y')
+								: ('others.not_found' | translate)
+						}}</span
+					>
 				</p>
 				<hyr-button
+					[ngbTooltip]="!certificate?.document ? ('others.no_attachments_found' | translate) : ''"
 					class="fit-width-content"
 					icon="ri-attachment-2"
 					label="agency.attachment"
 					type="btn-secondary"
+					[disabled]="!certificate?.document"
 					(clicked)="downloadOrViewFile(certificate?.document)"
 				>
 				</hyr-button>

@@ -1,7 +1,7 @@
 <hyr-process-status-indicator
 	*ngIf="isPopulatingCv"
 	message="job_seeker.parsing_process_message"
-	(cancelButtonClicked)="cancelPopulatingCv()"
+	(cancelButtonClicked)="openCancelPopulatingCvModal()"
 ></hyr-process-status-indicator>
 <ng-container *ngIf="!isPopulatingCv">
 	<div class="d-flex flex-column flex-sm-row justify-content-center gap-3">

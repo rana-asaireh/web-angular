@@ -46,6 +46,7 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 		count: 0,
 	};
 	@Input() formGroup: FormGroup = new FormGroup({});
+	@Input() isPopulatingCv = false;
 	@Input() selectedApplicantsIdsLength = 0;
 	@Input() websiteSettings!: WebsiteSettings;
 	@Input() jobQuestionnaires: JobQuestionsGroup[] | undefined;

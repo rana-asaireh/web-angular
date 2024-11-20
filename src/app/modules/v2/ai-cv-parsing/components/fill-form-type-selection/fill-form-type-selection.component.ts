@@ -1,5 +1,6 @@
 import { Component, EventEmitter, Input, OnDestroy, OnInit, Output } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { TranslateService } from '@ngx-translate/core';
 import { QUEUE_JOB_STATUS } from '@shared/constants/general';
 import { QueueCvPopulatingMessageContent } from '@shared/models/socket.model';
 import { AiCvParsingService } from '@v2/ai-cv-parsing/ai-cv-parsing-service.service';
@@ -64,6 +65,7 @@ export class FillFormTypeSelectionComponent implements OnInit, OnDestroy {
 		public modalService: NgbModal,
 		private aiCvParsingService: AiCvParsingService,
 		private themeService: ThemeService,
+		private translateService: TranslateService,
 	) {}
 
 	ngOnInit(): void {
@@ -76,6 +78,7 @@ export class FillFormTypeSelectionComponent implements OnInit, OnDestroy {
 				cvTraceId: this.aiCvParsingService.uploadedCvFileKey,
 			})
 			.subscribe(queueCvPopulatingMessageContent => {
+				this.modalService.dismissAll();
 				this.takeActionsDependingOnPopulationCvStatus[queueCvPopulatingMessageContent.status]?.({
 					queueCvPopulatingMessageContent,
 				});
@@ -124,7 +127,7 @@ export class FillFormTypeSelectionComponent implements OnInit, OnDestroy {
 	}
 
 	handleUploadCv(): void {
-		const modalReference = this.aiCvParsingService.openAiUploadCvModal();
+		const modalReference = this.aiCvParsingService.openAiUploadCvModal({ isFromJobseekerSide: !!this.jobseekerId });
 		modalReference.result
 			.then(() => {
 				this.submitPopulateCv();
@@ -132,7 +135,15 @@ export class FillFormTypeSelectionComponent implements OnInit, OnDestroy {
 			.catch(() => {});
 	}
 
-	cancelPopulatingCv(): void {
+	openCancelPopulatingCvModal(): void {
+		const body = this.translateService.instant('job_seeker.cancel_cv_parsing_message');
+		const modalReference = this.aiCvParsingService.opemCancelPopulatingCvModal({ body });
+		modalReference.result.then(() => {
+			this.cancelPopulatingCvAction();
+		});
+	}
+
+	cancelPopulatingCvAction(): void {
 		this.aiCvParsingService.cancelPopulatingCv().subscribe();
 	}
 
@@ -146,7 +157,7 @@ export class FillFormTypeSelectionComponent implements OnInit, OnDestroy {
 
 	ngOnDestroy(): void {
 		if (this.isPopulatingCv) {
-			this.cancelPopulatingCv();
+			this.cancelPopulatingCvAction();
 		}
 		this.unsubscribePopulatingCvStatusSubjectSubscription();
 	}
