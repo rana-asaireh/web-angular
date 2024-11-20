@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
-import { ActivatedRoute, ParamMap, Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { DropdownValuesPopupService } from '../popups/popup.service';
@@ -22,6 +22,8 @@ import { isNotNullable } from '@shared/utilities/object';
 import { FormGroup } from '@angular/forms';
 import { FormInputConfig } from '@shared/components/form-inputs/input-base';
 import { SKILL_REGEX, STUDY_MAJOR_REGEX } from '@shared/constants/regex';
+import { dropDownsSchema, DropdownTypeModel } from '../dropdowns-schema';
+import { combineLatest } from 'rxjs';
 
 @Component({
 	selector: 'hyr-list',
@@ -98,17 +100,33 @@ export class ListComponent implements OnInit, OnChanges {
 			: this.route.url.includes(DROPDOWN_VALUES_SECTIONS_ROUTES.EMPLOYER)
 			? DROPDOWN_VALUES_SECTION_TYPES.EMPLOYER
 			: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST;
-
 		this.language = this.currentUserService.getCurrentLanguage().toUpperCase();
-		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
-			// read selected filter or search query from url if exist
-			const queryParams = this.activatedRoute.snapshot.queryParams;
-			this.selectedFilter = queryParams?.filter || FilterStatusOptions.ACTIVE;
-			this.searchQuery = { status: this.selectedFilter, name: queryParams?.term || '' };
-			this.searchInputValue = queryParams?.term || '';
-			this.paginationService.pagination.page = +(params.get('page') || '1');
-			this.loadItems({ page: +(params.get('page') || '1') });
-		});
+		this.prepareSubscriptionParams();
+	}
+
+	prepareSubscriptionParams(): void {
+		combineLatest([this.activatedRoute.params, this.activatedRoute.queryParamMap]).subscribe(
+			([{ dropdownType = '' }, params]) => {
+				if (dropdownType) {
+					this.list = null;
+					this.startWith = '';
+					this.initializeData({ dropdownType });
+				}
+				const queryParams = this.activatedRoute.snapshot.queryParams;
+				this.selectedFilter = queryParams?.filter || FilterStatusOptions.ACTIVE;
+				this.searchQuery = { status: this.selectedFilter, name: queryParams?.term || '' };
+				this.searchInputValue = queryParams?.term || '';
+				this.paginationService.pagination.page = +(params.get('page') || '1');
+				this.loadItems({ page: +(params.get('page') || '1') });
+			},
+		);
+	}
+
+	initializeData({ dropdownType }: { dropdownType: string }): void {
+		const dropdownConfig = dropDownsSchema?.[this.type]?.[dropdownType];
+		if (dropdownConfig) {
+			this.initializeComponentConfig({ dropdownConfig });
+		}
 		this.initRoles();
 		this.dictionaryService.getAllLanguages().subscribe(result => {
 			this.languages = result;
@@ -128,6 +146,34 @@ export class ListComponent implements OnInit, OnChanges {
 				{ custom_hint: 'validation.alpha_num_space_hint' },
 			);
 		}
+	}
+	initializeComponentConfig({ dropdownConfig }: { dropdownConfig: DropdownTypeModel }): void {
+		const {
+			apiPathsObject = {
+				create: '',
+				get: '',
+				delete: '',
+				list: '',
+				update: '',
+			},
+			headerTitle = '',
+			rolePrefix = '',
+			isDragAndDrop = false,
+			showLettersFilter = false,
+			defaultModal = true,
+			extraFields = [],
+			loadItem = false,
+			isIconCard = false,
+		} = dropdownConfig;
+		this.apiPathsObject = apiPathsObject;
+		this.headerTitle = headerTitle;
+		this.rolePrefix = rolePrefix;
+		this.isDragAndDrop = isDragAndDrop;
+		this.showLettersFilter = showLettersFilter;
+		this.defaultModal = defaultModal;
+		this.extraFields = extraFields;
+		this.loadItem = loadItem;
+		this.isIconCard = isIconCard;
 	}
 
 	initRoles(): void {
