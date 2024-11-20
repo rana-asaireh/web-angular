@@ -83,12 +83,12 @@ export class AddRecruiterModalComponent implements OnInit {
 	initializeRecruiterDropdown(): void {
 		this.recruiters = new Dropdown({
 			key: 'recruiters',
-			label: '',
+			label: 'man_power_plan.recruiters_v2',
 			value: '',
 			placeholder: 'man_power_plan.recruiters_v2',
 			options: [],
 			config: {
-				hideTopLabel: true,
+				hideTopLabel: this.bulkApprove,
 				multiple: true,
 				isSearchable: true,
 				currentOption: [],
