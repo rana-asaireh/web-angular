@@ -73,6 +73,7 @@ export class UploadCvSubmitComponent implements OnInit {
 			isCloseButtonShown: false,
 		};
 		this.loadMandotaryCvFields();
+		this.certificates = this.jobseekerParsedData?.certificates || [];
 	}
 
 	loadMandotaryCvFields(): void {

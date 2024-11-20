@@ -4,6 +4,7 @@ import { OrgStructure } from './org-structure';
 import { Employer, EmployerCompany } from './employer.model';
 import { Admin } from './admin.model';
 import { PaginatedResponse } from './paginated.model';
+import { Certificate } from './certificate.model';
 export interface User {
 	roles: Role[];
 	driving_license: string;
@@ -61,6 +62,7 @@ export interface User {
 	confirmation_date: Date;
 	consent_withdrawal_date?: Date;
 	cvs?: Cv[];
+	certificates?: Certificate[];
 }
 
 export interface UsersList extends PaginatedResponse {

@@ -194,7 +194,7 @@ export class StagesV2Component implements OnInit, OnDestroy {
 			jobseekerParsedData,
 		});
 		modalReference.componentInstance.formSubmitted.subscribe((candidateData: CandidateData) => {
-			this.cvUploaded({ candidateData, uploadCvModalReference: modalReference });
+			this.cvUploaded({ candidateData, uploadCvModalReference: modalReference, jobseekerParsedData });
 		});
 	}
 
