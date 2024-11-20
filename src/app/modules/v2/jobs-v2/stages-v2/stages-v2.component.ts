@@ -358,14 +358,17 @@ export class StagesV2Component implements OnInit, OnDestroy {
 	cvUploaded({
 		candidateData,
 		uploadCvModalReference,
+		jobseekerParsedData,
 	}: {
 		candidateData: CandidateData;
 		uploadCvModalReference: NgbModalRef;
+		jobseekerParsedData?: User;
 	}): void {
 		if (this.jobId) {
 			const candidateCvData = {
 				jobseeker: candidateData,
 				job_post: this.jobId,
+				...(jobseekerParsedData && { ai_parsed_data: jobseekerParsedData }),
 			};
 			this.isLoading = true;
 			this.talentAcquisitionService.uploadCandidateCV(candidateCvData).subscribe(

@@ -40,7 +40,7 @@ export class RegistrationFormComponent implements OnInit {
 	isFillManuallyTypeSelected = false;
 	completeStep = 0;
 	isLoading = true;
-	isContainingCvPopulatedByAi = false;
+	isProfileAiParsed = false;
 	jobseekerId = '';
 	isPopulatingCv = false;
 
@@ -92,7 +92,7 @@ export class RegistrationFormComponent implements OnInit {
 			(data: Profile) => {
 				if (!data.completed) {
 					this.completeStep = data.complete_step;
-					this.isContainingCvPopulatedByAi = data?.cvs?.some(cv => cv.is_profile_ai_parsed);
+					this.isProfileAiParsed = !!data?.is_profile_ai_parsed;
 					this.activeStepNumber =
 						actionType === this.formActionTypes.back ? --this.activeStepNumber : data.complete_step;
 					this.getRegistrationFormStep(this.activeStepNumber, data);

@@ -5,7 +5,6 @@ import { QueueCvPopulatingMessageContent } from '@shared/models/socket.model';
 import { AiCvParsingService } from '@v2/ai-cv-parsing/ai-cv-parsing-service.service';
 import { Subscription } from 'rxjs';
 import { ThemeService } from 'src/app/modules/admin/settings/theme/theme.service';
-import { RegistrationFormService } from 'src/app/modules/job-seeker/registration-form/services/registration-form.service';
 
 @Component({
 	selector: 'hyr-fill-form-type-selection',
@@ -62,7 +61,6 @@ export class FillFormTypeSelectionComponent implements OnInit, OnDestroy {
 	};
 
 	constructor(
-		public registrationFormService: RegistrationFormService,
 		public modalService: NgbModal,
 		private aiCvParsingService: AiCvParsingService,
 		private themeService: ThemeService,
@@ -73,7 +71,7 @@ export class FillFormTypeSelectionComponent implements OnInit, OnDestroy {
 	}
 
 	subscribePopulatingCvStatus(): void {
-		this.populatingCvStatusSubjectSubscription = this.registrationFormService
+		this.populatingCvStatusSubjectSubscription = this.aiCvParsingService
 			.getPopulatingCVMessageContentQueueSubjectByCvTraceId({
 				cvTraceId: this.aiCvParsingService.uploadedCvFileKey,
 			})
@@ -94,9 +92,9 @@ export class FillFormTypeSelectionComponent implements OnInit, OnDestroy {
 	}: {
 		queueCvPopulatingMessageContent: QueueCvPopulatingMessageContent;
 	}): void {
-		console.log(queueCvPopulatingMessageContent);
 		this.setIsPopulatingCv({ value: false });
 		this.populatingCvActionCompleted.emit({ queueCvPopulatingMessageContent });
+		this.unsubscribePopulatingCvStatusSubjectSubscription();
 	}
 
 	getSystemColors(): void {
@@ -142,10 +140,14 @@ export class FillFormTypeSelectionComponent implements OnInit, OnDestroy {
 		this.cancelShowFillFormTypeSelectionClicked.emit();
 	}
 
+	unsubscribePopulatingCvStatusSubjectSubscription(): void {
+		this.populatingCvStatusSubjectSubscription.unsubscribe();
+	}
+
 	ngOnDestroy(): void {
 		if (this.isPopulatingCv) {
 			this.cancelPopulatingCv();
 		}
-		this.populatingCvStatusSubjectSubscription.unsubscribe();
+		this.unsubscribePopulatingCvStatusSubjectSubscription();
 	}
 }

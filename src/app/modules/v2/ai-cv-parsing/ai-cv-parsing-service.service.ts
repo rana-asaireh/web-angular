@@ -1,20 +1,44 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
 import { MODAL_TYPES, ModalComponent } from '@shared/components/modal/modal.component';
 import { DOC_EXTENSIONS, INPUT_BUILDER_TYPES, PDF_EXTENSIONS } from '@shared/constants/inputs';
 import { ApiResponse } from '@shared/models/api-response';
-import { Observable } from 'rxjs';
+import { QueueCvPopulatingMessageContent } from '@shared/models/socket.model';
+import { BehaviorSubject, filter, map, Observable } from 'rxjs';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class AiCvParsingService {
 	uploadedCvFileKey = '';
+	populatingCVMessageContentQueueSubject$ = new BehaviorSubject<{ [key in string]: QueueCvPopulatingMessageContent }>(
+		{},
+	);
+	constructor(private modalService: NgbModal, private http: HttpClient) {}
 
-	constructor(public modalService: NgbModal, private translateService: TranslateService, private http: HttpClient) {}
+	setPopulatingCVMessageContentQueue({
+		populatingCVMessageContent,
+	}: {
+		populatingCVMessageContent: QueueCvPopulatingMessageContent;
+	}): void {
+		this.populatingCVMessageContentQueueSubject$.next({
+			...this.populatingCVMessageContentQueueSubject$.getValue(),
+			[populatingCVMessageContent.cv_trace_id]: populatingCVMessageContent,
+		});
+	}
+
+	getPopulatingCVMessageContentQueueSubjectByCvTraceId({
+		cvTraceId,
+	}: {
+		cvTraceId: string;
+	}): Observable<QueueCvPopulatingMessageContent> {
+		return this.populatingCVMessageContentQueueSubject$.pipe(
+			filter(populatingCVMessageContentQueue => !!populatingCVMessageContentQueue[cvTraceId]),
+			map(populatingCVMessageContentQueue => populatingCVMessageContentQueue[cvTraceId]),
+		);
+	}
 
 	generateUploadCvModalInputSchema({ modalReference }: { modalReference: NgbModalRef }): void {
 		const stopLoading = () => {
@@ -58,8 +82,8 @@ export class AiCvParsingService {
 
 	openAiUploadCvModal(): NgbModalRef {
 		const modalReference = this.modalService.open(ModalComponent);
-		modalReference.componentInstance.header = this.translateService.instant('job_seeker.upload_your_cv');
-		modalReference.componentInstance.hint = this.translateService.instant('job_seeker.upload_your_cv_message');
+		modalReference.componentInstance.header = 'job_seeker.upload_your_cv';
+		modalReference.componentInstance.hint = 'job_seeker.upload_your_cv_message';
 		modalReference.componentInstance.confirmationType = 'submit';
 		modalReference.componentInstance.submitLabel = 'others.upload';
 		modalReference.componentInstance.type = MODAL_TYPES.FORM;
