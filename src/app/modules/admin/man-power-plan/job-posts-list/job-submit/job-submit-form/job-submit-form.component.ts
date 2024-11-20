@@ -2110,26 +2110,27 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	}
 
 	setDefaultValues(websiteSettings: WebsiteSettings): void {
-		if (websiteSettings.default_values) {
+		const websiteSettingsDefaultValues = websiteSettings.default_values;
+		if (websiteSettingsDefaultValues) {
 			this.ref.detectChanges();
 			this.form.patchValue({
-				sector: websiteSettings.default_values.job_post_sector?._id,
-				...(websiteSettings.default_values.job_post_nationality?._id && {
-					nationalities: [websiteSettings.default_values.job_post_nationality?._id],
+				sector: websiteSettingsDefaultValues.job_post_sector?._id,
+				...(websiteSettingsDefaultValues.job_post_nationality?._id && {
+					nationalities: [websiteSettingsDefaultValues.job_post_nationality?._id],
 				}),
-				country: websiteSettings.default_values.job_post_country_of_residence?._id,
-				countryOfTheJob: websiteSettings.default_values.job_post_country_of_residence?._id,
-				cityOfTheJob: websiteSettings.default_values.job_post_city
-					? [websiteSettings.default_values.job_post_city?._id]
+				country: websiteSettingsDefaultValues.job_post_country_of_residence?._id,
+				countryOfTheJob: websiteSettingsDefaultValues.job_post_country_of_residence?._id,
+				cityOfTheJob: websiteSettingsDefaultValues.job_post_city
+					? [websiteSettingsDefaultValues.job_post_city?._id]
 					: [],
-				visaStatus: websiteSettings.default_values.job_post_visa_status?._id,
+				visaStatus: websiteSettingsDefaultValues.job_post_visa_status?._id,
 				minimumEducation: websiteSettings.default_values?.job_post_minimum_education?._id,
 			});
-			if (websiteSettings.default_values.job_post_country_of_residence) {
-				this.selectedCountry = websiteSettings.default_values.job_post_country_of_residence._id;
+			if (websiteSettingsDefaultValues.job_post_country_of_residence) {
+				this.selectedCountry = websiteSettingsDefaultValues.job_post_country_of_residence._id;
 				this.loadCountryCities(1, false);
 			}
-			this.setupDefaultFieldsCurrentOptions(websiteSettings?.default_values);
+			this.setupDefaultFieldsCurrentOptions(websiteSettingsDefaultValues);
 		}
 	}
 
