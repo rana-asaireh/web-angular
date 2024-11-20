@@ -10,7 +10,6 @@ import { Language } from '@shared/models/language';
 	styleUrls: ['./main-benefit-item-form.component.scss'],
 })
 export class MainBenefitItemFormComponent implements OnChanges {
-	constructor() {}
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Output() removeMainBenefit = new EventEmitter();
 	@Output() showSelectBenefitType = new EventEmitter();

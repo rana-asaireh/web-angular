@@ -4,6 +4,7 @@
         "reset_password_note": "كلمة مرورك يجب أن تختلف عن الكلمات السابقة",
         "reset_password": "إعادة تعيين كلمة المرور",
         "password": "كلمة المرور",
+        "password_v1": "كلمة المرور",
         "confirm_password": "تأكيد كلمة المرور",
         "change_password": "تغيير كلمة المرور",
         "password_updated_successfully": "لقد تم تحديث كلمة المرور الخاصة بك بنجاح!",

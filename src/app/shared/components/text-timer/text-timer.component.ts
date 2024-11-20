@@ -13,8 +13,6 @@ export class TextTimerComponent implements OnChanges, OnInit, OnDestroy {
 	seconds = 0;
 	intervalId?: NodeJS.Timeout;
 
-	constructor() {}
-
 	ngOnInit(): void {
 		this.generateTime();
 	}

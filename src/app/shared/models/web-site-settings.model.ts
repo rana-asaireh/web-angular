@@ -151,10 +151,15 @@ export interface WebsiteSettings {
 	registration_form_categories_enabled: boolean;
 	webex_settings: ActiveService;
 	switch_to_cloudflare_recaptcha: boolean;
+	prevent_agencies_from_adding_existing_candidates: boolean;
+	show_national_security_id: boolean;
+	show_residency_id: boolean;
 	translations: WebsiteSettingsTranslationsFields;
+	enable_internal_job_publish_notification: boolean;
 	job_post_visibility: string;
 	delegation_feature: boolean;
 	approver_cycle_for_offer_requisition: boolean;
+	restrict_job_post_visibility_by_registration_form: boolean;
 }
 
 export type WebsiteSettingsTranslationsFields = {

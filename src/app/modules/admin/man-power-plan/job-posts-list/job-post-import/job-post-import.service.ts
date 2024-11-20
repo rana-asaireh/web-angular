@@ -9,8 +9,6 @@ import * as Excel from 'exceljs';
 	providedIn: 'root',
 })
 export class JobPostImportService {
-	constructor() {}
-
 	parseRow(row: Excel.Row, header: Excel.Row, websiteSettings: WebsiteSettings): any {
 		const values: string[] = [];
 		row.eachCell({ includeEmpty: true }, (cell: Excel.Cell) => {

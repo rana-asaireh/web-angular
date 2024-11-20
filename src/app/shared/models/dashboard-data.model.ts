@@ -267,3 +267,37 @@ export interface FilterPayload {
 	order?: string;
 	search?: string;
 }
+
+export interface LastStageJobsResponse {
+	docs: {
+		_id: string;
+		basic_details: {
+			title: string;
+		};
+		translations: {
+			[key: string]:
+				| {
+						title: string;
+						job_description: string;
+						job_requirements: string;
+				  }
+				| undefined;
+		};
+		job_post_number: number;
+		jobseeker_count: number;
+	}[];
+	totalDocs: number;
+	limit: number;
+}
+
+export interface ColumnsSchema {
+	key: string;
+	header: string;
+}
+
+export interface JobSourcingItem {
+	count: number;
+	source: string;
+	icon: string;
+	backgroundColor: string;
+}

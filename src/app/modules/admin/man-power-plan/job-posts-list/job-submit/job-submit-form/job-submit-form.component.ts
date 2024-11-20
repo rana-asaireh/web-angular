@@ -2657,8 +2657,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		});
 	}
 
-	onSubmit(): void {}
-
 	setRecruitersInDropdown(fromTemplate: boolean): void {
 		const options = this.convertAdminsToOptions(this.recruitersList?.docs || []);
 		if (

@@ -332,7 +332,7 @@ export class ApplicationDetailService {
 
 	translateRoles(documents: ApplicantDocument[]): ApplicantDocument[] {
 		const lang = this.currentUserService.getCurrentLanguage()?.toUpperCase() || 'EN';
-		const comma = this.translationService.instant('others.comma_v3');
+		const comma = this.translationService.instant('others.comma_v4');
 		documents.forEach(document => {
 			if (document.created_by.type === USER_TYPES.ADMIN) {
 				document.roles = document.created_by.roles

@@ -19,7 +19,6 @@ import {
 	BulkFeedbackUploadTemplate,
 	Stage,
 } from '@shared/models/stages.model';
-import { Folder, FolderJobseekers } from '@shared/models/folder.model';
 import { SuggestedCandidates } from '@shared/models/suggested-candidates.model';
 import { UsedRanks } from '@shared/models/used-rank.model';
 import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
@@ -65,14 +64,6 @@ export class TalentAcquisitionService {
 	stageToViewObservable$ = this.stageToViewObservable.asObservable();
 	allFiltersAggregations: Filters | null = null;
 	optionsList: any[] = [];
-	MORE_ANALYSIS = {
-		REVIEWED_STAGES: 'Applications Received By Stage',
-		SUCCESS_RATIO: 'success_ratio',
-		DAYS_TO_HIRE: 'days_to_hire',
-		AVG_COST_PER_HIRE: 'avg_cost_per_hire',
-		RECRUITMENT_FUNNEL: 'Recruitment Funnel',
-		LENGTH_OF_RECRUITMENT_FUNNEL: 'lengthOfRecruitmentProcess',
-	};
 
 	propagatestageToViewObservable(stageToView: Stage): void {
 		this.stageToViewObservable.next(stageToView);
@@ -266,24 +257,6 @@ export class TalentAcquisitionService {
 		});
 
 		return this.optionsList;
-	}
-
-	getJobseekersInFolder(id: string = '', options: any = {}): Observable<FolderJobseekers> {
-		return this.http
-			.get(`${apiPaths.admin.talentAcquisition.foldersJobseekers.replace('{id}', id)}`, { params: options })
-			.pipe(
-				map((data: any) => {
-					return data;
-				}),
-			);
-	}
-
-	getFolderData(id: string = ''): Observable<Folder> {
-		return this.http.get(`${apiPaths.admin.talentAcquisition.getFolder.replace('{id}', id)}`).pipe(
-			map((data: any) => {
-				return data;
-			}),
-		);
 	}
 
 	getFolders(options: any = {}, params?: { status: string; term: string }): Observable<any> {
@@ -719,26 +692,6 @@ export class TalentAcquisitionService {
 		});
 	}
 
-	/**
-	 * send action request on checklist with upload
-	 * @return Observable
-	 */
-	checklistWithDocumentAction(actionData: any): Observable<Applicants> {
-		return this.http
-			.put(
-				`${apiPaths.admin.talentAcquisition.checklistWithDocumentAction.replace(
-					'{id}',
-					actionData.applicationId,
-				)}`,
-				actionData,
-			)
-			.pipe(
-				map((data: any) => {
-					return data;
-				}),
-			);
-	}
-
 	submitSurvey(interviewId: string, evaluationData: any): Observable<any> {
 		return this.http.post(
 			`${apiPaths.admin.talentAcquisition.submitEvaluation.replace('{id}', interviewId)}`,
@@ -754,9 +707,19 @@ export class TalentAcquisitionService {
 		);
 	}
 
-	getSuggestedCandidates(jobPostId: string, page: number): Observable<SuggestedCandidates> {
+	getSuggestedCandidates({
+		jobPostId,
+		activityStatus,
+		page,
+	}: {
+		jobPostId: string;
+		activityStatus: string | undefined;
+		page: number;
+	}): Observable<SuggestedCandidates> {
 		return this.http
-			.get(`${apiPaths.admin.talentAcquisition.suggestedCandidates.replace('{id}', jobPostId)}?page=${page}`)
+			.get(apiPaths.admin.talentAcquisition.suggestedCandidates.replace('{id}', jobPostId), {
+				params: { page, ...(activityStatus && { activity_status: activityStatus }) },
+			})
 			.pipe(
 				map((data: any) => {
 					return data as SuggestedCandidates;

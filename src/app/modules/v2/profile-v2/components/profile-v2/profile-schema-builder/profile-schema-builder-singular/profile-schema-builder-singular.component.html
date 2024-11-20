@@ -36,6 +36,7 @@
 		<p
 			[ngClass]="[
 				field.type === INPUT_BUILDER_TYPES?.UPLOAD && !!fieldValue ? 'text-info cursor-pointer' : 'text-color',
+				field.type === INPUT_BUILDER_TYPES?.PHONE && currentLanguage === LANGUAGE.AR ? 'ltr' : '',
 				isComposite ? 'mb-0' : ''
 			]"
 			*ngIf="field.type !== INPUT_BUILDER_TYPES?.DATE"

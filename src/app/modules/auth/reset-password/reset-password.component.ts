@@ -22,7 +22,7 @@ export class ResetPasswordComponent implements OnInit {
 	password: InputBase<string> = new TextBox({
 		key: 'password',
 		type: 'password',
-		label: 'reset_password.password',
+		label: 'reset_password.password_v1',
 		placeholder: 'reset_password.password_placeholder',
 		validation: { required: true, min: 8 },
 	});

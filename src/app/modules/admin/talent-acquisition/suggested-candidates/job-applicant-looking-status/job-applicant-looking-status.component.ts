@@ -11,7 +11,6 @@ export class JobApplicantLookingStatusComponent implements OnInit {
 	classesArr = ['bg-body', 'bg-body', 'bg-body', 'bg-body', 'bg-body'];
 	classText = '';
 	status = 0;
-	constructor() {}
 
 	ngOnInit(): void {
 		this.calculateStatus();

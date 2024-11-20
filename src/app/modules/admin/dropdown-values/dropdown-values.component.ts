@@ -1,11 +1,7 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 
 @Component({
 	selector: 'hyr-dropdown-values',
 	templateUrl: './dropdown-values.component.html',
 })
-export class DropdownValuesComponent implements OnInit {
-	constructor() {}
-
-	ngOnInit(): void {}
-}
+export class DropdownValuesComponent {}

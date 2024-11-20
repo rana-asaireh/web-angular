@@ -21,8 +21,6 @@ export class NominatedCandidateItemWrapperComponent implements OnInit {
 	showCandidateCard = true;
 	isEmailUnique = true;
 
-	constructor() {}
-
 	ngOnInit(): void {
 		this.showCandidateCard = this.candidateExists(this.nominatedCandidateFormGroup);
 	}

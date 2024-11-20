@@ -10,8 +10,6 @@ export class CarouselComponent implements OnInit {
 	@Input() carouselData: string | CarouselDataModel[] = '';
 	slidesData!: CarouselDataModel[];
 
-	constructor() {}
-
 	ngOnInit(): void {
 		this.generateCarouselObject();
 	}

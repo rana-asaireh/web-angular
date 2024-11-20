@@ -10,8 +10,6 @@ import { NOW } from '@shared/constants/general';
 	providedIn: 'root',
 })
 export class InputBuilderService {
-	constructor() {}
-
 	formatPayLoad(
 		formGroup: FormGroup,
 		inputData: DynamicInput | null = null,

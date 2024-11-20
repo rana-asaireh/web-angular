@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
@@ -6,7 +6,7 @@ import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 	templateUrl: './application-team-feeds-modal.component.html',
 	styleUrls: ['./application-team-feeds-modal.component.scss'],
 })
-export class ApplicationTeamFeedsModalComponent implements OnInit {
+export class ApplicationTeamFeedsModalComponent {
 	@Input() applicationId = '';
 	modalSchema: ModalWrapper = {
 		title: 'talent_acquisition.team_feeds',
@@ -15,7 +15,4 @@ export class ApplicationTeamFeedsModalComponent implements OnInit {
 		type: 'info',
 		withPadding: false,
 	};
-	constructor() {}
-
-	ngOnInit(): void {}
 }

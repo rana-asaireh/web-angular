@@ -19,8 +19,6 @@ export class SignaturePadComponent implements AfterViewInit {
 		backgroundColor: 'white',
 	};
 
-	constructor() {}
-
 	ngAfterViewInit(): void {
 		this.formGroup.addControl(this.controlName, new FormControl());
 		this.signaturePad?.set('minWidth', 1);
