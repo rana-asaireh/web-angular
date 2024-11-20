@@ -3,7 +3,7 @@ import { FormGroup } from '@angular/forms';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { JOB_POST_GENERAL } from '@shared/constants/general';
-import { JOBS_TABS } from '@shared/constants/jobs';
+import { JOBS_TABS, JOB_STATUS } from '@shared/constants/jobs';
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
 import { EditJobPostEvent, JobPost, JobPostList } from '@shared/models/job-post-item.model';
@@ -14,6 +14,7 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { isNotNullable } from '@shared/utilities/object';
 import { getJobsBudgetVacanciesApprovalSchema } from '@v2/search/schemas/jobs-budget-vacancies-approval-schema';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
+import { Observable } from 'rxjs';
 import { JobPostListService } from 'src/app/modules/admin/man-power-plan/job-posts-list/job-post-list.service';
 import { JobSeekerJobsService } from 'src/app/modules/job-seeker/jobs/job-seeker-jobs.service';
 
@@ -38,6 +39,7 @@ export class JobsBudgetVacancyApprovalV2Component implements OnInit {
 	type = JOBS_TABS.BUDGETED_VACANCY_APPROVAL;
 	currentUserLanguage = '';
 	jobPermissions: { [key: string]: boolean } = {};
+	VACANCY_REQUESTED_REJECTED = JOB_STATUS.VACANCY_REQUESTED_REJECTED;
 
 	constructor(
 		private currentUserService: CurrentUserService,
@@ -135,7 +137,12 @@ export class JobsBudgetVacancyApprovalV2Component implements OnInit {
 		if (action === 'update') {
 			this.jobPostUpdated();
 		} else {
-			this.jobPostListService.jobPostActionClicked({ action, jobPost, requestJob });
+			const result = this.jobPostListService.jobPostActionClicked({ action, jobPost, requestJob });
+			if (result instanceof Observable) {
+				result.subscribe(() => {
+					this.jobPostUpdated();
+				});
+			}
 		}
 	}
 

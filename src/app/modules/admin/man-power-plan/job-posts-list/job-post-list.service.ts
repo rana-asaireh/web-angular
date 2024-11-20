@@ -612,13 +612,19 @@ export class JobPostListService {
 	}
 
 	getBudgetVacancyApprovalActions(jobPost: JobPostGETModel): JobPostAction[] {
+		const defaultActions = this.allJobPostActions.filter(({ key }) =>
+			[JOB_POST_ITEM_ACTIONS.MODIFY_JOB, JOB_POST_ITEM_ACTIONS.DELETE_JOB].includes(key),
+		);
 		const latestStatusName = jobPost.latest_status.status.name;
 		if (latestStatusName === JOB_STATUS.VACANCY_REQUESTED_APPROVED) {
-			return this.allJobPostActions.filter(({ key }) => key === JOB_POST_ITEM_ACTIONS.REQUEST_JOB);
+			return [
+				...defaultActions,
+				...this.allJobPostActions.filter(({ key }) => key === JOB_POST_ITEM_ACTIONS.REQUEST_JOB),
+			];
 		}
 
 		if (latestStatusName !== JOB_STATUS.VACANCY_REQUESTED_PENDING) {
-			return [];
+			return defaultActions;
 		}
 
 		const superAdmin = this.currentUserService.isSuperAdmin();
@@ -632,10 +638,10 @@ export class JobPostListService {
 
 		const canPerformAction = isCurrentUserTurn || superAdmin || isSiteEmployer;
 		if (canPerformAction) {
-			return this.budgetVacancyApprovalActions;
+			return [...defaultActions, ...this.budgetVacancyApprovalActions];
 		}
 
-		return [];
+		return defaultActions;
 	}
 
 	currentApproverExistsIn(approvers: Approver[] | FinalApprovers[]): boolean {
@@ -839,9 +845,9 @@ export class JobPostListService {
 		action: string;
 		jobPost?: JobPostItem;
 		requestJob?: boolean;
-	}): void {
+	}): void | Observable<void> {
 		if (jobPost) {
-			this.jobPostActions[action]({ jobPostId: jobPost._id, requestJob });
+			return this.jobPostActions[action]({ jobPostId: jobPost._id, requestJob });
 		}
 	}
 
