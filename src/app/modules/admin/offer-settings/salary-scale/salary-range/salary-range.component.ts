@@ -13,7 +13,7 @@ import { TranslateFieldService } from '@shared/services/translations/translate-f
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
-import { JOB_POST_GENERAL } from '@shared/constants/general';
+import { JOB_POST_GENERAL, MAX_SALARY_RANGE_VALUE } from '@shared/constants/general';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { salaryRangeSchema } from '@v2/search/schemas/salary-range-schema';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -107,8 +107,8 @@ export class SalaryRangeComponent implements OnInit {
 				const queryParams = this.route.snapshot.queryParams;
 				this.searchQuery = {
 					name: queryParams?.term || '',
-					rangeFrom: queryParams?.range_from,
-					rangeTo: queryParams?.range_to,
+					rangeFrom: queryParams?.range_from || 0,
+					rangeTo: queryParams?.range_to || MAX_SALARY_RANGE_VALUE,
 				};
 
 				this.paginationService.pagination.page = +(params.get('page') || '1');
@@ -120,12 +120,13 @@ export class SalaryRangeComponent implements OnInit {
 	loadSalaryRanges(): void {
 		this.noResultsFound = false;
 		this.loading = true;
+		const { name, rangeFrom, rangeTo } = this.searchQuery;
 		this.salaryRangeService
 			.getSalaryRanges({
 				page: this.paginationService.pagination.page,
-				...(this.searchQuery.name && { unit_name: this.searchQuery.name || '' }),
-				range_from: this.searchQuery.rangeFrom || '',
-				range_to: this.searchQuery.rangeTo || '',
+				...(name && { unit_name: name || '' }),
+				range_from: rangeFrom,
+				range_to: rangeTo,
 			})
 			.subscribe(
 				(salaryRanges: SalaryRangesList) => {

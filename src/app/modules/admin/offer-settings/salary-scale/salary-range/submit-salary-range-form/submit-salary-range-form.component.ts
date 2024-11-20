@@ -8,7 +8,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { TranslateService } from '@ngx-translate/core';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { SalaryRangeService } from '../salary-range.service';
-import { MAX_SALARY_VALUE } from '@shared/constants/general';
+import { MAX_SALARY_RANGE_VALUE } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-submit-salary-range-form',
@@ -21,7 +21,7 @@ export class SubmitSalaryRangeFormComponent implements OnInit, OnChanges {
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() salaryRange: SalaryRange | null = null;
 	salaryRangeErrorMsg = '';
-	salarySliderRange = { from: 0, to: MAX_SALARY_VALUE };
+	salarySliderRange = { from: 0, to: MAX_SALARY_RANGE_VALUE };
 	salaryFrom: InputBase<number> = new TextBox({
 		key: 'salaryFrom',
 		type: 'number',
@@ -50,7 +50,7 @@ export class SubmitSalaryRangeFormComponent implements OnInit, OnChanges {
 				},
 			},
 		},
-		value: MAX_SALARY_VALUE,
+		value: MAX_SALARY_RANGE_VALUE,
 	});
 	salaryScaleLevelsSchemas: DynamicInput[] = [];
 	currentLang = '';
