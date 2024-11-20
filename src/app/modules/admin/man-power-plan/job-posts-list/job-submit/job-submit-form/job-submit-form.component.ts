@@ -37,7 +37,7 @@ import { JobQuestionsService } from '../../../../job-questions-builder/service/j
 import { fromNgbDateToDate, generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { JobTemplate, JobTemplates, LanguageWithLevel } from '@shared/models/job-template.model';
 import { Approver } from '@shared/models/approver.model';
-import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { WebsiteSettings, WebsiteSettingsDefaultValues } from '@shared/models/web-site-settings.model';
 import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
 import { JobQuestions, JobQuestionsGroup } from '@shared/models/job-questions.model';
 import { Stage } from '@shared/models/stages.model';
@@ -2129,40 +2129,36 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				this.selectedCountry = websiteSettings.default_values.job_post_country_of_residence._id;
 				this.loadCountryCities(1, false);
 			}
-			this.setupDefaultFieldsCurrentOptions(websiteSettings);
+			this.setupDefaultFieldsCurrentOptions(websiteSettings?.default_values);
 		}
 	}
 
-	setupDefaultFieldsCurrentOptions(websiteSettings: WebsiteSettings): void {
+	setupDefaultFieldsCurrentOptions(websiteSettingsDefaultValues: WebsiteSettingsDefaultValues): void {
+		const { job_post_sector, job_post_nationality, job_post_country_of_residence, job_post_minimum_education } =
+			websiteSettingsDefaultValues || {};
 		// sector
 		const sectorField = this.getExtraDetailsFieldSchema('sector');
-		if (websiteSettings.default_values?.job_post_sector && sectorField) {
-			this.setupFieldCurrentOption(sectorField, websiteSettings.default_values.job_post_sector);
+		if (job_post_sector && sectorField) {
+			this.setupFieldCurrentOption(sectorField, job_post_sector);
 		}
 		// nationality
 		const nationalitiesField = this.getExtraDetailsFieldSchema('nationalities');
-		if (websiteSettings.default_values?.job_post_nationality && nationalitiesField) {
-			this.setupFieldCurrentOption(nationalitiesField, websiteSettings.default_values.job_post_nationality);
+		if (job_post_nationality && nationalitiesField) {
+			this.setupFieldCurrentOption(nationalitiesField, job_post_nationality);
 		}
 		// country of residence
 		const countryField = this.getExtraDetailsFieldSchema('country');
-		if (websiteSettings.default_values?.job_post_country_of_residence && countryField) {
-			this.setupFieldCurrentOption(countryField, websiteSettings.default_values.job_post_country_of_residence);
+		if (job_post_country_of_residence && countryField) {
+			this.setupFieldCurrentOption(countryField, job_post_country_of_residence);
 		}
 		// country of the job
 		const countryOfTheJobField = this.getExtraDetailsFieldSchema('countryOfTheJob');
-		if (websiteSettings.default_values?.job_post_country_of_residence && countryOfTheJobField) {
-			this.setupFieldCurrentOption(
-				countryOfTheJobField,
-				websiteSettings.default_values.job_post_country_of_residence,
-			);
+		if (job_post_country_of_residence && countryOfTheJobField) {
+			this.setupFieldCurrentOption(countryOfTheJobField, job_post_country_of_residence);
 		}
 		const minimumEducationField = this.getExtraDetailsFieldSchema('minimumEducation');
-		if (websiteSettings.default_values?.job_post_minimum_education && minimumEducationField) {
-			this.setupFieldCurrentOption(
-				minimumEducationField,
-				websiteSettings.default_values.job_post_minimum_education,
-			);
+		if (job_post_minimum_education && minimumEducationField) {
+			this.setupFieldCurrentOption(minimumEducationField, job_post_minimum_education);
 		}
 	}
 
