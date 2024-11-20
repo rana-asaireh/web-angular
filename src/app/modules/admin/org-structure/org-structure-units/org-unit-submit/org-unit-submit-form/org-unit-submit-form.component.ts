@@ -194,7 +194,7 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 		return approvers.map(approver => {
 			return {
 				_id: approver._id,
-				option: approver.full_name,
+				option: this.fullNamePipe.transform(approver),
 			};
 		});
 	}
