@@ -1463,8 +1463,8 @@ export class SettingsFormComponent implements OnInit {
 		},
 	};
 	separateOfferRequisitionApprovers: DynamicInput = {
-		key: 'separate_offer_requisition_approvers',
-		label: 'technical_settings.separate_offer_requisition_approvers',
+		key: 'approver_cycle_for_offer_requisition',
+		label: 'technical_settings.approver_cycle_for_offer_requisition',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {
 			hideTopLabel: true,
@@ -1638,7 +1638,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.enable_salary_percentage_calculation = websiteSettings.enable_salary_percentage_calculation;
 			formValue.enable_onsite_offer_invitation = websiteSettings.enable_onsite_offer_invitation;
 			formValue.switch_to_cloudflare_recaptcha = websiteSettings.switch_to_cloudflare_recaptcha;
-			formValue.separate_offer_requisition_approvers = !!websiteSettings.separate_offer_requisition_approvers;
+			formValue.approver_cycle_for_offer_requisition = !!websiteSettings.approver_cycle_for_offer_requisition;
 			formValue.show_job_suggestions = websiteSettings.show_job_suggestions;
 			formValue.evaluation_form_score = websiteSettings.evaluation_form_score;
 			formValue.company_name_en = websiteSettings.translations[LANGUAGE.EN.toUpperCase()].company_name;
@@ -2098,7 +2098,7 @@ export class SettingsFormComponent implements OnInit {
 				hide_jobs_status_from_candidate_side: this.formGroup.value.hide_jobs_status_from_candidate_side,
 				hide_job_request_action: this.formGroup.value.hide_job_request_action,
 				registration_form_categories_enabled: this.formGroup.value.registration_form_categories_enabled,
-				separate_offer_requisition_approvers: this.formGroup.value.separate_offer_requisition_approvers,
+				approver_cycle_for_offer_requisition: this.formGroup.value.approver_cycle_for_offer_requisition,
 				webex_enabled: this.formGroup.value.webex_enabled,
 				webex_api_link: this.formGroup.value.webex_api_link,
 				webex_client_id: this.formGroup.value.webex_client_id,

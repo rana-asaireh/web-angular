@@ -271,6 +271,6 @@
         "customization": "Customization",
         "registration_form_settings": "Registration Form Settings",
         "registration_form_categories_enabled": "Registration form categories enabled",
-        "separate_offer_requisition_approvers": "Approver Cycle for offer requisition"
+        "approver_cycle_for_offer_requisition": "Approver Cycle for offer requisition"
     }
 }

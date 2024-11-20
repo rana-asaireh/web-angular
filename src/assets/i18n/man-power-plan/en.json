@@ -394,6 +394,6 @@
         "unpin_v1":"Unpin",
         "job_pinned_successfully": "Job Post was  Pinned Successfully",
         "job_unpinned_successfully": "Job Post was  Unpinned Successfully",
-        "offer_requisition_approvers": "Approver (Offer):"
+        "offer_requisition_approvers": "Approver (Offer)"
     }
 }

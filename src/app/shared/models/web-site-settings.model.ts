@@ -154,7 +154,7 @@ export interface WebsiteSettings {
 	translations: WebsiteSettingsTranslationsFields;
 	job_post_visibility: string;
 	delegation_feature: boolean;
-	separate_offer_requisition_approvers: boolean;
+	approver_cycle_for_offer_requisition: boolean;
 }
 
 export type WebsiteSettingsTranslationsFields = {

@@ -1120,7 +1120,8 @@
             "unit.updated_successfully": "تم تحديث الوحدة بنجاح",
             "at_least_one_level_required": "مطلوب مستوى واحد على الأقل",
             "no_hiring_managers": "لا يوجد مدراء تسجيل",
-            "no_approvers": "لا يوجد معتمدين"
+            "no_approvers": "لا يوجد معتمدين",
+            "offer_approvers": "المعتمدين على العرض"
         },
         "offer_settings": {
             "only_ar" : " فقط لا غير",
@@ -1290,8 +1291,7 @@
              "approvers_list":"قائمة المعتمدين",
              "add_variable":"أضف {{variable}}",
             "approvers": "الموافقون",
-            "approval_flow":"مسار الموافقة",
-            "offer_approvers": "معتمدين العرض الوظيفي"
+            "approval_flow":"مسار الموافقة"
         },
         "interview_settings": {
             "interview_settings": "إعدادات المقابلة"
