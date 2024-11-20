@@ -178,6 +178,7 @@ export interface WebsiteSettingsDefaultValues {
 	job_post_city?: DropdownListItem;
 	job_post_visa_status?: DropdownListItem;
 	interview_time_zone?: DropdownListItem;
+	job_post_minimum_education?: DropdownListItem;
 }
 
 export interface LogoTheme {
