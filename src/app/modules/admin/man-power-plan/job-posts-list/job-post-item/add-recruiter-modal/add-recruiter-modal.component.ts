@@ -212,15 +212,16 @@ export class AddRecruiterModalComponent implements OnInit {
 					},
 				);
 		} else {
-			const bodyPayload = { recruiters: this.form.value.recruiters || [] };
-			this.jobPostListService.assignRecruiter({ id: this.jobPostId, bodyPayload }).subscribe(
-				() => {
-					this.activeModal.close(1);
-				},
-				() => {
-					this.isSubmitting = false;
-				},
-			);
+			this.jobPostListService
+				.assignRecruiter({ id: this.jobPostId, recruiters: this.form.value.recruiters || [] })
+				.subscribe(
+					() => {
+						this.activeModal.close(1);
+					},
+					() => {
+						this.isSubmitting = false;
+					},
+				);
 		}
 	}
 
