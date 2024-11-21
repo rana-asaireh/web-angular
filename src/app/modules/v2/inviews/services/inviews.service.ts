@@ -4,6 +4,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
 import { SUPPRESS_ERRORS_FLAG, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { INVIEWS_LEVEL } from '@shared/constants/inviews';
+import { ADMIN_ROLES } from '@shared/constants/roles';
 import {
 	BigFiveMapper,
 	InviewsInterviewResult,
@@ -20,6 +21,7 @@ import {
 	InvitationResponse,
 	TargetProfile,
 } from '@shared/models/inviews.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { Observable } from 'rxjs';
 
@@ -31,6 +33,7 @@ export class InviewsService {
 		private http: HttpClient,
 		private toastService: ToastService,
 		private translateService: TranslateService,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	createJob(body: InviewsJob[]): Observable<InviewsJobResponse[]> {
@@ -136,6 +139,10 @@ export class InviewsService {
 			apiPaths.integrations.inviews.deleteTargetedProfile.replace('{id}', data.id),
 			{ params: { restore: !!data.restore } },
 		);
+	}
+
+	canEditInviewsJobs(): boolean {
+		return this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_INVIEWS_JOBS);
 	}
 
 	cultureFitLevel(value: number): string {

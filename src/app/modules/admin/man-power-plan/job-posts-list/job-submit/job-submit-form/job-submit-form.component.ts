@@ -1213,9 +1213,22 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		this.finishAddingBasicDetailsControls = true;
 		this.loadLookups();
 		this.loadWebsiteSettings();
+		if (this.websiteSettings.enable_contract_type) {
+			this.addContractTypeInput();
+		}
+		this.initializeInviewsJobs();
 	}
 
-	loadWebsiteSettings(): any {
+	initializeInviewsJobs(): void {
+		this.canEditInviewsJobs = this.inviewsService.canEditInviewsJobs();
+		if (this.websiteSettings?.inviews_settings?.enabled) {
+			this.loadInviewsJobs();
+			this.loadInviewsLanguages();
+		}
+	}
+
+	loadWebsiteSettings(): void {
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		const {
 			filter_by_org,
 			targeted_org_structure_enabled,
@@ -1223,9 +1236,8 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			show_org_structure_unit,
 			number_of_vacancies,
 			inviews_settings,
-			enable_contract_type,
 			prevent_adding_job_without_recruiter,
-		} = this.websiteSettingsService.getWebsiteSettings();
+		} = this.websiteSettings;
 		this.isRecruiterDropdownRequired = prevent_adding_job_without_recruiter;
 		this.filterByOrg = filter_by_org;
 		this.targetedOrgStructureEnabled = targeted_org_structure_enabled;
@@ -1233,8 +1245,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		this.enableVisibiltyBoxOrgStructureUnits = show_org_structure_unit;
 		this.form.controls.numberOfVacancies?.patchValue(number_of_vacancies);
 		this.inviewsApiLink = inviews_settings?.required_fields?.api_link;
-		enable_contract_type &&
-		!this.extraDetailsFields.some((item: any) => {
+	}
+
+	addContractTypeInput(): void {
+		!this.extraDetailsFields.some(item => {
 			return item.key === 'contract_type';
 		})
 			? this.extraDetailsFields.push({
@@ -1264,13 +1278,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					lastScroll: 0,
 			  })
 			: '';
-
-		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
-		this.canEditInviewsJobs = this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_INVIEWS_JOBS);
-		if (this.websiteSettings?.inviews_settings?.enabled) {
-			this.loadInviewsJobs();
-			this.loadInviewsLanguages();
-		}
 	}
 
 	loadInviewsLanguages(): void {
@@ -2725,7 +2732,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				currentOption,
 			},
 			validation: { required: this.isRecruiterDropdownRequired },
-
 			options,
 		});
 		this.form.addControl('recruiters', this.inputsGenerator.generateFormControl(this.recruiters));
