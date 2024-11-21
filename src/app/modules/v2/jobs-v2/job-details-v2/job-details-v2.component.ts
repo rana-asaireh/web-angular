@@ -33,6 +33,7 @@ import { ExtraField } from '@shared/models/extra-field.model';
 import { JobPostListService } from 'src/app/modules/admin/man-power-plan/job-posts-list/job-post-list.service';
 import { AuthService } from 'src/app/modules/auth/auth.service';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
+import { JobsV2Service } from '../jobs-v2.service';
 @Component({
 	selector: 'hyr-job-details-v2',
 	templateUrl: './job-details-v2.component.html',
@@ -54,6 +55,7 @@ export class JobDetailsV2Component implements OnInit {
 		private jobPostListService: JobPostListService,
 		private authService: AuthService,
 		private fullNamePipe: FullNamePipe,
+		private jobsV2Service: JobsV2Service,
 	) {}
 
 	@Input() isJobDetailsProvided = false;
@@ -93,6 +95,7 @@ export class JobDetailsV2Component implements OnInit {
 	isRecruiter = false;
 	canSeeApplications = false;
 	closedByFullName = '';
+	canUpdateJob = false;
 
 	init(): void {
 		this.canShowDetails =
@@ -184,6 +187,7 @@ export class JobDetailsV2Component implements OnInit {
 		});
 		this.agencies = this.getAgenciesString();
 		this.closedByFullName = this.fullNamePipe.transform(this.jobDetails?.closed_by);
+		this.canUpdateJob = this.jobsV2Service.canUpdateJobFromJobDetails({ canShowDetails: this.canShowDetails });
 	}
 
 	ngOnInit(): void {
