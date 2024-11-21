@@ -612,15 +612,12 @@ export class JobPostListService {
 	}
 
 	getBudgetVacancyApprovalActions(jobPost: JobPostGETModel): JobPostAction[] {
-		const defaultActions = this.allJobPostActions.filter(({ key }) =>
-			[JOB_POST_ITEM_ACTIONS.MODIFY_JOB, JOB_POST_ITEM_ACTIONS.DELETE_JOB].includes(key),
-		);
+		const defaultActions = this.getActionsByKeys({
+			keys: [JOB_POST_ITEM_ACTIONS.MODIFY_JOB, JOB_POST_ITEM_ACTIONS.DELETE_JOB],
+		});
 		const latestStatusName = jobPost.latest_status.status.name;
 		if (latestStatusName === JOB_STATUS.VACANCY_REQUESTED_APPROVED) {
-			return [
-				...defaultActions,
-				...this.allJobPostActions.filter(({ key }) => key === JOB_POST_ITEM_ACTIONS.REQUEST_JOB),
-			];
+			return [...defaultActions, ...this.getActionsByKeys({ keys: [JOB_POST_ITEM_ACTIONS.REQUEST_JOB] })];
 		}
 
 		if (latestStatusName !== JOB_STATUS.VACANCY_REQUESTED_PENDING) {
@@ -642,6 +639,10 @@ export class JobPostListService {
 		}
 
 		return defaultActions;
+	}
+
+	getActionsByKeys({ keys }: { keys: string[] }): JobPostAction[] {
+		return this.allJobPostActions.filter(({ key }) => keys.includes(key));
 	}
 
 	currentApproverExistsIn(approvers: Approver[] | FinalApprovers[]): boolean {
