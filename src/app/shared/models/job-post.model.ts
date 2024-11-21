@@ -345,7 +345,7 @@ export interface HiddenFields {
 	sector: boolean;
 	driving_license: boolean;
 	experience_level: boolean;
-	education_requirement: boolean;
+	minimum_education: boolean;
 	job_type: boolean;
 	languages: boolean;
 }

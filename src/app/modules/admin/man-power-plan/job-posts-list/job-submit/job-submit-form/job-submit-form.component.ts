@@ -1833,10 +1833,11 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				isJoiningDateVisible: this.formInitialValue.hiddenFields?.joining_date,
 				isSectorVisible: this.formInitialValue.hiddenFields?.sector,
 				isJobExpiryDateVisible: this.formInitialValue.hiddenFields?.expiry_date,
-				isDrivingLicenseVisible: this.formInitialValue.hidden_fields?.driving_license,
-				isExperienceLevelVisible: this.formInitialValue.hidden_fields?.experience_level,
-				isEducationRequirementVisible: this.formInitialValue.hidden_fields?.minimum_education,
-				isJobTypeVisible: this.formInitialValue.hidden_fields?.job_type,
+				isDrivingLicenseVisible: this.formInitialValue.hiddenFields?.driving_license,
+				isExperienceLevelVisible: this.formInitialValue.hiddenFields?.experience_level,
+				isEducationRequirementVisible: this.formInitialValue.hiddenFields?.minimum_education,
+				isJobTypeVisible: this.formInitialValue.hiddenFields?.job_type,
+				isLanguagesVisible: this.formInitialValue.hiddenFields?.languages,
 			});
 			if (this.formInitialValue.orgStructure && this.adminList?.docs?.length) {
 				this.form.get('orgStructure')?.setValue(this.formInitialValue.orgStructure);
