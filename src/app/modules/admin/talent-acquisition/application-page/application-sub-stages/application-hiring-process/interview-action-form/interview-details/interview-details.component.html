@@ -40,11 +40,13 @@
 			}}</span>
 		</div>
 	</div>
-	<div *ngIf="interview.additional_information?.length">
+	<div *ngIf="extraFieldValues?.length">
 		<label class="font-weight-bolder m-0"> {{ 'talent_acquisition.additional_information' | translate }}: </label>
-		<p class="mt-2 text-primary cursor-pointer text-underlined" (click)="viewAdditionalInformation()">
-			{{ 'others.view' | translate }}
-		</p>
+		<a class="cursor-pointer" (click)="viewAdditionalInformation()">
+			<p class="mt-2 text-primary text-underlined">
+				{{ 'others.view' | translate }}
+			</p>
+		</a>
 	</div>
 	<hyr-interview-types-with-icon [interview]="interview"></hyr-interview-types-with-icon>
 </div>

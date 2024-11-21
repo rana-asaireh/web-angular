@@ -1,4 +1,4 @@
-<div class="{{ classes || '' }}">
+<div [ngClass]="classes || ''">
 	<p class="font-weight-bold col-md-8 mb-2">
 		{{ extraFieldValue.input | getFieldTranslation: 'label' }}
 	</p>
@@ -16,7 +16,6 @@
 		<ng-template #otherFields>
 			<span
 				class="fs-14 text-color"
-				[ngbTooltip]="extraFieldValue.input.value"
 				[ngClass]="{ ltr: extraFieldValue.input.type === INPUT_BUILDER_TYPES.PHONE }"
 			>
 				{{ extraFieldValue.input.value || ('job_seeker.empty_section' | translate) }}
