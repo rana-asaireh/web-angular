@@ -327,12 +327,57 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				switchSize: 'sm',
 			},
 		}),
+		isDrivingLicenseVisible: new Checkbox({
+			key: 'isDrivingLicenseVisible',
+			label: 'man_power_plan.visibility',
+			value: true,
+			config: {
+				labelClasses: 'mx-0 ',
+				hideTopLabel: true,
+				isSwitch: true,
+				switchSize: 'sm',
+			},
+		}),
+		isExperienceLevelVisible: new Checkbox({
+			key: 'isExperienceLevelVisible',
+			label: 'man_power_plan.visibility',
+			value: true,
+			config: {
+				labelClasses: 'mx-0 ',
+				hideTopLabel: true,
+				isSwitch: true,
+				switchSize: 'sm',
+			},
+		}),
+		isEducationRequirementVisible: new Checkbox({
+			key: 'isEducationRequirementVisible',
+			label: 'man_power_plan.visibility',
+			value: true,
+			config: {
+				labelClasses: 'mx-0 ',
+				hideTopLabel: true,
+				isSwitch: true,
+				switchSize: 'sm',
+			},
+		}),
+		isJobTypeVisible: new Checkbox({
+			key: 'isJobTypeVisible',
+			label: 'man_power_plan.visibility',
+			value: true,
+			config: {
+				labelClasses: 'mx-0 ',
+				hideTopLabel: true,
+				isSwitch: true,
+				switchSize: 'sm',
+			},
+		}),
 	};
 
 	extraDetailsFields: JobPostField[] = [
 		{
 			key: 'jobType',
 			label: 'job_type',
+			visibilityField: 'isJobTypeVisible',
 			placeHolder: 'select',
 			classes: 'col-md-6  col-xl-4 col-xxl-3 mb-3',
 			options: [],
@@ -556,6 +601,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		{
 			key: 'minimumEducation',
 			label: 'minimum_education',
+			visibilityField: 'isEducationRequirementVisible',
 			placeHolder: 'select',
 			classes: 'col-md-6  col-xl-4 col-xxl-3 mb-3',
 			options: [],
@@ -603,6 +649,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			classes: 'col-md-6  col-xl-4 col-xxl-3 mb-3',
 			key: 'experienceLevel',
 			label: 'experience_level',
+			visibilityField: 'isExperienceLevelVisible',
 			placeHolder: 'select',
 			options: [],
 			dropDownSearch: (event: any, field: JobPostField) => {
@@ -834,6 +881,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			classes: 'col-md-6  col-xl-4 col-xxl-3',
 			key: 'drivingLicense',
 			label: 'driving_license',
+			visibilityField: 'isDrivingLicenseVisible',
 			configs: {
 				placeHolder: 'man_power_plan.i_have_driving_license',
 				classes: 'd-flex align-content-center mt-4',
@@ -1629,6 +1677,26 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				schema: this.visibilityOnJobSeekersFields.isMaritalStatusVisible,
 			});
 			this.addFormControlToFormGroup({
+				name: 'isDrivingLicenseVisible',
+				key: 'drivingLicense',
+				schema: this.visibilityOnJobSeekersFields.isDrivingLicenseVisible,
+			});
+			this.addFormControlToFormGroup({
+				name: 'isExperienceLevelVisible',
+				key: 'experienceLevel',
+				schema: this.visibilityOnJobSeekersFields.isExperienceLevelVisible,
+			});
+			this.addFormControlToFormGroup({
+				name: 'isEducationRequirementVisible',
+				key: 'minimumEducation',
+				schema: this.visibilityOnJobSeekersFields.isEducationRequirementVisible,
+			});
+			this.addFormControlToFormGroup({
+				name: 'isJobTypeVisible',
+				key: 'jobType',
+				schema: this.visibilityOnJobSeekersFields.isJobTypeVisible,
+			});
+			this.addFormControlToFormGroup({
 				name: 'isJoiningDateVisible',
 				key: 'joining_date',
 				schema: this.visibilityOnJobSeekersFields.isJoiningDateVisible,
@@ -1765,6 +1833,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				isJoiningDateVisible: this.formInitialValue.hiddenFields?.joining_date,
 				isSectorVisible: this.formInitialValue.hiddenFields?.sector,
 				isJobExpiryDateVisible: this.formInitialValue.hiddenFields?.expiry_date,
+				isDrivingLicenseVisible: this.formInitialValue.hidden_fields?.driving_license,
+				isExperienceLevelVisible: this.formInitialValue.hidden_fields?.experience_level,
+				isEducationRequirementVisible: this.formInitialValue.hidden_fields?.minimum_education,
+				isJobTypeVisible: this.formInitialValue.hidden_fields?.job_type,
 			});
 			if (this.formInitialValue.orgStructure && this.adminList?.docs?.length) {
 				this.form.get('orgStructure')?.setValue(this.formInitialValue.orgStructure);

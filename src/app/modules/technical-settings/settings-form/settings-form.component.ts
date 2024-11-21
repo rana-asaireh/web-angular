@@ -1517,6 +1517,18 @@ export class SettingsFormComponent implements OnInit {
 			switchSize: 'sm',
 		},
 	};
+	hideDatePublished: DynamicInput = {
+		key: 'hide_date_published',
+		label: 'technical_settings.hide_date_published',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
 
 	getWebsiteSettings(): void {
 		this.websiteSettingsService.loadWebsiteSettings().subscribe(websiteSettings => {
@@ -1766,6 +1778,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.webex_scope = websiteSettings.webex_settings?.required_fields?.scope;
 			formValue.job_post_visibility = websiteSettings?.job_post_visibility;
 			formValue.delegation_feature = websiteSettings.delegation_feature;
+			formValue.hide_date_published = websiteSettings.hide_date_published;
 
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
@@ -2169,6 +2182,7 @@ export class SettingsFormComponent implements OnInit {
 					[LANGUAGE.EN.toUpperCase()]: { company_name: this.formGroup.value.company_name_en },
 				},
 				delegation_feature: this.formGroup.value.delegation_feature,
+				hide_date_published: this.formGroup.value.hide_date_published,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(() => {
 				// in order to update observable

@@ -159,6 +159,7 @@ export interface WebsiteSettings {
 	job_post_visibility: string;
 	delegation_feature: boolean;
 	restrict_job_post_visibility_by_registration_form: boolean;
+	hide_date_published: boolean;
 }
 
 export type WebsiteSettingsTranslationsFields = {

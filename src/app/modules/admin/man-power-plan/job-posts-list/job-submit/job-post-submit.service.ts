@@ -163,6 +163,11 @@ export class JobPostSubmitService {
 						: [],
 					sector: !!formData.isSectorVisible,
 					expiry_date: !!formData.isJobExpiryDateVisible,
+					driving_license: formData.isDrivingLicenseVisible ? formData.isDrivingLicenseVisible : false,
+					experience_level: !!formData.isExperienceLevelVisible,
+					education_requirement: !!formData.isEducationRequirementVisible,
+					job_type: !!formData.isJobTypeVisible,
+					languages: !!formData.isLanguagesVisible,
 				},
 				translations: objectWithoutNullableDataV2(translations),
 			};
@@ -254,6 +259,11 @@ export class JobPostSubmitService {
 					: [],
 				sector: !!formData.isSectorVisible,
 				expiry_date: !!formData.isJobExpiryDateVisible,
+				driving_license: formData.isDrivingLicenseVisible ? formData.isDrivingLicenseVisible : false,
+				experience_level: !!formData.isExperienceLevelVisible,
+				education_requirement: !!formData.isEducationRequirementVisible,
+				job_type: formData.isJobTypeVisible ? formData.isJobTypeVisible : false,
+				languages: !!formData.isLanguagesVisible,
 			},
 			preferable: {
 				skills: formData.skills,
