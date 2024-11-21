@@ -6,7 +6,6 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { InputBase, Option } from '@shared/components/form-inputs/input-base';
 import { populateDropDownItems } from '@shared/utilities/drop-down-items';
 import { UsersService } from 'src/app/modules/admin/users/services/users.service';
-import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { JobPostListService } from '../../job-post-list.service';
 import { JobPost } from '@shared/models/job-post-item.model';
@@ -42,7 +41,7 @@ export class AddRecruiterModalComponent implements OnInit {
 	recruitersListFormArray: FormArray = new FormArray([]);
 	controls: InputBase<string>[] = [];
 	jobsListExists = true;
-	recruiters!: InputBase<string>;
+	recruitersDropdown!: InputBase<string>;
 	modalSchema: ModalWrapper = {
 		title: 'man_power_plan.add_recruiters_to_this_job',
 		isCloseButtonShown: false,
@@ -64,10 +63,13 @@ export class AddRecruiterModalComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.isRecruitersDropdownRequired = this.websiteSettingService.getWebsiteSettings().prevent_adding_job_without_recruiter;
-		this.initializeRecruiterDropdown();
+		this.recruitersDropdown = this.jobPostListService.initializeRecruiterDropdown({
+			isBulkApprove: this.bulkApprove,
+			isRecruitersDropdownRequired: this.isRecruitersDropdownRequired,
+		});
 		if (!this.bulkApprove) {
 			this.setRecruitersInDropdown();
-			this.form.addControl('recruiters', this.inputGeneratorService.generateFormControl(this.recruiters));
+			this.form.addControl('recruiters', this.inputGeneratorService.generateFormControl(this.recruitersDropdown));
 		} else {
 			if (this.selectAllJobs) {
 				this.loadAllJobs();
@@ -78,23 +80,6 @@ export class AddRecruiterModalComponent implements OnInit {
 		}
 
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
-	}
-
-	initializeRecruiterDropdown(): void {
-		this.recruiters = new Dropdown({
-			key: 'recruiters',
-			label: 'man_power_plan.recruiters_v2',
-			value: '',
-			placeholder: 'man_power_plan.recruiters_v2',
-			options: [],
-			config: {
-				hideTopLabel: this.bulkApprove,
-				multiple: true,
-				isSearchable: true,
-				currentOption: [],
-			},
-			validation: { required: this.isRecruitersDropdownRequired },
-		});
 	}
 
 	checkIfJobsExcluded(): void {
@@ -144,7 +129,7 @@ export class AddRecruiterModalComponent implements OnInit {
 	}
 
 	addRecruiters(index: number): void {
-		const recruitersCopy = { ...this.recruiters };
+		const recruitersCopy = { ...this.recruitersDropdown };
 		recruitersCopy.options = this.orgStructureList[index]?.recruitersList;
 		this.controls.push(recruitersCopy);
 		this.orgStructureRecruiters.push(
@@ -256,7 +241,7 @@ export class AddRecruiterModalComponent implements OnInit {
 	setupRecruitersFormArray(): void {
 		const orgStructureListLength = this.orgStructureList.length;
 		for (let i = 0; i < orgStructureListLength; i++) {
-			const control = this.inputGeneratorService.generateFormControl(this.recruiters);
+			const control = this.inputGeneratorService.generateFormControl(this.recruitersDropdown);
 			this.recruitersListFormArray.push(control);
 		}
 	}
@@ -279,7 +264,7 @@ export class AddRecruiterModalComponent implements OnInit {
 				])
 				.subscribe((allRecruiters: AdminsList) => {
 					allRecruiters.docs.forEach((recruiters: Admin, index: number) => {
-						this.recruiters.options?.push({
+						this.recruitersDropdown.options?.push({
 							id: index,
 							value: recruiters.full_name,
 							key: recruiters._id,
