@@ -26,7 +26,7 @@
 							>{{ jobPost?.translations?.[currentUserLanguage]?.title || jobPost?.basic_details?.title }}</span
 						>
 					</div>
-					<div class="d-flex flex-row-reverse align-self-baseline col-auto gap-1">
+					<div class="d-flex align-items-center flex-row-reverse align-self-baseline col-auto gap-1">
 						<hyr-job-actions
 							[jobPost]="jobPost"
 							[type]="type"
@@ -40,6 +40,12 @@
 							(jobPostUpdated)="jobPostUpdated()"
 							(editJobPostItem)="openJobPostSubmit($event)"
 						></hyr-main-job-post-action>
+						<hyr-job-post-pretty-status
+							*ngIf="jobPost?.latest_status?.status?.name === VACANCY_REQUESTED_REJECTED"
+							[status]="jobPost?.latest_status?.status"
+							[showInRow]="true"
+							[reason]="jobPost?.latest_status?.reason"
+						></hyr-job-post-pretty-status>
 					</div>
 				</div>
 			</ng-template>

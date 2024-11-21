@@ -629,6 +629,7 @@
             "jobPost_copy": "نسخ إعلان الوظيفة",
             "jobPost_change_hiring_managers": "تعديل مدراء التوظيف في إعلان الوظيفة",
             "jobPost_change_approvers": "تعديل المعتمدين على التعيينات الوظيفية",
+            "jobPost_update_vacancy_approvers": "إنشاء الوظيفة - تحديث المعتمدين على الشواغر",
             "jobApplication_stages_control": "التحكم في المراحل في طلبات التوظيف",
             "jobApplication_hiring_process": "عملية التوظيف في طلب التوظيف",
             "job_application_skip_stage": "تخطي المراحل في طلب التوظيف",
@@ -1128,7 +1129,7 @@
             "at_least_one_level_required": "مطلوب مستوى واحد على الأقل",
             "no_hiring_managers": "لا يوجد مدراء تسجيل",
             "no_approvers": "لا يوجد معتمدين",
-            "job_vacancy_approvers": "الموافقون على الشواغر الوظيفية"
+            "job_vacancy_approvers": "المعتمدين على الشواغر الوظيفية"
         },
         "offer_settings": {
             "only_ar": " فقط لا غير",
@@ -1918,7 +1919,7 @@
         "requisitions": {
             "job_vacancy": "طلب شاغر وظيفي",
             "update_msg": "تم تحديث الطلب بنجاح!",
-            "update_approvers": "تحديث الموافقين"
+            "update_approvers": "تحديث المعتمدين"
         },
         "days": {
             "one_day": "بعد يوم",

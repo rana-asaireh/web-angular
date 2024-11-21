@@ -340,10 +340,12 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 				});
 			}
 
+			const isCreate = this.isCurrentProcessCreateJob();
+
 			if (
 				this.websiteSettings?.job_vacancy_approver_cycle_enabled &&
 				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE_VACANCY_APPROVERS) &&
-				!this.id
+				isCreate
 			) {
 				this.updateVacancyApprovers({ formData, levelsApprovers, hiringManagers });
 			} else {
@@ -361,7 +363,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 		levelsApprovers: UnitApprover[];
 		hiringManagers: UnitApprover[];
 	}): void {
-		const orgStructureUnits = Object.values(formData.orgStructureLevels || {});
+		const orgStructureUnits = Object.values(formData.orgStructureLevels || {}).filter(value => value);
 		this.jobPostListService.getVacancyApprovers({ orgStructureUnits }).subscribe(approvers => {
 			const modal = this.modalService.open(UpdateRequisitionApproversModalComponent);
 			modal.componentInstance.approvers = approvers;
@@ -974,6 +976,17 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 		};
 		this.haveOtherThanBasicKeys = Object.keys(this.visibilityFormStatus).some(
 			key => !basicKeys[key] && this.visibilityFormStatus[key],
+		);
+	}
+
+	/**
+	 *	Checks if the current process is to create a job
+	 *  That includes Creating a job (not suggested), Converting suggested job, Copying job
+	 */
+	isCurrentProcessCreateJob(): boolean {
+		return (
+			(this.id && (this.suggestedJob === JOB_SUGGESTION_ACTION.CONVERT_SUGGESTED_JOB || this.isCopy)) ||
+			(!this.id && this.suggestedJob === JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION)
 		);
 	}
 

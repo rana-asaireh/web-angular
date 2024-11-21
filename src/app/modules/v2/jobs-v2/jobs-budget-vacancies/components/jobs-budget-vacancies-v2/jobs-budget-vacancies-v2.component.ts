@@ -17,6 +17,7 @@ import { PaginationService } from '@shared/components/hyr-ui/components/paginati
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { scrollTo } from '@shared/utilities/scroll-to';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
+import { Observable } from 'rxjs';
 
 @Component({
 	selector: 'hyr-jobs-budget-vacancies-v2',
@@ -313,7 +314,12 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 		if (result?.action === 'update') {
 			this.jobPostUpdated();
 		} else {
-			this.jobPostListService.jobPostActionClicked(result);
+			const actionResult = this.jobPostListService.jobPostActionClicked(result);
+			if (actionResult instanceof Observable) {
+				actionResult.subscribe(() => {
+					this.jobPostUpdated();
+				});
+			}
 		}
 	}
 
