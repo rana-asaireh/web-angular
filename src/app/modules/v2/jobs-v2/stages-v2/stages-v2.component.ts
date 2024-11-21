@@ -42,7 +42,7 @@ import { CandidateData } from '@shared/models/agency.model';
 import { User } from '@shared/models/user.model';
 import { JobsV2Service } from '../jobs-v2.service';
 import { CanComponentDeactivate } from '@shared/guards/can-deactivate-guard.guard';
-import { BrowsingService } from '@shared/services/browsing .service';
+import { BrowsingService } from '@shared/services/browsing.service';
 @Component({
 	selector: 'hyr-stages-v2',
 	templateUrl: './stages-v2.component.html',
@@ -185,7 +185,6 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 
 	setIsPopulatingCvValue({ value }: { value: boolean }): void {
 		this.isPopulatingCv = value;
-		this.browsingService.setisHaveUnsavedChanges({ value });
 	}
 
 	handleUploadingCandidateCv(): void {
@@ -725,13 +724,12 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 	}
 
 	async canDeactivate(): Promise<boolean> {
-		return this.browsingService.checkCanDeactivate({ isCanDeactivate: this.isPopulatingCv });
+		return this.browsingService.checkCanDeactivate({ isCanDeactivate: !this.isPopulatingCv });
 	}
 
 	ngOnDestroy(): void {
 		this.modalService.dismissAll();
 		this.socketSubscription.unsubscribe();
-		this.browsingService.setisHaveUnsavedChanges({ value: false });
 	}
 
 	checkIfInterviewStage(): void {

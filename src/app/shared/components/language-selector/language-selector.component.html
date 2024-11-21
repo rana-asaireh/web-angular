@@ -41,7 +41,9 @@
 			<hyr-button
 				[type]="isOnLandingPage ? 'btn-unstyled' : 'btn-outline-dark'"
 				[label]="allLanguagesNamesTypes?.[languages.EN.toUpperCase()]?.[matchTextType()]"
-				[disabled]="getNotSelectedLanguage() === languages.AR"
+				[disabled]="
+					getNotSelectedLanguage() === languages.AR || !!(browsingService.isHasUnsavedChanges$ | async)
+				"
 				*ngIf="showTwoButtons || getNotSelectedLanguage() === languages.EN"
 				(clicked)="currentUserService.switchLanguage(getNotSelectedLanguage())"
 				class="language-button"
@@ -50,7 +52,9 @@
 			<hyr-button
 				[type]="isOnLandingPage ? 'btn-unstyled' : 'btn-outline-dark'"
 				[label]="allLanguagesNamesTypes?.[languages.AR.toUpperCase()]?.[matchTextType()]"
-				[disabled]="getNotSelectedLanguage() === languages.EN"
+				[disabled]="
+					getNotSelectedLanguage() === languages.EN || !!(browsingService.isHasUnsavedChanges$ | async)
+				"
 				*ngIf="showTwoButtons || getNotSelectedLanguage() === languages.AR"
 				(clicked)="currentUserService.switchLanguage(getNotSelectedLanguage())"
 				class="language-button"

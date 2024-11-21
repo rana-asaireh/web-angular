@@ -3,6 +3,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { QUEUE_JOB_STATUS } from '@shared/constants/general';
 import { QueueCvPopulatingMessageContent } from '@shared/models/socket.model';
+import { BrowsingService } from '@shared/services/browsing.service';
 import { AiCvParsingService } from '@v2/ai-cv-parsing/ai-cv-parsing-service.service';
 import { Subscription } from 'rxjs';
 import { ThemeService } from 'src/app/modules/admin/settings/theme/theme.service';
@@ -66,6 +67,7 @@ export class FillFormTypeSelectionComponent implements OnInit, OnDestroy {
 		private aiCvParsingService: AiCvParsingService,
 		private themeService: ThemeService,
 		private translateService: TranslateService,
+		private browsingService: BrowsingService,
 	) {}
 
 	ngOnInit(): void {
@@ -87,6 +89,7 @@ export class FillFormTypeSelectionComponent implements OnInit, OnDestroy {
 
 	setIsPopulatingCv({ value }: { value: boolean }): void {
 		this.isPopulatingCv = value;
+		this.browsingService.setIsHasUnsavedChanges({ value });
 		this.setIsPopulatingCvValue.emit(value);
 	}
 
@@ -144,7 +147,9 @@ export class FillFormTypeSelectionComponent implements OnInit, OnDestroy {
 	}
 
 	cancelPopulatingCvAction(): void {
-		this.aiCvParsingService.cancelPopulatingCv().subscribe();
+		this.aiCvParsingService.cancelPopulatingCv().subscribe(() => {
+			this.setIsPopulatingCv({ value: false });
+		});
 	}
 
 	cancelShowFillFormTypeSelection(): void {
@@ -160,5 +165,6 @@ export class FillFormTypeSelectionComponent implements OnInit, OnDestroy {
 			this.cancelPopulatingCvAction();
 		}
 		this.unsubscribePopulatingCvStatusSubjectSubscription();
+		this.browsingService.setIsHasUnsavedChanges({ value: false });
 	}
 }

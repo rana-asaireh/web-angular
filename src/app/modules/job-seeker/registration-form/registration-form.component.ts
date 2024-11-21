@@ -13,13 +13,15 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { DropdownItem } from '@shared/models/dropdown-list-item.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { QueueCvPopulatingMessageContent } from '@shared/models/socket.model';
+import { CanComponentDeactivate } from '@shared/guards/can-deactivate-guard.guard';
+import { BrowsingService } from '@shared/services/browsing.service';
 
 @Component({
 	selector: 'hyr-registration-form',
 	templateUrl: './registration-form.component.html',
 	styleUrls: ['./registration-form.component.scss'],
 })
-export class RegistrationFormComponent implements OnInit {
+export class RegistrationFormComponent implements OnInit, CanComponentDeactivate {
 	profileData!: Profile;
 	steps: RegistrationFormStep[] = [];
 	registrationFormStep: RegistrationFormStep | undefined;
@@ -51,6 +53,7 @@ export class RegistrationFormComponent implements OnInit {
 		private router: Router,
 		private currentUserService: CurrentUserService,
 		public websiteSettingsService: WebsiteSettingsService,
+		public browsingService: BrowsingService,
 	) {}
 
 	ngOnInit(): void {
@@ -206,5 +209,9 @@ export class RegistrationFormComponent implements OnInit {
 		this.isSubmitDisabled = true;
 		this.registrationStepFormGroup.setControl('sections', new FormArray([]));
 		this.getRegistrationFormData(this.formActionTypes.back);
+	}
+
+	async canDeactivate(): Promise<boolean> {
+		return this.browsingService.checkCanDeactivate({ isCanDeactivate: !this.isPopulatingCv });
 	}
 }

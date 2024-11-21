@@ -10,7 +10,7 @@ import { InactivityService } from '@shared/services/inactivity.service';
 import { apiPaths } from '@shared/api-paths';
 import { DictionaryLanguagesService } from './modules/technical-settings/system-languages/dictionary-languages.service';
 import { BackButtonService } from '@shared/components/back/back.service';
-import { BrowsingService } from '@shared/services/browsing .service';
+import { BrowsingService } from '@shared/services/browsing.service';
 
 @Component({
 	selector: 'hyr-root',
@@ -19,9 +19,10 @@ import { BrowsingService } from '@shared/services/browsing .service';
 })
 export class AppComponent implements OnInit {
 	websiteSettings!: WebsiteSettings;
+	// to handle when the user click on reload, close tab, close browser
 	@HostListener('window:beforeunload', ['$event'])
 	unloadNotification($event: { returnValue: boolean }): void {
-		if (this.browsingService.getIsHaveUnsavedChanges()) {
+		if (this.browsingService.getIsHasUnsavedChanges()) {
 			$event.returnValue = true;
 		}
 	}
