@@ -17,20 +17,4 @@ export class SkillsService {
 			job_post: name,
 		});
 	}
-	updateStatus(id: string, name: string, type: string, order: number): Observable<any> {
-		return this.http.put(
-			`${apiPaths.admin.dropdownValues.skills.update.replace('{id}', id).replace('{type}', type)}`,
-			{
-				name,
-				type,
-				order,
-			},
-		);
-	}
-
-	deleteStatus(id: string, type: string): Observable<any> {
-		return this.http.delete(
-			`${apiPaths.admin.dropdownValues.skills.delete.replace('{id}', id).replace('{type}', type)}`,
-		);
-	}
 }
