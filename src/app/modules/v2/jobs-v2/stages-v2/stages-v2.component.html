@@ -51,7 +51,7 @@
 						[isShowCancelButton]="true"
 						(cancelShowFillFormTypeSelectionClicked)="isShowFillFormTypeSelection = false"
 						(fillFormManuallyClicked)="openUploadingCandidateCvModal({})"
-						(setIsPopulatingCvValue)="isPopulatingCv = $event"
+						(setIsPopulatingCvValue)="setIsPopulatingCvValue({ value: $event })"
 						(populatingCvActionCompleted)="
 							openUploadingCandidateCvModal({
 								jobseekerParsedData: $event?.queueCvPopulatingMessageContent?.jobseeker

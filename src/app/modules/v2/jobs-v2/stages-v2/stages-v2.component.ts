@@ -41,12 +41,14 @@ import { Subscription } from 'rxjs';
 import { CandidateData } from '@shared/models/agency.model';
 import { User } from '@shared/models/user.model';
 import { JobsV2Service } from '../jobs-v2.service';
+import { CanComponentDeactivate } from '@shared/guards/can-deactivate-guard.guard';
+import { BrowsingService } from '@shared/services/browsing .service';
 @Component({
 	selector: 'hyr-stages-v2',
 	templateUrl: './stages-v2.component.html',
 	styleUrls: ['./stages-v2.component.scss'],
 })
-export class StagesV2Component implements OnInit, OnDestroy {
+export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactivate {
 	stagesList: Stage[] = [];
 	actions: string[] = [
 		APPLICANT_ACTIONS_KEYS.ADD_TAG,
@@ -157,6 +159,7 @@ export class StagesV2Component implements OnInit, OnDestroy {
 		private interviewService: InterviewService,
 		private bulkFeedbackService: BulkFeedbackService,
 		private jobsV2Service: JobsV2Service,
+		private browsingService: BrowsingService,
 	) {}
 
 	ngOnInit(): void {
@@ -178,6 +181,11 @@ export class StagesV2Component implements OnInit, OnDestroy {
 		this.initializeUpdateJobDetailsListener();
 		this.lang = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+	}
+
+	setIsPopulatingCvValue({ value }: { value: boolean }): void {
+		this.isPopulatingCv = value;
+		this.browsingService.setisHaveUnsavedChanges({ value });
 	}
 
 	handleUploadingCandidateCv(): void {
@@ -716,9 +724,14 @@ export class StagesV2Component implements OnInit, OnDestroy {
 			: this.getApplicantsList(this.jobId, this.activeStage, this.paginationService.pagination.page);
 	}
 
+	async canDeactivate(): Promise<boolean> {
+		return this.browsingService.checkCanDeactivate({ isCanDeactivate: this.isPopulatingCv });
+	}
+
 	ngOnDestroy(): void {
 		this.modalService.dismissAll();
 		this.socketSubscription.unsubscribe();
+		this.browsingService.setisHaveUnsavedChanges({ value: false });
 	}
 
 	checkIfInterviewStage(): void {

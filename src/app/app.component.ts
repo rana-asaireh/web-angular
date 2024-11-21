@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, HostListener, OnInit } from '@angular/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -10,6 +10,7 @@ import { InactivityService } from '@shared/services/inactivity.service';
 import { apiPaths } from '@shared/api-paths';
 import { DictionaryLanguagesService } from './modules/technical-settings/system-languages/dictionary-languages.service';
 import { BackButtonService } from '@shared/components/back/back.service';
+import { BrowsingService } from '@shared/services/browsing .service';
 
 @Component({
 	selector: 'hyr-root',
@@ -18,6 +19,12 @@ import { BackButtonService } from '@shared/components/back/back.service';
 })
 export class AppComponent implements OnInit {
 	websiteSettings!: WebsiteSettings;
+	@HostListener('window:beforeunload', ['$event'])
+	unloadNotification($event: { returnValue: boolean }): void {
+		if (this.browsingService.getIsHaveUnsavedChanges()) {
+			$event.returnValue = true;
+		}
+	}
 
 	constructor(
 		public currentUserService: CurrentUserService,
@@ -30,6 +37,7 @@ export class AppComponent implements OnInit {
 		private dictionaryLanguagesService: DictionaryLanguagesService,
 		private router: Router,
 		private backButtonService: BackButtonService,
+		private browsingService: BrowsingService,
 	) {}
 
 	ngOnInit(): void {

@@ -1,5 +1,7 @@
 {
     "others": {
+        "confirm_leave_page":"Confirm Leave Page",
+        "confirmation_leave_pgae_message":"If you leave this page, any unsaved data will be lost. Are you sure you want to continue?",
         "no_attachments_found":"No attachments found",
         "classic_version" :"Classic Version",
         "delete_composite_field": "Delete Field",
