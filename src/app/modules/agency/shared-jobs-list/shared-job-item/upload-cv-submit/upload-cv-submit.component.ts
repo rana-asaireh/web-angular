@@ -73,7 +73,21 @@ export class UploadCvSubmitComponent implements OnInit {
 			isCloseButtonShown: false,
 		};
 		this.loadMandotaryCvFields();
-		this.certificates = this.jobseekerParsedData?.certificates || [];
+		if (this.jobseekerParsedData) {
+			this.certificates = this.jobseekerParsedData?.certificates || [];
+			this.generateJobseekerParsedDataCurrentOptions();
+		}
+	}
+
+	generateJobseekerParsedDataCurrentOptions(): void {
+		this.currentOptions = {};
+		const keys: (keyof User)[] = ['highest_education', 'nationality', 'gender'];
+		keys.forEach(key => {
+			const value = this.jobseekerParsedData?.[key];
+			if (value) {
+				this.currentOptions[key] = this.convertToOption(value);
+			}
+		});
 	}
 
 	loadMandotaryCvFields(): void {

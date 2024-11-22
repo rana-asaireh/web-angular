@@ -5,6 +5,7 @@ import { Employer, EmployerCompany } from './employer.model';
 import { Admin } from './admin.model';
 import { PaginatedResponse } from './paginated.model';
 import { Certificate } from './certificate.model';
+import { DropdownListItem } from './dropdown-list-item.model';
 export interface User {
 	roles: Role[];
 	driving_license: string;
@@ -63,6 +64,8 @@ export interface User {
 	consent_withdrawal_date?: Date;
 	cvs?: Cv[];
 	certificates?: Certificate[];
+	gender?: DropdownListItem;
+	highest_education?: DropdownListItem;
 }
 
 export interface UsersList extends PaginatedResponse {

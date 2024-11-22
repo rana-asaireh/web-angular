@@ -453,10 +453,17 @@ export class UploadCvSubmitFormComponent implements OnInit {
 	}
 
 	patchJobseekerParsedData(): void {
-		this.form.patchValue({
+		const { date_of_birth } = this.jobseekerParsedData || {};
+		const jobseekerFormParsedData = {
 			...this.jobseekerParsedData,
-			date_of_birth: generateDateObject(this.jobseekerParsedData?.date_of_birth),
-		});
+			...(date_of_birth && { date_of_birth: generateDateObject(this.jobseekerParsedData?.date_of_birth) }),
+		};
+		if (this.currentOptions) {
+			Object.keys(this.currentOptions).forEach(inputKey => {
+				jobseekerFormParsedData[inputKey] = this.currentOptions[inputKey].key;
+			});
+		}
+		this.form.patchValue(jobseekerFormParsedData);
 	}
 
 	loadCountries(page: number, fieldName: string, term?: string): void {
