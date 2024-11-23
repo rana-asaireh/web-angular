@@ -736,12 +736,13 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			disabled: false,
 		},
 		{
-			classes: 'col-md-6 col-xl-4 col-xxl-3 justify-content-center',
+			classes: 'col-md-6 col-xl-4 col-xxl-3 justify-content-center px-2',
 			key: 'drivingLicense',
 			label: 'driving_license',
 			visibilityField: 'isDrivingLicenseVisible',
 			configs: {
 				hideTopLabel: true,
+				isBlock: true,
 			},
 		},
 		{

@@ -16,7 +16,10 @@
 		</ng-container>
 
 		<ng-template #checkboxInput>
-			<div class="d-flex justify-content-between w-100">
+			<div
+				class="d-flex justify-content-between"
+				[ngClass]="field?.configs?.isBlock ? field?.classes || '' : 'w-100'"
+			>
 				<hyr-form-input [input]="inputSchema" [form]="formGroup"> </hyr-form-input>
 				<div [ngbTooltip]="'man_power_plan.is_visible_on_job_seeker_side_v1' | translate">
 					<hyr-form-input
