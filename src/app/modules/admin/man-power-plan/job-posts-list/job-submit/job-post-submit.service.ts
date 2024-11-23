@@ -262,7 +262,7 @@ export class JobPostSubmitService {
 				driving_license: !!formData.isDrivingLicenseVisible,
 				experience_level: !!formData.isExperienceLevelVisible,
 				minimum_education: !!formData.isEducationRequirementVisible,
-				job_type: formData.isJobTypeVisible ? formData.isJobTypeVisible : false,
+				job_type: !!formData.isJobTypeVisible,
 				languages: !!formData.isLanguagesVisible,
 			},
 			preferable: {

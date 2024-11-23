@@ -19,6 +19,7 @@ export class JobPostLanguagesKnownFormComponent implements OnChanges {
 	isLanguagesVisible: DynamicInput = {
 		key: 'isLanguagesVisible',
 		label: 'man_power_plan.visibility',
+		value: true,
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {
 			isSwitch: true,
