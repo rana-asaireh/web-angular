@@ -136,7 +136,7 @@
         "microsoft_teams": {
             "title": "Microsoft Teams",
             "enabled": "Enabled",
-            "api_link": "MSTeams API Link",
+            "api_link_v1": "MSTeams API Link",
             "client_id": "MSTeams Client Id",
             "authority": "MSTeams Authority Link"
         },
@@ -199,7 +199,7 @@
         "enable_automatic_detection_timezone": "Automatic Time Zone Detection",
         "company_name": "Company Name",
         "company_website": "Company Website",
-        "zoom_api_link": "Zoom Api Link",
+        "zoom_api_link_v1": "Zoom Api Link",
         "zoom_client_id": "Zoom Client Id",
         "zoom_secret_id": "Zoom Secret Id",
         "zoom_enabled": "Enabled",
@@ -227,7 +227,7 @@
         "microsoft": {
             "title": "Microsoft Integration",
             "enabled": "Enabled",
-            "api_link": "API Link",
+            "api_link_v1": "API Link",
             "scope": "Scope",
             "client_id": "Client id",
             "client_secret": "Client Secret",
@@ -244,7 +244,7 @@
         "inviews": {
             "title": "Inviews Integration",
             "enabled": "Enabled",
-            "api_link": "API Link",
+            "api_link_v1": "API Link",
             "secret_key": "Secret Key"
         },
         "hide_question_weight": "Hide question weight",
@@ -261,7 +261,7 @@
         "hide_my_jobs_from_candidate_side": "Hide My Jobs From Candidate Side",
         "session_timeout_controls": "Session Auto Logout",
         "token_expired_time_in_minutes": "Token Expired Time in Minutes",
-        "outlook_provider_url": "Outlook provider URL",
+        "outlook_provider_url_v1": "Outlook provider URL",
         "company_url_allow_list": "Company url allow list",
         "calculate_years_of_experience_automatically": "Calculate years of experience automatically",
         "job_customization": "Job Customization",

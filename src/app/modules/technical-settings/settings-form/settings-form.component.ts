@@ -1201,7 +1201,7 @@ export class SettingsFormComponent implements OnInit {
 	};
 	outlookProviderUrl: DynamicInput = {
 		key: 'outlook_provider_url',
-		label: 'technical_settings.outlook_provider_url',
+		label: 'technical_settings.outlook_provider_url_v1',
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 	};
 
