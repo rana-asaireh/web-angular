@@ -541,21 +541,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			},
 		},
 		{
-			key: 'jobQuestionsGroups',
-			label: 'job_question_groups',
-			placeHolder: 'select',
-			classes: 'col-md-6 col-xl-4 col-xxl-3 mb-3',
-			options: [],
-			dropDownSearch: ($event: any) => {
-				this.loadJobQuestionGroups($event.data.term);
-			},
-			lastRequestedPage: 0,
-			lastScroll: 0,
-			configs: {
-				multiple: true,
-			},
-		},
-		{
 			key: 'sector',
 			label: 'sector',
 			placeHolder: 'select',
@@ -736,16 +721,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			disabled: false,
 		},
 		{
-			classes: 'col-md-6 col-xl-4 col-xxl-3 justify-content-center px-2',
-			key: 'drivingLicense',
-			label: 'driving_license',
-			visibilityField: 'isDrivingLicenseVisible',
-			configs: {
-				hideTopLabel: true,
-				isBlock: true,
-			},
-		},
-		{
 			classes: 'col-md-6 mb-3',
 			key: 'skills',
 			label: 'skills',
@@ -901,6 +876,31 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			},
 			lastRequestedPage: 0,
 			lastScroll: 0,
+		},
+		{
+			classes: 'col-md-6 col-xl-4 col-xxl-3 justify-content-center px-2',
+			key: 'drivingLicense',
+			label: 'driving_license',
+			visibilityField: 'isDrivingLicenseVisible',
+			configs: {
+				hideTopLabel: true,
+				isBlock: true,
+			},
+		},
+		{
+			key: 'jobQuestionsGroups',
+			label: 'job_question_groups',
+			placeHolder: 'select',
+			classes: 'col-md-6 col-xl-4 col-xxl-3 mb-3',
+			options: [],
+			dropDownSearch: ($event: any) => {
+				this.loadJobQuestionGroups($event.data.term);
+			},
+			lastRequestedPage: 0,
+			lastScroll: 0,
+			configs: {
+				multiple: true,
+			},
 		},
 	];
 	internalHiringFields: JobPostField[] = [
