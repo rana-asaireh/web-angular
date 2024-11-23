@@ -541,6 +541,21 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			},
 		},
 		{
+			key: 'jobQuestionsGroups',
+			label: 'job_question_groups',
+			placeHolder: 'select',
+			classes: 'col-md-6 col-xl-4 col-xxl-3 mb-3',
+			options: [],
+			dropDownSearch: ($event: any) => {
+				this.loadJobQuestionGroups($event.data.term);
+			},
+			lastRequestedPage: 0,
+			lastScroll: 0,
+			configs: {
+				multiple: true,
+			},
+		},
+		{
 			key: 'sector',
 			label: 'sector',
 			placeHolder: 'select',
@@ -709,16 +724,25 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			visibilityField: 'isJoiningDateVisible',
 			children: [
 				{
-					classes: 'col-md-6',
+					classes: 'col-md-6 col-xl-4 col-xxl-3',
 					key: 'joiningDate',
 					placeHolder: 'joining_date',
 					validation: {
 						min: generateDateObject(new Date()),
 					},
 				},
-				{ classes: 'col-md-5 mt-2', key: 'immediately' },
+				{ classes: 'col-md-5 mt-2 col-xxl-3', key: 'immediately' },
 			],
 			disabled: false,
+		},
+		{
+			classes: 'col-md-6 col-xl-4 col-xxl-3 justify-content-center',
+			key: 'drivingLicense',
+			label: 'driving_license',
+			visibilityField: 'isDrivingLicenseVisible',
+			configs: {
+				hideTopLabel: true,
+			},
 		},
 		{
 			classes: 'col-md-6 mb-3',
@@ -876,32 +900,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			},
 			lastRequestedPage: 0,
 			lastScroll: 0,
-		},
-		{
-			classes: 'col-md-6  col-xl-4 col-xxl-3',
-			key: 'drivingLicense',
-			label: 'driving_license',
-			visibilityField: 'isDrivingLicenseVisible',
-			configs: {
-				placeHolder: 'man_power_plan.i_have_driving_license',
-				classes: 'd-flex align-content-center mt-4',
-				hideTopLabel: true,
-			},
-		},
-		{
-			key: 'jobQuestionsGroups',
-			label: 'job_question_groups',
-			placeHolder: 'select',
-			classes: 'col-md-6 mb-3',
-			options: [],
-			dropDownSearch: ($event: any) => {
-				this.loadJobQuestionGroups($event.data.term);
-			},
-			lastRequestedPage: 0,
-			lastScroll: 0,
-			configs: {
-				multiple: true,
-			},
 		},
 	];
 	internalHiringFields: JobPostField[] = [
