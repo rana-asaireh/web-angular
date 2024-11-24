@@ -1,5 +1,4 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Component({
@@ -12,7 +11,7 @@ export class TreeViewComponent implements OnInit {
 	@Output() toggleBtnClicked = new EventEmitter<any>();
 	@Output() editBtnClicked = new EventEmitter<any>();
 	@Output() deleteBtnClicked = new EventEmitter<any>();
-	websiteSettings!: WebsiteSettings;
+	isApproverCycleForOfferRequisitionEnabled!: boolean;
 
 	constructor(private websiteSettingsService: WebsiteSettingsService) {}
 
@@ -21,7 +20,8 @@ export class TreeViewComponent implements OnInit {
 	}
 
 	loadWebsiteSettings(): void {
-		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		const { approver_cycle_for_offer_requisition } = this.websiteSettingsService.getWebsiteSettings();
+		this.isApproverCycleForOfferRequisitionEnabled = approver_cycle_for_offer_requisition;
 	}
 
 	itemClicked($event: any): void {

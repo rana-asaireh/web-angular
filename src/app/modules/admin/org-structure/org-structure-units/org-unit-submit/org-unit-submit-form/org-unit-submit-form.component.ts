@@ -19,7 +19,6 @@ import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { Language } from '@shared/models/language';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
-import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
@@ -32,7 +31,6 @@ import { Admin } from '@shared/models/admin.model';
 })
 export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChanges {
 	@Input() unit: Unit | null = null;
-	websiteSettings!: WebsiteSettings;
 	@Input() organization: OrgStructure | null = null;
 	@Input() parentUintList: any | null = null;
 	@Input() hiringManagersList: any | null = null;
@@ -98,9 +96,9 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 			multiple: true,
 		},
 	};
-
 	selectedLevel: Level | undefined;
 	currentLanguage = '';
+	isApproverCycleForOfferRequisitionEnabled!: boolean;
 
 	constructor(
 		private inputsGeneratorService: InputsGeneratorService,
@@ -137,8 +135,16 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 				}),
 			),
 		);
-		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
-		this.enableAssignRecruiter = this.websiteSettings.can_assign_recruiter;
+		this.loadWebsiteSettings();
+	}
+
+	loadWebsiteSettings(): void {
+		const {
+			approver_cycle_for_offer_requisition,
+			can_assign_recruiter,
+		} = this.websiteSettingsService.getWebsiteSettings();
+		this.isApproverCycleForOfferRequisitionEnabled = approver_cycle_for_offer_requisition;
+		this.enableAssignRecruiter = can_assign_recruiter;
 	}
 
 	nameGroup(index: number): FormGroup {
@@ -239,9 +245,10 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 		if (changes.hiringManagersList && this.hiringManagersList?.docs?.length) {
 			this.hiringManagers.options = this.mapHiringMangersToDropOptions(this.hiringManagersList.docs);
 		}
-		if (changes.adminsList && this.adminsList?.docs?.length) {
-			this.approvers.options = this.mapHiringMangersToDropOptions([...this.adminsList.docs]);
-			const approverOptions = this.mapApproversToDropOptions(this.adminsList.docs);
+		const admins = this.adminsList?.docs;
+		if (changes.adminsList && admins?.length) {
+			this.approvers.options = this.mapHiringMangersToDropOptions([...admins]);
+			const approverOptions = this.mapApproversToDropOptions(admins);
 			this.offerRequisitionApprovers = {
 				...this.offerRequisitionApprovers,
 				options: approverOptions,
