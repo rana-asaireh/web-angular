@@ -59,7 +59,7 @@
 						<span class="font-weight-bolder text-capitalize ml-3">
 							{{ 'man_power_plan.requisition_type' | translate }}
 						</span>
-						<span [ngbTooltip]="'validation.is_required' | translate" class="text-danger fs-13">*</span>
+						<hyr-required-field-indicator></hyr-required-field-indicator>
 					</div>
 					<hyr-job-requisition-form
 						[formGroup]="form"

@@ -238,8 +238,11 @@ export class JobPostListService {
 		return this.http.put(`${apiPaths.admin.jobPosting.updateBasicDetails.replace('{job_post_id}', id)}`, data);
 	}
 
-	assignRecruiter({ id, recruiters }: { id: string; recruiters: string[] }): Observable<any> {
-		return this.http.put(`${apiPaths.admin.jobPosting.assignRecruiter.replace('{job_post_id}', id)}`, recruiters);
+	assignRecruiter({ jobPostId, recruiters }: { jobPostId: string; recruiters: string[] }): Observable<any> {
+		return this.http.put(
+			`${apiPaths.admin.jobPosting.assignRecruiter.replace('{job_post_id}', jobPostId)}`,
+			recruiters,
+		);
 	}
 
 	bulkAssignRecruiter(data: any): Observable<any> {

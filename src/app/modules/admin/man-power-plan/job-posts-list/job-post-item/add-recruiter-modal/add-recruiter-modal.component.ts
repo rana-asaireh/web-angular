@@ -35,8 +35,6 @@ export class AddRecruiterModalComponent implements OnInit {
 	}[] = [];
 	recruitersList: AdminsList | null = null;
 	listOfRecruiters: Admin[] | null = null;
-	selectedOrgStructures: string[] = [];
-	orgStructureRecruitersSchemas: any[] = [];
 	isRecruitersDropdownRequired = false;
 	recruitersListFormArray: FormArray = new FormArray([]);
 	controls: InputBase<string>[] = [];
@@ -198,7 +196,7 @@ export class AddRecruiterModalComponent implements OnInit {
 				);
 		} else {
 			this.jobPostListService
-				.assignRecruiter({ id: this.jobPostId, recruiters: this.form.value.recruiters || [] })
+				.assignRecruiter({ jobPostId: this.jobPostId, recruiters: this.form.value.recruiters || [] })
 				.subscribe(
 					() => {
 						this.activeModal.close(1);
