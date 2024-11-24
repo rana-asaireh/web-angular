@@ -78,11 +78,9 @@ export class InterviewDetailsComponent implements OnChanges {
 			});
 	}
 	viewAdditionalInformation(): void {
-		if (this.extraFieldValues) {
-			this.extraFieldsService.openExtraFieldValuesModal(
-				this.extraFieldValues,
-				'talent_acquisition.additional_information',
-			);
-		}
+		this.extraFieldsService.openExtraFieldValuesModal(
+			this.extraFieldValues,
+			'talent_acquisition.additional_information',
+		);
 	}
 }
