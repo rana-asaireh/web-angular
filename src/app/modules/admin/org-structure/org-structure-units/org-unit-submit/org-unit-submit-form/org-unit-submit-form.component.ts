@@ -20,9 +20,10 @@ import { Language } from '@shared/models/language';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
-import { Admin } from '@shared/models/admin.model';
+import { AdminsList } from '@shared/models/admin.model';
+import { UsersService } from 'src/app/modules/admin/users/services/users.service';
 
 @Component({
 	selector: 'hyr-org-unit-submit-form',
@@ -34,7 +35,7 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 	@Input() organization: OrgStructure | null = null;
 	@Input() parentUintList: any | null = null;
 	@Input() hiringManagersList: any | null = null;
-	@Input() adminsList: any | null = null;
+	@Input() adminsList: AdminsList | null = null;
 	@Output() formSubmitted = new EventEmitter();
 	@Output() formCreated = new EventEmitter<NgForm | null>();
 	@Output() levelChanged = new EventEmitter<any>();
@@ -96,9 +97,18 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 			multiple: true,
 		},
 	};
+	jobVacancyApprovers: DynamicInput = {
+		key: 'job_vacancy_approvers',
+		label: 'settings.org_structure.job_vacancy_approvers',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		config: {
+			multiple: true,
+		},
+	};
 	selectedLevel: Level | undefined;
 	currentLanguage = '';
 	isApproverCycleForOfferRequisitionEnabled!: boolean;
+	isJobVacancyApproverCycleEnabled!: boolean;
 
 	constructor(
 		private inputsGeneratorService: InputsGeneratorService,
@@ -106,6 +116,7 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 		private fb: FormBuilder,
 		private currentUserService: CurrentUserService,
 		private websiteSettingsService: WebsiteSettingsService,
+		private usersService: UsersService,
 	) {}
 
 	ngOnInit(): void {
@@ -142,9 +153,11 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 		const {
 			approver_cycle_for_offer_requisition,
 			can_assign_recruiter,
+			job_vacancy_approver_cycle_enabled,
 		} = this.websiteSettingsService.getWebsiteSettings();
 		this.isApproverCycleForOfferRequisitionEnabled = approver_cycle_for_offer_requisition;
 		this.enableAssignRecruiter = can_assign_recruiter;
+		this.isJobVacancyApproverCycleEnabled = job_vacancy_approver_cycle_enabled;
 	}
 
 	nameGroup(index: number): FormGroup {
@@ -196,15 +209,6 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 		});
 	}
 
-	mapApproversToDropOptions(approvers: Admin[]): Option[] {
-		return approvers.map(approver => {
-			return {
-				_id: approver._id,
-				option: this.fullNamePipe.transform(approver),
-			};
-		});
-	}
-
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes.organization?.currentValue) {
 			this.level.options = this.organization?.levels.map((level, $index) => {
@@ -227,6 +231,7 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 				parent: this.unit?.parent,
 				hiringManagers: this.unit?.hiring_managers,
 				approvers: this.unit?.approvers,
+				job_vacancy_approvers: this.unit?.job_vacancy_approvers,
 				can_assign_recruiter: this.unit?.can_assign_recruiter,
 				offer_requisition_approvers: this.unit?.offer_requisition_approvers,
 			});
@@ -248,9 +253,13 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 		const admins = this.adminsList?.docs;
 		if (changes.adminsList && admins?.length) {
 			this.approvers.options = this.mapHiringMangersToDropOptions([...admins]);
-			const approverOptions = this.mapApproversToDropOptions(admins);
+			const approverOptions = this.usersService.mapUsersToOptions(admins);
 			this.offerRequisitionApprovers = {
 				...this.offerRequisitionApprovers,
+				options: approverOptions,
+			};
+			this.jobVacancyApprovers = {
+				...this.jobVacancyApprovers,
 				options: approverOptions,
 			};
 		}

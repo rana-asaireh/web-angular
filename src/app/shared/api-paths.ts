@@ -620,6 +620,7 @@ export const apiPaths = {
 			getOfferJobTitles: `${environment.apiPath}/job-post/job-title`,
 			getProfileJobTitles: `${environment.apiPath}/job-applications/job-title`,
 			getInterviewsJobTitle: `${environment.apiPath}/interviews/job-titles`,
+			getVacancyApprovers: `${environment.apiPath}/job-post/vacancy-approvers`,
 		},
 		stagesBuilder: {
 			// TODO: update to the right paths
@@ -752,6 +753,10 @@ export const apiPaths = {
 			delete: `${environment.apiPath}/extra-fields/{group}/{id}`,
 			values: `${environment.apiPath}/extra-fields/{group}/values/{id}`,
 			getItem: `${environment.apiPath}/extra-fields/{group}/{id}`,
+		},
+		requisitions: {
+			get: `${environment.apiPath}/requisitions/{type}`,
+			update: `${environment.apiPath}/requisitions/{type}`,
 		},
 	},
 	jobSeeker: {

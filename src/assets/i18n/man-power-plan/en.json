@@ -394,6 +394,12 @@
         "unpin_v1":"Unpin",
         "job_pinned_successfully": "Job Post was  Pinned Successfully",
         "job_unpinned_successfully": "Job Post was  Unpinned Successfully",
-        "offer_requisition_approvers": "Approver (Offer)"
+        "offer_requisition_approvers": "Approver (Offer)",
+        "approve_vacancy": "Approve Vacancy",
+        "reject_vacancy": "Reject Vacancy",
+        "approve_vacancy_confirmation": "Are you sure you want to approve this vacancy?",
+        "reject_vacancy_confirmation": "Are you sure you want to reject this vacancy?",
+        "vacancy_approved_successfully": "Vacancy approved successfully!",
+        "vacancy_rejected_successfully": "Vacancy rejected successfully!"
     }
 }

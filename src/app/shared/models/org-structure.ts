@@ -79,6 +79,7 @@ export interface Unit {
 	translations: Translation;
 	can_assign_recruiter?: boolean;
 	offer_requisition_approvers?: Admin[];
+	job_vacancy_approvers?: string[];
 }
 
 export interface UnitModel extends Omit<Unit, 'level'> {
