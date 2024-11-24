@@ -85,9 +85,26 @@
 					</span>
 				</label>
 				<label
-					*ngIf="websiteSettings?.job_vacancy_approver_cycle_enabled"
-					class="d-flex flex-wrap flex-column fs-14 gap-1 mt-2"
+					class="d-flex flex-wrap flex-column fs-14 mt-2 gap-1 row-gap-1"
+					*ngIf="isApproverCycleForOfferRequisitionEnabled"
 				>
+					<span class="text-capitalize text-headings">
+						{{ 'settings.org_structure.offer_approvers' | translate }}
+					</span>
+					<ng-container *ngIf="listItem.offer_requisition_approvers?.length">
+						<hyr-name-container
+							[names]="getHiringApproversNames(listItem.offer_requisition_approvers)"
+							curveType="rounded"
+							background="bg-gray-700-light"
+							textColor="text-color"
+							size="fs-14"
+						></hyr-name-container>
+					</ng-container>
+					<span class="fs-14" *ngIf="!listItem.offer_requisition_approvers?.length">
+						{{ 'settings.org_structure.no_approvers' | translate }}
+					</span>
+				</label>
+				<label *ngIf="isJobVacancyApproverCycleEnabled" class="d-flex flex-wrap flex-column fs-14 gap-1 mt-2">
 					<span class="text-capitalize text-headings">
 						{{ 'settings.org_structure.job_vacancy_approvers' | translate }}
 					</span>

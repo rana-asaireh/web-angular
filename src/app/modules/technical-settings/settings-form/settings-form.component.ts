@@ -1548,6 +1548,17 @@ export class SettingsFormComponent implements OnInit {
 			switchSize: 'sm',
 		},
 	};
+	approverCycleForOfferRequisition: DynamicInput = {
+		key: 'approver_cycle_for_offer_requisition',
+		label: 'technical_settings.approver_cycle_for_offer_requisition',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
 	jobVacancyApproverCycleEnabledInput: DynamicInput = {
 		key: 'job_vacancy_approver_cycle_enabled',
 		label: 'technical_settings.job_vacancy_approver_cycle_enabled',
@@ -1738,6 +1749,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.enable_onsite_offer_invitation = websiteSettings.enable_onsite_offer_invitation;
 			formValue.prevent_adding_job_without_recruiter = websiteSettings.prevent_adding_job_without_recruiter;
 			formValue.switch_to_cloudflare_recaptcha = websiteSettings.switch_to_cloudflare_recaptcha;
+			formValue.approver_cycle_for_offer_requisition = !!websiteSettings.approver_cycle_for_offer_requisition;
 			formValue.enable_internal_job_publish_notification =
 				websiteSettings.enable_internal_job_publish_notification;
 			formValue.prevent_agencies_from_adding_existing_candidates =
@@ -2223,6 +2235,7 @@ export class SettingsFormComponent implements OnInit {
 				restrict_job_post_visibility_by_registration_form: this.formGroup.value
 					.restrict_job_post_visibility_by_registration_form,
 				registration_form_categories_enabled: this.formGroup.value.registration_form_categories_enabled,
+				approver_cycle_for_offer_requisition: this.formGroup.value.approver_cycle_for_offer_requisition,
 				webex_enabled: this.formGroup.value.webex_enabled,
 				webex_api_link: this.formGroup.value.webex_api_link,
 				webex_client_id: this.formGroup.value.webex_client_id,
