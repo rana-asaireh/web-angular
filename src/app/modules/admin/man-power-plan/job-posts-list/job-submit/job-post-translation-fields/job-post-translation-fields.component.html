@@ -30,7 +30,7 @@
 				<span class="font-weight-bolder text-capitalize">
 					{{ 'man_power_plan.job_description' | translate }}</span
 				>
-				<span [ngbTooltip]="'validation.is_required' | translate" class="text-danger fs-13">*</span>
+				<hyr-required-field-indicator></hyr-required-field-indicator>
 			</div>
 		</ng-template>
 		<ng-template #itemTemplate>
@@ -53,7 +53,7 @@
 				<span class="font-weight-bolder text-capitalize">
 					{{ 'man_power_plan.job_requirements' | translate }}</span
 				>
-				<span [ngbTooltip]="'validation.is_required' | translate" class="text-danger fs-13">*</span>
+				<hyr-required-field-indicator></hyr-required-field-indicator>
 			</div>
 		</ng-template>
 		<ng-template #itemTemplate>

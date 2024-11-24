@@ -1558,6 +1558,17 @@ export class SettingsFormComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	};
+	preventAddingJobWithoutRecruiter: DynamicInput = {
+		key: 'prevent_adding_job_without_recruiter',
+		label: 'technical_settings.prevent_adding_job_without_recruiter',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
 
 	getWebsiteSettings(): void {
 		this.websiteSettingsService.loadWebsiteSettings().subscribe(websiteSettings => {
@@ -1725,6 +1736,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.hiring_manager_suggesting_job = websiteSettings.hiring_manager_suggesting_job;
 			formValue.enable_salary_percentage_calculation = websiteSettings.enable_salary_percentage_calculation;
 			formValue.enable_onsite_offer_invitation = websiteSettings.enable_onsite_offer_invitation;
+			formValue.prevent_adding_job_without_recruiter = websiteSettings.prevent_adding_job_without_recruiter;
 			formValue.switch_to_cloudflare_recaptcha = websiteSettings.switch_to_cloudflare_recaptcha;
 			formValue.enable_internal_job_publish_notification =
 				websiteSettings.enable_internal_job_publish_notification;
@@ -2139,6 +2151,7 @@ export class SettingsFormComponent implements OnInit {
 				show_national_security_id: !this.formGroup.value.show_national_security_id,
 				show_residency_id: !this.formGroup.value.show_residency_id,
 				enable_onsite_offer_invitation: !!this.formGroup.value.enable_onsite_offer_invitation,
+				prevent_adding_job_without_recruiter: this.formGroup.value.prevent_adding_job_without_recruiter,
 				evaluation_form_score: this.formGroup.value.evaluation_form_score + '',
 				hide_jobs_from_candidate_side: !!this.formGroup.value.hide_jobs_from_candidate_side,
 				company_website: this.formGroup.value.company_website,

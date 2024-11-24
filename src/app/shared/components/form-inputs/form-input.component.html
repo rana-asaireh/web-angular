@@ -12,14 +12,12 @@
 		>
 		<span *ngIf="!input?.config?.translationsPrefix"> {{ getInputLabel() | translate }}</span>
 		<span *ngIf="input['subLabel']" class="text-body">({{ input['subLabel'] | translate }})</span>
-		<span
+		<hyr-required-field-indicator
 			*ngIf="
 				input && input.validation && input.validation.required && (input.label || input?.config?.mainRadioLabel)
 			"
-			[ngbTooltip]="'validation.is_required' | translate"
-			class="text-danger fs-13"
-			>*</span
-		>
+		></hyr-required-field-indicator>
+
 		<div class="text-body opacity-3" *ngIf="input?.config?.description">
 			{{ input?.config?.description | translate }}
 		</div>
