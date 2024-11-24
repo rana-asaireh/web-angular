@@ -32,7 +32,7 @@ export class ZoomSettingsComponent implements OnChanges {
 	};
 	zoomApiLink: DynamicInput = {
 		key: 'zoom_api_link',
-		label: 'technical_settings.zoom_api_link',
+		label: 'technical_settings.zoom_api_link_v1',
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 		validations: {
 			pattern: URL_REGEX,
