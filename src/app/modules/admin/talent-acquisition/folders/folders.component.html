@@ -93,7 +93,7 @@
 						<span *ngIf="folder?.created_by?.full_name">
 							{{ (folder?.created_by?.full_name ? 'others.on' : '') | translate }}
 						</span>
-						<hyr-date [date]="folder?.created_at"></hyr-date>
+						<span *ngIf="folder?.updated_by?.at"> <hyr-date [date]="folder?.updated_at"></hyr-date></span>
 					</div>
 				</div>
 			</ng-template>
