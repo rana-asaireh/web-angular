@@ -7,6 +7,7 @@ import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
 })
 export class VersusBarComponent implements OnChanges {
 	@Input() dataList!: any[];
+	@Input() withH50 = false;
 	@Input() chartProperties!: {
 		firstChartKey?: string;
 		secondChartKey?: string;

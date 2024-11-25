@@ -36,12 +36,12 @@
 		</div>
 	</ng-template>
 </hyr-scrollable-container-wrapper>
-<div class="d-flex justify-content-center py-4">
-	<hyr-no-results-found
-		[withMinVH100]="false"
-		[withPadding]="true"
-		[noResultsFound]="!analysisItem?.length"
-		*ngIf="!analysisItem?.length"
-		label="dashboard.no_statistics_available"
-	></hyr-no-results-found>
-</div>
+<hyr-no-results-found
+	[withMinVH100]="false"
+	[withPadding]="true"
+	[noResultsFound]="!analysisItem?.length"
+	*ngIf="!analysisItem?.length"
+	label="dashboard.no_statistics_available"
+	class="d-flex justify-content-center align-items-center h-100"
+	[showDefultIcon]="true"
+></hyr-no-results-found>

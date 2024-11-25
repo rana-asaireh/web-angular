@@ -257,6 +257,7 @@
 					</div>
 				</div>
 				<hyr-versus-bar
+					[withH50]="true"
 					class="w-100"
 					[chartProperties]="{
 						firstChartKey: 'closed_vacancies',
@@ -619,6 +620,7 @@
 							</div>
 						</div>
 						<hyr-versus-bar
+							[withH50]="true"
 							[dataList]="allData?.jobs_by_country"
 							[chartProperties]="{
 								firstChartKey: 'doc_count',
@@ -665,6 +667,8 @@
 							[noResultsFound]="!allData?.latest_activities?.docs.length"
 							[withPadding]="true"
 							[withMinVH100]="false"
+							[showDefultIcon]="true"
+							class="d-flex justify-content-center align-items-center h-100"
 						></hyr-no-results-found>
 					</ng-template>
 				</hyr-primary-card-wrapper>
@@ -911,6 +915,7 @@
 						class="w-100"
 						[withMinVH100]="false"
 						[withPadding]="true"
+						[showDefultIcon]="true"
 						[noResultsFound]="!allData?.current_hiring_status?.stages?.current_stage?.buckets?.length"
 					></hyr-no-results-found>
 				</ng-template>
@@ -970,6 +975,7 @@
 						[withMinVH100]="false"
 						[withPadding]="true"
 						[noResultsFound]="true"
+						[showDefultIcon]="true"
 					></hyr-no-results-found>
 				</ng-template>
 			</hyr-primary-card-wrapper>
@@ -1102,6 +1108,8 @@
 								[withPadding]="false"
 								[noResultsFound]="!allData?.recruitment_conversions?.records?.docs?.length"
 								*ngIf="!allData?.recruitment_conversions?.records?.docs?.length"
+								class="d-flex justify-content-end align-items-center h-100"
+								[showDefultIcon]="true"
 							></hyr-no-results-found>
 						</div>
 						<div class="d-flex flex-column row-gap-2 col-12 col-xl-3 px-0 px-lg-4">
@@ -1194,9 +1202,10 @@
 								</div>
 								<hyr-no-results-found
 									*ngIf="!allData?.job_post_search?.recently_added?.hits?.hits?.length"
-									class="d-flex justify-content-center align-items-center vh-100 mb-5 pb-5"
+									class="d-flex justify-content-center align-items-center vh-100"
 									[noResultsFound]="!allData?.job_post_search?.recently_added?.hits?.hits?.length"
 									[withPadding]="false"
+									[showDefultIcon]="true"
 									[withMinVH100]="false"
 								></hyr-no-results-found>
 							</div>
@@ -1268,10 +1277,11 @@
 								</div>
 								<hyr-no-results-found
 									*ngIf="!allData?.job_post_search?.soon_to_expire?.hits?.hits?.length"
-									class="d-flex justify-content-center align-items-center vh-100 mb-5 pb-5"
+									class="d-flex justify-content-center align-items-center vh-100"
 									[noResultsFound]="!allData?.job_post_search?.soon_to_expire?.hits?.hits?.length"
 									[withPadding]="false"
 									[withMinVH100]="false"
+									[showDefultIcon]="true"
 								></hyr-no-results-found>
 							</div>
 						</ng-template>
@@ -1339,10 +1349,11 @@
 								</div>
 								<hyr-no-results-found
 									*ngIf="!allData?.job_post_search?.expired?.hits?.hits?.length"
-									class="d-flex justify-content-center align-items-center vh-100 mb-5 pb-5"
+									class="d-flex justify-content-center align-items-center vh-100"
 									[noResultsFound]="!allData?.job_post_search?.expired?.hits?.hits?.length"
 									[withPadding]="false"
 									[withMinVH100]="false"
+									[showDefultIcon]="true"
 								></hyr-no-results-found>
 							</div>
 						</ng-template>

@@ -18,5 +18,6 @@ export class NoResultsFoundComponent {
 	@Input() isShowNoFoundmessage = true;
 	@Input() withMinVH100 = true;
 	@Input() withPadding = true;
+	@Input() showDefultIcon = false;
 	@ContentChild('customTemplate') customTemplateRef!: TemplateRef<any>;
 }
