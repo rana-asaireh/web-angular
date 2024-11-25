@@ -185,7 +185,6 @@ export class JobDetailsV2Component implements OnInit {
 		});
 		this.agencies = this.getAgenciesString();
 		this.closedByFullName = this.fullNamePipe.transform(this.jobDetails?.closed_by);
-		this.shouldShowDatePublished = !this.websiteSettingsData?.hide_date_published;
 	}
 
 	ngOnInit(): void {
