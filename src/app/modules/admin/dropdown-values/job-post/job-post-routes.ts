@@ -4,13 +4,14 @@ import { HospitalsComponent } from '../hospitals/hospitals.component';
 import { RejectionReasonsComponent } from '../rejection-reasons/rejection-reasons.component';
 import { UniversitiesComponent } from '../universities/universities.component';
 import { ListComponent } from '../list/list.component';
+import { JobPostDropdownListGuard } from './guards/job-post-dropdown-list.guard';
 
 const routes: Routes = [
 	{ path: 'countries-and-cities', component: CountriesAndCitiesComponent },
 	{ path: 'universities', component: UniversitiesComponent },
 	{ path: 'rejection-reasons', component: RejectionReasonsComponent },
 	{ path: 'hospitals', component: HospitalsComponent },
-	{ path: ':dropdownType', component: ListComponent },
+	{ path: ':dropdownType', component: ListComponent, canActivate: [JobPostDropdownListGuard] },
 ];
 
 export default routes;

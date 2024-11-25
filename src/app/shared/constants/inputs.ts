@@ -11,9 +11,11 @@ export const CONTROLLER_TYPES = {
 	PHONE_INPUT: 'phone-input',
 	EMAIL: 'email',
 	WILD_SLIDER: 'wild-slider',
+	COLOR_PICKER: 'color-picker',
 };
 
 export const WILD_SLIDER = 'wild_slider';
+export const COLOR_PICKER = 'color_picker';
 
 export const DROPDOWN_VALUES_SECTIONS_ROUTES = {
 	JOB_SEEKER: 'job-seeker',
@@ -50,6 +52,7 @@ export const INPUT_BUILDER_TYPES = {
 	DATE: 'date',
 	PHONE: 'phone',
 	TIME_PICKER: 'timePicker',
+	COLOR_PICKER: 'colorPicker',
 };
 export const EXTENDED_INPUT_BUILDER_TYPES = {
 	SLIDER: 'slider',

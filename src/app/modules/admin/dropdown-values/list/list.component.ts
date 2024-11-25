@@ -274,9 +274,8 @@ export class ListComponent implements OnInit, OnChanges {
 				];
 			}
 
-			this.extraFields?.forEach(field => {
-				field.value = '';
-			});
+			// this.extraFields?.forEach(field => {
+			// });
 
 			const translateTitle = this.translate.instant('settings.dropdown_values.create_new_dropdown_value', {
 				dropdown_value: this.translate.instant(this.headerTitle),

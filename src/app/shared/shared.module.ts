@@ -171,6 +171,7 @@ import { getFieldTranslationPipe } from './pipes/get-field-translation.pipe';
 import { RemainingTimePipe } from './pipes/remaining-time.pipe';
 import { ApprovalStatusComponent } from './components/hyr-ui/components/approval-status/approval-status.component';
 import { UsersDelegationsOptionsListComponent } from '@v2/delegation/components/users-delegations-options-list/users-delegations-options-list.component';
+import { InputColorComponent } from '../modules/admin/settings/theme/input-color/input-color.component';
 
 const components = [
 	LazyLoadingTemplateComponent,
@@ -331,6 +332,7 @@ const components = [
 	getFieldTranslationPipe,
 	ApprovalStatusComponent,
 	UsersDelegationsOptionsListComponent,
+	InputColorComponent,
 ];
 
 @NgModule({

@@ -116,6 +116,14 @@ export const apiPaths = {
 		permissions: `${environment.apiPath}/permissions/`,
 		dropdownValues: {
 			dropdownListContainsJobs: environment.apiPath + '/job-post/{list}?limit={limit}',
+			companies: {
+				get: environment.apiPath + '/company/{id}?type={type}',
+				list: environment.apiPath + '/company?type={type}',
+				find: environment.apiPath + '/company?type={type}',
+				create: environment.apiPath + '/company?type={type}',
+				delete: environment.apiPath + '/company/{id}?type={type}',
+				update: environment.apiPath + '/company/{id}?type={type}',
+			},
 			sectors: {
 				get: environment.apiPath + '/sectors/{id}?type={type}',
 				list: environment.apiPath + '/sectors?type={type}',

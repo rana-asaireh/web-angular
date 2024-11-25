@@ -15,6 +15,7 @@ import { PhoneInput } from '@shared/components/form-inputs/components/phone-inpu
 import { generateDateObject } from '@shared/utilities/dates';
 import { TimePicker } from '@shared/components/form-inputs/components/time-picker/time-picker';
 import {
+	CONTROLLER_TYPES,
 	DROPDOWN_VALUES,
 	DROPDOWN_VALUES_SECTION_TYPES,
 	EXTENDED_INPUT_BUILDER_TYPES,
@@ -78,6 +79,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 		validation: undefined,
 		value: undefined,
 	};
+	CONTROLLER_TYPES = CONTROLLER_TYPES;
 	countrySchema: InputBase<any> | undefined;
 	inputBuilderTypes = INPUT_BUILDER_TYPES;
 	extendedInputBuilderTypes = EXTENDED_INPUT_BUILDER_TYPES;
@@ -416,6 +418,22 @@ export class DynamicInputPainterComponent implements OnChanges {
 					value: this.inputData.answer?.[0] || '50',
 				});
 				this.addSchemaControl();
+				break;
+			case CONTROLLER_TYPES.COLOR_PICKER:
+				this.inputSchema = new TextBox({
+					key: this.inputData.key,
+					type: 'color',
+					label: this.inputData.label,
+					value: this.inputData.answer?.[0] || '',
+					config: {
+						hideTopLabel: true,
+					},
+				});
+				this.addSchemaControl();
+				setTimeout(() => {
+					console.log(this.formGroup.value);
+				}, 2000);
+
 				break;
 		}
 		this.ref.detectChanges();

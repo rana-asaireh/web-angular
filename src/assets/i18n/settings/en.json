@@ -187,6 +187,9 @@
         "edit_user_delegation":"Edit User Delegation"
     },
     "dropdown_values": {
+        "logo":"Logo",
+        "theme":"Theme Color",
+        "companies":"Companies",
         "create_new_dropdown_value": "Create New {{dropdown_value}}",
         "contract_type":"Contract Types",
         "specialty_type": "Specialty Type",

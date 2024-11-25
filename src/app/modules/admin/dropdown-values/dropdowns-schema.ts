@@ -1,5 +1,5 @@
 import { apiPaths } from '@shared/api-paths';
-import { IMAGE_EXTENSIONS, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { CONTROLLER_TYPES, IMAGE_EXTENSIONS, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { ApiPaths } from '@shared/models/dropdown-values.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 
@@ -47,10 +47,32 @@ const {
 	hiringSources,
 	skills,
 	hiringTypes,
+	companies,
 } = apiPaths.admin.dropdownValues;
+
+const primaryColor = getComputedStyle(document.documentElement).getPropertyValue('--primary');
 
 export const dropDownsSchema: DropdownSchema = {
 	job_post: {
+		companies: {
+			apiPathsObject: companies,
+			headerTitle: 'settings.dropdown_values.companies',
+			rolePrefix: 'COMPANY',
+			extraFields: [
+				{
+					key: 'icon',
+					type: INPUT_BUILDER_TYPES.UPLOAD,
+					label: 'settings.dropdown_values.logo',
+					config: { extensions: IMAGE_EXTENSIONS, accept: 'image/*', hideTopLabel: true },
+				},
+				{
+					key: 'theme_color',
+					type: CONTROLLER_TYPES.COLOR_PICKER,
+					label: 'settings.dropdown_values.theme',
+					value: primaryColor,
+				},
+			],
+		},
 		'age-groups': {
 			apiPathsObject: ageGroups,
 			headerTitle: 'settings.dropdown_values.age_groups',

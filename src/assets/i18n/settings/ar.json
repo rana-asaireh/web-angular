@@ -184,6 +184,9 @@
         "edit_user_delegation":"تعديل تفويض المستخدم"
         },
         "dropdown_values": {
+            "logo":"الشعار",
+            "theme":"لون الموضوع",
+            "companies":"الشركات",
             "create_new_dropdown_value": "إنشاء {{dropdown_value}}",
             "contract_type": "نوع العقود",
             "hospital": "مستشفى",

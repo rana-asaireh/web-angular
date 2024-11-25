@@ -1,5 +1,9 @@
 <hyr-form-input
-	*ngIf="inputData && inputData.type !== inputBuilderTypes.DROPDOWN_VALUES"
+	*ngIf="
+		inputData &&
+		inputData.type !== inputBuilderTypes.DROPDOWN_VALUES &&
+		inputData.type !== CONTROLLER_TYPES.COLOR_PICKER
+	"
 	[input]="inputSchema"
 	[form]="formGroup"
 	(dateUpdated)="dateUpdated($event, inputData)"
@@ -53,6 +57,12 @@
 	[size]="size"
 	(dropdownValueAssignedOnLoad)="dropdownValueAssignedOnLoadUpdated($event, inputData)"
 ></hyr-dropdown-values-renderer>
+<hyr-input-color
+	*ngIf="inputData?.type === CONTROLLER_TYPES.COLOR_PICKER"
+	[colorInput]="inputSchema"
+	[form]="formGroup"
+	[secondaryLabel]="inputSchema.subLabel || ''"
+></hyr-input-color>
 <div class="mt-2" *ngIf="isCommentBoxShown && showComment">
 	<hyr-form-input [input]="comment" [form]="formGroup" [size]="size"></hyr-form-input>
 </div>
