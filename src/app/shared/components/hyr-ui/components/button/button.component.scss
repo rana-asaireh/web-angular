@@ -27,6 +27,7 @@
 .btn {
 	font-size: inherit;
 	min-width: max-content !important;
+	width: 100%;
 	line-height: $line-height-sm;
 	&:focus {
 		box-shadow: none;
