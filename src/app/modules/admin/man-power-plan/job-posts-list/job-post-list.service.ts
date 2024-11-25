@@ -227,15 +227,6 @@ export class JobPostListService {
 
 	budgetVacancyApprovalActions = [
 		{
-			key: JOB_POST_ITEM_ACTIONS.APPROVE_VACANCY,
-			label: 'man_power_plan.approve_vacancy',
-			roles: [],
-			confirmationLabel: 'man_power_plan.approve_vacancy_confirmation',
-			icon: 'ri-check-double-line',
-			isReloadListOnSuccess: true,
-			toastMessage: 'man_power_plan.vacancy_approved_successfully',
-		},
-		{
 			key: JOB_POST_ITEM_ACTIONS.REJECT_VACANCY,
 			label: 'man_power_plan.reject_vacancy',
 			roles: [],
@@ -243,6 +234,15 @@ export class JobPostListService {
 			icon: 'ri-close-line',
 			isReloadListOnSuccess: true,
 			toastMessage: 'man_power_plan.vacancy_rejected_successfully',
+		},
+		{
+			key: JOB_POST_ITEM_ACTIONS.APPROVE_VACANCY,
+			label: 'man_power_plan.approve_vacancy',
+			roles: [],
+			confirmationLabel: 'man_power_plan.approve_vacancy_confirmation',
+			icon: 'ri-check-double-line',
+			isReloadListOnSuccess: true,
+			toastMessage: 'man_power_plan.vacancy_approved_successfully',
 		},
 	];
 

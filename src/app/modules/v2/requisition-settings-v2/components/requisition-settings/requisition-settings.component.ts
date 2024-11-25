@@ -14,7 +14,7 @@ import { RequisitionsService } from '@v2/requisition-settings-v2/services/requis
 	styleUrls: ['./requisition-settings.component.scss'],
 })
 export class RequisitionSettingsComponent implements OnInit {
-	@Input() title!: string;
+	@Input() pageTitle!: string;
 	@Input() type!: string;
 	formGroup = new FormGroup({
 		org_structure: new FormControl(),
