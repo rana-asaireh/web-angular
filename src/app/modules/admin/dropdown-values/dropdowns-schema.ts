@@ -60,7 +60,7 @@ export const dropDownsSchema: DropdownSchema = {
 			rolePrefix: 'COMPANY',
 			extraFields: [
 				{
-					key: 'icon',
+					key: 'logo',
 					type: INPUT_BUILDER_TYPES.UPLOAD,
 					label: 'settings.dropdown_values.logo',
 					config: { extensions: IMAGE_EXTENSIONS, accept: 'image/*', hideTopLabel: true },
