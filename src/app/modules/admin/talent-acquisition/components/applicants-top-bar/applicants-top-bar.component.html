@@ -16,10 +16,10 @@
 		size="btn-lg"
 		class="col-12 col-lg-auto"
 		[block]="true"
-		*ngIf="canShowBulkFeedBack"
+		*ngIf="hasAtleastOneApplicantSelected"
 		icon="ri-edit-box-line"
-		label="talent_acquisition.bulk_feedback"
-		(clicked)="showModal(bulkFeedbackModal, 'md')"
+		label="talent_acquisition.share_with_client"
+		(clicked)="showModal(ShareWithClientModalComponent, 'md')"
 	></hyr-button>
 	<hyr-button
 		type="btn-outline-dark-border-primary-icon"

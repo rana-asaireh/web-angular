@@ -13,6 +13,7 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { APPLICATION_STAGES } from '@shared/constants/stages';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
+import { ShareWithClientModalComponent } from '@v2/company/_lib/components/share-with-client-modal/share-with-client-modal.component';
 
 @Component({
 	selector: 'hyr-applicants-top-bar',
@@ -31,6 +32,7 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 	@Input() selectedApplicantsIds: string[] = [];
 	@Input() jobId = '';
 	@Input() stagesList: Stage[] = [];
+	@Input() hasAtleastOneApplicantSelected = false;
 	@Input() activeStage: Stage = {
 		_id: '',
 		name: '',
@@ -63,6 +65,7 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 	@ViewChild('jobQuestionnaireFilterModal') jobQuestionnaireFilterModal: any;
 	@ViewChild('bulkInterviewDetailsModal') bulkInterviewDetailsModal: any;
 	@ViewChild('sortingCriteriaModal') sortingCriteriaModal: any;
+	ShareWithClientModalComponent = ShareWithClientModalComponent;
 	canViewUploadedByAgency = false;
 	interviewStage = false;
 	sortType = 'desc';

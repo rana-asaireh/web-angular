@@ -137,7 +137,7 @@ export class StagesV2Component implements OnInit, OnDestroy {
 	searchInputValue = '';
 	socketSubscription!: Subscription;
 	isShowQuestionnairesFilters = false;
-
+	hasAtleastOneApplicantSelected = false;
 	selectionActions: SelectionAction[] = [];
 
 	constructor(
@@ -410,6 +410,11 @@ export class StagesV2Component implements OnInit, OnDestroy {
 			this.selectedApplicantsIds.splice(selectedApplicationIndex, 1);
 		}
 		this.selectedApplicantsIds = [...this.selectedApplicantsIds];
+		this.hasAtleastOneApplicantSelected = this.checkIfThereIsSelectedApplicants();
+	}
+
+	checkIfThereIsSelectedApplicants(): boolean {
+		return !!(this.selectedApplicantsIds.length || this.selectedAll);
 	}
 
 	bulkFeedbackSubmitted($event: {
@@ -535,6 +540,7 @@ export class StagesV2Component implements OnInit, OnDestroy {
 			}
 			application.selected = selected;
 		});
+		this.hasAtleastOneApplicantSelected = this.checkIfThereIsSelectedApplicants();
 	}
 
 	loadActiveInterviewAndEvaluationResults(applicationId: string, stageId: string): boolean {
@@ -564,11 +570,15 @@ export class StagesV2Component implements OnInit, OnDestroy {
 		this.talentAcquisitionService.openBulkInviteCandidates({
 			currentJobId: this.jobId,
 			canApplyCandidatesToJob: this.canApplyCandidateToJob,
-			selectedApplicantsIds: this.selectedApplicantsIds?.map(id => id.replace('EX-', '')),
+			selectedApplicantsIds: this.formatSelectedApplicantsIds(),
 			allPagesSelected: this.selectedAll,
 			search_query: this.searchQuery,
 			type: BULK_SHORTLIST_PAGES_TYPE.JOB_APPLICATIONS,
 		});
+	}
+
+	formatSelectedApplicantsIds(): string[] {
+		return this.selectedApplicantsIds?.map(id => id.replace('EX-', ''));
 	}
 
 	openBulkInterview(allowedSelectedIds: number): void {
