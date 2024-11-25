@@ -1,36 +1,33 @@
 <form *ngIf="!inputSchemas.length">
-	<div *ngIf="visibilityField" class="d-flex justify-content-between">
-		<ng-container *ngIf="inputSchema?.controlType !== 'checkbox'; else checkboxInput">
-			<label>
-				{{ inputSchema.label | translate
-				}}<span
-					*ngIf="inputSchema?.validation?.required"
-					[ngbTooltip]="'validation.is_required' | translate"
-					class="text-danger fs-13"
-					>*</span
-				>
-			</label>
-			<div [ngbTooltip]="'man_power_plan.is_visible_on_job_seeker_side_v1' | translate">
-				<hyr-form-input *ngIf="visibilityField" [input]="visibilityField" [form]="formGroup"></hyr-form-input>
-			</div>
-		</ng-container>
-
-		<ng-template #checkboxInput>
-			<div
-				class="d-flex justify-content-between"
-				[ngClass]="field?.configs?.isBlock ? field?.classes || '' : 'w-100'"
-			>
-				<hyr-form-input [input]="inputSchema" [form]="formGroup"> </hyr-form-input>
+	<ng-container *ngIf="visibilityField">
+		<div class="d-flex justify-content-between">
+			<ng-container *ngIf="inputSchema?.controlType !== 'checkbox'; else checkboxInput">
+				<label>
+					{{ inputSchema.label | translate
+					}}<span
+						*ngIf="inputSchema?.validation?.required"
+						[ngbTooltip]="'validation.is_required' | translate"
+						class="text-danger fs-13"
+						>*</span
+					>
+				</label>
 				<div [ngbTooltip]="'man_power_plan.is_visible_on_job_seeker_side_v1' | translate">
-					<hyr-form-input
-						*ngIf="visibilityField"
-						[input]="visibilityField"
-						[form]="formGroup"
-					></hyr-form-input>
+					<hyr-form-input [input]="visibilityField" [form]="formGroup"></hyr-form-input>
 				</div>
-			</div>
-		</ng-template>
-	</div>
+			</ng-container>
+			<ng-template #checkboxInput>
+				<div
+					class="d-flex justify-content-between"
+					[ngClass]="field?.configs?.isBlock ? field?.classes || '' : 'w-100'"
+				>
+					<hyr-form-input [input]="inputSchema" [form]="formGroup"> </hyr-form-input>
+					<div [ngbTooltip]="'man_power_plan.is_visible_on_job_seeker_side_v1' | translate">
+						<hyr-form-input [input]="visibilityField" [form]="formGroup"></hyr-form-input>
+					</div>
+				</div>
+			</ng-template>
+		</div>
+	</ng-container>
 
 	<ng-container *ngIf="inputSchema?.controlType !== 'checkbox'">
 		<hyr-form-input

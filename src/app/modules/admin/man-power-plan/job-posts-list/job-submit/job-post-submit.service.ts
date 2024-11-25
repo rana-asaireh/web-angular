@@ -127,6 +127,7 @@ export class JobPostSubmitService {
 		selectedInviewsData?: SelectedInviewsData,
 	): JobPost {
 		const {
+			title,
 			id,
 			suggested,
 			job_code,
@@ -213,7 +214,7 @@ export class JobPostSubmitService {
 			org_structure_units: orgStructureLevels
 				? (Object.values(orgStructureLevels).filter(value => value) as string[])
 				: [],
-			title: formData.title,
+			title,
 			org_structure: orgStructure,
 			recruiters: recruiters || [],
 			approvers: levelsApprovers?.length ? levelsApprovers : undefined,
@@ -322,13 +323,15 @@ export class JobPostSubmitService {
 			sector: !!criteriaSector,
 			functional_area: !!criteriaFunctionArea,
 		};
-		const nominatedCandidates = (nominated_candidates || []).map((candidate: NominatedCandidate) => ({
-			first_name: candidate.first_name,
-			last_name: candidate.last_name,
-			phone_number: candidate.phone_number,
-			email: candidate.email,
-			...(isNotNullable(candidate.cv) && { cv: candidate.cv }),
-		}));
+		const nominatedCandidates = (nominated_candidates || []).map(
+			({ first_name, last_name, phone_number, email, cv }: NominatedCandidate) => ({
+				first_name,
+				last_name,
+				phone_number,
+				email,
+				...(isNotNullable(cv) && { cv }),
+			}),
+		);
 		return {
 			id,
 			suggested,

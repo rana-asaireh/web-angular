@@ -266,7 +266,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			label: 'man_power_plan.visibility',
 			value: false,
 			config: {
-				labelClasses: 'mx-0 ',
 				hideTopLabel: true,
 				isSwitch: true,
 				switchSize: 'sm',
@@ -277,7 +276,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			label: 'man_power_plan.visibility',
 			value: false,
 			config: {
-				labelClasses: 'mx-0 ',
 				hideTopLabel: true,
 				isSwitch: true,
 				switchSize: 'sm',
@@ -288,7 +286,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			label: 'man_power_plan.visibility',
 			value: false,
 			config: {
-				labelClasses: 'mx-0 ',
 				hideTopLabel: true,
 				isSwitch: true,
 				switchSize: 'sm',
@@ -299,7 +296,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			label: 'man_power_plan.visibility',
 			value: false,
 			config: {
-				labelClasses: 'mx-0 ',
 				hideTopLabel: true,
 				isSwitch: true,
 				switchSize: 'sm',
@@ -310,7 +306,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			label: 'man_power_plan.visibility',
 			value: true,
 			config: {
-				labelClasses: 'mx-0 ',
 				hideTopLabel: true,
 				isSwitch: true,
 				switchSize: 'sm',
@@ -321,7 +316,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			label: 'man_power_plan.visibility',
 			value: true,
 			config: {
-				labelClasses: 'mx-0 ',
 				hideTopLabel: true,
 				isSwitch: true,
 				switchSize: 'sm',
@@ -332,7 +326,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			label: 'man_power_plan.visibility',
 			value: true,
 			config: {
-				labelClasses: 'mx-0 ',
 				hideTopLabel: true,
 				isSwitch: true,
 				switchSize: 'sm',
@@ -343,7 +336,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			label: 'man_power_plan.visibility',
 			value: true,
 			config: {
-				labelClasses: 'mx-0 ',
 				hideTopLabel: true,
 				isSwitch: true,
 				switchSize: 'sm',
@@ -354,7 +346,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			label: 'man_power_plan.visibility',
 			value: true,
 			config: {
-				labelClasses: 'mx-0 ',
 				hideTopLabel: true,
 				isSwitch: true,
 				switchSize: 'sm',
@@ -365,7 +356,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			label: 'man_power_plan.visibility',
 			value: true,
 			config: {
-				labelClasses: 'mx-0 ',
 				hideTopLabel: true,
 				isSwitch: true,
 				switchSize: 'sm',
@@ -716,7 +706,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 						min: generateDateObject(new Date()),
 					},
 				},
-				{ classes: 'col-md-5 mt-2 col-xxl-3', key: 'immediately' },
+				{ classes: 'col-md-5 col-xxl-3 mt-2', key: 'immediately' },
 			],
 			disabled: false,
 		},
@@ -891,7 +881,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			key: 'jobQuestionsGroups',
 			label: 'job_question_groups',
 			placeHolder: 'select',
-			classes: 'col-md-6 col-xl-4 col-xxl-3 mb-3',
+			classes: 'col-md-6 mb-3',
 			options: [],
 			dropDownSearch: ($event: any) => {
 				this.loadJobQuestionGroups($event.data.term);
