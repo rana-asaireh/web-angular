@@ -12,6 +12,16 @@
 		[block]="true"
 	></hyr-button>
 	<hyr-button
+		type="btn-primary"
+		size="btn-lg"
+		class="col-12 col-lg-auto"
+		[block]="true"
+		*ngIf="canShowBulkFeedBack"
+		icon="ri-edit-box-line"
+		label="talent_acquisition.bulk_feedback"
+		(clicked)="showModal(bulkFeedbackModal, 'md')"
+	></hyr-button>
+	<hyr-button
 		type="btn-outline-dark-border-primary-icon"
 		size="btn-lg"
 		class="col-12 col-lg-auto"

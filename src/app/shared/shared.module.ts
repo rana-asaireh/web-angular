@@ -172,6 +172,8 @@ import { RemainingTimePipe } from './pipes/remaining-time.pipe';
 import { ApprovalStatusComponent } from './components/hyr-ui/components/approval-status/approval-status.component';
 import { UsersDelegationsOptionsListComponent } from '@v2/delegation/components/users-delegations-options-list/users-delegations-options-list.component';
 import { InputColorComponent } from '../modules/admin/settings/theme/input-color/input-color.component';
+import { ExportableFieldsComponent } from './components/exportable-fields/exportable-fields.component';
+import { ExportApplicationModalFormComponent } from './components/generate-report-modal-form/export-application-modal-form.component';
 
 const components = [
 	LazyLoadingTemplateComponent,
@@ -333,6 +335,8 @@ const components = [
 	ApprovalStatusComponent,
 	UsersDelegationsOptionsListComponent,
 	InputColorComponent,
+	ExportApplicationModalFormComponent,
+	ExportableFieldsComponent,
 ];
 
 @NgModule({

@@ -1,0 +1,20 @@
+<hyr-modal-wrapper
+	(closeButtonClicked)="activeModal.dismiss()"
+	[submitButtonIsDisabled]="isLoading || !exportableList?.length"
+	[modalSchema]="modalWrapper"
+	(submitClicked)="submitModal()"
+>
+	<ng-template #itemTemplate>
+		<div class="d-flex flex-column gap-3">
+			<hyr-dynamic-input-painter
+				[inputData]="companyDropdown"
+				[formGroup]="formGroup"
+			></hyr-dynamic-input-painter>
+			<hyr-exportable-fields
+				*ngIf="exportableList"
+				[exportableFieldsFormGroup]="formGroup"
+				[exportableList]="exportableList"
+			></hyr-exportable-fields>
+		</div>
+	</ng-template>
+</hyr-modal-wrapper>
