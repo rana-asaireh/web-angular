@@ -261,7 +261,7 @@
         "hide_my_jobs_from_candidate_side": "Hide My Jobs From Candidate Side",
         "session_timeout_controls": "Session Auto Logout",
         "token_expired_time_in_minutes": "Token Expired Time in Minutes",
-        "outlook_provider_url_v1": "Outlook provider URL",
+        "outlook_provider_url_v2": "Outlook provider URL",
         "company_url_allow_list": "Company url allow list",
         "calculate_years_of_experience_automatically": "Calculate years of experience automatically",
         "job_customization": "Job Customization",
