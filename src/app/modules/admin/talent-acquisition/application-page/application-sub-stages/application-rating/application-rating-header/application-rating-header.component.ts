@@ -12,7 +12,6 @@ export class ApplicationRatingHeaderComponent implements OnChanges {
 	ratings = [0, 0, 0, 0, 0];
 	ratio = [0, 0, 0, 0, 0];
 
-	constructor() {}
 	ngOnChanges(): void {
 		if (this.profileFields?.ratings?.length) {
 			this.fillRatingBars();

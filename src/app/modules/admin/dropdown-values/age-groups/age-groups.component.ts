@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { apiPaths } from '@shared/api-paths';
 
 @Component({
@@ -6,10 +6,6 @@ import { apiPaths } from '@shared/api-paths';
 	templateUrl: './age-groups.component.html',
 	styleUrls: ['./age-groups.component.scss'],
 })
-export class AgeGroupsComponent implements OnInit {
+export class AgeGroupsComponent {
 	apiPathsObject = apiPaths.admin.dropdownValues.ageGroups;
-
-	constructor() {}
-
-	ngOnInit(): void {}
 }

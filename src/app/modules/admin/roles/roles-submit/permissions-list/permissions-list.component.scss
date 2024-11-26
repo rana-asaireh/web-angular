@@ -13,10 +13,6 @@
 }
 
 .icon-container {
-	min-width: 40px;
-	min-height: 40px;
-	> icon {
-		width: inherit;
-		height: inherit;
-	}
+	width: 40px;
+	height: 40px;
 }

@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { AlertTemplate } from '@shared/models/templates';
 import { LogoTheme } from '@shared/models/web-site-settings.model';
 
@@ -7,7 +7,7 @@ import { LogoTheme } from '@shared/models/web-site-settings.model';
 	templateUrl: './email-template-preview.component.html',
 	styleUrls: ['./email-template-preview.component.scss'],
 })
-export class EmailTemplatePreviewComponent implements OnInit {
+export class EmailTemplatePreviewComponent {
 	@Output() exitPreviewClicked = new EventEmitter<any>();
 	@Input() selectedLanguage!: string;
 	@Input() logo!: LogoTheme;
@@ -19,10 +19,6 @@ export class EmailTemplatePreviewComponent implements OnInit {
 		email_variables: [],
 		translations: {},
 	};
-
-	constructor() {}
-
-	ngOnInit(): void {}
 
 	exitPreview(): void {
 		this.exitPreviewClicked.emit();

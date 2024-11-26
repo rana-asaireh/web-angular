@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
 import { Dependency, DynamicInput, Option } from '@shared/models/dynamic-input.model';
 import { FormArray, FormGroup } from '@angular/forms';
 import { TranslateService } from '@ngx-translate/core';
@@ -15,7 +15,7 @@ import {
 	templateUrl: './input-dependency-form.component.html',
 	styleUrls: ['./input-dependency-form.component.scss'],
 })
-export class InputDependencyFormComponent implements OnInit, OnChanges {
+export class InputDependencyFormComponent implements OnChanges {
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() inputValues: FormArray = new FormArray([]);
 	@Input() selectedDropDownValue: DROPDOWN_VALUES | string | undefined;
@@ -53,8 +53,6 @@ export class InputDependencyFormComponent implements OnInit, OnChanges {
 	}
 
 	constructor(private translate: TranslateService) {}
-
-	ngOnInit(): void {}
 
 	ngOnChanges(): void {
 		// TODO reflect new options to options list

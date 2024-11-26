@@ -15,5 +15,4 @@ export class CardsWithPercentagesComponent {
 	}[];
 	@Input() currentLang = LANGUAGE.EN;
 	STAGE_ORDER = STAGE_ORDER;
-	constructor() {}
 }

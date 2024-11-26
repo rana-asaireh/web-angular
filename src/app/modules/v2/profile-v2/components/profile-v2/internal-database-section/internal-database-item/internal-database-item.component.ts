@@ -14,8 +14,6 @@ export class InternalDatabaseItemComponent implements OnInit {
 	isNumber = false;
 	NUMBER_ROUND_2_DIGITS = NUMBER_ROUND_2_DIGITS;
 
-	constructor() {}
-
 	ngOnInit(): void {
 		this.itemExists = this.item !== '' && this.item !== null && this.item !== undefined;
 		this.isNumber = !isNaN(Number(this.item));

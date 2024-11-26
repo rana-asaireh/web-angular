@@ -77,7 +77,10 @@ export class ErrorsInterceptor implements HttpInterceptor {
 				].includes(error?.error?.message);
 				if (error?.error?.message === 'login.needed') {
 					suppressErrors = true;
-					this.localStorageService.setSessionStorageItem('routeToRedirect', window.location.pathname);
+					this.localStorageService.setSessionStorageItem(
+						'routeToRedirect',
+						`${window.location.pathname}${window.location.search}`,
+					);
 				}
 				// to handle when user session is interrupted or expired system
 				if (

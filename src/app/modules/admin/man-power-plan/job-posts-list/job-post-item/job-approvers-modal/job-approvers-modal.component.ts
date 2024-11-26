@@ -15,6 +15,4 @@ export class JobApproversModalComponent {
 		title: 'job_seeker.requisition_status',
 		isSubmitButtonShown: false,
 	};
-
-	constructor() {}
 }

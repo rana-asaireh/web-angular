@@ -34,6 +34,7 @@ export class SharedFiltersComponent implements OnInit, OnChanges {
 	@Input() disableReset = false;
 	@Input() extraFilters: DynamicInput[] = [];
 	@Input() functionProvided = false;
+	@Input() showClearIcon = false;
 	// for cities search bar because search bar used twice in countries and cities page
 	@Input() shouldReflectOnUrl = true;
 	@Output() filterChange = new EventEmitter();
@@ -86,9 +87,8 @@ export class SharedFiltersComponent implements OnInit, OnChanges {
 	ngOnInit(): void {
 		if (!this.functionProvided) {
 			this.route.queryParams.subscribe(param => {
-				this.filterInput.value = this.filterKey
-					? this.formData[this.filterKey] || FilterStatusOptions.ACTIVE
-					: param?.filter || FilterStatusOptions.ACTIVE;
+				this.filterInput.value =
+					(this.filterKey ? this.formData[this.filterKey] : param?.filter) || this.filter;
 				this.rangeFrom.value = param?.rangeFrom || '';
 				this.rangeTo.value = param?.rangeTo || '';
 				this.filterInput = { ...this.filterInput };
@@ -128,7 +128,7 @@ export class SharedFiltersComponent implements OnInit, OnChanges {
 			label: 'Search',
 			config: {
 				hideTopLabel: true,
-				canClearAll: false,
+				canClearAll: this.showClearIcon,
 			},
 			options:
 				this.filterOptions && this.filterOptions.length ? this.filterOptions : this.SEARCH_BAR_FILTER_OPTIONS,

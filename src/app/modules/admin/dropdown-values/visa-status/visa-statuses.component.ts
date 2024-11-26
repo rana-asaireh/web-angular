@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { apiPaths } from '@shared/api-paths';
 
 @Component({
@@ -6,8 +6,6 @@ import { apiPaths } from '@shared/api-paths';
 	templateUrl: './visa-statuses.component.html',
 	styleUrls: ['./visa-statuses.component.scss'],
 })
-export class VisaStatusesComponent implements OnInit {
+export class VisaStatusesComponent {
 	apiPathsObject = apiPaths.admin.dropdownValues.visaStatuses;
-	constructor() {}
-	ngOnInit(): void {}
 }

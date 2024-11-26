@@ -31,7 +31,6 @@ export class ExportableTableComponent implements OnChanges {
 	currentlyDraggedIndex = -1;
 	type!: string;
 
-	constructor() {}
 	ngOnChanges(): void {
 		if (this.list) {
 			this.loadFields();

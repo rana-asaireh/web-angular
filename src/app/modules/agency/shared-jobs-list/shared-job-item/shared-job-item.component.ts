@@ -63,6 +63,7 @@ export class SharedJobItemComponent implements OnInit {
 				},
 			},
 		});
+
 		this.formGroup = this.inputsGeneratorService.generateFormGroup([this.bulkCvs]);
 
 		this.isAdmin = this.currentUserService.getUserType() === USER_TYPES.ADMIN;
@@ -73,6 +74,7 @@ export class SharedJobItemComponent implements OnInit {
 		this.agenciesService
 			.openApplyToJobModal({ jobId: this.sharedJob?.job_post?._id, isAdmin: this.isAdmin })
 			.then(() => {
+				this.agenciesService.statisticsSubject.next();
 				this.cvAdded.emit();
 			});
 	}

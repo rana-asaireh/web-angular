@@ -27,6 +27,8 @@ export class PermissionsListComponent implements OnInit {
 	active = 0;
 	forms: any = {};
 	permissionsControls: any[] = [];
+	categoriesListIcons: string[] = [];
+
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		private fb: FormBuilder,
@@ -92,15 +94,16 @@ export class PermissionsListComponent implements OnInit {
 					config: {
 						hideTopLabel: true,
 						isCard: true,
+						isWithTextTruncate: true,
 					},
 				});
 			});
 		});
 	}
-
 	// setup categories checkboxes
 	setupCategoriesInputs(result: any): void {
 		this.categoriesList = result?.map((item: any) => {
+			this.categoriesListIcons.push(item.icon);
 			return new Checkbox({
 				key: item.key,
 				label: `settings.roles.${item.label}`,

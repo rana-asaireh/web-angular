@@ -1,5 +1,7 @@
 {
     "talent_acquisition": {
+        "profile_accept_reason" : "نقلت تلقائيا لقبول مدير التوظيف الملف الشخصي.",
+        "profile_reject_reason" : "نقلت تلقائيا لرفض مدير التوظيف الملف الشخصي.",
         "bulk_invite_candidate_success_message" : "تم دعوة المرشح (المرشحين) بنجاح, هذا الاجراء سيحتاج بعض الوقت.",
         "bulk_shortlist_candidate_success_message" : "تم اختيار المرشح (المرشحين) بنجاح, هذا الاجراء سيحتاج بعض الوقت.",
         "send_invite_to_selected" :"إرسال دعوة للمرشحين المختارين",
@@ -81,6 +83,9 @@
         "this_job_was_accepted_by": "تم الموافقة على هذه الوظيفة من قبل {{by}}",
         "this_job_was_rejected_by": "تم رفض هذه الوظيفة من قبل {{by}}",
         "offer_has_been_canceled": "تم الغاء العرض",
+        "this_profile_was_accepted_by": "تم قبول الملف الشخصي من قبل {{by}}",
+        "this_profile_was_rejected_by": "تم رفض الملف الشخصي من قبل {{by}}",
+        "profile_action_has_been_canceled": "تم الغاء طلب الموافقة على الملف الشخصي",
         "interview_has_been_canceled": "تم إلغاء المقابلة",
         "interview_invitation": "دعوة للمقابلة",
         "interview_has_been_rescheduled": "تم إعادة جدولة المقابلة",
@@ -658,6 +663,8 @@
         "stage_name_generated_offer_date":  "تاريخ إنشاء {{stageName}}",
         "interview_shared_with_approvers": "تم مشاركة المقابلة بنجاح!",
         "your_feedback_already_submitted": "شكرا لتقديم ردك",
+        "candidate_accepted_offer_message":"شكرًا لك على القرار الذي اتخذته للانضمام إلينا، سيتواصل معك فريق التوظيف لدينا لاتخاذ المزيد من الإجراءات",
+        "candidate_rejected_offer_message":"نأسف لسماع أنك قررت رفض العرض",
         "you_cant_submit_feedback_now": "لا يمكنك الرد الان",
         "approved_by": "تمت الموافقة من",
         "can_approve": "يستطيع الموافقة",

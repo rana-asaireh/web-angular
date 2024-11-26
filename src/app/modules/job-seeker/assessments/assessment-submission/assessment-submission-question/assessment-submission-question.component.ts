@@ -15,8 +15,6 @@ export class AssessmentSubmissionQuestionComponent implements OnChanges {
 	@Output() timerEnd = new EventEmitter<void>();
 	optionsInput?: DynamicInput;
 
-	constructor() {}
-
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes?.question?.currentValue?._id && this.question?.question?.input_definition) {
 			this.optionsInput = {

@@ -5,8 +5,6 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 	providedIn: 'root',
 })
 export class MicrosoftService {
-	constructor() {}
-
 	redirectToLogin(websiteSettings: WebsiteSettings): void {
 		window.location.href = `https://login.microsoftonline.com/common/oauth2/v2.0/authorize?client_id=${
 			websiteSettings.microsoft_settings.required_fields?.client_id

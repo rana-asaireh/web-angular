@@ -892,12 +892,17 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	}
 
 	sendMsRequest({ formValue }: { formValue: any }): void {
-		this.interviewService.sendMsRequest(this.websiteSettings).subscribe(response => {
-			if (response) {
-				formValue.access_token = response.accessToken;
-				this.submitInviteInterview(formValue);
-			}
-		});
+		this.interviewService.sendMsRequest(this.websiteSettings).subscribe(
+			response => {
+				if (response) {
+					formValue.access_token = response.accessToken;
+					this.submitInviteInterview(formValue);
+				}
+			},
+			() => {
+				this.inviteBtnDisabled = false;
+			},
+		);
 	}
 
 	sendZoomRequest({ formValue }: { formValue: any }): void {
@@ -1003,12 +1008,11 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 							classname: 'bg-success text-light',
 						},
 					);
-					this.refreshApplicant.emit();
-					this.interviewActionFromEditMode = false;
 					this.loadActiveInterviewAndEvaluationResults(
 						this.application._id,
 						this.application.current_stage.stage._id,
 					);
+					this.interviewActionFromEditMode = false;
 					this.inviteBtnDisabled = false;
 				},
 				() => (this.inviteBtnDisabled = false),

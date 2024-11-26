@@ -14,17 +14,23 @@ import {
 	RegistrationFormStep,
 } from '@shared/models/registration-form.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class DownloadProfileService {
+	isShowResidencyIdEnabled = false;
+
 	constructor(
 		private http: HttpClient,
 		private translate: TranslateService,
 		private themeService: ThemeService,
 		private authService: AuthService,
-	) {}
+		private websiteSettingsService: WebsiteSettingsService,
+	) {
+		this.isShowResidencyIdEnabled = this.websiteSettingsService.getWebsiteSettings().show_residency_id;
+	}
 
 	getLanguages(jobSeeker: JobSeeker): string {
 		const currentLang = this.translate.currentLang.toUpperCase();
@@ -208,7 +214,7 @@ export class DownloadProfileService {
 		}
 		const translate = this.translate;
 		const currentLang = this.translate.currentLang.toUpperCase();
-		const comma = this.translate.instant('others.comma_v3');
+		const comma = this.translate.instant('others.comma_v4');
 
 		return Object.keys(jobSeeker?.custom_fields || {})
 			?.map((fieldKey: any) => {
@@ -465,7 +471,9 @@ export class DownloadProfileService {
                             <label>${this.translate.instant('job_seeker.home_address')}</label>
                             <p>${jobSeeker.home_address}</p>
                         </div>
-                        <div class="section-item ${jobSeeker.residency_id ? '' : 'd-none'}">
+                        <div class="section-item ${
+							this.isShowResidencyIdEnabled && jobSeeker.residency_id ? '' : 'd-none'
+						}">
                             <label>${this.translate.instant('job_seeker.residency_id')}</label>
                             <p>${jobSeeker.residency_id}</p>
                         </div>
