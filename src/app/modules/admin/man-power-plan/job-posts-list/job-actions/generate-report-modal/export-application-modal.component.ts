@@ -1,9 +1,8 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
+import { FormBuilder, FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
-import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { TalentAcquisitionService } from '../../../../talent-acquisition/services/talent-acquisition.service';
 import { ExportableFieldsType } from '@shared/models/job-post.model';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
@@ -78,6 +77,7 @@ export class ExportApplicationModalComponent implements OnInit {
 	generatePayload(): { selected_fields: { [key: string]: string }[] } {
 		const payload: { [key: string]: string }[] = [];
 		(Object.values(this.formGroup.value) as { [key: string]: boolean }[]).forEach(field => {
+			console.log(field);
 			Object.entries(field).forEach(([key, value]) => {
 				if (value) {
 					payload.push({ key });
@@ -89,19 +89,5 @@ export class ExportApplicationModalComponent implements OnInit {
 
 	getFormGroup({ formGroupKey }: { formGroupKey: string }): FormGroup {
 		return this.formGroup.get(formGroupKey) as FormGroup;
-	}
-
-	selectAllUpdated({
-		$event,
-		formGroupKey,
-		formGroupName,
-	}: {
-		$event: { event: { control: FormControl; input: Checkbox; targetValue: string }; input: DynamicInput };
-		formGroupKey: string;
-		formGroupName: string;
-	}): void {
-		this.exportableList?.[formGroupKey]?.forEach((field: { label: string; key: string }) => {
-			this?.[formGroupName]?.patchValue({ [field.key]: $event.event.control.value });
-		});
 	}
 }

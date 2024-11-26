@@ -13,7 +13,6 @@
 				*ngIf="exportableList?.exportable_fields?.length"
 				[exportableFieldsFormGroup]="exportableFieldsFormGroup"
 				[exportableList]="exportableList?.exportable_fields"
-				(selectAllUpdated)="selectAllUpdated({$event,formGroupName:FORM_GROUPS_TYPES.EXPORTABLE_FIELDS_FORM_GROUP.CAMEL_CASE,formGroupKey:FORM_GROUPS_TYPES.EXPORTABLE_FIELDS_FORM_GROUP.SNAKE_CASE})"
 			></hyr-exportable-fields>
 			<hr
 				class="w-100 application-separator-modal"
@@ -26,7 +25,6 @@
 				exportableFieldsTitle="man_power_plan.form_builder_exportable_fields"
 				[exportableFieldsFormGroup]="checkListExportableFieldsFormGroup"
 				[exportableList]="exportableList?.check_list_exportable_fields"
-				(selectAllUpdated)="selectAllUpdated({$event,formGroupName:FORM_GROUPS_TYPES.CHECK_LIST_EXPORTABLE_FIELDS_FORM_GROUP.CAMEL_CASE,formGroupKey:FORM_GROUPS_TYPES.CHECK_LIST_EXPORTABLE_FIELDS_FORM_GROUP.SNAKE_CASE})"
 			></hyr-exportable-fields>
 		</div>
 

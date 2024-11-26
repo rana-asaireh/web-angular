@@ -543,6 +543,7 @@ export const apiPaths = {
 			acceptApplicant: `${environment.apiPath}/job-applications/{id}/accept`,
 			rejectApplicant: `${environment.apiPath}/job-applications/{id}/reject`,
 			sharedJobApplications: environment.apiPath + '/job-applications/current-user/shared',
+			shareWithClient: `${environment.apiPath}/job-applications/share-with-client/`,
 			checklistWithDocumentAction: environment.apiPath + '/job-applications/{id}/stage-action',
 			findApplicationDocuments: `${environment.apiPath}/job-applications/{id}/documents`,
 			downloadApplicationDocuments: `${environment.apiPath}/job-applications/{id}/documents/download`,

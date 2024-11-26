@@ -14,6 +14,7 @@ import { APPLICATION_STAGES } from '@shared/constants/stages';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { ShareWithClientModalComponent } from '@v2/company/_lib/components/share-with-client-modal/share-with-client-modal.component';
+import { CompanyService } from '@v2/company/_lib/services/company.service';
 
 @Component({
 	selector: 'hyr-applicants-top-bar',
@@ -21,14 +22,6 @@ import { ShareWithClientModalComponent } from '@v2/company/_lib/components/share
 	styleUrls: ['./applicants-top-bar.component.scss'],
 })
 export class ApplicantsTopBarComponent implements OnInit, OnChanges {
-	constructor(
-		public modalService: NgbModal,
-		private translate: TranslateService,
-		private currentUserService: CurrentUserService,
-		private route: ActivatedRoute,
-		private filtersV2Service: FiltersV2Service,
-		private router: Router,
-	) {}
 	@Input() selectedApplicantsIds: string[] = [];
 	@Input() jobId = '';
 	@Input() stagesList: Stage[] = [];
@@ -56,6 +49,7 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 	@Input() isLoading = false;
 	@Input() buttonsToShow: 'besideBackButton' | 'topBarButtons' | 'besideSearchAndFilter' | '' = '';
 	@Output() bulkFeedbackSubmitted = new EventEmitter<any>();
+	@Output() shareWithClientSubmitted = new EventEmitter();
 	@Output() cvUploaded = new EventEmitter<any>();
 	@Output() sortApplicantsClicked = new EventEmitter<any>();
 	@Output() questionnaireFilterSubmitted = new EventEmitter<any>();
@@ -106,6 +100,16 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 	isSuperAdmin = false;
 	isSiteEmployer = false;
 	questionnairesFilters?: JobQuestionsFilterResult[];
+
+	constructor(
+		public modalService: NgbModal,
+		private translate: TranslateService,
+		private currentUserService: CurrentUserService,
+		private route: ActivatedRoute,
+		private filtersV2Service: FiltersV2Service,
+		private router: Router,
+		public companyService: CompanyService,
+	) {}
 
 	ngOnInit(): void {
 		this.initRoles();
@@ -194,6 +198,12 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 			this.actionPerformed.emit();
 		}
 		this.modalService.dismissAll();
+	}
+
+	openShareWithClientModal(): void {
+		this.companyService.openShareWithClientModal({ jobPostId: this.jobId }).result.then(data => {
+			this.shareWithClientSubmitted.emit(data);
+		});
 	}
 
 	initRoles(): void {

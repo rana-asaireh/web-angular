@@ -5,7 +5,7 @@ import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import {
 	BULK_SHORTLIST_PAGES_TYPE,
-	BulkShortlistBodyModel,
+	BulkBodyModel,
 	InterviewSlot,
 	InterviewSlots,
 	JobSeeker,
@@ -951,7 +951,7 @@ export class TalentAcquisitionService {
 		allPagesSelected,
 		search_query,
 		type,
-	}: BulkShortlistBodyModel): void {
+	}: BulkBodyModel): void {
 		const modalReference = this.modalService.open(
 			canApplyCandidatesToJob ? ApplyToJobModalComponent : InviteCandidateToJobModalComponent,
 		);
@@ -991,7 +991,7 @@ export class TalentAcquisitionService {
 		allPagesSelected,
 		type,
 		search_query,
-	}: BulkShortlistBodyModel): Observable<{}> {
+	}: BulkBodyModel): Observable<{}> {
 		return this.http.post(
 			`${apiPaths.admin.talentAcquisition.bulkInviteCandidatesToApply.replace(
 				'{jobPostId}',
@@ -1012,7 +1012,7 @@ export class TalentAcquisitionService {
 		selectedApplicantsIds,
 		type,
 		search_query,
-	}: BulkShortlistBodyModel): Observable<{}> {
+	}: BulkBodyModel): Observable<{}> {
 		return this.http.post(apiPaths.admin.talentAcquisition.bulkShortlistCandidates, {
 			job_post: selectedJobId,
 			selected_items: selectedApplicantsIds,

@@ -25,10 +25,17 @@ export class ExportableFieldsComponent {
 	};
 	isLoading = false;
 
-	updateSelectALL($event: {
+	updateSelectALL({
+		event,
+	}: {
 		event: { control: FormControl; input: Checkbox; targetValue: string };
 		input: DynamicInput;
 	}): void {
-		this.selectAllUpdated.emit($event);
+		const valueOfSelectAll = event.control.value;
+		const formValue: { [key: string]: boolean } = {};
+		Object.keys(this.exportableFieldsFormGroup.controls).forEach(key => {
+			formValue[key] = valueOfSelectAll;
+		});
+		this.exportableFieldsFormGroup.patchValue(formValue);
 	}
 }

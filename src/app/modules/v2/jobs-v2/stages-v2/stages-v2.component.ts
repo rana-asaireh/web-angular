@@ -38,6 +38,7 @@ import { scrollTo } from '@shared/utilities/scroll-to';
 import { isNotNullable } from '@shared/utilities/object';
 import { BulkFeedbackService } from '@shared/services/bullk-feedback/bulk-feedback.service';
 import { Subscription } from 'rxjs';
+import { CompanyService } from '@v2/company/_lib/services/company.service';
 @Component({
 	selector: 'hyr-stages-v2',
 	templateUrl: './stages-v2.component.html',
@@ -153,6 +154,7 @@ export class StagesV2Component implements OnInit, OnDestroy {
 		public filtersV2Service: FiltersV2Service,
 		private interviewService: InterviewService,
 		private bulkFeedbackService: BulkFeedbackService,
+		private companyService: CompanyService,
 	) {}
 
 	ngOnInit(): void {
@@ -541,6 +543,15 @@ export class StagesV2Component implements OnInit, OnDestroy {
 			application.selected = selected;
 		});
 		this.hasAtleastOneApplicantSelected = this.checkIfThereIsSelectedApplicants();
+	}
+
+	shareWithClientSubmitted(event: { company_id: string; selected_fields: string[] }): void {
+		this.companyService.shareWithClient({
+			...event,
+			selectedApplicantsIds: this.formatSelectedApplicantsIds(),
+			allPagesSelected: this.selectedAll,
+			search_query: this.searchQuery,
+		});
 	}
 
 	loadActiveInterviewAndEvaluationResults(applicationId: string, stageId: string): boolean {

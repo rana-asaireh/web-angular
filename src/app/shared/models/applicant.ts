@@ -375,8 +375,10 @@ export type sharedApplicant = Omit<Applicant, 'current_stage' | 'shared_status'>
 	shared_status: Omit<SharedStatus, 'stage'> & { stage: Stage };
 };
 
-export interface BulkShortlistBodyModel {
+export interface BulkBodyModel {
 	currentJobId?: string;
+	company_id?: string;
+	selected_fields?: string[];
 	selectedJobId?: string;
 	canApplyCandidatesToJob?: boolean;
 	selectedApplicantsIds: string[];

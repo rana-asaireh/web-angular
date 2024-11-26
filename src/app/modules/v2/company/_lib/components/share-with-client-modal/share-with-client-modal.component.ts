@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { FormBuilder, FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { ExportableFieldsService } from '@shared/components/exportable-fields/exportable-fields.service';
 import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
@@ -15,14 +15,17 @@ import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisiti
 export class ShareWithClientModalComponent implements OnInit {
 	jobPostId = '';
 	exportableList?: { label: string; key: string }[];
-	formGroup = new FormGroup({});
+	formGroup = this.fb.group({ selected_fields: new FormGroup({}) });
 	isLoading = false;
 	companyDropdown: DynamicInput = {
 		key: 'company_id',
 		label: 'man_power_plan.select_client',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 		dropdown_values_key: DROPDOWN_VALUES.COMPANY,
-		dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+		dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
+		validations: {
+			exists: true,
+		},
 		options: [],
 	};
 	modalWrapper: ModalWrapper = {
@@ -33,11 +36,16 @@ export class ShareWithClientModalComponent implements OnInit {
 	constructor(
 		public activeModal: NgbActiveModal,
 		private talentAcquisition: TalentAcquisitionService,
+		private fb: FormBuilder,
 		private exportableFieldsService: ExportableFieldsService,
 	) {}
 
 	ngOnInit(): void {
 		this.loadExportableFields();
+	}
+
+	get SelectedFieldsFormGroup(): FormGroup {
+		return this.formGroup.controls.selected_fields as FormGroup;
 	}
 
 	loadExportableFields(): void {
@@ -54,11 +62,10 @@ export class ShareWithClientModalComponent implements OnInit {
 	}
 
 	preparePayloadForSubmittion(): { company_id: string; selected_fields: string[] } {
-		const { company_id } = this.formGroup.value;
-		delete this.formGroup.value?.company_id;
+		const { company_id, selected_fields } = this.formGroup.value;
 		const payload = {
 			company_id,
-			selected_fields: this.exportableFieldsService.formatSelectedFields({ formGroup: this.formGroup }),
+			selected_fields: this.exportableFieldsService.formatSelectedFields({ formValues: selected_fields }),
 		};
 		return payload;
 	}
