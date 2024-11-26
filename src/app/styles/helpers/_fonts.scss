@@ -1,6 +1,6 @@
 /* TODO: px to rem*/
 @for $i from 3 to 60 {
 	.fs-#{$i} {
-		font-size: $i + px !important;
+		font-size: calc((calc(#{$i} * calc(var(--font-size) / 16) * 1rem) / var(--font-size))) !important;
 	}
 }

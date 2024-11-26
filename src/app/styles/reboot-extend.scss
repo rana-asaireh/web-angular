@@ -3,6 +3,7 @@ html,
 body {
 	width: 100% !important;
 	height: 100%;
+	font-size: calc(var(--font-size) * 1px) !important;
 }
 
 .iti--allow-dropdown {
