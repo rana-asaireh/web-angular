@@ -12,7 +12,7 @@
 			[jobseekerId]="jobseekerId"
 			(fillFormManuallyClicked)="setIsFillManuallyTypeSelectedValue({ value: true })"
 			(populatingCvActionCompleted)="populatingCvActionCompleted($event)"
-			(setIsPopulatingCvValue)="isPopulatingCv = $event"
+			(setIsPopulatingCvValue)="setIsPopulatingCvValue({ value: $event })"
 		>
 		</hyr-fill-form-type-selection>
 	</div>

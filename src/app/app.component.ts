@@ -19,14 +19,6 @@ import { BrowsingService } from '@shared/services/browsing.service';
 })
 export class AppComponent implements OnInit {
 	websiteSettings!: WebsiteSettings;
-	// to handle when the user click on reload, close tab, close browser
-	@HostListener('window:beforeunload', ['$event'])
-	unloadNotification($event: { returnValue: boolean }): void {
-		if (this.browsingService.getIsHasUnsavedChanges()) {
-			$event.returnValue = true;
-		}
-	}
-
 	constructor(
 		public currentUserService: CurrentUserService,
 		private websiteSettingsService: WebsiteSettingsService,
@@ -48,6 +40,14 @@ export class AppComponent implements OnInit {
 		this.loadToolTipConfig();
 		this.loadSystemLanguages();
 		this.backButtonService.generatePreviousUrl();
+	}
+
+	// to handle when the user click on reload, close tab, close browser
+	@HostListener('window:beforeunload', ['$event'])
+	checkUnsavedChangesOnUnload($event: { returnValue: boolean }): void {
+		if (this.browsingService.getHasUnsavedChanges()) {
+			$event.returnValue = true;
+		}
 	}
 
 	readLanguageFromUrl(): void {

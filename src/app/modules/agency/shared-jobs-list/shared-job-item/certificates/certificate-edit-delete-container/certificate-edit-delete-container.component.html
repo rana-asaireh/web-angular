@@ -6,14 +6,14 @@
 					{{
 						certificate?.certificate
 							? ('agency.certificate_name' | translate: { name: certificate?.certificate })
-							: ('others.not_found' | translate)
+							: notFoundTranslation
 					}}
 				</h5>
 				<p class="m-0 text-color">
 					{{
 						certificate?.institute_name
 							? ('agency.institute_name' | translate: { name: certificate?.institute_name })
-							: ('others.not_found' | translate)
+							: notFoundTranslation
 					}}
 				</p>
 				<p class="m-0 text-color">
@@ -22,7 +22,7 @@
 						{{
 							certificate?.start_date
 								? (certificate?.start_date | localizedDate: 'd MMM, y')
-								: ('others.not_found' | translate)
+								: notFoundTranslation
 						}}</span
 					>
 				</p>

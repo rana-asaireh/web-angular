@@ -43,6 +43,7 @@ import { User } from '@shared/models/user.model';
 import { JobsV2Service } from '../jobs-v2.service';
 import { CanComponentDeactivate } from '@shared/guards/can-deactivate-guard.guard';
 import { BrowsingService } from '@shared/services/browsing.service';
+import { OrgStructure } from '@shared/models/org-structure';
 @Component({
 	selector: 'hyr-stages-v2',
 	templateUrl: './stages-v2.component.html',
@@ -141,9 +142,11 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 	APPLICANT_ACTIONS_KEYS = APPLICANT_ACTIONS_KEYS;
 	searchInputValue = '';
 	socketSubscription!: Subscription;
-	isShowQuestionnairesFilters = false;
-	isShowFillFormTypeSelection = false;
+	canShowQuestionnairesFilters = false;
+	canShowFillFormTypeSelection = false;
 	isPopulatingCv = false;
+	jobTitle = '';
+	jobOrgStructure?: OrgStructure;
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -187,9 +190,13 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 		this.isPopulatingCv = value;
 	}
 
+	setCanShowFillFormTypeSelectionValue({ value }: { value: boolean }): void {
+		this.canShowFillFormTypeSelection = value;
+	}
+
 	handleUploadingCandidateCv(): void {
 		if (this.websiteSettings.automatic_parsing_cv_enabled) {
-			this.isShowFillFormTypeSelection = true;
+			this.setCanShowFillFormTypeSelectionValue({ value: true });
 		} else {
 			this.openUploadingCandidateCvModal({});
 		}
@@ -206,9 +213,17 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 		});
 	}
 
+	prepareJobDisplayData(): void {
+		const { basic_details, translations } = this.jobDetails;
+		const { title, org_structure } = basic_details || {};
+		this.jobTitle = translations?.[this.lang]?.title || title;
+		this.jobOrgStructure = org_structure;
+	}
+
 	getJobDetails(jobId: string): void {
 		this.talentAcquisitionService.getJobPostById(jobId).subscribe((data: JobPost) => {
 			this.jobDetails = data;
+			this.prepareJobDisplayData();
 			this.setupStagesList(data.stages_clone);
 			this.getApplicantsList(
 				this.jobId,
@@ -381,7 +396,7 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 			this.isLoading = true;
 			this.talentAcquisitionService.uploadCandidateCV(candidateCvData).subscribe(
 				() => {
-					this.onUploadCandidateCVSuccessed();
+					this.onUploadCandidateCVSuccess();
 				},
 				() => {
 					this.isLoading = false;
@@ -391,14 +406,14 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 		}
 	}
 
-	onUploadCandidateCVSuccessed(): void {
+	onUploadCandidateCVSuccess(): void {
 		this.stagesList[0].applications_count++;
 		this.isLoading = false;
 		this.toastService.show(this.translateService.instant('talent_acquisition.new_job_seeker_has_been_created'), {
 			classname: 'bg-success text-light',
 		});
-		if (this.isShowFillFormTypeSelection) {
-			this.isShowFillFormTypeSelection = false;
+		if (this.canShowFillFormTypeSelection) {
+			this.setCanShowFillFormTypeSelectionValue({ value: false });
 		}
 		this.closeModal();
 		this.getJobDetails(this.jobId);
@@ -417,7 +432,7 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 		if (this.leftSideFilterFormValue) {
 			this.leftSideFilterFormValue.isOnLoad = false;
 		}
-		this.isShowQuestionnairesFilters = !!questionnairesFilters?.filter(
+		this.canShowQuestionnairesFilters = !!questionnairesFilters?.filter(
 			questionnaireFilter => questionnaireFilter?.filters?.length,
 		)?.length;
 	}

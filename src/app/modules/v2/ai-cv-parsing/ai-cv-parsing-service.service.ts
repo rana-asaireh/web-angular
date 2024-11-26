@@ -16,6 +16,7 @@ export class AiCvParsingService {
 	populatingCVMessageContentQueueSubject$ = new BehaviorSubject<{ [key in string]: QueueCvPopulatingMessageContent }>(
 		{},
 	);
+
 	constructor(private modalService: NgbModal, private http: HttpClient) {}
 
 	setPopulatingCVMessageContentQueue({
@@ -41,22 +42,22 @@ export class AiCvParsingService {
 	}
 
 	generateUploadCvModalInputSchema({ modalReference }: { modalReference: NgbModalRef }): void {
-		const stopLoading = () => {
-			modalReference.componentInstance.isLoading = false;
+		const setIsLoading = ({ value }: { value: boolean }) => {
+			modalReference.componentInstance.isLoading = value;
 		};
 
 		const uploadFailed = () => {
-			stopLoading();
+			setIsLoading({ value: false });
 		};
 
 		const fileUploaded = ({ fileKey }: { fileKey: string }) => {
 			this.uploadedCvFileKey = fileKey;
-			stopLoading();
+			setIsLoading({ value: false });
 		};
 
 		const uploadStarted = () => {
 			this.uploadedCvFileKey = '';
-			modalReference.componentInstance.isLoading = true;
+			setIsLoading({ value: true });
 		};
 
 		modalReference.componentInstance.inputs = [
@@ -95,27 +96,26 @@ export class AiCvParsingService {
 
 	submitPopulateCv({
 		fileKey,
-		jobPost,
+		jobPostId,
 		jobseekerId,
 	}: {
 		fileKey: string;
-		jobPost?: string;
+		jobPostId?: string;
 		jobseekerId?: string;
 	}): Observable<ApiResponse> {
 		return this.http.post<ApiResponse>(apiPaths.jobSeeker.populateCv, {
 			cv_trace_id: fileKey,
 			file_key: fileKey,
-			...(jobPost && { job_post: jobPost }),
+			...(jobPostId && { job_post: jobPostId }),
 			...(jobseekerId && { jobseeker_id: jobseekerId }),
 		});
 	}
 
-	opemCancelPopulatingCvModal({ body }: { body: string }): NgbModalRef {
+	openCancelPopulatingCvModal({ body }: { body: string }): NgbModalRef {
 		const modalReference = this.modalService.open(ModalComponent);
 		modalReference.componentInstance.header = 'job_seeker.cancel_cv_parsing';
 		modalReference.componentInstance.body = body;
 		modalReference.componentInstance.confirmationType = 'submit';
-		modalReference.componentInstance.type = MODAL_TYPES.CONFIRMATION;
 		return modalReference;
 	}
 

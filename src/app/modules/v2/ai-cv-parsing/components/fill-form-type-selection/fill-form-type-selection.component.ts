@@ -16,7 +16,7 @@ import { ThemeService } from 'src/app/modules/admin/settings/theme/theme.service
 export class FillFormTypeSelectionComponent implements OnInit, OnDestroy {
 	@Input() jobPostId = '';
 	@Input() jobseekerId = '';
-	@Input() isShowCancelButton = false;
+	@Input() canShowCancelButton = false;
 	@Output() fillFormManuallyClicked = new EventEmitter();
 	@Output() populatingCvActionCompleted = new EventEmitter();
 	@Output() cancelShowFillFormTypeSelectionClicked = new EventEmitter();
@@ -37,7 +37,7 @@ export class FillFormTypeSelectionComponent implements OnInit, OnDestroy {
 		{
 			key: this.fillFormTypeKeys.cvParsing,
 			icon: 'ri-user-2-fill',
-			label: 'upload_cv_&_Fill',
+			label: 'upload_cv_and_Fill',
 		},
 		{
 			key: this.fillFormTypeKeys.fillManually,
@@ -89,7 +89,7 @@ export class FillFormTypeSelectionComponent implements OnInit, OnDestroy {
 
 	setIsPopulatingCv({ value }: { value: boolean }): void {
 		this.isPopulatingCv = value;
-		this.browsingService.setIsHasUnsavedChanges({ value });
+		this.browsingService.setHasUnsavedChanges({ value });
 		this.setIsPopulatingCvValue.emit(value);
 	}
 
@@ -121,7 +121,7 @@ export class FillFormTypeSelectionComponent implements OnInit, OnDestroy {
 		this.aiCvParsingService
 			.submitPopulateCv({
 				fileKey: this.aiCvParsingService.uploadedCvFileKey,
-				jobPost: this.jobPostId,
+				jobPostId: this.jobPostId,
 				jobseekerId: this.jobseekerId,
 			})
 			.subscribe(() => {
@@ -140,7 +140,7 @@ export class FillFormTypeSelectionComponent implements OnInit, OnDestroy {
 
 	openCancelPopulatingCvModal(): void {
 		const body = this.translateService.instant('job_seeker.cancel_cv_parsing_message');
-		const modalReference = this.aiCvParsingService.opemCancelPopulatingCvModal({ body });
+		const modalReference = this.aiCvParsingService.openCancelPopulatingCvModal({ body });
 		modalReference.result.then(() => {
 			this.cancelPopulatingCvAction();
 		});
@@ -160,11 +160,15 @@ export class FillFormTypeSelectionComponent implements OnInit, OnDestroy {
 		this.populatingCvStatusSubjectSubscription.unsubscribe();
 	}
 
+	setIsCardHovered({ fillTypeKey, isHovered }: { fillTypeKey: string; isHovered: boolean }): void {
+		this.isFillRegistrationFormTypeCardHovered[fillTypeKey] = isHovered;
+	}
+
 	ngOnDestroy(): void {
 		if (this.isPopulatingCv) {
 			this.cancelPopulatingCvAction();
 		}
 		this.unsubscribePopulatingCvStatusSubjectSubscription();
-		this.browsingService.setIsHasUnsavedChanges({ value: false });
+		this.browsingService.setHasUnsavedChanges({ value: false });
 	}
 }

@@ -72,6 +72,10 @@ export class RegistrationFormComponent implements OnInit, CanComponentDeactivate
 		}
 	}
 
+	setIsPopulatingCvValue({ value }: { value: boolean }): void {
+		this.isPopulatingCv = value;
+	}
+
 	setIsFillManuallyTypeSelectedValue({ value }: { value: boolean }): void {
 		this.isFillManuallyTypeSelected = value;
 	}

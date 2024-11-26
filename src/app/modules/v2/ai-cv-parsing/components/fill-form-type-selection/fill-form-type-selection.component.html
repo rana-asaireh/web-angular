@@ -22,8 +22,8 @@
 							fillRegistrationFormTypeKey: fillRegistrationFormType.key
 						})
 					"
-					(mouseover)="isFillRegistrationFormTypeCardHovered[fillRegistrationFormType.key] = true"
-					(mouseleave)="isFillRegistrationFormTypeCardHovered[fillRegistrationFormType.key] = false"
+					(mouseover)="setIsCardHovered({ fillTypeKey: fillRegistrationFormType.key, isHovered: true })"
+					(mouseleave)="setIsCardHovered({ fillTypeKey: fillRegistrationFormType.key, isHovered: false })"
 				>
 					<ng-container *ngIf="fillRegistrationFormType.key === fillFormTypeKeys.cvParsing">
 						<svg width="62" height="62" viewBox="0 0 62 62" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -120,7 +120,7 @@
 			</ng-template>
 		</hyr-primary-card-wrapper>
 	</div>
-	<div class="d-flex justify-content-center mt-4" *ngIf="isShowCancelButton">
+	<div class="d-flex justify-content-center mt-4" *ngIf="canShowCancelButton">
 		<hyr-button label="others.cancel" type="btn-secondary" (clicked)="cancelShowFillFormTypeSelection()">
 		</hyr-button>
 	</div>
