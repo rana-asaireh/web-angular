@@ -4,10 +4,16 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
-import { INPUT_BUILDER_TYPES, WILD_SLIDER } from '@shared/constants/inputs';
-import { CULTURE_FITS, INVIEWS_LEVEL } from '@shared/constants/inviews';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { CULTURE_FITS, INVIEWS_LEVEL, INVIEWS_TRAITS_TYPES } from '@shared/constants/inviews';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
-import { BigFiveMapper, InviewsTargetedProfileGetModel, calculationResult } from '@shared/models/inviews.model';
+import {
+	InviewsTargetedProfileGetModel,
+	InviewsTargetedProfileItems,
+	InviewsType,
+	PostDescription,
+} from '@shared/models/inviews.model';
+import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
@@ -21,59 +27,38 @@ import { InviewsService } from '@v2/inviews/services/inviews.service';
 export class InviewsTargetedProfileComponent implements OnInit {
 	formGroup = new FormGroup({});
 	inviewsId = '';
+	keyReference = 0;
 	jobTitle: DynamicInput = {
 		key: 'name',
 		label: 'inviews.targeted_profile_name',
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 		validations: { exists: true },
 	};
-	taregetedProfiles: DynamicInput[] = [
-		{
-			key: 'agreeableness',
-			label: '',
-			type: WILD_SLIDER,
-			config: {
-				hideTopLabel: true,
-			},
-		},
-		{
-			key: 'conscientiousness',
-			label: '',
-			type: WILD_SLIDER,
-			config: {
-				hideTopLabel: true,
-			},
-		},
-		{
-			key: 'extroversion',
-			label: '',
-			type: WILD_SLIDER,
-			config: {
-				hideTopLabel: true,
-			},
-		},
-		{
-			key: 'neuroticism',
-			label: '',
-			type: WILD_SLIDER,
-			config: {
-				hideTopLabel: true,
-			},
-		},
-		{
-			key: 'openness',
-			label: '',
-			type: WILD_SLIDER,
-			config: {
-				hideTopLabel: true,
-			},
-		},
-	];
+	inviewsType: DynamicInput = {
+		key: 'target_profile_type',
+		label: 'inviews.inviews_type',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		validations: { exists: true },
+		options: [],
+	};
+	testPassPercentage: DynamicInput = {
+		key: 'test_pass_percentage',
+		label: 'inviews.test_pass_percentage',
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+		validations: { isFloat: true, isInteger: true, exists: true, min: 0, max: 100 },
+	};
+
 	CULTURE_FITS = CULTURE_FITS;
-	bigFive: BigFiveMapper | undefined;
-	calculation!: calculationResult;
+	PROFESSIONAL_INVIEWS_TYPE = INVIEWS_TRAITS_TYPES.PROFESSIONALS;
+	calculation!: { [key: string]: string | number | INVIEWS_LEVEL };
 	INVIEWS_LEVEL = INVIEWS_LEVEL;
-	inviewsLoaded = false;
+	inviewsTypes: InviewsType[] = [];
+	currentLanguage = '';
+	postDescriptions: PostDescription[] = [];
+	selectedInviewsType!: InviewsType;
+	withWeightInput = false;
+	withTestPassPercentageInput = false;
+
 	constructor(
 		public translateService: TranslateService,
 		public activeModal: NgbActiveModal,
@@ -84,50 +69,165 @@ export class InviewsTargetedProfileComponent implements OnInit {
 		private toastService: ToastService,
 		private translationService: TranslateService,
 		private router: Router,
+		private getFieldTranslation: getFieldTranslationPipe,
 	) {
 		this.inviewsId = this.activatedRoute.snapshot?.paramMap?.get('id') || '';
 	}
 
 	ngOnInit(): void {
-		this.loadWebsiteSettings();
+		this.currentLanguage = this.currentUserService.getCurrentLanguage();
+		this.loadInviewsTypes();
+	}
+
+	loadInviewsData(): void {
 		if (this.inviewsId) {
 			this.inviewsService
 				.getOneTargetedProfile({ inviewsJobId: this.inviewsId })
 				.subscribe((targetProfile: InviewsTargetedProfileGetModel) => {
-					this.formGroup.patchValue(targetProfile, { emitEvent: true });
+					this.loadDataFromSelectedInviewsType({
+						selectedInviewsTypeId: targetProfile.target_profile_type as string,
+						targetProfile,
+					});
 				});
 		}
 	}
 
-	loadWebsiteSettings(): void {
-		const websiteSettings = this.websiteSettingsService.getWebsiteSettings();
-		if (websiteSettings?.inviews_settings?.required_fields?.api_link) {
-			this.loadInviewsBigFiveMapping(websiteSettings.inviews_settings.required_fields.api_link);
+	patchFormValues({
+		name,
+		items,
+		target_profile_type,
+		test_pass_percentage = undefined,
+	}: InviewsTargetedProfileGetModel): void {
+		const itemObject: { [key: string]: number | undefined } = {};
+		Object.entries(items).forEach(item => {
+			itemObject[item[0]] = item[1].value;
+			itemObject[item[0] + 'Weight'] = item[1]?.weight;
+		});
+
+		this.formGroup.patchValue({ name, target_profile_type, test_pass_percentage, ...itemObject });
+	}
+
+	loadDataFromSelectedInviewsType({
+		selectedInviewsTypeId,
+		targetProfile = undefined,
+	}: {
+		selectedInviewsTypeId: string;
+		targetProfile?: InviewsTargetedProfileGetModel;
+	}): void {
+		if (this.selectedInviewsType) {
+			this.removeFormControls();
 		}
+
+		this.selectedInviewsType = this.inviewsTypes.find(({ _id }) => _id === selectedInviewsTypeId) as InviewsType;
+		if (this.selectedInviewsType) {
+			this.updateInviewsFieldsToPrefrences();
+			this.postDescriptions = [];
+			this.loadInviewsDescription({ targetProfile });
+		}
+	}
+
+	loadInviewsDescription({ targetProfile }: { targetProfile?: InviewsTargetedProfileGetModel }): void {
+		this.postDescriptions = [];
+		this.inviewsService
+			.getDescriptionFromInviewsType({ type: this.selectedInviewsType.key, language: this.currentLanguage })
+			.subscribe(postDescriptions => {
+				this.postDescriptions = postDescriptions;
+				this.patchTargetProfileValues({ targetProfile });
+			});
+	}
+
+	patchTargetProfileValues({ targetProfile }: { targetProfile?: InviewsTargetedProfileGetModel }): void {
+		setTimeout(() => {
+			if (targetProfile) {
+				this.patchFormValues(targetProfile);
+			} else if (this.selectedInviewsType.key === INVIEWS_TRAITS_TYPES.MILITARY) {
+				this.loadInviewsMilitaryTraitsDefaultValues();
+			}
+			this.calculateTargetProfilesOnChange();
+		});
+	}
+
+	loadInviewsMilitaryTraitsDefaultValues(): void {
+		const inviewsFormValues = this.inviewsService.prepareInviewsMilitaryTraitsDefaultValues();
+		this.formGroup.patchValue(inviewsFormValues);
+	}
+
+	removeFormControls(): void {
+		Object.keys(this.formGroup.controls)
+			.filter(key => !['name', 'target_profile_type'].includes(key))
+			.forEach(key => this.formGroup.removeControl(key));
+	}
+
+	updateInviewsFieldsToPrefrences(): void {
+		const preferences = this.selectedInviewsType.preferences;
+		this.withTestPassPercentageInput = preferences.test_pass_percentage;
+		this.withWeightInput = preferences.weight;
+	}
+
+	loadInviewsTypes(): void {
+		this.inviewsService.getInviewsTypes().subscribe(data => {
+			this.inviewsTypes = data.docs;
+			this.inviewsType.options = this.inviewsTypes.map(doc => {
+				return { _id: doc._id, option: this.getFieldTranslation.transform(doc) };
+			});
+			this.keyReference = Math.random();
+			this.inviewsId ? this.loadInviewsData() : this.initializeInviewsProfileType();
+		});
+	}
+
+	initializeInviewsProfileType(): void {
+		this.selectedInviewsType = this.inviewsService.getInviewsProfessionalType({ inviewsTypes: this.inviewsTypes });
+		const professionalTypeId = this.selectedInviewsType._id;
+
+		this.formGroup.patchValue({ target_profile_type: professionalTypeId });
+		this.loadDataFromSelectedInviewsType({ selectedInviewsTypeId: professionalTypeId as string });
 	}
 
 	get values() {
 		return this.formGroup.value;
 	}
 
-	loadInviewsBigFiveMapping(apiLink: string): void {
-		this.inviewsService.getBigFiveMapping(apiLink).subscribe(data => {
-			this.bigFive = data;
-			this.calculateCultureFitsOnChange();
-		});
+	calculateTargetProfilesOnChange(): void {
+		if (this.postDescriptions) {
+			if (this.selectedInviewsType.key === INVIEWS_TRAITS_TYPES.PROFESSIONALS) {
+				const { agreeableness, conscientiousness, neuroticism, extroversion, openness } = this.values;
+				this.calculation = this.inviewsService.calculateCultureFits({
+					agreeableness,
+					conscientiousness,
+					neuroticism,
+					extroversion,
+					openness,
+					postDescriptions: this.postDescriptions,
+				});
+			} else {
+				this.calculation = this.inviewsService.getInviewsLevels({
+					values: this.fillInviewsValues(),
+					postDescriptions: this.postDescriptions,
+				});
+			}
+		}
 	}
 
-	calculateCultureFitsOnChange(): void {
-		if (this.bigFive) {
-			this.calculation = this.inviewsService.calculateCultureFits(
-				this.values.agreeableness,
-				this.values.conscientiousness,
-				this.values.neuroticism,
-				this.values.extroversion,
-				this.values.openness,
-				this.bigFive,
-			);
-		}
+	fillInviewsValues(): { [key: string]: number } {
+		const inviewsValuesObject: { [key: string]: number } = {};
+		this.postDescriptions.forEach(postDescription => {
+			inviewsValuesObject[postDescription.key] = this.values[postDescription.key];
+		});
+		return inviewsValuesObject;
+	}
+
+	fillInviewsValuesForSubmitting(): InviewsTargetedProfileItems {
+		const inviewsValues: InviewsTargetedProfileItems = {};
+		const hasInviewsTypeWeight = this.selectedInviewsType?.preferences?.weight;
+		this.postDescriptions.forEach(postDescription => {
+			inviewsValues[postDescription.key] = {
+				value: +this.values[postDescription.key],
+				...(hasInviewsTypeWeight && {
+					weight: +this.values?.[this.inviewsService.getInviewsWeightInputKey({ key: postDescription.key })],
+				}),
+			};
+		});
+		return inviewsValues;
 	}
 
 	submit(): void {
@@ -136,11 +236,9 @@ export class InviewsTargetedProfileComponent implements OnInit {
 			const formData = this.formGroup.value;
 			const body = {
 				name: formData.name,
-				agreeableness: +formData.agreeableness,
-				conscientiousness: +formData.conscientiousness,
-				extroversion: +formData.extroversion,
-				neuroticism: +formData.neuroticism,
-				openness: +formData.openness,
+				items: this.fillInviewsValuesForSubmitting(),
+				target_profile_type: this.selectedInviewsType._id,
+				...(this.withTestPassPercentageInput && { test_pass_percentage: +formData.test_pass_percentage }),
 			};
 			this.inviewsId
 				? this.inviewsService.updateTargetedProfile({ id: this.inviewsId, body }).subscribe(() => {
