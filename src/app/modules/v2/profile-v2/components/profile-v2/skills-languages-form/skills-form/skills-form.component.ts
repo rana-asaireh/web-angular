@@ -72,6 +72,7 @@ export class SkillsFormComponent implements OnInit, OnChanges {
 			{ _id: 'expert', option: 'fields_list.expert' },
 		],
 	};
+	@Input() hasSkillsValidationDisabled = false;
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -88,6 +89,9 @@ export class SkillsFormComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
+		const skillsValidators = this.hasSkillsValidationDisabled
+			? [Validators.maxLength(5)]
+			: [Validators.minLength(3), Validators.maxLength(5)];
 		// If no already saved skills
 		if (!changes?.sectionFormData?.currentValue) {
 			this.formGroup.addControl(
@@ -98,7 +102,7 @@ export class SkillsFormComponent implements OnInit, OnChanges {
 							skill: this.inputsGenerator.generateFormControl(this.skill),
 						});
 					}),
-					[Validators.minLength(3), Validators.maxLength(5)],
+					skillsValidators,
 				),
 			);
 		} else {
@@ -121,7 +125,7 @@ export class SkillsFormComponent implements OnInit, OnChanges {
 								skill: this.inputsGenerator.generateFormControl(this.skill),
 							});
 						}),
-					[Validators.minLength(3), Validators.maxLength(5)],
+					skillsValidators,
 				),
 			);
 

@@ -159,6 +159,7 @@ export interface WebsiteSettings {
 	job_post_visibility: string;
 	delegation_feature: boolean;
 	restrict_job_post_visibility_by_registration_form: boolean;
+	disable_skills_validation: boolean;
 }
 
 export type WebsiteSettingsTranslationsFields = {
