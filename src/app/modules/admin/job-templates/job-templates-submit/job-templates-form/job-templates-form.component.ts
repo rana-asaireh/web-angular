@@ -830,16 +830,30 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 	}
 
 	setDefaultValues(websiteSettings: WebsiteSettings): void {
-		if (websiteSettings.default_values && websiteSettings.default_values.job_post_sector) {
-			this.formGroup.controls.sector?.patchValue(websiteSettings.default_values.job_post_sector._id);
+		const websiteSettingsDefaultValues = websiteSettings?.default_values;
+		if (websiteSettingsDefaultValues && websiteSettingsDefaultValues.job_post_sector) {
+			this.formGroup.controls.sector?.patchValue(websiteSettingsDefaultValues.job_post_sector._id);
 			this.sector = this.setupCurrentOption(
 				{
 					id: -1,
-					key: websiteSettings.default_values.job_post_sector._id,
-					value: websiteSettings.default_values.job_post_sector.job_post,
+					key: websiteSettingsDefaultValues.job_post_sector._id,
+					value: websiteSettingsDefaultValues.job_post_sector.job_post,
 				},
-				{ ...this.sector, value: websiteSettings.default_values.job_post_sector._id },
+				{ ...this.sector, value: websiteSettingsDefaultValues.job_post_sector._id },
 			);
+			if (websiteSettingsDefaultValues.job_post_minimum_education) {
+				this.formGroup.controls.minimum_education?.patchValue(
+					websiteSettingsDefaultValues.job_post_minimum_education._id,
+				);
+				this.education = this.setupCurrentOption(
+					{
+						id: -1,
+						key: websiteSettingsDefaultValues.job_post_minimum_education._id,
+						value: websiteSettingsDefaultValues.job_post_minimum_education.job_post,
+					},
+					{ ...this.education, value: websiteSettingsDefaultValues.job_post_minimum_education._id },
+				);
+			}
 		}
 	}
 	getSuggestedJobCode(): void {
