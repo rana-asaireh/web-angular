@@ -161,6 +161,16 @@ export class SettingsFormComponent implements OnInit {
 			currentOption: {},
 		},
 	});
+	jobPostMinimumEducation = new Dropdown({
+		key: 'job_post_minimum_education',
+		value: '',
+		label: 'man_power_plan.minimum_education',
+		placeholder: 'man_power_plan.select',
+		options: [],
+		config: {
+			isSearchable: true,
+		},
+	});
 	defaultCurrency = new Dropdown({
 		key: 'default_currency',
 		label: 'technical_settings.default_currency',
@@ -1369,6 +1379,7 @@ export class SettingsFormComponent implements OnInit {
 			this.sessionsLimitationExceptedUsers,
 			this.phoneDefaultCountry,
 			this.multiFactorAuthenticationExcludedUsers,
+			this.jobPostMinimumEducation,
 		]);
 
 		combineLatest([
@@ -1380,6 +1391,7 @@ export class SettingsFormComponent implements OnInit {
 			this.loadCurrencies(),
 			this.serviceProvidersService.getActiveService(SERVICE_PROVIDER_GROUPS.CURRENCY_EXCHANGE_SERVICES),
 			this.loadUsersEmails(),
+			this.loadMinimumEducation(DROPDOWN_VALUES_SECTION_TYPES.JOB_POST),
 		]).subscribe(
 			([
 				sectorsJobSeeker,
@@ -1390,9 +1402,14 @@ export class SettingsFormComponent implements OnInit {
 				currencies,
 				currencyExchangeService,
 				usersEmailsData,
+				minimumEducationJobPost,
 			]) => {
 				this.jobSeekerSector.options = populateDropDownItems((sectorsJobSeeker as List).docs, 'job_seeker');
 				this.jobPostSector.options = populateDropDownItems((sectorsJobPost as List).docs, 'job_post');
+				this.jobPostMinimumEducation.options = populateDropDownItems(
+					(minimumEducationJobPost as List).docs,
+					'job_post',
+				);
 				this.jobSeekerNationality.options = populateDropDownItems(
 					(countriesJobSeeker as List).docs,
 					'job_seeker',
@@ -1521,6 +1538,7 @@ export class SettingsFormComponent implements OnInit {
 	getWebsiteSettings(): void {
 		this.websiteSettingsService.loadWebsiteSettings().subscribe(websiteSettings => {
 			this.websiteSettings = websiteSettings;
+			const websiteSettingsDefaultValues = websiteSettings?.default_values;
 			let formValue: any = {};
 			this.isMultiEmployerEnable = {
 				key: 'multi_employer_enabled',
@@ -1547,17 +1565,18 @@ export class SettingsFormComponent implements OnInit {
 				},
 			};
 
-			if (websiteSettings.default_values) {
+			if (websiteSettingsDefaultValues) {
 				formValue = {
-					job_post_country_of_residence: websiteSettings.default_values.job_post_country_of_residence?._id,
-					job_post_nationality: websiteSettings.default_values.job_post_nationality?._id,
-					job_post_sector: websiteSettings.default_values.job_post_sector?._id,
-					jobseeker_country_of_residence: websiteSettings.default_values.jobseeker_country_of_residence?._id,
-					jobseeker_nationality: websiteSettings.default_values.jobseeker_nationality?._id,
-					jobseeker_sector: websiteSettings.default_values.jobseeker_sector?._id,
-					job_post_city: websiteSettings.default_values.job_post_city?._id,
-					job_post_visa_status: websiteSettings.default_values.job_post_visa_status?._id,
-					interview_time_zone: websiteSettings.default_values.interview_time_zone?._id,
+					job_post_country_of_residence: websiteSettingsDefaultValues.job_post_country_of_residence?._id,
+					job_post_nationality: websiteSettingsDefaultValues.job_post_nationality?._id,
+					job_post_sector: websiteSettingsDefaultValues.job_post_sector?._id,
+					jobseeker_country_of_residence: websiteSettingsDefaultValues.jobseeker_country_of_residence?._id,
+					jobseeker_nationality: websiteSettingsDefaultValues.jobseeker_nationality?._id,
+					jobseeker_sector: websiteSettingsDefaultValues.jobseeker_sector?._id,
+					job_post_city: websiteSettingsDefaultValues.job_post_city?._id,
+					job_post_visa_status: websiteSettingsDefaultValues.job_post_visa_status?._id,
+					interview_time_zone: websiteSettingsDefaultValues.interview_time_zone?._id,
+					job_post_minimum_education: websiteSettingsDefaultValues?.job_post_minimum_education?._id,
 				};
 			}
 
@@ -1920,6 +1939,9 @@ export class SettingsFormComponent implements OnInit {
 				loadData = this.loadUsersEmails(event.data.term);
 				optionValueKey = 'email';
 				break;
+			case this.jobPostMinimumEducation.key:
+				loadData = this.loadMinimumEducation(DROPDOWN_VALUES_SECTION_TYPES.JOB_POST, event.data.term);
+				break;
 			default:
 				break;
 		}
@@ -1944,79 +1966,82 @@ export class SettingsFormComponent implements OnInit {
 		this.formGroup.markAllAsTouched();
 		scrollToFirstInvalidControl();
 		if (this.formGroup.valid && this.isMeetingFormValid) {
+			const formGroupValue = this.formGroup.value;
 			const body = {
 				default_values: {
-					...(this.formGroup.value.job_post_country_of_residence && {
-						job_post_country_of_residence: this.formGroup.value.job_post_country_of_residence,
+					...(formGroupValue.job_post_country_of_residence && {
+						job_post_country_of_residence: formGroupValue.job_post_country_of_residence,
 					}),
-					...(this.formGroup.value.job_post_nationality && {
-						job_post_nationality: this.formGroup.value.job_post_nationality,
+					...(formGroupValue.job_post_nationality && {
+						job_post_nationality: formGroupValue.job_post_nationality,
 					}),
-					...(this.formGroup.value.job_post_sector && {
-						job_post_sector: this.formGroup.value.job_post_sector,
+					...(formGroupValue.job_post_sector && {
+						job_post_sector: formGroupValue.job_post_sector,
 					}),
-					...(this.formGroup.value.jobseeker_country_of_residence && {
-						jobseeker_country_of_residence: this.formGroup.value.jobseeker_country_of_residence,
+					...(formGroupValue.jobseeker_country_of_residence && {
+						jobseeker_country_of_residence: formGroupValue.jobseeker_country_of_residence,
 					}),
-					...(this.formGroup.value.jobseeker_nationality && {
-						jobseeker_nationality: this.formGroup.value.jobseeker_nationality,
+					...(formGroupValue.jobseeker_nationality && {
+						jobseeker_nationality: formGroupValue.jobseeker_nationality,
 					}),
-					...(this.formGroup.value.jobseeker_sector && {
-						jobseeker_sector: this.formGroup.value.jobseeker_sector,
+					...(formGroupValue.jobseeker_sector && {
+						jobseeker_sector: formGroupValue.jobseeker_sector,
 					}),
-					...(this.formGroup.value.job_post_city && {
-						job_post_city: this.formGroup.value.job_post_city,
+					...(formGroupValue.value.job_post_city && {
+						job_post_city: formGroupValue.job_post_city,
 					}),
-					...(this.formGroup.value.job_post_visa_status && {
-						job_post_visa_status: this.formGroup.value.job_post_visa_status,
+					...(formGroupValue.job_post_visa_status && {
+						job_post_visa_status: formGroupValue.job_post_visa_status,
 					}),
-					...(this.formGroup.value.interview_time_zone && {
-						interview_time_zone: this.formGroup.value.interview_time_zone,
+					...(formGroupValue.interview_time_zone && {
+						interview_time_zone: formGroupValue.interview_time_zone,
+					}),
+					...(formGroupValue.job_post_minimum_education && {
+						job_post_minimum_education: formGroupValue.job_post_minimum_education,
 					}),
 				},
-				hidden_fields: this.formGroup.value.hidden_fields?.map((item: any) => {
+				hidden_fields: formGroupValue.hidden_fields?.map((item: any) => {
 					return item.label || item;
 				}),
-				...(this.formGroup.value.phone_default_country && {
-					phone_default_country: this.formGroup.value.phone_default_country,
+				...(formGroupValue.phone_default_country && {
+					phone_default_country: formGroupValue.phone_default_country,
 				}),
-				show_national_id: this.formGroup.value.show_national_id || false,
-				show_routing_docs: this.formGroup.value.show_routing_docs || false,
-				job_seeker_can_see_stages: this.formGroup.value.job_seeker_can_see_stages || false,
+				show_national_id: formGroupValue.show_national_id || false,
+				show_routing_docs: formGroupValue.show_routing_docs || false,
+				job_seeker_can_see_stages: formGroupValue.job_seeker_can_see_stages || false,
 				job_seeker_can_see_current_process_stage:
-					this.formGroup.value.job_seeker_can_see_current_process_stage || false,
-				job_seeker_can_reschedule_interview: this.formGroup.value.job_seeker_can_reschedule_interview || false,
-				jobseeker_view_enabled: this.formGroup.value.jobseeker_view_enabled || false,
+					formGroupValue.job_seeker_can_see_current_process_stage || false,
+				job_seeker_can_reschedule_interview: formGroupValue.job_seeker_can_reschedule_interview || false,
+				jobseeker_view_enabled: formGroupValue.jobseeker_view_enabled || false,
 				enable_jobseeker_view_as_internal:
-					(this.formGroup.value.jobseeker_view_enabled &&
-						this.formGroup.value.enable_jobseeker_view_as_internal) ||
+					(formGroupValue.jobseeker_view_enabled && formGroupValue.enable_jobseeker_view_as_internal) ||
 					false,
-				job_seeker_can_update_joining_date: !!this.formGroup.value.job_seeker_can_update_joining_date,
-				show_applications_by_hiring_manager: this.formGroup.value.show_applications_by_hiring_manager,
-				can_assign_recruiter: this.formGroup.value.can_assign_recruiter || false,
+				job_seeker_can_update_joining_date: !!formGroupValue.job_seeker_can_update_joining_date,
+				show_applications_by_hiring_manager: formGroupValue.show_applications_by_hiring_manager,
+				can_assign_recruiter: formGroupValue.can_assign_recruiter || false,
 				prevent_candidate_from_apply_more_than_job:
-					this.formGroup.value.prevent_candidate_from_apply_more_than_job || false,
-				can_apply_candidate_to_job: this.formGroup.value.can_apply_candidate_to_job,
-				msteams_enabled: this.formGroup.value.msteams_enabled,
+					formGroupValue.prevent_candidate_from_apply_more_than_job || false,
+				can_apply_candidate_to_job: formGroupValue.can_apply_candidate_to_job,
+				msteams_enabled: formGroupValue.msteams_enabled,
 				msteams_api_link: this.formGroup.getRawValue().msteams_api_link,
 				msteams_client_id: this.formGroup.getRawValue().msteams_client_id,
 				msteams_authority: this.formGroup.getRawValue().msteams_authority,
-				zoom_enabled: this.formGroup.value.zoom_enabled,
+				zoom_enabled: formGroupValue.zoom_enabled,
 				zoom_api_link: this.formGroup.getRawValue().zoom_api_link,
 				zoom_client_id: this.formGroup.getRawValue().zoom_client_id,
 				zoom_client_secret: this.formGroup.getRawValue().zoom_client_secret,
-				inviews_enabled: this.formGroup.value.inviews_enabled,
+				inviews_enabled: formGroupValue.inviews_enabled,
 				inviews_api_link: this.formGroup.getRawValue().inviews_api_link,
 				inviews_secret_key: this.formGroup.getRawValue().inviews_secret_key,
-				default_currency: this.formGroup.value.default_currency,
-				...(this.formGroup.value.head_scripts && {
-					head_scripts: this.formGroup.value.head_scripts,
+				default_currency: formGroupValue.default_currency,
+				...(formGroupValue.head_scripts && {
+					head_scripts: formGroupValue.head_scripts,
 				}),
-				...(this.formGroup.value.body_scripts && {
-					body_scripts: this.formGroup.value.body_scripts,
+				...(formGroupValue.body_scripts && {
+					body_scripts: formGroupValue.body_scripts,
 				}),
-				currency_exchange_url: this.formGroup.value.currency_exchange_url,
-				currency_exchange_key: this.formGroup.value.currency_exchange_key,
+				currency_exchange_url: formGroupValue.currency_exchange_url,
+				currency_exchange_key: formGroupValue.currency_exchange_key,
 				company_domain: this.formGroup
 					.getRawValue()
 					.company_domain?.map((domain: string | { label: string }) => {
@@ -2041,134 +2066,131 @@ export class SettingsFormComponent implements OnInit {
 						}
 						return domain.label;
 					}),
-				filter_by_org: this.formGroup.value.filter_by_org,
-				template_job_code_immutable: this.formGroup.value.template_job_code_immutable,
-				acceptance_reason_required: this.formGroup.value.acceptance_reason_required,
-				profile_action_automated: this.formGroup.value.profile_action_automated,
-				can_recruiter_accept_interview: this.formGroup.value.can_recruiter_accept_interview || false,
-				allow_move_to_previous_stage: this.formGroup.value.allow_move_to_previous_stage,
-				ability_to_show_is_ex_employee: this.formGroup.value.ability_to_show_is_ex_employee,
-				login_and_signup_section_visibility: this.formGroup.value.login_and_signup_section_visibility,
-				token_refresh_enabled: !!this.formGroup.value.token_refresh_enabled,
-				default_language: this.formGroup.value.default_language,
-				targeted_org_structure_enabled: this.formGroup.value.targeted_org_structure_enabled,
-				add_job: this.formGroup.value.add_job,
-				show_nominee_section: this.formGroup.value.show_nominee_section,
-				show_full_job_details: this.formGroup.value.show_full_job_details,
-				multi_factor_authentication: this.formGroup.value.multi_factor_authentication,
-				enable_multi_factor_authentication_through_email: this.formGroup.value
-					.enable_multi_factor_authentication_through_email,
-				limited_sessions: this.formGroup.value.limited_sessions,
-				password_life_time_enabled: this.formGroup.value.password_life_time_enabled,
+				filter_by_org: formGroupValue.filter_by_org,
+				template_job_code_immutable: formGroupValue.template_job_code_immutable,
+				acceptance_reason_required: formGroupValue.acceptance_reason_required,
+				profile_action_automated: formGroupValue.profile_action_automated,
+				can_recruiter_accept_interview: formGroupValue.can_recruiter_accept_interview || false,
+				allow_move_to_previous_stage: formGroupValue.allow_move_to_previous_stage,
+				ability_to_show_is_ex_employee: formGroupValue.ability_to_show_is_ex_employee,
+				login_and_signup_section_visibility: formGroupValue.login_and_signup_section_visibility,
+				token_refresh_enabled: !!formGroupValue.token_refresh_enabled,
+				default_language: formGroupValue.default_language,
+				targeted_org_structure_enabled: formGroupValue.targeted_org_structure_enabled,
+				add_job: formGroupValue.add_job,
+				show_nominee_section: formGroupValue.show_nominee_section,
+				show_full_job_details: formGroupValue.show_full_job_details,
+				multi_factor_authentication: formGroupValue.multi_factor_authentication,
+				enable_multi_factor_authentication_through_email:
+					formGroupValue.enable_multi_factor_authentication_through_email,
+				limited_sessions: formGroupValue.limited_sessions,
+				password_life_time_enabled: formGroupValue.password_life_time_enabled,
 				social_media: this.socialMediaFormGroupValue,
 				online_meeting: this.meetingSetting,
-				show_candidate_document: this.formGroup.value.show_candidate_document,
-				internal_database: this.formGroup.value.internal_database,
-				performance_measurement_enabled: !!this.formGroup.value.performance_measurement_enabled,
-				hide_jobs_filter_from_candidate_side: !!this.formGroup.value.hide_jobs_filter_from_candidate_side,
-				show_job_suggestions: !!this.formGroup.value.show_job_suggestions,
-				hide_my_jobs_from_candidate_side: !!this.formGroup.value.hide_my_jobs_from_candidate_side,
-				ai_powered_cv_download: this.formGroup.value.ai_powered_cv_download,
-				suggest_interview_date: this.formGroup.value.suggest_interview_date,
-				interview_evaluation_approval_enabled: !!this.formGroup.value.interview_evaluation_approval_enabled,
+				show_candidate_document: formGroupValue.show_candidate_document,
+				internal_database: formGroupValue.internal_database,
+				performance_measurement_enabled: !!formGroupValue.performance_measurement_enabled,
+				hide_jobs_filter_from_candidate_side: !!formGroupValue.hide_jobs_filter_from_candidate_side,
+				show_job_suggestions: !!formGroupValue.show_job_suggestions,
+				hide_my_jobs_from_candidate_side: !!formGroupValue.hide_my_jobs_from_candidate_side,
+				ai_powered_cv_download: formGroupValue.ai_powered_cv_download,
+				suggest_interview_date: formGroupValue.suggest_interview_date,
+				interview_evaluation_approval_enabled: !!formGroupValue.interview_evaluation_approval_enabled,
 				evaluation_form_refill_enabled:
-					!!this.formGroup.value.interview_evaluation_approval_enabled &&
-					!!this.formGroup.value.evaluation_form_refill_enabled,
-				can_fill_evaluation_before_time: !!this.formGroup.value.can_fill_evaluation_before_time,
-				enable_interviewer_suggested_dates: !!this.formGroup.value.enable_interviewer_suggested_dates,
-				enable_automatic_detection_timezone: !!this.formGroup.value.enable_automatic_detection_timezone,
-				stage_templates_enabled: !!this.formGroup.value.stage_templates_enabled,
-				hiring_manager_suggesting_job: !!this.formGroup.value.hiring_manager_suggesting_job,
-				enable_salary_percentage_calculation: !!this.formGroup.value.enable_salary_percentage_calculation,
-				switch_to_cloudflare_recaptcha: !!this.formGroup.value.switch_to_cloudflare_recaptcha,
-				enable_internal_job_publish_notification: !!this.formGroup.value
-					.enable_internal_job_publish_notification,
-				prevent_agencies_from_adding_existing_candidates: !!this.formGroup.value
-					.prevent_agencies_from_adding_existing_candidates,
-				show_national_security_id: !this.formGroup.value.show_national_security_id,
-				show_residency_id: !this.formGroup.value.show_residency_id,
-				enable_onsite_offer_invitation: !!this.formGroup.value.enable_onsite_offer_invitation,
-				evaluation_form_score: this.formGroup.value.evaluation_form_score + '',
-				hide_jobs_from_candidate_side: !!this.formGroup.value.hide_jobs_from_candidate_side,
-				company_website: this.formGroup.value.company_website,
-				enable_salary_range: this.formGroup.value.enable_salary_range,
-				hide_salary_scale: this.formGroup.value.hide_salary_scale,
-				show_org_structure_unit: this.formGroup.value.show_org_structure_unit,
-				separate_users_login_enabled: this.formGroup.value.separate_users_login_enabled,
-				notify_candidate: this.formGroup.value.notify_candidate,
-				enable_contract_type: this.formGroup.value.enable_contract_type,
-				edit_job_on_publish: !!this.formGroup.value.edit_job_on_publish,
-				notify_candidate_once_moved: !!this.formGroup.value.notify_candidate_once_moved,
-				hide_comment_section_in_evaluation_form: !!this.formGroup.value.hide_comment_section_in_evaluation_form,
+					!!formGroupValue.interview_evaluation_approval_enabled &&
+					!!formGroupValue.evaluation_form_refill_enabled,
+				can_fill_evaluation_before_time: !!formGroupValue.can_fill_evaluation_before_time,
+				enable_interviewer_suggested_dates: !!formGroupValue.enable_interviewer_suggested_dates,
+				enable_automatic_detection_timezone: !!formGroupValue.enable_automatic_detection_timezone,
+				stage_templates_enabled: !!formGroupValue.stage_templates_enabled,
+				hiring_manager_suggesting_job: !!formGroupValue.hiring_manager_suggesting_job,
+				enable_salary_percentage_calculation: !!formGroupValue.enable_salary_percentage_calculation,
+				switch_to_cloudflare_recaptcha: !!formGroupValue.switch_to_cloudflare_recaptcha,
+				enable_internal_job_publish_notification: !!formGroupValue.enable_internal_job_publish_notification,
+				prevent_agencies_from_adding_existing_candidates: !!formGroupValue.prevent_agencies_from_adding_existing_candidates,
+				show_national_security_id: !formGroupValue.show_national_security_id,
+				show_residency_id: !formGroupValue.show_residency_id,
+				enable_onsite_offer_invitation: !!formGroupValue.enable_onsite_offer_invitation,
+				evaluation_form_score: formGroupValue.evaluation_form_score + '',
+				hide_jobs_from_candidate_side: !!formGroupValue.hide_jobs_from_candidate_side,
+				company_website: formGroupValue.company_website,
+				enable_salary_range: formGroupValue.enable_salary_range,
+				hide_salary_scale: formGroupValue.hide_salary_scale,
+				show_org_structure_unit: formGroupValue.show_org_structure_unit,
+				separate_users_login_enabled: formGroupValue.separate_users_login_enabled,
+				notify_candidate: formGroupValue.notify_candidate,
+				enable_contract_type: formGroupValue.enable_contract_type,
+				edit_job_on_publish: !!formGroupValue.edit_job_on_publish,
+				notify_candidate_once_moved: !!formGroupValue.notify_candidate_once_moved,
+				hide_comment_section_in_evaluation_form: !!formGroupValue.hide_comment_section_in_evaluation_form,
 				enable_line_score_evaluation_form: this.showEnableLineScoreEvaluationForm
-					? !!this.formGroup.value.enable_line_score_evaluation_form
+					? !!formGroupValue.enable_line_score_evaluation_form
 					: false,
-				...(!!this.formGroup.value.number_of_vacancies && {
-					number_of_vacancies: this.formGroup.value.number_of_vacancies,
+				...(!!formGroupValue.number_of_vacancies && {
+					number_of_vacancies: formGroupValue.number_of_vacancies,
 				}),
-				comment_on_request_job: this.formGroup.value.comment_on_request_job,
-				must_view_profile_before_action: this.formGroup.value.must_view_profile_before_action,
-				matching_score_enabled: this.formGroup.value.matching_score_enabled,
-				job_post_visibility: this.formGroup.value.job_post_visibility,
-				connect_org_structure_with_job_template: this.formGroup.value.connect_org_structure_with_job_template,
-				apply_new_agency_work_flow: this.formGroup.value.apply_new_agency_work_flow,
-				show_last_org_unit_only_interview_easy_approval: this.formGroup.value
-					.show_last_org_unit_only_interview_easy_approval,
-				custom_email_enabled: this.formGroup.value.custom_email_enabled,
-				hide_org_easy_offer_approval: this.formGroup.value.hide_org_easy_offer_approval,
-				form_builder_email_trigger: this.formGroup.value.form_builder_email_trigger,
-				edit_job_on_request: this.formGroup.value.edit_job_on_request,
-				password_life_time: this.formGroup.value.password_life_time,
-				picture_size: this.formGroup.value.picture_size,
-				maximum_cv_upload_size: this.formGroup.value.maximum_cv_upload_size,
+				comment_on_request_job: formGroupValue.comment_on_request_job,
+				must_view_profile_before_action: formGroupValue.must_view_profile_before_action,
+				matching_score_enabled: formGroupValue.matching_score_enabled,
+				job_post_visibility: formGroupValue.job_post_visibility,
+				connect_org_structure_with_job_template: formGroupValue.connect_org_structure_with_job_template,
+				apply_new_agency_work_flow: formGroupValue.apply_new_agency_work_flow,
+				show_last_org_unit_only_interview_easy_approval:
+					formGroupValue.show_last_org_unit_only_interview_easy_approval,
+				custom_email_enabled: formGroupValue.custom_email_enabled,
+				hide_org_easy_offer_approval: formGroupValue.hide_org_easy_offer_approval,
+				form_builder_email_trigger: formGroupValue.form_builder_email_trigger,
+				edit_job_on_request: formGroupValue.edit_job_on_request,
+				password_life_time: formGroupValue.password_life_time,
+				picture_size: formGroupValue.picture_size,
+				maximum_cv_upload_size: formGroupValue.maximum_cv_upload_size,
 				password_life_time_excluded_users: this.formGroup.getRawValue().password_life_time_excluded_users,
-				session_excluded_users: this.formGroup.value.session_excluded_users,
+				session_excluded_users: formGroupValue.session_excluded_users,
 				multi_factor_authentication_excluded_users: this.formGroup.getRawValue()
 					.multi_factor_authentication_excluded_users,
-				...(!!this.formGroup.value.national_id_length && {
-					national_id_length: this.formGroup.value.national_id_length,
+				...(!!formGroupValue.national_id_length && {
+					national_id_length: formGroupValue.national_id_length,
 				}),
-				number_of_decimals_digits_for_benefits: this.formGroup.value.number_of_decimals_digits_for_benefits
-					? this.formGroup.value.number_of_decimals_digits_for_benefits
+				number_of_decimals_digits_for_benefits: formGroupValue.number_of_decimals_digits_for_benefits
+					? formGroupValue.number_of_decimals_digits_for_benefits
 					: 2,
-				allow_skip_evaluation_question: this.formGroup.value.allow_skip_evaluation_question,
-				career_fair_enabled: this.formGroup.value.career_fair_enabled,
-				password_history: this.formGroup.value.numberOfPasswords,
-				microsoft_enabled: this.formGroup.value.microsoft_enabled,
-				microsoft_api_link: this.formGroup.value.microsoft_api_link,
-				microsoft_scope: this.formGroup.value.microsoft_scope,
-				microsoft_client_id: this.formGroup.value.microsoft_client_id,
-				microsoft_client_secret: this.formGroup.value.microsoft_client_secret,
-				microsoft_send_interview_time: this.formGroup.value.microsoft_send_interview_time,
-				enable_expired_system: this.formGroup.value.enable_expired_system,
-				system_remaining_days: Number(this.formGroup.value.system_remaining_days || 0),
-				hide_evaluation_question_weight: this.formGroup.value.hide_evaluation_question_weight,
-				multi_employer_enabled: !!this.formGroup.value.multi_employer_enabled,
-				upload_cv_expected_salary_percentage_range_enabled: this.formGroup.value
-					.upload_cv_expected_salary_percentage_range_enabled,
-				evaluation_form_general_comments_required: this.formGroup.value
-					.evaluation_form_general_comments_required,
-				token_expiry_time: !!this.formGroup.value.token_refresh_enabled
-					? this.formGroup.value.token_expiry_time
+				allow_skip_evaluation_question: formGroupValue.allow_skip_evaluation_question,
+				career_fair_enabled: formGroupValue.career_fair_enabled,
+				password_history: formGroupValue.numberOfPasswords,
+				microsoft_enabled: formGroupValue.microsoft_enabled,
+				microsoft_api_link: formGroupValue.microsoft_api_link,
+				microsoft_scope: formGroupValue.microsoft_scope,
+				microsoft_client_id: formGroupValue.microsoft_client_id,
+				microsoft_client_secret: formGroupValue.microsoft_client_secret,
+				microsoft_send_interview_time: formGroupValue.microsoft_send_interview_time,
+				enable_expired_system: formGroupValue.enable_expired_system,
+				system_remaining_days: Number(formGroupValue.system_remaining_days || 0),
+				hide_evaluation_question_weight: formGroupValue.hide_evaluation_question_weight,
+				multi_employer_enabled: !!formGroupValue.multi_employer_enabled,
+				upload_cv_expected_salary_percentage_range_enabled:
+					formGroupValue.upload_cv_expected_salary_percentage_range_enabled,
+				evaluation_form_general_comments_required: formGroupValue.evaluation_form_general_comments_required,
+				token_expiry_time: !!formGroupValue.token_refresh_enabled
+					? formGroupValue.token_expiry_time
 					: SESSION_TIMEOUT_PERIOD,
-				outlook_provider_url: this.formGroup.value.outlook_provider_url,
-				enable_automatic_years_of_experience_calculation: this.formGroup.value
-					.enable_automatic_years_of_experience_calculation,
-				hide_jobs_status_from_candidate_side: this.formGroup.value.hide_jobs_status_from_candidate_side,
-				hide_job_request_action: this.formGroup.value.hide_job_request_action,
-				restrict_job_post_visibility_by_registration_form: this.formGroup.value
-					.restrict_job_post_visibility_by_registration_form,
-				registration_form_categories_enabled: this.formGroup.value.registration_form_categories_enabled,
-				webex_enabled: this.formGroup.value.webex_enabled,
-				webex_api_link: this.formGroup.value.webex_api_link,
-				webex_client_id: this.formGroup.value.webex_client_id,
-				webex_client_secret: this.formGroup.value.webex_client_secret,
-				webex_scope: this.formGroup.value.webex_scope,
+				outlook_provider_url: formGroupValue.outlook_provider_url,
+				enable_automatic_years_of_experience_calculation:
+					formGroupValue.enable_automatic_years_of_experience_calculation,
+				hide_jobs_status_from_candidate_side: formGroupValue.hide_jobs_status_from_candidate_side,
+				hide_job_request_action: formGroupValue.hide_job_request_action,
+				restrict_job_post_visibility_by_registration_form:
+					formGroupValue.restrict_job_post_visibility_by_registration_form,
+				registration_form_categories_enabled: formGroupValue.registration_form_categories_enabled,
+				webex_enabled: formGroupValue.webex_enabled,
+				webex_api_link: formGroupValue.webex_api_link,
+				webex_client_id: formGroupValue.webex_client_id,
+				webex_client_secret: formGroupValue.webex_client_secret,
+				webex_scope: formGroupValue.webex_scope,
 				translations: {
-					[LANGUAGE.AR.toUpperCase()]: { company_name: this.formGroup.value.company_name_ar },
-					[LANGUAGE.EN.toUpperCase()]: { company_name: this.formGroup.value.company_name_en },
+					[LANGUAGE.AR.toUpperCase()]: { company_name: formGroupValue.company_name_ar },
+					[LANGUAGE.EN.toUpperCase()]: { company_name: formGroupValue.company_name_en },
 				},
-				delegation_feature: this.formGroup.value.delegation_feature,
+				delegation_feature: formGroupValue.delegation_feature,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(() => {
 				// in order to update observable
@@ -2208,6 +2230,7 @@ export class SettingsFormComponent implements OnInit {
 	}
 
 	setupFormInputsOptions(websiteSettings: WebsiteSettings): void {
+		const websiteSettingsDefaultValues = websiteSettings.default_values;
 		if (websiteSettings?.session_excluded_users) {
 			websiteSettings?.session_excluded_users.map(user => {
 				this.sessionsLimitationExceptedUsers = this.setupCurrentOption(
@@ -2232,13 +2255,13 @@ export class SettingsFormComponent implements OnInit {
 				) as any;
 			});
 		}
-		if (websiteSettings.default_values?.jobseeker_country_of_residence) {
+		if (websiteSettingsDefaultValues?.jobseeker_country_of_residence) {
 			this.jobSeekerCountryOfResidence = this.setupCurrentOption(
 				{
 					id: -1,
-					key: websiteSettings.default_values.jobseeker_country_of_residence._id,
+					key: websiteSettingsDefaultValues.jobseeker_country_of_residence._id,
 					value: this.translateField(
-						websiteSettings.default_values.jobseeker_country_of_residence,
+						websiteSettingsDefaultValues.jobseeker_country_of_residence,
 						'job_seeker',
 					),
 				},
@@ -2255,58 +2278,65 @@ export class SettingsFormComponent implements OnInit {
 				this.phoneDefaultCountry,
 			) as any;
 		}
-		if (websiteSettings.default_values?.job_post_country_of_residence) {
+		if (websiteSettingsDefaultValues?.job_post_country_of_residence) {
 			this.jobPostCountryOfResidence = this.setupCurrentOption(
 				{
 					id: -1,
-					key: websiteSettings.default_values.job_post_country_of_residence._id,
-					value: this.translateField(
-						websiteSettings.default_values.job_post_country_of_residence,
-						'job_post',
-					),
+					key: websiteSettingsDefaultValues.job_post_country_of_residence._id,
+					value: this.translateField(websiteSettingsDefaultValues.job_post_country_of_residence, 'job_post'),
 				},
 				this.jobPostCountryOfResidence,
 			) as any;
 		}
-		if (websiteSettings.default_values?.jobseeker_nationality) {
+		if (websiteSettingsDefaultValues?.jobseeker_nationality) {
 			this.jobSeekerNationality = this.setupCurrentOption(
 				{
 					id: -1,
-					key: websiteSettings.default_values.jobseeker_nationality._id,
-					value: this.translateField(websiteSettings.default_values.jobseeker_nationality, 'job_seeker'),
+					key: websiteSettingsDefaultValues.jobseeker_nationality._id,
+					value: this.translateField(websiteSettingsDefaultValues.jobseeker_nationality, 'job_seeker'),
 				},
 				this.jobSeekerNationality,
 			) as any;
 		}
-		if (websiteSettings.default_values?.job_post_nationality) {
+		if (websiteSettingsDefaultValues?.job_post_nationality) {
 			this.jobPostNationality = this.setupCurrentOption(
 				{
 					id: -1,
-					key: websiteSettings.default_values.job_post_nationality._id,
-					value: this.translateField(websiteSettings.default_values.job_post_nationality, 'job_post'),
+					key: websiteSettingsDefaultValues.job_post_nationality._id,
+					value: this.translateField(websiteSettingsDefaultValues.job_post_nationality, 'job_post'),
 				},
 				this.jobPostNationality,
 			) as any;
 		}
-		if (websiteSettings.default_values?.jobseeker_sector) {
+		if (websiteSettingsDefaultValues?.jobseeker_sector) {
 			this.jobSeekerSector = this.setupCurrentOption(
 				{
 					id: -1,
-					key: websiteSettings.default_values.jobseeker_sector._id,
-					value: this.translateField(websiteSettings.default_values.jobseeker_sector, 'job_seeker'),
+					key: websiteSettingsDefaultValues.jobseeker_sector._id,
+					value: this.translateField(websiteSettingsDefaultValues.jobseeker_sector, 'job_seeker'),
 				},
 				this.jobSeekerSector,
 			) as any;
 		}
-		if (websiteSettings.default_values?.job_post_sector) {
+		if (websiteSettingsDefaultValues?.job_post_sector) {
 			this.jobPostSector = this.setupCurrentOption(
 				{
 					id: -1,
-					key: websiteSettings.default_values.job_post_sector._id,
-					value: this.translateField(websiteSettings.default_values.job_post_sector, 'job_post'),
+					key: websiteSettingsDefaultValues.job_post_sector._id,
+					value: this.translateField(websiteSettingsDefaultValues.job_post_sector, 'job_post'),
 				},
 				this.jobPostSector,
 			) as any;
+		}
+		if (websiteSettingsDefaultValues?.job_post_minimum_education) {
+			this.jobPostMinimumEducation = this.setupCurrentOption(
+				{
+					id: -1,
+					key: websiteSettingsDefaultValues.job_post_minimum_education._id,
+					value: this.translateField(websiteSettingsDefaultValues.job_post_minimum_education, 'job_post'),
+				},
+				this.jobPostMinimumEducation,
+			) as Dropdown<string>;
 		}
 	}
 
@@ -2437,5 +2467,8 @@ export class SettingsFormComponent implements OnInit {
 	changeEnableLineScoreValue(): void {
 		const formControl = this.formGroup.controls?.[this.enableFivePointsEvaluationQuestionFields.key];
 		formControl.patchValue(!!!formControl.value);
+	}
+	loadMinimumEducation(type: string, term?: string): Observable<List> {
+		return this.listService.getList(apiPaths.admin.dropdownValues.educationLevels, { name: term }, type);
 	}
 }
