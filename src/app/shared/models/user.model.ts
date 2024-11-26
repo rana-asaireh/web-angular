@@ -1,9 +1,11 @@
 import { Translation } from '@shared/models/translations.model';
-import { Agency } from './agency.model';
+import { Agency, Cv } from './agency.model';
 import { OrgStructure } from './org-structure';
 import { Employer, EmployerCompany } from './employer.model';
 import { Admin } from './admin.model';
 import { PaginatedResponse } from './paginated.model';
+import { Certificate } from './certificate.model';
+import { DropdownListItem } from './dropdown-list-item.model';
 export interface User {
 	roles: Role[];
 	driving_license: string;
@@ -60,6 +62,10 @@ export interface User {
 	employer_company?: EmployerCompany;
 	confirmation_date: Date;
 	consent_withdrawal_date?: Date;
+	cvs?: Cv[];
+	certificates?: Certificate[];
+	gender?: DropdownListItem;
+	highest_education?: DropdownListItem;
 	is_delegated: boolean;
 	granted_roles?: GrantedRoles;
 	delegated_users?: DelegatedUser[];
@@ -79,6 +85,7 @@ interface GrantedRoles {
 	delegation_to: string;
 	not_specified: boolean;
 }
+
 export interface UsersList extends PaginatedResponse {
 	docs?: User[];
 }

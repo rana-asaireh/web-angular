@@ -4,7 +4,7 @@
 		{{ message | translate }}
 	</span>
 	<hyr-button
-		*ngIf="isShowCancelButton"
+		*ngIf="canShowCancelButton"
 		type="btn-secondary"
 		label="others.cancel"
 		(clicked)="onCancelButtonClicked()"

@@ -7,7 +7,7 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
 })
 export class ProcessStatusIndicatorComponent {
 	@Input() message = '';
-	@Input() isShowCancelButton = true;
+	@Input() canShowCancelButton = true;
 	@Output() cancelButtonClicked = new EventEmitter();
 
 	onCancelButtonClicked(): void {

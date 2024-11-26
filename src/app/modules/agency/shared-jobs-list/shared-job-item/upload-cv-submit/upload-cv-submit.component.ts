@@ -18,7 +18,7 @@ import { Translation } from '@shared/models/translations.model';
 import { Option } from '@shared/components/form-inputs/input-base';
 import { TechnicalSettingsService } from 'src/app/modules/technical-settings/services/technical-settings.service';
 import { FIELD_CUSTOMIZATION_TYPES } from '@shared/constants/general';
-import { RegistrationFormService } from 'src/app/modules/job-seeker/registration-form/services/registration-form.service';
+import { User } from '@shared/models/user.model';
 
 @Component({
 	selector: 'hyr-upload-cv-submit',
@@ -33,7 +33,7 @@ export class UploadCvSubmitComponent implements OnInit {
 	@Input() emailDisabled = false;
 	@Input() jobPostId = '';
 	@Input() candidateId = '';
-	@Input() isPopulatingCv = false;
+	@Input() jobseekerParsedData?: User;
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Output() closeModal = new EventEmitter<any>();
 	form: FormGroup = new FormGroup({});
@@ -44,13 +44,6 @@ export class UploadCvSubmitComponent implements OnInit {
 	filesUploaded = { profilePictureUploaded: true, cvUploaded: true };
 	certificates: Certificate[] = [];
 	modalSchema!: ModalWrapper;
-	statusIndicatorModalSchemas: ModalWrapper = {
-		title: 'agency.upload_cv',
-		isCloseButtonShown: false,
-		isSubmitButtonShown: false,
-		withDismissOnClose: false,
-	};
-	cvTraceId = '';
 
 	constructor(
 		private route: ActivatedRoute,
@@ -61,7 +54,6 @@ export class UploadCvSubmitComponent implements OnInit {
 		private websiteSettingsService: WebsiteSettingsService,
 		private currentUserService: CurrentUserService,
 		private technicalSettingsService: TechnicalSettingsService,
-		private registrationFormService: RegistrationFormService,
 	) {}
 
 	ngOnInit(): void {
@@ -81,6 +73,21 @@ export class UploadCvSubmitComponent implements OnInit {
 			isCloseButtonShown: false,
 		};
 		this.loadMandotaryCvFields();
+		if (this.jobseekerParsedData) {
+			this.certificates = this.jobseekerParsedData?.certificates || [];
+			this.generateJobseekerParsedDataCurrentOptions();
+		}
+	}
+
+	generateJobseekerParsedDataCurrentOptions(): void {
+		this.currentOptions = {};
+		const keys: (keyof User)[] = ['highest_education', 'nationality', 'gender'];
+		keys.forEach(key => {
+			const value = this.jobseekerParsedData?.[key];
+			if (value) {
+				this.currentOptions[key] = this.convertToOption(value);
+			}
+		});
 	}
 
 	loadMandotaryCvFields(): void {
@@ -141,11 +148,6 @@ export class UploadCvSubmitComponent implements OnInit {
 			cv,
 		} = submittedFormValue || {};
 
-		const isWithCvTraceId = this.websiteSettings.automatic_parsing_cv_enabled && cv;
-		if (isWithCvTraceId) {
-			this.generateCvTraceId();
-		}
-
 		return {
 			first_name,
 			last_name,
@@ -175,7 +177,6 @@ export class UploadCvSubmitComponent implements OnInit {
 				expected_monthly_salary_percentage_range,
 			}),
 			summary,
-			...(isWithCvTraceId && { cv_trace_id: this.cvTraceId }),
 		};
 	}
 
@@ -247,17 +248,5 @@ export class UploadCvSubmitComponent implements OnInit {
 		if (this.websiteSettings?.apply_new_agency_work_flow) {
 			this.isEmailRequired = !!((this.isAgency && this.candidateId) || !this.isAgency);
 		}
-	}
-
-	cancelPopulatingCv(): void {
-		this.registrationFormService
-			.cancelPopulatingCv({
-				cvTraceId: this.cvTraceId,
-			})
-			.subscribe();
-	}
-
-	generateCvTraceId(): void {
-		this.cvTraceId = Math.random().toString();
 	}
 }

@@ -14,14 +14,13 @@ import { RegistrationFormComponent } from './registration-form/registration-form
 import { FormBuilderModule } from '../technical-settings/form-builder/form-builder.module';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 import { AiCvDownloadOptionsModalComponent } from './profile/profile-components/general-information/ai-cv-download-options-modal/ai-cv-download-options-modal.component';
-import { RegistrationFormFillTypeComponent } from './registration-form/components/registration-form-fill-type/registration-form-fill-type.component';
+import { AiCvParsingModule } from '@v2/ai-cv-parsing/ai-cv-parsing.module';
 
 const components = [
 	RegistrationFormsListComponent,
 	RegistrationFormsListContainerComponent,
 	RegistrationFormComponent,
 	AiCvDownloadOptionsModalComponent,
-	RegistrationFormFillTypeComponent,
 ];
 @NgModule({
 	declarations: [components],
@@ -33,6 +32,7 @@ const components = [
 		NgbNavModule,
 		NgbModule,
 		FormBuilderModule,
+		AiCvParsingModule,
 	],
 	providers: [AgePipe, LocalizedDatePipe],
 	exports: [components],

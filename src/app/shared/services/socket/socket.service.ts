@@ -10,7 +10,7 @@ import {
 	SocketData,
 } from '@shared/models/socket.model';
 import { SOCKET_CHANNELS } from '@shared/constants/socket';
-import { RegistrationFormService } from 'src/app/modules/job-seeker/registration-form/services/registration-form.service';
+import { AiCvParsingService } from '@v2/ai-cv-parsing/ai-cv-parsing-service.service';
 import { QUEUE_JOB_ACTION_TYPE } from '@shared/constants/general';
 
 @Injectable({
@@ -23,7 +23,7 @@ export class SocketService {
 		private currentUserService: CurrentUserService,
 		private notificationService: NotificationsService,
 		private bulkFeedbackService: BulkFeedbackService,
-		public registrationFormService: RegistrationFormService,
+		private aiCvParsingService: AiCvParsingService,
 	) {
 		this.initializeSocket();
 	}
@@ -34,7 +34,7 @@ export class SocketService {
 		}: {
 			message_content: QueueCvPopulatingMessageContent;
 		}) =>
-			this.registrationFormService.setPopulatingCVMessageContentQueue({
+			this.aiCvParsingService.setPopulatingCVMessageContentQueue({
 				populatingCVMessageContent: message_content,
 			}),
 	};
