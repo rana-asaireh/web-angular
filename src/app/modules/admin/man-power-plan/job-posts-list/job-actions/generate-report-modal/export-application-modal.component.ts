@@ -77,7 +77,6 @@ export class ExportApplicationModalComponent implements OnInit {
 	generatePayload(): { selected_fields: { [key: string]: string }[] } {
 		const payload: { [key: string]: string }[] = [];
 		(Object.values(this.formGroup.value) as { [key: string]: boolean }[]).forEach(field => {
-			console.log(field);
 			Object.entries(field).forEach(([key, value]) => {
 				if (value) {
 					payload.push({ key });

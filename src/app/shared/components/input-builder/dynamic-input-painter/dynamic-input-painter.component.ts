@@ -430,10 +430,6 @@ export class DynamicInputPainterComponent implements OnChanges {
 					},
 				});
 				this.addSchemaControl();
-				setTimeout(() => {
-					console.log(this.formGroup.value);
-				}, 2000);
-
 				break;
 		}
 		this.ref.detectChanges();
