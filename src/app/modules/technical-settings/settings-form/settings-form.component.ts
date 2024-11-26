@@ -180,16 +180,6 @@ export class SettingsFormComponent implements OnInit {
 		},
 		validation: { required: true },
 	});
-	jobPostMinimumEducation = new Dropdown({
-		key: 'job_post_minimum_education',
-		value: '',
-		label: 'man_power_plan.minimum_education',
-		placeholder: 'man_power_plan.select',
-		options: [],
-		config: {
-			isSearchable: true,
-		},
-	});
 	addNationalId = new Checkbox({
 		key: 'show_national_id',
 		label: 'technical_settings.add_national_id',
