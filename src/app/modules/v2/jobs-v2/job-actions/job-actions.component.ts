@@ -331,7 +331,7 @@ export class JobActionsComponent implements OnInit {
 	performAction(action: any): void {
 		// ::TODO: Convert to Object keys and values
 		if (action.key === JOB_POST_ITEM_ACTIONS.DETAILS) {
-			this.jobPostListService.routeToJobDetails(
+			this.jobPostListService.showJobDetailsButtonClicked(
 				{ websiteSettings: this.websiteSettings },
 				{ jobPostId: this.jobPost._id },
 			);

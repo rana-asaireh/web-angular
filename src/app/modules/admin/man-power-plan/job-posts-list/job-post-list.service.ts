@@ -718,12 +718,12 @@ export class JobPostListService {
 		);
 	}
 
-	routeToJobDetails(
+	showJobDetailsButtonClicked(
 		{ websiteSettings }: { websiteSettings: WebsiteSettings },
 		{ jobPostId }: { jobPostId: string },
 	): void {
 		websiteSettings?.show_full_job_details && this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.HIRING_MANAGER)
-			? this.openJobPostSubmit({ jobPostId })
+			? this.openJobPostSubmitForm({ jobPostId })
 			: this.ShowJobDetails({ jobPostId });
 	}
 
@@ -738,7 +738,7 @@ export class JobPostListService {
 		this.localStorageService.setLocalStorageItem('queryParams', JSON.stringify(queryParams));
 	}
 
-	openJobPostSubmit({ jobPostId }: { jobPostId: string }): void {
+	openJobPostSubmitForm({ jobPostId }: { jobPostId: string }): void {
 		this.setPathToLocalStorage();
 		this.router.navigate([`/admin/man-power-plan/edit-vacancy/${jobPostId}`]);
 	}
