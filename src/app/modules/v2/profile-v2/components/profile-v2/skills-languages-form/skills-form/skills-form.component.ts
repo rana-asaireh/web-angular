@@ -8,7 +8,7 @@ import {
 	Output,
 	SimpleChanges,
 } from '@angular/core';
-import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { FormArray, FormBuilder, FormGroup, Validators, ValidatorFn } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { JobSeekerSkill, Skill } from '@shared/models/skills.model';
@@ -72,7 +72,7 @@ export class SkillsFormComponent implements OnInit, OnChanges {
 			{ _id: 'expert', option: 'fields_list.expert' },
 		],
 	};
-	@Input() hasSkillsValidationDisabled = false;
+	@Input() isSkillsValidationDisabled = false;
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -89,9 +89,7 @@ export class SkillsFormComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
-		const skillsValidators = this.hasSkillsValidationDisabled
-			? [Validators.maxLength(5)]
-			: [Validators.minLength(3), Validators.maxLength(5)];
+		const skillsValidators = this.getSkillsValidators();
 		// If no already saved skills
 		if (!changes?.sectionFormData?.currentValue) {
 			this.formGroup.addControl(
@@ -198,5 +196,10 @@ export class SkillsFormComponent implements OnInit, OnChanges {
 			this.skills.removeAt(index);
 			this.resetSkillsList();
 		}
+	}
+	getSkillsValidators(): ValidatorFn[] {
+		return this.isSkillsValidationDisabled
+			? [Validators.maxLength(5)]
+			: [Validators.minLength(3), Validators.maxLength(5)];
 	}
 }

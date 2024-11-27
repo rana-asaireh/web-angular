@@ -19,8 +19,8 @@ export class SkillsLanguagesFormModalComponent implements OnInit {
 		title: 'job_seeker.skills',
 		closeLabel: 'others.cancel',
 	};
-	hasSkillsValidationDisabled = false;
-	subTitle = '';
+	isSkillsValidationDisabled = false;
+	modalSubTitle = '';
 
 	constructor(
 		public modal: NgbActiveModal,
@@ -31,11 +31,11 @@ export class SkillsLanguagesFormModalComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.getWebsiteSettings();
-		this.updateSubTitle();
+		this.updateModalSubTitle();
 	}
 
-	updateSubTitle(): void {
-		this.subTitle = this.hasSkillsValidationDisabled
+	updateModalSubTitle(): void {
+		this.modalSubTitle = this.isSkillsValidationDisabled
 			? 'job_seeker.add_up_to_5_skills'
 			: 'job_seeker.add_3_to_5_skills';
 	}
@@ -60,6 +60,6 @@ export class SkillsLanguagesFormModalComponent implements OnInit {
 
 	getWebsiteSettings(): void {
 		const websiteSettings = this.websiteSettingsService.getWebsiteSettings();
-		this.hasSkillsValidationDisabled = websiteSettings?.disable_skills_validation;
+		this.isSkillsValidationDisabled = websiteSettings?.disable_skills_validation;
 	}
 }
