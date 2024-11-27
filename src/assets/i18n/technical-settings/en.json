@@ -283,6 +283,7 @@
         "hide_html_and_styles_editor": "Hide HTML & Styles Editor",
         "show_javascript_editor": "Show Javascript Editor",
         "hide_javascript_editor": "Hide Javascript Editor",
+        "disable_skills_validation": "Disable Skills Validation",
         "approver_cycle_for_offer_requisition": "Approver Cycle for offer requisition",
         "job_vacancy_approver_cycle_enabled": "Approver Cycle for Job Vacancy"
     }
