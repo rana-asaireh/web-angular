@@ -12,6 +12,7 @@
 1. we will have file structur as folllows, we have main moduels: admin and jobseeker and authintication (login).
 2. in each feaute we will have module and routes files, notice not routing module, just routes files, and we will import the routes file from each feature module ie: users, into the routing module of the main module, like admin.
 3. we will have also a three main layouts: authinticated, not found and unauthinticated, they will hold the basic layout in each case.
+
 4. anything can be shared should be in shared folder, components, pips, constants and services.
 5. no template in the same component.ts file, we should use separate html file for ts
 6. we will use angular-cli as much as we can, this will provide consistency.
