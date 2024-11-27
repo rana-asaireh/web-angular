@@ -93,10 +93,10 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 	}
 
 	showDetails(): void {
-		this.jobPostListService.showJobDetailsButtonClicked(
-			{ websiteSettings: this.websiteSettings },
-			{ jobPostId: this.jobPost._id },
-		);
+		this.jobPostListService.showJobDetailsButtonClicked({
+			canShowFullJobDetails: this.websiteSettings?.show_full_job_details,
+			jobPostId: this.jobPost._id,
+		});
 	}
 
 	getAgencies(jobPost: JobPost): string[] {

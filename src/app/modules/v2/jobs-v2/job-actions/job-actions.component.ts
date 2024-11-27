@@ -331,10 +331,10 @@ export class JobActionsComponent implements OnInit {
 	performAction(action: any): void {
 		// ::TODO: Convert to Object keys and values
 		if (action.key === JOB_POST_ITEM_ACTIONS.DETAILS) {
-			this.jobPostListService.showJobDetailsButtonClicked(
-				{ websiteSettings: this.websiteSettings },
-				{ jobPostId: this.jobPost._id },
-			);
+			this.jobPostListService.showJobDetailsButtonClicked({
+				canShowFullJobDetails: this.websiteSettings?.show_full_job_details,
+				jobPostId: this.jobPost._id,
+			});
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.RECEIVE_DETAILS) {
 			this.jobRequisitionsReceivedShowDetails();
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.SHARE_TO_AGENCY) {

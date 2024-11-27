@@ -20,7 +20,6 @@ import { JOB_POST_ITEM_ACTIONS, JOB_STATUS } from '@shared/constants/jobs';
 import { JobAction } from '@shared/models/job-post-item.model';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
-import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -718,11 +717,14 @@ export class JobPostListService {
 		);
 	}
 
-	showJobDetailsButtonClicked(
-		{ websiteSettings }: { websiteSettings: WebsiteSettings },
-		{ jobPostId }: { jobPostId: string },
-	): void {
-		websiteSettings?.show_full_job_details && this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.HIRING_MANAGER)
+	showJobDetailsButtonClicked({
+		jobPostId,
+		canShowFullJobDetails,
+	}: {
+		jobPostId: string;
+		canShowFullJobDetails?: boolean;
+	}): void {
+		canShowFullJobDetails && this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.HIRING_MANAGER)
 			? this.openJobPostSubmitForm({ jobPostId })
 			: this.ShowJobDetails({ jobPostId });
 	}
