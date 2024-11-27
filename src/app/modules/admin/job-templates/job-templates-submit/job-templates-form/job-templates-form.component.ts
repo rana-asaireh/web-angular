@@ -830,28 +830,26 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 	}
 
 	setDefaultValues(websiteSettings: WebsiteSettings): void {
-		const websiteSettingsDefaultValues = websiteSettings?.default_values;
-		if (websiteSettingsDefaultValues && websiteSettingsDefaultValues.job_post_sector) {
-			this.formGroup.controls.sector?.patchValue(websiteSettingsDefaultValues.job_post_sector._id);
+		const { job_post_sector, job_post_minimum_education } = websiteSettings?.default_values || {};
+		if (job_post_sector) {
+			this.formGroup.controls.sector?.patchValue(job_post_sector._id);
 			this.sector = this.setupCurrentOption(
 				{
 					id: -1,
-					key: websiteSettingsDefaultValues.job_post_sector._id,
-					value: websiteSettingsDefaultValues.job_post_sector.job_post,
+					key: job_post_sector._id,
+					value: job_post_sector.job_post,
 				},
-				{ ...this.sector, value: websiteSettingsDefaultValues.job_post_sector._id },
+				{ ...this.sector, value: job_post_sector._id },
 			);
-			if (websiteSettingsDefaultValues.job_post_minimum_education) {
-				this.formGroup.controls.minimum_education?.patchValue(
-					websiteSettingsDefaultValues.job_post_minimum_education._id,
-				);
+			if (job_post_minimum_education) {
+				this.formGroup.controls.minimum_education?.patchValue(job_post_minimum_education._id);
 				this.education = this.setupCurrentOption(
 					{
 						id: -1,
-						key: websiteSettingsDefaultValues.job_post_minimum_education._id,
-						value: websiteSettingsDefaultValues.job_post_minimum_education.job_post,
+						key: job_post_minimum_education._id,
+						value: job_post_minimum_education.job_post,
 					},
-					{ ...this.education, value: websiteSettingsDefaultValues.job_post_minimum_education._id },
+					{ ...this.education, value: job_post_minimum_education._id },
 				);
 			}
 		}

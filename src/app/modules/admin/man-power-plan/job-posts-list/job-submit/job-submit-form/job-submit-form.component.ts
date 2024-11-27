@@ -2106,23 +2106,30 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 
 	setDefaultValues(websiteSettings: WebsiteSettings): void {
 		const websiteSettingsDefaultValues = websiteSettings?.default_values;
+		const {
+			job_post_sector,
+			job_post_nationality,
+			job_post_city,
+			job_post_country_of_residence,
+			job_post_visa_status,
+			job_post_minimum_education,
+		} = websiteSettingsDefaultValues || {};
+
 		if (websiteSettingsDefaultValues) {
 			this.ref.detectChanges();
 			this.form.patchValue({
-				sector: websiteSettingsDefaultValues.job_post_sector?._id,
-				...(websiteSettingsDefaultValues.job_post_nationality?._id && {
-					nationalities: [websiteSettingsDefaultValues.job_post_nationality?._id],
+				sector: job_post_sector?._id,
+				...(job_post_nationality?._id && {
+					nationalities: [job_post_nationality?._id],
 				}),
-				country: websiteSettingsDefaultValues.job_post_country_of_residence?._id,
-				countryOfTheJob: websiteSettingsDefaultValues.job_post_country_of_residence?._id,
-				cityOfTheJob: websiteSettingsDefaultValues.job_post_city
-					? [websiteSettingsDefaultValues.job_post_city?._id]
-					: [],
-				visaStatus: websiteSettingsDefaultValues.job_post_visa_status?._id,
-				minimumEducation: websiteSettingsDefaultValues.job_post_minimum_education?._id,
+				country: job_post_country_of_residence?._id,
+				countryOfTheJob: job_post_country_of_residence?._id,
+				cityOfTheJob: job_post_city ? [job_post_city?._id] : [],
+				visaStatus: job_post_visa_status?._id,
+				minimumEducation: job_post_minimum_education?._id,
 			});
-			if (websiteSettingsDefaultValues.job_post_country_of_residence) {
-				this.selectedCountry = websiteSettingsDefaultValues.job_post_country_of_residence._id;
+			if (job_post_country_of_residence) {
+				this.selectedCountry = job_post_country_of_residence._id;
 				this.loadCountryCities(1, false);
 			}
 			this.setupDefaultFieldsCurrentOptions(websiteSettings);
