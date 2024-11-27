@@ -1710,6 +1710,10 @@ export class SettingsFormComponent implements OnInit {
 				disable_skills_validation,
 				phone_default_country,
 				company_website,
+				prevent_adding_job_without_recruiter,
+				approver_cycle_for_offer_requisition,
+				job_vacancy_approver_cycle_enabled,
+				automatic_parsing_cv_enabled,
 			} = websiteSettings;
 			let formValue: any = {};
 			this.isMultiEmployerEnable = {
