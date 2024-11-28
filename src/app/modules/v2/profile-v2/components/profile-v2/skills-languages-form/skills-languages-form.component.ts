@@ -19,6 +19,11 @@ export class SkillsLanguagesFormComponent {
 	openSkillModal(): void {
 		const skillModal = this.modalService.open(SkillsLanguagesFormModalComponent);
 		skillModal.componentInstance.sectionData = { value: this.profile?.skills };
-		skillModal.result.then(() => this.profileUpdated.emit());
+		skillModal.result.then(
+			() => {
+				this.profileUpdated.emit();
+			},
+			() => {},
+		);
 	}
 }
