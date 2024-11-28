@@ -57,6 +57,10 @@ export class ShareWithClientModalComponent implements OnInit {
 	}
 
 	submitModal(): void {
+		this.formGroup.markAllAsTouched();
+		if (this.formGroup.invalid) {
+			return;
+		}
 		const payload = this.preparePayloadForSubmittion();
 		this.activeModal.close(payload);
 	}

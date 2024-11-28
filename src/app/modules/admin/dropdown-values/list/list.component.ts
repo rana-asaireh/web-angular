@@ -381,14 +381,15 @@ export class ListComponent implements OnInit, OnChanges {
 					},
 				];
 			}
-			this.extraFields?.forEach((field: DynamicInput) => {
+			const clonedExtraFields = JSON.parse(JSON.stringify(this.extraFields));
+			clonedExtraFields?.forEach((field: DynamicInput) => {
 				field.value = item[field.key];
 			});
 			this.dropdownValuesPopupService
 				.openCreatePopup(
 					this.translate.instant('settings.dropdown_values.update'),
 					[...extraInputFields, nameFields],
-					this.extraFields,
+					clonedExtraFields,
 				)
 				.result.then(
 					(result: any) => {

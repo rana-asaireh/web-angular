@@ -1,5 +1,6 @@
 import { apiPaths } from '@shared/api-paths';
 import { CONTROLLER_TYPES, IMAGE_EXTENSIONS, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { COLORS } from '@shared/constants/website-settings';
 import { ApiPaths } from '@shared/models/dropdown-values.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 
@@ -50,7 +51,10 @@ const {
 	companies,
 } = apiPaths.admin.dropdownValues;
 
-const primaryColor = getComputedStyle(document.documentElement).getPropertyValue('--primary');
+const primaryColor = getComputedStyle(document.documentElement).getPropertyValue(COLORS.primary);
+const seconderyColor = getComputedStyle(document.documentElement).getPropertyValue(COLORS.secondary);
+const headingsColor = getComputedStyle(document.documentElement).getPropertyValue(COLORS.headings);
+const bodyColor = getComputedStyle(document.documentElement).getPropertyValue(COLORS.bodyColor);
 
 export const dropDownsSchema: DropdownSchema = {
 	job_post: {
@@ -63,31 +67,40 @@ export const dropDownsSchema: DropdownSchema = {
 					key: 'logo',
 					type: INPUT_BUILDER_TYPES.UPLOAD,
 					label: 'settings.dropdown_values.logo',
-					config: { extensions: IMAGE_EXTENSIONS, accept: 'image/*', hideTopLabel: true },
+					config: {
+						extensions: IMAGE_EXTENSIONS,
+						accept: 'image/*',
+						hideTopLabel: true,
+						showPreviewContainer: true,
+						fileUploadType: 'with-button',
+					},
+					validations: {
+						exists: true,
+					},
 				},
 				{
 					key: 'primary_color',
 					type: CONTROLLER_TYPES.COLOR_PICKER,
-					label: 'settings.theme.primary_color',
+					label: 'settings.dropdown_values.primary_color',
 					value: primaryColor,
 				},
 				{
 					key: 'secondary_color',
 					type: CONTROLLER_TYPES.COLOR_PICKER,
-					label: 'settings.theme.secondary_color',
-					value: primaryColor,
+					label: 'settings.dropdown_values.secondary_color',
+					value: seconderyColor,
 				},
 				{
 					key: 'text_color',
 					type: CONTROLLER_TYPES.COLOR_PICKER,
-					label: 'settings.theme.text_color',
-					value: primaryColor,
+					label: 'settings.dropdown_values.text_color',
+					value: headingsColor,
 				},
 				{
 					key: 'heading_color',
 					type: CONTROLLER_TYPES.COLOR_PICKER,
-					label: 'settings.theme.heading_color',
-					value: primaryColor,
+					label: 'settings.dropdown_values.heading_color',
+					value: bodyColor,
 				},
 			],
 		},
