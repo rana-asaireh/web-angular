@@ -89,9 +89,14 @@
 						}}
 					</span>
 					<div class="text-black-50">
-						<ng-container *ngIf="folder?.created_by?.full_name">
-							<span>{{ folder?.created_by?.full_name }}</span>
-							<span>{{ (folder?.created_by?.full_name ? 'others.on' : '') | translate }} </span>
+						<ng-container *ngIf="folder?.updated_by?.full_name || folder?.updated_by?.at">
+							<span>{{ folder?.updated_by?.full_name || folder?.created_by?.full_name }}</span>
+							<span
+								>{{
+									(folder?.updated_by?.full_name || folder?.created_by?.full_name ? 'others.on' : '')
+										| translate
+								}}
+							</span>
 						</ng-container>
 
 						<span *ngIf="folder?.updated_by?.at"> <hyr-date [date]="folder?.updated_at"></hyr-date></span>
