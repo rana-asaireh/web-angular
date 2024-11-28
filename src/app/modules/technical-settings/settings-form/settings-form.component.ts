@@ -1566,17 +1566,29 @@ export class SettingsFormComponent implements OnInit {
 			};
 
 			if (websiteSettingsDefaultValues) {
+				const {
+					job_post_country_of_residence,
+					job_post_nationality,
+					job_post_sector,
+					jobseeker_country_of_residence,
+					jobseeker_nationality,
+					job_post_city,
+					jobseeker_sector,
+					job_post_visa_status,
+					interview_time_zone,
+					job_post_minimum_education,
+				} = websiteSettingsDefaultValues || {};
 				formValue = {
-					job_post_country_of_residence: websiteSettingsDefaultValues.job_post_country_of_residence?._id,
-					job_post_nationality: websiteSettingsDefaultValues.job_post_nationality?._id,
-					job_post_sector: websiteSettingsDefaultValues.job_post_sector?._id,
-					jobseeker_country_of_residence: websiteSettingsDefaultValues.jobseeker_country_of_residence?._id,
-					jobseeker_nationality: websiteSettingsDefaultValues.jobseeker_nationality?._id,
-					jobseeker_sector: websiteSettingsDefaultValues.jobseeker_sector?._id,
-					job_post_city: websiteSettingsDefaultValues.job_post_city?._id,
-					job_post_visa_status: websiteSettingsDefaultValues.job_post_visa_status?._id,
-					interview_time_zone: websiteSettingsDefaultValues.interview_time_zone?._id,
-					job_post_minimum_education: websiteSettingsDefaultValues?.job_post_minimum_education?._id,
+					job_post_country_of_residence: job_post_country_of_residence?._id,
+					job_post_nationality: job_post_nationality?._id,
+					job_post_sector: job_post_sector?._id,
+					jobseeker_country_of_residence: jobseeker_country_of_residence?._id,
+					jobseeker_nationality: jobseeker_nationality?._id,
+					jobseeker_sector: jobseeker_sector?._id,
+					job_post_city: job_post_city?._id,
+					job_post_visa_status: job_post_visa_status?._id,
+					interview_time_zone: interview_time_zone?._id,
+					job_post_minimum_education: job_post_minimum_education?._id,
 				};
 			}
 
