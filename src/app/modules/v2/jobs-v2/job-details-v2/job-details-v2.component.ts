@@ -94,6 +94,7 @@ export class JobDetailsV2Component implements OnInit {
 	canSeeApplications = false;
 	closedByFullName = '';
 	shouldShowDatePublished = true;
+	isDatePublishedVisible = true;
 
 	init(): void {
 		this.canShowDetails =
@@ -185,6 +186,7 @@ export class JobDetailsV2Component implements OnInit {
 		});
 		this.agencies = this.getAgenciesString();
 		this.closedByFullName = this.fullNamePipe.transform(this.jobDetails?.closed_by);
+		this.isDatePublishedVisible = !!this.jobDetails?.hidden_fields?.date_published;
 	}
 
 	ngOnInit(): void {

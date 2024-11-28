@@ -125,6 +125,7 @@ export class JobPostSubmitService {
 		basicDetailsOnly?: boolean,
 		isInviewsEnabled?: boolean,
 		selectedInviewsData?: SelectedInviewsData,
+		visibilityFormStatus?: { [key: string]: boolean },
 	): JobPost {
 		const {
 			title,
@@ -207,6 +208,7 @@ export class JobPostSubmitService {
 			visibleToJobseeker,
 			stages,
 			stage_template,
+			publishingDate,
 		} = formData;
 
 		const jobRequestLimited = formData.isJobRequestLimited;
@@ -243,6 +245,7 @@ export class JobPostSubmitService {
 			minimum_education: !!isEducationRequirementVisible,
 			job_type: !!isJobTypeVisible,
 			languages: !!isLanguagesVisible,
+			date_published: !visibilityFormStatus?.publishingDate ? true : !!publishingDate,
 		};
 		const benefits = Object.keys(benefitsFormGroup || {}).filter(key => benefitsFormGroup[key]);
 		if (basicDetailsOnly) {

@@ -233,6 +233,17 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			switchSize: 'sm',
 		},
 	});
+
+	isPublishDateVisible: InputBase<string | boolean> = new Checkbox({
+		key: 'isPublishDateVisible',
+		label: 'publish_date_visibility',
+		value: true,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	});
 	jobRequestStartDate = new Datepicker({
 		key: 'jobRequestStartDate',
 		label: 'from',
@@ -868,13 +879,26 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			lastScroll: 0,
 		},
 		{
-			classes: 'col-md-6 col-xl-4 col-xxl-3 justify-content-center px-2',
+			classes: 'col-md-6 col-xl-4 col-xxl-3 justify-content-center mb-3 mx-n3',
 			key: 'drivingLicense',
 			label: 'driving_license',
 			visibilityField: 'isDrivingLicenseVisible',
 			configs: {
 				hideTopLabel: true,
 				isBlock: true,
+			},
+		},
+		{
+			classes: 'col-md-6 col-xl-4 col-xxl-3 justify-content-center mb-3',
+			key: 'publishingDate',
+			label: 'publish_date_visibility',
+			value: true,
+			configs: {
+				hideTopLabel: true,
+				isSwitch: true,
+				switchSize: 'sm',
+				isBlock: true,
+				tooltipMessage: 'man_power_plan.is_visible_on_job_seeker_side_v1',
 			},
 		},
 		{
@@ -1641,6 +1665,11 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				schema: this.isJobRequestLimited,
 			});
 			this.addFormControlToFormGroup({
+				name: 'publishingDate',
+				key: 'publishingDate',
+				schema: this.isPublishDateVisible,
+			});
+			this.addFormControlToFormGroup({
 				name: 'jobRequestStartDate',
 				key: 'jobRequestLimited',
 				schema: this.jobRequestStartDate,
@@ -1827,6 +1856,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				isEducationRequirementVisible: this.formInitialValue.hiddenFields?.minimum_education,
 				isJobTypeVisible: this.formInitialValue.hiddenFields?.job_type,
 				isLanguagesVisible: this.formInitialValue.hiddenFields?.languages,
+				publishingDate: this.formInitialValue.hiddenFields?.date_published,
 			});
 			if (this.formInitialValue.orgStructure && this.adminList?.docs?.length) {
 				this.form.get('orgStructure')?.setValue(this.formInitialValue.orgStructure);

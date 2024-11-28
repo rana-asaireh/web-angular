@@ -369,11 +369,9 @@
 					<div class="d-flex flex-wrap w-100 pt-3 no-gutters px-2" *ngIf="extraDetailsFields">
 						<ng-container *ngFor="let field of extraDetailsFields">
 							<div
-								class="d-flex flex-column align-items-start"
+								class="d-flex flex-column align-items-start px-2"
 								[ngClass]="
-									field?.configs?.isBlock
-										? 'w-100 mb-3 px-0'
-										: [field.classes || field.groupClasses || '', 'px-2']
+									field?.configs?.isBlock ? 'w-100 mb-3' : [field.classes || field.groupClasses || '']
 								"
 								*ngIf="
 									field.key && !websiteSettingsService.isHiddenField(field.key ? field.key : '') && !field.isHidden && visibilityFormStatus?.[field.key]

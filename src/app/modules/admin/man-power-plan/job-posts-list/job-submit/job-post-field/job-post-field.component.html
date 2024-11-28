@@ -29,7 +29,7 @@
 		</div>
 	</ng-container>
 
-	<ng-container *ngIf="inputSchema?.controlType !== 'checkbox'">
+	<ng-container *ngIf="inputSchema?.controlType !== 'checkbox' || !visibilityField">
 		<hyr-form-input
 			[input]="inputSchema"
 			[form]="formGroup"
@@ -41,7 +41,10 @@
 			(textBoxUpdated)="textBoxChanged($event, inputSchema)"
 			(textBoxChange)="textBoxChanged($event, inputSchema)"
 			(dateUpdated)="dateUpdated.emit($event)"
+			[ngbTooltip]="field?.configs?.tooltipMessage | translate"
+			[placement]="currentWebsiteLanguage === LANGUAGE.AR ? 'top-end' : 'top-start'"
 		>
+			>
 		</hyr-form-input>
 	</ng-container>
 </form>

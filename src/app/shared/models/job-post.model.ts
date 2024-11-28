@@ -348,6 +348,7 @@ export interface HiddenFields {
 	minimum_education: boolean;
 	job_type: boolean;
 	languages: boolean;
+	date_published: boolean;
 }
 
 export interface ExternalShare {

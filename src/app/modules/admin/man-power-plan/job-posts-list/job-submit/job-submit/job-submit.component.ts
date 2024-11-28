@@ -566,6 +566,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 			false,
 			this.websiteSettings?.inviews_settings?.enabled,
 			this.selectedInviewsData,
+			this.visibilityFormStatus,
 		) as JobPost;
 		const copyJobObject = this.activatedRoute?.snapshot?.queryParams || {};
 		data = {
@@ -653,6 +654,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 			!!!this.isFullDetails,
 			this.websiteSettings?.inviews_settings?.enabled,
 			this.selectedInviewsData,
+			this.visibilityFormStatus,
 		) as JobPost;
 
 		if (this.jobPost?.publishing_date && this.websiteSettings?.inviews_settings?.enabled) {
