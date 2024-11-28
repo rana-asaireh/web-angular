@@ -2129,33 +2129,40 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	}
 
 	setDefaultValues(websiteSettings: WebsiteSettings): void {
-		const websiteSettingsDefaultValues = websiteSettings.default_values;
+		const websiteSettingsDefaultValues = websiteSettings?.default_values;
+		const {
+			job_post_sector,
+			job_post_nationality,
+			job_post_city,
+			job_post_country_of_residence,
+			job_post_visa_status,
+			job_post_minimum_education,
+		} = websiteSettingsDefaultValues || {};
+
 		if (websiteSettingsDefaultValues) {
 			this.ref.detectChanges();
 			this.form.patchValue({
-				sector: websiteSettingsDefaultValues.job_post_sector?._id,
-				...(websiteSettingsDefaultValues.job_post_nationality?._id && {
-					nationalities: [websiteSettingsDefaultValues.job_post_nationality?._id],
+				sector: job_post_sector?._id,
+				...(job_post_nationality?._id && {
+					nationalities: [job_post_nationality?._id],
 				}),
-				country: websiteSettingsDefaultValues.job_post_country_of_residence?._id,
-				countryOfTheJob: websiteSettingsDefaultValues.job_post_country_of_residence?._id,
-				cityOfTheJob: websiteSettingsDefaultValues.job_post_city
-					? [websiteSettingsDefaultValues.job_post_city?._id]
-					: [],
-				visaStatus: websiteSettingsDefaultValues.job_post_visa_status?._id,
-				minimumEducation: websiteSettings.default_values?.job_post_minimum_education?._id,
+				country: job_post_country_of_residence?._id,
+				countryOfTheJob: job_post_country_of_residence?._id,
+				cityOfTheJob: job_post_city ? [job_post_city?._id] : [],
+				visaStatus: job_post_visa_status?._id,
+				minimumEducation: job_post_minimum_education?._id,
 			});
-			if (websiteSettingsDefaultValues.job_post_country_of_residence) {
-				this.selectedCountry = websiteSettingsDefaultValues.job_post_country_of_residence._id;
+			if (job_post_country_of_residence) {
+				this.selectedCountry = job_post_country_of_residence._id;
 				this.loadCountryCities(1, false);
 			}
-			this.setupDefaultFieldsCurrentOptions(websiteSettingsDefaultValues);
+			this.setupDefaultFieldsCurrentOptions(websiteSettings);
 		}
 	}
 
-	setupDefaultFieldsCurrentOptions(websiteSettingsDefaultValues: WebsiteSettingsDefaultValues): void {
+	setupDefaultFieldsCurrentOptions(websiteSettings: WebsiteSettings): void {
 		const { job_post_sector, job_post_nationality, job_post_country_of_residence, job_post_minimum_education } =
-			websiteSettingsDefaultValues || {};
+			websiteSettings?.default_values || {};
 		// sector
 		const sectorField = this.getExtraDetailsFieldSchema('sector');
 		if (job_post_sector && sectorField) {
@@ -3164,13 +3171,11 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				fieldValue.forEach((value, index) => {
 					if (!options.find(item => value === item.key)) {
 						const fieldObject = this.formInitialValue?.[fieldName + 'Item']?.[index];
+						const { job_post, name } = fieldObject?.translations?.[this.language] || fieldObject || {};
 						options.push({
 							id: options.length,
 							key: fieldObject?._id,
-							value: fieldObject?.translations
-								? fieldObject?.translations?.[this.language].job_post ||
-								  fieldObject?.translations?.[this.language].name
-								: fieldObject.job_post || fieldObject.name,
+							value: job_post || name,
 						});
 					}
 				});
@@ -3181,14 +3186,13 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 						0,
 						...[this.formInitialValue[fieldName + 'Item']]
 							.filter((fieldObject: any) => fieldObject._id !== ALL_OPTIONS_ID)
-							.map((fieldObject: any, index: number) => {
+							.map(({ _id, translations, job_post, name }, index: number) => {
+								const { job_post: jobPostTranslated, name: nameTranslated } =
+									translations?.[this.language] || {};
 								return {
 									id: index,
-									key: fieldObject._id,
-									value: fieldObject?.translations
-										? fieldObject?.translations?.[this.language].job_post ||
-										  fieldObject?.translations?.[this.language].name
-										: fieldObject.job_post || fieldObject.name,
+									key: _id,
+									value: jobPostTranslated || nameTranslated || job_post || name,
 								};
 							}),
 					);
