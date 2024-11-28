@@ -2137,36 +2137,31 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	}
 
 	setupDefaultFieldsCurrentOptions(websiteSettings: WebsiteSettings): void {
-		const websiteSettingsDefaultValues = websiteSettings?.default_values;
+		const { job_post_sector, job_post_nationality, job_post_country_of_residence, job_post_minimum_education } =
+			websiteSettings?.default_values || {};
 		// sector
 		const sectorField = this.getExtraDetailsFieldSchema('sector');
-		if (websiteSettingsDefaultValues?.job_post_sector && sectorField) {
-			this.setupFieldCurrentOption(sectorField, websiteSettingsDefaultValues.job_post_sector);
+		if (job_post_sector && sectorField) {
+			this.setupFieldCurrentOption(sectorField, job_post_sector);
 		}
 		// nationality
 		const nationalitiesField = this.getExtraDetailsFieldSchema('nationalities');
-		if (websiteSettingsDefaultValues?.job_post_nationality && nationalitiesField) {
-			this.setupFieldCurrentOption(nationalitiesField, websiteSettingsDefaultValues.job_post_nationality);
+		if (job_post_nationality && nationalitiesField) {
+			this.setupFieldCurrentOption(nationalitiesField, job_post_nationality);
 		}
 		// country of residence
 		const countryField = this.getExtraDetailsFieldSchema('country');
-		if (websiteSettingsDefaultValues?.job_post_country_of_residence && countryField) {
-			this.setupFieldCurrentOption(countryField, websiteSettingsDefaultValues.job_post_country_of_residence);
+		if (job_post_country_of_residence && countryField) {
+			this.setupFieldCurrentOption(countryField, job_post_country_of_residence);
 		}
 		// country of the job
 		const countryOfTheJobField = this.getExtraDetailsFieldSchema('countryOfTheJob');
-		if (websiteSettingsDefaultValues?.job_post_country_of_residence && countryOfTheJobField) {
-			this.setupFieldCurrentOption(
-				countryOfTheJobField,
-				websiteSettingsDefaultValues.job_post_country_of_residence,
-			);
+		if (job_post_country_of_residence && countryOfTheJobField) {
+			this.setupFieldCurrentOption(countryOfTheJobField, job_post_country_of_residence);
 		}
 		const minimumEducationField = this.getExtraDetailsFieldSchema('minimumEducation');
-		if (websiteSettingsDefaultValues?.job_post_minimum_education && minimumEducationField) {
-			this.setupFieldCurrentOption(
-				minimumEducationField,
-				websiteSettingsDefaultValues?.job_post_minimum_education,
-			);
+		if (job_post_minimum_education && minimumEducationField) {
+			this.setupFieldCurrentOption(minimumEducationField, job_post_minimum_education);
 		}
 	}
 
