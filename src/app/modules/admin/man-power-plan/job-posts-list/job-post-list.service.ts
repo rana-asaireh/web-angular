@@ -1,5 +1,5 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { Injectable } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { apiPaths } from '@shared/api-paths';
@@ -23,7 +23,7 @@ import { upperCase } from '@shared/utilities/string';
 import { JobPostingServiceGetModel, ShareJobRequestModel } from '@shared/models/job-posting-service.model';
 import { Approver } from '@shared/models/approver.model';
 import { Admin } from '@shared/models/admin.model';
-import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
+import { ADMIN_ROLES, FIXED_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { JOB_POST_ITEM_ACTIONS, JOB_STATUS } from '@shared/constants/jobs';
 import { JobAction } from '@shared/models/job-post-item.model';
 import { LANGUAGE } from '@shared/constants/website-settings';
@@ -33,6 +33,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { InputBase } from '@shared/components/form-inputs/input-base';
+import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
 
 @Injectable({
 	providedIn: 'root',
@@ -261,6 +262,8 @@ export class JobPostListService {
 		private router: Router,
 		private translateService: TranslateService,
 		private toastService: ToastService,
+		private localStorageService: LocalStorageService,
+		private route: ActivatedRoute,
 	) {}
 
 	createWithBasicDetails(data: JobPost): Observable<any> {
@@ -949,5 +952,33 @@ export class JobPostListService {
 			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key);
 
 		return { canCreate, canUpdate, canDelete, canSuggest, canSeeVacancyDropDown };
+	}
+
+	showJobDetailsButtonClicked({
+		jobPostId,
+		canShowFullJobDetails,
+	}: {
+		jobPostId: string;
+		canShowFullJobDetails?: boolean;
+	}): void {
+		canShowFullJobDetails && this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.HIRING_MANAGER)
+			? this.openJobPostSubmitForm({ jobPostId })
+			: this.ShowJobDetails({ jobPostId });
+	}
+
+	ShowJobDetails({ jobPostId }: { jobPostId: string }): void {
+		this.setPathToLocalStorage();
+		this.router.navigate([`admin/man-power-plan/details`, { jobPostId }]);
+	}
+
+	setPathToLocalStorage(): void {
+		const queryParams = this.route.snapshot.queryParams;
+		this.localStorageService.setLocalStorageItem('path', location.pathname);
+		this.localStorageService.setLocalStorageItem('queryParams', JSON.stringify(queryParams));
+	}
+
+	openJobPostSubmitForm({ jobPostId }: { jobPostId: string }): void {
+		this.setPathToLocalStorage();
+		this.router.navigate([`/admin/man-power-plan/edit-vacancy/${jobPostId}`]);
 	}
 }
