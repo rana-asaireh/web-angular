@@ -52,7 +52,6 @@ export class ShareWithClientModalComponent {
 
 	preparePayloadForSubmittion(): { company_id: string; selected_fields: string[] } {
 		const { company_id, exportableFieldsFormGroup, checkListExportableFieldsFormGroup } = this.formGroup.value;
-		console.log(checkListExportableFieldsFormGroup);
 		const payload = {
 			company_id,
 			selected_fields: this.exportableFieldsService.formatSelectedFields({

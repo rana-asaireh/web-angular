@@ -11,6 +11,7 @@ import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisiti
 export class ExportApplicationsFieldsComponent implements OnInit {
 	@Input() jobPostId!: string;
 	@Input() formGroup!: FormGroup;
+	@Input() isSharedWithClient = false;
 	@Output() exportableFieldsLoaded = new EventEmitter();
 	isLoading = true;
 	hasAnyExportableFields = true;
@@ -40,10 +41,28 @@ export class ExportApplicationsFieldsComponent implements OnInit {
 			.getExportableFieldsList({ job_id: this.jobPostId })
 			.subscribe(({ check_list_exportable_fields, exportable_fields }) => {
 				this.jobApplicationExportableFields = exportable_fields;
-				this.checkListExportableFields = check_list_exportable_fields;
+				this.checkListExportableFields = this.fillChecklistExportableFields({
+					checklistExportableFields: check_list_exportable_fields,
+				});
 				this.isLoading = false;
 				this.updateExportableFieldsConditions();
 			});
+	}
+
+	fillChecklistExportableFields({
+		checklistExportableFields,
+	}: {
+		checklistExportableFields: ExportableFields[];
+	}): ExportableFields[] {
+		if (!this.isSharedWithClient) {
+			return checklistExportableFields;
+		}
+		return checklistExportableFields.map(checklistExportableField => {
+			return {
+				label: checklistExportableField.label,
+				key: checklistExportableField.label,
+			};
+		});
 	}
 
 	updateExportableFieldsConditions(): void {
