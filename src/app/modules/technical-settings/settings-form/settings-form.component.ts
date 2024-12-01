@@ -1258,6 +1258,18 @@ export class SettingsFormComponent implements OnInit {
 		},
 	};
 
+	onHoldEmailEnabled: DynamicInput = {
+		key: 'on_hold_email_enabled',
+		label: 'technical_settings.on_hold_email_enabled',
+		value: false,
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+
 	delegationFeature: DynamicInput = {
 		key: 'delegation_feature',
 		label: 'technical_settings.delegation_feature',
@@ -1613,6 +1625,7 @@ export class SettingsFormComponent implements OnInit {
 				value: websiteSettings.enable_jobseeker_view_as_internal,
 			};
 			formValue.can_recruiter_accept_interview = websiteSettings.can_recruiter_accept_interview;
+			formValue.on_hold_email_enabled = websiteSettings.on_hold_email_enabled;
 			formValue.head_scripts = websiteSettings.head_scripts;
 			formValue.body_scripts = websiteSettings.body_scripts;
 			formValue.job_seeker_can_see_stages = websiteSettings.job_seeker_can_see_stages;
@@ -2041,6 +2054,7 @@ export class SettingsFormComponent implements OnInit {
 						}
 						return domain.label;
 					}),
+				on_hold_email_enabled: this.formGroup.value.on_hold_email_enabled,
 				filter_by_org: this.formGroup.value.filter_by_org,
 				template_job_code_immutable: this.formGroup.value.template_job_code_immutable,
 				acceptance_reason_required: this.formGroup.value.acceptance_reason_required,
