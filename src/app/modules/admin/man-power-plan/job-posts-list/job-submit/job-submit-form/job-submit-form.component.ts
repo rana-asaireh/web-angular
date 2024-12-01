@@ -271,107 +271,29 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	orgStructureLevelApproverSchemas: Dropdown<{}>[] = [];
 	orgStructureLevelHiringManagersSchemas: any[] = [];
 	// fields that will have visibility option on job seeker side
+
 	visibilityOnJobSeekersFields = {
-		isGenderVisible: new Checkbox({
-			key: 'isGenderVisible',
-			label: 'man_power_plan.visibility',
-			value: false,
-			config: {
-				hideTopLabel: true,
-				isSwitch: true,
-				switchSize: 'sm',
-			},
+		isGenderVisible: this.createVisibilityCheckboxField({ fieldKey: 'isGenderVisible', defaultValue: false }),
+		isMonthlySalaryVisible: this.createVisibilityCheckboxField({
+			fieldKey: 'isMonthlySalaryVisible',
+			defaultValue: false,
 		}),
-		isMonthlySalaryVisible: new Checkbox({
-			key: 'isMonthlySalaryVisible',
-			label: 'man_power_plan.visibility',
-			value: false,
-			config: {
-				hideTopLabel: true,
-				isSwitch: true,
-				switchSize: 'sm',
-			},
+		isMaritalStatusVisible: this.createVisibilityCheckboxField({
+			fieldKey: 'isMaritalStatusVisible',
+			defaultValue: false,
 		}),
-		isMaritalStatusVisible: new Checkbox({
-			key: 'isMaritalStatusVisible',
-			label: 'man_power_plan.visibility',
-			value: false,
-			config: {
-				hideTopLabel: true,
-				isSwitch: true,
-				switchSize: 'sm',
-			},
+		isJoiningDateVisible: this.createVisibilityCheckboxField({
+			fieldKey: 'isJoiningDateVisible',
+			defaultValue: false,
 		}),
-		isJoiningDateVisible: new Checkbox({
-			key: 'isJoiningDateVisible',
-			label: 'man_power_plan.visibility',
-			value: false,
-			config: {
-				hideTopLabel: true,
-				isSwitch: true,
-				switchSize: 'sm',
-			},
+		isJobExpiryDateVisible: this.createVisibilityCheckboxField({ fieldKey: 'isJobExpiryDateVisible' }),
+		isSectorVisible: this.createVisibilityCheckboxField({ fieldKey: 'isSectorVisible' }),
+		isDrivingLicenseVisible: this.createVisibilityCheckboxField({ fieldKey: 'isDrivingLicenseVisible' }),
+		isExperienceLevelVisible: this.createVisibilityCheckboxField({ fieldKey: 'isExperienceLevelVisible' }),
+		isEducationRequirementVisible: this.createVisibilityCheckboxField({
+			fieldKey: 'isEducationRequirementVisible',
 		}),
-		isJobExpiryDateVisible: new Checkbox({
-			key: 'isJobExpiryDateVisible',
-			label: 'man_power_plan.visibility',
-			value: true,
-			config: {
-				hideTopLabel: true,
-				isSwitch: true,
-				switchSize: 'sm',
-			},
-		}),
-		isSectorVisible: new Checkbox({
-			key: 'isSectorVisible',
-			label: 'man_power_plan.visibility',
-			value: true,
-			config: {
-				hideTopLabel: true,
-				isSwitch: true,
-				switchSize: 'sm',
-			},
-		}),
-		isDrivingLicenseVisible: new Checkbox({
-			key: 'isDrivingLicenseVisible',
-			label: 'man_power_plan.visibility',
-			value: true,
-			config: {
-				hideTopLabel: true,
-				isSwitch: true,
-				switchSize: 'sm',
-			},
-		}),
-		isExperienceLevelVisible: new Checkbox({
-			key: 'isExperienceLevelVisible',
-			label: 'man_power_plan.visibility',
-			value: true,
-			config: {
-				hideTopLabel: true,
-				isSwitch: true,
-				switchSize: 'sm',
-			},
-		}),
-		isEducationRequirementVisible: new Checkbox({
-			key: 'isEducationRequirementVisible',
-			label: 'man_power_plan.visibility',
-			value: true,
-			config: {
-				hideTopLabel: true,
-				isSwitch: true,
-				switchSize: 'sm',
-			},
-		}),
-		isJobTypeVisible: new Checkbox({
-			key: 'isJobTypeVisible',
-			label: 'man_power_plan.visibility',
-			value: true,
-			config: {
-				hideTopLabel: true,
-				isSwitch: true,
-				switchSize: 'sm',
-			},
-		}),
+		isJobTypeVisible: this.createVisibilityCheckboxField({ fieldKey: 'isJobTypeVisible' }),
 	};
 
 	extraDetailsFields: JobPostField[] = [
@@ -3685,5 +3607,24 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		if (this.visibilityFormStatus?.[key]) {
 			this.form.addControl(name, schema ? this.inputsGenerator.generateFormControl(schema) : new FormControl(''));
 		}
+	}
+
+	createVisibilityCheckboxField({
+		fieldKey,
+		defaultValue = true,
+	}: {
+		fieldKey: string;
+		defaultValue?: boolean;
+	}): Checkbox {
+		return new Checkbox({
+			key: fieldKey,
+			label: 'man_power_plan.visibility',
+			value: defaultValue,
+			config: {
+				hideTopLabel: true,
+				isSwitch: true,
+				switchSize: 'sm',
+			},
+		});
 	}
 }

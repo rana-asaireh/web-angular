@@ -1,7 +1,7 @@
 <form *ngIf="!inputSchemas.length">
 	<ng-container *ngIf="visibilityField">
-		<div class="d-flex justify-content-between">
-			<ng-container *ngIf="inputSchema?.controlType !== 'checkbox'; else checkboxInput">
+			<ng-container *ngIf="inputSchema?.controlType !== CONTROLLER_TYPES.CHECKBOX; else checkboxInput">
+				<div class="d-flex justify-content-between">
 				<label>
 					{{ inputSchema.label | translate
 					}}<span
@@ -13,6 +13,7 @@
 				</label>
 				<div [ngbTooltip]="'man_power_plan.is_visible_on_job_seeker_side_v1' | translate">
 					<hyr-form-input [input]="visibilityField" [form]="formGroup"></hyr-form-input>
+				</div>
 				</div>
 			</ng-container>
 			<ng-template #checkboxInput>
@@ -26,10 +27,9 @@
 					</div>
 				</div>
 			</ng-template>
-		</div>
 	</ng-container>
 
-	<ng-container *ngIf="inputSchema?.controlType !== 'checkbox' || !visibilityField">
+	<ng-container *ngIf="inputSchema?.controlType !== CONTROLLER_TYPES.CHECKBOX || !visibilityField">
 		<hyr-form-input
 			[input]="inputSchema"
 			[form]="formGroup"

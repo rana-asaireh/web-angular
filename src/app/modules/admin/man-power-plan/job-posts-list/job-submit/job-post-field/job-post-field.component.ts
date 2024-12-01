@@ -7,6 +7,7 @@ import { JobPostFieldService } from './job-post-field.service';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { LANGUAGE } from '@shared/constants/website-settings';
+import { CONTROLLER_TYPES } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-job-post-field',
@@ -42,6 +43,7 @@ export class JobPostFieldComponent implements OnChanges, OnInit {
 	inputSchemas: InputBase[] = [];
 	isCurrentLanguageArabic = false;
 	LANGUAGE = LANGUAGE;
+	CONTROLLER_TYPES = CONTROLLER_TYPES;
 
 	constructor(
 		public jobPostFieldService: JobPostFieldService,
