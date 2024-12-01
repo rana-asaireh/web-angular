@@ -139,6 +139,7 @@ export class JobPostSubmitService {
 
 		const {
 			mainJobInfo: { title = '', id = null, suggested = false, job_code = '', job_template = '' } = {},
+
 			organizationStructureInfo: {
 				orgStructureLevels = null,
 				orgStructure = '',
@@ -146,6 +147,7 @@ export class JobPostSubmitService {
 				targetedOrgStructures = [],
 				orgStructureVisibilityLevels = [],
 			} = {},
+
 			jobsCriteriasInfo: {
 				criteriaApplicantLocation = false,
 				criteriaAge = false,
@@ -164,6 +166,7 @@ export class JobPostSubmitService {
 
 			benefitsFormGroup,
 			applicants_names,
+
 			benefits: {
 				immediately = false,
 				salaryScaleLevels = {},

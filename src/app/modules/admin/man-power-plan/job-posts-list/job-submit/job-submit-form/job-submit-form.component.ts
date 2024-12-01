@@ -801,17 +801,16 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			lastScroll: 0,
 		},
 		{
-			classes: 'col-md-6 col-xl-4 col-xxl-3 justify-content-center mb-3 mx-n3',
+			classes: 'col-12 mb-3 px-2',
 			key: 'drivingLicense',
 			label: 'driving_license',
 			visibilityField: 'isDrivingLicenseVisible',
 			configs: {
 				hideTopLabel: true,
-				isBlock: true,
 			},
 		},
 		{
-			classes: 'col-md-6 col-xl-4 col-xxl-3 justify-content-center mb-3',
+			classes: 'col-12 mb-3',
 			key: 'publishingDate',
 			label: 'publish_date_visibility',
 			value: true,
@@ -819,7 +818,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				hideTopLabel: true,
 				isSwitch: true,
 				switchSize: 'sm',
-				isBlock: true,
 				tooltipMessage: 'man_power_plan.is_visible_on_job_seeker_side_v1',
 			},
 		},
