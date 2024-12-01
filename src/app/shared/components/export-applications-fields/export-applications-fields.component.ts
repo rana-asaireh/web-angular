@@ -60,7 +60,7 @@ export class ExportApplicationsFieldsComponent implements OnInit {
 		return checklistExportableFields.map(checklistExportableField => {
 			return {
 				label: checklistExportableField.label,
-				key: checklistExportableField.label,
+				key: `${checklistExportableField.category}.${checklistExportableField.label}`,
 			};
 		});
 	}

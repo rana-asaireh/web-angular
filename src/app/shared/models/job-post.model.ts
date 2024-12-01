@@ -442,4 +442,5 @@ export interface ExportableFieldsType {
 export interface ExportableFields {
 	label: string;
 	key: string;
+	category?: string;
 }
