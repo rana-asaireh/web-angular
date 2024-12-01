@@ -343,6 +343,7 @@
         "unpin_v1":"إلغاء التثبيت",
         "job_pinned_successfully": "تم تثبيت الوظيفة بنجاح",
         "job_unpinned_successfully": "تم إلغاء تثبيت الوظيفة بنجاح",
+        "publish_date_visibility": "عرض تاريخ النشر",
         "offer_requisition_approvers": "المعتمد (العرض)",
         "approve_vacancy": "الموافقة على الشاغر",
         "reject_vacancy": "رفض الشاغر",

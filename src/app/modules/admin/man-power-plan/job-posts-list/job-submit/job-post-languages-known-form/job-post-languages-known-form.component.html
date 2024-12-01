@@ -1,6 +1,10 @@
 <hyr-primary-card-wrapper [withPadding]="false">
 	<ng-template #headerTemplate>
-		<span class="font-weight-bolder"> {{ 'man_power_plan.languages_known' | translate }} </span>
+		<div class="d-flex justify-content-between w-100">
+			<span class="font-weight-bolder"> {{ 'man_power_plan.languages_known' | translate }} </span>
+			<hyr-dynamic-input-painter [inputData]="isLanguagesVisible" [formGroup]="formGroup">
+			</hyr-dynamic-input-painter>
+		</div>
 	</ng-template>
 	<ng-template #itemTemplate>
 		<div class="pb-3 pt-4">
