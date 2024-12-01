@@ -40,7 +40,7 @@ export class JobPostFieldComponent implements OnChanges, OnInit {
 		config: {},
 	};
 	inputSchemas: InputBase[] = [];
-	currentWebsiteLanguage = '';
+	isCurrentLanguageArabic = false;
 	LANGUAGE = LANGUAGE;
 	constructor(
 		public jobPostFieldService: JobPostFieldService,
@@ -49,7 +49,7 @@ export class JobPostFieldComponent implements OnChanges, OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.currentWebsiteLanguage = this.currentUserService.getCurrentLanguage();
+		this.isCurrentLanguageArabic = this.currentUserService.getCurrentLanguage() === LANGUAGE.AR;
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {

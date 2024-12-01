@@ -42,7 +42,7 @@
 			(textBoxChange)="textBoxChanged($event, inputSchema)"
 			(dateUpdated)="dateUpdated.emit($event)"
 			[ngbTooltip]="field?.configs?.tooltipMessage | translate"
-			[placement]="currentWebsiteLanguage === LANGUAGE.AR ? 'top-end' : 'top-start'"
+			[placement]="isCurrentLanguageArabic ? 'top-end' : 'top-start'"
 		>
 			>
 		</hyr-form-input>
