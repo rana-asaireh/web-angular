@@ -1,6 +1,6 @@
 <hyr-modal-wrapper
 	(closeButtonClicked)="activeModal.dismiss()"
-	[submitButtonIsDisabled]="isLoading || !exportableList?.length"
+	[submitButtonIsDisabled]="!isSubmitButtonEnabled"
 	[modalSchema]="modalWrapper"
 	(submitClicked)="submitModal()"
 >
@@ -10,11 +10,11 @@
 				[inputData]="companyDropdown"
 				[formGroup]="formGroup"
 			></hyr-dynamic-input-painter>
-			<hyr-exportable-fields
-				*ngIf="exportableList"
-				[exportableFieldsFormGroup]="SelectedFieldsFormGroup"
-				[exportableList]="exportableList"
-			></hyr-exportable-fields>
+			<hyr-export-applications-fields
+				[jobPostId]="jobPostId"
+				[formGroup]="formGroup"
+				(exportableFieldsLoaded)="exportableFieldsLoaded($event)"
+			></hyr-export-applications-fields>
 		</div>
 	</ng-template>
 </hyr-modal-wrapper>

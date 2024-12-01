@@ -1,22 +1,24 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { ExportableFieldsService } from '@shared/components/exportable-fields/exportable-fields.service';
 import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
-import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 
 @Component({
 	selector: 'hyr-share-with-client-modal',
 	templateUrl: './share-with-client-modal.component.html',
 	styleUrls: ['./share-with-client-modal.component.scss'],
 })
-export class ShareWithClientModalComponent implements OnInit {
+export class ShareWithClientModalComponent {
 	jobPostId = '';
 	exportableList?: { label: string; key: string }[];
-	formGroup = this.fb.group({ selected_fields: new FormGroup({}) });
-	isLoading = false;
+	formGroup = this.fb.group({
+		exportableFieldsFormGroup: new FormGroup({}),
+		checkListExportableFieldsFormGroup: new FormGroup({}),
+	});
+	isSubmitButtonEnabled = false;
 	companyDropdown: DynamicInput = {
 		key: 'company_id',
 		label: 'man_power_plan.select_client',
@@ -35,26 +37,9 @@ export class ShareWithClientModalComponent implements OnInit {
 
 	constructor(
 		public activeModal: NgbActiveModal,
-		private talentAcquisition: TalentAcquisitionService,
 		private fb: FormBuilder,
 		private exportableFieldsService: ExportableFieldsService,
 	) {}
-
-	ngOnInit(): void {
-		this.loadExportableFields();
-	}
-
-	get SelectedFieldsFormGroup(): FormGroup {
-		return this.formGroup.controls.selected_fields as FormGroup;
-	}
-
-	loadExportableFields(): void {
-		this.isLoading = true;
-		this.talentAcquisition.getExportableFieldsList({ job_id: this.jobPostId }).subscribe(data => {
-			this.exportableList = data.exportable_fields;
-			this.isLoading = false;
-		});
-	}
 
 	submitModal(): void {
 		this.formGroup.markAllAsTouched();
@@ -66,11 +51,21 @@ export class ShareWithClientModalComponent implements OnInit {
 	}
 
 	preparePayloadForSubmittion(): { company_id: string; selected_fields: string[] } {
-		const { company_id, selected_fields } = this.formGroup.value;
+		const { company_id, exportableFieldsFormGroup, checkListExportableFieldsFormGroup } = this.formGroup.value;
+		console.log(checkListExportableFieldsFormGroup);
 		const payload = {
 			company_id,
-			selected_fields: this.exportableFieldsService.formatSelectedFields({ formValues: selected_fields }),
+			selected_fields: this.exportableFieldsService.formatSelectedFields({
+				formValues: exportableFieldsFormGroup,
+			}),
+			selected_check_list: this.exportableFieldsService.formatSelectedFields({
+				formValues: checkListExportableFieldsFormGroup,
+			}),
 		};
 		return payload;
+	}
+
+	exportableFieldsLoaded({ canEnableSubmitButton }: { canEnableSubmitButton: boolean }): void {
+		this.isSubmitButtonEnabled = canEnableSubmitButton;
 	}
 }

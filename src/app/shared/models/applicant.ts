@@ -379,6 +379,7 @@ export interface BulkBodyModel {
 	currentJobId?: string;
 	company_id?: string;
 	selected_fields?: string[];
+	selected_check_list?: string[];
 	selectedJobId?: string;
 	canApplyCandidatesToJob?: boolean;
 	selectedApplicantsIds: string[];

@@ -438,3 +438,8 @@ export interface JobPostsTitlesList extends PaginatedResponse {
 export interface ExportableFieldsType {
 	[key: string]: { label: string; key: string }[];
 }
+
+export interface ExportableFields {
+	label: string;
+	key: string;
+}

@@ -1,51 +1,14 @@
 <hyr-modal-wrapper
 	(closeButtonClicked)="activeModal.dismiss()"
-	[submitButtonIsDisabled]="
-		isLoading ||
-		(!exportableList?.exportable_fields?.length && !exportableList?.check_list_exportable_fields?.length)
-	"
+	[submitButtonIsDisabled]="!isSubmitButtonEnabled"
 	[modalSchema]="modalWrapper"
 	(submitClicked)="submitModal()"
 >
 	<ng-template #itemTemplate>
-		<div *ngIf="exportableList">
-			<hyr-exportable-fields
-				*ngIf="exportableList?.exportable_fields?.length"
-				[exportableFieldsFormGroup]="exportableFieldsFormGroup"
-				[exportableList]="exportableList?.exportable_fields"
-			></hyr-exportable-fields>
-			<hr
-				class="w-100 application-separator-modal"
-				*ngIf="
-					exportableList?.exportable_fields?.length && exportableList?.check_list_exportable_fields?.length
-				"
-			/>
-			<hyr-exportable-fields
-				*ngIf="exportableList?.check_list_exportable_fields?.length"
-				exportableFieldsTitle="man_power_plan.form_builder_exportable_fields"
-				[exportableFieldsFormGroup]="checkListExportableFieldsFormGroup"
-				[exportableList]="exportableList?.check_list_exportable_fields"
-			></hyr-exportable-fields>
-		</div>
-
-		<div
-			*ngIf="
-				exportableList &&
-				!exportableList?.exportable_fields?.length &&
-				!exportableList?.check_list_exportable_fields?.length
-			"
-		>
-			<hyr-no-results-found
-				[noResultsFound]="
-					!exportableList?.exportable_fields?.length && !exportableList?.check_list_exportable_fields?.length
-				"
-				label="man_power_plan.no_items_available_for_export_at_the_moment"
-			>
-			</hyr-no-results-found>
-		</div>
-
-		<div class="d-flex align-items-center justify-content-center" *ngIf="!exportableList">
-			<hyr-loader-spinner></hyr-loader-spinner>
-		</div>
+		<hyr-export-applications-fields
+			[jobPostId]="jobPostId"
+			[formGroup]="formGroup"
+			(exportableFieldsLoaded)="exportableFieldsLoaded($event)"
+		></hyr-export-applications-fields>
 	</ng-template>
 </hyr-modal-wrapper>

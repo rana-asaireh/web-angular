@@ -30,6 +30,7 @@ export class CompanyService {
 		allPagesSelected,
 		search_query,
 		selected_fields,
+		selected_check_list,
 	}: BulkBodyModel): void {
 		const payload = {
 			company_id,
@@ -37,6 +38,7 @@ export class CompanyService {
 			all_applications: allPagesSelected,
 			search_query,
 			selected_fields,
+			selected_check_list,
 		};
 		this.http.post(apiPaths.admin.talentAcquisition.shareWithClient, payload).subscribe(() => {
 			this.toastService.showSuccessMessage({

@@ -174,6 +174,7 @@ import { UsersDelegationsOptionsListComponent } from '@v2/delegation/components/
 import { InputColorComponent } from '../modules/admin/settings/theme/input-color/input-color.component';
 import { ExportableFieldsComponent } from './components/exportable-fields/exportable-fields.component';
 import { ExportApplicationModalFormComponent } from './components/generate-report-modal-form/export-application-modal-form.component';
+import { ExportApplicationsFieldsComponent } from './components/export-applications-fields/export-applications-fields.component';
 
 const components = [
 	LazyLoadingTemplateComponent,
@@ -337,6 +338,7 @@ const components = [
 	InputColorComponent,
 	ExportApplicationModalFormComponent,
 	ExportableFieldsComponent,
+	ExportApplicationsFieldsComponent,
 ];
 
 @NgModule({
