@@ -1817,12 +1817,12 @@ export class JobSubmitV2Service {
 							: [],
 					sector: !!formData.isSectorVisible,
 					expiry_date: !!formData.isJobExpiryDateVisible,
-				},
+				} as any,
 				translations: objectWithoutNullableDataV2(translations),
 			};
 		}
 		const benefits = Object.keys(formData.benefitsFormGroup || {}).filter(key => formData.benefitsFormGroup[key]);
-		return {
+		return ({
 			id: formData?.id,
 			suggested: formData?.suggested,
 			job_code: formData.job_code,
@@ -1960,7 +1960,7 @@ export class JobSubmitV2Service {
 				selectedInviewsData && { inviews_job: this.generateInviewsJobsData(formData, selectedInviewsData) }),
 			job_extra_fields: jobExtraFields?.length ? jobExtraFields : undefined,
 			translations: objectWithoutNullableDataV2(translations),
-		} as JobPost;
+		} as unknown) as JobPost;
 	}
 	convertVisibilityObjectToIDArray(formData: any): string[] {
 		return this.orgStructureLevels
