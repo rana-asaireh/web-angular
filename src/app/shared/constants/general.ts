@@ -338,3 +338,17 @@ export enum APPROVAL_STATUS {
 	APPROVED = 1,
 	PENDING = 2,
 }
+
+export const SUMMARY_OF_QUALIFICATIONS_TABLE_HEADERS = [
+	'Degree Conferred',
+	'Total Years of Study',
+	'Graduation Date',
+	'Name of School/University',
+	'GPA',
+	'City/Country',
+];
+
+export const SUMMARY_OF_QUALIFICATIONS_TABLE_STYLES = {
+	TABLE: 'border-collapse: collapse; border: 1px solid #000; width: 100%;',
+	BORDER: 'border: 1px solid #000;',
+};

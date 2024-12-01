@@ -23,6 +23,11 @@ import {
 } from '@shared/constants/inputs';
 import { ThemeService } from '../settings/theme/theme.service';
 import { Theme } from '@shared/models/theme.model';
+import { EmergencyContentDetail } from '@shared/models/emergency-content-detail.model';
+import {
+	SUMMARY_OF_QUALIFICATIONS_TABLE_HEADERS,
+	SUMMARY_OF_QUALIFICATIONS_TABLE_STYLES,
+} from '@shared/constants/general';
 
 @Injectable({
 	providedIn: 'root',
@@ -99,8 +104,36 @@ export class DynamicDocumentService {
 					const lang = this.currentUserService.getCurrentLanguage()?.toUpperCase() || 'EN';
 					if (data) {
 						const documentContent = data.content;
+						const {
+							education_information,
+							work_experiences,
+							custom_fields,
+							facebook_url,
+							twitter_url,
+							linkedin_url,
+							skype_id,
+							profile_picture,
+							full_name,
+							nationality,
+							national_id,
+							current_city_of_residence,
+							current_country_of_residence,
+							mobile_number,
+							email,
+							gender,
+							date_of_birth,
+							marital_status,
+							visa_status,
+						} = application.jobseeker || {};
+						const { emergency_content_details = [], relative_working_in_ksu_details = [] } =
+							custom_fields || {};
+						const {
+							extra_details: { job_city = [] } = {},
+							basic_details: { title: job_post_title = '' } = {},
+						} = application?.job_post || {};
+
 						let educationInformationTable = '<table><tbody>';
-						application.jobseeker.education_information.forEach((educationLevel: Education) => {
+						education_information.forEach((educationLevel: Education) => {
 							educationInformationTable += `<tr><td>${
 								educationLevel.educational_qualification?.job_seeker || ''
 							}</td><td>${educationLevel.field_of_study?.job_seeker || ''}</td></tr>`;
@@ -108,34 +141,89 @@ export class DynamicDocumentService {
 						educationInformationTable += '</tbody></table>';
 
 						let workExperiencesTable = '<table><tbody>';
-						application.jobseeker.work_experiences.forEach(workExperience => {
+						work_experiences.forEach(workExperience => {
 							workExperiencesTable += `<tr><td>${workExperience.company}</td><td>${workExperience.job}</td></tr>`;
 						});
 						workExperiencesTable += '</tbody></table>';
 
+						let emergencyContentDetailsTable = '<table><tbody>';
+						emergency_content_details.forEach((emergencyContentDetail: EmergencyContentDetail) => {
+							emergencyContentDetailsTable += `<tr>
+							<td>${emergencyContentDetail._emergencyname_text_input || ''}</td>
+							<td>${emergencyContentDetail._emergencyrelative_dropdown_list?.job_seeker || ''}</td>
+							<td>${emergencyContentDetail._emergencyphone_number_phone || '' || ''}</td>
+							</tr>`;
+						});
+						emergencyContentDetailsTable += '</tbody></table>';
+
+						let summaryOfQualificationTable = `
+							<table style="${SUMMARY_OF_QUALIFICATIONS_TABLE_STYLES.TABLE}">
+								<thead>
+									<tr style="border: 1px solid #000;">
+										${SUMMARY_OF_QUALIFICATIONS_TABLE_HEADERS.map(
+											header =>
+												`<th style="${SUMMARY_OF_QUALIFICATIONS_TABLE_STYLES.BORDER}; text-align: center;">${header}</th>`,
+										).join('')}
+									</tr>
+								</thead>
+								<tbody>`;
+
+						education_information.forEach((education: any) => {
+							const {
+								educational_qualification,
+								start_date,
+								end_date,
+								university_or_school,
+								grade,
+								city,
+								country,
+							} = education;
+							const degree = educational_qualification?.job_seeker || '';
+							const totalYearsOfStudy =
+								start_date && end_date
+									? generateDateObject(end_date).year - generateDateObject(start_date).year
+									: '';
+							const graduationDate = end_date ? yearMonthDay(generateDateObject(end_date)) : '';
+							const university = university_or_school?.job_seeker || '';
+							const gpa = grade || '';
+							const cityCountry = `${city?.job_seeker || ''} / ${country?.job_seeker || ''}`;
+
+							summaryOfQualificationTable += `
+									<tr style="${SUMMARY_OF_QUALIFICATIONS_TABLE_STYLES.BORDER}">
+										<td class="degree" style="${SUMMARY_OF_QUALIFICATIONS_TABLE_STYLES.BORDER}">${degree}</td>
+										<td class="total-years" style="${SUMMARY_OF_QUALIFICATIONS_TABLE_STYLES.BORDER}">${totalYearsOfStudy}</td>
+										<td class="graduation-date" style="${SUMMARY_OF_QUALIFICATIONS_TABLE_STYLES.BORDER}">${graduationDate}</td>
+										<td class="university" style="${SUMMARY_OF_QUALIFICATIONS_TABLE_STYLES.BORDER}">${university}</td>
+										<td class="gpa" style="${SUMMARY_OF_QUALIFICATIONS_TABLE_STYLES.BORDER}">${gpa}</td>
+										<td class="city-country" style="${SUMMARY_OF_QUALIFICATIONS_TABLE_STYLES.BORDER}">${cityCountry}</td>
+									</tr>`;
+						});
+
+						summaryOfQualificationTable += '</tbody></table>';
+
 						let socialMediaTable = '<table><tbody>';
-						if (application.jobseeker.facebook_url) {
+						if (facebook_url) {
 							socialMediaTable += `<tr><td>${this.translateService.instant(
 								'job_seeker.facebook_url',
-							)}</td><td dir="ltr">${application.jobseeker.facebook_url}</td></tr>`;
+							)}</td><td dir="ltr">${facebook_url}</td></tr>`;
 						}
 
-						if (application.jobseeker.twitter_url) {
+						if (twitter_url) {
 							socialMediaTable += `<tr><td>${this.translateService.instant(
 								'job_seeker.twitter_url',
-							)}</td><td dir="ltr">${application.jobseeker.twitter_url}</td></tr>`;
+							)}</td><td dir="ltr">${twitter_url}</td></tr>`;
 						}
 
-						if (application.jobseeker.linkedin_url) {
+						if (linkedin_url) {
 							socialMediaTable += `<tr><td>${this.translateService.instant(
 								'job_seeker.linkedin_url',
-							)}</td><td dir="ltr">${application.jobseeker.linkedin_url}</td></tr>`;
+							)}</td><td dir="ltr">${linkedin_url}</td></tr>`;
 						}
 
-						if (application.jobseeker.skype_id) {
+						if (skype_id) {
 							socialMediaTable += `<tr><td>${this.translateService.instant(
 								'job_seeker.skype',
-							)}</td><td dir="ltr">${application.jobseeker.skype_id}</td></tr>`;
+							)}</td><td dir="ltr">${skype_id}</td></tr>`;
 						}
 
 						socialMediaTable += '</tbody></table>';
@@ -148,47 +236,44 @@ export class DynamicDocumentService {
 						}
 
 						const variablesToReplace = [
-							{ name: '${Job_Title}', value: application?.job_post?.basic_details?.title || '' },
-							{ name: '${Applicant_Name}', value: application?.jobseeker?.full_name },
+							{ name: '${Job_Title}', value: job_post_title || '' },
+							{ name: '${Applicant_Name}', value: full_name },
 							{ name: '${Date}', value: yearMonthDay(generateDateObject(new Date())) },
 							{
 								name: '${Candidate_Nationality}',
-								value: application?.jobseeker?.nationality?.job_seeker,
+								value: nationality?.job_seeker,
 							},
-							{ name: '${Candidate_ID_Number}', value: application?.jobseeker?.national_id || '' },
+							{ name: '${Candidate_ID_Number}', value: national_id || '' },
 							{
 								name: '${Candidate_Visa_Status}',
-								value: (application.jobseeker.visa_status as Item)?.job_seeker || '',
+								value: (visa_status as Item)?.job_seeker || '',
 							},
 							{
 								name: '${Candidate_Address}',
-								value: `${application?.jobseeker?.current_city_of_residence?.job_seeker}, ${application?.jobseeker?.current_country_of_residence?.job_seeker}`,
+								value: `${current_city_of_residence?.job_seeker}, ${current_country_of_residence?.job_seeker}`,
 							},
-							{ name: '${Candidate_Phone_Number}', value: application?.jobseeker?.mobile_number },
+							{ name: '${Candidate_Phone_Number}', value: mobile_number },
 							{
 								name: '${The_City_Of_Work}',
-								value:
-									application?.job_post?.extra_details?.job_city
-										?.map((jobCity: City) => jobCity.job_post)
-										?.join(', ') || '',
+								value: job_city?.map((jobCity: City) => jobCity.job_post)?.join(', ') || '',
 							},
-							{ name: '${Candidate_Email}', value: application?.jobseeker?.email },
-							{ name: '${Candidate_Gender}', value: application?.jobseeker?.gender?.job_seeker },
+							{ name: '${Candidate_Email}', value: email },
+							{ name: '${Candidate_Gender}', value: gender?.job_seeker },
 							{
 								name: '${Candidate_Country_Of_Residence}',
-								value: application?.jobseeker?.current_country_of_residence?.job_seeker,
+								value: current_country_of_residence?.job_seeker,
 							},
 							{
 								name: '${Candidate_City_Of_Residence}',
-								value: application?.jobseeker?.current_city_of_residence?.job_seeker,
+								value: current_city_of_residence?.job_seeker,
 							},
 							{
 								name: '${Candidate_Date_Of_Birth}',
-								value: yearMonthDay(generateDateObject(application?.jobseeker?.date_of_birth)),
+								value: yearMonthDay(generateDateObject(date_of_birth)),
 							},
 							{
 								name: '${Candidate_Marital_Status}',
-								value: application?.jobseeker?.marital_status?.job_seeker,
+								value: marital_status?.job_seeker,
 							},
 							{
 								name: '${Base_Url}',
@@ -208,10 +293,7 @@ export class DynamicDocumentService {
 							},
 							{
 								name: '${Candidate_Profile_Pic}',
-								value: `<img src=${apiPaths.files.getFile.replace(
-									'{file_key}',
-									application.jobseeker.profile_picture,
-								)} />`,
+								value: `<img src=${apiPaths.files.getFile.replace('{file_key}', profile_picture)} />`,
 							},
 							{
 								name: '${Hospital_Name}',
@@ -220,12 +302,8 @@ export class DynamicDocumentService {
 							{
 								name: '${Age}',
 								value: () => {
-									if (application.jobseeker?.date_of_birth) {
-										return (
-											new Date().getFullYear() -
-											new Date(application.jobseeker?.date_of_birth).getFullYear() +
-											''
-										);
+									if (date_of_birth) {
+										return new Date().getFullYear() - new Date(date_of_birth).getFullYear() + '';
 									}
 									return '';
 								},
@@ -233,6 +311,22 @@ export class DynamicDocumentService {
 							{
 								name: '${Logo}',
 								value: `<img src="${logoFullPath}" alt="company logo"/>`,
+							},
+							{
+								name: '${Relative_Name}',
+								value: relative_working_in_ksu_details[0]?._relative_name__text_input || '',
+							},
+							{
+								name: '${Relative_Position_Title}',
+								value: relative_working_in_ksu_details[0]?._relative_position_text_input || '',
+							},
+							{
+								name: '${Candidate_Emergency_Details}',
+								value: emergencyContentDetailsTable,
+							},
+							{
+								name: '${Summary_of_Qualification}',
+								value: summaryOfQualificationTable,
 							},
 						];
 
