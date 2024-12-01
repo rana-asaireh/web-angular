@@ -42,6 +42,7 @@ export class JobPostFieldComponent implements OnChanges, OnInit {
 	inputSchemas: InputBase[] = [];
 	isCurrentLanguageArabic = false;
 	LANGUAGE = LANGUAGE;
+
 	constructor(
 		public jobPostFieldService: JobPostFieldService,
 		private inputsGeneratorService: InputsGeneratorService,

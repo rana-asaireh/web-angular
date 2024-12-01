@@ -93,7 +93,6 @@ export class JobDetailsV2Component implements OnInit {
 	isRecruiter = false;
 	canSeeApplications = false;
 	closedByFullName = '';
-	shouldShowDatePublished = true;
 	isDatePublishedVisible = true;
 
 	init(): void {
