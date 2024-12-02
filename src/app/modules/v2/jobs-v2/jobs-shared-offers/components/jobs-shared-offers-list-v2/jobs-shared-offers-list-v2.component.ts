@@ -16,6 +16,7 @@ import { downloadFile } from '@shared/utilities/download-file';
 import { objectWithoutNullableDataV2 } from '@shared/utilities/object';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { getJobsSharedOffersOrProfilesSchema } from '@v2/search/schemas/jobs-shared-offers-and-profiles-schema';
+import { ADMIN_ROLES } from '@shared/constants/roles';
 @Component({
 	selector: 'hyr-jobs-shared-offers-list-v2',
 	templateUrl: './jobs-shared-offers-list-v2.component.html',
@@ -30,6 +31,7 @@ export class JobsSharedOffersListV2Component implements OnInit {
 	OfferStatus = SHARED_ITEM_STATUS;
 	jobsSharedOffersSchema = getJobsSharedOffersOrProfilesSchema({});
 	searchInputValue = '';
+	hasPermissionToExportToExcel = false;
 
 	constructor(
 		private applicationDetailService: ApplicationDetailService,
@@ -47,6 +49,7 @@ export class JobsSharedOffersListV2Component implements OnInit {
 	ngOnInit(): void {
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.currentUserId = this.userService.getUserData().user._id;
+		this.hasPermissionToExportToExcel = this.userService.hasPermission(ADMIN_ROLES.JOB_OFFER_EXPORT_TO_EXCEL);
 		this.router
 			.navigate([], {
 				relativeTo: this.route,

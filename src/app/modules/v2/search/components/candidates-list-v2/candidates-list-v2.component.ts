@@ -18,6 +18,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { BULK_ACTIONS } from '@shared/constants/stages';
 import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-candidates-list-v2',
@@ -65,6 +66,7 @@ export class CandidatesListV2Component implements OnInit, OnChanges, OnDestroy {
 	searchInputValue = '';
 	JOB_POST_GENERAL = JOB_POST_GENERAL;
 	isConvertedMonthlySalaryShown = false;
+	hasPermissionToExportToExcel = false;
 
 	constructor(
 		private websiteSettingsService: WebsiteSettingsService,
@@ -76,6 +78,7 @@ export class CandidatesListV2Component implements OnInit, OnChanges, OnDestroy {
 		private route: ActivatedRoute,
 		private translateService: TranslateService,
 		private modalService: NgbModal,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
@@ -95,6 +98,7 @@ export class CandidatesListV2Component implements OnInit, OnChanges, OnDestroy {
 		this.canApplyCandidateToJob = this.websiteSettings.can_apply_candidate_to_job;
 		this.selectionActions = [this.generateBulkCandidateInvitationButton()];
 		this.isCandidateSearch = this.router.url.includes('candidate-search');
+		this.hasPermissionToExportToExcel = this.currentUserService.hasPermission(ADMIN_ROLES.CANDIDATE_SEARCH_EXPORT);
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {

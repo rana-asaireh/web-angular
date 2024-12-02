@@ -20,6 +20,7 @@
 					[block]="true"
 					(clicked)="exportExcel()"
 					type="btn-outline-primary"
+					*ngIf="hasPermissionToExportToExcel"
 				></hyr-button> </ng-template
 		></hyr-page-header-wrapper>
 		<hyr-jobs-shared-offers-group-v2
