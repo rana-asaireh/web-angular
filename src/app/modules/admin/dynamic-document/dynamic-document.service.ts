@@ -178,15 +178,17 @@ export class DynamicDocumentService {
 								city,
 								country,
 							} = education;
-							const degree = educational_qualification?.job_seeker || '';
+							const degree = educational_qualification.translations?.[lang]?.job_seeker || '';
 							const totalYearsOfStudy =
 								start_date && end_date
 									? generateDateObject(end_date).year - generateDateObject(start_date).year
 									: '';
 							const graduationDate = end_date ? yearMonthDay(generateDateObject(end_date)) : '';
-							const university = university_or_school?.job_seeker || '';
+							const university = university_or_school?.translations?.[lang]?.job_seeker || '';
 							const gpa = grade || '';
-							const cityCountry = `${city?.job_seeker || ''} / ${country?.job_seeker || ''}`;
+							const cityCountry = `${city?.translations?.[lang]?.job_seeker || ''} / ${
+								country?.translations?.[lang]?.job_seeker || ''
+							}`;
 
 							summaryOfQualificationTable += `
 									<tr style="${SUMMARY_OF_QUALIFICATIONS_TABLE_STYLES.BORDER}">
