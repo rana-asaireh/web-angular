@@ -99,6 +99,7 @@ export class DynamicDocumentService {
 				([data, theme, hospital]) => {
 					theme = theme as Theme;
 					const lang = this.currentUserService.getCurrentLanguage()?.toUpperCase() || 'EN';
+					const comma = this.translateService.instant('others.comma_v4');
 					if (data) {
 						const documentContent = data.content;
 						const {
@@ -149,7 +150,7 @@ export class DynamicDocumentService {
 							emergencyContentDetailsTable += `<tr>
 							<td>${emergencyContentDetail?._emergencyname_text_input || ''}</td>
 							<td>${emergencyContentDetail?._emergencyrelative_dropdown_list?.translations?.[lang]?.job_seeker || ''}</td>
-							<td>${emergencyContentDetail?._emergencyphone_number_phone || '' || ''}</td>
+							<td>${emergencyContentDetail?._emergencyphone_number_phone || ''}</td>
 							</tr>`;
 						});
 						emergencyContentDetailsTable += '</tbody></table>';
@@ -257,7 +258,7 @@ export class DynamicDocumentService {
 							{ name: '${Candidate_Phone_Number}', value: mobile_number },
 							{
 								name: '${The_City_Of_Work}',
-								value: job_city?.map((jobCity: City) => jobCity.job_post)?.join(', ') || '',
+								value: job_city?.map((jobCity: City) => jobCity.job_post)?.join(comma) || '',
 							},
 							{ name: '${Candidate_Email}', value: email },
 							{ name: '${Candidate_Gender}', value: gender?.job_seeker },
