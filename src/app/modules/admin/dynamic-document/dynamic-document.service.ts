@@ -24,10 +24,7 @@ import {
 import { ThemeService } from '../settings/theme/theme.service';
 import { Theme } from '@shared/models/theme.model';
 import { EmergencyContentDetail } from '@shared/models/emergency-content-detail.model';
-import {
-	SUMMARY_OF_QUALIFICATIONS_TABLE_HEADERS,
-	SUMMARY_OF_QUALIFICATIONS_TABLE_STYLES,
-} from '@shared/constants/general';
+import { SUMMARY_OF_QUALIFICATIONS_TABLE_STYLES, ALL_HEADERS_TRANSLATIONS } from '@shared/constants/general';
 
 @Injectable({
 	providedIn: 'root',
@@ -131,6 +128,7 @@ export class DynamicDocumentService {
 							extra_details: { job_city = [] } = {},
 							basic_details: { title: job_post_title = '' } = {},
 						} = application?.job_post || {};
+						const headers = this.getHeadersByLang(lang as 'EN' | 'AR');
 
 						let educationInformationTable = '<table><tbody>';
 						education_information.forEach((educationLevel: Education) => {
@@ -149,9 +147,9 @@ export class DynamicDocumentService {
 						let emergencyContentDetailsTable = '<table><tbody>';
 						emergency_content_details.forEach((emergencyContentDetail: EmergencyContentDetail) => {
 							emergencyContentDetailsTable += `<tr>
-							<td>${emergencyContentDetail._emergencyname_text_input || ''}</td>
-							<td>${emergencyContentDetail._emergencyrelative_dropdown_list?.job_seeker || ''}</td>
-							<td>${emergencyContentDetail._emergencyphone_number_phone || '' || ''}</td>
+							<td>${emergencyContentDetail?._emergencyname_text_input || ''}</td>
+							<td>${emergencyContentDetail?._emergencyrelative_dropdown_list?.translations?.[lang]?.job_seeker || ''}</td>
+							<td>${emergencyContentDetail?._emergencyphone_number_phone || '' || ''}</td>
 							</tr>`;
 						});
 						emergencyContentDetailsTable += '</tbody></table>';
@@ -160,10 +158,12 @@ export class DynamicDocumentService {
 							<table style="${SUMMARY_OF_QUALIFICATIONS_TABLE_STYLES.TABLE}">
 								<thead>
 									<tr style="border: 1px solid #000;">
-										${SUMMARY_OF_QUALIFICATIONS_TABLE_HEADERS.map(
-											header =>
-												`<th style="${SUMMARY_OF_QUALIFICATIONS_TABLE_STYLES.BORDER}; text-align: center;">${header}</th>`,
-										).join('')}
+										${headers
+											.map(
+												header =>
+													`<th style="${SUMMARY_OF_QUALIFICATIONS_TABLE_STYLES.BORDER}; text-align: center;">${header}</th>`,
+											)
+											.join('')}
 									</tr>
 								</thead>
 								<tbody>`;
@@ -178,7 +178,7 @@ export class DynamicDocumentService {
 								city,
 								country,
 							} = education;
-							const degree = educational_qualification.translations?.[lang]?.job_seeker || '';
+							const degree = educational_qualification?.translations?.[lang]?.job_seeker || '';
 							const totalYearsOfStudy =
 								start_date && end_date
 									? generateDateObject(end_date).year - generateDateObject(start_date).year
@@ -523,5 +523,9 @@ export class DynamicDocumentService {
 		}
 
 		return documentContent;
+	}
+
+	getHeadersByLang(lang: 'EN' | 'AR'): string[] {
+		return Object.values(ALL_HEADERS_TRANSLATIONS[lang]);
 	}
 }
