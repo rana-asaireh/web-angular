@@ -1,5 +1,6 @@
 {
     "technical_settings": {
+        "on_hold_email_enabled": "تفعيل البريد الإلكتروني ''قيد الانتظار''",
         "terms_and_conditions": "الشروط والأحكام",
         "landing_page": "صفحة البداية",
         "privacy_policy": "سياسة الخصوصية",
