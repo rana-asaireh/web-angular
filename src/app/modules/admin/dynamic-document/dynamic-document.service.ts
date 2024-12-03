@@ -6,7 +6,6 @@ import { Applicant } from '@shared/models/applicant';
 import { City } from '@shared/models/countries-and-cities.model';
 import { Item } from '@shared/models/dropdown-values.model';
 import { DynamicDocument, DynamicDocumentsList, DynamicDocumentVariable } from '@shared/models/dynamic-document.model';
-import { Education } from '@shared/models/education.model';
 import { Stage } from '@shared/models/stages.model';
 import { VisaManagementItemGetModel } from '@shared/models/visa-management.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -24,17 +23,15 @@ import {
 import { ThemeService } from '../settings/theme/theme.service';
 import { Theme } from '@shared/models/theme.model';
 import { EmergencyContentDetail } from '@shared/models/emergency-content-detail.model';
-import { SUMMARY_OF_QUALIFICATIONS_TABLE_HEADERS } from '@shared/constants/general';
+import { PopulatedEducationInformationItem } from '@shared/models/education.model';
+import { SUMMARY_OF_QUALIFICATIONS_TABLE_HEADERS } from '@shared/constants/dynamic-document';
 import { TableService } from '@shared/services/table.service';
 import { TranslationsObjectType } from '@shared/models/table-headers-translations.model';
-import { generateTranslationsObject } from '@shared/utilities/table-headers-translations';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class DynamicDocumentService {
-	translations: TranslationsObjectType = {};
-
 	constructor(
 		private http: HttpClient,
 		private listService: ListService,
@@ -43,9 +40,7 @@ export class DynamicDocumentService {
 		private currentUserService: CurrentUserService,
 		private themeService: ThemeService,
 		private tableService: TableService,
-	) {
-		this.translations = generateTranslationsObject(SUMMARY_OF_QUALIFICATIONS_TABLE_HEADERS);
-	}
+	) {}
 
 	getAll(params: any = {}): Observable<DynamicDocumentsList> {
 		return this.http.get(apiPaths.admin.dynamicDocuments.getAll, {
@@ -109,7 +104,9 @@ export class DynamicDocumentService {
 					const lang = this.currentUserService.getCurrentLanguage()?.toUpperCase() || 'EN';
 					const comma = this.translateService.instant('others.comma_v4');
 					if (data) {
+						const { jobseeker, job_post } = application;
 						const documentContent = data.content;
+						const { job_city, job_post_title } = this.populateJobPostData(job_post);
 						const {
 							education_information,
 							work_experiences,
@@ -130,15 +127,13 @@ export class DynamicDocumentService {
 							date_of_birth,
 							marital_status,
 							visa_status,
-						} = application.jobseeker || {};
+						} = jobseeker;
+
 						const { emergency_content_details = [], relative_working_in_ksu_details = [] } =
 							custom_fields || {};
-						const {
-							extra_details: { job_city = [] } = {},
-							basic_details: { title: job_post_title = '' } = {},
-						} = application?.job_post || {};
 						const summaryOfQualificationTable = this.generateSummaryOfQualificationsTable({
-							educationInformation: education_information || [],
+							// Because type in Applicant is used in too many places, so we create this type
+							educationInformation: (education_information as unknown) as PopulatedEducationInformationItem[],
 							lang,
 						});
 						const emergencyContentDetailsTable = this.generateEmergencyContentDetailsTable({
@@ -147,7 +142,7 @@ export class DynamicDocumentService {
 						});
 
 						let educationInformationTable = '<table><tbody>';
-						education_information.forEach((educationLevel: Education) => {
+						education_information.forEach(educationLevel => {
 							educationInformationTable += `<tr><td>${
 								educationLevel.educational_qualification?.job_seeker || ''
 							}</td><td>${educationLevel.field_of_study?.job_seeker || ''}</td></tr>`;
@@ -444,6 +439,15 @@ export class DynamicDocumentService {
 		subscribe.next(data);
 	}
 
+	private populateJobPostData(
+		jobPost: { extra_details?: { job_city?: City[] }; basic_details?: { title?: string } } = {},
+	) {
+		return {
+			job_city: jobPost?.extra_details?.job_city || [],
+			job_post_title: jobPost?.basic_details?.title || '',
+		};
+	}
+
 	fillInputsWithValues(documentContent: string, answer: any[]): string {
 		if (answer?.length) {
 			const doc = new DOMParser().parseFromString(documentContent, 'text/html');
@@ -486,41 +490,20 @@ export class DynamicDocumentService {
 		educationInformation,
 		lang,
 	}: {
-		educationInformation: any[];
+		educationInformation: PopulatedEducationInformationItem[];
 		lang: keyof TranslationsObjectType;
 	}): string {
-		const headers = [
-			this.translations[lang].DEGREE_CONFERRED,
-			this.translations[lang].TOTAL_YEARS_OF_STUDY,
-			this.translations[lang].GRADUATION_DATE,
-			this.translations[lang].NAME_OF_SCHOOL_UNIVERSITY,
-			this.translations[lang].GPA,
-			this.translations[lang].CITY_COUNTRY,
-		];
+		const translatedHeaders = Object.values(SUMMARY_OF_QUALIFICATIONS_TABLE_HEADERS[lang]);
 
 		return this.tableService.generateTable({
 			data: educationInformation,
-			headers,
+			headers: translatedHeaders,
 			headerStyles: 'text-align: center;border: 1px solid #000',
 			rowGenerator: education => {
-				const { educational_qualification, start_date, end_date, university_or_school, grade, city, country } =
-					education || {};
-
-				const degree = educational_qualification?.translations?.[lang]?.job_seeker || '';
-				const totalYearsOfStudy =
-					start_date && end_date
-						? generateDateObject(end_date).year - generateDateObject(start_date).year
-						: '';
-				const graduationDate = end_date ? yearMonthDay(generateDateObject(end_date)) : '';
-				const university = university_or_school?.translations?.[lang]?.job_seeker || '';
-				const gpa = grade || '';
-				const cityCountry = `${city?.translations?.[lang]?.job_seeker || ''} / ${
-					country?.translations?.[lang]?.job_seeker || ''
-				}`;
-
+				const { cells, styles } = this.prepareSummaryOfQualificationsRow({ education, lang });
 				return this.tableService.generateRow({
-					columns: [degree, totalYearsOfStudy, graduationDate, university, gpa, cityCountry],
-					styles: 'border: 1px solid #000;',
+					cells,
+					styles,
 				});
 			},
 			styles: 'border-collapse: collapse; border: 1px solid #000; width: 100%;',
@@ -543,12 +526,40 @@ export class DynamicDocumentService {
 				_emergencyphone_number_phone,
 			}: EmergencyContentDetail) =>
 				this.tableService.generateRow({
-					columns: [
+					cells: [
 						_emergencyname_text_input || '',
 						_emergencyrelative_dropdown_list?.translations?.[lang]?.job_seeker || '',
 						_emergencyphone_number_phone || '',
 					],
 				}),
 		});
+	}
+
+	prepareSummaryOfQualificationsRow({
+		education,
+		lang,
+	}: {
+		education: PopulatedEducationInformationItem;
+		lang: string;
+	}): { cells: string[]; styles: string } {
+		const { educational_qualification, start_date, end_date, university_or_school, grade, city, country } =
+			education || {};
+
+		const degree = educational_qualification?.translations?.[lang]?.job_seeker || '';
+		const totalYearsOfStudy =
+			start_date && end_date
+				? (generateDateObject(end_date).year - generateDateObject(start_date).year).toString()
+				: '';
+		const graduationDate = end_date ? yearMonthDay(generateDateObject(end_date)) : '';
+		const university = university_or_school?.translations?.[lang]?.job_seeker || '';
+		const gpa = grade || '';
+		const cityCountry = `${city?.translations?.[lang]?.job_seeker || ''} / ${
+			country?.translations?.[lang]?.job_seeker || ''
+		}`;
+
+		return {
+			cells: [degree, totalYearsOfStudy, graduationDate, university, gpa, cityCountry],
+			styles: 'border: 1px solid #000;',
+		};
 	}
 }

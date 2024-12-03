@@ -338,22 +338,3 @@ export enum APPROVAL_STATUS {
 	APPROVED = 1,
 	PENDING = 2,
 }
-
-export const SUMMARY_OF_QUALIFICATIONS_TABLE_HEADERS = {
-	EN: {
-		DEGREE_CONFERRED: 'Degree Conferred',
-		TOTAL_YEARS_OF_STUDY: 'Total Years of Study',
-		GRADUATION_DATE: 'Graduation Date',
-		NAME_OF_SCHOOL_UNIVERSITY: 'Name of School/University',
-		GPA: 'GPA',
-		CITY_COUNTRY: 'City/Country',
-	},
-	AR: {
-		DEGREE_CONFERRED: 'الدرجة العلمية',
-		TOTAL_YEARS_OF_STUDY: 'إجمالي سنوات الدراسة',
-		GRADUATION_DATE: 'تاريخ التخرج',
-		NAME_OF_SCHOOL_UNIVERSITY: 'إسم الجامعة/المدرسة',
-		GPA: 'المعدل التراكمي',
-		CITY_COUNTRY: 'المدينة/الدولة',
-	},
-};
