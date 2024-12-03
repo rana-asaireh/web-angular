@@ -21,6 +21,7 @@ import {
 	EXTENDED_INPUT_BUILDER_TYPES,
 	EXTENSIONS_MAP,
 	INPUT_BUILDER_TYPES,
+	TEXT_BOX_INPUT_TYPE,
 	WILD_SLIDER,
 } from '@shared/constants/inputs';
 import { isNotNullable } from '@shared/utilities/object';
@@ -149,12 +150,12 @@ export class DynamicInputPainterComponent implements OnChanges {
 						...this.inputData?.config,
 					},
 					type: this.inputData?.validations?.isFloat
-						? 'number'
+						? TEXT_BOX_INPUT_TYPE.NUMBER
 						: this.inputData?.validations?.isEmail
-						? 'email'
+						? TEXT_BOX_INPUT_TYPE.EMAIL
 						: this.inputData?.validations?.isPassword
-						? 'password'
-						: 'text',
+						? TEXT_BOX_INPUT_TYPE.PASSWORD
+						: TEXT_BOX_INPUT_TYPE.TEXT,
 					validation: {
 						...this.inputData?.validations,
 						required: this.inputData?.validations?.exists,
@@ -422,7 +423,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 			case CONTROLLER_TYPES.COLOR_PICKER:
 				this.inputSchema = new TextBox({
 					key: this.inputData.key,
-					type: 'color',
+					type: TEXT_BOX_INPUT_TYPE.COLOR,
 					label: this.inputData.label,
 					value: this.inputData.answer?.[0] || '',
 					config: {

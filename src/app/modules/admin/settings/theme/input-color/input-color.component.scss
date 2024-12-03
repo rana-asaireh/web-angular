@@ -25,20 +25,21 @@
 		width: 16px;
 		height: 16px !important;
 		& input[type='color'] {
-			width: 16px;
+			width: 20px;
 			border: none !important;
 			border-radius: 25px;
-		}
-		& input[type='color']::-moz-color-swatch {
-			border: none;
-			border-radius: 25px;
-		}
-		& input[type='color']::-webkit-color-swatch-wrapper {
-			padding: 0;
-			border-radius: 0;
-		}
-		& input[type='color']::-webkit-color-swatch {
-			border: none;
+
+			& ::-moz-color-swatch {
+				border: none;
+				border-radius: 25px;
+			}
+			& ::-webkit-color-swatch-wrapper {
+				padding: 0;
+				border-radius: 0;
+			}
+			&::-webkit-color-swatch {
+				border: none;
+			}
 		}
 	}
 }

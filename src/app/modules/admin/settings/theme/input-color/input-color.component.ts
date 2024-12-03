@@ -32,7 +32,7 @@ export class InputColorComponent {
 		const colorInputElement: HTMLInputElement | null = this.colorInputRef.nativeElement.querySelector('input');
 
 		if (document.activeElement !== colorInputElement) {
-			colorInputElement?.focus(); // Simulate a user click to open the color picker
+			colorInputElement?.focus();
 			colorInputElement?.click(); // Simulate a user click to open the color picker
 		}
 	}

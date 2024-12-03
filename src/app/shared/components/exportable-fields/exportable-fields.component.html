@@ -6,7 +6,7 @@
 		[formGroup]="exportableFieldsFormGroup"
 	></hyr-dynamic-input-painter>
 </div>
-<div class="overflow-auto w-100 px-2 scroll-container" ng *ngIf="exportableList">
+<div class="overflow-auto w-100 px-2 scroll-container" *ngIf="exportableList">
 	<hyr-generate-report-modal-form
 		*ngFor="let data of exportableList"
 		[formGroup]="exportableFieldsFormGroup"

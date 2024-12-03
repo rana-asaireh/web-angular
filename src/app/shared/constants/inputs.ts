@@ -283,4 +283,12 @@ export const TIME_PICKER_KEYS = {
 	HOUR_IN_12H: 'hourIn12Format',
 };
 
+export enum TEXT_BOX_INPUT_TYPE {
+	COLOR = 'color',
+	EMAIL = 'email',
+	NUMBER = 'number',
+	PASSWORD = 'password',
+	TEXT = 'text',
+}
+
 export const IS_EXPORTABLE_ALLOW_LIST = [...Object.values(INPUT_BUILDER_TYPES), BAYANATI_GRADE, VISA_MANAGEMENT];
