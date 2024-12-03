@@ -3,7 +3,7 @@
 </div>
 <hyr-scrollable-container-wrapper class="px-2" *ngIf="exportableList">
 	<ng-template #itemTemplate>
-		<div *ngIf="exportableList" class="exportable-fields-container">
+		<div class="exportable-fields-container">
 			<hyr-dynamic-input-painter
 				[inputData]="selectAllExportableFields"
 				(checkboxUpdated)="updateSelectALL({ value: $event?.event?.control?.value })"

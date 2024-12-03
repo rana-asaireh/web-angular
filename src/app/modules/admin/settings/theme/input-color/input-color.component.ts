@@ -29,7 +29,6 @@ export class InputColorComponent {
 	}
 
 	focusColorInput() {
-		console.log(this.colorInputRef);
 		const colorInputElement: HTMLInputElement | null = this.colorInputRef?.nativeElement.querySelector('input');
 
 		if (document.activeElement !== colorInputElement) {

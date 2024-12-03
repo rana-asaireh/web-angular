@@ -1021,4 +1021,8 @@ export class TalentAcquisitionService {
 			search_query,
 		});
 	}
+
+	formatSelectedApplicantsIds({ selectedApplicantsIds }: { selectedApplicantsIds: string[] }): string[] {
+		return selectedApplicantsIds?.map(id => id.replace('EX-', ''));
+	}
 }

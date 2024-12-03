@@ -548,7 +548,9 @@ export class StagesV2Component implements OnInit, OnDestroy {
 	shareWithClientSubmitted(event: { company_id: string; selected_fields: string[] }): void {
 		this.companyService.shareWithClient({
 			...event,
-			selectedApplicantsIds: this.formatSelectedApplicantsIds(),
+			selectedApplicantsIds: this.talentAcquisitionService.formatSelectedApplicantsIds({
+				selectedApplicantsIds: this.selectedApplicantsIds,
+			}),
 			allPagesSelected: this.selectedAll,
 			search_query: this.searchQuery,
 		});
@@ -581,15 +583,13 @@ export class StagesV2Component implements OnInit, OnDestroy {
 		this.talentAcquisitionService.openBulkInviteCandidates({
 			currentJobId: this.jobId,
 			canApplyCandidatesToJob: this.canApplyCandidateToJob,
-			selectedApplicantsIds: this.formatSelectedApplicantsIds(),
+			selectedApplicantsIds: this.talentAcquisitionService.formatSelectedApplicantsIds({
+				selectedApplicantsIds: this.selectedApplicantsIds,
+			}),
 			allPagesSelected: this.selectedAll,
 			search_query: this.searchQuery,
 			type: BULK_SHORTLIST_PAGES_TYPE.JOB_APPLICATIONS,
 		});
-	}
-
-	formatSelectedApplicantsIds(): string[] {
-		return this.selectedApplicantsIds?.map(id => id.replace('EX-', ''));
 	}
 
 	openBulkInterview(allowedSelectedIds: number): void {
