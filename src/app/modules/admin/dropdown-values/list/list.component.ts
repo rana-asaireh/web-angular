@@ -16,6 +16,7 @@ import {
 	DROPDOWN_VALUES_SECTIONS_ROUTES,
 	UNLIMITED_LIST_LIMIT,
 	LIST_LIMIT_50,
+	CONTROLLER_TYPES,
 } from '@shared/constants/inputs';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { isNotNullable } from '@shared/utilities/object';
@@ -275,7 +276,9 @@ export class ListComponent implements OnInit, OnChanges {
 			}
 
 			this.extraFields?.forEach(field => {
-				field.value = '';
+				if (field.type !== CONTROLLER_TYPES.COLOR_PICKER) {
+					field.value = '';
+				}
 			});
 
 			const translateTitle = this.translate.instant('settings.dropdown_values.create_new_dropdown_value', {
@@ -378,14 +381,15 @@ export class ListComponent implements OnInit, OnChanges {
 					},
 				];
 			}
-			this.extraFields?.forEach((field: DynamicInput) => {
+			const clonedExtraFields = JSON.parse(JSON.stringify(this.extraFields));
+			clonedExtraFields?.forEach((field: DynamicInput) => {
 				field.value = item[field.key];
 			});
 			this.dropdownValuesPopupService
 				.openCreatePopup(
 					this.translate.instant('settings.dropdown_values.update'),
 					[...extraInputFields, nameFields],
-					this.extraFields,
+					clonedExtraFields,
 				)
 				.result.then(
 					(result: any) => {

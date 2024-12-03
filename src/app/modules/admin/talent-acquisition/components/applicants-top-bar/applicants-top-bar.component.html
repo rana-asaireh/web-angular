@@ -13,6 +13,16 @@
 		[disabled]="isPopulatingCv"
 	></hyr-button>
 	<hyr-button
+		*ngIf="hasAtleastOneApplicantSelected"
+		type="btn-primary"
+		size="btn-lg"
+		class="col-12 col-lg-auto"
+		[block]="true"
+		icon="ri-edit-box-line"
+		label="talent_acquisition.share_with_client"
+		(clicked)="openShareWithClientModal()"
+	></hyr-button>
+	<hyr-button
 		type="btn-outline-dark-border-primary-icon"
 		size="btn-lg"
 		class="col-12 col-lg-auto"

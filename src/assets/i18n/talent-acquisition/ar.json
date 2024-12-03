@@ -1,5 +1,6 @@
 {
     "talent_acquisition": {
+        "share_with_client" : "مشاركة مع العميل",
         "profile_accept_reason" : "نقلت تلقائيا لقبول مدير التوظيف الملف الشخصي.",
         "profile_reject_reason" : "نقلت تلقائيا لرفض مدير التوظيف الملف الشخصي.",
         "bulk_invite_candidate_success_message" : "تم دعوة المرشح (المرشحين) بنجاح, هذا الاجراء سيحتاج بعض الوقت.",

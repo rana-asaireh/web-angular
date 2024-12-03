@@ -1,5 +1,7 @@
 {
     "man_power_plan": {
+        "generating_report" : "جاري إنشاء التقرير، وسيتم إرساله إلى بريدك الإلكتروني.",
+        "select_client" : "اختيار العميل",
         "shared_with": "تمت المشاركة مع",
         "move_to_unsuccessful_stage" :"أغلق الوظيفة بدون تغيير في حالة المرشحين",
         "you_have_no_permissions":"ليس لديك حق الوصول إلى هذه الصفحة",

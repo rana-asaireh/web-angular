@@ -482,3 +482,9 @@ export interface JobPostActionClickedEvent {
 export interface JobPostStatusApprover {
 	status: string;
 }
+
+export interface ExportableFields {
+	label: string;
+	key: string;
+	category?: string;
+}

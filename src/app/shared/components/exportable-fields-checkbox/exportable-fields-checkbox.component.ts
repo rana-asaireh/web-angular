@@ -5,11 +5,11 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { isNotNullable } from '@shared/utilities/object';
 
 @Component({
-	selector: 'hyr-generate-report-modal-form',
-	templateUrl: './export-application-modal-form.component.html',
-	styleUrls: ['./export-application-modal-form.component.scss'],
+	selector: 'hyr-exportable-fields-checkbox',
+	templateUrl: './exportable-fields-checkbox.component.html',
+	styleUrls: ['./exportable-fields-checkbox.component.scss'],
 })
-export class ExportApplicationModalFormComponent implements OnInit {
+export class ExportFieldsCheckboxComponent implements OnInit {
 	@Input() formGroup!: FormGroup;
 	@Input() dataInfo?: { label: string; key: string };
 	@Input() selectedByDefault = false;

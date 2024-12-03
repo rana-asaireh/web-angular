@@ -1,5 +1,6 @@
 import { apiPaths } from '@shared/api-paths';
-import { IMAGE_EXTENSIONS, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { CONTROLLER_TYPES, IMAGE_EXTENSIONS, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { COLORS } from '@shared/constants/website-settings';
 import { ApiPaths } from '@shared/models/dropdown-values.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 
@@ -47,10 +48,63 @@ const {
 	hiringSources,
 	skills,
 	hiringTypes,
+	company,
 } = apiPaths.admin.dropdownValues;
+
+//TODO: Prevent duplication , used in other place
+const primaryColor = getComputedStyle(document.documentElement).getPropertyValue(COLORS.primary);
+const seconderyColor = getComputedStyle(document.documentElement).getPropertyValue(COLORS.secondary);
+const headingsColor = getComputedStyle(document.documentElement).getPropertyValue(COLORS.headings);
+const bodyColor = getComputedStyle(document.documentElement).getPropertyValue(COLORS.bodyColor);
 
 export const dropDownsSchema: DropdownSchema = {
 	job_post: {
+		companies: {
+			apiPathsObject: company,
+			headerTitle: 'settings.dropdown_values.company',
+			rolePrefix: 'COMPANY',
+			extraFields: [
+				{
+					key: 'logo',
+					type: INPUT_BUILDER_TYPES.UPLOAD,
+					label: 'settings.dropdown_values.logo',
+					config: {
+						extensions: IMAGE_EXTENSIONS,
+						accept: 'image/*',
+						hideTopLabel: true,
+						showPreviewContainer: true,
+						fileUploadType: 'with-button',
+					},
+					validations: {
+						exists: true,
+					},
+				},
+				{
+					key: 'primary_color',
+					type: CONTROLLER_TYPES.COLOR_PICKER,
+					label: 'settings.dropdown_values.company_colors.primary_color',
+					value: primaryColor,
+				},
+				{
+					key: 'secondary_color',
+					type: CONTROLLER_TYPES.COLOR_PICKER,
+					label: 'settings.dropdown_values.company_colors.secondary_color',
+					value: seconderyColor,
+				},
+				{
+					key: 'text_color',
+					type: CONTROLLER_TYPES.COLOR_PICKER,
+					label: 'settings.dropdown_values.company_colors.text_color',
+					value: headingsColor,
+				},
+				{
+					key: 'heading_color',
+					type: CONTROLLER_TYPES.COLOR_PICKER,
+					label: 'settings.dropdown_values.company_colors.heading_color',
+					value: bodyColor,
+				},
+			],
+		},
 		'age-groups': {
 			apiPathsObject: ageGroups,
 			headerTitle: 'settings.dropdown_values.age_groups',

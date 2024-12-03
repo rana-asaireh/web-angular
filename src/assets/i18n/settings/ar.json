@@ -184,6 +184,9 @@
         "edit_user_delegation":"تعديل تفويض المستخدم"
         },
         "dropdown_values": {
+            "logo":"الشعار",
+            "theme":"لون الموضوع",
+            "company":"الشركة",
             "create_new_dropdown_value": "إنشاء {{dropdown_value}}",
             "contract_type": "نوع العقود",
             "hospital": "مستشفى",
@@ -301,7 +304,13 @@
             "company_sizes": "احجام الشركة",
             "company_classifications": "اصناف الشركة",
             "expected_monthly_salary_percentage_ranges": "نطاق نسبة الراتب الشهري المتوقع",
-            "add_new_submit": "أنشئ الآن"
+            "add_new_submit": "أنشئ الآن",
+            "company_colors": {
+                "primary_color" : "لون خلفية العنوان",
+                "secondary_color" :"لون خلفية المحتوى",
+                "text_color" : "لون نص المحتوى",
+                "heading_color" : "لون العنوان"
+            } 
         },
         "upload_not_done": "الملف قيد التحميل",
         "roles.list.header_text": "قائمة الأدوار",

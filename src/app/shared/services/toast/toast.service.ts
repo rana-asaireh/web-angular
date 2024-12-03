@@ -11,4 +11,8 @@ export class ToastService {
 	remove(toast: any): void {
 		this.toasts = this.toasts.filter(t => t !== toast);
 	}
+
+	showSuccessMessage({ toastMessage }: { toastMessage: string }): void {
+		this.show(toastMessage, { classname: 'bg-success text-light' });
+	}
 }

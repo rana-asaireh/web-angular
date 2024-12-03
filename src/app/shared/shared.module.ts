@@ -173,6 +173,10 @@ import { ApprovalStatusComponent } from './components/hyr-ui/components/approval
 import { UsersDelegationsOptionsListComponent } from '@v2/delegation/components/users-delegations-options-list/users-delegations-options-list.component';
 import { ProcessStatusIndicatorComponent } from './components/hyr-ui/components/process-status-indicator/process-status-indicator.component';
 import { RequiredFieldIndicatorComponent } from './components/hyr-ui/components/required-field-indicator/required-field-indicator.component';
+import { InputColorComponent } from '../modules/admin/settings/theme/input-color/input-color.component';
+import { ExportableFieldsComponent } from './components/exportable-fields/exportable-fields.component';
+import { ExportFieldsCheckboxComponent } from './components/exportable-fields-checkbox/exportable-fields-checkbox.component';
+import { ExportApplicationsFieldsComponent } from './components/export-applications-fields/export-applications-fields.component';
 
 const components = [
 	LazyLoadingTemplateComponent,
@@ -335,6 +339,10 @@ const components = [
 	UsersDelegationsOptionsListComponent,
 	ProcessStatusIndicatorComponent,
 	RequiredFieldIndicatorComponent,
+	InputColorComponent,
+	ExportFieldsCheckboxComponent,
+	ExportableFieldsComponent,
+	ExportApplicationsFieldsComponent,
 ];
 
 @NgModule({

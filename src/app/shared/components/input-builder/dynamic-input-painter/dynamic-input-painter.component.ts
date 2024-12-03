@@ -15,11 +15,13 @@ import { PhoneInput } from '@shared/components/form-inputs/components/phone-inpu
 import { generateDateObject } from '@shared/utilities/dates';
 import { TimePicker } from '@shared/components/form-inputs/components/time-picker/time-picker';
 import {
+	CONTROLLER_TYPES,
 	DROPDOWN_VALUES,
 	DROPDOWN_VALUES_SECTION_TYPES,
 	EXTENDED_INPUT_BUILDER_TYPES,
 	EXTENSIONS_MAP,
 	INPUT_BUILDER_TYPES,
+	TEXT_BOX_INPUT_TYPE,
 	WILD_SLIDER,
 } from '@shared/constants/inputs';
 import { isNotNullable } from '@shared/utilities/object';
@@ -81,6 +83,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 		validation: undefined,
 		value: undefined,
 	};
+	CONTROLLER_TYPES = CONTROLLER_TYPES;
 	countrySchema: InputBase<any> | undefined;
 	inputBuilderTypes = INPUT_BUILDER_TYPES;
 	extendedInputBuilderTypes = EXTENDED_INPUT_BUILDER_TYPES;
@@ -150,12 +153,12 @@ export class DynamicInputPainterComponent implements OnChanges {
 						...this.inputData?.config,
 					},
 					type: this.inputData?.validations?.isFloat
-						? 'number'
+						? TEXT_BOX_INPUT_TYPE.NUMBER
 						: this.inputData?.validations?.isEmail
-						? 'email'
+						? TEXT_BOX_INPUT_TYPE.EMAIL
 						: this.inputData?.validations?.isPassword
-						? 'password'
-						: 'text',
+						? TEXT_BOX_INPUT_TYPE.PASSWORD
+						: TEXT_BOX_INPUT_TYPE.TEXT,
 					validation: {
 						...this.inputData?.validations,
 						required: this.inputData?.validations?.exists,
@@ -425,6 +428,18 @@ export class DynamicInputPainterComponent implements OnChanges {
 					key: this.inputData.key,
 					label: this.inputData.label,
 					value: Number(this.inputData?.answer?.[0]) || 0,
+				});
+				this.addSchemaControl();
+				break;
+			case CONTROLLER_TYPES.COLOR_PICKER:
+				this.inputSchema = new TextBox({
+					key: this.inputData.key,
+					type: TEXT_BOX_INPUT_TYPE.COLOR,
+					label: this.inputData.label,
+					value: this.inputData.answer?.[0] || '',
+					config: {
+						hideTopLabel: true,
+					},
 				});
 				this.addSchemaControl();
 				break;
