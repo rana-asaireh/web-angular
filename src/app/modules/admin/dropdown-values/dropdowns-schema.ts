@@ -60,7 +60,7 @@ export const dropDownsSchema: DropdownSchema = {
 	job_post: {
 		companies: {
 			apiPathsObject: companies,
-			headerTitle: 'settings.dropdown_values.companies',
+			headerTitle: 'settings.dropdown_values.company',
 			rolePrefix: 'COMPANY',
 			extraFields: [
 				{

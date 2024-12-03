@@ -186,7 +186,7 @@
         "dropdown_values": {
             "logo":"الشعار",
             "theme":"لون الموضوع",
-            "companies":"الشركات",
+            "company":"الشركة",
             "create_new_dropdown_value": "إنشاء {{dropdown_value}}",
             "contract_type": "نوع العقود",
             "hospital": "مستشفى",

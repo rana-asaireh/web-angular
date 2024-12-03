@@ -189,7 +189,7 @@
     "dropdown_values": {
         "logo":"Logo",
         "theme":"Theme Color",
-        "companies":"Companies",
+        "company":"Company",
         "create_new_dropdown_value": "Create New {{dropdown_value}}",
         "contract_type":"Contract Types",
         "specialty_type": "Specialty Type",

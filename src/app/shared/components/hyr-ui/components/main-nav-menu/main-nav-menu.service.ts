@@ -476,7 +476,7 @@ export class MainNavMenuService {
 								hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.DROPDOWN_VALUES_LIST),
 								children: [
 									{
-										title: 'settings.dropdown_values.companies',
+										title: 'settings.dropdown_values.company',
 										link: '/admin/dropdown-values/job-post/companies',
 										hasPermission: true,
 									},
