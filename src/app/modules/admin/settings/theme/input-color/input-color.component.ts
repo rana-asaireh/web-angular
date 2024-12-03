@@ -10,7 +10,7 @@ import { InputBase } from '@shared/components/form-inputs/input-base';
 export class InputColorComponent {
 	@Input() colorInput = new InputBase<string>();
 	@Input() secondaryLabel = '';
-	@Input() isTextBox = false;
+	@Input() withTextBox = false;
 	@Input() form: FormGroup = new FormGroup({});
 	@ViewChild('colorInputRef', { static: false, read: ElementRef }) colorInputRef?: ElementRef;
 

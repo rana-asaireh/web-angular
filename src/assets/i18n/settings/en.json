@@ -306,10 +306,12 @@
         "company_classifications":"Company Classifications",
         "expected_monthly_salary_percentage_ranges":"Expected monthly salary percentage ranges",
         "add_new_submit":"Create Now",
-        "primary_color" : "Heading Background Color",
-        "secondary_color" :"Content Background Color",
-        "text_color" : "Content Color",
-        "heading_color" : "Heading Color" 
+        "company_colors": {
+            "primary_color": "Primary Color",
+            "secondary_color": "Secondary Color",
+            "heading_color": "Heading Color",
+            "text_color": "Text Color"
+        }
     },
     "upload_not_done": "File upload is not done yet",
     "roles.list.header_text": "Roles list",
@@ -318,7 +320,7 @@
         "branding_theme": "Branding & Theme",
         "logo_theme": "Logo & Theme",
         "website_social_media": "Website and Social Media",
-        "primary_color": "Primary Color",
+         "primary_color": "Primary Color",
         "secondary_color": "Secondary Color",
         "heading_color": "Heading Color",
         "text_color": "Text Color",

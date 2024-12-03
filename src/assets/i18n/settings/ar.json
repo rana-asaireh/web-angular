@@ -305,10 +305,12 @@
             "company_classifications": "اصناف الشركة",
             "expected_monthly_salary_percentage_ranges": "نطاق نسبة الراتب الشهري المتوقع",
             "add_new_submit": "أنشئ الآن",
-            "primary_color" : "لون خلفية العنوان",
-            "secondary_color" :"لون خلفية المحتوى",
-            "text_color" : "لون نص المحتوى",
-            "heading_color" : "لون العنوان" 
+            "company_colors": {
+                "primary_color" : "لون خلفية العنوان",
+                "secondary_color" :"لون خلفية المحتوى",
+                "text_color" : "لون نص المحتوى",
+                "heading_color" : "لون العنوان"
+            } 
         },
         "upload_not_done": "الملف قيد التحميل",
         "roles.list.header_text": "قائمة الأدوار",
