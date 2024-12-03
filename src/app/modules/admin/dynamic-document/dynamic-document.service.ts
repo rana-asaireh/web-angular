@@ -26,7 +26,6 @@ import { EmergencyContentDetail } from '@shared/models/emergency-content-detail.
 import { PopulatedEducationInformationItem } from '@shared/models/education.model';
 import { SUMMARY_OF_QUALIFICATIONS_TABLE_HEADERS } from '@shared/constants/dynamic-document';
 import { TableService } from '@shared/services/table.service';
-import { TranslationsObjectType } from '@shared/models/table-headers-translations.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -439,13 +438,14 @@ export class DynamicDocumentService {
 		subscribe.next(data);
 	}
 
-	private populateJobPostData(
-		jobPost: { extra_details?: { job_city?: City[] }; basic_details?: { title?: string } } = {},
-	) {
-		return {
-			job_city: jobPost?.extra_details?.job_city || [],
-			job_post_title: jobPost?.basic_details?.title || '',
-		};
+	private populateJobPostData({
+		extra_details: { job_city = [] } = {},
+		basic_details: { title: job_post_title = '' } = {},
+	}: {
+		extra_details?: { job_city?: City[] };
+		basic_details?: { title?: string };
+	} = {}) {
+		return { job_city, job_post_title };
 	}
 
 	fillInputsWithValues(documentContent: string, answer: any[]): string {
@@ -491,7 +491,7 @@ export class DynamicDocumentService {
 		lang,
 	}: {
 		educationInformation: PopulatedEducationInformationItem[];
-		lang: keyof TranslationsObjectType;
+		lang: string;
 	}): string {
 		const translatedHeaders = Object.values(SUMMARY_OF_QUALIFICATIONS_TABLE_HEADERS[lang]);
 
@@ -500,10 +500,9 @@ export class DynamicDocumentService {
 			headers: translatedHeaders,
 			headerStyles: 'text-align: center;border: 1px solid #000',
 			rowGenerator: education => {
-				const { cells, styles } = this.prepareSummaryOfQualificationsRow({ education, lang });
+				const { cells } = this.prepareSummaryOfQualificationsRow({ education, lang });
 				return this.tableService.generateRow({
 					cells,
-					styles,
 				});
 			},
 			styles: 'border-collapse: collapse; border: 1px solid #000; width: 100%;',
@@ -536,15 +535,12 @@ export class DynamicDocumentService {
 	}
 
 	prepareSummaryOfQualificationsRow({
-		education,
+		education: { educational_qualification, start_date, end_date, university_or_school, grade, city, country },
 		lang,
 	}: {
 		education: PopulatedEducationInformationItem;
 		lang: string;
-	}): { cells: string[]; styles: string } {
-		const { educational_qualification, start_date, end_date, university_or_school, grade, city, country } =
-			education || {};
-
+	}): { cells: string[] } {
 		const degree = educational_qualification?.translations?.[lang]?.job_seeker || '';
 		const totalYearsOfStudy =
 			start_date && end_date
@@ -552,14 +548,12 @@ export class DynamicDocumentService {
 				: '';
 		const graduationDate = end_date ? yearMonthDay(generateDateObject(end_date)) : '';
 		const university = university_or_school?.translations?.[lang]?.job_seeker || '';
-		const gpa = grade || '';
 		const cityCountry = `${city?.translations?.[lang]?.job_seeker || ''} / ${
 			country?.translations?.[lang]?.job_seeker || ''
 		}`;
 
 		return {
-			cells: [degree, totalYearsOfStudy, graduationDate, university, gpa, cityCountry],
-			styles: 'border: 1px solid #000;',
+			cells: [degree, totalYearsOfStudy, graduationDate, university, grade, cityCountry],
 		};
 	}
 }
