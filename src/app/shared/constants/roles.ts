@@ -182,7 +182,7 @@ export const ADMIN_ROLES = {
 	CANDIDATE_SEARCH_LIST: 'candidateSearch_list',
 	CANDIDATE_SEARCH_APPLY: 'candidateSearch_apply',
 	CANDIDATE_SEARCH_BLACKLIST: 'candidateSearch_blacklist',
-	CANDIDATE_SEARCH_EXPORT: 'candidateSearch_export',
+	CANDIDATE_SEARCH_EXPORT_TO_EXCEL: 'candidateSearch_export_to_excel',
 	CANDIDATE_INTERVIEW_SLOT_UPDATE: 'candidateInterviewSlot_update',
 	INTERVIEW_SHOW_PROFILE: 'interview_show_profile',
 	SALARY_BENEFITS_LIST: 'jobBenefits_list',

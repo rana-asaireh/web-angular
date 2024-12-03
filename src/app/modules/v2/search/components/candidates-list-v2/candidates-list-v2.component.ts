@@ -98,7 +98,9 @@ export class CandidatesListV2Component implements OnInit, OnChanges, OnDestroy {
 		this.canApplyCandidateToJob = this.websiteSettings.can_apply_candidate_to_job;
 		this.selectionActions = [this.generateBulkCandidateInvitationButton()];
 		this.isCandidateSearch = this.router.url.includes('candidate-search');
-		this.hasPermissionToExportToExcel = this.currentUserService.hasPermission(ADMIN_ROLES.CANDIDATE_SEARCH_EXPORT);
+		this.hasPermissionToExportToExcel = this.currentUserService.hasPermission(
+			ADMIN_ROLES.CANDIDATE_SEARCH_EXPORT_TO_EXCEL,
+		);
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
