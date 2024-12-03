@@ -149,7 +149,7 @@ export enum DROPDOWN_VALUES {
 	INVIEWS_JOBS = 'inviews_jobs',
 	HUB_COMPANY_SIZE = 'hub_company_size',
 	COMMUNICATION_CHANNEL = 'communication_channel',
-	COMPANY = 'companies',
+	COMPANY = 'company',
 }
 
 export enum DROPDOWN_VALUES_INPUTS {

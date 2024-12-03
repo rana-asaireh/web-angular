@@ -116,7 +116,7 @@ export const apiPaths = {
 		permissions: `${environment.apiPath}/permissions/`,
 		dropdownValues: {
 			dropdownListContainsJobs: environment.apiPath + '/job-post/{list}?limit={limit}',
-			companies: {
+			company: {
 				get: environment.apiPath + '/company/{id}?type={type}',
 				list: environment.apiPath + '/company?type={type}',
 				find: environment.apiPath + '/company?type={type}',

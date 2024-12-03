@@ -1,16 +1,20 @@
 <div class="d-flex flex-column px-2">
 	<h5>{{ exportableFieldsTitle || 'man_power_plan.exportable_fields' | translate }}</h5>
-	<hyr-dynamic-input-painter
-		[inputData]="selectAllExportableFields"
-		(checkboxUpdated)="updateSelectALL($event)"
-		[formGroup]="exportableFieldsFormGroup"
-	></hyr-dynamic-input-painter>
 </div>
-<div class="overflow-auto w-100 px-2 scroll-container" *ngIf="exportableList">
-	<hyr-generate-report-modal-form
-		*ngFor="let data of exportableList"
-		[formGroup]="exportableFieldsFormGroup"
-		[dataInfo]="data"
-		[selectedByDefault]="true"
-	></hyr-generate-report-modal-form>
-</div>
+<hyr-scrollable-container-wrapper class="px-2" *ngIf="exportableList">
+	<ng-template #itemTemplate>
+		<div *ngIf="exportableList" class="exportable-fields-container">
+			<hyr-dynamic-input-painter
+				[inputData]="selectAllExportableFields"
+				(checkboxUpdated)="updateSelectALL({ value: $event?.event?.control?.value })"
+				[formGroup]="exportableFieldsFormGroup"
+			></hyr-dynamic-input-painter>
+			<hyr-exportable-fields-checkbox
+				*ngFor="let data of exportableList"
+				[formGroup]="exportableFieldsFormGroup"
+				[dataInfo]="data"
+				[selectedByDefault]="true"
+			></hyr-exportable-fields-checkbox>
+		</div>
+	</ng-template>
+</hyr-scrollable-container-wrapper>

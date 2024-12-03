@@ -173,7 +173,7 @@ import { ApprovalStatusComponent } from './components/hyr-ui/components/approval
 import { UsersDelegationsOptionsListComponent } from '@v2/delegation/components/users-delegations-options-list/users-delegations-options-list.component';
 import { InputColorComponent } from '../modules/admin/settings/theme/input-color/input-color.component';
 import { ExportableFieldsComponent } from './components/exportable-fields/exportable-fields.component';
-import { ExportApplicationModalFormComponent } from './components/generate-report-modal-form/export-application-modal-form.component';
+import { ExportFieldsCheckboxComponent } from './components/exportable-fields-checkbox/exportable-fields-checkbox.component';
 import { ExportApplicationsFieldsComponent } from './components/export-applications-fields/export-applications-fields.component';
 
 const components = [
@@ -336,7 +336,7 @@ const components = [
 	ApprovalStatusComponent,
 	UsersDelegationsOptionsListComponent,
 	InputColorComponent,
-	ExportApplicationModalFormComponent,
+	ExportFieldsCheckboxComponent,
 	ExportableFieldsComponent,
 	ExportApplicationsFieldsComponent,
 ];

@@ -54,10 +54,10 @@ export class ShareWithClientModalComponent {
 		const { company_id, exportableFieldsFormGroup, checkListExportableFieldsFormGroup } = this.formGroup.value;
 		const payload = {
 			company_id,
-			selected_fields: this.exportableFieldsService.formatSelectedFields({
+			selected_fields: this.exportableFieldsService.getSelectedFields({
 				formValues: exportableFieldsFormGroup,
 			}),
-			selected_check_list: this.exportableFieldsService.formatSelectedFields({
+			selected_check_list: this.exportableFieldsService.getSelectedFields({
 				formValues: checkListExportableFieldsFormGroup,
 			}),
 		};

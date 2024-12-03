@@ -1,8 +1,7 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { FormGroup } from '@angular/forms';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
-import { Checkbox } from '../form-inputs/components/checkbox/checkbox';
 
 @Component({
 	selector: 'hyr-exportable-fields',
@@ -25,16 +24,10 @@ export class ExportableFieldsComponent {
 	};
 	isLoading = false;
 
-	updateSelectALL({
-		event,
-	}: {
-		event: { control: FormControl; input: Checkbox; targetValue: string };
-		input: DynamicInput;
-	}): void {
-		const valueOfSelectAll = event.control.value;
+	updateSelectALL({ value }: { value: boolean }): void {
 		const formValue: { [key: string]: boolean } = {};
 		Object.keys(this.exportableFieldsFormGroup.controls).forEach(key => {
-			formValue[key] = valueOfSelectAll;
+			formValue[key] = value;
 		});
 		this.exportableFieldsFormGroup.patchValue(formValue);
 	}

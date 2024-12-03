@@ -37,6 +37,10 @@ export class ExportApplicationsFieldsComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.initializeForms();
+		this.getExportableFields();
+	}
+
+	getExportableFields(): void {
 		this.talentAcquisition
 			.getExportableFieldsList({ job_id: this.jobPostId })
 			.subscribe(({ check_list_exportable_fields, exportable_fields }) => {

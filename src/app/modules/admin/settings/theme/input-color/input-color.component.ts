@@ -12,7 +12,7 @@ export class InputColorComponent {
 	@Input() secondaryLabel = '';
 	@Input() isTextBox = false;
 	@Input() form: FormGroup = new FormGroup({});
-	@ViewChild('colorInputRef', { static: false, read: ElementRef }) colorInputRef: any;
+	@ViewChild('colorInputRef', { static: false, read: ElementRef }) colorInputRef?: ElementRef;
 
 	constructor() {
 		this.colorInput = {
@@ -29,7 +29,8 @@ export class InputColorComponent {
 	}
 
 	focusColorInput() {
-		const colorInputElement: HTMLInputElement | null = this.colorInputRef.nativeElement.querySelector('input');
+		console.log(this.colorInputRef);
+		const colorInputElement: HTMLInputElement | null = this.colorInputRef?.nativeElement.querySelector('input');
 
 		if (document.activeElement !== colorInputElement) {
 			colorInputElement?.focus();

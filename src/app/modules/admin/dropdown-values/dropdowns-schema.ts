@@ -48,9 +48,10 @@ const {
 	hiringSources,
 	skills,
 	hiringTypes,
-	companies,
+	company,
 } = apiPaths.admin.dropdownValues;
 
+//TODO: Prevent duplication , used in other place
 const primaryColor = getComputedStyle(document.documentElement).getPropertyValue(COLORS.primary);
 const seconderyColor = getComputedStyle(document.documentElement).getPropertyValue(COLORS.secondary);
 const headingsColor = getComputedStyle(document.documentElement).getPropertyValue(COLORS.headings);
@@ -59,7 +60,7 @@ const bodyColor = getComputedStyle(document.documentElement).getPropertyValue(CO
 export const dropDownsSchema: DropdownSchema = {
 	job_post: {
 		companies: {
-			apiPathsObject: companies,
+			apiPathsObject: company,
 			headerTitle: 'settings.dropdown_values.company',
 			rolePrefix: 'COMPANY',
 			extraFields: [
