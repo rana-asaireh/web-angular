@@ -521,13 +521,13 @@ export class DynamicDocumentService {
 			headers: [],
 			rowGenerator: ({
 				_emergencyname_text_input,
-				_emergencyrelative_dropdown_list,
+				_emergencyrelative__dropdown_list,
 				_emergencyphone_number_phone,
 			}: EmergencyContentDetail) =>
 				this.tableService.generateRow({
 					cells: [
 						_emergencyname_text_input || '',
-						_emergencyrelative_dropdown_list?.translations?.[lang]?.job_seeker || '',
+						_emergencyrelative__dropdown_list?.translations?.[lang]?.job_seeker || '',
 						_emergencyphone_number_phone || '',
 					],
 				}),
