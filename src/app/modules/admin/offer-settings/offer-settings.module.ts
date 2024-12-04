@@ -38,6 +38,7 @@ import { SearchV2Module } from '@v2/search/search-v2.module';
 import { TrailingZerosPipe } from '@shared/pipes/trailing-zeros.pipe';
 
 @NgModule({
+	exports: [offerRequisitionCardComponent],
 	declarations: [
 		OfferLettersListComponent,
 		OfferLettersItemComponent,

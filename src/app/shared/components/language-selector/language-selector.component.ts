@@ -3,6 +3,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { ALL_LANGUAGES_NAMES_TYPES, LANGUAGE, LANGUAGE_TEXT_TYPE } from '@shared/constants/website-settings';
 import { DictionaryLanguagesService } from '../../../modules/technical-settings/system-languages/dictionary-languages.service';
 import { SystemLanguages } from '@shared/models/system-languages.model';
+import { BrowsingService } from '@shared/services/browsing.service';
 
 @Component({
 	selector: 'hyr-language-selector',
@@ -25,6 +26,7 @@ export class LanguageSelectorComponent implements OnInit, OnChanges {
 	constructor(
 		public currentUserService: CurrentUserService,
 		private dictionaryLanguagesService: DictionaryLanguagesService,
+		public browsingService: BrowsingService,
 	) {}
 
 	ngOnChanges(changes: SimpleChanges): void {

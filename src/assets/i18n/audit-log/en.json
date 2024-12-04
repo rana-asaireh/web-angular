@@ -20,6 +20,6 @@
         "CREATE": "Create",
         "DELETE": "Delete",
         "RESTORE": "Restore",
-        "data_will_be_saved_for_three_months": "This data will be saved for three months only"
+        "data_will_be_saved_for_one_year": "This data will be saved for one year only"
     }
 }

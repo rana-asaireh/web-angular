@@ -40,13 +40,13 @@
 			}}</span>
 		</div>
 	</div>
-	<div *ngIf="extraFieldValues?.length" class="w-50 w-md-100">
-		<label class="font-weight-bolder"> {{ 'talent_acquisition.additional_information' | translate }}: </label>
-		<hyr-extra-field-value
-			*ngFor="let extraFieldValue of extraFieldValues"
-			[extraFieldValue]="extraFieldValue"
-			classes="mb-2"
-		></hyr-extra-field-value>
+	<div *ngIf="extraFieldValues?.length">
+		<label class="font-weight-bolder m-0"> {{ 'talent_acquisition.additional_information' | translate }}: </label>
+		<a class="cursor-pointer" (click)="viewAdditionalInformation()">
+			<p class="mt-2 text-primary text-underlined">
+				{{ 'others.view' | translate }}
+			</p>
+		</a>
 	</div>
 	<hyr-interview-types-with-icon [interview]="interview"></hyr-interview-types-with-icon>
 </div>

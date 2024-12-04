@@ -1,5 +1,6 @@
 {
     "technical_settings": {
+        "on_hold_email_enabled": "تفعيل البريد الإلكتروني ''قيد الانتظار''",
         "terms_and_conditions": "الشروط والأحكام",
         "landing_page": "صفحة البداية",
         "privacy_policy": "سياسة الخصوصية",
@@ -13,6 +14,7 @@
         "enable_internal_job_publish_notification" : "تفعيل إشعار نشر الوظائف الداخلية اليومي",
         "prevent_agencies_from_adding_existing_candidates" : "الوكالات | منع تكرار حسابات المرشحين",
         "hide_national_security_id" : "إخفاء رقم الهوية الوطنية",
+        "prevent_adding_job_without_recruiter" : "منع إضافة وظيفة بدون مسؤول توظيف",
         "hide_residency_id" : "إخفاء معرف الإقامة",
         "company_name_en": "اسم الشركة (الإنجليزية)",
         "company_name_ar": "اسم الشركة (العربية)",
@@ -277,11 +279,15 @@
         "job_seeker_filter_configuration": "الباحث عن عمل - خصائص الفلتر",
         "customization": "المخصص",
         "registration_form_settings": "إعدادات نماذج التسجيل",
-        "restrict_job_post_visibility_by_registration_form": "تقييد ظهور الوظائف حسب استمارة التسجيل",
         "registration_form_categories_enabled": "تصنيفات نماذج التسجيل",
+        "restrict_job_post_visibility_by_registration_form": "تقييد ظهور الوظائف حسب استمارة التسجيل",
+        "automatic_parsing_cv_enabled": "تمكين التحليل التلقائي للسيرة الذاتية",
         "show_html_and_styles_editor": "إظهار محرر HTML والتنسيقات",
         "hide_html_and_styles_editor": "إخفاء محرر HTML والتنسيقات",
         "show_javascript_editor": "إظهار محرر Javascript",
-        "hide_javascript_editor": "إخفاء محرر Javascript"
+        "hide_javascript_editor": "إخفاء محرر Javascript",
+        "disable_skills_validation": "إيقاف التحقق من عدد المهارات",
+        "approver_cycle_for_offer_requisition": "دورة الاعتماد لطلب العرض",
+        "job_vacancy_approver_cycle_enabled": "دورة الموافقة على الشواغر الوظيفية"
     }
 }

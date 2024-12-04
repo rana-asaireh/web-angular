@@ -261,6 +261,11 @@ const routes: Routes = [
 			// },
 
 			{
+				path: 'job-settings',
+				loadChildren: () =>
+					import('./modules/v2/jobs-v2/job-settings/job-settings.module').then(m => m.JobSettingsModule),
+			},
+			{
 				path: 'no-permission',
 				component: PermissionWarningComponent,
 			},

@@ -25,6 +25,12 @@ export class MainNavMenuService {
 
 	getMainNavSections(websiteSettings: WebsiteSettings): MainNavItem[] {
 		this.userData = this.currentUserService?.getUserData()?.user;
+		const canViewBudgetedVacancies =
+			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
+			this.currentUserService.isSuperAdmin() ||
+			this.currentUserService.isSiteEmployer() ||
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_LIST);
 
 		const mainNavItems = [
 			{
@@ -56,12 +62,12 @@ export class MainNavMenuService {
 					{
 						title: 'fields_list.budget_vacancies',
 						link: '/admin/man-power-plan/budget-vacancies',
-						hasPermission:
-							this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
-							this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
-							this.currentUserService.isSuperAdmin() ||
-							this.currentUserService.isSiteEmployer() ||
-							this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_LIST),
+						hasPermission: canViewBudgetedVacancies,
+					},
+					{
+						title: 'fields_list.budget_vacancy_approval',
+						link: '/admin/man-power-plan/budget-vacancy-approval',
+						hasPermission: websiteSettings.job_vacancy_approver_cycle_enabled && canViewBudgetedVacancies,
 					},
 					{
 						title: 'fields_list.jobs_requisitions_v2',
@@ -764,6 +770,13 @@ export class MainNavMenuService {
 								),
 							},
 						],
+					},
+					{
+						title: 'settings.requisitions.job_vacancy',
+						link: '/admin/job-settings/job-vacancy-requisition',
+						hasPermission:
+							this.currentUserService.hasPermission(ADMIN_ROLES.JOB_VACANCY_REQUISITIONS_UPDATE) &&
+							websiteSettings.job_vacancy_approver_cycle_enabled,
 					},
 					{
 						title: 'settings.email_templates.alert_templates',

@@ -1,60 +1,87 @@
-<div class="row text-left">
-	<div class="col-12 mb-3">
-		<div class="d-flex flex-wrap justify-content-between row-gap-1 pt-2 pb-4">
-			<div class="d-flex flex-column col-lg-8">
-				<h5 class="mb-0 text-headings font-weight-bold text-wrap">
-					{{ jobDetails?.translations?.[lang]?.title || jobDetails?.basic_details?.title }}
-				</h5>
-				<h6 *ngIf="jobDetails?.basic_details?.org_structure?.name" class="font-weight-bold mb-0 text-wrap">
-					{{ 'man_power_plan.organization_structure' | translate }}
-				</h6>
-				<span *ngIf="jobDetails?.basic_details?.org_structure?.name" class="fs-14 text-body mt-1 text-wrap">
-					{{ jobDetails?.basic_details?.org_structure | getFieldTranslation }}</span
-				>
-				<span
-					*ngIf="jobDetails?._id"
-					class="fs-13 text-links text-underlined cursor-pointer"
-					[routerLink]="'/jobs/details/' + jobDetails._id"
-				>
-					{{ 'man_power_plan.view_job_details' | translate }}
-				</span>
-			</div>
-			<div class="d-flex gap-1 flex-wrap w-lg-100">
-				<hyr-applicants-top-bar
-					*ngIf="jobDetails"
-					buttonsToShow="besideBackButton"
-					[isLoading]="isLoading"
-					[jobId]="jobId"
-					[jobQuestionnaires]="jobDetails?.questionnaires"
-					[scoringCriteriaClone]="jobDetails.scoring_criteria_clone"
-					[activeStage]="activeStage"
-					(cvUploaded)="cvUploaded($event)"
-					(bulkFeedbackSubmitted)="bulkFeedbackSubmitted($event)"
-					(questionnaireFilterSubmitted)="questionnairesFilterSubmitted($event)"
-					(sortApplicantsClicked)="sortApplicantsClicked($event)"
-					(actionPerformed)="getJobDetails(jobId)"
-					[stagesList]="stagesList"
-					[websiteSettings]="websiteSettings"
-					[selectedApplicantsIds]="selectedApplicantsIds"
-					class="w-lg-100"
-				></hyr-applicants-top-bar>
-				<hyr-back class="w-lg-100"></hyr-back>
-			</div>
+<div class="d-flex flex-column text-left h-100">
+	<div class="d-flex flex-wrap justify-content-between w-100 row-gap-1 no-gutters">
+		<div class="d-flex flex-column col-lg-8">
+			<h5 class="mb-0 text-headings font-weight-bold text-wrap">
+				{{ jobTitle }}
+			</h5>
+			<h6 *ngIf="jobDetails?.basic_details?.org_structure?.name" class="font-weight-bold mb-0 text-wrap">
+				{{ 'man_power_plan.organization_structure' | translate }}
+			</h6>
+			<span *ngIf="jobOrgStructure?.name" class="fs-14 text-body mt-1 text-wrap">
+				{{ jobOrgStructure | getFieldTranslation }}</span
+			>
+			<span
+				*ngIf="jobDetails?._id"
+				class="fs-13 text-links text-underlined cursor-pointer"
+				[routerLink]="'/jobs/details/' + jobDetails._id"
+			>
+				{{ 'man_power_plan.view_job_details' | translate }}
+			</span>
+		</div>
+		<div class="d-flex flex-wrap w-lg-100 gap-1">
+			<hyr-applicants-top-bar
+				*ngIf="jobDetails"
+				buttonsToShow="besideBackButton"
+				[isLoading]="isLoading"
+				[jobId]="jobId"
+				[jobQuestionnaires]="jobDetails?.questionnaires"
+				[scoringCriteriaClone]="jobDetails.scoring_criteria_clone"
+				[activeStage]="activeStage"
+				(uploadCandidateCvActionClicked)="handleUploadingCandidateCv()"
+				(bulkFeedbackSubmitted)="bulkFeedbackSubmitted($event)"
+				(questionnaireFilterSubmitted)="questionnairesFilterSubmitted($event)"
+				(sortApplicantsClicked)="sortApplicantsClicked($event)"
+				(actionPerformed)="getJobDetails(jobId)"
+				[stagesList]="stagesList"
+				[websiteSettings]="websiteSettings"
+				[selectedApplicantsIds]="selectedApplicantsIds"
+				[isPopulatingCv]="isPopulatingCv"
+				class="w-lg-100"
+			></hyr-applicants-top-bar>
+			<hyr-back [isDisabled]="isPopulatingCv" class="w-lg-100"></hyr-back>
 		</div>
 	</div>
 
-	<div class="col-12 mb-4">
-		<hyr-stages-list [activeStage]="activeStage" [stagesList]="stagesList" (stageSelected)="stageSelected($event)">
-		</hyr-stages-list>
+	<div *ngIf="canShowFillFormTypeSelection" class="flex-grow-1 w-100 mt-3">
+		<hyr-primary-card-wrapper [showHeader]="false" [withH100]="true">
+			<ng-template #itemTemplate>
+				<div class="d-flex flex-column justify-content-center align-items-center h-100">
+					<hyr-fill-form-type-selection
+						[jobPostId]="jobDetails._id"
+						[canShowCancelButton]="true"
+						(cancelShowFillFormTypeSelectionClicked)="
+							setCanShowFillFormTypeSelectionValue({ value: false })
+						"
+						(fillFormManuallyClicked)="openUploadingCandidateCvModal({})"
+						(setIsPopulatingCvValue)="setIsPopulatingCvValue({ value: $event })"
+						(populatingCvActionCompleted)="
+							openUploadingCandidateCvModal({
+								jobseekerParsedData: $event?.queueCvPopulatingMessageContent?.jobseeker
+							})
+						"
+					>
+					</hyr-fill-form-type-selection>
+				</div>
+			</ng-template>
+		</hyr-primary-card-wrapper>
 	</div>
 
-	<div *ngIf="!applicantsList" class="col-lg-12">
-		<hyr-spinner></hyr-spinner>
-	</div>
+	<ng-container *ngIf="!canShowFillFormTypeSelection">
+		<div class="w-100 mt-3 mb-4 pt-4">
+			<hyr-stages-list
+				[activeStage]="activeStage"
+				[stagesList]="stagesList"
+				(stageSelected)="stageSelected($event)"
+			>
+			</hyr-stages-list>
+		</div>
 
-	<div class="col-12" *ngIf="applicantsList">
-		<div class="mb-lg-3">
-			<div class="d-flex">
+		<div *ngIf="!applicantsList" class="w-100">
+			<hyr-spinner></hyr-spinner>
+		</div>
+
+		<div class="w-100" *ngIf="applicantsList">
+			<div class="mb-lg-3">
 				<hyr-page-header-wrapper
 					class="w-100"
 					[canShowFilter]="true"
@@ -74,7 +101,7 @@
 							[jobQuestionnaires]="jobDetails.questionnaires"
 							[scoringCriteriaClone]="jobDetails.scoring_criteria_clone"
 							[activeStage]="activeStage"
-							(cvUploaded)="cvUploaded($event)"
+							(uploadCandidateCvActionClicked)="handleUploadingCandidateCv()"
 							(bulkFeedbackSubmitted)="bulkFeedbackSubmitted($event)"
 							(questionnaireFilterSubmitted)="questionnairesFilterSubmitted($event)"
 							(sortApplicantsClicked)="sortApplicantsClicked($event)"
@@ -82,115 +109,117 @@
 							[stagesList]="stagesList"
 							[websiteSettings]="websiteSettings"
 							[selectedApplicantsIds]="selectedApplicantsIds"
+							[isPopulatingCv]="isPopulatingCv"
 							*ngIf="jobDetails"
 							class="w-100"
 						></hyr-applicants-top-bar>
 					</ng-template>
 				</hyr-page-header-wrapper>
 			</div>
-		</div>
-		<div class="d-flex flex-wrap justify-content-between row-gap-1 align-items-center mb-3 no-gutters">
-			<div class="col-12 col-lg-6">
-				<hyr-selection-bar
-					*ngIf="selectionActions?.length || activeStage?._id"
+			<div class="d-flex flex-wrap justify-content-between row-gap-1 align-items-center mb-3 no-gutters">
+				<div class="col-12 col-lg-6">
+					<hyr-selection-bar
+						*ngIf="selectionActions?.length || activeStage?._id"
+						[activeStage]="activeStage"
+						[showSelectFirstPage]="applicantsList.docs.length > 0"
+						[showSelectAllPages]="applicantsList.totalPages > 1"
+						[numberOfSelectedItems]="selectedApplicantsIds?.length || 0"
+						[actions]="selectionActions"
+						[form]="formGroup"
+						(selectCurrentPage)="onSelectFirstPage($event)"
+						(selectAllPages)="onSelectAllPages($event)"
+						(actionSubmit)="selectionActionSubmit($event)"
+						(resetValues)="reset()"
+					></hyr-selection-bar>
+				</div>
+				<hyr-applicants-top-bar
+					*ngIf="jobDetails"
+					[isLoading]="isLoading"
+					buttonsToShow="topBarButtons"
+					[jobId]="jobId"
+					[jobQuestionnaires]="jobDetails?.questionnaires"
+					[scoringCriteriaClone]="jobDetails.scoring_criteria_clone"
 					[activeStage]="activeStage"
-					[showSelectFirstPage]="applicantsList.docs.length > 0"
-					[showSelectAllPages]="applicantsList.totalPages > 1"
-					[numberOfSelectedItems]="selectedApplicantsIds?.length || 0"
-					[actions]="selectionActions"
-					[form]="formGroup"
-					(selectCurrentPage)="onSelectFirstPage($event)"
-					(selectAllPages)="onSelectAllPages($event)"
-					(actionSubmit)="selectionActionSubmit($event)"
-					(resetValues)="reset()"
-				></hyr-selection-bar>
+					(uploadCandidateCvActionClicked)="handleUploadingCandidateCv()"
+					(bulkFeedbackSubmitted)="bulkFeedbackSubmitted($event)"
+					(questionnaireFilterSubmitted)="questionnairesFilterSubmitted($event)"
+					(sortApplicantsClicked)="sortApplicantsClicked($event)"
+					(actionPerformed)="getJobDetails(jobId)"
+					[stagesList]="stagesList"
+					[websiteSettings]="websiteSettings"
+					[selectedApplicantsIds]="selectedApplicantsIds"
+					[isPopulatingCv]="isPopulatingCv"
+					class="w-lg-100"
+				></hyr-applicants-top-bar>
 			</div>
-			<hyr-applicants-top-bar
-				*ngIf="jobDetails"
-				[isLoading]="isLoading"
-				buttonsToShow="topBarButtons"
-				[jobId]="jobId"
-				[jobQuestionnaires]="jobDetails?.questionnaires"
-				[scoringCriteriaClone]="jobDetails.scoring_criteria_clone"
-				[activeStage]="activeStage"
-				(cvUploaded)="cvUploaded($event)"
-				(bulkFeedbackSubmitted)="bulkFeedbackSubmitted($event)"
-				(questionnaireFilterSubmitted)="questionnairesFilterSubmitted($event)"
-				(sortApplicantsClicked)="sortApplicantsClicked($event)"
-				(actionPerformed)="getJobDetails(jobId)"
-				[stagesList]="stagesList"
-				[websiteSettings]="websiteSettings"
-				[selectedApplicantsIds]="selectedApplicantsIds"
-				class="w-lg-100"
-			></hyr-applicants-top-bar>
-		</div>
-		<div class="d-flex flex-column row-gap-3 bg-white p-4 mb-3" *ngIf="isShowQuestionnairesFilters">
-			<ng-container *ngFor="let questionnaire of questionnairesFilters">
-				<div *ngIf="questionnaire.filters.length">
-					<div class="d-flex flex-wrap bg-primary-20 p-3 gap-1 mb-3 rounded-lg">
-						<p class="m-0 font-weight-bolder">
-							{{ 'settings.job_questions.job_questionnaire_name_v1' | translate }}:
-						</p>
-						<p class="m-0">{{ questionnaire?.name }}</p>
-					</div>
-					<div class="d-flex flex-wrap gap-2">
-						<div
-							*ngFor="let filter of questionnaire?.filters"
-							class="d-flex flex-wrap align-items-center bg-primary-100 rounded p-2"
-						>
-							<div class="font-weight-bolder mr-1">{{ filter.label }}:</div>
-							<div class="d-flex" *ngIf="filter.answer">
-								{{ filter.answer.join('others.comma_v4' | translate) }}
+			<div class="d-flex flex-column row-gap-3 bg-white p-4 mb-3" *ngIf="canShowQuestionnairesFilters">
+				<ng-container *ngFor="let questionnaire of questionnairesFilters">
+					<div *ngIf="questionnaire.filters.length">
+						<div class="d-flex flex-wrap bg-primary-20 p-3 gap-1 mb-3 rounded-lg">
+							<p class="m-0 font-weight-bolder">
+								{{ 'settings.job_questions.job_questionnaire_name_v1' | translate }}:
+							</p>
+							<p class="m-0">{{ questionnaire?.name }}</p>
+						</div>
+						<div class="d-flex flex-wrap gap-2">
+							<div
+								*ngFor="let filter of questionnaire?.filters"
+								class="d-flex flex-wrap align-items-center bg-primary-100 rounded p-2"
+							>
+								<div class="font-weight-bolder mr-1">{{ filter.label }}:</div>
+								<div class="d-flex" *ngIf="filter.answer">
+									{{ filter.answer.join('others.comma_v4' | translate) }}
+								</div>
 							</div>
 						</div>
 					</div>
-				</div>
-			</ng-container>
+				</ng-container>
+			</div>
+			<hyr-applicant-card
+				[interviewStage]="interviewStage"
+				[actions]="actions"
+				(applicantToggled)="applicantToggled($event)"
+				[applicantData]="applicantData"
+				[showJobTitle]="true"
+				[isSelected]="applicantData?.selected"
+				[jobDetails]="jobDetails"
+				(reloadApplication)="loadData($event)"
+				[query]="route.snapshot.queryParams"
+				[websiteSettings]="websiteSettings"
+				*ngFor="let applicantData of applicantsList.docs; let applicantIndex = index"
+				[activeStage]="activeStage"
+			></hyr-applicant-card>
+			<hyr-no-results-found
+				[noResultsFound]="!applicantsList?.totalDocs"
+				wraperClasses="min-vh-100"
+			></hyr-no-results-found>
+			<hyr-primary-card-wrapper
+				[showHeader]="false"
+				[ngClass]="[
+					paginationService.pagination.collectionSize > paginationService.pagination.pageSize
+						? 'sticky-bottom'
+						: '',
+					applicantsList && applicantsList.totalPages > 1 ? '' : 'd-none'
+				]"
+			>
+				<ng-template #itemTemplate>
+					<div class="row justify-content-end justify-content-sm-between mt-n4">
+						<hyr-dynamic-input-painter
+							class="d-flex align-items-start justify-content-start ml-3 mt-4"
+							[formGroup]="formGroup"
+							[inputData]="numberOfApplications"
+							(dropDownChanged)="numberOfApplicationsToShow($event)"
+						></hyr-dynamic-input-painter>
+						<hyr-pagination
+							class="d-flex align-items-end justify-content-end flex-fill"
+							(valueChange)="changePage($event)"
+							[page]="paginationService.pagination.page"
+							[collectionSize]="paginationService.pagination.collectionSize"
+							[pageSize]="paginationService.pagination.pageSize"
+						></hyr-pagination>
+					</div>
+				</ng-template>
+			</hyr-primary-card-wrapper>
 		</div>
-		<hyr-applicant-card
-			[interviewStage]="interviewStage"
-			[actions]="actions"
-			(applicantToggled)="applicantToggled($event)"
-			[applicantData]="applicantData"
-			[showJobTitle]="true"
-			[isSelected]="applicantData?.selected"
-			[jobDetails]="jobDetails"
-			(reloadApplication)="loadData($event)"
-			[query]="route.snapshot.queryParams"
-			[websiteSettings]="websiteSettings"
-			*ngFor="let applicantData of applicantsList.docs; let applicantIndex = index"
-			[activeStage]="activeStage"
-		></hyr-applicant-card>
-		<hyr-no-results-found
-			[noResultsFound]="!applicantsList?.totalDocs"
-			wraperClasses="min-vh-100"
-		></hyr-no-results-found>
-		<hyr-primary-card-wrapper
-			[showHeader]="false"
-			[ngClass]="[
-				paginationService.pagination.collectionSize > paginationService.pagination.pageSize
-					? 'sticky-bottom'
-					: '',
-				applicantsList && applicantsList.totalPages > 1 ? '' : 'd-none'
-			]"
-		>
-			<ng-template #itemTemplate>
-				<div class="row justify-content-end justify-content-sm-between mt-n4">
-					<hyr-dynamic-input-painter
-						class="d-flex align-items-start justify-content-start ml-3 mt-4"
-						[formGroup]="formGroup"
-						[inputData]="numberOfApplications"
-						(dropDownChanged)="numberOfApplicationsToShow($event)"
-					></hyr-dynamic-input-painter>
-					<hyr-pagination
-						class="d-flex align-items-end justify-content-end flex-fill"
-						(valueChange)="changePage($event)"
-						[page]="paginationService.pagination.page"
-						[collectionSize]="paginationService.pagination.collectionSize"
-						[pageSize]="paginationService.pagination.pageSize"
-					></hyr-pagination>
-				</div>
-			</ng-template>
-		</hyr-primary-card-wrapper>
-	</div>
+	</ng-container>
 </div>

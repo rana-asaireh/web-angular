@@ -830,16 +830,28 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 	}
 
 	setDefaultValues(websiteSettings: WebsiteSettings): void {
-		if (websiteSettings.default_values && websiteSettings.default_values.job_post_sector) {
-			this.formGroup.controls.sector?.patchValue(websiteSettings.default_values.job_post_sector._id);
+		const { job_post_sector, job_post_minimum_education } = websiteSettings?.default_values || {};
+		if (job_post_sector) {
+			this.formGroup.controls.sector?.patchValue(job_post_sector._id);
 			this.sector = this.setupCurrentOption(
 				{
 					id: -1,
-					key: websiteSettings.default_values.job_post_sector._id,
-					value: websiteSettings.default_values.job_post_sector.job_post,
+					key: job_post_sector._id,
+					value: job_post_sector.job_post,
 				},
-				{ ...this.sector, value: websiteSettings.default_values.job_post_sector._id },
+				{ ...this.sector, value: job_post_sector._id },
 			);
+			if (job_post_minimum_education) {
+				this.formGroup.controls.minimum_education?.patchValue(job_post_minimum_education._id);
+				this.education = this.setupCurrentOption(
+					{
+						id: -1,
+						key: job_post_minimum_education._id,
+						value: job_post_minimum_education.job_post,
+					},
+					{ ...this.education, value: job_post_minimum_education._id },
+				);
+			}
 		}
 	}
 	getSuggestedJobCode(): void {

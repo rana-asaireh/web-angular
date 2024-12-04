@@ -4,7 +4,7 @@ import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { apiPaths } from '@shared/api-paths';
 import { JOBS_TABS, JOB_POST_ITEM_ACTIONS, JOB_STATUS } from '@shared/constants/jobs';
 import { FIXED_ROLES_KEYS, ADMIN_ROLES } from '@shared/constants/roles';
-import { Admin } from '@shared/models/job-post.model';
+import { Admin, JobPostGETModel } from '@shared/models/job-post.model';
 import { ShareJobRequestModel } from '@shared/models/job-posting-service.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -46,7 +46,7 @@ export class JobActionsComponent implements OnInit {
 	shareToAgencyModalReference: NgbModalRef | null = null;
 	canAssignRecruiter: any;
 	addRecruiterModalRef: NgbModalRef | null = null;
-	@Output() clickedAction = new EventEmitter();
+	@Output() jobPostActionClicked = new EventEmitter();
 
 	constructor(
 		private jobPostListService: JobPostListService,
@@ -77,6 +77,10 @@ export class JobActionsComponent implements OnInit {
 					return action.key === JOB_POST_ITEM_ACTIONS.RECEIVE_DETAILS;
 				});
 			}
+		} else if (this.type === JOBS_TABS.BUDGETED_VACANCY_APPROVAL) {
+			this.actions = this.jobPostListService.getBudgetVacancyApprovalActions(
+				(this.jobPost as any) as JobPostGETModel,
+			);
 		} else {
 			if (
 				!this.status &&
@@ -89,6 +93,7 @@ export class JobActionsComponent implements OnInit {
 				this.actions = this.jobPostListService.filterActionsBasedOnJobPostStatus(
 					this.status?.name,
 					this.jobPost,
+					this.websiteSettings,
 				);
 			}
 			this.canPublishJob();
@@ -127,7 +132,7 @@ export class JobActionsComponent implements OnInit {
 	}
 
 	jobRequisitionsReceivedShowDetails(): void {
-		this.clickedAction.emit({ action: 'openModal', jobPost: this.jobPost });
+		this.jobPostActionClicked.emit({ action: 'openModal', jobPost: this.jobPost });
 	}
 
 	shareToAgency(): void {
@@ -143,7 +148,7 @@ export class JobActionsComponent implements OnInit {
 					},
 					() => {},
 					() => {
-						this.clickedAction.emit({ action: 'update' });
+						this.jobPostActionClicked.emit({ action: 'update' });
 					},
 				);
 			})
@@ -190,7 +195,7 @@ export class JobActionsComponent implements OnInit {
 		toastMessage?: string,
 	): void {
 		let body = {};
-		if (action === JOB_POST_ITEM_ACTIONS.REJECT_JOB) {
+		if ([JOB_POST_ITEM_ACTIONS.REJECT_JOB, JOB_POST_ITEM_ACTIONS.REJECT_VACANCY].includes(action)) {
 			body = { reason: data };
 		} else if (action === JOB_POST_ITEM_ACTIONS.RE_OPEN_JOB) {
 			body = { expiry_date: data };
@@ -202,9 +207,9 @@ export class JobActionsComponent implements OnInit {
 				action === JOB_POST_ITEM_ACTIONS.APPROVE_JOB ||
 				action === JOB_POST_ITEM_ACTIONS.REJECT_JOB
 			) {
-				this.clickedAction.emit({ action: 'update', isReloadListOnSuccess });
+				this.jobPostActionClicked.emit({ action: 'update', isReloadListOnSuccess });
 			} else {
-				this.clickedAction.emit({ action: 'update', isReloadListOnSuccess });
+				this.jobPostActionClicked.emit({ action: 'update', isReloadListOnSuccess });
 			}
 			if (!isReloadListOnSuccess) {
 				this.init();
@@ -234,7 +239,7 @@ export class JobActionsComponent implements OnInit {
 		modalReference.result.then(
 			() => {},
 			() => {
-				this.clickedAction.emit({ action: 'update' });
+				this.jobPostActionClicked.emit({ action: 'update' });
 			},
 		);
 	}
@@ -260,14 +265,21 @@ export class JobActionsComponent implements OnInit {
 			);
 	}
 
-	openReasonForRejectionModal(): void {
+	openReasonForRejectionModal({ action }: { action: string }): void {
 		const form = new FormGroup({});
 		const modal = this.modalService.open(ReasonForRejectionComponent, { centered: true });
 		modal.componentInstance.form = form;
 		modal.result
 			.then(() => {
+				const performedAction = this.actions.find(actionItem => actionItem.key === action);
 				// save button clicked
-				this.performActionOnJob(JOB_POST_ITEM_ACTIONS.REJECT_JOB, form.value.reason);
+				this.performActionOnJob(
+					action,
+					form.value.reason,
+					undefined,
+					performedAction?.isReloadListOnSuccess,
+					performedAction?.toastMessage,
+				);
 			})
 			.catch(() => {});
 	}
@@ -340,13 +352,13 @@ export class JobActionsComponent implements OnInit {
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.SHARE_TO_AGENCY) {
 			this.shareToAgency();
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.REQUEST_JOB) {
-			this.clickedAction.emit({
+			this.jobPostActionClicked.emit({
 				jobPost: this.jobPost,
 				requestJob: true,
 				action: 'editJob',
 			});
-		} else if (action.key === JOB_POST_ITEM_ACTIONS.REJECT_JOB) {
-			this.openReasonForRejectionModal();
+		} else if ([JOB_POST_ITEM_ACTIONS.REJECT_VACANCY, JOB_POST_ITEM_ACTIONS.REJECT_JOB].includes(action.key)) {
+			this.openReasonForRejectionModal({ action: action.key });
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.RE_OPEN_JOB) {
 			this.openExpiryDateModal(action);
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.COPY_JOB_POST) {
@@ -356,12 +368,12 @@ export class JobActionsComponent implements OnInit {
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.CLOSE_JOB) {
 			this.openCloseJobPostModal();
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.DELETE_JOB) {
-			this.clickedAction.emit({
+			this.jobPostActionClicked.emit({
 				jobPost: this.jobPost,
 				action: 'deleteJob',
 			});
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.MODIFY_JOB) {
-			this.clickedAction.emit({
+			this.jobPostActionClicked.emit({
 				jobPost: this.jobPost,
 				requestJob: false,
 				action: 'editJob',

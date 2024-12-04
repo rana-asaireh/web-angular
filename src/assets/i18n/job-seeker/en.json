@@ -86,6 +86,7 @@
         "expert": "Expert",
         "skills": "Skills",
         "add_3_to_5_skills": "Add 3-5 Skills",
+        "add_up_to_5_skills": "Add Up To 5 Skills",
         "skills_and_Levels_are_required": "Skills and levels are required",
         "skill_name": "Skill Name",
         "highest_education": "Highest Education",
@@ -351,6 +352,16 @@
         "summary_update_success": "Summary updated successfully",
         "company_hint": "Must only contain alphabetical characters and numbers",
         "social_media": "Social Media",
-        "years_of_experience_hint": "Calculated automatically based on your work experience"
+        "years_of_experience_hint": "Calculated automatically based on your work experience",
+        "complete_profile":"Complete Profile",
+        "complete_profile_message":"Create your Profile by Uploading your CV or Creating it Manually",
+        "fill_manually":"Fill Manually",
+        "upload_cv_and_Fill":"Upload CV & Fill",
+        "upload_your_cv_message":"The system will automatically parse the document to extract relevant information.",
+        "upload_your_cv":"Upload your CV",
+        "parsing_process_message":"The CV parsing process may take 1-2 minutes to complete. please be patient.",
+        "upload_cv_for_parsing":"Upload CV for Parsing",
+        "cancel_cv_parsing":"Cancel CV Parsing",
+        "cancel_cv_parsing_message":"Are you sure you want to cancel the CV parsing process?"
     }
 }
