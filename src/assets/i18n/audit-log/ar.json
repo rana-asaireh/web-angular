@@ -20,6 +20,6 @@
         "CREATE": "إنشاء",
         "DELETE": "حذف",
         "RESTORE": "إستعادة",
-        "data_will_be_saved_for_three_months": "سيتم حفظ هذه المعلومات لمدة ثلاثة اشهر فقط"
+        "data_will_be_saved_for_one_year": "سيتم حفظ هذه المعلومات لمدة سنة واحدة فقط"
     }
 }

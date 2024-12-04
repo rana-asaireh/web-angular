@@ -31,12 +31,7 @@
 		<h5 class="d-flex justify-content-start section-head">
 			{{ 'settings.evaluation_form.general_comments' | translate }}
 			<span> {{ 'settings.evaluation_form.justification' | translate }}</span>
-			<span
-				*ngIf="evaluationFormGeneralCommentsRequired"
-				[ngbTooltip]="'validation.is_required' | translate"
-				class="text-danger fs-13"
-				>*</span
-			>
+			<hyr-required-field-indicator *ngIf="evaluationFormGeneralCommentsRequired"></hyr-required-field-indicator>
 		</h5>
 		<hyr-form-input [input]="generalComments" [form]="form"></hyr-form-input>
 	</div>

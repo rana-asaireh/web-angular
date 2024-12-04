@@ -1125,6 +1125,7 @@
         "no_approvers": "No Approvers",
         "no_hiring_managers": "No Hiring Managers",
         "organization_settings": "Organization Settings",
+        "offer_approvers": "Offer Approvers",
         "job_vacancy_approvers": "Job Vacancy Approvers"
     },
     "offer_settings": {

@@ -113,6 +113,7 @@ export interface WebsiteSettings {
 	hiring_manager_suggesting_job: boolean;
 	enable_salary_percentage_calculation: boolean;
 	enable_onsite_offer_invitation: boolean;
+	prevent_adding_job_without_recruiter: boolean;
 	enable_multi_factor_authentication_through_email: boolean;
 	multi_factor_authentication_excluded_users: { user: { _id: string; email: String } }[];
 	enable_expired_system: boolean;
@@ -159,8 +160,9 @@ export interface WebsiteSettings {
 	enable_internal_job_publish_notification: boolean;
 	job_post_visibility: string;
 	delegation_feature: boolean;
-	job_vacancy_approver_cycle_enabled: boolean;
+	approver_cycle_for_offer_requisition: boolean;
 	restrict_job_post_visibility_by_registration_form: boolean;
+	job_vacancy_approver_cycle_enabled: boolean;
 	automatic_parsing_cv_enabled: boolean;
 }
 

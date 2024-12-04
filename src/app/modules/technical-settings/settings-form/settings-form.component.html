@@ -322,7 +322,8 @@
 						[formGroup]="formGroup"
 					></hyr-dynamic-input-painter>
 					<hyr-dynamic-input-painter
-						[inputData]="jobVacancyApproverCycleEnabledInput"
+						class="w-100"
+						[inputData]="preventAddingJobWithoutRecruiter"
 						[formGroup]="formGroup"
 					></hyr-dynamic-input-painter>
 					<div class="w-100">
@@ -331,6 +332,10 @@
 							[formGroup]="formGroup"
 						></hyr-dynamic-input-painter>
 					</div>
+					<hyr-dynamic-input-painter
+						[inputData]="jobVacancyApproverCycleEnabledInput"
+						[formGroup]="formGroup"
+					></hyr-dynamic-input-painter>
 					<div class="d-flex w-100">
 						<hyr-dynamic-input-painter
 							[formGroup]="formGroup"
@@ -778,6 +783,10 @@
 							[inputData]="enableOnSiteSignature"
 						></hyr-dynamic-input-painter>
 					</div>
+					<hyr-dynamic-input-painter
+						[formGroup]="formGroup"
+						[inputData]="approverCycleForOfferRequisition"
+					></hyr-dynamic-input-painter>
 				</div>
 				<hr />
 				<div class="my-3">

@@ -11,6 +11,7 @@ import {
 	TEST_PASS_PERCENTAGE_DEFAULT_VALUE,
 	TEST_PASS_PERCENTAGE_KEY,
 } from '@shared/constants/inviews';
+import { ADMIN_ROLES } from '@shared/constants/roles';
 import {
 	BigFiveMapper,
 	InviewsInterviewResult,
@@ -31,6 +32,7 @@ import {
 	SelectedInviewsData,
 	TargetProfile,
 } from '@shared/models/inviews.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { Observable } from 'rxjs';
 
@@ -42,6 +44,7 @@ export class InviewsService {
 		private http: HttpClient,
 		private toastService: ToastService,
 		private translateService: TranslateService,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	createJob(body: InviewsJob[]): Observable<InviewsJobResponse> {
@@ -147,6 +150,10 @@ export class InviewsService {
 			apiPaths.integrations.inviews.deleteTargetedProfile.replace('{id}', data.id),
 			{ params: { restore: !!data.restore } },
 		);
+	}
+
+	canEditInviewsJobs(): boolean {
+		return this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_INVIEWS_JOBS);
 	}
 
 	getInviewsTypes(): Observable<InviewsTypes> {

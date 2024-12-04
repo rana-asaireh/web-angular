@@ -1499,16 +1499,6 @@ export class SettingsFormComponent implements OnInit {
 			switchSize: 'sm',
 		},
 	};
-	jobVacancyApproverCycleEnabledInput: DynamicInput = {
-		key: 'job_vacancy_approver_cycle_enabled',
-		label: 'technical_settings.job_vacancy_approver_cycle_enabled',
-		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
-		config: {
-			isSwitch: true,
-			switchSize: 'sm',
-			hideTopLabel: true,
-		},
-	};
 	EnableInternalJobPublishNotification: DynamicInput = {
 		key: 'enable_internal_job_publish_notification',
 		label: 'technical_settings.enable_internal_job_publish_notification',
@@ -1551,6 +1541,38 @@ export class SettingsFormComponent implements OnInit {
 			hideTopLabel: true,
 			isSwitch: true,
 			switchSize: 'sm',
+		},
+	};
+	approverCycleForOfferRequisition: DynamicInput = {
+		key: 'approver_cycle_for_offer_requisition',
+		label: 'technical_settings.approver_cycle_for_offer_requisition',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+	preventAddingJobWithoutRecruiter: DynamicInput = {
+		key: 'prevent_adding_job_without_recruiter',
+		label: 'technical_settings.prevent_adding_job_without_recruiter',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+	jobVacancyApproverCycleEnabledInput: DynamicInput = {
+		key: 'job_vacancy_approver_cycle_enabled',
+		label: 'technical_settings.job_vacancy_approver_cycle_enabled',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			isSwitch: true,
+			switchSize: 'sm',
+			hideTopLabel: true,
 		},
 	};
 
@@ -1720,7 +1742,9 @@ export class SettingsFormComponent implements OnInit {
 			formValue.hiring_manager_suggesting_job = websiteSettings.hiring_manager_suggesting_job;
 			formValue.enable_salary_percentage_calculation = websiteSettings.enable_salary_percentage_calculation;
 			formValue.enable_onsite_offer_invitation = websiteSettings.enable_onsite_offer_invitation;
+			formValue.prevent_adding_job_without_recruiter = websiteSettings.prevent_adding_job_without_recruiter;
 			formValue.switch_to_cloudflare_recaptcha = websiteSettings.switch_to_cloudflare_recaptcha;
+			formValue.approver_cycle_for_offer_requisition = !!websiteSettings.approver_cycle_for_offer_requisition;
 			formValue.enable_internal_job_publish_notification =
 				websiteSettings.enable_internal_job_publish_notification;
 			formValue.prevent_agencies_from_adding_existing_candidates =
@@ -2129,6 +2153,7 @@ export class SettingsFormComponent implements OnInit {
 				show_national_security_id: !this.formGroup.value.show_national_security_id,
 				show_residency_id: !this.formGroup.value.show_residency_id,
 				enable_onsite_offer_invitation: !!this.formGroup.value.enable_onsite_offer_invitation,
+				prevent_adding_job_without_recruiter: this.formGroup.value.prevent_adding_job_without_recruiter,
 				evaluation_form_score: this.formGroup.value.evaluation_form_score + '',
 				hide_jobs_from_candidate_side: !!this.formGroup.value.hide_jobs_from_candidate_side,
 				company_website: this.formGroup.value.company_website,
@@ -2200,6 +2225,7 @@ export class SettingsFormComponent implements OnInit {
 				restrict_job_post_visibility_by_registration_form: this.formGroup.value
 					.restrict_job_post_visibility_by_registration_form,
 				registration_form_categories_enabled: this.formGroup.value.registration_form_categories_enabled,
+				approver_cycle_for_offer_requisition: this.formGroup.value.approver_cycle_for_offer_requisition,
 				webex_enabled: this.formGroup.value.webex_enabled,
 				webex_api_link: this.formGroup.value.webex_api_link,
 				webex_client_id: this.formGroup.value.webex_client_id,

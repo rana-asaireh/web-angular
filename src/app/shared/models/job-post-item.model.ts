@@ -1,6 +1,6 @@
 import { Admin } from './admin.model';
-import { OrgStructure, Unit } from './org-structure';
 import { ExternalShare, ExtraDetails, Preferable, FieldsTranslations } from './job-post.model';
+import { OrgStructure, Unit } from './org-structure';
 import { Approver } from '@shared/models/approver.model';
 import { Stage } from '@shared/models/stages.model';
 import { NominatedCandidate } from '@shared/models/nominated-candidate.model';

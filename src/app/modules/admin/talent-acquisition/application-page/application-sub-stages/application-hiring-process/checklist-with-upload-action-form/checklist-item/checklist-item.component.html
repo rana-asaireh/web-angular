@@ -3,12 +3,7 @@
 		<div *ngIf="item.document || item.input_definition?.type === DYNAMIC_DOCUMENT">
 			<label class="mr-1 mb-0">
 				{{ item.name }}
-				<span
-					*ngIf="item.required_field"
-					[ngbTooltip]="'validation.is_required' | translate"
-					class="text-danger fs-13"
-					>*</span
-				>
+				<hyr-required-field-indicator *ngIf="item.required_field"></hyr-required-field-indicator>
 			</label>
 		</div>
 		<form *ngIf="formGroup" [formGroup]="formGroup" class="d-flex flex-wrap no-gutters mt-3 gap-1">

@@ -2,6 +2,7 @@ import { PaginatedResponse } from '@shared/models/paginated.model';
 import { FinalApprovers, OrgStructureFieldsTranslations } from './job-post.model';
 import { Translation } from '@shared/models/translations.model';
 import { LogoTheme } from './web-site-settings.model';
+import { Admin } from './admin.model';
 
 export interface Level {
 	units: any[];
@@ -77,6 +78,7 @@ export interface Unit {
 	number_of_children?: number;
 	translations: Translation;
 	can_assign_recruiter?: boolean;
+	offer_requisition_approvers?: Admin[];
 	job_vacancy_approvers?: string[];
 }
 
