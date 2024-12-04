@@ -345,6 +345,12 @@ export interface HiddenFields {
 	org_structure_units: string[];
 	expiry_date: boolean;
 	sector: boolean;
+	driving_license: boolean;
+	experience_level: boolean;
+	minimum_education: boolean;
+	job_type: boolean;
+	languages: boolean;
+	date_published: boolean;
 }
 
 export interface ExternalShare {
