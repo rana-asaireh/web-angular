@@ -172,6 +172,7 @@ import { RemainingTimePipe } from './pipes/remaining-time.pipe';
 import { ApprovalStatusComponent } from './components/hyr-ui/components/approval-status/approval-status.component';
 import { UsersDelegationsOptionsListComponent } from '@v2/delegation/components/users-delegations-options-list/users-delegations-options-list.component';
 import { RequiredFieldIndicatorComponent } from './components/hyr-ui/components/required-field-indicator/required-field-indicator.component';
+import { ProcessStatusIndicatorComponent } from './components/hyr-ui/components/process-status-indicator/process-status-indicator.component';
 
 const components = [
 	LazyLoadingTemplateComponent,
@@ -333,6 +334,7 @@ const components = [
 	ApprovalStatusComponent,
 	UsersDelegationsOptionsListComponent,
 	RequiredFieldIndicatorComponent,
+	ProcessStatusIndicatorComponent,
 ];
 
 @NgModule({

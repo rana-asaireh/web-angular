@@ -160,6 +160,7 @@ export interface WebsiteSettings {
 	job_post_visibility: string;
 	delegation_feature: boolean;
 	restrict_job_post_visibility_by_registration_form: boolean;
+	automatic_parsing_cv_enabled: boolean;
 }
 
 export type WebsiteSettingsTranslationsFields = {

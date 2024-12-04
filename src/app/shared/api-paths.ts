@@ -798,6 +798,8 @@ export const apiPaths = {
 		blacklist: `${environment.apiPath}/job-seeker/{id}/blacklist`,
 		downloadCVAi: `${environment.apiPath}/job-seeker/{jobSeekerId}/generate-cv-with-ai`,
 		checkDownloadAiCVStatus: `${environment.apiPath}/job-seeker/{jobSeekerId}/ai-cv-status`,
+		populateCv: `${environment.apiPath}/job-seeker/populate-cv`,
+		cancelPopulatingCv: `${environment.apiPath}/job-seeker/cancel-populating-cv`,
 	},
 	files: {
 		upload: environment.apiPath + '/files/',

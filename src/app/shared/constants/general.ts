@@ -338,3 +338,15 @@ export enum APPROVAL_STATUS {
 	APPROVED = 1,
 	PENDING = 2,
 }
+
+export enum QUEUE_JOB_STATUS {
+	WAITING = 'waiting',
+	ACTIVE = 'active',
+	COMPLETED = 'completed',
+	FAILED = 'failed',
+	CANCELLED = 'cancelled',
+}
+
+export enum QUEUE_JOB_ACTION_TYPE {
+	CV_POPULATING = 'cv_populating',
+}

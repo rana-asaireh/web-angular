@@ -1,5 +1,5 @@
 import { Admin } from './admin.model';
-import { Unit } from './org-structure';
+import { OrgStructure, Unit } from './org-structure';
 import { ExternalShare, ExtraDetails, Preferable, FieldsTranslations } from './job-post.model';
 import { Approver } from '@shared/models/approver.model';
 import { Stage } from '@shared/models/stages.model';
@@ -48,7 +48,7 @@ export interface JobPostBasicDetails {
 	approvers: Approver[];
 	hiring_managers: JobPostHiringManager[];
 	title: string;
-	org_structure: any;
+	org_structure: OrgStructure;
 	budgeted: boolean;
 	number_of_vacancies: number;
 	requisition_type?: string;
