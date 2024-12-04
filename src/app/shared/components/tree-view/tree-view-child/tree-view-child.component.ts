@@ -14,8 +14,6 @@ export class TreeViewChildComponent {
 	@Output() editBtnClicked = new EventEmitter<any>();
 	@Output() deleteBtnClicked = new EventEmitter<any>();
 
-	constructor() {}
-
 	activateItemsRoute(id: string): void {
 		const parentItem = document.querySelector(id) as HTMLElement;
 		if (parentItem) {

@@ -1,11 +1,7 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 
 @Component({
 	selector: 'hyr-roles',
 	templateUrl: './roles.component.html',
 })
-export class RolesComponent implements OnInit {
-	constructor() {}
-
-	ngOnInit(): void {}
-}
+export class RolesComponent {}

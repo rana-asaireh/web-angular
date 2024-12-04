@@ -13,6 +13,7 @@ export const JOB_TITLE_LENGTH_THRESHOLD = 10;
 export const DEFAULT_EVALUATION_FORM_SCORE = 100;
 export const ALL_OPTIONS_ID = '000000000000000000000000';
 export const TOAST_DEFAULT_DELAY = 5000;
+export const REDIRECT_AFTER_LONG_TIME = 5000;
 export const REDIRECT_AFTER_TIME = 1000;
 export const DEBOUNCE_TIME = 400;
 export const NUMBER_ROUND_2_DIGITS = '1.2-2';
@@ -336,4 +337,16 @@ export enum APPROVAL_STATUS {
 	REJECTED = -1,
 	APPROVED = 1,
 	PENDING = 2,
+}
+
+export enum QUEUE_JOB_STATUS {
+	WAITING = 'waiting',
+	ACTIVE = 'active',
+	COMPLETED = 'completed',
+	FAILED = 'failed',
+	CANCELLED = 'cancelled',
+}
+
+export enum QUEUE_JOB_ACTION_TYPE {
+	CV_POPULATING = 'cv_populating',
 }

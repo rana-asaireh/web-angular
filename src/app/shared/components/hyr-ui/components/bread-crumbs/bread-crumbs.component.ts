@@ -11,5 +11,4 @@ export class BreadCrumbsComponent {
 		navigation: string;
 		isActive?: boolean;
 	}[];
-	constructor() {}
 }

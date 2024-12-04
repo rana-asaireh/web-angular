@@ -1259,6 +1259,18 @@ export class SettingsFormComponent implements OnInit {
 		},
 	};
 
+	onHoldEmailEnabled: DynamicInput = {
+		key: 'on_hold_email_enabled',
+		label: 'technical_settings.on_hold_email_enabled',
+		value: false,
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+
 	delegationFeature: DynamicInput = {
 		key: 'delegation_feature',
 		label: 'technical_settings.delegation_feature',
@@ -1274,6 +1286,17 @@ export class SettingsFormComponent implements OnInit {
 	registrationFormCategoriesInput: DynamicInput = {
 		key: 'registration_form_categories_enabled',
 		label: 'technical_settings.registration_form_categories_enabled',
+		value: false,
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+	restrictJobPostVisibilityByRegistrationForm: DynamicInput = {
+		key: 'restrict_job_post_visibility_by_registration_form',
+		label: 'technical_settings.restrict_job_post_visibility_by_registration_form',
 		value: false,
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {
@@ -1311,6 +1334,19 @@ export class SettingsFormComponent implements OnInit {
 		],
 		type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
 	};
+
+	automaticParsingCVInput: DynamicInput = {
+		key: 'automatic_parsing_cv_enabled',
+		label: 'technical_settings.automatic_parsing_cv_enabled',
+		value: false,
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
 		private technicalSettingsService: TechnicalSettingsService,
@@ -1473,6 +1509,50 @@ export class SettingsFormComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	};
+	EnableInternalJobPublishNotification: DynamicInput = {
+		key: 'enable_internal_job_publish_notification',
+		label: 'technical_settings.enable_internal_job_publish_notification',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+	preventAgenciesFromAddingExistingCandidates: DynamicInput = {
+		key: 'prevent_agencies_from_adding_existing_candidates',
+		label: 'technical_settings.prevent_agencies_from_adding_existing_candidates',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+	hideResidencyId: DynamicInput = {
+		key: 'show_residency_id',
+		label: 'technical_settings.hide_residency_id',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+	hideNationalSecurityId: DynamicInput = {
+		key: 'show_national_security_id',
+		label: 'technical_settings.hide_national_security_id',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
 
 	getWebsiteSettings(): void {
 		this.websiteSettingsService.loadWebsiteSettings().subscribe(websiteSettings => {
@@ -1569,6 +1649,7 @@ export class SettingsFormComponent implements OnInit {
 				value: websiteSettings.enable_jobseeker_view_as_internal,
 			};
 			formValue.can_recruiter_accept_interview = websiteSettings.can_recruiter_accept_interview;
+			formValue.on_hold_email_enabled = websiteSettings.on_hold_email_enabled;
 			formValue.head_scripts = websiteSettings.head_scripts;
 			formValue.body_scripts = websiteSettings.body_scripts;
 			formValue.job_seeker_can_see_stages = websiteSettings.job_seeker_can_see_stages;
@@ -1581,6 +1662,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.msteams_enabled = !!websiteSettings.msteams_settings?.enabled;
 			formValue.msteams_api_link = websiteSettings.msteams_settings?.required_fields?.api_link;
 			formValue.msteams_client_id = websiteSettings.msteams_settings?.required_fields?.client_id;
+			formValue.msteams_authority = websiteSettings.msteams_settings?.required_fields?.authority;
 			formValue.zoom_enabled = !!websiteSettings.zoom_settings?.enabled;
 			formValue.zoom_api_link = websiteSettings.zoom_settings?.required_fields?.api_link;
 			formValue.zoom_client_id = websiteSettings.zoom_settings?.required_fields?.client_id;
@@ -1639,6 +1721,11 @@ export class SettingsFormComponent implements OnInit {
 			formValue.enable_salary_percentage_calculation = websiteSettings.enable_salary_percentage_calculation;
 			formValue.enable_onsite_offer_invitation = websiteSettings.enable_onsite_offer_invitation;
 			formValue.switch_to_cloudflare_recaptcha = websiteSettings.switch_to_cloudflare_recaptcha;
+			formValue.enable_internal_job_publish_notification =
+				websiteSettings.enable_internal_job_publish_notification;
+			formValue.prevent_agencies_from_adding_existing_candidates =
+				websiteSettings.prevent_agencies_from_adding_existing_candidates;
+			formValue.show_residency_id = !websiteSettings.show_residency_id;
 			formValue.show_job_suggestions = websiteSettings.show_job_suggestions;
 			formValue.evaluation_form_score = websiteSettings.evaluation_form_score;
 			formValue.company_name_en = websiteSettings.translations[LANGUAGE.EN.toUpperCase()].company_name;
@@ -1707,6 +1794,8 @@ export class SettingsFormComponent implements OnInit {
 			formValue.hide_jobs_status_from_candidate_side = websiteSettings.hide_jobs_status_from_candidate_side;
 			formValue.hide_job_request_action = websiteSettings.hide_job_request_action;
 			formValue.registration_form_categories_enabled = websiteSettings.registration_form_categories_enabled;
+			formValue.restrict_job_post_visibility_by_registration_form =
+				websiteSettings.restrict_job_post_visibility_by_registration_form;
 			formValue.webex_enabled = !!websiteSettings.webex_settings?.enabled;
 			formValue.webex_api_link = websiteSettings.webex_settings?.required_fields?.api_link;
 			formValue.webex_client_id = websiteSettings.webex_settings?.required_fields?.client_id;
@@ -1715,6 +1804,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.job_post_visibility = websiteSettings?.job_post_visibility;
 			formValue.delegation_feature = websiteSettings.delegation_feature;
 			formValue.job_vacancy_approver_cycle_enabled = websiteSettings.job_vacancy_approver_cycle_enabled;
+			formValue.automatic_parsing_cv_enabled = websiteSettings?.automatic_parsing_cv_enabled;
 
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
@@ -1950,6 +2040,7 @@ export class SettingsFormComponent implements OnInit {
 				msteams_enabled: this.formGroup.value.msteams_enabled,
 				msteams_api_link: this.formGroup.getRawValue().msteams_api_link,
 				msteams_client_id: this.formGroup.getRawValue().msteams_client_id,
+				msteams_authority: this.formGroup.getRawValue().msteams_authority,
 				zoom_enabled: this.formGroup.value.zoom_enabled,
 				zoom_api_link: this.formGroup.getRawValue().zoom_api_link,
 				zoom_client_id: this.formGroup.getRawValue().zoom_client_id,
@@ -1990,6 +2081,7 @@ export class SettingsFormComponent implements OnInit {
 						}
 						return domain.label;
 					}),
+				on_hold_email_enabled: this.formGroup.value.on_hold_email_enabled,
 				filter_by_org: this.formGroup.value.filter_by_org,
 				template_job_code_immutable: this.formGroup.value.template_job_code_immutable,
 				acceptance_reason_required: this.formGroup.value.acceptance_reason_required,
@@ -2030,6 +2122,12 @@ export class SettingsFormComponent implements OnInit {
 				hiring_manager_suggesting_job: !!this.formGroup.value.hiring_manager_suggesting_job,
 				enable_salary_percentage_calculation: !!this.formGroup.value.enable_salary_percentage_calculation,
 				switch_to_cloudflare_recaptcha: !!this.formGroup.value.switch_to_cloudflare_recaptcha,
+				enable_internal_job_publish_notification: !!this.formGroup.value
+					.enable_internal_job_publish_notification,
+				prevent_agencies_from_adding_existing_candidates: !!this.formGroup.value
+					.prevent_agencies_from_adding_existing_candidates,
+				show_national_security_id: !this.formGroup.value.show_national_security_id,
+				show_residency_id: !this.formGroup.value.show_residency_id,
 				enable_onsite_offer_invitation: !!this.formGroup.value.enable_onsite_offer_invitation,
 				evaluation_form_score: this.formGroup.value.evaluation_form_score + '',
 				hide_jobs_from_candidate_side: !!this.formGroup.value.hide_jobs_from_candidate_side,
@@ -2099,6 +2197,8 @@ export class SettingsFormComponent implements OnInit {
 					.enable_automatic_years_of_experience_calculation,
 				hide_jobs_status_from_candidate_side: this.formGroup.value.hide_jobs_status_from_candidate_side,
 				hide_job_request_action: this.formGroup.value.hide_job_request_action,
+				restrict_job_post_visibility_by_registration_form: this.formGroup.value
+					.restrict_job_post_visibility_by_registration_form,
 				registration_form_categories_enabled: this.formGroup.value.registration_form_categories_enabled,
 				webex_enabled: this.formGroup.value.webex_enabled,
 				webex_api_link: this.formGroup.value.webex_api_link,
@@ -2106,6 +2206,7 @@ export class SettingsFormComponent implements OnInit {
 				webex_client_secret: this.formGroup.value.webex_client_secret,
 				webex_scope: this.formGroup.value.webex_scope,
 				job_vacancy_approver_cycle_enabled: !!this.formGroup.value.job_vacancy_approver_cycle_enabled,
+				automatic_parsing_cv_enabled: this.formGroup.value.automatic_parsing_cv_enabled,
 				translations: {
 					[LANGUAGE.AR.toUpperCase()]: { company_name: this.formGroup.value.company_name_ar },
 					[LANGUAGE.EN.toUpperCase()]: { company_name: this.formGroup.value.company_name_en },

@@ -479,20 +479,23 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		});
 	}
 
-	getInviewsStatus(inviewsInvitation: InviewsInvitation): void {
-		this.inviewsService.getInviewsStatus(inviewsInvitation.invitation_id).subscribe(status => {
-			this.inviewsInvitationStatus = status;
-			if (status.status === INVIEWS_INVITATION_STATUS.SUBMITTED) {
-				this.inviewsService
-					.getInterviewResult(inviewsInvitation.invitation_id, inviewsInvitation.inviews_job_post)
-					.subscribe(result => {
+	getInviewsStatus({ invitation_id }: InviewsInvitation): void {
+		this.inviewsService.getInviewsStatus(invitation_id).subscribe(
+			status => {
+				this.inviewsInvitationStatus = status;
+				if (status.status === INVIEWS_INVITATION_STATUS.COMPLETED) {
+					this.inviewsService.getInterviewResult({ invitationId: invitation_id }).subscribe(result => {
 						this.inviewsInterviewResult = result;
 						this.isInviewsLoading = false;
 					});
-			} else {
+				} else {
+					this.isInviewsLoading = false;
+				}
+			},
+			() => {
 				this.isInviewsLoading = false;
-			}
-		});
+			},
+		);
 	}
 
 	withdrawInviewsInvitation(currentInviewsInvitation: InviewsInvitation | undefined): void {
@@ -519,7 +522,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		this.isLoading = true;
 		const jobSeeker = this.application?.jobseeker;
 		const invitationBody: InvitationBody = {
-			job_post: this.application?.current_stage?.inviews_job,
+			post_id: this.application?.current_stage?.inviews_job,
 			job_application: this.application._id,
 			stage_id: this.application.current_stage.stage._id,
 			candidate: {
@@ -565,10 +568,10 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 			return invitation.stage_id === this.stageToView?._id;
 		});
 		if (currentIniewsStage) {
-			this.inviewsService.downloadInviewsReport(currentIniewsStage.invitation_id).subscribe((data: Blob) => {
-				const candidateInterview = this.inviewsInterviewResult?.report_data?.candidate;
-				const fileName = candidateInterview?.first_name
-					? `${candidateInterview.first_name} ${candidateInterview.last_name}`
+			this.inviewsService.downloadInviewsReport(currentIniewsStage.invitation_id).subscribe(data => {
+				const { first_name, last_name } = this.inviewsInterviewResult?.report_data?.candidate || {};
+				const fileName = first_name
+					? `${first_name} ${last_name}`
 					: this.translateService.instant('inviews.candidate_report');
 				downloadFileUsingBlob(fileName, data);
 			});
@@ -889,12 +892,17 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	}
 
 	sendMsRequest({ formValue }: { formValue: any }): void {
-		this.interviewService.sendMsRequest(this.websiteSettings).subscribe(response => {
-			if (response) {
-				formValue.access_token = response.accessToken;
-				this.submitInviteInterview(formValue);
-			}
-		});
+		this.interviewService.sendMsRequest(this.websiteSettings).subscribe(
+			response => {
+				if (response) {
+					formValue.access_token = response.accessToken;
+					this.submitInviteInterview(formValue);
+				}
+			},
+			() => {
+				this.inviteBtnDisabled = false;
+			},
+		);
 	}
 
 	sendZoomRequest({ formValue }: { formValue: any }): void {
@@ -1000,12 +1008,11 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 							classname: 'bg-success text-light',
 						},
 					);
-					this.refreshApplicant.emit();
-					this.interviewActionFromEditMode = false;
 					this.loadActiveInterviewAndEvaluationResults(
 						this.application._id,
 						this.application.current_stage.stage._id,
 					);
+					this.interviewActionFromEditMode = false;
 					this.inviteBtnDisabled = false;
 				},
 				() => (this.inviteBtnDisabled = false),

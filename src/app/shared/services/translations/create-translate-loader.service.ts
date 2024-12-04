@@ -8,7 +8,6 @@ import { apiPaths } from '@shared/api-paths';
 	providedIn: 'root',
 })
 export class CreateTranslateLoader {
-	constructor() {}
 	static createTranslateLoader(http: HttpClient): TranslateHttpLoader | ModuleTranslateLoader {
 		if (window.location.origin.includes('localhost')) {
 			return moduleHttpLoaderFactory(http);

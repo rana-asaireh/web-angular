@@ -38,6 +38,6 @@ export class JobDetailsTableComponent {
 			data.push(`${this.translateService.instant('internal_database.function')} : ${item.function}`);
 		}
 
-		return data.join(this.translateService.instant('others.comma_v3'));
+		return data.join(this.translateService.instant('others.comma_v4'));
 	}
 }

@@ -127,7 +127,7 @@ export class JobSeekerJobsService {
 	// generate main info formatted array
 	generateMainInfoData(name: string, extraDetails: any, preferable: any): any {
 		const pluralTranslate = new PluralTranslatePipe(this.currentUserService);
-		const comma = this.translateService.instant('others.comma_v3');
+		const comma = this.translateService.instant('others.comma_v4');
 
 		if (
 			name === 'years_of_experience' &&
@@ -246,7 +246,7 @@ export class JobSeekerJobsService {
 				?.filter(({ _id }) => hiddenUnits.has(_id))
 				.map(unit => this.getFieldTranslation.transform(unit)?.trim()) || [];
 
-		return orgStructureUnits.join(this.translateService.instant('others.comma_v3'));
+		return orgStructureUnits.join(this.translateService.instant('others.comma_v4'));
 	}
 
 	navigateToJobDetails({ jobPostId }: { jobPostId: string }): void {

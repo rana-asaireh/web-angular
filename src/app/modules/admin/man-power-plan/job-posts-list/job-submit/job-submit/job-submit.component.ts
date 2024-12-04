@@ -45,13 +45,7 @@ import { ADMIN_ROLES } from '@shared/constants/roles';
 import { SystemLanguage } from '@shared/models/system-languages.model';
 import { DictionaryLanguagesService } from 'src/app/modules/technical-settings/system-languages/dictionary-languages.service';
 import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
-import {
-	BigFiveMapper,
-	InviewsJob,
-	InviewsSubscription,
-	InviewsTargetedProfileGetModel,
-	SelectedInviewsData,
-} from '@shared/models/inviews.model';
+import { InviewsJob, InviewsSubscription, SelectedInviewsData } from '@shared/models/inviews.model';
 import { InviewsService } from '@v2/inviews/services/inviews.service';
 import { HttpErrorResponse } from '@angular/common/http';
 import { MainNavMenuService } from '@shared/components/hyr-ui/components/main-nav-menu/main-nav-menu.service';
@@ -484,114 +478,76 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 			this.loading = false;
 			return;
 		}
-		this.inviewsService.getBigFiveMapping(this.websiteSettings.inviews_settings.required_fields.api_link).subscribe(
-			(bigFive: BigFiveMapper) => {
-				const inviewsJobsCreation: InviewsJob[] = inviewsStages.map(stage => {
-					const tagetedProfile = this.selectedInviewsData?.[
-						`inviews_target_profile${stage}`
-					] as InviewsTargetedProfileGetModel;
-					const data = this.inviewsService.calculateCultureFits(
-						tagetedProfile.agreeableness,
-						tagetedProfile.conscientiousness,
-						tagetedProfile.neuroticism,
-						tagetedProfile.extroversion,
-						tagetedProfile.openness,
-						bigFive,
-					);
-					return {
-						...(!!!this.isCopy && { _id: this.selectedInviewsData?.[`inviews${stage}`] as string }),
-						title: formData.title,
-						country: this.selectedInviewsData.country,
-						city: this.selectedInviewsData.city,
-						sector: this.selectedInviewsData.sector,
-						interview_lang: formData?.[`inviews_language${stage}`],
-						target_profile: {
-							agreeableness: +tagetedProfile.agreeableness / 100,
-							conscientiousness: +tagetedProfile.conscientiousness / 100,
-							extroversion: +tagetedProfile.extroversion / 100,
-							neuroticism: +tagetedProfile.neuroticism / 100,
-							openness: +tagetedProfile.openness / 100,
-						},
-						culture_fit: {
-							competition: data.competition / 100,
-							attention_for_detail: data.attention_for_detail / 100,
-							innovation: data.innovation / 100,
-							outcome_orientation: data.outcome_orientation / 100,
-							stability: data.stability / 100,
-							supportiveness: data.supportiveness / 100,
-							team_orientation: data.team_orientation / 100,
-						},
-					};
-				});
-				if (inviewsJobsCreation.length) {
-					if (this.isInviewsExpired || this.isInviewsSuspended) {
-						this.toastService.show(
-							this.translateService.instant('inviews.your_account_is') +
-								(this.isInviewsExpired ? this.translateService.instant('inviews.expired') : '') +
-								(this.isInviewsExpired && this.isInviewsSuspended
-									? this.translateService.instant('inviews.and')
-									: '') +
-								(this.isInviewsSuspended ? this.translateService.instant('inviews.suspended') : ''),
-							{
-								classname: 'bg-danger text-light',
-								delay: TOAST_DEFAULT_DELAY,
-							},
-						);
-						this.loading = false;
-						return;
-					}
-					const inviewsJobCreate = inviewsJobsCreation.filter(inviewsJob => {
-						return !!!inviewsJob._id;
-					});
-					const inviewsJobUpdate = inviewsJobsCreation.filter(inviewsJob => {
-						return !!inviewsJob._id;
-					});
-					const inviewsSubscriptions = [];
-					if (inviewsJobCreate.length) {
-						inviewsSubscriptions.push(this.inviewsService.createJob(inviewsJobCreate));
-					}
-					if (inviewsJobUpdate.length) {
-						inviewsSubscriptions.push(this.inviewsService.updateJob({ body: inviewsJobUpdate }));
-					}
+		const inviewsJobs: InviewsJob[] = this.inviewsService.prepareInviewsDataForSubmition({
+			inviewsStages,
+			selectedInviewsData: this.selectedInviewsData,
+			formData,
+			isCopyJob: this.isCopy,
+		});
 
-					combineLatest(inviewsSubscriptions).subscribe(
-						([createdInviews]) => {
-							inviewsStages
-								.filter(stage => {
-									return !!!this.selectedInviewsData[`inviews${stage}`] || this.isCopy;
-								})
-								.forEach((stage, index) => {
-									this.selectedInviewsData[`inviews${stage}`] = createdInviews[index]._id;
-								});
-							this.toastService.show(this.translateService.instant('inviews.inviews_data_saved'), {
-								classname: 'bg-success text-light',
-								delay: TOAST_DEFAULT_DELAY,
-							});
-							this.hitJobPostApi(formData, levelsApprovers, hiringManagers);
-						},
-						() => {
-							this.toastService.show(
-								this.translateService.instant('inviews.failed_to_save_inviews_jobs'),
-								{
-									classname: 'bg-danger text-light',
-									delay: TOAST_DEFAULT_DELAY,
-								},
-							);
-							this.loading = false;
-						},
-					);
-				} else {
-					this.hitJobPostApi(formData, levelsApprovers, hiringManagers);
-				}
+		if (inviewsJobs.length) {
+			if (this.isInviewsExpired || this.isInviewsSuspended) {
+				this.inviewsService.showExpirationInviewsToastMessage({
+					isInviewsExpired: this.isInviewsExpired,
+					isInviewsSuspended: this.isInviewsSuspended,
+				});
+				this.loading = false;
+				return;
+			}
+			const inviewsJobsPayload = this.inviewsService.splitInviewsJobsForCreationAndUpdate({ inviewsJobs });
+			this.hitCreateAndUpdateInviewsJobsApi({
+				...inviewsJobsPayload,
+				inviewsStages,
+				formData,
+				levelsApprovers,
+				hiringManagers,
+			});
+		} else {
+			this.hitJobPostApi(formData, levelsApprovers, hiringManagers);
+		}
+	}
+
+	hitCreateAndUpdateInviewsJobsApi({
+		inviewsJobsCreatePayload = [],
+		inviewsJobsUpdatePayload = [],
+		inviewsStages = [],
+		formData,
+		levelsApprovers = [],
+		hiringManagers = [],
+	}: {
+		inviewsJobsCreatePayload: InviewsJob[];
+		inviewsJobsUpdatePayload: InviewsJob[];
+		inviewsStages: string[];
+		formData: { [key: string]: string };
+		levelsApprovers: UnitApprover[];
+		hiringManagers: UnitApprover[];
+	}): void {
+		const inviewsSubscriptions = [];
+		if (inviewsJobsCreatePayload.length) {
+			inviewsSubscriptions.push(this.inviewsService.createJob(inviewsJobsCreatePayload));
+		}
+		if (inviewsJobsUpdatePayload.length) {
+			inviewsSubscriptions.push(this.inviewsService.updateJob({ body: inviewsJobsUpdatePayload }));
+		}
+
+		combineLatest(inviewsSubscriptions).subscribe(
+			([createdInviewsJobs]) => {
+				this.inviewsService.prepareInviewsJobsToSaveInJobPostAndShowSuccessToastMessage({
+					createdInviewsJobs,
+					selectedInviewsData: this.selectedInviewsData,
+					inviewsStages,
+					isCopyJob: this.isCopy,
+				});
+				this.hitJobPostApi(formData, levelsApprovers, hiringManagers);
 			},
 			() => {
+				this.toastService.show(this.translateService.instant('inviews.failed_to_save_inviews_jobs'), {
+					classname: 'bg-danger text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				});
 				this.loading = false;
 			},
 		);
-	}
-
-	allNominatedCandidatesCVsUploaded(): boolean {
-		return this.nominatedCandidatesCVsUploaded.every(cvUploaded => cvUploaded);
 	}
 
 	allNominatedCandidatesEmailsUnique(): boolean {

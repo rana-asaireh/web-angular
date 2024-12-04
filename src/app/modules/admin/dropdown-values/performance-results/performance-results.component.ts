@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { DROPDOWN_VALUES } from '@shared/constants/inputs';
 
 @Component({
@@ -6,10 +6,6 @@ import { DROPDOWN_VALUES } from '@shared/constants/inputs';
 	templateUrl: './performance-results.component.html',
 	styleUrls: ['./performance-results.component.scss'],
 })
-export class PerformanceResultsComponent implements OnInit {
+export class PerformanceResultsComponent {
 	dropdownValues = DROPDOWN_VALUES;
-
-	constructor() {}
-
-	ngOnInit(): void {}
 }

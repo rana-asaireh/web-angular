@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { apiPaths } from '@shared/api-paths';
 
 @Component({
@@ -6,9 +6,6 @@ import { apiPaths } from '@shared/api-paths';
 	templateUrl: './contract-periods.component.html',
 	styleUrls: ['./contract-periods.component.scss'],
 })
-export class ContractPeriodsComponent implements OnInit {
+export class ContractPeriodsComponent {
 	apiPathsObject = apiPaths.admin.dropdownValues.contract_periods;
-	constructor() {}
-
-	ngOnInit(): void {}
 }

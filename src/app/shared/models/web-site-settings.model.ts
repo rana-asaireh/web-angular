@@ -145,16 +145,23 @@ export interface WebsiteSettings {
 	separate_users_login_enabled: boolean;
 	form_builder_email_trigger: boolean;
 	picture_size: string;
+	on_hold_email_enabled: boolean;
 	maximum_cv_upload_size: string;
 	hide_jobs_status_from_candidate_side: boolean;
 	hide_job_request_action: boolean;
 	registration_form_categories_enabled: boolean;
 	webex_settings: ActiveService;
 	switch_to_cloudflare_recaptcha: boolean;
+	prevent_agencies_from_adding_existing_candidates: boolean;
+	show_national_security_id: boolean;
+	show_residency_id: boolean;
 	translations: WebsiteSettingsTranslationsFields;
+	enable_internal_job_publish_notification: boolean;
 	job_post_visibility: string;
 	delegation_feature: boolean;
 	job_vacancy_approver_cycle_enabled: boolean;
+	restrict_job_post_visibility_by_registration_form: boolean;
+	automatic_parsing_cv_enabled: boolean;
 }
 
 export type WebsiteSettingsTranslationsFields = {

@@ -41,7 +41,7 @@
 
 						<span class="text-color ml-1">{{
 							(jobDetails?.extra_details?.job_city?.length
-								? (jobDetails?.extra_details?.job_city | joinArray) + ('others.comma_v3' | translate)
+								? (jobDetails?.extra_details?.job_city | joinArray) + ('others.comma_v4' | translate)
 								: '') + jobDetails?.extra_details?.job_country?.job_post
 						}}</span>
 					</div>
@@ -281,9 +281,11 @@
 							<div class="font-weight-bolder mb-1">{{ 'man_power_plan.date_closed_v1' | translate }}</div>
 							<hyr-skeleton-loader *ngIf="isLoadingData"></hyr-skeleton-loader>
 							<hyr-date class="text-color" [date]="jobDetails?.closing_date" formatType="date"></hyr-date>
-							<div class="text-color mt-1" *ngIf="jobDetails?.closed_by?.full_name">
+							<div class="text-color mt-1 d-flex" *ngIf="jobDetails?.closed_by?.full_name">
 								{{ 'others.by' | translate }}
-								{{ jobDetails?.closed_by?.full_name }}
+								<span [ngbTooltip]="closedByFullName" class="text-truncate-one-line ml-1">
+									{{ closedByFullName }}
+								</span>
 							</div>
 							<span *ngIf="!jobDetails?.closed_by?.full_name && !isLoadingData" class="text-color">
 								{{ 'others.not_found' | translate }}

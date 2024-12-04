@@ -46,8 +46,8 @@ export class WildSliderComponent implements AfterViewInit {
 
 	valueChange(event: any): void {
 		if (this.valueChangedEmitter.observers.length === 0) {
-			this.valueChangedEmitter.pipe(debounceTime(DEBOUNCE_TIME), distinctUntilChanged()).subscribe(value => {
-				this.valueChanged.emit({ value, input: this.input });
+			this.valueChangedEmitter.pipe(debounceTime(DEBOUNCE_TIME), distinctUntilChanged()).subscribe(() => {
+				this.valueChanged.emit({ event: this.form.controls[this.input.key], input: this.input });
 			});
 		}
 		this.valueChangedEmitter.next(event);

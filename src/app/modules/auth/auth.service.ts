@@ -206,7 +206,7 @@ export class AuthService {
 		return this.http.get(apiPaths.jobSeeker.getRegistrationFormMainData.replace('{id}', formId));
 	}
 
-	microsoftAuth(clientId: string): Observable<{ accessToken: string }> {
+	microsoftAuth(clientId: string, authority: string): Observable<{ accessToken: string }> {
 		try {
 			this.msalAuthChannel = new BroadcastChannel('msal');
 		} catch (error) {
@@ -220,7 +220,7 @@ export class AuthService {
 		return new Observable(subscribe => {
 			this.msalLoginWindow = window.open(window.location.origin + '/assets/html/microsoft-login.html');
 			this.msalLoginWindow.onload = () => {
-				this.msalLoginWindow.msauth(clientId);
+				this.msalLoginWindow.msauth(clientId, authority || '');
 			};
 			if (this.msalAuthChannel) {
 				this.msalAuthChannel.onmessage = (response: MessageEvent<{ result: boolean; response: any }>) => {
@@ -652,7 +652,7 @@ export class AuthService {
 			});
 			this.showLoginSuccessMessage();
 			if (returnUrl) {
-				this.router.navigate([returnUrl]).then(
+				this.router.navigateByUrl(returnUrl).then(
 					success => {
 						if (!success) {
 							this.navigateToDefaultPage();

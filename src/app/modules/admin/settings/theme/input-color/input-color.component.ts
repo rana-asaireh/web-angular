@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 
@@ -7,7 +7,7 @@ import { InputBase } from '@shared/components/form-inputs/input-base';
 	templateUrl: './input-color.component.html',
 	styleUrls: ['./input-color.component.scss'],
 })
-export class InputColorComponent implements OnInit {
+export class InputColorComponent {
 	@Input() colorInput = new InputBase<string>();
 	@Input() secondaryLabel = '';
 	@Input() form: FormGroup = new FormGroup({});
@@ -25,6 +25,4 @@ export class InputColorComponent implements OnInit {
 			config: {},
 		};
 	}
-
-	ngOnInit(): void {}
 }

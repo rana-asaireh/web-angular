@@ -1,5 +1,7 @@
 {
     "talent_acquisition": {
+        "profile_accept_reason" : "Automatically moved due to the hiring manager’s acceptance of the profile.",
+        "profile_reject_reason" : "Automatically moved due to the hiring manager’s rejection of the profile.",
         "bulk_invite_candidate_success_message" : "Bulk invite is running in background, this may take some time",
         "bulk_shortlist_candidate_success_message" : "Bulk shortlist is running in background, this may take some time",
         "send_invite_to_selected" :"Send Invite to Selected",
@@ -70,6 +72,9 @@
         "thank_you_for_submitting_your_feedback": "Thank you for submitting your feedback",
         "this_job_was_accepted_by": "This job was accepted by {{by}}",
         "this_job_was_rejected_by": "This job was rejected by {{by}}",
+        "this_profile_was_accepted_by": "This profile was accepted by {{by}}",
+        "this_profile_was_rejected_by": "This profile was rejected by {{by}}",
+        "profile_action_has_been_canceled": "Profile action has been canceled",
         "offer_has_been_canceled": "Offer has been canceled",
         "interview_invitation": "Interview Invitation",
         "interview_has_been_canceled": "Interview has been canceled",
@@ -94,6 +99,8 @@
         "job_information": "Job Information",
         "approval_status": "Approval Status",
         "your_feedback_already_submitted": "Thank you for submitting your feedback",
+        "candidate_accepted_offer_message":"Thank you for the decision you've taken to join us, our recruitment team will reach out to you for further action",
+        "candidate_rejected_offer_message":"We're sorry to hear you've decided to decline the offer",
         "you_cant_submit_feedback_now": "You can't submit your feedback now",
         "accept_candidate_profile": "Accept candidate profile",
         "reject_candidate_profile": "Reject candidate profile",

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { apiPaths } from '@shared/api-paths';
 
 @Component({
@@ -6,10 +6,6 @@ import { apiPaths } from '@shared/api-paths';
 	templateUrl: './functional-areas.component.html',
 	styleUrls: ['./functional-areas.component.scss'],
 })
-export class FunctionalAreasComponent implements OnInit {
+export class FunctionalAreasComponent {
 	apiPathsObject = apiPaths.admin.dropdownValues.functionalAreas;
-
-	constructor() {}
-
-	ngOnInit(): void {}
 }

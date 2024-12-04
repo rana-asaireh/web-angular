@@ -274,7 +274,7 @@ export class CurrentUserService {
 		currentUserData = currentUserData ? currentUserData : sessionStorage.getItem('user');
 		const parsedCurrentUserData = JSON.parse(currentUserData as any);
 		parsedCurrentUserData.token = token;
-		this.setUserData(parsedCurrentUserData, rememberMe);
+		this.setUserData(parsedCurrentUserData, rememberMe, false);
 	}
 
 	setProfilePicture(profilePicture: string): void {
@@ -537,6 +537,11 @@ export class CurrentUserService {
 				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_SOON_TO_EXPIRE_JOBS) || seeAllDashboardSectionsPermission,
 			[ADMIN_ROLES.DASHBOARD_VIEW_RECENTLY_ADDED_JOBS]:
 				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_RECENTLY_ADDED_JOBS) || seeAllDashboardSectionsPermission,
+			[ADMIN_ROLES.DASHBOARD_VIEW_LAST_STAGE_STATUS]:
+				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_LAST_STAGE_STATUS) || seeAllDashboardSectionsPermission,
+			[ADMIN_ROLES.DASHBOARD_VIEW_JOB_SOURCING_CHANNELS]:
+				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_JOB_SOURCING_CHANNELS) ||
+				seeAllDashboardSectionsPermission,
 		};
 	}
 

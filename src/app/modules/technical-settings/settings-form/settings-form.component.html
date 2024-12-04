@@ -325,6 +325,12 @@
 						[inputData]="jobVacancyApproverCycleEnabledInput"
 						[formGroup]="formGroup"
 					></hyr-dynamic-input-painter>
+					<div class="w-100">
+						<hyr-dynamic-input-painter
+							[inputData]="restrictJobPostVisibilityByRegistrationForm"
+							[formGroup]="formGroup"
+						></hyr-dynamic-input-painter>
+					</div>
 					<div class="d-flex w-100">
 						<hyr-dynamic-input-painter
 							[formGroup]="formGroup"
@@ -377,9 +383,19 @@
 					<div class="d-flex w-100">
 						<hyr-dynamic-input-painter
 							[formGroup]="formGroup"
+							[inputData]="EnableInternalJobPublishNotification"
+						></hyr-dynamic-input-painter>
+					</div>
+					<div class="d-flex w-100">
+						<hyr-dynamic-input-painter
+							[formGroup]="formGroup"
 							[inputData]="enableVisibilityOfContractType"
 						></hyr-dynamic-input-painter>
 					</div>
+					<hyr-dynamic-input-painter
+						[formGroup]="formGroup"
+						[inputData]="onHoldEmailEnabled"
+					></hyr-dynamic-input-painter>
 					<div class="d-flex w-100">
 						<hyr-dynamic-input-painter
 							[formGroup]="formGroup"
@@ -428,8 +444,22 @@
 					<h6 class="fs-16">{{ 'technical_settings.job_seeker_settings' | translate }}:</h6>
 					<hyr-dynamic-input-painter
 						*ngIf="formGroup.value.internal_database"
-						class="d-flex w-100"
+						class="w-100"
 						[inputData]="performanceMeasurementEnabled"
+						[formGroup]="formGroup"
+					></hyr-dynamic-input-painter>
+					<hyr-dynamic-input-painter
+						*ngIf="formGroup.value.internal_database"
+						class="w-100"
+						[inputData]="
+							hideNationalSecurityId
+								| DynamicInputSchemaFillAnswer: !websiteSettings.show_national_security_id
+						"
+						[formGroup]="formGroup"
+					></hyr-dynamic-input-painter>
+					<hyr-dynamic-input-painter
+						class="w-100"
+						[inputData]="hideResidencyId"
 						[formGroup]="formGroup"
 					></hyr-dynamic-input-painter>
 					<hyr-dynamic-input-painter
@@ -784,10 +814,14 @@
 					<h6 class="fs-16">
 						{{ 'technical_settings.registration_form_settings' | translate }}
 					</h6>
-					<div class="d-flex flex-column align-items-baseline">
+					<div class="d-flex flex-column align-items-baseline gap-2">
 						<hyr-dynamic-input-painter
 							[formGroup]="formGroup"
 							[inputData]="registrationFormCategoriesInput"
+						></hyr-dynamic-input-painter>
+						<hyr-dynamic-input-painter
+							[formGroup]="formGroup"
+							[inputData]="automaticParsingCVInput"
 						></hyr-dynamic-input-painter>
 					</div>
 				</div>
@@ -812,6 +846,12 @@
 						<hyr-dynamic-input-painter
 							[formGroup]="formGroup"
 							[inputData]="agencyCandidateProtectedWorkFlow"
+						></hyr-dynamic-input-painter>
+					</div>
+					<div class="w-100 my-3">
+						<hyr-dynamic-input-painter
+							[formGroup]="formGroup"
+							[inputData]="preventAgenciesFromAddingExistingCandidates"
 						></hyr-dynamic-input-painter>
 					</div>
 				</div>

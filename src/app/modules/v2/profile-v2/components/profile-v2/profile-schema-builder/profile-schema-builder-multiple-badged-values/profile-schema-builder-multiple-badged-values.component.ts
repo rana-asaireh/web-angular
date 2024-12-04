@@ -21,5 +21,4 @@ export class ProfileSchemaBuilderMultipleBadgedValuesComponent {
 	@Input() canEdit?: boolean;
 	@Input() compositeIndex = -1;
 	@Output() openModalButtonClicked = new EventEmitter<{ schema: Schema }>();
-	constructor() {}
 }

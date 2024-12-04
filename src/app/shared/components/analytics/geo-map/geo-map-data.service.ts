@@ -4,8 +4,6 @@ import { Injectable } from '@angular/core';
 	providedIn: 'root',
 })
 export class GeoMapDataService {
-	constructor() {}
-
 	loadMapCountries(): any {
 		return [
 			['gl', 130],

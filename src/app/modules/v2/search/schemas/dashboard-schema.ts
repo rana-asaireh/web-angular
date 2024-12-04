@@ -7,6 +7,7 @@ export const getDashboardSchema = (): FiltersSchema[] => {
 		{
 			key: 'date',
 			label: 'Date',
+			isDateRangeSchema: true,
 			filter_inputs: [
 				{
 					config: { hideTopLabel: true },

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
@@ -8,7 +8,7 @@ import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 	templateUrl: './copy-job-post-modal.component.html',
 	styleUrls: ['./copy-job-post-modal.component.scss'],
 })
-export class CopyJobPostModalComponent implements OnInit {
+export class CopyJobPostModalComponent {
 	formGroup: FormGroup = new FormGroup({});
 	modalSchema: ModalWrapper = {
 		title: 'man_power_plan.copy_job',
@@ -16,8 +16,6 @@ export class CopyJobPostModalComponent implements OnInit {
 	};
 
 	constructor(public activeModal: NgbActiveModal) {}
-
-	ngOnInit(): void {}
 
 	submitModal(): void {
 		this.formGroup.markAllAsTouched();

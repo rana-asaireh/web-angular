@@ -143,6 +143,9 @@ export interface DynamicInputConfigs {
 	withTextInputsRange?: boolean;
 	debounceTime?: number;
 	numberOfAllowedDecimal?: number;
+	uploadStarted?: ({ fileKey }: { fileKey: string }) => void;
+	fileUploaded?: () => void;
+	uploadFailed?: () => void;
 }
 
 export interface Validations {
@@ -150,8 +153,9 @@ export interface Validations {
 	isEmail?: boolean;
 	isUnique?: boolean;
 	isFloat?: boolean;
-	max?: number;
-	min?: number;
+	// TODO:add types
+	max?: any;
+	min?: any;
 	isIn?: any;
 	isBoolean?: boolean;
 	pattern?: RegExp;
@@ -230,6 +234,7 @@ export interface SchemaConfig {
 	affectedFiltersToResetWithPrefix?: string[];
 	countryKey?: string;
 	checkAffectedFiltersToResetOnSubmit?: boolean;
+	isWithTextTruncate?: boolean;
 }
 
 export interface DateObjectFormat {

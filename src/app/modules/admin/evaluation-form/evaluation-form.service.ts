@@ -14,8 +14,6 @@ import { yearMonthDay } from '@shared/utilities/dates';
 	providedIn: 'root',
 })
 export class EvaluationFormService {
-	constructor() {}
-
 	isFreeQuestionsNamesValid(categories: Category[], form: FormGroup): boolean {
 		let valid = true;
 		const categoryValues = Object.entries(form.value)
