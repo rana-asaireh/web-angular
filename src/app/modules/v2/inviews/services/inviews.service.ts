@@ -3,7 +3,14 @@ import { Injectable } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
 import { SUPPRESS_ERRORS_FLAG, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
-import { INVIEWS_LEVEL } from '@shared/constants/inviews';
+import {
+	INVIEWS_LEVEL,
+	INVIEWS_REPORT_TYPE,
+	INVIEWS_TRAITS_TYPES,
+	MILITARY_TRAITS_LEVELS_DEFAULTS,
+	TEST_PASS_PERCENTAGE_DEFAULT_VALUE,
+	TEST_PASS_PERCENTAGE_KEY,
+} from '@shared/constants/inviews';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import {
 	BigFiveMapper,
@@ -17,8 +24,12 @@ import {
 	InviewsTargetedProfile,
 	InviewsTargetedProfileGetModel,
 	InviewsTargetedProfiles,
+	InviewsType,
+	InviewsTypes,
 	InvitationBody,
 	InvitationResponse,
+	PostDescription,
+	SelectedInviewsData,
 	TargetProfile,
 } from '@shared/models/inviews.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -36,14 +47,14 @@ export class InviewsService {
 		private currentUserService: CurrentUserService,
 	) {}
 
-	createJob(body: InviewsJob[]): Observable<InviewsJobResponse[]> {
-		return this.http.post<InviewsJobResponse[]>(apiPaths.integrations.inviews.createInviewsJob, body, {
+	createJob(body: InviewsJob[]): Observable<InviewsJobResponse> {
+		return this.http.post<InviewsJobResponse>(apiPaths.integrations.inviews.createInviewsJob, body, {
 			params: { [SUPPRESS_ERRORS_FLAG]: true },
 		});
 	}
 
-	updateJob(data: { body: InviewsJob[] }): Observable<InviewsJobResponse[]> {
-		return this.http.put<InviewsJobResponse[]>(apiPaths.integrations.inviews.createInviewsJob, data.body, {
+	updateJob(data: { body: InviewsJob[] }): Observable<InviewsJobResponse> {
+		return this.http.put<InviewsJobResponse>(apiPaths.integrations.inviews.createInviewsJob, data.body, {
 			params: { [SUPPRESS_ERRORS_FLAG]: true },
 		});
 	}
@@ -82,11 +93,10 @@ export class InviewsService {
 		);
 	}
 
-	getInterviewResult(invitationId: string, job_id: string): Observable<InviewsInterviewResult> {
+	getInterviewResult({ invitationId }: { invitationId: string }): Observable<InviewsInterviewResult> {
 		return this.http.get<InviewsInterviewResult>(
-			apiPaths.integrations.inviews.getInterviewResult
-				.replace('{job_application}', invitationId)
-				.replace('{job_id}', job_id),
+			apiPaths.integrations.inviews.getInterviewResult.replace('{id}', invitationId),
+			{ params: { type: INVIEWS_REPORT_TYPE.REPORT } },
 		);
 	}
 
@@ -95,7 +105,8 @@ export class InviewsService {
 	}
 
 	downloadInviewsReport(invitationId: string): Observable<Blob> {
-		return this.http.get(apiPaths.integrations.inviews.downloadInviewsReport.replace('{id}', invitationId), {
+		return this.http.get(apiPaths.integrations.inviews.getInterviewResult.replace('{id}', invitationId), {
+			params: { type: INVIEWS_REPORT_TYPE.PDF },
 			responseType: 'blob',
 		});
 	}
@@ -145,6 +156,130 @@ export class InviewsService {
 		return this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_INVIEWS_JOBS);
 	}
 
+	getInviewsTypes(): Observable<InviewsTypes> {
+		return this.http.get<InviewsTypes>(apiPaths.integrations.inviews.getInviewsTypes);
+	}
+
+	getInviewsWeightInputKey({ key }: { key: string }): string {
+		return `${key}Weight`;
+	}
+
+	prepareInviewsMilitaryTraitsDefaultValues(): { [key: string]: number } {
+		const inviewsFormValues: { [key: string]: number } = {};
+		Object.entries(MILITARY_TRAITS_LEVELS_DEFAULTS).forEach(trait => {
+			const traitKeyName = trait[0];
+			const traitValue = trait[1];
+			inviewsFormValues[traitKeyName] = traitValue.value;
+			inviewsFormValues[this.getInviewsWeightInputKey({ key: traitKeyName })] = traitValue.weight;
+		});
+		inviewsFormValues[TEST_PASS_PERCENTAGE_KEY] = TEST_PASS_PERCENTAGE_DEFAULT_VALUE;
+		return inviewsFormValues;
+	}
+
+	getDescriptionFromInviewsType({
+		type,
+		language,
+	}: {
+		type: string;
+		language: string;
+	}): Observable<PostDescription[]> {
+		return this.http.get<PostDescription[]>(
+			apiPaths.integrations.inviews.getDescriptionFromInviewsType.replace('{type}', type),
+			{ params: { language } },
+		);
+	}
+
+	showExpirationInviewsToastMessage({
+		isInviewsExpired,
+		isInviewsSuspended,
+	}: {
+		isInviewsExpired: boolean;
+		isInviewsSuspended: boolean;
+	}): void {
+		this.toastService.show(
+			this.translateService.instant('inviews.your_account_is') +
+				(isInviewsExpired ? this.translateService.instant('inviews.expired') : '') +
+				(isInviewsExpired && isInviewsSuspended ? this.translateService.instant('inviews.and') : '') +
+				(isInviewsSuspended ? this.translateService.instant('inviews.suspended') : ''),
+			{
+				classname: 'bg-danger text-light',
+				delay: TOAST_DEFAULT_DELAY,
+			},
+		);
+	}
+
+	splitInviewsJobsForCreationAndUpdate({
+		inviewsJobs,
+	}: {
+		inviewsJobs: InviewsJob[];
+	}): { inviewsJobsCreatePayload: InviewsJob[]; inviewsJobsUpdatePayload: InviewsJob[] } {
+		return {
+			inviewsJobsCreatePayload: inviewsJobs.filter(({ _id }) => {
+				return !_id;
+			}),
+			inviewsJobsUpdatePayload: inviewsJobs.filter(({ _id }) => {
+				return _id;
+			}),
+		};
+	}
+
+	prepareInviewsJobsToSaveInJobPostAndShowSuccessToastMessage({
+		createdInviewsJobs,
+		selectedInviewsData,
+		inviewsStages,
+		isCopyJob,
+	}: {
+		createdInviewsJobs: InviewsJobResponse;
+		selectedInviewsData: SelectedInviewsData;
+		inviewsStages: string[];
+		isCopyJob: boolean;
+	}): void {
+		inviewsStages
+			.filter(stage => {
+				return !!!selectedInviewsData[`inviews${stage}`] || isCopyJob;
+			})
+			.forEach((stage, index) => {
+				selectedInviewsData[`inviews${stage}`] = createdInviewsJobs.Succeeded[index]._id;
+			});
+		this.toastService.show(this.translateService.instant('inviews.inviews_data_saved'), {
+			classname: 'bg-success text-light',
+			delay: TOAST_DEFAULT_DELAY,
+		});
+	}
+
+	prepareInviewsDataForSubmition({
+		inviewsStages,
+		selectedInviewsData,
+		formData,
+		isCopyJob,
+	}: {
+		inviewsStages: string[];
+		selectedInviewsData: SelectedInviewsData;
+		formData: { [key: string]: string };
+		isCopyJob: boolean;
+	}): InviewsJob[] {
+		return inviewsStages.map(stage => {
+			const { target_profile_type, items, test_pass_percentage = undefined } = selectedInviewsData?.[
+				`inviews_target_profile${stage}`
+			] as InviewsTargetedProfile;
+			return {
+				...(!isCopyJob && { _id: selectedInviewsData?.[`inviews${stage}`] as string }),
+				title: formData.title,
+				country: selectedInviewsData.country || undefined,
+				city: selectedInviewsData.city || undefined,
+				sector: selectedInviewsData.sector || undefined,
+				interview_lang: formData?.[`inviews_language${stage}`],
+				target_profile: items,
+				type: (target_profile_type as InviewsType).key,
+				pass_score: test_pass_percentage,
+			};
+		});
+	}
+
+	getInviewsProfessionalType({ inviewsTypes }: { inviewsTypes: InviewsType[] }): InviewsType {
+		return inviewsTypes.find(inviewsType => inviewsType.key === INVIEWS_TRAITS_TYPES.PROFESSIONALS) as InviewsType;
+	}
+
 	cultureFitLevel(value: number): string {
 		return value <= 40 ? INVIEWS_LEVEL.LOW : INVIEWS_LEVEL.HIGH;
 	}
@@ -173,135 +308,125 @@ export class InviewsService {
 			90: [0, 1],
 			100: [1, 1],
 		};
+
 		const [evenResult, oddResult] = lookup[Math.floor(value / 10) * 10];
 		return value % 2 === 0 ? evenResult : oddResult;
 	}
 
-	private getLevels(
-		agreeableness: number,
-		conscientiousness: number,
-		extroversion: number,
-		neuroticism: number,
-		openness: number,
-		_levels: BigFiveMapper,
-	): TargetProfile {
-		/* eslint-disable */
-		const {
-			extroversion_low_min,
-			extroversion_low_max,
-			extroversion_Mid_min,
-			extroversion_Mid_max,
-			openness_low_min,
-			openness_low_max,
-			openness_Mid_min,
-			openness_Mid_max,
-			agreeableness_low_min,
-			agreeableness_low_max,
-			agreeableness_Mid_min,
-			agreeableness_Mid_max,
-			conscientiousness_low_min,
-			conscientiousness_low_max,
-			conscientiousness_Mid_min,
-			conscientiousness_Mid_max,
-			neuroticism_low_min,
-			neuroticism_low_max,
-			neuroticism_Mid_min,
-			neuroticism_Mid_max,
-		} = _levels;
-		/* eslint-disable */
-		return {
-			extroversion: this.levelComparison(
-				extroversion,
-				extroversion_low_min,
-				extroversion_low_max,
-				extroversion_Mid_min,
-				extroversion_Mid_max,
-			),
-			openness: this.levelComparison(
-				openness,
-				openness_low_min,
-				openness_low_max,
-				openness_Mid_min,
-				openness_Mid_max,
-			),
-			agreeableness: this.levelComparison(
-				agreeableness,
-				agreeableness_low_min,
-				agreeableness_low_max,
-				agreeableness_Mid_min,
-				agreeableness_Mid_max,
-			),
-			conscientiousness: this.levelComparison(
-				conscientiousness,
-				conscientiousness_low_min,
-				conscientiousness_low_max,
-				conscientiousness_Mid_min,
-				conscientiousness_Mid_max,
-			),
-			neuroticism: this.levelComparison(
-				neuroticism,
-				neuroticism_low_min,
-				neuroticism_low_max,
-				neuroticism_Mid_min,
-				neuroticism_Mid_max,
-			),
-		};
+	getLevels(data: TargetProfile): { [key: string]: string } {
+		const personalityTargets: { [key: string]: string } = {};
+
+		(data.postDescriptions as PostDescription[]).forEach(({ percentages_for_level, key }) => {
+			const { level_1, level_2, level_3 } = percentages_for_level;
+			personalityTargets[key] = this.levelComparison({
+				value: (data?.[key] as number) || 0,
+				level_1,
+				level_2,
+				level_3,
+			});
+		});
+		return personalityTargets;
 	}
 
-	calculateCultureFits(
-		agreeableness: number,
-		conscientiousness: number,
-		neuroticism: number,
-		extroversion: number,
-		openness: number,
-		levels: BigFiveMapper,
-	) {
+	getInviewsLevels({
+		values,
+		postDescriptions,
+	}: {
+		values: { [key: string]: number };
+		postDescriptions: PostDescription[];
+	}): { [key: string]: string } {
+		const personalityTargets: { [key: string]: string } = {};
+
+		postDescriptions.forEach(level => {
+			const { level_1, level_2, level_3 } = level.percentages_for_level;
+			personalityTargets[level.key] = this.levelComparison({
+				value: (values?.[level.key] as number) || 0,
+				level_1,
+				level_2,
+				level_3,
+			});
+		});
+		return personalityTargets;
+	}
+
+	calculateCultureFits({
+		agreeableness,
+		conscientiousness,
+		neuroticism,
+		extroversion,
+		openness,
+		postDescriptions,
+	}: {
+		agreeableness: number;
+		conscientiousness: number;
+		neuroticism: number;
+		extroversion: number;
+		openness: number;
+		postDescriptions: PostDescription[];
+	}) {
 		agreeableness = Number(agreeableness);
 		conscientiousness = Number(conscientiousness);
 		neuroticism = Number(neuroticism);
 		extroversion = Number(extroversion);
 		openness = Number(openness);
-		if (agreeableness < 1) agreeableness = agreeableness * 100;
-		if (conscientiousness < 1) conscientiousness = conscientiousness * 100;
-		if (extroversion < 1) extroversion = extroversion * 100;
-		if (openness < 1) openness = openness * 100;
-		if (neuroticism < 1) neuroticism = neuroticism * 100;
-		let _levels = this.getLevels(agreeableness, conscientiousness, extroversion, neuroticism, openness, levels);
+		if (agreeableness < 1) {
+			agreeableness = agreeableness * 100;
+		}
+		if (conscientiousness < 1) {
+			conscientiousness = conscientiousness * 100;
+		}
+		if (extroversion < 1) {
+			extroversion = extroversion * 100;
+		}
+		if (openness < 1) {
+			openness = openness * 100;
+		}
+		if (neuroticism < 1) {
+			neuroticism = neuroticism * 100;
+		}
+		const levels = this.getLevels({
+			agreeableness,
+			conscientiousness,
+			neuroticism,
+			extroversion,
+			openness,
+			postDescriptions,
+		});
 		const calculate = () => {
-			let sum = Object.values({
+			const sum = Object.values({
 				agreeableness,
 				conscientiousness,
 				extroversion,
 				openness,
 			}).reduce((totalValue: number, currentValue: number) => totalValue + currentValue, 0);
-			let obj: any = {
-				..._levels,
+			const obj: { [key: string]: string | number } = {
+				...levels,
 				team_orientation:
-					_levels.extroversion === INVIEWS_LEVEL.HIGH
+					levels.extroversion === INVIEWS_LEVEL.HIGH
 						? this.randomHigh(extroversion, sum)
 						: this.randomLow(extroversion, sum),
 				stability:
-					_levels.openness === INVIEWS_LEVEL.MID || _levels.openness === INVIEWS_LEVEL.LOW
+					levels.openness === INVIEWS_LEVEL.MID || levels.openness === INVIEWS_LEVEL.LOW
 						? this.randomHigh(openness, sum)
 						: this.randomLow(openness, sum),
 				supportiveness:
-					_levels.agreeableness === INVIEWS_LEVEL.HIGH
+					levels.agreeableness === INVIEWS_LEVEL.HIGH
 						? this.randomHigh(agreeableness, sum)
 						: this.randomLow(agreeableness, sum),
 				innovation:
-					_levels.openness === INVIEWS_LEVEL.HIGH
+					levels.openness === INVIEWS_LEVEL.HIGH
 						? this.randomHigh(openness, sum)
 						: this.randomLow(openness, sum),
 				competition:
-					_levels.agreeableness === INVIEWS_LEVEL.MID || _levels.agreeableness === INVIEWS_LEVEL.LOW
+					levels.agreeableness === INVIEWS_LEVEL.MID || levels.agreeableness === INVIEWS_LEVEL.LOW
 						? this.randomHigh(agreeableness, sum)
 						: this.randomLow(agreeableness, sum),
 				attention_for_detail:
-					_levels.conscientiousness === INVIEWS_LEVEL.HIGH
+					levels.conscientiousness === INVIEWS_LEVEL.HIGH
 						? this.randomHigh(conscientiousness, sum)
 						: this.randomLow(conscientiousness, sum),
 				outcome_orientation:
-					_levels.conscientiousness === INVIEWS_LEVEL.HIGH
+					levels.conscientiousness === INVIEWS_LEVEL.HIGH
 						? this.randomHigh(conscientiousness, sum)
 						: this.randomLow(conscientiousness, sum),
 			};
@@ -310,13 +435,25 @@ export class InviewsService {
 		return calculate();
 	}
 
-	levelComparison(value: number, lowMin: number, lowMax: number, midMin: number, midMax: number): string {
-		if ((Number(value) > Number(lowMin) && Number(value) <= Number(lowMax)) || Number(value) === 0) {
+	levelComparison({
+		value,
+		level_1,
+		level_2,
+		level_3,
+	}: {
+		value: number;
+		level_1: number;
+		level_2: number;
+		level_3: number;
+	}): string {
+		if ((Number(value) >= 0 && Number(value) <= Number(level_1)) || Number(value) === 0) {
 			return INVIEWS_LEVEL.LOW;
-		} else if (Number(value) > Number(midMin) && Number(value) <= Number(midMax)) {
+		} else if (Number(value) > Number(level_1) && Number(value) <= Number(level_2)) {
 			return INVIEWS_LEVEL.MID;
+		} else if (Number(value) > Number(level_2) && Number(value) <= Number(level_3)) {
+			return INVIEWS_LEVEL.HIGH;
 		}
-		return INVIEWS_LEVEL.HIGH;
+		return INVIEWS_LEVEL.VERY_HIGH;
 	}
 
 	checkSubscription(subscription: InviewsSubscription): boolean {
