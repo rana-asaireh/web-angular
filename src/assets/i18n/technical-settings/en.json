@@ -1,5 +1,6 @@
 {
     "technical_settings": {
+        "on_hold_email_enabled": "Enable ''on Hold'' Email",
         "terms_and_conditions": "Terms & Conditions",
         "landing_page": "Landing Page",
         "privacy_policy": "Privacy Policy",
