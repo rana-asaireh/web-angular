@@ -1127,7 +1127,9 @@
             "unit.updated_successfully": "تم تحديث الوحدة بنجاح",
             "at_least_one_level_required": "مطلوب مستوى واحد على الأقل",
             "no_hiring_managers": "لا يوجد مدراء تسجيل",
-            "no_approvers": "لا يوجد معتمدين"
+            "no_approvers": "لا يوجد معتمدين",
+            "offer_approvers": "المعتمدين على العرض",
+            "job_vacancy_approvers": "المعتمدين على الشواغر الوظيفية"
         },
         "offer_settings": {
             "only_ar": " فقط لا غير",
@@ -1912,16 +1914,21 @@
             "list_of_variables": "قائمةالمتغيرات",
             "dynamic_document": "مستند ديناميكي"
         },
-        "days": {
-            "one_day": "بعد يوم",
-            "two_days": "بعد يومان",
-            "three_days": "بعد ثلاثة أيام",
-            "four_days": "بعد أربعة أيام",
-            "five_days": "بعد خمسة أيام",
-            "six_days": "بعد ستة أيام",
-            "seven_days": "بعد سبعة أيام",
-            "send_after": "ارسال بعد",
-            "is_delay": "قابل لتاخير",
+        "requisitions": {
+            "job_vacancy": "طلب شاغر وظيفي",
+            "update_msg": "تم تحديث الطلب بنجاح!",
+            "update_approvers": "تحديث المعتمدين"
+        },
+        "days":{
+            "one_day":"بعد يوم",
+            "two_days":"بعد يومان",
+            "three_days":"بعد ثلاثة أيام",
+            "four_days":"بعد أربعة أيام",
+            "five_days":"بعد خمسة أيام",
+            "six_days":"بعد ستة أيام",
+            "seven_days":"بعد سبعة أيام",
+            "send_after":"ارسال بعد",
+            "is_delay":"قابل لتاخير",
             "after": "بعد"
         },
         "delete_value_modal_text": "هل أنت متأكد أنك تريد حذف {{value}}؟",

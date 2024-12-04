@@ -332,6 +332,10 @@
 							[formGroup]="formGroup"
 						></hyr-dynamic-input-painter>
 					</div>
+					<hyr-dynamic-input-painter
+						[inputData]="jobVacancyApproverCycleEnabledInput"
+						[formGroup]="formGroup"
+					></hyr-dynamic-input-painter>
 					<div class="d-flex w-100">
 						<hyr-dynamic-input-painter
 							[formGroup]="formGroup"
@@ -779,6 +783,10 @@
 							[inputData]="enableOnSiteSignature"
 						></hyr-dynamic-input-painter>
 					</div>
+					<hyr-dynamic-input-painter
+						[formGroup]="formGroup"
+						[inputData]="approverCycleForOfferRequisition"
+					></hyr-dynamic-input-painter>
 				</div>
 				<hr />
 				<div class="my-3">
@@ -891,7 +899,12 @@
 						></hyr-button>
 					</div>
 				</div>
-				<hyr-button label="others.submit" (clicked)="formSubmitted()"></hyr-button>
+				<hyr-button
+					label="others.submit"
+					[loading]="isSubmitting"
+					[disabled]="isSubmitting"
+					(clicked)="formSubmitted()"
+				></hyr-button>
 			</form>
 		</ng-template>
 	</hyr-primary-card-wrapper>
