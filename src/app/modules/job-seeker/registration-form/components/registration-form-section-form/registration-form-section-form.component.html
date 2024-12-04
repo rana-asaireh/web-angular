@@ -301,13 +301,10 @@
 				<!-- composite fields groups -->
 
 				<label *ngIf="!field?.config?.hideTopLabel" [ngClass]="showMainTitles ? 'mt-3' : ''">
-					<span> {{ 'fields_list.' + field.label | translate }}</span
-					><span
+					<span> {{ 'fields_list.' + field.label | translate }}</span>
+					<hyr-required-field-indicator
 						*ngIf="canShowRequiredAsterisk(field?.children)"
-						[ngbTooltip]="'validation.is_required' | translate"
-						class="text-danger fs-13"
-						>*</span
-					>
+					></hyr-required-field-indicator>
 				</label>
 				<div
 					[ngClass]="{ 'd-flex flex-wrap gabs': field.is_card }"
