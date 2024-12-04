@@ -1,10 +1,5 @@
 <label class="w-100">
-	<span
-		class="text-danger fs-13"
-		*ngIf="skill?.validation?.isRequired"
-		[ngbTooltip]="'validation.is_required' | translate"
-		>*</span
-	>
+	<hyr-required-field-indicator *ngIf="skill?.validation?.isRequired"></hyr-required-field-indicator>
 </label>
 <div class="form-group" *ngFor="let skillControl of skills.controls; let index = index">
 	<hyr-flat-card-wrapper>

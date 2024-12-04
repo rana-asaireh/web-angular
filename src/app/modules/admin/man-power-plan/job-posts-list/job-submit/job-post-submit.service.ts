@@ -26,6 +26,7 @@ import { NominatedCandidate } from '@shared/models/nominated-candidate.model';
 import { SelectedInviewsData } from '@shared/models/inviews.model';
 import { ALL_OPTIONS_ID } from '@shared/constants/general';
 import { ExtraField } from '@shared/models/extra-field.model';
+import { FinalApprovers } from '@shared/models/offer-requisition.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -257,6 +258,11 @@ export class JobPostSubmitService {
 				basic_details: basicDetails,
 				hidden_fields: hiddenFields,
 				translations: objectWithoutNullableDataV2(translations),
+				job_vacancy_approvers: formData.job_vacancy_approvers?.map(({ approvers }: FinalApprovers) => {
+					return {
+						admins: approvers,
+					};
+				}),
 			};
 		}
 		const extraDetails = {
@@ -354,6 +360,11 @@ export class JobPostSubmitService {
 				selectedInviewsData && { inviews_job: this.generateInviewsJobsData(formData, selectedInviewsData) }),
 			job_extra_fields: jobExtraFields?.length ? jobExtraFields : undefined,
 			translations: objectWithoutNullableDataV2(translations),
+			job_vacancy_approvers: formData.job_vacancy_approvers?.map(({ approvers }: FinalApprovers) => {
+				return {
+					admins: approvers,
+				};
+			}),
 		} as JobPost;
 	}
 
