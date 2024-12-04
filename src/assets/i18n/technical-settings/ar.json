@@ -133,7 +133,7 @@
         "date_of_birth": "تاريخ_الميلاد",
         "marital_status": "الحالة_الزوجبة",
         "microsoft_teams": {
-            "title": "مايكروسوفت تيمز",
+            "title_v1": "مايكروسوفت تيمز",
             "enabled": "فعال",
             "api_link": "لنك الAPI",
             "api_link_v1": "رابط واجهة برمجة التطبيقات",

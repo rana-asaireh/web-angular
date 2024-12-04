@@ -134,7 +134,7 @@
         "date_of_birth": "date_of_birth",
         "marital_status": "marital_status",
         "microsoft_teams": {
-            "title": "Microsoft Teams",
+            "title_v1": "Microsoft Teams",
             "enabled": "Enabled",
             "api_link_v1": "MSTeams API Link",
             "client_id": "MSTeams Client Id",
