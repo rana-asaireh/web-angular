@@ -1728,6 +1728,7 @@ export class SettingsFormComponent implements OnInit {
 				approver_cycle_for_offer_requisition,
 				automatic_parsing_cv_enabled,
 				on_hold_email_enabled,
+				show_national_security_id,
 			} = websiteSettings;
 			let formValue: any = {};
 			this.isMultiEmployerEnable = {
@@ -1922,7 +1923,6 @@ export class SettingsFormComponent implements OnInit {
 			formValue.edit_job_on_publish = edit_job_on_publish;
 			formValue.notify_candidate_once_moved = notify_candidate_once_moved;
 			formValue.multi_employer_enabled = !!multi_employer_enabled;
-
 			formValue.enable_contract_type = enable_contract_type;
 			formValue.hide_comment_section_in_evaluation_form = hide_comment_section_in_evaluation_form;
 			formValue.notify_candidate = notify_candidate;
@@ -1980,6 +1980,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.disable_skills_validation = disable_skills_validation;
 			formValue.job_vacancy_approver_cycle_enabled = job_vacancy_approver_cycle_enabled;
 			formValue.automatic_parsing_cv_enabled = automatic_parsing_cv_enabled;
+			formValue.show_national_security_id = show_national_security_id;
 
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
@@ -2299,6 +2300,11 @@ export class SettingsFormComponent implements OnInit {
 				company_name_en,
 				delegation_feature,
 				numberOfPasswords,
+				on_hold_email_enabled,
+				disable_skills_validation,
+				job_vacancy_approver_cycle_enabled,
+				prevent_adding_job_without_recruiter,
+				approver_cycle_for_offer_requisition,
 			} = this.formGroup.value;
 
 			const {
@@ -2523,6 +2529,11 @@ export class SettingsFormComponent implements OnInit {
 					[LANGUAGE.EN.toUpperCase()]: { company_name: company_name_en },
 				},
 				delegation_feature,
+				on_hold_email_enabled,
+				disable_skills_validation,
+				job_vacancy_approver_cycle_enabled,
+				prevent_adding_job_without_recruiter,
+				approver_cycle_for_offer_requisition,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(
 				() => {
