@@ -1980,7 +1980,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.disable_skills_validation = disable_skills_validation;
 			formValue.job_vacancy_approver_cycle_enabled = job_vacancy_approver_cycle_enabled;
 			formValue.automatic_parsing_cv_enabled = automatic_parsing_cv_enabled;
-			formValue.show_national_security_id = show_national_security_id;
+			formValue.show_national_security_id = !show_national_security_id;
 
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
@@ -2305,6 +2305,7 @@ export class SettingsFormComponent implements OnInit {
 				job_vacancy_approver_cycle_enabled,
 				prevent_adding_job_without_recruiter,
 				approver_cycle_for_offer_requisition,
+				automatic_parsing_cv_enabled,
 			} = this.formGroup.value;
 
 			const {
@@ -2534,6 +2535,7 @@ export class SettingsFormComponent implements OnInit {
 				job_vacancy_approver_cycle_enabled,
 				prevent_adding_job_without_recruiter,
 				approver_cycle_for_offer_requisition,
+				automatic_parsing_cv_enabled,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(
 				() => {
