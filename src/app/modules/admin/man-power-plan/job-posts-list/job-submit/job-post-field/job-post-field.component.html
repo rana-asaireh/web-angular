@@ -43,13 +43,8 @@
 				[for]="inputSchemas[0].key"
 				[ngClass]="{ 'mb-3': field?.key === 'joining_date' && formGroup.getRawValue().immediately }"
 			>
-				{{ 'man_power_plan.' + field.groupLabel | translate
-				}}<span
-					*ngIf="field?.validation?.required"
-					[ngbTooltip]="'validation.is_required' | translate"
-					class="text-danger fs-13"
-					>*</span
-				>
+				{{ 'man_power_plan.' + field.groupLabel | translate }}
+				<hyr-required-field-indicator *ngIf="field?.validation?.required"></hyr-required-field-indicator>
 			</label>
 		</div>
 		<div

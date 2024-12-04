@@ -217,12 +217,9 @@
 				[editorData]="(jobDescriptionField && jobDescriptionField.value) || ''"
 				(changed)="valueChanged($event, jobDescriptionField)"
 			></hyr-editor>
-			<span
+			<hyr-required-field-indicator
 				*ngIf="jobDescriptionField?.touched && jobDescriptionField?.errors?.required"
-				class="text-danger fs-13"
-			>
-				*{{ 'validation.is_required' | translate }}</span
-			>
+			></hyr-required-field-indicator>
 		</ng-template>
 	</hyr-primary-card-wrapper>
 
@@ -235,12 +232,9 @@
 				[editorData]="(jobRequirementsField && jobRequirementsField.value) || ''"
 				(changed)="valueChanged($event, jobRequirementsField)"
 			></hyr-editor>
-			<span
+			<hyr-required-field-indicator
 				*ngIf="jobRequirementsField?.touched && jobRequirementsField?.errors?.required"
-				class="text-danger fs-13"
-			>
-				*{{ 'validation.is_required' | translate }}</span
-			>
+			></hyr-required-field-indicator>
 		</ng-template>
 	</hyr-primary-card-wrapper>
 

@@ -105,8 +105,8 @@
 			<div class="col-12 px-2 pt-3 pb-4">
 				<div class="d-flex flex-column">
 					<label class="mt-2 font-weight-bolder text-capitalize"
-						>{{ 'settings.stages_builder.in_charge' | translate
-						}}<span class="text-danger fs-13" [ngbTooltip]="'validation.is_required' | translate">*</span>
+						>{{ 'settings.stages_builder.in_charge' | translate }}
+						<hyr-required-field-indicator></hyr-required-field-indicator>
 					</label>
 					<div
 						class="d-flex flex-column gap-2 text-capitalize"
@@ -307,13 +307,8 @@
 			<div class="border-bottom p-4 row">
 				<div>
 					<label class="font-weight-bolder">
-						{{ 'settings.stages_builder.can_approve' | translate
-						}}<span
-							*ngIf="isCanApproveRequired()"
-							class="text-danger fs-13"
-							[ngbTooltip]="'validation.is_required' | translate"
-							>*</span
-						>
+						{{ 'settings.stages_builder.can_approve' | translate }}
+						<hyr-required-field-indicator *ngIf="isCanApproveRequired()"></hyr-required-field-indicator>
 					</label>
 					<div class="d-flex align-items-center">
 						<span> {{ 'settings.stages_builder.static_approvers' | translate }} </span>

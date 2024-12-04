@@ -390,3 +390,5 @@ export enum BULK_SHORTLIST_PAGES_TYPE {
 	JOB_APPLICATIONS = 'job_applications',
 	SUGGESTED_CANDIDATES = 'suggested_candidates',
 }
+
+export type UploadCandidateCVForJobResponse = { jobseeker: string; job_application: string };

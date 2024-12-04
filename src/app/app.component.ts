@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, HostListener, OnInit } from '@angular/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -10,6 +10,7 @@ import { InactivityService } from '@shared/services/inactivity.service';
 import { apiPaths } from '@shared/api-paths';
 import { DictionaryLanguagesService } from './modules/technical-settings/system-languages/dictionary-languages.service';
 import { BackButtonService } from '@shared/components/back/back.service';
+import { BrowsingService } from '@shared/services/browsing.service';
 
 @Component({
 	selector: 'hyr-root',
@@ -18,7 +19,6 @@ import { BackButtonService } from '@shared/components/back/back.service';
 })
 export class AppComponent implements OnInit {
 	websiteSettings!: WebsiteSettings;
-
 	constructor(
 		public currentUserService: CurrentUserService,
 		private websiteSettingsService: WebsiteSettingsService,
@@ -30,6 +30,7 @@ export class AppComponent implements OnInit {
 		private dictionaryLanguagesService: DictionaryLanguagesService,
 		private router: Router,
 		private backButtonService: BackButtonService,
+		private browsingService: BrowsingService,
 	) {}
 
 	ngOnInit(): void {
@@ -39,6 +40,14 @@ export class AppComponent implements OnInit {
 		this.loadToolTipConfig();
 		this.loadSystemLanguages();
 		this.backButtonService.generatePreviousUrl();
+	}
+
+	// to handle when the user click on reload, close tab, close browser
+	@HostListener('window:beforeunload', ['$event'])
+	checkUnsavedChangesOnUnload($event: { returnValue: boolean }): void {
+		if (this.browsingService.getHasUnsavedChanges()) {
+			$event.returnValue = true;
+		}
 	}
 
 	readLanguageFromUrl(): void {
