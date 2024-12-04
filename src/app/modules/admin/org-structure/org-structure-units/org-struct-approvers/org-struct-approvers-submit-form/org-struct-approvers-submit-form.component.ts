@@ -60,18 +60,12 @@ export class OrgUnitExtraApproversFormComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.approverLevelsCounter.value = this.currentFinalApprovers.length || 1;
+		this.approverLevelsCounter.value = this.currentFinalApprovers?.length;
 		let adminDropdownControls: FormGroup[] = [];
 		if (this.currentFinalApprovers?.length) {
 			adminDropdownControls = this.currentFinalApprovers.map(() => {
 				return this.fb.group({ admins: this.inputsGenerator.generateFormControl(this.adminsDropdown) });
 			});
-		} else {
-			adminDropdownControls = [
-				this.fb.group({
-					admins: this.inputsGenerator.generateFormControl(this.adminsDropdown),
-				}),
-			];
 		}
 		this.formGroup = this.fb.group({
 			approverLevelsCounter: this.inputsGenerator.generateFormControl(this.approverLevelsCounter),
