@@ -6,4 +6,5 @@
     window["env"]["onPrem"] = "${ONPREM}";
     window["env"]["googleTagManagerId"] = "${googleTagManagerId}";
     window["env"]["cloudFlareRecaptchaSiteKey"] = "${cloudFlareRecaptchaSiteKey}";
+    window["env"]["googleMapsApiKey"] = "${googleMapsApiKey}";
   })(this);

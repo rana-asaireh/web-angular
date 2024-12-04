@@ -1,5 +1,5 @@
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { FormControl, FormGroup } from '@angular/forms';
 import { TranslateService } from '@ngx-translate/core';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
@@ -43,6 +43,8 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { RenewModalComponent } from './renew-modal/renew-modal.component';
 import spacetime from 'spacetime';
 import { ModalComponent } from '@shared/components/modal/modal.component';
+import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
+import { JOB_VISABILITY } from '@shared/constants/jobs';
 @Component({
 	selector: 'hyr-settings-form',
 	templateUrl: './settings-form.component.html',
@@ -62,6 +64,7 @@ export class SettingsFormComponent implements OnInit {
 	};
 	websiteSettings: any = {};
 	isMeetingFormValid = true;
+	evaluationFormScoreNumber = '0';
 	phoneDefaultCountry = new Dropdown({
 		key: 'phone_default_country',
 		value: '',
@@ -608,6 +611,16 @@ export class SettingsFormComponent implements OnInit {
 			multiple: true,
 		},
 	};
+	fakeEmailsRestriction: DynamicInput = {
+		key: 'fake_emails_restriction',
+		label: 'technical_settings.fake_emails_restriction',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		config: {
+			classes: 'mb-2',
+			addTag: true,
+			multiple: true,
+		},
+	};
 	internalDatabase: DynamicInput = {
 		key: 'internal_database',
 		label: 'technical_settings.internal_database',
@@ -668,7 +681,7 @@ export class SettingsFormComponent implements OnInit {
 
 	allowMoveToPreviousStage: DynamicInput = {
 		key: 'allow_move_to_previous_stage',
-		label: 'technical_settings.allow_move_to_previous_stage',
+		label: 'technical_settings.allow_move_to_previous_stage_v1',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {
 			labelClasses: 'font-weight-bold mx-1',
@@ -809,19 +822,13 @@ export class SettingsFormComponent implements OnInit {
 		key: 'evaluation_form_score',
 		label: 'technical_settings.evaluation_form_score',
 		placeholder: 'technical_settings.evaluation_form_score',
-		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-		options: [
-			{
-				_id: '5',
-				option: '5',
-			},
-			{
-				_id: '100',
-				option: '100',
-			},
-		],
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 		validations: {
 			exists: true,
+			isFloat: true,
+			isInteger: true,
+			min: 1,
+			max: 100,
 		},
 	};
 
@@ -1015,7 +1022,7 @@ export class SettingsFormComponent implements OnInit {
 	};
 	enableFivePointsEvaluationQuestionFields: DynamicInput = {
 		key: 'enable_line_score_evaluation_form',
-		label: 'technical_settings.line_score_from_5_points',
+		label: '',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {
 			labelClasses: 'font-weight-bold mx-1',
@@ -1194,7 +1201,7 @@ export class SettingsFormComponent implements OnInit {
 	};
 	outlookProviderUrl: DynamicInput = {
 		key: 'outlook_provider_url',
-		label: 'technical_settings.outlook_provider_url',
+		label: 'technical_settings.outlook_provider_url_v2',
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 	};
 
@@ -1251,9 +1258,32 @@ export class SettingsFormComponent implements OnInit {
 		},
 	};
 
+	delegationFeature: DynamicInput = {
+		key: 'delegation_feature',
+		label: 'technical_settings.delegation_feature',
+		value: false,
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+
 	registrationFormCategoriesInput: DynamicInput = {
 		key: 'registration_form_categories_enabled',
 		label: 'technical_settings.registration_form_categories_enabled',
+		value: false,
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+	restrictJobPostVisibilityByRegistrationForm: DynamicInput = {
+		key: 'restrict_job_post_visibility_by_registration_form',
+		label: 'technical_settings.restrict_job_post_visibility_by_registration_form',
 		value: false,
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {
@@ -1267,6 +1297,29 @@ export class SettingsFormComponent implements OnInit {
 		key: 'maximum_cv_upload_size',
 		label: 'technical_settings.maximum_cv_upload_size',
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+	};
+
+	visibleToJobseekerField: DynamicInput = {
+		key: 'job_post_visibility',
+		label: 'technical_settings.visible_To_Job_Seekers',
+		options: [
+			{
+				_id: '1',
+				option: JOB_VISABILITY.YES,
+				label: 'job_seeker.yes',
+			},
+			{
+				_id: '2',
+				option: JOB_VISABILITY.NO,
+				label: 'job_seeker.no',
+			},
+			{
+				_id: '3',
+				option: JOB_VISABILITY.NEITHER,
+				label: 'dashboard.not_specified',
+			},
+		],
+		type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
 	};
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
@@ -1420,6 +1473,50 @@ export class SettingsFormComponent implements OnInit {
 			switchSize: 'sm',
 		},
 	};
+	EnableInternalJobPublishNotification: DynamicInput = {
+		key: 'enable_internal_job_publish_notification',
+		label: 'technical_settings.enable_internal_job_publish_notification',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+	preventAgenciesFromAddingExistingCandidates: DynamicInput = {
+		key: 'prevent_agencies_from_adding_existing_candidates',
+		label: 'technical_settings.prevent_agencies_from_adding_existing_candidates',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+	hideResidencyId: DynamicInput = {
+		key: 'show_residency_id',
+		label: 'technical_settings.hide_residency_id',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+	hideNationalSecurityId: DynamicInput = {
+		key: 'show_national_security_id',
+		label: 'technical_settings.hide_national_security_id',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
 
 	getWebsiteSettings(): void {
 		this.websiteSettingsService.loadWebsiteSettings().subscribe(websiteSettings => {
@@ -1528,6 +1625,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.msteams_enabled = !!websiteSettings.msteams_settings?.enabled;
 			formValue.msteams_api_link = websiteSettings.msteams_settings?.required_fields?.api_link;
 			formValue.msteams_client_id = websiteSettings.msteams_settings?.required_fields?.client_id;
+			formValue.msteams_authority = websiteSettings.msteams_settings?.required_fields?.authority;
 			formValue.zoom_enabled = !!websiteSettings.zoom_settings?.enabled;
 			formValue.zoom_api_link = websiteSettings.zoom_settings?.required_fields?.api_link;
 			formValue.zoom_client_id = websiteSettings.zoom_settings?.required_fields?.client_id;
@@ -1538,6 +1636,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.default_currency = websiteSettings.default_currency_obj?._id;
 			formValue.company_domain = websiteSettings?.company_domain || [];
 			formValue.user_domain_restriction = websiteSettings?.user_domain_restriction || [];
+			formValue.fake_emails_restriction = websiteSettings?.fake_emails_restriction || [];
 			formValue.filter_by_org = websiteSettings.filter_by_org;
 			formValue.template_job_code_immutable = websiteSettings.template_job_code_immutable;
 			formValue.can_assign_recruiter = websiteSettings.can_assign_recruiter;
@@ -1585,6 +1684,11 @@ export class SettingsFormComponent implements OnInit {
 			formValue.enable_salary_percentage_calculation = websiteSettings.enable_salary_percentage_calculation;
 			formValue.enable_onsite_offer_invitation = websiteSettings.enable_onsite_offer_invitation;
 			formValue.switch_to_cloudflare_recaptcha = websiteSettings.switch_to_cloudflare_recaptcha;
+			formValue.enable_internal_job_publish_notification =
+				websiteSettings.enable_internal_job_publish_notification;
+			formValue.prevent_agencies_from_adding_existing_candidates =
+				websiteSettings.prevent_agencies_from_adding_existing_candidates;
+			formValue.show_residency_id = !websiteSettings.show_residency_id;
 			formValue.show_job_suggestions = websiteSettings.show_job_suggestions;
 			formValue.evaluation_form_score = websiteSettings.evaluation_form_score;
 			formValue.company_name_en = websiteSettings.translations[LANGUAGE.EN.toUpperCase()].company_name;
@@ -1653,11 +1757,15 @@ export class SettingsFormComponent implements OnInit {
 			formValue.hide_jobs_status_from_candidate_side = websiteSettings.hide_jobs_status_from_candidate_side;
 			formValue.hide_job_request_action = websiteSettings.hide_job_request_action;
 			formValue.registration_form_categories_enabled = websiteSettings.registration_form_categories_enabled;
+			formValue.restrict_job_post_visibility_by_registration_form =
+				websiteSettings.restrict_job_post_visibility_by_registration_form;
 			formValue.webex_enabled = !!websiteSettings.webex_settings?.enabled;
 			formValue.webex_api_link = websiteSettings.webex_settings?.required_fields?.api_link;
 			formValue.webex_client_id = websiteSettings.webex_settings?.required_fields?.client_id;
 			formValue.webex_client_secret = websiteSettings.webex_settings?.required_fields?.client_secret;
 			formValue.webex_scope = websiteSettings.webex_settings?.required_fields?.scope;
+			formValue.job_post_visibility = websiteSettings?.job_post_visibility;
+			formValue.delegation_feature = websiteSettings.delegation_feature;
 
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
@@ -1679,11 +1787,21 @@ export class SettingsFormComponent implements OnInit {
 					};
 				}),
 			};
+			this.fakeEmailsRestriction = {
+				...this.fakeEmailsRestriction,
+				options: websiteSettings?.fake_emails_restriction?.map(domain => {
+					return {
+						_id: domain,
+						option: domain,
+					};
+				}),
+			};
 			if (formValue.job_post_country_of_residence) {
 				this.selectedCountryId = formValue.job_post_country_of_residence;
 				this.getCitiesList();
 			}
 			this.showEnableLineScoreEvaluationForm = formValue.evaluation_form_score !== DEFAULT_EVALUATION_FORM_SCORE;
+			this.evaluationFormScoreNumber = formValue.evaluation_form_score;
 			this.loadTimeZones();
 			this.setupFormInputsOptions(websiteSettings);
 
@@ -1882,6 +2000,7 @@ export class SettingsFormComponent implements OnInit {
 				msteams_enabled: this.formGroup.value.msteams_enabled,
 				msteams_api_link: this.formGroup.getRawValue().msteams_api_link,
 				msteams_client_id: this.formGroup.getRawValue().msteams_client_id,
+				msteams_authority: this.formGroup.getRawValue().msteams_authority,
 				zoom_enabled: this.formGroup.value.zoom_enabled,
 				zoom_api_link: this.formGroup.getRawValue().zoom_api_link,
 				zoom_client_id: this.formGroup.getRawValue().zoom_client_id,
@@ -1909,6 +2028,14 @@ export class SettingsFormComponent implements OnInit {
 				user_domain_restriction: this.formGroup
 					.getRawValue()
 					.user_domain_restriction?.map((domain: string | { label: string }) => {
+						if (typeof domain === 'string') {
+							return domain;
+						}
+						return domain.label;
+					}),
+				fake_emails_restriction: this.formGroup
+					.getRawValue()
+					.fake_emails_restriction?.map((domain: string | { label: string }) => {
 						if (typeof domain === 'string') {
 							return domain;
 						}
@@ -1954,6 +2081,13 @@ export class SettingsFormComponent implements OnInit {
 				hiring_manager_suggesting_job: !!this.formGroup.value.hiring_manager_suggesting_job,
 				enable_salary_percentage_calculation: !!this.formGroup.value.enable_salary_percentage_calculation,
 				switch_to_cloudflare_recaptcha: !!this.formGroup.value.switch_to_cloudflare_recaptcha,
+				enable_internal_job_publish_notification: !!this.formGroup.value
+					.enable_internal_job_publish_notification,
+				prevent_agencies_from_adding_existing_candidates: !!this.formGroup.value
+					.prevent_agencies_from_adding_existing_candidates,
+				show_national_security_id: !this.formGroup.value.show_national_security_id,
+				show_residency_id: !this.formGroup.value.show_residency_id,
+				enable_onsite_offer_invitation: !!this.formGroup.value.enable_onsite_offer_invitation,
 				evaluation_form_score: this.formGroup.value.evaluation_form_score + '',
 				hide_jobs_from_candidate_side: !!this.formGroup.value.hide_jobs_from_candidate_side,
 				company_website: this.formGroup.value.company_website,
@@ -1975,6 +2109,7 @@ export class SettingsFormComponent implements OnInit {
 				comment_on_request_job: this.formGroup.value.comment_on_request_job,
 				must_view_profile_before_action: this.formGroup.value.must_view_profile_before_action,
 				matching_score_enabled: this.formGroup.value.matching_score_enabled,
+				job_post_visibility: this.formGroup.value.job_post_visibility,
 				connect_org_structure_with_job_template: this.formGroup.value.connect_org_structure_with_job_template,
 				apply_new_agency_work_flow: this.formGroup.value.apply_new_agency_work_flow,
 				show_last_org_unit_only_interview_easy_approval: this.formGroup.value
@@ -2021,6 +2156,8 @@ export class SettingsFormComponent implements OnInit {
 					.enable_automatic_years_of_experience_calculation,
 				hide_jobs_status_from_candidate_side: this.formGroup.value.hide_jobs_status_from_candidate_side,
 				hide_job_request_action: this.formGroup.value.hide_job_request_action,
+				restrict_job_post_visibility_by_registration_form: this.formGroup.value
+					.restrict_job_post_visibility_by_registration_form,
 				registration_form_categories_enabled: this.formGroup.value.registration_form_categories_enabled,
 				webex_enabled: this.formGroup.value.webex_enabled,
 				webex_api_link: this.formGroup.value.webex_api_link,
@@ -2031,6 +2168,7 @@ export class SettingsFormComponent implements OnInit {
 					[LANGUAGE.AR.toUpperCase()]: { company_name: this.formGroup.value.company_name_ar },
 					[LANGUAGE.EN.toUpperCase()]: { company_name: this.formGroup.value.company_name_en },
 				},
+				delegation_feature: this.formGroup.value.delegation_feature,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(() => {
 				// in order to update observable
@@ -2193,8 +2331,10 @@ export class SettingsFormComponent implements OnInit {
 		this.isMeetingFormValid = $event.valid;
 	}
 
-	evaluationFormScoreUpdated(event: { event: { id: string; input: Dropdown }; input: DynamicInput }): void {
-		this.showEnableLineScoreEvaluationForm = event?.event.id !== DEFAULT_EVALUATION_FORM_SCORE + '';
+	evaluationFormScoreUpdated(event: { event: { control: FormControl; input: TextBox }; input: DynamicInput }): void {
+		this.evaluationFormScoreNumber = event?.event?.control?.value;
+
+		this.showEnableLineScoreEvaluationForm = this.evaluationFormScoreNumber !== DEFAULT_EVALUATION_FORM_SCORE + '';
 	}
 
 	multiFactorAuthenticationEmailUpdated(): void {
@@ -2292,5 +2432,10 @@ export class SettingsFormComponent implements OnInit {
 		const hideJobRequestActionControl = this.formGroup.controls?.[this.hideJobRequestAction.key];
 		hiringManagerSuggestedJobValue ? hideJobRequestActionControl.enable() : hideJobRequestActionControl.disable();
 		hideJobRequestActionControl.patchValue(false);
+	}
+
+	changeEnableLineScoreValue(): void {
+		const formControl = this.formGroup.controls?.[this.enableFivePointsEvaluationQuestionFields.key];
+		formControl.patchValue(!!!formControl.value);
 	}
 }

@@ -1,13 +1,4 @@
-import {
-	ChangeDetectorRef,
-	Component,
-	EventEmitter,
-	Input,
-	OnChanges,
-	OnInit,
-	Output,
-	SimpleChanges,
-} from '@angular/core';
+import { ChangeDetectorRef, Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
@@ -23,7 +14,7 @@ import { Checkbox } from '@shared/components/form-inputs/components/checkbox/che
 	templateUrl: './criteria-form.component.html',
 	styleUrls: ['./criteria-form.component.scss'],
 })
-export class CriteriaFormComponent implements OnInit, OnChanges {
+export class CriteriaFormComponent implements OnChanges {
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Input() criteriaFormItem = { _id: '', name: '', display_name: '' };
 	@Input() formGroup: FormGroup = new FormGroup({});
@@ -60,7 +51,7 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
 	criteriaName: InputBase<string> = new TextArea({
 		key: 'name',
 		label: 'settings.evaluation_form.criteria_name',
-		placeholder: 'others.enter',
+		placeholder: 'others.enter_v2',
 		validation: {
 			required: true,
 		},
@@ -110,8 +101,6 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
 		private changeDetectRef: ChangeDetectorRef,
 	) {}
 
-	ngOnInit(): void {}
-
 	ngOnChanges(changes: SimpleChanges): void {
 		this.formGroup.addControl('criteriaForms', new FormGroup({}));
 		if (changes.evaluationFormScore && changes.evaluationFormScore?.currentValue !== undefined) {
@@ -129,7 +118,7 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
 		this.totalCriteriaWeight = new TextBox({
 			key: 'totalCriteriaWeight',
 			label: 'settings.evaluation_form.total_weight',
-			placeholder: 'others.enter',
+			placeholder: 'others.enter_v2',
 			type: 'number',
 			validation: {
 				required: true,
@@ -141,7 +130,7 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
 		this.criteriaWeight = new TextBox({
 			key: 'weight',
 			label: 'settings.evaluation_form.weight',
-			placeholder: 'others.enter',
+			placeholder: 'others.enter_v2',
 			type: 'number',
 			validation: {
 				required: true,

@@ -2,7 +2,7 @@ import { Component, OnDestroy, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { Applicant, Applicants, SelectionAction } from '@shared/models/applicant';
+import { Applicant, Applicants, BULK_SHORTLIST_PAGES_TYPE, SelectionAction } from '@shared/models/applicant';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -17,7 +17,7 @@ import { getInterviewPayloadSlots } from '@shared/utilities/interview-utils';
 import { dateToTimeZoneUTC } from '@shared/utilities/dates';
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
-import { APPLICANT_ACTIONS_KEYS, FIXED_ROLES } from '@shared/constants/roles';
+import { ADMIN_ROLES, APPLICANT_ACTIONS_KEYS, FIXED_ROLES } from '@shared/constants/roles';
 import { BULK_FEEDBACK_SELECTION_CRITERIA, JOB_POST_GENERAL } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES, DEFAULT_LIST_LIMIT } from '@shared/constants/inputs';
 import {
@@ -73,6 +73,7 @@ export class StagesV2Component implements OnInit, OnDestroy {
 	jobDetails!: JobPost;
 	jobRecruiters: Admin[] = [];
 	formGroup: FormGroup = new FormGroup({});
+	canApplyCandidateToJob = false;
 	defaultStage = {
 		_id: '',
 		name: APPLICATION_STAGES.APPLICATION,
@@ -110,7 +111,7 @@ export class StagesV2Component implements OnInit, OnDestroy {
 	searchQuery: {
 		page?: number;
 		job_post?: string;
-		stage?: string;
+		stages?: string;
 		questionnaires_filters?: string;
 		limit?: number;
 		page_load?: boolean;
@@ -123,7 +124,6 @@ export class StagesV2Component implements OnInit, OnDestroy {
 	isLoading = false;
 	selectedAll = false;
 	interviewStage = false;
-	selectionActions: SelectionAction[] = [];
 	selectionBarInfo: { stage_id?: string; job_post?: string } = {};
 	searchData!: ElasticResponse;
 	selectedStageInUrl = '';
@@ -137,6 +137,8 @@ export class StagesV2Component implements OnInit, OnDestroy {
 	searchInputValue = '';
 	socketSubscription!: Subscription;
 	isShowQuestionnairesFilters = false;
+
+	selectionActions: SelectionAction[] = [];
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -172,6 +174,19 @@ export class StagesV2Component implements OnInit, OnDestroy {
 		this.initializeUpdateJobDetailsListener();
 		this.lang = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		this.canApplyCandidateToJob = this.websiteSettings.can_apply_candidate_to_job;
+		this.selectionActions = [this.generateBulkCandidateInvitationButton()];
+	}
+
+	generateBulkCandidateInvitationButton(): SelectionAction {
+		return {
+			key: BULK_ACTIONS.JOB_INVITE_CANDIDATES,
+			label: this.canApplyCandidateToJob
+				? 'talent_acquisition.bulk_shortlist'
+				: 'talent_acquisition.send_invite_to_selected',
+			roles: [FIXED_ROLES.recruiter.key],
+			permissions: [ADMIN_ROLES.JOB_APPLICATION_APPLY_APPLICANT],
+		};
 	}
 
 	getJobDetails(jobId: string): void {
@@ -254,7 +269,7 @@ export class StagesV2Component implements OnInit, OnDestroy {
 		this.stageUpdated = true;
 		this.selectedApplicantsIds = [];
 		this.selectedApplicantsIdsForBulkInterview = [];
-		this.selectionActions = [];
+		this.selectionActions = [this.generateBulkCandidateInvitationButton()];
 		this.activeStage = stage;
 		this.selectionBarInfo = { stage_id: stage._id, job_post: this.jobId };
 
@@ -289,7 +304,7 @@ export class StagesV2Component implements OnInit, OnDestroy {
 		if (stage._id) {
 			this.searchQuery = {
 				...this.searchQuery,
-				stage: stage._id,
+				stages: stage._id,
 				...(isNotNullable(stage?.actions?.[0]?.name) &&
 					[STAGE_ACTIONS.INTERVIEW, STAGE_ACTIONS.OFFER_CYCLE, STAGE_ACTIONS.PROFILE_APPROVAL].includes(
 						stage?.actions?.[0]?.name || '',
@@ -535,18 +550,34 @@ export class StagesV2Component implements OnInit, OnDestroy {
 	selectionActionSubmit(event: { action: string; data: any }): void {
 		const numberOfInterviewees = this.numberOfApplicationWithActiveInterview(this.selectedApplicantsIds);
 		const allowedSelectedIds = this.selectedApplicantsIds.length - numberOfInterviewees;
-		if (event.action === BULK_ACTIONS.INTERVIEW) {
-			if (!allowedSelectedIds) {
-				this.toastService.show('talent_acquisition.cant_bulk_interview_msg', {
-					classname: 'bg-danger text-light',
-				});
-				return;
-			}
-			this.openBulkInterview(allowedSelectedIds);
+		switch (event.action) {
+			case BULK_ACTIONS.INTERVIEW:
+				this.openBulkInterview(allowedSelectedIds);
+				break;
+			case BULK_ACTIONS.JOB_INVITE_CANDIDATES:
+				this.openBulkInviteCandidates();
+				break;
 		}
 	}
 
+	openBulkInviteCandidates(): void {
+		this.talentAcquisitionService.openBulkInviteCandidates({
+			currentJobId: this.jobId,
+			canApplyCandidatesToJob: this.canApplyCandidateToJob,
+			selectedApplicantsIds: this.selectedApplicantsIds?.map(id => id.replace('EX-', '')),
+			allPagesSelected: this.selectedAll,
+			search_query: this.searchQuery,
+			type: BULK_SHORTLIST_PAGES_TYPE.JOB_APPLICATIONS,
+		});
+	}
+
 	openBulkInterview(allowedSelectedIds: number): void {
+		if (!allowedSelectedIds) {
+			this.toastService.show('talent_acquisition.cant_bulk_interview_msg', {
+				classname: 'bg-danger text-light',
+			});
+			return;
+		}
 		const modalReference = this.modalService.open(InterviewActionComponent, {
 			centered: true,
 			size: 'lg',

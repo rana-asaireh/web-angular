@@ -7,5 +7,4 @@ import { Component } from '@angular/core';
 })
 export class AuthLayoutComponent {
 	copyRightDate: number = new Date().getFullYear();
-	constructor() {}
 }

@@ -8,6 +8,8 @@ import { JobPostGETModel } from '@shared/models/job-post.model';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
+import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+import { ModalService } from '@shared/components/modal/modal.service';
 
 @Component({
 	selector: 'hyr-apply-to-job-modal',
@@ -17,6 +19,7 @@ import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pip
 export class ApplyToJobModalComponent implements OnInit {
 	@Input() currentJobPost?: string;
 	@Input() userId? = '';
+	@Input() isBulkAction = false;
 	@Input() isLoading = false;
 	@Output() appliedToJob = new EventEmitter<any>();
 	@Output() closeModal = new EventEmitter<any>();
@@ -43,10 +46,13 @@ export class ApplyToJobModalComponent implements OnInit {
 		private candidateSearchService: CandidateSearchService,
 		private translateService: TranslateService,
 		private getFieldTranslation: getFieldTranslationPipe,
+		private ngbModalService: NgbActiveModal,
+		private modalService: ModalService,
 	) {}
 
 	ngOnInit(): void {
 		this.formGroup.addControl('jobsList', this.inputsGenerator.generateFormControl(this.jobsList));
+
 		this.getJobsList();
 	}
 
@@ -68,7 +74,22 @@ export class ApplyToJobModalComponent implements OnInit {
 
 	applyToJob(): void {
 		// emit id of selected job
-		this.appliedToJob.emit(this.formGroup.value?.jobsList);
+		this.formGroup.markAllAsTouched();
+		if (this.formGroup.valid) {
+			const jobListValue = this.formGroup.value?.jobsList;
+			this.isBulkAction
+				? this.openBulkConfirmationModal({ jobId: jobListValue })
+				: this.appliedToJob.emit(jobListValue);
+		}
+	}
+
+	openBulkConfirmationModal({ jobId }: { jobId: string }): void {
+		this.modalService
+			.openConfirmationModal({ body: 'candidate_search.are_you_sure_bulk_shortlist_candidate' })
+			.result.then(() => {
+				this.ngbModalService.close(jobId);
+			})
+			.catch();
 	}
 
 	formatDropdownItemLabel(job: JobPostGETModel): string {

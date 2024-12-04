@@ -90,6 +90,12 @@
 									{{ application?.jobseeker?.job_seeker_sequential_id }}
 								</span>
 							</span>
+
+							<span class="mb-1 text-color">
+								{{ 'talent_acquisition.application_id' | translate }}:
+								<span class="text-primary">#{{ application?.application_reference_id }} </span>
+							</span>
+
 							<span
 								[ngbTooltip]="application?.jobseeker?.full_name"
 								class="font-weight-bold mb-1 text-truncate-md-one-line tooltip-md-none"
@@ -105,16 +111,14 @@
 								{{
 							application?.jobseeker?.current_city_of_residence?.translations?.[lang]?.job_post ||
 						application?.jobseeker?.current_city_of_residence?.job_post
-								}}
-								<span
+
+								}}<span
 									*ngIf="
 										application?.jobseeker?.current_country_of_residence &&
 										application?.jobseeker?.current_city_of_residence
 									"
-								>
-									{{ 'others.comma_v3' | translate }}</span
-								>
-								{{ application?.jobseeker?.current_country_of_residence?.translations?.[lang]?.job_post
+									>{{ 'others.comma_v4' | translate }}</span
+								>{{ application?.jobseeker?.current_country_of_residence?.translations?.[lang]?.job_post
 						||application?.jobseeker?.current_country_of_residence?.job_post }}
 							</span>
 							<span *ngIf="application?.jobseeker?.blacklisted" class="text-danger">

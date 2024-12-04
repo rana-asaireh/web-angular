@@ -1,5 +1,5 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { Injectable } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { apiPaths } from '@shared/api-paths';
@@ -15,16 +15,35 @@ import { upperCase } from '@shared/utilities/string';
 import { JobPostingServiceGetModel, ShareJobRequestModel } from '@shared/models/job-posting-service.model';
 import { Approver } from '@shared/models/approver.model';
 import { Admin } from '@shared/models/admin.model';
-import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
+import { ADMIN_ROLES, FIXED_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { JOB_POST_ITEM_ACTIONS, JOB_STATUS } from '@shared/constants/jobs';
 import { JobAction } from '@shared/models/job-post-item.model';
 import { LANGUAGE } from '@shared/constants/website-settings';
+import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class JobPostListService {
 	allJobPostActions = [
+		{
+			key: JOB_POST_ITEM_ACTIONS.PIN,
+			label: 'man_power_plan.pin_v1',
+			roles: [],
+			confirmationLabel: 'man_power_plan.pin_job_post_confirmation',
+			icon: 'ri-pushpin-line',
+			isReloadListOnSuccess: true,
+			toastMessage: 'man_power_plan.job_pinned_successfully',
+		},
+		{
+			key: JOB_POST_ITEM_ACTIONS.UNPIN,
+			label: 'man_power_plan.unpin_v1',
+			roles: [],
+			confirmationLabel: 'man_power_plan.unpin_job_post_confirmation',
+			icon: 'ri-unpin-line',
+			isReloadListOnSuccess: true,
+			toastMessage: 'man_power_plan.job_unpinned_successfully',
+		},
 		{
 			key: JOB_POST_ITEM_ACTIONS.GENERATE_REPORT,
 			label: 'man_power_plan.generate_report',
@@ -200,6 +219,8 @@ export class JobPostListService {
 		private currentUserService: CurrentUserService,
 		private modalService: NgbModal,
 		private router: Router,
+		private localStorageService: LocalStorageService,
+		private route: ActivatedRoute,
 	) {}
 
 	createWithBasicDetails(data: JobPost): Observable<any> {
@@ -424,7 +445,10 @@ export class JobPostListService {
 					action.key === JOB_POST_ITEM_ACTIONS.COPY_JOB_POST ||
 					action.key === JOB_POST_ITEM_ACTIONS.SHARE_WITH_JOB_PROVIDER ||
 					action.key === JOB_POST_ITEM_ACTIONS.EXPORT_APPLICATIONS ||
-					action.key === JOB_POST_ITEM_ACTIONS.GENERATE_REPORT
+					action.key === JOB_POST_ITEM_ACTIONS.GENERATE_REPORT ||
+					(jobPost?.is_pinned
+						? action.key === JOB_POST_ITEM_ACTIONS.UNPIN
+						: action.key === JOB_POST_ITEM_ACTIONS.PIN)
 				);
 			});
 		} else if (status === JOB_STATUS.PUBLISHED_EXPIRED || status === JOB_STATUS.PUBLISHED_CLOSED) {
@@ -545,8 +569,10 @@ export class JobPostListService {
 	}
 
 	currentApproverExistsIn(approvers: Approver[] | FinalApprovers[]): boolean {
-		return approvers.some((approver: any) =>
-			approver.admins.some((admin: Admin) => admin._id === this.currentUserService.getUserData().user._id),
+		return approvers.some(approver =>
+			approver.admins.some(({ _id }) =>
+				this.currentUserService.isCurrentUserOrOnBehalfUserExist({ targetUserId: _id }),
+			),
 		);
 	}
 
@@ -555,8 +581,9 @@ export class JobPostListService {
 	}
 
 	isCurrentUserActionTurn(jobPost: JobPostGETModel): boolean {
-		const currentUserId = this.currentUserService.getUserData().user._id.toString();
-		return jobPost?.current_approvers?.some(admin => admin._id === currentUserId);
+		return jobPost?.current_approvers?.some(({ _id }) =>
+			this.currentUserService.isCurrentUserOrOnBehalfUserExist({ targetUserId: _id }),
+		);
 	}
 
 	isJobPostApproved(jobPost: JobPostGETModel): boolean {
@@ -688,5 +715,33 @@ export class JobPostListService {
 			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_LIST)
 		);
+	}
+
+	showJobDetailsButtonClicked({
+		jobPostId,
+		canShowFullJobDetails,
+	}: {
+		jobPostId: string;
+		canShowFullJobDetails?: boolean;
+	}): void {
+		canShowFullJobDetails && this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.HIRING_MANAGER)
+			? this.openJobPostSubmitForm({ jobPostId })
+			: this.ShowJobDetails({ jobPostId });
+	}
+
+	ShowJobDetails({ jobPostId }: { jobPostId: string }): void {
+		this.setPathToLocalStorage();
+		this.router.navigate([`admin/man-power-plan/details`, { jobPostId }]);
+	}
+
+	setPathToLocalStorage(): void {
+		const queryParams = this.route.snapshot.queryParams;
+		this.localStorageService.setLocalStorageItem('path', location.pathname);
+		this.localStorageService.setLocalStorageItem('queryParams', JSON.stringify(queryParams));
+	}
+
+	openJobPostSubmitForm({ jobPostId }: { jobPostId: string }): void {
+		this.setPathToLocalStorage();
+		this.router.navigate([`/admin/man-power-plan/edit-vacancy/${jobPostId}`]);
 	}
 }

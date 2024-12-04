@@ -36,6 +36,7 @@ export class CreateDictionaryComponent implements OnInit {
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		options: [],
 		config: { isSearchable: true },
+		validations: { exists: true },
 	};
 	currentUserLanguage = '';
 

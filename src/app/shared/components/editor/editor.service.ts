@@ -4,8 +4,6 @@ import { Injectable } from '@angular/core';
 	providedIn: 'root',
 })
 export class EditorService {
-	constructor() {}
-
 	formatBulletDirection(htmlInput: HTMLElement | null = null): void {
 		const html = htmlInput ? htmlInput : document.getElementsByClassName('ck-content')[0];
 		const ckContentBullets = html.getElementsByTagName('ul') as any;

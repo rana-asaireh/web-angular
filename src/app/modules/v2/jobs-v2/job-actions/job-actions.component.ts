@@ -10,7 +10,6 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { downloadFile } from '@shared/utilities/download-file';
-import { ActivatedRoute, Router } from '@angular/router';
 import { CloseJobPostModalComponent } from 'src/app/modules/admin/man-power-plan/job-posts-list/close-job-post-modal/close-job-post-modal.component';
 import { AddRecruiterModalComponent } from 'src/app/modules/admin/man-power-plan/job-posts-list/job-post-item/add-recruiter-modal/add-recruiter-modal.component';
 import { JobPostListService } from 'src/app/modules/admin/man-power-plan/job-posts-list/job-post-list.service';
@@ -26,9 +25,9 @@ import { ExpiryDateModalComponent } from '@shared/components/expiry-date-modal/e
 import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { JobAction, JobPost } from '@shared/models/job-post-item.model';
-import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { ExportApplicationModalComponent } from '../../../admin/man-power-plan/job-posts-list/job-actions/generate-report-modal/export-application-modal.component';
+import { Router } from '@angular/router';
 @Component({
 	selector: 'hyr-job-actions',
 	templateUrl: './job-actions.component.html',
@@ -58,8 +57,6 @@ export class JobActionsComponent implements OnInit {
 		private translate: TranslateService,
 		private orgStructureUnitsService: OrgStructureUnitsService,
 		private router: Router,
-		private localStorageService: LocalStorageService,
-		private route: ActivatedRoute,
 		private talentAcquisitionService: TalentAcquisitionService,
 	) {}
 
@@ -128,15 +125,6 @@ export class JobActionsComponent implements OnInit {
 			this.status = status_history[status_history.length - 1].status;
 		}
 	}
-	setPathToLocalStorage(): void {
-		const queryParams = this.route.snapshot.queryParams;
-		this.localStorageService.setLocalStorageItem('path', location.pathname);
-		this.localStorageService.setLocalStorageItem('queryParams', JSON.stringify(queryParams));
-	}
-	jobRequisitionsSentShowDetails(): void {
-		this.setPathToLocalStorage();
-		this.router.navigate([`admin/man-power-plan/details`, { jobPostId: this.jobPost._id }]);
-	}
 
 	jobRequisitionsReceivedShowDetails(): void {
 		this.clickedAction.emit({ action: 'openModal', jobPost: this.jobPost });
@@ -198,6 +186,8 @@ export class JobActionsComponent implements OnInit {
 		action: string,
 		data?: string,
 		params?: { send_email: boolean; move_to_unsuccessful_stage: boolean },
+		isReloadListOnSuccess?: boolean,
+		toastMessage?: string,
 	): void {
 		let body = {};
 		if (action === JOB_POST_ITEM_ACTIONS.REJECT_JOB) {
@@ -212,13 +202,14 @@ export class JobActionsComponent implements OnInit {
 				action === JOB_POST_ITEM_ACTIONS.APPROVE_JOB ||
 				action === JOB_POST_ITEM_ACTIONS.REJECT_JOB
 			) {
-				this.clickedAction.emit({ action: 'update' });
+				this.clickedAction.emit({ action: 'update', isReloadListOnSuccess });
 			} else {
-				this.clickedAction.emit({ action: 'update' });
+				this.clickedAction.emit({ action: 'update', isReloadListOnSuccess });
 			}
-
-			this.init();
-			this.toastService.show(this.translate.instant('man_power_plan.success'), {
+			if (!isReloadListOnSuccess) {
+				this.init();
+			}
+			this.toastService.show(this.translate.instant(toastMessage || 'man_power_plan.success'), {
 				classname: 'bg-success text-light',
 			});
 		});
@@ -326,7 +317,13 @@ export class JobActionsComponent implements OnInit {
 		modalReference.result
 			.then(() => {
 				// perform action on job
-				this.performActionOnJob(action.key);
+				this.performActionOnJob(
+					action.key,
+					undefined,
+					undefined,
+					action.isReloadListOnSuccess,
+					action.toastMessage,
+				);
 			})
 			.catch(() => {});
 	}
@@ -334,14 +331,10 @@ export class JobActionsComponent implements OnInit {
 	performAction(action: any): void {
 		// ::TODO: Convert to Object keys and values
 		if (action.key === JOB_POST_ITEM_ACTIONS.DETAILS) {
-			if (
-				this.websiteSettings?.show_full_job_details &&
-				this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.HIRING_MANAGER)
-			) {
-				this.openJobPostSubmit();
-			} else {
-				this.jobRequisitionsSentShowDetails();
-			}
+			this.jobPostListService.showJobDetailsButtonClicked({
+				canShowFullJobDetails: this.websiteSettings?.show_full_job_details,
+				jobPostId: this.jobPost._id,
+			});
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.RECEIVE_DETAILS) {
 			this.jobRequisitionsReceivedShowDetails();
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.SHARE_TO_AGENCY) {
@@ -401,6 +394,8 @@ export class JobActionsComponent implements OnInit {
 			}
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.CONVERT_JOB) {
 			this.router.navigate([`/admin/man-power-plan/suggest-vacancy/${this.jobPost._id}`]);
+		} else if ([JOB_POST_ITEM_ACTIONS.PIN, JOB_POST_ITEM_ACTIONS.UNPIN].some(key => key === action.key)) {
+			this.openConfirmation(action);
 		} else {
 			this.openConfirmation(action);
 		}
@@ -452,10 +447,5 @@ export class JobActionsComponent implements OnInit {
 				return action.key !== JOB_POST_ITEM_ACTIONS.COPY_JOB_POST;
 			});
 		}
-	}
-
-	openJobPostSubmit(): void {
-		this.setPathToLocalStorage();
-		this.router.navigate([`/admin/man-power-plan/edit-vacancy/${this.jobPost._id}`]);
 	}
 }

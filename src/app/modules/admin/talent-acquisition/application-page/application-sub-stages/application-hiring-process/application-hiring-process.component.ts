@@ -77,7 +77,9 @@ import { downloadFileUsingBlob } from '@shared/utilities/download-file';
 import { INVIEWS_INVITATION_STATUS } from '@shared/constants/inviews';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Router } from '@angular/router';
-import { SelectedDates } from '@shared/models/dynamic-input.model';
+import { DynamicInput, SelectedDates } from '@shared/models/dynamic-input.model';
+import { ExtraFieldsService } from '@v2/extra-fields-v2/services/extra-fields.service';
+import { EXTRA_FIELD_GROUP } from '@shared/constants/extra-fields';
 @Component({
 	selector: 'hyr-application-hiring-process',
 	templateUrl: './application-hiring-process.component.html',
@@ -156,6 +158,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	isRefillEvaluationsEnabled = false;
 	isLoadingActiveInterview = false;
 	isCanShowAddSurveysButton = false;
+	interviewAdditionalInputs: DynamicInput[] = [];
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -176,6 +179,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		private ref: ChangeDetectorRef,
 		private inviewsService: InviewsService,
 		private router: Router,
+		private extraFieldsService: ExtraFieldsService,
 	) {}
 
 	loadChecklistValues(): void {
@@ -319,6 +323,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 			) {
 				this.isInterviewActionVisible = true;
 				this.getInterviewSlotDetails();
+				this.loadInterviewExtraFields();
 				// load the active interview and its evaluation results
 				this.loadActiveInterviewAndEvaluationResults(
 					this.application._id,
@@ -430,6 +435,12 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 			);
 	}
 
+	loadInterviewExtraFields(): void {
+		this.extraFieldsService.getInputs(EXTRA_FIELD_GROUP.INTERVIEW_FORM).subscribe(extraFields => {
+			this.interviewAdditionalInputs = extraFields;
+		});
+	}
+
 	loadInviewsStatus(): void {
 		this.isInviewsActionVisible = true;
 		this.isInviewsLoading = true;
@@ -468,20 +479,23 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		});
 	}
 
-	getInviewsStatus(inviewsInvitation: InviewsInvitation): void {
-		this.inviewsService.getInviewsStatus(inviewsInvitation.invitation_id).subscribe(status => {
-			this.inviewsInvitationStatus = status;
-			if (status.status === INVIEWS_INVITATION_STATUS.SUBMITTED) {
-				this.inviewsService
-					.getInterviewResult(inviewsInvitation.invitation_id, inviewsInvitation.inviews_job_post)
-					.subscribe(result => {
+	getInviewsStatus({ invitation_id }: InviewsInvitation): void {
+		this.inviewsService.getInviewsStatus(invitation_id).subscribe(
+			status => {
+				this.inviewsInvitationStatus = status;
+				if (status.status === INVIEWS_INVITATION_STATUS.COMPLETED) {
+					this.inviewsService.getInterviewResult({ invitationId: invitation_id }).subscribe(result => {
 						this.inviewsInterviewResult = result;
 						this.isInviewsLoading = false;
 					});
-			} else {
+				} else {
+					this.isInviewsLoading = false;
+				}
+			},
+			() => {
 				this.isInviewsLoading = false;
-			}
-		});
+			},
+		);
 	}
 
 	withdrawInviewsInvitation(currentInviewsInvitation: InviewsInvitation | undefined): void {
@@ -508,7 +522,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		this.isLoading = true;
 		const jobSeeker = this.application?.jobseeker;
 		const invitationBody: InvitationBody = {
-			job_post: this.application?.current_stage?.inviews_job,
+			post_id: this.application?.current_stage?.inviews_job,
 			job_application: this.application._id,
 			stage_id: this.application.current_stage.stage._id,
 			candidate: {
@@ -554,10 +568,10 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 			return invitation.stage_id === this.stageToView?._id;
 		});
 		if (currentIniewsStage) {
-			this.inviewsService.downloadInviewsReport(currentIniewsStage.invitation_id).subscribe((data: Blob) => {
-				const candidateInterview = this.inviewsInterviewResult?.report_data?.candidate;
-				const fileName = candidateInterview?.first_name
-					? `${candidateInterview.first_name} ${candidateInterview.last_name}`
+			this.inviewsService.downloadInviewsReport(currentIniewsStage.invitation_id).subscribe(data => {
+				const { first_name, last_name } = this.inviewsInterviewResult?.report_data?.candidate || {};
+				const fileName = first_name
+					? `${first_name} ${last_name}`
 					: this.translateService.instant('inviews.candidate_report');
 				downloadFileUsingBlob(fileName, data);
 			});
@@ -878,12 +892,17 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	}
 
 	sendMsRequest({ formValue }: { formValue: any }): void {
-		this.interviewService.sendMsRequest(this.websiteSettings).subscribe(response => {
-			if (response) {
-				formValue.access_token = response.accessToken;
-				this.submitInviteInterview(formValue);
-			}
-		});
+		this.interviewService.sendMsRequest(this.websiteSettings).subscribe(
+			response => {
+				if (response) {
+					formValue.access_token = response.accessToken;
+					this.submitInviteInterview(formValue);
+				}
+			},
+			() => {
+				this.inviteBtnDisabled = false;
+			},
+		);
 	}
 
 	sendZoomRequest({ formValue }: { formValue: any }): void {
@@ -976,6 +995,10 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				interviewers,
 				approvers: formValue.approvers,
 				slots: getInterviewPayloadSlots(formValue, this.selectedDates),
+				additional_information: this.extraFieldsService.formatPayloadToApi(
+					formValue.additional_information,
+					this.interviewAdditionalInputs,
+				),
 			})
 			.subscribe(
 				() => {
@@ -985,12 +1008,11 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 							classname: 'bg-success text-light',
 						},
 					);
-					this.refreshApplicant.emit();
-					this.interviewActionFromEditMode = false;
 					this.loadActiveInterviewAndEvaluationResults(
 						this.application._id,
 						this.application.current_stage.stage._id,
 					);
+					this.interviewActionFromEditMode = false;
 					this.inviteBtnDisabled = false;
 				},
 				() => (this.inviteBtnDisabled = false),

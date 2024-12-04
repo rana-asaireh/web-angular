@@ -1,10 +1,13 @@
 <div class="px-4 py-2" *ngIf="item">
 	<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false" [withShadow]="false">
 		<ng-template #itemTemplate>
-			<div class="d-flex no-gutters flex-wrap bg-primary-100 p-3 rounded-lg">
+			<div
+				class="d-flex no-gutters flex-wrap bg-primary-100 p-3 rounded-top"
+				[ngClass]="showProcessLog ? 'border-bottom' : ''"
+			>
 				<div class="col-9">
 					<p class="font-weight-bold text-wrap">
-						{{ item?.job_application?.job_post?.basic_details?.title }}
+						{{ titleJobPost }}
 					</p>
 					<p class="color-text font-weight-lighter">
 						{{ item?.job_application?.job_post?.basic_details?.org_structure | getFieldTranslation }}
@@ -57,7 +60,11 @@
 					iconPosition="right"
 				></hyr-button>
 			</div>
-			<div class="p-4 bg-primary-100 border-top" *ngIf="showProcessLog">
+			<div
+				class="p-4 bg-primary-100 rounded-bottom"
+				*ngIf="showProcessLog"
+				[ngClass]="showProcessLog ? 'border-top' : ''"
+			>
 				<hyr-application-process-logs
 					*ngIf="item?.job_application && item?.job_application?.job_post"
 					[application]="item?.job_application!"

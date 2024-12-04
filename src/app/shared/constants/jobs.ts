@@ -71,6 +71,8 @@ export const JOB_POST_ITEM_ACTIONS = {
 	EXPORT_APPLICATIONS: 'export_applications',
 	GENERATE_REPORT: 'generate_report',
 	CONVERT_JOB: 'convert_job',
+	PIN: 'pin',
+	UNPIN: 'unpin',
 };
 export const BULK_JOB_POST_IMPORT_TYPE = {
 	REQUESTED: 'requested',
@@ -132,4 +134,9 @@ export const SOCIAL_BUTTONS_URL = {
 	TWITTER: 'https://x.com/intent/tweet?url=',
 	WHATSAPP: 'https://api.whatsapp.com/send?text=',
 	LINKEDIN: 'https://www.linkedin.com/sharing/share-offsite/?url=',
+};
+export const JOB_VISABILITY = {
+	YES: 'yes',
+	NO: 'no',
+	NEITHER: 'neither',
 };

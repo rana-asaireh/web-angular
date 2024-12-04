@@ -154,6 +154,7 @@ export const MEETING_LINK_TYPES = {
 };
 export const BULK_ACTIONS = {
 	INTERVIEW: 'Interview',
+	JOB_INVITE_CANDIDATES: 'inviteCandidatesToJob',
 };
 export const MEETING_LINK_SOURCE = {
 	GENERATED: 'generated',

@@ -6,6 +6,8 @@ import { ActionButtonClickedType, SchemaUtilsType } from '@shared/models/profile
 import { Profile } from '@shared/models/profile.model';
 import { Schema } from '@shared/models/registration-form.model';
 import { isVideo } from '@shared/utilities/download-file';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { LANGUAGE } from '@shared/constants/website-settings';
 
 @Component({
 	selector: 'hyr-profile-schema-builder-singular',
@@ -26,6 +28,11 @@ export class ProfileSchemaBuilderSingularComponent implements OnInit {
 	@Output() actionButtonClicked = new EventEmitter<ActionButtonClickedType>();
 	@Output() openModalButtonClicked = new EventEmitter<{ schema: Schema }>();
 	seconderyInputsValues: string[] = [];
+
+	currentLanguage = this.currentUserService.getCurrentLanguage();
+	LANGUAGE = LANGUAGE;
+
+	constructor(public currentUserService: CurrentUserService) {}
 
 	ngOnInit(): void {
 		if (this.field.seconderyInputs) {

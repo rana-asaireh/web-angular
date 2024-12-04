@@ -110,6 +110,12 @@
 					</div>
 					<div class="mb-2">
 						<hyr-dynamic-input-painter
+							[inputData]="fakeEmailsRestriction"
+							[formGroup]="formGroup"
+						></hyr-dynamic-input-painter>
+					</div>
+					<div class="mb-2">
+						<hyr-dynamic-input-painter
 							[inputData]="companyNameInEnglish"
 							[formGroup]="formGroup"
 						></hyr-dynamic-input-painter>
@@ -203,6 +209,11 @@
 						</div>
 					</div>
 				</div>
+				<hyr-dynamic-input-painter
+					[formGroup]="formGroup"
+					[inputData]="delegationFeature"
+				></hyr-dynamic-input-painter>
+
 				<div class="row my-3">
 					<h6 class="fs-16 px-3">{{ 'technical_settings.sign_up' | translate }}:</h6>
 					<div class="col-md-12">
@@ -310,6 +321,12 @@
 						[inputData]="canAssignRecruiter"
 						[formGroup]="formGroup"
 					></hyr-dynamic-input-painter>
+					<div class="w-100">
+						<hyr-dynamic-input-painter
+							[inputData]="restrictJobPostVisibilityByRegistrationForm"
+							[formGroup]="formGroup"
+						></hyr-dynamic-input-painter>
+					</div>
 					<div class="d-flex w-100">
 						<hyr-dynamic-input-painter
 							[formGroup]="formGroup"
@@ -362,6 +379,12 @@
 					<div class="d-flex w-100">
 						<hyr-dynamic-input-painter
 							[formGroup]="formGroup"
+							[inputData]="EnableInternalJobPublishNotification"
+						></hyr-dynamic-input-painter>
+					</div>
+					<div class="d-flex w-100">
+						<hyr-dynamic-input-painter
+							[formGroup]="formGroup"
 							[inputData]="enableVisibilityOfContractType"
 						></hyr-dynamic-input-painter>
 					</div>
@@ -400,11 +423,11 @@
 						></hyr-dynamic-input-painter>
 					</div>
 					<div>
-						<h6 class="fs-16">{{ 'technical_settings.scripts_to_be_added_to_head' | translate }}:</h6>
+						<h6 class="fs-16">{{ 'technical_settings.scripts_to_be_added_to_head_v1' | translate }}:</h6>
 						<hyr-form-input [input]="headScriptsTextArea" [form]="formGroup"></hyr-form-input>
 					</div>
 					<div>
-						<h6 class="fs-16">{{ 'technical_settings.scripts_to_be_added_to_body' | translate }}:</h6>
+						<h6 class="fs-16">{{ 'technical_settings.scripts_to_be_added_to_body_v1' | translate }}:</h6>
 						<hyr-form-input [input]="bodyScriptsTextArea" [form]="formGroup"></hyr-form-input>
 					</div>
 				</div>
@@ -413,8 +436,22 @@
 					<h6 class="fs-16">{{ 'technical_settings.job_seeker_settings' | translate }}:</h6>
 					<hyr-dynamic-input-painter
 						*ngIf="formGroup.value.internal_database"
-						class="d-flex w-100"
+						class="w-100"
 						[inputData]="performanceMeasurementEnabled"
+						[formGroup]="formGroup"
+					></hyr-dynamic-input-painter>
+					<hyr-dynamic-input-painter
+						*ngIf="formGroup.value.internal_database"
+						class="w-100"
+						[inputData]="
+							hideNationalSecurityId
+								| DynamicInputSchemaFillAnswer: !websiteSettings.show_national_security_id
+						"
+						[formGroup]="formGroup"
+					></hyr-dynamic-input-painter>
+					<hyr-dynamic-input-painter
+						class="w-100"
+						[inputData]="hideResidencyId"
 						[formGroup]="formGroup"
 					></hyr-dynamic-input-painter>
 					<hyr-dynamic-input-painter
@@ -477,6 +514,13 @@
 					<div class="d-flex w-100 my-2">
 						<hyr-dynamic-input-painter
 							[inputData]="cvSize"
+							[formGroup]="formGroup"
+						></hyr-dynamic-input-painter>
+					</div>
+
+					<div class="d-flex w-100 my-2">
+						<hyr-dynamic-input-painter
+							[inputData]="visibleToJobseekerField"
 							[formGroup]="formGroup"
 						></hyr-dynamic-input-painter>
 					</div>
@@ -659,7 +703,7 @@
 						<hyr-dynamic-input-painter
 							[formGroup]="formGroup"
 							[inputData]="evaluationFormScore"
-							(dropDownChanged)="evaluationFormScoreUpdated($event)"
+							(textBoxInputChanged)="evaluationFormScoreUpdated($event)"
 						></hyr-dynamic-input-painter>
 					</div>
 					<div class="d-flex w-100 my-3">
@@ -668,11 +712,22 @@
 							[inputData]="allowSkipEvaluationQuestion"
 						></hyr-dynamic-input-painter>
 					</div>
-					<div class="d-flex w-100 my-3" *ngIf="showEnableLineScoreEvaluationForm">
+					<div
+						class="d-flex w-100 my-3"
+						*ngIf="evaluationFormScoreNumber && showEnableLineScoreEvaluationForm"
+					>
 						<hyr-dynamic-input-painter
 							[formGroup]="formGroup"
 							[inputData]="enableFivePointsEvaluationQuestionFields"
 						></hyr-dynamic-input-painter>
+						<a (click)="changeEnableLineScoreValue()" class="font-weight-normal fs-16 cursor-default"
+							>{{ 'technical_settings.line_score_from' | translate }}
+							{{
+								'nouns.points'
+									| pluralTranslate: +evaluationFormScoreNumber
+									| translate: { count: +evaluationFormScoreNumber }
+							}}</a
+						>
 					</div>
 					<div class="d-flex w-100 my-3">
 						<hyr-dynamic-input-painter
@@ -779,6 +834,12 @@
 						<hyr-dynamic-input-painter
 							[formGroup]="formGroup"
 							[inputData]="agencyCandidateProtectedWorkFlow"
+						></hyr-dynamic-input-painter>
+					</div>
+					<div class="w-100 my-3">
+						<hyr-dynamic-input-painter
+							[formGroup]="formGroup"
+							[inputData]="preventAgenciesFromAddingExistingCandidates"
 						></hyr-dynamic-input-painter>
 					</div>
 				</div>

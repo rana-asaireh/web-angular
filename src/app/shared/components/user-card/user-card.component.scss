@@ -17,6 +17,7 @@
 .drop-menu {
 	margin-top: 25px !important;
 	min-width: 230px;
+	padding: 0 !important;
 }
 .user-card-container::after {
 	content: '';
@@ -71,8 +72,4 @@
 	.user-role {
 		max-width: 129px;
 	}
-}
-
-.dropdown-item:hover {
-	border-radius: $border-radius-lg;
 }

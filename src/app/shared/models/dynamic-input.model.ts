@@ -35,6 +35,7 @@ export interface DynamicInput {
 	multiple?: boolean;
 	deleted?: boolean;
 	dependency?: Dependency[];
+	translations?: Translation;
 	keyReference?: number;
 	isHidden?: boolean;
 	isHiddenByCompoField?: boolean;
@@ -137,6 +138,11 @@ export interface DynamicInputConfigs {
 	asButton?: boolean;
 	custom_error_msg?: string[];
 	isWithCancelSelectedItemConfirmation?: boolean;
+	datepickerPosition?: 'top-left' | 'top-right';
+	sliderRangeStep?: number;
+	withTextInputsRange?: boolean;
+	debounceTime?: number;
+	numberOfAllowedDecimal?: number;
 }
 
 export interface Validations {
@@ -144,8 +150,9 @@ export interface Validations {
 	isEmail?: boolean;
 	isUnique?: boolean;
 	isFloat?: boolean;
-	max?: number;
-	min?: number;
+	// TODO:add types
+	max?: any;
+	min?: any;
 	isIn?: any;
 	isBoolean?: boolean;
 	pattern?: RegExp;
@@ -224,4 +231,11 @@ export interface SchemaConfig {
 	affectedFiltersToResetWithPrefix?: string[];
 	countryKey?: string;
 	checkAffectedFiltersToResetOnSubmit?: boolean;
+	isWithTextTruncate?: boolean;
+}
+
+export interface DateObjectFormat {
+	year: number;
+	month: number;
+	day: number;
 }

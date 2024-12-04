@@ -1,6 +1,8 @@
 {
     
 	"candidate_search": {
+		"are_you_sure_bulk_shortlist_candidate":"هل أنت متأكد أنك تريد تقديم المرشحين المختارين للوظيفة؟",
+		"are_you_sure_invite_candidates":"هل أنت متأكد أنك تريد دعوة المرشحين المختارين؟",
 		"show_job_details": "اظهار تفاصيل الوظيفة",
 		"export_to_excel": " جار إنشاء التقرير، سيتم إرساله إلى بريدك الالكتروني",
 		"all_candidates": "كل المرشحين",
@@ -42,6 +44,7 @@
 		"sector": "القطاع",
 		"recommendation": "التوصية",
 		"invite_candidate_to_apply": "دعوة المرشح لتقدم للوظيفة",
+		"invite_candidates_to_apply": "دعوة المرشحين للتقدم للوظيفة",
         "shortlist_against_another_job":"التقديم لوظيفة اخرى"
 	}
 }

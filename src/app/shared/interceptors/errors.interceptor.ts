@@ -37,7 +37,15 @@ export class ErrorsInterceptor implements HttpInterceptor {
 		return translation !== key && translation !== '';
 	}
 
-	sendToastMessage(errorMessage: string, isSessionOrExpiredMessage: boolean): void {
+	sendToastMessage({
+		errorMessage,
+		isHandleShowingMultipleErrorMessages,
+		messageType,
+	}: {
+		errorMessage: string;
+		isHandleShowingMultipleErrorMessages: boolean;
+		messageType: string;
+	}): void {
 		this.domSanitizer.bypassSecurityTrustHtml(errorMessage);
 		const translatedErrorMessage = this.translateService?.instant('validation.' + errorMessage);
 		if (!translatedErrorMessage.includes('validation.')) {
@@ -47,11 +55,11 @@ export class ErrorsInterceptor implements HttpInterceptor {
 
 		if (this.isShowErrorMessage) {
 			this.toastService.show(errorMessage, {
-				classname: 'bg-danger text-light',
+				classname: `bg-${messageType || 'danger'} text-light`,
 				html: true,
 			});
 		}
-		if (isSessionOrExpiredMessage) {
+		if (isHandleShowingMultipleErrorMessages) {
 			this.isShowErrorMessage = false;
 		}
 	}
@@ -62,18 +70,27 @@ export class ErrorsInterceptor implements HttpInterceptor {
 		suppressErrors = !!request.params.get(SUPPRESS_ERRORS_FLAG);
 		return next.handle(request).pipe(
 			catchError((error: HttpErrorResponse) => {
-				const isSessionOrExpiredMessage = ['expired_system', 'session_interrupted'].includes(
-					error?.error?.message,
-				);
+				const isHandleShowingMultipleErrorMessages = [
+					'expired_system',
+					'session_interrupted',
+					'user_not_found',
+				].includes(error?.error?.message);
 				if (error?.error?.message === 'login.needed') {
 					suppressErrors = true;
-					this.localStorageService.setSessionStorageItem('routeToRedirect', window.location.pathname);
+					this.localStorageService.setSessionStorageItem(
+						'routeToRedirect',
+						`${window.location.pathname}${window.location.search}`,
+					);
 				}
 				// to handle when user session is interrupted or expired system
 				if (
-					['session_interrupted', 'Invalid token', 'expired_system', 'login.needed'].includes(
-						error?.error?.message,
-					)
+					[
+						'session_interrupted',
+						'Invalid token',
+						'expired_system',
+						'login.needed',
+						'user_not_found',
+					].includes(error?.error?.message)
 				) {
 					this.currentUserService.clearUserDataAndSessionFromLocalStorage();
 					this.socketService?.disconnectSocket();
@@ -86,7 +103,7 @@ export class ErrorsInterceptor implements HttpInterceptor {
 						})
 						.then(() => {
 							// because there is a delayed requests and we need to show expired error message one time
-							if (isSessionOrExpiredMessage) {
+							if (isHandleShowingMultipleErrorMessages) {
 								setTimeout(() => {
 									this.isShowErrorMessage = true;
 								}, 5000);
@@ -97,6 +114,7 @@ export class ErrorsInterceptor implements HttpInterceptor {
 				// if TokenExpiredError, do not show error, refresh token will happen
 				if (error.status !== 401 && !suppressErrors) {
 					let errorMessage = error?.error?.errors?.length ? '' : error?.error?.message;
+					const messageType = error?.error?.message_type;
 					if (error?.error?.errors?.length) {
 						error?.error?.errors.forEach((er: any, index: number) => {
 							// limit mat errors to 3 at once
@@ -105,12 +123,16 @@ export class ErrorsInterceptor implements HttpInterceptor {
 									this.hasTranslation('validation.' + er?.msg) ? 'validation.' + er?.msg : er?.msg,
 									{ value: er?.value },
 								);
-								this.sendToastMessage(errorMessage, isSessionOrExpiredMessage);
+								this.sendToastMessage({
+									errorMessage,
+									isHandleShowingMultipleErrorMessages,
+									messageType,
+								});
 							}
 							return;
 						});
 					} else {
-						this.sendToastMessage(errorMessage, isSessionOrExpiredMessage);
+						this.sendToastMessage({ errorMessage, isHandleShowingMultipleErrorMessages, messageType });
 					}
 				}
 				return throwError(error);

@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { CalculatedBenefitsResponse } from '@shared/models/benefits.model';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
@@ -8,7 +8,7 @@ import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 	templateUrl: './offer-benefits-modal.component.html',
 	styleUrls: ['./offer-benefits-modal.component.scss'],
 })
-export class OfferBenefitsModalComponent implements OnInit {
+export class OfferBenefitsModalComponent {
 	@Input() calculatedBenefits!: CalculatedBenefitsResponse;
 	@Input() currency = '';
 	modalSchema: ModalWrapper = {
@@ -18,6 +18,4 @@ export class OfferBenefitsModalComponent implements OnInit {
 	};
 
 	constructor(public activeModal: NgbActiveModal) {}
-
-	ngOnInit(): void {}
 }

@@ -1,0 +1,1321 @@
+<style>
+	@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200..800&display=swap');
+	html {
+		scroll-behavior: smooth;
+	}
+	body {
+		font-family: 'Plus Jakarta Sans', 'FS-Albert-Arabic-Web', sans-serif;
+		font-weight: normal;
+	}
+
+	ul {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	a {
+		text-decoration: none !important;
+	}
+	/* .btn-primary{
+            background: linear-gradient(to right, #189AB8, #4FAB50) !important;
+            border-radius: 50px;
+            padding: 16px 8px;
+            width: 100%;
+        } */
+	.more-btn {
+		background: linear-gradient(to right, #189ab8, #4fab50) !important;
+		border-radius: 50px;
+		padding: 10px 8px;
+		width: 100px !important;
+		color: #fff !important;
+		text-align: center;
+	}
+	a.text-primary:hover,
+	a.text-primary:focus {
+		color: var(--primary) !important;
+	}
+
+	.line-h-26 {
+		line-height: 26px;
+	}
+
+	.line-h-32 {
+		line-height: 32px;
+	}
+
+	.line-h-50 {
+		line-height: 55px;
+	}
+
+	.line-h-normal {
+		line-height: 70px;
+	}
+
+	.btn:focus-visible {
+		outline: 0 !important;
+	}
+
+	.btn:focus {
+		-webkit-box-shadow: none !important;
+		box-shadow: none !important;
+	}
+
+	.btn:active {
+		-webkit-box-shadow: none;
+		box-shadow: none;
+		background-color: var(--primary) !important;
+		border-color: var(--primary) !important;
+	}
+
+	#languageDropdown p {
+		color: white !important;
+	}
+
+	/* .small-job-card{
+            border: solid 1px #fff !important;
+            background: linear-gradient(to left, rgba(225, 225, 225, 0%), #fff) !important;
+            box-shadow: rgba(17, 12, 46, 0.15) 0px 48px 100px 0px !important;
+            border-radius: 32px 32px 0px 0px !important;
+        }
+
+        .small-job-card-list-container .col-md-6 .p-3.bg-body.d-flex {
+            background-color: #ffffff !important;
+            border: none;
+         
+            border-radius: 0px 0px 32px 32px !important;
+        }
+
+        .small-job-card-list-container .col-md-6 .p-3.bg-body.d-flex .btn-primary {
+            border-radius: 30px !important;
+            padding: 6px 16px !important;
+        }
+
+        .small-job-card-list-container .site-logo {
+            border-radius: 6px;
+            width: 50px !important;
+            height: 50px !important;
+            display: flex !important;
+            flex: 0 0 auto !important;
+        } */
+	.small-job-card-list-container .bg-white {
+		background: linear-gradient(to top, rgba(225, 225, 225, 0), #fff) !important;
+		border: 2px solid #fff !important;
+		border-bottom: none !important;
+		border-radius: 32px 32px 0px 0px;
+		padding: 32px !important;
+		direction: rtl !important;
+	}
+
+	.small-job-card-list-container .bg-body {
+		background: linear-gradient(to bottom, rgba(225, 225, 225, 0), #fff) !important;
+		border-top: none !important;
+		border: 2px solid #fff !important;
+		border-radius: 0px 0px 32px 32px;
+	}
+	.small-job-card-list-container .site-logo {
+		border-radius: 6px;
+		width: 50px !important;
+		height: 50px !important;
+		display: flex !important;
+		flex: 0 0 auto !important;
+	}
+	.small-job-card-list-container .job-information {
+		font-size: 18px !important;
+		margin: 0px !important;
+		margin-top: -20px !important;
+		margin-right: 16px !important;
+		direction: rtl !important;
+	}
+
+	.language-switch,
+	.menu-title {
+		min-height: 35px !important;
+		font-size: 14px;
+	}
+
+	.language-switch .gray-text {
+		color: #fff !important;
+	}
+
+	.language-switch .material-icons {
+		color: #fff !important;
+	}
+
+	.border-top {
+		border-top: 1px solid #f1f1f1 !important;
+	}
+
+	.menu-container {
+		min-height: auto !important;
+	}
+
+	.menu .gray-text {
+		color: #fff;
+	}
+
+	.top_nav {
+		padding: 20px 20px;
+		position: relative;
+		z-index: 99;
+	}
+
+	@media (max-width: 767px) {
+		.top_nav {
+			padding: 20px 0px;
+		}
+	}
+
+	.top_nav .btn-primary {
+		border: none;
+		padding: 0px 10px !important;
+		background: none !important;
+		min-width: auto !important;
+		font-size: 15px;
+		color: #fff;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+	.top_nav .btn-primary-outline {
+		border: none;
+		font-size: 15px;
+		color: #fff;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		background: linear-gradient(to right, #189ab8, #4fab50) !important;
+		border-radius: 50px;
+		padding: 10px 8px !important;
+		min-width: 100px !important;
+		text-align: center;
+	}
+
+	.top_nav .btn-primary:hover {
+		background: none !important;
+		color: #fff !important;
+	}
+
+	.top_nav .btn-primary:not(:disabled):not(.disabled):active:focus {
+		background: none !important;
+	}
+
+	.banner {
+		background-position: center;
+		background-repeat: no-repeat;
+		background-image: url(https://techtalents.ai/api/files?fileKey=banner.webp);
+		height: 860px;
+		background-size: cover;
+	}
+	@media (max-width: 767px) {
+		.banner {
+			height: 750px;
+		}
+	}
+
+	.banner .container-content {
+		z-index: 9;
+		position: relative;
+		background: transparent;
+	}
+
+	.banner .btn-findjob {
+		background-color: var(--primary) !important;
+		border: solid 1px var(--primary) !important;
+		opacity: 1;
+	}
+
+	.a {
+		fill: var(--primary);
+		opacity: 0.05;
+	}
+
+	.b {
+		fill: var(--primary);
+	}
+
+	.rtl {
+		direction: rtl;
+	}
+
+	.font-weight-medium {
+		font-weight: 500 !important;
+	}
+
+	.text-dark {
+		color: #000 !important;
+	}
+
+	.text-body {
+		color: rgba(0, 0, 0, 0.6) !important;
+	}
+
+	.logo-height {
+		height: 44px;
+	}
+
+	@media (max-width: 767px) {
+		.fs-44 {
+			font-size: 34px !important;
+		}
+	}
+
+	@media (max-width: 340px) {
+		.logo-height {
+			height: 36px !important;
+		}
+	}
+
+	.fs-50 {
+		font-size: 50px;
+		font-weight: bolder;
+	}
+	@media (max-width: 767px) {
+		.fs-50 {
+			font-size: 36px !important;
+			font-weight: bolder;
+		}
+	}
+
+	.fs-29 {
+		font-size: 29px;
+		font-weight: 200;
+	}
+
+	.fs-32 {
+		font-size: 32px;
+	}
+	.fs-46 {
+		font-size: 46px;
+	}
+
+	.search-container {
+		display: flex;
+		align-items: center;
+		width: 640px;
+		overflow: hidden;
+		background-color: #fff;
+		border-radius: 50px;
+		height: 80px;
+		padding: 16px;
+	}
+
+	.search-container input[type='text'] {
+		border: none;
+		width: 100%;
+		outline: none;
+		font-size: 16px;
+		direction: rtl;
+	}
+	.search-container input[type='text']::placeholder {
+		color: #5e5c68;
+	}
+
+	.search-container button {
+		background: linear-gradient(to right, #189ab8, #4fab50);
+		color: white;
+		border: none;
+		padding: 16px 24px;
+		width: 163px;
+		height: 49px;
+		font-size: 16px;
+		border-radius: 50px;
+		text-align: center;
+		/* margin: 16px; */
+	}
+
+	.search-container button:hover {
+		background: linear-gradient(to right, #189ab8, #4fab50);
+	}
+
+	@media (max-width: 767px) {
+		.search-container {
+			display: flex;
+			align-items: center;
+			width: 300px;
+			overflow: hidden;
+			background-color: #fff;
+			border-radius: 50px;
+			height: 80px;
+			padding: 16px;
+		}
+		.search-container button {
+			background: linear-gradient(to right, #189ab8, #4fab50);
+			color: white;
+			border: none;
+			padding: 16px 24px;
+			width: 100%;
+			height: 49px;
+			font-size: 16px;
+			border-radius: 50px;
+			text-align: center;
+			/* margin: 16px; */
+		}
+	}
+
+	.arabic-align {
+		direction: rtl;
+	}
+
+	.black-color {
+		color: #000;
+	}
+
+	.vertical-line {
+		border-left: 2px solid #e6e6e6;
+		/* سمك ولون الخط */
+		height: 27px;
+		/* طول الخط */
+		margin: 0 20px;
+		/* مسافة بين الخط والعناصر الأخرى */
+	}
+
+	.mt-50 {
+		margin-top: 50px;
+	}
+
+	.blue-color {
+		background: linear-gradient(to bottom, #daebf1, #ffffff) !important;
+	}
+
+	.bg-img {
+		background-image: url(https://techtalents.ai/api/files?fileKey=section3.webp);
+		background-position: center;
+		height: 640px;
+		display: flex;
+		align-items: center;
+	}
+
+	.fs-16 {
+		font-size: 16px;
+	}
+
+	.fs-24 {
+		font-size: 24px;
+		font-weight: 500;
+	}
+
+	.card {
+		border-radius: 32px;
+		min-height: 364px;
+		background-color: #fff;
+		border: 1px solid #f0f0f0;
+		display: flex;
+		align-items: center;
+		flex-direction: column;
+		gap: 16px;
+		padding: 24px;
+		box-shadow: rgba(17, 12, 46, 0.05) 0px 48px 100px 0px;
+	}
+
+	.gray-text {
+		color: #858790 !important;
+	}
+
+	.circle {
+		width: 80px;
+		height: 80px;
+		display: flex;
+		align-items: center;
+		border-radius: 100px;
+		justify-content: center;
+	}
+
+	.bg-blue-light {
+		background-color: #cee2ea;
+		color: #4498b6;
+	}
+
+	.bg-green-light {
+		background-color: #dbe9d8;
+		color: #66ab57;
+	}
+
+	.bg-purble-light {
+		background-color: #c5c7d3;
+		color: #283165;
+	}
+
+	.position {
+		position: relative;
+		transform: translateY(230px) !important;
+	}
+
+	@media (max-width: 767px) {
+		.position {
+			position: relative;
+			transform: translateY(33px) !important;
+		}
+	}
+
+	.img-width {
+		width: 260px;
+	}
+
+	.bg-dark-blue {
+		background-color: #0c1650;
+	}
+
+	.green-color {
+		color: #4fab50;
+	}
+
+	.pt-120 {
+		padding-top: 120px;
+	}
+	.py-120 {
+		padding-top: 120px;
+		padding-bottom: 120px;
+	}
+
+	h2 {
+		text-align: center;
+		font-size: 24px;
+		color: #333;
+		margin-bottom: 30px;
+	}
+
+	.faq-item {
+		background-color: #fff;
+		border: 1px solid #f3f3f3;
+		margin-bottom: 20px;
+		border-radius: 12px;
+		overflow: hidden;
+		transition: all 0.3s ease;
+		box-shadow: rgba(17, 12, 46, 0.05) 0px 48px 100px 0px;
+		padding: 15px;
+	}
+
+	.faq-item:hover {
+		border-color: #283165;
+		box-shadow: rgba(17, 12, 46, 0.1) 0px 48px 100px 0px;
+	}
+
+	.faq-question {
+		cursor: pointer;
+		height: 50px;
+		font-size: 20px;
+		font-weight: 500;
+		background-color: #fff;
+		color: #000;
+		margin: 0;
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		transition: background-color 0.3s ease;
+	}
+
+	.faq-question:hover {
+		background-color: #fff;
+	}
+
+	/* أيقونة السهم من Remix Icon */
+	.faq-question .icon {
+		font-size: 30px;
+		color: #283165;
+		transition: transform 0.3s ease;
+	}
+
+	.faq-item input[type='checkbox'] {
+		display: none;
+	}
+
+	.faq-item input[type='checkbox']:checked ~ .faq-question .icon {
+		transform: rotate(90deg);
+		/* تدوير السهم */
+	}
+	.arabic .faq-item input[type='checkbox']:checked ~ .faq-question .icon {
+		transform: rotate(-90deg);
+		/* تدوير السهم */
+	}
+
+	.faq-answer {
+		display: none;
+		padding: 0px 15px;
+		font-size: 16px;
+		color: #858790;
+		background-color: #fff;
+	}
+	.faq-answer p {
+		margin-bottom: 0px;
+	}
+
+	.faq-item input[type='checkbox']:checked ~ .faq-answer {
+		display: block;
+	}
+	.ri-arrow-left-s-line {
+		display: none;
+	}
+	.arabic .ri-arrow-left-s-line {
+		display: block;
+	}
+	.arabic .ri-arrow-right-s-line {
+		display: none;
+	}
+	.b-color {
+		color: #4498b6;
+	}
+	.blue-btn {
+		background-color: #36b8d6;
+		color: #fff;
+		height: 48px;
+		line-height: 48px;
+		text-align: center;
+		border: none;
+		border-radius: 50px;
+		/* padding: 28px 16px; */
+		width: 156px;
+	}
+	.mt-32 {
+		margin-top: 32px;
+	}
+	.mt-40 {
+		margin-top: 40px;
+	}
+	.why-img {
+		border-radius: 30px;
+		height: auto;
+		max-width: 100%;
+	}
+
+	.baby-blue {
+		background-color: #d4deea;
+		color: #608dbd;
+	}
+	.my-120 {
+		margin-top: 120px;
+		margin-bottom: 120px;
+	}
+	.fs-22 {
+		font-size: 22px;
+	}
+	.small-recatngle {
+		height: 62px;
+		width: 62px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		color: #fff;
+		border-radius: 14px;
+		border: 1px solid #f3f3f342;
+		background: rgb(70 68 68 / 60%);
+		backdrop-filter: blur(35px);
+		margin-bottom: 24px;
+	}
+	.big-rectangle {
+		padding: 24px;
+		color: #fff;
+		border-radius: 20px;
+		border: 1px solid #f3f3f342;
+		background: rgb(70 68 68 / 60%);
+		backdrop-filter: blur(35px);
+		min-height: 258px;
+	}
+	.white-card {
+		background-color: #fff;
+		border-radius: 36px;
+		box-shadow: rgba(17, 12, 46, 0.05) 0px 48px 100px 0px;
+		padding-top: 100px;
+		padding-bottom: 100px;
+		position: relative;
+		margin-top: -210px;
+	}
+	@media (max-width: 767px) {
+		.white-card {
+			position: relative;
+			margin-top: -80px;
+		}
+	}
+	.arabic .slider-container-top {
+		direction: ltr;
+	}
+	.slider-container-top {
+		width: 100%;
+		overflow: hidden;
+		position: relative;
+		margin-top: -80px;
+		display: flex;
+	}
+
+	.slider-container-top .slider {
+		display: flex;
+		gap: 20px;
+		/* Add padding to the right to create a gap between the last and first card. */
+		padding-right: 20px;
+		animation: scrolling 40s linear infinite;
+	}
+
+	.slider-container-top .slider img {
+		max-width: 100%;
+		height: auto;
+		border-radius: 10px;
+		transition: transform 0.3s ease;
+	}
+
+	.slider-container-top .slider img:hover {
+		transform: scale(1.1);
+	}
+
+	@keyframes scrolling {
+		0% {
+			transform: translateX(0);
+		}
+		100% {
+			transform: translateX(-100%);
+		}
+	}
+
+	.arabic .slider-container-bottom {
+		direction: ltr;
+	}
+	.slider-container-bottom {
+		width: 100%;
+		overflow: hidden;
+		position: relative;
+		display: flex;
+	}
+	.slider-container-bottom .slider {
+		display: flex;
+		gap: 20px;
+		/* Add padding to the right to create a gap between the last and first card. */
+		padding-right: 20px;
+		animation: slide 40s linear infinite;
+	}
+
+	.slider-container-bottom .slider img {
+		max-width: 100%;
+		height: auto;
+		border-radius: 10px;
+		transition: transform 0.3s ease;
+	}
+
+	.slider-container-bottom .slider img:hover {
+		transform: scale(1.1);
+	}
+
+	@keyframes slide {
+		0% {
+			transform: translateX(-100%);
+		}
+		100% {
+			transform: translateX(0%);
+		}
+	}
+
+	.background-img {
+		background-image: url(https://techtalents.ai/api/files?fileKey=bg.webp);
+		background-position: center;
+		background-repeat: no-repeat;
+	}
+	.mt-150 {
+		margin-top: 150px;
+	}
+	@media (max-width: 767px) {
+		.mt-150 {
+			margin-top: 75px;
+		}
+	}
+	.company-logo {
+		border-radius: 20px;
+		width: 190px;
+		height: 160px;
+		background-color: #fff;
+		border: 1px solid #f0f0f0;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		padding: 24px;
+	}
+	@media (max-width: 767px) {
+		.company-logo {
+			width: 130px;
+			height: 130px;
+		}
+	}
+	.text-align-right {
+		text-align: right !important;
+	}
+	.mt-120 {
+		margin-top: 120px;
+	}
+	.companies {
+		border-radius: 24px;
+		min-height: 160px;
+		background-color: #fff;
+		border: 1px solid #f0f0f0;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		padding: 24px;
+		box-shadow: rgba(17, 12, 46, 0.05) 0px 48px 100px 0px;
+	}
+	.companies img {
+		max-width: 90%;
+		height: auto;
+	}
+	.slick-carousel {
+		width: auto;
+		margin: 60px 50px 50px;
+	}
+
+	.slick-slide {
+		background: #e64c66;
+		color: white;
+		padding: 40px 0;
+		font-size: 30px;
+		font-family: 'Arial', 'Helvetica';
+		text-align: center;
+	}
+
+	.slick-prev:before,
+	.slick-next:before {
+		color: black;
+	}
+
+	.slick-dots {
+		bottom: -30px;
+	}
+
+	.slick-slide:nth-child(odd) {
+		background: #2d3e50;
+	}
+	[dir='rtl'] .slick-slide {
+		float: left;
+	}
+	.language-button span {
+		color: #fff;
+	}
+</style>
+<div class="bg-white">
+	<section class="banner" style="background-color: #000">
+		<nav class="top_nav">
+			<div class="d-flex align-items-center justify-content-between">
+				<a href="">
+					<img src="https://techtalents.ai/api/files?fileKey=logo-top.png" class="logo-height" alt="" />
+				</a>
+				<div class="d-none d-lg-flex gap-3">
+					<!-- <a href="#" class="text-white translate">{{"talent_hub.translation_1" | translate}}</a>
+                        <a href="#faq" class="text-white translate">{{"talent_hub.translation_2" | translate}}</a>
+                        <a href="#" class="text-white translate">{{"talent_hub.translation_3" | translate}}</a> -->
+				</div>
+				<div class="d-flex align-items-center justify-content-end mt-2 mb-2">
+					<hyr-language-selector [showTwoButtons]="false" selectorType="button"></hyr-language-selector>
+				</div>
+			</div>
+		</nav>
+		<div class="container mt-150">
+			<div class="d-flex align-items-center flex-column">
+				<div class="fs-48 text-white text-center pb-2 translate">
+					{{ 'talent_hub.translation_4' | translate }}
+				</div>
+				<div class="fs-26 text-white text-center pt-3 col-lg-8 translate">
+					{{ 'talent_hub.translation_5' | translate }}
+				</div>
+				<a href="https://techtalents.ai/auth/employer/signup" type="button" class="blue-btn mt-32 translate">
+					{{ 'talent_hub.translation_6' | translate }}
+				</a>
+			</div>
+		</div>
+	</section>
+	<!-- job section  -->
+
+	<section>
+		<div class="slider-container-top">
+			<div class="slider">
+				<div class="company-logo">
+					<img src="https://static.brandirectory.com/logos/almi001_almarai_corporate_logosvg.png" />
+				</div>
+				<div class="company-logo">
+					<img src="https://kabi.ai/wp-content/themes/vesta-child/img/clients/53.png" />
+				</div>
+				<div class="company-logo">
+					<img src="https://kabi.ai/wp-content/themes/vesta-child/img/clients/15.png" />
+				</div>
+				<div class="company-logo">
+					<img src="https://kabi.ai/wp-content/themes/vesta-child/img/clients/71.png" />
+				</div>
+				<div class="company-logo">
+					<img src="https://kabi.ai/wp-content/themes/vesta-child/img/clients/51.png" />
+				</div>
+				<div class="company-logo">
+					<img src="https://kabi.ai/wp-content/themes/vesta-child/img/clients/31.png" />
+				</div>
+				<div class="company-logo">
+					<img src="https://kabi.ai/wp-content/themes/vesta-child/img/clients/59.png" />
+				</div>
+				<div class="company-logo">
+					<img src="https://kabi.ai/wp-content/themes/vesta-child/img/clients/51.png" />
+				</div>
+				<div class="company-logo">
+					<img src="https://kabi.ai/wp-content/themes/vesta-child/img/clients/31.png" />
+				</div>
+			</div>
+			<div class="slider" aria-hidden>
+				<div class="company-logo">
+					<img src="https://static.brandirectory.com/logos/almi001_almarai_corporate_logosvg.png" />
+				</div>
+				<div class="company-logo">
+					<img src="https://kabi.ai/wp-content/themes/vesta-child/img/clients/53.png" />
+				</div>
+				<div class="company-logo">
+					<img src="https://kabi.ai/wp-content/themes/vesta-child/img/clients/15.png" />
+				</div>
+				<div class="company-logo">
+					<img src="https://kabi.ai/wp-content/themes/vesta-child/img/clients/71.png" />
+				</div>
+				<div class="company-logo">
+					<img src="https://kabi.ai/wp-content/themes/vesta-child/img/clients/51.png" />
+				</div>
+				<div class="company-logo">
+					<img src="https://kabi.ai/wp-content/themes/vesta-child/img/clients/31.png" />
+				</div>
+				<div class="company-logo">
+					<img src="https://kabi.ai/wp-content/themes/vesta-child/img/clients/59.png" />
+				</div>
+				<div class="company-logo">
+					<img src="https://kabi.ai/wp-content/themes/vesta-child/img/clients/51.png" />
+				</div>
+				<div class="company-logo">
+					<img src="https://kabi.ai/wp-content/themes/vesta-child/img/clients/31.png" />
+				</div>
+			</div>
+		</div>
+		<div class="slider-container-bottom">
+			<div class="slider mt-3">
+				<div class="company-logo">
+					<img src="https://static.brandirectory.com/logos/almi001_almarai_corporate_logosvg.png" />
+				</div>
+				<div class="company-logo">
+					<img src="https://kabi.ai/wp-content/themes/vesta-child/img/clients/53.png" />
+				</div>
+				<div class="company-logo">
+					<img src="https://kabi.ai/wp-content/themes/vesta-child/img/clients/15.png" />
+				</div>
+				<div class="company-logo">
+					<img src="https://kabi.ai/wp-content/themes/vesta-child/img/clients/71.png" />
+				</div>
+				<div class="company-logo">
+					<img src="https://kabi.ai/wp-content/themes/vesta-child/img/clients/51.png" />
+				</div>
+				<div class="company-logo">
+					<img src="https://kabi.ai/wp-content/themes/vesta-child/img/clients/31.png" />
+				</div>
+				<div class="company-logo">
+					<img src="https://kabi.ai/wp-content/themes/vesta-child/img/clients/59.png" />
+				</div>
+				<div class="company-logo">
+					<img src="https://kabi.ai/wp-content/themes/vesta-child/img/clients/51.png" />
+				</div>
+				<div class="company-logo">
+					<img src="https://kabi.ai/wp-content/themes/vesta-child/img/clients/31.png" />
+				</div>
+			</div>
+			<div class="slider mt-3" aria-hidden>
+				<div class="company-logo">
+					<img src="https://static.brandirectory.com/logos/almi001_almarai_corporate_logosvg.png" />
+				</div>
+				<div class="company-logo">
+					<img src="https://kabi.ai/wp-content/themes/vesta-child/img/clients/53.png" />
+				</div>
+				<div class="company-logo">
+					<img src="https://kabi.ai/wp-content/themes/vesta-child/img/clients/15.png" />
+				</div>
+				<div class="company-logo">
+					<img src="https://kabi.ai/wp-content/themes/vesta-child/img/clients/71.png" />
+				</div>
+				<div class="company-logo">
+					<img src="https://kabi.ai/wp-content/themes/vesta-child/img/clients/51.png" />
+				</div>
+				<div class="company-logo">
+					<img src="https://kabi.ai/wp-content/themes/vesta-child/img/clients/31.png" />
+				</div>
+				<div class="company-logo">
+					<img src="https://kabi.ai/wp-content/themes/vesta-child/img/clients/59.png" />
+				</div>
+				<div class="company-logo">
+					<img src="https://kabi.ai/wp-content/themes/vesta-child/img/clients/51.png" />
+				</div>
+				<div class="company-logo">
+					<img src="https://kabi.ai/wp-content/themes/vesta-child/img/clients/31.png" />
+				</div>
+			</div>
+		</div>
+	</section>
+	<!-- why  -->
+	<section class="py-120">
+		<div class="container">
+			<div class="row align-items-center">
+				<div class="col-lg-6">
+					<div class="fs-40 black-color translate">
+						{{ 'talent_hub.translation_7' | translate }}
+					</div>
+					<div class="fs-20 line-h-26 black-color mt-40 translate">
+						{{ 'talent_hub.translation_8' | translate }}
+					</div>
+					<div class="w-100 d-flex mt-40">
+						<a href="https://techtalents.ai/auth/employer/signup" class="fs-16 more-btn translate">{{
+							'talent_hub.translation_9' | translate
+						}}</a>
+					</div>
+				</div>
+				<div class="col-lg-6">
+					<img src="https://techtalents.ai/api/files?fileKey=about.webp" alt="" class="why-img" />
+				</div>
+			</div>
+		</div>
+	</section>
+	<!-- how to join  -->
+	<section>
+		<div class="container">
+			<div class="fs-40 black-color text-center translate">
+				{{ 'talent_hub.translation_10' | translate }}
+			</div>
+			<div class="row mt-4">
+				<div class="col-lg-3 mt-3">
+					<div class="card">
+						<div class="circle bg-green-light">
+							<i class="ri-briefcase-4-fill fs-38"></i>
+						</div>
+						<div class="fs-22 text-center black-color mt-3 translate">
+							{{ 'talent_hub.translation_11' | translate }}
+						</div>
+						<div class="fs-16 text-center gray-text line-h-26 translate">
+							{{ 'talent_hub.translation_12' | translate }}
+						</div>
+					</div>
+				</div>
+				<div class="col-lg-3 mt-3">
+					<div class="card">
+						<div class="circle bg-purble-light">
+							<svg
+								width="36"
+								height="36"
+								viewBox="0 0 36 36"
+								fill="none"
+								xmlns="http://www.w3.org/2000/svg"
+							>
+								<path
+									d="M10.5 6.75C9.70195 6.74977 8.91824 6.96175 8.22916 7.36422C7.54008 7.76668 6.97041 8.34514 6.57856 9.04031C6.1867 9.73548 5.98676 10.5223 5.99922 11.3203C6.01168 12.1182 6.23609 12.8984 6.64946 13.581C5.62277 13.7794 4.69717 14.329 4.03158 15.1355C3.366 15.942 3.00195 16.9551 3.00195 18.0008C3.00195 19.0464 3.366 20.0595 4.03158 20.866C4.69717 21.6725 5.62277 22.2221 6.64946 22.4205M10.5 6.75C10.5 5.75544 10.895 4.80161 11.5983 4.09835C12.3016 3.39509 13.2554 3 14.25 3C15.2445 3 16.1983 3.39509 16.9016 4.09835C17.6049 4.80161 18 5.75544 18 6.75V29.25C18 30.2446 17.6049 31.1984 16.9016 31.9017C16.1983 32.6049 15.2445 33 14.25 33C13.2554 33 12.3016 32.6049 11.5983 31.9017C10.895 31.1984 10.5 30.2446 10.5 29.25C9.70218 29.2501 8.91872 29.038 8.22986 28.6357C7.54099 28.2333 6.97148 27.655 6.57967 26.9601C6.18786 26.2651 5.98785 25.4785 6.00011 24.6808C6.01237 23.8831 6.23647 23.1031 6.64946 22.4205M10.5 6.75C10.5 7.977 11.0895 9.066 12 9.75M6.64946 22.4205C7.18777 21.5293 8.01846 20.8524 8.99996 20.505M28.875 7.125L25.5 10.5H22.5M28.875 28.875L25.5 25.5H22.5M28.875 18H22.5M27.75 7.125C27.75 7.42337 27.8685 7.70952 28.0795 7.9205C28.2904 8.13147 28.5766 8.25 28.875 8.25C29.1733 8.25 29.4595 8.13147 29.6705 7.9205C29.8814 7.70952 30 7.42337 30 7.125C30 6.82663 29.8814 6.54048 29.6705 6.3295C29.4595 6.11853 29.1733 6 28.875 6C28.5766 6 28.2904 6.11853 28.0795 6.3295C27.8685 6.54048 27.75 6.82663 27.75 7.125ZM27.75 28.875C27.75 28.5766 27.8685 28.2905 28.0795 28.0795C28.2904 27.8685 28.5766 27.75 28.875 27.75C29.1733 27.75 29.4595 27.8685 29.6705 28.0795C29.8814 28.2905 30 28.5766 30 28.875C30 29.1734 29.8814 29.4595 29.6705 29.6705C29.4595 29.8815 29.1733 30 28.875 30C28.5766 30 28.2904 29.8815 28.0795 29.6705C27.8685 29.4595 27.75 29.1734 27.75 28.875ZM27.75 18C27.75 18.2984 27.8685 18.5845 28.0795 18.7955C28.2904 19.0065 28.5766 19.125 28.875 19.125C29.1733 19.125 29.4595 19.0065 29.6705 18.7955C29.8814 18.5845 30 18.2984 30 18C30 17.7016 29.8814 17.4155 29.6705 17.2045C29.4595 16.9935 29.1733 16.875 28.875 16.875C28.5766 16.875 28.2904 16.9935 28.0795 17.2045C27.8685 17.4155 27.75 17.7016 27.75 18Z"
+									stroke="#283165"
+									stroke-width="2"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+								/>
+							</svg>
+						</div>
+						<div class="fs-22 text-center black-color mt-3 translate">
+							{{ 'talent_hub.translation_13' | translate }}
+						</div>
+						<div class="fs-16 text-center gray-text line-h-26 translate">
+							{{ 'talent_hub.translation_14' | translate }}
+						</div>
+					</div>
+				</div>
+				<div class="col-lg-3 mt-3">
+					<div class="card">
+						<div class="circle baby-blue">
+							<i class="ri-shake-hands-line fs-38"></i>
+						</div>
+						<div class="fs-22 text-center black-color mt-3 translate">
+							{{ 'talent_hub.translation_15' | translate }}
+						</div>
+						<div class="fs-16 text-center gray-text line-h-26 translate">
+							{{ 'talent_hub.translation_16' | translate }}
+						</div>
+					</div>
+				</div>
+				<div class="col-lg-3 mt-3">
+					<div class="card">
+						<div class="circle bg-blue-light">
+							<i class="ri-search-2-fill fs-38"></i>
+						</div>
+						<div class="fs-22 text-center black-color mt-3 translate">
+							{{ 'talent_hub.translation_17' | translate }}
+						</div>
+						<div class="fs-16 text-center gray-text line-h-26 translate">
+							{{ 'talent_hub.translation_18' | translate }}
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="background-img py-120 my-120">
+		<div class="container pb-5">
+			<p class="fs-40 text-white text-center translate">{{ 'talent_hub.translation_19' | translate }}</p>
+			<div class="row mt-50">
+				<div class="col-lg-4 mt-3">
+					<div class="big-rectangle">
+						<div class="small-recatngle fs-19">01</div>
+						<div class="mt-2">
+							<p class="fs-22 text-white translate">{{ 'talent_hub.translation_20' | translate }}</p>
+							<p class="fs-16 line-h-26 text-white mt-2 mb-0 translate">
+								{{ 'talent_hub.translation_21' | translate }}
+							</p>
+						</div>
+					</div>
+				</div>
+				<div class="col-lg-4 mt-3">
+					<div class="big-rectangle">
+						<div class="small-recatngle fs-19">03</div>
+						<div class="mt-2">
+							<p class="fs-22 text-white translate">{{ 'talent_hub.translation_22' | translate }}</p>
+							<p class="fs-16 line-h-26 text-white mt-2 mb-0 translate">
+								{{ 'talent_hub.translation_23' | translate }}
+							</p>
+						</div>
+					</div>
+				</div>
+				<div class="col-lg-4 mt-3">
+					<div class="big-rectangle">
+						<div class="small-recatngle fs-19">02</div>
+						<div class="mt-2">
+							<p class="fs-22 text-white translate">{{ 'talent_hub.translation_24' | translate }}</p>
+							<p class="fs-16 line-h-26 text-white mt-2 mb-0 translate">
+								{{ 'talent_hub.translation_25' | translate }}
+							</p>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="row mt-3">
+				<div class="col-lg-6 mt-3">
+					<div class="big-rectangle">
+						<div class="small-recatngle fs-19">04</div>
+						<div class="mt-2">
+							<p class="fs-22 text-white translate">
+								{{ 'talent_hub.translation_26' | translate }}
+							</p>
+							<p class="fs-16 line-h-26 text-white mt-2 mb-0 translate">
+								{{ 'talent_hub.translation_27' | translate }}
+							</p>
+						</div>
+					</div>
+				</div>
+				<div class="col-lg-6 mt-3">
+					<div class="big-rectangle">
+						<div class="small-recatngle fs-19">05</div>
+						<div class="mt-2">
+							<p class="fs-22 text-white translate">{{ 'talent_hub.translation_28' | translate }}</p>
+							<p class="fs-16 line-h-26 text-white mt-2 mb-0 translate">
+								{{ 'talent_hub.translation_29' | translate }}
+							</p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="container white-card">
+		<div class="container">
+			<div class="fs-40 black-color text-center translate">
+				{{ 'talent_hub.translation_30' | translate }}
+			</div>
+			<div class="row">
+				<div class="col-lg-3 mt-5">
+					<div>
+						<div>
+							<p class="mb-4 fs-40 green-color text-center">+100</p>
+							<p class="mt-0 fs-22 text-center black-color mt-2 translate">
+								{{ 'talent_hub.translation_31' | translate }}
+							</p>
+						</div>
+						<div>
+							<p class="fs-16 line-h-26 mb-0 text-center gray-text translate">
+								{{ 'talent_hub.translation_32' | translate }}
+							</p>
+						</div>
+					</div>
+				</div>
+				<div class="col-lg-3 mt-5">
+					<div>
+						<div>
+							<p class="mb-4 fs-40 green-color text-center">+34</p>
+							<p class="mt-0 fs-22 text-center black-color mt-2 translate">
+								{{ 'talent_hub.translation_33' | translate }}
+							</p>
+						</div>
+						<div>
+							<p class="fs-16 line-h-26 mb-0 text-center gray-text translate">
+								{{ 'talent_hub.translation_34' | translate }}
+							</p>
+						</div>
+					</div>
+				</div>
+				<div class="col-lg-3 mt-5">
+					<div>
+						<div>
+							<p class="mb-4 fs-40 green-color text-center">+100,000</p>
+							<p class="mt-0 fs-22 text-center black-color mt-2 translate">
+								{{ 'talent_hub.translation_35' | translate }}
+							</p>
+						</div>
+						<div>
+							<p class="fs-16 line-h-26 mb-0 text-center gray-text translate">
+								{{ 'talent_hub.translation_36' | translate }}
+							</p>
+						</div>
+					</div>
+				</div>
+				<div class="col-lg-3 mt-5">
+					<div>
+						<div>
+							<p class="mb-4 fs-40 green-color text-center">%98</p>
+							<p class="mt-0 fs-22 text-center black-color mt-2 translate">
+								{{ 'talent_hub.translation_37' | translate }}
+							</p>
+						</div>
+						<div>
+							<p class="fs-16 line-h-26 mb-0 text-center gray-text translate">
+								{{ 'talent_hub.translation_38' | translate }}
+							</p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="pt-120">
+		<div class="container">
+			<p class="fs-40 text-center black-color translate">{{ 'talent_hub.translation_39' | translate }}</p>
+			<div class="row mt-4">
+				<div class="col-lg-2 col-md-4 col-6 mt-3">
+					<div class="companies">
+						<img
+							src="https://static.brandirectory.com/logos/almi001_almarai_corporate_logosvg.png"
+							alt=""
+						/>
+					</div>
+				</div>
+				<div class="col-lg-2 col-md-4 col-6 mt-3">
+					<div class="companies">
+						<img src="https://1000logos.net/wp-content/uploads/2021/10/Saudi-Aramco-logo.png" alt="" />
+					</div>
+				</div>
+				<div class="col-lg-2 col-md-4 col-6 mt-3">
+					<div class="companies">
+						<img
+							src="https://vid.alarabiya.net/images/2022/10/03/0e190295-dc20-40c1-a38a-26c2a4c0f8f2/0e190295-dc20-40c1-a38a-26c2a4c0f8f2_16x9_1200x676.jpg"
+							alt=""
+						/>
+					</div>
+				</div>
+				<div class="col-lg-2 col-md-4 col-6 mt-3">
+					<div class="companies">
+						<img
+							src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQmIJDpaCRbsXCJ1r5A8ROKWv6fTcrFgrEx2g&s"
+							alt=""
+						/>
+					</div>
+				</div>
+				<div class="col-lg-2 col-md-4 col-6 mt-3">
+					<div class="companies">
+						<img
+							src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/STC-01.svg/800px-STC-01.svg.png"
+							alt=""
+						/>
+					</div>
+				</div>
+				<div class="col-lg-2 col-md-4 col-6 mt-3">
+					<div class="companies">
+						<img
+							src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRoQdaTGPk3rDoX3W3ZBhla7_WCrZueH_wX0A&s"
+							alt=""
+						/>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+	<!-- <section>
+            <div class="container" id="faq">
+                <p class="fs-40 text-center black-color translate">{{"talent_hub.translation_40" | translate}}</p>
+                <div class="faq-container mt-50">
+
+                    <div class="faq-item">
+                        <input type="checkbox" id="faq1">
+                        <label class="faq-question" for="faq1">
+                           <span class="translate">{{"talent_hub.translation_41" | translate}}</span> 
+                            <i class="ri-arrow-right-s-line icon"></i>
+                            <i class="ri-arrow-left-s-line icon"></i>
+                        </label>
+                        <div class="faq-answer translate">
+                            <p>{{"talent_hub.translation_42" | translate}}</p>
+                        </div>
+                    </div>
+
+
+                    <div class="faq-item">
+                        <input type="checkbox" id="faq2">
+                        <label class="faq-question" for="faq2">
+                            <span class="translate">{{"talent_hub.translation_43" | translate}}</span> 
+                            <i class="ri-arrow-right-s-line icon"></i>
+                            <i class="ri-arrow-left-s-line icon"></i>
+                        </label>
+                        <div class="faq-answer translate">
+                            <p>{{"talent_hub.translation_44" | translate}}</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <input type="checkbox" id="faq3">
+                        <label class="faq-question" for="faq3">
+                            <span class="translate">{{"talent_hub.translation_45" | translate}}</span> 
+                            <i class="ri-arrow-right-s-line icon"></i>
+                            <i class="ri-arrow-left-s-line icon"></i>
+                        </label>
+                        <div class="faq-answer translate">
+                            <p>{{"talent_hub.translation_46" | translate}}</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <input type="checkbox" id="faq4">
+                        <label class="faq-question" for="faq4">
+                            <span class="translate">{{"talent_hub.translation_47" | translate}}</span> 
+                            <i class="ri-arrow-right-s-line icon"></i>
+                            <i class="ri-arrow-left-s-line icon"></i>
+                        </label>
+                        <div class="faq-answer translate">
+                            <p>{{"talent_hub.translation_48" | translate}}</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <input type="checkbox" id="faq5">
+                        <label class="faq-question" for="faq5">
+                            <span class="translate">{{"talent_hub.translation_49" | translate}}</span> 
+                            <i class="ri-arrow-right-s-line icon"></i>
+                            <i class="ri-arrow-left-s-line icon"></i>
+                        </label>
+                        <div class="faq-answer translate">
+                            <p>{{"talent_hub.translation_50" | translate}}</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section> -->
+
+	<footer class="py-120">
+		<div class="container">
+			<div class="d-flex justify-content-center">
+				<div class="w-50 w-md-100 d-flex justify-content-center flex-column align-items-center">
+					<img src="https://techtalents.ai/api/files?fileKey=colord-logo.webp" alt="" class="pb-3" />
+					<p class="fs-16 gray-text py-3 translate text-center">
+						{{ 'talent_hub.translation_51' | translate }}
+					</p>
+					<a href="#" class="fs-16 d-block gray-text mb-2 translate">{{
+						'talent_hub.translation_55' | translate
+					}}</a>
+				</div>
+			</div>
+			<div class="d-flex justify-content-end">
+				<a href="#" class="fs-16 d-block gray-text mt-2 translate">{{
+					'talent_hub.translation_57' | translate
+				}}</a>
+			</div>
+		</div>
+	</footer>
+</div>

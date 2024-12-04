@@ -44,7 +44,7 @@ export class StageFormComponent implements OnInit {
 	name: InputBase<string> = new TextBox({
 		key: 'name',
 		label: '',
-		placeholder: 'others.enter',
+		placeholder: 'others.enter_v2',
 		config: {
 			hideTopLabel: true,
 		},
@@ -55,7 +55,7 @@ export class StageFormComponent implements OnInit {
 	arabicName: InputBase<string> = new TextBox({
 		key: 'translationName',
 		label: 'settings.stages_builder.ar_stage_name',
-		placeholder: 'others.enter',
+		placeholder: 'others.enter_v2',
 		config: {
 			hideTopLabel: true,
 		},
@@ -251,6 +251,15 @@ export class StageFormComponent implements OnInit {
 		);
 	}
 
+	loadCategories(): void {
+		this.loadStageInfo(this.id).subscribe(stage => {
+			if (this.stageDetails) {
+				this.stageDetails.categories = stage.categories;
+				this.fillCategories();
+			}
+		});
+	}
+
 	disableInviewsOption(actions: StageAction[]): void {
 		const inviewsStage = actions.find(action => action.name === STAGE_ACTIONS.INVIEWS);
 		if (inviewsStage) {
@@ -326,6 +335,12 @@ export class StageFormComponent implements OnInit {
 		} else if (this.stageDetails?.final_approver_signature_required) {
 			this.form?.get(this.allApproversSignaturesRequired.key)?.disable();
 		}
+		if (this.stageDetails) {
+			this.fillCategories();
+		}
+	}
+
+	fillCategories(): void {
 		this.categories = this.stageDetails ? this.parseCategoriesFromAPIToFormModel(this.stageDetails) : [];
 	}
 
@@ -695,7 +710,7 @@ export class StageFormComponent implements OnInit {
 							this.getCheckListItemPayload(checkListItem),
 						)
 						.subscribe(() => {
-							this.loadStageData();
+							this.loadCategories();
 							this.toastService.show(
 								this.translate.instant('settings.stages_builder.created_successfully'),
 								{
@@ -745,7 +760,7 @@ export class StageFormComponent implements OnInit {
 							this.getCheckListItemPayload(item),
 						)
 						.subscribe(() => {
-							this.loadStageData();
+							this.loadCategories();
 							this.toastService.show(
 								this.translate.instant('settings.stages_builder.updated_successfully'),
 								{
@@ -866,7 +881,7 @@ export class StageFormComponent implements OnInit {
 			.map(user => {
 				return this.translate.instant(`settings.stages_builder.${user.toLowerCase()}`);
 			})
-			.join(this.translate.instant('others.comma_v3'));
+			.join(this.translate.instant('others.comma_v4'));
 	}
 
 	onDrop(event: DndDropEvent, category: ActionCategory): void {
@@ -897,7 +912,7 @@ export class StageFormComponent implements OnInit {
 					order: checkLists.findIndex(item => item === event.data),
 				})
 				.subscribe(() => {
-					this.loadStageData();
+					this.loadCategories();
 				});
 		}
 	}

@@ -15,11 +15,7 @@
 		</ngb-alert>
 	</ng-template>
 	<ng-template #buttonsTemplate>
-		<hyr-button
-			(clicked)="closeModal.emit()"
-			type="btn-outline-primary"
-			label="talent_acquisition.cancel"
-		></hyr-button>
+		<hyr-button (clicked)="closeModal.emit()" type="btn-secondary" label="talent_acquisition.cancel"></hyr-button>
 		<hyr-button
 			*ngIf="!isEmployerSystem || employerUserAbilityToCreateTags"
 			[disabled]="

@@ -128,7 +128,7 @@
         "phone_number": "رقم الهاتف",
         "highest_education": "أعلى تعليم",
         "transfer_applications": "الطلبات المحولة",
-        "search_by_email_v1": "البحث  بواسطة البريد الإلكتروني",
+        "search_by_email_name_and_id_and_job_title": "البحث بواسطة البريد الالكتروني، اسم المرشح، الرقم المرجعي، عنوان الوظيفة",
         "search_by_job_title_v2":"البحث بواسطة عنوان الوظيفة",
         "no_records_found": "لا يوجد بيانات",
         "rejected_by_v2":"رفض من قِبل",
@@ -269,6 +269,18 @@
         "applicants_analysis":"تحليل المتقدمين",
         "year":"السنة",
         "v2.avg_Inviews": "لانفيوز",
-        "include_all_sub_units":"تضمين جميع الوحدات الفرعية"
+        "include_all_sub_units":"تضمين جميع الوحدات الفرعية",
+        "last_stage_status":"حالة آخر مرحلة",
+        "search": "بحث",
+        "total_candidates_in_stage": "إجمالي المرشحين في المرحلة",
+         "job_sourcing": {
+        "summary": "ملخص مصادر التوظيف",
+        "linkedin": "لينكد ان",
+        "facebook" :"فيسبوك",
+        "twitter": "تويتر",
+        "whatsapp": "واتس اب",
+        "email": "البريد الالكتروني",
+        "gulf": "نوكري غلف"
+        }
         }
 }

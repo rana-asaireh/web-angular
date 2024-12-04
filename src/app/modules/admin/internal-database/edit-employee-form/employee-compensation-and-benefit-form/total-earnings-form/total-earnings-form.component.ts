@@ -22,6 +22,7 @@ export class TotalEarningsFormComponent implements OnInit {
 	totalEarnings = new TextBox({
 		key: 'total_earnings',
 		label: 'internal_database.total_earnings',
+		placeholder: 'others.enter_v2',
 		type: 'number',
 		config: {
 			isDisabled: true,

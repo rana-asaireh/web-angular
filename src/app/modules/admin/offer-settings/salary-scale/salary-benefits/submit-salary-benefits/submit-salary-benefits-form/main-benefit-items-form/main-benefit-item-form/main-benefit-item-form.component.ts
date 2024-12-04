@@ -10,7 +10,6 @@ import { Language } from '@shared/models/language';
 	styleUrls: ['./main-benefit-item-form.component.scss'],
 })
 export class MainBenefitItemFormComponent implements OnChanges {
-	constructor() {}
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Output() removeMainBenefit = new EventEmitter();
 	@Output() showSelectBenefitType = new EventEmitter();
@@ -38,7 +37,7 @@ export class MainBenefitItemFormComponent implements OnChanges {
 		return new TextBox({
 			key: 'name',
 			label: `settings.offer_settings.names_of_benefit_in_v1_${this.availableLanguages[nameIndex].abbreviation}`,
-			placeholder: `others.enter`,
+			placeholder: `others.enter_v2`,
 			validation: { required: true },
 		});
 	}

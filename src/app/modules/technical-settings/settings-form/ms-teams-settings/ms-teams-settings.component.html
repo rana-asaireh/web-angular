@@ -9,10 +9,13 @@
 			(checkboxUpdated)="msTeamsEnabledChanged($event.event.control.value)"
 		></hyr-dynamic-input-painter>
 	</div>
-	<div class="col-md-6">
+	<div class="col-md-4">
+		<hyr-dynamic-input-painter [inputData]="msTeamsAuthority" [formGroup]="formGroup"> </hyr-dynamic-input-painter>
+	</div>
+	<div class="col-md-4">
 		<hyr-dynamic-input-painter [inputData]="msTeamsApiLink" [formGroup]="formGroup"> </hyr-dynamic-input-painter>
 	</div>
-	<div class="col-md-6">
+	<div class="col-md-4">
 		<hyr-dynamic-input-painter [inputData]="msTeamsClientId" [formGroup]="formGroup"> </hyr-dynamic-input-painter>
 	</div>
 </div>

@@ -41,7 +41,7 @@
 
 						<span class="text-color ml-1">{{
 							(jobDetails?.extra_details?.job_city?.length
-								? (jobDetails?.extra_details?.job_city | joinArray) + ('others.comma_v3' | translate)
+								? (jobDetails?.extra_details?.job_city | joinArray) + ('others.comma_v4' | translate)
 								: '') + jobDetails?.extra_details?.job_country?.job_post
 						}}</span>
 					</div>
@@ -101,7 +101,7 @@
 						</hyr-button>
 
 						<hyr-button
-							*ngIf="canShowDetails"
+							*ngIf="canUpdateJob"
 							label="man_power_plan.update_job"
 							type="btn-outline-dark"
 							(clicked)="openJobPostSubmit()"
@@ -179,10 +179,12 @@
 	</hyr-primary-card-wrapper>
 
 	<div
-		class="d-flex flex-column flex-md-row flex-wrap justify-content-between my-2 mx-n2 no-gutters row-cols-1"
-		[ngClass]="[canShowDetails || isRecruiter ? 'row-cols-md-2 row-cols-xl-4' : 'row-cols-md-3']"
+		class="d-flex flex-column flex-md-row flex-wrap justify-content-between my-2 mx-n2 no-gutters"
+		[ngClass]="[
+			canShowDetails || isRecruiter ? 'row-cols-1 row-cols-md-2 row-cols-xl-4' : 'flex-grow-all-children'
+		]"
 	>
-		<div class="py-2 px-2" *ngIf="canShowDetails">
+		<div class="py-2 px-2 col" *ngIf="canShowDetails">
 			<hyr-primary-card-wrapper [showHeader]="false" [withH100]="true">
 				<ng-template #itemTemplate>
 					<div class="d-flex h-100">
@@ -205,7 +207,7 @@
 				</ng-template>
 			</hyr-primary-card-wrapper>
 		</div>
-		<div class="py-2 px-2" *ngIf="canShowDetails || isRecruiter">
+		<div class="py-2 px-2 col" *ngIf="canShowDetails || isRecruiter">
 			<hyr-primary-card-wrapper [showHeader]="false" [withH100]="true">
 				<ng-template #itemTemplate>
 					<div class="d-flex h-100">
@@ -234,7 +236,7 @@
 				</ng-template>
 			</hyr-primary-card-wrapper>
 		</div>
-		<div class="py-2 px-2">
+		<div class="py-2 px-2 col">
 			<hyr-primary-card-wrapper [showHeader]="false" [withH100]="true">
 				<ng-template #itemTemplate>
 					<div class="d-flex h-100">
@@ -268,7 +270,7 @@
 				</ng-template>
 			</hyr-primary-card-wrapper>
 		</div>
-		<div class="py-2 px-2" *ngIf="canShowDetails">
+		<div class="py-2 px-2 col" *ngIf="canShowDetails">
 			<hyr-primary-card-wrapper [showHeader]="false" [withH100]="true">
 				<ng-template #itemTemplate>
 					<div class="d-flex h-100">
@@ -279,9 +281,11 @@
 							<div class="font-weight-bolder mb-1">{{ 'man_power_plan.date_closed_v1' | translate }}</div>
 							<hyr-skeleton-loader *ngIf="isLoadingData"></hyr-skeleton-loader>
 							<hyr-date class="text-color" [date]="jobDetails?.closing_date" formatType="date"></hyr-date>
-							<div class="text-color mt-1" *ngIf="jobDetails?.closed_by?.full_name">
+							<div class="text-color mt-1 d-flex" *ngIf="jobDetails?.closed_by?.full_name">
 								{{ 'others.by' | translate }}
-								{{ jobDetails?.closed_by?.full_name }}
+								<span [ngbTooltip]="closedByFullName" class="text-truncate-one-line ml-1">
+									{{ closedByFullName }}
+								</span>
 							</div>
 							<span *ngIf="!jobDetails?.closed_by?.full_name && !isLoadingData" class="text-color">
 								{{ 'others.not_found' | translate }}
@@ -291,7 +295,7 @@
 				</ng-template>
 			</hyr-primary-card-wrapper>
 		</div>
-		<div class="py-2 px-2" *ngIf="!canShowDetails">
+		<div class="py-2 px-2 col" *ngIf="!canShowDetails && jobDetails?.hidden_fields?.expiry_date">
 			<hyr-primary-card-wrapper [showHeader]="false" [withH100]="true">
 				<ng-template #itemTemplate>
 					<div class="d-flex h-100">
@@ -329,7 +333,7 @@
 				</ng-template>
 			</hyr-primary-card-wrapper>
 		</div>
-		<div class="py-2 px-2" *ngIf="!canShowDetails">
+		<div class="py-2 px-2 col" *ngIf="!canShowDetails && jobDetails?.hidden_fields?.sector">
 			<hyr-primary-card-wrapper [showHeader]="false" [withH100]="true">
 				<ng-template #itemTemplate>
 					<div class="d-flex h-100">

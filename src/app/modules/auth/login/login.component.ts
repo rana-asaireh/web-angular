@@ -104,9 +104,16 @@ export class LoginComponent implements OnInit, OnDestroy {
 			this.sessionInterruptedError = params.get('isSessionInterrupted') === 'true';
 			this.InviewsAccountInActiveError = params.get('isInviewsAccountInactive') === 'true';
 			this.isUaePass = !!params.get('token');
+			const redirectAfterRegistration = params.get('redirectAfterRegistration');
+			if (redirectAfterRegistration) {
+				this.authService.setRedirectUrlAfterRegistration(redirectAfterRegistration);
+			}
 		});
 		const confirmationToken = this.activatedRoute.snapshot.paramMap.get('confirmation-token');
-		this.returnUrl = this.activatedRoute.snapshot.queryParams.returnUrl || '';
+		this.returnUrl =
+			this.activatedRoute.snapshot.queryParams.returnUrl ||
+			this.authService.getRedirectUrlAfterRegistration() ||
+			'';
 		if (confirmationToken) {
 			this.authService.confirmAccount(confirmationToken).subscribe(
 				(result: { confirmed: boolean }) => {
@@ -215,7 +222,7 @@ export class LoginComponent implements OnInit, OnDestroy {
 					},
 					error => {
 						this.isLoading = false;
-						this.errorMsg = error?.error?.message;
+						this.errorMsg = this.checkAndModifyErrorMessageTranslation(error?.error?.message);
 					},
 				);
 			}
@@ -310,7 +317,7 @@ export class LoginComponent implements OnInit, OnDestroy {
 			},
 			error => {
 				this.isLoading = false;
-				this.errorMsg = error?.error?.message;
+				this.errorMsg = this.checkAndModifyErrorMessageTranslation(error?.error?.message);
 				// to navigate to forget password page if the password lifetime expired
 				if (this.errorMsg === 'please_reset_your_password') {
 					this.isPasswordExpired = true;
@@ -343,7 +350,7 @@ export class LoginComponent implements OnInit, OnDestroy {
 			},
 			error => {
 				this.isLoading = false;
-				this.errorMsg = error?.error?.message;
+				this.errorMsg = this.checkAndModifyErrorMessageTranslation(error?.error?.message);
 			},
 		);
 	};
@@ -411,7 +418,7 @@ export class LoginComponent implements OnInit, OnDestroy {
 				this.isLoading = false;
 			},
 			error => {
-				this.errorMsg = error?.error?.message;
+				this.errorMsg = this.checkAndModifyErrorMessageTranslation(error?.error?.message);
 				this.isLoading = false;
 			},
 		);
@@ -490,6 +497,7 @@ export class LoginComponent implements OnInit, OnDestroy {
 	}
 	setUserData(data: any, rememberMe: boolean): void {
 		this.currentUserService.setUserData(data, rememberMe);
+		this.currentUserService.pushLoginEventToDataLayer();
 		this.authService.onLoginPassed(this.returnUrl);
 	}
 
@@ -525,5 +533,11 @@ export class LoginComponent implements OnInit, OnDestroy {
 		this.authService.getSamlLoginUrl().subscribe((url: { login_url: string }) => {
 			window.location.href = url.login_url;
 		});
+	}
+
+	checkAndModifyErrorMessageTranslation(errorMessage: string): string {
+		const translationKey = `validation.${errorMessage}`;
+		const translationMessage = this.translateService.instant(translationKey);
+		return [translationKey, ''].includes(translationMessage) ? errorMessage : translationMessage;
 	}
 }

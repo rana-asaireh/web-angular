@@ -5,7 +5,7 @@ import { Injectable } from '@angular/core';
 })
 export class LetterService {
 	letters: string[] = [];
-	constructor() {}
+
 	getArabicLetters(): string[] {
 		return [
 			'ا',

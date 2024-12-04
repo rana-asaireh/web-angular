@@ -104,8 +104,6 @@ export class SocialMediaSettingsComponent implements OnChanges {
 		},
 	};
 
-	constructor() {}
-
 	ngOnChanges(): void {
 		if (Object.entries(this.websiteSettings).length !== 0) {
 			this.socialMediaFormGroup.patchValue(this.websiteSettings.social_media);

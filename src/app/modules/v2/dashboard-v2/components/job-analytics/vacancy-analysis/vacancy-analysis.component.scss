@@ -20,12 +20,6 @@
 }
 
 .table-header-item {
-	&:first-child {
-		// border-radius: $border-radius-md 0 0 0;
-	}
-	&:last-child {
-		// border-radius: 0 $border-radius-md 0 0;
-	}
 	background-color: $white;
 	padding: 8px;
 	@media (min-width: $lg) {
@@ -34,16 +28,6 @@
 	border: 0;
 }
 
-:host-context([dir='rtl']) {
-	.table-header-item {
-		&:first-child {
-			// border-radius: 0 $border-radius-md 0 0;
-		}
-		&:last-child {
-			// border-radius: $border-radius-md 0 0 0;
-		}
-	}
-}
 .with-icon {
 	span {
 		top: 1px;
