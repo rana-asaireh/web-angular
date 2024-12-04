@@ -2136,22 +2136,31 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	}
 
 	setDefaultValues(websiteSettings: WebsiteSettings): void {
-		if (websiteSettings.default_values) {
+		const websiteSettingsDefaultValues = websiteSettings?.default_values;
+		const {
+			job_post_sector,
+			job_post_nationality,
+			job_post_city,
+			job_post_country_of_residence,
+			job_post_visa_status,
+			job_post_minimum_education,
+		} = websiteSettingsDefaultValues || {};
+
+		if (websiteSettingsDefaultValues) {
 			this.ref.detectChanges();
 			this.form.patchValue({
-				sector: websiteSettings.default_values.job_post_sector?._id,
-				...(websiteSettings.default_values.job_post_nationality?._id && {
-					nationalities: [websiteSettings.default_values.job_post_nationality?._id],
+				sector: job_post_sector?._id,
+				...(job_post_nationality?._id && {
+					nationalities: [job_post_nationality?._id],
 				}),
-				country: websiteSettings.default_values.job_post_country_of_residence?._id,
-				countryOfTheJob: websiteSettings.default_values.job_post_country_of_residence?._id,
-				cityOfTheJob: websiteSettings.default_values.job_post_city
-					? [websiteSettings.default_values.job_post_city?._id]
-					: [],
-				visaStatus: websiteSettings.default_values.job_post_visa_status?._id,
+				country: job_post_country_of_residence?._id,
+				countryOfTheJob: job_post_country_of_residence?._id,
+				cityOfTheJob: job_post_city ? [job_post_city?._id] : [],
+				visaStatus: job_post_visa_status?._id,
+				minimumEducation: job_post_minimum_education?._id,
 			});
-			if (websiteSettings.default_values.job_post_country_of_residence) {
-				this.selectedCountry = websiteSettings.default_values.job_post_country_of_residence._id;
+			if (job_post_country_of_residence) {
+				this.selectedCountry = job_post_country_of_residence._id;
 				this.loadCountryCities(1, false);
 			}
 			this.setupDefaultFieldsCurrentOptions(websiteSettings);
@@ -2159,28 +2168,31 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	}
 
 	setupDefaultFieldsCurrentOptions(websiteSettings: WebsiteSettings): void {
+		const { job_post_sector, job_post_nationality, job_post_country_of_residence, job_post_minimum_education } =
+			websiteSettings?.default_values || {};
 		// sector
 		const sectorField = this.getExtraDetailsFieldSchema('sector');
-		if (websiteSettings.default_values?.job_post_sector && sectorField) {
-			this.setupFieldCurrentOption(sectorField, websiteSettings.default_values.job_post_sector);
+		if (job_post_sector && sectorField) {
+			this.setupFieldCurrentOption(sectorField, job_post_sector);
 		}
 		// nationality
 		const nationalitiesField = this.getExtraDetailsFieldSchema('nationalities');
-		if (websiteSettings.default_values?.job_post_nationality && nationalitiesField) {
-			this.setupFieldCurrentOption(nationalitiesField, websiteSettings.default_values.job_post_nationality);
+		if (job_post_nationality && nationalitiesField) {
+			this.setupFieldCurrentOption(nationalitiesField, job_post_nationality);
 		}
 		// country of residence
 		const countryField = this.getExtraDetailsFieldSchema('country');
-		if (websiteSettings.default_values?.job_post_country_of_residence && countryField) {
-			this.setupFieldCurrentOption(countryField, websiteSettings.default_values.job_post_country_of_residence);
+		if (job_post_country_of_residence && countryField) {
+			this.setupFieldCurrentOption(countryField, job_post_country_of_residence);
 		}
 		// country of the job
 		const countryOfTheJobField = this.getExtraDetailsFieldSchema('countryOfTheJob');
-		if (websiteSettings.default_values?.job_post_country_of_residence && countryOfTheJobField) {
-			this.setupFieldCurrentOption(
-				countryOfTheJobField,
-				websiteSettings.default_values.job_post_country_of_residence,
-			);
+		if (job_post_country_of_residence && countryOfTheJobField) {
+			this.setupFieldCurrentOption(countryOfTheJobField, job_post_country_of_residence);
+		}
+		const minimumEducationField = this.getExtraDetailsFieldSchema('minimumEducation');
+		if (job_post_minimum_education && minimumEducationField) {
+			this.setupFieldCurrentOption(minimumEducationField, job_post_minimum_education);
 		}
 	}
 
@@ -3166,13 +3178,11 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				fieldValue.forEach((value, index) => {
 					if (!options.find(item => value === item.key)) {
 						const fieldObject = this.formInitialValue?.[fieldName + 'Item']?.[index];
+						const { job_post, name } = fieldObject?.translations?.[this.language] || fieldObject || {};
 						options.push({
 							id: options.length,
 							key: fieldObject?._id,
-							value: fieldObject?.translations
-								? fieldObject?.translations?.[this.language].job_post ||
-								  fieldObject?.translations?.[this.language].name
-								: fieldObject.job_post || fieldObject.name,
+							value: job_post || name,
 						});
 					}
 				});
@@ -3183,14 +3193,13 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 						0,
 						...[this.formInitialValue[fieldName + 'Item']]
 							.filter((fieldObject: any) => fieldObject._id !== ALL_OPTIONS_ID)
-							.map((fieldObject: any, index: number) => {
+							.map(({ _id, translations, job_post, name }, index: number) => {
+								const { job_post: jobPostTranslated, name: nameTranslated } =
+									translations?.[this.language] || {};
 								return {
 									id: index,
-									key: fieldObject._id,
-									value: fieldObject?.translations
-										? fieldObject?.translations?.[this.language].job_post ||
-										  fieldObject?.translations?.[this.language].name
-										: fieldObject.job_post || fieldObject.name,
+									key: _id,
+									value: jobPostTranslated || nameTranslated || job_post || name,
 								};
 							}),
 					);
