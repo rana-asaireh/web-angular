@@ -31,6 +31,8 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
+import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
+import { InputBase } from '@shared/components/form-inputs/input-base';
 
 @Injectable({
 	providedIn: 'root',
@@ -277,8 +279,11 @@ export class JobPostListService {
 		return this.http.put(`${apiPaths.admin.jobPosting.updateBasicDetails.replace('{job_post_id}', id)}`, data);
 	}
 
-	assignRecruiter(id: string, data: []): Observable<any> {
-		return this.http.put(`${apiPaths.admin.jobPosting.assignRecruiter.replace('{job_post_id}', id)}`, data);
+	assignRecruiter({ jobPostId, recruiters }: { jobPostId: string; recruiters: string[] }): Observable<any> {
+		return this.http.put(
+			`${apiPaths.admin.jobPosting.assignRecruiter.replace('{job_post_id}', jobPostId)}`,
+			recruiters,
+		);
 	}
 
 	bulkAssignRecruiter(data: any): Observable<any> {
@@ -786,6 +791,29 @@ export class JobPostListService {
 		delete params?.page;
 		return this.http.get<{ title: string; _id: string }[]>(apiPaths.admin.jobPosting.getInterviewsJobTitle, {
 			params,
+		});
+	}
+
+	initializeRecruiterDropdown({
+		isBulkApprove,
+		isRecruitersDropdownRequired,
+	}: {
+		isBulkApprove: boolean;
+		isRecruitersDropdownRequired: boolean;
+	}): InputBase<string> {
+		return new Dropdown({
+			key: 'recruiters',
+			label: 'man_power_plan.recruiters_v2',
+			value: '',
+			placeholder: 'man_power_plan.recruiters_v2',
+			options: [],
+			config: {
+				hideTopLabel: isBulkApprove,
+				multiple: true,
+				isSearchable: true,
+				currentOption: [],
+			},
+			validation: { required: isRecruitersDropdownRequired },
 		});
 	}
 

@@ -255,8 +255,8 @@
 				</div>
 				<div class="w-100 px-3 pb-3 border-bottom">
 					<label class="text-black font-weight-bold text-capitalize mb-3 w-100"
-						>{{ 'talent_acquisition.interview_duration' | translate
-						}}<span [ngbTooltip]="'validation.is_required' | translate" class="text-danger fs-13">*</span>
+						>{{ 'talent_acquisition.interview_duration' | translate }}
+						<hyr-required-field-indicator></hyr-required-field-indicator>
 					</label>
 					<div
 						class="btn-group btn-group-toggle w-100 flex-wrap"
@@ -512,7 +512,7 @@
 							class="text-capitalize text-black font-weight-bold w-100 mb-3"
 						>
 							{{ 'talent_acquisition.meeting_link_source' | translate }}
-							<span [ngbTooltip]="'validation.is_required' | translate" class="text-danger fs-13">*</span>
+							<hyr-required-field-indicator></hyr-required-field-indicator>
 						</label>
 						<hyr-dynamic-input-painter
 							*ngIf="isShowMeetingLinkSourceType"
