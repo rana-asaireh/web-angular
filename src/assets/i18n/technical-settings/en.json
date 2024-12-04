@@ -277,6 +277,7 @@
         "registration_form_settings": "Registration Form Settings",
         "restrict_job_post_visibility_by_registration_form": "Restrict Job Post Visibility by Registration Form",
         "registration_form_categories_enabled": "Registration form categories enabled",
+        "automatic_parsing_cv_enabled": "Automatic Parsing CV Enabled",
         "show_html_and_styles_editor": "Show HTML & Styles Editor",
         "hide_html_and_styles_editor": "Hide HTML & Styles Editor",
         "show_javascript_editor": "Show Javascript Editor",

@@ -3,7 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
-import { Theme } from '@shared/models/theme.model';
+import { Theme, ThemeColors } from '@shared/models/theme.model';
 import { COLORS } from '@shared/constants/website-settings';
 
 @Injectable({
@@ -53,5 +53,14 @@ export class ThemeService {
 		document.documentElement.style.setProperty(COLORS.bodyColor, themeData.text_color);
 		document.documentElement.style.setProperty(COLORS.primary100, this.setColor(themeData.primary_color, 0.1));
 		document.documentElement.style.setProperty(COLORS.primary300, this.setColor(themeData.primary_color, 0.3));
+	}
+
+	getSystemColors(): ThemeColors {
+		const documentElement = getComputedStyle(document.documentElement);
+		const properties = ['primary', 'text', 'heading', 'secondary'];
+		return properties.reduce((themeColors, property) => {
+			themeColors[`${property}_color`] = documentElement.getPropertyValue(`--${property}`);
+			return themeColors;
+		}, {} as ThemeColors);
 	}
 }

@@ -26,6 +26,7 @@ export class ModalComponent implements OnInit {
 	@Input() showCancelButton = true;
 	@Input() confirmationType: ModalType = 'danger';
 	@Input() isSubmitButtonShown = true;
+	@Input() isLoading = false;
 
 	formGroup: FormGroup = new FormGroup({});
 	modalTypes = MODAL_TYPES;

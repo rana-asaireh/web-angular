@@ -1321,6 +1321,19 @@ export class SettingsFormComponent implements OnInit {
 		],
 		type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
 	};
+
+	automaticParsingCVInput: DynamicInput = {
+		key: 'automatic_parsing_cv_enabled',
+		label: 'technical_settings.automatic_parsing_cv_enabled',
+		value: false,
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
 		private technicalSettingsService: TechnicalSettingsService,
@@ -1766,6 +1779,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.webex_scope = websiteSettings.webex_settings?.required_fields?.scope;
 			formValue.job_post_visibility = websiteSettings?.job_post_visibility;
 			formValue.delegation_feature = websiteSettings.delegation_feature;
+			formValue.automatic_parsing_cv_enabled = websiteSettings?.automatic_parsing_cv_enabled;
 
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
@@ -2164,6 +2178,7 @@ export class SettingsFormComponent implements OnInit {
 				webex_client_id: this.formGroup.value.webex_client_id,
 				webex_client_secret: this.formGroup.value.webex_client_secret,
 				webex_scope: this.formGroup.value.webex_scope,
+				automatic_parsing_cv_enabled: this.formGroup.value.automatic_parsing_cv_enabled,
 				translations: {
 					[LANGUAGE.AR.toUpperCase()]: { company_name: this.formGroup.value.company_name_ar },
 					[LANGUAGE.EN.toUpperCase()]: { company_name: this.formGroup.value.company_name_en },
