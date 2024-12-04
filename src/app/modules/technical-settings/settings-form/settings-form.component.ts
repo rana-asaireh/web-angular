@@ -2162,7 +2162,6 @@ export class SettingsFormComponent implements OnInit {
 
 	formSubmitted(): void {
 		const formGroup = this.formGroup;
-		const formGroupValue = formGroup.value;
 		formGroup.markAllAsTouched();
 		scrollToFirstInvalidControl();
 		if (formGroup.valid && this.isMeetingFormValid) {
