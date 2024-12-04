@@ -106,6 +106,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 	visibilityFormStatus: { [key: string]: boolean } = {};
 	haveOtherThanBasicKeys = false;
 	languagesKnownData: LanguageWithLevel[] | undefined;
+	redirectRequestPagePath = 'budget-vacancies';
 
 	constructor(
 		public activeModal: NgbActiveModal,
@@ -175,6 +176,13 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 					}
 				},
 			);
+		}
+		this.setRedirectRequestPagePath(websiteSettings);
+	}
+
+	setRedirectRequestPagePath(websiteSettings: WebsiteSettings): void {
+		if (websiteSettings.job_vacancy_approver_cycle_enabled) {
+			this.redirectRequestPagePath = 'budget-vacancy-approval';
 		}
 	}
 
@@ -706,7 +714,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 						});
 
 						setTimeout(() => {
-							this.router.navigate(['admin/man-power-plan/budget-vacancies'], {
+							this.router.navigate([`admin/man-power-plan/${this.redirectRequestPagePath}`], {
 								queryParams: {
 									...this.activatedRoute.snapshot.queryParams,
 									page: '1',
@@ -750,7 +758,9 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 							},
 						});
 					} else {
-						const redirectTo = this.jobPost?.requisition_date ? 'jobs-requisitions' : 'budget-vacancies';
+						const redirectTo = this.jobPost?.requisition_date
+							? 'jobs-requisitions'
+							: this.redirectRequestPagePath;
 						this.router.navigate([`admin/man-power-plan/${redirectTo}`], {
 							queryParams: {
 								...this.activatedRoute.snapshot.queryParams,

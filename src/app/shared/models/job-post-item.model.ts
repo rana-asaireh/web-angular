@@ -1,5 +1,5 @@
 import { Admin } from './admin.model';
-import { ExternalShare, ExtraDetails, Preferable, FieldsTranslations, FinalApprovers } from './job-post.model';
+import { ExternalShare, ExtraDetails, Preferable, FieldsTranslations } from './job-post.model';
 import { OrgStructure, Unit } from './org-structure';
 import { Approver } from '@shared/models/approver.model';
 import { Stage } from '@shared/models/stages.model';
@@ -141,7 +141,7 @@ export interface JobPost {
 		site_manager: User;
 	};
 	is_pinned?: boolean;
-	job_vacancy_approvers?: FinalApprovers[];
+	job_vacancy_approvers?: Approver[];
 	current_job_vacancy_approvers?: Admin[];
 }
 

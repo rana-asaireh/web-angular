@@ -14,7 +14,7 @@ import { RequisitionsService } from '@v2/requisition-settings-v2/services/requis
 })
 export class RequisitionSubmitComponent implements OnInit {
 	@Input() type!: string;
-	@Input() title!: string;
+	@Input() pageTitle!: string;
 	structureType!: string;
 	isLoading = false;
 	currentRequisition!: Requisition;
