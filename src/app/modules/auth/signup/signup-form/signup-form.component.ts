@@ -177,10 +177,12 @@ export class SignupFormComponent implements OnInit, OnDestroy {
 			this.weakPassword = true;
 		}
 	}
+
 	signupFormSubmitted = () => {
 		this.recaptchaService.executeRecaptcha({ action: 'SIGNUP' }).then(({ token }) => {
 			const signupData = this.form.getRawValue();
 			signupData.token = token;
+			signupData.redirect_after_registration = this.authService.getRedirectUrlAfterRegistration();
 			this.submitSignup(signupData);
 		});
 	};
@@ -193,6 +195,7 @@ export class SignupFormComponent implements OnInit, OnDestroy {
 		signupData.uae_pass_token = this.route.snapshot.queryParams?.token;
 		this.encryptPasswords(signupData);
 	};
+
 	signupJobseeker(signupData: SignupData): void {
 		signupData.confirmation_date = yearMonthDay(generateDateObject(new Date()));
 		this.authService.signupJobseeker(signupData).subscribe(
@@ -221,11 +224,13 @@ export class SignupFormComponent implements OnInit, OnDestroy {
 			},
 		);
 	}
+
 	getRegistrationFormMainData(registrationFormId: string): void {
 		this.authService.getRegistrationFormMainData(registrationFormId).subscribe((data: RegistrationForm) => {
 			this.registrationFormData = data;
 		});
 	}
+
 	validateNationalId(event: any): void {
 		this.nationalIdLengthErr = parseInt(this.nationalIdLength, 10) !== event.control.value.length;
 		this.nationalIdWithoutRegexErr = !!NATIONAL_ID_WITHOUT_MIN_REGEX().test(event.control.value);
@@ -236,6 +241,7 @@ export class SignupFormComponent implements OnInit, OnDestroy {
 			};
 		}
 	}
+
 	getcustomErrorMsg(): any {
 		const errorArr = [];
 		if (this.nationalIdLengthErr) {
@@ -250,6 +256,7 @@ export class SignupFormComponent implements OnInit, OnDestroy {
 		}
 		return errorArr;
 	}
+
 	encryptPasswords(signupData: SignupData): void {
 		this.authService.getCryptoSettings().subscribe(encryptionSettings => {
 			signupData.password = this.authService.encryptValue({
@@ -263,6 +270,7 @@ export class SignupFormComponent implements OnInit, OnDestroy {
 			this.signupJobseeker(signupData);
 		});
 	}
+
 	ngOnDestroy(): void {
 		this.recaptchaService.removeRecaptchaScript();
 	}
