@@ -13,7 +13,7 @@
 	></hyr-exportable-fields>
 </div>
 
-<div *ngIf="!isLoading && !hasApplicationExportableFields && !hasChecklistExportableFields" class="">
+<div *ngIf="!isLoading && !hasApplicationExportableFields && !hasChecklistExportableFields">
 	<hyr-no-results-found
 		[withMinVH100]="false"
 		[noResultsFound]="!hasApplicationExportableFields && !hasChecklistExportableFields"
