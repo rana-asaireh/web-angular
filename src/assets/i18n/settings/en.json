@@ -307,10 +307,10 @@
         "expected_monthly_salary_percentage_ranges":"Expected monthly salary percentage ranges",
         "add_new_submit":"Create Now",
         "company_colors": {
-            "primary_color": "Primary Color",
-            "secondary_color": "Secondary Color",
+            "heading_background": "Heading Background",
+            "content_background_color": "Content Background Color",
             "heading_color": "Heading Color",
-            "text_color": "Text Color"
+            "content_color": "Content Color"
         }
     },
     "upload_not_done": "File upload is not done yet",

@@ -82,19 +82,19 @@ export const dropDownsSchema: DropdownSchema = {
 				{
 					key: 'primary_color',
 					type: CONTROLLER_TYPES.COLOR_PICKER,
-					label: 'settings.dropdown_values.company_colors.primary_color',
+					label: 'settings.dropdown_values.company_colors.heading_background',
 					value: primaryColor,
 				},
 				{
 					key: 'secondary_color',
 					type: CONTROLLER_TYPES.COLOR_PICKER,
-					label: 'settings.dropdown_values.company_colors.secondary_color',
+					label: 'settings.dropdown_values.company_colors.content_background_color',
 					value: seconderyColor,
 				},
 				{
 					key: 'text_color',
 					type: CONTROLLER_TYPES.COLOR_PICKER,
-					label: 'settings.dropdown_values.company_colors.text_color',
+					label: 'settings.dropdown_values.company_colors.content_color',
 					value: headingsColor,
 				},
 				{

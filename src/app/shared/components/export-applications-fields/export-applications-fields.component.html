@@ -15,6 +15,7 @@
 
 <div *ngIf="!isLoading && !hasApplicationExportableFields && !hasChecklistExportableFields">
 	<hyr-no-results-found
+		[withMinVH100]="false"
 		[noResultsFound]="!hasApplicationExportableFields && !hasChecklistExportableFields"
 		label="man_power_plan.no_items_available_for_export_at_the_moment"
 	>
