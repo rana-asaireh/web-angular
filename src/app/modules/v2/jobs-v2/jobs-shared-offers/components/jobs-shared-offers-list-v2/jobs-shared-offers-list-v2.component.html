@@ -12,6 +12,7 @@
 		>
 			<ng-template #item>
 				<hyr-button
+					*ngIf="hasPermissionToExportToExcel"
 					class="align-self-end"
 					label="talent_acquisition.export_to_excel"
 					icon="ri-file-excel-2-fill fs-20"
@@ -20,7 +21,6 @@
 					[block]="true"
 					(clicked)="exportExcel()"
 					type="btn-outline-primary"
-					*ngIf="hasPermissionToExportToExcel"
 				></hyr-button> </ng-template
 		></hyr-page-header-wrapper>
 		<hyr-jobs-shared-offers-group-v2
