@@ -13,7 +13,7 @@
 			<hyr-job-post-import (importedJobs)="loadPosts()" class="w-lg-100"></hyr-job-post-import>
 			<div class="d-flex flex-wrap flex-md-nowrap gap-1 w-100">
 				<hyr-button
-					*ngIf="canSuggest"
+					*ngIf="jobPermissions.canSuggest"
 					size="btn-lg"
 					icon="ri-briefcase-4-fill"
 					label="man_power_plan.suggest_job"
@@ -24,7 +24,7 @@
 					hideLabelOn=" xl-xxl-d-none "
 				></hyr-button>
 				<hyr-button
-					*ngIf="canCreate"
+					*ngIf="jobPermissions.canCreate"
 					icon="ri-add-circle-fill"
 					label="man_power_plan.create_new_job"
 					(clicked)="addBudgetedVacancies()"
@@ -75,13 +75,13 @@
 							[type]="type"
 							[received]="received"
 							[websiteSettings]="websiteSettings"
-							(clickedAction)="clickedAction($event)"
+							(jobPostActionClicked)="jobPostActionClicked($event)"
 						></hyr-job-actions>
 						<hyr-main-job-post-action
 							class="d-none d-lg-block"
 							[jobPost]="jobPost"
 							[websiteSettings]="websiteSettings"
-							(editJobPostItem)="openJobPostSubmit($event.jobPost._id, $event.requestJob)"
+							(editJobPostItem)="openJobPostSubmit($event)"
 							(jobPostUpdated)="jobPostUpdated()"
 						></hyr-main-job-post-action>
 						<hyr-job-post-pretty-status
@@ -98,13 +98,13 @@
 						[jobPost]="jobPost"
 						[form]="postsFormGroup"
 						[received]="received"
-						(editJobPostItem)="openJobPostSubmit($event.jobPost._id, $event.requestJob)"
+						(editJobPostItem)="openJobPostSubmit($event)"
 						(deleteJobPostItem)="deleteJobPostItem($event._id)"
 						(jobPostUpdated)="jobPostUpdated()"
 						(jobPostSelectionUpdated)="jobPostSelectionUpdated($event)"
 						[userOrgStructures]="userOrgStructures"
-						[canUpdate]="canUpdate"
-						[canDelete]="canDelete"
+						[canUpdate]="jobPermissions.canUpdate"
+						[canDelete]="jobPermissions.canDelete"
 						[hideRequisitionViewDetails]="true"
 					></hyr-job-post-item>
 				</div>
