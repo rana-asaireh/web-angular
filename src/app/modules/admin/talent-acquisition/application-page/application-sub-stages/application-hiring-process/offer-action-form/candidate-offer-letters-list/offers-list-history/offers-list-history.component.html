@@ -10,12 +10,12 @@
 					<div class="w-100">
 						<div class="w-100 d-flex justify-content-between flex-wrap row-gap-1">
 							<div class="d-flex flex-column row-gap-1 pr-2">
-								<h6 class="mb-0">{{ offer.offer_letter?.name }}({{ stageName }})</h6>
+								<h6 class="mb-0">{{ offer.offer_letter?.name }}</h6>
 								<hyr-date class="fs-14" [date]="offer.created_at"></hyr-date>
 							</div>
 							<div class="p-0 col-12 col-lg-3">
 								<hyr-button
-									[label]="'job_seeker.preview_offer' | translate"
+									[label]="'job_seeker.preview_offer_stage' | translate :{ stageName }"
 									(clicked)="previewOffer(offer)"
 									type="btn-secondary"
 									size="btn-lg"
