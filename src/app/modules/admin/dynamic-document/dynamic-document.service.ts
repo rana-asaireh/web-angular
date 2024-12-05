@@ -20,6 +20,7 @@ import {
 	INPUT_BUILDER_TYPES,
 	VISA_MANAGEMENT,
 } from '@shared/constants/inputs';
+import { LANGUAGE } from '@shared/constants/website-settings';
 import { ThemeService } from '../settings/theme/theme.service';
 import { Theme } from '@shared/models/theme.model';
 import { EmergencyContentDetail } from '@shared/models/emergency-content-detail.model';
@@ -505,7 +506,7 @@ export class DynamicDocumentService {
 					cells,
 				});
 			},
-			styles: 'border-collapse: collapse; border: 1px solid #000; width: 100%;',
+			styles: 'border-collapse: collapse; border: 1px solid #000; width: 100%; text-align: center',
 		});
 	}
 
@@ -530,7 +531,9 @@ export class DynamicDocumentService {
 						_emergencyrelative__dropdown_list?.translations?.[lang]?.job_seeker || '',
 						_emergencyphone_number_phone || '',
 					],
+					directionStyle: lang.toLowerCase() === LANGUAGE.AR ? 'direction: ltr' : '',
 				}),
+			styles: 'border-collapse: collapse; border: 1px solid #000; width: 100%; text-align: center',
 		});
 	}
 
@@ -548,9 +551,9 @@ export class DynamicDocumentService {
 				: '';
 		const graduationDate = end_date ? yearMonthDay(generateDateObject(end_date)) : '';
 		const university = university_or_school?.translations?.[lang]?.job_seeker || '';
-		const cityCountry = `${city?.translations?.[lang]?.job_seeker || ''} / ${
-			country?.translations?.[lang]?.job_seeker || ''
-		}`;
+		const cityCountry = `${country?.translations?.[lang]?.job_seeker || ''}${
+			country?.translations?.[lang]?.job_seeker ? ' / ' : ''
+		}${city?.translations?.[lang]?.job_seeker || ''}`;
 
 		return {
 			cells: [degree, totalYearsOfStudy, graduationDate, university, grade, cityCountry],

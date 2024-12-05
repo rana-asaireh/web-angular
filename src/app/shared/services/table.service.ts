@@ -30,7 +30,17 @@ export class TableService {
 		return `<table style="${styles}">${tableHeader}<tbody>${tableBody}</tbody></table>`;
 	}
 
-	generateRow({ cells, styles = 'border: 1px solid #000;' }: { cells: string[]; styles?: string }): string {
-		return `<tr style="${styles}">${cells.map(cell => `<td style="${styles}">${cell || ''}</td>`).join('')}</tr>`;
+	generateRow({
+		cells,
+		styles = 'border: 1px solid #000;',
+		directionStyle = '',
+	}: {
+		cells: string[];
+		styles?: string;
+		directionStyle?: string;
+	}): string {
+		return `<tr style="${styles}">${cells
+			.map(cell => `<td style="${styles} ${directionStyle}">${cell || ''}</td>`)
+			.join('')}</tr>`;
 	}
 }
