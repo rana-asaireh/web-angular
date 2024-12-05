@@ -7,7 +7,7 @@ export const SUMMARY_OF_QUALIFICATIONS_TABLE_HEADERS: Translation = {
 		GRADUATION_DATE: 'Graduation Date',
 		NAME_OF_SCHOOL_UNIVERSITY: 'Name of School/University',
 		GPA: 'GPA',
-		CITY_COUNTRY: 'City/Country',
+		CITY_COUNTRY: 'Country/City',
 	},
 	AR: {
 		DEGREE_CONFERRED: 'المؤهلات الدراسية',
@@ -15,6 +15,6 @@ export const SUMMARY_OF_QUALIFICATIONS_TABLE_HEADERS: Translation = {
 		GRADUATION_DATE: 'تاريخ الانتهاء',
 		NAME_OF_SCHOOL_UNIVERSITY: 'الجامعة/المدرسة',
 		GPA: 'الدرجة',
-		CITY_COUNTRY: 'المدينة/الدولة',
+		CITY_COUNTRY: 'الدولة/المدينة',
 	},
 };
