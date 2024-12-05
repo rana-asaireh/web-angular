@@ -500,10 +500,11 @@ export class DynamicDocumentService {
 			data: educationInformation,
 			headers: translatedHeaders,
 			headerStyles: 'text-align: center;border: 1px solid #000',
-			rowGenerator: education => {
+			rowGenerator: (education, rowIndex) => {
 				const { cells } = this.prepareSummaryOfQualificationsRow({ education, lang });
 				return this.tableService.generateRow({
 					cells,
+					rowIndex: `summaryOfQualifications_${rowIndex}`,
 				});
 			},
 			styles: 'border-collapse: collapse; border: 1px solid #000; width: 100%; text-align: center',
@@ -521,11 +522,14 @@ export class DynamicDocumentService {
 		return this.tableService.generateTable({
 			data: emergencyContentDetails,
 			headers: [],
-			rowGenerator: ({
-				_emergencyname_text_input,
-				_emergencyrelative__dropdown_list,
-				_emergencyphone_number_phone,
-			}: EmergencyContentDetail) =>
+			rowGenerator: (
+				{
+					_emergencyname_text_input,
+					_emergencyrelative__dropdown_list,
+					_emergencyphone_number_phone,
+				}: EmergencyContentDetail,
+				rowIndex,
+			) =>
 				this.tableService.generateRow({
 					cells: [
 						_emergencyname_text_input || '',
@@ -533,6 +537,7 @@ export class DynamicDocumentService {
 						_emergencyphone_number_phone || '',
 					],
 					directionStyle,
+					rowIndex: `emergencyContentDetails_${rowIndex}`,
 				}),
 			styles: 'border-collapse: collapse; border: 1px solid #000; width: 100%; text-align: center',
 		});
@@ -552,12 +557,12 @@ export class DynamicDocumentService {
 				: '';
 		const graduationDate = end_date ? yearMonthDay(generateDateObject(end_date)) : '';
 		const university = university_or_school?.translations?.[lang]?.job_seeker || '';
-		const cityCountry = `${country?.translations?.[lang]?.job_seeker || ''}${
-			country?.translations?.[lang]?.job_seeker ? '/' : ''
+		const countryCity = `${country?.translations?.[lang]?.job_seeker || ''}${
+			city?.translations?.[lang]?.job_seeker ? '/' : ''
 		}${city?.translations?.[lang]?.job_seeker || ''}`;
 
 		return {
-			cells: [degree, totalYearsOfStudy, graduationDate, university, grade, cityCountry],
+			cells: [degree, totalYearsOfStudy, graduationDate, university, grade, countryCity],
 		};
 	}
 }
