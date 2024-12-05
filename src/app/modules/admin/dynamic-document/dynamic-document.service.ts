@@ -552,7 +552,7 @@ export class DynamicDocumentService {
 		const graduationDate = end_date ? yearMonthDay(generateDateObject(end_date)) : '';
 		const university = university_or_school?.translations?.[lang]?.job_seeker || '';
 		const cityCountry = `${country?.translations?.[lang]?.job_seeker || ''}${
-			country?.translations?.[lang]?.job_seeker ? ' / ' : ''
+			country?.translations?.[lang]?.job_seeker ? '/' : ''
 		}${city?.translations?.[lang]?.job_seeker || ''}`;
 
 		return {
