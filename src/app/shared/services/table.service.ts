@@ -13,7 +13,7 @@ export class TableService {
 	}: {
 		data: T[];
 		headers?: string[];
-		rowGenerator: (item: T) => string;
+		rowGenerator: (item: T, rowIndex: number) => string;
 		styles?: string;
 		headerStyles?: string;
 	}): string {
@@ -34,13 +34,21 @@ export class TableService {
 		cells,
 		styles = 'border: 1px solid #000;',
 		directionStyle = '',
+		rowIndex,
 	}: {
 		cells: string[];
 		styles?: string;
 		directionStyle?: string;
+		rowIndex: string;
 	}): string {
 		return `<tr style="${styles}">${cells
-			.map(cell => `<td style="${styles} ${directionStyle}">${cell || ''}</td>`)
+			.map(
+				(cell, index) => `<td style="${styles} ${directionStyle}">
+				<input style="border:none; width:95%; text-align: center;" type="text" name="_${index}_${rowIndex}" value="${
+					cell || ''
+				}" />
+				</td>`,
+			)
 			.join('')}</tr>`;
 	}
 }
