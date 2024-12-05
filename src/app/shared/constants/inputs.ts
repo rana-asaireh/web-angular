@@ -52,7 +52,6 @@ export const FORM_INPUT_BUILDER_TYPES = {
 	DATE: 'date',
 	PHONE: 'phone',
 	TIME_PICKER: 'timePicker',
-	COLOR_PICKER: 'colorPicker',
 };
 
 export const INPUT_BUILDER_TYPES = {
