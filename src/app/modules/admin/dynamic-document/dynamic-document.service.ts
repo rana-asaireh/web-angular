@@ -517,6 +517,7 @@ export class DynamicDocumentService {
 		emergencyContentDetails: EmergencyContentDetail[];
 		lang: string;
 	}): string {
+		const directionStyle = lang.toLowerCase() === LANGUAGE.AR ? 'direction: ltr' : '';
 		return this.tableService.generateTable({
 			data: emergencyContentDetails,
 			headers: [],
@@ -531,7 +532,7 @@ export class DynamicDocumentService {
 						_emergencyrelative__dropdown_list?.translations?.[lang]?.job_seeker || '',
 						_emergencyphone_number_phone || '',
 					],
-					directionStyle: lang.toLowerCase() === LANGUAGE.AR ? 'direction: ltr' : '',
+					directionStyle,
 				}),
 			styles: 'border-collapse: collapse; border: 1px solid #000; width: 100%; text-align: center',
 		});
