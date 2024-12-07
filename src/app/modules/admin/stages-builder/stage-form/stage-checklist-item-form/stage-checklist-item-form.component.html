@@ -102,52 +102,86 @@
 				</div>
 			</div>
 
+			<div class="border-bottom p-4 row">
+				<div>
+					<label class="font-weight-bolder">
+						{{ 'settings.stages_builder.in_charge' | translate
+						}}<span class="text-danger fs-13" [ngbTooltip]="'validation.is_required' | translate">*</span>
+					</label>
+					<div class="d-flex align-items-center">
+						<span> {{ 'settings.stages_builder.static_incharge' | translate }} </span>
+						<div class="mx-3">
+							<hyr-dynamic-input-painter
+								class="col-auto px-0"
+								[inputData]="isMultiLevelInchargeUsers"
+								[formGroup]="form"
+								(checkboxUpdated)="multiLevelInchargeUpdated()"
+							></hyr-dynamic-input-painter>
+						</div>
+					</div>
+					<div class="mt-4 pr-3" *ngIf="form.value.is_multi_levels_incharge">
+						<hyr-form-input
+							[input]="inchargeLevelsCounter"
+							(decrement)="removeLastInchargeLevel()"
+							(increment)="addInchargeLevel()"
+							[form]="form"
+						></hyr-form-input>
+					</div>
+				</div>
+			</div>
 			<div class="col-12 px-2 pt-3 pb-4">
-				<div class="d-flex flex-column">
+				<div
+					class="d-flex flex-column"
+					*ngFor="let level of inchargeLevels?.controls; let index = index; let last = last"
+					class="px-2 pt-4"
+					[ngClass]="{ 'pb-4': last }"
+				>
 					<label class="mt-2 font-weight-bolder text-capitalize"
-						>{{ 'settings.stages_builder.in_charge' | translate }}
+						><span *ngIf="form.value.is_multi_levels_incharge"> {{ index + 1 }}- </span>
+						{{ 'settings.stages_builder.in_charge' | translate }}
 						<hyr-required-field-indicator></hyr-required-field-indicator>
 					</label>
 					<div
 						class="d-flex flex-column gap-2 text-capitalize"
 						*ngIf="!form.value.two_way_upload || !form.value.document"
 					>
-						<hyr-form-input
-							[input]="uploadFromRecruiter"
-							[form]="form"
+						<hyr-dynamic-input-painter
+							[inputData]="uploadFromRecruiter"
+							[formGroup]="inchargeLevelGroup(index)"
 							(checkboxUpdated)="inChargeCheckBoxUpdated()"
-						></hyr-form-input>
-						<hyr-form-input
-							[input]="uploadFromHiringManager"
-							[form]="form"
+						></hyr-dynamic-input-painter>
+						<hyr-dynamic-input-painter
+							[inputData]="uploadFromHiringManager"
+							[formGroup]="inchargeLevelGroup(index)"
 							(checkboxUpdated)="inChargeCheckBoxUpdated()"
-						></hyr-form-input>
-						<hyr-form-input
-							[input]="uploadFromAgency"
-							[form]="form"
+						></hyr-dynamic-input-painter>
+						<hyr-dynamic-input-painter
+							[inputData]="uploadFromAgency"
+							[formGroup]="inchargeLevelGroup(index)"
 							(checkboxUpdated)="inChargeCheckBoxUpdated()"
 							*ngIf="selectedInputType !== BAYANATI_GRADE && !multiEmployerEnabled"
-						></hyr-form-input>
-						<hyr-form-input
-							[input]="uploadFromCandidate"
-							[form]="form"
+						></hyr-dynamic-input-painter>
+						<hyr-dynamic-input-painter
+							[inputData]="uploadFromCandidate"
+							[formGroup]="inchargeLevelGroup(index)"
 							(checkboxUpdated)="inChargeCheckBoxUpdated()"
 							*ngIf="selectedInputType !== BAYANATI_GRADE"
-						></hyr-form-input>
-						<hyr-form-input
-							[input]="uploadFromOfficer"
-							[form]="form"
+						></hyr-dynamic-input-painter>
+						<hyr-dynamic-input-painter
+							[inputData]="uploadFromOfficer"
+							[formGroup]="inchargeLevelGroup(index)"
 							(checkboxUpdated)="inChargeCheckBoxUpdated()"
 							*ngIf="selectedInputType !== BAYANATI_GRADE"
-						></hyr-form-input>
-						<hyr-form-input
+						></hyr-dynamic-input-painter>
+						<hyr-dynamic-input-painter
 							class="officer-list w-100"
-							[input]="inchargeOfficers"
-							[form]="form"
+							[inputData]="inchargeOfficers"
+							[formGroup]="inchargeLevelGroup(index)"
 							(dropdownChanged)="officersListUpdated()"
 							(dropDownSearch)="loadOfficers($event.data.term)"
+							[disabled]="!form.value?.inchargeLevels?.[index].uploadFromOfficer"
 							*ngIf="selectedInputType !== BAYANATI_GRADE"
-						></hyr-form-input>
+						></hyr-dynamic-input-painter>
 					</div>
 					<div class="d-flex row" *ngIf="form.value.document && form.value.two_way_upload">
 						<hyr-dynamic-input-painter
@@ -156,14 +190,14 @@
 							class="col-12 col-lg-4 mt-2"
 							(dropDownChanged)="level1InchargeChanged()"
 						></hyr-dynamic-input-painter>
-						<hyr-form-input
+						<hyr-dynamic-input-painter
 							class="col-12 col-lg-4 mt-2"
-							[input]="inchargeOfficers"
-							[form]="form"
+							[inputData]="inchargeOfficers"
+							[formGroup]="form"
 							(dropdownChanged)="officersListUpdated()"
 							(dropDownSearch)="loadOfficers($event.data.term)"
 							*ngIf="form.value.level1_incharge?.includes(IN_CHARGE.OFFICER)"
-						></hyr-form-input>
+						></hyr-dynamic-input-painter>
 					</div>
 					<div class="d-flex row" *ngIf="form.value.document && form.value.two_way_upload">
 						<hyr-dynamic-input-painter
@@ -172,14 +206,14 @@
 							class="col-12 col-lg-4 mt-2"
 							(dropDownChanged)="level2InchargeChanged()"
 						></hyr-dynamic-input-painter>
-						<hyr-form-input
+						<hyr-dynamic-input-painter
 							class="col-12 col-lg-4 mt-2"
-							[input]="inchargeOfficers"
-							[form]="form"
+							[inputData]="inchargeOfficers"
+							[formGroup]="form"
 							(dropdownChanged)="officersListUpdated()"
 							(dropDownSearch)="loadOfficers($event.data.term)"
 							*ngIf="form.value.level2_incharge?.includes(IN_CHARGE.OFFICER)"
-						></hyr-form-input>
+						></hyr-dynamic-input-painter>
 					</div>
 					<div class="text-danger fs-11">
 						<div *ngIf="inChargeRequiredError" class="my-1">
@@ -219,9 +253,9 @@
 						*ngIf="form.value.document"
 						(checkboxUpdated)="twoWayUploadChanged()"
 					></hyr-form-input>
-					<hyr-form-input
-						[input]="availableForJobSeeker"
-						[form]="form"
+					<hyr-dynamic-input-painter
+						[inputData]="availableForJobSeeker"
+						[formGroup]="form"
 						*ngIf="
 							(form.value.document &&
 								!form.value.two_way_upload &&
@@ -232,7 +266,7 @@
 							form?.value?.inputTypes === DYNAMIC_DOCUMENT
 						"
 						(checkboxUpdated)="availableForJobSeekerUpdated()"
-					></hyr-form-input>
+					></hyr-dynamic-input-painter>
 					<hyr-dynamic-input-painter
 						class="text-capitalize"
 						*ngIf="form.value.document && !form.value.two_way_upload"

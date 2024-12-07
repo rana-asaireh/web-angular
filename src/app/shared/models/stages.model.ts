@@ -97,6 +97,7 @@ export interface CheckListItem {
 	incharge: string[];
 	_id: string;
 	name: string;
+	incharge_levels: InchargeLevels[];
 	project_locations: string[];
 	exclude_project_locations: boolean;
 	candidate_nationalities: string[];
@@ -129,6 +130,12 @@ export interface CheckListItem {
 	dynamic_doc_emails?: string[];
 	order: number;
 	toBeRemoved?: boolean;
+}
+
+export interface InchargeLevels {
+	order: number;
+	incharge: string[];
+	incharge_officers: User[];
 }
 
 export interface ActionCategory {

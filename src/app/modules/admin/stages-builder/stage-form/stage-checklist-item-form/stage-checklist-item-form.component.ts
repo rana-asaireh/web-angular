@@ -11,8 +11,7 @@ import { InputBuilderService } from '@shared/components/input-builder/input-buil
 import { List } from '@shared/models/dropdown-values.model';
 import { DynamicDocumentsList } from '@shared/models/dynamic-document.model';
 import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
-import { DropDownValue } from '@shared/models/marital.model';
-import { CheckListItem, CustomEmail } from '@shared/models/stages.model';
+import { CheckListItem, CustomEmail, InchargeLevels } from '@shared/models/stages.model';
 import { User, UsersList } from '@shared/models/user.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { Observable } from 'rxjs';
@@ -95,22 +94,23 @@ export class StageChecklistItemFormComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	};
-	inchargeOfficers: InputBase<string> = new Dropdown({
+	inchargeOfficers: DynamicInput = {
 		key: 'incharge_officers',
 		label: 'settings.stages_builder.officers',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		options: [],
 		config: {
-			isDisabled: true,
 			hideTopLabel: true,
 			isSearchable: true,
 			multiple: true,
 		},
-	});
+	};
 	officerApprovers: DynamicInput = {
 		key: 'officer_approvers',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		label: 'settings.stages_builder.officers',
 		options: [],
+
 		config: {
 			hideTopLabel: true,
 			multiple: true,
@@ -182,53 +182,60 @@ export class StageChecklistItemFormComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	});
-	availableForJobSeeker: InputBase<boolean> = new Checkbox({
+	availableForJobSeeker: DynamicInput = {
 		key: 'available_for_job_seeker',
 		label: 'settings.stages_builder.available_for_job_seeker',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {
 			hideTopLabel: true,
 		},
-	});
-	uploadFromRecruiter: InputBase<boolean> = new Checkbox({
+	};
+	uploadFromRecruiter: DynamicInput = {
 		key: 'uploadFromRecruiter',
 		label: 'settings.stages_builder.recruiter',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+
 		placeholder: '',
 		config: {
 			hideTopLabel: true,
 		},
-	});
-	uploadFromHiringManager: InputBase<boolean> = new Checkbox({
+	};
+	uploadFromHiringManager: DynamicInput = {
 		key: 'uploadFromHiringManager',
 		label: 'settings.stages_builder.hiring_manager',
 		placeholder: '',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {
 			hideTopLabel: true,
 		},
-	});
-	uploadFromAgency: InputBase<boolean> = new Checkbox({
+	};
+	uploadFromAgency: DynamicInput = {
 		key: 'uploadFromAgency',
 		label: 'settings.stages_builder.agency',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		placeholder: '',
 		config: {
 			hideTopLabel: true,
 		},
-	});
-	uploadFromCandidate: InputBase<boolean> = new Checkbox({
+	};
+	uploadFromCandidate: DynamicInput = {
 		key: 'uploadFromCandidate',
 		label: 'settings.stages_builder.candidate',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		placeholder: '',
 		config: {
 			hideTopLabel: true,
 		},
-	});
-	uploadFromOfficer: InputBase<boolean> = new Checkbox({
+	};
+	uploadFromOfficer: DynamicInput = {
 		key: 'uploadFromOfficer',
 		label: 'settings.stages_builder.onboarding_officer',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		placeholder: '',
 		config: {
 			hideTopLabel: true,
 		},
-	});
+	};
 	dynamicDocument: InputBase<string> = new Dropdown({
 		key: 'dynamic_document',
 		label: 'settings.form_builder.dynamic_document',
@@ -398,7 +405,25 @@ export class StageChecklistItemFormComponent implements OnInit {
 			multiple: true,
 		},
 	};
-
+	isMultiLevelInchargeUsers: DynamicInput = {
+		key: 'is_multi_levels_incharge',
+		label: 'settings.stages_builder.multi_levels_incharge',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			isSwitch: true,
+			hideTopLabel: true,
+		},
+	};
+	inchargeLevelsCounter = new Counter({
+		key: 'inchargeLevelsCounter',
+		label: 'settings.stages_builder.number_of_incharge',
+		value: 1,
+		config: {
+			isReadOnly: true,
+			min: 1,
+			isDisabled: true,
+		},
+	});
 	inChargeRequiredError = false;
 	canApproveError = false;
 	selectedProjectLocations: any[] = [];
@@ -417,7 +442,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 	selectedUsers: string[] = [];
 	officers: User[] = [];
 	showCanApprove = false;
-	dropDownOptions: DropDownValue[] = [];
+	dropDownOptions: Option[] = [];
 	selectedInputType = '';
 	BAYANATI_GRADE = BAYANATI_GRADE;
 	isUploading = false;
@@ -516,6 +541,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 					option: `settings.stages_builder.${incharge.toLowerCase()}`,
 				};
 			});
+
 		this.level1Incharge = {
 			...this.level1Incharge,
 			options: this.inchargeOptions,
@@ -723,6 +749,10 @@ export class StageChecklistItemFormComponent implements OnInit {
 			...this.approversLevelsCounter,
 			value: this.itemObject?.can_confirm.length || 1,
 		};
+		this.inchargeLevelsCounter = {
+			...this.inchargeLevelsCounter,
+			value: this.itemObject?.can_confirm.length || 1,
+		};
 
 		this.form = this.inputsGeneratorService.generateFormGroup([
 			this.name,
@@ -732,24 +762,16 @@ export class StageChecklistItemFormComponent implements OnInit {
 			this.excludeCandidateNationalities,
 			this.countryOfResidence,
 			this.excludeCountriesOfResidence,
-
-			this.uploadFromRecruiter,
-			this.uploadFromHiringManager,
-			this.uploadFromAgency,
-			this.uploadFromCandidate,
-			this.uploadFromOfficer,
-			this.inchargeOfficers,
-
 			this.documentUpload,
 			this.requiredField,
-			this.availableForJobSeeker,
 			this.twoWayUpload,
 
 			this.approversLevelsCounter,
-
+			this.inchargeLevelsCounter,
 			this.dynamicDocument,
 		]);
 		this.form.addControl('levels', new FormArray([new FormGroup({})]));
+		this.form.addControl('inchargeLevels', new FormArray([new FormGroup({})]));
 		this.initializeSalaryScaleLevels();
 		this.itemObject?.can_confirm.forEach((_, index) => {
 			if (index > 0) {
@@ -991,12 +1013,6 @@ export class StageChecklistItemFormComponent implements OnInit {
 			this.enableDisableControl(this.officerCanConfirm.key, true);
 		}
 
-		this.enableDisableUploadFromOfficer(
-			formValue[this.uploadFromOfficer.key] ||
-				formValue.level1_incharge?.includes(IN_CHARGE.OFFICER) ||
-				formValue.level2_incharge?.includes(IN_CHARGE.OFFICER),
-		);
-
 		// Handle Document upload
 		this.showCanApprove = formValue[this.documentUpload.key] || dynamicDocument;
 
@@ -1048,27 +1064,6 @@ export class StageChecklistItemFormComponent implements OnInit {
 		this.inChargeCheckBoxUpdated();
 	}
 
-	enableDisableUploadFromOfficer(enabled: boolean): void {
-		if (!!enabled) {
-			this.form?.controls?.incharge_officers?.enable();
-			if (this.inchargeOfficers.config) {
-				this.inchargeOfficers.config.isDisabled = false;
-				this.inchargeOfficers.config.required = true;
-				this.form?.controls?.incharge_officers?.setValidators(Validators.required);
-			}
-		} else {
-			this.form?.controls?.incharge_officers?.reset();
-			this.form?.controls?.incharge_officers?.clearValidators();
-			this.form?.controls?.incharge_officers?.disable();
-			if (this.inchargeOfficers.config) {
-				this.inchargeOfficers.config.isDisabled = true;
-				this.inchargeOfficers.config.required = false;
-			}
-			// refill lists if disabled
-			this.officersListUpdated();
-		}
-	}
-
 	canConfirmCheckboxUpdated(index?: number): void {
 		this.validateForm();
 		if (index !== undefined && index >= 0) {
@@ -1103,6 +1098,40 @@ export class StageChecklistItemFormComponent implements OnInit {
 		ducumentUploadControl?.updateValueAndValidity();
 	}
 
+	getInchargeLevels(): InchargeLevels[] {
+		const inchargeLevelsValue = this.form?.getRawValue()?.inchargeLevels;
+		const inchargeLevels: InchargeLevels[] = [];
+		inchargeLevelsValue.forEach((levelItem: any, index: number) => {
+			const level: InchargeLevels = {
+				order: index + 1,
+				incharge_officers: [],
+				incharge: [],
+			};
+			const incharge = level.incharge;
+
+			if (levelItem.uploadFromRecruiter) {
+				incharge.push(IN_CHARGE.RECRUITER);
+			}
+			if (levelItem?.uploadFromHiringManager) {
+				incharge.push(IN_CHARGE.HIRING_MANAGER);
+			}
+			if (levelItem?.uploadFromAgency) {
+				incharge.push(IN_CHARGE.AGENCY);
+			}
+			if (levelItem?.uploadFromCandidate) {
+				incharge.push(IN_CHARGE.CANDIDATE);
+			}
+			if (levelItem?.uploadFromOfficer) {
+				incharge.push(IN_CHARGE.OFFICER);
+				if (levelItem?.incharge_officers?.length) {
+					level.incharge_officers = levelItem?.incharge_officers;
+				}
+			}
+			inchargeLevels.push(level);
+		});
+		return inchargeLevels;
+	}
+
 	closePopup(): void {
 		this.form?.markAllAsTouched();
 		this.inChargeRequiredError = !this.isInChargeValid();
@@ -1119,9 +1148,14 @@ export class StageChecklistItemFormComponent implements OnInit {
 		if (this.form?.valid && !this.inChargeRequiredError && !this.canApproveError) {
 			const formValue = this.form.getRawValue();
 			const isDocument = !!formValue.document;
-			const inchargeOfficers = this?.form?.value?.incharge_officers;
-			const incharge = this.getInCharge(formValue);
-			if ((incharge.length && incharge.every(role => role === IN_CHARGE.CANDIDATE)) || formValue.two_way_upload) {
+			const incharge = this.getInchargeLevels();
+			if (
+				(incharge.length &&
+					incharge.some(inchargeLevel =>
+						inchargeLevel.incharge.some(role => role === IN_CHARGE.CANDIDATE),
+					)) ||
+				formValue.two_way_upload
+			) {
 				formValue.available_for_job_seeker = false;
 			}
 			const selectedUnits = this.salaryRangeService.getSelectedUnitsFromFormValue({
@@ -1139,9 +1173,9 @@ export class StageChecklistItemFormComponent implements OnInit {
 				incharge:
 					formValue.document && formValue.two_way_upload
 						? [...formValue.level1_incharge, ...formValue.level2_incharge]
-						: incharge,
-				incharge_officers: inchargeOfficers,
+						: undefined,
 				can_confirm: isApprover,
+				incharge_levels: incharge,
 				...(!isDocument && { input_definition: this.getInputDefinition() }),
 				selectedProjectLocations: this.selectedProjectLocations,
 				exclude_project_locations: !!formValue.exclude_project_locations,
@@ -1369,19 +1403,20 @@ export class StageChecklistItemFormComponent implements OnInit {
 
 	getInCharge(checkListItem: any): string[] {
 		const inCharge = [];
-		if (checkListItem.uploadFromRecruiter) {
+		const lastInchargeLevel = checkListItem?.inchargeLevels?.slice(-1)?.[0];
+		if (lastInchargeLevel.uploadFromRecruiter) {
 			inCharge.push(IN_CHARGE.RECRUITER);
 		}
-		if (checkListItem.uploadFromHiringManager) {
+		if (lastInchargeLevel?.uploadFromHiringManager) {
 			inCharge.push(IN_CHARGE.HIRING_MANAGER);
 		}
-		if (checkListItem.uploadFromAgency) {
+		if (lastInchargeLevel?.uploadFromAgency) {
 			inCharge.push(IN_CHARGE.AGENCY);
 		}
-		if (checkListItem.uploadFromCandidate) {
+		if (lastInchargeLevel?.uploadFromCandidate) {
 			inCharge.push(IN_CHARGE.CANDIDATE);
 		}
-		if (checkListItem.uploadFromOfficer) {
+		if (lastInchargeLevel?.uploadFromOfficer) {
 			inCharge.push(IN_CHARGE.OFFICER);
 		}
 		return inCharge;
@@ -1513,18 +1548,14 @@ export class StageChecklistItemFormComponent implements OnInit {
 		const inchargeOfficers = this?.form?.value?.incharge_officers || [];
 		const officerApprovers = this?.form?.value?.officer_approvers || [];
 		this.selectedUsers = [...inchargeOfficers, ...officerApprovers];
-		const availableOptions: DropDownValue[] = this.dropDownOptions.filter(
-			(option: DropDownValue) => !this.selectedUsers.includes(option.key),
+		const availableOptions: Option[] = this.dropDownOptions.filter(
+			(option: Option) => !this.selectedUsers.includes(option._id),
 		);
 		this.inchargeOfficers.options = twoWayUpload ? this.dropDownOptions : availableOptions;
+		this.inchargeOfficers = { ...this.inchargeOfficers };
 		this.officerApprovers = {
 			...this.officerApprovers,
-			options: (twoWayUpload ? this.dropDownOptions : availableOptions).map((option: DropDownValue) => {
-				return {
-					_id: option.key,
-					option: option.value,
-				};
-			}),
+			options: twoWayUpload ? this.dropDownOptions : availableOptions,
 		};
 	}
 
@@ -1534,22 +1565,17 @@ export class StageChecklistItemFormComponent implements OnInit {
 				.map((officer, index) => {
 					return {
 						id: index,
-						key: officer._id,
-						value: officer?.full_name || officer.first_name,
+						_id: officer._id,
+						option: officer?.full_name || officer.first_name,
 					};
 				})
 				.filter((option, position, arr) => {
-					return arr.map(theOption => theOption?.key).indexOf(option?.key) === position;
+					return arr.map(theOption => theOption?._id).indexOf(option?._id) === position;
 				});
 			this.inchargeOfficers.options = this.dropDownOptions;
 			this.officerApprovers = {
 				...this.officerApprovers,
-				options: this.dropDownOptions.map(option => {
-					return {
-						_id: option.key,
-						option: option.value,
-					};
-				}),
+				options: this.dropDownOptions,
 			};
 			resolve();
 		});
@@ -1559,8 +1585,15 @@ export class StageChecklistItemFormComponent implements OnInit {
 		return this.form?.get('levels') as FormArray;
 	}
 
+	get inchargeLevels(): FormArray {
+		return this.form?.get('inchargeLevels') as FormArray;
+	}
+
 	levelGroup(index: number): FormGroup {
 		return this.levels.controls[index] as FormGroup;
+	}
+	inchargeLevelGroup(index: number): FormGroup {
+		return this.inchargeLevels.controls[index] as FormGroup;
 	}
 
 	addLevel(): void {
@@ -1595,6 +1628,38 @@ export class StageChecklistItemFormComponent implements OnInit {
 		}
 	}
 
+	multiLevelInchargeUpdated(): void {
+		if (!this.form?.getRawValue().is_multi_levels_incharge && this.inchargeLevels.length > 1) {
+			while (this.inchargeLevels.length > 1) {
+				this.inchargeLevels.removeAt(this.levels.length - 1);
+			}
+			this.inchargeLevelsCounter.value = 1;
+		}
+		if (
+			this.form?.getRawValue().is_multi_levels_incharge &&
+			this.itemObject &&
+			this.itemObject?.incharge_levels.length > 1
+		) {
+			this.itemObject?.incharge_levels.forEach((_, index) => {
+				if (index > 0) {
+					this.addInchargeLevel();
+				}
+			});
+			this.inchargeLevelsCounter.value = this.levels.controls.length;
+			this.fillFormWithCheckListItem(this.itemObject);
+		}
+	}
+
+	addInchargeLevel(): void {
+		this.inchargeLevels.push(new FormGroup({}));
+		this.form?.controls.inchargeLevelsCounter.patchValue(this.inchargeLevels.length);
+	}
+
+	removeLastInchargeLevel(): void {
+		this.inchargeLevels.removeAt(this.inchargeLevels.length - 1);
+		this.form?.controls.inchargeLevelsCounter.patchValue(this.inchargeLevels.length);
+	}
+
 	enableDisableCanApprovers({ key, dependingOnKey }: { key: string; dependingOnKey: string }): void {
 		this.levels.controls.forEach(formGroup => {
 			if (!formGroup.get(dependingOnKey)?.value) {
@@ -1615,11 +1680,6 @@ export class StageChecklistItemFormComponent implements OnInit {
 			),
 		};
 
-		this.enableDisableUploadFromOfficer(
-			formValue[this.uploadFromOfficer.key] ||
-				formValue.level1_incharge?.includes(IN_CHARGE.OFFICER) ||
-				formValue.level2_incharge?.includes(IN_CHARGE.OFFICER),
-		);
 		this.ref.detectChanges();
 		this.disableLevel2Approvers();
 	}
@@ -1633,11 +1693,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 				(option: Option) => !formValue?.[this.level2Incharge.key]?.includes(option._id),
 			),
 		};
-		this.enableDisableUploadFromOfficer(
-			formValue[this.uploadFromOfficer.key] ||
-				formValue.level1_incharge?.includes(IN_CHARGE.OFFICER) ||
-				formValue.level2_incharge?.includes(IN_CHARGE.OFFICER),
-		);
+
 		this.disableLevel2Approvers();
 	}
 
