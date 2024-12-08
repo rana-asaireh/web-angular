@@ -30,7 +30,7 @@ export class MicrosoftSettingsComponent implements OnChanges {
 
 	microsoftApiLink: DynamicInput = {
 		key: 'microsoft_api_link',
-		label: 'technical_settings.microsoft.api_link',
+		label: 'technical_settings.microsoft.api_link_v1',
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 		validations: {
 			exists: true,

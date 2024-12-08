@@ -6,13 +6,13 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { InputBase, Option } from '@shared/components/form-inputs/input-base';
 import { populateDropDownItems } from '@shared/utilities/drop-down-items';
 import { UsersService } from 'src/app/modules/admin/users/services/users.service';
-import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { JobPostListService } from '../../job-post-list.service';
 import { JobPost } from '@shared/models/job-post-item.model';
 import { OrgStructure } from '@shared/models/job-post.model';
 import { FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 @Component({
 	selector: 'hyr-add-recruiter-modal',
 	templateUrl: './add-recruiter-modal.component.html',
@@ -35,24 +35,11 @@ export class AddRecruiterModalComponent implements OnInit {
 	}[] = [];
 	recruitersList: AdminsList | null = null;
 	listOfRecruiters: Admin[] | null = null;
-	selectedOrgStructures: string[] = [];
-	orgStructureRecruitersSchemas: any[] = [];
+	isRecruitersDropdownRequired = false;
 	recruitersListFormArray: FormArray = new FormArray([]);
 	controls: InputBase<string>[] = [];
 	jobsListExists = true;
-	recruiters: InputBase<string> = new Dropdown({
-		key: 'recruiters',
-		label: '',
-		value: '',
-		placeholder: 'man_power_plan.recruiters_v2',
-		options: [],
-		config: {
-			hideTopLabel: true,
-			multiple: true,
-			isSearchable: true,
-			currentOption: [],
-		},
-	});
+	recruitersDropdown!: InputBase<string>;
 	modalSchema: ModalWrapper = {
 		title: 'man_power_plan.add_recruiters_to_this_job',
 		isCloseButtonShown: false,
@@ -69,12 +56,18 @@ export class AddRecruiterModalComponent implements OnInit {
 		private usersService: UsersService,
 		private inputGeneratorService: InputsGeneratorService,
 		private jobPostListService: JobPostListService,
+		private websiteSettingService: WebsiteSettingsService,
 	) {}
 
 	ngOnInit(): void {
+		this.isRecruitersDropdownRequired = this.websiteSettingService.getWebsiteSettings().prevent_adding_job_without_recruiter;
+		this.recruitersDropdown = this.jobPostListService.initializeRecruiterDropdown({
+			isBulkApprove: this.bulkApprove,
+			isRecruitersDropdownRequired: this.isRecruitersDropdownRequired,
+		});
 		if (!this.bulkApprove) {
 			this.setRecruitersInDropdown();
-			this.form.addControl('recruiters', this.inputGeneratorService.generateFormControl(this.recruiters));
+			this.form.addControl('recruiters', this.inputGeneratorService.generateFormControl(this.recruitersDropdown));
 		} else {
 			if (this.selectAllJobs) {
 				this.loadAllJobs();
@@ -134,7 +127,7 @@ export class AddRecruiterModalComponent implements OnInit {
 	}
 
 	addRecruiters(index: number): void {
-		const recruitersCopy = { ...this.recruiters };
+		const recruitersCopy = { ...this.recruitersDropdown };
 		recruitersCopy.options = this.orgStructureList[index]?.recruitersList;
 		this.controls.push(recruitersCopy);
 		this.orgStructureRecruiters.push(
@@ -185,6 +178,7 @@ export class AddRecruiterModalComponent implements OnInit {
 		});
 	}
 	onSubmit(): void {
+		this.form.markAllAsTouched();
 		this.isSubmitting = true;
 		if (this.bulkApprove) {
 			this.prepareApiDataForBulkApprove();
@@ -201,14 +195,16 @@ export class AddRecruiterModalComponent implements OnInit {
 					},
 				);
 		} else {
-			this.jobPostListService.assignRecruiter(this.jobPostId, this.form.value.recruiters).subscribe(
-				() => {
-					this.activeModal.close(1);
-				},
-				() => {
-					this.isSubmitting = false;
-				},
-			);
+			this.jobPostListService
+				.assignRecruiter({ jobPostId: this.jobPostId, recruiters: this.form.value.recruiters || [] })
+				.subscribe(
+					() => {
+						this.activeModal.close(1);
+					},
+					() => {
+						this.isSubmitting = false;
+					},
+				);
 		}
 	}
 
@@ -243,7 +239,7 @@ export class AddRecruiterModalComponent implements OnInit {
 	setupRecruitersFormArray(): void {
 		const orgStructureListLength = this.orgStructureList.length;
 		for (let i = 0; i < orgStructureListLength; i++) {
-			const control = this.inputGeneratorService.generateFormControl(this.recruiters);
+			const control = this.inputGeneratorService.generateFormControl(this.recruitersDropdown);
 			this.recruitersListFormArray.push(control);
 		}
 	}
@@ -266,7 +262,7 @@ export class AddRecruiterModalComponent implements OnInit {
 				])
 				.subscribe((allRecruiters: AdminsList) => {
 					allRecruiters.docs.forEach((recruiters: Admin, index: number) => {
-						this.recruiters.options?.push({
+						this.recruitersDropdown.options?.push({
 							id: index,
 							value: recruiters.full_name,
 							key: recruiters._id,

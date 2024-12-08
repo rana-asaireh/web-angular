@@ -1,5 +1,6 @@
 {
     "technical_settings": {
+        "on_hold_email_enabled": "Enable ''on Hold'' Email",
         "terms_and_conditions": "Terms & Conditions",
         "landing_page": "Landing Page",
         "privacy_policy": "Privacy Policy",
@@ -8,6 +9,7 @@
         "enable_internal_job_publish_notification" : "Enable Daily Internal Job Publish Notification",
         "prevent_agencies_from_adding_existing_candidates" : "Agency | Prevent Duplicate Candidate Accounts",
         "hide_national_security_id" : "Hide National Security ID",
+        "prevent_adding_job_without_recruiter" : "Prevent Adding a Job Without a Recruiter",
         "hide_residency_id" : "Hide Residency ID",
         "company_name_en": "Company Name (English)",
         "company_name_ar": "Company Name (Arabic)",
@@ -134,9 +136,9 @@
         "date_of_birth": "date_of_birth",
         "marital_status": "marital_status",
         "microsoft_teams": {
-            "title": "Microsoft Teams",
+            "title_v1": "Microsoft Teams",
             "enabled": "Enabled",
-            "api_link": "MSTeams API Link",
+            "api_link_v1": "MSTeams API Link",
             "client_id": "MSTeams Client Id",
             "authority": "MSTeams Authority Link"
         },
@@ -199,7 +201,7 @@
         "enable_automatic_detection_timezone": "Automatic Time Zone Detection",
         "company_name": "Company Name",
         "company_website": "Company Website",
-        "zoom_api_link": "Zoom Api Link",
+        "zoom_api_link_v1": "Zoom Api Link",
         "zoom_client_id": "Zoom Client Id",
         "zoom_secret_id": "Zoom Secret Id",
         "zoom_enabled": "Enabled",
@@ -227,7 +229,7 @@
         "microsoft": {
             "title": "Microsoft Integration",
             "enabled": "Enabled",
-            "api_link": "API Link",
+            "api_link_v1": "API Link",
             "scope": "Scope",
             "client_id": "Client id",
             "client_secret": "Client Secret",
@@ -244,7 +246,7 @@
         "inviews": {
             "title": "Inviews Integration",
             "enabled": "Enabled",
-            "api_link": "API Link",
+            "api_link_v1": "API Link",
             "secret_key": "Secret Key"
         },
         "hide_question_weight": "Hide question weight",
@@ -261,7 +263,7 @@
         "hide_my_jobs_from_candidate_side": "Hide My Jobs From Candidate Side",
         "session_timeout_controls": "Session Auto Logout",
         "token_expired_time_in_minutes": "Token Expired Time in Minutes",
-        "outlook_provider_url": "Outlook provider URL",
+        "outlook_provider_url_v2": "Outlook provider URL",
         "company_url_allow_list": "Company url allow list",
         "calculate_years_of_experience_automatically": "Calculate years of experience automatically",
         "job_customization": "Job Customization",
@@ -275,11 +277,15 @@
         "job_seeker_filter_configuration": "Job Seeker - Filter Configuration",
         "customization": "Customization",
         "registration_form_settings": "Registration Form Settings",
-        "restrict_job_post_visibility_by_registration_form": "Restrict Job Post Visibility by Registration Form",
         "registration_form_categories_enabled": "Registration form categories enabled",
+        "restrict_job_post_visibility_by_registration_form": "Restrict Job Post Visibility by Registration Form",
+        "automatic_parsing_cv_enabled": "Automatic Parsing CV Enabled",
         "show_html_and_styles_editor": "Show HTML & Styles Editor",
         "hide_html_and_styles_editor": "Hide HTML & Styles Editor",
         "show_javascript_editor": "Show Javascript Editor",
-        "hide_javascript_editor": "Hide Javascript Editor"
+        "hide_javascript_editor": "Hide Javascript Editor",
+        "disable_skills_validation": "Disable Skills Validation",
+        "approver_cycle_for_offer_requisition": "Approver Cycle for offer requisition",
+        "job_vacancy_approver_cycle_enabled": "Approver Cycle for Job Vacancy"
     }
 }

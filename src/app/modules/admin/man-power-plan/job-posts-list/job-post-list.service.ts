@@ -1,9 +1,17 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { Injectable } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { apiPaths } from '@shared/api-paths';
-import { FinalApprovers, JobPost, JobPostGETModel, JobPostsTitlesList } from '@shared/models/job-post.model';
+import {
+	FinalApprovers,
+	JobPost,
+	JobPostAction,
+	JobPostActionClickedEvent,
+	JobPostGETModel,
+	JobPostStatusApprover,
+	JobPostsTitlesList,
+} from '@shared/models/job-post.model';
 import { JobPostHiringManager } from '@shared/models/job-post-item.model';
 import { JobPost as JobPostItem } from '@shared/models/job-post-item.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -15,16 +23,23 @@ import { upperCase } from '@shared/utilities/string';
 import { JobPostingServiceGetModel, ShareJobRequestModel } from '@shared/models/job-posting-service.model';
 import { Approver } from '@shared/models/approver.model';
 import { Admin } from '@shared/models/admin.model';
-import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
+import { ADMIN_ROLES, FIXED_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { JOB_POST_ITEM_ACTIONS, JOB_STATUS } from '@shared/constants/jobs';
 import { JobAction } from '@shared/models/job-post-item.model';
 import { LANGUAGE } from '@shared/constants/website-settings';
+import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { ModalComponent } from '@shared/components/modal/modal.component';
+import { TranslateService } from '@ngx-translate/core';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
+import { InputBase } from '@shared/components/form-inputs/input-base';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class JobPostListService {
-	allJobPostActions = [
+	allJobPostActions: JobPostAction[] = [
 		{
 			key: JOB_POST_ITEM_ACTIONS.PIN,
 			label: 'man_power_plan.pin_v1',
@@ -213,11 +228,42 @@ export class JobPostListService {
 		},
 	];
 
+	budgetVacancyApprovalActions = [
+		{
+			key: JOB_POST_ITEM_ACTIONS.REJECT_VACANCY,
+			label: 'man_power_plan.reject_vacancy',
+			roles: [],
+			confirmationLabel: 'man_power_plan.reject_vacancy_confirmation',
+			icon: 'ri-close-line',
+			isReloadListOnSuccess: true,
+			toastMessage: 'man_power_plan.vacancy_rejected_successfully',
+		},
+		{
+			key: JOB_POST_ITEM_ACTIONS.APPROVE_VACANCY,
+			label: 'man_power_plan.approve_vacancy',
+			roles: [],
+			confirmationLabel: 'man_power_plan.approve_vacancy_confirmation',
+			icon: 'ri-check-double-line',
+			isReloadListOnSuccess: true,
+			toastMessage: 'man_power_plan.vacancy_approved_successfully',
+		},
+	];
+
+	jobPostActions = {
+		editJob: (event: JobPostActionClickedEvent) => this.openJobPostSubmit(event),
+		openModal: (event: JobPostActionClickedEvent) => this.openJobDetails(event),
+		deleteJob: (event: JobPostActionClickedEvent) => this.deleteJobPostItem(event),
+	};
+
 	constructor(
 		private http: HttpClient,
 		private currentUserService: CurrentUserService,
 		private modalService: NgbModal,
 		private router: Router,
+		private localStorageService: LocalStorageService,
+		private route: ActivatedRoute,
+		private translateService: TranslateService,
+		private toastService: ToastService,
 	) {}
 
 	createWithBasicDetails(data: JobPost): Observable<any> {
@@ -236,8 +282,11 @@ export class JobPostListService {
 		return this.http.put(`${apiPaths.admin.jobPosting.updateBasicDetails.replace('{job_post_id}', id)}`, data);
 	}
 
-	assignRecruiter(id: string, data: []): Observable<any> {
-		return this.http.put(`${apiPaths.admin.jobPosting.assignRecruiter.replace('{job_post_id}', id)}`, data);
+	assignRecruiter({ jobPostId, recruiters }: { jobPostId: string; recruiters: string[] }): Observable<any> {
+		return this.http.put(
+			`${apiPaths.admin.jobPosting.assignRecruiter.replace('{job_post_id}', jobPostId)}`,
+			recruiters,
+		);
 	}
 
 	bulkAssignRecruiter(data: any): Observable<any> {
@@ -375,7 +424,11 @@ export class JobPostListService {
 		});
 	}
 
-	filterActionsBasedOnJobPostStatus(status: string, jobPost?: JobPostItem): any[] {
+	filterActionsBasedOnJobPostStatus(
+		status: string,
+		jobPost?: JobPostItem,
+		websiteSettings?: WebsiteSettings,
+	): JobPostAction[] {
 		const actionsBasedOnRole = this.getActionsBasedOnRole();
 		if (status === JOB_STATUS.REQUESTED_PENDING) {
 			// cancel, put on hold, details
@@ -491,14 +544,15 @@ export class JobPostListService {
 				);
 			});
 		} else {
+			const currentUserId = this.currentUserService.getUserData().user?._id;
 			if (
-				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_REQUEST_JOB) ||
-				this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
-				jobPost?.basic_details?.hiring_managers?.some((hiringManager: JobPostHiringManager) =>
-					hiringManager?.admins?.some(
-						(admin: Admin) => admin._id === this.currentUserService.getUserData().user?._id,
-					),
-				)
+				(this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_REQUEST_JOB) ||
+					this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
+					jobPost?.basic_details?.hiring_managers?.some((hiringManager: JobPostHiringManager) =>
+						hiringManager?.admins?.some(({ _id }: Admin) => _id === currentUserId),
+					)) &&
+				(!websiteSettings?.job_vacancy_approver_cycle_enabled ||
+					jobPost?.latest_status?.status?.name === JOB_STATUS.VACANCY_REQUESTED_APPROVED)
 			) {
 				// request
 				return actionsBasedOnRole.filter(action => {
@@ -563,6 +617,40 @@ export class JobPostListService {
 			});
 		}
 		return [];
+	}
+
+	getBudgetVacancyApprovalActions(jobPost: JobPostGETModel): JobPostAction[] {
+		const defaultActions = this.getActionsByKeys({
+			keys: [JOB_POST_ITEM_ACTIONS.MODIFY_JOB, JOB_POST_ITEM_ACTIONS.DELETE_JOB],
+		});
+		const latestStatusName = jobPost.latest_status.status.name;
+		if (latestStatusName === JOB_STATUS.VACANCY_REQUESTED_APPROVED) {
+			return [...defaultActions, ...this.getActionsByKeys({ keys: [JOB_POST_ITEM_ACTIONS.REQUEST_JOB] })];
+		}
+
+		if (latestStatusName !== JOB_STATUS.VACANCY_REQUESTED_PENDING) {
+			return defaultActions;
+		}
+
+		const superAdmin = this.currentUserService.isSuperAdmin();
+		const isSiteEmployer = this.currentUserService.isSiteEmployer();
+		const currentApprover = jobPost.job_vacancy_approvers?.find(
+			({ status }) => !status || status?.status?.name === JOB_STATUS.VACANCY_REQUESTED_PENDING,
+		);
+		const isCurrentUserTurn = currentApprover?.admins?.some(({ _id }) =>
+			this.currentUserService.isCurrentUserOrOnBehalfUserExist({ targetUserId: _id }),
+		);
+
+		const canPerformAction = isCurrentUserTurn || superAdmin || isSiteEmployer;
+		if (canPerformAction) {
+			return [...defaultActions, ...this.budgetVacancyApprovalActions];
+		}
+
+		return defaultActions;
+	}
+
+	getActionsByKeys({ keys }: { keys: string[] }): JobPostAction[] {
+		return this.allJobPostActions.filter(({ key }) => keys.includes(key));
 	}
 
 	currentApproverExistsIn(approvers: Approver[] | FinalApprovers[]): boolean {
@@ -695,8 +783,11 @@ export class JobPostListService {
 	getProfileJobTitles(params: { [key in string]: string | number | boolean }): Observable<JobPostsTitlesList> {
 		return this.http.get<JobPostsTitlesList>(apiPaths.admin.jobPosting.getProfileJobTitles, { params });
 	}
-	getJobMainActionButton(status: string, jobPost: JobPostItem): any {
-		return this.filterActionsBasedOnJobPostStatus(status, jobPost).filter(action => action.isMainActionButton);
+
+	getJobMainActionButton(status: string, jobPost: JobPostItem, websiteSettings: WebsiteSettings): JobPostAction[] {
+		return this.filterActionsBasedOnJobPostStatus(status, jobPost, websiteSettings).filter(
+			action => action.isMainActionButton,
+		);
 	}
 
 	getInterviewJobTitles(params: any): Observable<{ title: string; _id: string }[]> {
@@ -706,11 +797,188 @@ export class JobPostListService {
 		});
 	}
 
+	initializeRecruiterDropdown({
+		isBulkApprove,
+		isRecruitersDropdownRequired,
+	}: {
+		isBulkApprove: boolean;
+		isRecruitersDropdownRequired: boolean;
+	}): InputBase<string> {
+		return new Dropdown({
+			key: 'recruiters',
+			label: 'man_power_plan.recruiters_v2',
+			value: '',
+			placeholder: 'man_power_plan.recruiters_v2',
+			options: [],
+			config: {
+				hideTopLabel: isBulkApprove,
+				multiple: true,
+				isSearchable: true,
+				currentOption: [],
+			},
+			validation: { required: isRecruitersDropdownRequired },
+		});
+	}
+
 	canSeeApplications({ showApplicationsByHiringManager }: { showApplicationsByHiringManager: boolean }): boolean {
 		return (
 			(showApplicationsByHiringManager && this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key)) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_LIST)
 		);
+	}
+
+	showJobDetailsButtonClicked({
+		jobPostId,
+		canShowFullJobDetails,
+	}: {
+		jobPostId: string;
+		canShowFullJobDetails?: boolean;
+	}): void {
+		canShowFullJobDetails && this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.HIRING_MANAGER)
+			? this.openJobPostSubmitForm({ jobPostId })
+			: this.ShowJobDetails({ jobPostId });
+	}
+
+	ShowJobDetails({ jobPostId }: { jobPostId: string }): void {
+		this.setPathToLocalStorage();
+		this.router.navigate([`admin/man-power-plan/details`, { jobPostId }]);
+	}
+
+	setPathToLocalStorage(): void {
+		const queryParams = this.route.snapshot.queryParams;
+		this.localStorageService.setLocalStorageItem('path', location.pathname);
+		this.localStorageService.setLocalStorageItem('queryParams', JSON.stringify(queryParams));
+	}
+
+	openJobPostSubmitForm({ jobPostId }: { jobPostId: string }): void {
+		this.setPathToLocalStorage();
+		this.router.navigate([`/admin/man-power-plan/edit-vacancy/${jobPostId}`]);
+	}
+
+	getVacancyApprovers({ orgStructureUnits }: { orgStructureUnits: string[] }): Observable<FinalApprovers[]> {
+		return this.http.get<FinalApprovers[]>(apiPaths.admin.jobPosting.getVacancyApprovers, {
+			params: {
+				org_structure_units: orgStructureUnits,
+			},
+		});
+	}
+
+	deleteJobPostItem({ jobPostId }: { jobPostId: string }): Observable<void> {
+		return new Observable(subscribe => {
+			const modalReference = this.modalService.open(ModalComponent, { centered: true });
+			modalReference.componentInstance.header = this.translateService.instant('settings.dropdown_values.delete');
+			modalReference.componentInstance.body = this.translateService.instant(
+				'man_power_plan.delete_job_post_confirmation_body',
+			);
+			modalReference.result.then(
+				() => {
+					this.deleteJobPost(jobPostId).subscribe(() => {
+						this.toastService.show(this.translateService.instant('man_power_plan.deleted_successfully'), {
+							classname: 'bg-success text-light',
+						});
+						subscribe.next();
+					});
+				},
+				() => {
+					subscribe.error();
+				},
+			);
+		});
+	}
+
+	openJobDetails({ jobPostId }: { jobPostId: string }): void {
+		this.router.navigateByUrl(`admin/man-power-plan/details;jobPostId=${jobPostId}`);
+	}
+
+	openJobPostSubmit({ jobPostId, requestJob }: { jobPostId: string; requestJob?: boolean }): void {
+		this.router.navigate(['/admin/man-power-plan/edit-vacancy/', jobPostId], {
+			queryParams: { requestJob: String(!!requestJob) },
+		});
+	}
+
+	jobPostActionClicked({
+		action,
+		jobPost,
+		requestJob,
+	}: {
+		action: string;
+		jobPost?: JobPostItem;
+		requestJob?: boolean;
+	}): void | Observable<void> {
+		if (jobPost) {
+			return this.jobPostActions[action]({ jobPostId: jobPost._id, requestJob });
+		}
+	}
+
+	generateJobPostApprovers({ jobPost }: { jobPost: JobPostItem | JobPostGETModel }): JobPostStatusApprover[] {
+		const latestStatusName = jobPost?.latest_status?.status?.name;
+		const isVacancyApprovers = [
+			JOB_STATUS.VACANCY_REQUESTED_PENDING,
+			JOB_STATUS.VACANCY_REQUESTED_APPROVED,
+			JOB_STATUS.VACANCY_REQUESTED_REJECTED,
+		].includes(latestStatusName);
+
+		if (isVacancyApprovers) {
+			return this.mapApproversToStatusApprovers(jobPost.job_vacancy_approvers || []);
+		} else {
+			return [
+				...this.mapApproversToStatusApprovers(jobPost?.basic_details?.approvers || []),
+				...this.mapApproversToStatusApprovers(jobPost?.basic_details?.final_approvers || []),
+			];
+		}
+	}
+
+	mapApproversToStatusApprovers(approvers: FinalApprovers[] | Approver[]): JobPostStatusApprover[] {
+		return approvers.map(approver => {
+			return {
+				status: this.getJobApproverStatus(approver),
+			};
+		});
+	}
+
+	getJobApproverStatus(approver: Approver | FinalApprovers): string {
+		if (!approver.status) {
+			return '';
+		}
+		const status = approver.status.status.name;
+		if ([JOB_STATUS.REQUESTED_APPROVED, JOB_STATUS.VACANCY_REQUESTED_APPROVED].includes(status)) {
+			return 'approved';
+		} else if ([JOB_STATUS.VACANCY_REQUESTED_REJECTED, JOB_STATUS.REQUESTED_REJECTED].includes(status)) {
+			return 'rejected';
+		}
+		return '';
+	}
+
+	initRoles({ websiteSettings }: { websiteSettings: WebsiteSettings }): { [key: string]: boolean } {
+		const isSuperAdmin = this.currentUserService.isSuperAdmin();
+		const isSiteManager = this.currentUserService.isSiteManager();
+		const canCreate =
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_CREATE) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
+			isSuperAdmin ||
+			isSiteManager;
+
+		const canUpdate =
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
+			isSuperAdmin ||
+			isSiteManager;
+
+		const canDelete =
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_DELETE) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
+			isSuperAdmin ||
+			isSiteManager;
+
+		const canSuggest =
+			websiteSettings.hiring_manager_suggesting_job &&
+			(this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) || isSuperAdmin || isSiteManager);
+
+		const canSeeVacancyDropDown =
+			websiteSettings.hiring_manager_suggesting_job &&
+			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key);
+
+		return { canCreate, canUpdate, canDelete, canSuggest, canSeeVacancyDropDown };
 	}
 }

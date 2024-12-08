@@ -95,7 +95,7 @@
 								class="d-none d-lg-block"
 								[jobPost]="jobPost"
 								[websiteSettings]="websiteSettings"
-								(editJobPostItem)="openJobPostSubmit($event.jobPost._id, $event.requestJob)"
+								(editJobPostItem)="openJobPostSubmit($event)"
 								(jobPostUpdated)="jobPostUpdated()"
 							></hyr-main-job-post-action>
 							<hyr-job-actions
@@ -104,21 +104,21 @@
 								[type]="type"
 								[received]="received"
 								[websiteSettings]="websiteSettings"
-								(clickedAction)="clickedAction($event)"
+								(jobPostActionClicked)="jobPostActionClicked($event)"
 							></hyr-job-actions>
 						</div>
 					</div>
 				</div>
 			</ng-template>
 			<ng-template #itemTemplate>
-				<div class="cursor-pointer" (click)="openDetails(jobPost)">
+				<div class="cursor-pointer" (click)="openDetails({jobPost})">
 					<hyr-job-post-item
 						*ngIf="userOrgStructures"
 						[jobPost]="jobPost"
 						[form]="postsFormGroup"
 						[received]="received"
-						(editJobPostItem)="openJobPostSubmit($event.jobPost._id, $event.requestJob)"
-						(deleteJobPostItem)="deleteJobPostItem($event._id)"
+						(editJobPostItem)="openJobPostSubmit($event)"
+						(deleteJobPostItem)="deleteJobPostItem({ jobPost: $event })"
 						(jobPostUpdated)="jobPostUpdated()"
 						(jobPostSelectionUpdated)="jobPostSelectionUpdated($event)"
 						[userOrgStructures]="userOrgStructures"

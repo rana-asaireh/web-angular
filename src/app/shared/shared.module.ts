@@ -171,6 +171,8 @@ import { getFieldTranslationPipe } from './pipes/get-field-translation.pipe';
 import { RemainingTimePipe } from './pipes/remaining-time.pipe';
 import { ApprovalStatusComponent } from './components/hyr-ui/components/approval-status/approval-status.component';
 import { UsersDelegationsOptionsListComponent } from '@v2/delegation/components/users-delegations-options-list/users-delegations-options-list.component';
+import { RequiredFieldIndicatorComponent } from './components/hyr-ui/components/required-field-indicator/required-field-indicator.component';
+import { ProcessStatusIndicatorComponent } from './components/hyr-ui/components/process-status-indicator/process-status-indicator.component';
 import { InputColorComponent } from '../modules/admin/settings/theme/input-color/input-color.component';
 import { ExportableFieldsComponent } from './components/exportable-fields/exportable-fields.component';
 import { ExportFieldsCheckboxComponent } from './components/exportable-fields-checkbox/exportable-fields-checkbox.component';
@@ -335,6 +337,8 @@ const components = [
 	getFieldTranslationPipe,
 	ApprovalStatusComponent,
 	UsersDelegationsOptionsListComponent,
+	RequiredFieldIndicatorComponent,
+	ProcessStatusIndicatorComponent,
 	InputColorComponent,
 	ExportFieldsCheckboxComponent,
 	ExportableFieldsComponent,

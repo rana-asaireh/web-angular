@@ -29,7 +29,7 @@ export class MsTeamsSettingsComponent implements OnChanges {
 
 	msTeamsApiLink: DynamicInput = {
 		key: 'msteams_api_link',
-		label: 'technical_settings.microsoft_teams.api_link',
+		label: 'technical_settings.microsoft_teams.api_link_v1',
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 		validations: {
 			exists: true,

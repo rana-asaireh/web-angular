@@ -15,7 +15,6 @@ import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { ShareWithClientModalComponent } from '@v2/company/_lib/components/share-with-client-modal/share-with-client-modal.component';
 import { CompanyService } from '@v2/company/_lib/services/company.service';
-
 @Component({
 	selector: 'hyr-applicants-top-bar',
 	templateUrl: './applicants-top-bar.component.html',
@@ -42,6 +41,7 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 		count: 0,
 	};
 	@Input() formGroup: FormGroup = new FormGroup({});
+	@Input() isPopulatingCv = false;
 	@Input() selectedApplicantsIdsLength = 0;
 	@Input() websiteSettings!: WebsiteSettings;
 	@Input() jobQuestionnaires: JobQuestionsGroup[] | undefined;
@@ -50,11 +50,10 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 	@Input() buttonsToShow: 'besideBackButton' | 'topBarButtons' | 'besideSearchAndFilter' | '' = '';
 	@Output() bulkFeedbackSubmitted = new EventEmitter<any>();
 	@Output() shareWithClientSubmitted = new EventEmitter();
-	@Output() cvUploaded = new EventEmitter<any>();
+	@Output() uploadCandidateCvActionClicked = new EventEmitter();
 	@Output() sortApplicantsClicked = new EventEmitter<any>();
 	@Output() questionnaireFilterSubmitted = new EventEmitter<any>();
 	@Output() actionPerformed = new EventEmitter<any>();
-	@ViewChild('uploadCvModal') uploadCvModal: any;
 	@ViewChild('bulkFeedbackModal') bulkFeedbackModal: any;
 	@ViewChild('jobQuestionnaireFilterModal') jobQuestionnaireFilterModal: any;
 	@ViewChild('bulkInterviewDetailsModal') bulkInterviewDetailsModal: any;
@@ -190,6 +189,10 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 			() => {},
 			() => {},
 		);
+	}
+
+	uploadCandidateCvClicked(): void {
+		this.uploadCandidateCvActionClicked.emit();
 	}
 
 	closeModal(isWithCallActionPerformed: boolean = true): void {

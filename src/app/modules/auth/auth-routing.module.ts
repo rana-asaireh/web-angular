@@ -16,6 +16,7 @@ import { AdminLoginComponent } from './login/admin-login/admin-login.component';
 import { AdminLoginGuard } from './guards/admin-login-guard.guard';
 import { UserConsentConfirmationComponent } from './components/user-consent-confirmation/user-consent-confirmation.component';
 import { ConsentConfirmationGuard } from './guards/consent-confirmation.gurad';
+import { CanDeactivateGuard } from '@shared/guards/can-deactivate-guard.guard';
 
 const routes: Routes = [
 	{ path: '', component: LoginComponent },
@@ -37,7 +38,12 @@ const routes: Routes = [
 	{ path: 'reset-password/:id/:token', component: ResetPasswordComponent },
 	{ path: 'reset-mfa/:id/:token', component: MultiFactorAuthComponent },
 	{ path: 'registration-forms-list', component: RegistrationFormsListContainerComponent },
-	{ path: 'job-seeker', component: RegistrationFormComponent, canActivate: [IsRegistrationCompletedGuard] },
+	{
+		path: 'job-seeker',
+		component: RegistrationFormComponent,
+		canActivate: [IsRegistrationCompletedGuard],
+		canDeactivate: [CanDeactivateGuard],
+	},
 ];
 
 @NgModule({
