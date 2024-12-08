@@ -116,6 +116,14 @@ export const apiPaths = {
 		permissions: `${environment.apiPath}/permissions/`,
 		dropdownValues: {
 			dropdownListContainsJobs: environment.apiPath + '/job-post/{list}?limit={limit}',
+			company: {
+				get: environment.apiPath + '/company/{id}?type={type}',
+				list: environment.apiPath + '/company?type={type}',
+				find: environment.apiPath + '/company?type={type}',
+				create: environment.apiPath + '/company?type={type}',
+				delete: environment.apiPath + '/company/{id}?type={type}',
+				update: environment.apiPath + '/company/{id}?type={type}',
+			},
 			sectors: {
 				get: environment.apiPath + '/sectors/{id}?type={type}',
 				list: environment.apiPath + '/sectors?type={type}',
@@ -535,6 +543,7 @@ export const apiPaths = {
 			acceptApplicant: `${environment.apiPath}/job-applications/{id}/accept`,
 			rejectApplicant: `${environment.apiPath}/job-applications/{id}/reject`,
 			sharedJobApplications: environment.apiPath + '/job-applications/current-user/shared',
+			shareWithClient: `${environment.apiPath}/job-applications/share-with-client/`,
 			checklistWithDocumentAction: environment.apiPath + '/job-applications/{id}/stage-action',
 			findApplicationDocuments: `${environment.apiPath}/job-applications/{id}/documents`,
 			downloadApplicationDocuments: `${environment.apiPath}/job-applications/{id}/documents/download`,

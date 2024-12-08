@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, ElementRef, Input, ViewChild } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 
@@ -10,7 +10,9 @@ import { InputBase } from '@shared/components/form-inputs/input-base';
 export class InputColorComponent {
 	@Input() colorInput = new InputBase<string>();
 	@Input() secondaryLabel = '';
+	@Input() withTextBox = false;
 	@Input() form: FormGroup = new FormGroup({});
+	@ViewChild('colorInputRef', { static: false, read: ElementRef }) colorInputRef?: ElementRef;
 
 	constructor() {
 		this.colorInput = {
@@ -24,5 +26,14 @@ export class InputColorComponent {
 			options: [],
 			config: {},
 		};
+	}
+
+	focusColorInput() {
+		const colorInputElement: HTMLInputElement | null = this.colorInputRef?.nativeElement.querySelector('input');
+
+		if (document.activeElement !== colorInputElement) {
+			colorInputElement?.focus();
+			colorInputElement?.click(); // Simulate a user click to open the color picker
+		}
 	}
 }
