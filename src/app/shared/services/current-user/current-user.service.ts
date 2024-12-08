@@ -641,4 +641,8 @@ export class CurrentUserService {
 		const { _id: currentUserId, on_behalf } = this.getUserData()?.user || {};
 		return (on_behalf?._id ? on_behalf._id : currentUserId) === targetUserId;
 	}
+
+	haveExportToExcelPermission({ permissionKey }: { permissionKey: string }): boolean {
+		return this.hasPermission(permissionKey);
+	}
 }

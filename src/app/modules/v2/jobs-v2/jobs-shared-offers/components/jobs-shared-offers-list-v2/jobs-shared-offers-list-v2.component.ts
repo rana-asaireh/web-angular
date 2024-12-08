@@ -31,7 +31,7 @@ export class JobsSharedOffersListV2Component implements OnInit {
 	OfferStatus = SHARED_ITEM_STATUS;
 	jobsSharedOffersSchema = getJobsSharedOffersOrProfilesSchema({});
 	searchInputValue = '';
-	hasPermissionToExportToExcel = false;
+	canExportToExcel = false;
 
 	constructor(
 		private applicationDetailService: ApplicationDetailService,
@@ -49,7 +49,9 @@ export class JobsSharedOffersListV2Component implements OnInit {
 	ngOnInit(): void {
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.currentUserId = this.userService.getUserData().user._id;
-		this.hasPermissionToExportToExcel = this.userService.hasPermission(ADMIN_ROLES.JOB_OFFER_EXPORT_TO_EXCEL);
+		this.canExportToExcel = this.userService.haveExportToExcelPermission({
+			permissionKey: ADMIN_ROLES.JOB_OFFER_EXPORT_TO_EXCEL,
+		});
 		this.router
 			.navigate([], {
 				relativeTo: this.route,

@@ -66,7 +66,7 @@ export class CandidatesListV2Component implements OnInit, OnChanges, OnDestroy {
 	searchInputValue = '';
 	JOB_POST_GENERAL = JOB_POST_GENERAL;
 	isConvertedMonthlySalaryShown = false;
-	hasPermissionToExportToExcel = false;
+	canExportToExcel = false;
 
 	constructor(
 		private websiteSettingsService: WebsiteSettingsService,
@@ -98,9 +98,9 @@ export class CandidatesListV2Component implements OnInit, OnChanges, OnDestroy {
 		this.canApplyCandidateToJob = this.websiteSettings.can_apply_candidate_to_job;
 		this.selectionActions = [this.generateBulkCandidateInvitationButton()];
 		this.isCandidateSearch = this.router.url.includes('candidate-search');
-		this.hasPermissionToExportToExcel = this.currentUserService.hasPermission(
-			ADMIN_ROLES.CANDIDATE_SEARCH_EXPORT_TO_EXCEL,
-		);
+		this.canExportToExcel = this.currentUserService.haveExportToExcelPermission({
+			permissionKey: ADMIN_ROLES.CANDIDATE_SEARCH_EXPORT_TO_EXCEL,
+		});
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
