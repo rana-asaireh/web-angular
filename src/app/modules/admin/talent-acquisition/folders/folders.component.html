@@ -72,12 +72,18 @@
 						) | translate
 					}}</span>
 					<div class="text-black-50">
-						<ng-container *ngIf="folder?.created_by?.full_name">
-							<span>{{ folder?.created_by?.full_name }}</span>
-							<span>{{ (folder?.created_by?.full_name ? 'others.on' : '') | translate }} </span>
-							<hyr-date [date]="folder?.created_at"></hyr-date>
+						<ng-container *ngIf="folder?.created_by?.full_name"
+							><ng-template #folderInfo
+								><span> {{ folder?.created_by?.full_name }} </span
+								><span> {{ (folder?.created_by?.full_name ? 'others.on' : '') | translate }} </span>
+								<hyr-date [date]="folder?.created_at"></hyr-date>
+							</ng-template>
+							<ng-container *ngIf="folder?.created_by?.full_name; else folderInfo"
+								><ng-container *ngTemplateOutlet="folderInfo"></ng-container>
+							</ng-container>
 						</ng-container>
 					</div>
+
 					<span
 						*ngIf="folder?.updated_by?.full_name || folder?.updated_by?.at"
 						class="font-weight-bolder mt-2"
@@ -90,16 +96,32 @@
 					</span>
 					<div class="text-black-50">
 						<ng-container *ngIf="folder?.updated_by?.full_name || folder?.updated_by?.at">
-							<span>{{ folder?.updated_by?.full_name || folder?.created_by?.full_name }}</span>
-							<span
-								>{{
-									(folder?.updated_by?.full_name || folder?.created_by?.full_name ? 'others.on' : '')
-										| translate
-								}}
-							</span>
-						</ng-container>
+							<ng-template #folderInfo>
+								<span>{{ folder?.updated_by?.full_name || folder?.created_by?.full_name }}</span>
+								<span
+									>{{
+										(folder?.updated_by?.full_name || folder?.created_by?.full_name
+											? 'others.on'
+											: ''
+										) | translate
+									}}
+								</span>
+							</ng-template>
+							<ng-template #updatedDate>
+								<span *ngIf="folder?.updated_by?.at">
+									<hyr-date [date]="folder?.updated_by?.at"></hyr-date>
+								</span>
+							</ng-template>
+							<div class="text-black-50">
+								<ng-container
+									*ngIf="folder?.updated_by?.full_name || folder?.updated_by?.at; else folderInfo"
+								>
+									<ng-container *ngTemplateOutlet="folderInfo"></ng-container>
+								</ng-container>
 
-						<span *ngIf="folder?.updated_by?.at"> <hyr-date [date]="folder?.updated_at"></hyr-date></span>
+								<ng-container *ngTemplateOutlet="updatedDate"></ng-container>
+							</div>
+						</ng-container>
 					</div>
 				</div>
 			</ng-template>
