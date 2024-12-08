@@ -71,18 +71,13 @@
 							: 'talent_acquisition.created_at'
 						) | translate
 					}}</span>
-					<div class="text-black-50">
-						<ng-container *ngIf="folder?.created_by?.full_name"
-							><ng-template #folderInfo
-								><span> {{ folder?.created_by?.full_name }} </span
-								><span> {{ (folder?.created_by?.full_name ? 'others.on' : '') | translate }} </span>
-								<hyr-date [date]="folder?.created_at"></hyr-date>
-							</ng-template>
-							<ng-container *ngIf="folder?.created_by?.full_name; else folderInfo"
-								><ng-template *ngTemplateOutlet="folderInfo"></ng-template>
-							</ng-container>
-						</ng-container>
-					</div>
+					<ng-container
+						*ngTemplateOutlet="
+							folderInfo;
+							context: { $implicit: folder?.created_by?.full_name, updatedAt: folder?.created_at }
+						"
+					>
+					</ng-container>
 
 					<span
 						*ngIf="folder?.updated_by?.full_name || folder?.updated_by?.at"
@@ -94,35 +89,14 @@
 							) | translate
 						}}
 					</span>
-					<div class="text-black-50">
-						<ng-container *ngIf="folder?.updated_by?.full_name || folder?.updated_by?.at">
-							<ng-template #folderInfo>
-								<span>{{ folder?.updated_by?.full_name || folder?.created_by?.full_name }}</span>
-								<span
-									>{{
-										(folder?.updated_by?.full_name || folder?.created_by?.full_name
-											? 'others.on'
-											: ''
-										) | translate
-									}}
-								</span>
-							</ng-template>
-							<ng-template #updatedDate>
-								<span *ngIf="folder?.updated_at">
-									<hyr-date [date]="folder?.updated_at"></hyr-date>
-								</span>
-							</ng-template>
-							<div class="text-black-50">
-								<ng-container
-									*ngIf="folder?.updated_by?.full_name || folder?.updated_by?.at; else folderInfo"
-								>
-									<ng-template *ngTemplateOutlet="folderInfo"></ng-template>
-								</ng-container>
 
-								<ng-template *ngTemplateOutlet="updatedDate"></ng-template>
-							</div>
-						</ng-container>
-					</div>
+					<ng-container
+						*ngTemplateOutlet="
+							folderInfo;
+							context: { $implicit: folder?.updated_by?.full_name, updatedAt: folder?.updated_at }
+						"
+					>
+					</ng-container>
 				</div>
 			</ng-template>
 		</hyr-primary-card-wrapper>
@@ -136,4 +110,13 @@
 		class="d-flex align-items-end justify-content-end flex-fill text-capitalize w-100"
 	></hyr-pagination>
 </div>
+<ng-template #folderInfo let-folderInfo let-updatedAt="updatedAt">
+	<div class="text-black-50">
+		<span>{{ folderInfo }} </span>
+		<span>{{ (folderInfo ? 'others.on' : '') | translate }} </span>
+		<span *ngIf="updatedAt">
+			<hyr-date [date]="updatedAt"></hyr-date>
+		</span>
+	</div>
+</ng-template>
 <hyr-no-results-found [noResultsFound]="!folderList?.docs?.length"></hyr-no-results-found>
