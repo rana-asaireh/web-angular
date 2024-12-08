@@ -152,6 +152,10 @@ export class InviewsService {
 		);
 	}
 
+	canEditInviewsJobs(): boolean {
+		return this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_INVIEWS_JOBS);
+	}
+
 	getInviewsTypes(): Observable<InviewsTypes> {
 		return this.http.get<InviewsTypes>(apiPaths.integrations.inviews.getInviewsTypes);
 	}
@@ -274,10 +278,6 @@ export class InviewsService {
 
 	getInviewsProfessionalType({ inviewsTypes }: { inviewsTypes: InviewsType[] }): InviewsType {
 		return inviewsTypes.find(inviewsType => inviewsType.key === INVIEWS_TRAITS_TYPES.PROFESSIONALS) as InviewsType;
-	}
-
-	canEditInviewsJobs(): boolean {
-		return this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_INVIEWS_JOBS);
 	}
 
 	cultureFitLevel(value: number): string {

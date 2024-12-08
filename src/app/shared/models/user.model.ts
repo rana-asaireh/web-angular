@@ -62,14 +62,14 @@ export interface User {
 	employer_company?: EmployerCompany;
 	confirmation_date: Date;
 	consent_withdrawal_date?: Date;
-	cvs?: Cv[];
-	certificates?: Certificate[];
-	gender?: DropdownListItem;
-	highest_education?: DropdownListItem;
 	is_delegated: boolean;
 	granted_roles?: GrantedRoles;
 	delegated_users?: DelegatedUser[];
 	on_behalf?: User;
+	cvs?: Cv[];
+	certificates?: Certificate[];
+	gender?: DropdownListItem;
+	highest_education?: DropdownListItem;
 }
 
 type DelegatedUser = {

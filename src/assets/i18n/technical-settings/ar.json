@@ -279,14 +279,14 @@
         "job_seeker_filter_configuration": "الباحث عن عمل - خصائص الفلتر",
         "customization": "المخصص",
         "registration_form_settings": "إعدادات نماذج التسجيل",
-        "restrict_job_post_visibility_by_registration_form": "تقييد ظهور الوظائف حسب استمارة التسجيل",
         "registration_form_categories_enabled": "تصنيفات نماذج التسجيل",
+        "restrict_job_post_visibility_by_registration_form": "تقييد ظهور الوظائف حسب استمارة التسجيل",
+        "automatic_parsing_cv_enabled": "تمكين التحليل التلقائي للسيرة الذاتية",
         "show_html_and_styles_editor": "إظهار محرر HTML والتنسيقات",
         "hide_html_and_styles_editor": "إخفاء محرر HTML والتنسيقات",
         "show_javascript_editor": "إظهار محرر Javascript",
         "hide_javascript_editor": "إخفاء محرر Javascript",
         "disable_skills_validation": "إيقاف التحقق من عدد المهارات",
-        "automatic_parsing_cv_enabled": "تمكين التحليل التلقائي للسيرة الذاتية",
         "approver_cycle_for_offer_requisition": "دورة الاعتماد لطلب العرض",
         "job_vacancy_approver_cycle_enabled": "دورة الموافقة على الشواغر الوظيفية"
     }

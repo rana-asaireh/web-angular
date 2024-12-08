@@ -5,12 +5,12 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { DOC_EXTENSIONS, PDF_EXTENSIONS } from '@shared/constants/inputs';
 import { NAME_REGEX } from '@shared/constants/regex';
+import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { UploadCvSubmitComponent } from '../../agency/shared-jobs-list/shared-job-item/upload-cv-submit/upload-cv-submit.component';
 import { User } from '@shared/models/user.model';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
-import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
-import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Injectable({
 	providedIn: 'root',
@@ -85,6 +85,14 @@ export class JobsV2Service {
 		];
 	}
 
+	canUpdateJobFromJobDetails({ canShowDetails }: { canShowDetails: boolean }): boolean {
+		return (
+			canShowDetails ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE)
+		);
+	}
+
 	openUploadingCandidateCvModal({
 		isLoading,
 		jobseekerParsedData,
@@ -100,13 +108,5 @@ export class JobsV2Service {
 		modalReference.componentInstance.jobseekerParsedData = jobseekerParsedData;
 		modalReference.componentInstance.websiteSettings = websiteSettings;
 		return modalReference;
-	}
-
-	canUpdateJobFromJobDetails({ canShowDetails }: { canShowDetails: boolean }): boolean {
-		return (
-			canShowDetails ||
-			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
-			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE)
-		);
 	}
 }

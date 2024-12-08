@@ -1344,10 +1344,9 @@ export class SettingsFormComponent implements OnInit {
 		],
 		type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
 	};
-
-	automaticParsingCVInput: DynamicInput = {
-		key: 'automatic_parsing_cv_enabled',
-		label: 'technical_settings.automatic_parsing_cv_enabled',
+	disableSkillsValidation: DynamicInput = {
+		key: 'disable_skills_validation',
+		label: 'technical_settings.disable_skills_validation',
 		value: false,
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {
@@ -1357,9 +1356,9 @@ export class SettingsFormComponent implements OnInit {
 		},
 	};
 
-	disableSkillsValidation: DynamicInput = {
-		key: 'disable_skills_validation',
-		label: 'technical_settings.disable_skills_validation',
+	automaticParsingCVInput: DynamicInput = {
+		key: 'automatic_parsing_cv_enabled',
+		label: 'technical_settings.automatic_parsing_cv_enabled',
 		value: false,
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {
@@ -1582,16 +1581,6 @@ export class SettingsFormComponent implements OnInit {
 			switchSize: 'sm',
 		},
 	};
-	jobVacancyApproverCycleEnabledInput: DynamicInput = {
-		key: 'job_vacancy_approver_cycle_enabled',
-		label: 'technical_settings.job_vacancy_approver_cycle_enabled',
-		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
-		config: {
-			isSwitch: true,
-			switchSize: 'sm',
-			hideTopLabel: true,
-		},
-	};
 	preventAddingJobWithoutRecruiter: DynamicInput = {
 		key: 'prevent_adding_job_without_recruiter',
 		label: 'technical_settings.prevent_adding_job_without_recruiter',
@@ -1603,10 +1592,21 @@ export class SettingsFormComponent implements OnInit {
 			switchSize: 'sm',
 		},
 	};
+	jobVacancyApproverCycleEnabledInput: DynamicInput = {
+		key: 'job_vacancy_approver_cycle_enabled',
+		label: 'technical_settings.job_vacancy_approver_cycle_enabled',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			isSwitch: true,
+			switchSize: 'sm',
+			hideTopLabel: true,
+		},
+	};
 
 	getWebsiteSettings(): void {
 		this.websiteSettingsService.loadWebsiteSettings().subscribe(websiteSettings => {
 			this.websiteSettings = websiteSettings;
+			const websiteSettingsDefaultValues = websiteSettings?.default_values;
 			const {
 				multi_employer_enabled,
 				stage_templates_enabled,
@@ -1723,12 +1723,12 @@ export class SettingsFormComponent implements OnInit {
 				phone_default_country,
 				company_website,
 				prevent_adding_job_without_recruiter,
-				approver_cycle_for_offer_requisition,
 				job_vacancy_approver_cycle_enabled,
+				approver_cycle_for_offer_requisition,
 				automatic_parsing_cv_enabled,
 				on_hold_email_enabled,
+				show_national_security_id,
 			} = websiteSettings;
-			const websiteSettingsDefaultValues = websiteSettings?.default_values;
 			let formValue: any = {};
 			this.isMultiEmployerEnable = {
 				key: 'multi_employer_enabled',
@@ -1922,7 +1922,6 @@ export class SettingsFormComponent implements OnInit {
 			formValue.edit_job_on_publish = edit_job_on_publish;
 			formValue.notify_candidate_once_moved = notify_candidate_once_moved;
 			formValue.multi_employer_enabled = !!multi_employer_enabled;
-
 			formValue.enable_contract_type = enable_contract_type;
 			formValue.hide_comment_section_in_evaluation_form = hide_comment_section_in_evaluation_form;
 			formValue.notify_candidate = notify_candidate;
@@ -1978,8 +1977,9 @@ export class SettingsFormComponent implements OnInit {
 			formValue.job_post_visibility = job_post_visibility;
 			formValue.delegation_feature = delegation_feature;
 			formValue.disable_skills_validation = disable_skills_validation;
-			formValue.automatic_parsing_cv_enabled = automatic_parsing_cv_enabled;
 			formValue.job_vacancy_approver_cycle_enabled = job_vacancy_approver_cycle_enabled;
+			formValue.automatic_parsing_cv_enabled = automatic_parsing_cv_enabled;
+			formValue.show_national_security_id = !show_national_security_id;
 
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
@@ -2164,8 +2164,7 @@ export class SettingsFormComponent implements OnInit {
 		const formGroup = this.formGroup;
 		formGroup.markAllAsTouched();
 		scrollToFirstInvalidControl();
-		if (this.formGroup.valid && this.isMeetingFormValid) {
-			this.isSubmitting = true;
+		if (formGroup.valid && this.isMeetingFormValid) {
 			const {
 				job_post_country_of_residence,
 				job_post_nationality,
@@ -2300,11 +2299,12 @@ export class SettingsFormComponent implements OnInit {
 				company_name_en,
 				delegation_feature,
 				numberOfPasswords,
+				on_hold_email_enabled,
+				disable_skills_validation,
+				job_vacancy_approver_cycle_enabled,
+				prevent_adding_job_without_recruiter,
 				approver_cycle_for_offer_requisition,
 				automatic_parsing_cv_enabled,
-				job_vacancy_approver_cycle_enabled,
-				disable_skills_validation,
-				prevent_adding_job_without_recruiter,
 			} = this.formGroup.value;
 
 			const {
@@ -2321,9 +2321,9 @@ export class SettingsFormComponent implements OnInit {
 				fake_emails_restriction,
 				password_life_time_excluded_users,
 				multi_factor_authentication_excluded_users,
-				on_hold_email_enabled,
 			} = this.formGroup.getRawValue();
 
+			this.isSubmitting = true;
 			const body = {
 				default_values: {
 					...(job_post_country_of_residence && { job_post_country_of_residence }),
@@ -2413,7 +2413,6 @@ export class SettingsFormComponent implements OnInit {
 					}
 					return domain.label;
 				}),
-				on_hold_email_enabled,
 				filter_by_org,
 				template_job_code_immutable,
 				acceptance_reason_required,
@@ -2457,7 +2456,6 @@ export class SettingsFormComponent implements OnInit {
 				show_national_security_id: !show_national_security_id,
 				show_residency_id: !show_residency_id,
 				enable_onsite_offer_invitation: !!enable_onsite_offer_invitation,
-				prevent_adding_job_without_recruiter,
 				evaluation_form_score: evaluation_form_score + '',
 				hide_jobs_from_candidate_side: !!hide_jobs_from_candidate_side,
 				company_website,
@@ -2521,22 +2519,23 @@ export class SettingsFormComponent implements OnInit {
 				hide_job_request_action,
 				restrict_job_post_visibility_by_registration_form,
 				registration_form_categories_enabled,
-				approver_cycle_for_offer_requisition,
-
 				webex_enabled,
 				webex_api_link,
 				webex_client_id,
 				webex_client_secret,
 				webex_scope,
-				automatic_parsing_cv_enabled,
-				job_vacancy_approver_cycle_enabled: !!job_vacancy_approver_cycle_enabled,
 
 				translations: {
 					[LANGUAGE.AR.toUpperCase()]: { company_name: company_name_ar },
 					[LANGUAGE.EN.toUpperCase()]: { company_name: company_name_en },
 				},
 				delegation_feature,
+				on_hold_email_enabled,
 				disable_skills_validation,
+				job_vacancy_approver_cycle_enabled,
+				prevent_adding_job_without_recruiter,
+				approver_cycle_for_offer_requisition,
+				automatic_parsing_cv_enabled,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(
 				() => {

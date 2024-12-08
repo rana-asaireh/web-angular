@@ -54,8 +54,8 @@ export class RegistrationFormComponent implements OnInit, CanComponentDeactivate
 		private router: Router,
 		private currentUserService: CurrentUserService,
 		public websiteSettingsService: WebsiteSettingsService,
-		public browsingService: BrowsingService,
 		private authService: AuthService,
+		public browsingService: BrowsingService,
 	) {}
 
 	ngOnInit(): void {
@@ -74,10 +74,6 @@ export class RegistrationFormComponent implements OnInit, CanComponentDeactivate
 		}
 	}
 
-	setIsPopulatingCvValue({ value }: { value: boolean }): void {
-		this.isPopulatingCv = value;
-	}
-
 	onCompleteRegistration(): void {
 		const registrationRedirectRoute = this.authService.getRedirectUrlAfterRegistration();
 		if (registrationRedirectRoute) {
@@ -90,6 +86,10 @@ export class RegistrationFormComponent implements OnInit, CanComponentDeactivate
 		} else {
 			this.navigateToProfile();
 		}
+	}
+
+	setIsPopulatingCvValue({ value }: { value: boolean }): void {
+		this.isPopulatingCv = value;
 	}
 
 	setIsFillManuallyTypeSelectedValue({ value }: { value: boolean }): void {

@@ -40,9 +40,9 @@ import { JobSubmitV2Module } from '@v2/jobs-v2/job-submit-v2/job-submit-v2.modul
 		JobSeekerModule,
 		JobsSharedOffersV2Module,
 		NgbTooltipModule,
+		NgbCollapseModule,
 		AiCvParsingModule,
 		JobSubmitV2Module,
-		NgbCollapseModule,
 	],
 	exports: [AllJobsV2Component],
 })

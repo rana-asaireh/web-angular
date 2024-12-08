@@ -162,9 +162,9 @@ export interface WebsiteSettings {
 	delegation_feature: boolean;
 	approver_cycle_for_offer_requisition: boolean;
 	restrict_job_post_visibility_by_registration_form: boolean;
-	automatic_parsing_cv_enabled: boolean;
-	job_vacancy_approver_cycle_enabled: boolean;
 	disable_skills_validation: boolean;
+	job_vacancy_approver_cycle_enabled: boolean;
+	automatic_parsing_cv_enabled: boolean;
 }
 
 export type WebsiteSettingsTranslationsFields = {

@@ -1,10 +1,10 @@
 {
     "others": {
+        "on_behalf":"نيابة عن",
+        "acting_on_behalf_of":"التصرف نيابةً عن",
         "confirm_leave_page":"تأكيد مغادرة الصفحة",
         "confirmation_leave_pgae_message":"إذا غادرت هذه الصفحة، سيتم فقدان اي بيانات غير محفوظة. هل أنت متأكد أنك تريد المتابعة؟",
         "no_attachments_found":"لا توجد مرفقات",
-        "on_behalf":"نيابة عن",
-        "acting_on_behalf_of":"التصرف نيابةً عن",
         "classic_version" :"التصميم السابق",
         "delete_composite_field": "حذف",
         "design_notification" : "أخبار رائعة! سيصدر الإصدار الجديد من HYRDD قريبًا. ترقبوا!",
