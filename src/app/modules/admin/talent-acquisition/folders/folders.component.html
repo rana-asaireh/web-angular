@@ -79,7 +79,7 @@
 								<hyr-date [date]="folder?.created_at"></hyr-date>
 							</ng-template>
 							<ng-container *ngIf="folder?.created_by?.full_name; else folderInfo"
-								><ng-container *ngTemplateOutlet="folderInfo"></ng-container>
+								><ng-template *ngTemplateOutlet="folderInfo"></ng-template>
 							</ng-container>
 						</ng-container>
 					</div>
@@ -108,18 +108,18 @@
 								</span>
 							</ng-template>
 							<ng-template #updatedDate>
-								<span *ngIf="folder?.updated_by?.at">
-									<hyr-date [date]="folder?.updated_by?.at"></hyr-date>
+								<span *ngIf="folder?.updated_at">
+									<hyr-date [date]="folder?.updated_at"></hyr-date>
 								</span>
 							</ng-template>
 							<div class="text-black-50">
 								<ng-container
 									*ngIf="folder?.updated_by?.full_name || folder?.updated_by?.at; else folderInfo"
 								>
-									<ng-container *ngTemplateOutlet="folderInfo"></ng-container>
+									<ng-template *ngTemplateOutlet="folderInfo"></ng-template>
 								</ng-container>
 
-								<ng-container *ngTemplateOutlet="updatedDate"></ng-container>
+								<ng-template *ngTemplateOutlet="updatedDate"></ng-template>
 							</div>
 						</ng-container>
 					</div>
