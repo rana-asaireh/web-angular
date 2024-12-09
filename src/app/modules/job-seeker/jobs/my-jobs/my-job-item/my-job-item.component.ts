@@ -233,12 +233,12 @@ export class MyJobItemComponent implements OnInit, OnChanges {
 			},
 			{
 				label: 'job_seeker.view_job_details_button',
-				icon: 'ri-article-line',
+				icon: 'ri-eye-line',
 				key: JOB_SEEKER_ACTIONS_KEYS.JOB_DETAILS,
 			},
 			{
 				label: 'job_seeker.view_documents',
-				icon: 'ri-eye-line',
+				icon: 'ri-article-line',
 				key: JOB_SEEKER_ACTIONS_KEYS.VIEW_DOCUMENTS,
 				isAllowed: this.canSeeAllUploadedDocuments,
 			},
