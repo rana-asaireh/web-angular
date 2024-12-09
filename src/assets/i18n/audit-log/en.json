@@ -35,6 +35,7 @@
         "interviews_report": "Interviews Report",
         "users_report": "Users Report",
         "jobseekers_report": "Jobseekers Report",
-        "jobseeker_profile": "Jobseeker Profile"
+        "jobseeker_profile": "Jobseeker Profile",
+        "job_post_last_stage_details": "Last Stage Details"
     }
 }
