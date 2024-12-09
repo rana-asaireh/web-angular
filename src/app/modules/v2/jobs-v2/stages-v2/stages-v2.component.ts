@@ -144,12 +144,12 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 	searchInputValue = '';
 	socketSubscription!: Subscription;
 	canShowQuestionnairesFilters = false;
-	hasAtleastOneApplicantSelected = false;
-	selectionActions: SelectionAction[] = [];
 	canShowFillFormTypeSelection = false;
 	isPopulatingCv = false;
 	jobTitle = '';
 	jobOrgStructure?: OrgStructure;
+	hasAtleastOneApplicantSelected = false;
+	selectionActions: SelectionAction[] = [];
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
