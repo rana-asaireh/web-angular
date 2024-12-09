@@ -88,4 +88,8 @@ export class JobsV2Service {
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE)
 		);
 	}
+
+	haveJobOfferExportToExcelPermission(): boolean {
+		return this.currentUserService.hasPermission(ADMIN_ROLES.JOB_OFFER_EXPORT_TO_EXCEL);
+	}
 }

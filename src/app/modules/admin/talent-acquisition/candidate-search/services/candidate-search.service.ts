@@ -9,6 +9,7 @@ import { InternalBenchmarkItem } from '@shared/models/internal-database.model';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { Filters } from '@shared/models/filterAccordionSection.model';
 import { LANGUAGE } from '@shared/constants/website-settings';
+import { ADMIN_ROLES } from '@shared/constants/roles';
 
 @Injectable({
 	providedIn: 'root',
@@ -104,5 +105,9 @@ export class CandidateSearchService {
 	}
 	exportExcelCandidateSearch(params: HttpParams): Observable<any> {
 		return this.http.get<any>(apiPaths.candidate_search.exportCandidatesDetails, { params });
+	}
+
+	haveCandidateSearchExportToExcelPermission(): boolean {
+		return this.currentUserService.hasPermission(ADMIN_ROLES.CANDIDATE_SEARCH_EXPORT_TO_EXCEL);
 	}
 }
