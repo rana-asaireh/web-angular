@@ -86,7 +86,7 @@ $types: primary, success, danger, warning, dark, 'gold';
 	&:focus {
 		color: var(--primary) !important;
 		&:hover {
-			color: black !important;
+			color: $black !important;
 		}
 	}
 }
