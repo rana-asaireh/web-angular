@@ -23,8 +23,6 @@ export class ProfileSubmitModalComponent implements OnInit {
 	RegistrationFormStep!: RegistrationFormStep;
 	websiteSettings!: WebsiteSettings;
 
-	constructor() {}
-
 	ngOnInit(): void {
 		this.RegistrationFormStep = {
 			order: 0,

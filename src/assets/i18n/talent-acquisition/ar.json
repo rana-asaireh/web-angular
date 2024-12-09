@@ -1,5 +1,11 @@
 {
     "talent_acquisition": {
+        "profile_accept_reason" : "نقلت تلقائيا لقبول مدير التوظيف الملف الشخصي.",
+        "profile_reject_reason" : "نقلت تلقائيا لرفض مدير التوظيف الملف الشخصي.",
+        "bulk_invite_candidate_success_message" : "تم دعوة المرشح (المرشحين) بنجاح, هذا الاجراء سيحتاج بعض الوقت.",
+        "bulk_shortlist_candidate_success_message" : "تم اختيار المرشح (المرشحين) بنجاح, هذا الاجراء سيحتاج بعض الوقت.",
+        "send_invite_to_selected" :"إرسال دعوة للمرشحين المختارين",
+        "bulk_shortlist" : "اختيار مرشحين للوظيفة",
         "other_item":"عنصر آخر",
         "approve_date" : "تاريخ الموافقة",
         "reject_date" : "تاريخ الرفض",
@@ -18,6 +24,9 @@
         "resend_onsite_invitation" : "إعادة إرسال دعوة للتوقيع في الموقع",
         "back_to_landing_page" : "العودة إلى الصفحة الرئيسية",
         "summary": "ملخص",
+        "survey_submitted_successfully": "تم إرسال الاستبيان بنجاح",
+        "submit_survey_confirmation_header": "هل أنت متأكد أنك تريد إرسال الاستبيان الخاص بك؟",
+        "submit_survey_confirmation_body": "لن تتمكن من إعادة إرسال هذا الاستبيان",
         "published" : "تم النشر",
         "refill_evaluation_requested" : "تم إرسال طلب إعادة تعبئة النماذج بنجاح",
         "you_want_to_refill_evaluation_form": "هل أنت متأكد من رغبتك في طلب إعادة تعبئة نماذج التقييم؟",
@@ -74,6 +83,9 @@
         "this_job_was_accepted_by": "تم الموافقة على هذه الوظيفة من قبل {{by}}",
         "this_job_was_rejected_by": "تم رفض هذه الوظيفة من قبل {{by}}",
         "offer_has_been_canceled": "تم الغاء العرض",
+        "this_profile_was_accepted_by": "تم قبول الملف الشخصي من قبل {{by}}",
+        "this_profile_was_rejected_by": "تم رفض الملف الشخصي من قبل {{by}}",
+        "profile_action_has_been_canceled": "تم الغاء طلب الموافقة على الملف الشخصي",
         "interview_has_been_canceled": "تم إلغاء المقابلة",
         "interview_invitation": "دعوة للمقابلة",
         "interview_has_been_rescheduled": "تم إعادة جدولة المقابلة",
@@ -208,6 +220,7 @@
         "last_seen": "اخر ظهور",
         "incomplete_profile": "الملف الشخصي غير مكتمل",
         "reference_id": "الرقم المرجعي",
+        "application_id":"معرّف الطلب",
         "ref_id": "الرقم المرجعي",
         "no_applicants_in_this_stage": "لا يوجد متقدمين في هذه المرحلة",
         "comments": "تعليقات",
@@ -650,6 +663,8 @@
         "stage_name_generated_offer_date":  "تاريخ إنشاء {{stageName}}",
         "interview_shared_with_approvers": "تم مشاركة المقابلة بنجاح!",
         "your_feedback_already_submitted": "شكرا لتقديم ردك",
+        "candidate_accepted_offer_message":"شكرًا لك على القرار الذي اتخذته للانضمام إلينا، سيتواصل معك فريق التوظيف لدينا لاتخاذ المزيد من الإجراءات",
+        "candidate_rejected_offer_message":"نأسف لسماع أنك قررت رفض العرض",
         "you_cant_submit_feedback_now": "لا يمكنك الرد الان",
         "approved_by": "تمت الموافقة من",
         "can_approve": "يستطيع الموافقة",
@@ -717,7 +732,6 @@
         "share_offer_with_candidate_message":"هل انت متاكد من مشاركة هاد العرض مع المرشح",
         "offer_preview_v1":"معاينة {{stage_offer_name}}",
         "approvers_status":"حالة المعتمدين",
-        "last_approved_by":"الموافقة الأخيرة تمت من قبل",
         "rejected_by":"تم الرفض من قبل ",
         "enter_your_comments":"أدخل ملاحظاتك",
         "approver_status":"حالة المعتمد",
@@ -753,6 +767,7 @@
         "evaluation":"تقييم",
          "rank_this_candidate_manually_for_recruiter_preferences":"رتب هذا المرشح يدويًا لتفضيلات المجند",
          "shortlist_candidate_to_job":"مرشح مباشر للوظيفة",
+         "shortlist_candidates_to_job":"مرشحين مباشرين للوظيفة",
          "file_upload":"رفع ملف",
          "import_bulk_feedback_v2":"رفع النموذج المعبأ",
          "download_bulk_feedback_template_v2":"تحميل النموذج",
@@ -807,6 +822,7 @@
          "request_suggested_dates_message":"هل أنت متأكد أنك تريد طلب التواريخ المقترحة؟",
          "suggested_dates_submitted_successfully": "تم إرسال التواريخ المقترحة بنجاح",
         "suggested_dates_request_message":"تم ارسال طلب للمحاور لاضافة تواريخ مقترحة بنجاح",
-        "refill_reason":"سبب إعادة التعبئة"
+        "refill_reason":"سبب إعادة التعبئة",
+        "additional_information": "معلومات إضافية"
         }
 }

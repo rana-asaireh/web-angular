@@ -20,6 +20,7 @@ export interface Comment {
 	rejection_reason?: DropdownItem;
 	type?: string;
 	suggested_dates: string[];
+	is_automated_reason?: boolean;
 	interviewer_suggested_dates?: InterviewerSuggestedDate[];
 }
 

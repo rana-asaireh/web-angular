@@ -9,6 +9,8 @@ import { TranslateService } from '@ngx-translate/core';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
+import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+import { ModalService } from '@shared/components/modal/modal.service';
 
 @Component({
 	selector: 'hyr-invite-candidate-to-job-modal',
@@ -17,14 +19,11 @@ import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pip
 })
 export class InviteCandidateToJobModalComponent implements OnInit {
 	@Input() currentJobPost?: string;
+	@Input() isBulkAction = false;
 	@Output() invitedToJob = new EventEmitter<any>();
 	@Output() closeModal = new EventEmitter<any>();
 	currentUserLanguage = '';
-	modalSchema: ModalWrapper = {
-		title: 'candidate_search.invite_candidate_to_apply',
-		submitLabel: 'others.invite',
-		isCloseButtonShown: true,
-	};
+	modalSchema!: ModalWrapper;
 	formGroup = new FormGroup({});
 	jobsList: InputBase<string> = new Dropdown({
 		key: 'jobsList',
@@ -41,12 +40,23 @@ export class InviteCandidateToJobModalComponent implements OnInit {
 		private translateService: TranslateService,
 		private currentUserService: CurrentUserService,
 		private getFieldTranslation: getFieldTranslationPipe,
+		private ngbModalService: NgbActiveModal,
+		private modalService: ModalService,
 	) {}
 
 	ngOnInit(): void {
+		this.generateModalSchema();
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.formGroup.addControl('jobsList', this.inputsGenerator.generateFormControl(this.jobsList));
 		this.getJobsList();
+	}
+
+	generateModalSchema(): void {
+		this.modalSchema = {
+			title: `candidate_search.${this.isBulkAction ? `invite_candidates_to_apply` : `invite_candidate_to_apply`}`,
+			submitLabel: 'others.invite',
+			isCloseButtonShown: true,
+		};
 	}
 
 	// get list of jobs to select the applied stage destination
@@ -67,7 +77,23 @@ export class InviteCandidateToJobModalComponent implements OnInit {
 
 	inviteCandidate(): void {
 		// emit id of selected job
-		this.invitedToJob.emit(this.formGroup.value?.jobsList);
+
+		this.formGroup.markAllAsTouched();
+		if (this.formGroup.valid) {
+			const jobListValue = this.formGroup.value?.jobsList;
+			this.isBulkAction
+				? this.openBulkConfirmationModal({ jobId: jobListValue })
+				: this.invitedToJob.emit(this.formGroup.value?.jobsList);
+		}
+	}
+
+	openBulkConfirmationModal({ jobId }: { jobId: string }): void {
+		this.modalService
+			.openConfirmationModal({ body: 'candidate_search.are_you_sure_invite_candidates' })
+			.result.then(() => {
+				this.ngbModalService.close(jobId);
+			})
+			.catch();
 	}
 
 	formatDropdownItemLabel(job: JobPostGETModel): string {

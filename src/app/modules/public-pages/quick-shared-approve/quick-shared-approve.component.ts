@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -22,13 +22,14 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { Stage } from '@shared/models/stages.model';
 import { capitalizeSentences } from '@shared/utilities/string';
-import { OFFER_INVITATION_STATUS } from '@shared/constants/general';
+import { REDIRECT_AFTER_LONG_TIME, OFFER_INVITATION_STATUS, SHARED_ITEM_STATUS } from '@shared/constants/general';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 @Component({
 	selector: 'hyr-quick-shared-approve',
 	templateUrl: './quick-shared-approve.component.html',
 	styleUrls: ['./quick-shared-approve.component.scss'],
 })
-export class QuickSharedApproveComponent implements OnInit {
+export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 	PUBLIC_PAGE_ACTIONS = {
 		PROFILE_ACTION: 'profile-action',
 		APPROVER_OFFER_ACTION: 'offer-action',
@@ -70,6 +71,11 @@ export class QuickSharedApproveComponent implements OnInit {
 	isActionButtonDisabled = false;
 	currentStageName!: string;
 	showJustLastOrgUnit = true;
+	isLoading = true;
+	SHARED_ITEM_STATUS = SHARED_ITEM_STATUS;
+	firstTimeCandidateOfferActionTakenStatus = this.SHARED_ITEM_STATUS.WAITING;
+	timeoutNavigation?: NodeJS.Timeout;
+
 	constructor(
 		private jobPostListService: JobPostListService,
 		private route: ActivatedRoute,
@@ -80,6 +86,7 @@ export class QuickSharedApproveComponent implements OnInit {
 		private translateService: TranslateService,
 		private websiteSettingsService: WebsiteSettingsService,
 		private router: Router,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
@@ -112,43 +119,59 @@ export class QuickSharedApproveComponent implements OnInit {
 	}
 
 	setupPageData(id: string): void {
-		this.applicationDetailService.getSharedActionDetails(id).subscribe((data: PublicAction) => {
-			if (data) {
-				if (
-					data.action === this.PUBLIC_PAGE_ACTIONS.APPROVER_OFFER_ACTION &&
-					data.offer?.stage !== data.job_application?.current_stage?.stage?._id
-				) {
-					this.invalidStage = true;
-				} else {
-					if (data?.job_application && data.action !== this.PUBLIC_PAGE_ACTIONS.JOB_REQUISITION_ACTION) {
-						this.application = data.job_application;
-						this.jobSeeker = data?.job_application?.jobseeker;
-						this.jobPost = data?.job_application?.job_post;
-						this.interviews = data.interviews;
-						this.documents = data.documents;
-						this.offerStage = this.application?.job_post.stages_clone?.find((stage: Stage) => {
-							return stage._id === this.application?.current_stage.stage._id;
-						});
-					} else if (data?.job_post) {
-						this.jobPost = data.job_post;
-					}
-					if (data?.interview) {
-						this.interview = data?.interview;
-					} else if (data?.interview_slot) {
-						this.interviewSlot = data?.interview_slot;
-					}
-					if (data?.action_status) {
-						this.actionStatus = data.action_status;
-					}
+		this.applicationDetailService.getSharedActionDetails(id).subscribe(
+			(data: PublicAction) => {
+				if (data) {
+					if (
+						data.action === this.PUBLIC_PAGE_ACTIONS.APPROVER_OFFER_ACTION &&
+						data.offer?.stage !== data.job_application?.current_stage?.stage?._id
+					) {
+						this.invalidStage = true;
+						this.automaticallyNavigateToDefaultUserPage();
+					} else {
+						if (data?.job_application && data.action !== this.PUBLIC_PAGE_ACTIONS.JOB_REQUISITION_ACTION) {
+							this.application = data.job_application;
+							this.jobSeeker = data?.job_application?.jobseeker;
+							this.jobPost = data?.job_application?.job_post;
+							this.interviews = data.interviews;
+							this.documents = data.documents;
+							this.offerStage = this.application?.job_post.stages_clone?.find((stage: Stage) => {
+								return stage._id === this.application?.current_stage.stage._id;
+							});
+						} else if (data?.job_post) {
+							this.jobPost = data.job_post;
+						}
+						if (data?.interview) {
+							this.interview = data?.interview;
+						} else if (data?.interview_slot) {
+							this.interviewSlot = data?.interview_slot;
+						}
+						if (data?.action_status) {
+							this.actionStatus = data.action_status;
+							this.automaticallyNavigateToDefaultUserPage();
+						}
 
-					this.offer = data?.offer;
-					this.approver = data?.approver;
-					this.actionType = data?.action;
-					this.showPublicAction = !!!data.action_status;
-					this.currentStageName = this.getCurrentStageName();
+						this.offer = data?.offer;
+						this.approver = data?.approver;
+						this.actionType = data?.action;
+						this.showPublicAction = !!!data.action_status;
+						this.currentStageName = this.getCurrentStageName();
+					}
+					this.isLoading = false;
 				}
-			}
-		});
+			},
+			() => {
+				this.isLoading = false;
+			},
+		);
+	}
+
+	automaticallyNavigateToDefaultUserPage(): void {
+		if (this.currentUserService.isCurrentUserLoggedIn()) {
+			this.timeoutNavigation = setTimeout(() => {
+				this.router.navigate([this.currentUserService.getUserDefaultPage()]);
+			}, REDIRECT_AFTER_LONG_TIME);
+		}
 	}
 
 	acceptOffer(
@@ -172,6 +195,7 @@ export class QuickSharedApproveComponent implements OnInit {
 						},
 					);
 					this.showPublicAction = false;
+					this.automaticallyNavigateToDefaultUserPage();
 				},
 				_ => {
 					this.isActionButtonDisabled = false;
@@ -198,6 +222,7 @@ export class QuickSharedApproveComponent implements OnInit {
 						},
 					);
 					this.showPublicAction = false;
+					this.automaticallyNavigateToDefaultUserPage();
 				},
 				_ => {
 					this.isActionButtonDisabled = false;
@@ -233,6 +258,7 @@ export class QuickSharedApproveComponent implements OnInit {
 									},
 								);
 								this.showPublicAction = false;
+								this.automaticallyNavigateToDefaultUserPage();
 								subscribe.next();
 							});
 					} else {
@@ -246,6 +272,7 @@ export class QuickSharedApproveComponent implements OnInit {
 									},
 								);
 								this.showPublicAction = false;
+								this.automaticallyNavigateToDefaultUserPage();
 								subscribe.next();
 							});
 					}
@@ -395,6 +422,7 @@ export class QuickSharedApproveComponent implements OnInit {
 						},
 					);
 					this.setupPageData(this.actionToken);
+					this.firstTimeCandidateOfferActionTakenStatus = this.SHARED_ITEM_STATUS.ACCEPTED;
 				},
 				_ => {
 					this.isActionButtonDisabled = false;
@@ -420,6 +448,7 @@ export class QuickSharedApproveComponent implements OnInit {
 					},
 				);
 				this.setupPageData(this.actionToken);
+				this.firstTimeCandidateOfferActionTakenStatus = this.SHARED_ITEM_STATUS.REJECTED;
 			});
 	}
 	performJobRequisitionAction(action: boolean, data: { comment: string } = { comment: '' }): void {
@@ -435,6 +464,7 @@ export class QuickSharedApproveComponent implements OnInit {
 				classname: 'bg-success text-light',
 			});
 			this.showPublicAction = false;
+			this.automaticallyNavigateToDefaultUserPage();
 		});
 	}
 
@@ -532,7 +562,8 @@ export class QuickSharedApproveComponent implements OnInit {
 							action === OFFER_INVITATION_STATUS.ACCEPTED ? 'accepted' : 'rejected'
 						}_successfully`,
 					});
-					this.setupPageData(this.actionToken);
+					this.showPublicAction = false;
+					this.automaticallyNavigateToDefaultUserPage();
 				},
 				() => {
 					this.offer = { ...this.offer };
@@ -553,5 +584,20 @@ export class QuickSharedApproveComponent implements OnInit {
 				action: this.actionToken,
 			},
 		});
+	}
+
+	navigateToLandingPage(): void {
+		this.destroyNavigationTimeout();
+		this.router.navigate(['/']);
+	}
+
+	destroyNavigationTimeout(): void {
+		if (this.timeoutNavigation) {
+			clearTimeout(this.timeoutNavigation);
+		}
+	}
+
+	ngOnDestroy(): void {
+		this.destroyNavigationTimeout();
 	}
 }

@@ -14,8 +14,6 @@ export class ZoomSettingsComponent implements OnChanges {
 	@Input() formGroup!: FormGroup;
 	@Input() websiteSettings!: WebsiteSettings;
 
-	constructor() {}
-
 	zoomClientId: DynamicInput = {
 		key: 'zoom_client_id',
 		label: 'technical_settings.zoom_client_id',
@@ -34,7 +32,7 @@ export class ZoomSettingsComponent implements OnChanges {
 	};
 	zoomApiLink: DynamicInput = {
 		key: 'zoom_api_link',
-		label: 'technical_settings.zoom_api_link',
+		label: 'technical_settings.zoom_api_link_v1',
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 		validations: {
 			pattern: URL_REGEX,

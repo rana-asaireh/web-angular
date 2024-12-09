@@ -31,6 +31,9 @@ import { SocialButtonsComponent } from '@shared/components/social-buttons/social
 import { getAlpha } from '@shared/utilities/url';
 import { ExtraField } from '@shared/models/extra-field.model';
 import { JobPostListService } from 'src/app/modules/admin/man-power-plan/job-posts-list/job-post-list.service';
+import { AuthService } from 'src/app/modules/auth/auth.service';
+import { FullNamePipe } from '@shared/pipes/full-name.pipe';
+import { JobsV2Service } from '../jobs-v2.service';
 @Component({
 	selector: 'hyr-job-details-v2',
 	templateUrl: './job-details-v2.component.html',
@@ -50,6 +53,9 @@ export class JobDetailsV2Component implements OnInit {
 		public route: ActivatedRoute,
 		private multiEmployerService: MultiEmployerService,
 		private jobPostListService: JobPostListService,
+		private authService: AuthService,
+		private fullNamePipe: FullNamePipe,
+		private jobsV2Service: JobsV2Service,
 	) {}
 
 	@Input() isJobDetailsProvided = false;
@@ -88,6 +94,9 @@ export class JobDetailsV2Component implements OnInit {
 	agencies = '';
 	isRecruiter = false;
 	canSeeApplications = false;
+	closedByFullName = '';
+	canUpdateJob = false;
+	isDatePublishedVisible = true;
 
 	init(): void {
 		this.canShowDetails =
@@ -178,6 +187,9 @@ export class JobDetailsV2Component implements OnInit {
 			expiryDate: this.jobDetails?.extra_details?.expiry_date,
 		});
 		this.agencies = this.getAgenciesString();
+		this.closedByFullName = this.fullNamePipe.transform(this.jobDetails?.closed_by);
+		this.canUpdateJob = this.jobsV2Service.canUpdateJobFromJobDetails({ canShowDetails: this.canShowDetails });
+		this.isDatePublishedVisible = !!this.jobDetails?.hidden_fields?.date_published;
 	}
 
 	ngOnInit(): void {
@@ -202,7 +214,7 @@ export class JobDetailsV2Component implements OnInit {
 		this.jobDetails.shared_with?.forEach(agency => {
 			agencies.push(agency.agency?.name || '');
 		});
-		return agencies.join(this.translateService.instant('others.comma_v3'));
+		return agencies.join(this.translateService.instant('others.comma_v4'));
 	}
 
 	formatExtraFields(): void {
@@ -252,6 +264,7 @@ export class JobDetailsV2Component implements OnInit {
 		const expiryDate = new Date(this.jobDetails?.extra_details?.expiry_date);
 		const startDate = new Date(this.jobDetails?.extra_details?.start_date);
 		const currentDate = new Date();
+		expiryDate.setDate(expiryDate.getDate() + 1);
 		if (
 			expiryDate >= currentDate &&
 			startDate <= currentDate &&
@@ -307,6 +320,7 @@ export class JobDetailsV2Component implements OnInit {
 		// if it contains job-seeker, then we are authenticated and we are on job seeker account
 		if (this.router.url.includes('job-seeker') || this.currentUserService.isCurrentUserLoggedIn()) {
 			if (!this.currentUserService.isProfileCompleted()) {
+				this.setRedirectUrlAfterRegistration();
 				this.router.navigate([this.currentUserService.getUserDefaultPage()]);
 				return;
 			}
@@ -319,12 +333,16 @@ export class JobDetailsV2Component implements OnInit {
 		} else {
 			const urlTree = this.router.createUrlTree(['/auth'], {
 				queryParams: {
-					returnUrl: `/job-seeker/jobs/details/${this.jobId}`,
+					returnUrl: `/jobs/details/${this.jobId}${window.location.search}`,
 				},
-				queryParamsHandling: 'merge',
 			});
+			this.setRedirectUrlAfterRegistration();
 			this.router.navigateByUrl(urlTree.toString());
 		}
+	}
+
+	setRedirectUrlAfterRegistration(): void {
+		this.authService.setRedirectUrlAfterRegistration(`${window.location.pathname}${window.location.search}`);
 	}
 
 	openConfirmationModal(): void {

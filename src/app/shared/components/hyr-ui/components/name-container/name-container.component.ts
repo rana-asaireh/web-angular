@@ -11,5 +11,4 @@ export class NameContainerComponent {
 	@Input() background = '';
 	@Input() curveType: 'rounded' | 'rounded-md' = 'rounded-md';
 	@Input() size = 'fs-16';
-	constructor() {}
 }

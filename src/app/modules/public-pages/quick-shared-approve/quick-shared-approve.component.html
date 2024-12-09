@@ -26,15 +26,31 @@
 			(invitationAction)="doActionOnInvitation($event)"
 		></hyr-shared-action-data>
 	</div>
-	<div *ngIf="!showPublicAction && !invalidStage && actionStatus !== undefined" class="bg-white p-4">
-		<span *ngIf="!actionStatus" class="w-100 text-center text-color fs-20">{{
-			'talent_acquisition.your_feedback_already_submitted' | translate
-		}}</span>
-		<span *ngIf="actionStatus" class="w-100 text-center fs-20">
-			{{
-				'talent_acquisition.' + actionStatus?.status
-					| translate: { by: actionStatus?.by?.first_name + ' ' + actionStatus?.by?.last_name }
-			}}
+	<div *ngIf="!showPublicAction && !invalidStage && !isLoading" class="bg-white p-4">
+		<span *ngIf="!actionStatus" class="w-100 text-center text-color fs-20">
+			{{ 'talent_acquisition.your_feedback_already_submitted' | translate }}
+		</span>
+		<span *ngIf="actionStatus" class="w-100 text-center text-color fs-20">
+			<ng-container
+				*ngIf="
+					firstTimeCandidateOfferActionTakenStatus !== SHARED_ITEM_STATUS.WAITING &&
+						actionType === PUBLIC_PAGE_ACTIONS.CANDIDATE_OFFER_ACTION;
+					else defaultSubmittedMessage
+				"
+			>
+				{{
+					'talent_acquisition.' +
+						(firstTimeCandidateOfferActionTakenStatus === SHARED_ITEM_STATUS.ACCEPTED
+							? 'candidate_accepted_offer_message'
+							: 'candidate_rejected_offer_message') | translate
+				}}
+			</ng-container>
+			<ng-template #defaultSubmittedMessage>
+				{{
+					'talent_acquisition.' + actionStatus?.status
+						| translate: { by: actionStatus?.by?.first_name + ' ' + actionStatus?.by?.last_name }
+				}}
+			</ng-template>
 		</span>
 	</div>
 	<div
@@ -82,10 +98,10 @@
 
 <div class="d-flex justify-content-center mt-5">
 	<hyr-button
-		*ngIf="(!showPublicAction || invalidStage) && actionStatus"
+		*ngIf="(!showPublicAction || invalidStage) && !isLoading"
 		label="talent_acquisition.back_to_landing_page"
 		size="btn-lg"
-		routerLink="/"
+		(clicked)="navigateToLandingPage()"
 	>
 	</hyr-button>
 </div>

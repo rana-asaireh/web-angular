@@ -129,7 +129,7 @@
     "highest_education": "Highest Education",
     "candidate_profile": "Candidate Profile",
     "transfer_applications": "Transfer Applications",
-    "search_by_email_v1": "Search by email",
+    "search_by_email_name_and_id_and_job_title": "Search by: Email, Candidate Name, Reference Number, Job Title",
     "search_by_job_title_v2":"Search by job title",
     "no_records_found": "No Records Found",
     "rejected_by_v2":"Rejected By",
@@ -269,6 +269,18 @@
     "applicants_analysis":"Applicants Analysis",
     "year":"Year",
     "v2.avg_Inviews": "Inviews",
-    "include_all_sub_units":"Include All Sub Units"
+    "include_all_sub_units":"Include All Sub Units",
+    "last_stage_status":"Last Stage Status",
+    "search": "Search",
+    "total_candidates_in_stage": "Total Candidates in Stage",
+    "job_sourcing": {
+    "summary": "Job Sourcing Summary",
+    "linkedin": "LinkedIn",
+    "facebook" :"Facebook",
+    "twitter": "Twitter",
+    "whatsapp": "Whatsapp",
+    "email": "Email",
+    "gulf": "Naukrigulf"
+    }
 }
 }

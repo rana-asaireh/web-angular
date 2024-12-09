@@ -82,10 +82,21 @@ export class SortingCriteriaFormComponent implements OnChanges {
 					option: this.translate.instant(`settings.sorting_criteria.${criteria.name}`),
 				};
 			});
-
+			this.filterDropdownOptions();
 			if (!this.selectedCriterias.length) {
 				this.initForm();
 			}
+		});
+	}
+
+	filterDropdownOptions(): void {
+		const currentSelectedNames = this.selectedCriterias.value.map(
+			(selected: SortingCriteriaModel) => selected.name,
+		);
+		const options = this.selectCriteria.options ?? [];
+		this.selectCriteria.options = options.map(option => {
+			const isDisabled = currentSelectedNames.includes(option.label);
+			return { ...option, disabled: isDisabled };
 		});
 	}
 
@@ -173,7 +184,8 @@ export class SortingCriteriaFormComponent implements OnChanges {
 	}
 
 	removeCriteria(index: number): void {
-		const criteriaOption = this.getOption(this.selectedCriterias.controls[index].value.name);
+		const criteriaName = this.selectedCriterias.at(index).get('name')?.value;
+		const criteriaOption = this.getOption(criteriaName);
 		if (this.selectCriteria.options && criteriaOption) {
 			criteriaOption.disabled = false;
 			this.keyReference = Math.random();

@@ -122,8 +122,9 @@ export class InterviewService {
 	}
 
 	sendMsRequest(websiteSettings: WebsiteSettings): Observable<{ accessToken: string } | undefined> {
+		const msTeamsSettings = websiteSettings?.msteams_settings?.required_fields;
 		return new Observable(subscribe =>
-			this.authService.microsoftAuth(websiteSettings.msteams_settings.required_fields?.client_id).subscribe(
+			this.authService.microsoftAuth(msTeamsSettings?.client_id, msTeamsSettings?.authority).subscribe(
 				(response: { accessToken: string }) => {
 					subscribe.next(response);
 				},
@@ -131,6 +132,7 @@ export class InterviewService {
 					this.toastService.show(error?.message, {
 						classname: 'bg-danger text-light',
 					});
+					subscribe.error(error);
 				},
 			),
 		);

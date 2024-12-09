@@ -10,7 +10,7 @@ import { SEARCH_BAR_FILTER_OPTIONS } from '@shared/constants/inputs';
 import { ActivatedRoute, Router } from '@angular/router';
 import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
-import { isNotNullable } from '@shared/utilities/object';
+import { isNotNullable, objectDeepCopy } from '@shared/utilities/object';
 
 @Component({
 	selector: 'hyr-shared-filters',
@@ -34,6 +34,7 @@ export class SharedFiltersComponent implements OnInit, OnChanges {
 	@Input() disableReset = false;
 	@Input() extraFilters: DynamicInput[] = [];
 	@Input() functionProvided = false;
+	@Input() showClearIcon = false;
 	// for cities search bar because search bar used twice in countries and cities page
 	@Input() shouldReflectOnUrl = true;
 	@Output() filterChange = new EventEmitter();
@@ -43,6 +44,7 @@ export class SharedFiltersComponent implements OnInit, OnChanges {
 	@Input() form: FormGroup = new FormGroup({});
 	formData: any = {};
 	@Input() filterKey = '';
+	SEARCH_BAR_FILTER_OPTIONS = objectDeepCopy(SEARCH_BAR_FILTER_OPTIONS);
 	filterInput: Dropdown = new Dropdown({
 		key: 'filter',
 		label: 'Search',
@@ -51,9 +53,9 @@ export class SharedFiltersComponent implements OnInit, OnChanges {
 			isSearchable: false,
 			isFilterField: true,
 		},
-		options: this.filterOptions && this.filterOptions.length ? this.filterOptions : SEARCH_BAR_FILTER_OPTIONS,
+		options: this.filterOptions && this.filterOptions.length ? this.filterOptions : this.SEARCH_BAR_FILTER_OPTIONS,
 		validation: { required: false },
-		placeholder: this.filterPlaceHolder || 'settings.admin.user_status',
+		placeholder: this.filterPlaceHolder || 'settings.admin.status_key',
 		value: this.filter || '',
 	});
 	rangeFrom: InputBase<string> = new TextBox({
@@ -85,9 +87,8 @@ export class SharedFiltersComponent implements OnInit, OnChanges {
 	ngOnInit(): void {
 		if (!this.functionProvided) {
 			this.route.queryParams.subscribe(param => {
-				this.filterInput.value = this.filterKey
-					? this.formData[this.filterKey] || FilterStatusOptions.ACTIVE
-					: param?.filter || FilterStatusOptions.ACTIVE;
+				this.filterInput.value =
+					(this.filterKey ? this.formData[this.filterKey] : param?.filter) || this.filter;
 				this.rangeFrom.value = param?.rangeFrom || '';
 				this.rangeTo.value = param?.rangeTo || '';
 				this.filterInput = { ...this.filterInput };
@@ -110,7 +111,7 @@ export class SharedFiltersComponent implements OnInit, OnChanges {
 		});
 
 		this.filterInput.options =
-			this.filterOptions && this.filterOptions.length ? this.filterOptions : SEARCH_BAR_FILTER_OPTIONS;
+			this.filterOptions && this.filterOptions.length ? this.filterOptions : this.SEARCH_BAR_FILTER_OPTIONS;
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
@@ -127,11 +128,12 @@ export class SharedFiltersComponent implements OnInit, OnChanges {
 			label: 'Search',
 			config: {
 				hideTopLabel: true,
-				canClearAll: false,
+				canClearAll: this.showClearIcon,
 			},
-			options: this.filterOptions && this.filterOptions.length ? this.filterOptions : SEARCH_BAR_FILTER_OPTIONS,
+			options:
+				this.filterOptions && this.filterOptions.length ? this.filterOptions : this.SEARCH_BAR_FILTER_OPTIONS,
 			validation: { required: false },
-			placeholder: this.filterPlaceHolder || 'settings.admin.user_status',
+			placeholder: this.filterPlaceHolder || 'settings.admin.status_key',
 			value: this.filter || '',
 		});
 	}

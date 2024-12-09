@@ -2,7 +2,6 @@ import { Component, Input, OnInit, Output, EventEmitter, ViewChild, SimpleChange
 import { FormGroup } from '@angular/forms';
 import { JobPost, Status } from '@shared/models/job-post-item.model';
 import { JobPostListService } from '../../job-post-list.service';
-import { ActivatedRoute, Router } from '@angular/router';
 import { getDifferenceInMS } from '@shared/utilities/dates';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { Stage } from '@shared/models/stages.model';
@@ -10,7 +9,6 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { JOBS_TABS, JOB_STATUS } from '@shared/constants/jobs';
 import { InfoSectionCard } from '@shared/models/info-section-card.model';
 import { OrgStructureService } from 'src/app/modules/admin/org-structure/service/org-structure.service';
-import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
 import { INPUT_ACTION } from '@shared/constants/general';
 
 @Component({
@@ -23,7 +21,7 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() websiteSettings!: WebsiteSettings;
 	@Output() deleteJobPostItem: EventEmitter<JobPost> = new EventEmitter();
-	@Output() reloadJobPost: EventEmitter<JobPost> = new EventEmitter();
+	@Output() loadPublishedPosts: EventEmitter<JobPost> = new EventEmitter();
 	@ViewChild('expiryDateModal') expiryDateModal: any;
 	status!: Status;
 	id = '';
@@ -38,13 +36,13 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 	numberOfApplicationsCardInfoSchema!: InfoSectionCard;
 	hiringManagers: string[] = [];
 	type = JOBS_TABS.PUBLISHED_JOBS;
+	jobPostingServices: string[] = [];
+	isShowPinIcon = false;
+
 	constructor(
 		private jobPostListService: JobPostListService,
-		private route: ActivatedRoute,
-		private router: Router,
 		private currentUserService: CurrentUserService,
 		private orgStructureService: OrgStructureService,
-		private localStorageService: LocalStorageService,
 	) {}
 
 	ngOnInit(): void {
@@ -74,8 +72,10 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 	}
 
 	init(): void {
+		this.isShowPinIcon = this.currentUserService.isSuperAdmin() || this.currentUserService.isRecruiter();
 		this.hiringManagers = this.orgStructureService.fillHiringMangers(this.jobPost);
 		this.agencies = this.getAgencies(this.jobPost);
+		this.jobPostingServices = this.getJobPostingServices();
 		this.canSeeApplications = this.jobPostListService.canSeeApplications({
 			showApplicationsByHiringManager: this.websiteSettings.show_applications_by_hiring_manager,
 		});
@@ -88,11 +88,15 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 		});
 	}
 
+	getJobPostingServices(): string[] {
+		return this.jobPost.external_shares?.map(jobPostingService => jobPostingService.with) || [];
+	}
+
 	showDetails(): void {
-		const queryParams = this.route.snapshot.queryParams;
-		this.localStorageService.setLocalStorageItem('path', location.pathname);
-		this.localStorageService.setLocalStorageItem('queryParams', JSON.stringify(queryParams));
-		this.router.navigate([`admin/man-power-plan/details`, { jobPostId: this.jobPost._id }]);
+		this.jobPostListService.showJobDetailsButtonClicked({
+			canShowFullJobDetails: this.websiteSettings?.show_full_job_details,
+			jobPostId: this.jobPost._id,
+		});
 	}
 
 	getAgencies(jobPost: JobPost): string[] {
@@ -128,7 +132,16 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 		}
 	}
 
-	clickedAction(result: { action: string; jobPost?: JobPost; requestJob?: boolean }): void {
+	jobPostActionClicked(result: {
+		action: string;
+		jobPost?: JobPost;
+		requestJob?: boolean;
+		isReloadListOnSuccess?: boolean;
+	}): void {
+		if (result.isReloadListOnSuccess) {
+			this.loadPublishedPosts.emit();
+			return;
+		}
 		if (result?.action === INPUT_ACTION.UPDATE) {
 			this.loadJobPost();
 		}

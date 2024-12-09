@@ -6,7 +6,7 @@ import { JobsBudgetVacanciesV2Module } from './jobs-budget-vacancies/jobs-budget
 import { ManPowerPlanModule } from '../../admin/man-power-plan/man-power-plan.module';
 import { JobsRoutingListComponent } from './jobs-routing-list/jobs-routing-list.component';
 import { TranslateModule } from '@ngx-translate/core';
-import { NgbNavModule, NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
+import { NgbCollapseModule, NgbNavModule, NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
 import { RouterModule } from '@angular/router';
 import { JobsRequestionsV2Module } from './jobs-requestions/jobs-requestions-v2.module';
 import { PublishedJobsV2Module } from './published-jobs/published-jobs-v2.module';
@@ -18,6 +18,7 @@ import { JobsModule } from '../../job-seeker/jobs/jobs.module';
 import { MyJobsV2Component } from './my-jobs-v2/my-jobs-v2.component';
 import { JobSeekerModule } from '../../job-seeker/job-seeker.module';
 import { JobsSharedOffersV2Module } from './jobs-shared-offers/jobs-shared-offers-v2.module';
+import { AiCvParsingModule } from '@v2/ai-cv-parsing/ai-cv-parsing.module';
 
 @NgModule({
 	declarations: [JobsRoutingListComponent, StagesV2Component, AllJobsV2Component, MyJobsV2Component],
@@ -38,6 +39,8 @@ import { JobsSharedOffersV2Module } from './jobs-shared-offers/jobs-shared-offer
 		JobSeekerModule,
 		JobsSharedOffersV2Module,
 		NgbTooltipModule,
+		NgbCollapseModule,
+		AiCvParsingModule,
 	],
 	exports: [AllJobsV2Component],
 })

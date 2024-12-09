@@ -9,16 +9,20 @@ import { Profile } from '@shared/models/profile.model';
 import { Router } from '@angular/router';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { DropdownItem } from '@shared/models/dropdown-list-item.model';
+import { AuthService } from '../../auth/auth.service';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { QueueCvPopulatingMessageContent } from '@shared/models/socket.model';
+import { CanComponentDeactivate } from '@shared/guards/can-deactivate-guard.guard';
+import { BrowsingService } from '@shared/services/browsing.service';
 
 @Component({
 	selector: 'hyr-registration-form',
 	templateUrl: './registration-form.component.html',
 	styleUrls: ['./registration-form.component.scss'],
 })
-export class RegistrationFormComponent implements OnInit {
+export class RegistrationFormComponent implements OnInit, CanComponentDeactivate {
 	profileData!: Profile;
 	steps: RegistrationFormStep[] = [];
 	registrationFormStep: RegistrationFormStep | undefined;
@@ -35,6 +39,13 @@ export class RegistrationFormComponent implements OnInit {
 		back: 'back',
 	};
 	websiteSettings: any;
+	isAutomaticParsingCvEnabled = false;
+	isFillManuallyTypeSelected = false;
+	completeStep = 0;
+	isLoading = true;
+	isProfileAiParsed = false;
+	jobseekerId = '';
+	isPopulatingCv = false;
 
 	constructor(
 		private registrationFormService: RegistrationFormService,
@@ -43,36 +54,84 @@ export class RegistrationFormComponent implements OnInit {
 		private router: Router,
 		private currentUserService: CurrentUserService,
 		public websiteSettingsService: WebsiteSettingsService,
+		private authService: AuthService,
+		public browsingService: BrowsingService,
 	) {}
 
 	ngOnInit(): void {
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		this.isAutomaticParsingCvEnabled = this.websiteSettings.automatic_parsing_cv_enabled;
 		this.getRegistrationFormData();
 		this.getRegistrationFormSteps();
-		const userData = this.currentUserService.getUserData();
-		if (!userData.user.registration_form?.dynamic_registration_form) {
+		this.getCurrentUserData();
+	}
+
+	getCurrentUserData(): void {
+		const { user } = this.currentUserService.getUserData();
+		this.jobseekerId = user._id;
+		if (!user.registration_form?.dynamic_registration_form) {
 			this.router.navigate(['/job-seeker/complete-registration']);
 		}
+	}
+
+	onCompleteRegistration(): void {
+		const registrationRedirectRoute = this.authService.getRedirectUrlAfterRegistration();
+		if (registrationRedirectRoute) {
+			this.authService.removeRedirectUrlAfterRegistration();
+			this.router.navigateByUrl(registrationRedirectRoute).then(isNavigationSuccessful => {
+				if (!isNavigationSuccessful) {
+					this.navigateToProfile();
+				}
+			});
+		} else {
+			this.navigateToProfile();
+		}
+	}
+
+	setIsPopulatingCvValue({ value }: { value: boolean }): void {
+		this.isPopulatingCv = value;
+	}
+
+	setIsFillManuallyTypeSelectedValue({ value }: { value: boolean }): void {
+		this.isFillManuallyTypeSelected = value;
+	}
+
+	populatingCvActionCompleted({
+		queueCvPopulatingMessageContent,
+	}: {
+		queueCvPopulatingMessageContent: QueueCvPopulatingMessageContent;
+	}): void {
+		const currentUserData = this.currentUserService.getUserData();
+		currentUserData.user = { ...currentUserData.user, ...queueCvPopulatingMessageContent.jobseeker };
+		this.currentUserService.setUserData(currentUserData, true);
+		location.reload();
 	}
 
 	navigateToProfile(): void {
 		this.router.navigate(['/job-seeker/profile']);
 	}
-
 	getRegistrationFormData(actionType: string = this.formActionTypes.next): any {
-		this.registrationFormService.getRegistrationFormData().subscribe((data: Profile) => {
-			if (!data.completed) {
-				this.activeStepNumber =
-					actionType === this.formActionTypes.back ? --this.activeStepNumber : data.complete_step;
-				this.getRegistrationFormStep(this.activeStepNumber, data);
-				// delay enable submit buttons until stabilize reg form data
-				setTimeout(() => {
-					this.isSubmitDisabled = false;
-				}, 2000);
-			} else {
-				this.navigateToProfile();
-			}
-		});
+		this.registrationFormService.getRegistrationFormData().subscribe(
+			(data: Profile) => {
+				if (!data.completed) {
+					this.completeStep = data.complete_step;
+					this.isProfileAiParsed = !!data?.is_profile_ai_parsed;
+					this.activeStepNumber =
+						actionType === this.formActionTypes.back ? --this.activeStepNumber : data.complete_step;
+					this.getRegistrationFormStep(this.activeStepNumber, data);
+					// delay enable submit buttons until stabilize reg form data
+					setTimeout(() => {
+						this.isSubmitDisabled = false;
+					}, 2000);
+				} else {
+					this.onCompleteRegistration();
+				}
+				this.isLoading = false;
+			},
+			() => {
+				this.isLoading = false;
+			},
+		);
 	}
 
 	getRegistrationFormSteps(): void {
@@ -126,7 +185,7 @@ export class RegistrationFormComponent implements OnInit {
 					userData.user.middle_name = data.middle_name ?? '';
 					userData.user.last_name = data.last_name;
 					this.currentUserService.setUserData(userData, true);
-					this.navigateToProfile();
+					this.onCompleteRegistration();
 				}
 			},
 			() => {
@@ -163,8 +222,16 @@ export class RegistrationFormComponent implements OnInit {
 	}
 
 	back(): void {
+		if (this.completeStep === 0) {
+			this.setIsFillManuallyTypeSelectedValue({ value: false });
+			return;
+		}
 		this.isSubmitDisabled = true;
 		this.registrationStepFormGroup.setControl('sections', new FormArray([]));
 		this.getRegistrationFormData(this.formActionTypes.back);
+	}
+
+	async canDeactivate(): Promise<boolean> {
+		return this.browsingService.checkCanDeactivate({ isCanDeactivate: !this.isPopulatingCv });
 	}
 }

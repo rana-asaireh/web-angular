@@ -7,6 +7,7 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { ADMIN_ROLES, FIXED_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { USER_TYPES } from '@shared/constants/users';
 import { EXPORTABLE_FIELD_TYPE, INTERVIEW_TYPES } from '@shared/constants/general';
+import { User } from '@shared/models/user.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -15,7 +16,7 @@ export class MainNavMenuService {
 	showMainNav = false;
 	hideSlider = false;
 	isMainMenuAvailable = false;
-
+	userData?: User;
 	private triggerShowMainNavSubject: Subject<boolean> = new Subject();
 
 	constructor(private currentUserService: CurrentUserService) {}
@@ -23,6 +24,14 @@ export class MainNavMenuService {
 	dictionaryCategories: string[] = [];
 
 	getMainNavSections(websiteSettings: WebsiteSettings): MainNavItem[] {
+		this.userData = this.currentUserService?.getUserData()?.user;
+		const canViewBudgetedVacancies =
+			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
+			this.currentUserService.isSuperAdmin() ||
+			this.currentUserService.isSiteEmployer() ||
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_LIST);
+
 		const mainNavItems = [
 			{
 				section: 'dashboard',
@@ -45,9 +54,7 @@ export class MainNavMenuService {
 				title: 'man_power_plan.jobs',
 				id: '2',
 				icon: 'ri-briefcase-4-fill',
-				link: this.currentUserService.getUserDefaultPage().includes('/interviews/upcoming')
-					? '/admin/man-power-plan/jobs-requisitions'
-					: '/admin/man-power-plan/budget-vacancies',
+				link: this.getJobsDefaultPage(),
 				otherIncludedLinksInsideSection: ['/admin/talent-acquisition', 'agency/application-details'],
 				linksNotToInclude: ['/admin/talent-acquisition/folders', '/admin/talent-acquisition/candidate-search'],
 
@@ -55,13 +62,12 @@ export class MainNavMenuService {
 					{
 						title: 'fields_list.budget_vacancies',
 						link: '/admin/man-power-plan/budget-vacancies',
-						hasPermission:
-							this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
-							this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
-							this.currentUserService.isSuperAdmin() ||
-							this.currentUserService.isSiteEmployer() ||
-							this.currentUserService.isOnBoarding() ||
-							this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_LIST),
+						hasPermission: canViewBudgetedVacancies,
+					},
+					{
+						title: 'fields_list.budget_vacancy_approval',
+						link: '/admin/man-power-plan/budget-vacancy-approval',
+						hasPermission: websiteSettings.job_vacancy_approver_cycle_enabled && canViewBudgetedVacancies,
 					},
 					{
 						title: 'fields_list.jobs_requisitions_v2',
@@ -71,7 +77,6 @@ export class MainNavMenuService {
 							this.currentUserService.isSiteEmployer() ||
 							this.currentUserService.hasFixedRole(FIXED_ROLES.approver.key) ||
 							this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
-							this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||
 							this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
 							this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_LIST),
 					},
@@ -311,12 +316,28 @@ export class MainNavMenuService {
 					(this.currentUserService.hasPermission(ADMIN_ROLES.EMPLOYERS_LIST) ||
 						this.currentUserService.hasPermission(ADMIN_ROLES.EMPLOYERS_JOBS_LIST)),
 			},
+			// TODO:Delegation Transactions
+			// {
+			// 	section: 'delegationTransactions',
+			// 	title: 'delegation_transactions.delegation_transactions',
+			// 	id: '18',
+			// 	icon: 'ri-organization-chart',
+			// 	children: [],
+			// 	link: '/admin/delegation-transactions',
+			// 	userType: USER_TYPES.ADMIN,
+			// 	hasPermission:
+			// 		false &&
+			// 		websiteSettings.delegation_feature &&
+			// 		![USER_TYPES.SYSTEM, USER_TYPES.JOB_SEEKER].some(userType => userType === this.userData?.type) &&
+			// 		!!this.userData?.delegated_users?.length,
+			// 	otherIncludedLinksInsideSection: ['/admin/delegation-transactions'],
+			// },
 			{
 				section: 'settings',
 				title: 'others.settings',
 				id: '10',
 				icon: 'ri-settings-fill',
-				link: '/admin/users',
+				link: `/admin/users${websiteSettings.delegation_feature ? '/list' : ''}`,
 				userType: USER_TYPES.ADMIN,
 				// TODO:: this need to be discussed
 				children: [
@@ -329,6 +350,20 @@ export class MainNavMenuService {
 						title: 'settings.admin.users',
 						link: '/admin/users',
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.ADMINS_LIST),
+						...(websiteSettings.delegation_feature && {
+							children: [
+								{
+									title: 'settings.admin.users',
+									link: '/admin/users/list',
+									hasPermission: true,
+								},
+								{
+									title: 'settings.admin.granted_delegation',
+									link: '/admin/users/granted-users',
+									hasPermission: true,
+								},
+							],
+						}),
 					},
 					{
 						title: 'settings.org_structure.organization_settings',
@@ -714,6 +749,36 @@ export class MainNavMenuService {
 						],
 					},
 					{
+						title: 'settings.interview_settings.interview_settings',
+						link: '/admin/extra-fields',
+						hasPermission:
+							this.currentUserService.hasPermission(ADMIN_ROLES.INTERVIEW_EXTRA_FIELDS_LIST) ||
+							this.currentUserService.hasPermission(ADMIN_ROLES.FACE_TO_FACE_INTERVIEW_EXTRA_FIELDS_LIST),
+						children: [
+							{
+								title: 'settings.extra_fields.interview_fields',
+								link: '/admin/extra-fields/interview-form',
+								hasPermission: this.currentUserService.hasPermission(
+									ADMIN_ROLES.FACE_TO_FACE_INTERVIEW_EXTRA_FIELDS_LIST,
+								),
+							},
+							{
+								title: 'settings.extra_fields.face_to_face_interview',
+								link: '/admin/extra-fields/face-to-face-interview',
+								hasPermission: this.currentUserService.hasPermission(
+									ADMIN_ROLES.INTERVIEW_EXTRA_FIELDS_LIST,
+								),
+							},
+						],
+					},
+					{
+						title: 'settings.requisitions.job_vacancy',
+						link: '/admin/job-settings/job-vacancy-requisition',
+						hasPermission:
+							this.currentUserService.hasPermission(ADMIN_ROLES.JOB_VACANCY_REQUISITIONS_UPDATE) &&
+							websiteSettings.job_vacancy_approver_cycle_enabled,
+					},
+					{
 						title: 'settings.email_templates.alert_templates',
 						link: '/admin/alert-templates',
 						hasPermission:
@@ -833,11 +898,6 @@ export class MainNavMenuService {
 						title: 'settings.extra_fields.extra_fields_menu_item',
 						link: '/admin/job-extra-fields',
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.JOB_EXTRA_FIELDS_LIST),
-					},
-					{
-						title: 'settings.extra_fields.face_to_face_interview',
-						link: '/admin/extra-fields/interview',
-						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.INTERVIEW_EXTRA_FIELDS_LIST),
 					},
 					{
 						title: 'settings.exportable_fields.exportable_fields_menu_item',
@@ -1033,6 +1093,26 @@ export class MainNavMenuService {
 			settingsNavItem.hasPermission = !!settingsNavItem.children?.some(navItem => navItem.hasPermission);
 		}
 		return mainNavItems;
+	}
+
+	//TODO: to try unify with getUserDefaultPage function
+	getJobsDefaultPage(): string {
+		if (
+			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) &&
+			!this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key)
+		) {
+			return '/admin/man-power-plan/shared-profiles';
+		} else if (
+			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_TAB_VIEW)
+		) {
+			return '/admin/man-power-plan/budget-vacancies';
+		} else if (this.currentUserService.hasFixedRole(FIXED_ROLES.officer.key)) {
+			return '/admin/man-power-plan/shared-applicants';
+		} else if (this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key)) {
+			return '/admin/man-power-plan/interviews/upcoming';
+		}
+		return '/admin/man-power-plan/budget-vacancies';
 	}
 
 	triggerMainNavDisplay(showMainNav: boolean): void {

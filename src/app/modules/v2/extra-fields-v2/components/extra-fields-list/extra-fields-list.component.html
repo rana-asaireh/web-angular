@@ -24,8 +24,8 @@
 	</hyr-page-header-wrapper>
 
 	<hyr-no-results-found
-		*ngIf="!isLoading && !extraFieldsList.docs.length"
-		[noResultsFound]="!isLoading && !extraFieldsList.docs.length"
+		*ngIf="!isLoading && !extraFieldsList?.docs?.length"
+		[noResultsFound]="!isLoading && !extraFieldsList?.docs?.length"
 	>
 	</hyr-no-results-found>
 
@@ -38,9 +38,7 @@
 		>
 			<ng-template #itemTemplate>
 				<hyr-list-card
-					[label]="
-						translationsPrefix ? (translationsPrefix + extraField.label | translate) : extraField.label
-					"
+					[label]="extraField | getFieldTranslation: 'label'"
 					[showActiveLabel]="false"
 					[id]="extraField._id"
 					[deleted]="!!extraField.deleted"
@@ -55,7 +53,6 @@
 			</ng-template>
 		</hyr-primary-card-wrapper>
 	</div>
-	<hyr-no-results-found [noResultsFound]="!extraFieldsList || !extraFieldsList.docs.length"></hyr-no-results-found>
 	<hyr-pagination
 		class="d-flex align-items-end justify-content-end text-capitalize"
 		(valueChange)="changePage($event)"

@@ -13,8 +13,10 @@ import { TranslateService } from '@ngx-translate/core';
 import { combineLatest, Observable } from 'rxjs';
 import {
 	FieldsTranslations,
+	FinalApprovers,
 	HiringManager,
 	JobPost,
+	JobPostFormModel,
 	JobPostGETModel,
 	UnitApprover,
 } from '@shared/models/job-post.model';
@@ -43,13 +45,7 @@ import { ADMIN_ROLES } from '@shared/constants/roles';
 import { SystemLanguage } from '@shared/models/system-languages.model';
 import { DictionaryLanguagesService } from 'src/app/modules/technical-settings/system-languages/dictionary-languages.service';
 import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
-import {
-	BigFiveMapper,
-	InviewsJob,
-	InviewsSubscription,
-	InviewsTargetedProfileGetModel,
-	SelectedInviewsData,
-} from '@shared/models/inviews.model';
+import { InviewsJob, InviewsSubscription, SelectedInviewsData } from '@shared/models/inviews.model';
 import { InviewsService } from '@v2/inviews/services/inviews.service';
 import { HttpErrorResponse } from '@angular/common/http';
 import { MainNavMenuService } from '@shared/components/hyr-ui/components/main-nav-menu/main-nav-menu.service';
@@ -57,6 +53,7 @@ import { removeAlpha } from '@shared/utilities/url';
 import { TechnicalSettingsService } from '../../../../../technical-settings/services/technical-settings.service';
 import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
 import { ExtraField, ExtraFieldsList } from '@shared/models/extra-field.model';
+import { UpdateRequisitionApproversModalComponent } from '@v2/requisition-settings-v2/components/update-requisition-approvers-modal/update-requisition-approvers-modal.component';
 
 @Component({
 	selector: 'hyr-job-submit',
@@ -109,6 +106,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 	visibilityFormStatus: { [key: string]: boolean } = {};
 	haveOtherThanBasicKeys = false;
 	languagesKnownData: LanguageWithLevel[] | undefined;
+	redirectRequestPagePath = 'budget-vacancies';
 
 	constructor(
 		public activeModal: NgbActiveModal,
@@ -178,6 +176,13 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 					}
 				},
 			);
+		}
+		this.setRedirectRequestPagePath(websiteSettings);
+	}
+
+	setRedirectRequestPagePath(websiteSettings: WebsiteSettings): void {
+		if (websiteSettings.job_vacancy_approver_cycle_enabled) {
+			this.redirectRequestPagePath = 'budget-vacancy-approval';
 		}
 	}
 
@@ -343,16 +348,56 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 				});
 			}
 
-			this.loading = true;
+			const isCreate = this.isCurrentProcessCreateJob();
+
 			if (
-				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_INVIEWS_JOBS) &&
-				this.websiteSettings?.inviews_settings?.enabled &&
-				formData?.stages
+				this.websiteSettings?.job_vacancy_approver_cycle_enabled &&
+				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE_VACANCY_APPROVERS) &&
+				isCreate
 			) {
-				this.createInviewsJobs(formData, levelsApprovers, hiringManagers);
+				this.updateVacancyApprovers({ formData, levelsApprovers, hiringManagers });
 			} else {
-				this.hitJobPostApi(formData, levelsApprovers, hiringManagers);
+				this.checkInviewsIntegration(formData, levelsApprovers, hiringManagers);
 			}
+		}
+	}
+
+	updateVacancyApprovers({
+		formData,
+		levelsApprovers,
+		hiringManagers,
+	}: {
+		formData: JobPostFormModel;
+		levelsApprovers: UnitApprover[];
+		hiringManagers: UnitApprover[];
+	}): void {
+		const orgStructureUnits = Object.values(formData.orgStructureLevels || {}).filter(value => value);
+		this.jobPostListService.getVacancyApprovers({ orgStructureUnits }).subscribe(approvers => {
+			const modal = this.modalService.open(UpdateRequisitionApproversModalComponent);
+			modal.componentInstance.approvers = approvers;
+			modal.result
+				.then((newApprovers: FinalApprovers[]) => {
+					formData.job_vacancy_approvers = newApprovers;
+					this.checkInviewsIntegration(formData, levelsApprovers, hiringManagers);
+				})
+				.catch(() => {});
+		});
+	}
+
+	checkInviewsIntegration(
+		formData: JobPostFormModel,
+		levelsApprovers: UnitApprover[],
+		hiringManagers: UnitApprover[],
+	): void {
+		this.loading = true;
+		if (
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_INVIEWS_JOBS) &&
+			this.websiteSettings?.inviews_settings?.enabled &&
+			formData?.stages
+		) {
+			this.createInviewsJobs(formData, levelsApprovers, hiringManagers);
+		} else {
+			this.hitJobPostApi(formData, levelsApprovers, hiringManagers);
 		}
 	}
 
@@ -433,114 +478,76 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 			this.loading = false;
 			return;
 		}
-		this.inviewsService.getBigFiveMapping(this.websiteSettings.inviews_settings.required_fields.api_link).subscribe(
-			(bigFive: BigFiveMapper) => {
-				const inviewsJobsCreation: InviewsJob[] = inviewsStages.map(stage => {
-					const tagetedProfile = this.selectedInviewsData?.[
-						`inviews_target_profile${stage}`
-					] as InviewsTargetedProfileGetModel;
-					const data = this.inviewsService.calculateCultureFits(
-						tagetedProfile.agreeableness,
-						tagetedProfile.conscientiousness,
-						tagetedProfile.neuroticism,
-						tagetedProfile.extroversion,
-						tagetedProfile.openness,
-						bigFive,
-					);
-					return {
-						...(!!!this.isCopy && { _id: this.selectedInviewsData?.[`inviews${stage}`] as string }),
-						title: formData.title,
-						country: this.selectedInviewsData.country,
-						city: this.selectedInviewsData.city,
-						sector: this.selectedInviewsData.sector,
-						interview_lang: formData?.[`inviews_language${stage}`],
-						target_profile: {
-							agreeableness: +tagetedProfile.agreeableness / 100,
-							conscientiousness: +tagetedProfile.conscientiousness / 100,
-							extroversion: +tagetedProfile.extroversion / 100,
-							neuroticism: +tagetedProfile.neuroticism / 100,
-							openness: +tagetedProfile.openness / 100,
-						},
-						culture_fit: {
-							competition: data.competition / 100,
-							attention_for_detail: data.attention_for_detail / 100,
-							innovation: data.innovation / 100,
-							outcome_orientation: data.outcome_orientation / 100,
-							stability: data.stability / 100,
-							supportiveness: data.supportiveness / 100,
-							team_orientation: data.team_orientation / 100,
-						},
-					};
-				});
-				if (inviewsJobsCreation.length) {
-					if (this.isInviewsExpired || this.isInviewsSuspended) {
-						this.toastService.show(
-							this.translateService.instant('inviews.your_account_is') +
-								(this.isInviewsExpired ? this.translateService.instant('inviews.expired') : '') +
-								(this.isInviewsExpired && this.isInviewsSuspended
-									? this.translateService.instant('inviews.and')
-									: '') +
-								(this.isInviewsSuspended ? this.translateService.instant('inviews.suspended') : ''),
-							{
-								classname: 'bg-danger text-light',
-								delay: TOAST_DEFAULT_DELAY,
-							},
-						);
-						this.loading = false;
-						return;
-					}
-					const inviewsJobCreate = inviewsJobsCreation.filter(inviewsJob => {
-						return !!!inviewsJob._id;
-					});
-					const inviewsJobUpdate = inviewsJobsCreation.filter(inviewsJob => {
-						return !!inviewsJob._id;
-					});
-					const inviewsSubscriptions = [];
-					if (inviewsJobCreate.length) {
-						inviewsSubscriptions.push(this.inviewsService.createJob(inviewsJobCreate));
-					}
-					if (inviewsJobUpdate.length) {
-						inviewsSubscriptions.push(this.inviewsService.updateJob({ body: inviewsJobUpdate }));
-					}
+		const inviewsJobs: InviewsJob[] = this.inviewsService.prepareInviewsDataForSubmition({
+			inviewsStages,
+			selectedInviewsData: this.selectedInviewsData,
+			formData,
+			isCopyJob: this.isCopy,
+		});
 
-					combineLatest(inviewsSubscriptions).subscribe(
-						([createdInviews]) => {
-							inviewsStages
-								.filter(stage => {
-									return !!!this.selectedInviewsData[`inviews${stage}`] || this.isCopy;
-								})
-								.forEach((stage, index) => {
-									this.selectedInviewsData[`inviews${stage}`] = createdInviews[index]._id;
-								});
-							this.toastService.show(this.translateService.instant('inviews.inviews_data_saved'), {
-								classname: 'bg-success text-light',
-								delay: TOAST_DEFAULT_DELAY,
-							});
-							this.hitJobPostApi(formData, levelsApprovers, hiringManagers);
-						},
-						() => {
-							this.toastService.show(
-								this.translateService.instant('inviews.failed_to_save_inviews_jobs'),
-								{
-									classname: 'bg-danger text-light',
-									delay: TOAST_DEFAULT_DELAY,
-								},
-							);
-							this.loading = false;
-						},
-					);
-				} else {
-					this.hitJobPostApi(formData, levelsApprovers, hiringManagers);
-				}
+		if (inviewsJobs.length) {
+			if (this.isInviewsExpired || this.isInviewsSuspended) {
+				this.inviewsService.showExpirationInviewsToastMessage({
+					isInviewsExpired: this.isInviewsExpired,
+					isInviewsSuspended: this.isInviewsSuspended,
+				});
+				this.loading = false;
+				return;
+			}
+			const inviewsJobsPayload = this.inviewsService.splitInviewsJobsForCreationAndUpdate({ inviewsJobs });
+			this.hitCreateAndUpdateInviewsJobsApi({
+				...inviewsJobsPayload,
+				inviewsStages,
+				formData,
+				levelsApprovers,
+				hiringManagers,
+			});
+		} else {
+			this.hitJobPostApi(formData, levelsApprovers, hiringManagers);
+		}
+	}
+
+	hitCreateAndUpdateInviewsJobsApi({
+		inviewsJobsCreatePayload = [],
+		inviewsJobsUpdatePayload = [],
+		inviewsStages = [],
+		formData,
+		levelsApprovers = [],
+		hiringManagers = [],
+	}: {
+		inviewsJobsCreatePayload: InviewsJob[];
+		inviewsJobsUpdatePayload: InviewsJob[];
+		inviewsStages: string[];
+		formData: { [key: string]: string };
+		levelsApprovers: UnitApprover[];
+		hiringManagers: UnitApprover[];
+	}): void {
+		const inviewsSubscriptions = [];
+		if (inviewsJobsCreatePayload.length) {
+			inviewsSubscriptions.push(this.inviewsService.createJob(inviewsJobsCreatePayload));
+		}
+		if (inviewsJobsUpdatePayload.length) {
+			inviewsSubscriptions.push(this.inviewsService.updateJob({ body: inviewsJobsUpdatePayload }));
+		}
+
+		combineLatest(inviewsSubscriptions).subscribe(
+			([createdInviewsJobs]) => {
+				this.inviewsService.prepareInviewsJobsToSaveInJobPostAndShowSuccessToastMessage({
+					createdInviewsJobs,
+					selectedInviewsData: this.selectedInviewsData,
+					inviewsStages,
+					isCopyJob: this.isCopy,
+				});
+				this.hitJobPostApi(formData, levelsApprovers, hiringManagers);
 			},
 			() => {
+				this.toastService.show(this.translateService.instant('inviews.failed_to_save_inviews_jobs'), {
+					classname: 'bg-danger text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				});
 				this.loading = false;
 			},
 		);
-	}
-
-	allNominatedCandidatesCVsUploaded(): boolean {
-		return this.nominatedCandidatesCVsUploaded.every(cvUploaded => cvUploaded);
 	}
 
 	allNominatedCandidatesEmailsUnique(): boolean {
@@ -566,6 +573,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 			false,
 			this.websiteSettings?.inviews_settings?.enabled,
 			this.selectedInviewsData,
+			this.visibilityFormStatus,
 		) as JobPost;
 		const copyJobObject = this.activatedRoute?.snapshot?.queryParams || {};
 		data = {
@@ -653,6 +661,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 			!!!this.isFullDetails,
 			this.websiteSettings?.inviews_settings?.enabled,
 			this.selectedInviewsData,
+			this.visibilityFormStatus,
 		) as JobPost;
 
 		if (this.jobPost?.publishing_date && this.websiteSettings?.inviews_settings?.enabled) {
@@ -707,7 +716,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 						});
 
 						setTimeout(() => {
-							this.router.navigate(['admin/man-power-plan/budget-vacancies'], {
+							this.router.navigate([`admin/man-power-plan/${this.redirectRequestPagePath}`], {
 								queryParams: {
 									...this.activatedRoute.snapshot.queryParams,
 									page: '1',
@@ -751,7 +760,9 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 							},
 						});
 					} else {
-						const redirectTo = this.jobPost?.requisition_date ? 'jobs-requisitions' : 'budget-vacancies';
+						const redirectTo = this.jobPost?.requisition_date
+							? 'jobs-requisitions'
+							: this.redirectRequestPagePath;
 						this.router.navigate([`admin/man-power-plan/${redirectTo}`], {
 							queryParams: {
 								...this.activatedRoute.snapshot.queryParams,
@@ -977,6 +988,17 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 		};
 		this.haveOtherThanBasicKeys = Object.keys(this.visibilityFormStatus).some(
 			key => !basicKeys[key] && this.visibilityFormStatus[key],
+		);
+	}
+
+	/**
+	 *	Checks if the current process is to create a job
+	 *  That includes Creating a job (not suggested), Converting suggested job, Copying job
+	 */
+	isCurrentProcessCreateJob(): boolean {
+		return (
+			(this.id && (this.suggestedJob === JOB_SUGGESTION_ACTION.CONVERT_SUGGESTED_JOB || this.isCopy)) ||
+			(!this.id && this.suggestedJob === JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION)
 		);
 	}
 

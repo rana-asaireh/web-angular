@@ -115,6 +115,7 @@ export interface AgencyCandidate extends JobSeeker {
 	cv_link?: string;
 	field_of_study?: string;
 	job_post?: string;
+	application_reference_id?: string;
 }
 
 export interface RecruiterResponse {
@@ -247,6 +248,7 @@ export interface Applicant {
 	previous_application?: string;
 	interviews?: InterviewGETModel[];
 	documents?: ApplicantDocument[];
+	application_reference_id?: string;
 }
 
 export interface UploadedBy {
@@ -300,6 +302,7 @@ export interface SelectionAction {
 	key: string;
 	label: string;
 	roles: string[];
+	permissions?: string[];
 	showConfirmationDialog?: boolean;
 	showRejectDialog?: boolean;
 	confirmationLabel?: string;
@@ -371,3 +374,21 @@ export type sharedApplicant = Omit<Applicant, 'current_stage' | 'shared_status'>
 	current_stage: Omit<CurrentStage, 'stage'> & { stage: string };
 	shared_status: Omit<SharedStatus, 'stage'> & { stage: Stage };
 };
+
+export interface BulkShortlistBodyModel {
+	currentJobId?: string;
+	selectedJobId?: string;
+	canApplyCandidatesToJob?: boolean;
+	selectedApplicantsIds: string[];
+	allPagesSelected?: boolean;
+	type?: BULK_SHORTLIST_PAGES_TYPE;
+	search_query?: { [key: string]: string | boolean | number | undefined };
+}
+
+export enum BULK_SHORTLIST_PAGES_TYPE {
+	CANDIDATE_SEARCH = 'candidate_search',
+	JOB_APPLICATIONS = 'job_applications',
+	SUGGESTED_CANDIDATES = 'suggested_candidates',
+}
+
+export type UploadCandidateCVForJobResponse = { jobseeker: string; job_application: string };

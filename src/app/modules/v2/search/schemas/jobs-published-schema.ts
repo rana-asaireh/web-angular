@@ -145,6 +145,7 @@ export const jobsPublishedSchema: FiltersSchema[] = [
 	{
 		key: 'published_date',
 		label: 'Date Published',
+		isDateRangeSchema: true,
 		filter_inputs: [
 			{
 				config: { hideTopLabel: true },

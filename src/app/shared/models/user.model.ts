@@ -1,9 +1,11 @@
 import { Translation } from '@shared/models/translations.model';
-import { Agency } from './agency.model';
+import { Agency, Cv } from './agency.model';
 import { OrgStructure } from './org-structure';
 import { Employer, EmployerCompany } from './employer.model';
 import { Admin } from './admin.model';
 import { PaginatedResponse } from './paginated.model';
+import { Certificate } from './certificate.model';
+import { DropdownListItem } from './dropdown-list-item.model';
 export interface User {
 	roles: Role[];
 	driving_license: string;
@@ -60,7 +62,30 @@ export interface User {
 	employer_company?: EmployerCompany;
 	confirmation_date: Date;
 	consent_withdrawal_date?: Date;
+	is_delegated: boolean;
+	granted_roles?: GrantedRoles;
+	delegated_users?: DelegatedUser[];
+	on_behalf?: User;
+	cvs?: Cv[];
+	certificates?: Certificate[];
+	gender?: DropdownListItem;
+	highest_education?: DropdownListItem;
 }
+
+type DelegatedUser = {
+	_id: string;
+	user: User;
+	delegation_from: string;
+	not_specified: true;
+};
+interface GrantedRoles {
+	roles: Role[];
+	delegatee: User;
+	delegation_from: string;
+	delegation_to: string;
+	not_specified: boolean;
+}
+
 export interface UsersList extends PaginatedResponse {
 	docs?: User[];
 }
@@ -109,6 +134,7 @@ export interface RouteParams {
 export interface UserData {
 	user: User;
 	token: string;
+	userDataSetId?: number;
 }
 
 export interface EncryptedUserData {
@@ -188,4 +214,12 @@ export interface SignupData {
 	password_confirmation: string;
 	national_id?: number;
 	confirmation_date: string;
+}
+
+export interface UserDelegationPayload {
+	roles: string[];
+	delegatee?: string;
+	delegation_from: string;
+	delegation_to?: string;
+	not_specified: boolean;
 }

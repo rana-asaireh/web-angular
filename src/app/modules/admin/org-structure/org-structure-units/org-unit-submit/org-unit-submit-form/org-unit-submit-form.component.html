@@ -24,5 +24,17 @@
 			[form]="form"
 			class="mb-3"
 		></hyr-form-input>
+		<hyr-dynamic-input-painter
+			[inputData]="offerRequisitionApprovers"
+			[formGroup]="form"
+			*ngIf="isApproverCycleForOfferRequisitionEnabled"
+			class="mb-3"
+		></hyr-dynamic-input-painter>
+		<hyr-dynamic-input-painter
+			*ngIf="isJobVacancyApproverCycleEnabled"
+			[inputData]="jobVacancyApprovers"
+			[formGroup]="form"
+		>
+		</hyr-dynamic-input-painter>
 	</div>
 </form>

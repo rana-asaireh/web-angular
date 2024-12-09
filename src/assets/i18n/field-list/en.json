@@ -1,5 +1,6 @@
 {
     "fields_list": {
+        "stage_name":"Stage Name",
         "acceptance_date_from":"Acceptance date from",
         "acceptance_date_to":"Acceptance date to",
         "start_date_certificate": "Start Date",
@@ -346,6 +347,7 @@
         "cover_picture":"Cover Picture",
         "offer_benefits_exported": "Exported offer Benefits",
         "country_of_issue": "Country Of Issue",
-        "module": "Module"
+        "module": "Module",
+        "budget_vacancy_approval": "Budget Vacancy Approval"
     }
 }

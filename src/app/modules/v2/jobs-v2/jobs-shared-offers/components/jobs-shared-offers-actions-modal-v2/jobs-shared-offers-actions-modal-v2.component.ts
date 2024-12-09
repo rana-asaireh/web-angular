@@ -31,7 +31,7 @@ export class JobsSharedOffersActionsModalV2Component implements OnInit {
 	@Input() canViewEvaluationForms = false;
 	@Output() openAcceptOfferModal: EventEmitter<any> = new EventEmitter();
 	@Output() openRejectModal: EventEmitter<any> = new EventEmitter();
-	actionList!: { key: string; label: string; icon: string; color?: string }[];
+	actionList!: { key: string; label: string; icon: string; color?: string; isMainActionButton?: boolean }[];
 	canViewApplicationDocuments = false;
 	SharedOffersActions = {
 		[SHARED_OFFERS_ACTIONS.VIEW_CV]: () => this.downloadCV(this.jobSeeker?.cvs[0]?.file),
@@ -40,7 +40,7 @@ export class JobsSharedOffersActionsModalV2Component implements OnInit {
 		[SHARED_OFFERS_ACTIONS.VIEW_EVALUATION_FORM]: () => this.viewEvaluationForms(this.jobApplication._id),
 		[SHARED_OFFERS_ACTIONS.VIEW_UPLOADED_DOCUMENTS]: () => this.viewUploadedDocuments(),
 		[SHARED_OFFERS_ACTIONS.ACCEPT]: () => this.openAcceptOfferModal.emit(),
-		[SHARED_OFFERS_ACTIONS.REJECT]: () => this.openAcceptOfferModal.emit(),
+		[SHARED_OFFERS_ACTIONS.REJECT]: () => this.openRejectModal.emit(),
 		[SHARED_OFFERS_ACTIONS.TEAM_FEEDS]: () =>
 			this.talentAcquisitionService.openTeamFeedsModal(this.jobApplication._id),
 	};
@@ -70,6 +70,7 @@ export class JobsSharedOffersActionsModalV2Component implements OnInit {
 				key: SHARED_OFFERS_ACTIONS.VIEW_CV,
 				label: 'man_power_plan.view_cv',
 				icon: 'ri-file-text-fill',
+				isMainActionButton: true,
 			},
 			...(this.hasViewProfilePermission
 				? [
@@ -77,6 +78,7 @@ export class JobsSharedOffersActionsModalV2Component implements OnInit {
 							key: SHARED_OFFERS_ACTIONS.VIEW_PROFILE,
 							label: 'talent_acquisition.view_profile',
 							icon: 'ri-user-fill',
+							isMainActionButton: true,
 						},
 				  ]
 				: []),
@@ -84,6 +86,7 @@ export class JobsSharedOffersActionsModalV2Component implements OnInit {
 				key: SHARED_OFFERS_ACTIONS.VIEW_JOB_DETAILS,
 				label: 'talent_acquisition.view_job_details',
 				icon: 'ri-briefcase-4-fill',
+				isMainActionButton: true,
 			},
 
 			...(this.canViewEvaluationForms
@@ -92,6 +95,7 @@ export class JobsSharedOffersActionsModalV2Component implements OnInit {
 							key: SHARED_OFFERS_ACTIONS.VIEW_EVALUATION_FORM,
 							label: 'talent_acquisition.view_evaluation_forms',
 							icon: 'ri-file-2-fill',
+							isMainActionButton: true,
 						},
 				  ]
 				: []),
@@ -101,6 +105,7 @@ export class JobsSharedOffersActionsModalV2Component implements OnInit {
 							key: SHARED_OFFERS_ACTIONS.VIEW_UPLOADED_DOCUMENTS,
 							label: 'talent_acquisition.view_uploaded_documents',
 							icon: 'ri-file-copy-2-fill',
+							isMainActionButton: true,
 						},
 				  ]
 				: []),
@@ -111,12 +116,14 @@ export class JobsSharedOffersActionsModalV2Component implements OnInit {
 							label: 'talent_acquisition.accept',
 							icon: 'ri-checkbox-circle-fill',
 							color: 'text-success',
+							isMainActionButton: false,
 						},
 						{
 							key: SHARED_OFFERS_ACTIONS.REJECT,
 							label: 'talent_acquisition.reject',
 							icon: 'ri-close-circle-fill',
 							color: 'text-danger',
+							isMainActionButton: false,
 						},
 				  ]
 				: []),
@@ -127,6 +134,7 @@ export class JobsSharedOffersActionsModalV2Component implements OnInit {
 							label: 'talent_acquisition.team_feeds',
 							// TODO:add icon
 							icon: 'ri-team-fill',
+							isMainActionButton: true,
 						},
 				  ]
 				: []),

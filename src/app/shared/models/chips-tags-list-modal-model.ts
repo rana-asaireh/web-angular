@@ -4,6 +4,7 @@ export interface ChipsTagsListModalItem {
 	icon?: string;
 	isClickable: boolean;
 	isShowIcon?: boolean;
+	description?: string;
 }
 
 export type ChipsTagsList = ChipsTagsListModalItem[];

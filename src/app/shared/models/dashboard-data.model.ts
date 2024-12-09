@@ -252,3 +252,52 @@ export interface JobsTitleItem {
 	};
 	translations?: Translation;
 }
+
+export interface FilterPayload {
+	job_title?: string;
+	rejection_date_from?: { [key in string]: number };
+	rejection_date_to?: { [key in string]: number };
+	acceptance_date_from?: { [key in string]: number };
+	acceptance_date_to?: { [key in string]: number };
+	page?: number;
+	active?: boolean;
+	isRejectedOfferType?: boolean;
+	name?: string;
+	term?: string;
+	order?: string;
+	search?: string;
+}
+
+export interface LastStageJobsResponse {
+	docs: {
+		_id: string;
+		basic_details: {
+			title: string;
+		};
+		translations: {
+			[key: string]:
+				| {
+						title: string;
+						job_description: string;
+						job_requirements: string;
+				  }
+				| undefined;
+		};
+		job_post_number: number;
+		jobseeker_count: number;
+	}[];
+	totalDocs: number;
+	limit: number;
+}
+
+export interface ColumnsSchema {
+	key: string;
+	header: string;
+}
+
+export interface JobSourcingItem {
+	count: number;
+	source: string;
+	icon: string;
+	backgroundColor: string;
+}

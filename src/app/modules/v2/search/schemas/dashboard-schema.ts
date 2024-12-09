@@ -2,17 +2,12 @@ import { DROPDOWN_VALUES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
 
-export const getDashboardSchema = ({
-	isByUserDisabled,
-	isOrgStructureDisabled,
-}: {
-	isByUserDisabled: boolean;
-	isOrgStructureDisabled: boolean;
-}): FiltersSchema[] => {
+export const getDashboardSchema = (): FiltersSchema[] => {
 	return [
 		{
 			key: 'date',
 			label: 'Date',
+			isDateRangeSchema: true,
 			filter_inputs: [
 				{
 					config: { hideTopLabel: true },
@@ -121,7 +116,7 @@ export const getDashboardSchema = ({
 			label: 'by_user',
 			filter_inputs: [
 				{
-					config: { hideTopLabel: true, isFilterField: true, isDisabled: isByUserDisabled },
+					config: { hideTopLabel: true, isFilterField: true },
 					key: 'by_user',
 					label: 'by_user',
 					dataSource: 'byUser',
@@ -171,7 +166,7 @@ export const getDashboardSchema = ({
 			label: 'org_structure',
 			filter_inputs: [
 				{
-					config: { hideTopLabel: true, isDisabled: isOrgStructureDisabled },
+					config: { hideTopLabel: true },
 					key: 'org_structure',
 					label: 'org_structure',
 					type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,

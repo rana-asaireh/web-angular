@@ -28,6 +28,8 @@ import { IsDefaultSystemGuard } from './app-guards/Is-default-system-guard/Is-de
 import { KabiPioneersCampaignComponent } from '@v2/static-pages/kabi-pioneers-campaign/kabi-pioneers-campaign.component';
 import { KabiGdpProgramComponent } from '@v2/static-pages/kabi-gdp-program/kabi-gdp-program.component';
 import { TalentHubSubmissionComponent } from '@v2/static-pages/talent-hub-submission/talent-hub-submission.component';
+// import { DelegationFeatureGuard } from './app-guards/delegation-feature.guard';
+import { TalentHubEmployersComponent } from '@v2/static-pages/talent-hub-employers/talent-hub-employers.component';
 
 const routes: Routes = [
 	{
@@ -68,6 +70,10 @@ const routes: Routes = [
 				component: TalentHubSubmissionComponent,
 			},
 		],
+	},
+	{
+		path: 'employers',
+		component: TalentHubEmployersComponent,
 	},
 	{
 		path: 'admin',
@@ -243,6 +249,21 @@ const routes: Routes = [
 				loadChildren: () =>
 					import('./modules/v2/extra-fields-v2/extra-fields-v2.module').then(m => m.ExtraFieldsV2Module),
 				canActivate: [IsNotEmployerSystemGuard],
+			},
+			// TODO:Delegation Transactions
+			// {
+			// 	path: 'delegation-transactions',
+			// 	loadChildren: () =>
+			// 		import('./modules/v2/delegation/delegation-transactions.module').then(
+			// 			m => m.DelegationTransactionsModule,
+			// 		),
+			// 	canActivate: [DelegationFeatureGuard, false],
+			// },
+
+			{
+				path: 'job-settings',
+				loadChildren: () =>
+					import('./modules/v2/jobs-v2/job-settings/job-settings.module').then(m => m.JobSettingsModule),
 			},
 			{
 				path: 'no-permission',

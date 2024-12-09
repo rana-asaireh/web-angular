@@ -9,6 +9,8 @@ import { ExtraFieldValuesModalComponent } from './components/extra-field-values-
 import { ProfileV2Module } from '@v2/profile-v2/profile-v2.module';
 import { ExtraFieldFormComponent } from './components/extra-field-form/extra-field-form.component';
 import { ExtraFieldSubmissionFormComponent } from './components/extra-field-submission-form/extra-field-submission-form.component';
+import { ExtraFieldValueComponent } from './components/extra-field-value/extra-field-value.component';
+import { NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
 
 @NgModule({
 	declarations: [
@@ -17,8 +19,21 @@ import { ExtraFieldSubmissionFormComponent } from './components/extra-field-subm
 		ExtraFieldValuesModalComponent,
 		ExtraFieldFormComponent,
 		ExtraFieldSubmissionFormComponent,
+		ExtraFieldValueComponent,
 	],
-	imports: [CommonModule, ExtraFieldsV2RoutingModule, SharedModule, ReactiveFormsModule, ProfileV2Module],
-	exports: [ExtraFieldsListComponent, ExtraFieldValuesModalComponent, ExtraFieldSubmissionFormComponent],
+	imports: [
+		CommonModule,
+		ExtraFieldsV2RoutingModule,
+		SharedModule,
+		ReactiveFormsModule,
+		ProfileV2Module,
+		NgbTooltipModule,
+	],
+	exports: [
+		ExtraFieldsListComponent,
+		ExtraFieldValuesModalComponent,
+		ExtraFieldSubmissionFormComponent,
+		ExtraFieldValueComponent,
+	],
 })
 export class ExtraFieldsV2Module {}

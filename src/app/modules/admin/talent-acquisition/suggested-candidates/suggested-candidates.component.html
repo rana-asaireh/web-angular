@@ -5,6 +5,29 @@
 			<hyr-back class="w-lg-100"></hyr-back>
 		</div>
 	</div>
+	<div class="d-flex justify-content-between align-items-baseline w-100 mx-3">
+		<hyr-selection-bar
+			class="col-8 mb-4 pl-0"
+			[form]="formGroup"
+			[showSelectFirstPage]="showSelectFirstPage"
+			[showSelectAllPages]="showSelectAllPages"
+			[numberOfSelectedItems]="numberOfSelectedCandidates"
+			[actions]="selectionActions"
+			[canShowTooltip]="false"
+			(selectCurrentPage)="onSelectPage({ checked: $event.checked, isSelectAllPagesEvent: false })"
+			(selectAllPages)="onSelectPage({ checked: $event.checked, isSelectAllPagesEvent: true })"
+			(actionSubmit)="openBulkInviteCandidates()"
+		></hyr-selection-bar>
+
+		<hyr-shared-filters
+			class="w-lg-100 p-0 col-3"
+			[filterOptions]="filterOptions"
+			[filter]="selectedFilter"
+			[showClearIcon]="true"
+			[functionProvided]="true"
+		>
+		</hyr-shared-filters>
+	</div>
 	<!-- TODO: add filter when ready from BE side -->
 	<!-- <div class="col-md-3">
 		<hyr-talent-acquisition-filters></hyr-talent-acquisition-filters>
@@ -20,6 +43,11 @@
 					[currentLang]="currentUserLanguage"
 					[score]="suggestedCandidate.score"
 					[profile]="suggestedCandidate.jobseekers"
+					[formGroup]="formGroup"
+					[allCandidatesIds]="allCandidatesIds"
+					[isPageSelected]="isPageSelected"
+					[isAllPagesSelected]="isAllPagesSelected"
+					(selectCandidateCheckboxUpdated)="updateNumberOfCandidates()"
 					(tagsAdded)="addTags($event, suggestedCandidate.jobseekers)"
 					(applicationUpdated)="getSuggestedCandidates(this.jobId, this.paginationService.pagination.page)"
 				>

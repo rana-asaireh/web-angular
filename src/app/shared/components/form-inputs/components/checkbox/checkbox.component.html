@@ -33,12 +33,9 @@
 				[for]="uniqueKey"
 			>
 				{{ (input.config?.placeHolder | translate) || input['label'] | translate }}
-				<span
+				<hyr-required-field-indicator
 					*ngIf="input?.validation?.required && input.label && input.config?.showRequiredValidation"
-					[ngbTooltip]="'validation.is_required' | translate"
-					class="text-danger fs-13"
-					>*</span
-				>
+				></hyr-required-field-indicator>
 			</label>
 			<!-- For customized checkbox label -->
 			<ng-container
@@ -64,8 +61,12 @@
 			<i>
 				{{ input.config?.icon }}
 			</i>
-			<span class="word-break">
-				{{ input['label'] | translate }}
+			<span
+				[ngbTooltip]="input?.config?.isWithTextTruncate ? (input.label | translate) : ''"
+				placement="top"
+				[ngClass]="[input?.config?.isWithTextTruncate ? 'text-truncate-one-line' : 'word-break']"
+			>
+				{{ input.label | translate }}
 			</span>
 		</label>
 	</div>

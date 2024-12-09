@@ -6,7 +6,6 @@ import { Applicant } from '@shared/models/applicant';
 import { City } from '@shared/models/countries-and-cities.model';
 import { Item } from '@shared/models/dropdown-values.model';
 import { DynamicDocument, DynamicDocumentsList, DynamicDocumentVariable } from '@shared/models/dynamic-document.model';
-import { Education } from '@shared/models/education.model';
 import { Stage } from '@shared/models/stages.model';
 import { VisaManagementItemGetModel } from '@shared/models/visa-management.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -21,8 +20,13 @@ import {
 	INPUT_BUILDER_TYPES,
 	VISA_MANAGEMENT,
 } from '@shared/constants/inputs';
+import { LANGUAGE } from '@shared/constants/website-settings';
 import { ThemeService } from '../settings/theme/theme.service';
 import { Theme } from '@shared/models/theme.model';
+import { EmergencyContentDetail } from '@shared/models/emergency-content-detail.model';
+import { PopulatedEducationInformationItem } from '@shared/models/education.model';
+import { SUMMARY_OF_QUALIFICATIONS_TABLE_HEADERS } from '@shared/constants/dynamic-document';
+import { TableService } from '@shared/services/table.service';
 
 @Injectable({
 	providedIn: 'root',
@@ -35,6 +39,7 @@ export class DynamicDocumentService {
 		private translateService: TranslateService,
 		private currentUserService: CurrentUserService,
 		private themeService: ThemeService,
+		private tableService: TableService,
 	) {}
 
 	getAll(params: any = {}): Observable<DynamicDocumentsList> {
@@ -97,10 +102,47 @@ export class DynamicDocumentService {
 				([data, theme, hospital]) => {
 					theme = theme as Theme;
 					const lang = this.currentUserService.getCurrentLanguage()?.toUpperCase() || 'EN';
+					const comma = this.translateService.instant('others.comma_v4');
 					if (data) {
+						const { jobseeker, job_post } = application;
 						const documentContent = data.content;
+						const { job_city, job_post_title } = this.populateJobPostData(job_post);
+						const {
+							education_information,
+							work_experiences,
+							custom_fields,
+							facebook_url,
+							twitter_url,
+							linkedin_url,
+							skype_id,
+							profile_picture,
+							full_name,
+							nationality,
+							national_id,
+							current_city_of_residence,
+							current_country_of_residence,
+							mobile_number,
+							email,
+							gender,
+							date_of_birth,
+							marital_status,
+							visa_status,
+						} = jobseeker;
+
+						const { emergency_content_details = [], relative_working_in_ksu_details = [] } =
+							custom_fields || {};
+						const summaryOfQualificationTable = this.generateSummaryOfQualificationsTable({
+							// Because type in Applicant is used in too many places, so we create this type
+							educationInformation: (education_information as unknown) as PopulatedEducationInformationItem[],
+							lang,
+						});
+						const emergencyContentDetailsTable = this.generateEmergencyContentDetailsTable({
+							emergencyContentDetails: emergency_content_details || [],
+							lang,
+						});
+
 						let educationInformationTable = '<table><tbody>';
-						application.jobseeker.education_information.forEach((educationLevel: Education) => {
+						education_information.forEach(educationLevel => {
 							educationInformationTable += `<tr><td>${
 								educationLevel.educational_qualification?.job_seeker || ''
 							}</td><td>${educationLevel.field_of_study?.job_seeker || ''}</td></tr>`;
@@ -108,34 +150,34 @@ export class DynamicDocumentService {
 						educationInformationTable += '</tbody></table>';
 
 						let workExperiencesTable = '<table><tbody>';
-						application.jobseeker.work_experiences.forEach(workExperience => {
+						work_experiences.forEach(workExperience => {
 							workExperiencesTable += `<tr><td>${workExperience.company}</td><td>${workExperience.job}</td></tr>`;
 						});
 						workExperiencesTable += '</tbody></table>';
 
 						let socialMediaTable = '<table><tbody>';
-						if (application.jobseeker.facebook_url) {
+						if (facebook_url) {
 							socialMediaTable += `<tr><td>${this.translateService.instant(
 								'job_seeker.facebook_url',
-							)}</td><td dir="ltr">${application.jobseeker.facebook_url}</td></tr>`;
+							)}</td><td dir="ltr">${facebook_url}</td></tr>`;
 						}
 
-						if (application.jobseeker.twitter_url) {
+						if (twitter_url) {
 							socialMediaTable += `<tr><td>${this.translateService.instant(
 								'job_seeker.twitter_url',
-							)}</td><td dir="ltr">${application.jobseeker.twitter_url}</td></tr>`;
+							)}</td><td dir="ltr">${twitter_url}</td></tr>`;
 						}
 
-						if (application.jobseeker.linkedin_url) {
+						if (linkedin_url) {
 							socialMediaTable += `<tr><td>${this.translateService.instant(
 								'job_seeker.linkedin_url',
-							)}</td><td dir="ltr">${application.jobseeker.linkedin_url}</td></tr>`;
+							)}</td><td dir="ltr">${linkedin_url}</td></tr>`;
 						}
 
-						if (application.jobseeker.skype_id) {
+						if (skype_id) {
 							socialMediaTable += `<tr><td>${this.translateService.instant(
 								'job_seeker.skype',
-							)}</td><td dir="ltr">${application.jobseeker.skype_id}</td></tr>`;
+							)}</td><td dir="ltr">${skype_id}</td></tr>`;
 						}
 
 						socialMediaTable += '</tbody></table>';
@@ -148,47 +190,44 @@ export class DynamicDocumentService {
 						}
 
 						const variablesToReplace = [
-							{ name: '${Job_Title}', value: application?.job_post?.basic_details?.title || '' },
-							{ name: '${Applicant_Name}', value: application?.jobseeker?.full_name },
+							{ name: '${Job_Title}', value: job_post_title || '' },
+							{ name: '${Applicant_Name}', value: full_name },
 							{ name: '${Date}', value: yearMonthDay(generateDateObject(new Date())) },
 							{
 								name: '${Candidate_Nationality}',
-								value: application?.jobseeker?.nationality?.job_seeker,
+								value: nationality?.job_seeker,
 							},
-							{ name: '${Candidate_ID_Number}', value: application?.jobseeker?.national_id || '' },
+							{ name: '${Candidate_ID_Number}', value: national_id || '' },
 							{
 								name: '${Candidate_Visa_Status}',
-								value: (application.jobseeker.visa_status as Item)?.job_seeker || '',
+								value: (visa_status as Item)?.job_seeker || '',
 							},
 							{
 								name: '${Candidate_Address}',
-								value: `${application?.jobseeker?.current_city_of_residence?.job_seeker}, ${application?.jobseeker?.current_country_of_residence?.job_seeker}`,
+								value: `${current_city_of_residence?.job_seeker}, ${current_country_of_residence?.job_seeker}`,
 							},
-							{ name: '${Candidate_Phone_Number}', value: application?.jobseeker?.mobile_number },
+							{ name: '${Candidate_Phone_Number}', value: mobile_number },
 							{
 								name: '${The_City_Of_Work}',
-								value:
-									application?.job_post?.extra_details?.job_city
-										?.map((jobCity: City) => jobCity.job_post)
-										?.join(', ') || '',
+								value: job_city?.map((jobCity: City) => jobCity.job_post)?.join(comma) || '',
 							},
-							{ name: '${Candidate_Email}', value: application?.jobseeker?.email },
-							{ name: '${Candidate_Gender}', value: application?.jobseeker?.gender?.job_seeker },
+							{ name: '${Candidate_Email}', value: email },
+							{ name: '${Candidate_Gender}', value: gender?.job_seeker },
 							{
 								name: '${Candidate_Country_Of_Residence}',
-								value: application?.jobseeker?.current_country_of_residence?.job_seeker,
+								value: current_country_of_residence?.job_seeker,
 							},
 							{
 								name: '${Candidate_City_Of_Residence}',
-								value: application?.jobseeker?.current_city_of_residence?.job_seeker,
+								value: current_city_of_residence?.job_seeker,
 							},
 							{
 								name: '${Candidate_Date_Of_Birth}',
-								value: yearMonthDay(generateDateObject(application?.jobseeker?.date_of_birth)),
+								value: yearMonthDay(generateDateObject(date_of_birth)),
 							},
 							{
 								name: '${Candidate_Marital_Status}',
-								value: application?.jobseeker?.marital_status?.job_seeker,
+								value: marital_status?.job_seeker,
 							},
 							{
 								name: '${Base_Url}',
@@ -208,10 +247,7 @@ export class DynamicDocumentService {
 							},
 							{
 								name: '${Candidate_Profile_Pic}',
-								value: `<img src=${apiPaths.files.getFile.replace(
-									'{file_key}',
-									application.jobseeker.profile_picture,
-								)} />`,
+								value: `<img src=${apiPaths.files.getFile.replace('{file_key}', profile_picture)} />`,
 							},
 							{
 								name: '${Hospital_Name}',
@@ -220,12 +256,8 @@ export class DynamicDocumentService {
 							{
 								name: '${Age}',
 								value: () => {
-									if (application.jobseeker?.date_of_birth) {
-										return (
-											new Date().getFullYear() -
-											new Date(application.jobseeker?.date_of_birth).getFullYear() +
-											''
-										);
+									if (date_of_birth) {
+										return new Date().getFullYear() - new Date(date_of_birth).getFullYear() + '';
 									}
 									return '';
 								},
@@ -233,6 +265,22 @@ export class DynamicDocumentService {
 							{
 								name: '${Logo}',
 								value: `<img src="${logoFullPath}" alt="company logo"/>`,
+							},
+							{
+								name: '${Relative_Name}',
+								value: relative_working_in_ksu_details[0]?._relative_name__text_input || '',
+							},
+							{
+								name: '${Relative_Position_Title}',
+								value: relative_working_in_ksu_details[0]?._relative_position_text_input || '',
+							},
+							{
+								name: '${Candidate_Emergency_Details}',
+								value: emergencyContentDetailsTable,
+							},
+							{
+								name: '${Summary_of_Qualification}',
+								value: summaryOfQualificationTable,
 							},
 						];
 
@@ -391,6 +439,16 @@ export class DynamicDocumentService {
 		subscribe.next(data);
 	}
 
+	private populateJobPostData({
+		extra_details: { job_city = [] } = {},
+		basic_details: { title: job_post_title = '' } = {},
+	}: {
+		extra_details?: { job_city?: City[] };
+		basic_details?: { title?: string };
+	} = {}) {
+		return { job_city, job_post_title };
+	}
+
 	fillInputsWithValues(documentContent: string, answer: any[]): string {
 		if (answer?.length) {
 			const doc = new DOMParser().parseFromString(documentContent, 'text/html');
@@ -427,5 +485,84 @@ export class DynamicDocumentService {
 		}
 
 		return documentContent;
+	}
+
+	generateSummaryOfQualificationsTable({
+		educationInformation,
+		lang,
+	}: {
+		educationInformation: PopulatedEducationInformationItem[];
+		lang: string;
+	}): string {
+		const translatedHeaders = Object.values(SUMMARY_OF_QUALIFICATIONS_TABLE_HEADERS[lang]);
+
+		return this.tableService.generateTable({
+			data: educationInformation,
+			headers: translatedHeaders,
+			headerStyles: 'text-align: center;border: 1px solid #000',
+			rowGenerator: (education, rowIndex) => {
+				const { cells } = this.prepareSummaryOfQualificationsRow({ education, lang });
+				return this.tableService.generateRow({
+					cells,
+					rowIndex: `summaryOfQualifications_${rowIndex}`,
+				});
+			},
+			styles: 'border-collapse: collapse; border: 1px solid #000; width: 100%; text-align: center',
+		});
+	}
+
+	generateEmergencyContentDetailsTable({
+		emergencyContentDetails,
+		lang,
+	}: {
+		emergencyContentDetails: EmergencyContentDetail[];
+		lang: string;
+	}): string {
+		const directionStyle = lang.toLowerCase() === LANGUAGE.AR ? 'direction: ltr' : '';
+		return this.tableService.generateTable({
+			data: emergencyContentDetails,
+			headers: [],
+			rowGenerator: (
+				{
+					_emergencyname_text_input,
+					_emergencyrelative__dropdown_list,
+					_emergencyphone_number_phone,
+				}: EmergencyContentDetail,
+				rowIndex,
+			) =>
+				this.tableService.generateRow({
+					cells: [
+						_emergencyname_text_input || '',
+						_emergencyrelative__dropdown_list?.translations?.[lang]?.job_seeker || '',
+						_emergencyphone_number_phone || '',
+					],
+					directionStyle,
+					rowIndex: `emergencyContentDetails_${rowIndex}`,
+				}),
+			styles: 'border-collapse: collapse; border: 1px solid #000; width: 100%; text-align: center',
+		});
+	}
+
+	prepareSummaryOfQualificationsRow({
+		education: { educational_qualification, start_date, end_date, university_or_school, grade, city, country },
+		lang,
+	}: {
+		education: PopulatedEducationInformationItem;
+		lang: string;
+	}): { cells: string[] } {
+		const degree = educational_qualification?.translations?.[lang]?.job_seeker || '';
+		const totalYearsOfStudy =
+			start_date && end_date
+				? (generateDateObject(end_date).year - generateDateObject(start_date).year).toString()
+				: '';
+		const graduationDate = end_date ? yearMonthDay(generateDateObject(end_date)) : '';
+		const university = university_or_school?.translations?.[lang]?.job_seeker || '';
+		const countryCity = `${country?.translations?.[lang]?.job_seeker || ''}${
+			city?.translations?.[lang]?.job_seeker ? '/' : ''
+		}${city?.translations?.[lang]?.job_seeker || ''}`;
+
+		return {
+			cells: [degree, totalYearsOfStudy, graduationDate, university, grade, countryCity],
+		};
 	}
 }

@@ -12,8 +12,6 @@ export class ScrollableContainerWrapperComponent {
 	@Input() rounded = false;
 	@Output() scrolledToEnd = new EventEmitter();
 
-	constructor() {}
-
 	onContainerScroll($event: { target: EventTarget | null }): void {
 		if ($event?.target) {
 			const containerDiv = $event.target as HTMLDivElement;

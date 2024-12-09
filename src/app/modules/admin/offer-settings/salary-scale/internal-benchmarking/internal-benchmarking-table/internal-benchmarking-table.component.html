@@ -37,10 +37,6 @@
 				<td>{{ row.allowances }}</td>
 				<td>{{ row.gross }}</td>
 				<td class="d-flex justify-content-end">
-					<!-- <hyr-button *ngIf="canDelete"   [classes]="'btn btn-link p-0'"
-						label="settings.internal_benchmarking.delete" (clicked)="deleteRow(row)">
-					</hyr-button> -->
-
 					<hyr-button type="btn-outline-primary" (clicked)="deleteRow(row)" *ngIf="canDelete" icon="delete">
 					</hyr-button>
 				</td>

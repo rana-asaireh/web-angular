@@ -41,6 +41,8 @@ import { TalentAcquisitionService } from '../../admin/talent-acquisition/service
 export class AgencyService {
 	optionsList: any[] = [];
 	websiteSettings!: WebsiteSettings;
+	statisticsSubject: Subject<void> = new Subject<void>();
+
 	constructor(
 		private http: HttpClient,
 		private modalService: NgbModal,
@@ -79,7 +81,34 @@ export class AgencyService {
 		expected_monthly_salary_percentage_range: 'Expected Monthly Salary Percentage Range',
 		summary: 'Summary',
 	};
-	agencyCandidateFieldsMap = {
+
+	fieldsMapArabic = {
+		first_name: 'الإسم الأوّل',
+		last_name: 'الإسم الأخير',
+		email: 'البريد الإلكتروني',
+		mobile_number: 'رقم الجوّال',
+		job_title: 'العنوان الوظيفي',
+		sector_experience: 'الخبرة في القطاع',
+		current_country_of_residence: 'بلد الإقامة الحالي',
+		current_city_of_residence: 'مدينة الإقامة الحالية',
+		gender: 'الجنس',
+		profile_picture: 'الصورة الشخصية',
+		cvs: 'السيرة الذاتية',
+		date_of_birth: 'تاريخ الميلاد',
+		nationality: 'الجنسية',
+		highest_education: 'أعلى مستوى تعليمي',
+		certificates: 'الشهادات',
+		years_of_experience: 'عدد سنوات الخبرة',
+		last_month_salary: 'راتب الشهر الماضي',
+		expected_monthly_salary: 'الراتب الشهري المتوقع',
+		availability: 'التوافر',
+		visa_status: 'حالة التأشيرة',
+		visa_expiry_date: 'تاريخ انتهاء التأشيرة / اختياري',
+		expected_monthly_salary_percentage_range: 'نسبة نطاق الراتب الشهري المتوقع',
+		summary: 'الملخص',
+	};
+
+	agencyCandidateFieldsMapEnglish = {
 		first_name: 'First Name',
 		last_name: 'Last Name',
 		email: 'Email',
@@ -92,6 +121,21 @@ export class AgencyService {
 		years_of_experience: 'Years of Experience',
 		job_post: 'Job Post',
 		profile_picture: 'Profile Picture / Optional',
+	};
+
+	agencyCandidateFieldsMapArabic = {
+		first_name: 'الإسم الأوّل',
+		last_name: 'الإسم الأخير',
+		email: 'البريد الإلكتروني',
+		mobile_number: 'رقم الجوّال',
+		job_title: 'العنوان الوظيفي',
+		gender: 'الجنس',
+		cv_link: 'السيرة الذاتية',
+		nationality: 'الجنسية',
+		highest_education: 'أعلى مستوى تعليمي',
+		years_of_experience: 'عدد سنوات الخبرة',
+		job_post: 'الوظيفة',
+		profile_picture: 'الصورة الشخصية',
 	};
 
 	getAgenciesList(params: { [key: string]: any }): Observable<any> {
@@ -303,6 +347,12 @@ export class AgencyService {
 									),
 									{ classname: 'bg-success text-light' },
 								);
+								this.toastService.show(
+									this.translateService.instant(
+										'agency.please_note_that_it_may_take_a_few_moments_for_the_candidate_data_and_the_total_number_of_uploaded_profiles',
+									),
+									{ classname: 'bg-success text-light' },
+								);
 							},
 							(error: any) => {
 								this.showErrorsListPopup(error);
@@ -323,7 +373,17 @@ export class AgencyService {
 
 	parseRow(agencyCandidateProtectedWorkFlow = false, firstRow: Excel.Row, row: Excel.Row, jobPostId: string): any {
 		const newRow = {};
-		const fields = !agencyCandidateProtectedWorkFlow ? this.fieldsMap : this.agencyCandidateFieldsMap;
+
+		const currentLanguage = this.currentUserService.getCurrentLanguage();
+		const isArabic = currentLanguage === 'ar';
+		const fields = agencyCandidateProtectedWorkFlow
+			? isArabic
+				? this.agencyCandidateFieldsMapArabic
+				: this.agencyCandidateFieldsMapEnglish
+			: isArabic
+			? this.fieldsMapArabic
+			: this.fieldsMap;
+
 		Object.keys(fields).map(key => {
 			newRow[key] = this.getCellValue(firstRow, row, fields[key])?.text || undefined;
 			if (key === 'job_post') {
@@ -372,7 +432,7 @@ export class AgencyService {
 				errorsMap[
 					rowNumber
 				] = `<div class="d-flex flex-column align-items-start mb-3">${this.translateService.instant(
-					'row',
+					'others.row',
 				)} ${rowNumber}: <span class="fs-14 font-weight-normal px-4 text-danger">${message}</span>`;
 			}
 		});

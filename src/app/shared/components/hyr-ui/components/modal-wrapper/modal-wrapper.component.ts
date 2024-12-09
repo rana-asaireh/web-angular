@@ -37,4 +37,9 @@ export class ModalWrapperComponent implements OnInit {
 	onSubmitClick(): void {
 		this.submitClicked.emit();
 	}
+
+	oncloseButtonClicked(): void {
+		this.closeButtonClicked.emit();
+		this.activeModal.dismiss(false);
+	}
 }

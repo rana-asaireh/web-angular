@@ -17,6 +17,7 @@ import { FiltersSchema } from '@shared/models/filters-schema.model';
 import { TranslateService } from '@ngx-translate/core';
 import { candidateSearchSchema } from '@v2/search/schemas/candidate-search-schema';
 import { isNotNullable } from '@shared/utilities/object';
+import { generateDateObject } from '@shared/utilities/dates';
 
 @Injectable({
 	providedIn: 'root',
@@ -231,7 +232,8 @@ export class FiltersV2Service {
 					if (
 						field.type === INPUT_BUILDER_TYPES.DROPDOWN_VALUES ||
 						field.type === INPUT_BUILDER_TYPES.DROPDOWN_LIST ||
-						field.type === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES
+						field.type === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES ||
+						field.type === INPUT_BUILDER_TYPES.SINGLE_CHOICES
 					) {
 						field.options = this.getElasticFieldOptions({ elasticData: searchData, field });
 						field.config = {
@@ -302,7 +304,7 @@ export class FiltersV2Service {
 		);
 	}
 
-	fillFilterAnswers(filter: DynamicInput, route: ActivatedRoute): void {
+	fillFilterAnswers(filter: DynamicInput, route: ActivatedRoute, filtersSchema?: FiltersSchema): void {
 		filter.answer = [];
 		const routeParam = route.snapshot.queryParams;
 		if (filter.type === this.EXTENDED_INPUT_TYPES.SLIDER) {
@@ -325,7 +327,31 @@ export class FiltersV2Service {
 		} else {
 			filter.answer = [];
 		}
+		if (filtersSchema?.isDateRangeSchema) {
+			this.handleDateRangeSchemaValidations({ filter, filtersSchema });
+		}
 		filter.keyReference = Math.random();
+	}
+
+	handleDateRangeSchemaValidations({
+		filtersSchema,
+		filter,
+	}: {
+		filtersSchema: FiltersSchema;
+		filter: DynamicInput;
+	}): void {
+		const schemaFilterInputs = filtersSchema?.filter_inputs;
+		const changedFilterAnswer = filter?.answer?.[0];
+		const isFromKeyDateChanged = filter.key.includes('from');
+		const targetInputIndex = isFromKeyDateChanged ? 1 : 0;
+		const targetInputValidationKey = isFromKeyDateChanged ? 'min' : 'max';
+		schemaFilterInputs[targetInputIndex] = {
+			...schemaFilterInputs[targetInputIndex],
+			validations: {
+				...schemaFilterInputs[targetInputIndex].validations,
+				[targetInputValidationKey]: changedFilterAnswer ? generateDateObject(changedFilterAnswer) : null,
+			},
+		};
 	}
 
 	// for handle filter options count

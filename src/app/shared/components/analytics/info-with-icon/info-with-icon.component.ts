@@ -6,6 +6,12 @@ import { Component, Input } from '@angular/core';
 	styleUrls: ['./info-with-icon.component.scss'],
 })
 export class InfoWithIconComponent {
-	@Input() info?: { count: number; description: string; icon: string; backgroundClass: string; textColor: string };
-	constructor() {}
+	@Input() info?: {
+		count: number;
+		description: string;
+		icon: string;
+		backgroundClass: string;
+		textColor: string;
+		isLargeContainer?: boolean;
+	};
 }

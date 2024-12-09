@@ -48,6 +48,7 @@ export interface Status {
 	reason: string;
 	by: User;
 	at: Date;
+	on_behalf?: Admin;
 }
 export interface FinalApprovers {
 	admins: Admin[];
@@ -121,6 +122,7 @@ export type FieldsTranslations = {
 	[key in string]: { job_description: string; job_requirements: string; title: string };
 };
 export interface JobPost {
+	_id?: string;
 	id: string;
 	basic_details: BasicDetails;
 	extra_details?: ExtraDetails;
@@ -135,6 +137,7 @@ export interface JobPost {
 	inviews_job?: InviewsJobIds[];
 	stages_clone?: string[];
 	job_post_number?: number;
+	job_vacancy_approvers?: FinalApprovers[];
 }
 
 export interface JobPostField {
@@ -340,6 +343,14 @@ export interface HiddenFields {
 	marital_status: boolean;
 	joining_date: boolean;
 	org_structure_units: string[];
+	expiry_date: boolean;
+	sector: boolean;
+	driving_license: boolean;
+	experience_level: boolean;
+	minimum_education: boolean;
+	job_type: boolean;
+	languages: boolean;
+	date_published: boolean;
 }
 
 export interface ExternalShare {
@@ -410,6 +421,7 @@ export interface JobPostGETModel {
 	closed_by: Admin;
 	closing_date?: Date;
 	suggested_by: CreatedBy;
+	job_vacancy_approvers?: FinalApprovers[];
 }
 
 export interface JobPosts {
@@ -434,4 +446,34 @@ export interface JobPostsTitlesList extends PaginatedResponse {
 
 export interface ExportableFieldsType {
 	[key: string]: { label: string; key: string }[];
+}
+
+export interface JobPostFormModel {
+	stages?: string[];
+	orgStructureLevels?: { [key: string]: string };
+	job_vacancy_approvers?: FinalApprovers[];
+}
+
+export interface JobPostAction {
+	key: string;
+	label?: string;
+	roles?: string[] | (() => boolean | undefined);
+	confirmationLabel?: string;
+	icon?: string;
+	isReloadListOnSuccess?: boolean;
+	toastMessage?: string;
+	isMainActionButton?: boolean;
+	permission?: string | string[];
+	rotateIcon?: boolean;
+	color?: string;
+	type?: string;
+}
+
+export interface JobPostActionClickedEvent {
+	jobPostId: string;
+	requestJob?: boolean;
+}
+
+export interface JobPostStatusApprover {
+	status: string;
 }

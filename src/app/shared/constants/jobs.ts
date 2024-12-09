@@ -10,6 +10,9 @@ export const JOB_STATUS = {
 	PUBLISHED_ON_HOLD: 'Published - On Hold',
 	PUBLISHED_CANCELLED: 'Published - Cancelled',
 	PUBLISHED_CLOSED: 'Published - Closed',
+	VACANCY_REQUESTED_PENDING: 'Vacancy Requested - Pending',
+	VACANCY_REQUESTED_APPROVED: 'Vacancy Requested - Approved',
+	VACANCY_REQUESTED_REJECTED: 'Vacancy Requested - Rejected',
 };
 
 export const JOBS_TABS = {
@@ -19,6 +22,7 @@ export const JOBS_TABS = {
 	SHARED_PROFILES: 'shared_profiles',
 	SHARED_OFFERS: 'shared_offers',
 	BUDGETED_VACANCIES: 'budgeted_vacancies',
+	BUDGETED_VACANCY_APPROVAL: 'budgeted_vacancy_approval',
 	SHARED_APPLICANTS: 'shared_applicants',
 	SHARED_SURVEYS: 'shared_surveys',
 };
@@ -71,6 +75,10 @@ export const JOB_POST_ITEM_ACTIONS = {
 	EXPORT_APPLICATIONS: 'export_applications',
 	GENERATE_REPORT: 'generate_report',
 	CONVERT_JOB: 'convert_job',
+	PIN: 'pin',
+	UNPIN: 'unpin',
+	APPROVE_VACANCY: 'approve_vacancy',
+	REJECT_VACANCY: 'reject_vacancy',
 };
 export const BULK_JOB_POST_IMPORT_TYPE = {
 	REQUESTED: 'requested',
@@ -132,4 +140,9 @@ export const SOCIAL_BUTTONS_URL = {
 	TWITTER: 'https://x.com/intent/tweet?url=',
 	WHATSAPP: 'https://api.whatsapp.com/send?text=',
 	LINKEDIN: 'https://www.linkedin.com/sharing/share-offsite/?url=',
+};
+export const JOB_VISABILITY = {
+	YES: 'yes',
+	NO: 'no',
+	NEITHER: 'neither',
 };

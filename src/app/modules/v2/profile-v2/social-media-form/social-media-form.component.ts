@@ -26,23 +26,30 @@ export class SocialMediaFormComponent implements OnInit {
 				id: 1,
 				key: PROFILE_SOCIAL_MEDIA.FACEBOOK.key,
 				value: 'job_seeker.facebook_url',
+				disabled: false,
 			},
 			{
 				id: 2,
 				key: PROFILE_SOCIAL_MEDIA.LINKEDIN.key,
 				value: 'job_seeker.linkedin_url',
+				disabled: false,
 			},
 			{
 				id: 3,
 				key: PROFILE_SOCIAL_MEDIA.TWITTER.key,
 				value: 'job_seeker.twitter_url',
+				disabled: false,
 			},
 			{
 				id: 4,
 				key: PROFILE_SOCIAL_MEDIA.SKYPE.key,
 				value: 'job_seeker.skype',
+				disabled: false,
 			},
 		],
+		config: {
+			isWithClearAfterSelect: true,
+		},
 	});
 
 	facebookUrl: InputBase<string> = new TextBox({
@@ -136,24 +143,35 @@ export class SocialMediaFormComponent implements OnInit {
 		this.formGroup.addControl('linkedin_url', this.inputsGenerator.generateFormControl(this.linkedin));
 		this.formGroup.addControl('skype_id', this.inputsGenerator.generateFormControl(this.skype));
 		this.fillFormControlValues();
+		this.handleSocialMediaOptions();
 	}
 
-	changed(event: any): void {
-		if (!this.selectedSocials.includes(event.id)) {
-			this.selectedSocials.push(event.id);
+	changed(socialMediaID: string): void {
+		if (!socialMediaID) {
+			return;
 		}
+		this.selectedSocials.push(socialMediaID);
+		this.handleSocialMediaOptions();
+	}
+
+	handleSocialMediaOptions(): void {
+		this.socialMedia.options?.forEach(option => {
+			option.disabled = this.selectedSocials.includes(option.key);
+		});
 	}
 
 	remove(id: any): void {
 		this.selectedSocials = this.selectedSocials.filter(item => item !== id);
 		this.formGroup.get(id)?.setValue('');
 		this.formGroup.get(id)?.markAsPristine();
+		this.handleSocialMediaOptions();
 	}
 
 	fillFormControlValues(): void {
 		this.allSocialMedia.forEach(social => {
 			const value = this.formData?.[social.key];
 			if (value) {
+				this.selectedSocials.push(social.key);
 				this.formGroup.controls?.[social.key].patchValue(value);
 			}
 		});

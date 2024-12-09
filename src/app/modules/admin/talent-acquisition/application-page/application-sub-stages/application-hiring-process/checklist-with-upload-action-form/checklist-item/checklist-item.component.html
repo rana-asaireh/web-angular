@@ -3,12 +3,7 @@
 		<div *ngIf="item.document || item.input_definition?.type === DYNAMIC_DOCUMENT">
 			<label class="mr-1 mb-0">
 				{{ item.name }}
-				<span
-					*ngIf="item.required_field"
-					[ngbTooltip]="'validation.is_required' | translate"
-					class="text-danger fs-13"
-					>*</span
-				>
+				<hyr-required-field-indicator *ngIf="item.required_field"></hyr-required-field-indicator>
 			</label>
 		</div>
 		<form *ngIf="formGroup" [formGroup]="formGroup" class="d-flex flex-wrap no-gutters mt-3 gap-1">
@@ -245,11 +240,14 @@
 			</label>
 			<label
 				*ngIf="isFieldStatusVisible() && getFieldStatus() === CHECKLIST_STATUS.ACCEPTED"
-				class="mb-0 fs-12 text-color font-italic"
+				class="d-flex align-self-end mb-0 fs-12 text-color font-italic"
 			>
-				<span class="text-success font-weight-bold">{{ 'talent_acquisition.approved' | translate }}</span>
-				{{ 'talent_acquisition.by' | translate }}
-				{{ lastAction?.response?.by?.name }}
+				<hyr-approval-status
+					[status]="APPROVAL_STATUS.APPROVED"
+					[approver]="lastAction?.response?.by"
+					[onBehalf]="lastAction?.response?.on_behalf"
+					approverNameKey="name"
+				></hyr-approval-status>
 				(<hyr-date [date]="lastAction?.response?.at"></hyr-date>)
 			</label>
 		</div>

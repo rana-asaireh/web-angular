@@ -63,6 +63,4 @@ export class RemixIconsListComponent {
 		'ri-building-line',
 		'ri-restaurant-line',
 	];
-
-	constructor() {}
 }

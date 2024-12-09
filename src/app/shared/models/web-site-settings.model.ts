@@ -14,6 +14,7 @@ export interface WebsiteSettings {
 	company_website: string;
 	company_domain: string[];
 	user_domain_restriction: string[];
+	fake_emails_restriction: string[];
 	internal_hiring_name: string;
 	email_sender_name: string;
 	email_sender_password: string;
@@ -112,6 +113,7 @@ export interface WebsiteSettings {
 	hiring_manager_suggesting_job: boolean;
 	enable_salary_percentage_calculation: boolean;
 	enable_onsite_offer_invitation: boolean;
+	prevent_adding_job_without_recruiter: boolean;
 	enable_multi_factor_authentication_through_email: boolean;
 	multi_factor_authentication_excluded_users: { user: { _id: string; email: String } }[];
 	enable_expired_system: boolean;
@@ -144,13 +146,25 @@ export interface WebsiteSettings {
 	separate_users_login_enabled: boolean;
 	form_builder_email_trigger: boolean;
 	picture_size: string;
+	on_hold_email_enabled: boolean;
 	maximum_cv_upload_size: string;
 	hide_jobs_status_from_candidate_side: boolean;
 	hide_job_request_action: boolean;
 	registration_form_categories_enabled: boolean;
 	webex_settings: ActiveService;
 	switch_to_cloudflare_recaptcha: boolean;
+	prevent_agencies_from_adding_existing_candidates: boolean;
+	show_national_security_id: boolean;
+	show_residency_id: boolean;
 	translations: WebsiteSettingsTranslationsFields;
+	enable_internal_job_publish_notification: boolean;
+	job_post_visibility: string;
+	delegation_feature: boolean;
+	approver_cycle_for_offer_requisition: boolean;
+	restrict_job_post_visibility_by_registration_form: boolean;
+	disable_skills_validation: boolean;
+	job_vacancy_approver_cycle_enabled: boolean;
+	automatic_parsing_cv_enabled: boolean;
 }
 
 export type WebsiteSettingsTranslationsFields = {
@@ -168,6 +182,7 @@ export interface WebsiteSettingsDefaultValues {
 	job_post_city?: DropdownListItem;
 	job_post_visa_status?: DropdownListItem;
 	interview_time_zone?: DropdownListItem;
+	job_post_minimum_education?: DropdownListItem;
 }
 
 export interface LogoTheme {

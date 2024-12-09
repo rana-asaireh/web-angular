@@ -1,9 +1,8 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { DynamicInput, DynamicInputConfigs } from '@shared/models/dynamic-input.model';
 import { yearMonthDay } from '@shared/utilities/dates';
 import {
-	CONTROLLER_TYPES,
 	DROPDOWN_VALUES,
 	EXTENDED_INPUT_BUILDER_TYPES,
 	INPUT_BUILDER_TYPES,
@@ -11,6 +10,7 @@ import {
 } from '@shared/constants/inputs';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { ActivatedRoute } from '@angular/router';
+import { DEBOUNCE_TIME } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-filters-v2',
@@ -25,8 +25,9 @@ export class FiltersV2Component implements OnInit {
 	@Output() filterDropDownSearched = new EventEmitter();
 	extendedInputBuilderTypes = EXTENDED_INPUT_BUILDER_TYPES;
 	INPUT_BUILDER_TYPES = INPUT_BUILDER_TYPES;
-	CONTROLLER_TYPES = CONTROLLER_TYPES;
 	DROPDOWN_VALUES = DROPDOWN_VALUES;
+	DEBOUNCE_TIME = DEBOUNCE_TIME;
+	searchDataConfig?: DynamicInputConfigs;
 
 	constructor(private filtersV2Service: FiltersV2Service, private route: ActivatedRoute) {}
 
@@ -41,6 +42,7 @@ export class FiltersV2Component implements OnInit {
 		) {
 			this.searchData.config.vertical = true;
 		}
+		this.searchDataConfig = this.searchData.config;
 	}
 	dateUpdated($event: any): void {
 		const { input, event } = $event;

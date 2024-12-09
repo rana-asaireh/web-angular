@@ -22,6 +22,7 @@ import { Stage } from '@shared/models/stages.model';
 
 import { PROFILE_SHARE_STATUS } from '@shared/constants/stages';
 import { ModalComponent } from '@shared/components/modal/modal.component';
+import { APPROVAL_STATUS } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-shared-action',
@@ -58,6 +59,8 @@ export class SharedActionComponent implements OnInit, OnChanges {
 	document = document;
 	isApproveReasonRequired = false;
 	sharedProfileAction = '';
+	APPROVAL_STATUS = APPROVAL_STATUS;
+
 	constructor(
 		private fullNamePipe: FullNamePipe,
 		private currentUserService: CurrentUserService,

@@ -5,11 +5,19 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { DOC_EXTENSIONS, PDF_EXTENSIONS } from '@shared/constants/inputs';
 import { NAME_REGEX } from '@shared/constants/regex';
+import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { UploadCvSubmitComponent } from '../../agency/shared-jobs-list/shared-job-item/upload-cv-submit/upload-cv-submit.component';
+import { User } from '@shared/models/user.model';
+import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class JobsV2Service {
+	constructor(private currentUserService: CurrentUserService, public modalService: NgbModal) {}
+
 	nominationInputs(): { sectionInputs: InputBase[]; classes?: string }[] {
 		return [
 			{
@@ -75,5 +83,30 @@ export class JobsV2Service {
 				classes: 'w-100 px-2 col-lg-6 d-flex flex-wrap',
 			},
 		];
+	}
+
+	canUpdateJobFromJobDetails({ canShowDetails }: { canShowDetails: boolean }): boolean {
+		return (
+			canShowDetails ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE)
+		);
+	}
+
+	openUploadingCandidateCvModal({
+		isLoading,
+		jobseekerParsedData,
+		websiteSettings,
+	}: {
+		isLoading: boolean;
+		websiteSettings: WebsiteSettings;
+		jobseekerParsedData?: User;
+	}): NgbModalRef {
+		const modalReference = this.modalService.open(UploadCvSubmitComponent, { size: 'xl' });
+		modalReference.componentInstance.isLoading = isLoading;
+		modalReference.componentInstance.isAgency = false;
+		modalReference.componentInstance.jobseekerParsedData = jobseekerParsedData;
+		modalReference.componentInstance.websiteSettings = websiteSettings;
+		return modalReference;
 	}
 }

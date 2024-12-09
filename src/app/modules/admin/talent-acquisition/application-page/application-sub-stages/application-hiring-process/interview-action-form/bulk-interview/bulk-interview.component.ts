@@ -30,6 +30,7 @@ import {
 	interviewerSuggestedDatesList,
 	InterviewGETModel,
 	SuggestedDate,
+	Response,
 } from '@shared/models/interview.model';
 import { TranslateService } from '@ngx-translate/core';
 import { fromNgbDateToDate, generateDateObject, getDateString } from '@shared/utilities/dates';
@@ -70,7 +71,6 @@ import { InterviewService } from 'src/app/modules/admin/talent-acquisition/servi
 import { ExtraFieldsService } from '@v2/extra-fields-v2/services/extra-fields.service';
 import { ExtraFieldValue } from '@shared/models/extra-field.model';
 import { EXTRA_FIELD_GROUP } from '@shared/constants/extra-fields';
-import { ExtraFieldValuesModalComponent } from '@v2/extra-fields-v2/components/extra-field-values-modal/extra-field-values-modal.component';
 
 @Component({
 	selector: 'hyr-bulk-interview',
@@ -93,6 +93,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 	@Input() fullWidth = false;
 	@Input() editableMode = true;
 	@Input() isLoading = false;
+	@Input() interviewAdditionalInputs: DynamicInput[] = [];
 	@Output() refreshApplicant: EventEmitter<void> = new EventEmitter();
 	@Output() rescheduleInterviewRequested = new EventEmitter();
 	@Output() viewInterviewersCalendarClicked = new EventEmitter();
@@ -216,6 +217,8 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 	isShowMeetingLinkSourceType = false;
 	isShowGeneratedHint = false;
 	extraFieldValues: ExtraFieldValue[] = [];
+	canRecruiterAcceptInterview = false;
+	activeInterviewResponse!: Response | undefined;
 
 	constructor(
 		public activeModal: NgbActiveModal,
@@ -244,9 +247,10 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 		this.minDate = { year: this.today.getFullYear(), month: this.today.getMonth() + 1, day: this.today.getDate() };
 		this.loadWebsiteSettings();
 		this.showInterviewSetup();
+		this.canRecruiterAcceptInterview = this.checkIfRecruiterCanAcceptInterview();
 	}
 
-	canRecruiterAcceptInterview(): boolean {
+	checkIfRecruiterCanAcceptInterview(): boolean {
 		// this option is available to the super admin or recruiter if and only if the technical settings (can_recruiter_accept_interview) is enabled
 		return (
 			this.websiteSettings.can_recruiter_accept_interview &&
@@ -305,6 +309,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 		}
 		if (simpleChanges.activeInterview && this.activeInterview) {
 			this.interviewersForActiveInterview = this.activeInterview?.interviewers || [];
+			this.activeInterviewResponse = this.activeInterview?.details?.response;
 			if (this.activeInterview?.details?.response?.accepted) {
 				this.loadExtraFieldValues();
 			}
@@ -342,7 +347,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 
 	loadExtraFieldValues(): void {
 		this.extraFieldsService
-			.getValues(this.activeInterview?._id || '', EXTRA_FIELD_GROUP.INTERVIEW)
+			.getValues(this.activeInterview?._id || '', EXTRA_FIELD_GROUP.FACE_TO_FACE_INTERVIEW)
 			.subscribe(values => {
 				this.extraFieldValues = values;
 			});
@@ -678,6 +683,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 			},
 		});
 		this.interviewForm.addControl('evaluationForms', this.evaluationFormsFormGroup);
+		this.interviewForm.addControl('additional_information', new FormGroup({}));
 		this.setInterviewTimeZoneDefaultValue();
 	}
 	prepareInterviewers(): void {
@@ -728,6 +734,10 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 
 	get evaluationFromGroup(): FormGroup {
 		return this.interviewForm.get('evaluationForms') as FormGroup;
+	}
+
+	get additionalFormGroup(): FormGroup {
+		return this.interviewForm.get('additional_information') as FormGroup;
 	}
 
 	setInterviewTimeZoneDefaultValue(): void {
@@ -1208,9 +1218,9 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 	}
 
 	openExtraFieldValuesModal(): void {
-		const modalRef = this.modalService.open(ExtraFieldValuesModalComponent);
-		modalRef.componentInstance.title = `settings.extra_fields.${EXTRA_FIELD_GROUP.INTERVIEW}_details`;
-		modalRef.componentInstance.extraFieldValues = this.extraFieldValues;
-		modalRef.result.then(() => {}).catch(() => {});
+		this.extraFieldsService.openExtraFieldValuesModal(
+			this.extraFieldValues,
+			`settings.extra_fields.${EXTRA_FIELD_GROUP.FACE_TO_FACE_INTERVIEW}_details`,
+		);
 	}
 }

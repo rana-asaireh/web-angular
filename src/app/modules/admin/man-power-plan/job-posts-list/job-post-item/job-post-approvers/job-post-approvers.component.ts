@@ -1,10 +1,9 @@
 import { Component, Input } from '@angular/core';
-import { TranslateService } from '@ngx-translate/core';
-import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { JOB_STATUS } from '@shared/constants/jobs';
 import { JobPost } from '@shared/models/job-post-item.model';
 import { Approver } from '@shared/models/approver.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
+import { APPROVAL_STATUS } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-job-post-approvers',
@@ -16,24 +15,11 @@ export class JobPostApproversComponent {
 	@Input() jobPost!: JobPost | JobPostGETModel;
 	@Input() alignment: 'justify-content-start' | 'justify-content-end' = 'justify-content-end';
 	@Input() showStepper = true;
-
-	constructor(public translateService: TranslateService) {}
-	formatAdminsStr(admins: any[]): string {
-		const arr = [];
-		const fullNamePipe = new FullNamePipe();
-		for (const admin of admins) {
-			const adminSt = fullNamePipe.transform(admin);
-			arr.push(adminSt);
-		}
-		return arr.join(', ');
-	}
-
-	displayApproverStatus(status: string): string {
-		if (status === JOB_STATUS.REQUESTED_APPROVED) {
-			return 'others.approved';
-		} else if (status === JOB_STATUS.REQUESTED_REJECTED) {
-			return 'others.rejected';
-		}
-		return 'others.pending';
-	}
+	APPROVAL_STATUS = APPROVAL_STATUS;
+	jobStatus: { [key in string]: APPROVAL_STATUS } = {
+		[JOB_STATUS.REQUESTED_APPROVED]: APPROVAL_STATUS.APPROVED,
+		[JOB_STATUS.REQUESTED_REJECTED]: APPROVAL_STATUS.REJECTED,
+		[JOB_STATUS.VACANCY_REQUESTED_APPROVED]: APPROVAL_STATUS.APPROVED,
+		[JOB_STATUS.VACANCY_REQUESTED_REJECTED]: APPROVAL_STATUS.REJECTED,
+	};
 }

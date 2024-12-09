@@ -1,6 +1,6 @@
 import { Admin } from './admin.model';
-import { Unit } from './org-structure';
 import { ExternalShare, ExtraDetails, Preferable, FieldsTranslations } from './job-post.model';
+import { OrgStructure, Unit } from './org-structure';
 import { Approver } from '@shared/models/approver.model';
 import { Stage } from '@shared/models/stages.model';
 import { NominatedCandidate } from '@shared/models/nominated-candidate.model';
@@ -48,7 +48,7 @@ export interface JobPostBasicDetails {
 	approvers: Approver[];
 	hiring_managers: JobPostHiringManager[];
 	title: string;
-	org_structure: any;
+	org_structure: OrgStructure;
 	budgeted: boolean;
 	number_of_vacancies: number;
 	requisition_type?: string;
@@ -71,6 +71,7 @@ export interface StatusHistory {
 	by: Admin;
 	at: Date;
 	reason?: string;
+	on_behalf?: Admin;
 }
 
 export interface JobAction {
@@ -139,6 +140,9 @@ export interface JobPost {
 		status: StatusHistory;
 		site_manager: User;
 	};
+	is_pinned?: boolean;
+	job_vacancy_approvers?: Approver[];
+	current_job_vacancy_approvers?: Admin[];
 }
 
 export interface SuggestedBy {

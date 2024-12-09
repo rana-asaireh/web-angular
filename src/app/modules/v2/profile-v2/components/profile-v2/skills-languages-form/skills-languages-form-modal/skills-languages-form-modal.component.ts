@@ -4,6 +4,7 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormGroup } from '@angular/forms';
 import { Component, Input, OnInit } from '@angular/core';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Component({
 	selector: 'hyr-skills-languages-form-modal',
@@ -18,13 +19,27 @@ export class SkillsLanguagesFormModalComponent implements OnInit {
 		title: 'job_seeker.skills',
 		closeLabel: 'others.cancel',
 	};
+	isSkillsValidationDisabled = false;
+	modalSubTitle = '';
+
 	constructor(
 		public modal: NgbActiveModal,
 		private profileService: ProfileService,
 		private toastService: ToastService,
+		public websiteSettingsService: WebsiteSettingsService,
 	) {}
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		this.getWebsiteSettings();
+		this.updateModalSubTitle();
+	}
+
+	updateModalSubTitle(): void {
+		this.modalSubTitle = this.isSkillsValidationDisabled
+			? 'job_seeker.add_up_to_5_skills'
+			: 'job_seeker.add_3_to_5_skills';
+	}
+
 	submit(): void {
 		if (this.formGroup) {
 			this.formGroup.markAllAsTouched();
@@ -41,5 +56,10 @@ export class SkillsLanguagesFormModalComponent implements OnInit {
 				);
 			}
 		}
+	}
+
+	getWebsiteSettings(): void {
+		const websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		this.isSkillsValidationDisabled = websiteSettings?.disable_skills_validation;
 	}
 }

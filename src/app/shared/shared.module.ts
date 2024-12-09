@@ -1,4 +1,4 @@
-import { CommonModule } from '@angular/common';
+import { CommonModule, DecimalPipe } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
@@ -168,6 +168,11 @@ import { viewToolTipPipe } from './pipes/veiw-tooltips.pipe';
 import { JobPostLanguagesKnownFormComponent } from '../modules/admin/man-power-plan/job-posts-list/job-submit/job-post-languages-known-form/job-post-languages-known-form.component';
 import { DynamicInputSchemaFillAnswerPipe } from './pipes/dynamic-Input-schema-fill-answer.pipe';
 import { getFieldTranslationPipe } from './pipes/get-field-translation.pipe';
+import { RemainingTimePipe } from './pipes/remaining-time.pipe';
+import { ApprovalStatusComponent } from './components/hyr-ui/components/approval-status/approval-status.component';
+import { UsersDelegationsOptionsListComponent } from '@v2/delegation/components/users-delegations-options-list/users-delegations-options-list.component';
+import { RequiredFieldIndicatorComponent } from './components/hyr-ui/components/required-field-indicator/required-field-indicator.component';
+import { ProcessStatusIndicatorComponent } from './components/hyr-ui/components/process-status-indicator/process-status-indicator.component';
 
 const components = [
 	LazyLoadingTemplateComponent,
@@ -309,6 +314,7 @@ const components = [
 	JobRenderActionComponent,
 	InterviewDateTimePopUpComponent,
 	PluralTranslatePipe,
+	RemainingTimePipe,
 	MapModalComponent,
 	ImageComponent,
 	NoDataAvailableComponent,
@@ -325,6 +331,10 @@ const components = [
 	JobPostLanguagesKnownFormComponent,
 	DynamicInputSchemaFillAnswerPipe,
 	getFieldTranslationPipe,
+	ApprovalStatusComponent,
+	UsersDelegationsOptionsListComponent,
+	RequiredFieldIndicatorComponent,
+	ProcessStatusIndicatorComponent,
 ];
 
 @NgModule({
@@ -356,6 +366,7 @@ const components = [
 		JoinArrayPipe,
 		ConvertScorePipe,
 		getFieldTranslationPipe,
+		DecimalPipe,
 	],
 	exports: [...components, TranslateModule, SafeHtmlPipe],
 })
