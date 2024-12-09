@@ -37,11 +37,11 @@
 	</ng-template>
 </hyr-scrollable-container-wrapper>
 <hyr-no-results-found
+	*ngIf="!analysisItem?.length"
 	[withMinVH100]="false"
 	[withPadding]="true"
-	[noResultsFound]="!analysisItem?.length"
-	*ngIf="!analysisItem?.length"
+	[noResultsFound]="true"
 	label="dashboard.no_statistics_available"
 	class="d-flex justify-content-center align-items-center h-100"
-	[showDefultIcon]="true"
+	[iconWithBackground]="false"
 ></hyr-no-results-found>

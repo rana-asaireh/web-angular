@@ -49,9 +49,9 @@
 </div>
 <hyr-no-results-found
 	*ngIf="!dataList?.length"
-	[noResultsFound]="!dataList?.length"
+	[noResultsFound]="true"
 	[withPadding]="false"
 	[withMinVH100]="false"
-	[showDefultIcon]="true"
+	[iconWithBackground]="false"
 	class="d-flex justify-content-center align-items-center flex-fill h-100"
 ></hyr-no-results-found>

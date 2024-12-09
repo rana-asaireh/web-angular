@@ -9,13 +9,11 @@
 
 	<div *ngIf="!customTemplateRef">
 		<img
-			*ngIf="!showDefultIcon"
-			src="/assets/svg/no-result-found/default.svg"
-			alt="{{ 'others.no_results_found' | translate }}"
-		/>
-		<img
-			*ngIf="showDefultIcon"
-			src="/assets/svg/no-result-found/default_v1.svg"
+			[src]="
+				iconWithBackground
+					? '/assets/svg/no-result-found/iconWithBackground.svg'
+					: '/assets/svg/no-result-found/iconWithOutBackground.svg'
+			"
 			alt="{{ 'others.no_results_found' | translate }}"
 		/>
 	</div>
