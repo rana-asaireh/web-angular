@@ -596,7 +596,6 @@ export class StageChecklistItemFormComponent implements OnInit {
 		two_way_upload,
 		available_for_job_seeker,
 		required_field,
-		incharge,
 		input_definition,
 		is_multi_levels_approvers,
 		level1_incharge,
@@ -604,6 +603,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 		incharge_officers,
 		is_exportable,
 		is_sensitive_data,
+		is_multi_levels_incharge,
 	}: CheckListItem): void {
 		const inchargeOfficers: string[] =
 			this?.itemObject?.incharge_officers
@@ -653,6 +653,8 @@ export class StageChecklistItemFormComponent implements OnInit {
 						?.filter((item: string) => item) || [],
 			};
 		});
+		const inchargeLevels = this.getInChargeLevels();
+		console.log();
 		this.form?.patchValue({
 			name,
 			projectLocations: this.itemObject?.selectedProjectLocations?.map(
@@ -671,18 +673,15 @@ export class StageChecklistItemFormComponent implements OnInit {
 			two_way_upload,
 			available_for_job_seeker,
 			required_field,
-			uploadFromRecruiter: !!incharge.find((inCharge: any) => inCharge.includes(IN_CHARGE.RECRUITER)),
-			uploadFromHiringManager: !!incharge.find((inCharge: any) => inCharge.includes(IN_CHARGE.HIRING_MANAGER)),
-			uploadFromAgency: !!incharge.find((inCharge: any) => inCharge.includes(IN_CHARGE.AGENCY)),
-			uploadFromCandidate: !!incharge.find((inCharge: any) => inCharge.includes(IN_CHARGE.CANDIDATE)),
-			uploadFromOfficer: !!incharge.find((inCharge: any) => inCharge.includes(IN_CHARGE.OFFICER)),
 			dynamic_document: input_definition?.dynamic_document || [],
 			levels,
 			incharge_officers: inchargeOfficers,
 			is_hospital: !!input_definition?.is_hospital,
 			document_upload: this.itemObject?.document_upload?.file_key,
 			is_multi_levels_approvers,
+			is_multi_levels_incharge,
 			approversLevelsCounter: can_confirm.length || 1,
+			inchargeLevelsCounter: inchargeLevels.length || 1,
 		});
 		// this for patch  officer approvers because there is ngif on the input
 		this.ref.detectChanges();
@@ -723,6 +722,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 		}
 		this.form?.patchValue({
 			levels,
+			inchargeLevels,
 		});
 		this.form?.patchValue({
 			is_exportable,
@@ -744,6 +744,24 @@ export class StageChecklistItemFormComponent implements OnInit {
 		};
 	}
 
+	getInChargeLevels(): any {
+		const levels = this.itemObject?.incharge_levels.map((level: InchargeLevels) => {
+			const inchargeUsers = new Set(level.incharge);
+			return {
+				uploadFromRecruiter: inchargeUsers.has(IN_CHARGE.RECRUITER),
+				uploadFromHiringManager: inchargeUsers.has(IN_CHARGE.HIRING_MANAGER),
+				uploadFromAgency: inchargeUsers.has(IN_CHARGE.AGENCY),
+				uploadFromCandidate: inchargeUsers.has(IN_CHARGE.CANDIDATE),
+				uploadFromOfficer: inchargeUsers.has(IN_CHARGE.OFFICER),
+				incharge_officers:
+					level.incharge_officers
+						?.map((officer: User) => officer?._id || officer.toString())
+						?.filter((item: string) => item) || [],
+			};
+		});
+		return levels;
+	}
+
 	buildForm(): void {
 		this.approversLevelsCounter = {
 			...this.approversLevelsCounter,
@@ -751,7 +769,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 		};
 		this.inchargeLevelsCounter = {
 			...this.inchargeLevelsCounter,
-			value: this.itemObject?.can_confirm.length || 1,
+			value: this.itemObject?.incharge_levels.length || 1,
 		};
 
 		this.form = this.inputsGeneratorService.generateFormGroup([
@@ -776,6 +794,11 @@ export class StageChecklistItemFormComponent implements OnInit {
 		this.itemObject?.can_confirm.forEach((_, index) => {
 			if (index > 0) {
 				this.addLevel();
+			}
+		});
+		this.itemObject?.incharge_levels.forEach((_, index) => {
+			if (index > 0) {
+				this.addInchargeLevel();
 			}
 		});
 		this.loadDynamicDocuments();
@@ -1167,6 +1190,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 				name: formValue.name,
 				document: isDocument,
 				is_multi_levels_approvers: !!formValue.is_multi_levels_approvers,
+				is_multi_levels_incharge: !!formValue.is_multi_levels_incharge,
 				two_way_upload: !!formValue.two_way_upload && isDocument,
 				available_for_job_seeker: !!formValue.available_for_job_seeker,
 				required_field: !!formValue.required_field,
@@ -1404,7 +1428,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 	getInCharge(checkListItem: any): string[] {
 		const inCharge = [];
 		const lastInchargeLevel = checkListItem?.inchargeLevels?.slice(-1)?.[0];
-		if (lastInchargeLevel.uploadFromRecruiter) {
+		if (lastInchargeLevel?.uploadFromRecruiter) {
 			inCharge.push(IN_CHARGE.RECRUITER);
 		}
 		if (lastInchargeLevel?.uploadFromHiringManager) {

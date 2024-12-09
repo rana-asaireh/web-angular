@@ -130,6 +130,7 @@ export interface CheckListItem {
 	dynamic_doc_emails?: string[];
 	order: number;
 	toBeRemoved?: boolean;
+	is_multi_levels_incharge: boolean;
 }
 
 export interface InchargeLevels {

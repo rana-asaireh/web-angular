@@ -19,9 +19,9 @@
 		</hyr-dynamic-input-painter>
 		<div class="mt-3">
 			<hyr-dynamic-input-painter
+				*ngIf="form.value.incharge_custom_email_enabled"
 				[inputData]="moveNextStageInchargeCustomEmail"
 				[formGroup]="form"
-				*ngIf="form.value.incharge_custom_email_enabled"
 				[keyReference]="keyReference"
 			>
 			</hyr-dynamic-input-painter>
