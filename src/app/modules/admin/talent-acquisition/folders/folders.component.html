@@ -73,7 +73,7 @@
 					}}</span>
 					<ng-container
 						*ngTemplateOutlet="
-							folderInfo;
+							folderDetails;
 							context: { $implicit: folder?.created_by?.full_name, updatedAt: folder?.created_at }
 						"
 					>
@@ -92,8 +92,11 @@
 
 					<ng-container
 						*ngTemplateOutlet="
-							folderInfo;
-							context: { $implicit: folder?.updated_by?.full_name, updatedAt: folder?.updated_at }
+							folderDetails;
+							context: {
+								$implicit: folder?.updated_by?.full_name || folder?.created_by?.full_name,
+								updatedAt: folder?.updated_at
+							}
 						"
 					>
 					</ng-container>
@@ -110,10 +113,10 @@
 		class="d-flex align-items-end justify-content-end flex-fill text-capitalize w-100"
 	></hyr-pagination>
 </div>
-<ng-template #folderInfo let-folderInfo let-updatedAt="updatedAt">
+<ng-template #folderDetails let-folderDetails let-updatedAt="updatedAt">
 	<div class="text-black-50">
-		<span>{{ folderInfo }} </span>
-		<span>{{ (folderInfo ? 'others.on' : '') | translate }} </span>
+		<span>{{ folderDetails }} </span>
+		<span>{{ (folderDetails ? 'others.on' : '') | translate }} </span>
 		<span *ngIf="updatedAt">
 			<hyr-date [date]="updatedAt"></hyr-date>
 		</span>
