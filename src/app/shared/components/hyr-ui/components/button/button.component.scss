@@ -83,6 +83,12 @@ $types: primary, success, danger, warning, dark, 'gold';
 .btn-outline-dark-primary {
 	@extend .btn-outline-dark;
 	color: var(--primary) !important;
+	&:focus {
+		color: var(--primary) !important;
+		&:hover {
+			color: black !important;
+		}
+	}
 }
 .btn-outline-dark-border-primary-icon {
 	@extend .btn-outline-dark;
