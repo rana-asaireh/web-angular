@@ -9,7 +9,7 @@ export const auditLogSchema: FiltersSchema[] = [
 		label: 'module',
 		filter_inputs: [
 			{
-				config: { hideTopLabel: true },
+				config: { hideTopLabel: true, isSearchableByApiDisabled: true },
 				key: 'module',
 				label: 'module',
 				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
