@@ -3,7 +3,7 @@ import { MainNavItem } from '@shared/models/main-nav.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Observable, Subject } from 'rxjs';
 import { distinctUntilChanged } from 'rxjs/operators';
-import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { ENABLE_SHARE_WTIH_CLIENT_KEY, WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { ADMIN_ROLES, FIXED_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { USER_TYPES } from '@shared/constants/users';
 import { EXPORTABLE_FIELD_TYPE, INTERVIEW_TYPES } from '@shared/constants/general';
@@ -484,7 +484,7 @@ export class MainNavMenuService {
 									{
 										title: 'settings.dropdown_values.company',
 										link: '/admin/dropdown-values/job-post/companies',
-										hasPermission: true,
+										hasPermission: websiteSettings?.[ENABLE_SHARE_WTIH_CLIENT_KEY],
 									},
 									{
 										title: 'settings.dropdown_values.sectors',

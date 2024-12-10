@@ -3,6 +3,7 @@ import { CONTROLLER_TYPES, IMAGE_EXTENSIONS, INPUT_BUILDER_TYPES } from '@shared
 import { COLORS } from '@shared/constants/website-settings';
 import { ApiPaths } from '@shared/models/dropdown-values.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { ENABLE_SHARE_WTIH_CLIENT_KEY } from '@shared/models/web-site-settings.model';
 
 interface DropdownSchema {
 	job_post: {
@@ -23,6 +24,7 @@ export interface DropdownTypeModel {
 	extraFields?: DynamicInput[];
 	loadItem?: boolean;
 	isIconCard?: boolean;
+	schemaConfig?: { dependsOnWebsiteSettingKey: string };
 }
 
 const {
@@ -104,6 +106,7 @@ export const dropDownsSchema: DropdownSchema = {
 					value: bodyColor,
 				},
 			],
+			schemaConfig: { dependsOnWebsiteSettingKey: ENABLE_SHARE_WTIH_CLIENT_KEY },
 		},
 		'age-groups': {
 			apiPathsObject: ageGroups,

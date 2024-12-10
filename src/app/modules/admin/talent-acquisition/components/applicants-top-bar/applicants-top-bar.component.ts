@@ -71,6 +71,8 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 	canAccessApplicantAnalysis = false;
 	canUpdateScoringCriteria = false;
 	canShowBulkFeedBack = false;
+	canShareWithClient = false;
+	isShareWithClientEnabled = false;
 	sortApplicantsByList: DynamicInput = {
 		key: 'sort_applicants_by',
 		label: '',
@@ -144,14 +146,27 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 		}
 
 		if (changes?.websiteSettings?.currentValue) {
-			this.canViewUploadedByAgency =
-				(this.currentUserService.isSuperAdmin() ||
-					this.currentUserService.isSiteEmployer() ||
-					this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key)) &&
-				this.websiteSettings.apply_new_agency_work_flow;
+			this.loadWebsiteSettings();
+		}
+
+		if (changes?.hasAtleastOneApplicantSelected?.currentValue !== undefined) {
+			this.updateCanShowShareWithClientCondition();
 		}
 	}
 
+	updateCanShowShareWithClientCondition(): void {
+		this.canShareWithClient = this.hasAtleastOneApplicantSelected && this.isShareWithClientEnabled;
+	}
+
+	loadWebsiteSettings(): void {
+		const { apply_new_agency_work_flow, enable_share_with_client } = this.websiteSettings;
+		this.canViewUploadedByAgency =
+			(this.currentUserService.isSuperAdmin() ||
+				this.currentUserService.isSiteEmployer() ||
+				this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key)) &&
+			apply_new_agency_work_flow;
+		this.isShareWithClientEnabled = enable_share_with_client;
+	}
 	initCriteriasFormList(): void {
 		const options = [
 			{ _id: 'rank', option: this.translate.instant('talent_acquisition.rank') },
