@@ -166,6 +166,7 @@ export class TemplatesContainerComponent implements OnInit, OnDestroy {
 	}
 
 	showAlertTemplate(alertTemplate: AlertTemplate): void {
+		this.formGroup.reset();
 		this.selectedAlertTemplate = alertTemplate;
 	}
 

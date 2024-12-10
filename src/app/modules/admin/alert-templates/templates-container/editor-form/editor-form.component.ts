@@ -177,20 +177,40 @@ export class EditorFormComponent implements OnInit, OnChanges {
 	}
 
 	fillFormData(): void {
-		this.formGroup.controls.subject?.patchValue(
-			this.templateData?.translations?.[this.selectedLanguage]?.subject || '',
+		const {
+			translations = {},
+			email_enabled,
+			name,
+			action,
+			notification_translations = {},
+			notification_enabled,
+			email_variables = [],
+			is_delay,
+			delay,
+		} = this.templateData || {};
+		const {
+			subject,
+			name: nameControl,
+			action: actionControl,
+			email_enabled: emailEnabledControl,
+			notification_title: notificationTitleControl,
+			notification_enabled: notificationEnabledControl,
+			delay_enabled_toggle: delayEnabledToggleControl,
+		} = this.formGroup.controls;
+		const currentFormValues = this.formGroup.getRawValue();
+
+		subject?.patchValue(translations?.[this.selectedLanguage]?.subject || currentFormValues.subject || '');
+		nameControl?.patchValue(name || currentFormValues.name || '');
+		actionControl?.patchValue(action || currentFormValues.action || '');
+		emailEnabledControl?.patchValue(!!email_enabled);
+		notificationTitleControl?.patchValue(
+			notification_translations?.[this.selectedLanguage]?.notification_title || '',
 		);
-		this.formGroup.controls.name?.patchValue(this.templateData?.name);
-		this.formGroup.controls.action?.patchValue(this.templateData?.action);
-		this.formGroup.controls.email_enabled?.patchValue(!!this.templateData.email_enabled);
-		this.formGroup.controls.notification_title?.patchValue(
-			this.templateData?.notification_translations?.[this.selectedLanguage]?.notification_title || '',
-		);
-		this.formGroup.controls.notification_enabled?.patchValue(!!this.templateData.notification_enabled);
+		notificationEnabledControl?.patchValue(!!notification_enabled);
 		this.editorContent =
-			(this.alertType === ALERT_TYPE.NOTIFICATION
-				? this.templateData.notification_translations?.[this.selectedLanguage]?.notification_content || ''
-				: (this.editorContent = this.templateData?.translations?.[this.selectedLanguage]?.content || '')) || '';
+			this.alertType === ALERT_TYPE.NOTIFICATION
+				? notification_translations?.[this.selectedLanguage]?.notification_content || ''
+				: translations?.[this.selectedLanguage]?.content || '';
 		if (this.editorContent.includes('primary_color') && this.backgroundColorButton) {
 			this.editorContent = replaceAllTemplateVariablesOccurrences(
 				this.editorContent,
@@ -198,13 +218,13 @@ export class EditorFormComponent implements OnInit, OnChanges {
 				this.backgroundColorButton,
 			);
 		}
-		this.emailTemplateVariables = this.templateData.email_variables.map((variable: string) => {
+		this.emailTemplateVariables = email_variables.map((variable: string) => {
 			return '${' + variable + '}';
 		});
-		this.isDelayShown = this.templateData.is_delay;
-		this.formGroup.controls.delay_enabled_toggle?.patchValue(!!this.templateData.delay);
-		this.delayEnabledToggle.value = !!this.templateData.delay;
-		this.delay.answer = !!this.templateData.delay ? [`${this.templateData.delay}`] : [];
+		this.isDelayShown = is_delay;
+		delayEnabledToggleControl?.patchValue(!!delay);
+		this.delayEnabledToggle.value = !!delay;
+		this.delay.answer = !!delay ? [`${delay}`] : [];
 	}
 
 	preview(): void {

@@ -73,12 +73,16 @@ export class SmsEditorFormComponent implements OnInit, OnChanges {
 	}
 
 	fillFormData(): void {
-		this.formGroup.controls.sms_content?.patchValue(
-			this.smsData?.sms_translations?.[this.selectedLanguage]?.sms_content || '',
-		);
-		this.formGroup.controls.sms_enabled?.patchValue(this.smsData?.sms_enabled || false);
+		const currentFormValues = this.formGroup.getRawValue();
+		const { sms_content, sms_enabled } = currentFormValues || {};
+		const { sms_content: smsContentControl, sms_enabled: smsEnabledControl } = this.formGroup.controls;
+		const { sms_translations, sms_enabled: smsDataEnabled, email_variables = [] } = this.smsData || {};
+		const smsContent = sms_translations?.[this.selectedLanguage]?.sms_content || '';
+
+		smsContentControl?.patchValue(smsContent || sms_content || '');
+		smsEnabledControl?.patchValue(smsDataEnabled || sms_enabled || false);
 		this.smsTemplateVariables =
-			this.smsData?.email_variables.map((variable: string) => {
+			email_variables.map((variable: string) => {
 				return '${' + variable + '}';
 			}) || [];
 	}
