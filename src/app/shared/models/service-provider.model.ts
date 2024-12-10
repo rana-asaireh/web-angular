@@ -10,8 +10,8 @@ export interface ServiceProvider {
 
 export interface SmsSettings {
 	sms_enabled: boolean;
-	sms_api_service: string;
-	sms_api_information: any;
+	sms_service_id: string;
+	sms_service_config: { [key in string]: string };
 }
 
 export interface ActiveService extends ServiceProvider {
