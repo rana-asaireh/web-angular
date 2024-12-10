@@ -188,7 +188,7 @@
 					((item.document && !isFileUploaded()) ||
 						(item.input_definition?.type === DYNAMIC_DOCUMENT && !lastAction?.file) ||
 						(item.document && item.two_way_upload && !isSecondUploaderDone()) ||
-						!lastAction) &&
+						!lastAction || (lastAction && isCurrentUserIncharge())) &&
 					(!isVisaDropdown || (needsVisa && !isCandidate))
 				"
 			>

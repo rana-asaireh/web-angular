@@ -469,7 +469,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 							this.lastAction.created_by._id?._id === this.currentUserObject?._id) ||
 						(this.lastAction.response?.status === CHECKLIST_STATUS_CODE.REJECTED && userInCharge) ||
 						(this.item.input_definition?.type === DYNAMIC_DOCUMENT &&
-							!this.lastAction?.file &&
+							(!this.lastAction?.file || !!(this.lastAction.file && this.isCurrentUserIncharge())) &&
 							this.lastAction.created_by._id?._id === this.currentUserObject?._id)
 					);
 				} else {
@@ -478,7 +478,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 							this.lastAction.created_by._id?._id === this.currentUserObject?._id) ||
 						(this.lastAction.response?.status === CHECKLIST_STATUS_CODE.REJECTED && userInCharge) ||
 						(this.item.input_definition?.type === DYNAMIC_DOCUMENT &&
-							!this.lastAction?.file &&
+							(!this.lastAction?.file || !!(this.lastAction.file && this.isCurrentUserIncharge())) &&
 							this.lastAction.created_by._id?._id === this.currentUserObject?._id)
 					);
 				}
@@ -691,7 +691,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				return false;
 			}
 
-			return this.isCurrentUserCanConfirm() && !!this.item?.input_definition?.answer;
+			return this.isCurrentUserCanConfirm() && !this.item?.incharge?.length;
 		}
 
 		return false;
