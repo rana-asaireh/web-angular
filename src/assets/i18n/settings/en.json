@@ -1177,7 +1177,6 @@
         "units": "units",
         "salary_scale_structures": "Salary scale structures",
         "unit": "Unit",
-        "all":"All",
         "no_selected_add":"No {{selectedTab}} Added",
         "delete_unit_confirmation_body": "Are you sure you want to delete this unit?",
         "deleted_successfully": "Unit Deleted Successfully",

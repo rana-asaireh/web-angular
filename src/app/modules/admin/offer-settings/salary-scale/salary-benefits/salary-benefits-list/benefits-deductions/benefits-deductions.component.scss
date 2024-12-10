@@ -1,19 +1,7 @@
 @import 'variables.scss';
 
-.benefit-item-card-container {
-	min-height: 200px;
-	.sub-benefit-container {
-		max-height: 140px;
-	}
-	&.with-header {
-		.sub-benefit-container {
-			max-height: 90px;
-		}
-	}
-}
-
 .benefits-container {
-	max-height: 420px;
+	column-count: 2;
 }
 
 .active {
