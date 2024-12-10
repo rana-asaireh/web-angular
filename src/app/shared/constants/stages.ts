@@ -83,6 +83,7 @@ export const EMAIL_ACTION = {
 	MEDICAL_CHECKUP: 'medical checkup',
 	SHARE_WITH_AGENCY: 'share with agency',
 	CANDIDATE_INCHARGE_LEVEL_2: 'candidate incharge level 2',
+	CHECKLIST_NEXT_INCHARGE: 'checklist next incharge',
 };
 
 export const USER_ACTION = {
@@ -142,6 +143,11 @@ export const CUSTOM_EMAIL_ACTION = {
 		send_to: USER_ACTION.CANDIDATE,
 		translations: { EN: 'Candidate Incharge Level 2', AR: 'المرشح في المستوى الثاني' },
 		level: 2,
+	},
+	[`${EMAIL_ACTION.CHECKLIST_NEXT_INCHARGE} - ${USER_ACTION.INCHARGE}`]: {
+		action: EMAIL_ACTION.CHECKLIST_NEXT_INCHARGE,
+		send_to: USER_ACTION.INCHARGE,
+		translations: { EN: 'Candidate Incharge Level 2', AR: 'المرشح في المستوى الثاني' },
 	},
 };
 

@@ -1435,6 +1435,7 @@
         "stages_builder": {
             "custom_email": "رسائل البريد الإلكتروني المخصصة",
             "move_next_stage_incharge_custom_email": "مسؤول عن",
+            "checklist_next_incharge_custom_email_enabled" :"البريد الالكتروني المخصص للانتقال للمسؤول التالي",
             "move_next_stage_incharge_second_Level_custom_email": "مسؤول عن - المستوى 2",
             "move_next_stage_candidate_custom_email": "مرشح",
             "shared_with_agency_custom_email": "وكالة",

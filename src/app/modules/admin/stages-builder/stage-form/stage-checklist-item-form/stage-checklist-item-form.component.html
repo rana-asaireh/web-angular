@@ -291,7 +291,11 @@
 			*ngIf="
 				isCustomEmailEnabled &&
 				form &&
-				((getInCharge(this.form?.getRawValue())?.length &&
+				(((hasInchargeOfficer ||
+					hasInchargeAgency ||
+					hasInchargeOfficer ||
+					hasInchargeCandidate ||
+					hasInchargeHiringManager) &&
 					(!form.value.document || !form.value.two_way_upload)) ||
 					(!form.value.document && form.value?.inputTypes === DYNAMIC_DOCUMENT && form.value?.is_hospital) ||
 					(form.value.document &&
