@@ -940,10 +940,8 @@ export class ProfileSchemaService {
 								label: 'job_seeker.end_date_certificate',
 								value: '',
 								type: INPUT_BUILDER_TYPES.DATE,
-								validations: {
-									exists: true,
-								},
 							},
+
 							{
 								key: 'document',
 								label: 'fields_list.Document',
