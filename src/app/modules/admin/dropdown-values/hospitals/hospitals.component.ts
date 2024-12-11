@@ -21,7 +21,6 @@ export class HospitalsComponent implements OnInit {
 	languages: DictionaryLanguage[] = [];
 	loadList = false;
 	type: string = DROPDOWN_VALUES_SECTION_TYPES.JOB_POST;
-	dropdownType = '';
 	dropdownValues = DROPDOWN_VALUES;
 
 	constructor(

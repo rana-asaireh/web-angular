@@ -108,6 +108,9 @@ export class ListComponent implements OnInit, OnChanges {
 
 	prepareSubscriptionParams(): void {
 		combineLatest([this.activatedRoute.params, this.activatedRoute.queryParamMap]).subscribe(
+			//dropdownType from dynamic param, or from component input as in Hospital,
+			//since hospital is not being send via path: ':dropdownType'
+			// as it is has it is own route
 			([{ dropdownType = this.dropdownType || '' }, params]) => {
 				if (dropdownType) {
 					this.list = null;
