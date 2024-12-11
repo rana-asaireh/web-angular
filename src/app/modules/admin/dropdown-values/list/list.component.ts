@@ -48,6 +48,7 @@ export class ListComponent implements OnInit, OnChanges {
 	@Input() extraFields?: DynamicInput[];
 	@Input() loadItem = false;
 	@Input() isIconCard = false;
+	@Input() dropdownType = '';
 	@Output() itemActionClicked = new EventEmitter<any>();
 	docsCopy: Item[] = [];
 	dndEffectAllowed: EffectAllowed = 'move';
@@ -107,7 +108,7 @@ export class ListComponent implements OnInit, OnChanges {
 
 	prepareSubscriptionParams(): void {
 		combineLatest([this.activatedRoute.params, this.activatedRoute.queryParamMap]).subscribe(
-			([{ dropdownType = '' }, params]) => {
+			([{ dropdownType = this.dropdownType || '' }, params]) => {
 				if (dropdownType) {
 					this.list = null;
 					this.startWith = '';
