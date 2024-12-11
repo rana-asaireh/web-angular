@@ -107,7 +107,7 @@ export class CandidateSearchService {
 		return this.http.get<any>(apiPaths.candidate_search.exportCandidatesDetails, { params });
 	}
 
-	haveCandidateSearchExportToExcelPermission(): boolean {
+	hasCandidateSearchExportToExcelPermission(): boolean {
 		return this.currentUserService.hasPermission(ADMIN_ROLES.CANDIDATE_SEARCH_EXPORT_TO_EXCEL);
 	}
 }

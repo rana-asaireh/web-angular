@@ -50,7 +50,7 @@ export class JobsSharedOffersListV2Component implements OnInit {
 	ngOnInit(): void {
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.currentUserId = this.userService.getUserData().user._id;
-		this.canExportToExcel = this.jobsV2Service.haveJobOfferExportToExcelPermission();
+		this.canExportToExcel = this.jobsV2Service.hasJobOfferExportToExcelPermission();
 		this.router
 			.navigate([], {
 				relativeTo: this.route,
