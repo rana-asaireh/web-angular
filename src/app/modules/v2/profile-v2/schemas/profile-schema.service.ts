@@ -941,7 +941,6 @@ export class ProfileSchemaService {
 								value: '',
 								type: INPUT_BUILDER_TYPES.DATE,
 							},
-
 							{
 								key: 'document',
 								label: 'fields_list.Document',
