@@ -179,7 +179,7 @@ export class InterviewItemComponent implements OnInit {
 			this.checkApproval();
 		}
 		this.scoreFullMark = this.websiteSettings.evaluation_form_score;
-		this.canRequestRefillEvaluations = this.websiteSettings.evaluation_form_refill_enabled || this.isSuperAdmin;
+		this.canRequestRefillEvaluations = this.websiteSettings.evaluation_form_refill_enabled;
 		if (this.isShowInterviewDetails) {
 			this.getInterviewTime();
 		}
@@ -516,7 +516,8 @@ export class InterviewItemComponent implements OnInit {
 			modalReference.componentInstance.evaluationResults = this.interview.evaluation;
 			modalReference.componentInstance.application = this.interview.job_application;
 			modalReference.componentInstance.canRequestRefillEvaluations =
-				this.currentApprover?.status === EVALUATION_APPROVAL_STATUS.PENDING && this.canRequestRefillEvaluations;
+				this.currentApprover?.status === EVALUATION_APPROVAL_STATUS.PENDING &&
+				(this.canRequestRefillEvaluations || this.isSuperAdmin);
 			modalReference.result.then(
 				({ interviewers, refill_reason }: { interviewers: string[]; refill_reason: string }) => {
 					this.evaluationFormService
