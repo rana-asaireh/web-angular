@@ -111,11 +111,14 @@
         "can_see_stages": "Can see stages",
         "sms_settings": "SMS Settings",
         "sms_enabled": "SMS Enabled",
-        "sms_api_service": "SMS API Service",
-        "sms_api_information": {
+        "sms_service_provider": "SMS Service Provider",
+        "sms_service_config": {
             "api_sid": "API SID",
             "api_username": "API Username",
-            "api_link": "API Link"
+            "api_link": "API Link",
+            "account_sid":"Account SID",
+            "auth_token":"Auth Token",
+            "from_number":"From Number"
         },
         "website_settings": "Website Settings",
         "edit_landing_page": "Edit Landing Page",
