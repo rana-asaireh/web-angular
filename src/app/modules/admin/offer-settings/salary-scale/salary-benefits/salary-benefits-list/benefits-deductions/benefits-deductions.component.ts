@@ -1,9 +1,10 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { SALARY_BENEFITS_TYPES_TABS, SALARY_BENEFITS } from '@shared/constants/general';
+import { SALARY_BENEFITS, SALARY_BENEFITS_TYPES } from '@shared/constants/general';
 import { Benefit } from '@shared/models/job-benefit.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { SalaryBenefitsService } from '../../service/salary-benefits.service';
 
 @Component({
 	selector: 'hyr-salary-benefits-and-deductions',
@@ -14,17 +15,16 @@ export class JobBenefitsDeductionSectionComponent implements OnInit {
 	@Input() benefitsList!: Benefit[][];
 	websiteSettings!: WebsiteSettings;
 	SALARY_BENEFITS = SALARY_BENEFITS;
-	SALARY_BENEFITS_TYPES_LIST = SALARY_BENEFITS_TYPES_TABS;
 	currentLanguage = '';
 	defaultCurrency = '';
 	benefitTypeTabs: string[] = [];
-	selectedTab = SALARY_BENEFITS_TYPES_TABS.ALL;
+	selectedTab = SALARY_BENEFITS_TYPES.FREE_TEXT;
 	filteredBenefitsList!: Benefit[][];
-	isAllTabTypeSelected = true;
 
 	constructor(
 		private websiteSettingsService: WebsiteSettingsService,
 		private currentUserService: CurrentUserService,
+		private salaryBenefitsService: SalaryBenefitsService,
 	) {}
 
 	ngOnInit(): void {
@@ -32,6 +32,7 @@ export class JobBenefitsDeductionSectionComponent implements OnInit {
 		this.getCurrentLanguage();
 		this.generateBenefitTypeTabs();
 		this.getDefaultCurrency();
+		this.getFilteredBenefitsList();
 	}
 
 	getDefaultCurrency(): void {
@@ -39,7 +40,7 @@ export class JobBenefitsDeductionSectionComponent implements OnInit {
 	}
 
 	generateBenefitTypeTabs(): void {
-		this.benefitTypeTabs = Object.values(this.SALARY_BENEFITS_TYPES_LIST);
+		this.benefitTypeTabs = this.salaryBenefitsService.generateBenefitTypeTabs();
 	}
 
 	getCurrentLanguage() {
@@ -48,17 +49,13 @@ export class JobBenefitsDeductionSectionComponent implements OnInit {
 
 	selectTab({ tab }: { tab: string }): void {
 		this.selectedTab = tab;
-		this.isAllTabTypeSelected = tab === this.SALARY_BENEFITS_TYPES_LIST.ALL;
 		this.getFilteredBenefitsList();
 	}
 
 	getFilteredBenefitsList(): void {
-		if (this.selectedTab === this.SALARY_BENEFITS_TYPES_LIST.ALL) {
-			this.filteredBenefitsList = [...this.benefitsList];
-		} else {
-			this.filteredBenefitsList = this.benefitsList.filter(
-				jobBenefits => this.SALARY_BENEFITS?.[jobBenefits[0]?.type] === this.selectedTab,
-			);
-		}
+		this.filteredBenefitsList = this.salaryBenefitsService.getFilteredBenefitsList({
+			selectedTab: this.selectedTab,
+			benefitsList: this.benefitsList,
+		});
 	}
 }
