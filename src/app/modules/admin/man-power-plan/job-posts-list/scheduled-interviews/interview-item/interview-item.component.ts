@@ -514,7 +514,8 @@ export class InterviewItemComponent implements OnInit {
 			modalReference.componentInstance.evaluationResults = this.interview.evaluation;
 			modalReference.componentInstance.application = this.interview.job_application;
 			modalReference.componentInstance.canRequestRefillEvaluations =
-				this.canRequestRefillEvaluations && this.currentApprover?.status === EVALUATION_APPROVAL_STATUS.PENDING;
+				this.canRequestRefillEvaluations &&
+				(this.currentApprover?.status === EVALUATION_APPROVAL_STATUS.PENDING || this.isSuperAdmin);
 			modalReference.result.then(
 				({ interviewers, refill_reason }: { interviewers: string[]; refill_reason: string }) => {
 					this.evaluationFormService
