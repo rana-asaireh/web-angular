@@ -102,7 +102,7 @@
 				</div>
 			</div>
 
-			<div class="border-bottom p-4 row">
+			<div class="row border-bottom p-4">
 				<div>
 					<label class="font-weight-bolder">
 						{{ 'settings.stages_builder.in_charge' | translate
@@ -115,7 +115,9 @@
 								class="col-auto px-0"
 								[inputData]="isMultiLevelInchargeUsers"
 								[formGroup]="form"
-								(checkboxUpdated)="multiLevelInchargeUpdated()"
+								(checkboxUpdated)="
+									multiLevelInchargeUpdated({ checked: $event?.event?.control?.value })
+								"
 							></hyr-dynamic-input-painter>
 						</div>
 					</div>
@@ -225,10 +227,11 @@
 			<div class="row border-bottom border-top py-4 px-2">
 				<div class="d-flex flex-column gap-2 col-12 col-lg-6">
 					<hyr-form-input
+						*ngIf="isFieldShown"
 						class="text-capitalize"
 						[input]="documentUpload"
 						[form]="form"
-						(checkboxUpdated)="documentUploadUpdated($event)"
+						(checkboxUpdated)="documentUploadUpdated({ checked: $event.control.value })"
 					></hyr-form-input>
 					<hyr-dynamic-input-painter
 						*ngIf="form.value.document"
@@ -318,7 +321,7 @@
 				[formGroup]="form"
 				[inputData]="itemObject?.input_definition"
 				[availableInputTypes]="availableInputTypes"
-				[additionalInputOptions]="additionalInputOptions"
+				[additionalInputOptions]="availableAdditionalInputOptions"
 				(inputTypeChanged)="inputTypeChanged($event)"
 				[resetOnChangeInputType]="false"
 				[showIsSensitiveDataCheckbox]="true"
