@@ -241,6 +241,9 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 		const form = new FormGroup({});
 		const modal = this.modalService.open(ReasonForRejectionComponent, { centered: true });
 		modal.componentInstance.form = form;
+		modal.componentInstance.selectedJobs = this.selectedJobs;
+		modal.componentInstance.allSelected = this.allSelected;
+		modal.componentInstance.jobPostList = this.jobPostList;
 		modal.result
 			.then(() => {
 				// confirm button clicked
