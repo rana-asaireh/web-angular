@@ -69,6 +69,7 @@ export class StageFormComponent implements OnInit {
 		placeholder: '',
 		config: {
 			hideTopLabel: true,
+			mainHint: 'settings.stages_builder.bypass_stage_hint',
 		},
 	});
 	informCandidateToResign: InputBase<boolean> = new Checkbox({
@@ -77,6 +78,7 @@ export class StageFormComponent implements OnInit {
 		placeholder: 'settings.stages_builder.inform_candidate_to_resign_v3',
 		config: {
 			hideTopLabel: true,
+			mainHint: 'settings.stages_builder.notify_candidate_resign_hint',
 		},
 	});
 	initialSigniture: InputBase<boolean> = new Checkbox({
@@ -84,6 +86,7 @@ export class StageFormComponent implements OnInit {
 		label: 'settings.stages_builder.initial_signature_v3',
 		config: {
 			hideTopLabel: true,
+			mainHint: 'settings.stages_builder.provide_initials_hint',
 		},
 	});
 	associatedAction: InputBase<string> = new Dropdown({
@@ -97,6 +100,7 @@ export class StageFormComponent implements OnInit {
 		label: 'settings.stages_builder.with_routing_doc_v2',
 		config: {
 			hideTopLabel: true,
+			mainHint: 'settings.stages_builder.activate_routing_document_hint',
 		},
 	});
 	joiningDateRequired: InputBase<boolean> = new Checkbox({
@@ -104,6 +108,7 @@ export class StageFormComponent implements OnInit {
 		label: 'settings.stages_builder.joining_date_required_v2',
 		config: {
 			hideTopLabel: true,
+			mainHint: 'settings.stages_builder.candidate_select_joining_date_hint',
 		},
 	});
 	candidateSignatureRequired: InputBase<boolean> = new Checkbox({
@@ -111,6 +116,7 @@ export class StageFormComponent implements OnInit {
 		label: 'settings.stages_builder.candidate_signature_required',
 		config: {
 			hideTopLabel: true,
+			mainHint: 'settings.stages_builder.candidate_signature_required_hint',
 		},
 	});
 	finalApproverSignatureRequired: InputBase<boolean> = new Checkbox({
@@ -118,6 +124,7 @@ export class StageFormComponent implements OnInit {
 		label: 'settings.stages_builder.final_approver_signature_required_v3',
 		config: {
 			hideTopLabel: true,
+			mainHint: 'settings.stages_builder.final_approver_signature_hint',
 		},
 	});
 	ccStakeholders: InputBase<boolean> = new Checkbox({
@@ -125,6 +132,7 @@ export class StageFormComponent implements OnInit {
 		label: 'settings.stages_builder.cc_stakeholders_on_reject_v1',
 		config: {
 			hideTopLabel: true,
+			mainHint: 'settings.stages_builder.notify_hiring_managers_hint',
 		},
 	});
 	onSiteCandidateSignature: InputBase<boolean> = new Checkbox({
@@ -132,6 +140,7 @@ export class StageFormComponent implements OnInit {
 		label: 'settings.stages_builder.on_site_candidate_signature_v3',
 		config: {
 			hideTopLabel: true,
+			mainHint: 'settings.stages_builder.candidate_visit_office_hint',
 		},
 	});
 	offerLetters: DynamicInput = {
@@ -148,6 +157,7 @@ export class StageFormComponent implements OnInit {
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {
 			hideTopLabel: true,
+			mainHint: 'settings.stages_builder.use_salary_approvers_hint',
 		},
 	};
 	skipCandidateAction: DynamicInput = {
@@ -156,6 +166,7 @@ export class StageFormComponent implements OnInit {
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {
 			hideTopLabel: true,
+			mainHint: 'settings.stages_builder.no_action_required_hint',
 		},
 	};
 	allApproversSignaturesRequired: DynamicInput = {
@@ -164,6 +175,7 @@ export class StageFormComponent implements OnInit {
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {
 			hideTopLabel: true,
+			mainHint: 'settings.stages_builder.all_approvers_signatures_hint',
 		},
 	};
 	salaryToBeOffered: DynamicInput = {
@@ -172,6 +184,7 @@ export class StageFormComponent implements OnInit {
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {
 			hideTopLabel: true,
+			mainHint: 'settings.stages_builder.carry_forward_salary_hint',
 		},
 	};
 
