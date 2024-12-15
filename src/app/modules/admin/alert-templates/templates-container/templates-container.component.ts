@@ -128,7 +128,7 @@ export class TemplatesContainerComponent implements OnInit, OnDestroy {
 				this.alertTemplatesList = data;
 				if (this.selectedAlertTemplate) {
 					this.selectedAlertTemplate = this.alertTemplatesList[
-						this.selectedAlertTemplate.category as string
+						this.selectedAlertTemplate?.category as string
 					].find((email: AlertTemplate) => email.name === this.selectedAlertTemplate?.name && !email.deleted);
 				}
 				this.isLoading = false;

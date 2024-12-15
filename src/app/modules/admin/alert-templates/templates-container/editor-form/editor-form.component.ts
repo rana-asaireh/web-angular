@@ -95,6 +95,7 @@ export class EditorFormComponent implements OnInit, OnChanges {
 		},
 	};
 	ALERT_TYPE = ALERT_TYPE;
+	templateDataClone: AlertTemplate | null = null;
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -111,6 +112,7 @@ export class EditorFormComponent implements OnInit, OnChanges {
 		this.getThemesSetting();
 		this.initForm();
 		if (this.templateData) {
+			this.cloneTemplateData();
 			this.fillFormData();
 		}
 	}
@@ -127,6 +129,7 @@ export class EditorFormComponent implements OnInit, OnChanges {
 	}
 
 	changeLanguage(language: string): void {
+		this.saveFormDataToTemplateData();
 		this.selectedLanguage = language?.toUpperCase();
 		this.selectedLanguageChange.emit(this.selectedLanguage);
 		this.fillFormData();
@@ -171,7 +174,11 @@ export class EditorFormComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
-		if (changes.templateData?.currentValue || changes.selectedLanguage?.currentValue) {
+		if (changes.templateData?.currentValue) {
+			this.fillFormData();
+		}
+		if (changes.selectedLanguage?.currentValue) {
+			this.saveFormDataToTemplateData();
 			this.fillFormData();
 		}
 	}
@@ -199,7 +206,7 @@ export class EditorFormComponent implements OnInit, OnChanges {
 		} = this.formGroup.controls;
 		const currentFormValues = this.formGroup.getRawValue();
 
-		subject?.patchValue(translations?.[this.selectedLanguage]?.subject || currentFormValues.subject || '');
+		subject?.patchValue(translations?.[this.selectedLanguage]?.subject || '');
 		nameControl?.patchValue(name || currentFormValues.name || '');
 		actionControl?.patchValue(action || currentFormValues.action || '');
 		emailEnabledControl?.patchValue(!!email_enabled);
@@ -320,5 +327,35 @@ export class EditorFormComponent implements OnInit, OnChanges {
 
 	onCheckboxIsDelayChange() {
 		this.delayEnabledToggle.value = !this.delayEnabledToggle.value;
+	}
+
+	cloneTemplateData(): void {
+		this.templateDataClone = JSON.parse(JSON.stringify(this.templateData));
+	}
+
+	saveFormDataToTemplateData(): void {
+		if (this.formGroup && this.templateData && this.selectedLanguage) {
+			if (!this.templateData.translations) {
+				this.templateData.translations = {};
+			}
+
+			this.templateData.translations[this.selectedLanguage] = {
+				...this.templateData.translations[this.selectedLanguage],
+				subject: this.formGroup.controls.subject?.value,
+				content: this.editorContent,
+			};
+
+			if (this.alertType === ALERT_TYPE.NOTIFICATION) {
+				if (!this.templateData.notification_translations) {
+					this.templateData.notification_translations = {};
+				}
+
+				this.templateData.notification_translations[this.selectedLanguage] = {
+					...this.templateData.notification_translations[this.selectedLanguage],
+					notification_title: this.formGroup.controls.notification_title?.value,
+					notification_content: this.editorContent,
+				};
+			}
+		}
 	}
 }
