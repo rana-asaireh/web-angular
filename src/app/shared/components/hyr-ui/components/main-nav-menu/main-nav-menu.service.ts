@@ -3,11 +3,12 @@ import { MainNavItem } from '@shared/models/main-nav.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Observable, Subject } from 'rxjs';
 import { distinctUntilChanged } from 'rxjs/operators';
-import { ENABLE_SHARE_WTIH_CLIENT_KEY, WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { ADMIN_ROLES, FIXED_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { USER_TYPES } from '@shared/constants/users';
 import { EXPORTABLE_FIELD_TYPE, INTERVIEW_TYPES } from '@shared/constants/general';
 import { User } from '@shared/models/user.model';
+import { ENABLE_SHARE_WTIH_CLIENT_KEY } from '@shared/constants/website-settings';
 
 @Injectable({
 	providedIn: 'root',

@@ -146,7 +146,7 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 		}
 
 		if (changes?.websiteSettings?.currentValue) {
-			this.loadWebsiteSettings();
+			this.assignValuesFromWebsiteSettings();
 		}
 
 		if (changes?.hasAtleastOneApplicantSelected?.currentValue !== undefined) {
@@ -158,7 +158,7 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 		this.canShareWithClient = this.hasAtleastOneApplicantSelected && this.isShareWithClientEnabled;
 	}
 
-	loadWebsiteSettings(): void {
+	assignValuesFromWebsiteSettings(): void {
 		const { apply_new_agency_work_flow, enable_share_with_client } = this.websiteSettings;
 		this.canViewUploadedByAgency =
 			(this.currentUserService.isSuperAdmin() ||

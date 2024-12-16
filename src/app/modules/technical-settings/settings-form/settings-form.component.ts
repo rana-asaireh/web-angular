@@ -36,7 +36,7 @@ import {
 } from '@shared/constants/general';
 
 import { DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
-import { LANGUAGE } from '@shared/constants/website-settings';
+import { ENABLE_SHARE_WTIH_CLIENT_KEY, LANGUAGE } from '@shared/constants/website-settings';
 import { UsersEmailsData } from '@shared/models/system-users.model';
 import { User } from '@shared/models/user.model';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -1604,7 +1604,7 @@ export class SettingsFormComponent implements OnInit {
 		},
 	};
 	enableShareWithClientInput: DynamicInput = {
-		key: 'enable_share_with_client',
+		key: ENABLE_SHARE_WTIH_CLIENT_KEY,
 		label: 'technical_settings.enable_share_with_client',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {
