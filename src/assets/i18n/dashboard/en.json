@@ -281,6 +281,31 @@
     "whatsapp": "Whatsapp",
     "email": "Email",
     "gulf": "Naukrigulf"
+    },
+    "candidate_analytics":"Candidate Analytics",
+    "total_no_of_profiles":"Total No. of Profiles",
+    "no_of_completed_profiles":"No. of Completed Profile",
+    "no_of_incomplete_profiles":"No. of Incompleted Profile",
+    "no_of_inactive_profiles":"No. of Inactive Profile",
+    "no_of_internal_databas_profiles":"No. of Internal Database Profile",
+    "total_no_of_applicants":"Total No. of applicants",
+    "min_salary": "Min Salary",
+    "max_salary": "Max Salary",
+    "avg_salary": "Avg Salary",
+    "avg_expected_salary": "Avg Expected Salary",
+    "experience_level": "Experience Level",
+    "count": "Count",
+    "from_median": "From Median",
+    "jobseekers_current_salary_analysis": "Jobseekers Current Salary Analysis",
+    "recent_registrations": "Recent Registrations",
+    "job_seekers_experience_years_education_background_hint": "Job Seekers Experience Years & Education Background",
+    "applicants_funnel": "Applicants Funnel",
+    "total_views": "Total Views",
+    "total_applications": "Total Applications",
+    "posted_on": "Posted on",
+    "jobseeker_by": "JobSeeker By",
+    "job_seekers_registration_sources": "Job Seekers Registration Sources",
+    "job_seekers_registration_sources_by_gender": "Job Seekers Registration Sources By Gender",
+    "days_ago":"Days Ago"
     }
-}
 }

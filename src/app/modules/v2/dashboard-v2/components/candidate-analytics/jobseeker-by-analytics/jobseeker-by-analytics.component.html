@@ -1,0 +1,36 @@
+<hyr-primary-card-wrapper [withH100]="true">
+	<ng-template #headerTemplate>
+		<div class="d-flex flex-wrap align-items-center w-100 no-gutters gap-1">
+			<span class="font-weight-bold heading-color">
+				{{ 'dashboard.jobseeker_by' | translate }}
+			</span>
+			<div class="col-3 ml-auto">
+				<hyr-dynamic-input-painter
+					[formGroup]="formGroup"
+					[inputData]="country"
+					size="sm"
+				></hyr-dynamic-input-painter>
+			</div>
+			<div class="col-3">
+				<hyr-dynamic-input-painter
+					[formGroup]="formGroup"
+					[inputData]="city"
+					size="sm"
+				></hyr-dynamic-input-painter>
+			</div>
+			<div class="col-2">
+				<hyr-dynamic-input-painter
+					[formGroup]="formGroup"
+					[inputData]="year"
+					size="sm"
+				></hyr-dynamic-input-painter>
+			</div>
+			<hyr-dashboard-export size="btn-md" label="dashboard.export"></hyr-dashboard-export>
+		</div>
+	</ng-template>
+	<ng-template #itemTemplate>
+		<div class="w-100 h-100 d-flex flex-column justify-content-end">
+			<hyr-bar-chart></hyr-bar-chart>
+		</div>
+	</ng-template>
+</hyr-primary-card-wrapper>

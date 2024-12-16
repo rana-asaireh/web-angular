@@ -3,6 +3,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { TranslateService } from '@ngx-translate/core';
 import { DashboardV2Service } from '@v2/dashboard-v2/dashboard-v2.service';
+import { buttonSize } from '@shared/models/button.model';
 
 @Component({
 	selector: 'hyr-dashboard-export',
@@ -13,6 +14,8 @@ export class DashboardExportComponent {
 	@Input() path!: string;
 	@Input() params = {};
 	@Input() dashboardFilterQueryString!: { [key: string]: string | number };
+	@Input() size: buttonSize = 'btn-lg';
+	@Input() label = 'talent_acquisition.export_to_excel';
 
 	constructor(
 		private dashboardService: DashboardV2Service,

@@ -1,0 +1,53 @@
+<div class="w-100 px-3 border-bottom py-3 cursor-pointer" (click)="collapse.toggle()">
+	<div class="d-flex justify-content-between">
+		<div class="d-flex justify-content-between flex-grow-1 pr-1 mx-n1 no-gutters">
+			<div class="col-6 d-flex flex-column justify-content-around px-1">
+				<span class="heading-color font-weight-bold">{{ jobPost.jobTitle }}</span>
+				<span class="text-color">{{ jobPost.location }}</span>
+				<span class="text-color">
+					<span>{{ 'dashboard.posted_on' | translate }}</span>
+					<hyr-date formatType="date" [date]="jobPost.postedDate"></hyr-date>
+					<span class="text-color ml-1">(24 {{ 'dashboard.days_ago' | translate }})</span>
+				</span>
+			</div>
+			<hyr-analytics-info-card
+				class="col-3 px-1"
+				[info]="{
+					count: 2,
+					description: 'dashboard.total_views',
+					rounded: true,
+					background: 'bg-primary-5',
+					padding: 'p-2'
+				}"
+			>
+			</hyr-analytics-info-card>
+			<hyr-analytics-info-card
+				class="col-3 px-1"
+				[info]="{
+					count: 2,
+					description: 'dashboard.total_applications',
+					rounded: true,
+					background: 'bg-primary-5',
+					padding: 'p-2'
+				}"
+			>
+			</hyr-analytics-info-card>
+		</div>
+		<div class="d-flex justify-content-center align-items-center">
+			<i class="fs-26" [ngClass]="[isCollapsed ? 'ri-arrow-down-s-line' : 'ri-arrow-up-s-line']"> </i>
+		</div>
+	</div>
+	<div #collapse="ngbCollapse" [(ngbCollapse)]="isCollapsed" class="w-100">
+		<div class="pt-3 mt-3 border-top">
+			<hyr-analysis-bars
+				[analysisItem]="data"
+				itemsRowGap="row-gap-3"
+				itemRowGap="row-gap-1"
+				[textBold]="true"
+				[total]="1000"
+				[withPadding]="false"
+			>
+			</hyr-analysis-bars>
+		</div>
+	</div>
+</div>

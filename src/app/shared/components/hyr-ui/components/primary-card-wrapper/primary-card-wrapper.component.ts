@@ -19,4 +19,5 @@ export class PrimaryCardWrapperComponent {
 	@Input() withShadow = true;
 	@Input() withOuterBorder = false;
 	@Input() isRounded = true;
+	@Input() scrollable = false;
 }

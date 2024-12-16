@@ -20,6 +20,10 @@ export class DashboardV2WrapperComponent implements OnInit, OnDestroy {
 			route: 'job-requisitions',
 			label: 'job_requisitions',
 		},
+		{
+			route: 'candidate-analytics',
+			label: 'candidate_analytics',
+		},
 	];
 	routerSubscription: Subscription;
 	constructor(public router: Router, public currentUserService: CurrentUserService) {

@@ -281,6 +281,31 @@
         "whatsapp": "واتس اب",
         "email": "البريد الالكتروني",
         "gulf": "نوكري غلف"
-        }
+        },
+            "candidate_analytics": "تحليلات المرشحين",
+            "total_no_of_profiles": "إجمالي عدد الملفات الشخصية",
+            "no_of_completed_profiles": "عدد الملفات الشخصية المكتملة",
+            "no_of_incomplete_profiles": "عدد الملفات الشخصية غير المكتملة",
+            "no_of_inactive_profiles": "عدد الملفات الشخصية غير النشطة",
+            "no_of_internal_databas_profiles": "عدد الملفات الشخصية في قاعدة البيانات الداخلية",
+            "total_no_of_applicants": "إجمالي عدد الطلبات",
+            "min_salary": "أقل راتب",
+            "max_salary": "أعلى راتب",
+            "avg_salary": "متوسط الراتب",
+            "avg_expected_salary": "متوسط الراتب المتوقع",
+            "experience_level": "مستوى الخبرة",
+            "count": "العدد",
+            "from_median": "من الوسيط",
+            "jobseekers_current_salary_analysis": "تحليل الرواتب الحالية للباحثين عن عمل",
+            "recent_registrations": "التسجيلات الحديثة",
+            "job_seekers_experience_years_education_background_hint": "سنوات خبرة الباحثين عن عمل والخلفية التعليمية",
+            "applicants_funnel": "مسار المتقدمين",
+            "total_views": "إجمالي المشاهدات",
+            "total_applications": "إجمالي الطلبات",
+            "posted_on": "تم النشر في",
+            "jobseeker_by": "الباحث عن عمل حسب",
+            "job_seekers_registration_sources": "مصادر تسجيل الباحثين عن عمل",
+            "job_seekers_registration_sources_by_gender": "مصادر تسجيل الباحثين عن عمل حسب الجنس",
+            "days_ago": "منذ أيام"
         }
 }
