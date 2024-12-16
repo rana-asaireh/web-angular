@@ -1,6 +1,14 @@
 import { ChecklistResponse } from '@shared/models/checklist.mode';
 import { ActionCategory, CheckListItem, Stage } from '@shared/models/stages.model';
-import { ChangeDetectionStrategy, Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import {
+	ChangeDetectionStrategy,
+	Component,
+	EventEmitter,
+	Input,
+	OnChanges,
+	Output,
+	SimpleChanges,
+} from '@angular/core';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { Applicant } from '@shared/models/applicant';
 
@@ -10,7 +18,7 @@ import { Applicant } from '@shared/models/applicant';
 	styleUrls: ['./checklist-category.component.scss'],
 	changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class ChecklistCategoryComponent implements OnInit {
+export class ChecklistCategoryComponent implements OnChanges {
 	@Input() editableMode = true;
 	@Input() canDoActionOnJobApplication = true;
 	@Input() category!: ActionCategory;
@@ -21,8 +29,10 @@ export class ChecklistCategoryComponent implements OnInit {
 	@Output() checklistItemUpdated = new EventEmitter();
 	@Output() documentUpdated = new EventEmitter();
 
-	ngOnInit(): void {
-		this.sortChecklistsByOrder();
+	ngOnChanges(changes: SimpleChanges): void {
+		if (changes.category.currentValue) {
+			this.sortChecklistsByOrder();
+		}
 	}
 
 	sortChecklistsByOrder(): void {
