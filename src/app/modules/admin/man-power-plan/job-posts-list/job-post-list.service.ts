@@ -954,11 +954,11 @@ export class JobPostListService {
 		const isSuperAdmin = this.currentUserService.isSuperAdmin();
 		const isSiteManager = this.currentUserService.isSiteManager();
 		const canCreate =
-			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_CREATE) ||
-			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
-			isSuperAdmin ||
-			isSiteManager;
-
+			websiteSettings?.add_job &&
+			(this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_CREATE) ||
+				this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
+				isSuperAdmin ||
+				isSiteManager);
 		const canUpdate =
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
