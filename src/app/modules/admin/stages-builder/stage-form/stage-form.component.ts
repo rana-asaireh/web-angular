@@ -157,7 +157,7 @@ export class StageFormComponent implements OnInit {
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {
 			hideTopLabel: true,
-			mainHint: 'settings.stages_builder.use_salary_approvers_hint',
+			mainHint: 'settings.stages_builder.use_salary_approvers_hint_v1',
 		},
 	};
 	skipCandidateAction: DynamicInput = {

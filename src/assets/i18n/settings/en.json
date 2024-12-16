@@ -1402,7 +1402,7 @@
         "notify_hiring_managers_hint": "Notify the (Hiring Managers, Recruiters, and Officers on the Job Post) via email when a candidate is rejected.",
         "bypass_stage_hint": "Allows this stage to be bypassed if necessary.",
         "notify_candidate_resign_hint": "Notify the candidate to resign from their current position.",
-        "use_salary_approvers_hint": "Use approvers defined in the salary scale structure, overriding the standard Offer Requisition Workflow.",
+        "use_salary_approvers_hint_v1": "Use approvers defined in the salary scale structure, overriding the standard Offer Requisition Workflow.",
         "carry_forward_salary_hint": "Automatically carry forward the basic salary offered in the previous stage to the offer stage.",
         "no_action_required_hint": "No action is required from the candidate.",
         "candidate_signature_required_hint": "The candidate must provide a signature for the offer.",
