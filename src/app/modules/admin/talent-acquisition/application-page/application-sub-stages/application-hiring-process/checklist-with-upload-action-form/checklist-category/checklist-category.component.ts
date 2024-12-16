@@ -30,7 +30,7 @@ export class ChecklistCategoryComponent implements OnChanges {
 	@Output() documentUpdated = new EventEmitter();
 
 	ngOnChanges(changes: SimpleChanges): void {
-		if (changes.category.currentValue) {
+		if (changes.category?.currentValue) {
 			this.sortChecklistsByOrder();
 		}
 	}
