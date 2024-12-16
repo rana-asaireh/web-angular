@@ -19,5 +19,6 @@ export class NoResultsFoundComponent {
 	@Input() withMinVH100 = true;
 	@Input() withPadding = true;
 	@Input() iconWithBackground = true;
+	@Input() withH100 = false;
 	@ContentChild('customTemplate') customTemplateRef!: TemplateRef<any>;
 }

@@ -669,13 +669,14 @@
 							[pageSize]="paginationService.pagination.pageSize"
 							[isWithScrollTo]="false"
 						></hyr-pagination>
+
 						<hyr-no-results-found
 							*ngIf="!allData?.latest_activities?.docs.length"
 							[noResultsFound]="true"
 							[withPadding]="true"
 							[withMinVH100]="false"
 							[iconWithBackground]="false"
-							class="d-flex justify-content-center align-items-center h-100"
+							[withH100]="true"
 						></hyr-no-results-found>
 					</ng-template>
 				</hyr-primary-card-wrapper>
@@ -1115,7 +1116,7 @@
 								[withMinVH100]="false"
 								[withPadding]="false"
 								[noResultsFound]="true"
-								class="d-flex justify-content-end align-items-center h-100"
+								[withH100]="true"
 								[iconWithBackground]="false"
 							></hyr-no-results-found>
 						</div>
