@@ -90,6 +90,8 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 
 	renderStepSectionsForm(): void {
 		let sectionFieldsGroup: FormGroup[] = [];
+		const { jobseeker_sector, jobseeker_nationality, jobseeker_country_of_residence } =
+			this.websiteSettings?.default_values || {};
 		// loop on sections fields schema to generate the form
 		this.registrationSection?.fields?.forEach((field: DynamicInput) => {
 			// if no value for field and there is default value for sector then init the field with the default
@@ -97,27 +99,30 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 				this.assignDefaultValuesFromTechnicalSettings &&
 				field.dropdown_values_key === DROPDOWN_VALUES.SECTORS &&
 				!this.profileData[field.key] &&
-				this.websiteSettings?.default_values?.jobseeker_sector
+				jobseeker_sector
 			) {
-				field.answer = this.websiteSettings?.default_values?.jobseeker_sector?._id;
+				field.value = jobseeker_sector?._id;
+				field.answer = jobseeker_sector?._id;
 			}
 			// if no value for field and there is default value for nationality then init the field with the default
 			else if (
 				this.assignDefaultValuesFromTechnicalSettings &&
 				field.dropdown_values_key === DROPDOWN_VALUES.NATIONALITIES &&
 				!this.profileData[field.key] &&
-				this.websiteSettings?.default_values?.jobseeker_nationality
+				jobseeker_nationality
 			) {
-				field.answer = this.websiteSettings?.default_values?.jobseeker_nationality?._id;
+				field.value = jobseeker_nationality?._id;
+				field.answer = jobseeker_nationality?._id;
 			}
 			// if no value for field and there is default value for country then init the field with the default
 			else if (
 				this.assignDefaultValuesFromTechnicalSettings &&
 				field.dropdown_values_key === DROPDOWN_VALUES.COUNTRIES &&
 				!this.profileData[field.key] &&
-				this.websiteSettings?.default_values?.jobseeker_country_of_residence
+				jobseeker_country_of_residence
 			) {
-				field.answer = this.websiteSettings?.default_values?.jobseeker_country_of_residence?._id;
+				field.value = jobseeker_country_of_residence?._id;
+				field.answer = jobseeker_country_of_residence?._id;
 			} else {
 				field.value = this.generateCastFieldValue(this.profileData[field.key], field);
 				field.answer = this.generateCastFieldValue(this.profileData[field.key], field);
