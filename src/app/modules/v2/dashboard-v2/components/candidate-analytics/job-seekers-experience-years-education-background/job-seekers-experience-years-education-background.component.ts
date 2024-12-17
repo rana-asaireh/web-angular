@@ -6,20 +6,7 @@ import { Component } from '@angular/core';
 	styleUrls: ['./job-seekers-experience-years-education-background.component.scss'],
 })
 export class JobSeekersExperienceYearsEducationBackgroundComponent {
-	public data = [
-		{ label: 'MBA/BBA', value: 1.3 },
-		{ label: 'B-Tech', value: 3.5 },
-		{ label: 'B-Arch', value: 15 },
-		{ label: 'M-Tech', value: 5.5 },
-		{ label: 'BCA / MCA', value: 10.5 },
-		{ label: 'BDS', value: 1.3 },
-		{ label: 'MBBS', value: 5.5 },
-		{ label: 'B.COM', value: 1.3 },
-	];
-	public maxValue = 15;
-	public xAxisTicks: number[] = [0, 5, 10, 15];
-
-	public barChartData = {
+	barChartData = {
 		labels: ['2006', '2007', '2008', '2009', '2010', '2011', '2012'],
 		datasets: [
 			{
@@ -33,7 +20,7 @@ export class JobSeekersExperienceYearsEducationBackgroundComponent {
 		],
 	};
 
-	public barChartOptions: any = {
+	barChartOptions: any = {
 		responsive: true,
 		indexAxis: 'y',
 		scales: {
@@ -48,6 +35,6 @@ export class JobSeekersExperienceYearsEducationBackgroundComponent {
 			},
 		},
 	};
-	public barChartLegend = true;
-	public barChartPlugins = [];
+	barChartLegend = true;
+	barChartPlugins = [];
 }

@@ -8,7 +8,7 @@ import { ChartData } from '@shared/models/donut-chart';
 })
 export class BarChartComponent {
 	@Input() chartDataset: ChartData = { labels: [], datasets: [] };
-	public barChartData = {
+	barChartData = {
 		labels: ['2006', '2007', '2008', '2009', '2010', '2011', '2012', '2006', '2007', '2008', '2009', '2010'],
 		datasets: [
 			{
@@ -24,9 +24,9 @@ export class BarChartComponent {
 		],
 	};
 
-	public barChartOptions = {
+	barChartOptions = {
 		responsive: false,
 	};
-	public barChartLegend = true;
-	public barChartPlugins = [];
+	barChartLegend = true;
+	barChartPlugins = [];
 }

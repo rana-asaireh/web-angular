@@ -1,27 +1,29 @@
-<div class="d-flex flex-wrap no-gutters gap-2 w-100">
-	<div class="d-flex flex-wrap row-gap-2 mx-n2 flex-grow-all-children col-12 col-lg-7">
-		<div *ngFor="let jobDetail of jobDetails" class="col-12 col-lg-6 col-xl-4 px-2">
-			<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false" [withH100]="true">
-				<ng-template #itemTemplate>
-					<hyr-analytics-info-card
-						[info]="{
-							count: jobDetail.total,
-							description: jobDetail.description,
-							background: 'bg-white',
-							rounded: true
-						}"
-					>
-						<ng-template #itemTemplate>
-							<div class="d-flex align-items-center h-100">
-								<i class="fs-22" [ngClass]="jobDetail.icon"></i>
-							</div>
-						</ng-template>
-					</hyr-analytics-info-card>
-				</ng-template>
-			</hyr-primary-card-wrapper>
+<div class="d-flex flex-wrap no-gutters w-100 row-gap-2">
+	<div class="col-12 col-xl-7 pr-xl-2">
+		<div class="d-flex flex-wrap row-gap-2 flex-grow-all-children no-gutters mx-n2">
+			<div *ngFor="let jobDetail of jobDetails" class="col-12 col-xl-6 col-xxl-4 px-2">
+				<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false" [withH100]="true">
+					<ng-template #itemTemplate>
+						<hyr-analytics-info-card
+							[info]="{
+								count: jobDetail.total,
+								description: jobDetail.description,
+								background: 'bg-white',
+								rounded: true
+							}"
+						>
+							<ng-template #itemTemplate>
+								<div class="d-flex align-items-center h-100">
+									<i class="fs-22" [ngClass]="jobDetail.icon"></i>
+								</div>
+							</ng-template>
+						</hyr-analytics-info-card>
+					</ng-template>
+				</hyr-primary-card-wrapper>
+			</div>
 		</div>
 	</div>
-	<div class="col-12 col-lg-5">
+	<div class="col-12 col-xl-5 pl-xl-2">
 		<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="true" [withH100]="true">
 			<ng-template #itemTemplate>
 				<div class="d-flex justify-content-between h-100 no-gutters">
@@ -32,7 +34,7 @@
 							{{ 'dashboard.total_no_of_applicants' | translate }}
 						</span>
 					</div>
-					<div class="d-flex flex-column col-6 h-100 gap-2">
+					<div class="d-flex flex-column justify-content-center col-6 h-100 gap-2">
 						<hyr-primary-card-wrapper
 							[showHeader]="false"
 							[withPadding]="true"

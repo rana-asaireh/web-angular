@@ -1,7 +1,7 @@
 <div class="w-100 px-3 border-bottom py-3 cursor-pointer" (click)="collapse.toggle()">
-	<div class="d-flex justify-content-between">
-		<div class="d-flex justify-content-between flex-grow-1 pr-1 mx-n1 no-gutters">
-			<div class="col-6 d-flex flex-column justify-content-around px-1">
+	<div class="d-flex flex-column flex-xl-row justify-content-between">
+		<div class="d-flex justify-content-between flex-wrap flex-grow-1 row-gap-1 pr-1 mx-n1 no-gutters">
+			<div class="col-12 col-xl-6 d-flex flex-column justify-content-around px-1">
 				<span class="heading-color font-weight-bold">{{ jobPost.jobTitle }}</span>
 				<span class="text-color">{{ jobPost.location }}</span>
 				<span class="text-color">
@@ -11,7 +11,7 @@
 				</span>
 			</div>
 			<hyr-analytics-info-card
-				class="col-3 px-1"
+				class="col-12 col-xl-3 px-1"
 				[info]="{
 					count: 2,
 					description: 'dashboard.total_views',
@@ -22,7 +22,7 @@
 			>
 			</hyr-analytics-info-card>
 			<hyr-analytics-info-card
-				class="col-3 px-1"
+				class="col-12 col-xl-3 px-1"
 				[info]="{
 					count: 2,
 					description: 'dashboard.total_applications',

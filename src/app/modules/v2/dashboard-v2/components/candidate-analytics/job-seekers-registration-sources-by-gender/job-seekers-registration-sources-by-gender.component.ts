@@ -6,7 +6,6 @@ import { Component } from '@angular/core';
 	styleUrls: ['./job-seekers-registration-sources-by-gender.component.scss'],
 })
 export class JobSeekersRegistrationSourcesByGenderComponent {
-	constructor() {}
 	data: any = {
 		male: {
 			translations: {

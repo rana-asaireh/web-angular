@@ -11,9 +11,8 @@ export class DonutChartComponent {
 	@Input() label = '';
 	totalValue = 0;
 	chartSegments: ChartSegmentItem[] = [];
-
-	public doughnutChartDatasets = [{ data: [50, 50, 50, 50], backgroundColor: ['#075169', '#075169', '#075161'] }];
-	public doughnutChartOptions = {
+	doughnutChartDatasets = [{ data: [50, 50, 50, 50], backgroundColor: ['#075169', '#075169', '#075161'] }];
+	doughnutChartOptions = {
 		responsive: false,
 	};
 }
