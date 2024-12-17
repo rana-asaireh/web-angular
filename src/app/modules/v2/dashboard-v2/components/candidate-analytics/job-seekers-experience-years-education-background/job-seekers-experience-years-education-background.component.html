@@ -8,14 +8,6 @@
 		</div>
 	</ng-template>
 	<ng-template #itemTemplate>
-		<canvas
-			baseChart
-			[data]="barChartData"
-			[options]="barChartOptions"
-			[plugins]="barChartPlugins"
-			[legend]="barChartLegend"
-			[type]="'bar'"
-		>
-		</canvas>
+		<hyr-bar-chart [chartDataset]="barChartData" [barChartOptions]="barChartOptions"></hyr-bar-chart>
 	</ng-template>
 </hyr-primary-card-wrapper>

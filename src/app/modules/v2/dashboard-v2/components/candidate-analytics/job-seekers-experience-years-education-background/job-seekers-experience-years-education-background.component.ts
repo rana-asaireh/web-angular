@@ -12,6 +12,7 @@ export class JobSeekersExperienceYearsEducationBackgroundComponent {
 			{
 				data: [65, 59, 80, 81, 56, 55, 40],
 				label: 'Series A',
+				// TODO: get system colors
 				backgroundColor: ['#075169', '#8f5656', '#455f5f'],
 				borderColor: ['#075169', '#8f5656', '#455f5f'],
 				hoverBackgroundColor: ['#075169', '#8f5656', '#455f5f'],
@@ -20,7 +21,7 @@ export class JobSeekersExperienceYearsEducationBackgroundComponent {
 		],
 	};
 
-	barChartOptions: any = {
+	barChartOptions = {
 		responsive: true,
 		indexAxis: 'y',
 		scales: {
@@ -35,6 +36,4 @@ export class JobSeekersExperienceYearsEducationBackgroundComponent {
 			},
 		},
 	};
-	barChartLegend = true;
-	barChartPlugins = [];
 }

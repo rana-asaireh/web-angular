@@ -1,13 +1,3 @@
-export interface DonutChartData {
-	label: string;
-	value: number;
-	color: string;
-}
-export interface ChartSegmentItem {
-	startAngle: number;
-	endAngle: number;
-	color: string;
-}
 export interface ChartDataset {
 	data: number[];
 	label?: string;

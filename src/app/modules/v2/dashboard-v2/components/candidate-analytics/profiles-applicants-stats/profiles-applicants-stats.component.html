@@ -1,6 +1,6 @@
 <div class="d-flex flex-wrap no-gutters w-100 row-gap-2">
 	<div class="col-12 col-xl-7 pr-xl-2">
-		<div class="d-flex flex-wrap row-gap-2 flex-grow-all-children no-gutters mx-n2">
+		<div class="d-flex flex-wrap flex-grow-all-children row-gap-2 no-gutters mx-n2">
 			<div *ngFor="let jobDetail of jobDetails" class="col-12 col-xl-6 col-xxl-4 px-2">
 				<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false" [withH100]="true">
 					<ng-template #itemTemplate>
@@ -27,7 +27,7 @@
 		<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="true" [withH100]="true">
 			<ng-template #itemTemplate>
 				<div class="d-flex justify-content-between h-100 no-gutters">
-					<div class="d-flex flex-column justify-content-center align-items-center row-gap-1 col-6 h-100">
+					<div class="d-flex flex-column justify-content-center align-items-center col-6 h-100 row-gap-1">
 						<i class="fs-22 text-secondary ri-list-check-2"></i>
 						<span class="font-weight-bold fs-32">2500</span>
 						<span class="heading-color font-weight-bold fs-14">

@@ -8,7 +8,7 @@
 		</div>
 	</ng-template>
 	<ng-template #itemTemplate>
-		<div class="d-flex flex-wrap row-gap-2 flex-grow-all-children no-gutters pt-3 recent-registrations-container">
+		<div class="d-flex flex-wrap row-gap-2 no-gutters pt-3 flex-grow-all-children recent-registrations-container">
 			<div class="col-12 col-md-6 d-flex px-3 border-bottom pb-3" *ngFor="let user of users">
 				<img [src]="user.profileImage" alt="{{ user.name }}" class="profile-image rounded-circle" />
 				<div class="d-flex flex-column ml-2">
