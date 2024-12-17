@@ -101,8 +101,8 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 				!this.profileData[field.key] &&
 				jobseeker_sector
 			) {
-				field.value = jobseeker_sector?._id;
-				field.answer = jobseeker_sector?._id;
+				const jobSetorId = jobseeker_sector?._id;
+				field.value = field.answer = jobSetorId;
 			}
 			// if no value for field and there is default value for nationality then init the field with the default
 			else if (
@@ -111,8 +111,8 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 				!this.profileData[field.key] &&
 				jobseeker_nationality
 			) {
-				field.value = jobseeker_nationality?._id;
-				field.answer = jobseeker_nationality?._id;
+				const jobNationalityId = jobseeker_nationality?._id;
+				field.value = field.answer = jobNationalityId;
 			}
 			// if no value for field and there is default value for country then init the field with the default
 			else if (
@@ -121,11 +121,11 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 				!this.profileData[field.key] &&
 				jobseeker_country_of_residence
 			) {
-				field.value = jobseeker_country_of_residence?._id;
-				field.answer = jobseeker_country_of_residence?._id;
+				const jobCountryOfResidenceId = jobseeker_country_of_residence?._id;
+				field.value = field.answer = jobCountryOfResidenceId;
 			} else {
-				field.value = this.generateCastFieldValue(this.profileData[field.key], field);
-				field.answer = this.generateCastFieldValue(this.profileData[field.key], field);
+				const generateCastFieldValue = this.generateCastFieldValue(this.profileData[field.key], field);
+				field.value = field.answer = generateCastFieldValue;
 			}
 
 			if (field.type === INPUT_BUILDER_TYPES.DROPDOWN_VALUES) {
