@@ -116,6 +116,14 @@ export const apiPaths = {
 		permissions: `${environment.apiPath}/permissions/`,
 		dropdownValues: {
 			dropdownListContainsJobs: environment.apiPath + '/job-post/{list}?limit={limit}',
+			company: {
+				get: environment.apiPath + '/company/{id}?type={type}',
+				list: environment.apiPath + '/company?type={type}',
+				find: environment.apiPath + '/company?type={type}',
+				create: environment.apiPath + '/company?type={type}',
+				delete: environment.apiPath + '/company/{id}?type={type}',
+				update: environment.apiPath + '/company/{id}?type={type}',
+			},
 			sectors: {
 				get: environment.apiPath + '/sectors/{id}?type={type}',
 				list: environment.apiPath + '/sectors?type={type}',
@@ -535,6 +543,7 @@ export const apiPaths = {
 			acceptApplicant: `${environment.apiPath}/job-applications/{id}/accept`,
 			rejectApplicant: `${environment.apiPath}/job-applications/{id}/reject`,
 			sharedJobApplications: environment.apiPath + '/job-applications/current-user/shared',
+			shareWithClient: `${environment.apiPath}/job-applications/share-with-client/`,
 			checklistWithDocumentAction: environment.apiPath + '/job-applications/{id}/stage-action',
 			findApplicationDocuments: `${environment.apiPath}/job-applications/{id}/documents`,
 			downloadApplicationDocuments: `${environment.apiPath}/job-applications/{id}/documents/download`,
@@ -620,6 +629,7 @@ export const apiPaths = {
 			getOfferJobTitles: `${environment.apiPath}/job-post/job-title`,
 			getProfileJobTitles: `${environment.apiPath}/job-applications/job-title`,
 			getInterviewsJobTitle: `${environment.apiPath}/interviews/job-titles`,
+			getVacancyApprovers: `${environment.apiPath}/job-post/vacancy-approvers`,
 		},
 		stagesBuilder: {
 			// TODO: update to the right paths
@@ -753,6 +763,10 @@ export const apiPaths = {
 			values: `${environment.apiPath}/extra-fields/{group}/values/{id}`,
 			getItem: `${environment.apiPath}/extra-fields/{group}/{id}`,
 		},
+		requisitions: {
+			get: `${environment.apiPath}/requisitions/{type}`,
+			update: `${environment.apiPath}/requisitions/{type}`,
+		},
 	},
 	jobSeeker: {
 		updateJobSeekerJoiningDate: `${environment.apiPath}/job-offer/{id}/update-joining-date`,
@@ -798,6 +812,8 @@ export const apiPaths = {
 		blacklist: `${environment.apiPath}/job-seeker/{id}/blacklist`,
 		downloadCVAi: `${environment.apiPath}/job-seeker/{jobSeekerId}/generate-cv-with-ai`,
 		checkDownloadAiCVStatus: `${environment.apiPath}/job-seeker/{jobSeekerId}/ai-cv-status`,
+		populateCv: `${environment.apiPath}/job-seeker/populate-cv`,
+		cancelPopulatingCv: `${environment.apiPath}/job-seeker/cancel-populating-cv`,
 	},
 	files: {
 		upload: environment.apiPath + '/files/',
@@ -969,6 +985,7 @@ export const apiPaths = {
 	auditLog: {
 		getAll: `${environment.apiPath}/audit`,
 		getById: `${environment.apiPath}/audit/{id}`,
+		getModules: `${environment.apiPath}/audit/modules`,
 	},
 	careerFairEvents: {
 		getAll: `${environment.apiPath}/career-fair-events`,

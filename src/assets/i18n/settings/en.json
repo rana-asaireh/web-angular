@@ -187,6 +187,9 @@
         "edit_user_delegation":"Edit User Delegation"
     },
     "dropdown_values": {
+        "logo":"Logo",
+        "theme":"Theme Color",
+        "company":"Company",
         "create_new_dropdown_value": "Create New {{dropdown_value}}",
         "contract_type":"Contract Types",
         "specialty_type": "Specialty Type",
@@ -302,7 +305,13 @@
         "company_sizes":"Company Sizes",
         "company_classifications":"Company Classifications",
         "expected_monthly_salary_percentage_ranges":"Expected monthly salary percentage ranges",
-        "add_new_submit":"Create Now"
+        "add_new_submit":"Create Now",
+        "company_colors": {
+            "heading_background": "Heading Background",
+            "content_background_color": "Content Background Color",
+            "heading_color": "Heading Color",
+            "content_color": "Content Color"
+        }
     },
     "upload_not_done": "File upload is not done yet",
     "roles.list.header_text": "Roles list",
@@ -311,7 +320,7 @@
         "branding_theme": "Branding & Theme",
         "logo_theme": "Logo & Theme",
         "website_social_media": "Website and Social Media",
-        "primary_color": "Primary Color",
+         "primary_color": "Primary Color",
         "secondary_color": "Secondary Color",
         "heading_color": "Heading Color",
         "text_color": "Text Color",
@@ -602,6 +611,7 @@
         "jobPost_copy":"Job Post - Copy",
         "jobPost_change_hiring_managers": "Job Post - Change Hiring Managers",
         "jobPost_change_approvers": "Job Post - Change Approvers",
+        "jobPost_update_vacancy_approvers": "Create Job Post - Update Vacancy Approvers",
         "job_request_limitation_title": "Job Post Request is limited within timeframe",
         "jobApplication_stages_control": "Job Application - Stage Control",
         "jobApplication_hiring_process": "Job Application - Hiring Process",
@@ -902,7 +912,9 @@
         "interviewFormExtraFields_list": "Interview Extra Fields - List",
         "interviewFormExtraFields_create": "Interview Extra Fields - Create",
         "interviewFormExtraFields_update": "Interview Extra Fields - Update",
-        "interviewFormExtraFields_delete": "Interview Extra Fields - Delete"
+        "interviewFormExtraFields_delete": "Interview Extra Fields - Delete",
+        "jobVacancyRequisitions": "Job Vacancy Requisition",
+        "jobVacancyRequisitions_update": "Job Vacancy Requisition - Update"
     },
     "evaluation_form": {
         "maximum_weight_value_massage" : "Maximum weight should be {{value}} or less ",
@@ -1121,7 +1133,9 @@
         "no_units_found": "No Units Found",
         "no_approvers": "No Approvers",
         "no_hiring_managers": "No Hiring Managers",
-        "organization_settings": "Organization Settings"
+        "organization_settings": "Organization Settings",
+        "offer_approvers": "Offer Approvers",
+        "job_vacancy_approvers": "Job Vacancy Approvers"
     },
     "offer_settings": {
         "only_ar" : " فقط لا غير",
@@ -1919,6 +1933,11 @@
         "dynamic_document_restore_confirmation": "Are you sure you want to restore this Dynamic document?",
         "list_of_variables": "List of Variables",
         "dynamic_document": "Dynamic Document"
+    },
+    "requisitions": {
+        "job_vacancy": "Job Vacancy Requisition",
+        "update_msg": "Requisition was updated successfully!",
+        "update_approvers": "Update Approvers"
     },
     "days":{
         "one_day":"1 day",

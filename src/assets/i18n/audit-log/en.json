@@ -36,6 +36,7 @@
         "users_report": "Users Report",
         "jobseekers_report": "Jobseekers Report",
         "jobseeker_profile": "Jobseeker Profile",
-        "job_post_last_stage_details": "Last Stage Details"
+        "job_post_last_stage_details": "Last Stage Details",
+        "data_will_be_saved_for_one_year": "This data will be saved for one year only"
     }
 }

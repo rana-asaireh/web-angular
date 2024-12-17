@@ -205,6 +205,7 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit, On
 	fileAdded(): void {
 		if (this.uploader) {
 			this.uploadStarted.emit({});
+			this.input?.config?.uploadStarted?.();
 			this.fileSrcs = this.uploader.files.map((fileItem: FilePreviewModel) => this.sanitizeURL(fileItem.file));
 			this.isImgBroken = false;
 		}
@@ -214,6 +215,12 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit, On
 		this.uploadedFile = data;
 		this.form?.controls[this.input?.key]?.setValue(data.uploadResponse.file_key);
 		this.inputUpdated.emit(data);
+		this.input?.config?.fileUploaded?.({ fileKey: data.uploadResponse.file_key });
+	}
+
+	uploadFail(): void {
+		this.uploadFailed.emit();
+		this.input?.config?.uploadFailed?.();
 	}
 
 	validationFailed(validationError: ValidationError): void {

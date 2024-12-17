@@ -1,17 +1,20 @@
-import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { JobPostField } from '@shared/models/job-post.model';
 import { JobPostFieldService } from './job-post-field.service';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { LANGUAGE } from '@shared/constants/website-settings';
+import { CONTROLLER_TYPES } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-job-post-field',
 	templateUrl: './job-post-field.component.html',
 	styleUrls: ['./job-post-field.component.scss'],
 })
-export class JobPostFieldComponent implements OnChanges {
+export class JobPostFieldComponent implements OnChanges, OnInit {
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() field: JobPostField | null = null;
 	@Input() visibilityField: Checkbox | null = null;
@@ -38,10 +41,19 @@ export class JobPostFieldComponent implements OnChanges {
 		config: {},
 	};
 	inputSchemas: InputBase[] = [];
+	isCurrentLanguageArabic = false;
+	LANGUAGE = LANGUAGE;
+	CONTROLLER_TYPES = CONTROLLER_TYPES;
+
 	constructor(
 		public jobPostFieldService: JobPostFieldService,
 		private inputsGeneratorService: InputsGeneratorService,
+		private currentUserService: CurrentUserService,
 	) {}
+
+	ngOnInit(): void {
+		this.isCurrentLanguageArabic = this.currentUserService.getCurrentLanguage() === LANGUAGE.AR;
+	}
 
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes.field?.currentValue) {

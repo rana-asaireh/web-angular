@@ -1,5 +1,7 @@
 {
     "man_power_plan": {
+        "generating_report" : "جاري إنشاء التقرير، وسيتم إرساله إلى بريدك الإلكتروني.",
+        "select_client" : "اختيار العميل",
         "shared_with": "تمت المشاركة مع",
         "move_to_unsuccessful_stage" :"أغلق الوظيفة بدون تغيير في حالة المرشحين",
         "you_have_no_permissions":"ليس لديك حق الوصول إلى هذه الصفحة",
@@ -342,6 +344,14 @@
         "pin_v1":"تثبيت",
         "unpin_v1":"إلغاء التثبيت",
         "job_pinned_successfully": "تم تثبيت الوظيفة بنجاح",
-        "job_unpinned_successfully": "تم إلغاء تثبيت الوظيفة بنجاح"
+        "job_unpinned_successfully": "تم إلغاء تثبيت الوظيفة بنجاح",
+        "publish_date_visibility": "عرض تاريخ النشر",
+        "offer_requisition_approvers": "المعتمد (العرض)",
+        "approve_vacancy": "الموافقة على الشاغر",
+        "reject_vacancy": "رفض الشاغر",
+        "approve_vacancy_confirmation": "هل أنت متأكد أنك تريد الموافقة على هذا الشاغر؟",
+        "reject_vacancy_confirmation": "هل أنت متأكد أنك تريد رفض هذا الشاغر؟",
+        "vacancy_approved_successfully": "تمت الموافقة على الشاغر بنجاح!",
+        "vacancy_rejected_successfully": "تم رفض الشاغر بنجاح!"
     }
 }

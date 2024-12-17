@@ -132,7 +132,7 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 		}
 	}
 
-	clickedAction(result: {
+	jobPostActionClicked(result: {
 		action: string;
 		jobPost?: JobPost;
 		requestJob?: boolean;

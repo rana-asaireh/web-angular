@@ -1,0 +1,21 @@
+<hyr-modal-wrapper
+	(closeButtonClicked)="activeModal.dismiss()"
+	[submitButtonIsDisabled]="!isSubmitButtonEnabled"
+	[modalSchema]="modalWrapper"
+	(submitClicked)="submitModal()"
+>
+	<ng-template #itemTemplate>
+		<div class="d-flex flex-column gap-3">
+			<hyr-dynamic-input-painter
+				[inputData]="companyDropdown"
+				[formGroup]="formGroup"
+			></hyr-dynamic-input-painter>
+			<hyr-export-applications-fields
+				[jobPostId]="jobPostId"
+				[formGroup]="formGroup"
+				[isSharedWithClient]="true"
+				(exportableFieldsLoaded)="exportableFieldsLoaded($event)"
+			></hyr-export-applications-fields>
+		</div>
+	</ng-template>
+</hyr-modal-wrapper>

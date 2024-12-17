@@ -26,6 +26,7 @@ import { NominatedCandidate } from '@shared/models/nominated-candidate.model';
 import { SelectedInviewsData } from '@shared/models/inviews.model';
 import { ALL_OPTIONS_ID } from '@shared/constants/general';
 import { ExtraField } from '@shared/models/extra-field.model';
+import { FinalApprovers } from '@shared/models/offer-requisition.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -125,178 +126,245 @@ export class JobPostSubmitService {
 		basicDetailsOnly?: boolean,
 		isInviewsEnabled?: boolean,
 		selectedInviewsData?: SelectedInviewsData,
+		visibilityFormStatus?: { [key: string]: boolean },
 	): JobPost {
+		const {
+			title,
+			id,
+			suggested,
+			job_code,
+			job_template,
+			orgStructureLevels,
+			orgStructure,
+			recruiters,
+			budgeted,
+			numberOfVacancies,
+			requisition_type,
+			applicants_names,
+			jobRequestStartDate,
+			jobRequestEndDate,
+			benefitsFormGroup,
+			jobQuestionsGroups,
+			convertToBePublicDate,
+			jobType,
+			contractPeriod,
+			similar_job_titles,
+			similar_majors,
+			countryOfTheJob,
+			cityOfTheJob,
+			sector,
+			functionalArea,
+			minimumEducation,
+			experienceLevel,
+			jobStartDate,
+			jobExpiryDate,
+			yearsOfExperienceFrom,
+			yearsOfExperienceTo,
+			expectedMonthlySalaryFrom,
+			expectedMonthlySalaryTo,
+			salaryCurrency,
+			internalHiring,
+			targetedOrgStructures,
+			jobDescription,
+			jobRequirements,
+			immediately,
+			salaryScaleLevels,
+			jobseeker_registration_form,
+			certificates,
+			age_group,
+			contract_type,
+			isGenderVisible,
+			isMonthlySalaryVisible,
+			isMaritalStatusVisible,
+			isJoiningDateVisible,
+			orgStructureVisibilityLevels,
+			isSectorVisible,
+			isJobExpiryDateVisible,
+			isDrivingLicenseVisible,
+			isExperienceLevelVisible,
+			isEducationRequirementVisible,
+			isJobTypeVisible,
+			isLanguagesVisible,
+			skills,
+			languagesKnown,
+			nationalities,
+			visaStatus,
+			drivingLicense,
+			gender,
+			maritalStatus,
+			criteriaApplicantLocation,
+			criteriaAge,
+			criteriaApplicantCity,
+			criteriaYearOfExperience,
+			criteriaApplicantNationality,
+			criteriaExperienceLevel,
+			criteriaGender,
+			criteriaLanguage,
+			criteriaAgeGroup,
+			criteriaEducationLevel,
+			criteriaJobseekerRegistrationForm,
+			criteriaSector,
+			criteriaFunctionArea,
+			nominated_candidates,
+			visibleToJobseeker,
+			stages,
+			stage_template,
+			publishingDate,
+		} = formData;
+
 		const jobRequestLimited = formData.isJobRequestLimited;
+		const basicDetails = {
+			org_structure_units: orgStructureLevels
+				? (Object.values(orgStructureLevels).filter(value => value) as string[])
+				: [],
+			title,
+			org_structure: orgStructure,
+			recruiters: recruiters || [],
+			approvers: levelsApprovers?.length ? levelsApprovers : undefined,
+			budgeted: !!budgeted,
+			number_of_vacancies: numberOfVacancies,
+			hiring_managers: hiringManagers?.length ? hiringManagers : undefined,
+			...(jobRequestLimited && {
+				job_request_limited: {
+					from: yearMonthDay(jobRequestStartDate),
+					to: yearMonthDay(jobRequestEndDate),
+				},
+			}),
+			requisition_type,
+			applicants_names,
+		};
+		const hiddenFields = {
+			gender: !!isGenderVisible,
+			monthly_salary_range: !!isMonthlySalaryVisible,
+			marital_status: !!isMaritalStatusVisible,
+			joining_date: !!isJoiningDateVisible,
+			org_structure_units: orgStructureVisibilityLevels ? this.convertVisibilityObjectToIDArray(formData) : [],
+			sector: !!isSectorVisible,
+			expiry_date: !!isJobExpiryDateVisible,
+			driving_license: !!isDrivingLicenseVisible,
+			experience_level: !!isExperienceLevelVisible,
+			minimum_education: !!isEducationRequirementVisible,
+			job_type: !!isJobTypeVisible,
+			languages: !!isLanguagesVisible,
+			date_published: !visibilityFormStatus?.publishingDate ? true : !!publishingDate,
+		};
+		const benefits = Object.keys(benefitsFormGroup || {}).filter(key => benefitsFormGroup[key]);
 		if (basicDetailsOnly) {
 			return {
-				id: formData?.id,
-				suggested: formData?.suggested,
-				job_code: formData.job_code,
-				job_template: formData.job_template,
-				basic_details: {
-					org_structure_units: formData.orgStructureLevels
-						? (Object.values(formData.orgStructureLevels).filter(value => value) as string[])
-						: [],
-					title: formData.title,
-					org_structure: formData.orgStructure,
-					recruiters: formData.recruiters || [],
-					budgeted: !!formData.budgeted,
-					number_of_vacancies: formData.numberOfVacancies,
-					approvers: levelsApprovers?.length ? levelsApprovers : undefined,
-					hiring_managers: hiringManagers?.length ? hiringManagers : undefined,
-					...(jobRequestLimited && {
-						job_request_limited: {
-							from: yearMonthDay(formData.jobRequestStartDate),
-							to: yearMonthDay(formData.jobRequestEndDate),
-						},
-					}),
-					requisition_type: formData.requisition_type,
-					applicants_names: formData.applicants_names,
-				},
-				hidden_fields: {
-					gender: formData.isGenderVisible ? formData.isGenderVisible : false,
-					monthly_salary_range: formData.isMonthlySalaryVisible ? formData.isMonthlySalaryVisible : false,
-					marital_status: formData.isMaritalStatusVisible ? formData.isMaritalStatusVisible : false,
-					joining_date: formData.isJoiningDateVisible ? formData.isJoiningDateVisible : false,
-					org_structure_units: formData.orgStructureVisibilityLevels
-						? this.convertVisibilityObjectToIDArray(formData)
-						: [],
-					sector: !!formData.isSectorVisible,
-					expiry_date: !!formData.isJobExpiryDateVisible,
-				},
+				id,
+				suggested,
+				job_code,
+				job_template,
+				basic_details: basicDetails,
+				hidden_fields: hiddenFields,
 				translations: objectWithoutNullableDataV2(translations),
+				job_vacancy_approvers: formData.job_vacancy_approvers?.map(({ approvers }: FinalApprovers) => {
+					return {
+						admins: approvers,
+					};
+				}),
 			};
 		}
-		const benefits = Object.keys(formData.benefitsFormGroup || {}).filter(key => formData.benefitsFormGroup[key]);
-		return {
-			id: formData?.id,
-			suggested: formData?.suggested,
-			job_code: formData.job_code,
-			job_template: formData.job_template,
-			questionnaires: formData.jobQuestionsGroups ? formData.jobQuestionsGroups : undefined,
-			basic_details: {
-				org_structure_units: formData.orgStructureLevels
-					? (Object.values(formData.orgStructureLevels).filter(value => value) as string[])
-					: [],
-				title: formData.title,
-				org_structure: formData.orgStructure,
-				recruiters: formData.recruiters || [],
-				approvers: levelsApprovers?.length ? levelsApprovers : undefined,
-				budgeted: !!formData.budgeted,
-				number_of_vacancies: formData.numberOfVacancies,
-				hiring_managers: hiringManagers?.length ? hiringManagers : undefined,
-				...(jobRequestLimited && {
-					job_request_limited: {
-						from: yearMonthDay(formData.jobRequestStartDate),
-						to: yearMonthDay(formData.jobRequestEndDate),
-					},
-				}),
-				requisition_type: formData.requisition_type,
-				applicants_names: formData.applicants_names,
-			},
-			extra_details: {
-				...(isNotNullable(formData.convertToBePublicDate) && {
-					targeted_date_internal_hiring: yearMonthDay(formData.convertToBePublicDate),
-				}),
-				job_type: formData.jobType,
-				contract_period: formData.contractPeriod,
-				similar_job_titles:
-					formData?.similar_job_titles
-						?.map((title: { label: string }) => title?.label || title)
-						?.filter((label: string) => label) || [],
-				similar_majors:
-					formData?.similar_majors
-						?.map((major: { label: string }) => major?.label || major)
-						?.filter((label: string) => label) || [],
-				job_country: formData.countryOfTheJob,
-				job_city: formData.cityOfTheJob,
-				sector: formData.sector,
-				functional_area: formData.functionalArea,
-				minimum_education: formData.minimumEducation,
-				experience_level: formData.experienceLevel,
-				...(benefits.length && { benefits }),
-				start_date: yearMonthDay(formData.jobStartDate),
-				expiry_date: yearMonthDay(formData.jobExpiryDate),
-				years_of_experience_from: formData.yearsOfExperienceFrom,
-				years_of_experience_to: formData.yearsOfExperienceTo,
-				expected_monthly_salary_from: formData.expectedMonthlySalaryFrom
-					? formData.expectedMonthlySalaryFrom
-					: undefined,
-				expected_monthly_salary_to: formData.expectedMonthlySalaryTo
-					? formData.expectedMonthlySalaryTo
-					: undefined,
-				...(isNotNullable(formData.salaryCurrency) && { salary_currency: formData.salaryCurrency }),
-				internal_hiring: formData.internalHiring,
-				targeted_org_structures: formData.targetedOrgStructures,
-				job_description: formData.jobDescription,
-				job_requirements: formData.jobRequirements,
-				joining_date: formData.immediately
-					? yearMonthDay(formData.jobStartDate)
-					: yearMonthDay(formData.joiningDate),
-				immediately: !!formData.immediately,
-				salary_scale_units: formData.salaryScaleLevels
-					? Object.values(formData.salaryScaleLevels).filter(levelUnit => levelUnit)
-					: undefined,
-				...(formData.jobseeker_registration_form && {
-					jobseeker_registration_form: formData.jobseeker_registration_form,
-				}),
-				...(formData.certificates && { certifications: formData.certificates }),
-				...(formData.age_group && { age_group: formData.age_group }),
-				...(formData.contract_type && { contract_type: formData.contract_type }),
-			},
-			hidden_fields: {
-				gender: formData.isGenderVisible ? formData.isGenderVisible : false,
-				monthly_salary_range: formData.isMonthlySalaryVisible ? formData.isMonthlySalaryVisible : false,
-				marital_status: formData.isMaritalStatusVisible ? formData.isMaritalStatusVisible : false,
-				joining_date: formData.isJoiningDateVisible ? formData.isJoiningDateVisible : false,
-				org_structure_units: formData.orgStructureVisibilityLevels
-					? this.convertVisibilityObjectToIDArray(formData)
-					: [],
-				sector: !!formData.isSectorVisible,
-				expiry_date: !!formData.isJobExpiryDateVisible,
-			},
-			preferable: {
-				skills: formData.skills,
-				languages: formData.languagesKnown,
-				nationalities: formData.nationalities,
-				visa_status: formData.visaStatus,
-				driving_license: !!formData.drivingLicense,
-				country: formData.country,
-				...(formData.gender && { gender: formData.gender }),
-				...(formData.maritalStatus && { marital_status: formData.maritalStatus }),
-			},
-			selection_criteria: {
-				applicant_location: !!formData.criteriaApplicantLocation,
-				age: !!formData.criteriaAge,
-				applicant_city: !!formData.criteriaApplicantCity,
-				years_of_experience: !!formData.criteriaYearOfExperience,
-				applicant_nationality: !!formData.criteriaApplicantNationality,
-				experience_level: !!formData.criteriaExperienceLevel,
-				gender: !!formData.criteriaGender,
-				language: !!formData.criteriaLanguage,
-				age_group: formData.age_group ? !!formData.criteriaAgeGroup : false,
-				education_level: !!formData.criteriaEducationLevel,
-				jobseeker_registration_form: !!formData.criteriaJobseekerRegistrationForm,
-				sector: !!formData.criteriaSector,
-				functional_area: !!formData.criteriaFunctionArea,
-			},
-			nominated_candidates: (formData.nominated_candidates || []).map((candidate: NominatedCandidate) => {
-				return {
-					first_name: candidate.first_name,
-					last_name: candidate.last_name,
-					phone_number: candidate.phone_number,
-					email: candidate.email,
-					...(isNotNullable(candidate.cv) && { cv: candidate.cv }),
-				};
+		const extraDetails = {
+			...(isNotNullable(convertToBePublicDate) && {
+				targeted_date_internal_hiring: yearMonthDay(convertToBePublicDate),
 			}),
-
-			visible_to_jobseeker: formData.visibleToJobseeker,
-			stages_clone: formData.stages,
-			stage_template: formData.stage_template,
+			job_type: jobType,
+			contract_period: contractPeriod,
+			similar_job_titles:
+				similar_job_titles
+					?.map((jobTitle: { label: string }) => jobTitle?.label || jobTitle)
+					?.filter((label: string) => label) || [],
+			similar_majors:
+				similar_majors
+					?.map((major: { label: string }) => major?.label || major)
+					?.filter((label: string) => label) || [],
+			job_country: countryOfTheJob,
+			job_city: cityOfTheJob,
+			sector,
+			functional_area: functionalArea,
+			minimum_education: minimumEducation,
+			experience_level: experienceLevel,
+			...(benefits.length && { benefits }),
+			start_date: yearMonthDay(jobStartDate),
+			expiry_date: yearMonthDay(jobExpiryDate),
+			years_of_experience_from: yearsOfExperienceFrom || undefined,
+			years_of_experience_to: yearsOfExperienceTo || undefined,
+			expected_monthly_salary_from: expectedMonthlySalaryFrom || undefined,
+			expected_monthly_salary_to: expectedMonthlySalaryTo || undefined,
+			...(isNotNullable(salaryCurrency) && { salary_currency: salaryCurrency }),
+			internal_hiring: internalHiring,
+			targeted_org_structures: targetedOrgStructures,
+			job_description: jobDescription,
+			job_requirements: jobRequirements,
+			joining_date: immediately ? yearMonthDay(jobStartDate) : yearMonthDay(formData.joiningDate),
+			immediately: !!immediately,
+			salary_scale_units: salaryScaleLevels
+				? Object.values(salaryScaleLevels).filter(levelUnit => levelUnit)
+				: undefined,
+			...(jobseeker_registration_form && { jobseeker_registration_form }),
+			...(certificates && { certifications: certificates }),
+			...(age_group && { age_group }),
+			...(contract_type && { contract_type }),
+		};
+		const preferableFields = {
+			skills,
+			languages: languagesKnown,
+			nationalities,
+			visa_status: visaStatus,
+			driving_license: !!drivingLicense,
+			country: formData.country,
+			...(gender && { gender }),
+			...(maritalStatus && { marital_status: maritalStatus }),
+		};
+		const selectionCriteria = {
+			applicant_location: !!criteriaApplicantLocation,
+			age: !!criteriaAge,
+			applicant_city: !!criteriaApplicantCity,
+			years_of_experience: !!criteriaYearOfExperience,
+			applicant_nationality: !!criteriaApplicantNationality,
+			experience_level: !!criteriaExperienceLevel,
+			gender: !!criteriaGender,
+			language: !!criteriaLanguage,
+			age_group: age_group ? !!criteriaAgeGroup : false,
+			education_level: !!criteriaEducationLevel,
+			jobseeker_registration_form: !!criteriaJobseekerRegistrationForm,
+			sector: !!criteriaSector,
+			functional_area: !!criteriaFunctionArea,
+		};
+		const nominatedCandidates = (nominated_candidates || []).map(
+			({ first_name, last_name, phone_number, email, cv }: NominatedCandidate) => ({
+				first_name,
+				last_name,
+				phone_number,
+				email,
+				...(isNotNullable(cv) && { cv }),
+			}),
+		);
+		return {
+			id,
+			suggested,
+			job_code,
+			job_template,
+			questionnaires: jobQuestionsGroups || undefined,
+			basic_details: basicDetails,
+			extra_details: extraDetails,
+			hidden_fields: hiddenFields,
+			preferable: preferableFields,
+			selection_criteria: selectionCriteria,
+			nominated_candidates: nominatedCandidates,
+			visible_to_jobseeker: visibleToJobseeker,
+			stages_clone: stages,
+			stage_template,
 			...(!!isInviewsEnabled &&
 				selectedInviewsData && { inviews_job: this.generateInviewsJobsData(formData, selectedInviewsData) }),
 			job_extra_fields: jobExtraFields?.length ? jobExtraFields : undefined,
 			translations: objectWithoutNullableDataV2(translations),
+			job_vacancy_approvers: formData.job_vacancy_approvers?.map(({ approvers }: FinalApprovers) => {
+				return {
+					admins: approvers,
+				};
+			}),
 		} as JobPost;
 	}
 

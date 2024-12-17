@@ -375,8 +375,11 @@ export type sharedApplicant = Omit<Applicant, 'current_stage' | 'shared_status'>
 	shared_status: Omit<SharedStatus, 'stage'> & { stage: Stage };
 };
 
-export interface BulkShortlistBodyModel {
+export interface BulkBodyModel {
 	currentJobId?: string;
+	company_id?: string;
+	selected_fields?: string[];
+	selected_check_list?: string[];
 	selectedJobId?: string;
 	canApplyCandidatesToJob?: boolean;
 	selectedApplicantsIds: string[];
@@ -390,3 +393,5 @@ export enum BULK_SHORTLIST_PAGES_TYPE {
 	JOB_APPLICATIONS = 'job_applications',
 	SUGGESTED_CANDIDATES = 'suggested_candidates',
 }
+
+export type UploadCandidateCVForJobResponse = { jobseeker: string; job_application: string };
