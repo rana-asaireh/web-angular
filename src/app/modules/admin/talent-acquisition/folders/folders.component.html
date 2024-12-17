@@ -74,7 +74,7 @@
 					<ng-container
 						*ngTemplateOutlet="
 							folderDetails;
-							context: { $implicit: folder?.created_by, actionDate: folder?.created_at }
+							context: { $implicit: folder?.created_by?.full_name, actionDate: folder?.created_at }
 						"
 					>
 					</ng-container>
@@ -94,7 +94,7 @@
 						*ngTemplateOutlet="
 							folderDetails;
 							context: {
-								$implicit: folder?.updated_by || folder?.created_by,
+								$implicit: folder?.updated_by?.full_name || folder?.created_by?.full_name,
 								actionDate: folder?.updated_at
 							}
 						"
@@ -115,8 +115,8 @@
 </div>
 <ng-template #folderDetails let-actionBy let-actionDate="actionDate">
 	<div class="text-black-50">
-		<span>{{ actionBy | fullName }} </span>
-		<span>{{ (actionBy ? 'others.on' : '') | translate }} </span>
+		<span>{{ actionBy }} </span>
+		<span *ngIf="actionBy">{{ 'others.on' | translate }} </span>
 		<hyr-date *ngIf="actionDate" [date]="actionDate"></hyr-date>
 	</div>
 </ng-template>
