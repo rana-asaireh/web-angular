@@ -985,6 +985,7 @@ export const apiPaths = {
 	auditLog: {
 		getAll: `${environment.apiPath}/audit`,
 		getById: `${environment.apiPath}/audit/{id}`,
+		getModules: `${environment.apiPath}/audit/modules`,
 	},
 	careerFairEvents: {
 		getAll: `${environment.apiPath}/career-fair-events`,
