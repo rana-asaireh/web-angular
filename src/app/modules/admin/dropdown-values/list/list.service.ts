@@ -8,6 +8,9 @@ import { map } from 'rxjs/operators';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { apiPaths } from '@shared/api-paths';
 import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, DEFAULT_LIST_LIMIT } from '@shared/constants/inputs';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { dropDownsSchema } from '../dropdowns-schema';
+import { Router } from '@angular/router';
 
 @Injectable({
 	providedIn: 'root',
@@ -17,6 +20,8 @@ export class ListService {
 		private http: HttpClient,
 		private currentUserService: CurrentUserService,
 		private processFilterService: ProcessFiltersService,
+		private websiteSettingsService: WebsiteSettingsService,
+		private router: Router,
 	) {}
 
 	getList(apiPathsObject: ApiPaths, params: FilterOptions, type: string): Observable<List> {
@@ -136,5 +141,19 @@ export class ListService {
 				params: { activity_status: 'published', public_jobs: true },
 			},
 		);
+	}
+
+	validateAccessToDropdownPage({ dropdownType = '' }: { dropdownType: string }): boolean {
+		const dropdown = dropDownsSchema.job_post[dropdownType];
+		const websiteSettingDependancykey = dropdown.schemaConfig?.dependsOnWebsiteSettingKey;
+		if (
+			!dropdown ||
+			(websiteSettingDependancykey &&
+				!this.websiteSettingsService.getWebsiteSettings()?.[websiteSettingDependancykey])
+		) {
+			this.router.navigate(['/not-found']);
+			return false;
+		}
+		return true;
 	}
 }
