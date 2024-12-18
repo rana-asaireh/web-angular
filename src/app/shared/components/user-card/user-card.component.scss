@@ -19,13 +19,6 @@
 	min-width: 230px;
 	padding: 0 !important;
 }
-.user-card-container::after {
-	width: 100%;
-	height: 81px;
-	right: 0;
-	z-index: 1;
-	position: absolute;
-}
 
 ::ng-deep {
 	hyr-user-card {
