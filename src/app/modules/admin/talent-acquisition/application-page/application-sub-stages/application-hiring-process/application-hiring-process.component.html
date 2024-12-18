@@ -155,14 +155,7 @@
 							(clicked)="shareWithApprovers()"
 							label="talent_acquisition.share_with_approvers"
 							[disabled]="isLoading"
-							*ngIf="
-								canShareInterview &&
-								isCurrentUseAJobPostRecruiter() &&
-								editableMode &&
-								!activeInterview?.shared_with_approvers &&
-								activeInterview?.evaluation?.length &&
-								canDoActionOnJobApplication
-							"
+							*ngIf="canShareWithApprovers"
 							size="btn-lg"
 						>
 						</hyr-button>
