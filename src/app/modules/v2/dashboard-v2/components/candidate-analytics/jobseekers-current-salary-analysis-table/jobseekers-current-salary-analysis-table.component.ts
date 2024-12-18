@@ -16,7 +16,7 @@ export class JobseekersCurrentSalaryAnalysisTableComponent {
 		'count',
 		'from_median',
 	];
-	// this is dummy data, should be removed after integration
+	//TODO: this is dummy data, should be removed after integration
 	data: {
 		job_title: string;
 		min_salary: string;

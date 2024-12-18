@@ -6,9 +6,10 @@ import { Component, Input } from '@angular/core';
 	styleUrls: ['./applicants-funnel-item.component.scss'],
 })
 export class ApplicantsFunnelItemComponent {
+	//TODO: add type
 	@Input() jobPost: any;
 	isCollapsed = true;
-	// this is dummy data, should be removed after integration
+	//TODO: this is dummy data, should be removed after integration
 	data = {
 		buckets: [
 			{

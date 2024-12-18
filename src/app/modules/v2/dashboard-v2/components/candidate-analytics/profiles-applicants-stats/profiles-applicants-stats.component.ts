@@ -6,7 +6,7 @@ import { Component } from '@angular/core';
 	styleUrls: ['./profiles-applicants-stats.component.scss'],
 })
 export class ProfilesApplicantsStatsComponent {
-	// this is dummy data, should be removed after integration
+	//TODO: this is dummy data, should be removed after integration
 	jobDetails = [
 		{
 			description: 'dashboard.total_no_of_profiles',
@@ -33,7 +33,7 @@ export class ProfilesApplicantsStatsComponent {
 			total: 4,
 			icon: 'ri-briefcase-line text-secondary',
 		},
-		//TODO replace with internal database settings
+		//TODO: replace with internal database settings
 		...(true
 			? [
 					{

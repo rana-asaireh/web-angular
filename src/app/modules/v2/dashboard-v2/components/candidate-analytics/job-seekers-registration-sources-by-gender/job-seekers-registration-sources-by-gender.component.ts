@@ -6,7 +6,7 @@ import { Component } from '@angular/core';
 	styleUrls: ['./job-seekers-registration-sources-by-gender.component.scss'],
 })
 export class JobSeekersRegistrationSourcesByGenderComponent {
-	// this is dummy data, should be removed after integration
+	//TODO: this is dummy data, should be removed after integration
 	data: any = {
 		male: {
 			translations: {
