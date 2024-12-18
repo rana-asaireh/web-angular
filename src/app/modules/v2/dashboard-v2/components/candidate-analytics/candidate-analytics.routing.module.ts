@@ -1,11 +1,11 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
-import { CandidateAnalyticsComponent } from './candidate-analytics/candidate-analytics.component';
+import { CandidateAnalyticsWrapperComponent } from './candidate-analytics-wrapper/candidate-analytics-wrapper.component';
 
 const routes: Routes = [
 	{
 		path: '',
-		component: CandidateAnalyticsComponent,
+		component: CandidateAnalyticsWrapperComponent,
 	},
 ];
 

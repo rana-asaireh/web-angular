@@ -1,5 +1,5 @@
 import { NgModule } from '@angular/core';
-import { CandidateAnalyticsComponent } from './candidate-analytics/candidate-analytics.component';
+import { CandidateAnalyticsWrapperComponent } from './candidate-analytics-wrapper/candidate-analytics-wrapper.component';
 import { AnalyticsModule } from '@shared/components/analytics/analytics.module';
 import { SharedModule } from '@shared/shared.module';
 import { CommonModule } from '@angular/common';
@@ -20,7 +20,7 @@ import { DonutChartComponent } from '../shared-analytics/donut-chart/donut-chart
 
 @NgModule({
 	declarations: [
-		CandidateAnalyticsComponent,
+		CandidateAnalyticsWrapperComponent,
 		JobseekersCurrentSalaryAnalysisTableComponent,
 		RecentRegistrationsComponent,
 		JobSeekersExperienceYearsEducationBackgroundComponent,

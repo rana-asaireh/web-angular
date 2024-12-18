@@ -50,7 +50,7 @@ export class ApplicantsFunnelComponent {
 		},
 	];
 	formGroup: FormGroup = new FormGroup({});
-	year: DynamicInput = {
+	applicantsFunnelYearInput: DynamicInput = {
 		key: 'year',
 		placeholder: 'others.all',
 		label: '',

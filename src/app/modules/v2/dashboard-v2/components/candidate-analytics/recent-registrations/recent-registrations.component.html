@@ -9,8 +9,8 @@
 	</ng-template>
 	<ng-template #itemTemplate>
 		<div class="d-flex flex-wrap row-gap-2 no-gutters pt-3 flex-grow-all-children recent-registrations-container">
-			<div class="col-12 col-md-6 d-flex px-3 border-bottom pb-3" *ngFor="let user of users">
-				<img [src]="user.profileImage" alt="{{ user.name }}" class="profile-image rounded-circle" />
+			<div class="d-flex col-12 col-md-6 px-3 pb-3 border-bottom" *ngFor="let user of users">
+				<img [src]="user.profileImage" [alt]="user.name" class="profile-image rounded-circle" />
 				<div class="d-flex flex-column ml-2">
 					<span class="heading-color font-weight-bold">{{ user.name }}</span>
 					<span class="text-color">{{ user.jobTitle }}</span>

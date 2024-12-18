@@ -21,20 +21,4 @@ export class JobSeekersExperienceYearsEducationBackgroundComponent {
 			},
 		],
 	};
-
-	barChartOptions = {
-		responsive: true,
-		indexAxis: 'y',
-		scales: {
-			x: {
-				beginAtZero: true,
-			},
-		},
-		plugins: {
-			legend: {
-				display: true,
-				position: 'top',
-			},
-		},
-	};
 }

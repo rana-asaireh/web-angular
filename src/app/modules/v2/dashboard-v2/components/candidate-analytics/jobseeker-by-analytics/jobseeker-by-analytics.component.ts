@@ -10,8 +10,8 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 })
 export class JobseekerByAnalyticsComponent {
 	formGroup: FormGroup = new FormGroup({});
-	country: DynamicInput = {
-		key: 'year',
+	jobSeekerByCountryInput: DynamicInput = {
+		key: 'country',
 		placeholder: 'dashboard.country',
 		label: '',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
@@ -24,8 +24,8 @@ export class JobseekerByAnalyticsComponent {
 			isSearchable: false,
 		},
 	};
-	city: DynamicInput = {
-		key: 'year',
+	jobSeekerByCityInput: DynamicInput = {
+		key: 'city',
 		placeholder: 'dashboard.city',
 		label: '',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
@@ -38,7 +38,7 @@ export class JobseekerByAnalyticsComponent {
 			isSearchable: false,
 		},
 	};
-	year: DynamicInput = {
+	jobSeekerByYearInput: DynamicInput = {
 		key: 'year',
 		placeholder: 'dashboard.year',
 		label: '',

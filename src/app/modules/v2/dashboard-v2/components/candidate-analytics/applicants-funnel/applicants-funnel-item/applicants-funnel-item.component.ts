@@ -9,6 +9,20 @@ export class ApplicantsFunnelItemComponent {
 	//TODO: add type
 	@Input() jobPost: any;
 	isCollapsed = true;
+	totalViews = {
+		count: 2,
+		description: 'dashboard.total_views',
+		rounded: true,
+		background: 'bg-primary-5',
+		padding: 'p-2',
+	};
+	totalApplications = {
+		count: 2,
+		description: 'dashboard.total_applications',
+		rounded: true,
+		background: 'bg-primary-5',
+		padding: 'p-2',
+	};
 	//TODO: this is dummy data, should be removed after integration
 	data = {
 		buckets: [

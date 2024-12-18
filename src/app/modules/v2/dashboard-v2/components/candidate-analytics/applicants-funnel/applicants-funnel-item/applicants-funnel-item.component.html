@@ -1,6 +1,6 @@
-<div class="w-100 px-3 border-bottom py-3 cursor-pointer" (click)="collapse.toggle()">
-	<div class="d-flex flex-column flex-xl-row justify-content-between">
-		<div class="d-flex justify-content-between flex-wrap flex-grow-1 row-gap-1 pr-1 mx-n1 no-gutters">
+<div class="w-100 p-3 border-bottom cursor-pointer">
+	<a class="d-flex flex-column flex-xl-row justify-content-between" (click)="collapse.toggle()">
+		<div class="d-flex justify-content-between flex-wrap flex-grow-1 row-gap-1 pr-1 mx-n1">
 			<div class="d-flex flex-column justify-content-around col-12 col-xl-6 px-1">
 				<span class="heading-color font-weight-bold">{{ jobPost.jobTitle }}</span>
 				<span class="text-color">{{ jobPost.location }}</span>
@@ -10,33 +10,13 @@
 					<span class="text-color ml-1">(24 {{ 'dashboard.days_ago' | translate }})</span>
 				</span>
 			</div>
-			<hyr-analytics-info-card
-				class="col-12 col-xl-3 px-1"
-				[info]="{
-					count: 2,
-					description: 'dashboard.total_views',
-					rounded: true,
-					background: 'bg-primary-5',
-					padding: 'p-2'
-				}"
-			>
-			</hyr-analytics-info-card>
-			<hyr-analytics-info-card
-				class="col-12 col-xl-3 px-1"
-				[info]="{
-					count: 2,
-					description: 'dashboard.total_applications',
-					rounded: true,
-					background: 'bg-primary-5',
-					padding: 'p-2'
-				}"
-			>
-			</hyr-analytics-info-card>
+			<hyr-analytics-info-card class="col-12 col-xl-3 px-1" [info]="totalViews"> </hyr-analytics-info-card>
+			<hyr-analytics-info-card class="col-12 col-xl-3 px-1" [info]="totalApplications"> </hyr-analytics-info-card>
 		</div>
 		<div class="d-flex justify-content-center align-items-center">
 			<i class="fs-26" [ngClass]="[isCollapsed ? 'ri-arrow-down-s-line' : 'ri-arrow-up-s-line']"> </i>
 		</div>
-	</div>
+	</a>
 	<div #collapse="ngbCollapse" [(ngbCollapse)]="isCollapsed" class="w-100">
 		<div class="pt-3 mt-3 border-top">
 			<hyr-analysis-bars

@@ -1,16 +1,25 @@
-import { Component, Input } from '@angular/core';
-import { ChartData } from '@shared/models/chart-model';
+import { Component, Input, OnInit } from '@angular/core';
+import { ChartData, ChartOptions } from 'chart.js';
+import { BarChartService } from './bar-chart.service';
 
 @Component({
 	selector: 'hyr-bar-chart',
 	templateUrl: './bar-chart.component.html',
 	styleUrls: ['./bar-chart.component.scss'],
 })
-export class BarChartComponent {
+export class BarChartComponent implements OnInit {
 	@Input() chartDataset: ChartData = { labels: [], datasets: [] };
-	@Input() barChartOptions = {
+	@Input() isHorizontal = false;
+	barChartLegend = true;
+	barChartOptions: ChartOptions = {
 		responsive: false,
 	};
-	barChartLegend = true;
-	barChartPlugins = [];
+
+	constructor(private barChartService: BarChartService) {}
+
+	ngOnInit(): void {
+		if (this.isHorizontal) {
+			this.barChartOptions = this.barChartService.getHorizontalBarChartOptions();
+		}
+	}
 }

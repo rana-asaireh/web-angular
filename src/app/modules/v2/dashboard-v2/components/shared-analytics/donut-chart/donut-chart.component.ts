@@ -1,5 +1,5 @@
 import { Component, Input } from '@angular/core';
-import { ChartData } from '@shared/models/chart-model';
+import { ChartDataset } from 'chart.js';
 
 @Component({
 	selector: 'hyr-donut-chart',
@@ -7,7 +7,7 @@ import { ChartData } from '@shared/models/chart-model';
 	styleUrls: ['./donut-chart.component.scss'],
 })
 export class DonutChartComponent {
-	@Input() donutChartData: ChartData[] = [];
+	@Input() donutChartData: ChartDataset[] = [];
 	@Input() label = '';
 	totalValue = 0;
 	//TODO: this is dummy data, should be removed after integration

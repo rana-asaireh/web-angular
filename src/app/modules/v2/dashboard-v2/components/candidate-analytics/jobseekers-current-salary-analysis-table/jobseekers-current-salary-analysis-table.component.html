@@ -23,36 +23,23 @@
 				</tr>
 				<tbody>
 					<tr *ngFor="let item of data" class="table-row">
-						<td
-							class="text-color fs-16 table-truncate-cell-lg font-weight-bold"
-							[title]="item.job_title || ''"
-						>
-							{{ item.job_title }}
-						</td>
-						<td class="text-color fs-16 table-truncate-cell-lg" [title]="item.min_salary || ''">
-							{{ item.min_salary }}
-						</td>
-						<td class="text-color fs-16 table-truncate-cell-lg" [title]="item.max_salary || ''">
-							{{ item.max_salary }}
-						</td>
-						<td class="text-color fs-16 table-truncate-cell-lg" [title]="item.avg_salary || ''">
-							{{ item.avg_salary }}
-						</td>
-						<td class="text-color fs-16 table-truncate-cell-lg" [title]="item.avg_expected_salary || ''">
-							{{ item.avg_expected_salary }}
-						</td>
-						<td class="text-color fs-16 table-truncate-cell-lg" [title]="item.experience_level || ''">
-							{{ item.experience_level }}
-						</td>
-						<td class="text-color fs-16 table-truncate-cell-lg" [title]="item.count || ''">
-							{{ item.count }}
-						</td>
-						<td class="text-color fs-16 table-truncate-cell-lg" [title]="item.from_median || ''">
-							<span [ngClass]="true ? 'text-success font-weight-bold' : 'text-danger'">
-								{{ item.from_median }}
-								<i [ngClass]="[true ? 'ri-arrow-right-up-fill' : 'ri-arrow-right-down-fill']"> </i>
-							</span>
-						</td>
+						<ng-container *ngFor="let header of headers">
+							<td
+								*ngIf="'from_median'"
+								class="text-color fs-16 table-truncate-cell-lg font-weight-bold"
+								[title]="item[header] || ''"
+							>
+								<span *ngIf="header !== 'from_median'">{{ item[header] }}</span>
+								<!-- TODO: replace true when integrate -->
+								<span
+									*ngIf="header === 'from_median'"
+									[ngClass]="true ? 'text-success font-weight-bold' : 'text-danger'"
+								>
+									{{ item.from_median }}
+									<i [ngClass]="[true ? 'ri-arrow-right-up-fill' : 'ri-arrow-right-down-fill']"> </i>
+								</span>
+							</td>
+						</ng-container>
 					</tr>
 				</tbody>
 			</table>
