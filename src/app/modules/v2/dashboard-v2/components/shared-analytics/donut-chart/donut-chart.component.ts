@@ -10,6 +10,7 @@ export class DonutChartComponent {
 	@Input() donutChartData: ChartData[] = [];
 	@Input() label = '';
 	totalValue = 0;
+	// this is dummy data, should be removed after integration
 	doughnutChartDatasets = [{ data: [50, 50, 50, 50], backgroundColor: ['#075169', '#075169', '#075161'] }];
 	doughnutChartOptions = {
 		responsive: false,

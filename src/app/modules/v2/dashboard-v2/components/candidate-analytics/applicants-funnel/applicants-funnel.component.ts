@@ -9,6 +9,8 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 	styleUrls: ['./applicants-funnel.component.scss'],
 })
 export class ApplicantsFunnelComponent {
+	// this is dummy data, should be removed after integration
+
 	jobPosts = [
 		{
 			jobTitle: 'Social Media Specialist',

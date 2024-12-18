@@ -8,6 +8,7 @@ import { Component, Input } from '@angular/core';
 export class ApplicantsFunnelItemComponent {
 	@Input() jobPost: any;
 	isCollapsed = true;
+	// this is dummy data, should be removed after integration
 	data = {
 		buckets: [
 			{

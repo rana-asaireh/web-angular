@@ -52,6 +52,7 @@ export class JobseekerByAnalyticsComponent {
 			isSearchable: false,
 		},
 	};
+	// this is dummy data, should be removed after integration
 	data = [
 		{
 			closed_vacancies: 16,

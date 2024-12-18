@@ -298,14 +298,14 @@
         "from_median": "From Median",
         "jobseekers_current_salary_analysis": "Jobseekers Current Salary Analysis",
         "recent_registrations": "Recent Registrations",
-        "job_seekers_experience_years_education_background_hint": "Job Seekers Experience Years & Education Background",
+        "job_seekers_experience_years_education_background_hint": "Jobseekers Experience Years & Education Background",
         "applicants_funnel": "Applicants Funnel",
         "total_views": "Total Views",
         "total_applications": "Total Applications",
         "posted_on": "Posted on",
         "jobseeker_by": "JobSeeker By",
-        "job_seekers_registration_sources": "Job Seekers Registration Sources",
-        "job_seekers_registration_sources_by_gender": "Job Seekers Registration Sources By Gender",
+        "job_seekers_registration_sources": "Jobseekers Registration Sources",
+        "job_seekers_registration_sources_by_gender": "Jobseekers Registration Sources By Gender",
         "days_ago": "Days Ago"
     }
 }

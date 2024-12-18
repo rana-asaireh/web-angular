@@ -6,6 +6,7 @@ import { Component } from '@angular/core';
 	styleUrls: ['./profiles-applicants-stats.component.scss'],
 })
 export class ProfilesApplicantsStatsComponent {
+	// this is dummy data, should be removed after integration
 	jobDetails = [
 		{
 			description: 'dashboard.total_no_of_profiles',
@@ -28,9 +29,19 @@ export class ProfilesApplicantsStatsComponent {
 			icon: 'ri-user-forbid-fill text-secondary',
 		},
 		{
-			description: 'dashboard.no_of_internal_databas_profiles',
+			description: 'dashboard.total_no_of_applications',
 			total: 4,
-			icon: 'ri-user-received-fill text-secondary',
+			icon: 'ri-briefcase-line text-secondary',
 		},
+		//TODO replace with internal database settings
+		...(true
+			? [
+					{
+						description: 'dashboard.no_of_internal_databas_profiles',
+						total: 6,
+						icon: 'ri-user-received-fill text-secondary',
+					},
+			  ]
+			: []),
 	];
 }
