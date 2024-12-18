@@ -101,8 +101,8 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 				!this.profileData[field.key] &&
 				jobseeker_sector
 			) {
-				const jobSectorId = jobseeker_sector?._id;
-				field.value = field.answer = jobSectorId;
+				const jobSeekerSectorId = jobseeker_sector?._id;
+				field.value = field.answer = jobSeekerSectorId;
 			}
 			// if no value for field and there is default value for nationality then init the field with the default
 			else if (
@@ -111,8 +111,8 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 				!this.profileData[field.key] &&
 				jobseeker_nationality
 			) {
-				const jobNationalityId = jobseeker_nationality?._id;
-				field.value = field.answer = jobNationalityId;
+				const jobSeekerNationalityId = jobseeker_nationality?._id;
+				field.value = field.answer = jobSeekerNationalityId;
 			}
 			// if no value for field and there is default value for country then init the field with the default
 			else if (
@@ -121,8 +121,8 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 				!this.profileData[field.key] &&
 				jobseeker_country_of_residence
 			) {
-				const jobCountryOfResidenceId = jobseeker_country_of_residence?._id;
-				field.value = field.answer = jobCountryOfResidenceId;
+				const jobSeekerCountryOfResidenceId = jobseeker_country_of_residence?._id;
+				field.value = field.answer = jobSeekerCountryOfResidenceId;
 			} else {
 				const generateCastFieldValue = this.generateCastFieldValue(this.profileData[field.key], field);
 				field.value = field.answer = generateCastFieldValue;
