@@ -9,5 +9,6 @@ import { CandidateAnalyticsService } from '@v2/dashboard-v2/components/candidate
 export class JobSeekersRegistrationSourcesByGenderComponent {
 	constructor(private candidateAnalyticsService: CandidateAnalyticsService) {}
 	totalGenderCounts = this.candidateAnalyticsService.getRegistrationSourcesByGenderTotal();
+	//TODO:: Add type.
 	data: any = this.candidateAnalyticsService.getRegistrationSourcesByGender();
 }
