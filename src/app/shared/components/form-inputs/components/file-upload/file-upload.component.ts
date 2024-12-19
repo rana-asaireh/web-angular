@@ -221,6 +221,7 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit, On
 	uploadFail(): void {
 		this.uploadFailed.emit();
 		this.input?.config?.uploadFailed?.();
+		this.removeFiles();
 	}
 
 	validationFailed(validationError: ValidationError): void {
