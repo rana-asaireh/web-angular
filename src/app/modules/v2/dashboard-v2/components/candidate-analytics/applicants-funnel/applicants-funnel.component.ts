@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { CandidateAnalyticsService } from '@v2/dashboard-v2/components/candidate-analytics/candidate-analytics.service';
 
 @Component({
 	selector: 'hyr-applicants-funnel',
@@ -9,46 +10,9 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 	styleUrls: ['./applicants-funnel.component.scss'],
 })
 export class ApplicantsFunnelComponent {
-	//TODO: this is dummy data, should be removed after integration
+	constructor(private candidateAnalyticsService: CandidateAnalyticsService) {}
 
-	jobPosts = [
-		{
-			jobTitle: 'Social Media Specialist',
-			company: 'SMARTZIN',
-			location: 'Dubai, United Arab Emirates',
-			postedDate: '16 February, 2022',
-			daysAgo: 24,
-			totalViews: 647,
-			totalApplications: 798,
-		},
-		{
-			jobTitle: 'Content Creator',
-			company: 'SMARTZIN',
-			location: 'Dubai, United Arab Emirates',
-			postedDate: '16 February, 2022',
-			daysAgo: 24,
-			totalViews: 426,
-			totalApplications: 130,
-		},
-		{
-			jobTitle: 'QA Engineer',
-			company: 'SMARTZIN',
-			location: 'Dubai, United Arab Emirates',
-			postedDate: '16 February, 2022',
-			daysAgo: 24,
-			totalViews: 423,
-			totalApplications: 154,
-		},
-		{
-			jobTitle: 'UI Designer',
-			company: 'SMARTZIN',
-			location: 'Dubai, United Arab Emirates',
-			postedDate: '16 February, 2022',
-			daysAgo: 24,
-			totalViews: 561,
-			totalApplications: 994,
-		},
-	];
+	jobPosts = this.candidateAnalyticsService.getApplicantsFunnelJobPosts();
 	formGroup: FormGroup = new FormGroup({});
 	applicantsFunnelYearInput: DynamicInput = {
 		key: 'year',
