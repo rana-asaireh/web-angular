@@ -470,13 +470,17 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 					console.log('here');
 
 					return (
-						(this.lastAction.response?.status !== CHECKLIST_STATUS_CODE.ACCEPTED &&
-							this.lastAction.response?.status !== CHECKLIST_STATUS_CODE.CONFIRMED &&
+						this.lastAction.response?.status !== CHECKLIST_STATUS_CODE.ACCEPTED &&
+						((this.lastAction.response?.status !== CHECKLIST_STATUS_CODE.CONFIRMED &&
 							this.lastAction.created_by._id?._id === this.currentUserObject?._id) ||
-						(this.lastAction.response?.status === CHECKLIST_STATUS_CODE.REJECTED && userInCharge) ||
-						(this.item.input_definition?.type === DYNAMIC_DOCUMENT &&
-							(!this.lastAction?.file || !!(this.lastAction.file && this.isCurrentUserIncharge()))) ||
-						this.lastAction.created_by._id?._id === this.currentUserObject?._id
+							(this.lastAction.response?.status === CHECKLIST_STATUS_CODE.REJECTED && userInCharge) ||
+							(this.item.input_definition?.type === DYNAMIC_DOCUMENT &&
+								(!this.lastAction?.file ||
+									!!(
+										this.lastAction.file &&
+										(this.isCurrentUserIncharge() ||
+											this.lastAction.created_by._id?._id === this.currentUserObject?._id)
+									))))
 					);
 				} else {
 					return (
@@ -484,8 +488,8 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 							this.lastAction.created_by._id?._id === this.currentUserObject?._id) ||
 						(this.lastAction.response?.status === CHECKLIST_STATUS_CODE.REJECTED && userInCharge) ||
 						(this.item.input_definition?.type === DYNAMIC_DOCUMENT &&
-							(!this.lastAction?.file || !!(this.lastAction.file && this.isCurrentUserIncharge()))) ||
-						this.lastAction.created_by._id?._id === this.currentUserObject?._id
+							(!this.lastAction?.file || !!(this.lastAction.file && this.isCurrentUserIncharge())) &&
+							this.lastAction.created_by._id?._id === this.currentUserObject?._id)
 					);
 				}
 			} else {
@@ -499,8 +503,9 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	}
 
 	// return true if the current user role is listed in the "incharge" roles
-	isCurrentUserIncharge(): boolean {
+	isCurrentUserIncharge(data?: { isCompletedHisAction?: boolean }): boolean {
 		const allowedUsers: string[] = [];
+		const currentUserId = this.currentUserObject?._id;
 		// check if recruiter
 		if (this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key)) {
 			allowedUsers.push(IN_CHARGE.RECRUITER);
@@ -518,7 +523,15 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		if (this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key)) {
 			allowedUsers.push(IN_CHARGE.HIRING_MANAGER);
 		}
-
+		if (data?.isCompletedHisAction) {
+			return this.item.incharge_levels
+				.filter(level => level.status === 'COMPLETED')
+				.some(
+					level =>
+						level.incharge.some(inchargeUser => level.incharge.includes(inchargeUser)) ||
+						level.incharge_officers.some(inchargeOfficer => inchargeOfficer._id === currentUserId),
+				);
+		}
 		return !!this.item.incharge.some((incharge: string) => allowedUsers.includes(incharge));
 	}
 
@@ -554,7 +567,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		// If user incharge or superadmin return true
 		if (
 			this.isOfficerAndInCharge ||
-			this.isCurrentUserIncharge() ||
+			this.isCurrentUserIncharge({ isCompletedHisAction: true }) ||
 			this.isCurrentUserCanConfirm() ||
 			this.isSuperAdmin ||
 			this.isSiteEmployer ||

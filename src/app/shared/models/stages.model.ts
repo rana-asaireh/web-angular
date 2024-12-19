@@ -139,6 +139,7 @@ export interface InchargeLevels {
 	order: number;
 	incharge: string[];
 	incharge_officers: User[];
+	status?: string;
 }
 
 export interface ActionCategory {
