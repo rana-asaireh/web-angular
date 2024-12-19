@@ -106,9 +106,9 @@ export class SmsEditorFormComponent implements OnInit, OnChanges {
 	}
 
 	changeLanguage(language: string): void {
+		this.saveSmsFormDataToTemplateData();
 		this.selectedLanguage = language?.toUpperCase();
 		this.selectedLanguageChange.emit(this.selectedLanguage);
-		this.saveSmsFormDataToTemplateData();
 		this.fillFormData();
 	}
 
