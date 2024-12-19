@@ -42,7 +42,7 @@ export class ReasonForRejectionComponent implements OnInit {
 			rows: 7,
 		},
 	});
-	hasPendingJobsSelected = true;
+	isTherePendingJobs = true;
 	isLoading = false;
 
 	ngOnInit(): void {
@@ -70,7 +70,7 @@ export class ReasonForRejectionComponent implements OnInit {
 			.subscribe(
 				responses => {
 					this.jobPostList = responses;
-					this.hasPendingJobsSelected = this.jobPostList.length > 0;
+					this.isTherePendingJobs = this.jobPostList.length > 0;
 					this.isLoading = false;
 				},
 				() => {
