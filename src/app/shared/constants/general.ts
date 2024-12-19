@@ -45,9 +45,9 @@ export const DAYS_OF_WEEK = [
 ];
 export const SALARY_BENEFITS_TYPES = {
 	FREE_TEXT: 'free_text',
-	PERCENTAGE: 'percentage',
 	AMOUNT: 'amount',
 	COMBINED: 'combined',
+	PERCENTAGE: 'percentage',
 };
 
 export const SALARY_BENEFITS_VALUES = {

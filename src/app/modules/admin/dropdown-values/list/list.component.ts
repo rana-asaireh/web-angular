@@ -48,6 +48,7 @@ export class ListComponent implements OnInit, OnChanges {
 	@Input() extraFields?: DynamicInput[];
 	@Input() loadItem = false;
 	@Input() isIconCard = false;
+	@Input() dropdownType = '';
 	@Output() itemActionClicked = new EventEmitter<any>();
 	docsCopy: Item[] = [];
 	dndEffectAllowed: EffectAllowed = 'move';
@@ -107,7 +108,10 @@ export class ListComponent implements OnInit, OnChanges {
 
 	prepareSubscriptionParams(): void {
 		combineLatest([this.activatedRoute.params, this.activatedRoute.queryParamMap]).subscribe(
-			([{ dropdownType = '' }, params]) => {
+			//dropdownType from dynamic param, or from component input as in Hospital,
+			//since hospital is not being send via path: ':dropdownType'
+			// as it is has it is own route
+			([{ dropdownType = this.dropdownType || '' }, params]) => {
 				if (dropdownType) {
 					this.list = null;
 					this.startWith = '';
@@ -159,13 +163,12 @@ export class ListComponent implements OnInit, OnChanges {
 			},
 			headerTitle = '',
 			rolePrefix = '',
-			isDragAndDrop = false,
 			showLettersFilter = false,
 			defaultModal = true,
 			extraFields = [],
 			loadItem = false,
-			isIconCard = false,
 		} = dropdownConfig;
+		const { isDragAndDrop = false, isIconCard = false } = dropdownConfig?.schemaConfig || {};
 		this.apiPathsObject = apiPathsObject;
 		this.headerTitle = headerTitle;
 		this.rolePrefix = rolePrefix;

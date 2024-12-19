@@ -9,7 +9,7 @@
 				<hyr-analytics-info-card
 					class="rounded-lg"
 					[info]="{
-                        count: item?.percentage,	
+                        count: item?.percentage,
                         countTextColor: item.order === STAGE_ORDER.UNSUCCESSFUL ? 'text-danger' : '',
                         description: item?.translations?.[currentLang]?.name,
                         postfix: '%',
@@ -22,11 +22,11 @@
 		</div>
 	</ng-template>
 </hyr-scrollable-container-wrapper>
-<div class="d-flex justify-content-center py-4">
-	<hyr-no-results-found
-		[withMinVH100]="false"
-		[withPadding]="true"
-		[noResultsFound]="!data?.length"
-		*ngIf="!data?.length"
-	></hyr-no-results-found>
-</div>
+<hyr-no-results-found
+	*ngIf="!data?.length"
+	[withMinVH100]="false"
+	[withPadding]="true"
+	[noResultsFound]="true"
+	[iconWithBackground]="false"
+	[withH100]="true"
+></hyr-no-results-found>

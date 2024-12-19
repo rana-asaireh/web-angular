@@ -28,7 +28,8 @@
 </hyr-scrollable-container-wrapper>
 <hyr-no-results-found
 	*ngIf="allObjectPropertiesAreNull(items?.[0])"
-	[noResultsFound]="allObjectPropertiesAreNull(items?.[0])"
+	[noResultsFound]="true"
 	[withPadding]="true"
 	[withMinVH100]="false"
+	[iconWithBackground]="false"
 ></hyr-no-results-found>

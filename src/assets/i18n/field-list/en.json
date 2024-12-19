@@ -347,6 +347,8 @@
         "cover_picture":"Cover Picture",
         "offer_benefits_exported": "Exported offer Benefits",
         "country_of_issue": "Country Of Issue",
+        "module": "Module",
+        "action_type": "Action Type",
         "budget_vacancy_approval": "Budget Vacancy Approval"
     }
 }

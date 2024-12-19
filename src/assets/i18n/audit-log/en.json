@@ -20,6 +20,22 @@
         "CREATE": "Create",
         "DELETE": "Delete",
         "RESTORE": "Restore",
-        "data_will_be_saved_for_one_year": "This data will be saved for one year only"
+        "EXPORT": "Export",
+        "data_will_be_saved_for_one_year": "This data will be saved for one year only",
+        "job_post_dashboard_report": "Job Post Dashboard Report",
+        "applications_by_stage": "Applications by Stage",
+        "job_post_details": "Job Post Details",
+        "rejected_job_offer_dashboard": "Rejected offers",
+        "accepted_job_offer_dashboard": "Accepted offers",
+        "job_post_report": "Job Post Report",
+        "process_log_report": "Process Logs Report",
+        "job_applications_report": "Job Applications Report",
+        "shared_profiles_report": "Shared Profiles Report",
+        "job_offers_report": "Job Offers Report",
+        "interviews_report": "Interviews Report",
+        "users_report": "Users Report",
+        "jobseekers_report": "Jobseekers Report",
+        "jobseeker_profile": "Jobseeker Profile",
+        "job_post_last_stage_details": "Last Stage Details"
     }
 }

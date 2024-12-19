@@ -19,6 +19,7 @@ import { MyJobsV2Component } from './my-jobs-v2/my-jobs-v2.component';
 import { JobSeekerModule } from '../../job-seeker/job-seeker.module';
 import { JobsSharedOffersV2Module } from './jobs-shared-offers/jobs-shared-offers-v2.module';
 import { AiCvParsingModule } from '@v2/ai-cv-parsing/ai-cv-parsing.module';
+import { JobSubmitV2Module } from '@v2/jobs-v2/job-submit-v2/job-submit-v2.module';
 
 @NgModule({
 	declarations: [JobsRoutingListComponent, StagesV2Component, AllJobsV2Component, MyJobsV2Component],
@@ -41,6 +42,7 @@ import { AiCvParsingModule } from '@v2/ai-cv-parsing/ai-cv-parsing.module';
 		NgbTooltipModule,
 		NgbCollapseModule,
 		AiCvParsingModule,
+		JobSubmitV2Module,
 	],
 	exports: [AllJobsV2Component],
 })

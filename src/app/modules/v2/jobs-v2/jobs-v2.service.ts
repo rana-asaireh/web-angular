@@ -109,4 +109,8 @@ export class JobsV2Service {
 		modalReference.componentInstance.websiteSettings = websiteSettings;
 		return modalReference;
 	}
+
+	hasJobOfferExportToExcelPermission(): boolean {
+		return this.currentUserService.hasPermission(ADMIN_ROLES.JOB_OFFER_EXPORT_TO_EXCEL);
+	}
 }

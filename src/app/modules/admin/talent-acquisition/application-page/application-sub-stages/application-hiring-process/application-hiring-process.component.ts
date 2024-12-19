@@ -159,6 +159,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	isLoadingActiveInterview = false;
 	isCanShowAddSurveysButton = false;
 	interviewAdditionalInputs: DynamicInput[] = [];
+	canShareWithApprovers = false;
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -404,6 +405,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 						this.interviewsHistory = interviewsHistory;
 						if (interviewsHistory?.[0]?.active) {
 							this.activeInterview = interviewsHistory[0];
+							this.canShareWithApprovers = this.validateCanShareWithApprovers();
 							if (
 								!this.websiteSettings.interview_evaluation_approval_enabled ||
 								!this.activeInterview?.approvers?.length
@@ -1357,5 +1359,17 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 			centered: true,
 		});
 		modal.componentInstance.interviewers = interviewers;
+	}
+
+	validateCanShareWithApprovers(): boolean {
+		return !!(
+			this.canShareInterview &&
+			this.isCurrentUseAJobPostRecruiter() &&
+			this.editableMode &&
+			this.isInterviewActionVisible &&
+			this.activeInterview &&
+			!this.activeInterview?.shared_with_approvers &&
+			this.canDoActionOnJobApplication
+		);
 	}
 }

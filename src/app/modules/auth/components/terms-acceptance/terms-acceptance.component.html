@@ -1,0 +1,25 @@
+<hyr-dynamic-input-painter
+	[inputData]="agreeOfPrivacyPolicyCheckbox"
+	[formGroup]="form"
+	(checkboxUpdated)="checkAcceptTermsValue($event)"
+></hyr-dynamic-input-painter>
+
+<ng-template #CheckboxLabelTemplate>
+	<span class="cursor-default">
+		{{ 'signup.i_agree_to_the' | translate }}
+		<a target="blank" class="mr-1" routerLink="/privacy">{{ 'login.privacy_policy' | translate }}</a>
+		{{ 'login.and' | translate }}
+		<a target="blank" routerLink="/terms-and-conditions">
+			{{ 'terms_and_conditions.terms_and_conditions' | translate }} </a
+		>.
+		<hyr-required-field-indicator></hyr-required-field-indicator>
+	</span>
+</ng-template>
+
+<div class="d-flex justify-content-start mt-2">
+	<hyr-dynamic-input-painter
+		[inputData]="acceptDataCollectionCheckbox"
+		[formGroup]="form"
+		(checkboxUpdated)="checkAcceptTermsValue($event)"
+	></hyr-dynamic-input-painter>
+</div>
