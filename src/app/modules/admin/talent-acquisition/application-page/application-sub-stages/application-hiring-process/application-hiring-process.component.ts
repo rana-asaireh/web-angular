@@ -404,8 +404,8 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 					if (interviewsHistory.length) {
 						this.interviewsHistory = interviewsHistory;
 						if (interviewsHistory?.[0]?.active) {
-							this.canShareWithApprovers = this.validateCanShareWithApprovers();
 							this.activeInterview = interviewsHistory[0];
+							this.canShareWithApprovers = this.validateCanShareWithApprovers();
 							if (
 								!this.websiteSettings.interview_evaluation_approval_enabled ||
 								!this.activeInterview?.approvers?.length
