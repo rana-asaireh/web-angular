@@ -20,6 +20,7 @@ import { ThemeService } from '../../../settings/theme/theme.service';
 import { Theme } from '@shared/models/theme.model';
 import { LogoTheme } from '@shared/models/web-site-settings.model';
 import { replaceAllTemplateVariablesOccurrences } from '@shared/utilities/string';
+import { cloneTemplateDataObject } from '@shared/utilities/helpers';
 @Component({
 	selector: 'hyr-alerts-center-editor-form',
 	templateUrl: './editor-form.component.html',
@@ -330,7 +331,7 @@ export class EditorFormComponent implements OnInit, OnChanges {
 	}
 
 	cloneTemplateData(): void {
-		this.templateDataClone = JSON.parse(JSON.stringify(this.templateData));
+		this.templateDataClone = cloneTemplateDataObject(this.templateData);
 	}
 
 	saveFormDataToTemplateData(): void {
