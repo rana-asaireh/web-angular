@@ -56,6 +56,7 @@
 		"intl-tel-input": "^17.0.13",
 		"mammoth": "^1.5.1",
 		"next-tick": "^1.1.0",
+		"ng2-charts": "^3.1.2",
 		"ng2-pdf-viewer": "^7.0.2",
 		"ngx-awesome-uploader": "~13.0.0",
 		"ngx-doc-viewer": "^2.1.4",

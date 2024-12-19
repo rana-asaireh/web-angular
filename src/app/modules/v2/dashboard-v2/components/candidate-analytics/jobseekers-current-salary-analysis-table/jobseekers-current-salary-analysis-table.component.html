@@ -1,0 +1,48 @@
+<hyr-primary-card-wrapper [withPadding]="false">
+	<ng-template #headerTemplate>
+		<div class="d-flex justify-content-between align-items-center w-100">
+			<span class="font-weight-bold heading-color">
+				{{ 'dashboard.jobseekers_current_salary_analysis' | translate }}
+			</span>
+			<hyr-dashboard-export size="btn-md" label="dashboard.export"></hyr-dashboard-export>
+		</div>
+	</ng-template>
+	<ng-template #itemTemplate>
+		<div class="table-responsive">
+			<table class="w-100 table-container">
+				<tr>
+					<th
+						scope="col"
+						class="heading-color table-header-item text-capitalize font-weight-bold"
+						*ngFor="let header of headers"
+					>
+						<div class="width-max-content">
+							{{ 'dashboard.' + header | translate }}
+						</div>
+					</th>
+				</tr>
+				<tbody>
+					<tr *ngFor="let item of data" class="table-row">
+						<ng-container *ngFor="let header of headers">
+							<td
+								*ngIf="'from_median'"
+								class="text-color fs-16 table-truncate-cell-lg font-weight-bold"
+								[title]="item[header] || ''"
+							>
+								<span *ngIf="header !== 'from_median'">{{ item[header] }}</span>
+								<!-- TODO: replace true when integrate -->
+								<span
+									*ngIf="header === 'from_median'"
+									[ngClass]="true ? 'text-success font-weight-bold' : 'text-danger'"
+								>
+									{{ item.from_median }}
+									<i [ngClass]="[true ? 'ri-arrow-right-up-fill' : 'ri-arrow-right-down-fill']"> </i>
+								</span>
+							</td>
+						</ng-container>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+	</ng-template>
+</hyr-primary-card-wrapper>

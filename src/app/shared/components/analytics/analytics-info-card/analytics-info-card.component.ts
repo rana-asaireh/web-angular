@@ -16,6 +16,7 @@ export class AnalyticsInfoCardComponent {
 		rounded?: boolean;
 		withH100?: boolean;
 		alignItems?: 'align-items-center';
+		padding?: string;
 	};
 	@Input() isCentered = false;
 	@ContentChild('itemTemplate') itemTemplateRef!: TemplateRef<any>;
