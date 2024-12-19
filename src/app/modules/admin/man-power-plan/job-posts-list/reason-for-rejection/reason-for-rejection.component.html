@@ -1,13 +1,11 @@
 <hyr-modal-wrapper [modalSchema]="modalSchema" [submitButtonIsDisabled]="!form.valid" (submitClicked)="modal.close()">
 	<ng-template #itemTemplate>
-		<div>
-			<div *ngIf="!jobsListExists">
-				{{ 'man_power_plan.no_job_selected' | translate }}
-			</div>
-
-			<form *ngIf="jobsListExists" [formGroup]="form">
-				<hyr-form-input [input]="reason" [form]="form"></hyr-form-input>
-			</form>
+		<div *ngIf="!hasPendingJobsSelected">
+			{{ 'man_power_plan.no_job_selected' | translate }}
 		</div>
+
+		<form *ngIf="hasPendingJobsSelected" [formGroup]="form">
+			<hyr-form-input [input]="reason" [form]="form"></hyr-form-input>
+		</form>
 	</ng-template>
 </hyr-modal-wrapper>
