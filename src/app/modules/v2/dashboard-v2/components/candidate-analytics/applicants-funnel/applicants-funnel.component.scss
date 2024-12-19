@@ -1,3 +1,8 @@
+@import 'variables';
+
 .applicants-funnel-container {
 	max-height: 600px;
+}
+.dashboard-input {
+	width: $dashboard-input-width;
 }
