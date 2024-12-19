@@ -7,6 +7,7 @@ import { ADMIN_ROLES } from '@shared/constants/roles';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
+import { cloneTemplateDataObject } from '@shared/utilities/helpers';
 
 @Component({
 	selector: 'hyr-sms-template-editor-form',
@@ -39,6 +40,7 @@ export class SmsEditorFormComponent implements OnInit, OnChanges {
 			required: true,
 		},
 	});
+	smsTemplateDataClone?: SmsTemplate;
 
 	constructor(private inputsGenerator: InputsGeneratorService, private currentUserService: CurrentUserService) {}
 
@@ -46,6 +48,7 @@ export class SmsEditorFormComponent implements OnInit, OnChanges {
 		this.initRoles();
 		this.initForm();
 		if (this.smsData) {
+			this.cloneSmsTemplateData();
 			this.fillFormData();
 		}
 	}
@@ -73,14 +76,12 @@ export class SmsEditorFormComponent implements OnInit, OnChanges {
 	}
 
 	fillFormData(): void {
-		const currentFormValues = this.formGroup.getRawValue();
-		const { sms_content, sms_enabled } = currentFormValues || {};
-		const { sms_content: smsContentControl, sms_enabled: smsEnabledControl } = this.formGroup.controls;
-		const { sms_translations, sms_enabled: smsDataEnabled, email_variables = [] } = this.smsData || {};
-		const smsContent = sms_translations?.[this.selectedLanguage]?.sms_content || '';
+		const { sms_translations = {}, sms_enabled, email_variables = [] } = this.smsData || {};
+		const currentSmsTranslation = sms_translations[this.selectedLanguage] || {};
+		const { sms_content, sms_enabled: smsEnabledControl } = this.formGroup.controls;
 
-		smsContentControl?.patchValue(smsContent || sms_content || '');
-		smsEnabledControl?.patchValue(smsDataEnabled || sms_enabled || false);
+		sms_content?.patchValue(currentSmsTranslation.sms_content || '');
+		smsEnabledControl?.patchValue(sms_enabled || false);
 		this.smsTemplateVariables =
 			email_variables.map((variable: string) => {
 				return '${' + variable + '}';
@@ -93,13 +94,13 @@ export class SmsEditorFormComponent implements OnInit, OnChanges {
 			_id: this.smsData?._id,
 			sms_content: this.formGroup.controls.sms_content.value,
 			sms_enabled: this.formGroup.controls.sms_enabled.value,
-		};
-		if (!updateData.sms_translations) {
-			updateData.sms_translations = {};
-		}
-		updateData.sms_translations[this.selectedLanguage] = {
-			...updateData.sms_translations[this.selectedLanguage],
-			sms_content: this.formGroup.controls.sms_content.value,
+			sms_translations: {
+				...this.smsData?.sms_translations,
+				[this.selectedLanguage]: {
+					...this.smsData?.sms_translations?.[this.selectedLanguage],
+					sms_content: this.formGroup.controls.sms_content?.value,
+				},
+			},
 		};
 		this.formSubmitted.emit(updateData);
 	}
@@ -107,6 +108,24 @@ export class SmsEditorFormComponent implements OnInit, OnChanges {
 	changeLanguage(language: string): void {
 		this.selectedLanguage = language?.toUpperCase();
 		this.selectedLanguageChange.emit(this.selectedLanguage);
+		this.saveSmsFormDataToTemplateData();
 		this.fillFormData();
+	}
+
+	cloneSmsTemplateData(): void {
+		this.smsTemplateDataClone = cloneTemplateDataObject(this.smsData);
+	}
+
+	saveSmsFormDataToTemplateData(): void {
+		if (this.smsData && this.selectedLanguage) {
+			const currentTranslation = this.smsData.sms_translations?.[this.selectedLanguage] || {};
+			this.smsData.sms_translations = {
+				...this.smsData.sms_translations,
+				[this.selectedLanguage]: {
+					...currentTranslation,
+					sms_content: this.formGroup.controls.sms_content?.value,
+				},
+			};
+		}
 	}
 }
