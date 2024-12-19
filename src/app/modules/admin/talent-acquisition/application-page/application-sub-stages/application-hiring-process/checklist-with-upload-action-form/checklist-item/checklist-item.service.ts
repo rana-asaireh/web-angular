@@ -60,6 +60,9 @@ export class ChecklistItemService {
 				(application.jobseeker.current_country_of_residence?._id ||
 					application.jobseeker.current_country_of_residence),
 		);
+		if (item.actions?.[0]?.created_by?._id?._id === this.currentUserService.getUserData().user._id) {
+			return true;
+		}
 
 		if (
 			// if exclude and not match or not exclude and match or no locations selected at all
@@ -142,16 +145,15 @@ export class ChecklistItemService {
 		const checkListWithCurrentApprover = category?.check_list?.map((checkListItem: CheckListItem) => {
 			const checklist = checklistValues?.find(
 				checklistValuesItem => checklistValuesItem?.checklist?._id === checkListItem?._id,
-			)?.checklist;
-
+			);
 			return {
 				...checkListItem,
-				incharge: checklist?.incharge || checkListItem?.incharge,
-				current_approver: checklist?.current_approver as Approver,
-				can_confirm: checklist?.can_confirm as Approver[],
+				incharge: checklist?.checklist?.incharge || checkListItem?.incharge,
+				current_approver: checklist?.checklist?.current_approver as Approver,
+				can_confirm: checklist?.checklist?.can_confirm as Approver[],
+				actions: checklist?.actions || [],
 			};
 		});
-
 		category = {
 			...category,
 			check_list:

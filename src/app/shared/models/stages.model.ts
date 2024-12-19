@@ -6,6 +6,7 @@ import { AlertTemplate } from './templates';
 import { SalaryScaleUnit } from './salary-scale-units.model';
 import { DropdownListItem } from './dropdown-list-item.model';
 import { Admin } from './admin.model';
+import { ChecklistAction } from './checklist.mode';
 
 export interface Stage {
 	total_job_applications?: number;
@@ -97,6 +98,7 @@ export interface CheckListItem {
 	incharge: string[];
 	_id: string;
 	name: string;
+	actions: ChecklistAction[];
 	incharge_levels: InchargeLevels[];
 	project_locations: string[];
 	exclude_project_locations: boolean;
