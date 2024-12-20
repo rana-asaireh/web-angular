@@ -246,7 +246,7 @@
         "withdraw_confirmation_message": "هل أنت متأكد أنك تريد سحب طلب التوظيف الخاص بك ؟",
         "withdraw_button_title": "سحب طلب التوظيف",
         "account_settings": "إعدادت الحساب",
-        "current_password": "كلمة المرور الحالي",
+        "current_password_v1": "كلمة المرور الحالية",
         "new_password": "كلمة المرور الجديدة",
         "confirm_new_password": "تأكيد كلمة المرور الجديدة",
         "password_changed_successfully": "!تم تغيير كلمة المرور بنجاح",
