@@ -139,6 +139,7 @@
         "received": "تم الاستلام",
         "select_first_page": "حدد الصفحة الأولى",
         "select_all_pages": "حدد كل الصفحات",
+        "select_current_page": "حدد الصفحة الحالية",
         "select_first_page_tooltip": "الإنتظار لتحديد الموافقة أو الرفض",
         "all_pages_selected_tooltip": "يمكنك الانتقال إلى صفحات أخرى لاستبعاد منشورات الوظائف",
         "total_selected_v1": "عدد العناصر المختارة",

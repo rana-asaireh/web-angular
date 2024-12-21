@@ -125,6 +125,7 @@
         "sent": "Sent",
         "received": "Received",
         "select_first_page": "Select first page",
+        "select_current_page": "Select current page",
         "select_first_page_tooltip": "Waiting to approve or reject will only be selected",
         "all_pages_selected_tooltip": "You can navigate to other pages to exclude job posts",
         "select_all_pages": "Select all pages",

@@ -22,6 +22,7 @@ import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { scrollTo } from '@shared/utilities/scroll-to';
 import { Option } from '@shared/components/form-inputs/input-base';
 import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
+import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 @Component({
 	selector: 'hyr-jobs-requisitions-v2',
 	templateUrl: './jobs-requisitions-v2.component.html',
@@ -74,6 +75,8 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 		openModal: (event: EditJobPostEvent) => this.openDetails(event),
 		deleteJob: (event: EditJobPostEvent) => this.deleteJobPostItem(event),
 	};
+	pendingJobsCheckboxes: { [key: string]: Checkbox } = {};
+	resetCurrentPage = false;
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -252,8 +255,23 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 					this.searchData = data;
 					this.filtersV2Service.allAggregations = data?.all_aggregations;
 					this.jobPostList = this.filtersV2Service.formatElasticHits(data.hits);
+					this.jobPostList?.docs?.forEach((job: JobPost) => {
+						if (job?.latest_status?.status?.name === JOB_STATUS.REQUESTED_PENDING) {
+							if (!this.pendingJobsCheckboxes[job._id]) {
+								this.pendingJobsCheckboxes[job._id] = this.createJobCheckbox(job);
+								this.form.addControl(
+									job._id,
+									this.inputsGenerator.generateFormControl(this.pendingJobsCheckboxes[job._id]),
+								);
+							}
+							this.form.get(job._id)?.setValue(false);
+							if (!this.selectAllJobs) {
+								this.selectedJobs = [];
+							}
+						}
+					});
 					if (this.selectAllJobs) {
-						this.setAllSelected();
+						this.setAllSelected(this.selectAllJobs);
 					}
 					this.paginationService.setPagination(
 						this.paginationService.pagination?.page,
@@ -272,11 +290,14 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 			);
 	}
 
-	setAllSelected(): void {
+	setAllSelected(event: boolean): void {
 		// set all jobs with status Request pending as selected by default if use click on select all pages
 		this.jobPostList?.docs
 			?.filter((job: JobPost) => job?.latest_status?.status?.name === JOB_STATUS.REQUESTED_PENDING)
-			.map((job: JobPost) => (job.jobSelected = true));
+			.map((job: JobPost) => {
+				this.form.get(job._id)?.setValue(event);
+				job.jobSelected = event;
+			});
 	}
 
 	changePage(event: number): void {
@@ -310,12 +331,13 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 		}
 		// to force onchange in selection component, we need to change ref
 		this.selectedJobs = [...this.selectedJobs];
+		this.resetCurrentPage = this.selectedJobs.length === 0;
 	}
 
-	onSelectAllPages(): void {
-		this.selectAllJobs = !this.selectAllJobs;
+	onSelectAllPages(event: boolean): void {
+		this.selectAllJobs = event;
 		this.selectedJobs = [];
-		this.setAllSelected();
+		this.setAllSelected(event);
 	}
 
 	onSelectFirstPage(event: boolean): void {
@@ -329,7 +351,11 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 				}
 				job.jobSelected = event;
 				this.selectedJobs.push(job._id);
+				this.form.get(job._id)?.setValue(event);
 			} else {
+				if (this.form.get(job._id)) {
+					this.form.get(job._id)?.setValue(event);
+				}
 				job.jobSelected = false;
 			}
 		});
@@ -370,6 +396,24 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 	dataReseted(): void {
 		this.selectAllJobs = false;
 		this.loadPosts();
+	}
+
+	createJobCheckbox(job: JobPost): Checkbox {
+		return new Checkbox({
+			key: `${job._id}`,
+			label: '',
+			value: job.jobSelected,
+			config: {
+				hideTopLabel: true,
+			},
+		});
+	}
+
+	pendingJobCheckboxUpdated(event: any, jobPost: JobPost): void {
+		const isChecked = event.control.value;
+		jobPost.jobSelected = isChecked;
+		this.form.get(jobPost._id)?.setValue(isChecked);
+		this.jobPostSelectionUpdated(jobPost._id);
 	}
 
 	ngOnDestroy(): void {
