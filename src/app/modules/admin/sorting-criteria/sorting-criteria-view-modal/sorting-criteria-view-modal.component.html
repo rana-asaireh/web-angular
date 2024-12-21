@@ -1,0 +1,35 @@
+<hyr-modal-wrapper [modalSchema]="modalSchema">
+	<ng-template #itemTemplate>
+		<div class="d-none d-lg-flex no-gutters pt-4 pb-2">
+			<div class="col-md-9 col-lg-6 col-xxl-9 font-weight-bold">
+				{{ 'settings.sorting_criteria.selected_criterias_v1' | translate }}
+			</div>
+			<div class="col-md-3 col-lg-6 col-xxl-3 font-weight-bold pl-4">
+				{{ 'settings.sorting_criteria.percentage' | translate }}
+			</div>
+		</div>
+		<div
+			class="d-flex flex-wrap py-2 align-items-baseline no-gutters"
+			*ngFor="let sortedCriteria of sortingCriterias; let index = index"
+		>
+			<ng-container *ngIf="sortedCriteria.score">
+				<div class="col-12 py-2 font-weight-bold d-lg-none">
+					{{ 'settings.sorting_criteria.selected_criteria' | translate }}
+				</div>
+				<div class="col-12 col-lg-6 col-xxl-9">
+					<div class="d-flex align-items-center bg-primary-10 rounded h-100 p-3">
+						{{ 'settings.sorting_criteria.' + sortedCriteria.name | translate }}
+					</div>
+				</div>
+				<div class="col-12 py-2 font-weight-bold d-lg-none">
+					{{ 'settings.sorting_criteria.percent_v1' | translate }}
+				</div>
+				<div
+					class="col-12 col-lg-6 col-xxl-3 d-flex flex-wrap flex-md-nowrap row-gap-2 align-items-baseline gap-2 pl-0 pl-lg-5"
+				>
+					{{ sortedCriteria.score }}%
+				</div>
+			</ng-container>
+		</div>
+	</ng-template></hyr-modal-wrapper
+>

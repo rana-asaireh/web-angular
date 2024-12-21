@@ -1,5 +1,7 @@
 {
     "talent_acquisition": {
+        "total_match_percentage":"Total Match Percentage",
+        "detailed_sorting_criteria":"Detailed Sorting Criteria",
         "share_with_client" : "Share With Client",
         "profile_accept_reason" : "Automatically moved due to the hiring manager’s acceptance of the profile.",
         "profile_reject_reason" : "Automatically moved due to the hiring manager’s rejection of the profile.",

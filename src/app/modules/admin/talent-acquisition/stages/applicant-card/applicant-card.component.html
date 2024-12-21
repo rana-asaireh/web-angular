@@ -101,6 +101,8 @@
 						*ngIf="jobDetails?.scoring_criteria_size || jobDetails?.scoring_criteria_clone?.length"
 					>
 						<hyr-circle-progress-bar
+							placement="top"
+							[ngbTooltip]="sortingCriteriaToolTip"
 							[value]="
 								applicantData.scoring_criteria_percentage
 									? +applicantData.scoring_criteria_percentage.toFixed(2)
@@ -238,3 +240,17 @@
 		</ng-template>
 	</hyr-primary-card-wrapper>
 </div>
+
+<ng-template #sortingCriteriaToolTip>
+	<div class="d-flex flex-column align-items-start">
+		<ng-container *ngFor="let sortingCriteria of applicantData.scoring_criteria">
+			<div *ngIf="sortingCriteria.score">
+				{{ 'settings.sorting_criteria.' + sortingCriteria.name | translate }}: {{ sortingCriteria.score }}%
+			</div>
+		</ng-container>
+		<div>
+			{{ 'talent_acquisition.total_match_percentage' | translate }}:
+			{{ applicantData.scoring_criteria_percentage }}%
+		</div>
+	</div>
+</ng-template>
