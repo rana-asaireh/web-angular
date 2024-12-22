@@ -21,7 +21,7 @@
         "DELETE": "حذف",
         "RESTORE": "إستعادة",
         "EXPORT": "تصدير",
-        "data_will_be_saved_for_one_year": "سيتم حفظ هذه المعلومات لمدة سنة واحدة فقط",
+        "data_will_be_saved_for_three_months": "سيتم حفظ هذه المعلومات لمدة ثلاثة اشهر فقط",
         "job_post_dashboard_report": "تقرير لوحة التحكم للوظائف",
         "applications_by_stage": "الطلبات حسب المرحلة",
         "job_post_details": "تفاصيل الوظيفة",
@@ -36,6 +36,7 @@
         "users_report": "تقرير المستخدمين",
         "jobseekers_report": "تقرير الباحثين عن العمل",
         "jobseeker_profile": "الملف الشخصي للباحث عن العمل",
-        "job_post_last_stage_details": "تفصايل المرحلة اﻷخيرة"
+        "job_post_last_stage_details": "تفصايل المرحلة اﻷخيرة",
+        "data_will_be_saved_for_one_year": "سيتم حفظ هذه المعلومات لمدة سنة واحدة فقط"
     }
 }
