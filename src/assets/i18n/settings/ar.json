@@ -1323,6 +1323,7 @@
             "interview_settings": "إعدادات المقابلة"
         },
         "email_templates": {
+            "job_application_emails": "البريد الالكتروني لطلب الوظيفة",
             "no_templates_found": "لم يتم العثور على قوالب",
             "checklist_item": "عنصر القائمة",
             "job_applications": "تطبيقات الوظيفة",
