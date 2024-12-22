@@ -997,7 +997,10 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				slots: getInterviewPayloadSlots(formValue, this.selectedDates),
 				additional_information: this.extraFieldsService.formatPayloadToApi(
 					formValue.additional_information,
-					this.interviewAdditionalInputs,
+					this.interviewAdditionalInputs?.map(input => ({
+						...input,
+						value: input.value?.filter((item: DynamicInput) => item !== null && item !== undefined),
+					})),
 				),
 			})
 			.subscribe(
