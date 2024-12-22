@@ -227,10 +227,10 @@
 									{{ 'others.by' | translate }}
 									{{ jobDetails.requested_by.full_name }}
 								</div>
-								<span *ngIf="!jobDetails.requested_by?.full_name && !isLoadingData" class="text-color">
+                            </div>
+                            <span *ngIf="!jobDetails.requested_by?.full_name && !isLoadingData" class="text-color">
 									{{ 'others.not_found' | translate }}
 								</span>
-							</div>
 						</div>
 					</div>
 				</ng-template>
