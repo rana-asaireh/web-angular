@@ -1,5 +1,7 @@
 {
     "talent_acquisition": {
+        "total_match_percentage":"نسبة المطابقة الإجمالية",
+        "detailed_sorting_criteria":"معيار الترتيب بالتفصيل",
         "share_with_client" : "مشاركة مع العميل",
         "profile_accept_reason" : "نقلت تلقائيا لقبول مدير التوظيف الملف الشخصي.",
         "profile_reject_reason" : "نقلت تلقائيا لرفض مدير التوظيف الملف الشخصي.",
