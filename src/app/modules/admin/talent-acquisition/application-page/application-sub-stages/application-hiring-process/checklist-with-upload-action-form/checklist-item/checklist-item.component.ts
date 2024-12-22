@@ -111,7 +111,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	APPROVAL_STATUS = APPROVAL_STATUS;
 
 	constructor(
-		private checklistItemService: ChecklistItemService,
+		public checklistItemService: ChecklistItemService,
 		private inputsGeneratorService: InputsGeneratorService,
 		private currentUserService: CurrentUserService,
 		private toastService: ToastService,
@@ -431,26 +431,30 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS)
 		) {
 			if (this.lastAction) {
-				if (this.item.input_definition?.type === DYNAMIC_DOCUMENT && !this.lastAction?.file) {
+				if (
+					[CHECKLIST_STATUS_CODE.ACCEPTED, CHECKLIST_STATUS_CODE.CONFIRMED].includes(
+						this.lastAction.response?.status || -1,
+					)
+				) {
+					return false;
+				}
+				if (this.item.input_definition?.type === DYNAMIC_DOCUMENT && this.item.incharge.length) {
 					return true;
 				}
 				// if document upload, check if it not accepted yet, then the user who uploaded the file, can upload another one, if rejected any user can upload new file
 				if (this.item.document || this.item.input_definition?.type === DYNAMIC_DOCUMENT) {
 					if (this.item.can_confirm?.length) {
 						return (
-							(this.lastAction.response?.status !== CHECKLIST_STATUS_CODE.ACCEPTED &&
-								this.lastAction.response?.status !== CHECKLIST_STATUS_CODE.CONFIRMED &&
-								(this.lastAction.created_by._id?._id === this.currentUserObject?._id ||
-									(this.item.input_definition?.type === DYNAMIC_DOCUMENT &&
-										this.isCurrentUserIncharge()))) ||
+							this.lastAction.created_by._id?._id === this.currentUserObject?._id ||
+							(this.item.input_definition?.type === DYNAMIC_DOCUMENT &&
+								this.checklistItemService.isCurrentUserIncharge({ checklistItem: this.item })) ||
 							this.lastAction.response?.status === CHECKLIST_STATUS_CODE.REJECTED
 						);
 					} else {
 						return (
-							(this.lastAction.response?.status !== CHECKLIST_STATUS_CODE.CONFIRMED &&
-								(this.lastAction.created_by._id?._id === this.currentUserObject?._id ||
-									(this.item.input_definition?.type === DYNAMIC_DOCUMENT &&
-										this.isCurrentUserIncharge()))) ||
+							this.lastAction.created_by._id?._id === this.currentUserObject?._id ||
+							(this.item.input_definition?.type === DYNAMIC_DOCUMENT &&
+								this.checklistItemService.isCurrentUserIncharge({ checklistItem: this.item })) ||
 							this.lastAction.response?.status === CHECKLIST_STATUS_CODE.REJECTED
 						);
 					}
@@ -464,75 +468,52 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			const userInCharge = this.item.incharge.some((incharegRole: string) =>
 				userRoles.includes(incharegRole.toLowerCase()),
 			);
+			if (
+				[CHECKLIST_STATUS_CODE.ACCEPTED, CHECKLIST_STATUS_CODE.CONFIRMED].includes(
+					this.lastAction.response?.status || -1,
+				)
+			) {
+				return false;
+			}
 			// if document upload, check if it not accepted yet, then the user who uploaded the file, can upload another one, if rejected any user can upload new file
 			if (this.item.document || this.item.input_definition?.type === DYNAMIC_DOCUMENT) {
 				if (this.item.can_confirm?.length) {
-					console.log('here');
-
+					console.log(this.checklistItemService.isCurrentUserIncharge({ checklistItem: this.item }));
 					return (
-						this.lastAction.response?.status !== CHECKLIST_STATUS_CODE.ACCEPTED &&
-						((this.lastAction.response?.status !== CHECKLIST_STATUS_CODE.CONFIRMED &&
-							this.lastAction.created_by._id?._id === this.currentUserObject?._id) ||
-							(this.lastAction.response?.status === CHECKLIST_STATUS_CODE.REJECTED && userInCharge) ||
-							(this.item.input_definition?.type === DYNAMIC_DOCUMENT &&
-								(!this.lastAction?.file ||
-									!!(
-										this.lastAction.file &&
-										(this.isCurrentUserIncharge() ||
-											this.lastAction.created_by._id?._id === this.currentUserObject?._id)
-									))))
+						this.lastAction.created_by._id?._id === this.currentUserObject?._id ||
+						(this.lastAction.response?.status === CHECKLIST_STATUS_CODE.REJECTED && userInCharge) ||
+						(this.item.input_definition?.type === DYNAMIC_DOCUMENT &&
+							(!this.lastAction?.file ||
+								!!(
+									this.lastAction.file &&
+									(this.checklistItemService.isCurrentUserIncharge({ checklistItem: this.item }) ||
+										this.lastAction.created_by._id?._id === this.currentUserObject?._id)
+								)))
 					);
 				} else {
 					return (
-						(this.lastAction.response?.status !== CHECKLIST_STATUS_CODE.CONFIRMED &&
-							this.lastAction.created_by._id?._id === this.currentUserObject?._id) ||
+						this.lastAction.created_by._id?._id === this.currentUserObject?._id ||
 						(this.lastAction.response?.status === CHECKLIST_STATUS_CODE.REJECTED && userInCharge) ||
 						(this.item.input_definition?.type === DYNAMIC_DOCUMENT &&
-							(!this.lastAction?.file || !!(this.lastAction.file && this.isCurrentUserIncharge())) &&
-							this.lastAction.created_by._id?._id === this.currentUserObject?._id)
+							(!this.lastAction?.file ||
+								!!(
+									this.lastAction.file &&
+									(this.checklistItemService.isCurrentUserIncharge({ checklistItem: this.item }) ||
+										this.lastAction.created_by._id?._id === this.currentUserObject?._id)
+								)))
 					);
 				}
 			} else {
 				// here we need to check if item has value, if yes, then the user who set that value can change it only, if there is no value, then any one can set it
 				return (
-					this.lastAction.created_by._id?._id === this.currentUserObject?._id || this.isCurrentUserIncharge()
+					this.lastAction.created_by._id?._id === this.currentUserObject?._id ||
+					this.checklistItemService.isCurrentUserIncharge({ checklistItem: this.item })
 				);
 			}
 		}
-		return this.isOfficerAndInCharge || this.isCurrentUserIncharge();
-	}
-
-	// return true if the current user role is listed in the "incharge" roles
-	isCurrentUserIncharge(data?: { isCompletedHisAction?: boolean }): boolean {
-		const allowedUsers: string[] = [];
-		const currentUserId = this.currentUserObject?._id;
-		// check if recruiter
-		if (this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key)) {
-			allowedUsers.push(IN_CHARGE.RECRUITER);
-		}
-		// check if candidate
-		if (this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER) {
-			allowedUsers.push(IN_CHARGE.CANDIDATE);
-		}
-		// check if agency
-		if (this.currentUserService.getUserType() === USER_TYPES.AGENCY) {
-			allowedUsers.push(IN_CHARGE.AGENCY);
-		}
-
-		// check if hiring manager
-		if (this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key)) {
-			allowedUsers.push(IN_CHARGE.HIRING_MANAGER);
-		}
-		if (data?.isCompletedHisAction) {
-			return this.item.incharge_levels
-				.filter(level => level.status === 'COMPLETED')
-				.some(
-					level =>
-						level.incharge.some(inchargeUser => level.incharge.includes(inchargeUser)) ||
-						level.incharge_officers.some(inchargeOfficer => inchargeOfficer._id === currentUserId),
-				);
-		}
-		return !!this.item.incharge.some((incharge: string) => allowedUsers.includes(incharge));
+		return (
+			this.isOfficerAndInCharge || this.checklistItemService.isCurrentUserIncharge({ checklistItem: this.item })
+		);
 	}
 
 	isCurrentUserCanConfirm(): boolean {
@@ -567,7 +548,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		// If user incharge or superadmin return true
 		if (
 			this.isOfficerAndInCharge ||
-			this.isCurrentUserIncharge({ isCompletedHisAction: true }) ||
+			this.checklistItemService.isCurrentUserIncharge({ checklistItem: this.item, isCompletedHisAction: true }) ||
 			this.isCurrentUserCanConfirm() ||
 			this.isSuperAdmin ||
 			this.isSiteEmployer ||
