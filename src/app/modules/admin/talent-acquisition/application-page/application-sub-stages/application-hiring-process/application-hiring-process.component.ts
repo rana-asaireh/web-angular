@@ -1367,8 +1367,8 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 			this.isCurrentUseAJobPostRecruiter() &&
 			this.editableMode &&
 			this.isInterviewActionVisible &&
-			this.activeInterview &&
 			!this.activeInterview?.shared_with_approvers &&
+			this.activeInterview?.evaluation?.length &&
 			this.canDoActionOnJobApplication
 		);
 	}
