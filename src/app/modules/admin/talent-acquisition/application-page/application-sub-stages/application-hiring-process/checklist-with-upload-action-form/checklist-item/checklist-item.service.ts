@@ -156,6 +156,7 @@ export class ChecklistItemService {
 			return {
 				...checkListItem,
 				incharge: checklist?.checklist?.incharge || checkListItem?.incharge,
+				incharge_officers: checklist?.checklist?.incharge_officers || checkListItem?.incharge_officers,
 				incharge_levels: checklist?.checklist?.incharge_levels || checkListItem?.incharge_levels,
 				current_approver: checklist?.checklist?.current_approver as Approver,
 				can_confirm: checklist?.checklist?.can_confirm as Approver[],
