@@ -621,9 +621,10 @@ export class FiltersV2Service {
 	}
 
 	validateCandidatesNumber(candidatesNumber: number): number {
-		if (NUMBER_OF_CANDIDATES_FILTER.includes(candidatesNumber)) {
-			return candidatesNumber;
-		}
-		return candidatesNumber < 50 ? 10 : 50;
+		return NUMBER_OF_CANDIDATES_FILTER.includes(candidatesNumber)
+			? candidatesNumber
+			: candidatesNumber < 50
+			? 10
+			: 50;
 	}
 }
