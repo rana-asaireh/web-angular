@@ -80,7 +80,8 @@ export class CandidatesListV2Component implements OnInit, OnChanges, OnDestroy {
 
 	ngOnInit(): void {
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
-			this.numberOfSelectedCards = +(params.get('candidatesNumber') || DEFAULT_LIST_LIMIT);
+			const candidatesNumber = +(params.get('candidatesNumber') || DEFAULT_LIST_LIMIT);
+			this.numberOfSelectedCards = this.filtersV2Service.validateCandidatesNumber(candidatesNumber);
 			this.isConvertedMonthlySalaryShown = !!(
 				params.get('expected_monthly_salary_from') ||
 				params.get('expected_monthly_salary_to') ||
