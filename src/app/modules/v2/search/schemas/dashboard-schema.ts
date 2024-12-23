@@ -1,4 +1,4 @@
-import { DROPDOWN_VALUES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
 
@@ -57,6 +57,7 @@ export const getDashboardSchema = (): FiltersSchema[] => {
 					key: 'country',
 					label: 'country',
 					type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+					dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
 					dropdown_values_key: DROPDOWN_VALUES.COUNTRIES,
 					answer: [],
 					schemaConfig: {},
@@ -72,6 +73,7 @@ export const getDashboardSchema = (): FiltersSchema[] => {
 					key: 'city',
 					label: 'city',
 					type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+					dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
 					dropdown_values_key: DROPDOWN_VALUES.CITIES,
 					answer: [],
 					schemaConfig: {
@@ -90,6 +92,7 @@ export const getDashboardSchema = (): FiltersSchema[] => {
 					key: 'sector',
 					label: 'sector',
 					type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+					dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
 					dropdown_values_key: DROPDOWN_VALUES.SECTORS,
 					answer: [],
 					schemaConfig: {},
@@ -105,6 +108,7 @@ export const getDashboardSchema = (): FiltersSchema[] => {
 					key: 'functional_area',
 					label: 'functional_area',
 					type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+					dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
 					dropdown_values_key: DROPDOWN_VALUES.FUNCTIONAL_AREAS,
 					answer: [],
 					schemaConfig: {},
@@ -156,6 +160,7 @@ export const getDashboardSchema = (): FiltersSchema[] => {
 					key: 'job_type',
 					label: 'job_type',
 					type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+					dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
 					dropdown_values_key: DROPDOWN_VALUES.JOB_TYPES,
 					answer: [],
 				},

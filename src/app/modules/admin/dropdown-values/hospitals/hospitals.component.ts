@@ -9,6 +9,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { DictionaryService } from '../../dictionary/services/dictionary.service';
 import { ListService } from '../list/list.service';
 import { SubmitHospitalModalComponent } from '../submit-hospital-modal/submit-hospital-modal.component';
+import { DROPDOWN_VALUES } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-hospitals',
@@ -20,6 +21,7 @@ export class HospitalsComponent implements OnInit {
 	languages: DictionaryLanguage[] = [];
 	loadList = false;
 	type: string = DROPDOWN_VALUES_SECTION_TYPES.JOB_POST;
+	dropdownValues = DROPDOWN_VALUES;
 
 	constructor(
 		private listService: ListService,

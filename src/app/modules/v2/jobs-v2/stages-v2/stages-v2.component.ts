@@ -44,6 +44,7 @@ import { JobsV2Service } from '../jobs-v2.service';
 import { CanComponentDeactivate } from '@shared/guards/can-deactivate-guard.guard';
 import { BrowsingService } from '@shared/services/browsing.service';
 import { OrgStructure } from '@shared/models/org-structure';
+import { CompanyService } from '@v2/company/_lib/services/company.service';
 @Component({
 	selector: 'hyr-stages-v2',
 	templateUrl: './stages-v2.component.html',
@@ -147,7 +148,7 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 	isPopulatingCv = false;
 	jobTitle = '';
 	jobOrgStructure?: OrgStructure;
-
+	hasAtleastOneApplicantSelected = false;
 	selectionActions: SelectionAction[] = [];
 
 	constructor(
@@ -165,6 +166,7 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 		private bulkFeedbackService: BulkFeedbackService,
 		private jobsV2Service: JobsV2Service,
 		private browsingService: BrowsingService,
+		private companyService: CompanyService,
 	) {}
 
 	ngOnInit(): void {
@@ -472,6 +474,11 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 			this.selectedApplicantsIds.splice(selectedApplicationIndex, 1);
 		}
 		this.selectedApplicantsIds = [...this.selectedApplicantsIds];
+		this.hasAtleastOneApplicantSelected = this.checkIfThereIsSelectedApplicants();
+	}
+
+	checkIfThereIsSelectedApplicants(): boolean {
+		return !!(this.selectedApplicantsIds.length || this.selectedAll);
 	}
 
 	bulkFeedbackSubmitted($event: {
@@ -597,6 +604,18 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 			}
 			application.selected = selected;
 		});
+		this.hasAtleastOneApplicantSelected = this.checkIfThereIsSelectedApplicants();
+	}
+
+	shareWithClientSubmitted(event: { company_id: string; selected_fields: string[] }): void {
+		this.companyService.shareWithClient({
+			...event,
+			selectedApplicantsIds: this.talentAcquisitionService.formatSelectedApplicantsIds({
+				selectedApplicantsIds: this.selectedApplicantsIds,
+			}),
+			allPagesSelected: this.selectedAll,
+			search_query: this.searchQuery,
+		});
 	}
 
 	loadActiveInterviewAndEvaluationResults(applicationId: string, stageId: string): boolean {
@@ -626,7 +645,9 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 		this.talentAcquisitionService.openBulkInviteCandidates({
 			currentJobId: this.jobId,
 			canApplyCandidatesToJob: this.canApplyCandidateToJob,
-			selectedApplicantsIds: this.selectedApplicantsIds?.map(id => id.replace('EX-', '')),
+			selectedApplicantsIds: this.talentAcquisitionService.formatSelectedApplicantsIds({
+				selectedApplicantsIds: this.selectedApplicantsIds,
+			}),
 			allPagesSelected: this.selectedAll,
 			search_query: this.searchQuery,
 			type: BULK_SHORTLIST_PAGES_TYPE.JOB_APPLICATIONS,

@@ -1,4 +1,4 @@
-<div class="d-flex justify-content-between border rounded-lg p-4 h-100 text-left no-gutters">
+<div *ngIf="!withTextBox" class="d-flex justify-content-between border rounded-lg p-4 h-100 text-left no-gutters">
 	<div class="d-flex flex-column col-9 py-0">
 		<label class="text-heading font-weight-bold fs-16">{{ colorInput!.label | translate }}</label>
 		<label class="text-color font-italic">{{ secondaryLabel | translate }}</label>
@@ -8,5 +8,28 @@
 	</div>
 	<div class="color-input-container col-md-auto">
 		<hyr-form-input [input]="colorInput" [form]="form" id="primary-color" class="w-100"></hyr-form-input>
+	</div>
+</div>
+
+<div *ngIf="withTextBox && colorInput">
+	<div class="mb-2">{{ colorInput.label | translate }}</div>
+	<div
+		class="d-flex justify-content-between border rounded-lg h-100 text-left no-gutters"
+		(click)="focusColorInput()"
+	>
+		<span class="align-self-center fs-16 text-color pl-3">
+			{{ form.controls[colorInput.key].value }}
+		</span>
+		<div class="d-flex border-left py-3 px-2">
+			<div class="color-input-container text-box-container align-self-center">
+				<hyr-form-input
+					#colorInputRef
+					[input]="colorInput"
+					[form]="form"
+					id="primary-color"
+					class="w-100"
+				></hyr-form-input>
+			</div>
+		</div>
 	</div>
 </div>
