@@ -10,7 +10,7 @@ import { SortingCriteriaModel } from '@shared/models/sorting-criteria.model';
 export class SortingCriteriaViewModalComponent {
 	@Input() sortingCriterias: SortingCriteriaModel[] = [];
 	modalSchema: ModalWrapper = {
-		title: 'talent_acquisition.detailed_sorting_criteria',
+		title: 'talent_acquisition.detailed_matching_criteria',
 		submitLabel: 'others.update',
 		isSubmitButtonShown: false,
 	};

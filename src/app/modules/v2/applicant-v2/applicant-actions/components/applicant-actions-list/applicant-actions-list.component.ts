@@ -189,7 +189,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 			{
 				key: APPLICANT_ACTIONS_KEYS.VIEW_SORTING_CRITIRIAS,
 				icon: 'ri-percent-fill',
-				label: 'talent_acquisition.detailed_sorting_criteria',
+				label: 'talent_acquisition.detailed_matching_criteria',
 				actionName: 'viewSortingCriterias',
 				isAllowed: this.isAllowedCheck[APPLICANT_ACTIONS_KEYS.VIEW_SORTING_CRITIRIAS](),
 			},
