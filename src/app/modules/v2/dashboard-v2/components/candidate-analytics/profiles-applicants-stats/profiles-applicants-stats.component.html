@@ -31,8 +31,10 @@
 			<ng-template #itemTemplate>
 				<div class="d-flex justify-content-between h-100 no-gutters">
 					<div class="d-flex flex-column col-6 justify-content-center align-items-center h-100 row-gap-1">
-						<i class="fs-24 text-secondary ri-list-check-2"></i>
-						<span class="font-weight-bold fs-32">2500</span>
+						<i class="fs-24 text-primary ri-list-check-2"></i>
+						<span class="font-weight-bold fs-32">{{
+							totalApplicantsBreakdownByJobApplications | number: '1.0-0'
+						}}</span>
 						<span class="heading-color font-weight-bold fs-14">
 							{{ 'dashboard.total_no_of_applicants' | translate }}
 						</span>
@@ -43,12 +45,14 @@
 							[showHeader]="false"
 							[withPadding]="true"
 							background="bg-primary-5"
-							*ngFor="let item of [1, 2, 3]"
+							*ngFor="let schema of applicantsBreakdownByJobApplicationsSchema"
 						>
 							<ng-template #itemTemplate>
 								<div class="d-flex justify-content-between h-100 no-gutters">
-									<span class="fs-14">1-5</span>
-									<span class="fs-14 font-weight-bold">500</span>
+									<span class="fs-14">{{ schema?.title }}</span>
+									<span class="fs-14 font-weight-bold text-primary">{{
+										schema?.value | number: '1.0-0'
+									}}</span>
 								</div>
 							</ng-template>
 						</hyr-primary-card-wrapper>

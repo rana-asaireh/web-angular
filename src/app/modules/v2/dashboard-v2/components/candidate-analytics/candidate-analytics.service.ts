@@ -1,9 +1,37 @@
 import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { apiPaths } from '@shared/api-paths';
+import { ApplicantsBreakdownByJobApplications } from '@shared/models/dashboard-data.model';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class CandidateAnalyticsService {
+	constructor(private http: HttpClient) {}
+
+	getApplicantsBreakdownByJobApplications() {
+		return this.http.get<ApplicantsBreakdownByJobApplications>(
+			apiPaths.dashboard.applicantsBreakdownByJobApplications,
+		);
+	}
+
+	getApplicantsBreakdownByJobApplicationsSchema({ data }: { data: ApplicantsBreakdownByJobApplications }) {
+		return [
+			{
+				title: '1-5',
+				value: data?.one_to_five_applications,
+			},
+			{
+				title: '6-9',
+				value: data?.six_to_ten_applications,
+			},
+			{
+				title: '+10',
+				value: data?.more_than_ten_applications,
+			},
+		];
+	}
+
 	getProfilesApplicantsStats(): { description: string; total: number; icon: string }[] {
 		return [
 			{

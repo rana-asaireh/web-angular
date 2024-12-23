@@ -301,3 +301,10 @@ export interface JobSourcingItem {
 	icon: string;
 	backgroundColor: string;
 }
+
+export interface ApplicantsBreakdownByJobApplications {
+	total_number_of_applicants: string;
+	one_to_five_applications: string;
+	six_to_ten_applications: string;
+	more_than_ten_applications: string;
+}
