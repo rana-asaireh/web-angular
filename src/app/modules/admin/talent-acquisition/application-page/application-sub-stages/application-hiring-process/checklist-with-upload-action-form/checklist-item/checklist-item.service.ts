@@ -197,15 +197,17 @@ export class ChecklistItemService {
 			allowedUsers.push(IN_CHARGE.HIRING_MANAGER);
 		}
 		if (data?.isCompletedHisAction) {
-			return data.checklistItem.incharge_levels
-				.filter(level => level.status === 'COMPLETED')
-				.some(
-					level =>
-						level.incharge.some(inchargeUser => allowedUsers.includes(inchargeUser)) ||
-						level.incharge_officers.some(({ _id }) =>
-							this.currentUserService.isCurrentUserOrOnBehalfUserExist({ targetUserId: _id }),
-						),
-				);
+			return (
+				data.checklistItem.incharge_levels
+					.filter(level => level.status === 'COMPLETED')
+					.some(
+						level =>
+							level.incharge.some(inchargeUser => allowedUsers.includes(inchargeUser)) ||
+							level.incharge_officers.some(({ _id }) =>
+								this.currentUserService.isCurrentUserOrOnBehalfUserExist({ targetUserId: _id }),
+							),
+					) || !!data.checklistItem.incharge.some((incharge: string) => allowedUsers.includes(incharge))
+			);
 		}
 		return !!data.checklistItem.incharge.some((incharge: string) => allowedUsers.includes(incharge));
 	}

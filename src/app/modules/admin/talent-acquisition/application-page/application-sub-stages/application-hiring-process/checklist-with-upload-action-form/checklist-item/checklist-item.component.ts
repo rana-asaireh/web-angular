@@ -214,6 +214,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				}, 1000);
 			}
 			this.loadWaitingMessage();
+			this.enabledChecklistItem = this.isEnabledChecklistItem();
 		}
 		if (changes.item.currentValue) {
 			this.haveApprovers = this.item?.can_confirm?.some(approvers => {
@@ -316,6 +317,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				});
 			}
 		}
+		console.log(this.inputField);
 	}
 
 	checkboxUpdated(event: any): void {
@@ -445,14 +447,16 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				if (this.item.document || this.item.input_definition?.type === DYNAMIC_DOCUMENT) {
 					if (this.item.can_confirm?.length) {
 						return (
-							this.lastAction.created_by._id?._id === this.currentUserObject?._id ||
+							(this.lastAction.created_by._id?._id === this.currentUserObject?._id &&
+								this.item.input_definition?.type !== DYNAMIC_DOCUMENT) ||
 							(this.item.input_definition?.type === DYNAMIC_DOCUMENT &&
 								this.checklistItemService.isCurrentUserIncharge({ checklistItem: this.item })) ||
 							this.lastAction.response?.status === CHECKLIST_STATUS_CODE.REJECTED
 						);
 					} else {
 						return (
-							this.lastAction.created_by._id?._id === this.currentUserObject?._id ||
+							(this.lastAction.created_by._id?._id === this.currentUserObject?._id &&
+								this.item.input_definition?.type === DYNAMIC_DOCUMENT) ||
 							(this.item.input_definition?.type === DYNAMIC_DOCUMENT &&
 								this.checklistItemService.isCurrentUserIncharge({ checklistItem: this.item })) ||
 							this.lastAction.response?.status === CHECKLIST_STATUS_CODE.REJECTED
@@ -468,6 +472,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			const userInCharge = this.item.incharge.some((incharegRole: string) =>
 				userRoles.includes(incharegRole.toLowerCase()),
 			);
+
 			if (
 				[CHECKLIST_STATUS_CODE.ACCEPTED, CHECKLIST_STATUS_CODE.CONFIRMED].includes(
 					this.lastAction.response?.status || -1,
@@ -478,28 +483,27 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			// if document upload, check if it not accepted yet, then the user who uploaded the file, can upload another one, if rejected any user can upload new file
 			if (this.item.document || this.item.input_definition?.type === DYNAMIC_DOCUMENT) {
 				if (this.item.can_confirm?.length) {
-					console.log(this.checklistItemService.isCurrentUserIncharge({ checklistItem: this.item }));
 					return (
-						this.lastAction.created_by._id?._id === this.currentUserObject?._id ||
+						(this.lastAction.created_by._id?._id === this.currentUserObject?._id &&
+							this.item.input_definition?.type !== DYNAMIC_DOCUMENT) ||
 						(this.lastAction.response?.status === CHECKLIST_STATUS_CODE.REJECTED && userInCharge) ||
 						(this.item.input_definition?.type === DYNAMIC_DOCUMENT &&
 							(!this.lastAction?.file ||
 								!!(
 									this.lastAction.file &&
-									(this.checklistItemService.isCurrentUserIncharge({ checklistItem: this.item }) ||
-										this.lastAction.created_by._id?._id === this.currentUserObject?._id)
+									this.checklistItemService.isCurrentUserIncharge({ checklistItem: this.item })
 								)))
 					);
 				} else {
 					return (
-						this.lastAction.created_by._id?._id === this.currentUserObject?._id ||
+						(this.lastAction.created_by._id?._id === this.currentUserObject?._id &&
+							this.item.input_definition?.type !== DYNAMIC_DOCUMENT) ||
 						(this.lastAction.response?.status === CHECKLIST_STATUS_CODE.REJECTED && userInCharge) ||
 						(this.item.input_definition?.type === DYNAMIC_DOCUMENT &&
 							(!this.lastAction?.file ||
 								!!(
 									this.lastAction.file &&
-									(this.checklistItemService.isCurrentUserIncharge({ checklistItem: this.item }) ||
-										this.lastAction.created_by._id?._id === this.currentUserObject?._id)
+									this.checklistItemService.isCurrentUserIncharge({ checklistItem: this.item })
 								)))
 					);
 				}
