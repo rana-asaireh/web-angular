@@ -511,7 +511,8 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				// here we need to check if item has value, if yes, then the user who set that value can change it only, if there is no value, then any one can set it
 				return (
 					this.lastAction.created_by._id?._id === this.currentUserObject?._id ||
-					this.checklistItemService.isCurrentUserIncharge({ checklistItem: this.item })
+					this.checklistItemService.isCurrentUserIncharge({ checklistItem: this.item }) ||
+					this.isOfficerAndInCharge
 				);
 			}
 		}
