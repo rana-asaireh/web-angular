@@ -1007,7 +1007,7 @@ export class MainNavMenuService {
 				userType: USER_TYPES.SYSTEM,
 				title: 'settings.form_builder.reg_form_builder',
 				icon: 'ri-edit-box-fill',
-				link: '',
+				link: '/system-admin/form-builder/fields-builder',
 				hasPermission: this.currentUserService.getUserType() === USER_TYPES.SYSTEM,
 				children: [
 					{
