@@ -9,7 +9,7 @@ import {
 	SimpleChanges,
 	ViewChild,
 } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { FormArray, FormGroup } from '@angular/forms';
 import { NgbActiveModal, NgbModal, NgbTimeStruct } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { Applicant, CurrentStage, InterviewSlotGET } from '@shared/models/applicant';
@@ -831,10 +831,23 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		this.interviewActionFromEditMode = true;
 		this.interviewFormSubmitted = false;
 		this.interviewForm.reset();
+		this.resetAdditionalInformation();
 		this.interviewForm.enable();
 		this.hasActiveInterview = false;
 		this.selectedDates = {};
 		this.hasActiveInterview = false;
+	}
+
+	resetAdditionalInformation() {
+		Object.entries((this.interviewForm?.controls?.additional_information as FormGroup).controls).forEach(
+			([_, value]) => {
+				if (value instanceof FormArray) {
+					value.clear();
+				} else {
+					value.reset();
+				}
+			},
+		);
 	}
 
 	inviteToInterview(): void {
@@ -997,10 +1010,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				slots: getInterviewPayloadSlots(formValue, this.selectedDates),
 				additional_information: this.extraFieldsService.formatPayloadToApi(
 					formValue.additional_information,
-					this.interviewAdditionalInputs?.map(input => ({
-						...input,
-						value: input.value?.filter((item: DynamicInput) => item !== null && item !== undefined),
-					})),
+					this.interviewAdditionalInputs,
 				),
 			})
 			.subscribe(
