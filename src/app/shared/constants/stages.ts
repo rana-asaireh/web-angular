@@ -54,6 +54,7 @@ export const CHECKLIST_STATUS = {
 	CONFIRMED: 'confirmed',
 };
 export const CHECKLIST_STATUS_CODE = {
+	UNDEFINED: -1,
 	PENDING: 2,
 	ACCEPTED: 1,
 	REJECTED: 0,
@@ -97,6 +98,7 @@ export const USER_ACTION = {
 	AGENCY: 'Agency',
 };
 
+// the keys are defined based on what we select on custom email dropdown
 export const CUSTOM_EMAIL_ACTION = {
 	[`${EMAIL_ACTION.MOVE_TO_NEXT_STAGE} - ${USER_ACTION.CANDIDATE}`]: {
 		action: EMAIL_ACTION.MOVE_TO_NEXT_STAGE,

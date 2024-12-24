@@ -146,12 +146,13 @@ export class CustomEmailsChecklistComponent implements OnChanges {
 			this.sendMovedtoNextInChargeCustomEmail.options = this.customEmailsOptions;
 			if (this.itemObject) {
 				this.initializeFormData();
-				this.patchValue(this.itemObject);
+				this.patchValue();
 			}
 			this.keyReference = Math.random();
 		}
 	}
 
+	// TODO : remove the initialization
 	initializeFormData(): void {
 		this.form.addControl('shared_with_agency_custom_email', new FormControl(''));
 		this.form.addControl('move_next_stage_incharge_custom_email', new FormControl(''));
@@ -170,57 +171,48 @@ export class CustomEmailsChecklistComponent implements OnChanges {
 		this.form.addControl('checklist_next_incharge_custom_email', new FormControl(''));
 	}
 
-	patchValue(itemObject: CheckListItem): void {
-		const inchargeCustomEmail = itemObject.custom_emails
-			?.find(
-				(emailAction: CustomEmail) =>
-					emailAction.action === EMAIL_ACTION.MOVE_TO_NEXT_STAGE &&
-					emailAction.send_to === USER_ACTION.INCHARGE,
-			)
-			?.email_list?.find(email => email.level === 1)?.email as AlertTemplate;
-
-		const inchargeLevel2CustomEmail = itemObject.custom_emails
-			?.find(
-				(emailAction: CustomEmail) =>
-					emailAction.action === EMAIL_ACTION.MOVE_TO_NEXT_STAGE &&
-					emailAction.send_to === USER_ACTION.INCHARGE,
-			)
-			?.email_list?.find(email => email.level === 2)?.email as AlertTemplate;
-		const secondInchargeCustomEmail = itemObject.custom_emails
-			?.find(
-				(emailAction: CustomEmail) =>
-					emailAction.action === EMAIL_ACTION.MOVE_TO_NEXT_STAGE &&
-					emailAction.send_to === USER_ACTION.INCHARGE,
-			)
-			?.email_list?.find(email => email.level === 2)?.email as AlertTemplate;
-		const moveToNextStageCandidateCustomEmail = itemObject.custom_emails?.find(
-			(emailAction: CustomEmail) =>
-				emailAction.action === EMAIL_ACTION.MOVE_TO_NEXT_STAGE && emailAction.send_to === USER_ACTION.CANDIDATE,
-		)?.email_list?.[0]?.email as AlertTemplate;
-		const sharedWithAgencyCustomEmail = itemObject.custom_emails?.find(
-			(emailAction: CustomEmail) => emailAction.action === EMAIL_ACTION.SHARE_WITH_AGENCY,
-		)?.email_list?.[0]?.email as AlertTemplate;
-		const medicalCheckupHospitalCustomEmail = itemObject.custom_emails?.find(
-			(emailAction: CustomEmail) =>
-				emailAction.action === EMAIL_ACTION.MEDICAL_CHECKUP && emailAction.send_to === USER_ACTION.HOSPITAL,
-		)?.email_list?.[0]?.email as AlertTemplate;
-		const medicalCheckupCandidateCustomEmail = itemObject.custom_emails?.find(
-			(emailAction: CustomEmail) =>
-				emailAction.action === EMAIL_ACTION.MEDICAL_CHECKUP && emailAction.send_to === USER_ACTION.CANDIDATE,
-		)?.email_list?.[0]?.email as AlertTemplate;
-		const incharegeLevel2CandidateCustomEmail = itemObject.custom_emails?.find(
-			(emailAction: CustomEmail) =>
-				emailAction.action === EMAIL_ACTION.CANDIDATE_INCHARGE_LEVEL_2 &&
-				emailAction.send_to === USER_ACTION.CANDIDATE,
-		)?.email_list?.[0]?.email as AlertTemplate;
-		const nextInchargeCustomEmail = itemObject.custom_emails?.find(
-			(emailAction: CustomEmail) =>
-				emailAction.action === EMAIL_ACTION.CHECKLIST_NEXT_INCHARGE &&
-				emailAction.send_to === USER_ACTION.INCHARGE,
-		)?.email_list?.[0]?.email as AlertTemplate;
+	patchValue(): void {
+		const inchargeCustomEmail = this.findCustomEmailFromAction({
+			action: EMAIL_ACTION.MOVE_TO_NEXT_STAGE,
+			level: 1,
+			send_to: USER_ACTION.INCHARGE,
+		});
+		const inchargeLevel2CustomEmail = this.findCustomEmailFromAction({
+			action: EMAIL_ACTION.MOVE_TO_NEXT_STAGE,
+			level: 2,
+			send_to: USER_ACTION.INCHARGE,
+		});
+		const secondInchargeCustomEmail = this.findCustomEmailFromAction({
+			action: EMAIL_ACTION.MOVE_TO_NEXT_STAGE,
+			level: 2,
+			send_to: USER_ACTION.INCHARGE,
+		});
+		const moveToNextStageCandidateCustomEmail = this.findCustomEmailFromAction({
+			action: EMAIL_ACTION.MOVE_TO_NEXT_STAGE,
+			send_to: USER_ACTION.CANDIDATE,
+		});
+		const sharedWithAgencyCustomEmail = this.findCustomEmailFromAction({
+			action: EMAIL_ACTION.SHARE_WITH_AGENCY,
+		});
+		const medicalCheckupHospitalCustomEmail = this.findCustomEmailFromAction({
+			action: EMAIL_ACTION.MEDICAL_CHECKUP,
+			send_to: USER_ACTION.HOSPITAL,
+		});
+		const medicalCheckupCandidateCustomEmail = this.findCustomEmailFromAction({
+			action: EMAIL_ACTION.MEDICAL_CHECKUP,
+			send_to: USER_ACTION.CANDIDATE,
+		});
+		const inchargeLevel2CandidateCustomEmail = this.findCustomEmailFromAction({
+			action: EMAIL_ACTION.CANDIDATE_INCHARGE_LEVEL_2,
+			send_to: USER_ACTION.CANDIDATE,
+		});
+		const nextInchargeCustomEmail = this.findCustomEmailFromAction({
+			action: EMAIL_ACTION.CHECKLIST_NEXT_INCHARGE,
+			send_to: USER_ACTION.INCHARGE,
+		});
 		this.form?.patchValue({
 			incharge_candidate_custom_email_enabled: !!moveToNextStageCandidateCustomEmail,
-			incharge_candidate_level2_custom_email_enabled: !!incharegeLevel2CandidateCustomEmail,
+			incharge_candidate_level2_custom_email_enabled: !!inchargeLevel2CandidateCustomEmail,
 			checklist_next_incharge_custom_email_enabled: !!nextInchargeCustomEmail,
 			incharge_custom_email_enabled: !!inchargeCustomEmail,
 			incharge_level2_custom_email_enabled: !!inchargeLevel2CustomEmail,
@@ -239,7 +231,7 @@ export class CustomEmailsChecklistComponent implements OnChanges {
 			medical_checkup_candidate_custom_email:
 				medicalCheckupCandidateCustomEmail?._id || medicalCheckupCandidateCustomEmail,
 			incharge_level2_candidate_custom_email:
-				incharegeLevel2CandidateCustomEmail?._id || incharegeLevel2CandidateCustomEmail,
+				inchargeLevel2CandidateCustomEmail?._id || inchargeLevel2CandidateCustomEmail,
 			checklist_next_incharge_custom_email: nextInchargeCustomEmail?._id || nextInchargeCustomEmail,
 		});
 		this.addCurrentOption(this.sharedWithAgencyCustomEmail, sharedWithAgencyCustomEmail);
@@ -248,15 +240,55 @@ export class CustomEmailsChecklistComponent implements OnChanges {
 		this.addCurrentOption(this.moveNextStageCandidateCustomEmail, moveToNextStageCandidateCustomEmail);
 		this.addCurrentOption(this.medicalCheckupHospitalCustomEmail, medicalCheckupHospitalCustomEmail);
 		this.addCurrentOption(this.medicalCheckupCandidateCustomEmail, medicalCheckupCandidateCustomEmail);
-		this.addCurrentOption(this.inchargeCandidateLevel2CandidateCustomEmail, incharegeLevel2CandidateCustomEmail);
+		this.addCurrentOption(this.inchargeCandidateLevel2CandidateCustomEmail, inchargeLevel2CandidateCustomEmail);
 		this.addCurrentOption(this.sendMovedtoNextInChargeCustomEmail, nextInchargeCustomEmail);
 		this.keyReference = Math.random();
+	}
+
+	findCustomEmailFromAction({
+		action,
+		send_to,
+		level = 0,
+	}: {
+		action: string;
+		send_to?: string;
+		level?: number;
+	}): AlertTemplate {
+		const customEmailArray = this.itemObject?.custom_emails?.find(
+			(emailAction: CustomEmail) =>
+				emailAction.action === action && (send_to ? emailAction.send_to === send_to : true),
+		);
+		if (level) {
+			return customEmailArray?.email_list?.find(email => email.level === level)?.email as AlertTemplate;
+		}
+
+		return customEmailArray?.email_list?.[0]?.email as AlertTemplate;
 	}
 
 	addCurrentOption(input: DynamicInput, email: AlertTemplate): void {
 		if (input.config && email) {
 			input.config.currentOption = { id: -1, key: email?._id, value: email?.name };
 		}
+	}
+
+	get canShowInchargeEmailCheckbox(): boolean {
+		const { level1_incharge, document, two_way_upload } = this.form?.value;
+		const firstLevelInchargeTwoWayUpload = level1_incharge;
+		return (
+			((this.hasInchargeRecruiter || this.hasInchargeHiringManager || this.hasInchargeOfficer) &&
+				(!document || !two_way_upload)) ||
+			(document &&
+				two_way_upload &&
+				(firstLevelInchargeTwoWayUpload?.includes(IN_CHARGE.RECRUITER) ||
+					firstLevelInchargeTwoWayUpload?.includes(IN_CHARGE.HIRING_MANAGER) ||
+					firstLevelInchargeTwoWayUpload?.includes(IN_CHARGE.OFFICER) ||
+					firstLevelInchargeTwoWayUpload?.includes(IN_CHARGE.AGENCY)))
+		);
+	}
+
+	get canShowMoveToNextInchargeUser(): boolean {
+		const { inchargeLevels, two_way_upload, document } = this.form?.value;
+		return inchargeLevels?.length > 1 && !two_way_upload && !document;
 	}
 
 	get hasInchargeRecruiter(): boolean {

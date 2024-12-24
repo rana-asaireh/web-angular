@@ -141,6 +141,14 @@ export interface InchargeLevels {
 	incharge_officers: User[];
 	status?: string;
 }
+export interface InchargeFormModel {
+	uploadFromRecruiter: boolean;
+	uploadFromHiringManager: boolean;
+	uploadFromAgency: boolean;
+	uploadFromCandidate: boolean;
+	uploadFromOfficer: boolean;
+	incharge_officers: string[];
+}
 
 export interface ActionCategory {
 	_id: string;

@@ -90,11 +90,12 @@ export class ChecklistItemService {
 						),
 					)?.length)
 		) {
+			//check if the current incharge user did the action before
 			if (this.isCurrentUserIncharge({ checklistItem: item, isCompletedHisAction: true })) {
 				return true;
 			}
 			// return true if the current user role is listed in the "incharge" roles
-			// if super admin, can do anything, if recrui;ter, need to see it to approve/reject
+			// if super admin, can do anything, if recruiter, need to see it to approve/reject
 
 			if (
 				this.currentUserService.isSuperAdmin() ||
@@ -150,17 +151,18 @@ export class ChecklistItemService {
 		checklistValues: ChecklistResponse[],
 	): ActionCategory {
 		const checkListWithCurrentApprover = category?.check_list?.map((checkListItem: CheckListItem) => {
-			const checklist = checklistValues?.find(
-				checklistValuesItem => checklistValuesItem?.checklist?._id === checkListItem?._id,
-			);
+			const { incharge, incharge_officers, incharge_levels, current_approver, can_confirm, actions } =
+				checklistValues?.find(checklistValuesItem => checklistValuesItem?.checklist?._id === checkListItem?._id)
+					?.checklist || {};
+
 			return {
 				...checkListItem,
-				incharge: checklist?.checklist?.incharge || checkListItem?.incharge,
-				incharge_officers: checklist?.checklist?.incharge_officers || checkListItem?.incharge_officers,
-				incharge_levels: checklist?.checklist?.incharge_levels || checkListItem?.incharge_levels,
-				current_approver: checklist?.checklist?.current_approver as Approver,
-				can_confirm: checklist?.checklist?.can_confirm as Approver[],
-				actions: checklist?.actions || [],
+				incharge: incharge || checkListItem?.incharge,
+				incharge_officers: incharge_officers || checkListItem?.incharge_officers,
+				incharge_levels: incharge_levels || checkListItem?.incharge_levels,
+				current_approver: current_approver as Approver,
+				can_confirm: can_confirm as Approver[],
+				actions: actions || [],
 			};
 		});
 		category = {
@@ -198,18 +200,28 @@ export class ChecklistItemService {
 			allowedUsers.push(IN_CHARGE.HIRING_MANAGER);
 		}
 		if (data?.isCompletedHisAction) {
-			return (
-				data.checklistItem.incharge_levels
-					.filter(level => level.status === 'COMPLETED')
-					.some(
-						level =>
-							level.incharge.some(inchargeUser => allowedUsers.includes(inchargeUser)) ||
-							level.incharge_officers.some(({ _id }) =>
-								this.currentUserService.isCurrentUserOrOnBehalfUserExist({ targetUserId: _id }),
-							),
-					) || !!data.checklistItem.incharge.some((incharge: string) => allowedUsers.includes(incharge))
-			);
+			return this.isCurrentUserDidActionOrIncharge({ checklistItem: data.checklistItem, allowedUsers });
 		}
 		return !!data.checklistItem.incharge.some((incharge: string) => allowedUsers.includes(incharge));
+	}
+
+	isCurrentUserDidActionOrIncharge({
+		checklistItem,
+		allowedUsers,
+	}: {
+		checklistItem: CheckListItem;
+		allowedUsers: string[];
+	}): boolean {
+		return (
+			checklistItem.incharge_levels
+				.filter(level => level.status === 'COMPLETED')
+				.some(
+					level =>
+						level.incharge.some(inchargeUser => allowedUsers.includes(inchargeUser)) ||
+						level.incharge_officers.some(({ _id }) =>
+							this.currentUserService.isCurrentUserOrOnBehalfUserExist({ targetUserId: _id }),
+						),
+				) || !!checklistItem.incharge.some((incharge: string) => allowedUsers.includes(incharge))
+		);
 	}
 }

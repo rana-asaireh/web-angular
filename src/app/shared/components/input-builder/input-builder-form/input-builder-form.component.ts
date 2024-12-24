@@ -422,7 +422,16 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 				value: additionalOption.value,
 			});
 		});
-		console.log(this.inputTypes.options);
+	}
+
+	getAvailableInputTypesAsOptions(): Option[] {
+		return this.availableInputTypes.map((inputType: string, index: number) => {
+			return {
+				id: index,
+				key: inputType,
+				value: inputType,
+			};
+		});
 	}
 
 	initializeForm(): void {
@@ -441,13 +450,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		});
 
 		// show sub/all input types options
-		this.availableInputTypesOption = this.availableInputTypes.map((inputType: string, index: number) => {
-			return {
-				id: index,
-				key: inputType,
-				value: inputType,
-			};
-		});
+		this.availableInputTypesOption = this.getAvailableInputTypesAsOptions();
 		this.fillAdditionalInputTypes();
 
 		// in update case init the values
