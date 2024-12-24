@@ -2,11 +2,13 @@ import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChange
 import { FormGroup } from '@angular/forms';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { Folder, FoldersList } from '@shared/models/folder.model';
+import { ADMIN_ROLES } from '@shared/constants/roles';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { Pagination } from '@shared/models/pagination.model';
 import { getPaginationInitials } from '@shared/constants/general';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 @Component({
 	selector: 'hyr-add-to-folder-modal',
 	templateUrl: './add-to-folder-modal.component.html',
@@ -43,8 +45,13 @@ export class AddToFolderModalComponent implements OnChanges, OnInit {
 	});
 	createNewFolderModalReference: NgbModalRef | null = null;
 	folderItems: Folder[] = [];
+	canCreate = false;
 
-	constructor(private inputsGeneratorService: InputsGeneratorService, private modalService: NgbModal) {}
+	constructor(
+		private inputsGeneratorService: InputsGeneratorService,
+		private modalService: NgbModal,
+		private currentUserService: CurrentUserService,
+	) {}
 
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes.folderList) {
@@ -55,6 +62,11 @@ export class AddToFolderModalComponent implements OnChanges, OnInit {
 
 	ngOnInit(): void {
 		this.form.addControl('folderName', this.inputsGeneratorService.generateFormControl(this.folderName));
+		this.initRoles();
+	}
+
+	initRoles(): void {
+		this.canCreate = this.currentUserService.hasPermission(ADMIN_ROLES.FOLDERS_CREATE);
 	}
 
 	openCreateNewFolder(): void {
