@@ -15,7 +15,7 @@ export const getLastStageColumnsSchema = (): ColumnsSchema[] => {
 			key: 'job_total_candidates',
 		},
 		{
-			header: '',
+			header: 'dashboard.job_details',
 			key: 'application_details',
 		},
 	];
