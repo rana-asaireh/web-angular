@@ -11,6 +11,7 @@ export class TextareaComponent implements OnInit {
 	@Input() input: InputBase<string>;
 	@Input() form: FormGroup = new FormGroup({});
 	@Output() inputUpdated = new EventEmitter<any>();
+	@Output() inputBlur = new EventEmitter<any>();
 
 	constructor() {
 		this.input = {
@@ -70,5 +71,10 @@ export class TextareaComponent implements OnInit {
 	}
 	get field(): AbstractControl | null {
 		return this.form.get(this.input.key);
+	}
+
+	onBlur(): void {
+		this.form?.controls?.[this.input?.key]?.setValue(this.form?.controls?.[this.input.key]?.value?.trim());
+		this.inputBlur.emit({ input: this.input, control: this.form?.controls?.[this.input.key] });
 	}
 }
