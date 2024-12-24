@@ -34,7 +34,6 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 	@Output() selectCurrentPage = new EventEmitter<boolean>();
 	@Output() selectAllPages = new EventEmitter();
 	@Output() dataReseted = new EventEmitter();
-	@Input() resetCurrentPage = false;
 	form: FormGroup = new FormGroup({});
 	actions: JobAction[] = [];
 	selectedCount = 0;
@@ -115,7 +114,6 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 			this.updateSelectionCounter();
 			this.prepareJobList();
 		}
-
 		this.checkIfThereArePendingJobs();
 		this.updatedHasSelectedItems();
 		this.updateCanShowActionButtons();
