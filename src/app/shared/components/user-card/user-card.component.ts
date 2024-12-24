@@ -1,6 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { Role, User } from '@shared/models/user.model';
+import { User } from '@shared/models/user.model';
 import { PRIMARY_OUTLET, Router, UrlSegment, UrlSegmentGroup, UrlTree } from '@angular/router';
 import { apiPaths } from '@shared/api-paths';
 import { DEFAULT_USER_LOGO_CLASS, USER_TYPES } from '@shared/constants/users';
@@ -12,8 +12,7 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { NgbDropdown } from '@ng-bootstrap/ng-bootstrap';
 import { BREAK_POINTS } from '@shared/constants/general';
 import { SocketService } from '@shared/services/socket/socket.service';
-import { LANGUAGE } from '@shared/constants/website-settings';
-import { properCase } from '@shared/utilities/string';
+import { RolesService } from '../../../modules/admin/roles/services/roles.service';
 
 @Component({
 	selector: 'hyr-user-card',
@@ -46,6 +45,7 @@ export class UserCardComponent implements OnInit {
 		private websiteSettingsService: WebsiteSettingsService,
 		private authService: AuthService,
 		private socketService: SocketService,
+		private rolesService: RolesService,
 	) {}
 
 	ngOnInit(): void {
@@ -55,15 +55,15 @@ export class UserCardComponent implements OnInit {
 		const userData = this.currentUserService.getUserData();
 		if (userData) {
 			this.user = userData.user;
-			const currentLanguage = this.currentUserService.getCurrentLanguage();
-			this.userRole = this.getRoleNameByLanguage(this.user.roles, currentLanguage);
+			this.userRole = this.rolesService.getRoleNameByLanguage({ roles: this.user.roles });
 		}
 		this.currentUserService.userData$.subscribe(data => {
 			if (data && data.user) {
 				const currentUser = data.user;
 				this.user = currentUser;
-				const currentLanguage = this.currentUserService.getCurrentLanguage();
-				this.userRole = this.getRoleNameByLanguage(currentUser.roles, currentLanguage);
+				this.userRole = this.rolesService.getRoleNameByLanguage({
+					roles: currentUser.roles,
+				});
 				if (currentUser.profile_picture) {
 					this.userLogo = apiPaths.files.getFile.replace(
 						'{file_key}',
@@ -85,20 +85,6 @@ export class UserCardComponent implements OnInit {
 		this.router.events.subscribe(() => {
 			this.checkCurrentUserPath();
 		});
-	}
-
-	getRoleNameByLanguage(roles: Role[], currentLanguage: string): string {
-		if (!roles || roles.length === 0) {
-			return '';
-		}
-		return roles
-			.filter((role: any) => !role.hidden)
-			.map((role: Role) => {
-				const roleName =
-					currentLanguage === LANGUAGE.AR ? role.translations?.AR?.name : role.translations?.EN?.name;
-				return properCase(roleName || role.name);
-			})
-			.join(', ');
 	}
 
 	checkCurrentUserPath(): void {
