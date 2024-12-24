@@ -159,13 +159,12 @@ export class ListComponent implements OnInit, OnChanges {
 			},
 			headerTitle = '',
 			rolePrefix = '',
-			isDragAndDrop = false,
 			showLettersFilter = false,
 			defaultModal = true,
 			extraFields = [],
 			loadItem = false,
-			isIconCard = false,
 		} = dropdownConfig;
+		const { isDragAndDrop = false, isIconCard = false } = dropdownConfig?.schemaConfig || {};
 		this.apiPathsObject = apiPathsObject;
 		this.headerTitle = headerTitle;
 		this.rolePrefix = rolePrefix;
