@@ -923,6 +923,10 @@
             "interviewFormExtraFields_create": "حقول المقابلة الإضافية - إنشاء",
             "interviewFormExtraFields_update": "حقول المقابلة الإضافية - تعديل",
             "interviewFormExtraFields_delete": "حقول المقابلة الإضافية - حذف",
+            "company": "الشركة",
+            "company_create": "الشركة - إنشاء",
+            "company_update": "الشركة - تعديل",
+            "company_delete": "الشركة - حذف",
             "jobVacancyRequisitions": "طلب شاغر وظيفي",
             "jobVacancyRequisitions_update": "طلب شاغر وظيفي - تحديث"
         },

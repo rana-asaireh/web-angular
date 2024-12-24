@@ -917,6 +917,10 @@
             "interviewFormExtraFields_create": "Interview Extra Fields - Create",
             "interviewFormExtraFields_update": "Interview Extra Fields - Update",
             "interviewFormExtraFields_delete": "Interview Extra Fields - Delete",
+            "company": "Company",
+            "company_create": "Company - Create",
+            "company_update": "Company - Update",
+            "company_delete": "Company - Delete",
             "jobVacancyRequisitions": "Job Vacancy Requisition",
             "jobVacancyRequisitions_update": "Job Vacancy Requisition - Update"
         },
