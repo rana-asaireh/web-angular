@@ -76,7 +76,7 @@ export class DynamicPagesSettingsComponent implements OnInit, AfterViewInit {
 
 	ngAfterViewInit(): void {
 		if (this.htmlEditor && this.javascriptEditor) {
-			// ace.config.set('fontSize', '14px');
+			ace.config.set('fontSize', '14px');
 			ace.config.set(
 				'basePath',
 				environment.onPrem
