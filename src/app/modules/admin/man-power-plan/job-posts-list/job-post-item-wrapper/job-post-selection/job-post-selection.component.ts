@@ -62,6 +62,8 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 		},
 	});
 	isTherePendingJobs = false;
+	hasSelectedItems = false;
+	canShowActionButtons = false;
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -114,12 +116,9 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 			this.prepareJobList();
 		}
 
-		if (changes?.resetCurrentPage?.currentValue) {
-			this.form?.controls?.selectFirstPage?.setValue(false);
-			this.selectFirstPage.value = false;
-		}
-
 		this.checkIfThereArePendingJobs();
+		this.updatedHasSelectedItems();
+		this.updateCanShowActionButtons();
 	}
 
 	setInitSelectionCounter(): void {
@@ -206,11 +205,7 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 						classname: 'bg-success text-light',
 					});
 				}
-				this.form?.controls?.selectFirstPage?.setValue(false);
-				this.selectFirstPage.value = false;
-				this.selectFirstPage.label = 'man_power_plan.select_current_page';
-				this.selectedJobs = [];
-				this.dataReseted.emit();
+				this.resetJobSelectionStates();
 			});
 	}
 
@@ -322,11 +317,33 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 	}
 
 	checkIfThereArePendingJobs(): void {
-		const hasPendingJobs = this.jobPostList.some(
+		this.isTherePendingJobs = this.jobPostList.some(
 			(job: JobPost) => job?.latest_status?.status?.name === JOB_STATUS.REQUESTED_PENDING,
 		);
-		const isPageSelected = this.selectedCount && this.selectFirstPage.value;
-		this.isTherePendingJobs =
-			(this.allSelected && hasPendingJobs) || isPageSelected || this.selectedJobs.length > 0;
+	}
+
+	updatedHasSelectedItems(): void {
+		this.hasSelectedItems =
+			(!this.allSelected &&
+				(!!this.selectFirstPage.value || !!this.selectedJobs.length || !!this.selectedCount)) ||
+			(this.allSelected && !this.isTherePendingJobs);
+	}
+
+	updateCanShowActionButtons(): void {
+		this.canShowActionButtons =
+			(this.allSelected ||
+				(!!this.selectedCount && !!this.selectFirstPage.value) ||
+				!!this.selectedJobs.length) &&
+			this.isTherePendingJobs;
+	}
+
+	resetJobSelectionStates(): void {
+		this.form?.controls?.selectFirstPage?.setValue(false);
+		this.selectFirstPage.value = false;
+		this.selectedJobs = [];
+		this.isTherePendingJobs = false;
+		this.allSelected = false;
+		this.form.controls.selectAllPage.setValue(false);
+		this.dataReseted.emit();
 	}
 }
