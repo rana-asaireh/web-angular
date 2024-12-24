@@ -49,7 +49,9 @@
 </div>
 <hyr-no-results-found
 	*ngIf="!dataList?.length"
-	[noResultsFound]="!dataList?.length"
+	[noResultsFound]="true"
 	[withPadding]="false"
 	[withMinVH100]="false"
+	[iconWithBackground]="false"
+	[withH100]="true"
 ></hyr-no-results-found>
