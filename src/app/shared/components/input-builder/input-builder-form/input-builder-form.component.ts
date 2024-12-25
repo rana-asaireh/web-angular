@@ -10,7 +10,7 @@ import {
 	SimpleChanges,
 } from '@angular/core';
 import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
-import { InputBase } from '@shared/components/form-inputs/input-base';
+import { InputBase, Option } from '@shared/components/form-inputs/input-base';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
@@ -65,6 +65,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 	@Input() showIsSensitiveDataCheckbox = false;
 	@Input() showConfirmationMessageForSensitiveDataCheckbox = true;
 	@Input() showTranslatedLabels = false;
+	availableInputTypesOption: Option[] = [];
 	isSensitiveCheckboxShown = false;
 	selectedDropDownValue: DROPDOWN_VALUES | string | undefined;
 	selectedInputTypeValue: string | undefined;
@@ -409,16 +410,29 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 
 	ngOnChanges(simpleChanges: SimpleChanges): void {
 		if (simpleChanges?.additionalInputOptions?.currentValue) {
-			this.additionalInputOptions.forEach((additionalOption, index) => {
-				if (!this.inputTypes.options?.find(option => option.key === additionalOption.key)) {
-					this.inputTypes.options?.push({
-						id: this.inputTypes.options.length + index,
-						key: additionalOption.key,
-						value: additionalOption.value,
-					});
-				}
-			});
+			this.fillAdditionalInputTypes();
 		}
+	}
+
+	fillAdditionalInputTypes(): void {
+		this.inputTypes.options = [...this.availableInputTypesOption];
+		this.additionalInputOptions.forEach((additionalOption, index) => {
+			this.inputTypes.options?.push({
+				id: this.inputTypes.options.length + index,
+				key: additionalOption.key,
+				value: additionalOption.value,
+			});
+		});
+	}
+
+	getAvailableInputTypesAsOptions(): Option[] {
+		return this.availableInputTypes.map((inputType: string, index: number) => {
+			return {
+				id: index,
+				key: inputType,
+				value: inputType,
+			};
+		});
 	}
 
 	initializeForm(): void {
@@ -437,22 +451,8 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		});
 
 		// show sub/all input types options
-		this.inputTypes.options = this.availableInputTypes.map((inputType: string, index: number) => {
-			return {
-				id: index,
-				key: inputType,
-				value: inputType,
-			};
-		});
-		if (this.additionalInputOptions.length) {
-			this.additionalInputOptions.forEach((additionalOption, index) => {
-				this.inputTypes.options?.push({
-					id: index + 6,
-					key: additionalOption.key,
-					value: additionalOption.value,
-				});
-			});
-		}
+		this.availableInputTypesOption = this.getAvailableInputTypesAsOptions();
+		this.fillAdditionalInputTypes();
 
 		// in update case init the values
 		if (this.inputData) {
