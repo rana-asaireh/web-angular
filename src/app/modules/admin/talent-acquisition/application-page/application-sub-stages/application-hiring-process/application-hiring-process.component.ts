@@ -839,15 +839,13 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	}
 
 	resetAdditionalInformation() {
-		Object.entries((this.interviewForm?.controls?.additional_information as FormGroup).controls).forEach(
-			([_, value]) => {
-				if (value instanceof FormArray) {
-					value.clear();
-				} else {
-					value.reset();
-				}
-			},
-		);
+		Object.values((this.interviewForm?.controls?.additional_information as FormGroup).controls).forEach(value => {
+			if (value instanceof FormArray) {
+				value.clear();
+			} else {
+				value.reset();
+			}
+		});
 	}
 
 	inviteToInterview(): void {
