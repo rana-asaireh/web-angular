@@ -160,7 +160,7 @@ html {
 .modal-lg,
 .modal-xl {
 	.modal-scrollable-container {
-		max-height: calc(100vh - 260px);
+		max-height: calc(100vh - 265px);
 		@media (max-width: $lg) {
 			max-height: calc(100vh - 304px);
 		}
