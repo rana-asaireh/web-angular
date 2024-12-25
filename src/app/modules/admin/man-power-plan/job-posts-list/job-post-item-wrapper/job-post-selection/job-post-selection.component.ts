@@ -28,7 +28,7 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 	@Input() selectedJobs: string[] = [];
 	@Input() totalPages = 0;
 	@Input() jobPostList: JobPost[] = [];
-	selectedJobPostList: JobPost[] = [];
+	@Input() selectedJobPostList: JobPost[] = [];
 	@Input() received = false;
 	@Input() websiteSettings!: WebsiteSettings;
 	@Output() selectCurrentPage = new EventEmitter<boolean>();
@@ -114,10 +114,8 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 		if (changes?.selectedJobs?.currentValue) {
 			this.updateSelectionCounter();
 			this.prepareJobList();
+			this.updatedHasSelectedItems();
 		}
-		this.checkIfThereArePendingJobs();
-		this.updatedHasSelectedItems();
-		this.updateCanShowActionButtons();
 	}
 
 	setInitSelectionCounter(): void {
@@ -154,16 +152,19 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 	}
 
 	prepareJobList(): void {
-		this.selectedJobPostList = [];
-		this.selectedJobs.forEach(jobId => {
-			const job = this.jobPostList.find(jobPost => jobPost._id === jobId);
-			if (job) {
-				this.selectedJobPostList.push(job);
-			}
-		});
+		if (!this.allSelected) {
+			this.selectedJobPostList = [];
+			this.selectedJobs.forEach(jobId => {
+				const job = this.jobPostList.find(jobPost => jobPost._id === jobId);
+				if (job) {
+					this.selectedJobPostList.push(job);
+				}
+			});
+		}
 	}
 
 	openAddRecruiterModal(action: JobAction): void {
+		const currentSelectedJobs: JobPost[] = this.getCurrentAllSelected();
 		if (this.selectedCount && !this.selectedJobPostList.length && !this.allSelected) {
 			this.prepareJobList();
 		}
@@ -171,7 +172,9 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 			centered: true,
 			backdrop: 'static',
 		});
-		this.addRecruiterModalRef.componentInstance.jobPostList = this.selectedJobPostList;
+		this.addRecruiterModalRef.componentInstance.jobPostList = this.allSelected
+			? currentSelectedJobs
+			: this.selectedJobPostList;
 		this.addRecruiterModalRef.componentInstance.bulkApprove = true;
 		this.addRecruiterModalRef.componentInstance.selectAllJobs = this.allSelected;
 		this.addRecruiterModalRef.componentInstance.selectedJobs = this.selectedJobs;
@@ -183,6 +186,19 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 			},
 			() => {},
 		);
+	}
+
+	getCurrentAllSelected(): JobPost[] {
+		const selectedJobs: JobPost[] = [];
+		if (this.allSelected) {
+			this.selectedJobs.forEach(jobId => {
+				const job = this.selectedJobPostList.find(jobPost => jobPost._id === jobId);
+				if (job) {
+					selectedJobs.push(job);
+				}
+			});
+		}
+		return selectedJobs;
 	}
 
 	// preform an action on job post like: approve, reject
@@ -315,25 +331,10 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 		}
 	}
 
-	checkIfThereArePendingJobs(): void {
-		this.isTherePendingJobs = this.jobPostList.some(
-			(job: JobPost) => job?.latest_status?.status?.name === JOB_STATUS.REQUESTED_PENDING,
-		);
-	}
-
 	updatedHasSelectedItems(): void {
 		this.hasSelectedItems =
-			(!this.allSelected &&
-				(!!this.selectFirstPage.value || !!this.selectedJobs.length || !!this.selectedCount)) ||
-			(this.allSelected && !this.isTherePendingJobs);
-	}
-
-	updateCanShowActionButtons(): void {
-		this.canShowActionButtons =
-			(this.allSelected ||
-				(!!this.selectedCount && !!this.selectFirstPage.value) ||
-				!!this.selectedJobs.length) &&
-			this.isTherePendingJobs;
+			(this.allSelected && this.selectedJobs.length === 0) ||
+			(!this.allSelected && (!!this.selectFirstPage.value || !!this.selectedJobs.length || !!this.selectedCount));
 	}
 
 	resetJobSelectionStates(): void {
@@ -342,6 +343,7 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 		this.selectedJobs = [];
 		this.isTherePendingJobs = false;
 		this.allSelected = false;
+		this.selectedCount = 0;
 		this.form.controls.selectAllPage.setValue(false);
 		this.dataReseted.emit();
 	}

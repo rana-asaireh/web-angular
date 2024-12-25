@@ -77,6 +77,7 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 	};
 	pendingJobsCheckboxes: { [key: string]: Checkbox } = {};
 	resetCurrentPage = false;
+	selectedJobPostList: JobPost[] = [];
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -255,21 +256,7 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 					this.searchData = data;
 					this.filtersV2Service.allAggregations = data?.all_aggregations;
 					this.jobPostList = this.filtersV2Service.formatElasticHits(data.hits);
-					this.jobPostList?.docs?.forEach((job: JobPost) => {
-						if (job?.latest_status?.status?.name === JOB_STATUS.REQUESTED_PENDING) {
-							if (!this.pendingJobsCheckboxes[job._id]) {
-								this.pendingJobsCheckboxes[job._id] = this.createJobCheckbox(job);
-								this.form.addControl(
-									job._id,
-									this.inputsGenerator.generateFormControl(this.pendingJobsCheckboxes[job._id]),
-								);
-							}
-							this.form.get(job._id)?.setValue(false);
-							if (!this.selectAllJobs) {
-								this.selectedJobs = [];
-							}
-						}
-					});
+					this.crearePendingJobsCheckboxes();
 					if (this.selectAllJobs) {
 						this.setAllSelected(this.selectAllJobs);
 					}
@@ -288,6 +275,24 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 					this.isLoading = false;
 				},
 			);
+	}
+
+	crearePendingJobsCheckboxes(): void {
+		this.jobPostList?.docs?.forEach((job: JobPost) => {
+			if (job?.latest_status?.status?.name === JOB_STATUS.REQUESTED_PENDING) {
+				if (!this.pendingJobsCheckboxes[job._id]) {
+					this.pendingJobsCheckboxes[job._id] = this.createJobCheckbox(job);
+					this.form.addControl(
+						job._id,
+						this.inputsGenerator.generateFormControl(this.pendingJobsCheckboxes[job._id]),
+					);
+				}
+				this.form.get(job._id)?.setValue(false);
+				if (!this.selectAllJobs) {
+					this.selectedJobs = [];
+				}
+			}
+		});
 	}
 
 	setAllSelected(event: boolean): void {
@@ -319,10 +324,6 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 	}
 
 	jobPostSelectionUpdated(id: string): void {
-		if (this.selectAllJobs) {
-			// if select all, we add prefix for id to indicate that this IDS is excluded from the selections.
-			id = 'EX-' + id;
-		}
 		const index = this.selectedJobs.indexOf(id);
 		if (index === -1) {
 			this.selectedJobs.push(id);
@@ -338,6 +339,25 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 		this.selectAllJobs = event;
 		this.selectedJobs = [];
 		this.setAllSelected(event);
+		if (event) {
+			this.checkIfThereArePendingJobs();
+		}
+	}
+
+	checkIfThereArePendingJobs(): void {
+		this.jobPostListService
+			.getAllPendingJobs({
+				ids: [],
+				lang: this.currentUserService.getCurrentLanguage(),
+				fetch_only: true,
+			})
+			.subscribe(
+				responses => {
+					this.selectedJobs = responses.map((job: JobPost) => job._id);
+					this.selectedJobPostList = responses;
+				},
+				() => {},
+			);
 	}
 
 	onSelectFirstPage(event: boolean): void {
