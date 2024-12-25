@@ -6,6 +6,8 @@ import {
 	DROPDOWN_VALUES_SECTION_TYPES,
 	GRADES,
 	PDF_EXTENSIONS,
+	INPUT_DEPENDENCY_CONDITIONS,
+	INPUT_DEPENDENCY_ACTIONS,
 } from '@shared/constants/inputs';
 import { Schema } from '@shared/models/registration-form.model';
 import { generateDateObject } from '@shared/utilities/dates';
@@ -15,6 +17,7 @@ import { ALPHA_NUM_DASH_REGEX, ALPHA_NUM_REGEX, NAME_REGEX } from '@shared/const
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { Profile } from '@shared/models/profile.model';
 import { USER_TYPES } from '@shared/constants/users';
+import { WORK_EXPERIENCE_END_DATE_KEY } from '@shared/constants/jobseeker';
 @Injectable({
 	providedIn: 'root',
 })
@@ -573,6 +576,7 @@ export class ProfileSchemaService {
 								},
 							},
 							{
+								_id: WORK_EXPERIENCE_END_DATE_KEY,
 								key: 'end_date',
 								label: 'job_seeker.end_date',
 								type: INPUT_BUILDER_TYPES.DATE,
@@ -601,6 +605,16 @@ export class ProfileSchemaService {
 									{ _id: 'false', option: 'false', label: 'fields_list.false' },
 								],
 								formatterKey: 'booleanType',
+								dependency: [
+									{
+										condition: INPUT_DEPENDENCY_CONDITIONS.VALUE_EQUAL,
+										affected_field: WORK_EXPERIENCE_END_DATE_KEY,
+										affected_field_value: null,
+										affecting_field_value: ['true'],
+										other_field_to_be_equaled: null,
+										action: INPUT_DEPENDENCY_ACTIONS.HIDE,
+									},
+								],
 							},
 							{
 								key: 'default',
