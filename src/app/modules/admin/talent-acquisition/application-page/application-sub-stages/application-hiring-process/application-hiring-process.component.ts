@@ -1297,6 +1297,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 			this.interviewForm.removeControl('evaluationForms');
 		}
 		this.interviewForm.reset();
+		this.canShareWithApprovers = false;
 		const date = new Date();
 		this.interviewForm?.get('interviewTimeType')?.setValue(INTERVIEW_TIME_TYPE.FIXED);
 		this.interviewForm?.get('interviewChannel')?.setValue(INTERVIEW_CHANNEL.ONLINE);
