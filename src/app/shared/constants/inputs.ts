@@ -297,4 +297,6 @@ export enum TEXT_BOX_INPUT_TYPE {
 	TEXT = 'text',
 }
 
+export const NUMBER_OF_CANDIDATES_FILTER = [10, 25, 50];
+
 export const IS_EXPORTABLE_ALLOW_LIST = [...Object.values(INPUT_BUILDER_TYPES), BAYANATI_GRADE, VISA_MANAGEMENT];
