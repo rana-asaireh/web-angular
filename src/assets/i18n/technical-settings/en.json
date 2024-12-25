@@ -286,6 +286,7 @@
         "hide_javascript_editor": "Hide Javascript Editor",
         "disable_skills_validation": "Disable Skills Validation",
         "approver_cycle_for_offer_requisition": "Approver Cycle for offer requisition",
-        "job_vacancy_approver_cycle_enabled": "Approver Cycle for Job Vacancy"
+        "job_vacancy_approver_cycle_enabled": "Approver Cycle for Job Vacancy",
+        "enable_share_with_client": "Enable share with Client Feature"
     }
 }

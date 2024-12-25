@@ -8,17 +8,16 @@
 	<div class="row">
 		<div class="col-md-12">
 			<div class="row row-gap-2 flex-wrap align-items-start">
-				<div class="d-flex flex-column col-12 col-xl-6 col-xxl-5">
+				<div class="d-flex flex-column col-12 col-xl-6">
 					<div class="d-flex justify-content-between pb-2">
 						<span class="align-self-center text-capitalize"
 							>{{ 'settings.stages_builder.en_stage_name' | translate
 							}}<hyr-required-field-indicator></hyr-required-field-indicator
 						></span>
-						<hyr-form-input [input]="ccStakeholders" [form]="form"></hyr-form-input>
 					</div>
 					<hyr-form-input [input]="name" [form]="form"></hyr-form-input>
 				</div>
-				<div class="col-12 col-xl-6 col-xxl-5 d-flex flex-column justify-content-end">
+				<div class="col-12 col-xl-6 d-flex flex-column justify-content-end">
 					<div class="d-flex justify-content-between pb-2">
 						<span class="align-self-center text-capitalize"
 							>{{ 'settings.stages_builder.ar_stage_name' | translate
@@ -30,16 +29,11 @@
 			</div>
 
 			<div class="row d-flex flex-wrap" *ngIf="!stageDetails?.fixed">
-				<div class="d-flex flex-column col-12 col-xl-6 col-xxl-5 mt-4">
+				<div class="d-flex flex-column col-12 col-xl-6 mt-4">
 					<div class="d-flex justify-content-between pb-2">
 						<span class="align-self-center text-capitalize">{{
 							'settings.stages_builder.associated_action' | translate
 						}}</span>
-						<hyr-form-input
-							[input]="canBeSkipped"
-							[form]="form"
-							*ngIf="!stageDetails?.fixed"
-						></hyr-form-input>
 					</div>
 					<hyr-form-input
 						[input]="associatedAction"
@@ -48,7 +42,7 @@
 						*ngIf="!stageDetails?.fixed"
 					></hyr-form-input>
 				</div>
-				<div class="d-flex flex-column col-12 col-xl-6 col-xxl-5 mt-4 justify-content-end">
+				<div class="d-flex flex-column col-12 col-xl-6 mt-4 justify-content-end">
 					<hyr-dynamic-input-painter
 						*ngIf="selectedAction && selectedAction.name === ACTIONS.OFFER_CYCLE"
 						[inputData]="offerLetters"
@@ -61,109 +55,80 @@
 				</div>
 			</div>
 			<div class="row align-items-end">
-				<div class="d-flex flex-wrap w-100 mt-2">
-					<div class="col-12 d-flex col-xl-5 flex-column gap-2 text-capitalize">
-						<hyr-dynamic-input-painter
-							[inputData]="salaryScaleApprovers"
-							[formGroup]="form"
-							*ngIf="selectedAction && selectedAction.name === ACTIONS.OFFER_CYCLE"
-						></hyr-dynamic-input-painter>
+				<div class="w-100 mt-4">
+					<div class="d-flex flex-column col-12 row-gap-2">
+						<hyr-form-input [input]="ccStakeholders" [form]="form"></hyr-form-input>
+						<ng-container *ngIf="!stageDetails?.fixed">
+							<hyr-form-input
+								class="text-transform-none"
+								[input]="informCandidateToResign"
+								[form]="form"
+							></hyr-form-input>
+							<hyr-form-input [input]="canBeSkipped" [form]="form"></hyr-form-input>
+						</ng-container>
+						<ng-container *ngIf="selectedAction?.name === ACTIONS.OFFER_CYCLE">
+							<hyr-dynamic-input-painter
+								[inputData]="salaryScaleApprovers"
+								[formGroup]="form"
+							></hyr-dynamic-input-painter>
+							<hyr-dynamic-input-painter
+								class="text-transform-none"
+								[inputData]="salaryToBeOffered"
+								[formGroup]="form"
+							></hyr-dynamic-input-painter>
+							<hyr-dynamic-input-painter
+								[inputData]="skipCandidateAction"
+								[formGroup]="form"
+								(checkboxUpdated)="
+									stageFlagValueChanged(skipCandidateAction.key, candidateSignatureRequired.key)
+								"
+							></hyr-dynamic-input-painter>
+							<hyr-form-input
+								[input]="candidateSignatureRequired"
+								[form]="form"
+								(checkboxUpdated)="toggleSkipCandidateAction()"
+							></hyr-form-input>
+							<hyr-form-input
+								[input]="onSiteCandidateSignature"
+								*ngIf="form.value.candidate_signature_required"
+								[form]="form"
+							></hyr-form-input>
+							<hyr-dynamic-input-painter
+								[inputData]="allApproversSignaturesRequired"
+								[formGroup]="form"
+								(checkboxUpdated)="
+									stageFlagValueChanged(
+										allApproversSignaturesRequired.key,
+										finalApproverSignatureRequired.key
+									)
+								"
+							></hyr-dynamic-input-painter>
+							<hyr-form-input
+								[input]="finalApproverSignatureRequired"
+								[form]="form"
+								(checkboxUpdated)="
+									stageFlagValueChanged(
+										finalApproverSignatureRequired.key,
+										allApproversSignaturesRequired.key
+									)
+								"
+							></hyr-form-input>
+							<hyr-form-input [input]="initialSigniture" [form]="form"></hyr-form-input>
+							<hyr-form-input
+								[input]="withRoutingDoc"
+								[form]="form"
+								*ngIf="websiteSettings.show_routing_docs"
+							></hyr-form-input>
 
-						<hyr-dynamic-input-painter
-							class="text-transform-none"
-							[inputData]="salaryToBeOffered"
-							[formGroup]="form"
-							*ngIf="selectedAction && selectedAction.name === ACTIONS.OFFER_CYCLE"
-						></hyr-dynamic-input-painter>
-
-						<hyr-dynamic-input-painter
-							[inputData]="skipCandidateAction"
-							[formGroup]="form"
-							*ngIf="selectedAction && selectedAction.name === ACTIONS.OFFER_CYCLE"
-							(checkboxUpdated)="
-								stageFlagValueChanged(skipCandidateAction.key, candidateSignatureRequired.key)
-							"
-						></hyr-dynamic-input-painter>
-						<hyr-form-input
-							[input]="candidateSignatureRequired"
-							[form]="form"
-							*ngIf="selectedAction && selectedAction.name === ACTIONS.OFFER_CYCLE"
-							(checkboxUpdated)="toggleSkipCandidateAction()"
-						></hyr-form-input>
-						<hyr-form-input
-							[input]="onSiteCandidateSignature"
-							*ngIf="
-								selectedAction &&
-								selectedAction.name === ACTIONS.OFFER_CYCLE &&
-								form.value.candidate_signature_required
-							"
-							[form]="form"
-						></hyr-form-input>
-
-						<hyr-dynamic-input-painter
-							[inputData]="allApproversSignaturesRequired"
-							[formGroup]="form"
-							(checkboxUpdated)="
-								stageFlagValueChanged(
-									allApproversSignaturesRequired.key,
-									finalApproverSignatureRequired.key
-								)
-							"
-							*ngIf="selectedAction && selectedAction.name === ACTIONS.OFFER_CYCLE"
-						></hyr-dynamic-input-painter>
-						<hyr-form-input
-							[input]="finalApproverSignatureRequired"
-							[form]="form"
-							*ngIf="selectedAction && selectedAction.name === ACTIONS.OFFER_CYCLE"
-							(checkboxUpdated)="
-								stageFlagValueChanged(
-									finalApproverSignatureRequired.key,
-									allApproversSignaturesRequired.key
-								)
-							"
-						></hyr-form-input>
-
-						<hyr-form-input
-							[input]="initialSigniture"
-							*ngIf="selectedAction && selectedAction.name === ACTIONS.OFFER_CYCLE"
-							[form]="form"
-						></hyr-form-input>
-
-						<hyr-form-input
-							class="text-transform-none"
-							[input]="informCandidateToResign"
-							[form]="form"
-							*ngIf="!stageDetails?.fixed"
-						></hyr-form-input>
-
-						<hyr-form-input
-							[input]="withRoutingDoc"
-							[form]="form"
-							*ngIf="
-								selectedAction &&
-								selectedAction.name === ACTIONS.OFFER_CYCLE &&
-								websiteSettings.show_routing_docs
-							"
-						></hyr-form-input>
-
-						<hyr-form-input
-							[input]="joiningDateRequired"
-							[form]="form"
-							*ngIf="selectedAction && selectedAction.name === ACTIONS.OFFER_CYCLE"
-						></hyr-form-input>
+							<hyr-form-input [input]="joiningDateRequired" [form]="form"></hyr-form-input>
+						</ng-container>
 					</div>
 					<div
-						class="col-12 col-xl-3 mt-3 mt-xl-0"
-						*ngIf="
-							form.value.joining_date_required &&
-							selectedAction &&
-							selectedAction.name === ACTIONS.OFFER_CYCLE
-						"
+						class="col-12 mt-3"
+						*ngIf="form.value.joining_date_required && selectedAction?.name === ACTIONS.OFFER_CYCLE"
 					>
-						<div class="w-100">
-							<hyr-dynamic-input-painter [inputData]="joiningDates" [formGroup]="form">
-							</hyr-dynamic-input-painter>
-						</div>
+						<hyr-dynamic-input-painter [inputData]="joiningDates" [formGroup]="form">
+						</hyr-dynamic-input-painter>
 					</div>
 				</div>
 			</div>

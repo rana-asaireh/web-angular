@@ -10,7 +10,10 @@
 		&.close {
 			.toggle {
 				transform: translateY(-50%) rotate(180deg) !important;
-				left: -57% !important;
+				left: -41% !important;
+				@media (min-width: $sm) {
+					left: -57% !important;
+				}
 			}
 		}
 	}
@@ -93,16 +96,24 @@
 
 		.toggle {
 			transform: translateY(-50%) rotate(0deg);
-			right: -57%;
+			right: -41%;
+			@media (min-width: $sm) {
+				right: -57%;
+			}
 		}
 	}
 	.toggle {
 		right: -12%;
-		top: 39px;
+		top: 33px;
 		transform: translateY(-50%) rotate(180deg);
-		height: 38px;
-		width: 38px;
+		height: 30px;
+		width: 30px;
 		transition: 0.5s;
+		@media (min-width: $sm) {
+			top: 39px;
+			height: 38px;
+			width: 38px;
+		}
 	}
 }
 
