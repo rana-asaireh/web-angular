@@ -20,7 +20,7 @@ import { FormGroup } from '@angular/forms';
 	styleUrls: ['./survey-builder-list.component.scss'],
 })
 export class SurveyBuilderListComponent implements OnInit {
-	forms: Surveys = { docs: [], totalDocs: 0, limit: 0 };
+	forms!: Surveys;
 	searchQuery: any = {
 		name: '',
 		status: '',
