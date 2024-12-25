@@ -129,7 +129,9 @@ export class TemplatesContainerComponent implements OnInit, OnDestroy {
 				if (this.selectedAlertTemplate) {
 					this.selectedAlertTemplate = this.alertTemplatesList[
 						this.selectedAlertTemplate.category as string
-					].find((email: AlertTemplate) => email.name === this.selectedAlertTemplate?.name && !email.deleted);
+					]?.find(
+						(email: AlertTemplate) => email.name === this.selectedAlertTemplate?.name && !email.deleted,
+					);
 				}
 				this.isLoading = false;
 			},
@@ -166,6 +168,7 @@ export class TemplatesContainerComponent implements OnInit, OnDestroy {
 	}
 
 	showAlertTemplate(alertTemplate: AlertTemplate): void {
+		this.formGroup.reset();
 		this.selectedAlertTemplate = alertTemplate;
 	}
 
