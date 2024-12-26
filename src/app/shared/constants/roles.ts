@@ -445,6 +445,7 @@ export const APPLICANT_ACTIONS_KEYS = {
 	MOVE_TO_NEXT_APPLICATION: 'move_to_next_application',
 	MOVE_TO_PREVIOUS_APPLICATION: 'move_to_previous_application',
 	TEAM_FEEDS: 'team_feeds',
+	VIEW_SORTING_CRITIRIAS: 'view_sorting_criterias',
 };
 
 export const ROLES_NAVIGATIONS = {

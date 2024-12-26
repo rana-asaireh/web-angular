@@ -110,11 +110,14 @@
         "can_see_stages": "يستطيع رؤية المراحل",
         "sms_settings": "إعدادات الرسائل",
         "sms_enabled": "تفعيل الرسائل",
-        "sms_api_service": "موزد خدمة الرسائل",
-        "sms_api_information": {
+        "sms_service_provider": "مزوّد خدمة الرسائل القصيرة",
+        "sms_service_config": {
             "api_sid": "رقم حساب المزود",
             "api_username": "اسم مستخدم مزود الرسائل",
-            "api_link": "رابط واجهة برمجة التطبيقات"
+            "api_link": "رابط واجهة برمجة التطبيقات",
+            "account_sid":"معرفة الخدمة",
+            "auth_token":"رمز المصادقة",
+            "from_number":"الرقم المرسل منه"
         },
         "website_settings": "إعدادات الموقع",
         "edit_landing_page": "تحرير الصفحة الرئيسية",

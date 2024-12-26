@@ -1,5 +1,6 @@
 {
     "talent_acquisition": {
+        "detailed_matching_criteria":"معايير المطابقة بالتفصيل",
         "share_with_client" : "مشاركة مع العميل",
         "profile_accept_reason" : "نقلت تلقائيا لقبول مدير التوظيف الملف الشخصي.",
         "profile_reject_reason" : "نقلت تلقائيا لرفض مدير التوظيف الملف الشخصي.",
