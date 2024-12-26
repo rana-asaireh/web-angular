@@ -78,6 +78,7 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 	pendingJobsCheckboxes: { [key: string]: Checkbox } = {};
 	resetCurrentPage = false;
 	selectedJobPostList: JobPost[] = [];
+	allPendingJobs: JobPost[] = [];
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -270,6 +271,7 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 						this.filtersV2Service.deleteQueryParamWithRemoveFromBrowserHistory('scrollTop');
 					}
 					this.isLoading = false;
+					this.checkIfThereArePendingJobs();
 				},
 				() => {
 					this.isLoading = false;
@@ -340,7 +342,11 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 		this.selectedJobs = [];
 		this.setAllSelected(event);
 		if (event) {
-			this.checkIfThereArePendingJobs();
+			this.selectedJobs = this.allPendingJobs.map((job: JobPost) => job._id);
+			this.selectedJobPostList = this.allPendingJobs;
+		} else {
+			this.selectedJobs = [];
+			this.selectedJobPostList = [];
 		}
 	}
 
@@ -353,8 +359,7 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 			})
 			.subscribe(
 				responses => {
-					this.selectedJobs = responses.map((job: JobPost) => job._id);
-					this.selectedJobPostList = responses;
+					this.allPendingJobs = responses;
 				},
 				() => {},
 			);
@@ -382,6 +387,7 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 		if (!event) {
 			this.selectedJobs = [];
 		}
+		this.selectedJobPostList = this.allPendingJobs.filter(job => this.selectedJobs.includes(job._id));
 	}
 
 	openJobPostSubmit({ jobPost, requestJob }: EditJobPostEvent): void {
