@@ -214,8 +214,8 @@ export class ChecklistItemService {
 	}): boolean {
 		return (
 			checklistItem.incharge_levels
-				.filter(level => level.status === 'COMPLETED')
-				.some(
+				?.filter(level => level?.status === 'COMPLETED')
+				?.some(
 					level =>
 						level.incharge.some(inchargeUser => allowedUsers.includes(inchargeUser)) ||
 						level.incharge_officers.some(({ _id }) =>
