@@ -22,6 +22,7 @@
 		"noUnusedLocals": true /* Report errors on unused locals. */,
 		"noUnusedParameters": true /* Report errors on unused parameters. */,
 		"paths": {
+			"@modules/*": ["src/app/modules/*"],
 			"@shared/*": ["src/app/shared/*"],
 			"@hyr-ui/*": ["src/app/shared/hyr-ui/*"],
 			"@shared-features/*": ["src/app/shared-features/*"],

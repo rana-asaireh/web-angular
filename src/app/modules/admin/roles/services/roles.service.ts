@@ -52,10 +52,10 @@ export class RolesService {
 	}
 
 	getRoleNameByLanguage({ roles }: { roles: Role[] }): string {
-		const currentLanguage = this.currentUserService.getCurrentLanguage();
-		if (!roles || roles.length === 0) {
+		if (!roles?.length) {
 			return '';
 		}
+		const currentLanguage = this.currentUserService.getCurrentLanguage();
 		return roles
 			.filter((role: Role) => !role.hidden)
 			.map((role: Role) => {

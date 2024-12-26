@@ -12,7 +12,7 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { NgbDropdown } from '@ng-bootstrap/ng-bootstrap';
 import { BREAK_POINTS } from '@shared/constants/general';
 import { SocketService } from '@shared/services/socket/socket.service';
-import { RolesService } from '../../../modules/admin/roles/services/roles.service';
+import { RolesService } from '@modules/admin/roles/services/roles.service';
 
 @Component({
 	selector: 'hyr-user-card',
