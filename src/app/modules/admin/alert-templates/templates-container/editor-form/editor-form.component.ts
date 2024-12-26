@@ -133,7 +133,7 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 	}
 
 	changeLanguage(language: string): void {
-		this.saveFormDataToTemplateData(true);
+		this.saveFormDataToTemplateData();
 		this.selectedLanguage = language?.toUpperCase();
 		this.selectedLanguageChange.emit(this.selectedLanguage);
 		this.fillFormData();
@@ -236,6 +236,10 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 			this.alertType === ALERT_TYPE.NOTIFICATION
 				? notification_translations?.[this.selectedLanguage]?.notification_content || ''
 				: translations?.[this.selectedLanguage]?.content || '';
+		this.subjectValue =
+			this.alertType === ALERT_TYPE.NOTIFICATION
+				? this.formGroup.controls.notification_title?.value || ''
+				: this.formGroup.controls.subject?.value || '';
 		if (this.editorContent.includes('primary_color') && this.backgroundColorButton) {
 			this.editorContent = replaceAllTemplateVariablesOccurrences(
 				this.editorContent,
@@ -354,7 +358,7 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 		this.templateDataClone = cloneTemplateDataObject(this.templateData);
 	}
 
-	saveFormDataToTemplateData(isChangeFromComponent = false): void {
+	saveFormDataToTemplateData(): void {
 		if (this.formGroup && this.templateData && this.selectedLanguage) {
 			if (!this.templateData.translations) {
 				this.templateData.translations = {};
@@ -363,7 +367,7 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 			if (this.alertType === ALERT_TYPE.EMAIL) {
 				this.templateData.translations[this.selectedLanguage] = {
 					...this.templateData.translations[this.selectedLanguage],
-					subject: isChangeFromComponent ? this.formGroup.controls.subject?.value : this.subjectValue,
+					subject: this.subjectValue,
 					content: this.editorContent,
 				};
 			} else if (this.alertType === ALERT_TYPE.NOTIFICATION) {
@@ -373,9 +377,7 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 
 				this.templateData.notification_translations[this.selectedLanguage] = {
 					...this.templateData.notification_translations[this.selectedLanguage],
-					notification_title: isChangeFromComponent
-						? this.formGroup.controls.notification_title?.value
-						: this.subjectValue,
+					notification_title: this.subjectValue,
 					notification_content: this.editorContent,
 				};
 			}
