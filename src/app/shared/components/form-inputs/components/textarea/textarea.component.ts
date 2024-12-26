@@ -74,7 +74,8 @@ export class TextareaComponent implements OnInit {
 	}
 
 	onBlur(): void {
-		this.form?.controls?.[this.input?.key]?.setValue(this.form?.controls?.[this.input.key]?.value?.trim());
-		this.inputBlur.emit({ input: this.input, control: this.form?.controls?.[this.input.key] });
+		const inputFormControl = this.form?.controls?.[this.input?.key];
+		inputFormControl?.setValue(inputFormControl?.value?.trim());
+		this.inputBlur.emit({ input: this.input, control: inputFormControl });
 	}
 }
