@@ -217,9 +217,7 @@ export class EditorFormComponent implements OnInit, OnChanges {
 		} = this.formGroup.controls;
 		const currentFormValues = this.formGroup.getRawValue();
 
-		subject?.patchValue(
-			translations?.[this.selectedLanguage]?.subject || translations?.[this.selectedLanguage]?.name || '',
-		);
+		subject?.patchValue(translations?.[this.selectedLanguage]?.subject || '');
 		nameControl?.patchValue(name || currentFormValues.name || '');
 		actionControl?.patchValue(action || currentFormValues.action || '');
 		emailEnabledControl?.patchValue(!!email_enabled);
@@ -358,9 +356,7 @@ export class EditorFormComponent implements OnInit, OnChanges {
 					subject: isChangeFromComponent ? this.formGroup.controls.subject?.value : this.subjectValue,
 					content: this.editorContent,
 				};
-			}
-
-			if (this.alertType === ALERT_TYPE.NOTIFICATION) {
+			} else if (this.alertType === ALERT_TYPE.NOTIFICATION) {
 				if (!this.templateData.notification_translations) {
 					this.templateData.notification_translations = {};
 				}
