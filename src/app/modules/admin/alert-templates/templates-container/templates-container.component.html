@@ -81,7 +81,7 @@
 					</div>
 					<ul ngbNav #nav="ngbNav" class="bg-white py-4 px-2 mx-n3 border-bottom">
 						<li ngbNavItem>
-							<a ngbNavLink class="text-heading pl-2">
+							<a ngbNavLink class="text-heading pl-2" (click)="saveDataBeforeChangeTemplate()">
 								{{ 'settings.email_templates.email_templates' | translate }}
 							</a>
 							<ng-template ngbNavContent>
@@ -116,7 +116,7 @@
 							</ng-template>
 						</li>
 						<li ngbNavItem>
-							<a ngbNavLink class="text-heading">
+							<a ngbNavLink class="text-heading" (click)="saveDataBeforeChangeTemplate()">
 								{{ 'settings.notification_templates.notification_templates' | translate }}
 							</a>
 							<ng-template ngbNavContent>

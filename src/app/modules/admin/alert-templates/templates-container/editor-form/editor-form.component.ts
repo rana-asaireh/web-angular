@@ -51,6 +51,7 @@ export class EditorFormComponent implements OnInit, OnChanges {
 	canUpdate = false;
 	emailTemplateVariables: string[] = [];
 	logo!: LogoTheme;
+	subjectValue = '';
 	subject: InputBase<string> = new TextBox({
 		key: 'subject',
 		label: 'settings.email_templates.subject',
@@ -113,7 +114,6 @@ export class EditorFormComponent implements OnInit, OnChanges {
 		this.getThemesSetting();
 		this.initForm();
 		if (this.templateData) {
-			this.cloneTemplateData();
 			this.fillFormData();
 		}
 	}
@@ -130,7 +130,7 @@ export class EditorFormComponent implements OnInit, OnChanges {
 	}
 
 	changeLanguage(language: string): void {
-		this.saveFormDataToTemplateData();
+		this.saveFormDataToTemplateData(true);
 		this.selectedLanguage = language?.toUpperCase();
 		this.selectedLanguageChange.emit(this.selectedLanguage);
 		this.fillFormData();
@@ -152,6 +152,12 @@ export class EditorFormComponent implements OnInit, OnChanges {
 			this.formGroup.addControl('subject', this.inputsGenerator.generateFormControl(this.subject));
 		}
 
+		this.formGroup.controls.subject?.valueChanges.subscribe(value => {
+			if (value) {
+				this.subjectValue = value;
+			}
+		});
+
 		if (!this.formGroup.controls.email_enabled) {
 			this.alertEnabled.key = 'email_enabled';
 			this.formGroup.addControl('email_enabled', this.inputsGenerator.generateFormControl(this.alertEnabled));
@@ -164,6 +170,11 @@ export class EditorFormComponent implements OnInit, OnChanges {
 			this.subject.label = 'settings.notification_templates.notification_title';
 			this.formGroup.addControl('notification_title', this.inputsGenerator.generateFormControl(this.subject));
 		}
+		this.formGroup.controls.notification_title?.valueChanges.subscribe(value => {
+			if (value) {
+				this.subjectValue = value;
+			}
+		});
 
 		if (!this.formGroup.controls.notification_enabled) {
 			this.alertEnabled.key = 'notification_enabled';
@@ -175,11 +186,10 @@ export class EditorFormComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
-		if (changes.templateData?.currentValue) {
-			this.fillFormData();
-		}
-		if (changes.selectedLanguage?.currentValue) {
-			this.saveFormDataToTemplateData();
+		if (
+			!changes.templateData?.firstChange &&
+			(changes.templateData?.currentValue || changes.selectedLanguage?.currentValue)
+		) {
 			this.fillFormData();
 		}
 	}
@@ -207,7 +217,9 @@ export class EditorFormComponent implements OnInit, OnChanges {
 		} = this.formGroup.controls;
 		const currentFormValues = this.formGroup.getRawValue();
 
-		subject?.patchValue(translations?.[this.selectedLanguage]?.subject || '');
+		subject?.patchValue(
+			translations?.[this.selectedLanguage]?.subject || translations?.[this.selectedLanguage]?.name || '',
+		);
 		nameControl?.patchValue(name || currentFormValues.name || '');
 		actionControl?.patchValue(action || currentFormValues.action || '');
 		emailEnabledControl?.patchValue(!!email_enabled);
@@ -334,17 +346,19 @@ export class EditorFormComponent implements OnInit, OnChanges {
 		this.templateDataClone = cloneTemplateDataObject(this.templateData);
 	}
 
-	saveFormDataToTemplateData(): void {
+	saveFormDataToTemplateData(isChangeFromComponent = false): void {
 		if (this.formGroup && this.templateData && this.selectedLanguage) {
 			if (!this.templateData.translations) {
 				this.templateData.translations = {};
 			}
 
-			this.templateData.translations[this.selectedLanguage] = {
-				...this.templateData.translations[this.selectedLanguage],
-				subject: this.formGroup.controls.subject?.value,
-				content: this.editorContent,
-			};
+			if (this.alertType === ALERT_TYPE.EMAIL) {
+				this.templateData.translations[this.selectedLanguage] = {
+					...this.templateData.translations[this.selectedLanguage],
+					subject: isChangeFromComponent ? this.formGroup.controls.subject?.value : this.subjectValue,
+					content: this.editorContent,
+				};
+			}
 
 			if (this.alertType === ALERT_TYPE.NOTIFICATION) {
 				if (!this.templateData.notification_translations) {
@@ -353,7 +367,9 @@ export class EditorFormComponent implements OnInit, OnChanges {
 
 				this.templateData.notification_translations[this.selectedLanguage] = {
 					...this.templateData.notification_translations[this.selectedLanguage],
-					notification_title: this.formGroup.controls.notification_title?.value,
+					notification_title: isChangeFromComponent
+						? this.formGroup.controls.notification_title?.value
+						: this.subjectValue,
 					notification_content: this.editorContent,
 				};
 			}
