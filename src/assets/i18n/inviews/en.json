@@ -120,7 +120,7 @@
         "attention_for_detail": {
             "attention_for_detail": "Attention to Details",
             "level_3": "The candidate has a meticulous approach to their work, paying close attention to details and striving for excellence. While this trait can lead to level_3-quality work, it may also result in a more time-consuming approach that may not be suitable for all work environments.",
-            "high_key_word": "Meticulous",
+            "level_3_key_word": "Meticulous",
             "level_1": "This candidate may procrastinate on important tasks, struggle to keep track of deadlines, and may not adhere to schedules. They may not prioritize organization or order, resulting in a more haphazard work style. This can lead to errors or oversights, and impact the quality of their work.",
             "level_1_keyword": "Unsystematic"
         },
