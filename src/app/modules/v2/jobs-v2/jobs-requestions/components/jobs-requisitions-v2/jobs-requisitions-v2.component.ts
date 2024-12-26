@@ -337,11 +337,11 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 		this.resetCurrentPage = this.selectedJobs.length === 0;
 	}
 
-	onSelectAllPages(event: boolean): void {
-		this.selectAllJobs = event;
+	onSelectAllPages(isSelected: boolean): void {
+		this.selectAllJobs = isSelected;
 		this.selectedJobs = [];
-		this.setAllSelected(event);
-		if (event) {
+		this.setAllSelected(isSelected);
+		if (isSelected) {
 			this.selectedJobs = this.allPendingJobs.map((job: JobPost) => job._id);
 			this.selectedJobPostList = this.allPendingJobs;
 		} else {
