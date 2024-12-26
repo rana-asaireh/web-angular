@@ -100,7 +100,7 @@
 							</ng-template>
 						</li>
 						<li ngbNavItem *ngIf="smsEnabled">
-							<a ngbNavLink class="text-heading">
+							<a ngbNavLink class="text-heading" (click)="saveDataBeforeChangeTemplate()">
 								{{ 'settings.sms_templates.sms_templates' | translate }}
 							</a>
 							<ng-template ngbNavContent>

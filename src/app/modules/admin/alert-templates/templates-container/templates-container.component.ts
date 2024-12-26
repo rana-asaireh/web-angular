@@ -23,6 +23,7 @@ import { StagesBuilderService } from '../../stages-builder/stages-builder.servic
 import { STAGE_ACTIONS } from '@shared/constants/stages';
 import { MainNavMenuService } from '@shared/components/hyr-ui/components/main-nav-menu/main-nav-menu.service';
 import { EditorFormComponent } from './editor-form/editor-form.component';
+import { SmsEditorFormComponent } from './sms-editor-form/sms-editor-form.component';
 
 @Component({
 	selector: 'hyr-templates-container',
@@ -31,6 +32,7 @@ import { EditorFormComponent } from './editor-form/editor-form.component';
 })
 export class TemplatesContainerComponent implements OnInit, OnDestroy {
 	@ViewChild(EditorFormComponent) itemTemplateRef!: EditorFormComponent;
+	@ViewChild(SmsEditorFormComponent) smsTemplateRef!: SmsEditorFormComponent;
 	mode = 'edit';
 	smsFormGroup: FormGroup = new FormGroup({});
 	formGroup: FormGroup = new FormGroup({});
@@ -314,6 +316,8 @@ export class TemplatesContainerComponent implements OnInit, OnDestroy {
 	saveDataBeforeChangeTemplate() {
 		if (this.itemTemplateRef) {
 			this.itemTemplateRef.saveFormDataToTemplateData();
+		} else if (this.smsTemplateRef) {
+			this.smsTemplateRef.saveSmsFormDataToTemplateData();
 		}
 	}
 

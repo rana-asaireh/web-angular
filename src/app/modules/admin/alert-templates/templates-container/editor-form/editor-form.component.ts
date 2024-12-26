@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, OnDestroy, Output, SimpleChanges } from '@angular/core';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
@@ -21,12 +21,13 @@ import { Theme } from '@shared/models/theme.model';
 import { LogoTheme } from '@shared/models/web-site-settings.model';
 import { replaceAllTemplateVariablesOccurrences } from '@shared/utilities/string';
 import { cloneTemplateDataObject } from '@shared/utilities/helpers';
+import { Subscription } from 'rxjs';
 @Component({
 	selector: 'hyr-alerts-center-editor-form',
 	templateUrl: './editor-form.component.html',
 	styleUrls: ['./editor-form.component.scss'],
 })
-export class EditorFormComponent implements OnInit, OnChanges {
+export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 	@Input() isLoading = false;
 	@Input() isDisabled = false;
 	@Input() canResetTemplate = false;
@@ -98,6 +99,7 @@ export class EditorFormComponent implements OnInit, OnChanges {
 	};
 	ALERT_TYPE = ALERT_TYPE;
 	templateDataClone: AlertTemplate | null = null;
+	subscriptions: Subscription[] = [];
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -119,9 +121,10 @@ export class EditorFormComponent implements OnInit, OnChanges {
 	}
 
 	getThemesSetting(): void {
-		this.themeService.themeObservable$.subscribe((data: Theme) => {
+		const themeSubscription = this.themeService.themeObservable$.subscribe((data: Theme) => {
 			this.logo = data.logo;
 		});
+		this.subscriptions.push(themeSubscription);
 	}
 
 	initRoles(): void {
@@ -152,11 +155,12 @@ export class EditorFormComponent implements OnInit, OnChanges {
 			this.formGroup.addControl('subject', this.inputsGenerator.generateFormControl(this.subject));
 		}
 
-		this.formGroup.controls.subject?.valueChanges.subscribe(value => {
+		const subjectValueSubscription = this.formGroup.controls.subject?.valueChanges.subscribe(value => {
 			if (value) {
 				this.subjectValue = value;
 			}
 		});
+		this.subscriptions.push(subjectValueSubscription);
 
 		if (!this.formGroup.controls.email_enabled) {
 			this.alertEnabled.key = 'email_enabled';
@@ -170,11 +174,14 @@ export class EditorFormComponent implements OnInit, OnChanges {
 			this.subject.label = 'settings.notification_templates.notification_title';
 			this.formGroup.addControl('notification_title', this.inputsGenerator.generateFormControl(this.subject));
 		}
-		this.formGroup.controls.notification_title?.valueChanges.subscribe(value => {
-			if (value) {
-				this.subjectValue = value;
-			}
-		});
+		const notificationTitleSubscription = this.formGroup.controls.notification_title?.valueChanges.subscribe(
+			value => {
+				if (value) {
+					this.subjectValue = value;
+				}
+				this.subscriptions.push(notificationTitleSubscription);
+			},
+		);
 
 		if (!this.formGroup.controls.notification_enabled) {
 			this.alertEnabled.key = 'notification_enabled';
@@ -272,28 +279,31 @@ export class EditorFormComponent implements OnInit, OnChanges {
 		modalReference.componentInstance.confirmationType = 'submit';
 		modalReference.result
 			.then(() => {
-				this.alertTemplatesService.resetEmailTemplate(this.templateData._id).subscribe((res: AlertTemplate) => {
-					this.toastService.show('settings.email_templates.email_reset_success', {
-						classname: 'bg-success text-light',
+				const resetEmailTemplateSubscription = this.alertTemplatesService
+					.resetEmailTemplate(this.templateData._id)
+					.subscribe((res: AlertTemplate) => {
+						this.toastService.show('settings.email_templates.email_reset_success', {
+							classname: 'bg-success text-light',
+						});
+						this.templateData.content = '';
+						this.templateData._id = res._id;
+						this.templateData.name = res.name;
+						this.templateData.email_variables = [...res.email_variables];
+						this.templateData.lang = res.lang;
+						this.templateData.subject = res.subject;
+						this.templateData.content = res.content;
+						this.templateData.email_enabled = res.email_enabled;
+						this.templateData.notification_enabled = res.notification_enabled;
+						this.templateData.notification_title = res.notification_title;
+						this.templateData.notification_content = res.notification_content;
+						this.templateData.translations = res.translations;
+						this.editorContent = this.templateData?.translations?.[this.selectedLanguage]?.content || '';
+						this.formGroup.controls.subject?.patchValue(
+							this.templateData?.translations?.[this.selectedLanguage]?.subject || '',
+						);
+						this.templateData.delay = res.delay;
 					});
-					this.templateData.content = '';
-					this.templateData._id = res._id;
-					this.templateData.name = res.name;
-					this.templateData.email_variables = [...res.email_variables];
-					this.templateData.lang = res.lang;
-					this.templateData.subject = res.subject;
-					this.templateData.content = res.content;
-					this.templateData.email_enabled = res.email_enabled;
-					this.templateData.notification_enabled = res.notification_enabled;
-					this.templateData.notification_title = res.notification_title;
-					this.templateData.notification_content = res.notification_content;
-					this.templateData.translations = res.translations;
-					this.editorContent = this.templateData?.translations?.[this.selectedLanguage]?.content || '';
-					this.formGroup.controls.subject?.patchValue(
-						this.templateData?.translations?.[this.selectedLanguage]?.subject || '',
-					);
-					this.templateData.delay = res.delay;
-				});
+				this.subscriptions.push(resetEmailTemplateSubscription);
 			})
 			.catch(() => {});
 	}
@@ -370,5 +380,9 @@ export class EditorFormComponent implements OnInit, OnChanges {
 				};
 			}
 		}
+	}
+
+	ngOnDestroy(): void {
+		this.subscriptions.forEach((sub: Subscription) => sub.unsubscribe());
 	}
 }
