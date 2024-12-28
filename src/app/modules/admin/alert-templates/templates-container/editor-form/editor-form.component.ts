@@ -283,31 +283,28 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 		modalReference.componentInstance.confirmationType = 'submit';
 		modalReference.result
 			.then(() => {
-				const resetEmailTemplateSubscription = this.alertTemplatesService
-					.resetEmailTemplate(this.templateData._id)
-					.subscribe((res: AlertTemplate) => {
-						this.toastService.show('settings.email_templates.email_reset_success', {
-							classname: 'bg-success text-light',
-						});
-						this.templateData.content = '';
-						this.templateData._id = res._id;
-						this.templateData.name = res.name;
-						this.templateData.email_variables = [...res.email_variables];
-						this.templateData.lang = res.lang;
-						this.templateData.subject = res.subject;
-						this.templateData.content = res.content;
-						this.templateData.email_enabled = res.email_enabled;
-						this.templateData.notification_enabled = res.notification_enabled;
-						this.templateData.notification_title = res.notification_title;
-						this.templateData.notification_content = res.notification_content;
-						this.templateData.translations = res.translations;
-						this.editorContent = this.templateData?.translations?.[this.selectedLanguage]?.content || '';
-						this.formGroup.controls.subject?.patchValue(
-							this.templateData?.translations?.[this.selectedLanguage]?.subject || '',
-						);
-						this.templateData.delay = res.delay;
+				this.alertTemplatesService.resetEmailTemplate(this.templateData._id).subscribe((res: AlertTemplate) => {
+					this.toastService.show('settings.email_templates.email_reset_success', {
+						classname: 'bg-success text-light',
 					});
-				this.subscriptions.push(resetEmailTemplateSubscription);
+					this.templateData.content = '';
+					this.templateData._id = res._id;
+					this.templateData.name = res.name;
+					this.templateData.email_variables = [...res.email_variables];
+					this.templateData.lang = res.lang;
+					this.templateData.subject = res.subject;
+					this.templateData.content = res.content;
+					this.templateData.email_enabled = res.email_enabled;
+					this.templateData.notification_enabled = res.notification_enabled;
+					this.templateData.notification_title = res.notification_title;
+					this.templateData.notification_content = res.notification_content;
+					this.templateData.translations = res.translations;
+					this.editorContent = this.templateData?.translations?.[this.selectedLanguage]?.content || '';
+					this.formGroup.controls.subject?.patchValue(
+						this.templateData?.translations?.[this.selectedLanguage]?.subject || '',
+					);
+					this.templateData.delay = res.delay;
+				});
 			})
 			.catch(() => {});
 	}
