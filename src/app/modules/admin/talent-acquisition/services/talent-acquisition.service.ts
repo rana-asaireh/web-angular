@@ -57,6 +57,8 @@ import { ApplyToJobModalComponent } from '@v2/applicant-v2/applicant-actions/com
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { CandidateData } from '@shared/models/agency.model';
+import { SortingCriteriaViewModalComponent } from '../../sorting-criteria/sorting-criteria-view-modal/sorting-criteria-view-modal.component';
+import { SortingCriteriaModel } from '@shared/models/sorting-criteria.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -875,6 +877,17 @@ export class TalentAcquisitionService {
 			size: 'xl',
 		});
 		modalReference.componentInstance.applicationId = applicationId;
+	}
+
+	openDetailedSortingCritiriaModal({
+		sortingCriterias,
+	}: {
+		sortingCriterias: SortingCriteriaModel[];
+	}): void | undefined {
+		const modalReference = this.modalService.open(SortingCriteriaViewModalComponent, {
+			size: 'lg',
+		});
+		modalReference.componentInstance.sortingCriterias = sortingCriterias;
 	}
 
 	getExportableFieldsList({ job_id }: { job_id: string }): Observable<ExportableFieldsType> {

@@ -12,6 +12,6 @@
 }
 
 .sticky-under-nav {
-	top: $nav-height;
+	top: var(--nav-height);
 	position: sticky;
 }

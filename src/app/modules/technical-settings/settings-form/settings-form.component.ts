@@ -36,7 +36,7 @@ import {
 } from '@shared/constants/general';
 
 import { DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
-import { LANGUAGE } from '@shared/constants/website-settings';
+import { ENABLE_SHARE_WTIH_CLIENT_KEY, LANGUAGE } from '@shared/constants/website-settings';
 import { UsersEmailsData } from '@shared/models/system-users.model';
 import { User } from '@shared/models/user.model';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -1603,6 +1603,16 @@ export class SettingsFormComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	};
+	enableShareWithClientInput: DynamicInput = {
+		key: ENABLE_SHARE_WTIH_CLIENT_KEY,
+		label: 'technical_settings.enable_share_with_client',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			isSwitch: true,
+			switchSize: 'sm',
+			hideTopLabel: true,
+		},
+	};
 
 	getWebsiteSettings(): void {
 		this.websiteSettingsService.loadWebsiteSettings().subscribe(websiteSettings => {
@@ -1729,6 +1739,7 @@ export class SettingsFormComponent implements OnInit {
 				automatic_parsing_cv_enabled,
 				on_hold_email_enabled,
 				show_national_security_id,
+				enable_share_with_client,
 			} = websiteSettings;
 			let formValue: any = {};
 			this.isMultiEmployerEnable = {
@@ -1981,6 +1992,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.job_vacancy_approver_cycle_enabled = job_vacancy_approver_cycle_enabled;
 			formValue.automatic_parsing_cv_enabled = automatic_parsing_cv_enabled;
 			formValue.show_national_security_id = !show_national_security_id;
+			formValue.enable_share_with_client = enable_share_with_client;
 
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
@@ -2237,6 +2249,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_internal_job_publish_notification,
 				prevent_agencies_from_adding_existing_candidates,
 				show_national_security_id,
+				enable_share_with_client,
 				show_residency_id,
 				enable_onsite_offer_invitation,
 				evaluation_form_score,
@@ -2455,6 +2468,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_internal_job_publish_notification: !!enable_internal_job_publish_notification,
 				prevent_agencies_from_adding_existing_candidates: !!prevent_agencies_from_adding_existing_candidates,
 				show_national_security_id: !show_national_security_id,
+				enable_share_with_client,
 				show_residency_id: !show_residency_id,
 				enable_onsite_offer_invitation: !!enable_onsite_offer_invitation,
 				evaluation_form_score: evaluation_form_score + '',

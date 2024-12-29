@@ -5,6 +5,8 @@ import { TextArea } from '@shared/components/form-inputs/components/textarea/tex
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
+import { JobPost } from '@shared/models/job-post-item.model';
+import { JobPostListService } from '../job-post-list.service';
 
 @Component({
 	selector: 'hyr-reason-for-rejection',
@@ -17,13 +19,19 @@ export class ReasonForRejectionComponent implements OnInit {
 	@Input() editable = true;
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() min?: number;
+	@Input() selectAllJobs = false;
+	@Input() jobPostList: JobPost[] = [];
 	modalSchema: ModalWrapper = {
 		title: 'man_power_plan.reason_for_rejection_title',
 		submitLabel: 'others.reject',
 		type: 'danger',
 	};
 
-	constructor(public modal: NgbActiveModal, private inputsGeneratorService: InputsGeneratorService) {}
+	constructor(
+		public modal: NgbActiveModal,
+		private inputsGeneratorService: InputsGeneratorService,
+		private jobPostListService: JobPostListService,
+	) {}
 
 	reason: InputBase<string> = new TextArea({
 		key: 'reason',
@@ -34,8 +42,14 @@ export class ReasonForRejectionComponent implements OnInit {
 			rows: 7,
 		},
 	});
+	isTherePendingJobs = true;
+	isLoading = false;
 
 	ngOnInit(): void {
+		if (this.selectAllJobs) {
+			this.loadAllPendingJobs();
+		}
+
 		if (this.min && this.reason.validation) {
 			this.reason.validation.min = this.min;
 		}
@@ -44,5 +58,24 @@ export class ReasonForRejectionComponent implements OnInit {
 			this.form.controls.reason.setValue(this.text);
 			this.form.controls.reason.disable();
 		}
+	}
+
+	loadAllPendingJobs(): void {
+		this.isLoading = true;
+		this.jobPostListService
+			.getAllPendingJobs({
+				ids: [],
+				fetch_only: true,
+			})
+			.subscribe(
+				responses => {
+					this.jobPostList = responses;
+					this.isTherePendingJobs = this.jobPostList.length > 0;
+					this.isLoading = false;
+				},
+				() => {
+					this.isLoading = false;
+				},
+			);
 	}
 }

@@ -8,6 +8,7 @@ import { ADMIN_ROLES, FIXED_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/ro
 import { USER_TYPES } from '@shared/constants/users';
 import { EXPORTABLE_FIELD_TYPE, INTERVIEW_TYPES } from '@shared/constants/general';
 import { User } from '@shared/models/user.model';
+import { ENABLE_SHARE_WTIH_CLIENT_KEY } from '@shared/constants/website-settings';
 
 @Injectable({
 	providedIn: 'root',
@@ -484,7 +485,7 @@ export class MainNavMenuService {
 									{
 										title: 'settings.dropdown_values.company',
 										link: '/admin/dropdown-values/job-post/companies',
-										hasPermission: true,
+										hasPermission: websiteSettings?.[ENABLE_SHARE_WTIH_CLIENT_KEY],
 									},
 									{
 										title: 'settings.dropdown_values.sectors',

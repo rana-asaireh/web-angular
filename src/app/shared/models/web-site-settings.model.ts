@@ -5,6 +5,7 @@ import { SocialMediaSettings } from './social-media-settings';
 import { OnlineMeetingOption } from './online-meeting-option';
 import { UserEmail } from './system-users.model';
 import { TranslationDropdownValue } from './translations.model';
+import { ENABLE_SHARE_WTIH_CLIENT_KEY } from '@shared/constants/website-settings';
 
 export interface WebsiteSettings {
 	_id: string;
@@ -165,6 +166,7 @@ export interface WebsiteSettings {
 	disable_skills_validation: boolean;
 	job_vacancy_approver_cycle_enabled: boolean;
 	automatic_parsing_cv_enabled: boolean;
+	[ENABLE_SHARE_WTIH_CLIENT_KEY]: boolean;
 }
 
 export type WebsiteSettingsTranslationsFields = {

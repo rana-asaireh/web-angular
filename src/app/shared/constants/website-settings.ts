@@ -49,3 +49,5 @@ export const MICROSOFT_SEND_INTERVIEW_TIME = {
 	AFTER_CANDIDATE_ACCEPTANCE: 'after_candidate_acceptance',
 	AFTER_INTERVIEW_CREATION: 'after_interview_creation',
 };
+
+export const ENABLE_SHARE_WTIH_CLIENT_KEY = 'enable_share_with_client';

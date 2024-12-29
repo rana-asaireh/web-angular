@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
 import { InputBase } from '../../input-base';
 import { FormArray, FormControl, FormGroup } from '@angular/forms';
 import { apiPaths } from '@shared/api-paths';
@@ -8,7 +8,7 @@ import { formInputSize } from '@shared/models/form-input.model';
 	templateUrl: './checkbox.component.html',
 	styleUrls: ['./checkbox.component.scss'],
 })
-export class CheckboxComponent implements OnChanges {
+export class CheckboxComponent implements OnInit, OnChanges {
 	@Input() input: InputBase<boolean>;
 	@Input() form: FormGroup = new FormGroup({});
 	@Output() inputUpdated = new EventEmitter<any>();
@@ -20,6 +20,8 @@ export class CheckboxComponent implements OnChanges {
 	selectedCheckboxes: string[] = [];
 	uniqueKey = '';
 	encodeURIComponent = encodeURIComponent;
+	mainHint = '';
+
 	constructor() {
 		this.input = {
 			value: true,
@@ -32,6 +34,10 @@ export class CheckboxComponent implements OnChanges {
 			options: [],
 			config: {},
 		};
+	}
+
+	ngOnInit(): void {
+		this.getMainHint();
 	}
 
 	ngOnChanges(change: SimpleChanges): void {
@@ -81,5 +87,9 @@ export class CheckboxComponent implements OnChanges {
 	}
 	generateUniqueKey(key: string): string {
 		return key + Math.random();
+	}
+
+	getMainHint(): void {
+		this.mainHint = this.input?.config?.mainHint;
 	}
 }
