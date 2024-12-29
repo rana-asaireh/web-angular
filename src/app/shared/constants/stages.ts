@@ -150,6 +150,7 @@ export const CUSTOM_EMAIL_ACTION = {
 		action: EMAIL_ACTION.CHECKLIST_NEXT_INCHARGE,
 		send_to: USER_ACTION.INCHARGE,
 		translations: { EN: 'Candidate Incharge Level 2', AR: 'المرشح في المستوى الثاني' },
+		config: { isHidden: true },
 	},
 };
 

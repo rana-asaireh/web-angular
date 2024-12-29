@@ -62,19 +62,21 @@ export class NotificationsStageModalComponent implements OnInit, AfterViewInit {
 			key: 'action',
 			label: 'settings.stages_builder.action',
 			type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-			options: Object.entries(CUSTOM_EMAIL_ACTION).map(action => {
-				return {
-					_id: action[0],
-					option: action[1].translations[this.currentUserService.getCurrentLanguage().toUpperCase()],
-					disabled: this.customEmails.some(email => {
-						if (action[0] === email.action) {
-							this.selectedActions.set(counter++, action[0]);
-							return true;
-						}
-						return false;
-					}),
-				};
-			}),
+			options: Object.entries(CUSTOM_EMAIL_ACTION)
+				.filter(action => !action[1]?.config?.isHidden)
+				.map(action => {
+					return {
+						_id: action[0],
+						option: action[1].translations[this.currentUserService.getCurrentLanguage().toUpperCase()],
+						disabled: this.customEmails.some(email => {
+							if (action[0] === email.action) {
+								this.selectedActions.set(counter++, action[0]);
+								return true;
+							}
+							return false;
+						}),
+					};
+				}),
 		};
 		this.keyReference = Math.random();
 	}
