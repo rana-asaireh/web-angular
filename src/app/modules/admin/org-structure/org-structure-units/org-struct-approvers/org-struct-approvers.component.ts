@@ -44,7 +44,9 @@ export class OrgUnitExtraApproversComponent {
 
 	submitExtraApprovers(): void {
 		this.currentFinalApprovers = this.currentFinalApprovers?.filter(approver => {
-			return approver?.admins?.length;
+			return (
+				(approver?.admins && approver.admins.length > 0) || (approver?.admins && approver.admins.length === 0)
+			);
 		});
 		this.orgStructureService
 			.patch({ final_approvers: this.currentFinalApprovers }, this.orgStructureId)

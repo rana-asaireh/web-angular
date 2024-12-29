@@ -35,9 +35,10 @@ export class OrgUnitExtraApproversFormComponent implements OnInit {
 		},
 	});
 
-	adminsDropdown: InputBase<string> = new Dropdown({
+	adminsDropdown: InputBase<string[]> = new Dropdown({
 		key: 'admins',
 		label: '',
+		value: [],
 		validation: {
 			required: true,
 		},
@@ -67,6 +68,7 @@ export class OrgUnitExtraApproversFormComponent implements OnInit {
 				return this.fb.group({ admins: this.inputsGenerator.generateFormControl(this.adminsDropdown) });
 			});
 		}
+
 		this.formGroup = this.fb.group({
 			approverLevelsCounter: this.inputsGenerator.generateFormControl(this.approverLevelsCounter),
 			currentFinalApprovers: this.fb.array(adminDropdownControls),
