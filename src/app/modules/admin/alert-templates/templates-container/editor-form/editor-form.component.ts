@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, OnDestroy, Output, SimpleChanges } from '@angular/core';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
@@ -21,12 +21,13 @@ import { Theme } from '@shared/models/theme.model';
 import { LogoTheme } from '@shared/models/web-site-settings.model';
 import { replaceAllTemplateVariablesOccurrences } from '@shared/utilities/string';
 import { cloneTemplateDataObject } from '@shared/utilities/helpers';
+import { Subscription } from 'rxjs';
 @Component({
 	selector: 'hyr-alerts-center-editor-form',
 	templateUrl: './editor-form.component.html',
 	styleUrls: ['./editor-form.component.scss'],
 })
-export class EditorFormComponent implements OnInit, OnChanges {
+export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 	@Input() isLoading = false;
 	@Input() isDisabled = false;
 	@Input() canResetTemplate = false;
@@ -51,6 +52,7 @@ export class EditorFormComponent implements OnInit, OnChanges {
 	canUpdate = false;
 	emailTemplateVariables: string[] = [];
 	logo!: LogoTheme;
+	subjectValue = '';
 	subject: InputBase<string> = new TextBox({
 		key: 'subject',
 		label: 'settings.email_templates.subject',
@@ -97,6 +99,7 @@ export class EditorFormComponent implements OnInit, OnChanges {
 	};
 	ALERT_TYPE = ALERT_TYPE;
 	templateDataClone: AlertTemplate | null = null;
+	subscriptions: Subscription[] = [];
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -113,15 +116,15 @@ export class EditorFormComponent implements OnInit, OnChanges {
 		this.getThemesSetting();
 		this.initForm();
 		if (this.templateData) {
-			this.cloneTemplateData();
 			this.fillFormData();
 		}
 	}
 
 	getThemesSetting(): void {
-		this.themeService.themeObservable$.subscribe((data: Theme) => {
+		const themeSubscription = this.themeService.themeObservable$.subscribe((data: Theme) => {
 			this.logo = data.logo;
 		});
+		this.subscriptions.push(themeSubscription);
 	}
 
 	initRoles(): void {
@@ -152,6 +155,13 @@ export class EditorFormComponent implements OnInit, OnChanges {
 			this.formGroup.addControl('subject', this.inputsGenerator.generateFormControl(this.subject));
 		}
 
+		const subjectValueSubscription = this.formGroup.controls.subject?.valueChanges.subscribe(value => {
+			if (value) {
+				this.subjectValue = value;
+			}
+		});
+		this.subscriptions.push(subjectValueSubscription);
+
 		if (!this.formGroup.controls.email_enabled) {
 			this.alertEnabled.key = 'email_enabled';
 			this.formGroup.addControl('email_enabled', this.inputsGenerator.generateFormControl(this.alertEnabled));
@@ -164,6 +174,14 @@ export class EditorFormComponent implements OnInit, OnChanges {
 			this.subject.label = 'settings.notification_templates.notification_title';
 			this.formGroup.addControl('notification_title', this.inputsGenerator.generateFormControl(this.subject));
 		}
+		const notificationTitleSubscription = this.formGroup.controls.notification_title?.valueChanges.subscribe(
+			value => {
+				if (value) {
+					this.subjectValue = value;
+				}
+				this.subscriptions.push(notificationTitleSubscription);
+			},
+		);
 
 		if (!this.formGroup.controls.notification_enabled) {
 			this.alertEnabled.key = 'notification_enabled';
@@ -175,11 +193,10 @@ export class EditorFormComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
-		if (changes.templateData?.currentValue) {
-			this.fillFormData();
-		}
-		if (changes.selectedLanguage?.currentValue) {
-			this.saveFormDataToTemplateData();
+		if (
+			!changes.templateData?.firstChange &&
+			(changes.templateData?.currentValue || changes.selectedLanguage?.currentValue)
+		) {
 			this.fillFormData();
 		}
 	}
@@ -219,6 +236,10 @@ export class EditorFormComponent implements OnInit, OnChanges {
 			this.alertType === ALERT_TYPE.NOTIFICATION
 				? notification_translations?.[this.selectedLanguage]?.notification_content || ''
 				: translations?.[this.selectedLanguage]?.content || '';
+		this.subjectValue =
+			this.alertType === ALERT_TYPE.NOTIFICATION
+				? this.formGroup.controls.notification_title?.value || ''
+				: this.formGroup.controls.subject?.value || '';
 		if (this.editorContent.includes('primary_color') && this.backgroundColorButton) {
 			this.editorContent = replaceAllTemplateVariablesOccurrences(
 				this.editorContent,
@@ -340,23 +361,27 @@ export class EditorFormComponent implements OnInit, OnChanges {
 				this.templateData.translations = {};
 			}
 
-			this.templateData.translations[this.selectedLanguage] = {
-				...this.templateData.translations[this.selectedLanguage],
-				subject: this.formGroup.controls.subject?.value,
-				content: this.editorContent,
-			};
-
-			if (this.alertType === ALERT_TYPE.NOTIFICATION) {
+			if (this.alertType === ALERT_TYPE.EMAIL) {
+				this.templateData.translations[this.selectedLanguage] = {
+					...this.templateData.translations[this.selectedLanguage],
+					subject: this.subjectValue,
+					content: this.editorContent,
+				};
+			} else if (this.alertType === ALERT_TYPE.NOTIFICATION) {
 				if (!this.templateData.notification_translations) {
 					this.templateData.notification_translations = {};
 				}
 
 				this.templateData.notification_translations[this.selectedLanguage] = {
 					...this.templateData.notification_translations[this.selectedLanguage],
-					notification_title: this.formGroup.controls.notification_title?.value,
+					notification_title: this.subjectValue,
 					notification_content: this.editorContent,
 				};
 			}
 		}
+	}
+
+	ngOnDestroy(): void {
+		this.subscriptions.forEach((sub: Subscription) => sub.unsubscribe());
 	}
 }
