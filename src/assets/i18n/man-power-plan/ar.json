@@ -131,7 +131,7 @@
         "date_closed_v1": "تاريخ الإغلاق",
         "approver": "الموافق",
         "current_requisition_status": "حالة الطلب الحالية",
-        "no_current_requisition_status": "لم يتم تعيين المعتمدين",
+        "no_current_requisition_status": "لا يوجد معتمدون لهذه الوظيفة",
         "no_of_vacancies_closed": "عدد الوظائف الشاغرة المغلقة",
         "no_of_vacancies_remaining": "عدد الوظائف الشاغرة المفتوحة",
         "reason_for_rejection": "سبب الرفض؟",
