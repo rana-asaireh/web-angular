@@ -241,7 +241,7 @@
         "joining_date_new": "Joining Date:",
         "job_type": "Job Type",
         "account_settings": "Account Settings",
-        "current_password": "Current Password",
+        "current_password_v1": "Current Password",
         "new_password": "New Password",
         "confirm_new_password": "Confirm New Password",
         "password_changed_successfully": "Password Changed Successfully",
