@@ -9,7 +9,7 @@
 	<div class="d-flex mb-2" [ngClass]="alignment" *ngIf="approvers.length && showStepper">
 		<hyr-colored-arrow-stepper [steps]="approvers"></hyr-colored-arrow-stepper>
 	</div>
-	<p class="py-2 m-0 fs-16 text-color" [ngClass]="alignment" *ngIf="!approvers.length">
+	<span class="py-2 m-0 fs-16 text-color" [ngClass]="alignment" *ngIf="!approvers.length">
 		{{ 'man_power_plan.no_current_requisition_status' | translate }}
-	</p>
+	</span>
 </div>
