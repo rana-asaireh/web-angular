@@ -92,7 +92,7 @@
 	}
 }
 
-#rtl-layout {
+:host-context([dir='rtl']) {
 	@for $i from 0 through 100 {
 		.culture-fit-#{$i} {
 			left: #{100-$i}+ '%';
