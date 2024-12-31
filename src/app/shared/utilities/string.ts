@@ -132,10 +132,12 @@ export function replaceAllTemplateVariablesOccurrences(
 	valueToReplace: any,
 ): string {
 	if (stringToBeReplaced) {
-		return content.replace(
-			new RegExp(stringToBeReplaced.charAt(0) === '$' ? '\\' + stringToBeReplaced : stringToBeReplaced, 'g'),
-			valueToReplace,
+		const escapedStringToBeReplaced = stringToBeReplaced.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+		const regex = new RegExp(
+			stringToBeReplaced.charAt(0) === '$' ? '\\' + escapedStringToBeReplaced : escapedStringToBeReplaced,
+			'g',
 		);
+		return content.replace(regex, valueToReplace);
 	}
 
 	return '';
