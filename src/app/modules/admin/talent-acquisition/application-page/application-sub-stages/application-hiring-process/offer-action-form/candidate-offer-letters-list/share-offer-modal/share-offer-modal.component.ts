@@ -13,6 +13,8 @@ import { ADMIN_ROLES } from '@shared/constants/roles';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { Admin } from '@shared/models/admin.model';
+import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Component({
 	selector: 'hyr-share-offer-modal',
@@ -58,8 +60,20 @@ export class ShareOfferModalComponent implements OnInit {
 		},
 		options: [],
 	};
+
+	offerExpirationDateInput: DynamicInput = {
+		key: 'offer_expiration',
+		label: 'talent_acquisition.offer_expiration_date',
+		type: INPUT_BUILDER_TYPES.DATE,
+		validations: {
+			min: generateDateObject(new Date()),
+		},
+	};
+
+	isOfferExpirationDateEnabled = false;
 	approversSchemas: DynamicInput[] = [];
 	loading = false;
+	offerExpirationDate: string | undefined;
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -67,10 +81,12 @@ export class ShareOfferModalComponent implements OnInit {
 		private usersService: UsersService,
 		private activeModal: NgbActiveModal,
 		private currentUserService: CurrentUserService,
+		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 
 	ngOnInit(): void {
 		this.canUpdateApprovers = this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_UPDATE_APPROVERS);
+		this.isOfferExpirationDateEnabled = this.websiteSettingsService.getWebsiteSettings()?.enable_offer_expiration_date;
 		this.loadUsers('', -1, true);
 		this.approversListClone = JSON.parse(
 			JSON.stringify(
@@ -201,7 +217,10 @@ export class ShareOfferModalComponent implements OnInit {
 
 	submitForm(): void {
 		if (this.levels.valid) {
-			this.activeModal.close(this.formGroup.value.levels);
+			this.activeModal.close({
+				levels: this.formGroup.value.levels,
+				expiry_date: this.offerExpirationDate,
+			});
 		}
 	}
 
@@ -224,5 +243,13 @@ export class ShareOfferModalComponent implements OnInit {
 				: 'others.share',
 			isHeaderWithBorder: true,
 		};
+	}
+
+	onDateChange(event: { dateValue: string }): void {
+		this.offerExpirationDate = yearMonthDay(event.dateValue);
+	}
+
+	get hasExpirationDateStyles(): boolean {
+		return this.isOfferExpirationDateEnabled && this.canUpdateApprovers && this.levels?.controls?.length > 0;
 	}
 }

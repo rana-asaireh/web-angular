@@ -798,10 +798,18 @@
 							[inputData]="enableOnSiteSignature"
 						></hyr-dynamic-input-painter>
 					</div>
-					<hyr-dynamic-input-painter
-						[formGroup]="formGroup"
-						[inputData]="approverCycleForOfferRequisition"
-					></hyr-dynamic-input-painter>
+					<div class="d-flex w-100 my-3">
+						<hyr-dynamic-input-painter
+							[formGroup]="formGroup"
+							[inputData]="approverCycleForOfferRequisition"
+						></hyr-dynamic-input-painter>
+					</div>
+					<div class="d-flex w-100 my-3">
+						<hyr-dynamic-input-painter
+							[formGroup]="formGroup"
+							[inputData]="enableOfferExpirationDate"
+						></hyr-dynamic-input-painter>
+					</div>
 				</div>
 				<hr />
 				<div class="my-3">

@@ -418,6 +418,7 @@
         "offer_letter_stage": "{{stageName}} Letter",
         "name_of_issuer": "Name of Issuer",
         "pending": "Pending",
+        "expired": "Expired",
         "view_offer_letter": "View Offer Letter",
         "send_again": "Send Again",
         "on_boarding": "On Boarding",
@@ -830,6 +831,7 @@
         "stage_name_has_been_accepted_reason":"The {{stageName}} has been accepted, reason: {{reason}}",
         "suggested_dates_request_message":"The interviewer requested for suggested dates successfully",
         "refill_reason":"Refill Reason",
-        "additional_information": "Additional Information"
+        "additional_information": "Additional Information",
+        "offer_expiration_date": "Offer Expiration Date"
     }
 }

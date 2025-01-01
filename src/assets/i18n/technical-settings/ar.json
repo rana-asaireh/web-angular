@@ -292,6 +292,7 @@
         "disable_skills_validation": "إيقاف التحقق من عدد المهارات",
         "approver_cycle_for_offer_requisition": "دورة الاعتماد لطلب العرض",
         "job_vacancy_approver_cycle_enabled": "دورة الموافقة على الشواغر الوظيفية",
-        "enable_share_with_client": "تفعيل خاصية المشاركة مع العميل"
+        "enable_share_with_client": "تفعيل خاصية المشاركة مع العميل",
+        "enable_offer_expiration_date": "تفعيل تاريخ انتهاء صلاحية العرض"
     }
 }

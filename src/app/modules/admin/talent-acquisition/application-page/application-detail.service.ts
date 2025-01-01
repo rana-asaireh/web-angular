@@ -25,7 +25,7 @@ import { USER_TYPES } from '@shared/constants/users';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { MODAL_TYPES, ModalComponent } from '@shared/components/modal/modal.component';
 import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
-import { adjustDateByDays, generateDateObject } from '@shared/utilities/dates';
+import { adjustDateByDays, generateDateObject, getTimeZoneName } from '@shared/utilities/dates';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { Timezone } from '@shared/models/timezones.model';
 @Injectable({
@@ -189,7 +189,7 @@ export class ApplicationDetailService {
 					type: JOB_OFFER_LINK_TYPES.SHARE_WITH_CANDIDATE,
 			  };
 
-		return this.http.put(shareWithApi.link, {}).pipe(
+		return this.http.put(shareWithApi.link, { expiry_date: $event.expiry_date, timeZone: getTimeZoneName() }).pipe(
 			map((data: any) => {
 				return { data, type: shareWithApi.type };
 			}),
@@ -204,12 +204,14 @@ export class ApplicationDetailService {
 		return this.http.put(
 			apiPaths.admin.talentAcquisition.updateOfferApprovers.replace('{id}', $event.applicationId),
 			{
-				approvers: $event.approvers.map((approver: { approver: string }, index: number) => {
+				approvers: $event.approvers.levels.map((approver: { approver: string }, index: number) => {
 					return {
 						approver: approver.approver,
 						order: index,
 					};
 				}),
+				expiry_date: $event.expiry_date,
+				timeZone: getTimeZoneName(),
 			},
 		);
 	}

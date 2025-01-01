@@ -290,6 +290,7 @@
         "disable_skills_validation": "Disable Skills Validation",
         "approver_cycle_for_offer_requisition": "Approver Cycle for offer requisition",
         "job_vacancy_approver_cycle_enabled": "Approver Cycle for Job Vacancy",
-        "enable_share_with_client": "Enable share with Client Feature"
+        "enable_share_with_client": "Enable share with Client Feature",
+        "enable_offer_expiration_date": "Enable Offer Expiration Date"
     }
 }

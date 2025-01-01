@@ -1614,6 +1614,18 @@ export class SettingsFormComponent implements OnInit {
 		},
 	};
 
+	enableOfferExpirationDate: DynamicInput = {
+		key: 'enable_offer_expiration_date',
+		label: 'technical_settings.enable_offer_expiration_date',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+
 	getWebsiteSettings(): void {
 		this.websiteSettingsService.loadWebsiteSettings().subscribe(websiteSettings => {
 			this.websiteSettings = websiteSettings;
@@ -1740,6 +1752,7 @@ export class SettingsFormComponent implements OnInit {
 				on_hold_email_enabled,
 				show_national_security_id,
 				enable_share_with_client,
+				enable_offer_expiration_date,
 			} = websiteSettings;
 			let formValue: any = {};
 			this.isMultiEmployerEnable = {
@@ -1993,6 +2006,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.automatic_parsing_cv_enabled = automatic_parsing_cv_enabled;
 			formValue.show_national_security_id = !show_national_security_id;
 			formValue.enable_share_with_client = enable_share_with_client;
+			formValue.enable_offer_expiration_date = !!enable_offer_expiration_date;
 
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
@@ -2319,6 +2333,7 @@ export class SettingsFormComponent implements OnInit {
 				prevent_adding_job_without_recruiter,
 				approver_cycle_for_offer_requisition,
 				automatic_parsing_cv_enabled,
+				enable_offer_expiration_date,
 			} = this.formGroup.value;
 
 			const {
@@ -2550,6 +2565,7 @@ export class SettingsFormComponent implements OnInit {
 				prevent_adding_job_without_recruiter,
 				approver_cycle_for_offer_requisition,
 				automatic_parsing_cv_enabled,
+				enable_offer_expiration_date,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(
 				() => {

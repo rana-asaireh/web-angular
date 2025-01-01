@@ -141,3 +141,7 @@ export const timeToDate = (time: string): Date => {
 	currentDate.setHours(+timeParts[0], +timeParts[1], +timeParts[2]);
 	return currentDate;
 };
+
+export function getTimeZoneName(): string {
+	return Intl.DateTimeFormat().resolvedOptions().timeZone;
+}

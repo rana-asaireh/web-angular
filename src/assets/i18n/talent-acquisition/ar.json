@@ -425,6 +425,7 @@
         "offer_letter_stage": "خطاب {{stageName}}",
         "name_of_issuer": "اسم المنشئ",
         "pending": "قيد الانتظار",
+        "expired": "منتهي",
         "view_offer_letter": "مشاهدة خطاب العرض",
         "send_again": "أعد الإرسال",
         "on_boarding": "التهيئة",
@@ -825,6 +826,7 @@
          "suggested_dates_submitted_successfully": "تم إرسال التواريخ المقترحة بنجاح",
         "suggested_dates_request_message":"تم ارسال طلب للمحاور لاضافة تواريخ مقترحة بنجاح",
         "refill_reason":"سبب إعادة التعبئة",
-        "additional_information": "معلومات إضافية"
+        "additional_information": "معلومات إضافية",
+        "offer_expiration_date": "تاريخ انتهاء صلاحية العرض"
         }
 }
