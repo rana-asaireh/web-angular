@@ -118,7 +118,7 @@
         "date_closed_v1": "Date Closed",
         "approver": "Approver",
         "current_requisition_status": "Current Requisition Status",
-        "no_current_requisition_status": "There are no approvers for this job",
+        "no_approvers_for_this_job": "There are no approvers for this job",
         "no_of_vacancies_closed": "No. Of Vacancies Closed",
         "no_of_vacancies_remaining": "No. Of Vacancies Remaining",
         "reason_for_rejection": "Reason for Rejection?",

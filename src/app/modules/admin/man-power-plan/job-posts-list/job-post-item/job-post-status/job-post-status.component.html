@@ -10,6 +10,6 @@
 		<hyr-colored-arrow-stepper [steps]="approvers"></hyr-colored-arrow-stepper>
 	</div>
 	<span class="py-2 m-0 fs-16 text-color" [ngClass]="alignment" *ngIf="!approvers.length">
-		{{ 'man_power_plan.no_current_requisition_status' | translate }}
+		{{ 'man_power_plan.no_approvers_for_this_job' | translate }}
 	</span>
 </div>
