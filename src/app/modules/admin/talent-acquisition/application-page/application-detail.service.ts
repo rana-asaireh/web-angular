@@ -25,9 +25,10 @@ import { USER_TYPES } from '@shared/constants/users';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { MODAL_TYPES, ModalComponent } from '@shared/components/modal/modal.component';
 import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
-import { adjustDateByDays, generateDateObject, getTimeZoneName } from '@shared/utilities/dates';
+import { adjustDateByDays, generateDateObject } from '@shared/utilities/dates';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { Timezone } from '@shared/models/timezones.model';
+import { TimezonesService } from '@shared/services/timezones/timezones.service';
 @Injectable({
 	providedIn: 'root',
 })
@@ -37,6 +38,7 @@ export class ApplicationDetailService {
 		private currentUserService: CurrentUserService,
 		private translationService: TranslateService,
 		public modalService: NgbModal,
+		private timezonesService: TimezonesService,
 	) {}
 
 	getCurrentStageName(stages_clone: Stage[], id: string): string {
@@ -189,11 +191,16 @@ export class ApplicationDetailService {
 					type: JOB_OFFER_LINK_TYPES.SHARE_WITH_CANDIDATE,
 			  };
 
-		return this.http.put(shareWithApi.link, { expiry_date: $event.expiry_date, timeZone: getTimeZoneName() }).pipe(
-			map((data: any) => {
-				return { data, type: shareWithApi.type };
-			}),
-		);
+		return this.http
+			.put(shareWithApi.link, {
+				expiry_date: $event.expiry_date,
+				timezone: this.timezonesService.getTimeZoneName(),
+			})
+			.pipe(
+				map((data: any) => {
+					return { data, type: shareWithApi.type };
+				}),
+			);
 	}
 
 	/**
@@ -211,7 +218,6 @@ export class ApplicationDetailService {
 					};
 				}),
 				expiry_date: $event.expiry_date,
-				timeZone: getTimeZoneName(),
 			},
 		);
 	}
@@ -262,9 +268,13 @@ export class ApplicationDetailService {
 	 */
 	offerActionForSeeker(body?: any): Observable<any> {
 		return this.http
-			.put(apiPaths.admin.talentAcquisition.offerActionForSeeker.replace('{id}', body.offerId), body, {
-				params: { ...(isNotNullable(body.approverId) && { approverId: body.approverId }) },
-			})
+			.put(
+				apiPaths.admin.talentAcquisition.offerActionForSeeker.replace('{id}', body.offerId),
+				{ ...body, timezone: this.timezonesService.getTimeZoneName() },
+				{
+					params: { ...(isNotNullable(body.approverId) && { approverId: body.approverId }) },
+				},
+			)
 			.pipe(
 				map((data: any) => {
 					return data;

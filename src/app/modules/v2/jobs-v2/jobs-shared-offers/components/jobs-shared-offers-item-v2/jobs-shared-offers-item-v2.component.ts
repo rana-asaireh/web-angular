@@ -56,11 +56,13 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 	isCandidateStatusRejected = false;
 	isCandidateStatusAccepted = false;
 	isCandidateStatusPending = false;
+	isCandidateOfferStatusExpired = false;
 	isLoading = false;
 	isRequiredApproveOfferFieldsLoading = false;
 	isSiteEmployer = false;
 	moveToOfferStageTime: Date | undefined;
 	APPROVAL_STATUS = APPROVAL_STATUS;
+	isCandidateStatusesNotFound = false;
 
 	constructor(
 		private modalService: NgbModal,
@@ -106,7 +108,14 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 				this.sharedOffersItem?.approved_by_jobseeker?.approved === SHARED_ITEM_STATUS.ACCEPTED;
 			this.isCandidateStatusPending =
 				this.sharedOffersItem?.approved_by_jobseeker?.approved === SHARED_ITEM_STATUS.PENDING;
+			this.isCandidateOfferStatusExpired =
+				this.sharedOffersItem?.approved_by_jobseeker?.approved === SHARED_ITEM_STATUS.EXPIRED;
 		}
+		this.isCandidateStatusesNotFound =
+			!this.isCandidateStatusAccepted &&
+			!this.isCandidateStatusPending &&
+			!this.isCandidateStatusRejected &&
+			!this.isCandidateOfferStatusExpired;
 		this.generatereasonMessage();
 		this.findMoveToOfferStageTime();
 	}

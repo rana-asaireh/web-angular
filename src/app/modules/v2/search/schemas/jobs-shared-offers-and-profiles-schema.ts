@@ -5,8 +5,10 @@ import { SHARED_ITEM_STATUS } from '@shared/constants/general';
 
 export const getJobsSharedOffersOrProfilesSchema = ({
 	isSharedProfile = false,
+	isSharedWithCandidate = false,
 }: {
 	isSharedProfile?: boolean;
+	isSharedWithCandidate?: boolean;
 }): FiltersSchema[] => {
 	return [
 		{
@@ -62,10 +64,17 @@ export const getJobsSharedOffersOrProfilesSchema = ({
 					type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 					options: Object.entries(SHARED_ITEM_STATUS)
 						.filter(([_, value]: [string, number]) => {
+							if (isSharedWithCandidate && value === SHARED_ITEM_STATUS.EXPIRED) {
+								return true;
+							}
 							if (isSharedProfile) {
 								return value !== SHARED_ITEM_STATUS.WAITING;
 							}
-							return value !== SHARED_ITEM_STATUS.WAITING && value !== SHARED_ITEM_STATUS.SKIPPED;
+							return (
+								value !== SHARED_ITEM_STATUS.WAITING &&
+								value !== SHARED_ITEM_STATUS.SKIPPED &&
+								value !== SHARED_ITEM_STATUS.EXPIRED
+							);
 						})
 						.map(([key, value]: [string, number]) => {
 							return {

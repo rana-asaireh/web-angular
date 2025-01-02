@@ -155,7 +155,7 @@ export class CandidateOfferLettersListComponent implements OnInit, OnChanges {
 					approversUpdated: this.activeOffer.approvers_updated,
 					isApproversFirst,
 					updatedApproversThroughShareWithCandidateModal:
-						!isApproversFirst && data.length && data[0].approver,
+						!isApproversFirst && data.levels.length && data.levels[0].approver,
 					isSiteSignature,
 					expiry_date: data.expiry_date,
 				});
