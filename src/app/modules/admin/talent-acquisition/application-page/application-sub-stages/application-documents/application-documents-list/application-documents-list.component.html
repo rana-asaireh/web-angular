@@ -22,9 +22,9 @@
 		</div>
 		<div class="text-color fs-14">
 			<span>{{ 'talent_acquisition.uploaded_date' | translate }}: </span>
-			<span> <hyr-date [date]="document.update_at || document.created_at" formatType="date"></hyr-date> </span>
+			<span> <hyr-date [date]="document.updated_at || document.created_at" formatType="date"></hyr-date> </span>
 			<span class="mx-1">{{ 'others.at' | translate }} </span>
-			<span> <hyr-date [date]="document.update_at || document.created_at" formatType="time"></hyr-date> </span>
+			<span> <hyr-date [date]="document.updated_at || document.created_at" formatType="time"></hyr-date> </span>
 		</div>
 	</div>
 	<hyr-button type="btn-secondary" icon="ri-download-line" (clicked)="downloadFile(document)"> </hyr-button>
