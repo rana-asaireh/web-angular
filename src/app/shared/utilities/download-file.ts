@@ -6,7 +6,7 @@
 
 import { ActivatedRoute, Router } from '@angular/router';
 import { getAlpha } from './url';
-import { PDF_EXTENSIONS, VIDEO_EXTENSIONS } from '@shared/constants/inputs';
+import { IMAGE_EXTENSIONS, PDF_EXTENSIONS, VIDEO_EXTENSIONS } from '@shared/constants/inputs';
 
 export function downloadFileUsingBlob(fileName: string, object: any): void {
 	const a = document.createElement('a');
@@ -45,6 +45,13 @@ export function isVideo(file: string): boolean {
 		VIDEO_EXTENSIONS.includes(file.slice(-3)) ||
 		VIDEO_EXTENSIONS.includes(file.slice(-4)) ||
 		VIDEO_EXTENSIONS.includes(file.slice(-5))
+	);
+}
+export function isImage(filePath: string): boolean {
+	return (
+		IMAGE_EXTENSIONS.includes(filePath.slice(-3)) ||
+		IMAGE_EXTENSIONS.includes(filePath.slice(-4)) ||
+		IMAGE_EXTENSIONS.includes(filePath.slice(-5))
 	);
 }
 
