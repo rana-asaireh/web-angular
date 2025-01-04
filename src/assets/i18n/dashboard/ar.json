@@ -1,5 +1,6 @@
 {
     "dashboard": {
+        "candidate_joining_date":"تاريخ انضمام المرشح",
         "candidate":"مرشح",
         "admin":"حساب مسؤول",
         "candidate_nationality":"جنسية المرشح",
