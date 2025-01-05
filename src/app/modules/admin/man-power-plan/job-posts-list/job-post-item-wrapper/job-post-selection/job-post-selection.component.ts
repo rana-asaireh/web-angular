@@ -333,8 +333,9 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 
 	updatedHasSelectedItems(): void {
 		this.hasSelectedItems =
-			(this.allSelected && this.selectedJobs.length === 0) ||
-			(!this.allSelected && (!!this.selectFirstPage.value || !!this.selectedJobs.length || !!this.selectedCount));
+			(this.allSelected && !this.selectedJobs.length) ||
+			(!this.allSelected &&
+				(!!this.selectFirstPage?.value || !!this.selectedJobs.length || !!this.selectedCount));
 	}
 
 	resetJobSelectionStates(): void {
@@ -344,7 +345,7 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 		this.isTherePendingJobs = false;
 		this.allSelected = false;
 		this.selectedCount = 0;
-		this.form.controls.selectAllPage.setValue(false);
+		this.form?.controls?.selectAllPage?.setValue(false);
 		this.dataReseted.emit();
 	}
 }

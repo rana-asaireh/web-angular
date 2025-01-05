@@ -1,6 +1,6 @@
 import { Component, OnInit, ChangeDetectorRef, OnDestroy } from '@angular/core';
 import { OrgStructure } from '@shared/models/org-structure';
-import { FormGroup } from '@angular/forms';
+import { FormControl, FormGroup } from '@angular/forms';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { EditJobPostEvent, JobPost, JobPostList } from '@shared/models/job-post-item.model';
@@ -257,7 +257,7 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 					this.searchData = data;
 					this.filtersV2Service.allAggregations = data?.all_aggregations;
 					this.jobPostList = this.filtersV2Service.formatElasticHits(data.hits);
-					this.crearePendingJobsCheckboxes();
+					this.createPendingJobsCheckboxes();
 					if (this.selectAllJobs) {
 						this.setAllSelected(this.selectAllJobs);
 					}
@@ -279,7 +279,7 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 			);
 	}
 
-	crearePendingJobsCheckboxes(): void {
+	createPendingJobsCheckboxes(): void {
 		this.jobPostList?.docs?.forEach((job: JobPost) => {
 			if (job?.latest_status?.status?.name === JOB_STATUS.REQUESTED_PENDING) {
 				if (!this.pendingJobsCheckboxes[job._id]) {
@@ -378,9 +378,7 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 				this.selectedJobs.push(job._id);
 				this.form.get(job._id)?.setValue(event);
 			} else {
-				if (this.form.get(job._id)) {
-					this.form.get(job._id)?.setValue(event);
-				}
+				this.form?.get(job._id)?.setValue(event);
 				job.jobSelected = false;
 			}
 		});
@@ -435,7 +433,7 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 		});
 	}
 
-	pendingJobCheckboxUpdated(event: any, jobPost: JobPost): void {
+	pendingJobCheckboxUpdated(event: { control: FormControl }, jobPost: JobPost): void {
 		const isChecked = event.control.value;
 		jobPost.jobSelected = isChecked;
 		this.form.get(jobPost._id)?.setValue(isChecked);
