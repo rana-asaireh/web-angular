@@ -48,17 +48,16 @@ export function isVideo(file: string): boolean {
 	);
 }
 
-export function getFileExtension({ fileKey }: { fileKey: string }): string | undefined | null {
+export function getFileExtension({ fileKey }: { fileKey: string }): string | null {
 	if (!fileKey) {
 		return null;
 	}
-	const parts = fileKey.split('.');
-	return parts.length > 1 ? parts.pop() : null;
+	const fileExtension = fileKey?.split('.')?.pop();
+	return fileExtension ?? null;
 }
 
 export function isImage({ fileKey }: { fileKey: string }): boolean {
-	const extension = getFileExtension({ fileKey });
-	return extension ? IMAGE_EXTENSIONS.includes(extension.toLowerCase()) : false;
+	return IMAGE_EXTENSIONS.includes(getFileExtension({ fileKey })?.toLowerCase() || '');
 }
 
 export function isPdf(file: string): boolean {
