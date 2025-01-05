@@ -1453,6 +1453,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 			this.form?.value?.inchargeLevels?.length > 1 &&
 			!this.form?.value.two_way_upload &&
 			!this.form?.value.document &&
+			this.form?.value.checklist_next_incharge_custom_email_enabled &&
 			this.form?.value.checklist_next_incharge_custom_email
 		) {
 			customEmail.push({
