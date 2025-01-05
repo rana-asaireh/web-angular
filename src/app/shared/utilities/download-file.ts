@@ -47,12 +47,18 @@ export function isVideo(file: string): boolean {
 		VIDEO_EXTENSIONS.includes(file.slice(-5))
 	);
 }
-export function isImage(filePath: string): boolean {
-	return (
-		IMAGE_EXTENSIONS.includes(filePath.slice(-3)) ||
-		IMAGE_EXTENSIONS.includes(filePath.slice(-4)) ||
-		IMAGE_EXTENSIONS.includes(filePath.slice(-5))
-	);
+
+export function getFileExtension({ fileKey }: { fileKey: string }): string | undefined | null {
+	if (!fileKey) {
+		return null;
+	}
+	const parts = fileKey.split('.');
+	return parts.length > 1 ? parts.pop() : null;
+}
+
+export function isImage({ fileKey }: { fileKey: string }): boolean {
+	const extension = getFileExtension({ fileKey });
+	return extension ? IMAGE_EXTENSIONS.includes(extension.toLowerCase()) : false;
 }
 
 export function isPdf(file: string): boolean {
