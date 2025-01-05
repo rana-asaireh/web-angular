@@ -86,10 +86,7 @@
 						</span>
 					</div>
 
-					<div
-						class="d-flex align-items-center text-danger justify-content-center"
-						*ngIf="isSharedWithCandidate && isCandidateOfferStatusExpired"
-					>
+					<div *ngIf="isSharedWithCandidate && isCandidateOfferStatusExpired">
 						<span class="font-weight-bold text-danger">
 							{{ 'talent_acquisition.expired' | translate }}
 						</span>
