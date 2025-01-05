@@ -788,11 +788,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 	}
 
 	getInchargeOfficers({ inchargeLevel }: { inchargeLevel: InchargeLevels }): string[] {
-		return (
-			inchargeLevel.incharge_officers
-				?.map((officer: User) => officer?._id || officer.toString())
-				?.filter((item: string) => item) || []
-		);
+		return inchargeLevel.incharge_officers?.filter((item: string) => item) || [];
 	}
 
 	buildForm(): void {
@@ -1124,12 +1120,10 @@ export class StageChecklistItemFormComponent implements OnInit {
 		enabled: boolean;
 	}): void {
 		if (!!enabled) {
-			formControl?.enable();
 			formControl?.setValidators(Validators.required);
 		} else {
 			formControl?.reset();
 			formControl?.clearValidators();
-			formControl?.disable();
 		}
 	}
 

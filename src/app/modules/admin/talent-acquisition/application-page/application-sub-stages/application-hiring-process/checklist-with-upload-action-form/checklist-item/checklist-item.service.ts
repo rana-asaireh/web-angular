@@ -218,8 +218,8 @@ export class ChecklistItemService {
 				?.some(
 					level =>
 						level.incharge.some(inchargeUser => allowedUsers.includes(inchargeUser)) ||
-						level.incharge_officers.some(({ _id }) =>
-							this.currentUserService.isCurrentUserOrOnBehalfUserExist({ targetUserId: _id }),
+						level.incharge_officers.some(officerId =>
+							this.currentUserService.isCurrentUserOrOnBehalfUserExist({ targetUserId: officerId }),
 						),
 				) || !!checklistItem.incharge.some((incharge: string) => allowedUsers.includes(incharge))
 		);
