@@ -3,7 +3,6 @@ import { FormGroup } from '@angular/forms';
 import { AuthService } from '../../auth.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Router } from '@angular/router';
-
 @Component({
 	selector: 'hyr-user-consent-confirmation',
 	templateUrl: './user-consent-confirmation.component.html',

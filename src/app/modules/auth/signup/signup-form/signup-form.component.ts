@@ -124,7 +124,6 @@ export class SignupFormComponent implements OnInit, OnDestroy {
 		if (this.currentUserService.isCurrentUserLoggedIn()) {
 			this.router.navigate([this.currentUserService.getUserDefaultPage()]);
 		}
-
 		if (this.registrationFormId) {
 			this.getRegistrationFormMainData(this.registrationFormId);
 		}
@@ -154,7 +153,6 @@ export class SignupFormComponent implements OnInit, OnDestroy {
 			});
 			this.form.addControl(this.nationalId.key, this.inputsGenerator.generateFormControl(this.nationalId));
 		}
-
 		const queryParams = this.route.snapshot.queryParams;
 		if (queryParams.token) {
 			this.form.patchValue({
@@ -179,6 +177,7 @@ export class SignupFormComponent implements OnInit, OnDestroy {
 			this.weakPassword = true;
 		}
 	}
+
 	signupFormSubmitted = () => {
 		this.recaptchaService.executeRecaptcha({ action: 'SIGNUP' }).then(({ token }) => {
 			const signupData = this.form.getRawValue();
@@ -231,10 +230,10 @@ export class SignupFormComponent implements OnInit, OnDestroy {
 			this.registrationFormData = data;
 		});
 	}
+
 	validateNationalId(event: any): void {
 		this.nationalIdLengthErr = parseInt(this.nationalIdLength, 10) !== event.control.value.length;
 		this.nationalIdWithoutRegexErr = !!NATIONAL_ID_WITHOUT_MIN_REGEX().test(event.control.value);
-
 		if (this.nationalId && this.nationalId?.config) {
 			this.nationalId.config = {
 				custom_error_msg: this.getcustomErrorMsg(),
@@ -242,6 +241,7 @@ export class SignupFormComponent implements OnInit, OnDestroy {
 			};
 		}
 	}
+
 	getcustomErrorMsg(): any {
 		const errorArr = [];
 		if (this.nationalIdLengthErr) {
@@ -267,7 +267,6 @@ export class SignupFormComponent implements OnInit, OnDestroy {
 				value: signupData.password_confirmation,
 				cryptoSettings: encryptionSettings,
 			});
-
 			this.signupJobseeker(signupData);
 		});
 	}

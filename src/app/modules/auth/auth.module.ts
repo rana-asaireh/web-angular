@@ -26,6 +26,7 @@ import { UaePassButtonComponent } from './login/uae-pass-button/uae-pass-button.
 import { AdminLoginComponent } from './login/admin-login/admin-login.component';
 import { UserConsentConfirmationComponent } from './components/user-consent-confirmation/user-consent-confirmation.component';
 import { TermsAcceptanceComponent } from './components/terms-acceptance/terms-acceptance.component';
+
 @NgModule({
 	declarations: [
 		LoginComponent,
