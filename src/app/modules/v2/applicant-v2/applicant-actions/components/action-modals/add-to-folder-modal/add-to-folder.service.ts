@@ -5,7 +5,7 @@ import { ADMIN_ROLES } from '@shared/constants/roles';
 @Injectable({
 	providedIn: 'root',
 })
-export class ActionModalsService {
+export class AddToFolderService {
 	constructor(private currentUserService: CurrentUserService) {}
 
 	canCreateFolder(): boolean {
