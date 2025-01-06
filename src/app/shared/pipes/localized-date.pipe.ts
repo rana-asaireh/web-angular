@@ -9,7 +9,12 @@ import { LANGUAGE } from '@shared/constants/website-settings';
 export class LocalizedDatePipe implements PipeTransform {
 	constructor(private translateService: TranslateService) {}
 
-	transform(value: any, pattern: string = 'mediumDate', timezone?: string, dateLanguage: string = ''): string | null {
+	transform(
+		value: string | Date | number | null | undefined,
+		pattern: string = 'mediumDate',
+		timezone?: string,
+		dateLanguage: string = '',
+	): string | null {
 		const datePipe: DatePipe = new DatePipe(dateLanguage ? dateLanguage : this.translateService.currentLang);
 		let formattedDate = datePipe.transform(
 			value,

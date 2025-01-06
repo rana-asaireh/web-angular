@@ -169,11 +169,17 @@ export class DashboardV2Service {
 	}
 
 	getApplicantJoiningDate({ applicant }: { applicant: Applicant }): string | null {
-		const candidateJoiningDate =
-			applicant.job_offers
-				?.filter(({ approved_by_jobseeker }) => approved_by_jobseeker.joining_date)
-				.slice(-1)?.[0]?.approved_by_jobseeker?.joining_date || applicant.jobseeker.joining_date;
-		return this.localizedDatePipe.transform(candidateJoiningDate, DEFAULT_DATE_FORMAT);
+		const filteredOffersThatHasJoiningDate = applicant.job_offers?.filter(
+			({ approved_by_jobseeker }) => approved_by_jobseeker.joining_date,
+		);
+		const lastOfferJoiningDate = filteredOffersThatHasJoiningDate?.slice(-1)?.[0]?.approved_by_jobseeker
+			?.joining_date;
+		const candidateProfileJoiningDate = applicant.jobseeker.joining_date;
+
+		return this.localizedDatePipe.transform(
+			lastOfferJoiningDate || candidateProfileJoiningDate,
+			DEFAULT_DATE_FORMAT,
+		);
 	}
 
 	hiringManagerPermission(job_id: number = 0, applicant_id: string = '') {
