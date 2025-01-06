@@ -173,12 +173,8 @@ export class DashboardV2Service {
 			({ approved_by_jobseeker }) => approved_by_jobseeker.joining_date,
 		);
 		const lastOfferJoiningDate = filteredOffersThatHasJoiningDate?.pop()?.approved_by_jobseeker?.joining_date;
-		const candidateProfileJoiningDate = applicant.jobseeker.joining_date;
 
-		return this.localizedDatePipe.transform(
-			lastOfferJoiningDate || candidateProfileJoiningDate,
-			DEFAULT_DATE_FORMAT,
-		);
+		return this.localizedDatePipe.transform(lastOfferJoiningDate, DEFAULT_DATE_FORMAT);
 	}
 
 	hiringManagerPermission(job_id: number = 0, applicant_id: string = '') {
