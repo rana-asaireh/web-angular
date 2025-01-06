@@ -5,7 +5,6 @@ import { FinalApprovers } from '@shared/models/job-post.model';
 import { OrgStructure } from '@shared/models/org-structure';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { OrgStructureService } from '../../service/org-structure.service';
-
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
@@ -43,11 +42,7 @@ export class OrgUnitExtraApproversComponent {
 	}
 
 	submitExtraApprovers(): void {
-		this.currentFinalApprovers = this.currentFinalApprovers?.filter(approver => {
-			return (
-				(approver?.admins && approver.admins.length > 0) || (approver?.admins && approver.admins.length === 0)
-			);
-		});
+		this.currentFinalApprovers = this.filterApprovers(this.currentFinalApprovers);
 		this.orgStructureService
 			.patch({ final_approvers: this.currentFinalApprovers }, this.orgStructureId)
 			.subscribe((orgStruct: OrgStructure) => {
@@ -60,5 +55,9 @@ export class OrgUnitExtraApproversComponent {
 					},
 				);
 			});
+	}
+
+	filterApprovers(approvers: FinalApprovers[]): FinalApprovers[] {
+		return approvers?.filter(approver => approver?.admins?.length >= 0);
 	}
 }
