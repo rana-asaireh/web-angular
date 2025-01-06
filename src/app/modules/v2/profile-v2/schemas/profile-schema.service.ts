@@ -31,7 +31,7 @@ export class ProfileSchemaService {
 	getProfileSchema(
 		data: { isHiringProcessProfile: boolean; profileData?: Profile } = { isHiringProcessProfile: false },
 	): Schema[] {
-		const workExperienceEndDateKey = 'end_date';
+		const workExperienceEndDateInputGeneratedId = 'end_date';
 		const { default_currency_obj, enable_automatic_years_of_experience_calculation } =
 			this.websiteSettingsService.getWebsiteSettings() || {};
 		const canSeeConvertedCurrency =
@@ -576,7 +576,7 @@ export class ProfileSchemaService {
 								},
 							},
 							{
-								_id: workExperienceEndDateKey,
+								_id: workExperienceEndDateInputGeneratedId,
 								key: 'end_date',
 								label: 'job_seeker.end_date',
 								type: INPUT_BUILDER_TYPES.DATE,
@@ -608,7 +608,7 @@ export class ProfileSchemaService {
 								dependency: [
 									{
 										condition: INPUT_DEPENDENCY_CONDITIONS.VALUE_EQUAL,
-										affected_field: workExperienceEndDateKey,
+										affected_field: workExperienceEndDateInputGeneratedId,
 										affected_field_value: null,
 										affecting_field_value: ['true'],
 										other_field_to_be_equaled: null,
