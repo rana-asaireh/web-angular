@@ -48,16 +48,16 @@ export function isVideo(file: string): boolean {
 	);
 }
 
-export function getFileExtension({ fileKey }: { fileKey: string }): string | null {
+export function getFileExtension({ fileKey }: { fileKey: string }): string {
 	if (!fileKey) {
-		return null;
+		return '';
 	}
 	const fileExtension = fileKey?.split('.')?.pop();
-	return fileExtension ?? null;
+	return fileExtension ?? '';
 }
 
 export function isImage({ fileKey }: { fileKey: string }): boolean {
-	return IMAGE_EXTENSIONS.includes(getFileExtension({ fileKey })?.toLowerCase() || '');
+	return IMAGE_EXTENSIONS.includes(getFileExtension({ fileKey }));
 }
 
 export function isPdf(file: string): boolean {
