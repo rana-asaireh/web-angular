@@ -222,15 +222,13 @@
 								[date]="jobDetails?.requisition_date"
 								formatType="date"
 							></hyr-date>
-							<div *ngIf="canShowDetails">
-								<div class="text-color mt-1" *ngIf="jobDetails?.requested_by?.full_name">
-									{{ 'others.by' | translate }}
-									{{ jobDetails.requested_by.full_name }}
-								</div>
-                            </div>
-                            <span *ngIf="!jobDetails.requested_by?.full_name && !isLoadingData" class="text-color">
-									{{ 'others.not_found' | translate }}
-								</span>
+							<div class="text-color mt-1" *ngIf="canShowDetails && jobDetails?.requested_by?.full_name">
+								{{ 'others.by' | translate }}
+								{{ jobDetails.requested_by.full_name }}
+							</div>
+							<span *ngIf="!jobDetails.requested_by?.full_name && !isLoadingData" class="text-color">
+								{{ 'others.not_found' | translate }}
+							</span>
 						</div>
 					</div>
 				</ng-template>
