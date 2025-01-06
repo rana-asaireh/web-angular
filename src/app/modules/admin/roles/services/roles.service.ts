@@ -4,7 +4,6 @@ import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { apiPaths } from '@shared/api-paths';
 import { FilterOptions, Role } from '@shared/models/user.model';
-import { LANGUAGE } from '@shared/constants/website-settings';
 import { properCase } from '@shared/utilities/string';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { TranslateService } from '@ngx-translate/core';
@@ -18,6 +17,7 @@ export class RolesService {
 		public currentUserService: CurrentUserService,
 		private translateService: TranslateService,
 	) {}
+
 	get(options: FilterOptions): Observable<any> {
 		const id = options?.id;
 		delete options.id;
@@ -39,7 +39,11 @@ export class RolesService {
 	getPermissions(): Observable<any> {
 		return this.http.get(`${apiPaths.admin.permissions}`).pipe(
 			map((categories: any) => {
+				console.log(categories);
+
 				return categories.map((item: any) => {
+					console.log(item);
+
 					return {
 						key: item._id,
 						label: item._id,
@@ -55,14 +59,13 @@ export class RolesService {
 		if (!roles?.length) {
 			return '';
 		}
-		const currentLanguage = this.currentUserService.getCurrentLanguage();
+		const currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
+		const translatedComma = this.translateService.instant('others.comma_v4');
 		return roles
-			.filter((role: Role) => !role.hidden)
-			.map((role: Role) => {
-				const roleName =
-					currentLanguage === LANGUAGE.AR ? role.translations?.AR?.name : role.translations?.EN?.name;
-				return properCase(roleName || role.name);
+			.filter(({ hidden }) => !hidden)
+			.map(({ name, translations }) => {
+				return properCase(translations?.[currentLanguage]?.name || name);
 			})
-			.join(this.translateService.instant('others.comma_v4'));
+			.join(translatedComma);
 	}
 }
