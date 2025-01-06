@@ -47,6 +47,7 @@ export class CandidateOfferLettersListComponent implements OnInit, OnChanges {
 	canSendOfferInvitation = false;
 	isResendOfferInvitation = false;
 	isOfferInvitationEnabled = false;
+	isOfferExpired = false;
 	timezoneOptions: Timezone[] = [];
 	canUpdateApprovers = false;
 	currentStageClone?: Stage;
@@ -77,6 +78,7 @@ export class CandidateOfferLettersListComponent implements OnInit, OnChanges {
 			this.loadTimeZones();
 		}
 		this.canUpdateApprovers = this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_UPDATE_APPROVERS);
+		this.isOfferExpired = this.activeOffer?.expired;
 		this.getAllowedOfferActions();
 	}
 

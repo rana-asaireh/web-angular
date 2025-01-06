@@ -1,5 +1,5 @@
 <span class="d-flex">
-	<ng-container *ngIf="status !== APPROVAL_STATUS.PENDING">
+	<ng-container *ngIf="status !== APPROVAL_STATUS.PENDING && status !== APPROVAL_STATUS.EXPIRED">
 		<span class="d-contents" [ngClass]="[status === APPROVAL_STATUS.APPROVED ? 'text-success' : 'text-danger']">
 			{{
 				(status === APPROVAL_STATUS.APPROVED
@@ -21,5 +21,9 @@
 	</ng-container>
 	<span *ngIf="status === APPROVAL_STATUS.PENDING" class="text-warning ml-1 d-contents">
 		{{ 'others.pending' | translate }}
+	</span>
+
+	<span *ngIf="status === APPROVAL_STATUS.EXPIRED" class="text-danger ml-1 d-contents">
+		{{ 'others.expired' | translate }}
 	</span>
 </span>

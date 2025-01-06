@@ -16,6 +16,7 @@ export class AlertComponent implements OnInit {
 
 	@Input() public message = '';
 	@Input() public alertType: ALERT_TYPES = ALERT_TYPES.SUCCESS;
+	@Input() public dismissible = false;
 
 	ngOnInit(): void {
 		setTimeout(() => {

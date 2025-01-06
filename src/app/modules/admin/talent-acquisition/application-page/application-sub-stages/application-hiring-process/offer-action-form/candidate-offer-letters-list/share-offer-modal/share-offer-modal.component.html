@@ -52,7 +52,6 @@
 						<hyr-dynamic-input-painter
 							[formGroup]="formGroup"
 							[inputData]="offerExpirationDateInput"
-							*ngIf="isOfferExpirationDateEnabled"
 							(dateChanged)="onDateChange({ dateValue: $event.event.date })"
 						></hyr-dynamic-input-painter>
 					</div>

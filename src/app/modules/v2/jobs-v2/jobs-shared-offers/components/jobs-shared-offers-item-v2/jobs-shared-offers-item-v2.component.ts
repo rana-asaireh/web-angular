@@ -48,6 +48,7 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 	isStatusRejected = false;
 	isStatusApproved = false;
 	isStatusPending = false;
+	isStatusExpired = false;
 	steps: { status: string }[] = [];
 	reasonMessage = '';
 	rejectedApprover: Approver | undefined;
@@ -101,6 +102,10 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 			this.isStatusPending =
 				this.sharedOffersItem?.approved_by_jobseeker?.approved === SHARED_ITEM_STATUS.PENDING ||
 				this.sharedOffersItem?.approved_by_approvers === SHARED_ITEM_STATUS.PENDING;
+
+			this.isStatusExpired =
+				this.sharedOffersItem?.approved_by_jobseeker?.approved === SHARED_ITEM_STATUS.EXPIRED ||
+				this.sharedOffersItem?.approved_by_approvers === SHARED_ITEM_STATUS.EXPIRED;
 		} else {
 			this.isCandidateStatusRejected =
 				this.sharedOffersItem?.approved_by_jobseeker?.approved === SHARED_ITEM_STATUS.REJECTED;

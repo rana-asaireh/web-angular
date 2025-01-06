@@ -70,7 +70,7 @@ export class ShareOfferModalComponent implements OnInit {
 		},
 	};
 
-	isOfferExpirationDateEnabled = false;
+	isOfferExpirationDateRequired = false;
 	approversSchemas: DynamicInput[] = [];
 	loading = false;
 	offerExpirationDate: string | undefined;
@@ -86,7 +86,6 @@ export class ShareOfferModalComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.canUpdateApprovers = this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_UPDATE_APPROVERS);
-		this.isOfferExpirationDateEnabled = this.websiteSettingsService.getWebsiteSettings()?.enable_offer_expiration_date;
 		this.loadUsers('', -1, true);
 		this.approversListClone = JSON.parse(
 			JSON.stringify(
@@ -100,10 +99,15 @@ export class ShareOfferModalComponent implements OnInit {
 			this.inputsGenerator.generateFormControl(this.approversLevelsCounter),
 		);
 		this.generateModalSchema();
+		this.checkIfOfferExpirationRequired();
 	}
 
 	get levels(): FormArray {
 		return this.formGroup.get('levels') as FormArray;
+	}
+
+	get offerExpiration(): FormArray {
+		return this.formGroup.get('offer_expiration') as FormArray;
 	}
 
 	loadUsers(searchQuery: any = '', index: number = -1, isFirstTimeLoad = false): void {
@@ -216,7 +220,7 @@ export class ShareOfferModalComponent implements OnInit {
 	}
 
 	submitForm(): void {
-		if (this.levels.valid) {
+		if (this.levels.valid && this.offerExpiration.valid) {
 			this.activeModal.close({
 				levels: this.formGroup.value.levels,
 				expiry_date: this.offerExpirationDate,
@@ -250,6 +254,16 @@ export class ShareOfferModalComponent implements OnInit {
 	}
 
 	get hasExpirationDateStyles(): boolean {
-		return this.isOfferExpirationDateEnabled && this.canUpdateApprovers && this.levels?.controls?.length > 0;
+		return this.canUpdateApprovers && this.levels?.controls?.length > 0;
+	}
+
+	checkIfOfferExpirationRequired(): void {
+		this.isOfferExpirationDateRequired = this.websiteSettingsService.getWebsiteSettings()?.enable_offer_expiration_date;
+		if (this.offerExpirationDateInput?.validations) {
+			this.offerExpirationDateInput.validations = {
+				...this.offerExpirationDateInput.validations,
+				exists: this.isOfferExpirationDateRequired,
+			};
+		}
 	}
 }
