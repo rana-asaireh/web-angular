@@ -1,5 +1,5 @@
 import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
-import { FormArray, FormControl, FormGroup, Validators } from '@angular/forms';
+import { AbstractControl, FormArray, FormControl, FormGroup, Validators } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { apiPaths } from '@shared/api-paths';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
@@ -106,6 +106,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 			hideTopLabel: true,
 			isSearchable: true,
 			multiple: true,
+			resetOnDisable: true,
 		},
 	};
 	officerApprovers: DynamicInput = {
@@ -786,11 +787,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 	}
 
 	getInchargeOfficers({ inchargeLevel }: { inchargeLevel: InchargeLevels }): string[] {
-		return (
-			inchargeLevel.incharge_officers
-				?.map((officer: User) => officer?._id || officer.toString())
-				?.filter((item: string) => item) || []
-		);
+		return inchargeLevel.incharge_officers?.filter((item: string) => item) || [];
 	}
 
 	buildForm(): void {
@@ -1100,10 +1097,44 @@ export class StageChecklistItemFormComponent implements OnInit {
 			this.enableDisableControl(this.officerCanConfirm.key, true);
 		}
 
+		this.enableDisableOfficersDropdown();
+		this.enableDisableUploadFromOfficer({
+			formControl: this.form?.controls?.incharge_officers,
+			enabled:
+				formValue.level1_incharge?.includes(IN_CHARGE.OFFICER) ||
+				formValue.level2_incharge?.includes(IN_CHARGE.OFFICER),
+		});
+
 		// Handle Document upload
 		this.showCanApprove = formValue[this.documentUpload.key] || dynamicDocument;
 
 		this.changeDynamicDocumentValidation({ isDynamicDocumentRequired: dynamicDocument });
+	}
+
+	enableDisableOfficersDropdown(): void {
+		(this.form?.controls?.inchargeLevels as FormArray).controls.forEach(formGroup => {
+			const uploadFromOfficerValue = formGroup.value.uploadFromOfficer;
+			const inchargeOfficersControl = (formGroup as FormGroup).controls.incharge_officers;
+			this.enableDisableUploadFromOfficer({
+				formControl: inchargeOfficersControl,
+				enabled: uploadFromOfficerValue,
+			});
+		});
+	}
+
+	enableDisableUploadFromOfficer({
+		formControl,
+		enabled,
+	}: {
+		formControl?: AbstractControl;
+		enabled: boolean;
+	}): void {
+		if (!!enabled) {
+			formControl?.setValidators(Validators.required);
+		} else {
+			formControl?.reset();
+			formControl?.clearValidators();
+		}
 	}
 
 	changeDynamicDocumentValidation({ isDynamicDocumentRequired }: { isDynamicDocumentRequired: boolean }): void {
@@ -1432,6 +1463,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 			this.form?.value?.inchargeLevels?.length > 1 &&
 			!this.form?.value.two_way_upload &&
 			!this.form?.value.document &&
+			this.form?.value.checklist_next_incharge_custom_email_enabled &&
 			this.form?.value.checklist_next_incharge_custom_email
 		) {
 			customEmail.push({

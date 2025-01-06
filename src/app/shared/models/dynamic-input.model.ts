@@ -60,6 +60,7 @@ export interface DynamicInputConfigs {
 	prefix?: string;
 	mainHint?: string;
 	isConvertedCurrency?: boolean;
+	resetOnDisable?: boolean;
 	hideTopLabel?: boolean;
 	labelTemplate?: TemplateRef<any>;
 	classes?: string;
