@@ -7,8 +7,8 @@ import { FormGroup } from '@angular/forms';
 export class DynamicInputPainterService {
 	constructor() {}
 
-	trimValue({ form, inputName }: { form: FormGroup; inputName: string }): void {
-		const formControl = form.controls?.[inputName];
+	trimValue({ form, inputKey }: { form: FormGroup; inputKey: string }): void {
+		const formControl = form.controls?.[inputKey];
 		formControl?.setValue(formControl?.value?.trim());
 	}
 }

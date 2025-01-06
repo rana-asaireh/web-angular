@@ -208,7 +208,7 @@ export class TextBoxComponent implements OnInit, AfterViewInit, OnChanges {
 
 	onBlur(): void {
 		if (this.input.type !== 'password') {
-			this.dynamicInputPainterService.trimValue({ form: this.form, inputName: this.input.key });
+			this.dynamicInputPainterService.trimValue({ form: this.form, inputKey: this.input.key });
 		}
 		this.inputBlur.emit({ input: this.input, control: this.form.controls[this.input.key] });
 	}
