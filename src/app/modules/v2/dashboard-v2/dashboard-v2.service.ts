@@ -30,6 +30,7 @@ import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pip
 import { getLastStageColumnsSchema } from '@v2/dashboard-v2/schemas/last-stage-columns-schema';
 import { JOB_SOURCING_DATA } from '@shared/constants/dashboard';
 import { SocialMediaSettings } from '@shared/models/social-media-settings';
+import { Applicant } from '@shared/models/applicant';
 
 @Injectable({
 	providedIn: 'root',
@@ -73,6 +74,10 @@ export class DashboardV2Service {
 			{
 				header: 'dashboard.candidate_email',
 				key: 'candidate_email',
+			},
+			{
+				header: 'dashboard.candidate_joining_date',
+				key: 'joining_date',
 			},
 			{
 				header: 'dashboard.years_of_experience',
@@ -129,8 +134,9 @@ export class DashboardV2Service {
 
 	mapApplicationsToDashboardColumns(applications: ElasticResponse): DashboardTableRow[] {
 		return applications.hits.hits.map((applicant: Hit) => {
-			const jobseeker = applicant?._source?.jobseeker;
-			const jobPost = applicant?._source?.job_post;
+			const applicantData = applicant?._source;
+			const jobseeker = applicantData?.jobseeker;
+			const jobPost = applicantData?.job_post;
 			return {
 				ref_number: jobseeker?.job_seeker_sequential_id,
 				candidate_name: jobseeker?.full_name,
@@ -141,6 +147,7 @@ export class DashboardV2Service {
 				age: jobseeker?.date_of_birth ? this.agePipe.transform(jobseeker?.date_of_birth + '') : '',
 				mobile_number: jobseeker?.mobile_number,
 				highest_education: jobseeker?.highest_education?.translations?.[this.currentLang]?.job_post,
+				joining_date: this.getApplicantJoiningDate({ applicant: applicantData }) || '',
 				job_title: jobPost?.translations?.[this.currentLang]?.title || jobPost?.basic_details?.title,
 				job_number: jobPost?.job_post_number,
 				candidate_profile: {
@@ -160,6 +167,20 @@ export class DashboardV2Service {
 			};
 		});
 	}
+
+	getApplicantJoiningDate({ applicant }: { applicant: Applicant }): string | null {
+		const filteredOffersThatHasJoiningDate = applicant.job_offers?.filter(
+			({ approved_by_jobseeker }) => approved_by_jobseeker.joining_date,
+		);
+		const lastOfferJoiningDate = filteredOffersThatHasJoiningDate?.pop()?.approved_by_jobseeker?.joining_date;
+		const candidateProfileJoiningDate = applicant.jobseeker.joining_date;
+
+		return this.localizedDatePipe.transform(
+			lastOfferJoiningDate || candidateProfileJoiningDate,
+			DEFAULT_DATE_FORMAT,
+		);
+	}
+
 	hiringManagerPermission(job_id: number = 0, applicant_id: string = '') {
 		if (
 			this.currentUserService.isSiteManager() &&
