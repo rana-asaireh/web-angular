@@ -432,7 +432,12 @@ export class DynamicDocumentService {
 		currentAnswer: any[],
 	): void {
 		variablesToReplace.forEach(variable => {
-			documentContent = replaceAllTemplateVariablesOccurrences(documentContent, variable.name, variable.value);
+			documentContent = replaceAllTemplateVariablesOccurrences(
+				documentContent,
+				variable.name,
+				variable.value,
+				true,
+			);
 		});
 
 		data.content = this.fillInputsWithValues(documentContent, currentAnswer);

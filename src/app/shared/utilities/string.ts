@@ -130,16 +130,19 @@ export function replaceAllTemplateVariablesOccurrences(
 	content: string,
 	stringToBeReplaced: string,
 	valueToReplace: any,
+	applyEscape: boolean = false,
 ): string {
 	if (stringToBeReplaced) {
-		const escapedStringToBeReplaced = stringToBeReplaced.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+		let escapedStringToBeReplaced = stringToBeReplaced;
+		if (applyEscape) {
+			escapedStringToBeReplaced = stringToBeReplaced.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+		}
 		const regex = new RegExp(
 			stringToBeReplaced.charAt(0) === '$' ? '\\' + escapedStringToBeReplaced : escapedStringToBeReplaced,
 			'g',
 		);
 		return content.replace(regex, valueToReplace);
 	}
-
 	return '';
 }
 
