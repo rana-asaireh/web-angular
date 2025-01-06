@@ -7,7 +7,7 @@ import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { Pagination } from '@shared/models/pagination.model';
 import { getPaginationInitials } from '@shared/constants/general';
-import { FoldersService } from '../../../../../../admin/talent-acquisition/folders/folders.service';
+import { FoldersService } from 'src/app/modules/admin/talent-acquisition/folders/folders.service';
 @Component({
 	selector: 'hyr-add-to-folder-modal',
 	templateUrl: './add-to-folder-modal.component.html',
