@@ -20,15 +20,8 @@
 				)
 			</span>
 		</div>
-
 		<ng-container
-			*ngTemplateOutlet="
-				documentDate;
-				context: {
-					$implicit: document.updated_at || document.created_at,
-					actionDate: document.updated_at || document.created_at
-				}
-			"
+			*ngTemplateOutlet="documentDate; context: { actionDate: document.updated_at || document.created_at }"
 		>
 		</ng-container>
 	</div>
