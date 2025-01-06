@@ -138,7 +138,7 @@ export interface CheckListItem {
 export interface InchargeLevels {
 	order: number;
 	incharge: string[];
-	incharge_officers: User[];
+	incharge_officers: string[];
 	status?: string;
 }
 export interface InchargeFormModel {
