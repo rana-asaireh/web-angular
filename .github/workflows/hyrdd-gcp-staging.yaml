@@ -46,7 +46,7 @@ jobs:
           GCP_REPOSITORY: kabi-staging/hyrdd/web
           IMAGE_TAG: ${{github.sha}}
         with:
-          platforms: linux/amd64
+          platforms: linux/arm64
           push: true
           tags: |
             ${{env.GCP_REGISTRY}}/${{env.GCP_REPOSITORY}}:${{env.IMAGE_TAG}}
