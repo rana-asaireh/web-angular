@@ -52,7 +52,7 @@
 		></hyr-button>
 		<hyr-button
 			[label]="'talent_acquisition.re_generate_new_stage_name' | translate: {stageName}"
-			*ngIf="(canGenerateNewOffer() && editableMode && canDoActionOnJobApplication) || isOfferExpired"
+			*ngIf="canGenerateNewOffer() && editableMode && canDoActionOnJobApplication"
 			(clicked)="regenerateNewOffer()"
 			type="btn-secondary"
 			size="btn-lg"

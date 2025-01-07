@@ -63,6 +63,24 @@
 					{{ 'talent_acquisition.waiting_candidate_action' | translate }}
 				</span>
 			</div>
+
+			<div
+				class="mx-1 d-flex flex-column align-items-end justify-content-end"
+				*ngIf="activeOffer.approved_by_jobseeker.approved === 6"
+			>
+				<div class="d-flex align-items-center mb-2">
+					<i class="ri-close-circle-fill fs-18 text-danger"></i>
+					<span class="font-weight-bold text-danger pl-1">
+						{{ 'talent_acquisition.expired' | translate }}
+					</span>
+				</div>
+				<div class="fs-14 d-flex mt-2" *ngIf="activeOffer.expiry_date">
+					{{ 'talent_acquisition.expired_date' | translate }}:
+
+					<hyr-date class="mx-1" [date]="activeOffer.expiry_date"></hyr-date>
+				</div>
+			</div>
+
 			<div class="fs-14 d-flex mt-2" *ngIf="activeOffer.approved_by_jobseeker?.action_at">
 				{{
 					'talent_acquisition.' +
