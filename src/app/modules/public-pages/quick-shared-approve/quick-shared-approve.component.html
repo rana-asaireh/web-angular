@@ -81,7 +81,7 @@
 		<hyr-button
 			type="btn-secondary"
 			label="talent_acquisition.reject"
-			(clicked)="handleActionClick(actionType, false)"
+			(clicked)="openActionModal(actionType, false)"
 			size="btn-lg"
 			[disabled]="isActionButtonDisabled"
 		>
@@ -89,18 +89,12 @@
 		<hyr-button
 			label="talent_acquisition.accept"
 			[disabled]="isActionButtonDisabled"
-			(clicked)="handleActionClick(actionType, true)"
+			(clicked)="openActionModal(actionType, true)"
 			size="btn-lg"
 		>
 		</hyr-button>
 	</div>
 </div>
-
-<hyr-alert
-	*ngIf="offerExpiredAlertMessage"
-	[message]="offerExpiredAlertMessage"
-	[alertType]="offerExpiredAlertType"
-></hyr-alert>
 
 <div class="d-flex justify-content-center mt-5">
 	<hyr-button

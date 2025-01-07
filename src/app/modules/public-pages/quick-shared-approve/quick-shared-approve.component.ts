@@ -24,7 +24,6 @@ import { Stage } from '@shared/models/stages.model';
 import { capitalizeSentences } from '@shared/utilities/string';
 import { REDIRECT_AFTER_LONG_TIME, OFFER_INVITATION_STATUS, SHARED_ITEM_STATUS } from '@shared/constants/general';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { ALERT_TYPES } from '@shared/components/alert/alert.component';
 @Component({
 	selector: 'hyr-quick-shared-approve',
 	templateUrl: './quick-shared-approve.component.html',
@@ -76,9 +75,6 @@ export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 	SHARED_ITEM_STATUS = SHARED_ITEM_STATUS;
 	firstTimeCandidateOfferActionTakenStatus = this.SHARED_ITEM_STATUS.WAITING;
 	timeoutNavigation?: NodeJS.Timeout;
-	isOfferExpired = false;
-	offerExpiredAlertMessage: string | null = null;
-	offerExpiredAlertType = ALERT_TYPES.SUCCESS;
 
 	constructor(
 		private jobPostListService: JobPostListService,
@@ -156,7 +152,6 @@ export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 						}
 
 						this.offer = data?.offer;
-						this.isOfferExpired = false; //TODO: check if offer is expired based on BE response
 						this.approver = data?.approver;
 						this.actionType = data?.action;
 						this.showPublicAction = !!!data.action_status;
@@ -599,20 +594,6 @@ export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 	destroyNavigationTimeout(): void {
 		if (this.timeoutNavigation) {
 			clearTimeout(this.timeoutNavigation);
-		}
-	}
-
-	handleActionClick(actionType: string, action: boolean): void {
-		if (this.isOfferExpired) {
-			this.offerExpiredAlertMessage = null;
-			this.offerExpiredAlertType = ALERT_TYPES.ERROR;
-			setTimeout(() => {
-				this.offerExpiredAlertMessage = this.translateService.instant(
-					'talent_acquisition.offer_expired_alert_message',
-				);
-			}, 0);
-		} else {
-			this.openActionModal(actionType, action);
 		}
 	}
 
