@@ -15,12 +15,12 @@ export class JobPostStatusComponent implements OnInit, OnChanges {
 	@Input() showStepper = true;
 	@Input() showTitleStatusApprover = false;
 	approvers: JobPostStatusApprover[] = [];
-	approversLength = this.approvers?.length;
+	hasApprovers = this.approvers?.length;
 
 	constructor(private jobPostListService: JobPostListService) {}
 
 	ngOnInit(): void {
-		this.approversLength = this.approvers?.length || 0;
+		this.hasApprovers = this.approvers?.length || 0;
 		this.initApproverArr();
 	}
 
