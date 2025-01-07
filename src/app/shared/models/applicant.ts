@@ -346,6 +346,7 @@ export interface ApplicantDocument {
 	created_by: User;
 	roles: string;
 	translations: Translation;
+	updated_at: Date;
 }
 
 export interface InterviewerInfo {
