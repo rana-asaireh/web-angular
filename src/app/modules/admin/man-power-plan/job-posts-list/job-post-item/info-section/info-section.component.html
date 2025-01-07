@@ -25,7 +25,7 @@
 			<hyr-job-post-status
 				[jobPost]="jobPost"
 				[showStepper]="!!status"
-				[showTitleStatusApprover]="showTitleStatusApprover"
+				[showStatusApproverTitle]="true"
 			></hyr-job-post-status>
 			<span class="text-danger text-capitalize" *ngIf="!status; else vacancyPending">
 				{{ 'man_power_plan.not_requested' | translate }}

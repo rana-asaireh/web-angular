@@ -13,14 +13,14 @@ export class JobPostStatusComponent implements OnInit, OnChanges {
 	@Input() hideTopLabel = false;
 	@Input() alignment: 'justify-content-start' | 'justify-content-end' = 'justify-content-end';
 	@Input() showStepper = true;
-	@Input() showTitleStatusApprover = false;
+	@Input() showStatusApproverTitle = false;
 	approvers: JobPostStatusApprover[] = [];
-	hasApprovers = this.approvers?.length;
+	hasApprovers = 0;
 
 	constructor(private jobPostListService: JobPostListService) {}
 
 	ngOnInit(): void {
-		this.hasApprovers = this.approvers?.length || 0;
+		this.checkHasApprovers();
 		this.initApproverArr();
 	}
 
@@ -32,5 +32,9 @@ export class JobPostStatusComponent implements OnInit, OnChanges {
 
 	initApproverArr(): void {
 		this.approvers = this.jobPostListService.generateJobPostApprovers({ jobPost: this.jobPost });
+	}
+
+	checkHasApprovers(): void {
+		this.hasApprovers = this.approvers?.length || 0;
 	}
 }
