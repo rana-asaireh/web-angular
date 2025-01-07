@@ -48,6 +48,7 @@
 					<div
 						class="d-flex flex-column row-gap-2 px-4"
 						[ngClass]="{ 'my-3 border-top pt-3': hasExpirationDateStyles }"
+						*ngIf="shouldDisplayOfferExpirationDate"
 					>
 						<hyr-dynamic-input-painter
 							[formGroup]="formGroup"

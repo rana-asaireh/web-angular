@@ -279,7 +279,7 @@
 					</ng-container>
 				</ng-container>
 
-				<ng-container *ngIf="isStatusExpired">
+				<ng-container *ngIf="isStatusExpired || isCandidateOfferStatusExpired">
 					<div class="d-flex flex-column align-items-xxl-end font-italic text-gray-light2">
 						<span class="mb-1">
 							{{ 'talent_acquisition.offer_expired_on' | translate }}
