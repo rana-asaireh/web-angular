@@ -39,11 +39,7 @@ export class RolesService {
 	getPermissions(): Observable<any> {
 		return this.http.get(`${apiPaths.admin.permissions}`).pipe(
 			map((categories: any) => {
-				console.log(categories);
-
 				return categories.map((item: any) => {
-					console.log(item);
-
 					return {
 						key: item._id,
 						label: item._id,
