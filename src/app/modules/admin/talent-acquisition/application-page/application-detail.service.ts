@@ -217,7 +217,6 @@ export class ApplicationDetailService {
 						order: index,
 					};
 				}),
-				expiry_date: $event.expiry_date,
 			},
 		);
 	}
