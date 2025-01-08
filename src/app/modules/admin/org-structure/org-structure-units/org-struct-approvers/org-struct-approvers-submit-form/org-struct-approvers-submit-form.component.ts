@@ -155,8 +155,8 @@ export class OrgUnitExtraApproversFormComponent implements OnInit {
 
 	removeLastLevel(): void {
 		this.levels.controls[this.levels.length - 1].reset();
-		this.updateSelectedUsers();
 		this.levels.removeAt(this.levels.length - 1);
+		this.updateSelectedUsers();
 	}
 
 	updateApprovers(): void {
