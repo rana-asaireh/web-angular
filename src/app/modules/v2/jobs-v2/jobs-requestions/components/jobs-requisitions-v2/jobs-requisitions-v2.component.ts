@@ -376,11 +376,10 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 				}
 				job.jobSelected = event;
 				this.selectedJobs.push(job._id);
-				this.form.get(job._id)?.setValue(event);
 			} else {
-				this.form?.get(job._id)?.setValue(event);
 				job.jobSelected = false;
 			}
+			this.form.get(job._id)?.setValue(event);
 		});
 		if (!event) {
 			this.selectedJobs = [];
