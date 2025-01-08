@@ -132,6 +132,12 @@ export class AuthService {
 			);
 	}
 
+	validateResetPassword({ id, token }: { id: string; token: string }): Observable<{ result: boolean }> {
+		return this.http.get<{ result: boolean }>(
+			apiPaths.auth.restPassword.replace('{id}', id).replace('{token}', token),
+		);
+	}
+
 	/**
 	 * Submit a request to reset the password
 	 * @return Observable
