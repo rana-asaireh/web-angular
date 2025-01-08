@@ -752,7 +752,6 @@
         "uploaded_by":"Uploaded By",
         "offer_accepted_by_candidate_on":"Offer Accepted by Applicant on",
         "offer_expired_on":"Offer Expired on",
-        "offer_expired_alert_message":"This offer has expired. For more details, please contact the relevant department.",
         "pending_candidate_acceptance":"Pending Candidate Acceptance",
         "offer_rejected_by_candidate_on":"Offer Rejected by Applicant on",
         "levels":"Levels",

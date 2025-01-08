@@ -741,7 +741,6 @@
         "approver_status":"حالة المعتمد",
         "offer_accepted_by_candidate_on":"تم قبول العرض من قبل المرشح في",
         "offer_expired_on":"تم إنتهاء العرض في",
-        "offer_expired_alert_message":"تم انتهاء صلاحية هذا العرض. لمزيد من المعلومات، يرجى الاتصال بالقسم المسؤول.",
         "pending_candidate_acceptance":"بانتظار الموافقة من قبل المرشح",
         "offer_rejected_by_candidate_on":"تم رفض العرض من قبل المرشح في",
         "registration_date_key": "تاريخ التسجيل",

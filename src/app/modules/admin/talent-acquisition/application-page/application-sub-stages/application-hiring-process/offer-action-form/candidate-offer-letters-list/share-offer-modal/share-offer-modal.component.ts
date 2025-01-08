@@ -15,6 +15,7 @@ import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { Admin } from '@shared/models/admin.model';
 import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { APPROVAL_STATUS } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-share-offer-modal',
@@ -101,7 +102,7 @@ export class ShareOfferModalComponent implements OnInit {
 		);
 		this.generateModalSchema();
 		this.checkIfOfferExpirationRequired();
-		this.shouldShowExpirationDateSection();
+		this.shouldDisplayExpirationDateSection();
 	}
 
 	get levels(): FormArray {
@@ -208,7 +209,7 @@ export class ShareOfferModalComponent implements OnInit {
 		this.approversListClone.push([]);
 		this.levels.push(new FormGroup({}));
 		this.formGroup.controls.approversLevelsCounter.patchValue(this.levels.length);
-		this.shouldShowExpirationDateSection();
+		this.shouldDisplayExpirationDateSection();
 	}
 
 	removeLastLevel(): void {
@@ -216,7 +217,7 @@ export class ShareOfferModalComponent implements OnInit {
 		this.approversSchemas.splice(this.levels.length - 1, 1);
 		this.approversListClone.splice(this.levels.length - 1, 1);
 		this.levels.removeAt(this.levels.length - 1);
-		this.shouldShowExpirationDateSection();
+		this.shouldDisplayExpirationDateSection();
 	}
 
 	closeModal(): void {
@@ -271,8 +272,9 @@ export class ShareOfferModalComponent implements OnInit {
 		}
 	}
 
-	shouldShowExpirationDateSection(): void {
+	shouldDisplayExpirationDateSection(): void {
 		this.shouldDisplayOfferExpirationDate =
-			!this.isApproversFirst && (!this.levels?.length || this.approversUpdated || !this.canUpdateApprovers);
+			!this.isApproversFirst &&
+			(this.approversList[0]?.approved === APPROVAL_STATUS.APPROVED || this.approversListClone.length === 0);
 	}
 }
