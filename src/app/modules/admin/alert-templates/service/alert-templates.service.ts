@@ -2,13 +2,16 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { HttpClient } from '@angular/common/http';
-import { AlertTemplate, AlertTemplatesResponse, AlertTemplateGroup } from '@shared/models/templates';
+import { AlertTemplate, AlertTemplatesResponse, AlertTemplateGroup, CustomEmail } from '@shared/models/templates';
+import { CUSTOM_EMAIL_ACTION } from '@shared/constants/stages';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { Option } from '@shared/models/dynamic-input.model';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class AlertTemplatesService {
-	constructor(private http: HttpClient) {}
+	constructor(private http: HttpClient, private currentUserService: CurrentUserService) {}
 
 	getAll(params: { pre_defined: boolean }): Observable<AlertTemplateGroup> {
 		return this.http.get<AlertTemplateGroup>(apiPaths.admin.alertTemplates.getAll, { params });
@@ -66,5 +69,28 @@ export class AlertTemplatesService {
 				params: emailData,
 			},
 		);
+	}
+
+	initializeEmailActionsOptions({
+		selectedActions,
+		customEmails,
+	}: {
+		selectedActions: Map<number, string>;
+		customEmails: CustomEmail[];
+	}): Option[] {
+		let counter = 0;
+		return Object.entries(CUSTOM_EMAIL_ACTION).map(action => {
+			return {
+				_id: action[0],
+				option: action[1].translations[this.currentUserService.getCurrentLanguage().toUpperCase()],
+				disabled: customEmails.some(email => {
+					if (action[0] === email.action) {
+						selectedActions.set(counter++, action[0]);
+						return true;
+					}
+					return false;
+				}),
+			};
+		});
 	}
 }
