@@ -13,7 +13,7 @@ export class JobApproversSectionComponent implements OnInit {
 	@Input() showExtraApprovers = true;
 	@Input() alignment: 'justify-content-start' | 'justify-content-end' = 'justify-content-end';
 	@Input() hideTopLabel = false;
-	@Input() showStatusApproverTitle = false;
+	@Input() showRequisitionStatusTitle = false;
 	approvers!: Approver[];
 
 	ngOnInit(): void {

@@ -13,7 +13,7 @@ export class JobPostStatusComponent implements OnInit, OnChanges {
 	@Input() hideTopLabel = false;
 	@Input() alignment: 'justify-content-start' | 'justify-content-end' = 'justify-content-end';
 	@Input() showStepper = true;
-	@Input() showStatusApproverTitle = false;
+	@Input() showRequisitionStatusTitle = false;
 	approvers: JobPostStatusApprover[] = [];
 	hasApprovers = 0;
 

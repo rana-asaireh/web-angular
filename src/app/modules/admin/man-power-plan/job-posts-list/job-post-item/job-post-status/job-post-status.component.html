@@ -1,7 +1,7 @@
 <div class="d-flex flex-column w-100 fs-14">
 	<div *ngIf="!hideTopLabel" class="d-flex mb-1 w-100" [ngClass]="alignment">
 		<span
-			*ngIf="hasApprovers || showStatusApproverTitle"
+			*ngIf="hasApprovers || showRequisitionStatusTitle"
 			class="text-left text-color"
 			[ngClass]="hasApprovers && showStepper ? 'w-100' : ''"
 			>{{ 'man_power_plan.current_requisition_status' | translate }}</span
