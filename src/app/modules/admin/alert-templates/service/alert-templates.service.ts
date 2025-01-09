@@ -81,35 +81,36 @@ export class AlertTemplatesService {
 		let counter = 0;
 		const currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		return Object.entries(CUSTOM_EMAIL_ACTION).map(action => {
+			const [emailActionId, emailAction] = action;
 			const isSelectedAction = this.checkIfActionSelected({
-				actionId: action[0],
+				emailActionId,
 				selectedActions,
 				customEmails,
 				counter,
 			});
 			counter = isSelectedAction ? counter++ : counter;
 			return {
-				_id: action[0],
-				option: action[1].translations[currentUserLanguage],
+				_id: emailActionId,
+				option: emailAction?.translations[currentUserLanguage],
 				disabled: isSelectedAction,
 			};
 		});
 	}
 
 	checkIfActionSelected({
-		actionId,
+		emailActionId,
 		selectedActions,
 		customEmails,
 		counter,
 	}: {
-		actionId: string;
+		emailActionId: string;
 		selectedActions: Map<number, string>;
 		customEmails: CustomEmail[];
 		counter: number;
 	}): boolean {
 		return customEmails.some(email => {
-			if (actionId === email.action) {
-				selectedActions.set(counter++, actionId);
+			if (emailActionId === email.action) {
+				selectedActions.set(counter++, emailActionId);
 				return true;
 			}
 			return false;
