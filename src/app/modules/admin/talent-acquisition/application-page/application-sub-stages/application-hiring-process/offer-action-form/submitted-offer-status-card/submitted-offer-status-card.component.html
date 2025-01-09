@@ -19,7 +19,7 @@
 		<div>
 			<div
 				class="mx-1 d-flex flex-column align-items-end justify-content-end"
-				*ngIf="activeOffer.approved_by_jobseeker.approved === 0"
+				*ngIf="activeOffer.approved_by_jobseeker.approved === SHARED_ITEM_STATUS.REJECTED"
 			>
 				<div class="d-flex align-items-center mb-2">
 					<i class="ri-close-circle-fill fs-18 text-danger"></i>
@@ -37,7 +37,7 @@
 			</div>
 			<div
 				class="d-flex flex-column align-items-end text-success"
-				*ngIf="activeOffer.approved_by_jobseeker.approved === 1"
+				*ngIf="activeOffer.approved_by_jobseeker.approved === SHARED_ITEM_STATUS.ACCEPTED"
 			>
 				<div class="mb-2">
 					<i class="ri-checkbox-circle-fill fs-18 text-success"></i>
@@ -56,7 +56,7 @@
 
 			<div
 				class="d-flex align-items-end mx-1 text-warning"
-				*ngIf="activeOffer.approved_by_jobseeker.approved === 2"
+				*ngIf="activeOffer.approved_by_jobseeker.approved === SHARED_ITEM_STATUS.PENDING"
 			>
 				<i class="ri-pass-pending-fill fs-18 text-warning"></i>
 				<span class="font-weight-bold fs-16 pl-1">
@@ -66,7 +66,7 @@
 
 			<div
 				class="mx-1 d-flex flex-column align-items-end justify-content-end"
-				*ngIf="activeOffer.approved_by_jobseeker.approved === 6"
+				*ngIf="activeOffer?.approved_by_jobseeker?.approved === SHARED_ITEM_STATUS.EXPIRED"
 			>
 				<div class="d-flex align-items-center mb-2">
 					<i class="ri-close-circle-fill fs-18 text-danger"></i>
@@ -74,10 +74,10 @@
 						{{ 'talent_acquisition.expired' | translate }}
 					</span>
 				</div>
-				<div class="fs-14 d-flex mt-2" *ngIf="activeOffer.expiry_date">
+				<div class="fs-14 d-flex mt-2" *ngIf="activeOffer?.expiry_date">
 					{{ 'talent_acquisition.expired_date' | translate }}:
 
-					<hyr-date class="mx-1" [date]="activeOffer.expiry_date"></hyr-date>
+					<hyr-date class="mx-1" [date]="activeOffer?.expiry_date"></hyr-date>
 				</div>
 			</div>
 

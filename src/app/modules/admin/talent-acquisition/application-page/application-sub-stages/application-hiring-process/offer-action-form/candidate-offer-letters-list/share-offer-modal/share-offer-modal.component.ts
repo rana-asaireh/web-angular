@@ -103,6 +103,12 @@ export class ShareOfferModalComponent implements OnInit {
 		this.generateModalSchema();
 		this.checkIfOfferExpirationRequired();
 		this.shouldDisplayExpirationDateSection();
+		this.loadWebsiteSettings();
+	}
+
+	loadWebsiteSettings(): void {
+		const websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		this.isOfferExpirationDateRequired = websiteSettings?.enable_offer_expiration_date;
 	}
 
 	get levels(): FormArray {
@@ -263,7 +269,6 @@ export class ShareOfferModalComponent implements OnInit {
 	}
 
 	checkIfOfferExpirationRequired(): void {
-		this.isOfferExpirationDateRequired = this.websiteSettingsService.getWebsiteSettings()?.enable_offer_expiration_date;
 		if (this.offerExpirationDateInput?.validations) {
 			this.offerExpirationDateInput.validations = {
 				...this.offerExpirationDateInput.validations,
@@ -273,8 +278,8 @@ export class ShareOfferModalComponent implements OnInit {
 	}
 
 	shouldDisplayExpirationDateSection(): void {
-		this.shouldDisplayOfferExpirationDate =
-			!this.isApproversFirst &&
-			(this.approversList[0]?.approved === APPROVAL_STATUS.APPROVED || this.approversListClone.length === 0);
+		const hasNoApprovers = !this.approversListClone?.length;
+		const isFirstApproverApproved = this.approversList[0]?.approved === APPROVAL_STATUS.APPROVED;
+		this.shouldDisplayOfferExpirationDate = !this.isApproversFirst && (isFirstApproverApproved || hasNoApprovers);
 	}
 }
