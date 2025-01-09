@@ -202,7 +202,16 @@ export class ChecklistItemService {
 		if (data?.isCompletedHisAction) {
 			return this.isCurrentUserDidActionOrIncharge({ checklistItem: data.checklistItem, allowedUsers });
 		}
-		return !!data.checklistItem.incharge.some((incharge: string) => allowedUsers.includes(incharge));
+		return (
+			!!data.checklistItem.incharge.some((incharge: string) => allowedUsers.includes(incharge)) ||
+			this.isCurrentUserInchargeOfficer({ checklistItem: data.checklistItem })
+		);
+	}
+
+	isCurrentUserInchargeOfficer({ checklistItem }: { checklistItem: CheckListItem }): boolean {
+		return !!checklistItem?.incharge_officers?.some(officer =>
+			this.currentUserService.isCurrentUserOrOnBehalfUserExist({ targetUserId: officer?._id }),
+		);
 	}
 
 	isCurrentUserDidActionOrIncharge({
