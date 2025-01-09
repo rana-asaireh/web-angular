@@ -81,40 +81,39 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 		this.generateApproverSteps();
 		this.generateApprovers();
 
+		const { approved_by_jobseeker, approved_by_approvers, current_approver } = this.sharedOffersItem || {};
+		const jobseekerApprovalStatus = approved_by_jobseeker?.approved;
+		const approversApprovalStatus = approved_by_approvers;
+
+		const isRejectedByJobseeker = jobseekerApprovalStatus === SHARED_ITEM_STATUS.REJECTED;
+		const isAcceptedByJobseeker = jobseekerApprovalStatus === SHARED_ITEM_STATUS.ACCEPTED;
+		const isPendingByJobseeker = jobseekerApprovalStatus === SHARED_ITEM_STATUS.PENDING;
+		const isExpiredByJobseeker = jobseekerApprovalStatus === SHARED_ITEM_STATUS.EXPIRED;
+
+		const isRejectedByApprovers = approversApprovalStatus === SHARED_ITEM_STATUS.REJECTED;
+		const isAcceptedByApprovers = approversApprovalStatus === SHARED_ITEM_STATUS.ACCEPTED;
+		const isPendingByApprovers = approversApprovalStatus === SHARED_ITEM_STATUS.PENDING;
+		const isExpiredByApprovers = approversApprovalStatus === SHARED_ITEM_STATUS.EXPIRED;
+
 		if (!this.isSharedWithCandidate) {
 			this.isCanAcceptRejectOffer =
-				(this.sharedOffersItem?.current_approver &&
-					this.sharedOffersItem?.current_approver?.some(approver =>
+				(current_approver &&
+					current_approver?.some(approver =>
 						this.currentUserService.isCurrentUserOrOnBehalfUserExist({ targetUserId: approver }),
 					)) ||
 				((this.isSuperAdmin || this.isSiteEmployer) &&
-					this.sharedOffersItem?.approved_by_approvers !== SHARED_ITEM_STATUS.ACCEPTED &&
-					this.sharedOffersItem?.approved_by_approvers !== SHARED_ITEM_STATUS.REJECTED);
+					approversApprovalStatus !== SHARED_ITEM_STATUS.ACCEPTED &&
+					approversApprovalStatus !== SHARED_ITEM_STATUS.REJECTED);
 
-			this.isStatusRejected =
-				this.sharedOffersItem?.approved_by_jobseeker?.approved === SHARED_ITEM_STATUS.REJECTED ||
-				this.sharedOffersItem?.approved_by_approvers === SHARED_ITEM_STATUS.REJECTED;
-
-			this.isStatusApproved =
-				this.sharedOffersItem?.approved_by_jobseeker?.approved === SHARED_ITEM_STATUS.ACCEPTED &&
-				this.sharedOffersItem?.approved_by_approvers === SHARED_ITEM_STATUS.ACCEPTED;
-
-			this.isStatusPending =
-				this.sharedOffersItem?.approved_by_jobseeker?.approved === SHARED_ITEM_STATUS.PENDING ||
-				this.sharedOffersItem?.approved_by_approvers === SHARED_ITEM_STATUS.PENDING;
-
-			this.isStatusExpired =
-				this.sharedOffersItem?.approved_by_jobseeker?.approved === SHARED_ITEM_STATUS.EXPIRED ||
-				this.sharedOffersItem?.approved_by_approvers === SHARED_ITEM_STATUS.EXPIRED;
+			this.isStatusRejected = isRejectedByJobseeker || isRejectedByApprovers;
+			this.isStatusApproved = isAcceptedByJobseeker && isAcceptedByApprovers;
+			this.isStatusPending = isPendingByJobseeker || isPendingByApprovers;
+			this.isStatusExpired = isExpiredByJobseeker || isExpiredByApprovers;
 		} else {
-			this.isCandidateStatusRejected =
-				this.sharedOffersItem?.approved_by_jobseeker?.approved === SHARED_ITEM_STATUS.REJECTED;
-			this.isCandidateStatusAccepted =
-				this.sharedOffersItem?.approved_by_jobseeker?.approved === SHARED_ITEM_STATUS.ACCEPTED;
-			this.isCandidateStatusPending =
-				this.sharedOffersItem?.approved_by_jobseeker?.approved === SHARED_ITEM_STATUS.PENDING;
-			this.isCandidateOfferStatusExpired =
-				this.sharedOffersItem?.approved_by_jobseeker?.approved === SHARED_ITEM_STATUS.EXPIRED;
+			this.isCandidateStatusRejected = isRejectedByJobseeker;
+			this.isCandidateStatusAccepted = isAcceptedByJobseeker;
+			this.isCandidateStatusPending = isPendingByJobseeker;
+			this.isCandidateOfferStatusExpired = isExpiredByJobseeker;
 		}
 		this.isCandidateStatusesNotFound =
 			!this.isCandidateStatusAccepted &&

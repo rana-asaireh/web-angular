@@ -74,7 +74,7 @@ export class ShareOfferModalComponent implements OnInit {
 	isOfferExpirationDateRequired = false;
 	approversSchemas: DynamicInput[] = [];
 	loading = false;
-	offerExpirationDate: string | undefined;
+	offerExpirationDate?: string;
 	shouldDisplayOfferExpirationDate = false;
 
 	constructor(
@@ -269,7 +269,8 @@ export class ShareOfferModalComponent implements OnInit {
 	}
 
 	checkIfOfferExpirationRequired(): void {
-		if (this.offerExpirationDateInput?.validations) {
+		const offerExpirationValidations = this.offerExpirationDateInput?.validations;
+		if (offerExpirationValidations) {
 			this.offerExpirationDateInput.validations = {
 				...this.offerExpirationDateInput.validations,
 				exists: this.isOfferExpirationDateRequired,
@@ -279,7 +280,7 @@ export class ShareOfferModalComponent implements OnInit {
 
 	shouldDisplayExpirationDateSection(): void {
 		const hasNoApprovers = !this.approversListClone?.length;
-		const isFirstApproverApproved = this.approversList[0]?.approved === APPROVAL_STATUS.APPROVED;
+		const isFirstApproverApproved = this.approversList?.[0]?.approved === APPROVAL_STATUS.APPROVED;
 		this.shouldDisplayOfferExpirationDate = !this.isApproversFirst && (isFirstApproverApproved || hasNoApprovers);
 	}
 }

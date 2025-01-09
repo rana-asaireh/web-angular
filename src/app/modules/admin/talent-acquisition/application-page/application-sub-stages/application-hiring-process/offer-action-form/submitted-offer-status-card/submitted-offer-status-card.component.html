@@ -74,7 +74,7 @@
 						{{ 'talent_acquisition.expired' | translate }}
 					</span>
 				</div>
-				<div class="fs-14 d-flex mt-2" *ngIf="activeOffer?.expiry_date">
+				<div class="d-flex fs-14 mt-2" *ngIf="activeOffer?.expiry_date">
 					{{ 'talent_acquisition.expired_date' | translate }}:
 
 					<hyr-date class="mx-1" [date]="activeOffer?.expiry_date"></hyr-date>
