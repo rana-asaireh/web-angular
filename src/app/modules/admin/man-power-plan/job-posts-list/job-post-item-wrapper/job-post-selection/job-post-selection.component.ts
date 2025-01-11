@@ -153,7 +153,10 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 
 	prepareJobList(): void {
 		if (!this.allSelected) {
-			this.selectedJobPostList = this.findJobsByIds(this.selectedJobs, this.jobPostList);
+			this.selectedJobPostList = this.jobPostListService.findJobsByIds({
+				selectedJobsIds: this.selectedJobs,
+				jobPostList: this.jobPostList,
+			});
 		}
 	}
 
@@ -183,7 +186,12 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 	}
 
 	getCurrentAllSelected(): JobPost[] {
-		return this.allSelected ? this.findJobsByIds(this.selectedJobs, this.selectedJobPostList) : [];
+		return this.allSelected
+			? this.jobPostListService.findJobsByIds({
+					selectedJobsIds: this.selectedJobs,
+					jobPostList: this.selectedJobPostList,
+			  })
+			: [];
 	}
 
 	// preform an action on job post like: approve, reject
@@ -321,17 +329,6 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 			(this.allSelected && !this.selectedJobs.length) ||
 			(!this.allSelected &&
 				(!!this.selectFirstPage?.value || !!this.selectedJobs.length || !!this.selectedCount));
-	}
-
-	findJobsByIds(jobIds: string[], sourceList: JobPost[]): JobPost[] {
-		const selectedJobs: JobPost[] = [];
-		jobIds.forEach(jobId => {
-			const job = sourceList.find(jobPost => jobPost._id === jobId);
-			if (job) {
-				selectedJobs.push(job);
-			}
-		});
-		return selectedJobs;
 	}
 
 	resetJobSelectionStates(): void {

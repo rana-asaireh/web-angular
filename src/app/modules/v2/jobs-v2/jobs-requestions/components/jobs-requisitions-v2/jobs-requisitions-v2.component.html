@@ -37,7 +37,7 @@
 		[selectedJobPostList]="selectedJobPostList"
 		[jobPostList]="jobPostList.docs"
 		(selectCurrentPage)="onSelectFirstPage($event)"
-		(selectAllPages)="onSelectAllPages($event)"
+		(selectAllPages)="onSelectAllPages({ isSelected: $event })"
 		(dataReseted)="dataReseted()"
 		[resetCurrentPage]="resetCurrentPage"
 		[jobPostList]="jobPostList.docs"
@@ -62,7 +62,13 @@
 						<ng-container *ngIf="jobPost?.latest_status?.status?.name === JOB_STATUS.REQUESTED_PENDING">
 							<hyr-form-input
 								[input]="pendingJobsCheckboxes[jobPost._id]"
-								(checkboxUpdated)="pendingJobCheckboxUpdated($event, jobPost)"
+								(checkboxUpdated)="
+									pendingJobCheckboxUpdated({
+										isChecked: $event.control.value,
+										jobId: jobPost._id,
+										jobPost: jobPost
+									})
+								"
 								[form]="form"
 							></hyr-form-input>
 						</ng-container>

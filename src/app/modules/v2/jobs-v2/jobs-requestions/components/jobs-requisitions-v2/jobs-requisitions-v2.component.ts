@@ -1,6 +1,6 @@
 import { Component, OnInit, ChangeDetectorRef, OnDestroy } from '@angular/core';
 import { OrgStructure } from '@shared/models/org-structure';
-import { FormControl, FormGroup } from '@angular/forms';
+import { FormGroup } from '@angular/forms';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { EditJobPostEvent, JobPost, JobPostList } from '@shared/models/job-post-item.model';
@@ -280,31 +280,26 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 	}
 
 	createPendingJobsCheckboxes(): void {
-		this.jobPostList?.docs?.forEach((job: JobPost) => {
-			if (job?.latest_status?.status?.name === JOB_STATUS.REQUESTED_PENDING) {
-				if (!this.pendingJobsCheckboxes[job._id]) {
-					this.pendingJobsCheckboxes[job._id] = this.createJobCheckbox(job);
-					this.form.addControl(
-						job._id,
-						this.inputsGenerator.generateFormControl(this.pendingJobsCheckboxes[job._id]),
-					);
-				}
-				this.form.get(job._id)?.setValue(false);
-				if (!this.selectAllJobs) {
-					this.selectedJobs = [];
-				}
-			}
+		this.jobPostListService.createPendingJobsCheckboxes({
+			jobPostListDocs: this.jobPostList?.docs,
+			pendingJobsCheckboxes: this.pendingJobsCheckboxes,
+			form: this.form,
+			createJobCheckbox: this.createJobCheckbox.bind(this),
+			inputsGenerator: this.inputsGenerator,
 		});
+
+		if (!this.selectAllJobs) {
+			this.selectedJobs = [];
+		}
 	}
 
-	setAllSelected(event: boolean): void {
+	setAllSelected(isSelected: boolean): void {
 		// set all jobs with status Request pending as selected by default if use click on select all pages
-		this.jobPostList?.docs
-			?.filter((job: JobPost) => job?.latest_status?.status?.name === JOB_STATUS.REQUESTED_PENDING)
-			.map((job: JobPost) => {
-				this.form.get(job._id)?.setValue(event);
-				job.jobSelected = event;
-			});
+		this.jobPostListService.setAllSelected({
+			jobPostListDocs: this.jobPostList?.docs,
+			form: this.form,
+			isSelected,
+		});
 	}
 
 	changePage(event: number): void {
@@ -337,12 +332,12 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 		this.resetCurrentPage = this.selectedJobs.length === 0;
 	}
 
-	onSelectAllPages(isSelected: boolean): void {
+	onSelectAllPages({ isSelected }: { isSelected: boolean }): void {
 		this.selectAllJobs = isSelected;
 		this.selectedJobs = [];
 		this.setAllSelected(isSelected);
 		if (isSelected) {
-			this.selectedJobs = this.allPendingJobs.map((job: JobPost) => job._id);
+			this.selectedJobs = this.allPendingJobs.map(({ _id }) => _id);
 			this.selectedJobPostList = this.allPendingJobs;
 		} else {
 			this.selectedJobs = [];
@@ -354,7 +349,6 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 		this.jobPostListService
 			.getAllPendingJobs({
 				ids: [],
-				lang: this.currentUserService.getCurrentLanguage(),
 				fetch_only: true,
 			})
 			.subscribe(
@@ -384,7 +378,7 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 		if (!event) {
 			this.selectedJobs = [];
 		}
-		this.selectedJobPostList = this.allPendingJobs.filter(job => this.selectedJobs.includes(job._id));
+		this.selectedJobPostList = this.allPendingJobs.filter(({ _id }) => this.selectedJobs.includes(_id));
 	}
 
 	openJobPostSubmit({ jobPost, requestJob }: EditJobPostEvent): void {
@@ -422,21 +416,21 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 	}
 
 	createJobCheckbox(job: JobPost): Checkbox {
-		return new Checkbox({
-			key: `${job._id}`,
-			label: '',
-			value: job.jobSelected,
-			config: {
-				hideTopLabel: true,
-			},
-		});
+		return this.jobPostListService.createJobCheckbox({ _id: job._id, jobSelected: job.jobSelected ?? false });
 	}
 
-	pendingJobCheckboxUpdated(event: { control: FormControl }, jobPost: JobPost): void {
-		const isChecked = event.control.value;
+	pendingJobCheckboxUpdated({
+		isChecked,
+		jobId,
+		jobPost,
+	}: {
+		isChecked: boolean;
+		jobId: string;
+		jobPost: JobPost;
+	}): void {
 		jobPost.jobSelected = isChecked;
-		this.form.get(jobPost._id)?.setValue(isChecked);
-		this.jobPostSelectionUpdated(jobPost._id);
+		this.form.get(jobId)?.setValue(isChecked);
+		this.jobPostSelectionUpdated(jobId);
 	}
 
 	ngOnDestroy(): void {

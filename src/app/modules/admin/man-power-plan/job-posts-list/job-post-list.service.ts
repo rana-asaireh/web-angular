@@ -34,6 +34,9 @@ import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { InputBase } from '@shared/components/form-inputs/input-base';
+import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
+import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { FormGroup } from '@angular/forms';
 
 @Injectable({
 	providedIn: 'root',
@@ -980,5 +983,75 @@ export class JobPostListService {
 			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key);
 
 		return { canCreate, canUpdate, canDelete, canSuggest, canSeeVacancyDropDown };
+	}
+
+	createJobCheckbox({ _id, jobSelected }: { _id: string; jobSelected: boolean }): Checkbox {
+		return new Checkbox({
+			key: `${_id}`,
+			label: '',
+			value: jobSelected,
+			config: {
+				hideTopLabel: true,
+			},
+		});
+	}
+
+	createPendingJobsCheckboxes({
+		jobPostListDocs,
+		pendingJobsCheckboxes,
+		form,
+		createJobCheckbox,
+		inputsGenerator,
+	}: {
+		jobPostListDocs: JobPostItem[] | undefined;
+		pendingJobsCheckboxes: { [key: string]: Checkbox };
+		form: FormGroup;
+		createJobCheckbox: (job: JobPostItem) => Checkbox;
+		inputsGenerator: InputsGeneratorService;
+	}): void {
+		jobPostListDocs?.forEach(job => {
+			const jobId = job._id;
+			if (job?.latest_status?.status?.name === JOB_STATUS.REQUESTED_PENDING) {
+				if (!pendingJobsCheckboxes[jobId]) {
+					pendingJobsCheckboxes[jobId] = createJobCheckbox(job);
+					form.addControl(jobId, inputsGenerator.generateFormControl(pendingJobsCheckboxes[jobId]));
+				}
+				form.get(jobId)?.setValue(false);
+			}
+		});
+	}
+
+	setAllSelected({
+		jobPostListDocs,
+		form,
+		isSelected,
+	}: {
+		jobPostListDocs: JobPostItem[] | undefined;
+		form: FormGroup;
+		isSelected: boolean;
+	}): void {
+		jobPostListDocs
+			?.filter(job => job?.latest_status?.status?.name === JOB_STATUS.REQUESTED_PENDING)
+			.map(job => {
+				form.get(job._id)?.setValue(isSelected);
+				job.jobSelected = isSelected;
+			});
+	}
+
+	findJobsByIds({
+		selectedJobsIds,
+		jobPostList,
+	}: {
+		selectedJobsIds: string[];
+		jobPostList: JobPostItem[];
+	}): JobPostItem[] {
+		const selectedJobs: JobPostItem[] = [];
+		selectedJobsIds.forEach(jobId => {
+			const job = jobPostList.find(({ _id }) => _id === jobId);
+			if (job) {
+				selectedJobs.push(job);
+			}
+		});
+		return selectedJobs;
 	}
 }
