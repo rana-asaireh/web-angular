@@ -259,7 +259,7 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 					this.jobPostList = this.filtersV2Service.formatElasticHits(data.hits);
 					this.createPendingJobsCheckboxes();
 					if (this.selectAllJobs) {
-						this.setAllSelected(this.selectAllJobs);
+						this.setAllSelected({ isSelected: this.selectAllJobs });
 					}
 					this.paginationService.setPagination(
 						this.paginationService.pagination?.page,
@@ -284,7 +284,6 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 			jobPostListDocs: this.jobPostList?.docs,
 			pendingJobsCheckboxes: this.pendingJobsCheckboxes,
 			form: this.form,
-			createJobCheckbox: this.createJobCheckbox.bind(this),
 			inputsGenerator: this.inputsGenerator,
 		});
 
@@ -293,7 +292,7 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 		}
 	}
 
-	setAllSelected(isSelected: boolean): void {
+	setAllSelected({ isSelected }: { isSelected: boolean }): void {
 		// set all jobs with status Request pending as selected by default if use click on select all pages
 		this.jobPostListService.setAllSelected({
 			jobPostListDocs: this.jobPostList?.docs,
@@ -320,7 +319,7 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 		this.loadPosts();
 	}
 
-	jobPostSelectionUpdated(id: string): void {
+	jobPostSelectionUpdated({ id }: { id: string }): void {
 		const index = this.selectedJobs.indexOf(id);
 		if (index === -1) {
 			this.selectedJobs.push(id);
@@ -335,7 +334,7 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 	onSelectAllPages({ isSelected }: { isSelected: boolean }): void {
 		this.selectAllJobs = isSelected;
 		this.selectedJobs = [];
-		this.setAllSelected(isSelected);
+		this.setAllSelected({ isSelected });
 		if (isSelected) {
 			this.selectedJobs = this.allPendingJobs.map(({ _id }) => _id);
 			this.selectedJobPostList = this.allPendingJobs;
@@ -415,7 +414,7 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 		this.loadPosts();
 	}
 
-	createJobCheckbox(job: JobPost): Checkbox {
+	createJobCheckbox({ job }: { job: JobPost }): Checkbox {
 		return this.jobPostListService.createJobCheckbox({ _id: job._id, jobSelected: job.jobSelected ?? false });
 	}
 
@@ -430,7 +429,7 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 	}): void {
 		jobPost.jobSelected = isChecked;
 		this.form.get(jobId)?.setValue(isChecked);
-		this.jobPostSelectionUpdated(jobId);
+		this.jobPostSelectionUpdated({ id: jobId });
 	}
 
 	ngOnDestroy(): void {

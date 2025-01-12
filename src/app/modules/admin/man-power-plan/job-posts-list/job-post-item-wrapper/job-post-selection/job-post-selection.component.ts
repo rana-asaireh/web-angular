@@ -64,6 +64,7 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 	isTherePendingJobs = false;
 	hasSelectedItems = false;
 	canShowActionButtons = false;
+	selectedJobsLength = 0;
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -84,6 +85,7 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 		if (this.AssignRecruiterWebSettingEnabled) {
 			this.getCurrentUserOrgStructuresUnit();
 		}
+		this.selectedJobsLength = this.selectedJobs.length;
 	}
 
 	getCurrentUserOrgStructuresUnit(): void {
@@ -112,6 +114,7 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes?.selectedJobs?.currentValue) {
+			this.selectedJobsLength = this.selectedJobs.length;
 			this.updateSelectionCounter();
 			this.prepareJobList();
 			this.updatedHasSelectedItems();

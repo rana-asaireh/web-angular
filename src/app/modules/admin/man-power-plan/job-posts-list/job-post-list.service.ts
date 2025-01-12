@@ -1000,20 +1000,21 @@ export class JobPostListService {
 		jobPostListDocs,
 		pendingJobsCheckboxes,
 		form,
-		createJobCheckbox,
 		inputsGenerator,
 	}: {
 		jobPostListDocs: JobPostItem[] | undefined;
 		pendingJobsCheckboxes: { [key: string]: Checkbox };
 		form: FormGroup;
-		createJobCheckbox: (job: JobPostItem) => Checkbox;
 		inputsGenerator: InputsGeneratorService;
 	}): void {
 		jobPostListDocs?.forEach(job => {
 			const jobId = job._id;
 			if (job?.latest_status?.status?.name === JOB_STATUS.REQUESTED_PENDING) {
 				if (!pendingJobsCheckboxes[jobId]) {
-					pendingJobsCheckboxes[jobId] = createJobCheckbox(job);
+					pendingJobsCheckboxes[jobId] = this.createJobCheckbox({
+						_id: job._id,
+						jobSelected: job.jobSelected ?? false,
+					});
 					form.addControl(jobId, inputsGenerator.generateFormControl(pendingJobsCheckboxes[jobId]));
 				}
 				form.get(jobId)?.setValue(false);
