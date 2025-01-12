@@ -263,9 +263,9 @@ export class ShareOfferModalComponent implements OnInit {
 	}
 
 	checkIfOfferExpirationRequired(): void {
-		this.offerExpirationDateInput = this.talentAcquisitionService.generateOfferExpirationDateInput(
-			this.isOfferExpirationDateRequired,
-		);
+		this.offerExpirationDateInput = this.talentAcquisitionService.generateOfferExpirationDateInput({
+			isOfferExpirationDateRequired: this.isOfferExpirationDateRequired,
+		});
 	}
 
 	shouldDisplayExpirationDateSection(): void {

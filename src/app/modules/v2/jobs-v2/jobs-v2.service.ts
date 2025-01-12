@@ -112,7 +112,7 @@ export class JobsV2Service {
 		return modalReference;
 	}
 
-	getApprovalStatuses(sharedOffersItem: SharedOffersModel) {
+	getApprovalStatuses({ sharedOffersItem }: { sharedOffersItem: SharedOffersModel }) {
 		const { approved_by_jobseeker, approved_by_approvers, current_approver } = sharedOffersItem || {};
 		const jobseekerApprovalStatus = approved_by_jobseeker?.approved;
 		const approversApprovalStatus = approved_by_approvers;
