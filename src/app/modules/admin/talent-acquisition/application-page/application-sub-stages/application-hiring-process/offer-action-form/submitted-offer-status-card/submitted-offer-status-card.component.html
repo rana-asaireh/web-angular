@@ -77,7 +77,7 @@
 				<div class="d-flex fs-14 mt-2" *ngIf="activeOffer?.expiry_date">
 					{{ 'talent_acquisition.expired_date' | translate }}:
 
-					<hyr-date [date]="activeOffer?.expiry_date"></hyr-date>
+					<hyr-date [date]="activeOffer?.expiry_date" formatType="date"></hyr-date>
 				</div>
 			</div>
 
@@ -87,7 +87,7 @@
 						(activeOffer.approved_by_jobseeker?.approved ? 'approve_date' : 'reject_date') | translate
 				}}:
 
-				<hyr-date [date]="activeOffer.approved_by_jobseeker?.action_at"></hyr-date>
+				<hyr-date class="mx-1" [date]="activeOffer.approved_by_jobseeker?.action_at"></hyr-date>
 			</div>
 		</div>
 	</div>

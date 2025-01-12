@@ -94,7 +94,7 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 			isExpiredByApprovers,
 			approversApprovalStatus,
 			currentApprover,
-		} = this.jobsV2Service.getApprovalStatuses({ sharedOffersItem: this.sharedOffersItem });
+		} = this.jobsV2Service.getSharedOffersApprovalStatuses({ sharedOffersItem: this.sharedOffersItem });
 
 		if (!this.isSharedWithCandidate) {
 			this.isCanAcceptRejectOffer =

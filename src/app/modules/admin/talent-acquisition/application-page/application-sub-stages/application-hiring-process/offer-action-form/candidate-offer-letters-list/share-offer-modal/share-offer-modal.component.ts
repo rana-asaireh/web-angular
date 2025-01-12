@@ -254,8 +254,8 @@ export class ShareOfferModalComponent implements OnInit {
 		};
 	}
 
-	onDateChange(event: { dateValue: string }): void {
-		this.offerExpirationDate = yearMonthDay(event.dateValue);
+	onDateChange(dateValue: { dateValue: string }): void {
+		this.offerExpirationDate = yearMonthDay(dateValue.dateValue);
 	}
 
 	get hasExpirationDateStyles(): boolean {
@@ -270,8 +270,7 @@ export class ShareOfferModalComponent implements OnInit {
 
 	shouldDisplayExpirationDateSection(): void {
 		const hasNoApprovers = !this.approversListClone?.length;
-		// we check here for Approved status, due a case if it is share with approvers, and then after that we have to share it with candidate after approvers approve the offer.
-		// the response of approversList will be an array with 1 item, and has a property called approved, which the value if the approver accept the offer is 1, which means Approved.
+		//check if the first approver from org structure has approved the offer.
 		const isFirstApproverApproved = this.approversList?.[0]?.approved === APPROVAL_STATUS.APPROVED;
 		this.shouldDisplayOfferExpirationDate = !this.isApproversFirst && (isFirstApproverApproved || hasNoApprovers);
 	}
