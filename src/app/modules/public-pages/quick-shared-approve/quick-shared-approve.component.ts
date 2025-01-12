@@ -234,6 +234,7 @@ export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 			let modalReference;
 			if (action) {
 				modalReference = this.modalService.open(AcceptProfileModalComponent);
+				modalReference.componentInstance.isApproveReasonRequired = this.isApproveReasonRequired;
 			} else {
 				modalReference = this.modalService.open(ReasonInputModalComponent);
 			}
