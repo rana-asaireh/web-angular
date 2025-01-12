@@ -332,6 +332,13 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 			(this.allSelected && !this.selectedJobs.length) ||
 			(!this.allSelected &&
 				(!!this.selectFirstPage?.value || !!this.selectedJobs.length || !!this.selectedCount));
+
+		if (this.selectedJobs.length === 0) {
+			this.form.controls.selectFirstPage.setValue(false);
+			this.selectFirstPage.value = false;
+			this.form.controls.selectAllPage.setValue(false);
+			this.selectAllPage.value = false;
+		}
 	}
 
 	resetJobSelectionStates(): void {
