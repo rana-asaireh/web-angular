@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { FormArray, FormGroup } from '@angular/forms';
+import { FormArray, FormGroup, FormControl } from '@angular/forms';
 import { Counter } from '@shared/components/form-inputs/components/counter/counter';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
@@ -13,9 +13,10 @@ import { ADMIN_ROLES } from '@shared/constants/roles';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { Admin } from '@shared/models/admin.model';
-import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
+import { yearMonthDay } from '@shared/utilities/dates';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { APPROVAL_STATUS } from '@shared/constants/general';
+import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 
 @Component({
 	selector: 'hyr-share-offer-modal',
@@ -62,15 +63,7 @@ export class ShareOfferModalComponent implements OnInit {
 		options: [],
 	};
 
-	offerExpirationDateInput: DynamicInput = {
-		key: 'offer_expiration',
-		label: 'talent_acquisition.offer_expiration_date',
-		type: INPUT_BUILDER_TYPES.DATE,
-		validations: {
-			min: generateDateObject(new Date()),
-		},
-	};
-
+	offerExpirationDateInput!: DynamicInput;
 	isOfferExpirationDateRequired = false;
 	approversSchemas: DynamicInput[] = [];
 	loading = false;
@@ -84,6 +77,7 @@ export class ShareOfferModalComponent implements OnInit {
 		private activeModal: NgbActiveModal,
 		private currentUserService: CurrentUserService,
 		private websiteSettingsService: WebsiteSettingsService,
+		private talentAcquisitionService: TalentAcquisitionService,
 	) {}
 
 	ngOnInit(): void {
@@ -101,9 +95,9 @@ export class ShareOfferModalComponent implements OnInit {
 			this.inputsGenerator.generateFormControl(this.approversLevelsCounter),
 		);
 		this.generateModalSchema();
-		this.checkIfOfferExpirationRequired();
 		this.shouldDisplayExpirationDateSection();
 		this.loadWebsiteSettings();
+		this.checkIfOfferExpirationRequired();
 	}
 
 	loadWebsiteSettings(): void {
@@ -115,8 +109,8 @@ export class ShareOfferModalComponent implements OnInit {
 		return this.formGroup.get('levels') as FormArray;
 	}
 
-	get offerExpiration(): FormArray {
-		return this.formGroup.get('offer_expiration') as FormArray;
+	get offerExpiration(): FormControl {
+		return this.formGroup.get('offer_expiration') as FormControl;
 	}
 
 	loadUsers(searchQuery: any = '', index: number = -1, isFirstTimeLoad = false): void {
@@ -269,17 +263,15 @@ export class ShareOfferModalComponent implements OnInit {
 	}
 
 	checkIfOfferExpirationRequired(): void {
-		const offerExpirationValidations = this.offerExpirationDateInput?.validations;
-		if (offerExpirationValidations) {
-			this.offerExpirationDateInput.validations = {
-				...this.offerExpirationDateInput.validations,
-				exists: this.isOfferExpirationDateRequired,
-			};
-		}
+		this.offerExpirationDateInput = this.talentAcquisitionService.generateOfferExpirationDateInput(
+			this.isOfferExpirationDateRequired,
+		);
 	}
 
 	shouldDisplayExpirationDateSection(): void {
 		const hasNoApprovers = !this.approversListClone?.length;
+		// we check here for Approved status, due a case if it is share with approvers, and then after that we have to share it with candidate after approvers approve the offer.
+		// the response of approversList will be an array with 1 item, and has a property called approved, which the value if the approver accept the offer is 1, which means Approved.
 		const isFirstApproverApproved = this.approversList?.[0]?.approved === APPROVAL_STATUS.APPROVED;
 		this.shouldDisplayOfferExpirationDate = !this.isApproversFirst && (isFirstApproverApproved || hasNoApprovers);
 	}

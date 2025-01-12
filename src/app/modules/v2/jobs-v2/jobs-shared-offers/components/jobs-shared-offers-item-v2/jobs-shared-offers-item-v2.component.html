@@ -46,7 +46,7 @@
 						class="d-flex align-items-center align-self-start justify-content-center font-weight-bold cursor-pointer"
 						(click)="openReasonMessageModal()"
 						*ngIf="
-							(!isSharedWithCandidate && isStatusRejected && !isStatusExpired) ||
+							(!isSharedWithCandidate && isStatusRejected) ||
 							(isSharedWithCandidate && isCandidateStatusRejected)
 						"
 					>
@@ -58,7 +58,7 @@
 
 					<div
 						class="d-flex align-items-center align-self-start justify-content-center"
-						*ngIf="!isSharedWithCandidate && isStatusApproved && !isStatusExpired"
+						*ngIf="!isSharedWithCandidate && isStatusApproved"
 					>
 						<span class="text-success font-weight-bold">
 							{{ 'talent_acquisition.approved' | translate }}

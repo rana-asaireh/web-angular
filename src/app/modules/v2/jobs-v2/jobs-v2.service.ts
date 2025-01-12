@@ -11,6 +11,8 @@ import { UploadCvSubmitComponent } from '../../agency/shared-jobs-list/shared-jo
 import { User } from '@shared/models/user.model';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { SHARED_ITEM_STATUS } from '@shared/constants/general';
+import { SharedOffersModel } from '@shared/models/shared-offers.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -108,5 +110,25 @@ export class JobsV2Service {
 		modalReference.componentInstance.jobseekerParsedData = jobseekerParsedData;
 		modalReference.componentInstance.websiteSettings = websiteSettings;
 		return modalReference;
+	}
+
+	getApprovalStatuses(sharedOffersItem: SharedOffersModel) {
+		const { approved_by_jobseeker, approved_by_approvers, current_approver } = sharedOffersItem || {};
+		const jobseekerApprovalStatus = approved_by_jobseeker?.approved;
+		const approversApprovalStatus = approved_by_approvers;
+
+		return {
+			isRejectedByJobseeker: jobseekerApprovalStatus === SHARED_ITEM_STATUS.REJECTED,
+			isAcceptedByJobseeker: jobseekerApprovalStatus === SHARED_ITEM_STATUS.ACCEPTED,
+			isPendingByJobseeker: jobseekerApprovalStatus === SHARED_ITEM_STATUS.PENDING,
+			isExpiredByJobseeker: jobseekerApprovalStatus === SHARED_ITEM_STATUS.EXPIRED,
+			isRejectedByApprovers: approversApprovalStatus === SHARED_ITEM_STATUS.REJECTED,
+			isAcceptedByApprovers: approversApprovalStatus === SHARED_ITEM_STATUS.ACCEPTED,
+			isPendingByApprovers: approversApprovalStatus === SHARED_ITEM_STATUS.PENDING,
+			isExpiredByApprovers: approversApprovalStatus === SHARED_ITEM_STATUS.EXPIRED,
+			approversApprovalStatus,
+			jobseekerApprovalStatus,
+			currentApprover: current_approver,
+		};
 	}
 }

@@ -29,7 +29,6 @@ import { adjustDateByDays, generateDateObject } from '@shared/utilities/dates';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { Timezone } from '@shared/models/timezones.model';
 import { TimezonesService } from '@shared/services/timezones/timezones.service';
-import { SharedOffersModel } from '@shared/models/shared-offers.model';
 @Injectable({
 	providedIn: 'root',
 })
@@ -193,13 +192,13 @@ export class ApplicationDetailService {
 			  };
 
 		return this.http
-			.put<SharedOffersModel>(shareWithApi.link, {
+			.put(shareWithApi.link, {
 				expiry_date: $event.expiry_date,
 				timezone: this.timezonesService.getTimeZoneName(),
 			})
 			.pipe(
-				map((data: SharedOffersModel) => {
-					return { data: data as SharedOffersModel, type: shareWithApi.type };
+				map(data => {
+					return { data, type: shareWithApi.type };
 				}),
 			);
 	}

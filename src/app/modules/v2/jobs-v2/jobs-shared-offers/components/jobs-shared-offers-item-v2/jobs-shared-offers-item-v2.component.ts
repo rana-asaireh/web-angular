@@ -16,6 +16,7 @@ import { ApproversModalV2Component } from '../approvers-modal-v2/approvers-modal
 import { capitalizeSentences } from '@shared/utilities/string';
 import { OfferLetterService } from 'src/app/modules/admin/offer-settings/offer-letter/service/offer-letter.service';
 import { OfferLetterContent } from '@shared/models/offer-letter';
+import { JobsV2Service } from '@v2/jobs-v2/jobs-v2.service';
 
 @Component({
 	selector: 'hyr-jobs-shared-offers-item-v2',
@@ -74,6 +75,7 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 		private router: Router,
 		private route: ActivatedRoute,
 		private offerService: OfferLetterService,
+		private jobsV2Service: JobsV2Service,
 	) {}
 
 	ngOnInit(): void {
@@ -81,24 +83,23 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 		this.generateApproverSteps();
 		this.generateApprovers();
 
-		const { approved_by_jobseeker, approved_by_approvers, current_approver } = this.sharedOffersItem || {};
-		const jobseekerApprovalStatus = approved_by_jobseeker?.approved;
-		const approversApprovalStatus = approved_by_approvers;
-
-		const isRejectedByJobseeker = jobseekerApprovalStatus === SHARED_ITEM_STATUS.REJECTED;
-		const isAcceptedByJobseeker = jobseekerApprovalStatus === SHARED_ITEM_STATUS.ACCEPTED;
-		const isPendingByJobseeker = jobseekerApprovalStatus === SHARED_ITEM_STATUS.PENDING;
-		const isExpiredByJobseeker = jobseekerApprovalStatus === SHARED_ITEM_STATUS.EXPIRED;
-
-		const isRejectedByApprovers = approversApprovalStatus === SHARED_ITEM_STATUS.REJECTED;
-		const isAcceptedByApprovers = approversApprovalStatus === SHARED_ITEM_STATUS.ACCEPTED;
-		const isPendingByApprovers = approversApprovalStatus === SHARED_ITEM_STATUS.PENDING;
-		const isExpiredByApprovers = approversApprovalStatus === SHARED_ITEM_STATUS.EXPIRED;
+		const {
+			isRejectedByJobseeker,
+			isAcceptedByJobseeker,
+			isPendingByJobseeker,
+			isExpiredByJobseeker,
+			isRejectedByApprovers,
+			isAcceptedByApprovers,
+			isPendingByApprovers,
+			isExpiredByApprovers,
+			approversApprovalStatus,
+			currentApprover,
+		} = this.jobsV2Service.getApprovalStatuses(this.sharedOffersItem);
 
 		if (!this.isSharedWithCandidate) {
 			this.isCanAcceptRejectOffer =
-				(current_approver &&
-					current_approver?.some(approver =>
+				(currentApprover &&
+					currentApprover?.some(approver =>
 						this.currentUserService.isCurrentUserOrOnBehalfUserExist({ targetUserId: approver }),
 					)) ||
 				((this.isSuperAdmin || this.isSiteEmployer) &&

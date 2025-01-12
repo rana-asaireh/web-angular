@@ -59,6 +59,9 @@ import { TranslateService } from '@ngx-translate/core';
 import { CandidateData } from '@shared/models/agency.model';
 import { SortingCriteriaViewModalComponent } from '../../sorting-criteria/sorting-criteria-view-modal/sorting-criteria-view-modal.component';
 import { SortingCriteriaModel } from '@shared/models/sorting-criteria.model';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { generateDateObject } from '@shared/utilities/dates';
 
 @Injectable({
 	providedIn: 'root',
@@ -1044,5 +1047,17 @@ export class TalentAcquisitionService {
 
 	formatSelectedApplicantsIds({ selectedApplicantsIds }: { selectedApplicantsIds: string[] }): string[] {
 		return selectedApplicantsIds?.map(id => id.replace('EX-', ''));
+	}
+
+	generateOfferExpirationDateInput(isOfferExpirationDateRequired: boolean): DynamicInput {
+		return {
+			key: 'offer_expiration',
+			label: 'talent_acquisition.offer_expiration_date',
+			type: INPUT_BUILDER_TYPES.DATE,
+			validations: {
+				min: generateDateObject(new Date()),
+				exists: isOfferExpirationDateRequired,
+			},
+		};
 	}
 }
