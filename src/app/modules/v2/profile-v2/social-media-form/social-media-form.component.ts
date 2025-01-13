@@ -17,7 +17,7 @@ export class SocialMediaFormComponent implements OnInit {
 	@Input() formGroup = new FormGroup({});
 	@Input() formData!: Profile;
 
-	socialMedia: InputBase<string> = new Dropdown({
+	socialMedia: InputBase<string[]> = new Dropdown({
 		key: 'social_media',
 		label: 'job_seeker.select_social_media',
 		placeholder: 'others.select',
@@ -48,7 +48,7 @@ export class SocialMediaFormComponent implements OnInit {
 			},
 		],
 		config: {
-			isWithClearAfterSelect: true,
+			multiple: true,
 		},
 	});
 
@@ -110,7 +110,7 @@ export class SocialMediaFormComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	});
-	selectedSocials: any[] = [];
+	selectedSocials: string[] = [];
 	allSocialMedia: { key: string; icon: string; input: InputBase<any> }[] = [
 		{
 			key: this.facebookUrl.key,
@@ -137,34 +137,35 @@ export class SocialMediaFormComponent implements OnInit {
 	constructor(private inputsGenerator: InputsGeneratorService) {}
 
 	ngOnInit(): void {
+		this.socialMedia.value = this.selectedSocials;
 		this.formGroup.addControl('social_media', this.inputsGenerator.generateFormControl(this.socialMedia));
 		this.formGroup.addControl('facebook_url', this.inputsGenerator.generateFormControl(this.facebookUrl));
 		this.formGroup.addControl('twitter_url', this.inputsGenerator.generateFormControl(this.twitter));
 		this.formGroup.addControl('linkedin_url', this.inputsGenerator.generateFormControl(this.linkedin));
 		this.formGroup.addControl('skype_id', this.inputsGenerator.generateFormControl(this.skype));
 		this.fillFormControlValues();
-		this.handleSocialMediaOptions();
 	}
 
-	changed(socialMediaID: string): void {
-		if (!socialMediaID) {
+	changed(selectedSocialItems: string[]): void {
+		if (!selectedSocialItems) {
 			return;
 		}
-		this.selectedSocials.push(socialMediaID);
-		this.handleSocialMediaOptions();
-	}
-
-	handleSocialMediaOptions(): void {
-		this.socialMedia.options?.forEach(option => {
-			option.disabled = this.selectedSocials.includes(option.key);
-		});
+		this.selectedSocials = selectedSocialItems;
 	}
 
 	remove(id: any): void {
 		this.selectedSocials = this.selectedSocials.filter(item => item !== id);
 		this.formGroup.get(id)?.setValue('');
 		this.formGroup.get(id)?.markAsPristine();
-		this.handleSocialMediaOptions();
+		this.formGroup.controls?.social_media?.patchValue(this.selectedSocials);
+	}
+
+	clearAllSocialInputs(): void {
+		this.selectedSocials = [];
+		this.formGroup.controls?.social_media?.patchValue([]);
+		this.allSocialMedia.forEach(social => {
+			this.formGroup.get(social.key)?.setValue('');
+		});
 	}
 
 	fillFormControlValues(): void {
