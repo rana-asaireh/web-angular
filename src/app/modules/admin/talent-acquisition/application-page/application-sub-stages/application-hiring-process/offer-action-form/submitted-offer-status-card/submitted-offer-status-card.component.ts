@@ -2,6 +2,7 @@ import { Component, Input } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { HireOfferModel } from '@shared/models/hiring-offer.model';
+import { SHARED_ITEM_STATUS } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-submitted-offer-status-card',
@@ -12,6 +13,8 @@ export class SubmittedOfferStatusCardComponent {
 	@Input() activeOffer!: HireOfferModel;
 	@Input() stageName = '';
 	document = document;
+	SHARED_ITEM_STATUS = SHARED_ITEM_STATUS;
+	isOfferApprovedByJobseeker = this.activeOffer?.approved_by_jobseeker?.approved;
 
 	constructor(private modalService: NgbModal) {}
 

@@ -167,6 +167,7 @@ export interface WebsiteSettings {
 	job_vacancy_approver_cycle_enabled: boolean;
 	automatic_parsing_cv_enabled: boolean;
 	[ENABLE_SHARE_WTIH_CLIENT_KEY]: boolean;
+	enable_offer_expiration_date: boolean;
 }
 
 export type WebsiteSettingsTranslationsFields = {

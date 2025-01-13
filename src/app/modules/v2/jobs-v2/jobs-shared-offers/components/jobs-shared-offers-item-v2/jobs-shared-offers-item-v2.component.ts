@@ -16,6 +16,7 @@ import { ApproversModalV2Component } from '../approvers-modal-v2/approvers-modal
 import { capitalizeSentences } from '@shared/utilities/string';
 import { OfferLetterService } from 'src/app/modules/admin/offer-settings/offer-letter/service/offer-letter.service';
 import { OfferLetterContent } from '@shared/models/offer-letter';
+import { JobsV2Service } from '@v2/jobs-v2/jobs-v2.service';
 
 @Component({
 	selector: 'hyr-jobs-shared-offers-item-v2',
@@ -48,6 +49,7 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 	isStatusRejected = false;
 	isStatusApproved = false;
 	isStatusPending = false;
+	isStatusExpired = false;
 	steps: { status: string }[] = [];
 	reasonMessage = '';
 	rejectedApprover: Approver | undefined;
@@ -56,11 +58,13 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 	isCandidateStatusRejected = false;
 	isCandidateStatusAccepted = false;
 	isCandidateStatusPending = false;
+	isCandidateOfferStatusExpired = false;
 	isLoading = false;
 	isRequiredApproveOfferFieldsLoading = false;
 	isSiteEmployer = false;
 	moveToOfferStageTime: Date | undefined;
 	APPROVAL_STATUS = APPROVAL_STATUS;
+	isCandidateStatusesNotFound = false;
 
 	constructor(
 		private modalService: NgbModal,
@@ -71,42 +75,14 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 		private router: Router,
 		private route: ActivatedRoute,
 		private offerService: OfferLetterService,
+		private jobsV2Service: JobsV2Service,
 	) {}
 
 	ngOnInit(): void {
 		this.loadPermissions();
 		this.generateApproverSteps();
 		this.generateApprovers();
-
-		if (!this.isSharedWithCandidate) {
-			this.isCanAcceptRejectOffer =
-				(this.sharedOffersItem?.current_approver &&
-					this.sharedOffersItem?.current_approver?.some(approver =>
-						this.currentUserService.isCurrentUserOrOnBehalfUserExist({ targetUserId: approver }),
-					)) ||
-				((this.isSuperAdmin || this.isSiteEmployer) &&
-					this.sharedOffersItem?.approved_by_approvers !== SHARED_ITEM_STATUS.ACCEPTED &&
-					this.sharedOffersItem?.approved_by_approvers !== SHARED_ITEM_STATUS.REJECTED);
-
-			this.isStatusRejected =
-				this.sharedOffersItem?.approved_by_jobseeker?.approved === SHARED_ITEM_STATUS.REJECTED ||
-				this.sharedOffersItem?.approved_by_approvers === SHARED_ITEM_STATUS.REJECTED;
-
-			this.isStatusApproved =
-				this.sharedOffersItem?.approved_by_jobseeker?.approved === SHARED_ITEM_STATUS.ACCEPTED &&
-				this.sharedOffersItem?.approved_by_approvers === SHARED_ITEM_STATUS.ACCEPTED;
-
-			this.isStatusPending =
-				this.sharedOffersItem?.approved_by_jobseeker?.approved === SHARED_ITEM_STATUS.PENDING ||
-				this.sharedOffersItem?.approved_by_approvers === SHARED_ITEM_STATUS.PENDING;
-		} else {
-			this.isCandidateStatusRejected =
-				this.sharedOffersItem?.approved_by_jobseeker?.approved === SHARED_ITEM_STATUS.REJECTED;
-			this.isCandidateStatusAccepted =
-				this.sharedOffersItem?.approved_by_jobseeker?.approved === SHARED_ITEM_STATUS.ACCEPTED;
-			this.isCandidateStatusPending =
-				this.sharedOffersItem?.approved_by_jobseeker?.approved === SHARED_ITEM_STATUS.PENDING;
-		}
+		this.getSharedOffersApprovalStatuses();
 		this.generatereasonMessage();
 		this.findMoveToOfferStageTime();
 	}
@@ -310,5 +286,39 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 		modalReference.componentInstance.header = this.translateService.instant('talent_acquisition.reason_v2');
 		modalReference.componentInstance.isSubmitButtonShown = false;
 		modalReference.componentInstance.body = this.reasonMessage;
+	}
+
+	getSharedOffersApprovalStatuses(): void {
+		const {
+			isStatusRejected,
+			isStatusApproved,
+			isStatusPending,
+			isStatusExpired,
+			isCandidateStatusRejected,
+			isCandidateStatusAccepted,
+			isCandidateStatusPending,
+			isCandidateOfferStatusExpired,
+			isCandidateStatusesNotFound,
+			isCanAcceptRejectOffer,
+		} = this.jobsV2Service.getSharedOffersApprovalStatuses({
+			sharedOffersItem: this.sharedOffersItem,
+			isSharedWithCandidate: this.isSharedWithCandidate,
+			isSuperAdmin: this.isSuperAdmin,
+			isSiteEmployer: this.isSiteEmployer,
+		});
+
+		if (!this.isSharedWithCandidate) {
+			this.isCanAcceptRejectOffer = isCanAcceptRejectOffer;
+			this.isStatusRejected = isStatusRejected;
+			this.isStatusApproved = isStatusApproved;
+			this.isStatusPending = isStatusPending;
+			this.isStatusExpired = isStatusExpired;
+		} else {
+			this.isCandidateStatusRejected = isCandidateStatusRejected;
+			this.isCandidateStatusAccepted = isCandidateStatusAccepted;
+			this.isCandidateStatusPending = isCandidateStatusPending;
+			this.isCandidateOfferStatusExpired = isCandidateOfferStatusExpired;
+		}
+		this.isCandidateStatusesNotFound = isCandidateStatusesNotFound;
 	}
 }

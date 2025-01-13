@@ -163,6 +163,7 @@
         "accepted": "تم القبول",
         "waiting": "في الانتظار",
         "pending": "في الانتظار",
+        "expired": "منتهي",
         "question_mark":"؟",
         "candidate_search_no_found_message":"لم نستطع العثور عن الذي تبحث عنه",
         "change_key":"تغيير",

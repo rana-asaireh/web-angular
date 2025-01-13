@@ -5,7 +5,7 @@
 
 			<div class="d-flex flex-column align-items-end col-auto">
 				<div class="d-flex justify-content-lg-end mb-md-2">
-					<ng-container *ngIf="!isSharedWithCandidate && isCanAcceptRejectOffer">
+					<ng-container *ngIf="!isSharedWithCandidate && isCanAcceptRejectOffer && !isStatusExpired">
 						<div class="d-none d-md-flex mr-2">
 							<div>
 								<hyr-button
@@ -68,7 +68,7 @@
 					<div
 						class="d-flex align-items-center text-warning justify-content-center"
 						*ngIf="
-							(!isSharedWithCandidate && isStatusPending) ||
+							(!isSharedWithCandidate && isStatusPending && !isStatusExpired) ||
 							(isSharedWithCandidate && isCandidateStatusPending)
 						"
 					>
@@ -83,6 +83,17 @@
 					>
 						<span class="text-success font-weight-bold">
 							{{ 'talent_acquisition.accepted' | translate }}
+						</span>
+					</div>
+
+					<div
+						*ngIf="
+							(!isSharedWithCandidate && isStatusExpired) ||
+							(isSharedWithCandidate && isCandidateOfferStatusExpired)
+						"
+					>
+						<span class="font-weight-bold text-danger">
+							{{ 'talent_acquisition.expired' | translate }}
 						</span>
 					</div>
 				</div>
@@ -207,7 +218,7 @@
 			<div
 				class="col-12 col-xl-6 col-xxl-4 d-flex flex-column justify-content-xxl-end align-items-xxl-end pl-xxl-3"
 			>
-				<ng-container *ngIf="!isSharedWithCandidate">
+				<ng-container *ngIf="!isSharedWithCandidate && !isStatusExpired">
 					<div *ngIf="sharedOffersItem?.approvers?.length" class="text-color mb-1">
 						{{ 'talent_acquisition.approvers_status' | translate }}
 					</div>
@@ -267,7 +278,19 @@
 						</div>
 					</ng-container>
 				</ng-container>
-				<ng-container *ngIf="isSharedWithCandidate">
+
+				<ng-container *ngIf="isStatusExpired || isCandidateOfferStatusExpired">
+					<div class="d-flex flex-column align-items-xxl-end font-italic text-gray-light2">
+						<span class="mb-1">
+							{{ 'talent_acquisition.offer_expired_on' | translate }}
+						</span>
+						<span>
+							<hyr-date [date]="sharedOffersItem.expiry_date" formatType="date"></hyr-date>
+						</span>
+					</div>
+				</ng-container>
+
+				<ng-container *ngIf="isSharedWithCandidate && !isStatusExpired">
 					<div
 						*ngIf="isCandidateStatusRejected"
 						class="d-flex flex-column align-items-xxl-end font-italic text-gray-light2"
@@ -300,7 +323,7 @@
 					</div>
 					<div
 						class="d-flex align-items-center text-color justify-content-xxl-end align-items-xxl-end font-weight-bold pt-2 pt-md-0"
-						*ngIf="!isCandidateStatusAccepted && !isCandidateStatusPending && !isCandidateStatusRejected"
+						*ngIf="isCandidateStatusesNotFound"
 					>
 						{{ 'others.not_found' | translate }}
 					</div>
