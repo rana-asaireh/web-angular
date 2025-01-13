@@ -2953,7 +2953,12 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				if (isNotNullable(this.contratJobTypeId) && term === this.contratJobTypeId) {
 					this.extraDetailsFields[contractPeriodIndex].isHidden = false;
 				} else {
-					this.extraDetailsFields[contractPeriodIndex].isHidden = true;
+					const jobTypeId = this.form.get('jobType')?.value;
+					if (jobTypeId === this.contratJobTypeId) {
+						this.extraDetailsFields[contractPeriodIndex].isHidden = false;
+					} else {
+						this.extraDetailsFields[contractPeriodIndex].isHidden = true;
+					}
 				}
 				this.jobTypeInfo = { jobTypeList: response, term: term || '' };
 				this.populateDropdownValues(response, 'jobType', keepOldValues);
