@@ -340,6 +340,13 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				});
 				this.checklistItemUpdated.emit();
 				this.documentUpdated.emit({ count: 1, type: 'updateCounter' });
+				if (this.item?.document) {
+					this.formGroup?.patchValue({
+						[this.inputField.key]: undefined,
+					});
+					this.inputField = { ...this.inputField };
+					this.ref.detectChanges();
+				}
 			});
 	}
 
