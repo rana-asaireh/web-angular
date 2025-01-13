@@ -82,45 +82,7 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 		this.loadPermissions();
 		this.generateApproverSteps();
 		this.generateApprovers();
-
-		const {
-			isRejectedByJobseeker,
-			isAcceptedByJobseeker,
-			isPendingByJobseeker,
-			isExpiredByJobseeker,
-			isRejectedByApprovers,
-			isAcceptedByApprovers,
-			isPendingByApprovers,
-			isExpiredByApprovers,
-			approversApprovalStatus,
-			currentApprover,
-		} = this.jobsV2Service.getSharedOffersApprovalStatuses({ sharedOffersItem: this.sharedOffersItem });
-
-		if (!this.isSharedWithCandidate) {
-			this.isCanAcceptRejectOffer =
-				(currentApprover &&
-					currentApprover?.some(approver =>
-						this.currentUserService.isCurrentUserOrOnBehalfUserExist({ targetUserId: approver }),
-					)) ||
-				((this.isSuperAdmin || this.isSiteEmployer) &&
-					approversApprovalStatus !== SHARED_ITEM_STATUS.ACCEPTED &&
-					approversApprovalStatus !== SHARED_ITEM_STATUS.REJECTED);
-
-			this.isStatusRejected = isRejectedByJobseeker || isRejectedByApprovers;
-			this.isStatusApproved = isAcceptedByJobseeker && isAcceptedByApprovers;
-			this.isStatusPending = isPendingByJobseeker || isPendingByApprovers;
-			this.isStatusExpired = isExpiredByJobseeker || isExpiredByApprovers;
-		} else {
-			this.isCandidateStatusRejected = isRejectedByJobseeker;
-			this.isCandidateStatusAccepted = isAcceptedByJobseeker;
-			this.isCandidateStatusPending = isPendingByJobseeker;
-			this.isCandidateOfferStatusExpired = isExpiredByJobseeker;
-		}
-		this.isCandidateStatusesNotFound =
-			!this.isCandidateStatusAccepted &&
-			!this.isCandidateStatusPending &&
-			!this.isCandidateStatusRejected &&
-			!this.isCandidateOfferStatusExpired;
+		this.getSharedOffersApprovalStatuses();
 		this.generatereasonMessage();
 		this.findMoveToOfferStageTime();
 	}
@@ -324,5 +286,39 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 		modalReference.componentInstance.header = this.translateService.instant('talent_acquisition.reason_v2');
 		modalReference.componentInstance.isSubmitButtonShown = false;
 		modalReference.componentInstance.body = this.reasonMessage;
+	}
+
+	getSharedOffersApprovalStatuses(): void {
+		const {
+			isStatusRejected,
+			isStatusApproved,
+			isStatusPending,
+			isStatusExpired,
+			isCandidateStatusRejected,
+			isCandidateStatusAccepted,
+			isCandidateStatusPending,
+			isCandidateOfferStatusExpired,
+			isCandidateStatusesNotFound,
+			isCanAcceptRejectOffer,
+		} = this.jobsV2Service.getSharedOffersApprovalStatuses({
+			sharedOffersItem: this.sharedOffersItem,
+			isSharedWithCandidate: this.isSharedWithCandidate,
+			isSuperAdmin: this.isSuperAdmin,
+			isSiteEmployer: this.isSiteEmployer,
+		});
+
+		if (!this.isSharedWithCandidate) {
+			this.isCanAcceptRejectOffer = isCanAcceptRejectOffer;
+			this.isStatusRejected = isStatusRejected;
+			this.isStatusApproved = isStatusApproved;
+			this.isStatusPending = isStatusPending;
+			this.isStatusExpired = isStatusExpired;
+		} else {
+			this.isCandidateStatusRejected = isCandidateStatusRejected;
+			this.isCandidateStatusAccepted = isCandidateStatusAccepted;
+			this.isCandidateStatusPending = isCandidateStatusPending;
+			this.isCandidateOfferStatusExpired = isCandidateOfferStatusExpired;
+		}
+		this.isCandidateStatusesNotFound = isCandidateStatusesNotFound;
 	}
 }

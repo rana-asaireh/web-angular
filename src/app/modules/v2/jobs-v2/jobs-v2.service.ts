@@ -112,23 +112,109 @@ export class JobsV2Service {
 		return modalReference;
 	}
 
-	getSharedOffersApprovalStatuses({ sharedOffersItem }: { sharedOffersItem: SharedOffersModel }) {
+	getSharedOffersApprovalStatuses({
+		sharedOffersItem,
+		isSharedWithCandidate,
+		isSuperAdmin,
+		isSiteEmployer,
+	}: {
+		sharedOffersItem: SharedOffersModel;
+		isSharedWithCandidate: boolean;
+		isSuperAdmin: boolean;
+		isSiteEmployer: boolean;
+	}): {
+		isStatusRejected: boolean;
+		isStatusApproved: boolean;
+		isStatusPending: boolean;
+		isStatusExpired: boolean;
+		isCandidateStatusRejected: boolean;
+		isCandidateStatusAccepted: boolean;
+		isCandidateStatusPending: boolean;
+		isCandidateOfferStatusExpired: boolean;
+		isCandidateStatusesNotFound: boolean;
+		isCanAcceptRejectOffer: boolean;
+	} {
 		const { approved_by_jobseeker, approved_by_approvers, current_approver } = sharedOffersItem || {};
 		const jobseekerApprovalStatus = approved_by_jobseeker?.approved;
 		const approversApprovalStatus = approved_by_approvers;
 
+		const isRejectedByJobseeker = jobseekerApprovalStatus === SHARED_ITEM_STATUS.REJECTED;
+		const isAcceptedByJobseeker = jobseekerApprovalStatus === SHARED_ITEM_STATUS.ACCEPTED;
+		const isPendingByJobseeker = jobseekerApprovalStatus === SHARED_ITEM_STATUS.PENDING;
+		const isExpiredByJobseeker = jobseekerApprovalStatus === SHARED_ITEM_STATUS.EXPIRED;
+		const isRejectedByApprovers = approversApprovalStatus === SHARED_ITEM_STATUS.REJECTED;
+		const isAcceptedByApprovers = approversApprovalStatus === SHARED_ITEM_STATUS.ACCEPTED;
+		const isPendingByApprovers = approversApprovalStatus === SHARED_ITEM_STATUS.PENDING;
+		const isExpiredByApprovers = approversApprovalStatus === SHARED_ITEM_STATUS.EXPIRED;
+
+		let isStatusRejected = false;
+		let isStatusApproved = false;
+		let isStatusPending = false;
+		let isStatusExpired = false;
+		let isCandidateStatusRejected = false;
+		let isCandidateStatusAccepted = false;
+		let isCandidateStatusPending = false;
+		let isCandidateOfferStatusExpired = false;
+		let isCandidateStatusesNotFound = false;
+		let isCanAcceptRejectOffer = false;
+
+		if (!isSharedWithCandidate) {
+			isCanAcceptRejectOffer = this.canAcceptRejectOffer({
+				current_approver,
+				isSuperAdmin,
+				isSiteEmployer,
+				approversApprovalStatus,
+			});
+
+			isStatusRejected = isRejectedByJobseeker || isRejectedByApprovers;
+			isStatusApproved = isAcceptedByJobseeker && isAcceptedByApprovers;
+			isStatusPending = isPendingByJobseeker || isPendingByApprovers;
+			isStatusExpired = isExpiredByJobseeker || isExpiredByApprovers;
+		} else {
+			isCandidateStatusRejected = isRejectedByJobseeker;
+			isCandidateStatusAccepted = isAcceptedByJobseeker;
+			isCandidateStatusPending = isPendingByJobseeker;
+			isCandidateOfferStatusExpired = isExpiredByJobseeker;
+		}
+		isCandidateStatusesNotFound =
+			!isCandidateStatusAccepted &&
+			!isCandidateStatusPending &&
+			!isCandidateStatusRejected &&
+			!isCandidateOfferStatusExpired;
+
 		return {
-			isRejectedByJobseeker: jobseekerApprovalStatus === SHARED_ITEM_STATUS.REJECTED,
-			isAcceptedByJobseeker: jobseekerApprovalStatus === SHARED_ITEM_STATUS.ACCEPTED,
-			isPendingByJobseeker: jobseekerApprovalStatus === SHARED_ITEM_STATUS.PENDING,
-			isExpiredByJobseeker: jobseekerApprovalStatus === SHARED_ITEM_STATUS.EXPIRED,
-			isRejectedByApprovers: approversApprovalStatus === SHARED_ITEM_STATUS.REJECTED,
-			isAcceptedByApprovers: approversApprovalStatus === SHARED_ITEM_STATUS.ACCEPTED,
-			isPendingByApprovers: approversApprovalStatus === SHARED_ITEM_STATUS.PENDING,
-			isExpiredByApprovers: approversApprovalStatus === SHARED_ITEM_STATUS.EXPIRED,
-			approversApprovalStatus,
-			jobseekerApprovalStatus,
-			currentApprover: current_approver,
+			isStatusRejected,
+			isStatusApproved,
+			isStatusPending,
+			isStatusExpired,
+			isCandidateStatusRejected,
+			isCandidateStatusAccepted,
+			isCandidateStatusPending,
+			isCandidateOfferStatusExpired,
+			isCandidateStatusesNotFound,
+			isCanAcceptRejectOffer,
 		};
+	}
+
+	canAcceptRejectOffer({
+		current_approver,
+		isSuperAdmin,
+		isSiteEmployer,
+		approversApprovalStatus,
+	}: {
+		current_approver: string[];
+		isSuperAdmin: boolean;
+		isSiteEmployer: boolean;
+		approversApprovalStatus: number;
+	}): boolean {
+		return (
+			(current_approver &&
+				current_approver?.some(approver =>
+					this.currentUserService.isCurrentUserOrOnBehalfUserExist({ targetUserId: approver }),
+				)) ||
+			((isSuperAdmin || isSiteEmployer) &&
+				approversApprovalStatus !== SHARED_ITEM_STATUS.ACCEPTED &&
+				approversApprovalStatus !== SHARED_ITEM_STATUS.REJECTED)
+		);
 	}
 }
