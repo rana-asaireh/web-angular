@@ -14,7 +14,7 @@ export class SubmittedOfferStatusCardComponent {
 	@Input() stageName = '';
 	document = document;
 	SHARED_ITEM_STATUS = SHARED_ITEM_STATUS;
-	isOfferApprovedByJobseeker = this.activeOffer.approved_by_jobseeker?.approved;
+	isOfferApprovedByJobseeker = this.activeOffer?.approved_by_jobseeker?.approved;
 
 	constructor(private modalService: NgbModal) {}
 
