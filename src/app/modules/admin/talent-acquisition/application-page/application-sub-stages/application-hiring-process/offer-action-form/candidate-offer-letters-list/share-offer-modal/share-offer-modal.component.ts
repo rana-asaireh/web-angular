@@ -226,7 +226,7 @@ export class ShareOfferModalComponent implements OnInit {
 
 	submitForm(): void {
 		this.formGroup.markAllAsTouched();
-		if (this.levels.valid && (this.isApproversFirst || this.offerExpiration?.valid)) {
+		if (this.formGroup.valid) {
 			this.activeModal.close({
 				levels: this.formGroup.value.levels,
 				expiry_date: this.offerExpirationDate,
