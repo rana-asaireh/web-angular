@@ -343,67 +343,46 @@
 						[inputData]="jobVacancyApproverCycleEnabledInput"
 						[formGroup]="formGroup"
 					></hyr-dynamic-input-painter>
-					<div>
-						<hyr-dynamic-input-painter
-							[formGroup]="formGroup"
-							[inputData]="showNominationSection"
-						></hyr-dynamic-input-painter>
-					</div>
-					<div>
-						<hyr-dynamic-input-painter
-							[formGroup]="formGroup"
-							[inputData]="hiringManagerSuggestedJob"
-							(checkboxUpdated)="hiringManagerSuggestedJobUpdated()"
-						></hyr-dynamic-input-painter>
-					</div>
-					<div>
-						<hyr-dynamic-input-painter
-							[formGroup]="formGroup"
-							[inputData]="hideJobRequestAction"
-						></hyr-dynamic-input-painter>
-					</div>
-					<div>
-						<hyr-dynamic-input-painter
-							[formGroup]="formGroup"
-							[inputData]="addJob"
-						></hyr-dynamic-input-painter>
-					</div>
-					<div>
-						<hyr-dynamic-input-painter
-							[formGroup]="formGroup"
-							[inputData]="hideSalaryScale"
-						></hyr-dynamic-input-painter>
-					</div>
-					<div>
-						<hyr-dynamic-input-painter
-							[formGroup]="formGroup"
-							[inputData]="targetedOrgStructureEnabled"
-						></hyr-dynamic-input-painter>
-					</div>
+					<hyr-dynamic-input-painter
+						[formGroup]="formGroup"
+						[inputData]="showNominationSection"
+					></hyr-dynamic-input-painter>
+					<hyr-dynamic-input-painter
+						[formGroup]="formGroup"
+						[inputData]="hiringManagerSuggestedJob"
+						(checkboxUpdated)="hiringManagerSuggestedJobUpdated()"
+					></hyr-dynamic-input-painter>
+					<hyr-dynamic-input-painter
+						[formGroup]="formGroup"
+						[inputData]="hideJobRequestAction"
+					></hyr-dynamic-input-painter>
+					<hyr-dynamic-input-painter [formGroup]="formGroup" [inputData]="addJob"></hyr-dynamic-input-painter>
+					<hyr-dynamic-input-painter
+						[formGroup]="formGroup"
+						[inputData]="hideSalaryScale"
+					></hyr-dynamic-input-painter>
+					<hyr-dynamic-input-painter
+						[formGroup]="formGroup"
+						[inputData]="targetedOrgStructureEnabled"
+					></hyr-dynamic-input-painter>
 					<div class="d-flex">
 						<hyr-dynamic-input-painter
 							[formGroup]="formGroup"
 							[inputData]="stageTemplatesEnabled"
 						></hyr-dynamic-input-painter>
 					</div>
-					<div>
-						<hyr-dynamic-input-painter
-							[formGroup]="formGroup"
-							[inputData]="enableVisibilityOfOrganizationStructure"
-						></hyr-dynamic-input-painter>
-					</div>
-					<div>
-						<hyr-dynamic-input-painter
-							[formGroup]="formGroup"
-							[inputData]="EnableInternalJobPublishNotification"
-						></hyr-dynamic-input-painter>
-					</div>
-					<div>
-						<hyr-dynamic-input-painter
-							[formGroup]="formGroup"
-							[inputData]="enableVisibilityOfContractType"
-						></hyr-dynamic-input-painter>
-					</div>
+					<hyr-dynamic-input-painter
+						[formGroup]="formGroup"
+						[inputData]="enableVisibilityOfOrganizationStructure"
+					></hyr-dynamic-input-painter>
+					<hyr-dynamic-input-painter
+						[formGroup]="formGroup"
+						[inputData]="EnableInternalJobPublishNotification"
+					></hyr-dynamic-input-painter>
+					<hyr-dynamic-input-painter
+						[formGroup]="formGroup"
+						[inputData]="enableVisibilityOfContractType"
+					></hyr-dynamic-input-painter>
 					<hyr-dynamic-input-painter
 						[formGroup]="formGroup"
 						[inputData]="onHoldEmailEnabled"
@@ -412,12 +391,10 @@
 						[formGroup]="formGroup"
 						[inputData]="enableShareWithClientInput"
 					></hyr-dynamic-input-painter>
-					<div>
-						<hyr-dynamic-input-painter
-							[formGroup]="formGroup"
-							[inputData]="defaultNumberOfVacancies"
-						></hyr-dynamic-input-painter>
-					</div>
+					<hyr-dynamic-input-painter
+						[formGroup]="formGroup"
+						[inputData]="defaultNumberOfVacancies"
+					></hyr-dynamic-input-painter>
 					<div class="d-flex">
 						<hyr-dynamic-input-painter [formGroup]="formGroup" [inputData]="editJobOnPublish">
 						</hyr-dynamic-input-painter>

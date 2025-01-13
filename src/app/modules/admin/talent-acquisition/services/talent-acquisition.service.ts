@@ -1049,7 +1049,9 @@ export class TalentAcquisitionService {
 		return selectedApplicantsIds?.map(id => id.replace('EX-', ''));
 	}
 
-	generateOfferExpirationDateInput(isOfferExpirationDateRequired: {
+	generateOfferExpirationDateInput({
+		isOfferExpirationDateRequired,
+	}: {
 		isOfferExpirationDateRequired: boolean;
 	}): DynamicInput {
 		return {
@@ -1058,7 +1060,7 @@ export class TalentAcquisitionService {
 			type: INPUT_BUILDER_TYPES.DATE,
 			validations: {
 				min: generateDateObject(new Date()),
-				exists: isOfferExpirationDateRequired?.isOfferExpirationDateRequired,
+				exists: isOfferExpirationDateRequired,
 			},
 		};
 	}
