@@ -369,6 +369,7 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 				this.searchData = data;
 				this.applicantsList = this.filtersV2Service.formatElasticHits(data.hits);
 				this.filtersV2Service.allAggregations = data?.all_aggregations;
+				this.cleanSelectedApplicants();
 				if (this.selectedAll) {
 					this.setAllSelected(true);
 				}
@@ -378,6 +379,11 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 					this.applicationsLimits,
 				);
 			});
+	}
+
+	cleanSelectedApplicants(): void {
+		const applicantsIds = this.applicantsList.docs.map((applicant: any) => applicant._id);
+		this.selectedApplicantsIds = this.selectedApplicantsIds.filter(id => applicantsIds.includes(id));
 	}
 
 	numberOfApplicationsToShow($event: any): void {
