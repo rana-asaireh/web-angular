@@ -179,12 +179,7 @@ export class JobStageListComponent implements OnChanges {
 				};
 			}),
 		};
-		let selectedStages: Stage[] = [];
-		if (this.stageClone.length && !isCopy) {
-			selectedStages = this.stageClone;
-		} else {
-			selectedStages = this.stageList;
-		}
+		const selectedStages = this.stageList;
 		if (this.isInviewsEnabled) {
 			this.changeInviewsStages(selectedStages);
 		}
