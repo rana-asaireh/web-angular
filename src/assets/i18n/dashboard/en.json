@@ -1,5 +1,6 @@
 {
 "dashboard": {
+    "candidate_joining_date":"Candidate Joining Date",
     "job_id": "Job Id",
     "candidate":"Candidate",
     "admin":"Admin",

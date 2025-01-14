@@ -39,6 +39,7 @@
 		</div>
 		<ng-template #buttonsTemplate>
 			<hyr-button
+				*ngIf="canCreate"
 				type="btn-secondary"
 				(clicked)="openCreateNewFolder()"
 				label="talent_acquisition.add_new_folder"

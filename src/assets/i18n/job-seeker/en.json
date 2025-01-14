@@ -1,5 +1,6 @@
 {
     "job_seeker": {
+        "enter_your_password_to_confirm":"Enter your password to confirm",
         "view_job_details": "View Job Details",
         "delete_account": "Delete My Account",
         "are_you_sure_you_want_to_delete_account": "Are you sure you want to delete your account?",
@@ -240,7 +241,7 @@
         "joining_date_new": "Joining Date:",
         "job_type": "Job Type",
         "account_settings": "Account Settings",
-        "current_password": "Current Password",
+        "current_password_v1": "Current Password",
         "new_password": "New Password",
         "confirm_new_password": "Confirm New Password",
         "password_changed_successfully": "Password Changed Successfully",

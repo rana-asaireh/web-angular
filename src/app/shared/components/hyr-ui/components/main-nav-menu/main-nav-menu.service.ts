@@ -79,6 +79,7 @@ export class MainNavMenuService {
 							this.currentUserService.hasFixedRole(FIXED_ROLES.approver.key) ||
 							this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
 							this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
+							this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||
 							this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_LIST),
 					},
 					{
@@ -1008,7 +1009,7 @@ export class MainNavMenuService {
 				userType: USER_TYPES.SYSTEM,
 				title: 'settings.form_builder.reg_form_builder',
 				icon: 'ri-edit-box-fill',
-				link: '',
+				link: '/system-admin/form-builder/fields-builder',
 				hasPermission: this.currentUserService.getUserType() === USER_TYPES.SYSTEM,
 				children: [
 					{
