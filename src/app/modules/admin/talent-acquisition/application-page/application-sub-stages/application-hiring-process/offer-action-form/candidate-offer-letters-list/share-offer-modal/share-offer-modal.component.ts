@@ -46,6 +46,7 @@ export class ShareOfferModalComponent implements OnInit {
 		},
 		config: {
 			isDisabled: true,
+			removeControllerOnDestroy: true,
 		},
 	});
 	approvers: DynamicInput = {
@@ -82,7 +83,11 @@ export class ShareOfferModalComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.canUpdateApprovers = this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_UPDATE_APPROVERS);
-		this.loadUsers('', -1, true);
+		if (this.canUpdateApprovers && !this.approversUpdated) {
+			this.loadUsers('', -1, true);
+		} else {
+			this.shouldDisplayExpirationDateSection();
+		}
 		this.approversListClone = JSON.parse(
 			JSON.stringify(
 				this.approversList.map(approvers => {
@@ -95,7 +100,6 @@ export class ShareOfferModalComponent implements OnInit {
 			this.inputsGenerator.generateFormControl(this.approversLevelsCounter),
 		);
 		this.generateModalSchema();
-		this.shouldDisplayExpirationDateSection();
 		this.loadWebsiteSettings();
 		this.checkIfOfferExpirationRequired();
 	}
@@ -122,6 +126,7 @@ export class ShareOfferModalComponent implements OnInit {
 			.subscribe((users: any) => {
 				this.users = users.docs;
 				this.initDropDownsOptions(index);
+				this.shouldDisplayExpirationDateSection();
 				this.loading = false;
 			}),
 			() => {
@@ -226,7 +231,7 @@ export class ShareOfferModalComponent implements OnInit {
 
 	submitForm(): void {
 		this.formGroup.markAllAsTouched();
-		if (this.formGroup.valid) {
+		if ((!this?.levels || this.levels?.valid) && (!this?.offerExpiration || this.offerExpiration?.valid)) {
 			this.activeModal.close({
 				levels: this.formGroup.value.levels,
 				expiry_date: this.offerExpirationDate,
@@ -270,9 +275,10 @@ export class ShareOfferModalComponent implements OnInit {
 	}
 
 	shouldDisplayExpirationDateSection(): void {
-		const hasNoApprovers = !this.approversListClone?.length;
+		const approversLevelsCounter = this.formGroup?.value?.levels?.length;
 		//check if the first approver from org structure has approved the offer.
 		const isFirstApproverApproved = this.approversList?.[0]?.approved === APPROVAL_STATUS.APPROVED;
-		this.shouldDisplayOfferExpirationDate = !this.isApproversFirst && (isFirstApproverApproved || hasNoApprovers);
+		this.shouldDisplayOfferExpirationDate =
+			!this.isApproversFirst && (isFirstApproverApproved || !approversLevelsCounter);
 	}
 }
