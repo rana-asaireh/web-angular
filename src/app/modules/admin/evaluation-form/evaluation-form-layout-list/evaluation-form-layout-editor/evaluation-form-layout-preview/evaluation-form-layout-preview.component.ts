@@ -23,7 +23,6 @@ import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { DatePipe } from '@angular/common';
 import { JobSeeker } from '@shared/models/applicant';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
-import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { EvaluationFormService } from '../../../evaluation-form.service';
@@ -203,7 +202,6 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 			});
 		} else if (submit) {
 			this.form.markAllAsTouched();
-			scrollToFirstInvalidControl();
 			if (this.form.valid) {
 				const modalReference = this.modalService.open(ModalComponent);
 				modalReference.componentInstance.header = this.translateService.instant(
