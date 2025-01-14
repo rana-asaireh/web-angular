@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
+import { ChangeDetectorRef, Component, EventEmitter, Input, OnChanges, Output, OnDestroy } from '@angular/core';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
@@ -33,7 +33,7 @@ import { WildSlider } from '@shared/components/form-inputs/components/wild-slide
 	templateUrl: './dynamic-input-painter.component.html',
 	styleUrls: ['./dynamic-input-painter.component.scss'],
 })
-export class DynamicInputPainterComponent implements OnChanges {
+export class DynamicInputPainterComponent implements OnChanges, OnDestroy {
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() inputData: DynamicInput | undefined;
 	@Input() index = 0;
@@ -597,5 +597,15 @@ export class DynamicInputPainterComponent implements OnChanges {
 	fileInputupdated(event: any): void {
 		this.uploadEnded.emit();
 		this.fileUpdated.emit(event);
+	}
+
+	removeOfferExpirationDateController(): void {
+		this.formGroup.removeControl(this.inputSchema.key);
+	}
+
+	ngOnDestroy(): void {
+		if (this.inputSchema?.config?.removeControllerOnDestroy) {
+			this.removeOfferExpirationDateController();
+		}
 	}
 }

@@ -1062,6 +1062,9 @@ export class TalentAcquisitionService {
 				min: generateDateObject(new Date()),
 				exists: isOfferExpirationDateRequired,
 			},
+			config: {
+				removeControllerOnDestroy: true,
+			},
 		};
 	}
 }
