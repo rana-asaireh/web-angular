@@ -54,6 +54,7 @@ export const CHECKLIST_STATUS = {
 	CONFIRMED: 'confirmed',
 };
 export const CHECKLIST_STATUS_CODE = {
+	UNDEFINED: -1,
 	PENDING: 2,
 	ACCEPTED: 1,
 	REJECTED: 0,
@@ -83,6 +84,7 @@ export const EMAIL_ACTION = {
 	MEDICAL_CHECKUP: 'medical checkup',
 	SHARE_WITH_AGENCY: 'share with agency',
 	CANDIDATE_INCHARGE_LEVEL_2: 'candidate incharge level 2',
+	CHECKLIST_NEXT_INCHARGE: 'checklist next incharge',
 };
 
 export const USER_ACTION = {
@@ -96,6 +98,7 @@ export const USER_ACTION = {
 	AGENCY: 'Agency',
 };
 
+// the keys are defined based on what we select on custom email dropdown
 export const CUSTOM_EMAIL_ACTION = {
 	[`${EMAIL_ACTION.MOVE_TO_NEXT_STAGE} - ${USER_ACTION.CANDIDATE}`]: {
 		action: EMAIL_ACTION.MOVE_TO_NEXT_STAGE,
@@ -142,6 +145,11 @@ export const CUSTOM_EMAIL_ACTION = {
 		send_to: USER_ACTION.CANDIDATE,
 		translations: { EN: 'Candidate Incharge Level 2', AR: 'المرشح في المستوى الثاني' },
 		level: 2,
+	},
+	[`${EMAIL_ACTION.CHECKLIST_NEXT_INCHARGE} - ${USER_ACTION.INCHARGE}`]: {
+		action: EMAIL_ACTION.CHECKLIST_NEXT_INCHARGE,
+		send_to: USER_ACTION.INCHARGE,
+		translations: { EN: 'Move to Next Incharge', AR: 'الانتقال الى المسؤول التالي' },
 	},
 };
 
