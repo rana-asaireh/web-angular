@@ -58,6 +58,18 @@ export const jobsStagesSchema: FiltersSchema[] = [
 		label: 'Professional Information',
 		filter_inputs: [
 			{
+				config: {
+					checkboxListClasses: 'flex-column filter-style-wrapper',
+					cachedOptions: [],
+					hideTopLabel: true,
+				},
+				key: 'job_by_title',
+				label: 'job_title',
+				options: [],
+				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				answer: [],
+			},
+			{
 				config: { hideTopLabel: true },
 				key: 'company_name',
 				label: 'company_name',

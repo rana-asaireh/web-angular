@@ -186,9 +186,8 @@
 				class="mb-0 d-flex flex-column row-gap-1 align-items-end"
 				*ngIf="
 					((item.document && !isFileUploaded()) ||
-						(item.input_definition?.type === DYNAMIC_DOCUMENT && !lastAction?.file) ||
 						(item.document && item.two_way_upload && !isSecondUploaderDone()) ||
-						!lastAction) &&
+						(item.incharge.length && !item.two_way_upload)) &&
 					(!isVisaDropdown || (needsVisa && !isCandidate))
 				"
 			>

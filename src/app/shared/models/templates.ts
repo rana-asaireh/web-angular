@@ -24,6 +24,12 @@ export interface AlertTemplate {
 	sms_translations?: Translation;
 }
 
+export interface CustomEmail {
+	email: string;
+	action: string;
+	name: string;
+}
+
 export interface AlertTemplatesResponse {
 	docs: AlertTemplate[];
 }
