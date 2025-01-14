@@ -5,8 +5,8 @@
 		</a>
 	</li>
 </ul>
-<div class="benefits-container">
-	<ng-container *ngFor="let filteredBenefitsItem of filteredBenefitsList">
+<ng-container *ngFor="let filteredBenefitsItem of filteredBenefitsList">
+	<div [ngClass]="filteredBenefitsItem.length !== 2 ? 'benefits-container' : 'd-flex gap-2'">
 		<hyr-primary-card-wrapper
 			*ngFor="let jobBenefit of filteredBenefitsItem; let last = last"
 			[withPadding]="false"
@@ -47,8 +47,8 @@
 				</div>
 			</ng-template>
 		</hyr-primary-card-wrapper>
-	</ng-container>
-</div>
+	</div>
+</ng-container>
 <div *ngIf="!filteredBenefitsList.length" class="d-flex align-items-center justify-content-center text-center py-4">
 	<span>
 		{{
