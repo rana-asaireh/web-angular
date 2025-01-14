@@ -7,6 +7,7 @@ import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { Pagination } from '@shared/models/pagination.model';
 import { getPaginationInitials } from '@shared/constants/general';
+import { FoldersService } from 'src/app/modules/admin/talent-acquisition/folders/folders.service';
 @Component({
 	selector: 'hyr-add-to-folder-modal',
 	templateUrl: './add-to-folder-modal.component.html',
@@ -43,8 +44,13 @@ export class AddToFolderModalComponent implements OnChanges, OnInit {
 	});
 	createNewFolderModalReference: NgbModalRef | null = null;
 	folderItems: Folder[] = [];
+	canCreate = false;
 
-	constructor(private inputsGeneratorService: InputsGeneratorService, private modalService: NgbModal) {}
+	constructor(
+		private inputsGeneratorService: InputsGeneratorService,
+		private modalService: NgbModal,
+		private foldersService: FoldersService,
+	) {}
 
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes.folderList) {
@@ -55,6 +61,11 @@ export class AddToFolderModalComponent implements OnChanges, OnInit {
 
 	ngOnInit(): void {
 		this.form.addControl('folderName', this.inputsGeneratorService.generateFormControl(this.folderName));
+		this.initRoles();
+	}
+
+	initRoles(): void {
+		this.canCreate = this.foldersService.canCreateFolder();
 	}
 
 	openCreateNewFolder(): void {
