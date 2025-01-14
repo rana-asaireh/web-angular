@@ -462,7 +462,7 @@
 							</div>
 							<hyr-skeleton-loader *ngIf="isLoadingData"></hyr-skeleton-loader>
 							<div
-								class="text-color paragraph-container"
+								class="text-color paragraph-container text-wrap"
 								[innerHTML]="jobDetails?.translations?.[currentUserLanguage]?.job_description || jobDetails?.extra_details?.job_description
 								"
 							></div>
@@ -473,7 +473,7 @@
 							</div>
 							<hyr-skeleton-loader *ngIf="isLoadingData"></hyr-skeleton-loader>
 							<div
-								class="text-color paragraph-container"
+								class="text-color paragraph-container text-wrap"
 								[innerHTML]="jobDetails?.translations?.[currentUserLanguage]?.job_requirements ||
 								jobDetails?.extra_details?.job_requirements"
 							></div>
