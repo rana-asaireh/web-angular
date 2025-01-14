@@ -20,7 +20,7 @@ export class SubmittedOfferStatusCardComponent implements OnChanges {
 
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes.activeOffer) {
-			this.isOfferApprovedByJobseeker = this.activeOffer?.approved_by_jobseeker?.approved;
+			this.checkJobseekerApprovalStatus();
 		}
 	}
 
@@ -29,5 +29,9 @@ export class SubmittedOfferStatusCardComponent implements OnChanges {
 		modalReference.componentInstance.header = 'talent_acquisition.reason_v2';
 		modalReference.componentInstance.isSubmitButtonShown = false;
 		modalReference.componentInstance.body = reason;
+	}
+
+	checkJobseekerApprovalStatus() {
+		this.isOfferApprovedByJobseeker = this.activeOffer?.approved_by_jobseeker?.approved;
 	}
 }
