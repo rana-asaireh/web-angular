@@ -107,6 +107,7 @@ export interface JobSeeker {
 	uploaded_by: UploadedBy;
 	blacklisted: boolean;
 	account_deleted: boolean;
+	joining_date: Date;
 }
 
 export interface AgencyCandidate extends JobSeeker {
