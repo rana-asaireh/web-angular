@@ -2954,11 +2954,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					this.extraDetailsFields[contractPeriodIndex].isHidden = false;
 				} else {
 					const jobTypeId = this.form.get('jobType')?.value;
-					if (jobTypeId === this.contratJobTypeId) {
-						this.extraDetailsFields[contractPeriodIndex].isHidden = false;
-					} else {
-						this.extraDetailsFields[contractPeriodIndex].isHidden = true;
-					}
+					this.extraDetailsFields[contractPeriodIndex].isHidden = jobTypeId !== this.contratJobTypeId;
 				}
 				this.jobTypeInfo = { jobTypeList: response, term: term || '' };
 				this.populateDropdownValues(response, 'jobType', keepOldValues);
