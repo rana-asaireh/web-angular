@@ -599,13 +599,13 @@ export class DynamicInputPainterComponent implements OnChanges, OnDestroy {
 		this.fileUpdated.emit(event);
 	}
 
-	removeOfferExpirationDateController(): void {
+	removeController(): void {
 		this.formGroup.removeControl(this.inputSchema.key);
 	}
 
 	ngOnDestroy(): void {
 		if (this.inputSchema?.config?.removeControllerOnDestroy) {
-			this.removeOfferExpirationDateController();
+			this.removeController();
 		}
 	}
 }
