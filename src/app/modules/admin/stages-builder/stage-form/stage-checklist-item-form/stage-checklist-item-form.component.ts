@@ -834,6 +834,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 			this.showCanApprove = true;
 		} else {
 			this.showCanApprove = false;
+			this.removeTwoWayUploadIncharge();
 		}
 		this.form?.get(this.isSensitiveDataCheckbox.key)?.setValue(false);
 		if (this.itemObject) {
@@ -856,6 +857,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 			formGroup?.get(this.hiringManagerCanConfirm.key)?.setValue(false);
 		});
 	}
+
 	validateTwoWayUpload(formValue: any): void {
 		if (formValue[this.uploadFromRecruiter.key] && formValue[this.uploadFromAgency.key]) {
 			// Recruiter And Agency
@@ -875,6 +877,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 			this.enableDisableControl(this.uploadFromCandidate.key, true, true);
 		}
 	}
+
 	twoWayUploadChanged(): void {
 		const formValue = this.form?.getRawValue();
 		if (this.inchargeOfficers.config) {
@@ -885,9 +888,18 @@ export class StageChecklistItemFormComponent implements OnInit {
 			}
 		}
 		this.validateTwoWayUpload(formValue);
+		this.removeTwoWayUploadIncharge();
 		this.ref.detectChanges();
 		this.validateForm();
 		this.resetCheckboxes();
+	}
+
+	removeTwoWayUploadIncharge(): void {
+		const formValue = this.form?.getRawValue();
+		if (!formValue.document || !formValue.two_way_upload) {
+			this.form?.removeControl(this.level1Incharge.key);
+			this.form?.removeControl(this.level2Incharge.key);
+		}
 	}
 
 	inChargeCheckBoxUpdated(): void {
