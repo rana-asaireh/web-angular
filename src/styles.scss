@@ -7,6 +7,8 @@
 @import 'assets/fonts/icomoon-fonts/style.css';
 // /* Apply variables. */
 @import 'app/styles/variables.scss';
+// responsive variables file  should be imported before bootstrap
+@import 'app/styles/responsive-variables.scss';
 @import 'remixicon/fonts/remixicon.css';
 @import '~bootstrap/scss/bootstrap';
 @import 'app/styles/customization.scss';

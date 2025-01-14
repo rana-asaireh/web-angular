@@ -1,5 +1,6 @@
 {
     "talent_acquisition": {
+        "detailed_matching_criteria":"Detailed Matching Criteria",
         "share_with_client" : "Share With Client",
         "profile_accept_reason" : "Automatically moved due to the hiring manager’s acceptance of the profile.",
         "profile_reject_reason" : "Automatically moved due to the hiring manager’s rejection of the profile.",

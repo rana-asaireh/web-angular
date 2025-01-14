@@ -187,6 +187,13 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 		// we should keep the blacklist actions at the first to access them directly from @method => updateBlacklistActions
 		this.actionsList = [
 			{
+				key: APPLICANT_ACTIONS_KEYS.VIEW_SORTING_CRITIRIAS,
+				icon: 'ri-percent-fill',
+				label: 'talent_acquisition.detailed_matching_criteria',
+				actionName: 'viewSortingCriterias',
+				isAllowed: this.isAllowedCheck[APPLICANT_ACTIONS_KEYS.VIEW_SORTING_CRITIRIAS](),
+			},
+			{
 				key: APPLICANT_ACTIONS_KEYS.TEAM_FEEDS,
 				icon: 'ri-team-fill',
 				label: 'talent_acquisition.team_feeds',
@@ -446,6 +453,13 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 		const modalSize = action.size || 'md';
 		if (action.actionName === 'showTeamFeedsModal') {
 			this.talentAcquisitionService.openTeamFeedsModal(this.applicantData._id);
+
+			return;
+		}
+		if (action.actionName === 'viewSortingCriterias') {
+			this.talentAcquisitionService.openDetailedSortingCritiriaModal({
+				sortingCriterias: this.applicantData.scoring_criteria,
+			});
 
 			return;
 		}
@@ -949,6 +963,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 				this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_APPLY_APPLICANT),
 			[APPLICANT_ACTIONS_KEYS.MOVE_TO_PREVIOUS_APPLICATION]: () => true,
 			[APPLICANT_ACTIONS_KEYS.MOVE_TO_NEXT_APPLICATION]: () => true,
+			[APPLICANT_ACTIONS_KEYS.VIEW_SORTING_CRITIRIAS]: () => true,
 		};
 	}
 

@@ -4,7 +4,12 @@ import { apiPaths } from '@shared/api-paths';
 import { HttpClient } from '@angular/common/http';
 import { map } from 'rxjs/operators';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
-import { EXTENDED_INPUT_BUILDER_TYPES, INPUT_BUILDER_TYPES, SLIDER_INITIAL_VALUES } from '@shared/constants/inputs';
+import {
+	EXTENDED_INPUT_BUILDER_TYPES,
+	INPUT_BUILDER_TYPES,
+	SLIDER_INITIAL_VALUES,
+	NUMBER_OF_CANDIDATES_FILTER,
+} from '@shared/constants/inputs';
 import { AggregationBucket, Aggregations, ElasticResponse, Hit, Hits } from '@shared/models/elastic.model';
 import { ActivatedRoute, Params, Router } from '@angular/router';
 import { FormGroup } from '@angular/forms';
@@ -613,5 +618,13 @@ export class FiltersV2Service {
 		} else if (relatedOptions === filter?.schemaConfig?.deletedOptions?.[0]) {
 			delete params[filter.key];
 		}
+	}
+
+	validateCandidatesNumber(candidatesNumber: number): number {
+		return NUMBER_OF_CANDIDATES_FILTER.includes(candidatesNumber)
+			? candidatesNumber
+			: candidatesNumber < 50
+			? 10
+			: 50;
 	}
 }

@@ -57,7 +57,7 @@
 
 <div class="d-flex flex-column row-gap-2 text-left">
 	<div class="d-flex justify-content-between align-items-center">
-		<h5 class="text-primary my-0 text-uppercase">
+		<h5 class="text-primary my-0 text-uppercase mr-1">
 			{{ (userPermissions.viewjobVacancyStats ? 'dashboard.job_vacancy_stats' : '') | translate }}
 		</h5>
 		<div class="d-flex gap-1">
@@ -176,98 +176,104 @@
 				</span></ng-template
 			>
 			<ng-template #itemTemplate>
-				<hyr-analytics-info-card
-					[info]="{
-						count: allData?.job_analysis?.active_vacancies_breakdown?.number_of_vacancies,
-						description: 'dashboard.no_of_vacancies',
-						rounded: true
-					}"
-				></hyr-analytics-info-card>
-				<div class="d-flex flex-wrap no-gutters mt-3 row-gap-2">
-					<hyr-info-with-icon
-						class="col-12"
+				<div class="d-flex flex-column h-100">
+					<hyr-analytics-info-card
 						[info]="{
-							icon: 'ri-user-2-fill',
-							description: 'dashboard.filled_vacancies_v1',
-							count: allData?.job_analysis?.active_vacancies_breakdown?.closed_vacancies,
-							backgroundClass: 'bg-info-5',
-							textColor: 'text-info'
+							count: allData?.job_analysis?.active_vacancies_breakdown?.number_of_vacancies,
+							description: 'dashboard.no_of_vacancies',
+							rounded: true
 						}"
-					></hyr-info-with-icon>
-					<hyr-info-with-icon
-						class="col-12"
-						[info]="{
-							icon: 'ri-user-2-line',
-							description: 'dashboard.unfilled_vacancies',
-							count: allData?.job_analysis?.active_vacancies_breakdown?.open_vacancies,
-							backgroundClass: 'bg-info-5',
-							textColor: 'text-info'
-						}"
-					></hyr-info-with-icon>
-				</div>
+					></hyr-analytics-info-card>
+					<div class="d-flex flex-wrap no-gutters mt-3 row-gap-2">
+						<hyr-info-with-icon
+							class="col-12"
+							[info]="{
+								icon: 'ri-user-2-fill',
+								description: 'dashboard.filled_vacancies_v1',
+								count: allData?.job_analysis?.active_vacancies_breakdown?.closed_vacancies,
+								backgroundClass: 'bg-info-5',
+								textColor: 'text-info'
+							}"
+						></hyr-info-with-icon>
+						<hyr-info-with-icon
+							class="col-12"
+							[info]="{
+								icon: 'ri-user-2-line',
+								description: 'dashboard.unfilled_vacancies',
+								count: allData?.job_analysis?.active_vacancies_breakdown?.open_vacancies,
+								backgroundClass: 'bg-info-5',
+								textColor: 'text-info'
+							}"
+						></hyr-info-with-icon>
+					</div>
 
-				<hr class="mx-n3" />
+					<hr class="mx-n3" />
 
-				<div class="d-flex flex-wrap justify-content-between w-100 row-gap-2 align-items-baseline no-gutters">
-					<h6 class="m-0 pr-2 col-auto">{{ 'dashboard.vacancy_analysis' | translate }}</h6>
-					<div class="d-flex justify-content-xxxl-end flex-wrap row-gap-2 mx-n1">
-						<div class="px-1">
-							<hyr-dynamic-input-painter
-								[formGroup]="formGroup"
-								[inputData]="vacancyAnalysisCountryCity"
-								(checkboxUpdated)="
-									sectionsFilterApiTemplate({
-										sectionKey: 'vacancyAnalysisParams',
-										apiPath: apiPaths.dashboard.vacanciesCountryCity,
-										wantedKey: 'total_vacancies_by_country_city'
-									})
-								"
-								size="sm"
-							></hyr-dynamic-input-painter>
-						</div>
-						<div class="year-input flex-grow-1 px-1">
-							<hyr-dynamic-input-painter
-								[formGroup]="formGroup"
-								[inputData]="vacancyAnalysisYear"
-								(dropDownChanged)="
-									sectionsFilterApiTemplate({
-										sectionKey: 'vacancyAnalysisParams',
-										apiPath: apiPaths.dashboard.vacanciesCountryCity,
-										wantedKey: 'total_vacancies_by_country_city'
-									})
-								"
-								size="sm"
-							></hyr-dynamic-input-painter>
-						</div>
-						<div class="flex-grow-1 px-1">
-							<a
-								routerLink="/admin/dashboard/job-analytics/vacancy-details"
-								[queryParams]="getSectionParams({ sectionKey: 'vacancyAnalysisParams' })"
-								class="d-block w-100 text-decoration-none"
-							>
-								<hyr-button
-									label="man_power_plan.details"
-									size="btn-md"
-									type="btn-secondary"
-									[block]="true"
+					<div
+						class="d-flex flex-wrap justify-content-between w-100 row-gap-2 align-items-baseline no-gutters"
+					>
+						<h6 class="m-0 pr-2 col-auto">{{ 'dashboard.vacancy_analysis' | translate }}</h6>
+						<div class="d-flex justify-content-xxxl-end flex-wrap row-gap-2 mx-n1">
+							<div class="px-1">
+								<hyr-dynamic-input-painter
+									[formGroup]="formGroup"
+									[inputData]="vacancyAnalysisCountryCity"
+									(checkboxUpdated)="
+										sectionsFilterApiTemplate({
+											sectionKey: 'vacancyAnalysisParams',
+											apiPath: apiPaths.dashboard.vacanciesCountryCity,
+											wantedKey: 'total_vacancies_by_country_city'
+										})
+									"
+									size="sm"
+								></hyr-dynamic-input-painter>
+							</div>
+							<div class="year-input flex-grow-1 px-1">
+								<hyr-dynamic-input-painter
+									[formGroup]="formGroup"
+									[inputData]="vacancyAnalysisYear"
+									(dropDownChanged)="
+										sectionsFilterApiTemplate({
+											sectionKey: 'vacancyAnalysisParams',
+											apiPath: apiPaths.dashboard.vacanciesCountryCity,
+											wantedKey: 'total_vacancies_by_country_city'
+										})
+									"
+									size="sm"
+								></hyr-dynamic-input-painter>
+							</div>
+							<div class="flex-grow-1 px-1">
+								<a
+									routerLink="/admin/dashboard/job-analytics/vacancy-details"
+									[queryParams]="getSectionParams({ sectionKey: 'vacancyAnalysisParams' })"
+									class="d-block w-100 text-decoration-none"
 								>
-								</hyr-button>
-							</a>
+									<hyr-button
+										label="man_power_plan.details"
+										size="btn-md"
+										type="btn-secondary"
+										[block]="true"
+									>
+									</hyr-button>
+								</a>
+							</div>
 						</div>
 					</div>
+					<div class="flex-grow-1">
+						<hyr-versus-bar
+							class="w-100"
+							[chartProperties]="{
+								firstChartKey: 'closed_vacancies',
+								secondChartKey: 'open_vacancies',
+								firstChartDescription: 'dashboard.filled_vacancies_v1',
+								secondChartDescription: 'dashboard.unfilled_vacancies',
+								firstChartMax: allData?.total_vacancies_by_country_city?.max_closed_vacancies,
+								secondChartMax: allData?.total_vacancies_by_country_city?.max_open_vacancies
+							}"
+							[dataList]="allData?.total_vacancies_by_country_city?.total_vacancies_by_country_city"
+						></hyr-versus-bar>
+					</div>
 				</div>
-				<hyr-versus-bar
-					class="w-100"
-					[chartProperties]="{
-						firstChartKey: 'closed_vacancies',
-						secondChartKey: 'open_vacancies',
-						firstChartDescription: 'dashboard.filled_vacancies_v1',
-						secondChartDescription: 'dashboard.unfilled_vacancies',
-						firstChartMax: allData?.total_vacancies_by_country_city?.max_closed_vacancies,
-						secondChartMax: allData?.total_vacancies_by_country_city?.max_open_vacancies
-					}"
-					[dataList]="allData?.total_vacancies_by_country_city?.total_vacancies_by_country_city"
-				></hyr-versus-bar>
 			</ng-template>
 		</hyr-primary-card-wrapper>
 
@@ -513,81 +519,27 @@
 				class="col-12 col-lg-6 px-2"
 				*ngIf="userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_JOBS_BY_COUNTRIES_AND_CITIES]"
 			>
-				<hyr-primary-card-wrapper [showHeader]="false" [withH100]="true">
+				<hyr-primary-card-wrapper [showHeader]="false" [withH100]="true" [withPadding]="false">
 					<ng-template #itemTemplate>
-						<div class="d-flex justify-content-between mb-3 no-gutters">
-							<div class="col-auto mr-2 mr-xxxl-5">
-								<hyr-analytics-info-card
-									[info]="{
-										count: allData?.jobs_by_country_total_count,
-										description: 'dashboard.no_of_jobs_by_countries',
-										rounded: true,
-										withH100: true
-									}"
-								></hyr-analytics-info-card>
-							</div>
-							<div class="flex-grow-1">
-								<div class="d-flex flex-wrap justify-content-end row-gap-2 no-gutters mx-n1">
-									<div class="px-1">
-										<hyr-dynamic-input-painter
-											[inputData]="jobsByCountriesAndCitiesFilter"
-											[formGroup]="formGroup"
-											(checkboxUpdated)="
-												sectionsFilterApiTemplate({
-													sectionKey: 'jobsByCountriesAndCities',
-													apiPath: apiPaths.dashboard.jobsByCountry
-												})
-											"
-										></hyr-dynamic-input-painter>
-									</div>
-
-									<div
-										class="year-input px-1"
-										[ngClass]="[
-											formGroup.value.jobsByCountriesAndCitiesFilter === 'yearly'
-												? 'd-block'
-												: 'd-none'
-										]"
-									>
-										<hyr-dynamic-input-painter
-											[inputData]="jobsByCountriesAndCitiesYearFilter"
-											[formGroup]="formGroup"
-											size="md"
-											(dropDownChanged)="
-												sectionsFilterApiTemplate({
-													sectionKey: 'jobsByCountriesAndCities',
-													apiPath: apiPaths.dashboard.jobsByCountry
-												})
-											"
-										></hyr-dynamic-input-painter>
-									</div>
-									<div class="px-1 flex-grow-1">
-										<div
-											[ngClass]="[
-												formGroup.value.jobsByCountriesAndCitiesFilter === 'custom'
-													? 'd-flex'
-													: 'd-none'
-											]"
-											class="justify-content-between"
-										>
+						<div class="d-flex flex-column h-100 px-3 pt-3 pb-5">
+							<div class="d-flex justify-content-between mb-3 no-gutters">
+								<div class="col-auto mr-2 mr-xxxl-5">
+									<hyr-analytics-info-card
+										[info]="{
+											count: allData?.jobs_by_country_total_count,
+											description: 'dashboard.no_of_jobs_by_countries',
+											rounded: true,
+											withH100: true
+										}"
+									></hyr-analytics-info-card>
+								</div>
+								<div class="flex-grow-1">
+									<div class="d-flex flex-wrap justify-content-end row-gap-2 no-gutters mx-n1">
+										<div class="px-1">
 											<hyr-dynamic-input-painter
-												class="w-50 pr-1"
-												[inputData]="jobsByCountryFrom"
+												[inputData]="jobsByCountriesAndCitiesFilter"
 												[formGroup]="formGroup"
-												size="md"
-												(dateChanged)="
-													sectionsFilterApiTemplate({
-														sectionKey: 'jobsByCountriesAndCities',
-														apiPath: apiPaths.dashboard.jobsByCountry
-													})
-												"
-											></hyr-dynamic-input-painter>
-											<hyr-dynamic-input-painter
-												class="w-50 pl-1"
-												[inputData]="jobsByCountryTo"
-												[formGroup]="formGroup"
-												size="md"
-												(dateChanged)="
+												(checkboxUpdated)="
 													sectionsFilterApiTemplate({
 														sectionKey: 'jobsByCountriesAndCities',
 														apiPath: apiPaths.dashboard.jobsByCountry
@@ -595,37 +547,94 @@
 												"
 											></hyr-dynamic-input-painter>
 										</div>
+
 										<div
-											[ngClass]="
-												formGroup.value.jobsByCountriesAndCitiesFilter === 'custom'
-													? 'mt-1'
-													: ''
-											"
+											class="year-input px-1"
+											[ngClass]="[
+												formGroup.value.jobsByCountriesAndCitiesFilter === 'yearly'
+													? 'd-block'
+													: 'd-none'
+											]"
 										>
 											<hyr-dynamic-input-painter
-												[inputData]="jobsByCountriesAndCitiesStatus"
+												[inputData]="jobsByCountriesAndCitiesYearFilter"
 												[formGroup]="formGroup"
+												size="md"
 												(dropDownChanged)="
 													sectionsFilterApiTemplate({
 														sectionKey: 'jobsByCountriesAndCities',
 														apiPath: apiPaths.dashboard.jobsByCountry
 													})
 												"
-												size="sm"
 											></hyr-dynamic-input-painter>
+										</div>
+										<div class="px-1 flex-grow-1">
+											<div
+												[ngClass]="[
+													formGroup.value.jobsByCountriesAndCitiesFilter === 'custom'
+														? 'd-flex'
+														: 'd-none'
+												]"
+												class="justify-content-between"
+											>
+												<hyr-dynamic-input-painter
+													class="w-50 pr-1"
+													[inputData]="jobsByCountryFrom"
+													[formGroup]="formGroup"
+													size="md"
+													(dateChanged)="
+														sectionsFilterApiTemplate({
+															sectionKey: 'jobsByCountriesAndCities',
+															apiPath: apiPaths.dashboard.jobsByCountry
+														})
+													"
+												></hyr-dynamic-input-painter>
+												<hyr-dynamic-input-painter
+													class="w-50 pl-1"
+													[inputData]="jobsByCountryTo"
+													[formGroup]="formGroup"
+													size="md"
+													(dateChanged)="
+														sectionsFilterApiTemplate({
+															sectionKey: 'jobsByCountriesAndCities',
+															apiPath: apiPaths.dashboard.jobsByCountry
+														})
+													"
+												></hyr-dynamic-input-painter>
+											</div>
+											<div
+												[ngClass]="
+													formGroup.value.jobsByCountriesAndCitiesFilter === 'custom'
+														? 'mt-1'
+														: ''
+												"
+											>
+												<hyr-dynamic-input-painter
+													[inputData]="jobsByCountriesAndCitiesStatus"
+													[formGroup]="formGroup"
+													(dropDownChanged)="
+														sectionsFilterApiTemplate({
+															sectionKey: 'jobsByCountriesAndCities',
+															apiPath: apiPaths.dashboard.jobsByCountry
+														})
+													"
+													size="sm"
+												></hyr-dynamic-input-painter>
+											</div>
 										</div>
 									</div>
 								</div>
 							</div>
-						</div>
-						<hyr-versus-bar
-							[dataList]="allData?.jobs_by_country"
-							[chartProperties]="{
-								firstChartKey: 'doc_count',
-								firstChartMax: allData?.jobs_by_country_total_count
-							}"
-						></hyr-versus-bar>
-					</ng-template>
+							<div class="flex-grow-1">
+								<hyr-versus-bar
+									[dataList]="allData?.jobs_by_country"
+									[chartProperties]="{
+										firstChartKey: 'doc_count',
+										firstChartMax: allData?.jobs_by_country_total_count
+									}"
+								></hyr-versus-bar>
+							</div></div
+					></ng-template>
 				</hyr-primary-card-wrapper>
 			</div>
 			<div class="col-12 col-lg-6 px-2" *ngIf="userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_ACTIVITIES]">
@@ -660,11 +669,14 @@
 							[pageSize]="paginationService.pagination.pageSize"
 							[isWithScrollTo]="false"
 						></hyr-pagination>
+
 						<hyr-no-results-found
 							*ngIf="!allData?.latest_activities?.docs.length"
-							[noResultsFound]="!allData?.latest_activities?.docs.length"
+							[noResultsFound]="true"
 							[withPadding]="true"
 							[withMinVH100]="false"
+							[iconWithBackground]="false"
+							[withH100]="true"
 						></hyr-no-results-found>
 					</ng-template>
 				</hyr-primary-card-wrapper>
@@ -911,6 +923,7 @@
 						class="w-100"
 						[withMinVH100]="false"
 						[withPadding]="true"
+						[iconWithBackground]="false"
 						[noResultsFound]="!allData?.current_hiring_status?.stages?.current_stage?.buckets?.length"
 					></hyr-no-results-found>
 				</ng-template>
@@ -970,6 +983,7 @@
 						[withMinVH100]="false"
 						[withPadding]="true"
 						[noResultsFound]="true"
+						[iconWithBackground]="false"
 					></hyr-no-results-found>
 				</ng-template>
 			</hyr-primary-card-wrapper>
@@ -1098,10 +1112,12 @@
 								></hyr-recruiter-gradient-bar>
 							</div>
 							<hyr-no-results-found
+								*ngIf="!allData?.recruitment_conversions?.records?.docs?.length"
 								[withMinVH100]="false"
 								[withPadding]="false"
-								[noResultsFound]="!allData?.recruitment_conversions?.records?.docs?.length"
-								*ngIf="!allData?.recruitment_conversions?.records?.docs?.length"
+								[noResultsFound]="true"
+								[withH100]="true"
+								[iconWithBackground]="false"
 							></hyr-no-results-found>
 						</div>
 						<div class="d-flex flex-column row-gap-2 col-12 col-xl-3 px-0 px-lg-4">
@@ -1194,9 +1210,10 @@
 								</div>
 								<hyr-no-results-found
 									*ngIf="!allData?.job_post_search?.recently_added?.hits?.hits?.length"
-									class="d-flex justify-content-center align-items-center vh-100 mb-5 pb-5"
-									[noResultsFound]="!allData?.job_post_search?.recently_added?.hits?.hits?.length"
+									class="d-flex justify-content-center align-items-center vh-100"
+									[noResultsFound]="true"
 									[withPadding]="false"
+									[iconWithBackground]="false"
 									[withMinVH100]="false"
 								></hyr-no-results-found>
 							</div>
@@ -1268,10 +1285,11 @@
 								</div>
 								<hyr-no-results-found
 									*ngIf="!allData?.job_post_search?.soon_to_expire?.hits?.hits?.length"
-									class="d-flex justify-content-center align-items-center vh-100 mb-5 pb-5"
-									[noResultsFound]="!allData?.job_post_search?.soon_to_expire?.hits?.hits?.length"
+									class="d-flex justify-content-center align-items-center vh-100"
+									[noResultsFound]="true"
 									[withPadding]="false"
 									[withMinVH100]="false"
+									[iconWithBackground]="false"
 								></hyr-no-results-found>
 							</div>
 						</ng-template>
@@ -1339,10 +1357,11 @@
 								</div>
 								<hyr-no-results-found
 									*ngIf="!allData?.job_post_search?.expired?.hits?.hits?.length"
-									class="d-flex justify-content-center align-items-center vh-100 mb-5 pb-5"
-									[noResultsFound]="!allData?.job_post_search?.expired?.hits?.hits?.length"
+									class="d-flex justify-content-center align-items-center vh-100"
+									[noResultsFound]="true"
 									[withPadding]="false"
 									[withMinVH100]="false"
+									[iconWithBackground]="false"
 								></hyr-no-results-found>
 							</div>
 						</ng-template>

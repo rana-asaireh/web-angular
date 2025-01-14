@@ -1,6 +1,6 @@
 import { apiPaths } from '@shared/api-paths';
 import { CONTROLLER_TYPES, IMAGE_EXTENSIONS, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
-import { COLORS } from '@shared/constants/website-settings';
+import { COLORS, ENABLE_SHARE_WTIH_CLIENT_KEY } from '@shared/constants/website-settings';
 import { ApiPaths } from '@shared/models/dropdown-values.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 
@@ -17,12 +17,11 @@ export interface DropdownTypeModel {
 	apiPathsObject: ApiPaths;
 	headerTitle: string;
 	rolePrefix: string;
-	isDragAndDrop?: boolean;
 	showLettersFilter?: boolean;
 	defaultModal?: boolean;
 	extraFields?: DynamicInput[];
 	loadItem?: boolean;
-	isIconCard?: boolean;
+	schemaConfig?: { dependsOnWebsiteSettingKey?: string; isIconCard?: boolean; isDragAndDrop?: boolean };
 }
 
 const {
@@ -104,6 +103,7 @@ export const dropDownsSchema: DropdownSchema = {
 					value: bodyColor,
 				},
 			],
+			schemaConfig: { dependsOnWebsiteSettingKey: ENABLE_SHARE_WTIH_CLIENT_KEY },
 		},
 		'age-groups': {
 			apiPathsObject: ageGroups,
@@ -122,7 +122,7 @@ export const dropDownsSchema: DropdownSchema = {
 					config: { extensions: IMAGE_EXTENSIONS, accept: 'image/*' },
 				},
 			],
-			isIconCard: true,
+			schemaConfig: { isIconCard: true },
 		},
 		certificates: {
 			apiPathsObject: certificates,
@@ -166,7 +166,7 @@ export const dropDownsSchema: DropdownSchema = {
 					config: { extensions: IMAGE_EXTENSIONS, accept: 'image/*' },
 				},
 			],
-			isIconCard: true,
+			schemaConfig: { isIconCard: true },
 		},
 		'notice-periods': {
 			apiPathsObject: noticePeriods,
@@ -192,13 +192,13 @@ export const dropDownsSchema: DropdownSchema = {
 			apiPathsObject: experienceLevels,
 			headerTitle: 'settings.dropdown_values.experience_level',
 			rolePrefix: 'EXPERIENCE_LEVELS',
-			isDragAndDrop: true,
+			schemaConfig: { isDragAndDrop: true },
 		},
 		'education-levels': {
 			apiPathsObject: educationLevels,
 			headerTitle: 'settings.dropdown_values.education_level',
 			rolePrefix: 'EDUCATIONAL_LEVELS',
-			isDragAndDrop: true,
+			schemaConfig: { isDragAndDrop: true },
 		},
 		departments: {
 			apiPathsObject: departments,
@@ -303,7 +303,7 @@ export const dropDownsSchema: DropdownSchema = {
 			apiPathsObject: experienceLevels,
 			headerTitle: 'settings.dropdown_values.experience_level',
 			rolePrefix: 'EXPERIENCE_LEVELS',
-			isDragAndDrop: true,
+			schemaConfig: { isDragAndDrop: true },
 		},
 		'expected-salary-percentage-ranges': {
 			apiPathsObject: expected_monthly_salary_percentage_ranges,
@@ -314,7 +314,7 @@ export const dropDownsSchema: DropdownSchema = {
 			apiPathsObject: educationLevels,
 			headerTitle: 'settings.dropdown_values.education_level',
 			rolePrefix: 'EDUCATIONAL_LEVELS',
-			isDragAndDrop: true,
+			schemaConfig: { isDragAndDrop: true },
 		},
 		languages: {
 			apiPathsObject: languages,

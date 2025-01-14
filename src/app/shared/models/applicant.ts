@@ -22,6 +22,7 @@ import { Translation } from '@shared/models/translations.model';
 import { ApproversData } from '@shared/models/hiring-offer.model';
 import { InviewsInvitation } from './inviews.model';
 import { Rating } from './ratings.model';
+import { SortingCriteriaModel } from './sorting-criteria.model';
 
 export interface JobSeeker {
 	updated_at: Date;
@@ -215,6 +216,7 @@ export interface Applicant {
 	job_seeker_cv?: any;
 	current_stage: CurrentStage;
 	scoring_criteria_percentage: number;
+	scoring_criteria: SortingCriteriaModel[];
 	process_logs: Stage2[];
 	stages?: Stage2[];
 	shared: any[];

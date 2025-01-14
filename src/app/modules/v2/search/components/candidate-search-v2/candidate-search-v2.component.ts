@@ -91,8 +91,9 @@ export class CandidateSearchV2Component implements OnInit {
 
 	routeQueryParamMapSubscribe(): void {
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
+			const candidatesNumber = +(params.get('candidatesNumber') || DEFAULT_LIST_LIMIT);
+			this.limit = this.filtersV2Service.validateCandidatesNumber(candidatesNumber);
 			this.paginationService.pagination.page = +(params.get('page') || '1');
-			this.limit = +(params.get('candidatesNumber') || DEFAULT_LIST_LIMIT);
 			this.loadCandidates();
 		});
 	}
