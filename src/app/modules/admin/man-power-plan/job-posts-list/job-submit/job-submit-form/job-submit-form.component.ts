@@ -2948,7 +2948,8 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				// To control hide and show the contract period field (shown just on contract job type selected)
 				const contractPeriodIndex = this.extraDetailsFields.findIndex(field => field.key === 'contractPeriod');
 				if (!isNotNullable(this.contratJobTypeId)) {
-					this.contratJobTypeId = response.docs.find(type => type.job_seeker.includes('Contract'))?._id || '';
+					this.contratJobTypeId =
+						response.docs.find(type => type?.job_seeker_value?.includes('Contract'))?._id || '';
 				}
 				if (isNotNullable(this.contratJobTypeId) && term === this.contratJobTypeId) {
 					this.extraDetailsFields[contractPeriodIndex].isHidden = false;
