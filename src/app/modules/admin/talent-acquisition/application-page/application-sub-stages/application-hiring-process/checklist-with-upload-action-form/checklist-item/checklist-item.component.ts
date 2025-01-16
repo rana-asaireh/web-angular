@@ -488,7 +488,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				return false;
 			}
 			// if document upload, check if it not accepted yet, then the user who uploaded the file, can upload another one, if rejected any user can upload new file
-			if (this.item.document || this.item.input_definition?.type === DYNAMIC_DOCUMENT) {
+			if (this.item.document || isDynamicDocument) {
 				const canDoActionOnDynamicDocument =
 					!this.lastAction?.file ||
 					!!(
@@ -497,7 +497,9 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 					);
 				const isCurrentUserDidTheLastAction =
 					this.lastAction.created_by._id?._id === this.currentUserObject?._id &&
-					this.item.input_definition?.type !== DYNAMIC_DOCUMENT;
+					(isDynamicDocument ||
+						(this.lastAction.response?.status === CHECKLIST_STATUS_CODE.REJECTED &&
+							!!this.lastAction?.file));
 				if (this.item.can_confirm?.length) {
 					return (
 						isCurrentUserDidTheLastAction ||
