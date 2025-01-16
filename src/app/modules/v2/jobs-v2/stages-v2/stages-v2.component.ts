@@ -386,7 +386,7 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 			this.selectedApplicantsIds = [];
 			return;
 		}
-		const applicantsIds = this.applicantsList?.docs?.map((applicant: any) => applicant._id);
+		const applicantsIds = this.applicantsList?.docs?.map(({ _id }: { _id: string }) => _id);
 		this.selectedApplicantsIds = this.selectedApplicantsIds.filter(id => applicantsIds.includes(id));
 	}
 
