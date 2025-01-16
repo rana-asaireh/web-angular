@@ -382,7 +382,11 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 	}
 
 	cleanSelectedApplicants(): void {
-		const applicantsIds = this.applicantsList.docs.map((applicant: any) => applicant._id);
+		if (!this.applicantsList?.docs || !Array.isArray(this.applicantsList.docs)) {
+			this.selectedApplicantsIds = [];
+			return;
+		}
+		const applicantsIds = this.applicantsList?.docs?.map((applicant: any) => applicant._id);
 		this.selectedApplicantsIds = this.selectedApplicantsIds.filter(id => applicantsIds.includes(id));
 	}
 
