@@ -208,8 +208,6 @@ export const IMAGE_EXTENSIONS = [
 	'pjpeg',
 	'pjp',
 	'png',
-	'svg',
-	'svg',
 	'ico',
 	'bmp',
 	'cur',
