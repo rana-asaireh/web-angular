@@ -100,9 +100,6 @@ export class JobsSharedOffersListV2Component implements OnInit {
 			.exportExcelSharedOffer(
 				objectWithoutNullableDataV2({
 					...this.route.snapshot.queryParams,
-					...(this.route.snapshot.queryParams?.status && {
-						status: String(this.route.snapshot.queryParams.status),
-					}),
 					...(this.isSharedWithCandidate && { shared_with_candidate: true }),
 					page: undefined,
 				}),
