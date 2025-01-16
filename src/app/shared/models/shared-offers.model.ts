@@ -62,6 +62,7 @@ export interface SharedOffersModel {
 	offer_letter_content?: string;
 	routing_doc_content?: string;
 	rejection_reason: string[];
+	expiry_date: Date;
 }
 
 export interface SharedOffersModels extends PaginatedResponse {

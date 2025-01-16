@@ -10,6 +10,7 @@
         "bulk_shortlist" : "اختيار مرشحين للوظيفة",
         "other_item":"عنصر آخر",
         "approve_date" : "تاريخ الموافقة",
+        "expired_date" : "تاريخ الإنتهاء",
         "reject_date" : "تاريخ الرفض",
         "accept_invitation": "قبول الدعوة",
         "invitation_accepted" : "تم قبول الدعوة",
@@ -425,6 +426,7 @@
         "offer_letter_stage": "خطاب {{stageName}}",
         "name_of_issuer": "اسم المنشئ",
         "pending": "قيد الانتظار",
+        "expired": "منتهي",
         "view_offer_letter": "مشاهدة خطاب العرض",
         "send_again": "أعد الإرسال",
         "on_boarding": "التهيئة",
@@ -738,6 +740,7 @@
         "enter_your_comments":"أدخل ملاحظاتك",
         "approver_status":"حالة المعتمد",
         "offer_accepted_by_candidate_on":"تم قبول العرض من قبل المرشح في",
+        "offer_expired_on":"تم إنتهاء العرض في",
         "pending_candidate_acceptance":"بانتظار الموافقة من قبل المرشح",
         "offer_rejected_by_candidate_on":"تم رفض العرض من قبل المرشح في",
         "registration_date_key": "تاريخ التسجيل",
@@ -825,6 +828,7 @@
          "suggested_dates_submitted_successfully": "تم إرسال التواريخ المقترحة بنجاح",
         "suggested_dates_request_message":"تم ارسال طلب للمحاور لاضافة تواريخ مقترحة بنجاح",
         "refill_reason":"سبب إعادة التعبئة",
-        "additional_information": "معلومات إضافية"
+        "additional_information": "معلومات إضافية",
+        "offer_expiration_date": "تاريخ انتهاء صلاحية العرض"
         }
 }

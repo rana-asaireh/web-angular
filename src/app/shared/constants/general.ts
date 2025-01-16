@@ -183,6 +183,7 @@ export const SHARED_ITEM_STATUS = {
 	PENDING: 2,
 	WAITING: 3,
 	SKIPPED: 5,
+	EXPIRED: 6,
 };
 
 export const STATUS = {
@@ -338,6 +339,7 @@ export enum APPROVAL_STATUS {
 	REJECTED = -1,
 	APPROVED = 1,
 	PENDING = 2,
+	EXPIRED = 6,
 }
 
 export enum QUEUE_JOB_STATUS {
