@@ -153,7 +153,7 @@ export class SocialMediaFormComponent implements OnInit {
 		this.selectedSocials = selectedSocialItems;
 	}
 
-	remove(id: any): void {
+	remove({ id }: { id: string }): void {
 		this.selectedSocials = this.selectedSocials.filter(item => item !== id);
 		this.formGroup.get(id)?.setValue('');
 		this.formGroup.get(id)?.markAsPristine();
