@@ -174,6 +174,8 @@ export class PermissionsService {
 					this.currentUserService.hasPermission(ADMIN_ROLES.CANDIDATE_SEARCH_BLACKLIST)) &&
 				additionalData?.applicationData?.jobseeker?.blacklisted
 			);
+		} else if (action === APPLICANT_ACTIONS_KEYS.VIEW_SORTING_CRITIRIAS) {
+			return !!additionalData?.applicationData?.scoring_criteria;
 		} else {
 			if (this.actionsListForRecruiter.indexOf(action) > -1) {
 				return (
