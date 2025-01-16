@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
+import { ChangeDetectorRef, Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
@@ -93,7 +93,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 
 	constructor(private inputsGenerator: InputsGeneratorService, private ref: ChangeDetectorRef) {}
 
-	ngOnChanges(): void {
+	ngOnChanges(changes: SimpleChanges): void {
 		if (this.inputData) {
 			if (this.translationsPrefix) {
 				this.inputData.config = {
@@ -125,6 +125,13 @@ export class DynamicInputPainterComponent implements OnChanges {
 				this.inputData.dropdown_values_key === DROPDOWN_VALUES.UNIVERSITIES;
 			this.generateInputSchema();
 		}
+		if (this.inputData?.config?.resetOnDisable && changes?.disabled?.currentValue) {
+			this.resetFormControl();
+		}
+	}
+
+	resetFormControl(): void {
+		this.formGroup?.controls?.[(this.inputData as DynamicInput).key]?.reset();
 	}
 
 	generateInputSchema(): void {

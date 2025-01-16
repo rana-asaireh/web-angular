@@ -5,7 +5,6 @@ import { FinalApprovers } from '@shared/models/job-post.model';
 import { OrgStructure } from '@shared/models/org-structure';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { OrgStructureService } from '../../service/org-structure.service';
-
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({

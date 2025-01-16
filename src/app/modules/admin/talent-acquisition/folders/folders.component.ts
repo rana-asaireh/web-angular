@@ -16,6 +16,7 @@ import { PaginationService } from '@shared/components/hyr-ui/components/paginati
 import { FolderModalComponent } from '../candidate-search/folder-modal/folder-modal.component';
 import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
 import { JOB_POST_GENERAL } from '@shared/constants/general';
+import { FoldersService } from './folders.service';
 
 @Component({
 	selector: 'hyr-folders',
@@ -55,6 +56,7 @@ export class FoldersComponent implements OnInit {
 		private route: ActivatedRoute,
 		private router: Router,
 		public paginationService: PaginationService,
+		private foldersService: FoldersService,
 	) {}
 
 	ngOnInit(): void {
@@ -73,7 +75,7 @@ export class FoldersComponent implements OnInit {
 	}
 
 	initRoles(): void {
-		this.canCreate = this.currentUserService.hasPermission(ADMIN_ROLES.FOLDERS_CREATE);
+		this.canCreate = this.foldersService.canCreateFolder();
 		this.canUpdate = this.currentUserService.hasPermission(ADMIN_ROLES.FOLDERS_UPDATE);
 		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.FOLDERS_DELETE);
 	}

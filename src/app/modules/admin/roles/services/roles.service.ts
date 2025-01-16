@@ -4,12 +4,20 @@ import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { apiPaths } from '@shared/api-paths';
 import { FilterOptions, Role } from '@shared/models/user.model';
+import { properCase } from '@shared/utilities/string';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { TranslateService } from '@ngx-translate/core';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class RolesService {
-	constructor(private http: HttpClient) {}
+	constructor(
+		private http: HttpClient,
+		public currentUserService: CurrentUserService,
+		private translateService: TranslateService,
+	) {}
+
 	get(options: FilterOptions): Observable<any> {
 		const id = options?.id;
 		delete options.id;
@@ -41,5 +49,19 @@ export class RolesService {
 				});
 			}),
 		);
+	}
+
+	getRoleNameByLanguage({ roles }: { roles: Role[] }): string {
+		if (!roles?.length) {
+			return '';
+		}
+		const currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
+		const translatedComma = this.translateService.instant('others.comma_v4');
+		return roles
+			.filter(({ hidden }) => !hidden)
+			.map(({ name, translations }) => {
+				return properCase(translations?.[currentLanguage]?.name || name);
+			})
+			.join(translatedComma);
 	}
 }

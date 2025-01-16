@@ -119,6 +119,9 @@ export class ExportableTableComponent implements OnChanges {
 			this.excludeList = [];
 		} else if (this.excludeList) {
 			const selected: ExportableField[] = this.excludeList.filter(field => field.select) || [];
+			if (!selected.length) {
+				return;
+			}
 			const notSelected: ExportableField[] = this.excludeList.filter(field => !field.select) || [];
 			this.includedList.push(...selected);
 			this.excludeList = notSelected;
@@ -132,6 +135,9 @@ export class ExportableTableComponent implements OnChanges {
 			this.includedList = [];
 		} else if (this.includedList) {
 			const selected: ExportableField[] = this.includedList.filter(field => field.select) || [];
+			if (!selected.length) {
+				return;
+			}
 			const notSelected: ExportableField[] = this.includedList.filter(field => !field.select) || [];
 			this.includedList = notSelected;
 			this.excludeList.push(...selected);

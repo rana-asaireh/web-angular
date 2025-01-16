@@ -6,8 +6,9 @@ import { HttpClient } from '@angular/common/http';
 import { User } from '@shared/models/user.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
-import { ModalComponent } from '@shared/components/modal/modal.component';
+import { MODAL_TYPES, ModalComponent } from '@shared/components/modal/modal.component';
 import { TranslateService } from '@ngx-translate/core';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 
 @Injectable({
 	providedIn: 'root',
@@ -31,7 +32,7 @@ export class JobSeekerSettingsService {
 			}),
 		);
 	}
-	withdrawConsent(body: { undo: boolean }): Observable<User> {
+	withdrawConsent(body: { undo: boolean; password: string }): Observable<User> {
 		return this.http.put<User>(apiPaths.auth.withdrawConsent, body).pipe(
 			map((data: User) => {
 				const userData = this.currentUserService.getUserData();
@@ -42,8 +43,10 @@ export class JobSeekerSettingsService {
 		);
 	}
 
-	deleteAccount(): Observable<{}> {
-		return this.http.delete(apiPaths.auth.deleteAccount);
+	deleteAccount({ password }: { password: string }): Observable<{}> {
+		return this.http.delete(apiPaths.auth.deleteAccount, {
+			body: { password },
+		});
 	}
 
 	openSubmitModal({ header, body, hint }: { header: string; body: string; hint?: string }): NgbModalRef {
@@ -59,6 +62,24 @@ export class JobSeekerSettingsService {
 		modalReference.componentInstance.confirmationType = 'submit';
 		modalReference.componentInstance.submitLabel = 'others.yes';
 		modalReference.componentInstance.closeLabel = 'others.no';
+		modalReference.componentInstance.type = MODAL_TYPES.FORM;
+		modalReference.componentInstance.closeModalOnSubmit = false;
+		this.generateModalInputs({ modalReference });
 		return modalReference;
+	}
+
+	generateModalInputs({ modalReference }: { modalReference: NgbModalRef }): void {
+		modalReference.componentInstance.inputs = [
+			{
+				key: 'password',
+				placeholder: '',
+				label: 'job_seeker.enter_your_password_to_confirm',
+				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+				validations: {
+					exists: true,
+					isPassword: true,
+				},
+			},
+		];
 	}
 }

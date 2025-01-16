@@ -494,6 +494,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 			validation: {
 				required: true,
 				pattern: URL_REGEX,
+				max: 500,
 			},
 			config: {
 				isDisabled: !this.editableMode,

@@ -110,10 +110,7 @@ export class LoginComponent implements OnInit, OnDestroy {
 			}
 		});
 		const confirmationToken = this.activatedRoute.snapshot.paramMap.get('confirmation-token');
-		this.returnUrl =
-			this.activatedRoute.snapshot.queryParams.returnUrl ||
-			this.authService.getRedirectUrlAfterRegistration() ||
-			'';
+		this.returnUrl = this.activatedRoute.snapshot.queryParams.returnUrl || '';
 		if (confirmationToken) {
 			this.authService.confirmAccount(confirmationToken).subscribe(
 				(result: { confirmed: boolean }) => {

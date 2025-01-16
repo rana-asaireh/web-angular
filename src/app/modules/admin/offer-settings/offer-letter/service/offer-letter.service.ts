@@ -103,6 +103,9 @@ export class OfferLetterService {
 			'${Initial_Signature}',
 			'${Approver[0-9]+_Signature}',
 			'${Final_Approver_Name}',
+			'${Offer_Date_Shared}',
+			'${Offer_Date_Approved}',
+			'${Approver_Details}',
 		].reduce(
 			(content, varibale) => replaceAllTemplateVariablesOccurrences(content, varibale, ''),
 			offerLetterContent,

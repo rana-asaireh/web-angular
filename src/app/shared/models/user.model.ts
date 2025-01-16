@@ -105,6 +105,7 @@ export interface Role {
 	key?: string;
 	translations: Translation;
 	is_super?: boolean;
+	hidden: boolean;
 }
 
 export interface FilterOptions {
