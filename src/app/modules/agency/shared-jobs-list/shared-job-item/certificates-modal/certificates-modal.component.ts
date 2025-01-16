@@ -5,8 +5,9 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { Certificate } from '@shared/models/certificate.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
-import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
+import { fromNgbDateToDate, generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { ProfileSchemaService } from '@v2/profile-v2/schemas/profile-schema.service';
+import spacetime from 'spacetime';
 
 @Component({
 	selector: 'hyr-certificates-modal',
@@ -71,7 +72,10 @@ export class CertificatesModalComponent implements OnInit {
 			if (endDateSchemaIndex && this.certificateSchemaFields?.[endDateSchemaIndex]) {
 				this.certificateSchemaFields[endDateSchemaIndex].validations = {
 					...this.certificateSchemaFields[endDateSchemaIndex].validations,
-					min: event.dateValue,
+					min: generateDateObject(
+						spacetime(fromNgbDateToDate(event.dateValue)).add(1, 'day').toNativeDate(),
+						true,
+					),
 				};
 				this.certificateSchemaFields[endDateSchemaIndex].answer = endDateValue;
 				this.certificateSchemaFields[endDateSchemaIndex] = {

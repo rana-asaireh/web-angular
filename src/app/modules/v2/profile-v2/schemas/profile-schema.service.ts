@@ -25,6 +25,7 @@ export class ProfileSchemaService {
 	) {}
 
 	schema: Schema[] = [];
+	today = new Date();
 
 	getProfileSchema(
 		data: { isHiringProcessProfile: boolean; profileData?: Profile } = { isHiringProcessProfile: false },
@@ -933,6 +934,7 @@ export class ProfileSchemaService {
 								type: 'date',
 								validations: {
 									exists: true,
+									max: generateDateObject(this.today),
 								},
 							},
 							{
