@@ -64,6 +64,7 @@ export class SocialMediaFormComponent implements OnInit {
 		},
 		config: {
 			hideTopLabel: true,
+			removeControllerOnDestroy: true,
 		},
 	});
 
@@ -79,6 +80,7 @@ export class SocialMediaFormComponent implements OnInit {
 		},
 		config: {
 			hideTopLabel: true,
+			removeControllerOnDestroy: true,
 		},
 	});
 
@@ -94,6 +96,7 @@ export class SocialMediaFormComponent implements OnInit {
 		},
 		config: {
 			hideTopLabel: true,
+			removeControllerOnDestroy: true,
 		},
 	});
 	skype: InputBase<string> = new TextBox({
@@ -108,6 +111,7 @@ export class SocialMediaFormComponent implements OnInit {
 		},
 		config: {
 			hideTopLabel: true,
+			removeControllerOnDestroy: true,
 		},
 	});
 	selectedSocials: string[] = [];
@@ -146,26 +150,29 @@ export class SocialMediaFormComponent implements OnInit {
 		this.fillFormControlValues();
 	}
 
-	changed(selectedSocialItems: string[]): void {
-		if (!selectedSocialItems) {
-			return;
-		}
+	changed({ selectedSocialItems }: { selectedSocialItems: string[] }): void {
 		this.selectedSocials = selectedSocialItems;
 	}
 
 	remove({ id }: { id: string }): void {
 		this.selectedSocials = this.selectedSocials.filter(item => item !== id);
-		this.formGroup.get(id)?.setValue('');
-		this.formGroup.get(id)?.markAsPristine();
+		this.removeSocialMediaControl({ key: id });
 		this.formGroup.controls?.social_media?.patchValue(this.selectedSocials);
 	}
 
 	clearAllSocialInputs(): void {
 		this.selectedSocials = [];
-		this.formGroup.controls?.social_media?.patchValue([]);
+		this.removeAllSocialMediaControls();
+	}
+
+	removeAllSocialMediaControls(): void {
 		this.allSocialMedia.forEach(social => {
-			this.formGroup.get(social.key)?.setValue('');
+			this.removeSocialMediaControl({ key: social.key });
 		});
+	}
+
+	removeSocialMediaControl({ key }: { key: string }): void {
+		this.formGroup.removeControl(key);
 	}
 
 	fillFormControlValues(): void {

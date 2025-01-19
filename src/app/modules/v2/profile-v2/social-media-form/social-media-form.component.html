@@ -1,12 +1,10 @@
 <div class="row">
 	<hyr-form-input
-		*ngIf="socialMedia"
-		class="col-lg-6 mb-2"
+		class="col-12 mb-2"
 		[form]="formGroup"
 		[input]="socialMedia"
 		(dropdownCleared)="clearAllSocialInputs()"
-		(dropdownRemove)="remove($event.id.value)"
-		(dropdownChanged)="changed($event.id)"
+		(dropdownChanged)="changed({ selectedSocialItems: $event.id })"
 	></hyr-form-input>
 	<div class="col-12 mt-3">
 		<div class="d-flex flex-wrap mx-n3 row-gap-2">
