@@ -202,6 +202,7 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 			});
 		} else if (submit) {
 			this.form.markAllAsTouched();
+			this.scrollToRequiredField();
 			if (this.form.valid) {
 				const modalReference = this.modalService.open(ModalComponent);
 				modalReference.componentInstance.header = this.translateService.instant(
@@ -257,5 +258,12 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 
 	totalScoreEvent(totalScore: number): void {
 		this.score = totalScore;
+	}
+    
+	scrollToRequiredField(): void {
+		const requiredField = document.getElementById('evaluation-form')?.querySelector('.invalid-feedback');
+		if (requiredField) {
+			requiredField.scrollIntoView({ block: 'center', behavior: 'smooth' });
+		}
 	}
 }
