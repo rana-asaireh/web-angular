@@ -31,6 +31,7 @@ import { SalaryScaleService } from '../../offer-settings/salary-scale/service/sa
 import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
 import { DndDropEvent } from 'ngx-drag-drop';
 import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
+import { objectDeepCopy } from '@shared/utilities/object';
 
 @Component({
 	selector: 'hyr-stage-form',
@@ -763,7 +764,7 @@ export class StageFormComponent implements OnInit {
 
 	editCheckListItem(category: ActionCategory, checkListToEdit: CheckListItem, index: number): void {
 		const modalReference = this.modalService.open(StageChecklistItemFormComponent, { size: 'xl', centered: true });
-		modalReference.componentInstance.itemObject = { ...checkListToEdit };
+		modalReference.componentInstance.itemObject = objectDeepCopy(checkListToEdit);
 		modalReference.componentInstance.editMode = true;
 		modalReference.componentInstance.salaryScaleLevels = this.salaryScaleLevels;
 		modalReference.result.then(
