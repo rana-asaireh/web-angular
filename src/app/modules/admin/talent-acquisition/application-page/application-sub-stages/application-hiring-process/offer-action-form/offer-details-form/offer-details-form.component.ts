@@ -870,6 +870,10 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	}
 
 	formatBenefitNumber(value: number, isNumberToWords: boolean, language?: string, defaultCurrency = false): string {
+		if (value === null || value === undefined) {
+			return '';
+		}
+
 		let fixedValue: number | string = parseFloat(String(value)).toFixed(this.numberOfDecimalDigits);
 
 		if (!isNumberToWords) {
@@ -1217,7 +1221,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			},
 			{
 				name: '${Last_Monthly_Salary}',
-				value: this.application?.jobseeker?.last_month_salary + ' ' + this.generatedCurrency,
+				value: this.formatBenefitNumber(this.application?.jobseeker?.last_month_salary, false),
 			},
 			{
 				name: '${Yearly_Salary}',
