@@ -396,7 +396,7 @@ export class JobActionsComponent implements OnInit {
 				this.currentUserService.isSuperAdmin() ||
 				this.currentUserService.isSiteEmployer() ||
 				this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.RECRUITER) ||
-				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_PUBLISH)
+				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE)
 			) {
 				this.router.navigate([`/admin/man-power-plan/edit-vacancy/${this.jobPost._id}`], {
 					queryParams: { publish: true },

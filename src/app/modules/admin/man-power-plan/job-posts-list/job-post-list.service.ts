@@ -158,6 +158,7 @@ export class JobPostListService {
 			confirmationLabel: 'man_power_plan.publish_job_post_confirmation',
 			icon: 'ri-newspaper-line',
 			isMainActionButton: true,
+			permission: [ADMIN_ROLES.JOB_POST_PUBLISH],
 		},
 		{
 			key: JOB_POST_ITEM_ACTIONS.COPY_JOB_POST,
