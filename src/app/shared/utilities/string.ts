@@ -125,6 +125,7 @@ export function removeSpaces(name: string): string {
 	return '';
 }
 
+// replace all string occurrences
 export function replaceAllTemplateVariablesOccurrences(
 	content: string,
 	stringToBeReplaced: string,
