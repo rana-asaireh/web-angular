@@ -4,6 +4,7 @@ import { AbstractControl, FormArray, FormBuilder, FormControl, FormGroup } from 
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { RolesService } from '../../services/roles.service';
+import { DASHBOARD_SECTION_NAME } from '@shared/constants/roles';
 
 @Component({
 	selector: 'hyr-permissions-list',
@@ -15,6 +16,9 @@ export class PermissionsListComponent implements OnInit {
 	@Input() categoriesList: any[] = [];
 	@Input() permissionsList: string[] = [];
 	@Input() isViewMode = false;
+	dashboardVisibilityPermissions: string[] = [];
+	dashboardVisibilityPermissionsFormGroup: FormGroup[] = [];
+	dashboardViewId = '';
 	checkBox = new Checkbox({
 		key: 'perm._id',
 		label: `settings.roles.${'perm.name'}`,
@@ -37,11 +41,11 @@ export class PermissionsListComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.rolesService.getPermissions().subscribe((result: any) => {
+			this.setupPermissionsInputs(result);
 			result.map((category: any, catIndex: number) => {
 				this.addCategory(this.newCategory(category.key));
 				this.setupGroups(category, catIndex);
 			});
-			this.setupPermissionsInputs(result);
 			this.setupCategoriesInputs(result);
 			this.patchPreSelectedPermissions();
 			if (this.isViewMode) {
@@ -62,29 +66,33 @@ export class PermissionsListComponent implements OnInit {
 			) {
 				this.addGroup(catIndex, this.newGroup(groupName));
 			}
-			this.addPermissionInGroup(
-				catIndex,
-				groupName,
-				this.newPermission(
-					permission._id,
-					this.inputsGenerator.generateFormControl(
-						new Checkbox({
-							key: permission._id,
-							label: `settings.roles.${permission.name}`,
-							value: false,
-							config: {
-								hideTopLabel: true,
-								isCard: true,
-							},
-						}),
-					),
+			const formGroup = this.newPermission(
+				permission._id,
+				this.inputsGenerator.generateFormControl(
+					new Checkbox({
+						key: permission._id,
+						label: `settings.roles.${permission.name}`,
+						value: false,
+						config: {
+							hideTopLabel: true,
+							isCard: true,
+						},
+					}),
 				),
 			);
+			//To add dasboard section form groups
+			if (permission.name.includes(DASHBOARD_SECTION_NAME)) {
+				this.dashboardVisibilityPermissionsFormGroup.push(formGroup);
+			}
+			this.addPermissionInGroup(catIndex, groupName, formGroup);
 		});
 	}
 
 	// setup permissions inputs
 	setupPermissionsInputs(result: any): void {
+		this.dashboardViewId = this.rolesService.getDasboardVisibilityPermissionsIdsWithDashboardView({
+			permissionCategories: result,
+		});
 		result.forEach((item: any) => {
 			item?.permissions?.forEach((perm: any) => {
 				this.permissionsControls[perm._id] = new Checkbox({
@@ -100,6 +108,7 @@ export class PermissionsListComponent implements OnInit {
 			});
 		});
 	}
+
 	// setup categories checkboxes
 	setupCategoriesInputs(result: any): void {
 		this.categoriesList = result?.map((item: any) => {
@@ -129,6 +138,12 @@ export class PermissionsListComponent implements OnInit {
 				});
 			});
 		});
+		// change dashboard sections values to true if dashboard view is checked
+		if (this.permissionsList.includes(this.dashboardViewId)) {
+			this.rolesService.patchDashboardSectionValues({
+				dashboardSectionsformGroups: this.dashboardVisibilityPermissionsFormGroup,
+			});
+		}
 	}
 
 	categories(): FormArray {
@@ -192,13 +207,13 @@ export class PermissionsListComponent implements OnInit {
 		) as FormGroup;
 	}
 
-	checkboxUpdated(formControl: AbstractControl): void {
-		const targetFormControl = formControl.get('checked');
-		const hasChecked = (formControl.get('groups') as FormArray)?.controls?.some((group: AbstractControl) => {
-			return (group?.get('permissions') as FormArray)?.controls?.some(
-				(permission: AbstractControl) => permission.get('checked')?.value,
-			);
-		});
-		targetFormControl?.patchValue(hasChecked);
+	checkboxUpdated({ formControl, permissionId }: { formControl: AbstractControl; permissionId: string }): void {
+		const targetFormControlValue = formControl.get('checked')?.value;
+		if (permissionId === this.dashboardViewId) {
+			this.rolesService.enableOrDisableDashboardVisibilitySections({
+				isDashboardViewChecked: targetFormControlValue,
+				formGroup: this.dashboardVisibilityPermissionsFormGroup,
+			});
+		}
 	}
 }

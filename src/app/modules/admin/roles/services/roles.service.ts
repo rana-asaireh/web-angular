@@ -3,10 +3,12 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { apiPaths } from '@shared/api-paths';
-import { FilterOptions, Role } from '@shared/models/user.model';
+import { FilterOptions, PermissionCategory, Role } from '@shared/models/user.model';
 import { properCase } from '@shared/utilities/string';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { TranslateService } from '@ngx-translate/core';
+import { ADMIN_ROLES, DASHBOARD_CATEGORY_KEY } from '@shared/constants/roles';
+import { FormGroup } from '@angular/forms';
 
 @Injectable({
 	providedIn: 'root',
@@ -63,5 +65,40 @@ export class RolesService {
 				return properCase(translations?.[currentLanguage]?.name || name);
 			})
 			.join(translatedComma);
+	}
+
+	getDasboardVisibilityPermissionsIdsWithDashboardView({
+		permissionCategories,
+	}: {
+		permissionCategories: PermissionCategory[];
+	}): string {
+		//Find Dashboard section
+		const dashboardSection = permissionCategories.find(category => category.key === DASHBOARD_CATEGORY_KEY);
+		//Get Dashboard View Id
+		const dashboardViewId =
+			dashboardSection?.permissions.find(permission => permission.name === ADMIN_ROLES.DASHBOARD_VIEW)?._id || '';
+		return dashboardViewId;
+	}
+
+	enableOrDisableDashboardVisibilitySections({
+		formGroup,
+		isDashboardViewChecked,
+	}: {
+		formGroup: FormGroup[];
+		isDashboardViewChecked: boolean;
+	}): void {
+		formGroup.forEach(form => {
+			const checkedFormControl = form?.get('checked');
+			isDashboardViewChecked ? checkedFormControl?.disable() : checkedFormControl?.enable();
+			checkedFormControl?.patchValue(isDashboardViewChecked);
+		});
+	}
+
+	patchDashboardSectionValues({ dashboardSectionsformGroups }: { dashboardSectionsformGroups: FormGroup[] }): void {
+		dashboardSectionsformGroups.forEach(formGroup => {
+			const checkedFormControl = formGroup?.get('checked');
+			checkedFormControl?.disable();
+			checkedFormControl?.patchValue(true);
+		});
 	}
 }

@@ -1,5 +1,8 @@
 import { EXPORTABLE_FIELD_TYPE } from './general';
 
+export const DASHBOARD_CATEGORY_KEY = 'Dashboard';
+export const DASHBOARD_SECTION_NAME = 'dashboardItems';
+
 export const ADMIN_ROLES = {
 	JOB_EXTRA_FIELDS_LIST: 'job-extra-fields_list',
 	JOB_EXTRA_FIELDS_CREATE: 'job-extra-fields_create',
