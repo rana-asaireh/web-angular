@@ -49,7 +49,7 @@ import { DynamicInput, Option, SearchEvent, SelectedDate, SelectedDates } from '
 import { FIXED_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Stage } from '@shared/models/stages.model';
-import { SVG_PATH, TIME_ZONES, URL_REGEX } from '@shared/constants/general';
+import { NUMBER_ROUND_1_DIGITS, SVG_PATH, URL_REGEX } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import {
 	INTERVIEW_CHANNEL,
@@ -134,18 +134,15 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 	});
 	fromNgbDateToDate = fromNgbDateToDate;
 	expandedDates: string[] = [];
-	selectedInterview: InterviewGETModel | null = null;
-	interviewsModalReference: any;
 	minDate!: { year: number; month: number; day: number };
 	formPrepared = false;
 	meetingLinkType!: Radio;
 	locationDropdown!: Dropdown;
 	locationList!: LocationList;
 	timezones: Timezone[] = [];
-	TIME_ZONES = TIME_ZONES;
 	localizedDatePipe: LocalizedDatePipe;
 	websiteSettings!: WebsiteSettings;
-	MEETING_LINK_SOURCE = MEETING_LINK_SOURCE;
+	NUMBER_ROUND_1_DIGITS = NUMBER_ROUND_1_DIGITS;
 	selectedInterviewees = 0;
 	microsoftSettingsEnabled = false;
 	meetingLinkSource: DynamicInput = {
