@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Admin } from '@shared/models/admin.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { ActionCategory, CheckListItem, Stage } from '@shared/models/stages.model';
+import { ActionCategory, CheckListItem, InchargeLevels, Stage } from '@shared/models/stages.model';
 import { Router } from '@angular/router';
 import { CurrentStage } from '@shared/models/process-logs.model';
 import { ADMIN_ROLES, APPLICANT_ACTIONS_KEYS, FIXED_ROLES_KEYS } from '@shared/constants/roles';
@@ -44,9 +44,11 @@ export class PermissionsService {
 				if (category.check_list) {
 					return category.check_list?.some((checkListItem: CheckListItem) => {
 						return (
-							checkListItem.incharge?.some((inCharge: string) => {
-								return inCharge === USER_TYPES.AGENCY;
+							checkListItem.incharge_levels?.some((inCharge: InchargeLevels) => {
+								return inCharge.incharge.includes(USER_TYPES.AGENCY);
 							}) ||
+							checkListItem.level1_incharge?.includes(USER_TYPES.AGENCY) ||
+							checkListItem.level2_incharge?.includes(USER_TYPES.AGENCY) ||
 							checkListItem?.current_approver?.approvers?.some((approver: string) => {
 								return approver === USER_TYPES.AGENCY;
 							})
@@ -172,6 +174,8 @@ export class PermissionsService {
 					this.currentUserService.hasPermission(ADMIN_ROLES.CANDIDATE_SEARCH_BLACKLIST)) &&
 				additionalData?.applicationData?.jobseeker?.blacklisted
 			);
+		} else if (action === APPLICANT_ACTIONS_KEYS.VIEW_SORTING_CRITIRIAS) {
+			return !!additionalData?.applicationData?.scoring_criteria?.length;
 		} else {
 			if (this.actionsListForRecruiter.indexOf(action) > -1) {
 				return (

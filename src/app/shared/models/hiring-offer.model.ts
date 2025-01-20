@@ -81,6 +81,8 @@ export interface HiringOfferModel {
 	routing_doc_file?: string;
 	approvers_updated?: boolean;
 	stage?: string;
+	expired: boolean;
+	expiry_date?: Date;
 }
 export interface HireOfferModel extends Omit<HiringOfferModel, 'approvers'> {
 	approvers: Approvers[];

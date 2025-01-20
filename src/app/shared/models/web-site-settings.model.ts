@@ -167,6 +167,7 @@ export interface WebsiteSettings {
 	job_vacancy_approver_cycle_enabled: boolean;
 	automatic_parsing_cv_enabled: boolean;
 	[ENABLE_SHARE_WTIH_CLIENT_KEY]: boolean;
+	enable_offer_expiration_date: boolean;
 }
 
 export type WebsiteSettingsTranslationsFields = {
@@ -185,6 +186,7 @@ export interface WebsiteSettingsDefaultValues {
 	job_post_visa_status?: DropdownListItem;
 	interview_time_zone?: DropdownListItem;
 	job_post_minimum_education?: DropdownListItem;
+	job_post_job_type?: DropdownListItem;
 }
 
 export interface LogoTheme {

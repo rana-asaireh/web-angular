@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
@@ -27,6 +27,9 @@ export class ModalComponent implements OnInit {
 	@Input() confirmationType: ModalType = 'danger';
 	@Input() isSubmitButtonShown = true;
 	@Input() isLoading = false;
+	@Input() closeModalOnSubmit = true;
+	@Output() formSubmitted = new EventEmitter();
+	@Output() closeModalClicked = new EventEmitter();
 
 	formGroup: FormGroup = new FormGroup({});
 	modalTypes = MODAL_TYPES;
@@ -47,7 +50,15 @@ export class ModalComponent implements OnInit {
 	submitForm(): void {
 		this.formGroup.markAllAsTouched();
 		if (this.formGroup.valid) {
-			this.modal.close(this.formGroup.value);
+			const formGroupValue = this.formGroup.value;
+			this.formSubmitted.emit(formGroupValue);
+			if (this.closeModalOnSubmit) {
+				this.modal.close(formGroupValue);
+			}
 		}
+	}
+
+	closeButtonClicked(): void {
+		this.closeModalClicked.emit();
 	}
 }

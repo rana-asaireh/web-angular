@@ -31,3 +31,11 @@ export interface ChecklistResponse {
 	hospital?: string;
 	fixed_document?: string;
 }
+
+export interface InchargeFormModel {
+	uploadFromOfficer: boolean;
+	uploadFromCandidate: boolean;
+	uploadFromAgency: boolean;
+	uploadFromHiringManager: boolean;
+	uploadFromRecruiter: boolean;
+}

@@ -142,7 +142,7 @@ export class DynamicDocumentService {
 						});
 
 						let educationInformationTable = '<table><tbody>';
-						education_information.forEach(educationLevel => {
+						education_information?.forEach(educationLevel => {
 							educationInformationTable += `<tr><td>${
 								educationLevel.educational_qualification?.job_seeker || ''
 							}</td><td>${educationLevel.field_of_study?.job_seeker || ''}</td></tr>`;
@@ -150,7 +150,7 @@ export class DynamicDocumentService {
 						educationInformationTable += '</tbody></table>';
 
 						let workExperiencesTable = '<table><tbody>';
-						work_experiences.forEach(workExperience => {
+						work_experiences?.forEach(workExperience => {
 							workExperiencesTable += `<tr><td>${workExperience.company}</td><td>${workExperience.job}</td></tr>`;
 						});
 						workExperiencesTable += '</tbody></table>';

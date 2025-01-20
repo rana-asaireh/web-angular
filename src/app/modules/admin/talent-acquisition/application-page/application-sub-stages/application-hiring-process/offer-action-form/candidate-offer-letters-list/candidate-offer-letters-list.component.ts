@@ -155,8 +155,9 @@ export class CandidateOfferLettersListComponent implements OnInit, OnChanges {
 					approversUpdated: this.activeOffer.approvers_updated,
 					isApproversFirst,
 					updatedApproversThroughShareWithCandidateModal:
-						!isApproversFirst && data.length && data[0].approver,
+						!isApproversFirst && data?.levels?.length && data.levels[0].approver,
 					isSiteSignature,
+					expiry_date: data.expiry_date,
 				});
 			})
 			.catch(() => {})
@@ -172,6 +173,7 @@ export class CandidateOfferLettersListComponent implements OnInit, OnChanges {
 			!this.activeOffer ||
 			this.activeOffer.approved_by_approvers === 0 ||
 			this.activeOffer.approved_by_jobseeker.approved === 0 ||
+			this.activeOffer.expired ||
 			(this.activeOffer.shared_with_approvers &&
 				!this.activeOffer.shared_with_candidate &&
 				this.activeOffer.approved_by_approvers === 1 &&
