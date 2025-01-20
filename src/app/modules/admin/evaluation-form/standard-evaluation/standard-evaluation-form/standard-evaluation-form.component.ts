@@ -22,11 +22,7 @@ import {
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 import { EvaluationFormThemeService } from '../../evaluation-form-theme/evaluation-form-theme.service';
 import { ThemeVariables } from '@shared/models/evaluation-form-theme.model';
-import {
-	EVALUATION_FORM_QUESTION_TYPES,
-	NUMBER_ROUND_1_DIGITS,
-	NUMBER_ROUND_2_DIGITS,
-} from '@shared/constants/general';
+import { EVALUATION_FORM_QUESTION_TYPES, NUMBER_ROUND_2_DIGITS } from '@shared/constants/general';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { EvaluationFormService } from '../../evaluation-form.service';
 
@@ -58,7 +54,6 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit, O
 	@Input() logo: any;
 	@Output() submitEvaluationFormEvent = new EventEmitter();
 	@Output() totalScoreEvent = new EventEmitter();
-	NUMBER_ROUND_1_DIGITS = NUMBER_ROUND_1_DIGITS;
 	modalSchema: ModalWrapper = { title: 'talent_acquisition.view_evaluation', isSubmitButtonShown: false };
 	categoryFormGroups: FormGroup[] = [];
 	generalComments: InputBase<string> = new TextArea({
