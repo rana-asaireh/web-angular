@@ -696,11 +696,11 @@ export class InterviewItemComponent implements OnInit {
 
 	getAcceptRejectConditions(): boolean {
 		return !!(
-			(this.isSuperAdmin || this.currentApprover) &&
+			(this.isSuperAdmin ||
+				(this.currentApprover && this.currentApprover?.status === EVALUATION_APPROVAL_STATUS.PENDING)) &&
 			this.allSubmitted &&
 			this.interview.shared_with_approvers &&
-			this.canApprove &&
-			(this.isSuperAdmin || this.currentApprover?.status === EVALUATION_APPROVAL_STATUS.PENDING)
+			this.canApprove
 		);
 	}
 }
