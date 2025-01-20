@@ -10,6 +10,7 @@
         "bulk_shortlist" : "Bulk Shortlist",
         "other_item":"Other Item",
         "approve_date" : "Approve Date",
+        "expired_date" : "Expired Date",
         "reject_date" : "Reject Date",
         "offer_invitation_history" : "Offer Invitation History",
         "invitation_accepted" : "Invitation Accepted",
@@ -418,6 +419,7 @@
         "offer_letter_stage": "{{stageName}} Letter",
         "name_of_issuer": "Name of Issuer",
         "pending": "Pending",
+        "expired": "Expired",
         "view_offer_letter": "View Offer Letter",
         "send_again": "Send Again",
         "on_boarding": "On Boarding",
@@ -749,6 +751,7 @@
         "approver_status":"Approver  Status",
         "uploaded_by":"Uploaded By",
         "offer_accepted_by_candidate_on":"Offer Accepted by Applicant on",
+        "offer_expired_on":"Offer Expired on",
         "pending_candidate_acceptance":"Pending Candidate Acceptance",
         "offer_rejected_by_candidate_on":"Offer Rejected by Applicant on",
         "levels":"Levels",
@@ -830,6 +833,7 @@
         "stage_name_has_been_accepted_reason":"The {{stageName}} has been accepted, reason: {{reason}}",
         "suggested_dates_request_message":"The interviewer requested for suggested dates successfully",
         "refill_reason":"Refill Reason",
-        "additional_information": "Additional Information"
+        "additional_information": "Additional Information",
+        "offer_expiration_date": "Offer Expiration Date"
     }
 }

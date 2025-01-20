@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { FormArray, FormGroup } from '@angular/forms';
+import { FormArray, FormGroup, FormControl } from '@angular/forms';
 import { Counter } from '@shared/components/form-inputs/components/counter/counter';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
@@ -13,6 +13,10 @@ import { ADMIN_ROLES } from '@shared/constants/roles';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { Admin } from '@shared/models/admin.model';
+import { yearMonthDay } from '@shared/utilities/dates';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { APPROVAL_STATUS } from '@shared/constants/general';
+import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 
 @Component({
 	selector: 'hyr-share-offer-modal',
@@ -42,6 +46,7 @@ export class ShareOfferModalComponent implements OnInit {
 		},
 		config: {
 			isDisabled: true,
+			removeControllerOnDestroy: true,
 		},
 	});
 	approvers: DynamicInput = {
@@ -58,8 +63,13 @@ export class ShareOfferModalComponent implements OnInit {
 		},
 		options: [],
 	};
+
+	offerExpirationDateInput!: DynamicInput;
+	isOfferExpirationDateRequired = false;
 	approversSchemas: DynamicInput[] = [];
 	loading = false;
+	offerExpirationDate?: string;
+	shouldDisplayOfferExpirationDate = false;
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -67,11 +77,17 @@ export class ShareOfferModalComponent implements OnInit {
 		private usersService: UsersService,
 		private activeModal: NgbActiveModal,
 		private currentUserService: CurrentUserService,
+		private websiteSettingsService: WebsiteSettingsService,
+		private talentAcquisitionService: TalentAcquisitionService,
 	) {}
 
 	ngOnInit(): void {
 		this.canUpdateApprovers = this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_UPDATE_APPROVERS);
-		this.loadUsers('', -1, true);
+		if (this.canUpdateApprovers && !this.approversUpdated) {
+			this.loadUsers('', -1, true);
+		} else {
+			this.shouldDisplayExpirationDateSection();
+		}
 		this.approversListClone = JSON.parse(
 			JSON.stringify(
 				this.approversList.map(approvers => {
@@ -84,10 +100,21 @@ export class ShareOfferModalComponent implements OnInit {
 			this.inputsGenerator.generateFormControl(this.approversLevelsCounter),
 		);
 		this.generateModalSchema();
+		this.loadWebsiteSettings();
+		this.checkIfOfferExpirationRequired();
+	}
+
+	loadWebsiteSettings(): void {
+		const websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		this.isOfferExpirationDateRequired = websiteSettings?.enable_offer_expiration_date;
 	}
 
 	get levels(): FormArray {
 		return this.formGroup.get('levels') as FormArray;
+	}
+
+	get offerExpiration(): FormControl {
+		return this.formGroup.get('offer_expiration') as FormControl;
 	}
 
 	loadUsers(searchQuery: any = '', index: number = -1, isFirstTimeLoad = false): void {
@@ -99,6 +126,7 @@ export class ShareOfferModalComponent implements OnInit {
 			.subscribe((users: any) => {
 				this.users = users.docs;
 				this.initDropDownsOptions(index);
+				this.shouldDisplayExpirationDateSection();
 				this.loading = false;
 			}),
 			() => {
@@ -186,6 +214,7 @@ export class ShareOfferModalComponent implements OnInit {
 		this.approversListClone.push([]);
 		this.levels.push(new FormGroup({}));
 		this.formGroup.controls.approversLevelsCounter.patchValue(this.levels.length);
+		this.shouldDisplayExpirationDateSection();
 	}
 
 	removeLastLevel(): void {
@@ -193,6 +222,7 @@ export class ShareOfferModalComponent implements OnInit {
 		this.approversSchemas.splice(this.levels.length - 1, 1);
 		this.approversListClone.splice(this.levels.length - 1, 1);
 		this.levels.removeAt(this.levels.length - 1);
+		this.shouldDisplayExpirationDateSection();
 	}
 
 	closeModal(): void {
@@ -200,8 +230,12 @@ export class ShareOfferModalComponent implements OnInit {
 	}
 
 	submitForm(): void {
-		if (this.levels.valid) {
-			this.activeModal.close(this.formGroup.value.levels);
+		this.formGroup.markAllAsTouched();
+		if ((!this?.levels || this.levels?.valid) && (!this?.offerExpiration || this.offerExpiration?.valid)) {
+			this.activeModal.close({
+				levels: this.formGroup.value.levels,
+				expiry_date: this.offerExpirationDate,
+			});
 		}
 	}
 
@@ -224,5 +258,27 @@ export class ShareOfferModalComponent implements OnInit {
 				: 'others.share',
 			isHeaderWithBorder: true,
 		};
+	}
+
+	onDateChange(dateValue: { dateValue: string }): void {
+		this.offerExpirationDate = yearMonthDay(dateValue.dateValue);
+	}
+
+	get hasExpirationDateStyles(): boolean {
+		return this.canUpdateApprovers && this.levels?.controls?.length > 0;
+	}
+
+	checkIfOfferExpirationRequired(): void {
+		this.offerExpirationDateInput = this.talentAcquisitionService.generateOfferExpirationDateInput({
+			isOfferExpirationDateRequired: this.isOfferExpirationDateRequired,
+		});
+	}
+
+	shouldDisplayExpirationDateSection(): void {
+		const approversLevelsCounter = this.formGroup?.value?.levels?.length;
+		//check if the first approver from org structure has approved the offer.
+		const isFirstApproverApproved = this.approversList?.[0]?.approved === APPROVAL_STATUS.APPROVED;
+		this.shouldDisplayOfferExpirationDate =
+			!this.isApproversFirst && (isFirstApproverApproved || !approversLevelsCounter);
 	}
 }

@@ -1,6 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { InputBase } from '../../input-base';
 import { AbstractControl, FormGroup } from '@angular/forms';
+import { DynamicInputPainterService } from '@shared/components/input-builder/dynamic-input-painter/dynamic-input-painter.service';
 
 @Component({
 	selector: 'hyr-textarea',
@@ -11,8 +12,9 @@ export class TextareaComponent implements OnInit {
 	@Input() input: InputBase<string>;
 	@Input() form: FormGroup = new FormGroup({});
 	@Output() inputUpdated = new EventEmitter<any>();
+	@Output() inputBlur = new EventEmitter<any>();
 
-	constructor() {
+	constructor(private dynamicInputPainterService: DynamicInputPainterService) {
 		this.input = {
 			value: '',
 			controlType: '',
@@ -70,5 +72,10 @@ export class TextareaComponent implements OnInit {
 	}
 	get field(): AbstractControl | null {
 		return this.form.get(this.input.key);
+	}
+
+	onBlur(): void {
+		this.dynamicInputPainterService.trimValue({ form: this.form, inputKey: this.input.key });
+		this.inputBlur.emit({ input: this.input, control: this.form?.controls?.[this.input?.key] });
 	}
 }
