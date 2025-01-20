@@ -870,7 +870,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	}
 
 	formatBenefitNumber(value: number, isNumberToWords: boolean, language?: string, defaultCurrency = false): string {
-		if (value === null || value === undefined) {
+		if (!isNotNullable(value)) {
 			return '';
 		}
 
