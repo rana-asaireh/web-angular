@@ -36,6 +36,7 @@ export class InterviewListHistoryModalComponent implements OnInit {
 		this.modalSchema = {
 			title: this.isEvaluation ? 'talent_acquisition.evaluation' : 'talent_acquisition.interviews_history_list',
 			isSubmitButtonShown: false,
+			scrollable: true,
 		};
 	}
 

@@ -41,6 +41,7 @@ export class ChecklistWithUploadModalComponent implements OnInit {
 		this.modalSchema = {
 			title: this.currentStage?.translations?.[this.currentLanguage]?.name || this.currentStage?.name,
 			isSubmitButtonShown: false,
+			scrollable: true,
 		};
 	}
 	loadCategories() {

@@ -15,6 +15,7 @@ export class OfferBenefitsModalComponent {
 		title: 'settings.offer_settings.select_benefit',
 		isSubmitButtonShown: false,
 		isHeaderWithBorder: true,
+		scrollable: true,
 	};
 
 	constructor(public activeModal: NgbActiveModal) {}

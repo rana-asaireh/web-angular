@@ -157,15 +157,13 @@ hyr-user-settings-layout {
 html {
 	scroll-behavior: smooth;
 }
+
 .modal-lg,
 .modal-xl {
 	.modal-scrollable-container {
-		max-height: calc(100vh - 260px);
-		@media (max-width: $lg) {
-			max-height: calc(100vh - 304px);
-		}
-		@media (max-width: $sm) {
-			max-height: calc(100vh - 350px);
+		max-height: 65vh;
+		@media (max-width: $xxl) {
+			max-height: 60vh;
 		}
 	}
 }
