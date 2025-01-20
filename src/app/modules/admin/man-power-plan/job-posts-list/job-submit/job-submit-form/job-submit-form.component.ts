@@ -59,7 +59,7 @@ import { RegistrationForm } from '@shared/models/registration-form.model';
 import { LookupsService } from '@shared/services/lookups/lookups.service';
 import { TranslateFieldService } from '@shared/services/translations/translate-field.service';
 import { ADMIN_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
-import { ALL_OPTIONS_ID, JOB_SUGGESTION_ACTION } from '@shared/constants/general';
+import { ALL_OPTIONS_ID, JOB_SUGGESTION_ACTION, CONTRACT } from '@shared/constants/general';
 import {
 	DROPDOWN_VALUES,
 	DROPDOWN_VALUES_SECTION_TYPES,
@@ -1691,7 +1691,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		}
 		if (this.jobPost) {
 			const jobType = this.jobPost.extra_details?.job_type;
-			if (jobType?.job_seeker?.includes('Contract')) {
+			if (jobType?.job_seeker?.includes(CONTRACT)) {
 				this.contratJobTypeId = jobType._id;
 			} else {
 				this.contratJobTypeId = '';
@@ -2948,8 +2948,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				// To control hide and show the contract period field (shown just on contract job type selected)
 				const contractPeriodIndex = this.extraDetailsFields.findIndex(field => field.key === 'contractPeriod');
 				if (!isNotNullable(this.contratJobTypeId)) {
-					this.contratJobTypeId =
-						response.docs.find(type => type?.job_seeker_value?.includes('Contract'))?._id || '';
+					this.contratJobTypeId = this.jobPostSubmitService.getContractJobTypeId(response.docs);
 				}
 				if (isNotNullable(this.contratJobTypeId) && term === this.contratJobTypeId) {
 					this.extraDetailsFields[contractPeriodIndex].isHidden = false;

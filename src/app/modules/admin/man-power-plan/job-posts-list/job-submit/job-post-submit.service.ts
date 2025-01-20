@@ -24,9 +24,10 @@ import { REQUISITION_TYPES } from '@shared/constants/jobs';
 import { isNotNullable, objectWithoutNullableDataV2 } from '@shared/utilities/object';
 import { NominatedCandidate } from '@shared/models/nominated-candidate.model';
 import { SelectedInviewsData } from '@shared/models/inviews.model';
-import { ALL_OPTIONS_ID } from '@shared/constants/general';
+import { ALL_OPTIONS_ID, CONTRACT } from '@shared/constants/general';
 import { ExtraField } from '@shared/models/extra-field.model';
 import { FinalApprovers } from '@shared/models/offer-requisition.model';
+import { Item } from '@shared/models/dropdown-values.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -639,5 +640,9 @@ export class JobPostSubmitService {
 				return value ? orgStructureLevels[index] : '';
 			})
 			.filter(value => value) as string[];
+	}
+
+	getContractJobTypeId(docs: Item[]): string {
+		return docs.find(type => type?.job_seeker_value?.includes(CONTRACT))?._id || '';
 	}
 }
