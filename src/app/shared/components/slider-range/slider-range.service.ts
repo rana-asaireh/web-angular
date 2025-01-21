@@ -25,8 +25,11 @@ export class SliderRangeService {
 		}
 
 		const currentValue = inputElement.value;
-		const newValue = currentValue + key;
 
+		const { selectionStart, selectionEnd } = inputElement;
+
+		const newValue =
+			currentValue.slice(0, selectionStart || 0) + key + currentValue.slice(selectionEnd || currentValue.length);
 		// Prevent keypress if it exceeds min/max limits
 		const numericValue = parseFloat(newValue);
 		if (
