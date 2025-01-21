@@ -53,6 +53,8 @@ export class SideMenuComponent implements OnInit {
 				'candidate_refrence_id',
 				'hospital_name',
 				'hospital_location',
+				'Coordinator_Name',
+				'Coordinator_Phone',
 				'recruiter_name',
 				'application_link',
 				'check_list_link',

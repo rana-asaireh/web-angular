@@ -254,6 +254,18 @@ export class DynamicDocumentService {
 								value: hospital ? (hospital as any)?.translations[lang]?.job_post : '',
 							},
 							{
+								name: '${Hospital_Address}',
+								value: hospital?.address || '',
+							},
+							{
+								name: '${Coordinator_Name}',
+								value: hospital?.coordinator_name || '',
+							},
+							{
+								name: '${Coordinator_Phone}',
+								value: hospital.coordinator_phone_number || '',
+							},
+							{
 								name: '${Age}',
 								value: () => {
 									if (date_of_birth) {
