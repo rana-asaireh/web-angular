@@ -5,12 +5,13 @@ import { map } from 'rxjs/operators';
 import { HttpClient } from '@angular/common/http';
 import { OfferLetterContent } from '@shared/models/offer-letter';
 import { replaceAllTemplateVariablesOccurrences } from '@shared/utilities/string';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class OfferLetterService {
-	constructor(private http: HttpClient) {}
+	constructor(private http: HttpClient, private currentUserService: CurrentUserService) {}
 
 	/**
 	 * get offer letters list
@@ -110,5 +111,22 @@ export class OfferLetterService {
 			(content, varibale) => replaceAllTemplateVariablesOccurrences(content, varibale, ''),
 			offerLetterContent,
 		);
+	}
+
+	getOfferLetterRolePermissions({
+		offerType,
+		rolePermissions,
+	}: {
+		offerType: string;
+		rolePermissions: {
+			[key: string]: { canCreate: string; canUpdate: string; canDelete: string };
+		};
+	}): { canCreate: boolean; canUpdate: boolean; canDelete: boolean } {
+		const permissions = rolePermissions[offerType];
+		return {
+			canCreate: this.currentUserService.hasPermission(permissions.canCreate),
+			canUpdate: this.currentUserService.hasPermission(permissions.canUpdate),
+			canDelete: this.currentUserService.hasPermission(permissions.canDelete),
+		};
 	}
 }

@@ -3,7 +3,6 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { OfferLetterService } from '../offer-letter/service/offer-letter.service';
-import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { OfferLetters, OfferLettersType } from '@shared/models/offer-letter';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { FormGroup } from '@angular/forms';
@@ -39,10 +38,21 @@ export class OfferLettersListComponent implements OnInit {
 		[this.OFFER_LETTER_TYPES.ROUTING_DOCS]: this.routingDocService,
 	};
 	searchInputValue = '';
+	offerLetterTypeRolePermissions = {
+		[OFFER_LETTER_TYPES.ROUTING_DOCS]: {
+			canCreate: ADMIN_ROLES.ROUTING_DOC_CREATE,
+			canUpdate: ADMIN_ROLES.ROUTING_DOC_UPDATE,
+			canDelete: ADMIN_ROLES.ROUTING_DOC_DELETE,
+		},
+		[OFFER_LETTER_TYPES.OFFER_LETTER]: {
+			canCreate: ADMIN_ROLES.OFFER_LETTER_CREATE,
+			canUpdate: ADMIN_ROLES.OFFER_LETTER_UPDATE,
+			canDelete: ADMIN_ROLES.OFFER_LETTER_DELETE,
+		},
+	};
 
 	constructor(
 		private offerLetterService: OfferLetterService,
-		private currentUserService: CurrentUserService,
 		public modalService: NgbModal,
 		public translateService: TranslateService,
 		private toastService: ToastService,
@@ -67,10 +77,13 @@ export class OfferLettersListComponent implements OnInit {
 			// get offer list list
 			this.getAllList();
 		});
-
-		this.canCreate = this.currentUserService.hasPermission(ADMIN_ROLES.OFFER_LETTER_CREATE);
-		this.canUpdate = this.currentUserService.hasPermission(ADMIN_ROLES.OFFER_LETTER_UPDATE);
-		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.OFFER_LETTER_DELETE);
+		const { canCreate, canUpdate, canDelete } = this.offerLetterService.getOfferLetterRolePermissions({
+			offerType: this.offerType,
+			rolePermissions: this.offerLetterTypeRolePermissions,
+		});
+		this.canCreate = canCreate;
+		this.canUpdate = canUpdate;
+		this.canDelete = canDelete;
 	}
 
 	getAllList(): void {
