@@ -258,13 +258,7 @@ export class InterviewItemComponent implements OnInit {
 				icon: 'ri-close-circle-fill',
 				color: 'text-danger',
 				disabled: false,
-				conditions: !!(
-					this.currentApprover &&
-					this.allSubmitted &&
-					this.interview.shared_with_approvers &&
-					this.canApprove &&
-					this.currentApprover.status === EVALUATION_APPROVAL_STATUS.PENDING
-				),
+				conditions: this.getAcceptRejectConditions(),
 			},
 			{
 				key: INTERVIEWS_ACTION.ACCEPT,
@@ -272,13 +266,7 @@ export class InterviewItemComponent implements OnInit {
 				icon: 'ri-checkbox-circle-fill',
 				color: 'text-success',
 				disabled: false,
-				conditions: !!(
-					this.currentApprover &&
-					this.allSubmitted &&
-					this.interview.shared_with_approvers &&
-					this.canApprove &&
-					this.currentApprover.status === EVALUATION_APPROVAL_STATUS.PENDING
-				),
+				conditions: this.getAcceptRejectConditions(),
 			},
 		];
 		this.interviewActions = this.interviewActions.filter((action: { conditions: boolean }) => action.conditions);
@@ -702,5 +690,14 @@ export class InterviewItemComponent implements OnInit {
 				'talent_acquisition.additional_information',
 			);
 		}
+	}
+
+	getAcceptRejectConditions(): boolean {
+		return !!(
+			(this.isSuperAdmin || this?.currentApprover?.status === EVALUATION_APPROVAL_STATUS.PENDING) &&
+			this.allSubmitted &&
+			this.interview.shared_with_approvers &&
+			this.canApprove
+		);
 	}
 }
