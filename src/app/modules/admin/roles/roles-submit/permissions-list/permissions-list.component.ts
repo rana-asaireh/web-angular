@@ -4,6 +4,8 @@ import { AbstractControl, FormArray, FormBuilder, FormControl, FormGroup } from 
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { RolesService } from '../../services/roles.service';
+import { ADMIN_ROLES } from '@shared/constants/roles';
+import { TRANSLATION_VERSION_V1 } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-permissions-list',
@@ -28,6 +30,11 @@ export class PermissionsListComponent implements OnInit {
 	forms: any = {};
 	permissionsControls: any[] = [];
 	categoriesListIcons: string[] = [];
+	rolesTranslationVersion = {
+		[ADMIN_ROLES.JOB_OFFER_EXPORT_TO_EXCEL]: TRANSLATION_VERSION_V1,
+		[ADMIN_ROLES.CANDIDATE_SEARCH_EXPORT_TO_EXCEL]: TRANSLATION_VERSION_V1,
+		[ADMIN_ROLES.DASHBOARD_VIEW_EXPORT_TO_EXCEL]: TRANSLATION_VERSION_V1,
+	};
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -87,9 +94,11 @@ export class PermissionsListComponent implements OnInit {
 	setupPermissionsInputs(result: any): void {
 		result.forEach((item: any) => {
 			item?.permissions?.forEach((perm: any) => {
-				this.permissionsControls[perm._id] = new Checkbox({
-					key: perm._id,
-					label: `settings.roles.${perm.name}`,
+				const permissionId = perm._id;
+				const permissionName = perm.name;
+				this.permissionsControls[permissionId] = new Checkbox({
+					key: permissionId,
+					label: `settings.roles.${permissionName}${this.rolesTranslationVersion[permissionName] || ''}`,
 					value: false,
 					config: {
 						hideTopLabel: true,
