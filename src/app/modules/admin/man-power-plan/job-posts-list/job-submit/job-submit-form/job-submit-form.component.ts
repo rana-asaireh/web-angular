@@ -59,7 +59,7 @@ import { RegistrationForm } from '@shared/models/registration-form.model';
 import { LookupsService } from '@shared/services/lookups/lookups.service';
 import { TranslateFieldService } from '@shared/services/translations/translate-field.service';
 import { ADMIN_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
-import { ALL_OPTIONS_ID, JOB_SUGGESTION_ACTION, CONTRACT } from '@shared/constants/general';
+import { ALL_OPTIONS_ID, JOB_SUGGESTION_ACTION } from '@shared/constants/general';
 import {
 	DROPDOWN_VALUES,
 	DROPDOWN_VALUES_SECTION_TYPES,
@@ -78,6 +78,7 @@ import { SalaryRangeService } from 'src/app/modules/admin/offer-settings/salary-
 import { SalaryScaleUnit } from '@shared/models/salary-scale-units.model';
 import { ExtraField } from '@shared/models/extra-field.model';
 import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
+import { JOB_POST_CONTRACT } from '@shared/constants/job-post';
 
 @Component({
 	selector: 'hyr-job-submit-form',
@@ -1691,7 +1692,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		}
 		if (this.jobPost) {
 			const jobType = this.jobPost.extra_details?.job_type;
-			if (jobType?.job_seeker?.includes(CONTRACT)) {
+			if (jobType?.job_seeker?.includes(JOB_POST_CONTRACT)) {
 				this.contratJobTypeId = jobType._id;
 			} else {
 				this.contratJobTypeId = '';
@@ -2948,7 +2949,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				// To control hide and show the contract period field (shown just on contract job type selected)
 				const contractPeriodIndex = this.extraDetailsFields.findIndex(field => field.key === 'contractPeriod');
 				if (!isNotNullable(this.contratJobTypeId)) {
-					this.contratJobTypeId = this.jobPostSubmitService.getContractJobTypeId(response.docs);
+					this.contratJobTypeId = this.jobPostSubmitService.getContractJobTypeId({ docs: response?.docs });
 				}
 				if (isNotNullable(this.contratJobTypeId) && term === this.contratJobTypeId) {
 					this.extraDetailsFields[contractPeriodIndex].isHidden = false;
