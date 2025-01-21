@@ -24,12 +24,7 @@ export class SliderRangeService {
 			return;
 		}
 
-		const currentValue = inputElement.value;
-
-		const { selectionStart, selectionEnd } = inputElement;
-
-		const newValue =
-			currentValue.slice(0, selectionStart || 0) + key + currentValue.slice(selectionEnd || currentValue.length);
+		const newValue = this.getInputNewValue({ inputElement, key });
 		// Prevent keypress if it exceeds min/max limits
 		const numericValue = parseFloat(newValue);
 		if (
@@ -39,5 +34,10 @@ export class SliderRangeService {
 		) {
 			$event.preventDefault();
 		}
+	}
+
+	getInputNewValue({ inputElement, key }: { inputElement: HTMLInputElement; key: string }): string {
+		const { selectionStart, selectionEnd, value } = inputElement;
+		return value.slice(0, selectionStart || 0) + key + value.slice(selectionEnd || value.length);
 	}
 }
