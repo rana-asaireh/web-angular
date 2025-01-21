@@ -48,10 +48,3 @@
 #job-details .border-bottom:last-child {
 	border-bottom: 0 !important;
 }
-
-@media (min-width: 1200px) {
-	.row-cols-xl-dynamic > :nth-child(n) {
-		flex: 1 1 0;
-		max-width: none;
-	}
-}
