@@ -46,6 +46,16 @@ export class SubmitHospitalModalComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	};
+	coordinatorName: DynamicInput = {
+		key: 'coordinator_name',
+		label: 'settings.dropdown_values.coordinator_name',
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+	};
+	coordinatorPhoneNumber: DynamicInput = {
+		key: 'coordinator_phone_number',
+		label: 'settings.dropdown_values.coordinator_phone_number',
+		type: INPUT_BUILDER_TYPES.PHONE,
+	};
 	modalSchema: ModalWrapper = {};
 
 	constructor(public modal: NgbActiveModal, private fb: FormBuilder, private translateService: TranslateService) {}
@@ -82,6 +92,8 @@ export class SubmitHospitalModalComponent implements OnInit {
 		if (this.hospital) {
 			this.email.answer = [this.hospital?.email];
 			this.address.answer = [this.hospital?.address];
+			this.coordinatorName.answer = [this.hospital?.coordinator_name || ''];
+			this.coordinatorPhoneNumber.answer = [this.hospital?.coordinator_phone_number || ''];
 			this.showOnMap.value = this.hospital?.show_on_map;
 			this.placeToSearchFor = this.hospital?.address;
 		}
@@ -113,6 +125,8 @@ export class SubmitHospitalModalComponent implements OnInit {
 					...this.formGroup.value,
 					translations: this.translations,
 					show_on_map: this.formGroup?.value?.showOnMap || false,
+					coordinator_name: this.formGroup?.value?.coordinator_name || false,
+					coordinator_phone_number: this.formGroup?.value?.coordinator_phone_number || false,
 				};
 			} else if (this.hospital) {
 				payload = {
