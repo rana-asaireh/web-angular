@@ -27,7 +27,7 @@ export class SearchInputComponent implements OnChanges {
 		label: '',
 		placeholder: 'fields_list.search',
 		validation: {
-			maxNumberLength: 100,
+			maxNumberLength: 256,
 		},
 		type: '',
 		options: [],
