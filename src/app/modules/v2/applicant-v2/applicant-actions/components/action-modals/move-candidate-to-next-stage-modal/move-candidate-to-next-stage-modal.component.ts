@@ -163,7 +163,7 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 
 	getWebsiteSettings(): void {
 		const websiteSettings = this.websiteSettingsService.getWebsiteSettings();
-		this.initNotifyCandidateInput(websiteSettings.notify_candidate);
 		this.notifyCandidateOnceMoved = websiteSettings?.notify_candidate_once_moved;
+		this.initNotifyCandidateInput(this.notifyCandidateOnceMoved);
 	}
 }
