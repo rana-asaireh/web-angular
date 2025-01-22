@@ -87,9 +87,8 @@ export class PermissionsListComponent implements OnInit {
 	setupPermissionsInputs(result: any): void {
 		result.forEach((item: any) => {
 			item?.permissions?.forEach((perm: any) => {
-				const permissionId = perm._id;
-				this.permissionsControls[permissionId] = new Checkbox({
-					key: permissionId,
+				this.permissionsControls[perm._id] = new Checkbox({
+					key: perm._id,
 					label: `settings.roles.${perm.name}`,
 					value: false,
 					config: {
