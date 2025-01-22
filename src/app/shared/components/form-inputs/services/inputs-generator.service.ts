@@ -10,7 +10,7 @@ import {
 } from '@angular/forms';
 import { Injectable } from '@angular/core';
 import { EMAIL_REGEX } from '@shared/constants/regex';
-import { MAX_INPUT_CHARACTERS_LENGTH } from '@shared/constants/general';
+import { MAX_INPUT_CHARACTERS_LIMIT } from '@shared/constants/general';
 
 @Injectable({ providedIn: 'root' })
 export class InputsGeneratorService extends InputBase<string> {
@@ -33,7 +33,7 @@ export class InputsGeneratorService extends InputBase<string> {
 		if (input?.validation?.max && input?.type !== 'number') {
 			validators.push(Validators.maxLength(input.validation?.max));
 		} else if (input.controlType === 'textbox' && !input?.config?.isFilterField) {
-			validators.push(Validators.maxLength(MAX_INPUT_CHARACTERS_LENGTH));
+			validators.push(Validators.maxLength(MAX_INPUT_CHARACTERS_LIMIT));
 		}
 		if (input?.type === 'email') {
 			validators.push(this.emailValidator());
