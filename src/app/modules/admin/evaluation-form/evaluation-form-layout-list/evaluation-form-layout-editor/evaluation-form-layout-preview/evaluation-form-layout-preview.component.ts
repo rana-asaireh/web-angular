@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
@@ -27,6 +27,7 @@ import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisiti
 import { ToastService } from '@shared/services/toast/toast.service';
 import { EvaluationFormService } from '../../../evaluation-form.service';
 import { ModalComponent } from '@shared/components/modal/modal.component';
+import { EvaluationFormLayoutService } from '@modules/admin/evaluation-form/evaluation-form-layout-list/evaluation-form-layout.service';
 
 @Component({
 	selector: 'hyr-evaluation-form-layout-preview',
@@ -78,6 +79,8 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 		private toastService: ToastService,
 		private evaluationFormService: EvaluationFormService,
 		private modalService: NgbModal,
+		private evaluationFormLayoutService: EvaluationFormLayoutService,
+		private cdr: ChangeDetectorRef,
 	) {}
 
 	ngOnInit(): void {
@@ -202,7 +205,8 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 			});
 		} else if (submit) {
 			this.form.markAllAsTouched();
-			this.scrollToRequiredField();
+			this.cdr.detectChanges();
+			this.evaluationFormLayoutService.scrollToRequiredField();
 			if (this.form.valid) {
 				const modalReference = this.modalService.open(ModalComponent);
 				modalReference.componentInstance.header = this.translateService.instant(
@@ -259,11 +263,13 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 	totalScoreEvent(totalScore: number): void {
 		this.score = totalScore;
 	}
-    
-	scrollToRequiredField(): void {
-		const requiredField = document.getElementById('evaluation-form')?.querySelector('.invalid-feedback');
-		if (requiredField) {
-			requiredField.scrollIntoView({ block: 'center', behavior: 'smooth' });
-		}
-	}
+
+	// scrollToRequiredField(): void {
+	//     const requiredField = this.renderer.selectRootElement('.invalid-feedback', true);
+	//    // const requiredField = document.querySelector('.invalid-feedback');
+	//
+	//     if (requiredField) {
+	//         this.renderer.selectRootElement('.invalid-feedback', true).scrollIntoView({ block: 'center', behavior: 'smooth' });
+	//     }
+	// }
 }
