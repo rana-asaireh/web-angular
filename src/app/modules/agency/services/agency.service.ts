@@ -344,9 +344,14 @@ export class AgencyService {
 								this.toastService.show(this.translateService.instant('agency.bulk_cv_inprogress'), {
 									classname: 'bg-success text-light',
 								});
-								this.toastService.show(this.translateService.instant('agency.bulk_cv_receive_email'), {
-									classname: 'bg-success text-light',
-								});
+								setTimeout(() => {
+									this.toastService.show(
+										this.translateService.instant('agency.bulk_cv_receive_email'),
+										{
+											classname: 'bg-success text-light',
+										},
+									);
+								}, 2000);
 							},
 							(error: any) => {
 								this.showErrorsListPopup(error);
