@@ -27,11 +27,16 @@ import { EmergencyContentDetail } from '@shared/models/emergency-content-detail.
 import { PopulatedEducationInformationItem } from '@shared/models/education.model';
 import { SUMMARY_OF_QUALIFICATIONS_TABLE_HEADERS } from '@shared/constants/dynamic-document';
 import { TableService } from '@shared/services/table.service';
+import { Hospital } from '@shared/models/hospital.model';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class DynamicDocumentService {
+	websiteSettings!: WebsiteSettings;
+
 	constructor(
 		private http: HttpClient,
 		private listService: ListService,
@@ -40,7 +45,10 @@ export class DynamicDocumentService {
 		private currentUserService: CurrentUserService,
 		private themeService: ThemeService,
 		private tableService: TableService,
-	) {}
+		private websiteSettingsService: WebsiteSettingsService,
+	) {
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+	}
 
 	getAll(params: any = {}): Observable<DynamicDocumentsList> {
 		return this.http.get(apiPaths.admin.dynamicDocuments.getAll, {
@@ -255,7 +263,7 @@ export class DynamicDocumentService {
 							},
 							{
 								name: '${Hospital_Address}',
-								value: hospital?.address || '',
+								value: this.getHospitalLocation({ hospital }),
 							},
 							{
 								name: '${Coordinator_Name}',
@@ -434,6 +442,19 @@ export class DynamicDocumentService {
 		});
 
 		this.replaceVariablesAndResolve(documentContent, data, variablesToReplace, subscribe, currentAnswer);
+	}
+
+	getHospitalLocation({ hospital }: { hospital: Hospital }): string {
+		const { address, show_on_map } = hospital;
+		if (!address || !show_on_map) {
+			return address || '';
+		}
+		const { google_api_key, google_api_link } = this.websiteSettings;
+		const hospitalLocation = google_api_link + '?key=' + google_api_key + '&q=' + address?.replace(/ /g, '+');
+		const hospitalLocationInHTML = hospitalLocation
+			? `<a target='blank' href=${hospitalLocation}>${address}</a>`
+			: '';
+		return hospitalLocationInHTML;
 	}
 
 	private replaceVariablesAndResolve(

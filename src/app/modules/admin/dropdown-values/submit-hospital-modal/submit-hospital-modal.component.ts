@@ -68,6 +68,7 @@ export class SubmitHospitalModalComponent implements OnInit {
 					dropdown_value: this.translateService.instant('settings.dropdown_values.hospital'),
 			  })
 			: 'settings.dropdown_values.update';
+		this.modalSchema.withPadding = false;
 	}
 
 	initializeForm(): void {
