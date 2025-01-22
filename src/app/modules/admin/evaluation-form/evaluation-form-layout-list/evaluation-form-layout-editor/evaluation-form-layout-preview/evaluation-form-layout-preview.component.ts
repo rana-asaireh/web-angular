@@ -263,13 +263,4 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 	totalScoreEvent(totalScore: number): void {
 		this.score = totalScore;
 	}
-
-	// scrollToRequiredField(): void {
-	//     const requiredField = this.renderer.selectRootElement('.invalid-feedback', true);
-	//    // const requiredField = document.querySelector('.invalid-feedback');
-	//
-	//     if (requiredField) {
-	//         this.renderer.selectRootElement('.invalid-feedback', true).scrollIntoView({ block: 'center', behavior: 'smooth' });
-	//     }
-	// }
 }
