@@ -247,7 +247,7 @@ export class JobStageListComponent implements OnChanges {
 				if (clearClone) {
 					this.stageClone = [];
 				}
-				this.initializeStageListAndStagesDropdown(false);
+				this.initializeStageListAndStagesDropdown(this.isCopy);
 			});
 	}
 }
