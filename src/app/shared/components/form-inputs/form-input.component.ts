@@ -4,7 +4,7 @@ import { AbstractControl, FormGroup } from '@angular/forms';
 import { CONTROLLER_TYPES } from '@shared/constants/inputs';
 import { formInputSize } from '@shared/models/form-input.model';
 import { isNotNullable } from '@shared/utilities/object';
-import { MAX_INPUT_CHARACTERS_LIMIT } from '@shared/constants/general';
+import { MAX_INPUT_CHARACTERS_LIMIT } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-form-input',

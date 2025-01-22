@@ -10,7 +10,7 @@ import {
 } from '@angular/forms';
 import { Injectable } from '@angular/core';
 import { EMAIL_REGEX } from '@shared/constants/regex';
-import { MAX_INPUT_CHARACTERS_LIMIT } from '@shared/constants/general';
+import { MAX_INPUT_CHARACTERS_LIMIT } from '@shared/constants/inputs';
 
 @Injectable({ providedIn: 'root' })
 export class InputsGeneratorService extends InputBase<string> {

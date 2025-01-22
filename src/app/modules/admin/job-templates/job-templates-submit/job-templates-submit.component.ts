@@ -6,13 +6,14 @@ import { Router, ActivatedRoute } from '@angular/router';
 import { Location } from '@angular/common';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { MAX_INPUT_CHARACTERS_LIMIT, REDIRECT_AFTER_TIME } from '@shared/constants/general';
+import { REDIRECT_AFTER_TIME } from '@shared/constants/general';
 import { FormGroup, Validators } from '@angular/forms';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { JobTemplate } from '@shared/models/job-template.model';
 import { SystemLanguage } from '@shared/models/system-languages.model';
 import { DictionaryLanguagesService } from 'src/app/modules/technical-settings/system-languages/dictionary-languages.service';
 import { objectWithoutNullableDataV2 } from '@shared/utilities/object';
+import { MAX_INPUT_CHARACTERS_LIMIT } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-job-templates-submit',

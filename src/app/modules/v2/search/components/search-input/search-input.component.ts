@@ -2,9 +2,10 @@ import { Component, EventEmitter, Input, OnChanges, Output } from '@angular/core
 import { FormControl, FormGroup } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
-import { JOB_POST_GENERAL, MAX_INPUT_CHARACTERS_LIMIT } from '@shared/constants/general';
+import { JOB_POST_GENERAL } from '@shared/constants/general';
 import { CONTROLLER_TYPES } from '@shared/constants/inputs';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
+import { MAX_INPUT_CHARACTERS_LIMIT } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-search-input',

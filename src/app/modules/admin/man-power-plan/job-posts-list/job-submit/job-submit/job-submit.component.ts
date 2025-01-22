@@ -34,8 +34,8 @@ import {
 	JOB_SUGGESTION_ACTION,
 	REDIRECT_AFTER_TIME,
 	TOAST_DEFAULT_DELAY,
-	MAX_INPUT_CHARACTERS_LIMIT,
 } from '@shared/constants/general';
+import { MAX_INPUT_CHARACTERS_LIMIT } from '@shared/constants/inputs';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { JOB_POST_ITEM_ACTIONS } from '@shared/constants/jobs';
 import { ModalComponent } from '@shared/components/modal/modal.component';
