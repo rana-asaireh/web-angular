@@ -63,7 +63,7 @@
         "agency_removed_successfully": "Agency removed successfully",
         "agency_updated_successfully": "Agency Updated Successfully",
         "bulk_upload_completed_successfully_check_your_email_for_detailed_report": "Bulk upload completed successfully check your email for detailed report",
-        "please_note_that_it_may_take_a_few_moments_for_the_candidate_data_and_the_total_number_of_uploaded_profiles": "Please note that it may take a few moments for the candidate data and the total number of uploaded profiles to update",
+        "bulk_cv_inprogress":"Processing bulk CVs, updates may take a few moments. You’ll receive the detailed report by email shortly",
         "agency": "Agency",
         "back": "Back",
         "view_job_details": "View Job Details",
