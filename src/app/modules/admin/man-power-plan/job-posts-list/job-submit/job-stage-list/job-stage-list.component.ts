@@ -179,7 +179,12 @@ export class JobStageListComponent implements OnChanges {
 				};
 			}),
 		};
-		const selectedStages = this.stageList;
+		let selectedStages: Stage[] = [];
+		if (this.stageClone.length && !isCopy) {
+			selectedStages = this.stageClone;
+		} else {
+			selectedStages = this.stageList;
+		}
 		if (this.isInviewsEnabled) {
 			this.changeInviewsStages(selectedStages);
 		}
@@ -242,7 +247,7 @@ export class JobStageListComponent implements OnChanges {
 				if (clearClone) {
 					this.stageClone = [];
 				}
-				this.initializeStageListAndStagesDropdown(false);
+				this.initializeStageListAndStagesDropdown(this.isCopy);
 			});
 	}
 }
