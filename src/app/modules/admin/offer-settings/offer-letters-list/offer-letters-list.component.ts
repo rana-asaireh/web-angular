@@ -6,7 +6,6 @@ import { OfferLetterService } from '../offer-letter/service/offer-letter.service
 import { OfferLetters, OfferLettersType } from '@shared/models/offer-letter';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { FormGroup } from '@angular/forms';
-import { ADMIN_ROLES } from '@shared/constants/roles';
 import { JOB_POST_GENERAL, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
@@ -38,18 +37,6 @@ export class OfferLettersListComponent implements OnInit {
 		[this.OFFER_LETTER_TYPES.ROUTING_DOCS]: this.routingDocService,
 	};
 	searchInputValue = '';
-	offerLetterTypeRolePermissions = {
-		[OFFER_LETTER_TYPES.ROUTING_DOCS]: {
-			canCreate: ADMIN_ROLES.ROUTING_DOC_CREATE,
-			canUpdate: ADMIN_ROLES.ROUTING_DOC_UPDATE,
-			canDelete: ADMIN_ROLES.ROUTING_DOC_DELETE,
-		},
-		[OFFER_LETTER_TYPES.OFFER_LETTER]: {
-			canCreate: ADMIN_ROLES.OFFER_LETTER_CREATE,
-			canUpdate: ADMIN_ROLES.OFFER_LETTER_UPDATE,
-			canDelete: ADMIN_ROLES.OFFER_LETTER_DELETE,
-		},
-	};
 
 	constructor(
 		private offerLetterService: OfferLetterService,
@@ -76,14 +63,8 @@ export class OfferLettersListComponent implements OnInit {
 
 			// get offer list list
 			this.getAllList();
+			this.getOfferLetterRolePermissions();
 		});
-		const { canCreate, canUpdate, canDelete } = this.offerLetterService.getOfferLetterRolePermissions({
-			offerType: this.offerType,
-			rolePermissions: this.offerLetterTypeRolePermissions,
-		});
-		this.canCreate = canCreate;
-		this.canUpdate = canUpdate;
-		this.canDelete = canDelete;
 	}
 
 	getAllList(): void {
@@ -177,5 +158,14 @@ export class OfferLettersListComponent implements OnInit {
 		$event.reset();
 		this.searchQuery.status = FilterStatusOptions.ACTIVE;
 		this.router.navigate([], { queryParams: {} });
+	}
+
+	getOfferLetterRolePermissions(): void {
+		const { canCreate, canUpdate, canDelete } = this.offerLetterService.getOfferLetterRolePermissions({
+			offerType: this.offerType,
+		});
+		this.canCreate = canCreate;
+		this.canUpdate = canUpdate;
+		this.canDelete = canDelete;
 	}
 }
