@@ -60,6 +60,7 @@ import { LookupsService } from '@shared/services/lookups/lookups.service';
 import { TranslateFieldService } from '@shared/services/translations/translate-field.service';
 import { ADMIN_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { ALL_OPTIONS_ID, JOB_SUGGESTION_ACTION } from '@shared/constants/general';
+import { MAX_INPUT_CHARACTERS_LIMIT } from '@shared/constants/inputs';
 import {
 	DROPDOWN_VALUES,
 	DROPDOWN_VALUES_SECTION_TYPES,
@@ -148,7 +149,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		key: 'title',
 		label: 'man_power_plan.job_title',
 		placeholder: 'others.enter_v2',
-		validation: { required: true, max: 256 },
+		validation: { required: true, max: MAX_INPUT_CHARACTERS_LIMIT },
 		config: {
 			inputClasses: 'mb-3',
 			labelSize: 'fs-15',
@@ -157,7 +158,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	jobCode: InputBase<string> = new TextBox({
 		key: 'job_code',
 		label: 'man_power_plan.job_code',
-		validation: { required: true, max: 256 },
+		validation: { required: true, max: MAX_INPUT_CHARACTERS_LIMIT },
 		placeholder: 'others.enter_v2',
 		config: {
 			inputClasses: 'mb-3',
