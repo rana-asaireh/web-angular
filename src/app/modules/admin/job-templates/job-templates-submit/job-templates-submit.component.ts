@@ -6,7 +6,7 @@ import { Router, ActivatedRoute } from '@angular/router';
 import { Location } from '@angular/common';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { REDIRECT_AFTER_TIME } from '@shared/constants/general';
+import { MAX_INPUT_CHARACTERS_LENGTH, REDIRECT_AFTER_TIME } from '@shared/constants/general';
 import { FormGroup, Validators } from '@angular/forms';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { JobTemplate } from '@shared/models/job-template.model';
@@ -170,9 +170,11 @@ export class JobTemplatesSubmitComponent implements OnInit, AfterViewInit {
 
 	changeLanguage(language: string): void {
 		if (language !== this.defaultLanguage) {
-			this.formGroup.get('job_title')?.setValidators(Validators.maxLength(256));
+			this.formGroup.get('job_title')?.setValidators(Validators.maxLength(MAX_INPUT_CHARACTERS_LENGTH));
 		} else {
-			this.formGroup.get('job_title')?.setValidators([Validators.required, Validators.maxLength(256)]);
+			this.formGroup
+				.get('job_title')
+				?.setValidators([Validators.required, Validators.maxLength(MAX_INPUT_CHARACTERS_LENGTH)]);
 		}
 		this.formGroup.get('job_title')?.updateValueAndValidity();
 		this.generateTranslations();

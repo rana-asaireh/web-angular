@@ -33,6 +33,7 @@ import { DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/cons
 import { SalaryRangeService } from '../../../offer-settings/salary-scale/salary-range/salary-range.service';
 import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
 import { SalaryScaleUnit } from '@shared/models/salary-scale-units.model';
+import { MAX_INPUT_CHARACTERS_LENGTH } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-job-templates-form',
@@ -58,13 +59,13 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 		key: 'title',
 		type: 'text',
 		label: 'settings.job_templates.title',
-		validation: { required: true, max: 256 },
+		validation: { required: true, max: MAX_INPUT_CHARACTERS_LENGTH },
 	});
 	code: InputBase<string> = new TextBox({
 		key: 'job_code',
 		type: 'text',
 		label: 'settings.job_templates.job_code',
-		validation: { required: true, max: 256 },
+		validation: { required: true, max: MAX_INPUT_CHARACTERS_LENGTH },
 	});
 	functionalArea: InputBase<any> = new Dropdown({
 		key: 'functional_area',
@@ -102,7 +103,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 		key: 'job_title',
 		type: 'text',
 		label: 'settings.job_templates.job_title',
-		validation: { required: true, max: 256 },
+		validation: { required: true, max: MAX_INPUT_CHARACTERS_LENGTH },
 	});
 	orgStructure: InputBase<string> = new Dropdown({
 		key: 'org_structure',

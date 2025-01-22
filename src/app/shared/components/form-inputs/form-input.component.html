@@ -207,7 +207,10 @@
 					? (input?.config?.translationsPrefix + '.' + input.label | translate)
 					: (input.label | translate)
 			}}
-			{{ 'validation.maximum_value_should_be_or_less' | translate: { value: input.validation?.max || 256 } }}
+			{{
+				'validation.maximum_value_should_be_or_less'
+					| translate: { value: input.validation?.max || MAX_INPUT_CHARACTERS_LENGTH }
+			}}
 		</div>
 		<div
 			*ngIf="field?.touched && form!.controls[controlName ? controlName : input.key]?.errors?.minlength"

@@ -34,6 +34,7 @@ import {
 	JOB_SUGGESTION_ACTION,
 	REDIRECT_AFTER_TIME,
 	TOAST_DEFAULT_DELAY,
+	MAX_INPUT_CHARACTERS_LENGTH,
 } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { JOB_POST_ITEM_ACTIONS } from '@shared/constants/jobs';
@@ -890,9 +891,11 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 
 	changeLanguage(language: string): void {
 		if (language !== this.defaultLanguage) {
-			this.form.get('title')?.setValidators(Validators.maxLength(256));
+			this.form.get('title')?.setValidators(Validators.maxLength(MAX_INPUT_CHARACTERS_LENGTH));
 		} else {
-			this.form.get('title')?.setValidators([Validators.required, Validators.maxLength(256)]);
+			this.form
+				.get('title')
+				?.setValidators([Validators.required, Validators.maxLength(MAX_INPUT_CHARACTERS_LENGTH)]);
 		}
 		this.form.get('title')?.updateValueAndValidity();
 		this.generateTranslations();

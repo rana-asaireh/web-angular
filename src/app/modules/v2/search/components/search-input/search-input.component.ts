@@ -2,7 +2,7 @@ import { Component, EventEmitter, Input, OnChanges, Output } from '@angular/core
 import { FormControl, FormGroup } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
-import { JOB_POST_GENERAL, MAX_LENGTH_CHARACTERS } from '@shared/constants/general';
+import { JOB_POST_GENERAL, MAX_INPUT_CHARACTERS_LENGTH } from '@shared/constants/general';
 import { CONTROLLER_TYPES } from '@shared/constants/inputs';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 
@@ -27,7 +27,7 @@ export class SearchInputComponent implements OnChanges {
 		label: '',
 		placeholder: 'fields_list.search',
 		validation: {
-			maxNumberLength: MAX_LENGTH_CHARACTERS,
+			maxNumberLength: MAX_INPUT_CHARACTERS_LENGTH,
 		},
 		type: '',
 		options: [],

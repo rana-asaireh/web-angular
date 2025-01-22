@@ -4,6 +4,7 @@ import { AbstractControl, FormGroup } from '@angular/forms';
 import { CONTROLLER_TYPES } from '@shared/constants/inputs';
 import { formInputSize } from '@shared/models/form-input.model';
 import { isNotNullable } from '@shared/utilities/object';
+import { MAX_INPUT_CHARACTERS_LENGTH } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-form-input',
@@ -51,6 +52,7 @@ export class FormInputComponent implements OnDestroy {
 	@Input() size: formInputSize = 'lg';
 	CONTROLLER_TYPES = CONTROLLER_TYPES;
 	document = document;
+	MAX_INPUT_CHARACTERS_LENGTH = MAX_INPUT_CHARACTERS_LENGTH;
 	// for tags dropdown menu
 	@Input() tagsList: any[] = [];
 	validator: any;
