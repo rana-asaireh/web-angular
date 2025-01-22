@@ -262,7 +262,7 @@ export class DynamicDocumentService {
 								value: hospital?.coordinator_name || '',
 							},
 							{
-								name: '${Coordinator_Phone}',
+								name: '${Coordinator_Phone_Number}',
 								value: hospital.coordinator_phone_number || '',
 							},
 							{
