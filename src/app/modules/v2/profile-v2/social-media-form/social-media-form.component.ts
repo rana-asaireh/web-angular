@@ -1,12 +1,12 @@
-import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { FormGroup } from '@angular/forms';
 import { Component, Input, OnInit } from '@angular/core';
+import { FormGroup } from '@angular/forms';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { InputBase } from '@shared/components/form-inputs/input-base';
-import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { Profile } from '@shared/models/profile.model';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { PROFILE_SOCIAL_MEDIA } from '@shared/constants/general';
-import { SOCIAL_MEDIA_REGEX } from '@shared/constants/general';
+import { SocialMediaFormService } from './social-media-form.service';
+import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 
 @Component({
 	selector: 'hyr-social-media-form',
@@ -52,135 +52,44 @@ export class SocialMediaFormComponent implements OnInit {
 		},
 	});
 
-	facebookUrl: InputBase<string> = new TextBox({
-		key: PROFILE_SOCIAL_MEDIA.FACEBOOK.key,
-		value: '',
-		type: 'text',
-		label: 'job_seeker.facebook_url',
-		placeholder: 'job_seeker.https',
-		validation: {
-			required: false,
-			pattern: SOCIAL_MEDIA_REGEX.FACEBOOK,
-		},
-		config: {
-			hideTopLabel: true,
-			removeControllerOnDestroy: true,
-		},
-	});
-
-	linkedin: InputBase<string> = new TextBox({
-		key: PROFILE_SOCIAL_MEDIA.LINKEDIN.key,
-		value: '',
-		type: 'text',
-		label: 'job_seeker.linkedin_url',
-		placeholder: 'job_seeker.https',
-		validation: {
-			required: false,
-			pattern: SOCIAL_MEDIA_REGEX.LINKEDIN,
-		},
-		config: {
-			hideTopLabel: true,
-			removeControllerOnDestroy: true,
-		},
-	});
-
-	twitter: InputBase<string> = new TextBox({
-		key: PROFILE_SOCIAL_MEDIA.TWITTER.key,
-		value: '',
-		type: 'text',
-		label: 'job_seeker.twitter_url',
-		placeholder: 'job_seeker.https',
-		validation: {
-			required: false,
-			pattern: SOCIAL_MEDIA_REGEX.TWITTER,
-		},
-		config: {
-			hideTopLabel: true,
-			removeControllerOnDestroy: true,
-		},
-	});
-	skype: InputBase<string> = new TextBox({
-		key: PROFILE_SOCIAL_MEDIA.SKYPE.key,
-		value: '',
-		type: 'text',
-		label: 'job_seeker.skype',
-		placeholder: 'job_seeker.https',
-		validation: {
-			required: false,
-			pattern: SOCIAL_MEDIA_REGEX.SKYPE,
-		},
-		config: {
-			hideTopLabel: true,
-			removeControllerOnDestroy: true,
-		},
-	});
 	selectedSocials: string[] = [];
-	allSocialMedia: { key: string; icon: string; input: InputBase<any> }[] = [
-		{
-			key: this.facebookUrl.key,
-			icon: PROFILE_SOCIAL_MEDIA.FACEBOOK.icon,
-			input: this.facebookUrl,
-		},
-		{
-			key: this.linkedin.key,
-			icon: PROFILE_SOCIAL_MEDIA.LINKEDIN.icon,
-			input: this.linkedin,
-		},
+	allSocialMedia: { key: string; icon: string; input: DynamicInput }[] = [];
 
-		{
-			key: this.twitter.key,
-			icon: PROFILE_SOCIAL_MEDIA.TWITTER.icon,
-			input: this.twitter,
-		},
-		{
-			key: this.skype.key,
-			icon: PROFILE_SOCIAL_MEDIA.SKYPE.icon,
-			input: this.skype,
-		},
-	];
-	constructor(private inputsGenerator: InputsGeneratorService) {}
+	constructor(
+		private socialInputsGenerator: SocialMediaFormService,
+		private inputsGenerator: InputsGeneratorService,
+	) {}
 
 	ngOnInit(): void {
+		this.allSocialMedia = this.socialInputsGenerator.generateSocialMediaSchemas();
 		this.socialMedia.value = this.selectedSocials;
 		this.formGroup.addControl('social_media', this.inputsGenerator.generateFormControl(this.socialMedia));
-		this.formGroup.addControl('facebook_url', this.inputsGenerator.generateFormControl(this.facebookUrl));
-		this.formGroup.addControl('twitter_url', this.inputsGenerator.generateFormControl(this.twitter));
-		this.formGroup.addControl('linkedin_url', this.inputsGenerator.generateFormControl(this.linkedin));
-		this.formGroup.addControl('skype_id', this.inputsGenerator.generateFormControl(this.skype));
 		this.fillFormControlValues();
 	}
 
-	changed({ selectedSocialItems }: { selectedSocialItems: string[] }): void {
+	dropDownChange({ selectedSocialItems }: { selectedSocialItems: string[] }): void {
 		this.selectedSocials = selectedSocialItems;
 	}
 
-	remove({ id }: { id: string }): void {
+	removeSocailMediaInput({ id }: { id: string }): void {
 		this.selectedSocials = this.selectedSocials.filter(item => item !== id);
-		this.removeSocialMediaControl({ key: id });
 		this.formGroup.controls?.social_media?.patchValue(this.selectedSocials);
 	}
 
 	clearAllSocialInputs(): void {
 		this.selectedSocials = [];
-		this.removeAllSocialMediaControls();
-	}
-
-	removeAllSocialMediaControls(): void {
-		this.allSocialMedia.forEach(social => {
-			this.removeSocialMediaControl({ key: social.key });
-		});
-	}
-
-	removeSocialMediaControl({ key }: { key: string }): void {
-		this.formGroup.removeControl(key);
 	}
 
 	fillFormControlValues(): void {
 		this.allSocialMedia.forEach(social => {
-			const value = this.formData?.[social.key];
+			const value = this.formData?.[social.key as keyof Profile];
 			if (value) {
 				this.selectedSocials.push(social.key);
-				this.formGroup.controls?.[social.key].patchValue(value);
+				this.allSocialMedia.forEach(item => {
+					if (item.key === social.key) {
+						item.input.answer = value;
+					}
+				});
 			}
 		});
 	}

@@ -4,19 +4,12 @@
 		[form]="formGroup"
 		[input]="socialMedia"
 		(dropdownCleared)="clearAllSocialInputs()"
-		(dropdownChanged)="changed({ selectedSocialItems: $event.id })"
+		(dropdownChanged)="dropDownChange({ selectedSocialItems: $event.id })"
 	></hyr-form-input>
 	<div class="col-12 mt-3">
 		<div class="d-flex flex-wrap mx-n3 row-gap-2">
 			<ng-container *ngFor="let social of allSocialMedia">
-				<div
-					class="d-flex col-12 col-lg-6"
-					*ngIf="
-						formGroup.get(social.key)?.value ||
-						formGroup.get(social.key)?.dirty ||
-						selectedSocials.includes(social.key)
-					"
-				>
+				<div class="d-flex col-12 col-lg-6" *ngIf="selectedSocials.includes(social.key)">
 					<div class="bg-primary-100 py-4 px-2 d-flex w-100 input-group rounded-lg justify-content-center">
 						<div class="input-group-prepend col-2 p-0 justify-content-end align-self-baseline">
 							<span
@@ -25,12 +18,15 @@
 							></span>
 						</div>
 						<div class="social-input-container col-8 p-0">
-							<hyr-form-input [form]="formGroup" [input]="social.input"></hyr-form-input>
+							<hyr-dynamic-input-painter
+								[formGroup]="formGroup"
+								[inputData]="social.input"
+							></hyr-dynamic-input-painter>
 						</div>
 						<div class="input-group-append col-2 p-0">
 							<hyr-button
 								size="btn-lg"
-								(click)="remove({ id: social.key })"
+								(click)="removeSocailMediaInput({ id: social.key })"
 								icon="ri-delete-bin-5-line"
 								type="btn-outline-dark-danger-text"
 							></hyr-button>
