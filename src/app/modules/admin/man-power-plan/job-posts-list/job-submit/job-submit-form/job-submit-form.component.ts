@@ -78,7 +78,7 @@ import { SalaryRangeService } from 'src/app/modules/admin/offer-settings/salary-
 import { SalaryScaleUnit } from '@shared/models/salary-scale-units.model';
 import { ExtraField } from '@shared/models/extra-field.model';
 import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
-import { JOB_POST_CONTRACT } from '@shared/constants/job-post';
+import { JOB_POST_CONTRACT_TYPE } from '@shared/constants/jobs';
 
 @Component({
 	selector: 'hyr-job-submit-form',
@@ -1692,7 +1692,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		}
 		if (this.jobPost) {
 			const jobType = this.jobPost.extra_details?.job_type;
-			if (jobType?.job_seeker?.includes(JOB_POST_CONTRACT)) {
+			if (jobType?.job_seeker?.includes(JOB_POST_CONTRACT_TYPE)) {
 				this.contratJobTypeId = jobType._id;
 			} else {
 				this.contratJobTypeId = '';
