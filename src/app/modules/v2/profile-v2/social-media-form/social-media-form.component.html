@@ -1,8 +1,9 @@
 <div class="row">
 	<hyr-form-input
 		class="col-12 mb-2"
+		*ngIf="socialMediaDropDown"
 		[form]="formGroup"
-		[input]="socialMedia"
+		[input]="socialMediaDropDown"
 		(dropdownCleared)="clearAllSocialInputs()"
 		(dropdownChanged)="dropDownChange({ selectedSocialItems: $event.id })"
 	></hyr-form-input>
