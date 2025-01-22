@@ -27,7 +27,6 @@ export const MAX_DATE = 8640000000000000;
 export const NOW = 'now';
 export const SWITCH_TO_DELEGATED_USER_DELAY = 1500;
 export const LONG_DEBOUNCE_TIME = 800;
-export const TRANSLATION_VERSION_V1 = '_v1';
 
 export const REQUEST_STATUS = {
 	PENDING: 'pending',
