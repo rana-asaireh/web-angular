@@ -172,6 +172,13 @@ export class SettingsFormComponent implements OnInit {
 			isSearchable: true,
 		},
 	});
+	jobPostJobType = new Dropdown({
+		key: 'job_post_job_type',
+		value: '',
+		label: 'technical_settings.job_type',
+		options: [],
+		config: { isSearchable: true },
+	});
 	defaultCurrency = new Dropdown({
 		key: 'default_currency',
 		label: 'technical_settings.default_currency',
@@ -1417,6 +1424,7 @@ export class SettingsFormComponent implements OnInit {
 			this.phoneDefaultCountry,
 			this.multiFactorAuthenticationExcludedUsers,
 			this.jobPostMinimumEducation,
+			this.jobPostJobType,
 		]);
 
 		combineLatest([
@@ -1429,6 +1437,7 @@ export class SettingsFormComponent implements OnInit {
 			this.serviceProvidersService.getActiveService(SERVICE_PROVIDER_GROUPS.CURRENCY_EXCHANGE_SERVICES),
 			this.loadUsersEmails(),
 			this.loadMinimumEducation({ type: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST }),
+			this.loadJobTypes({ type: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST }),
 		]).subscribe(
 			([
 				sectorsJobSeeker,
@@ -1440,6 +1449,7 @@ export class SettingsFormComponent implements OnInit {
 				currencyExchangeService,
 				usersEmailsData,
 				minimumEducationJobPost,
+				jobTypesJobPost,
 			]) => {
 				this.jobSeekerSector.options = populateDropDownItems((sectorsJobSeeker as List).docs, 'job_seeker');
 				this.jobPostSector.options = populateDropDownItems((sectorsJobPost as List).docs, 'job_post');
@@ -1479,6 +1489,7 @@ export class SettingsFormComponent implements OnInit {
 					(usersEmailsData as UsersEmailsData).docs,
 					'email',
 				);
+				this.jobPostJobType.options = populateDropDownItems((jobTypesJobPost as List).docs, 'job_post');
 			},
 		);
 	}
@@ -1614,6 +1625,18 @@ export class SettingsFormComponent implements OnInit {
 		},
 	};
 
+	enableOfferExpirationDate: DynamicInput = {
+		key: 'enable_offer_expiration_date',
+		label: 'technical_settings.enable_offer_expiration_date',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+
 	getWebsiteSettings(): void {
 		this.websiteSettingsService.loadWebsiteSettings().subscribe(websiteSettings => {
 			this.websiteSettings = websiteSettings;
@@ -1740,6 +1763,7 @@ export class SettingsFormComponent implements OnInit {
 				on_hold_email_enabled,
 				show_national_security_id,
 				enable_share_with_client,
+				enable_offer_expiration_date,
 			} = websiteSettings;
 			let formValue: any = {};
 			this.isMultiEmployerEnable = {
@@ -1779,6 +1803,7 @@ export class SettingsFormComponent implements OnInit {
 					job_post_visa_status,
 					interview_time_zone,
 					job_post_minimum_education,
+					job_post_job_type,
 				} = websiteSettingsDefaultValues || {};
 				formValue = {
 					job_post_country_of_residence: job_post_country_of_residence?._id,
@@ -1791,6 +1816,7 @@ export class SettingsFormComponent implements OnInit {
 					job_post_visa_status: job_post_visa_status?._id,
 					interview_time_zone: interview_time_zone?._id,
 					job_post_minimum_education: job_post_minimum_education?._id,
+					job_post_job_type: job_post_job_type?._id,
 				};
 			}
 
@@ -1993,6 +2019,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.automatic_parsing_cv_enabled = automatic_parsing_cv_enabled;
 			formValue.show_national_security_id = !show_national_security_id;
 			formValue.enable_share_with_client = enable_share_with_client;
+			formValue.enable_offer_expiration_date = !!enable_offer_expiration_date;
 
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
@@ -2149,6 +2176,12 @@ export class SettingsFormComponent implements OnInit {
 				break;
 			case this.jobPostMinimumEducation.key:
 				loadData = this.loadMinimumEducation({
+					type: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
+					term: event.data.term,
+				});
+				break;
+			case this.jobPostJobType.key:
+				loadData = this.loadJobTypes({
 					type: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
 					term: event.data.term,
 				});
@@ -2319,6 +2352,8 @@ export class SettingsFormComponent implements OnInit {
 				prevent_adding_job_without_recruiter,
 				approver_cycle_for_offer_requisition,
 				automatic_parsing_cv_enabled,
+				job_post_job_type,
+				enable_offer_expiration_date,
 			} = this.formGroup.value;
 
 			const {
@@ -2368,6 +2403,9 @@ export class SettingsFormComponent implements OnInit {
 					}),
 					...(job_post_minimum_education && {
 						job_post_minimum_education,
+					}),
+					...(job_post_job_type && {
+						job_post_job_type,
 					}),
 				},
 				hidden_fields: hidden_fields?.map((item: any) => {
@@ -2550,6 +2588,7 @@ export class SettingsFormComponent implements OnInit {
 				prevent_adding_job_without_recruiter,
 				approver_cycle_for_offer_requisition,
 				automatic_parsing_cv_enabled,
+				enable_offer_expiration_date,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(
 				() => {
@@ -2603,6 +2642,7 @@ export class SettingsFormComponent implements OnInit {
 			jobseeker_sector,
 			job_post_minimum_education,
 			job_post_sector,
+			job_post_job_type,
 		} = websiteSettings.default_values || {};
 		const { session_excluded_users, password_life_time_excluded_users, phone_default_country } =
 			websiteSettings || {};
@@ -2708,6 +2748,16 @@ export class SettingsFormComponent implements OnInit {
 					value: this.translateField(job_post_minimum_education, 'job_post'),
 				},
 				this.jobPostMinimumEducation,
+			) as Dropdown<string>;
+		}
+		if (job_post_job_type) {
+			this.jobPostJobType = this.setupCurrentOption(
+				{
+					id: -1,
+					key: job_post_job_type._id,
+					value: this.translateField(job_post_job_type, 'job_post'),
+				},
+				this.jobPostJobType,
 			) as Dropdown<string>;
 		}
 	}
@@ -2842,5 +2892,9 @@ export class SettingsFormComponent implements OnInit {
 	}
 	loadMinimumEducation({ type, term }: { type: string; term?: string }): Observable<List> {
 		return this.listService.getList(apiPaths.admin.dropdownValues.educationLevels, { name: term }, type);
+	}
+
+	loadJobTypes({ type, term }: { type: string; term?: string }): Observable<List> {
+		return this.listService.getList(apiPaths.admin.dropdownValues.jobTypes, { name: term }, type);
 	}
 }

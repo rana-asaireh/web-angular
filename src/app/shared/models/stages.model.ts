@@ -6,6 +6,7 @@ import { AlertTemplate } from './templates';
 import { SalaryScaleUnit } from './salary-scale-units.model';
 import { DropdownListItem } from './dropdown-list-item.model';
 import { Admin } from './admin.model';
+import { ChecklistAction } from './checklist.mode';
 
 export interface Stage {
 	total_job_applications?: number;
@@ -97,6 +98,8 @@ export interface CheckListItem {
 	incharge: string[];
 	_id: string;
 	name: string;
+	actions: ChecklistAction[];
+	incharge_levels: InchargeLevels[];
 	project_locations: string[];
 	exclude_project_locations: boolean;
 	candidate_nationalities: string[];
@@ -129,6 +132,22 @@ export interface CheckListItem {
 	dynamic_doc_emails?: string[];
 	order: number;
 	toBeRemoved?: boolean;
+	is_multi_levels_incharge: boolean;
+}
+
+export interface InchargeLevels {
+	order: number;
+	incharge: string[];
+	incharge_officers: string[];
+	status?: string;
+}
+export interface InchargeFormModel {
+	uploadFromRecruiter: boolean;
+	uploadFromHiringManager: boolean;
+	uploadFromAgency: boolean;
+	uploadFromCandidate: boolean;
+	uploadFromOfficer: boolean;
+	incharge_officers: string[];
 }
 
 export interface ActionCategory {

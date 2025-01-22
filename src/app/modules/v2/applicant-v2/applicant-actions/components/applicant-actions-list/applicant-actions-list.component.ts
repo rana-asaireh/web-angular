@@ -963,7 +963,10 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 				this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_APPLY_APPLICANT),
 			[APPLICANT_ACTIONS_KEYS.MOVE_TO_PREVIOUS_APPLICATION]: () => true,
 			[APPLICANT_ACTIONS_KEYS.MOVE_TO_NEXT_APPLICATION]: () => true,
-			[APPLICANT_ACTIONS_KEYS.VIEW_SORTING_CRITIRIAS]: () => true,
+			[APPLICANT_ACTIONS_KEYS.VIEW_SORTING_CRITIRIAS]: () =>
+				this.permissionsService.isAllowedAction(APPLICANT_ACTIONS_KEYS.VIEW_SORTING_CRITIRIAS, {
+					applicationData: this.applicantData,
+				}),
 		};
 	}
 

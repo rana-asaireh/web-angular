@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, OnDestroy } from '@angular/core';
 import { InputBase } from './input-base';
 import { AbstractControl, FormGroup } from '@angular/forms';
 import { CONTROLLER_TYPES } from '@shared/constants/inputs';
@@ -10,7 +10,7 @@ import { isNotNullable } from '@shared/utilities/object';
 	templateUrl: './form-input.component.html',
 	styleUrls: ['./form-input.component.scss'],
 })
-export class FormInputComponent {
+export class FormInputComponent implements OnDestroy {
 	@Input() input: InputBase<any>;
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() datepickerDisabled = false;
@@ -176,5 +176,15 @@ export class FormInputComponent {
 
 	get field(): AbstractControl | null {
 		return this.form.get(this.input.key);
+	}
+
+	removeController(): void {
+		this.form.removeControl(this.input.key);
+	}
+
+	ngOnDestroy(): void {
+		if (this.input?.config?.removeControllerOnDestroy) {
+			this.removeController();
+		}
 	}
 }

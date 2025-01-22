@@ -730,26 +730,28 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 
 	loadOffers(params: { page?: number; job_title?: string }, isRejectedOfferType: boolean): void {
 		this.modal.componentInstance.loading = true;
-		this.dashboardV2Service
-			.getOffersData({ params, ...this.route.snapshot.queryParams }, isRejectedOfferType)
-			.subscribe(
-				data => {
-					if (this.modal) {
-						this.modal.componentInstance.rows = this.dashboardV2Service.mapOffersDetailsToDashboardColumns(
-							data,
-							isRejectedOfferType,
-						);
-						this.pagination.page = params.page || 1;
-						this.pagination.collectionSize = data.totalDocs;
-						this.pagination.pageSize = 10;
-						this.modal.componentInstance.pagination = this.pagination;
-						this.modal.componentInstance.loading = false;
-					}
-				},
-				() => {
+		const requestParams = {
+			...params,
+			...this.route.snapshot.queryParams,
+		};
+		this.dashboardV2Service.getOffersData({ params: requestParams }, isRejectedOfferType).subscribe(
+			data => {
+				if (this.modal) {
+					this.modal.componentInstance.rows = this.dashboardV2Service.mapOffersDetailsToDashboardColumns(
+						data,
+						isRejectedOfferType,
+					);
+					this.pagination.page = params.page || 1;
+					this.pagination.collectionSize = data.totalDocs;
+					this.pagination.pageSize = 10;
+					this.modal.componentInstance.pagination = this.pagination;
 					this.modal.componentInstance.loading = false;
-				},
-			);
+				}
+			},
+			() => {
+				this.modal.componentInstance.loading = false;
+			},
+		);
 	}
 
 	exportToExcel(): void {
