@@ -27,7 +27,6 @@ import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisiti
 import { ToastService } from '@shared/services/toast/toast.service';
 import { EvaluationFormService } from '../../../evaluation-form.service';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import { EvaluationFormLayoutService } from '@modules/admin/evaluation-form/evaluation-form-layout-list/evaluation-form-layout.service';
 
 @Component({
 	selector: 'hyr-evaluation-form-layout-preview',
@@ -79,7 +78,6 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 		private toastService: ToastService,
 		private evaluationFormService: EvaluationFormService,
 		private modalService: NgbModal,
-		private evaluationFormLayoutService: EvaluationFormLayoutService,
 		private cdr: ChangeDetectorRef,
 	) {}
 
@@ -206,7 +204,7 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 		} else if (submit) {
 			this.form.markAllAsTouched();
 			this.cdr.detectChanges();
-			this.evaluationFormLayoutService.scrollToRequiredField();
+			this.evaluationFormService.scrollToRequiredField();
 			if (this.form.valid) {
 				const modalReference = this.modalService.open(ModalComponent);
 				modalReference.componentInstance.header = this.translateService.instant(
