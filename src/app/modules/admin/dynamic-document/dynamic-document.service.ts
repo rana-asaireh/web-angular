@@ -136,7 +136,7 @@ export class DynamicDocumentService {
 							marital_status,
 							visa_status,
 						} = jobseeker;
-
+						const { coordinator_name = '', coordinator_phone_number = '', translations } = hospital;
 						const { emergency_content_details = [], relative_working_in_ksu_details = [] } =
 							custom_fields || {};
 						const summaryOfQualificationTable = this.generateSummaryOfQualificationsTable({
@@ -259,7 +259,7 @@ export class DynamicDocumentService {
 							},
 							{
 								name: '${Hospital_Name}',
-								value: hospital ? (hospital as any)?.translations[lang]?.job_post : '',
+								value: translations?.[lang]?.job_post || '',
 							},
 							{
 								name: '${Hospital_Address}',
@@ -267,11 +267,11 @@ export class DynamicDocumentService {
 							},
 							{
 								name: '${Coordinator_Name}',
-								value: hospital?.coordinator_name || '',
+								value: coordinator_name,
 							},
 							{
 								name: '${Coordinator_Phone_Number}',
-								value: hospital?.coordinator_phone_number || '',
+								value: coordinator_phone_number,
 							},
 							{
 								name: '${Age}',
