@@ -62,6 +62,7 @@ import { SortingCriteriaModel } from '@shared/models/sorting-criteria.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { generateDateObject } from '@shared/utilities/dates';
+import { JobPost } from '@shared/models/job-post-item.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -419,9 +420,9 @@ export class TalentAcquisitionService {
 		);
 	}
 
-	getJobPostById({ id, agencyId }: { id: string; agencyId?: string }): Observable<any> {
+	getJobPostById({ id, agencyId }: { id: string; agencyId?: string }): Observable<JobPost> {
 		return this.http
-			.get(`${apiPaths.admin.jobPosting.getItem.replace('{job_post_id}', id)}`, {
+			.get<JobPost>(`${apiPaths.admin.jobPosting.getItem.replace('{job_post_id}', id)}`, {
 				params: agencyId ? { agency: agencyId } : {},
 			})
 			.pipe(

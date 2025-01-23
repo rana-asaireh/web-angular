@@ -159,7 +159,7 @@ export class ApplicationPageComponent implements OnInit, OnDestroy {
 	}
 
 	loadJobPost(id: string): void {
-		this.talentAcquisitionService.getJobPostById({ id }).subscribe((data: JobPost) => {
+		this.talentAcquisitionService.getJobPostById({ id }).subscribe(data => {
 			this.jobPost = data;
 			if (this.isAdmin) {
 				const cuurentStageClone = data.stages_clone.find(
