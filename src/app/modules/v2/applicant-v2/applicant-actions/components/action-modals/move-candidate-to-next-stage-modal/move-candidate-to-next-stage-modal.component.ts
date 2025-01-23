@@ -99,9 +99,6 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 	}
 
 	hideNotifyCandidate(): boolean {
-		if (!this.notifyCandidateOnceMoved) {
-			return false;
-		}
 		if (this.nextStage.actions?.length) {
 			const nextStageActionName = this.nextStage.actions[0]?.name;
 			if (
