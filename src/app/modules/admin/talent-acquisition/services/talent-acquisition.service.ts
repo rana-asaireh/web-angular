@@ -419,12 +419,16 @@ export class TalentAcquisitionService {
 		);
 	}
 
-	getJobPostById({ id, params = {} }: { id: string; params?: { [key: string]: string } }): Observable<any> {
-		return this.http.get(`${apiPaths.admin.jobPosting.getItem.replace('{job_post_id}', id)}`, { params }).pipe(
-			map((data: any) => {
-				return data;
-			}),
-		);
+	getJobPostById({ id, agencyId }: { id: string; agencyId?: string }): Observable<any> {
+		return this.http
+			.get(`${apiPaths.admin.jobPosting.getItem.replace('{job_post_id}', id)}`, {
+				params: agencyId ? { agency: agencyId } : {},
+			})
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
 	}
 
 	updateJobNominee(jobPostId: string, nominateId: string, params: UpdateNominatedCandidate): Observable<any> {
