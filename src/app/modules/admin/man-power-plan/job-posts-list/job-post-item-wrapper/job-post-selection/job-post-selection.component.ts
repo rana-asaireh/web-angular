@@ -61,10 +61,8 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 			hideTopLabel: true,
 		},
 	});
-	isTherePendingJobs = false;
 	hasSelectedItems = false;
-	canShowActionButtons = false;
-	selectedJobsLength = 0;
+	numberOfSelectedPendingJobs = 0;
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -85,7 +83,7 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 		if (this.AssignRecruiterWebSettingEnabled) {
 			this.getCurrentUserOrgStructuresUnit();
 		}
-		this.selectedJobsLength = this.selectedJobs.length;
+		this.getNumberOfSelectedPendingJobs();
 	}
 
 	getCurrentUserOrgStructuresUnit(): void {
@@ -114,10 +112,15 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes?.selectedJobs?.currentValue) {
-			this.selectedJobsLength = this.selectedJobs.length;
+			this.getNumberOfSelectedPendingJobs();
 			this.updateSelectionCounter();
-			this.prepareJobList();
-			this.updatedHasSelectedItems();
+			if (!this.allSelected) {
+				this.prepareJobList();
+			}
+			this.checkHasSelectedPendingJobs();
+			if (this.numberOfSelectedPendingJobs === 0) {
+				this.resetSelectionIfNoPendingJobs();
+			}
 		}
 	}
 
@@ -155,12 +158,10 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 	}
 
 	prepareJobList(): void {
-		if (!this.allSelected) {
-			this.selectedJobPostList = this.jobPostListService.findJobsByIds({
-				selectedJobsIds: this.selectedJobs,
-				jobPostList: this.jobPostList,
-			});
-		}
+		this.selectedJobPostList = this.jobPostListService.findJobsByIds({
+			selectedJobsIds: this.selectedJobs,
+			jobPostList: this.jobPostList,
+		});
 	}
 
 	openAddRecruiterModal(action: JobAction): void {
@@ -327,28 +328,31 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 		}
 	}
 
-	updatedHasSelectedItems(): void {
+	checkHasSelectedPendingJobs(): void {
 		this.hasSelectedItems =
-			(this.allSelected && !this.selectedJobs.length) ||
+			(this.allSelected && !this.numberOfSelectedPendingJobs) ||
 			(!this.allSelected &&
-				(!!this.selectFirstPage?.value || !!this.selectedJobs.length || !!this.selectedCount));
-
-		if (this.selectedJobs.length === 0) {
-			this.form.controls.selectFirstPage.setValue(false);
-			this.selectFirstPage.value = false;
-			this.form.controls.selectAllPage.setValue(false);
-			this.selectAllPage.value = false;
-		}
+				(!!this.selectFirstPage?.value || !!this.numberOfSelectedPendingJobs || !!this.selectedCount));
 	}
 
 	resetJobSelectionStates(): void {
 		this.form?.controls?.selectFirstPage?.setValue(false);
 		this.selectFirstPage.value = false;
 		this.selectedJobs = [];
-		this.isTherePendingJobs = false;
 		this.allSelected = false;
 		this.selectedCount = 0;
 		this.form?.controls?.selectAllPage?.setValue(false);
 		this.dataReseted.emit();
+	}
+
+	getNumberOfSelectedPendingJobs(): void {
+		this.numberOfSelectedPendingJobs = this.selectedJobs.length;
+	}
+
+	resetSelectionIfNoPendingJobs() {
+		this.form.controls?.selectFirstPage?.setValue(false);
+		this.selectFirstPage.value = false;
+		this.form.controls?.selectAllPage?.setValue(false);
+		this.selectAllPage.value = false;
 	}
 }
