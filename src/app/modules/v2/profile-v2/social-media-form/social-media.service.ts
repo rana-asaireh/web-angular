@@ -1,6 +1,4 @@
 import { Injectable } from '@angular/core';
-import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
-import { InputBase } from '@shared/components/form-inputs/input-base';
 import { PROFILE_SOCIAL_MEDIA, SOCIAL_MEDIA_REGEX } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
@@ -10,7 +8,7 @@ import { Profile } from '@shared/models/profile.model';
 	providedIn: 'root',
 })
 export class SocialMediaService {
-	socialMediaSchemas: Record<string, { label: string; pattern: RegExp }> = {
+	socialMediaInputData: Record<string, { label: string; pattern: RegExp }> = {
 		facebook_url: {
 			label: 'job_seeker.facebook_url',
 			pattern: SOCIAL_MEDIA_REGEX.FACEBOOK,
@@ -28,26 +26,33 @@ export class SocialMediaService {
 			pattern: SOCIAL_MEDIA_REGEX.SKYPE,
 		},
 	};
-	generateSocialMediaSchemas({
+
+	generateSocialMediaInputsData({
 		formData,
 	}: {
 		formData: Profile;
-	}): { key: string; icon: string; input: DynamicInput }[] {
-		return Object.values(PROFILE_SOCIAL_MEDIA).map(({ key, icon }) => {
+	}): { inputs: { key: string; icon: string; input: DynamicInput }[]; selectedSocials: string[] } {
+		const selectedSocials: string[] = [];
+		const inputs = Object.values(PROFILE_SOCIAL_MEDIA).map(({ key, icon }) => {
+			const sociaMediaInputAnswer = formData[key];
+			if (sociaMediaInputAnswer) {
+				selectedSocials.push(key);
+			}
 			return {
 				key,
 				icon,
-				input: this.createSchema({
+				input: this.createSocialMediaInputSchema({
 					key,
-					pattern: this.socialMediaSchemas[key].pattern,
-					label: this.socialMediaSchemas[key].label,
-					answer: formData[key as keyof Profile] || [],
+					pattern: this.socialMediaInputData[key].pattern,
+					label: this.socialMediaInputData[key].label,
+					answer: sociaMediaInputAnswer || [],
 				}),
 			};
 		});
+		return { inputs, selectedSocials };
 	}
 
-	createSchema({
+	createSocialMediaInputSchema({
 		key,
 		pattern,
 		label,
@@ -75,25 +80,25 @@ export class SocialMediaService {
 		};
 	}
 
-	getSocialMediaDropdownInput({ value }: { value: string[] }): InputBase<string[]> {
-		const options = Object.entries(this.socialMediaSchemas).map(([key, { label }], index) => {
+	getSocialMediaDropDownOptions(): { _id: string; option: string }[] {
+		return Object.entries(this.socialMediaInputData).map(([key, { label }]) => {
 			return {
-				id: index + 1,
-				key,
-				value: label,
-				disabled: false,
+				_id: key,
+				option: label,
 			};
 		});
+	}
 
-		return new Dropdown({
+	getSocialMediaDropdownInput({ answer }: { answer: string[] }): DynamicInput {
+		const options = this.getSocialMediaDropDownOptions();
+
+		return {
 			key: 'social_media',
 			label: 'job_seeker.select_social_media',
-			placeholder: 'others.select',
-			value,
+			type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 			options,
-			config: {
-				multiple: true,
-			},
-		});
+			config: { multiple: true },
+			answer,
+		};
 	}
 }

@@ -1,9 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { InputBase } from '@shared/components/form-inputs/input-base';
 import { Profile } from '@shared/models/profile.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
-import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { SocialMediaService } from './social-media.service';
 
 @Component({
@@ -14,41 +12,32 @@ import { SocialMediaService } from './social-media.service';
 export class SocialMediaFormComponent implements OnInit {
 	@Input() formGroup = new FormGroup({});
 	@Input() formData!: Profile;
-
-	socialMediaDropDown?: InputBase<string[]>;
-
+	socialMediaDropDown?: DynamicInput;
 	selectedSocials: string[] = [];
-	allSocialMedia: { key: string; icon: string; input: DynamicInput }[] = [];
+	socialMediaInputsSchema: { key: string; icon: string; input: DynamicInput }[] = [];
 
-	constructor(private socialInputsGenerator: SocialMediaService, private inputsGenerator: InputsGeneratorService) {}
+	constructor(private socialMediaService: SocialMediaService) {}
 
 	ngOnInit(): void {
-		this.getAllSocialMedia();
+		this.getSocialMediaInputsSchema();
 		this.getSocialMediaDropdownInput();
-		this.addSocialMediaDropDownToFoumGroup();
-		this.fillFormControlValues();
 	}
 
-	getAllSocialMedia(): void {
-		this.allSocialMedia = this.socialInputsGenerator.generateSocialMediaSchemas({ formData: this.formData });
+	getSocialMediaInputsSchema(): void {
+		const { inputs, selectedSocials } = this.socialMediaService.generateSocialMediaInputsData({
+			formData: this.formData,
+		});
+		this.socialMediaInputsSchema = inputs;
+		this.selectedSocials = selectedSocials;
 	}
 
 	getSocialMediaDropdownInput(): void {
-		this.socialMediaDropDown = this.socialInputsGenerator.getSocialMediaDropdownInput({
-			value: this.selectedSocials,
+		this.socialMediaDropDown = this.socialMediaService.getSocialMediaDropdownInput({
+			answer: this.selectedSocials,
 		});
 	}
 
-	addSocialMediaDropDownToFoumGroup(): void {
-		if (this.socialMediaDropDown) {
-			this.formGroup.addControl(
-				'social_media',
-				this.inputsGenerator.generateFormControl(this.socialMediaDropDown),
-			);
-		}
-	}
-
-	dropDownChange({ selectedSocialItems }: { selectedSocialItems: string[] }): void {
+	socialMediaDropDownChange({ selectedSocialItems }: { selectedSocialItems: string[] }): void {
 		this.selectedSocials = selectedSocialItems;
 	}
 
@@ -59,14 +48,5 @@ export class SocialMediaFormComponent implements OnInit {
 
 	clearAllSocialInputs(): void {
 		this.selectedSocials = [];
-	}
-
-	fillFormControlValues(): void {
-		this.allSocialMedia.forEach(social => {
-			const value = this.formData?.[social.key as keyof Profile];
-			if (value) {
-				this.selectedSocials.push(social.key);
-			}
-		});
 	}
 }
