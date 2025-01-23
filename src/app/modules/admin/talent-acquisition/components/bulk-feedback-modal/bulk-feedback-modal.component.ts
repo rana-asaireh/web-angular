@@ -169,7 +169,7 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 	loadWebsiteSettings(): void {
 		const websiteSettings = this.webSiteSettingsServise.getWebsiteSettings();
 		this.showPreviousStage = websiteSettings.allow_move_to_previous_stage;
-		this.initNotifyCandidateInput(!!websiteSettings.notify_candidate_once_moved);
+		this.initNotifyCandidateInput(!!!websiteSettings.notify_candidate);
 		if (websiteSettings.matching_score_enabled) {
 			this.filter = {
 				...this.filter,

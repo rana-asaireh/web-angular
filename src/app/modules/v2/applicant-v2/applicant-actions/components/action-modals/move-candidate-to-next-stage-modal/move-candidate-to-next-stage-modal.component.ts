@@ -99,16 +99,18 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 	}
 
 	hideNotifyCandidate(): boolean {
+		if (!this.notifyCandidateOnceMoved) {
+			return false;
+		}
 		if (this.nextStage.actions?.length) {
 			if (
 				this.nextStage.name === STAGE_ACTIONS.JUNK ||
-				(this.nextStage.actions[0]?.name === STAGE_ACTIONS.OFFER_CYCLE && !this.notifyCandidateOnceMoved) ||
-				(this.nextStage.actions[0]?.name === STAGE_ACTIONS.INTERVIEW && !this.notifyCandidateOnceMoved)
+				this.nextStage.actions[0]?.name === STAGE_ACTIONS.OFFER_CYCLE ||
+				this.nextStage.actions[0]?.name === STAGE_ACTIONS.INTERVIEW
 			) {
 				return false;
 			}
 		} else if (
-			!this.notifyCandidateOnceMoved &&
 			!this.nextStage.actions?.length &&
 			![STAGE_ORDER.SUCCESSFUL, STAGE_ORDER.UNSUCCESSFUL].includes(this.nextStage.order)
 		) {
@@ -163,7 +165,7 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 
 	getWebsiteSettings(): void {
 		const websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		this.initNotifyCandidateInput(!websiteSettings.notify_candidate);
 		this.notifyCandidateOnceMoved = websiteSettings?.notify_candidate_once_moved;
-		this.initNotifyCandidateInput(this.notifyCandidateOnceMoved);
 	}
 }
