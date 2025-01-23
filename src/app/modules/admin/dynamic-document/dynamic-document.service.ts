@@ -271,7 +271,7 @@ export class DynamicDocumentService {
 							},
 							{
 								name: '${Coordinator_Phone_Number}',
-								value: hospital.coordinator_phone_number || '',
+								value: hospital?.coordinator_phone_number || '',
 							},
 							{
 								name: '${Age}',
@@ -450,10 +450,8 @@ export class DynamicDocumentService {
 			return address || '';
 		}
 		const { google_api_key, google_api_link } = this.websiteSettings;
-		const hospitalLocation = google_api_link + '?key=' + google_api_key + '&q=' + address?.replace(/ /g, '+');
-		const hospitalLocationInHTML = hospitalLocation
-			? `<a target='blank' href=${hospitalLocation}>${address}</a>`
-			: '';
+		const hospitalLocationLink = `${google_api_link}?key=${google_api_key}&q=${address?.replace(/ /g, '+')}`;
+		const hospitalLocationInHTML = `<a target='blank' href=${hospitalLocationLink}>${address}</a>`;
 		return hospitalLocationInHTML;
 	}
 

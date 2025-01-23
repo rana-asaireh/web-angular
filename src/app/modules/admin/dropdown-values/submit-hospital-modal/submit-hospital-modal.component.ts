@@ -91,12 +91,13 @@ export class SubmitHospitalModalComponent implements OnInit {
 		);
 		this.namesList = this.formGroup.get('translations') as FormArray;
 		if (this.hospital) {
-			this.email.answer = [this.hospital?.email];
-			this.address.answer = [this.hospital?.address];
-			this.coordinatorName.answer = [this.hospital?.coordinator_name || ''];
-			this.coordinatorPhoneNumber.answer = [this.hospital?.coordinator_phone_number || ''];
-			this.showOnMap.value = this.hospital?.show_on_map;
-			this.placeToSearchFor = this.hospital?.address;
+			const { email, address, coordinator_name = '', coordinator_phone_number = '', show_on_map } = this.hospital;
+			this.email.answer = [email];
+			this.address.answer = [address];
+			this.coordinatorName.answer = [coordinator_name];
+			this.coordinatorPhoneNumber.answer = [coordinator_phone_number];
+			this.showOnMap.value = show_on_map;
+			this.placeToSearchFor = address;
 		}
 	}
 
@@ -120,14 +121,14 @@ export class SubmitHospitalModalComponent implements OnInit {
 			});
 			let payload: any = {};
 			if (!this.hospital) {
+				const { translations, showOnMap, coordinator_name, coordinator_phone_number } = this.formGroup?.value;
 				payload = {
-					name:
-						this.formGroup?.value?.translations?.[1]?.EN?.name || this.formGroup?.value?.translations.name,
+					name: translations?.[1]?.EN?.name || translations?.name,
 					...this.formGroup.value,
 					translations: this.translations,
-					show_on_map: this.formGroup?.value?.showOnMap || false,
-					coordinator_name: this.formGroup?.value?.coordinator_name || false,
-					coordinator_phone_number: this.formGroup?.value?.coordinator_phone_number || false,
+					show_on_map: showOnMap || false,
+					coordinator_name,
+					coordinator_phone_number,
 				};
 			} else if (this.hospital) {
 				payload = {
