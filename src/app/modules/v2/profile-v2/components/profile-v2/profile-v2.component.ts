@@ -82,7 +82,7 @@ export class ProfileV2Component implements OnInit {
 				professionalInformation: (data: { [key: string]: string }, index: number) =>
 					this.apiCallFunctionTemplate(
 						'submitProfessionalInformation',
-						'professional_experience_v3',
+						'professional_experience',
 						data,
 						index,
 					),
