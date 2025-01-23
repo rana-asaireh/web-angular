@@ -165,7 +165,7 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 	}
 
 	openAddRecruiterModal(action: JobAction): void {
-		const currentSelectedJobs: JobPost[] = this.getCurrentAllSelected();
+		const currentSelectedPendingJobs: JobPost[] = this.getCurrentAllSelectedPendingJobs();
 		if (this.selectedCount && !this.selectedJobPostList.length && !this.allSelected) {
 			this.prepareJobList();
 		}
@@ -174,7 +174,7 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 			backdrop: 'static',
 		});
 		this.addRecruiterModalRef.componentInstance.jobPostList = this.allSelected
-			? currentSelectedJobs
+			? currentSelectedPendingJobs
 			: this.selectedJobPostList;
 		this.addRecruiterModalRef.componentInstance.bulkApprove = true;
 		this.addRecruiterModalRef.componentInstance.selectAllJobs = this.allSelected;
@@ -189,7 +189,7 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 		);
 	}
 
-	getCurrentAllSelected(): JobPost[] {
+	getCurrentAllSelectedPendingJobs(): JobPost[] {
 		return this.allSelected
 			? this.jobPostListService.findJobsByIds({
 					selectedJobsIds: this.selectedJobs,
