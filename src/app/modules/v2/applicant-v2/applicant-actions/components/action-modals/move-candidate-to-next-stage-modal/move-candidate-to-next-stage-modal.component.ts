@@ -98,9 +98,10 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 		this.modal.dismiss(false);
 	}
 
-	hideNotifyCandidate(): boolean {
-		if (this.nextStage.actions?.length) {
-			const nextStageActionName = this.nextStage.actions[0]?.name;
+	shouldShowNotifyCandidateCheckBox(): boolean {
+		const nextStageActionsLength = this.nextStage.actions?.length;
+		if (nextStageActionsLength) {
+			const nextStageActionName = this.nextStage?.actions?.[0]?.name;
 			if (
 				this.nextStage.name === STAGE_ACTIONS.JUNK ||
 				nextStageActionName === STAGE_ACTIONS.OFFER_CYCLE ||
@@ -109,7 +110,7 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 				return false;
 			}
 		} else if (
-			!this.nextStage.actions?.length &&
+			!nextStageActionsLength &&
 			![STAGE_ORDER.SUCCESSFUL, STAGE_ORDER.UNSUCCESSFUL].includes(this.nextStage.order)
 		) {
 			return false;
