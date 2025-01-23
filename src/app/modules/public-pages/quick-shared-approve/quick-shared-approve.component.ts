@@ -8,7 +8,7 @@ import { AcceptOfferModalComponent } from '@shared/components/accept-offer-modal
 import { ApplicationDetailService } from '../../admin/talent-acquisition/application-page/application-detail.service';
 import { TranslateService } from '@ngx-translate/core';
 import { ActionStatus, PublicAction } from '@shared/models/public-action-modal';
-import { Applicant, ApplicantDocument, InterviewSlotGET, JobSeeker } from '@shared/models/applicant';
+import { Applicant, ApplicantDocument, JobSeeker } from '@shared/models/applicant';
 import { Admin, JobPostGETModel } from '@shared/models/job-post.model';
 import { HireOfferModel } from '@shared/models/hiring-offer.model';
 import { AcceptProfileModalComponent } from '@shared/components/accept-profile-modal/accept-profile-modal.component';
@@ -44,7 +44,7 @@ export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 	jobPost!: JobPostGETModel;
 	approver!: Admin | JobSeeker;
 	interview!: InterviewGETModel;
-	interviewSlot!: InterviewSlotGET;
+	interviewSlot!: InterviewGETModel;
 	actionStatus!: ActionStatus;
 	interviews?: InterviewGETModel[];
 	documents?: ApplicantDocument[];

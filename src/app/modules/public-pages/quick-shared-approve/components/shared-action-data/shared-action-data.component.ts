@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
-import { Applicant, ApplicantDocument, InterviewSlotGET, JobSeeker } from '@shared/models/applicant';
+import { Applicant, ApplicantDocument, JobSeeker } from '@shared/models/applicant';
 import { HireOfferModel } from '@shared/models/hiring-offer.model';
 import { InterviewGETModel } from '@shared/models/interview.model';
 import { Admin, JobPostGETModel } from '@shared/models/job-post.model';
@@ -22,7 +22,7 @@ export class SharedActionDataComponent implements OnInit {
 	@Input() actionType!: string;
 	@Input() jobItem!: Applicant;
 	@Input() interview!: InterviewGETModel;
-	@Input() interviewSlot!: InterviewSlotGET;
+	@Input() interviewSlot!: InterviewGETModel;
 	@Input() approver!: Admin | JobSeeker;
 	@Input() interviews?: InterviewGETModel[];
 	@Input() documents?: ApplicantDocument[];

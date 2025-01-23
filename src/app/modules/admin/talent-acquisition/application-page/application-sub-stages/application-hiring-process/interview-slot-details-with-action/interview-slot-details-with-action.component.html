@@ -1,11 +1,20 @@
-<hyr-interview-slot-details
-	[interviewForm]="interviewForm"
-	[activeInterview]="interviewSlot"
-></hyr-interview-slot-details>
-<hyr-interview-action-behalf-of-candidate
-	[interview]="interviewSlot"
-	[interviewSlot]="true"
-	[editableMode]="editableMode"
-	[application]="application"
-	(refreshApplicant)="refreshApplicant.emit({})"
-></hyr-interview-action-behalf-of-candidate>
+<hyr-primary-card-wrapper [showHeader]="true" [withH100]="true">
+	<ng-template #headerTemplate>
+		<div class="d-flex justify-content-between align-items-center">
+			<h6 class="font-weight-bolder">
+				{{ 'talent_acquisition.interview_details' | translate }}
+			</h6>
+		</div>
+	</ng-template>
+	<ng-template #itemTemplate>
+		<hyr-interview-details [interview]="interviewSlot"></hyr-interview-details>
+		<div class="border-bottom mx-n3"></div>
+		<hyr-interview-action-behalf-of-candidate
+			[interview]="interviewSlot"
+			[interviewSlot]="true"
+			[editableMode]="editableMode"
+			[application]="application"
+			(refreshApplicant)="refreshApplicant.emit({})"
+		></hyr-interview-action-behalf-of-candidate>
+	</ng-template>
+</hyr-primary-card-wrapper>

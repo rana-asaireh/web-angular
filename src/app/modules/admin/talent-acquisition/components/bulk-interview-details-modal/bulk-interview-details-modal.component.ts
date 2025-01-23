@@ -1,10 +1,11 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { InterviewSlotGET, InterviewSlots } from '@shared/models/applicant';
+import { InterviewSlots } from '@shared/models/applicant';
 import { Pagination } from '@shared/models/pagination.model';
 import { TalentAcquisitionService } from '../../services/talent-acquisition.service';
 import { getPaginationInitials } from '@shared/constants/general';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
+import { InterviewGETModel } from '@shared/models/interview.model';
 
 @Component({
 	selector: 'hyr-bulk-interview-details-modal',
@@ -18,11 +19,13 @@ export class BulkInterviewDetailsModalComponent implements OnInit {
 	pagination: Pagination = getPaginationInitials();
 	interviewForm: FormGroup = new FormGroup({});
 	interviewSlots: InterviewSlots | undefined;
-	interviewSlotList: InterviewSlotGET[] = [];
+	interviewSlotList: InterviewGETModel[] = [];
 	constructor(private talentAcquisitionService: TalentAcquisitionService) {}
 	modalSchema: ModalWrapper = {
 		title: 'talent_acquisition.Invitations_details',
 		closeLabel: 'talent_acquisition.cancel',
+		withPadding: false,
+		isHeaderWithBorder: true,
 		isSubmitButtonShown: false,
 		isCloseButtonShown: true,
 	};
@@ -53,7 +56,7 @@ export class BulkInterviewDetailsModalComponent implements OnInit {
 		};
 		this.talentAcquisitionService.listInterviewSlotsDetails(params).subscribe(res => {
 			this.interviewSlots = res;
-			this.interviewSlotList = res.docs as InterviewSlotGET[];
+			this.interviewSlotList = res.docs as InterviewGETModel[];
 			this.setPagination(res?.page || 1, res.totalDocs, res.limit);
 		});
 	}

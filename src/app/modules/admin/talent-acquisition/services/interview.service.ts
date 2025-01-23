@@ -24,6 +24,7 @@ import { FormGroup } from '@angular/forms';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { InterviewDateTimePopUpComponent } from '@shared/components/interviews/interview-slot-details/interview-date-time-pop-up/interview-date-time-pop-up.component';
 
 @Injectable({
 	providedIn: 'root',
@@ -328,5 +329,38 @@ export class InterviewService {
 		interviewForm.controls?.interviewId?.patchValue(
 			websiteSettings?.online_meeting?.[interviewForm?.value?.meetingLinkType]?.link,
 		);
+	}
+
+	getApplicationLink({ application, jobseeker }: { time: string; jobseeker?: string; application?: string }): string {
+		return application
+			? `<a href='/admin/talent-acquisition/application-details/${application}'> ${jobseeker || ''}</a>`
+			: '';
+	}
+
+	openTimeDetailsForInterview({ interview }: { interview: InterviewGETModel }): void {
+		const timeSlots =
+			interview?.time_slots?.map((slot: any) => {
+				return { time: slot, link: this.getApplicationLink(slot), timezone: interview.timezone };
+			}) || interview.slots;
+		const interviewDateTimePopUp = this.modalService.open(InterviewDateTimePopUpComponent);
+		interviewDateTimePopUp.componentInstance.timeSlots = timeSlots;
+		interviewDateTimePopUp.result.then(
+			() => {},
+			() => {},
+		);
+	}
+
+	checkIfBulkinterview({
+		interview,
+		isjobSeekerView,
+	}: {
+		interview: InterviewGETModel;
+		isjobSeekerView: boolean;
+	}): boolean {
+		return !!(interview.start_from && !isjobSeekerView);
+	}
+
+	modifyGmtWithTimeZone({ timezone, timezoneOffset }: { timezone: string; timezoneOffset: string }): string {
+		return `GMT ${timezoneOffset} ${timezone}`;
 	}
 }

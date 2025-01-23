@@ -89,7 +89,6 @@ import { EvaluationRecommendationComponent } from '@shared/components/survey-com
 import { SelectCategoryComponent } from '@shared/components/survey-components/select-category/select-category.component';
 import { FormTopSectionComponent } from '@shared/components/survey-components/form-top-section/form-top-section.component';
 import { AddCategoryFormComponent } from '@shared/components/survey-components/select-category/add-category-form/add-category-form.component';
-import { InterviewSlotDetailsComponent } from '@shared/components/interviews/interview-slot-details/interview-slot-details.component';
 import { InterviewActionDetailsComponent } from '@shared/components/interview-action-details/interview-action-details.component';
 import { JobInterviewStageComponent } from '@shared/components/interviews/job-interview-stage/job-interview-stage.component';
 import { ModalWrapperComponent } from './components/hyr-ui/components/modal-wrapper/modal-wrapper.component';
@@ -177,6 +176,7 @@ import { InputColorComponent } from '../modules/admin/settings/theme/input-color
 import { ExportableFieldsComponent } from './components/exportable-fields/exportable-fields.component';
 import { ExportFieldsCheckboxComponent } from './components/exportable-fields-checkbox/exportable-fields-checkbox.component';
 import { ExportApplicationsFieldsComponent } from './components/export-applications-fields/export-applications-fields.component';
+import { InterviewDetailsComponent } from '@modules/admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/interview-action-form/interview-details/interview-details.component';
 
 const components = [
 	LazyLoadingTemplateComponent,
@@ -198,7 +198,7 @@ const components = [
 	ToastsContainerComponent,
 	FormInputComponent,
 	JobInterviewStageComponent,
-	InterviewSlotDetailsComponent,
+	InterviewDetailsComponent,
 	InterviewTypesWithIconComponent,
 	HeaderComponent,
 	LogoComponent,
