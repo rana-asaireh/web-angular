@@ -24,9 +24,8 @@
 				*ngIf="!isEvaluationFormHistory"
 			>
 				<h6 class="mb-0 mr-2">{{ 'talent_acquisition.average_score' | translate }}:</h6>
-				<h6 class="mb-0 text-primary">
-					{{ calculatedAverageScore | number: NUMBER_ROUND_2_DIGITS }} / {{ scoreFullMark }}
-				</h6>
+				<hyr-score-with-full-mark [totalScore]="calculatedAverageScore" [scoreFullMark]="scoreFullMark">
+				</hyr-score-with-full-mark>
 			</div>
 			<div *ngIf="canRequestRefillEvaluations && !isEvaluationFormHistory">
 				<hyr-button label="talent_acquisition.refill" (clicked)="openRefillModal()"></hyr-button>

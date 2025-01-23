@@ -10,7 +10,6 @@ import { EvaluationFormLayoutService } from 'src/app/modules/admin/evaluation-fo
 import { EvaluationResultsService } from './evaluation-results.service';
 import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { NUMBER_ROUND_1_DIGITS } from '@shared/constants/general';
 import { InterviewListHistoryModalComponent } from '../interview-list-history-modal/interview-list-history-modal.component';
 import { Router } from '@angular/router';
 import { EvaluationResultsModalComponent } from './evaluation-results-modal/evaluation-results-modal.component';
@@ -35,7 +34,6 @@ export class EvaluationResultsComponent implements OnInit, OnChanges {
 	scoreFullMark = 5;
 	evaluationFormLayoutContent = '';
 	isRefillEvaluationEnabled = false;
-	NUMBER_ROUND_1_DIGITS = NUMBER_ROUND_1_DIGITS;
 
 	constructor(
 		private currentUserService: CurrentUserService,

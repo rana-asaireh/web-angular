@@ -51,6 +51,6 @@
 	</div>
 	<div class="px-4 mt-4 align-self-start d-flex" *ngIf="!isPreview">
 		<h5 class="mr-2">{{ 'talent_acquisition.score' | translate }}:</h5>
-		<span class="fs-18">{{ totalScore }}/{{ scoreFullMark }}</span>
+		<hyr-score-with-full-mark [totalScore]="totalScore" [scoreFullMark]="scoreFullMark"> </hyr-score-with-full-mark>
 	</div>
 </div>

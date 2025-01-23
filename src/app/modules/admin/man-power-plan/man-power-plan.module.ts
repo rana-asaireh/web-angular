@@ -41,6 +41,7 @@ import { JobPostTranslationFieldsComponent } from './job-posts-list/job-submit/j
 import { UpdateNominationFormModalComponent } from './job-posts-list/job-submit/job-post-nomination-form/nominated-candidate-item-wrapper/update-nomination-form-modal/update-nomination-form-modal.component';
 import { NominationFormComponent } from './job-posts-list/job-submit/job-post-nomination-form/nominated-candidate-item-wrapper/nomination-form/nomination-form.component';
 import { ExportApplicationModalComponent } from './job-posts-list/job-actions/generate-report-modal/export-application-modal.component';
+import { EvaluationFormModule } from '@modules/admin/evaluation-form/evaluation-form.module';
 
 const components = [
 	JobApproversModalComponent,
@@ -90,6 +91,7 @@ const components = [
 		NgbModule,
 		ReactiveFormsModule,
 		TalentAcquisitionModule,
+		EvaluationFormModule,
 	],
 	providers: [],
 	exports: components,
