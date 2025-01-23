@@ -103,10 +103,11 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 			return false;
 		}
 		if (this.nextStage.actions?.length) {
+			const nextStageActionName = this.nextStage.actions[0]?.name;
 			if (
 				this.nextStage.name === STAGE_ACTIONS.JUNK ||
-				this.nextStage.actions[0]?.name === STAGE_ACTIONS.OFFER_CYCLE ||
-				this.nextStage.actions[0]?.name === STAGE_ACTIONS.INTERVIEW
+				nextStageActionName === STAGE_ACTIONS.OFFER_CYCLE ||
+				nextStageActionName === STAGE_ACTIONS.INTERVIEW
 			) {
 				return false;
 			}
