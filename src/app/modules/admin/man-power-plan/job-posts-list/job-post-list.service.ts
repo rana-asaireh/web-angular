@@ -1033,8 +1033,8 @@ export class JobPostListService {
 	}): void {
 		jobPostListDocs
 			?.filter(job => job?.latest_status?.status?.name === JOB_STATUS.REQUESTED_PENDING)
-			.map(job => {
-				form.get(job._id)?.setValue(isSelected);
+			.map(({ _id, ...job }) => {
+				form.get(_id)?.setValue(isSelected);
 				job.jobSelected = isSelected;
 			});
 	}
