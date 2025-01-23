@@ -34,6 +34,7 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 	cuurentLanguage = '';
 	notifyCandidate: DynamicInput | undefined;
 	notifyCandidateOnceMoved!: boolean;
+	shouldShowNotifyCandidateCheckBoxInput = false;
 
 	constructor(
 		private websiteSettingsService: WebsiteSettingsService,
@@ -63,11 +64,20 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 		};
 	}
 
+	checkShowNotifyCandidateCheckBox(): void {
+		this.shouldShowNotifyCandidateCheckBoxInput = !!(
+			this.alertTemplate?.email_enabled &&
+			this.notifyCandidateOnceMoved &&
+			this.shouldShowNotifyCandidateDependingOnStage()
+		);
+	}
+
 	getEmailTemplate(): void {
 		this.alertTemplatesService
 			.getItemByName(this.getStageName(this.nextStage))
 			.subscribe((data: AlertTemplatesResponse) => {
 				this.alertTemplate = data.docs?.[0];
+				this.checkShowNotifyCandidateCheckBox();
 			});
 	}
 
@@ -98,7 +108,7 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 		this.modal.dismiss(false);
 	}
 
-	shouldShowNotifyCandidateCheckBox(): boolean {
+	shouldShowNotifyCandidateDependingOnStage(): boolean {
 		const nextStageActionsLength = this.nextStage.actions?.length;
 		if (nextStageActionsLength) {
 			const nextStageActionName = this.nextStage?.actions?.[0]?.name;

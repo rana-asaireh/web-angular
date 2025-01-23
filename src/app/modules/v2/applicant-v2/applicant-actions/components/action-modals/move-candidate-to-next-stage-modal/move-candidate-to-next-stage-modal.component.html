@@ -2,12 +2,7 @@
 	<ng-template #itemTemplate>
 		<div class="break-word">
 			{{ modalBody }}
-			<div
-				*ngIf="
-					alertTemplate?.email_enabled && this.notifyCandidateOnceMoved && shouldShowNotifyCandidateCheckBox()
-				"
-				class="d-flex w-100 mt-4"
-			>
+			<div *ngIf="shouldShowNotifyCandidateCheckBoxInput" class="d-flex w-100 mt-4">
 				<hyr-dynamic-input-painter
 					[inputData]="notifyCandidate"
 					[formGroup]="formGroup"
