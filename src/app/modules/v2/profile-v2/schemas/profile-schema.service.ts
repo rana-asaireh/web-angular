@@ -97,7 +97,7 @@ export class ProfileSchemaService {
 					{
 						key: 'years_of_experience',
 						value: '',
-						label: 'job_seeker.year_of_experience',
+						label: 'job_seeker.years_of_experience_v1',
 						type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 						validations: {
 							exists: true,
