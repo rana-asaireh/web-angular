@@ -34,6 +34,7 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 	cuurentLanguage = '';
 	notifyCandidate: DynamicInput | undefined;
 	notifyCandidateOnceMoved!: boolean;
+	shouldShowNotifyCandidateCheckBoxInput = false;
 
 	constructor(
 		private websiteSettingsService: WebsiteSettingsService,
@@ -63,11 +64,20 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 		};
 	}
 
+	checkShowNotifyCandidateCheckBox(): void {
+		this.shouldShowNotifyCandidateCheckBoxInput = !!(
+			this.alertTemplate?.email_enabled &&
+			this.notifyCandidateOnceMoved &&
+			this.shouldShowNotifyCandidateDependingOnStage()
+		);
+	}
+
 	getEmailTemplate(): void {
 		this.alertTemplatesService
 			.getItemByName(this.getStageName(this.nextStage))
 			.subscribe((data: AlertTemplatesResponse) => {
 				this.alertTemplate = data.docs?.[0];
+				this.checkShowNotifyCandidateCheckBox();
 			});
 	}
 
@@ -98,18 +108,19 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 		this.modal.dismiss(false);
 	}
 
-	hideNotifyCandidate(): boolean {
-		if (this.nextStage.actions?.length) {
+	shouldShowNotifyCandidateDependingOnStage(): boolean {
+		const nextStageActionsLength = this.nextStage.actions?.length;
+		if (nextStageActionsLength) {
+			const nextStageActionName = this.nextStage?.actions?.[0]?.name;
 			if (
 				this.nextStage.name === STAGE_ACTIONS.JUNK ||
-				(this.nextStage.actions[0]?.name === STAGE_ACTIONS.OFFER_CYCLE && !this.notifyCandidateOnceMoved) ||
-				(this.nextStage.actions[0]?.name === STAGE_ACTIONS.INTERVIEW && !this.notifyCandidateOnceMoved)
+				nextStageActionName === STAGE_ACTIONS.OFFER_CYCLE ||
+				nextStageActionName === STAGE_ACTIONS.INTERVIEW
 			) {
 				return false;
 			}
 		} else if (
-			!this.notifyCandidateOnceMoved &&
-			!this.nextStage.actions?.length &&
+			!nextStageActionsLength &&
 			![STAGE_ORDER.SUCCESSFUL, STAGE_ORDER.UNSUCCESSFUL].includes(this.nextStage.order)
 		) {
 			return false;
