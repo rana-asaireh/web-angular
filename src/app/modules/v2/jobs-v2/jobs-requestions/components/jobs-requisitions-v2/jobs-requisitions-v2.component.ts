@@ -259,7 +259,7 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 					this.jobPostList = this.filtersV2Service.formatElasticHits(data.hits);
 					this.createPendingJobsCheckboxes();
 					if (this.selectAllJobs) {
-						this.setAllSelected({ isSelected: this.selectAllJobs });
+						this.setAllSelectedPendingJobs({ isSelected: this.selectAllJobs });
 					}
 					this.paginationService.setPagination(
 						this.paginationService.pagination?.page,
@@ -292,9 +292,9 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 		}
 	}
 
-	setAllSelected({ isSelected }: { isSelected: boolean }): void {
+	setAllSelectedPendingJobs({ isSelected }: { isSelected: boolean }): void {
 		// set all jobs with status Request pending as selected by default if use click on select all pages
-		this.jobPostListService.setAllSelected({
+		this.jobPostListService.setAllSelectedPendingJobs({
 			jobPostListDocs: this.jobPostList?.docs,
 			form: this.form,
 			isSelected,
@@ -334,7 +334,7 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 	onSelectAllPages({ isSelected }: { isSelected: boolean }): void {
 		this.selectAllJobs = isSelected;
 		this.selectedJobs = [];
-		this.setAllSelected({ isSelected });
+		this.setAllSelectedPendingJobs({ isSelected });
 		if (isSelected) {
 			this.selectedJobs = this.allPendingJobs.map(({ _id }) => _id);
 			this.selectedJobPostList = this.allPendingJobs;

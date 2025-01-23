@@ -1022,7 +1022,7 @@ export class JobPostListService {
 		});
 	}
 
-	setAllSelected({
+	setAllSelectedPendingJobs({
 		jobPostListDocs,
 		form,
 		isSelected,
