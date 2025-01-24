@@ -24,7 +24,7 @@
 				*ngIf="!isEvaluationFormHistory"
 			>
 				<h6 class="mb-0 mr-2">{{ 'talent_acquisition.average_score' | translate }}:</h6>
-				<hyr-score-with-full-mark [totalScore]="calculatedAverageScore" [scoreFullMark]="scoreFullMark">
+				<hyr-score-with-full-mark [score]="calculatedAverageScore" [scoreFullMark]="scoreFullMark">
 				</hyr-score-with-full-mark>
 			</div>
 			<div *ngIf="canRequestRefillEvaluations && !isEvaluationFormHistory">
