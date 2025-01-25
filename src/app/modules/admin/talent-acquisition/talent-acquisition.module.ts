@@ -97,7 +97,6 @@ import { InterviewerSuggestedDatesModalComponent } from './application-page/appl
 import { OfferInvitationHistoryModalComponent } from './application-page/application-sub-stages/application-hiring-process/offer-action-form/offer-invitation-history-modal/offer-invitation-history-modal.component';
 import { OnsiteInvitationOfferStatusComponent } from './application-page/application-sub-stages/application-hiring-process/offer-action-form/onsite-invitation-offer-status/onsite-invitation-offer-status.component';
 import { ExtraFieldsV2Module } from '@v2/extra-fields-v2/extra-fields-v2.module';
-import { EvaluationFormModule } from '@modules/admin/evaluation-form/evaluation-form.module';
 
 const declarations = [
 	StagesListComponent,
@@ -209,7 +208,6 @@ const declarations = [
 		InviewsModule,
 		SettingsV2Module,
 		ExtraFieldsV2Module,
-		EvaluationFormModule,
 	],
 	exports: [declarations],
 	providers: [DatePipe],

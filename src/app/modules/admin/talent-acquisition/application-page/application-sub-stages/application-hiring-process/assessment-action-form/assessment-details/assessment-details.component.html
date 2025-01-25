@@ -69,7 +69,7 @@
 					[ngClass]="getResultBackgroundClass()"
 				>
 					<hyr-score-with-full-mark
-						class="fs-18"
+						[ngClass]="getResultClass()"
 						[currentScore]="assessment.total_score"
 						[totalScore]="assessment.assessment?.score"
 					>
