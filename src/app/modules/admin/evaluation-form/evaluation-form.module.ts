@@ -22,7 +22,6 @@ import { ContentViewerComponent } from './dynamic-content-viewer';
 import { EvaluationFormThemeListComponent } from './evaluation-form-theme/evaluation-form-theme-list/evaluation-form-theme-list.component';
 import { EvaluationFormThemeSubmitComponent } from './evaluation-form-theme/evaluation-form-theme-submit/evaluation-form-theme-submit.component';
 import { SettingsV2Module } from '@v2/settings-v2/settings-v2.module';
-import { ScoreWithFullMarkComponent } from './standard-evaluation/score-with-full-mark/score-with-full-mark.component';
 
 @NgModule({
 	declarations: [
@@ -42,7 +41,6 @@ import { ScoreWithFullMarkComponent } from './standard-evaluation/score-with-ful
 		ContentViewerComponent,
 		EvaluationFormThemeListComponent,
 		EvaluationFormThemeSubmitComponent,
-		ScoreWithFullMarkComponent,
 	],
 	imports: [
 		CommonModule,
@@ -54,6 +52,6 @@ import { ScoreWithFullMarkComponent } from './standard-evaluation/score-with-ful
 		NgbTooltipModule,
 		SettingsV2Module,
 	],
-	exports: [StandardEvaluationFormComponent, ScoreWithFullMarkComponent],
+	exports: [StandardEvaluationFormComponent],
 })
 export class EvaluationFormModule {}

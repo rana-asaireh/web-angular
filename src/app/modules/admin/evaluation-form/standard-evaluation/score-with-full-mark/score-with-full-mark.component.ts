@@ -7,7 +7,7 @@ import { NUMBER_ROUND_2_DIGITS } from '@shared/constants/general';
 	styleUrls: ['./score-with-full-mark.component.scss'],
 })
 export class ScoreWithFullMarkComponent {
-	@Input() score: number | undefined = 0;
-	@Input() scoreFullMark = 0;
+	@Input() currentScore: number | undefined = 0;
+	@Input() totalScore: number | undefined = 0;
 	NUMBER_ROUND_2_DIGITS = NUMBER_ROUND_2_DIGITS;
 }

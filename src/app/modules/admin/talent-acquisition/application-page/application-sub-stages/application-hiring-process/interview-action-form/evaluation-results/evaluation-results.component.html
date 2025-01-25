@@ -14,8 +14,8 @@
 
 					<hyr-score-with-full-mark
 						*ngIf="evaluationResult.score"
-						[score]="calculateScore(evaluationResult.score)"
-						[scoreFullMark]="scoreFullMark"
+						[currentScore]="calculateScore(evaluationResult.score)"
+						[totalScore]="scoreFullMark"
 					>
 					</hyr-score-with-full-mark>
 					<span *ngIf="!evaluationResult.score">-</span>
