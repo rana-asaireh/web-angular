@@ -177,7 +177,7 @@ import { InputColorComponent } from '../modules/admin/settings/theme/input-color
 import { ExportableFieldsComponent } from './components/exportable-fields/exportable-fields.component';
 import { ExportFieldsCheckboxComponent } from './components/exportable-fields-checkbox/exportable-fields-checkbox.component';
 import { ExportApplicationsFieldsComponent } from './components/export-applications-fields/export-applications-fields.component';
-import { ScoreWithFullMarkComponent } from '@modules/admin/evaluation-form/standard-evaluation/score-with-full-mark/score-with-full-mark.component';
+import { ScoreComponent } from '@shared/components/hyr-ui/components/score/score.component';
 
 const components = [
 	LazyLoadingTemplateComponent,
@@ -344,7 +344,7 @@ const components = [
 	ExportFieldsCheckboxComponent,
 	ExportableFieldsComponent,
 	ExportApplicationsFieldsComponent,
-	ScoreWithFullMarkComponent,
+	ScoreComponent,
 ];
 
 @NgModule({

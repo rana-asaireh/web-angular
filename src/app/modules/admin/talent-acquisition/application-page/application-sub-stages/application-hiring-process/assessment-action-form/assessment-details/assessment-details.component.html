@@ -69,11 +69,8 @@
 					[ngClass]="getResultBackgroundClass()"
 				>
 					<h5 [ngClass]="getResultClass()">
-						<hyr-score-with-full-mark
-							[currentScore]="assessment.total_score"
-							[totalScore]="assessment.assessment?.score"
-						>
-						</hyr-score-with-full-mark>
+						<hyr-score [currentScore]="assessment.total_score" [maxScore]="assessment.assessment?.score">
+						</hyr-score>
 					</h5>
 					<span class="text-color"> {{ 'talent_acquisition.assessments.score' | translate }}</span>
 				</div>

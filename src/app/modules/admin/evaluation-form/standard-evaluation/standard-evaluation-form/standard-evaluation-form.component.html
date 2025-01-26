@@ -51,7 +51,6 @@
 	</div>
 	<div class="px-4 mt-4 align-items-baseline d-flex" *ngIf="!isPreview">
 		<h5 class="mr-2">{{ 'talent_acquisition.score' | translate }}:</h5>
-		<hyr-score-with-full-mark class="fs-18" [currentScore]="totalScore" [totalScore]="scoreFullMark">
-		</hyr-score-with-full-mark>
+		<hyr-score class="fs-18" [currentScore]="totalScore" [maxScore]="scoreFullMark"> </hyr-score>
 	</div>
 </div>

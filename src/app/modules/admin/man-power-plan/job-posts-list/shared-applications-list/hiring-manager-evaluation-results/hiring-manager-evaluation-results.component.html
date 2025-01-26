@@ -55,8 +55,7 @@
 			</div>
 			<div class="d-flex mt-3">
 				<div class="col-md-5">{{ 'talent_acquisition.average_score' | translate }}:</div>
-				<hyr-score-with-full-mark [currentScore]="averageScore" [totalScore]="scoreFullMark">
-				</hyr-score-with-full-mark>
+				<hyr-score [currentScore]="averageScore" [maxScore]="scoreFullMark"> </hyr-score>
 			</div>
 		</div>
 	</ng-template>

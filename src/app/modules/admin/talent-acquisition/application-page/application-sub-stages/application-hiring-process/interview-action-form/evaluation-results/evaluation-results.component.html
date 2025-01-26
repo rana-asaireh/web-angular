@@ -12,12 +12,12 @@
 				<div class="fs-16">
 					<div class="font-weight-bolder mb-1">{{ 'talent_acquisition.score' | translate }}:</div>
 
-					<hyr-score-with-full-mark
+					<hyr-score
 						*ngIf="evaluationResult.score"
 						[currentScore]="calculateScore(evaluationResult.score)"
-						[totalScore]="scoreFullMark"
+						[maxScore]="scoreFullMark"
 					>
-					</hyr-score-with-full-mark>
+					</hyr-score>
 					<span *ngIf="!evaluationResult.score">-</span>
 				</div>
 				<div class="fs-16">
