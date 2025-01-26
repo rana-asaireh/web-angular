@@ -62,26 +62,19 @@ export class SubmitHospitalModalComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.initializeForm();
-		this.initializeModal();
+		this.initializeModalSchema();
 	}
 
-	initializeModal(): void {
+	initializeModalSchema(): void {
 		this.modalSchema = {
-			title: !this.hospital
-				? this.translateService.instant('settings.dropdown_values.create_new_dropdown_value', {
+			title: this.hospital
+				? 'settings.dropdown_values.update'
+				: this.translateService.instant('settings.dropdown_values.create_new_dropdown_value', {
 						dropdown_value: this.translateService.instant('settings.dropdown_values.hospital'),
-				  })
-				: 'settings.dropdown_values.update',
+				  }),
 			withPadding: false,
 			scrollable: false,
 		};
-
-		this.modalSchema.title = !this.hospital
-			? this.translateService.instant('settings.dropdown_values.create_new_dropdown_value', {
-					dropdown_value: this.translateService.instant('settings.dropdown_values.hospital'),
-			  })
-			: 'settings.dropdown_values.update';
-		this.modalSchema.withPadding = false;
 	}
 
 	initializeForm(): void {
