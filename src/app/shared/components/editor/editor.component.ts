@@ -23,8 +23,6 @@ export class EditorComponent implements OnChanges {
 		removeButtons?: string;
 		readOnly?: boolean;
 	};
-	@Input() withBorder = true;
-	@Input() withBottom = true;
 	inputChange: Subject<any> = new Subject<any>();
 	language = LANGUAGE.EN;
 	data = '';
