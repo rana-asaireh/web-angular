@@ -34,6 +34,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { InputBase } from '@shared/components/form-inputs/input-base';
+import { AddRecruiterModalComponent } from 'src/app/modules/admin/man-power-plan/job-posts-list/job-post-item/add-recruiter-modal/add-recruiter-modal.component';
 
 @Injectable({
 	providedIn: 'root',
@@ -980,5 +981,23 @@ export class JobPostListService {
 			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key);
 
 		return { canCreate, canUpdate, canDelete, canSuggest, canSeeVacancyDropDown };
+	}
+
+	openAddRecruiterModal({ jobPost }: { jobPost: JobPostGETModel }): Observable<boolean> {
+		return new Observable(subscribe => {
+			const modalReference = this.modalService.open(AddRecruiterModalComponent, { centered: true });
+			modalReference.componentInstance.orgStructureId = jobPost.basic_details.org_structure._id;
+			modalReference.componentInstance.jobPostId = jobPost._id;
+			modalReference.result.then(
+				data => {
+					if (data === 1) {
+						subscribe.next(true);
+					}
+				},
+				() => {
+					subscribe.error();
+				},
+			);
+		});
 	}
 }

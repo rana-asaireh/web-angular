@@ -75,6 +75,7 @@ export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 	SHARED_ITEM_STATUS = SHARED_ITEM_STATUS;
 	firstTimeCandidateOfferActionTakenStatus = this.SHARED_ITEM_STATUS.WAITING;
 	timeoutNavigation?: NodeJS.Timeout;
+	canAssignRecruiter = false;
 
 	constructor(
 		private jobPostListService: JobPostListService,
@@ -103,14 +104,22 @@ export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 
 	loadWebsiteSettings(): void {
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
-		this.isApproveReasonRequired = this.websiteSettings?.acceptance_reason_required;
+		const {
+			acceptance_reason_required,
+			can_assign_recruiter,
+			show_last_org_unit_only_interview_easy_approval,
+			hide_org_easy_offer_approval,
+		} = this.websiteSettings || {};
+
+		this.isApproveReasonRequired = acceptance_reason_required;
+		this.canAssignRecruiter = can_assign_recruiter;
 		this.showJustLastOrgUnit =
 			!!(
-				this.websiteSettings?.show_last_org_unit_only_interview_easy_approval &&
+				show_last_org_unit_only_interview_easy_approval &&
 				this.actionType === this.PUBLIC_PAGE_ACTIONS.INTERVIEW_ACTION
 			) ||
 			!!(
-				this.websiteSettings?.hide_org_easy_offer_approval &&
+				hide_org_easy_offer_approval &&
 				[
 					this.PUBLIC_PAGE_ACTIONS.APPROVER_OFFER_ACTION,
 					this.PUBLIC_PAGE_ACTIONS.CANDIDATE_OFFER_ACTION,
@@ -526,6 +535,14 @@ export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 			);
 	}
 	openActionModal(actionType: string, action: boolean): void {
+		if (this.canAssignRecruiter && action) {
+			this.jobPostListService.openAddRecruiterModal({ jobPost: this.jobPost }).subscribe(modalActionCompleted => {
+				if (modalActionCompleted) {
+					this.performJobRequisitionAction(action);
+				}
+			});
+			return;
+		}
 		this.initActionModal(actionType, action);
 		switch (actionType) {
 			case this.PUBLIC_PAGE_ACTIONS.PROFILE_ACTION:
