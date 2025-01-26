@@ -426,7 +426,7 @@ export class TalentAcquisitionService {
 				params: agencyId ? { agency: agencyId } : {},
 			})
 			.pipe(
-				map((data: any) => {
+				map(data => {
 					return data;
 				}),
 			);
