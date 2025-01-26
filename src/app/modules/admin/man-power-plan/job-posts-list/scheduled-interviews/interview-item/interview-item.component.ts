@@ -571,7 +571,9 @@ export class InterviewItemComponent implements OnInit {
 			this.currentUserService.isCurrentUserOrOnBehalfUserExist({ targetUserId: approver.approver._id }),
 		);
 		this.canApprove = !this.interview.approvers?.some(
-			(approver: InterviewApprover) => approver.status === EVALUATION_APPROVAL_STATUS.REJECTED,
+			(approver: InterviewApprover) =>
+				approver.status === EVALUATION_APPROVAL_STATUS.REJECTED ||
+				(this.isSuperAdmin && approver.status === EVALUATION_APPROVAL_STATUS.ACCEPTED),
 		);
 		if (this.interview?.evaluation?.length) {
 			this.allSubmitted =
