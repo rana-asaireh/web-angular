@@ -138,11 +138,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	canEditInviewsJobs = false;
 	jobId = '';
 	editorConfig = {
-		allowedContent: true,
-		removeButtons: 'Subscript,Superscript,Source,About',
-		autoGrow_minHeight: 250,
-		autoGrow_maxHeight: 800,
-		extraPlugins: ['pagebreak', 'bidi', 'font', 'justify', 'autogrow'],
+		removeButtons: 'code',
 	};
 	title: InputBase<string> = new TextBox({
 		key: 'title',

@@ -30,11 +30,7 @@ export class JobPostTranslationFieldsComponent {
 	});
 
 	editorConfig = {
-		allowedContent: true,
-		removeButtons: 'Subscript,Superscript,Source,About',
-		autoGrow_minHeight: 250,
-		autoGrow_maxHeight: 800,
-		extraPlugins: ['pagebreak', 'bidi', 'font', 'justify', 'autogrow'],
+		removeButtons: 'code',
 	};
 
 	get jobDescription(): AbstractControl {

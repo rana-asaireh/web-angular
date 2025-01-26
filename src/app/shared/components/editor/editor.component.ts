@@ -1,148 +1,117 @@
-import { TranslateService } from '@ngx-translate/core';
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { EditorService } from '@shared/components/editor/editor.service';
-import { CKEditor4 } from 'ckeditor4-angular/ckeditor';
-import { FilesService } from '@shared/services/files.service';
-import { apiPaths } from '@shared/api-paths';
-import { A4_SIZE, DEBOUNCE_TIME, PX_TO_CM } from '@shared/constants/general';
-import { debounceTime, distinctUntilChanged, Subject } from 'rxjs';
+import './languages/ar.js';
 
-interface Window {
-	CKEDITOR_TRANSLATIONS?: any;
-}
-declare let CKEDITOR: CKEditor4.Editor;
+import { Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
+import { DEBOUNCE_TIME } from '@shared/constants/general';
+import { debounceTime, distinctUntilChanged, of, Subject } from 'rxjs';
+import { HttpClient, HttpEventType, HttpRequest } from '@angular/common/http';
+import { EditorComponent as EditorComponentTiny } from '@tinymce/tinymce-angular';
+import { apiPaths } from '@shared/api-paths';
+import { catchError } from 'rxjs/operators';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { LANGUAGE } from '@shared/constants/website-settings';
+
 @Component({
 	selector: 'hyr-editor',
 	templateUrl: './editor.component.html',
 	styleUrls: ['./editor.component.scss'],
 })
-export class EditorComponent implements OnInit {
+export class EditorComponent implements OnChanges {
 	@Output() changed = new EventEmitter<any>();
 	@Input() editorData = '';
 	@Input() isDisabled = false;
-	@Input() editorConfig: CKEditor4.Config = {
-		allowedContent: true,
-		removeButtons: 'Subscript,Superscript',
-		autoGrow_minHeight: 250,
-		autoGrow_maxHeight: 800,
-		extraPlugins: ['pagebreak', 'bidi', 'font', 'justify', 'simpleImageUpload', 'autogrow'],
+	@Input() editorConfig?: {
+		removeButtons?: string;
+		readOnly?: boolean;
 	};
 	@Input() withBorder = true;
 	@Input() withBottom = true;
-
 	inputChange: Subject<any> = new Subject<any>();
+	language = LANGUAGE.EN;
 	data = '';
 	lastScrollPosition = 0;
+	toolbar =
+		'code   image  link  undo redo  formatselect  bold italic  pagebreak  fullscreen  alignleft aligncenter alignright alignjustify  bullist numlist outdent indent  removeformat  ltr rtl | fontfamily fontsize ';
 
-	constructor(
-		private translateService: TranslateService,
-		public editorService: EditorService,
-		private filesService: FilesService,
-	) {}
+	config?: EditorComponentTiny['init'];
 
-	ngOnInit(): void {
-		// To hide Security Issue Message that appears in CKEditor UI
-		this.editorConfig.versionCheck = false;
-		const context = window as Window;
-		if (context?.CKEDITOR_TRANSLATIONS?.en?.dictionary) {
-			context.CKEDITOR_TRANSLATIONS.en.dictionary = {
-				...context.CKEDITOR_TRANSLATIONS.en.dictionary,
-				'Remove language': this.translateService.instant('others.editor_reset_direction'),
-				'Choose language': this.translateService.instant('others.editor_direction'),
-			};
-		}
+	constructor(private httpClient: HttpClient, private currentUserService: CurrentUserService) {
+		this.language = this.currentUserService.getCurrentLanguage();
 	}
 
-	onReady(event: CKEditor4.EventInfo): void {
-		const editor = event.editor;
+	ngOnChanges() {
+		console.log(this.editorConfig?.removeButtons);
+		this.config = {
+			base_url: '/tinymce',
+			suffix: '.min',
+			plugins: 'lists link image table code help wordcount code image pagebreak fullscreen directionality',
+			toolbar: !this.editorConfig?.removeButtons?.length
+				? this.toolbar
+				: this.removeButtonsFromToolbar({
+						toolbar: this.toolbar,
+						buttonsToRemove: this.editorConfig.removeButtons,
+				  }),
+			menubar: false,
+			branding: false,
+			valid_children: '+body[style]',
+			...(this.language === LANGUAGE.AR && { language: 'ar' }),
+			elementpath: false,
+			init_instance_callback: this.onReady,
+			images_upload_handler: blobInfo => {
+				const file = new File([blobInfo.blob()], blobInfo.filename());
+				return new Promise((resolve, reject) => {
+					const form = new FormData();
+					form.append('file', file);
+					form.append('persist', String(true));
+					const api = apiPaths.files.upload;
+					const req = new HttpRequest('POST', api, form, { reportProgress: true });
+					const request = this.httpClient.request(req);
+					request.subscribe(
+						(res: any): any => {
+							if (res?.type === HttpEventType.Response) {
+								resolve(
+									apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(res.body.file_key)),
+								);
+							}
+						},
+						catchError(er => {
+							reject(er);
+							return of({ body: er });
+						}),
+					);
+				});
+			},
+		};
+	}
+
+	onReady(editor: any): void {
+		const editorBody = editor.getBody();
 		editor.on('key', () => {
-			this.lastScrollPosition = editor.document.getBody().$.parentElement.scrollTop;
-		});
-		editor.on('change', () => {
-			if (this.lastScrollPosition) {
-				editor.document.getBody().$.parentElement.scrollTop = this.lastScrollPosition;
+			if (editorBody?.parentElement) {
+				this.lastScrollPosition = editorBody.parentElement.scrollTop;
 			}
 		});
-		// TODO:: make the separator for all instances in the page
-		const elm = document.createElement(`div`);
-		elm.className = 'separator-container';
-		document.querySelector('.ck-editor')?.prepend(elm);
+		editor.on('change', () => {
+			if (this.lastScrollPosition && editorBody.parentElement?.scrollTop) {
+				editorBody.parentElement.scrollTop = this.lastScrollPosition;
+			}
+		});
 	}
 
 	// emit change input event with the new content
-	inputChanged({ editor }: CKEditor4.EventInfo): void {
+	inputChanged(value: string): void {
 		if (this.inputChange.observers.length === 0) {
 			this.inputChange.pipe(debounceTime(DEBOUNCE_TIME), distinctUntilChanged()).subscribe(editorData => {
 				this.changed.emit(editorData);
-				this.generatePageBreaks();
 			});
 		}
-		this.inputChange.next(editor?.getData() as string);
+		this.inputChange.next(value);
 	}
 
-	generatePageBreaks(): void {
-		// TODO:: make the editor page break for all instances in the page
-		const ckContent: HTMLElement | null = document.querySelector('.ck-content')
-			? document.querySelector('.ck-content')
-			: null;
-		const separatorContainer = document.querySelector('.separator-container');
-		if (ckContent) {
-			if (separatorContainer) {
-				separatorContainer.innerHTML = '';
-			}
+	removeButtonsFromToolbar({ toolbar, buttonsToRemove }: { toolbar: string; buttonsToRemove: string }): string {
+		const toolbarButtons = toolbar.split(' ');
+		const buttonsToRemoveArray = buttonsToRemove.split(' ');
+		const updatedToolbar = toolbarButtons.filter(button => !buttonsToRemoveArray.includes(button));
 
-			// calculate how many page breaks
-			let breaks = 0;
-			breaks = Math.floor((ckContent?.offsetHeight * PX_TO_CM) / A4_SIZE.HEIGHT);
-
-			// add breaks at end of a4 page
-			for (let i = 1; i <= breaks; i++) {
-				const sep = document.createElement(`div`);
-				sep.className = 'separator-item';
-				sep.style.marginTop = `${A4_SIZE.HEIGHT}cm`;
-				document.querySelector('.separator-container')?.appendChild(sep);
-			}
-		}
-	}
-
-	ckeditorLoaded(): void {
-		CKEDITOR.plugins.add('simpleImageUpload', {
-			init: (editor: any) => {
-				const insertImageElement = (fileKey: string): void => {
-					const imageElement = editor.document.createElement('img');
-					imageElement.setAttribute(
-						'src',
-						apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileKey)),
-					);
-					editor.insertElement(imageElement);
-				};
-				const fileDialog = document.createElement('input');
-				fileDialog.type = 'file';
-				fileDialog.accept = 'image/*';
-				fileDialog.multiple = true;
-				fileDialog.onchange = () => {
-					if (fileDialog.files?.length) {
-						Array.from(fileDialog.files).forEach(file => {
-							this.filesService
-								.uploadFile(file, true)
-								.subscribe((uploadResponse: { file_key: string }) => {
-									insertImageElement(uploadResponse.file_key);
-								});
-						});
-					}
-				};
-				editor.ui.addButton('SimpleImageUpload', {
-					label: 'Upload Image',
-					command: 'openDialog',
-					toolbar: 'insert,0',
-					icon: '/assets/svg/upload-cloud-line.svg',
-				});
-				editor.addCommand('openDialog', {
-					exec: (): void => {
-						fileDialog.click();
-					},
-				});
-			},
-		});
+		return updatedToolbar.join(' ');
 	}
 }

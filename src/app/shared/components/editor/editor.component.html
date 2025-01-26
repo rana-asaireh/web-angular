@@ -1,11 +1,6 @@
-<ckeditor
-	[config]="editorConfig"
-	[(ngModel)]="editorData"
-	[data]="editorData"
-	(change)="inputChanged($event)"
-	(ready)="onReady($event)"
-	[readOnly]="isDisabled"
-	(namespaceLoaded)="ckeditorLoaded()"
-	[ngClass]="[!withBorder ? 'without-border' : '', !withBottom ? 'without-bottom' : '']"
->
-</ckeditor>
+<editor
+	[init]="config"
+	[disabled]="isDisabled || !!editorConfig?.readOnly"
+	[ngModel]="editorData"
+	(ngModelChange)="inputChanged($event)"
+></editor>
