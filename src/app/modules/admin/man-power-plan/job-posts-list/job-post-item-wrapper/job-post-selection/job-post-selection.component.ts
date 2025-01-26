@@ -336,9 +336,7 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 		this.hasSelectedItems =
 			(this.selectAllPagesCheckboxInputValue && !this.numberOfSelectedPendingJobs) ||
 			(!this.selectAllPagesCheckboxInputValue &&
-				(!!this.selectFirstPage?.value ||
-					!!this.numberOfSelectedPendingJobs ||
-					!!this.numberOfSelectedPendingJobs));
+				(!!this.selectFirstPage?.value || !!this.numberOfSelectedPendingJobs));
 	}
 
 	resetJobSelectionStates(): void {
