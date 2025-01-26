@@ -45,7 +45,7 @@
 		<ng-template #itemTemplate>
 			<div
 				class="modal-scrollable-container"
-				[ngClass]="{ 'scroll-container-body': modalSchema.withPadding && modalSchema.scrollable }"
+				[ngClass]="{ 'pr-4': modalSchema.withPadding && modalSchema.scrollable }"
 			>
 				<ng-container [ngTemplateOutlet]="itemTemplateRef"></ng-container>
 			</div>

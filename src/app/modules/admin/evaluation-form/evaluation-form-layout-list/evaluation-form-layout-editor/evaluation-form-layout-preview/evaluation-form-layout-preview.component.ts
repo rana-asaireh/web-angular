@@ -67,7 +67,6 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 		title: 'talent_acquisition.view_evaluation',
 		isSubmitButtonShown: false,
 		withPadding: false,
-		scrollable: true,
 	};
 
 	constructor(

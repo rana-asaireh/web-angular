@@ -13,7 +13,6 @@ export class OfferInvitationHistoryModalComponent {
 	modalSchema: ModalWrapper = {
 		title: 'talent_acquisition.offer_invitation_history',
 		isSubmitButtonShown: false,
-		scrollable: true,
 	};
 
 	constructor(private modalService: ModalService) {}

@@ -520,7 +520,6 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 					}
 					this.offerBenefitsModal = this.modalService.open(OfferBenefitsModalComponent, {
 						centered: true,
-						size: 'lg',
 					});
 					this.offerBenefitsModal.componentInstance.calculatedBenefits = data;
 					this.offerBenefitsModal.componentInstance.currency = this.generatedCurrency;

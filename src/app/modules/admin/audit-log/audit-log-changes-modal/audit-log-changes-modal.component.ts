@@ -17,7 +17,6 @@ export class AuditLogChangesModalComponent implements OnInit {
 		title: 'audit_log.changes',
 		isSubmitButtonShown: false,
 		isHeaderWithBorder: true,
-		scrollable: true,
 	};
 
 	constructor(public modal: NgbActiveModal, private datePipe: DatePipe) {}
