@@ -69,12 +69,19 @@
 						</ng-template>
 					</hyr-chips-tags-list-modal>
 				</a>
-				<div class="col-12 col-lg-4 col-xxl-2" *ngIf="!profile?.skills?.length"></div>
+				<div class="col-12 col-lg-4 col-xxl-2 px-xl-2" *ngIf="!profile?.skills?.length">
+					<div
+						class="d-flex flex-column text-center justify-content-center gap-1 bg-info-5 analytic-container p-2 rounded-lg h-100"
+					>
+						<i class="ri-equalizer-line fs-20 text-primary"></i>
+						<p>{{ 'talent_acquisition.no_skills_available' | translate }}</p>
+					</div>
+				</div>
 				<a
-					class="d-flex flex-wrap flex-lg-nowrap col-12 col-xxl-2 gap-1 align-items-center justify-content-center align-items-md-start justify-content-md-start px-xl-3"
+					class="d-flex flex-wrap flex-lg-nowrap col-12 col-xxl-2 gap-1 align-items-center justify-content-center align-items-md-start justify-content-md-start px-xl-2"
 				>
 					<div
-						class="px-md-3 fs-12 text-center bg-info-5 analytic-container p-2 rounded-lg col-12"
+						class="px-md-3 fs-12 text-center bg-info-5 analytic-container p-2 rounded-lg col-12 h-100"
 						*ngIf="websiteSettings?.matching_score_enabled"
 					>
 						<hyr-circle-progress-bar
