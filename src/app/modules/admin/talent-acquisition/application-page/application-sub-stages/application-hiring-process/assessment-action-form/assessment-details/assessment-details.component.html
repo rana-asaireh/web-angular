@@ -68,13 +68,13 @@
 					class="d-flex flex-column align-items-center justify-content-center rounded-lg py-2 px-3"
 					[ngClass]="getResultBackgroundClass()"
 				>
-					<hyr-score-with-full-mark
-						[ngClass]="getResultClass()"
-						[currentScore]="assessment.total_score"
-						[totalScore]="assessment.assessment?.score"
-					>
-					</hyr-score-with-full-mark>
-
+					<h5 [ngClass]="getResultClass()">
+						<hyr-score-with-full-mark
+							[currentScore]="assessment.total_score"
+							[totalScore]="assessment.assessment?.score"
+						>
+						</hyr-score-with-full-mark>
+					</h5>
 					<span class="text-color"> {{ 'talent_acquisition.assessments.score' | translate }}</span>
 				</div>
 			</div>
