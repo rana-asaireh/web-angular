@@ -1331,6 +1331,7 @@
             "job_application_emails": "البريد الالكتروني لطلب الوظيفة",
             "no_templates_found": "لم يتم العثور على قوالب",
             "checklist_item": "عنصر القائمة",
+            "emails_reset_success": "تم إعادة تعيين قوالب البريد الإلكتروني بنجاح.",
             "job_applications": "تطبيقات الوظيفة",
             "job_post_emails": "بريد الوظيفة",
             "agency_emails": "بريد العميل",
