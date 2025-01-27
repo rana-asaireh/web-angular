@@ -117,6 +117,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 		config: {
 			hideTopLabel: true,
 			multiple: true,
+			resetOnDisable: true,
 		},
 	};
 	excludeProjectLocations: InputBase<boolean> = new Checkbox({
