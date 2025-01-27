@@ -983,17 +983,15 @@ export class JobPostListService {
 		return { canCreate, canUpdate, canDelete, canSuggest, canSeeVacancyDropDown };
 	}
 
-	openAddRecruiterModal({ jobPost }: { jobPost: JobPostGETModel }): Observable<boolean> {
+	openAddRecruiterModal({ jobPost }: { jobPost: JobPostGETModel }): Observable<number> {
 		const { basic_details, _id: jobPostId } = jobPost;
 		return new Observable(subscribe => {
 			const modalReference = this.modalService.open(AddRecruiterModalComponent);
 			modalReference.componentInstance.orgStructureId = basic_details.org_structure._id;
 			modalReference.componentInstance.jobPostId = jobPostId;
 			modalReference.result.then(
-				data => {
-					if (data === 1) {
-						subscribe.next(true);
-					}
+				addRecruiterModalAction => {
+					subscribe.next(addRecruiterModalAction);
 				},
 				() => {
 					subscribe.error();

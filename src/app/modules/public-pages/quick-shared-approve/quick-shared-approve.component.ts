@@ -15,7 +15,7 @@ import { AcceptProfileModalComponent } from '@shared/components/accept-profile-m
 
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { JobPostListService } from '../../admin/man-power-plan/job-posts-list/job-post-list.service';
-import { JOB_POST_ITEM_ACTIONS } from '@shared/constants/jobs';
+import { ADD_RECRUITERS_MODAL_ACTIONS, JOB_POST_ITEM_ACTIONS } from '@shared/constants/jobs';
 import { InterviewGETModel } from '@shared/models/interview.model';
 import { Observable } from 'rxjs';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
@@ -536,8 +536,8 @@ export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 	}
 	openActionModal(actionType: string, action: boolean): void {
 		if (this.canAssignRecruiter && action) {
-			this.jobPostListService.openAddRecruiterModal({ jobPost: this.jobPost }).subscribe(modalActionCompleted => {
-				if (modalActionCompleted) {
+			this.jobPostListService.openAddRecruiterModal({ jobPost: this.jobPost }).subscribe(modalAction => {
+				if (modalAction === ADD_RECRUITERS_MODAL_ACTIONS.APPROVE_AND_ASSIGN_RECRUITERS) {
 					this.performJobRequisitionAction(action);
 				}
 			});

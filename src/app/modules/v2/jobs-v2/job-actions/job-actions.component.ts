@@ -2,7 +2,7 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { apiPaths } from '@shared/api-paths';
-import { JOBS_TABS, JOB_POST_ITEM_ACTIONS, JOB_STATUS } from '@shared/constants/jobs';
+import { ADD_RECRUITERS_MODAL_ACTIONS, JOBS_TABS, JOB_POST_ITEM_ACTIONS, JOB_STATUS } from '@shared/constants/jobs';
 import { FIXED_ROLES_KEYS, ADMIN_ROLES } from '@shared/constants/roles';
 import { Admin, JobPostGETModel } from '@shared/models/job-post.model';
 import { ShareJobRequestModel } from '@shared/models/job-posting-service.model';
@@ -11,7 +11,6 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { ToastService } from '@shared/services/toast/toast.service';
 import { downloadFile } from '@shared/utilities/download-file';
 import { CloseJobPostModalComponent } from 'src/app/modules/admin/man-power-plan/job-posts-list/close-job-post-modal/close-job-post-modal.component';
-import { AddRecruiterModalComponent } from 'src/app/modules/admin/man-power-plan/job-posts-list/job-post-item/add-recruiter-modal/add-recruiter-modal.component';
 import { JobPostListService } from 'src/app/modules/admin/man-power-plan/job-posts-list/job-post-list.service';
 import { ReasonForRejectionComponent } from 'src/app/modules/admin/man-power-plan/job-posts-list/reason-for-rejection/reason-for-rejection.component';
 import { ShareJobWithProviderResponseModalComponent } from 'src/app/modules/admin/man-power-plan/job-posts-list/share-job-with-provider-response-modal/share-job-with-provider-response-modal.component';
@@ -423,18 +422,13 @@ export class JobActionsComponent implements OnInit {
 	}
 
 	openAddRecruiterModal(action: { key: string }): void {
-		this.addRecruiterModalRef = this.modalService.open(AddRecruiterModalComponent, { centered: true });
-		this.addRecruiterModalRef.componentInstance.orgStructureId = this.jobPost.basic_details.org_structure._id;
-		this.addRecruiterModalRef.componentInstance.jobPostId = this.jobPost._id;
-		this.addRecruiterModalRef.componentInstance.jobPost = this.jobPost;
-		this.addRecruiterModalRef.result.then(
-			(data: number) => {
-				if (data === 1) {
+		this.jobPostListService
+			.openAddRecruiterModal({ jobPost: (this.jobPost as unknown) as JobPostGETModel })
+			.subscribe(modalAction => {
+				if (modalAction === ADD_RECRUITERS_MODAL_ACTIONS.APPROVE_AND_ASSIGN_RECRUITERS) {
 					this.performActionOnJob(action.key);
 				}
-			},
-			() => {},
-		);
+			});
 	}
 
 	canPublishJob(): void {

@@ -146,3 +146,8 @@ export const JOB_VISABILITY = {
 	NO: 'no',
 	NEITHER: 'neither',
 };
+
+export const ADD_RECRUITERS_MODAL_ACTIONS = {
+	APPROVE_AND_ASSIGN_RECRUITERS: 1,
+	CANCEL: 0,
+};
