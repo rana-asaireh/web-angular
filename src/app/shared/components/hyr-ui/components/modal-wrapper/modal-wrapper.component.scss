@@ -2,9 +2,6 @@
 .modal-header {
 	padding: 1.5rem;
 }
-.modal-body {
-	padding: 0 1.5rem 1.5rem 1.5rem;
-}
 
 .modal-footer {
 	border-radius: 0 0 1rem 1rem;
@@ -13,5 +10,12 @@
 .modal-title {
 	&::first-letter {
 		text-transform: capitalize;
+	}
+}
+
+.modal-scrollable-container {
+	max-height: 65vh;
+	@media (max-width: $xxl) {
+		max-height: 60vh;
 	}
 }

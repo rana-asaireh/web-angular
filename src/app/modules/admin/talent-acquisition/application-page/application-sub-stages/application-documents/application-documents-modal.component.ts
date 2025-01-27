@@ -24,6 +24,7 @@ export class ApplicationDocumentsModalComponent implements OnInit {
 		title: 'talent_acquisition.view_documents',
 		isSubmitButtonShown: false,
 		withPadding: false,
+		scrollable: false,
 	};
 	documentsType = '';
 	isDownloadingApplicationDocuments = false;

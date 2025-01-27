@@ -1,6 +1,6 @@
 <hyr-modal-wrapper [modalSchema]="modalSchema">
 	<ng-template #itemTemplate>
-		<div class="pt-4 text-left">
+		<div class="pt-4 text-left" *ngIf="auditLog?.changes">
 			<div
 				class="d-flex flex-column row-gap-1"
 				[ngClass]="{ 'border-bottom pb-3 mb-3': !last }"

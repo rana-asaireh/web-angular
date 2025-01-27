@@ -28,7 +28,7 @@ export class CandidateHistoryModalComponent implements OnInit {
 	getCandidateHistory(jobSeekerId: string): any {
 		this.isLoading = true;
 		this.talentAcquisitionService.getCandidateHistory(jobSeekerId).subscribe((data: ApplicantHistory[]) => {
-			this.candidateHistoryList = data;
+			console.log(data);
 			this.isLoading = false;
 		});
 	}

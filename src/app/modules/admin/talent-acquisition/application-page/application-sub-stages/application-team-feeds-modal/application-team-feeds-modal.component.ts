@@ -14,5 +14,6 @@ export class ApplicationTeamFeedsModalComponent {
 		isHeaderWithBorder: true,
 		type: 'info',
 		withPadding: false,
+		scrollable: false,
 	};
 }
