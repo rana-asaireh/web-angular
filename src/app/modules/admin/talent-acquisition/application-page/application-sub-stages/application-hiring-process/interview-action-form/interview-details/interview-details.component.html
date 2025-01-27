@@ -78,4 +78,8 @@
 		</a>
 	</div>
 	<hyr-interview-types-with-icon [interview]="interview"></hyr-interview-types-with-icon>
+	<div *ngIf="isjobSeekerView && interview.details.type === INTERVIEW_CHANNEL.ONLINE && passCode">
+		<label class="font-weight-bolder"> {{ 'talent_acquisition.passcode' | translate }}: </label>
+		{{ passCode }}
+	</div>
 </div>

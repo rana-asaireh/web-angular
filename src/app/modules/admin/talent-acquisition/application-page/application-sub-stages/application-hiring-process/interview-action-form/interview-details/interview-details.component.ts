@@ -36,6 +36,7 @@ export class InterviewDetailsComponent implements OnChanges {
 	canViewTimeDetailsForInterviewButton = false;
 	canViewTimeDetailsInterview = false;
 	gmtWithTimezone = '';
+	passCode = '';
 
 	constructor(
 		public modalService: NgbModal,
@@ -77,6 +78,7 @@ export class InterviewDetailsComponent implements OnChanges {
 
 	updateInterviewVisibilityVariables(): void {
 		// Because normal interview doesn't have start from variable
+		this.passCode = this.interview?.details?.online_meetings[0]?.passcode;
 		this.isBulkInterview = !!this.interview.start_from;
 		this.canViewTimeDetailsInterview =
 			// check if it is bulk interview and has slots , or if it's normal interview and has calender time slots
