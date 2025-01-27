@@ -15,7 +15,4 @@
 
 .modal-scrollable-container {
 	max-height: 65vh;
-	@media (max-width: $xxl) {
-		max-height: 60vh;
-	}
 }
