@@ -186,6 +186,8 @@
             "edit_user_delegation": "تعديل تفويض المستخدم"
         },
         "dropdown_values": {
+            "coordinator_name" :"اسم المُنسّق",
+            "coordinator_phone_number" :"رقم هاتف المُنسّق",
             "logo": "الشعار",
             "theme": "لون الموضوع",
             "company": "الشركة",
@@ -1331,6 +1333,7 @@
             "job_application_emails": "البريد الالكتروني لطلب الوظيفة",
             "no_templates_found": "لم يتم العثور على قوالب",
             "checklist_item": "عنصر القائمة",
+            "emails_reset_success": "تم إعادة تعيين قوالب البريد الإلكتروني بنجاح.",
             "job_applications": "تطبيقات الوظيفة",
             "job_post_emails": "بريد الوظيفة",
             "agency_emails": "بريد العميل",
