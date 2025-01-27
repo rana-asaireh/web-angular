@@ -9,6 +9,7 @@ import { apiPaths } from '@shared/api-paths';
 import { catchError } from 'rxjs/operators';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { LANGUAGE } from '@shared/constants/website-settings';
+import { EditorConfig } from '@shared/models/editor.model';
 
 @Component({
 	selector: 'hyr-editor',
@@ -19,10 +20,7 @@ export class EditorComponent implements OnChanges {
 	@Output() changed = new EventEmitter<any>();
 	@Input() editorData = '';
 	@Input() isDisabled = false;
-	@Input() editorConfig?: {
-		removeButtons?: string;
-		readOnly?: boolean;
-	};
+	@Input() editorConfig?: EditorConfig;
 	inputChange: Subject<any> = new Subject<any>();
 	language = LANGUAGE.EN;
 	data = '';
@@ -37,7 +35,6 @@ export class EditorComponent implements OnChanges {
 	}
 
 	ngOnChanges() {
-		console.log(this.editorConfig?.removeButtons);
 		this.config = {
 			base_url: '/tinymce',
 			suffix: '.min',
@@ -62,12 +59,15 @@ export class EditorComponent implements OnChanges {
 					form.append('persist', String(true));
 					const api = apiPaths.files.upload;
 					const req = new HttpRequest('POST', api, form, { reportProgress: true });
-					const request = this.httpClient.request(req);
+					const request = this.httpClient.request<{ file_key: string }>(req);
 					request.subscribe(
-						(res: any): any => {
-							if (res?.type === HttpEventType.Response) {
+						res => {
+							if (res?.type === HttpEventType.Response && res.body) {
 								resolve(
-									apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(res.body.file_key)),
+									apiPaths.files.getFile.replace(
+										'{file_key}',
+										encodeURIComponent(res?.body?.file_key),
+									),
 								);
 							}
 						},
@@ -81,22 +81,22 @@ export class EditorComponent implements OnChanges {
 		};
 	}
 
-	onReady(editor: any): void {
-		const editorBody = editor.getBody();
+	onReady(editor: EditorComponentTiny['editor']): void {
+		const parentElement = editor.getBody()?.parentElement;
 		editor.on('key', () => {
-			if (editorBody?.parentElement) {
-				this.lastScrollPosition = editorBody.parentElement.scrollTop;
+			if (parentElement) {
+				this.lastScrollPosition = parentElement.scrollTop;
 			}
 		});
 		editor.on('change', () => {
-			if (this.lastScrollPosition && editorBody.parentElement?.scrollTop) {
-				editorBody.parentElement.scrollTop = this.lastScrollPosition;
+			if (this.lastScrollPosition && parentElement?.scrollTop) {
+				parentElement.scrollTop = this.lastScrollPosition;
 			}
 		});
 	}
 
 	// emit change input event with the new content
-	inputChanged(value: string): void {
+	inputChanged({ value }: { value: string }): void {
 		if (this.inputChange.observers.length === 0) {
 			this.inputChange.pipe(debounceTime(DEBOUNCE_TIME), distinctUntilChanged()).subscribe(editorData => {
 				this.changed.emit(editorData);

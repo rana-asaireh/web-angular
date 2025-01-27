@@ -2,5 +2,5 @@
 	[init]="config"
 	[disabled]="isDisabled || !!editorConfig?.readOnly"
 	[ngModel]="editorData"
-	(ngModelChange)="inputChanged($event)"
+	(ngModelChange)="inputChanged({ value: $event })"
 ></editor>
