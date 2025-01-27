@@ -121,11 +121,11 @@ export class ProfileService {
 					}
 					return '-';
 				},
-				booleanType: (data: boolean | undefined) => {
+				booleanType: (data: boolean | string | undefined) => {
 					if (data === undefined) {
 						return '-';
 					}
-					return data
+					return (typeof data === 'boolean' && data) || (typeof data === 'string' && data === 'true')
 						? this.translateService.instant('job_seeker.yes')
 						: this.translateService.instant('job_seeker.no');
 				},
