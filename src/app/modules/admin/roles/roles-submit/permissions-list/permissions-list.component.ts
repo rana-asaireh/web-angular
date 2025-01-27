@@ -144,7 +144,7 @@ export class PermissionsListComponent implements OnInit {
 				});
 			});
 		});
-		// change dashboard sections values to true if dashboard view is checked
+		// Disable dashboard sections if dashboard view is checked
 		if (this.permissionsList.includes(this.dashboardViewId)) {
 			this.dashboardSectionFormGroup?.disable();
 		}
