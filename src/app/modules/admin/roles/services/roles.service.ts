@@ -7,8 +7,6 @@ import { FilterOptions, PermissionCategory, Role } from '@shared/models/user.mod
 import { properCase } from '@shared/utilities/string';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { TranslateService } from '@ngx-translate/core';
-import { ADMIN_ROLES, DASHBOARD_CATEGORY_KEY } from '@shared/constants/roles';
-import { FormGroup } from '@angular/forms';
 
 @Injectable({
 	providedIn: 'root',
@@ -67,38 +65,20 @@ export class RolesService {
 			.join(translatedComma);
 	}
 
-	getDasboardVisibilityPermissionsIdsWithDashboardView({
+	getPermissionId({
 		permissionCategories,
+		permissionName,
+		categoryKey,
 	}: {
 		permissionCategories: PermissionCategory[];
+		permissionName: string;
+		categoryKey: string;
 	}): string {
-		//Find Dashboard section
-		const dashboardSection = permissionCategories.find(category => category.key === DASHBOARD_CATEGORY_KEY);
-		//Get Dashboard View Id
-		const dashboardViewId =
-			dashboardSection?.permissions.find(permission => permission.name === ADMIN_ROLES.DASHBOARD_VIEW)?._id || '';
-		return dashboardViewId;
-	}
-
-	enableOrDisableDashboardVisibilitySections({
-		formGroup,
-		isDashboardViewChecked,
-	}: {
-		formGroup: FormGroup[];
-		isDashboardViewChecked: boolean;
-	}): void {
-		formGroup.forEach(form => {
-			const checkedFormControl = form?.get('checked');
-			isDashboardViewChecked ? checkedFormControl?.disable() : checkedFormControl?.enable();
-			checkedFormControl?.patchValue(isDashboardViewChecked);
-		});
-	}
-
-	patchDashboardSectionValues({ dashboardSectionsformGroups }: { dashboardSectionsformGroups: FormGroup[] }): void {
-		dashboardSectionsformGroups.forEach(formGroup => {
-			const checkedFormControl = formGroup?.get('checked');
-			checkedFormControl?.disable();
-			checkedFormControl?.patchValue(true);
-		});
+		//Find category section
+		const categorySection = permissionCategories.find(category => category.key === categoryKey);
+		//Get Permssion Id
+		const permissionId =
+			categorySection?.permissions.find(permission => permission.name === permissionName)?._id || '';
+		return permissionId;
 	}
 }
