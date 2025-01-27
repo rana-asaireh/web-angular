@@ -984,10 +984,11 @@ export class JobPostListService {
 	}
 
 	openAddRecruiterModal({ jobPost }: { jobPost: JobPostGETModel }): Observable<boolean> {
+		const { basic_details, _id: jobPostId } = jobPost;
 		return new Observable(subscribe => {
-			const modalReference = this.modalService.open(AddRecruiterModalComponent, { centered: true });
-			modalReference.componentInstance.orgStructureId = jobPost.basic_details.org_structure._id;
-			modalReference.componentInstance.jobPostId = jobPost._id;
+			const modalReference = this.modalService.open(AddRecruiterModalComponent);
+			modalReference.componentInstance.orgStructureId = basic_details.org_structure._id;
+			modalReference.componentInstance.jobPostId = jobPostId;
 			modalReference.result.then(
 				data => {
 					if (data === 1) {
