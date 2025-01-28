@@ -136,7 +136,7 @@ export class DynamicDocumentService {
 							marital_status,
 							visa_status,
 						} = jobseeker;
-						const { coordinator_name = '', coordinator_phone_number = '', translations } = hospital;
+						const { coordinator_name = '', coordinator_phone_number = '', translations } = hospital || {};
 						const { emergency_content_details = [], relative_working_in_ksu_details = [] } =
 							custom_fields || {};
 						const summaryOfQualificationTable = this.generateSummaryOfQualificationsTable({
@@ -262,7 +262,7 @@ export class DynamicDocumentService {
 								value: translations?.[lang]?.job_post || '',
 							},
 							{
-								name: '${Hospital_Address}',
+								name: '${Hospital_Location}',
 								value: this.getHospitalLocation({ hospital }),
 							},
 							{
@@ -271,7 +271,7 @@ export class DynamicDocumentService {
 							},
 							{
 								name: '${Coordinator_Phone_Number}',
-								value: coordinator_phone_number,
+								value: `<div style="display: inline; direction: ltr;">${coordinator_phone_number}</div>`,
 							},
 							{
 								name: '${Age}',
@@ -445,7 +445,7 @@ export class DynamicDocumentService {
 	}
 
 	getHospitalLocation({ hospital }: { hospital: Hospital }): string {
-		const { address, show_on_map } = hospital;
+		const { address, show_on_map } = hospital || {};
 		if (!address || !show_on_map) {
 			return address || '';
 		}
