@@ -129,8 +129,13 @@ export class DynamicDocumentService {
 							visa_status,
 						} = jobseeker;
 
-						const { emergency_content_details = [], relative_working_in_ksu_details = [] } =
-							custom_fields || {};
+						const {
+							emergency_content_details = [],
+							relative_working_in_ksu_details = [],
+							_father_name_ar_text_input: fatherNameAr,
+							_first_name_ar_text_input: firstNameAr,
+							_last_name_ar_text_input: lastNameAr,
+						} = custom_fields || {};
 						const summaryOfQualificationTable = this.generateSummaryOfQualificationsTable({
 							// Because type in Applicant is used in too many places, so we create this type
 							educationInformation: (education_information as unknown) as PopulatedEducationInformationItem[],
@@ -281,6 +286,18 @@ export class DynamicDocumentService {
 							{
 								name: '${Summary_of_Qualification}',
 								value: summaryOfQualificationTable,
+							},
+							{
+								name: '${First_Name_Ar}',
+								value: firstNameAr || '',
+							},
+							{
+								name: '${Last_Name_Ar}',
+								value: lastNameAr || '',
+							},
+							{
+								name: '${Father_Name_AR}',
+								value: fatherNameAr || '',
 							},
 						];
 
