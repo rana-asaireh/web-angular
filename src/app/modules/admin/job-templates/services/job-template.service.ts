@@ -75,6 +75,15 @@ export class JobTemplateService {
 				const rows: BulkJobTemplateObject[] = [];
 				wb.xlsx.load(buffer as any).then(workbook => {
 					const sheet = workbook.getWorksheet(BULK_UPLOAD_SHEET_NAME);
+					if (!sheet) {
+						this.showErrorsListPopup(
+							this.translateService.instant('settings.job_templates.invalid_file', {
+								sheetName: BULK_UPLOAD_SHEET_NAME,
+							}),
+						);
+
+						subject.next(false);
+					}
 					let header: Excel.Row;
 					sheet?.eachRow((row, index) => {
 						if (index > 1) {
@@ -187,10 +196,16 @@ export class JobTemplateService {
 		};
 	}
 
-	showErrorsListPopup(errorResponse: ErrorResponse): void {
+	showErrorsListPopup(errorResponse: ErrorResponse | string): void {
 		const modal = this.modalService.open(ModalComponent, { centered: true });
 		const errorsMap = {};
-		const errors = errorResponse.error?.errors || [errorResponse?.error?.error] || [];
+		let errors;
+		if (typeof errorResponse === 'string') {
+			errors = [errorResponse];
+		} else {
+			errors = errorResponse.error?.errors || [errorResponse?.error?.error] || [];
+		}
+
 		errors.forEach((error: any) => {
 			let message = error?.msg || error || '';
 			const numberMatch = message.match(/^\d+|\d+\b|\d+(?=\w)/g);

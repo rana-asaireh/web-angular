@@ -1901,7 +1901,8 @@
             "restore_form_modal_text": "هل أنت متأكد أنك تريد استعادة {{template}}؟?",
             "create_new_template": "انشاء قالب جديد",
             "update_template": "تحرير القالب",
-            "restore_form_modal_text_new": "هل أنت متأكد أنك تريد استعادة {{template}}؟"
+            "restore_form_modal_text_new": "هل أنت متأكد أنك تريد استعادة {{template}}؟",
+            "invalid_file":"الملف غير صالح. يرجى رفع ملف يتوافق مع التنسيق المطلوب والمحاولة مرة أخرى."
         },
         "visa_management": {
             "issue_date_v1": "تاريخ الاصدار",
