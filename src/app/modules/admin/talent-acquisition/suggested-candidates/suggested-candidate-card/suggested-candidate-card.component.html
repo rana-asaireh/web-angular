@@ -31,10 +31,10 @@
 					</hyr-profile-general-info-card>
 				</div>
 				<a class="col-12 col-lg-4 col-xxl-2 px-2">
-					<ng-container *ngIf="profile?.skills?.length; else noSkillsAvilable">
+					<ng-container *ngIf="numberOfprofileSkills; else noSkillsAvilable">
 						<h6 class="pb-1">{{ 'talent_acquisition.skills' | translate }}</h6>
 						<hyr-chips-tags-list-modal
-							[itemsLength]="profile.skills.length"
+							[itemsLength]="numberOfprofileSkills"
 							[showMoreLength]="numberOfSkillsToShow"
 							showMoreLabel="fields_list.show_more"
 							alignItems="align-items-end"
@@ -70,14 +70,6 @@
 							</ng-template>
 						</hyr-chips-tags-list-modal>
 					</ng-container>
-					<ng-template #noSkillsAvilable>
-						<div
-							class="d-flex flex-column text-center justify-content-center gap-1 bg-info-5 analytic-container p-2 rounded-lg h-100"
-						>
-							<i class="ri-equalizer-line fs-20 text-primary"></i>
-							<p>{{ 'talent_acquisition.no_skills_available' | translate }}</p>
-						</div>
-					</ng-template>
 				</a>
 
 				<a
@@ -140,3 +132,12 @@
 		</div>
 	</ng-template>
 </hyr-primary-card-wrapper>
+
+<ng-template #noSkillsAvilable>
+	<div
+		class="d-flex flex-column text-center justify-content-center gap-2 bg-info-5 analytic-container p-2 rounded-lg h-100"
+	>
+		<i class="ri-equalizer-line fs-20 text-primary"></i>
+		<p>{{ 'talent_acquisition.no_skills_available' | translate }}</p>
+	</div>
+</ng-template>
