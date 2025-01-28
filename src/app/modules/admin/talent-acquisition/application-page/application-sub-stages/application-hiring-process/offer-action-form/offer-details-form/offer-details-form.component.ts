@@ -1616,9 +1616,9 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			return '';
 		}
 
-		const firstName = fullNameFields._first_name_ar_text_input || '';
-		const fatherName = fullNameFields._father_name_ar_text_input || '';
-		const lastName = fullNameFields._last_name_ar_text_input || '';
+		const firstName = fullNameFields._first_name_ar_text_input;
+		const fatherName = fullNameFields._father_name_ar_text_input;
+		const lastName = fullNameFields._last_name_ar_text_input;
 
 		return [firstName, fatherName, lastName].filter(Boolean).join(' ');
 	}
