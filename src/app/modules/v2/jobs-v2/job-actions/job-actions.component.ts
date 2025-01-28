@@ -2,7 +2,7 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { apiPaths } from '@shared/api-paths';
-import { ADD_RECRUITERS_MODAL_ACTIONS, JOBS_TABS, JOB_POST_ITEM_ACTIONS, JOB_STATUS } from '@shared/constants/jobs';
+import { JOBS_TABS, JOB_POST_ITEM_ACTIONS, JOB_STATUS } from '@shared/constants/jobs';
 import { FIXED_ROLES_KEYS, ADMIN_ROLES } from '@shared/constants/roles';
 import { Admin, JobPostGETModel } from '@shared/models/job-post.model';
 import { ShareJobRequestModel } from '@shared/models/job-posting-service.model';
@@ -423,9 +423,12 @@ export class JobActionsComponent implements OnInit {
 
 	openAddRecruiterModal(action: { key: string }): void {
 		this.jobPostListService
-			.openAddRecruiterModal({ jobPost: (this.jobPost as unknown) as JobPostGETModel })
-			.subscribe(modalAction => {
-				if (modalAction === ADD_RECRUITERS_MODAL_ACTIONS.APPROVE_AND_ASSIGN_RECRUITERS) {
+			.openJobRequestionAssignRecruiterApprovalModal({
+				orgStructureId: this.jobPost?.basic_details?.org_structure?._id,
+				jobPostId: this.jobPost._id,
+			})
+			.subscribe(({ isSubmitted }) => {
+				if (isSubmitted) {
 					this.performActionOnJob(action.key);
 				}
 			});

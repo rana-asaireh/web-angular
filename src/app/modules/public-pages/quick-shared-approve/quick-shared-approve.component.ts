@@ -13,9 +13,8 @@ import { Admin, JobPostGETModel } from '@shared/models/job-post.model';
 import { HireOfferModel } from '@shared/models/hiring-offer.model';
 import { AcceptProfileModalComponent } from '@shared/components/accept-profile-modal/accept-profile-modal.component';
 
-import { ModalComponent } from '@shared/components/modal/modal.component';
 import { JobPostListService } from '../../admin/man-power-plan/job-posts-list/job-post-list.service';
-import { ADD_RECRUITERS_MODAL_ACTIONS, JOB_POST_ITEM_ACTIONS } from '@shared/constants/jobs';
+import { JOB_POST_ITEM_ACTIONS } from '@shared/constants/jobs';
 import { InterviewGETModel } from '@shared/models/interview.model';
 import { Observable } from 'rxjs';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
@@ -379,24 +378,9 @@ export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 
 	openJobRequisitionActionModal(action: boolean): void {
 		if (action) {
-			const modalReference = this.modalService.open(ModalComponent, {
-				ariaLabelledBy: 'modal-basic-title',
-				centered: true,
-			});
-			modalReference.componentInstance.confirmationType = 'submit';
-			modalReference.componentInstance.submitLabel = 'others.accept';
-
-			modalReference.componentInstance.header = this.translateService.instant(
-				this.modalConfigInput.labels.modalTitle,
-			);
-			modalReference.componentInstance.body = this.translateService.instant(
-				'talent_acquisition.approve_job_confirmation_msg',
-			);
-			modalReference.result
-				.then(() => {
-					this.performJobRequisitionAction(action);
-				})
-				.catch(() => {});
+			this.canAssignRecruiter
+				? this.openJobRequestionWithAssignRecruiterModal({ action: true })
+				: this.openJobRequestionDefaultModal({ action: true });
 		} else {
 			const modalReference = this.modalService.open(ReasonInputModalComponent, { centered: true });
 			modalReference.componentInstance.config = this.modalConfigInput;
@@ -407,6 +391,30 @@ export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 				})
 				.catch(() => {});
 		}
+	}
+
+	openJobRequestionWithAssignRecruiterModal({ action }: { action: boolean }): void {
+		this.jobPostListService
+			.openJobRequestionAssignRecruiterApprovalModal({
+				orgStructureId: this.jobPost?.basic_details?.org_structure?._id,
+				jobPostId: this.jobPost._id,
+			})
+			.subscribe(({ isSubmitted }) => {
+				if (isSubmitted) {
+					this.performJobRequisitionAction(action);
+				}
+			});
+	}
+
+	openJobRequestionDefaultModal({ action }: { action: boolean }): void {
+		const modalReference = this.jobPostListService.openJobRequestionDefaultApprovalModal({
+			modalTitle: this.modalConfigInput.labels.modalTitle,
+		});
+		modalReference.result
+			.then(() => {
+				this.performJobRequisitionAction(action);
+			})
+			.catch(() => {});
 	}
 
 	acceptOfferForJobSeeker(acceptOfferData: {
@@ -535,14 +543,6 @@ export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 			);
 	}
 	openActionModal(actionType: string, action: boolean): void {
-		if (this.canAssignRecruiter && action) {
-			this.jobPostListService.openAddRecruiterModal({ jobPost: this.jobPost }).subscribe(modalAction => {
-				if (modalAction === ADD_RECRUITERS_MODAL_ACTIONS.APPROVE_AND_ASSIGN_RECRUITERS) {
-					this.performJobRequisitionAction(action);
-				}
-			});
-			return;
-		}
 		this.initActionModal(actionType, action);
 		switch (actionType) {
 			case this.PUBLIC_PAGE_ACTIONS.PROFILE_ACTION:

@@ -1,7 +1,7 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Injectable } from '@angular/core';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { apiPaths } from '@shared/api-paths';
 import {
 	FinalApprovers,
@@ -983,20 +983,41 @@ export class JobPostListService {
 		return { canCreate, canUpdate, canDelete, canSuggest, canSeeVacancyDropDown };
 	}
 
-	openAddRecruiterModal({ jobPost }: { jobPost: JobPostGETModel }): Observable<number> {
-		const { basic_details, _id: jobPostId } = jobPost;
+	openJobRequestionAssignRecruiterApprovalModal({
+		orgStructureId,
+		jobPostId,
+	}: {
+		orgStructureId: string;
+		jobPostId: string;
+	}): Observable<{ isSubmitted: boolean }> {
 		return new Observable(subscribe => {
 			const modalReference = this.modalService.open(AddRecruiterModalComponent);
-			modalReference.componentInstance.orgStructureId = basic_details.org_structure._id;
+			modalReference.componentInstance.orgStructureId = orgStructureId;
 			modalReference.componentInstance.jobPostId = jobPostId;
-			modalReference.result.then(
-				addRecruiterModalAction => {
-					subscribe.next(addRecruiterModalAction);
-				},
-				() => {
-					subscribe.error();
-				},
-			);
+			modalReference.result
+				.then(
+					() => {
+						subscribe.next({ isSubmitted: true });
+					},
+					() => {
+						subscribe.next({ isSubmitted: false });
+					},
+				)
+				.catch(() => {
+					subscribe.next({ isSubmitted: false });
+				});
 		});
+	}
+
+	openJobRequestionDefaultApprovalModal({ modalTitle }: { modalTitle: string }): NgbModalRef {
+		const modalReference = this.modalService.open(ModalComponent);
+		modalReference.componentInstance.confirmationType = 'submit';
+		modalReference.componentInstance.submitLabel = 'others.accept';
+		modalReference.componentInstance.header = this.translateService.instant(modalTitle);
+		modalReference.componentInstance.body = this.translateService.instant(
+			'talent_acquisition.approve_job_confirmation_msg',
+		);
+
+		return modalReference;
 	}
 }

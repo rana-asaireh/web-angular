@@ -13,7 +13,6 @@ import { OrgStructure } from '@shared/models/job-post.model';
 import { FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { ADD_RECRUITERS_MODAL_ACTIONS } from '@shared/constants/jobs';
 @Component({
 	selector: 'hyr-add-recruiter-modal',
 	templateUrl: './add-recruiter-modal.component.html',
@@ -49,7 +48,6 @@ export class AddRecruiterModalComponent implements OnInit {
 	currentUserLanguage = '';
 	isLoading = false;
 	isSubmitting = false;
-	ADD_RECRUITERS_MODAL_ACTIONS = ADD_RECRUITERS_MODAL_ACTIONS;
 
 	constructor(
 		public activeModal: NgbActiveModal,
@@ -189,7 +187,7 @@ export class AddRecruiterModalComponent implements OnInit {
 				})
 				.subscribe(
 					() => {
-						this.activeModal.close(ADD_RECRUITERS_MODAL_ACTIONS.APPROVE_AND_ASSIGN_RECRUITERS);
+						this.activeModal.close({ isSubmitted: true });
 					},
 					() => {
 						this.isSubmitting = false;
@@ -200,7 +198,7 @@ export class AddRecruiterModalComponent implements OnInit {
 				.assignRecruiter({ jobPostId: this.jobPostId, recruiters: this.form.value.recruiters || [] })
 				.subscribe(
 					() => {
-						this.activeModal.close(ADD_RECRUITERS_MODAL_ACTIONS.APPROVE_AND_ASSIGN_RECRUITERS);
+						this.activeModal.close({ isSubmitted: true });
 					},
 					() => {
 						this.isSubmitting = false;
