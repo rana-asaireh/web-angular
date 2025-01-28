@@ -76,8 +76,10 @@ export class JobTemplateService {
 				wb.xlsx.load(buffer as any).then(workbook => {
 					const sheet = workbook.getWorksheet(BULK_UPLOAD_SHEET_NAME);
 					if (!sheet) {
-						this.showErrorsListPopup(this.translateService.instant('settings.job_templates.invalid_file'));
-
+						this.toastService.showToastMessage({
+							message: this.translateService.instant('settings.job_templates.invalid_file'),
+							isWarning: true,
+						});
 						subject.next(false);
 					}
 					let header: Excel.Row;
@@ -91,12 +93,11 @@ export class JobTemplateService {
 					if (rows.length) {
 						this.validateBulkCvs(rows).subscribe(
 							() => {
-								this.toastService.show(
-									this.translateService.instant(
+								this.toastService.showToastMessage({
+									message: this.translateService.instant(
 										'agency.bulk_upload_completed_successfully_check_your_email_for_detailed_report',
 									),
-									{ classname: 'bg-success text-light' },
-								);
+								});
 							},
 							(error: any) => {
 								this.showErrorsListPopup(error);
@@ -192,15 +193,10 @@ export class JobTemplateService {
 		};
 	}
 
-	showErrorsListPopup(errorResponse: ErrorResponse | string): void {
+	showErrorsListPopup(errorResponse: ErrorResponse): void {
 		const modal = this.modalService.open(ModalComponent, { centered: true });
 		const errorsMap = {};
-		let errors;
-		if (typeof errorResponse === 'string') {
-			errors = [errorResponse];
-		} else {
-			errors = errorResponse.error?.errors || [errorResponse?.error?.error] || [];
-		}
+		const errors = errorResponse.error?.errors || [errorResponse?.error?.error] || [];
 		errors.forEach((error: any) => {
 			let message = error?.msg || error || '';
 			const numberMatch = message.match(/^\d+|\d+\b|\d+(?=\w)/g);
