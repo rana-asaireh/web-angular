@@ -333,17 +333,27 @@ export class InterviewService {
 		);
 	}
 
-	viewEvaluationFormContent(
-		evaluationForm: EvaluationFormGetModel,
-		evaluationFormLayoutContent: string,
-		interview: InterviewGETModel,
-		currentEvaluation: Evaluation | undefined,
-		scoreFullMark: number,
-		isApproverView: boolean,
-		evaluationFormActionSubmitted: EventEmitter<void>,
-		formValue?: { [key: string]: string },
-		score?: number,
-	): void {
+	viewEvaluationFormContent({
+		evaluationForm,
+		evaluationFormLayoutContent,
+		interview,
+		currentEvaluation,
+		scoreFullMark,
+		isApproverView,
+		evaluationFormActionSubmitted,
+		formValue,
+		score,
+	}: {
+		evaluationForm: EvaluationFormGetModel;
+		evaluationFormLayoutContent: string;
+		interview: InterviewGETModel;
+		currentEvaluation?: Evaluation;
+		scoreFullMark: number;
+		isApproverView: boolean;
+		evaluationFormActionSubmitted: EventEmitter<void>;
+		formValue?: { [key: string]: string };
+		score?: number;
+	}): void {
 		const form: FormGroup = new FormGroup({});
 		const modal = this.modalService.open(EvaluationFormLayoutPreviewComponent, {
 			size: 'xl',
