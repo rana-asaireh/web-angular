@@ -4,12 +4,7 @@ import { AbstractControl, FormArray, FormBuilder, FormControl, FormGroup } from 
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { RolesService } from '../../services/roles.service';
-import {
-	ADMIN_ROLES,
-	DASHBOARD_CATEGORY_INDEX,
-	DASHBOARD_CATEGORY_KEY,
-	DASHBOARD_SECTION_KEY,
-} from '@shared/constants/roles';
+import { ADMIN_ROLES, DASHBOARD_CATEGORY_KEY, DASHBOARD_SECTION_NAME } from '@shared/constants/roles';
 
 @Component({
 	selector: 'hyr-permissions-list',
@@ -22,6 +17,7 @@ export class PermissionsListComponent implements OnInit {
 	@Input() permissionsList: string[] = [];
 	@Input() isViewMode = false;
 	dashboardSectionFormGroup!: FormArray;
+	categoryIndecies: { [key: string]: number } = {};
 	dashboardViewId = '';
 	checkBox = new Checkbox({
 		key: 'perm._id',
@@ -48,10 +44,14 @@ export class PermissionsListComponent implements OnInit {
 			this.setupPermissionsInputs(result);
 			result.map((category: any, catIndex: number) => {
 				this.addCategory(this.newCategory(category.key));
+				this.categoryIndecies[category.key] = catIndex;
 				this.setupGroups(category, catIndex);
 			});
 			this.setupCategoriesInputs(result);
-			this.dashboardSectionFormGroup = this.groupPermissions(DASHBOARD_CATEGORY_INDEX, DASHBOARD_SECTION_KEY);
+			this.dashboardSectionFormGroup = this.groupPermissions(
+				this.categoryIndecies[DASHBOARD_CATEGORY_KEY],
+				DASHBOARD_SECTION_NAME,
+			);
 			this.patchPreSelectedPermissions();
 			if (this.isViewMode) {
 				this.formGroup.disable();
@@ -211,12 +211,7 @@ export class PermissionsListComponent implements OnInit {
 		) as FormGroup;
 	}
 
-	checkboxUpdated({ formControl, permissionId }: { formControl: AbstractControl; permissionId: string }): void {
-		const targetFormControlValue = formControl.get('checked')?.value;
-		if (permissionId === this.dashboardViewId) {
-			targetFormControlValue
-				? this.dashboardSectionFormGroup?.disable()
-				: this.dashboardSectionFormGroup?.enable();
-		}
+	checkboxUpdated({ checked }: { checked: boolean }): void {
+		checked ? this.dashboardSectionFormGroup?.disable() : this.dashboardSectionFormGroup?.enable();
 	}
 }

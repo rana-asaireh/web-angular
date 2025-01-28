@@ -504,6 +504,3 @@ export const ROLE_TRANSLATIONS = {
 	[SURVEY_USER_ROLES_OPTIONS.CANDIDATE]: 'talent_acquisition.candidates',
 	[SURVEY_USER_ROLES_OPTIONS.RECRUITER]: 'talent_acquisition.recruiter',
 };
-
-export const DASHBOARD_CATEGORY_INDEX = 3;
-export const DASHBOARD_SECTION_KEY = 'dashboardItems';

@@ -84,10 +84,12 @@
 											fGroupName="permission"
 											[form]="getGroupItem(categoryIndex, groupIndex, perIndex)"
 											(checkboxUpdated)="
-												checkboxUpdated({
-													formControl: getGroupItem(categoryIndex, groupIndex, perIndex),
-													permissionId: permission.get('permission')?.value
-												})
+												permission.get('permission')?.value === this.dashboardViewId &&
+													checkboxUpdated({
+														checked: getGroupItem(categoryIndex, groupIndex, perIndex).get(
+															'checked'
+														)?.value
+													})
 											"
 										>
 										</hyr-form-input>
