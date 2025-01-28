@@ -125,9 +125,9 @@ export class ProfileService {
 					if (data === undefined) {
 						return '-';
 					}
-					return (typeof data === 'boolean' && data) || (typeof data === 'string' && data === 'true')
-						? this.translateService.instant('job_seeker.yes')
-						: this.translateService.instant('job_seeker.no');
+					return this.translateService.instant(
+						(typeof data === 'boolean' ? data : data === 'true') ? 'job_seeker.yes' : 'job_seeker.no',
+					);
 				},
 				rolesAndResponsibilities: (rolesAndResponsibilities: string[]) => {
 					if (rolesAndResponsibilities?.length === 1) {
