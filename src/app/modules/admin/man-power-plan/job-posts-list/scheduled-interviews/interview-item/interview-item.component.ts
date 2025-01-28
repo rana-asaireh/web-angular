@@ -572,7 +572,7 @@ export class InterviewItemComponent implements OnInit {
 		);
 		const approvers = this.interview.approvers;
 		this.canApprove =
-			approvers?.every(({ status }) => status !== EVALUATION_APPROVAL_STATUS.REJECTED) &&
+			!approvers?.some(({ status }) => status === EVALUATION_APPROVAL_STATUS.REJECTED) &&
 			approvers?.some(({ status }) => status === EVALUATION_APPROVAL_STATUS.PENDING);
 
 		if (this.interview?.evaluation?.length) {

@@ -43,9 +43,8 @@ export class InterviewService {
 	) {}
 
 	acceptRejectEvaluation(interviewId: string, status: number, approver?: string): Observable<void> {
-		const evaluationResultMessage = this.getEvaluationResultMessage({
+		const evaluationResultMessage = this.getEvaluationApprovalModalMessage({
 			status,
-			isSuperAdmin: this.currentUserService.isSuperAdmin(),
 		});
 
 		return new Observable(subscribe => {
@@ -334,16 +333,10 @@ export class InterviewService {
 		);
 	}
 
-	getEvaluationResultMessage({
-		status,
-		isSuperAdmin,
-	}: {
-		status: EVALUATION_APPROVAL_STATUS;
-		isSuperAdmin: boolean;
-	}): string {
+	getEvaluationApprovalModalMessage({ status }: { status: EVALUATION_APPROVAL_STATUS }): string {
 		const approvalStatus =
 			status === EVALUATION_APPROVAL_STATUS.ACCEPTED ? INTERVIEWS_ACTION.ACCEPT : INTERVIEWS_ACTION.REJECT;
-		const userType = isSuperAdmin ? '_admin' : '';
+		const userType = this.currentUserService.isSuperAdmin() ? '_admin' : '';
 		return `talent_acquisition.${approvalStatus}_evaluation_result${userType}_msg`;
 	}
 }
