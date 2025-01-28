@@ -31,10 +31,10 @@
 					</hyr-profile-general-info-card>
 				</div>
 				<a class="col-12 col-lg-4 col-xxl-2 px-2">
-					<ng-container *ngIf="numberOfprofileSkills; else noSkillsAvilable">
+					<ng-container *ngIf="numberOfProfileSkills; else noSkillsAvilable">
 						<h6 class="pb-1">{{ 'talent_acquisition.skills' | translate }}</h6>
 						<hyr-chips-tags-list-modal
-							[itemsLength]="numberOfprofileSkills"
+							[itemsLength]="numberOfProfileSkills"
 							[showMoreLength]="numberOfSkillsToShow"
 							showMoreLabel="fields_list.show_more"
 							alignItems="align-items-end"

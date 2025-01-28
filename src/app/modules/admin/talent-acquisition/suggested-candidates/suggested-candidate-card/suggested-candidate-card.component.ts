@@ -44,7 +44,7 @@ export class SuggestedCandidateCardComponent implements OnInit, OnChanges {
 		'remove_candidate_from_blacklist',
 	];
 	defaultCurrency?: string;
-	numberOfprofileSkills?: number;
+	numberOfProfileSkills?: number;
 	selectCandidate: DynamicInput = {
 		key: 'selectedCandidatesIds',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
@@ -75,7 +75,7 @@ export class SuggestedCandidateCardComponent implements OnInit, OnChanges {
 	}
 
 	getNumberOfSkills(): void {
-		this.numberOfprofileSkills = this.profile?.skills?.length;
+		this.numberOfProfileSkills = this.profile?.skills?.length;
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
