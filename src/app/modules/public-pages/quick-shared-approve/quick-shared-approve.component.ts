@@ -379,8 +379,8 @@ export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 	openJobRequisitionActionModal(action: boolean): void {
 		if (action) {
 			this.canAssignRecruiter
-				? this.openJobRequestionWithAssignRecruiterModal({ action: true })
-				: this.openJobRequestionDefaultModal({ action: true });
+				? this.openJobRequestionWithAssignRecruiterModal({ action })
+				: this.openJobRequestionDefaultModal({ action });
 		} else {
 			const modalReference = this.modalService.open(ReasonInputModalComponent, { centered: true });
 			modalReference.componentInstance.config = this.modalConfigInput;
