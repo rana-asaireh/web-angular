@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { EventEmitter, Injectable } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent, MODAL_TYPES } from '@shared/components/modal/modal.component';
@@ -24,6 +24,9 @@ import { FormGroup } from '@angular/forms';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { EvaluationFormGetModel } from '@shared/models/evaluation-forms.model';
+import { EvaluationFormLayoutPreviewComponent } from '@modules/admin/evaluation-form/evaluation-form-layout-list/evaluation-form-layout-editor/evaluation-form-layout-preview/evaluation-form-layout-preview.component';
+import { Evaluation } from '@shared/models/evaluation.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -328,5 +331,64 @@ export class InterviewService {
 		interviewForm.controls?.interviewId?.patchValue(
 			websiteSettings?.online_meeting?.[interviewForm?.value?.meetingLinkType]?.link,
 		);
+	}
+
+	viewEvaluationFormContent(
+		evaluationForm: EvaluationFormGetModel,
+		evaluationFormLayoutContent: string,
+		interview: InterviewGETModel,
+		currentEvaluation: Evaluation | undefined,
+		scoreFullMark: number,
+		isApproverView: boolean,
+		evaluationFormActionSubmitted: EventEmitter<void>,
+		formValue?: { [key: string]: string },
+		score?: number,
+	): void {
+		const form: FormGroup = new FormGroup({});
+		const modal = this.modalService.open(EvaluationFormLayoutPreviewComponent, {
+			size: 'xl',
+		});
+		const { first_name, last_name, job_seeker_sequential_id } = interview.job_application.jobseeker;
+		const { categories, evaluation_marking_criteria, recommendation_options, name, show_comment } =
+			evaluationForm || {};
+		const { job_post_number, basic_details } = interview?.job_post || {};
+
+		modal.componentInstance.categories = categories;
+		modal.componentInstance.markingCriteria = evaluation_marking_criteria;
+		modal.componentInstance.recommendationOptions = recommendation_options;
+		modal.componentInstance.form = form;
+		modal.componentInstance.candidateName = `${first_name} ${last_name}`;
+		modal.componentInstance.candidate_reference_no = job_seeker_sequential_id;
+		modal.componentInstance.position_id = job_post_number;
+		modal.componentInstance.position_title = basic_details?.title;
+		modal.componentInstance.grade = job_seeker_sequential_id; //TODO: waiting from business to provide the grade
+		modal.componentInstance.jobseeker = interview.job_application.jobseeker;
+		modal.componentInstance.layoutVariables = {
+			full_name: `${first_name} ${last_name}`,
+			position: interview.job_application.job_post.basic_details.title,
+		};
+		modal.componentInstance.isPreview = !!currentEvaluation?.submitted;
+		modal.componentInstance.content = evaluationFormLayoutContent;
+		modal.componentInstance.evaluationFormName = name;
+		modal.componentInstance.interviewId = interview._id;
+		modal.componentInstance.showComment = !!show_comment;
+		modal.componentInstance.interviewers = interview.interviewers;
+		modal.componentInstance.isApproverView = isApproverView;
+		modal.componentInstance.interview = interview;
+
+		if (formValue) {
+			modal.componentInstance.formValue = formValue;
+		}
+		if (score) {
+			modal.componentInstance.disableForm = !!currentEvaluation?.submitted;
+			modal.componentInstance.totalScore = (score / 100.0) * scoreFullMark; // convert the score to out of 5
+		}
+
+		modal.result
+			.then(() => {
+				evaluationFormActionSubmitted.emit();
+			})
+			.catch(() => {})
+			.finally();
 	}
 }
