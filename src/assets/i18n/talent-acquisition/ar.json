@@ -809,6 +809,8 @@
          "accept_evaluation_result_msg": "هل انت متأكد من قبول هذا التقييم؟",
          "reject_evaluation_result": "رفض نتيجة التقييم",
          "reject_evaluation_result_msg": "هل انت متأكد من رفض نتيجة التقييم؟",
+         "reject_evaluation_result_admin_msg": "أنت على وشك رفض هذا التقييم نيابة عن جميع الموافقين. هل أنت متأكد أنك تريد رفض هذا التقييم؟",
+         "accept_evaluation_result_admin_msg": "أنت على وشك قبول هذا التقييم نيابة عن جميع الموافقين. هل أنت متأكد أنك تريد قبول هذا التقييم؟",
          "evaluation_accepted_successfully": "تم قبول التقييم بنجاح!",
          "evaluation_rejected_successfully": "تم رفض التقييم بنجاح!",
          "set_reminder_v2":"اضافة تذكير",
