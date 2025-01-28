@@ -76,11 +76,7 @@ export class JobTemplateService {
 				wb.xlsx.load(buffer as any).then(workbook => {
 					const sheet = workbook.getWorksheet(BULK_UPLOAD_SHEET_NAME);
 					if (!sheet) {
-						this.showErrorsListPopup(
-							this.translateService.instant('settings.job_templates.invalid_file', {
-								sheetName: BULK_UPLOAD_SHEET_NAME,
-							}),
-						);
+						this.showErrorsListPopup(this.translateService.instant('settings.job_templates.invalid_file'));
 
 						subject.next(false);
 					}
@@ -205,7 +201,6 @@ export class JobTemplateService {
 		} else {
 			errors = errorResponse.error?.errors || [errorResponse?.error?.error] || [];
 		}
-
 		errors.forEach((error: any) => {
 			let message = error?.msg || error || '';
 			const numberMatch = message.match(/^\d+|\d+\b|\d+(?=\w)/g);
