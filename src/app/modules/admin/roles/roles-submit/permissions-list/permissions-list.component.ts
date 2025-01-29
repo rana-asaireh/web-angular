@@ -5,6 +5,7 @@ import { Checkbox } from '@shared/components/form-inputs/components/checkbox/che
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { RolesService } from '../../services/roles.service';
 import { ADMIN_ROLES, DASHBOARD_CATEGORY_KEY, DASHBOARD_SECTION_NAME } from '@shared/constants/roles';
+import { Permission, PermissionCategory } from '@shared/models/user.model';
 
 @Component({
 	selector: 'hyr-permissions-list',
@@ -40,9 +41,9 @@ export class PermissionsListComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.rolesService.getPermissions().subscribe((result: any) => {
+		this.rolesService.getPermissions().subscribe((result: PermissionCategory[]) => {
 			this.setupPermissionsInputs(result);
-			result.map((category: any, catIndex: number) => {
+			result.forEach((category: PermissionCategory, catIndex: number) => {
 				this.addCategory(this.newCategory(category.key));
 				this.categoryIndecies[category.key] = catIndex;
 				this.setupGroups(category, catIndex);
@@ -93,14 +94,14 @@ export class PermissionsListComponent implements OnInit {
 	}
 
 	// setup permissions inputs
-	setupPermissionsInputs(result: any): void {
+	setupPermissionsInputs(result: PermissionCategory[]): void {
 		this.dashboardViewId = this.rolesService.getPermissionId({
 			permissionCategories: result,
 			permissionName: ADMIN_ROLES.DASHBOARD_VIEW,
 			categoryKey: DASHBOARD_CATEGORY_KEY,
 		});
-		result.forEach((item: any) => {
-			item?.permissions?.forEach((perm: any) => {
+		result.forEach((item: PermissionCategory) => {
+			item?.permissions?.forEach((perm: Permission) => {
 				this.permissionsControls[perm._id] = new Checkbox({
 					key: perm._id,
 					label: `settings.roles.${perm.name}`,

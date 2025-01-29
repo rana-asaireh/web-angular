@@ -236,3 +236,19 @@ export interface Permission {
 	_id: string;
 	name: string;
 }
+
+export interface CategoryFormGroup {
+	id: string;
+	checked: boolean;
+	groups: CategorySectionsFormGroup[];
+}
+
+export interface CategorySectionsFormGroup {
+	key: string;
+	permissions: PermissionFormGroup[];
+}
+
+export interface PermissionFormGroup {
+	permission: string;
+	checked: any;
+}

@@ -77,8 +77,6 @@ export class RolesService {
 		//Find category section
 		const categorySection = permissionCategories.find(category => category.key === categoryKey);
 		//Get Permssion Id
-		const permissionId =
-			categorySection?.permissions.find(permission => permission.name === permissionName)?._id || '';
-		return permissionId;
+		return categorySection?.permissions.find(permission => permission.name === permissionName)?._id || '';
 	}
 }
