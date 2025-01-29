@@ -199,7 +199,9 @@ export class JobDetailsV2Component implements OnInit {
 		this.isDatePublishedVisible = !!this.jobDetails?.hidden_fields?.date_published;
 
 		if (this.isOrgStructureUnitsVisible) {
-			this.orgStructureUnitsName = this.getOrgStructureUnitsName();
+			this.orgStructureUnitsName = this.jobSeekerJobsService.getOrgStructureUnitsName({
+				jobPost: this.jobDetails,
+			});
 		}
 	}
 
@@ -474,17 +476,6 @@ export class JobDetailsV2Component implements OnInit {
 				this.isAllShareOptionsOff = true;
 			}
 		}
-	}
-	getOrgStructureUnitsName(): string {
-		let orgStructureUnits = '';
-		this.jobDetails?.basic_details?.org_structure_units?.forEach(unit => {
-			if (this.jobDetails.hidden_fields?.org_structure_units?.includes(unit._id)) {
-				orgStructureUnits += unit?.name + ' , ';
-			}
-		});
-		// to remove last comma with it's space
-		orgStructureUnits = orgStructureUnits.slice(0, orgStructureUnits.length - 2);
-		return orgStructureUnits;
 	}
 
 	openJobPostSubmit(): void {

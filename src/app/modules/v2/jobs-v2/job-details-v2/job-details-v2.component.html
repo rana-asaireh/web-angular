@@ -32,7 +32,7 @@
 					>
 						{{ jobDetails?.translations?.[currentUserLanguage]?.title || jobDetails?.basic_details?.title }}
 					</div>
-					<div class="mb-1">
+					<div *ngIf="isJobSeeker" class="mb-1">
 						<ng-container *ngIf="jobDetails?.basic_details?.org_structure as orgStructure">
 							<span
 								class="font-weight-bold fs-14 text-primary text-truncate-one-line text-capitalize"
