@@ -435,6 +435,9 @@ export class DynamicDocumentService {
 			documentContent = replaceAllTemplateVariablesOccurrences(documentContent, variable.name, variable.value);
 		});
 
+		// this line removes all placeholders in the format ${Placeholder_Name}.
+		// example: ${Project_Location} will be removed if no replacement value is provided.
+		documentContent = documentContent.replace(/\${[^}]+}/g, '');
 		data.content = this.fillInputsWithValues(documentContent, currentAnswer);
 		subscribe.next(data);
 	}
