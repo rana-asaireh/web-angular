@@ -10,7 +10,7 @@ import { Observable } from 'rxjs';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { CategoryFormGroup, CategorySectionsFormGroup, PermissionFormGroup, Role } from '@shared/models/user.model';
+import { Role } from '@shared/models/user.model';
 import { Router } from '@angular/router';
 import { BackButtonService } from '@shared/components/back/back.service';
 
@@ -83,10 +83,9 @@ export class RolesSubmitFormComponent implements OnInit {
 	onSubmit(): void {
 		this.isLoading = true;
 		const permissions: { _id: string }[] = [];
-		console.log(this.formGroup?.getRawValue());
-		this.formGroup?.getRawValue()?.categories?.forEach((category: CategoryFormGroup) => {
-			category?.groups?.forEach((group: CategorySectionsFormGroup) => {
-				group?.permissions?.forEach((permission: PermissionFormGroup) => {
+		this.formGroup?.value?.categories?.forEach((category: any) => {
+			category?.groups?.forEach((group: any) => {
+				group?.permissions?.forEach((permission: any) => {
 					if (permission?.checked) {
 						permissions.push({
 							_id: permission.permission,
