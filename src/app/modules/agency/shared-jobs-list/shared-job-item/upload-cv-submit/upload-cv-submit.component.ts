@@ -81,7 +81,13 @@ export class UploadCvSubmitComponent implements OnInit {
 
 	generateJobseekerParsedDataCurrentOptions(): void {
 		this.currentOptions = {};
-		const keys: (keyof User)[] = ['highest_education', 'nationality', 'gender'];
+		const keys: (keyof User)[] = [
+			'highest_education',
+			'nationality',
+			'gender',
+			'current_country_of_residence',
+			'current_city_of_residence',
+		];
 		keys.forEach(key => {
 			const value = this.jobseekerParsedData?.[key];
 			if (value) {
