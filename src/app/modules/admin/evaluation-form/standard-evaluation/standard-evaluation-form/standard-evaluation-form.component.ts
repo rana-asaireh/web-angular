@@ -80,7 +80,7 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit, O
 	themeVariables: ThemeVariables = {
 		isRadio: true,
 	};
-	isApplingTheam = true;
+	isApplyingtheme = true;
 
 	constructor(
 		public modal: NgbActiveModal,
@@ -148,7 +148,7 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit, O
 			}
 		}
 		style.appendChild(document.createTextNode(this.themeContent));
-		this.isApplingTheam = false;
+		this.isApplyingtheme = false;
 	}
 
 	ngAfterViewInit(): void {
