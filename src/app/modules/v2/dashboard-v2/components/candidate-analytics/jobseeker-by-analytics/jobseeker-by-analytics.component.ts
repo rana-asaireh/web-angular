@@ -13,34 +13,7 @@ export class JobseekerByAnalyticsComponent {
 	constructor(private candidateAnalyticsService: CandidateAnalyticsService) {}
 
 	formGroup: FormGroup = new FormGroup({});
-	jobSeekerByCountryInput: DynamicInput = {
-		key: 'country',
-		placeholder: 'dashboard.country',
-		label: '',
-		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-		options: [],
-		validations: {
-			exists: false,
-		},
-		config: {
-			hideTopLabel: true,
-			isSearchable: false,
-		},
-	};
-	jobSeekerByCityInput: DynamicInput = {
-		key: 'city',
-		placeholder: 'dashboard.city',
-		label: '',
-		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-		options: [],
-		validations: {
-			exists: false,
-		},
-		config: {
-			hideTopLabel: true,
-			isSearchable: false,
-		},
-	};
+
 	jobSeekerByYearInput: DynamicInput = {
 		key: 'year',
 		placeholder: 'dashboard.year',

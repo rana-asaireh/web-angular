@@ -284,6 +284,8 @@ export class CandidateAnalyticsService {
 				{
 					data: [65, 59, 80, 81, 56, 55, 40, 65, 59, 80, 81, 56],
 					label: 'Series A',
+					maxBarThickness: 35,
+					borderRadius: 5,
 				},
 			],
 		};

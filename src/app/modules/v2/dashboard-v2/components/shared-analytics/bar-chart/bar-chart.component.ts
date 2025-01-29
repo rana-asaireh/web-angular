@@ -1,6 +1,8 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { ChartData, ChartOptions } from 'chart.js';
+import { Chart, ChartData, ChartOptions } from 'chart.js';
 import { BarChartService } from './bar-chart.service';
+import { ThemeService } from '../../../../../admin/settings/theme/theme.service';
+import ChartDataLabels from 'chartjs-plugin-datalabels';
 
 @Component({
 	selector: 'hyr-bar-chart',
@@ -10,12 +12,27 @@ import { BarChartService } from './bar-chart.service';
 export class BarChartComponent implements OnInit {
 	@Input() chartDataset: ChartData = { labels: [], datasets: [] };
 	@Input() isHorizontal = false;
-	barChartLegend = true;
+	barChartLegend = false;
 	barChartOptions: ChartOptions = {
 		responsive: false,
+		plugins: {
+			datalabels: {
+				anchor: 'end',
+				align: 'end',
+				textAlign: 'center',
+				font: {
+					weight: 'bold',
+				},
+			},
+		},
 	};
 
-	constructor(private barChartService: BarChartService) {}
+	constructor(private barChartService: BarChartService, private themeService: ThemeService) {
+		Chart.register(ChartDataLabels);
+		const { primary_color, secondary_color } = this.themeService.getSystemColors();
+		Chart.defaults.datasets.bar.backgroundColor = primary_color;
+		Chart.defaults.datasets.bar.hoverBackgroundColor = secondary_color;
+	}
 
 	ngOnInit(): void {
 		if (this.isHorizontal) {

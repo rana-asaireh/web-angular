@@ -16,7 +16,7 @@ export class BarChartService {
 			},
 			plugins: {
 				legend: {
-					display: true,
+					display: false,
 					position: 'top',
 				},
 			},
