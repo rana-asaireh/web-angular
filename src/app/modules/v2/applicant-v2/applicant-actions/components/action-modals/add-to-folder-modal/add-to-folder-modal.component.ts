@@ -26,6 +26,7 @@ export class AddToFolderModalComponent implements OnChanges, OnInit {
 	modalSchema: ModalWrapper = {
 		title: 'talent_acquisition.add_to_folder_key',
 		submitLabel: 'talent_acquisition.move',
+		scrollable: false,
 	};
 	modalSchema2: ModalWrapper = {
 		title: 'talent_acquisition.folder',

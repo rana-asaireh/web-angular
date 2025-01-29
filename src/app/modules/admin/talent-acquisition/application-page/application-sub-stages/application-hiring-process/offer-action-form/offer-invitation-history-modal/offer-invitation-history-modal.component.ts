@@ -10,7 +10,10 @@ import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 })
 export class OfferInvitationHistoryModalComponent {
 	@Input() onsiteInvitations: OnsiteInvitationModel[] = [];
-	modalSchema: ModalWrapper = { title: 'talent_acquisition.offer_invitation_history', isSubmitButtonShown: false };
+	modalSchema: ModalWrapper = {
+		title: 'talent_acquisition.offer_invitation_history',
+		isSubmitButtonShown: false,
+	};
 
 	constructor(private modalService: ModalService) {}
 

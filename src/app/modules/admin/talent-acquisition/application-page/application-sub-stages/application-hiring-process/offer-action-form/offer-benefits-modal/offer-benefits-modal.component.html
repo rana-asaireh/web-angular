@@ -1,6 +1,6 @@
 <hyr-modal-wrapper [modalSchema]="modalSchema">
 	<ng-template #itemTemplate>
-		<div class="d-flex flex-column benefits-container pt-3" *ngIf="calculatedBenefits">
+		<div class="d-flex flex-column pt-3" *ngIf="calculatedBenefits">
 			<div
 				*ngFor="let benefit of calculatedBenefits.all_benefits; let index = index; let last = last"
 				[ngClass]="{ 'border-bottom pb-3 mb-3': !last }"
