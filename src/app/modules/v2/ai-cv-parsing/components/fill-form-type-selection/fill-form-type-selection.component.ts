@@ -121,6 +121,7 @@ export class FillFormTypeSelectionComponent implements OnInit, OnDestroy {
 				classname: `bg-${type} text-light`,
 			});
 		}
+		this.unsubscribePopulatingCvStatusSubjectSubscription();
 	}
 
 	getSystemColors(): void {
