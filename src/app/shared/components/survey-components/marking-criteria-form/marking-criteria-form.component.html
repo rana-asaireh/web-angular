@@ -7,18 +7,31 @@
 			<div class="d-flex flex-column flex-sm-row no-gutters row-gap-2" [ngClass]="{ 'mb-4 mb-sm-3': !last }">
 				<div class="col-12 col-sm-5 col-md-4 col-lg-5 col-xl-4 pr-sm-2">
 					<hyr-form-input [input]="markingCriterionName" [form]="$any(markingCriterionForm)"></hyr-form-input>
-					<div class="text-danger fs-14 mt-1" *ngIf="namesDuplicated">
-						{{ 'settings.evaluation_form.marking_criteria_names_should_be_unique' | translate }}
-					</div>
+					<ng-container *ngIf="namesDuplicated">
+						<ng-container
+							*ngTemplateOutlet="
+								validationLabel;
+								context: { $implicit: 'marking_criteria_names_should_be_unique' }
+							"
+						>
+						</ng-container>
+					</ng-container>
 				</div>
 				<div class="col-12 col-sm-5 col-md-4 col-lg-5 col-xl-4 pl-sm-2">
 					<hyr-form-input
 						[input]="markingCriterionValue"
 						[form]="$any(markingCriterionForm)"
 					></hyr-form-input>
-					<div class="text-danger fs-14 mt-1" *ngIf="valuesDuplicated">
-						{{ 'settings.evaluation_form.marking_criteria_values_should_be_unique' | translate }}
-					</div>
+
+					<ng-container *ngIf="valuesDuplicated">
+						<ng-container
+							*ngTemplateOutlet="
+								validationLabel;
+								context: { $implicit: 'marking_criteria_values_should_be_unique' }
+							"
+						>
+						</ng-container>
+					</ng-container>
 				</div>
 				<div *ngIf="markingCriteria.controls.length > 1" class="py-1 my-4 ml-sm-3">
 					<hyr-button
@@ -45,3 +58,9 @@
 		</hyr-button>
 	</div>
 </div>
+
+<ng-template #validationLabel let-translationKey>
+	<div class="text-danger fs-12 mt-1">
+		{{ 'settings.evaluation_form.' + translationKey | translate }}
+	</div>
+</ng-template>
