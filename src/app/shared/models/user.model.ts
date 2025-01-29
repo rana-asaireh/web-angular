@@ -250,5 +250,5 @@ export interface CategorySectionsFormGroup {
 
 export interface PermissionFormGroup {
 	permission: string;
-	checked: any;
+	checked: boolean;
 }
