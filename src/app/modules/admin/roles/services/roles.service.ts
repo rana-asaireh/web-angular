@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { apiPaths } from '@shared/api-paths';
-import { FilterOptions, Role } from '@shared/models/user.model';
+import { FilterOptions, PermissionCategory, Role } from '@shared/models/user.model';
 import { properCase } from '@shared/utilities/string';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { TranslateService } from '@ngx-translate/core';
@@ -63,5 +63,20 @@ export class RolesService {
 				return properCase(translations?.[currentLanguage]?.name || name);
 			})
 			.join(translatedComma);
+	}
+
+	getPermissionId({
+		permissionCategories,
+		permissionName,
+		categoryKey,
+	}: {
+		permissionCategories: PermissionCategory[];
+		permissionName: string;
+		categoryKey: string;
+	}): string {
+		//Find category section
+		const categorySection = permissionCategories.find(category => category.key === categoryKey);
+		//Get Permssion Id
+		return categorySection?.permissions.find(permission => permission.name === permissionName)?._id || '';
 	}
 }

@@ -77,13 +77,21 @@
 										"
 										class="px-3"
 									>
+										<!-- checkboxUpdated emitter for now is specific for Dashboard View -->
 										<hyr-form-input
 											controlName="checked"
 											class="text-capitalize text-headings font-weight-bold"
 											[input]="getPermissionGroupControl(permission.get('permission')?.value)"
 											fGroupName="permission"
 											[form]="getGroupItem(categoryIndex, groupIndex, perIndex)"
-											(checkboxUpdated)="checkboxUpdated(categories().controls[categoryIndex])"
+											(checkboxUpdated)="
+												permission.get('permission')?.value === this.dashboardViewId &&
+													checkboxUpdated({
+														checked: getGroupItem(categoryIndex, groupIndex, perIndex).get(
+															'checked'
+														)?.value
+													})
+											"
 										>
 										</hyr-form-input>
 									</div>
