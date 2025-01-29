@@ -20,7 +20,6 @@ import {
 	RecommendationOption,
 } from '@shared/models/evaluation-forms.model';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
-import { EvaluationFormThemeService } from '../../evaluation-form-theme/evaluation-form-theme.service';
 import { ThemeVariables } from '@shared/models/evaluation-form-theme.model';
 import { EVALUATION_FORM_QUESTION_TYPES, NUMBER_ROUND_2_DIGITS } from '@shared/constants/general';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
@@ -87,7 +86,6 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit, O
 		public modal: NgbActiveModal,
 		private inputsGeneratorService: InputsGeneratorService,
 		private ref: ChangeDetectorRef,
-		private evaluationFormThemeService: EvaluationFormThemeService,
 		private evaluationFormService: EvaluationFormService,
 	) {}
 
@@ -106,17 +104,8 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit, O
 	}
 
 	loadTheme(): void {
-		if (this.themeContent) {
-			this.applyTheme(this.themeContent);
-			this.isLoading = false;
-		} else {
-			this.evaluationFormThemeService.getActive().subscribe(theme => {
-				if (theme) {
-					this.applyTheme(theme.content);
-				}
-				this.isLoading = false;
-			});
-		}
+		this.applyTheme(this.themeContent);
+		this.isLoading = false;
 	}
 
 	applyTheme(content: string): void {
