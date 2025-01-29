@@ -2102,7 +2102,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 							};
 						}),
 					},
-					validation: { required: this.isRecruiterDropdownRequired },
+					validation: {
+						required: this.isRecruiterRequired,
+					},
 				};
 			}
 		});
@@ -2766,7 +2768,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				isSearchable: true,
 				currentOption,
 			},
-			validation: { required: this.isRecruiterDropdownRequired },
+			validation: {
+				required: this.isRecruiterRequired,
+			},
 			options,
 		});
 		this.form.addControl('recruiters', this.inputsGenerator.generateFormControl(this.recruiters));
@@ -3665,5 +3669,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				switchSize: 'sm',
 			},
 		});
+	}
+
+	get isRecruiterRequired(): boolean {
+		return this.isRecruiterDropdownRequired && this.suggestedJob !== JOB_SUGGESTION_ACTION.SUGGEST_JOB;
 	}
 }
