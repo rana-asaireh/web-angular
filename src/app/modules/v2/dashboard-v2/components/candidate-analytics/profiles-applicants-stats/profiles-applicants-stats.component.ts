@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { CandidateAnalyticsService } from '../candidate-analytics.service';
+import { ProfileApplicantsStats } from '@shared/models/dashboard-data.model';
 
 @Component({
 	selector: 'hyr-profiles-applicants-stats',
@@ -7,18 +8,24 @@ import { CandidateAnalyticsService } from '../candidate-analytics.service';
 	styleUrls: ['./profiles-applicants-stats.component.scss'],
 })
 export class ProfilesApplicantsStatsComponent implements OnInit {
-	profilesApplicantsStats: { description: string; total: number; icon: string }[] = [];
-	applicantsBreakdownByJobApplicationsSchema?: { title: string; value: string }[];
-	totalApplicantsBreakdownByJobApplications?: string;
+	profilesApplicantsStats: ProfileApplicantsStats[] = [];
+	applicantsBreakdownByJobApplicationsSchema?: { title: string; value: number }[];
+	totalNumberOfCandidates?: number;
 	constructor(private candidateAnalyticsService: CandidateAnalyticsService) {}
 
 	ngOnInit(): void {
-		this.profilesApplicantsStats = this.candidateAnalyticsService.getProfilesApplicantsStats();
 		this.candidateAnalyticsService.getApplicantsBreakdownByJobApplications().subscribe(data => {
 			this.applicantsBreakdownByJobApplicationsSchema = this.candidateAnalyticsService.getApplicantsBreakdownByJobApplicationsSchema(
-				{ data },
+				{
+					data: {
+						more_than_ten_applications: 5,
+						one_to_five_applications: 10,
+						six_to_ten_applications: 20,
+					},
+				},
 			);
-			this.totalApplicantsBreakdownByJobApplications = data?.total_number_of_applicants;
+			this.profilesApplicantsStats = this.candidateAnalyticsService.getProfilesApplicantsStats({ data });
+			this.totalNumberOfCandidates = data?.total_candidate;
 		});
 	}
 }

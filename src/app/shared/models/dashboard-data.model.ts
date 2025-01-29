@@ -302,9 +302,17 @@ export interface JobSourcingItem {
 	backgroundColor: string;
 }
 
-export interface ApplicantsBreakdownByJobApplications {
-	total_number_of_applicants: string;
-	one_to_five_applications: string;
-	six_to_ten_applications: string;
-	more_than_ten_applications: string;
+export interface JobseekerData {
+	total_candidate: number;
+	inactive_profile: number;
+	completed_profile: number;
+	incomplete_profile: number;
+}
+
+export interface ProfileApplicantsStats {
+	description: string;
+	total: number;
+	icon: string;
+	backgroundClass?: string;
+	textColor?: string;
 }

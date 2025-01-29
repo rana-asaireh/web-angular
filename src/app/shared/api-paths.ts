@@ -917,7 +917,7 @@ export const apiPaths = {
 		},
 		jobstitles: `${environment.apiPath}/dashboard/jobs-titles`,
 		getJobsSources: `${environment.apiPath}/dashboard/jobs-sources`,
-		applicantsBreakdownByJobApplications: `${environment.apiPath}/dashboard/applicants`,
+		jobseekerData: `${environment.apiPath}/dashboard/job-seeker-data`,
 	},
 	languages: {
 		getAvailableLanguages: `${environment.apiPath}/dictionary-languages`,
