@@ -80,7 +80,7 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit, O
 	themeVariables: ThemeVariables = {
 		isRadio: true,
 	};
-	isLoading = true;
+	isApplingTheam = true;
 
 	constructor(
 		public modal: NgbActiveModal,
@@ -90,7 +90,7 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit, O
 	) {}
 
 	ngOnInit(): void {
-		this.loadTheme();
+		this.applyTheme();
 		this.initializeFormGroup();
 		this.prepareEvaluationInformation();
 		if (this.recommendationOptions && this.recommendationOptionsInput.config) {
@@ -103,17 +103,12 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit, O
 		}
 	}
 
-	loadTheme(): void {
-		this.applyTheme(this.themeContent);
-		this.isLoading = false;
-	}
-
-	applyTheme(content: string): void {
+	applyTheme(): void {
 		const style = document.createElement('style');
 		style.id = 'evaluationFormThemeDesign';
 		document.head.appendChild(style);
 		// Check if isRadio variable in theme or not
-		const isRadioMatch = content.match('isRadio [a-z]+');
+		const isRadioMatch = this.themeContent.match('isRadio [a-z]+');
 		if (isRadioMatch?.length) {
 			// This variable will define the type of radio inside the form
 			// if false it will be normal radio button
@@ -126,14 +121,14 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit, O
 			if (!this.themeVariables.isRadio) {
 				// Assign the width based on the number of criterias to maintain the general shape of design
 				const radioWidth = (1 / this.markingCriteria.length) * 100 + '%';
-				content += `.form-content .evaluation-category .evaluation-category-header .criteria-header > p { width: ${radioWidth} !important; }`;
+				this.themeContent += `.form-content .evaluation-category .evaluation-category-header .criteria-header > p { width: ${radioWidth} !important; }`;
 				this.categories.forEach((category, index) => {
 					const onlyYesOrNo = category.criteria.every(
 						criteria => criteria.type === EVALUATION_FORM_QUESTION_TYPES.YES_NO_QUESTION,
 					);
 					if (onlyYesOrNo) {
 						// If this category only contains yes or no questions (hide criteria header)
-						content += `.standard-evaluation-form .category-${index} .evaluation-category .evaluation-category-header .criteria-header { display: none !important; }`;
+						this.themeContent += `.standard-evaluation-form .category-${index} .evaluation-category .evaluation-category-header .criteria-header { display: none !important; }`;
 					} else {
 						// Modify the yes_or_no width to match the headers, to fix the alignment of questions
 						const modifyRadioSize =
@@ -146,14 +141,14 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit, O
 									criteria.type === EVALUATION_FORM_QUESTION_TYPES.WEIGHTED_QUESTION,
 							);
 						if (modifyRadioSize) {
-							content += `.category-${index} .custom-radio-container .custom-radio { width: ${radioWidth} !important; }`;
+							this.themeContent += `.category-${index} .custom-radio-container .custom-radio { width: ${radioWidth} !important; }`;
 						}
 					}
 				});
 			}
 		}
-
-		style.appendChild(document.createTextNode(content));
+		style.appendChild(document.createTextNode(this.themeContent));
+		this.isApplingTheam = false;
 	}
 
 	ngAfterViewInit(): void {
