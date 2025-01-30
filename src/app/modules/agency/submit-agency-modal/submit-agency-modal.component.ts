@@ -244,9 +244,11 @@ export class SubmitAgencyModalComponent implements OnInit {
 
 	createOrUpdateAgency(): void {
 		this.formGroup.markAllAsTouched();
-		if (this.formGroup.valid) {
-			this.isSubmitButtonDisabled = true;
+		if (this.formGroup.status === 'INVALID') {
+			return;
 		}
+		this.isSubmitButtonDisabled = true;
+
 		if (this.action === 'create') {
 			this.agencyService.addNewAgency(this.formGroup.value).subscribe(
 				() => {
