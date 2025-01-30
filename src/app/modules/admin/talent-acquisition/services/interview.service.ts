@@ -28,7 +28,6 @@ import { EvaluationFormGetModel } from '@shared/models/evaluation-forms.model';
 import { EvaluationFormLayoutPreviewComponent } from '@modules/admin/evaluation-form/evaluation-form-layout-list/evaluation-form-layout-editor/evaluation-form-layout-preview/evaluation-form-layout-preview.component';
 import { Evaluation } from '@shared/models/evaluation.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { LANGUAGE } from '@shared/constants/website-settings';
 
 @Injectable({
 	providedIn: 'root',
@@ -357,7 +356,7 @@ export class InterviewService {
 		formValue?: { [key: string]: string };
 		score?: number;
 	}): void {
-		const currentLang = this.currentUserService.getCurrentLanguage()?.toUpperCase() || LANGUAGE.EN;
+		const currentLang = this.currentUserService.getCurrentLanguage()?.toUpperCase();
 		const form: FormGroup = new FormGroup({});
 		const modal = this.modalService.open(EvaluationFormLayoutPreviewComponent, {
 			size: 'xl',

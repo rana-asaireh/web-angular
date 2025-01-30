@@ -452,7 +452,11 @@ export class InterviewItemComponent implements OnInit {
 		});
 	}
 
-	viewEvaluationFormContent(evaluationForm: EvaluationFormGetModel, formValue?: any, score?: number): void {
+	viewEvaluationFormContent(
+		evaluationForm: EvaluationFormGetModel,
+		formValue?: { [key: string]: string },
+		score?: number,
+	): void {
 		this.interviewService.viewEvaluationFormContent({
 			evaluationForm,
 			evaluationFormLayoutContent: this.evaluationFormLayoutContent,
