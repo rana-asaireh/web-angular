@@ -109,7 +109,7 @@ export class CriteriaFormComponent implements OnChanges {
 		// generate and populate update form when evaluationFormDetails available
 		if (this.action === 'update') {
 			this.generateUpdateCriteriaForm();
-		} else if (!this.hasCriteriaFormItem()) {
+		} else {
 			this.initializeCriteriaForm();
 		}
 	}
