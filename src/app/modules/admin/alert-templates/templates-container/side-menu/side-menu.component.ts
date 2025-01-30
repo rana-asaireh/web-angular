@@ -1,5 +1,4 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { CUSTOM_EMAIL_VARIABLES } from '@shared/constants/email-template';
 import { CUSTOM_EMAIL_KEY } from '@shared/constants/general';
 import { AlertTemplate, AlertTemplateGroup } from '@shared/models/templates';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
@@ -27,10 +26,7 @@ export class SideMenuComponent implements OnInit {
 	}
 
 	showEmailTemplate(emailTemplateData: AlertTemplate): void {
-		emailTemplateData.pre_defined
-			? this.showEmailClicked.emit(emailTemplateData)
-			: // override variables for custom email
-			  this.showEmailClicked.emit({ ...emailTemplateData, email_variables: CUSTOM_EMAIL_VARIABLES });
+		this.showEmailClicked.emit(emailTemplateData);
 	}
 
 	getCurrentLang() {
@@ -42,7 +38,29 @@ export class SideMenuComponent implements OnInit {
 			content: '',
 			name: '',
 			subject: '',
-			email_variables: CUSTOM_EMAIL_VARIABLES,
+			email_variables: [
+				'user_name',
+				'company_name',
+				'position_title',
+				'job_title',
+				'stage_name',
+				'my_jobs',
+				'arabic_my_jobs',
+				'job_code',
+				'job_reference_id',
+				'jobseeker_myjobs_page_link',
+				'candidate_name',
+				'candidate_refrence_id',
+				'hospital_name',
+				'hospital_location',
+				'coordinator_name',
+				'coordinator_phone_number',
+				'recruiter_name',
+				'application_link',
+				'check_list_link',
+				'item_list',
+				'organization_name',
+			],
 			email_enabled: true,
 			notification_enabled: false,
 			pre_defined: false,
