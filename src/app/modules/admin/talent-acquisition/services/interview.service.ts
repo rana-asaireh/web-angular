@@ -30,7 +30,6 @@ import { InterviewDateTimePopUpComponent } from '@shared/components/interviews/i
 import { EvaluationFormGetModel } from '@shared/models/evaluation-forms.model';
 import { EvaluationFormLayoutPreviewComponent } from '@modules/admin/evaluation-form/evaluation-form-layout-list/evaluation-form-layout-editor/evaluation-form-layout-preview/evaluation-form-layout-preview.component';
 import { Evaluation } from '@shared/models/evaluation.model';
-import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Injectable({
 	providedIn: 'root',
