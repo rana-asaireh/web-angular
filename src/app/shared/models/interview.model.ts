@@ -6,6 +6,7 @@ import { LocationGetModel } from './locations.model';
 import { Evaluation } from './evaluation.model';
 import { buttonType } from './button.model';
 import { ExtraFieldValue } from './extra-field.model';
+import { JobPostGETModel } from './job-post.model';
 export interface OnlineMeeting {
 	_id: string;
 	link: string;
@@ -103,6 +104,7 @@ export interface InterviewGETModel extends InterviewSlotGET {
 	reminder?: string;
 	updated_at?: string;
 	additional_information?: ExtraFieldValue[];
+	job_post?: JobPostGETModel;
 }
 
 export interface InterviewActions {
