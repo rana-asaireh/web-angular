@@ -26,6 +26,7 @@ import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { INTERVIEWS_ACTION } from '@shared/constants/jobs';
+import { InterviewDateTimePopUpComponent } from '@shared/components/interviews/interview-slot-details/interview-date-time-pop-up/interview-date-time-pop-up.component';
 
 @Injectable({
 	providedIn: 'root',
@@ -338,5 +339,32 @@ export class InterviewService {
 			status === EVALUATION_APPROVAL_STATUS.ACCEPTED ? INTERVIEWS_ACTION.ACCEPT : INTERVIEWS_ACTION.REJECT;
 		const userType = this.currentUserService.isSuperAdmin() ? '_admin' : '';
 		return `talent_acquisition.${approvalStatus}_evaluation_result${userType}_msg`;
+	}
+
+	openTimeDetailsForInterview({ interview }: { interview: InterviewGETModel }): void {
+		const timeSlots =
+			interview?.time_slots?.map(slot => {
+				return { time: slot, timezone: interview.timezone };
+			}) || interview.slots;
+		const interviewDateTimePopUp = this.modalService.open(InterviewDateTimePopUpComponent);
+		interviewDateTimePopUp.componentInstance.timeSlots = timeSlots;
+		interviewDateTimePopUp.result.then(
+			() => {},
+			() => {},
+		);
+	}
+
+	checkIfBulkinterview({
+		interview,
+		isjobSeekerView,
+	}: {
+		interview: InterviewGETModel;
+		isjobSeekerView: boolean;
+	}): boolean {
+		return !!(interview.start_from && !isjobSeekerView);
+	}
+
+	modifyGmtWithTimeZone({ timezone, timezoneOffset }: { timezone: string; timezoneOffset: string }): string {
+		return `GMT ${timezoneOffset} ${timezone}`;
 	}
 }

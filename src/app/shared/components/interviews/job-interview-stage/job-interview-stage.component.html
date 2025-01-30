@@ -106,11 +106,11 @@
 <div *ngIf="!interview && !interviewSlot" class="text-headings fs-16">
 	{{ 'job_seeker.you_have_no_scheduled_interviews_yet' | translate }}
 </div>
-<hyr-interview-slot-details
-	[interviewForm]="slotForm"
-	[activeInterview]="interviewSlot"
-	[jobSeekerView]="true"
-></hyr-interview-slot-details>
+<hyr-interview-details
+	*ngIf="interviewSlot"
+	[interview]="interviewSlot"
+	[isjobSeekerView]="true"
+></hyr-interview-details>
 <div class="mb-3" *ngIf="interviewSlot">
 	<hyr-form-input [input]="interviewAvailableTime" [form]="slotForm" class="w-100 mx-2"></hyr-form-input>
 	<div class="d-flex flex-wrap justify-content-end gap-1">

@@ -1,9 +1,9 @@
 <div class="d-flex flex-column gap-2">
-	<div>
+	<div *ngIf="!isjobSeekerView">
 		<label class="font-weight-bolder"> {{ 'talent_acquisition.interview_date_and_time' | translate }} </label>
 		<hyr-button
-			*ngIf="!interview?.details?.response?.accepted && interview.slots.length > 1"
-			(clicked)="openTimeDetailsForInterview(interview)"
+			*ngIf="canViewTimeDetailsForInterviewButton"
+			(clicked)="interviewService.openTimeDetailsForInterview({interview})"
 			label="talent_acquisition.open_interview_date_time"
 		></hyr-button>
 		<div class="text-color" *ngIf="interview?.details?.response?.accepted || interview?.slots?.length === 1">
@@ -16,15 +16,34 @@
 	</div>
 	<div *ngIf="interviewers?.length">
 		<label class="font-weight-bolder"> {{ 'talent_acquisition.interviewers' | translate }}: </label>
-		<div class="mx-n1">
-			<hyr-name-container [names]="interviewers" background="bg-success-100"></hyr-name-container>
-		</div>
+		<hyr-name-container [names]="interviewers" background="bg-success-100"></hyr-name-container>
 	</div>
+	<ng-container *ngIf="isBulkInterviewAndNotFromSeekerSide">
+		<div>
+			<label class="font-weight-bolder"> {{ 'talent_acquisition.start_time' | translate }}: </label>
+			<div class="text-color">
+				<hyr-date [date]="interview.start_from" [gmt]="gmtWithTimezone"></hyr-date>
+			</div>
+		</div>
+		<div>
+			<label class="font-weight-bolder"> {{ 'talent_acquisition.end_time' | translate }}: </label>
+			<div class="text-color">
+				<hyr-date [date]="interview.ends_at" [gmt]="gmtWithTimezone"></hyr-date>
+			</div>
+		</div>
+	</ng-container>
+
 	<div>
 		<label class="font-weight-bolder"> {{ 'talent_acquisition.duration' | translate }}: </label>
 		<div class="text-color">
 			{{ interview.details.duration }}
 			{{ 'talent_acquisition.min' | translate }}
+		</div>
+	</div>
+	<div>
+		<label class="font-weight-bolder"> {{ 'talent_acquisition.timezone' | translate }}: </label>
+		<div>
+			{{ 'interview.timezone.' + (interview?.timezone || interview?.details?.timezone) | translate }}
 		</div>
 	</div>
 	<div>
@@ -38,6 +57,17 @@
 					: 'talent_acquisition.interview_channel.telephonic'
 				) | translate
 			}}</span>
+		</div>
+	</div>
+	<div *ngIf="isBulkInterviewAndNotFromSeekerSide">
+		<label class="font-weight-bolder"> {{ 'talent_acquisition.status' | translate }}: </label>
+		<div class="text-warning">
+			{{
+				(interview?.applications?.length
+					? 'talent_acquisition.pending_acceptance'
+					: 'talent_acquisition.there_are_no_applications'
+				) | translate
+			}}
 		</div>
 	</div>
 	<div *ngIf="extraFieldValues?.length">
