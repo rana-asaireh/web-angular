@@ -143,7 +143,7 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 					if (!data.docs?.length) {
 						return;
 					}
-					this.interviewSlot = data.docs[0] as InterviewGETModel;
+					this.interviewSlot = data.docs[0];
 					this.fillInterviewDetails();
 				});
 			}

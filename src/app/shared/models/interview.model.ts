@@ -155,3 +155,9 @@ type interviewerSuggestedDatesItem = {
 	};
 };
 export type interviewerSuggestedDatesList = interviewerSuggestedDatesItem[];
+
+export interface interviewTimeSlot {
+	time: string;
+	jobseeker?: string;
+	application?: string;
+}

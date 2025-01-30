@@ -56,7 +56,7 @@ export class BulkInterviewDetailsModalComponent implements OnInit {
 		};
 		this.talentAcquisitionService.listInterviewSlotsDetails(params).subscribe(res => {
 			this.interviewSlots = res;
-			this.interviewSlotList = res.docs as InterviewGETModel[];
+			this.interviewSlotList = res.docs;
 			this.setPagination(res?.page || 1, res.totalDocs, res.limit);
 		});
 	}

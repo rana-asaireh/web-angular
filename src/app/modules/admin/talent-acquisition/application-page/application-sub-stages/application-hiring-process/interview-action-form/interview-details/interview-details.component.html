@@ -20,18 +20,21 @@
 			<hyr-name-container [names]="interviewers" background="bg-success-100"></hyr-name-container>
 		</div>
 	</div>
-	<div *ngIf="isBulkInterviewAndNotFromSeekerSide">
-		<label class="font-weight-bolder"> {{ 'talent_acquisition.start_time' | translate }}: </label>
-		<div class="text-color">
-			<hyr-date [date]="interview.start_from" [gmt]="gmtWithTimezone"></hyr-date>
+	<ng-container *ngIf="isBulkInterviewAndNotFromSeekerSide">
+		<div>
+			<label class="font-weight-bolder"> {{ 'talent_acquisition.start_time' | translate }}: </label>
+			<div class="text-color">
+				<hyr-date [date]="interview.start_from" [gmt]="gmtWithTimezone"></hyr-date>
+			</div>
 		</div>
-	</div>
-	<div *ngIf="isBulkInterviewAndNotFromSeekerSide">
-		<label class="font-weight-bolder"> {{ 'talent_acquisition.end_time' | translate }}: </label>
-		<div class="text-color">
-			<hyr-date [date]="interview.ends_at" [gmt]="gmtWithTimezone"></hyr-date>
+		<div>
+			<label class="font-weight-bolder"> {{ 'talent_acquisition.end_time' | translate }}: </label>
+			<div class="text-color">
+				<hyr-date [date]="interview.ends_at" [gmt]="gmtWithTimezone"></hyr-date>
+			</div>
 		</div>
-	</div>
+	</ng-container>
+
 	<div>
 		<label class="font-weight-bolder"> {{ 'talent_acquisition.duration' | translate }}: </label>
 		<div class="text-color">

@@ -331,16 +331,10 @@ export class InterviewService {
 		);
 	}
 
-	getApplicationLink({ application, jobseeker }: { time: string; jobseeker?: string; application?: string }): string {
-		return application
-			? `<a href='/admin/talent-acquisition/application-details/${application}'> ${jobseeker || ''}</a>`
-			: '';
-	}
-
 	openTimeDetailsForInterview({ interview }: { interview: InterviewGETModel }): void {
 		const timeSlots =
-			interview?.time_slots?.map((slot: any) => {
-				return { time: slot, link: this.getApplicationLink(slot), timezone: interview.timezone };
+			interview?.time_slots?.map(slot => {
+				return { time: slot, timezone: interview.timezone };
 			}) || interview.slots;
 		const interviewDateTimePopUp = this.modalService.open(InterviewDateTimePopUpComponent);
 		interviewDateTimePopUp.componentInstance.timeSlots = timeSlots;
