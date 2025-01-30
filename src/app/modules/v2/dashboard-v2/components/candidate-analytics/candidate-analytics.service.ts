@@ -493,4 +493,15 @@ export class CandidateAnalyticsService {
 			],
 		};
 	}
+
+	getJobSeekerRegistrationAnalysis = [
+		{ name: 'dashboard.by_country', path: [] },
+		{ name: 'dashboard.by_city', path: [] },
+		{ name: 'dashboard.by_nationality', path: [] },
+		{ name: 'dashboard.by_age_groups', path: [] },
+		{
+			name: 'dashboard.by_education_backgrounds',
+			path: [],
+		},
+	];
 }

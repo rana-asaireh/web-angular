@@ -1,0 +1,24 @@
+<div class="d-flex no-gutters row-gap-2 flex-wrap mx-n2">
+	<div class="col-12 col-lg-4 px-2" *ngFor="let categories of jobSeekersStats">
+		<hyr-primary-card-wrapper [withH100]="true" [withPadding]="false">
+			<ng-template #headerTemplate>
+				<span class="font-weight-bolder">{{ categories.name | translate }}</span>
+			</ng-template>
+			<ng-template #itemTemplate>
+				<div class="py-4">
+					<hyr-analysis-bars
+						[analysisItem]="categories.path"
+						itemsRowGap="row-gap-3"
+						itemRowGap="row-gap-1"
+						[textBold]="true"
+						[total]="100"
+					></hyr-analysis-bars>
+				</div>
+			</ng-template>
+		</hyr-primary-card-wrapper>
+	</div>
+
+	<div class="col-12 col-lg-4 px-2">
+		<hyr-job-seekers-registration-sources-by-gender> </hyr-job-seekers-registration-sources-by-gender>
+	</div>
+</div>

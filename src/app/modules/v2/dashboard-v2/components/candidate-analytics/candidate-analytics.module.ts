@@ -17,6 +17,9 @@ import { JobSeekersRegistrationSourcesByGenderComponent } from './job-seekers-re
 import { NgChartsModule } from 'ng2-charts';
 import { BarChartComponent } from '../shared-analytics/bar-chart/bar-chart.component';
 import { DonutChartComponent } from '../shared-analytics/donut-chart/donut-chart.component';
+import { JobSeekersRegistrationAnalysisComponent } from './job-seekers-registration-analysis/job-seekers-registration-analysis.component';
+import { JobSeekerRegistrationAnalysisBarWrapperComponent } from './job-seeker-registration-analysis-bar-wrapper/job-seeker-registration-analysis-bar-wrapper.component';
+import { GradientGenderBarComponent } from './gradient-gender-bar/gradient-gender-bar.component';
 
 @NgModule({
 	declarations: [
@@ -32,6 +35,9 @@ import { DonutChartComponent } from '../shared-analytics/donut-chart/donut-chart
 		JobSeekersRegistrationSourcesByGenderComponent,
 		DonutChartComponent,
 		BarChartComponent,
+		JobSeekersRegistrationAnalysisComponent,
+		JobSeekerRegistrationAnalysisBarWrapperComponent,
+		GradientGenderBarComponent,
 	],
 	imports: [
 		CommonModule,

@@ -13,7 +13,7 @@ export class GenderCardsComponent implements OnChanges {
 	@Input() total?: number;
 	formattedGenderData?: FormattedGender[];
 	currentLang = LANGUAGE.EN;
-	GENDERS_PROPERTIES = {
+	@Input() gendersProperties = {
 		male: { icon: 'ri-men-fill', color: 'text-purple', class: 'bg-purple-100' },
 		female: { icon: 'ri-women-fill', color: 'text-danger', class: 'bg-danger-100' },
 		not_specified: { icon: '', color: '', class: 'border' },
@@ -36,9 +36,9 @@ export class GenderCardsComponent implements OnChanges {
 			return {
 				key: value?.translations?.[this.currentLang]?.job_post || value?.translations?.[this.currentLang],
 				percentage: isNaN(percentage) ? 0 : percentage,
-				icon: this.GENDERS_PROPERTIES?.[key]?.icon,
-				color: this.GENDERS_PROPERTIES?.[key]?.color,
-				class: this.GENDERS_PROPERTIES?.[key]?.class,
+				icon: this.gendersProperties?.[key]?.icon,
+				color: this.gendersProperties?.[key]?.color,
+				class: this.gendersProperties?.[key]?.class,
 			};
 		});
 	}
