@@ -16,9 +16,7 @@
 	</div>
 	<div *ngIf="interviewers?.length">
 		<label class="font-weight-bolder"> {{ 'talent_acquisition.interviewers' | translate }}: </label>
-		<div>
-			<hyr-name-container [names]="interviewers" background="bg-success-100"></hyr-name-container>
-		</div>
+		<hyr-name-container [names]="interviewers" background="bg-success-100"></hyr-name-container>
 	</div>
 	<ng-container *ngIf="isBulkInterviewAndNotFromSeekerSide">
 		<div>

@@ -12,6 +12,7 @@ export interface ModalWrapper {
 	isHeaderWithBorder?: boolean;
 	submitButtonSize?: buttonSize;
 	withPadding?: boolean;
+	scrollable?: boolean;
 }
 
 export type ModalType = 'danger' | 'submit' | 'info';

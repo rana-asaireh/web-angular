@@ -28,6 +28,7 @@ export class BulkInterviewDetailsModalComponent implements OnInit {
 		isHeaderWithBorder: true,
 		isSubmitButtonShown: false,
 		isCloseButtonShown: true,
+		scrollable: false,
 	};
 
 	ngOnInit(): void {
