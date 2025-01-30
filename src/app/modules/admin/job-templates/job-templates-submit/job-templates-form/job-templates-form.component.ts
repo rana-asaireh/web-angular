@@ -266,7 +266,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 				}
 			});
 			this.label = 'settings.admin.forms.edit';
-		} else if (!changes?.formValue?.currentValue && !this.isUpdateMode) {
+		} else if (!this.isUpdateMode) {
 			this.getSuggestedJobCode();
 		}
 		if (changes.websiteSettings?.currentValue && this.websiteSettings) {
@@ -275,7 +275,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 	}
 
 	ngOnInit(): void {
-		this.checkUpdateMode();
+		this.checkIsUpdateMode();
 		this.formGroup.addControl('job_code', this.inputsService.generateFormControl(this.code));
 		this.formGroup.addControl('sector', this.inputsService.generateFormControl(this.sector));
 		this.formGroup.addControl('functional_area', this.inputsService.generateFormControl(this.functionalArea));
@@ -310,7 +310,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 		this.disableHiringManagersAndApprovers = this.websiteSettings.connect_org_structure_with_job_template;
 	}
 
-	checkUpdateMode(): void {
+	checkIsUpdateMode(): void {
 		this.isUpdateMode = !!this.route.snapshot.params.id;
 	}
 
