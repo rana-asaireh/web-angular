@@ -7,6 +7,7 @@ import { Evaluation } from './evaluation.model';
 import { CreatedBy } from './created-by.model';
 import { buttonType } from './button.model';
 import { ExtraFieldValue } from './extra-field.model';
+import { JobPostGETModel } from './job-post.model';
 export interface OnlineMeeting {
 	_id: string;
 	link: string;
@@ -105,7 +106,7 @@ export interface InterviewGETModel {
 	reminder?: string;
 	updated_at?: string;
 	additional_information?: ExtraFieldValue[];
-	job_post?: { job_post_number: number; basic_details: { title: string } };
+	job_post?: JobPostGETModel;
 }
 
 export interface InterviewActions {

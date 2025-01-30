@@ -47,7 +47,7 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 	@Input() candidate_reference_no = '';
 	@Input() position_id = 0;
 	@Input() position_title = '';
-	@Input() grade = '';
+	@Input() level = '';
 	@Input() markingCriteria: EvaluationMarkingCriterion[] = [];
 	@Input() recommendationOptions: RecommendationOption[] = [];
 	@Input() evaluationFormName = '';
@@ -112,7 +112,7 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 			.replace(/\$\{candidate_reference_no\}/g, `<div >${this.candidate_reference_no}</div>`)
 			.replace(/\$\{position_id\}/g, `<div >${this.position_id}</div>`)
 			.replace(/\$\{position_title\}/g, `<div >${this.position_title}</div>`)
-			.replace(/\$\{grade\}/g, `<div >${this.grade}</div>`)
+			.replace(/\$\{level\}/g, `<div >${this.level}</div>`)
 			.replace(
 				/\$\{Saudi_ID\}/g,
 				this.jobseeker?.custom_fields?._saudi_id_text_input_float ||

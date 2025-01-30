@@ -32,7 +32,7 @@ export class EvaluationFormLayoutEditorComponent implements OnInit {
 		'${Saudi_ID}',
 		'${position_id}',
 		'${position_title}',
-		'${grade}',
+		'${level}',
 	];
 	editorContent = '';
 	layoutName: InputBase<string> = new TextBox({

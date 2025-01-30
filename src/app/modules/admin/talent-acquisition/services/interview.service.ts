@@ -27,6 +27,8 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { EvaluationFormGetModel } from '@shared/models/evaluation-forms.model';
 import { EvaluationFormLayoutPreviewComponent } from '@modules/admin/evaluation-form/evaluation-form-layout-list/evaluation-form-layout-editor/evaluation-form-layout-preview/evaluation-form-layout-preview.component';
 import { Evaluation } from '@shared/models/evaluation.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { LANGUAGE } from '@shared/constants/website-settings';
 
 @Injectable({
 	providedIn: 'root',
@@ -40,6 +42,7 @@ export class InterviewService {
 		private authService: AuthService,
 		private http: HttpClient,
 		private inputsGeneratorService: InputsGeneratorService,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	acceptRejectEvaluation(interviewId: string, status: number, approver?: string): Observable<void> {
@@ -354,6 +357,7 @@ export class InterviewService {
 		formValue?: { [key: string]: string };
 		score?: number;
 	}): void {
+		const currentLang = this.currentUserService.getCurrentLanguage()?.toUpperCase() || LANGUAGE.EN;
 		const form: FormGroup = new FormGroup({});
 		const modal = this.modalService.open(EvaluationFormLayoutPreviewComponent, {
 			size: 'xl',
@@ -361,7 +365,8 @@ export class InterviewService {
 		const { first_name, last_name, job_seeker_sequential_id } = interview.job_application.jobseeker;
 		const { categories, evaluation_marking_criteria, recommendation_options, name, show_comment } =
 			evaluationForm || {};
-		const { job_post_number, basic_details } = interview?.job_post || {};
+		const { job_post_number, basic_details, extra_details } = interview?.job_post || {};
+		const salary_scale_units = extra_details?.salary_scale_units || [];
 
 		modal.componentInstance.categories = categories;
 		modal.componentInstance.markingCriteria = evaluation_marking_criteria;
@@ -369,9 +374,9 @@ export class InterviewService {
 		modal.componentInstance.form = form;
 		modal.componentInstance.candidateName = `${first_name} ${last_name}`;
 		modal.componentInstance.candidate_reference_no = job_seeker_sequential_id;
-		modal.componentInstance.position_id = job_post_number;
-		modal.componentInstance.position_title = basic_details?.title;
-		modal.componentInstance.grade = job_seeker_sequential_id; //TODO: waiting from business to provide the grade
+		modal.componentInstance.position_id = job_post_number || '';
+		modal.componentInstance.position_title = basic_details?.title || '';
+		modal.componentInstance.level = salary_scale_units?.[0]?.translations?.[currentLang]?.name || '';
 		modal.componentInstance.jobseeker = interview.job_application.jobseeker;
 		modal.componentInstance.layoutVariables = {
 			full_name: `${first_name} ${last_name}`,
