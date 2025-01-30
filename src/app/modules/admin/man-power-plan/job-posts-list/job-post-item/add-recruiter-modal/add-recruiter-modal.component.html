@@ -13,7 +13,7 @@
 				<div
 					*ngIf="bulkApprove && jobsListExists"
 					class="px-4"
-					[ngClass]="[orgStructureList.length > 2 ? 'jobs-list-container overflow-auto' : '']"
+					[ngClass]="[orgStructureList.length > 2 ? 'jobs-list-container' : '']"
 				>
 					<div
 						*ngFor="let orgStructure of orgStructureList; let index = index; let last = last"
