@@ -45,7 +45,12 @@ export class EvaluationApproversComponent implements OnChanges {
 
 	acceptReject(approver: InterviewApprover, status: number): void {
 		this.interviewService
-			.acceptRejectEvaluation(this.activeInterview?._id || '', status, approver.approver?._id)
+			.acceptRejectEvaluation({
+				interviewId: this.activeInterview?._id || '',
+				status,
+				approver: approver.approver?._id,
+				isEvaluationApprovers: true,
+			})
 			.subscribe(() => {
 				this.refreshApplicant.emit();
 			});
