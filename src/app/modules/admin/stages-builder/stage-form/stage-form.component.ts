@@ -127,14 +127,6 @@ export class StageFormComponent implements OnInit {
 			mainHint: 'settings.stages_builder.final_approver_signature_hint',
 		},
 	});
-	ccStakeholders: InputBase<boolean> = new Checkbox({
-		key: 'cc_stakeholders_on_reject',
-		label: 'settings.stages_builder.cc_stakeholders_on_reject_v1',
-		config: {
-			hideTopLabel: true,
-			mainHint: 'settings.stages_builder.notify_hiring_managers_hint',
-		},
-	});
 	onSiteCandidateSignature: InputBase<boolean> = new Checkbox({
 		key: 'on_site_candidate_signature',
 		label: 'settings.stages_builder.on_site_candidate_signature_v3',
@@ -201,7 +193,6 @@ export class StageFormComponent implements OnInit {
 			customDatePicker: true,
 		},
 	};
-
 	offerLettersInputKeyRef = Math.random();
 
 	selectedAction: StageAction | null = null;
@@ -222,6 +213,7 @@ export class StageFormComponent implements OnInit {
 	lang = this.currentUserService.getCurrentLanguage().toUpperCase();
 	customEmails: { email: string; action: string; name: string }[] = [];
 	salaryScaleLevels: SalaryScaleLevel[] = [];
+	stakeholderEmails: string[] = [];
 
 	constructor(
 		private route: ActivatedRoute,
@@ -254,6 +246,7 @@ export class StageFormComponent implements OnInit {
 		combineLatest([this.loadStageInfo(this.id), this.loadActions(), this.loadSalaryScaleUnits()]).subscribe(
 			([stageDetails, actions, salaryScaleLevels]) => {
 				this.stageDetails = stageDetails;
+				this.stakeholderEmails = stageDetails.cc_stakeholders_emails || [];
 				this.associatedActionsList = actions;
 				this.salaryScaleLevels = salaryScaleLevels;
 				this.fillStageData(stageDetails, actions);
@@ -302,7 +295,8 @@ export class StageFormComponent implements OnInit {
 			initial_signature: stageDetails.initial_signature,
 			final_approver_signature_required: stageDetails.final_approver_signature_required,
 			with_routing_doc: stageDetails.with_routing_doc,
-			cc_stakeholders_on_reject: stageDetails.cc_stakeholders_on_reject,
+			cc_stakeholders: stageDetails.cc_stakeholders,
+			cc_stakeholders_dropdown: this.stagesBuilderService.combineStakeholders(stageDetails),
 			on_site_candidate_signature: stageDetails.on_site_candidate_signature,
 		});
 		if (this.selectedAction?.name === this.ACTIONS.OFFER_CYCLE) {
@@ -376,7 +370,6 @@ export class StageFormComponent implements OnInit {
 			this.joiningDateRequired,
 			this.finalApproverSignatureRequired,
 			this.candidateSignatureRequired,
-			this.ccStakeholders,
 			this.onSiteCandidateSignature,
 			this.initialSigniture,
 		]);
@@ -768,6 +761,7 @@ export class StageFormComponent implements OnInit {
 		modalReference.componentInstance.salaryScaleLevels = this.salaryScaleLevels;
 		modalReference.result.then(
 			item => {
+				console.log(item);
 				if (this.stageDetails?._id) {
 					this.stagesBuilderService
 						.updateStageCategoryItem(

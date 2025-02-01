@@ -57,7 +57,6 @@
 			<div class="row align-items-end">
 				<div class="w-100 mt-4">
 					<div class="d-flex flex-column col-12 row-gap-2">
-						<hyr-form-input [input]="ccStakeholders" [form]="form"></hyr-form-input>
 						<ng-container *ngIf="!stageDetails?.fixed">
 							<hyr-form-input
 								class="text-transform-none"
@@ -122,6 +121,10 @@
 
 							<hyr-form-input [input]="joiningDateRequired" [form]="form"></hyr-form-input>
 						</ng-container>
+						<hyr-cc-stakeholder
+							[formGroup]="form"
+							[stakeholderEmails]="stakeholderEmails"
+						></hyr-cc-stakeholder>
 					</div>
 					<div
 						class="col-12 mt-3"

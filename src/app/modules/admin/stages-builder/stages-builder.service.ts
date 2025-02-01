@@ -2,8 +2,10 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { apiPaths } from '@shared/api-paths';
 import { CUSTOM_EMAIL_ACTION } from '@shared/constants/stages';
+import { STAKEHOLDERS_USERS_TYPES } from '@shared/constants/users';
 import { FilterOptions } from '@shared/models/dropdown-values.model';
 import {
+	CheckListItem,
 	CustomEmail,
 	Stage,
 	StageAction,
@@ -172,7 +174,7 @@ export class StagesBuilderService {
 			action: formValue.action || undefined,
 			on_site_candidate_signature: !!formValue.on_site_candidate_signature,
 			order: 3,
-			cc_stakeholders_on_reject: !!formValue.cc_stakeholders_on_reject,
+			cc_stakeholders: !!formValue.cc_stakeholders,
 			allowed_joining_days: formValue?.allowed_joining_days || [],
 			...(isNotNullable(templateId) && { stage_template: templateId }),
 			offer_letters: formValue.offer_letters,
@@ -182,7 +184,26 @@ export class StagesBuilderService {
 			salary_to_be_offered: !!formValue.salary_to_be_offered,
 			custom_emails: this.prepareCustomEmailsForPayload(customEmails),
 			is_exportable: !!formValue.is_exportable,
+			...this.splitStakeholdersEmailsAndRoles(formValue),
 		};
+	}
+
+	splitStakeholdersEmailsAndRoles({
+		cc_stakeholders_dropdown,
+		cc_stakeholders,
+	}: {
+		cc_stakeholders_dropdown: string[];
+		cc_stakeholders: boolean;
+	}): { cc_stakeholders_roles: string[]; cc_stakeholders_emails: string[] } {
+		if (cc_stakeholders === false) {
+			return { cc_stakeholders_roles: [], cc_stakeholders_emails: [] };
+		}
+		const stakeholderRolesKeys = Object.values(STAKEHOLDERS_USERS_TYPES);
+		const stakeholdersWithRoles =
+			cc_stakeholders_dropdown.filter(stakeholder => stakeholderRolesKeys.includes(stakeholder)) || [];
+		const stakeHoldersWithEmails =
+			cc_stakeholders_dropdown.filter(stakeholder => !stakeholdersWithRoles.includes(stakeholder)) || [];
+		return { cc_stakeholders_emails: stakeHoldersWithEmails, cc_stakeholders_roles: stakeholdersWithRoles };
 	}
 
 	prepareCustomEmailsForPayload(customEmails: { email: string; action: string }[]): CustomEmail[] {
@@ -214,5 +235,9 @@ export class StagesBuilderService {
 				.replace('{order}', order + '')}`,
 			{},
 		);
+	}
+
+	combineStakeholders({ cc_stakeholders_roles = [], cc_stakeholders_emails = [] }: Stage | CheckListItem): string[] {
+		return [...cc_stakeholders_roles, ...cc_stakeholders_emails];
 	}
 }

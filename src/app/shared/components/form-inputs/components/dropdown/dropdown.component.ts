@@ -35,6 +35,7 @@ export class DropdownComponent implements OnInit, OnChanges {
 	term = '';
 	maxTimeToHideLoader = 4000;
 	isLoaderHidden = false;
+	selectedIdsOptionsMap = new Map<string, Option>();
 	constructor(private skillService: SkillsService) {
 		this.input = {
 			value: '',
@@ -70,12 +71,13 @@ export class DropdownComponent implements OnInit, OnChanges {
 		this.searchChanged.next(event.term);
 	}
 
-	changed(id: string | Event): void {
+	changed(id: string | string[]): void {
 		// To prevent emitting form control event bubbling
 		if (typeof id === 'object' && 'bubbles' in id) {
 			return;
 		}
 
+		this.storeSelectedOptions(id);
 		if (
 			this.input.config?.allOption &&
 			this.input.config?.multiple &&
@@ -196,6 +198,11 @@ export class DropdownComponent implements OnInit, OnChanges {
 				});
 		}
 
+		if (changes.input) {
+			this.storeSelectedOptions(this.form?.controls?.[this.input.key]?.value, false);
+			this.setCachedOptionsToInputOptions();
+		}
+
 		if (!this.input.value && this.input?.config?.isFilterField) {
 			this.form.patchValue({ [this.input.key]: this.input.value });
 		}
@@ -206,5 +213,35 @@ export class DropdownComponent implements OnInit, OnChanges {
 	}
 	searchInputUpdated(event: any): void {
 		this.select.filter(event.target.value);
+	}
+
+	storeSelectedOptions(selectedIds: string | string[], withClear = true): void {
+		if (withClear) {
+			this.selectedIdsOptionsMap = new Map<string, Option>();
+		}
+		const ids = typeof selectedIds === 'string' ? [selectedIds] : selectedIds;
+		ids.forEach(id => {
+			if (!this.selectedIdsOptionsMap.get(id)) {
+				const selectedOption = this.input.options?.find(option => option.key === id);
+				if (selectedOption) {
+					this.selectedIdsOptionsMap.set(id, selectedOption);
+				}
+			}
+		});
+	}
+
+	setCachedOptionsToInputOptions(): void {
+		const formValues = this.form?.controls?.[this.input.key]?.value;
+		if (!formValues) {
+			return;
+		}
+		const selectedIds: string[] = typeof formValues === 'string' ? [formValues] : formValues;
+		selectedIds.forEach(id => {
+			const currentIdOption = this.input.options?.find(option => option.key === id);
+			const cachedOption = this.selectedIdsOptionsMap.get(id);
+			if (!currentIdOption && cachedOption) {
+				this.input.options?.unshift(cachedOption);
+			}
+		});
 	}
 }

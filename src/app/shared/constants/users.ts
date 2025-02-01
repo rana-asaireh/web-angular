@@ -16,6 +16,12 @@ export const IN_CHARGE = {
 	OFFICER: 'Officer',
 	HIRING_MANAGER: 'Hiring Manager',
 };
+
+export const STAKEHOLDERS_USERS_TYPES = {
+	RECRUITER: 'Recruiter',
+	HIRING_MANAGER: 'hiring_manager',
+	OFFICER: 'officer',
+};
 export const CALENDAR_AVAILABILITY = {
 	FREE: 0,
 	BUSY: 1,
