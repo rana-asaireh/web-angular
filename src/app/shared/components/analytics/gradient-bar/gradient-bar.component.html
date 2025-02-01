@@ -1,13 +1,13 @@
-<div class="d-flex justify-content-between">
+<div class="d-flex flex-wrap row-gap-1 justify-content-between">
 	<span>{{ title | translate }}</span>
 	<div class="d-flex justify-content-end flex-wrap gap-1 mb-2 mx-n1">
 		<div
 			class="d-flex align-items-center gap-1 px-1"
 			*ngFor="let data of data?.active_jobs_ageing?.buckets; let index = index"
 		>
-			<div class="gradient-box" [ngClass]="background[data.key]()"></div>
+			<div class="gradient-box" [ngClass]="background[data.key]?.()"></div>
 			<span class="text-capitalize">
-				{{ data.doc_count | number: '1.0' }}({{ getWidth(data.doc_count) + '%' }})</span
+				{{ data.doc_count | number: '1.0-1' }}({{ (getWidth(data.doc_count) | number: '1.1-1') + '%' }})</span
 			>
 		</div>
 	</div>

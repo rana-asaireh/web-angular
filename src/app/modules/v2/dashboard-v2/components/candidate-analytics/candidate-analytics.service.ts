@@ -1,7 +1,14 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { apiPaths } from '@shared/api-paths';
-import { JobseekerData, ProfileApplicantsStats } from '@shared/models/dashboard-data.model';
+import {
+	GradientBarComponentDataType,
+	JobApplicationData,
+	JobseekerData,
+	JobSeekerRegistrationAnalysisType,
+	ProfileApplicantsStats,
+} from '@shared/models/dashboard-data.model';
+import { GenderResponse } from '@shared/models/analytics-model';
 
 @Injectable({
 	providedIn: 'root',
@@ -9,8 +16,12 @@ import { JobseekerData, ProfileApplicantsStats } from '@shared/models/dashboard-
 export class CandidateAnalyticsService {
 	constructor(private http: HttpClient) {}
 
-	getApplicantsBreakdownByJobApplications() {
+	getJobseekerData() {
 		return this.http.get<JobseekerData>(apiPaths.dashboard.jobseekerData);
+	}
+
+	getJobseekerApplicationData() {
+		return this.http.get<JobApplicationData>(apiPaths.dashboard.jobseekerApplicationData);
 	}
 
 	getApplicantsBreakdownByJobApplicationsSchema({
@@ -494,14 +505,38 @@ export class CandidateAnalyticsService {
 		};
 	}
 
-	getJobSeekerRegistrationAnalysis = [
-		{ name: 'dashboard.by_country', path: [] },
-		{ name: 'dashboard.by_city', path: [] },
-		{ name: 'dashboard.by_nationality', path: [] },
-		{ name: 'dashboard.by_age_groups', path: [] },
-		{
-			name: 'dashboard.by_education_backgrounds',
-			path: [],
-		},
-	];
+	getJobSeekerRegistrationAnalysis({ data }: { data: JobseekerData }): JobSeekerRegistrationAnalysisType[] {
+		return [
+			{ name: 'dashboard.by_country', path: data.job_seeker_analysis.by_country },
+			{ name: 'dashboard.by_city', path: data.job_seeker_analysis.by_city },
+			{ name: 'dashboard.by_nationality', path: data.job_seeker_analysis.by_nationality },
+			{ name: 'dashboard.by_age_groups', path: data.job_seeker_analysis.by_age_group },
+			{
+				name: 'dashboard.by_education_backgrounds',
+				path: data.job_seeker_analysis.by_education,
+			},
+		];
+	}
+
+	formatGenderResponseForGradientBar({
+		totalDocCount,
+		gender,
+	}: {
+		totalDocCount: number;
+		gender: GenderResponse;
+	}): GradientBarComponentDataType {
+		return {
+			doc_count: totalDocCount,
+			active_jobs_ageing: {
+				buckets: Object.entries(gender).map(([key, value]) => {
+					return {
+						key,
+						from: 0,
+						to: 0,
+						doc_count: value.doc_count,
+					};
+				}),
+			},
+		};
+	}
 }

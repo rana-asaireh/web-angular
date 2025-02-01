@@ -1,20 +1,21 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnChanges } from '@angular/core';
 import { CandidateAnalyticsService } from '../candidate-analytics.service';
-import { ProfileApplicantsStats } from '@shared/models/dashboard-data.model';
+import { JobseekerData, ProfileApplicantsStats } from '@shared/models/dashboard-data.model';
 
 @Component({
 	selector: 'hyr-profiles-applicants-stats',
 	templateUrl: './profiles-applicants-stats.component.html',
 	styleUrls: ['./profiles-applicants-stats.component.scss'],
 })
-export class ProfilesApplicantsStatsComponent implements OnInit {
+export class ProfilesApplicantsStatsComponent implements OnChanges {
+	@Input() jobseekerData?: JobseekerData;
 	profilesApplicantsStats: ProfileApplicantsStats[] = [];
 	applicantsBreakdownByJobApplicationsSchema?: { title: string; value: number }[];
 	totalNumberOfCandidates?: number;
 	constructor(private candidateAnalyticsService: CandidateAnalyticsService) {}
 
-	ngOnInit(): void {
-		this.candidateAnalyticsService.getApplicantsBreakdownByJobApplications().subscribe(data => {
+	ngOnChanges(): void {
+		if (this.jobseekerData) {
 			this.applicantsBreakdownByJobApplicationsSchema = this.candidateAnalyticsService.getApplicantsBreakdownByJobApplicationsSchema(
 				{
 					data: {
@@ -24,8 +25,10 @@ export class ProfilesApplicantsStatsComponent implements OnInit {
 					},
 				},
 			);
-			this.profilesApplicantsStats = this.candidateAnalyticsService.getProfilesApplicantsStats({ data });
-			this.totalNumberOfCandidates = data?.total_candidate;
-		});
+			this.profilesApplicantsStats = this.candidateAnalyticsService.getProfilesApplicantsStats({
+				data: this.jobseekerData,
+			});
+			this.totalNumberOfCandidates = this.jobseekerData?.total_candidate;
+		}
 	}
 }

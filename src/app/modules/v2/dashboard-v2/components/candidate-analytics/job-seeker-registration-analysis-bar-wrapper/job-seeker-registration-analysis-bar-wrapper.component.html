@@ -7,11 +7,13 @@
 			<ng-template #itemTemplate>
 				<div class="py-4">
 					<hyr-analysis-bars
+						*ngIf="jobseekerData"
 						[analysisItem]="categories.path"
 						itemsRowGap="row-gap-3"
 						itemRowGap="row-gap-1"
 						[textBold]="true"
-						[total]="100"
+						[total]="jobseekerData.total_candidate"
+						[withCheckValuesToPopulate]="false"
 					></hyr-analysis-bars>
 				</div>
 			</ng-template>
@@ -19,6 +21,10 @@
 	</div>
 
 	<div class="col-12 col-lg-4 px-2">
-		<hyr-job-seekers-registration-sources-by-gender> </hyr-job-seekers-registration-sources-by-gender>
+		<hyr-job-seekers-registration-sources-by-gender
+			[jobseekerData]="jobseekerData"
+			[jobApplicationData]="jobApplicationData"
+		>
+		</hyr-job-seekers-registration-sources-by-gender>
 	</div>
 </div>

@@ -1,11 +1,12 @@
 import { ApprovedByJobSeeker, Applicant } from './applicant';
-import { AggregationBucket, Aggregations } from './elastic.model';
+import { AggregationBucket, Aggregations, ValueBucket } from './elastic.model';
 import { PaginatedResponse } from './paginated.model';
 import { Translation } from './translations.model';
 import { ApproversData } from '@shared/models/hiring-offer.model';
 import { DropdownItem, DropdownListItem } from '@shared/models/dropdown-list-item.model';
 import { Comment } from './team-feeds.model';
 import { Stage } from './stages.model';
+import { GenderResponse } from '@shared/models/analytics-model';
 export interface ApplicantsByLocation {
 	country: string;
 	count: number;
@@ -307,6 +308,14 @@ export interface JobseekerData {
 	inactive_profile: number;
 	completed_profile: number;
 	incomplete_profile: number;
+	job_seeker_analysis: {
+		by_age_group: JobseekerByAnalysisItem[];
+		by_city: JobseekerByAnalysisItem & { value: ValueBucket }[];
+		by_country: JobseekerByAnalysisItem & { value: ValueBucket }[];
+		by_education: JobseekerByAnalysisItem & { value: ValueBucket }[];
+		by_nationality: JobseekerByAnalysisItem & { value: ValueBucket }[];
+		gender: GenderResponse;
+	};
 }
 
 export interface ProfileApplicantsStats {
@@ -315,4 +324,38 @@ export interface ProfileApplicantsStats {
 	icon: string;
 	backgroundClass?: string;
 	textColor?: string;
+}
+
+export interface JobseekerByAnalysisItem {
+	key: string;
+	doc_count: number;
+}
+
+export interface JobSeekerRegistrationAnalysisType {
+	name: string;
+	path: (JobseekerByAnalysisItem & { value: ValueBucket }[]) | JobseekerByAnalysisItem[];
+}
+
+export interface GradientBarComponentDataType {
+	doc_count: number;
+	active_jobs_ageing: {
+		buckets: {
+			key: string;
+			from: number;
+			to: number;
+			doc_count: number;
+		}[];
+	};
+}
+
+export interface JobApplicationData {
+	gender: GenderResponse;
+	job_seeker_registration_sources: {
+		agency: number;
+		job_portal: number;
+		other: number;
+		social_media: number;
+	};
+	total_applicants: number;
+	total_applications: number;
 }

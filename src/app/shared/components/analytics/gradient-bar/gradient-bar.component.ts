@@ -1,4 +1,5 @@
 import { Component, Input } from '@angular/core';
+import { GradientBarComponentDataType } from '@shared/models/dashboard-data.model';
 
 @Component({
 	selector: 'hyr-gradient-bar',
@@ -6,17 +7,7 @@ import { Component, Input } from '@angular/core';
 	styleUrls: ['./gradient-bar.component.scss'],
 })
 export class GradientBarComponent {
-	@Input() data!: {
-		doc_count: number;
-		active_jobs_ageing: {
-			buckets: {
-				key: string;
-				from: number;
-				to: number;
-				doc_count: number;
-			}[];
-		};
-	};
+	@Input() data!: GradientBarComponentDataType;
 
 	@Input() title = '';
 
@@ -27,6 +18,6 @@ export class GradientBarComponent {
 	background = {
 		male: () => 'bg-purple-100',
 		female: () => 'bg-danger-100',
-		others: () => 'bg-purple-30',
+		not_specified: () => 'bg-purple-30',
 	};
 }
