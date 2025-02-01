@@ -117,7 +117,8 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 			}
 			this.checkHasSelectedPendingJobs();
 			if (this.numberOfSelectedPendingJobs === 0) {
-				this.resetSelectionIfNoPendingJobs();
+				this.selectFirstPage.value = false;
+				this.selectAllPage.value = false;
 			}
 		}
 	}
