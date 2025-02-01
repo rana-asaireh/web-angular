@@ -1,14 +1,42 @@
-import { Component } from '@angular/core';
+import { Component, Input, OnChanges } from '@angular/core';
 import { CandidateAnalyticsService } from '@v2/dashboard-v2/components/candidate-analytics/candidate-analytics.service';
+import { GradientBarComponentDataType, JobApplicationData, JobseekerData } from '@shared/models/dashboard-data.model';
+import { GenderResponse } from '@shared/models/analytics-model';
 
 @Component({
 	selector: 'hyr-job-seekers-registration-sources-by-gender',
 	templateUrl: './job-seekers-registration-sources-by-gender.component.html',
 	styleUrls: ['./job-seekers-registration-sources-by-gender.component.scss'],
 })
-export class JobSeekersRegistrationSourcesByGenderComponent {
+export class JobSeekersRegistrationSourcesByGenderComponent implements OnChanges {
+	@Input() jobseekerData?: JobseekerData;
+	@Input() jobApplicationData?: JobApplicationData;
+
 	constructor(private candidateAnalyticsService: CandidateAnalyticsService) {}
-	totalGenderCounts = this.candidateAnalyticsService.getRegistrationSourcesByGenderTotal();
-	//TODO:: Add type.
-	data: any = this.candidateAnalyticsService.getRegistrationSourcesByGender();
+	totalGenderCounts?: number;
+	data?: GenderResponse;
+	genderProperties = {
+		male: { icon: 'ri-men-fill', color: 'text-purple', class: 'bg-purple-100' },
+		female: { icon: 'ri-women-fill', color: 'text-danger', class: 'bg-danger-100' },
+		not_specified: { icon: 'ri-circle-line opacity-30 text-purple', color: '', class: ' bg-purple-30 ' },
+	};
+	jobseekerGenderGradientBar?: GradientBarComponentDataType;
+	jobApplicationGenderGradientBar?: GradientBarComponentDataType;
+
+	ngOnChanges() {
+		this.data = this.jobseekerData?.job_seeker_analysis.gender;
+		this.totalGenderCounts = this.jobseekerData?.total_candidate;
+		if (this.jobseekerData) {
+			this.jobseekerGenderGradientBar = this.candidateAnalyticsService.formatGenderResponseForGradientBar({
+				totalDocCount: this.jobseekerData.total_candidate,
+				gender: this.jobseekerData.job_seeker_analysis.gender,
+			});
+		}
+		if (this.jobApplicationData) {
+			this.jobApplicationGenderGradientBar = this.candidateAnalyticsService.formatGenderResponseForGradientBar({
+				totalDocCount: this.jobApplicationData?.total_applications,
+				gender: this.jobApplicationData?.gender,
+			});
+		}
+	}
 }

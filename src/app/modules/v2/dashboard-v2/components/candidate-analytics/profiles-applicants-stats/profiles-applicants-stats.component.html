@@ -5,7 +5,7 @@
 				<ng-template #itemTemplate>
 					<hyr-analytics-info-card
 						[info]="{
-							count: 620,
+							count: totalNumberOfCandidates,
 							description: 'dashboard.total_no_of_candidates'
 						}"
 					></hyr-analytics-info-card>
@@ -32,7 +32,7 @@
 				<ng-template #itemTemplate>
 					<div class="d-flex align-items-center justify-content-center h-100 flex-column gap-1">
 						<i class="ri-briefcase-line fs-24 text-primary"></i>
-						<p class="m-0 fs-30 color-text font-weight-bold">200</p>
+						<p class="m-0 fs-30 color-text font-weight-bold">{{ 5000 | number: '1.0-0' }}</p>
 						<p class="fs-14">{{ 'dashboard.total_no_of_applications' | translate }}</p>
 					</div>
 				</ng-template>
@@ -55,12 +55,14 @@
 								[showHeader]="false"
 								[withPadding]="true"
 								background="bg-primary-5"
-								*ngFor="let item of [1, 2, 3]"
+								*ngFor="let schema of applicantsBreakdownByJobApplicationsSchema"
 							>
 								<ng-template #itemTemplate>
 									<div class="d-flex justify-content-between h-100 no-gutters">
-										<span class="fs-14">1-5</span>
-										<span class="fs-14 font-weight-bold">500</span>
+										<span class="fs-14">{{ schema?.title }}</span>
+										<span class="fs-14 font-weight-bold">{{
+											schema?.value | number: '1.0-0'
+										}}</span>
 									</div>
 								</ng-template>
 							</hyr-primary-card-wrapper>

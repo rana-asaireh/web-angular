@@ -306,6 +306,8 @@
         "jobseeker_registration_over_time": "Job Seeker Registration over time",
         "job_seekers_registration_sources": "Jobseekers Registration Sources",
         "job_seekers_registration_sources_by_gender": "Jobseekers Registration Sources By Gender",
-        "days_ago": "Days Ago"
+        "days_ago": "Days Ago",
+        "job_seekers": "Job seekers",
+        "job_seekers_registration_analysis": "Job Seekers Registration Analysis"
     }
 }

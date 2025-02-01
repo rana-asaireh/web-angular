@@ -1,34 +1,69 @@
 import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { apiPaths } from '@shared/api-paths';
+import {
+	GradientBarComponentDataType,
+	JobApplicationData,
+	JobseekerData,
+	JobSeekerRegistrationAnalysisType,
+	ProfileApplicantsStats,
+} from '@shared/models/dashboard-data.model';
+import { GenderResponse } from '@shared/models/analytics-model';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class CandidateAnalyticsService {
-	getProfilesApplicantsStats(): {
-		description: string;
-		total: number;
-		icon: string;
-		backgroundClass?: string;
-		textColor?: string;
-	}[] {
+	constructor(private http: HttpClient) {}
+
+	getJobseekerData() {
+		return this.http.get<JobseekerData>(apiPaths.dashboard.jobseekerData);
+	}
+
+	getJobseekerApplicationData() {
+		return this.http.get<JobApplicationData>(apiPaths.dashboard.jobseekerApplicationData);
+	}
+
+	getApplicantsBreakdownByJobApplicationsSchema({
+		data,
+	}: {
+		data: { one_to_five_applications: number; six_to_ten_applications: number; more_than_ten_applications: number };
+	}) {
+		return [
+			{
+				title: '1-5',
+				value: data?.one_to_five_applications,
+			},
+			{
+				title: '6-9',
+				value: data?.six_to_ten_applications,
+			},
+			{
+				title: '+10',
+				value: data?.more_than_ten_applications,
+			},
+		];
+	}
+
+	getProfilesApplicantsStats({ data }: { data: JobseekerData }): ProfileApplicantsStats[] {
 		return [
 			{
 				description: 'dashboard.completed_profiles',
-				total: 50,
+				total: data.completed_profile,
 				icon: 'ri-user-follow-fill text-success',
 				backgroundClass: 'bg-success-100',
 				textColor: 'text-success',
 			},
 			{
 				description: 'dashboard.incomplete_profiles',
-				total: 540,
+				total: data.incomplete_profile,
 				icon: 'ri-user-unfollow-fill',
 				backgroundClass: 'bg-danger-100',
 				textColor: 'text-danger',
 			},
 			{
 				description: 'dashboard.inactive_profiles',
-				total: 30,
+				total: data.inactive_profile,
 				icon: 'ri-user-forbid-fill',
 				backgroundClass: 'bg-purple-100 opacity-30',
 				textColor: 'text-purple',
@@ -469,6 +504,41 @@ export class CandidateAnalyticsService {
 					hoverBorderColor: ['#075169', '#8f5656', '#455f5f'],
 				},
 			],
+		};
+	}
+
+	getJobSeekerRegistrationAnalysis({ data }: { data: JobseekerData }): JobSeekerRegistrationAnalysisType[] {
+		return [
+			{ name: 'dashboard.by_country', path: data.job_seeker_analysis.by_country },
+			{ name: 'dashboard.by_city', path: data.job_seeker_analysis.by_city },
+			{ name: 'dashboard.by_nationality', path: data.job_seeker_analysis.by_nationality },
+			{ name: 'dashboard.by_age_groups', path: data.job_seeker_analysis.by_age_group },
+			{
+				name: 'dashboard.by_education_backgrounds',
+				path: data.job_seeker_analysis.by_education,
+			},
+		];
+	}
+
+	formatGenderResponseForGradientBar({
+		totalDocCount,
+		gender,
+	}: {
+		totalDocCount: number;
+		gender: GenderResponse;
+	}): GradientBarComponentDataType {
+		return {
+			doc_count: totalDocCount,
+			active_jobs_ageing: {
+				buckets: Object.entries(gender).map(([key, value]) => {
+					return {
+						key,
+						from: 0,
+						to: 0,
+						doc_count: value.doc_count,
+					};
+				}),
+			},
 		};
 	}
 }
