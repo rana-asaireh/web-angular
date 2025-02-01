@@ -6,6 +6,7 @@ import { ApproversData } from '@shared/models/hiring-offer.model';
 import { DropdownItem, DropdownListItem } from '@shared/models/dropdown-list-item.model';
 import { Comment } from './team-feeds.model';
 import { Stage } from './stages.model';
+import { GenderResponse } from '@shared/models/analytics-model';
 export interface ApplicantsByLocation {
 	country: string;
 	count: number;
@@ -315,4 +316,16 @@ export interface ProfileApplicantsStats {
 	icon: string;
 	backgroundClass?: string;
 	textColor?: string;
+}
+
+export interface JobApplicationData {
+	gender: GenderResponse;
+	job_seeker_registration_sources: {
+		agency: number;
+		job_portal: number;
+		other: number;
+		social_media: number;
+	};
+	total_applicants: number;
+	total_applications: number;
 }

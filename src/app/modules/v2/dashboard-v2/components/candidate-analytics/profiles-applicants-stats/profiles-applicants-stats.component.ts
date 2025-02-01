@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { CandidateAnalyticsService } from '../candidate-analytics.service';
-import { ProfileApplicantsStats } from '@shared/models/dashboard-data.model';
+import { JobApplicationData, ProfileApplicantsStats } from '@shared/models/dashboard-data.model';
 
 @Component({
 	selector: 'hyr-profiles-applicants-stats',
@@ -11,6 +11,7 @@ export class ProfilesApplicantsStatsComponent implements OnInit {
 	profilesApplicantsStats: ProfileApplicantsStats[] = [];
 	applicantsBreakdownByJobApplicationsSchema?: { title: string; value: number }[];
 	totalNumberOfCandidates?: number;
+	jobApplicationData?: JobApplicationData;
 	constructor(private candidateAnalyticsService: CandidateAnalyticsService) {}
 
 	ngOnInit(): void {
@@ -26,6 +27,9 @@ export class ProfilesApplicantsStatsComponent implements OnInit {
 			);
 			this.profilesApplicantsStats = this.candidateAnalyticsService.getProfilesApplicantsStats({ data });
 			this.totalNumberOfCandidates = data?.total_candidate;
+		});
+		this.candidateAnalyticsService.getJobseekerApplicationData().subscribe(data => {
+			this.jobApplicationData = data;
 		});
 	}
 }
