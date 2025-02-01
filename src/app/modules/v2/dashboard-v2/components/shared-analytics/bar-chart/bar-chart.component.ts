@@ -25,6 +25,11 @@ export class BarChartComponent implements OnInit {
 				},
 			},
 		},
+		scales: {
+			x: {
+				display: false,
+			},
+		},
 	};
 
 	constructor(private barChartService: BarChartService, private themeService: ThemeService) {
