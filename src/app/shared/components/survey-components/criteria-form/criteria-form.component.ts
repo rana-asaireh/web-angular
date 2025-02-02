@@ -263,46 +263,45 @@ export class CriteriaFormComponent implements OnChanges {
 			});
 		}
 
-		if (!this.hasCriteriaFormItem()) {
-			this.criteriaForms.addControl(
-				controlName,
-				this.fb.group({
-					name: new FormControl(this.criteriaFormItem.name),
-					totalCriteriaWeight: this.inputsGenerator.generateFormControl(this.totalCriteriaWeight),
-					criteriaCount: this.inputsGenerator.generateFormControl(this.criteriaCount),
-					criterias: this.fb.array(
-						this.evaluationFormDetails.categories[this.getItemIndex()].criteria.map((criterion: any) => {
-							return new FormGroup({
-								...(criterion.type !== EVALUATION_FORM_QUESTION_TYPES.FREE_QUESTION && {
-									name: this.inputsGenerator.generateFormControl(this.criteriaName),
-								}),
-								...(criterion.type === EVALUATION_FORM_QUESTION_TYPES.WEIGHTED_QUESTION && {
-									weight: this.inputsGenerator.generateFormControl(this.criteriaWeight),
-								}),
-								type: this.inputsGenerator.generateFormControl(this.criterionType),
-								optional: this.inputsGenerator.generateFormControl(this.optional),
-							});
-						}),
-					),
-				}),
-			);
-			this.changeDetectRef.detectChanges();
-			this.totalCriteriaWeightControl.patchValue(
-				this.evaluationFormDetails.categories[this.getItemIndex()].weight,
-			);
-			this.criterias.patchValue(
-				this.evaluationFormDetails.categories[this.getItemIndex()].criteria.map((item: any) => {
-					return {
-						name: item.display_name,
-						weight: item.weight,
-						type: item.type,
-						optional: !!item.optional,
-					};
-				}),
-			);
-			this.criteriaListCount.patchValue(this.criterias.length);
-			this.validateInnerWeights();
+		if (this.hasCriteriaFormItem()) {
+			return;
 		}
+		this.criteriaForms.addControl(
+			controlName,
+			this.fb.group({
+				name: new FormControl(this.criteriaFormItem.name),
+				totalCriteriaWeight: this.inputsGenerator.generateFormControl(this.totalCriteriaWeight),
+				criteriaCount: this.inputsGenerator.generateFormControl(this.criteriaCount),
+				criterias: this.fb.array(
+					this.evaluationFormDetails.categories[this.getItemIndex()].criteria.map((criterion: any) => {
+						return new FormGroup({
+							...(criterion.type !== EVALUATION_FORM_QUESTION_TYPES.FREE_QUESTION && {
+								name: this.inputsGenerator.generateFormControl(this.criteriaName),
+							}),
+							...(criterion.type === EVALUATION_FORM_QUESTION_TYPES.WEIGHTED_QUESTION && {
+								weight: this.inputsGenerator.generateFormControl(this.criteriaWeight),
+							}),
+							type: this.inputsGenerator.generateFormControl(this.criterionType),
+							optional: this.inputsGenerator.generateFormControl(this.optional),
+						});
+					}),
+				),
+			}),
+		);
+		this.changeDetectRef.detectChanges();
+		this.totalCriteriaWeightControl.patchValue(this.evaluationFormDetails.categories[this.getItemIndex()].weight);
+		this.criterias.patchValue(
+			this.evaluationFormDetails.categories[this.getItemIndex()].criteria.map((item: any) => {
+				return {
+					name: item.display_name,
+					weight: item.weight,
+					type: item.type,
+					optional: !!item.optional,
+				};
+			}),
+		);
+		this.criteriaListCount.patchValue(this.criterias.length);
+		this.validateInnerWeights();
 	}
 
 	addCriteria(): void {
