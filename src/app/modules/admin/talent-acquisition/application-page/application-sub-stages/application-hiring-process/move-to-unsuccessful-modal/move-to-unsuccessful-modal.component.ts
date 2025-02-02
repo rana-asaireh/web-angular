@@ -9,8 +9,9 @@ import { ALL_OPTIONS_ID, EMAIL } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES, REJECTION_REASON } from '@shared/constants/inputs';
 import { CAUSED_BY } from '@shared/constants/stages';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
-import { Stage } from '@shared/models/stages.model';
+import { Stage, UnsuccessfullStagePayload } from '@shared/models/stages.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { StagesBuilderService } from '@modules/admin/stages-builder/stages-builder.service';
 
 @Component({
 	selector: 'hyr-move-to-unsuccessful-modal',
@@ -18,7 +19,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 	styleUrls: ['./move-to-unsuccessful-modal.component.scss'],
 })
 export class MoveToUnsuccessfulModalComponent implements OnInit {
-	@Input() stage?: Stage;
+	@Input() stage: Stage | null = null;
 	@Input() notifyCandidateWebsiteSettings!: boolean;
 	ALL_OPTIONS_ID = ALL_OPTIONS_ID;
 	alertTemplate?: AlertTemplate;
@@ -88,6 +89,7 @@ export class MoveToUnsuccessfulModalComponent implements OnInit {
 		private ref: ChangeDetectorRef,
 		private alertTemplatesService: AlertTemplatesService,
 		private currentUserService: CurrentUserService,
+		private stageBuilderService: StagesBuilderService,
 	) {}
 
 	ngOnInit(): void {
@@ -130,8 +132,15 @@ export class MoveToUnsuccessfulModalComponent implements OnInit {
 	confirmClicked(): void {
 		this.formGroup.markAllAsTouched();
 		if (this.formGroup.valid) {
-			this.modal.close(this.formGroup.value);
+			this.modal.close(this.prepareDataForSubmission());
 		}
+	}
+
+	prepareDataForSubmission(): UnsuccessfullStagePayload {
+		const formValue = this.formGroup.value;
+		return formValue.cc_stakeholders
+			? { ...formValue, ...this.stageBuilderService.splitStakeholdersEmailsAndRoles(formValue) }
+			: formValue;
 	}
 
 	closeClicked(): void {

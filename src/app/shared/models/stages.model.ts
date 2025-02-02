@@ -234,3 +234,13 @@ export interface BulkFeedbackFileUploadCandidatesEmailListCheck {
 	success: { email: string; message: string; job_application: string }[];
 	failed: { key: string; emails: string[]; message: string }[];
 }
+
+export interface UnsuccessfullStagePayload {
+	caused_by: string;
+	rejection_reason: string;
+	cc_stakeholders: boolean;
+	cc_stakeholders_dropdown: string[];
+	notify_candidate: boolean;
+	cc_stakeholders_emails: any[];
+	cc_stakeholders_roles: string[];
+}
