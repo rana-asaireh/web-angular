@@ -14,6 +14,7 @@ export class InputBuilderService {
 		formGroup: FormGroup,
 		inputData: DynamicInput | null = null,
 		isWithTranslations = false,
+		canRemoveControllerOnDestroy = false,
 	): DynamicInput {
 		const formValues = formGroup.getRawValue();
 		return {
@@ -93,6 +94,7 @@ export class InputBuilderService {
 					setCurrentTimeAsValueForTimePicker: false,
 				}),
 				...(isNotNullable(formValues.prefix) && { prefix: formValues.prefix }),
+				removeControllerOnDestroy: canRemoveControllerOnDestroy,
 			},
 			options: formValues.inputValues?.map((option: any) => {
 				return {

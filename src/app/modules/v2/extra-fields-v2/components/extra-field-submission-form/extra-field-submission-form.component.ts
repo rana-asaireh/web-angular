@@ -21,6 +21,7 @@ export class ExtraFieldSubmissionFormComponent implements OnInit {
 	@Input() extraFieldsService!: ExtraFieldsServiceInterface;
 	@Input() translationPrefix!: string;
 	@Input() showTranslatedLabels = false;
+	canRemoveControllerOnDestroy = false;
 	formGroup: FormGroup = new FormGroup({});
 	isImportable: DynamicInput = {
 		key: 'is_importable',
@@ -74,6 +75,7 @@ export class ExtraFieldSubmissionFormComponent implements OnInit {
 		this.route.paramMap.subscribe(params => {
 			this.extraFieldItemId = params.get('id') as string;
 			this.group = params.get('group') as string;
+			this.canRemoveControllerOnDestroy = this.group === 'interview-form';
 			this.extraFieldItemId ? this.getExtraFieldItem() : (this.isLoading = false);
 		});
 	}
@@ -95,6 +97,7 @@ export class ExtraFieldSubmissionFormComponent implements OnInit {
 			this.formGroup,
 			this.extraField,
 			this.showTranslatedLabels,
+			this.canRemoveControllerOnDestroy,
 		);
 		if (!this.showExtraInputs) {
 			return inputBuilderData;
