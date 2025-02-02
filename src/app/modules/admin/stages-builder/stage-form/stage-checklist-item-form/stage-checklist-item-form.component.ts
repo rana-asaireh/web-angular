@@ -454,7 +454,6 @@ export class StageChecklistItemFormComponent implements OnInit {
 	hasApprovers = false;
 	salaryScaleLevelsSchemas: DynamicInput[] = [];
 	currentLanguage = '';
-	stakeholderEmails: string[] = [];
 
 	constructor(
 		public modal: NgbActiveModal,
@@ -553,7 +552,6 @@ export class StageChecklistItemFormComponent implements OnInit {
 		this.loadOfficers();
 		this.ref.detectChanges();
 		if (this.itemObject) {
-			this.stakeholderEmails = this.itemObject.cc_stakeholders_emails;
 			this.fillFormWithCheckListItem(this.itemObject);
 		}
 		// Used to make sure approvers custom emails get filled on Edit.

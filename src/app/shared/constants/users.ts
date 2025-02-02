@@ -18,9 +18,9 @@ export const IN_CHARGE = {
 };
 
 export const STAKEHOLDERS_USERS_TYPES = {
-	RECRUITER: 'Recruiter',
+	RECRUITER: 'recruiter',
 	HIRING_MANAGER: 'hiring_manager',
-	OFFICER: 'officer',
+	OFFICER: 'onboarding_officer',
 };
 export const CALENDAR_AVAILABILITY = {
 	FREE: 0,

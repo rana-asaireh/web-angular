@@ -521,6 +521,7 @@
         "add_surveys": "Add Surveys",
         "cant_add_more": "Can't add more",
         "document_confirmation_message_rejection": "are you sure you want to reject this document?",
+        "document_confirmation_approve_message": "Are you sure you want to approve this document?",
         "rejection_reason_placeholder": "Please enter rejection reason",
         "rejection_done_successfully": "Document rejected successfully",
         "approved_done_successfully": "Document approved successfully",

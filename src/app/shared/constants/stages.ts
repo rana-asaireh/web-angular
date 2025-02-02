@@ -211,3 +211,6 @@ export const SUBMISSION_STATUS = {
 	COMPLETED: 'completed',
 	INCOMPLETE: 'incomplete',
 };
+
+export const CC_STAKEHOLDERS_DROPDOWN_KEY = 'cc_stakeholders_dropdown';
+export const CC_STAKEHOLDERS_KEY = 'cc_stakeholders';

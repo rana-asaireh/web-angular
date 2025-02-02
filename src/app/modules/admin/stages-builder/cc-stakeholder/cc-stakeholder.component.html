@@ -2,13 +2,19 @@
 	*ngIf="!hideStakeholderCheckbox"
 	[inputData]="ccStakeholders"
 	[formGroup]="formGroup"
+	(checkboxUpdated)="stakeholderCheckboxUpdated({ checked: $event?.event?.control?.value })"
 ></hyr-dynamic-input-painter>
+
 <div
 	class="col-12 mt-2 px-0"
+	*ngIf="isCcStakeholderDropdownVisible"
 	[ngClass]="{
-		'd-none': !hideStakeholderCheckbox && !formGroup.value?.cc_stakeholders,
-		'col-md-6': !hideStakeholderCheckbox
+		'col-md-6': !hideStakeholderCheckbox && !isDropdownWithFullWidth
 	}"
 >
-	<hyr-dynamic-input-painter [inputData]="ccStakeholdersDropdown" [formGroup]="formGroup"></hyr-dynamic-input-painter>
+	<hyr-dynamic-input-painter
+		[inputData]="ccStakeholdersDropdown"
+		[formGroup]="formGroup"
+		[keyReference]="keyReference"
+	></hyr-dynamic-input-painter>
 </div>

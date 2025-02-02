@@ -213,7 +213,6 @@ export class StageFormComponent implements OnInit {
 	lang = this.currentUserService.getCurrentLanguage().toUpperCase();
 	customEmails: { email: string; action: string; name: string }[] = [];
 	salaryScaleLevels: SalaryScaleLevel[] = [];
-	stakeholderEmails: string[] = [];
 
 	constructor(
 		private route: ActivatedRoute,
@@ -246,7 +245,6 @@ export class StageFormComponent implements OnInit {
 		combineLatest([this.loadStageInfo(this.id), this.loadActions(), this.loadSalaryScaleUnits()]).subscribe(
 			([stageDetails, actions, salaryScaleLevels]) => {
 				this.stageDetails = stageDetails;
-				this.stakeholderEmails = stageDetails.cc_stakeholders_emails || [];
 				this.associatedActionsList = actions;
 				this.salaryScaleLevels = salaryScaleLevels;
 				this.fillStageData(stageDetails, actions);
@@ -295,8 +293,6 @@ export class StageFormComponent implements OnInit {
 			initial_signature: stageDetails.initial_signature,
 			final_approver_signature_required: stageDetails.final_approver_signature_required,
 			with_routing_doc: stageDetails.with_routing_doc,
-			cc_stakeholders: stageDetails.cc_stakeholders,
-			cc_stakeholders_dropdown: this.stagesBuilderService.combineStakeholders(stageDetails),
 			on_site_candidate_signature: stageDetails.on_site_candidate_signature,
 		});
 		if (this.selectedAction?.name === this.ACTIONS.OFFER_CYCLE) {
@@ -751,6 +747,9 @@ export class StageFormComponent implements OnInit {
 			countries_of_residence: checkListItem.selectedCountryOfResidence?.length
 				? checkListItem.selectedCountryOfResidence?.map((nationality: any) => nationality.key)
 				: undefined,
+
+			cc_stakeholders:
+				!!checkListItem.cc_stakeholders_roles?.length || checkListItem.cc_stakeholders_emails?.length,
 		};
 	}
 
@@ -761,7 +760,6 @@ export class StageFormComponent implements OnInit {
 		modalReference.componentInstance.salaryScaleLevels = this.salaryScaleLevels;
 		modalReference.result.then(
 			item => {
-				console.log(item);
 				if (this.stageDetails?._id) {
 					this.stagesBuilderService
 						.updateStageCategoryItem(

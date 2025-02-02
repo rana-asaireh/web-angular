@@ -526,6 +526,7 @@
         "Can't add more": "لا يمكن اضافة المزيد",
         "back_to_stage": "الرجوع إلى {{stage}}",
         "document_confirmation_message_rejection": "هل أنت متأكد أنك تريد رفض هذا المستند؟",
+        "document_confirmation_approve_message": "هل أنت متأكد أنك تريد قبول هذا المستند؟",
         "rejection_reason_placeholder": "الرجاء إدخال سبب الرفض",
         "rejection_done_successfully": "تم رفض المستند بنجاح",
         "approved_done_successfully": "تمت الموافقة على المستند بنجاح",

@@ -51,6 +51,7 @@ import { LANGUAGE } from '@shared/constants/website-settings';
 import { ChecklistItemApproversModalComponent } from './checklist-item-approvers-modal/checklist-item-approvers-modal.component';
 import { APPROVAL_STATUS, DEFAULT_DATE_TIME_FORMAT } from '@shared/constants/general';
 import { ModalComponent } from '@shared/components/modal/modal.component';
+import { isNotNullable } from '@shared/utilities/object';
 
 @Component({
 	selector: 'hyr-checklist-item',
@@ -350,23 +351,36 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			});
 	}
 
-	showChecklistItemRejectionModal(): void {
+	showChecklistItemApprovalModal({ isAccept }: { isAccept: boolean }): void {
 		const modal = this.modalService.open(ChecklistModalComponent, { centered: true });
+		modal.componentInstance.isAccept = isAccept;
+		modal.componentInstance.checklistItem = this.item;
 		modal.result.then(
 			(result: any) => {
-				this.checklistItemApproval(false, result?.reason);
+				this.checklistItemApproval({ accepted: isAccept, result });
 			},
 			() => {},
 		);
 	}
 
-	checklistItemApproval(accepted = false, reason = ''): void {
+	checklistItemApproval({
+		accepted,
+		result,
+	}: {
+		accepted: boolean;
+		result: {
+			reason: string;
+			cc_stakeholders: boolean;
+			cc_stakeholders_emails: string[];
+			cc_stakeholders_roles: string[];
+		};
+	}): void {
 		const checklistApprovalPayload = {
 			stage_id: this.currentStage._id,
 			category_id: this.currentCategory._id,
 			checklist_id: this.item._id,
 			status: accepted ? CHECKLIST_STATUS_CODE.ACCEPTED : CHECKLIST_STATUS_CODE.REJECTED,
-			reason,
+			...(isNotNullable(result) && result),
 		};
 
 		this.checklistAction.checklistDocumentApproval(this.application._id, checklistApprovalPayload).subscribe(() => {

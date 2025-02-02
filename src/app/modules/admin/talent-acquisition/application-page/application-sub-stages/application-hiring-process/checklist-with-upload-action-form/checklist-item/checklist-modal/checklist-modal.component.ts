@@ -1,10 +1,10 @@
-import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
-import { Component, OnInit } from '@angular/core';
-import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
-import { InputBase } from '@shared/components/form-inputs/input-base';
+import { Component, Input, OnInit } from '@angular/core';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { CheckListItem } from '@shared/models/stages.model';
 
 @Component({
 	selector: 'hyr-checklist-item-rejection-modal',
@@ -12,29 +12,37 @@ import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 	styleUrls: ['./checklist-modal.component.scss'],
 })
 export class ChecklistModalComponent implements OnInit {
+	@Input() isAccept = false;
+	@Input() checklistItem!: CheckListItem;
 	formGroup: FormGroup = new FormGroup({});
-	modalSchema: ModalWrapper = {
-		title: 'talent_acquisition.document_confirmation_message_rejection',
-		type: 'danger',
-		submitLabel: 'others.ok',
-	};
-	rejectionReason: InputBase<string> = new TextBox({
+	modalSchema!: ModalWrapper;
+	rejectionReason: DynamicInput = {
 		key: 'reason',
 		label: '',
-		value: '',
+		type: INPUT_BUILDER_TYPES.FREE_TEXT,
 		placeholder: 'talent_acquisition.rejection_reason_placeholder',
-		validation: {
-			required: true,
+		validations: {
+			exists: true,
 			min: 10,
 		},
 		config: {
 			hideTopLabel: true,
 		},
-	});
-	constructor(public modal: NgbActiveModal, private inputsGeneratorService: InputsGeneratorService) {}
+	};
+	constructor(public modal: NgbActiveModal) {}
 
 	ngOnInit(): void {
-		this.formGroup = this.inputsGeneratorService.generateFormGroup([this.rejectionReason]);
+		this.initializeModalSchema();
+	}
+
+	initializeModalSchema(): void {
+		this.modalSchema = {
+			title: this.isAccept
+				? 'talent_acquisition.document_confirmation_approve_message'
+				: 'talent_acquisition.document_confirmation_message_rejection',
+			type: this.isAccept ? 'submit' : 'danger',
+			submitLabel: 'others.ok',
+		};
 	}
 	submit(): void {
 		this.formGroup.markAllAsTouched();

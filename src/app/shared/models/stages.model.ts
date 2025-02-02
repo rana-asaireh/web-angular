@@ -135,6 +135,7 @@ export interface CheckListItem {
 	order: number;
 	toBeRemoved?: boolean;
 	is_multi_levels_incharge: boolean;
+	cc_stakeholders: boolean;
 	cc_stakeholders_roles: string[];
 	cc_stakeholders_emails: string[];
 }
