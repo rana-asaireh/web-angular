@@ -442,6 +442,9 @@ export class StageFormComponent implements OnInit {
 								salary_scale_units,
 								dynamic_doc_emails,
 								order,
+								cc_stakeholders,
+								cc_stakeholders_emails,
+								cc_stakeholders_roles,
 							}) => {
 								return {
 									_id,
@@ -492,6 +495,9 @@ export class StageFormComponent implements OnInit {
 									dynamic_doc_emails,
 									incharge_levels,
 									order,
+									cc_stakeholders,
+									cc_stakeholders_emails,
+									cc_stakeholders_roles,
 								};
 							},
 						)
