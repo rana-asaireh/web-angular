@@ -49,7 +49,7 @@ export class EvaluationApproversComponent implements OnChanges {
 				interviewId: this.activeInterview?._id || '',
 				status,
 				approver: approver.approver?._id,
-				isEvaluationApprovers: true,
+				isOnBehalfOFAllApprovers: true,
 			})
 			.subscribe(() => {
 				this.refreshApplicant.emit();

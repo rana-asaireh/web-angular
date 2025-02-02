@@ -46,16 +46,16 @@ export class InterviewService {
 		interviewId,
 		status,
 		approver,
-		isEvaluationApprovers = false,
+		isOnBehalfOFAllApprovers = false,
 	}: {
 		interviewId: string;
 		status: number;
 		approver?: string;
-		isEvaluationApprovers?: boolean;
+		isOnBehalfOFAllApprovers?: boolean;
 	}): Observable<void> {
 		const evaluationResultMessage = this.getEvaluationApprovalModalMessage({
 			status,
-			isEvaluationApprovers,
+			isOnBehalfOFAllApprovers,
 		});
 
 		return new Observable(subscribe => {
@@ -346,14 +346,14 @@ export class InterviewService {
 
 	getEvaluationApprovalModalMessage({
 		status,
-		isEvaluationApprovers,
+		isOnBehalfOFAllApprovers,
 	}: {
 		status: EVALUATION_APPROVAL_STATUS;
-		isEvaluationApprovers: boolean;
+		isOnBehalfOFAllApprovers: boolean;
 	}): string {
 		const approvalStatus =
 			status === EVALUATION_APPROVAL_STATUS.ACCEPTED ? INTERVIEWS_ACTION.ACCEPT : INTERVIEWS_ACTION.REJECT;
-		const userType = this.currentUserService.isSuperAdmin() && !isEvaluationApprovers ? '_admin' : '';
+		const userType = this.currentUserService.isSuperAdmin() && !isOnBehalfOFAllApprovers ? '_admin' : '';
 		return `talent_acquisition.${approvalStatus}_evaluation_result${userType}_msg`;
 	}
 }
