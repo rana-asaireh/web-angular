@@ -678,7 +678,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 			}
 		});
 	}
-	private resetOrgStructureLevelFormFromIndex({ inputIndex }: { inputIndex: number }): void {
+	resetOrgStructureLevelFormFromIndex({ inputIndex }: { inputIndex: number }): void {
 		this.hiringManagerInputs.slice(inputIndex).forEach(input => {
 			this.hiringManagersFormGroup.get(input.key)?.reset();
 		});
