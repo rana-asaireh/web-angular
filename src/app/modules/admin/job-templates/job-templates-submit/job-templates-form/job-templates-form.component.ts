@@ -626,6 +626,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 						input => input.key === level._id,
 					);
 					if (hiringManagerInputIndex !== -1) {
+						this.resetOrgStructureLevelFormFromIndex({ inputIndex: hiringManagerInputIndex });
 						this.hiringManagerInputs[hiringManagerInputIndex] = {
 							...this.hiringManagerInputs[hiringManagerInputIndex],
 							config: {
@@ -667,11 +668,22 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 						});
 					}
 				} else {
-					const inputIndex = this.hiringManagerInputs.findIndex(input => input.key === level._id);
-					this.hiringManagersFormGroup.get(this.hiringManagerInputs[inputIndex]?.key)?.reset();
-					this.approversFormGroup.get(this.approverInputs[inputIndex]?.key)?.reset();
+					const hiringManagerInputIndex = this.hiringManagerInputs.findIndex(
+						input => input.key === level._id,
+					);
+					if (hiringManagerInputIndex !== -1) {
+						this.resetOrgStructureLevelFormFromIndex({ inputIndex: hiringManagerInputIndex });
+					}
 				}
 			}
+		});
+	}
+	private resetOrgStructureLevelFormFromIndex({ inputIndex }: { inputIndex: number }): void {
+		this.hiringManagerInputs.slice(inputIndex).forEach(input => {
+			this.hiringManagersFormGroup.get(input.key)?.reset();
+		});
+		this.approverInputs.slice(inputIndex).forEach(input => {
+			this.approversFormGroup.get(input.key)?.reset();
 		});
 	}
 
