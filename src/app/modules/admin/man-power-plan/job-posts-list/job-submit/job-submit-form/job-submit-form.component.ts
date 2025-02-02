@@ -2102,9 +2102,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 							};
 						}),
 					},
-					validation: {
-						required: this.isRecruiterRequired,
-					},
+					validation: { required: this.isRecruiterDropdownRequired },
 				};
 			}
 		});
@@ -2283,7 +2281,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					this.hiringManagersList = hiringManagers;
 					this.recruitersList = recruiters;
 					this.addLevelApproversFormGroup();
-					this.setRecruitersInDropdown(fromTemplate);
+					if (!this.suggestedJob) {
+						this.setRecruitersInDropdown(fromTemplate);
+					}
 					this.addLevelHiringManagersFormGroup();
 					if (this.isDisabled) {
 						this.form?.disable();
@@ -2768,9 +2768,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				isSearchable: true,
 				currentOption,
 			},
-			validation: {
-				required: this.isRecruiterRequired,
-			},
+			validation: { required: this.isRecruiterDropdownRequired },
 			options,
 		});
 		this.form.addControl('recruiters', this.inputsGenerator.generateFormControl(this.recruiters));
@@ -3669,9 +3667,5 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				switchSize: 'sm',
 			},
 		});
-	}
-
-	get isRecruiterRequired(): boolean {
-		return this.isRecruiterDropdownRequired && this.suggestedJob !== JOB_SUGGESTION_ACTION.SUGGEST_JOB;
 	}
 }
