@@ -561,9 +561,11 @@ export class InterviewItemComponent implements OnInit {
 	}
 
 	acceptReject(status: number): void {
-		this.interviewService.acceptRejectEvaluation(this.interview?._id || '', status).subscribe(() => {
-			this.evaluationFormActionSubmitted.emit();
-		});
+		this.interviewService
+			.acceptRejectEvaluation({ interviewId: this.interview?._id || '', status })
+			.subscribe(() => {
+				this.evaluationFormActionSubmitted.emit();
+			});
 	}
 
 	getCv(): void {
