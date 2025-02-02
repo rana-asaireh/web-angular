@@ -7,6 +7,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { REDIRECT_AFTER_TIME } from '@shared/constants/general';
 import { RecaptchaService } from '../../recaptcha.service';
+import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 
 @Component({
 	selector: 'hyr-uae-pass-modal',
@@ -45,6 +46,7 @@ export class UaePassModalComponent {
 				first_name: this.user.firstnameAR || this.user.firstnameEN,
 				last_name: this.user.lastnameAR || this.user.lastnameEN,
 				email: this.user.email,
+				confirmation_date: yearMonthDay(generateDateObject(new Date())),
 			};
 			this.authService.signupJobseeker(signupData).subscribe(
 				(userData: UserData | User) => {
@@ -52,7 +54,7 @@ export class UaePassModalComponent {
 					if ('token' in userData && userData?.token) {
 						this.authService.onLoginPassed();
 					} else {
-						this.toastService.show(this.translateService.instant('signup.created_successfully'), {
+						this.toastService.show(this.translateService.instant('signup.created_successfully_new'), {
 							classname: 'bg-success text-light',
 						});
 						// redirect to login after success
