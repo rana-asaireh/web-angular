@@ -22,26 +22,21 @@ export class ProfilesApplicantsStatsComponent implements OnInit {
 		this.getJobApplicationByJobSeekerData();
 	}
 
-	private getJobApplicationByJobSeekerData() {
+	getJobApplicationByJobSeekerData() {
 		this.candidateAnalyticsService.getJobApplicationByJobSeekerData().subscribe(data => {
-			const { more_than_ten_applications, six_to_ten_applications, one_to_five_applications } = data?.[0];
 			this.applicantsBreakdownByJobApplicationsSchema = this.candidateAnalyticsService.getApplicantsBreakdownByJobApplicationsSchema(
-				{
-					more_than_ten_applications,
-					six_to_ten_applications,
-					one_to_five_applications,
-				},
+				data?.[0],
 			);
 		});
 	}
 
-	private getJobApplicationData() {
+	getJobApplicationData() {
 		this.candidateAnalyticsService.getJobseekerApplicationData().subscribe(data => {
 			this.jobApplicationData = data;
 		});
 	}
 
-	private getProfilesApplicantsStats() {
+	getProfilesApplicantsStats() {
 		this.candidateAnalyticsService
 			.getApplicantsBreakdownByJobApplications()
 			.subscribe(({ inactive_profile, completed_profile, incomplete_profile, total_candidate }) => {
