@@ -37,11 +37,11 @@ export class CandidateAnalyticsService {
 				value: data?.one_to_five_applications,
 			},
 			{
-				title: '6-9',
+				title: '6-10',
 				value: data?.six_to_ten_applications,
 			},
 			{
-				title: '+10',
+				title: '10+',
 				value: data?.more_than_ten_applications,
 			},
 		];

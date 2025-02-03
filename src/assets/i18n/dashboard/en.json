@@ -288,7 +288,7 @@
         "incomplete_profiles": "Incomplete Profile",
         "inactive_profiles": "Inactive Profile",
         "no_of_internal_databas_profiles": "No. of Internal Database Profile",
-        "total_no_of_applicants": "Total No. of applicants",
+        "total_no_of_applicants": "Total No. of Applicants",
         "min_salary": "Min Salary",
         "max_salary": "Max Salary",
         "avg_salary": "Avg Salary",
@@ -306,6 +306,7 @@
         "jobseeker_by": "JobSeeker By",
         "job_seekers_registration_sources": "Jobseekers Registration Sources",
         "job_seekers_registration_sources_by_gender": "Jobseekers Registration Sources By Gender",
-        "days_ago": "Days Ago"
+        "days_ago": "Days Ago",
+        "no_of_applications": "{{noOfApplications}} Applications"
     }
 }

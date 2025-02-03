@@ -32,7 +32,7 @@
 				<ng-template #itemTemplate>
 					<div class="d-flex align-items-center justify-content-center h-100 flex-column gap-1">
 						<i class="ri-briefcase-line fs-24 text-primary"></i>
-						<p class="m-0 fs-30 color-text font-weight-bold">
+						<p class="m-0 fs-25 color-text font-weight-bold">
 							{{ jobApplicationData?.total_applications | number: '1.0-0' }}
 						</p>
 						<p class="fs-14">{{ 'dashboard.total_no_of_applications' | translate }}</p>
@@ -45,8 +45,10 @@
 				<ng-template #itemTemplate>
 					<div class="d-flex justify-content-between h-100 no-gutters">
 						<div class="d-flex flex-column col-6 justify-content-center align-items-center h-100 row-gap-1">
-							<i class="fs-24 text-secondary ri-list-check-2"></i>
-							<span class="font-weight-bold fs-32">{{ jobApplicationData?.total_applicants }}</span>
+							<i class="fs-24 text-primary ri-list-check-2"></i>
+							<span class="font-weight-bold fs-32">{{
+								jobApplicationData?.total_applicants | number: '1.0-0'
+							}}</span>
 							<span class="heading-color fs-14">
 								{{ 'dashboard.total_no_of_applicants' | translate }}
 							</span>
@@ -60,9 +62,12 @@
 								*ngFor="let schema of applicantsBreakdownByJobApplicationsSchema"
 							>
 								<ng-template #itemTemplate>
-									<div class="d-flex justify-content-between h-100 no-gutters">
-										<span class="fs-14">{{ schema?.title }}</span>
-										<span class="fs-14 font-weight-bold">{{
+									<div class="d-flex justify-content-between h-100 no-gutters p-2">
+										<span class="fs-14">{{
+											'dashboard.no_of_applications'
+												| translate: { noOfApplications: schema?.title }
+										}}</span>
+										<span class="fs-14 font-weight-bold text-primary">{{
 											schema?.value | number: '1.0-0'
 										}}</span>
 									</div>
