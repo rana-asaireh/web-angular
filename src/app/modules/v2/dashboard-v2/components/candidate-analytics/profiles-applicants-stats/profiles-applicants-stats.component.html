@@ -13,12 +13,12 @@
 						<hyr-info-with-icon
 							class="col-12 col-lg-6"
 							[info]="{
-                 count: profileApplicantStatus.count,
-                 description:profileApplicantStatus.description,
-                 icon:profileApplicantStatus.icon,
-                  backgroundClass: profileApplicantStatus.backgroundClass ?? '',
-                  textColor: profileApplicantStatus.textColor ?? ''
-                        }"
+								count: profileApplicantStatus.count,
+								description: profileApplicantStatus.description,
+								icon: profileApplicantStatus.icon,
+								backgroundClass: profileApplicantStatus.backgroundClass,
+								textColor: profileApplicantStatus.textColor
+							}"
 						></hyr-info-with-icon>
 					</ng-container>
 				</div>
@@ -32,7 +32,7 @@
 				<div class="d-flex flex-column align-items-center justify-content-center h-100 gap-1">
 					<i class="ri-briefcase-line fs-24 text-primary"></i>
 					<p class="m-0 fs-25 color-text font-weight-bold">
-						{{ jobApplicationData?.total_applications | number: '1.0-0' }}
+						{{ jobApplicationData?.total_applications | number: NUMBER_ROUND_1_DIGITS }}
 					</p>
 					<p class="fs-14 m-0">{{ 'dashboard.total_no_of_applications' | translate }}</p>
 				</div>
@@ -46,7 +46,7 @@
 					<div class="d-flex flex-column justify-content-center align-items-center col-6 h-100 row-gap-1">
 						<i class="fs-24 text-primary ri-list-check-2"></i>
 						<span class="font-weight-bold fs-32">{{
-							jobApplicationData?.total_applicants | number: '1.0-0'
+							jobApplicationData?.total_applicants | number: NUMBER_ROUND_1_DIGITS
 						}}</span>
 						<span class="heading-color fs-14">
 							{{ 'dashboard.total_no_of_applicants' | translate }}
@@ -66,7 +66,7 @@
 										'dashboard.no_of_applications' | translate: { noOfApplications: schema?.title }
 									}}</span>
 									<span class="fs-14 font-weight-bold text-primary">{{
-										schema?.value | number: '1.0-0'
+										schema?.value | number: NUMBER_ROUND_1_DIGITS
 									}}</span>
 								</div>
 							</ng-template>

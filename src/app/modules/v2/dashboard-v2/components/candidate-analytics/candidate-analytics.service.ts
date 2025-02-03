@@ -2,11 +2,12 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { apiPaths } from '@shared/api-paths';
 import {
-	InfoWithIconInfoObject,
-	JobApplicationByJobseeker,
-	JobApplicationData,
-	JobseekerData,
+	InfoWithIconCardData,
+	JobApplicationByJobseekerResponse,
+	JobApplicationDataResponse,
+	JobseekerDataResponse,
 } from '@shared/models/dashboard-data.model';
+import { Observable } from 'rxjs';
 
 @Injectable({
 	providedIn: 'root',
@@ -14,58 +15,73 @@ import {
 export class CandidateAnalyticsService {
 	constructor(private http: HttpClient) {}
 
-	getApplicantsBreakdownByJobApplications() {
-		return this.http.get<JobseekerData>(apiPaths.dashboard.jobseekerData);
+	getApplicantsBreakdownByJobApplications(): Observable<JobseekerDataResponse> {
+		return this.http.get<JobseekerDataResponse>(apiPaths.dashboard.candidateAnalytics.jobseekerData);
 	}
 
-	getJobseekerApplicationData() {
-		return this.http.get<JobApplicationData>(apiPaths.dashboard.jobseekerApplicationData);
+	getJobseekerApplicationData(): Observable<JobApplicationDataResponse> {
+		return this.http.get<JobApplicationDataResponse>(
+			apiPaths.dashboard.candidateAnalytics.jobseekerApplicationData,
+		);
 	}
 
-	getJobApplicationByJobSeekerData() {
-		return this.http.get<JobApplicationByJobseeker[]>(apiPaths.dashboard.jobApplicationByJobSeekerData);
+	getJobApplicationByJobSeekerData(): Observable<JobApplicationByJobseekerResponse[]> {
+		return this.http.get<JobApplicationByJobseekerResponse[]>(
+			apiPaths.dashboard.candidateAnalytics.jobApplicationByJobSeekerData,
+		);
 	}
 
 	getApplicantsBreakdownByJobApplicationsSchema({
-		data,
+		one_to_five_applications,
+		six_to_ten_applications,
+		more_than_ten_applications,
 	}: {
-		data: { one_to_five_applications: number; six_to_ten_applications: number; more_than_ten_applications: number };
-	}) {
+		one_to_five_applications: number;
+		six_to_ten_applications: number;
+		more_than_ten_applications: number;
+	}): {
+		title: string;
+		value: number;
+	}[] {
 		return [
 			{
 				title: '1-5',
-				value: data?.one_to_five_applications,
+				value: one_to_five_applications,
 			},
 			{
 				title: '6-10',
-				value: data?.six_to_ten_applications,
+				value: six_to_ten_applications,
 			},
 			{
 				title: '10+',
-				value: data?.more_than_ten_applications,
+				value: more_than_ten_applications,
 			},
 		];
 	}
 
-	getProfilesApplicantsStats({ data }: { data: JobseekerData }): InfoWithIconInfoObject[] {
+	getProfilesApplicantsStats({
+		completed_profile,
+		incomplete_profile,
+		inactive_profile,
+	}: Omit<JobseekerDataResponse, 'total_candidate'>): InfoWithIconCardData[] {
 		return [
 			{
 				description: 'dashboard.completed_profiles',
-				count: data.completed_profile,
+				count: completed_profile,
 				icon: 'ri-user-follow-fill text-success',
 				backgroundClass: 'bg-success-100',
 				textColor: 'text-success',
 			},
 			{
 				description: 'dashboard.incomplete_profiles',
-				count: data.incomplete_profile,
+				count: incomplete_profile,
 				icon: 'ri-user-unfollow-fill',
 				backgroundClass: 'bg-danger-100',
 				textColor: 'text-danger',
 			},
 			{
 				description: 'dashboard.inactive_profiles',
-				count: data.inactive_profile,
+				count: inactive_profile,
 				icon: 'ri-user-forbid-fill',
 				backgroundClass: 'bg-purple-100 opacity-30',
 				textColor: 'text-purple',
