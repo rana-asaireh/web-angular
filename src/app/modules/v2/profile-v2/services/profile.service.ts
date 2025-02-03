@@ -121,13 +121,13 @@ export class ProfileService {
 					}
 					return '-';
 				},
-				booleanType: (data: boolean | undefined) => {
+				booleanType: (data: boolean | string | undefined) => {
 					if (data === undefined) {
 						return '-';
 					}
-					return data
-						? this.translateService.instant('job_seeker.yes')
-						: this.translateService.instant('job_seeker.no');
+					return this.translateService.instant(
+						(typeof data === 'boolean' ? data : data === 'true') ? 'job_seeker.yes' : 'job_seeker.no',
+					);
 				},
 				rolesAndResponsibilities: (rolesAndResponsibilities: string[]) => {
 					if (rolesAndResponsibilities?.length === 1) {
