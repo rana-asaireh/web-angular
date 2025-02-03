@@ -8,7 +8,7 @@ import { InterviewGETModel, Interviewer } from '@shared/models/interview.model';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { Observable } from 'rxjs';
 import { EvaluationFormLayoutPreviewComponent } from 'src/app/modules/admin/evaluation-form/evaluation-form-layout-list/evaluation-form-layout-editor/evaluation-form-layout-preview/evaluation-form-layout-preview.component';
-import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 
 @Injectable({
 	providedIn: 'root',
@@ -18,7 +18,7 @@ export class EvaluationResultsService {
 	constructor(
 		private modalService: NgbModal,
 		private http: HttpClient,
-		private currentUserService: CurrentUserService,
+		private getFieldTranslation: getFieldTranslationPipe,
 	) {}
 
 	viewEvaluationForm(
@@ -45,7 +45,6 @@ export class EvaluationResultsService {
 		const { title: positionTitle } = basic_details || {};
 		const { job_post_number = '', basic_details: interviewBasicDetails, extra_details: interviewExtraDetails } =
 			interview?.job_post || job_post || {};
-		const currentLang = this.currentUserService.getCurrentLanguage()?.toUpperCase();
 
 		const formValue: any = {
 			general_comments: comment || '',
@@ -85,10 +84,9 @@ export class EvaluationResultsService {
 		modal.componentInstance.interview = interview;
 		modal.componentInstance.position_id = job_post_number || '';
 		modal.componentInstance.position_title = interviewBasicDetails?.title || '';
-		modal.componentInstance.level =
-			extra_details?.salary_scale_units?.[0]?.translations?.[currentLang]?.name ||
-			interviewExtraDetails?.salary_scale_units?.[0]?.translations?.[currentLang]?.name ||
-			'';
+		modal.componentInstance.level = this.getFieldTranslation.transform(
+			extra_details?.salary_scale_units?.[0] || interviewExtraDetails?.salary_scale_units?.[0] || '',
+		);
 	}
 
 	getEvaluationFormsHistory(data: { interviewId: string; interviewerId: string }): Observable<Evaluation[]> {
