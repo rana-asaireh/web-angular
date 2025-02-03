@@ -79,7 +79,7 @@
 				jobSubmitServiceV2.utils.checkVisibilityStatus({ fieldKey: schema.visibilityKey })
 			"
 		>
-			<hyr-editor
+			<!-- <hyr-editor
 				[isDisabled]="
 					jobSubmitServiceV2.isFormFieldsDisabled ||
 					(jobSubmitServiceV2.isPublished && !jobSubmitServiceV2.canEditOnPublish)
@@ -90,7 +90,7 @@
 				[editorData]="(jobSubmitForm.value?.[schema.key] || schema?.answer?.[0] || '')"
 				(changed)="actionChanged({$event,schema})"
 			>
-			</hyr-editor>
+			</hyr-editor> -->
 		</ng-container>
 		<hyr-job-submit-benefits-list-v2
 			*ngIf="
