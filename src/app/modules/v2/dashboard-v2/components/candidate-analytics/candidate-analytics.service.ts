@@ -4,43 +4,50 @@ import { Injectable } from '@angular/core';
 	providedIn: 'root',
 })
 export class CandidateAnalyticsService {
-	getProfilesApplicantsStats(): { description: string; total: number; icon: string }[] {
+	getProfilesApplicantsStats(): {
+		description: string;
+		total: number;
+		icon: string;
+		backgroundClass?: string;
+		textColor?: string;
+	}[] {
 		return [
 			{
-				description: 'dashboard.total_no_of_profiles',
-				total: 1,
-				icon: 'ri-user-2-fill text-secondary',
-			},
-			{
-				description: 'dashboard.no_of_completed_profiles',
-				total: 2,
+				description: 'dashboard.completed_profiles',
+				total: 50,
 				icon: 'ri-user-follow-fill text-success',
+				backgroundClass: 'bg-success-100',
+				textColor: 'text-success',
 			},
 			{
-				description: 'dashboard.no_of_incomplete_profiles',
-				total: 2,
-				icon: 'ri-user-unfollow-fill text-danger',
+				description: 'dashboard.incomplete_profiles',
+				total: 540,
+				icon: 'ri-user-unfollow-fill',
+				backgroundClass: 'bg-danger-100',
+				textColor: 'text-danger',
 			},
 			{
-				description: 'dashboard.no_of_inactive_profiles',
-				total: 3,
-				icon: 'ri-user-forbid-fill text-secondary',
+				description: 'dashboard.inactive_profiles',
+				total: 30,
+				icon: 'ri-user-forbid-fill',
+				backgroundClass: 'bg-purple-100 opacity-30',
+				textColor: 'text-purple',
 			},
-			{
-				description: 'dashboard.total_no_of_applications',
-				total: 4,
-				icon: 'ri-briefcase-line text-secondary',
-			},
-			//TODO: replace with internal database settings
-			...(true
-				? [
-						{
-							description: 'dashboard.no_of_internal_databas_profiles',
-							total: 6,
-							icon: 'ri-user-received-fill text-secondary',
-						},
-				  ]
-				: []),
+			// {
+			// 	description: 'dashboard.total_no_of_applications',
+			// 	total: 4,
+			// 	icon: 'ri-briefcase-line text-secondary',
+			// },
+			// //TODO: replace with internal database settings
+			// ...(true
+			// 	? [
+			// 			{
+			// 				description: 'dashboard.no_of_internal_databas_profiles',
+			// 				total: 6,
+			// 				icon: 'ri-user-received-fill text-secondary',
+			// 			},
+			// 	  ]
+			// 	: []),
 		];
 	}
 
@@ -277,12 +284,6 @@ export class CandidateAnalyticsService {
 				{
 					data: [65, 59, 80, 81, 56, 55, 40, 65, 59, 80, 81, 56],
 					label: 'Series A',
-					backgroundColor: ['#075169', '#8f5656', '#455f5f'],
-				},
-				{
-					data: [28, 48, 40, 19, 86, 27, 90, 65, 59, 80, 81, 56],
-					label: 'Series B',
-					backgroundColor: ['#075169', '#8f5656', '#455f5f'],
 				},
 			],
 		};

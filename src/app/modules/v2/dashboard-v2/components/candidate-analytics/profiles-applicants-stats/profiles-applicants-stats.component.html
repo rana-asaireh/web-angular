@@ -1,43 +1,54 @@
-<div class="d-flex flex-wrap no-gutters w-100 row-gap-2">
-	<div class="col-12 col-xl-7 pr-xl-2">
-		<div class="d-flex flex-wrap flex-grow-all-children row-gap-2 no-gutters mx-n2">
-			<div
-				*ngFor="let profilesApplicantsStatsItem of profilesApplicantsStats"
-				class="col-12 col-xl-6 col-xxl-4 px-2"
-			>
-				<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false" [withH100]="true">
-					<ng-template #itemTemplate>
-						<hyr-analytics-info-card
+<div class="d-flex flex-wrap flex-grow-all-children row-gap-2 no-gutters w-100">
+	<div class="col-12 col-lg-4 px-2">
+		<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="true" [withH100]="true">
+			<ng-template #itemTemplate>
+				<hyr-analytics-info-card
+					[info]="{
+						count: 620,
+						description: 'dashboard.total_no_of_candidates'
+					}"
+				></hyr-analytics-info-card>
+				<div class="d-flex flex-wrap mt-3 no-gutters row-gap-2">
+					<ng-container *ngFor="let profileApplicantStatus of profilesApplicantsStats">
+						<hyr-info-with-icon
+							class="col-12 col-lg-6"
 							[info]="{
-								count: profilesApplicantsStatsItem.total,
-								description: profilesApplicantsStatsItem.description,
-								background: 'bg-white',
-								rounded: true
-							}"
-						>
-							<ng-template #itemTemplate>
-								<div class="d-flex align-items-center h-100">
-									<i class="fs-24" [ngClass]="profilesApplicantsStatsItem.icon"></i>
-								</div>
-							</ng-template>
-						</hyr-analytics-info-card>
-					</ng-template>
-				</hyr-primary-card-wrapper>
-			</div>
-		</div>
+                 count: profileApplicantStatus.total,
+                 description:profileApplicantStatus.description,
+                 icon:profileApplicantStatus.icon,
+                  backgroundClass: profileApplicantStatus.backgroundClass ?? '',
+                  textColor: profileApplicantStatus.textColor ?? ''
+                        }"
+						></hyr-info-with-icon>
+					</ng-container>
+				</div>
+			</ng-template>
+		</hyr-primary-card-wrapper>
 	</div>
-	<div class="col-12 col-xl-5 pl-xl-2">
+
+	<div class="col-12 col-lg-4 px-2">
+		<hyr-primary-card-wrapper [showHeader]="false" [withH100]="true">
+			<ng-template #itemTemplate>
+				<div class="d-flex flex-column align-items-center justify-content-center h-100 gap-1">
+					<i class="ri-briefcase-line fs-24 text-primary"></i>
+					<p class="m-0 fs-30 color-text font-weight-bold">200</p>
+					<p class="fs-14 m-0">{{ 'dashboard.total_no_of_applications' | translate }}</p>
+				</div>
+			</ng-template>
+		</hyr-primary-card-wrapper>
+	</div>
+	<div class="col-12 col-lg-4 px-2">
 		<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="true" [withH100]="true">
 			<ng-template #itemTemplate>
 				<div class="d-flex justify-content-between h-100 no-gutters">
-					<div class="d-flex flex-column col-6 justify-content-center align-items-center h-100 row-gap-1">
+					<div class="d-flex flex-column justify-content-center align-items-center col-6 h-100 row-gap-1">
 						<i class="fs-24 text-secondary ri-list-check-2"></i>
 						<span class="font-weight-bold fs-32">2500</span>
-						<span class="heading-color font-weight-bold fs-14">
+						<span class="heading-color fs-14">
 							{{ 'dashboard.total_no_of_applicants' | translate }}
 						</span>
 					</div>
-					<div class="d-flex flex-column col-6 justify-content-center h-100 gap-2">
+					<div class="d-flex flex-column justify-content-center col-6 h-100 gap-2">
 						<!--replace array when integrate -->
 						<hyr-primary-card-wrapper
 							[showHeader]="false"
