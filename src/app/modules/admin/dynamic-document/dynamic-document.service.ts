@@ -137,13 +137,15 @@ export class DynamicDocumentService {
 							visa_status,
 						} = jobseeker;
 						const { coordinator_name = '', coordinator_phone_number = '', translations } = hospital || {};
+
+						const { emergency_content_details = [], relative_working_in_ksu_details = [] } =
+							custom_fields || {};
+						const fullNameArFields = custom_fields?.full_name_in_ar?.[0] ?? custom_fields ?? {};
 						const {
-							emergency_content_details = [],
-							relative_working_in_ksu_details = [],
 							_father_name_ar_text_input: fatherNameAr,
 							_first_name_ar_text_input: firstNameAr,
 							_last_name_ar_text_input: lastNameAr,
-						} = custom_fields || {};
+						} = fullNameArFields;
 						const summaryOfQualificationTable = this.generateSummaryOfQualificationsTable({
 							// Because type in Applicant is used in too many places, so we create this type
 							educationInformation: (education_information as unknown) as PopulatedEducationInformationItem[],

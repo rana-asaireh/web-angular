@@ -1156,13 +1156,14 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		const pluralTranslate = new PluralTranslatePipe(this.currentUserService);
 		const arabicLanguageKey = LANGUAGE.AR.toUpperCase();
 
+		const customFields = this.application?.jobseeker?.custom_fields ?? {};
+		const fullNameArFields = customFields.full_name_in_ar?.[0] ?? customFields;
+		const { _saudi_id_text_input_float: saudiId = '', additional_details_: additionalDetails = [] } = customFields;
 		const {
 			_first_name_ar_text_input: firstNameAr = '',
 			_last_name_ar_text_input: lastNameAr = '',
 			_father_name_ar_text_input: fatherNameAr = '',
-			_saudi_id_text_input_float: saudiId = '',
-			additional_details_: additionalDetails = [],
-		} = this.application?.jobseeker?.custom_fields || {};
+		} = fullNameArFields;
 
 		const variablesToReplace = [
 			{
