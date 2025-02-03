@@ -1,7 +1,12 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { apiPaths } from '@shared/api-paths';
-import { JobApplicationData, JobseekerData, ProfileApplicantsStats } from '@shared/models/dashboard-data.model';
+import {
+	JobApplicationByJobseeker,
+	JobApplicationData,
+	JobseekerData,
+	ProfileApplicantsStats,
+} from '@shared/models/dashboard-data.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -15,6 +20,10 @@ export class CandidateAnalyticsService {
 
 	getJobseekerApplicationData() {
 		return this.http.get<JobApplicationData>(apiPaths.dashboard.jobseekerApplicationData);
+	}
+
+	getJobApplicationByJobSeekerData() {
+		return this.http.get<JobApplicationByJobseeker[]>(apiPaths.dashboard.jobApplicationByJobSeekerData);
 	}
 
 	getApplicantsBreakdownByJobApplicationsSchema({

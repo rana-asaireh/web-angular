@@ -329,3 +329,9 @@ export interface JobApplicationData {
 	total_applicants: number;
 	total_applications: number;
 }
+
+export interface JobApplicationByJobseeker {
+	one_to_five_applications: number;
+	six_to_ten_applications: number;
+	more_than_ten_applications: number;
+}
