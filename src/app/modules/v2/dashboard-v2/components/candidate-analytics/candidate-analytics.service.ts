@@ -2,10 +2,10 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { apiPaths } from '@shared/api-paths';
 import {
+	InfoWithIconInfoObject,
 	JobApplicationByJobseeker,
 	JobApplicationData,
 	JobseekerData,
-	ProfileApplicantsStats,
 } from '@shared/models/dashboard-data.model';
 
 @Injectable({
@@ -47,25 +47,25 @@ export class CandidateAnalyticsService {
 		];
 	}
 
-	getProfilesApplicantsStats({ data }: { data: JobseekerData }): ProfileApplicantsStats[] {
+	getProfilesApplicantsStats({ data }: { data: JobseekerData }): InfoWithIconInfoObject[] {
 		return [
 			{
 				description: 'dashboard.completed_profiles',
-				total: data.completed_profile,
+				count: data.completed_profile,
 				icon: 'ri-user-follow-fill text-success',
 				backgroundClass: 'bg-success-100',
 				textColor: 'text-success',
 			},
 			{
 				description: 'dashboard.incomplete_profiles',
-				total: data.incomplete_profile,
+				count: data.incomplete_profile,
 				icon: 'ri-user-unfollow-fill',
 				backgroundClass: 'bg-danger-100',
 				textColor: 'text-danger',
 			},
 			{
 				description: 'dashboard.inactive_profiles',
-				total: data.inactive_profile,
+				count: data.inactive_profile,
 				icon: 'ri-user-forbid-fill',
 				backgroundClass: 'bg-purple-100 opacity-30',
 				textColor: 'text-purple',

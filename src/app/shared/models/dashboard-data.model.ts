@@ -310,12 +310,13 @@ export interface JobseekerData {
 	incomplete_profile: number;
 }
 
-export interface ProfileApplicantsStats {
+export interface InfoWithIconInfoObject {
+	count: number;
 	description: string;
-	total: number;
 	icon: string;
-	backgroundClass?: string;
-	textColor?: string;
+	backgroundClass: string;
+	textColor: string;
+	isLargeContainer?: boolean;
 }
 
 export interface JobApplicationData {

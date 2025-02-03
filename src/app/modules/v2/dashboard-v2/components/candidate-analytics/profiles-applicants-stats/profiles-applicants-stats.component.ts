@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { CandidateAnalyticsService } from '../candidate-analytics.service';
-import { JobApplicationData, ProfileApplicantsStats } from '@shared/models/dashboard-data.model';
+import { InfoWithIconInfoObject, JobApplicationData } from '@shared/models/dashboard-data.model';
 
 @Component({
 	selector: 'hyr-profiles-applicants-stats',
@@ -8,7 +8,7 @@ import { JobApplicationData, ProfileApplicantsStats } from '@shared/models/dashb
 	styleUrls: ['./profiles-applicants-stats.component.scss'],
 })
 export class ProfilesApplicantsStatsComponent implements OnInit {
-	profilesApplicantsStats: ProfileApplicantsStats[] = [];
+	profilesApplicantsStats: InfoWithIconInfoObject[] = [];
 	applicantsBreakdownByJobApplicationsSchema?: { title: string; value: number }[];
 	totalNumberOfCandidates?: number;
 	jobApplicationData?: JobApplicationData;
