@@ -12,13 +12,7 @@
 					<ng-container *ngFor="let profileApplicantStatus of profilesApplicantsStats">
 						<hyr-info-with-icon
 							class="col-12 col-lg-6"
-							[info]="{
-								count: profileApplicantStatus.count,
-								description: profileApplicantStatus.description,
-								icon: profileApplicantStatus.icon,
-								backgroundClass: profileApplicantStatus.backgroundClass,
-								textColor: profileApplicantStatus.textColor
-							}"
+							[info]="profileApplicantStatus"
 						></hyr-info-with-icon>
 					</ng-container>
 				</div>
