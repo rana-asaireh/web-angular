@@ -1,9 +1,9 @@
 import { Injectable } from '@angular/core';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { apiPaths } from '@shared/api-paths';
-import { HttpClient, HttpEventType, HttpRequest } from '@angular/common/http';
+import { HttpClient, HttpEvent, HttpEventType, HttpRequest } from '@angular/common/http';
 import { catchError } from 'rxjs/operators';
-import { of } from 'rxjs';
+import { Observable, of } from 'rxjs';
 import { EditorComponent as EditorComponentTiny } from '@tinymce/tinymce-angular/editor/editor.component';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { EditorConfig } from '@shared/models/editor.model';
@@ -26,13 +26,13 @@ export class EditorService {
 			base_url: '/tinymce',
 			suffix: '.min',
 			plugins: 'lists link image table code help wordcount code image pagebreak fullscreen directionality',
-			toolbar: this.getToolbar({ editorConfig }),
+			toolbar: this.getToolbar({ excludedButtons: editorConfig?.excludedButtons }),
 			menubar: false,
 			branding: false,
 			valid_children: '+body[style]',
 			...(this.language === LANGUAGE.AR && { language: 'ar' }),
 			elementpath: false,
-			init_instance_callback: this.onReady,
+			init_instance_callback: editor => this.onReady({ editor }),
 			images_upload_handler: blobInfo => this.getImagesUploadHandler({ blobInfo }),
 		};
 	}
@@ -50,38 +50,48 @@ export class EditorService {
 			const api = apiPaths.files.upload;
 			const req = new HttpRequest('POST', api, form, { reportProgress: true });
 			const request = this.httpClient.request<{ file_key: string }>(req);
-			request.subscribe(
-				res => {
-					if (res?.type === HttpEventType.Response && res.body) {
-						resolve(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(res?.body?.file_key)));
-					}
-				},
-				catchError(er => {
-					reject(er);
-					return of({ body: er });
-				}),
-			);
+			this.getImageFileRequest({ request, resolve, reject });
 		});
 	}
 
-	private getToolbar({ editorConfig }: { editorConfig?: EditorConfig }) {
-		return !editorConfig?.excludedButtons?.length
+	private getImageFileRequest({
+		request,
+		resolve,
+		reject,
+	}: {
+		request: Observable<HttpEvent<{ file_key: string }>>;
+		resolve: (value: PromiseLike<string> | string) => void;
+		reject: (reason?: any) => void;
+	}) {
+		request.subscribe(
+			res => {
+				if (res?.type === HttpEventType.Response && res.body) {
+					resolve(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(res?.body?.file_key)));
+				}
+			},
+			catchError(er => {
+				reject(er);
+				return of({ body: er });
+			}),
+		);
+	}
+
+	private getToolbar({ excludedButtons }: { excludedButtons?: string[] }) {
+		return !excludedButtons?.length
 			? this.toolbar
 			: this.removeButtonsFromToolbar({
-					toolbar: this.toolbar,
-					excludedButtons: editorConfig.excludedButtons,
+					excludedButtons,
 			  });
 	}
 
-	removeButtonsFromToolbar({ toolbar, excludedButtons }: { toolbar: string; excludedButtons: string[] }): string {
-		const toolbarButtons = toolbar.split(' ');
-		const buttonsToRemoveArray = excludedButtons;
-		const updatedToolbar = toolbarButtons.filter(button => !buttonsToRemoveArray.includes(button));
+	removeButtonsFromToolbar({ excludedButtons }: { excludedButtons: string[] }): string {
+		const toolbarButtons = this.toolbar.split(' ');
+		const updatedToolbar = toolbarButtons.filter(button => !excludedButtons.includes(button));
 
 		return updatedToolbar.join(' ');
 	}
 
-	onReady(editor: EditorComponentTiny['editor']): void {
+	onReady({ editor }: { editor: EditorComponentTiny['editor'] }): void {
 		const parentElement = editor.getBody()?.parentElement;
 		editor.on('key', () => {
 			if (parentElement) {

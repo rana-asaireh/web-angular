@@ -271,7 +271,7 @@
 					<ng-container *ngIf="activeOfferTypeTab === 'offer_letter'">
 						<div *ngIf="!currentOfferLetter?.is_document">
 							<hyr-editor
-								[editorConfig]="editorConfig"
+								[customConfigurations]="editorConfig"
 								(changed)="offerEditorInputChanged($event)"
 								[editorData]="offerEditorContent"
 								[isDisabled]="!isOfferEditModeActive"

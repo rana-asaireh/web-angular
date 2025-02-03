@@ -1,5 +1,4 @@
 import './languages/ar.js';
-
 import { Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
 import { DEBOUNCE_TIME } from '@shared/constants/general';
 import { debounceTime, distinctUntilChanged, Subject } from 'rxjs';
@@ -16,7 +15,7 @@ export class EditorComponent implements OnChanges {
 	@Output() changed = new EventEmitter<any>();
 	@Input() editorData = '';
 	@Input() isDisabled = false;
-	@Input() editorConfig?: EditorConfig;
+	@Input() customConfigurations?: EditorConfig;
 	inputChange: Subject<any> = new Subject<any>();
 	data = '';
 
@@ -25,7 +24,7 @@ export class EditorComponent implements OnChanges {
 	constructor(private editorService: EditorService) {}
 
 	ngOnChanges() {
-		this.config = this.editorService.getConfig({ editorConfig: this.editorConfig });
+		this.config = this.editorService.getConfig({ editorConfig: this.customConfigurations });
 	}
 
 	// emit change input event with the new content
