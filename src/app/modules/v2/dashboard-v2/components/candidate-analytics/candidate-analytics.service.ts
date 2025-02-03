@@ -3,9 +3,9 @@ import { HttpClient } from '@angular/common/http';
 import { apiPaths } from '@shared/api-paths';
 import {
 	InfoWithIconCardData,
-	JobApplicationByJobseekerResponse,
-	JobApplicationDataResponse,
-	JobseekerDataResponse,
+	CandidateAnalyticsJobApplicationByJobseekerResponse,
+	CandidateAnalyticsJobApplicationDataResponse,
+	CandidateAnalyticsJobseekerDataResponse,
 } from '@shared/models/dashboard-data.model';
 import { Observable } from 'rxjs';
 
@@ -15,18 +15,20 @@ import { Observable } from 'rxjs';
 export class CandidateAnalyticsService {
 	constructor(private http: HttpClient) {}
 
-	getApplicantsBreakdownByJobApplications(): Observable<JobseekerDataResponse> {
-		return this.http.get<JobseekerDataResponse>(apiPaths.dashboard.candidateAnalytics.jobseekerData);
+	getApplicantsBreakdownByJobApplications(): Observable<CandidateAnalyticsJobseekerDataResponse> {
+		return this.http.get<CandidateAnalyticsJobseekerDataResponse>(
+			apiPaths.dashboard.candidateAnalytics.jobseekerData,
+		);
 	}
 
-	getJobseekerApplicationData(): Observable<JobApplicationDataResponse> {
-		return this.http.get<JobApplicationDataResponse>(
+	getJobseekerApplicationData(): Observable<CandidateAnalyticsJobApplicationDataResponse> {
+		return this.http.get<CandidateAnalyticsJobApplicationDataResponse>(
 			apiPaths.dashboard.candidateAnalytics.jobseekerApplicationData,
 		);
 	}
 
-	getJobApplicationByJobSeekerData(): Observable<JobApplicationByJobseekerResponse[]> {
-		return this.http.get<JobApplicationByJobseekerResponse[]>(
+	getJobApplicationByJobSeekerData(): Observable<CandidateAnalyticsJobApplicationByJobseekerResponse[]> {
+		return this.http.get<CandidateAnalyticsJobApplicationByJobseekerResponse[]>(
 			apiPaths.dashboard.candidateAnalytics.jobApplicationByJobSeekerData,
 		);
 	}
@@ -63,7 +65,7 @@ export class CandidateAnalyticsService {
 		completed_profile,
 		incomplete_profile,
 		inactive_profile,
-	}: Omit<JobseekerDataResponse, 'total_candidate'>): InfoWithIconCardData[] {
+	}: Omit<CandidateAnalyticsJobseekerDataResponse, 'total_candidate'>): InfoWithIconCardData[] {
 		return [
 			{
 				description: 'dashboard.completed_profiles',

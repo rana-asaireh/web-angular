@@ -1,6 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { CandidateAnalyticsService } from '../candidate-analytics.service';
-import { InfoWithIconCardData, JobApplicationDataResponse } from '@shared/models/dashboard-data.model';
+import {
+	InfoWithIconCardData,
+	CandidateAnalyticsJobApplicationDataResponse,
+} from '@shared/models/dashboard-data.model';
 import { NUMBER_ROUND_1_DIGITS } from '@shared/constants/general';
 
 @Component({
@@ -12,7 +15,7 @@ export class ProfilesApplicantsStatsComponent implements OnInit {
 	profilesApplicantsStats: InfoWithIconCardData[] = [];
 	applicantsBreakdownByJobApplicationsSchema?: { title: string; value: number }[];
 	totalNumberOfCandidates?: number;
-	jobApplicationData?: JobApplicationDataResponse;
+	jobApplicationData?: CandidateAnalyticsJobApplicationDataResponse;
 	NUMBER_ROUND_1_DIGITS = NUMBER_ROUND_1_DIGITS;
 	constructor(private candidateAnalyticsService: CandidateAnalyticsService) {}
 

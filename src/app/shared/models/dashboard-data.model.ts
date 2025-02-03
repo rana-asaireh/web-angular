@@ -303,7 +303,7 @@ export interface JobSourcingItem {
 	backgroundColor: string;
 }
 
-export interface JobseekerDataResponse {
+export interface CandidateAnalyticsJobseekerDataResponse {
 	total_candidate: number;
 	inactive_profile: number;
 	completed_profile: number;
@@ -319,7 +319,7 @@ export interface InfoWithIconCardData {
 	isLargeContainer?: boolean;
 }
 
-export interface JobApplicationDataResponse {
+export interface CandidateAnalyticsJobApplicationDataResponse {
 	gender: GenderResponse;
 	job_seeker_registration_sources: {
 		agency: number;
@@ -331,7 +331,7 @@ export interface JobApplicationDataResponse {
 	total_applications: number;
 }
 
-export interface JobApplicationByJobseekerResponse {
+export interface CandidateAnalyticsJobApplicationByJobseekerResponse {
 	one_to_five_applications: number;
 	six_to_ten_applications: number;
 	more_than_ten_applications: number;
