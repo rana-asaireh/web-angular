@@ -1190,6 +1190,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 
 	canConfirmCheckboxUpdated(index?: number): void {
 		this.validateForm();
+		this.getCanConfirm(this.form?.getRawValue());
 		if (index !== undefined && index >= 0) {
 			const canShowApprover =
 				this.form?.value?.levels?.[index]?.recruiterCanConfirm ||
@@ -1324,7 +1325,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 				is_sensitive_data: !!formValue.is_sensitive_data,
 				[this.dynamicDocEmailsInput.key]: formValue[this.dynamicDocEmailsInput.key] || [],
 				order: this.itemObject?.order,
-				...this.stageBuilderService.splitStakeholdersEmailsAndRoles(formValue),
+				...(this.hasApprovers && this.stageBuilderService.splitStakeholdersEmailsAndRoles(formValue)),
 			});
 		}
 	}

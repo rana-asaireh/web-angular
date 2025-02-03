@@ -70,7 +70,7 @@ export class CcStakeholderComponent implements OnInit, OnChanges {
 			type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 			config: {
 				hideTopLabel: true,
-				...(!this.hideMainHint && { mainHint: 'settings.stages_builder.notifying' }),
+				...(!this.hideMainHint && { mainHint: 'settings.stages_builder.cc_stakeholders_hint' }),
 			},
 		};
 		this.formGroup?.get(CC_STAKEHOLDERS_KEY)?.patchValue(ccStakeholdersValue);
@@ -97,7 +97,7 @@ export class CcStakeholderComponent implements OnInit, OnChanges {
 						STAKEHOLDERS_USERS_TYPES.RECRUITER,
 						STAKEHOLDERS_USERS_TYPES.OFFICER,
 				  ],
-			config: { hideTopLabel: !this.hideMainHint, multiple: true, addTag: this.userService.validateEmail },
+			config: { multiple: true, addTag: this.userService.validateEmail },
 			type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 			options: [
 				{ _id: STAKEHOLDERS_USERS_TYPES.HIRING_MANAGER, option: 'talent_acquisition.hiring_manager' },
