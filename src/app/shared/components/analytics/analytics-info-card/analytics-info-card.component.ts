@@ -1,5 +1,5 @@
 import { Component, Input, ContentChild, TemplateRef } from '@angular/core';
-import { NUMBER_ROUND_2_DIGITS } from '@shared/constants/general';
+import { NUMBER_ROUND_1_DIGITS, NUMBER_ROUND_2_DIGITS } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-analytics-info-card',
@@ -21,7 +21,7 @@ export class AnalyticsInfoCardComponent {
 	@Input() isCentered = false;
 	@ContentChild('itemTemplate') itemTemplateRef!: TemplateRef<any>;
 	NUMBER_ROUND_2_DIGITS = NUMBER_ROUND_2_DIGITS;
-
+	NUMBER_ROUND_1_DIGITS = NUMBER_ROUND_1_DIGITS;
 	checkIfNumber(value: unknown): boolean {
 		return typeof value === 'number';
 	}
