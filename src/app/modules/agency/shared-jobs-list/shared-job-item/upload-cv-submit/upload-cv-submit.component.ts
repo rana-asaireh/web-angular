@@ -34,6 +34,7 @@ export class UploadCvSubmitComponent implements OnInit {
 	@Input() jobPostId = '';
 	@Input() candidateId = '';
 	@Input() jobseekerParsedData?: User;
+	@Input() closeModalOnSubmit = true;
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Output() closeModal = new EventEmitter<any>();
 	form: FormGroup = new FormGroup({});
@@ -199,7 +200,10 @@ export class UploadCvSubmitComponent implements OnInit {
 				return;
 			}
 			if (this.formValue) {
-				this.modal.close(candidateData);
+				this.formSubmitted.emit({ formData: candidateData });
+				if (this.closeModalOnSubmit) {
+					this.modal.close(candidateData);
+				}
 				return;
 			}
 			if (!this.isAgency) {
