@@ -6,6 +6,7 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { CheckListItem } from '@shared/models/stages.model';
 import { StagesBuilderService } from '@modules/admin/stages-builder/stages-builder.service';
+import { CHECKLIST_STATUS_CODE } from '@shared/constants/stages';
 
 @Component({
 	selector: 'hyr-checklist-item-rejection-modal',
@@ -36,11 +37,15 @@ export class ChecklistModalComponent implements OnInit {
 	ngOnInit(): void {
 		this.initializeModalSchema();
 		this.checkIfCanShowStakeholdersInputs();
-		console.log(this.checklistItem);
 	}
 
 	checkIfCanShowStakeholdersInputs(): void {
-		// this.canShowStakeHolders=this.checklistItem.cc_stakeholders && (!this.isAccept || (this.isAccept && this.checklistItem.current_approver))
+		const isLastApprover =
+			this.checklistItem?.can_confirm?.filter(level =>
+				[CHECKLIST_STATUS_CODE.PENDING, CHECKLIST_STATUS_CODE.WAITING]?.includes(level.approved),
+			)?.length === 1;
+		this.canShowStakeHolders =
+			this.checklistItem?.cc_stakeholders && (!this.isAccept || (this.isAccept && isLastApprover));
 	}
 
 	initializeModalSchema(): void {

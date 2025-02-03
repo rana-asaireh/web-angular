@@ -6,8 +6,12 @@
 				[formGroup]="formGroup"
 				[inputData]="rejectionReason"
 			></hyr-dynamic-input-painter>
-			<div class="mt-2" *ngIf="checklistItem?.cc_stakeholders">
-				<hyr-cc-stakeholder [formGroup]="formGroup" [isDropdownWithFullWidth]="true"></hyr-cc-stakeholder>
+			<div class="mt-2" *ngIf="canShowStakeHolders">
+				<hyr-cc-stakeholder
+					[formGroup]="formGroup"
+					[isDropdownWithFullWidth]="true"
+					[itemDetails]="checklistItem"
+				></hyr-cc-stakeholder>
 			</div>
 		</form>
 	</ng-template>

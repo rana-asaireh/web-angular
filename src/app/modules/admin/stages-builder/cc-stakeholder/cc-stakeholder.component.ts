@@ -62,6 +62,7 @@ export class CcStakeholderComponent implements OnInit, OnChanges {
 	}
 
 	initializeCcStakeholderCheckbox(): void {
+		const ccStakeholdersValue = !!this.itemDetails?.cc_stakeholders;
 		this.ccStakeholders = {
 			key: CC_STAKEHOLDERS_KEY,
 			value: !!(this.itemDetails as Stage)?.cc_stakeholders,
@@ -72,6 +73,7 @@ export class CcStakeholderComponent implements OnInit, OnChanges {
 				...(!this.hideMainHint && { mainHint: 'settings.stages_builder.notifying' }),
 			},
 		};
+		this.formGroup?.get(CC_STAKEHOLDERS_KEY)?.patchValue(ccStakeholdersValue);
 	}
 
 	initializeCcStakeholderDropdown({ emails = [] }: { emails?: string[] }): void {
