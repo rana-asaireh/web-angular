@@ -78,6 +78,7 @@ import { SalaryRangeService } from 'src/app/modules/admin/offer-settings/salary-
 import { SalaryScaleUnit } from '@shared/models/salary-scale-units.model';
 import { ExtraField } from '@shared/models/extra-field.model';
 import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
+import { EditorConfig } from '@shared/models/editor.model';
 
 @Component({
 	selector: 'hyr-job-submit-form',
@@ -137,8 +138,8 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	inviewsApiLink = '';
 	canEditInviewsJobs = false;
 	jobId = '';
-	editorConfig = {
-		removeButtons: 'code',
+	editorConfig: EditorConfig = {
+		excludedButtons: ['code'],
 	};
 	title: InputBase<string> = new TextBox({
 		key: 'title',

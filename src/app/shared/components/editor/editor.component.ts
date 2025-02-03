@@ -2,14 +2,10 @@ import './languages/ar.js';
 
 import { Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
 import { DEBOUNCE_TIME } from '@shared/constants/general';
-import { debounceTime, distinctUntilChanged, of, Subject } from 'rxjs';
-import { HttpClient, HttpEventType, HttpRequest } from '@angular/common/http';
+import { debounceTime, distinctUntilChanged, Subject } from 'rxjs';
 import { EditorComponent as EditorComponentTiny } from '@tinymce/tinymce-angular';
-import { apiPaths } from '@shared/api-paths';
-import { catchError } from 'rxjs/operators';
-import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { LANGUAGE } from '@shared/constants/website-settings';
 import { EditorConfig } from '@shared/models/editor.model';
+import { EditorService } from '@shared/components/editor/editor.service';
 
 @Component({
 	selector: 'hyr-editor',
@@ -22,77 +18,14 @@ export class EditorComponent implements OnChanges {
 	@Input() isDisabled = false;
 	@Input() editorConfig?: EditorConfig;
 	inputChange: Subject<any> = new Subject<any>();
-	language = LANGUAGE.EN;
 	data = '';
-	lastScrollPosition = 0;
-	toolbar =
-		'code   image  link  undo redo  formatselect  bold italic  pagebreak  fullscreen  alignleft aligncenter alignright alignjustify  bullist numlist outdent indent  removeformat  ltr rtl | fontfamily fontsize ';
 
 	config?: EditorComponentTiny['init'];
 
-	constructor(private httpClient: HttpClient, private currentUserService: CurrentUserService) {
-		this.language = this.currentUserService.getCurrentLanguage();
-	}
+	constructor(private editorService: EditorService) {}
 
 	ngOnChanges() {
-		this.config = {
-			base_url: '/tinymce',
-			suffix: '.min',
-			plugins: 'lists link image table code help wordcount code image pagebreak fullscreen directionality',
-			toolbar: !this.editorConfig?.removeButtons?.length
-				? this.toolbar
-				: this.removeButtonsFromToolbar({
-						toolbar: this.toolbar,
-						buttonsToRemove: this.editorConfig.removeButtons,
-				  }),
-			menubar: false,
-			branding: false,
-			valid_children: '+body[style]',
-			...(this.language === LANGUAGE.AR && { language: 'ar' }),
-			elementpath: false,
-			init_instance_callback: this.onReady,
-			images_upload_handler: blobInfo => {
-				const file = new File([blobInfo.blob()], blobInfo.filename());
-				return new Promise((resolve, reject) => {
-					const form = new FormData();
-					form.append('file', file);
-					form.append('persist', String(true));
-					const api = apiPaths.files.upload;
-					const req = new HttpRequest('POST', api, form, { reportProgress: true });
-					const request = this.httpClient.request<{ file_key: string }>(req);
-					request.subscribe(
-						res => {
-							if (res?.type === HttpEventType.Response && res.body) {
-								resolve(
-									apiPaths.files.getFile.replace(
-										'{file_key}',
-										encodeURIComponent(res?.body?.file_key),
-									),
-								);
-							}
-						},
-						catchError(er => {
-							reject(er);
-							return of({ body: er });
-						}),
-					);
-				});
-			},
-		};
-	}
-
-	onReady(editor: EditorComponentTiny['editor']): void {
-		const parentElement = editor.getBody()?.parentElement;
-		editor.on('key', () => {
-			if (parentElement) {
-				this.lastScrollPosition = parentElement.scrollTop;
-			}
-		});
-		editor.on('change', () => {
-			if (this.lastScrollPosition && parentElement?.scrollTop) {
-				parentElement.scrollTop = this.lastScrollPosition;
-			}
-		});
+		this.config = this.editorService.getConfig({ editorConfig: this.editorConfig });
 	}
 
 	// emit change input event with the new content
@@ -103,13 +36,5 @@ export class EditorComponent implements OnChanges {
 			});
 		}
 		this.inputChange.next(value);
-	}
-
-	removeButtonsFromToolbar({ toolbar, buttonsToRemove }: { toolbar: string; buttonsToRemove: string }): string {
-		const toolbarButtons = toolbar.split(' ');
-		const buttonsToRemoveArray = buttonsToRemove.split(' ');
-		const updatedToolbar = toolbarButtons.filter(button => !buttonsToRemoveArray.includes(button));
-
-		return updatedToolbar.join(' ');
 	}
 }

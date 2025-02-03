@@ -1,0 +1,97 @@
+import { Injectable } from '@angular/core';
+import { LANGUAGE } from '@shared/constants/website-settings';
+import { apiPaths } from '@shared/api-paths';
+import { HttpClient, HttpEventType, HttpRequest } from '@angular/common/http';
+import { catchError } from 'rxjs/operators';
+import { of } from 'rxjs';
+import { EditorComponent as EditorComponentTiny } from '@tinymce/tinymce-angular/editor/editor.component';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { EditorConfig } from '@shared/models/editor.model';
+
+@Injectable({
+	providedIn: 'root',
+})
+export class EditorService {
+	toolbar =
+		'code   image  link  undo redo  formatselect  bold italic  pagebreak  fullscreen  alignleft aligncenter alignright alignjustify  bullist numlist outdent indent  removeformat  ltr rtl | fontfamily fontsize ';
+	language = LANGUAGE.EN;
+	lastScrollPosition = 0;
+
+	constructor(private httpClient: HttpClient, private currentUserService: CurrentUserService) {
+		this.language = this.currentUserService.getCurrentLanguage();
+	}
+
+	getConfig({ editorConfig }: { editorConfig?: EditorConfig }): EditorComponentTiny['init'] {
+		return {
+			base_url: '/tinymce',
+			suffix: '.min',
+			plugins: 'lists link image table code help wordcount code image pagebreak fullscreen directionality',
+			toolbar: this.getToolbar({ editorConfig }),
+			menubar: false,
+			branding: false,
+			valid_children: '+body[style]',
+			...(this.language === LANGUAGE.AR && { language: 'ar' }),
+			elementpath: false,
+			init_instance_callback: this.onReady,
+			images_upload_handler: blobInfo => this.getImagesUploadHandler({ blobInfo }),
+		};
+	}
+
+	private getImagesUploadHandler({
+		blobInfo,
+	}: {
+		blobInfo: { blob: () => Blob; filename: () => string };
+	}): Promise<string> {
+		const file = new File([blobInfo.blob()], blobInfo.filename());
+		return new Promise((resolve, reject) => {
+			const form = new FormData();
+			form.append('file', file);
+			form.append('persist', String(true));
+			const api = apiPaths.files.upload;
+			const req = new HttpRequest('POST', api, form, { reportProgress: true });
+			const request = this.httpClient.request<{ file_key: string }>(req);
+			request.subscribe(
+				res => {
+					if (res?.type === HttpEventType.Response && res.body) {
+						resolve(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(res?.body?.file_key)));
+					}
+				},
+				catchError(er => {
+					reject(er);
+					return of({ body: er });
+				}),
+			);
+		});
+	}
+
+	private getToolbar({ editorConfig }: { editorConfig?: EditorConfig }) {
+		return !editorConfig?.excludedButtons?.length
+			? this.toolbar
+			: this.removeButtonsFromToolbar({
+					toolbar: this.toolbar,
+					excludedButtons: editorConfig.excludedButtons,
+			  });
+	}
+
+	removeButtonsFromToolbar({ toolbar, excludedButtons }: { toolbar: string; excludedButtons: string[] }): string {
+		const toolbarButtons = toolbar.split(' ');
+		const buttonsToRemoveArray = excludedButtons;
+		const updatedToolbar = toolbarButtons.filter(button => !buttonsToRemoveArray.includes(button));
+
+		return updatedToolbar.join(' ');
+	}
+
+	onReady(editor: EditorComponentTiny['editor']): void {
+		const parentElement = editor.getBody()?.parentElement;
+		editor.on('key', () => {
+			if (parentElement) {
+				this.lastScrollPosition = parentElement.scrollTop;
+			}
+		});
+		editor.on('change', () => {
+			if (this.lastScrollPosition && parentElement?.scrollTop) {
+				parentElement.scrollTop = this.lastScrollPosition;
+			}
+		});
+	}
+}

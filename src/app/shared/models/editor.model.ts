@@ -1,4 +1,4 @@
 export interface EditorConfig {
-	removeButtons?: string;
+	excludedButtons?: string[];
 	readOnly?: boolean;
 }
