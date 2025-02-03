@@ -399,7 +399,16 @@ export class StageChecklistItemFormComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	};
-	dynamicDocEmailsInput!: DynamicInput;
+	dynamicDocEmailsInput: DynamicInput = {
+		key: 'dynamic_doc_emails',
+		label: 'settings.stages_builder.dynamic_doc_emails',
+		placeholder: 'settings.stages_builder.dynamic_doc_emails_placeholder',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		config: {
+			addTag: this.usersService.validateEmail,
+			multiple: true,
+		},
+	};
 	isMultiLevelInchargeUsers: DynamicInput = {
 		key: 'is_multi_levels_incharge',
 		label: 'settings.stages_builder.multi_levels_incharge',
