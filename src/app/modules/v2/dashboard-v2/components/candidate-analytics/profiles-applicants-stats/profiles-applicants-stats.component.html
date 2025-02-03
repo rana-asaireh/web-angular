@@ -52,15 +52,15 @@
 							[showHeader]="false"
 							[withPadding]="true"
 							background="bg-primary-5"
-							*ngFor="let schema of applicantsBreakdownByJobApplicationsSchema"
+							*ngFor="let item of applicantsBreakdownByJobApplicationsSchema"
 						>
 							<ng-template #itemTemplate>
 								<div class="d-flex justify-content-between h-100 no-gutters">
 									<span class="fs-14">{{
-										'dashboard.no_of_applications' | translate: { noOfApplications: schema?.title }
+										'dashboard.no_of_applications' | translate: { noOfApplications: item?.title }
 									}}</span>
 									<span class="fs-14 font-weight-bold text-primary">{{
-										schema?.value | number: NUMBER_ROUND_1_DIGITS
+										item?.value | number: NUMBER_ROUND_1_DIGITS
 									}}</span>
 								</div>
 							</ng-template>
