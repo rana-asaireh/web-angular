@@ -652,7 +652,7 @@
 		</ng-template>
 		<ng-template #itemTemplate>
 			<hyr-editor
-				[editorConfig]="editorConfig"
+				[customConfigurations]="editorConfig"
 				[isDisabled]="isDisabled || (isPublish && !canEditOnPublish)"
 				[editorData]="(jobDescription && jobDescription.value) || ''"
 				(changed)="jobDescriptionChanged($event)"
@@ -677,7 +677,7 @@
 		</ng-template>
 		<ng-template #itemTemplate>
 			<hyr-editor
-				[editorConfig]="editorConfig"
+				[customConfigurations]="editorConfig"
 				[isDisabled]="isDisabled || (isPublish && !canEditOnPublish)"
 				[editorData]="(jobRequirements && jobRequirements.value) || ''"
 				(changed)="jobRequirementsChanged($event)"
