@@ -6,6 +6,7 @@ import { Component, Input } from '@angular/core';
 	styleUrls: ['./info-with-icon.component.scss'],
 })
 export class InfoWithIconComponent {
+	//TODO:: Add support for this component on integration
 	@Input() info?: {
 		count: number;
 		description: string;
