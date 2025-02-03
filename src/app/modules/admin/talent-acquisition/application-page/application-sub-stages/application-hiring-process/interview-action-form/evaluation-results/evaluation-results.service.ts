@@ -44,7 +44,7 @@ export class EvaluationResultsService {
 		const { basic_details, extra_details } = job_post || {};
 		const { title: positionTitle } = basic_details || {};
 		const { job_post_number = '', basic_details: interviewBasicDetails, extra_details: interviewExtraDetails } =
-			interview?.job_post || {};
+			interview?.job_post || job_post || {};
 		const currentLang = this.currentUserService.getCurrentLanguage()?.toUpperCase();
 
 		const formValue: any = {
