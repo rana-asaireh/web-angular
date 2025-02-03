@@ -1,5 +1,5 @@
 <div class="d-flex flex-wrap flex-grow-all-children row-gap-2 no-gutters w-100">
-	<div class="col-12 col-lg-4 pr-lg-2">
+	<div class="col-12 col-lg-4 px-2">
 		<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="true" [withH100]="true">
 			<ng-template #itemTemplate>
 				<hyr-analytics-info-card
@@ -8,7 +8,7 @@
 						description: 'dashboard.total_no_of_candidates'
 					}"
 				></hyr-analytics-info-card>
-				<div class="d-flex flex-wrap mt-3 no-gutters row-gap-2 px-lg-2">
+				<div class="d-flex flex-wrap mt-3 no-gutters row-gap-2">
 					<ng-container *ngFor="let profileApplicantStatus of profilesApplicantsStats">
 						<hyr-info-with-icon
 							class="col-12 col-lg-6"
@@ -26,7 +26,7 @@
 		</hyr-primary-card-wrapper>
 	</div>
 
-	<div class="col-12 col-lg-4 px-lg-2">
+	<div class="col-12 col-lg-4 px-2">
 		<hyr-primary-card-wrapper [showHeader]="false" [withH100]="true">
 			<ng-template #itemTemplate>
 				<div class="d-flex flex-column align-items-center justify-content-center h-100 gap-1">
@@ -37,7 +37,7 @@
 			</ng-template>
 		</hyr-primary-card-wrapper>
 	</div>
-	<div class="col-12 col-lg-4 pl-lg-2">
+	<div class="col-12 col-lg-4 px-2">
 		<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="true" [withH100]="true">
 			<ng-template #itemTemplate>
 				<div class="d-flex justify-content-between h-100 no-gutters">
