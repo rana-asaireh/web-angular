@@ -109,6 +109,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 			resetOnDisable: true,
 		},
 	};
+	inchargeOfficersInputs: DynamicInput[] = [];
 	officerApprovers: DynamicInput = {
 		key: 'officer_approvers',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
@@ -446,7 +447,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 	multiInchargeAvailableInputs = [{ key: DYNAMIC_DOCUMENT, value: DYNAMIC_DOCUMENT }];
 	availableAdditionalInputOptions = this.additionalInputOptions;
 	selectedUsers: string[] = [];
-	officers: User[] = [];
+	officers: Option[] = [];
 	showCanApprove = false;
 	dropDownOptions: Option[] = [];
 	selectedInputType = '';
@@ -580,14 +581,17 @@ export class StageChecklistItemFormComponent implements OnInit {
 		});
 	}
 
-	loadOfficers(name: string = ''): void {
-		this.usersService.getUsersList({ role_key: FIXED_ROLES.officer.key, name }).subscribe((res: UsersList) => {
-			this.officers = res?.docs || [];
-			this.fillOfficersDropDownOptions().then(() => {
-				this.ref.detectChanges();
-				this.officersListUpdated();
+	loadOfficers(): void {
+		this.usersService
+			.getUsersList({ role_key: FIXED_ROLES.officer.key, limit: 1000 })
+			.subscribe((res: UsersList) => {
+				this.officers = this.usersService.mapUsersToOptions(res?.docs || []);
+				this.inchargeOfficers.options = this.officers;
+				this.fillOfficersDropDownOptions().then(() => {
+					this.ref.detectChanges();
+					this.officersListUpdated();
+				});
 			});
-		});
 	}
 
 	getAdminsFromList(list: User[]): string[] {
@@ -819,6 +823,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 		]);
 		this.form.addControl('levels', new FormArray([new FormGroup({})]));
 		this.form.addControl('inchargeLevels', new FormArray([new FormGroup({})]));
+		this.inchargeOfficersInputs.push({ ...this.inchargeOfficers });
 		this.initializeSalaryScaleLevels();
 		this.itemObject?.can_confirm.forEach((_, index) => {
 			if (index > 0) {
@@ -944,7 +949,6 @@ export class StageChecklistItemFormComponent implements OnInit {
 		});
 	}
 
-
 	validateTwoWayUpload(formValue: any): void {
 		if (formValue[this.uploadFromRecruiter.key] && formValue[this.uploadFromAgency.key]) {
 			// Recruiter And Agency
@@ -991,6 +995,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 
 	inChargeCheckBoxUpdated(): void {
 		this.validateForm();
+		this.enableDisableInchargeLevels();
 	}
 
 	validateForm(): void {
@@ -1111,6 +1116,28 @@ export class StageChecklistItemFormComponent implements OnInit {
 		this.showCanApprove = formValue[this.documentUpload.key] || dynamicDocument;
 
 		this.changeDynamicDocumentValidation({ isDynamicDocumentRequired: dynamicDocument });
+	}
+
+	enableDisableInchargeLevels(): void {
+		this.inchargeLevels.controls?.forEach((inchargeLevelFormGroup, index: number) => {
+			const prevIncharge = this.inchargeLevelGroup(index - 1);
+			const prevInchargeValue = prevIncharge?.value;
+			const nextIncharge = this.inchargeLevelGroup(index + 1);
+			const nextInchargeValue = nextIncharge?.value;
+
+			[
+				this.uploadFromRecruiter,
+				this.uploadFromHiringManager,
+				this.uploadFromCandidate,
+				this.uploadFromAgency,
+			].forEach(({ key }) => {
+				if (prevInchargeValue?.[key] || nextInchargeValue?.[key]) {
+					inchargeLevelFormGroup.get(key)?.disable();
+				} else {
+					inchargeLevelFormGroup.get(key)?.enable();
+				}
+			});
+		});
 	}
 
 	enableDisableOfficersDropdown(): void {
@@ -1684,6 +1711,16 @@ export class StageChecklistItemFormComponent implements OnInit {
 	}
 
 	officersListUpdated(): void {
+		const inchargeLevelsValue = this.inchargeLevels.value;
+		this.inchargeOfficersInputs.forEach((input: DynamicInput, index: number) => {
+			const prevOfficers = inchargeLevelsValue[index - 1]?.[input.key] || [];
+			const nextOfficers = inchargeLevelsValue[index + 1]?.[input.key] || [];
+			this.inchargeOfficersInputs[index] = {
+				...input,
+				options: this.officers.filter(({ _id }) => !prevOfficers.includes(_id) && !nextOfficers.includes(_id)),
+			};
+		});
+
 		this.selectedUsers = [];
 		const twoWayUpload = this.form?.getRawValue()[this.twoWayUpload.key];
 		const inchargeOfficers = this?.form?.value?.incharge_officers || [];
@@ -1704,17 +1741,9 @@ export class StageChecklistItemFormComponent implements OnInit {
 
 	fillOfficersDropDownOptions(): Promise<void> {
 		return new Promise(resolve => {
-			this.dropDownOptions = this.officers
-				.map((officer, index) => {
-					return {
-						id: index,
-						_id: officer._id,
-						option: officer?.full_name || officer.first_name,
-					};
-				})
-				.filter((option, position, arr) => {
-					return arr.map(theOption => theOption?._id).indexOf(option?._id) === position;
-				});
+			this.dropDownOptions = this.officers.filter((option, position, arr) => {
+				return arr.map(theOption => theOption?._id).indexOf(option?._id) === position;
+			});
 			this.inchargeOfficers.options = this.dropDownOptions;
 			this.officerApprovers = {
 				...this.officerApprovers,
@@ -1795,19 +1824,26 @@ export class StageChecklistItemFormComponent implements OnInit {
 
 	resetInchargeLevelsToLevelOne(): void {
 		while (this.inchargeLevels.length > 1) {
+			this.inchargeOfficersInputs.splice(this.inchargeLevels.length - 1, 1);
 			this.inchargeLevels.removeAt(this.levels.length - 1);
 		}
 		this.inchargeLevelsCounter.value = 1;
 	}
 
 	addInchargeLevel(): void {
+		this.inchargeOfficersInputs.push({ ...this.inchargeOfficers });
 		this.inchargeLevels.push(new FormGroup({}));
 		this.form?.controls.inchargeLevelsCounter.patchValue(this.inchargeLevels.length);
+		this.ref.detectChanges();
+		this.enableDisableInchargeLevels();
 	}
 
 	removeLastInchargeLevel(): void {
+		this.inchargeOfficersInputs.splice(this.inchargeLevels.length - 1, 1);
 		this.inchargeLevels.removeAt(this.inchargeLevels.length - 1);
 		this.form?.controls.inchargeLevelsCounter.patchValue(this.inchargeLevels.length);
+		this.ref.detectChanges();
+		this.enableDisableInchargeLevels();
 	}
 
 	enableDisableCanApprovers({ key, dependingOnKey }: { key: string; dependingOnKey: string }): void {
