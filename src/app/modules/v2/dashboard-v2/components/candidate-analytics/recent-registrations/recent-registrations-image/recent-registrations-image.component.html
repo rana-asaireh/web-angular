@@ -1,0 +1,13 @@
+<img
+	*ngIf="user?._source?.profileImage"
+	[src]="user?._source?.profileImage"
+	[alt]="user?._source?.full_name"
+	class="profile-image rounded-circle"
+/>
+<div *ngIf="!user?._source?.profileImage" class="d-flex">
+	<div
+		class="d-flex justify-content-center align-items-center text-primary rounded-lg profile-image rounded-circle bg-primary-100"
+	>
+		<i [ngClass]="['ri-user-2-fill']" [class.font-weight-bolder]="true" class="fs-40"></i>
+	</div>
+</div>

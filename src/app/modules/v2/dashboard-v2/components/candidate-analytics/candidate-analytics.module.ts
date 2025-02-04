@@ -20,6 +20,7 @@ import { DonutChartComponent } from '../shared-analytics/donut-chart/donut-chart
 import { JobSeekersRegistrationAnalysisComponent } from './job-seekers-registration-analysis/job-seekers-registration-analysis.component';
 import { JobSeekerRegistrationAnalysisBarWrapperComponent } from './job-seeker-registration-analysis-bar-wrapper/job-seeker-registration-analysis-bar-wrapper.component';
 import { GradientGenderBarComponent } from './gradient-gender-bar/gradient-gender-bar.component';
+import { RecentRegistrationsImageComponent } from './recent-registrations/recent-registrations-image/recent-registrations-image.component';
 
 @NgModule({
 	declarations: [
@@ -38,6 +39,7 @@ import { GradientGenderBarComponent } from './gradient-gender-bar/gradient-gende
 		JobSeekersRegistrationAnalysisComponent,
 		JobSeekerRegistrationAnalysisBarWrapperComponent,
 		GradientGenderBarComponent,
+		RecentRegistrationsImageComponent,
 	],
 	imports: [
 		CommonModule,

@@ -19,7 +19,7 @@
 			class="item d-flex align-items-center px-1"
 			*ngIf="data.doc_count"
 			[style]="{ width: getWidth(data.doc_count) + '%' }"
-			[ngClass]="background[data.key]()"
+			[ngClass]="background[data.key]?.()"
 		></div>
 	</ng-container>
 </div>

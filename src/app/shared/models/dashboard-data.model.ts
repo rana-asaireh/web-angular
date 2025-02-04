@@ -1,5 +1,5 @@
 import { ApprovedByJobSeeker, Applicant } from './applicant';
-import { AggregationBucket, Aggregations, ValueBucket } from './elastic.model';
+import { AggregationBucket, Aggregations, Hits, ValueBucket } from './elastic.model';
 import { PaginatedResponse } from './paginated.model';
 import { Translation } from './translations.model';
 import { ApproversData } from '@shared/models/hiring-offer.model';
@@ -327,14 +327,16 @@ export interface InfoWithIconCardData {
 	isLargeContainer?: boolean;
 }
 
+export interface JobSeekerRegistrationSources {
+	agency: number;
+	job_portal: number;
+	other: number;
+	social_media: number;
+}
+
 export interface CandidateAnalyticsJobApplicationDataResponse {
 	gender: GenderResponse;
-	job_seeker_registration_sources: {
-		agency: number;
-		job_portal: number;
-		other: number;
-		social_media: number;
-	};
+	job_seeker_registration_sources: JobSeekerRegistrationSources;
 	total_applicants: number;
 	total_applications: number;
 }
@@ -369,12 +371,7 @@ export interface GradientBarComponentDataType {
 
 export interface JobApplicationData {
 	gender: GenderResponse;
-	job_seeker_registration_sources: {
-		agency: number;
-		job_portal: number;
-		other: number;
-		social_media: number;
-	};
+	job_seeker_registration_sources: JobSeekerRegistrationSources;
 	total_applicants: number;
 	total_applications: number;
 }
@@ -388,4 +385,8 @@ export interface CandidateAnalyticsJobSeekerAnalysisPerMonth {
 export interface CandidateAnalyticsJobSeekerAnalysis {
 	job_seekers_analysis_per_month: CandidateAnalyticsJobSeekerAnalysisPerMonth[];
 	years_dropdown: string[];
+}
+
+export interface JobSeekerRecentRegistrationResponse {
+	hits: Hits;
 }

@@ -9,14 +9,24 @@ import {
 	CandidateAnalyticsJobseekerDataResponse,
 	GradientBarComponentDataType,
 	InfoWithIconCardData,
+	JobSeekerRecentRegistrationResponse,
 	JobSeekerRegistrationAnalysisType,
 } from '@shared/models/dashboard-data.model';
 import { GenderResponse } from '@shared/models/analytics-model';
 import { Observable } from 'rxjs';
+import { ChartDataset } from 'chart.js';
+import { ThemeService } from '../../../../admin/settings/theme/theme.service';
+import { isNotNullable } from '@shared/utilities/object';
+import { NgbDate } from '@ng-bootstrap/ng-bootstrap';
+import { yearMonthDay } from '@shared/utilities/dates';
 
 @Injectable({ providedIn: 'root' })
 export class CandidateAnalyticsService {
-	constructor(private http: HttpClient) {}
+	primaryColor;
+	constructor(private http: HttpClient, private themeService: ThemeService) {
+		const { primary_color } = this.themeService.getSystemColors();
+		this.primaryColor = primary_color;
+	}
 
 	getApplicantsBreakdownByJobApplications(): Observable<CandidateAnalyticsJobseekerDataResponse> {
 		return this.http.get<CandidateAnalyticsJobseekerDataResponse>(
@@ -49,6 +59,35 @@ export class CandidateAnalyticsService {
 			},
 		);
 	}
+
+	getJobseekerRecentRegistrations({
+		params,
+	}: {
+		params?: { [key: string]: string | NgbDate };
+	}): Observable<JobSeekerRecentRegistrationResponse> {
+		let httpParams = new HttpParams();
+		httpParams = this.appendParamsToHttpClient(params ?? {}, httpParams);
+		return this.http.get<JobSeekerRecentRegistrationResponse>(
+			apiPaths.dashboard.candidateAnalytics.jobSeekerRecentRegistrations,
+			{ params: httpParams },
+		);
+	}
+
+	appendParamsToHttpClient(params: { [p: string]: string | NgbDate }, httpParams: HttpParams) {
+		if (params) {
+			Object.entries(params).forEach(([key, value]) => {
+				if (isNotNullable(value)) {
+					if (typeof value === 'string') {
+						httpParams = httpParams.append(key, value);
+					} else {
+						httpParams = httpParams.append(key, yearMonthDay(value));
+					}
+				}
+			});
+		}
+		return httpParams;
+	}
+
 	getApplicantsBreakdownByJobApplicationsSchema({
 		one_to_five_applications,
 		six_to_ten_applications,
@@ -519,5 +558,19 @@ export class CandidateAnalyticsService {
 				}),
 			},
 		};
+	}
+
+	formatDonutChartData({ data }: { data: number[] }): ChartDataset<'doughnut'>[] {
+		return [
+			{
+				data,
+				backgroundColor: [
+					`${this.primaryColor}20`,
+					`${this.primaryColor}30`,
+					`${this.primaryColor}40`,
+					`${this.primaryColor}50`,
+				],
+			},
+		];
 	}
 }

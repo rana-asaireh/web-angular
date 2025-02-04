@@ -1,38 +1,69 @@
-<hyr-primary-card-wrapper [withPadding]="false" [scrollable]="true">
+<hyr-primary-card-wrapper [withPadding]="false" [withH100]="true">
 	<ng-template #headerTemplate>
 		<div class="d-flex flex-wrap justify-content-between align-items-center w-100 gap-1">
 			<span class="font-weight-bold heading-color">
 				{{ 'dashboard.recent_registrations' | translate }}
 			</span>
-			<div class="d-flex no-gutters gap-1 ml-xxl-auto justify-content-end flex-wrap w-100">
-				<hyr-dynamic-input-painter class="col-12 col-sm-3" [inputData]="from" [formGroup]="formGroup" size="md">
+			<div class="d-flex no-gutters gap-1 ml-xxl-auto justify-content-end flex-wrap flex-grow-all-children w-100">
+				<hyr-dynamic-input-painter
+					class="col-12 col-sm-3"
+					[inputData]="from"
+					[formGroup]="formGroup"
+					size="md"
+					(dateChanged)="
+						handleFilterChanged({
+							event: $event.event,
+							additionalFunction: updateToDateMaxDateValidation.bind(this)
+						})
+					"
+				>
 				</hyr-dynamic-input-painter>
-				<hyr-dynamic-input-painter class="col-12 col-sm-3" [inputData]="to" [formGroup]="formGroup" size="md">
+				<hyr-dynamic-input-painter
+					class="col-12 col-sm-3"
+					[inputData]="to"
+					[formGroup]="formGroup"
+					size="md"
+					(dateChanged)="
+						handleFilterChanged({
+							event: $event.event,
+							additionalFunction: updateFromDateMaxDateValidation.bind(this)
+						})
+					"
+				>
 				</hyr-dynamic-input-painter>
 				<hyr-dynamic-input-painter
 					class="col-12 col-sm-3"
 					[inputData]="education"
 					[formGroup]="formGroup"
+					(dropDownChanged)="handleFilterChanged({ event: $event.event })"
 					size="md"
 				>
 				</hyr-dynamic-input-painter>
-				<hyr-dashboard-export size="btn-md" label="dashboard.export"></hyr-dashboard-export>
+				<hyr-dashboard-export
+					size="btn-md"
+					label="dashboard.export"
+					[path]="apiPaths.dashboard.candidateAnalytics.exportJobSeekerRecentRegistrations"
+					[params]="getExportParams()"
+				></hyr-dashboard-export>
 			</div>
 		</div>
 	</ng-template>
 	<ng-template #itemTemplate>
-		<div class="d-flex border-bottom py-3 px-2 gap-1 no-gutters flex-grow-all-children sticky-top bg-white">
+		<div class="d-flex border-bottom py-3 px-2 gap-1 no-gutters flex-grow-all-children bg-white">
 			<hyr-dynamic-input-painter
 				class="col-12 col-sm-4"
 				[inputData]="nationality"
 				[formGroup]="formGroup"
+				(dropDownChanged)="handleFilterChanged({ event: $event.event })"
 				size="md"
 			></hyr-dynamic-input-painter>
 			<hyr-dynamic-input-painter
 				class="col-12 col-sm-3"
 				[inputData]="country"
 				[formGroup]="formGroup"
-				(dropDownChanged)="assignSelectedCountry($event)"
+				(dropDownChanged)="
+					handleFilterChanged({ event: $event.event, additionalFunction: assignSelectedCountry.bind(this) })
+				"
 				size="md"
 			></hyr-dynamic-input-painter>
 			<hyr-dynamic-input-painter
@@ -41,18 +72,31 @@
 				[formGroup]="formGroup"
 				[renderCountryWithCity]="false"
 				[selectedCountry]="selectedCountry"
+				(dropDownChanged)="handleFilterChanged({ event: $event.event })"
 				size="md"
 			></hyr-dynamic-input-painter>
 		</div>
-		<div class="d-flex flex-wrap row-gap-2 no-gutters pt-3 flex-grow-all-children recent-registrations-container">
-			<div class="d-flex col-12 col-md-6 col-xxxl-4 px-3 pb-3 border-bottom" *ngFor="let user of users">
-				<img [src]="user.profileImage" [alt]="user.name" class="profile-image rounded-circle" />
-				<div class="d-flex flex-column ml-2">
-					<span class="heading-color font-weight-bold">{{ user.name }}</span>
-					<span class="text-color">{{ user.jobTitle }}</span>
-					<span class="text-color">{{ user.country }}</span>
+		<hyr-scrollable-container-wrapper
+			(scrolledToEnd)="loadNextPageOnScrollEnd()"
+			[hasNextPage]="checkIfHasNextPage()"
+		>
+			<ng-template #itemTemplate>
+				<div
+					class="d-flex flex-wrap row-gap-2 no-gutters pt-3 flex-grow-all-children recent-registrations-container"
+				>
+					<div class="d-flex col-12 col-md-6 col-xxxl-4 px-3 pb-3 border-bottom" *ngFor="let user of users">
+						<hyr-recent-registrations-image [user]="user"></hyr-recent-registrations-image>
+						<div class="d-flex flex-column ml-2">
+							<span class="heading-color font-weight-bold">{{ user?._source?.full_name }}</span>
+							<span class="text-color">{{ user?._source?.job_title }}</span>
+							<span
+								class="text-color"
+								>{{ user?._source?.current_country_of_residence?.translations?.[currentLang]?.job_seeker }}</span
+							>
+						</div>
+					</div>
 				</div>
-			</div>
-		</div>
+			</ng-template>
+		</hyr-scrollable-container-wrapper>
 	</ng-template>
 </hyr-primary-card-wrapper>

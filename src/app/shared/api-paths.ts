@@ -923,6 +923,9 @@ export const apiPaths = {
 			jobseekerAnalysis: `${environment.apiPath}/dashboard/job-seeker-analysis`,
 			exportJobseekerAnalysis: `${environment.apiPath}/dashboard/export-job-seeker-analysis`,
 			jobApplicationByJobSeekerData: `${environment.apiPath}/dashboard/job-application-per-job-seeker`,
+			exportJobSeekerRecentRegistrations: `${environment.apiPath}/dashboard/export-recent-registrations`,
+			jobSeekerRecentRegistrations: `${environment.apiPath}/dashboard/job-seeker-recent-registrations`,
+			exportJobSeekerRegistrationsResources: `${environment.apiPath}/dashboard/export-jobseeker-registrations-sources`,
 		},
 	},
 	languages: {
