@@ -308,6 +308,8 @@
         "job_seekers_registration_sources_by_gender": "Jobseekers Registration Sources By Gender",
         "days_ago": "Days Ago",
         "job_seekers": "Job seekers",
-        "job_seekers_registration_analysis": "Job Seekers Registration Analysis"
+        "job_seekers_registration_analysis": "Job Seekers Registration Analysis",
+        "application": "Application",
+        "education": "Education"
     }
 }
