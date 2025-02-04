@@ -198,14 +198,17 @@ export class StagesBuilderService {
 		if (cc_stakeholders === false) {
 			return { cc_stakeholders_roles: [], cc_stakeholders_emails: [] };
 		}
+		const cc_stakeholders_emails: string[] = [];
+		const cc_stakeholders_roles: string[] = [];
 		const stakeholderRolesKeys = Object.values(STAKEHOLDERS_USERS_TYPES);
-		const stakeholdersWithRoles =
-			cc_stakeholders_dropdown?.filter(stakeholder => stakeholderRolesKeys.includes(stakeholder)) || [];
-		const stakeHoldersWithEmails =
-			cc_stakeholders_dropdown?.filter(stakeholder => !stakeholdersWithRoles.includes(stakeholder)) || [];
+		cc_stakeholders_dropdown?.forEach(stakeholder => {
+			stakeholderRolesKeys.includes(stakeholder)
+				? cc_stakeholders_roles.push(stakeholder)
+				: cc_stakeholders_emails.push(stakeholder);
+		});
 		return {
-			cc_stakeholders_emails: stakeHoldersWithEmails || [],
-			cc_stakeholders_roles: stakeholdersWithRoles || [],
+			cc_stakeholders_emails,
+			cc_stakeholders_roles,
 		};
 	}
 
