@@ -59,9 +59,12 @@ export class FileUploadAdapter extends FilePickerAdapter {
 
 	sendRequest(form: FormData, action?: string): Observable<any> {
 		let api = apiPaths.files.upload;
+		const queryParams = new URLSearchParams();
+		queryParams.append('public', 'false');
 		if (action) {
-			api += `?action=${action}`;
+			queryParams.append('action', action);
 		}
+		api += `?${queryParams.toString()}`;
 		const req = new HttpRequest('POST', api, form, { reportProgress: true });
 		return this.http.request(req).pipe(
 			map((res: any): any => {
