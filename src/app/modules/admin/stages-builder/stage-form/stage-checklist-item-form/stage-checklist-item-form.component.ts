@@ -944,7 +944,6 @@ export class StageChecklistItemFormComponent implements OnInit {
 		});
 	}
 
-
 	validateTwoWayUpload(formValue: any): void {
 		if (formValue[this.uploadFromRecruiter.key] && formValue[this.uploadFromAgency.key]) {
 			// Recruiter And Agency
