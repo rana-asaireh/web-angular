@@ -2,7 +2,7 @@ import { Component, Input, OnChanges } from '@angular/core';
 import { CandidateAnalyticsService } from '@v2/dashboard-v2/components/candidate-analytics/candidate-analytics.service';
 import {
 	JobApplicationData,
-	JobseekerData,
+	CandidateAnalyticsJobseekerDataResponse,
 	JobSeekerRegistrationAnalysisType,
 } from '@shared/models/dashboard-data.model';
 
@@ -12,7 +12,7 @@ import {
 	styleUrls: ['./job-seeker-registration-analysis-bar-wrapper.component.scss'],
 })
 export class JobSeekerRegistrationAnalysisBarWrapperComponent implements OnChanges {
-	@Input() jobseekerData?: JobseekerData;
+	@Input() jobseekerData?: CandidateAnalyticsJobseekerDataResponse;
 	@Input() jobApplicationData?: JobApplicationData;
 
 	jobSeekersStats?: JobSeekerRegistrationAnalysisType[];

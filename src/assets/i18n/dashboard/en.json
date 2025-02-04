@@ -288,7 +288,7 @@
         "incomplete_profiles": "Incomplete Profile",
         "inactive_profiles": "Inactive Profile",
         "no_of_internal_databas_profiles": "No. of Internal Database Profile",
-        "total_no_of_applicants": "Total No. of applicants",
+        "total_no_of_applicants": "Total No. of Applicants",
         "min_salary": "Min Salary",
         "max_salary": "Max Salary",
         "avg_salary": "Avg Salary",
@@ -310,6 +310,7 @@
         "job_seekers": "Job seekers",
         "job_seekers_registration_analysis": "Job Seekers Registration Analysis",
         "application": "Application",
-        "education": "Education"
+        "education": "Education",
+        "no_of_applications": "{{noOfApplications}} Applications"
     }
 }

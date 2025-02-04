@@ -2,13 +2,14 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { apiPaths } from '@shared/api-paths';
 import {
+	CandidateAnalyticsJobApplicationByJobseekerResponse,
+	CandidateAnalyticsJobApplicationDataResponse,
 	CandidateAnalyticsJobSeekerAnalysis,
-	GradientBarComponentDataType,
-	JobApplicationData,
 	CandidateAnalyticsJobSeekerAnalysisPerMonth,
-	JobseekerData,
+	CandidateAnalyticsJobseekerDataResponse,
+	GradientBarComponentDataType,
+	InfoWithIconCardData,
 	JobSeekerRegistrationAnalysisType,
-	ProfileApplicantsStats,
 } from '@shared/models/dashboard-data.model';
 import { GenderResponse } from '@shared/models/analytics-model';
 import { Observable } from 'rxjs';
@@ -17,47 +18,91 @@ import { Observable } from 'rxjs';
 export class CandidateAnalyticsService {
 	constructor(private http: HttpClient) {}
 
+	getApplicantsBreakdownByJobApplications(): Observable<CandidateAnalyticsJobseekerDataResponse> {
+		return this.http.get<CandidateAnalyticsJobseekerDataResponse>(
+			apiPaths.dashboard.candidateAnalytics.jobseekerData,
+		);
+	}
+
+	getJobseekerApplicationData(): Observable<CandidateAnalyticsJobApplicationDataResponse> {
+		return this.http.get<CandidateAnalyticsJobApplicationDataResponse>(
+			apiPaths.dashboard.candidateAnalytics.jobseekerApplicationData,
+		);
+	}
+
+	getJobApplicationByJobSeekerData(): Observable<CandidateAnalyticsJobApplicationByJobseekerResponse[]> {
+		return this.http.get<CandidateAnalyticsJobApplicationByJobseekerResponse[]>(
+			apiPaths.dashboard.candidateAnalytics.jobApplicationByJobSeekerData,
+		);
+	}
 	getJobseekerData() {
-		return this.http.get<JobseekerData>(apiPaths.dashboard.jobseekerData);
+		return this.http.get<CandidateAnalyticsJobseekerDataResponse>(
+			apiPaths.dashboard.candidateAnalytics.jobseekerData,
+		);
 	}
-	getJobseekerApplicationData() {
-		return this.http.get<JobApplicationData>(apiPaths.dashboard.jobseekerApplicationData);
-	}
+
 	getJobseekerAnalysis({ year }: { year?: string }): Observable<CandidateAnalyticsJobSeekerAnalysis> {
-		return this.http.get<CandidateAnalyticsJobSeekerAnalysis>(apiPaths.dashboard.jobseekerAnalysis, {
-			params: new HttpParams().append('year', year ?? ''),
-		});
+		return this.http.get<CandidateAnalyticsJobSeekerAnalysis>(
+			apiPaths.dashboard.candidateAnalytics.jobseekerAnalysis,
+			{
+				params: new HttpParams().append('year', year ?? ''),
+			},
+		);
 	}
 	getApplicantsBreakdownByJobApplicationsSchema({
-		data,
+		one_to_five_applications,
+		six_to_ten_applications,
+		more_than_ten_applications,
 	}: {
-		data: { one_to_five_applications: number; six_to_ten_applications: number; more_than_ten_applications: number };
-	}) {
+		one_to_five_applications: number;
+		six_to_ten_applications: number;
+		more_than_ten_applications: number;
+	}): {
+		title: string;
+		value: number;
+	}[] {
 		return [
-			{ title: '1-5', value: data?.one_to_five_applications },
-			{ title: '6-9', value: data?.six_to_ten_applications },
-			{ title: '+10', value: data?.more_than_ten_applications },
+			{
+				title: '1-5',
+				value: one_to_five_applications,
+			},
+			{
+				title: '6-10',
+				value: six_to_ten_applications,
+			},
+			{
+				title: '10+',
+				value: more_than_ten_applications,
+			},
 		];
 	}
-	getProfilesApplicantsStats({ data }: { data: JobseekerData }): ProfileApplicantsStats[] {
+
+	getProfilesApplicantsStats({
+		completed_profile,
+		incomplete_profile,
+		inactive_profile,
+	}: Omit<
+		CandidateAnalyticsJobseekerDataResponse,
+		'total_candidate' | 'job_seeker_analysis'
+	>): InfoWithIconCardData[] {
 		return [
 			{
 				description: 'dashboard.completed_profiles',
-				total: data.completed_profile,
+				count: completed_profile,
 				icon: 'ri-user-follow-fill text-success',
 				backgroundClass: 'bg-success-100',
 				textColor: 'text-success',
 			},
 			{
 				description: 'dashboard.incomplete_profiles',
-				total: data.incomplete_profile,
+				count: incomplete_profile,
 				icon: 'ri-user-unfollow-fill',
 				backgroundClass: 'bg-danger-100',
 				textColor: 'text-danger',
 			},
 			{
 				description: 'dashboard.inactive_profiles',
-				total: data.inactive_profile,
+				count: inactive_profile,
 				icon: 'ri-user-forbid-fill',
 				backgroundClass: 'bg-purple-100 opacity-30',
 				textColor: 'text-purple',
@@ -437,7 +482,11 @@ export class CandidateAnalyticsService {
 		};
 	}
 
-	getJobSeekerRegistrationAnalysis({ data }: { data: JobseekerData }): JobSeekerRegistrationAnalysisType[] {
+	getJobSeekerRegistrationAnalysis({
+		data,
+	}: {
+		data: CandidateAnalyticsJobseekerDataResponse;
+	}): JobSeekerRegistrationAnalysisType[] {
 		return [
 			{ name: 'dashboard.by_country', path: data.job_seeker_analysis.by_country },
 			{ name: 'dashboard.by_city', path: data.job_seeker_analysis.by_city },

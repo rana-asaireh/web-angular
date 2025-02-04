@@ -1,5 +1,5 @@
 import { Component, Input } from '@angular/core';
-import { JobApplicationData, JobseekerData } from '@shared/models/dashboard-data.model';
+import { JobApplicationData, CandidateAnalyticsJobseekerDataResponse } from '@shared/models/dashboard-data.model';
 
 @Component({
 	selector: 'hyr-job-seekers-registration-analysis',
@@ -7,6 +7,6 @@ import { JobApplicationData, JobseekerData } from '@shared/models/dashboard-data
 	styleUrls: ['./job-seekers-registration-analysis.component.scss'],
 })
 export class JobSeekersRegistrationAnalysisComponent {
-	@Input() jobseekerData?: JobseekerData;
+	@Input() jobseekerData?: CandidateAnalyticsJobseekerDataResponse;
 	@Input() jobApplicationData?: JobApplicationData;
 }

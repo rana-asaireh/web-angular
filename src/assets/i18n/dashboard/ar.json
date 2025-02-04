@@ -310,9 +310,7 @@
         "job_seekers": "الباحثين عن العمل",
         "job_seekers_registration_analysis": "تحليل تسجيل الباحثين عن عمل",
         "application": "الطلبات",
-        "education": "مجال الدراسة"
-
-
-
+        "education": "مجال الدراسة",
+        "no_of_applications": "{{noOfApplications}} طلبات"
     }
 }

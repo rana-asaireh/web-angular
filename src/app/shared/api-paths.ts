@@ -917,10 +917,13 @@ export const apiPaths = {
 		},
 		jobstitles: `${environment.apiPath}/dashboard/jobs-titles`,
 		getJobsSources: `${environment.apiPath}/dashboard/jobs-sources`,
-		jobseekerData: `${environment.apiPath}/dashboard/job-seeker-data`,
-		jobseekerApplicationData: `${environment.apiPath}/dashboard/job-seeker-application-data`,
-		jobseekerAnalysis: `${environment.apiPath}/dashboard/job-seeker-analysis`,
-		exportJobseekerAnalysis: `${environment.apiPath}/dashboard/export-job-seeker-analysis`,
+		candidateAnalytics: {
+			jobseekerData: `${environment.apiPath}/dashboard/job-seeker-data`,
+			jobseekerApplicationData: `${environment.apiPath}/dashboard/job-seeker-application-data`,
+			jobseekerAnalysis: `${environment.apiPath}/dashboard/job-seeker-analysis`,
+			exportJobseekerAnalysis: `${environment.apiPath}/dashboard/export-job-seeker-analysis`,
+			jobApplicationByJobSeekerData: `${environment.apiPath}/dashboard/job-application-per-job-seeker`,
+		},
 	},
 	languages: {
 		getAvailableLanguages: `${environment.apiPath}/dictionary-languages`,
