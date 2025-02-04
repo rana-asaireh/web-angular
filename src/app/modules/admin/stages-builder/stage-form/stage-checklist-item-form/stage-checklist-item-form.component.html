@@ -177,12 +177,11 @@
 						></hyr-dynamic-input-painter>
 						<hyr-dynamic-input-painter
 							class="officer-list w-100"
-							[inputData]="inchargeOfficers"
+							[inputData]="inchargeOfficersInputs[index]"
 							[formGroup]="inchargeLevelGroup(index)"
-							(dropdownChanged)="officersListUpdated()"
-							(dropDownSearch)="loadOfficers($event.data.term)"
+							(dropDownChanged)="officersListUpdated()"
 							[disabled]="!form.value?.inchargeLevels?.[index].uploadFromOfficer"
-							*ngIf="selectedInputType !== BAYANATI_GRADE"
+							*ngIf="inchargeOfficersInputs[index] && selectedInputType !== BAYANATI_GRADE"
 						></hyr-dynamic-input-painter>
 					</div>
 					<div class="d-flex row" *ngIf="form.value.document && form.value.two_way_upload">
@@ -196,8 +195,7 @@
 							class="col-12 col-lg-4 mt-2"
 							[inputData]="inchargeOfficers"
 							[formGroup]="form"
-							(dropdownChanged)="officersListUpdated()"
-							(dropDownSearch)="loadOfficers($event.data.term)"
+							(dropDownChanged)="officersListUpdated()"
 							*ngIf="form.value.level1_incharge?.includes(IN_CHARGE.OFFICER)"
 						></hyr-dynamic-input-painter>
 					</div>
@@ -212,8 +210,7 @@
 							class="col-12 col-lg-4 mt-2"
 							[inputData]="inchargeOfficers"
 							[formGroup]="form"
-							(dropdownChanged)="officersListUpdated()"
-							(dropDownSearch)="loadOfficers($event.data.term)"
+							(dropDownChanged)="officersListUpdated()"
 							*ngIf="form.value.level2_incharge?.includes(IN_CHARGE.OFFICER)"
 						></hyr-dynamic-input-painter>
 					</div>
@@ -439,8 +436,7 @@
 							<hyr-dynamic-input-painter
 								[inputData]="officerApprovers"
 								[formGroup]="levelGroup(index)"
-								(dropdownChanged)="officersListUpdated()"
-								(dropDownSearch)="loadOfficers($event.data.term)"
+								(dropDownChanged)="officersListUpdated()"
 								[disabled]="!form.value?.levels?.[index]?.officerCanConfirm"
 							></hyr-dynamic-input-painter>
 						</div>
