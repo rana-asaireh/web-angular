@@ -8,15 +8,21 @@
 				<hyr-dynamic-input-painter
 					[formGroup]="formGroup"
 					[inputData]="jobSeekerByYearInput"
+					(dropDownChanged)="yearDropdownChanged($event)"
 					size="sm"
 				></hyr-dynamic-input-painter>
 			</div>
-			<hyr-dashboard-export size="btn-md" label="dashboard.export"></hyr-dashboard-export>
+			<hyr-dashboard-export
+				size="btn-md"
+				label="dashboard.export"
+				[path]="apiPaths.dashboard.exportJobseekerAnalysis"
+				[params]="formGroup.value"
+			></hyr-dashboard-export>
 		</div>
 	</ng-template>
 	<ng-template #itemTemplate>
 		<div class="w-100 h-100 d-flex flex-column justify-content-end">
-			<hyr-bar-chart [chartDataset]="barChartData"></hyr-bar-chart>
+			<hyr-bar-chart [chartDataset]="barchartData"></hyr-bar-chart>
 		</div>
 	</ng-template>
 </hyr-primary-card-wrapper>

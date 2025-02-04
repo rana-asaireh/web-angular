@@ -359,3 +359,14 @@ export interface JobApplicationData {
 	total_applicants: number;
 	total_applications: number;
 }
+
+export interface CandidateAnalyticsJobSeekerAnalysisPerMonth {
+	year: string;
+	month: string;
+	doc_count: number;
+}
+
+export interface CandidateAnalyticsJobSeekerAnalysis {
+	job_seekers_analysis_per_month: CandidateAnalyticsJobSeekerAnalysisPerMonth[];
+	years_dropdown: string[];
+}

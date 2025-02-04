@@ -27,7 +27,7 @@ export class BarChartComponent implements OnInit {
 		},
 		scales: {
 			x: {
-				display: false,
+				display: true,
 			},
 		},
 	};

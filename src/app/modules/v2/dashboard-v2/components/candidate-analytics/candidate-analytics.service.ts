@@ -1,50 +1,44 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { apiPaths } from '@shared/api-paths';
 import {
+	CandidateAnalyticsJobSeekerAnalysis,
 	GradientBarComponentDataType,
 	JobApplicationData,
+	CandidateAnalyticsJobSeekerAnalysisPerMonth,
 	JobseekerData,
 	JobSeekerRegistrationAnalysisType,
 	ProfileApplicantsStats,
 } from '@shared/models/dashboard-data.model';
 import { GenderResponse } from '@shared/models/analytics-model';
+import { Observable } from 'rxjs';
 
-@Injectable({
-	providedIn: 'root',
-})
+@Injectable({ providedIn: 'root' })
 export class CandidateAnalyticsService {
 	constructor(private http: HttpClient) {}
 
 	getJobseekerData() {
 		return this.http.get<JobseekerData>(apiPaths.dashboard.jobseekerData);
 	}
-
 	getJobseekerApplicationData() {
 		return this.http.get<JobApplicationData>(apiPaths.dashboard.jobseekerApplicationData);
 	}
-
+	getJobseekerAnalysis({ year }: { year?: string }): Observable<CandidateAnalyticsJobSeekerAnalysis> {
+		return this.http.get<CandidateAnalyticsJobSeekerAnalysis>(apiPaths.dashboard.jobseekerAnalysis, {
+			params: new HttpParams().append('year', year ?? ''),
+		});
+	}
 	getApplicantsBreakdownByJobApplicationsSchema({
 		data,
 	}: {
 		data: { one_to_five_applications: number; six_to_ten_applications: number; more_than_ten_applications: number };
 	}) {
 		return [
-			{
-				title: '1-5',
-				value: data?.one_to_five_applications,
-			},
-			{
-				title: '6-9',
-				value: data?.six_to_ten_applications,
-			},
-			{
-				title: '+10',
-				value: data?.more_than_ten_applications,
-			},
+			{ title: '1-5', value: data?.one_to_five_applications },
+			{ title: '6-9', value: data?.six_to_ten_applications },
+			{ title: '+10', value: data?.more_than_ten_applications },
 		];
 	}
-
 	getProfilesApplicantsStats({ data }: { data: JobseekerData }): ProfileApplicantsStats[] {
 		return [
 			{
@@ -67,12 +61,7 @@ export class CandidateAnalyticsService {
 				icon: 'ri-user-forbid-fill',
 				backgroundClass: 'bg-purple-100 opacity-30',
 				textColor: 'text-purple',
-			},
-			// {
-			// 	description: 'dashboard.total_no_of_applications',
-			// 	total: 4,
-			// 	icon: 'ri-briefcase-line text-secondary',
-			// },
+			}, // { description: 'dashboard.total_no_of_applications', total: 4, icon: 'ri-briefcase-line text-secondary', },
 			// //TODO: replace with internal database settings
 			// ...(true
 			// 	? [
@@ -82,7 +71,7 @@ export class CandidateAnalyticsService {
 			// 				icon: 'ri-user-received-fill text-secondary',
 			// 			},
 			// 	  ]
-			// 	: []),
+			/* 	: []), */
 		];
 	}
 
@@ -104,7 +93,7 @@ export class CandidateAnalyticsService {
 		};
 	}
 
-	//TODO: this is dummy data, should be removed after integration
+	/*TODO: this is dummy data, should be removed after integration*/
 	getRegistrationSourcesByGender(): any {
 		return {
 			male: {
@@ -143,12 +132,12 @@ export class CandidateAnalyticsService {
 		};
 	}
 
-	//TODO: this is dummy data, should be removed after integration
+	/*TODO: this is dummy data, should be removed after integration*/
 	getRegistrationSourcesByGenderTotal(): any {
 		return 15;
 	}
 
-	//TODO: this is dummy data, should be removed after integration
+	/*TODO: this is dummy data, should be removed after integration*/
 	getApplicantsFunnelItem(): any {
 		return {
 			buckets: [
@@ -202,7 +191,7 @@ export class CandidateAnalyticsService {
 		};
 	}
 
-	//TODO: this is dummy data, should be removed after integration
+	/*TODO: this is dummy data, should be removed after integration*/
 	getApplicantsFunnelJobPosts(): any {
 		return [
 			{
@@ -244,81 +233,22 @@ export class CandidateAnalyticsService {
 		];
 	}
 
-	//TODO: this is dummy data, should be removed after integration
-
-	getJobSeekerByAnalytics(): any {
-		return [
-			{
-				closed_vacancies: 16,
-				open_vacancies: 18015,
-				key: '635e73a1af82df002509151a',
-				key_as_string: 'Jordan',
-			},
-			{
-				closed_vacancies: 3,
-				open_vacancies: 2655,
-				key: '635e73a1af82df00250914c9',
-				key_as_string: 'Albania',
-			},
-			{
-				closed_vacancies: 1,
-				open_vacancies: 294,
-				key: '635e73a1af82df00250914cb',
-				key_as_string: 'Andorra',
-			},
-			{
-				closed_vacancies: 5,
-				open_vacancies: 1004,
-				key: '635e73a1af82df00250914c8',
-				key_as_string: 'Afghanistan',
-			},
-			{
-				closed_vacancies: 1,
-				open_vacancies: 757,
-				key: '635e73a1af82df00250914ca',
-				key_as_string: 'Algeria',
-			},
-			{
-				closed_vacancies: 1,
-				open_vacancies: 5263,
-				key: '635e73a1af82df00250914d0',
-				key_as_string: 'Austria',
-			},
-			{
-				closed_vacancies: 0,
-				open_vacancies: 78,
-				key: '635e73a1af82df0025091558',
-				key_as_string: 'Saudi Arabia',
-			},
-			{
-				closed_vacancies: 0,
-				open_vacancies: 506,
-				key: '635e73a1af82df0025091583',
-				key_as_string: 'Zambiaيب',
-			},
-			{
-				closed_vacancies: 0,
-				open_vacancies: 12,
-				key: '635e73a1af82df002509153b',
-				key_as_string: 'Nepal',
-			},
-			{
-				closed_vacancies: 0,
-				open_vacancies: 23,
-				key: '635e73a1af82df00250914cf',
-				key_as_string: 'Australia',
-			},
-		];
-	}
-
-	//TODO: this is dummy data, should be removed after integration
-	getJobSeekerByAnalyticsBarChartData(): any {
+	getJobSeekerByAnalyticsBarChartData({
+		jobseekerAnalysisData,
+	}: {
+		jobseekerAnalysisData: CandidateAnalyticsJobSeekerAnalysisPerMonth[];
+	}): any {
+		const labels: string[] = [];
+		const data: number[] = [];
+		jobseekerAnalysisData.forEach(({ month, doc_count }) => {
+			labels.push(month);
+			data.push(doc_count);
+		});
 		return {
-			labels: ['2006', '2007', '2008', '2009', '2010', '2011', '2012', '2006', '2007', '2008', '2009', '2010'],
+			labels,
 			datasets: [
 				{
-					data: [65, 59, 80, 81, 56, 55, 40, 65, 59, 80, 81, 56],
-					label: 'Series A',
+					data,
 					maxBarThickness: 35,
 					borderRadius: 5,
 				},
@@ -326,7 +256,7 @@ export class CandidateAnalyticsService {
 		};
 	}
 
-	//TODO: this is dummy data, should be removed after integration
+	/*TODO: this is dummy data, should be removed after integration*/
 	getJobSeekersCurrentSalaryAnalysisTableHeaders() {
 		return [
 			'job_title',
@@ -340,7 +270,7 @@ export class CandidateAnalyticsService {
 		];
 	}
 
-	//TODO: this is dummy data, should be removed after integration
+	/*TODO: this is dummy data, should be removed after integration*/
 	getJobSeekersCurrentSalaryAnalysisTableData(): {
 		job_title: string;
 		min_salary: string;
@@ -405,7 +335,7 @@ export class CandidateAnalyticsService {
 		];
 	}
 
-	//TODO: this is dummy data, should be removed after integration
+	/*TODO: this is dummy data, should be removed after integration*/
 	getRecentRegistrationsUsers(): any {
 		return [
 			{
@@ -489,7 +419,7 @@ export class CandidateAnalyticsService {
 		];
 	}
 
-	//TODO: this is dummy data, should be removed after integration
+	/*TODO: this is dummy data, should be removed after integration*/
 	getJobSeekerExperienceYearsEducationBackgroundBarChartData(): any {
 		return {
 			labels: ['2006', '2007', '2008', '2009', '2010', '2011', '2012'],
@@ -497,7 +427,7 @@ export class CandidateAnalyticsService {
 				{
 					data: [65, 59, 80, 81, 56, 55, 40],
 					label: 'Series A',
-					//TODO: get system colors and generate it in way to support all chats type (create service and get it here) as default
+					/*TODO: get system colors and generate it in way to support all chats type (create service and get it here) as default*/
 					backgroundColor: ['#075169', '#8f5656', '#455f5f'],
 					borderColor: ['#075169', '#8f5656', '#455f5f'],
 					hoverBackgroundColor: ['#075169', '#8f5656', '#455f5f'],
