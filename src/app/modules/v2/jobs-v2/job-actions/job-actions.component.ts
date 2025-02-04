@@ -11,7 +11,6 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { ToastService } from '@shared/services/toast/toast.service';
 import { downloadFile } from '@shared/utilities/download-file';
 import { CloseJobPostModalComponent } from 'src/app/modules/admin/man-power-plan/job-posts-list/close-job-post-modal/close-job-post-modal.component';
-import { AddRecruiterModalComponent } from 'src/app/modules/admin/man-power-plan/job-posts-list/job-post-item/add-recruiter-modal/add-recruiter-modal.component';
 import { JobPostListService } from 'src/app/modules/admin/man-power-plan/job-posts-list/job-post-list.service';
 import { ReasonForRejectionComponent } from 'src/app/modules/admin/man-power-plan/job-posts-list/reason-for-rejection/reason-for-rejection.component';
 import { ShareJobWithProviderResponseModalComponent } from 'src/app/modules/admin/man-power-plan/job-posts-list/share-job-with-provider-response-modal/share-job-with-provider-response-modal.component';
@@ -423,18 +422,16 @@ export class JobActionsComponent implements OnInit {
 	}
 
 	openAddRecruiterModal(action: { key: string }): void {
-		this.addRecruiterModalRef = this.modalService.open(AddRecruiterModalComponent, { centered: true });
-		this.addRecruiterModalRef.componentInstance.orgStructureId = this.jobPost.basic_details.org_structure._id;
-		this.addRecruiterModalRef.componentInstance.jobPostId = this.jobPost._id;
-		this.addRecruiterModalRef.componentInstance.jobPost = this.jobPost;
-		this.addRecruiterModalRef.result.then(
-			(data: number) => {
-				if (data === 1) {
+		this.jobPostListService
+			.openJobRequestionAssignRecruiterApprovalModal({
+				orgStructureId: this.jobPost?.basic_details?.org_structure?._id,
+				jobPostId: this.jobPost._id,
+			})
+			.subscribe(({ isSubmitted }) => {
+				if (isSubmitted) {
 					this.performActionOnJob(action.key);
 				}
-			},
-			() => {},
-		);
+			});
 	}
 
 	canPublishJob(): void {
