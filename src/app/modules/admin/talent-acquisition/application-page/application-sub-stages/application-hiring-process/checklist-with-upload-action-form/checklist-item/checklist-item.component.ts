@@ -21,7 +21,6 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { ChecklistModalComponent } from './checklist-modal/checklist-modal.component';
 import { User } from '@shared/models/user.model';
 import { Applicant } from '@shared/models/applicant';
 import { VisaManagementItemGetModel } from '@shared/models/visa-management.model';
@@ -352,9 +351,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	}
 
 	showChecklistItemApprovalModal({ isAccept }: { isAccept: boolean }): void {
-		const modal = this.modalService.open(ChecklistModalComponent, { centered: true });
-		modal.componentInstance.isAccept = isAccept;
-		modal.componentInstance.checklistItem = this.item;
+		const modal = this.checklistAction.openChecklistApprovalModal({ isAccept, checklistItem: this.item });
 		modal.result.then(
 			(result: any) => {
 				this.checklistItemApproval({ accepted: isAccept, result });

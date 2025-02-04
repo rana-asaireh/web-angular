@@ -5,8 +5,8 @@ import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { CheckListItem } from '@shared/models/stages.model';
-import { StagesBuilderService } from '@modules/admin/stages-builder/stages-builder.service';
 import { CHECKLIST_STATUS_CODE } from '@shared/constants/stages';
+import { StakeholdersService } from '@modules/admin/stages-builder/cc-stakeholder/stakeholders.service';
 
 @Component({
 	selector: 'hyr-checklist-item-rejection-modal',
@@ -32,7 +32,7 @@ export class ChecklistModalComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	};
-	constructor(public modal: NgbActiveModal, private stageBuilderService: StagesBuilderService) {}
+	constructor(public modal: NgbActiveModal, private stakeholderService: StakeholdersService) {}
 
 	ngOnInit(): void {
 		this.initializeModalSchema();
@@ -53,22 +53,14 @@ export class ChecklistModalComponent implements OnInit {
 			title: this.isAccept
 				? 'talent_acquisition.document_confirmation_approve_message'
 				: 'talent_acquisition.document_confirmation_message_rejection',
-			type: this.isAccept ? 'submit' : 'danger',
-			submitLabel: 'others.ok',
+			submitLabel: 'others.submit',
 		};
-	}
-
-	prepareDataForSubmission(): any {
-		const formValue = this.formGroup.value;
-		return formValue.cc_stakeholders
-			? { ...formValue, ...this.stageBuilderService.splitStakeholdersEmailsAndRoles(formValue) }
-			: formValue;
 	}
 
 	submit(): void {
 		this.formGroup.markAllAsTouched();
 		if (this.formGroup.valid) {
-			this.modal.close(this.prepareDataForSubmission());
+			this.modal.close(this.stakeholderService.prepareDataForSubmission({ formValue: this.formGroup.value }));
 		}
 	}
 }

@@ -581,7 +581,7 @@ export class TalentAcquisitionService {
 		cc_stakeholders?: boolean;
 		cc_stakeholders_emails?: string[];
 		cc_stakeholders_roles?: string[];
-	}): Observable<any> {
+	}): Observable<{}> {
 		const data = {
 			stage: nextStageId,
 			notifyCandidate,
