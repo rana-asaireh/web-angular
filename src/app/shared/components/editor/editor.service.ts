@@ -13,7 +13,7 @@ import { EditorConfig } from '@shared/models/editor.model';
 })
 export class EditorService {
 	toolbar =
-		'code   image  link  undo redo  formatselect  bold italic  pagebreak  fullscreen  alignleft aligncenter alignright alignjustify  bullist numlist outdent indent  removeformat  ltr rtl | fontfamily fontsize ';
+		'code   image  link  undo redo  formatselect  bold italic underline strikethrough   pagebreak  fullscreen  alignleft aligncenter alignright alignjustify  bullist numlist outdent indent  removeformat  ltr rtl | fontfamily fontsize | table ';
 	language = LANGUAGE.EN;
 	lastScrollPosition = 0;
 
@@ -25,7 +25,7 @@ export class EditorService {
 		return {
 			base_url: '/tinymce',
 			suffix: '.min',
-			plugins: 'lists link image table code help wordcount code image pagebreak fullscreen directionality',
+			plugins: 'lists link image table code help wordcount code image pagebreak fullscreen directionality table ',
 			toolbar: this.getToolbar({ excludedButtons: editorConfig?.excludedButtons }),
 			menubar: false,
 			branding: false,
