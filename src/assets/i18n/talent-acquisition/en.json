@@ -660,6 +660,8 @@
         "reject_evaluation_result": "Reject evaluation result",
         "accept_evaluation_result_msg": "Are you sure you want to accept this evaluation?",
         "reject_evaluation_result_msg": "Are you sure you want to reject this evaluation?",
+        "reject_evaluation_result_admin_msg": "You are about to reject this evaluation on behalf of all approvers. Are you sure you want to reject this evaluation?",
+        "accept_evaluation_result_admin_msg": "You are about to accept this evaluation on behalf of all approvers. Are you sure you want to accept this evaluation?",
         "evaluation_accepted_successfully": "Evaluation Accepted successfully!",
         "evaluation_rejected_successfully": "Evaluation rejected successfully!",
         "suggest_interview_date": "Suggest Interview Date",

@@ -24,6 +24,8 @@ import { FormGroup } from '@angular/forms';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { INTERVIEWS_ACTION } from '@shared/constants/jobs';
 
 @Injectable({
 	providedIn: 'root',
@@ -37,9 +39,25 @@ export class InterviewService {
 		private authService: AuthService,
 		private http: HttpClient,
 		private inputsGeneratorService: InputsGeneratorService,
+		private currentUserService: CurrentUserService,
 	) {}
 
-	acceptRejectEvaluation(interviewId: string, status: number, approver?: string): Observable<void> {
+	acceptRejectEvaluation({
+		interviewId,
+		status,
+		approver,
+		isOnBehalfOFAllApprovers = false,
+	}: {
+		interviewId: string;
+		status: number;
+		approver?: string;
+		isOnBehalfOFAllApprovers?: boolean;
+	}): Observable<void> {
+		const evaluationResultMessage = this.getEvaluationApprovalModalMessage({
+			status,
+			isOnBehalfOFAllApprovers,
+		});
+
 		return new Observable(subscribe => {
 			const modalReference = this.modalService.open(ModalComponent, { centered: true });
 			modalReference.componentInstance.type = MODAL_TYPES.FORM;
@@ -51,11 +69,7 @@ export class InterviewService {
 					: 'talent_acquisition.reject_evaluation_result',
 			);
 			modalReference.componentInstance.body = `<div class="mb-2">  
-				${this.translateService.instant(
-					status === EVALUATION_APPROVAL_STATUS.ACCEPTED
-						? 'talent_acquisition.accept_evaluation_result_msg'
-						: 'talent_acquisition.reject_evaluation_result_msg',
-				)}
+					${this.translateService.instant(evaluationResultMessage)}
 			</div>`;
 			modalReference.componentInstance.inputs = [
 				{
@@ -328,5 +342,18 @@ export class InterviewService {
 		interviewForm.controls?.interviewId?.patchValue(
 			websiteSettings?.online_meeting?.[interviewForm?.value?.meetingLinkType]?.link,
 		);
+	}
+
+	getEvaluationApprovalModalMessage({
+		status,
+		isOnBehalfOFAllApprovers,
+	}: {
+		status: EVALUATION_APPROVAL_STATUS;
+		isOnBehalfOFAllApprovers: boolean;
+	}): string {
+		const approvalStatus =
+			status === EVALUATION_APPROVAL_STATUS.ACCEPTED ? INTERVIEWS_ACTION.ACCEPT : INTERVIEWS_ACTION.REJECT;
+		const userType = this.currentUserService.isSuperAdmin() && !isOnBehalfOFAllApprovers ? '_admin' : '';
+		return `talent_acquisition.${approvalStatus}_evaluation_result${userType}_msg`;
 	}
 }
