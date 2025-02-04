@@ -11,6 +11,7 @@ export class FileUploadAdapter extends FilePickerAdapter {
 	uploadProgress = 0;
 	public persist = false;
 	public publicActionId = '';
+	public isUploadedFilePublic = false;
 	constructor(
 		private http: HttpClient,
 		private currentUserService: CurrentUserService,
@@ -29,14 +30,22 @@ export class FileUploadAdapter extends FilePickerAdapter {
 			form.append('persist', String(this.persist));
 
 			if (this.currentUserService.isCurrentUserLoggedIn()) {
-				return this.sendRequest(form, this.publicActionId);
+				return this.sendRequest({
+					form,
+					action: this.publicActionId,
+					isUploadedFilePublic: this.isUploadedFilePublic,
+				});
 			} else {
 				return new Observable(subscribe => {
 					this.recaptchaService
 						.executeRecaptcha({ action: 'UPLOAD_FILE' })
 						.then(({ token }) => {
 							form.append('token', token);
-							this.sendRequest(form, this.publicActionId).subscribe(
+							this.sendRequest({
+								form,
+								action: this.publicActionId,
+								isUploadedFilePublic: this.isUploadedFilePublic,
+							}).subscribe(
 								response => {
 									subscribe.next(response);
 								},
@@ -57,10 +66,21 @@ export class FileUploadAdapter extends FilePickerAdapter {
 		}
 	}
 
-	sendRequest(form: FormData, action?: string): Observable<any> {
+	sendRequest({
+		form,
+		action,
+		isUploadedFilePublic,
+	}: {
+		form: FormData;
+		action?: string;
+		isUploadedFilePublic?: boolean;
+	}): Observable<{ status: UploadStatus }> {
 		let api = apiPaths.files.upload;
 		const queryParams = new URLSearchParams();
-		queryParams.append('public', 'false');
+
+		if (isUploadedFilePublic) {
+			queryParams.append('public', 'true');
+		}
 		if (action) {
 			queryParams.append('action', action);
 		}
