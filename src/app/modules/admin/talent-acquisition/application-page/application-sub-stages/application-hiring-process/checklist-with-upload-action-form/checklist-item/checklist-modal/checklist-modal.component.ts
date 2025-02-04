@@ -6,7 +6,7 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { CheckListItem } from '@shared/models/stages.model';
 import { CHECKLIST_STATUS_CODE } from '@shared/constants/stages';
-import { StakeholdersService } from '@modules/admin/stages-builder/cc-stakeholder/stakeholders.service';
+import { StakeholdersService } from '@modules/v2/cc-stakeholder/components/cc-stakeholder/stakeholders.service';
 
 @Component({
 	selector: 'hyr-checklist-item-rejection-modal',

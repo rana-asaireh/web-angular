@@ -11,7 +11,7 @@ import { CAUSED_BY } from '@shared/constants/stages';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { Stage } from '@shared/models/stages.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { StakeholdersService } from '@modules/admin/stages-builder/cc-stakeholder/stakeholders.service';
+import { StakeholdersService } from '@modules/v2/cc-stakeholder/components/cc-stakeholder/stakeholders.service';
 
 @Component({
 	selector: 'hyr-move-to-unsuccessful-modal',

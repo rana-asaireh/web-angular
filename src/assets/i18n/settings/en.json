@@ -1529,6 +1529,8 @@
         "variable_name_v1": "Variable name",
         "cc_stakeholders": "CC Stakeholders",
         "cc_stakeholders_hint": "Allow selecting predefined roles (Hiring Managers, Recruiters, Officers) or adding custom emails to receive stage notifications.",
+        "press_enter_to_add_email" :"Press Enter to Add Email",
+        "select_or_type_new_mail": "Select or Type New Mail",
         "notifying" :"Notifying",
         "on_site_candidate_signature_v3": "On-Site Signature Required",
         "allowed_joining_days": "Allowed Joining Dates",

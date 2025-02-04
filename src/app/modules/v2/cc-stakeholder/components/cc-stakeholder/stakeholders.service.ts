@@ -7,7 +7,7 @@ import { STAKEHOLDERS_USERS_TYPES } from '@shared/constants/users';
 import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
 import { CheckListItem, Stage } from '@shared/models/stages.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { StagesBuilderService } from '../stages-builder.service';
+import { StagesBuilderService } from '../../../../admin/stages-builder/stages-builder.service';
 import { UsersService } from '@modules/admin/users/services/users.service';
 
 @Injectable({
@@ -43,21 +43,27 @@ export class StakeholdersService {
 	}
 
 	initializeCcStakeholderDropdown({
-		emails = [],
 		itemDetails,
 		showStakeholderCheckbox,
+		canAddEmail,
 	}: {
-		emails?: string[];
 		itemDetails: Stage | CheckListItem | null;
 		showStakeholderCheckbox: boolean;
+		canAddEmail: boolean;
 	}): DynamicInput {
 		return {
 			key: CC_STAKEHOLDERS_DROPDOWN_KEY,
-			label: 'settings.stages_builder.notifying',
+			label: canAddEmail
+				? 'settings.stages_builder.select_or_type_new_mail'
+				: 'settings.stages_builder.notifying',
 			answer: this.initializeStakeholdersValue({ itemDetails, showStakeholderCheckbox }),
-			config: { multiple: true, addTag: this.userService.validateEmail },
+			config: {
+				multiple: true,
+				addTag: canAddEmail ? this.userService.validateEmail : false,
+				customTagHint: 'settings.stages_builder.press_enter_to_add_email',
+			},
 			type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-			options: this.generateStakeholdersDropdownOptions({ emails }),
+			options: this.generateStakeholdersDropdownOptions({ emails: itemDetails?.cc_stakeholders_emails || [] }),
 			validations: {
 				exists: !!(itemDetails?.cc_stakeholders && showStakeholderCheckbox),
 			},
@@ -70,7 +76,6 @@ export class StakeholdersService {
 			emails?.map(email => {
 				return { _id: email, option: email };
 			}) || [];
-
 		return [
 			{ _id: STAKEHOLDERS_USERS_TYPES.HIRING_MANAGER, option: 'talent_acquisition.hiring_manager' },
 			{ _id: STAKEHOLDERS_USERS_TYPES.RECRUITER, option: 'talent_acquisition.recruiter' },

@@ -170,6 +170,7 @@ export class UsersService {
 		});
 	}
 
+	//TODO : move it to dynamic input service
 	validateEmail(email: string): Promise<string> {
 		if (EMAIL_REGEX.test(email?.toLowerCase())) {
 			return Promise.resolve(email);

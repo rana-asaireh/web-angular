@@ -121,7 +121,11 @@
 
 							<hyr-form-input [input]="joiningDateRequired" [form]="form"></hyr-form-input>
 						</ng-container>
-						<hyr-cc-stakeholder [formGroup]="form" [itemDetails]="stageDetails"></hyr-cc-stakeholder>
+						<hyr-cc-stakeholder
+							[formGroup]="form"
+							[itemDetails]="stageDetails"
+							[canAddEmail]="true"
+						></hyr-cc-stakeholder>
 					</div>
 					<div
 						class="col-12 mt-3"

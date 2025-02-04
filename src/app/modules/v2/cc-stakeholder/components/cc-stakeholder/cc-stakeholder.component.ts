@@ -14,6 +14,8 @@ export class CcStakeholderComponent implements OnInit, OnChanges {
 	@Input() formGroup = new FormGroup({});
 	@Input() itemDetails: Stage | CheckListItem | null = null;
 	@Input() showStakeholderCheckbox = true;
+	@Input() showStakeholderMainTitle = false;
+	@Input() canAddEmail = false;
 	@Input() isDropdownWithFullWidth = false;
 	@Input() showMainHint = true;
 	@Input() showStakeholderDropdown = false;
@@ -27,14 +29,14 @@ export class CcStakeholderComponent implements OnInit, OnChanges {
 
 	ngOnInit(): void {
 		this.initializeCcStakeholderCheckbox();
-		this.initializeCcStakeholderDropdown({});
+		this.initializeCcStakeholderDropdown();
 		this.updatePermissionForStakeholdersDropdown({ firstTimeLoad: true });
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes.itemDetails?.currentValue) {
 			this.initializeCcStakeholderCheckbox();
-			this.initializeCcStakeholderDropdown({ emails: this.itemDetails?.cc_stakeholders_emails });
+			this.initializeCcStakeholderDropdown();
 			this.updatePermissionForStakeholdersDropdown({ firstTimeLoad: true });
 		}
 	}
@@ -57,11 +59,11 @@ export class CcStakeholderComponent implements OnInit, OnChanges {
 		});
 	}
 
-	initializeCcStakeholderDropdown({ emails = [] }: { emails?: string[] }): void {
+	initializeCcStakeholderDropdown(): void {
 		this.ccStakeholdersDropdown = this.stakeholderService.initializeCcStakeholderDropdown({
 			itemDetails: this.itemDetails,
-			emails,
 			showStakeholderCheckbox: this.showStakeholderCheckbox,
+			canAddEmail: this.canAddEmail,
 		});
 	}
 

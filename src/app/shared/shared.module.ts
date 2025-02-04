@@ -177,7 +177,6 @@ import { InputColorComponent } from '../modules/admin/settings/theme/input-color
 import { ExportableFieldsComponent } from './components/exportable-fields/exportable-fields.component';
 import { ExportFieldsCheckboxComponent } from './components/exportable-fields-checkbox/exportable-fields-checkbox.component';
 import { ExportApplicationsFieldsComponent } from './components/export-applications-fields/export-applications-fields.component';
-import { CcStakeholderComponent } from '@modules/admin/stages-builder/cc-stakeholder/cc-stakeholder.component';
 
 const components = [
 	LazyLoadingTemplateComponent,
@@ -344,7 +343,6 @@ const components = [
 	ExportFieldsCheckboxComponent,
 	ExportableFieldsComponent,
 	ExportApplicationsFieldsComponent,
-	CcStakeholderComponent,
 ];
 
 @NgModule({
