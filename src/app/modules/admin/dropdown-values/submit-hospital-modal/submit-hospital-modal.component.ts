@@ -46,18 +46,35 @@ export class SubmitHospitalModalComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	};
+	coordinatorName: DynamicInput = {
+		key: 'coordinator_name',
+		label: 'settings.dropdown_values.coordinator_name',
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+	};
+	coordinatorPhoneNumber: DynamicInput = {
+		key: 'coordinator_phone_number',
+		label: 'settings.dropdown_values.coordinator_phone_number',
+		type: INPUT_BUILDER_TYPES.PHONE,
+	};
 	modalSchema: ModalWrapper = {};
 
 	constructor(public modal: NgbActiveModal, private fb: FormBuilder, private translateService: TranslateService) {}
 
 	ngOnInit(): void {
 		this.initializeForm();
+		this.initializeModalSchema();
+	}
 
-		this.modalSchema.title = !this.hospital
-			? this.translateService.instant('settings.dropdown_values.create_new_dropdown_value', {
-					dropdown_value: this.translateService.instant('settings.dropdown_values.hospital'),
-			  })
-			: 'settings.dropdown_values.update';
+	initializeModalSchema(): void {
+		this.modalSchema = {
+			title: this.hospital
+				? 'settings.dropdown_values.update'
+				: this.translateService.instant('settings.dropdown_values.create_new_dropdown_value', {
+						dropdown_value: this.translateService.instant('settings.dropdown_values.hospital'),
+				  }),
+			withPadding: false,
+			scrollable: false,
+		};
 	}
 
 	initializeForm(): void {
@@ -80,10 +97,13 @@ export class SubmitHospitalModalComponent implements OnInit {
 		);
 		this.namesList = this.formGroup.get('translations') as FormArray;
 		if (this.hospital) {
-			this.email.answer = [this.hospital?.email];
-			this.address.answer = [this.hospital?.address];
-			this.showOnMap.value = this.hospital?.show_on_map;
-			this.placeToSearchFor = this.hospital?.address;
+			const { email, address, coordinator_name = '', coordinator_phone_number = '', show_on_map } = this.hospital;
+			this.email.answer = [email];
+			this.address.answer = [address];
+			this.coordinatorName.answer = [coordinator_name];
+			this.coordinatorPhoneNumber.answer = [coordinator_phone_number];
+			this.showOnMap.value = show_on_map;
+			this.placeToSearchFor = address;
 		}
 	}
 
@@ -107,12 +127,14 @@ export class SubmitHospitalModalComponent implements OnInit {
 			});
 			let payload: any = {};
 			if (!this.hospital) {
+				const { translations, showOnMap, coordinator_name, coordinator_phone_number } = this.formGroup?.value;
 				payload = {
-					name:
-						this.formGroup?.value?.translations?.[1]?.EN?.name || this.formGroup?.value?.translations.name,
+					name: translations?.[1]?.EN?.name || translations?.name,
 					...this.formGroup.value,
 					translations: this.translations,
-					show_on_map: this.formGroup?.value?.showOnMap || false,
+					show_on_map: showOnMap || false,
+					coordinator_name,
+					coordinator_phone_number,
 				};
 			} else if (this.hospital) {
 				payload = {
