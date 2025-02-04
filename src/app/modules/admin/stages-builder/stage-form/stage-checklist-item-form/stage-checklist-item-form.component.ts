@@ -42,6 +42,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { SalaryRangeService } from '../../../offer-settings/salary-scale/salary-range/salary-range.service';
 import { EMAIL_REGEX } from '@shared/constants/regex';
 import { InchargeFormModel } from '@shared/models/checklist.mode';
+import { StagesBuilderService } from '../../stages-builder.service';
 
 @Component({
 	selector: 'hyr-stage-checklist-item-form',
@@ -477,6 +478,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 		private alertTemplatesService: AlertTemplatesService,
 		private currentUserService: CurrentUserService,
 		public salaryRangeService: SalaryRangeService,
+		private stagesBuilderService: StagesBuilderService,
 	) {}
 
 	ngOnInit(): void {
@@ -823,7 +825,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 		]);
 		this.form.addControl('levels', new FormArray([new FormGroup({})]));
 		this.form.addControl('inchargeLevels', new FormArray([new FormGroup({})]));
-		this.inchargeOfficersInputs.push({ ...this.inchargeOfficers });
+		this.addInchargeOfficerInput();
 		this.initializeSalaryScaleLevels();
 		this.itemObject?.can_confirm.forEach((_, index) => {
 			if (index > 0) {
@@ -1119,24 +1121,14 @@ export class StageChecklistItemFormComponent implements OnInit {
 	}
 
 	enableDisableInchargeLevels(): void {
-		this.inchargeLevels.controls?.forEach((inchargeLevelFormGroup, index: number) => {
-			const prevIncharge = this.inchargeLevelGroup(index - 1);
-			const prevInchargeValue = prevIncharge?.value;
-			const nextIncharge = this.inchargeLevelGroup(index + 1);
-			const nextInchargeValue = nextIncharge?.value;
-
-			[
-				this.uploadFromRecruiter,
-				this.uploadFromHiringManager,
-				this.uploadFromCandidate,
-				this.uploadFromAgency,
-			].forEach(({ key }) => {
-				if (prevInchargeValue?.[key] || nextInchargeValue?.[key]) {
-					inchargeLevelFormGroup.get(key)?.disable();
-				} else {
-					inchargeLevelFormGroup.get(key)?.enable();
-				}
-			});
+		this.stagesBuilderService.enableDisableInchargeLevels({
+			inchargeLevels: this.inchargeLevels,
+			inchargeArray: [
+				this.uploadFromRecruiter.key,
+				this.uploadFromHiringManager.key,
+				this.uploadFromCandidate.key,
+				this.uploadFromAgency.key,
+			],
 		});
 	}
 
@@ -1711,16 +1703,11 @@ export class StageChecklistItemFormComponent implements OnInit {
 	}
 
 	officersListUpdated(): void {
-		const inchargeLevelsValue = this.inchargeLevels.value;
-		this.inchargeOfficersInputs.forEach((input: DynamicInput, index: number) => {
-			const prevOfficers = inchargeLevelsValue[index - 1]?.[input.key] || [];
-			const nextOfficers = inchargeLevelsValue[index + 1]?.[input.key] || [];
-			this.inchargeOfficersInputs[index] = {
-				...input,
-				options: this.officers.filter(({ _id }) => !prevOfficers.includes(_id) && !nextOfficers.includes(_id)),
-			};
+		this.stagesBuilderService.assignOfficersDropdownOptions({
+			inchargeLevels: this.inchargeLevels,
+			inchargeOfficersInputs: this.inchargeOfficersInputs,
+			officers: this.officers,
 		});
-
 		this.selectedUsers = [];
 		const twoWayUpload = this.form?.getRawValue()[this.twoWayUpload.key];
 		const inchargeOfficers = this?.form?.value?.incharge_officers || [];
@@ -1741,15 +1728,19 @@ export class StageChecklistItemFormComponent implements OnInit {
 
 	fillOfficersDropDownOptions(): Promise<void> {
 		return new Promise(resolve => {
-			this.dropDownOptions = this.officers.filter((option, position, arr) => {
-				return arr.map(theOption => theOption?._id).indexOf(option?._id) === position;
-			});
+			this.filterDuplicatedOfficers();
 			this.inchargeOfficers.options = this.dropDownOptions;
 			this.officerApprovers = {
 				...this.officerApprovers,
 				options: this.dropDownOptions,
 			};
 			resolve();
+		});
+	}
+
+	filterDuplicatedOfficers(): void {
+		this.dropDownOptions = this.officers.filter((option, position, arr) => {
+			return arr.map(theOption => theOption?._id).indexOf(option?._id) === position;
 		});
 	}
 
@@ -1824,26 +1815,36 @@ export class StageChecklistItemFormComponent implements OnInit {
 
 	resetInchargeLevelsToLevelOne(): void {
 		while (this.inchargeLevels.length > 1) {
-			this.inchargeOfficersInputs.splice(this.inchargeLevels.length - 1, 1);
+			this.removeLastInchargeOfficerInput();
 			this.inchargeLevels.removeAt(this.levels.length - 1);
 		}
 		this.inchargeLevelsCounter.value = 1;
 	}
 
 	addInchargeLevel(): void {
-		this.inchargeOfficersInputs.push({ ...this.inchargeOfficers });
+		this.addInchargeOfficerInput();
 		this.inchargeLevels.push(new FormGroup({}));
 		this.form?.controls.inchargeLevelsCounter.patchValue(this.inchargeLevels.length);
 		this.ref.detectChanges();
 		this.enableDisableInchargeLevels();
+		this.officersListUpdated();
 	}
 
 	removeLastInchargeLevel(): void {
-		this.inchargeOfficersInputs.splice(this.inchargeLevels.length - 1, 1);
+		this.removeLastInchargeOfficerInput();
 		this.inchargeLevels.removeAt(this.inchargeLevels.length - 1);
 		this.form?.controls.inchargeLevelsCounter.patchValue(this.inchargeLevels.length);
 		this.ref.detectChanges();
 		this.enableDisableInchargeLevels();
+		this.officersListUpdated();
+	}
+
+	removeLastInchargeOfficerInput(): void {
+		this.inchargeOfficersInputs.pop();
+	}
+
+	addInchargeOfficerInput(): void {
+		this.inchargeOfficersInputs.push({ ...this.inchargeOfficers });
 	}
 
 	enableDisableCanApprovers({ key, dependingOnKey }: { key: string; dependingOnKey: string }): void {
