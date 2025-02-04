@@ -42,7 +42,6 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { SalaryRangeService } from '../../../offer-settings/salary-scale/salary-range/salary-range.service';
 import { InchargeFormModel } from '@shared/models/checklist.mode';
 import { StagesBuilderService } from '@modules/admin/stages-builder/stages-builder.service';
-import { StagesBuilderService } from '../../stages-builder.service';
 
 @Component({
 	selector: 'hyr-stage-checklist-item-form',
@@ -693,7 +692,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 			is_multi_levels_incharge,
 			approversLevelsCounter: can_confirm.length || 1,
 			inchargeLevelsCounter: inchargeLevels.length || 1,
-			cc_stakeholders_dropdown: this.stageBuilderService.combineStakeholders(this.itemObject as CheckListItem),
+			cc_stakeholders_dropdown: this.stagesBuilderService.combineStakeholders(this.itemObject as CheckListItem),
 		});
 		// this for patch  officer approvers because there is ngif on the input
 		this.ref.detectChanges();
@@ -1344,7 +1343,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 				is_sensitive_data: !!formValue.is_sensitive_data,
 				[this.dynamicDocEmailsInput.key]: formValue[this.dynamicDocEmailsInput.key] || [],
 				order: this.itemObject?.order,
-				...(this.hasApprovers && this.stageBuilderService.splitStakeholdersEmailsAndRoles(formValue)),
+				...(this.hasApprovers && this.stagesBuilderService.splitStakeholdersEmailsAndRoles(formValue)),
 			});
 		}
 	}
