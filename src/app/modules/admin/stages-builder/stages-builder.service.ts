@@ -260,4 +260,10 @@ export class StagesBuilderService {
 			};
 		});
 	}
+
+	removeDuplicatedOptions({ options }: { options: Option[] }): Option[] {
+		return options.filter((option, position, arr) => {
+			return arr.map(theOption => theOption?._id).indexOf(option?._id) === position;
+		});
+	}
 }

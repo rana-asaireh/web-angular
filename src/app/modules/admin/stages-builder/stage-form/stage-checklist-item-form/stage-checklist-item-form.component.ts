@@ -42,7 +42,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { SalaryRangeService } from '../../../offer-settings/salary-scale/salary-range/salary-range.service';
 import { EMAIL_REGEX } from '@shared/constants/regex';
 import { InchargeFormModel } from '@shared/models/checklist.mode';
-import { StagesBuilderService } from '../../stages-builder.service';
+import { StagesBuilderService } from '@modules/admin/stages-builder/stages-builder.service';
 
 @Component({
 	selector: 'hyr-stage-checklist-item-form',
@@ -1739,9 +1739,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 	}
 
 	filterDuplicatedOfficers(): void {
-		this.dropDownOptions = this.officers.filter((option, position, arr) => {
-			return arr.map(theOption => theOption?._id).indexOf(option?._id) === position;
-		});
+		this.dropDownOptions = this.stagesBuilderService.removeDuplicatedOptions({ options: this.officers });
 	}
 
 	get levels(): FormArray {
