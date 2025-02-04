@@ -19,6 +19,7 @@ import { yearMonthDay } from '@shared/utilities/dates';
 import { Option } from '@shared/models/dynamic-input.model';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import {} from '@shared/components/form-inputs/input-base';
+import { EMAIL_REGEX } from '@shared/constants/regex';
 
 @Injectable({
 	providedIn: 'root',
@@ -167,5 +168,14 @@ export class UsersService {
 				value: this.fullNamePipe.transform(user),
 			};
 		});
+	}
+
+	//TODO : move it to dynamic input service
+	validateEmail(email: string): Promise<string> {
+		if (EMAIL_REGEX.test(email?.toLowerCase())) {
+			return Promise.resolve(email);
+		}
+
+		return Promise.reject();
 	}
 }

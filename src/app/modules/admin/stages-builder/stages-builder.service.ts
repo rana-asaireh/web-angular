@@ -3,9 +3,11 @@ import { Injectable } from '@angular/core';
 import { FormArray } from '@angular/forms';
 import { apiPaths } from '@shared/api-paths';
 import { CUSTOM_EMAIL_ACTION } from '@shared/constants/stages';
+import { STAKEHOLDERS_USERS_TYPES } from '@shared/constants/users';
 import { FilterOptions } from '@shared/models/dropdown-values.model';
 import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
 import {
+	CheckListItem,
 	CustomEmail,
 	Stage,
 	StageAction,
@@ -174,7 +176,7 @@ export class StagesBuilderService {
 			action: formValue.action || undefined,
 			on_site_candidate_signature: !!formValue.on_site_candidate_signature,
 			order: 3,
-			cc_stakeholders_on_reject: !!formValue.cc_stakeholders_on_reject,
+			cc_stakeholders: !!formValue.cc_stakeholders,
 			allowed_joining_days: formValue?.allowed_joining_days || [],
 			...(isNotNullable(templateId) && { stage_template: templateId }),
 			offer_letters: formValue.offer_letters,
@@ -184,6 +186,31 @@ export class StagesBuilderService {
 			salary_to_be_offered: !!formValue.salary_to_be_offered,
 			custom_emails: this.prepareCustomEmailsForPayload(customEmails),
 			is_exportable: !!formValue.is_exportable,
+			...this.splitStakeholdersEmailsAndRoles(formValue),
+		};
+	}
+
+	splitStakeholdersEmailsAndRoles({
+		cc_stakeholders_dropdown,
+		cc_stakeholders,
+	}: {
+		cc_stakeholders_dropdown: string[];
+		cc_stakeholders: boolean;
+	}): { cc_stakeholders_roles: string[]; cc_stakeholders_emails: string[] } {
+		if (cc_stakeholders === false) {
+			return { cc_stakeholders_roles: [], cc_stakeholders_emails: [] };
+		}
+		const cc_stakeholders_emails: string[] = [];
+		const cc_stakeholders_roles: string[] = [];
+		const stakeholderRolesKeys = Object.values(STAKEHOLDERS_USERS_TYPES);
+		cc_stakeholders_dropdown?.forEach(stakeholder => {
+			stakeholderRolesKeys.includes(stakeholder)
+				? cc_stakeholders_roles.push(stakeholder)
+				: cc_stakeholders_emails.push(stakeholder);
+		});
+		return {
+			cc_stakeholders_emails,
+			cc_stakeholders_roles,
 		};
 	}
 
@@ -265,5 +292,9 @@ export class StagesBuilderService {
 		return options.filter((option, position, arr) => {
 			return arr.map(theOption => theOption?._id).indexOf(option?._id) === position;
 		});
+	}
+
+	combineStakeholders({ cc_stakeholders_roles = [], cc_stakeholders_emails = [] }: Stage | CheckListItem): string[] {
+		return [...cc_stakeholders_roles, ...cc_stakeholders_emails];
 	}
 }

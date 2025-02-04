@@ -40,9 +40,9 @@ import { EMAIL_ACTION, USER_ACTION } from '@shared/constants/stages';
 import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { SalaryRangeService } from '../../../offer-settings/salary-scale/salary-range/salary-range.service';
-import { EMAIL_REGEX } from '@shared/constants/regex';
 import { InchargeFormModel } from '@shared/models/checklist.mode';
 import { StagesBuilderService } from '@modules/admin/stages-builder/stages-builder.service';
+import { StagesBuilderService } from '../../stages-builder.service';
 
 @Component({
 	selector: 'hyr-stage-checklist-item-form',
@@ -407,7 +407,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 		placeholder: 'settings.stages_builder.dynamic_doc_emails_placeholder',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		config: {
-			addTag: this.validateEmail,
+			addTag: this.usersService.validateEmail,
 			multiple: true,
 		},
 	};
@@ -693,6 +693,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 			is_multi_levels_incharge,
 			approversLevelsCounter: can_confirm.length || 1,
 			inchargeLevelsCounter: inchargeLevels.length || 1,
+			cc_stakeholders_dropdown: this.stageBuilderService.combineStakeholders(this.itemObject as CheckListItem),
 		});
 		// this for patch  officer approvers because there is ngif on the input
 		this.ref.detectChanges();
@@ -1208,6 +1209,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 
 	canConfirmCheckboxUpdated(index?: number): void {
 		this.validateForm();
+		this.getCanConfirm(this.form?.getRawValue());
 		if (index !== undefined && index >= 0) {
 			const canShowApprover =
 				this.form?.value?.levels?.[index]?.recruiterCanConfirm ||
@@ -1342,6 +1344,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 				is_sensitive_data: !!formValue.is_sensitive_data,
 				[this.dynamicDocEmailsInput.key]: formValue[this.dynamicDocEmailsInput.key] || [],
 				order: this.itemObject?.order,
+				...(this.hasApprovers && this.stageBuilderService.splitStakeholdersEmailsAndRoles(formValue)),
 			});
 		}
 	}
@@ -1893,14 +1896,6 @@ export class StageChecklistItemFormComponent implements OnInit {
 			);
 		});
 		this.ref.detectChanges();
-	}
-
-	validateEmail(email: string): Promise<string> {
-		if (EMAIL_REGEX.test(email?.toLowerCase())) {
-			return Promise.resolve(email);
-		}
-
-		return Promise.reject();
 	}
 
 	get hasInchargeRecruiter(): boolean {

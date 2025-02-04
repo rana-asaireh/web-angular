@@ -128,14 +128,6 @@ export class StageFormComponent implements OnInit {
 			mainHint: 'settings.stages_builder.final_approver_signature_hint',
 		},
 	});
-	ccStakeholders: InputBase<boolean> = new Checkbox({
-		key: 'cc_stakeholders_on_reject',
-		label: 'settings.stages_builder.cc_stakeholders_on_reject_v1',
-		config: {
-			hideTopLabel: true,
-			mainHint: 'settings.stages_builder.notify_hiring_managers_hint',
-		},
-	});
 	onSiteCandidateSignature: InputBase<boolean> = new Checkbox({
 		key: 'on_site_candidate_signature',
 		label: 'settings.stages_builder.on_site_candidate_signature_v3',
@@ -202,7 +194,6 @@ export class StageFormComponent implements OnInit {
 			customDatePicker: true,
 		},
 	};
-
 	offerLettersInputKeyRef = Math.random();
 
 	selectedAction: StageAction | null = null;
@@ -303,7 +294,6 @@ export class StageFormComponent implements OnInit {
 			initial_signature: stageDetails.initial_signature,
 			final_approver_signature_required: stageDetails.final_approver_signature_required,
 			with_routing_doc: stageDetails.with_routing_doc,
-			cc_stakeholders_on_reject: stageDetails.cc_stakeholders_on_reject,
 			on_site_candidate_signature: stageDetails.on_site_candidate_signature,
 		});
 		if (this.selectedAction?.name === this.ACTIONS.OFFER_CYCLE) {
@@ -377,7 +367,6 @@ export class StageFormComponent implements OnInit {
 			this.joiningDateRequired,
 			this.finalApproverSignatureRequired,
 			this.candidateSignatureRequired,
-			this.ccStakeholders,
 			this.onSiteCandidateSignature,
 			this.initialSigniture,
 		]);
@@ -454,6 +443,9 @@ export class StageFormComponent implements OnInit {
 								salary_scale_units,
 								dynamic_doc_emails,
 								order,
+								cc_stakeholders,
+								cc_stakeholders_emails,
+								cc_stakeholders_roles,
 							}) => {
 								return {
 									_id,
@@ -504,6 +496,9 @@ export class StageFormComponent implements OnInit {
 									dynamic_doc_emails,
 									incharge_levels,
 									order,
+									cc_stakeholders,
+									cc_stakeholders_emails,
+									cc_stakeholders_roles,
 								};
 							},
 						)
@@ -759,6 +754,9 @@ export class StageFormComponent implements OnInit {
 			countries_of_residence: checkListItem.selectedCountryOfResidence?.length
 				? checkListItem.selectedCountryOfResidence?.map((nationality: any) => nationality.key)
 				: undefined,
+
+			cc_stakeholders:
+				!!checkListItem.cc_stakeholders_roles?.length || checkListItem.cc_stakeholders_emails?.length,
 		};
 	}
 

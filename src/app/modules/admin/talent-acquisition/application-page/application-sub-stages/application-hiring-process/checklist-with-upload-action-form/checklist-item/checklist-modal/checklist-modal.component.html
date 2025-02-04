@@ -1,7 +1,19 @@
 <hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="submit()">
 	<ng-template #itemTemplate>
 		<form [formGroup]="formGroup">
-			<hyr-form-input [form]="formGroup" [input]="rejectionReason"></hyr-form-input>
+			<hyr-dynamic-input-painter
+				*ngIf="!isAccept"
+				[formGroup]="formGroup"
+				[inputData]="rejectionReason"
+			></hyr-dynamic-input-painter>
+			<div class="mt-2" *ngIf="canShowStakeHolders">
+				<hyr-cc-stakeholder
+					[formGroup]="formGroup"
+					[isDropdownWithFullWidth]="true"
+					[itemDetails]="checklistItem"
+					[showMainHint]="false"
+				></hyr-cc-stakeholder>
+			</div>
 		</form>
 	</ng-template>
 </hyr-modal-wrapper>

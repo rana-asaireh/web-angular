@@ -570,15 +570,31 @@ export class TalentAcquisitionService {
 			);
 	}
 
-	moveToStage(applicationId: string, stageId: string, notifyCandidate: boolean, htmlProfile = ''): Observable<any> {
-		const data: { stage: string; notifyCandidate: boolean; html_profile?: string } = {
-			stage: stageId,
+	moveToStage({
+		applicantDataId,
+		nextStageId,
+		notifyCandidate,
+		htmlProfile = '',
+		cc_stakeholders = false,
+		cc_stakeholders_emails,
+		cc_stakeholders_roles,
+	}: {
+		applicantDataId: string;
+		nextStageId: string;
+		notifyCandidate: boolean;
+		htmlProfile: string;
+		cc_stakeholders?: boolean;
+		cc_stakeholders_emails?: string[];
+		cc_stakeholders_roles?: string[];
+	}): Observable<{}> {
+		const data = {
+			stage: nextStageId,
 			notifyCandidate,
+			cc_stakeholders,
+			...(cc_stakeholders && { cc_stakeholders_emails, cc_stakeholders_roles }),
+			...(htmlProfile && { html_profile: htmlProfile }),
 		};
-		if (htmlProfile !== '') {
-			data.html_profile = htmlProfile;
-		}
-		return this.http.put(`${apiPaths.admin.talentAcquisition.moveToStage.replace('{id}', applicationId)}`, data);
+		return this.http.put(`${apiPaths.admin.talentAcquisition.moveToStage.replace('{id}', applicantDataId)}`, data);
 	}
 
 	backToStage(applicationId: string, stage: string): Observable<Applicant> {

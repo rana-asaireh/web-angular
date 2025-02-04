@@ -656,30 +656,23 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				applicantDataId: string;
 				nextStageId: string;
 				notifyCandidate: boolean;
-				htmlProfile?: string;
+				htmlProfile: string;
 			}) => {
 				this.isLoading = true;
-				this.talentAcquisitionService
-					.moveToStage(
-						result.applicantDataId,
-						result.nextStageId,
-						result.notifyCandidate,
-						result.htmlProfile !== '' ? result.htmlProfile : '',
-					)
-					.subscribe(
-						() => {
-							this.toastService.show(
-								this.translateService.instant('talent_acquisition.candidate_moved_successfully'),
-								{
-									classname: 'bg-success text-light',
-								},
-							);
-							this.checkIfStageHasAnyDocuments();
-						},
-						() => {
-							this.isLoading = false;
-						},
-					);
+				this.talentAcquisitionService.moveToStage(result).subscribe(
+					() => {
+						this.toastService.show(
+							this.translateService.instant('talent_acquisition.candidate_moved_successfully'),
+							{
+								classname: 'bg-success text-light',
+							},
+						);
+						this.checkIfStageHasAnyDocuments();
+					},
+					() => {
+						this.isLoading = false;
+					},
+				);
 			},
 			() => {
 				this.isLoading = false;
