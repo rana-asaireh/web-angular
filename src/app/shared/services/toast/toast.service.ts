@@ -12,7 +12,7 @@ export class ToastService {
 		this.toasts = this.toasts.filter(t => t !== toast);
 	}
 
-	showSuccessMessage({ toastMessage }: { toastMessage: string }): void {
-		this.show(toastMessage, { classname: 'bg-success text-light' });
+	showToastMessage({ message, isWarning = false }: { message: string; isWarning?: boolean }): void {
+		this.show(message, { classname: `${isWarning ? 'bg-danger' : 'bg-success'} text-light` });
 	}
 }

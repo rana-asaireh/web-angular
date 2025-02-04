@@ -1910,7 +1910,8 @@
         "bayanati_grade_pushed_by": "Bayanati grade pushed by",
         "bayanati_grade_pushed_at": "Bayanati grade pushed at",
         "create_new_template": "Create New Template",
-        "update_template": "Update Template"
+        "update_template": "Update Template",
+        "invalid_file":"Invalid file. Please upload a file that matches the required format and try again"
     },
     "visa_management": {
         "issue_date_v1": "Issue Date",
