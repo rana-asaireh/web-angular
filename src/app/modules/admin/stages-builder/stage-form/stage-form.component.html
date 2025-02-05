@@ -58,9 +58,14 @@
 				<div class="w-100 mt-4">
 					<div class="d-flex flex-column col-12 row-gap-2">
 						<hyr-dynamic-input-painter
-							[inputData]="ccStakeholders"
+							[inputData]="ccStakeholdersOnReject"
 							[formGroup]="form"
 						></hyr-dynamic-input-painter>
+						<hyr-cc-stakeholder
+							[formGroup]="form"
+							[itemDetails]="stageDetails"
+							[canAddEmail]="true"
+						></hyr-cc-stakeholder>
 						<ng-container *ngIf="!stageDetails?.fixed">
 							<hyr-form-input
 								class="text-transform-none"
@@ -125,11 +130,6 @@
 
 							<hyr-form-input [input]="joiningDateRequired" [form]="form"></hyr-form-input>
 						</ng-container>
-						<hyr-cc-stakeholder
-							[formGroup]="form"
-							[itemDetails]="stageDetails"
-							[canAddEmail]="true"
-						></hyr-cc-stakeholder>
 					</div>
 					<div
 						class="col-12 mt-3"

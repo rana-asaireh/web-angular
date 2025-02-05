@@ -52,7 +52,7 @@ export class StageFormComponent implements OnInit {
 			required: true,
 		},
 	});
-	ccStakeholders: DynamicInput = {
+	ccStakeholdersOnReject: DynamicInput = {
 		key: 'cc_stakeholders_on_reject',
 		label: 'settings.stages_builder.cc_stakeholders_on_reject_v1',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
