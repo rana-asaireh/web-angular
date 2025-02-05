@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnChanges } from '@angular/core';
 import { CandidateAnalyticsService } from '../candidate-analytics.service';
 import {
 	CandidateAnalyticsJobApplicationDataResponse,
@@ -12,18 +12,17 @@ import { NUMBER_ROUND_1_DIGITS } from '@shared/constants/general';
 	templateUrl: './profiles-applicants-stats.component.html',
 	styleUrls: ['./profiles-applicants-stats.component.scss'],
 })
-export class ProfilesApplicantsStatsComponent implements OnInit {
+export class ProfilesApplicantsStatsComponent implements OnChanges {
 	@Input() jobseekerData?: CandidateAnalyticsJobseekerDataResponse;
+	@Input() jobApplicationData?: CandidateAnalyticsJobApplicationDataResponse;
 	profilesApplicantsStats: InfoWithIconCardData[] = [];
 	applicantsBreakdownByJobApplicationsSchema?: { title: string; value: number }[];
 	totalNumberOfCandidates?: number;
-	jobApplicationData?: CandidateAnalyticsJobApplicationDataResponse;
 	NUMBER_ROUND_1_DIGITS = NUMBER_ROUND_1_DIGITS;
 	constructor(private candidateAnalyticsService: CandidateAnalyticsService) {}
 
-	ngOnInit(): void {
+	ngOnChanges(): void {
 		this.getProfilesApplicantsStats();
-		this.getJobApplicationData();
 		this.getJobApplicationByJobSeekerData();
 	}
 
@@ -35,22 +34,15 @@ export class ProfilesApplicantsStatsComponent implements OnInit {
 		});
 	}
 
-	getJobApplicationData() {
-		this.candidateAnalyticsService.getJobseekerApplicationData().subscribe(data => {
-			this.jobApplicationData = data;
-		});
-	}
-
 	getProfilesApplicantsStats() {
-		this.candidateAnalyticsService
-			.getApplicantsBreakdownByJobApplications()
-			.subscribe(({ inactive_profile, completed_profile, incomplete_profile, total_candidate }) => {
-				this.profilesApplicantsStats = this.candidateAnalyticsService.getProfilesApplicantsStats({
-					inactive_profile,
-					completed_profile,
-					incomplete_profile,
-				});
-				this.totalNumberOfCandidates = total_candidate;
+		if (this.jobseekerData) {
+			const { inactive_profile, completed_profile, incomplete_profile, total_candidate } = this.jobseekerData;
+			this.profilesApplicantsStats = this.candidateAnalyticsService.getProfilesApplicantsStats({
+				inactive_profile,
+				completed_profile,
+				incomplete_profile,
 			});
+			this.totalNumberOfCandidates = total_candidate;
+		}
 	}
 }

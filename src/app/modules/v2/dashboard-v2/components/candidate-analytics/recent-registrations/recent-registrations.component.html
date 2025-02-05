@@ -7,6 +7,14 @@
 			<div class="d-flex no-gutters gap-1 ml-xxl-auto justify-content-end flex-wrap flex-grow-all-children w-100">
 				<hyr-dynamic-input-painter
 					class="col-12 col-sm-3"
+					[inputData]="education"
+					[formGroup]="formGroup"
+					(dropDownChanged)="handleFilterChanged({ event: $event.event })"
+					size="md"
+				>
+				</hyr-dynamic-input-painter>
+				<hyr-dynamic-input-painter
+					class="col-12 col-sm-3"
 					[inputData]="from"
 					[formGroup]="formGroup"
 					size="md"
@@ -31,14 +39,7 @@
 					"
 				>
 				</hyr-dynamic-input-painter>
-				<hyr-dynamic-input-painter
-					class="col-12 col-sm-3"
-					[inputData]="education"
-					[formGroup]="formGroup"
-					(dropDownChanged)="handleFilterChanged({ event: $event.event })"
-					size="md"
-				>
-				</hyr-dynamic-input-painter>
+
 				<hyr-dashboard-export
 					size="btn-md"
 					label="dashboard.export"
@@ -49,7 +50,7 @@
 		</div>
 	</ng-template>
 	<ng-template #itemTemplate>
-		<div class="d-flex border-bottom py-3 px-2 gap-1 no-gutters flex-grow-all-children bg-white">
+		<div class="d-flex flex-wrap border-bottom py-3 px-2 gap-1 no-gutters flex-grow-all-children bg-white">
 			<hyr-dynamic-input-painter
 				class="col-12 col-sm-4"
 				[inputData]="nationality"
@@ -82,12 +83,14 @@
 		>
 			<ng-template #itemTemplate>
 				<div
-					class="d-flex flex-wrap row-gap-2 no-gutters pt-3 flex-grow-all-children recent-registrations-container"
+					class="d-flex flex-wrap row-gap-2 no-gutters pt-3 flex-grow-all-children recent-registrations-container mb-5"
 				>
 					<div class="d-flex col-12 col-md-6 col-xxxl-4 px-3 pb-3 border-bottom" *ngFor="let user of users">
 						<hyr-recent-registrations-image [user]="user"></hyr-recent-registrations-image>
 						<div class="d-flex flex-column ml-2">
-							<span class="heading-color font-weight-bold">{{ user?._source?.full_name }}</span>
+							<span class="heading-color font-weight-bold text-truncate full-name-container">{{
+								user?._source?.full_name
+							}}</span>
 							<span class="text-color">{{ user?._source?.job_title }}</span>
 							<span
 								class="text-color"

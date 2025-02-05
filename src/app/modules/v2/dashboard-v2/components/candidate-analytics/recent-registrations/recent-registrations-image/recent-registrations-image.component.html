@@ -1,14 +1,12 @@
 <img
-	*ngIf="user?._source?.profileImage"
-	[src]="user?._source?.profileImage"
+	*ngIf="user?._source?.profile_picture"
+	[src]="getProfileImage({ imageId: user?._source?.profile_picture })"
 	[alt]="user?._source?.full_name"
 	class="profile-image rounded-circle"
 />
 
-<div *ngIf="!user?._source?.profileImage" class="d-flex">
-	<div
-		class="d-flex justify-content-center align-items-center text-primary rounded-lg profile-image rounded-circle bg-primary-100"
-	>
-		<i [ngClass]="['ri-user-2-fill']" [class.font-weight-bolder]="true" class="fs-40"></i>
+<div *ngIf="!user?._source?.profile_picture" class="d-flex">
+	<div class="d-flex align-items-center justify-content-center rounded-circle user-image profile-image">
+		<i class="ri-user-2-fill fs-24 text-primary"></i>
 	</div>
 </div>

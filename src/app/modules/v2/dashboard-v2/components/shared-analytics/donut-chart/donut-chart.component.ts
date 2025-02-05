@@ -1,6 +1,8 @@
 import { Component, Input } from '@angular/core';
 import { ChartDataset } from 'chart.js';
 import { ThemeService } from '../../../../../admin/settings/theme/theme.service';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { LANGUAGE } from '@shared/constants/website-settings';
 
 @Component({
 	selector: 'hyr-donut-chart',
@@ -12,23 +14,13 @@ export class DonutChartComponent {
 	@Input() totalNumber?: number = 0;
 	@Input() labels: string[] = [];
 	primaryColor;
-	constructor(private themeService: ThemeService) {
+	currentLang = LANGUAGE.EN;
+	LANGUAGE = LANGUAGE;
+	constructor(private themeService: ThemeService, private currentUserService: CurrentUserService) {
 		const { primary_color } = this.themeService.getSystemColors();
 		this.primaryColor = primary_color;
-		this.doughnutChartDatasets = [
-			{
-				data: [16, 8573, 105, 23],
-				backgroundColor: [
-					`${this.primaryColor}20`,
-					`${this.primaryColor}30`,
-					`${this.primaryColor}40`,
-					`${this.primaryColor}50`,
-				],
-			},
-		];
+		this.currentLang = this.currentUserService.getCurrentLanguage();
 	}
-	//TODO: this is dummy data, should be removed after integration
-	doughnutChartDatasets;
 	doughnutChartOptions = {
 		responsive: false,
 		spacing: 10,
@@ -40,4 +32,10 @@ export class DonutChartComponent {
 			},
 		},
 	};
+	getValuePercentage({ value }: { value: number }): number {
+		if (this.totalNumber) {
+			return Math.round((value / this.totalNumber) * 100);
+		}
+		return 0;
+	}
 }

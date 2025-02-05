@@ -311,6 +311,11 @@
         "job_seekers_registration_analysis": "Job Seekers Registration Analysis",
         "application": "Application",
         "education": "Education",
-        "no_of_applications": "{{noOfApplications}} Applications"
+        "no_of_applications": "{{noOfApplications}} Applications",
+        "social_media": "Social Media",
+        "job_portal":"Job Portal",
+        "agency": "Agencies",
+        "other": "Other"
+
     }
 }

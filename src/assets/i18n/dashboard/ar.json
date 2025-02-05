@@ -311,6 +311,10 @@
         "job_seekers_registration_analysis": "تحليل تسجيل الباحثين عن عمل",
         "application": "الطلبات",
         "education": "مجال الدراسة",
-        "no_of_applications": "{{noOfApplications}} طلبات"
+        "no_of_applications": "{{noOfApplications}} طلبات",
+        "social_media": "وسائل التواصل الاجتماعي",
+        "job_portal":"بوابة الوظائف",
+        "agency": "الوكالات",
+        "other": "أخرى"
     }
 }
