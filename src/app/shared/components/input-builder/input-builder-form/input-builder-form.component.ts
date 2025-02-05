@@ -491,7 +491,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		}
 
 		this.formGroup.addControl('inputTypes', this.inputsGenerator.generateFormControl(this.inputTypes));
-		if (!this.showTranslatedLabels) {
+		if (!this.showTranslatedLabels && this.showLabel) {
 			this.formGroup.addControl('inputLabel', this.inputsGenerator.generateFormControl(this.inputLabel));
 		}
 		this.formGroup.addControl('inputPlaceHolder', this.inputsGenerator.generateFormControl(this.inputPlaceHolder));

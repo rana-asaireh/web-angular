@@ -34,7 +34,7 @@ import {
 import { OfferBenefitsModalComponent } from '../offer-benefits-modal/offer-benefits-modal.component';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 import { RoutingDoc } from '@shared/models/routing-doc';
-import { RoutingDocService } from '../../../../../../offer-settings/routing-docs/service/routing-doc.service';
+import { RoutingDocService } from '@modules/admin/offer-settings/routing-docs/service/routing-doc.service';
 import { Stage } from '@shared/models/stages.model';
 import { City } from '@shared/models/countries-and-cities.model';
 import { DEBOUNCE_TIME, MIN_DATE } from '@shared/constants/general';
@@ -95,11 +95,6 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	numberOfDecimalDigits!: number;
 	editorConfig = {
 		readOnly: false,
-		allowedContent: true,
-		removeButtons: 'Subscript,Superscript',
-		autoGrow_minHeight: 250,
-		autoGrow_maxHeight: 800,
-		extraPlugins: ['pagebreak', 'bidi', 'font', 'justify', 'simpleImageUpload', 'autogrow'],
 	};
 	offerEditorContent = '';
 	routingDocEditorContent = '';
