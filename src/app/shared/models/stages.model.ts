@@ -43,6 +43,7 @@ export interface Stage {
 	custom_emails?: CustomEmail[];
 	cc_stakeholders_roles?: string[];
 	cc_stakeholders_emails?: string[];
+	cc_stakeholders_on_reject?: boolean;
 }
 
 export interface CustomEmail {
@@ -210,6 +211,7 @@ export interface StageDto {
 	on_site_candidate_signature: boolean;
 	order: number;
 	cc_stakeholders: boolean;
+	cc_stakeholders_on_reject: boolean;
 	allowed_joining_days: number[];
 	stage_template?: string;
 	offer_letters: string[];

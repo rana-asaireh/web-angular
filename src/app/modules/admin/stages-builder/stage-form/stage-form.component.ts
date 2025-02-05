@@ -53,6 +53,15 @@ export class StageFormComponent implements OnInit {
 			required: true,
 		},
 	});
+	ccStakeholdersOnReject: DynamicInput = {
+		key: 'cc_stakeholders_on_reject',
+		label: 'settings.stages_builder.cc_stakeholders_on_reject_v1',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			mainHint: 'settings.stages_builder.notify_hiring_managers_hint',
+		},
+	};
 	arabicName: InputBase<string> = new TextBox({
 		key: 'translationName',
 		label: 'settings.stages_builder.ar_stage_name',
@@ -295,6 +304,7 @@ export class StageFormComponent implements OnInit {
 			final_approver_signature_required: stageDetails.final_approver_signature_required,
 			with_routing_doc: stageDetails.with_routing_doc,
 			on_site_candidate_signature: stageDetails.on_site_candidate_signature,
+			cc_stakeholders_on_reject: !!stageDetails.cc_stakeholders_on_reject,
 		});
 		if (this.selectedAction?.name === this.ACTIONS.OFFER_CYCLE) {
 			this.loadofferLetters();

@@ -1534,6 +1534,7 @@
         "approved_by": "Approved by",
         "variable_name_v1": "Variable name",
         "cc_stakeholders": "CC Stakeholders",
+        "cc_stakeholders_on_reject_v1": "CC Stakeholders on Reject",
         "cc_stakeholders_hint": "Allow selecting predefined roles (Hiring Managers, Recruiters, Officers) or adding custom emails to receive stage notifications.",
         "press_enter_to_add_email" :"Press Enter to Add Email",
         "select_or_type_new_mail": "Select or Type New Mail",
