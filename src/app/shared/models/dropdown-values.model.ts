@@ -36,6 +36,7 @@ export interface Item {
 	key?: string;
 	fixed?: boolean;
 	inviews_id?: string;
+	job_seeker_value?: string;
 }
 
 export interface List {

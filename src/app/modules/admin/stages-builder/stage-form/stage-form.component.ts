@@ -9,7 +9,7 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import { ActionCategory, CustomEmail, Stage, StageAction } from '@shared/models/stages.model';
+import { ActionCategory, CheckListItem, CustomEmail, Stage, StageAction } from '@shared/models/stages.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { combineLatest, Observable } from 'rxjs';
@@ -31,6 +31,7 @@ import { SalaryScaleService } from '../../offer-settings/salary-scale/service/sa
 import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
 import { DndDropEvent } from 'ngx-drag-drop';
 import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
+import { objectDeepCopy } from '@shared/utilities/object';
 
 @Component({
 	selector: 'hyr-stage-form',
@@ -761,9 +762,9 @@ export class StageFormComponent implements OnInit {
 		};
 	}
 
-	editCheckListItem(category: ActionCategory, checkListToEdit: any, index: number): void {
+	editCheckListItem(category: ActionCategory, checkListToEdit: CheckListItem, index: number): void {
 		const modalReference = this.modalService.open(StageChecklistItemFormComponent, { size: 'xl', centered: true });
-		modalReference.componentInstance.itemObject = checkListToEdit;
+		modalReference.componentInstance.itemObject = objectDeepCopy(checkListToEdit);
 		modalReference.componentInstance.editMode = true;
 		modalReference.componentInstance.salaryScaleLevels = this.salaryScaleLevels;
 		modalReference.result.then(

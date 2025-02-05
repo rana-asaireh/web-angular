@@ -258,13 +258,7 @@ export class InterviewItemComponent implements OnInit {
 				icon: 'ri-close-circle-fill',
 				color: 'text-danger',
 				disabled: false,
-				conditions: !!(
-					this.currentApprover &&
-					this.allSubmitted &&
-					this.interview.shared_with_approvers &&
-					this.canApprove &&
-					this.currentApprover.status === EVALUATION_APPROVAL_STATUS.PENDING
-				),
+				conditions: this.getAcceptRejectConditions(),
 			},
 			{
 				key: INTERVIEWS_ACTION.ACCEPT,
@@ -272,13 +266,7 @@ export class InterviewItemComponent implements OnInit {
 				icon: 'ri-checkbox-circle-fill',
 				color: 'text-success',
 				disabled: false,
-				conditions: !!(
-					this.currentApprover &&
-					this.allSubmitted &&
-					this.interview.shared_with_approvers &&
-					this.canApprove &&
-					this.currentApprover.status === EVALUATION_APPROVAL_STATUS.PENDING
-				),
+				conditions: this.getAcceptRejectConditions(),
 			},
 		];
 		this.interviewActions = this.interviewActions.filter((action: { conditions: boolean }) => action.conditions);
@@ -550,9 +538,11 @@ export class InterviewItemComponent implements OnInit {
 		this.currentApprover = this.interview.approvers?.find(approver =>
 			this.currentUserService.isCurrentUserOrOnBehalfUserExist({ targetUserId: approver.approver._id }),
 		);
-		this.canApprove = !this.interview.approvers?.some(
-			(approver: InterviewApprover) => approver.status === EVALUATION_APPROVAL_STATUS.REJECTED,
-		);
+		const approvers = this.interview.approvers;
+		this.canApprove =
+			!approvers?.some(({ status }) => status === EVALUATION_APPROVAL_STATUS.REJECTED) &&
+			approvers?.some(({ status }) => status === EVALUATION_APPROVAL_STATUS.PENDING);
+
 		if (this.interview?.evaluation?.length) {
 			this.allSubmitted =
 				this.interview.evaluation.filter(
@@ -573,9 +563,11 @@ export class InterviewItemComponent implements OnInit {
 	}
 
 	acceptReject(status: number): void {
-		this.interviewService.acceptRejectEvaluation(this.interview?._id || '', status).subscribe(() => {
-			this.evaluationFormActionSubmitted.emit();
-		});
+		this.interviewService
+			.acceptRejectEvaluation({ interviewId: this.interview?._id || '', status })
+			.subscribe(() => {
+				this.evaluationFormActionSubmitted.emit();
+			});
 	}
 
 	getCv(): void {
@@ -672,5 +664,14 @@ export class InterviewItemComponent implements OnInit {
 				'talent_acquisition.additional_information',
 			);
 		}
+	}
+
+	getAcceptRejectConditions(): boolean {
+		return !!(
+			(this.isSuperAdmin || this?.currentApprover?.status === EVALUATION_APPROVAL_STATUS.PENDING) &&
+			this.allSubmitted &&
+			this.interview.shared_with_approvers &&
+			this.canApprove
+		);
 	}
 }

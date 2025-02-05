@@ -153,7 +153,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 				action: () => {
 					this.navigateToAnotherApplication.emit(JOB_APPLICATION_NAVIGATION.PREVIOUS);
 				},
-				label: 'talent_acquisition.move_to_previous_application',
+				label: 'talent_acquisition.move_to_previous_application_v1',
 				isAllowed: this.isAllowedCheck[APPLICANT_ACTIONS_KEYS.MOVE_TO_PREVIOUS_APPLICATION](),
 			},
 			{
@@ -163,7 +163,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 				action: () => {
 					this.navigateToAnotherApplication.emit(JOB_APPLICATION_NAVIGATION.NEXT);
 				},
-				label: 'talent_acquisition.move_to_next_application',
+				label: 'talent_acquisition.move_to_next_application_v1',
 				isAllowed: this.isAllowedCheck[APPLICANT_ACTIONS_KEYS.MOVE_TO_NEXT_APPLICATION](),
 			},
 		);

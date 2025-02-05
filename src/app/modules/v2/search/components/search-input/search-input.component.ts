@@ -5,6 +5,7 @@ import { PaginationService } from '@shared/components/hyr-ui/components/paginati
 import { JOB_POST_GENERAL } from '@shared/constants/general';
 import { CONTROLLER_TYPES } from '@shared/constants/inputs';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
+import { MAX_INPUT_CHARACTERS_LIMIT } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-search-input',
@@ -26,7 +27,9 @@ export class SearchInputComponent implements OnChanges {
 		key: JOB_POST_GENERAL.TERM,
 		label: '',
 		placeholder: 'fields_list.search',
-		validation: {},
+		validation: {
+			maxNumberLength: MAX_INPUT_CHARACTERS_LIMIT,
+		},
 		type: '',
 		options: [],
 		config: {

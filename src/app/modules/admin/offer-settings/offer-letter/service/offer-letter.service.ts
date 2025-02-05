@@ -5,12 +5,28 @@ import { map } from 'rxjs/operators';
 import { HttpClient } from '@angular/common/http';
 import { OfferLetterContent } from '@shared/models/offer-letter';
 import { replaceAllTemplateVariablesOccurrences } from '@shared/utilities/string';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { ADMIN_ROLES } from '@shared/constants/roles';
+import { OFFER_LETTER_TYPES } from '@shared/constants/offer-letter';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class OfferLetterService {
-	constructor(private http: HttpClient) {}
+	offerLetterTypeRolePermissions = {
+		[OFFER_LETTER_TYPES.ROUTING_DOCS]: {
+			canCreate: ADMIN_ROLES.ROUTING_DOC_CREATE,
+			canUpdate: ADMIN_ROLES.ROUTING_DOC_UPDATE,
+			canDelete: ADMIN_ROLES.ROUTING_DOC_DELETE,
+		},
+		[OFFER_LETTER_TYPES.OFFER_LETTER]: {
+			canCreate: ADMIN_ROLES.OFFER_LETTER_CREATE,
+			canUpdate: ADMIN_ROLES.OFFER_LETTER_UPDATE,
+			canDelete: ADMIN_ROLES.OFFER_LETTER_DELETE,
+		},
+	};
+
+	constructor(private http: HttpClient, private currentUserService: CurrentUserService) {}
 
 	/**
 	 * get offer letters list
@@ -110,5 +126,18 @@ export class OfferLetterService {
 			(content, varibale) => replaceAllTemplateVariablesOccurrences(content, varibale, ''),
 			offerLetterContent,
 		);
+	}
+
+	getOfferLetterRolePermissions({
+		offerType,
+	}: {
+		offerType: string;
+	}): { canCreate: boolean; canUpdate: boolean; canDelete: boolean } {
+		const permissions = this.offerLetterTypeRolePermissions[offerType];
+		return {
+			canCreate: this.currentUserService.hasPermission(permissions.canCreate),
+			canUpdate: this.currentUserService.hasPermission(permissions.canUpdate),
+			canDelete: this.currentUserService.hasPermission(permissions.canDelete),
+		};
 	}
 }

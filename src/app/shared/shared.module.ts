@@ -176,6 +176,7 @@ import { InputColorComponent } from '@modules/admin/settings/theme/input-color/i
 import { ExportableFieldsComponent } from './components/exportable-fields/exportable-fields.component';
 import { ExportFieldsCheckboxComponent } from './components/exportable-fields-checkbox/exportable-fields-checkbox.component';
 import { ExportApplicationsFieldsComponent } from './components/export-applications-fields/export-applications-fields.component';
+import { ScoreComponent } from '@shared/components/hyr-ui/components/score/score.component';
 import { InterviewDetailsComponent } from '@modules/admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/interview-action-form/interview-details/interview-details.component';
 
 const components = [
@@ -343,6 +344,7 @@ const components = [
 	ExportFieldsCheckboxComponent,
 	ExportableFieldsComponent,
 	ExportApplicationsFieldsComponent,
+	ScoreComponent,
 ];
 
 @NgModule({
