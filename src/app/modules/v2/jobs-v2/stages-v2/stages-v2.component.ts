@@ -764,6 +764,7 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 			interviewers: data.interview_details.interviewers,
 			slots: getInterviewPayloadSlots(data.interview_details),
 			ends_at: endsAt,
+			approvers: data?.interview_details?.approvers,
 		};
 		const body = {
 			applications: data.applications,
