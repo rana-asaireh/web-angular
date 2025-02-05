@@ -765,8 +765,9 @@ export class StageFormComponent implements OnInit {
 				? checkListItem.selectedCountryOfResidence?.map((nationality: any) => nationality.key)
 				: undefined,
 
-			cc_stakeholders:
-				!!checkListItem.cc_stakeholders_roles?.length || checkListItem.cc_stakeholders_emails?.length,
+			cc_stakeholders: !!(
+				checkListItem.cc_stakeholders_roles?.length || checkListItem.cc_stakeholders_emails?.length
+			),
 		};
 	}
 
