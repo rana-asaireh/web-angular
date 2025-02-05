@@ -151,7 +151,15 @@ export class ChecklistItemService {
 		checklistValues: ChecklistResponse[],
 	): ActionCategory {
 		const checkListWithCurrentApprover = category?.check_list?.map((checkListItem: CheckListItem) => {
-			const { incharge, incharge_officers, incharge_levels, current_approver, can_confirm, actions } =
+			const {
+				incharge,
+				incharge_officers,
+				incharge_levels,
+				current_approver,
+				can_confirm,
+				actions,
+				cc_stakeholders_roles = [],
+			} =
 				checklistValues?.find(checklistValuesItem => checklistValuesItem?.checklist?._id === checkListItem?._id)
 					?.checklist || {};
 
@@ -162,6 +170,7 @@ export class ChecklistItemService {
 				incharge_levels: incharge_levels || checkListItem?.incharge_levels,
 				current_approver: current_approver as Approver,
 				can_confirm: can_confirm as Approver[],
+				cc_stakeholders_roles,
 				actions: actions || [],
 			};
 		});

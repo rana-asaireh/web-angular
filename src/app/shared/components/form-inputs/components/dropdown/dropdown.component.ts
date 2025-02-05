@@ -70,7 +70,7 @@ export class DropdownComponent implements OnInit, OnChanges {
 		this.searchChanged.next(event.term);
 	}
 
-	changed(id: string | Event): void {
+	changed(id: string | string[]): void {
 		// To prevent emitting form control event bubbling
 		if (typeof id === 'object' && 'bubbles' in id) {
 			return;

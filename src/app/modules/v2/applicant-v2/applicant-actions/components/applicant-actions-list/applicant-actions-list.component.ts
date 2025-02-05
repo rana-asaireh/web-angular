@@ -862,24 +862,14 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 		applicantDataId: string;
 		nextStageId: string;
 		notifyCandidate: boolean;
-		htmlProfile?: string;
+		htmlProfile: string;
 	}): void {
-		this.talentAcquisitionService
-			.moveToStage(
-				result.applicantDataId,
-				result.nextStageId,
-				result.notifyCandidate,
-				result.htmlProfile !== '' ? result.htmlProfile : '',
-			)
-			.subscribe(() => {
-				this.toastService.show(
-					this.translateService.instant('talent_acquisition.candidate_moved_successfully'),
-					{
-						classname: 'bg-success text-light',
-					},
-				);
-				this.actionPerformed.emit({ actionName: APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_NEXT_STAGE });
+		this.talentAcquisitionService.moveToStage(result).subscribe(() => {
+			this.toastService.show(this.translateService.instant('talent_acquisition.candidate_moved_successfully'), {
+				classname: 'bg-success text-light',
 			});
+			this.actionPerformed.emit({ actionName: APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_NEXT_STAGE });
+		});
 	}
 
 	generateIsAllowedCheck() {

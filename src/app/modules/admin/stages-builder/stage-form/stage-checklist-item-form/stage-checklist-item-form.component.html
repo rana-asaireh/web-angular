@@ -449,6 +449,15 @@
 				</div>
 			</div>
 		</div>
+		<div class="col-12 p-4 border-top" *ngIf="form && hasApprovers">
+			<hyr-cc-stakeholder
+				[formGroup]="form"
+				[showStakeholderCheckbox]="false"
+				[showStakeholderMainTitle]="true"
+				[canAddEmail]="true"
+				[itemDetails]="itemObject"
+			></hyr-cc-stakeholder>
+		</div>
 		<div class="col-12 p-4 border-top" *ngIf="form && form.value?.inputTypes === DYNAMIC_DOCUMENT">
 			<label class="font-weight-bolder mb-2">
 				{{ 'settings.stages_builder.send_by_email' | translate }}
