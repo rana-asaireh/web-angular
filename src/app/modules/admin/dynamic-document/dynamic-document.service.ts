@@ -27,6 +27,8 @@ import { EmergencyContentDetail } from '@shared/models/emergency-content-detail.
 import { PopulatedEducationInformationItem } from '@shared/models/education.model';
 import { SUMMARY_OF_QUALIFICATIONS_TABLE_HEADERS } from '@shared/constants/dynamic-document';
 import { TableService } from '@shared/services/table.service';
+import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
+import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -40,6 +42,7 @@ export class DynamicDocumentService {
 		private currentUserService: CurrentUserService,
 		private themeService: ThemeService,
 		private tableService: TableService,
+		private getFieldTranslation: getFieldTranslationPipe,
 	) {}
 
 	getAll(params: any = {}): Observable<DynamicDocumentsList> {
@@ -84,6 +87,7 @@ export class DynamicDocumentService {
 		currentAnswer: any,
 		currentStage?: Stage,
 		hospitalId?: string,
+		projectLocations?: DropdownListItem[],
 	): Observable<DynamicDocument> {
 		return new Observable(subscribe => {
 			const dataLoader = [this.getById(id), this.themeService.themeObservable$];
@@ -282,6 +286,15 @@ export class DynamicDocumentService {
 								name: '${Summary_of_Qualification}',
 								value: summaryOfQualificationTable,
 							},
+							{
+								name: '${Project_Location}',
+								value:
+									projectLocations
+										?.map((projectLocation: DropdownListItem) =>
+											this.getFieldTranslation.transform(projectLocation, 'job_seeker'),
+										)
+										?.join(comma) || '',
+							},
 						];
 
 						if (currentStage) {
@@ -435,9 +448,6 @@ export class DynamicDocumentService {
 			documentContent = replaceAllTemplateVariablesOccurrences(documentContent, variable.name, variable.value);
 		});
 
-		// this line removes all placeholders in the format ${Placeholder_Name}.
-		// example: ${Project_Location} will be removed if no replacement value is provided.
-		documentContent = documentContent.replace(/\${[^}]+}/g, '');
 		data.content = this.fillInputsWithValues(documentContent, currentAnswer);
 		subscribe.next(data);
 	}
