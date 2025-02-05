@@ -1722,6 +1722,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 			...this.officerApprovers,
 			options: twoWayUpload ? this.dropDownOptions : availableOptions,
 		};
+		this.getCanConfirm(this.form?.getRawValue());
 	}
 
 	filterAvailableOfficersOptions(): Option[] {
