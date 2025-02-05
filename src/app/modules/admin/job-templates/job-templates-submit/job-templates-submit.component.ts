@@ -13,6 +13,7 @@ import { JobTemplate } from '@shared/models/job-template.model';
 import { SystemLanguage } from '@shared/models/system-languages.model';
 import { DictionaryLanguagesService } from 'src/app/modules/technical-settings/system-languages/dictionary-languages.service';
 import { objectWithoutNullableDataV2 } from '@shared/utilities/object';
+import { MAX_INPUT_CHARACTERS_LIMIT } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-job-templates-submit',
@@ -170,9 +171,11 @@ export class JobTemplatesSubmitComponent implements OnInit, AfterViewInit {
 
 	changeLanguage(language: string): void {
 		if (language !== this.defaultLanguage) {
-			this.formGroup.get('job_title')?.setValidators(Validators.maxLength(256));
+			this.formGroup.get('job_title')?.setValidators(Validators.maxLength(MAX_INPUT_CHARACTERS_LIMIT));
 		} else {
-			this.formGroup.get('job_title')?.setValidators([Validators.required, Validators.maxLength(256)]);
+			this.formGroup
+				.get('job_title')
+				?.setValidators([Validators.required, Validators.maxLength(MAX_INPUT_CHARACTERS_LIMIT)]);
 		}
 		this.formGroup.get('job_title')?.updateValueAndValidity();
 		this.generateTranslations();
