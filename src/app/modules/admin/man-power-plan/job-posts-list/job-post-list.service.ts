@@ -1039,7 +1039,7 @@ export class JobPostListService {
 			});
 	}
 
-	findJobsByIds({
+	getSelectedJobs({
 		selectedJobsIds,
 		jobPostList,
 	}: {

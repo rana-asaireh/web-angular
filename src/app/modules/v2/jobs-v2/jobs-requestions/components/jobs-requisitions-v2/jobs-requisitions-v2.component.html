@@ -39,7 +39,7 @@
 		(selectCurrentPage)="onSelectFirstPage($event)"
 		(selectAllPages)="onSelectAllPages({ isSelected: $event })"
 		(dataReseted)="dataReseted()"
-		[currentPageCheckboxInputValue]="currentPageCheckboxInputValue"
+		[isCurrentPageSelected]="isCurrentPageSelected"
 		[jobPostList]="jobPostList.docs"
 	>
 	</hyr-job-post-selection>

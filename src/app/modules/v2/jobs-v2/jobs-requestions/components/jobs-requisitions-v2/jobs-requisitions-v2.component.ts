@@ -76,7 +76,7 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 		deleteJob: (event: EditJobPostEvent) => this.deleteJobPostItem(event),
 	};
 	pendingJobsCheckboxes: { [key: string]: Checkbox } = {};
-	currentPageCheckboxInputValue = false;
+	isCurrentPageSelected = false;
 	selectedJobPostList: JobPost[] = [];
 	allPendingJobs: JobPost[] = [];
 
@@ -328,7 +328,7 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 		}
 		// to force onchange in selection component, we need to change ref
 		this.selectedJobs = [...this.selectedJobs];
-		this.currentPageCheckboxInputValue = this.selectedJobs.length === 0;
+		this.isCurrentPageSelected = this.selectedJobs.length === 0;
 	}
 
 	onSelectAllPages({ isSelected }: { isSelected: boolean }): void {

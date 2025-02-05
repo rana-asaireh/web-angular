@@ -34,11 +34,11 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 	@Output() selectCurrentPage = new EventEmitter<boolean>();
 	@Output() selectAllPages = new EventEmitter();
 	@Output() dataReseted = new EventEmitter();
-	@Input() currentPageCheckboxInputValue = false;
+	@Input() isCurrentPageSelected = false;
 	form: FormGroup = new FormGroup({});
 	actions: JobAction[] = [];
 	numberOfSelectedPendingJobs = 0;
-	selectAllPagesCheckboxInputValue = false;
+	isAllPagesSelected = false;
 	AssignRecruiterWebSettingEnabled = false;
 	currentUserCanAssignRecruiter = false;
 	addRecruiterModalRef: NgbModalRef | null = null;
@@ -112,8 +112,8 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes?.selectedJobs?.currentValue) {
 			this.getNumberOfSelectedPendingJobs();
-			if (!this.selectAllPagesCheckboxInputValue) {
-				this.prepareJobList();
+			if (!this.isAllPagesSelected) {
+				this.getSelectedJobsList();
 			}
 			this.checkHasSelectedPendingJobs();
 			if (this.numberOfSelectedPendingJobs === 0) {
@@ -147,9 +147,7 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 				(this.currentUserCanAssignRecruiter ||
 					this.currentUserService.isSuperAdmin() ||
 					this.currentUserService.isSiteEmployer()) &&
-				(this.numberOfSelectedPendingJobs ||
-					this.selectedJobPostList.length ||
-					this.selectAllPagesCheckboxInputValue)
+				(this.numberOfSelectedPendingJobs || this.selectedJobPostList.length || this.isAllPagesSelected)
 			) {
 				this.openAddRecruiterModal(action);
 				return;
@@ -158,31 +156,29 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 		}
 	}
 
-	prepareJobList(): void {
-		this.selectedJobPostList = this.jobPostListService.findJobsByIds({
+	getSelectedJobsList(): void {
+		this.selectedJobPostList = this.jobPostListService.getSelectedJobs({
 			selectedJobsIds: this.selectedJobs,
 			jobPostList: this.jobPostList,
 		});
 	}
 
 	openAddRecruiterModal(action: JobAction): void {
-		const currentSelectedPendingJobs: JobPost[] = this.getCurrentAllSelectedPendingJobs();
-		if (
-			this.numberOfSelectedPendingJobs &&
-			!this.selectedJobPostList.length &&
-			!this.selectAllPagesCheckboxInputValue
-		) {
-			this.prepareJobList();
+		if (this.numberOfSelectedPendingJobs && !this.selectedJobPostList.length && !this.isAllPagesSelected) {
+			this.getSelectedJobsList();
 		}
 		this.addRecruiterModalRef = this.modalService.open(AddRecruiterModalComponent, {
 			centered: true,
 			backdrop: 'static',
 		});
-		this.addRecruiterModalRef.componentInstance.jobPostList = this.selectAllPagesCheckboxInputValue
-			? currentSelectedPendingJobs
+		this.addRecruiterModalRef.componentInstance.jobPostList = this.isAllPagesSelected
+			? this.jobPostListService.getSelectedJobs({
+					selectedJobsIds: this.selectedJobs,
+					jobPostList: this.selectedJobPostList,
+			  })
 			: this.selectedJobPostList;
 		this.addRecruiterModalRef.componentInstance.bulkApprove = true;
-		this.addRecruiterModalRef.componentInstance.selectAllJobs = this.selectAllPagesCheckboxInputValue;
+		this.addRecruiterModalRef.componentInstance.selectAllJobs = this.isAllPagesSelected;
 		this.addRecruiterModalRef.componentInstance.selectedJobs = this.selectedJobs;
 		this.addRecruiterModalRef.result.then(
 			(data: any) => {
@@ -192,15 +188,6 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 			},
 			() => {},
 		);
-	}
-
-	getCurrentAllSelectedPendingJobs(): JobPost[] {
-		return this.selectAllPagesCheckboxInputValue
-			? this.jobPostListService.findJobsByIds({
-					selectedJobsIds: this.selectedJobs,
-					jobPostList: this.selectedJobPostList,
-			  })
-			: [];
 	}
 
 	// preform an action on job post like: approve, reject
@@ -273,7 +260,7 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 
 	checkboxUpdated(event: any): void {
 		const checked = event.control.value;
-		this.selectAllPagesCheckboxInputValue = false;
+		this.isAllPagesSelected = false;
 		this.selectFirstPage.value = checked;
 		this.form.controls.selectFirstPage.setValue(checked);
 		this.getNumberOfSelectedPendingJobs();
@@ -304,8 +291,8 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 
 	selectAllCheckboxUpdated(event: any): void {
 		this.checkboxUpdated({ control: { value: false } });
-		this.selectAllPagesCheckboxInputValue = event.control.value;
-		this.selectAllPages.emit(this.selectAllPagesCheckboxInputValue);
+		this.isAllPagesSelected = event.control.value;
+		this.selectAllPages.emit(this.isAllPagesSelected);
 	}
 
 	setAllSelected(): void {
@@ -335,16 +322,15 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 
 	checkHasSelectedPendingJobs(): void {
 		this.hasSelectedItems =
-			(this.selectAllPagesCheckboxInputValue && !this.numberOfSelectedPendingJobs) ||
-			(!this.selectAllPagesCheckboxInputValue &&
-				(!!this.selectFirstPage?.value || !!this.numberOfSelectedPendingJobs));
+			(this.isAllPagesSelected && !this.numberOfSelectedPendingJobs) ||
+			(!this.isAllPagesSelected && (!!this.selectFirstPage?.value || !!this.numberOfSelectedPendingJobs));
 	}
 
 	resetJobSelectionStates(): void {
 		this.form?.controls?.selectFirstPage?.setValue(false);
 		this.selectFirstPage.value = false;
 		this.selectedJobs = [];
-		this.selectAllPagesCheckboxInputValue = false;
+		this.isAllPagesSelected = false;
 		this.numberOfSelectedPendingJobs = 0;
 		this.form?.controls?.selectAllPage?.setValue(false);
 		this.dataReseted.emit();

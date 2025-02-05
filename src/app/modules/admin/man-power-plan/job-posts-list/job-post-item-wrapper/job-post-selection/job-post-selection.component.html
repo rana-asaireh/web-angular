@@ -35,7 +35,7 @@
 				</span>
 				<span
 					class="font-weight-bold text-color"
-					*ngIf="selectAllPagesCheckboxInputValue && numberOfSelectedPendingJobs > 0"
+					*ngIf="isAllPagesSelected && numberOfSelectedPendingJobs > 0"
 					[ngbTooltip]="'man_power_plan.all_pages_selected_tooltip' | translate"
 				>
 					{{ 'man_power_plan.all_pages_selected' | translate }}
