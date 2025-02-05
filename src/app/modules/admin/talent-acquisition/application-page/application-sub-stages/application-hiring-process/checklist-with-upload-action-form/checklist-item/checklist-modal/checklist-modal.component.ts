@@ -19,6 +19,7 @@ export class ChecklistModalComponent implements OnInit {
 	formGroup: FormGroup = new FormGroup({});
 	modalSchema!: ModalWrapper;
 	canShowStakeHolders = false;
+	bodyMessage = '';
 	rejectionReason: DynamicInput = {
 		key: 'reason',
 		label: '',
@@ -50,11 +51,13 @@ export class ChecklistModalComponent implements OnInit {
 
 	initializeModalSchema(): void {
 		this.modalSchema = {
-			title: this.isAccept
-				? 'talent_acquisition.document_confirmation_approve_message'
-				: 'talent_acquisition.document_confirmation_message_rejection',
+			title: this.isAccept ? 'talent_acquisition.approve' : 'talent_acquisition.reason_for_rejection',
+
 			submitLabel: 'others.submit',
 		};
+		this.bodyMessage = this.isAccept
+			? 'talent_acquisition.document_confirmation_approve_message'
+			: 'talent_acquisition.document_confirmation_message_rejection';
 	}
 
 	submit(): void {

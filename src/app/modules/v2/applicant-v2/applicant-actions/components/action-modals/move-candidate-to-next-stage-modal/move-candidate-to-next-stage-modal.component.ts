@@ -15,7 +15,6 @@ import { STAGE_ACTIONS, STAGE_EMAIL, STAGE_ORDER } from '@shared/constants/stage
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { ADMIN_ROLES } from '@shared/constants/roles';
 import { StagesBuilderService } from '@modules/admin/stages-builder/stages-builder.service';
 @Component({
 	selector: 'hyr-move-candidate-to-next-stage-modal',
@@ -51,13 +50,13 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 	ngOnInit(): void {
 		let cuurentStageIndex = -1;
 		this.cuurentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
-		this.canShowNotifyCcStakeHolder = this.currentUserService.hasPermission(ADMIN_ROLES.ABILITY_TO_CREATE_TAGS);
 		if (this.applicantData) {
 			cuurentStageIndex = this.jobDetails.stages_clone.findIndex(
 				stage => stage._id === this.applicantData.current_stage.stage._id,
 			);
 			this.nextStage = this.jobDetails.stages_clone[cuurentStageIndex + 1];
 		}
+		this.canShowNotifyCcStakeHolder = !!this.nextStage.cc_stakeholders;
 		this.getModalData();
 		this.getEmailTemplate();
 		this.getWebsiteSettings();
