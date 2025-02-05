@@ -95,6 +95,12 @@
 							>
 						</div>
 					</div>
+					<hyr-no-results-found
+						*ngIf="!users.length"
+						[noResultsFound]="!users?.length"
+						[withH100]="true"
+						class="w-100"
+					></hyr-no-results-found>
 				</div>
 			</ng-template>
 		</hyr-scrollable-container-wrapper>
