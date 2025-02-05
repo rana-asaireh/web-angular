@@ -204,12 +204,16 @@ export class InputDependencyFormComponent implements OnChanges {
 			this.formGroup.getRawValue()?.inputTypes === INPUT_BUILDER_TYPES.DROPDOWN_LIST;
 
 		const affectingValue = this.inputDependencies?.[this.dependencyIndex]?.affecting_field_value;
-		const generatedAfectingValue = Array.isArray(affectingValue) ? affectingValue[0] : affectingValue;
 		const affectingFieldValueType = showDropDownList
 			? INPUT_BUILDER_TYPES.DROPDOWN_LIST
 			: this.formGroup.getRawValue()?.inputTypes === INPUT_BUILDER_TYPES.DROPDOWN_VALUES
 			? INPUT_BUILDER_TYPES.DROPDOWN_VALUES
 			: INPUT_BUILDER_TYPES.DATE;
+
+		const generatedAfectingValue =
+			Array.isArray(affectingValue) && affectingFieldValueType === INPUT_BUILDER_TYPES.DATE
+				? affectingValue[0]
+				: affectingValue;
 
 		this.affectingFieldValue = {
 			key: 'affecting_field_value',

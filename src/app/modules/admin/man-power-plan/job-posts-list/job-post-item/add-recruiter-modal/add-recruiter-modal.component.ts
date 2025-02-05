@@ -21,7 +21,6 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 export class AddRecruiterModalComponent implements OnInit {
 	@Input() orgStructureId!: string;
 	@Input() jobPostId!: string;
-	@Input() jobPost!: JobPost;
 	@Input() jobPostList: JobPost[] = [];
 	@Input() allSelectedJobPostList: JobPost[] = [];
 	@Input() bulkApprove = false;
@@ -188,7 +187,7 @@ export class AddRecruiterModalComponent implements OnInit {
 				})
 				.subscribe(
 					() => {
-						this.activeModal.close(1);
+						this.activeModal.close({ isSubmitted: true });
 					},
 					() => {
 						this.isSubmitting = false;
@@ -199,7 +198,7 @@ export class AddRecruiterModalComponent implements OnInit {
 				.assignRecruiter({ jobPostId: this.jobPostId, recruiters: this.form.value.recruiters || [] })
 				.subscribe(
 					() => {
-						this.activeModal.close(1);
+						this.activeModal.close({ isSubmitted: true });
 					},
 					() => {
 						this.isSubmitting = false;

@@ -6,7 +6,6 @@ import {
 	DEFAULT_DATE_TIME_FORMAT,
 	DEFAULT_EVALUATION_FORM_SCORE,
 	EVALUATION_APPROVAL_STATUS,
-	NUMBER_ROUND_2_DIGITS,
 } from '@shared/constants/general';
 import {
 	Category,
@@ -60,7 +59,6 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 	contentToBeViewed?: EvaluationContentToBeViewed = undefined;
 	scoreFullMark = 5;
 	evaluationFormScore!: number;
-	NUMBER_ROUND_2_DIGITS = NUMBER_ROUND_2_DIGITS;
 	hideQuestionWeight = false;
 	fullNamePipe = new FullNamePipe();
 	modalSchema: ModalWrapper = {

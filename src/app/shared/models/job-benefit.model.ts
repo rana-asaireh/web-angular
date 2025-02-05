@@ -62,6 +62,7 @@ export interface BenefitItem {
 	candidate_nationalities: DropdownListItem[];
 	benefits: Benefit[][];
 	created_by: CreatedBy;
+	type: string;
 }
 
 export interface JobBenefit {
