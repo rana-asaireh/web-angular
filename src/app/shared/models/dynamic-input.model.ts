@@ -148,6 +148,7 @@ export interface DynamicInputConfigs {
 	uploadStarted?: ({ fileKey }: { fileKey: string }) => void;
 	fileUploaded?: () => void;
 	uploadFailed?: () => void;
+	isUploadedFilePublic?: boolean;
 }
 
 export interface Validations {

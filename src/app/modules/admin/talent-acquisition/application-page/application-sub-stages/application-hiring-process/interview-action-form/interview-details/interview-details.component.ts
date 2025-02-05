@@ -9,10 +9,10 @@ import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 import spacetime from 'spacetime';
 import { INTERVIEW_CHANNEL } from '@shared/constants/stages';
 import { getClickableLink } from '@shared/utilities/url';
-import { InterviewDateTimePopUpComponent } from '@shared/components/interviews/interview-slot-details/interview-date-time-pop-up/interview-date-time-pop-up.component';
 import { ExtraFieldsService } from '@v2/extra-fields-v2/services/extra-fields.service';
 import { EXTRA_FIELD_GROUP } from '@shared/constants/extra-fields';
 import { ExtraFieldValue } from '@shared/models/extra-field.model';
+import { InterviewService } from '@modules/admin/talent-acquisition/services/interview.service';
 @Component({
 	selector: 'hyr-interview-details',
 	templateUrl: './interview-details.component.html',
@@ -21,6 +21,7 @@ import { ExtraFieldValue } from '@shared/models/extra-field.model';
 export class InterviewDetailsComponent implements OnChanges {
 	@Input() stage?: string;
 	@Input() interview!: InterviewGETModel;
+	@Input() isjobSeekerView = false;
 	@ViewChild('interviewDateTimePopup') interviewDateTimePopup: any;
 	interviewLocation: LocationGetModel | undefined;
 	INTERVIEW_CHANNEL = INTERVIEW_CHANNEL;
@@ -30,12 +31,19 @@ export class InterviewDetailsComponent implements OnChanges {
 	interviewLink?: string;
 	interviewers?: string[];
 	extraFieldValues: ExtraFieldValue[] = [];
+	isBulkInterview = false;
+	isBulkInterviewAndNotFromSeekerSide = false;
+	canViewTimeDetailsForInterviewButton = false;
+	canViewTimeDetailsInterview = false;
+	gmtWithTimezone = '';
+	passCode = '';
 
 	constructor(
 		public modalService: NgbModal,
 		public locationsService: LocationsService,
 		public translateService: TranslateService,
 		private extraFieldsService: ExtraFieldsService,
+		public interviewService: InterviewService,
 	) {
 		this.fullNamePipe = new FullNamePipe();
 		this.localizedDatePipe = new LocalizedDatePipe(translateService);
@@ -46,6 +54,13 @@ export class InterviewDetailsComponent implements OnChanges {
 			const interviewTimeZoneOffset = spacetime.now().offset() / 60;
 			this.timeZoneOffset =
 				interviewTimeZoneOffset >= 0 ? `+${interviewTimeZoneOffset}` : `${interviewTimeZoneOffset}`;
+			this.updateInterviewVisibilityVariables();
+			if (this.isBulkInterview) {
+				this.gmtWithTimezone = this.interviewService.modifyGmtWithTimeZone({
+					timezone: this.interview.timezone,
+					timezoneOffset: this.timeZoneOffset || '',
+				});
+			}
 			if (this.interview.details.type === INTERVIEW_CHANNEL.FACE_TO_FACE && this.interview.details.address) {
 				this.interviewLocation = this.interview.details.address;
 			}
@@ -61,13 +76,17 @@ export class InterviewDetailsComponent implements OnChanges {
 		}
 	}
 
-	openTimeDetailsForInterview(interview: InterviewGETModel): void {
-		const interviewDateTimePopUp = this.modalService.open(InterviewDateTimePopUpComponent);
-		interviewDateTimePopUp.componentInstance.timeSlots = interview.slots;
-		interviewDateTimePopUp.result.then(
-			() => {},
-			() => {},
-		);
+	updateInterviewVisibilityVariables(): void {
+		// Because normal interview doesn't have start from variable
+		this.passCode = this.interview?.details?.online_meetings[0]?.passcode;
+		this.isBulkInterview = !!this.interview.start_from;
+		this.canViewTimeDetailsInterview =
+			// check if it is bulk interview and has slots , or if it's normal interview and has calender time slots
+			this.canViewTimeDetailsForInterviewButton = !!(
+				(!this.isjobSeekerView && this.isBulkInterview && this.interview.time_slots.length) ||
+				(!this.interview?.details?.response?.accepted && this.interview?.slots?.length > 1)
+			);
+		this.isBulkInterviewAndNotFromSeekerSide = !!(this.isBulkInterview && !this.isjobSeekerView);
 	}
 
 	loadAdditionalInfo(): void {

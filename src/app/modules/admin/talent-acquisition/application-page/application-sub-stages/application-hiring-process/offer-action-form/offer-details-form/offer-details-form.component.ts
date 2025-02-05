@@ -34,7 +34,7 @@ import {
 import { OfferBenefitsModalComponent } from '../offer-benefits-modal/offer-benefits-modal.component';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 import { RoutingDoc } from '@shared/models/routing-doc';
-import { RoutingDocService } from '../../../../../../offer-settings/routing-docs/service/routing-doc.service';
+import { RoutingDocService } from '@modules/admin/offer-settings/routing-docs/service/routing-doc.service';
 import { Stage } from '@shared/models/stages.model';
 import { City } from '@shared/models/countries-and-cities.model';
 import { DEBOUNCE_TIME, MIN_DATE } from '@shared/constants/general';
@@ -95,11 +95,6 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	numberOfDecimalDigits!: number;
 	editorConfig = {
 		readOnly: false,
-		allowedContent: true,
-		removeButtons: 'Subscript,Superscript',
-		autoGrow_minHeight: 250,
-		autoGrow_maxHeight: 800,
-		extraPlugins: ['pagebreak', 'bidi', 'font', 'justify', 'simpleImageUpload', 'autogrow'],
 	};
 	offerEditorContent = '';
 	routingDocEditorContent = '';
@@ -1155,6 +1150,16 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		const formattedDate = new LocalizedDatePipe(this.translateService);
 		const pluralTranslate = new PluralTranslatePipe(this.currentUserService);
 		const arabicLanguageKey = LANGUAGE.AR.toUpperCase();
+
+		const customFields = this.application?.jobseeker?.custom_fields ?? {};
+		const fullNameArFields = customFields.full_name_in_ar?.[0] ?? customFields;
+		const { _saudi_id_text_input_float: saudiId = '', additional_details_: additionalDetails = [] } = customFields;
+		const {
+			_first_name_ar_text_input: firstNameAr = '',
+			_last_name_ar_text_input: lastNameAr = '',
+			_father_name_ar_text_input: fatherNameAr = '',
+		} = fullNameArFields;
+
 		const variablesToReplace = [
 			{
 				name: '${Job_Title}',
@@ -1459,27 +1464,29 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			},
 			{
 				name: '${Applicant_Name_Ar}',
-				value:
-					(this.application?.jobseeker?.custom_fields?.full_name_in_ar?.[0]?._first_name_ar_text_input ||
-						'') +
-					(this.application?.jobseeker?.custom_fields?.full_name_in_ar?.[0]?._first_name_ar_text_input
-						? ' '
-						: '') +
-					(this.application?.jobseeker?.custom_fields?.full_name_in_ar?.[0]?._last_name_ar_text_input || ''),
+				value: this.getFullNameInArabic(),
 			},
 			{
 				name: '${Saudi_ID}',
-				value:
-					this.application?.jobseeker?.custom_fields?._saudi_id_text_input_float ||
-					this.application?.jobseeker?.custom_fields?.additional_details_?.[0]
-						?.national_id_or_passport_text_input ||
-					'',
+				value: saudiId || additionalDetails?.[0]?.national_id_or_passport_text_input || '',
 			},
 			{
 				name: '${interviewers_list}',
 				value:
 					this.application?.interview?.interviewers?.map(obj => obj?.interviewer?.full_name).join(' , ') ||
 					'',
+			},
+			{
+				name: '${First_Name_Ar}',
+				value: firstNameAr || '',
+			},
+			{
+				name: '${Last_Name_Ar}',
+				value: lastNameAr || '',
+			},
+			{
+				name: '${Father_Name_AR}',
+				value: fatherNameAr || '',
 			},
 		];
 
@@ -1592,6 +1599,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			showSalaryOutOfRangeWarning: false,
 		};
 	}
+
 	formatBenefitsPayload(): BenefitsDetails {
 		return {
 			base_salary: this.formGroup?.get('salaryToBeOffer')?.value,
@@ -1599,5 +1607,19 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			benefits: this.calculatedBenefits?.benefits,
 			currency: this.generatedCurrency,
 		};
+	}
+
+	getFullNameInArabic(): string {
+		const fullNameFields = this.application?.jobseeker?.custom_fields?.full_name_in_ar?.[0];
+
+		if (!fullNameFields) {
+			return '';
+		}
+
+		const firstName = fullNameFields._first_name_ar_text_input;
+		const fatherName = fullNameFields._father_name_ar_text_input;
+		const lastName = fullNameFields._last_name_ar_text_input;
+
+		return [firstName, fatherName, lastName].filter(Boolean).join(' ');
 	}
 }

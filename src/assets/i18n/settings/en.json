@@ -188,6 +188,8 @@
         "edit_user_delegation":"Edit User Delegation"
     },
     "dropdown_values": {
+        "coordinator_name" :"Coordinator’s Name",
+        "coordinator_phone_number" :"Coordinator’s Phone Number",
         "logo":"Logo",
         "theme":"Theme Color",
         "company":"Company",

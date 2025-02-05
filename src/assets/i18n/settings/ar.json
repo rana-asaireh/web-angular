@@ -186,6 +186,8 @@
             "edit_user_delegation": "تعديل تفويض المستخدم"
         },
         "dropdown_values": {
+            "coordinator_name" :"اسم المُنسّق",
+            "coordinator_phone_number" :"رقم هاتف المُنسّق",
             "logo": "الشعار",
             "theme": "لون الموضوع",
             "company": "الشركة",

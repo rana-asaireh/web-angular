@@ -38,6 +38,7 @@ export class ThemeFormComponent implements OnInit {
 			extensions: IMAGE_EXTENSIONS,
 			showPreviewContainer: true,
 			fileUploadType: 'with-button',
+			isUploadedFilePublic: true,
 		},
 		validations: { exists: true },
 	};
@@ -51,6 +52,7 @@ export class ThemeFormComponent implements OnInit {
 			extensions: IMAGE_EXTENSIONS,
 			showPreviewContainer: true,
 			fileUploadType: 'with-button',
+			isUploadedFilePublic: true,
 		},
 	});
 	primaryColor: InputBase<string> = new TextBox({

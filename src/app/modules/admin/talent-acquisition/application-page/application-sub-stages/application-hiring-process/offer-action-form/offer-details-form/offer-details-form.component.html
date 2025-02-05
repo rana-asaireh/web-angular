@@ -271,12 +271,10 @@
 					<ng-container *ngIf="activeOfferTypeTab === 'offer_letter'">
 						<div *ngIf="!currentOfferLetter?.is_document">
 							<hyr-editor
-								[editorConfig]="editorConfig"
+								[customConfigurations]="editorConfig"
 								(changed)="offerEditorInputChanged($event)"
 								[editorData]="offerEditorContent"
 								[isDisabled]="!isOfferEditModeActive"
-								[withBorder]="false"
-								[withBottom]="false"
 							>
 							</hyr-editor>
 							<label class="text-danger fs-13 my-2" *ngIf="!offerEditorContent && submitted">
@@ -290,8 +288,6 @@
 								(changed)="routingDocEditorInputChanged($event)"
 								[editorData]="routingDocEditorContent"
 								[isDisabled]="!isOfferEditModeActive"
-								[withBorder]="false"
-								[withBottom]="false"
 							></hyr-editor>
 							<label class="text-danger fs-13 my-2" *ngIf="!routingDocEditorContent && submitted">
 								{{ 'validation.is_required' | translate }}
