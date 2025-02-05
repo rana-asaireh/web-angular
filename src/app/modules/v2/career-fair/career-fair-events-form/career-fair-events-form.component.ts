@@ -51,6 +51,7 @@ export class CareerFairEventsFormComponent implements OnInit {
 		label: 'career_fair_events.country',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 		dropdown_values_key: DROPDOWN_VALUES.COUNTRIES,
+		dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
 		validations: {
 			exists: true,
 		},
@@ -63,6 +64,7 @@ export class CareerFairEventsFormComponent implements OnInit {
 		label: 'career_fair_events.city',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 		dropdown_values_key: DROPDOWN_VALUES.CITIES,
+		dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
 		validations: {
 			exists: true,
 		},

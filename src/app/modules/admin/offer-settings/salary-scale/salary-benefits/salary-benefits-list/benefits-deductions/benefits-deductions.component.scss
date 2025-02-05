@@ -1,0 +1,10 @@
+@import 'variables.scss';
+
+.benefits-container {
+	column-count: 2;
+}
+
+.active {
+	color: $primary !important;
+	font-weight: bold;
+}

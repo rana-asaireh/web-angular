@@ -118,6 +118,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 		config: {
 			hideTopLabel: true,
 			multiple: true,
+			resetOnDisable: true,
 		},
 	};
 	excludeProjectLocations: InputBase<boolean> = new Checkbox({
@@ -943,7 +944,6 @@ export class StageChecklistItemFormComponent implements OnInit {
 			});
 		});
 	}
-
 
 	validateTwoWayUpload(formValue: any): void {
 		if (formValue[this.uploadFromRecruiter.key] && formValue[this.uploadFromAgency.key]) {

@@ -34,6 +34,7 @@ import { SalaryRangeService } from '../../../offer-settings/salary-scale/salary-
 import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
 import { SalaryScaleUnit } from '@shared/models/salary-scale-units.model';
 import { MAX_INPUT_CHARACTERS_LIMIT } from '@shared/constants/inputs';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
 	selector: 'hyr-job-templates-form',
@@ -182,6 +183,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 	filteredHiringManagers: { [key: string]: string } = {};
 	filterByOrg = false;
 	disableHiringManagersAndApprovers = false;
+	isUpdateMode = true;
 
 	constructor(
 		private inputsService: InputsGeneratorService,
@@ -195,6 +197,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 		private usersService: UsersService,
 		private currentUserService: CurrentUserService,
 		public salaryRangeService: SalaryRangeService,
+		private route: ActivatedRoute,
 	) {}
 
 	ngOnChanges(changes: SimpleChanges): void {
@@ -264,7 +267,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 				}
 			});
 			this.label = 'settings.admin.forms.edit';
-		} else if (!changes?.formValue?.currentValue) {
+		} else if (!this.isUpdateMode) {
 			this.getSuggestedJobCode();
 		}
 		if (changes.websiteSettings?.currentValue && this.websiteSettings) {
@@ -273,6 +276,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 	}
 
 	ngOnInit(): void {
+		this.checkIsUpdateMode();
 		this.formGroup.addControl('job_code', this.inputsService.generateFormControl(this.code));
 		this.formGroup.addControl('sector', this.inputsService.generateFormControl(this.sector));
 		this.formGroup.addControl('functional_area', this.inputsService.generateFormControl(this.functionalArea));
@@ -305,6 +309,10 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 		this.getSkillList();
 		this.filterByOrg = this.websiteSettings.filter_by_org;
 		this.disableHiringManagersAndApprovers = this.websiteSettings.connect_org_structure_with_job_template;
+	}
+
+	checkIsUpdateMode(): void {
+		this.isUpdateMode = !!this.route.snapshot.params.id;
 	}
 
 	get salaryScaleLevelsFormGroup(): FormGroup {
