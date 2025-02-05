@@ -52,6 +52,15 @@ export class StageFormComponent implements OnInit {
 			required: true,
 		},
 	});
+	ccStakeholders: DynamicInput = {
+		key: 'cc_stakeholders_on_reject',
+		label: 'settings.stages_builder.cc_stakeholders_on_reject_v1',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			mainHint: 'settings.stages_builder.notify_hiring_managers_hint',
+		},
+	};
 	arabicName: InputBase<string> = new TextBox({
 		key: 'translationName',
 		label: 'settings.stages_builder.ar_stage_name',

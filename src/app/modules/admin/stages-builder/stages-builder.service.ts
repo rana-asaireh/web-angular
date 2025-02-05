@@ -175,6 +175,7 @@ export class StagesBuilderService {
 			on_site_candidate_signature: !!formValue.on_site_candidate_signature,
 			order: 3,
 			cc_stakeholders: !!formValue.cc_stakeholders,
+			cc_stakeholders_on_reject: !!formValue.cc_stakeholders_on_reject,
 			allowed_joining_days: formValue?.allowed_joining_days || [],
 			...(isNotNullable(templateId) && { stage_template: templateId }),
 			offer_letters: formValue.offer_letters,

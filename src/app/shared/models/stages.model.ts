@@ -210,6 +210,7 @@ export interface StageDto {
 	on_site_candidate_signature: boolean;
 	order: number;
 	cc_stakeholders: boolean;
+	cc_stakeholders_on_reject: boolean;
 	allowed_joining_days: number[];
 	stage_template?: string;
 	offer_letters: string[];
