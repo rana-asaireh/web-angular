@@ -1,7 +1,8 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 
-import { Applicant, InterviewSlotGET } from '@shared/models/applicant';
+import { Applicant } from '@shared/models/applicant';
+import { InterviewGETModel } from '@shared/models/interview.model';
 
 @Component({
 	selector: 'hyr-interview-slot-details-with-action',
@@ -10,7 +11,7 @@ import { Applicant, InterviewSlotGET } from '@shared/models/applicant';
 })
 export class InterviewSlotDetailsWithActionComponent {
 	@Input() interviewForm: FormGroup = new FormGroup({});
-	@Input() interviewSlot!: InterviewSlotGET;
+	@Input() interviewSlot!: InterviewGETModel;
 	@Input() application!: Applicant;
 	@Input() editableMode = true;
 	@Output() refreshApplicant: EventEmitter<any> = new EventEmitter();

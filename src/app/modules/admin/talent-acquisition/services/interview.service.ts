@@ -24,6 +24,7 @@ import { FormGroup } from '@angular/forms';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { InterviewDateTimePopUpComponent } from '@shared/components/interviews/interview-slot-details/interview-date-time-pop-up/interview-date-time-pop-up.component';
 import { EvaluationFormGetModel } from '@shared/models/evaluation-forms.model';
 import { EvaluationFormLayoutPreviewComponent } from '@modules/admin/evaluation-form/evaluation-form-layout-list/evaluation-form-layout-editor/evaluation-form-layout-preview/evaluation-form-layout-preview.component';
 import { Evaluation } from '@shared/models/evaluation.model';
@@ -333,6 +334,33 @@ export class InterviewService {
 		interviewForm.controls?.interviewId?.patchValue(
 			websiteSettings?.online_meeting?.[interviewForm?.value?.meetingLinkType]?.link,
 		);
+	}
+
+	openTimeDetailsForInterview({ interview }: { interview: InterviewGETModel }): void {
+		const timeSlots =
+			interview?.time_slots?.map(slot => {
+				return { time: slot, timezone: interview.timezone };
+			}) || interview.slots;
+		const interviewDateTimePopUp = this.modalService.open(InterviewDateTimePopUpComponent);
+		interviewDateTimePopUp.componentInstance.timeSlots = timeSlots;
+		interviewDateTimePopUp.result.then(
+			() => {},
+			() => {},
+		);
+	}
+
+	checkIfBulkinterview({
+		interview,
+		isjobSeekerView,
+	}: {
+		interview: InterviewGETModel;
+		isjobSeekerView: boolean;
+	}): boolean {
+		return !!(interview.start_from && !isjobSeekerView);
+	}
+
+	modifyGmtWithTimeZone({ timezone, timezoneOffset }: { timezone: string; timezoneOffset: string }): string {
+		return `GMT ${timezoneOffset} ${timezone}`;
 	}
 
 	viewEvaluationFormContent({

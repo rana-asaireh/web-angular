@@ -1,10 +1,9 @@
-import { Applicant, JobSeeker } from './applicant';
+import { Applicant, InterviewSlotGET, JobSeeker } from './applicant';
 import { EvaluationFormGetModel } from './evaluation-forms.model';
 import { PaginatedResponse } from '@shared/models/paginated.model';
 import { Admin } from './admin.model';
 import { LocationGetModel } from './locations.model';
 import { Evaluation } from './evaluation.model';
-import { CreatedBy } from './created-by.model';
 import { buttonType } from './button.model';
 import { ExtraFieldValue } from './extra-field.model';
 import { JobPostGETModel } from './job-post.model';
@@ -86,7 +85,7 @@ export interface InterviewApprover {
 	on_behalf?: Admin;
 }
 
-export interface InterviewGETModel {
+export interface InterviewGETModel extends InterviewSlotGET {
 	_id: string;
 	job_application: Applicant;
 	interviewers: Interviewer[];
@@ -95,7 +94,6 @@ export interface InterviewGETModel {
 	slots: Slot[];
 	created_at: string;
 	jobseeker: JobSeeker;
-	created_by: CreatedBy;
 	reschedule_suggestions: SuggestedDate;
 	evaluation: Evaluation[];
 	active: boolean;
@@ -159,3 +157,9 @@ type interviewerSuggestedDatesItem = {
 	};
 };
 export type interviewerSuggestedDatesList = interviewerSuggestedDatesItem[];
+
+export interface interviewTimeSlot {
+	time: string;
+	jobseeker?: string;
+	application?: string;
+}
