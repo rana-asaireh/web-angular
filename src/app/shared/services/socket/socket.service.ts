@@ -53,6 +53,9 @@ export class SocketService {
 			this.socket.on(SOCKET_CHANNELS.INTERNALS, (socketData: SocketData) => {
 				this.bulkFeedbackService.updateJobDetails(socketData.message_content.job_post_id);
 			});
+			this.socket.on(SOCKET_CHANNELS.MAINTENANCE, (socketData: SocketData) => {
+				console.log('الوادعي مر من هنا', socketData);
+			});
 			this.socket.on(
 				SOCKET_CHANNELS.QUEUE,
 				({ message_content, message_title }: QueueSocketCvPopulatingResponse) => {
