@@ -439,7 +439,7 @@
 							<hyr-dynamic-input-painter
 								[inputData]="officerApprovers"
 								[formGroup]="levelGroup(index)"
-								(dropdownChanged)="officersListUpdated()"
+								(dropDownChanged)="officersListUpdated()"
 								(dropDownSearch)="loadOfficers($event.data.term)"
 								[disabled]="!form.value?.levels?.[index]?.officerCanConfirm"
 							></hyr-dynamic-input-painter>

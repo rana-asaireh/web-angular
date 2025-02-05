@@ -1599,6 +1599,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 			}
 			level.approvers = approvers;
 			canConfirm.push(level);
+			console.log(canConfirm);
 		});
 
 		return canConfirm;
@@ -1699,6 +1700,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 			...this.officerApprovers,
 			options: twoWayUpload ? this.dropDownOptions : availableOptions,
 		};
+		this.getCanConfirm(this.form?.getRawValue());
 	}
 
 	filterAvailableOfficersOptions(): Option[] {
