@@ -230,13 +230,14 @@ export class ChecklistItemService {
 		checklistItem: CheckListItem;
 		allowedUsers: string[];
 	}): boolean {
+		console.log('checklistItem', checklistItem);
 		return (
 			checklistItem.incharge_levels
 				?.filter(level => level?.status === 'COMPLETED')
 				?.some(
 					level =>
-						level.incharge.some(inchargeUser => allowedUsers.includes(inchargeUser)) ||
-						level.incharge_officers.some(officerId =>
+						level.incharge?.some(inchargeUser => allowedUsers.includes(inchargeUser)) ||
+						level.incharge_officers?.some(officerId =>
 							this.currentUserService.isCurrentUserOrOnBehalfUserExist({ targetUserId: officerId }),
 						),
 				) || !!checklistItem.incharge.some((incharge: string) => allowedUsers.includes(incharge))

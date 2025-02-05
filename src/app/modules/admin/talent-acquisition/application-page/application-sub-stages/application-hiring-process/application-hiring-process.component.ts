@@ -12,7 +12,7 @@ import {
 import { FormArray, FormGroup } from '@angular/forms';
 import { NgbActiveModal, NgbModal, NgbTimeStruct } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { Applicant, CurrentStage, InterviewSlotGET } from '@shared/models/applicant';
+import { Applicant, CurrentStage } from '@shared/models/applicant';
 import { InterviewGETModel, Slot } from '@shared/models/interview.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -132,7 +132,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	isStagesActionsMessageVisible = false;
 	isInviewsActionVisible = false;
 	isInviewsLoading = true;
-	interviewSlot!: InterviewSlotGET;
+	interviewSlot!: InterviewGETModel;
 	websiteSettings!: WebsiteSettings;
 	inviteBtnDisabled = false;
 	offerReadyAndApproved = false;
@@ -235,7 +235,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				if (!data.docs?.length) {
 					return;
 				}
-				this.interviewSlot = data.docs[0] as InterviewSlotGET;
+				this.interviewSlot = data.docs[0];
 			});
 		} else {
 			this.hasActiveInterview = false;

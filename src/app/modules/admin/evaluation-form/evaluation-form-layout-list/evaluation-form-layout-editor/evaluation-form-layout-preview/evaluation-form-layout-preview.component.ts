@@ -6,7 +6,6 @@ import {
 	DEFAULT_DATE_TIME_FORMAT,
 	DEFAULT_EVALUATION_FORM_SCORE,
 	EVALUATION_APPROVAL_STATUS,
-	NUMBER_ROUND_2_DIGITS,
 } from '@shared/constants/general';
 import {
 	Category,
@@ -45,6 +44,9 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 	@Input() content = '';
 	@Input() candidateName = '';
 	@Input() candidate_reference_no = '';
+	@Input() position_id = 0;
+	@Input() position_title = '';
+	@Input() level = '';
 	@Input() markingCriteria: EvaluationMarkingCriterion[] = [];
 	@Input() recommendationOptions: RecommendationOption[] = [];
 	@Input() evaluationFormName = '';
@@ -60,7 +62,6 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 	contentToBeViewed?: EvaluationContentToBeViewed = undefined;
 	scoreFullMark = 5;
 	evaluationFormScore!: number;
-	NUMBER_ROUND_2_DIGITS = NUMBER_ROUND_2_DIGITS;
 	hideQuestionWeight = false;
 	fullNamePipe = new FullNamePipe();
 	modalSchema: ModalWrapper = {
@@ -107,6 +108,9 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 			)
 			.replace(/\$\{list_of_approvers\}/g, this.generateApproversTable())
 			.replace(/\$\{candidate_reference_no\}/g, `<div >${this.candidate_reference_no}</div>`)
+			.replace(/\$\{position_id\}/g, `<div >${this.position_id}</div>`)
+			.replace(/\$\{position_title\}/g, `<div >${this.position_title}</div>`)
+			.replace(/\$\{level\}/g, `<div >${this.level}</div>`)
 			.replace(
 				/\$\{Saudi_ID\}/g,
 				this.jobseeker?.custom_fields?._saudi_id_text_input_float ||

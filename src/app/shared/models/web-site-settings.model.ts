@@ -168,6 +168,8 @@ export interface WebsiteSettings {
 	automatic_parsing_cv_enabled: boolean;
 	[ENABLE_SHARE_WTIH_CLIENT_KEY]: boolean;
 	enable_offer_expiration_date: boolean;
+	google_api_key: string;
+	google_api_link: string;
 }
 
 export type WebsiteSettingsTranslationsFields = {

@@ -1,9 +1,11 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import { FormArray } from '@angular/forms';
 import { apiPaths } from '@shared/api-paths';
 import { CUSTOM_EMAIL_ACTION } from '@shared/constants/stages';
 import { STAKEHOLDERS_USERS_TYPES } from '@shared/constants/users';
 import { FilterOptions } from '@shared/models/dropdown-values.model';
+import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
 import {
 	CheckListItem,
 	CustomEmail,
@@ -246,5 +248,54 @@ export class StagesBuilderService {
 
 	combineStakeholders({ cc_stakeholders_roles = [], cc_stakeholders_emails = [] }: Stage | CheckListItem): string[] {
 		return [...cc_stakeholders_roles, ...cc_stakeholders_emails];
+	}
+
+	enableDisableInchargeLevels({
+		inchargeLevels,
+		inchargeArray,
+	}: {
+		inchargeLevels: FormArray;
+		inchargeArray: string[];
+	}): void {
+		inchargeLevels.controls?.forEach((inchargeLevelFormGroup, index: number) => {
+			const prevIncharge = inchargeLevels.at(index - 1);
+			const prevInchargeValue = prevIncharge?.value;
+			const nextIncharge = inchargeLevels.at(index + 1);
+			const nextInchargeValue = nextIncharge?.value;
+
+			inchargeArray.forEach(key => {
+				if (prevInchargeValue?.[key] || nextInchargeValue?.[key]) {
+					inchargeLevelFormGroup.get(key)?.disable();
+				} else {
+					inchargeLevelFormGroup.get(key)?.enable();
+				}
+			});
+		});
+	}
+
+	assignOfficersDropdownOptions({
+		inchargeLevels,
+		inchargeOfficersInputs,
+		officers,
+	}: {
+		inchargeLevels: FormArray;
+		inchargeOfficersInputs: DynamicInput[];
+		officers: Option[];
+	}): void {
+		const inchargeLevelsValue = inchargeLevels.value;
+		inchargeOfficersInputs.forEach((input: DynamicInput, index: number) => {
+			const prevOfficers = inchargeLevelsValue[index - 1]?.[input.key] || [];
+			const nextOfficers = inchargeLevelsValue[index + 1]?.[input.key] || [];
+			inchargeOfficersInputs[index] = {
+				...input,
+				options: officers.filter(({ _id }) => !prevOfficers.includes(_id) && !nextOfficers.includes(_id)),
+			};
+		});
+	}
+
+	removeDuplicatedOptions({ options }: { options: Option[] }): Option[] {
+		return options.filter((option, position, arr) => {
+			return arr.map(theOption => theOption?._id).indexOf(option?._id) === position;
+		});
 	}
 }

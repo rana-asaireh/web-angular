@@ -5,7 +5,6 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { OfferLetterService } from '../../offer-letter/service/offer-letter.service';
 import { OfferLetter, OfferLettersType, OfferLetterVariables } from '@shared/models/offer-letter';
-import { EditorService } from '@shared/components/editor/editor.service';
 import { OFFER_LETTER_TYPES } from '@shared/constants/offer-letter';
 import { RoutingDocService } from '../../routing-docs/service/routing-doc.service';
 import { Location } from '@angular/common';
@@ -49,7 +48,6 @@ export class SubmitOfferLetterFormComponent implements OnChanges {
 		private inputsGenerator: InputsGeneratorService,
 		private offerLetterService: OfferLetterService,
 		private routingDocService: RoutingDocService,
-		public editorService: EditorService,
 		private location: Location,
 		public salaryRangeService: SalaryRangeService,
 	) {}
