@@ -43,6 +43,7 @@ export interface Stage {
 	custom_emails?: CustomEmail[];
 	cc_stakeholders_roles?: string[];
 	cc_stakeholders_emails?: string[];
+	cc_stakeholders_on_reject?: boolean;
 }
 
 export interface CustomEmail {

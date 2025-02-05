@@ -303,6 +303,7 @@ export class StageFormComponent implements OnInit {
 			final_approver_signature_required: stageDetails.final_approver_signature_required,
 			with_routing_doc: stageDetails.with_routing_doc,
 			on_site_candidate_signature: stageDetails.on_site_candidate_signature,
+			cc_stakeholders_on_reject: !!stageDetails.cc_stakeholders_on_reject,
 		});
 		if (this.selectedAction?.name === this.ACTIONS.OFFER_CYCLE) {
 			this.loadofferLetters();
