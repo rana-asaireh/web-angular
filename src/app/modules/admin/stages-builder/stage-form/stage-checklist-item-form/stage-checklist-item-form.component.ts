@@ -1599,7 +1599,6 @@ export class StageChecklistItemFormComponent implements OnInit {
 			}
 			level.approvers = approvers;
 			canConfirm.push(level);
-			console.log(canConfirm);
 		});
 
 		return canConfirm;
