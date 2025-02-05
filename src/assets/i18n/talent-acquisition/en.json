@@ -31,7 +31,7 @@
         "you_want_to_refill_evaluation_form": "Are you sure you want to request refill evaluation forms?",
         "refill" : "Refill Evaluations Request",
         "evaluation_form_history" : "Evaluation Form History",
-        "no_feeds_available" :"No Feeds Available",
+        "no_feeds_available_v1" :"No Feeds Available",
         "move_to_previous_application_v1" : "Move to previous application",
         "move_to_next_application_v1" :"Move to next application",
         "next_application_error":"Your current application is the last application",
