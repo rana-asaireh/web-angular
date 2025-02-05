@@ -24,7 +24,10 @@ export interface QueueCvPopulatingMessageContent {
 	status: QUEUE_JOB_STATUS;
 	cv_trace_id: string;
 	jobseeker?: User;
-	error?: string;
+	error?: {
+		message: string;
+		type: string;
+	};
 }
 
 export interface Counters {
