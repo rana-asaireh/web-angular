@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { EventEmitter, Injectable } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent, MODAL_TYPES } from '@shared/components/modal/modal.component';
@@ -25,6 +25,10 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { InterviewDateTimePopUpComponent } from '@shared/components/interviews/interview-slot-details/interview-date-time-pop-up/interview-date-time-pop-up.component';
+import { EvaluationFormGetModel } from '@shared/models/evaluation-forms.model';
+import { EvaluationFormLayoutPreviewComponent } from '@modules/admin/evaluation-form/evaluation-form-layout-list/evaluation-form-layout-editor/evaluation-form-layout-preview/evaluation-form-layout-preview.component';
+import { Evaluation } from '@shared/models/evaluation.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Injectable({
 	providedIn: 'root',
@@ -38,6 +42,7 @@ export class InterviewService {
 		private authService: AuthService,
 		private http: HttpClient,
 		private inputsGeneratorService: InputsGeneratorService,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	acceptRejectEvaluation(interviewId: string, status: number, approver?: string): Observable<void> {
@@ -356,5 +361,76 @@ export class InterviewService {
 
 	modifyGmtWithTimeZone({ timezone, timezoneOffset }: { timezone: string; timezoneOffset: string }): string {
 		return `GMT ${timezoneOffset} ${timezone}`;
+	}
+
+	viewEvaluationFormContent({
+		evaluationForm,
+		evaluationFormLayoutContent,
+		interview,
+		currentEvaluation,
+		scoreFullMark,
+		isApproverView,
+		evaluationFormActionSubmitted,
+		formValue,
+		score,
+	}: {
+		evaluationForm: EvaluationFormGetModel;
+		evaluationFormLayoutContent: string;
+		interview: InterviewGETModel;
+		currentEvaluation?: Evaluation;
+		scoreFullMark: number;
+		isApproverView: boolean;
+		evaluationFormActionSubmitted: EventEmitter<void>;
+		formValue?: { [key: string]: string };
+		score?: number;
+	}): void {
+		const currentLang = this.currentUserService.getCurrentLanguage()?.toUpperCase();
+		const form: FormGroup = new FormGroup({});
+		const modal = this.modalService.open(EvaluationFormLayoutPreviewComponent, {
+			size: 'xl',
+		});
+		const { first_name, last_name, job_seeker_sequential_id } = interview.job_application.jobseeker;
+		const { categories, evaluation_marking_criteria, recommendation_options, name, show_comment } =
+			evaluationForm || {};
+		const { job_post_number, basic_details, extra_details } = interview?.job_post || {};
+		const salary_scale_units = extra_details?.salary_scale_units || [];
+
+		modal.componentInstance.categories = categories;
+		modal.componentInstance.markingCriteria = evaluation_marking_criteria;
+		modal.componentInstance.recommendationOptions = recommendation_options;
+		modal.componentInstance.form = form;
+		modal.componentInstance.candidateName = `${first_name} ${last_name}`;
+		modal.componentInstance.candidate_reference_no = job_seeker_sequential_id;
+		modal.componentInstance.position_id = job_post_number || '';
+		modal.componentInstance.position_title = basic_details?.title || '';
+		modal.componentInstance.level = salary_scale_units?.[0]?.translations?.[currentLang]?.name || '';
+		modal.componentInstance.jobseeker = interview.job_application.jobseeker;
+		modal.componentInstance.layoutVariables = {
+			full_name: `${first_name} ${last_name}`,
+			position: interview.job_application.job_post.basic_details.title,
+		};
+		modal.componentInstance.isPreview = !!currentEvaluation?.submitted;
+		modal.componentInstance.content = evaluationFormLayoutContent;
+		modal.componentInstance.evaluationFormName = name;
+		modal.componentInstance.interviewId = interview._id;
+		modal.componentInstance.showComment = !!show_comment;
+		modal.componentInstance.interviewers = interview.interviewers;
+		modal.componentInstance.isApproverView = isApproverView;
+		modal.componentInstance.interview = interview;
+
+		if (formValue) {
+			modal.componentInstance.formValue = formValue;
+		}
+		if (score) {
+			modal.componentInstance.disableForm = !!currentEvaluation?.submitted;
+			modal.componentInstance.totalScore = (score / 100.0) * scoreFullMark; // convert the score to out of 5
+		}
+
+		modal.result
+			.then(() => {
+				evaluationFormActionSubmitted.emit();
+			})
+			.catch(() => {})
+			.finally();
 	}
 }
