@@ -92,7 +92,7 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 		this.evaluationFormScore = settings.enable_line_score_evaluation_form
 			? this.scoreFullMark
 			: DEFAULT_EVALUATION_FORM_SCORE;
-		this.genarateContent({ settings });
+		this.genarateContent({ company_name: settings?.company_name });
 		if (this.layoutVariables) {
 			Object.keys(this.layoutVariables).forEach(field => {
 				this.content = this.content.replace('${' + field + '}', this.layoutVariables[field]);
@@ -128,15 +128,12 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 		this.score = this.totalScore;
 	}
 
-	genarateContent({ settings }: { settings: { company_name: string } }) {
+	genarateContent({ company_name }: { company_name: string }) {
 		const translationRegex = /\[(([^\]]+)|(R))*\]/gm;
 		this.content =
 			'<div class="p-4">' +
 			this.content
-				.replace(
-					/\$\{company_name\}/g,
-					`<div class="w-100 justify-content-center"> ${settings.company_name} </div>`,
-				)
+				.replace(/\$\{company_name\}/g, `<div class="w-100 justify-content-center"> ${company_name} </div>`)
 				.replace(
 					/\$\{content\}/g,
 					'<div class="mx-n4"><hyr-standard-evaluation-form></hyr-standard-evaluation-form></div>',
