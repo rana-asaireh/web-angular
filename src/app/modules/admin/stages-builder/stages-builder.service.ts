@@ -246,6 +246,10 @@ export class StagesBuilderService {
 		);
 	}
 
+	combineStakeholders({ cc_stakeholders_roles = [], cc_stakeholders_emails = [] }: Stage | CheckListItem): string[] {
+		return [...cc_stakeholders_roles, ...cc_stakeholders_emails];
+	}
+
 	enableDisableInchargeLevels({
 		inchargeLevels,
 		inchargeArray,
@@ -293,9 +297,5 @@ export class StagesBuilderService {
 		return options.filter((option, position, arr) => {
 			return arr.map(theOption => theOption?._id).indexOf(option?._id) === position;
 		});
-	}
-
-	combineStakeholders({ cc_stakeholders_roles = [], cc_stakeholders_emails = [] }: Stage | CheckListItem): string[] {
-		return [...cc_stakeholders_roles, ...cc_stakeholders_emails];
 	}
 }
