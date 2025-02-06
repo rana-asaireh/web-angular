@@ -94,7 +94,7 @@ export class InputBuilderService {
 					setCurrentTimeAsValueForTimePicker: false,
 				}),
 				...(isNotNullable(formValues.prefix) && { prefix: formValues.prefix }),
-				removeControllerOnDestroy: canRemoveControllerOnDestroy,
+				...(canRemoveControllerOnDestroy && { canRemoveControllerOnDestroy }),
 			},
 			options: formValues.inputValues?.map((option: any) => {
 				return {
