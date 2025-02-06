@@ -15,6 +15,7 @@ import { ALPHA_NUM_DASH_REGEX, ALPHA_NUM_REGEX, NAME_REGEX } from '@shared/const
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { Profile } from '@shared/models/profile.model';
 import { USER_TYPES } from '@shared/constants/users';
+import { NOW } from '@shared/constants/general';
 @Injectable({
 	providedIn: 'root',
 })
@@ -25,7 +26,6 @@ export class ProfileSchemaService {
 	) {}
 
 	schema: Schema[] = [];
-	today = new Date();
 
 	getProfileSchema(
 		data: { isHiringProcessProfile: boolean; profileData?: Profile } = { isHiringProcessProfile: false },
@@ -934,7 +934,7 @@ export class ProfileSchemaService {
 								type: 'date',
 								validations: {
 									exists: true,
-									max: generateDateObject(this.today),
+									max_date: NOW,
 								},
 							},
 							{
