@@ -25,8 +25,8 @@ export class GradientBarComponent {
 	}
 
 	background = {
-		male: () => 'bg-purple-100',
-		female: () => 'bg-danger-100',
-		others: () => 'bg-purple-30',
+		male: 'bg-purple-100',
+		female: 'bg-danger-100',
+		others: 'bg-purple-30',
 	};
 }

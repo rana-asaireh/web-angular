@@ -1,6 +1,6 @@
 @import 'variables.scss';
-.item-container {
-	.item {
+.gradient-bar-container {
+	.gradient-bar {
 		height: 26px;
 		min-width: fit-content;
 		&:first-child {
@@ -14,7 +14,7 @@
 	}
 }
 :host-context([dir='rtl']) {
-	.item {
+	.gradient-bar {
 		&:first-child {
 			border-top-left-radius: 0;
 			border-bottom-left-radius: 0;

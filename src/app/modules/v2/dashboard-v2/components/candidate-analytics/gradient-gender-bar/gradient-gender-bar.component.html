@@ -1,12 +1,12 @@
-<div class="d-flex w-100 item-container">
-	<ng-container *ngFor="let data of data?.active_jobs_ageing?.buckets; let index = index">
+<div class="d-flex w-100 gradient-bar-container">
+	<ng-container *ngFor="let genderData of data?.active_jobs_ageing?.buckets; let index = index">
 		<div
-			class="item d-flex align-items-center px-1"
-			*ngIf="data.doc_count"
-			[style]="{ width: getWidth(data.doc_count) + '%' }"
+			class="gradient-bar d-flex align-items-center px-1"
+			*ngIf="genderData.doc_count"
+			[style]="{ width: getWidth({ value: genderData.doc_count }) + '%' }"
 			[ngClass]="'bg-primary-' + (index + 1) * 10"
 		>
-			<span>{{ data.doc_count }}</span>
+			<span>{{ genderData.doc_count }}</span>
 		</div>
 	</ng-container>
 </div>

@@ -8,6 +8,7 @@ import { CandidateAnalyticsService } from '@v2/dashboard-v2/components/candidate
 })
 export class JobSeekerRegistrationAnalysisBarWrapperComponent implements OnInit {
 	jobSeekersStats?: any;
+
 	constructor(private candidateAnalyticsService: CandidateAnalyticsService) {}
 
 	ngOnInit(): void {

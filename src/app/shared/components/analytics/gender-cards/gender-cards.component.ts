@@ -32,7 +32,6 @@ export class GenderCardsComponent implements OnChanges {
 	formatGenderPayload(gender: GenderResponse): FormattedGender[] {
 		return Object.entries(gender)?.map(([key, value]: [string, Gender]) => {
 			const percentage = Number(((value.doc_count / (this.total ?? 1)) * 100).toFixed(1));
-
 			return {
 				key: value?.translations?.[this.currentLang]?.job_post || value?.translations?.[this.currentLang],
 				percentage: isNaN(percentage) ? 0 : percentage,

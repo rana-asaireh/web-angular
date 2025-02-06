@@ -18,7 +18,7 @@ export class GradientGenderBarComponent {
 		};
 	};
 
-	getWidth(width: number): number {
-		return (width / this.data.doc_count) * 100;
+	getWidth({ value }: { value: number }): number {
+		return (value / this.data.doc_count) * 100;
 	}
 }
