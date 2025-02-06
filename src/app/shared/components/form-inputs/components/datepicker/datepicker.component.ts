@@ -53,6 +53,7 @@ export class DatepickerComponent implements OnInit, DoCheck {
 	hoveredDate: NgbDate | null = null;
 	fromDate: NgbDate | null;
 	toDate: NgbDate | null;
+	shouldShowCalendarIcon = true;
 
 	// to detect changes in min and max properties inside this.input.validation
 	private validationDiffer: KeyValueDiffer<string, number> | undefined;
@@ -98,6 +99,8 @@ export class DatepickerComponent implements OnInit, DoCheck {
 				this.input.value = value;
 			});
 		}
+		this.shouldShowCalendarIcon =
+			!this.disabled && !this.input?.config?.isReadOnly && !this.isMinDateGreaterThanMaxDate;
 	}
 
 	ngDoCheck(): void {
