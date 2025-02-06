@@ -31,6 +31,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { PictureModalComponent } from '@shared/components/picture-modal/picture-modal.component';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { RecaptchaService } from 'src/app/modules/auth/recaptcha.service';
+import { NUMBER_ROUND_1_DIGITS } from '@shared/constants/general';
 @Component({
 	selector: 'hyr-file-upload',
 	templateUrl: './file-upload.component.html',
@@ -48,6 +49,7 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit, On
 	@ViewChild('uploader') uploader: any;
 	@ViewChild('dropzoneTemplate', { read: ElementRef }) dropzoneTemplate!: ElementRef;
 	maxFileSize = FILE_MAX_SIZE;
+	NUMBER_ROUND_1_DIGITS = NUMBER_ROUND_1_DIGITS;
 	ALL_EXTENSIONS = ALL_EXTENSIONS;
 	isButtonDisabled = false;
 	showDeleteIcon = false;

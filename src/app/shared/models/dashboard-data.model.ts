@@ -6,6 +6,7 @@ import { ApproversData } from '@shared/models/hiring-offer.model';
 import { DropdownItem, DropdownListItem } from '@shared/models/dropdown-list-item.model';
 import { Comment } from './team-feeds.model';
 import { Stage } from './stages.model';
+import { GenderResponse } from '@shared/models/analytics-model';
 export interface ApplicantsByLocation {
 	country: string;
 	count: number;
@@ -302,17 +303,36 @@ export interface JobSourcingItem {
 	backgroundColor: string;
 }
 
-export interface JobseekerData {
+export interface CandidateAnalyticsJobseekerDataResponse {
 	total_candidate: number;
 	inactive_profile: number;
 	completed_profile: number;
 	incomplete_profile: number;
 }
 
-export interface ProfileApplicantsStats {
+export interface InfoWithIconCardData {
+	count: number;
 	description: string;
-	total: number;
 	icon: string;
-	backgroundClass?: string;
-	textColor?: string;
+	backgroundClass: string;
+	textColor: string;
+	isLargeContainer?: boolean;
+}
+
+export interface CandidateAnalyticsJobApplicationDataResponse {
+	gender: GenderResponse;
+	job_seeker_registration_sources: {
+		agency: number;
+		job_portal: number;
+		other: number;
+		social_media: number;
+	};
+	total_applicants: number;
+	total_applications: number;
+}
+
+export interface CandidateAnalyticsJobApplicationByJobseekerResponse {
+	one_to_five_applications: number;
+	six_to_ten_applications: number;
+	more_than_ten_applications: number;
 }
