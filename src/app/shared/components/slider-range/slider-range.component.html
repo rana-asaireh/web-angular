@@ -11,7 +11,7 @@
 		class="slider-tooltip position-absolute tooltip-right"
 		#tooltipRight
 	>
-		{{ to }}+
+		{{ to }}<span *ngIf="shouldShowPlusSign">+</span>
 	</span>
 	<label class="range-thumb">
 		<input
