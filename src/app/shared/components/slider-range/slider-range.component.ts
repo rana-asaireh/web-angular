@@ -36,7 +36,6 @@ export class SliderRangeComponent implements OnInit, OnChanges, AfterViewInit, O
 	@Input() canShowSliderTextInputs = false;
 	@Input() debounceTime = DEBOUNCE_TIME;
 	@Input() numberOfAllowedDecimal: undefined | number = 0;
-	@Input() shouldShowPlusSign = true;
 	@ViewChild('tooltipLeft') tooltipLeft!: ElementRef;
 	@ViewChild('tooltipRight') tooltipRight!: ElementRef;
 	@ViewChild('fromTextInput') fromTextInput!: ElementRef;
