@@ -43,7 +43,6 @@ export class ProfileSubmitModalComponent implements OnInit {
 	}
 
 	submitSection(): void {
-		console.log(this.schema);
 		this.isLoading = true;
 		let formattedResponse = {};
 		this.sectionFormArray.markAllAsTouched();
