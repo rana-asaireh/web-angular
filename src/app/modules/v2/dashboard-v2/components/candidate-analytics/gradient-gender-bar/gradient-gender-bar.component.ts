@@ -18,7 +18,15 @@ export class GradientGenderBarComponent {
 		};
 	};
 
-	getWidth({ value }: { value: number }): number {
-		return (value / this.data.doc_count) * 100;
+	@Input() title = '';
+
+	getWidth(width: number): number {
+		return (width / this.data.doc_count) * 100;
 	}
+
+	background = {
+		male: 'bg-purple-100',
+		female: 'bg-danger-100',
+		others: 'bg-purple-30',
+	};
 }

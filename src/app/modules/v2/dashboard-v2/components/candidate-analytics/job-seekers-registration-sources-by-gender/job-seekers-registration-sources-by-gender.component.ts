@@ -14,7 +14,7 @@ export class JobSeekersRegistrationSourcesByGenderComponent {
 	genderProperties = {
 		male: { icon: 'ri-men-fill', color: 'text-purple', class: 'bg-purple-100' },
 		female: { icon: 'ri-women-fill', color: 'text-danger', class: 'bg-danger-100' },
-		not_specified: { icon: 'ri-circle-line opacity-30 text-purple', color: '', class: ' bg-purple-30 ' },
+		not_specified: { icon: 'ri-circle-line opacity-30 text-purple', color: '', background: ' bg-purple-30 ' },
 	};
 	datamz: {
 		doc_count: number;

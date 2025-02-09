@@ -16,7 +16,7 @@ export class GenderCardsComponent implements OnChanges {
 	@Input() gendersProperties = {
 		male: { icon: 'ri-men-fill', color: 'text-purple', class: 'bg-purple-100' },
 		female: { icon: 'ri-women-fill', color: 'text-danger', class: 'bg-danger-100' },
-		not_specified: { icon: '', color: '', class: 'border' },
+		not_specified: { icon: '', color: '', background: 'border' },
 	};
 
 	constructor(private currentUserService: CurrentUserService) {
@@ -32,12 +32,13 @@ export class GenderCardsComponent implements OnChanges {
 	formatGenderPayload(gender: GenderResponse): FormattedGender[] {
 		return Object.entries(gender)?.map(([key, value]: [string, Gender]) => {
 			const percentage = Number(((value.doc_count / (this.total ?? 1)) * 100).toFixed(1));
+			const { icon, color, class: cardClass } = this.gendersProperties?.[key] || {};
 			return {
 				key: value?.translations?.[this.currentLang]?.job_post || value?.translations?.[this.currentLang],
 				percentage: isNaN(percentage) ? 0 : percentage,
-				icon: this.gendersProperties?.[key]?.icon,
-				color: this.gendersProperties?.[key]?.color,
-				class: this.gendersProperties?.[key]?.class,
+				icon,
+				color,
+				class: cardClass,
 			};
 		});
 	}

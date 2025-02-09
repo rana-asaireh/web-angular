@@ -15,5 +15,5 @@ export interface FormattedGender {
 	percentage?: number;
 	icon?: string;
 	color?: string;
-	class?: string;
+	background?: string;
 }
