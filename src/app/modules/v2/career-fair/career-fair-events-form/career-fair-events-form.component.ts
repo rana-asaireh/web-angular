@@ -24,6 +24,7 @@ export class CareerFairEventsFormComponent implements OnInit {
 	formGroup: FormGroup = new FormGroup({});
 	id?: string;
 	isUploading = false;
+	isSubmittingForm = false;
 	imageInput: DynamicInput = {
 		key: 'image',
 		label: 'career_fair_events.event_image',
@@ -214,27 +215,36 @@ export class CareerFairEventsFormComponent implements OnInit {
 	saveEvent(): void {
 		this.formGroup.markAllAsTouched();
 		if (this.formGroup.valid) {
+			this.isSubmittingForm = true;
 			const formValue = this.careerEventsService.formatFormValueToModel(this.formGroup.value);
 			if (this.id) {
-				this.careerEventsService.updateEvent(this.id, formValue).subscribe(() => {
-					this.toastService.show(
-						this.translateService.instant('career_fair_events.event_updated_successfully'),
-						{
-							classname: 'bg-success text-light',
-						},
-					);
-					this.location.back();
-				});
+				this.careerEventsService.updateEvent(this.id, formValue).subscribe(
+					() => {
+						this.toastService.show(
+							this.translateService.instant('career_fair_events.event_updated_successfully'),
+							{
+								classname: 'bg-success text-light',
+							},
+						);
+						this.location.back();
+					},
+					() => (this.isSubmittingForm = false),
+				);
 			} else {
-				this.careerEventsService.createEvent(formValue).subscribe(() => {
-					this.toastService.show(
-						this.translateService.instant('career_fair_events.new_event_created_successfully'),
-						{
-							classname: 'bg-success text-light',
-						},
-					);
-					this.location.back();
-				});
+				console.log('this.sss', this.isSubmittingForm);
+				this.careerEventsService.createEvent(formValue).subscribe(
+					() => {
+						this.toastService.show(
+							this.translateService.instant('career_fair_events.new_event_created_successfully'),
+							{
+								classname: 'bg-success text-light',
+							},
+						);
+						this.isSubmittingForm = false;
+						this.location.back();
+					},
+					() => (this.isSubmittingForm = false),
+				);
 			}
 		}
 	}
