@@ -44,9 +44,16 @@ export class ProfileService {
 	agePipe = new AgePipe();
 	localizedDate = new LocalizedDatePipe(this.translateService);
 	currentLang = this.currentUser.getCurrentLanguage().toUpperCase();
+	hasReadDivingLic = false;
+
 	profile(): Observable<any> {
 		return this.http.get(`${apiPaths.jobSeeker.profile}`).pipe(
 			map((result: any) => {
+				if (result.custom_fields.diving_lic && !this.hasReadDivingLic) {
+					this.hasReadDivingLic = true;
+				} else {
+					result.custom_fields.diving_lic = '';
+				}
 				if (!result.custom_fields) {
 					result.custom_fields = {};
 				}
@@ -122,9 +129,11 @@ export class ProfileService {
 					return '-';
 				},
 				booleanType: (data: boolean | string | undefined) => {
-					if (data === undefined) {
+					if (data === undefined || data === null) {
 						return '-';
 					}
+					// console.log(typeof data)
+					// console.log(data)
 					return this.translateService.instant(
 						(typeof data === 'boolean' ? data : data === 'true') ? 'job_seeker.yes' : 'job_seeker.no',
 					);
