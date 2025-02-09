@@ -44,6 +44,7 @@ export class AddRecruiterModalComponent implements OnInit {
 		isCloseButtonShown: false,
 		isSubmitButtonShown: false,
 		withPadding: false,
+		scrollable: false,
 	};
 	currentUserLanguage = '';
 	isLoading = false;

@@ -1,4 +1,4 @@
-<hyr-modal-wrapper [modalSchema]="modalSchema">
+<hyr-modal-wrapper [modalSchema]="modalSchema" *ngIf="dynamicDocument">
 	<ng-template #itemTemplate>
 		<hyr-scrollable-container-wrapper>
 			<ng-template #itemTemplate>

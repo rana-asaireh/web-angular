@@ -30,6 +30,7 @@ export class EmployeeSpecialtyFormModalComponent implements OnInit, AfterViewIni
 		title: 'internal_database.specialties',
 		isSubmitButtonShown: false,
 		isCloseButtonShown: false,
+		scrollable: false,
 	};
 
 	constructor(public modal: NgbActiveModal) {

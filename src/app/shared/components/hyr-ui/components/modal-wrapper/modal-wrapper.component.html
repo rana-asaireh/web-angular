@@ -39,19 +39,14 @@
 		'pb-4': modalSchema.withPadding
 	}"
 >
-	<hyr-scrollable-container-wrapper [withPadding]="false">
+	<hyr-scrollable-container-wrapper [withPadding]="false" *ngIf="modalSchema.scrollable">
 		<ng-template #itemTemplate>
-			<div
-				[ngClass]="{
-					'modal-body-info': modalSchema.type === MODAL_TYPE.INFO,
-					'px-4': modalSchema.withPadding,
-					'modal-scrollable-container': modalSchema.scrollable
-				}"
-			>
-				<ng-container [ngTemplateOutlet]="itemTemplateRef"></ng-container>
-			</div>
+			<ng-container [ngTemplateOutlet]="modalBodyTemplate"></ng-container>
 		</ng-template>
 	</hyr-scrollable-container-wrapper>
+	<div *ngIf="!modalSchema.scrollable">
+		<ng-container [ngTemplateOutlet]="modalBodyTemplate"></ng-container>
+	</div>
 </div>
 <div
 	class="modal-footer bg-light px-4 py-3 bg-body"
@@ -75,3 +70,15 @@
 		[loading]="isLoading"
 	></hyr-button>
 </div>
+
+<ng-template #modalBodyTemplate>
+	<div
+		[ngClass]="{
+			'modal-body-info': modalSchema.type === MODAL_TYPE.INFO,
+			'px-4': modalSchema.withPadding,
+			'modal-scrollable-container': modalSchema.scrollable
+		}"
+	>
+		<ng-container [ngTemplateOutlet]="itemTemplateRef"></ng-container>
+	</div>
+</ng-template>
