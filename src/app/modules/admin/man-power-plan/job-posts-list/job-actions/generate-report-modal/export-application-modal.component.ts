@@ -20,6 +20,7 @@ export class ExportApplicationModalComponent {
 		title: 'man_power_plan.select_exportable_fields',
 		submitLabel: 'others.ok',
 	};
+
 	constructor(public activeModal: NgbActiveModal, private fb: FormBuilder) {}
 
 	submitModal(): void {

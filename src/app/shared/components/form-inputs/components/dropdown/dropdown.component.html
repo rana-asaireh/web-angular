@@ -1,4 +1,4 @@
-<div [formGroup]="form" [id]="uniqueKey" class="position-relative">
+<div [formGroup]="form">
 	<div class="input-group" *ngIf="!input?.config?.isTagMenu && !input?.config?.withCheckboxes">
 		<div class="w-100 primary-radius overflow-hidden" *ngIf="!input.options?.length && !isLoaderHidden">
 			<hyr-skeleton-loader></hyr-skeleton-loader>
@@ -6,8 +6,7 @@
 		<ng-select
 			#select
 			[class.d-block]="input.options?.length || isLoaderHidden"
-			class="select-input w-100 h-100"
-			[appendTo]="'#' + uniqueKey"
+			class="select-input w-100 h-100 d-none"
 			[ngClass]="['select-input-' + size, input.config?.isFlat ? 'is-flat' : '']"
 			[multiple]="input?.config?.multiple"
 			[(ngModel)]="menuModel"
@@ -93,7 +92,6 @@
 		<ng-select
 			#select
 			class="select-input w-100"
-			[appendTo]="'#' + uniqueKey"
 			[ngClass]="['select-input-' + size]"
 			[bindLabel]="input?.config?.can_accept_custom_values ? 'value' : 'name'"
 			[bindValue]="input?.config?.can_accept_custom_values ? 'key' : ''"
@@ -136,7 +134,6 @@
 		<ng-select
 			#select
 			class="select-input w-100"
-			[appendTo]="'#' + uniqueKey"
 			[ngClass]="['select-input-' + size]"
 			bindLabel="value"
 			bindValue="key"

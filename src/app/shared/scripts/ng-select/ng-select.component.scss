@@ -261,16 +261,6 @@
 	-webkit-overflow-scrolling: touch;
 	border: 0;
 
-	.ng-dropdown-header {
-		background-color: #fff;
-		border: 1px solid $border-color;
-		border-top-right-radius: 4px;
-		border-top-left-radius: 4px;
-		+ .ng-dropdown-panel-items {
-			border-top: 0;
-		}
-	}
-
 	.ng-dropdown-panel-items {
 		display: block;
 		height: auto;
@@ -279,12 +269,6 @@
 		box-sizing: border-box;
 		max-height: 240px;
 		overflow-y: auto;
-		background-color: #fff;
-		border: 1px solid $border-color;
-		border-top-right-radius: 4px;
-		border-top-left-radius: 4px;
-		border-bottom-right-radius: 4px;
-		border-bottom-left-radius: 4px;
 
 		.ng-optgroup {
 			@include wrap-text();

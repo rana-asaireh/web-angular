@@ -31,8 +31,6 @@ export class DropdownComponent implements OnInit, OnChanges {
 	@Input() size: formInputSize = 'md';
 	@ViewChild('select') select!: any;
 	@ViewChild('searchBarElement') searchBarElement: any;
-	@ViewChild('ngSelectContainer') ngSelectContainer!: HTMLDivElement;
-	uniqueKey!: string;
 	searchChanged: Subject<string> = new Subject<string>();
 	term = '';
 	maxTimeToHideLoader = 4000;
@@ -53,7 +51,6 @@ export class DropdownComponent implements OnInit, OnChanges {
 			},
 			subLabel: '',
 		};
-		this.uniqueKey = '_' + crypto.randomUUID();
 	}
 
 	searched(event: any): any {
@@ -106,7 +103,6 @@ export class DropdownComponent implements OnInit, OnChanges {
 	opened(id: string): void {
 		setTimeout(() => {
 			if (this.searchBarElement) {
-				console.log(this.searchBarElement);
 				this.searchBarElement.nativeElement.focus();
 			}
 		});

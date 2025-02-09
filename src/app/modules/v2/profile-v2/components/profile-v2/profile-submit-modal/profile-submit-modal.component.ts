@@ -38,10 +38,12 @@ export class ProfileSubmitModalComponent implements OnInit {
 			isCloseButtonShown: true,
 			title: this.schema.modalTitle || this.schema?.title,
 			closeLabel: 'others.cancel',
+			scrollable: !['tags', 'customSection']?.includes(this.schema?.apiCallKey),
 		};
 	}
 
 	submitSection(): void {
+		console.log(this.schema);
 		this.isLoading = true;
 		let formattedResponse = {};
 		this.sectionFormArray.markAllAsTouched();

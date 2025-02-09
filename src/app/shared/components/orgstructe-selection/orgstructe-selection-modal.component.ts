@@ -25,6 +25,7 @@ export class OrgStructeSelectionModalComponent implements OnInit {
 		submitLabel: 'others.submit',
 		closeLabel: 'others.cancel',
 		isHeaderWithBorder: true,
+		scrollable: false,
 	};
 	currentUserLanguage = '';
 
