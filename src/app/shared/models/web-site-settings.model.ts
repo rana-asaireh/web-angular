@@ -170,6 +170,7 @@ export interface WebsiteSettings {
 	enable_offer_expiration_date: boolean;
 	google_api_key: string;
 	google_api_link: string;
+	maintenance_details: MaintenanceDetails;
 }
 
 export type WebsiteSettingsTranslationsFields = {
@@ -194,4 +195,13 @@ export interface WebsiteSettingsDefaultValues {
 export interface LogoTheme {
 	logo: string;
 	translations: TranslationDropdownValue;
+}
+
+export interface MaintenanceDetails {
+	message: Message;
+}
+
+export interface Message {
+	AR: string;
+	EN: string;
 }

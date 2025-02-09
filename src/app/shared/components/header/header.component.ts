@@ -10,6 +10,7 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
 import { MainNavMenuService } from '../hyr-ui/components/main-nav-menu/main-nav-menu.service';
 import { User } from '@shared/models/user.model';
+import { ReleaseBannerService } from '@modules/v2/services/release-banner.service';
 
 @Component({
 	selector: 'hyr-header',
@@ -31,6 +32,7 @@ export class HeaderComponent implements OnInit {
 	isSignupPage = false;
 	onBehalfUser?: User;
 	isDelegationFeatureEnabled = false;
+	currentLanguage = '';
 
 	constructor(
 		private currentUserService: CurrentUserService,
@@ -39,10 +41,12 @@ export class HeaderComponent implements OnInit {
 		private websiteSettingsService: WebsiteSettingsService,
 		private localStorageService: LocalStorageService,
 		public mainNavService: MainNavMenuService,
+		public releaseBannerService: ReleaseBannerService,
 	) {}
 
 	ngOnInit(): void {
 		this.isAuthenticated = this.currentUserService.isCurrentUserLoggedIn();
+		this.currentLanguage = this.currentUserService.getCurrentLanguage().toLocaleUpperCase();
 		this.isDesignNotificationHidden = !!this.localStorageService.getLocalStorageItem('isDesignNotificationHidden');
 		this.router.events.subscribe(() => {
 			this.isAuthenticated = this.currentUserService.isCurrentUserLoggedIn();

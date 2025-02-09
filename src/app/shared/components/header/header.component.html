@@ -1,6 +1,18 @@
 <div *ngIf="isShowSystemExpirationDateMsg" class="w-100 text-center bg-warning text-white p-3 fs-14">
 	{{ 'others.system_expiration_date_msg' | translate: { days: systemRemainingDays } }}
 </div>
+<div
+	*ngIf="releaseBannerService?.bannerMessage"
+	class="d-flex align-items-center bg-primary text-white w-100 p-3 fs-14"
+>
+	<span class="flex-grow-1 text-center">{{ releaseBannerService.bannerMessage }}</span>
+
+	<hyr-button
+		class="ml-auto"
+		icon="ri-close-line"
+		(clicked)="this.releaseBannerService.updateBannerVisibility()"
+	></hyr-button>
+</div>
 <nav class="py-2 nav-container" [ngClass]="[isFlat ? '' : 'border-bottom']">
 	<div class="d-flex justify-content-between align-items-center w-100">
 		<div class="d-flex align-items-center gap-2 logo-container" [ngClass]="isFlat ? '' : 'px-3'">

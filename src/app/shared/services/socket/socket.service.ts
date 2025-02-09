@@ -12,6 +12,7 @@ import {
 import { SOCKET_CHANNELS } from '@shared/constants/socket';
 import { AiCvParsingService } from '@v2/ai-cv-parsing/ai-cv-parsing-service.service';
 import { QUEUE_JOB_ACTION_TYPE } from '@shared/constants/general';
+import { ReleaseBannerService } from '@modules/v2/services/release-banner.service';
 
 @Injectable({
 	providedIn: 'root',
@@ -24,6 +25,7 @@ export class SocketService {
 		private notificationService: NotificationsService,
 		private bulkFeedbackService: BulkFeedbackService,
 		private aiCvParsingService: AiCvParsingService,
+		private releaseBanner: ReleaseBannerService,
 	) {
 		this.initializeSocket();
 	}
@@ -54,7 +56,8 @@ export class SocketService {
 				this.bulkFeedbackService.updateJobDetails(socketData.message_content.job_post_id);
 			});
 			this.socket.on(SOCKET_CHANNELS.MAINTENANCE, (socketData: SocketData) => {
-				console.log('الوادعي مر من هنا', socketData);
+				const { message } = socketData || {};
+				this.releaseBanner.setMentenanceDetails({ message });
 			});
 			this.socket.on(
 				SOCKET_CHANNELS.QUEUE,

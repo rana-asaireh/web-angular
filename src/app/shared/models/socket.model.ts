@@ -1,10 +1,13 @@
 import { QUEUE_JOB_ACTION_TYPE, QUEUE_JOB_STATUS } from '@shared/constants/general';
 import { User } from './user.model';
+import { Message } from './web-site-settings.model';
 
 export interface SocketData {
 	name: string;
 	message_title: string;
 	message_content: MessageContent;
+	maintenance_mode: boolean;
+	message: Message;
 }
 
 export interface MessageContent {
@@ -15,6 +18,7 @@ export interface MessageContent {
 	job_post_id: string;
 	status: QUEUE_JOB_STATUS;
 }
+
 export interface QueueSocketCvPopulatingResponse {
 	name: string;
 	message_title: QUEUE_JOB_ACTION_TYPE;

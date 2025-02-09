@@ -51,3 +51,5 @@ export const MICROSOFT_SEND_INTERVIEW_TIME = {
 };
 
 export const ENABLE_SHARE_WTIH_CLIENT_KEY = 'enable_share_with_client';
+
+export const IS_BANNER_MESSAGE_CLOSED = 'isBannerMessageClosed';
