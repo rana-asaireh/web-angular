@@ -27,6 +27,7 @@ export interface ProfileSchemaBuilderCustomViewFields {
 	withSpacing?: string;
 	formatterKey?: string;
 	isList?: boolean;
+	type?: string;
 }
 export interface ProfileSchemaBuilderCustomView {
 	mainTitle: { title: string; formatterKey: string };

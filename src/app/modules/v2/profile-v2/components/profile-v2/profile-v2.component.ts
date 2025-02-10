@@ -253,6 +253,8 @@ export class ProfileV2Component implements OnInit {
 			this.schema = this.profileSchemaService.getProfileSchema({
 				isHiringProcessProfile: false,
 				profileData: this.profile,
+				extendedFields: this.extendedFields,
+				pipeUtils: this.schemaUtils.pipe,
 			});
 		});
 	}
