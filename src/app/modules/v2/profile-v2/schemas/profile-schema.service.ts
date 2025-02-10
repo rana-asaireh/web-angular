@@ -9,7 +9,7 @@ import {
 	INPUT_DEPENDENCY_CONDITIONS,
 	INPUT_DEPENDENCY_ACTIONS,
 } from '@shared/constants/inputs';
-import { Schema } from '@shared/models/registration-form.model';
+import { RegistrationFormExtendedFields, Schema } from '@shared/models/registration-form.model';
 import { generateDateObject } from '@shared/utilities/dates';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
@@ -56,7 +56,7 @@ export class ProfileSchemaService {
 		}: {
 			isHiringProcessProfile: boolean;
 			profileData?: Profile;
-			extendedFields?: { [key: string]: DynamicInput[] };
+			extendedFields?: RegistrationFormExtendedFields;
 			pipeUtils?: { [key: string]: any };
 		} = {
 			isHiringProcessProfile: false,

@@ -1,4 +1,8 @@
-import { RegistrationForm, RegistrationFormStep } from '@shared/models/registration-form.model';
+import {
+	RegistrationFormExtendedFields,
+	RegistrationForm,
+	RegistrationFormStep,
+} from '@shared/models/registration-form.model';
 import { yearMonthDay } from '@shared/utilities/dates';
 import { apiPaths } from '@shared/api-paths';
 import { HttpClient } from '@angular/common/http';
@@ -24,6 +28,7 @@ import { CompositeSchemaUtilType } from '@shared/models/profile-schema-builder.m
 import { USER_TYPES } from '@shared/constants/users';
 import { SchemaUtilsType } from '@shared/models/profile-schema-builder.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { COMPOSITE } from '@shared/constants/general';
 
 @Injectable({
 	providedIn: 'root',
@@ -295,5 +300,28 @@ export class ProfileService {
 				};
 			}),
 		);
+	}
+
+	getRegistrationExtendedFields({
+		registrationFormSteps,
+	}: {
+		registrationFormSteps: RegistrationFormStep[];
+	}): RegistrationFormExtendedFields {
+		const extendedFields: RegistrationFormExtendedFields = {};
+
+		registrationFormSteps?.forEach(({ sections }) => {
+			sections.map(({ fields }) => {
+				fields.forEach(({ type, children, pre_defined, key }) => {
+					if (type === COMPOSITE) {
+						if (pre_defined && children) {
+							extendedFields[key] = children.filter(child => {
+								return !child.pre_defined;
+							});
+						}
+					}
+				});
+			});
+		});
+		return extendedFields;
 	}
 }

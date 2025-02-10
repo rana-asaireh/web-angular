@@ -15,6 +15,7 @@ import {
 	RegistrationForm,
 	RegistrationFormStep,
 	RegistrationFormSection,
+	RegistrationFormExtendedFields,
 } from '@shared/models/registration-form.model';
 import { Tag } from '@shared/models/tag.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
@@ -38,7 +39,7 @@ import { ADMIN_ROLES } from '@shared/constants/roles';
 	styleUrls: ['./profile-v2.component.scss'],
 })
 export class ProfileV2Component implements OnInit {
-	extendedFields: { [key: string]: DynamicInput[] } = {};
+	extendedFields: RegistrationFormExtendedFields = {};
 	profile!: Profile;
 	customSections: Schema[] = [];
 	applicantObject!: Applicant;
