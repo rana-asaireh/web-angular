@@ -44,16 +44,9 @@ export class ProfileService {
 	agePipe = new AgePipe();
 	localizedDate = new LocalizedDatePipe(this.translateService);
 	currentLang = this.currentUser.getCurrentLanguage().toUpperCase();
-	hasReadDivingLic = false;
-
 	profile(): Observable<any> {
 		return this.http.get(`${apiPaths.jobSeeker.profile}`).pipe(
 			map((result: any) => {
-				if (result.custom_fields.diving_lic && !this.hasReadDivingLic) {
-					this.hasReadDivingLic = true;
-				} else {
-					result.custom_fields.diving_lic = '';
-				}
 				if (!result.custom_fields) {
 					result.custom_fields = {};
 				}
