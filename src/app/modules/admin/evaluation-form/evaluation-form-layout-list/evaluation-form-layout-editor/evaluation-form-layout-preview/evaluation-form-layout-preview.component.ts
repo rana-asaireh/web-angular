@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
+import { AfterViewChecked, Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
@@ -27,6 +27,7 @@ import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisiti
 import { ToastService } from '@shared/services/toast/toast.service';
 import { EvaluationFormService } from '../../../evaluation-form.service';
 import { ModalComponent } from '@shared/components/modal/modal.component';
+import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 
 @Component({
 	selector: 'hyr-evaluation-form-layout-preview',
@@ -34,7 +35,7 @@ import { ModalComponent } from '@shared/components/modal/modal.component';
 	styleUrls: ['./evaluation-form-layout-preview.component.scss'],
 	providers: [DatePipe],
 })
-export class EvaluationFormLayoutPreviewComponent implements OnInit {
+export class EvaluationFormLayoutPreviewComponent implements OnInit, AfterViewChecked {
 	@Input() categories: Category[] = [];
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() isPreview = true;
@@ -67,6 +68,7 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 		isSubmitButtonShown: false,
 		withPadding: false,
 	};
+	hasScrolled = false;
 
 	constructor(
 		private websiteSettingsService: WebsiteSettingsService,
@@ -78,8 +80,8 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 		private toastService: ToastService,
 		private evaluationFormService: EvaluationFormService,
 		private modalService: NgbModal,
-		private cdr: ChangeDetectorRef,
-	) {}
+	) //	private cdr: ChangeDetectorRef,
+	{}
 
 	ngOnInit(): void {
 		this.loadData();
@@ -192,6 +194,15 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 		print({ areaIdName: 'evaluation-form' });
 	}
 
+	ngAfterViewChecked(): void {
+		if (!this.hasScrolled) {
+			const requiredField = document.querySelector('.invalid-feedback');
+			if (requiredField) {
+				scrollToFirstInvalidControl();
+			}
+		}
+	}
+
 	submitEvaluationForm(submit: boolean): void {
 		const haveFreeQuestionsUniqueName = this.evaluationFormService.isFreeQuestionsNamesValid(
 			this.categories,
@@ -203,8 +214,7 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 			});
 		} else if (submit) {
 			this.form.markAllAsTouched();
-			this.cdr.detectChanges();
-			this.evaluationFormService.scrollToRequiredField();
+			scrollToFirstInvalidControl();
 			if (this.form.valid) {
 				const modalReference = this.modalService.open(ModalComponent);
 				modalReference.componentInstance.header = this.translateService.instant(
