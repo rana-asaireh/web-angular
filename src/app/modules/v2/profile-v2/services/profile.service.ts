@@ -122,11 +122,9 @@ export class ProfileService {
 					return '-';
 				},
 				booleanType: (data: boolean | string | undefined) => {
-					if (data === undefined || data === null) {
+					if (data === undefined) {
 						return '-';
 					}
-					// console.log(typeof data)
-					// console.log(data)
 					return this.translateService.instant(
 						(typeof data === 'boolean' ? data : data === 'true') ? 'job_seeker.yes' : 'job_seeker.no',
 					);
