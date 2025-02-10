@@ -80,8 +80,7 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit, AfterViewCh
 		private toastService: ToastService,
 		private evaluationFormService: EvaluationFormService,
 		private modalService: NgbModal,
-	) //	private cdr: ChangeDetectorRef,
-	{}
+	) {}
 
 	ngOnInit(): void {
 		this.loadData();
