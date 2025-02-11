@@ -1,13 +1,13 @@
 import { Injectable } from '@angular/core';
 import { IS_BANNER_MESSAGE_CLOSED } from '@shared/constants/website-settings';
-import { MaintenanceDetails } from '@shared/models/web-site-settings.model';
+import { MaintenanceDetailsMessage } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
 
 @Injectable({
 	providedIn: 'root',
 })
-export class ReleaseBannerService {
+export class MaintenanceBannerService {
 	bannerMessage = '';
 	currentLanguage = '';
 
@@ -15,13 +15,13 @@ export class ReleaseBannerService {
 		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 	}
 
-	setMentenanceDetails({ maintenanceDetails }: { maintenanceDetails: MaintenanceDetails }): void {
+	setMentenanceDetails({ message }: { message: MaintenanceDetailsMessage }): void {
 		this.bannerMessage = this.localStorageService.getLocalStorageItem(IS_BANNER_MESSAGE_CLOSED)
 			? ''
-			: maintenanceDetails?.message?.[this.currentLanguage] || '';
+			: message?.[this.currentLanguage] || '';
 	}
 
-	updateBannerVisibility(): void {
+	closeBanner(): void {
 		this.bannerMessage = '';
 		this.localStorageService.setLocalStorageItem(IS_BANNER_MESSAGE_CLOSED, 'true');
 	}

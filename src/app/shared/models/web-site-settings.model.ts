@@ -198,10 +198,10 @@ export interface LogoTheme {
 }
 
 export interface MaintenanceDetails {
-	message: Message;
+	message: MaintenanceDetailsMessage;
 }
 
-export interface Message {
+export interface MaintenanceDetailsMessage {
 	AR: string;
 	EN: string;
 }

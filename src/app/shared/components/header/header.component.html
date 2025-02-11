@@ -2,15 +2,15 @@
 	{{ 'others.system_expiration_date_msg' | translate: { days: systemRemainingDays } }}
 </div>
 <div
-	*ngIf="releaseBannerService?.bannerMessage"
+	*ngIf="maintenanceBannerService?.bannerMessage"
 	class="d-flex align-items-center bg-primary text-white w-100 p-3 fs-14"
 >
-	<span class="flex-grow-1 text-center">{{ releaseBannerService.bannerMessage }}</span>
+	<span class="flex-grow-1 text-center">{{ maintenanceBannerService.bannerMessage }}</span>
 
 	<hyr-button
 		class="ml-auto"
 		icon="ri-close-line"
-		(clicked)="this.releaseBannerService.updateBannerVisibility()"
+		(clicked)="this.maintenanceBannerService.closeBanner()"
 	></hyr-button>
 </div>
 <nav class="py-2 nav-container" [ngClass]="[isFlat ? '' : 'border-bottom']">

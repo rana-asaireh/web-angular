@@ -11,8 +11,8 @@ import { Title } from '@angular/platform-browser';
 import { ThemeService } from 'src/app/modules/admin/settings/theme/theme.service';
 import { Theme } from '@shared/models/theme.model';
 import { IS_BANNER_MESSAGE_CLOSED, LANGUAGE, META_TAGS_NAMES } from '@shared/constants/website-settings';
-import { ReleaseBannerService } from '@modules/v2/services/release-banner.service';
-import { LocalStorageService } from '../local-storage/local-storage.service';
+import { MaintenanceBannerService } from '@modules/v2/services/release-banner.service';
+import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
 
 @Injectable({
 	providedIn: 'root',
@@ -27,7 +27,7 @@ export class WebsiteSettingsService {
 		private titleService: Title,
 		private themeService: ThemeService,
 		private currentUserService: CurrentUserService,
-		private releaseBannerService: ReleaseBannerService,
+		private maintenanceBannerService: MaintenanceBannerService,
 		private localStorageService: LocalStorageService,
 	) {
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
@@ -80,8 +80,8 @@ export class WebsiteSettingsService {
 		if (!maintenanceDetails) {
 			this.localStorageService.removeLocalStorageItem(IS_BANNER_MESSAGE_CLOSED);
 		}
-		this.releaseBannerService.setMentenanceDetails({
-			maintenanceDetails: this.websiteSettings.maintenance_details,
+		this.maintenanceBannerService.setMentenanceDetails({
+			message: this.websiteSettings?.maintenance_details?.message,
 		});
 	}
 

@@ -12,7 +12,7 @@ import {
 import { SOCKET_CHANNELS } from '@shared/constants/socket';
 import { AiCvParsingService } from '@v2/ai-cv-parsing/ai-cv-parsing-service.service';
 import { QUEUE_JOB_ACTION_TYPE } from '@shared/constants/general';
-import { ReleaseBannerService } from '@modules/v2/services/release-banner.service';
+import { MaintenanceBannerService } from '@modules/v2/services/release-banner.service';
 
 @Injectable({
 	providedIn: 'root',
@@ -25,7 +25,7 @@ export class SocketService {
 		private notificationService: NotificationsService,
 		private bulkFeedbackService: BulkFeedbackService,
 		private aiCvParsingService: AiCvParsingService,
-		private releaseBanner: ReleaseBannerService,
+		private maintenanceBannerService: MaintenanceBannerService,
 	) {
 		this.initializeSocket();
 	}
@@ -56,7 +56,7 @@ export class SocketService {
 				this.bulkFeedbackService.updateJobDetails(socketData.message_content.job_post_id);
 			});
 			this.socket.on(SOCKET_CHANNELS.MAINTENANCE, ({ message_content }: SocketData) => {
-				this.releaseBanner.setMentenanceDetails({ maintenanceDetails: { message: message_content?.message } });
+				this.maintenanceBannerService.setMentenanceDetails({ message: message_content?.message });
 			});
 			this.socket.on(
 				SOCKET_CHANNELS.QUEUE,
