@@ -39,7 +39,7 @@ export class ProfileSchemaService {
 			return {
 				title: label,
 				fields: [key],
-				formatterKey: pipeUtils?.[type] ?? 'text',
+				formatterKey: pipeUtils?.[type] ? `${type}` : 'text',
 				type,
 			};
 		});
