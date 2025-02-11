@@ -45,7 +45,7 @@ export class ProfileSchemaBuilderSingularComponent implements OnInit {
 		if (this.field.formatterKey === 'salary') {
 			this.fieldValue = this.schemaUtils.pipe.salary({
 				value: this.fields[this.field.key],
-				currency: this.field.currency,
+				currency: this.field.currency || '',
 			});
 		}
 		this.field.seconderyInputs?.forEach(input => {
