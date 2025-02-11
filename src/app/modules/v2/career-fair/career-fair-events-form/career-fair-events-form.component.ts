@@ -240,7 +240,6 @@ export class CareerFairEventsFormComponent implements OnInit {
 								classname: 'bg-success text-light',
 							},
 						);
-						this.isSubmittingForm = false;
 						this.location.back();
 					},
 					() => (this.isSubmittingForm = false),
