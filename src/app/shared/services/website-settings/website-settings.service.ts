@@ -80,7 +80,9 @@ export class WebsiteSettingsService {
 		if (!maintenanceDetails) {
 			this.localStorageService.removeLocalStorageItem(IS_BANNER_MESSAGE_CLOSED);
 		}
-		this.releaseBannerService.setMentenanceDetails(this.websiteSettings.maintenance_details);
+		this.releaseBannerService.setMentenanceDetails({
+			maintenanceDetails: this.websiteSettings.maintenance_details,
+		});
 	}
 
 	updateTheme(them: Theme): void {

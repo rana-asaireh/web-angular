@@ -15,10 +15,10 @@ export class ReleaseBannerService {
 		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 	}
 
-	setMentenanceDetails(maintenanceDetails: MaintenanceDetails): void {
+	setMentenanceDetails({ maintenanceDetails }: { maintenanceDetails: MaintenanceDetails }): void {
 		this.bannerMessage = !this.localStorageService.getLocalStorageItem(IS_BANNER_MESSAGE_CLOSED)
-			? maintenanceDetails?.message?.[this.currentLanguage] || ''
-			: '';
+			? ''
+			: maintenanceDetails?.message?.[this.currentLanguage] || '';
 	}
 
 	updateBannerVisibility(): void {

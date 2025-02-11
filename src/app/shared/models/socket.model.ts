@@ -6,8 +6,6 @@ export interface SocketData {
 	name: string;
 	message_title: string;
 	message_content: MessageContent;
-	maintenance_mode: boolean;
-	message: Message;
 }
 
 export interface MessageContent {
@@ -17,6 +15,7 @@ export interface MessageContent {
 	bulk_back_to_stage: boolean;
 	job_post_id: string;
 	status: QUEUE_JOB_STATUS;
+	message: Message;
 }
 
 export interface QueueSocketCvPopulatingResponse {

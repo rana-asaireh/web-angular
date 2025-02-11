@@ -32,7 +32,6 @@ export class HeaderComponent implements OnInit {
 	isSignupPage = false;
 	onBehalfUser?: User;
 	isDelegationFeatureEnabled = false;
-	currentLanguage = '';
 
 	constructor(
 		private currentUserService: CurrentUserService,
@@ -46,7 +45,6 @@ export class HeaderComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.isAuthenticated = this.currentUserService.isCurrentUserLoggedIn();
-		this.currentLanguage = this.currentUserService.getCurrentLanguage().toLocaleUpperCase();
 		this.isDesignNotificationHidden = !!this.localStorageService.getLocalStorageItem('isDesignNotificationHidden');
 		this.router.events.subscribe(() => {
 			this.isAuthenticated = this.currentUserService.isCurrentUserLoggedIn();
