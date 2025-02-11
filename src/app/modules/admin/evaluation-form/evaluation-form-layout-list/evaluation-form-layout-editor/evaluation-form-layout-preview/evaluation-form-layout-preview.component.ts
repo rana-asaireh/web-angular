@@ -202,7 +202,7 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 			});
 		} else if (submit) {
 			this.form.markAllAsTouched();
-			this.evaluationFormService.scrollToRequiredField();
+			this.scrollToRequiredField();
 			if (this.form.valid) {
 				const modalReference = this.modalService.open(ModalComponent);
 				modalReference.componentInstance.header = this.translateService.instant(
@@ -223,6 +223,15 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 		} else {
 			this.submitEvaluationRequest(submit);
 		}
+	}
+
+	scrollToRequiredField(): void {
+		setTimeout(() => {
+			const requiredField = document.querySelector('.invalid-feedback');
+			if (requiredField) {
+				requiredField.scrollIntoView({ block: 'center', behavior: 'smooth' });
+			}
+		});
 	}
 
 	submitEvaluationRequest(submit: boolean): void {

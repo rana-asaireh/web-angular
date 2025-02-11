@@ -117,12 +117,4 @@ export class EvaluationFormService {
 			},
 		};
 	}
-	scrollToRequiredField(): void {
-		setTimeout(() => {
-			const requiredField = document.querySelector('.invalid-feedback');
-			if (requiredField) {
-				requiredField.scrollIntoView({ block: 'center', behavior: 'smooth' });
-			}
-		});
-	}
 }
