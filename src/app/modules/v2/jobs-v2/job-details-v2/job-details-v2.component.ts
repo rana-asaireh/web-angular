@@ -103,7 +103,8 @@ export class JobDetailsV2Component implements OnInit {
 			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
 			this.currentUserService.isSuperAdmin() ||
 			this.currentUserService.isSiteManager() ||
-			this.currentUserService.isSiteEmployer();
+			this.currentUserService.isSiteEmployer() ||
+			this.currentUserService.isRecruiter();
 
 		this.isJobSeeker = this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER;
 		this.isRecruiter = this.currentUserService.isRecruiter();
