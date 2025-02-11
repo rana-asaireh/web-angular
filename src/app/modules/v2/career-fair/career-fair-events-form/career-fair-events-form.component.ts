@@ -231,7 +231,6 @@ export class CareerFairEventsFormComponent implements OnInit {
 					() => (this.isSubmittingForm = false),
 				);
 			} else {
-				console.log('this.sss', this.isSubmittingForm);
 				this.careerEventsService.createEvent(formValue).subscribe(
 					() => {
 						this.toastService.show(
