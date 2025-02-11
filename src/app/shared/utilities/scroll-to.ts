@@ -5,14 +5,11 @@ export function scrollTo(): void {
 export function scrollToFirstInvalidControl(): void {
 	const firstInvalidControl = document.querySelector('input.ng-invalid');
 	const firstInvalidDropdownControl = document.querySelector('ng-select.ng-invalid');
-	const firstInvalidModale = document.querySelector('.invalid-feedback');
 
 	if (firstInvalidControl) {
 		scrollToInvalidInput(firstInvalidControl);
 	} else if (firstInvalidDropdownControl) {
 		scrollToInvalidInput(firstInvalidDropdownControl);
-	} else if (firstInvalidModale) {
-		firstInvalidModale.scrollIntoView({ block: 'center', behavior: 'smooth' });
 	}
 }
 
