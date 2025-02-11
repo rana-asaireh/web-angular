@@ -21,12 +21,12 @@ import { ShareToAgencyModalComponent } from 'src/app/modules/agency/share-to-age
 import { formatDate } from '@angular/common';
 import { TranslateService } from '@ngx-translate/core';
 import { ExpiryDateModalComponent } from '@shared/components/expiry-date-modal/expiry-date-modal.component';
-import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { JobAction, JobPost } from '@shared/models/job-post-item.model';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { ExportApplicationModalComponent } from '../../../admin/man-power-plan/job-posts-list/job-actions/generate-report-modal/export-application-modal.component';
 import { Router } from '@angular/router';
+import { CancelJobPostComponent } from '@modules/admin/man-power-plan/job-posts-list/cancel-job-post/cancel-job-post.component';
 @Component({
 	selector: 'hyr-job-actions',
 	templateUrl: './job-actions.component.html',
@@ -40,11 +40,8 @@ export class JobActionsComponent implements OnInit {
 	@Input() status: any;
 	@Input() websiteSettings!: WebsiteSettings;
 	approvers: { admins: Admin[]; unit_id: string; _id: string }[] = [];
-	expiryDateForm: FormGroup = new FormGroup({});
-	expiryDate!: Datepicker;
 	shareToAgencyModalReference: NgbModalRef | null = null;
 	canAssignRecruiter: any;
-	addRecruiterModalRef: NgbModalRef | null = null;
 	@Output() jobPostActionClicked = new EventEmitter();
 
 	constructor(
@@ -58,7 +55,6 @@ export class JobActionsComponent implements OnInit {
 		private router: Router,
 		private talentAcquisitionService: TalentAcquisitionService,
 	) {}
-
 	init(): void {
 		this.getStatus();
 		if (this.type === 'job_requisitions' && this.received) {
@@ -97,7 +93,6 @@ export class JobActionsComponent implements OnInit {
 			}
 			this.canPublishJob();
 		}
-
 		this.canShareJob();
 		if (this.websiteSettings?.multi_employer_enabled) {
 			this.actions = this.actions.filter(action => {
@@ -110,11 +105,9 @@ export class JobActionsComponent implements OnInit {
 		this.canCopyJob();
 		this.canAssignRecruiter = !!this.websiteSettings?.can_assign_recruiter;
 	}
-
 	ngOnInit(): void {
 		this.init();
 	}
-
 	canShareJob(): void {
 		const allShareOptionsOff = Object.values((this.websiteSettings as WebsiteSettings).social_media).every(
 			shareOption => shareOption === false,
@@ -129,11 +122,9 @@ export class JobActionsComponent implements OnInit {
 			this.status = status_history[status_history.length - 1].status;
 		}
 	}
-
 	jobRequisitionsReceivedShowDetails(): void {
 		this.jobPostActionClicked.emit({ action: 'openModal', jobPost: this.jobPost });
 	}
-
 	shareToAgency(): void {
 		this.shareToAgencyModalReference = this.modalService.open(ShareToAgencyModalComponent, { centered: true });
 		this.shareToAgencyModalReference.componentInstance.jobPostId = this.jobPost._id;
@@ -153,7 +144,6 @@ export class JobActionsComponent implements OnInit {
 			})
 			.catch(() => {});
 	}
-
 	shareWithJobProvider(): void {
 		const modalReference = this.modalService.open(ShareWithJobProvidersModalComponent, { size: 'lg' });
 		modalReference.componentInstance.jobPostId = this.jobPost._id;
@@ -165,7 +155,6 @@ export class JobActionsComponent implements OnInit {
 			() => {},
 		);
 	}
-
 	generateReport(): void {
 		this.jobPostListService.generateJobReport(this.jobPost._id).subscribe((data: { file_key: string }) => {
 			downloadFile(apiPaths.files.getFile.replace('{file_key}', data.file_key), data.file_key);
@@ -174,12 +163,30 @@ export class JobActionsComponent implements OnInit {
 
 	openCloseJobPostModal(): void {
 		const modalReference = this.modalService.open(CloseJobPostModalComponent, { centered: true });
+		modalReference.componentInstance.isHiringManager = this.jobPost;
 		modalReference.result.then(
-			(data: { sendEmail: boolean; moveToUnsuccessfulStage: boolean }) => {
+			(data: { sendEmail: boolean; moveToUnsuccessfulStage: boolean; notifyHiringManagers: boolean }) => {
 				// perform action on job
 				this.performActionOnJob(JOB_POST_ITEM_ACTIONS.CLOSE_JOB, undefined, {
 					send_email: data.sendEmail,
 					move_to_unsuccessful_stage: data.moveToUnsuccessfulStage,
+					notify_hiring_managers: data.notifyHiringManagers,
+				});
+			},
+			() => {},
+		);
+	}
+
+	openCancolJobPostModals(): void {
+		const modalReference = this.modalService.open(CancelJobPostComponent, { centered: true });
+		modalReference.componentInstance.isHiringManager = this.jobPost;
+		modalReference.result.then(
+			(data: { sendEmail: boolean; moveToUnsuccessfulStage: boolean; notifyHiringManagers: boolean }) => {
+				// perform action on job
+				this.performActionOnJob(JOB_POST_ITEM_ACTIONS.CANCEL_JOB, undefined, {
+					send_email: data.sendEmail,
+					move_to_unsuccessful_stage: data.moveToUnsuccessfulStage,
+					notify_hiring_managers: data.notifyHiringManagers,
 				});
 			},
 			() => {},
@@ -189,7 +196,7 @@ export class JobActionsComponent implements OnInit {
 	performActionOnJob(
 		action: string,
 		data?: string,
-		params?: { send_email: boolean; move_to_unsuccessful_stage: boolean },
+		params?: { send_email: boolean; move_to_unsuccessful_stage: boolean; notify_hiring_managers: boolean },
 		isReloadListOnSuccess?: boolean,
 		toastMessage?: string,
 	): void {
@@ -218,7 +225,6 @@ export class JobActionsComponent implements OnInit {
 			});
 		});
 	}
-
 	initApproverArr(): void {
 		this.approvers = [];
 		this.jobPost.basic_details?.approvers?.forEach((approver: any) => {
@@ -242,7 +248,6 @@ export class JobActionsComponent implements OnInit {
 			},
 		);
 	}
-
 	openExpiryDateModal(action: any): void {
 		const today = new Date();
 		const expiryDate = new Date(this.jobPost.extra_details?.expiry_date || '');
@@ -263,7 +268,6 @@ export class JobActionsComponent implements OnInit {
 				() => {},
 			);
 	}
-
 	openReasonForRejectionModal({ action }: { action: string }): void {
 		const form = new FormGroup({});
 		const modal = this.modalService.open(ReasonForRejectionComponent, { centered: true });
@@ -282,7 +286,6 @@ export class JobActionsComponent implements OnInit {
 			})
 			.catch(() => {});
 	}
-
 	exportApplications(): void {
 		let params = {
 			job_post: this.jobPost._id,
@@ -338,7 +341,6 @@ export class JobActionsComponent implements OnInit {
 			})
 			.catch(() => {});
 	}
-
 	performAction(action: any): void {
 		// ::TODO: Convert to Object keys and values
 		if (action.key === JOB_POST_ITEM_ACTIONS.DETAILS) {
@@ -366,6 +368,8 @@ export class JobActionsComponent implements OnInit {
 			this.shareWithJobProvider();
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.CLOSE_JOB) {
 			this.openCloseJobPostModal();
+		} else if (action.key === JOB_POST_ITEM_ACTIONS.CANCEL_JOB) {
+			this.openCancolJobPostModals();
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.DELETE_JOB) {
 			this.jobPostActionClicked.emit({
 				jobPost: this.jobPost,
@@ -420,7 +424,6 @@ export class JobActionsComponent implements OnInit {
 			this.openConfirmation(action);
 		}
 	}
-
 	openAddRecruiterModal(action: { key: string }): void {
 		this.jobPostListService
 			.openJobRequestionAssignRecruiterApprovalModal({
@@ -433,7 +436,6 @@ export class JobActionsComponent implements OnInit {
 				}
 			});
 	}
-
 	canPublishJob(): void {
 		if (this.type === JOBS_TABS.BUDGETED_VACANCIES) {
 			const publishActionIndex = this.actions.findIndex(
@@ -444,7 +446,6 @@ export class JobActionsComponent implements OnInit {
 			}
 		}
 	}
-
 	canCopyJob(): void {
 		if (
 			this.type === JOBS_TABS.PUBLISHED_JOBS &&

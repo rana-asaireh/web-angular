@@ -1,0 +1,13 @@
+<hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="closeJobPost()">
+	<ng-template #itemTemplate>
+		<div class="fs-16">
+			{{ 'man_power_plan.cancel_job_post_confirmation' | translate }}
+		</div>
+		<div *ngIf="isHiringManager?.basic_details?.hiring_managers?.length" class="mt-2">
+			<hyr-dynamic-input-painter
+				[inputData]="notifyHiringManagers"
+				[formGroup]="formGroup"
+			></hyr-dynamic-input-painter>
+		</div>
+	</ng-template>
+</hyr-modal-wrapper>
