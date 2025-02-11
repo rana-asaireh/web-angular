@@ -1727,11 +1727,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				this.form?.get('recruiters')?.disable();
 				this.form?.get('numberOfVacancies')?.disable();
 				this.form?.get('budgeted')?.disable();
-				let editOnPublish = true;
-				if (this.currentUserService?.isRecruiter()) {
-					editOnPublish = this.websiteSettings.edit_job_on_publish;
-				}
-				this.canEditOnPublishChanged.emit(editOnPublish);
+				this.canEditOnPublishChanged.emit(this.websiteSettings.edit_job_on_publish);
 			}
 		}
 
