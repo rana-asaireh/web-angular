@@ -44,7 +44,7 @@ export class ApplicationProfileComponent implements OnInit {
 
 	getProfileSchema(): void {
 		this.schema = this.profileSchemaService.getProfileSchema({
-			isHiringProcessProfile: false,
+			isHiringProcessProfile: true,
 			profileData: this.fields,
 			extendedFields: this.extendedFields,
 			pipeUtils: this.schemaUtils.pipe,
