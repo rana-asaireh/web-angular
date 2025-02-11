@@ -2,10 +2,10 @@
 	{{ 'others.system_expiration_date_msg' | translate: { days: systemRemainingDays } }}
 </div>
 <div
-	*ngIf="maintenanceBannerService?.bannerMessage"
+	*ngIf="maintenanceBannerService?.bannerMessage as bannerMessage"
 	class="d-flex align-items-center bg-primary text-white w-100 p-3 fs-14"
 >
-	<span class="flex-grow-1 text-center">{{ maintenanceBannerService.bannerMessage }}</span>
+	<span class="flex-grow-1 text-center">{{ bannerMessage }}</span>
 
 	<hyr-button
 		class="ml-auto"
