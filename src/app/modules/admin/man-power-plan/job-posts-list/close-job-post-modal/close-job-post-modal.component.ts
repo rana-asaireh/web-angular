@@ -43,7 +43,6 @@ export class CloseJobPostModalComponent {
 		value: false,
 		config: {
 			hideTopLabel: true,
-			isSwitch: true,
 			switchSize: 'sm',
 		},
 	};

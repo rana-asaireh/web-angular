@@ -55,6 +55,7 @@ export class JobActionsComponent implements OnInit {
 		private router: Router,
 		private talentAcquisitionService: TalentAcquisitionService,
 	) {}
+
 	init(): void {
 		this.getStatus();
 		if (this.type === 'job_requisitions' && this.received) {
@@ -105,9 +106,11 @@ export class JobActionsComponent implements OnInit {
 		this.canCopyJob();
 		this.canAssignRecruiter = !!this.websiteSettings?.can_assign_recruiter;
 	}
+
 	ngOnInit(): void {
 		this.init();
 	}
+
 	canShareJob(): void {
 		const allShareOptionsOff = Object.values((this.websiteSettings as WebsiteSettings).social_media).every(
 			shareOption => shareOption === false,
@@ -116,15 +119,18 @@ export class JobActionsComponent implements OnInit {
 			this.actions = this.jobPostListService.canShareJob(this.actions);
 		}
 	}
+
 	getStatus(): void {
 		const status_history = this.jobPost.status_history;
 		if (status_history?.length) {
 			this.status = status_history[status_history.length - 1].status;
 		}
 	}
+
 	jobRequisitionsReceivedShowDetails(): void {
 		this.jobPostActionClicked.emit({ action: 'openModal', jobPost: this.jobPost });
 	}
+
 	shareToAgency(): void {
 		this.shareToAgencyModalReference = this.modalService.open(ShareToAgencyModalComponent, { centered: true });
 		this.shareToAgencyModalReference.componentInstance.jobPostId = this.jobPost._id;
@@ -144,6 +150,7 @@ export class JobActionsComponent implements OnInit {
 			})
 			.catch(() => {});
 	}
+
 	shareWithJobProvider(): void {
 		const modalReference = this.modalService.open(ShareWithJobProvidersModalComponent, { size: 'lg' });
 		modalReference.componentInstance.jobPostId = this.jobPost._id;
@@ -155,6 +162,7 @@ export class JobActionsComponent implements OnInit {
 			() => {},
 		);
 	}
+
 	generateReport(): void {
 		this.jobPostListService.generateJobReport(this.jobPost._id).subscribe((data: { file_key: string }) => {
 			downloadFile(apiPaths.files.getFile.replace('{file_key}', data.file_key), data.file_key);
@@ -225,6 +233,7 @@ export class JobActionsComponent implements OnInit {
 			});
 		});
 	}
+
 	initApproverArr(): void {
 		this.approvers = [];
 		this.jobPost.basic_details?.approvers?.forEach((approver: any) => {
@@ -234,6 +243,7 @@ export class JobActionsComponent implements OnInit {
 			this.approvers.push(approver);
 		});
 	}
+
 	openShareWithJobProviderResponseModal(responses: ShareJobRequestModel[]): void {
 		const modalReference = this.modalService.open(ShareJobWithProviderResponseModalComponent, {
 			centered: true,
@@ -248,6 +258,7 @@ export class JobActionsComponent implements OnInit {
 			},
 		);
 	}
+
 	openExpiryDateModal(action: any): void {
 		const today = new Date();
 		const expiryDate = new Date(this.jobPost.extra_details?.expiry_date || '');
@@ -268,6 +279,7 @@ export class JobActionsComponent implements OnInit {
 				() => {},
 			);
 	}
+
 	openReasonForRejectionModal({ action }: { action: string }): void {
 		const form = new FormGroup({});
 		const modal = this.modalService.open(ReasonForRejectionComponent, { centered: true });
@@ -286,6 +298,7 @@ export class JobActionsComponent implements OnInit {
 			})
 			.catch(() => {});
 	}
+
 	exportApplications(): void {
 		let params = {
 			job_post: this.jobPost._id,
@@ -319,6 +332,7 @@ export class JobActionsComponent implements OnInit {
 			.catch(() => {});
 		return;
 	}
+
 	openConfirmation(action: any): void {
 		const modalReference = this.modalService.open(ModalComponent, {
 			ariaLabelledBy: 'modal-basic-title',
@@ -341,6 +355,7 @@ export class JobActionsComponent implements OnInit {
 			})
 			.catch(() => {});
 	}
+
 	performAction(action: any): void {
 		// ::TODO: Convert to Object keys and values
 		if (action.key === JOB_POST_ITEM_ACTIONS.DETAILS) {
@@ -424,6 +439,7 @@ export class JobActionsComponent implements OnInit {
 			this.openConfirmation(action);
 		}
 	}
+
 	openAddRecruiterModal(action: { key: string }): void {
 		this.jobPostListService
 			.openJobRequestionAssignRecruiterApprovalModal({
@@ -436,6 +452,7 @@ export class JobActionsComponent implements OnInit {
 				}
 			});
 	}
+
 	canPublishJob(): void {
 		if (this.type === JOBS_TABS.BUDGETED_VACANCIES) {
 			const publishActionIndex = this.actions.findIndex(
@@ -446,6 +463,7 @@ export class JobActionsComponent implements OnInit {
 			}
 		}
 	}
+
 	canCopyJob(): void {
 		if (
 			this.type === JOBS_TABS.PUBLISHED_JOBS &&

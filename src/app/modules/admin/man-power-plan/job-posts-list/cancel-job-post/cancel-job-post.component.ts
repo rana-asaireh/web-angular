@@ -21,13 +21,12 @@ export class CancelJobPostComponent {
 		value: false,
 		config: {
 			hideTopLabel: true,
-			isSwitch: true,
 			switchSize: 'sm',
 		},
 	};
 	modalSchema: ModalWrapper = {
-		title: 'man_power_plan.close_job_post_confirmation',
-		submitLabel: 'others.ok',
+		title: 'talent_acquisition.cancel',
+		submitLabel: 'talent_acquisition.submit',
 	};
 
 	constructor(public modal: NgbActiveModal) {}
