@@ -228,7 +228,9 @@ export class CareerFairEventsFormComponent implements OnInit {
 						);
 						this.location.back();
 					},
-					() => (this.isSubmittingForm = false),
+					() => {
+						this.isSubmittingForm = false;
+					},
 				);
 			} else {
 				this.careerEventsService.createEvent(formValue).subscribe(
@@ -241,7 +243,9 @@ export class CareerFairEventsFormComponent implements OnInit {
 						);
 						this.location.back();
 					},
-					() => (this.isSubmittingForm = false),
+					() => {
+						this.isSubmittingForm = false;
+					},
 				);
 			}
 		}
