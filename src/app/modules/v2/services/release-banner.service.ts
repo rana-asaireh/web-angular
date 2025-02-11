@@ -16,7 +16,7 @@ export class ReleaseBannerService {
 	}
 
 	setMentenanceDetails({ maintenanceDetails }: { maintenanceDetails: MaintenanceDetails }): void {
-		this.bannerMessage = !this.localStorageService.getLocalStorageItem(IS_BANNER_MESSAGE_CLOSED)
+		this.bannerMessage = this.localStorageService.getLocalStorageItem(IS_BANNER_MESSAGE_CLOSED)
 			? ''
 			: maintenanceDetails?.message?.[this.currentLanguage] || '';
 	}
