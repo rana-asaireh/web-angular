@@ -10,7 +10,7 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
 import { MainNavMenuService } from '../hyr-ui/components/main-nav-menu/main-nav-menu.service';
 import { User } from '@shared/models/user.model';
-import { MaintenanceBannerService } from '@modules/v2/services/release-banner.service';
+import { MaintenanceBannerService } from '@modules/v2/services/maintenance-banner.service';
 
 @Component({
 	selector: 'hyr-header',

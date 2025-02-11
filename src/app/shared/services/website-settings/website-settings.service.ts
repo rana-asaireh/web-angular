@@ -11,7 +11,7 @@ import { Title } from '@angular/platform-browser';
 import { ThemeService } from 'src/app/modules/admin/settings/theme/theme.service';
 import { Theme } from '@shared/models/theme.model';
 import { IS_BANNER_MESSAGE_CLOSED, LANGUAGE, META_TAGS_NAMES } from '@shared/constants/website-settings';
-import { MaintenanceBannerService } from '@modules/v2/services/release-banner.service';
+import { MaintenanceBannerService } from '@modules/v2/services/maintenance-banner.service';
 import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
 
 @Injectable({

@@ -12,7 +12,7 @@ import {
 import { SOCKET_CHANNELS } from '@shared/constants/socket';
 import { AiCvParsingService } from '@v2/ai-cv-parsing/ai-cv-parsing-service.service';
 import { QUEUE_JOB_ACTION_TYPE } from '@shared/constants/general';
-import { MaintenanceBannerService } from '@modules/v2/services/release-banner.service';
+import { MaintenanceBannerService } from '@modules/v2/services/maintenance-banner.service';
 
 @Injectable({
 	providedIn: 'root',
