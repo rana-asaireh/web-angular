@@ -17,7 +17,7 @@ import { ALPHA_NUM_DASH_REGEX, ALPHA_NUM_REGEX, NAME_REGEX } from '@shared/const
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { Profile } from '@shared/models/profile.model';
 import { USER_TYPES } from '@shared/constants/users';
-import { ProfileSchemaBuilderCustomViewFields } from '@shared/models/profile-schema-builder.model';
+import { PipeUtilsSchema, ProfileSchemaBuilderCustomViewFields } from '@shared/models/profile-schema-builder.model';
 @Injectable({
 	providedIn: 'root',
 })
@@ -33,14 +33,13 @@ export class ProfileSchemaService {
 		pipeUtils,
 	}: {
 		extendedFields?: DynamicInput[];
-		pipeUtils?: { [key: string]: any };
+		pipeUtils?: PipeUtilsSchema;
 	}): ProfileSchemaBuilderCustomViewFields[] {
-		const customViewItems = extendedFields?.map(extendedField => {
-			const { label, key, type } = extendedField;
+		const customViewItems = extendedFields?.map(({ label, key, type }) => {
 			return {
 				title: label,
 				fields: [key],
-				formatterKey: pipeUtils?.[extendedField.type] ? `${extendedField.type}` : 'text',
+				formatterKey: pipeUtils?.[type] ?? 'text',
 				type,
 			};
 		});
@@ -57,7 +56,7 @@ export class ProfileSchemaService {
 			isHiringProcessProfile: boolean;
 			profileData?: Profile;
 			extendedFields?: RegistrationFormExtendedFields;
-			pipeUtils?: { [key: string]: any };
+			pipeUtils?: PipeUtilsSchema;
 		} = {
 			isHiringProcessProfile: false,
 		},

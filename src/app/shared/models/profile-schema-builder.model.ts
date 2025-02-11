@@ -1,9 +1,12 @@
+import { DropdownListItem } from './dropdown-list-item.model';
+import { Translation } from './translations.model';
+
 export interface SchemaUtilsType {
 	apiCalls?: {
 		[key: string]: any;
 	};
 	dataSource: { [key: string]: any };
-	pipe: { [key: string]: any };
+	pipe: PipeUtilsSchema;
 	actions: { [key: string]: any };
 	changeApiValue: { [key: string]: any };
 }
@@ -38,3 +41,17 @@ export interface ProfileSchemaBuilderCustomView {
 		actionKey: string;
 	};
 }
+
+export type PipeUtilsSchema = {
+	age: (data: string) => string;
+	date: (
+		key: string,
+		field: { key: string; currently_working?: boolean; currently_studying?: boolean; start_date: string } | string,
+	) => string | null;
+	language: (langs: [string | { language: DropdownListItem; level: string }]) => string;
+	text: (data: { translations: Translation; name: string; job_seeker: string } | string[]) => string;
+	booleanType: (data: boolean | undefined) => string;
+	rolesAndResponsibilities: (rolesAndResponsibilities: string[]) => string[] | string;
+	composite: (data: { value: string[] | CompositeSchemaUtilType[] }) => string[];
+	salary: (data: { currency: string; value: string }) => string;
+};

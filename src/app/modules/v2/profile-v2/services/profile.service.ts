@@ -312,12 +312,10 @@ export class ProfileService {
 		registrationFormSteps?.forEach(({ sections }) => {
 			sections.map(({ fields }) => {
 				fields.forEach(({ type, children, pre_defined, key }) => {
-					if (type === COMPOSITE) {
-						if (pre_defined && children) {
-							extendedFields[key] = children.filter(child => {
-								return !child.pre_defined;
-							});
-						}
+					if (type === COMPOSITE && pre_defined && children) {
+						extendedFields[key] = children.filter(child => {
+							return !child.pre_defined;
+						});
 					}
 				});
 			});
