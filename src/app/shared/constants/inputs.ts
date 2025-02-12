@@ -13,8 +13,8 @@ export const CONTROLLER_TYPES = {
 	WILD_SLIDER: 'wild-slider',
 	COLOR_PICKER: 'color-picker',
 };
-export const INVALIDFEEDBACK = 'invalid-feedback';
 
+export const INVALIDFEEDBACK = 'invalid-feedback';
 export const WILD_SLIDER = 'wild_slider';
 export const COLOR_PICKER = 'color_picker';
 
