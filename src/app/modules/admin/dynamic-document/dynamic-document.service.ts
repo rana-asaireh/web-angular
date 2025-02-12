@@ -288,12 +288,7 @@ export class DynamicDocumentService {
 							},
 							{
 								name: '${Project_Location}',
-								value:
-									projectLocations
-										?.map((projectLocation: DropdownListItem) =>
-											this.getFieldTranslation.transform(projectLocation, 'job_seeker'),
-										)
-										?.join(comma) || '',
+								value: this.getProjectLocations({ projectLocations, comma }),
 							},
 						];
 
@@ -577,5 +572,19 @@ export class DynamicDocumentService {
 		return {
 			cells: [degree, totalYearsOfStudy, graduationDate, university, grade, countryCity],
 		};
+	}
+
+	getProjectLocations({
+		projectLocations = [],
+		comma,
+	}: {
+		projectLocations?: DropdownListItem[];
+		comma?: string;
+	}): string {
+		return projectLocations
+			.map((projectLocation: DropdownListItem) =>
+				this.getFieldTranslation.transform(projectLocation, 'job_seeker'),
+			)
+			.join(comma);
 	}
 }
