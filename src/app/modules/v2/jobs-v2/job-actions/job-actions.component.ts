@@ -10,7 +10,6 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { downloadFile } from '@shared/utilities/download-file';
-import { CloseJobPostModalComponent } from 'src/app/modules/admin/man-power-plan/job-posts-list/close-job-post-modal/close-job-post-modal.component';
 import { JobPostListService } from 'src/app/modules/admin/man-power-plan/job-posts-list/job-post-list.service';
 import { ReasonForRejectionComponent } from 'src/app/modules/admin/man-power-plan/job-posts-list/reason-for-rejection/reason-for-rejection.component';
 import { ShareJobWithProviderResponseModalComponent } from 'src/app/modules/admin/man-power-plan/job-posts-list/share-job-with-provider-response-modal/share-job-with-provider-response-modal.component';
@@ -26,7 +25,7 @@ import { JobAction, JobPost } from '@shared/models/job-post-item.model';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { ExportApplicationModalComponent } from '../../../admin/man-power-plan/job-posts-list/job-actions/generate-report-modal/export-application-modal.component';
 import { Router } from '@angular/router';
-import { CancelJobPostComponent } from '@modules/admin/man-power-plan/job-posts-list/cancel-job-post/cancel-job-post.component';
+
 @Component({
 	selector: 'hyr-job-actions',
 	templateUrl: './job-actions.component.html',
@@ -170,35 +169,31 @@ export class JobActionsComponent implements OnInit {
 	}
 
 	openCloseJobPostModal(): void {
-		const modalReference = this.modalService.open(CloseJobPostModalComponent, { centered: true });
-		modalReference.componentInstance.isHiringManager = this.jobPost;
-		modalReference.result.then(
-			(data: { sendEmail: boolean; moveToUnsuccessfulStage: boolean; notifyHiringManagers: boolean }) => {
-				// perform action on job
-				this.performActionOnJob(JOB_POST_ITEM_ACTIONS.CLOSE_JOB, undefined, {
-					send_email: data.sendEmail,
-					move_to_unsuccessful_stage: data.moveToUnsuccessfulStage,
-					notify_hiring_managers: data.notifyHiringManagers,
-				});
-			},
-			() => {},
-		);
+		this.jobPostListService
+			.openCloseJobPostModal({ hiring_managers: this.jobPost?.basic_details?.hiring_managers })
+			.subscribe(data => {
+				this.performActionOnJob(
+					JOB_POST_ITEM_ACTIONS.CANCEL_JOB,
+					undefined,
+					data,
+					undefined,
+					'man_power_plan.job_cancelled_successfully',
+				);
+			});
 	}
 
 	openCancolJobPostModals(): void {
-		const modalReference = this.modalService.open(CancelJobPostComponent, { centered: true });
-		modalReference.componentInstance.isHiringManager = this.jobPost;
-		modalReference.result.then(
-			(data: { sendEmail: boolean; moveToUnsuccessfulStage: boolean; notifyHiringManagers: boolean }) => {
-				// perform action on job
-				this.performActionOnJob(JOB_POST_ITEM_ACTIONS.CANCEL_JOB, undefined, {
-					send_email: data.sendEmail,
-					move_to_unsuccessful_stage: data.moveToUnsuccessfulStage,
-					notify_hiring_managers: data.notifyHiringManagers,
-				});
-			},
-			() => {},
-		);
+		this.jobPostListService
+			.openCancolJobPostModals({ hiring_managers: this.jobPost?.basic_details?.hiring_managers })
+			.subscribe(data => {
+				this.performActionOnJob(
+					JOB_POST_ITEM_ACTIONS.CANCEL_JOB,
+					undefined,
+					data,
+					undefined,
+					'man_power_plan.job_cancelled_successfully',
+				);
+			});
 	}
 	// preform an action on job post like: approve, publish or cancel
 	performActionOnJob(
@@ -228,17 +223,9 @@ export class JobActionsComponent implements OnInit {
 			if (!isReloadListOnSuccess) {
 				this.init();
 			}
-			this.toastService.show(
-				this.translate.instant(
-					toastMessage ||
-						(action === JOB_POST_ITEM_ACTIONS.CLOSE_JOB
-							? 'man_power_plan.job_closed_successfully'
-							: action === JOB_POST_ITEM_ACTIONS.CANCEL_JOB
-							? 'man_power_plan.job_cancelled_successfully'
-							: 'man_power_plan.success'),
-				),
-				{ classname: 'bg-success text-light' },
-			);
+			this.toastService.show(this.translate.instant(toastMessage || 'man_power_plan.success'), {
+				classname: 'bg-success text-light',
+			});
 		});
 	}
 

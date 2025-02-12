@@ -4,7 +4,6 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
-import { JobPost } from '@shared/models/job-post.model';
 
 @Component({
 	selector: 'hyr-close-job-post-modal',
@@ -12,7 +11,7 @@ import { JobPost } from '@shared/models/job-post.model';
 	styleUrls: ['./close-job-post-modal.component.scss'],
 })
 export class CloseJobPostModalComponent {
-	@Input() isHiringManager!: JobPost;
+	@Input() isHiringManager!: string[];
 	formGroup: FormGroup = new FormGroup({});
 	sendEmail: DynamicInput = {
 		key: 'send_email',
@@ -55,10 +54,11 @@ export class CloseJobPostModalComponent {
 	constructor(public modal: NgbActiveModal) {}
 
 	closeJobPost(): void {
+		const formValues = this.formGroup.value;
 		this.modal.close({
-			sendEmail: this.formGroup.value.send_email || false,
-			moveToUnsuccessfulStage: !!!this.formGroup.value.move_to_unsuccessful_stage,
-			notifyHiringManagers: this.formGroup.value.notify_hiring_managers || false,
+			sendEmail: formValues.send_email || false,
+			moveToUnsuccessfulStage: !!!formValues.move_to_unsuccessful_stage,
+			notifyHiringManagers: formValues.notify_hiring_managers || false,
 		});
 	}
 
