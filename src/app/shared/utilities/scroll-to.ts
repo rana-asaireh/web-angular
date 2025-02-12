@@ -21,7 +21,7 @@ export function scrollToInvalidInput(input: Element): void {
 	window.scrollTo({ top: y, behavior: 'smooth' });
 }
 
-export function scrollToRequiredField(): void {
+export function scrollToInvalidField(): void {
 	setTimeout(() => {
 		const requiredField = document.querySelector(`.${INVALID_FEEDBACK}`);
 		if (requiredField) {
