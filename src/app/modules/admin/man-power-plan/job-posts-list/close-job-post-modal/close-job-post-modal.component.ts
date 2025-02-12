@@ -38,11 +38,12 @@ export class CloseJobPostModalComponent {
 	};
 	notifyHiringManagers: DynamicInput = {
 		key: 'notify_hiring_managers',
-		label: 'man_power_plan.closed',
+		label: 'man_power_plan.notify_hiring_managers',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		value: false,
 		config: {
 			hideTopLabel: true,
+			isSwitch: true,
 			switchSize: 'sm',
 		},
 	};

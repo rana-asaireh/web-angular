@@ -228,9 +228,17 @@ export class JobActionsComponent implements OnInit {
 			if (!isReloadListOnSuccess) {
 				this.init();
 			}
-			this.toastService.show(this.translate.instant(toastMessage || 'man_power_plan.success'), {
-				classname: 'bg-success text-light',
-			});
+			this.toastService.show(
+				this.translate.instant(
+					toastMessage ||
+						(action === JOB_POST_ITEM_ACTIONS.CLOSE_JOB
+							? 'man_power_plan.job_closed_successfully'
+							: action === JOB_POST_ITEM_ACTIONS.CANCEL_JOB
+							? 'man_power_plan.job_cancelled_successfully'
+							: 'man_power_plan.success'),
+				),
+				{ classname: 'bg-success text-light' },
+			);
 		});
 	}
 
