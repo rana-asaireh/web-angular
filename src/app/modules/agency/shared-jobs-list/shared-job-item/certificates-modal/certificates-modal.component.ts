@@ -24,8 +24,7 @@ export class CertificatesModalComponent implements OnInit {
 		submitLabel: 'others.update',
 	};
 	isSubmitButtonDisabled = false;
-	// Flag to show/hide end date
-	// showEndDate = false;
+
 	constructor(private modal: NgbActiveModal, private profileSchemaService: ProfileSchemaService) {}
 
 	ngOnInit(): void {
