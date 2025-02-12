@@ -30,6 +30,8 @@ import { TableService } from '@shared/services/table.service';
 import { Hospital } from '@shared/models/hospital.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
+import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -45,6 +47,7 @@ export class DynamicDocumentService {
 		private currentUserService: CurrentUserService,
 		private themeService: ThemeService,
 		private tableService: TableService,
+		private getFieldTranslation: getFieldTranslationPipe,
 		private websiteSettingsService: WebsiteSettingsService,
 	) {
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
@@ -92,6 +95,7 @@ export class DynamicDocumentService {
 		currentAnswer: any,
 		currentStage?: Stage,
 		hospitalId?: string,
+		projectLocations?: DropdownListItem[],
 	): Observable<DynamicDocument> {
 		return new Observable(subscribe => {
 			const dataLoader = [this.getById(id), this.themeService.themeObservable$];
@@ -320,6 +324,10 @@ export class DynamicDocumentService {
 							{
 								name: '${Father_Name_AR}',
 								value: fatherNameAr || '',
+							},
+							{
+								name: '${Project_Location}',
+								value: this.getProjectLocations({ projectLocations, comma }),
 							},
 						];
 
@@ -614,5 +622,13 @@ export class DynamicDocumentService {
 		return {
 			cells: [degree, totalYearsOfStudy, graduationDate, university, grade, countryCity],
 		};
+	}
+
+	getProjectLocations({ projectLocations, comma }: { projectLocations?: DropdownListItem[]; comma: string }): string {
+		return (
+			projectLocations
+				?.map(projectLocation => this.getFieldTranslation.transform(projectLocation, 'job_seeker'))
+				.join(comma) || ''
+		);
 	}
 }
