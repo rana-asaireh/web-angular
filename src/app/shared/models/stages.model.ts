@@ -44,6 +44,7 @@ export interface Stage {
 	cc_stakeholders_roles?: string[];
 	cc_stakeholders_emails?: string[];
 	cc_stakeholders_on_reject?: boolean;
+	weighted_form_fields?: WeightedFormField[];
 }
 
 export interface CustomEmail {
@@ -223,6 +224,7 @@ export interface StageDto {
 	is_exportable: boolean;
 	cc_stakeholders_emails: string[];
 	cc_stakeholders_roles: string[];
+	weighted_form_fields?: WeightedFormField[];
 }
 export interface BulkFeedbackUploadTemplate {
 	bulk_back_to_stage: boolean;
@@ -245,4 +247,9 @@ export interface UnsuccessfullStagePayload {
 	notify_candidate: boolean;
 	cc_stakeholders_emails?: any[];
 	cc_stakeholders_roles?: string[];
+}
+export interface WeightedFormField {
+	weight: number;
+	translations: Translation;
+	name: string;
 }

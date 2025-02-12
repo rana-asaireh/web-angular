@@ -1,0 +1,86 @@
+import { Component, Input, OnInit, OnChanges, SimpleChanges, ChangeDetectorRef } from '@angular/core';
+import { FormArray, FormGroup } from '@angular/forms';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { Stage } from '@shared/models/stages.model';
+import { Counter } from '@shared/components/form-inputs/components/counter/counter';
+import { WeightedFormService } from './weighted-form.service';
+
+@Component({
+	selector: 'hyr-weighted-form',
+	templateUrl: './weighted-form.component.html',
+	styleUrls: ['./weighted-form.component.scss'],
+})
+export class WeightedFormComponent implements OnInit, OnChanges {
+	@Input() formGroup!: FormGroup;
+	@Input() stageDetails: Stage | null = null;
+
+	weightedFormSchemas: { weight: DynamicInput; translations: { AR: DynamicInput; EN: DynamicInput } }[] = [];
+	numberOfWeightedFormFields!: Counter;
+
+	constructor(private weightedFormService: WeightedFormService, private ref: ChangeDetectorRef) {}
+
+	ngOnInit(): void {
+		this.numberOfWeightedFormFields = this.weightedFormService.initializeNumberOfWeightedFormFields();
+		this.weightedFormService.initializeFormControls({
+			formGroup: this.formGroup,
+			numberOfWeightedFormFields: this.numberOfWeightedFormFields,
+		});
+		if (this.stageDetails?.weighted_form_fields?.length) {
+			this.weightedFormSchemas = this.weightedFormService.patchWeightedFormFields({
+				formGroup: this.formGroup,
+				weightedFieldsData: this.stageDetails.weighted_form_fields,
+			});
+			this.numberOfWeightedFormFields.value = this.weightedFormFields.length;
+		}
+		this.ref.detectChanges();
+	}
+
+	ngOnChanges(changes: SimpleChanges): void {
+		if (changes.stageDetails?.currentValue?.weighted_form_fields?.length) {
+			this.weightedFormSchemas = this.weightedFormService.patchWeightedFormFields({
+				formGroup: this.formGroup,
+				weightedFieldsData: changes.stageDetails.currentValue.weighted_form_fields,
+			});
+			this.ref.detectChanges();
+		}
+	}
+
+	get weightedFormFields(): FormArray {
+		return this.formGroup.get('weightedFormFields') as FormArray;
+	}
+
+	addWeightedFormFields(): void {
+		this.weightedFormSchemas.push({
+			weight: this.weightedFormService.initializeWeightField(),
+			translations: {
+				EN: this.weightedFormService.initializeNameInEnglishField(),
+				AR: this.weightedFormService.initializeNameInArabicField(),
+			},
+		});
+
+		this.weightedFormService.addWeightedFormField({
+			formGroup: this.formGroup,
+			weight: '',
+			nameInEnglish: '',
+			nameInArabic: '',
+		});
+		this.numberOfWeightedFormFields.value = this.weightedFormFields.length;
+		this.formGroup.get('numberOfWeightedFormFields')?.patchValue(this.weightedFormFields.length);
+		this.ref.detectChanges();
+	}
+
+	removeLastWeightedFormField(): void {
+		if (!this.weightedFormFields.length) {
+			return;
+		}
+		this.weightedFormSchemas.pop();
+		this.weightedFormFields.removeAt(this.weightedFormFields.length - 1);
+		this.formGroup.get('numberOfWeightedFormFields')?.patchValue(this.weightedFormFields.length);
+
+		this.ref.detectChanges();
+	}
+
+	levelGroup(index: number): FormGroup {
+		return this.weightedFormFields.controls[index] as FormGroup;
+	}
+}

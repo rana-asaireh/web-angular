@@ -74,6 +74,9 @@
 							></hyr-form-input>
 							<hyr-form-input [input]="canBeSkipped" [form]="form"></hyr-form-input>
 						</ng-container>
+						<ng-container *ngIf="selectedAction?.name === ACTIONS.WEIGHTED_FORM">
+							<hyr-weighted-form [formGroup]="form" [stageDetails]="stageDetails"></hyr-weighted-form>
+						</ng-container>
 						<ng-container *ngIf="selectedAction?.name === ACTIONS.OFFER_CYCLE">
 							<hyr-dynamic-input-painter
 								[inputData]="salaryScaleApprovers"
