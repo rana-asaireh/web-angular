@@ -56,7 +56,7 @@ export class SocketService {
 				this.bulkFeedbackService.updateJobDetails(socketData.message_content.job_post_id);
 			});
 			this.socket.on(SOCKET_CHANNELS.MAINTENANCE, ({ message_content }: SocketData) => {
-				this.maintenanceBannerService.setMentenanceDetails({ message: message_content?.message });
+				this.maintenanceBannerService.setMaintenanceDetails({ message: message_content?.message });
 			});
 			this.socket.on(
 				SOCKET_CHANNELS.QUEUE,

@@ -10,9 +10,8 @@ import { MetaService } from '../meta.service';
 import { Title } from '@angular/platform-browser';
 import { ThemeService } from 'src/app/modules/admin/settings/theme/theme.service';
 import { Theme } from '@shared/models/theme.model';
-import { IS_BANNER_MESSAGE_CLOSED, LANGUAGE, META_TAGS_NAMES } from '@shared/constants/website-settings';
+import { LANGUAGE, META_TAGS_NAMES } from '@shared/constants/website-settings';
 import { MaintenanceBannerService } from '@modules/v2/services/maintenance-banner.service';
-import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
 
 @Injectable({
 	providedIn: 'root',
@@ -28,7 +27,6 @@ export class WebsiteSettingsService {
 		private themeService: ThemeService,
 		private currentUserService: CurrentUserService,
 		private maintenanceBannerService: MaintenanceBannerService,
-		private localStorageService: LocalStorageService,
 	) {
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 	}
@@ -68,21 +66,12 @@ export class WebsiteSettingsService {
 				this.websiteSettings = data;
 				this.currentUserService.websiteSettings = data;
 				this.currentUserService.defaultLanguage = data.default_language;
-				this.updateMaintenanceDetails();
-
+				this.maintenanceBannerService.updateMaintenanceDetailsFromWebsiteSettings({
+					message: this.websiteSettings?.maintenance_details?.message,
+				});
 				return data;
 			}),
 		);
-	}
-
-	updateMaintenanceDetails(): void {
-		const maintenanceDetails = this.websiteSettings.maintenance_details;
-		if (!maintenanceDetails) {
-			this.localStorageService.removeLocalStorageItem(IS_BANNER_MESSAGE_CLOSED);
-		}
-		this.maintenanceBannerService.setMentenanceDetails({
-			message: this.websiteSettings?.maintenance_details?.message,
-		});
 	}
 
 	updateTheme(them: Theme): void {
