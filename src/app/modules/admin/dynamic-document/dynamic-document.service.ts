@@ -574,17 +574,11 @@ export class DynamicDocumentService {
 		};
 	}
 
-	getProjectLocations({
-		projectLocations = [],
-		comma,
-	}: {
-		projectLocations?: DropdownListItem[];
-		comma?: string;
-	}): string {
-		return projectLocations
-			.map((projectLocation: DropdownListItem) =>
-				this.getFieldTranslation.transform(projectLocation, 'job_seeker'),
-			)
-			.join(comma);
+	getProjectLocations({ projectLocations, comma }: { projectLocations?: DropdownListItem[]; comma: string }): string {
+		return (
+			projectLocations
+				?.map(projectLocation => this.getFieldTranslation.transform(projectLocation, 'job_seeker'))
+				.join(comma) || ''
+		);
 	}
 }
