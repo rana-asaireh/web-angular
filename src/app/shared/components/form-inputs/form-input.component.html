@@ -171,7 +171,7 @@
 	<div *ngIf="!input.config?.isDisabled" class="fs-11">
 		<div
 			*ngIf="field?.touched && form!.controls[controlName ? controlName : input.key]?.errors?.pattern"
-			class="invalid-feedback"
+			[class]="INVALIDFEEDBACK"
 		>
 			<div
 				class="capitalize-first-letter"
@@ -194,13 +194,13 @@
 		</div>
 		<div
 			*ngIf="field?.touched && form!.controls[controlName ? controlName : input.key]?.errors?.required"
-			class="invalid-feedback"
+			[class]="INVALIDFEEDBACK"
 		>
 			{{ 'validation.is_required' | translate }}
 		</div>
 		<div
 			*ngIf="field?.touched && form!.controls[controlName ? controlName : input.key]?.errors?.maxlength"
-			class="invalid-feedback"
+			[class]="INVALIDFEEDBACK"
 		>
 			{{
 				input?.config?.translationsPrefix
@@ -211,7 +211,7 @@
 		</div>
 		<div
 			*ngIf="field?.touched && form!.controls[controlName ? controlName : input.key]?.errors?.minlength"
-			class="invalid-feedback"
+			[class]="INVALIDFEEDBACK"
 		>
 			{{
 				input?.config?.translationsPrefix
@@ -225,23 +225,23 @@
 				(form.dirty || form.touched) &&
 				form!.controls[controlName ? controlName : input.key]?.errors?.noSpacesOnly
 			"
-			class="invalid-feedback"
+			[class]="INVALIDFEEDBACK"
 		>
 			{{ 'validation.no_spaces_only' | translate }}
 		</div>
-		<div *ngIf="checkForShouldMatchCase()" class="invalid-feedback">
+		<div *ngIf="checkForShouldMatchCase()" [class]="INVALIDFEEDBACK">
 			{{ 'validation.should_match' | translate }} {{ 'validation.' + input.validation?.shouldMatch | translate }}
 		</div>
 
 		<div
 			*ngIf="field?.touched && form!.controls[controlName ? controlName : input.key]?.errors?.phone"
-			class="invalid-feedback"
+			[class]="INVALIDFEEDBACK"
 		>
 			{{ 'validation.phone_should_be_valid_syntax' | translate }}
 		</div>
 		<div
 			*ngIf="field?.touched && form!.controls[controlName ? controlName : input.key]?.errors?.lengthError"
-			class="invalid-feedback"
+			[class]="INVALIDFEEDBACK"
 		>
 			{{
 				input?.config?.translationsPrefix
@@ -252,13 +252,13 @@
 		</div>
 		<div
 			*ngIf="field?.touched && form!.controls[controlName ? controlName : input.key]?.errors?.email"
-			class="invalid-feedback"
+			[class]="INVALIDFEEDBACK"
 		>
 			{{ 'validation.should_be_a_valid_email' | translate }}
 		</div>
 		<div
 			*ngIf="field?.touched && form.controls[controlName ? controlName : input.key]?.errors?.custom"
-			class="invalid-feedback"
+			[class]="INVALIDFEEDBACK"
 		>
 			<ng-container
 				*ngFor="let item of form.controls[controlName ? controlName : input.key]?.errors?.custom | keyvalue"
