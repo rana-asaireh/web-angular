@@ -1,4 +1,4 @@
-import { INVALIDFEEDBACK } from '@shared/constants/inputs';
+import { INVALID_FEEDBACK } from '@shared/constants/inputs';
 
 export function scrollTo(): void {
 	window.scroll({ top: 0, left: 0, behavior: 'smooth' });
@@ -23,7 +23,7 @@ export function scrollToInvalidInput(input: Element): void {
 
 export function scrollToRequiredField(): void {
 	setTimeout(() => {
-		const requiredField = document.querySelector('.' + INVALIDFEEDBACK);
+		const requiredField = document.querySelector(`.${INVALID_FEEDBACK}`);
 		if (requiredField) {
 			requiredField.scrollIntoView({ block: 'center', behavior: 'smooth' });
 		}
