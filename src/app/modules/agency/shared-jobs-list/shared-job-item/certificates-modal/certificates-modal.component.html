@@ -10,6 +10,7 @@
 				class="px-2"
 				[inputData]="field"
 				[formGroup]="formGroup"
+				[disabled]="field.config?.isDisabled ?? false"
 				(dateChanged)="onDateChange({ key: field.key, dateValue: $event.event.date })"
 				(uploadStarted)="isSubmitButtonDisabled = true"
 				(uploadEnded)="isSubmitButtonDisabled = false"

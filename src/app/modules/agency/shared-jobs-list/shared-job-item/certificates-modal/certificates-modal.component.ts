@@ -24,6 +24,8 @@ export class CertificatesModalComponent implements OnInit {
 		submitLabel: 'others.update',
 	};
 	isSubmitButtonDisabled = false;
+	// Flag to show/hide end date
+	// showEndDate = false;
 	constructor(private modal: NgbActiveModal, private profileSchemaService: ProfileSchemaService) {}
 
 	ngOnInit(): void {
@@ -65,6 +67,7 @@ export class CertificatesModalComponent implements OnInit {
 			this.modal.close({ certificate: formattedResponse, isEdit: this.isEdit });
 		}
 	}
+
 	onDateChange(event: { key: string; dateValue: any }): void {
 		if (event.key === 'start_date') {
 			const nativeDate = fromNgbDateToDate(event.dateValue);
@@ -72,27 +75,17 @@ export class CertificatesModalComponent implements OnInit {
 			const endDateValue = this.formGroup.value.end_date;
 			const endDateSchemaIndex = this.certificateSchemaFields?.findIndex(field => field.key === 'end_date');
 			if (endDateSchemaIndex && this.certificateSchemaFields?.[endDateSchemaIndex]) {
-				this.certificateSchemaFields[endDateSchemaIndex].validations = {
-					...this.certificateSchemaFields[endDateSchemaIndex].validations,
+				const endDateField = this.certificateSchemaFields[endDateSchemaIndex];
+				endDateField.config = { ...endDateField.config, isDisabled: false };
+				endDateField.validations = {
+					...endDateField.validations,
 					min: generateDateObject(nativeDateNextDay, true),
 				};
 				this.certificateSchemaFields[endDateSchemaIndex].answer = endDateValue;
 				this.certificateSchemaFields[endDateSchemaIndex] = {
 					...this.certificateSchemaFields[endDateSchemaIndex],
 				};
-			}
-		} else if (event.key === 'end_date') {
-			const startDateValue = this.formGroup.value.start_date;
-			const startDateSchemaIndex = this.certificateSchemaFields?.findIndex(field => field.key === 'start_date');
-			if (startDateSchemaIndex && this.certificateSchemaFields?.[startDateSchemaIndex]) {
-				this.certificateSchemaFields[startDateSchemaIndex].validations = {
-					...this.certificateSchemaFields[startDateSchemaIndex].validations,
-					max: event.dateValue,
-				};
-				this.certificateSchemaFields[startDateSchemaIndex].answer = startDateValue;
-				this.certificateSchemaFields[startDateSchemaIndex] = {
-					...this.certificateSchemaFields[startDateSchemaIndex],
-				};
+				this.certificateSchemaFields = [...this.certificateSchemaFields];
 			}
 		}
 	}

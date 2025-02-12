@@ -942,6 +942,9 @@ export class ProfileSchemaService {
 								label: 'job_seeker.end_date_certificate',
 								value: '',
 								type: INPUT_BUILDER_TYPES.DATE,
+								config: {
+									isDisabled: true,
+								},
 							},
 							{
 								key: 'document',
