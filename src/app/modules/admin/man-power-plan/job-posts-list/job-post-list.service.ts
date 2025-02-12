@@ -37,9 +37,6 @@ import { InputBase } from '@shared/components/form-inputs/input-base';
 import { AddRecruiterModalComponent } from 'src/app/modules/admin/man-power-plan/job-posts-list/job-post-item/add-recruiter-modal/add-recruiter-modal.component';
 import { CancelJobPostModalComponent } from '@modules/admin/man-power-plan/job-posts-list/cancel-job-post-modal/cancel-job-post.component';
 import { CloseJobPostModalComponent } from '@modules/admin/man-power-plan/job-posts-list/close-job-post-modal/close-job-post-modal.component';
-// import {
-//     CancelJobPostModalComponent
-// } from '@modules/admin/man-power-plan/job-posts-list/cancel-job-post-modal/cancel-job-post.component';
 
 @Injectable({
 	providedIn: 'root',
