@@ -203,7 +203,7 @@ const routes: Routes = [
 			{
 				path: 'internal-database',
 				loadChildren: () =>
-					import('./modules/admin/internal-database/internal-database.module').then(
+					import('./modules/v2/internal-database/internal-database.module').then(
 						m => m.InternalDatabaseModule,
 					),
 			},
