@@ -173,11 +173,11 @@ export class JobActionsComponent implements OnInit {
 	openCloseJobPostModal(): void {
 		this.jobsV2Service
 			.openCloseJobPostModal({ hiring_managers: this.jobPost?.basic_details?.hiring_managers })
-			.subscribe(modalResponse => {
+			.subscribe(formValue => {
 				this.performActionOnJob(
 					JOB_POST_ITEM_ACTIONS.CANCEL_JOB,
 					undefined,
-					modalResponse,
+					formValue,
 					undefined,
 					'man_power_plan.job_cancelled_successfully',
 				);
@@ -187,11 +187,11 @@ export class JobActionsComponent implements OnInit {
 	openCancolJobPostModals(): void {
 		this.jobsV2Service
 			.openCancolJobPostModal({ hiring_managers: this.jobPost?.basic_details?.hiring_managers })
-			.subscribe(modalResponse => {
+			.subscribe(formValue => {
 				this.performActionOnJob(
 					JOB_POST_ITEM_ACTIONS.CANCEL_JOB,
 					undefined,
-					modalResponse,
+					formValue,
 					undefined,
 					'man_power_plan.job_cancelled_successfully',
 				);

@@ -231,7 +231,7 @@ export class JobsV2Service {
 		hiring_managers,
 	}: {
 		hiring_managers: JobPostHiringManager[];
-	}): Observable<{ notify_hiring_managers: boolean }> {
+	}): Observable<{ notify_hiring_managers?: boolean }> {
 		return new Observable(subscribe => {
 			const modalReference = this.modalService.open(ModalComponent);
 			modalReference.componentInstance.type = MODAL_TYPES.FORM;
@@ -255,12 +255,9 @@ export class JobsV2Service {
 					},
 				];
 			}
-
 			modalReference.result
-				.then((modalResponse?: { notify_hiring_managers?: boolean }) => {
-					subscribe.next({
-						notify_hiring_managers: modalResponse?.notify_hiring_managers || false,
-					});
+				.then(({ notify_hiring_managers }: { notify_hiring_managers?: boolean }) => {
+					subscribe.next({ notify_hiring_managers: !!notify_hiring_managers });
 					subscribe.complete();
 				})
 				.catch(() => subscribe.complete());
@@ -277,12 +274,12 @@ export class JobsV2Service {
 			modalReference.componentInstance.hiringMangers = hiring_managers ?? [];
 			modalReference.result
 				.then(
-					(modalResponse: {
+					(formValue: {
 						send_email?: boolean;
 						move_to_unsuccessful_stage?: boolean;
 						notify_hiring_managers?: boolean;
 					}) => {
-						subscribe.next(modalResponse);
+						subscribe.next(formValue);
 						subscribe.complete();
 					},
 				)
