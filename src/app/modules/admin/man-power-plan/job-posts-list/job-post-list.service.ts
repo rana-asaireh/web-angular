@@ -35,8 +35,6 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { AddRecruiterModalComponent } from 'src/app/modules/admin/man-power-plan/job-posts-list/job-post-item/add-recruiter-modal/add-recruiter-modal.component';
-import { CancelJobPostModalComponent } from '@modules/admin/man-power-plan/job-posts-list/cancel-job-post-modal/cancel-job-post.component';
-import { CloseJobPostModalComponent } from '@modules/admin/man-power-plan/job-posts-list/close-job-post-modal/close-job-post-modal.component';
 
 @Injectable({
 	providedIn: 'root',
@@ -348,7 +346,7 @@ export class JobPostListService {
 		id: string,
 		action: string,
 		bodyInfo?: { expiry_date?: string; reason?: string; approverId?: string; comment?: string },
-		params?: { send_email: boolean; move_to_unsuccessful_stage: boolean },
+		params?: { send_email?: boolean; move_to_unsuccessful_stage?: boolean },
 	): Observable<any> {
 		let body = {};
 		if (bodyInfo) {
@@ -1023,63 +1021,5 @@ export class JobPostListService {
 		);
 
 		return modalReference;
-	}
-
-	openCancolJobPostModals({
-		hiring_managers,
-	}: {
-		hiring_managers: JobPostHiringManager[];
-	}): Observable<{ send_email: boolean; move_to_unsuccessful_stage: boolean; notify_hiring_managers: boolean }> {
-		return new Observable(subscribe => {
-			const modalReference = this.modalService.open(CancelJobPostModalComponent, { centered: true });
-			modalReference.componentInstance.isHiringManager = hiring_managers || [];
-			modalReference.result.then(
-				({
-					sendEmail,
-					moveToUnsuccessfulStage,
-					notifyHiringManagers,
-				}: {
-					sendEmail: boolean;
-					moveToUnsuccessfulStage: boolean;
-					notifyHiringManagers: boolean;
-				}) => {
-					subscribe.next({
-						send_email: sendEmail,
-						move_to_unsuccessful_stage: moveToUnsuccessfulStage,
-						notify_hiring_managers: notifyHiringManagers,
-					});
-				},
-				() => {},
-			);
-		});
-	}
-
-	openCloseJobPostModal({
-		hiring_managers,
-	}: {
-		hiring_managers: JobPostHiringManager[];
-	}): Observable<{ send_email: boolean; move_to_unsuccessful_stage: boolean; notify_hiring_managers: boolean }> {
-		return new Observable(subscribe => {
-			const modalReference = this.modalService.open(CloseJobPostModalComponent, { centered: true });
-			modalReference.componentInstance.isHiringManager = hiring_managers || [];
-			modalReference.result.then(
-				({
-					sendEmail,
-					moveToUnsuccessfulStage,
-					notifyHiringManagers,
-				}: {
-					sendEmail: boolean;
-					moveToUnsuccessfulStage: boolean;
-					notifyHiringManagers: boolean;
-				}) => {
-					subscribe.next({
-						send_email: sendEmail,
-						move_to_unsuccessful_stage: moveToUnsuccessfulStage,
-						notify_hiring_managers: notifyHiringManagers,
-					});
-				},
-				() => {},
-			);
-		});
 	}
 }

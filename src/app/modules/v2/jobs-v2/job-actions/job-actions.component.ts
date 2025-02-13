@@ -25,6 +25,7 @@ import { JobAction, JobPost } from '@shared/models/job-post-item.model';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { ExportApplicationModalComponent } from '../../../admin/man-power-plan/job-posts-list/job-actions/generate-report-modal/export-application-modal.component';
 import { Router } from '@angular/router';
+import { JobsV2Service } from '@v2/jobs-v2/jobs-v2.service';
 
 @Component({
 	selector: 'hyr-job-actions',
@@ -53,6 +54,7 @@ export class JobActionsComponent implements OnInit {
 		private orgStructureUnitsService: OrgStructureUnitsService,
 		private router: Router,
 		private talentAcquisitionService: TalentAcquisitionService,
+		private jobsV2Service: JobsV2Service,
 	) {}
 
 	init(): void {
@@ -169,7 +171,7 @@ export class JobActionsComponent implements OnInit {
 	}
 
 	openCloseJobPostModal(): void {
-		this.jobPostListService
+		this.jobsV2Service
 			.openCloseJobPostModal({ hiring_managers: this.jobPost?.basic_details?.hiring_managers })
 			.subscribe(data => {
 				this.performActionOnJob(
@@ -183,7 +185,7 @@ export class JobActionsComponent implements OnInit {
 	}
 
 	openCancolJobPostModals(): void {
-		this.jobPostListService
+		this.jobsV2Service
 			.openCancolJobPostModals({ hiring_managers: this.jobPost?.basic_details?.hiring_managers })
 			.subscribe(data => {
 				this.performActionOnJob(
@@ -199,7 +201,7 @@ export class JobActionsComponent implements OnInit {
 	performActionOnJob(
 		action: string,
 		data?: string,
-		params?: { send_email: boolean; move_to_unsuccessful_stage: boolean; notify_hiring_managers: boolean },
+		params?: { send_email?: boolean; move_to_unsuccessful_stage?: boolean; notify_hiring_managers?: boolean },
 		isReloadListOnSuccess?: boolean,
 		toastMessage?: string,
 	): void {
