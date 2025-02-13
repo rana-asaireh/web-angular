@@ -11,7 +11,7 @@ import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 	styleUrls: ['./close-job-post-modal.component.scss'],
 })
 export class CloseJobPostModalComponent {
-	@Input() hiringManager!: string[];
+	@Input() hiringMangers!: string[];
 	formGroup: FormGroup = new FormGroup({});
 	sendEmail: DynamicInput = {
 		key: 'send_email',
