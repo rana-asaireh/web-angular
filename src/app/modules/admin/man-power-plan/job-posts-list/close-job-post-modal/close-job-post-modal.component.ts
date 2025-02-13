@@ -11,7 +11,7 @@ import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 	styleUrls: ['./close-job-post-modal.component.scss'],
 })
 export class CloseJobPostModalComponent {
-	@Input() isHiringManager!: string[];
+	@Input() hiringManager!: string[];
 	formGroup: FormGroup = new FormGroup({});
 	sendEmail: DynamicInput = {
 		key: 'send_email',
@@ -21,7 +21,6 @@ export class CloseJobPostModalComponent {
 		config: {
 			hideTopLabel: true,
 			isSwitch: true,
-			switchSize: 'sm',
 		},
 	};
 	preventMoveToUnsuccessfulStageCheckbox: DynamicInput = {
@@ -32,7 +31,6 @@ export class CloseJobPostModalComponent {
 		config: {
 			hideTopLabel: true,
 			isSwitch: true,
-			switchSize: 'sm',
 		},
 	};
 	notifyHiringManagers: DynamicInput = {
@@ -43,7 +41,6 @@ export class CloseJobPostModalComponent {
 		config: {
 			hideTopLabel: true,
 			isSwitch: true,
-			switchSize: 'sm',
 		},
 	};
 	modalSchema: ModalWrapper = {
@@ -54,11 +51,11 @@ export class CloseJobPostModalComponent {
 	constructor(public modal: NgbActiveModal) {}
 
 	closeJobPost(): void {
-		const formValues = this.formGroup.value;
+		const { send_email, move_to_unsuccessful_stage, notify_hiring_managers } = this.formGroup.value;
 		this.modal.close({
-			sendEmail: formValues.send_email || false,
-			moveToUnsuccessfulStage: !!!formValues.move_to_unsuccessful_stage,
-			notifyHiringManagers: formValues.notify_hiring_managers || false,
+			send_email: !!send_email,
+			move_to_unsuccessful_stage: !move_to_unsuccessful_stage,
+			notify_hiring_managers: !!notify_hiring_managers,
 		});
 	}
 

@@ -227,7 +227,7 @@ export class JobsV2Service {
 		);
 	}
 
-	openCancolJobPostModals({
+	openCancolJobPostModal({
 		hiring_managers,
 	}: {
 		hiring_managers: JobPostHiringManager[];
@@ -251,16 +251,15 @@ export class JobsV2Service {
 						config: {
 							hideTopLabel: true,
 							isSwitch: true,
-							switchSize: 'sm',
 						},
 					},
 				];
 			}
 
 			modalReference.result
-				.then((result?: { notify_hiring_managers?: boolean }) => {
+				.then((modalResponse?: { notify_hiring_managers?: boolean }) => {
 					subscribe.next({
-						notify_hiring_managers: result?.notify_hiring_managers || false,
+						notify_hiring_managers: modalResponse?.notify_hiring_managers || false,
 					});
 					subscribe.complete();
 				})
@@ -272,26 +271,18 @@ export class JobsV2Service {
 		hiring_managers,
 	}: {
 		hiring_managers: JobPostHiringManager[];
-	}): Observable<{ send_email: boolean; move_to_unsuccessful_stage: boolean; notify_hiring_managers: boolean }> {
+	}): Observable<{ send_email?: boolean; move_to_unsuccessful_stage?: boolean; notify_hiring_managers?: boolean }> {
 		return new Observable(subscribe => {
 			const modalReference = this.modalService.open(CloseJobPostModalComponent, { centered: true });
-			modalReference.componentInstance.isHiringManager = hiring_managers ?? [];
+			modalReference.componentInstance.hiringManager = hiring_managers ?? [];
 			modalReference.result
 				.then(
-					({
-						sendEmail,
-						moveToUnsuccessfulStage,
-						notifyHiringManagers,
-					}: {
-						sendEmail: boolean;
-						moveToUnsuccessfulStage: boolean;
-						notifyHiringManagers: boolean;
+					(modalResponse: {
+						send_email?: boolean;
+						move_to_unsuccessful_stage?: boolean;
+						notify_hiring_managers?: boolean;
 					}) => {
-						subscribe.next({
-							send_email: sendEmail,
-							move_to_unsuccessful_stage: moveToUnsuccessfulStage,
-							notify_hiring_managers: notifyHiringManagers,
-						});
+						subscribe.next(modalResponse);
 						subscribe.complete();
 					},
 				)
