@@ -10,10 +10,13 @@ import { LandingPageLayoutComponent } from './landing-page-layout/landing-page-l
 import { TechnicalSettingsLayoutComponent } from './technical-settings-layout/technical-settings-layout.component';
 import { UserSettingsLayoutComponent } from './user-settings-layout/user-settings-layout.component';
 import { AuthLayoutComponent } from './auth-layout/auth-layout.component';
-import { HeaderModule } from '@modules/v2/header/header.module';
 import { SharedModule } from '@shared/shared.module';
+import { AlertsModule } from '@modules/v2/alerts/alerts.module';
+import { HeaderComponent } from '@shared/components/header/header.component';
+import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 @NgModule({
 	declarations: [
+		HeaderComponent,
 		AdminLayoutComponent,
 		PageNotFoundLayoutComponent,
 		JobSeekerLayoutComponent,
@@ -24,6 +27,6 @@ import { SharedModule } from '@shared/shared.module';
 		UserSettingsLayoutComponent,
 		AuthLayoutComponent,
 	],
-	imports: [CommonModule, RouterModule, SharedModule, HeaderModule],
+	imports: [CommonModule, RouterModule, SharedModule, AlertsModule, NgbModule],
 })
 export class LayoutModule {}

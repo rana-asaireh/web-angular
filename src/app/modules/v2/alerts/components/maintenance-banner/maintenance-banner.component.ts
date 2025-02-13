@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { MaintenanceBannerService } from '@modules/v2/services/maintenance-banner.service';
+import { MaintenanceBannerService } from '@modules/v2/alerts/services/maintenance-banner.service';
 
 @Component({
 	selector: 'hyr-maintenance-banner',
