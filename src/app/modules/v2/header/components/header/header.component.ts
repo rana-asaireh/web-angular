@@ -8,7 +8,7 @@ import { USER_TYPES } from '@shared/constants/users';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
-import { MainNavMenuService } from '../hyr-ui/components/main-nav-menu/main-nav-menu.service';
+import { MainNavMenuService } from '../../../../../shared/components/hyr-ui/components/main-nav-menu/main-nav-menu.service';
 import { User } from '@shared/models/user.model';
 import { MaintenanceBannerService } from '@modules/v2/services/maintenance-banner.service';
 

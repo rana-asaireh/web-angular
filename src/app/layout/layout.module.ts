@@ -3,7 +3,6 @@ import { CommonModule } from '@angular/common';
 import { AdminLayoutComponent } from './admin-layout/admin-layout.component';
 import { PageNotFoundLayoutComponent } from './page-not-found-layout/page-not-found-layout.component';
 import { RouterModule } from '@angular/router';
-import { SharedModule } from '@shared/shared.module';
 import { JobSeekerLayoutComponent } from './job-seeker-layout/job-seeker-layout.component';
 import { AgencyLayoutComponent } from './agency-layout/agency-layout.component';
 import { PublicPagesLayoutComponent } from './public-pages-layout/public-pages-layout.component';
@@ -11,6 +10,8 @@ import { LandingPageLayoutComponent } from './landing-page-layout/landing-page-l
 import { TechnicalSettingsLayoutComponent } from './technical-settings-layout/technical-settings-layout.component';
 import { UserSettingsLayoutComponent } from './user-settings-layout/user-settings-layout.component';
 import { AuthLayoutComponent } from './auth-layout/auth-layout.component';
+import { HeaderModule } from '@modules/v2/header/header.module';
+import { SharedModule } from '@shared/shared.module';
 @NgModule({
 	declarations: [
 		AdminLayoutComponent,
@@ -23,6 +24,6 @@ import { AuthLayoutComponent } from './auth-layout/auth-layout.component';
 		UserSettingsLayoutComponent,
 		AuthLayoutComponent,
 	],
-	imports: [CommonModule, RouterModule, SharedModule],
+	imports: [CommonModule, RouterModule, SharedModule, HeaderModule],
 })
 export class LayoutModule {}
