@@ -6,6 +6,7 @@ import { Component, Input } from '@angular/core';
 	styleUrls: ['./gradient-bar.component.scss'],
 })
 export class GradientBarComponent {
+	@Input() titles: string[] = [];
 	@Input() data!: {
 		doc_count: number;
 		active_jobs_ageing: {
@@ -16,9 +17,10 @@ export class GradientBarComponent {
 				doc_count: number;
 			}[];
 		};
-	};
+	}[];
+	@Input() providedTranslationLegendKey?: string;
 
-	getWidth(width: number): number {
-		return (width / this.data.doc_count) * 100;
+	getWidth({ width, docCount }: { width: number; docCount: number }): number {
+		return (width / docCount) * 100;
 	}
 }

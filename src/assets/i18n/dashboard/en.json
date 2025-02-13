@@ -309,6 +309,8 @@
         "days_ago": "Days Ago",
         "no_of_applications": "{{noOfApplications}} Applications",
         "job_seekers": "Job seekers",
-        "job_seekers_registration_analysis": "Job Seekers Registration Analysis"
+        "job_seekers_registration_analysis": "Job Seekers Registration Analysis",
+        "others": "others"
+
     }
 }

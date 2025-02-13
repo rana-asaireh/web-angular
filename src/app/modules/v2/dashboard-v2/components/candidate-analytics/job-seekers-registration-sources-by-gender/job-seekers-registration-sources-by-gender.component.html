@@ -12,8 +12,10 @@
 			<hyr-gender-cards [genderData]="data" [total]="totalGenderCounts" [gendersProperties]="genderProperties">
 			</hyr-gender-cards>
 			<div class="d-flex flex-column row-gap-2 mt-4">
-				<hyr-gradient-gender-bar [data]="datamz" title="dashboard.job_seekers"></hyr-gradient-gender-bar>
-				<hyr-gradient-gender-bar [data]="datamz" title="dashboard.applications"></hyr-gradient-gender-bar>
+				<hyr-gradient-bar
+					[data]="[datamz, datamz]"
+					[titles]="['dashboard.job_seekers', 'dashboard.applications']"
+				></hyr-gradient-bar>
 			</div>
 		</div>
 	</ng-template>
