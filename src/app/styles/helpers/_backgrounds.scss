@@ -43,6 +43,10 @@
 	background-color: mix(white, $purple, 90);
 }
 
+.bg-purple-30 {
+	background-color: rgba($purple, 0.03);
+}
+
 .bg-gold-100 {
 	background-color: mix(white, $gold, 90);
 }

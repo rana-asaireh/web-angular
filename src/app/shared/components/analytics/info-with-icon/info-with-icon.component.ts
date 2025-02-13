@@ -7,6 +7,5 @@ import { InfoWithIconCardData } from '@shared/models/dashboard-data.model';
 	styleUrls: ['./info-with-icon.component.scss'],
 })
 export class InfoWithIconComponent {
-	//TODO:: Add support for this component on integration
 	@Input() info?: InfoWithIconCardData;
 }

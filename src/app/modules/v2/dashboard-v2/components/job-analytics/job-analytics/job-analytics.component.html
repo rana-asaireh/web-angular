@@ -161,7 +161,10 @@
 					}"
 				></hyr-analytics-info-card>
 				<div class="mt-3">
-					<hyr-gradient-bar [data]="allData?.active_jobs_ageing"></hyr-gradient-bar>
+					<hyr-gradient-bar
+						[data]="[allData?.active_jobs_ageing]"
+						providedTranslationLegendKey="dashboard.variable_days"
+					></hyr-gradient-bar>
 				</div>
 			</ng-template>
 		</hyr-primary-card-wrapper>

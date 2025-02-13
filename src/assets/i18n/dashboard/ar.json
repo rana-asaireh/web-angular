@@ -308,6 +308,10 @@
         "job_seekers_registration_sources": "مصادر تسجيل الباحثين عن عمل",
         "job_seekers_registration_sources_by_gender": "مصادر تسجيل الباحثين عن عمل حسب الجنس",
         "days_ago": "منذ أيام",
-        "no_of_applications": "{{noOfApplications}} طلبات"
+        "no_of_applications": "{{noOfApplications}} طلبات",
+        "job_seekers": "الباحثين عن العمل",
+        "job_seekers_registration_analysis": "تحليل تسجيل الباحثين عن عمل",
+        "others": "أخرى"
+
     }
 }
