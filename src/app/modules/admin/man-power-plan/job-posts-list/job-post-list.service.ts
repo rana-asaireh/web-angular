@@ -40,7 +40,6 @@ import { AddRecruiterModalComponent } from 'src/app/modules/admin/man-power-plan
 	providedIn: 'root',
 })
 export class JobPostListService {
-	jobPost!: JobPost;
 	allJobPostActions: JobPostAction[] = [
 		{
 			key: JOB_POST_ITEM_ACTIONS.PIN,
