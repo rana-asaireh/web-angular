@@ -371,11 +371,8 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 			) {
 				this.loadInviewsStatus();
 			} else if (
-				(this.checkActionVisible(STAGE_ACTIONS.WEIGHTED_FORM, this.application.current_stage) ||
-					this.stageToView?.actions?.find(
-						(action: StageAction) => action.name === STAGE_ACTIONS.WEIGHTED_FORM,
-					)) &&
-				this.websiteSettings?.weighted_form_enabled
+				this.checkActionVisible(STAGE_ACTIONS.WEIGHTED_FORM, this.application.current_stage) ||
+				this.stageToView?.actions?.find((action: StageAction) => action.name === STAGE_ACTIONS.WEIGHTED_FORM)
 			) {
 				this.isWeightedFormActionVisible = true;
 				if (this.stageToView?._id) {

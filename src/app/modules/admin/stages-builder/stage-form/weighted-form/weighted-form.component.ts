@@ -20,19 +20,8 @@ export class WeightedFormComponent implements OnInit, OnChanges {
 	constructor(private weightedFormService: WeightedFormService, private ref: ChangeDetectorRef) {}
 
 	ngOnInit(): void {
-		this.numberOfWeightedFormFields = this.weightedFormService.initializeNumberOfWeightedFormFields();
-		this.weightedFormService.initializeFormControls({
-			formGroup: this.formGroup,
-			numberOfWeightedFormFields: this.numberOfWeightedFormFields,
-		});
-		if (this.stageDetails?.weighted_form_fields?.length) {
-			this.weightedFormSchemas = this.weightedFormService.patchWeightedFormFields({
-				formGroup: this.formGroup,
-				weightedFieldsData: this.stageDetails.weighted_form_fields,
-			});
-			this.numberOfWeightedFormFields.value = this.weightedFormFields.length;
-		}
-		this.ref.detectChanges();
+		this.initializeForm();
+		this.loadWeightedFormFields();
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
@@ -42,6 +31,24 @@ export class WeightedFormComponent implements OnInit, OnChanges {
 				weightedFieldsData: changes.stageDetails.currentValue.weighted_form_fields,
 			});
 			this.ref.detectChanges();
+		}
+	}
+
+	initializeForm(): void {
+		this.numberOfWeightedFormFields = this.weightedFormService.initializeNumberOfWeightedFormFields();
+		this.weightedFormService.initializeFormControls({
+			formGroup: this.formGroup,
+			numberOfWeightedFormFields: this.numberOfWeightedFormFields,
+		});
+	}
+
+	loadWeightedFormFields() {
+		if (this.stageDetails?.weighted_form_fields?.length) {
+			this.weightedFormSchemas = this.weightedFormService.patchWeightedFormFields({
+				formGroup: this.formGroup,
+				weightedFieldsData: this.stageDetails.weighted_form_fields,
+			});
+			this.numberOfWeightedFormFields.value = this.weightedFormFields.length;
 		}
 	}
 
@@ -65,7 +72,7 @@ export class WeightedFormComponent implements OnInit, OnChanges {
 			nameInArabic: '',
 		});
 		this.numberOfWeightedFormFields.value = this.weightedFormFields.length;
-		this.formGroup.get('numberOfWeightedFormFields')?.patchValue(this.weightedFormFields.length);
+		this.formGroup.get('numberOfWeightedFormFields')?.patchValue(this.weightedFormFields?.length);
 		this.ref.detectChanges();
 	}
 
@@ -75,9 +82,7 @@ export class WeightedFormComponent implements OnInit, OnChanges {
 		}
 		this.weightedFormSchemas.pop();
 		this.weightedFormFields.removeAt(this.weightedFormFields.length - 1);
-		this.formGroup.get('numberOfWeightedFormFields')?.patchValue(this.weightedFormFields.length);
-
-		this.ref.detectChanges();
+		this.formGroup.get('numberOfWeightedFormFields')?.patchValue(this.weightedFormFields?.length);
 	}
 
 	levelGroup(index: number): FormGroup {
