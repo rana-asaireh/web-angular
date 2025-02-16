@@ -13,14 +13,9 @@
 			</hyr-gender-cards>
 			<div class="d-flex flex-column row-gap-2 mt-4">
 				<hyr-gradient-bar
-					*ngIf="jobseekerGenderGradientBar"
-					[data]="jobseekerGenderGradientBar"
-					title="dashboard.job_seekers"
-				></hyr-gradient-bar>
-				<hyr-gradient-bar
-					*ngIf="jobApplicationGenderGradientBar"
-					[data]="jobApplicationGenderGradientBar"
-					title="dashboard.applications"
+					*ngIf="jobApplicationGenderGradientBar && jobseekerGenderGradientBar"
+					[data]="[jobseekerGenderGradientBar, jobApplicationGenderGradientBar]"
+					[titles]="['dashboard.job_seekers', 'dashboard.applications']"
 				></hyr-gradient-bar>
 			</div>
 		</div>

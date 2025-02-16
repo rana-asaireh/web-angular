@@ -1,6 +1,6 @@
 <div class="d-flex flex-wrap flex-grow-all-children no-gutters row-gap-2 text-left">
 	<div class="col-12 col-xxl-6 px-1" *ngFor="let gender of formattedGenderData; let isLast = last">
-		<div [ngClass]="[gender?.class]" class="d-flex p-3 align-items-center gap-1 rounded-lg">
+		<div [ngClass]="[gender?.background]" class="d-flex p-3 align-items-center gap-1 rounded-lg">
 			<i class="fs-38" [ngClass]="[gender?.color, gender?.icon]"></i>
 			<div>
 				<p class="font-weight-bold fs-28 mb-1">{{ gender?.percentage }}%</p>

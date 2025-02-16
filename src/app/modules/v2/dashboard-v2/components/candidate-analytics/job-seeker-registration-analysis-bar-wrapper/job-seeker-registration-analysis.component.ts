@@ -1,26 +1,30 @@
 import { Component, Input, OnChanges } from '@angular/core';
 import { CandidateAnalyticsService } from '@v2/dashboard-v2/components/candidate-analytics/candidate-analytics.service';
 import {
-	JobApplicationData,
 	CandidateAnalyticsJobseekerDataResponse,
+	JobApplicationData,
 	JobSeekerRegistrationAnalysisType,
 } from '@shared/models/dashboard-data.model';
 
 @Component({
-	selector: ' hyr-job-seeker-registration-analysis-bar-wrapper',
-	templateUrl: './job-seeker-registration-analysis-bar-wrapper.component.html',
-	styleUrls: ['./job-seeker-registration-analysis-bar-wrapper.component.scss'],
+	selector: ' hyr-job-seeker-registration-analysis',
+	templateUrl: './job-seeker-registration-analysis.component.html',
+	styleUrls: ['./job-seeker-registration-analysis.component.scss'],
 })
-export class JobSeekerRegistrationAnalysisBarWrapperComponent implements OnChanges {
+export class JobSeekerRegistrationAnalysisComponent implements OnChanges {
 	@Input() jobseekerData?: CandidateAnalyticsJobseekerDataResponse;
 	@Input() jobApplicationData?: JobApplicationData;
+	jobSeekersCategoriesStats?: JobSeekerRegistrationAnalysisType[];
 
-	jobSeekersStats?: JobSeekerRegistrationAnalysisType[];
 	constructor(private candidateAnalyticsService: CandidateAnalyticsService) {}
 
 	ngOnChanges(): void {
+		this.setJobSeekerCategoriesStats();
+	}
+
+	setJobSeekerCategoriesStats() {
 		if (this.jobseekerData) {
-			this.jobSeekersStats = this.candidateAnalyticsService.getJobSeekerRegistrationAnalysis({
+			this.jobSeekersCategoriesStats = this.candidateAnalyticsService.getJobSeekerRegistrationAnalysis({
 				data: this.jobseekerData,
 			});
 		}
