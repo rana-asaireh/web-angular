@@ -11,5 +11,5 @@ export interface WeightedFormField {
 	fieldLabel?: string;
 	name?: string;
 	value?: number;
-	_id: string;
+	_id?: string;
 }
