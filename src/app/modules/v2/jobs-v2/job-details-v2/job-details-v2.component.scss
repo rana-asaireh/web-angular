@@ -48,3 +48,8 @@
 #job-details .border-bottom:last-child {
 	border-bottom: 0 !important;
 }
+
+::ng-deep .image-wrapper img {
+	width: 100% !important;
+	height: auto !important;
+}
