@@ -1704,30 +1704,31 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 
 		// show or hide nominee section in job form
 		if (this.websiteSettings) {
+			const { show_nominee_section } = this.websiteSettings;
 			this.isNomineeShown =
-				(!this.jobPost && this.websiteSettings?.show_nominee_section) ||
-				(this.websiteSettings?.show_nominee_section && this.isCopy) ||
+				(!this.jobPost && show_nominee_section) ||
+				(show_nominee_section && this.isCopy) ||
 				(this.jobPost?.show_nominee_section && !this.isCopy);
-		}
 
-		if (changes?.websiteSettings?.currentValue && this.checkIfCantEditBeforePublish()) {
-			// If jobExpiryDate Exists(because its required to be filled) ,then full details is filled before.
-			if (this.isFullDetails && this.formInitialValue && this.formInitialValue?.jobExpiryDate) {
-				this.form?.disable();
-				this.canEditOnPublishChanged.emit(false);
-				this.form.get('jobStartDate')?.enable();
-				this.form.get('jobExpiryDate')?.enable();
-				this.form.get('joiningDate')?.enable();
-				this.form.get('immediately')?.enable();
-			} else {
-				// Basic will be disabled if  full details is not filled
-				this.form?.get('job_code')?.disable();
-				this.form?.get('job_template')?.disable();
-				this.form?.get('orgStructure')?.disable();
-				this.form?.get('recruiters')?.disable();
-				this.form?.get('numberOfVacancies')?.disable();
-				this.form?.get('budgeted')?.disable();
-				this.canEditOnPublishChanged.emit(this.websiteSettings.edit_job_on_publish);
+			if (this.checkIfCantEditBeforePublish()) {
+				// If jobExpiryDate Exists(because its required to be filled) ,then full details is filled before.
+				if (this.isFullDetails && this.formInitialValue && this.formInitialValue?.jobExpiryDate) {
+					this.form?.disable();
+					this.canEditOnPublishChanged.emit(false);
+					this.form.get('jobStartDate')?.enable();
+					this.form.get('jobExpiryDate')?.enable();
+					this.form.get('joiningDate')?.enable();
+					this.form.get('immediately')?.enable();
+				} else {
+					// Basic will be disabled if  full details is not filled
+					this.form?.get('job_code')?.disable();
+					this.form?.get('job_template')?.disable();
+					this.form?.get('orgStructure')?.disable();
+					this.form?.get('recruiters')?.disable();
+					this.form?.get('numberOfVacancies')?.disable();
+					this.form?.get('budgeted')?.disable();
+					this.canEditOnPublishChanged.emit(true);
+				}
 			}
 		}
 
