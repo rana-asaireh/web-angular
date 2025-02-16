@@ -227,10 +227,10 @@ export class JobsV2Service {
 		);
 	}
 
-	openCancolJobPostModal({
-		hiring_managers,
+	openCancelJobPostModal({
+		hiringManagers,
 	}: {
-		hiring_managers: JobPostHiringManager[];
+		hiringManagers: JobPostHiringManager[];
 	}): Observable<{ notify_hiring_managers?: boolean }> {
 		return new Observable(subscribe => {
 			const modalReference = this.modalService.open(ModalComponent);
@@ -241,7 +241,7 @@ export class JobsV2Service {
 				'man_power_plan.cancel_job_post_confirmation',
 			);
 
-			if (hiring_managers.length) {
+			if (hiringManagers.length) {
 				modalReference.componentInstance.inputs = [
 					{
 						key: 'notify_hiring_managers',
@@ -265,13 +265,13 @@ export class JobsV2Service {
 	}
 
 	openCloseJobPostModal({
-		hiring_managers,
+		hiringManagers,
 	}: {
-		hiring_managers: JobPostHiringManager[];
+		hiringManagers: JobPostHiringManager[];
 	}): Observable<{ send_email?: boolean; move_to_unsuccessful_stage?: boolean; notify_hiring_managers?: boolean }> {
 		return new Observable(subscribe => {
 			const modalReference = this.modalService.open(CloseJobPostModalComponent);
-			modalReference.componentInstance.hiringMangers = hiring_managers ?? [];
+			modalReference.componentInstance.hiringManagers = hiringManagers ?? [];
 			modalReference.result
 				.then(
 					(formValue: {

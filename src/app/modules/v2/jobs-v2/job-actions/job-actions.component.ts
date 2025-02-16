@@ -172,7 +172,7 @@ export class JobActionsComponent implements OnInit {
 
 	openCloseJobPostModal(): void {
 		this.jobsV2Service
-			.openCloseJobPostModal({ hiring_managers: this.jobPost?.basic_details?.hiring_managers })
+			.openCloseJobPostModal({ hiringManagers: this.jobPost?.basic_details?.hiring_managers })
 			.subscribe(formValue => {
 				this.performActionOnJob(
 					JOB_POST_ITEM_ACTIONS.CANCEL_JOB,
@@ -184,9 +184,9 @@ export class JobActionsComponent implements OnInit {
 			});
 	}
 
-	openCancolJobPostModals(): void {
+	openCancelJobPostModal(): void {
 		this.jobsV2Service
-			.openCancolJobPostModal({ hiring_managers: this.jobPost?.basic_details?.hiring_managers })
+			.openCancelJobPostModal({ hiringManagers: this.jobPost?.basic_details?.hiring_managers })
 			.subscribe(formValue => {
 				this.performActionOnJob(
 					JOB_POST_ITEM_ACTIONS.CANCEL_JOB,
@@ -381,7 +381,7 @@ export class JobActionsComponent implements OnInit {
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.CLOSE_JOB) {
 			this.openCloseJobPostModal();
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.CANCEL_JOB) {
-			this.openCancolJobPostModals();
+			this.openCancelJobPostModal();
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.DELETE_JOB) {
 			this.jobPostActionClicked.emit({
 				jobPost: this.jobPost,
