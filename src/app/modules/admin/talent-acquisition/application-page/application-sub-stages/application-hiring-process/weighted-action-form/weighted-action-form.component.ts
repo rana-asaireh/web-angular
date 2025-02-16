@@ -7,7 +7,7 @@ import { FormArray, FormControl, FormGroup } from '@angular/forms';
 import { TalentAcquisitionService } from '@modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
-import { numbersRegex, NUMBER_ROUND_2_DIGITS } from '@shared/constants/general';
+import { NUMBERS_REGEX, NUMBER_ROUND_2_DIGITS } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-weighted-action-form',
@@ -29,7 +29,7 @@ export class WeightedActionFormComponent implements OnInit, OnChanges {
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 		validations: {
 			isFloat: true,
-			pattern: numbersRegex,
+			pattern: NUMBERS_REGEX,
 			min: 0,
 			max: 100,
 		},

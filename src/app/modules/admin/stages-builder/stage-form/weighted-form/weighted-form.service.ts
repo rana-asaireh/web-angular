@@ -5,7 +5,7 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { Counter } from '@shared/components/form-inputs/components/counter/counter';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { WeightedFormField } from '@shared/models/weighted-form-model';
-import { numbersRegex } from '@shared/constants/general';
+import { NUMBERS_REGEX } from '@shared/constants/general';
 
 @Injectable({
 	providedIn: 'root',
@@ -34,28 +34,17 @@ export class WeightedFormService {
 			type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 			validations: {
 				isFloat: true,
-				pattern: numbersRegex,
+				pattern: NUMBERS_REGEX,
 				min: 0,
 				max: 100,
 			},
 		};
 	}
 
-	initializeNameInEnglishField(): DynamicInput {
+	initializeNameField({ key, label }: { key: string; label: string }): DynamicInput {
 		return {
-			key: 'nameInEnglish',
-			label: 'settings.stages_builder.name_in_english',
-			type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-			validations: {
-				exists: true,
-			},
-		};
-	}
-
-	initializeNameInArabicField(): DynamicInput {
-		return {
-			key: 'nameInArabic',
-			label: 'settings.stages_builder.name_in_arabic',
+			key,
+			label,
 			type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 			validations: {
 				exists: true,
@@ -132,8 +121,14 @@ export class WeightedFormService {
 			newSchemas.push({
 				weight: this.initializeWeightField(),
 				translations: {
-					EN: this.initializeNameInEnglishField(),
-					AR: this.initializeNameInArabicField(),
+					EN: this.initializeNameField({
+						key: 'nameInEnglish',
+						label: 'settings.stages_builder.name_in_english',
+					}),
+					AR: this.initializeNameField({
+						key: 'nameInArabic',
+						label: 'settings.stages_builder.name_in_arabic',
+					}),
 				},
 			});
 		});

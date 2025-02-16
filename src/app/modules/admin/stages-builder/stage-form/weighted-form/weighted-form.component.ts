@@ -60,8 +60,14 @@ export class WeightedFormComponent implements OnInit, OnChanges {
 		this.weightedFormSchemas.push({
 			weight: this.weightedFormService.initializeWeightField(),
 			translations: {
-				EN: this.weightedFormService.initializeNameInEnglishField(),
-				AR: this.weightedFormService.initializeNameInArabicField(),
+				EN: this.weightedFormService.initializeNameField({
+					key: 'nameInEnglish',
+					label: 'settings.stages_builder.name_in_english',
+				}),
+				AR: this.weightedFormService.initializeNameField({
+					key: 'nameInArabic',
+					label: 'settings.stages_builder.name_in_arabic',
+				}),
 			},
 		});
 
@@ -71,18 +77,20 @@ export class WeightedFormComponent implements OnInit, OnChanges {
 			nameInEnglish: '',
 			nameInArabic: '',
 		});
-		this.numberOfWeightedFormFields.value = this.weightedFormFields.length;
-		this.formGroup.get('numberOfWeightedFormFields')?.patchValue(this.weightedFormFields?.length);
+		const weightedFormFieldsLength = this.weightedFormFields?.length;
+		this.numberOfWeightedFormFields.value = weightedFormFieldsLength;
+		this.formGroup.get('numberOfWeightedFormFields')?.patchValue(weightedFormFieldsLength);
 		this.ref.detectChanges();
 	}
 
 	removeLastWeightedFormField(): void {
-		if (!this.weightedFormFields.length) {
+		const weightedFormFieldsLength = this.weightedFormFields?.length;
+		if (!weightedFormFieldsLength) {
 			return;
 		}
 		this.weightedFormSchemas.pop();
-		this.weightedFormFields.removeAt(this.weightedFormFields.length - 1);
-		this.formGroup.get('numberOfWeightedFormFields')?.patchValue(this.weightedFormFields?.length);
+		this.weightedFormFields.removeAt(weightedFormFieldsLength - 1);
+		this.formGroup.get('numberOfWeightedFormFields')?.patchValue(weightedFormFieldsLength);
 	}
 
 	levelGroup(index: number): FormGroup {
