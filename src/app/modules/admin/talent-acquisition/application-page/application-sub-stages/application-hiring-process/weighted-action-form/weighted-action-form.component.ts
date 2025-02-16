@@ -63,6 +63,7 @@ export class WeightedActionFormComponent implements OnInit, OnChanges {
 
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes.actionFieldsData?.currentValue?.length) {
+			this.totalScore = 0;
 			this.loadWeightedActionFields();
 		}
 	}

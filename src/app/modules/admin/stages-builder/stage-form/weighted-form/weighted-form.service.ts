@@ -5,6 +5,7 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { Counter } from '@shared/components/form-inputs/components/counter/counter';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { WeightedFormField } from '@shared/models/weighted-form-model';
+import { numbersRegex } from '@shared/constants/general';
 
 @Injectable({
 	providedIn: 'root',
@@ -32,7 +33,10 @@ export class WeightedFormService {
 			label: 'settings.stages_builder.weight',
 			type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 			validations: {
-				exists: true,
+				isFloat: true,
+				pattern: numbersRegex,
+				min: 0,
+				max: 100,
 			},
 		};
 	}
