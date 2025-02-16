@@ -4,6 +4,7 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { AUDIT_ARRAY_INDEX_REGEX, DATE_VALIDATION_REGEX } from '@shared/constants/regex';
 import { AuditLog, LogChangeItem } from '@shared/models/audit-log.model';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-audit-log-changes-modal',
@@ -18,8 +19,13 @@ export class AuditLogChangesModalComponent implements OnInit {
 		isSubmitButtonShown: false,
 		isHeaderWithBorder: true,
 	};
+	currentLanguage = this.currentUserService.getCurrentLanguage();
 
-	constructor(public modal: NgbActiveModal, private datePipe: DatePipe) {}
+	constructor(
+		public modal: NgbActiveModal,
+		private datePipe: DatePipe,
+		private currentUserService: CurrentUserService,
+	) {}
 
 	ngOnInit(): void {
 		this.formatChanges(this.auditLog?.changes);
@@ -80,7 +86,7 @@ export class AuditLogChangesModalComponent implements OnInit {
 
 	formatDate(data: string | number | null): string | number | null {
 		if (typeof data === 'string' && data.match(DATE_VALIDATION_REGEX)) {
-			return this.datePipe.transform(data, 'd MMMM, y  h:mm a');
+			return this.datePipe.transform(data, 'd MMMM, y  h:mm a', undefined, this.currentLanguage);
 		}
 		return data;
 	}
