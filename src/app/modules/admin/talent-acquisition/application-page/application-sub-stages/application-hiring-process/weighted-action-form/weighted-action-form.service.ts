@@ -12,12 +12,12 @@ export class WeightedActionFormService {
 			return [];
 		}
 
-		return actionFieldsData.map(field => ({
-			_id: field._id,
-			value: field.value,
-			fieldLabel: field.translations?.EN.name,
-			weight: field.weight,
-			translations: field.translations,
+		return actionFieldsData.map(({ _id, value, translations, weight }) => ({
+			_id,
+			value,
+			fieldLabel: translations?.EN?.name,
+			weight,
+			translations,
 		}));
 	}
 }

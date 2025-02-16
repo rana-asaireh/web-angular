@@ -111,7 +111,7 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 	}
 
 	setWeightedFormTotalScore(): void {
-		this.weightedFormTotalScore = this.applicantData?.total_score?.toString() || '';
+		this.weightedFormTotalScore = this.applicantData?.total_score?.toString() ?? '';
 	}
 
 	formatTags(tagsToFormat: Tag[]): void {

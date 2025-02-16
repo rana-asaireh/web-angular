@@ -164,7 +164,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 	canShareWithApprovers = false;
 	weightedActionFormData: WeightedFormField[] = [];
 	isWeightedFormActionVisible = false;
-	getweightSubscription: Subscription = new Subscription();
+	getWeightedFormSubscription: Subscription = new Subscription();
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -1393,7 +1393,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 	}
 
 	loadWeightedActionForm({ applicationId, stageId }: { applicationId: string; stageId: string }): void {
-		this.getweightSubscription = this.talentAcquisitionService
+		this.getWeightedFormSubscription = this.talentAcquisitionService
 			.getWeightedActionFormItems({ applicationId, stageId })
 			.subscribe((data: WeightedFormField[]) => {
 				this.weightedActionFormData = data;
@@ -1402,6 +1402,6 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 	}
 
 	ngOnDestroy(): void {
-		this.getweightSubscription.unsubscribe();
+		this.getWeightedFormSubscription.unsubscribe();
 	}
 }

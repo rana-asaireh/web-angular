@@ -71,13 +71,12 @@ export class WeightedActionFormComponent implements OnInit, OnChanges {
 	handleWeightedActionFieldsControl(): void {
 		this.weightedFormArray = new FormArray([]);
 		this.formGroup.addControl('weightedForm', this.weightedFormArray);
-
 		this.ref.detectChanges();
 	}
 
 	addWeightFormArray(weightItem: WeightedFormField): void {
 		const formArrayControls = {
-			[this.value.key]: new FormControl(weightItem.value || 0),
+			[this.value.key]: new FormControl(weightItem.value ?? 0),
 			[this.label.key]: new FormControl(weightItem.fieldLabel),
 			[this.weight.key]: new FormControl(weightItem.weight + '%'),
 			['_id']: new FormControl(weightItem._id),
@@ -130,8 +129,8 @@ export class WeightedActionFormComponent implements OnInit, OnChanges {
 	calculateWeightTotalScoreValue({ value, index }: { value: number | string; index: number }): void {
 		this.totalScore = this.weightedFormArray.value.reduce(
 			(sum: number, field: { value: string; weight: number }, i: number) => {
-				const weightValue = Number(String(field.weight).replace('%', '')) || 0;
-				const fieldValue = Number(index === i ? value ?? 0 : field.value) || 0;
+				const weightValue = Number(String(field.weight).replace('%', '')) ?? 0;
+				const fieldValue = Number(index === i ? value ?? 0 : field.value) ?? 0;
 				return sum + fieldValue * (weightValue / 100);
 			},
 			0,

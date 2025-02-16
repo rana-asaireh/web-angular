@@ -598,8 +598,8 @@ export const apiPaths = {
 				list: `${environment.apiPath}/interviews/interviewers-suggested-dates`,
 			},
 			weightedForm: {
-				getWeightedFormItems: `${environment.apiPath}/job-applications/{application_id}/weightedformfields/{stage_id}`,
-				createWeightedFormItems: `${environment.apiPath}/job-applications/{application_id}/weightedformfields/{stage_id}`,
+				getWeightedFormItems: `${environment.apiPath}/job-applications/{application_id}/weighted-form-fields/{stage_id}`,
+				createWeightedFormItems: `${environment.apiPath}/job-applications/{application_id}/weighted-form-fields/{stage_id}`,
 			},
 		},
 		jobPosting: {
