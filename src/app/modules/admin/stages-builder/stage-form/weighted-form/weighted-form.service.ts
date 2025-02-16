@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { FormArray, FormControl, FormGroup } from '@angular/forms';
+import { FormArray, FormControl, FormGroup, Validators } from '@angular/forms';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { Counter } from '@shared/components/form-inputs/components/counter/counter';
@@ -86,9 +86,9 @@ export class WeightedFormService {
 	}): void {
 		const weightedFormFields = formGroup.get('weightedFormFields') as FormArray;
 		const newFieldGroup = new FormGroup({
-			weight: new FormControl(weight),
-			nameInEnglish: new FormControl(nameInEnglish),
-			nameInArabic: new FormControl(nameInArabic),
+			weight: new FormControl(weight, Validators.required),
+			nameInEnglish: new FormControl(nameInEnglish, Validators.required),
+			nameInArabic: new FormControl(nameInArabic, Validators.required),
 		});
 
 		weightedFormFields.push(newFieldGroup);

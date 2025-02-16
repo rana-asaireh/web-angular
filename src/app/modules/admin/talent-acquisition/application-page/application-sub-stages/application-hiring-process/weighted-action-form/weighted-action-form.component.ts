@@ -7,7 +7,7 @@ import { FormArray, FormControl, FormGroup } from '@angular/forms';
 import { TalentAcquisitionService } from '@modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
-import { numbersRegex } from '@shared/constants/general';
+import { numbersRegex, NUMBER_ROUND_2_DIGITS } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-weighted-action-form',
@@ -21,6 +21,8 @@ export class WeightedActionFormComponent implements OnInit, OnChanges {
 	actionFormSchemas: WeightedFormField[] = [];
 	formGroup: FormGroup = new FormGroup({});
 	weightedFormArray: FormArray = new FormArray([]);
+	NUMBER_ROUND_2_DIGITS = NUMBER_ROUND_2_DIGITS;
+
 	value: DynamicInput = {
 		key: 'value',
 		label: 'settings.stages_builder.value',
@@ -127,8 +129,8 @@ export class WeightedActionFormComponent implements OnInit, OnChanges {
 	calculateWeightTotalScoreValue({ value, index }: { value: number | string; index: number }): void {
 		this.totalScore = this.weightedFormArray.value.reduce(
 			(sum: number, field: { value: string; weight: number }, i: number) => {
-				const weightValue = Number(String(field.weight).replace('%', ''));
-				const fieldValue = Number(index === i ? value : field.value);
+				const weightValue = Number(String(field.weight).replace('%', '')) || 0;
+				const fieldValue = Number(index === i ? value ?? 0 : field.value) || 0;
 				return sum + fieldValue * (weightValue / 100);
 			},
 			0,
