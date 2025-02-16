@@ -58,6 +58,7 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 	numberOfSkillsToShow = 3;
 	APPLICATION_STAGES = APPLICATION_STAGES;
 	canViewInternalDatabaseDetails = false;
+	weightedFormTotalScore = '';
 
 	constructor(
 		private router: Router,
@@ -94,6 +95,7 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 	ngOnChanges(simpleChanges: SimpleChanges): void {
 		if (simpleChanges.applicantData) {
 			this.setCurrentStage();
+			this.setWeightedFormTotalScore();
 		}
 
 		if (simpleChanges?.isSelected?.currentValue !== undefined) {
@@ -106,6 +108,10 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 		this.currentStageName = this.applicantData?.job_post?.stages_clone?.find(
 			(stage: Stage) => stage?._id === this.applicantData?.current_stage.stage?._id,
 		);
+	}
+
+	setWeightedFormTotalScore(): void {
+		this.weightedFormTotalScore = this.applicantData?.total_score?.toString() || '';
 	}
 
 	formatTags(tagsToFormat: Tag[]): void {

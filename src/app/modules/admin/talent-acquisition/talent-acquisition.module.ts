@@ -97,6 +97,7 @@ import { OfferInvitationHistoryModalComponent } from './application-page/applica
 import { OnsiteInvitationOfferStatusComponent } from './application-page/application-sub-stages/application-hiring-process/offer-action-form/onsite-invitation-offer-status/onsite-invitation-offer-status.component';
 import { ExtraFieldsV2Module } from '@v2/extra-fields-v2/extra-fields-v2.module';
 import { CcStakeholderModule } from '@modules/v2/cc-stakeholder/stakeholder.module';
+import { WeightedActionFormComponent } from './application-page/application-sub-stages/application-hiring-process/weighted-action-form/weighted-action-form.component';
 
 const declarations = [
 	StagesListComponent,
@@ -186,6 +187,7 @@ const declarations = [
 		InterviewerSuggestedDatesModalComponent,
 		OfferInvitationHistoryModalComponent,
 		OnsiteInvitationOfferStatusComponent,
+		WeightedActionFormComponent,
 	],
 	imports: [
 		CommonModule,

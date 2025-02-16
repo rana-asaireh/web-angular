@@ -16,8 +16,8 @@ import {
 	StageTemplate,
 	StageTemplateList,
 	UpdateStageRequest,
-	WeightedFormField,
 } from '@shared/models/stages.model';
+import { WeightedFormField } from '@shared/models/weighted-form-model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { isNotNullable } from '@shared/utilities/object';
 import { Observable } from 'rxjs';
@@ -160,7 +160,6 @@ export class StagesBuilderService {
 	): StageDto {
 		const formValue = form.value;
 		const formRawValue = form.getRawValue();
-		console.log(formValue, 'formValue');
 		return {
 			name: formValue.name.trim(),
 			translations: {
@@ -305,15 +304,16 @@ export class StagesBuilderService {
 	prepareWeightedFormFields({
 		weightedFormFields = [],
 	}: {
-		weightedFormFields: { nameInEnglish: string; nameInArabic: string; weight: string }[];
+		weightedFormFields: { nameInEnglish: string; nameInArabic: string; weight: string; _id: string }[];
 	}): WeightedFormField[] {
-		return weightedFormFields.map(({ weight, nameInArabic, nameInEnglish }) => ({
+		return weightedFormFields.map(({ weight, nameInArabic, nameInEnglish, _id }) => ({
 			weight: Number(weight) || 0,
 			translations: {
 				AR: { name: nameInArabic || '' },
 				EN: { name: nameInEnglish || '' },
 			},
 			name: nameInEnglish || '',
+			_id: _id || '',
 		}));
 	}
 }

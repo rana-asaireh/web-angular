@@ -1,0 +1,45 @@
+<hyr-primary-card-wrapper
+	[withH100]="true"
+	[showHeader]="false"
+	class="pt-4 mt-auto sticky"
+	*ngIf="actionFieldsData.length"
+>
+	<ng-template #itemTemplate>
+		<div class="row">
+			<div class="col-12 mb-3" *ngFor="let weightForm of weightedFormArray.controls; index as i">
+				<div class="row">
+					<div class="col-md-4">
+						<hyr-dynamic-input-painter
+							[formGroup]="$any(weightForm)"
+							[inputData]="value"
+						></hyr-dynamic-input-painter>
+					</div>
+					<div class="col-md-4">
+						<hyr-dynamic-input-painter
+							[disabled]="true"
+							[formGroup]="$any(weightForm)"
+							[inputData]="label"
+						></hyr-dynamic-input-painter>
+					</div>
+
+					<div class="col-md-4">
+						<hyr-dynamic-input-painter
+							[disabled]="true"
+							[formGroup]="$any(weightForm)"
+							[inputData]="weight"
+						></hyr-dynamic-input-painter>
+					</div>
+				</div>
+			</div>
+			<div class="col-12 border-top pt-3">
+				<div class="d-flex justify-content-between">
+					<span class="font-weight-bold">
+						{{ 'settings.stages_builder.total_score' | translate }}:
+						<span class="font-weight-bold text-primary">{{ totalScore }}%</span>
+					</span>
+					<hyr-button [label]="'others.save' | translate" (clicked)="saveWeightedFormItemData()"></hyr-button>
+				</div>
+			</div>
+		</div>
+	</ng-template>
+</hyr-primary-card-wrapper>

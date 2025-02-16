@@ -1237,8 +1237,8 @@ export class SettingsFormComponent implements OnInit {
 	};
 
 	weightedForm: DynamicInput = {
-		key: 'weighted_form',
-		label: 'technical_settings.weighted_form',
+		key: 'weighted_form_enabled',
+		label: 'technical_settings.weighted_form_enabled',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		value: false,
 		config: {
@@ -1777,7 +1777,7 @@ export class SettingsFormComponent implements OnInit {
 				show_national_security_id,
 				enable_share_with_client,
 				enable_offer_expiration_date,
-				weighted_form,
+				weighted_form_enabled,
 			} = websiteSettings;
 			let formValue: any = {};
 			this.isMultiEmployerEnable = {
@@ -2034,7 +2034,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.show_national_security_id = !show_national_security_id;
 			formValue.enable_share_with_client = enable_share_with_client;
 			formValue.enable_offer_expiration_date = !!enable_offer_expiration_date;
-			formValue.weighted_form = weighted_form;
+			formValue.weighted_form_enabled = weighted_form_enabled;
 
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
@@ -2369,7 +2369,7 @@ export class SettingsFormComponent implements OnInit {
 				automatic_parsing_cv_enabled,
 				job_post_job_type,
 				enable_offer_expiration_date,
-				weighted_form,
+				weighted_form_enabled,
 			} = this.formGroup.value;
 
 			const {
@@ -2605,7 +2605,7 @@ export class SettingsFormComponent implements OnInit {
 				approver_cycle_for_offer_requisition,
 				automatic_parsing_cv_enabled,
 				enable_offer_expiration_date,
-				weighted_form,
+				weighted_form_enabled,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(
 				() => {

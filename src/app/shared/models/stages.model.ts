@@ -7,6 +7,7 @@ import { SalaryScaleUnit } from './salary-scale-units.model';
 import { DropdownListItem } from './dropdown-list-item.model';
 import { Admin } from './admin.model';
 import { ChecklistAction } from './checklist.mode';
+import { WeightedFormField } from './weighted-form-model';
 
 export interface Stage {
 	total_job_applications?: number;
@@ -247,9 +248,4 @@ export interface UnsuccessfullStagePayload {
 	notify_candidate: boolean;
 	cc_stakeholders_emails?: any[];
 	cc_stakeholders_roles?: string[];
-}
-export interface WeightedFormField {
-	weight: number;
-	translations: Translation;
-	name: string;
 }

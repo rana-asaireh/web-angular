@@ -295,6 +295,6 @@
         "enable_share_with_client": "تفعيل خاصية المشاركة مع العميل",
         "job_type":"نوع الوظيفة",
         "enable_offer_expiration_date": "تفعيل تاريخ انتهاء صلاحية العرض",
-        "weighted_form": "النموذج المعتمد على الأوزان"
+        "weighted_form_enabled": "تفعيل النموذج المعتمد على الأوزان"
     }
 }

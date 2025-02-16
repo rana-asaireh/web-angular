@@ -62,6 +62,7 @@ import { SortingCriteriaModel } from '@shared/models/sorting-criteria.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { generateDateObject } from '@shared/utilities/dates';
+import { WeightedFormField, WeightedFormItemPayload } from '@shared/models/weighted-form-model';
 
 @Injectable({
 	providedIn: 'root',
@@ -1082,5 +1083,42 @@ export class TalentAcquisitionService {
 				removeControllerOnDestroy: true,
 			},
 		};
+	}
+
+	getWeightedActionFormItems({
+		applicationId,
+		stageId,
+	}: {
+		applicationId: string;
+		stageId: string;
+	}): Observable<WeightedFormField[]> {
+		return this.http.get<WeightedFormField[]>(
+			apiPaths.admin.talentAcquisition.weightedForm.getWeightedFormItems
+				.replace('{application_id}', applicationId)
+				.replace('{stage_id}', stageId),
+		);
+	}
+
+	updateWeightedActionFormItems({
+		applicationId,
+		stageId,
+		weightedFormData,
+	}: {
+		applicationId: string;
+		stageId: string;
+		weightedFormData: { [key: string]: WeightedFormItemPayload[] };
+	}): Observable<WeightedFormField> {
+		return this.http
+			.post<WeightedFormField>(
+				apiPaths.admin.talentAcquisition.weightedForm.createWeightedFormItems
+					.replace('{application_id}', applicationId)
+					.replace('{stage_id}', stageId),
+				weightedFormData,
+			)
+			.pipe(
+				map((data: WeightedFormField) => {
+					return data;
+				}),
+			);
 	}
 }

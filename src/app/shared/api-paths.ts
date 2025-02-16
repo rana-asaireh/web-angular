@@ -597,6 +597,10 @@ export const apiPaths = {
 				saveSuggestedDates: `${environment.apiPath}/interviews/{application_id}/save-suggested-dates`,
 				list: `${environment.apiPath}/interviews/interviewers-suggested-dates`,
 			},
+			weightedForm: {
+				getWeightedFormItems: `${environment.apiPath}/job-applications/{application_id}/weightedformfields/{stage_id}`,
+				createWeightedFormItems: `${environment.apiPath}/job-applications/{application_id}/weightedformfields/{stage_id}`,
+			},
 		},
 		jobPosting: {
 			createWithBasicDetails: `${environment.apiPath}/job-post/basic-details`,

@@ -4,7 +4,7 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { Counter } from '@shared/components/form-inputs/components/counter/counter';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { WeightedFormField } from '@shared/models/stages.model';
+import { WeightedFormField } from '@shared/models/weighted-form-model';
 
 @Injectable({
 	providedIn: 'root',
@@ -114,9 +114,9 @@ export class WeightedFormService {
 		const newSchemas: { weight: DynamicInput; translations: { AR: DynamicInput; EN: DynamicInput } }[] = [];
 
 		weightedFieldsData.forEach(field => {
-			const weightValue = field.weight || 0;
-			const nameEnValue = field.translations?.EN?.name || '';
-			const nameArValue = field.translations?.AR?.name || '';
+			const weightValue = field.weight ?? 0;
+			const nameEnValue = field.translations?.EN?.name ?? '';
+			const nameArValue = field.translations?.AR?.name ?? '';
 
 			const newFieldGroup = new FormGroup({
 				weight: new FormControl(weightValue),

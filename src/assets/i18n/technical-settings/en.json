@@ -293,6 +293,6 @@
         "enable_share_with_client": "Enable share with Client Feature",
         "job_type":"Job Type",
         "enable_offer_expiration_date": "Enable Offer Expiration Date",
-        "weighted_form": "Weighted Form"
+        "weighted_form_enabled": "Enable Weighted Form Stage"
     }
 }

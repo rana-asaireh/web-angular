@@ -1575,7 +1575,9 @@
          "total_score": "Total Score",
          "value": "Value",
          "calculated_score": "Calculated Score",
-         "field": "Field"
+         "field": "Field",
+         "criteria_name": "Criteria Name",
+         "weighted_form_submitted_successfully": "Weighted form submitted successfully"
     },
     "job_questions": {
         "name_v1": "Name",
