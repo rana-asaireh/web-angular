@@ -1,13 +1,13 @@
 import { Component, OnInit } from '@angular/core';
 import { FormArray, FormControl, FormGroup } from '@angular/forms';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { InternalDatabaseService } from '@modules/admin/internal-database/service/internal-database.service';
 import { CareerFairEvent } from '@shared/models/career-fair-event.model';
 import { RegistrationForm, RegistrationFormStep } from '@shared/models/registration-form.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { ProfileService } from '@v2/profile-v2/services/profile.service';
+import { combineLatest } from 'rxjs';
 import { RegistrationFormService } from 'src/app/modules/job-seeker/registration-form/services/registration-form.service';
 
 @Component({
@@ -35,8 +35,8 @@ export class InternalDatabaseBuilderComponent implements OnInit {
 
 	constructor(
 		private route: ActivatedRoute,
+		private router: Router,
 		private websiteSettingsService: WebsiteSettingsService,
-		private profileService: ProfileService,
 		private registrationFormService: RegistrationFormService,
 		private internalDatabaseService: InternalDatabaseService,
 		private toastService: ToastService,
@@ -44,41 +44,29 @@ export class InternalDatabaseBuilderComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
-		this.jobseekerId = this.route.snapshot.paramMap.get('id') || '';
+		this.assignValuesFromUrlPath();
 
-		this.loadInternalDatabaseForm();
-		this.loadJobSeekerInternalDatabaseData();
+		this.loadInternalDatabaseFormAndData();
 	}
 
-	loadInternalDatabaseForm(): void {
-		this.registrationFormService.getInternalDatabaseForm().subscribe(registrationForm => {
+	assignValuesFromUrlPath(): void {
+		this.jobseekerId = this.route.snapshot.paramMap.get('id') || '';
+		this.isEditMode = this.router.url.includes('edit');
+	}
+
+	loadInternalDatabaseFormAndData(): void {
+		combineLatest([
+			this.registrationFormService.getInternalDatabaseForm(),
+			this.internalDatabaseService.getInternalDatabaseFields(this.jobseekerId),
+		]).subscribe(([registrationForm, internalDatabaseData]) => {
 			this.registrationForm = registrationForm;
+			this.jobSeekerInternalDatabaseData = internalDatabaseData;
 			this.registrationForm.steps.forEach((step: RegistrationFormStep) => {
 				this.registrationStepFormGroup.patchValue({
 					id: step._id,
 				});
 			});
 		});
-	}
-
-	loadJobSeekerInternalDatabaseData(): void {
-		this.internalDatabaseService.getInternalDatabaseFields(this.jobseekerId).subscribe(internalDatabaseData => {
-			this.jobSeekerInternalDatabaseData = internalDatabaseData;
-		});
-	}
-
-	saveProfile(): void {
-		this.registrationStepFormGroup.markAllAsTouched();
-		if (this.registrationStepFormGroup.valid) {
-			this.profileService
-				.careerFairEventSignup(
-					this.careerFairEvent?._id || '',
-					this.registrationFormService.formatRegistraionFormData(this.registrationStepFormGroup.value),
-				)
-				.subscribe((msg: { message: string }) => {
-					this.registrationResultMessage = msg.message;
-				});
-		}
 	}
 
 	updateInternalDatabaseFields(): void {
@@ -90,9 +78,14 @@ export class InternalDatabaseBuilderComponent implements OnInit {
 				this.jobseekerId,
 				this.registrationFormService.formatRegistraionFormData(this.registrationStepFormGroup.value),
 			)
-			.subscribe(() => {
-				this.toastService.showToastMessage({ message: 'internal_database.employee_updated_successfully' });
-				this.isSubmitDisabled = true;
-			});
+			.subscribe(
+				() => {
+					this.toastService.showToastMessage({ message: 'internal_database.employee_updated_successfully' });
+					this.isSubmitDisabled = false;
+				},
+				() => {
+					this.isSubmitDisabled = false;
+				},
+			);
 	}
 }

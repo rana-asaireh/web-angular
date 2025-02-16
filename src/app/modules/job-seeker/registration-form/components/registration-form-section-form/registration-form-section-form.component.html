@@ -1,4 +1,7 @@
-<h5 class="text-capitalize fs-16 mt-4 text-left" *ngIf="showMainTitles && registrationSection.title">
+<h5
+	class="text-capitalize fs-16 mt-4 text-left"
+	*ngIf="showMainTitles && showSectionsTitle && registrationSection.title"
+>
 	{{ 'fields_list.' + registrationSection.title | translate }}
 </h5>
 <div class="d-flex flex-wrap row-gap-1 mx-n3 pb-4">
@@ -30,7 +33,7 @@
 				[keyReference]="field.keyReference"
 				[translationsPrefix]="withTranslationPrefix ? 'fields_list' : ''"
 				[acceptMultiplePhoneControl]="acceptMultiplePhoneControl"
-				[disabled]="field?.config?.isReadOnly ? field!.config!.isReadOnly! : false"
+				[disabled]="!!(field?.config?.isReadOnly || isDisabled)"
 				(dropdownValueAssignedOnLoad)="dropDownChanged($event, sectionIndex, fieldIndex)"
 			></hyr-dynamic-input-painter>
 		</div>
@@ -79,6 +82,7 @@
 						(dateChanged)="dateUpdated($event, sectionIndex, fieldIndex, mainCompositeFieldIndex, subIndex)"
 						(uploadStarted)="uploadStarted.emit()"
 						(uploadEnded)="uploadEnded.emit()"
+						[disabled]="isDisabled"
 					></hyr-dynamic-input-painter>
 				</div>
 			</ng-container>
@@ -213,6 +217,7 @@
 											[translationsPrefix]="withTranslationPrefix ? 'fields_list' : ''"
 											[renderCountryWithCity]="false"
 											[keyReference]="subField.keyReference"
+											[disabled]="isDisabled"
 											(checkboxUpdated)="checkboxUpdated($event, mainCompositeFieldIndex)"
 											(dropDownChanged)="
 												dropDownChanged(
@@ -251,7 +256,8 @@
 						"
 						size="btn-md"
 						[disabled]="
-							subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key)?.status === FORM_STATUS.INVALID
+							subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key)?.status === FORM_STATUS.INVALID ||
+							isDisabled
 						"
 						type="btn-outline-primary"
 						[ngbPopover]="
@@ -383,6 +389,7 @@
 													[translationsPrefix]="withTranslationPrefix ? 'fields_list' : ''"
 													[renderCountryWithCity]="false"
 													[keyReference]="subField.keyReference"
+													[disabled]="isDisabled"
 													(checkboxUpdated)="checkboxUpdated($event, mainCompositeFieldIndex)"
 													(dropDownChanged)="
 														dropDownChanged(

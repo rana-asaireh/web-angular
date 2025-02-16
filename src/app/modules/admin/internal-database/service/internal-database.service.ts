@@ -26,7 +26,6 @@ export class InternalDatabaseService {
 	moveToInternalDatabase(id: string): Observable<any> {
 		return this.http.put(apiPaths.admin.internalDatabase.moveToInternalDatabase.replace('{id}', id), {});
 	}
-
 	getModalConfigOptions(): any {
 		return {
 			ariaLabelledBy: 'modal-basic-title',
@@ -37,4 +36,9 @@ export class InternalDatabaseService {
 			backdrop: 'static',
 		};
 	}
+
+	// filterInternalDatabaseFields( {internalDatabaseFields,internalDatabaseFieldsVisibility }:{internalDatabaseFields : any ,internalDatabaseFieldsVisibility : { [key:string] : boolean}} ) : any {
+	// 	const filteredInternalDatabaseFields :any = {}
+	// 	Object.values(internalDatabaseFields).for
+	// }
 }

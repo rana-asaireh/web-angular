@@ -39,7 +39,7 @@
 									<div dndPlaceholderRef class="dnd-placeholder"></div>
 									<div
 										*ngFor="let item of form; let index = index"
-										[dndDisableDragIf]="item?.deleted || !!item?.career_fair"
+										[dndDisableDragIf]="item?.deleted || !!item?.career_fair || !!item?.is_internal"
 										[dndDraggable]="item"
 										dndEffectAllowed="move"
 										(dndMoved)="
@@ -80,7 +80,12 @@
 											<hyr-button
 												icon="ri-file-copy-line"
 												(clicked)="copyRegistrationForm(item._id)"
-												*ngIf="canCreate && !item?.deleted && !item?.career_fair"
+												*ngIf="
+													canCreate &&
+													!item?.deleted &&
+													!item?.career_fair &&
+													!item?.is_internal
+												"
 											></hyr-button>
 											<hyr-button
 												[icon]="item?.deleted ? 'ri-history-line' : 'ri-delete-bin-line'"

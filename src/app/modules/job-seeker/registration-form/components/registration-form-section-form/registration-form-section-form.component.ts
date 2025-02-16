@@ -37,11 +37,13 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 	@Input() profileData!: Profile | {};
 	@Input() sectionsFormArray: FormArray = new FormArray([]);
 	@Input() showMainTitles = true;
+	@Input() showSectionsTitle = true;
 	@Input() showCompositeWrapper = true;
 	// TODO:: to be removed "temporary solution for fix block tel # until convert all profile to dynamic"
 	@Input() acceptMultiplePhoneControl = true;
 	@Input() websiteSettings: any;
 	@Input() withTranslationPrefix = true;
+	@Input() isDisabled = false;
 	@Input() assignDefaultValuesFromTechnicalSettings = true;
 	@Output() uploadStarted: EventEmitter<any> = new EventEmitter();
 	@Output() uploadEnded: EventEmitter<any> = new EventEmitter();
