@@ -68,23 +68,33 @@ export class CertificatesModalComponent implements OnInit {
 	}
 
 	onDateChange(event: { key: string; dateValue: any }): void {
+		const nativeDate = fromNgbDateToDate(event.dateValue);
+		const nativeDateNextDay = spacetime(nativeDate).add(1, 'day').toNativeDate();
 		if (event.key === 'start_date') {
-			const nativeDate = fromNgbDateToDate(event.dateValue);
-			const nativeDateNextDay = spacetime(nativeDate).add(1, 'day').toNativeDate();
 			const endDateValue = this.formGroup.value.end_date;
 			const endDateSchemaIndex = this.certificateSchemaFields?.findIndex(field => field.key === 'end_date');
 			if (endDateSchemaIndex && this.certificateSchemaFields?.[endDateSchemaIndex]) {
-				const endDateField = this.certificateSchemaFields[endDateSchemaIndex];
-				endDateField.config = { ...endDateField.config, isDisabled: false };
-				endDateField.validations = {
-					...endDateField.validations,
+				this.certificateSchemaFields[endDateSchemaIndex].validations = {
+					...this.certificateSchemaFields[endDateSchemaIndex].validations,
 					min: generateDateObject(nativeDateNextDay, true),
 				};
 				this.certificateSchemaFields[endDateSchemaIndex].answer = endDateValue;
 				this.certificateSchemaFields[endDateSchemaIndex] = {
 					...this.certificateSchemaFields[endDateSchemaIndex],
 				};
-				this.certificateSchemaFields = [...this.certificateSchemaFields];
+			}
+		} else if (event.key === 'end_date') {
+			const startDateValue = this.formGroup.value.start_date;
+			const startDateSchemaIndex = this.certificateSchemaFields?.findIndex(field => field.key === 'start_date');
+			if (startDateSchemaIndex && this.certificateSchemaFields?.[startDateSchemaIndex]) {
+				this.certificateSchemaFields[startDateSchemaIndex].validations = {
+					...this.certificateSchemaFields[startDateSchemaIndex].validations,
+					max: event.dateValue,
+				};
+				this.certificateSchemaFields[startDateSchemaIndex].answer = startDateValue;
+				this.certificateSchemaFields[startDateSchemaIndex] = {
+					...this.certificateSchemaFields[startDateSchemaIndex],
+				};
 			}
 		}
 	}
