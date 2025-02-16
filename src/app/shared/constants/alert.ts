@@ -20,3 +20,5 @@ export const DELAY_OPTIONS = [
 	{ _id: '14', option: 'settings.days.fourteen_days' },
 	{ _id: '15', option: 'settings.days.fifteen_days' },
 ];
+
+export const IS_BANNER_MESSAGE_CLOSED = 'isBannerMessageClosed';
