@@ -342,8 +342,8 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 				updateData.content = this.editorContent;
 				updateData.subject = this.formGroup.controls.subject?.value;
 			}
-			updateData.delay = this.delayEnabledToggle.value ? this.formGroup.controls.delay?.value : null;
 		}
+		updateData.delay = this.delayEnabledToggle.value ? this.formGroup.controls.delay?.value : null;
 		this.formSubmitted.emit(updateData);
 	}
 
