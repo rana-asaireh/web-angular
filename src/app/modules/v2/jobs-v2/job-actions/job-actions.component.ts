@@ -179,7 +179,7 @@ export class JobActionsComponent implements OnInit {
 					undefined,
 					formValue,
 					undefined,
-					'man_power_plan.job_cancelled_successfully',
+					'man_power_plan.job_closed_successfully',
 				);
 			});
 	}
