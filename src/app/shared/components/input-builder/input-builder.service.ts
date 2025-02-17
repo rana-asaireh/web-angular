@@ -108,6 +108,7 @@ export class InputBuilderService {
 			dynamic_document: formValues.dynamic_document,
 			is_hospital: !!formValues.is_hospital,
 			is_sensitive_data: !!formValues.is_sensitive_data,
+			visible_to_internal_database_view: !!formValues?.visible_to_internal_database_view,
 		};
 	}
 

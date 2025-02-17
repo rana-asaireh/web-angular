@@ -24,11 +24,13 @@ export class InternalDatabaseFormFetcherService {
 		this.registrationFormService.getInternalDatabaseForm().subscribe(registrationForm => {
 			registrationForm.steps.forEach(step => {
 				step.sections.forEach(section => {
-					section.fields.forEach(({ type = '', key = '' }) => {
-						if (type !== COMPOSITE) {
-							this.internalDatabaseFieldsView.push({ type, key });
-						}
-					});
+					section.fields
+						.filter(({ visible_to_internal_database_view }) => !visible_to_internal_database_view)
+						.forEach(({ type = '', key = '', label = '' }) => {
+							if (type !== COMPOSITE) {
+								this.internalDatabaseFieldsView.push({ type, key, label });
+							}
+						});
 				});
 			});
 		});

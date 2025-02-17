@@ -1,1 +1,51 @@
-<p>internal-database-view-section works!</p>
+<div class="row" [ngClass]="[isProfile ? ' row-gap-1' : 'row-gap-3']">
+	<ng-container *ngFor="let internalDatabaseField of internalDatabaseService?.internalDatabaseFieldsView">
+		<div
+			*ngIf="internalDatabaseFieldsValue?.[internalDatabaseField.key]"
+			class="d-flex flex-column flex-wrap text-left fs-16"
+			[ngClass]="[isProfile ? 'col-12' : 'col-6']"
+		>
+			<div class="d-flex flex-column row-gap-1">
+				<div [ngClass]="[isProfile ? 'text-headings' : 'text-color']" class="font-weight-bold">
+					{{ 'fields_list.' + internalDatabaseField.label | translate }}
+				</div>
+
+				<ng-container
+					[ngTemplateOutlet]="internalDatabaseFieldValue"
+					[ngTemplateOutletContext]="{$implicit:{
+    internalDatabaseField
+}}"
+				></ng-container>
+			</div>
+		</div>
+	</ng-container>
+</div>
+<ng-template #internalDatabaseFieldValue let-value>
+	<ng-container [ngSwitch]="value.internalDatabaseField.type">
+		<hyr-date
+			*ngSwitchCase="INPUT_BUILDER_TYPES.DATE"
+			[date]="internalDatabaseFieldsValue[value.internalDatabaseField.key]"
+			formatType="date"
+		></hyr-date>
+		<span *ngSwitchCase="INPUT_BUILDER_TYPES.DROPDOWN_VALUES"
+			>{{ internalDatabaseFieldsValue[value.internalDatabaseField.key] | getFieldTranslation: 'job_seeker' }}
+		</span>
+		<span *ngSwitchCase="INPUT_BUILDER_TYPES.DROPDOWN_LIST"
+			>{{ internalDatabaseFieldsValue[value.internalDatabaseField.key] | getFieldTranslation: 'job_seeker' }}
+		</span>
+		<a
+			*ngSwitchCase="INPUT_BUILDER_TYPES.UPLOAD"
+			[href]="
+				apiPaths.files.getFile.replace(
+					'{file_key}',
+					internalDatabaseFieldsValue[value.internalDatabaseField.key]
+				)
+			"
+			target="_blank"
+			>{{ 'others.view' | translate }}</a
+		>
+		<span *ngSwitchDefault [ngClass]="{ ltr: INPUT_BUILDER_TYPES.PHONE }">
+			{{ internalDatabaseFieldsValue[value.internalDatabaseField.key] }}
+		</span>
+	</ng-container>
+</ng-template>

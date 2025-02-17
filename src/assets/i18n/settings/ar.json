@@ -1592,6 +1592,8 @@
             "number_of_questions": "عدد الأسئلة"
         },
         "form_builder": {
+            "visibility" : "الرؤية",
+            "visible_to_internal_database_view" : "Visible for Internal Database View",
             "label_ar": "التسمية باللغة العربية",
             "label_en": "التسمية باللغة الإنجليزية",
             "career_fair": "معرض الوظائف",

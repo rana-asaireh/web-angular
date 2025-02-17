@@ -9,5 +9,6 @@ import { InternalDatabaseViewSectionComponent } from './components/internal-data
 @NgModule({
 	declarations: [InternalDatabaseBuilderComponent, InternalDatabaseViewSectionComponent],
 	imports: [CommonModule, SharedModule, InternalDatabaseRoutingModule],
+	exports: [InternalDatabaseViewSectionComponent],
 })
 export class InternalDatabaseModule {}

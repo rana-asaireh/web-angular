@@ -1594,6 +1594,8 @@
         "number_of_questions":"No. of Questions"
     },
     "form_builder": {
+        "visibility" : "Visibility",
+        "visible_to_internal_database_view" : "Visible for Internal Database View",
         "is_sensitive_data": "Sensitive Data",
         "career_fair":"Career Fair",
         "today":"Today",

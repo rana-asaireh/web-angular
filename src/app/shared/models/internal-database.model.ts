@@ -149,4 +149,5 @@ export interface SelectedSpecialtyItem {
 export interface internalDatabaseFieldView {
 	type: string;
 	key: string;
+	label: string;
 }

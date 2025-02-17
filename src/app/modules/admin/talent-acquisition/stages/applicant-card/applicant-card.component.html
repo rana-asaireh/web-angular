@@ -231,8 +231,10 @@
 					</i>
 				</div>
 				<div #collapse="ngbCollapse" [(ngbCollapse)]="internalDatabaseSectionCollapsed" class="w-100 p-3">
-					<hyr-internal-database-section [candidateData]="applicantData.jobseeker" [isProfile]="false">
-					</hyr-internal-database-section>
+					<hyr-internal-database-view-section
+						[internalDatabaseFieldsValue]="applicantData.jobseeker?.internal_database_fields"
+					>
+					</hyr-internal-database-view-section>
 				</div>
 			</div>
 		</ng-template>
