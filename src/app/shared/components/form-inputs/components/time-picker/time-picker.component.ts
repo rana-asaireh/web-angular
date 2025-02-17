@@ -78,20 +78,15 @@ export class TimePickerComponent implements OnInit {
 		if (!this.valueIsFromCurrentTime) {
 			this.patchValue();
 		}
+		this.checkIfTimeIsRequired();
 	}
 
-	onHourChange(): void {
-		this.inputUpdated.emit({
-			date: { input: this.input, control: this.formKeyControl },
-			input: this.input,
-		});
-	}
-
-	onMinuteChange(): void {
-		this.inputUpdated.emit({
-			date: { input: this.input, control: this.formKeyControl },
-			input: this.input,
-		});
+	checkIfTimeIsRequired() {
+		const isInputRequired = this.input?.validation?.exists;
+		this.hours.validations = { ...this.hours.validations, exists: isInputRequired };
+		this.minutes.validations = { ...this.minutes.validations, exists: isInputRequired };
+		this.hours = { ...this.hours };
+		this.minutes = { ...this.minutes };
 	}
 
 	toggleTime(): void {
@@ -186,9 +181,6 @@ export class TimePickerComponent implements OnInit {
 				this.valueIsFromCurrentTime = true;
 			}
 		}
-	}
-	showHideTimePicker(): boolean {
-		return (this.show = !this.show);
 	}
 
 	onBlur(key: string): void {
