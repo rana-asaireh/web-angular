@@ -175,7 +175,7 @@ export class JobActionsComponent implements OnInit {
 			.openCloseJobPostModal({ hiringManagers: this.jobPost?.basic_details?.hiring_managers })
 			.subscribe(formValue => {
 				this.performActionOnJob(
-					JOB_POST_ITEM_ACTIONS.CANCEL_JOB,
+					JOB_POST_ITEM_ACTIONS.CLOSE_JOB,
 					undefined,
 					formValue,
 					undefined,
