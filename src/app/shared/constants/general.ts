@@ -137,6 +137,7 @@ export const URL_REGEX = /(?:(?:https?|ftp|file):\/\/|www\.|ftp\.)(?:\([-A-Z0-9+
 export const WILD_REGEX = /.*/;
 export const DATE_REGEX = /^[a-zA-Z]{3}, [a-zA-Z]{3} \d{1,2}, \d{4}$/;
 export const NUMBERS_REGEX = /^[0-9]+$/;
+export const FIELD_INDEX_DECIMAL_FORMAT = '2.0';
 export const APPLICATION_PROCESS_LOGS_COMMENT_TYPE = {
 	UPLOADED_DOCUMENT: 'Uploaded document',
 	ACCEPT_OFFER: 'accept-offer',

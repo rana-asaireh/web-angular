@@ -22,7 +22,7 @@ import { combineLatest, Observable, Subscription } from 'rxjs';
 import { TalentAcquisitionService } from '../../../services/talent-acquisition.service';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { Evaluation } from '@shared/models/evaluation.model';
-import { CheckListItem, Stage, StageAction } from '@shared/models/stages.model';
+import { CheckListItem, Stage, StageAction, WeightedFormField } from '@shared/models/stages.model';
 import { PermissionsService } from '../../../services/permissions.service';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { ChecklistActionService } from './checklist-with-upload-action-form/checklist-action.service';
@@ -81,7 +81,6 @@ import { Router } from '@angular/router';
 import { DynamicInput, SelectedDates } from '@shared/models/dynamic-input.model';
 import { ExtraFieldsService } from '@v2/extra-fields-v2/services/extra-fields.service';
 import { EXTRA_FIELD_GROUP } from '@shared/constants/extra-fields';
-import { WeightedFormField } from '@shared/models/weighted-form-model';
 @Component({
 	selector: 'hyr-application-hiring-process',
 	templateUrl: './application-hiring-process.component.html',
@@ -1397,7 +1396,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 			.getWeightedActionFormItems({ applicationId, stageId })
 			.subscribe((data: WeightedFormField[]) => {
 				this.weightedActionFormData = data;
-				this.ref.detectChanges();
+				this.ref?.detectChanges();
 			});
 	}
 

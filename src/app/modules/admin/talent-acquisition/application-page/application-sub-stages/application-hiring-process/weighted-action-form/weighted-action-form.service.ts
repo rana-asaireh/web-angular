@@ -1,23 +1,39 @@
 import { Injectable } from '@angular/core';
-import { WeightedFormField } from '@shared/models/weighted-form-model';
+import { WeightedFormField, WeightedFormFieldValue } from '@shared/models/stages.model';
+import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class WeightedActionFormService {
-	constructor() {}
-
-	processWeightedActionFields(actionFieldsData: WeightedFormField[]): WeightedFormField[] {
-		if (!actionFieldsData?.length) {
-			return [];
-		}
-
-		return actionFieldsData.map(({ _id, value, translations, weight }) => ({
+	constructor(private getFieldTranslation: getFieldTranslationPipe) {}
+	processWeightedActionFields({
+		weightedFormActionFieldsData,
+	}: {
+		weightedFormActionFieldsData: WeightedFormField[];
+	}): WeightedFormField[] {
+		return weightedFormActionFieldsData.map(({ _id, value, weight, translations }) => ({
 			_id,
 			value,
-			fieldLabel: translations?.EN?.name,
+			fieldLabel: this.getFieldTranslation.transform({ translations }),
 			weight,
 			translations,
 		}));
+	}
+
+	calculateTotalScore({
+		weightedFormValues,
+		updatedValue,
+		updatedIndex,
+	}: {
+		weightedFormValues: WeightedFormFieldValue[];
+		updatedValue: number;
+		updatedIndex: number;
+	}): number {
+		return weightedFormValues.reduce((sum: number, field: WeightedFormFieldValue, index: number) => {
+			const weightValue = Number(String(field.weight).replace('%', '')) || 0;
+			const fieldValue = Number(updatedIndex === index ? updatedValue || 0 : field.value) || 0;
+			return sum + fieldValue * (weightValue / 100);
+		}, 0);
 	}
 }

@@ -1,5 +1,4 @@
 import { Component, Input, OnInit, OnChanges, SimpleChanges, ChangeDetectorRef } from '@angular/core';
-import { WeightedFormField, WeightedFormItemPayload } from '@shared/models/weighted-form-model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { WeightedActionFormService } from './weighted-action-form.service';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
@@ -8,6 +7,7 @@ import { TalentAcquisitionService } from '@modules/admin/talent-acquisition/serv
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { NUMBERS_REGEX, NUMBER_ROUND_2_DIGITS } from '@shared/constants/general';
+import { WeightedFormField, WeightedFormItemPayload } from '@shared/models/stages.model';
 
 @Component({
 	selector: 'hyr-weighted-action-form',
@@ -15,13 +15,14 @@ import { NUMBERS_REGEX, NUMBER_ROUND_2_DIGITS } from '@shared/constants/general'
 	styleUrls: ['./weighted-action-form.component.scss'],
 })
 export class WeightedActionFormComponent implements OnInit, OnChanges {
-	@Input() actionFieldsData: WeightedFormField[] = [];
+	@Input() weightedFormActionFieldsData: WeightedFormField[] = [];
 	@Input() currentStageId = '';
 	@Input() applicationId = '';
 	actionFormSchemas: WeightedFormField[] = [];
 	formGroup: FormGroup = new FormGroup({});
 	weightedFormArray: FormArray = new FormArray([]);
 	NUMBER_ROUND_2_DIGITS = NUMBER_ROUND_2_DIGITS;
+	weightedFormFieldsConfig: { inputData: DynamicInput; disabled: boolean }[] = [];
 
 	value: DynamicInput = {
 		key: 'value',
@@ -58,11 +59,14 @@ export class WeightedActionFormComponent implements OnInit, OnChanges {
 
 	ngOnInit(): void {
 		this.handleWeightedActionFieldsControl();
-		this.loadWeightedActionFields();
+		if (this.hasValidWeightedFormActionFieldsData()) {
+			this.loadWeightedActionFields();
+		}
+		this.weightedFormFieldsConfig = this.getWeightedFormConfigFields();
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
-		if (changes.actionFieldsData?.currentValue?.length) {
+		if (changes.weightedFormActionFieldsData?.currentValue && this.hasValidWeightedFormActionFieldsData()) {
 			this.totalScore = 0;
 			this.loadWeightedActionFields();
 		}
@@ -71,7 +75,7 @@ export class WeightedActionFormComponent implements OnInit, OnChanges {
 	handleWeightedActionFieldsControl(): void {
 		this.weightedFormArray = new FormArray([]);
 		this.formGroup.addControl('weightedForm', this.weightedFormArray);
-		this.ref.detectChanges();
+		this.ref?.detectChanges();
 	}
 
 	addWeightFormArray(weightItem: WeightedFormField): void {
@@ -90,12 +94,9 @@ export class WeightedActionFormComponent implements OnInit, OnChanges {
 	}
 
 	loadWeightedActionFields(): void {
-		if (!this.actionFieldsData || !this.actionFieldsData.length) {
-			this.actionFormSchemas = [];
-			return;
-		}
-
-		this.actionFormSchemas = this.weightedActionFormService.processWeightedActionFields(this.actionFieldsData);
+		this.actionFormSchemas = this.weightedActionFormService.processWeightedActionFields({
+			weightedFormActionFieldsData: this.weightedFormActionFieldsData,
+		});
 		this.weightedFormArray.clear();
 		this.actionFormSchemas.forEach(field => {
 			this.addWeightFormArray(field);
@@ -107,33 +108,48 @@ export class WeightedActionFormComponent implements OnInit, OnChanges {
 			this.weightedFormArray.markAllAsTouched();
 			return;
 		}
-		const values: WeightedFormItemPayload[] = [];
-		for (const field of this.weightedFormArray.value) {
-			values.push({ value: Number(field.value), _id: field._id });
-		}
+		const weightedFormItems = this.generateWeightedFormFieldsValues();
 		this.talentService
 			.updateWeightedActionFormItems({
 				applicationId: this.applicationId,
 				stageId: this.currentStageId,
-				weightedFormData: { weighted_form_fields: values },
+				weightedFormData: { weighted_form_fields: weightedFormItems },
 			})
 			.subscribe(res => {
 				if (res) {
-					this.toastService.show(
-						this.translateService.instant('settings.stages_builder.weighted_form_submitted_successfully'),
-						{ classname: 'bg-success text-light' },
-					);
+					this.toastService.showToastMessage({
+						message: this.translateService.instant(
+							'settings.stages_builder.weighted_form_submitted_successfully',
+						),
+						isWarning: false,
+					});
 				}
 			});
 	}
-	calculateWeightTotalScoreValue({ value, index }: { value: number | string; index: number }): void {
-		this.totalScore = this.weightedFormArray.value.reduce(
-			(sum: number, field: { value: string; weight: number }, i: number) => {
-				const weightValue = Number(String(field.weight).replace('%', '')) ?? 0;
-				const fieldValue = Number(index === i ? value ?? 0 : field.value) ?? 0;
-				return sum + fieldValue * (weightValue / 100);
-			},
-			0,
-		);
+	calculateWeightTotalScoreValue({ value, index }: { value: number; index: number }): void {
+		this.totalScore = this.weightedActionFormService.calculateTotalScore({
+			weightedFormValues: this.weightedFormArray.value,
+			updatedValue: value,
+			updatedIndex: index,
+		});
+	}
+
+	getWeightedFormConfigFields() {
+		return [
+			{ inputData: this.label, disabled: true },
+			{ inputData: this.value, disabled: false },
+			{ inputData: this.weight, disabled: true },
+		];
+	}
+
+	generateWeightedFormFieldsValues(): WeightedFormItemPayload[] {
+		return this.weightedFormArray.value.map((field: any) => ({
+			value: Number(field.value),
+			_id: field._id,
+		}));
+	}
+
+	hasValidWeightedFormActionFieldsData(): boolean {
+		return Array.isArray(this.weightedFormActionFieldsData) && this.weightedFormActionFieldsData.length > 0;
 	}
 }

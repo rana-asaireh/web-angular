@@ -16,8 +16,8 @@ import {
 	StageTemplate,
 	StageTemplateList,
 	UpdateStageRequest,
+	WeightedFormField,
 } from '@shared/models/stages.model';
-import { WeightedFormField } from '@shared/models/weighted-form-model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { isNotNullable } from '@shared/utilities/object';
 import { Observable } from 'rxjs';

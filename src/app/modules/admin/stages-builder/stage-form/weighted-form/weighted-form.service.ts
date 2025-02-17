@@ -4,8 +4,8 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { Counter } from '@shared/components/form-inputs/components/counter/counter';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { WeightedFormField } from '@shared/models/weighted-form-model';
 import { NUMBERS_REGEX } from '@shared/constants/general';
+import { WeightedFormField } from '@shared/models/stages.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -27,7 +27,7 @@ export class WeightedFormService {
 		});
 	}
 
-	initializeWeightField(): DynamicInput {
+	initializeWeightedField(): DynamicInput {
 		return {
 			key: 'weight',
 			label: 'settings.stages_builder.weight',
@@ -41,7 +41,7 @@ export class WeightedFormService {
 		};
 	}
 
-	initializeNameField({ key, label }: { key: string; label: string }): DynamicInput {
+	initializeWeightedNameField({ key, label }: { key: string; label: string }): DynamicInput {
 		return {
 			key,
 			label,
@@ -52,7 +52,7 @@ export class WeightedFormService {
 		};
 	}
 
-	initializeFormControls({
+	initializeWeightedFormControls({
 		formGroup,
 		numberOfWeightedFormFields,
 	}: {
@@ -95,45 +95,52 @@ export class WeightedFormService {
 		formGroup: FormGroup;
 		weightedFieldsData: WeightedFormField[];
 	}): { weight: DynamicInput; translations: { AR: DynamicInput; EN: DynamicInput } }[] {
-		let weightedFormFields = formGroup.get('weightedFormFields') as FormArray;
+		if (!weightedFieldsData?.length) {
+			return [];
+		}
+		this.updateFormGroupWithWeightedFields(formGroup, weightedFieldsData);
+		return this.generateWeightedFieldSchemas(weightedFieldsData);
+	}
 
+	updateFormGroupWithWeightedFields(formGroup: FormGroup, weightedFieldsData: WeightedFormField[]): void {
+		let weightedFormFields = formGroup.get('weightedFormFields') as FormArray;
 		if (!weightedFormFields) {
 			weightedFormFields = new FormArray([]);
-			formGroup.addControl('weightedFormFields', weightedFormFields);
+			formGroup.setControl('weightedFormFields', weightedFormFields);
 		} else {
 			weightedFormFields.clear();
 		}
-
-		const newSchemas: { weight: DynamicInput; translations: { AR: DynamicInput; EN: DynamicInput } }[] = [];
-
 		weightedFieldsData.forEach(field => {
-			const weightValue = field.weight ?? 0;
-			const nameEnValue = field.translations?.EN?.name ?? '';
-			const nameArValue = field.translations?.AR?.name ?? '';
-
-			const newFieldGroup = new FormGroup({
-				weight: new FormControl(weightValue),
-				nameInEnglish: new FormControl(nameEnValue),
-				nameInArabic: new FormControl(nameArValue),
-			});
-
-			weightedFormFields.push(newFieldGroup);
-			newSchemas.push({
-				weight: this.initializeWeightField(),
-				translations: {
-					EN: this.initializeNameField({
-						key: 'nameInEnglish',
-						label: 'settings.stages_builder.name_in_english',
-					}),
-					AR: this.initializeNameField({
-						key: 'nameInArabic',
-						label: 'settings.stages_builder.name_in_arabic',
-					}),
-				},
-			});
+			weightedFormFields.push(
+				new FormGroup({
+					weight: new FormControl(field.weight ?? 0),
+					nameInEnglish: new FormControl(field.translations?.EN?.name ?? ''),
+					nameInArabic: new FormControl(field.translations?.AR?.name ?? ''),
+				}),
+			);
 		});
-		const fieldCount = weightedFormFields.length;
-		formGroup.get('numberOfWeightedFormFields')?.patchValue(fieldCount);
-		return newSchemas;
+		formGroup.get('numberOfWeightedFormFields')?.patchValue(weightedFormFields.length);
+	}
+
+	generateWeightedFieldSchemas(
+		weightedFieldsData: WeightedFormField[],
+	): { weight: DynamicInput; translations: { AR: DynamicInput; EN: DynamicInput } }[] {
+		return weightedFieldsData.map(() => ({
+			weight: this.initializeWeightedField(),
+			translations: this.getWeightedFormFieldsTranslations(),
+		}));
+	}
+
+	getWeightedFormFieldsTranslations() {
+		return {
+			EN: this.initializeWeightedNameField({
+				key: 'nameInEnglish',
+				label: 'settings.stages_builder.name_in_english',
+			}),
+			AR: this.initializeWeightedNameField({
+				key: 'nameInArabic',
+				label: 'settings.stages_builder.name_in_arabic',
+			}),
+		};
 	}
 }

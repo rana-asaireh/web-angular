@@ -2,30 +2,17 @@
 	[withH100]="true"
 	[showHeader]="false"
 	class="pt-4 mt-auto sticky"
-	*ngIf="actionFieldsData.length"
+	*ngIf="weightedFormActionFieldsData.length"
 >
 	<ng-template #itemTemplate>
 		<div class="row">
 			<div class="col-12 mb-3" *ngFor="let weightForm of weightedFormArray.controls; index as i">
 				<div class="row">
-					<div class="col-md-4">
+					<div class="col-md-4" *ngFor="let field of weightedFormFieldsConfig">
 						<hyr-dynamic-input-painter
-							[disabled]="true"
+							[disabled]="field.disabled"
 							[formGroup]="$any(weightForm)"
-							[inputData]="label"
-						></hyr-dynamic-input-painter>
-					</div>
-					<div class="col-md-4">
-						<hyr-dynamic-input-painter
-							[formGroup]="$any(weightForm)"
-							[inputData]="value"
-						></hyr-dynamic-input-painter>
-					</div>
-					<div class="col-md-4">
-						<hyr-dynamic-input-painter
-							[disabled]="true"
-							[formGroup]="$any(weightForm)"
-							[inputData]="weight"
+							[inputData]="field.inputData"
 						></hyr-dynamic-input-painter>
 					</div>
 				</div>
@@ -38,7 +25,7 @@
 							>{{ totalScore | number: NUMBER_ROUND_2_DIGITS }}%</span
 						>
 					</span>
-					<hyr-button [label]="'others.save' | translate" (clicked)="saveWeightedFormItemData()"></hyr-button>
+					<hyr-button [label]="'others.save'" (clicked)="saveWeightedFormItemData()"></hyr-button>
 				</div>
 			</div>
 		</div>

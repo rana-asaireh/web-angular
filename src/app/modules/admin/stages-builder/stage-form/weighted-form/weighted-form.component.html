@@ -1,38 +1,32 @@
-<div>
-	<form [formGroup]="formGroup">
-		<div class="row flex-column">
-			<div class="d-flex flex-column col-12 col-xl-6 my-2">
-				<hyr-form-input
-					[input]="numberOfWeightedFormFields"
-					(decrement)="removeLastWeightedFormField()"
-					(increment)="addWeightedFormFields()"
-					[form]="formGroup"
-				></hyr-form-input>
+<form [formGroup]="formGroup">
+	<div class="row flex-column">
+		<div class="col-12 col-xl-6 my-2">
+			<hyr-form-input
+				[input]="numberOfWeightedFormFields"
+				(decrement)="removeLastWeightedFormField()"
+				(increment)="addWeightedFormFields()"
+				[form]="formGroup"
+			></hyr-form-input>
+		</div>
+
+		<div *ngFor="let fieldData of weightedFormFieldsData; let i = index" class="mb-3 p-3">
+			<div class="d-flex justify-content-between">
+				<p>
+					{{ 'settings.stages_builder.field' | translate }}
+					{{ fieldData.fieldIndex | number: FIELD_INDEX_DECIMAL_FORMAT }}
+				</p>
+				<hyr-button
+					type="btn-outline-danger"
+					icon="ri-delete-bin-fill"
+					(clicked)="removeWeightedFormItem(i)"
+				></hyr-button>
 			</div>
-
-			<div *ngFor="let fieldSet of weightedFormSchemas; let index = index" class="mb-3 p-3">
-				<div class="d-flex justify-content-between pb-2">
-					<span class="align-self-center text-capitalize"
-						>{{ 'settings.stages_builder.field' | translate }} {{ index + 1 | number: '2.0' }}</span
-					>
-				</div>
-
-				<div class="row">
-					<div
-						*ngFor="
-							let field of [
-								{ key: 'translations.EN', input: fieldSet.translations.EN },
-								{ key: 'translations.AR', input: fieldSet.translations.AR },
-								{ key: 'weight', input: fieldSet.weight }
-							]
-						"
-						class="col-md-4"
-					>
-						<hyr-dynamic-input-painter [formGroup]="levelGroup(index)" [inputData]="field.input">
-						</hyr-dynamic-input-painter>
-					</div>
+			<div class="row">
+				<div *ngFor="let inputField of fieldData.inputFields" class="col-md-4">
+					<hyr-dynamic-input-painter [formGroup]="fieldData.levelGroup" [inputData]="inputField.inputConfig">
+					</hyr-dynamic-input-painter>
 				</div>
 			</div>
 		</div>
-	</form>
-</div>
+	</div>
+</form>
