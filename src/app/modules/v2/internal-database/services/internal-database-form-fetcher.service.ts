@@ -26,8 +26,21 @@ export class InternalDatabaseFormFetcherService {
 				step.sections.forEach(section => {
 					section.fields
 						.filter(({ visible_to_internal_database_view = false }) => visible_to_internal_database_view)
-						.forEach(({ type = '', key = '', label = '' }) => {
-							if (type !== COMPOSITE) {
+						.forEach(({ type = '', key = '', label = '', children = [] }) => {
+							if (type === COMPOSITE) {
+								children
+									.filter(
+										({ visible_to_internal_database_view }) => visible_to_internal_database_view,
+									)
+									.forEach(field => {
+										this.internalDatabaseFieldsView.push({
+											type: field.type,
+											key: field.key,
+											label: field.label,
+											parentKey: key,
+										});
+									});
+							} else {
 								this.internalDatabaseFieldsView.push({ type, key, label });
 							}
 						});
