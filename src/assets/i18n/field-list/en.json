@@ -13,6 +13,7 @@
         "first_name_ar" :"Arabic First Name",
         "last_name_ar" :"Arabic Last Name",
         "father_name_ar" :"Arabic Father Name",
+        "grandfather_name_ar" :"Arabic Grandfather Name",
         "show_deleted": "Show deleted",
         "hide_deleted": "Hide deleted",
         "agency_applications" : "Applications",
