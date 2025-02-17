@@ -195,9 +195,15 @@
 		>
 		</hyr-button>
 		<ng-template #valueDefaultView>
-			<span>
-				{{ fieldValue }}
-			</span>
+			<hyr-phone-number
+				*ngIf="fieldProperties.type === INPUT_BUILDER_TYPES.PHONE; else defualtValue"
+				[value]="fieldValue"
+			></hyr-phone-number>
+			<ng-template #defualtValue>
+				<span>
+					{{ fieldValue }}
+				</span>
+			</ng-template>
 		</ng-template>
 	</ng-container>
 
