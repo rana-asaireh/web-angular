@@ -18,7 +18,7 @@ export class JobSeekersRegistrationSourcesByGenderComponent implements OnChanges
 
 	constructor(private candidateAnalyticsService: CandidateAnalyticsService) {}
 	totalGenderCounts?: number;
-	data?: GenderResponse;
+	genderDataResponse?: GenderResponse;
 	genderProperties = {
 		male: { icon: 'ri-men-fill', color: 'text-purple', background: 'bg-purple-100' },
 		female: { icon: 'ri-women-fill', color: 'text-danger', background: 'bg-danger-100' },
@@ -28,18 +28,26 @@ export class JobSeekersRegistrationSourcesByGenderComponent implements OnChanges
 	jobApplicationGenderGradientBar?: GradientBarComponentDataType;
 
 	ngOnChanges() {
-		this.data = this.jobseekerData?.job_seeker_analysis.gender;
+		this.genderDataResponse = this.jobseekerData?.job_seeker_analysis.gender;
 		this.totalGenderCounts = this.jobseekerData?.total_candidate;
-		if (this.jobseekerData) {
-			this.jobseekerGenderGradientBar = this.candidateAnalyticsService.formatGenderResponseForGradientBar({
-				totalDocCount: this.jobseekerData.total_candidate,
-				gender: this.jobseekerData.job_seeker_analysis.gender,
-			});
-		}
+		this.formatJobSeekerGenderResponse();
+		this.formatJobApplicationGenderResponse();
+	}
+
+	formatJobApplicationGenderResponse() {
 		if (this.jobApplicationData) {
 			this.jobApplicationGenderGradientBar = this.candidateAnalyticsService.formatGenderResponseForGradientBar({
 				totalDocCount: this.jobApplicationData?.total_applications,
 				gender: this.jobApplicationData?.gender,
+			});
+		}
+	}
+
+	formatJobSeekerGenderResponse() {
+		if (this.jobseekerData) {
+			this.jobseekerGenderGradientBar = this.candidateAnalyticsService.formatGenderResponseForGradientBar({
+				totalDocCount: this.jobseekerData.total_candidate,
+				gender: this.jobseekerData.job_seeker_analysis.gender,
 			});
 		}
 	}

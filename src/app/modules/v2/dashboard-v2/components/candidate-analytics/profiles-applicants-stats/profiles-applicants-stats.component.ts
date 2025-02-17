@@ -19,6 +19,7 @@ export class ProfilesApplicantsStatsComponent implements OnChanges {
 	applicantsBreakdownByJobApplicationsSchema?: { title: string; value: number }[];
 	totalNumberOfCandidates?: number;
 	NUMBER_ROUND_1_DIGITS = NUMBER_ROUND_1_DIGITS;
+
 	constructor(private candidateAnalyticsService: CandidateAnalyticsService) {}
 
 	ngOnChanges(): void {

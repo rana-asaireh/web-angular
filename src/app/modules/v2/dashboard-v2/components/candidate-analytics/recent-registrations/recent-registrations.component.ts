@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CandidateAnalyticsService } from '@v2/dashboard-v2/components/candidate-analytics/candidate-analytics.service';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
@@ -16,16 +16,20 @@ import { isNotNullable } from '@shared/utilities/object';
 	templateUrl: './recent-registrations.component.html',
 	styleUrls: ['./recent-registrations.component.scss'],
 })
-export class RecentRegistrationsComponent {
+export class RecentRegistrationsComponent implements OnInit {
 	currentLang = LANGUAGE.EN;
 	page = 1;
 	totalPages = 1;
 	users: Hit[] = [];
 	apiPaths = apiPaths;
+	formGroup = new FormGroup({});
+
 	constructor(
 		public candidateAnalyticsService: CandidateAnalyticsService,
 		private currentUserService: CurrentUserService,
-	) {
+	) {}
+
+	ngOnInit() {
 		this.getJobseekerRecentRegistrationResponse({ params: { page: String(this.page) } });
 		this.currentLang = this.currentUserService.getCurrentLanguage().toUpperCase();
 	}
@@ -38,20 +42,19 @@ export class RecentRegistrationsComponent {
 		keepOldResponse?: boolean;
 	}) {
 		this.candidateAnalyticsService.getJobseekerRecentRegistrations({ params }).subscribe(data => {
+			const dataHits = data?.hits?.hits;
 			if (keepOldResponse) {
-				this.users = [...this.users, ...data?.hits?.hits];
+				this.users = [...this.users, ...dataHits];
 			} else {
-				this.users = data?.hits?.hits;
+				this.users = dataHits;
 			}
 			if (this.page === 1 && data?.hits?.total?.value) {
 				this.totalPages = Math.ceil(data.hits.total.value / 20);
 			}
 		});
 	}
-
-	formGroup = new FormGroup({});
 	selectedCountry = '';
-	from: DynamicInput = {
+	filterStartDate: DynamicInput = {
 		type: INPUT_BUILDER_TYPES.DATE,
 		key: 'from',
 		label: 'dashboard.from',
@@ -64,7 +67,7 @@ export class RecentRegistrationsComponent {
 			max: generateDateObject(new Date()),
 		},
 	};
-	to: DynamicInput = {
+	filterEndDate: DynamicInput = {
 		type: INPUT_BUILDER_TYPES.DATE,
 		key: 'to',
 		label: 'dashboard.to',
@@ -137,7 +140,8 @@ export class RecentRegistrationsComponent {
 		additionalFunction?: Function;
 	}): void {
 		let value;
-		if ('id' in event) {
+		const isNonDateInput = 'id' in event;
+		if (isNonDateInput) {
 			value = event?.id;
 		} else {
 			value = event?.date;
@@ -158,14 +162,14 @@ export class RecentRegistrationsComponent {
 
 	updateToDateMaxDateValidation(value: NgbDate): void {
 		value.day = value.day + 1;
-		this.to.validations = { ...this.to.validations, min: value };
-		this.to = { ...this.to };
+		this.filterEndDate.validations = { ...this.filterEndDate.validations, min: value };
+		this.filterEndDate = { ...this.filterEndDate };
 	}
 
 	updateFromDateMaxDateValidation(value: NgbDate): void {
 		value.day = value.day - 1;
-		this.from.validations = { ...this.from.validations, max: value };
-		this.from = { ...this.from };
+		this.filterStartDate.validations = { ...this.filterStartDate.validations, max: value };
+		this.filterStartDate = { ...this.filterStartDate };
 	}
 
 	checkIfHasNextPage(): boolean {

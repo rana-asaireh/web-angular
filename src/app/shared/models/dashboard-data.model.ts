@@ -303,6 +303,8 @@ export interface JobSourcingItem {
 	backgroundColor: string;
 }
 
+type JobseekerByValueAnalysisItem = JobseekerByAnalysisItem & { value: ValueBucket };
+
 export interface CandidateAnalyticsJobseekerDataResponse {
 	total_candidate: number;
 	inactive_profile: number;
@@ -310,10 +312,10 @@ export interface CandidateAnalyticsJobseekerDataResponse {
 	incomplete_profile: number;
 	job_seeker_analysis: {
 		by_age_group: JobseekerByAnalysisItem[];
-		by_city: JobseekerByAnalysisItem & { value: ValueBucket }[];
-		by_country: JobseekerByAnalysisItem & { value: ValueBucket }[];
-		by_education: JobseekerByAnalysisItem & { value: ValueBucket }[];
-		by_nationality: JobseekerByAnalysisItem & { value: ValueBucket }[];
+		by_city: JobseekerByValueAnalysisItem[];
+		by_country: JobseekerByValueAnalysisItem[];
+		by_education: JobseekerByValueAnalysisItem[];
+		by_nationality: JobseekerByValueAnalysisItem[];
 		gender: GenderResponse;
 	};
 }
@@ -354,7 +356,7 @@ export interface JobseekerByAnalysisItem {
 
 export interface JobSeekerRegistrationAnalysisType {
 	name: string;
-	path: (JobseekerByAnalysisItem & { value: ValueBucket }[]) | JobseekerByAnalysisItem[];
+	path: JobseekerByValueAnalysisItem[] | JobseekerByAnalysisItem[];
 }
 
 export interface GradientBarComponentDataType {

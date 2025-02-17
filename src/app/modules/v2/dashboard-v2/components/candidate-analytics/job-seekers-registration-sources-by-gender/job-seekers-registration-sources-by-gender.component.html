@@ -9,12 +9,16 @@
 	</ng-template>
 	<ng-template #itemTemplate>
 		<div>
-			<hyr-gender-cards [genderData]="data" [total]="totalGenderCounts" [gendersProperties]="genderProperties">
+			<hyr-gender-cards
+				[genderData]="genderDataResponse"
+				[total]="totalGenderCounts"
+				[gendersProperties]="genderProperties"
+			>
 			</hyr-gender-cards>
 			<div class="d-flex flex-column row-gap-2 mt-4">
 				<hyr-gradient-bar
 					*ngIf="jobApplicationGenderGradientBar && jobseekerGenderGradientBar"
-					[data]="[jobseekerGenderGradientBar, jobApplicationGenderGradientBar]"
+					[gradientBarData]="[jobseekerGenderGradientBar, jobApplicationGenderGradientBar]"
 					[titles]="['dashboard.job_seekers', 'dashboard.applications']"
 				></hyr-gradient-bar>
 			</div>

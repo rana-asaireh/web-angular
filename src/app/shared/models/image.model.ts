@@ -1,1 +1,1 @@
-export type rounded = 'rounded';
+export type rounded = 'rounded' | 'rounded-circle';

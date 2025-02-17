@@ -1,26 +1,25 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { ChartDataset } from 'chart.js';
-import { ThemeService } from '../../../../../admin/settings/theme/theme.service';
+import { ThemeService } from '@settings/theme/theme.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { LANGUAGE } from '@shared/constants/website-settings';
+import { NUMBER_ROUND_1_DIGITS, NUMBER_ROUND_3_DIGITS } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-donut-chart',
 	templateUrl: './donut-chart.component.html',
 	styleUrls: ['./donut-chart.component.scss'],
 })
-export class DonutChartComponent {
+export class DonutChartComponent implements OnInit {
 	@Input() donutChartData: ChartDataset<'doughnut'>[] = [];
 	@Input() totalNumber?: number = 0;
 	@Input() labels: string[] = [];
-	primaryColor;
+	primaryColor = '';
 	currentLang = LANGUAGE.EN;
 	LANGUAGE = LANGUAGE;
-	constructor(private themeService: ThemeService, private currentUserService: CurrentUserService) {
-		const { primary_color } = this.themeService.getSystemColors();
-		this.primaryColor = primary_color;
-		this.currentLang = this.currentUserService.getCurrentLanguage();
-	}
+	NUMBER_ROUND_1_DIGITS = NUMBER_ROUND_1_DIGITS;
+	NUMBER_ROUND_3_DIGITS = NUMBER_ROUND_3_DIGITS;
+	constructor(private themeService: ThemeService, private currentUserService: CurrentUserService) {}
 	doughnutChartOptions = {
 		responsive: false,
 		spacing: 10,
@@ -32,10 +31,14 @@ export class DonutChartComponent {
 			},
 		},
 	};
-	getValuePercentage({ value }: { value: number }): number {
-		if (this.totalNumber) {
-			return Math.round((value / this.totalNumber) * 100);
-		}
-		return 0;
+
+	ngOnInit(): void {
+		this.getSystemColorsAndCurrentLanguage();
+	}
+
+	private getSystemColorsAndCurrentLanguage() {
+		const { primary_color } = this.themeService.getSystemColors();
+		this.primaryColor = primary_color;
+		this.currentLang = this.currentUserService.getCurrentLanguage();
 	}
 }

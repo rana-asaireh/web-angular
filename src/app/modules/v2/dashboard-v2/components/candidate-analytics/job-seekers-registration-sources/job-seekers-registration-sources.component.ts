@@ -14,14 +14,21 @@ export class JobSeekersRegistrationSourcesComponent implements OnChanges {
 	donutChartData?: ChartDataset<'doughnut'>[];
 	labels: string[] = [];
 	apiPaths = apiPaths;
+
 	constructor(private candidateAnalyticsService: CandidateAnalyticsService) {}
 
 	ngOnChanges() {
-		if (this.jobApplicationData?.job_seeker_registration_sources) {
+		this.generateChartData();
+	}
+
+	generateChartData() {
+		const jobApplicationDataRegistrationSources = this.jobApplicationData?.job_seeker_registration_sources;
+
+		if (jobApplicationDataRegistrationSources) {
 			this.donutChartData = this.candidateAnalyticsService.formatDonutChartData({
-				data: Object.values(this.jobApplicationData?.job_seeker_registration_sources),
+				data: Object.values(jobApplicationDataRegistrationSources),
 			});
-			this.labels = Object.keys(this.jobApplicationData?.job_seeker_registration_sources);
+			this.labels = Object.keys(jobApplicationDataRegistrationSources);
 		}
 	}
 }

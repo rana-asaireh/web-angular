@@ -1,11 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
 import { CandidateAnalyticsService } from '@v2/dashboard-v2/components/candidate-analytics/candidate-analytics.service';
 import { ChartData } from 'chart.js';
 import { CandidateAnalyticsJobSeekerAnalysis } from '@shared/models/dashboard-data.model';
-import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { apiPaths } from '@shared/api-paths';
 
 @Component({
@@ -13,16 +12,20 @@ import { apiPaths } from '@shared/api-paths';
 	templateUrl: './jobseeker-by-analytics.component.html',
 	styleUrls: ['./jobseeker-by-analytics.component.scss'],
 })
-export class JobseekerByAnalyticsComponent {
+export class JobseekerByAnalyticsComponent implements OnInit {
 	barchartData: ChartData = this.candidateAnalyticsService.getJobSeekerByAnalyticsBarChartData({
 		jobseekerAnalysisData: [],
 	});
 	apiPaths = apiPaths;
-	constructor(private candidateAnalyticsService: CandidateAnalyticsService) {
+	formGroup: FormGroup = new FormGroup({});
+
+	constructor(private candidateAnalyticsService: CandidateAnalyticsService) {}
+
+	ngOnInit() {
 		this.getJobSeekerAnalysisData({ updateDropdown: true });
 	}
 
-	private getJobSeekerAnalysisData({ year, updateDropdown = false }: { year?: string; updateDropdown?: boolean }) {
+	getJobSeekerAnalysisData({ year, updateDropdown = false }: { year?: string; updateDropdown?: boolean }) {
 		this.candidateAnalyticsService.getJobseekerAnalysis({ year }).subscribe(data => {
 			this.barchartData = this.candidateAnalyticsService.getJobSeekerByAnalyticsBarChartData({
 				jobseekerAnalysisData: data.job_seekers_analysis_per_month,
@@ -34,7 +37,7 @@ export class JobseekerByAnalyticsComponent {
 		});
 	}
 
-	private updateYearsDropdown(data: CandidateAnalyticsJobSeekerAnalysis) {
+	updateYearsDropdown(data: CandidateAnalyticsJobSeekerAnalysis) {
 		this.jobSeekerByYearInput.options = data.years_dropdown.map(
 			(dropdownItem): Option => {
 				return {
@@ -46,8 +49,6 @@ export class JobseekerByAnalyticsComponent {
 		this.jobSeekerByYearInput.answer = [`${data.job_seekers_analysis_per_month?.[0]?.year || ''}`];
 		this.jobSeekerByYearInput = { ...this.jobSeekerByYearInput };
 	}
-
-	formGroup: FormGroup = new FormGroup({});
 
 	jobSeekerByYearInput: DynamicInput = {
 		key: 'year',
@@ -65,7 +66,7 @@ export class JobseekerByAnalyticsComponent {
 		},
 	};
 
-	yearDropdownChanged({ event }: { event: { id: string; input: Dropdown } }) {
-		this.getJobSeekerAnalysisData({ year: event.id });
+	yearDropdownChanged({ year }: { year: string }) {
+		this.getJobSeekerAnalysisData({ year });
 	}
 }

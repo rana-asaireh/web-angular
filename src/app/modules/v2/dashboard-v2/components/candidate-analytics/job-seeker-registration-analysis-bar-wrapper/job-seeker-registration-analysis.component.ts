@@ -7,7 +7,7 @@ import {
 } from '@shared/models/dashboard-data.model';
 
 @Component({
-	selector: ' hyr-job-seeker-registration-analysis',
+	selector: 'hyr-job-seeker-registration-analysis',
 	templateUrl: './job-seeker-registration-analysis.component.html',
 	styleUrls: ['./job-seeker-registration-analysis.component.scss'],
 })

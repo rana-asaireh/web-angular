@@ -12,7 +12,7 @@
 		<div
 			class="position-absolute d-flex flex-column justify-content-center align-items-center w-100 h-100 top-0 row-gap-1"
 		>
-			<span class="font-weight-bold fs-30"> {{ totalNumber | number: '1.0-0' }} </span>
+			<span class="font-weight-bold fs-30"> {{ totalNumber | number: NUMBER_ROUND_1_DIGITS }} </span>
 			<span class="color-text fs-14">{{ 'dashboard.application' | translate }}</span>
 		</div>
 	</div>
@@ -36,9 +36,9 @@
 								class="d-flex text-left font-weight-bold"
 								[ngClass]="currentLang === LANGUAGE.AR ? 'flex-reverse' : ''"
 							>
-								<span class="fs-32">{{ value | number: '1.0-0' }}</span>
+								<span class="fs-32">{{ value | number: NUMBER_ROUND_1_DIGITS }}</span>
 								<span *ngIf="totalNumber" class="ml-1 fs-32"
-									>({{ (value / totalNumber) * 100 | number: '1.1-2' }}%)</span
+									>({{ (value / totalNumber) * 100 | number: NUMBER_ROUND_3_DIGITS }}%)</span
 								>
 							</span>
 							<span class="color-text fs-14">{{   'dashboard.'+labels?.[i] | translate }}</span>

@@ -1,12 +1,7 @@
-<img
-	*ngIf="user?._source?.profile_picture"
-	[src]="getProfileImage({ imageId: user?._source?.profile_picture })"
-	[alt]="user?._source?.full_name"
+<hyr-image
+	[url]="user?._source?.profile_picture"
+	[height]="50"
+	[width]="50"
+	rounded="rounded-circle"
 	class="profile-image rounded-circle"
-/>
-
-<div *ngIf="!user?._source?.profile_picture" class="d-flex">
-	<div class="d-flex align-items-center justify-content-center rounded-circle user-image profile-image">
-		<i class="ri-user-2-fill fs-24 text-primary"></i>
-	</div>
-</div>
+></hyr-image>

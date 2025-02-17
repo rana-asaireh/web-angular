@@ -16,16 +16,10 @@
 :host-context([dir='rtl']) {
 	.item {
 		&:first-child {
-			border-top-left-radius: 0;
-			border-bottom-left-radius: 0;
-			border-top-right-radius: $border-radius-md;
-			border-bottom-right-radius: $border-radius-md;
+			border-radius: 0 $border-radius-md $border-radius-md 0;
 		}
 		&:last-child {
-			border-top-right-radius: 0;
-			border-bottom-right-radius: 0;
-			border-top-left-radius: $border-radius-md;
-			border-bottom-left-radius: $border-radius-md;
+			border-radius: $border-radius-md 0 0 $border-radius-md;
 		}
 	}
 }

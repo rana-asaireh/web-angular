@@ -8,10 +8,10 @@ import { GradientBarComponentDataType } from '@shared/models/dashboard-data.mode
 })
 export class GradientBarComponent {
 	@Input() titles: string[] = [];
-	@Input() data!: GradientBarComponentDataType[];
+	@Input() gradientBarData!: GradientBarComponentDataType[];
 	@Input() providedTranslationLegendKey?: string;
 
-	getWidth({ width, docCount }: { width: number; docCount: number }): number {
-		return (width / docCount) * 100;
+	getWidth({ currentItemCount, docCount }: { currentItemCount: number; docCount: number }): number {
+		return (currentItemCount / docCount) * 100;
 	}
 }

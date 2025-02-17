@@ -29,6 +29,7 @@ export const NOW = 'now';
 export const SWITCH_TO_DELEGATED_USER_DELAY = 1500;
 export const LONG_DEBOUNCE_TIME = 800;
 export const NUMBER_ROUND_1_DIGITS = '1.0-0';
+export const NUMBER_ROUND_3_DIGITS = '1.1-2';
 
 export const REQUEST_STATUS = {
 	PENDING: 'pending',
