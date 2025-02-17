@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { JobApplicationData } from '@shared/models/dashboard-data.model';
 import { CandidateAnalyticsService } from '@v2/dashboard-v2/components/candidate-analytics/candidate-analytics.service';
 import { ChartDataset } from 'chart.js';
@@ -9,7 +9,7 @@ import { apiPaths } from '@shared/api-paths';
 	templateUrl: './job-seekers-registration-sources.component.html',
 	styleUrls: ['./job-seekers-registration-sources.component.scss'],
 })
-export class JobSeekersRegistrationSourcesComponent implements OnChanges {
+export class JobSeekersRegistrationSourcesComponent implements OnInit {
 	@Input() jobApplicationData?: JobApplicationData;
 	donutChartData?: ChartDataset<'doughnut'>[];
 	labels: string[] = [];
@@ -17,7 +17,7 @@ export class JobSeekersRegistrationSourcesComponent implements OnChanges {
 
 	constructor(private candidateAnalyticsService: CandidateAnalyticsService) {}
 
-	ngOnChanges() {
+	ngOnInit() {
 		this.generateChartData();
 	}
 

@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { CandidateAnalyticsService } from '../candidate-analytics.service';
 import {
 	CandidateAnalyticsJobApplicationDataResponse,
@@ -12,7 +12,7 @@ import { NUMBER_ROUND_1_DIGITS } from '@shared/constants/general';
 	templateUrl: './profiles-applicants-stats.component.html',
 	styleUrls: ['./profiles-applicants-stats.component.scss'],
 })
-export class ProfilesApplicantsStatsComponent implements OnChanges {
+export class ProfilesApplicantsStatsComponent implements OnInit {
 	@Input() jobseekerData?: CandidateAnalyticsJobseekerDataResponse;
 	@Input() jobApplicationData?: CandidateAnalyticsJobApplicationDataResponse;
 	profilesApplicantsStats: InfoWithIconCardData[] = [];
@@ -22,7 +22,7 @@ export class ProfilesApplicantsStatsComponent implements OnChanges {
 
 	constructor(private candidateAnalyticsService: CandidateAnalyticsService) {}
 
-	ngOnChanges(): void {
+	ngOnInit(): void {
 		this.getProfilesApplicantsStats();
 		this.getJobApplicationByJobSeekerData();
 	}

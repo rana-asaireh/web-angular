@@ -1,9 +1,9 @@
-import { Component, Input, OnChanges } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { CandidateAnalyticsService } from '@v2/dashboard-v2/components/candidate-analytics/candidate-analytics.service';
 import {
+	CandidateAnalyticsJobseekerDataResponse,
 	GradientBarComponentDataType,
 	JobApplicationData,
-	CandidateAnalyticsJobseekerDataResponse,
 } from '@shared/models/dashboard-data.model';
 import { GenderResponse } from '@shared/models/analytics-model';
 
@@ -12,7 +12,7 @@ import { GenderResponse } from '@shared/models/analytics-model';
 	templateUrl: './job-seekers-registration-sources-by-gender.component.html',
 	styleUrls: ['./job-seekers-registration-sources-by-gender.component.scss'],
 })
-export class JobSeekersRegistrationSourcesByGenderComponent implements OnChanges {
+export class JobSeekersRegistrationSourcesByGenderComponent implements OnInit {
 	@Input() jobseekerData?: CandidateAnalyticsJobseekerDataResponse;
 	@Input() jobApplicationData?: JobApplicationData;
 
@@ -27,7 +27,7 @@ export class JobSeekersRegistrationSourcesByGenderComponent implements OnChanges
 	jobseekerGenderGradientBar?: GradientBarComponentDataType;
 	jobApplicationGenderGradientBar?: GradientBarComponentDataType;
 
-	ngOnChanges() {
+	ngOnInit() {
 		this.genderDataResponse = this.jobseekerData?.job_seeker_analysis.gender;
 		this.totalGenderCounts = this.jobseekerData?.total_candidate;
 		this.formatJobSeekerGenderResponse();
