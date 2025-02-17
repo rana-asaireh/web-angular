@@ -27,7 +27,7 @@ import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisiti
 import { ToastService } from '@shared/services/toast/toast.service';
 import { EvaluationFormService } from '../../../evaluation-form.service';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import { scrollToInvalidField } from '@shared/utilities/scroll-to';
+import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 
 @Component({
 	selector: 'hyr-evaluation-form-layout-preview',
@@ -203,7 +203,7 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 			});
 		} else if (submit) {
 			this.form.markAllAsTouched();
-			scrollToInvalidField();
+			scrollToFirstInvalidControl();
 			if (this.form.valid) {
 				const modalReference = this.modalService.open(ModalComponent);
 				modalReference.componentInstance.header = this.translateService.instant(
