@@ -10,12 +10,15 @@ import { combineLatest } from 'rxjs';
 export class CandidateAnalyticsWrapperComponent implements OnInit {
 	jobseekerData?: CandidateAnalyticsJobseekerDataResponse;
 	jobApplicationData?: JobApplicationData;
-	isLoading = false;
+	isLoading = true;
 
 	constructor(private candidateAnalyticsService: CandidateAnalyticsService) {}
 
 	ngOnInit(): void {
-		this.isLoading = true;
+		this.getCandidateAnalyticsData();
+	}
+
+	getCandidateAnalyticsData() {
 		combineLatest([
 			this.candidateAnalyticsService.getJobseekerData(),
 			this.candidateAnalyticsService.getJobseekerApplicationData(),

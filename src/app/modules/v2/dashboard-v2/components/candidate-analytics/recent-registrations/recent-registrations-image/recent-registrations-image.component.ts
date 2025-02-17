@@ -8,4 +8,11 @@ import { Hit } from '@shared/models/elastic.model';
 })
 export class RecentRegistrationsImageComponent {
 	@Input() user?: Hit;
+	defaultIconConfig = {
+		value: 'ri-user-2-fill',
+		size: 'fs-20',
+		color: 'text-primary',
+		fontWeight: 'font-weight-bolder',
+		backgroundColor: 'bg-primary-100',
+	};
 }

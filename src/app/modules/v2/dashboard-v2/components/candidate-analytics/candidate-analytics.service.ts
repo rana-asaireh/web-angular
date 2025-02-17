@@ -14,11 +14,13 @@ import {
 } from '@shared/models/dashboard-data.model';
 import { GenderResponse } from '@shared/models/analytics-model';
 import { Observable } from 'rxjs';
-import { ChartDataset } from 'chart.js';
+import { ChartData, ChartDataset } from 'chart.js';
 import { ThemeService } from '../../../../admin/settings/theme/theme.service';
 import { isNotNullable } from '@shared/utilities/object';
 import { NgbDate } from '@ng-bootstrap/ng-bootstrap';
 import { yearMonthDay } from '@shared/utilities/dates';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
 
 @Injectable({ providedIn: 'root' })
 export class CandidateAnalyticsService {
@@ -147,7 +149,7 @@ export class CandidateAnalyticsService {
 		jobseekerAnalysisData,
 	}: {
 		jobseekerAnalysisData: CandidateAnalyticsJobSeekerAnalysisPerMonth[];
-	}): any {
+	}): ChartData {
 		const labels: string[] = [];
 		const data: number[] = [];
 		jobseekerAnalysisData.forEach(({ month, doc_count }) => {
@@ -217,5 +219,24 @@ export class CandidateAnalyticsService {
 				],
 			},
 		];
+	}
+
+	generateYearDropdown({ options, answer }: { options: Option[]; answer: string[] }): DynamicInput {
+		return {
+			key: 'year',
+			placeholder: 'dashboard.year',
+			label: '',
+			type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+			options: options ?? [],
+			validations: {
+				exists: false,
+			},
+			config: {
+				hideTopLabel: true,
+				isSearchable: false,
+				canClearAll: false,
+			},
+			answer,
+		};
 	}
 }

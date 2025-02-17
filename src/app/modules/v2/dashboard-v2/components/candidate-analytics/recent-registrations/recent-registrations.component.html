@@ -1,6 +1,6 @@
 <hyr-primary-card-wrapper [withPadding]="false" [withH100]="true">
 	<ng-template #headerTemplate>
-		<div class="d-flex flex-wrap justify-content-between align-items-center w-100 gap-1">
+		<div class="d-flex flex-column flex-xxxl-row justify-content-between align-items-xxxl-center w-100 gap-1">
 			<span class="font-weight-bold heading-color">
 				{{ 'dashboard.recent_registrations' | translate }}
 			</span>
@@ -21,7 +21,7 @@
 					(dateChanged)="
 						handleFilterChanged({
 							event: $event.event,
-							additionalFunction: updateToDateMaxDateValidation.bind(this)
+							additionalFunctionKey: 'updateToDateMaxDateValidation'
 						})
 					"
 				>
@@ -34,7 +34,7 @@
 					(dateChanged)="
 						handleFilterChanged({
 							event: $event.event,
-							additionalFunction: updateFromDateMaxDateValidation.bind(this)
+							additionalFunctionKey: 'updateFromDateMaxDateValidation'
 						})
 					"
 				>
@@ -50,7 +50,7 @@
 		</div>
 	</ng-template>
 	<ng-template #itemTemplate>
-		<div class="d-flex flex-wrap border-bottom py-3 px-2 gap-1 no-gutters flex-grow-all-children bg-white">
+		<div class="d-flex flex-wrap border-bottom p-3 gap-1 no-gutters flex-grow-all-children bg-white">
 			<hyr-dynamic-input-painter
 				class="col-12 col-sm-4"
 				[inputData]="nationality"
@@ -63,7 +63,7 @@
 				[inputData]="country"
 				[formGroup]="formGroup"
 				(dropDownChanged)="
-					handleFilterChanged({ event: $event.event, additionalFunction: assignSelectedCountry.bind(this) })
+					handleFilterChanged({ event: $event.event, additionalFunctionKey: 'assignSelectedCountry' })
 				"
 				size="md"
 			></hyr-dynamic-input-painter>
@@ -82,28 +82,32 @@
 			[hasNextPage]="checkIfHasNextPage()"
 		>
 			<ng-template #itemTemplate>
-				<div
-					class="d-flex flex-wrap row-gap-2 no-gutters pt-3 flex-grow-all-children recent-registrations-container mb-5"
-				>
-					<div class="d-flex col-12 col-md-6 col-xxxl-4 px-3 pb-3 border-bottom" *ngFor="let user of users">
-						<hyr-recent-registrations-image [user]="user"></hyr-recent-registrations-image>
-						<div class="d-flex flex-column ml-2">
-							<span class="heading-color font-weight-bold text-truncate full-name-container">{{
-								user?._source?.full_name
-							}}</span>
-							<span class="text-color">{{ user?._source?.job_title }}</span>
-							<span
-								class="text-color"
-								>{{ user?._source?.current_country_of_residence?.translations?.[currentLang]?.job_seeker }}</span
-							>
+				<div class="recent-registrations-container">
+					<div class="d-flex flex-wrap row-gap-2 no-gutters pt-3 flex-grow-all-children h-100 mb-5">
+						<div
+							class="col-12 col-md-6 col-xxxl-4 d-flex px-3 pb-3 border-bottom"
+							*ngFor="let user of users"
+						>
+							<hyr-recent-registrations-image [user]="user"></hyr-recent-registrations-image>
+							<div class="d-flex flex-column ml-2">
+								<span class="heading-color font-weight-bold text-truncate full-name-container fs-14">{{
+									user?._source?.full_name
+								}}</span>
+								<span class="text-color">{{ user?._source?.job_title }}</span>
+								<span
+									class="text-color"
+									>{{ user?._source?.current_country_of_residence?.translations?.[currentLang]?.job_seeker }}</span
+								>
+							</div>
 						</div>
+						<hyr-no-results-found
+							*ngIf="!users.length"
+							[noResultsFound]="!users?.length"
+							[withH100]="true"
+							[withMinVH100]="false"
+							class="w-100"
+						></hyr-no-results-found>
 					</div>
-					<hyr-no-results-found
-						*ngIf="!users.length"
-						[noResultsFound]="!users?.length"
-						[withH100]="true"
-						class="w-100"
-					></hyr-no-results-found>
 				</div>
 			</ng-template>
 		</hyr-scrollable-container-wrapper>

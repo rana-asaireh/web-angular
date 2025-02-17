@@ -10,7 +10,7 @@
 						[style]="{
 							width: getWidth({ currentItemCount: data.doc_count, docCount: chartData.doc_count }) + '%'
 						}"
-						[ngClass]="'bg-primary-' + (index + 1) * 10"
+						[ngClass]="getBackgroundColor({index})"
 					>
 						<span>{{ data.doc_count }}</span>
 					</div>
@@ -23,7 +23,7 @@
 			class="d-flex align-items-center gap-1 px-1"
 			*ngFor="let data of gradientBarData?.[0]?.active_jobs_ageing?.buckets; let index = index"
 		>
-			<div class="gradient-box" [ngClass]="'bg-primary-' + (index + 1) * 10"></div>
+			<div class="gradient-box" [ngClass]="getBackgroundColor({index})"></div>
 			<span class="text-capitalize">
 				{{
 					providedTranslationLegendKey

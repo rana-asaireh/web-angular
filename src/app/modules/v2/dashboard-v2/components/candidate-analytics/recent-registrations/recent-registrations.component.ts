@@ -123,13 +123,20 @@ export class RecentRegistrationsComponent implements OnInit {
 		dropdown_values_key: DROPDOWN_VALUES.CITIES,
 		dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
 	};
+
+	additionalFunctionsMapper = {
+		updateToDateMaxDateValidation: (value: NgbDate) => this.updateToDateMaxDateValidation(value),
+		updateFromDateMaxDateValidation: (value: NgbDate) => this.updateFromDateMaxDateValidation(value),
+		assignSelectedCountry: (value: string) => this.assignSelectedCountry(value),
+	};
+
 	assignSelectedCountry(value: string): void {
 		this.selectedCountry = value;
 	}
 
 	handleFilterChanged({
 		event,
-		additionalFunction,
+		additionalFunctionKey,
 	}: {
 		event:
 			| {
@@ -137,7 +144,7 @@ export class RecentRegistrationsComponent implements OnInit {
 					input: DynamicInput;
 			  }
 			| { date: NgbDate; input: DynamicInput };
-		additionalFunction?: Function;
+		additionalFunctionKey?: string;
 	}): void {
 		let value;
 		const isNonDateInput = 'id' in event;
@@ -148,8 +155,8 @@ export class RecentRegistrationsComponent implements OnInit {
 		}
 		const params = { ...this.formGroup.getRawValue(), [event?.input?.key]: value };
 		this.getJobseekerRecentRegistrationResponse({ params });
-		if (additionalFunction) {
-			additionalFunction(value);
+		if (additionalFunctionKey) {
+			this.additionalFunctionsMapper?.[additionalFunctionKey]?.(value);
 		}
 	}
 

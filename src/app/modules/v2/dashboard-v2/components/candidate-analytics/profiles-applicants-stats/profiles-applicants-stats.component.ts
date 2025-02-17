@@ -8,7 +8,7 @@ import {
 import { NUMBER_ROUND_1_DIGITS } from '@shared/constants/general';
 
 @Component({
-	selector: 'hyr-profiles-applicants-stats',
+	selector: ' hyr-profiles-applicants-stats',
 	templateUrl: './profiles-applicants-stats.component.html',
 	styleUrls: ['./profiles-applicants-stats.component.scss'],
 })
