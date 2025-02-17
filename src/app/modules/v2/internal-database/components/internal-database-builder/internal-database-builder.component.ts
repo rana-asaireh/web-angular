@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormArray, FormControl, FormGroup } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { InternalDatabaseService } from '@modules/admin/internal-database/service/internal-database.service';
+import { REDIRECT_AFTER_TIME } from '@shared/constants/general';
 import { CareerFairEvent } from '@shared/models/career-fair-event.model';
 import { RegistrationForm, RegistrationFormStep } from '@shared/models/registration-form.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
@@ -82,10 +83,19 @@ export class InternalDatabaseBuilderComponent implements OnInit {
 				() => {
 					this.toastService.showToastMessage({ message: 'internal_database.employee_updated_successfully' });
 					this.isSubmitDisabled = false;
+					this.navigatedToCandidateSearch();
 				},
 				() => {
 					this.isSubmitDisabled = false;
 				},
 			);
+	}
+
+	navigatedToCandidateSearch(): void {
+		setTimeout(() => {
+			this.router.navigate(['admin/talent-acquisition/candidate-search'], {
+				queryParams: this.route.snapshot.queryParams,
+			});
+		}, REDIRECT_AFTER_TIME);
 	}
 }

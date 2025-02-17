@@ -34,7 +34,7 @@
 				<div class="d-flex justify-content-between flex-wrap pt-4">
 					<div class="col-12 col-xl-3">
 						<hyr-registration-form-steps-generator
-							*ngIf="!registrationFormData?.career_fair"
+							*ngIf="!registrationFormData?.career_fair && !registrationFormData?.is_internal"
 							[numberOfSteps]="formSteps.length"
 							[activeStepNumber]="activeStepNumber"
 							[isClickable]="true"

@@ -12,7 +12,7 @@
 		<div class="mt-5" *ngFor="let section of step?.sections; let sectionIndex = index">
 			<hyr-primary-card-wrapper>
 				<ng-template #headerTemplate>
-					<h6>{{ step?.title || '' | translate }}</h6>
+					<h6>{{ 'fields_list.' + section?.title | translate }}</h6>
 				</ng-template>
 
 				<ng-template #itemTemplate>
@@ -26,13 +26,14 @@
 						[registrationFormStep]="step"
 						[sectionsFormArray]="sectionsFormArray"
 						[websiteSettings]="websiteSettings"
+						[assignDefaultValuesFromTechnicalSettings]="false"
 					></hyr-registration-form-section-form>
 				</ng-template>
 			</hyr-primary-card-wrapper>
 		</div>
 	</div>
 </ng-container>
-<div *ngIf="isEditMode" class="mt-3">
+<div *ngIf="isEditMode" class="d-flex justify-content-end mt-3">
 	<hyr-button
 		(clicked)="updateInternalDatabaseFields()"
 		[disabled]="isSubmitDisabled"

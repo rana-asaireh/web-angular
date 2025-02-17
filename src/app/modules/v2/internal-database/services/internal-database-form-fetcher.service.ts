@@ -14,8 +14,8 @@ export class InternalDatabaseFormFetcherService {
 		private websiteSettingService: WebsiteSettingsService,
 		private registrationFormService: RegistrationFormService,
 	) {
-		const { internal_database } = this.websiteSettingService.getWebsiteSettings();
-		if (internal_database) {
+		const { internal_database, internal_database_form_v2 } = this.websiteSettingService.getWebsiteSettings();
+		if (internal_database && internal_database_form_v2) {
 			this.fetchAndPrepareInternalDatabaseFormView();
 		}
 	}
@@ -25,7 +25,7 @@ export class InternalDatabaseFormFetcherService {
 			registrationForm.steps.forEach(step => {
 				step.sections.forEach(section => {
 					section.fields
-						.filter(({ visible_to_internal_database_view }) => !visible_to_internal_database_view)
+						.filter(({ visible_to_internal_database_view = false }) => visible_to_internal_database_view)
 						.forEach(({ type = '', key = '', label = '' }) => {
 							if (type !== COMPOSITE) {
 								this.internalDatabaseFieldsView.push({ type, key, label });

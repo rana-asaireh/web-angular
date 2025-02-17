@@ -110,10 +110,13 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 	isAllowedCheck: { [key in string]: Function } = {};
 	language = '';
 	LANGUAGE = LANGUAGE;
+	internalDatabasePath = '';
 	ngOnInit(): void {
 		this.language = this.currentUserService.getCurrentLanguage();
 		this.generateIsAllowedCheck();
+		this.getInternalDatabasePath();
 	}
+
 	// to take the changes when some inputs change like in the profile mainly when add to blacklist or remove
 	ngOnChanges(changes: SimpleChanges): void {
 		if (!this.isFirstLoad) {
@@ -181,6 +184,12 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 			}
 		});
 		this.isFirstLoad = false;
+	}
+
+	getInternalDatabasePath(): void {
+		this.internalDatabasePath = `admin/internal-database${
+			this.websiteSettings?.internal_database_form_v2 ? '' : '-v1'
+		}`;
 	}
 
 	generateActionsList(): void {
@@ -353,7 +362,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 				label: 'talent_acquisition.view_internal_database_fields',
 				type: 'custom',
 				action: () => {
-					this.router.navigate([`admin/internal-database/view/${this.applicantData.jobseeker._id}`]);
+					this.router.navigate([`${this.internalDatabasePath}/view/${this.applicantData.jobseeker._id}`]);
 				},
 				isAllowed: this.isAllowedCheck[APPLICANT_ACTIONS_KEYS.VIEW_INTERNAL_DATABASE_FIELDS](),
 			},
@@ -363,7 +372,9 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 				label: 'talent_acquisition.edit_internal_database_fields',
 				type: 'custom',
 				action: () => {
-					this.router.navigate([`admin/internal-database/edit/${this.applicantData.jobseeker._id}`]);
+					this.router.navigate([`${this.internalDatabasePath}/edit/${this.applicantData.jobseeker._id}`], {
+						queryParams: this.route.snapshot.queryParams,
+					});
 				},
 				isAllowed: this.isAllowedCheck[APPLICANT_ACTIONS_KEYS.EDIT_INTERNAL_DATABASE_FIELDS](),
 			},

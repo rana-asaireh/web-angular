@@ -19,6 +19,7 @@ import { Tag } from '@shared/models/tag.model';
 import { FormGroup } from '@angular/forms';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { InternalDatabaseFormFetcherService } from '@modules/v2/internal-database/services/internal-database-form-fetcher.service';
 
 @Component({
 	selector: 'hyr-candidate-card',
@@ -83,6 +84,7 @@ export class CandidateCardComponent implements OnInit, OnChanges {
 		private filtersV2Service: FiltersV2Service,
 		private toastService: ToastService,
 		private tagsService: TagsService,
+		public internalDatabaseFormFetcherService: InternalDatabaseFormFetcherService,
 	) {}
 
 	ngOnInit(): void {

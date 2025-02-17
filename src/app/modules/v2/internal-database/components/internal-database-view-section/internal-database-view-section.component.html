@@ -1,25 +1,26 @@
 <div class="row" [ngClass]="[isProfile ? ' row-gap-1' : 'row-gap-3']">
 	<ng-container *ngFor="let internalDatabaseField of internalDatabaseService?.internalDatabaseFieldsView">
-		<div
-			*ngIf="internalDatabaseFieldsValue?.[internalDatabaseField.key]"
-			class="d-flex flex-column flex-wrap text-left fs-16"
-			[ngClass]="[isProfile ? 'col-12' : 'col-6']"
-		>
+		<div class="d-flex flex-column flex-wrap text-left fs-16" [ngClass]="[isProfile ? 'col-12' : 'col-6']">
 			<div class="d-flex flex-column row-gap-1">
 				<div [ngClass]="[isProfile ? 'text-headings' : 'text-color']" class="font-weight-bold">
 					{{ 'fields_list.' + internalDatabaseField.label | translate }}
 				</div>
 
 				<ng-container
+					*ngIf="internalDatabaseFieldsValue?.[internalDatabaseField.key]"
 					[ngTemplateOutlet]="internalDatabaseFieldValue"
 					[ngTemplateOutletContext]="{$implicit:{
     internalDatabaseField
 }}"
 				></ng-container>
+				<span class="text-color" *ngIf="!internalDatabaseFieldsValue?.[internalDatabaseField.key]">{{
+					'others.not_found' | translate
+				}}</span>
 			</div>
 		</div>
 	</ng-container>
 </div>
+
 <ng-template #internalDatabaseFieldValue let-value>
 	<ng-container [ngSwitch]="value.internalDatabaseField.type">
 		<hyr-date

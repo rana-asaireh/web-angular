@@ -1631,7 +1631,7 @@
         "answer_choice": "Answer Choice",
         "with_comment": "With Comment",
         "please_clarify_your_answer": "Please clarify your Answer",
-        "reg_form_builder": "Registration Form Builder",
+        "form_builder": "Form Builder",
         "fields_builder": "Fields Builder",
         "reg_form_builder_list": "Registration Form Builder List",
         "add_new": "Add New",

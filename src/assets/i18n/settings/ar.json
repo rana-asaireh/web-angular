@@ -1593,7 +1593,7 @@
         },
         "form_builder": {
             "visibility" : "الرؤية",
-            "visible_to_internal_database_view" : "Visible for Internal Database View",
+            "visible_to_internal_database_view" : "مرئي لقاعدة البيانات الداخلية",
             "label_ar": "التسمية باللغة العربية",
             "label_en": "التسمية باللغة الإنجليزية",
             "career_fair": "معرض الوظائف",
@@ -1643,7 +1643,7 @@
             "composite": " مركب",
             "configs": "الاعدادات",
             "dynamic_document": "مستند ديناميكي",
-            "reg_form_builder": "منشئ نماذج التسجيل",
+            "form_builder": "منشئ النماذج",
             "fields_builder": "منشئ حقول",
             "reg_form_builder_list": "قائمة منشئ نماذج التسجيل",
             "add_new": "أضف جديد",

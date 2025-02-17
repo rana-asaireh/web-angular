@@ -170,6 +170,7 @@ export interface WebsiteSettings {
 	enable_offer_expiration_date: boolean;
 	google_api_key: string;
 	google_api_link: string;
+	internal_database_form_v2: boolean;
 }
 
 export type WebsiteSettingsTranslationsFields = {
