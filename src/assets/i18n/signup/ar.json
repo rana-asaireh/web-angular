@@ -31,5 +31,8 @@
      "employer_signup_thanks_v1":"شكرا لإنشاء حساب صاحب العمل الخاص بك",
     "employer_signup_validated":"سيتم التحقق من صحة حسابك في غضون 24 ساعة",
     "happy_recruiting":"استمتع بالتوظيف",
-    "go_to_landing_page_v1":"انتقل إلى الصفحة المقصودة"}
+    "go_to_landing_page_v1":"انتقل إلى الصفحة المقصودة",
+    "Admin": "أدمن",
+    "Jobseeker": "باحث عن عمل"
+    }
 }

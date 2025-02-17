@@ -64,6 +64,8 @@
         "uae_pass_login_hint": "(تسجيل الدخول بحساب {{companyName}})",
         "link_with_uae_pass": "ربط الحساب أعلاه بالهوية الرقمية",
         "continue_with_saml sso": "الإستمرار عن طريق الSSO",
-        "register": "التسجيل"
+        "register": "التسجيل",
+        "sso_signup_type_msg": "ﻻ تمتلك حساب، يرجى اختيار نوع الحساب الذي تود الدخول به" ,
+        "sso_not_logged_in": "يجب تسجيل الدخول أولا"
     }
 }

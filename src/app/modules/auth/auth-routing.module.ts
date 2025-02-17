@@ -17,6 +17,7 @@ import { AdminLoginGuard } from './guards/admin-login-guard.guard';
 import { UserConsentConfirmationComponent } from './components/user-consent-confirmation/user-consent-confirmation.component';
 import { ConsentConfirmationGuard } from './guards/consent-confirmation.gurad';
 import { CanDeactivateGuard } from '@shared/guards/can-deactivate-guard.guard';
+import { SsoSignupTypeComponent } from './sso-signup-type/sso-signup-type.component';
 
 const routes: Routes = [
 	{ path: '', component: LoginComponent },
@@ -26,6 +27,7 @@ const routes: Routes = [
 		canActivate: [ConsentConfirmationGuard],
 	},
 	{ path: 'sso', component: LoginComponent },
+	{ path: 'sso/signup', component: SsoSignupTypeComponent },
 	{ path: 'uae-pass', component: LoginComponent },
 	{ path: 'admin', component: AdminLoginComponent, canActivate: [AdminLoginGuard] },
 	{ path: 'admin/sso', component: AdminLoginComponent, canActivate: [AdminLoginGuard] },

@@ -1,14 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { TranslateService } from '@ngx-translate/core';
-import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
-import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
-import { InputBase } from '@shared/components/form-inputs/input-base';
-import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { ServiceProvider } from '@shared/models/service-provider.model';
 import { ServiceProviderService } from '@shared/services/service-provider/service-provider.service';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
 
 @Component({
 	selector: 'hyr-login-providers',
@@ -18,22 +14,12 @@ import { TextArea } from '@shared/components/form-inputs/components/textarea/tex
 export class LoginProvidersComponent implements OnInit {
 	loginProviders: ServiceProvider[] = [];
 	formGroup: FormGroup = new FormGroup({});
-	enabledInput = new Checkbox({
-		key: 'enabled',
-		label: '',
-		config: {
-			hideTopLabel: true,
-			isSwitch: true,
-		},
-	});
-
 	// This map will contain the inputs for each login provider
 	// key as provider name, value as array of inputs
-	loginProviderInputs: { [param: string]: { [param: string]: InputBase } } = {};
+	loginProviderInputs: { [param: string]: { [param: string]: DynamicInput } } = {};
 
 	constructor(
 		private serviceProviderService: ServiceProviderService,
-		private inputGeneratorService: InputsGeneratorService,
 		private toastService: ToastService,
 		private translateService: TranslateService,
 	) {}
@@ -47,36 +33,13 @@ export class LoginProvidersComponent implements OnInit {
 
 	initializeForm(): void {
 		this.loginProviders.forEach(loginProvider => {
-			const inputs: { [param: string]: InputBase } = {};
 			const providerGroup = new FormGroup({});
-			inputs.enabled = this.enabledInput;
-			providerGroup.addControl('enabled', this.inputGeneratorService.generateFormControl(this.enabledInput));
-			providerGroup.get('enabled')?.patchValue(!!loginProvider.enabled);
 			const requiredFieldsGroup = new FormGroup({});
-			Object.keys(loginProvider.required_fields).forEach(field => {
-				let input;
-				if (field === 'private_key') {
-					input = new TextArea({
-						key: field,
-						label: `technical_settings.login_providers.${field}`,
-					});
-				} else {
-					input = new TextBox({
-						key: field,
-						label: `technical_settings.login_providers.${field}`,
-						value: loginProvider.required_fields[field],
-						type: field === 'password' ? 'password' : 'text',
-						validation: {
-							required: true,
-						},
-					});
-				}
-				requiredFieldsGroup.addControl(input.key, this.inputGeneratorService.generateFormControl(input));
-				inputs[field] = input;
-			});
 			providerGroup.addControl('required_fields', requiredFieldsGroup);
 			this.formGroup.addControl(loginProvider.name, providerGroup);
-			this.loginProviderInputs[loginProvider.name] = inputs;
+			this.loginProviderInputs[loginProvider.name] = this.serviceProviderService.generateLoginProviderInputs({
+				loginProvider,
+			});
 			if (!loginProvider.enabled) {
 				this.onEnabledChange(loginProvider, false);
 			}

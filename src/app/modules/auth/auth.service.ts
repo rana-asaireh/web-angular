@@ -386,41 +386,72 @@ export class AuthService {
 		return this.http.get<User>(`${apiPaths.auth.facebookStatus}?access_token=${accessToken}`);
 	}
 
+	getSsoAccessToken(): string {
+		return this.oAuthService?.getAccessToken();
+	}
+
 	/**
 	 * Retrieves the token and sends it to backend to process SSO login token
 	 *
 	 * @returns Logged in user
 	 */
-	ssoLogin(): Observable<UserData> {
+	ssoLogin({ ssoProvider }: { ssoProvider: ActiveService }): Observable<UserData> {
 		return new Observable(subscriber => {
 			this.oAuthService
 				.tryLogin()
 				.then(() => {
-					const accessToken = this.oAuthService.getAccessToken();
+					const accessToken = this.getSsoAccessToken();
 					if (!accessToken) {
 						subscriber.next();
 						return;
 					}
-					this.http
-						.post<UserData>(apiPaths.auth.ssoLogin, { access_token: accessToken }, this.httpOptions)
-						.pipe(
-							map((userData: UserData) => {
-								userData = this.prepareUserData(userData);
-								this.currentUser.setUserData(userData, true);
-								this.currentUser.pushLoginEventToDataLayer();
 
-								return userData;
-							}),
-						)
-						.subscribe(
-							(userData: UserData) => subscriber.next(userData),
-							error => subscriber.error(error),
-						);
+					if (ssoProvider.required_fields?.allowed_user_types?.length === 1) {
+						this.submitSsoLoginRequest({ accessToken }).subscribe(subscriber.next, subscriber.error);
+					} else {
+						this.ssoCheck({ accessToken }).subscribe((userExists: Boolean) => {
+							if (userExists) {
+								this.submitSsoLoginRequest({ accessToken }).subscribe(
+									subscriber.next,
+									subscriber.error,
+								);
+							} else {
+								this.router.navigate(['/auth/sso/signup']);
+							}
+						});
+					}
 				})
 				.catch(err => {
 					subscriber.error(err);
 				});
 		});
+	}
+
+	submitSsoLoginRequest({ accessToken, userType }: { accessToken: string; userType?: string }): Observable<UserData> {
+		return this.http
+			.post<UserData>(
+				apiPaths.auth.ssoLogin,
+				{ access_token: accessToken, user_type: userType },
+				this.httpOptions,
+			)
+			.pipe(
+				map((userData: UserData) => {
+					userData = this.prepareUserData(userData);
+					this.currentUser.setUserData(userData, true);
+					this.currentUser.pushLoginEventToDataLayer();
+
+					return userData;
+				}),
+			);
+	}
+
+	/**
+	 * Checks if the current user exists in the database
+	 *
+	 * @returns Boolean
+	 */
+	ssoCheck({ accessToken }: { accessToken: string }): Observable<Boolean> {
+		return this.http.post<Boolean>(apiPaths.auth.ssoCheck, { access_token: accessToken });
 	}
 
 	/**

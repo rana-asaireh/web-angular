@@ -210,7 +210,7 @@ export class LoginComponent implements OnInit, OnDestroy {
 			if (this.activatedRoute.routeConfig?.path === 'sso') {
 				this.isLoading = true;
 				this.errorMsg = '';
-				this.authService.ssoLogin().subscribe(
+				this.authService.ssoLogin({ ssoProvider }).subscribe(
 					(userData: UserData) => {
 						if (userData) {
 							this.isLoading = false;
