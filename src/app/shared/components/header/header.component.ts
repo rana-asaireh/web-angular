@@ -19,6 +19,7 @@ import { MaintenanceBannerService } from '@modules/v2/alerts/services/maintenanc
 })
 export class HeaderComponent implements OnInit {
 	@Input() isFlat = false;
+	@Input() showMaintenanceBanner = true;
 	isAuthenticated = false;
 	isNotificationPanelShown = false;
 	isHelpPanelShown = false;
