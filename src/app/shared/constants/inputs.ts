@@ -14,7 +14,6 @@ export const CONTROLLER_TYPES = {
 	COLOR_PICKER: 'color-picker',
 };
 
-export const INVALID_FEEDBACK = 'invalid-feedback';
 export const WILD_SLIDER = 'wild_slider';
 export const COLOR_PICKER = 'color_picker';
 

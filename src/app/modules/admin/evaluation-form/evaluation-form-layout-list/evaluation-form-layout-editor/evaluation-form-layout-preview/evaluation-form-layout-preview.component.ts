@@ -23,11 +23,11 @@ import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { DatePipe } from '@angular/common';
 import { JobSeeker } from '@shared/models/applicant';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
+import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { EvaluationFormService } from '../../../evaluation-form.service';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 
 @Component({
 	selector: 'hyr-evaluation-form-layout-preview',

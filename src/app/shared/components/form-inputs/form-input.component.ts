@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { InputBase } from './input-base';
 import { AbstractControl, FormGroup } from '@angular/forms';
-import { CONTROLLER_TYPES, INVALID_FEEDBACK } from '@shared/constants/inputs';
+import { CONTROLLER_TYPES } from '@shared/constants/inputs';
 import { formInputSize } from '@shared/models/form-input.model';
 import { isNotNullable } from '@shared/utilities/object';
 
@@ -50,7 +50,6 @@ export class FormInputComponent {
 	@Input() fGroupName = '';
 	@Input() size: formInputSize = 'lg';
 	CONTROLLER_TYPES = CONTROLLER_TYPES;
-	INVALID_FEEDBACK = INVALID_FEEDBACK;
 	document = document;
 	// for tags dropdown menu
 	@Input() tagsList: any[] = [];
