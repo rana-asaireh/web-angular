@@ -205,92 +205,69 @@ export class DynamicDocumentService {
 
 						const variablesToReplace = [
 							{ name: '${Job_Title}', value: job_post_title || '' },
-							{ name: '${Applicant_Name}', value: full_name },
-							{ name: '${Date}', value: yearMonthDay(generateDateObject(new Date())) },
-							{
-								name: '${Candidate_Nationality}',
-								value: nationality?.job_seeker,
-							},
+							{ name: '${Applicant_Name}', value: full_name || '' },
+							{ name: '${Date}', value: yearMonthDay(generateDateObject(new Date())) || '' },
+							{ name: '${Candidate_Nationality}', value: nationality?.job_seeker || '' },
 							{ name: '${Candidate_ID_Number}', value: national_id || '' },
-							{
-								name: '${Candidate_Visa_Status}',
-								value: (visa_status as Item)?.job_seeker || '',
-							},
+							{ name: '${Candidate_Visa_Status}', value: (visa_status as Item)?.job_seeker || '' },
 							{
 								name: '${Candidate_Address}',
-								value: `${current_city_of_residence?.job_seeker}, ${current_country_of_residence?.job_seeker}`,
+								value: [current_city_of_residence?.job_seeker, current_country_of_residence?.job_seeker]
+									.filter(Boolean)
+									.join(', '),
 							},
-							{ name: '${Candidate_Phone_Number}', value: mobile_number },
+							{ name: '${Candidate_Phone_Number}', value: mobile_number || '' },
 							{
 								name: '${The_City_Of_Work}',
-								value: job_city?.map((jobCity: City) => jobCity.job_post)?.join(comma) || '',
+								value:
+									job_city
+										?.map((jobCity: City) => jobCity.job_post || '')
+										.filter(Boolean)
+										.join(comma) || '',
 							},
-							{ name: '${Candidate_Email}', value: email },
-							{ name: '${Candidate_Gender}', value: gender?.job_seeker },
+							{ name: '${Candidate_Email}', value: email || '' },
+							{ name: '${Candidate_Gender}', value: gender?.job_seeker || '' },
 							{
 								name: '${Candidate_Country_Of_Residence}',
-								value: current_country_of_residence?.job_seeker,
+								value: current_country_of_residence?.job_seeker || '',
 							},
 							{
 								name: '${Candidate_City_Of_Residence}',
-								value: current_city_of_residence?.job_seeker,
+								value: current_city_of_residence?.job_seeker || '',
 							},
 							{
 								name: '${Candidate_Date_Of_Birth}',
-								value: yearMonthDay(generateDateObject(date_of_birth)),
+								value: date_of_birth ? yearMonthDay(generateDateObject(date_of_birth)) : '',
 							},
-							{
-								name: '${Candidate_Marital_Status}',
-								value: marital_status?.job_seeker,
-							},
-							{
-								name: '${Base_Url}',
-								value: window.location.origin,
-							},
-							{
-								name: '${Candidate_Education_Levels}',
-								value: educationInformationTable,
-							},
-							{
-								name: '${Candidate_Work_Experience}',
-								value: workExperiencesTable,
-							},
-							{
-								name: '${Candidate_Social_Media}',
-								value: socialMediaTable,
-							},
+							{ name: '${Candidate_Marital_Status}', value: marital_status?.job_seeker || '' },
+							{ name: '${Base_Url}', value: window.location.origin || '' },
+							{ name: '${Candidate_Education_Levels}', value: educationInformationTable || '' },
+							{ name: '${Candidate_Work_Experience}', value: workExperiencesTable || '' },
+							{ name: '${Candidate_Social_Media}', value: socialMediaTable || '' },
 							{
 								name: '${Candidate_Profile_Pic}',
-								value: `<img src=${apiPaths.files.getFile.replace('{file_key}', profile_picture)} />`,
+								value: profile_picture
+									? `<img src=${apiPaths.files.getFile.replace('{file_key}', profile_picture)} />`
+									: '',
 							},
-							{
-								name: '${Hospital_Name}',
-								value: translations?.[lang]?.job_post || '',
-							},
-							{
-								name: '${Hospital_Location}',
-								value: this.getHospitalLocation({ hospital }),
-							},
-							{
-								name: '${Coordinator_Name}',
-								value: coordinator_name,
-							},
+							{ name: '${Hospital_Name}', value: translations?.[lang]?.job_post || '' },
+							{ name: '${Hospital_Location}', value: this.getHospitalLocation({ hospital }) || '' },
+							{ name: '${Coordinator_Name}', value: coordinator_name || '' },
 							{
 								name: '${Coordinator_Phone_Number}',
-								value: `<div style="display: inline; direction: ltr;">${coordinator_phone_number}</div>`,
+								value: coordinator_phone_number
+									? `<div style="display: inline; direction: ltr;">${coordinator_phone_number}</div>`
+									: '',
 							},
 							{
 								name: '${Age}',
-								value: () => {
-									if (date_of_birth) {
-										return new Date().getFullYear() - new Date(date_of_birth).getFullYear() + '';
-									}
-									return '';
-								},
+								value: date_of_birth
+									? `${new Date().getFullYear() - new Date(date_of_birth).getFullYear()}`
+									: '',
 							},
 							{
 								name: '${Logo}',
-								value: `<img src="${logoFullPath}" alt="company logo"/>`,
+								value: logoFullPath ? `<img src="${logoFullPath}" alt="company logo"/>` : '',
 							},
 							{
 								name: '${Relative_Name}',
@@ -300,26 +277,11 @@ export class DynamicDocumentService {
 								name: '${Relative_Position_Title}',
 								value: relative_working_in_ksu_details[0]?._relative_position_text_input || '',
 							},
-							{
-								name: '${Candidate_Emergency_Details}',
-								value: emergencyContentDetailsTable,
-							},
-							{
-								name: '${Summary_of_Qualification}',
-								value: summaryOfQualificationTable,
-							},
-							{
-								name: '${First_Name_Ar}',
-								value: firstNameAr || '',
-							},
-							{
-								name: '${Last_Name_Ar}',
-								value: lastNameAr || '',
-							},
-							{
-								name: '${Father_Name_AR}',
-								value: fatherNameAr || '',
-							},
+							{ name: '${Candidate_Emergency_Details}', value: emergencyContentDetailsTable || '' },
+							{ name: '${Summary_of_Qualification}', value: summaryOfQualificationTable || '' },
+							{ name: '${First_Name_Ar}', value: firstNameAr || '' },
+							{ name: '${Last_Name_Ar}', value: lastNameAr || '' },
+							{ name: '${Father_Name_AR}', value: fatherNameAr || '' },
 						];
 
 						if (currentStage) {
