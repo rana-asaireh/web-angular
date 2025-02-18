@@ -2,7 +2,7 @@ export function scrollTo(): void {
 	window.scroll({ top: 0, left: 0, behavior: 'smooth' });
 }
 
-// Add setTimeout to ensure the page updates before scrolling to the first invalid form  in modal
+// Added setTimeout execution to ensure dynamic content view is fully rendered before scrolling
 export function scrollToFirstInvalidControl(): void {
 	setTimeout(() => {
 		const invalidElements = Array.from(
