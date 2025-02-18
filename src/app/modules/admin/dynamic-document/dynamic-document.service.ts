@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
-import { Applicant } from '@shared/models/applicant';
+import { Applicant, JobSeeker } from '@shared/models/applicant';
 import { City } from '@shared/models/countries-and-cities.model';
 import { Item } from '@shared/models/dropdown-values.model';
 import { DynamicDocument, DynamicDocumentsList, DynamicDocumentVariable } from '@shared/models/dynamic-document.model';
@@ -119,10 +119,6 @@ export class DynamicDocumentService {
 							education_information,
 							work_experiences,
 							custom_fields,
-							facebook_url,
-							twitter_url,
-							linkedin_url,
-							skype_id,
 							profile_picture,
 							full_name,
 							nationality,
@@ -169,23 +165,6 @@ export class DynamicDocumentService {
 						});
 						workExperiencesTable += '</tbody></table>';
 
-						const socialMediaLinks = [
-							{ key: 'job_seeker.facebook_url', value: facebook_url },
-							{ key: 'job_seeker.twitter_url', value: twitter_url },
-							{ key: 'job_seeker.linkedin_url', value: linkedin_url },
-							{ key: 'job_seeker.skype', value: skype_id },
-						];
-
-						const socialMediaTable =
-							socialMediaLinks
-								.filter(item => item.value)
-								.map(
-									item =>
-										`<tr><td>${this.translateService.instant(item.key)}</td><td dir="ltr">${
-											item.value
-										}</td></tr>`,
-								)
-								.join('') || '';
 						let logoFullPath = '';
 						if (theme?.logo) {
 							logoFullPath = apiPaths.files.getFile.replace(
@@ -250,7 +229,7 @@ export class DynamicDocumentService {
 							},
 							{
 								name: '${Candidate_Social_Media}',
-								value: socialMediaTable,
+								value: this.generateSocialMediaTable({ jobseeker }),
 							},
 							{
 								name: '${Candidate_Profile_Pic}',
@@ -456,6 +435,27 @@ export class DynamicDocumentService {
 		});
 
 		this.replaceVariablesAndResolve(documentContent, data, variablesToReplace, subscribe, currentAnswer);
+	}
+
+	generateSocialMediaTable({ jobseeker }: { jobseeker: JobSeeker }): string {
+		const { facebook_url, twitter_url, linkedin_url, skype_id } = jobseeker;
+
+		const socialMediaLinks = [
+			{ key: 'job_seeker.facebook_url', value: facebook_url },
+			{ key: 'job_seeker.twitter_url', value: twitter_url },
+			{ key: 'job_seeker.linkedin_url', value: linkedin_url },
+			{ key: 'job_seeker.skype', value: skype_id },
+		];
+
+		return (
+			socialMediaLinks
+				.filter(item => item.value)
+				.map(
+					item =>
+						`<tr><td>${this.translateService.instant(item.key)}</td><td dir="ltr">${item.value}</td></tr>`,
+				)
+				.join('') || ''
+		);
 	}
 
 	getHospitalLocation({ hospital }: { hospital: Hospital }): string {
