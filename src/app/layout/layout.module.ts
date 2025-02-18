@@ -13,6 +13,7 @@ import { AuthLayoutComponent } from './auth-layout/auth-layout.component';
 import { SharedModule } from '@shared/shared.module';
 import { HeaderComponent } from '@shared/components/header/header.component';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
+import { AlertsModule } from '@modules/v2/alerts/alerts.module';
 @NgModule({
 	declarations: [
 		HeaderComponent,
@@ -26,6 +27,6 @@ import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 		UserSettingsLayoutComponent,
 		AuthLayoutComponent,
 	],
-	imports: [CommonModule, RouterModule, SharedModule, NgbModule],
+	imports: [CommonModule, RouterModule, SharedModule, NgbModule, AlertsModule],
 })
 export class LayoutModule {}

@@ -1,9 +1,13 @@
-<div class="d-flex flex-column min-h-100">
-	<div class="bg-white sticky-top">
-		<hyr-header></hyr-header>
-	</div>
-	<div class="page-body-content d-flex flex-grow-1">
-		<div class="col-auto px-0"><hyr-main-nav-menu></hyr-main-nav-menu></div>
-		<div id="main-content" class="main-content p-3 w-100"><router-outlet></router-outlet></div>
+<div class="min-h-100">
+	<hyr-maintenance-banner></hyr-maintenance-banner>
+
+	<div class="d-flex flex-column min-h-100">
+		<div class="bg-white sticky-top">
+			<hyr-header></hyr-header>
+		</div>
+		<div class="page-body-content d-flex flex-grow-1">
+			<div class="col-auto px-0"><hyr-main-nav-menu></hyr-main-nav-menu></div>
+			<div id="main-content" class="main-content p-3 w-100"><router-outlet></router-outlet></div>
+		</div>
 	</div>
 </div>
