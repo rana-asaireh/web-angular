@@ -40,6 +40,7 @@ export const apiPaths = {
 		facebook: environment.apiPath + '/auth/facebook',
 		facebookStatus: environment.apiPath + '/auth/facebook-status',
 		ssoLogin: environment.apiPath + '/auth/sso-login',
+		ssoCheck: environment.apiPath + '/auth/sso-check',
 		checkMultiFactorAuthentication: environment.apiPath + '/auth/mfa/',
 		disableMultiFactorAuthentication: environment.apiPath + '/auth/mfa/disable',
 		enableMultiFactorAuthentication: environment.apiPath + '/auth/mfa/enable',
