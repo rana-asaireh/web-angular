@@ -2,35 +2,27 @@
 	<ng-template #headerTemplate>
 		<div class="d-flex flex-wrap align-items-center justify-content-end w-100 gap-1">
 			<span class="font-weight-bold heading-color">
-				{{ 'dashboard.jobseeker_by' | translate }}
+				{{ 'dashboard.jobseeker_registration_over_time' | translate }}
 			</span>
 			<div class="dashboard-input ml-auto">
 				<hyr-dynamic-input-painter
 					[formGroup]="formGroup"
-					[inputData]="jobSeekerByCountryInput"
-					size="sm"
-				></hyr-dynamic-input-painter>
-			</div>
-			<div class="dashboard-input">
-				<hyr-dynamic-input-painter
-					[formGroup]="formGroup"
-					[inputData]="jobSeekerByCityInput"
-					size="sm"
-				></hyr-dynamic-input-painter>
-			</div>
-			<div class="dashboard-input">
-				<hyr-dynamic-input-painter
-					[formGroup]="formGroup"
 					[inputData]="jobSeekerByYearInput"
+					(dropDownChanged)="yearDropdownChanged({ year: $event.event.id })"
 					size="sm"
 				></hyr-dynamic-input-painter>
 			</div>
-			<hyr-dashboard-export size="btn-md" label="dashboard.export"></hyr-dashboard-export>
+			<hyr-dashboard-export
+				size="btn-md"
+				label="dashboard.export"
+				[path]="apiPaths.dashboard.candidateAnalytics.exportJobseekerAnalysis"
+				[params]="formGroup.value"
+			></hyr-dashboard-export>
 		</div>
 	</ng-template>
 	<ng-template #itemTemplate>
 		<div class="w-100 h-100 d-flex flex-column justify-content-end">
-			<hyr-bar-chart [chartDataset]="barChartData"></hyr-bar-chart>
+			<hyr-bar-chart [chartDataset]="barchartData"></hyr-bar-chart>
 		</div>
 	</ng-template>
 </hyr-primary-card-wrapper>

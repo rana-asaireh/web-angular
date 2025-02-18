@@ -1,14 +1,16 @@
 <div>
 	<div class="d-flex flex-column row-gap-2 w-100 item-container">
-		<ng-container *ngFor="let chartData of data; let chartDataIndex = index">
-			<p class="mb-0">{{ titles[chartDataIndex] | translate }}</p>
+		<ng-container *ngFor="let chartData of gradientBarData; let chartDataIndex = index">
+			<p class="mb-0 font-weight-bold">{{ titles[chartDataIndex] | translate }}</p>
 			<div class="d-flex w-100">
 				<ng-container *ngFor="let data of chartData?.active_jobs_ageing?.buckets; let index = index">
 					<div
 						class="item d-flex align-items-center px-1"
 						*ngIf="data.doc_count"
-						[style]="{ width: getWidth({ width: data.doc_count, docCount: chartData.doc_count }) + '%' }"
-						[ngClass]="'bg-primary-' + (index + 1) * 10"
+						[style]="{
+							width: getWidth({ currentItemCount: data.doc_count, docCount: chartData.doc_count }) + '%'
+						}"
+						[ngClass]="getBackgroundColor({index})"
 					>
 						<span>{{ data.doc_count }}</span>
 					</div>
@@ -16,12 +18,15 @@
 			</div>
 		</ng-container>
 	</div>
-	<div class="d-flex justify-content-between flex-wrap row-gap-1 mt-4 mx-n1">
+	<div
+		class="d-flex flex-wrap row-gap-1 mt-4 mx-n1"
+		[ngClass]="gradientBarData?.[0]?.active_jobs_ageing?.buckets?.length && gradientBarData[0].active_jobs_ageing.buckets.length > 2 ? 'justify-content-between':'gap-1'"
+	>
 		<div
 			class="d-flex align-items-center gap-1 px-1"
-			*ngFor="let data of data?.[0]?.active_jobs_ageing?.buckets; let index = index"
+			*ngFor="let data of gradientBarData?.[0]?.active_jobs_ageing?.buckets; let index = index"
 		>
-			<div class="gradient-box" [ngClass]="'bg-primary-' + (index + 1) * 10"></div>
+			<div class="gradient-box" [ngClass]="getBackgroundColor({index})"></div>
 			<span class="text-capitalize">
 				{{
 					providedTranslationLegendKey

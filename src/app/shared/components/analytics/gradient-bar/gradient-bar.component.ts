@@ -1,4 +1,5 @@
 import { Component, Input } from '@angular/core';
+import { GradientBarComponentDataType } from '@shared/models/dashboard-data.model';
 
 @Component({
 	selector: 'hyr-gradient-bar',
@@ -7,20 +8,15 @@ import { Component, Input } from '@angular/core';
 })
 export class GradientBarComponent {
 	@Input() titles: string[] = [];
-	@Input() data!: {
-		doc_count: number;
-		active_jobs_ageing: {
-			buckets: {
-				key: string;
-				from: number;
-				to: number;
-				doc_count: number;
-			}[];
-		};
-	}[];
+	@Input() gradientBarData!: GradientBarComponentDataType[];
 	@Input() providedTranslationLegendKey?: string;
+	@Input() background?: string[];
 
-	getWidth({ width, docCount }: { width: number; docCount: number }): number {
-		return (width / docCount) * 100;
+	getWidth({ currentItemCount, docCount }: { currentItemCount: number; docCount: number }): number {
+		return (currentItemCount / docCount) * 100;
+	}
+
+	getBackgroundColor({ index }: { index: number }): string {
+		return this.background ? this.background?.[index] : 'bg-primary-' + (index + 1) * 10;
 	}
 }

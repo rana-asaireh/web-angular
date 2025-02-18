@@ -28,7 +28,8 @@
 			"@shared-features/*": ["src/app/shared-features/*"],
 			"@v2/*": ["src/app/modules/v2/*"],
 			"crypto": ["./node_modules/crypto-browserify"],
-			"stream": ["./node_modules/stream-browserify"]
+			"stream": ["./node_modules/stream-browserify"],
+			"@settings/*": ["src/app/modules/admin/settings/*"]
 		}
 	},
 	"angularCompilerOptions": {

@@ -1,54 +1,54 @@
-import { Component } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { CandidateAnalyticsService } from '@v2/dashboard-v2/components/candidate-analytics/candidate-analytics.service';
+import {
+	CandidateAnalyticsJobseekerDataResponse,
+	GradientBarComponentDataType,
+	JobApplicationData,
+} from '@shared/models/dashboard-data.model';
+import { GenderResponse } from '@shared/models/analytics-model';
 
 @Component({
 	selector: 'hyr-job-seekers-registration-sources-by-gender',
 	templateUrl: './job-seekers-registration-sources-by-gender.component.html',
 	styleUrls: ['./job-seekers-registration-sources-by-gender.component.scss'],
 })
-export class JobSeekersRegistrationSourcesByGenderComponent {
+export class JobSeekersRegistrationSourcesByGenderComponent implements OnInit {
+	@Input() jobseekerData?: CandidateAnalyticsJobseekerDataResponse;
+	@Input() jobApplicationData?: JobApplicationData;
+
 	constructor(private candidateAnalyticsService: CandidateAnalyticsService) {}
-	totalGenderCounts = this.candidateAnalyticsService.getRegistrationSourcesByGenderTotal();
-	//TODO:: Add type.
-	data: any = this.candidateAnalyticsService.getRegistrationSourcesByGender();
+	totalGenderCounts?: number;
+	genderDataResponse?: GenderResponse;
 	genderProperties = {
 		male: { icon: 'ri-men-fill', color: 'text-purple', background: 'bg-purple-100' },
 		female: { icon: 'ri-women-fill', color: 'text-danger', background: 'bg-danger-100' },
 		not_specified: { icon: 'ri-circle-line opacity-30 text-purple', color: '', background: 'bg-purple-30' },
 	};
-	datamz: {
-		doc_count: number;
-		active_jobs_ageing: {
-			buckets: {
-				key: string;
-				from: number;
-				to: number;
-				doc_count: number;
-			}[];
-		};
-	} = {
-		doc_count: 100,
-		active_jobs_ageing: {
-			buckets: [
-				{
-					key: 'male',
-					from: 0,
-					to: 10,
-					doc_count: 20,
-				},
-				{
-					key: 'female',
-					from: 0,
-					to: 10,
-					doc_count: 20,
-				},
-				{
-					key: 'others',
-					from: 0,
-					to: 10,
-					doc_count: 60,
-				},
-			],
-		},
-	};
+	jobseekerGenderGradientBar?: GradientBarComponentDataType;
+	jobApplicationGenderGradientBar?: GradientBarComponentDataType;
+
+	ngOnInit() {
+		this.genderDataResponse = this.jobseekerData?.job_seeker_analysis.gender;
+		this.totalGenderCounts = this.jobseekerData?.total_candidate;
+		this.formatJobSeekerGenderResponse();
+		this.formatJobApplicationGenderResponse();
+	}
+
+	formatJobApplicationGenderResponse() {
+		if (this.jobApplicationData) {
+			this.jobApplicationGenderGradientBar = this.candidateAnalyticsService.formatGenderResponseForGradientBar({
+				totalDocCount: this.jobApplicationData?.total_applications,
+				gender: this.jobApplicationData?.gender,
+			});
+		}
+	}
+
+	formatJobSeekerGenderResponse() {
+		if (this.jobseekerData) {
+			this.jobseekerGenderGradientBar = this.candidateAnalyticsService.formatGenderResponseForGradientBar({
+				totalDocCount: this.jobseekerData.total_candidate,
+				gender: this.jobseekerData.job_seeker_analysis.gender,
+			});
+		}
+	}
 }

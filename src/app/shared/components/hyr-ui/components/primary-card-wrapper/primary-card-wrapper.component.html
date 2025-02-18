@@ -20,7 +20,13 @@
 	</div>
 	<div id="card-body-container" [ngClass]="{ 'card-body p-3': withPadding }" class="flex-grow-1">
 		<ng-container *ngIf="!scrollable" [ngTemplateOutlet]="itemTemplateRef"></ng-container>
-		<hyr-scrollable-container-wrapper *ngIf="scrollable" [rounded]="true" [withPadding]="false">
+		<hyr-scrollable-container-wrapper
+			*ngIf="scrollable"
+			[rounded]="true"
+			[withPadding]="false"
+			(scrolledToEnd)="scrolledToEnd.emit()"
+			[hasNextPage]="hasNextPage"
+		>
 			<ng-template #itemTemplate>
 				<ng-container [ngTemplateOutlet]="itemTemplateRef"></ng-container>
 			</ng-template>

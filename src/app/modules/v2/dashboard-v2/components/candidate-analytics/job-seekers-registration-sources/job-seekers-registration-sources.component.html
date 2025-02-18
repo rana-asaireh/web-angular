@@ -4,10 +4,20 @@
 			<span class="font-weight-bold heading-color">
 				{{ 'dashboard.job_seekers_registration_sources' | translate }}
 			</span>
-			<hyr-dashboard-export size="btn-md" label="dashboard.export"></hyr-dashboard-export>
+			<hyr-dashboard-export
+				size="btn-md"
+				label="dashboard.export"
+				[path]="apiPaths.dashboard.candidateAnalytics.exportJobSeekerRegistrationsResources"
+			></hyr-dashboard-export>
 		</div>
 	</ng-template>
 	<ng-template #itemTemplate>
-		<hyr-donut-chart></hyr-donut-chart>
+		<div class="h-100" *ngIf="donutChartData">
+			<hyr-donut-chart
+				[donutChartData]="donutChartData"
+				[totalNumber]="jobApplicationData?.total_applications"
+				[labels]="labels"
+			></hyr-donut-chart>
+		</div>
 	</ng-template>
 </hyr-primary-card-wrapper>
