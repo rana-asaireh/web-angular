@@ -96,6 +96,11 @@ export class WeightedActionFormComponent implements OnInit, OnChanges {
 		this.actionFormSchemas.forEach(field => {
 			this.addWeightFormArray(field);
 		});
+		this.totalScore = this.weightedActionFormService.calculateTotalScore({
+			weightedFormValues: this.weightedFormArray.value,
+			updatedValue: 0,
+			updatedIndex: -1,
+		});
 	}
 
 	saveWeightedFormItemData(): void {
