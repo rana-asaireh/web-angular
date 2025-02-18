@@ -260,7 +260,7 @@ export class DynamicDocumentService {
 										console.log('tes');
 										return new Date().getFullYear() - new Date(date_of_birth).getFullYear() + '';
 									}
-									return '-';
+									return '';
 								},
 							},
 							{
