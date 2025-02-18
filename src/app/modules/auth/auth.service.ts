@@ -395,21 +395,21 @@ export class AuthService {
 	 *
 	 * @returns Logged in user
 	 */
-	ssoLogin({ ssoProvider }: { ssoProvider: ActiveService }): Observable<UserData> {
+	ssoLogin({ ssoProvider }: { ssoProvider: ActiveService }): Observable<UserData | null> {
 		return new Observable(subscriber => {
 			this.oAuthService
 				.tryLogin()
 				.then(() => {
 					const accessToken = this.getSsoAccessToken();
 					if (!accessToken) {
-						subscriber.next();
+						subscriber.next(null);
 						return;
 					}
 
 					if (ssoProvider.required_fields?.allowed_user_types?.length === 1) {
 						this.submitSsoLoginRequest({ accessToken }).subscribe(subscriber.next, subscriber.error);
 					} else {
-						this.ssoCheck({ accessToken }).subscribe((userExists: Boolean) => {
+						this.ssoUserExists({ accessToken }).subscribe((userExists: Boolean) => {
 							if (userExists) {
 								this.submitSsoLoginRequest({ accessToken }).subscribe(
 									subscriber.next,
@@ -435,12 +435,12 @@ export class AuthService {
 				this.httpOptions,
 			)
 			.pipe(
-				map((userData: UserData) => {
-					userData = this.prepareUserData(userData);
-					this.currentUser.setUserData(userData, true);
+				map((prepareUserData: UserData) => {
+					prepareUserData = this.prepareUserData(prepareUserData);
+					this.currentUser.setUserData(prepareUserData, true);
 					this.currentUser.pushLoginEventToDataLayer();
 
-					return userData;
+					return prepareUserData;
 				}),
 			);
 	}
@@ -450,7 +450,7 @@ export class AuthService {
 	 *
 	 * @returns Boolean
 	 */
-	ssoCheck({ accessToken }: { accessToken: string }): Observable<Boolean> {
+	ssoUserExists({ accessToken }: { accessToken: string }): Observable<Boolean> {
 		return this.http.post<Boolean>(apiPaths.auth.ssoCheck, { access_token: accessToken });
 	}
 

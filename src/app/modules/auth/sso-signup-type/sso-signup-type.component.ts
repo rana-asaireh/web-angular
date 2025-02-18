@@ -39,7 +39,7 @@ export class SsoSignupTypeComponent implements OnInit {
 		this.returnUrl = this.activatedRoute.snapshot.queryParams.returnUrl || '';
 	}
 
-	typeClicked({ type }: { type: string }): void {
+	signupTypeClicked({ type }: { type: string }): void {
 		const accessToken = this.authService.getSsoAccessToken();
 		if (!accessToken) {
 			this.toastService.showToastMessage({

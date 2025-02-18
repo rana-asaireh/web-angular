@@ -12,13 +12,13 @@ export class SignupTypeComponent {
 		{ key: 'employer', icon: 'ri-building-4-fill' },
 	];
 	@Input() header = 'signup.join_us';
-	@Output() typeClicked: EventEmitter<{ type: string }> = new EventEmitter();
+	@Output() signupTypeClicked: EventEmitter<{ type: string }> = new EventEmitter();
 
 	constructor(private router: Router) {}
 
 	onClick(type: string): void {
-		if (this.typeClicked.observed) {
-			this.typeClicked.emit({ type });
+		if (this.signupTypeClicked.observed) {
+			this.signupTypeClicked.emit({ type });
 		} else {
 			this.router.navigateByUrl(`/auth/${type}/signup`);
 		}
