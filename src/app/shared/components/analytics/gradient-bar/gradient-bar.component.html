@@ -1,7 +1,7 @@
 <div>
 	<div class="d-flex flex-column row-gap-2 w-100 item-container">
 		<ng-container *ngFor="let chartData of gradientBarData; let chartDataIndex = index">
-			<p class="mb-0">{{ titles[chartDataIndex] | translate }}</p>
+			<p class="mb-0 font-weight-bold">{{ titles[chartDataIndex] | translate }}</p>
 			<div class="d-flex w-100">
 				<ng-container *ngFor="let data of chartData?.active_jobs_ageing?.buckets; let index = index">
 					<div
@@ -18,7 +18,10 @@
 			</div>
 		</ng-container>
 	</div>
-	<div class="d-flex justify-content-between flex-wrap row-gap-1 mt-4 mx-n1">
+	<div
+		class="d-flex flex-wrap row-gap-1 mt-4 mx-n1"
+		[ngClass]="gradientBarData?.[0]?.active_jobs_ageing?.buckets?.length && gradientBarData[0].active_jobs_ageing.buckets.length > 2 ? 'justify-content-between':'gap-1'"
+	>
 		<div
 			class="d-flex align-items-center gap-1 px-1"
 			*ngFor="let data of gradientBarData?.[0]?.active_jobs_ageing?.buckets; let index = index"

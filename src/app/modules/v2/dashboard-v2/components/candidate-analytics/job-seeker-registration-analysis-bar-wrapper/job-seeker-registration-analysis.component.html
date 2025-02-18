@@ -4,7 +4,7 @@
 		<div class="col-12 col-lg-4 px-2" *ngFor="let categories of jobSeekersCategoriesStats">
 			<hyr-primary-card-wrapper [withH100]="true" [withPadding]="false">
 				<ng-template #headerTemplate>
-					<span class="font-weight-bolder">{{ categories.name | translate }}</span>
+					<span class="font-weight-bolder m-2">{{ categories.name | translate }}</span>
 				</ng-template>
 				<ng-template #itemTemplate>
 					<div class="py-4">

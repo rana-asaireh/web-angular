@@ -48,7 +48,7 @@ export class JobseekerByAnalyticsComponent implements OnInit {
 		this.jobSeekerByYearInput = { ...this.jobSeekerByYearInput };
 	}
 
-	private generateDropdownYearOptions({ options }: { options: string[] }) {
+	generateDropdownYearOptions({ options }: { options: string[] }) {
 		return options.map(
 			(dropdownItem): Option => {
 				return {
