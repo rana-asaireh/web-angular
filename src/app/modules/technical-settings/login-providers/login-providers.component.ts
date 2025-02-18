@@ -36,11 +36,12 @@ export class LoginProvidersComponent implements OnInit {
 			const providerGroup = new FormGroup({});
 			const requiredFieldsGroup = new FormGroup({});
 			providerGroup.addControl('required_fields', requiredFieldsGroup);
-			this.formGroup.addControl(loginProvider.name, providerGroup);
-			this.loginProviderInputs[loginProvider.name] = this.serviceProviderService.generateLoginProviderInputs({
+			const { name, enabled } = loginProvider;
+			this.formGroup.addControl(name, providerGroup);
+			this.loginProviderInputs[name] = this.serviceProviderService.generateLoginProviderInputs({
 				loginProvider,
 			});
-			if (!loginProvider.enabled) {
+			if (!enabled) {
 				this.onEnabledChange(loginProvider, false);
 			}
 		});

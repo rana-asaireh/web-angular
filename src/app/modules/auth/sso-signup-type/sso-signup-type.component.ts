@@ -42,8 +42,9 @@ export class SsoSignupTypeComponent implements OnInit {
 	typeClicked({ type }: { type: string }): void {
 		const accessToken = this.authService.getSsoAccessToken();
 		if (!accessToken) {
-			this.toastService.show(this.translateService.instant('login.sso_not_logged_in'), {
-				classname: 'bg-danger text-light',
+			this.toastService.showToastMessage({
+				message: this.translateService.instant('login.sso_not_logged_in'),
+				isWarning: true,
 			});
 			this.router.navigate(['/auth']);
 			return;

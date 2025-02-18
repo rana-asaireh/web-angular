@@ -6,7 +6,7 @@ import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { SERVICE_PROVIDER_GROUPS } from '@shared/constants/general';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
-import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { INPUT_BUILDER_TYPES, TEXT_BOX_INPUT_TYPE } from '@shared/constants/inputs';
 import { USER_TYPES } from '@shared/constants/users';
 import { TranslateService } from '@ngx-translate/core';
 
@@ -15,20 +15,20 @@ import { TranslateService } from '@ngx-translate/core';
 })
 export class ServiceProviderService {
 	inputsMap: {
-		[key: string]: ({ field, loginProvider }: { field: string; loginProvider: ServiceProvider }) => DynamicInput;
+		[key: string]: ({ key, loginProvider }: { key: string; loginProvider: ServiceProvider }) => DynamicInput;
 	} = {
-		private_key: ({ field, loginProvider }) => {
+		private_key: ({ key, loginProvider }) => {
 			return {
-				key: field,
-				label: `technical_settings.login_providers.${field}`,
+				key,
+				label: `technical_settings.login_providers.${key}`,
 				type: INPUT_BUILDER_TYPES.FREE_TEXT,
-				answer: [loginProvider.required_fields[field]],
+				answer: [loginProvider.required_fields[key]],
 			};
 		},
-		allowed_user_types: ({ field, loginProvider }) => {
+		allowed_user_types: ({ key, loginProvider }) => {
 			return {
-				key: field,
-				label: `technical_settings.login_providers.${field}`,
+				key,
+				label: `technical_settings.login_providers.${key}`,
 				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				config: {
 					multiple: true,
@@ -43,32 +43,32 @@ export class ServiceProviderService {
 				validations: {
 					exists: true,
 				},
-				answer: loginProvider.required_fields[field],
+				answer: loginProvider.required_fields[key],
 			};
 		},
-		enabled: ({ field, loginProvider }) => {
+		enabled: ({ key, loginProvider }) => {
 			return {
-				key: 'enabled',
+				key,
 				label: '',
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				config: {
 					hideTopLabel: true,
 					isSwitch: true,
 				},
-				value: !!loginProvider[field],
+				value: !!loginProvider[key],
 			};
 		},
-		default: ({ field, loginProvider }) => {
+		default: ({ key, loginProvider }) => {
 			return {
-				key: field,
-				label: `technical_settings.login_providers.${field}`,
+				key,
+				label: `technical_settings.login_providers.${key}`,
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-				value: loginProvider.required_fields[field],
+				value: loginProvider.required_fields[key],
 				validations: {
 					exists: true,
-					isPassword: field === 'password',
+					isPassword: key === TEXT_BOX_INPUT_TYPE.PASSWORD,
 				},
-				answer: [loginProvider.required_fields[field]],
+				answer: [loginProvider.required_fields[key]],
 			};
 		},
 	};
@@ -117,10 +117,10 @@ export class ServiceProviderService {
 		loginProvider: ServiceProvider;
 	}): { [param: string]: DynamicInput } {
 		const inputs: { [param: string]: DynamicInput } = {};
-		inputs.enabled = this.inputsMap.enabled({ field: 'enabled', loginProvider });
-		Object.keys(loginProvider.required_fields).forEach(field => {
-			const input = (this.inputsMap[field] || this.inputsMap.default)({ field, loginProvider });
-			inputs[field] = input;
+		inputs.enabled = this.inputsMap.enabled({ key: 'enabled', loginProvider });
+		Object.keys(loginProvider.required_fields).forEach(key => {
+			const input = (this.inputsMap[key] || this.inputsMap.default)({ key, loginProvider });
+			inputs[key] = input;
 		});
 
 		return inputs;

@@ -165,7 +165,7 @@
             "saml sso": "SAML - تسجيل الدخول اﻷحادي",
             "app_id_url": "رابط التطبيق",
             "private_key": "المقتاح الخاص",
-            "allowed_user_types": "انواع المستخدمين المسموح  لهم"
+            "allowed_user_types": "الأنواع المسموح بها للمستخدمين"
         },
         "default_currency": "العملة الافتراضية",
         "currency_exchange_settings": "إعدادات تبادل العملات",
