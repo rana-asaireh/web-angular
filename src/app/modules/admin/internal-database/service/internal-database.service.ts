@@ -36,9 +36,4 @@ export class InternalDatabaseService {
 			backdrop: 'static',
 		};
 	}
-
-	// filterInternalDatabaseFields( {internalDatabaseFields,internalDatabaseFieldsVisibility }:{internalDatabaseFields : any ,internalDatabaseFieldsVisibility : { [key:string] : boolean}} ) : any {
-	// 	const filteredInternalDatabaseFields :any = {}
-	// 	Object.values(internalDatabaseFields).for
-	// }
 }

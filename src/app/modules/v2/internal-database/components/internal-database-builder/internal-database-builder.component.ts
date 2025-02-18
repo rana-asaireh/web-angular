@@ -3,7 +3,6 @@ import { FormArray, FormControl, FormGroup } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { InternalDatabaseService } from '@modules/admin/internal-database/service/internal-database.service';
 import { REDIRECT_AFTER_TIME } from '@shared/constants/general';
-import { CareerFairEvent } from '@shared/models/career-fair-event.model';
 import { RegistrationForm, RegistrationFormStep } from '@shared/models/registration-form.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -18,7 +17,6 @@ import { RegistrationFormService } from 'src/app/modules/job-seeker/registration
 })
 export class InternalDatabaseBuilderComponent implements OnInit {
 	isEditMode = false;
-	careerFairEvent?: CareerFairEvent;
 	registrationForm!: RegistrationForm;
 	websiteSettings!: WebsiteSettings;
 	jobSeekerInternalDatabaseData: any;
@@ -28,11 +26,6 @@ export class InternalDatabaseBuilderComponent implements OnInit {
 		id: new FormControl(''),
 		sections: new FormArray([]),
 	});
-	registrationResultMessage = '';
-
-	get sectionsFormArray(): FormArray {
-		return this.registrationStepFormGroup.controls.sections as FormArray;
-	}
 
 	constructor(
 		private route: ActivatedRoute,
@@ -48,6 +41,10 @@ export class InternalDatabaseBuilderComponent implements OnInit {
 		this.assignValuesFromUrlPath();
 
 		this.loadInternalDatabaseFormAndData();
+	}
+
+	get sectionsFormArray(): FormArray {
+		return this.registrationStepFormGroup.controls.sections as FormArray;
 	}
 
 	assignValuesFromUrlPath(): void {
