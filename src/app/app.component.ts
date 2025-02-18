@@ -11,7 +11,6 @@ import { apiPaths } from '@shared/api-paths';
 import { DictionaryLanguagesService } from './modules/technical-settings/system-languages/dictionary-languages.service';
 import { BackButtonService } from '@shared/components/back/back.service';
 import { BrowsingService } from '@shared/services/browsing.service';
-import { MaintenanceBannerService } from '@modules/v2/alerts/services/maintenance-banner.service';
 
 @Component({
 	selector: 'hyr-root',
@@ -32,7 +31,6 @@ export class AppComponent implements OnInit {
 		private router: Router,
 		private backButtonService: BackButtonService,
 		private browsingService: BrowsingService,
-		public maintenanceBannerService: MaintenanceBannerService,
 	) {}
 
 	ngOnInit(): void {
