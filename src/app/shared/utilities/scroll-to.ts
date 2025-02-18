@@ -5,11 +5,7 @@ export function scrollTo(): void {
 // Added setTimeout execution to ensure dynamic content view is fully rendered before scrolling
 export function scrollToFirstInvalidControl(): void {
 	setTimeout(() => {
-		const invalidElements = Array.from(
-			document.querySelectorAll(
-				'input.ng-invalid, textarea.ng-invalid, select.ng-invalid, ng-select.ng-invalid, mat-select.ng-invalid',
-			),
-		);
+		const invalidElements = document.querySelectorAll('.invalid-feedback');
 		invalidElements?.[0]?.scrollIntoView({ block: 'center', behavior: 'smooth' });
 	});
 }
