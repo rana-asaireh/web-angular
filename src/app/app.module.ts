@@ -23,6 +23,7 @@ import { DefaultParamsInterceptor } from '@shared/interceptors/default-params.in
 import { GlobalErrorHandlerService } from '@shared/services/error-handler/global-error-handler.service';
 import { environment } from 'src/environments/environment';
 import { GoogleTagManagerModule } from 'angular-google-tag-manager';
+import { AlertsModule } from '@modules/v2/alerts/alerts.module';
 
 registerLocaleData(ar);
 registerLocaleData(en);
@@ -46,6 +47,7 @@ const interceptors = [
 		SharedModule,
 		LoadingBarHttpClientModule,
 		LoadingBarRouterModule,
+		AlertsModule,
 		TranslateModule.forRoot({
 			loader: {
 				provide: TranslateLoader,

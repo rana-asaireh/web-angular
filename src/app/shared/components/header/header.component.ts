@@ -10,7 +10,6 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
 import { User } from '@shared/models/user.model';
 import { MainNavMenuService } from '@shared/components/hyr-ui/components/main-nav-menu/main-nav-menu.service';
-import { MaintenanceBannerService } from '@modules/v2/alerts/services/maintenance-banner.service';
 
 @Component({
 	selector: 'hyr-header',
@@ -19,7 +18,6 @@ import { MaintenanceBannerService } from '@modules/v2/alerts/services/maintenanc
 })
 export class HeaderComponent implements OnInit {
 	@Input() isFlat = false;
-	@Input() showMaintenanceBanner = true;
 	isAuthenticated = false;
 	isNotificationPanelShown = false;
 	isHelpPanelShown = false;
@@ -41,7 +39,6 @@ export class HeaderComponent implements OnInit {
 		private websiteSettingsService: WebsiteSettingsService,
 		private localStorageService: LocalStorageService,
 		public mainNavService: MainNavMenuService,
-		public maintenanceBannerService: MaintenanceBannerService,
 	) {}
 
 	ngOnInit(): void {

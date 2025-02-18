@@ -11,7 +11,6 @@ import { TechnicalSettingsLayoutComponent } from './technical-settings-layout/te
 import { UserSettingsLayoutComponent } from './user-settings-layout/user-settings-layout.component';
 import { AuthLayoutComponent } from './auth-layout/auth-layout.component';
 import { SharedModule } from '@shared/shared.module';
-import { AlertsModule } from '@modules/v2/alerts/alerts.module';
 import { HeaderComponent } from '@shared/components/header/header.component';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 @NgModule({
@@ -27,6 +26,6 @@ import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 		UserSettingsLayoutComponent,
 		AuthLayoutComponent,
 	],
-	imports: [CommonModule, RouterModule, SharedModule, AlertsModule, NgbModule],
+	imports: [CommonModule, RouterModule, SharedModule, NgbModule],
 })
 export class LayoutModule {}
