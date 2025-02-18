@@ -86,11 +86,6 @@ export class WeightedActionFormComponent implements OnInit, OnChanges {
 			['_id']: new FormControl(weightItem._id),
 		};
 		this.weightedFormArray.push(new FormGroup(formArrayControls));
-		this.weightedFormArray.controls.forEach(control => {
-			formArrayControls[this.value.key].valueChanges.subscribe(value => {
-				this.calculateWeightTotalScoreValue({ value, index: this.weightedFormArray.controls.indexOf(control) });
-			});
-		});
 	}
 
 	loadWeightedActionFields(): void {
@@ -126,12 +121,22 @@ export class WeightedActionFormComponent implements OnInit, OnChanges {
 				}
 			});
 	}
-	calculateWeightTotalScoreValue({ value, index }: { value: number; index: number }): void {
-		this.totalScore = this.weightedActionFormService.calculateTotalScore({
-			weightedFormValues: this.weightedFormArray.value,
-			updatedValue: value,
-			updatedIndex: index,
-		});
+
+	calculateWeightTotalScoreValue({ value, index }: { value: number | string | Event; index: number }): void {
+		const weightTotalScoreValue =
+			typeof value === 'number'
+				? value
+				: typeof value === 'string'
+				? Number(value)
+				: Number((value.target as HTMLInputElement)?.value);
+
+		if (!isNaN(weightTotalScoreValue)) {
+			this.totalScore = this.weightedActionFormService.calculateTotalScore({
+				weightedFormValues: this.weightedFormArray.value,
+				updatedValue: weightTotalScoreValue,
+				updatedIndex: index,
+			});
+		}
 	}
 
 	getWeightedFormConfigFields() {

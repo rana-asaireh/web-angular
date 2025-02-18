@@ -13,6 +13,7 @@
 							[disabled]="field.disabled"
 							[formGroup]="$any(weightForm)"
 							[inputData]="field.inputData"
+							(change)="calculateWeightTotalScoreValue({ value: $event, index: i })"
 						></hyr-dynamic-input-painter>
 					</div>
 				</div>
