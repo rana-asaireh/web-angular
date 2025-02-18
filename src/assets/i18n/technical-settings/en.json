@@ -164,7 +164,8 @@
             "sso": "Single sign-on",
             "saml sso": "SAML Single Sign-on",
             "app_id_url": "App Id URL",
-            "private_key": "Private key"
+            "private_key": "Private key",
+            "allowed_user_types": "Allowed User Types"
         },
         "default_currency": "Default Currency",
         "currency_exchange_settings": "Currency Exchange Settings",
