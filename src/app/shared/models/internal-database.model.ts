@@ -146,9 +146,10 @@ export interface SelectedSpecialtyItem {
 	specialty_level: { _id?: string; name?: string };
 }
 
-export interface internalDatabaseFieldView {
+export interface InternalDatabaseFieldView {
 	type: string;
 	key: string;
 	label: string;
 	parentKey?: string;
+	translationsPrefix?: string;
 }

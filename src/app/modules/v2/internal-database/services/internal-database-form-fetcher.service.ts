@@ -1,14 +1,14 @@
 import { Injectable } from '@angular/core';
 import { RegistrationFormService } from '@modules/job-seeker/registration-form/services/registration-form.service';
 import { COMPOSITE } from '@shared/constants/general';
-import { internalDatabaseFieldView } from '@shared/models/internal-database.model';
+import { InternalDatabaseFieldView } from '@shared/models/internal-database.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class InternalDatabaseFormFetcherService {
-	internalDatabaseFieldsView: internalDatabaseFieldView[] = [];
+	internalDatabaseFieldsView: InternalDatabaseFieldView[] = [];
 
 	constructor(
 		private websiteSettingService: WebsiteSettingsService,
@@ -25,8 +25,11 @@ export class InternalDatabaseFormFetcherService {
 			registrationForm.steps.forEach(step => {
 				step.sections.forEach(section => {
 					section.fields
-						.filter(({ visible_to_internal_database_view = false }) => visible_to_internal_database_view)
-						.forEach(({ type = '', key = '', label = '', children = [] }) => {
+						.filter(
+							({ visible_to_internal_database_view = false, type = '' }) =>
+								visible_to_internal_database_view || type === COMPOSITE,
+						)
+						.forEach(({ type = '', key = '', label = '', children = [], config = {} }) => {
 							if (type === COMPOSITE) {
 								children
 									.filter(
@@ -38,10 +41,16 @@ export class InternalDatabaseFormFetcherService {
 											key: field.key,
 											label: field.label,
 											parentKey: key,
+											translationsPrefix: config?.translationsPrefix,
 										});
 									});
 							} else {
-								this.internalDatabaseFieldsView.push({ type, key, label });
+								this.internalDatabaseFieldsView.push({
+									type,
+									key,
+									label,
+									translationsPrefix: config?.translationsPrefix,
+								});
 							}
 						});
 				});
