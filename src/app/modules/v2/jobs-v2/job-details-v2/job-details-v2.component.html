@@ -338,8 +338,11 @@
 							<div class="text-color">
 								<span
 									*ngIf="jobDetails?.extra_details?.sector?.translations?.[currentUserLanguage]?.job_post ||jobDetails?.extra_details?.sector?.job_post"
-									>{{ jobDetails?.extra_details?.sector?.translations?.[currentUserLanguage]?.job_post ||jobDetails?.extra_details?.sector?.job_post }}</span
 								>
+									<hyr-text>
+										{{ jobDetails?.extra_details?.sector?.translations?.[currentUserLanguage]?.job_post ||jobDetails?.extra_details?.sector?.job_post }}
+									</hyr-text>
+								</span>
 								<hyr-skeleton-loader *ngIf="isLoadingData"></hyr-skeleton-loader>
 								<span
 									*ngIf="!(jobDetails?.extra_details?.sector?.translations?.[currentUserLanguage]?.job_post ||jobDetails?.extra_details?.sector?.job_post) && !isLoadingData"
@@ -610,6 +613,7 @@
 					class="mb-2 col-12"
 					*ngIf="checkFieldIfExists(item) && !websiteSettingsService.isHiddenField(item.label)"
 				>
+					{{ item.label }}
 					<hyr-primary-card-wrapper [showHeader]="false">
 						<ng-template #itemTemplate>
 							<div class="mb-2 font-weight-bolder">{{ 'job_seeker.' + item.label | translate }}</div>
@@ -617,8 +621,11 @@
 								<span
 									class="text-capitalize"
 									*ngIf="item.label !== 'joining_date' && item.label !== 'driving_license'"
-									>{{ item.value }}</span
 								>
+									<hyr-text>
+										{{ item.value }}
+									</hyr-text>
+								</span>
 								<div *ngIf="item.label === 'joining_date'" class="text-color">
 									<span *ngIf="item.value; else elseBlock">
 										<hyr-date [date]="item.value" formatType="date"></hyr-date>
