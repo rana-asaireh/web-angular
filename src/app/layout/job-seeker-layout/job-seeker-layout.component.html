@@ -1,27 +1,25 @@
-<div class="min-h-100">
+<div class="d-flex flex-column min-h-100">
 	<hyr-maintenance-banner></hyr-maintenance-banner>
-	<div class="d-flex flex-column">
-		<div class="sticky-top w-100 bg-white">
-			<hyr-header></hyr-header>
+	<div class="sticky-top w-100 bg-white">
+		<hyr-header></hyr-header>
+	</div>
+	<div class="d-flex w-100 flex-grow-1 content-container page-body-content">
+		<div class="col-auto px-0">
+			<hyr-main-nav-menu
+				*ngIf="
+					currentUrl !== '/job-seeker' &&
+					currentUrl !== '/job-seeker/complete-registration' &&
+					currentUrl !== '/job-seeker/registration-forms-list'
+				"
+			></hyr-main-nav-menu>
 		</div>
-		<div class="d-flex w-100 flex-grow-1 content-container page-body-content">
-			<div class="col-auto px-0">
-				<hyr-main-nav-menu
-					*ngIf="
-						currentUrl !== '/job-seeker' &&
-						currentUrl !== '/job-seeker/complete-registration' &&
-						currentUrl !== '/job-seeker/registration-forms-list'
-					"
-				></hyr-main-nav-menu>
-			</div>
-			<div class="d-flex align-items-baseline flex-column w-100 z-index-1 p-3 main-content">
-				<div class="w-100">
-					<router-outlet></router-outlet>
-				</div>
+		<div class="d-flex align-items-baseline flex-column w-100 z-index-1 p-3 main-content">
+			<div class="w-100">
+				<router-outlet></router-outlet>
 			</div>
 		</div>
-		<div class="w-100 p-3">
-			<hyr-footer></hyr-footer>
-		</div>
+	</div>
+	<div class="w-100 p-3">
+		<hyr-footer></hyr-footer>
 	</div>
 </div>
