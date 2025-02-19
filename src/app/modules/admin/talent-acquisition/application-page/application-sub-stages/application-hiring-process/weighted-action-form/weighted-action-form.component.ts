@@ -99,7 +99,7 @@ export class WeightedActionFormComponent implements OnInit, OnChanges {
 		this.totalScore = this.weightedActionFormService.calculateTotalScore({
 			weightedFormValues: this.weightedFormArray.value,
 			updatedValue: 0,
-			updatedIndex: -1,
+			updatedIndex: -1, // -1 means no index is updated yet (initial state), and the entire total score should be recalculated
 		});
 	}
 
