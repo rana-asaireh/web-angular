@@ -367,9 +367,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 				label: 'talent_acquisition.edit_internal_database_fields',
 				type: 'custom',
 				action: () => {
-					this.router.navigate([`admin/internal-database/edit/${this.applicantData.jobseeker._id}`], {
-						queryParams: this.route.snapshot.queryParams,
-					});
+					this.router.navigate([`admin/internal-database/edit/${this.applicantData.jobseeker._id}`]);
 				},
 				isAllowed: this.isAllowedCheck[APPLICANT_ACTIONS_KEYS.EDIT_INTERNAL_DATABASE_FIELDS](),
 			},

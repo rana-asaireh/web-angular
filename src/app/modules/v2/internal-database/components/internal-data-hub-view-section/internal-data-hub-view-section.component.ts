@@ -14,5 +14,5 @@ export class InternalDataHubViewSectionComponent {
 	INPUT_BUILDER_TYPES = INPUT_BUILDER_TYPES;
 	apiPaths = apiPaths;
 
-	constructor(public internalDatabaseService: InternalDataHubFormFetcherService) {}
+	constructor(public internalDataHubFormFetcherService: InternalDataHubFormFetcherService) {}
 }

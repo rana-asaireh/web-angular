@@ -1,7 +1,7 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
-import { InternalDatabaseRoutingModule } from './internal-data-hub-routing.module';
+import { InternalDataHubRoutingModule } from './internal-data-hub-routing.module';
 import { SharedModule } from '@shared/shared.module';
 import { InternalDataHubViewSectionComponent } from './components/internal-data-hub-view-section/internal-data-hub-view-section.component';
 import { GetVisibleValidValues } from './pipes/has-visible-valid-values.pipe';
@@ -20,7 +20,7 @@ import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 		InternalDataHubSingleFieldValueFormCompositeComponent,
 		InternalDataHubCollapseBarComponent,
 	],
-	imports: [CommonModule, SharedModule, NgbModule, InternalDatabaseRoutingModule],
+	imports: [CommonModule, SharedModule, NgbModule, InternalDataHubRoutingModule],
 	exports: [InternalDataHubViewSectionComponent, InternalDataHubCollapseBarComponent],
 })
 export class InternalDataHubModule {}

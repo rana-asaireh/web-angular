@@ -8,7 +8,7 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 	providedIn: 'root',
 })
 export class InternalDataHubFormFetcherService {
-	internalDatabaseFieldsView: InternalDataHubFieldView[] = [];
+	internalDataHubFieldsView: InternalDataHubFieldView[] = [];
 
 	constructor(
 		private websiteSettingService: WebsiteSettingsService,
@@ -36,7 +36,7 @@ export class InternalDataHubFormFetcherService {
 										({ visible_to_internal_database_view }) => visible_to_internal_database_view,
 									)
 									.forEach(field => {
-										this.internalDatabaseFieldsView.push({
+										this.internalDataHubFieldsView.push({
 											type: field.type,
 											key: field.key,
 											label: field.label,
@@ -45,7 +45,7 @@ export class InternalDataHubFormFetcherService {
 										});
 									});
 							} else {
-								this.internalDatabaseFieldsView.push({
+								this.internalDataHubFieldsView.push({
 									type,
 									key,
 									label,

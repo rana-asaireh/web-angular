@@ -134,7 +134,6 @@
 			(profileUpdated)="this.profileUpdated.emit()"
 		></hyr-skills-languages-form>
 	</div>
-	<!-- TODO :  remove old version of internal database -->
 
 	<hyr-primary-card-wrapper
 		*ngIf="
@@ -153,7 +152,7 @@
 </div>
 <hyr-primary-card-wrapper
 	[showHeader]="false"
-	*ngIf="profile?.from_internal_data_hub && internalDataHubFormFetcherService?.internalDatabaseFieldsView?.length"
+	*ngIf="profile?.from_internal_data_hub && internalDataHubFormFetcherService?.internalDataHubFieldsView?.length"
 >
 	<ng-template #itemTemplate>
 		<hyr-internal-data-hub-view-section

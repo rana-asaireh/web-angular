@@ -1,38 +1,38 @@
 <div class="row" [ngClass]="[isProfile ? ' row-gap-1' : 'row-gap-3']">
-	<ng-container *ngFor="let internalDatabaseField of internalDatabaseService?.internalDatabaseFieldsView">
+	<ng-container *ngFor="let internalDataHubFieldView of internalDataHubFormFetcherService?.internalDataHubFieldsView">
 		<div
 			class="d-flex flex-column flex-wrap text-left fs-16"
 			[ngClass]="[isProfile ? 'col-12' : 'col-12 col-md-6']"
 		>
 			<div class="d-flex flex-column row-gap-1">
 				<div [ngClass]="[isProfile ? 'text-headings' : 'text-color']" class="font-weight-bold">
-					{{ 'fields_list.' + internalDatabaseField.label | translate }}
+					{{ 'fields_list.' + internalDataHubFieldView.label | translate }}
 				</div>
 
 				<!-- COMPOSITE FIELD -->
 				<hyr-internal-data-hub-single-field-value-form-composite
 					*ngIf="
-						internalDatabaseField.parentKey &&
-						(internalDataHubFieldsValue | getVisibleValidValues: internalDatabaseField)?.length
+						internalDataHubFieldView.parentKey &&
+						(internalDataHubFieldsValue | getVisibleValidValues: internalDataHubFieldView)?.length
 					"
 					[internalDataHubFieldsValue]="
-						internalDataHubFieldsValue | getVisibleValidValues: internalDatabaseField
+						internalDataHubFieldsValue | getVisibleValidValues: internalDataHubFieldView
 					"
-					[InternalDataHubFieldView]="internalDatabaseField"
+					[InternalDataHubFieldView]="internalDataHubFieldView"
 				></hyr-internal-data-hub-single-field-value-form-composite>
 
 				<!-- SINGLE_FIELD -->
 				<hyr-internal-data-hub-single-field-value
-					*ngIf="!internalDatabaseField.parentKey && internalDataHubFieldsValue?.[internalDatabaseField.key]"
+					*ngIf="!internalDataHubFieldView.parentKey && internalDataHubFieldsValue?.[internalDataHubFieldView.key]"
 					[internalDataHubFieldsValue]="internalDataHubFieldsValue"
-					[InternalDataHubFieldView]="internalDatabaseField"
+					[InternalDataHubFieldView]="internalDataHubFieldView"
 				>
 				</hyr-internal-data-hub-single-field-value>
 
 				<!-- EMPTY_FIELD -->
 				<span
 					class="text-color"
-					*ngIf="(!internalDatabaseField.parentKey&& !internalDataHubFieldsValue?.[internalDatabaseField.key]) || (internalDatabaseField.parentKey &&  !(internalDataHubFieldsValue | getVisibleValidValues : internalDatabaseField)?.length)"
+					*ngIf="(!internalDataHubFieldView.parentKey&& !internalDataHubFieldsValue?.[internalDataHubFieldView.key]) || (internalDataHubFieldView.parentKey &&  !(internalDataHubFieldsValue | getVisibleValidValues : internalDataHubFieldView)?.length)"
 					>{{ 'others.not_found' | translate }}</span
 				>
 			</div>
