@@ -1597,7 +1597,7 @@
         },
         "form_builder": {
             "visibility" : "الرؤية",
-            "visible_to_internal_database_view" : "مرئي لقاعدة البيانات الداخلية",
+            "visible_to_internal_data_hub_view" : "مرئي لمركز البيانات الداخلي",
             "label_ar": "التسمية باللغة العربية",
             "label_en": "التسمية باللغة الإنجليزية",
             "career_fair": "معرض الوظائف",

@@ -26,14 +26,14 @@ export class InternalDataHubFormFetcherService {
 				step.sections.forEach(section => {
 					section.fields
 						.filter(
-							({ visible_to_internal_database_view = false, type = '' }) =>
-								visible_to_internal_database_view || type === COMPOSITE,
+							({ visible_to_internal_data_hub_view = false, type = '' }) =>
+								visible_to_internal_data_hub_view || type === COMPOSITE,
 						)
 						.forEach(({ type = '', key = '', label = '', children = [], config = {} }) => {
 							if (type === COMPOSITE) {
 								children
 									.filter(
-										({ visible_to_internal_database_view }) => visible_to_internal_database_view,
+										({ visible_to_internal_data_hub_view }) => visible_to_internal_data_hub_view,
 									)
 									.forEach(field => {
 										this.internalDataHubFieldsView.push({
