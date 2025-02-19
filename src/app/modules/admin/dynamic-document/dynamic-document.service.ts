@@ -30,7 +30,6 @@ import { TableService } from '@shared/services/table.service';
 import { Hospital } from '@shared/models/hospital.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { ArabicFullName } from '@shared/models/arabic-full-name-model';
 
 @Injectable({
 	providedIn: 'root',
@@ -328,7 +327,9 @@ export class DynamicDocumentService {
 							},
 							{
 								name: '${Applicant_Name_AR}',
-								value: this.getFullNameInArabic({ fullNameArFields }),
+								value: [firstNameAr, fatherNameAr, grandFatherNameAr, lastNameAr]
+									.filter(Boolean)
+									.join(' '),
 							},
 						];
 
@@ -623,16 +624,5 @@ export class DynamicDocumentService {
 		return {
 			cells: [degree, totalYearsOfStudy, graduationDate, university, grade, countryCity],
 		};
-	}
-
-	getFullNameInArabic({ fullNameArFields }: { fullNameArFields: ArabicFullName }): string {
-		const {
-			_first_name_ar_text_input: firstName,
-			_father_name_ar_text_input: fatherName,
-			_grand_father_name_ar_text_input: grandFatherName,
-			_last_name_ar_text_input: lastName,
-		} = fullNameArFields;
-
-		return [firstName, fatherName, grandFatherName, lastName].filter(Boolean).join(' ');
 	}
 }
