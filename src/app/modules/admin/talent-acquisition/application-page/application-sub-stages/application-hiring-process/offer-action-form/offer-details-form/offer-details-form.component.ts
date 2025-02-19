@@ -1158,7 +1158,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			_first_name_ar_text_input: firstNameAr = '',
 			_last_name_ar_text_input: lastNameAr = '',
 			_father_name_ar_text_input: fatherNameAr = '',
-			grand_father_name_ar_text_input: grandFatherNameAr = '',
+			_grand_father_name_ar_text_input: grandFatherNameAr = '',
 		} = fullNameArFields;
 
 		const variablesToReplace = [
@@ -1623,7 +1623,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 
 		const firstName = fullNameFields._first_name_ar_text_input;
 		const fatherName = fullNameFields._father_name_ar_text_input;
-		const grandFatherName = fullNameFields.grand_father_name_ar_text_input;
+		const grandFatherName = fullNameFields._grand_father_name_ar_text_input;
 		const lastName = fullNameFields._last_name_ar_text_input;
 
 		return [firstName, fatherName, grandFatherName, lastName].filter(Boolean).join(' ');
