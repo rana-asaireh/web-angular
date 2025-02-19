@@ -1,7 +1,6 @@
 <div
 	class="w-100"
 	*ngIf="
-		websiteSettings?.internal_database &&
 		profile?.from_internal_data_hub &&
 		profile?.internal_data_hub_fields &&
 		canViewInternalDataHubDetails &&
@@ -13,7 +12,7 @@
 		(click)="collapse.toggle()"
 	>
 		<div class="font-weight-bold text-color">
-			{{ 'candidate_search.internal_database_fields' | translate }}
+			{{ 'candidate_search.internal_data_hub_fields' | translate }}
 		</div>
 		<i
 			class="fs-24"

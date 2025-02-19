@@ -56,9 +56,11 @@ export class InternalDataHubBuilderComponent implements OnInit {
 		combineLatest([
 			this.registrationFormService.getInternalDataHubForm(),
 			this.internalDataHubService.getInternalDataHubFields({ id: this.jobseekerId }),
-		]).subscribe(([registrationForm, internalDatabaseData]) => {
+		]).subscribe(([registrationForm, internalDataHubValues]) => {
 			this.registrationForm = registrationForm;
-			this.jobSeekerInternalDataHubData = internalDatabaseData;
+			this.jobSeekerInternalDataHubData = internalDataHubValues;
+			this.internalDataHubService.handleMultipleDropdownListValue({ registrationForm, internalDataHubValues });
+
 			this.registrationForm.steps.forEach((step: RegistrationFormStep) => {
 				this.registrationStepFormGroup.patchValue({
 					id: step._id,

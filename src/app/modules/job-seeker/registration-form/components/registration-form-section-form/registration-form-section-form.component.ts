@@ -565,6 +565,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 
 	generateCastFieldValue(value: any, field: DynamicInput): any {
 		let fieldValue;
+
 		if (Array.isArray(value)) {
 			if (field.type === INPUT_BUILDER_TYPES.DROPDOWN_VALUES && field.multiple) {
 				fieldValue = value.map((item: Item) => {

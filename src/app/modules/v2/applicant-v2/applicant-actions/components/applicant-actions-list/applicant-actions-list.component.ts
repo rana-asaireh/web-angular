@@ -393,7 +393,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 			{
 				key: APPLICANT_ACTIONS_KEYS.EDIT_INTERNAL_DATA_HUB_FIELDS,
 				icon: 'ri-pencil-fill',
-				label: 'talent_acquisition.edit_internal_database_fields',
+				label: 'talent_acquisition.edit_internal_data_hub_fields',
 				type: 'custom',
 				action: () => {
 					this.router.navigate([`admin/internal-data-hub/edit/${this.applicantData.jobseeker._id}`], {

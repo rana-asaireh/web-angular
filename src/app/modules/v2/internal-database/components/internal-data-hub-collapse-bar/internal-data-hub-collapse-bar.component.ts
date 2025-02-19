@@ -14,7 +14,7 @@ export class InternalDataHubCollapseBarComponent implements OnInit {
 	@Input() websiteSettings!: WebsiteSettings;
 	@Input() profile!: JobSeeker;
 	canViewInternalDataHubDetails = false;
-	internalDatabaseSectionCollapsed = false;
+	internalDatabaseSectionCollapsed = true;
 	constructor(
 		private currentUserService: CurrentUserService,
 		public internalDataHubFormFetcherService: InternalDataHubFormFetcherService,
