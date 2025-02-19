@@ -54,7 +54,7 @@ export class InternalDataHubBuilderComponent implements OnInit {
 
 	loadInternalDatabaseFormAndData(): void {
 		combineLatest([
-			this.registrationFormService.getInternalDatabaseForm(),
+			this.registrationFormService.getInternalDataHubForm(),
 			this.internalDataHubService.getInternalDataHubFields({ id: this.jobseekerId }),
 		]).subscribe(([registrationForm, internalDatabaseData]) => {
 			this.registrationForm = registrationForm;

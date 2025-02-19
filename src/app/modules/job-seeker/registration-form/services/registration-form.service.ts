@@ -23,8 +23,9 @@ export class RegistrationFormService {
 			params,
 		});
 	}
-	getInternalDatabaseForm(): Observable<RegistrationForm> {
-		return this.http.get<RegistrationForm>(`${apiPaths.jobSeeker.getInternalDatabaseForm}`);
+
+	getInternalDataHubForm(): Observable<RegistrationForm> {
+		return this.http.get<RegistrationForm>(`${apiPaths.jobSeeker.getInternalDataHubForm}`);
 	}
 
 	activateRegistrationForm(registrationFormId: string): Observable<any> {

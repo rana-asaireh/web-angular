@@ -21,7 +21,7 @@ export class InternalDataHubFormFetcherService {
 	}
 
 	fetchAndPrepareInternalDatabaseFormView(): void {
-		this.registrationFormService.getInternalDatabaseForm().subscribe(registrationForm => {
+		this.registrationFormService.getInternalDataHubForm().subscribe(registrationForm => {
 			registrationForm.steps.forEach(step => {
 				step.sections.forEach(section => {
 					section.fields
