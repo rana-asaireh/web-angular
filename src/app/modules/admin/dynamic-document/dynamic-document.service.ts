@@ -149,6 +149,7 @@ export class DynamicDocumentService {
 							_father_name_ar_text_input: fatherNameAr,
 							_first_name_ar_text_input: firstNameAr,
 							_last_name_ar_text_input: lastNameAr,
+							_grand_father_name_ar_text_input: grandFatherNameAr,
 						} = fullNameArFields;
 						const summaryOfQualificationTable = this.generateSummaryOfQualificationsTable({
 							// Because type in Applicant is used in too many places, so we create this type
@@ -328,6 +329,16 @@ export class DynamicDocumentService {
 							{
 								name: '${Project_Location}',
 								value: this.getProjectLocations({ projectLocations, comma }),
+							},
+							{
+								name: '${Grand_Father_Name_AR}',
+								value: grandFatherNameAr || '',
+							},
+							{
+								name: '${Applicant_Name_AR}',
+								value: [firstNameAr, fatherNameAr, grandFatherNameAr, lastNameAr]
+									.filter(Boolean)
+									.join(' '),
 							},
 						];
 
