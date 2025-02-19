@@ -24,7 +24,7 @@ import { Subscription, interval } from 'rxjs';
 import { AiCvDownloadOptionsModalComponent } from 'src/app/modules/job-seeker/profile/profile-components/general-information/ai-cv-download-options-modal/ai-cv-download-options-modal.component';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { UsersService } from 'src/app/modules/admin/users/services/users.service';
-import { InternalDatabaseFormFetcherService } from '@modules/v2/internal-database/services/internal-database-form-fetcher.service';
+import { InternalDataHubFormFetcherService } from '@modules/v2/internal-database/services/internal-data-hub-form-fetcher.service';
 
 @Component({
 	selector: 'hyr-profile-general-info',
@@ -50,6 +50,7 @@ export class ProfileGeneralInfoComponent implements OnInit, OnChanges, OnDestroy
 		APPLICANT_ACTIONS_KEYS.SHOW_APPLICANT_HISTORY,
 		APPLICANT_ACTIONS_KEYS.ADD_TO_FOLDER,
 		APPLICANT_ACTIONS_KEYS.MOVE_TO_INTERNAL_DATABASE,
+		APPLICANT_ACTIONS_KEYS.MOVE_TO_INTERNAL_DATA_HUB,
 		APPLICANT_ACTIONS_KEYS.APPLY_APPLICANT,
 		APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_BLACKLIST,
 		APPLICANT_ACTIONS_KEYS.REMOVE_CANDIDATE_FROM_BLACKLIST,
@@ -79,7 +80,7 @@ export class ProfileGeneralInfoComponent implements OnInit, OnChanges, OnDestroy
 		private route: ActivatedRoute,
 		public currentUserService: CurrentUserService,
 		private usersService: UsersService,
-		public internalDatabaseFormFetcherService: InternalDatabaseFormFetcherService,
+		public internalDataHubFormFetcherService: InternalDataHubFormFetcherService,
 	) {}
 
 	ngOnInit(): void {

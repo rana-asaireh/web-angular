@@ -175,4 +175,6 @@ export interface Profile {
 	twitter_url?: string;
 	grandfather_name?: string;
 	is_profile_ai_parsed?: boolean;
+	from_internal_data_hub?: boolean;
+	internal_data_hub_fields?: any;
 }

@@ -1,0 +1,31 @@
+<div
+	class="w-100"
+	*ngIf="
+		websiteSettings?.internal_database &&
+		profile?.from_internal_data_hub &&
+		profile?.internal_data_hub_fields &&
+		canViewInternalDataHubDetails &&
+		internalDataHubFormFetcherService?.internalDatabaseFieldsView?.length
+	"
+>
+	<div
+		class="d-flex justify-content-between align-items-center border-top border-bottom p-3 cursor-pointer"
+		(click)="collapse.toggle()"
+	>
+		<div class="font-weight-bold text-color">
+			{{ 'candidate_search.internal_database_fields' | translate }}
+		</div>
+		<i
+			class="fs-24"
+			[ngClass]="[internalDatabaseSectionCollapsed ? 'ri-arrow-down-s-line' : 'ri-arrow-up-s-line ']"
+		>
+		</i>
+	</div>
+	<div #collapse="ngbCollapse" [(ngbCollapse)]="internalDatabaseSectionCollapsed" class="w-100">
+		<div class="p-3">
+			<hyr-internal-data-hub-view-section
+				[internalDataHubFieldsValue]="profile?.internal_data_hub_fields"
+			></hyr-internal-data-hub-view-section>
+		</div>
+	</div>
+</div>

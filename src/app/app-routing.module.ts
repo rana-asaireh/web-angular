@@ -201,17 +201,17 @@ const routes: Routes = [
 					import('./modules/admin/visa-management/visa-management.module').then(m => m.VisaManagementModule),
 			},
 			{
-				path: 'internal-database-v1',
+				path: 'internal-database',
 				loadChildren: () =>
 					import('./modules/admin/internal-database/internal-database.module').then(
 						m => m.InternalDatabaseModule,
 					),
 			},
 			{
-				path: 'internal-database',
+				path: 'internal-data-hub',
 				loadChildren: () =>
-					import('./modules/v2/internal-database/internal-database.module').then(
-						m => m.InternalDatabaseModule,
+					import('./modules/v2/internal-database/internal-data-hub.module').then(
+						m => m.InternalDataHubModule,
 					),
 			},
 			{

@@ -9,7 +9,7 @@ import { Observable } from 'rxjs';
 export class InternalDatabaseV1Guard implements CanActivate {
 	constructor(private websiteSettingsService: WebsiteSettingsService) {}
 	canActivate(): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
-		const { internal_database, internal_database_form_v2 } = this.websiteSettingsService.getWebsiteSettings();
-		return !!internal_database && !internal_database_form_v2;
+		const { internal_database } = this.websiteSettingsService.getWebsiteSettings();
+		return !!internal_database;
 	}
 }

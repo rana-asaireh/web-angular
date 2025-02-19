@@ -648,6 +648,15 @@ export class SettingsFormComponent implements OnInit {
 			isSwitch: true,
 		},
 	};
+	internalDataHubInput: DynamicInput = {
+		key: 'enable_internal_data_hub',
+		label: 'technical_settings.enable_internal_data_hub',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
 	filterByOrg: DynamicInput = {
 		key: 'filter_by_org',
 		label: 'technical_settings.filter_by_org_structure',
@@ -1689,6 +1698,7 @@ export class SettingsFormComponent implements OnInit {
 				password_life_time_enabled,
 				show_candidate_document,
 				internal_database,
+				enable_internal_data_hub,
 				performance_measurement_enabled,
 				hide_jobs_filter_from_candidate_side,
 				hide_jobs_from_candidate_side,
@@ -1921,6 +1931,7 @@ export class SettingsFormComponent implements OnInit {
 			this.switchPasswordUsersEnability(this.isPasswordLifeTimeEnabled);
 			formValue.show_candidate_document = show_candidate_document;
 			formValue.internal_database = !!internal_database;
+			formValue.enable_internal_data_hub = enable_internal_data_hub;
 			this.performanceMeasurementEnabled = {
 				...this.performanceMeasurementEnabled,
 				value: performance_measurement_enabled,
@@ -2264,6 +2275,7 @@ export class SettingsFormComponent implements OnInit {
 				password_life_time_enabled,
 				show_candidate_document,
 				internal_database,
+				enable_internal_data_hub,
 				performance_measurement_enabled,
 				hide_jobs_filter_from_candidate_side,
 				show_job_suggestions,
@@ -2487,6 +2499,7 @@ export class SettingsFormComponent implements OnInit {
 				online_meeting: this.meetingSetting,
 				show_candidate_document,
 				internal_database,
+				enable_internal_data_hub,
 				performance_measurement_enabled: !!performance_measurement_enabled,
 				hide_jobs_filter_from_candidate_side: !!hide_jobs_filter_from_candidate_side,
 				show_job_suggestions: !!show_job_suggestions,

@@ -1,7 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { FormArray, FormControl, FormGroup } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
-import { InternalDatabaseService } from '@modules/admin/internal-database/service/internal-database.service';
 import { REDIRECT_AFTER_TIME } from '@shared/constants/general';
 import { RegistrationForm, RegistrationFormStep } from '@shared/models/registration-form.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
@@ -9,17 +8,18 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { combineLatest } from 'rxjs';
 import { RegistrationFormService } from 'src/app/modules/job-seeker/registration-form/services/registration-form.service';
+import { InternalDataHubService } from '../../services/internal-data-hub.service';
 
 @Component({
-	selector: 'hyr-internal-database-builder',
-	templateUrl: './internal-database-builder.component.html',
-	styleUrls: ['./internal-database-builder.component.scss'],
+	selector: 'hyr-internal-data-hub-builder',
+	templateUrl: './internal-data-hub-builder.component.html',
+	styleUrls: ['./internal-data-hub-builder.component.scss'],
 })
-export class InternalDatabaseBuilderComponent implements OnInit {
+export class InternalDataHubBuilderComponent implements OnInit {
 	isEditMode = false;
 	registrationForm!: RegistrationForm;
 	websiteSettings!: WebsiteSettings;
-	jobSeekerInternalDatabaseData: any;
+	jobSeekerInternalDataHubData: any;
 	jobseekerId = '';
 	isSubmitDisabled = false;
 	registrationStepFormGroup = new FormGroup({
@@ -32,7 +32,7 @@ export class InternalDatabaseBuilderComponent implements OnInit {
 		private router: Router,
 		private websiteSettingsService: WebsiteSettingsService,
 		private registrationFormService: RegistrationFormService,
-		private internalDatabaseService: InternalDatabaseService,
+		private internalDataHubService: InternalDataHubService,
 		private toastService: ToastService,
 	) {}
 
@@ -55,10 +55,10 @@ export class InternalDatabaseBuilderComponent implements OnInit {
 	loadInternalDatabaseFormAndData(): void {
 		combineLatest([
 			this.registrationFormService.getInternalDatabaseForm(),
-			this.internalDatabaseService.getInternalDatabaseFields(this.jobseekerId),
+			this.internalDataHubService.getInternalDataHubFields({ id: this.jobseekerId }),
 		]).subscribe(([registrationForm, internalDatabaseData]) => {
 			this.registrationForm = registrationForm;
-			this.jobSeekerInternalDatabaseData = internalDatabaseData;
+			this.jobSeekerInternalDataHubData = internalDatabaseData;
 			this.registrationForm.steps.forEach((step: RegistrationFormStep) => {
 				this.registrationStepFormGroup.patchValue({
 					id: step._id,
@@ -71,11 +71,11 @@ export class InternalDatabaseBuilderComponent implements OnInit {
 		this.registrationStepFormGroup.markAllAsTouched();
 
 		this.isSubmitDisabled = true;
-		this.internalDatabaseService
-			.updateInternalDatabaseFields(
-				this.jobseekerId,
-				this.registrationFormService.formatRegistraionFormData(this.registrationStepFormGroup.value),
-			)
+		this.internalDataHubService
+			.updateInternalDatabaseFields({
+				id: this.jobseekerId,
+				payload: this.registrationFormService.formatRegistraionFormData(this.registrationStepFormGroup.value),
+			})
 			.subscribe(
 				() => {
 					this.toastService.showToastMessage({ message: 'internal_database.employee_updated_successfully' });

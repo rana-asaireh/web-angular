@@ -43,6 +43,7 @@ import { InterviewService } from '../../../../../admin/talent-acquisition/servic
 import { getAlpha } from '@shared/utilities/url';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { LANGUAGE } from '@shared/constants/website-settings';
+import { InternalDataHubService } from '@modules/v2/internal-database/services/internal-data-hub.service';
 
 @Component({
 	selector: 'hyr-applicant-actions-list',
@@ -60,6 +61,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 		private agencyService: AgencyService,
 		private router: Router,
 		private internalDatabaseService: InternalDatabaseService,
+		private internalDataHubService: InternalDataHubService,
 		private websiteSettingsService: WebsiteSettingsService,
 		private downloadProfileService: DownloadProfileService,
 		private talentAcquistionService: TalentAcquisitionService,
@@ -99,6 +101,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 		shareToHiringManager: () => this.shareToHiringManager(),
 		removeFromFolder: () => this.removeFromFolder(),
 		moveToInternalDatabase: () => this.moveToInternalDatabase(),
+		moveToInternalDataHub: () => this.moveToInternalDataHub(),
 		moveToBlacklist: () => this.moveToBlacklist(),
 		removeFromBlacklist: () => this.removeFromBlacklist(),
 	};
@@ -110,11 +113,9 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 	isAllowedCheck: { [key in string]: Function } = {};
 	language = '';
 	LANGUAGE = LANGUAGE;
-	internalDatabasePath = '';
 	ngOnInit(): void {
 		this.language = this.currentUserService.getCurrentLanguage();
 		this.generateIsAllowedCheck();
-		this.getInternalDatabasePath();
 	}
 
 	// to take the changes when some inputs change like in the profile mainly when add to blacklist or remove
@@ -184,12 +185,6 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 			}
 		});
 		this.isFirstLoad = false;
-	}
-
-	getInternalDatabasePath(): void {
-		this.internalDatabasePath = `admin/internal-database${
-			this.websiteSettings?.internal_database_form_v2 ? '' : '-v1'
-		}`;
 	}
 
 	generateActionsList(): void {
@@ -362,7 +357,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 				label: 'talent_acquisition.view_internal_database_fields',
 				type: 'custom',
 				action: () => {
-					this.router.navigate([`${this.internalDatabasePath}/view/${this.applicantData.jobseeker._id}`]);
+					this.router.navigate([`admin/internal-database/view/${this.applicantData.jobseeker._id}`]);
 				},
 				isAllowed: this.isAllowedCheck[APPLICANT_ACTIONS_KEYS.VIEW_INTERNAL_DATABASE_FIELDS](),
 			},
@@ -372,7 +367,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 				label: 'talent_acquisition.edit_internal_database_fields',
 				type: 'custom',
 				action: () => {
-					this.router.navigate([`${this.internalDatabasePath}/edit/${this.applicantData.jobseeker._id}`], {
+					this.router.navigate([`admin/internal-database/edit/${this.applicantData.jobseeker._id}`], {
 						queryParams: this.route.snapshot.queryParams,
 					});
 				},
@@ -386,6 +381,37 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 				message: 'confirm_move_to_internal_database',
 				actionName: 'moveToInternalDatabase',
 				isAllowed: this.isAllowedCheck[APPLICANT_ACTIONS_KEYS.MOVE_TO_INTERNAL_DATABASE](),
+			},
+			{
+				key: APPLICANT_ACTIONS_KEYS.VIEW_INTERNAL_DATA_HUB_FIELDS,
+				icon: 'ri-eye-fill',
+				label: 'talent_acquisition.view_internal_data_hub_fields',
+				type: 'custom',
+				action: () => {
+					this.router.navigate([`admin/internal-data-hub/view/${this.applicantData.jobseeker._id}`]);
+				},
+				isAllowed: this.isAllowedCheck[APPLICANT_ACTIONS_KEYS.VIEW_INTERNAL_DATA_HUB_FIELDS](),
+			},
+			{
+				key: APPLICANT_ACTIONS_KEYS.EDIT_INTERNAL_DATA_HUB_FIELDS,
+				icon: 'ri-pencil-fill',
+				label: 'talent_acquisition.edit_internal_database_fields',
+				type: 'custom',
+				action: () => {
+					this.router.navigate([`admin/internal-data-hub/edit/${this.applicantData.jobseeker._id}`], {
+						queryParams: this.route.snapshot.queryParams,
+					});
+				},
+				isAllowed: this.isAllowedCheck[APPLICANT_ACTIONS_KEYS.EDIT_INTERNAL_DATA_HUB_FIELDS](),
+			},
+			{
+				key: APPLICANT_ACTIONS_KEYS.MOVE_TO_INTERNAL_DATA_HUB,
+				icon: 'ri-clockwise-2-line',
+				label: 'talent_acquisition.move_to_internal_data_hub_key',
+				type: 'confirmation',
+				message: 'confirm_move_to_internal_data_hub',
+				actionName: 'moveToInternalDataHub',
+				isAllowed: this.isAllowedCheck[APPLICANT_ACTIONS_KEYS.MOVE_TO_INTERNAL_DATA_HUB](),
 			},
 			{
 				key: APPLICANT_ACTIONS_KEYS.SHOW_JOB_DETAILS,
@@ -808,6 +834,18 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 		});
 	}
 
+	moveToInternalDataHub(): void {
+		this.internalDataHubService.moveToInternalDataHub({ id: this.applicantData.jobseeker._id }).subscribe(() => {
+			this.toastService.show(
+				this.translateService.instant('talent_acquisition.moved_to_internal_data_hub_successfully'),
+				{
+					classname: 'bg-success text-light',
+				},
+			);
+			this.movedToInternalDatabase.emit();
+		});
+	}
+
 	addTags($event: any): void {
 		this.tagsAdded.emit($event);
 		this.closeModal();
@@ -953,6 +991,21 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 				}),
 			[APPLICANT_ACTIONS_KEYS.MOVE_TO_INTERNAL_DATABASE]: () =>
 				this.permissionsService.isAllowedAction('move_to_internal_database', {
+					applicationData: this.applicantData,
+					websiteSettings: this.websiteSettings,
+				}),
+			[APPLICANT_ACTIONS_KEYS.MOVE_TO_INTERNAL_DATA_HUB]: () =>
+				this.permissionsService.isAllowedAction(APPLICANT_ACTIONS_KEYS.MOVE_TO_INTERNAL_DATA_HUB, {
+					applicationData: this.applicantData,
+					websiteSettings: this.websiteSettings,
+				}),
+			[APPLICANT_ACTIONS_KEYS.VIEW_INTERNAL_DATA_HUB_FIELDS]: () =>
+				this.permissionsService.isAllowedAction(APPLICANT_ACTIONS_KEYS.VIEW_INTERNAL_DATA_HUB_FIELDS, {
+					applicationData: this.applicantData,
+					websiteSettings: this.websiteSettings,
+				}),
+			[APPLICANT_ACTIONS_KEYS.EDIT_INTERNAL_DATA_HUB_FIELDS]: () =>
+				this.permissionsService.isAllowedAction(APPLICANT_ACTIONS_KEYS.EDIT_INTERNAL_DATA_HUB_FIELDS, {
 					applicationData: this.applicantData,
 					websiteSettings: this.websiteSettings,
 				}),

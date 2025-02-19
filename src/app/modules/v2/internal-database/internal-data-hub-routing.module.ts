@@ -1,20 +1,20 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { canEditInternalDatabaseGuard } from '@modules/admin/internal-database/guards/can-edit-internal-database.guard';
-import { InternalDatabaseBuilderComponent } from './components/internal-database-builder/internal-database-builder.component';
 import { canViewInternalDatabaseGuard } from '@modules/admin/internal-database/guards/can-view-internal-database.guard';
-import { InternalDatabaseGuard } from './guards/internal-database.guard';
+import { InternalDataHubGuard } from './guards/internal-data-hub.guard';
+import { InternalDataHubBuilderComponent } from './components/internal-data-hub-builder/internal-data-hub-builder.component';
 
 const routes: Routes = [
 	{
 		path: 'edit/:id',
-		component: InternalDatabaseBuilderComponent,
-		canActivate: [InternalDatabaseGuard, canEditInternalDatabaseGuard],
+		component: InternalDataHubBuilderComponent,
+		canActivate: [InternalDataHubGuard, canEditInternalDatabaseGuard],
 	},
 	{
 		path: 'view/:id',
-		component: InternalDatabaseBuilderComponent,
-		canActivate: [InternalDatabaseGuard, canViewInternalDatabaseGuard],
+		component: InternalDataHubBuilderComponent,
+		canActivate: [InternalDataHubGuard, canViewInternalDatabaseGuard],
 	},
 ];
 

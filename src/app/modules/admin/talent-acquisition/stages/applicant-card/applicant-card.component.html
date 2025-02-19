@@ -214,9 +214,7 @@
 					websiteSettings.internal_database &&
 					applicantData?.jobseeker?.from_internal_database &&
 					applicantData?.jobseeker?.internal_database_fields &&
-					openApplicationDetails &&
-					(internalDatabaseFormFetcherService?.internalDatabaseFieldsView?.length ||
-						!websiteSettings.internal_database_form_v2)
+					openApplicationDetails
 				"
 			>
 				<div
@@ -234,16 +232,7 @@
 					</i>
 				</div>
 				<div #collapse="ngbCollapse" [(ngbCollapse)]="internalDatabaseSectionCollapsed" class="w-100 p-3">
-					<hyr-internal-database-view-section
-						*ngIf="internalDatabaseFormFetcherService?.internalDatabaseFieldsView?.length"
-						[internalDatabaseFieldsValue]="applicantData.jobseeker?.internal_database_fields"
-					>
-					</hyr-internal-database-view-section>
-					<hyr-internal-database-section
-						*ngIf="!websiteSettings.internal_database_form_v2"
-						[candidateData]="applicantData.jobseeker"
-						[isProfile]="false"
-					>
+					<hyr-internal-database-section [candidateData]="applicantData.jobseeker" [isProfile]="false">
 					</hyr-internal-database-section>
 				</div>
 			</div>

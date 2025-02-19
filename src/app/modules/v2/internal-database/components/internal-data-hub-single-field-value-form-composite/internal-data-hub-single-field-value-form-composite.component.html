@@ -1,0 +1,10 @@
+<div class="d-flex">
+	<ng-container *ngFor="let item of internalDataHubFieldsValue; let last = last">
+		<hyr-internal-data-hub-single-field-value
+			[internalDataHubFieldsValue]="item"
+			[InternalDataHubFieldView]="InternalDataHubFieldView"
+		>
+		</hyr-internal-data-hub-single-field-value
+		><span class="mr-1" *ngIf="!last">{{ 'others.comma_v4' | translate }}</span>
+	</ng-container>
+</div>

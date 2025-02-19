@@ -6,10 +6,9 @@ import { Observable } from 'rxjs';
 @Injectable({
 	providedIn: 'root',
 })
-export class InternalDatabaseGuard implements CanActivate {
+export class InternalDataHubGuard implements CanActivate {
 	constructor(private websiteSettingsService: WebsiteSettingsService) {}
 	canActivate(): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
-		const { internal_database, internal_database_form_v2 } = this.websiteSettingsService.getWebsiteSettings();
-		return !!internal_database && internal_database_form_v2;
+		return this.websiteSettingsService.getWebsiteSettings().enable_internal_data_hub;
 	}
 }

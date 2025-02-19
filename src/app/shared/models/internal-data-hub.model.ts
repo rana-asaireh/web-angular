@@ -1,0 +1,7 @@
+export interface InternalDataHubFieldView {
+	type: string;
+	key: string;
+	label: string;
+	parentKey?: string;
+	translationsPrefix?: string;
+}

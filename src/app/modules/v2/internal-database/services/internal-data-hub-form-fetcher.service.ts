@@ -1,21 +1,21 @@
 import { Injectable } from '@angular/core';
 import { RegistrationFormService } from '@modules/job-seeker/registration-form/services/registration-form.service';
 import { COMPOSITE } from '@shared/constants/general';
-import { InternalDatabaseFieldView } from '@shared/models/internal-database.model';
+import { InternalDataHubFieldView } from '@shared/models/internal-data-hub.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Injectable({
 	providedIn: 'root',
 })
-export class InternalDatabaseFormFetcherService {
-	internalDatabaseFieldsView: InternalDatabaseFieldView[] = [];
+export class InternalDataHubFormFetcherService {
+	internalDatabaseFieldsView: InternalDataHubFieldView[] = [];
 
 	constructor(
 		private websiteSettingService: WebsiteSettingsService,
 		private registrationFormService: RegistrationFormService,
 	) {
-		const { internal_database, internal_database_form_v2 } = this.websiteSettingService.getWebsiteSettings();
-		if (internal_database && internal_database_form_v2) {
+		const { enable_internal_data_hub } = this.websiteSettingService.getWebsiteSettings();
+		if (enable_internal_data_hub) {
 			this.fetchAndPrepareInternalDatabaseFormView();
 		}
 	}

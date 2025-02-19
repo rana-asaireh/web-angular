@@ -2,7 +2,6 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 
-import { InternalDatabaseRoutingModule } from './internal-database-routing.module';
 import { SharedModule } from '@shared/shared.module';
 import { ReactiveFormsModule } from '@angular/forms';
 import { EditEmployeeFormComponent } from './edit-employee-form/edit-employee-form.component';
@@ -21,6 +20,7 @@ import { EmployeeCompensationAndBenefitFormModalComponent } from './edit-employe
 import { EmployeeJobDetailsFormModalComponent } from './edit-employee-form/employee-job-details-form/employee-job-details-form-modal/employee-job-details-form-modal.component';
 import { EmployeeSpecialtiesSectionComponent } from './edit-employee-form/employee-specialties-section/employee-specialties-section.component';
 import { EmployeeSpecialtyFormModalComponent } from './edit-employee-form/employee-specialties-section/employee-specialty-form-modal/employee-specialty-form-modal.component';
+import { InternalHubRoutingModule } from './internal-database-routing.module';
 @NgModule({
 	declarations: [
 		EditEmployeeFormComponent,
@@ -40,6 +40,6 @@ import { EmployeeSpecialtyFormModalComponent } from './edit-employee-form/employ
 		EmployeeSpecialtiesSectionComponent,
 		EmployeeSpecialtyFormModalComponent,
 	],
-	imports: [CommonModule, InternalDatabaseRoutingModule, SharedModule, ReactiveFormsModule, NgbModule],
+	imports: [CommonModule, InternalHubRoutingModule, SharedModule, ReactiveFormsModule, NgbModule],
 })
 export class InternalDatabaseModule {}

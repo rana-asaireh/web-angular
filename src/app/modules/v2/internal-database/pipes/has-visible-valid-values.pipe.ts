@@ -1,14 +1,14 @@
 import { Pipe, PipeTransform } from '@angular/core';
-import { InternalDatabaseFieldView } from '@shared/models/internal-database.model';
+import { InternalDataHubFieldView } from '@shared/models/internal-data-hub.model';
 
 @Pipe({
 	name: 'getVisibleValidValues',
 	pure: true,
 })
 export class GetVisibleValidValues implements PipeTransform {
-	transform(internalDatabaseFieldsValue: any, internalDatabaseFieldView: InternalDatabaseFieldView): string[] {
-		return internalDatabaseFieldsValue?.[internalDatabaseFieldView.parentKey || '']?.filter(
-			(field: any) => field?.[internalDatabaseFieldView.key],
+	transform(internalDataHubFieldsValue: any, internalDataHubFieldView: InternalDataHubFieldView): string[] {
+		return internalDataHubFieldsValue?.[internalDataHubFieldView.parentKey || '']?.filter(
+			(field: any) => field?.[internalDataHubFieldView.key],
 		);
 	}
 }

@@ -25,7 +25,7 @@ import { ProfileGeneralInfoCardComponent } from './components/profile-v2/profile
 import { ProfileSchemaBuilderSingularComponent } from './components/profile-v2/profile-schema-builder/profile-schema-builder-singular/profile-schema-builder-singular.component';
 import { ProfileSchemaBuilderMultipleBadgedValuesComponent } from './components/profile-v2/profile-schema-builder/profile-schema-builder-multiple-badged-values/profile-schema-builder-multiple-badged-values.component';
 import { ProfileSchemaBuilderCustomViewHeaderComponent } from './components/profile-v2/profile-schema-builder/profile-schema-builder-custom-view-header/profile-schema-builder-custom-view-header.component';
-import { InternalDatabaseModule } from '../internal-database/internal-database.module';
+import { InternalDataHubModule } from '../internal-database/internal-data-hub.module';
 const declarations = [
 	ProfileV2Component,
 	ProfileSubmitModalComponent,
@@ -61,7 +61,7 @@ const declarations = [
 		NgbTooltipModule,
 		JobSeekerModule,
 		ApplicantActionsModule,
-		InternalDatabaseModule,
+		InternalDataHubModule,
 	],
 	exports: [...declarations],
 	providers: [LocalizedDatePipe],
