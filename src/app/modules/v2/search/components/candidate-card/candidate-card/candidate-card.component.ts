@@ -208,7 +208,7 @@ export class CandidateCardComponent implements OnInit, OnChanges {
 		});
 	}
 
-	movedToInternalDatabase(): void {
+	convertedUserToInternal(): void {
 		this.filtersV2Service.latestActiveFilter = '';
 		this.loadCandidate();
 	}

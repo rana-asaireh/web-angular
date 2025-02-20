@@ -8,6 +8,7 @@ import { Observable } from 'rxjs';
 })
 export class InternalDataHubGuard implements CanActivate {
 	constructor(private websiteSettingsService: WebsiteSettingsService) {}
+
 	canActivate(): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
 		return this.websiteSettingsService.getWebsiteSettings().enable_internal_data_hub;
 	}

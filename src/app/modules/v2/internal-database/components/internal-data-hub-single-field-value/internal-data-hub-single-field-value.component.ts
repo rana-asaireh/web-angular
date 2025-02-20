@@ -13,5 +13,4 @@ export class InternalDataHubSingleFieldValueComponent {
 	@Input() internalDataHubFieldsValue: any;
 	INPUT_BUILDER_TYPES = INPUT_BUILDER_TYPES;
 	apiPaths = apiPaths;
-	constructor() {}
 }

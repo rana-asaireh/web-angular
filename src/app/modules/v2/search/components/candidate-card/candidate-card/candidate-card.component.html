@@ -15,7 +15,7 @@
 					[websiteSettings]="websiteSettings"
 					(tagsAdded)="addTags({ event: $event })"
 					(removedFromFolder)="removedFromFolder.emit()"
-					(movedToInternalDatabase)="movedToInternalDatabase()"
+					(convertedUserToInternal)="convertedUserToInternal()"
 					size="btn-md"
 					(actionPerformed)="loadCandidate()"
 				></hyr-applicant-actions-list>

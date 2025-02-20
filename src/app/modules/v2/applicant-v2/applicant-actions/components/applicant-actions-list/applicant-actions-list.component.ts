@@ -76,7 +76,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 	@Output() tagsAdded = new EventEmitter<any>();
 	@Output() removedFromFolder = new EventEmitter<any>();
 	@Output() actionPerformed = new EventEmitter<{ actionName: string } | undefined>();
-	@Output() movedToInternalDatabase = new EventEmitter<any>();
+	@Output() convertedUserToInternal = new EventEmitter<any>();
 	@Output() navigateToAnotherApplication = new EventEmitter();
 	@ViewChild('videoModal') videoModal: any;
 	@ViewChild('ratingModal') ratingModal: any;
@@ -99,11 +99,11 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 	actionsMethods = {
 		shortlist: () => this.moveToShortList(),
 		shareToHiringManager: () => this.shareToHiringManager(),
-		removeFromFolder: () => this.removeFromFolder(),
-		moveToInternalDatabase: () => this.moveToInternalDatabase(),
-		moveToInternalDataHub: () => this.moveToInternalDataHub(),
-		moveToBlacklist: () => this.moveToBlacklist(),
-		removeFromBlacklist: () => this.removeFromBlacklist(),
+		[APPLICANT_ACTIONS_KEYS.REMOVE_FROM_FOLDER]: () => this.removeFromFolder(),
+		[APPLICANT_ACTIONS_KEYS.MOVE_TO_INTERNAL_DATABASE]: () => this.moveToInternalDatabase(),
+		[APPLICANT_ACTIONS_KEYS.MOVE_TO_INTERNAL_DATA_HUB]: () => this.moveToInternalDataHub(),
+		[APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_BLACKLIST]: () => this.moveToBlacklist(),
+		[APPLICANT_ACTIONS_KEYS.REMOVE_CANDIDATE_FROM_BLACKLIST]: () => this.removeFromBlacklist(),
 	};
 	folderList: any = {};
 	candidateRating!: Rating[];
@@ -210,7 +210,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 				type: 'confirmation',
 				message: 'sure_to_move_this_candidate_to_blacklist_new',
 				label: 'talent_acquisition.move_to_blacklist_v1',
-				actionName: 'moveToBlacklist',
+				actionName: APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_BLACKLIST,
 				isAllowed: this.isAllowedCheck[APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_BLACKLIST](),
 			},
 			{
@@ -219,7 +219,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 				label: 'talent_acquisition.remove_from_blacklist_v1',
 				type: 'confirmation',
 				message: 'sure_to_remove_this_candidate_from_blacklist',
-				actionName: 'removeFromBlacklist',
+				actionName: APPLICANT_ACTIONS_KEYS.REMOVE_CANDIDATE_FROM_BLACKLIST,
 				isAllowed: this.isAllowedCheck[APPLICANT_ACTIONS_KEYS.REMOVE_CANDIDATE_FROM_BLACKLIST](),
 			},
 			{
@@ -336,7 +336,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 				type: 'confirmation',
 				label: 'talent_acquisition.remove_from_folder',
 				message: 'confirm_remove_from_folder',
-				actionName: 'removeFromFolder',
+				actionName: APPLICANT_ACTIONS_KEYS.REMOVE_FROM_FOLDER,
 				isAllowed: this.isAllowedCheck[APPLICANT_ACTIONS_KEYS.REMOVE_FROM_FOLDER](),
 			},
 			{
@@ -377,7 +377,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 				label: 'talent_acquisition.move_to_internal_database_key',
 				type: 'confirmation',
 				message: 'confirm_move_to_internal_database',
-				actionName: 'moveToInternalDatabase',
+				actionName: APPLICANT_ACTIONS_KEYS.MOVE_TO_INTERNAL_DATABASE,
 				isAllowed: this.isAllowedCheck[APPLICANT_ACTIONS_KEYS.MOVE_TO_INTERNAL_DATABASE](),
 			},
 			{
@@ -408,7 +408,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 				label: 'talent_acquisition.move_to_internal_data_hub_key',
 				type: 'confirmation',
 				message: 'confirm_move_to_internal_data_hub',
-				actionName: 'moveToInternalDataHub',
+				actionName: APPLICANT_ACTIONS_KEYS.MOVE_TO_INTERNAL_DATA_HUB,
 				isAllowed: this.isAllowedCheck[APPLICANT_ACTIONS_KEYS.MOVE_TO_INTERNAL_DATA_HUB](),
 			},
 			{
@@ -828,7 +828,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 					classname: 'bg-success text-light',
 				},
 			);
-			this.movedToInternalDatabase.emit();
+			this.convertedUserToInternal.emit();
 		});
 	}
 
@@ -837,7 +837,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 			this.toastService.showToastMessage({
 				message: 'talent_acquisition.moved_to_internal_data_hub_successfully',
 			});
-			this.movedToInternalDatabase.emit();
+			this.convertedUserToInternal.emit();
 		});
 	}
 

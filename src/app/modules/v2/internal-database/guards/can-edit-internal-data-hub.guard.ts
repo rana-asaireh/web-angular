@@ -9,6 +9,7 @@ import { Observable } from 'rxjs';
 })
 export class CanEditInternalDataHubGuard implements CanActivate {
 	constructor(private currentUserService: CurrentUserService) {}
+
 	canActivate(): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
 		return this.currentUserService.hasPermission(ADMIN_ROLES.INTERNAL_DATA_HUB_EDIT_DETAILS);
 	}
