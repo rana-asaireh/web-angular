@@ -6,7 +6,7 @@ import JobPostRoutes from './job-post/job-post-routes';
 import MultiEmployerRoutes from './multi-employer/multi-employer-routes';
 import InternalDatabaseRoutes from './internal-database-routes';
 import { NgModule } from '@angular/core';
-import { InternalDatabaseV1Guard } from '../internal-database/guards/internal-database-v1.guard';
+import { InternalDatabaseGuard } from '../internal-database/guards/internal-database.guard';
 import { DropdownListGuard } from './dropdown-list.guard';
 import { DropdownValuesListGuard } from './dropdown-values-list.guard';
 import { MultiEmployerComponent } from './multi-employer/multi-employer.component';
@@ -24,7 +24,7 @@ const routes: Routes = [
 		path: 'internal-database',
 		component: JobPostComponent,
 		children: InternalDatabaseRoutes,
-		canActivate: [DropdownListGuard, InternalDatabaseV1Guard],
+		canActivate: [DropdownListGuard, InternalDatabaseGuard],
 	},
 	{
 		path: 'multi-employer',

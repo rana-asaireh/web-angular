@@ -94,16 +94,19 @@ export class PermissionsService {
 					(this.currentUserService.hasPermission(ADMIN_ROLES.INTERNAL_DATABASE_VIEW_DETAILS) &&
 						action === 'view_internal_database_fields'))
 			);
-		} else if (action === 'edit_internal_data_hub_fields' || action === 'view_internal_data_hub_fields') {
+		} else if (
+			action === APPLICANT_ACTIONS_KEYS.EDIT_INTERNAL_DATA_HUB_FIELDS ||
+			action === APPLICANT_ACTIONS_KEYS.VIEW_INTERNAL_DATA_HUB_FIELDS
+		) {
 			return (
 				this.router.url.includes('candidate-search') &&
 				!this.router.url.includes('profile') &&
 				additionalData?.websiteSettings?.enable_internal_data_hub &&
 				additionalData?.applicationData?.jobseeker?.from_internal_data_hub &&
 				((this.currentUserService.hasPermission(ADMIN_ROLES.INTERNAL_DATA_HUB_EDIT_DETAILS) &&
-					action === 'edit_internal_data_hub_fields') ||
+					action === APPLICANT_ACTIONS_KEYS.EDIT_INTERNAL_DATA_HUB_FIELDS) ||
 					(this.currentUserService.hasPermission(ADMIN_ROLES.INTERNAL_DATA_HUB_VIEW_DETAILS) &&
-						action === 'view_internal_data_hub_fields'))
+						action === APPLICANT_ACTIONS_KEYS.VIEW_INTERNAL_DATA_HUB_FIELDS))
 			);
 		} else if (action === 'move_to_internal_database') {
 			return (
@@ -114,7 +117,7 @@ export class PermissionsService {
 				this.currentUserService.hasPermission(ADMIN_ROLES.INTERNAL_DATABASE_CONVERT) &&
 				!additionalData.websiteSettings.multi_employer_enabled
 			);
-		} else if (action === 'move_to_internal_data_hub') {
+		} else if (action === APPLICANT_ACTIONS_KEYS.MOVE_TO_INTERNAL_DATA_HUB) {
 			return (
 				this.router.url.includes('candidate-search') &&
 				!this.router.url.includes('profile') &&

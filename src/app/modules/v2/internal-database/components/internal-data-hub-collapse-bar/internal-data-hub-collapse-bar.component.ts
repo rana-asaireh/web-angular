@@ -21,6 +21,10 @@ export class InternalDataHubCollapseBarComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
+		this.initializePermissions();
+	}
+
+	initializePermissions(): void {
 		this.canViewInternalDataHubDetails = this.currentUserService.hasPermission(
 			ADMIN_ROLES.INTERNAL_DATA_HUB_VIEW_DETAILS,
 		);

@@ -834,12 +834,9 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 
 	moveToInternalDataHub(): void {
 		this.internalDataHubService.moveToInternalDataHub({ id: this.applicantData.jobseeker._id }).subscribe(() => {
-			this.toastService.show(
-				this.translateService.instant('talent_acquisition.moved_to_internal_data_hub_successfully'),
-				{
-					classname: 'bg-success text-light',
-				},
-			);
+			this.toastService.showToastMessage({
+				message: 'talent_acquisition.moved_to_internal_data_hub_successfully',
+			});
 			this.movedToInternalDatabase.emit();
 		});
 	}

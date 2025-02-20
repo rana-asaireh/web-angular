@@ -24,7 +24,7 @@ export class InternalDataHubService {
 		return this.http.get(apiPaths.admin.internalDataHub.getInternalDataHubFields.replace('{id}', id));
 	}
 
-	updateInternalDatabaseFields({ id, payload }: { id: string; payload: RegistrationFormStep }): Observable<any> {
+	updateInternalDatabaseFields({ id, payload }: { id: string; payload: RegistrationFormStep }): Observable<{}> {
 		return this.http.put(apiPaths.admin.internalDataHub.updateInternalDataHubFields.replace('{id}', id), payload);
 	}
 
