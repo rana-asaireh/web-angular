@@ -367,6 +367,7 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 					subject: this.subjectValue,
 					content: this.editorContent,
 				};
+				this.templateData = { ...this.templateData, subject: this.subjectValue, content: this.editorContent };
 			} else if (this.alertType === ALERT_TYPE.NOTIFICATION) {
 				if (!this.templateData.notification_translations) {
 					this.templateData.notification_translations = {};
