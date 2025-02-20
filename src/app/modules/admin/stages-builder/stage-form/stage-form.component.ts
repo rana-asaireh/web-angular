@@ -943,4 +943,16 @@ export class StageFormComponent implements OnInit {
 				});
 		}
 	}
+
+	get isWeightedFormStageAction(): boolean {
+		return this.selectedAction?.name === this.ACTIONS.WEIGHTED_FORM;
+	}
+
+	get isOfferCycleStageAction(): boolean {
+		return this.selectedAction?.name === this.ACTIONS.OFFER_CYCLE;
+	}
+
+	get isChecklistWithUploadStageAction(): boolean {
+		return this.selectedAction?.name === this.ACTIONS.CHECKLIST_WITH_UPLOAD;
+	}
 }

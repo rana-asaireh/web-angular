@@ -1570,7 +1570,17 @@
          "level2_incharge": "Level 2",
          "send_by_email": "Send by Email",
          "dynamic_doc_emails": "Emails",
-         "dynamic_doc_emails_placeholder": "Type email addresses and press 'Enter'"
+         "dynamic_doc_emails_placeholder": "Type email addresses and press 'Enter'",
+         "number_of_fields": "Number of Fields",
+         "name_in_arabic": "Name in Arabic",
+         "name_in_english": "Name in English",
+         "weight": "Weight",
+         "total_score": "Total Score",
+         "value": "Value",
+         "calculated_score": "Calculated Score",
+         "field": "Field",
+         "criteria_name": "Criteria Name",
+         "weighted_form_submitted_successfully": "Weighted form submitted successfully"
     },
     "job_questions": {
         "name_v1": "Name",

@@ -90,6 +90,14 @@
 	>
 	</hyr-offer-action-form>
 
+	<hyr-weighted-action-form
+		*ngIf="isWeightedFormActionVisible"
+		[weightedFormActionFieldsData]="weightedActionFormData"
+		[applicationId]="application._id"
+		[currentStageId]="currentStage._id"
+	>
+	</hyr-weighted-action-form>
+
 	<hyr-boarding-action-form *ngIf="isBoardingListActionVisible"> </hyr-boarding-action-form>
 
 	<hyr-assessment-action-form
