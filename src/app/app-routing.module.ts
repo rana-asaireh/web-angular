@@ -210,7 +210,7 @@ const routes: Routes = [
 			{
 				path: 'internal-data-hub',
 				loadChildren: () =>
-					import('./modules/v2/internal-database/internal-data-hub.module').then(
+					import('./modules/v2/internal-data-hub/internal-data-hub.module').then(
 						m => m.InternalDataHubModule,
 					),
 			},

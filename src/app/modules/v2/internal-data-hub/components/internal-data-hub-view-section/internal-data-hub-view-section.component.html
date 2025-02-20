@@ -10,7 +10,7 @@
 				</div>
 
 				<!-- COMPOSITE FIELD -->
-				<hyr-internal-data-hub-single-field-value-form-composite
+				<hyr-internal-data-hub-composite-field-value
 					*ngIf="
 						internalDataHubFieldView.parentKey &&
 						(internalDataHubFieldsValue | getVisibleValidValues: internalDataHubFieldView)?.length
@@ -19,7 +19,7 @@
 						internalDataHubFieldsValue | getVisibleValidValues: internalDataHubFieldView
 					"
 					[InternalDataHubFieldView]="internalDataHubFieldView"
-				></hyr-internal-data-hub-single-field-value-form-composite>
+				></hyr-internal-data-hub-composite-field-value>
 
 				<!-- SINGLE_FIELD -->
 				<hyr-internal-data-hub-single-field-value

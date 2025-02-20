@@ -16,7 +16,7 @@ import { ADMIN_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { TagsService } from '@v2/profile-v2/services/tags.service';
 import { APPLICATION_STAGES } from '@shared/constants/stages';
-import { InternalDataHubFormFetcherService } from '@modules/v2/internal-database/services/internal-data-hub-form-fetcher.service';
+import { InternalDataHubFormFetcherService } from '@modules/v2/internal-data-hub/services/internal-data-hub-form-fetcher.service';
 
 @Component({
 	selector: 'hyr-applicant-card',

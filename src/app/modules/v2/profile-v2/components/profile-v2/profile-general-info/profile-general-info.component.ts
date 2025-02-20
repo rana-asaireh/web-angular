@@ -24,7 +24,7 @@ import { Subscription, interval } from 'rxjs';
 import { AiCvDownloadOptionsModalComponent } from 'src/app/modules/job-seeker/profile/profile-components/general-information/ai-cv-download-options-modal/ai-cv-download-options-modal.component';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { UsersService } from 'src/app/modules/admin/users/services/users.service';
-import { InternalDataHubFormFetcherService } from '@modules/v2/internal-database/services/internal-data-hub-form-fetcher.service';
+import { InternalDataHubFormFetcherService } from '@modules/v2/internal-data-hub/services/internal-data-hub-form-fetcher.service';
 
 @Component({
 	selector: 'hyr-profile-general-info',

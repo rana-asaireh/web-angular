@@ -19,7 +19,7 @@ import { Tag } from '@shared/models/tag.model';
 import { FormGroup } from '@angular/forms';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
-import { InternalDataHubFormFetcherService } from '@modules/v2/internal-database/services/internal-data-hub-form-fetcher.service';
+import { InternalDataHubFormFetcherService } from '@modules/v2/internal-data-hub/services/internal-data-hub-form-fetcher.service';
 
 @Component({
 	selector: 'hyr-candidate-card',

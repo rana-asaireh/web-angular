@@ -1,15 +1,13 @@
 <div class="d-flex justify-content-between align-items-center border-bottom pb-3">
-	<span class="text-capitalize font-weight-bold" *ngIf="isEditMode">
-		{{ 'internal_database.edit_employee' | translate }}
+	<span class="text-capitalize font-weight-bold">
+		{{ (isEditMode ? 'internal_database.edit_employee' : 'internal_database.view_employee') | translate }}
 	</span>
-	<span class="text-capitalize font-weight-bold" *ngIf="!isEditMode">
-		{{ 'internal_database.view_employee' | translate }}
-	</span>
+
 	<hyr-back></hyr-back>
 </div>
 <ng-container *ngIf="registrationForm">
 	<div *ngFor="let step of registrationForm?.steps">
-		<div class="mt-5" *ngFor="let section of step?.sections; let sectionIndex = index">
+		<div class="data-hub-section-container mt-5" *ngFor="let section of step?.sections; let sectionIndex = index">
 			<hyr-primary-card-wrapper>
 				<ng-template #headerTemplate>
 					<h6>{{ 'fields_list.' + section?.title | translate }}</h6>

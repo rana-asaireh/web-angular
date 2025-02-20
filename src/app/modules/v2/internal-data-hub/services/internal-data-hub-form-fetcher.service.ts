@@ -21,21 +21,24 @@ export class InternalDataHubFormFetcherService {
 	}
 
 	fetchAndPrepareInternalDatabaseFormView(): void {
-		this.registrationFormService.getInternalDataHubForm().subscribe(registrationForm => {
-			registrationForm.steps.forEach(step => {
-				step.sections.forEach(section => {
-					section.fields
-						.filter(
-							({ visible_to_internal_data_hub_view = false, type = '' }) =>
-								visible_to_internal_data_hub_view || type === COMPOSITE,
-						)
-						.forEach(({ type = '', key = '', label = '', children = [], config = {} }) => {
+		this.registrationFormService.getInternalDataHubForm().subscribe(({ steps }) => {
+			steps.forEach(({ sections }) => {
+				sections.forEach(({ fields }) => {
+					fields.forEach(
+						({
+							visible_to_internal_data_hub_view,
+							type = '',
+							key = '',
+							label = '',
+							children = [],
+							config = {},
+						}) => {
+							if (!visible_to_internal_data_hub_view) {
+								return;
+							}
 							if (type === COMPOSITE) {
-								children
-									.filter(
-										({ visible_to_internal_data_hub_view }) => visible_to_internal_data_hub_view,
-									)
-									.forEach(field => {
+								children.forEach(field => {
+									if (field.visible_to_internal_data_hub_view) {
 										this.internalDataHubFieldsView.push({
 											type: field.type,
 											key: field.key,
@@ -43,7 +46,8 @@ export class InternalDataHubFormFetcherService {
 											parentKey: key,
 											translationsPrefix: config?.translationsPrefix,
 										});
-									});
+									}
+								});
 							} else {
 								this.internalDataHubFieldsView.push({
 									type,
@@ -52,7 +56,8 @@ export class InternalDataHubFormFetcherService {
 									translationsPrefix: config?.translationsPrefix,
 								});
 							}
-						});
+						},
+					);
 				});
 			});
 		});

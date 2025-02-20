@@ -43,7 +43,7 @@ import { InterviewService } from '../../../../../admin/talent-acquisition/servic
 import { getAlpha } from '@shared/utilities/url';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { LANGUAGE } from '@shared/constants/website-settings';
-import { InternalDataHubService } from '@modules/v2/internal-database/services/internal-data-hub.service';
+import { InternalDataHubService } from '@modules/v2/internal-data-hub/services/internal-data-hub.service';
 
 @Component({
 	selector: 'hyr-applicant-actions-list',

@@ -12,7 +12,7 @@ import { SearchTagsContainerComponent } from './components/search-tags-v2/search
 import { CandidateCardComponent } from '@v2/search/components/candidate-card/candidate-card/candidate-card.component';
 import { ApplicantActionsModule } from '@v2/applicant-v2/applicant-actions/applicant-actions.module';
 import { ProfileV2Module } from '@v2/profile-v2/profile-v2.module';
-import { InternalDataHubModule } from '../internal-database/internal-data-hub.module';
+import { InternalDataHubModule } from '../internal-data-hub/internal-data-hub.module';
 
 @NgModule({
 	declarations: [

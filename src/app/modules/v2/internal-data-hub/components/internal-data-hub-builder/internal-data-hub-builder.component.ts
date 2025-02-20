@@ -40,7 +40,6 @@ export class InternalDataHubBuilderComponent implements OnInit {
 	ngOnInit(): void {
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.assignValuesFromUrlPath();
-
 		this.loadInternalDatabaseFormAndData();
 	}
 
