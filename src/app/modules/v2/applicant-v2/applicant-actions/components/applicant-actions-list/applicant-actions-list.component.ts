@@ -76,7 +76,6 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 	@Output() tagsAdded = new EventEmitter<any>();
 	@Output() removedFromFolder = new EventEmitter<any>();
 	@Output() actionPerformed = new EventEmitter<{ actionName: string } | undefined>();
-	@Output() convertedUserToInternal = new EventEmitter<any>();
 	@Output() navigateToAnotherApplication = new EventEmitter();
 	@ViewChild('videoModal') videoModal: any;
 	@ViewChild('ratingModal') ratingModal: any;
@@ -828,7 +827,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 					classname: 'bg-success text-light',
 				},
 			);
-			this.convertedUserToInternal.emit();
+			this.actionPerformed.emit();
 		});
 	}
 
@@ -837,7 +836,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 			this.toastService.showToastMessage({
 				message: 'talent_acquisition.moved_to_internal_data_hub_successfully',
 			});
-			this.convertedUserToInternal.emit();
+			this.actionPerformed.emit();
 		});
 	}
 

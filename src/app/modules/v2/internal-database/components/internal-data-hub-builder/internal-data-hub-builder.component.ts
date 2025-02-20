@@ -9,6 +9,7 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { combineLatest } from 'rxjs';
 import { RegistrationFormService } from 'src/app/modules/job-seeker/registration-form/services/registration-form.service';
 import { InternalDataHubService } from '../../services/internal-data-hub.service';
+import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 
 @Component({
 	selector: 'hyr-internal-data-hub-builder',
@@ -19,7 +20,7 @@ export class InternalDataHubBuilderComponent implements OnInit {
 	isEditMode = false;
 	registrationForm!: RegistrationForm;
 	websiteSettings!: WebsiteSettings;
-	jobSeekerInternalDataHubData: any;
+	jobSeekerInternalDataHubData!: any;
 	jobseekerId = '';
 	isSubmitDisabled = false;
 	registrationStepFormGroup = new FormGroup({
@@ -71,7 +72,10 @@ export class InternalDataHubBuilderComponent implements OnInit {
 
 	updateInternalDatabaseFields(): void {
 		this.registrationStepFormGroup.markAllAsTouched();
-
+		scrollToFirstInvalidControl();
+		if (!this.registrationStepFormGroup.valid) {
+			return;
+		}
 		this.isSubmitDisabled = true;
 		this.internalDataHubService
 			.updateInternalDatabaseFields({
@@ -82,7 +86,7 @@ export class InternalDataHubBuilderComponent implements OnInit {
 				() => {
 					this.toastService.showToastMessage({ message: 'internal_database.employee_updated_successfully' });
 					this.isSubmitDisabled = false;
-					this.navigatedToCandidateSearch();
+					this.navigateToCandidateSearch();
 				},
 				() => {
 					this.isSubmitDisabled = false;
@@ -90,7 +94,7 @@ export class InternalDataHubBuilderComponent implements OnInit {
 			);
 	}
 
-	navigatedToCandidateSearch(): void {
+	navigateToCandidateSearch(): void {
 		setTimeout(() => {
 			this.router.navigate(['admin/talent-acquisition/candidate-search'], {
 				queryParams: this.route.snapshot.queryParams,

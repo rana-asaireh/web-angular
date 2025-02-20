@@ -7,7 +7,7 @@
 <div class="d-flex flex-wrap row-gap-1 mx-n3 pb-4">
 	<div
 		[ngClass]="{
-			'col-lg-6 ': !field.children?.length && !field?.schemaConfig?.fullWidth,
+			'col-lg-6': !field.children?.length && !field?.schemaConfig?.fullWidth,
 			'd-contents': field.flat_field,
 			'col-12': (field.children?.length && !field.flat_field) || field?.schemaConfig?.fullWidth,
 			'd-none':

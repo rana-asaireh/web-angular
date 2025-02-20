@@ -8,5 +8,5 @@ import { InternalDataHubFieldView } from '@shared/models/internal-data-hub.model
 })
 export class InternalDataHubSingleFieldValueFormCompositeComponent {
 	@Input() InternalDataHubFieldView!: InternalDataHubFieldView;
-	@Input() internalDataHubFieldsValue: any;
+	@Input() internalDataHubFieldsValue!: any;
 }

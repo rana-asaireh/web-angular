@@ -10,7 +10,7 @@ import { InternalDataHubFieldView } from '@shared/models/internal-data-hub.model
 })
 export class InternalDataHubSingleFieldValueComponent {
 	@Input() InternalDataHubFieldView!: InternalDataHubFieldView;
-	@Input() internalDataHubFieldsValue: any;
+	@Input() internalDataHubFieldsValue!: any;
 	INPUT_BUILDER_TYPES = INPUT_BUILDER_TYPES;
 	apiPaths = apiPaths;
 }

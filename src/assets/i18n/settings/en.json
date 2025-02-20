@@ -1598,6 +1598,7 @@
         "number_of_questions":"No. of Questions"
     },
     "form_builder": {
+        "internal_data_hub":"Internal Data Hub",
         "visibility" : "Visibility",
         "visible_to_internal_data_hub_view" : "Visible for Internal Data Hub View",
         "is_sensitive_data": "Sensitive Data",

@@ -20,12 +20,12 @@
 			></hyr-form-input>
 		</div>
 
-		<div *ngIf="showVisibilityConfiguration" class="w-100 d-flex flex-column align-items-start row-gap-2">
+		<div *ngIf="showVisibilityConfiguration" class="d-flex flex-column align-items-start row-gap-2 w-100">
 			<div class="fs-16 font-weight-bold">
 				{{ 'settings.form_builder.visibility' | translate }}
 			</div>
 			<hyr-dynamic-input-painter
-				[inputData]="isVisibileToInternalDatabaseView"
+				[inputData]="isVisibleToInternalDatabaseView"
 				[formGroup]="formGroup"
 			></hyr-dynamic-input-painter>
 		</div>

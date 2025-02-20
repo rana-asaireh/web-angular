@@ -1596,6 +1596,7 @@
             "number_of_questions": "عدد الأسئلة"
         },
         "form_builder": {
+            "internal_data_hub":"مركز البيانات الداخلي",
             "visibility" : "الرؤية",
             "visible_to_internal_data_hub_view" : "مرئي لمركز البيانات الداخلي",
             "label_ar": "التسمية باللغة العربية",

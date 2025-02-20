@@ -24,7 +24,6 @@ export class SuggestedCandidateCardComponent implements OnInit, OnChanges {
 	@Output() selectCandidateCheckboxUpdated = new EventEmitter();
 	@Output() tagsAdded = new EventEmitter<any>();
 	@Output() removedFromFolder = new EventEmitter<any>();
-	@Output() convertedUserToInternal = new EventEmitter<any>();
 	@Output() applicationUpdated = new EventEmitter<any>();
 	applicant?: any;
 	numberOfSkillsToShow = 3;

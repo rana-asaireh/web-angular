@@ -350,7 +350,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			switchSize: 'sm',
 		},
 	};
-	isVisibileToInternalDatabaseView: DynamicInput = {
+	isVisibleToInternalDatabaseView: DynamicInput = {
 		key: 'visible_to_internal_data_hub_view',
 		label: 'settings.form_builder.visible_to_internal_data_hub_view',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
@@ -494,7 +494,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			this.canAcceptCustomValues.value = this.inputData?.config?.can_accept_custom_values;
 			this.minAge.answer = [this.inputData.validations?.minAge?.toString() || ''];
 			this.isBirthDate.value = this.inputData?.config?.is_birth_date;
-			this.isVisibileToInternalDatabaseView.value = this.inputData?.visible_to_internal_data_hub_view;
+			this.isVisibleToInternalDatabaseView.value = this.inputData?.visible_to_internal_data_hub_view;
 			this.pattern.answer = [this.inputData.validations?.pattern ? this.inputData.validations?.pattern + '' : ''];
 			this.prefix.answer = [this.inputData.config?.prefix || ''];
 			this.enableNumberOfCharactersLength.value = !!this.inputData.validations?.number_of_characters;

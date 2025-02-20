@@ -3,6 +3,7 @@ import { Injectable } from '@angular/core';
 import { apiPaths } from '@shared/api-paths';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DropdownItem } from '@shared/models/dropdown-list-item.model';
+import { InternalDataHubData } from '@shared/models/internal-data-hub.model';
 import {
 	RegistrationForm,
 	RegistrationFormSection,
@@ -20,8 +21,10 @@ export class InternalDataHubService {
 		return this.http.put(apiPaths.admin.internalDataHub.moveToInternalDataHub.replace('{id}', id), {});
 	}
 
-	getInternalDataHubFields({ id }: { id: string }): Observable<any> {
-		return this.http.get(apiPaths.admin.internalDataHub.getInternalDataHubFields.replace('{id}', id));
+	getInternalDataHubFields({ id }: { id: string }): Observable<InternalDataHubData> {
+		return this.http.get<InternalDataHubData>(
+			apiPaths.admin.internalDataHub.getInternalDataHubFields.replace('{id}', id),
+		);
 	}
 
 	updateInternalDatabaseFields({ id, payload }: { id: string; payload: RegistrationFormStep }): Observable<{}> {

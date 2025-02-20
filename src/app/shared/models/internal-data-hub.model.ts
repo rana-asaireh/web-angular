@@ -5,3 +5,7 @@ export interface InternalDataHubFieldView {
 	parentKey?: string;
 	translationsPrefix?: string;
 }
+
+export interface InternalDataHubData {
+	[key: string]: any;
+}

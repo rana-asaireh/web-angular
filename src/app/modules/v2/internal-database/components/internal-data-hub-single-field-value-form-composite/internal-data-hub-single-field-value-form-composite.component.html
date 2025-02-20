@@ -1,7 +1,7 @@
 <div class="d-flex">
-	<ng-container *ngFor="let item of internalDataHubFieldsValue; let last = last">
+	<ng-container *ngFor="let internalDataHubFieldValue of internalDataHubFieldsValue; let last = last">
 		<hyr-internal-data-hub-single-field-value
-			[internalDataHubFieldsValue]="item"
+			[internalDataHubFieldsValue]="internalDataHubFieldValue"
 			[InternalDataHubFieldView]="InternalDataHubFieldView"
 		>
 		</hyr-internal-data-hub-single-field-value
