@@ -352,5 +352,5 @@ export enum QUEUE_JOB_STATUS {
 export enum QUEUE_JOB_ACTION_TYPE {
 	CV_POPULATING = 'cv_populating',
 }
-export const FILE_TYPES = ['video', 'pdf', 'application/x-cfb', 'doc', 'docx'];
 export const DOCUMENT_FILE_TYPES = ['application/x-cfb', 'doc', 'docx'];
+export const FILE_TYPES = ['video', 'pdf',...DOCUMENT_FILE_TYPES ];
