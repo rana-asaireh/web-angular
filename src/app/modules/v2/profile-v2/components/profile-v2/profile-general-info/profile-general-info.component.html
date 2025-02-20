@@ -150,6 +150,17 @@
 		</ng-template>
 	</hyr-primary-card-wrapper>
 </div>
+<hyr-primary-card-wrapper
+	[showHeader]="false"
+	*ngIf="profile?.from_internal_data_hub && internalDataHubFormFetcherService?.internalDataHubFieldsView?.length"
+>
+	<ng-template #itemTemplate>
+		<hyr-internal-data-hub-view-section
+			[internalDataHubFieldsValue]="profile?.internal_data_hub_fields"
+		></hyr-internal-data-hub-view-section>
+	</ng-template>
+</hyr-primary-card-wrapper>
+
 <ng-template #empty>
 	<span class="text-color">{{ 'others.not_found' | translate }}</span>
 </ng-template>

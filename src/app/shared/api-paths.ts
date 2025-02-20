@@ -734,6 +734,11 @@ export const apiPaths = {
 			update: `${environment.apiPath}/job-seeker/{id}/internal-database`,
 			moveToInternalDatabase: `${environment.apiPath}/job-seeker/{id}/convert-to-internal-database`,
 		},
+		internalDataHub: {
+			getInternalDataHubFields: `${environment.apiPath}/job-seeker/{id}/internal-data-hub`,
+			updateInternalDataHubFields: `${environment.apiPath}/job-seeker/{id}/internal-data-hub`,
+			moveToInternalDataHub: `${environment.apiPath}/job-seeker/{id}/convert-to-internal-hub`,
+		},
 		dynamicDocuments: {
 			getAll: `${environment.apiPath}/dynamic-documents`,
 			getById: `${environment.apiPath}/dynamic-documents/{id}`,
@@ -776,6 +781,7 @@ export const apiPaths = {
 	jobSeeker: {
 		updateJobSeekerJoiningDate: `${environment.apiPath}/job-offer/{id}/update-joining-date`,
 		getRegistrationFormsList: `${environment.apiPath}/job-seeker-registration-form`,
+		getInternalDataHubForm: `${environment.apiPath}/job-seeker-registration-form/internal-data-hub-form`,
 		getRegistrationFormMainData: `${environment.apiPath}/job-seeker-registration-form/{id}`,
 		activateRegistrationForm: `${environment.apiPath}/job-seeker/active-registration-form`,
 		getCompleteSignupSchema: environment.apiPath + '/job-seeker-registration-form/main',

@@ -99,6 +99,8 @@ export interface JobSeeker {
 	registration_form: RegistrationForm;
 	internal_database_fields?: InternalDatabaseFields;
 	from_internal_database?: boolean;
+	internal_data_hub_fields?: any;
+	from_internal_data_hub?: boolean;
 	created_at?: Date;
 	preferred_currency?: Currency;
 	home_address?: string;

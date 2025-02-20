@@ -17,6 +17,7 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { TagsService } from '@v2/profile-v2/services/tags.service';
 import { APPLICATION_STAGES } from '@shared/constants/stages';
 import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
+import { InternalDataHubFormFetcherService } from '@modules/v2/internal-data-hub/services/internal-data-hub-form-fetcher.service';
 
 @Component({
 	selector: 'hyr-applicant-card',
@@ -69,6 +70,7 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 		private currentUserService: CurrentUserService,
 		private tagsService: TagsService,
 		private getFieldTranslation: getFieldTranslationPipe,
+		public internalDataHubFormFetcherService: InternalDataHubFormFetcherService,
 	) {}
 
 	get currentStageDisplayName(): string {

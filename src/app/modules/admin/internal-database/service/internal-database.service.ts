@@ -26,7 +26,6 @@ export class InternalDatabaseService {
 	moveToInternalDatabase(id: string): Observable<any> {
 		return this.http.put(apiPaths.admin.internalDatabase.moveToInternalDatabase.replace('{id}', id), {});
 	}
-
 	getModalConfigOptions(): any {
 		return {
 			ariaLabelledBy: 'modal-basic-title',

@@ -208,6 +208,13 @@ const routes: Routes = [
 					),
 			},
 			{
+				path: 'internal-data-hub',
+				loadChildren: () =>
+					import('./modules/v2/internal-data-hub/internal-data-hub.module').then(
+						m => m.InternalDataHubModule,
+					),
+			},
+			{
 				path: 'dynamic-documents',
 				loadChildren: () =>
 					import('./modules/admin/dynamic-document/dynamic-documents.module').then(

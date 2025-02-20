@@ -19,6 +19,7 @@ import { Tag } from '@shared/models/tag.model';
 import { FormGroup } from '@angular/forms';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { InternalDataHubFormFetcherService } from '@modules/v2/internal-data-hub/services/internal-data-hub-form-fetcher.service';
 
 @Component({
 	selector: 'hyr-candidate-card',
@@ -53,6 +54,9 @@ export class CandidateCardComponent implements OnInit, OnChanges {
 		'view_internal_database_fields',
 		'edit_internal_database_fields',
 		'move_to_internal_database',
+		'view_internal_data_hub_fields',
+		'edit_internal_data_hub_fields',
+		'move_to_internal_data_hub',
 		'move_candidate_to_blacklist',
 		'remove_candidate_from_blacklist',
 	];
@@ -83,6 +87,7 @@ export class CandidateCardComponent implements OnInit, OnChanges {
 		private filtersV2Service: FiltersV2Service,
 		private toastService: ToastService,
 		private tagsService: TagsService,
+		public internalDataHubFormFetcherService: InternalDataHubFormFetcherService,
 	) {}
 
 	ngOnInit(): void {
@@ -201,10 +206,5 @@ export class CandidateCardComponent implements OnInit, OnChanges {
 			});
 			this.loadCandidate();
 		});
-	}
-
-	movedToInternalDatabase(): void {
-		this.filtersV2Service.latestActiveFilter = '';
-		this.loadCandidate();
 	}
 }
