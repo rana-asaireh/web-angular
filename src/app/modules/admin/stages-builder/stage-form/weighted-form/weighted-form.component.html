@@ -9,11 +9,11 @@
 			></hyr-form-input>
 		</div>
 
-		<div *ngFor="let fieldData of weightedFormFieldsData; let i = index" class="mb-3 p-3">
+		<div *ngFor="let fieldData of weightedFormFields?.controls; let i = index" class="mb-3 p-3">
 			<div class="d-flex justify-content-between">
 				<p>
 					{{ 'settings.stages_builder.field' | translate }}
-					{{ fieldData.fieldIndex | number: FIELD_INDEX_DECIMAL_FORMAT }}
+					{{ i + 1 | number: FIELD_INDEX_DECIMAL_FORMAT }}
 				</p>
 				<hyr-button
 					type="btn-outline-danger"
@@ -22,8 +22,8 @@
 				></hyr-button>
 			</div>
 			<div class="row">
-				<div *ngFor="let inputField of fieldData.inputFields" class="col-md-4">
-					<hyr-dynamic-input-painter [formGroup]="fieldData.levelGroup" [inputData]="inputField.inputConfig">
+				<div *ngFor="let inputField of weightedFormService.inputsSchema" class="col-md-4">
+					<hyr-dynamic-input-painter [formGroup]="levelGroup({ index: i })" [inputData]="inputField">
 					</hyr-dynamic-input-painter>
 				</div>
 			</div>

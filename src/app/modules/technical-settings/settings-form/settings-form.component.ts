@@ -2509,7 +2509,6 @@ export class SettingsFormComponent implements OnInit {
 				approver_cycle_for_offer_requisition,
 				automatic_parsing_cv_enabled,
 				enable_offer_expiration_date,
-				// weighted_form_enabled,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(
 				() => {
