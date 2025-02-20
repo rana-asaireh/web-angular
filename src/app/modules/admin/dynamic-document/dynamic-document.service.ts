@@ -151,11 +151,17 @@ export class DynamicDocumentService {
 							lang,
 						});
 
+						let educationTableIsEmpty = true;
 						let educationInformationTable = '<table><tbody>';
 						education_information?.forEach(educationLevel => {
-							educationInformationTable += `<tr><td>${
-								educationLevel.educational_qualification?.job_seeker || ''
-							}</td><td>${educationLevel.field_of_study?.job_seeker || ''}</td></tr>`;
+							const qualification = educationLevel.educational_qualification?.job_seeker;
+							const fieldOfStudy = educationLevel.field_of_study?.job_seeker;
+							if (qualification || fieldOfStudy) {
+								educationTableIsEmpty = false;
+								educationInformationTable += `<tr><td>${qualification || ''}</td><td>${
+									fieldOfStudy || ''
+								}</td></tr>`;
+							}
 						});
 						educationInformationTable += '</tbody></table>';
 
@@ -221,7 +227,7 @@ export class DynamicDocumentService {
 							},
 							{
 								name: '${Candidate_Education_Levels}',
-								value: !!education_information?.length ? educationInformationTable : '',
+								value: !educationTableIsEmpty ? educationInformationTable : '',
 							},
 							{
 								name: '${Candidate_Work_Experience}',
@@ -257,7 +263,6 @@ export class DynamicDocumentService {
 								name: '${Age}',
 								value: () => {
 									if (date_of_birth) {
-										console.log('tes');
 										return new Date().getFullYear() - new Date(date_of_birth).getFullYear() + '';
 									}
 									return '';
