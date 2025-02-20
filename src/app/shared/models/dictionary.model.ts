@@ -14,6 +14,7 @@ export interface DictionaryItem {
 export interface DictionaryItemGetModel {
 	key: string;
 	category: string;
+	category_name: string;
 	value: DictionaryItem[];
 }
 
