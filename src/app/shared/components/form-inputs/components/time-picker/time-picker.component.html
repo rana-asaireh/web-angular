@@ -1,6 +1,6 @@
 <div class="d-flex flex-row gap align-items-baseline">
 	<hyr-dynamic-input-painter
-		[inputData]="initTimeInput({ key: TIME_PICKER_KEYS.HOUR_IN_12H })"
+		[inputData]="hours"
 		(textBoxChanged)="timeUpdated('hour')"
 		[formGroup]="timePickerFormGroup"
 		(focusout)="onBlur(hours?.key)"
@@ -9,7 +9,7 @@
 	></hyr-dynamic-input-painter>
 	<div>:</div>
 	<hyr-dynamic-input-painter
-		[inputData]="initTimeInput({ key: TIME_PICKER_KEYS.MINUTE })"
+		[inputData]="minutes"
 		[formGroup]="timePickerFormGroup"
 		(focusout)="onBlur(minutes?.key)"
 		(textBoxChanged)="timeUpdated('minute')"
