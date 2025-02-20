@@ -3,7 +3,7 @@
 		[inputData]="hours"
 		(textBoxChanged)="timeUpdated('hour')"
 		[formGroup]="timePickerFormGroup"
-		(focusout)="onBlur(hours?.key)"
+		(focusout)="onBlur(hours.key)"
 		[disabled]="this.input.config?.isReadOnly"
 		class="w-100"
 	></hyr-dynamic-input-painter>
@@ -11,7 +11,7 @@
 	<hyr-dynamic-input-painter
 		[inputData]="minutes"
 		[formGroup]="timePickerFormGroup"
-		(focusout)="onBlur(minutes?.key)"
+		(focusout)="onBlur(minutes.key)"
 		(textBoxChanged)="timeUpdated('minute')"
 		[disabled]="this.input.config?.isReadOnly"
 		class="w-100"

@@ -23,8 +23,8 @@ export class TimePickerComponent implements OnInit {
 	formKeyControl?: AbstractControl;
 	timePickerControls?: { [key: string]: AbstractControl };
 	valueIsFromCurrentTime = false;
-	hours?: DynamicInput;
-	minutes?: DynamicInput;
+	hours!: DynamicInput;
+	minutes!: DynamicInput;
 
 	constructor() {
 		this.initializeTimeModel();
@@ -107,12 +107,8 @@ export class TimePickerComponent implements OnInit {
 		this.form.controls[this.input.key].patchValue(
 			keyToPatch ? { [keyToPatch]: `${this.timeModel?.[keyToPatch]}`.padStart(2, '0') } : this.timeModel,
 		);
-		if (this.hours) {
-			this.hours.answer = [`${this.timeModel.hourIn12Format}`.padStart(2, '0')];
-		}
-		if (this.minutes) {
-			this.minutes.answer = [`${this.timeModel.minute}`.padStart(2, '0')];
-		}
+		this.hours.answer = [`${this.timeModel.hourIn12Format}`.padStart(2, '0')];
+		this.minutes.answer = [`${this.timeModel.minute}`.padStart(2, '0')];
 	}
 
 	convertTime(): void {
@@ -170,11 +166,11 @@ export class TimePickerComponent implements OnInit {
 		}
 	}
 
-	onBlur(key: string | undefined): void {
-		if (this.input.config?.isReadOnly || !key) {
+	onBlur(key: string): void {
+		if (this.input.config?.isReadOnly) {
 			return;
 		}
-		const keyToPatch = key === this.hours?.key ? this.timeModel.hourIn12Format : this.timeModel?.[key];
+		const keyToPatch = key === this.hours.key ? this.timeModel.hourIn12Format : this.timeModel?.[key];
 		this.form.controls?.[this.input.key].patchValue({ [key]: `${keyToPatch}`.padStart(2, '0') });
 	}
 }
