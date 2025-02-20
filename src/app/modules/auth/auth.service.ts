@@ -407,13 +407,16 @@ export class AuthService {
 					}
 
 					if (ssoProvider.required_fields?.allowed_user_types?.length === 1) {
-						this.submitSsoLoginRequest({ accessToken }).subscribe(subscriber.next, subscriber.error);
+						this.submitSsoLoginRequest({ accessToken }).subscribe(
+							userData => subscriber.next(userData),
+							error => subscriber.error(error),
+						);
 					} else {
 						this.ssoUserExists({ accessToken }).subscribe((userExists: Boolean) => {
 							if (userExists) {
 								this.submitSsoLoginRequest({ accessToken }).subscribe(
-									subscriber.next,
-									subscriber.error,
+									userData => subscriber.next(userData),
+									error => subscriber.error(error),
 								);
 							} else {
 								this.router.navigate(['/auth/sso/signup']);
