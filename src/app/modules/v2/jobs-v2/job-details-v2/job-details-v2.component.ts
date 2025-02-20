@@ -34,6 +34,7 @@ import { JobPostListService } from 'src/app/modules/admin/man-power-plan/job-pos
 import { AuthService } from 'src/app/modules/auth/auth.service';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { JobsV2Service } from '../jobs-v2.service';
+import { HttpErrorResponse, HttpStatusCode } from '@angular/common/http';
 @Component({
 	selector: 'hyr-job-details-v2',
 	templateUrl: './job-details-v2.component.html',
@@ -331,14 +332,18 @@ export class JobDetailsV2Component implements OnInit {
 				this.openConfirmationModal();
 			}
 		} else {
-			const urlTree = this.router.createUrlTree(['/auth'], {
-				queryParams: {
-					returnUrl: `/jobs/details/${this.jobId}${window.location.search}`,
-				},
-			});
-			this.setRedirectUrlAfterRegistration();
-			this.router.navigateByUrl(urlTree.toString());
+			this.redirectToLoginPageIfUserIsNotLoggedin();
 		}
+	}
+
+	redirectToLoginPageIfUserIsNotLoggedin() {
+		const urlTree = this.router.createUrlTree(['/auth'], {
+			queryParams: {
+				returnUrl: `/jobs/details/${this.jobId}${window.location.search}`,
+			},
+		});
+		this.setRedirectUrlAfterRegistration();
+		this.router.navigateByUrl(urlTree.toString());
 	}
 
 	setRedirectUrlAfterRegistration(): void {
@@ -492,7 +497,10 @@ export class JobDetailsV2Component implements OnInit {
 				this.init();
 				this.statusBackground = this.getStatusBackground();
 			},
-			() => {
+			({ status }: HttpErrorResponse) => {
+				if (status === HttpStatusCode.NotFound && !this.isCurrentUserLoggedIn) {
+					this.redirectToLoginPageIfUserIsNotLoggedin();
+				}
 				this.isLoadingData = false;
 			},
 		);
