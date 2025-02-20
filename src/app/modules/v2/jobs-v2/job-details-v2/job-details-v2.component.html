@@ -613,7 +613,6 @@
 					class="mb-2 col-12"
 					*ngIf="checkFieldIfExists(item) && !websiteSettingsService.isHiddenField(item.label)"
 				>
-					{{ item.label }}
 					<hyr-primary-card-wrapper [showHeader]="false">
 						<ng-template #itemTemplate>
 							<div class="mb-2 font-weight-bolder">{{ 'job_seeker.' + item.label | translate }}</div>
