@@ -117,7 +117,6 @@ export class DynamicDocumentService {
 						const { job_city, job_post_title } = this.populateJobPostData(job_post);
 						const {
 							education_information,
-							work_experiences,
 							custom_fields,
 							profile_picture,
 							full_name,
@@ -150,26 +149,6 @@ export class DynamicDocumentService {
 							emergencyContentDetails: emergency_content_details || [],
 							lang,
 						});
-
-						let educationTableIsEmpty = true;
-						let educationInformationTable = '<table><tbody>';
-						education_information?.forEach(educationLevel => {
-							const qualification = educationLevel.educational_qualification?.job_seeker;
-							const fieldOfStudy = educationLevel.field_of_study?.job_seeker;
-							if (qualification || fieldOfStudy) {
-								educationTableIsEmpty = false;
-								educationInformationTable += `<tr><td>${qualification || ''}</td><td>${
-									fieldOfStudy || ''
-								}</td></tr>`;
-							}
-						});
-						educationInformationTable += '</tbody></table>';
-
-						let workExperiencesTable = '<table><tbody>';
-						work_experiences?.forEach(workExperience => {
-							workExperiencesTable += `<tr><td>${workExperience.company}</td><td>${workExperience.job}</td></tr>`;
-						});
-						workExperiencesTable += '</tbody></table>';
 
 						let logoFullPath = '';
 						if (theme?.logo) {
@@ -227,11 +206,11 @@ export class DynamicDocumentService {
 							},
 							{
 								name: '${Candidate_Education_Levels}',
-								value: !educationTableIsEmpty ? educationInformationTable : '',
+								value: this.generateEducationInformationTable({ jobseeker }),
 							},
 							{
 								name: '${Candidate_Work_Experience}',
-								value: !!work_experiences?.length ? workExperiencesTable : '',
+								value: this.generateWorkExperiencesTable({ jobseeker }),
 							},
 							{
 								name: '${Candidate_Social_Media}',
@@ -442,25 +421,76 @@ export class DynamicDocumentService {
 		this.replaceVariablesAndResolve(documentContent, data, variablesToReplace, subscribe, currentAnswer);
 	}
 
+	generateWorkExperiencesTable({ jobseeker }: { jobseeker: JobSeeker }): string {
+		const workExperience = jobseeker?.work_experiences || [];
+		if (!workExperience?.length) {
+			return '';
+		}
+
+		return `
+			<table>
+				<tbody>
+					${workExperience.map(({ company, job }) => `<tr><td>${company}</td><td>${job}</td></tr>`).join('')}
+				</tbody>
+			</table>
+		`;
+	}
+
+	generateEducationInformationTable({ jobseeker }: { jobseeker: JobSeeker }): string {
+		const filteredEducation =
+			jobseeker?.education_information?.filter(
+				({ educational_qualification, field_of_study }) =>
+					educational_qualification?.job_seeker || field_of_study?.job_seeker,
+			) || [];
+
+		if (!filteredEducation.length) {
+			return '';
+		}
+
+		return `
+			<table>
+				<tbody>
+					${filteredEducation
+						.map(
+							({ educational_qualification, field_of_study }) =>
+								`<tr><td>${educational_qualification?.job_seeker || ''}</td><td>${
+									field_of_study?.job_seeker || ''
+								}</td></tr>`,
+						)
+						.join('')}
+				</tbody>
+			</table>
+		`;
+	}
+
 	generateSocialMediaTable({ jobseeker }: { jobseeker: JobSeeker }): string {
 		const { facebook_url, twitter_url, linkedin_url, skype_id } = jobseeker;
 
 		const socialMediaLinks = [
-			{ key: 'job_seeker.facebook_url', value: facebook_url },
-			{ key: 'job_seeker.twitter_url', value: twitter_url },
-			{ key: 'job_seeker.linkedin_url', value: linkedin_url },
-			{ key: 'job_seeker.skype', value: skype_id },
-		];
+			{ label: 'facebook_url', value: facebook_url },
+			{ label: 'twitter_url', value: twitter_url },
+			{ label: 'linkedin_url', value: linkedin_url },
+			{ label: 'skype', value: skype_id },
+		].filter(({ value }) => value);
 
-		return (
-			socialMediaLinks
-				.filter(item => item.value)
-				.map(
-					item =>
-						`<tr><td>${this.translateService.instant(item.key)}</td><td dir="ltr">${item.value}</td></tr>`,
-				)
-				.join('') || ''
-		);
+		if (!socialMediaLinks.length) {
+			return '';
+		}
+
+		return `
+			<table>
+				<tbody>
+					${socialMediaLinks
+						.map(
+							({ label, value }) =>
+								`<tr><td>${this.translateService.instant(
+									`job_seeker.${label}`,
+								)}</td><td dir="ltr">${value}</td></tr>`,
+						)
+						.join('')}
+				</tbody>
+			</table>
+		`;
 	}
 
 	getHospitalLocation({ hospital }: { hospital: Hospital }): string {
