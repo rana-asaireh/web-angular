@@ -51,12 +51,6 @@ export class ApplicationSubStagesComponent implements OnInit {
 
 	changeTab(tabId: string): void {
 		this.activeTab = tabId;
-		if (this.activeTab === this.HIRING_PROCESS && this.stageToView) {
-			const currentStage = this.stages?.find(({ _id }) => _id === this.stageToView?._id);
-			if (currentStage) {
-				this.stageToView = { ...currentStage };
-			}
-		}
 	}
 
 	emitRefreshApplicant(): void {

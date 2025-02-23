@@ -207,7 +207,6 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 			const currentStage = this.getCurrentStage(this.application);
 			if (currentStage) {
 				this.currentStage = currentStage;
-				this.stageToView = currentStage;
 			}
 			this.setRequiredItems();
 		}
