@@ -1157,6 +1157,10 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 			);
 		}
 
+		if (currentStage.actions.find(action => action.name === STAGE_ACTIONS.WEIGHTED_FORM)) {
+			return !!this.application?.total_score;
+		}
+
 		return false;
 	}
 

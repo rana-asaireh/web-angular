@@ -85,6 +85,7 @@ export class WeightedFormComponent implements OnInit {
 		modal.result
 			.then(() => {
 				this.weightedFormFields.removeAt(index);
+				this.formGroup.get('numberOfWeightedFormFields')?.setValue(this.weightedFormFields.length);
 				this.toastService.showToastMessage({
 					message: this.translateService.instant('settings.stages_builder.deleted_successfully'),
 				});
