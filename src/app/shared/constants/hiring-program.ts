@@ -2,13 +2,13 @@ import { Option } from '@shared/models/dynamic-input.model';
 
 export const CANDIDATE_FORMULA_KEY = 'matching_formula';
 
-export const OTHER_OPTIONS_RELATION: Option[] = [{ _id: '=', option: '=' }];
+export const OTHER_OPTIONS_RELATION: Option[] = [{ _id: '$eq', option: '=' }];
 
 export const ALL_OPTIONS_RELATIONS: Option[] = [
-	{ _id: '<', option: '<' },
-	{ _id: '>', option: '>' },
-	{ _id: '>=', option: '>=' },
-	{ _id: '<=', option: '<=' },
-	{ _id: 'has_value', option: 'settings.form_builder.has_value' },
+	{ _id: '$lt', option: '<' },
+	{ _id: '$gt', option: '>' },
 	...OTHER_OPTIONS_RELATION,
+	{ _id: '$gte', option: '>=' },
+	{ _id: '$lte', option: '<=' },
+	{ _id: '$hasValue', option: 'settings.form_builder.has_value' },
 ];
