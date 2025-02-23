@@ -46,6 +46,7 @@ export class CloseJobPostModalComponent {
 	modalSchema: ModalWrapper = {
 		title: 'man_power_plan.close_job_post_confirmation',
 		submitLabel: 'others.ok',
+		scrollable: false,
 	};
 
 	constructor(public modal: NgbActiveModal) {}
