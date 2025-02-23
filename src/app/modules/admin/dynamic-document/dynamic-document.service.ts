@@ -335,7 +335,7 @@ export class DynamicDocumentService {
 								value: grandFatherNameAr || '',
 							},
 							{
-								name: '${Applicant_Name_AR}',
+								name: '${Applicant_Name_Ar}',
 								value: [firstNameAr, fatherNameAr, grandFatherNameAr, lastNameAr]
 									.filter(Boolean)
 									.join(' '),
