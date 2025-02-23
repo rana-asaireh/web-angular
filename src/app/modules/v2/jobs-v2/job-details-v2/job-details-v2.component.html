@@ -336,18 +336,13 @@
 						<div class="ml-3 word-break w-100">
 							<div class="font-weight-bolder mb-1">{{ 'job_seeker.sector' | translate }}</div>
 							<div class="text-color">
-								<span
-									*ngIf="jobDetails?.extra_details?.sector?.translations?.[currentUserLanguage]?.job_post ||jobDetails?.extra_details?.sector?.job_post"
-								>
-									<hyr-text>
-										{{ jobDetails?.extra_details?.sector?.translations?.[currentUserLanguage]?.job_post ||jobDetails?.extra_details?.sector?.job_post }}
+								<span *ngIf="!!jobSector">
+									<hyr-text [ngbTooltip]="jobSector">
+										{{ jobSector }}
 									</hyr-text>
 								</span>
 								<hyr-skeleton-loader *ngIf="isLoadingData"></hyr-skeleton-loader>
-								<span
-									*ngIf="!(jobDetails?.extra_details?.sector?.translations?.[currentUserLanguage]?.job_post ||jobDetails?.extra_details?.sector?.job_post) && !isLoadingData"
-									>{{ 'others.not_found' | translate }}
-								</span>
+								<span *ngIf="!jobSector && !isLoadingData">{{ 'others.not_found' | translate }}</span>
 							</div>
 						</div>
 					</div>

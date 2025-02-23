@@ -97,6 +97,7 @@ export class JobDetailsV2Component implements OnInit {
 	closedByFullName = '';
 	canUpdateJob = false;
 	isDatePublishedVisible = true;
+	jobSector: string | undefined;
 
 	init(): void {
 		this.canShowDetails =
@@ -174,6 +175,7 @@ export class JobDetailsV2Component implements OnInit {
 				);
 			});
 			this.getMainInfoList();
+			this.setJobSector();
 		}
 		this.updateMeta(this.jobDetails);
 		this.initRoles();
@@ -190,6 +192,11 @@ export class JobDetailsV2Component implements OnInit {
 		this.closedByFullName = this.fullNamePipe.transform(this.jobDetails?.closed_by);
 		this.canUpdateJob = this.jobsV2Service.canUpdateJobFromJobDetails({ canShowDetails: this.canShowDetails });
 		this.isDatePublishedVisible = !!this.jobDetails?.hidden_fields?.date_published;
+	}
+
+	setJobSector() {
+		const sector = this.jobDetails?.extra_details?.sector;
+		this.jobSector = sector?.translations?.[this.currentUserLanguage]?.job_post || sector?.job_post;
 	}
 
 	ngOnInit(): void {

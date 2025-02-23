@@ -6,8 +6,8 @@
 				<hyr-job-post-number [jobPostNumber]="jobApplication?.job_post?.job_post_number"></hyr-job-post-number>
 			</p>
 			<h5 class="text-primary">
-				<hyr-text>
-					{{jobApplication?.job_post?.translations?.[currentLang]?.title || jobApplication?.job_post?.basic_details?.title }}
+				<hyr-text [ngbTooltip]="jobTitle">
+					{{ jobTitle }}
 				</hyr-text>
 			</h5>
 			<p class="mb-0 text-color">

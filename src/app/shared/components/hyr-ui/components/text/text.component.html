@@ -1,1 +1,3 @@
-<span class="break-word"><ng-content></ng-content></span>
+<span class="break-word" [ngClass]="{ 'text-truncate-one-line': withTruncate }">
+	<ng-content></ng-content>
+</span>

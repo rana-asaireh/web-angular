@@ -31,6 +31,7 @@ export class SharedApproveOfferInfoComponent implements OnInit {
 	hiringManagers: string[] = [];
 	canShowDetails = false;
 	moveToOfferStageTime: Date | undefined;
+	jobTitle: string | undefined;
 
 	constructor(
 		private router: Router,
@@ -48,6 +49,12 @@ export class SharedApproveOfferInfoComponent implements OnInit {
 			this.generateRecruitersAndHiringManagers();
 		}
 		this.findMoveToOfferStageTime();
+		this.setJobTitle();
+	}
+
+	setJobTitle(): void {
+		const jobPost = this.jobApplication?.job_post;
+		this.jobTitle = jobPost?.translations?.[this.currentLang]?.title || jobPost?.basic_details?.title;
 	}
 
 	generateRecruitersAndHiringManagers(): void {
