@@ -34,7 +34,6 @@ import { JobPostListService } from 'src/app/modules/admin/man-power-plan/job-pos
 import { AuthService } from 'src/app/modules/auth/auth.service';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { JobsV2Service } from '../jobs-v2.service';
-import { HttpErrorResponse, HttpStatusCode } from '@angular/common/http';
 @Component({
 	selector: 'hyr-job-details-v2',
 	templateUrl: './job-details-v2.component.html',
@@ -58,7 +57,6 @@ export class JobDetailsV2Component implements OnInit {
 		private fullNamePipe: FullNamePipe,
 		private jobsV2Service: JobsV2Service,
 	) {}
-
 	@Input() isJobDetailsProvided = false;
 	@Input() title? = 'man_power_plan.vacancy_details';
 	@Input() isMultiEmployer = false;
@@ -98,14 +96,12 @@ export class JobDetailsV2Component implements OnInit {
 	closedByFullName = '';
 	canUpdateJob = false;
 	isDatePublishedVisible = true;
-
 	init(): void {
 		this.canShowDetails =
 			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
 			this.currentUserService.isSuperAdmin() ||
 			this.currentUserService.isSiteManager() ||
 			this.currentUserService.isSiteEmployer();
-
 		this.isJobSeeker = this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER;
 		this.isRecruiter = this.currentUserService.isRecruiter();
 		this.websiteSettingsData = this.websiteSettingsService.getWebsiteSettings();
@@ -135,7 +131,6 @@ export class JobDetailsV2Component implements OnInit {
 					translateDropDownField(this.jobDetails.extra_details[value]);
 				}
 			});
-
 			// translate benefits
 			this.jobDetails?.extra_details?.benefits.forEach((benefit: Benefit) => {
 				translateDropDownField(benefit);
@@ -149,9 +144,7 @@ export class JobDetailsV2Component implements OnInit {
 			orgStructureUnit.name =
 				orgStructureUnit?.translations?.[this.currentUserLanguage]?.name || orgStructureUnit?.name;
 		});
-
 		this.jobSeekerJobsService.resetMainInfoArray();
-
 		if (this.jobDetails?.extra_details) {
 			// generate main job info details
 			[
@@ -192,7 +185,6 @@ export class JobDetailsV2Component implements OnInit {
 		this.canUpdateJob = this.jobsV2Service.canUpdateJobFromJobDetails({ canShowDetails: this.canShowDetails });
 		this.isDatePublishedVisible = !!this.jobDetails?.hidden_fields?.date_published;
 	}
-
 	ngOnInit(): void {
 		//TODO:: Remove setTimeout
 		setTimeout(() => {
@@ -204,12 +196,10 @@ export class JobDetailsV2Component implements OnInit {
 		this.isEasyApproval = !!this.route.snapshot.paramMap.get('approval');
 		const paramKey = this.isJobDetailsProvided ? 'id' : 'jobPostId';
 		this.jobId = this.route.snapshot.paramMap.get(paramKey);
-
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.getJobDetails(this.jobId);
 		this.isNewWindowTab = window.history.length === 1;
 	}
-
 	getAgenciesString(): string {
 		const agencies: string[] = [];
 		this.jobDetails.shared_with?.forEach(agency => {
@@ -217,7 +207,6 @@ export class JobDetailsV2Component implements OnInit {
 		});
 		return agencies.join(this.translateService.instant('others.comma_v4'));
 	}
-
 	formatExtraFields(): void {
 		this.extraFields = this.jobDetails?.job_extra_fields?.map(field => {
 			field.values = field?.values?.map((value: any) => {
@@ -245,7 +234,6 @@ export class JobDetailsV2Component implements OnInit {
 				field.visible_to_jobseeker,
 		);
 	}
-
 	fillOrgStructureLevels(): void {
 		const orgStructureUnits: { levelName: string; unitName: string }[] = [];
 		this.jobDetails?.basic_details?.org_structure_units.forEach(({ name, level }) =>
@@ -253,13 +241,11 @@ export class JobDetailsV2Component implements OnInit {
 		);
 		this.stepperOrgStructureLevelsData = [...orgStructureUnits];
 	}
-
 	findActiveStatus(data: JobPostGETModel): void {
 		this.activeStatus = data?.status_history?.find(
 			({ status }) => status?.name ?? '' === JOB_STATUS.PUBLISHED_ACTIVE,
 		);
 	}
-
 	initRoles(): void {
 		// This code is to handle edge cases in case the cron job didn't run yet
 		const expiryDate = new Date(this.jobDetails?.extra_details?.expiry_date);
@@ -276,7 +262,6 @@ export class JobDetailsV2Component implements OnInit {
 		this.canShare =
 			this.jobDetails?.latest_status?.status?.name === JOB_STATUS.PUBLISHED_ACTIVE && !this.isAllShareOptionsOff;
 	}
-
 	updateMeta(data: JobPostGETModel): void {
 		this.metaService.updateMeta([
 			{
@@ -309,14 +294,12 @@ export class JobDetailsV2Component implements OnInit {
 		]);
 		this.titleService.setTitle(data?.basic_details?.title);
 	}
-
 	getMainInfoList(): void {
 		this.mainInfoList = [];
 		this.jobSeekerJobsService.getMainInfoList().then((data: any) => {
 			this.mainInfoList = data;
 		});
 	}
-
 	applyJob(): void {
 		// if it contains job-seeker, then we are authenticated and we are on job seeker account
 		if (this.router.url.includes('job-seeker') || this.currentUserService.isCurrentUserLoggedIn()) {
@@ -332,24 +315,19 @@ export class JobDetailsV2Component implements OnInit {
 				this.openConfirmationModal();
 			}
 		} else {
-			this.redirectToLoginPageIfUserIsNotLoggedin();
+			const urlTree = this.router.createUrlTree(['/auth'], {
+				queryParams: {
+					returnUrl: `/jobs/details/${this.jobId}${window.location.search}`,
+				},
+			});
+			this.setRedirectUrlAfterRegistration();
+			this.router.navigateByUrl(urlTree.toString());
 		}
-	}
-
-	redirectToLoginPageIfUserIsNotLoggedin() {
-		const urlTree = this.router.createUrlTree(['/auth'], {
-			queryParams: {
-				returnUrl: `/jobs/details/${this.jobId}${window.location.search}`,
-			},
-		});
-		this.setRedirectUrlAfterRegistration();
-		this.router.navigateByUrl(urlTree.toString());
 	}
 
 	setRedirectUrlAfterRegistration(): void {
 		this.authService.setRedirectUrlAfterRegistration(`${window.location.pathname}${window.location.search}`);
 	}
-
 	openConfirmationModal(): void {
 		const modalReference = this.modalService.open(ModalComponent, { centered: true });
 		modalReference.componentInstance.header = this.translateService.instant('job_seeker.apply_to_job_header', {
@@ -364,14 +342,12 @@ export class JobDetailsV2Component implements OnInit {
 			this.sendApplyRequest();
 		});
 	}
-
 	openQuestionModal(): void {
 		this.inputBuilderModalReference = this.modalService.open(JobQuestionnaireModalComponent, {
 			size: 'lg',
 			centered: true,
 			backdrop: 'static',
 		});
-
 		this.inputBuilderModalReference.componentInstance.questionnaires = this.jobDetails.questionnaires;
 		this.inputBuilderModalReference.result.then(
 			questionnairesAnswers => {
@@ -380,11 +356,9 @@ export class JobDetailsV2Component implements OnInit {
 			() => {},
 		);
 	}
-
 	getJobSource(): string | null {
 		return this.route.snapshot.queryParamMap.get('source');
 	}
-
 	sendApplyRequest(
 		questionnairesAnswers: { _id: string; name: string; questions: DynamicInput[] }[] | null = null,
 	): void {
@@ -406,14 +380,12 @@ export class JobDetailsV2Component implements OnInit {
 				},
 			);
 	}
-
 	openSocialSharePopup(): void {
 		const modal = this.modalService.open(SocialButtonsComponent, { size: 'lg' });
 		modal.componentInstance.jobPostId = this.jobDetails._id;
 		modal.componentInstance.url = window.location.origin + getAlpha() + '/jobs/details/' + this.jobDetails._id;
 		modal.result.then(() => {}).catch(() => {});
 	}
-
 	checkExtraFieldIfExists(item: DynamicInput): boolean {
 		// check extra field answers
 		if (item.hasOwnProperty('with_comment') && !item?.answer && !item?.answer?.length) {
@@ -422,20 +394,17 @@ export class JobDetailsV2Component implements OnInit {
 		// check for hidden field
 		return !(this.jobDetails?.hidden_fields && this.jobDetails.hidden_fields[item.label]);
 	}
-
 	checkFieldIfExists(item: any): boolean {
 		// check for null, empty and undefined
 		if (typeof item.value === 'undefined' || item.value === null || item.value === '') {
 			return false;
 		}
-
 		// check for hidden field
 		return (
 			this.canShowDetails ||
 			!(this.jobDetails?.hidden_fields && this.jobDetails.hidden_fields[item.label] === false)
 		);
 	}
-
 	// formatDropDownList(): void {
 	// 	this.jobDetails.job_extra_fields?.map(field => {
 	// 		if (field.type === this.inputBuilderTypes.DROPDOWN_LIST) {
@@ -454,7 +423,6 @@ export class JobDetailsV2Component implements OnInit {
 		}
 		return value;
 	}
-
 	checkSharingOptions(): void {
 		if (this.websiteSettingsData?.social_media) {
 			const {
@@ -480,15 +448,12 @@ export class JobDetailsV2Component implements OnInit {
 		orgStructureUnits = orgStructureUnits.slice(0, orgStructureUnits.length - 2);
 		return orgStructureUnits;
 	}
-
 	openJobPostSubmit(): void {
 		this.router.navigate(['/admin/man-power-plan/edit-vacancy/', this.jobDetails._id]);
 	}
-
 	downloadFile(key: string): void {
 		downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(key)), key);
 	}
-
 	getJobDetails(id: null | string): any {
 		this.jobSeekerJobsService.getJobDetails(id).subscribe(
 			data => {
@@ -497,15 +462,11 @@ export class JobDetailsV2Component implements OnInit {
 				this.init();
 				this.statusBackground = this.getStatusBackground();
 			},
-			({ status }: HttpErrorResponse) => {
-				if (status === HttpStatusCode.NotFound && !this.isCurrentUserLoggedIn) {
-					this.redirectToLoginPageIfUserIsNotLoggedin();
-				}
+			() => {
 				this.isLoadingData = false;
 			},
 		);
 	}
-
 	routeToViewApplicants(): void {
 		this.router.navigate([`/admin/talent-acquisition/application/${this.jobDetails._id}`]);
 	}
@@ -521,7 +482,6 @@ export class JobDetailsV2Component implements OnInit {
 			return 'bg-gray-700-light';
 		}
 	}
-
 	takeJobsAction({ jobId, action, reason }: { jobId: string; action: string; reason?: string }): void {
 		this.isLoading = true;
 		this.multiEmployerService.jobsAction({ jobId, action, ...(reason && { reason }) }).subscribe(
@@ -533,11 +493,9 @@ export class JobDetailsV2Component implements OnInit {
 			},
 		);
 	}
-
 	approveJob(): void {
 		this.takeJobsAction({ jobId: this.jobDetails._id, action: EMPLOYER_JOBS_ACTIONS.APPROVE_EMPLOYER_JOB });
 	}
-
 	openRejectModal(): void {
 		const modalReference = this.modalService.open(ReasonInputModalComponent);
 		modalReference.componentInstance.config = {
