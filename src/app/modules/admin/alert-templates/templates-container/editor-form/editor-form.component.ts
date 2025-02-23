@@ -254,6 +254,7 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 		delayEnabledToggleControl?.patchValue(!!delay);
 		this.delayEnabledToggle.value = !!delay;
 		this.delay.answer = !!delay ? [`${delay}`] : [];
+		this.formGroup.controls.delay?.patchValue(this.templateData.delay);
 	}
 
 	preview(): void {
