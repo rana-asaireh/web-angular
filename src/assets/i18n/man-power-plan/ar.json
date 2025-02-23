@@ -267,7 +267,7 @@
         "application_stages": "مراحل التقديم للوظيفة",
         "select_the_stages_you_want_to_use": "حدد المراحل التي تريد استخدامها:",
         "units": "الوحدات",
-        "notify_hiring_managers_v1": "إشعار مسؤولي التوظيف",
+        "notify_hiring_managers": "إشعار مسؤولي التوظيف",
         "job_closed_successfully":"تم إغلاق الوظيفة بنجاح",
         "job_cancelled_successfully":"تم إلغاء الوظيفة بنجاح",
         "share": "مشاركة",

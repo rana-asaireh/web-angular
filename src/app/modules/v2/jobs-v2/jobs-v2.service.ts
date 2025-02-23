@@ -245,7 +245,7 @@ export class JobsV2Service {
 				modalReference.componentInstance.inputs = [
 					{
 						key: 'notify_hiring_managers',
-						label: 'man_power_plan.notify_hiring_managers_v1',
+						label: 'man_power_plan.notify_hiring_managers',
 						type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 						value: false,
 						config: {
