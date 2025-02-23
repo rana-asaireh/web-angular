@@ -4,6 +4,7 @@ import {
 	EventEmitter,
 	Input,
 	OnChanges,
+	OnDestroy,
 	OnInit,
 	Output,
 	SimpleChanges,
@@ -19,13 +20,19 @@ import { InputsGeneratorService } from '../form-inputs/services/inputs-generator
 import { isNotNullable } from '@shared/utilities/object';
 import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, REJECTION_REASON } from '@shared/constants/inputs';
 import { formInputSize } from '@shared/models/form-input.model';
+import { DynamicInputOptionsService } from '../../services/dynamic-input-options/dynamic-input-options.service';
+import {
+	DROPDOWN_VALUES_FUNCIONS,
+	DROPDOWN_VALUES_KEY_BY_ID,
+} from '@shared/services/dynamic-input-options/dynamic-input-options';
+import { Subscription } from 'rxjs';
 
 @Component({
 	selector: 'hyr-dropdown-values-renderer',
 	templateUrl: './dropdown-values-renderer.component.html',
 	styleUrls: ['./dropdown-values-renderer.component.scss'],
 })
-export class DropdownValuesRendererComponent implements OnInit, OnChanges {
+export class DropdownValuesRendererComponent implements OnInit, OnChanges, OnDestroy {
 	@Input() form: FormGroup | null = null;
 	@Input() dropdownKey: DROPDOWN_VALUES | string | null = null;
 	// DROPDOWN_VALUES_SECTION_TYPES
@@ -57,6 +64,7 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges {
 	formattedResponseData: any;
 	hasTranslations = true;
 	checkValueExistsOnChange = false;
+	formListenerSubscription!: Subscription | undefined;
 
 	constructor(
 		private listService: ListService,
@@ -64,6 +72,7 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges {
 		private inputsGenerator: InputsGeneratorService,
 		private ref: ChangeDetectorRef,
 		private translateService: TranslateService,
+		private dynamicInputOptionsService: DynamicInputOptionsService,
 	) {}
 
 	ngOnInit(): void {
@@ -131,7 +140,7 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges {
 				this.checkValueExistsOnChange = true;
 			}
 			// this is necessary when the value changes because of a setValue() pr patchValue() call
-			this.form.get(this.fieldSchema.key)?.valueChanges.subscribe(value => {
+			this.formListenerSubscription = this.form.get(this.fieldSchema.key)?.valueChanges.subscribe(value => {
 				// check for the option if it in the first 10 items, else load its details from backend and add it to the list
 				if (value && this.checkValueExistsOnChange) {
 					this.checkIfCurrentValueExist(value);
@@ -154,6 +163,12 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges {
 				this.dropdownListService.getList(this.dropdownKey, { name: term }, true).subscribe(data => {
 					this.setupDropDownOptions(data.docs);
 				});
+			} else if (DROPDOWN_VALUES_FUNCIONS?.[this.dropdownKey]) {
+				this.dynamicInputOptionsService[DROPDOWN_VALUES_FUNCIONS?.[this.dropdownKey]]({ term }).subscribe(
+					(data: any) => {
+						this.setupDropDownOptions(data.docs);
+					},
+				);
 			} else if (this.dropdownKey) {
 				const options = {
 					name: term,
@@ -255,6 +270,17 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges {
 					// allow after the first check
 					this.checkValueExistsOnChange = true;
 				});
+			} else if (DROPDOWN_VALUES_KEY_BY_ID[this.dropdownKey]) {
+				this.dynamicInputOptionsService[DROPDOWN_VALUES_KEY_BY_ID[this.dropdownKey]]({
+					id: valueToLookFor,
+				}).subscribe((data: any) => {
+					this.fieldSchema.options?.unshift({
+						id: this.fieldSchema.options.length,
+						key: data._id,
+						value: data.name,
+					});
+					this.ref.detectChanges();
+				});
 			} else {
 				this.listService
 					.getItem(
@@ -278,5 +304,9 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges {
 			// allow after the first check
 			this.checkValueExistsOnChange = true;
 		}
+	}
+
+	ngOnDestroy(): void {
+		this.formListenerSubscription?.unsubscribe();
 	}
 }

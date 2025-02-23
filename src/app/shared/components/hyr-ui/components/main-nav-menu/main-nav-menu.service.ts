@@ -368,6 +368,11 @@ export class MainNavMenuService {
 						}),
 					},
 					{
+						title: 'settings.hiring_program.hiring_program',
+						link: '/admin/hiring-program',
+						hasPermission: true,
+					},
+					{
 						title: 'settings.org_structure.organization_settings',
 						link: '/admin/org-structure',
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.ORG_STRUCTURE_LIST),

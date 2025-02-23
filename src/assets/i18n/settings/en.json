@@ -1,5 +1,26 @@
 {    "settings": {
     "help": "Help",
+    "hiring_program": {
+        "candidate_matching_formula" : "Candidate Matching Formula",
+        "relation" : "Relation",
+        "data" : "Data",
+        "yes" : "Yes",
+        "no" : "No",
+        "both": "Both",
+        "hiring_program": "Hiring Program",
+        "create_new_hiring_program" : "Create New Hiring Program",
+        "update_hiring_program" :"Update hiring Program",
+        "english_name" : "Name in English",
+        "arabic_name" : "Name in Arabic",
+        "internal_hiring" : "Internal Hiring",
+        "stage_template" : "Stage Template",
+        "hiring_program_created_successfully" : "Hiring Program Created successfully",
+        "hiring_program_updated_successfully" : "Hiring Program Updated successfully",
+        "at_least" : "At least",
+        "at_most" : "At Most",
+        "is_internal" : "Is Internal",
+        "add_candidate_formula" : "Add Candidate Matching Formula"
+        },
     "sorting_criteria": {
         "sorting_criteria": "Sorting Criteria",
         "similar_job_titles": "Similar Job Title",

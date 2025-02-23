@@ -1,0 +1,113 @@
+import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
+import { FormGroup } from '@angular/forms';
+import { TranslateService } from '@ngx-translate/core';
+import { COMPOSITE } from '@shared/constants/general';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { HiringProgramService } from '../../services/hiring-program.service';
+
+@Component({
+	selector: 'hyr-candidate-formula-hiring-program',
+	templateUrl: './candidate-formula-hiring-program.component.html',
+	styleUrls: ['./candidate-formula-hiring-program.component.scss'],
+})
+export class CandidateFormulaHiringProgramComponent implements OnChanges {
+	@Input() formGroup: any = new FormGroup({});
+	@Input() jobseekerFieldsList: DynamicInput[] = [];
+	@Input() matchingFormula: { field?: string; subField?: string } | undefined;
+	@Output() removedCandidateFormula = new EventEmitter();
+	selectedMatchingFormula: DynamicInput | undefined;
+	selectedInput: DynamicInput | undefined;
+	isSelectedMatchingFormulaComposite = false;
+	candidateMatchingFormula: DynamicInput = {
+		key: 'field',
+		label: 'settings.hiring_program.candidate_matching_formula',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		options: [],
+		validations: { exists: true },
+		keyReference: 0,
+	};
+	subField: DynamicInput = {
+		key: 'sub_field',
+		label: 'settings.hiring_program.sub_field',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		options: [],
+		validations: { exists: true },
+		config: { removeControllerOnDestroy: true },
+	};
+	relationInput: DynamicInput = {
+		key: 'relation',
+		label: 'settings.hiring_program.relation',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		options: [],
+		validations: { exists: true },
+	};
+	candidateFormulaValues: DynamicInput = {
+		key: 'value',
+		label: 'settings.hiring_program.data',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		options: [],
+		validations: { exists: true },
+	};
+	isInternalInput: DynamicInput = {
+		key: 'is_internal',
+		label: 'settings.hiring_program.is_internal',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: { hideTopLabel: true },
+	};
+
+	constructor(private translateService: TranslateService, private hiringProgramService: HiringProgramService) {}
+
+	ngOnChanges(changes: SimpleChanges): void {
+		if (changes?.jobseekerFieldsList) {
+			this.initializeInputs();
+		}
+		if (changes?.matchingFormula) {
+		}
+	}
+
+	initializeInputs(): void {
+		this.candidateMatchingFormula.options = this.jobseekerFieldsList.map(({ _id = '', label }) => {
+			return { _id, option: this.translateService.instant(label) };
+		});
+		this.candidateMatchingFormula.keyReference = Math.random();
+	}
+
+	candidateFormulaChanged({ value, fromSubField = false }: { value: string; fromSubField?: boolean }): void {
+		if (fromSubField && this.selectedMatchingFormula) {
+			this.selectedInput = this.selectedMatchingFormula.children?.find(({ key }) => key === value);
+		} else {
+			this.selectedMatchingFormula = this.jobseekerFieldsList.find(({ _id }) => _id === value);
+			this.isSelectedMatchingFormulaComposite = this.selectedMatchingFormula?.type === COMPOSITE;
+			if (this.isSelectedMatchingFormulaComposite && this.selectedMatchingFormula) {
+				this.fillSubfieldOptions({ selectedMatchingFormula: this.selectedMatchingFormula });
+				this.selectedInput = undefined;
+			} else {
+				this.selectedInput = this.selectedMatchingFormula;
+			}
+		}
+		this.formGroup.patchValue({ relation: undefined, value: undefined });
+
+		if (this.selectedInput) {
+			const {
+				relationInput,
+				candidateFormulaValues,
+			} = this.hiringProgramService.changeInputsDependingOnMatchingFormula({
+				selectedMatchingFormula: this.selectedInput,
+			});
+			this.candidateFormulaValues = candidateFormulaValues;
+			this.relationInput = relationInput;
+		}
+	}
+
+	fillSubfieldOptions({ selectedMatchingFormula }: { selectedMatchingFormula: DynamicInput }): void {
+		this.subField.options = selectedMatchingFormula.children?.map(({ key, label }) => {
+			return { _id: key, option: this.translateService.instant(label) };
+		});
+		this.subField.keyReference = Math.random();
+	}
+
+	removeCandidateFormula(): void {
+		this.removedCandidateFormula.emit();
+	}
+}

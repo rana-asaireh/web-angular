@@ -1,6 +1,28 @@
 {
     "settings": {
         "help": "المساعدة",
+        "hiring_program": {
+            "candidate_matching_formula" : "صيغة مطابقة المرشح",
+            "relation" : "العلاقة",
+            "data" : "القيم/ة",
+            "yes" : "نعم",
+            "no" : "لا",
+            "both": "كلاهما",
+            "hiring_program": "برنامج التوظيف",
+            "create_new_hiring_program" : "انشاء برنامج توظيف جديد",
+            "update_hiring_program" :"تحديث برنامج التوظيف",
+            "english_name" : "الاسم في الانجليزية",
+            "arabic_name" : "الاسم في العربية",
+            "internal_hiring" : "التوظيف الداخلي",
+            "stage_template" : "قالب المراحل",
+            "hiring_program_created_successfully" : "تم إنشاء البرنامج الوظيفي بنجاح",
+            "hiring_program_updated_successfully" : "تم تعديل البرنامج الوظيفي بنجاح",
+            "at_least" : "على الأقل",
+            "at_most" : "على الأكثر",
+            "is_internal" : "داخلي",
+            "add_candidate_formula" : "إضافة صيغة مطابقة المرشح"
+
+        },
         "sorting_criteria": {
             "sorting_criteria": "معيار الترتيب",
             "select_criteria": "اختر معيار",

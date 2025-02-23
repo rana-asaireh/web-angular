@@ -1,0 +1,61 @@
+<header class="page-head d-flex justify-content-between align-items-center mb-3 flex-wrap row-gap-1">
+	<div>
+		<span class="text-headings fs-20 font-weight-bold" *ngIf="!hiringProgram?._id">
+			{{ 'settings.hiring_program.create_new_hiring_program' | translate }}
+		</span>
+		<span class="text-headings fs-20 font-weight-bold" *ngIf="hiringProgram?._id">
+			{{ 'settings.hiring_program.update_hiring_program' | translate }}
+		</span>
+	</div>
+	<hyr-back class="w-lg-100"></hyr-back>
+</header>
+
+<hyr-primary-card-wrapper [showHeader]="false">
+	<ng-template #itemTemplate>
+		<div class="d-flex flex-wrap row-gap-3">
+			<div class="col-12 col-md-6">
+				<hyr-dynamic-input-painter
+					[inputData]="englishNameInput"
+					[formGroup]="formGroup"
+				></hyr-dynamic-input-painter>
+			</div>
+			<div class="col-12 col-md-6">
+				<hyr-dynamic-input-painter
+					[inputData]="arabicNameInput"
+					[formGroup]="formGroup"
+				></hyr-dynamic-input-painter>
+			</div>
+			<div class="col-12 col-md-6">
+				<hyr-dynamic-input-painter
+					[inputData]="stageTemplate"
+					[formGroup]="formGroup"
+				></hyr-dynamic-input-painter>
+			</div>
+			<div class="col-12 col-md-6">
+				<hyr-dynamic-input-painter
+					[inputData]="InternalTypeInput"
+					[formGroup]="formGroup"
+				></hyr-dynamic-input-painter>
+			</div>
+		</div>
+		<div class="row-gap-3 mt-3" *ngFor="let form of candidateFormulaLevels.controls; let index = index">
+			<hyr-candidate-formula-hiring-program
+				[formGroup]="form"
+				[jobseekerFieldsList]="jobseekerFieldsList"
+				[matchingFormula]="{ field : hiringProgram?.matching_formula?.[index]?.field ,subField :hiringProgram?.matching_formula?.[index]?.sub_field  }"
+				(removedCandidateFormula)="removeCandidateFormula({index})"
+			></hyr-candidate-formula-hiring-program>
+		</div>
+		<div class="m-3">
+			<hyr-button
+				label="settings.hiring_program.add_candidate_formula"
+				[disabled]="!candidateFormulaLevels.valid"
+				(clicked)="addCandidateFormulaLevel()"
+			></hyr-button>
+		</div>
+	</ng-template>
+</hyr-primary-card-wrapper>
+
+<div class="d-flex justify-content-end mt-3">
+	<hyr-button [label]="hiringProgramId ? 'others.update' : 'others.create'" (clicked)="submitForm()"></hyr-button>
+</div>

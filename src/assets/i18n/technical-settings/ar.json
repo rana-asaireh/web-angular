@@ -1,5 +1,6 @@
 {
     "technical_settings": {
+        "enabling_hiring_program":"تفعيل برامج التوظيف",
         "on_hold_email_enabled": "تفعيل البريد الإلكتروني ''قيد الانتظار''",
         "terms_and_conditions": "الشروط والأحكام",
         "landing_page": "صفحة البداية",

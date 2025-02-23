@@ -90,6 +90,11 @@ const routes: Routes = [
 				loadChildren: () => import('./modules/admin/users/users.module').then(m => m.UsersModule),
 			},
 			{
+				path: 'hiring-program',
+				loadChildren: () =>
+					import('./modules/v2/hiring-program/hiring-program.module').then(m => m.HiringProgramModule),
+			},
+			{
 				path: 'roles',
 				loadChildren: () => import('./modules/admin/roles/roles.module').then(m => m.RolesModule),
 			},
