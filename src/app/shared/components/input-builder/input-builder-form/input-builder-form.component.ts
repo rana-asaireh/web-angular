@@ -345,11 +345,12 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 	) {}
 
 	ngOnInit(): void {
+		this.initializeForm();
+
 		this.inputBuilderService.getCustomDropdownValueOptions().subscribe(customOptions => {
 			this.dropdownValues = this.generateDropdownValue({
 				options: [...Object.values(DROPDOWN_VALUES_INPUTS), ...customOptions],
 			});
-			this.initializeForm();
 		});
 		this.min.validation = { max: this.max.value };
 		this.max.validation = {
