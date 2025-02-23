@@ -146,6 +146,7 @@ export class HiringProgramComponent implements OnInit {
 	}
 
 	removeCandidateFormula({ index }: { index: number }): void {
+		this.hiringProgram?.matching_formula?.splice(index);
 		this.candidateFormulaLevels.removeAt(index);
 	}
 }

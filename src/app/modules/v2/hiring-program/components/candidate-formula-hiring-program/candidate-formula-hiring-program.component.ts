@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { TranslateService } from '@ngx-translate/core';
 import { COMPOSITE } from '@shared/constants/general';
@@ -12,7 +12,7 @@ import { MatchingFormula } from '@shared/models/hiring-programs.model';
 	templateUrl: './candidate-formula-hiring-program.component.html',
 	styleUrls: ['./candidate-formula-hiring-program.component.scss'],
 })
-export class CandidateFormulaHiringProgramComponent implements OnChanges {
+export class CandidateFormulaHiringProgramComponent implements OnInit, OnChanges {
 	@Input() formGroup: any = new FormGroup({});
 	@Input() jobseekerFieldsList: DynamicInput[] = [];
 	@Input() matchingFormula: MatchingFormula | undefined;
@@ -58,13 +58,15 @@ export class CandidateFormulaHiringProgramComponent implements OnChanges {
 	};
 
 	constructor(private translateService: TranslateService, private hiringProgramService: HiringProgramService) {}
+	ngOnInit(): void {
+		if (this.matchingFormula) {
+			this.patchFormulaValues();
+		}
+	}
 
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes?.jobseekerFieldsList) {
 			this.initializeInputs();
-		}
-		if (changes?.matchingFormula) {
-			this.patchFormulaValues();
 		}
 	}
 
