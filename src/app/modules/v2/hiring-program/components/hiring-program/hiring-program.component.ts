@@ -10,8 +10,6 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { REDIRECT_AFTER_TIME } from '@shared/constants/general';
 import { FieldsBuilderService } from '@modules/technical-settings/form-builder/services/fields-builder.service';
 import { combineLatest } from 'rxjs';
-import { Observable } from 'tinymce';
-import { JobSeekerDynamicField } from '@shared/models/job-seeker-dynamic-field.model';
 import { CANDIDATE_FORMULA_KEY } from '@shared/constants/hiring-program';
 
 @Component({
@@ -24,8 +22,6 @@ export class HiringProgramComponent implements OnInit {
 	formGroup = new FormGroup({});
 	hiringProgramId = '';
 	jobseekerFieldsList: DynamicInput[] = [];
-	subscriptions: Observable<HiringProgramModel | JobSeekerDynamicField>[] = [];
-
 	englishNameInput: DynamicInput = {
 		key: 'englishName',
 		label: 'settings.hiring_program.english_name',

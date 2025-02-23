@@ -5,7 +5,12 @@ import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import { ALL_OPTIONS_RELATION, CANDIDATE_FORMULA_KEY, OTHER_OPTIONS_RELATION } from '@shared/constants/hiring-program';
+import {
+	CANDIDATE_FORMULA_KEY,
+	DATE_OPTIONS_RELATION,
+	NUMBERS_OR_DROPDOWN_VALUES_OPTIONS_RELATIONS,
+	OTHER_OPTIONS_RELATION,
+} from '@shared/constants/hiring-program';
 import { DROPDOWN_VALUES_INPUTS, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
 import {
@@ -194,8 +199,11 @@ export class HiringProgramService {
 			[DROPDOWN_VALUES_INPUTS.EDUCATION_LEVELS, DROPDOWN_VALUES_INPUTS.EXPERIENCE_LEVELS].includes(
 				(selectedMatchingFormula?.dropdown_values_key as DROPDOWN_VALUES_INPUTS) || '',
 			);
-		if (isNumber || isDate || isDropdownAndHasOrder) {
-			return ALL_OPTIONS_RELATION;
+		if (isDate) {
+			return DATE_OPTIONS_RELATION;
+		}
+		if (isNumber || isDropdownAndHasOrder) {
+			return NUMBERS_OR_DROPDOWN_VALUES_OPTIONS_RELATIONS;
 		}
 		return OTHER_OPTIONS_RELATION;
 	}

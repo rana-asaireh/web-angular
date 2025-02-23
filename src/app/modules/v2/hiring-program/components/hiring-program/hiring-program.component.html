@@ -1,10 +1,12 @@
 <header class="page-head d-flex justify-content-between align-items-center mb-3 flex-wrap row-gap-1">
 	<div>
-		<span class="text-headings fs-20 font-weight-bold" *ngIf="!hiringProgram?._id">
-			{{ 'settings.hiring_program.create_new_hiring_program' | translate }}
-		</span>
-		<span class="text-headings fs-20 font-weight-bold" *ngIf="hiringProgram?._id">
-			{{ 'settings.hiring_program.update_hiring_program' | translate }}
+		<span class="text-headings fs-20 font-weight-bold">
+			{{
+				(hiringProgram?._id
+					? 'settings.hiring_program.update_hiring_program'
+					: 'settings.hiring_program.create_new_hiring_program'
+				) | translate
+			}}
 		</span>
 	</div>
 	<hyr-back class="w-lg-100"></hyr-back>
@@ -38,11 +40,12 @@
 				></hyr-dynamic-input-painter>
 			</div>
 		</div>
+		<div class="border-bottom mx-n3 mt-3"></div>
 		<div class="row-gap-3 mt-3" *ngFor="let form of candidateFormulaLevels.controls; let index = index">
 			<hyr-candidate-formula-hiring-program
 				[formGroup]="form"
 				[jobseekerFieldsList]="jobseekerFieldsList"
-				[matchingFormula]="{ field : hiringProgram?.matching_formula?.[index]?.field ,subField :hiringProgram?.matching_formula?.[index]?.sub_field  }"
+				[matchingFormula]="hiringProgram?.matching_formula?.[index]"
 				(removedCandidateFormula)="removeCandidateFormula({index})"
 			></hyr-candidate-formula-hiring-program>
 		</div>

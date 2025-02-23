@@ -5,6 +5,7 @@ import { COMPOSITE } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { HiringProgramService } from '../../services/hiring-program.service';
+import { MatchingFormula } from '@shared/models/hiring-programs.model';
 
 @Component({
 	selector: 'hyr-candidate-formula-hiring-program',
@@ -14,7 +15,7 @@ import { HiringProgramService } from '../../services/hiring-program.service';
 export class CandidateFormulaHiringProgramComponent implements OnChanges {
 	@Input() formGroup: any = new FormGroup({});
 	@Input() jobseekerFieldsList: DynamicInput[] = [];
-	@Input() matchingFormula: { field?: string; subField?: string } | undefined;
+	@Input() matchingFormula: MatchingFormula | undefined;
 	@Output() removedCandidateFormula = new EventEmitter();
 	selectedMatchingFormula: DynamicInput | undefined;
 	selectedInput: DynamicInput | undefined;
@@ -63,6 +64,7 @@ export class CandidateFormulaHiringProgramComponent implements OnChanges {
 			this.initializeInputs();
 		}
 		if (changes?.matchingFormula) {
+			this.patchFormulaValues();
 		}
 	}
 
@@ -73,7 +75,28 @@ export class CandidateFormulaHiringProgramComponent implements OnChanges {
 		this.candidateMatchingFormula.keyReference = Math.random();
 	}
 
-	candidateFormulaChanged({ value, fromSubField = false }: { value: string; fromSubField?: boolean }): void {
+	patchFormulaValues(): void {
+		const { field, sub_field } = this.matchingFormula || {};
+		if (sub_field) {
+			this.candidateFormulaChanged({ value: field || '', isReset: false });
+			this.candidateFormulaChanged({ value: sub_field, fromSubField: true, isReset: false });
+		} else {
+			this.candidateFormulaChanged({ value: field || '', isReset: false });
+		}
+		setTimeout(() => {
+			this.formGroup.patchValue(this.matchingFormula);
+		});
+	}
+
+	candidateFormulaChanged({
+		value,
+		fromSubField = false,
+		isReset = true,
+	}: {
+		value: string;
+		fromSubField?: boolean;
+		isReset?: boolean;
+	}): void {
 		if (fromSubField && this.selectedMatchingFormula) {
 			this.selectedInput = this.selectedMatchingFormula.children?.find(({ key }) => key === value);
 		} else {
@@ -86,7 +109,9 @@ export class CandidateFormulaHiringProgramComponent implements OnChanges {
 				this.selectedInput = this.selectedMatchingFormula;
 			}
 		}
-		this.formGroup.patchValue({ relation: undefined, value: undefined });
+		if (isReset) {
+			this.formGroup.patchValue({ relation: undefined, value: undefined });
+		}
 
 		if (this.selectedInput) {
 			const {
