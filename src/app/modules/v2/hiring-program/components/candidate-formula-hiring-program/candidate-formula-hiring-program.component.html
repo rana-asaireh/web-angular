@@ -1,5 +1,13 @@
 <div class="d-flex justify-content-end gap-2">
-	<hyr-dynamic-input-painter [inputData]="isInternalInput" [formGroup]="formGroup"></hyr-dynamic-input-painter>
+	<div>
+		<hyr-dynamic-input-painter [inputData]="isInternalInput" [formGroup]="formGroup"></hyr-dynamic-input-painter>
+		<div class="mt-1" *ngIf="isRelativeInputShown">
+			<hyr-dynamic-input-painter
+				[inputData]="isRelativeInput"
+				[formGroup]="formGroup"
+			></hyr-dynamic-input-painter>
+		</div>
+	</div>
 	<hyr-button icon="ri-delete-bin-fill" type="btn-outline-danger" (clicked)="removeCandidateFormula()"></hyr-button>
 </div>
 <div class="row px-3 pb-3 border-bottom">

@@ -19,6 +19,7 @@
         "at_least" : "At least",
         "at_most" : "At Most",
         "is_internal" : "Is Internal",
+        "is_relative" :"Is Relative",
         "add_candidate_formula" : "Add Candidate Matching Formula"
         },
     "sorting_criteria": {

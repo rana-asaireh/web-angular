@@ -5,13 +5,9 @@ import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import {
-	CANDIDATE_FORMULA_KEY,
-	DATE_OPTIONS_RELATION,
-	NUMBERS_OR_DROPDOWN_VALUES_OPTIONS_RELATIONS,
-	OTHER_OPTIONS_RELATION,
-} from '@shared/constants/hiring-program';
+import { ALL_OPTIONS_RELATIONS, CANDIDATE_FORMULA_KEY, OTHER_OPTIONS_RELATION } from '@shared/constants/hiring-program';
 import { DROPDOWN_VALUES_INPUTS, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
 import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
 import {
 	HiringProgramForm,
@@ -33,7 +29,15 @@ export class HiringProgramService {
 		private toastService: ToastService,
 	) {}
 
-	getAllHiringPrograms(params: any = {}): Observable<HiringProgramList> {
+	getAllHiringPrograms(
+		params: {
+			page?: number;
+			name?: string;
+			status?: FilterStatusOptions;
+			limit?: number;
+			internal_hiring?: string;
+		} = {},
+	): Observable<HiringProgramList> {
 		return this.http.get(apiPaths.admin.hiringProgram.getAll, {
 			params: {
 				...params,
@@ -81,6 +85,7 @@ export class HiringProgramService {
 		const payload: HiringProgram = this.preparePayload({ hiringProgramForm });
 		return this.http.post(apiPaths.admin.hiringProgram.create, payload);
 	}
+
 	updateHiringProgram({
 		jobseekerId,
 		hiringProgramForm,
@@ -102,6 +107,7 @@ export class HiringProgramService {
 			matching_formula: matching_formula.map(formula => {
 				return {
 					...formula,
+					is_relative: !!formula.is_relative,
 					is_internal: !!formula.is_internal,
 					value: formula.value.map(value => {
 						return value.label || value;
@@ -112,13 +118,12 @@ export class HiringProgramService {
 	}
 
 	patchFormValues({ formGroup, hiringProgram }: { formGroup: FormGroup; hiringProgram: HiringProgramModel }): void {
-		const { translations, stage_template, internal_hiring, matching_formula } = hiringProgram || {};
+		const { translations, stage_template, internal_hiring } = hiringProgram || {};
 		formGroup.patchValue({
 			englishName: translations?.EN?.name,
 			arabicName: translations?.AR?.name,
 			internal_hiring,
 			stage_template,
-			matching_formula,
 		});
 	}
 
@@ -199,11 +204,9 @@ export class HiringProgramService {
 			[DROPDOWN_VALUES_INPUTS.EDUCATION_LEVELS, DROPDOWN_VALUES_INPUTS.EXPERIENCE_LEVELS].includes(
 				(selectedMatchingFormula?.dropdown_values_key as DROPDOWN_VALUES_INPUTS) || '',
 			);
-		if (isDate) {
-			return DATE_OPTIONS_RELATION;
-		}
-		if (isNumber || isDropdownAndHasOrder) {
-			return NUMBERS_OR_DROPDOWN_VALUES_OPTIONS_RELATIONS;
+
+		if (isNumber || isDropdownAndHasOrder || isDate) {
+			return ALL_OPTIONS_RELATIONS;
 		}
 		return OTHER_OPTIONS_RELATION;
 	}

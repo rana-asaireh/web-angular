@@ -36,4 +36,5 @@ export interface MatchingFormula {
 	relation: string;
 	value: any[];
 	is_internal: boolean;
+	is_relative: boolean;
 }

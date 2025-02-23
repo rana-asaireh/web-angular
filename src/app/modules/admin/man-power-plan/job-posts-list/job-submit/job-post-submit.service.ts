@@ -29,6 +29,7 @@ import { ExtraField } from '@shared/models/extra-field.model';
 import { FinalApprovers } from '@shared/models/offer-requisition.model';
 import { Item } from '@shared/models/dropdown-values.model';
 import { JOB_POST_CONTRACT_TYPE } from '@shared/constants/jobs';
+import { HiringProgramModel } from '@shared/models/hiring-programs.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -212,6 +213,7 @@ export class JobPostSubmitService {
 			stages,
 			stage_template,
 			publishingDate,
+			hirin_program,
 		} = formData;
 
 		const jobRequestLimited = formData.isJobRequestLimited;
@@ -308,6 +310,7 @@ export class JobPostSubmitService {
 			...(certificates && { certifications: certificates }),
 			...(age_group && { age_group }),
 			...(contract_type && { contract_type }),
+			...(hirin_program && { hirin_program }),
 		};
 		const preferableFields = {
 			skills,
@@ -494,6 +497,9 @@ export class JobPostSubmitService {
 					certificates: jobPost.extra_details.certifications?.map(certificate => certificate._id),
 					contract_type: jobPost.extra_details.contract_type?._id,
 					contract_typeItem: jobPost.extra_details.contract_type,
+					internal_hiring:
+						(jobPost.extra_details?.hiring_program as HiringProgramModel)?._id ||
+						jobPost.extra_details?.hiring_program,
 			  }
 			: null;
 		const preferable = jobPost.preferable

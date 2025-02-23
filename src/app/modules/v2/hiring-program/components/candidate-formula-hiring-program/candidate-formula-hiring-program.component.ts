@@ -20,6 +20,7 @@ export class CandidateFormulaHiringProgramComponent implements OnInit, OnChanges
 	selectedMatchingFormula: DynamicInput | undefined;
 	selectedInput: DynamicInput | undefined;
 	isSelectedMatchingFormulaComposite = false;
+	isRelativeInputShown = false;
 	candidateMatchingFormula: DynamicInput = {
 		key: 'field',
 		label: 'settings.hiring_program.candidate_matching_formula',
@@ -49,6 +50,12 @@ export class CandidateFormulaHiringProgramComponent implements OnInit, OnChanges
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		options: [],
 		validations: { exists: true },
+	};
+	isRelativeInput: DynamicInput = {
+		key: 'is_relative',
+		label: 'settings.hiring_program.is_relative',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: { hideTopLabel: true, removeControllerOnDestroy: true },
 	};
 	isInternalInput: DynamicInput = {
 		key: 'is_internal',
@@ -122,6 +129,7 @@ export class CandidateFormulaHiringProgramComponent implements OnInit, OnChanges
 			} = this.hiringProgramService.changeInputsDependingOnMatchingFormula({
 				selectedMatchingFormula: this.selectedInput,
 			});
+			this.isRelativeInputShown = this.selectedInput.type === INPUT_BUILDER_TYPES.DATE;
 			this.candidateFormulaValues = candidateFormulaValues;
 			this.relationInput = relationInput;
 		}

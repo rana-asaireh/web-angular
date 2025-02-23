@@ -20,6 +20,7 @@
             "at_least" : "على الأقل",
             "at_most" : "على الأكثر",
             "is_internal" : "داخلي",
+            "is_relative" :"نسبي",
             "add_candidate_formula" : "إضافة صيغة مطابقة المرشح"
 
         },

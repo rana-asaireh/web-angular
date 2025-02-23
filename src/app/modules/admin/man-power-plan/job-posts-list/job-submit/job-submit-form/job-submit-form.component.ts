@@ -81,6 +81,8 @@ import { ExtraField } from '@shared/models/extra-field.model';
 import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 import { JOB_POST_CONTRACT_TYPE } from '@shared/constants/jobs';
 import { EditorConfig } from '@shared/models/editor.model';
+import { HiringProgramService } from '@modules/v2/hiring-program/services/hiring-program.service';
+import { HiringProgramModel } from '@shared/models/hiring-programs.model';
 
 @Component({
 	selector: 'hyr-job-submit-form',
@@ -139,7 +141,14 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	inviewsOptions: DynamicOption[] | undefined;
 	inviewsApiLink = '';
 	canEditInviewsJobs = false;
+	isHiringProgramEnabled = false;
 	jobId = '';
+	hiringProgramDropdown: DynamicInput = {
+		key: 'hiring_program',
+		label: 'settings.hiring_program.hiring_program',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		options: [],
+	};
 	editorConfig: EditorConfig = {
 		excludedButtons: ['code'],
 	};
@@ -1171,6 +1180,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		private activatedRoute: ActivatedRoute,
 		public salaryRangeService: SalaryRangeService,
 		private getFieldTranslation: getFieldTranslationPipe,
+		private hiringProgramsService: HiringProgramService,
 	) {}
 
 	ngOnInit(): void {
@@ -1217,12 +1227,14 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			number_of_vacancies,
 			inviews_settings,
 			prevent_adding_job_without_recruiter,
+			enabling_hiring_program,
 		} = this.websiteSettings;
 		this.isRecruiterDropdownRequired = prevent_adding_job_without_recruiter;
 		this.filterByOrg = filter_by_org;
 		this.targetedOrgStructureEnabled = targeted_org_structure_enabled;
 		this.stageTemplatesEnabled = stage_templates_enabled;
 		this.enableVisibiltyBoxOrgStructureUnits = show_org_structure_unit;
+		this.isHiringProgramEnabled = enabling_hiring_program;
 		this.form.controls.numberOfVacancies?.patchValue(number_of_vacancies);
 		this.inviewsApiLink = inviews_settings?.required_fields?.api_link;
 	}
@@ -1733,6 +1745,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 
 		if (this.form.controls.internalHiring) {
 			this.form.controls.internalHiring.patchValue(this.formInitialValue?.internalHiring || 'both');
+			if (this.isHiringProgramEnabled) {
+				this.loadHiringPrograms();
+			}
 		}
 
 		if (
@@ -1970,6 +1985,22 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 
 		this.formatConvertToPublicDate();
 	}
+
+	loadHiringPrograms(): void {
+		this.hiringProgramsService
+			.getAllHiringPrograms({ internal_hiring: this.form.getRawValue().internalHiring, limit: 1000 })
+			.subscribe(({ docs }) => {
+				this.hiringProgramDropdown.options = this.getHiringProgramOptions({ hiringPrograms: docs });
+				this.hiringProgramDropdown.keyReference = Math.random();
+			});
+	}
+
+	getHiringProgramOptions({ hiringPrograms }: { hiringPrograms: HiringProgramModel[] }): DynamicOption[] {
+		return hiringPrograms.map(({ _id, translations }) => {
+			return { _id, option: translations?.[this.language]?.name };
+		});
+	}
+
 	checkIfCantEditBeforePublish(): boolean {
 		return (
 			this.currentUserService.isRecruiter() &&
@@ -3390,11 +3421,20 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	}
 
 	internalHiringTypeChanged(): void {
-		if (this.form.getRawValue()?.internalHiring !== 'yes' && !this.jobPost) {
-			this.formInitialValue = { ...this.formInitialValue, convertToBePublicDate: null };
+		const hiringProgramValue = this.form.getRawValue()?.internalHiring;
+		if (hiringProgramValue !== 'yes' && !this.jobPost) {
+			this.formInitialValue = {
+				...this.formInitialValue,
+				convertToBePublicDate: null,
+				hiring_program: undefined,
+			};
 			this.form.patchValue({
 				...this.formInitialValue,
 			});
+		}
+		if (this.websiteSettings) {
+			this.form.patchValue({ hiring_program: undefined });
+			this.loadHiringPrograms();
 		}
 	}
 
