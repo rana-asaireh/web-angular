@@ -5,11 +5,15 @@ import { snakeCase } from '@shared/utilities/string';
 import { isNotNullable } from '@shared/utilities/object';
 import { INPUT_BUILDER_TYPES, INPUT_DEPENDENCY_ACTIONS, INPUT_DEPENDENCY_CONDITIONS } from '@shared/constants/inputs';
 import { NOW } from '@shared/constants/general';
+import { HttpClient } from '@angular/common/http';
+import { apiPaths } from '@shared/api-paths';
+import { Observable } from 'rxjs';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class InputBuilderService {
+	constructor(private http: HttpClient) {}
 	formatPayLoad(
 		formGroup: FormGroup,
 		inputData: DynamicInput | null = null,
@@ -132,5 +136,9 @@ export class InputBuilderService {
 						dependency.other_field_to_be_equaled))
 			);
 		});
+	}
+
+	getCustomDropdownValueOptions(): Observable<string[]> {
+		return this.http.get<string[]>(apiPaths.formBuilder.customDropdown).pipe(customOptions => customOptions);
 	}
 }

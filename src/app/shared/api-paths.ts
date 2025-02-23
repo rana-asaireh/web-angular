@@ -1015,4 +1015,7 @@ export const apiPaths = {
 			create: `${environment.apiPath}/talent-hub-submission`,
 		},
 	},
+	formBuilder: {
+		customDropdown: `${environment.apiPath}/drop-downs/custom-dropdowns`,
+	},
 };
