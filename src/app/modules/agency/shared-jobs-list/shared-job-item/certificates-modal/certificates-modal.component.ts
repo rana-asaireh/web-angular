@@ -5,7 +5,7 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { Certificate } from '@shared/models/certificate.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
-import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
+import { adjustDateByDays, fromNgbDateToDate, generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { ProfileSchemaService } from '@v2/profile-v2/schemas/profile-schema.service';
 
 @Component({
@@ -23,6 +23,7 @@ export class CertificatesModalComponent implements OnInit {
 		submitLabel: 'others.update',
 	};
 	isSubmitButtonDisabled = false;
+
 	constructor(private modal: NgbActiveModal, private profileSchemaService: ProfileSchemaService) {}
 
 	ngOnInit(): void {
@@ -64,14 +65,16 @@ export class CertificatesModalComponent implements OnInit {
 			this.modal.close({ certificate: formattedResponse, isEdit: this.isEdit });
 		}
 	}
+
 	onDateChange(event: { key: string; dateValue: any }): void {
 		if (event.key === 'start_date') {
 			const endDateValue = this.formGroup.value.end_date;
 			const endDateSchemaIndex = this.certificateSchemaFields?.findIndex(field => field.key === 'end_date');
 			if (endDateSchemaIndex && this.certificateSchemaFields?.[endDateSchemaIndex]) {
+				const minDate = adjustDateByDays({ date: fromNgbDateToDate(event.dateValue), days: 1 });
 				this.certificateSchemaFields[endDateSchemaIndex].validations = {
 					...this.certificateSchemaFields[endDateSchemaIndex].validations,
-					min: event.dateValue,
+					min: generateDateObject(minDate, true),
 				};
 				this.certificateSchemaFields[endDateSchemaIndex].answer = endDateValue;
 				this.certificateSchemaFields[endDateSchemaIndex] = {

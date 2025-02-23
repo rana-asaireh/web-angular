@@ -18,6 +18,7 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { Profile } from '@shared/models/profile.model';
 import { USER_TYPES } from '@shared/constants/users';
 import { PipeUtilsSchema, ProfileSchemaBuilderCustomViewFields } from '@shared/models/profile-schema-builder.model';
+import { NOW } from '@shared/constants/general';
 @Injectable({
 	providedIn: 'root',
 })
@@ -997,6 +998,7 @@ export class ProfileSchemaService {
 								type: 'date',
 								validations: {
 									exists: true,
+									max_date: NOW,
 								},
 							},
 							{
