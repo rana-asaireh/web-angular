@@ -423,6 +423,7 @@ export class JobDetailsV2Component implements OnInit {
 		if (typeof item.value === 'undefined' || item.value === null || item.value === '') {
 			return false;
 		}
+
 		// check for hidden field
 		return (
 			this.canShowDetails ||
