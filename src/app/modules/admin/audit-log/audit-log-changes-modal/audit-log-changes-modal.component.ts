@@ -5,7 +5,6 @@ import { AuditLog, LogChangeItem } from '@shared/models/audit-log.model';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 import { DEFAULT_DATE_TIME_FORMAT } from '@shared/constants/general';
-// import { TranslateService } from '@ngx-translate/core';
 
 @Component({
 	selector: 'hyr-audit-log-changes-modal',
@@ -21,13 +20,7 @@ export class AuditLogChangesModalComponent implements OnInit {
 		isHeaderWithBorder: true,
 	};
 
-	constructor(
-		public modal: NgbActiveModal,
-		private localizedDatePipe: LocalizedDatePipe,
-	) // public translateService: TranslateService,
-	{
-		// this.localizedDatePipe = new LocalizedDatePipe(translateService);
-	}
+	constructor(public modal: NgbActiveModal, private localizedDatePipe: LocalizedDatePipe) {}
 
 	ngOnInit(): void {
 		this.formatChanges(this.auditLog?.changes);
