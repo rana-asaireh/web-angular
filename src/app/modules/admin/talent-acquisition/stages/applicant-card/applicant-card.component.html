@@ -1,7 +1,7 @@
 <div class="mb-2">
 	<hyr-primary-card-wrapper headerBackground="bg-body" [withPadding]="false">
 		<ng-template #headerTemplate>
-			<div class="d-flex flex-wrap justify-content-end align-items-baseline gap-2 w-100">
+			<div class="d-flex flex-wrap justify-content-end align-items-center gap-2 w-100">
 				<div class="d-flex flex-wrap flex-fill">
 					<hyr-form-input
 						*ngIf="activeStage.name !== APPLICATION_STAGES.APPLICATION"
@@ -22,9 +22,9 @@
 					(tagsAdded)="generateTags($event)"
 					(actionPerformed)="reloadApplication.emit($event)"
 				></hyr-applicant-actions-list>
-				<div [ngClass]="weightedFormTotalScore ? 'd-flex flex-column align-items-center' : ''">
+				<div class="d-flex flex-column align-items-end">
 					<span
-						class="text-primary font-weight-bold current-stage-container w-lg-100 text-truncate-lg-one-line text-wrap tooltip-lg-none d-block"
+						class="text-primary font-weight-bold text-truncate-one-line current-stage-container"
 						[ngbTooltip]="currentStageDisplayName"
 					>
 						{{ currentStageDisplayName }}
