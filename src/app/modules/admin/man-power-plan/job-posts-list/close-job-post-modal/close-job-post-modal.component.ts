@@ -35,7 +35,7 @@ export class CloseJobPostModalComponent {
 	};
 	notifyHiringManagers: DynamicInput = {
 		key: 'notify_hiring_managers',
-		label: 'man_power_plan.notify_hiring_managers',
+		label: 'man_power_plan.notify_hiring_managers_v1',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		value: false,
 		config: {
