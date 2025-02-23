@@ -2,11 +2,11 @@ import { Component, Input, OnInit, OnChanges, SimpleChanges, ChangeDetectorRef }
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { WeightedActionFormService } from './weighted-action-form.service';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
-import { FormArray, FormControl, FormGroup } from '@angular/forms';
+import { FormArray, FormControl, FormGroup, Validators } from '@angular/forms';
 import { TalentAcquisitionService } from '@modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
-import { NUMBERS_REGEX, NUMBER_ROUND_2_DIGITS } from '@shared/constants/general';
+import { NUMBER_ROUND_2_DIGITS } from '@shared/constants/general';
 import { WeightedFormField, WeightedFormItemPayload } from '@shared/models/stages.model';
 
 @Component({
@@ -29,8 +29,8 @@ export class WeightedActionFormComponent implements OnInit, OnChanges {
 		label: 'settings.stages_builder.value',
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 		validations: {
+			exists: true,
 			isFloat: true,
-			pattern: NUMBERS_REGEX,
 			min: 0,
 			max: 100,
 		},
@@ -78,12 +78,13 @@ export class WeightedActionFormComponent implements OnInit, OnChanges {
 		this.ref?.detectChanges();
 	}
 
-	addWeightFormArray(weightItem: WeightedFormField): void {
+	addWeightFormArray({ weightItem }: { weightItem: WeightedFormField }): void {
+		const { value, fieldLabel, weight, _id: weightedItemId } = weightItem;
 		const formArrayControls = {
-			[this.value.key]: new FormControl(weightItem.value ?? 0),
-			[this.label.key]: new FormControl(weightItem.fieldLabel),
-			[this.weight.key]: new FormControl(weightItem.weight + '%'),
-			['_id']: new FormControl(weightItem._id),
+			[this.value.key]: new FormControl(value || null, [Validators.required]),
+			[this.label.key]: new FormControl(fieldLabel),
+			[this.weight.key]: new FormControl(weight + '%'),
+			['_id']: new FormControl(weightedItemId),
 		};
 		this.weightedFormArray.push(new FormGroup(formArrayControls));
 	}
@@ -94,7 +95,7 @@ export class WeightedActionFormComponent implements OnInit, OnChanges {
 		});
 		this.weightedFormArray.clear();
 		this.actionFormSchemas.forEach(field => {
-			this.addWeightFormArray(field);
+			this.addWeightFormArray({ weightItem: field });
 		});
 		this.totalScore = this.weightedActionFormService.calculateTotalScore({
 			weightedFormValues: this.weightedFormArray.value,
@@ -153,7 +154,7 @@ export class WeightedActionFormComponent implements OnInit, OnChanges {
 	}
 
 	generateWeightedFormFieldsValues(): WeightedFormItemPayload[] {
-		return this.weightedFormArray.value.map((field: any) => ({
+		return this.weightedFormArray.value.map((field: WeightedFormItemPayload) => ({
 			value: Number(field.value),
 			_id: field._id,
 		}));

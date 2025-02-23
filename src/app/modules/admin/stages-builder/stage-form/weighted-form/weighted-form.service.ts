@@ -1,10 +1,8 @@
 import { Injectable } from '@angular/core';
 import { FormArray, FormControl, FormGroup, Validators } from '@angular/forms';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
-import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { Counter } from '@shared/components/form-inputs/components/counter/counter';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { NUMBERS_REGEX } from '@shared/constants/general';
 import { WeightedFormField } from '@shared/models/stages.model';
 
 @Injectable({
@@ -17,8 +15,8 @@ export class WeightedFormService {
 			label: 'settings.stages_builder.weight',
 			type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 			validations: {
+				exists: true,
 				isFloat: true,
-				pattern: NUMBERS_REGEX,
 				min: 0,
 				max: 100,
 			},
@@ -48,38 +46,10 @@ export class WeightedFormService {
 			key: 'numberOfWeightedFormFields',
 			label: 'settings.stages_builder.number_of_fields',
 			value: numberOfweightedFields,
-			validation: {
-				required: true,
-			},
 			config: {
 				isDisabled: true,
 			},
 		});
-	}
-
-	initializeWeightedField(): DynamicInput {
-		return {
-			key: 'weight',
-			label: 'settings.stages_builder.weight',
-			type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-			validations: {
-				isFloat: true,
-				pattern: NUMBERS_REGEX,
-				min: 0,
-				max: 100,
-			},
-		};
-	}
-
-	initializeWeightedNameField({ key, label }: { key: string; label: string }): DynamicInput {
-		return {
-			key,
-			label,
-			type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-			validations: {
-				exists: true,
-			},
-		};
 	}
 
 	initializeWeightedFormControls({
