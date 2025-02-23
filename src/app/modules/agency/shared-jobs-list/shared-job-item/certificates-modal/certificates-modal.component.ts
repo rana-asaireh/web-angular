@@ -68,8 +68,6 @@ export class CertificatesModalComponent implements OnInit {
 
 	onDateChange(event: { key: string; dateValue: any }): void {
 		if (event.key === 'start_date') {
-			console.log(adjustDateByDays({ date: new Date(event.dateValue), days: 1 }));
-			console.log(event.dateValue);
 			const endDateValue = this.formGroup.value.end_date;
 			const endDateSchemaIndex = this.certificateSchemaFields?.findIndex(field => field.key === 'end_date');
 			if (endDateSchemaIndex && this.certificateSchemaFields?.[endDateSchemaIndex]) {
