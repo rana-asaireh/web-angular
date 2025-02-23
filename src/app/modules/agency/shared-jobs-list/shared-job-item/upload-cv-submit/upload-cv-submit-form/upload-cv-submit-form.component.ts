@@ -228,7 +228,7 @@ export class UploadCvSubmitFormComponent implements OnInit {
 				placeholder: 'others.select',
 				config: {
 					isSearchable: true,
-					currentOption: {},
+					currentOption: this.currentOptions?.current_country_of_residence,
 					hideField: true,
 				},
 				options: [],
@@ -239,7 +239,7 @@ export class UploadCvSubmitFormComponent implements OnInit {
 				label: 'agency.city',
 				config: {
 					isSearchable: true,
-					currentOption: {},
+					currentOption: this.currentOptions?.current_city_of_residence,
 					hideField: true,
 				},
 				options: [],

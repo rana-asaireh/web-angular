@@ -312,7 +312,7 @@ export interface SelectionAction {
 }
 
 export interface InterviewSlots extends PaginatedResponse {
-	docs: InterviewSlot[] | InterviewSlotGET[];
+	docs: InterviewGETModel[];
 }
 export interface InterviewSlot {
 	_id: string;

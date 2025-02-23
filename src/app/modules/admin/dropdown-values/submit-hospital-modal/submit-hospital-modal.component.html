@@ -1,33 +1,58 @@
 <hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="onSubmit()">
+	<!-- TODO : remove scrollable container after HYR-9351 got merged in master -->
 	<ng-template #itemTemplate>
-		<div class="mb-3" *ngFor="let input of namesList.controls; let index = index">
-			<hyr-form-input
-				controlName="name"
-				[input]="getDynamicNameInput(index)"
-				[form]="nameGroup(index)"
-			></hyr-form-input>
-		</div>
-		<div class="mb-3">
-			<hyr-dynamic-input-painter [inputData]="email" [formGroup]="formGroup"></hyr-dynamic-input-painter>
-		</div>
-		<div class="mb-3">
-			<hyr-dynamic-input-painter [inputData]="address" [formGroup]="formGroup"></hyr-dynamic-input-painter>
-		</div>
-		<div class="d-flex justify-content-between align-items-center">
-			<hyr-dynamic-input-painter
-				[inputData]="showOnMap"
-				[formGroup]="formGroup"
-				(checkboxUpdated)="showOnMapUpdated()"
-			></hyr-dynamic-input-painter>
-			<hyr-button
-				*ngIf="formGroup.value.showOnMap"
-				label="others.search"
-				classes="btn-primary btn-sm"
-				(clicked)="searchForAddress(formGroup.value.address.trim())"
-			></hyr-button>
-		</div>
-		<div *ngIf="formGroup.value.showOnMap" class="pt-3">
-			<hyr-map width="100%" height="300" [placeToSearchFor]="placeToSearchFor"></hyr-map>
-		</div>
+		<hyr-scrollable-container-wrapper>
+			<ng-template #itemTemplate>
+				<div class="scrollable-container p-3">
+					<div class="mb-3" *ngFor="let input of namesList.controls; let index = index">
+						<hyr-form-input
+							controlName="name"
+							[input]="getDynamicNameInput(index)"
+							[form]="nameGroup(index)"
+						></hyr-form-input>
+					</div>
+					<div class="mb-3">
+						<hyr-dynamic-input-painter
+							[inputData]="email"
+							[formGroup]="formGroup"
+						></hyr-dynamic-input-painter>
+					</div>
+					<div class="mb-3">
+						<hyr-dynamic-input-painter
+							[inputData]="coordinatorName"
+							[formGroup]="formGroup"
+						></hyr-dynamic-input-painter>
+					</div>
+					<div class="mb-3">
+						<hyr-dynamic-input-painter
+							[inputData]="coordinatorPhoneNumber"
+							[formGroup]="formGroup"
+						></hyr-dynamic-input-painter>
+					</div>
+					<div class="mb-3">
+						<hyr-dynamic-input-painter
+							[inputData]="address"
+							[formGroup]="formGroup"
+						></hyr-dynamic-input-painter>
+					</div>
+					<div class="d-flex justify-content-between align-items-center">
+						<hyr-dynamic-input-painter
+							[inputData]="showOnMap"
+							[formGroup]="formGroup"
+							(checkboxUpdated)="showOnMapUpdated()"
+						></hyr-dynamic-input-painter>
+						<hyr-button
+							*ngIf="formGroup.value.showOnMap"
+							label="others.search"
+							classes="btn-primary btn-sm"
+							(clicked)="searchForAddress(formGroup.value.address.trim())"
+						></hyr-button>
+					</div>
+					<div *ngIf="formGroup.value.showOnMap" class="pt-3">
+						<hyr-map width="100%" height="300" [placeToSearchFor]="placeToSearchFor"></hyr-map>
+					</div>
+				</div>
+			</ng-template>
+		</hyr-scrollable-container-wrapper>
 	</ng-template>
 </hyr-modal-wrapper>

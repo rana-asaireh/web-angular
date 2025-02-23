@@ -153,7 +153,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 				action: () => {
 					this.navigateToAnotherApplication.emit(JOB_APPLICATION_NAVIGATION.PREVIOUS);
 				},
-				label: 'talent_acquisition.move_to_previous_application',
+				label: 'talent_acquisition.move_to_previous_application_v1',
 				isAllowed: this.isAllowedCheck[APPLICANT_ACTIONS_KEYS.MOVE_TO_PREVIOUS_APPLICATION](),
 			},
 			{
@@ -163,7 +163,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 				action: () => {
 					this.navigateToAnotherApplication.emit(JOB_APPLICATION_NAVIGATION.NEXT);
 				},
-				label: 'talent_acquisition.move_to_next_application',
+				label: 'talent_acquisition.move_to_next_application_v1',
 				isAllowed: this.isAllowedCheck[APPLICANT_ACTIONS_KEYS.MOVE_TO_NEXT_APPLICATION](),
 			},
 		);
@@ -862,24 +862,14 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 		applicantDataId: string;
 		nextStageId: string;
 		notifyCandidate: boolean;
-		htmlProfile?: string;
+		htmlProfile: string;
 	}): void {
-		this.talentAcquisitionService
-			.moveToStage(
-				result.applicantDataId,
-				result.nextStageId,
-				result.notifyCandidate,
-				result.htmlProfile !== '' ? result.htmlProfile : '',
-			)
-			.subscribe(() => {
-				this.toastService.show(
-					this.translateService.instant('talent_acquisition.candidate_moved_successfully'),
-					{
-						classname: 'bg-success text-light',
-					},
-				);
-				this.actionPerformed.emit({ actionName: APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_NEXT_STAGE });
+		this.talentAcquisitionService.moveToStage(result).subscribe(() => {
+			this.toastService.show(this.translateService.instant('talent_acquisition.candidate_moved_successfully'), {
+				classname: 'bg-success text-light',
 			});
+			this.actionPerformed.emit({ actionName: APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_NEXT_STAGE });
+		});
 	}
 
 	generateIsAllowedCheck() {
@@ -963,7 +953,10 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 				this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_APPLY_APPLICANT),
 			[APPLICANT_ACTIONS_KEYS.MOVE_TO_PREVIOUS_APPLICATION]: () => true,
 			[APPLICANT_ACTIONS_KEYS.MOVE_TO_NEXT_APPLICATION]: () => true,
-			[APPLICANT_ACTIONS_KEYS.VIEW_SORTING_CRITIRIAS]: () => true,
+			[APPLICANT_ACTIONS_KEYS.VIEW_SORTING_CRITIRIAS]: () =>
+				this.permissionsService.isAllowedAction(APPLICANT_ACTIONS_KEYS.VIEW_SORTING_CRITIRIAS, {
+					applicationData: this.applicantData,
+				}),
 		};
 	}
 

@@ -341,18 +341,9 @@ export class AgencyService {
 						this.validateBulkCvs(agencyCandidateProtectedWorkFlow, rows).subscribe(
 							() => {
 								subject.next(false);
-								this.toastService.show(
-									this.translateService.instant(
-										'agency.bulk_upload_completed_successfully_check_your_email_for_detailed_report',
-									),
-									{ classname: 'bg-success text-light' },
-								);
-								this.toastService.show(
-									this.translateService.instant(
-										'agency.please_note_that_it_may_take_a_few_moments_for_the_candidate_data_and_the_total_number_of_uploaded_profiles',
-									),
-									{ classname: 'bg-success text-light' },
-								);
+								this.toastService.show(this.translateService.instant('agency.bulk_cv_inprogress'), {
+									classname: 'bg-success text-light',
+								});
 							},
 							(error: any) => {
 								this.showErrorsListPopup(error);

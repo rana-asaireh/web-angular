@@ -36,6 +36,7 @@ import { OfferLettersItemComponent } from './offer-letters-list/offer-letters-it
 import { offerRequisitionCardComponent } from './offer-requisition/offer-requisition/offer-requisition-card/offer-requisition-card.component';
 import { SearchV2Module } from '@v2/search/search-v2.module';
 import { TrailingZerosPipe } from '@shared/pipes/trailing-zeros.pipe';
+import { JobBenefitsDeductionSectionComponent } from './salary-scale/salary-benefits/salary-benefits-list/benefits-deductions/benefits-deductions.component';
 
 @NgModule({
 	exports: [offerRequisitionCardComponent],
@@ -71,6 +72,7 @@ import { TrailingZerosPipe } from '@shared/pipes/trailing-zeros.pipe';
 		BenefitTypeModalComponent,
 		MainBenefitItemFormComponent,
 		offerRequisitionCardComponent,
+		JobBenefitsDeductionSectionComponent,
 	],
 	imports: [
 		CommonModule,

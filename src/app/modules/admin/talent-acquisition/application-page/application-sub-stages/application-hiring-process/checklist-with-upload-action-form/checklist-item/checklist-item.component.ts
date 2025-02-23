@@ -21,7 +21,6 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { ChecklistModalComponent } from './checklist-modal/checklist-modal.component';
 import { User } from '@shared/models/user.model';
 import { Applicant } from '@shared/models/applicant';
 import { VisaManagementItemGetModel } from '@shared/models/visa-management.model';
@@ -51,6 +50,7 @@ import { LANGUAGE } from '@shared/constants/website-settings';
 import { ChecklistItemApproversModalComponent } from './checklist-item-approvers-modal/checklist-item-approvers-modal.component';
 import { APPROVAL_STATUS, DEFAULT_DATE_TIME_FORMAT } from '@shared/constants/general';
 import { ModalComponent } from '@shared/components/modal/modal.component';
+import { isNotNullable } from '@shared/utilities/object';
 
 @Component({
 	selector: 'hyr-checklist-item',
@@ -350,23 +350,34 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			});
 	}
 
-	showChecklistItemRejectionModal(): void {
-		const modal = this.modalService.open(ChecklistModalComponent, { centered: true });
+	showChecklistItemApprovalModal({ isAccept }: { isAccept: boolean }): void {
+		const modal = this.checklistAction.openChecklistApprovalModal({ isAccept, checklistItem: this.item });
 		modal.result.then(
 			(result: any) => {
-				this.checklistItemApproval(false, result?.reason);
+				this.checklistItemApproval({ accepted: isAccept, result });
 			},
 			() => {},
 		);
 	}
 
-	checklistItemApproval(accepted = false, reason = ''): void {
+	checklistItemApproval({
+		accepted,
+		result,
+	}: {
+		accepted: boolean;
+		result: {
+			reason: string;
+			cc_stakeholders: boolean;
+			cc_stakeholders_emails: string[];
+			cc_stakeholders_roles: string[];
+		};
+	}): void {
 		const checklistApprovalPayload = {
 			stage_id: this.currentStage._id,
 			category_id: this.currentCategory._id,
 			checklist_id: this.item._id,
 			status: accepted ? CHECKLIST_STATUS_CODE.ACCEPTED : CHECKLIST_STATUS_CODE.REJECTED,
-			reason,
+			...(isNotNullable(result) && result),
 		};
 
 		this.checklistAction.checklistDocumentApproval(this.application._id, checklistApprovalPayload).subscribe(() => {
@@ -488,7 +499,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				return false;
 			}
 			// if document upload, check if it not accepted yet, then the user who uploaded the file, can upload another one, if rejected any user can upload new file
-			if (this.item.document || this.item.input_definition?.type === DYNAMIC_DOCUMENT) {
+			if (this.item.document || isDynamicDocument) {
 				const canDoActionOnDynamicDocument =
 					!this.lastAction?.file ||
 					!!(
@@ -497,7 +508,9 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 					);
 				const isCurrentUserDidTheLastAction =
 					this.lastAction.created_by._id?._id === this.currentUserObject?._id &&
-					this.item.input_definition?.type !== DYNAMIC_DOCUMENT;
+					(isDynamicDocument ||
+						(this.lastAction.response?.status === CHECKLIST_STATUS_CODE.REJECTED &&
+							!!this.lastAction?.file));
 				if (this.item.can_confirm?.length) {
 					return (
 						isCurrentUserDidTheLastAction ||

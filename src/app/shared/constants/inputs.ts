@@ -180,6 +180,7 @@ export const REMINDERS_LIST = [
 	{ _id: 'month', option: 'settings.reminders.month/s' },
 	{ _id: 'year', option: 'settings.reminders.year/s' },
 ];
+export const MAX_INPUT_CHARACTERS_LIMIT = 256;
 export const DEFAULT_LIST_LIMIT = 10;
 export const LIST_LIMIT_50 = 50;
 export const UNLIMITED_LIST_LIMIT = 1000;
@@ -201,8 +202,6 @@ export const IMAGE_EXTENSIONS = [
 	'pjpeg',
 	'pjp',
 	'png',
-	'svg',
-	'svg',
 	'ico',
 	'bmp',
 	'cur',

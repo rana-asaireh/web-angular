@@ -35,14 +35,14 @@
 								icon="ri-pencil-fill"
 								size="btn-sm"
 								(clicked)="createUpdateFolder(folder)"
-								*ngIf="canDelete && !folder.deleted"
+								*ngIf="canUpdate && !folder.deleted"
 							></hyr-button>
 							<hyr-button
 								type="btn-outline-danger"
 								icon="ri-delete-bin-line"
 								size="btn-sm"
 								(clicked)="deleteFolder(folder)"
-								*ngIf="canUpdate && !folder.deleted"
+								*ngIf="canDelete && !folder.deleted"
 							></hyr-button>
 							<hyr-button
 								*ngIf="folder.deleted"

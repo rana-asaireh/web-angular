@@ -1,0 +1,23 @@
+<label *ngIf="showStakeholderMainTitle" class="font-weight-bolder mb-2">
+	{{ 'settings.stages_builder.cc_stakeholders' | translate }}
+</label>
+<hyr-dynamic-input-painter
+	*ngIf="showStakeholderCheckbox"
+	[inputData]="ccStakeholders"
+	[formGroup]="formGroup"
+	(checkboxUpdated)="stakeholderCheckboxUpdated({ checked: $event?.event?.control?.value })"
+></hyr-dynamic-input-painter>
+
+<div
+	class="col-12 mt-2 px-0"
+	*ngIf="isCcStakeholderDropdownVisible"
+	[ngClass]="{
+		'col-md-6': showStakeholderCheckbox && !isDropdownWithFullWidth
+	}"
+>
+	<hyr-dynamic-input-painter
+		[inputData]="ccStakeholdersDropdown"
+		[formGroup]="formGroup"
+		[keyReference]="keyReference"
+	></hyr-dynamic-input-painter>
+</div>

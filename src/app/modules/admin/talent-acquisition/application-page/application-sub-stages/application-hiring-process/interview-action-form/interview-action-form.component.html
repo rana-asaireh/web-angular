@@ -54,13 +54,15 @@
 					<div class="col-sm-6">
 						<hyr-interview-action-details [interview]="activeInterview"></hyr-interview-action-details>
 					</div>
-					<hyr-interview-action-behalf-of-candidate
-						[interview]="activeInterview"
-						[editableMode]="editableMode"
-						[application]="application"
-						(refreshApplicant)="refreshApplicant.emit()"
-						*ngIf="canRecruiterAcceptInterview()"
-					></hyr-interview-action-behalf-of-candidate>
+					<div class="px-3">
+						<hyr-interview-action-behalf-of-candidate
+							[interview]="activeInterview"
+							[editableMode]="editableMode"
+							[application]="application"
+							(refreshApplicant)="refreshApplicant.emit()"
+							*ngIf="canRecruiterAcceptInterview()"
+						></hyr-interview-action-behalf-of-candidate>
+					</div>
 				</div>
 			</div>
 		</div>

@@ -5,9 +5,8 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { Certificate } from '@shared/models/certificate.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
-import { fromNgbDateToDate, generateDateObject, yearMonthDay } from '@shared/utilities/dates';
+import { adjustDateByDays, fromNgbDateToDate, generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { ProfileSchemaService } from '@v2/profile-v2/schemas/profile-schema.service';
-import spacetime from 'spacetime';
 
 @Component({
 	selector: 'hyr-certificates-modal',
@@ -68,15 +67,16 @@ export class CertificatesModalComponent implements OnInit {
 	}
 
 	onDateChange(event: { key: string; dateValue: any }): void {
-		const nativeDate = fromNgbDateToDate(event.dateValue);
-		const nativeDateNextDay = spacetime(nativeDate).add(1, 'day').toNativeDate();
 		if (event.key === 'start_date') {
+			console.log(adjustDateByDays({ date: new Date(event.dateValue), days: 1 }));
+			console.log(event.dateValue);
 			const endDateValue = this.formGroup.value.end_date;
 			const endDateSchemaIndex = this.certificateSchemaFields?.findIndex(field => field.key === 'end_date');
 			if (endDateSchemaIndex && this.certificateSchemaFields?.[endDateSchemaIndex]) {
+				const nativeDate = adjustDateByDays({ date: fromNgbDateToDate(event.dateValue), days: 1 });
 				this.certificateSchemaFields[endDateSchemaIndex].validations = {
 					...this.certificateSchemaFields[endDateSchemaIndex].validations,
-					min: generateDateObject(nativeDateNextDay, true),
+					min: generateDateObject(nativeDate, true),
 				};
 				this.certificateSchemaFields[endDateSchemaIndex].answer = endDateValue;
 				this.certificateSchemaFields[endDateSchemaIndex] = {
