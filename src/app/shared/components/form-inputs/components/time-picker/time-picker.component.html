@@ -1,5 +1,6 @@
 <div class="d-flex flex-row gap align-items-baseline">
 	<hyr-dynamic-input-painter
+		*ngIf="hours"
 		[inputData]="hours"
 		(textBoxChanged)="timeUpdated('hour')"
 		[formGroup]="timePickerFormGroup"
@@ -9,6 +10,7 @@
 	></hyr-dynamic-input-painter>
 	<div>:</div>
 	<hyr-dynamic-input-painter
+		*ngIf="minutes"
 		[inputData]="minutes"
 		[formGroup]="timePickerFormGroup"
 		(focusout)="onBlur(minutes.key)"
