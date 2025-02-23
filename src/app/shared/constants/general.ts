@@ -352,3 +352,10 @@ export enum QUEUE_JOB_STATUS {
 export enum QUEUE_JOB_ACTION_TYPE {
 	CV_POPULATING = 'cv_populating',
 }
+
+export const COMPANY_COLORS = {
+	HEADING_BACKGROUND: '#194156',
+	CONTENT_BACKGROUND: '#d4ebf4',
+	CONTENT_COLOR: '#333333',
+	HEADING_COLOR: '#ffffff',
+};
