@@ -71,10 +71,10 @@ export class CertificatesModalComponent implements OnInit {
 			const endDateValue = this.formGroup.value.end_date;
 			const endDateSchemaIndex = this.certificateSchemaFields?.findIndex(field => field.key === 'end_date');
 			if (endDateSchemaIndex && this.certificateSchemaFields?.[endDateSchemaIndex]) {
-				const nativeDate = adjustDateByDays({ date: fromNgbDateToDate(event.dateValue), days: 1 });
+				const minDate = adjustDateByDays({ date: fromNgbDateToDate(event.dateValue), days: 1 });
 				this.certificateSchemaFields[endDateSchemaIndex].validations = {
 					...this.certificateSchemaFields[endDateSchemaIndex].validations,
-					min: generateDateObject(nativeDate, true),
+					min: generateDateObject(minDate, true),
 				};
 				this.certificateSchemaFields[endDateSchemaIndex].answer = endDateValue;
 				this.certificateSchemaFields[endDateSchemaIndex] = {
