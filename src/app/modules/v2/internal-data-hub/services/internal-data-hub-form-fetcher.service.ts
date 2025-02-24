@@ -33,7 +33,7 @@ export class InternalDataHubFormFetcherService {
 							children = [],
 							config = {},
 						}) => {
-							if (!visible_to_internal_data_hub_view) {
+							if (!visible_to_internal_data_hub_view && type !== COMPOSITE) {
 								return;
 							}
 							if (type === COMPOSITE) {
