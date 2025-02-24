@@ -8,7 +8,7 @@
 		<div class="row">
 			<div class="col-12 mb-3" *ngFor="let weightForm of weightedFormArray.controls; index as i">
 				<div class="row">
-					<div class="col-md-4" *ngFor="let field of weightedFormFieldsConfig">
+					<div class="col-md-4 mb-4 mb-md-0" *ngFor="let field of weightedFormFieldsConfig">
 						<hyr-dynamic-input-painter
 							[disabled]="field.disabled"
 							[formGroup]="$any(weightForm)"
