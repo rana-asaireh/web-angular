@@ -127,6 +127,11 @@ export class CurrentUserService {
 			([LANGUAGE.EN, LANGUAGE.AR].includes(this.defaultLanguage) ? this.defaultLanguage : LANGUAGE.EN)
 		);
 	}
+
+	getLayoutDirection(): string {
+		return this.getCurrentLanguage() === LANGUAGE.AR ? 'rtl' : 'ltr';
+	}
+
 	getUserPermissions(user?: User): string[] {
 		if (!user) {
 			user = this.getUserData()?.user;
