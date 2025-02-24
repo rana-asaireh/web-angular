@@ -145,12 +145,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	canEditInviewsJobs = false;
 	isHiringProgramEnabled = false;
 	jobId = '';
-	hiringProgramDropdown: DynamicInput = {
-		key: 'hiring_program',
-		label: 'settings.hiring_program.hiring_program',
-		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-		options: [],
-	};
+	hiringProgramDropdown!: DynamicInput;
 	editorConfig: EditorConfig = {
 		excludedButtons: ['code'],
 	};
@@ -1993,8 +1988,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			.getAllHiringPrograms({ internal_hiring: this.form.getRawValue().internalHiring, limit: 1000 })
 			.subscribe(({ docs }) => {
 				this.hiringProgramsList = docs;
-				this.hiringProgramDropdown.options = this.getHiringProgramOptions({ hiringPrograms: docs });
-				this.hiringProgramDropdown.keyReference = Math.random();
+				this.hiringProgramDropdown = this.hiringProgramsService.getHiringProgramInput({
+					hiringPrograms: docs,
+				});
 			});
 	}
 

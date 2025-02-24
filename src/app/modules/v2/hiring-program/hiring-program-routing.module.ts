@@ -1,11 +1,11 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { HiringProgramComponent } from './components/hiring-program/hiring-program.component';
 import { HiringProgramListComponent } from './components/hiring-program-list/hiring-program-list.component';
+import { HiringProgramFormComponent } from './components/hiring-program-form/hiring-program-form.component';
 
 const routes: Routes = [
-	{ path: 'create', component: HiringProgramComponent },
-	{ path: 'update/:id', component: HiringProgramComponent },
+	{ path: 'create', component: HiringProgramFormComponent },
+	{ path: 'update/:id', component: HiringProgramFormComponent },
 	{ path: '', component: HiringProgramListComponent },
 ];
 

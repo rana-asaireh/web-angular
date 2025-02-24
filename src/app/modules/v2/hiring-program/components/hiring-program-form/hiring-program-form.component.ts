@@ -10,15 +10,15 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { REDIRECT_AFTER_TIME } from '@shared/constants/general';
 import { FieldsBuilderService } from '@modules/technical-settings/form-builder/services/fields-builder.service';
 import { combineLatest } from 'rxjs';
-import { CANDIDATE_FORMULA_KEY } from '@shared/constants/hiring-program';
+import { HIRING_PROGRAM_FORMULA_KEY } from '@shared/constants/hiring-program';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Component({
 	selector: 'hyr-hiring-program',
-	templateUrl: './hiring-program.component.html',
-	styleUrls: ['./hiring-program.component.scss'],
+	templateUrl: './hiring-program-form.component.html',
+	styleUrls: ['./hiring-program-form.component.scss'],
 })
-export class HiringProgramComponent implements OnInit {
+export class HiringProgramFormComponent implements OnInit {
 	hiringProgram!: HiringProgramModel;
 	formGroup = new FormGroup({});
 	hiringProgramId = '';
@@ -86,7 +86,6 @@ export class HiringProgramComponent implements OnInit {
 		if (this.hiringProgramId) {
 			this.loadApis();
 		} else {
-			this.loadHiringProgram({ hiringProgramId: this.hiringProgramId });
 			this.getAvailableInputsList();
 			this.hiringProgramService.buildCandidateFormulaForm({ formGroup: this.formGroup });
 		}
@@ -120,8 +119,8 @@ export class HiringProgramComponent implements OnInit {
 		});
 	}
 
-	get candidateFormulaLevels(): FormArray {
-		return this.formGroup.get(CANDIDATE_FORMULA_KEY) as FormArray;
+	get hiringProgramFormulasList(): FormArray {
+		return this.formGroup.get(HIRING_PROGRAM_FORMULA_KEY) as FormArray;
 	}
 	submitForm(): void {
 		if (this.hiringProgramId) {
@@ -139,8 +138,12 @@ export class HiringProgramComponent implements OnInit {
 		}
 	}
 
+	get hiringProgramFormulasListControls(): FormGroup[] {
+		return this.hiringProgramFormulasList.controls as FormGroup[];
+	}
+
 	addCandidateFormulaLevel(): void {
-		this.candidateFormulaLevels.push(new FormGroup({}));
+		this.hiringProgramFormulasList.push(new FormGroup({}));
 	}
 
 	navigateAfterSubmit({ message }: { message: string }): void {
@@ -150,8 +153,8 @@ export class HiringProgramComponent implements OnInit {
 		}, REDIRECT_AFTER_TIME);
 	}
 
-	removeCandidateFormula({ index }: { index: number }): void {
+	removeHiringProgramFormula({ index }: { index: number }): void {
 		this.hiringProgram?.matching_formula?.splice(index);
-		this.candidateFormulaLevels.removeAt(index);
+		this.hiringProgramFormulasList.removeAt(index);
 	}
 }

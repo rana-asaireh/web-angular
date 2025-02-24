@@ -36,11 +36,11 @@ export class HiringProgramListComponent implements OnInit {
 			this.query = queryParams?.term || '';
 
 			this.paginationService.pagination.page = +(params.get('page') || '1');
-			this.getAllHiringPrograms(this.paginationService.pagination.page);
+			this.getAllHiringPrograms({ page: this.paginationService.pagination.page });
 		});
 	}
 
-	getAllHiringPrograms(page = 1): void {
+	getAllHiringPrograms({ page = 1 }: { page?: number }): void {
 		this.hiringProgramService
 			.getAllHiringPrograms({ page, name: this.query, status: this.selectedFilter, limit: 10 })
 			.subscribe(hiringPrograms => {
@@ -53,8 +53,8 @@ export class HiringProgramListComponent implements OnInit {
 			});
 	}
 
-	changePage(event: any): void {
-		this.paginationService.changePage(event);
+	changePage({ page }: { page: number }): void {
+		this.paginationService.changePage(page);
 	}
 
 	searchSubmitted($event: any): void {
@@ -62,9 +62,9 @@ export class HiringProgramListComponent implements OnInit {
 		this.selectedFilter = $event.filter;
 	}
 
-	reset($event: FormGroup): void {
-		$event.reset();
-		this.filtersV2Service.resetFilters($event);
+	reset({ formGroup }: { formGroup: FormGroup }): void {
+		formGroup.reset();
+		this.filtersV2Service.resetFilters(formGroup);
 	}
 
 	onEditHiringProgram({ hiringProgram }: { hiringProgram: HiringProgramModel }): void {
@@ -87,7 +87,7 @@ export class HiringProgramListComponent implements OnInit {
 	deleteHiringProgram({ hiringProgram }: { hiringProgram: HiringProgramModel }): void {
 		this.hiringProgramService.deleteHiringProgram({ hiringProgram }).subscribe(() => {
 			this.hiringProgramService.showDeletionToastMessage({ restore: hiringProgram.deleted });
-			this.getAllHiringPrograms();
+			this.getAllHiringPrograms({ page: this.paginationService.pagination.page });
 		});
 	}
 }

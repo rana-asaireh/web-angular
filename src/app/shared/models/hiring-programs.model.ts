@@ -26,7 +26,6 @@ export interface HiringProgramForm {
 	englishName: string;
 	stage_template: string;
 	internal_hiring: string;
-	is_internal: boolean;
 	matching_formula: MatchingFormula[];
 }
 
@@ -35,6 +34,6 @@ export interface MatchingFormula {
 	sub_field?: string;
 	relation: string;
 	value: any[];
-	is_internal: boolean;
+	is_internal_data_hub: boolean;
 	is_relative: boolean;
 }

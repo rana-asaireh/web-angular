@@ -2,6 +2,7 @@
     "help": "Help",
     "hiring_program": {
         "candidate_matching_formula" : "Candidate Matching Formula",
+        "sub_field":"Matching Sub Field",
         "relation" : "Relation",
         "data" : "Data",
         "yes" : "Yes",
@@ -16,9 +17,13 @@
         "stage_template" : "Stage Template",
         "hiring_program_created_successfully" : "Hiring Program Created successfully",
         "hiring_program_updated_successfully" : "Hiring Program Updated successfully",
+        "hiring_program_restored_successfully" : "Hiring Program Restored successfully",
+        "hiring_program_deleted_successfully" : "Hiring Program Deleted successfully",
+        "hiring_program_delete_confirmation": "Are you sure you want to delete this Hiring program?",
+        "hiring_program_restore_confirmation": "Are you sure you want to restore this Hiring program?",
         "at_least" : "At least",
         "at_most" : "At Most",
-        "is_internal" : "Is Internal",
+        "is_internal_data_hub" : "Is Internal Data Hub",
         "is_relative" :"Is Relative",
         "add_candidate_formula" : "Add Candidate Matching Formula"
         },

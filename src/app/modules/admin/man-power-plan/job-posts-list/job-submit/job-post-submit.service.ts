@@ -442,7 +442,7 @@ export class JobPostSubmitService {
 				this.getLevelControlName('orgStructureLevelHiringManagers', hiringManagerUnit?.level as Level)
 			] = unitHiringManagers;
 		});
-
+		const hiringProgram = jobPost?.extra_details?.hiring_program;
 		const extraDetails = jobPost?.extra_details
 			? {
 					convertToBePublicDate: generateDateObject(jobPost.extra_details?.targeted_date_internal_hiring),
@@ -497,9 +497,7 @@ export class JobPostSubmitService {
 					certificates: jobPost.extra_details.certifications?.map(certificate => certificate._id),
 					contract_type: jobPost.extra_details.contract_type?._id,
 					contract_typeItem: jobPost.extra_details.contract_type,
-					hiring_program:
-						(jobPost.extra_details?.hiring_program as HiringProgramModel)?._id ||
-						jobPost.extra_details?.hiring_program,
+					hiring_program: (hiringProgram as HiringProgramModel)?._id || hiringProgram,
 			  }
 			: null;
 		const preferable = jobPost.preferable

@@ -1,6 +1,6 @@
 import { Option } from '@shared/models/dynamic-input.model';
 
-export const CANDIDATE_FORMULA_KEY = 'matching_formula';
+export const HIRING_PROGRAM_FORMULA_KEY = 'matching_formula';
 
 export const OTHER_OPTIONS_RELATION: Option[] = [{ _id: '$eq', option: '=' }];
 

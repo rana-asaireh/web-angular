@@ -1,0 +1,51 @@
+<div class="d-flex justify-content-between gap-2">
+	<div class="d-flex gap-3 px-3">
+		<hyr-dynamic-input-painter
+			[inputData]="isInternalDataHubCheckbox"
+			[formGroup]="hiringProgramFormGroup"
+		></hyr-dynamic-input-painter>
+		<div *ngIf="isRelativeInputShown">
+			<hyr-dynamic-input-painter
+				[inputData]="isRelativeInput"
+				[formGroup]="hiringProgramFormGroup"
+			></hyr-dynamic-input-painter>
+		</div>
+	</div>
+	<hyr-button
+		icon="ri-delete-bin-fill"
+		type="btn-outline-danger"
+		(clicked)="removeHiringProgramCandidateFormula()"
+	></hyr-button>
+</div>
+<div class="row px-3 pb-3 border-bottom">
+	<div class="col-3">
+		<hyr-dynamic-input-painter
+			[inputData]="jobseekerInputFieldsDropdown"
+			[formGroup]="hiringProgramFormGroup"
+			[keyReference]="jobseekerInputFieldsDropdown.keyReference"
+			(dropDownChanged)="hiringProgramFormulaChanged({ value: $event.event.id })"
+		></hyr-dynamic-input-painter>
+	</div>
+	<div class="col-3" *ngIf="isSelectedMatchingFormulaComposite">
+		<hyr-dynamic-input-painter
+			[inputData]="jobseekerInputSubFields"
+			[formGroup]="hiringProgramFormGroup"
+			(dropDownChanged)="hiringProgramFormulaChanged({ value: $event.event.id, fromSubField: true })"
+			[keyReference]="jobseekerInputSubFields.keyReference"
+		></hyr-dynamic-input-painter>
+	</div>
+	<div class="col-3">
+		<hyr-dynamic-input-painter
+			[inputData]="relationDropdown"
+			[formGroup]="hiringProgramFormGroup"
+			[disabled]="!selectedJobseekerFieldInput"
+		></hyr-dynamic-input-painter>
+	</div>
+	<div class="col-3" *ngIf="selectedJobseekerFieldInput">
+		<hyr-dynamic-input-painter
+			[inputData]="comparisonValues"
+			[formGroup]="hiringProgramFormGroup"
+			[keyReference]="comparisonValues?.keyReference"
+		></hyr-dynamic-input-painter>
+	</div>
+</div>

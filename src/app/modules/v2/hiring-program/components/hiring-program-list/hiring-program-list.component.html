@@ -1,5 +1,5 @@
 <div class="d-flex flex-column">
-	<hyr-page-header-wrapper [canShowSearch]="true" (resetSearch)="reset($event)">
+	<hyr-page-header-wrapper [canShowSearch]="true" (resetSearch)="reset({ formGroup: $event })">
 		<ng-template #item>
 			<hyr-shared-filters
 				class="mr-lg-1 w-lg-100"
@@ -18,7 +18,7 @@
 			</hyr-button>
 		</ng-template>
 	</hyr-page-header-wrapper>
-	<div class="d-flex flex-wrap row-gap-2 mx-n2 py-3" *ngIf="hiringPrograms && hiringPrograms.docs.length">
+	<div class="d-flex flex-wrap row-gap-2 mx-n2 py-3" *ngIf="hiringPrograms?.docs?.length">
 		<ng-container *ngFor="let hiringProgram of hiringPrograms.docs">
 			<hyr-primary-card-wrapper [showHeader]="false" class="col-12 col-lg-6 px-2" [withPadding]="false">
 				<ng-template #itemTemplate>
@@ -39,10 +39,10 @@
 			</hyr-primary-card-wrapper>
 		</ng-container>
 	</div>
-	<hyr-no-results-found [noResultsFound]="!hiringPrograms || !hiringPrograms.docs.length"></hyr-no-results-found>
+	<hyr-no-results-found [noResultsFound]="!hiringPrograms?.docs?.length"></hyr-no-results-found>
 	<hyr-pagination
 		*ngIf="hiringPrograms"
-		(valueChange)="changePage($event)"
+		(valueChange)="changePage({ page: $event })"
 		[page]="paginationService.pagination.page"
 		[collectionSize]="paginationService.pagination.collectionSize"
 		[pageSize]="paginationService.pagination.pageSize"

@@ -3,6 +3,7 @@
         "help": "المساعدة",
         "hiring_program": {
             "candidate_matching_formula" : "صيغة مطابقة المرشح",
+            "sub_field":"حقل فرعي مطابق",
             "relation" : "العلاقة",
             "data" : "القيم/ة",
             "yes" : "نعم",
@@ -17,12 +18,15 @@
             "stage_template" : "قالب المراحل",
             "hiring_program_created_successfully" : "تم إنشاء البرنامج الوظيفي بنجاح",
             "hiring_program_updated_successfully" : "تم تعديل البرنامج الوظيفي بنجاح",
+            "hiring_program_restored_successfully" : "تم استعادة البرنامج الوظيفي بنجاح",
+            "hiring_program_deleted_successfully" : "تم حذف البرنامج الوظيفي بنجاح",
+            "hiring_program_delete_confirmation": "هل أنت متأكد انك تريد حذف البرنامج الوظيفي؟",
+            "hiring_program_restore_confirmation": "هل أنت متأكد انك تريد استعادة البرنامج الوظيفي؟",
             "at_least" : "على الأقل",
             "at_most" : "على الأكثر",
-            "is_internal" : "داخلي",
+            "is_internal_data_hub" : "من مركز البيانات الداخلي",
             "is_relative" :"نسبي",
             "add_candidate_formula" : "إضافة صيغة مطابقة المرشح"
-
         },
         "sorting_criteria": {
             "sorting_criteria": "معيار الترتيب",

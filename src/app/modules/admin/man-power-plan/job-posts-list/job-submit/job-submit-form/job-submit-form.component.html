@@ -458,25 +458,22 @@
 				<hyr-required-field-indicator></hyr-required-field-indicator>
 			</div>
 			<div class="d-flex flex-column px-2">
-				<div class="d-flex">
-					<hyr-job-post-field
-						*ngFor="let field of internalHiringFields"
-						[formGroup]="form"
-						[field]="field"
-						(dropdownChanged)="dropdownChanged($event, field)"
-						(dropDownSearch)="dropDownSearch($event, field)"
-						(radioUpdated)="internalHiringTypeChanged()"
-					>
-					</hyr-job-post-field>
+				<hyr-job-post-field
+					*ngFor="let field of internalHiringFields"
+					[formGroup]="form"
+					[field]="field"
+					(dropdownChanged)="dropdownChanged($event, field)"
+					(dropDownSearch)="dropDownSearch($event, field)"
+					(radioUpdated)="internalHiringTypeChanged()"
+				>
+				</hyr-job-post-field>
+
+				<div class="col-12 mt-3 pl-0 pr-3">
 					<hyr-dynamic-input-painter
 						*ngIf="isHiringProgramEnabled"
-						class="col-lg-4"
 						[inputData]="hiringProgramDropdown"
 						[formGroup]="form"
-						[keyReference]="hiringProgramDropdown.keyReference"
-						(dropDownChanged)="
-							stageTemplatesEnabled ? hiringProgramChanged({ value: $event.event.id }) : ''
-						"
+						(dropDownChanged)="stageTemplatesEnabled && hiringProgramChanged({ value: $event.event.id })"
 					></hyr-dynamic-input-painter>
 				</div>
 				<div
