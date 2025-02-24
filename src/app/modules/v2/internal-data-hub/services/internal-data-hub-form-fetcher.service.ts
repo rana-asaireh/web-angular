@@ -60,7 +60,6 @@ export class InternalDataHubFormFetcherService {
 					);
 				});
 			});
-			console.log(this.internalDataHubFieldsView);
 		});
 	}
 }
