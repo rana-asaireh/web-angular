@@ -21,30 +21,22 @@ export class InternalDataHubSingleFieldValueComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.initializeValues();
-		if (
-			[INPUT_BUILDER_TYPES.DROPDOWN_LIST, INPUT_BUILDER_TYPES.DROPDOWN_VALUES].includes(
-				this.InternalDataHubFieldView.type,
-			)
-		) {
-			this.modifyFieldValue();
-		}
 	}
 
 	initializeValues(): void {
-		this.fieldValue = this.internalDataHubFieldsValue[this.InternalDataHubFieldView.key];
 		this.translationPrefix = this.InternalDataHubFieldView?.translationsPrefix
 			? `${this.InternalDataHubFieldView?.translationsPrefix}.`
 			: '';
-	}
-
-	modifyFieldValue(): void {
+		let value = this.internalDataHubFieldsValue[this.InternalDataHubFieldView.key];
 		if (
 			[INPUT_BUILDER_TYPES.DROPDOWN_LIST, INPUT_BUILDER_TYPES.DROPDOWN_VALUES].includes(
 				this.InternalDataHubFieldView.type,
 			)
 		) {
-			const translatedValue = this.getFieldTranslation.transform(this.fieldValue, 'job_seeker');
-			this.fieldValue = translatedValue || this.getFieldTranslation.transform(this.fieldValue, 'name');
+			value =
+				this.getFieldTranslation.transform(value, 'job_seeker') ||
+				this.getFieldTranslation.transform(value, 'name');
 		}
+		this.fieldValue = value;
 	}
 }
