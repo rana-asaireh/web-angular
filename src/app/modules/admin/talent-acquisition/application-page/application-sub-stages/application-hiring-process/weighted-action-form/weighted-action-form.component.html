@@ -10,7 +10,7 @@
 				<div class="row">
 					<div class="col-md-4 mb-4 mb-md-0" *ngFor="let field of weightedFormFieldsConfig">
 						<hyr-dynamic-input-painter
-							[disabled]="field.disabled"
+							[disabled]="field.disabled || !editableMode"
 							[formGroup]="$any(weightForm)"
 							[inputData]="field.inputData"
 							(change)="calculateWeightTotalScoreValue({ value: $event, index: i })"
@@ -26,7 +26,11 @@
 							>{{ totalScore | number: NUMBER_ROUND_2_DIGITS }}%</span
 						>
 					</span>
-					<hyr-button [label]="'others.save'" (clicked)="saveWeightedFormItemData()"></hyr-button>
+					<hyr-button
+						[label]="'others.save'"
+						(clicked)="saveWeightedFormItemData()"
+						[disabled]="!formGroup.valid || !editableMode"
+					></hyr-button>
 				</div>
 			</div>
 		</div>
