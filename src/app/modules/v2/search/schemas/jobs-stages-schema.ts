@@ -460,7 +460,7 @@ export const jobsStagesSchema: FiltersSchema[] = [
 						option: 'from_internal_data_hub',
 						label: 'fields_list.internal_data_hub',
 						schemaConfig: {
-							dependsOnWebsiteSettingKeys: ['internal_database'],
+							dependsOnWebsiteSettingKeys: ['enable_internal_data_hub'],
 							fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 						},
 					},
