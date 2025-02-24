@@ -1364,7 +1364,8 @@
             "sla_reminders": "Sla reminders",
             "inviews": "Inviews",
             "job_post_offer_emails": "Job Post Offer Emails",
-            "multi_employers_emails": "Multi Employers Emails"
+            "multi_employers_emails": "Multi Employers Emails",
+            "candidate_dashboard_emails": "Candidate Dashboard Emails"
         },
         "notification_templates": {
             "notification_templates": "Notification Templates",

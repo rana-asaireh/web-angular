@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnChanges } from '@angular/core';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { FormattedGender, Gender, GenderResponse } from '@shared/models/analytics-model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -8,7 +8,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 	templateUrl: './gender-cards.component.html',
 	styleUrls: ['./gender-cards.component.scss'],
 })
-export class GenderCardsComponent implements OnInit {
+export class GenderCardsComponent implements OnChanges {
 	@Input() genderData?: GenderResponse;
 	@Input() total?: number;
 	formattedGenderData?: FormattedGender[];
@@ -23,7 +23,7 @@ export class GenderCardsComponent implements OnInit {
 		this.currentLang = this.currentUserService.getCurrentLanguage().toUpperCase();
 	}
 
-	ngOnInit(): void {
+	ngOnChanges(): void {
 		if (this.genderData) {
 			this.formattedGenderData = this.formatGenderPayload(this.genderData);
 		}
