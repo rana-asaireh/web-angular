@@ -83,10 +83,11 @@
 		>
 			<ng-template #itemTemplate>
 				<div class="recent-registrations-container">
-					<div class="d-flex flex-wrap row-gap-2 no-gutters pt-3 flex-grow-all-children h-100 mb-5">
+					<div class="d-flex flex-wrap row-gap-2 no-gutters pt-3 h-100 mb-5">
 						<div
-							class="col-12 col-md-6 col-xxxl-4 d-flex px-3 pb-3 border-bottom"
-							*ngFor="let user of users"
+							class="d-flex px-3 pb-3 border-bottom"
+							*ngFor="let user of users; let last = last"
+							[ngClass]="last ? 'col' : 'col-12 col-md-6 col-xxxl-4'"
 						>
 							<hyr-recent-registrations-image [user]="user"></hyr-recent-registrations-image>
 							<div class="d-flex flex-column ml-2">

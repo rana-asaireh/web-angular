@@ -6,6 +6,7 @@ import {
 	JobApplicationData,
 } from '@shared/models/dashboard-data.model';
 import { GenderResponse } from '@shared/models/analytics-model';
+import { apiPaths } from '@shared/api-paths';
 
 @Component({
 	selector: 'hyr-job-seekers-registration-sources-by-gender',
@@ -15,6 +16,7 @@ import { GenderResponse } from '@shared/models/analytics-model';
 export class JobSeekersRegistrationSourcesByGenderComponent implements OnInit {
 	@Input() jobseekerData?: CandidateAnalyticsJobseekerDataResponse;
 	@Input() jobApplicationData?: JobApplicationData;
+	apiPaths = apiPaths;
 
 	constructor(private candidateAnalyticsService: CandidateAnalyticsService) {}
 	totalGenderCounts?: number;
