@@ -122,12 +122,12 @@ export class CareerFairEventsFormComponent implements OnInit {
 			{
 				_id: 'true',
 				option: 'true',
-				label: this.translateService.instant('career_fair_events.active'),
+				label: 'career_fair_events.active',
 			},
 			{
 				_id: 'false',
 				option: 'false',
-				label: this.translateService.instant('career_fair_events.inactive'),
+				label: 'career_fair_events.inactive',
 			},
 		],
 		config: {
