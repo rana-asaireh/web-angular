@@ -1,25 +1,25 @@
 <div>
 	<ng-container [ngSwitch]="InternalDataHubFieldView.type">
-		<hyr-date *ngSwitchCase="INPUT_BUILDER_TYPES.DATE" [date]="fieldValue" formatType="date"></hyr-date>
-		<span *ngSwitchCase="INPUT_BUILDER_TYPES.DROPDOWN_VALUES"
-			>{{ fieldValue | getFieldTranslation: 'job_seeker' }}
-		</span>
-		<span *ngSwitchCase="INPUT_BUILDER_TYPES.DROPDOWN_LIST"
-			>{{ fieldValue | getFieldTranslation: 'job_seeker' }}
-		</span>
-		<span *ngSwitchCase="INPUT_BUILDER_TYPES.MULTIPLE_CHOICES"
+		<hyr-date
+			class="text-color"
+			*ngSwitchCase="INPUT_BUILDER_TYPES.DATE"
+			[date]="fieldValue"
+			formatType="date"
+		></hyr-date>
+		<span class="text-color" *ngSwitchCase="INPUT_BUILDER_TYPES.MULTIPLE_CHOICES"
 			>{{ translationPrefix + fieldValue | translate }}
 		</span>
-		<span *ngSwitchCase="INPUT_BUILDER_TYPES.SINGLE_CHOICES"
+		<span class="text-color" *ngSwitchCase="INPUT_BUILDER_TYPES.SINGLE_CHOICES"
 			>{{ translationPrefix + fieldValue | translate }}
 		</span>
 		<a
 			*ngSwitchCase="INPUT_BUILDER_TYPES.UPLOAD"
+			class="text-color"
 			[href]="apiPaths.files.getFile.replace('{file_key}', fieldValue)"
 			target="_blank"
 			>{{ 'others.view' | translate }}</a
 		>
-		<span *ngSwitchDefault [ngClass]="{ ltr: INPUT_BUILDER_TYPES.PHONE }">
+		<span *ngSwitchDefault class="text-color" [ngClass]="{ ltr: INPUT_BUILDER_TYPES.PHONE }">
 			{{ fieldValue }}
 		</span>
 	</ng-container>
