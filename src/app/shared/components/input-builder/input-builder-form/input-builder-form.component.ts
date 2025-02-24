@@ -347,11 +347,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 	ngOnInit(): void {
 		this.initializeForm();
 
-		this.inputBuilderService.getCustomDropdownValueOptions().subscribe(customOptions => {
-			this.dropdownValues = this.generateDropdownValue({
-				options: [...Object.values(DROPDOWN_VALUES_INPUTS), ...customOptions],
-			});
-		});
+		this.loadDropdownValuesOptionsAndAddToFormGroup();
 		this.min.validation = { max: this.max.value };
 		this.max.validation = {
 			min: this.min.value,
@@ -359,6 +355,16 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		if (this.showTranslatedLabels) {
 			this.getDictionaryDefaultLanguage();
 		}
+	}
+
+	loadDropdownValuesOptionsAndAddToFormGroup() {
+		this.inputBuilderService.getCustomDropdownValueOptions().subscribe(customOptions => {
+			this.dropdownValues = this.generateDropdownValue({
+				options: [...Object.values(DROPDOWN_VALUES_INPUTS), ...customOptions],
+			});
+			this.dropdownValues.value = this.inputData?.dropdown_values_key;
+			this.formGroup.addControl('dropdownValues', this.inputsGenerator.generateFormControl(this.dropdownValues));
+		});
 	}
 
 	generateTranslatedLabels(): void {
@@ -466,9 +472,6 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			this.isSearchable.value = this.inputData?.searchable;
 			this.vertical.value = this.inputData.config?.vertical;
 			this.multiple.value = this.inputData.multiple;
-			if (this.dropdownValues) {
-				this.dropdownValues.value = this.inputData.dropdown_values_key;
-			}
 			this.isSensitiveDataCheckbox.value = this.inputData.is_sensitive_data;
 			this.selectedDropDownValue = this.inputData.dropdown_values_key;
 			this.canAcceptCustomValues.value = this.inputData?.config?.can_accept_custom_values;
@@ -526,10 +529,6 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 				);
 			}
 		});
-
-		if (this.inputTypes.value === INPUT_BUILDER_TYPES.DROPDOWN_VALUES && this.dropdownValues) {
-			this.formGroup.addControl('dropdownValues', this.inputsGenerator.generateFormControl(this.dropdownValues));
-		}
 
 		if (this.isSearchable.value) {
 			this.initShowFilterAsInput(this.inputData);

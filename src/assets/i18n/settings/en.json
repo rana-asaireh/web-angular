@@ -314,7 +314,17 @@
             "content_background_color": "Content Background Color",
             "heading_color": "Heading Color",
             "content_color": "Content Color"
-        }
+        },
+        "religion": "Religion",
+        "persontype": "Person Type",
+        "rejectionreason": "Rejection Reason",
+        "title": "Title",
+        "banks": "Banks",
+        "relationship": "Relationship",
+        "employeestatus": "EmployeeStatus",
+        "area": "Area",
+        "grade": "Grade",
+        "nationality": "Nationality"
     },
     "upload_not_done": "File upload is not done yet",
     "roles.list.header_text": "Roles list",
