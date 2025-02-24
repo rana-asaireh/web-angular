@@ -26,6 +26,7 @@
         "delegation_feature":"Delegation Feature",
         "hide_job_request_action": "Hide Job Request Action",
         "form_builder_email_trigger": "Form Builder Email Trigger",
+        "vacancy_based_success_stage_restriction": "Vacancy-Based Successful Candidate Limit",
         "picture_size": "Maximum Picture Upload Size",
         "maximum_cv_upload_size": "Maximum CV Upload Size",
         "visible_To_Job_Seekers":"Job Post - Visible To Job Seekers",

@@ -1236,6 +1236,18 @@ export class SettingsFormComponent implements OnInit {
 		},
 	};
 
+	enableVacancyLimitExceeded: DynamicInput = {
+		key: 'enable_vacancy_limit_exceeded',
+		label: 'technical_settings.vacancy_based_success_stage_restriction',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
+
 	calculateYearsOfExperienceAutomatically: DynamicInput = {
 		key: 'enable_automatic_years_of_experience_calculation',
 		label: 'technical_settings.calculate_years_of_experience_automatically',
@@ -1731,6 +1743,7 @@ export class SettingsFormComponent implements OnInit {
 				custom_email_enabled,
 				hide_org_easy_offer_approval,
 				form_builder_email_trigger,
+				enable_vacancy_limit_exceeded,
 				microsoft_settings,
 				social_media,
 				national_id_length,
@@ -1901,6 +1914,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.acceptance_reason_required = acceptance_reason_required;
 			formValue.profile_action_automated = profile_action_automated;
 			formValue.allow_move_to_previous_stage = allow_move_to_previous_stage;
+			formValue.enable_vacancy_limit_exceeded = enable_vacancy_limit_exceeded;
 			formValue.ability_to_show_is_ex_employee = ability_to_show_is_ex_employee;
 			formValue.login_and_signup_section_visibility = login_and_signup_section_visibility;
 			formValue.token_refresh_enabled = token_refresh_enabled;
@@ -2309,6 +2323,7 @@ export class SettingsFormComponent implements OnInit {
 				custom_email_enabled,
 				hide_org_easy_offer_approval,
 				form_builder_email_trigger,
+				enable_vacancy_limit_exceeded,
 				edit_job_on_request,
 				password_life_time,
 				picture_size,
@@ -2537,6 +2552,7 @@ export class SettingsFormComponent implements OnInit {
 				custom_email_enabled,
 				hide_org_easy_offer_approval,
 				form_builder_email_trigger,
+				enable_vacancy_limit_exceeded,
 				edit_job_on_request,
 				password_life_time,
 				picture_size,
