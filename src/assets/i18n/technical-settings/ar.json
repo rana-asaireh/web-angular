@@ -215,7 +215,6 @@
         "webex_secret_id": "رقم ويبيكس العميل السري",
         "webex_scope": "مجال ويبيكس",
         "webex_enabled": "مفعل",
-        "google_meet_api_link": "رابط واجهة برمجة تطبيقات جوجل ميت",
         "google_meet_client_id": "رقم جوجل ميت للعميل",
         "google_meet_secret_id": "رقم جوجل ميت السري",
         "google_meet_enabled": "مفعل",

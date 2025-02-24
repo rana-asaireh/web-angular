@@ -213,7 +213,6 @@
         "webex_secret_id": "Webex Client Secret Id",
         "webex_scope": "Webex Scope",
         "webex_enabled": "Enabled",
-        "google_meet_api_link": "Google Meet Api Link",
         "google_meet_client_id": "Google Meet Client Id",
         "google_meet_secret_id": "Google Meet Secret Id",
         "google_meet_enabled": "Enabled",
