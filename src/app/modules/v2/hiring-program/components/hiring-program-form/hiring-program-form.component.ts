@@ -94,7 +94,7 @@ export class HiringProgramFormComponent implements OnInit {
 	loadApis(): void {
 		combineLatest([
 			this.hiringProgramService.getHiringProgramById({ hiringProgramId: this.hiringProgramId }),
-			this.fieldsBuilderService.getAvailableInputsList({ limit: 1000 }),
+			this.fieldsBuilderService.getAvailableInputsList({ limit: 1000, with_upload: false }),
 		]).subscribe(([hiringProgram, inputsList]) => {
 			this.jobseekerFieldsList = inputsList?.docs || [];
 			this.hiringProgram = hiringProgram;
@@ -114,7 +114,7 @@ export class HiringProgramFormComponent implements OnInit {
 	}
 
 	getAvailableInputsList(): void {
-		this.fieldsBuilderService.getAvailableInputsList({ limit: 1000, not_upload: true }).subscribe(inputsList => {
+		this.fieldsBuilderService.getAvailableInputsList({ limit: 1000, with_upload: true }).subscribe(inputsList => {
 			this.jobseekerFieldsList = inputsList?.docs || [];
 		});
 	}

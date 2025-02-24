@@ -1224,14 +1224,14 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			number_of_vacancies,
 			inviews_settings,
 			prevent_adding_job_without_recruiter,
-			enabling_hiring_program,
+			hiring_program_enabled,
 		} = this.websiteSettings;
 		this.isRecruiterDropdownRequired = prevent_adding_job_without_recruiter;
 		this.filterByOrg = filter_by_org;
 		this.targetedOrgStructureEnabled = targeted_org_structure_enabled;
 		this.stageTemplatesEnabled = stage_templates_enabled;
 		this.enableVisibiltyBoxOrgStructureUnits = show_org_structure_unit;
-		this.isHiringProgramEnabled = enabling_hiring_program;
+		this.isHiringProgramEnabled = hiring_program_enabled;
 		this.form.controls.numberOfVacancies?.patchValue(number_of_vacancies);
 		this.inviewsApiLink = inviews_settings?.required_fields?.api_link;
 	}

@@ -9,6 +9,6 @@ import { Observable } from 'rxjs';
 export class HiringProgramGuard implements CanActivate {
 	constructor(private websiteSettingsService: WebsiteSettingsService) {}
 	canActivate(): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
-		return !!this.websiteSettingsService.getWebsiteSettings()?.enabling_hiring_program;
+		return !!this.websiteSettingsService.getWebsiteSettings()?.hiring_program_enabled;
 	}
 }

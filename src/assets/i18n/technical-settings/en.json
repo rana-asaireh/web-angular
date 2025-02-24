@@ -1,6 +1,6 @@
 {
     "technical_settings": {
-        "enabling_hiring_program":"Enable Hiring Programs",
+        "hiring_program_enabled":"Enable Hiring Programs",
         "on_hold_email_enabled": "Enable ''on Hold'' Email",
         "terms_and_conditions": "Terms & Conditions",
         "landing_page": "Landing Page",

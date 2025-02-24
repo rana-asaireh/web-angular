@@ -44,6 +44,7 @@ export class HiringProgramFormulaFormComponent implements OnInit {
 	};
 
 	constructor(private hiringProgramService: HiringProgramService) {}
+
 	ngOnInit(): void {
 		this.initializeInputs();
 	}

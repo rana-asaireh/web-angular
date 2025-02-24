@@ -370,7 +370,7 @@ export class MainNavMenuService {
 					{
 						title: 'settings.hiring_program.hiring_program',
 						link: '/admin/hiring-program',
-						hasPermission: websiteSettings?.enabling_hiring_program,
+						hasPermission: websiteSettings?.hiring_program_enabled,
 					},
 					{
 						title: 'settings.org_structure.organization_settings',

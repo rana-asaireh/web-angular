@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { StagesBuilderService } from '@modules/admin/stages-builder/stages-builder.service';
 import { map, Observable } from 'rxjs';
 import { CurrentUserService } from '../current-user/current-user.service';
+import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 
 @Injectable({
 	providedIn: 'root',
@@ -9,7 +10,11 @@ import { CurrentUserService } from '../current-user/current-user.service';
 export class DynamicInputOptionsService {
 	currentLanguage = '';
 
-	constructor(private stageTemplateService: StagesBuilderService, private currentUserService: CurrentUserService) {
+	constructor(
+		private stageTemplateService: StagesBuilderService,
+		private currentUserService: CurrentUserService,
+		private getFieldTranslationsPipe: getFieldTranslationPipe,
+	) {
 		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 	}
 
@@ -20,7 +25,7 @@ export class DynamicInputOptionsService {
 	loadStageTemplateById({ id }: { id: string }): Observable<any> {
 		return this.stageTemplateService.getTemplateById(id).pipe(
 			map(template => {
-				template.name = template.translations?.[this.currentLanguage]?.name || template.name;
+				template.name = this.getFieldTranslationsPipe.transform(template);
 				return template;
 			}),
 		);

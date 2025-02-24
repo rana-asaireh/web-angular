@@ -29,7 +29,6 @@ import { ExtraField } from '@shared/models/extra-field.model';
 import { FinalApprovers } from '@shared/models/offer-requisition.model';
 import { Item } from '@shared/models/dropdown-values.model';
 import { JOB_POST_CONTRACT_TYPE } from '@shared/constants/jobs';
-import { HiringProgramModel } from '@shared/models/hiring-programs.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -442,7 +441,6 @@ export class JobPostSubmitService {
 				this.getLevelControlName('orgStructureLevelHiringManagers', hiringManagerUnit?.level as Level)
 			] = unitHiringManagers;
 		});
-		const hiringProgram = jobPost?.extra_details?.hiring_program;
 		const extraDetails = jobPost?.extra_details
 			? {
 					convertToBePublicDate: generateDateObject(jobPost.extra_details?.targeted_date_internal_hiring),
@@ -497,7 +495,7 @@ export class JobPostSubmitService {
 					certificates: jobPost.extra_details.certifications?.map(certificate => certificate._id),
 					contract_type: jobPost.extra_details.contract_type?._id,
 					contract_typeItem: jobPost.extra_details.contract_type,
-					hiring_program: (hiringProgram as HiringProgramModel)?._id || hiringProgram,
+					hiring_program: jobPost?.extra_details?.hiring_program?._id,
 			  }
 			: null;
 		const preferable = jobPost.preferable

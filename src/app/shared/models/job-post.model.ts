@@ -303,7 +303,7 @@ export interface ExtraDetailsPopulated {
 	similar_majors?: string[];
 	contract_type: DropdownItem;
 	contract_period?: DropdownItem;
-	hiring_program?: HiringProgramModel | string;
+	hiring_program?: HiringProgramModel;
 }
 
 export interface PreferablePopulated {
