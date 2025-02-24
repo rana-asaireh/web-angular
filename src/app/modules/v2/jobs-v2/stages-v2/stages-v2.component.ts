@@ -741,6 +741,20 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 					this.submitBulkInterview(data);
 				}
 			});
+		}
+		if (
+			this.websiteSettings?.google_meet_settings?.enabled &&
+			data.interview_details.meetingLinkType === MEETING_LINK_TYPES.GOOGLE_MEET &&
+			data.interview_details.meetingLinkSource === MEETING_LINK_SOURCE.GENERATED
+		) {
+			this.interviewService
+				.sendGoogleMeetRequest(this.websiteSettings)
+				.subscribe((accessToken: string | undefined) => {
+					if (accessToken) {
+						data.interview_details.access_token = accessToken;
+						this.submitBulkInterview(data);
+					}
+				});
 		} else {
 			this.submitBulkInterview(data);
 		}
