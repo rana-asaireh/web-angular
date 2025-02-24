@@ -1888,6 +1888,9 @@ export class SettingsFormComponent implements OnInit {
 			formValue.zoom_api_link = zoom_settings?.required_fields?.api_link;
 			formValue.zoom_client_id = zoom_settings?.required_fields?.client_id;
 			formValue.zoom_client_secret = zoom_settings?.required_fields?.client_secret;
+			formValue.google_mmet_enabled = !!inviews_settings?.enabled;
+			formValue.inviews_api_link = inviews_settings?.required_fields?.api_link;
+			formValue.inviews_secret_key = inviews_settings?.required_fields?.secret_key;
 			formValue.inviews_enabled = !!inviews_settings?.enabled;
 			formValue.inviews_api_link = inviews_settings?.required_fields?.api_link;
 			formValue.inviews_secret_key = inviews_settings?.required_fields?.secret_key;
