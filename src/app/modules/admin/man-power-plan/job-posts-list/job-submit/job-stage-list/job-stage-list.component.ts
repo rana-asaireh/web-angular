@@ -23,6 +23,7 @@ export class JobStageListComponent implements OnChanges {
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() stageTemplate?: string;
 	@Input() canEditOnPublish!: boolean;
+	@Input() stageTemplateRetrigger = 0;
 	@Output() inviewsStagesChanged = new EventEmitter();
 	@Output() stageTemplateDeleted = new EventEmitter();
 	stagesDropdown: DynamicInput = {
@@ -97,6 +98,9 @@ export class JobStageListComponent implements OnChanges {
 
 	ngOnChanges(changes: SimpleChanges): void {
 		this.isCopy = this.router.url.includes('requisition_type');
+		if (changes?.stageTemplateRetrigger?.currentValue) {
+			this.stageTemplateChanged();
+		}
 		if (changes.stageTemplate?.currentValue) {
 			const stageTemplateExists = this.stagesTemplate?.options?.find(option => option._id === this.stageTemplate);
 			if (!stageTemplateExists) {

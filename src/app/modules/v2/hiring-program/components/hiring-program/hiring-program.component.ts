@@ -11,6 +11,7 @@ import { REDIRECT_AFTER_TIME } from '@shared/constants/general';
 import { FieldsBuilderService } from '@modules/technical-settings/form-builder/services/fields-builder.service';
 import { combineLatest } from 'rxjs';
 import { CANDIDATE_FORMULA_KEY } from '@shared/constants/hiring-program';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Component({
 	selector: 'hyr-hiring-program',
@@ -22,6 +23,7 @@ export class HiringProgramComponent implements OnInit {
 	formGroup = new FormGroup({});
 	hiringProgramId = '';
 	jobseekerFieldsList: DynamicInput[] = [];
+	isStageTemplateEnabled = false;
 	englishNameInput: DynamicInput = {
 		key: 'englishName',
 		label: 'settings.hiring_program.english_name',
@@ -64,6 +66,7 @@ export class HiringProgramComponent implements OnInit {
 		label: 'settings.hiring_program.stage_template',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 		dropdown_values_key: DROPDOWN_VALUES_KEYS.STAGE_TEMPLATE,
+		config: { removeControllerOnDestroy: true },
 	};
 
 	constructor(
@@ -73,9 +76,11 @@ export class HiringProgramComponent implements OnInit {
 		private router: Router,
 		private acitvatedRoute: ActivatedRoute,
 		private fieldsBuilderService: FieldsBuilderService,
+		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 
 	ngOnInit(): void {
+		this.isStageTemplateEnabled = this.websiteSettingsService.getWebsiteSettings()?.stage_templates_enabled;
 		this.hiringProgramId = this.activatedRoute.snapshot.paramMap.get('id') || '';
 		this.hiringProgramService.buildCandidateFormulaForm({ formGroup: this.formGroup });
 		if (this.hiringProgramId) {

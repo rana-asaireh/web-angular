@@ -27,7 +27,7 @@
 					[formGroup]="formGroup"
 				></hyr-dynamic-input-painter>
 			</div>
-			<div class="col-12 col-md-6">
+			<div class="col-12 col-md-6" *ngIf="isStageTemplateEnabled">
 				<hyr-dynamic-input-painter
 					[inputData]="stageTemplate"
 					[formGroup]="formGroup"

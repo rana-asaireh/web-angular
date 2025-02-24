@@ -125,6 +125,8 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	@Output() extraFieldUploadStarted: EventEmitter<void> = new EventEmitter();
 	@Output() extraFieldUploadEnded: EventEmitter<void> = new EventEmitter();
 	@Output() changeLanguage = new EventEmitter<any>();
+	stageTemplateRetrigger = 0;
+	hiringProgramsList: HiringProgramModel[] = [];
 	stageTemplateId = '';
 	keyReference = 0;
 	registrationFormsData: RegistrationForm[] = [];
@@ -1990,6 +1992,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		this.hiringProgramsService
 			.getAllHiringPrograms({ internal_hiring: this.form.getRawValue().internalHiring, limit: 1000 })
 			.subscribe(({ docs }) => {
+				this.hiringProgramsList = docs;
 				this.hiringProgramDropdown.options = this.getHiringProgramOptions({ hiringPrograms: docs });
 				this.hiringProgramDropdown.keyReference = Math.random();
 			});
@@ -3435,6 +3438,16 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		if (this.websiteSettings) {
 			this.form.patchValue({ hiring_program: undefined });
 			this.loadHiringPrograms();
+		}
+	}
+
+	hiringProgramChanged({ value }: { value: string }): void {
+		const currentHiringProgram = this.hiringProgramsList.find(({ _id }) => _id === value);
+		const stageTemplateId = currentHiringProgram?.stage_template;
+		if (stageTemplateId) {
+			this.stageTemplateId = stageTemplateId;
+			this.form.patchValue({ stage_template: this.stageTemplateId });
+			this.stageTemplateRetrigger = Math.random();
 		}
 	}
 

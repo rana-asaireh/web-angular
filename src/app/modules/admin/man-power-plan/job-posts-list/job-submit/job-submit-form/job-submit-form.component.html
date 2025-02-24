@@ -474,6 +474,9 @@
 						[inputData]="hiringProgramDropdown"
 						[formGroup]="form"
 						[keyReference]="hiringProgramDropdown.keyReference"
+						(dropDownChanged)="
+							stageTemplatesEnabled ? hiringProgramChanged({ value: $event.event.id }) : ''
+						"
 					></hyr-dynamic-input-painter>
 				</div>
 				<div
@@ -514,6 +517,7 @@
 		[stageClone]="formInitialValue?.stages_clone || []"
 		[stageList]="stageList"
 		[stageTemplate]="stageTemplateId"
+		[stageTemplateRetrigger]="stageTemplateRetrigger"
 		[numberOfApplications]="numberOfApplications"
 		[canEditOnPublish]="canEditOnPublish"
 		(inviewsStagesChanged)="inviewsStagesChanged($event)"

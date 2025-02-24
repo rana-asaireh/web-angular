@@ -213,7 +213,7 @@ export class JobPostSubmitService {
 			stages,
 			stage_template,
 			publishingDate,
-			hirin_program,
+			hiring_program,
 		} = formData;
 
 		const jobRequestLimited = formData.isJobRequestLimited;
@@ -310,7 +310,7 @@ export class JobPostSubmitService {
 			...(certificates && { certifications: certificates }),
 			...(age_group && { age_group }),
 			...(contract_type && { contract_type }),
-			...(hirin_program && { hirin_program }),
+			...(hiring_program && { hiring_program }),
 		};
 		const preferableFields = {
 			skills,
@@ -497,7 +497,7 @@ export class JobPostSubmitService {
 					certificates: jobPost.extra_details.certifications?.map(certificate => certificate._id),
 					contract_type: jobPost.extra_details.contract_type?._id,
 					contract_typeItem: jobPost.extra_details.contract_type,
-					internal_hiring:
+					hiring_program:
 						(jobPost.extra_details?.hiring_program as HiringProgramModel)?._id ||
 						jobPost.extra_details?.hiring_program,
 			  }

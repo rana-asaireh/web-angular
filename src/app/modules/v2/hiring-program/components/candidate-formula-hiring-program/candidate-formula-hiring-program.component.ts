@@ -119,7 +119,11 @@ export class CandidateFormulaHiringProgramComponent implements OnInit, OnChanges
 			}
 		}
 		if (isReset) {
-			this.formGroup.patchValue({ relation: undefined, value: undefined });
+			this.formGroup.patchValue({
+				...(!fromSubField && { sub_field: undefined }),
+				relation: undefined,
+				value: undefined,
+			});
 		}
 
 		if (this.selectedInput) {
@@ -136,9 +140,11 @@ export class CandidateFormulaHiringProgramComponent implements OnInit, OnChanges
 	}
 
 	fillSubfieldOptions({ selectedMatchingFormula }: { selectedMatchingFormula: DynamicInput }): void {
-		this.subField.options = selectedMatchingFormula.children?.map(({ key, label }) => {
-			return { _id: key, option: this.translateService.instant(label) };
-		});
+		this.subField.options = selectedMatchingFormula.children
+			?.filter(child => child.type !== INPUT_BUILDER_TYPES.UPLOAD)
+			.map(({ key, label }) => {
+				return { _id: key, option: this.translateService.instant(label) };
+			});
 		this.subField.keyReference = Math.random();
 	}
 
