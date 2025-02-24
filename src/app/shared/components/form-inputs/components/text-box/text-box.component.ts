@@ -64,7 +64,6 @@ export class TextBoxComponent implements OnInit, AfterViewInit, OnChanges {
 		};
 
 		this.layoutDirection = currentUserService.getLayoutDirection();
-		console.log('this', this.layoutDirection);
 	}
 
 	validateMin(): void {
