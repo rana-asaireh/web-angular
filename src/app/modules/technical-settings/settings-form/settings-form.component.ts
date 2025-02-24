@@ -1382,7 +1382,6 @@ export class SettingsFormComponent implements OnInit {
 		config: {
 			hideTopLabel: true,
 			isSwitch: true,
-			switchSize: 'sm',
 		},
 	};
 
