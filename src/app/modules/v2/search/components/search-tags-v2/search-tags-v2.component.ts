@@ -31,6 +31,7 @@ export class SearchTagsV2Component implements OnChanges, OnInit {
 			searchData: this.searchData,
 			schemaFilterTag: this.schemaFilterTag,
 		});
+		console.log(this.schemaFilterTag);
 		this.selectedTags = this.filtersV2Service.generatedSelectedFilterTags;
 	}
 

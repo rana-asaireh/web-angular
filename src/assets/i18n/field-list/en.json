@@ -1,5 +1,7 @@
 {
     "fields_list": {
+        "from_internal_data_hub" : "From Internal Data Hub",
+        "internal_data_hub" : "Internal Data Hub",
         "stage_name":"Stage Name",
         "acceptance_date_from":"Acceptance date from",
         "acceptance_date_to":"Acceptance date to",
@@ -321,6 +323,7 @@
          "owner_second_name":"Owner Second Name",
          "registered_date":"Registered Date",
         "activity_status":"Activity Status",
+        "from_internal_database":"From Internal Database",
         "from_internal_database":"From Internal Database",
         "performance_result":"Performance Result",
         "education":"Education",

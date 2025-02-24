@@ -172,6 +172,8 @@ export class FiltersV2Service {
 				}
 			}
 		});
+		console.log('here', JSON.parse(JSON.stringify(formattedTags)));
+		console.log('here2', JSON.parse(JSON.stringify(schemaFilterTag)));
 		formattedTags.forEach(formattedTag => {
 			const field = this.translateService.instant('fields_list.' + formattedTag.label);
 			if (
@@ -180,6 +182,7 @@ export class FiltersV2Service {
 				) &&
 				field !== 'fields_list.' + formattedTag.label
 			) {
+				console.log(field);
 				formattedTag.label = this.translateService.instant('fields_list.' + formattedTag.label);
 			}
 			if (['expected_monthly_salary_from', 'expected_monthly_salary_to'].includes(formattedTag.key)) {
