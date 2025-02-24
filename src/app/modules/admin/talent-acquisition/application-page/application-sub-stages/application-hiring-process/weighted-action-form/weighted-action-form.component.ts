@@ -1,4 +1,13 @@
-import { Component, Input, OnInit, OnChanges, SimpleChanges, ChangeDetectorRef } from '@angular/core';
+import {
+	Component,
+	Input,
+	OnInit,
+	OnChanges,
+	SimpleChanges,
+	ChangeDetectorRef,
+	Output,
+	EventEmitter,
+} from '@angular/core';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { WeightedActionFormService } from './weighted-action-form.service';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
@@ -19,6 +28,7 @@ export class WeightedActionFormComponent implements OnInit, OnChanges {
 	@Input() currentStageId = '';
 	@Input() applicationId = '';
 	@Input() editableMode = false;
+	@Output() refreshApplicant: EventEmitter<any> = new EventEmitter();
 	actionFormSchemas: WeightedFormField[] = [];
 	formGroup: FormGroup = new FormGroup({});
 	weightedFormArray: FormArray = new FormArray([]);
@@ -125,6 +135,7 @@ export class WeightedActionFormComponent implements OnInit, OnChanges {
 						),
 						isWarning: false,
 					});
+					this.refreshApplicant.emit({});
 				}
 			});
 	}
