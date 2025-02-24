@@ -316,8 +316,7 @@
                 "content_color": "لون نص المحتوى"
             },
             "religion": "الديانة",
-            "persontype": "Person Type",
-            "rejectionreason": "Rejection Reason",
+            "persontype": "نوع الموظف",
             "title": "المسمى",
             "banks": "البنوك",
             "relationship": "العلاقة",

@@ -317,11 +317,10 @@
         },
         "religion": "Religion",
         "persontype": "Person Type",
-        "rejectionreason": "Rejection Reason",
         "title": "Title",
         "banks": "Banks",
         "relationship": "Relationship",
-        "employeestatus": "EmployeeStatus",
+        "employeestatus": "Employee Status",
         "area": "Area",
         "grade": "Grade",
         "nationality": "Nationality"
