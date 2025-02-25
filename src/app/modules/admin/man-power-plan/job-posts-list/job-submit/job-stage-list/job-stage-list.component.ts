@@ -33,6 +33,7 @@ export class JobStageListComponent implements OnInit, OnChanges, OnDestroy {
 	@Input() numberOfApplications!: number;
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() stageTemplate?: string;
+	@Input() stageTemplateRetrigger = 0;
 	@Input() canEditOnPublish!: boolean;
 	@Output() inviewsStagesChanged = new EventEmitter();
 	@Output() stageTemplateDeleted = new EventEmitter();
@@ -114,6 +115,9 @@ export class JobStageListComponent implements OnInit, OnChanges, OnDestroy {
 	}
 	ngOnChanges(changes: SimpleChanges): void {
 		this.isCopy = this.router.url.includes('requisition_type');
+		if (changes?.stageTemplateRetrigger?.currentValue) {
+			this.stageTemplateChanged();
+		}
 		if (changes.stageTemplate?.currentValue) {
 			const stageTemplateExists = this.stagesTemplate?.options?.find(option => option._id === this.stageTemplate);
 			if (!stageTemplateExists) {
