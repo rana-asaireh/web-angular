@@ -101,7 +101,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		},
 	});
 
-	dropdownValues: InputBase<string> = this.generateDropdownValue({ options: Object.values(DROPDOWN_VALUES_INPUTS) });
+	dropdownValues?: InputBase<string>;
 	acceptedUploadTypes: InputBase<string> = new Dropdown({
 		key: 'accepted_upload_types',
 		label: 'settings.form_builder.accepted_types',
@@ -351,7 +351,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 	ngOnInit(): void {
 		this.getWebsiteSettings();
 		this.initializeForm();
-		this.loadDropdownValuesStcOptions();
+		this.generateDropdownValuesInput();
 		this.min.validation = { max: this.max.value };
 		this.max.validation = {
 			min: this.min.value,
@@ -365,13 +365,18 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 	}
 
-	loadDropdownValuesStcOptions() {
-		if (this.websiteSettings?.is_stc_enabled) {
+	generateDropdownValuesInput() {
+		const value = this.inputData?.dropdown_values_key;
+		if (this.websiteSettings?.is_custom_dropdown_enabled) {
 			this.inputBuilderService.getCustomDropdownValueOptions().subscribe(customOptions => {
 				this.dropdownValues = this.generateDropdownValue({
-					options: [...Object.values(DROPDOWN_VALUES_INPUTS), ...customOptions],
+					extraOptions: customOptions,
+					value,
+					formGroup: this.formGroup,
 				});
 			});
+		} else {
+			this.dropdownValues = this.generateDropdownValue({ value, formGroup: this.formGroup });
 		}
 	}
 
@@ -469,7 +474,6 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			this.max.value = this.inputData.validations?.max || TEXT_INPUT_DEFAULT_MIN_MAX.max;
 			this.minDate.value = !!this.inputData.validations?.min;
 			this.maxDate.value = !!this.inputData.validations?.max;
-			this.dropdownValues.value = this.inputData?.dropdown_values_key;
 			this.inputTypes.value = this.inputData.type || this.availableInputTypes[0];
 			this.inputPlaceHolder.value = this.inputData.placeholder;
 			if (!this.showTranslatedLabels) {
@@ -521,8 +525,6 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			'accepted_upload_types',
 			this.inputsGenerator.generateFormControl(this.acceptedUploadTypes),
 		);
-		this.formGroup.addControl('dropdownValues', this.inputsGenerator.generateFormControl(this.dropdownValues));
-
 		// in update case init choices list values
 		this.inputData?.options?.forEach((option: any) => {
 			if (this.choice) {
@@ -906,16 +908,25 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		this.removeAllControls();
 	}
 
-	generateDropdownValue({ options }: { options: string[] }): Dropdown<string> {
-		return new Dropdown({
+	generateDropdownValue({
+		extraOptions,
+		value,
+		formGroup,
+	}: {
+		extraOptions?: string[];
+		value?: string;
+		formGroup: FormGroup;
+	}): Dropdown<string> {
+		const defaultDropdownOptions: string[] = Object.values(DROPDOWN_VALUES_INPUTS);
+		const dropdownValueSchema = new Dropdown({
 			key: 'dropdownValues',
 			label: 'settings.form_builder.dropdown_values',
 			placeholder: 'others.select',
-			options: options.map((value: string, index: number) => {
+			options: [...defaultDropdownOptions, ...(extraOptions || [])].map((option: string, index: number) => {
 				return {
 					id: index,
-					key: value,
-					value: this.translateService.instant(`settings.dropdown_values.${convertCamelToSnake(value)}`),
+					key: option,
+					value: this.translateService.instant(`settings.dropdown_values.${convertCamelToSnake(option)}`),
 				};
 			}),
 			validation: {
@@ -924,6 +935,9 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			config: {
 				isSearchable: true,
 			},
+			value,
 		});
+		formGroup.addControl('dropdownValues', this.inputsGenerator.generateFormControl(dropdownValueSchema));
+		return dropdownValueSchema;
 	}
 }

@@ -170,7 +170,7 @@ export interface WebsiteSettings {
 	enable_offer_expiration_date: boolean;
 	google_api_key: string;
 	google_api_link: string;
-	is_stc_enabled?: boolean;
+	is_custom_dropdown_enabled?: boolean;
 }
 
 export type WebsiteSettingsTranslationsFields = {

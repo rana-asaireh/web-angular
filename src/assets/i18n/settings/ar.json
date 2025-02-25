@@ -314,16 +314,7 @@
                 "content_background_color": "لون خلفية المحتوى",
                 "heading_color": "لون العنوان",
                 "content_color": "لون نص المحتوى"
-            },
-            "religion": "الديانة",
-            "person_type": "نوع الموظف",
-            "title": "المسمى",
-            "banks": "البنوك",
-            "relationship": "العلاقة",
-            "employee_status": "حالة الموظف",
-            "area": "المنطقة",
-            "grade": "الدرجة",
-            "nationality": "الجنسية"
+            }
         },
         "upload_not_done": "الملف قيد التحميل",
         "roles.list.header_text": "قائمة الأدوار",
