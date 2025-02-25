@@ -1,0 +1,14 @@
+<html>
+<head>
+    <script>
+        const urlSearchParams = new URLSearchParams(window.location.search);
+        const authCode = urlSearchParams.get("code");
+        if (authCode) {
+            const googleMeetBroadcastChannel = new BroadcastChannel("google_meet");
+            googleMeetBroadcastChannel.postMessage(authCode);
+            googleMeetBroadcastChannel.close();
+            window.close();
+        }
+    </script>
+</head>
+</html>

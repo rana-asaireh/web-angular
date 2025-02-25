@@ -876,6 +876,12 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 					formValue.meetingLinkSource === MEETING_LINK_SOURCE.GENERATED
 				) {
 					this.sendWebexRequest({ formValue });
+				} else if (
+					this.websiteSettings?.google_meet_settings?.enabled &&
+					formValue.meetingLinkType === MEETING_LINK_TYPES.GOOGLE_MEET &&
+					formValue.meetingLinkSource === MEETING_LINK_SOURCE.GENERATED
+				) {
+					this.sendGoogleMeetRequest({ formValue });
 				} else {
 					this.submitInviteInterview(formValue);
 				}
@@ -918,6 +924,22 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				this.submitInviteInterview(formValue);
 			}
 		});
+	}
+
+	sendGoogleMeetRequest({ formValue }: { formValue: any }): void {
+		this.interviewService.sendGoogleMeetRequest(this.websiteSettings).subscribe(
+			(accessToken: string | undefined) => {
+				if (accessToken) {
+					formValue.meetingLink = `https://meet.google.com/new`;
+					this.submitInviteInterview(formValue);
+				}
+			},
+			() => {
+				this.toastService.show(this.translateService.instant('Error generating Google Meet link'), {
+					classname: 'bg-danger text-light',
+				});
+			},
+		);
 	}
 
 	checkInterviewersAvailability(): Observable<void> {

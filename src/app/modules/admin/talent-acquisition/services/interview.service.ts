@@ -178,6 +178,21 @@ export class InterviewService {
 			),
 		);
 	}
+
+	sendGoogleMeetRequest(websiteSettings: WebsiteSettings): Observable<string | undefined> {
+		return new Observable(subscribe => {
+			this.authService
+				.googleMeetAuth(websiteSettings.google_meet_settings.required_fields.client_id)
+				.subscribe(code => {
+					this.authService
+						.sendGoogleMeetCodeAuth(code)
+						.subscribe((result: { data: { access_token: string } }) => {
+							subscribe.next(result.data.access_token);
+						});
+				});
+		});
+	}
+
 	openEvaluationFormsModal(
 		application: Applicant,
 		interviews?: InterviewGETModel[],
@@ -277,7 +292,8 @@ export class InterviewService {
 		return (
 			this.isMsteamsIntegrationEnabled({ websiteSettings, meetingLinkType }) ||
 			this.iszoomIntegrationEnabled({ websiteSettings, meetingLinkType }) ||
-			this.isWebexIntegrationEnabled({ websiteSettings, meetingLinkType })
+			this.isWebexIntegrationEnabled({ websiteSettings, meetingLinkType }) ||
+			this.isGoogleMeetIntegrationEnabled({ websiteSettings, meetingLinkType })
 		);
 	}
 
@@ -309,6 +325,19 @@ export class InterviewService {
 		meetingLinkType: string;
 	}): boolean {
 		return websiteSettings?.webex_settings?.enabled && meetingLinkType === MEETING_LINK_TYPES.WEBEX;
+	}
+
+	isGoogleMeetIntegrationEnabled({
+		websiteSettings,
+		meetingLinkType,
+	}: {
+		websiteSettings: WebsiteSettings;
+		meetingLinkType: string;
+	}): boolean {
+		console.log(
+			websiteSettings?.google_meet_settings?.enabled && meetingLinkType === MEETING_LINK_TYPES.GOOGLE_MEET,
+		);
+		return true && meetingLinkType === MEETING_LINK_TYPES.GOOGLE_MEET;
 	}
 
 	meetingTypeUpdated({

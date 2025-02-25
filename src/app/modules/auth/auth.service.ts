@@ -45,6 +45,8 @@ export class AuthService {
 	zoomLoginWindow: WindowProxy | null = null;
 	webexChannel: BroadcastChannel | null = null;
 	webexLoginWindow: WindowProxy | null = null;
+	googleMeetChannel: BroadcastChannel | null = null;
+	googleMeetLoginWindow: WindowProxy | null = null;
 	oAuthService!: OAuthService;
 	translateService!: TranslateService;
 
@@ -832,5 +834,54 @@ export class AuthService {
 				return { user: userData.user, token };
 			}),
 		);
+	}
+
+	googleMeetAuth(clientId: string): Observable<string> {
+		try {
+			this.googleMeetChannel = new BroadcastChannel('google_meet');
+		} catch (error) {
+			return new Observable(subscribe => {
+				subscribe.error(error);
+			});
+		}
+
+		if (this.googleMeetLoginWindow) {
+			this.googleMeetLoginWindow.close();
+		}
+
+		return new Observable(subscribe => {
+			this.googleMeetLoginWindow = window.open(
+				`https://accounts.google.com/o/oauth2/auth?response_type=code&client_id=${clientId}&redirect_uri=${window.location.origin}/assets/html/google-meet-redirect.html&scope=https://www.googleapis.com/auth/calendar.events`,
+				'_blank',
+			);
+
+			if (this.googleMeetChannel) {
+				this.googleMeetChannel.onmessage = (response: MessageEvent) => {
+					console.log(response, 'response');
+					if (response.data) {
+						subscribe.next(response.data);
+					} else {
+						subscribe.error('interview.there_is_a_problem_with_google_meet_code');
+					}
+					this.googleMeetChannel?.close();
+				};
+			}
+		});
+	}
+
+	sendGoogleMeetCodeAuth(
+		googleCode: string,
+	): Observable<{ data: { access_token: string; token_type: string; expires_in: number; scope: string } }> {
+		return this.http
+			.post<{ data: { access_token: string; token_type: string; expires_in: number; scope: string } }>(
+				apiPaths.auth.sendGoogleMeetCodeAuth,
+				{
+					code: googleCode,
+					redirect_uri: `${window.location.origin}/assets/html/google-meet-redirect.html`,
+				},
+			)
+			.pipe(data => {
+				return data;
+			});
 	}
 }
