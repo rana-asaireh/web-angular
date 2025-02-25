@@ -858,11 +858,8 @@ export class AuthService {
 
 			if (this.googleMeetChannel) {
 				this.googleMeetChannel.onmessage = (response: MessageEvent) => {
-					console.log(response, 'response');
 					if (response.data) {
 						subscribe.next(response.data);
-					} else {
-						subscribe.error('interview.there_is_a_problem_with_google_meet_code');
 					}
 					this.googleMeetChannel?.close();
 				};
