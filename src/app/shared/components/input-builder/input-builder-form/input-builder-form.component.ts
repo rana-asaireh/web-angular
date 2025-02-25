@@ -917,12 +917,11 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		value?: string;
 		formGroup: FormGroup;
 	}): Dropdown<string> {
-		const defaultDropdownOptions: string[] = Object.values(DROPDOWN_VALUES_INPUTS);
 		const dropdownValueSchema = new Dropdown({
 			key: 'dropdownValues',
 			label: 'settings.form_builder.dropdown_values',
 			placeholder: 'others.select',
-			options: this.generateOptions({ defaultDropdownOptions, extraOptions }),
+			options: this.generateDropdownValueInputOptions({ extraOptions }),
 			validation: {
 				required: true,
 			},
@@ -935,13 +934,8 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		return dropdownValueSchema;
 	}
 
-	generateOptions({
-		defaultDropdownOptions,
-		extraOptions,
-	}: {
-		defaultDropdownOptions: string[];
-		extraOptions?: string[];
-	}) {
+	generateDropdownValueInputOptions({ extraOptions }: { extraOptions?: string[] }) {
+		const defaultDropdownOptions: string[] = Object.values(DROPDOWN_VALUES_INPUTS);
 		return [...defaultDropdownOptions, ...(extraOptions || [])].map((option: string, index: number) => {
 			return {
 				id: index,
