@@ -171,6 +171,7 @@ export interface WebsiteSettings {
 	google_api_key: string;
 	google_api_link: string;
 	hiring_program_enabled: boolean;
+	is_custom_dropdown_enabled?: boolean;
 }
 
 export type WebsiteSettingsTranslationsFields = {

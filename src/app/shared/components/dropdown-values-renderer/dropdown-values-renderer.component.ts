@@ -156,7 +156,11 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges, OnDes
 			this.dropdownKey = DROPDOWN_VALUES.COUNTRIES;
 		}
 		if (this.dropdownKey && !this.isApiCallDisabled) {
-			if (this.dropdownKey && this.dropdownType === DROPDOWN_VALUES_SECTION_TYPES.INTERNAL_DATABASE) {
+			const predefinedLookup = apiPaths.admin.dropdownValues[this.dropdownKey];
+			if (
+				this.dropdownKey &&
+				(this.dropdownType === DROPDOWN_VALUES_SECTION_TYPES.INTERNAL_DATABASE || !predefinedLookup)
+			) {
 				this.dropdownListService.getList(this.dropdownKey, { name: term }, true).subscribe(data => {
 					this.setupDropDownOptions(data.docs);
 				});
@@ -178,11 +182,9 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges, OnDes
 					...(this.dropdownKey === DROPDOWN_VALUES.SKILLS && term && { sort: '_score:desc' }),
 					...(this.dropdownKey === DROPDOWN_VALUES.GENDERS && { sort: 'created_at:desc' }),
 				};
-				this.listService
-					.getList(apiPaths.admin.dropdownValues[this.dropdownKey], options, this.dropdownType)
-					.subscribe(data => {
-						this.setupDropDownOptions(data.docs);
-					});
+				this.listService.getList(predefinedLookup, options, this.dropdownType).subscribe(data => {
+					this.setupDropDownOptions(data.docs);
+				});
 			}
 		}
 	}

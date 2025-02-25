@@ -32,6 +32,9 @@ import { ModalComponent } from '@shared/components/modal/modal.component';
 import { DictionaryLanguagesService } from 'src/app/modules/technical-settings/system-languages/dictionary-languages.service';
 import { SystemLanguage } from '@shared/models/system-languages.model';
 import { LANGUAGE } from '@shared/constants/website-settings';
+import { InputBuilderService } from '@shared/components/input-builder/input-builder.service';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Component({
 	selector: 'hyr-input-builder-form',
@@ -73,6 +76,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 	document = document;
 	defaultLanguage = '';
 	LANGUAGE = LANGUAGE;
+	websiteSettings?: WebsiteSettings;
 
 	inputTypes: InputBase<string> = new Dropdown({
 		key: 'inputTypes',
@@ -97,24 +101,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		},
 	});
 
-	dropdownValues: InputBase<string> = new Dropdown({
-		key: 'dropdownValues',
-		label: 'settings.form_builder.dropdown_values',
-		placeholder: 'others.select',
-		options: Object.values(DROPDOWN_VALUES_INPUTS).map((value: string, index: number) => {
-			return {
-				id: index,
-				key: value,
-				value: this.translateService.instant(`settings.dropdown_values.${convertCamelToSnake(value)}`),
-			};
-		}),
-		validation: {
-			required: true,
-		},
-		config: {
-			isSearchable: true,
-		},
-	});
+	dropdownValues?: InputBase<string>;
 	acceptedUploadTypes: InputBase<string> = new Dropdown({
 		key: 'accepted_upload_types',
 		label: 'settings.form_builder.accepted_types',
@@ -357,16 +344,39 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		private modalService: NgbModal,
 		private fb: FormBuilder,
 		private dictionaryLanguagesService: DictionaryLanguagesService,
+		private inputBuilderService: InputBuilderService,
+		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 
 	ngOnInit(): void {
+		this.getWebsiteSettings();
 		this.initializeForm();
+		this.generateDropdownValuesInput();
 		this.min.validation = { max: this.max.value };
 		this.max.validation = {
 			min: this.min.value,
 		};
 		if (this.showTranslatedLabels) {
 			this.getDictionaryDefaultLanguage();
+		}
+	}
+
+	getWebsiteSettings() {
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+	}
+
+	generateDropdownValuesInput() {
+		const value = this.inputData?.dropdown_values_key;
+		if (this.websiteSettings?.is_custom_dropdown_enabled) {
+			this.inputBuilderService.getCustomDropdownValueOptions().subscribe(customOptions => {
+				this.dropdownValues = this.generateDropdownValueInput({
+					extraOptions: customOptions,
+					value,
+					formGroup: this.formGroup,
+				});
+			});
+		} else {
+			this.dropdownValues = this.generateDropdownValueInput({ value, formGroup: this.formGroup });
 		}
 	}
 
@@ -464,7 +474,6 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			this.max.value = this.inputData.validations?.max || TEXT_INPUT_DEFAULT_MIN_MAX.max;
 			this.minDate.value = !!this.inputData.validations?.min;
 			this.maxDate.value = !!this.inputData.validations?.max;
-
 			this.inputTypes.value = this.inputData.type || this.availableInputTypes[0];
 			this.inputPlaceHolder.value = this.inputData.placeholder;
 			if (!this.showTranslatedLabels) {
@@ -475,7 +484,6 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			this.isSearchable.value = this.inputData?.searchable;
 			this.vertical.value = this.inputData.config?.vertical;
 			this.multiple.value = this.inputData.multiple;
-			this.dropdownValues.value = this.inputData.dropdown_values_key;
 			this.isSensitiveDataCheckbox.value = this.inputData.is_sensitive_data;
 			this.selectedDropDownValue = this.inputData.dropdown_values_key;
 			this.canAcceptCustomValues.value = this.inputData?.config?.can_accept_custom_values;
@@ -533,10 +541,6 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 				);
 			}
 		});
-
-		if (this.inputTypes.value === INPUT_BUILDER_TYPES.DROPDOWN_VALUES) {
-			this.formGroup.addControl('dropdownValues', this.inputsGenerator.generateFormControl(this.dropdownValues));
-		}
 
 		if (this.isSearchable.value) {
 			this.initShowFilterAsInput(this.inputData);
@@ -728,7 +732,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		if (this.resetOnChangeInputType) {
 			this.formGroup.reset({ inputTypes: this.selectedInputTypeValue });
 		}
-		if ($event.id === INPUT_BUILDER_TYPES.DROPDOWN_VALUES) {
+		if ($event.id === INPUT_BUILDER_TYPES.DROPDOWN_VALUES && this.dropdownValues) {
 			this.formGroup.addControl('dropdownValues', this.inputsGenerator.generateFormControl(this.dropdownValues));
 		} else if (this.formGroup.contains('dropdownValues')) {
 			this.formGroup.removeControl('dropdownValues');
@@ -902,5 +906,43 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 	ngOnDestroy(): void {
 		// on destroy remove controls
 		this.removeAllControls();
+	}
+
+	generateDropdownValueInput({
+		extraOptions,
+		value,
+		formGroup,
+	}: {
+		extraOptions?: string[];
+		value?: string;
+		formGroup: FormGroup;
+	}): Dropdown<string> {
+		const options = this.generateDropdownValueInputOptions({ extraOptions });
+		const dropdownValueSchema = new Dropdown({
+			key: 'dropdownValues',
+			label: 'settings.form_builder.dropdown_values',
+			placeholder: 'others.select',
+			options,
+			validation: {
+				required: true,
+			},
+			config: {
+				isSearchable: true,
+			},
+			value,
+		});
+		formGroup.addControl('dropdownValues', this.inputsGenerator.generateFormControl(dropdownValueSchema));
+		return dropdownValueSchema;
+	}
+
+	generateDropdownValueInputOptions({ extraOptions }: { extraOptions?: string[] }) {
+		const defaultDropdownOptions: string[] = Object.values(DROPDOWN_VALUES_INPUTS);
+		return [...defaultDropdownOptions, ...(extraOptions || [])].map((option: string, index: number) => {
+			return {
+				id: index,
+				key: option,
+				value: this.translateService.instant(`settings.dropdown_values.${convertCamelToSnake(option)}`),
+			};
+		});
 	}
 }
