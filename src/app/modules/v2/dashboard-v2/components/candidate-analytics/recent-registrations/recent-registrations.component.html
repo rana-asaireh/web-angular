@@ -78,15 +78,22 @@
 			></hyr-dynamic-input-painter>
 		</div>
 		<hyr-scrollable-container-wrapper
-			(scrolledToEnd)="loadNextPageOnScrollEnd()"
-			[hasNextPage]="checkIfHasNextPage()"
+			(scrolledToEnd)="!isLoading && loadNextPageOnScrollEnd()"
+			[hasNextPage]="!isLoading && checkIfHasNextPage()"
 		>
 			<ng-template #itemTemplate>
-				<div class="recent-registrations-container">
-					<div class="d-flex flex-wrap row-gap-2 no-gutters pt-3 h-100 mb-5">
+				<div *ngIf="isLoading" class="d-flex justify-content-center align-items-center loading-container">
+					<hyr-primary-spinner></hyr-primary-spinner>
+				</div>
+				<div class="recent-registrations-container" *ngIf="!isLoading">
+					<div
+						class="d-flex flex-wrap row-gap-2 no-gutters pt-3 h-100"
+						*ngFor="let userPage of users; let last = last"
+						[ngClass]="last ? 'mb-5' : ''"
+					>
 						<div
 							class="d-flex px-3 pb-3 border-bottom"
-							*ngFor="let user of users; let last = last"
+							*ngFor="let user of userPage; let last = last"
 							[ngClass]="last ? 'col' : 'col-12 col-md-6 col-xxxl-4'"
 						>
 							<hyr-recent-registrations-image [user]="user"></hyr-recent-registrations-image>
@@ -101,14 +108,14 @@
 								>
 							</div>
 						</div>
-						<hyr-no-results-found
-							*ngIf="!users.length"
-							[noResultsFound]="!users?.length"
-							[withH100]="true"
-							[withMinVH100]="false"
-							class="w-100"
-						></hyr-no-results-found>
 					</div>
+
+					<hyr-no-results-found
+						[noResultsFound]="!users.length && !isLoading"
+						[withH100]="true"
+						[withMinVH100]="false"
+						class="w-100"
+					></hyr-no-results-found>
 				</div>
 			</ng-template>
 		</hyr-scrollable-container-wrapper>

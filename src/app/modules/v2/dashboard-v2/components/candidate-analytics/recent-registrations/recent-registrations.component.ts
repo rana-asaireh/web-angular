@@ -20,10 +20,10 @@ export class RecentRegistrationsComponent implements OnInit {
 	currentLang = LANGUAGE.EN;
 	page = 1;
 	totalPages = 1;
-	users: Hit[] = [];
+	users: Hit[][] = [];
 	apiPaths = apiPaths;
 	formGroup = new FormGroup({});
-
+	isLoading = true;
 	constructor(
 		public candidateAnalyticsService: CandidateAnalyticsService,
 		private currentUserService: CurrentUserService,
@@ -41,17 +41,26 @@ export class RecentRegistrationsComponent implements OnInit {
 		params?: { [key: string]: string };
 		keepOldResponse?: boolean;
 	}) {
-		this.candidateAnalyticsService.getJobseekerRecentRegistrations({ params }).subscribe(data => {
-			const dataHits = data?.hits?.hits;
-			if (keepOldResponse) {
-				this.users = [...this.users, ...dataHits];
-			} else {
-				this.users = dataHits;
-			}
-			if (this.page === 1 && data?.hits?.total?.value) {
-				this.totalPages = Math.ceil(data.hits.total.value / 20);
-			}
-		});
+		if (!keepOldResponse) {
+			this.isLoading = true;
+		}
+		this.candidateAnalyticsService.getJobseekerRecentRegistrations({ params }).subscribe(
+			data => {
+				const dataHits = data?.hits?.hits;
+				if (keepOldResponse) {
+					this.users = [...this.users, dataHits];
+				} else {
+					this.users = dataHits?.length ? [dataHits] : [];
+				}
+				if (this.page === 1 && data?.hits?.total?.value) {
+					this.totalPages = Math.ceil(data.hits.total.value / 20);
+				}
+			},
+			() => {},
+			() => {
+				this.isLoading = false;
+			},
+		);
 	}
 	selectedCountry = '';
 	filterStartDate: DynamicInput = {
@@ -153,7 +162,8 @@ export class RecentRegistrationsComponent implements OnInit {
 		} else {
 			value = event?.date;
 		}
-		const params = { ...this.formGroup.getRawValue(), [event?.input?.key]: value };
+		this.page = 1;
+		const params = { ...this.formGroup.getRawValue(), [event?.input?.key]: value, page: 1 };
 		this.getJobseekerRecentRegistrationResponse({ params });
 		if (additionalFunctionKey) {
 			this.additionalFunctionsMapper?.[additionalFunctionKey]?.(value);
