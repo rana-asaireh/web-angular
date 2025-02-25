@@ -3442,7 +3442,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		if (stageTemplateId) {
 			this.stageTemplateId = stageTemplateId;
 			this.form.patchValue({ stage_template: this.stageTemplateId });
-			this.stageList = [...this.stageList];
 		}
 	}
 
