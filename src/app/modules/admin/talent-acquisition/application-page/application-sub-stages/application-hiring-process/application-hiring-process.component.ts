@@ -926,9 +926,9 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		});
 	}
 
-	sendGoogleMeetRequest({ formValue }: { formValue: any }): void {
+	sendGoogleMeetRequest({ formValue }: { formValue: { [key: string]: string } }): void {
 		this.interviewService
-			.sendGoogleMeetRequest(this.websiteSettings)
+			.sendGoogleMeetRequest({ websiteSettings: this.websiteSettings })
 			.subscribe((accessToken: string | undefined) => {
 				if (accessToken) {
 					formValue.access_token = accessToken;

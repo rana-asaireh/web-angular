@@ -836,7 +836,8 @@ export class AuthService {
 		);
 	}
 
-	googleMeetAuth(clientId: string): Observable<string> {
+	// Initiates Google Meet OAuth2 authentication, and Opens a Google OAuth2 login popup
+	googleMeetAuth({ clientId }: { clientId: string }): Observable<string> {
 		try {
 			this.googleMeetChannel = new BroadcastChannel('google_meet');
 		} catch (error) {
@@ -869,14 +870,17 @@ export class AuthService {
 		});
 	}
 
-	sendGoogleMeetCodeAuth(
-		googleCode: string,
-	): Observable<{ data: { access_token: string; token_type: string; expires_in: number; scope: string } }> {
+	//sends a request to the backend to retrieve the access token
+	sendGoogleMeetAuthCode({
+		googleMeetAuthCode,
+	}: {
+		googleMeetAuthCode: string;
+	}): Observable<{ data: { access_token: string; token_type: string; expires_in: number; scope: string } }> {
 		return this.http
 			.post<{ data: { access_token: string; token_type: string; expires_in: number; scope: string } }>(
-				apiPaths.auth.sendGoogleMeetCodeAuth,
+				apiPaths.auth.sendGoogleMeetAuthCode,
 				{
-					code: googleCode,
+					code: googleMeetAuthCode,
 					redirect_uri: `${window.location.origin}/assets/html/google-meet-redirect.html`,
 				},
 			)

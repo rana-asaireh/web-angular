@@ -179,13 +179,13 @@ export class InterviewService {
 		);
 	}
 
-	sendGoogleMeetRequest(websiteSettings: WebsiteSettings): Observable<string | undefined> {
+	sendGoogleMeetRequest({ websiteSettings }: { websiteSettings: WebsiteSettings }): Observable<string | undefined> {
 		return new Observable(subscribe => {
 			this.authService
-				.googleMeetAuth(websiteSettings.google_meet_settings.required_fields.client_id)
-				.subscribe(code => {
+				.googleMeetAuth({ clientId: websiteSettings.google_meet_settings.required_fields.client_id })
+				.subscribe(googleMeetAuthCode => {
 					this.authService
-						.sendGoogleMeetCodeAuth(code)
+						.sendGoogleMeetAuthCode({ googleMeetAuthCode })
 						.subscribe((result: { data: { access_token: string } }) => {
 							subscribe.next(result.data.access_token);
 						});
@@ -334,10 +334,7 @@ export class InterviewService {
 		websiteSettings: WebsiteSettings;
 		meetingLinkType: string;
 	}): boolean {
-		console.log(
-			websiteSettings?.google_meet_settings?.enabled && meetingLinkType === MEETING_LINK_TYPES.GOOGLE_MEET,
-		);
-		return true && meetingLinkType === MEETING_LINK_TYPES.GOOGLE_MEET;
+		return websiteSettings?.google_meet_settings?.enabled && meetingLinkType === MEETING_LINK_TYPES.GOOGLE_MEET;
 	}
 
 	meetingTypeUpdated({

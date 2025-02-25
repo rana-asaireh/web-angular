@@ -39,13 +39,12 @@ export class GoogleSettingsComponent implements OnChanges {
 		},
 		config: {
 			isSwitch: true,
-			switchSize: 'sm',
 			hideTopLabel: true,
 		},
 	};
 
-	googleMEetEnabledChanged(value: boolean): void {
-		if (value) {
+	googleMEetEnabledChanged({ isGoogleMeetEnabled }: { isGoogleMeetEnabled: boolean }): void {
+		if (isGoogleMeetEnabled) {
 			this.formGroup.get(this.googleMeetClientId.key)?.enable();
 			this.formGroup.get(this.googleMeetClientSecret.key)?.enable();
 		} else {
@@ -53,9 +52,10 @@ export class GoogleSettingsComponent implements OnChanges {
 			this.formGroup.get(this.googleMeetClientSecret.key)?.disable();
 		}
 	}
+
 	ngOnChanges(changes: SimpleChanges): void {
-		if (changes.websiteSettings.currentValue) {
-			this.googleMEetEnabledChanged(this.websiteSettings?.google_meet_settings?.enabled);
+		if (changes?.websiteSettings?.currentValue) {
+			this.googleMEetEnabledChanged({ isGoogleMeetEnabled: this.websiteSettings?.google_meet_settings?.enabled });
 		}
 	}
 }

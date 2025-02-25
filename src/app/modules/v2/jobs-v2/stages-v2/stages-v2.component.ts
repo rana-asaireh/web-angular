@@ -708,50 +708,53 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 	}
 
 	doBulkInterview(data: any): void {
+		const { interview_details } = data;
+		const { meetingLinkType, meetingLinkSource } = interview_details;
+		const { zoom_settings, msteams_settings, webex_settings, google_meet_settings } = this.websiteSettings || {};
 		if (
-			this.websiteSettings?.zoom_settings?.enabled &&
-			data.interview_details.meetingLinkType === MEETING_LINK_TYPES.ZOOM &&
-			data.interview_details.meetingLinkSource === MEETING_LINK_SOURCE.GENERATED
+			zoom_settings?.enabled &&
+			meetingLinkType === MEETING_LINK_TYPES.ZOOM &&
+			meetingLinkSource === MEETING_LINK_SOURCE.GENERATED
 		) {
 			this.interviewService.sendZoomRequest(this.websiteSettings).subscribe((accessToken: string | undefined) => {
 				if (accessToken) {
-					data.interview_details.access_token = accessToken;
+					interview_details.access_token = accessToken;
 					this.submitBulkInterview(data);
 				}
 			});
 		} else if (
-			this.websiteSettings?.msteams_settings?.enabled &&
-			data.interview_details.meetingLinkType === MEETING_LINK_TYPES.MICROSOFT_TEAMS &&
-			data.interview_details.meetingLinkSource === MEETING_LINK_SOURCE.GENERATED
+			msteams_settings?.enabled &&
+			meetingLinkType === MEETING_LINK_TYPES.MICROSOFT_TEAMS &&
+			meetingLinkSource === MEETING_LINK_SOURCE.GENERATED
 		) {
 			this.interviewService.sendMsRequest(this.websiteSettings).subscribe(response => {
 				if (response) {
-					data.interview_details.access_token = response.accessToken;
+					interview_details.access_token = response.accessToken;
 					this.submitBulkInterview(data);
 				}
 			});
 		} else if (
-			this.websiteSettings?.webex_settings?.enabled &&
-			data.interview_details.meetingLinkType === MEETING_LINK_TYPES.WEBEX &&
-			data.interview_details.meetingLinkSource === MEETING_LINK_SOURCE.GENERATED
+			webex_settings?.enabled &&
+			meetingLinkType === MEETING_LINK_TYPES.WEBEX &&
+			meetingLinkSource === MEETING_LINK_SOURCE.GENERATED
 		) {
 			this.interviewService.sendWebexRequest(this.websiteSettings).subscribe(accessToken => {
 				if (accessToken) {
-					data.interview_details.access_token = accessToken;
+					interview_details.access_token = accessToken;
 					this.submitBulkInterview(data);
 				}
 			});
 		}
 		if (
-			this.websiteSettings?.google_meet_settings?.enabled &&
-			data.interview_details.meetingLinkType === MEETING_LINK_TYPES.GOOGLE_MEET &&
-			data.interview_details.meetingLinkSource === MEETING_LINK_SOURCE.GENERATED
+			google_meet_settings?.enabled &&
+			meetingLinkType === MEETING_LINK_TYPES.GOOGLE_MEET &&
+			meetingLinkSource === MEETING_LINK_SOURCE.GENERATED
 		) {
 			this.interviewService
-				.sendGoogleMeetRequest(this.websiteSettings)
+				.sendGoogleMeetRequest({ websiteSettings: this.websiteSettings })
 				.subscribe((accessToken: string | undefined) => {
 					if (accessToken) {
-						data.interview_details.access_token = accessToken;
+						interview_details.access_token = accessToken;
 						this.submitBulkInterview(data);
 					}
 				});
