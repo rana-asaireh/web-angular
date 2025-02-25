@@ -110,13 +110,13 @@ export class HiringProgramService {
 			internal_hiring,
 			stage_template,
 			translations: { AR: { name: arabicName }, EN: { name: englishName } },
-			matching_formula: matching_formula.map(formula => {
+			matching_formula: matching_formula.map(({ is_relative, is_internal_data_hub, value, ...formula }) => {
 				return {
 					...formula,
-					is_relative: !!formula.is_relative,
-					is_internal_data_hub: !!formula.is_internal_data_hub,
-					value: formula.value.map(value => {
-						return value.label || value;
+					is_relative: !!is_relative,
+					is_internal_data_hub: !!is_internal_data_hub,
+					value: value.map(item => {
+						return item.label || value;
 					}),
 				};
 			}),

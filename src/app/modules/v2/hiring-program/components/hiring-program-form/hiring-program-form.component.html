@@ -2,7 +2,7 @@
 	<div>
 		<span class="text-headings fs-20 font-weight-bold">
 			{{
-				(hiringProgram?._id
+				(hiringProgramId
 					? 'settings.hiring_program.update_hiring_program'
 					: 'settings.hiring_program.create_new_hiring_program'
 				) | translate
@@ -35,7 +35,7 @@
 			</div>
 			<div class="col-12 col-md-6">
 				<hyr-dynamic-input-painter
-					[inputData]="InternalTypeInput"
+					[inputData]="internalTypeInput"
 					[formGroup]="formGroup"
 				></hyr-dynamic-input-painter>
 			</div>

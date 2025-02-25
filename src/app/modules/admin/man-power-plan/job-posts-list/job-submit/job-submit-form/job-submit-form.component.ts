@@ -125,8 +125,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	@Output() extraFieldUploadStarted: EventEmitter<void> = new EventEmitter();
 	@Output() extraFieldUploadEnded: EventEmitter<void> = new EventEmitter();
 	@Output() changeLanguage = new EventEmitter<any>();
-	stageTemplateRetrigger = 0;
 	hiringProgramsList: HiringProgramModel[] = [];
+	isHiringProgramEnabled = false;
+	hiringProgramDropdown!: DynamicInput;
 	stageTemplateId = '';
 	keyReference = 0;
 	registrationFormsData: RegistrationForm[] = [];
@@ -143,9 +144,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	inviewsOptions: DynamicOption[] | undefined;
 	inviewsApiLink = '';
 	canEditInviewsJobs = false;
-	isHiringProgramEnabled = false;
 	jobId = '';
-	hiringProgramDropdown!: DynamicInput;
 	editorConfig: EditorConfig = {
 		excludedButtons: ['code'],
 	};
@@ -3443,7 +3442,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		if (stageTemplateId) {
 			this.stageTemplateId = stageTemplateId;
 			this.form.patchValue({ stage_template: this.stageTemplateId });
-			this.stageTemplateRetrigger = Math.random();
+			this.stageList = [...this.stageList];
 		}
 	}
 

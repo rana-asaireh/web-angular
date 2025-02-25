@@ -5,13 +5,13 @@ import { HiringProgramService } from '../../services/hiring-program.service';
 import { FormArray, FormGroup } from '@angular/forms';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
-import { DROPDOWN_VALUES_KEYS } from '@shared/services/dynamic-input-options/dynamic-input-options';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { REDIRECT_AFTER_TIME } from '@shared/constants/general';
 import { FieldsBuilderService } from '@modules/technical-settings/form-builder/services/fields-builder.service';
 import { combineLatest } from 'rxjs';
 import { HIRING_PROGRAM_FORMULA_KEY } from '@shared/constants/hiring-program';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { DROPDOWN_VALUES_KEYS } from '@shared/constants/dynamic-input-options';
 
 @Component({
 	selector: 'hyr-hiring-program',
@@ -37,7 +37,7 @@ export class HiringProgramFormComponent implements OnInit {
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 		validations: { exists: true },
 	};
-	InternalTypeInput: DynamicInput = {
+	internalTypeInput: DynamicInput = {
 		key: 'internal_hiring',
 		label: 'settings.hiring_program.internal_hiring',
 		type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
@@ -106,13 +106,6 @@ export class HiringProgramFormComponent implements OnInit {
 		});
 	}
 
-	loadHiringProgram({ hiringProgramId }: { hiringProgramId: string }): void {
-		this.hiringProgramService.getHiringProgramById({ hiringProgramId }).subscribe(hiringProgram => {
-			this.hiringProgram = hiringProgram;
-			this.hiringProgramService.patchFormValues({ formGroup: this.formGroup, hiringProgram });
-		});
-	}
-
 	getAvailableInputsList(): void {
 		this.fieldsBuilderService.getAvailableInputsList({ limit: 1000, with_upload: true }).subscribe(inputsList => {
 			this.jobseekerFieldsList = inputsList?.docs || [];
@@ -124,18 +117,26 @@ export class HiringProgramFormComponent implements OnInit {
 	}
 	submitForm(): void {
 		if (this.hiringProgramId) {
-			this.hiringProgramService
-				.updateHiringProgram({ jobseekerId: this.hiringProgramId, hiringProgramForm: this.formGroup.value })
-				.subscribe(() => {
-					this.navigateAfterSubmit({
-						message: 'settings.hiring_program.hiring_program_updated_successfully',
-					});
-				});
+			this.updateHiringProgram();
 		} else {
-			this.hiringProgramService.createHiringProgram({ hiringProgramForm: this.formGroup.value }).subscribe(() => {
-				this.navigateAfterSubmit({ message: 'settings.hiring_program.hiring_program_created_successfully' });
-			});
+			this.createHiringProgram();
 		}
+	}
+
+	createHiringProgram() {
+		this.hiringProgramService.createHiringProgram({ hiringProgramForm: this.formGroup.value }).subscribe(() => {
+			this.navigateAfterSubmit({ message: 'settings.hiring_program.hiring_program_created_successfully' });
+		});
+	}
+
+	updateHiringProgram() {
+		this.hiringProgramService
+			.updateHiringProgram({ jobseekerId: this.hiringProgramId, hiringProgramForm: this.formGroup.value })
+			.subscribe(() => {
+				this.navigateAfterSubmit({
+					message: 'settings.hiring_program.hiring_program_updated_successfully',
+				});
+			});
 	}
 
 	get hiringProgramFormulasListControls(): FormGroup[] {

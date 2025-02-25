@@ -13,6 +13,7 @@ import { HiringProgramList, HiringProgramModel } from '@shared/models/hiring-pro
 	styleUrls: ['./hiring-program-list.component.scss'],
 })
 export class HiringProgramListComponent implements OnInit {
+	//TODO:: Add permissions
 	canCreate = true;
 	canDelete = true;
 	canEdit = true;
@@ -55,11 +56,6 @@ export class HiringProgramListComponent implements OnInit {
 
 	changePage({ page }: { page: number }): void {
 		this.paginationService.changePage(page);
-	}
-
-	searchSubmitted($event: any): void {
-		this.query = $event.query;
-		this.selectedFilter = $event.filter;
 	}
 
 	reset({ formGroup }: { formGroup: FormGroup }): void {

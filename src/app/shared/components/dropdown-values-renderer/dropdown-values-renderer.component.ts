@@ -21,10 +21,7 @@ import { isNotNullable } from '@shared/utilities/object';
 import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, REJECTION_REASON } from '@shared/constants/inputs';
 import { formInputSize } from '@shared/models/form-input.model';
 import { DynamicInputOptionsService } from '../../services/dynamic-input-options/dynamic-input-options.service';
-import {
-	DROPDOWN_VALUES_FUNCIONS,
-	DROPDOWN_VALUES_KEY_BY_ID,
-} from '@shared/services/dynamic-input-options/dynamic-input-options';
+import { DROPDOWN_VALUES_FUNCTIONS, DROPDOWN_VALUES_KEY_BY_ID } from '@shared/constants/dynamic-input-options';
 import { Subscription } from 'rxjs';
 
 @Component({
@@ -64,7 +61,7 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges, OnDes
 	formattedResponseData: any;
 	hasTranslations = true;
 	checkValueExistsOnChange = false;
-	formListenerSubscription!: Subscription | undefined;
+	formListenerSubscription?: Subscription;
 
 	constructor(
 		private listService: ListService,
@@ -163,8 +160,8 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges, OnDes
 				this.dropdownListService.getList(this.dropdownKey, { name: term }, true).subscribe(data => {
 					this.setupDropDownOptions(data.docs);
 				});
-			} else if (DROPDOWN_VALUES_FUNCIONS?.[this.dropdownKey]) {
-				this.dynamicInputOptionsService[DROPDOWN_VALUES_FUNCIONS?.[this.dropdownKey]]({ term }).subscribe(
+			} else if (DROPDOWN_VALUES_FUNCTIONS?.[this.dropdownKey]) {
+				this.dynamicInputOptionsService[DROPDOWN_VALUES_FUNCTIONS?.[this.dropdownKey]]({ term }).subscribe(
 					(data: any) => {
 						this.setupDropDownOptions(data.docs);
 					},

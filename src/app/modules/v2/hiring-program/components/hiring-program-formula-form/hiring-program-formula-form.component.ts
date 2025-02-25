@@ -14,10 +14,10 @@ import { MatchingFormula } from '@shared/models/hiring-programs.model';
 export class HiringProgramFormulaFormComponent implements OnInit {
 	@Input() hiringProgramFormGroup = new FormGroup({});
 	@Input() jobseekerFieldsList: DynamicInput[] = [];
-	@Input() matchingFormula: MatchingFormula | undefined;
+	@Input() matchingFormula?: MatchingFormula;
 	@Output() removedHiringProgramFormula = new EventEmitter();
-	selectedMatchingFormula: DynamicInput | undefined;
-	selectedJobseekerFieldInput: DynamicInput | undefined;
+	selectedMatchingFormula?: DynamicInput;
+	selectedJobseekerFieldInput?: DynamicInput;
 	isSelectedMatchingFormulaComposite = false;
 	isRelativeCheckboxShown = false;
 	jobseekerInputFieldsDropdown!: DynamicInput;
@@ -41,18 +41,16 @@ export class HiringProgramFormulaFormComponent implements OnInit {
 
 	initializeInputs(): void {
 		const { field, sub_field, is_internal_data_hub } = this.matchingFormula || {};
-		this.jobseekerInputFieldsDropdown = this.hiringProgramService.initializeJobseekerFieldDropdown({
-			jobseekerFieldsList: this.jobseekerFieldsList,
-			answer: field,
-		});
-		this.isInternalDataHubCheckbox = this.hiringProgramService.initializeIsInternalDataHubCheckbox({
-			value: !!is_internal_data_hub,
-		});
-		this.isRelativeCheckbox = this.hiringProgramService.initializeIsRelativeCheckbox({
-			value: !!is_internal_data_hub,
-		});
-		this.relationDropdown = this.hiringProgramService.initializeRelationDropdown();
+		this.initializeJobseekerFieldDropdown({ field });
+		this.initializeIsInternalDataHubCheckbox({ is_internal_data_hub });
+		this.initializeIsRelativeCheckbox({ is_internal_data_hub });
+		this.initializeRelationDropdown();
 		this.handleChangeOnHiringProgramFormulaMainField({ selectedFieldId: field || '' });
+		this.initializeJobseekerSubFieldDropdown({ sub_field });
+		this.changeInputsDependingOnMatchingFormula({ matchingFormula: this.matchingFormula });
+	}
+
+	initializeJobseekerSubFieldDropdown({ sub_field }: { sub_field?: string }) {
 		if (sub_field && this.selectedMatchingFormula) {
 			this.jobseekerInputSubFields = this.hiringProgramService.initializeJobseekerSubFieldDropdown({
 				selectedMatchingFormula: this.selectedMatchingFormula,
@@ -60,7 +58,29 @@ export class HiringProgramFormulaFormComponent implements OnInit {
 			});
 			this.getSelectedJobseekerFieldInputFromComposite({ value: sub_field });
 		}
-		this.changeInputsDependingOnMatchingFormula({ matchingFormula: this.matchingFormula });
+	}
+
+	initializeRelationDropdown() {
+		this.relationDropdown = this.hiringProgramService.initializeRelationDropdown();
+	}
+
+	initializeIsRelativeCheckbox({ is_internal_data_hub }: { is_internal_data_hub?: boolean }) {
+		this.isRelativeCheckbox = this.hiringProgramService.initializeIsRelativeCheckbox({
+			value: !!is_internal_data_hub,
+		});
+	}
+
+	initializeIsInternalDataHubCheckbox({ is_internal_data_hub }: { is_internal_data_hub?: boolean }) {
+		this.isInternalDataHubCheckbox = this.hiringProgramService.initializeIsInternalDataHubCheckbox({
+			value: !!is_internal_data_hub,
+		});
+	}
+
+	initializeJobseekerFieldDropdown({ field }: { field?: string }) {
+		this.jobseekerInputFieldsDropdown = this.hiringProgramService.initializeJobseekerFieldDropdown({
+			jobseekerFieldsList: this.jobseekerFieldsList,
+			answer: field,
+		});
 	}
 
 	hiringProgramFormulaChanged({
@@ -76,13 +96,17 @@ export class HiringProgramFormulaFormComponent implements OnInit {
 			? this.getSelectedJobseekerFieldInputFromComposite({ value })
 			: this.handleChangeOnHiringProgramFormulaMainField({ selectedFieldId: value });
 		if (isReset) {
-			this.hiringProgramFormGroup.patchValue({
-				...(!fromSubField && { sub_field: undefined }),
-				relation: undefined,
-				value: undefined,
-			});
+			this.resetFormulaDependentFields({ fromSubField });
 		}
 		this.changeInputsDependingOnMatchingFormula({});
+	}
+
+	resetFormulaDependentFields({ fromSubField }: { fromSubField: boolean }) {
+		this.hiringProgramFormGroup.patchValue({
+			...(!fromSubField && { sub_field: undefined }),
+			relation: undefined,
+			value: undefined,
+		});
 	}
 
 	changeInputsDependingOnMatchingFormula({ matchingFormula }: { matchingFormula?: MatchingFormula }): void {

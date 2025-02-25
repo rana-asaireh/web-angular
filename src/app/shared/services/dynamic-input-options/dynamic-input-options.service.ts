@@ -3,6 +3,7 @@ import { StagesBuilderService } from '@modules/admin/stages-builder/stages-build
 import { map, Observable } from 'rxjs';
 import { CurrentUserService } from '../current-user/current-user.service';
 import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
+import { StageTemplate, StageTemplateList } from '@shared/models/stages.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -18,11 +19,11 @@ export class DynamicInputOptionsService {
 		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 	}
 
-	loadStageTemplates({ term }: { term: string }): Observable<any> {
+	loadStageTemplates({ term }: { term: string }): Observable<StageTemplateList> {
 		return this.stageTemplateService.getTemplates({ query: term });
 	}
 
-	loadStageTemplateById({ id }: { id: string }): Observable<any> {
+	loadStageTemplateById({ id }: { id: string }): Observable<StageTemplate> {
 		return this.stageTemplateService.getTemplateById(id).pipe(
 			map(template => {
 				template.name = this.getFieldTranslationsPipe.transform(template);
