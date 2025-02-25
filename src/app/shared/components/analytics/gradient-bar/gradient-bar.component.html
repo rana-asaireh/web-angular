@@ -5,10 +5,10 @@
 			<div class="d-flex w-100">
 				<ng-container *ngFor="let data of chartData?.active_jobs_ageing?.buckets; let index = index">
 					<div
-						class="item d-flex align-items-center px-1"
+						class="item d-flex align-items-center px-1 flex-grow-auto"
 						*ngIf="data.doc_count"
 						[style]="{
-							width: getWidth({ currentItemCount: data.doc_count, docCount: chartData.doc_count }) + '%'
+							width: getWidth({ currentItemCount: data.doc_count, docCount: sum[chartDataIndex] }) + '%'
 						}"
 						[ngClass]="getBackgroundColor({index})"
 					>
