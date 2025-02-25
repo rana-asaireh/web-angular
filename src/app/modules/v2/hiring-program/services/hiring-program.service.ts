@@ -116,7 +116,7 @@ export class HiringProgramService {
 					is_relative: !!is_relative,
 					is_internal_data_hub: !!is_internal_data_hub,
 					value: value.map(item => {
-						return item.label || value;
+						return item.label || item;
 					}),
 				};
 			}),
