@@ -917,11 +917,12 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		value?: string;
 		formGroup: FormGroup;
 	}): Dropdown<string> {
+		const options = this.generateDropdownValueInputOptions({ extraOptions });
 		const dropdownValueSchema = new Dropdown({
 			key: 'dropdownValues',
 			label: 'settings.form_builder.dropdown_values',
 			placeholder: 'others.select',
-			options: this.generateDropdownValueInputOptions({ extraOptions }),
+			options,
 			validation: {
 				required: true,
 			},
