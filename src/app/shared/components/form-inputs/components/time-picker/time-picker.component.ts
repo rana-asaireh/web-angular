@@ -52,6 +52,9 @@ export class TimePickerComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(): void {
+		this.updateTime();
+	}
+	updateTime(): void {
 		this.hours = this.initTimeInput({ key: TIME_PICKER_KEYS.HOUR_IN_12H });
 		this.minutes = this.initTimeInput({ key: TIME_PICKER_KEYS.MINUTE });
 	}
