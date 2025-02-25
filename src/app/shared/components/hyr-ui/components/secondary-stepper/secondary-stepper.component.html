@@ -23,12 +23,7 @@
 			<ng-container
 				*ngTemplateOutlet="
 					orgStructureDetails;
-					context: {
-						name: step.levelName,
-						levelName: title,
-						currentLanguage: currentLanguage,
-						title: title
-					}
+					context: { name: step.levelName, levelName: title, currentLanguage: currentLanguage }
 				"
 			>
 			</ng-container>
@@ -37,12 +32,7 @@
 				<ng-container
 					*ngTemplateOutlet="
 						orgStructureDetails;
-						context: {
-							name: step.unitName,
-							levelName: step?.unitName,
-							currentLanguage: currentLanguage,
-							title: title
-						}
+						context: { name: step.unitName, levelName: step?.unitName, currentLanguage: currentLanguage }
 					"
 				>
 				</ng-container>
@@ -52,13 +42,7 @@
 	</div>
 </div>
 
-<ng-template
-	#orgStructureDetails
-	let-name="name"
-	let-levelName="levelName"
-	let-currentLanguage="currentLanguage"
-	let-title="title"
->
+<ng-template #orgStructureDetails let-name="name" let-levelName="levelName" let-currentLanguage="currentLanguage">
 	<span
 		class="text-left pl-0 text-truncate-lg-one-line word-break-all"
 		[ngbTooltip]="name | viewToolTip"
