@@ -927,19 +927,14 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	}
 
 	sendGoogleMeetRequest({ formValue }: { formValue: any }): void {
-		this.interviewService.sendGoogleMeetRequest(this.websiteSettings).subscribe(
-			(accessToken: string | undefined) => {
+		this.interviewService
+			.sendGoogleMeetRequest(this.websiteSettings)
+			.subscribe((accessToken: string | undefined) => {
 				if (accessToken) {
-					formValue.meetingLink = `https://meet.google.com/new`;
+					formValue.access_token = accessToken;
 					this.submitInviteInterview(formValue);
 				}
-			},
-			() => {
-				this.toastService.show(this.translateService.instant('Error generating Google Meet link'), {
-					classname: 'bg-danger text-light',
-				});
-			},
-		);
+			});
 	}
 
 	checkInterviewersAvailability(): Observable<void> {
