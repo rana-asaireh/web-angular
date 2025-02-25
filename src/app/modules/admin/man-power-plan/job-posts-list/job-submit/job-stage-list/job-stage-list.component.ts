@@ -97,9 +97,9 @@ export class JobStageListComponent implements OnChanges {
 
 	ngOnChanges(changes: SimpleChanges): void {
 		this.isCopy = this.router.url.includes('requisition_type');
-		// if (changes?.stageTemplateRetrigger?.currentValue) {
-		this.stageTemplateChanged();
-		// }
+		if (changes?.stageList?.currentValue) {
+			this.stageTemplateChanged();
+		}
 		if (changes.stageTemplate?.currentValue) {
 			const stageTemplateExists = this.stagesTemplate?.options?.find(option => option._id === this.stageTemplate);
 			if (!stageTemplateExists) {
