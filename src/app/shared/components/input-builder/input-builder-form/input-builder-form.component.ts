@@ -940,7 +940,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		extraOptions,
 	}: {
 		defaultDropdownOptions: string[];
-		extraOptions: string[];
+		extraOptions?: string[];
 	}) {
 		return [...defaultDropdownOptions, ...(extraOptions || [])].map((option: string, index: number) => {
 			return {
