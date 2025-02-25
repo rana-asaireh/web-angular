@@ -1,0 +1,147 @@
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { FormGroup } from '@angular/forms';
+import { COMPOSITE } from '@shared/constants/general';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { HiringProgramService } from '../../services/hiring-program.service';
+import { MatchingFormula } from '@shared/models/hiring-programs.model';
+
+@Component({
+	selector: 'hyr-candidate-formula-hiring-program',
+	templateUrl: './hiring-program-formula-form.component.html',
+	styleUrls: ['./hiring-program-formula-form.component.scss'],
+})
+export class HiringProgramFormulaFormComponent implements OnInit {
+	@Input() hiringProgramFormGroup = new FormGroup({});
+	@Input() jobseekerFieldsList: DynamicInput[] = [];
+	@Input() matchingFormula?: MatchingFormula;
+	@Output() removedHiringProgramFormula = new EventEmitter();
+	selectedMatchingFormula?: DynamicInput;
+	selectedJobseekerFieldInput?: DynamicInput;
+	isSelectedMatchingFormulaComposite = false;
+	isRelativeCheckboxShown = false;
+	jobseekerInputFieldsDropdown!: DynamicInput;
+	jobseekerInputSubFields!: DynamicInput;
+	relationDropdown?: DynamicInput;
+	comparisonValues: DynamicInput = {
+		key: 'value',
+		label: 'settings.hiring_program.data',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		options: [],
+		validations: { exists: true },
+	};
+	isRelativeCheckbox?: DynamicInput;
+	isInternalDataHubCheckbox?: DynamicInput;
+
+	constructor(private hiringProgramService: HiringProgramService) {}
+
+	ngOnInit(): void {
+		this.initializeInputs();
+	}
+
+	initializeInputs(): void {
+		const { field, sub_field, is_internal_data_hub } = this.matchingFormula || {};
+		this.initializeJobseekerFieldDropdown({ field });
+		this.initializeIsInternalDataHubCheckbox({ is_internal_data_hub });
+		this.initializeIsRelativeCheckbox({ is_internal_data_hub });
+		this.initializeRelationDropdown();
+		this.handleChangeOnHiringProgramFormulaMainField({ selectedFieldId: field || '' });
+		this.initializeJobseekerSubFieldDropdown({ sub_field });
+		this.changeInputsDependingOnMatchingFormula({ matchingFormula: this.matchingFormula });
+	}
+
+	initializeJobseekerSubFieldDropdown({ sub_field }: { sub_field?: string }) {
+		if (sub_field && this.selectedMatchingFormula) {
+			this.jobseekerInputSubFields = this.hiringProgramService.initializeJobseekerSubFieldDropdown({
+				selectedMatchingFormula: this.selectedMatchingFormula,
+				answer: sub_field,
+			});
+			this.getSelectedJobseekerFieldInputFromComposite({ value: sub_field });
+		}
+	}
+
+	initializeRelationDropdown() {
+		this.relationDropdown = this.hiringProgramService.initializeRelationDropdown();
+	}
+
+	initializeIsRelativeCheckbox({ is_internal_data_hub }: { is_internal_data_hub?: boolean }) {
+		this.isRelativeCheckbox = this.hiringProgramService.initializeIsRelativeCheckbox({
+			value: !!is_internal_data_hub,
+		});
+	}
+
+	initializeIsInternalDataHubCheckbox({ is_internal_data_hub }: { is_internal_data_hub?: boolean }) {
+		this.isInternalDataHubCheckbox = this.hiringProgramService.initializeIsInternalDataHubCheckbox({
+			value: !!is_internal_data_hub,
+		});
+	}
+
+	initializeJobseekerFieldDropdown({ field }: { field?: string }) {
+		this.jobseekerInputFieldsDropdown = this.hiringProgramService.initializeJobseekerFieldDropdown({
+			jobseekerFieldsList: this.jobseekerFieldsList,
+			answer: field,
+		});
+	}
+
+	hiringProgramFormulaChanged({
+		value,
+		fromSubField = false,
+		isReset = true,
+	}: {
+		value: string;
+		fromSubField?: boolean;
+		isReset?: boolean;
+	}): void {
+		fromSubField && this.selectedMatchingFormula
+			? this.getSelectedJobseekerFieldInputFromComposite({ value })
+			: this.handleChangeOnHiringProgramFormulaMainField({ selectedFieldId: value });
+		if (isReset) {
+			this.resetFormulaDependentFields({ fromSubField });
+		}
+		this.changeInputsDependingOnMatchingFormula({});
+	}
+
+	resetFormulaDependentFields({ fromSubField }: { fromSubField: boolean }) {
+		this.hiringProgramFormGroup.patchValue({
+			...(!fromSubField && { sub_field: undefined }),
+			relation: undefined,
+			value: undefined,
+		});
+	}
+
+	changeInputsDependingOnMatchingFormula({ matchingFormula }: { matchingFormula?: MatchingFormula }): void {
+		if (this.selectedJobseekerFieldInput) {
+			const {
+				relationDropdown,
+				comparisonValues,
+			} = this.hiringProgramService.changeInputsDependingOnMatchingFormula({
+				selectedMatchingFormula: this.selectedJobseekerFieldInput,
+				matchingFormula,
+			});
+			this.isRelativeCheckboxShown = this.selectedJobseekerFieldInput.type === INPUT_BUILDER_TYPES.DATE;
+			this.comparisonValues = comparisonValues;
+			this.relationDropdown = relationDropdown;
+		}
+	}
+
+	getSelectedJobseekerFieldInputFromComposite({ value }: { value: string }): void {
+		this.selectedJobseekerFieldInput = this.selectedMatchingFormula?.children?.find(({ key }) => key === value);
+	}
+
+	handleChangeOnHiringProgramFormulaMainField({ selectedFieldId }: { selectedFieldId: string }): void {
+		this.selectedMatchingFormula = this.jobseekerFieldsList.find(({ _id }) => _id === selectedFieldId);
+		this.isSelectedMatchingFormulaComposite = this.selectedMatchingFormula?.type === COMPOSITE;
+		if (this.isSelectedMatchingFormulaComposite && this.selectedMatchingFormula) {
+			this.jobseekerInputSubFields = this.hiringProgramService.initializeJobseekerSubFieldDropdown({
+				selectedMatchingFormula: this.selectedMatchingFormula,
+			});
+			this.selectedJobseekerFieldInput = undefined;
+		} else {
+			this.selectedJobseekerFieldInput = this.selectedMatchingFormula;
+		}
+	}
+
+	removeHiringProgramCandidateFormula(): void {
+		this.removedHiringProgramFormula.emit();
+	}
+}

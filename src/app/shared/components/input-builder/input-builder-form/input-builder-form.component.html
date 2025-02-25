@@ -198,7 +198,13 @@
 			<hyr-form-input [form]="formGroup" [input]="inputPlaceHolder"></hyr-form-input>
 		</div>
 
-		<div *ngIf="formGroup.getRawValue().inputTypes === inputBuilderInputs.DROPDOWN_VALUES && !hideMainFields">
+		<div
+			*ngIf="
+				formGroup.getRawValue().inputTypes === inputBuilderInputs.DROPDOWN_VALUES &&
+				!hideMainFields &&
+				dropdownValues
+			"
+		>
 			<hyr-form-input
 				[form]="formGroup"
 				[input]="dropdownValues"
