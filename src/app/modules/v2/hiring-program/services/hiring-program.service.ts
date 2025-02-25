@@ -297,4 +297,22 @@ export class HiringProgramService {
 			options: [],
 		};
 	}
+	initializeIsInternalDataHubCheckbox({ value }: { value: boolean }): DynamicInput {
+		return {
+			key: 'is_internal_data_hub',
+			label: 'settings.hiring_program.is_internal_data_hub',
+			type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+			config: { hideTopLabel: true },
+			value,
+		};
+	}
+	initializeIsRelativeCheckbox({ value }: { value: boolean }): DynamicInput {
+		return {
+			key: 'is_relative',
+			label: 'settings.hiring_program.is_relative',
+			type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+			config: { hideTopLabel: true, removeControllerOnDestroy: true },
+			value,
+		};
+	}
 }

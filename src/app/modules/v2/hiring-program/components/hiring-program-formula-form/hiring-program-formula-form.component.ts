@@ -19,7 +19,7 @@ export class HiringProgramFormulaFormComponent implements OnInit {
 	selectedMatchingFormula: DynamicInput | undefined;
 	selectedJobseekerFieldInput: DynamicInput | undefined;
 	isSelectedMatchingFormulaComposite = false;
-	isRelativeInputShown = false;
+	isRelativeCheckboxShown = false;
 	jobseekerInputFieldsDropdown!: DynamicInput;
 	jobseekerInputSubFields!: DynamicInput;
 	relationDropdown?: DynamicInput;
@@ -30,18 +30,8 @@ export class HiringProgramFormulaFormComponent implements OnInit {
 		options: [],
 		validations: { exists: true },
 	};
-	isRelativeInput: DynamicInput = {
-		key: 'is_relative',
-		label: 'settings.hiring_program.is_relative',
-		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
-		config: { hideTopLabel: true, removeControllerOnDestroy: true },
-	};
-	isInternalDataHubCheckbox: DynamicInput = {
-		key: 'is_internal_data_hub',
-		label: 'settings.hiring_program.is_internal_data_hub',
-		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
-		config: { hideTopLabel: true },
-	};
+	isRelativeCheckbox?: DynamicInput;
+	isInternalDataHubCheckbox?: DynamicInput;
 
 	constructor(private hiringProgramService: HiringProgramService) {}
 
@@ -50,10 +40,16 @@ export class HiringProgramFormulaFormComponent implements OnInit {
 	}
 
 	initializeInputs(): void {
-		const { field, sub_field } = this.matchingFormula || {};
+		const { field, sub_field, is_internal_data_hub } = this.matchingFormula || {};
 		this.jobseekerInputFieldsDropdown = this.hiringProgramService.initializeJobseekerFieldDropdown({
 			jobseekerFieldsList: this.jobseekerFieldsList,
 			answer: field,
+		});
+		this.isInternalDataHubCheckbox = this.hiringProgramService.initializeIsInternalDataHubCheckbox({
+			value: !!is_internal_data_hub,
+		});
+		this.isRelativeCheckbox = this.hiringProgramService.initializeIsRelativeCheckbox({
+			value: !!is_internal_data_hub,
 		});
 		this.relationDropdown = this.hiringProgramService.initializeRelationDropdown();
 		this.handleChangeOnHiringProgramFormulaMainField({ selectedFieldId: field || '' });
@@ -98,7 +94,7 @@ export class HiringProgramFormulaFormComponent implements OnInit {
 				selectedMatchingFormula: this.selectedJobseekerFieldInput,
 				matchingFormula,
 			});
-			this.isRelativeInputShown = this.selectedJobseekerFieldInput.type === INPUT_BUILDER_TYPES.DATE;
+			this.isRelativeCheckboxShown = this.selectedJobseekerFieldInput.type === INPUT_BUILDER_TYPES.DATE;
 			this.comparisonValues = comparisonValues;
 			this.relationDropdown = relationDropdown;
 		}
