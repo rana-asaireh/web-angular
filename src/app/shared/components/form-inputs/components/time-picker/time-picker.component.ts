@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, EventEmitter, Output } from '@angular/core';
+import { Component, Input, OnInit, EventEmitter, Output, OnChanges } from '@angular/core';
 import { InputBase } from '../../input-base';
 import { AbstractControl, FormControl, FormGroup } from '@angular/forms';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
@@ -11,7 +11,7 @@ import { convertTo12HFormat } from '@shared/utilities/dates';
 	templateUrl: './time-picker.component.html',
 	styleUrls: ['./time-picker.component.scss'],
 })
-export class TimePickerComponent implements OnInit {
+export class TimePickerComponent implements OnInit, OnChanges {
 	@Input() input: InputBase<NgbTimeStruct | string>;
 	@Input() form: FormGroup = new FormGroup({});
 	@Output() inputUpdated = new EventEmitter<any>();
@@ -49,6 +49,9 @@ export class TimePickerComponent implements OnInit {
 		if (!this.valueIsFromCurrentTime) {
 			this.patchValue();
 		}
+	}
+
+	ngOnChanges(): void {
 		this.hours = this.initTimeInput({ key: TIME_PICKER_KEYS.HOUR_IN_12H });
 		this.minutes = this.initTimeInput({ key: TIME_PICKER_KEYS.MINUTE });
 	}
