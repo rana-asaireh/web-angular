@@ -369,14 +369,14 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		const value = this.inputData?.dropdown_values_key;
 		if (this.websiteSettings?.is_custom_dropdown_enabled) {
 			this.inputBuilderService.getCustomDropdownValueOptions().subscribe(customOptions => {
-				this.dropdownValues = this.generateDropdownValue({
+				this.dropdownValues = this.generateDropdownValueInput({
 					extraOptions: customOptions,
 					value,
 					formGroup: this.formGroup,
 				});
 			});
 		} else {
-			this.dropdownValues = this.generateDropdownValue({ value, formGroup: this.formGroup });
+			this.dropdownValues = this.generateDropdownValueInput({ value, formGroup: this.formGroup });
 		}
 	}
 
@@ -908,7 +908,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		this.removeAllControls();
 	}
 
-	generateDropdownValue({
+	generateDropdownValueInput({
 		extraOptions,
 		value,
 		formGroup,
@@ -922,13 +922,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			key: 'dropdownValues',
 			label: 'settings.form_builder.dropdown_values',
 			placeholder: 'others.select',
-			options: [...defaultDropdownOptions, ...(extraOptions || [])].map((option: string, index: number) => {
-				return {
-					id: index,
-					key: option,
-					value: this.translateService.instant(`settings.dropdown_values.${convertCamelToSnake(option)}`),
-				};
-			}),
+			options: this.generateOptions({ defaultDropdownOptions, extraOptions }),
 			validation: {
 				required: true,
 			},
@@ -939,5 +933,21 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		});
 		formGroup.addControl('dropdownValues', this.inputsGenerator.generateFormControl(dropdownValueSchema));
 		return dropdownValueSchema;
+	}
+
+	generateOptions({
+		defaultDropdownOptions,
+		extraOptions,
+	}: {
+		defaultDropdownOptions: string[];
+		extraOptions: string[];
+	}) {
+		return [...defaultDropdownOptions, ...(extraOptions || [])].map((option: string, index: number) => {
+			return {
+				id: index,
+				key: option,
+				value: this.translateService.instant(`settings.dropdown_values.${convertCamelToSnake(option)}`),
+			};
+		});
 	}
 }
