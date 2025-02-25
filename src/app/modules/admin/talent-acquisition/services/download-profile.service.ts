@@ -105,7 +105,7 @@ export class DownloadProfileService {
 						}
 						let fieldValue = '';
 						if (education[fieldKey]?._id) {
-							fieldValue = education[fieldKey]?.translations[currentLang]?.job_seeker;
+							fieldValue = education[fieldKey]?.translations?.[currentLang]?.job_seeker;
 						} else if (Array.isArray(education[fieldKey])) {
 							fieldValue = education[fieldKey].join(', ');
 						} else if (
