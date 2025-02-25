@@ -1,6 +1,6 @@
 {
     "nouns": {
-        "year": {
+        "year_v1": {
             "none": "",
             "singular": "1 Year",
             "plural": "{{count}} Years"
