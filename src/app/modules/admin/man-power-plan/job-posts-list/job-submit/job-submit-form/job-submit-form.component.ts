@@ -2280,7 +2280,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					this.hiringManagersList = hiringManagers;
 					this.recruitersList = recruiters;
 					this.addLevelApproversFormGroup();
-					if (!this.suggestedJob) {
+					if (!this.suggestedJob || this.suggestedJob === JOB_SUGGESTION_ACTION.CONVERT_SUGGESTED_JOB) {
 						this.setRecruitersInDropdown(fromTemplate);
 					}
 					this.addLevelHiringManagersFormGroup();
