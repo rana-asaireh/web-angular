@@ -28,7 +28,7 @@ export class DashboardExportComponent {
 			})
 			.subscribe(
 				() => {
-					this.toastService.show(this.translateService.instant('dashboard.export_dashboard_to_excel'), {
+					this.toastService.show(this.translateService.instant('dashboard.export_dashboard_to_excel_v1'), {
 						classname: 'bg-success text-light',
 						delay: TOAST_DEFAULT_DELAY,
 					});

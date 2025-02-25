@@ -86,7 +86,7 @@ export class ProfileService {
 					let text = '';
 					langs?.forEach((lang: any, index: number) => {
 						text +=
-							(index ? ', ' : '') +
+							(index ? this.translateService.instant('others.comma_v4') : '') +
 							(lang?.language?.translations?.[this.currentUser.getCurrentLanguage().toUpperCase()]
 								?.job_seeker || lang?.language?.job_seeker) +
 							' (' +
