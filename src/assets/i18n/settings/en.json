@@ -316,11 +316,11 @@
             "content_color": "Content Color"
         },
         "religion": "Religion",
-        "persontype": "Person Type",
+        "person_type": "Person Type",
         "title": "Title",
         "banks": "Banks",
         "relationship": "Relationship",
-        "employeestatus": "Employee Status",
+        "employee_status": "Employee Status",
         "area": "Area",
         "grade": "Grade",
         "nationality": "Nationality"

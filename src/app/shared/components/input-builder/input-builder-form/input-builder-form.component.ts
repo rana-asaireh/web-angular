@@ -33,6 +33,8 @@ import { DictionaryLanguagesService } from 'src/app/modules/technical-settings/s
 import { SystemLanguage } from '@shared/models/system-languages.model';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { InputBuilderService } from '@shared/components/input-builder/input-builder.service';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Component({
 	selector: 'hyr-input-builder-form',
@@ -74,6 +76,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 	document = document;
 	defaultLanguage = '';
 	LANGUAGE = LANGUAGE;
+	websiteSettings?: WebsiteSettings;
 
 	inputTypes: InputBase<string> = new Dropdown({
 		key: 'inputTypes',
@@ -98,7 +101,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		},
 	});
 
-	dropdownValues?: InputBase<string>;
+	dropdownValues: InputBase<string> = this.generateDropdownValue({ options: Object.values(DROPDOWN_VALUES_INPUTS) });
 	acceptedUploadTypes: InputBase<string> = new Dropdown({
 		key: 'accepted_upload_types',
 		label: 'settings.form_builder.accepted_types',
@@ -342,12 +345,13 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		private fb: FormBuilder,
 		private dictionaryLanguagesService: DictionaryLanguagesService,
 		private inputBuilderService: InputBuilderService,
+		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 
 	ngOnInit(): void {
+		this.getWebsiteSettings();
 		this.initializeForm();
-
-		this.loadDropdownValuesOptionsAndAddToFormGroup();
+		this.loadDropdownValuesStcOptions();
 		this.min.validation = { max: this.max.value };
 		this.max.validation = {
 			min: this.min.value,
@@ -357,14 +361,18 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		}
 	}
 
-	loadDropdownValuesOptionsAndAddToFormGroup() {
-		this.inputBuilderService.getCustomDropdownValueOptions().subscribe(customOptions => {
-			this.dropdownValues = this.generateDropdownValue({
-				options: [...Object.values(DROPDOWN_VALUES_INPUTS), ...customOptions],
+	getWebsiteSettings() {
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+	}
+
+	loadDropdownValuesStcOptions() {
+		if (this.websiteSettings?.is_stc_enabled) {
+			this.inputBuilderService.getCustomDropdownValueOptions().subscribe(customOptions => {
+				this.dropdownValues = this.generateDropdownValue({
+					options: [...Object.values(DROPDOWN_VALUES_INPUTS), ...customOptions],
+				});
 			});
-			this.dropdownValues.value = this.inputData?.dropdown_values_key;
-			this.formGroup.addControl('dropdownValues', this.inputsGenerator.generateFormControl(this.dropdownValues));
-		});
+		}
 	}
 
 	generateTranslatedLabels(): void {
@@ -461,7 +469,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			this.max.value = this.inputData.validations?.max || TEXT_INPUT_DEFAULT_MIN_MAX.max;
 			this.minDate.value = !!this.inputData.validations?.min;
 			this.maxDate.value = !!this.inputData.validations?.max;
-
+			this.dropdownValues.value = this.inputData?.dropdown_values_key;
 			this.inputTypes.value = this.inputData.type || this.availableInputTypes[0];
 			this.inputPlaceHolder.value = this.inputData.placeholder;
 			if (!this.showTranslatedLabels) {
@@ -513,6 +521,8 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			'accepted_upload_types',
 			this.inputsGenerator.generateFormControl(this.acceptedUploadTypes),
 		);
+		this.formGroup.addControl('dropdownValues', this.inputsGenerator.generateFormControl(this.dropdownValues));
+
 		// in update case init choices list values
 		this.inputData?.options?.forEach((option: any) => {
 			if (this.choice) {

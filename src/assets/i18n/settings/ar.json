@@ -316,11 +316,11 @@
                 "content_color": "لون نص المحتوى"
             },
             "religion": "الديانة",
-            "persontype": "نوع الموظف",
+            "person_type": "نوع الموظف",
             "title": "المسمى",
             "banks": "البنوك",
             "relationship": "العلاقة",
-            "employeestatus": "حالة الموظف",
+            "employee_status": "حالة الموظف",
             "area": "المنطقة",
             "grade": "الدرجة",
             "nationality": "الجنسية"

@@ -139,6 +139,8 @@ export class InputBuilderService {
 	}
 
 	getCustomDropdownValueOptions(): Observable<string[]> {
-		return this.http.get<string[]>(apiPaths.formBuilder.customDropdown).pipe(customOptions => customOptions);
+		return this.http
+			.get<string[]>(apiPaths.admin.dropdownValues.customDropdown)
+			.pipe(customOptions => customOptions);
 	}
 }
