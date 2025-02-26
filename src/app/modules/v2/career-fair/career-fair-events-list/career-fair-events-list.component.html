@@ -6,19 +6,19 @@
 		[searchInputValue]="searchInputValue"
 	>
 		<ng-template #item>
-			<div class="d-flex justify-content-lg-end align-items-center align-items-lg-end no-gutters">
-				<div class="pr-2 w-100">
-					<hyr-shared-filters [filter]="selectedFilter"></hyr-shared-filters>
-				</div>
-				<hyr-button
-					label="others.create_new"
-					icon="ri-add-circle-fill"
-					size="btn-lg"
-					(clicked)="createEvent()"
-					*ngIf="canCreate"
-				>
-				</hyr-button>
+			<div class="pr-2 w-100">
+				<hyr-shared-filters [filter]="selectedFilter"></hyr-shared-filters>
 			</div>
+			<hyr-button
+				*ngIf="canCreate"
+				class="w-lg-100"
+				icon="ri-add-circle-fill"
+				size="btn-lg"
+				label="others.create_new"
+				[block]="true"
+				(clicked)="createEvent()"
+			>
+			</hyr-button>
 		</ng-template>
 	</hyr-page-header-wrapper>
 
