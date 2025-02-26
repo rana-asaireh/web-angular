@@ -15,8 +15,7 @@
 			[formGroup]="hiringProgramFormGroup"
 			(checkboxUpdated)="
 				changeInputsDependingOnMatchingFormula({
-					matchingFormula: this.hiringProgramFormGroup.value,
-					clearComparisonValue: true
+					matchingFormula: this.hiringProgramFormGroup.value
 				})
 			"
 		></hyr-dynamic-input-painter>
@@ -27,7 +26,7 @@
 		(clicked)="removeHiringProgramCandidateFormula()"
 	></hyr-button>
 </div>
-<div class="row px-3 pb-3 border-bottom">
+<div class="row row-gap-2 px-3 pb-3 border-bottom">
 	<div class="col-3">
 		<hyr-dynamic-input-painter
 			[inputData]="jobseekerInputFieldsDropdown"
@@ -51,11 +50,25 @@
 			(dropDownChanged)="relationDropdownChanged({ value: $event.event.id })"
 		></hyr-dynamic-input-painter>
 	</div>
-	<div class="col-3" *ngIf="selectedJobseekerFieldInput && showComparisonValuesInput">
+	<div
+		class="col-3"
+		*ngIf="
+			selectedJobseekerFieldInput &&
+			showComparisonValuesInput &&
+			!this.hiringProgramFormGroup.value.compare_from_job_post
+		"
+	>
 		<hyr-dynamic-input-painter
 			[inputData]="comparisonValues"
 			[formGroup]="hiringProgramFormGroup"
 			[keyReference]="comparisonValues?.keyReference"
 		></hyr-dynamic-input-painter>
 	</div>
+	<ng-container *ngIf="selectedJobseekerFieldInput && this.hiringProgramFormGroup.value.compare_from_job_post">
+		<hyr-hiring-program-compare-from-job-post
+			class="w-100"
+			[hiringProgramFormGroup]="hiringProgramFormGroup"
+			[matchingFormula]="matchingFormula"
+		></hyr-hiring-program-compare-from-job-post>
+	</ng-container>
 </div>

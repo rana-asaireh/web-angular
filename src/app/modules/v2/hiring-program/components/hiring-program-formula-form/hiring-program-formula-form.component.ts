@@ -34,9 +34,9 @@ export class HiringProgramFormulaFormComponent implements OnInit {
 		config: { removeControllerOnDestroy: true },
 		validations: { exists: true },
 	};
+
 	isRelativeCheckbox?: DynamicInput;
 	isInternalDataHubCheckbox?: DynamicInput;
-
 	constructor(private hiringProgramService: HiringProgramService) {}
 
 	ngOnInit(): void {
@@ -122,13 +122,7 @@ export class HiringProgramFormulaFormComponent implements OnInit {
 		});
 	}
 
-	changeInputsDependingOnMatchingFormula({
-		matchingFormula,
-		clearComparisonValue = false,
-	}: {
-		matchingFormula?: MatchingFormula;
-		clearComparisonValue?: boolean;
-	}): void {
+	changeInputsDependingOnMatchingFormula({ matchingFormula }: { matchingFormula?: MatchingFormula }): void {
 		if (this.selectedJobseekerFieldInput) {
 			const {
 				relationDropdown,
@@ -136,14 +130,10 @@ export class HiringProgramFormulaFormComponent implements OnInit {
 			} = this.hiringProgramService.changeInputsDependingOnMatchingFormula({
 				selectedMatchingFormula: this.selectedJobseekerFieldInput,
 				matchingFormula,
-				clearComparisonValue,
 			});
 			this.isRelativeCheckboxShown = this.selectedJobseekerFieldInput.type === INPUT_BUILDER_TYPES.DATE;
 			this.comparisonValues = comparisonValues;
 			this.relationDropdown = relationDropdown;
-			if (clearComparisonValue) {
-				this.hiringProgramFormGroup.controls.value.reset();
-			}
 		}
 	}
 

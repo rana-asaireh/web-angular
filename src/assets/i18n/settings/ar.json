@@ -27,7 +27,10 @@
             "is_internal_data_hub" : "من مركز البيانات الداخلي",
             "is_relative" :"نسبي",
             "compare_from_job_post" :"مقارنة من الوظيفة",
-            "add_candidate_formula" : "إضافة صيغة مطابقة المرشح"
+            "add_candidate_formula" : "إضافة صيغة مطابقة المرشح",
+            "job_post_dropdown": "القائمة المنسدلة للوظيفة",
+            "salary_scale_level": "مستويات سلم الرواتب",
+            "comparison_order": "Comparison Order"
         },
         "sorting_criteria": {
             "sorting_criteria": "معيار الترتيب",

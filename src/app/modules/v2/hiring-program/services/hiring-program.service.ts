@@ -39,7 +39,7 @@ export class HiringProgramService {
 		private currentUserService: CurrentUserService,
 	) {
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
-		this.compareWithJobPostOptions = this.getCompareWithJobPostOptions();
+		this.compareWithJobPostOptions = this.getCompareWithJobPostInputOptions();
 	}
 
 	changeSubfieldValidation({
@@ -60,7 +60,7 @@ export class HiringProgramService {
 		subField?.updateValueAndValidity();
 	}
 
-	getCompareWithJobPostOptions(): Option[] {
+	getCompareWithJobPostInputOptions(): Option[] {
 		return [
 			{
 				_id: 'extra_details.minimum_education',
@@ -197,11 +197,9 @@ export class HiringProgramService {
 	changeInputsDependingOnMatchingFormula({
 		selectedMatchingFormula,
 		matchingFormula,
-		clearComparisonValue,
 	}: {
 		selectedMatchingFormula: DynamicInput;
 		matchingFormula?: MatchingFormula;
-		clearComparisonValue?: boolean;
 	}): { relationDropdown: DynamicInput; comparisonValues: DynamicInput } {
 		const relationDropdown: DynamicInput = {
 			key: 'relation',
@@ -212,12 +210,11 @@ export class HiringProgramService {
 		};
 		const comparisonValues = this.changeHiringProgramFormulaValuesInput({
 			selectedMatchingFormula,
-			matchingFormula,
 		});
 		if (matchingFormula) {
 			const { relation, value } = matchingFormula;
 			relationDropdown.answer = [relation];
-			comparisonValues.answer = clearComparisonValue ? undefined : value;
+			comparisonValues.answer = value;
 		}
 
 		return { relationDropdown, comparisonValues };
@@ -225,10 +222,8 @@ export class HiringProgramService {
 
 	changeHiringProgramFormulaValuesInput({
 		selectedMatchingFormula,
-		matchingFormula,
 	}: {
 		selectedMatchingFormula: DynamicInput;
-		matchingFormula?: MatchingFormula;
 	}): DynamicInput {
 		const comparisonValues: DynamicInput = {
 			...selectedMatchingFormula,
@@ -247,35 +242,16 @@ export class HiringProgramService {
 			isDisabled: false,
 			multiple: true,
 			translationsPrefix: '',
+			removeControllerOnDestroy: true,
 		};
-		this.changeComparisonValuesTypeDependingOnComparisonWithJobPost({
-			comparisonValuesInput: comparisonValues,
-			selectedMatchingFormula,
-			compareWithJobPostValue: !!matchingFormula?.compare_from_job_post,
-		});
+		comparisonValues.type =
+			selectedMatchingFormula.type === INPUT_BUILDER_TYPES.DROPDOWN_VALUES
+				? INPUT_BUILDER_TYPES.DROPDOWN_VALUES
+				: INPUT_BUILDER_TYPES.DROPDOWN_LIST;
+
 		comparisonValues.keyReference = Math.random();
 
 		return comparisonValues;
-	}
-
-	changeComparisonValuesTypeDependingOnComparisonWithJobPost({
-		comparisonValuesInput,
-		selectedMatchingFormula,
-		compareWithJobPostValue,
-	}: {
-		comparisonValuesInput: DynamicInput;
-		selectedMatchingFormula: DynamicInput;
-		compareWithJobPostValue: boolean;
-	}): void {
-		comparisonValuesInput.type = compareWithJobPostValue
-			? INPUT_BUILDER_TYPES.DROPDOWN_LIST
-			: selectedMatchingFormula.type === INPUT_BUILDER_TYPES.DROPDOWN_VALUES
-			? INPUT_BUILDER_TYPES.DROPDOWN_VALUES
-			: INPUT_BUILDER_TYPES.DROPDOWN_LIST;
-
-		if (compareWithJobPostValue) {
-			comparisonValuesInput.options = this.compareWithJobPostOptions;
-		}
 	}
 
 	getRelationOptions({ selectedMatchingFormula }: { selectedMatchingFormula: DynamicInput }): Option[] {
@@ -283,9 +259,10 @@ export class HiringProgramService {
 		const isDate = selectedMatchingFormula.type === INPUT_BUILDER_TYPES.DATE;
 		const isDropdownAndHasOrder =
 			selectedMatchingFormula.type === INPUT_BUILDER_TYPES.DROPDOWN_VALUES &&
-			[DROPDOWN_VALUES_INPUTS.EDUCATION_LEVELS, DROPDOWN_VALUES_INPUTS.EXPERIENCE_LEVELS].includes(
+			([DROPDOWN_VALUES_INPUTS.EDUCATION_LEVELS, DROPDOWN_VALUES_INPUTS.EXPERIENCE_LEVELS].includes(
 				(selectedMatchingFormula?.dropdown_values_key as DROPDOWN_VALUES_INPUTS) || '',
-			);
+			) ||
+				selectedMatchingFormula?.config?.with_order);
 
 		if (isNumber || isDropdownAndHasOrder || isDate) {
 			return ALL_OPTIONS_RELATIONS;

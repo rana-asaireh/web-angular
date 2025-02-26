@@ -26,7 +26,10 @@
         "is_internal_data_hub" : "Is Internal Data Hub",
         "is_relative" :"Is Relative",
         "compare_from_job_post" :"Compare from Job Post",
-        "add_candidate_formula" : "Add Candidate Matching Formula"
+        "add_candidate_formula" : "Add Candidate Matching Formula",
+        "job_post_dropdown": "JobPost Dropdown",
+        "salary_scale_level": "Salary Scale Level",
+        "comparison_order": "Comparison Order"
         },
     "sorting_criteria": {
         "sorting_criteria": "Sorting Criteria",
