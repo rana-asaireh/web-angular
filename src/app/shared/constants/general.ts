@@ -28,6 +28,8 @@ export const MAX_SALARY_RANGE_VALUE = 1000000;
 export const NOW = 'now';
 export const SWITCH_TO_DELEGATED_USER_DELAY = 1500;
 export const LONG_DEBOUNCE_TIME = 800;
+export const GOOGLE_MEET_ENABLED = 'enable';
+export const GOOGLE_MEET_DISABLED = 'disable';
 export const REQUEST_STATUS = {
 	PENDING: 'pending',
 	DONE: 'done',
