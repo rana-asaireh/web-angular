@@ -277,7 +277,7 @@ export class SubmitSurveyFormComponent implements OnInit, OnChanges {
 		if (this.isMarkingCriteriaInvalid(this.formGroup.value.survey_marking_criteria)) {
 			return;
 		}
-		const categories = this.generateSurveyPayload().categories;
+		const categories = this.generateSurveyPayload();
 		const modal = this.modalService.open(SurveyLayoutPreviewModalComponent, {
 			centered: true,
 			scrollable: true,
