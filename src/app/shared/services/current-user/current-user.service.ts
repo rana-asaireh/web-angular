@@ -542,6 +542,8 @@ export class CurrentUserService {
 			[ADMIN_ROLES.DASHBOARD_VIEW_JOB_SOURCING_CHANNELS]:
 				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_JOB_SOURCING_CHANNELS) ||
 				seeAllDashboardSectionsPermission,
+			[ADMIN_ROLES.DASHBOARD_VIEW_EXPORT_TO_EXCEL]:
+				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_EXPORT_TO_EXCEL) || seeAllDashboardSectionsPermission,
 		};
 	}
 

@@ -1,5 +1,5 @@
 <form class="d-flex" [formGroup]="formGroup">
-	<div class="d-flex flex-wrap row-gap-2 no-gutters mr-2">
+	<div class="d-flex flex-wrap flex-grow-1 row-gap-2 no-gutters mr-2">
 		<div *ngFor="let section of schemas" [ngClass]="section.classes || ''">
 			<hyr-form-input
 				*ngFor="let input of section.sectionInputs"
