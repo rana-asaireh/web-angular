@@ -239,17 +239,19 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 	}
 
 	getJobDetails(jobId: string): void {
-		this.talentAcquisitionService.getJobPostById(jobId).subscribe((data: JobPost) => {
-			this.jobDetails = data;
-			this.prepareJobDisplayData();
-			this.setupStagesList(data.stages_clone);
-			this.getApplicantsList(
-				this.jobId,
-				this.activeStage,
-				this.paginationService.pagination.page,
-				this.urlParams,
-			);
-		});
+		this.talentAcquisitionService
+			.getJobPostById({ id: jobId, agencyId: this.route.snapshot.queryParams?.agency })
+			.subscribe(data => {
+				this.jobDetails = data;
+				this.prepareJobDisplayData();
+				this.setupStagesList(data.stages_clone);
+				this.getApplicantsList(
+					this.jobId,
+					this.activeStage,
+					this.paginationService.pagination.page,
+					this.urlParams,
+				);
+			});
 	}
 
 	candidateMovedToNextStage(): void {
