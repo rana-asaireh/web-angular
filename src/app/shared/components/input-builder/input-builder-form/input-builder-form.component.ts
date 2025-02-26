@@ -947,7 +947,9 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			},
 			value,
 		});
-		formGroup.addControl('dropdownValues', this.inputsGenerator.generateFormControl(dropdownValueSchema));
+		if (this.inputTypes?.value === INPUT_BUILDER_TYPES.DROPDOWN_VALUES) {
+			formGroup.addControl('dropdownValues', this.inputsGenerator.generateFormControl(dropdownValueSchema));
+		}
 		return dropdownValueSchema;
 	}
 
