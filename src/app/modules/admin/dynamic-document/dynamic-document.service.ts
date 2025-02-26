@@ -29,11 +29,16 @@ import { SUMMARY_OF_QUALIFICATIONS_TABLE_HEADERS } from '@shared/constants/dynam
 import { TableService } from '@shared/services/table.service';
 import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
+import { Hospital } from '@shared/models/hospital.model';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class DynamicDocumentService {
+	websiteSettings!: WebsiteSettings;
+
 	constructor(
 		private http: HttpClient,
 		private listService: ListService,
@@ -43,7 +48,10 @@ export class DynamicDocumentService {
 		private themeService: ThemeService,
 		private tableService: TableService,
 		private getFieldTranslation: getFieldTranslationPipe,
-	) {}
+		private websiteSettingsService: WebsiteSettingsService,
+	) {
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+	}
 
 	getAll(params: any = {}): Observable<DynamicDocumentsList> {
 		return this.http.get(apiPaths.admin.dynamicDocuments.getAll, {
@@ -132,9 +140,15 @@ export class DynamicDocumentService {
 							marital_status,
 							visa_status,
 						} = jobseeker;
-
+						const { coordinator_name = '', coordinator_phone_number = '', translations } = hospital || {};
 						const { emergency_content_details = [], relative_working_in_ksu_details = [] } =
 							custom_fields || {};
+						const fullNameArFields = custom_fields?.full_name_in_ar?.[0] ?? custom_fields ?? {};
+						const {
+							_father_name_ar_text_input: fatherNameAr,
+							_first_name_ar_text_input: firstNameAr,
+							_last_name_ar_text_input: lastNameAr,
+						} = fullNameArFields;
 						const summaryOfQualificationTable = this.generateSummaryOfQualificationsTable({
 							// Because type in Applicant is used in too many places, so we create this type
 							educationInformation: (education_information as unknown) as PopulatedEducationInformationItem[],
@@ -255,7 +269,19 @@ export class DynamicDocumentService {
 							},
 							{
 								name: '${Hospital_Name}',
-								value: hospital ? (hospital as any)?.translations[lang]?.job_post : '',
+								value: translations?.[lang]?.job_post || '',
+							},
+							{
+								name: '${Hospital_Location}',
+								value: this.getHospitalLocation({ hospital }),
+							},
+							{
+								name: '${Coordinator_Name}',
+								value: coordinator_name,
+							},
+							{
+								name: '${Coordinator_Phone_Number}',
+								value: `<div style="display: inline; direction: ltr;">${coordinator_phone_number}</div>`,
 							},
 							{
 								name: '${Age}',
@@ -289,6 +315,18 @@ export class DynamicDocumentService {
 							{
 								name: '${Project_Location}',
 								value: this.getProjectLocations({ projectLocations, comma }),
+							},
+							{
+								name: '${First_Name_Ar}',
+								value: firstNameAr || '',
+							},
+							{
+								name: '${Last_Name_Ar}',
+								value: lastNameAr || '',
+							},
+							{
+								name: '${Father_Name_AR}',
+								value: fatherNameAr || '',
 							},
 						];
 
@@ -430,6 +468,17 @@ export class DynamicDocumentService {
 		});
 
 		this.replaceVariablesAndResolve(documentContent, data, variablesToReplace, subscribe, currentAnswer);
+	}
+
+	getHospitalLocation({ hospital }: { hospital: Hospital }): string {
+		const { address, show_on_map } = hospital || {};
+		if (!address || !show_on_map) {
+			return address || '';
+		}
+		const { google_api_key, google_api_link } = this.websiteSettings;
+		const hospitalLocationLink = `${google_api_link}?key=${google_api_key}&q=${address?.replace(/ /g, '+')}`;
+		const hospitalLocationInHTML = `<a target='blank' href=${hospitalLocationLink}>${address}</a>`;
+		return hospitalLocationInHTML;
 	}
 
 	private replaceVariablesAndResolve(

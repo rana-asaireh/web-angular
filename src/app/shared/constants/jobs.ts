@@ -146,3 +146,5 @@ export const JOB_VISABILITY = {
 	NO: 'no',
 	NEITHER: 'neither',
 };
+
+export const JOB_POST_CONTRACT_TYPE = 'Contract';

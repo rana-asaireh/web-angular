@@ -1,6 +1,5 @@
 import { Component, Input } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
-import { NUMBER_ROUND_2_DIGITS } from '@shared/constants/general';
 import { Applicant } from '@shared/models/applicant';
 import { Evaluation } from '@shared/models/evaluation.model';
 import { InterviewGETModel, Interviewer } from '@shared/models/interview.model';
@@ -21,7 +20,6 @@ export class EvaluationResultsModalComponent {
 	@Input() application!: Applicant;
 	calculatedAverageScore = 0;
 	scoreFullMark = 5;
-	NUMBER_ROUND_2_DIGITS = NUMBER_ROUND_2_DIGITS;
 	modalSchema: ModalWrapper = {
 		title: 'talent_acquisition.evaluation_details',
 		isSubmitButtonShown: false,

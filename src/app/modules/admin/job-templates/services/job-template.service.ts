@@ -75,6 +75,13 @@ export class JobTemplateService {
 				const rows: BulkJobTemplateObject[] = [];
 				wb.xlsx.load(buffer as any).then(workbook => {
 					const sheet = workbook.getWorksheet(BULK_UPLOAD_SHEET_NAME);
+					if (!sheet) {
+						this.toastService.showToastMessage({
+							message: this.translateService.instant('settings.job_templates.invalid_file'),
+							isWarning: true,
+						});
+						subject.next(false);
+					}
 					let header: Excel.Row;
 					sheet?.eachRow((row, index) => {
 						if (index > 1) {
@@ -86,12 +93,11 @@ export class JobTemplateService {
 					if (rows.length) {
 						this.validateBulkCvs(rows).subscribe(
 							() => {
-								this.toastService.show(
-									this.translateService.instant(
+								this.toastService.showToastMessage({
+									message: this.translateService.instant(
 										'agency.bulk_upload_completed_successfully_check_your_email_for_detailed_report',
 									),
-									{ classname: 'bg-success text-light' },
-								);
+								});
 							},
 							(error: any) => {
 								this.showErrorsListPopup(error);

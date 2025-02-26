@@ -25,7 +25,7 @@
 			>
 				<h6 class="mb-0 mr-2">{{ 'talent_acquisition.average_score' | translate }}:</h6>
 				<h6 class="mb-0 text-primary">
-					{{ calculatedAverageScore | number: NUMBER_ROUND_2_DIGITS }} / {{ scoreFullMark }}
+					<hyr-score [currentScore]="calculatedAverageScore" [maxScore]="scoreFullMark"> </hyr-score>
 				</h6>
 			</div>
 			<div *ngIf="canRequestRefillEvaluations && !isEvaluationFormHistory">

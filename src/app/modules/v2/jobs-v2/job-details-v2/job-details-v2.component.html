@@ -32,6 +32,21 @@
 					>
 						{{ jobDetails?.translations?.[currentUserLanguage]?.title || jobDetails?.basic_details?.title }}
 					</div>
+					<div *ngIf="isJobSeeker" class="mb-1">
+						<ng-container *ngIf="jobDetails?.basic_details?.org_structure as orgStructure">
+							<span
+								class="font-weight-bold fs-14 text-primary text-truncate-one-line text-capitalize"
+								[ngbTooltip]="orgStructure | getFieldTranslation"
+								placement="top"
+							>
+								{{ orgStructure | getFieldTranslation }}
+							</span>
+						</ng-container>
+
+						<span class="fs-14 text-color text-capitalize" *ngIf="orgStructureUnitsName">
+							{{ orgStructureUnitsName }}
+						</span>
+					</div>
 
 					<div
 						*ngIf="jobDetails?.extra_details?.job_city || jobDetails?.extra_details?.job_country?.job_post"
@@ -178,13 +193,8 @@
 		</ng-template>
 	</hyr-primary-card-wrapper>
 
-	<div
-		class="d-flex flex-column flex-md-row flex-wrap justify-content-between my-2 mx-n2 no-gutters"
-		[ngClass]="[
-			canShowDetails || isRecruiter ? 'row-cols-1 row-cols-md-2 row-cols-xl-4' : 'flex-grow-all-children'
-		]"
-	>
-		<div class="py-2 px-2 col" *ngIf="canShowDetails">
+	<div class="d-flex flex-wrap flex-grow-all-children mx-n2 my-2">
+		<div class="col-12 col-lg-3 p-2" *ngIf="canShowDetails">
 			<hyr-primary-card-wrapper [showHeader]="false" [withH100]="true">
 				<ng-template #itemTemplate>
 					<div class="d-flex h-100">
@@ -207,7 +217,7 @@
 				</ng-template>
 			</hyr-primary-card-wrapper>
 		</div>
-		<div class="py-2 px-2 col" *ngIf="canShowDetails || isRecruiter">
+		<div class="col-12 col-lg-3 p-2" *ngIf="canShowDetails || isRecruiter">
 			<hyr-primary-card-wrapper [showHeader]="false" [withH100]="true">
 				<ng-template #itemTemplate>
 					<div class="d-flex h-100">
@@ -234,7 +244,7 @@
 				</ng-template>
 			</hyr-primary-card-wrapper>
 		</div>
-		<div class="py-2 px-2 col" *ngIf="canShowDetails || isDatePublishedVisible">
+		<div class="col-12 col-lg-3 p-2" *ngIf="canShowDetails || isDatePublishedVisible">
 			<hyr-primary-card-wrapper [showHeader]="false" [withH100]="true">
 				<ng-template #itemTemplate>
 					<div class="d-flex h-100">
@@ -268,7 +278,7 @@
 				</ng-template>
 			</hyr-primary-card-wrapper>
 		</div>
-		<div class="py-2 px-2 col" *ngIf="canShowDetails">
+		<div class="col-12 col-lg-3 p-2" *ngIf="canShowDetails">
 			<hyr-primary-card-wrapper [showHeader]="false" [withH100]="true">
 				<ng-template #itemTemplate>
 					<div class="d-flex h-100">
@@ -293,7 +303,7 @@
 				</ng-template>
 			</hyr-primary-card-wrapper>
 		</div>
-		<div class="py-2 px-2 col" *ngIf="!canShowDetails && jobDetails?.hidden_fields?.expiry_date">
+		<div class="col-12 col-lg-3 p-2" *ngIf="!canShowDetails && jobDetails?.hidden_fields?.expiry_date">
 			<hyr-primary-card-wrapper [showHeader]="false" [withH100]="true">
 				<ng-template #itemTemplate>
 					<div class="d-flex h-100">
@@ -331,7 +341,7 @@
 				</ng-template>
 			</hyr-primary-card-wrapper>
 		</div>
-		<div class="py-2 px-2 col" *ngIf="!canShowDetails && jobDetails?.hidden_fields?.sector">
+		<div class="col-12 col-lg-3 p-2" *ngIf="!canShowDetails && jobDetails?.hidden_fields?.sector">
 			<hyr-primary-card-wrapper [showHeader]="false" [withH100]="true">
 				<ng-template #itemTemplate>
 					<div class="d-flex h-100">

@@ -1,22 +1,28 @@
 <hyr-modal-wrapper [modalSchema]="modalSchema" (closeButtonClicked)="closeModal.emit()">
 	<ng-template #itemTemplate>
-		<hyr-interview-slot-details
-			*ngFor="let interview of interviewSlotList; let last = last"
-			[interviewForm]="interviewForm"
-			[isLast]="last"
-			[activeInterview]="interview"
-		></hyr-interview-slot-details>
-		<hyr-no-results-found
-			[noResultsFound]="!interviewSlotList?.length"
-			wraperClasses="min-vh-50"
-		></hyr-no-results-found>
-		<hyr-pagination
-			*ngIf="interviewSlotList?.length && interviewSlots?.totalDocs"
-			(valueChange)="changePage($event)"
-			[page]="pagination.page"
-			[collectionSize]="pagination.collectionSize"
-			[pageSize]="pagination.pageSize"
-			class="d-flex align-items-end justify-content-end flex-fill"
-		></hyr-pagination>
+		<!-- TODO : to remove scrollable container , after scroll configuration added  -->
+		<hyr-scrollable-container-wrapper>
+			<ng-template #itemTemplate>
+				<div class="modal-scrollable-container ml-4">
+					<div class="mt-4" *ngFor="let interview of interviewSlotList; let last = last">
+						<hyr-interview-details [interview]="interview"></hyr-interview-details>
+						<div *ngIf="!last" class="border-bottom ml-n4 mb-4"></div>
+					</div>
+
+					<hyr-no-results-found
+						[noResultsFound]="!interviewSlotList?.length"
+						wraperClasses="min-vh-50"
+					></hyr-no-results-found>
+					<hyr-pagination
+						*ngIf="interviewSlotList?.length && interviewSlots?.totalDocs"
+						(valueChange)="changePage($event)"
+						[page]="pagination.page"
+						[collectionSize]="pagination.collectionSize"
+						[pageSize]="pagination.pageSize"
+						class="d-flex align-items-end justify-content-end flex-fill"
+					></hyr-pagination>
+				</div>
+			</ng-template>
+		</hyr-scrollable-container-wrapper>
 	</ng-template>
 </hyr-modal-wrapper>

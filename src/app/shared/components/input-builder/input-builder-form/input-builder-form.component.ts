@@ -308,6 +308,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 		config: {
 			labelClasses: 'font-weight-bold mx-1',
+			removeControllerOnDestroy: true,
 		},
 		validations: {
 			isFloat: true,

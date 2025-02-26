@@ -4,7 +4,7 @@
 	[applicantData]="applicantData"
 >
 	<ng-template #jobRenderActionsTemplate>
-		<ng-container *ngFor="let action of generatedActions; let last = last">
+		<ng-container *ngFor="let action of generatedActions">
 			<hyr-button
 				*ngIf="action.isAllowed"
 				[icon]="action.icon"
@@ -12,7 +12,7 @@
 				(clicked)="action.type !== 'custom' ? showModal(action) : action?.action()"
 				type="btn-outline-dark-primary"
 				[ngbTooltip]="action!.label ? (action.label | translate) : ('man_power_plan.actions' | translate)"
-				[placement]="last ? (language === LANGUAGE.AR ? 'top-start' : 'top-end') : 'top'"
+				[placement]="language === LANGUAGE.AR ? 'top-start' : 'top-end'"
 			>
 				>
 			</hyr-button>

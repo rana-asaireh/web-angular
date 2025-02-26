@@ -14,6 +14,7 @@ import { UploadCvSubmitComponent } from 'src/app/modules/agency/shared-jobs-list
 import { JobPostListService } from '../../../../job-post-list.service';
 import { UpdateNominationFormModalComponent } from '../../../../job-submit/job-post-nomination-form/nominated-candidate-item-wrapper/update-nomination-form-modal/update-nomination-form-modal.component';
 import { buttonType } from '@shared/models/button.model';
+import { CandidateData } from '@shared/models/agency.model';
 
 @Component({
 	selector: 'hyr-nominated-candidate-actions',
@@ -111,14 +112,15 @@ export class NominatedCandidateItemActionsComponent implements OnInit {
 		};
 		modalReference.componentInstance.emailDisabled = true;
 		modalReference.componentInstance.isAgency = false;
+		modalReference.componentInstance.closeModalOnSubmit = false;
 		modalReference.componentInstance.websiteSettings = this.websiteSettings;
-		modalReference.result.then(
-			formData => {
-				const candidateCvData = {
-					jobseeker: formData,
-					job_post: this.jobPostId,
-				};
-				this.talentAcquisitionService.uploadCandidateCV(candidateCvData).subscribe(() => {
+		modalReference.componentInstance.formSubmitted.subscribe(({ formData }: { formData: CandidateData }) => {
+			const candidateCvData = {
+				jobseeker: formData,
+				job_post: this.jobPostId,
+			};
+			this.talentAcquisitionService.uploadCandidateCV(candidateCvData).subscribe(
+				() => {
 					this.toastService.show(
 						this.translateService.instant('talent_acquisition.new_job_seeker_has_been_created'),
 						{
@@ -126,10 +128,13 @@ export class NominatedCandidateItemActionsComponent implements OnInit {
 						},
 					);
 					this.nominatedCandidateUpdated.emit();
-				});
-			},
-			() => {},
-		);
+					this.modalService.dismissAll();
+				},
+				() => {
+					modalReference.componentInstance.isLoading = false;
+				},
+			);
+		});
 	}
 
 	inviteNominatedCandidate(): void {

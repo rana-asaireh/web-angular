@@ -20,6 +20,14 @@
 					[formGroup]="formGroup"
 				></hyr-dynamic-input-painter>
 			</div>
+			<div class="mt-2" *ngIf="stage?.cc_stakeholders">
+				<hyr-cc-stakeholder
+					[formGroup]="formGroup"
+					[isDropdownWithFullWidth]="true"
+					[itemDetails]="stage"
+					[showMainHint]="false"
+				></hyr-cc-stakeholder>
+			</div>
 		</div>
 	</ng-template>
 </hyr-modal-wrapper>
