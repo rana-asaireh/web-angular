@@ -12,7 +12,7 @@ import { ModalComponent } from '@shared/components/modal/modal.component';
 import { TranslateService } from '@ngx-translate/core';
 import { AlertTemplatesService } from '../../service/alert-templates.service';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { ALERT_TYPE } from '@shared/constants/alert';
+import { ALERT_TYPE, DELAY_OPTIONS } from '@shared/constants/alert';
 import { DictionaryLanguage } from '@shared/models/dictionary.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
@@ -72,7 +72,7 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 
 	delayEnabledToggle: DynamicInput = {
 		key: 'delay_enabled_toggle',
-		label: 'settings.days.is_delay',
+		label: 'settings.days.is_delay_v1',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {
 			hideTopLabel: true,
@@ -84,15 +84,7 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 		key: 'delay',
 		label: 'settings.days.send_after',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-		options: [
-			{ _id: '1', option: 'settings.days.one_day' },
-			{ _id: '2', option: 'settings.days.two_days' },
-			{ _id: '3', option: 'settings.days.three_days' },
-			{ _id: '4', option: 'settings.days.four_days' },
-			{ _id: '5', option: 'settings.days.five_days' },
-			{ _id: '6', option: 'settings.days.six_days' },
-			{ _id: '7', option: 'settings.days.seven_days' },
-		],
+		options: DELAY_OPTIONS,
 		config: {
 			hideTopLabel: true,
 		},

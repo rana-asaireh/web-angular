@@ -1,5 +1,6 @@
 {
     "others": {
+        "hide" : "Hide",
         "on_behalf":"on Behalf of",
         "acting_on_behalf_of":"Acting on Behalf of",
         "row": "row",

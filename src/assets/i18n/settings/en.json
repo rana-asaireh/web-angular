@@ -1975,7 +1975,7 @@
         "update_msg": "Requisition was updated successfully!",
         "update_approvers": "Update Approvers"
     },
-    "days":{
+    "days": {
         "one_day":"1 day",
         "two_days":"2 days",
         "three_days":"3 days",
@@ -1983,8 +1983,16 @@
         "five_days":"5 days",
         "six_days":"6 days",
         "seven_days":"7 days",
+        "eight_days": "8 days",
+        "nine_days": "9 days",
+        "ten_days": "10 days",
+        "eleven_days": "11 days",
+        "twelve_days": "12 days",
+        "thirteen_days": "13 days",
+        "fourteen_days": "14 days",
+        "fifteen_days": "15 days",
         "send_after":"Send After",
-        "is_delay":"Is delay",
+        "is_delay_v1":"Is delay",
         "after": "After"
     },
     "restore_value_modal_text": "Are you sure you want to restore {{value}}?",

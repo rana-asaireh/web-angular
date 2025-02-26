@@ -31,7 +31,6 @@ import {
 	TextBoxComponent,
 } from './components/form-inputs';
 import { PhoneInputComponent } from './components/form-inputs/components/phone-input';
-import { HeaderComponent } from './components/header/header.component';
 import { MainNavMenuChildComponent } from './components/hyr-ui/components/main-nav-menu/main-nav-menu-child/main-nav-menu-child.component';
 import { LettersSelectorComponent } from './components/letters-selector/letters-selector.component';
 import { ListCardComponent } from './components/list-card/list-card.component';
@@ -202,7 +201,6 @@ const components = [
 	JobInterviewStageComponent,
 	InterviewDetailsComponent,
 	InterviewTypesWithIconComponent,
-	HeaderComponent,
 	LogoComponent,
 	ModalComponent,
 	AlertComponent,
@@ -222,7 +220,6 @@ const components = [
 	ArrowStepperComponent,
 	BoxCardComponent,
 	EditorComponent,
-	HeaderComponent,
 	AgePipe,
 	viewToolTipPipe,
 	PeriodPipe,

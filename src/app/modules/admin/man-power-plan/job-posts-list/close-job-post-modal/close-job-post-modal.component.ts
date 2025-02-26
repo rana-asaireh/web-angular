@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
@@ -11,6 +11,7 @@ import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 	styleUrls: ['./close-job-post-modal.component.scss'],
 })
 export class CloseJobPostModalComponent {
+	@Input() hiringManagers!: string[];
 	formGroup: FormGroup = new FormGroup({});
 	sendEmail: DynamicInput = {
 		key: 'send_email',
@@ -20,7 +21,6 @@ export class CloseJobPostModalComponent {
 		config: {
 			hideTopLabel: true,
 			isSwitch: true,
-			switchSize: 'sm',
 		},
 	};
 	preventMoveToUnsuccessfulStageCheckbox: DynamicInput = {
@@ -31,20 +31,32 @@ export class CloseJobPostModalComponent {
 		config: {
 			hideTopLabel: true,
 			isSwitch: true,
-			switchSize: 'sm',
+		},
+	};
+	notifyHiringManagers: DynamicInput = {
+		key: 'notify_hiring_managers',
+		label: 'man_power_plan.notify_hiring_managers',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
 		},
 	};
 	modalSchema: ModalWrapper = {
 		title: 'man_power_plan.close_job_post_confirmation',
 		submitLabel: 'others.ok',
+		scrollable: false,
 	};
 
 	constructor(public modal: NgbActiveModal) {}
 
 	closeJobPost(): void {
+		const { send_email, move_to_unsuccessful_stage, notify_hiring_managers } = this.formGroup.value;
 		this.modal.close({
-			sendEmail: this.formGroup.value.send_email || false,
-			moveToUnsuccessfulStage: !!!this.formGroup.value.move_to_unsuccessful_stage,
+			send_email: !!send_email,
+			move_to_unsuccessful_stage: !move_to_unsuccessful_stage,
+			notify_hiring_managers: !!notify_hiring_managers,
 		});
 	}
 
