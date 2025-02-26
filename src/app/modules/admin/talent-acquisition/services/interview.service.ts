@@ -334,7 +334,11 @@ export class InterviewService {
 		websiteSettings: WebsiteSettings;
 		meetingLinkType: string;
 	}): boolean {
-		return websiteSettings?.google_meet_settings?.enabled && meetingLinkType === MEETING_LINK_TYPES.GOOGLE_MEET;
+		return (
+			websiteSettings?.google_meet_settings?.enabled &&
+			meetingLinkType !== null &&
+			meetingLinkType === MEETING_LINK_TYPES.GOOGLE_MEET
+		);
 	}
 
 	meetingTypeUpdated({
