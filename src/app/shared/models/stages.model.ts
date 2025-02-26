@@ -103,7 +103,7 @@ export interface CheckListItem {
 	name: string;
 	actions: ChecklistAction[];
 	incharge_levels: InchargeLevels[];
-	project_locations: string[];
+	project_locations: DropdownListItem[];
 	exclude_project_locations: boolean;
 	candidate_nationalities: string[];
 	exclude_candidate_nationalities: boolean;
