@@ -44,3 +44,5 @@ export interface Schema extends RegistrationFormSection {
 	apiCallKey: string;
 	editModalButtonType: 'section' | 'perCard';
 }
+
+export type RegistrationFormExtendedFields = { [key: string]: DynamicInput[] };
