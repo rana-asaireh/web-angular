@@ -5,6 +5,7 @@ import { SocialMediaSettings } from './social-media-settings';
 import { OnlineMeetingOption } from './online-meeting-option';
 import { UserEmail } from './system-users.model';
 import { TranslationDropdownValue } from './translations.model';
+import { ENABLE_SHARE_WTIH_CLIENT_KEY } from '@shared/constants/website-settings';
 
 export interface WebsiteSettings {
 	_id: string;
@@ -113,6 +114,7 @@ export interface WebsiteSettings {
 	hiring_manager_suggesting_job: boolean;
 	enable_salary_percentage_calculation: boolean;
 	enable_onsite_offer_invitation: boolean;
+	prevent_adding_job_without_recruiter: boolean;
 	enable_multi_factor_authentication_through_email: boolean;
 	multi_factor_authentication_excluded_users: { user: { _id: string; email: String } }[];
 	enable_expired_system: boolean;
@@ -145,6 +147,7 @@ export interface WebsiteSettings {
 	separate_users_login_enabled: boolean;
 	form_builder_email_trigger: boolean;
 	picture_size: string;
+	on_hold_email_enabled: boolean;
 	maximum_cv_upload_size: string;
 	hide_jobs_status_from_candidate_side: boolean;
 	hide_job_request_action: boolean;
@@ -158,7 +161,15 @@ export interface WebsiteSettings {
 	enable_internal_job_publish_notification: boolean;
 	job_post_visibility: string;
 	delegation_feature: boolean;
+	approver_cycle_for_offer_requisition: boolean;
 	restrict_job_post_visibility_by_registration_form: boolean;
+	disable_skills_validation: boolean;
+	job_vacancy_approver_cycle_enabled: boolean;
+	automatic_parsing_cv_enabled: boolean;
+	[ENABLE_SHARE_WTIH_CLIENT_KEY]: boolean;
+	enable_offer_expiration_date: boolean;
+	google_api_key: string;
+	google_api_link: string;
 }
 
 export type WebsiteSettingsTranslationsFields = {
@@ -176,6 +187,8 @@ export interface WebsiteSettingsDefaultValues {
 	job_post_city?: DropdownListItem;
 	job_post_visa_status?: DropdownListItem;
 	interview_time_zone?: DropdownListItem;
+	job_post_minimum_education?: DropdownListItem;
+	job_post_job_type?: DropdownListItem;
 }
 
 export interface LogoTheme {

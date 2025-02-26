@@ -6,8 +6,10 @@ import {
 	DROPDOWN_VALUES_SECTION_TYPES,
 	GRADES,
 	PDF_EXTENSIONS,
+	INPUT_DEPENDENCY_CONDITIONS,
+	INPUT_DEPENDENCY_ACTIONS,
 } from '@shared/constants/inputs';
-import { Schema } from '@shared/models/registration-form.model';
+import { RegistrationFormExtendedFields, Schema } from '@shared/models/registration-form.model';
 import { generateDateObject } from '@shared/utilities/dates';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
@@ -15,6 +17,7 @@ import { ALPHA_NUM_DASH_REGEX, ALPHA_NUM_REGEX, NAME_REGEX } from '@shared/const
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { Profile } from '@shared/models/profile.model';
 import { USER_TYPES } from '@shared/constants/users';
+import { PipeUtilsSchema, ProfileSchemaBuilderCustomViewFields } from '@shared/models/profile-schema-builder.model';
 @Injectable({
 	providedIn: 'root',
 })
@@ -25,17 +28,48 @@ export class ProfileSchemaService {
 	) {}
 
 	schema: Schema[] = [];
+	generateCustomViewInputsFromExtendedFieldsForSection({
+		extendedFields,
+		pipeUtils,
+	}: {
+		extendedFields?: DynamicInput[];
+		pipeUtils?: PipeUtilsSchema;
+	}): ProfileSchemaBuilderCustomViewFields[] {
+		const customViewItems = extendedFields?.map(({ label, key, type }) => {
+			return {
+				title: label,
+				fields: [key],
+				formatterKey: pipeUtils?.[type] ? `${type}` : 'text',
+				type,
+			};
+		});
+		return customViewItems || [];
+	}
 
 	getProfileSchema(
-		data: { isHiringProcessProfile: boolean; profileData?: Profile } = { isHiringProcessProfile: false },
+		{
+			isHiringProcessProfile,
+			profileData,
+			extendedFields,
+			pipeUtils,
+		}: {
+			isHiringProcessProfile: boolean;
+			profileData?: Profile;
+			extendedFields?: RegistrationFormExtendedFields;
+			pipeUtils?: PipeUtilsSchema;
+		} = {
+			isHiringProcessProfile: false,
+		},
 	): Schema[] {
+		const workExperienceEndDateInputGeneratedId = 'end_date';
+		const educationInformationEndDateInputGeneratedId = 'education_end_date';
 		const { default_currency_obj, enable_automatic_years_of_experience_calculation } =
 			this.websiteSettingsService.getWebsiteSettings() || {};
+		const { expected_monthly_salary_to_sys_currency, preferred_currency } = profileData || {};
 		const canSeeConvertedCurrency =
 			this.currentUserService.getUserType() !== USER_TYPES.JOB_SEEKER &&
-			data.profileData?.expected_monthly_salary_to_sys_currency &&
-			data.profileData?.preferred_currency &&
-			data.profileData?.preferred_currency.abbreviation !== default_currency_obj?.abbreviation;
+			expected_monthly_salary_to_sys_currency &&
+			preferred_currency?.abbreviation !== default_currency_obj?.abbreviation;
 		const summaryFields: DynamicInput[] = [
 			{
 				key: 'summary',
@@ -53,7 +87,7 @@ export class ProfileSchemaService {
 				},
 			},
 		];
-		if (data.isHiringProcessProfile) {
+		if (isHiringProcessProfile) {
 			summaryFields.push({
 				key: 'profile_video',
 				label: '',
@@ -97,7 +131,7 @@ export class ProfileSchemaService {
 					{
 						key: 'years_of_experience',
 						value: '',
-						label: 'job_seeker.year_of_experience',
+						label: 'job_seeker.years_of_experience_v1',
 						type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 						validations: {
 							exists: true,
@@ -193,7 +227,7 @@ export class ProfileSchemaService {
 						value: '',
 						type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 						label: 'job_seeker.expected_monthly_salary',
-						currency: data.profileData?.preferred_currency?.abbreviation,
+						currency: profileData?.preferred_currency?.abbreviation,
 
 						seconderyInputs: canSeeConvertedCurrency
 							? [
@@ -573,6 +607,7 @@ export class ProfileSchemaService {
 								},
 							},
 							{
+								_id: workExperienceEndDateInputGeneratedId,
 								key: 'end_date',
 								label: 'job_seeker.end_date',
 								type: INPUT_BUILDER_TYPES.DATE,
@@ -601,6 +636,16 @@ export class ProfileSchemaService {
 									{ _id: 'false', option: 'false', label: 'fields_list.false' },
 								],
 								formatterKey: 'booleanType',
+								dependency: [
+									{
+										condition: INPUT_DEPENDENCY_CONDITIONS.VALUE_EQUAL,
+										affected_field: workExperienceEndDateInputGeneratedId,
+										affected_field_value: null,
+										affecting_field_value: ['true'],
+										other_field_to_be_equaled: null,
+										action: INPUT_DEPENDENCY_ACTIONS.HIDE,
+									},
+								],
 							},
 							{
 								key: 'default',
@@ -726,6 +771,10 @@ export class ProfileSchemaService {
 							formatterKey: 'rolesAndResponsibilities',
 							isList: true,
 						},
+						...this.generateCustomViewInputsFromExtendedFieldsForSection({
+							extendedFields: extendedFields?.work_experiences,
+							pipeUtils,
+						}),
 					],
 				},
 				apiCallKey: 'workExperiences',
@@ -835,6 +884,7 @@ export class ProfileSchemaService {
 								},
 							},
 							{
+								_id: educationInformationEndDateInputGeneratedId,
 								key: 'end_date',
 								label: 'job_seeker.end_date_education',
 								type: INPUT_BUILDER_TYPES.DATE,
@@ -859,6 +909,16 @@ export class ProfileSchemaService {
 								options: [
 									{ _id: 'true', option: 'true', label: 'fields_list.true' },
 									{ _id: 'false', option: 'false', label: 'fields_list.false' },
+								],
+								dependency: [
+									{
+										condition: INPUT_DEPENDENCY_CONDITIONS.VALUE_EQUAL,
+										affected_field: educationInformationEndDateInputGeneratedId,
+										affected_field_value: null,
+										affecting_field_value: ['true'],
+										other_field_to_be_equaled: null,
+										action: INPUT_DEPENDENCY_ACTIONS.HIDE,
+									},
 								],
 							},
 						],
@@ -898,6 +958,10 @@ export class ProfileSchemaService {
 							withSpacing: 'mr-1',
 							formatterKey: 'text',
 						},
+						...this.generateCustomViewInputsFromExtendedFieldsForSection({
+							extendedFields: extendedFields?.education_information,
+							pipeUtils,
+						}),
 					],
 				},
 				apiCallKey: 'education',
@@ -940,9 +1004,6 @@ export class ProfileSchemaService {
 								label: 'job_seeker.end_date_certificate',
 								value: '',
 								type: INPUT_BUILDER_TYPES.DATE,
-								validations: {
-									exists: true,
-								},
 							},
 							{
 								key: 'document',
@@ -976,6 +1037,10 @@ export class ProfileSchemaService {
 							withSpacing: 'mx-1',
 							formatterKey: 'date',
 						},
+						...this.generateCustomViewInputsFromExtendedFieldsForSection({
+							extendedFields: extendedFields?.certificates,
+							pipeUtils,
+						}),
 					],
 					actionButton: {
 						icon: 'ri-eye-line',

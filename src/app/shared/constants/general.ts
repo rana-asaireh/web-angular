@@ -24,10 +24,10 @@ export const BULK_FEEDBACK_UPLOAD_SHEET_NAME = 'Bulk Feedback Upload';
 export const CUSTOM_EMAIL_KEY = 'custom_email';
 export const MIN_DATE = -8640000000000000;
 export const MAX_DATE = 8640000000000000;
+export const MAX_SALARY_RANGE_VALUE = 1000000;
 export const NOW = 'now';
 export const SWITCH_TO_DELEGATED_USER_DELAY = 1500;
 export const LONG_DEBOUNCE_TIME = 800;
-
 export const REQUEST_STATUS = {
 	PENDING: 'pending',
 	DONE: 'done',
@@ -44,9 +44,9 @@ export const DAYS_OF_WEEK = [
 ];
 export const SALARY_BENEFITS_TYPES = {
 	FREE_TEXT: 'free_text',
-	PERCENTAGE: 'percentage',
 	AMOUNT: 'amount',
 	COMBINED: 'combined',
+	PERCENTAGE: 'percentage',
 };
 
 export const SALARY_BENEFITS_VALUES = {
@@ -182,6 +182,7 @@ export const SHARED_ITEM_STATUS = {
 	PENDING: 2,
 	WAITING: 3,
 	SKIPPED: 5,
+	EXPIRED: 6,
 };
 
 export const STATUS = {
@@ -337,4 +338,17 @@ export enum APPROVAL_STATUS {
 	REJECTED = -1,
 	APPROVED = 1,
 	PENDING = 2,
+	EXPIRED = 6,
+}
+
+export enum QUEUE_JOB_STATUS {
+	WAITING = 'waiting',
+	ACTIVE = 'active',
+	COMPLETED = 'completed',
+	FAILED = 'failed',
+	CANCELLED = 'cancelled',
+}
+
+export enum QUEUE_JOB_ACTION_TYPE {
+	CV_POPULATING = 'cv_populating',
 }

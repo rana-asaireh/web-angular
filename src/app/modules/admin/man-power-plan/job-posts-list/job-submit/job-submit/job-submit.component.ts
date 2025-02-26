@@ -13,8 +13,10 @@ import { TranslateService } from '@ngx-translate/core';
 import { combineLatest, Observable } from 'rxjs';
 import {
 	FieldsTranslations,
+	FinalApprovers,
 	HiringManager,
 	JobPost,
+	JobPostFormModel,
 	JobPostGETModel,
 	UnitApprover,
 } from '@shared/models/job-post.model';
@@ -33,6 +35,7 @@ import {
 	REDIRECT_AFTER_TIME,
 	TOAST_DEFAULT_DELAY,
 } from '@shared/constants/general';
+import { MAX_INPUT_CHARACTERS_LIMIT } from '@shared/constants/inputs';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { JOB_POST_ITEM_ACTIONS } from '@shared/constants/jobs';
 import { ModalComponent } from '@shared/components/modal/modal.component';
@@ -51,6 +54,7 @@ import { removeAlpha } from '@shared/utilities/url';
 import { TechnicalSettingsService } from '../../../../../technical-settings/services/technical-settings.service';
 import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
 import { ExtraField, ExtraFieldsList } from '@shared/models/extra-field.model';
+import { UpdateRequisitionApproversModalComponent } from '@v2/requisition-settings-v2/components/update-requisition-approvers-modal/update-requisition-approvers-modal.component';
 
 @Component({
 	selector: 'hyr-job-submit',
@@ -103,6 +107,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 	visibilityFormStatus: { [key: string]: boolean } = {};
 	haveOtherThanBasicKeys = false;
 	languagesKnownData: LanguageWithLevel[] | undefined;
+	redirectRequestPagePath = 'budget-vacancies';
 
 	constructor(
 		public activeModal: NgbActiveModal,
@@ -172,6 +177,13 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 					}
 				},
 			);
+		}
+		this.setRedirectRequestPagePath(websiteSettings);
+	}
+
+	setRedirectRequestPagePath(websiteSettings: WebsiteSettings): void {
+		if (websiteSettings.job_vacancy_approver_cycle_enabled) {
+			this.redirectRequestPagePath = 'budget-vacancy-approval';
 		}
 	}
 
@@ -337,16 +349,56 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 				});
 			}
 
-			this.loading = true;
+			const isCreate = this.isCurrentProcessCreateJob();
+
 			if (
-				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_INVIEWS_JOBS) &&
-				this.websiteSettings?.inviews_settings?.enabled &&
-				formData?.stages
+				this.websiteSettings?.job_vacancy_approver_cycle_enabled &&
+				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE_VACANCY_APPROVERS) &&
+				isCreate
 			) {
-				this.createInviewsJobs(formData, levelsApprovers, hiringManagers);
+				this.updateVacancyApprovers({ formData, levelsApprovers, hiringManagers });
 			} else {
-				this.hitJobPostApi(formData, levelsApprovers, hiringManagers);
+				this.checkInviewsIntegration(formData, levelsApprovers, hiringManagers);
 			}
+		}
+	}
+
+	updateVacancyApprovers({
+		formData,
+		levelsApprovers,
+		hiringManagers,
+	}: {
+		formData: JobPostFormModel;
+		levelsApprovers: UnitApprover[];
+		hiringManagers: UnitApprover[];
+	}): void {
+		const orgStructureUnits = Object.values(formData.orgStructureLevels || {}).filter(value => value);
+		this.jobPostListService.getVacancyApprovers({ orgStructureUnits }).subscribe(approvers => {
+			const modal = this.modalService.open(UpdateRequisitionApproversModalComponent);
+			modal.componentInstance.approvers = approvers;
+			modal.result
+				.then((newApprovers: FinalApprovers[]) => {
+					formData.job_vacancy_approvers = newApprovers;
+					this.checkInviewsIntegration(formData, levelsApprovers, hiringManagers);
+				})
+				.catch(() => {});
+		});
+	}
+
+	checkInviewsIntegration(
+		formData: JobPostFormModel,
+		levelsApprovers: UnitApprover[],
+		hiringManagers: UnitApprover[],
+	): void {
+		this.loading = true;
+		if (
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_INVIEWS_JOBS) &&
+			this.websiteSettings?.inviews_settings?.enabled &&
+			formData?.stages
+		) {
+			this.createInviewsJobs(formData, levelsApprovers, hiringManagers);
+		} else {
+			this.hitJobPostApi(formData, levelsApprovers, hiringManagers);
 		}
 	}
 
@@ -522,6 +574,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 			false,
 			this.websiteSettings?.inviews_settings?.enabled,
 			this.selectedInviewsData,
+			this.visibilityFormStatus,
 		) as JobPost;
 		const copyJobObject = this.activatedRoute?.snapshot?.queryParams || {};
 		data = {
@@ -609,6 +662,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 			!!!this.isFullDetails,
 			this.websiteSettings?.inviews_settings?.enabled,
 			this.selectedInviewsData,
+			this.visibilityFormStatus,
 		) as JobPost;
 
 		if (this.jobPost?.publishing_date && this.websiteSettings?.inviews_settings?.enabled) {
@@ -663,7 +717,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 						});
 
 						setTimeout(() => {
-							this.router.navigate(['admin/man-power-plan/budget-vacancies'], {
+							this.router.navigate([`admin/man-power-plan/${this.redirectRequestPagePath}`], {
 								queryParams: {
 									...this.activatedRoute.snapshot.queryParams,
 									page: '1',
@@ -707,7 +761,9 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 							},
 						});
 					} else {
-						const redirectTo = this.jobPost?.requisition_date ? 'jobs-requisitions' : 'budget-vacancies';
+						const redirectTo = this.jobPost?.requisition_date
+							? 'jobs-requisitions'
+							: this.redirectRequestPagePath;
 						this.router.navigate([`admin/man-power-plan/${redirectTo}`], {
 							queryParams: {
 								...this.activatedRoute.snapshot.queryParams,
@@ -835,9 +891,11 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 
 	changeLanguage(language: string): void {
 		if (language !== this.defaultLanguage) {
-			this.form.get('title')?.setValidators(Validators.maxLength(256));
+			this.form.get('title')?.setValidators(Validators.maxLength(MAX_INPUT_CHARACTERS_LIMIT));
 		} else {
-			this.form.get('title')?.setValidators([Validators.required, Validators.maxLength(256)]);
+			this.form
+				.get('title')
+				?.setValidators([Validators.required, Validators.maxLength(MAX_INPUT_CHARACTERS_LIMIT)]);
 		}
 		this.form.get('title')?.updateValueAndValidity();
 		this.generateTranslations();
@@ -933,6 +991,17 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 		};
 		this.haveOtherThanBasicKeys = Object.keys(this.visibilityFormStatus).some(
 			key => !basicKeys[key] && this.visibilityFormStatus[key],
+		);
+	}
+
+	/**
+	 *	Checks if the current process is to create a job
+	 *  That includes Creating a job (not suggested), Converting suggested job, Copying job
+	 */
+	isCurrentProcessCreateJob(): boolean {
+		return (
+			(this.id && (this.suggestedJob === JOB_SUGGESTION_ACTION.CONVERT_SUGGESTED_JOB || this.isCopy)) ||
+			(!this.id && this.suggestedJob === JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION)
 		);
 	}
 

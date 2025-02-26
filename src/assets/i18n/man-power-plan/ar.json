@@ -1,5 +1,7 @@
 {
     "man_power_plan": {
+        "generating_report" : "جاري إنشاء التقرير، وسيتم إرساله إلى بريدك الإلكتروني.",
+        "select_client" : "اختيار العميل",
         "shared_with": "تمت المشاركة مع",
         "move_to_unsuccessful_stage" :"أغلق الوظيفة بدون تغيير في حالة المرشحين",
         "you_have_no_permissions":"ليس لديك حق الوصول إلى هذه الصفحة",
@@ -129,6 +131,7 @@
         "date_closed_v1": "تاريخ الإغلاق",
         "approver": "الموافق",
         "current_requisition_status": "حالة الطلب الحالية",
+        "no_approvers_for_this_job": "لا يوجد معتمدون لهذه الوظيفة",
         "no_of_vacancies_closed": "عدد الوظائف الشاغرة المغلقة",
         "no_of_vacancies_remaining": "عدد الوظائف الشاغرة المفتوحة",
         "reason_for_rejection": "سبب الرفض؟",
@@ -231,7 +234,7 @@
         "add_nominee_optional": "إضافة مرشح (اختياري)",
         "first_name": "الاسم الاول",
         "last_name": "اسم العائلة",
-        "email": "بريد إلكتروني",
+        "email": "البريد الإلكتروني",
         "phone_number_v1": "رقم الهاتف المحمول",
         "upload_cv": "تحميل السيرة الذاتية",
         "view_cv": "مشاهدة ملف السيرة الذاتية",
@@ -342,6 +345,14 @@
         "pin_v1":"تثبيت",
         "unpin_v1":"إلغاء التثبيت",
         "job_pinned_successfully": "تم تثبيت الوظيفة بنجاح",
-        "job_unpinned_successfully": "تم إلغاء تثبيت الوظيفة بنجاح"
+        "job_unpinned_successfully": "تم إلغاء تثبيت الوظيفة بنجاح",
+        "publish_date_visibility": "عرض تاريخ النشر",
+        "offer_requisition_approvers": "المعتمد (العرض)",
+        "approve_vacancy": "الموافقة على الشاغر",
+        "reject_vacancy": "رفض الشاغر",
+        "approve_vacancy_confirmation": "هل أنت متأكد أنك تريد الموافقة على هذا الشاغر؟",
+        "reject_vacancy_confirmation": "هل أنت متأكد أنك تريد رفض هذا الشاغر؟",
+        "vacancy_approved_successfully": "تمت الموافقة على الشاغر بنجاح!",
+        "vacancy_rejected_successfully": "تم رفض الشاغر بنجاح!"
     }
 }

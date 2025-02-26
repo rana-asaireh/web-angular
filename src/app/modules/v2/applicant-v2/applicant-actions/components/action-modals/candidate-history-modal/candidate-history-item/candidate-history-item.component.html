@@ -9,9 +9,9 @@
 			>
 		</div>
 		<span class="text-color my-1">
-			{{ historyItem.job_post?.extra_details?.job_city | joinArray }}
-			<span *ngIf="historyItem.job_post?.extra_details?.job_country?.job_post">
-				, {{ historyItem.job_post?.extra_details?.job_country?.job_post }}
+			{{ historyItem.job_post?.extra_details?.job_city | joinArray
+			}}<span *ngIf="historyItem.job_post?.extra_details?.job_country?.job_post"
+				>{{ 'others.comma_v4' | translate }}{{ historyItem.job_post?.extra_details?.job_country?.job_post }}
 			</span>
 		</span>
 		<span class="text-color"

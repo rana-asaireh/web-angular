@@ -11,6 +11,7 @@ import { CAUSED_BY } from '@shared/constants/stages';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { Stage } from '@shared/models/stages.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { StakeholdersService } from '@modules/v2/cc-stakeholder/components/cc-stakeholder/stakeholders.service';
 
 @Component({
 	selector: 'hyr-move-to-unsuccessful-modal',
@@ -18,7 +19,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 	styleUrls: ['./move-to-unsuccessful-modal.component.scss'],
 })
 export class MoveToUnsuccessfulModalComponent implements OnInit {
-	@Input() stage?: Stage;
+	@Input() stage: Stage | null = null;
 	@Input() notifyCandidateWebsiteSettings!: boolean;
 	ALL_OPTIONS_ID = ALL_OPTIONS_ID;
 	alertTemplate?: AlertTemplate;
@@ -88,6 +89,7 @@ export class MoveToUnsuccessfulModalComponent implements OnInit {
 		private ref: ChangeDetectorRef,
 		private alertTemplatesService: AlertTemplatesService,
 		private currentUserService: CurrentUserService,
+		private stakeholderService: StakeholdersService,
 	) {}
 
 	ngOnInit(): void {
@@ -130,7 +132,7 @@ export class MoveToUnsuccessfulModalComponent implements OnInit {
 	confirmClicked(): void {
 		this.formGroup.markAllAsTouched();
 		if (this.formGroup.valid) {
-			this.modal.close(this.formGroup.value);
+			this.modal.close(this.stakeholderService.prepareDataForSubmission({ formValue: this.formGroup.value }));
 		}
 	}
 

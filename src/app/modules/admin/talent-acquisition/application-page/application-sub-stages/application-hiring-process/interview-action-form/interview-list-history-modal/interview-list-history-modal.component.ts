@@ -9,6 +9,7 @@ import { EvaluationApproversModalComponent } from '../evaluation-approvers/evalu
 import { EvaluationResultsModalComponent } from '../evaluation-results/evaluation-results-modal/evaluation-results-modal.component';
 import { Stage } from '@shared/models/stages.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 
 @Component({
 	selector: 'hyr-interview-list-history-modal',
@@ -30,6 +31,7 @@ export class InterviewListHistoryModalComponent implements OnInit {
 		public modalService: NgbModal,
 		public modal: NgbActiveModal,
 		private currentUserService: CurrentUserService,
+		private getFieldTranslation: getFieldTranslationPipe,
 	) {}
 
 	ngOnInit(): void {
@@ -40,6 +42,8 @@ export class InterviewListHistoryModalComponent implements OnInit {
 	}
 
 	viewEvaluationForms(interview: InterviewGETModel): void {
+		const { job_post_number, basic_details, extra_details } = this.application?.job_post || {};
+		const salary_scale_units = extra_details?.salary_scale_units || [];
 		const modal = this.modalService.open(EvaluationResultsModalComponent, {
 			centered: true,
 			size: 'xl',
@@ -53,6 +57,9 @@ export class InterviewListHistoryModalComponent implements OnInit {
 		modal.componentInstance.application = this.application;
 		modal.componentInstance.interview = interview;
 		modal.componentInstance.isEvaluationFormHistory = !this.canViewEvaluationFormHistory;
+		modal.componentInstance.position_id = job_post_number || '';
+		modal.componentInstance.position_title = basic_details?.title || '';
+		modal.componentInstance.level = this.getFieldTranslation.transform(salary_scale_units?.[0] || '');
 		modal.result.then(
 			() => {},
 			() => {},

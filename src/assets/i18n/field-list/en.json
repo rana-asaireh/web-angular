@@ -12,6 +12,7 @@
         "full_name_in_ar" :"Arabic Full Name",
         "first_name_ar" :"Arabic First Name",
         "last_name_ar" :"Arabic Last Name",
+        "father_name_ar" :"Arabic Father Name",
         "show_deleted": "Show deleted",
         "hide_deleted": "Hide deleted",
         "agency_applications" : "Applications",
@@ -346,6 +347,9 @@
         "Expected monthly salary (USD)":"Expected monthly salary (USD)",
         "cover_picture":"Cover Picture",
         "offer_benefits_exported": "Exported offer Benefits",
-        "country_of_issue": "Country Of Issue"
+        "country_of_issue": "Country Of Issue",
+        "action_type": "Action Type",
+        "module": "Module",
+        "budget_vacancy_approval": "Budget Vacancy Approval"
     }
 }

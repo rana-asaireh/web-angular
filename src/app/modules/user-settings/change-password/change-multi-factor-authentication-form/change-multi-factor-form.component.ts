@@ -7,9 +7,10 @@ import {
 } from '@shared/components/multi-factor-authentication-modal/multi-factor-authentication-modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { USER_TYPES } from '@shared/constants/users';
-import { UserData } from '@shared/models/user.model';
+import { User } from '@shared/models/user.model';
 import { AuthService } from 'src/app/modules/auth/auth.service';
 import { RecaptchaService } from 'src/app/modules/auth/recaptcha.service';
+import { UsersService } from 'src/app/modules/admin/users/services/users.service';
 
 @Component({
 	selector: 'hyr-change-multi-factor-form',
@@ -18,32 +19,45 @@ import { RecaptchaService } from 'src/app/modules/auth/recaptcha.service';
 })
 export class ChangeMultiFactorFormComponent implements OnInit, OnDestroy {
 	webSiteSettingsMultiFactorIsEnabled = false;
-	userData!: UserData;
+	user!: User;
 	userType = USER_TYPES;
 	isLoading = false;
 	constructor(
-		public currentUserService: CurrentUserService,
+		private currentUserService: CurrentUserService,
 		public websiteSettingsService: WebsiteSettingsService,
 		private modalService: NgbModal,
 		private authService: AuthService,
 		private recaptchaService: RecaptchaService,
+		private usersService: UsersService,
 	) {}
 
 	ngOnInit(): void {
 		this.webSiteSettingsMultiFactorIsEnabled = this.websiteSettingsService.getWebsiteSettings().multi_factor_authentication;
-		this.userData = this.currentUserService.getUserData();
+		this.loadUserInfo();
 		this.recaptchaService.loadScript();
+	}
+
+	loadUserInfo(): void {
+		this.usersService.getMyProfile().subscribe(user => {
+			this.user = user;
+			this.currentUserService.setMultiFactorAuthentication(this.user.multi_factor_authentication_enabled);
+		});
 	}
 
 	enableMultiFactorAuthentication(): void {
 		this.isLoading = true;
-		this.authService.enableMultiFactorAuthentication({ user: this.userData.user }).subscribe(data => {
-			this.openMultiFactorAuthenticationModal(data, actions.verifyMultiFactorAuthentication);
-		});
+		this.authService.enableMultiFactorAuthentication({ user: this.user }).subscribe(
+			data => {
+				this.openMultiFactorAuthenticationModal(data, actions.verifyMultiFactorAuthentication);
+			},
+			() => {
+				this.isLoading = false;
+			},
+		);
 	}
 
 	disableMultiFactorAuthentication(): void {
-		this.openMultiFactorAuthenticationModal(this.userData, actions.disableMultiFactorAuthentication);
+		this.openMultiFactorAuthenticationModal({ user: this.user }, actions.disableMultiFactorAuthentication);
 	}
 
 	openMultiFactorAuthenticationModal(data: any, action: actions): void {
@@ -53,11 +67,7 @@ export class ChangeMultiFactorFormComponent implements OnInit, OnDestroy {
 		model.componentInstance.action = action;
 		model.result.then((result: any) => {
 			if (result) {
-				if (result.action === 'enabled') {
-					this.currentUserService.setMultiFactorAuthentication(true);
-				} else if (result.action === 'disabled') {
-					this.currentUserService.setMultiFactorAuthentication(false);
-				}
+				this.loadUserInfo();
 			}
 		});
 		this.isLoading = false;

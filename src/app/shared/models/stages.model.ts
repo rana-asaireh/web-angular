@@ -6,6 +6,7 @@ import { AlertTemplate } from './templates';
 import { SalaryScaleUnit } from './salary-scale-units.model';
 import { DropdownListItem } from './dropdown-list-item.model';
 import { Admin } from './admin.model';
+import { ChecklistAction } from './checklist.mode';
 
 export interface Stage {
 	total_job_applications?: number;
@@ -30,7 +31,7 @@ export interface Stage {
 	initial_signature?: boolean;
 	order: number;
 	count: number;
-	cc_stakeholders_on_reject?: boolean;
+	cc_stakeholders?: boolean;
 	translations?: Translation;
 	allowed_joining_days?: number[];
 	clickable?: boolean;
@@ -40,6 +41,9 @@ export interface Stage {
 	all_approvers_signature_required?: boolean;
 	salary_to_be_offered?: boolean;
 	custom_emails?: CustomEmail[];
+	cc_stakeholders_roles?: string[];
+	cc_stakeholders_emails?: string[];
+	cc_stakeholders_on_reject?: boolean;
 }
 
 export interface CustomEmail {
@@ -97,6 +101,8 @@ export interface CheckListItem {
 	incharge: string[];
 	_id: string;
 	name: string;
+	actions: ChecklistAction[];
+	incharge_levels: InchargeLevels[];
 	project_locations: string[];
 	exclude_project_locations: boolean;
 	candidate_nationalities: string[];
@@ -129,6 +135,25 @@ export interface CheckListItem {
 	dynamic_doc_emails?: string[];
 	order: number;
 	toBeRemoved?: boolean;
+	is_multi_levels_incharge: boolean;
+	cc_stakeholders: boolean;
+	cc_stakeholders_roles: string[];
+	cc_stakeholders_emails: string[];
+}
+
+export interface InchargeLevels {
+	order: number;
+	incharge: string[];
+	incharge_officers: string[];
+	status?: string;
+}
+export interface InchargeFormModel {
+	uploadFromRecruiter: boolean;
+	uploadFromHiringManager: boolean;
+	uploadFromAgency: boolean;
+	uploadFromCandidate: boolean;
+	uploadFromOfficer: boolean;
+	incharge_officers: string[];
 }
 
 export interface ActionCategory {
@@ -185,6 +210,7 @@ export interface StageDto {
 	action: string;
 	on_site_candidate_signature: boolean;
 	order: number;
+	cc_stakeholders: boolean;
 	cc_stakeholders_on_reject: boolean;
 	allowed_joining_days: number[];
 	stage_template?: string;
@@ -195,6 +221,8 @@ export interface StageDto {
 	salary_to_be_offered: boolean;
 	custom_emails?: CustomEmail[];
 	is_exportable: boolean;
+	cc_stakeholders_emails: string[];
+	cc_stakeholders_roles: string[];
 }
 export interface BulkFeedbackUploadTemplate {
 	bulk_back_to_stage: boolean;
@@ -207,4 +235,14 @@ export interface BulkFeedbackUploadTemplate {
 export interface BulkFeedbackFileUploadCandidatesEmailListCheck {
 	success: { email: string; message: string; job_application: string }[];
 	failed: { key: string; emails: string[]; message: string }[];
+}
+
+export interface UnsuccessfullStagePayload {
+	caused_by: string;
+	rejection_reason: string;
+	cc_stakeholders?: boolean;
+	cc_stakeholders_dropdown?: string[];
+	notify_candidate: boolean;
+	cc_stakeholders_emails?: any[];
+	cc_stakeholders_roles?: string[];
 }

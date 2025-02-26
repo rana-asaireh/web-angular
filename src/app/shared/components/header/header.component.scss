@@ -13,7 +13,7 @@
 }
 
 .nav-container {
-	min-height: $nav-height;
+	min-height: var(--nav-height);
 }
 
 .toggle-user-border {

@@ -30,12 +30,12 @@
 				<span class="font-weight-bolder text-capitalize">
 					{{ 'man_power_plan.job_description' | translate }}</span
 				>
-				<span [ngbTooltip]="'validation.is_required' | translate" class="text-danger fs-13">*</span>
+				<hyr-required-field-indicator></hyr-required-field-indicator>
 			</div>
 		</ng-template>
 		<ng-template #itemTemplate>
 			<hyr-editor
-				[editorConfig]="editorConfig"
+				[customConfigurations]="editorConfig"
 				[isDisabled]="isDisabled || (isPublish && !canEditOnPublish)"
 				[editorData]="(jobDescription && jobDescription.value) || ''"
 				(changed)="jobDescriptionChanged($event)"
@@ -53,12 +53,12 @@
 				<span class="font-weight-bolder text-capitalize">
 					{{ 'man_power_plan.job_requirements' | translate }}</span
 				>
-				<span [ngbTooltip]="'validation.is_required' | translate" class="text-danger fs-13">*</span>
+				<hyr-required-field-indicator></hyr-required-field-indicator>
 			</div>
 		</ng-template>
 		<ng-template #itemTemplate>
 			<hyr-editor
-				[editorConfig]="editorConfig"
+				[customConfigurations]="editorConfig"
 				[isDisabled]="isDisabled || (isPublish && !canEditOnPublish)"
 				[editorData]="(jobRequirements && jobRequirements.value) || ''"
 				(changed)="jobRequirementsChanged($event)"

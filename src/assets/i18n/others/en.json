@@ -3,6 +3,9 @@
         "on_behalf":"on Behalf of",
         "acting_on_behalf_of":"Acting on Behalf of",
         "row": "row",
+        "confirm_leave_page":"Confirm Leave Page",
+        "confirmation_leave_pgae_message":"If you leave this page, any unsaved data will be lost. Are you sure you want to continue?",
+        "no_attachments_found":"No attachments found",
         "classic_version" :"Classic Version",
         "delete_composite_field": "Delete Field",
         "save_changes": "Save Changes",
@@ -168,6 +171,7 @@
         "accepted": "Accepted",
         "waiting": "Waiting",
         "pending": "Pending",
+        "expired": "Expired",
         "question_mark":"?",
         "candidate_search_no_found_message":"We couldn’t find what you’re looking for",
         "change_key":"Change",
@@ -226,6 +230,7 @@
         ",": ",",
         "view": "View",
         "end_date":"End Date",
-        "start_date":"Start Date"
+        "start_date":"Start Date",
+        "view_attachment": "View Attachment"
     }
 }

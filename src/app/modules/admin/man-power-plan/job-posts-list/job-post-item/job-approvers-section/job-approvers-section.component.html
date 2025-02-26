@@ -5,12 +5,13 @@
 	<hyr-job-post-approvers
 		[jobPost]="jobPost"
 		[alignment]="alignment"
-		[approvers]="jobPost.basic_details.approvers"
+		[approvers]="approvers"
+		[showRequisitionStatusTitle]="showRequisitionStatusTitle"
 	></hyr-job-post-approvers>
 </div>
 <div
 	class="w-100"
-	[ngClass]="{ 'border-top pt-2 mt-2': jobPost.basic_details.approvers.length }"
+	[ngClass]="{ 'border-top pt-2 mt-2': approvers.length }"
 	*ngIf="jobPost.basic_details?.final_approvers?.length && showExtraApprovers"
 >
 	<div class="font-weight-bold fs-16">

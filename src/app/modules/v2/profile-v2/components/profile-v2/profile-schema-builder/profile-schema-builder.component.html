@@ -184,7 +184,29 @@
 	</ng-container>
 </ng-container>
 <ng-template #customViewEmptyState let-fieldValue="fieldValue" let-fieldProperties="fieldProperties" let-last="last">
-	<span *ngIf="fieldValue !== '-'">{{ fieldValue }}</span>
+	<ng-container *ngIf="fieldValue !== '-'">
+		<hyr-button
+			*ngIf="fieldProperties.type === INPUT_BUILDER_TYPES?.UPLOAD; else valueDefaultView"
+			label="others.view_attachment"
+			icon="ri-eye-line"
+			size="btn-sm"
+			type="btn-outline-dark"
+			(clicked)="actionButtonClicked({action:'downloadFile', fieldValue})"
+		>
+		</hyr-button>
+		<ng-template #valueDefaultView>
+			<hyr-phone-number
+				*ngIf="fieldProperties.type === INPUT_BUILDER_TYPES.PHONE; else defualtValue"
+				[value]="fieldValue"
+			></hyr-phone-number>
+			<ng-template #defualtValue>
+				<span>
+					{{ fieldValue }}
+				</span>
+			</ng-template>
+		</ng-template>
+	</ng-container>
+
 	<span *ngIf="fieldValue === '-'"> </span>
 	<span
 		*ngIf="!last && fieldProperties?.separator && fieldValue !== '-'"

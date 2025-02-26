@@ -10,7 +10,7 @@
 				"
 				class="d-flex flex-column flex-sm-row justify-content-between align-items-center py-3 border-bottom"
 			>
-				<h6 class="col-12 col-sm-3 my-0">{{ 'talent_acquisition.interviewers_details' | translate }}</h6>
+				<h6 class="col-12 col-sm-3 my-0">{{ 'talent_acquisition.interview_details' | translate }}</h6>
 				<div
 					class="d-flex justify-content-start justify-content-sm-end gap-1 pt-3 pt-sm-0 w-100 px-3 flex-wrap flex-md-nowrap"
 				>
@@ -60,7 +60,7 @@
 				<div class="align-items-center bg-green-light d-flex fs-14 p-2 rounded text-body mx-3">
 					<h6 class="mb-0 mr-2">{{ 'talent_acquisition.average_score' | translate }}:</h6>
 					<h6 class="mb-0">
-						{{ calculatedAverageScore | number: NUMBER_ROUND_2_DIGITS }} / {{ scoreFullMark }}
+						<hyr-score [currentScore]="calculatedAverageScore" [maxScore]="scoreFullMark"> </hyr-score>
 					</h6>
 				</div>
 			</div>
@@ -109,13 +109,15 @@
 								></hyr-button>
 							</div>
 						</div>
-						<hyr-interview-action-behalf-of-candidate
-							[interview]="activeInterview"
-							[editableMode]="editableMode"
-							[application]="application"
-							(refreshApplicant)="refreshApplicant.emit()"
-							*ngIf="canRecruiterAcceptInterview"
-						></hyr-interview-action-behalf-of-candidate>
+						<div class="px-3">
+							<hyr-interview-action-behalf-of-candidate
+								[interview]="activeInterview"
+								[editableMode]="editableMode"
+								[application]="application"
+								(refreshApplicant)="refreshApplicant.emit()"
+								*ngIf="canRecruiterAcceptInterview"
+							></hyr-interview-action-behalf-of-candidate>
+						</div>
 					</div>
 				</div>
 			</div>
@@ -255,8 +257,8 @@
 				</div>
 				<div class="w-100 px-3 pb-3 border-bottom">
 					<label class="text-black font-weight-bold text-capitalize mb-3 w-100"
-						>{{ 'talent_acquisition.interview_duration' | translate
-						}}<span [ngbTooltip]="'validation.is_required' | translate" class="text-danger fs-13">*</span>
+						>{{ 'talent_acquisition.interview_duration' | translate }}
+						<hyr-required-field-indicator></hyr-required-field-indicator>
 					</label>
 					<div
 						class="btn-group btn-group-toggle w-100 flex-wrap"
@@ -512,7 +514,7 @@
 							class="text-capitalize text-black font-weight-bold w-100 mb-3"
 						>
 							{{ 'talent_acquisition.meeting_link_source' | translate }}
-							<span [ngbTooltip]="'validation.is_required' | translate" class="text-danger fs-13">*</span>
+							<hyr-required-field-indicator></hyr-required-field-indicator>
 						</label>
 						<hyr-dynamic-input-painter
 							*ngIf="isShowMeetingLinkSourceType"
@@ -525,7 +527,7 @@
 							* {{ 'talent_acquisition.generated_hint' | translate }}
 						</span>
 					</div>
-					<div class="d-flex flex-column flex-lg-row align-items-center no-gutters w-100 px-3 pb-3">
+					<div class="d-flex flex-column flex-lg-row no-gutters w-100 px-3 pb-3">
 						<hyr-form-input
 							class="col-12 col-lg-6 pr-lg-3"
 							[input]="interviewId"

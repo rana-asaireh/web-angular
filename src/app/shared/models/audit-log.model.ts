@@ -4,6 +4,8 @@ export interface AuditLog {
 	_id: string;
 	object_name: string;
 	object_id: string;
+	report_name?: string;
+	report_file?: string;
 	changes: {
 		before: string | Date | boolean | number | undefined;
 		after: string | Date | boolean | number | undefined;

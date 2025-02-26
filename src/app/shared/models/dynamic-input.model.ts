@@ -60,6 +60,7 @@ export interface DynamicInputConfigs {
 	prefix?: string;
 	mainHint?: string;
 	isConvertedCurrency?: boolean;
+	resetOnDisable?: boolean;
 	hideTopLabel?: boolean;
 	labelTemplate?: TemplateRef<any>;
 	classes?: string;
@@ -143,6 +144,11 @@ export interface DynamicInputConfigs {
 	withTextInputsRange?: boolean;
 	debounceTime?: number;
 	numberOfAllowedDecimal?: number;
+	removeControllerOnDestroy?: boolean;
+	uploadStarted?: ({ fileKey }: { fileKey: string }) => void;
+	fileUploaded?: () => void;
+	uploadFailed?: () => void;
+	isUploadedFilePublic?: boolean;
 }
 
 export interface Validations {

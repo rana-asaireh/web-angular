@@ -5,10 +5,11 @@ import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import {
 	BULK_SHORTLIST_PAGES_TYPE,
-	BulkShortlistBodyModel,
+	BulkBodyModel,
 	InterviewSlot,
 	InterviewSlots,
 	JobSeeker,
+	UploadCandidateCVForJobResponse,
 } from '@shared/models/applicant';
 import { Applicant, ApplicantDocument, Applicants } from '@shared/models/applicant';
 import { Profile } from '@shared/models/profile.model';
@@ -55,6 +56,12 @@ import { InviteCandidateToJobModalComponent } from '@v2/applicant-v2/applicant-a
 import { ApplyToJobModalComponent } from '@v2/applicant-v2/applicant-actions/components/action-modals/apply-to-job-modal/apply-to-job-modal.component';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
+import { CandidateData } from '@shared/models/agency.model';
+import { SortingCriteriaViewModalComponent } from '../../sorting-criteria/sorting-criteria-view-modal/sorting-criteria-view-modal.component';
+import { SortingCriteriaModel } from '@shared/models/sorting-criteria.model';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { generateDateObject } from '@shared/utilities/dates';
 
 @Injectable({
 	providedIn: 'root',
@@ -391,12 +398,17 @@ export class TalentAcquisitionService {
 	 * upload and register new candidate to job post
 	 * @return Observable
 	 */
-	uploadCandidateCV(cvFormData: any): Observable<any> {
-		return this.http.post(`${apiPaths.admin.talentAcquisition.uploadCandidateCV}`, cvFormData).pipe(
-			map((data: any) => {
-				return data;
-			}),
-		);
+	uploadCandidateCV(cvFormData: {
+		jobseeker: CandidateData;
+		job_post?: string;
+	}): Observable<UploadCandidateCVForJobResponse> {
+		return this.http
+			.post<UploadCandidateCVForJobResponse>(`${apiPaths.admin.talentAcquisition.uploadCandidateCV}`, cvFormData)
+			.pipe(
+				map(data => {
+					return data;
+				}),
+			);
 	}
 
 	getApplicationById(id: string, params: { [key: string]: string | boolean }): Observable<Applicant> {
@@ -553,15 +565,31 @@ export class TalentAcquisitionService {
 			);
 	}
 
-	moveToStage(applicationId: string, stageId: string, notifyCandidate: boolean, htmlProfile = ''): Observable<any> {
-		const data: { stage: string; notifyCandidate: boolean; html_profile?: string } = {
-			stage: stageId,
+	moveToStage({
+		applicantDataId,
+		nextStageId,
+		notifyCandidate,
+		htmlProfile = '',
+		cc_stakeholders = false,
+		cc_stakeholders_emails,
+		cc_stakeholders_roles,
+	}: {
+		applicantDataId: string;
+		nextStageId: string;
+		notifyCandidate: boolean;
+		htmlProfile: string;
+		cc_stakeholders?: boolean;
+		cc_stakeholders_emails?: string[];
+		cc_stakeholders_roles?: string[];
+	}): Observable<{}> {
+		const data = {
+			stage: nextStageId,
 			notifyCandidate,
+			cc_stakeholders,
+			...(cc_stakeholders && { cc_stakeholders_emails, cc_stakeholders_roles }),
+			...(htmlProfile && { html_profile: htmlProfile }),
 		};
-		if (htmlProfile !== '') {
-			data.html_profile = htmlProfile;
-		}
-		return this.http.put(`${apiPaths.admin.talentAcquisition.moveToStage.replace('{id}', applicationId)}`, data);
+		return this.http.put(`${apiPaths.admin.talentAcquisition.moveToStage.replace('{id}', applicantDataId)}`, data);
 	}
 
 	backToStage(applicationId: string, stage: string): Observable<Applicant> {
@@ -870,6 +898,17 @@ export class TalentAcquisitionService {
 		modalReference.componentInstance.applicationId = applicationId;
 	}
 
+	openDetailedSortingCritiriaModal({
+		sortingCriterias,
+	}: {
+		sortingCriterias: SortingCriteriaModel[];
+	}): void | undefined {
+		const modalReference = this.modalService.open(SortingCriteriaViewModalComponent, {
+			size: 'lg',
+		});
+		modalReference.componentInstance.sortingCriterias = sortingCriterias;
+	}
+
 	getExportableFieldsList({ job_id }: { job_id: string }): Observable<ExportableFieldsType> {
 		return this.http.get<ExportableFieldsType>(
 			apiPaths.admin.talentAcquisition.getExportableFieldsList.replace('{jobPostId}', job_id),
@@ -951,7 +990,7 @@ export class TalentAcquisitionService {
 		allPagesSelected,
 		search_query,
 		type,
-	}: BulkShortlistBodyModel): void {
+	}: BulkBodyModel): void {
 		const modalReference = this.modalService.open(
 			canApplyCandidatesToJob ? ApplyToJobModalComponent : InviteCandidateToJobModalComponent,
 		);
@@ -991,7 +1030,7 @@ export class TalentAcquisitionService {
 		allPagesSelected,
 		type,
 		search_query,
-	}: BulkShortlistBodyModel): Observable<{}> {
+	}: BulkBodyModel): Observable<{}> {
 		return this.http.post(
 			`${apiPaths.admin.talentAcquisition.bulkInviteCandidatesToApply.replace(
 				'{jobPostId}',
@@ -1012,7 +1051,7 @@ export class TalentAcquisitionService {
 		selectedApplicantsIds,
 		type,
 		search_query,
-	}: BulkShortlistBodyModel): Observable<{}> {
+	}: BulkBodyModel): Observable<{}> {
 		return this.http.post(apiPaths.admin.talentAcquisition.bulkShortlistCandidates, {
 			job_post: selectedJobId,
 			selected_items: selectedApplicantsIds,
@@ -1020,5 +1059,28 @@ export class TalentAcquisitionService {
 			type,
 			search_query,
 		});
+	}
+
+	formatSelectedApplicantsIds({ selectedApplicantsIds }: { selectedApplicantsIds: string[] }): string[] {
+		return selectedApplicantsIds?.map(id => id.replace('EX-', ''));
+	}
+
+	generateOfferExpirationDateInput({
+		isOfferExpirationDateRequired,
+	}: {
+		isOfferExpirationDateRequired: boolean;
+	}): DynamicInput {
+		return {
+			key: 'offer_expiration',
+			label: 'talent_acquisition.offer_expiration_date',
+			type: INPUT_BUILDER_TYPES.DATE,
+			validations: {
+				min: generateDateObject(new Date()),
+				exists: isOfferExpirationDateRequired,
+			},
+			config: {
+				removeControllerOnDestroy: true,
+			},
+		};
 	}
 }

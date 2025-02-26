@@ -166,6 +166,7 @@ export const ADMIN_ROLES = {
 	JOB_POST_SUGGESTED_CANDIDATES: 'jobPost_suggested_candidates',
 	JOB_POST_ANALYTICS: 'jobPost_analytics',
 	JOB_POST_RECRUITER_CAN_SEE_ALL_JOBS: 'jobPost_recruiter_can_see_all_jobs',
+	JOB_POST_UPDATE_VACANCY_APPROVERS: 'jobPost_update_vacancy_approvers',
 	JOB_REQUEST_LIMIT_UPDATE: 'jobPost_requestLimit_update',
 	PERMISSIONS_LIST: 'permissions_list',
 	JOB_APPLICATION_STAGES_CONTROL: 'jobApplication_stages_control',
@@ -194,6 +195,7 @@ export const ADMIN_ROLES = {
 	STAGE_BUILDER_UPDATE: 'stageBuilder_update',
 	STAGE_BUILDER_DELETE: 'stageBuilder_delete',
 	STAGE_BUILDER_LIST: 'stageBuilder_forJobPost',
+	STAGE_BUILDER_MANAGE_CC_STAKEHOLDER: 'stageBuilder_manage_cc_stakeholder',
 	DICTIONARY_SYNC: 'dictionary_sync',
 	DICTIONARY_LIST: 'dictionary_list',
 	DICTIONARY_CREATE: 'dictionary_create',
@@ -250,6 +252,9 @@ export const ADMIN_ROLES = {
 	AGE_GROUPS_CREATE: 'ageGroups_create',
 	AGE_GROUPS_UPDATE: 'ageGroups_update',
 	AGE_GROUPS_DELETE: 'ageGroups_delete',
+	COMPANY_CREATE: 'company_create',
+	COMPANY_UPDATE: 'company_update',
+	COMPANY_DELETE: 'company_delete',
 	CERTIFICATIONS_CREATE: 'certifications_create',
 	CERTIFICATIONS_UPDATE: 'certifications_update',
 	CERTIFICATIONS_DELETE: 'certifications_delete',
@@ -359,6 +364,7 @@ export const ADMIN_ROLES = {
 	EXTRA_FIELDS_DELETE: 'ExtraFields_delete',
 	INTERVIEW_EXTRA_FIELDS_LIST: 'interviewExtraFields_list',
 	FACE_TO_FACE_INTERVIEW_EXTRA_FIELDS_LIST: 'faceToFaceInterviewExtraFields_list',
+	JOB_VACANCY_REQUISITIONS_UPDATE: 'Job Vacancy Requisition - Update',
 };
 
 export const FIXED_ROLES = {
@@ -443,6 +449,7 @@ export const APPLICANT_ACTIONS_KEYS = {
 	MOVE_TO_NEXT_APPLICATION: 'move_to_next_application',
 	MOVE_TO_PREVIOUS_APPLICATION: 'move_to_previous_application',
 	TEAM_FEEDS: 'team_feeds',
+	VIEW_SORTING_CRITIRIAS: 'view_sorting_criterias',
 };
 
 export const ROLES_NAVIGATIONS = {

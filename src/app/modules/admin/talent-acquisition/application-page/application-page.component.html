@@ -111,16 +111,20 @@
 								{{
 							application?.jobseeker?.current_city_of_residence?.translations?.[lang]?.job_post ||
 						application?.jobseeker?.current_city_of_residence?.job_post
-								}}
-								<span
+
+
+
+
+
+
+
+								}}<span
 									*ngIf="
 										application?.jobseeker?.current_country_of_residence &&
 										application?.jobseeker?.current_city_of_residence
 									"
-								>
-									{{ 'others.comma_v4' | translate }}</span
-								>
-								{{ application?.jobseeker?.current_country_of_residence?.translations?.[lang]?.job_post
+									>{{ 'others.comma_v4' | translate }}</span
+								>{{ application?.jobseeker?.current_country_of_residence?.translations?.[lang]?.job_post
 						||application?.jobseeker?.current_country_of_residence?.job_post }}
 							</span>
 							<span *ngIf="application?.jobseeker?.blacklisted" class="text-danger">

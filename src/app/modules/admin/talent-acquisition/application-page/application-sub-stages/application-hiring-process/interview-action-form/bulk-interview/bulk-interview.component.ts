@@ -49,7 +49,7 @@ import { DynamicInput, Option, SearchEvent, SelectedDate, SelectedDates } from '
 import { FIXED_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Stage } from '@shared/models/stages.model';
-import { SVG_PATH, TIME_ZONES, URL_REGEX } from '@shared/constants/general';
+import { SVG_PATH, URL_REGEX } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import {
 	INTERVIEW_CHANNEL,
@@ -63,7 +63,6 @@ import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { RescheduleInterviewRequestModalComponent } from '../reschedule-interview-request-modal/reschedule-interview-request-modal.component';
 import { InterviewListHistoryModalComponent } from '../interview-list-history-modal/interview-list-history-modal.component';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import { NUMBER_ROUND_2_DIGITS } from '@shared/constants/general';
 import { InterviewerSuggestedDatesModalComponent } from '../interviewer-suggested-dates-modal/interviewer-suggested-dates-modal.component';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { INTERVIEWER_SUGGESTED_DATES_REQUEST_STATUS } from '@shared/constants/interviews';
@@ -134,18 +133,14 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 	});
 	fromNgbDateToDate = fromNgbDateToDate;
 	expandedDates: string[] = [];
-	selectedInterview: InterviewGETModel | null = null;
-	interviewsModalReference: any;
 	minDate!: { year: number; month: number; day: number };
 	formPrepared = false;
 	meetingLinkType!: Radio;
 	locationDropdown!: Dropdown;
 	locationList!: LocationList;
 	timezones: Timezone[] = [];
-	TIME_ZONES = TIME_ZONES;
 	localizedDatePipe: LocalizedDatePipe;
 	websiteSettings!: WebsiteSettings;
-	MEETING_LINK_SOURCE = MEETING_LINK_SOURCE;
 	selectedInterviewees = 0;
 	microsoftSettingsEnabled = false;
 	meetingLinkSource: DynamicInput = {
@@ -210,7 +205,6 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 	});
 	calculatedAverageScore = 0;
 	scoreFullMark = 5;
-	NUMBER_ROUND_2_DIGITS = NUMBER_ROUND_2_DIGITS;
 	INTERVIEWER_SUGGESTED_DATES_REQUEST_STATUS = INTERVIEWER_SUGGESTED_DATES_REQUEST_STATUS;
 	interviewersSuggestedDatesList: interviewerSuggestedDatesList = [];
 	selectedInterviewers: string[] = [];
@@ -494,6 +488,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 			validation: {
 				required: true,
 				pattern: URL_REGEX,
+				max: 500,
 			},
 			config: {
 				isDisabled: !this.editableMode,

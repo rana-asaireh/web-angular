@@ -55,6 +55,8 @@
 				*ngIf="formGroup.value.selectionCriteria === BULK_FEEDBACK_SELECTION_CRITERIA.FILTER_BY"
 			>
 				<hyr-slider-range
+					[fromValue]="sliderRange.from"
+					[toValue]="sliderRange.to"
 					[min]="0"
 					[max]="sliderRangeMax"
 					class="w-100"

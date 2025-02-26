@@ -28,6 +28,8 @@ import { CertificatesModalComponent } from '../../certificates-modal/certificate
 import { isNotNullable } from '@shared/utilities/object';
 import { NAME_REGEX } from '@shared/constants/regex';
 import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
+import { User } from '@shared/models/user.model';
+import { generateDateObject } from '@shared/utilities/dates';
 
 @Component({
 	selector: 'hyr-upload-cv-submit-form',
@@ -46,6 +48,7 @@ export class UploadCvSubmitFormComponent implements OnInit {
 	@Input() currentOptions: { [key: string]: Option } = {};
 	@Input() candidateId = '';
 	@Input() customizedRequiredFieldsValidations: { [key: string]: boolean } = {};
+	@Input() jobseekerParsedData?: User;
 
 	schemas: InputBase<string>[] = [];
 	applyCvCustomizationValidation = false;
@@ -225,7 +228,7 @@ export class UploadCvSubmitFormComponent implements OnInit {
 				placeholder: 'others.select',
 				config: {
 					isSearchable: true,
-					currentOption: {},
+					currentOption: this.currentOptions?.current_country_of_residence,
 					hideField: true,
 				},
 				options: [],
@@ -236,7 +239,7 @@ export class UploadCvSubmitFormComponent implements OnInit {
 				label: 'agency.city',
 				config: {
 					isSearchable: true,
-					currentOption: {},
+					currentOption: this.currentOptions?.current_city_of_residence,
 					hideField: true,
 				},
 				options: [],
@@ -403,12 +406,13 @@ export class UploadCvSubmitFormComponent implements OnInit {
 	}
 
 	initializeForm(): void {
+		const cv = this.formValue?.cv || this.jobseekerParsedData?.cvs?.[0]?.file;
 		this.schemas.forEach(schema => {
 			this.form.addControl(schema.key, this.inputGeneratorService.generateFormControl(schema));
 		});
 		this.fileUploadInputs.forEach(fileUploadInput => {
-			if (fileUploadInput.key === 'cv' && this.formValue) {
-				fileUploadInput.value = this.formValue.cv;
+			if (fileUploadInput.key === 'cv' && cv) {
+				fileUploadInput.value = cv;
 			}
 			this.form.addControl(fileUploadInput.key, this.inputGeneratorService.generateFormControl(fileUploadInput));
 		});
@@ -443,6 +447,23 @@ export class UploadCvSubmitFormComponent implements OnInit {
 				}
 			});
 		}
+		if (this.jobseekerParsedData) {
+			this.patchJobseekerParsedData();
+		}
+	}
+
+	patchJobseekerParsedData(): void {
+		const { date_of_birth } = this.jobseekerParsedData || {};
+		const jobseekerFormParsedData = {
+			...this.jobseekerParsedData,
+			...(date_of_birth && { date_of_birth: generateDateObject(this.jobseekerParsedData?.date_of_birth) }),
+		};
+		if (this.currentOptions) {
+			Object.keys(this.currentOptions).forEach(inputKey => {
+				jobseekerFormParsedData[inputKey] = this.currentOptions[inputKey].key;
+			});
+		}
+		this.form.patchValue(jobseekerFormParsedData);
 	}
 
 	loadCountries(page: number, fieldName: string, term?: string): void {

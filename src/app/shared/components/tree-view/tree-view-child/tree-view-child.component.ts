@@ -1,16 +1,34 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { Admin } from '@shared/models/admin.model';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Component({
 	selector: 'hyr-tree-view-child',
 	templateUrl: './tree-view-child.component.html',
 	styleUrls: ['./tree-view-child.component.scss'],
 })
-export class TreeViewChildComponent {
+export class TreeViewChildComponent implements OnInit {
 	@Input() itemsList: any;
 	@Output() toggleBtnClicked = new EventEmitter<any>();
 	@Output() editBtnClicked = new EventEmitter<any>();
 	@Output() deleteBtnClicked = new EventEmitter<any>();
+	isApproverCycleForOfferRequisitionEnabled!: boolean;
+	isJobVacancyApproverCycleEnabled!: boolean;
+
+	constructor(private websiteSettingsService: WebsiteSettingsService) {}
+
+	ngOnInit(): void {
+		this.loadWebsiteSettings();
+	}
+
+	loadWebsiteSettings(): void {
+		const {
+			approver_cycle_for_offer_requisition,
+			job_vacancy_approver_cycle_enabled,
+		} = this.websiteSettingsService.getWebsiteSettings();
+		this.isApproverCycleForOfferRequisitionEnabled = approver_cycle_for_offer_requisition;
+		this.isJobVacancyApproverCycleEnabled = job_vacancy_approver_cycle_enabled;
+	}
 
 	activateItemsRoute(id: string): void {
 		const parentItem = document.querySelector(id) as HTMLElement;

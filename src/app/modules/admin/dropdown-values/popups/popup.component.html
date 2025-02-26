@@ -54,6 +54,7 @@
 				></hyr-form-input>
 				<hyr-dynamic-input-painter
 					*ngFor="let input of extraFields"
+					class="mb-3"
 					[inputData]="input"
 					[formGroup]="form"
 					(uploadEnded)="fileUpdated()"

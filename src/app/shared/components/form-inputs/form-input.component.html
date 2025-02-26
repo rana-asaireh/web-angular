@@ -12,14 +12,12 @@
 		>
 		<span *ngIf="!input?.config?.translationsPrefix"> {{ getInputLabel() | translate }}</span>
 		<span *ngIf="input['subLabel']" class="text-body">({{ input['subLabel'] | translate }})</span>
-		<span
+		<hyr-required-field-indicator
 			*ngIf="
 				input && input.validation && input.validation.required && (input.label || input?.config?.mainRadioLabel)
 			"
-			[ngbTooltip]="'validation.is_required' | translate"
-			class="text-danger fs-13"
-			>*</span
-		>
+		></hyr-required-field-indicator>
+
 		<div class="text-body opacity-3" *ngIf="input?.config?.description">
 			{{ input?.config?.description | translate }}
 		</div>
@@ -27,18 +25,16 @@
 
 	<div [ngSwitch]="input.controlType">
 		<!-- normal text input
-		     accept any input type[text, email, number] by providing input schema
-		     expose input updated event-->
+             accept any input type[text, email, number] by providing input schema
+             expose input updated event-->
 		<div
-			[ngClass]="[input?.config?.prefix ? 'd-flex input-group-with-prefix' : '']"
+			[ngClass]="[input?.config?.prefix ? 'd-flex  input-group-with-prefix' : '', 'ltr ']"
 			*ngSwitchCase="CONTROLLER_TYPES.TEXTBOX"
 		>
 			<div class="input-group-prepend p-0" *ngIf="input?.config?.prefix">
-				<span
-					class="input-group-text text-gray border-gray-light"
-					[ngClass]="[document.dir === 'rtl' ? 'rounded-left-0' : ' rounded-right-0']"
-					>{{ input?.config?.prefix }}</span
-				>
+				<span class="input-group-text text-gray border-gray-light rounded-right-0">{{
+					input?.config?.prefix
+				}}</span>
 			</div>
 			<div [ngClass]="[input?.config?.prefix ? 'p-0 flex-grow-1' : '']">
 				<hyr-text-box
@@ -58,9 +54,9 @@
 		</div>
 
 		<!-- drop down value
-		     accept multiple prop by providing input schema  to determine select type [single, multiple]
-		     for tags menu in config {isTagMenu: true}
-		     -->
+             accept multiple prop by providing input schema  to determine select type [single, multiple]
+             for tags menu in config {isTagMenu: true}
+             -->
 		<hyr-dropdown
 			*ngSwitchCase="CONTROLLER_TYPES.DROPDOWN"
 			[input]="input"
@@ -209,7 +205,10 @@
 					? (input?.config?.translationsPrefix + '.' + input.label | translate)
 					: (input.label | translate)
 			}}
-			{{ 'validation.maximum_value_should_be_or_less' | translate: { value: input.validation?.max || 256 } }}
+			{{
+				'validation.maximum_value_should_be_or_less'
+					| translate: { value: input.validation?.max || MAX_INPUT_CHARACTERS_LIMIT }
+			}}
 		</div>
 		<div
 			*ngIf="field?.touched && form!.controls[controlName ? controlName : input.key]?.errors?.minlength"

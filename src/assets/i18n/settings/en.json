@@ -8,7 +8,8 @@
         "percent": "Percent",
         "percent_v1": "Percent",
         "percentage": "Percentage",
-        "selected_criterias": "Selected Criterias",
+        "selected_criterias_v1": "Selected Criterias",
+        "selected_criteria": "Selected Criteria",
         "total_percentage_should_equal_100": "Total Percentage Should Equal 100",
         "all_scoring_criterias_should_have_percent": "All Scoring Criterias Should Have Percent",
         "scoring_criterias_successfully_updated": "Scoring Criterias Updated Successfully",
@@ -187,6 +188,11 @@
         "edit_user_delegation":"Edit User Delegation"
     },
     "dropdown_values": {
+        "coordinator_name" :"Coordinator’s Name",
+        "coordinator_phone_number" :"Coordinator’s Phone Number",
+        "logo":"Logo",
+        "theme":"Theme Color",
+        "company":"Company",
         "create_new_dropdown_value": "Create New {{dropdown_value}}",
         "contract_type":"Contract Types",
         "specialty_type": "Specialty Type",
@@ -302,7 +308,13 @@
         "company_sizes":"Company Sizes",
         "company_classifications":"Company Classifications",
         "expected_monthly_salary_percentage_ranges":"Expected monthly salary percentage ranges",
-        "add_new_submit":"Create Now"
+        "add_new_submit":"Create Now",
+        "company_colors": {
+            "heading_background": "Heading Background",
+            "content_background_color": "Content Background Color",
+            "heading_color": "Heading Color",
+            "content_color": "Content Color"
+        }
     },
     "upload_not_done": "File upload is not done yet",
     "roles.list.header_text": "Roles list",
@@ -311,7 +323,7 @@
         "branding_theme": "Branding & Theme",
         "logo_theme": "Logo & Theme",
         "website_social_media": "Website and Social Media",
-        "primary_color": "Primary Color",
+         "primary_color": "Primary Color",
         "secondary_color": "Secondary Color",
         "heading_color": "Heading Color",
         "text_color": "Text Color",
@@ -586,6 +598,7 @@
         "jobOffer_initial_signature": "Job Offer - Can Add Initial Signature",
         "stageBuilder_create": "Stage Builder - Create",
         "stageBuilder_forJobPost": "Stage Builder - List for Job Post",
+        "stageBuilder_manage_cc_stakeholder": "Stage Builder - Manage CC Stakeholders",
         "jobBenefits_create": "Job Benefits/Deductions - Create",
         "jobBenefits_list": "Job Benefits/Deductions - List",
         "jobPost_delete": "Job Post - Delete",
@@ -602,6 +615,7 @@
         "jobPost_copy":"Job Post - Copy",
         "jobPost_change_hiring_managers": "Job Post - Change Hiring Managers",
         "jobPost_change_approvers": "Job Post - Change Approvers",
+        "jobPost_update_vacancy_approvers": "Create Job Post - Update Vacancy Approvers",
         "job_request_limitation_title": "Job Post Request is limited within timeframe",
         "jobApplication_stages_control": "Job Application - Stage Control",
         "jobApplication_hiring_process": "Job Application - Hiring Process",
@@ -905,7 +919,13 @@
         "interviewFormExtraFields_list": "Interview Extra Fields - List",
         "interviewFormExtraFields_create": "Interview Extra Fields - Create",
         "interviewFormExtraFields_update": "Interview Extra Fields - Update",
-        "interviewFormExtraFields_delete": "Interview Extra Fields - Delete"
+        "interviewFormExtraFields_delete": "Interview Extra Fields - Delete",
+        "company": "Company",
+        "company_create": "Company - Create",
+        "company_update": "Company - Update",
+        "company_delete": "Company - Delete",
+        "jobVacancyRequisitions": "Job Vacancy Requisition",
+        "jobVacancyRequisitions_update": "Job Vacancy Requisition - Update"
     },
     "evaluation_form": {
         "maximum_weight_value_massage" : "Maximum weight should be {{value}} or less ",
@@ -1124,7 +1144,9 @@
         "no_units_found": "No Units Found",
         "no_approvers": "No Approvers",
         "no_hiring_managers": "No Hiring Managers",
-        "organization_settings": "Organization Settings"
+        "organization_settings": "Organization Settings",
+        "offer_approvers": "Offer Approvers",
+        "job_vacancy_approvers": "Job Vacancy Approvers"
     },
     "offer_settings": {
         "only_ar" : " فقط لا غير",
@@ -1194,6 +1216,7 @@
         "units": "units",
         "salary_scale_structures": "Salary scale structures",
         "unit": "Unit",
+        "no_selected_add":"No {{selectedTab}} Added",
         "delete_unit_confirmation_body": "Are you sure you want to delete this unit?",
         "deleted_successfully": "Unit Deleted Successfully",
         "are_you_sure_want_to_restore_this_unit": "Are you sure you want to restore this unit?",
@@ -1306,6 +1329,7 @@
         "interview_settings": "Interview Settings"
     },
     "email_templates": {
+        "job_application_emails": "Job Application Emails",
         "no_templates_found" : "No Templates Found",
         "checklist_item": "Checklist Item",
         "email_reset_success": "Email template  reset successfully",
@@ -1388,9 +1412,26 @@
         "submit": "Submit"
     },
     "stages_builder": {
+            "multi_levels_incharge" :"Multi Levels In Charge",
+            "static_incharge" :"Static In Charge",
+            "number_of_incharge" :"Number of In charge",
+        "notify_hiring_managers_hint": "Notify the (Hiring Managers, Recruiters, and Officers on the Job Post) via email when a candidate is rejected.",
+        "bypass_stage_hint": "Allows this stage to be bypassed if necessary.",
+        "notify_candidate_resign_hint": "Notify the candidate to resign from their current position.",
+        "use_salary_approvers_hint_v1": "Use approvers defined in the salary scale structure, overriding the standard Offer Requisition Workflow.",
+        "carry_forward_salary_hint": "Automatically carry forward the basic salary offered in the previous stage to the offer stage.",
+        "no_action_required_hint": "No action is required from the candidate.",
+        "candidate_signature_required_hint": "The candidate must provide a signature for the offer.",
+        "candidate_visit_office_hint": "The candidate must visit the office to sign the offer letter.",
+        "all_approvers_signatures_hint": "The offer requisition requires signatures from all approvers.",
+        "final_approver_signature_hint": "Only the final approver's signature is required for the offer requisition.",
+        "provide_initials_hint": "Must provide initials on the offer letter by the users with the initial signature permission.",
+        "activate_routing_document_hint": "Activate the routing document for approvers and the offer letter for the candidate.",
+        "candidate_select_joining_date_hint": "The candidate is required to select their joining date during this stage.",
         "custom_email" : "Custom Emails",
         "move_next_stage_incharge_custom_email" :"In Charge",
         "move_next_stage_incharge_second_Level_custom_email" : "In Charge Level 2",
+            "checklist_next_incharge_custom_email_enabled" :"Send Moved to Next In Charge Custom Email",
         "move_next_stage_candidate_custom_email" :"Candidate",
         "shared_with_agency_custom_email":"Agency",
         "medical_checkup_candidate_custom_email" :"Candidate",
@@ -1492,7 +1533,12 @@
         "can_approve": "Can Approve",
         "approved_by": "Approved by",
         "variable_name_v1": "Variable name",
+        "cc_stakeholders": "CC Stakeholders",
         "cc_stakeholders_on_reject_v1": "CC Stakeholders on Reject",
+        "cc_stakeholders_hint": "Allow selecting predefined roles (Hiring Managers, Recruiters, Officers) or adding custom emails to receive stage notifications.",
+        "press_enter_to_add_email" :"Press Enter to Add Email",
+        "select_or_type_new_mail": "Select or Type New Mail",
+        "notifying" :"Notifying",
         "on_site_candidate_signature_v3": "On-Site Signature Required",
         "allowed_joining_days": "Allowed Joining Dates",
         "is_hospital": "Is Hospital",
@@ -1875,7 +1921,8 @@
         "bayanati_grade_pushed_by": "Bayanati grade pushed by",
         "bayanati_grade_pushed_at": "Bayanati grade pushed at",
         "create_new_template": "Create New Template",
-        "update_template": "Update Template"
+        "update_template": "Update Template",
+        "invalid_file":"Invalid file. Please upload a file that matches the required format and try again"
     },
     "visa_management": {
         "issue_date_v1": "Issue Date",
@@ -1922,6 +1969,11 @@
         "dynamic_document_restore_confirmation": "Are you sure you want to restore this Dynamic document?",
         "list_of_variables": "List of Variables",
         "dynamic_document": "Dynamic Document"
+    },
+    "requisitions": {
+        "job_vacancy": "Job Vacancy Requisition",
+        "update_msg": "Requisition was updated successfully!",
+        "update_approvers": "Update Approvers"
     },
     "days":{
         "one_day":"1 day",

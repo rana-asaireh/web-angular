@@ -1,7 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { User } from '@shared/models/user.model';
-import { properCase, removeNonWord } from '../../utilities/string';
 import { PRIMARY_OUTLET, Router, UrlSegment, UrlSegmentGroup, UrlTree } from '@angular/router';
 import { apiPaths } from '@shared/api-paths';
 import { DEFAULT_USER_LOGO_CLASS, USER_TYPES } from '@shared/constants/users';
@@ -13,6 +12,7 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { NgbDropdown } from '@ng-bootstrap/ng-bootstrap';
 import { BREAK_POINTS } from '@shared/constants/general';
 import { SocketService } from '@shared/services/socket/socket.service';
+import { RolesService } from '@modules/admin/roles/services/roles.service';
 
 @Component({
 	selector: 'hyr-user-card',
@@ -45,6 +45,7 @@ export class UserCardComponent implements OnInit {
 		private websiteSettingsService: WebsiteSettingsService,
 		private authService: AuthService,
 		private socketService: SocketService,
+		private rolesService: RolesService,
 	) {}
 
 	ngOnInit(): void {
@@ -54,20 +55,15 @@ export class UserCardComponent implements OnInit {
 		const userData = this.currentUserService.getUserData();
 		if (userData) {
 			this.user = userData.user;
-			this.userRole = (this.user.roles && this.user.roles.length && this.user.roles[0].name) || '';
+			this.userRole = this.rolesService.getRoleNameByLanguage({ roles: this.user.roles });
 		}
 		this.currentUserService.userData$.subscribe(data => {
 			if (data && data.user) {
 				const currentUser = data.user;
 				this.user = currentUser;
-				this.userRole =
-					(currentUser.roles &&
-						currentUser.roles.length &&
-						currentUser.roles
-							.filter((role: any) => !role.hidden)
-							.map((role: any) => removeNonWord(properCase(role.name), ' '))
-							.join(', ')) ||
-					'';
+				this.userRole = this.rolesService.getRoleNameByLanguage({
+					roles: currentUser.roles,
+				});
 				if (currentUser.profile_picture) {
 					this.userLogo = apiPaths.files.getFile.replace(
 						'{file_key}',
@@ -78,7 +74,6 @@ export class UserCardComponent implements OnInit {
 				}
 			}
 		});
-
 		this.currentUserService.profilePictureObservable$.subscribe(logo => {
 			if (logo && Object.keys(logo).length !== 0) {
 				this.userLogo = apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(logo));

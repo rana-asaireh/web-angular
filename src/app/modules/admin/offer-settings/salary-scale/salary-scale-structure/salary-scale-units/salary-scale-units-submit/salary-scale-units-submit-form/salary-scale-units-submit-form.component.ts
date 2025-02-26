@@ -1,5 +1,5 @@
 import { ChangeDetectorRef, Component, Input, OnChanges, OnInit } from '@angular/core';
-import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
+import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from '@shared/components/form-inputs/input-base';
@@ -72,7 +72,7 @@ export class SalaryScaleUnitsSubmitFormComponent implements OnChanges, OnInit {
 				this.availableLanguages.map((language: Language) => {
 					return new FormGroup({
 						[language.abbreviation]: new FormGroup({
-							name: new FormControl(),
+							name: new FormControl('', Validators.required),
 						}),
 					});
 				}),
@@ -157,6 +157,9 @@ export class SalaryScaleUnitsSubmitFormComponent implements OnChanges, OnInit {
 			key: 'name',
 			label: `settings.org_structure.unit_name_in_${this.availableLanguages[nameIndex].abbreviation}`,
 			placeholder: `others.enter_v2`,
+			validation: {
+				required: true,
+			},
 		});
 	}
 

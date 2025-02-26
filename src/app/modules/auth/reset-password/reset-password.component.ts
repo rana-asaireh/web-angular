@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { AuthService } from '../auth.service';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { FormGroup } from '@angular/forms';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from '@shared/components/form-inputs/input-base';
@@ -39,6 +39,7 @@ export class ResetPasswordComponent implements OnInit {
 		private authService: AuthService,
 		private activatedRoute: ActivatedRoute,
 		private inputsGenerator: InputsGeneratorService,
+		private router: Router,
 	) {}
 
 	ngOnInit(): void {
@@ -47,6 +48,19 @@ export class ResetPasswordComponent implements OnInit {
 		// Get user id, token from the link
 		this.userId = this.activatedRoute.snapshot.paramMap.get('id');
 		this.token = this.activatedRoute.snapshot.paramMap.get('token');
+		this.validateToken();
+	}
+
+	validateToken(): void {
+		this.isLoading = true;
+		this.authService.validateResetPassword({ id: this.userId || '', token: this.token || '' }).subscribe(
+			() => {
+				this.isLoading = false;
+			},
+			() => {
+				this.router.navigate(['/auth']);
+			},
+		);
 	}
 
 	submitResetPassword = (passwordData: any) => {

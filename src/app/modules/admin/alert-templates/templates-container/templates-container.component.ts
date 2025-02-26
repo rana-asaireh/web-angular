@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
 import { FormGroup, Validators } from '@angular/forms';
 import { AlertTemplatesService } from '../service/alert-templates.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -22,6 +22,8 @@ import { StageAction } from '@shared/models/stages.model';
 import { StagesBuilderService } from '../../stages-builder/stages-builder.service';
 import { STAGE_ACTIONS } from '@shared/constants/stages';
 import { MainNavMenuService } from '@shared/components/hyr-ui/components/main-nav-menu/main-nav-menu.service';
+import { EditorFormComponent } from './editor-form/editor-form.component';
+import { SmsEditorFormComponent } from './sms-editor-form/sms-editor-form.component';
 
 @Component({
 	selector: 'hyr-templates-container',
@@ -29,6 +31,8 @@ import { MainNavMenuService } from '@shared/components/hyr-ui/components/main-na
 	styleUrls: ['./templates-container.component.scss'],
 })
 export class TemplatesContainerComponent implements OnInit, OnDestroy {
+	@ViewChild(EditorFormComponent) itemTemplateRef!: EditorFormComponent;
+	@ViewChild(SmsEditorFormComponent) smsTemplateRef!: SmsEditorFormComponent;
 	mode = 'edit';
 	smsFormGroup: FormGroup = new FormGroup({});
 	formGroup: FormGroup = new FormGroup({});
@@ -129,7 +133,9 @@ export class TemplatesContainerComponent implements OnInit, OnDestroy {
 				if (this.selectedAlertTemplate) {
 					this.selectedAlertTemplate = this.alertTemplatesList[
 						this.selectedAlertTemplate.category as string
-					].find((email: AlertTemplate) => email.name === this.selectedAlertTemplate?.name && !email.deleted);
+					]?.find(
+						(email: AlertTemplate) => email.name === this.selectedAlertTemplate?.name && !email.deleted,
+					);
 				}
 				this.isLoading = false;
 			},
@@ -167,6 +173,13 @@ export class TemplatesContainerComponent implements OnInit, OnDestroy {
 
 	showAlertTemplate(alertTemplate: AlertTemplate): void {
 		this.selectedAlertTemplate = alertTemplate;
+		if (!alertTemplate.name) {
+			this.formGroup.get('name')?.patchValue(undefined);
+		}
+
+		if (!alertTemplate.action) {
+			this.formGroup.get('action')?.patchValue(undefined);
+		}
 	}
 
 	submitAlertTemplate(alertTemplateData: AlertTemplate, alertType = ALERT_TYPE.EMAIL): void {
@@ -298,6 +311,14 @@ export class TemplatesContainerComponent implements OnInit, OnDestroy {
 					this.getAlertTemplatesList({ pre_defined: !this.isCustomTemplates });
 				});
 		});
+	}
+
+	saveDataBeforeChangeTemplate() {
+		if (this.itemTemplateRef) {
+			this.itemTemplateRef.saveFormDataToTemplateData();
+		} else if (this.smsTemplateRef) {
+			this.smsTemplateRef.saveSmsFormDataToTemplateData();
+		}
 	}
 
 	ngOnDestroy(): void {

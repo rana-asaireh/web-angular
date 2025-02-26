@@ -22,6 +22,7 @@ import { Translation } from '@shared/models/translations.model';
 import { ApproversData } from '@shared/models/hiring-offer.model';
 import { InviewsInvitation } from './inviews.model';
 import { Rating } from './ratings.model';
+import { SortingCriteriaModel } from './sorting-criteria.model';
 
 export interface JobSeeker {
 	updated_at: Date;
@@ -106,6 +107,7 @@ export interface JobSeeker {
 	uploaded_by: UploadedBy;
 	blacklisted: boolean;
 	account_deleted: boolean;
+	joining_date: Date;
 }
 
 export interface AgencyCandidate extends JobSeeker {
@@ -215,6 +217,7 @@ export interface Applicant {
 	job_seeker_cv?: any;
 	current_stage: CurrentStage;
 	scoring_criteria_percentage: number;
+	scoring_criteria: SortingCriteriaModel[];
 	process_logs: Stage2[];
 	stages?: Stage2[];
 	shared: any[];
@@ -309,7 +312,7 @@ export interface SelectionAction {
 }
 
 export interface InterviewSlots extends PaginatedResponse {
-	docs: InterviewSlot[] | InterviewSlotGET[];
+	docs: InterviewGETModel[];
 }
 export interface InterviewSlot {
 	_id: string;
@@ -343,6 +346,7 @@ export interface ApplicantDocument {
 	created_by: User;
 	roles: string;
 	translations: Translation;
+	updated_at: Date;
 }
 
 export interface InterviewerInfo {
@@ -375,8 +379,11 @@ export type sharedApplicant = Omit<Applicant, 'current_stage' | 'shared_status'>
 	shared_status: Omit<SharedStatus, 'stage'> & { stage: Stage };
 };
 
-export interface BulkShortlistBodyModel {
+export interface BulkBodyModel {
 	currentJobId?: string;
+	company_id?: string;
+	selected_fields?: string[];
+	selected_check_list?: string[];
 	selectedJobId?: string;
 	canApplyCandidatesToJob?: boolean;
 	selectedApplicantsIds: string[];
@@ -390,3 +397,5 @@ export enum BULK_SHORTLIST_PAGES_TYPE {
 	JOB_APPLICATIONS = 'job_applications',
 	SUGGESTED_CANDIDATES = 'suggested_candidates',
 }
+
+export type UploadCandidateCVForJobResponse = { jobseeker: string; job_application: string };

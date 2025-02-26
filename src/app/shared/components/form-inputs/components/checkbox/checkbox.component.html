@@ -33,12 +33,9 @@
 				[for]="uniqueKey"
 			>
 				{{ (input.config?.placeHolder | translate) || input['label'] | translate }}
-				<span
+				<hyr-required-field-indicator
 					*ngIf="input?.validation?.required && input.label && input.config?.showRequiredValidation"
-					[ngbTooltip]="'validation.is_required' | translate"
-					class="text-danger fs-13"
-					>*</span
-				>
+				></hyr-required-field-indicator>
 			</label>
 			<!-- For customized checkbox label -->
 			<ng-container
@@ -47,6 +44,7 @@
 			></ng-container>
 		</div>
 	</div>
+	<p class="text-color fs-13 mb-0 mt-1" *ngIf="mainHint">{{ mainHint | translate }}</p>
 </div>
 
 <!--For nested form groups-->

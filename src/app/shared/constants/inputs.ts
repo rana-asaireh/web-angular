@@ -11,9 +11,11 @@ export const CONTROLLER_TYPES = {
 	PHONE_INPUT: 'phone-input',
 	EMAIL: 'email',
 	WILD_SLIDER: 'wild-slider',
+	COLOR_PICKER: 'color-picker',
 };
 
 export const WILD_SLIDER = 'wild_slider';
+export const COLOR_PICKER = 'color_picker';
 
 export const DROPDOWN_VALUES_SECTIONS_ROUTES = {
 	JOB_SEEKER: 'job-seeker',
@@ -146,6 +148,7 @@ export enum DROPDOWN_VALUES {
 	INVIEWS_JOBS = 'inviews_jobs',
 	HUB_COMPANY_SIZE = 'hub_company_size',
 	COMMUNICATION_CHANNEL = 'communication_channel',
+	COMPANY = 'company',
 }
 
 export enum DROPDOWN_VALUES_INPUTS {
@@ -177,6 +180,7 @@ export const REMINDERS_LIST = [
 	{ _id: 'month', option: 'settings.reminders.month/s' },
 	{ _id: 'year', option: 'settings.reminders.year/s' },
 ];
+export const MAX_INPUT_CHARACTERS_LIMIT = 256;
 export const DEFAULT_LIST_LIMIT = 10;
 export const LIST_LIMIT_50 = 50;
 export const UNLIMITED_LIST_LIMIT = 1000;
@@ -198,8 +202,6 @@ export const IMAGE_EXTENSIONS = [
 	'pjpeg',
 	'pjp',
 	'png',
-	'svg',
-	'svg',
 	'ico',
 	'bmp',
 	'cur',
@@ -278,5 +280,15 @@ export const TIME_PICKER_KEYS = {
 	SECOND: 'second',
 	HOUR_IN_12H: 'hourIn12Format',
 };
+
+export enum TEXT_BOX_INPUT_TYPE {
+	COLOR = 'color',
+	EMAIL = 'email',
+	NUMBER = 'number',
+	PASSWORD = 'password',
+	TEXT = 'text',
+}
+
+export const NUMBER_OF_CANDIDATES_FILTER = [10, 25, 50];
 
 export const IS_EXPORTABLE_ALLOW_LIST = [...Object.values(INPUT_BUILDER_TYPES), BAYANATI_GRADE, VISA_MANAGEMENT];

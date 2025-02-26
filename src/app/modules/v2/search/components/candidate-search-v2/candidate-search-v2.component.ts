@@ -1,6 +1,6 @@
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { Component, OnInit } from '@angular/core';
-import { BULK_SHORTLIST_PAGES_TYPE, BulkShortlistBodyModel, JobSeekers } from '@shared/models/applicant';
+import { BULK_SHORTLIST_PAGES_TYPE, BulkBodyModel, JobSeekers } from '@shared/models/applicant';
 import { ActivatedRoute, Data, ParamMap, Params } from '@angular/router';
 import { DEFAULT_LIST_LIMIT } from '@shared/constants/inputs';
 import { CandidateSearchService } from 'src/app/modules/admin/talent-acquisition/candidate-search/services/candidate-search.service';
@@ -91,8 +91,9 @@ export class CandidateSearchV2Component implements OnInit {
 
 	routeQueryParamMapSubscribe(): void {
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
+			const candidatesNumber = +(params.get('candidatesNumber') || DEFAULT_LIST_LIMIT);
+			this.limit = this.filtersV2Service.validateCandidatesNumber(candidatesNumber);
 			this.paginationService.pagination.page = +(params.get('page') || '1');
-			this.limit = +(params.get('candidatesNumber') || DEFAULT_LIST_LIMIT);
 			this.loadCandidates();
 		});
 	}
@@ -148,11 +149,7 @@ export class CandidateSearchV2Component implements OnInit {
 		this.paginationService.changePage(event);
 	}
 
-	bulkInviteCandidates({
-		canApplyCandidatesToJob,
-		selectedApplicantsIds,
-		allPagesSelected,
-	}: BulkShortlistBodyModel): void {
+	bulkInviteCandidates({ canApplyCandidatesToJob, selectedApplicantsIds, allPagesSelected }: BulkBodyModel): void {
 		this.talentAcquisitionService.openBulkInviteCandidates({
 			canApplyCandidatesToJob,
 			selectedApplicantsIds: allPagesSelected

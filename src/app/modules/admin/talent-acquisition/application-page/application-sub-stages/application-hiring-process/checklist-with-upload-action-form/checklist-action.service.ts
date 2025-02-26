@@ -9,11 +9,13 @@ import { Applicant } from '@shared/models/applicant';
 import { CheckListItem } from '@shared/models/stages.model';
 import { VISA_MANAGEMENT, VISA_STATUSES_KEYS } from '@shared/constants/inputs';
 import { CHECKLIST_STATUS_CODE } from '@shared/constants/stages';
+import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
+import { ChecklistModalComponent } from './checklist-item/checklist-modal/checklist-modal.component';
 @Injectable({
 	providedIn: 'root',
 })
 export class ChecklistActionService {
-	constructor(private http: HttpClient) {}
+	constructor(private http: HttpClient, private modalService: NgbModal) {}
 
 	/**
 	 * get application stage checklist items values
@@ -121,4 +123,17 @@ export class ChecklistActionService {
 					!checklist.checklist.can_confirm?.length))
 		);
 	};
+
+	openChecklistApprovalModal({
+		isAccept,
+		checklistItem,
+	}: {
+		isAccept: boolean;
+		checklistItem: CheckListItem;
+	}): NgbModalRef {
+		const modal = this.modalService.open(ChecklistModalComponent, { centered: true });
+		modal.componentInstance.isAccept = isAccept;
+		modal.componentInstance.checklistItem = checklistItem;
+		return modal;
+	}
 }

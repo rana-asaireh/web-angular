@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
 import { Admin } from '@shared/models/job-post.model';
-import { Applicant, InterviewSlotGET, JobSeeker } from '@shared/models/applicant';
+import { Applicant, JobSeeker } from '@shared/models/applicant';
 import { InterviewGETModel } from '@shared/models/interview.model';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { OrgStructureService } from 'src/app/modules/admin/org-structure/service/org-structure.service';
@@ -14,7 +14,7 @@ import { Router } from '@angular/router';
 export class SharedApproveInterviewComponent implements OnInit, OnChanges {
 	@Input() jobItem!: Applicant;
 	@Input() interview!: InterviewGETModel;
-	@Input() interviewSlot!: InterviewSlotGET;
+	@Input() interviewSlot!: InterviewGETModel;
 	@Input() approver!: Admin | JobSeeker;
 	@Input() rejectedInterview!: boolean;
 	@Input() acceptedInterview!: boolean;

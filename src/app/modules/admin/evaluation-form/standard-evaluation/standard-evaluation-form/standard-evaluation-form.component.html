@@ -1,4 +1,4 @@
-<div class="w-100 d-flex flex-column justify-content-center standard-evaluation-form" *ngIf="!isLoading">
+<div class="w-100 d-flex flex-column justify-content-center standard-evaluation-form" *ngIf="!isApplyingTheme">
 	<div class="w-100 d-flex flex-column justify-content-center align-items-center pb-2">
 		<div class="w-100 mb-2">
 			<hyr-standard-evaluation-form-head
@@ -31,12 +31,7 @@
 		<h5 class="d-flex justify-content-start section-head">
 			{{ 'settings.evaluation_form.general_comments' | translate }}
 			<span> {{ 'settings.evaluation_form.justification' | translate }}</span>
-			<span
-				*ngIf="evaluationFormGeneralCommentsRequired"
-				[ngbTooltip]="'validation.is_required' | translate"
-				class="text-danger fs-13"
-				>*</span
-			>
+			<hyr-required-field-indicator *ngIf="evaluationFormGeneralCommentsRequired"></hyr-required-field-indicator>
 		</h5>
 		<hyr-form-input [input]="generalComments" [form]="form"></hyr-form-input>
 	</div>
@@ -54,10 +49,8 @@
 			[isPreview]="isPreview"
 		></hyr-interviewer-information-form>
 	</div>
-	<div class="px-4 mt-4 align-self-start d-flex" *ngIf="!isPreview">
+	<div class="px-4 mt-4 align-items-baseline d-flex" *ngIf="!isPreview">
 		<h5 class="mr-2">{{ 'talent_acquisition.score' | translate }}:</h5>
-		<span class="fs-18"
-			>{{ totalScore | number: NUMBER_ROUND_2_DIGITS }}/{{ scoreFullMark | number: '1.2-2' }}</span
-		>
+		<hyr-score class="fs-18" [currentScore]="totalScore" [maxScore]="scoreFullMark"> </hyr-score>
 	</div>
 </div>

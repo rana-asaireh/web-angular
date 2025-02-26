@@ -14,6 +14,7 @@ import { ApplicantDetailsGuard } from './guards/applicant-details.guard';
 import { CandidateSearchV2Component } from '@v2/search/components/candidate-search-v2/candidate-search-v2.component';
 import { StagesV2Component } from '@v2/jobs-v2/stages-v2/stages-v2.component';
 import { ProfileV2Component } from '@v2/profile-v2/components/profile-v2/profile-v2.component';
+import { CanDeactivateGuard } from '@shared/guards/can-deactivate-guard.guard';
 
 const routes: Routes = [
 	{
@@ -29,7 +30,12 @@ const routes: Routes = [
 		data: { isFolderRelated: true, isShowCandidatesByDefault: true },
 	},
 	{ path: 'applicant-analysis/:jobId', component: ApplicantAnalysisComponent, canActivate: [ApplicantAnalysisGuard] },
-	{ path: 'application/:jobId', canActivate: [AccessGuard], component: StagesV2Component },
+	{
+		path: 'application/:jobId',
+		canActivate: [AccessGuard],
+		canDeactivate: [CanDeactivateGuard],
+		component: StagesV2Component,
+	},
 	{
 		path: 'application-details/:applicationId',
 		canActivate: [ApplicantDetailsGuard],

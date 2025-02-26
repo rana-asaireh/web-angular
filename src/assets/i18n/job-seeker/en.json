@@ -1,5 +1,6 @@
 {
     "job_seeker": {
+        "enter_your_password_to_confirm":"Enter your password to confirm",
         "view_job_details": "View Job Details",
         "delete_account": "Delete My Account",
         "are_you_sure_you_want_to_delete_account": "Are you sure you want to delete your account?",
@@ -86,6 +87,7 @@
         "expert": "Expert",
         "skills": "Skills",
         "add_3_to_5_skills": "Add 3-5 Skills",
+        "add_up_to_5_skills": "Add Up To 5 Skills",
         "skills_and_Levels_are_required": "Skills and levels are required",
         "skill_name": "Skill Name",
         "highest_education": "Highest Education",
@@ -98,7 +100,6 @@
         "sector_experience": "Sector Experience",
         "functional_area": "Functional Area",
         "experience_level": "Experience Level",
-        "year_of_experience": "Year Of Experience",
         "please_enter_your_total_years_of_experience": "Years Of Experience",
         "last_month_salary": "Last Month Salary",
         "expected_monthly_salary": "Expected Monthly Salary",
@@ -145,7 +146,7 @@
         "years": "Years",
         "current_job_type": "Current Job Type",
         "notice_period": "Notice Period",
-        "professional_information_v2_update_success": "Professional Information updated successfully",
+        "professional_experience_update_success": "Professional Experience updated successfully",
         "personal_information_v2_update_success": "Personal Information updated successfully",
         "general_information_v2_update_success": "General Information updated successfully",
         "residency_id": "Residency Id",
@@ -230,7 +231,7 @@
         "stage_name_accept_offer": "Accept {{stageName}}",
         "offer": "Offer",
         "error_in_jobs_fetching": "Error in jobs fetching",
-        "years_of_experience": "Years of Experience",
+        "years_of_experience_v1": "Years of Experience",
         "years_of_experience_from": "Years Of Experience From",
         "years_of_experience_to": "Years Of Experience To",
         "monthly_salary_range": "Monthly Salary Range",
@@ -239,7 +240,7 @@
         "joining_date_new": "Joining Date:",
         "job_type": "Job Type",
         "account_settings": "Account Settings",
-        "current_password": "Current Password",
+        "current_password_v1": "Current Password",
         "new_password": "New Password",
         "confirm_new_password": "Confirm New Password",
         "password_changed_successfully": "Password Changed Successfully",
@@ -351,6 +352,16 @@
         "summary_update_success": "Summary updated successfully",
         "company_hint": "Must only contain alphabetical characters and numbers",
         "social_media": "Social Media",
-        "years_of_experience_hint": "Calculated automatically based on your work experience"
+        "years_of_experience_hint": "Calculated automatically based on your work experience",
+        "complete_profile":"Complete Profile",
+        "complete_profile_message":"Create your Profile by Uploading your CV or Creating it Manually",
+        "fill_manually":"Fill Manually",
+        "upload_cv_and_Fill":"Upload CV & Fill",
+        "upload_your_cv_message":"The system will automatically parse the document to extract relevant information.",
+        "upload_your_cv":"Upload your CV",
+        "parsing_process_message_v1":"We are processing your data, this might take a few moments.",
+        "upload_cv_for_parsing":"Upload CV for Parsing",
+        "cancel_cv_parsing":"Cancel CV Parsing",
+        "cancel_cv_parsing_message":"Are you sure you want to cancel the CV parsing process?"
     }
 }

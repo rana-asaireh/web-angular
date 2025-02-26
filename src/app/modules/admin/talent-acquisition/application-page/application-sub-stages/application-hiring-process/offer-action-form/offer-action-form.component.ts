@@ -280,6 +280,7 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 						isApproversFirst: $event.isApproversFirst,
 						approversUpdated: $event.approversUpdated,
 						canUpdateApprovers,
+						expiry_date: $event.expiry_date,
 					});
 				} else {
 					this.getApplicationOffers();
@@ -289,6 +290,7 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 			this.offerShared({
 				selectedOfferId: $event.selectedOfferId,
 				isApproversFirst: $event.isApproversFirst,
+				expiry_date: $event.expiry_date,
 			});
 		}
 	}

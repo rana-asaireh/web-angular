@@ -30,12 +30,16 @@ export class TimezonesService {
 	}
 
 	getUserTimeZone(timezones: Timezone[]): string | undefined {
-		const userTimeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+		const userTimeZone = this.getTimeZoneName();
 		const websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		return websiteSettings.enable_automatic_detection_timezone
 			? timezones.find(timezone => userTimeZone === timezone.name)?.name ||
 					websiteSettings.default_values?.interview_time_zone?.name ||
 					undefined
 			: websiteSettings.default_values?.interview_time_zone?.name || undefined;
+	}
+
+	getTimeZoneName(): string {
+		return Intl.DateTimeFormat().resolvedOptions().timeZone;
 	}
 }

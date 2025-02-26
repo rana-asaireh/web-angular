@@ -174,4 +174,5 @@ export interface Profile {
 	facebook_url?: string;
 	twitter_url?: string;
 	grandfather_name?: string;
+	is_profile_ai_parsed?: boolean;
 }

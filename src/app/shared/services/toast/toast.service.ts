@@ -11,4 +11,8 @@ export class ToastService {
 	remove(toast: any): void {
 		this.toasts = this.toasts.filter(t => t !== toast);
 	}
+
+	showToastMessage({ message, isWarning = false }: { message: string; isWarning?: boolean }): void {
+		this.show(message, { classname: `${isWarning ? 'bg-danger' : 'bg-success'} text-light` });
+	}
 }

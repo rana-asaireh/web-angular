@@ -132,6 +132,12 @@ export class AuthService {
 			);
 	}
 
+	validateResetPassword({ id, token }: { id: string; token: string }): Observable<{ result: boolean }> {
+		return this.http.get<{ result: boolean }>(
+			apiPaths.auth.restPassword.replace('{id}', id).replace('{token}', token),
+		);
+	}
+
 	/**
 	 * Submit a request to reset the password
 	 * @return Observable
@@ -765,6 +771,22 @@ export class AuthService {
 			.toString('base64');
 	}
 
+	doEncryption({ valueToBeEncrypted }: { valueToBeEncrypted: string }): Observable<string> {
+		return new Observable(subscribe => {
+			this.getCryptoSettings().subscribe(
+				encryptionSettings => {
+					const encryptedValue = this.encryptValue({
+						value: valueToBeEncrypted,
+						cryptoSettings: encryptionSettings,
+					});
+					subscribe.next(encryptedValue);
+				},
+				error => {
+					subscribe.error(error);
+				},
+			);
+		});
+	}
 	/**
 	 * Stores a redirect URL to redirect the user to after he completes the registration form
 	 *
