@@ -13,6 +13,7 @@ import {
 	ChangeDetectionStrategy,
 	ChangeDetectorRef,
 	SimpleChanges,
+	AfterViewChecked,
 } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { CheckListItem, Stage } from '@shared/models/stages.model';
@@ -58,7 +59,7 @@ import { isNotNullable } from '@shared/utilities/object';
 	styleUrls: ['./checklist-item.component.scss'],
 	changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class ChecklistItemComponent implements OnInit, OnChanges {
+export class ChecklistItemComponent implements OnInit, OnChanges, AfterViewChecked {
 	@Input() editableMode = true;
 	@Input() canDoActionOnJobApplication = true;
 	@Input() item!: CheckListItem;
@@ -220,6 +221,12 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			this.haveApprovers = this.item?.can_confirm?.some(approvers => {
 				return !!approvers?.approvers?.length;
 			});
+		}
+	}
+
+	ngAfterViewChecked(): void {
+		if (this.formGroup) {
+			this.ref.detectChanges();
 		}
 	}
 
@@ -950,6 +957,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				});
 				this.checklistItemUpdated.emit();
 				this.isLoading = false;
+				this.formGroup?.disable();
 			});
 	}
 
@@ -967,7 +975,11 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				this.item.input_definition?.dropdown_values_key === DROPDOWN_VALUES.UNIVERSITIES)
 		) {
 			// save selected country + city
-			return [formValues.countryForCityOrUniversity + ',' + formValues[this.item.input_definition.label]];
+			return [
+				(formValues.countryForCityOrUniversity || '') +
+					',' +
+					(formValues[this.item.input_definition.label] || ''),
+			];
 		}
 		return [formValues[this.item.input_definition?.label || '']];
 	}
