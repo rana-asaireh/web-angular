@@ -26,6 +26,7 @@
             "at_most" : "على الأكثر",
             "is_internal_data_hub" : "من مركز البيانات الداخلي",
             "is_relative" :"نسبي",
+            "compare_from_job_post" :"مقارنة من الوظيفة",
             "add_candidate_formula" : "إضافة صيغة مطابقة المرشح"
         },
         "sorting_criteria": {

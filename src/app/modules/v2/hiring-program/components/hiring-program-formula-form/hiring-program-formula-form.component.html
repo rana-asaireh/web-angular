@@ -10,6 +10,16 @@
 				[formGroup]="hiringProgramFormGroup"
 			></hyr-dynamic-input-painter>
 		</div>
+		<hyr-dynamic-input-painter
+			[inputData]="compareWithJobPostCheckbox"
+			[formGroup]="hiringProgramFormGroup"
+			(checkboxUpdated)="
+				changeInputsDependingOnMatchingFormula({
+					matchingFormula: this.hiringProgramFormGroup.value,
+					clearComparisonValue: true
+				})
+			"
+		></hyr-dynamic-input-painter>
 	</div>
 	<hyr-button
 		icon="ri-delete-bin-fill"

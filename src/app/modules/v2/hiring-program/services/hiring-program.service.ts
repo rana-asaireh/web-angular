@@ -29,6 +29,7 @@ import { Observable } from 'rxjs';
 })
 export class HiringProgramService {
 	currentUserLanguage = '';
+	compareWithJobPostOptions: Option[] = [];
 	constructor(
 		private http: HttpClient,
 		private modalService: NgbModal,
@@ -37,6 +38,28 @@ export class HiringProgramService {
 		private currentUserService: CurrentUserService,
 	) {
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
+		this.compareWithJobPostOptions = this.getCompareWithJobPostOptions();
+	}
+
+	getCompareWithJobPostOptions(): Option[] {
+		return [
+			{
+				_id: 'extra_details.minimum_education',
+				option: this.translateService.instant('settings.dropdown_values.minimum_education'),
+			},
+			{
+				_id: 'extra_details.salary_scale_units',
+				option: this.translateService.instant('man_power_plan.salary_scale_units'),
+			},
+			{
+				_id: 'extra_details.years_of_experience_from',
+				option: this.translateService.instant('man_power_plan.years_of_experience_from'),
+			},
+			{
+				_id: 'extra_details.years_of_experience_to',
+				option: this.translateService.instant('man_power_plan.years_of_experience_to'),
+			},
+		];
 	}
 
 	getAllHiringPrograms(
@@ -110,16 +133,19 @@ export class HiringProgramService {
 			internal_hiring,
 			stage_template,
 			translations: { AR: { name: arabicName }, EN: { name: englishName } },
-			matching_formula: matching_formula.map(({ is_relative, is_internal_data_hub, value, ...formula }) => {
-				return {
-					...formula,
-					is_relative: !!is_relative,
-					is_internal_data_hub: !!is_internal_data_hub,
-					value: value.map(item => {
-						return item.label || item;
-					}),
-				};
-			}),
+			matching_formula: matching_formula.map(
+				({ is_relative, is_internal_data_hub, value, compare_from_job_post, ...formula }) => {
+					return {
+						...formula,
+						is_relative: !!is_relative,
+						is_internal_data_hub: !!is_internal_data_hub,
+						compare_from_job_post: !!compare_from_job_post,
+						value: value.map(item => {
+							return item.label || item;
+						}),
+					};
+				},
+			),
 		};
 	}
 
@@ -152,9 +178,11 @@ export class HiringProgramService {
 	changeInputsDependingOnMatchingFormula({
 		selectedMatchingFormula,
 		matchingFormula,
+		clearComparisonValue,
 	}: {
 		selectedMatchingFormula: DynamicInput;
 		matchingFormula?: MatchingFormula;
+		clearComparisonValue?: boolean;
 	}): { relationDropdown: DynamicInput; comparisonValues: DynamicInput } {
 		const relationDropdown: DynamicInput = {
 			key: 'relation',
@@ -163,11 +191,14 @@ export class HiringProgramService {
 			validations: { exists: true },
 			options: this.getRelationOptions({ selectedMatchingFormula }),
 		};
-		const comparisonValues = this.changeHiringProgramFormulaValuesInput({ selectedMatchingFormula });
+		const comparisonValues = this.changeHiringProgramFormulaValuesInput({
+			selectedMatchingFormula,
+			matchingFormula,
+		});
 		if (matchingFormula) {
 			const { relation, value } = matchingFormula;
 			relationDropdown.answer = [relation];
-			comparisonValues.answer = value;
+			comparisonValues.answer = clearComparisonValue ? undefined : value;
 		}
 
 		return { relationDropdown, comparisonValues };
@@ -175,8 +206,10 @@ export class HiringProgramService {
 
 	changeHiringProgramFormulaValuesInput({
 		selectedMatchingFormula,
+		matchingFormula,
 	}: {
 		selectedMatchingFormula: DynamicInput;
+		matchingFormula?: MatchingFormula;
 	}): DynamicInput {
 		const comparisonValues: DynamicInput = {
 			...selectedMatchingFormula,
@@ -188,25 +221,42 @@ export class HiringProgramService {
 		const isDropdown = [INPUT_BUILDER_TYPES.DROPDOWN_LIST, INPUT_BUILDER_TYPES.DROPDOWN_VALUES].includes(
 			selectedMatchingFormula.type,
 		);
-		if (comparisonValues.config) {
-			comparisonValues.config.addTag = !isDropdown;
-		} else {
-			comparisonValues.config = {
-				addTag: !isDropdown,
-			};
-		}
-		const candidateFormulaValuesConfig = comparisonValues.config;
-		candidateFormulaValuesConfig.isReadOnly = false;
-		candidateFormulaValuesConfig.isDisabled = false;
-		candidateFormulaValuesConfig.multiple = true;
-		candidateFormulaValuesConfig.translationsPrefix = '';
-		comparisonValues.type =
-			selectedMatchingFormula.type === INPUT_BUILDER_TYPES.DROPDOWN_VALUES
-				? INPUT_BUILDER_TYPES.DROPDOWN_VALUES
-				: INPUT_BUILDER_TYPES.DROPDOWN_LIST;
+		comparisonValues.config = {
+			...comparisonValues.config,
+			addTag: !isDropdown,
+			isReadOnly: false,
+			isDisabled: false,
+			multiple: true,
+			translationsPrefix: '',
+		};
+		this.changeComparisonValuesTypeDependingOnComparisonWithJobPost({
+			comparisonValuesInput: comparisonValues,
+			selectedMatchingFormula,
+			compareWithJobPostValue: !!matchingFormula?.compare_from_job_post,
+		});
 		comparisonValues.keyReference = Math.random();
 
 		return comparisonValues;
+	}
+
+	changeComparisonValuesTypeDependingOnComparisonWithJobPost({
+		comparisonValuesInput,
+		selectedMatchingFormula,
+		compareWithJobPostValue,
+	}: {
+		comparisonValuesInput: DynamicInput;
+		selectedMatchingFormula: DynamicInput;
+		compareWithJobPostValue: boolean;
+	}): void {
+		comparisonValuesInput.type = compareWithJobPostValue
+			? INPUT_BUILDER_TYPES.DROPDOWN_LIST
+			: selectedMatchingFormula.type === INPUT_BUILDER_TYPES.DROPDOWN_VALUES
+			? INPUT_BUILDER_TYPES.DROPDOWN_VALUES
+			: INPUT_BUILDER_TYPES.DROPDOWN_LIST;
+
+		if (compareWithJobPostValue) {
+			comparisonValuesInput.options = this.compareWithJobPostOptions;
+		}
 	}
 
 	getRelationOptions({ selectedMatchingFormula }: { selectedMatchingFormula: DynamicInput }): Option[] {
@@ -310,6 +360,16 @@ export class HiringProgramService {
 		return {
 			key: 'is_relative',
 			label: 'settings.hiring_program.is_relative',
+			type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+			config: { hideTopLabel: true, removeControllerOnDestroy: true },
+			value,
+		};
+	}
+
+	initializeCompareWithJobPostCheckbox({ value }: { value: boolean }): DynamicInput {
+		return {
+			key: 'compare_from_job_post',
+			label: 'settings.hiring_program.compare_from_job_post',
 			type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 			config: { hideTopLabel: true, removeControllerOnDestroy: true },
 			value,

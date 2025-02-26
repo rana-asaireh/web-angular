@@ -20,12 +20,13 @@ export class HiringProgramFormulaFormComponent implements OnInit {
 	selectedJobseekerFieldInput?: DynamicInput;
 	isSelectedMatchingFormulaComposite = false;
 	isRelativeCheckboxShown = false;
+	compareWithJobPostCheckbox?: DynamicInput;
 	jobseekerInputFieldsDropdown!: DynamicInput;
 	jobseekerInputSubFields!: DynamicInput;
 	relationDropdown?: DynamicInput;
 	comparisonValues: DynamicInput = {
 		key: 'value',
-		label: 'settings.hiring_program.data',
+		label: 'settings.hiring_program.comparison_values',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		options: [],
 		validations: { exists: true },
@@ -40,13 +41,14 @@ export class HiringProgramFormulaFormComponent implements OnInit {
 	}
 
 	initializeInputs(): void {
-		const { field, sub_field, is_internal_data_hub } = this.matchingFormula || {};
+		const { field, sub_field, is_internal_data_hub, compare_from_job_post } = this.matchingFormula || {};
 		this.initializeJobseekerFieldDropdown({ field });
 		this.initializeIsInternalDataHubCheckbox({ is_internal_data_hub });
 		this.initializeIsRelativeCheckbox({ is_internal_data_hub });
 		this.initializeRelationDropdown();
 		this.handleChangeOnHiringProgramFormulaMainField({ selectedFieldId: field || '' });
 		this.initializeJobseekerSubFieldDropdown({ sub_field });
+		this.initializeCompareWithJobPostCheckbox({ compare_from_job_post });
 		this.changeInputsDependingOnMatchingFormula({ matchingFormula: this.matchingFormula });
 	}
 
@@ -60,26 +62,32 @@ export class HiringProgramFormulaFormComponent implements OnInit {
 		}
 	}
 
-	initializeRelationDropdown() {
+	initializeRelationDropdown(): void {
 		this.relationDropdown = this.hiringProgramService.initializeRelationDropdown();
 	}
 
-	initializeIsRelativeCheckbox({ is_internal_data_hub }: { is_internal_data_hub?: boolean }) {
+	initializeIsRelativeCheckbox({ is_internal_data_hub }: { is_internal_data_hub?: boolean }): void {
 		this.isRelativeCheckbox = this.hiringProgramService.initializeIsRelativeCheckbox({
 			value: !!is_internal_data_hub,
 		});
 	}
 
-	initializeIsInternalDataHubCheckbox({ is_internal_data_hub }: { is_internal_data_hub?: boolean }) {
+	initializeIsInternalDataHubCheckbox({ is_internal_data_hub }: { is_internal_data_hub?: boolean }): void {
 		this.isInternalDataHubCheckbox = this.hiringProgramService.initializeIsInternalDataHubCheckbox({
 			value: !!is_internal_data_hub,
 		});
 	}
 
-	initializeJobseekerFieldDropdown({ field }: { field?: string }) {
+	initializeJobseekerFieldDropdown({ field }: { field?: string }): void {
 		this.jobseekerInputFieldsDropdown = this.hiringProgramService.initializeJobseekerFieldDropdown({
 			jobseekerFieldsList: this.jobseekerFieldsList,
 			answer: field,
+		});
+	}
+
+	initializeCompareWithJobPostCheckbox({ compare_from_job_post }: { compare_from_job_post?: boolean }): void {
+		this.compareWithJobPostCheckbox = this.hiringProgramService.initializeCompareWithJobPostCheckbox({
+			value: !!compare_from_job_post,
 		});
 	}
 
@@ -109,7 +117,13 @@ export class HiringProgramFormulaFormComponent implements OnInit {
 		});
 	}
 
-	changeInputsDependingOnMatchingFormula({ matchingFormula }: { matchingFormula?: MatchingFormula }): void {
+	changeInputsDependingOnMatchingFormula({
+		matchingFormula,
+		clearComparisonValue = false,
+	}: {
+		matchingFormula?: MatchingFormula;
+		clearComparisonValue?: boolean;
+	}): void {
 		if (this.selectedJobseekerFieldInput) {
 			const {
 				relationDropdown,
@@ -117,10 +131,14 @@ export class HiringProgramFormulaFormComponent implements OnInit {
 			} = this.hiringProgramService.changeInputsDependingOnMatchingFormula({
 				selectedMatchingFormula: this.selectedJobseekerFieldInput,
 				matchingFormula,
+				clearComparisonValue,
 			});
 			this.isRelativeCheckboxShown = this.selectedJobseekerFieldInput.type === INPUT_BUILDER_TYPES.DATE;
 			this.comparisonValues = comparisonValues;
 			this.relationDropdown = relationDropdown;
+			if (clearComparisonValue) {
+				this.hiringProgramFormGroup.controls.value.reset();
+			}
 		}
 	}
 

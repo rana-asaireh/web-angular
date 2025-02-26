@@ -25,6 +25,7 @@
         "at_most" : "At Most",
         "is_internal_data_hub" : "Is Internal Data Hub",
         "is_relative" :"Is Relative",
+        "compare_from_job_post" :"Compare from Job Post",
         "add_candidate_formula" : "Add Candidate Matching Formula"
         },
     "sorting_criteria": {
