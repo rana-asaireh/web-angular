@@ -43,7 +43,7 @@ export class GoogleSettingsComponent implements OnChanges {
 		},
 	};
 
-	googleMEetEnabledChanged({ isGoogleMeetEnabled }: { isGoogleMeetEnabled: boolean }): void {
+	googleMeetCheckboxChanged({ isGoogleMeetEnabled }: { isGoogleMeetEnabled: boolean }): void {
 		if (isGoogleMeetEnabled) {
 			this.formGroup.get(this.googleMeetClientId.key)?.enable();
 			this.formGroup.get(this.googleMeetClientSecret.key)?.enable();
@@ -55,7 +55,9 @@ export class GoogleSettingsComponent implements OnChanges {
 
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes?.websiteSettings?.currentValue) {
-			this.googleMEetEnabledChanged({ isGoogleMeetEnabled: this.websiteSettings?.google_meet_settings?.enabled });
+			this.googleMeetCheckboxChanged({
+				isGoogleMeetEnabled: this.websiteSettings?.google_meet_settings?.enabled,
+			});
 		}
 	}
 }

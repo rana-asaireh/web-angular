@@ -923,14 +923,13 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	}
 
 	sendGoogleMeetRequest({ formValue }: { formValue: { [key: string]: string } }): void {
-		this.interviewService
-			.sendGoogleMeetRequest({ websiteSettings: this.websiteSettings })
-			.subscribe((accessToken: string | undefined) => {
-				if (accessToken) {
-					formValue.access_token = accessToken;
-					this.submitInviteInterview(formValue);
-				}
-			});
+		const clientId = this.websiteSettings?.google_meet_settings?.required_fields?.client_id;
+		this.interviewService.sendGoogleMeetRequest({ clientId }).subscribe((accessToken?: string) => {
+			if (accessToken) {
+				formValue.access_token = accessToken;
+				this.submitInviteInterview(formValue);
+			}
+		});
 	}
 
 	checkInterviewersAvailability(): Observable<void> {
@@ -1391,11 +1390,17 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		);
 	}
 
-	isGoogleMeetEnabled(formValue: any) {
+	isGoogleMeetEnabled({
+		meetingLinkType,
+		meetingLinkSource,
+	}: {
+		meetingLinkType: string;
+		meetingLinkSource: string;
+	}): boolean {
 		return (
 			this.websiteSettings?.google_meet_settings?.enabled &&
-			formValue.meetingLinkType === MEETING_LINK_TYPES.GOOGLE_MEET &&
-			formValue.meetingLinkSource === MEETING_LINK_SOURCE.GENERATED
+			meetingLinkType === MEETING_LINK_TYPES.GOOGLE_MEET &&
+			meetingLinkSource === MEETING_LINK_SOURCE.GENERATED
 		);
 	}
 }

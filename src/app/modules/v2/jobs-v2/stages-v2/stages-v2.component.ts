@@ -45,6 +45,7 @@ import { CanComponentDeactivate } from '@shared/guards/can-deactivate-guard.guar
 import { BrowsingService } from '@shared/services/browsing.service';
 import { OrgStructure } from '@shared/models/org-structure';
 import { CompanyService } from '@v2/company/_lib/services/company.service';
+import { InterviewDetails, InterviewMeetingDetails } from '@shared/models/interview.model';
 @Component({
 	selector: 'hyr-stages-v2',
 	templateUrl: './stages-v2.component.html',
@@ -714,50 +715,45 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 		if (
 			zoom_settings?.enabled &&
 			meetingLinkType === MEETING_LINK_TYPES.ZOOM &&
-			meetingLinkSource === MEETING_LINK_SOURCE.GENERATED
+			this.isMeetingLinkSourceGenerated(meetingLinkSource)
 		) {
 			this.interviewService.sendZoomRequest(this.websiteSettings).subscribe((accessToken: string | undefined) => {
 				if (accessToken) {
-					interview_details.access_token = accessToken;
-					this.submitBulkInterview(data);
+					this.handleAccessToken(accessToken, interview_details, data);
 				}
 			});
 		} else if (
 			msteams_settings?.enabled &&
 			meetingLinkType === MEETING_LINK_TYPES.MICROSOFT_TEAMS &&
-			meetingLinkSource === MEETING_LINK_SOURCE.GENERATED
+			this.isMeetingLinkSourceGenerated(meetingLinkSource)
 		) {
 			this.interviewService.sendMsRequest(this.websiteSettings).subscribe(response => {
 				if (response) {
-					interview_details.access_token = response.accessToken;
-					this.submitBulkInterview(data);
+					this.handleAccessToken(response?.accessToken, interview_details, data);
 				}
 			});
 		} else if (
 			webex_settings?.enabled &&
 			meetingLinkType === MEETING_LINK_TYPES.WEBEX &&
-			meetingLinkSource === MEETING_LINK_SOURCE.GENERATED
+			this.isMeetingLinkSourceGenerated(meetingLinkSource)
 		) {
 			this.interviewService.sendWebexRequest(this.websiteSettings).subscribe(accessToken => {
 				if (accessToken) {
-					interview_details.access_token = accessToken;
-					this.submitBulkInterview(data);
+					this.handleAccessToken(accessToken, interview_details, data);
 				}
 			});
 		}
 		if (
 			google_meet_settings?.enabled &&
 			meetingLinkType === MEETING_LINK_TYPES.GOOGLE_MEET &&
-			meetingLinkSource === MEETING_LINK_SOURCE.GENERATED
+			this.isMeetingLinkSourceGenerated(meetingLinkSource)
 		) {
-			this.interviewService
-				.sendGoogleMeetRequest({ websiteSettings: this.websiteSettings })
-				.subscribe((accessToken: string | undefined) => {
-					if (accessToken) {
-						interview_details.access_token = accessToken;
-						this.submitBulkInterview(data);
-					}
-				});
+			const clientId = this.websiteSettings?.google_meet_settings?.required_fields?.client_id;
+			this.interviewService.sendGoogleMeetRequest({ clientId }).subscribe((accessToken: string | undefined) => {
+				if (accessToken) {
+					this.handleAccessToken(accessToken, interview_details, data);
+				}
+			});
 		} else {
 			this.submitBulkInterview(data);
 		}
@@ -824,11 +820,6 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 		return this.browsingService.checkCanDeactivate({ isCanDeactivate: !this.isPopulatingCv });
 	}
 
-	ngOnDestroy(): void {
-		this.modalService.dismissAll();
-		this.socketSubscription.unsubscribe();
-	}
-
 	checkIfInterviewStage(): void {
 		const bulkInterviewObject = {
 			key: BULK_ACTIONS.INTERVIEW,
@@ -838,5 +829,21 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 		if (this.interviewStage && !this.selectionActions.includes(bulkInterviewObject)) {
 			this.selectionActions.push(bulkInterviewObject);
 		}
+	}
+
+	isMeetingLinkSourceGenerated(meetingLinkSource: string): boolean {
+		return meetingLinkSource === MEETING_LINK_SOURCE.GENERATED;
+	}
+
+	handleAccessToken(accessToken: string, interview_details: InterviewMeetingDetails, data: InterviewDetails): void {
+		if (accessToken) {
+			interview_details.access_token = accessToken;
+			this.submitBulkInterview(data);
+		}
+	}
+
+	ngOnDestroy(): void {
+		this.modalService.dismissAll();
+		this.socketSubscription.unsubscribe();
 	}
 }

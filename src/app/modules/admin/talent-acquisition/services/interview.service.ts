@@ -179,17 +179,15 @@ export class InterviewService {
 		);
 	}
 
-	sendGoogleMeetRequest({ websiteSettings }: { websiteSettings: WebsiteSettings }): Observable<string | undefined> {
+	sendGoogleMeetRequest({ clientId }: { clientId: string }): Observable<string | undefined> {
 		return new Observable(subscribe => {
-			this.authService
-				.googleMeetAuth({ clientId: websiteSettings.google_meet_settings.required_fields.client_id })
-				.subscribe(googleMeetAuthCode => {
-					this.authService
-						.sendGoogleMeetAuthCode({ googleMeetAuthCode })
-						.subscribe((result: { data: { access_token: string } }) => {
-							subscribe.next(result.data.access_token);
-						});
-				});
+			this.authService.googleMeetAuth({ clientId }).subscribe(googleMeetAuthCode => {
+				this.authService
+					.sendGoogleMeetAuthCode({ googleMeetAuthCode })
+					.subscribe((result: { data: { access_token: string } }) => {
+						subscribe.next(result.data.access_token);
+					});
+			});
 		});
 	}
 
@@ -289,56 +287,57 @@ export class InterviewService {
 		websiteSettings: WebsiteSettings;
 		meetingLinkType: string;
 	}): boolean {
+		const { google_meet_settings, msteams_settings, zoom_settings, webex_settings } = websiteSettings;
+		const isGoogleMeetEnabled = google_meet_settings?.enabled;
+		const isMsteamsEnabled = msteams_settings?.enabled;
+		const isZoomEnabled = zoom_settings?.enabled;
+		const isWebxEnabled = webex_settings?.enabled;
 		return (
-			this.isMsteamsIntegrationEnabled({ websiteSettings, meetingLinkType }) ||
-			this.iszoomIntegrationEnabled({ websiteSettings, meetingLinkType }) ||
-			this.isWebexIntegrationEnabled({ websiteSettings, meetingLinkType }) ||
-			this.isGoogleMeetIntegrationEnabled({ websiteSettings, meetingLinkType })
+			this.isMsteamsIntegrationEnabled({ isMsteamsEnabled, meetingLinkType }) ||
+			this.iszoomIntegrationEnabled({ isZoomEnabled, meetingLinkType }) ||
+			this.isWebexIntegrationEnabled({ isWebxEnabled, meetingLinkType }) ||
+			this.isGoogleMeetIntegrationEnabled({ isGoogleMeetEnabled, meetingLinkType })
 		);
 	}
 
 	isMsteamsIntegrationEnabled({
-		websiteSettings,
+		isMsteamsEnabled,
 		meetingLinkType,
 	}: {
-		websiteSettings: WebsiteSettings;
+		isMsteamsEnabled: boolean;
 		meetingLinkType: string;
 	}): boolean {
-		return websiteSettings.msteams_settings?.enabled && meetingLinkType === MEETING_LINK_TYPES.MICROSOFT_TEAMS;
+		return isMsteamsEnabled && meetingLinkType === MEETING_LINK_TYPES.MICROSOFT_TEAMS;
 	}
 
 	iszoomIntegrationEnabled({
-		websiteSettings,
+		isZoomEnabled,
 		meetingLinkType,
 	}: {
-		websiteSettings: WebsiteSettings;
+		isZoomEnabled: boolean;
 		meetingLinkType: string;
 	}): boolean {
-		return websiteSettings?.zoom_settings?.enabled && meetingLinkType === MEETING_LINK_TYPES.ZOOM;
+		return isZoomEnabled && meetingLinkType === MEETING_LINK_TYPES.ZOOM;
 	}
 
 	isWebexIntegrationEnabled({
-		websiteSettings,
+		isWebxEnabled,
 		meetingLinkType,
 	}: {
-		websiteSettings: WebsiteSettings;
+		isWebxEnabled: boolean;
 		meetingLinkType: string;
 	}): boolean {
-		return websiteSettings?.webex_settings?.enabled && meetingLinkType === MEETING_LINK_TYPES.WEBEX;
+		return isWebxEnabled && meetingLinkType === MEETING_LINK_TYPES.WEBEX;
 	}
 
 	isGoogleMeetIntegrationEnabled({
-		websiteSettings,
+		isGoogleMeetEnabled,
 		meetingLinkType,
 	}: {
-		websiteSettings: WebsiteSettings;
+		isGoogleMeetEnabled: boolean;
 		meetingLinkType: string;
 	}): boolean {
-		return (
-			websiteSettings?.google_meet_settings?.enabled &&
-			meetingLinkType !== null &&
-			meetingLinkType === MEETING_LINK_TYPES.GOOGLE_MEET
-		);
+		return isGoogleMeetEnabled && meetingLinkType === MEETING_LINK_TYPES.GOOGLE_MEET;
 	}
 
 	meetingTypeUpdated({

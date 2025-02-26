@@ -29,7 +29,11 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { GenerateAccessTokenResponse } from '@shared/models/virtual-meeting-platforms-integration.model';
-import { REGISTRARTION_REDIRECT_ROUTE, SWITCH_TO_DELEGATED_USER_DELAY } from '@shared/constants/general';
+import {
+	GOOGLE_MEET_AUTH_URL,
+	REGISTRARTION_REDIRECT_ROUTE,
+	SWITCH_TO_DELEGATED_USER_DELAY,
+} from '@shared/constants/general';
 
 @Injectable({
 	providedIn: 'root',
@@ -851,10 +855,12 @@ export class AuthService {
 		}
 
 		return new Observable(subscribe => {
-			this.googleMeetLoginWindow = window.open(
-				`https://accounts.google.com/o/oauth2/auth?response_type=code&client_id=${clientId}&redirect_uri=${window.location.origin}/assets/html/google-meet-redirect.html&scope=https://www.googleapis.com/auth/calendar.events`,
-				'_blank',
+			const redirectUri = `${window.location.origin}/assets/html/google-meet-redirect.html`;
+			const authUrl = GOOGLE_MEET_AUTH_URL.replace('{CLIENT_ID}', clientId).replace(
+				'{REDIRECT_URI}',
+				redirectUri,
 			);
+			this.googleMeetLoginWindow = window.open(authUrl, '_blank');
 
 			if (this.googleMeetChannel) {
 				this.googleMeetChannel.onmessage = (response: MessageEvent) => {
