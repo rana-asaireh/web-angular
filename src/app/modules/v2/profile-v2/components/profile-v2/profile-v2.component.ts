@@ -76,7 +76,7 @@ export class ProfileV2Component implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.showBack = window.history.length !== 1;
+		this.showBack = window?.history?.state?.navigationId > 1;
 		this.isCandidate = this.currentUser.getUserType() === USER_TYPES.JOB_SEEKER;
 		this.schemaUtils = {
 			apiCalls: {
