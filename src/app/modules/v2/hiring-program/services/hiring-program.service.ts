@@ -1,12 +1,13 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { FormArray, FormGroup } from '@angular/forms';
+import { FormArray, FormGroup, Validators } from '@angular/forms';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import {
 	ALL_OPTIONS_RELATIONS,
+	HAS_VALUE_KEY,
 	HIRING_PROGRAM_FORMULA_KEY,
 	OTHER_OPTIONS_RELATION,
 } from '@shared/constants/hiring-program';
@@ -39,6 +40,24 @@ export class HiringProgramService {
 	) {
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.compareWithJobPostOptions = this.getCompareWithJobPostOptions();
+	}
+
+	changeSubfieldValidation({
+		formGroup,
+		isHasValueRelation,
+		jobseekerInputSubFields,
+	}: {
+		formGroup: FormGroup;
+		isHasValueRelation: boolean;
+		jobseekerInputSubFields?: DynamicInput;
+	}): void {
+		const subField = formGroup.get('sub_field');
+		if (jobseekerInputSubFields?.validations) {
+			jobseekerInputSubFields.validations.exists = !isHasValueRelation;
+			jobseekerInputSubFields.keyReference = Math.random();
+		}
+		!isHasValueRelation ? subField?.setValidators([Validators.required]) : subField?.clearValidators();
+		subField?.updateValueAndValidity();
 	}
 
 	getCompareWithJobPostOptions(): Option[] {
@@ -140,7 +159,7 @@ export class HiringProgramService {
 						is_relative: !!is_relative,
 						is_internal_data_hub: !!is_internal_data_hub,
 						compare_from_job_post: !!compare_from_job_post,
-						value: value.map(item => {
+						value: value?.map(item => {
 							return item.label || item;
 						}),
 					};
@@ -214,7 +233,7 @@ export class HiringProgramService {
 		const comparisonValues: DynamicInput = {
 			...selectedMatchingFormula,
 			key: 'value',
-			label: 'settings.hiring_program.data',
+			label: 'settings.hiring_program.comparison_values',
 			type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 			validations: { exists: true },
 		};
@@ -309,9 +328,11 @@ export class HiringProgramService {
 	initializeJobseekerSubFieldDropdown({
 		selectedMatchingFormula,
 		answer,
+		isHasValueRelationSelected,
 	}: {
 		selectedMatchingFormula: DynamicInput;
 		answer?: string;
+		isHasValueRelationSelected: boolean;
 	}): DynamicInput {
 		const options = this.getSubInputOptions({ inputs: selectedMatchingFormula.children || [] });
 		return {
@@ -319,10 +340,20 @@ export class HiringProgramService {
 			label: 'settings.hiring_program.sub_field',
 			type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 			options,
-			validations: { exists: true },
+			validations: { exists: !isHasValueRelationSelected },
 			config: { removeControllerOnDestroy: true },
 			answer: [answer || ''],
 		};
+	}
+
+	checkIfHasValueRelationSelected({
+		formGroup,
+		matchingFormula,
+	}: {
+		formGroup: FormGroup;
+		matchingFormula?: MatchingFormula;
+	}): boolean {
+		return formGroup?.value?.relation ?? matchingFormula?.relation === HAS_VALUE_KEY;
 	}
 
 	getInputOptions({ inputs }: { inputs: DynamicInput[] }): Option[] {
@@ -338,13 +369,22 @@ export class HiringProgramService {
 			});
 	}
 
-	initializeRelationDropdown(): DynamicInput {
+	initializeRelationDropdown({ answer }: { answer?: string }): DynamicInput {
 		return {
 			key: 'relation',
 			label: 'settings.hiring_program.relation',
 			type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 			validations: { exists: true },
 			options: [],
+			config: {
+				currentOption: [
+					{
+						key: HAS_VALUE_KEY,
+						value: 'settings.form_builder.has_value',
+					},
+				],
+			},
+			answer: [answer || ''],
 		};
 	}
 	initializeIsInternalDataHubCheckbox({ value }: { value: boolean }): DynamicInput {

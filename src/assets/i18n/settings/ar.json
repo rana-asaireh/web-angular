@@ -5,7 +5,7 @@
             "candidate_matching_formula" : "صيغة مطابقة المرشح",
             "sub_field":"حقل فرعي مطابق",
             "relation" : "العلاقة",
-            "data" : "القيم/ة",
+            "comparison_values" : "قيم المقارنة",
             "yes" : "نعم",
             "no" : "لا",
             "both": "كلاهما",

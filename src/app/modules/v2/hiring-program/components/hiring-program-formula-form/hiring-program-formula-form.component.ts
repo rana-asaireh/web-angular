@@ -5,6 +5,7 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { HiringProgramService } from '../../services/hiring-program.service';
 import { MatchingFormula } from '@shared/models/hiring-programs.model';
+import { HAS_VALUE_KEY } from '@shared/constants/hiring-program';
 
 @Component({
 	selector: 'hyr-candidate-formula-hiring-program',
@@ -19,6 +20,7 @@ export class HiringProgramFormulaFormComponent implements OnInit {
 	selectedMatchingFormula?: DynamicInput;
 	selectedJobseekerFieldInput?: DynamicInput;
 	isSelectedMatchingFormulaComposite = false;
+	showComparisonValuesInput = true;
 	isRelativeCheckboxShown = false;
 	compareWithJobPostCheckbox?: DynamicInput;
 	jobseekerInputFieldsDropdown!: DynamicInput;
@@ -29,6 +31,7 @@ export class HiringProgramFormulaFormComponent implements OnInit {
 		label: 'settings.hiring_program.comparison_values',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		options: [],
+		config: { removeControllerOnDestroy: true },
 		validations: { exists: true },
 	};
 	isRelativeCheckbox?: DynamicInput;
@@ -41,11 +44,11 @@ export class HiringProgramFormulaFormComponent implements OnInit {
 	}
 
 	initializeInputs(): void {
-		const { field, sub_field, is_internal_data_hub, compare_from_job_post } = this.matchingFormula || {};
+		const { field, sub_field, is_internal_data_hub, compare_from_job_post, relation } = this.matchingFormula || {};
 		this.initializeJobseekerFieldDropdown({ field });
 		this.initializeIsInternalDataHubCheckbox({ is_internal_data_hub });
 		this.initializeIsRelativeCheckbox({ is_internal_data_hub });
-		this.initializeRelationDropdown();
+		this.initializeRelationDropdown({ relation });
 		this.handleChangeOnHiringProgramFormulaMainField({ selectedFieldId: field || '' });
 		this.initializeJobseekerSubFieldDropdown({ sub_field });
 		this.initializeCompareWithJobPostCheckbox({ compare_from_job_post });
@@ -57,13 +60,14 @@ export class HiringProgramFormulaFormComponent implements OnInit {
 			this.jobseekerInputSubFields = this.hiringProgramService.initializeJobseekerSubFieldDropdown({
 				selectedMatchingFormula: this.selectedMatchingFormula,
 				answer: sub_field,
+				isHasValueRelationSelected: this.matchingFormula?.relation === HAS_VALUE_KEY,
 			});
 			this.getSelectedJobseekerFieldInputFromComposite({ value: sub_field });
 		}
 	}
 
-	initializeRelationDropdown(): void {
-		this.relationDropdown = this.hiringProgramService.initializeRelationDropdown();
+	initializeRelationDropdown({ relation }: { relation?: string }): void {
+		this.relationDropdown = this.hiringProgramService.initializeRelationDropdown({ answer: relation });
 	}
 
 	initializeIsRelativeCheckbox({ is_internal_data_hub }: { is_internal_data_hub?: boolean }): void {
@@ -110,9 +114,10 @@ export class HiringProgramFormulaFormComponent implements OnInit {
 	}
 
 	resetFormulaDependentFields({ fromSubField }: { fromSubField: boolean }) {
+		const canClearRelationValue = this.hiringProgramFormGroup.value.relation !== HAS_VALUE_KEY;
 		this.hiringProgramFormGroup.patchValue({
 			...(!fromSubField && { sub_field: undefined }),
-			relation: undefined,
+			...(canClearRelationValue && { relation: undefined }),
 			value: undefined,
 		});
 	}
@@ -142,6 +147,16 @@ export class HiringProgramFormulaFormComponent implements OnInit {
 		}
 	}
 
+	relationDropdownChanged({ value }: { value: string }): void {
+		const isHasValueRelation = value === HAS_VALUE_KEY;
+		this.showComparisonValuesInput = !isHasValueRelation;
+		this.hiringProgramService.changeSubfieldValidation({
+			formGroup: this.hiringProgramFormGroup,
+			isHasValueRelation,
+			jobseekerInputSubFields: this.jobseekerInputSubFields,
+		});
+	}
+
 	getSelectedJobseekerFieldInputFromComposite({ value }: { value: string }): void {
 		this.selectedJobseekerFieldInput = this.selectedMatchingFormula?.children?.find(({ key }) => key === value);
 	}
@@ -152,6 +167,10 @@ export class HiringProgramFormulaFormComponent implements OnInit {
 		if (this.isSelectedMatchingFormulaComposite && this.selectedMatchingFormula) {
 			this.jobseekerInputSubFields = this.hiringProgramService.initializeJobseekerSubFieldDropdown({
 				selectedMatchingFormula: this.selectedMatchingFormula,
+				isHasValueRelationSelected: this.hiringProgramService.checkIfHasValueRelationSelected({
+					formGroup: this.hiringProgramFormGroup,
+					matchingFormula: this.matchingFormula,
+				}),
 			});
 			this.selectedJobseekerFieldInput = undefined;
 		} else {

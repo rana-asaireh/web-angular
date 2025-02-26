@@ -4,7 +4,7 @@
         "candidate_matching_formula" : "Candidate Matching Formula",
         "sub_field":"Matching Sub Field",
         "relation" : "Relation",
-        "data" : "Data",
+        "comparison_values" : "Comparison Values",
         "yes" : "Yes",
         "no" : "No",
         "both": "Both",

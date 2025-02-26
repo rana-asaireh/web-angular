@@ -41,17 +41,17 @@
 			[inputData]="jobseekerInputSubFields"
 			[formGroup]="hiringProgramFormGroup"
 			(dropDownChanged)="hiringProgramFormulaChanged({ value: $event.event.id, fromSubField: true })"
-			[keyReference]="jobseekerInputSubFields.keyReference"
+			[keyReference]="jobseekerInputSubFields?.keyReference"
 		></hyr-dynamic-input-painter>
 	</div>
 	<div class="col-3">
 		<hyr-dynamic-input-painter
 			[inputData]="relationDropdown"
 			[formGroup]="hiringProgramFormGroup"
-			[disabled]="!selectedJobseekerFieldInput"
+			(dropDownChanged)="relationDropdownChanged({ value: $event.event.id })"
 		></hyr-dynamic-input-painter>
 	</div>
-	<div class="col-3" *ngIf="selectedJobseekerFieldInput">
+	<div class="col-3" *ngIf="selectedJobseekerFieldInput && showComparisonValuesInput">
 		<hyr-dynamic-input-painter
 			[inputData]="comparisonValues"
 			[formGroup]="hiringProgramFormGroup"
