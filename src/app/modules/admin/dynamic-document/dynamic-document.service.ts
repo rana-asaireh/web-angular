@@ -441,15 +441,25 @@ export class DynamicDocumentService {
 	}
 
 	generateWorkExperiencesTable({ jobseeker }: { jobseeker: JobSeeker }): string {
-		const workExperience = jobseeker?.work_experiences || [];
-		if (!workExperience?.length) {
+		const workExperience = jobseeker?.work_experiences;
+		if (!workExperience || !workExperience.length) {
+			return '';
+		}
+
+		const filteredWorkExperience = workExperience.filter(({ company, job }) => company || job);
+
+		if (!filteredWorkExperience.length) {
 			return '';
 		}
 
 		return `
 			<table>
 				<tbody>
-					${workExperience.map(({ company, job }) => `<tr><td>${company}</td><td>${job}</td></tr>`).join('')}
+					${filteredWorkExperience
+						.map(({ company, job }) => {
+							return `<tr><td>${company || ''}</td><td>${job || ''}</td></tr>`;
+						})
+						.join('')}
 				</tbody>
 			</table>
 		`;
