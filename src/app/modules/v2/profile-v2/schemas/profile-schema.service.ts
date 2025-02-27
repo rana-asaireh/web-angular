@@ -17,8 +17,8 @@ import { ALPHA_NUM_DASH_REGEX, ALPHA_NUM_REGEX, NAME_REGEX } from '@shared/const
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { Profile } from '@shared/models/profile.model';
 import { USER_TYPES } from '@shared/constants/users';
-import { PipeUtilsSchema, ProfileSchemaBuilderCustomViewFields } from '@shared/models/profile-schema-builder.model';
 import { NOW } from '@shared/constants/general';
+import { PipeUtilsSchema, ProfileSchemaBuilderCustomViewFields } from '@shared/models/profile-schema-builder.model';
 @Injectable({
 	providedIn: 'root',
 })

@@ -104,6 +104,10 @@ export class JobsV2Service {
 		);
 	}
 
+	hasJobOfferExportToExcelPermission(): boolean {
+		return this.currentUserService.hasPermission(ADMIN_ROLES.JOB_OFFER_EXPORT_TO_EXCEL);
+	}
+
 	openUploadingCandidateCvModal({
 		isLoading,
 		jobseekerParsedData,
@@ -119,10 +123,6 @@ export class JobsV2Service {
 		modalReference.componentInstance.jobseekerParsedData = jobseekerParsedData;
 		modalReference.componentInstance.websiteSettings = websiteSettings;
 		return modalReference;
-	}
-
-	hasJobOfferExportToExcelPermission(): boolean {
-		return this.currentUserService.hasPermission(ADMIN_ROLES.JOB_OFFER_EXPORT_TO_EXCEL);
 	}
 
 	getSharedOffersApprovalStatuses({

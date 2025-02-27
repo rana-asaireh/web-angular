@@ -27,11 +27,11 @@ import { EmergencyContentDetail } from '@shared/models/emergency-content-detail.
 import { PopulatedEducationInformationItem } from '@shared/models/education.model';
 import { SUMMARY_OF_QUALIFICATIONS_TABLE_HEADERS } from '@shared/constants/dynamic-document';
 import { TableService } from '@shared/services/table.service';
+import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
+import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
 import { Hospital } from '@shared/models/hospital.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
-import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -315,6 +315,10 @@ export class DynamicDocumentService {
 								value: summaryOfQualificationTable,
 							},
 							{
+								name: '${Project_Location}',
+								value: this.getProjectLocations({ projectLocations, comma }),
+							},
+							{
 								name: '${First_Name_Ar}',
 								value: firstNameAr || '',
 							},
@@ -325,10 +329,6 @@ export class DynamicDocumentService {
 							{
 								name: '${Father_Name_AR}',
 								value: fatherNameAr || '',
-							},
-							{
-								name: '${Project_Location}',
-								value: this.getProjectLocations({ projectLocations, comma }),
 							},
 							{
 								name: '${Grand_Father_Name_AR}',
