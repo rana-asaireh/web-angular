@@ -15,7 +15,12 @@ import { UsersService } from 'src/app/modules/admin/users/services/users.service
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { Applicant } from '@shared/models/applicant';
 import { Timezone } from '@shared/models/timezones.model';
-import { Interviewer, InterviewGETModel, SuggestedDate } from '@shared/models/interview.model';
+import {
+	InterviewActionFormDetails,
+	Interviewer,
+	InterviewGETModel,
+	SuggestedDate,
+} from '@shared/models/interview.model';
 import { TranslateService } from '@ngx-translate/core';
 import { dateToTimeZoneUTC, fromNgbDateToDate, getDateString } from '@shared/utilities/dates';
 import { NgbActiveModal, NgbDate, NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -36,6 +41,7 @@ import { InterviewListHistoryModalComponent } from './interview-list-history-mod
 import { Stage } from '@shared/models/stages.model';
 import { TIME_ZONES, SVG_PATH, URL_REGEX } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { objectDeepCopy } from '@shared/utilities/object';
 import {
 	INTERVIEW_CHANNEL,
 	INTERVIEW_DURATIONS_CUSTOM,
@@ -69,6 +75,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	@Input() fullWidth = false;
 	@Input() editableMode = true;
 	@Input() isLoading = false;
+	@Input() submitInterviewSlots!: ({ interviewData }: { interviewData: InterviewActionFormDetails }) => void;
 	@Output() refreshApplicant: EventEmitter<void> = new EventEmitter();
 	@Output() rescheduleInterviewRequested = new EventEmitter();
 	@Output() viewInterviewersCalendarClicked = new EventEmitter();
@@ -946,6 +953,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	}
 
 	submit(): void {
+		this.isLoading = true;
 		this.interviewForm.markAllAsTouched();
 		if (
 			fromNgbDateToDate(this.interviewForm.value?.date).getTime() >
@@ -957,6 +965,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 					classname: 'bg-danger text-light',
 				},
 			);
+			this.isLoading = false;
 			return;
 		}
 		const startTime = dateToTimeZoneUTC(
@@ -986,21 +995,24 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			this.toastService.show(this.translateService.instant('talent_acquisition.end_must_greater_start'), {
 				classname: 'bg-danger text-light',
 			});
+			this.isLoading = false;
 			return;
 		}
-		if (this.interviewForm.valid) {
-			const formValue = this.interviewForm.value;
-			const interviewers: { interviewer: string; evaluation_form: string; listener: boolean }[] = [];
-			formValue.interviewers.forEach((interviewer: string) => {
-				interviewers.push({
-					interviewer,
-					evaluation_form: formValue?.evaluationForms?.[`evaluationForm${interviewer}`],
-					listener: !!formValue?.evaluationForms?.[`listener${interviewer}`],
-				});
-			});
-			formValue.interviewers = interviewers;
-			this.modal.close(formValue);
+		if (!this.interviewForm.valid) {
+			this.isLoading = false;
+			return;
 		}
+		const formValue = objectDeepCopy(this.interviewForm.value);
+		const interviewers: { interviewer: string; evaluation_form: string; listener: boolean }[] = [];
+		formValue.interviewers.forEach((interviewer: string) => {
+			interviewers.push({
+				interviewer,
+				evaluation_form: formValue?.evaluationForms?.[`evaluationForm${interviewer}`],
+				listener: !!formValue?.evaluationForms?.[`listener${interviewer}`],
+			});
+		});
+		formValue.interviewers = interviewers;
+		this.submitInterviewSlots({ interviewData: formValue });
 	}
 
 	canShowGeneratedHint() {
