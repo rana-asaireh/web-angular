@@ -47,6 +47,14 @@ export class HiringProgramCompareFromJobPostComponent implements OnInit {
 	ngOnInit(): void {
 		this.generateJobPostDropdownOptions();
 		this.getDependentFieldsAnswers();
+		this.assignJobPostDropdownValueAndPrepareDependentFields();
+	}
+
+	assignJobPostDropdownValueAndPrepareDependentFields() {
+		this.jobPostDropdownValue = this.getJobPostDropdownAnswer();
+		if (this.canShowSalaryScaleUnitsDependentFields()) {
+			this.assignSalaryScaleLevelsInputOptions();
+		}
 	}
 
 	getDependentFieldsAnswers() {
@@ -58,13 +66,16 @@ export class HiringProgramCompareFromJobPostComponent implements OnInit {
 	}
 
 	generateJobPostDropdownOptions() {
-		const jobPostDropdownAnswer = this.matchingFormula?.jobpost_dropdown || '';
+		const jobPostDropdownAnswer = this.getJobPostDropdownAnswer();
 		this.jobPostDropdown = {
 			...this.jobPostDropdown,
 			options: this.hiringProgramService.getCompareWithJobPostInputOptions(),
 			answer: [`${jobPostDropdownAnswer}`],
 		};
-		this.jobPostDropdownValue = jobPostDropdownAnswer;
+	}
+
+	getJobPostDropdownAnswer() {
+		return this.matchingFormula?.jobpost_dropdown || '';
 	}
 
 	jobPostDropdownChanged({ dropdownValue }: { dropdownValue: string }) {
