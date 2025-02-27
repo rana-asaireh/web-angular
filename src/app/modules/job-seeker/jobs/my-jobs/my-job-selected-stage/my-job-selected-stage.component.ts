@@ -21,8 +21,6 @@ export class MyJobSelectedStageComponent implements OnInit, AfterViewInit {
 
 	ngOnInit(): void {
 		this.getdocumentList();
-		console.log('TEST', this.jobItem);
-		console.log('DOCUMENT', this.documentList);
 	}
 
 	ngAfterViewInit(): void {
