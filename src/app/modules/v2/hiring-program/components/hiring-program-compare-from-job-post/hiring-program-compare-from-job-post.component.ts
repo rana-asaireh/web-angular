@@ -49,7 +49,7 @@ export class HiringProgramCompareFromJobPostComponent implements OnInit {
 		this.getDependentFieldsAnswers();
 	}
 
-	private getDependentFieldsAnswers() {
+	getDependentFieldsAnswers() {
 		this.comparisonOrder = { ...this.comparisonOrder, answer: [`${this.matchingFormula?.comparison_order || ''}`] };
 		this.salaryScaleLevel = {
 			...this.salaryScaleLevel,
@@ -58,11 +58,13 @@ export class HiringProgramCompareFromJobPostComponent implements OnInit {
 	}
 
 	generateJobPostDropdownOptions() {
+		const jobPostDropdownAnswer = this.matchingFormula?.jobpost_dropdown || '';
 		this.jobPostDropdown = {
 			...this.jobPostDropdown,
 			options: this.hiringProgramService.getCompareWithJobPostInputOptions(),
-			answer: [`${this.matchingFormula?.jobpost_dropdown || ''}`],
+			answer: [`${jobPostDropdownAnswer}`],
 		};
+		this.jobPostDropdownValue = jobPostDropdownAnswer;
 	}
 
 	jobPostDropdownChanged({ dropdownValue }: { dropdownValue: string }) {
