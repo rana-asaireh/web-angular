@@ -137,7 +137,7 @@ export function replaceAllTemplateVariablesOccurrences(
 	// Escape any special characters in the stringToBeReplaced to ensure that they are treated as literal characters in the regex.
 	const escapedStringToBeReplaced = stringToBeReplaced.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 	const regex = new RegExp(escapedStringToBeReplaced, 'g');
-	return content.replace(regex, valueToReplace);
+	return content.replace(regex, valueToReplace || '');
 }
 
 /**

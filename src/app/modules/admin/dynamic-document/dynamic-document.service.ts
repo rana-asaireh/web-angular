@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
-import { Applicant } from '@shared/models/applicant';
+import { Applicant, JobSeeker } from '@shared/models/applicant';
 import { City } from '@shared/models/countries-and-cities.model';
 import { Item } from '@shared/models/dropdown-values.model';
 import { DynamicDocument, DynamicDocumentsList, DynamicDocumentVariable } from '@shared/models/dynamic-document.model';
@@ -121,12 +121,7 @@ export class DynamicDocumentService {
 						const { job_city, job_post_title } = this.populateJobPostData(job_post);
 						const {
 							education_information,
-							work_experiences,
 							custom_fields,
-							facebook_url,
-							twitter_url,
-							linkedin_url,
-							skype_id,
 							profile_picture,
 							full_name,
 							nationality,
@@ -140,8 +135,7 @@ export class DynamicDocumentService {
 							marital_status,
 							visa_status,
 						} = jobseeker;
-						const { coordinator_name = '', coordinator_phone_number = '', translations } = hospital || {};
-
+						const { coordinator_name, coordinator_phone_number, translations } = hospital || {};
 						const { emergency_content_details = [], relative_working_in_ksu_details = [] } =
 							custom_fields || {};
 						const fullNameArFields = custom_fields?.full_name_in_ar?.[0] ?? custom_fields ?? {};
@@ -161,46 +155,6 @@ export class DynamicDocumentService {
 							lang,
 						});
 
-						let educationInformationTable = '<table><tbody>';
-						education_information?.forEach(educationLevel => {
-							educationInformationTable += `<tr><td>${
-								educationLevel.educational_qualification?.job_seeker || ''
-							}</td><td>${educationLevel.field_of_study?.job_seeker || ''}</td></tr>`;
-						});
-						educationInformationTable += '</tbody></table>';
-
-						let workExperiencesTable = '<table><tbody>';
-						work_experiences?.forEach(workExperience => {
-							workExperiencesTable += `<tr><td>${workExperience.company}</td><td>${workExperience.job}</td></tr>`;
-						});
-						workExperiencesTable += '</tbody></table>';
-
-						let socialMediaTable = '<table><tbody>';
-						if (facebook_url) {
-							socialMediaTable += `<tr><td>${this.translateService.instant(
-								'job_seeker.facebook_url',
-							)}</td><td dir="ltr">${facebook_url}</td></tr>`;
-						}
-
-						if (twitter_url) {
-							socialMediaTable += `<tr><td>${this.translateService.instant(
-								'job_seeker.twitter_url',
-							)}</td><td dir="ltr">${twitter_url}</td></tr>`;
-						}
-
-						if (linkedin_url) {
-							socialMediaTable += `<tr><td>${this.translateService.instant(
-								'job_seeker.linkedin_url',
-							)}</td><td dir="ltr">${linkedin_url}</td></tr>`;
-						}
-
-						if (skype_id) {
-							socialMediaTable += `<tr><td>${this.translateService.instant(
-								'job_seeker.skype',
-							)}</td><td dir="ltr">${skype_id}</td></tr>`;
-						}
-
-						socialMediaTable += '</tbody></table>';
 						let logoFullPath = '';
 						if (theme?.logo) {
 							logoFullPath = apiPaths.files.getFile.replace(
@@ -210,26 +164,28 @@ export class DynamicDocumentService {
 						}
 
 						const variablesToReplace = [
-							{ name: '${Job_Title}', value: job_post_title || '' },
+							{ name: '${Job_Title}', value: job_post_title },
 							{ name: '${Applicant_Name}', value: full_name },
 							{ name: '${Date}', value: yearMonthDay(generateDateObject(new Date())) },
 							{
 								name: '${Candidate_Nationality}',
 								value: nationality?.job_seeker,
 							},
-							{ name: '${Candidate_ID_Number}', value: national_id || '' },
+							{ name: '${Candidate_ID_Number}', value: national_id },
 							{
 								name: '${Candidate_Visa_Status}',
-								value: (visa_status as Item)?.job_seeker || '',
+								value: (visa_status as Item)?.job_seeker,
 							},
 							{
 								name: '${Candidate_Address}',
-								value: `${current_city_of_residence?.job_seeker}, ${current_country_of_residence?.job_seeker}`,
+								value: [current_city_of_residence?.job_seeker, current_country_of_residence?.job_seeker]
+									.filter(Boolean)
+									.join(comma),
 							},
 							{ name: '${Candidate_Phone_Number}', value: mobile_number },
 							{
 								name: '${The_City_Of_Work}',
-								value: job_city?.map((jobCity: City) => jobCity.job_post)?.join(comma) || '',
+								value: job_city?.map((jobCity: City) => jobCity.job_post)?.join(comma),
 							},
 							{ name: '${Candidate_Email}', value: email },
 							{ name: '${Candidate_Gender}', value: gender?.job_seeker },
@@ -243,7 +199,7 @@ export class DynamicDocumentService {
 							},
 							{
 								name: '${Candidate_Date_Of_Birth}',
-								value: yearMonthDay(generateDateObject(date_of_birth)),
+								value: date_of_birth ? yearMonthDay(generateDateObject(date_of_birth)) : '',
 							},
 							{
 								name: '${Candidate_Marital_Status}',
@@ -255,23 +211,25 @@ export class DynamicDocumentService {
 							},
 							{
 								name: '${Candidate_Education_Levels}',
-								value: educationInformationTable,
+								value: this.generateEducationInformationTable({ jobseeker }),
 							},
 							{
 								name: '${Candidate_Work_Experience}',
-								value: workExperiencesTable,
+								value: this.generateWorkExperiencesTable({ jobseeker }),
 							},
 							{
 								name: '${Candidate_Social_Media}',
-								value: socialMediaTable,
+								value: this.generateSocialMediaTable({ jobseeker }),
 							},
 							{
 								name: '${Candidate_Profile_Pic}',
-								value: `<img src=${apiPaths.files.getFile.replace('{file_key}', profile_picture)} />`,
+								value: profile_picture
+									? `<img src=${apiPaths.files.getFile.replace('{file_key}', profile_picture)} />`
+									: '',
 							},
 							{
 								name: '${Hospital_Name}',
-								value: translations?.[lang]?.job_post || '',
+								value: translations?.[lang]?.job_post,
 							},
 							{
 								name: '${Hospital_Location}',
@@ -296,15 +254,15 @@ export class DynamicDocumentService {
 							},
 							{
 								name: '${Logo}',
-								value: `<img src="${logoFullPath}" alt="company logo"/>`,
+								value: logoFullPath ? `<img src="${logoFullPath}" alt="company logo"/>` : '',
 							},
 							{
 								name: '${Relative_Name}',
-								value: relative_working_in_ksu_details[0]?._relative_name__text_input || '',
+								value: relative_working_in_ksu_details[0]?._relative_name__text_input,
 							},
 							{
 								name: '${Relative_Position_Title}',
-								value: relative_working_in_ksu_details[0]?._relative_position_text_input || '',
+								value: relative_working_in_ksu_details[0]?._relative_position_text_input,
 							},
 							{
 								name: '${Candidate_Emergency_Details}',
@@ -320,15 +278,15 @@ export class DynamicDocumentService {
 							},
 							{
 								name: '${First_Name_Ar}',
-								value: firstNameAr || '',
+								value: firstNameAr,
 							},
 							{
 								name: '${Last_Name_Ar}',
-								value: lastNameAr || '',
+								value: lastNameAr,
 							},
 							{
 								name: '${Father_Name_AR}',
-								value: fatherNameAr || '',
+								value: fatherNameAr,
 							},
 							{
 								name: '${Grand_Father_Name_AR}',
@@ -480,6 +438,84 @@ export class DynamicDocumentService {
 		});
 
 		this.replaceVariablesAndResolve(documentContent, data, variablesToReplace, subscribe, currentAnswer);
+	}
+
+	generateWorkExperiencesTable({ jobseeker }: { jobseeker: JobSeeker }): string {
+		const workExperience = jobseeker?.work_experiences;
+		const filteredWorkExperience = workExperience?.filter(({ company, job }) => company || job);
+
+		if (!filteredWorkExperience?.length) {
+			return '';
+		}
+
+		return `
+			<table>
+				<tbody>
+					${filteredWorkExperience
+						.map(({ company, job }) => {
+							return `<tr><td>${company || ''}</td><td>${job || ''}</td></tr>`;
+						})
+						.join('')}
+				</tbody>
+			</table>
+		`;
+	}
+
+	generateEducationInformationTable({ jobseeker }: { jobseeker: JobSeeker }): string {
+		const filteredEducation =
+			jobseeker?.education_information?.filter(
+				({ educational_qualification, field_of_study }) =>
+					educational_qualification?.job_seeker || field_of_study?.job_seeker,
+			) || [];
+
+		if (!filteredEducation.length) {
+			return '';
+		}
+
+		return `
+			<table>
+				<tbody>
+					${filteredEducation
+						.map(
+							({ educational_qualification, field_of_study }) =>
+								`<tr><td>${educational_qualification?.job_seeker || ''}</td><td>${
+									field_of_study?.job_seeker || ''
+								}</td></tr>`,
+						)
+						.join('')}
+				</tbody>
+			</table>
+		`;
+	}
+
+	generateSocialMediaTable({ jobseeker }: { jobseeker: JobSeeker }): string {
+		const { facebook_url, twitter_url, linkedin_url, skype_id } = jobseeker;
+
+		const socialMediaLinks = [
+			{ label: 'facebook_url', value: facebook_url },
+			{ label: 'twitter_url', value: twitter_url },
+			{ label: 'linkedin_url', value: linkedin_url },
+			{ label: 'skype', value: skype_id },
+		].filter(({ value }) => value);
+
+		if (!socialMediaLinks.length) {
+			return '';
+		}
+
+		return `
+			<table>
+				<tbody>
+					${socialMediaLinks
+						.map(
+							({ label, value }) =>
+								`<tr><td>${this.translateService.instant(
+									`job_seeker.${label}`,
+								)}</td><td dir="ltr">${value}</td></tr>`,
+						)
+						.join('')}
+				</tbody>
+			</table>
+		`;
 	}
 
 	getHospitalLocation({ hospital }: { hospital: Hospital }): string {
