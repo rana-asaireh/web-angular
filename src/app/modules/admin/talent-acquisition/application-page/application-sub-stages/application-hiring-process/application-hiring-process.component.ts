@@ -9,7 +9,7 @@ import {
 	SimpleChanges,
 	ViewChild,
 } from '@angular/core';
-import { FormArray, FormGroup } from '@angular/forms';
+import { FormGroup } from '@angular/forms';
 import { NgbActiveModal, NgbModal, NgbTimeStruct } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { Applicant, CurrentStage } from '@shared/models/applicant';
@@ -826,21 +826,10 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		this.interviewActionFromEditMode = true;
 		this.interviewFormSubmitted = false;
 		this.interviewForm.reset();
-		this.resetAdditionalInformation();
 		this.interviewForm.enable();
 		this.hasActiveInterview = false;
 		this.selectedDates = {};
 		this.hasActiveInterview = false;
-	}
-
-	resetAdditionalInformation() {
-		Object.values((this.interviewForm?.controls?.additional_information as FormGroup).controls).forEach(value => {
-			if (value instanceof FormArray) {
-				value.clear();
-			} else {
-				value.reset();
-			}
-		});
 	}
 
 	inviteToInterview(): void {
