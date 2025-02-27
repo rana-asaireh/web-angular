@@ -128,10 +128,6 @@ export class CurrentUserService {
 		);
 	}
 
-	getLayoutDirection(): string {
-		return this.getCurrentLanguage() === LANGUAGE.AR ? 'rtl' : 'ltr';
-	}
-
 	getUserPermissions(user?: User): string[] {
 		if (!user) {
 			user = this.getUserData()?.user;

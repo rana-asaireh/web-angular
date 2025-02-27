@@ -21,7 +21,6 @@ import { InputBase } from '../../input-base';
 import { WILD_REGEX } from '@shared/constants/general';
 import { formInputSize } from '@shared/models/form-input.model';
 import { DynamicInputPainterService } from '@shared/components/input-builder/dynamic-input-painter/dynamic-input-painter.service';
-import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 @Component({
 	selector: 'hyr-text-box',
 	templateUrl: './text-box.component.html',
@@ -46,11 +45,7 @@ export class TextBoxComponent implements OnInit, AfterViewInit, OnChanges {
 	// to detect changes in min and max properties inside this.input.validation
 	private validationDiffer: KeyValueDiffer<string, number> | undefined;
 
-	constructor(
-		private differs: KeyValueDiffers,
-		private dynamicInputPainterService: DynamicInputPainterService,
-		currentUserService: CurrentUserService,
-	) {
+	constructor(private differs: KeyValueDiffers, private dynamicInputPainterService: DynamicInputPainterService) {
 		this.input = {
 			value: '',
 			controlType: '',
@@ -63,7 +58,7 @@ export class TextBoxComponent implements OnInit, AfterViewInit, OnChanges {
 			config: {},
 		};
 
-		this.layoutDirection = currentUserService.getLayoutDirection();
+		this.layoutDirection = document?.dir;
 	}
 
 	validateMin(): void {
