@@ -23,6 +23,7 @@ import { ConfirmRankModalComponent } from './components/action-modals/add-rank-m
 import { ApplicationDocumentsModalComponent } from 'src/app/modules/admin/talent-acquisition/application-page/application-sub-stages/application-documents/application-documents-modal.component';
 import { ApplicationDocumentsListComponent } from 'src/app/modules/admin/talent-acquisition/application-page/application-sub-stages/application-documents/application-documents-list/application-documents-list.component';
 import { CcStakeholderModule } from '@modules/v2/cc-stakeholder/stakeholder.module';
+import { SalaryScaleModule } from '@v2/salary-scale/salary-scale.module';
 
 const declarations = [
 	ApplicantActionsListComponent,
@@ -59,6 +60,7 @@ const declarations = [
 		NgbCollapseModule,
 		NgbButtonsModule,
 		CcStakeholderModule,
+		SalaryScaleModule,
 	],
 	exports: [declarations],
 })

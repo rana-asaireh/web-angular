@@ -1,0 +1,15 @@
+<ng-container *ngIf="salaryScaleLevels?.length">
+	<h6>{{ 'man_power_plan.salary_scale_levels' | translate }}</h6>
+	<div class="row row-gap-2 flex-grow-all-children mb-3">
+		<hyr-dynamic-input-painter
+			*ngFor="let salaryScaleLevelsSchema of salaryScaleLevelsSchemas; index as targetIndex; let last = last"
+			class="col-lg-6"
+			[ngClass]="{ 'd-none': salaryScaleLevelsSchema.config?.isReadOnly }"
+			[inputData]="salaryScaleLevelsSchema"
+			[formGroup]="salaryScaleLevelsFormGroup"
+			(dropDownChanged)="
+						salaryScaleDropdownChanged({last ,targetIndex , event: $event })
+					"
+		></hyr-dynamic-input-painter>
+	</div>
+</ng-container>

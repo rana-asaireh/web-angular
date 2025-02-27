@@ -24,6 +24,7 @@ export class ApplyToJobModalComponent implements OnInit {
 	@Output() appliedToJob = new EventEmitter<any>();
 	@Output() closeModal = new EventEmitter<any>();
 	formGroup = new FormGroup({});
+	selectedSalaryScaleUnits: string[] = [];
 	currentUserLanguage = '';
 	jobsList: InputBase<string> = new Dropdown({
 		key: 'jobsList',
@@ -52,14 +53,24 @@ export class ApplyToJobModalComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.formGroup.addControl('jobsList', this.inputsGenerator.generateFormControl(this.jobsList));
+		this.getJobsList({});
+	}
 
-		this.getJobsList();
+	salaryScaleUnitsChanged({ selectedSalaryScaleUnits }: { selectedSalaryScaleUnits: string[] }) {
+		this.selectedSalaryScaleUnits = selectedSalaryScaleUnits;
+		this.formGroup.patchValue({ jobsList: undefined });
+		this.getJobsList({ searchedValue: '' });
 	}
 
 	// get list of jobs to select the applied stage destination
-	getJobsList(event?: any): any {
+	getJobsList({ searchedValue = '' }: { searchedValue?: string }): void {
 		this.candidateSearchService
-			.getJobsList(this.currentJobPost || '', event?.data?.term, this.userId)
+			.getJobsList({
+				jobPostId: this.currentJobPost || '',
+				term: searchedValue,
+				userId: this.userId,
+				salaryScaleUnits: this.selectedSalaryScaleUnits,
+			})
 			.subscribe((jobsList: any) => {
 				this.jobsList.options = jobsList.docs.map((job: any, index: any) => {
 					return {
