@@ -21,6 +21,8 @@ export class MyJobSelectedStageComponent implements OnInit, AfterViewInit {
 
 	ngOnInit(): void {
 		this.getdocumentList();
+		console.log('TEST', this.jobItem);
+		console.log('DOCUMENT', this.documentList);
 	}
 
 	ngAfterViewInit(): void {
@@ -63,5 +65,9 @@ export class MyJobSelectedStageComponent implements OnInit, AfterViewInit {
 			}
 			this.uploadDocument(this.jobItem._id, documentArr);
 		}
+	}
+
+	get hasDocuments(): boolean {
+		return !!this.documentList?.length;
 	}
 }
