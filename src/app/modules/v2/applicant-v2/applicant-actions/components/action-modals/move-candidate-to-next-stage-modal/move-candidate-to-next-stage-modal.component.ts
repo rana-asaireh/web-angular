@@ -149,7 +149,7 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 	}
 
 	closeConfirmationModal(htmlProfile?: string): void {
-		const { notifyCandidate = false, cc_stakeholders = false } = this.formGroup.value;
+		const { notify_candidate: notifyCandidate = false, cc_stakeholders = false } = this.formGroup.value;
 		const result = {
 			applicantDataId: this.applicantData._id,
 			nextStageId: this.nextStage._id,

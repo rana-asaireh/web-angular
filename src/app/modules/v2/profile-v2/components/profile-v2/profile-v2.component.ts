@@ -15,6 +15,7 @@ import {
 	RegistrationForm,
 	RegistrationFormStep,
 	RegistrationFormSection,
+	RegistrationFormExtendedFields,
 } from '@shared/models/registration-form.model';
 import { Tag } from '@shared/models/tag.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
@@ -38,7 +39,7 @@ import { ADMIN_ROLES } from '@shared/constants/roles';
 	styleUrls: ['./profile-v2.component.scss'],
 })
 export class ProfileV2Component implements OnInit {
-	extendedFields: { [key: string]: DynamicInput[] } = {};
+	extendedFields: RegistrationFormExtendedFields = {};
 	profile!: Profile;
 	customSections: Schema[] = [];
 	applicantObject!: Applicant;
@@ -75,7 +76,7 @@ export class ProfileV2Component implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.showBack = window.history.length !== 1;
+		this.showBack = window?.history?.state?.navigationId > 1;
 		this.isCandidate = this.currentUser.getUserType() === USER_TYPES.JOB_SEEKER;
 		this.schemaUtils = {
 			apiCalls: {
@@ -253,6 +254,8 @@ export class ProfileV2Component implements OnInit {
 			this.schema = this.profileSchemaService.getProfileSchema({
 				isHiringProcessProfile: false,
 				profileData: this.profile,
+				extendedFields: this.extendedFields,
+				pipeUtils: this.schemaUtils.pipe,
 			});
 		});
 	}

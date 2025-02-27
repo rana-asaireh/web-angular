@@ -239,17 +239,19 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 	}
 
 	getJobDetails(jobId: string): void {
-		this.talentAcquisitionService.getJobPostById(jobId).subscribe((data: JobPost) => {
-			this.jobDetails = data;
-			this.prepareJobDisplayData();
-			this.setupStagesList(data.stages_clone);
-			this.getApplicantsList(
-				this.jobId,
-				this.activeStage,
-				this.paginationService.pagination.page,
-				this.urlParams,
-			);
-		});
+		this.talentAcquisitionService
+			.getJobPostById({ id: jobId, agencyId: this.route.snapshot.queryParams?.agency })
+			.subscribe(data => {
+				this.jobDetails = data;
+				this.prepareJobDisplayData();
+				this.setupStagesList(data.stages_clone);
+				this.getApplicantsList(
+					this.jobId,
+					this.activeStage,
+					this.paginationService.pagination.page,
+					this.urlParams,
+				);
+			});
 	}
 
 	candidateMovedToNextStage(): void {
@@ -747,26 +749,23 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 	}
 
 	submitBulkInterview(data: any): void {
+		const { interview_details, applications } = data;
+		const { toDate, toTime, timeZone, interviewTimeType, interviewers, approvers } = interview_details;
+
 		const endsAt = dateToTimeZoneUTC(
-			Date.UTC(
-				data.interview_details.toDate.year,
-				data.interview_details.toDate.month - 1,
-				data.interview_details.toDate.day,
-				data.interview_details.toTime.hour,
-				data.interview_details.toTime.minute,
-				0,
-			),
-			data.interview_details.timeZone,
+			Date.UTC(toDate.year, toDate.month - 1, toDate.day, toTime.hour, toTime.minute, 0),
+			timeZone,
 		);
 
 		const interview = {
-			type: data.interview_details.interviewTimeType,
-			interviewers: data.interview_details.interviewers,
-			slots: getInterviewPayloadSlots(data.interview_details),
+			type: interviewTimeType,
+			interviewers,
+			slots: getInterviewPayloadSlots(interview_details),
 			ends_at: endsAt,
+			approvers,
 		};
 		const body = {
-			applications: data.applications,
+			applications,
 			interview_details: interview,
 		};
 		const params = {

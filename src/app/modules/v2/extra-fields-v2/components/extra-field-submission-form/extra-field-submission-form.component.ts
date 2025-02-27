@@ -10,6 +10,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { REDIRECT_AFTER_TIME } from '@shared/constants/general';
 import { ExtraFieldsServiceInterface } from '@v2/extra-fields-v2/services/extra-fields-interface.service';
 import { ExtraField } from '@shared/models/extra-field.model';
+import { EXTRA_FIELD_GROUP } from '@shared/constants/extra-fields';
 
 @Component({
 	selector: 'hyr-extra-field-submission-form',
@@ -21,6 +22,7 @@ export class ExtraFieldSubmissionFormComponent implements OnInit {
 	@Input() extraFieldsService!: ExtraFieldsServiceInterface;
 	@Input() translationPrefix!: string;
 	@Input() showTranslatedLabels = false;
+	removeControllerOnDestroy = false;
 	formGroup: FormGroup = new FormGroup({});
 	isImportable: DynamicInput = {
 		key: 'is_importable',
@@ -74,6 +76,7 @@ export class ExtraFieldSubmissionFormComponent implements OnInit {
 		this.route.paramMap.subscribe(params => {
 			this.extraFieldItemId = params.get('id') as string;
 			this.group = params.get('group') as string;
+			this.removeControllerOnDestroy = this.group === EXTRA_FIELD_GROUP.INTERVIEW_FORM;
 			this.extraFieldItemId ? this.getExtraFieldItem() : (this.isLoading = false);
 		});
 	}
@@ -95,6 +98,7 @@ export class ExtraFieldSubmissionFormComponent implements OnInit {
 			this.formGroup,
 			this.extraField,
 			this.showTranslatedLabels,
+			this.removeControllerOnDestroy,
 		);
 		if (!this.showExtraInputs) {
 			return inputBuilderData;
