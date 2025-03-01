@@ -22,18 +22,19 @@
 					(tagsAdded)="generateTags($event)"
 					(actionPerformed)="reloadApplication.emit($event)"
 				></hyr-applicant-actions-list>
-				<div class="d-flex flex-column align-items-end">
+				<div class="d-flex justify-content-center align-items-baseline flex-grow-1 flex-sm-grow-0">
 					<span
-						class="text-primary font-weight-bold text-truncate-one-line current-stage-container"
+						class="text-primary font-weight-bold text-truncate-one-line current-stage-container px-2 p-sm-0"
 						[ngbTooltip]="currentStageDisplayName"
 					>
 						{{ currentStageDisplayName }}
 					</span>
 					<span
 						*ngIf="weightedFormTotalScore"
-						class="text-primary font-weight-bold text-truncate-lg-one-line text-wrap tooltip-lg-none d-block"
+						class="text-primary font-weight-bold text-truncate-lg-one-line text-wrap tooltip-lg-none d-block border-left px-2 mt-2 mt-md-0 ml-md-2"
 					>
-						{{ 'settings.stages_builder.calculated_score' | translate }}: {{ weightedFormTotalScore }}%
+						{{ 'settings.stages_builder.calculated_score' | translate }}:
+						<span class="font-weight-bold text-primary"> {{ weightedFormTotalScore }}% </span>
 					</span>
 				</div>
 			</div>
