@@ -714,6 +714,7 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 		const { zoom_settings, msteams_settings, webex_settings, google_meet_settings } = this.websiteSettings || {};
 		const isGeneratedMeetingLink = this.isMeetingLinkSourceGenerated({ meetingLinkSource });
 
+		// TODO: Refactor this to use a switch statement
 		if (zoom_settings?.enabled && meetingLinkType === MEETING_LINK_TYPES.ZOOM && isGeneratedMeetingLink) {
 			this.interviewService.sendZoomRequest(this.websiteSettings).subscribe((accessToken: string | undefined) => {
 				if (accessToken) {

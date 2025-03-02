@@ -3,7 +3,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent, MODAL_TYPES } from '@shared/components/modal/modal.component';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { Observable } from 'rxjs';
+import { map, Observable, switchMap } from 'rxjs';
 import { TalentAcquisitionService } from './talent-acquisition.service';
 import { EVALUATION_APPROVAL_STATUS } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
@@ -180,16 +180,10 @@ export class InterviewService {
 	}
 
 	sendGoogleMeetRequest({ clientId }: { clientId: string }): Observable<string | undefined> {
-		return new Observable(subscribe => {
-			this.authService.googleMeetAuth({ clientId }).subscribe(googleMeetAuthCode => {
-				this.authService.sendGoogleMeetAuthCode({ googleMeetAuthCode });
-				this.authService
-					.sendGoogleMeetAuthCode({ googleMeetAuthCode })
-					.subscribe(({ data: { access_token } }) => {
-						subscribe.next(access_token);
-					});
-			});
-		});
+		return this.authService.googleMeetAuth({ clientId }).pipe(
+			switchMap(googleMeetAuthCode => this.authService.sendGoogleMeetAuthCode({ googleMeetAuthCode })),
+			map((result: { data: { access_token: string } }) => result.data.access_token),
+		);
 	}
 
 	openEvaluationFormsModal(

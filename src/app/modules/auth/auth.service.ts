@@ -30,7 +30,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { GenerateAccessTokenResponse } from '@shared/models/virtual-meeting-platforms-integration.model';
 import { REGISTRARTION_REDIRECT_ROUTE, SWITCH_TO_DELEGATED_USER_DELAY } from '@shared/constants/general';
-import { GOOGLE_MEET_AUTH_URL } from '@shared/constants/interview-integration';
+import { GOOGLE_MEET_AUTH_URL, GOOGLE_MEET_REDIRECTION_URL } from '@shared/constants/google-meet-auth';
 
 @Injectable({
 	providedIn: 'root',
@@ -876,16 +876,11 @@ export class AuthService {
 	}: {
 		googleMeetAuthCode: string;
 	}): Observable<{ data: { access_token: string; token_type: string; expires_in: number; scope: string } }> {
-		return this.http
-			.post<{ data: { access_token: string; token_type: string; expires_in: number; scope: string } }>(
-				apiPaths.auth.sendGoogleMeetAuthCode,
-				{
-					code: googleMeetAuthCode,
-					redirect_uri: `${window.location.origin}/assets/html/google-meet-redirect.html`,
-				},
-			)
-			.pipe(data => {
-				return data;
-			});
+		return this.http.post<{
+			data: { access_token: string; token_type: string; expires_in: number; scope: string };
+		}>(apiPaths.auth.sendGoogleMeetAuthCode, {
+			code: googleMeetAuthCode,
+			redirect_uri: GOOGLE_MEET_REDIRECTION_URL,
+		});
 	}
 }
