@@ -175,6 +175,7 @@ export interface WebsiteSettings {
 	vacancy_based_success_stage_restriction_enabled: boolean;
 	hiring_program_enabled: boolean;
 	is_custom_dropdown_enabled?: boolean;
+	google_meet_settings: ActiveService;
 }
 
 export type WebsiteSettingsTranslationsFields = {

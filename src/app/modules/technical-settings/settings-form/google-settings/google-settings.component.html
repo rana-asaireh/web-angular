@@ -1,0 +1,20 @@
+<h6 class="fs-16">
+	{{ 'technical_settings.google_meet' | translate }}
+</h6>
+<div class="row">
+	<div class="col-md-12 d-flex justify-content-start mb-2">
+		<hyr-dynamic-input-painter
+			[inputData]="googleMeetEnabled"
+			[formGroup]="formGroup"
+			(checkboxUpdated)="googleMeetCheckboxChanged($event.event.control.value)"
+		></hyr-dynamic-input-painter>
+	</div>
+	<div class="col-md-4">
+		<hyr-dynamic-input-painter [inputData]="googleMeetClientId" [formGroup]="formGroup">
+		</hyr-dynamic-input-painter>
+	</div>
+	<div class="col-md-4">
+		<hyr-dynamic-input-painter [inputData]="googleMeetClientSecret" [formGroup]="formGroup">
+		</hyr-dynamic-input-painter>
+	</div>
+</div>

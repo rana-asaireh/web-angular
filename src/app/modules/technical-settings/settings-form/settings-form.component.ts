@@ -1719,6 +1719,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_share_with_client,
 				enable_offer_expiration_date,
 				hiring_program_enabled,
+				google_meet_settings,
 			} = websiteSettings;
 			let formValue: any = {};
 			this.isMultiEmployerEnable = {
@@ -1841,6 +1842,9 @@ export class SettingsFormComponent implements OnInit {
 			formValue.zoom_api_link = zoom_settings?.required_fields?.api_link;
 			formValue.zoom_client_id = zoom_settings?.required_fields?.client_id;
 			formValue.zoom_client_secret = zoom_settings?.required_fields?.client_secret;
+			formValue.google_meet_enabled = !!google_meet_settings?.enabled;
+			formValue.google_meet_client_id = google_meet_settings?.required_fields?.client_id;
+			formValue.google_meet_client_secret = google_meet_settings?.required_fields?.client_secret;
 			formValue.inviews_enabled = !!inviews_settings?.enabled;
 			formValue.inviews_api_link = inviews_settings?.required_fields?.api_link;
 			formValue.inviews_secret_key = inviews_settings?.required_fields?.secret_key;
@@ -2313,6 +2317,7 @@ export class SettingsFormComponent implements OnInit {
 				job_post_job_type,
 				enable_offer_expiration_date,
 				hiring_program_enabled,
+				google_meet_enabled,
 			} = this.formGroup.value;
 
 			const {
@@ -2329,6 +2334,8 @@ export class SettingsFormComponent implements OnInit {
 				fake_emails_restriction,
 				password_life_time_excluded_users,
 				multi_factor_authentication_excluded_users,
+				google_meet_client_id,
+				google_meet_client_secret,
 			} = this.formGroup.getRawValue();
 
 			this.isSubmitting = true;
@@ -2398,6 +2405,9 @@ export class SettingsFormComponent implements OnInit {
 				inviews_api_link,
 				inviews_secret_key,
 				default_currency,
+				google_meet_enabled,
+				google_meet_client_id,
+				google_meet_client_secret,
 				...(head_scripts && {
 					head_scripts,
 				}),

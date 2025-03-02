@@ -170,3 +170,9 @@ export interface interviewTimeSlot {
 	jobseeker?: string;
 	application?: string;
 }
+
+export interface InterviewMeetingDetails {
+	access_token: string;
+	meetingLinkType: string;
+	meetingLinkSource: string;
+}

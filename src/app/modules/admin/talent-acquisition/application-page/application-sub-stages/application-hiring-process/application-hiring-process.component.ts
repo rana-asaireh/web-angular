@@ -878,6 +878,13 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 					formValue.meetingLinkSource === MEETING_LINK_SOURCE.GENERATED
 				) {
 					this.sendWebexRequest({ formValue });
+				} else if (
+					this.isGoogleMeetEnabled({
+						...formValue,
+						isGoogleMeetSettingEnabled: this.websiteSettings?.google_meet_settings?.enabled,
+					})
+				) {
+					this.sendGoogleMeetRequest({ formValue });
 				} else {
 					this.submitInviteInterview(formValue);
 				}
@@ -915,6 +922,16 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 
 	sendZoomRequest({ formValue }: { formValue: any }): void {
 		this.interviewService.sendZoomRequest(this.websiteSettings).subscribe((accessToken: string | undefined) => {
+			if (accessToken) {
+				formValue.access_token = accessToken;
+				this.submitInviteInterview(formValue);
+			}
+		});
+	}
+
+	sendGoogleMeetRequest({ formValue }: { formValue: { [key: string]: string } }): void {
+		const clientId = this.websiteSettings?.google_meet_settings?.required_fields?.client_id;
+		this.interviewService.sendGoogleMeetRequest({ clientId }).subscribe((accessToken?: string) => {
 			if (accessToken) {
 				formValue.access_token = accessToken;
 				this.submitInviteInterview(formValue);
@@ -1391,6 +1408,22 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 				this.weightedActionFormData = data;
 				this.ref?.detectChanges();
 			});
+	}
+
+	isGoogleMeetEnabled({
+		meetingLinkType,
+		meetingLinkSource,
+		isGoogleMeetSettingEnabled,
+	}: {
+		meetingLinkType: string;
+		meetingLinkSource: string;
+		isGoogleMeetSettingEnabled: boolean;
+	}): boolean {
+		return (
+			isGoogleMeetSettingEnabled &&
+			meetingLinkType === MEETING_LINK_TYPES.GOOGLE_MEET &&
+			meetingLinkSource === MEETING_LINK_SOURCE.GENERATED
+		);
 	}
 
 	ngOnDestroy(): void {
