@@ -19,6 +19,13 @@
 		<hyr-form-input
 			[input]="jobsList"
 			[form]="formGroup"
-			(dropDownSearch)="getJobsList({ searchedValue: $event.data.term })"
+			(dropDownSearch)="
+				getJobsList({
+					term: $event.data.term,
+					salaryScaleUnits: this.selectedSalaryScaleUnits,
+					jobPostId: this.currentJobPost || '',
+					userId: this.userId || ''
+				})
+			"
 		></hyr-form-input> </ng-template
 ></hyr-modal-wrapper>
