@@ -62,7 +62,7 @@ export class InviteCandidateToJobModalComponent implements OnInit {
 	// get list of jobs to select the applied stage destination
 	getJobsList(event?: any): any {
 		this.candidateSearchService
-			.getJobsList({ jobPostId: this.currentJobPost, term: event?.data?.term })
+			.getJobsList({ jobPostId: this.currentJobPost || '', term: event?.data?.term })
 			.subscribe((jobsList: any) => {
 				this.jobsList.options = jobsList.docs.map((job: any, index: any) => {
 					return {

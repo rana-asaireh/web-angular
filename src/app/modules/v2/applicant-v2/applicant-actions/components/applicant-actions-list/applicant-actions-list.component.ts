@@ -142,7 +142,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 					? 'supre_to_move_this_candidate_to_applied'
 					: 'invite_candidate_to_apply',
 				modal: settings.can_apply_candidate_to_job ? this.applyToJobModal : this.inviteCandidateToJobModal,
-				size: settings.can_apply_candidate_to_job ? 'lg' : '',
+				size: settings.can_apply_candidate_to_job ? 'lg' : 'md',
 				isAllowed: this.isAllowedCheck[APPLICANT_ACTIONS_KEYS.APPLY_APPLICANT](),
 			});
 		}
