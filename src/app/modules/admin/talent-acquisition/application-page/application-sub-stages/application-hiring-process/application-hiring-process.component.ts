@@ -876,7 +876,12 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 					formValue.meetingLinkSource === MEETING_LINK_SOURCE.GENERATED
 				) {
 					this.sendWebexRequest({ formValue });
-				} else if (this.isGoogleMeetEnabled(formValue)) {
+				} else if (
+					this.isGoogleMeetEnabled({
+						...formValue,
+						isGoogleMeetSettingEnabled: this.websiteSettings?.google_meet_settings?.enabled,
+					})
+				) {
 					this.sendGoogleMeetRequest({ formValue });
 				} else {
 					this.submitInviteInterview(formValue);
@@ -1393,12 +1398,14 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	isGoogleMeetEnabled({
 		meetingLinkType,
 		meetingLinkSource,
+		isGoogleMeetSettingEnabled,
 	}: {
 		meetingLinkType: string;
 		meetingLinkSource: string;
+		isGoogleMeetSettingEnabled: boolean;
 	}): boolean {
 		return (
-			this.websiteSettings?.google_meet_settings?.enabled &&
+			isGoogleMeetSettingEnabled &&
 			meetingLinkType === MEETING_LINK_TYPES.GOOGLE_MEET &&
 			meetingLinkSource === MEETING_LINK_SOURCE.GENERATED
 		);
