@@ -981,7 +981,6 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 				isDisabled,
 				removeControllerOnDestroy: true,
 			},
-			value,
 			...(value && { answer: [`${value}`] }),
 		};
 	}
@@ -1003,7 +1002,6 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 				isSwitch: true,
 				removeControllerOnDestroy: true,
 			},
-			value,
 			...(value && { answer: [`${value}`] }),
 		};
 	}
