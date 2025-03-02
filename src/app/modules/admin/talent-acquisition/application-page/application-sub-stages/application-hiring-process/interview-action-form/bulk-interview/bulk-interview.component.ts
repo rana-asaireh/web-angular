@@ -50,7 +50,7 @@ import { FIXED_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Stage } from '@shared/models/stages.model';
 import { SVG_PATH, URL_REGEX } from '@shared/constants/general';
-import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { INPUT_BUILDER_TYPES, MAX_INPUT_CHARACTERS_LONG_LIMIT } from '@shared/constants/inputs';
 import {
 	INTERVIEW_CHANNEL,
 	INTERVIEW_DURATIONS_CUSTOM,
@@ -488,7 +488,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 			validation: {
 				required: true,
 				pattern: URL_REGEX,
-				max: 2048,
+				max: MAX_INPUT_CHARACTERS_LONG_LIMIT,
 			},
 			config: {
 				isDisabled: !this.editableMode,
