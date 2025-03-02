@@ -4,7 +4,7 @@ import { FormGroup } from '@angular/forms';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { JobPostGETModel } from '@shared/models/job-post.model';
+import { JobPostGETModel, JobsListParams } from '@shared/models/job-post.model';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
@@ -24,6 +24,7 @@ export class ApplyToJobModalComponent implements OnInit {
 	@Output() appliedToJob = new EventEmitter<any>();
 	@Output() closeModal = new EventEmitter<any>();
 	formGroup = new FormGroup({});
+	selectedSalaryScaleUnits: string[] = [];
 	currentUserLanguage = '';
 	jobsList: InputBase<string> = new Dropdown({
 		key: 'jobsList',
@@ -53,14 +54,31 @@ export class ApplyToJobModalComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.formGroup.addControl('jobsList', this.inputsGenerator.generateFormControl(this.jobsList));
+		this.getJobsList({
+			jobPostId: this.currentJobPost || '',
+			userId: this.userId || '',
+		});
+	}
 
-		this.getJobsList();
+	salaryScaleUnitsChanged({ selectedSalaryScaleUnits }: { selectedSalaryScaleUnits: string[] }) {
+		this.selectedSalaryScaleUnits = selectedSalaryScaleUnits || [];
+		this.formGroup.controls?.jobsList?.reset();
+		this.getJobsList({
+			salaryScaleUnits: this.selectedSalaryScaleUnits,
+			jobPostId: this.currentJobPost || '',
+			userId: this.userId || '',
+		});
 	}
 
 	// get list of jobs to select the applied stage destination
-	getJobsList(event?: any): any {
+	getJobsList({ term = '', salaryScaleUnits = [], userId = '', jobPostId = '' }: JobsListParams): void {
 		this.candidateSearchService
-			.getJobsList(this.currentJobPost || '', event?.data?.term, this.userId)
+			.getJobsList({
+				jobPostId,
+				term,
+				userId,
+				salaryScaleUnits,
+			})
 			.subscribe((jobsList: any) => {
 				this.jobsList.options = jobsList.docs.map((job: any, index: any) => {
 					return {
