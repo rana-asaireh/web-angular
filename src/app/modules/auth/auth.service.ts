@@ -852,7 +852,7 @@ export class AuthService {
 		}
 
 		return new Observable(subscribe => {
-			const redirectUri = `${window.location.origin}/assets/html/google-meet-redirect.html`;
+			const redirectUri = GOOGLE_MEET_REDIRECTION_URL;
 			const authUrl = GOOGLE_MEET_AUTH_URL.replace('{CLIENT_ID}', clientId).replace(
 				'{REDIRECT_URI}',
 				redirectUri,
