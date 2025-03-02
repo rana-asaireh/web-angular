@@ -181,7 +181,7 @@ export const REMINDERS_LIST = [
 	{ _id: 'year', option: 'settings.reminders.year/s' },
 ];
 export const MAX_INPUT_CHARACTERS_LIMIT = 256;
-export const MAX_INPUT_CHARACTERS_LIMIT_LONG = 2048;
+export const MAX_INPUT_CHARACTERS_LONG_LIMIT = 2048;
 export const DEFAULT_LIST_LIMIT = 10;
 export const LIST_LIMIT_50 = 50;
 export const UNLIMITED_LIST_LIMIT = 1000;
