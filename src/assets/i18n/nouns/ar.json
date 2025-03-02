@@ -1,6 +1,6 @@
 {
     "nouns": {
-        "year_v1": {
+        "year": {
             "none": "",
             "singular": "{{count}} سنة",
             "two": "سنتين",
