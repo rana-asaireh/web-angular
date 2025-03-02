@@ -18,6 +18,7 @@ export class HiringProgramFormulaFormComponent implements OnInit {
 	@Input() matchingFormula?: MatchingFormula;
 	@Output() removedHiringProgramFormula = new EventEmitter();
 	SALARY_SCALE_UNITS_KEY = SALARY_SCALE_UNITS_KEY;
+	HAS_VALUE_KEY = HAS_VALUE_KEY;
 	selectedMatchingFormula?: DynamicInput;
 	selectedJobseekerFieldInput?: DynamicInput;
 	isSelectedMatchingFormulaComposite = false;

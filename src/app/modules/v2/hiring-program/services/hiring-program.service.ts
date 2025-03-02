@@ -204,13 +204,9 @@ export class HiringProgramService {
 		selectedMatchingFormula: DynamicInput;
 		matchingFormula?: MatchingFormula;
 	}): { relationDropdown: DynamicInput; comparisonValues: DynamicInput } {
-		const relationDropdown: DynamicInput = {
-			key: 'relation',
-			label: 'settings.hiring_program.relation',
-			type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-			validations: { exists: true },
+		const relationDropdown: DynamicInput = this.initializeRelationDropdown({
 			options: this.getRelationOptions({ selectedMatchingFormula }),
-		};
+		});
 		const comparisonValues = this.changeHiringProgramFormulaValuesInput({
 			selectedMatchingFormula,
 		});
@@ -349,14 +345,15 @@ export class HiringProgramService {
 			});
 	}
 
-	initializeRelationDropdown({ relation }: { relation?: string }): DynamicInput {
+	initializeRelationDropdown({ relation, options = [] }: { relation?: string; options?: Option[] }): DynamicInput {
 		return {
 			key: 'relation',
 			label: 'settings.hiring_program.relation',
 			type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 			validations: { exists: true },
-			options: [],
+			options,
 			config: {
+				removeControllerOnDestroy: true,
 				currentOption: [
 					{
 						key: HAS_VALUE_KEY,

@@ -17,4 +17,4 @@ export const ALL_OPTIONS_RELATIONS: Option[] = [
 	{ _id: '$lte', option: '<=' },
 ];
 
-export const SALARY_SCALE_UNITS_KEY = 'salary_scale_units';
+export const SALARY_SCALE_UNITS_KEY = 'extra_details.salary_scale_units';

@@ -11,6 +11,7 @@
 			></hyr-dynamic-input-painter>
 		</div>
 		<hyr-dynamic-input-painter
+			*ngIf="hiringProgramFormGroup.value?.relation !== HAS_VALUE_KEY"
 			[inputData]="compareWithJobPostCheckbox"
 			[formGroup]="hiringProgramFormGroup"
 			(checkboxUpdated)="
