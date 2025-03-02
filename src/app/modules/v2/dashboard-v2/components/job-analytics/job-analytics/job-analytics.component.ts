@@ -700,7 +700,10 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 			this.prepareOfferForLoad(data);
 		});
 		this.modal.componentInstance.pageChanged.subscribe((data: FilterPayload) => {
-			this.prepareOfferForLoad(data);
+			this.prepareOfferForLoad({
+				...data,
+				isRejectedOfferType: this.modal.componentInstance.isRejectedOfferType,
+			});
 		});
 	}
 
@@ -725,7 +728,7 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 			...(acceptance_date_from?.day && { acceptance_date_from: yearMonthDay(acceptance_date_from) }),
 			...(acceptance_date_to?.day && { acceptance_date_to: yearMonthDay(acceptance_date_to) }),
 		};
-		this.loadOffers(objectWithoutNullableDataV2(params), isRejectedOfferType || true);
+		this.loadOffers(objectWithoutNullableDataV2(params), isRejectedOfferType || false);
 	}
 
 	loadOffers(params: { page?: number; job_title?: string }, isRejectedOfferType: boolean): void {
