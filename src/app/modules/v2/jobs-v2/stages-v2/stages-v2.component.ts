@@ -712,11 +712,9 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 		const { interview_details } = data;
 		const { meetingLinkType, meetingLinkSource } = interview_details;
 		const { zoom_settings, msteams_settings, webex_settings, google_meet_settings } = this.websiteSettings || {};
-		if (
-			zoom_settings?.enabled &&
-			meetingLinkType === MEETING_LINK_TYPES.ZOOM &&
-			this.isMeetingLinkSourceGenerated(meetingLinkSource)
-		) {
+		const isGeneratedMeetingLink = this.isMeetingLinkSourceGenerated({ meetingLinkSource });
+
+		if (zoom_settings?.enabled && meetingLinkType === MEETING_LINK_TYPES.ZOOM && isGeneratedMeetingLink) {
 			this.interviewService.sendZoomRequest(this.websiteSettings).subscribe((accessToken: string | undefined) => {
 				if (accessToken) {
 					this.handleAccessToken(accessToken, interview_details, data);
@@ -725,28 +723,23 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 		} else if (
 			msteams_settings?.enabled &&
 			meetingLinkType === MEETING_LINK_TYPES.MICROSOFT_TEAMS &&
-			this.isMeetingLinkSourceGenerated(meetingLinkSource)
+			isGeneratedMeetingLink
 		) {
 			this.interviewService.sendMsRequest(this.websiteSettings).subscribe(response => {
 				if (response) {
 					this.handleAccessToken(response?.accessToken, interview_details, data);
 				}
 			});
-		} else if (
-			webex_settings?.enabled &&
-			meetingLinkType === MEETING_LINK_TYPES.WEBEX &&
-			this.isMeetingLinkSourceGenerated(meetingLinkSource)
-		) {
+		} else if (webex_settings?.enabled && meetingLinkType === MEETING_LINK_TYPES.WEBEX && isGeneratedMeetingLink) {
 			this.interviewService.sendWebexRequest(this.websiteSettings).subscribe(accessToken => {
 				if (accessToken) {
 					this.handleAccessToken(accessToken, interview_details, data);
 				}
 			});
-		}
-		if (
+		} else if (
 			google_meet_settings?.enabled &&
 			meetingLinkType === MEETING_LINK_TYPES.GOOGLE_MEET &&
-			this.isMeetingLinkSourceGenerated(meetingLinkSource)
+			isGeneratedMeetingLink
 		) {
 			const clientId = this.websiteSettings?.google_meet_settings?.required_fields?.client_id;
 			this.interviewService.sendGoogleMeetRequest({ clientId }).subscribe((accessToken: string | undefined) => {
@@ -831,15 +824,13 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 		}
 	}
 
-	isMeetingLinkSourceGenerated(meetingLinkSource: string): boolean {
+	isMeetingLinkSourceGenerated({ meetingLinkSource }: { meetingLinkSource: string }): boolean {
 		return meetingLinkSource === MEETING_LINK_SOURCE.GENERATED;
 	}
 
 	handleAccessToken(accessToken: string, interview_details: InterviewMeetingDetails, data: InterviewDetails): void {
-		if (accessToken) {
-			interview_details.access_token = accessToken;
-			this.submitBulkInterview(data);
-		}
+		interview_details.access_token = accessToken;
+		this.submitBulkInterview(data);
 	}
 
 	ngOnDestroy(): void {

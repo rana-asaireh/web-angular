@@ -29,11 +29,8 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { GenerateAccessTokenResponse } from '@shared/models/virtual-meeting-platforms-integration.model';
-import {
-	GOOGLE_MEET_AUTH_URL,
-	REGISTRARTION_REDIRECT_ROUTE,
-	SWITCH_TO_DELEGATED_USER_DELAY,
-} from '@shared/constants/general';
+import { REGISTRARTION_REDIRECT_ROUTE, SWITCH_TO_DELEGATED_USER_DELAY } from '@shared/constants/general';
+import { GOOGLE_MEET_AUTH_URL } from '@shared/constants/interview-integration';
 
 @Injectable({
 	providedIn: 'root',
@@ -863,9 +860,9 @@ export class AuthService {
 			this.googleMeetLoginWindow = window.open(authUrl, '_blank');
 
 			if (this.googleMeetChannel) {
-				this.googleMeetChannel.onmessage = (response: MessageEvent) => {
-					if (response.data) {
-						subscribe.next(response.data);
+				this.googleMeetChannel.onmessage = ({ data }) => {
+					if (data) {
+						subscribe.next(data);
 					}
 					this.googleMeetChannel?.close();
 				};

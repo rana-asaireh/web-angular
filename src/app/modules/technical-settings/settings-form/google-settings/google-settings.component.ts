@@ -1,6 +1,5 @@
 import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { GOOGLE_MEET_DISABLED, GOOGLE_MEET_ENABLED } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
@@ -45,9 +44,13 @@ export class GoogleSettingsComponent implements OnChanges {
 	};
 
 	googleMeetCheckboxChanged({ isGoogleMeetEnabled }: { isGoogleMeetEnabled: boolean }): void {
-		const action = isGoogleMeetEnabled ? GOOGLE_MEET_ENABLED : GOOGLE_MEET_DISABLED;
-		this.formGroup.get(this.googleMeetClientId.key)?.[action]();
-		this.formGroup.get(this.googleMeetClientSecret.key)?.[action]();
+		if (isGoogleMeetEnabled) {
+			this.formGroup.get(this.googleMeetClientId.key)?.enable();
+			this.formGroup.get(this.googleMeetClientSecret.key)?.enable();
+		} else {
+			this.formGroup.get(this.googleMeetClientId.key)?.disable();
+			this.formGroup.get(this.googleMeetClientSecret.key)?.disable();
+		}
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {

@@ -28,8 +28,6 @@ export const MAX_SALARY_RANGE_VALUE = 1000000;
 export const NOW = 'now';
 export const SWITCH_TO_DELEGATED_USER_DELAY = 1500;
 export const LONG_DEBOUNCE_TIME = 800;
-export const GOOGLE_MEET_ENABLED = 'enable';
-export const GOOGLE_MEET_DISABLED = 'disable';
 export const REQUEST_STATUS = {
 	PENDING: 'pending',
 	DONE: 'done',
@@ -354,6 +352,3 @@ export enum QUEUE_JOB_STATUS {
 export enum QUEUE_JOB_ACTION_TYPE {
 	CV_POPULATING = 'cv_populating',
 }
-
-export const GOOGLE_MEET_AUTH_URL =
-	'https://accounts.google.com/o/oauth2/auth?response_type=code&client_id={CLIENT_ID}&redirect_uri={REDIRECT_URI}&scope=https://www.googleapis.com/auth/calendar.events';

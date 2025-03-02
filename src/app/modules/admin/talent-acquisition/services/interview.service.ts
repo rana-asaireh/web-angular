@@ -182,10 +182,11 @@ export class InterviewService {
 	sendGoogleMeetRequest({ clientId }: { clientId: string }): Observable<string | undefined> {
 		return new Observable(subscribe => {
 			this.authService.googleMeetAuth({ clientId }).subscribe(googleMeetAuthCode => {
+				this.authService.sendGoogleMeetAuthCode({ googleMeetAuthCode });
 				this.authService
 					.sendGoogleMeetAuthCode({ googleMeetAuthCode })
-					.subscribe((result: { data: { access_token: string } }) => {
-						subscribe.next(result.data.access_token);
+					.subscribe(({ data: { access_token } }) => {
+						subscribe.next(access_token);
 					});
 			});
 		});
