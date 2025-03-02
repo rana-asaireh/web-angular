@@ -803,7 +803,7 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 				path: apiPaths.dashboard.exportDashboardJobs,
 			})
 			.subscribe(() => {
-				this.toastService.show(this.translateService.instant('dashboard.export_dashboard_to_excel_v1'), {
+				this.toastService.show(this.translateService.instant('dashboard.export_dashboard_to_excel'), {
 					classname: 'bg-success text-light',
 				});
 			});
