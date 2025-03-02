@@ -90,13 +90,16 @@ export class WebsiteSettingsService {
 
 	updateMetaTags(websiteSettings: WebsiteSettings): void {
 		this.metaService.updateMeta([
-			{ name: META_TAGS_NAMES.TITLE, content: websiteSettings.main_site_title || websiteSettings.company_name },
-			{ name: META_TAGS_NAMES.DESCRIPTION, content: websiteSettings.site_description },
-			{ name: META_TAGS_NAMES.TYPE, content: 'domain' },
-			{ name: META_TAGS_NAMES.URL, content: window.location.origin },
-			{ name: META_TAGS_NAMES.KEYWORDS, content: websiteSettings.site_keywords?.toString() },
 			{
-				name: META_TAGS_NAMES.IMAGE,
+				name: `og:${META_TAGS_NAMES.TITLE}`,
+				content: websiteSettings.main_site_title || websiteSettings.company_name,
+			},
+			{ name: `og:${META_TAGS_NAMES.DESCRIPTION}`, content: websiteSettings.site_description },
+			{ name: `og:${META_TAGS_NAMES.TYPE}`, content: 'domain' },
+			{ name: `og:${META_TAGS_NAMES.URL}`, content: window.location.origin },
+			{ name: `og:${META_TAGS_NAMES.KEYWORDS}`, content: websiteSettings.site_keywords?.toString() },
+			{
+				name: `og:${META_TAGS_NAMES.IMAGE}`,
 				content: websiteSettings.default_social_sharing_image
 					? apiPaths.files.getFile.replace(
 							'{file_key}',
