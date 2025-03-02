@@ -9,6 +9,7 @@ import { InternalBenchmarkItem } from '@shared/models/internal-database.model';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { Filters } from '@shared/models/filterAccordionSection.model';
 import { LANGUAGE } from '@shared/constants/website-settings';
+import { JobPosts, JobsListParams } from '@shared/models/job-post.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -76,12 +77,7 @@ export class CandidateSearchService {
 		jobPostId = '',
 		userId = '',
 		salaryScaleUnits = [],
-	}: {
-		term?: string;
-		jobPostId?: string;
-		userId?: string;
-		salaryScaleUnits?: string[];
-	}): Observable<any> {
+	}: JobsListParams): Observable<JobPosts> {
 		return this.http
 			.get(apiPaths.jobSeeker.jobPost, {
 				params: {
