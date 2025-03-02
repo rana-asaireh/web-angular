@@ -57,19 +57,25 @@ export class ApplyToJobModalComponent implements OnInit {
 	}
 
 	salaryScaleUnitsChanged({ selectedSalaryScaleUnits }: { selectedSalaryScaleUnits: string[] }) {
-		this.selectedSalaryScaleUnits = selectedSalaryScaleUnits;
+		this.selectedSalaryScaleUnits = selectedSalaryScaleUnits || [];
 		this.formGroup.patchValue({ jobsList: undefined });
-		this.getJobsList({ searchedValue: '' });
+		this.getJobsList({ searchedValue: '', salaryScaleUnits: this.selectedSalaryScaleUnits });
 	}
 
 	// get list of jobs to select the applied stage destination
-	getJobsList({ searchedValue = '' }: { searchedValue?: string }): void {
+	getJobsList({
+		searchedValue = '',
+		salaryScaleUnits = [],
+	}: {
+		searchedValue?: string;
+		salaryScaleUnits?: string[];
+	}): void {
 		this.candidateSearchService
 			.getJobsList({
 				jobPostId: this.currentJobPost || '',
 				term: searchedValue,
 				userId: this.userId,
-				salaryScaleUnits: this.selectedSalaryScaleUnits,
+				salaryScaleUnits,
 			})
 			.subscribe((jobsList: any) => {
 				this.jobsList.options = jobsList.docs.map((job: any, index: any) => {

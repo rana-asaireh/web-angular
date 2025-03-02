@@ -55,7 +55,7 @@ export class SalaryScaleLevelsDropdownsComponent implements OnInit {
 	}
 
 	get salaryScaleLevelsFormGroup(): FormGroup {
-		return this.formGroup.get('salary_scale_units') as FormGroup;
+		return this.formGroup.get(this.salaryScaleUnitsControlName) as FormGroup;
 	}
 
 	generateSalaryScaleLevels(): void {

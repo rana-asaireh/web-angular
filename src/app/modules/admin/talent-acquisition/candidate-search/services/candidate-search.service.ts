@@ -78,16 +78,18 @@ export class CandidateSearchService {
 		userId = '',
 		salaryScaleUnits = [],
 	}: JobsListParams): Observable<JobPosts> {
+		const params = {
+			published: true,
+			expired: false,
+			title: term,
+			current_job_post: jobPostId,
+			exlcude_jobs_for_jobseeker: userId,
+			salary_scale_units: salaryScaleUnits,
+		};
+
 		return this.http
 			.get(apiPaths.jobSeeker.jobPost, {
-				params: {
-					published: true,
-					expired: false,
-					title: term,
-					current_job_post: jobPostId,
-					exlcude_jobs_for_jobseeker: userId,
-					salary_scale_units: salaryScaleUnits,
-				},
+				params,
 			})
 			.pipe(
 				map((data: any) => {
