@@ -266,7 +266,9 @@ export class DynamicDocumentService {
 							},
 							{
 								name: '${Candidate_Profile_Pic}',
-								value: `<img src=${apiPaths.files.getFile.replace('{file_key}', profile_picture)} />`,
+								value: profile_picture
+									? `<img src="${apiPaths.files.getFile.replace('{file_key}', profile_picture)}"/>`
+									: '<img alt=" " />',
 							},
 							{
 								name: '${Hospital_Name}',
