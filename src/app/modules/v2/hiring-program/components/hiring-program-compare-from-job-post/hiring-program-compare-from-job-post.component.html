@@ -9,14 +9,14 @@
 	</div>
 	<div class="col-3" *ngIf="canShowSalaryScaleUnitsDependentFields()">
 		<hyr-dynamic-input-painter
-			[inputData]="comparisonOrder"
+			[inputData]="salaryScaleLevel"
 			[formGroup]="hiringProgramFormGroup"
 			[keyReference]="jobPostDropdown?.keyReference"
 		></hyr-dynamic-input-painter>
 	</div>
 	<div class="col-3" *ngIf="canShowSalaryScaleUnitsDependentFields()">
 		<hyr-dynamic-input-painter
-			[inputData]="salaryScaleLevel"
+			[inputData]="comparisonOrder"
 			[formGroup]="hiringProgramFormGroup"
 			[keyReference]="jobPostDropdown?.keyReference"
 		></hyr-dynamic-input-painter>

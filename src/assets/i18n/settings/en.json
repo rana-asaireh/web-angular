@@ -27,9 +27,9 @@
         "is_relative" :"Is Relative",
         "compare_from_job_post" :"Compare from Job Post",
         "add_candidate_formula" : "Add Candidate Matching Formula",
-        "job_post_dropdown": "JobPost Dropdown",
+        "job_post_dropdown": "Job Post Dropdown",
         "salary_scale_level": "Salary Scale Level",
-        "comparison_order": "Comparison Order"
+        "comparison_order": "Allowed Grade Difference"
         },
     "sorting_criteria": {
         "sorting_criteria": "Sorting Criteria",

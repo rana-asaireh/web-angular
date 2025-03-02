@@ -60,6 +60,7 @@
 		"
 	>
 		<hyr-dynamic-input-painter
+			*ngIf="hiringProgramFormGroup.value?.relation !== HAS_VALUE_KEY"
 			[inputData]="comparisonValues"
 			[formGroup]="hiringProgramFormGroup"
 			[keyReference]="comparisonValues?.keyReference"

@@ -150,18 +150,12 @@ export class HiringProgramService {
 			stage_template,
 			translations: { AR: { name: arabicName }, EN: { name: englishName } },
 			matching_formula: matching_formula.map(
-				({
-					is_relative = false,
-					is_internal_data_hub = false,
-					value,
-					compare_from_job_post = false,
-					...formula
-				}) => {
+				({ is_relative, is_internal_data_hub, value, compare_from_job_post, ...formula }) => {
 					return {
 						...formula,
-						is_relative,
-						is_internal_data_hub,
-						compare_from_job_post,
+						is_relative: !!is_relative,
+						is_internal_data_hub: !!is_internal_data_hub,
+						compare_from_job_post: !!compare_from_job_post,
 						value: value?.map(item => {
 							return item.label || item;
 						}),

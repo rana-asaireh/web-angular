@@ -30,7 +30,7 @@
             "add_candidate_formula" : "إضافة صيغة مطابقة المرشح",
             "job_post_dropdown": "القائمة المنسدلة للوظيفة",
             "salary_scale_level": "مستويات سلم الرواتب",
-            "comparison_order": "Comparison Order"
+            "comparison_order": "الفارق المسموح للدرجة"
         },
         "sorting_criteria": {
             "sorting_criteria": "معيار الترتيب",
