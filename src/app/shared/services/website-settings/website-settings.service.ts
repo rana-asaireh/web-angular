@@ -96,7 +96,7 @@ export class WebsiteSettingsService {
 			{ name: META_TAGS_NAMES.URL, content: window.location.origin },
 			{ name: META_TAGS_NAMES.KEYWORDS, content: websiteSettings.site_keywords?.toString() },
 			{
-				name: META_TAGS_NAMES.IMAGE,
+				name: `og:${META_TAGS_NAMES.IMAGE}`,
 				content: websiteSettings.default_social_sharing_image
 					? apiPaths.files.getFile.replace(
 							'{file_key}',
