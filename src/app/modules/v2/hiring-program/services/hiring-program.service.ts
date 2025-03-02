@@ -10,6 +10,7 @@ import {
 	HAS_VALUE_KEY,
 	HIRING_PROGRAM_FORMULA_KEY,
 	OTHER_OPTIONS_RELATION,
+	SALARY_SCALE_UNITS_KEY,
 } from '@shared/constants/hiring-program';
 import { DROPDOWN_VALUES_INPUTS, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
@@ -56,29 +57,25 @@ export class HiringProgramService {
 			jobseekerInputSubFields.validations.exists = !isHasValueRelation;
 			jobseekerInputSubFields.keyReference = Math.random();
 		}
-		!isHasValueRelation ? subField?.setValidators([Validators.required]) : subField?.clearValidators();
+		isHasValueRelation ? subField?.clearValidators() : subField?.setValidators([Validators.required]);
 		subField?.updateValueAndValidity();
 	}
 
 	getCompareWithJobPostInputOptions(): Option[] {
-		return [
-			{
-				_id: 'extra_details.minimum_education',
-				option: this.translateService.instant('settings.dropdown_values.minimum_education'),
-			},
-			{
-				_id: 'extra_details.salary_scale_units',
-				option: this.translateService.instant('man_power_plan.salary_scale_units'),
-			},
-			{
-				_id: 'extra_details.years_of_experience_from',
-				option: this.translateService.instant('man_power_plan.years_of_experience_from'),
-			},
-			{
-				_id: 'extra_details.years_of_experience_to',
-				option: this.translateService.instant('man_power_plan.years_of_experience_to'),
-			},
+		const options = [
+			{ id: 'minimum_education', key: 'settings.dropdown_values.minimum_education' },
+			{ id: 'years_of_experience_from', key: 'man_power_plan.years_of_experience_from' },
+			{ id: 'years_of_experience_to', key: 'man_power_plan.years_of_experience_to' },
 		];
+		const compareWithJobPostInputOptions = options.map(({ id, key }) => ({
+			_id: `extra_details.${id}`,
+			option: this.translateService.instant(key),
+		}));
+		compareWithJobPostInputOptions.push({
+			_id: SALARY_SCALE_UNITS_KEY,
+			option: 'man_power_plan.salary_scale_units',
+		});
+		return compareWithJobPostInputOptions;
 	}
 
 	getAllHiringPrograms(
@@ -153,12 +150,18 @@ export class HiringProgramService {
 			stage_template,
 			translations: { AR: { name: arabicName }, EN: { name: englishName } },
 			matching_formula: matching_formula.map(
-				({ is_relative, is_internal_data_hub, value, compare_from_job_post, ...formula }) => {
+				({
+					is_relative = false,
+					is_internal_data_hub = false,
+					value,
+					compare_from_job_post = false,
+					...formula
+				}) => {
 					return {
 						...formula,
-						is_relative: !!is_relative,
-						is_internal_data_hub: !!is_internal_data_hub,
-						compare_from_job_post: !!compare_from_job_post,
+						is_relative,
+						is_internal_data_hub,
+						compare_from_job_post,
 						value: value?.map(item => {
 							return item.label || item;
 						}),
@@ -330,7 +333,7 @@ export class HiringProgramService {
 		formGroup: FormGroup;
 		matchingFormula?: MatchingFormula;
 	}): boolean {
-		return formGroup?.value?.relation ?? matchingFormula?.relation === HAS_VALUE_KEY;
+		return (formGroup?.value?.relation ?? matchingFormula?.relation) === HAS_VALUE_KEY;
 	}
 
 	getInputOptions({ inputs }: { inputs: DynamicInput[] }): Option[] {
@@ -346,7 +349,7 @@ export class HiringProgramService {
 			});
 	}
 
-	initializeRelationDropdown({ answer }: { answer?: string }): DynamicInput {
+	initializeRelationDropdown({ relation }: { relation?: string }): DynamicInput {
 		return {
 			key: 'relation',
 			label: 'settings.hiring_program.relation',
@@ -361,7 +364,7 @@ export class HiringProgramService {
 					},
 				],
 			},
-			answer: [answer || ''],
+			answer: [relation || ''],
 		};
 	}
 	initializeIsInternalDataHubCheckbox({ value }: { value: boolean }): DynamicInput {

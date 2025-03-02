@@ -8,13 +8,15 @@ import { HiringProgramFormComponent } from './components/hiring-program-form/hir
 import { HiringProgramFormulaFormComponent } from './components/hiring-program-formula-form/hiring-program-formula-form.component';
 import { HiringProgramCompareFromJobPostComponent } from './components/hiring-program-compare-from-job-post/hiring-program-compare-from-job-post.component';
 
+const components = [
+	HiringProgramListComponent,
+	HiringProgramFormComponent,
+	HiringProgramFormulaFormComponent,
+	HiringProgramCompareFromJobPostComponent,
+];
+
 @NgModule({
-	declarations: [
-		HiringProgramListComponent,
-		HiringProgramFormComponent,
-		HiringProgramFormulaFormComponent,
-		HiringProgramCompareFromJobPostComponent,
-	],
+	declarations: components,
 	imports: [CommonModule, SharedModule, HiringProgramRoutingModule],
 })
 export class HiringProgramModule {}

@@ -5,7 +5,7 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { HiringProgramService } from '../../services/hiring-program.service';
 import { MatchingFormula } from '@shared/models/hiring-programs.model';
-import { HAS_VALUE_KEY } from '@shared/constants/hiring-program';
+import { HAS_VALUE_KEY, SALARY_SCALE_UNITS_KEY } from '@shared/constants/hiring-program';
 
 @Component({
 	selector: 'hyr-candidate-formula-hiring-program',
@@ -17,6 +17,7 @@ export class HiringProgramFormulaFormComponent implements OnInit {
 	@Input() jobseekerFieldsList: DynamicInput[] = [];
 	@Input() matchingFormula?: MatchingFormula;
 	@Output() removedHiringProgramFormula = new EventEmitter();
+	SALARY_SCALE_UNITS_KEY = SALARY_SCALE_UNITS_KEY;
 	selectedMatchingFormula?: DynamicInput;
 	selectedJobseekerFieldInput?: DynamicInput;
 	isSelectedMatchingFormulaComposite = false;
@@ -60,25 +61,28 @@ export class HiringProgramFormulaFormComponent implements OnInit {
 			this.jobseekerInputSubFields = this.hiringProgramService.initializeJobseekerSubFieldDropdown({
 				selectedMatchingFormula: this.selectedMatchingFormula,
 				answer: sub_field,
-				isHasValueRelationSelected: this.matchingFormula?.relation === HAS_VALUE_KEY,
+				isHasValueRelationSelected: this.hiringProgramService.checkIfHasValueRelationSelected({
+					formGroup: this.hiringProgramFormGroup,
+					matchingFormula: this.matchingFormula,
+				}),
 			});
 			this.getSelectedJobseekerFieldInputFromComposite({ value: sub_field });
 		}
 	}
 
 	initializeRelationDropdown({ relation }: { relation?: string }): void {
-		this.relationDropdown = this.hiringProgramService.initializeRelationDropdown({ answer: relation });
+		this.relationDropdown = this.hiringProgramService.initializeRelationDropdown({ relation });
 	}
 
-	initializeIsRelativeCheckbox({ is_internal_data_hub }: { is_internal_data_hub?: boolean }): void {
+	initializeIsRelativeCheckbox({ is_internal_data_hub = false }: { is_internal_data_hub?: boolean }): void {
 		this.isRelativeCheckbox = this.hiringProgramService.initializeIsRelativeCheckbox({
-			value: !!is_internal_data_hub,
+			value: is_internal_data_hub,
 		});
 	}
 
-	initializeIsInternalDataHubCheckbox({ is_internal_data_hub }: { is_internal_data_hub?: boolean }): void {
+	initializeIsInternalDataHubCheckbox({ is_internal_data_hub = false }: { is_internal_data_hub?: boolean }): void {
 		this.isInternalDataHubCheckbox = this.hiringProgramService.initializeIsInternalDataHubCheckbox({
-			value: !!is_internal_data_hub,
+			value: is_internal_data_hub,
 		});
 	}
 
@@ -89,9 +93,9 @@ export class HiringProgramFormulaFormComponent implements OnInit {
 		});
 	}
 
-	initializeCompareWithJobPostCheckbox({ compare_from_job_post }: { compare_from_job_post?: boolean }): void {
+	initializeCompareWithJobPostCheckbox({ compare_from_job_post = false }: { compare_from_job_post?: boolean }): void {
 		this.compareWithJobPostCheckbox = this.hiringProgramService.initializeCompareWithJobPostCheckbox({
-			value: !!compare_from_job_post,
+			value: compare_from_job_post,
 		});
 	}
 
@@ -155,12 +159,13 @@ export class HiringProgramFormulaFormComponent implements OnInit {
 		this.selectedMatchingFormula = this.jobseekerFieldsList.find(({ _id }) => _id === selectedFieldId);
 		this.isSelectedMatchingFormulaComposite = this.selectedMatchingFormula?.type === COMPOSITE;
 		if (this.isSelectedMatchingFormulaComposite && this.selectedMatchingFormula) {
+			const hasValueRelation = this.hiringProgramService.checkIfHasValueRelationSelected({
+				formGroup: this.hiringProgramFormGroup,
+				matchingFormula: this.matchingFormula,
+			});
 			this.jobseekerInputSubFields = this.hiringProgramService.initializeJobseekerSubFieldDropdown({
 				selectedMatchingFormula: this.selectedMatchingFormula,
-				isHasValueRelationSelected: this.hiringProgramService.checkIfHasValueRelationSelected({
-					formGroup: this.hiringProgramFormGroup,
-					matchingFormula: this.matchingFormula,
-				}),
+				isHasValueRelationSelected: hasValueRelation,
 			});
 			this.selectedJobseekerFieldInput = undefined;
 		} else {

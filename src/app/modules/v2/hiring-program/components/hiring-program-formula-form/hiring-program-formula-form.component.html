@@ -43,7 +43,7 @@
 			[keyReference]="jobseekerInputSubFields?.keyReference"
 		></hyr-dynamic-input-painter>
 	</div>
-	<div class="col-3">
+	<div class="col-3" *ngIf="hiringProgramFormGroup?.value?.jobpost_dropdown !== SALARY_SCALE_UNITS_KEY">
 		<hyr-dynamic-input-painter
 			[inputData]="relationDropdown"
 			[formGroup]="hiringProgramFormGroup"
@@ -55,7 +55,7 @@
 		*ngIf="
 			selectedJobseekerFieldInput &&
 			showComparisonValuesInput &&
-			!this.hiringProgramFormGroup.value.compare_from_job_post
+			!hiringProgramFormGroup.value.compare_from_job_post
 		"
 	>
 		<hyr-dynamic-input-painter
@@ -64,7 +64,7 @@
 			[keyReference]="comparisonValues?.keyReference"
 		></hyr-dynamic-input-painter>
 	</div>
-	<ng-container *ngIf="selectedJobseekerFieldInput && this.hiringProgramFormGroup.value.compare_from_job_post">
+	<ng-container *ngIf="selectedJobseekerFieldInput && hiringProgramFormGroup.value.compare_from_job_post">
 		<hyr-hiring-program-compare-from-job-post
 			class="w-100"
 			[hiringProgramFormGroup]="hiringProgramFormGroup"
