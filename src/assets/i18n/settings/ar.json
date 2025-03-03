@@ -5,7 +5,7 @@
             "candidate_matching_formula" : "صيغة مطابقة المرشح",
             "sub_field":"حقل فرعي مطابق",
             "relation" : "العلاقة",
-            "data" : "القيم/ة",
+            "comparison_values" : "قيم المقارنة",
             "yes" : "نعم",
             "no" : "لا",
             "both": "كلاهما",
@@ -26,7 +26,11 @@
             "at_most" : "على الأكثر",
             "is_internal_data_hub" : "من مركز البيانات الداخلي",
             "is_relative" :"نسبي",
-            "add_candidate_formula" : "إضافة صيغة مطابقة المرشح"
+            "compare_from_job_post" :"مقارنة من الوظيفة",
+            "add_candidate_formula" : "إضافة صيغة مطابقة المرشح",
+            "job_post_dropdown": "القائمة المنسدلة للوظيفة",
+            "salary_scale_level": "مستويات سلم الرواتب",
+            "comparison_order": "الفارق المسموح للدرجة"
         },
         "sorting_criteria": {
             "sorting_criteria": "معيار الترتيب",

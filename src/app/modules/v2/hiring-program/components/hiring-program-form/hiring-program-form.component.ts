@@ -116,6 +116,9 @@ export class HiringProgramFormComponent implements OnInit {
 		return this.formGroup.get(HIRING_PROGRAM_FORMULA_KEY) as FormArray;
 	}
 	submitForm(): void {
+		if (!this.formGroup.valid) {
+			return;
+		}
 		if (this.hiringProgramId) {
 			this.updateHiringProgram();
 		} else {

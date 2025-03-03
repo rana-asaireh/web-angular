@@ -4,7 +4,7 @@
         "candidate_matching_formula" : "Candidate Matching Formula",
         "sub_field":"Matching Sub Field",
         "relation" : "Relation",
-        "data" : "Data",
+        "comparison_values" : "Comparison Values",
         "yes" : "Yes",
         "no" : "No",
         "both": "Both",
@@ -25,7 +25,11 @@
         "at_most" : "At Most",
         "is_internal_data_hub" : "Is Internal Data Hub",
         "is_relative" :"Is Relative",
-        "add_candidate_formula" : "Add Candidate Matching Formula"
+        "compare_from_job_post" :"Compare from Job Post",
+        "add_candidate_formula" : "Add Candidate Matching Formula",
+        "job_post_dropdown": "Job Post Dropdown",
+        "salary_scale_level": "Salary Scale Level",
+        "comparison_order": "Allowed Grade Difference"
         },
     "sorting_criteria": {
         "sorting_criteria": "Sorting Criteria",
