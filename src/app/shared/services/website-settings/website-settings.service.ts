@@ -88,38 +88,52 @@ export class WebsiteSettingsService {
 	}
 
 	updateMetaTags(websiteSettings: WebsiteSettings): void {
+		const {
+			main_site_title,
+			company_name,
+			site_description,
+			site_keywords,
+			default_social_sharing_image,
+		} = websiteSettings;
+		const titleContent = main_site_title || company_name;
 		this.metaServices.updateTag({
 			name: META_TAGS_NAMES.TITLE,
-			content: websiteSettings.main_site_title || websiteSettings.company_name,
+			content: titleContent,
 		});
+		const descriptionContent = site_description || '';
 		this.metaServices.updateTag({
 			name: META_TAGS_NAMES.DESCRIPTION,
-			content: websiteSettings.site_description || '',
+			content: descriptionContent,
 		});
-		this.metaServices.updateTag({ name: META_TAGS_NAMES.TYPE, content: 'domain' });
-		this.metaServices.updateTag({ name: META_TAGS_NAMES.URL, content: window.location.origin });
+		const typeContent = 'domain';
+		this.metaServices.updateTag({ name: META_TAGS_NAMES.TYPE, content: typeContent });
+		const urlContent = window.location.origin;
+		this.metaServices.updateTag({ name: META_TAGS_NAMES.URL, content: urlContent });
 		this.metaServices.updateTag({
 			name: META_TAGS_NAMES.KEYWORDS,
-			content: websiteSettings.site_keywords?.toString() || '',
+			content: site_keywords?.toString() || '',
 		});
+		const imageContent = default_social_sharing_image
+			? apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(default_social_sharing_image))
+			: '';
 		this.metaServices.updateTag({
 			name: META_TAGS_NAMES.IMAGE,
-			content: websiteSettings.default_social_sharing_image
-				? apiPaths.files.getFile.replace(
-						'{file_key}',
-						encodeURIComponent(websiteSettings.default_social_sharing_image),
-				  )
-				: '',
+			content: imageContent,
 		});
 		this.metaServices.updateTag({
 			property: `og:${META_TAGS_NAMES.IMAGE}`,
-			content: websiteSettings.default_social_sharing_image
-				? apiPaths.files.getFile.replace(
-						'{file_key}',
-						encodeURIComponent(websiteSettings.default_social_sharing_image),
-				  )
-				: '',
+			content: imageContent,
 		});
+		this.metaServices.updateTag({
+			property: `og:${META_TAGS_NAMES.TITLE}`,
+			content: titleContent,
+		});
+		this.metaServices.updateTag({
+			property: `og:${META_TAGS_NAMES.DESCRIPTION}`,
+			content: descriptionContent,
+		});
+		this.metaServices.updateTag({ property: `og:${META_TAGS_NAMES.TYPE}`, content: typeContent });
+		this.metaServices.updateTag({ property: `og:${META_TAGS_NAMES.URL}`, content: urlContent });
 	}
 
 	setTitleAndIcon(websiteSettings: WebsiteSettings): void {
