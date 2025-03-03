@@ -70,7 +70,6 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 	) {}
 
 	ngOnInit(): void {
-		this.getStageToView();
 		this.initRoles();
 		this.isOnsiteSignatureInvitationEnabled = this.websiteSettings?.enable_onsite_offer_invitation;
 	}
@@ -83,10 +82,6 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 		if (changes.currentStageToView && changes.currentStageToView.currentValue) {
 			this.subscriptionSubject.next();
 			this.getStageToView();
-		}
-		if (changes.application?.currentValue) {
-			this.subscriptionSubject.next();
-			this.getApplicationOffers();
 		}
 	}
 
