@@ -8,7 +8,7 @@
 						class="item d-flex align-items-center px-1"
 						*ngIf="data.doc_count"
 						[style]="{
-							width: getWidth({ currentItemCount: data.doc_count, docCount: chartData.doc_count }) + '%'
+							width: getWidth({ currentItemCount: data.doc_count, docCount: sum[chartDataIndex] }) + '%'
 						}"
 						[ngClass]="getBackgroundColor({index})"
 					>

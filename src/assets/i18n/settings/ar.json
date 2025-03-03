@@ -1406,7 +1406,8 @@
             "sla_reminders": "التنبيهات",
             "inviews": "انفيوز",
             "job_post_offer_emails": "البريد الإلكتروني لطلب الوظيفة",
-            "multi_employers_emails": "البريد الإلكتروني لمتعدد اصحاب العمل"
+            "multi_employers_emails": "البريد الإلكتروني لمتعدد اصحاب العمل",
+            "candidate_dashboard_emails": "رسائل لوحة تحكم المرشحين"
         },
         "notification_templates": {
             "notification_templates": "قوالب الإشعارات",

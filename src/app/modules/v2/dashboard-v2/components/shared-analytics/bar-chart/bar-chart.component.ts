@@ -19,6 +19,7 @@ export class BarChartComponent implements OnInit {
 			datalabels: {
 				anchor: 'end',
 				align: 'end',
+				clamp: true,
 				textAlign: 'center',
 				font: {
 					weight: 'bold',

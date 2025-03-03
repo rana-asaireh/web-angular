@@ -1,10 +1,14 @@
 <hyr-primary-card-wrapper [withH100]="true">
 	<ng-template #headerTemplate>
 		<div class="d-flex align-items-center justify-content-between w-100 gap-1">
-			<span class="font-weight-bold heading-color">
+			<span class="font-weight-bolder heading-color">
 				{{ 'dashboard.job_seekers_registration_sources_by_gender' | translate }}
 			</span>
-			<hyr-dashboard-export size="btn-md" label="dashboard.export"></hyr-dashboard-export>
+			<hyr-dashboard-export
+				size="btn-md"
+				label="dashboard.export"
+				[path]="apiPaths.dashboard.candidateAnalytics.exportJobSeekerRegistrationsGender"
+			></hyr-dashboard-export>
 		</div>
 	</ng-template>
 	<ng-template #itemTemplate>

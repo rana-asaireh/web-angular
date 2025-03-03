@@ -78,36 +78,44 @@
 			></hyr-dynamic-input-painter>
 		</div>
 		<hyr-scrollable-container-wrapper
-			(scrolledToEnd)="loadNextPageOnScrollEnd()"
-			[hasNextPage]="checkIfHasNextPage()"
+			(scrolledToEnd)="!isLoading && loadNextPageOnScrollEnd()"
+			[hasNextPage]="!isLoading && checkIfHasNextPage()"
 		>
 			<ng-template #itemTemplate>
 				<div class="recent-registrations-container">
-					<div class="d-flex flex-wrap row-gap-2 no-gutters pt-3 flex-grow-all-children h-100 mb-5">
-						<div
-							class="col-12 col-md-6 col-xxxl-4 d-flex px-3 pb-3 border-bottom"
-							*ngFor="let user of users"
-						>
-							<hyr-recent-registrations-image [user]="user"></hyr-recent-registrations-image>
-							<div class="d-flex flex-column ml-2">
-								<span class="heading-color font-weight-bold text-truncate full-name-container fs-14">{{
-									user?._source?.full_name
-								}}</span>
-								<span class="text-color">{{ user?._source?.job_title }}</span>
-								<span
-									class="text-color"
-									>{{ user?._source?.current_country_of_residence?.translations?.[currentLang]?.job_seeker }}</span
-								>
+					<div *ngIf="isLoading" class="d-flex justify-content-center align-items-center h-100">
+						<hyr-primary-spinner></hyr-primary-spinner>
+					</div>
+					<ng-container *ngIf="!isLoading">
+						<div class="d-flex flex-wrap row-gap-2 no-gutters pt-3 h-100">
+							<div
+								class="d-flex px-3 pb-3 border-bottom"
+								*ngFor="let user of users; let last = last"
+								[ngClass]="last ? 'col' : 'col-12 col-md-6'"
+							>
+								<hyr-recent-registrations-image [user]="user"></hyr-recent-registrations-image>
+								<div class="d-flex flex-column ml-2">
+									<span
+										class="heading-color font-weight-bold text-truncate full-name-container fs-14"
+										>{{ user?._source?.full_name }}</span
+									>
+									<span class="text-color">{{ user?._source?.job_title }}</span>
+									<span
+										class="text-color"
+										>{{ user?._source?.current_country_of_residence?.translations?.[currentLang]?.job_seeker }}</span
+									>
+								</div>
 							</div>
 						</div>
+
 						<hyr-no-results-found
-							*ngIf="!users.length"
-							[noResultsFound]="!users?.length"
+							*ngIf="!users.length && !isLoading"
+							[noResultsFound]="true"
 							[withH100]="true"
 							[withMinVH100]="false"
 							class="w-100"
 						></hyr-no-results-found>
-					</div>
+					</ng-container>
 				</div>
 			</ng-template>
 		</hyr-scrollable-container-wrapper>
