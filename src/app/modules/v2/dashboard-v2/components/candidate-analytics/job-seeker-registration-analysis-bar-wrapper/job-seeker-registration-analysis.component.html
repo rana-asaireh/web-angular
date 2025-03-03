@@ -1,6 +1,6 @@
-<div class="px-2">
-	<h5 class="text-primary mb-3">{{ 'dashboard.job_seekers_registration_analysis' | translate }}</h5>
-	<div class="d-flex flex-wrap no-gutters row-gap-2 mx-n2 w-100">
+<div>
+	<h5 class="text-primary mb-3 px-2">{{ 'dashboard.job_seekers_registration_analysis' | translate }}</h5>
+	<div class="d-flex flex-wrap no-gutters row-gap-2 w-100">
 		<div class="col-12 col-lg-4 px-2" *ngFor="let categories of jobSeekersCategoriesStats">
 			<hyr-primary-card-wrapper [withH100]="true" [withPadding]="false">
 				<ng-template #headerTemplate>
