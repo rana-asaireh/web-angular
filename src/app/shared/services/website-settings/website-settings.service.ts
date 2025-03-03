@@ -6,11 +6,12 @@ import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { camelCase, upperCase } from '@shared/utilities/string';
-import { Meta, Title } from '@angular/platform-browser';
+import { Title } from '@angular/platform-browser';
 import { ThemeService } from 'src/app/modules/admin/settings/theme/theme.service';
 import { Theme } from '@shared/models/theme.model';
 import { LANGUAGE, META_TAGS_NAMES } from '@shared/constants/website-settings';
 import { MaintenanceBannerService } from '@modules/v2/alerts/services/maintenance-banner.service';
+import { MetaService } from '@shared/services/meta.service';
 
 @Injectable({
 	providedIn: 'root',
@@ -21,7 +22,7 @@ export class WebsiteSettingsService {
 	currentUserLanguage = '';
 	constructor(
 		private http: HttpClient,
-		private metaServices: Meta,
+		private metaService: MetaService,
 		private titleService: Title,
 		private themeService: ThemeService,
 		private currentUserService: CurrentUserService,
@@ -88,52 +89,22 @@ export class WebsiteSettingsService {
 	}
 
 	updateMetaTags(websiteSettings: WebsiteSettings): void {
-		const {
-			main_site_title,
-			company_name,
-			site_description,
-			site_keywords,
-			default_social_sharing_image,
-		} = websiteSettings;
-		const titleContent = main_site_title || company_name;
-		this.metaServices.updateTag({
-			name: META_TAGS_NAMES.TITLE,
-			content: titleContent,
-		});
-		const descriptionContent = site_description || '';
-		this.metaServices.updateTag({
-			name: META_TAGS_NAMES.DESCRIPTION,
-			content: descriptionContent,
-		});
-		const typeContent = 'domain';
-		this.metaServices.updateTag({ name: META_TAGS_NAMES.TYPE, content: typeContent });
-		const urlContent = window.location.origin;
-		this.metaServices.updateTag({ name: META_TAGS_NAMES.URL, content: urlContent });
-		this.metaServices.updateTag({
-			name: META_TAGS_NAMES.KEYWORDS,
-			content: site_keywords?.toString() || '',
-		});
-		const imageContent = default_social_sharing_image
-			? apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(default_social_sharing_image))
-			: '';
-		this.metaServices.updateTag({
-			name: META_TAGS_NAMES.IMAGE,
-			content: imageContent,
-		});
-		this.metaServices.updateTag({
-			property: `og:${META_TAGS_NAMES.IMAGE}`,
-			content: imageContent,
-		});
-		this.metaServices.updateTag({
-			property: `og:${META_TAGS_NAMES.TITLE}`,
-			content: titleContent,
-		});
-		this.metaServices.updateTag({
-			property: `og:${META_TAGS_NAMES.DESCRIPTION}`,
-			content: descriptionContent,
-		});
-		this.metaServices.updateTag({ property: `og:${META_TAGS_NAMES.TYPE}`, content: typeContent });
-		this.metaServices.updateTag({ property: `og:${META_TAGS_NAMES.URL}`, content: urlContent });
+		this.metaService.updateMeta([
+			{ name: META_TAGS_NAMES.TITLE, content: websiteSettings.main_site_title || websiteSettings.company_name },
+			{ name: META_TAGS_NAMES.DESCRIPTION, content: websiteSettings.site_description },
+			{ name: META_TAGS_NAMES.TYPE, content: 'domain' },
+			{ name: META_TAGS_NAMES.URL, content: window.location.href },
+			{ name: META_TAGS_NAMES.KEYWORDS, content: websiteSettings.site_keywords?.toString() },
+			{
+				name: META_TAGS_NAMES.IMAGE,
+				content: websiteSettings.default_social_sharing_image
+					? apiPaths.files.getFile.replace(
+							'{file_key}',
+							encodeURIComponent(websiteSettings.default_social_sharing_image),
+					  )
+					: '',
+			},
+		]);
 	}
 
 	setTitleAndIcon(websiteSettings: WebsiteSettings): void {
