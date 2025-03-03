@@ -20,7 +20,7 @@ export class RecentRegistrationsComponent implements OnInit {
 	currentLang = LANGUAGE.EN;
 	page = 1;
 	totalPages = 1;
-	users: Hit[][] = [];
+	users: Hit[] = [];
 	apiPaths = apiPaths;
 	formGroup = new FormGroup({});
 	isLoading = true;
@@ -48,9 +48,9 @@ export class RecentRegistrationsComponent implements OnInit {
 			data => {
 				const dataHits = data?.hits?.hits;
 				if (keepOldResponse) {
-					this.users = [...this.users, dataHits];
+					this.users = [...this.users, ...dataHits];
 				} else {
-					this.users = dataHits?.length ? [dataHits] : [];
+					this.users = dataHits;
 				}
 				if (this.page === 1 && data?.hits?.total?.value) {
 					this.totalPages = Math.ceil(data.hits.total.value / 20);
