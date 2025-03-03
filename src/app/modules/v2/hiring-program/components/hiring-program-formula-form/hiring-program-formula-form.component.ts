@@ -147,7 +147,7 @@ export class HiringProgramFormulaFormComponent implements OnInit {
 		this.showComparisonValuesInput = !isHasValueRelation;
 		this.hiringProgramService.changeSubfieldValidation({
 			formGroup: this.hiringProgramFormGroup,
-			isHasValueRelation,
+			hasValueRelation: isHasValueRelation,
 			jobseekerInputSubFields: this.jobseekerInputSubFields,
 		});
 	}

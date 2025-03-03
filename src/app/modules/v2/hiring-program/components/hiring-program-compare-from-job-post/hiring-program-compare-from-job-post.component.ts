@@ -16,79 +16,73 @@ export class HiringProgramCompareFromJobPostComponent implements OnInit {
 	@Input() hiringProgramFormGroup = new FormGroup({});
 	@Input() matchingFormula?: MatchingFormula;
 
-	jobPostDropdown: DynamicInput = {
-		key: 'jobpost_dropdown',
-		label: 'settings.hiring_program.job_post_dropdown',
-		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-		options: [],
-		config: { removeControllerOnDestroy: true },
-		validations: { exists: true },
-	};
-	comparisonOrder: DynamicInput = {
-		key: 'comparison_order',
-		label: 'settings.hiring_program.comparison_order',
-		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-		config: { removeControllerOnDestroy: true },
-		options: [],
-		validations: { exists: true },
-	};
-	salaryScaleLevel: DynamicInput = {
-		key: 'salary_scale_level',
-		label: 'settings.hiring_program.salary_scale_level',
-		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-		options: [],
-		config: { removeControllerOnDestroy: true },
-		validations: { exists: true },
-	};
+	jobPostDropdown?: DynamicInput;
+	comparisonOrder?: DynamicInput;
+	salaryScaleLevel?: DynamicInput;
 	jobPostDropdownValue?: string;
-
+	canShowDependentField = false;
 	constructor(private hiringProgramService: HiringProgramService, private salaryScaleService: SalaryScaleService) {}
 
 	ngOnInit(): void {
-		this.generateJobPostDropdownOptions();
-		this.getDependentFieldsAnswers();
+		this.jobPostDropdownValue = this.matchingFormula?.jobpost_dropdown || '';
+		this.generateJobPostDropdownOptions({ jobPostDropdownAnswer: this.jobPostDropdownValue });
+		this.generateComparisonOrderInput();
+		this.generateSalaryScaleLevel({});
 		this.assignJobPostDropdownValueAndPrepareDependentFields();
+		this.canShowDependentField = this.canShowSalaryScaleUnitsDependentFields();
 	}
 
 	assignJobPostDropdownValueAndPrepareDependentFields() {
-		this.jobPostDropdownValue = this.getJobPostDropdownAnswer();
 		if (this.canShowSalaryScaleUnitsDependentFields()) {
 			this.assignSalaryScaleLevelsInputOptions();
 		}
 	}
 
-	getDependentFieldsAnswers() {
-		this.comparisonOrder = { ...this.comparisonOrder, answer: [`${this.matchingFormula?.comparison_order || ''}`] };
+	generateComparisonOrderInput() {
+		this.comparisonOrder = {
+			key: 'comparison_order',
+			label: 'settings.hiring_program.comparison_order',
+			type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+			config: { removeControllerOnDestroy: true },
+			options: [],
+			validations: { exists: true },
+			answer: [`${this.matchingFormula?.comparison_order || ''}`],
+		};
+	}
+
+	generateSalaryScaleLevel({ salaryScaleLevels }: { salaryScaleLevels?: SalaryScaleLevel[] }) {
 		this.salaryScaleLevel = {
-			...this.salaryScaleLevel,
+			key: 'salary_scale_level',
+			label: 'settings.hiring_program.salary_scale_level',
+			type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+			options: salaryScaleLevels ? this.generateSalaryScaleLevelsOptions({ salaryScaleLevels }) : [],
+			config: { removeControllerOnDestroy: true },
+			validations: { exists: true },
 			answer: [`${this.matchingFormula?.salary_scale_level || ''}`],
 		};
 	}
 
-	generateJobPostDropdownOptions() {
-		const jobPostDropdownAnswer = this.getJobPostDropdownAnswer();
+	generateJobPostDropdownOptions({ jobPostDropdownAnswer }: { jobPostDropdownAnswer?: string }) {
 		this.jobPostDropdown = {
-			...this.jobPostDropdown,
+			key: 'jobpost_dropdown',
+			label: 'settings.hiring_program.job_post_dropdown',
+			type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+			config: { removeControllerOnDestroy: true },
+			validations: { exists: true },
 			options: this.hiringProgramService.getCompareWithJobPostInputOptions(),
 			answer: [`${jobPostDropdownAnswer}`],
 		};
 	}
 
-	getJobPostDropdownAnswer() {
-		return this.matchingFormula?.jobpost_dropdown || '';
-	}
-
 	jobPostDropdownChanged({ dropdownValue }: { dropdownValue: string }) {
 		this.jobPostDropdownValue = dropdownValue;
+		this.canShowDependentField = this.canShowSalaryScaleUnitsDependentFields();
 		this.assignSalaryScaleLevelsInputOptions();
 	}
 
 	assignSalaryScaleLevelsInputOptions() {
 		this.salaryScaleService.getSalaryScaleLevels().subscribe(salaryScaleLevels => {
-			this.salaryScaleLevel = {
-				...this.salaryScaleLevel,
-				options: this.generateSalaryScaleLevelsOptions({ salaryScaleLevels }),
-			};
+			this.generateSalaryScaleLevel({ salaryScaleLevels });
 		});
 	}
 

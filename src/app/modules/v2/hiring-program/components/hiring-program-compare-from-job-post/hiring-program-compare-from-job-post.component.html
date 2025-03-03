@@ -7,14 +7,14 @@
 			(dropDownChanged)="jobPostDropdownChanged({ dropdownValue: $event?.event?.id })"
 		></hyr-dynamic-input-painter>
 	</div>
-	<div class="col-3" *ngIf="canShowSalaryScaleUnitsDependentFields()">
+	<div class="col-3" *ngIf="canShowDependentField">
 		<hyr-dynamic-input-painter
 			[inputData]="salaryScaleLevel"
 			[formGroup]="hiringProgramFormGroup"
 			[keyReference]="jobPostDropdown?.keyReference"
 		></hyr-dynamic-input-painter>
 	</div>
-	<div class="col-3" *ngIf="canShowSalaryScaleUnitsDependentFields()">
+	<div class="col-3" *ngIf="canShowDependentField">
 		<hyr-dynamic-input-painter
 			[inputData]="comparisonOrder"
 			[formGroup]="hiringProgramFormGroup"

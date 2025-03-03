@@ -16,10 +16,10 @@ import { DROPDOWN_VALUES_INPUTS, INPUT_BUILDER_TYPES } from '@shared/constants/i
 import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
 import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
 import {
+	HiringProgram,
 	HiringProgramForm,
 	HiringProgramList,
 	HiringProgramModel,
-	HiringProgram,
 	MatchingFormula,
 } from '@shared/models/hiring-programs.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -45,37 +45,33 @@ export class HiringProgramService {
 
 	changeSubfieldValidation({
 		formGroup,
-		isHasValueRelation,
+		hasValueRelation,
 		jobseekerInputSubFields,
 	}: {
 		formGroup: FormGroup;
-		isHasValueRelation: boolean;
+		hasValueRelation: boolean;
 		jobseekerInputSubFields?: DynamicInput;
 	}): void {
 		const subField = formGroup.get('sub_field');
 		if (jobseekerInputSubFields?.validations) {
-			jobseekerInputSubFields.validations.exists = !isHasValueRelation;
+			jobseekerInputSubFields.validations.exists = !hasValueRelation;
 			jobseekerInputSubFields.keyReference = Math.random();
 		}
-		isHasValueRelation ? subField?.clearValidators() : subField?.setValidators([Validators.required]);
+		hasValueRelation ? subField?.clearValidators() : subField?.setValidators([Validators.required]);
 		subField?.updateValueAndValidity();
 	}
 
 	getCompareWithJobPostInputOptions(): Option[] {
 		const options = [
-			{ id: 'minimum_education', key: 'settings.dropdown_values.minimum_education' },
-			{ id: 'years_of_experience_from', key: 'man_power_plan.years_of_experience_from' },
-			{ id: 'years_of_experience_to', key: 'man_power_plan.years_of_experience_to' },
+			{ id: 'minimum_education', key: 'settings.dropdown_values.minimum_education', prefix: 'extra_details' },
+			{ id: 'years_of_experience_from', key: 'man_power_plan.years_of_experience_from', prefix: 'extra_details' },
+			{ id: 'years_of_experience_to', key: 'man_power_plan.years_of_experience_to', prefix: 'extra_details' },
+			{ id: SALARY_SCALE_UNITS_KEY, key: 'man_power_plan.salary_scale_units' },
 		];
-		const compareWithJobPostInputOptions = options.map(({ id, key }) => ({
-			_id: `extra_details.${id}`,
+		return options.map(({ id, key, prefix }) => ({
+			_id: `${prefix || ''}.${id}`,
 			option: this.translateService.instant(key),
 		}));
-		compareWithJobPostInputOptions.push({
-			_id: SALARY_SCALE_UNITS_KEY,
-			option: 'man_power_plan.salary_scale_units',
-		});
-		return compareWithJobPostInputOptions;
 	}
 
 	getAllHiringPrograms(
@@ -231,8 +227,6 @@ export class HiringProgramService {
 		comparisonValues.config = {
 			...comparisonValues.config,
 			addTag: !isDropdown,
-			isReadOnly: false,
-			isDisabled: false,
 			multiple: true,
 			translationsPrefix: '',
 			removeControllerOnDestroy: true,
