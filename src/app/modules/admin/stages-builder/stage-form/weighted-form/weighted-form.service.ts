@@ -1,9 +1,14 @@
 import { Injectable } from '@angular/core';
-import { FormArray, FormControl, FormGroup, Validators } from '@angular/forms';
+import { AbstractControl, FormArray, FormControl, FormGroup, Validators } from '@angular/forms';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { Counter } from '@shared/components/form-inputs/components/counter/counter';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { WeightedFormField } from '@shared/models/stages.model';
+import { Observable } from 'rxjs';
+import { ModalComponent } from '@shared/components/modal/modal.component';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { TranslateService } from '@ngx-translate/core';
+import { ToastService } from '@shared/services/toast/toast.service';
 
 @Injectable({
 	providedIn: 'root',
@@ -39,7 +44,12 @@ export class WeightedFormService {
 		},
 	];
 
-	constructor(private inputsGenerator: InputsGeneratorService) {}
+	constructor(
+		private inputsGenerator: InputsGeneratorService,
+		private modalService: NgbModal,
+		private translateService: TranslateService,
+		private toastService: ToastService,
+	) {}
 
 	initializeNumberOfWeightedFormFields({ numberOfweightedFields }: { numberOfweightedFields: number }): Counter {
 		return new Counter({
@@ -68,38 +78,67 @@ export class WeightedFormService {
 
 	addWeightedFormField({
 		formGroup,
-		weight,
-		nameInEnglish,
-		nameInArabic,
+		item,
+		keys,
+		controlName,
 	}: {
 		formGroup: FormGroup;
+		controlName: string;
+		item?: { [key: string]: string | number };
 		weight?: number;
 		nameInEnglish?: string;
 		nameInArabic?: string;
+		keys: string[];
 	}): void {
-		const weightedFormFields = formGroup.get('weightedFormFields') as FormArray;
-		const newFieldGroup = new FormGroup({
-			weight: new FormControl(weight, Validators.required),
-			nameInEnglish: new FormControl(nameInEnglish, Validators.required),
-			nameInArabic: new FormControl(nameInArabic, Validators.required),
+		const weightedFormFields = formGroup.get(controlName) as FormArray;
+		const formGroupData: { [key: string]: AbstractControl } = {};
+		keys.forEach(key => {
+			formGroupData[key] = new FormControl(item?.[key], Validators.required);
 		});
+		const newFieldGroup = new FormGroup(formGroupData);
 		weightedFormFields.push(newFieldGroup);
 	}
 
 	generateFormGroupWithWeightedFields({
 		formGroup,
 		weightedFieldsData,
+		controlName,
 	}: {
 		formGroup: FormGroup;
 		weightedFieldsData: WeightedFormField[];
+		controlName: string;
 	}): void {
 		weightedFieldsData.forEach(({ weight, translations }) => {
 			this.addWeightedFormField({
 				formGroup,
-				weight,
-				nameInEnglish: translations?.EN?.name,
-				nameInArabic: translations?.AR?.name,
+				item: { weight, nameInEnglish: translations?.EN?.name, nameInArabic: translations?.AR?.name },
+				keys: ['weight', 'nameInEnglish', 'nameInArabic'],
+				controlName,
 			});
+		});
+	}
+
+	removeWeightedFormItem(): Observable<{ submitted: boolean }> {
+		return new Observable(subscribe => {
+			const modal = this.modalService.open(ModalComponent, { centered: true });
+			modal.componentInstance.body = this.translateService.instant(
+				'settings.stages_builder.are_you_sure_you_want_to_delete',
+			);
+			modal.componentInstance.header = this.translateService.instant('others.delete');
+
+			modal.result
+				.then(() => {
+					this.toastService.showToastMessage({
+						message: this.translateService.instant('settings.stages_builder.deleted_successfully'),
+					});
+					subscribe.next({ submitted: true });
+					subscribe.complete();
+				})
+				.catch(() => {
+					subscribe.next({ submitted: false });
+					subscribe.complete();
+				})
+				.finally();
 		});
 	}
 }

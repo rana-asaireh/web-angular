@@ -32,6 +32,7 @@ import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
 import { DndDropEvent } from 'ngx-drag-drop';
 import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
 import { objectDeepCopy } from '@shared/utilities/object';
+import { WeightedStageCriteriaFieldsModalComponent } from '@v2/weighted-stage-form/components/weighted-stage-criteria-fields-modal/weighted-stage-criteria-fields-modal.component';
 
 @Component({
 	selector: 'hyr-stage-form',
@@ -954,5 +955,9 @@ export class StageFormComponent implements OnInit {
 
 	get isChecklistWithUploadStageAction(): boolean {
 		return this.selectedAction?.name === this.ACTIONS.CHECKLIST_WITH_UPLOAD;
+	}
+
+	openmodal(): void {
+		this.modalService.open(WeightedStageCriteriaFieldsModalComponent, { size: 'lg' });
 	}
 }

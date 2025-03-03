@@ -4,10 +4,6 @@ import { Stage } from '@shared/models/stages.model';
 import { Counter } from '@shared/components/form-inputs/components/counter/counter';
 import { WeightedFormService } from './weighted-form.service';
 import { FIELD_INDEX_DECIMAL_FORMAT } from '@shared/constants/general';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { ModalComponent } from '@shared/components/modal/modal.component';
-import { TranslateService } from '@ngx-translate/core';
-import { ToastService } from '@shared/services/toast/toast.service';
 
 @Component({
 	selector: 'hyr-weighted-form',
@@ -20,12 +16,7 @@ export class WeightedFormComponent implements OnInit {
 	numberOfWeightedFormFields!: Counter;
 	FIELD_INDEX_DECIMAL_FORMAT = FIELD_INDEX_DECIMAL_FORMAT;
 
-	constructor(
-		public weightedFormService: WeightedFormService,
-		private modalService: NgbModal,
-		private translateService: TranslateService,
-		private toastService: ToastService,
-	) {}
+	constructor(public weightedFormService: WeightedFormService) {}
 
 	get weightedFormFields(): FormArray {
 		return this.formGroup.get('weightedFormFields') as FormArray;
@@ -53,12 +44,15 @@ export class WeightedFormComponent implements OnInit {
 		this.weightedFormService.generateFormGroupWithWeightedFields({
 			formGroup: this.formGroup,
 			weightedFieldsData: this.stageDetails?.weighted_form_fields || [],
+			controlName: 'weightedFormFields',
 		});
 	}
 
 	addWeightedFormFields(): void {
 		this.weightedFormService.addWeightedFormField({
 			formGroup: this.formGroup,
+			keys: ['weight', 'nameInEnglish', 'nameInArabic'],
+			controlName: 'weightedFormFields',
 		});
 	}
 
@@ -76,21 +70,11 @@ export class WeightedFormComponent implements OnInit {
 	}
 
 	removeWeightedFormItem(index: number): void {
-		const modal = this.modalService.open(ModalComponent, { centered: true });
-		modal.componentInstance.body = this.translateService.instant(
-			'settings.stages_builder.are_you_sure_you_want_to_delete',
-		);
-		modal.componentInstance.header = this.translateService.instant('others.delete');
-
-		modal.result
-			.then(() => {
+		this.weightedFormService.removeWeightedFormItem().subscribe(({ submitted }) => {
+			if (submitted) {
 				this.weightedFormFields.removeAt(index);
 				this.formGroup.get('numberOfWeightedFormFields')?.setValue(this.weightedFormFields.length);
-				this.toastService.showToastMessage({
-					message: this.translateService.instant('settings.stages_builder.deleted_successfully'),
-				});
-			})
-			.catch(() => {})
-			.finally();
+			}
+		});
 	}
 }

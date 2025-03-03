@@ -1,0 +1,22 @@
+<hyr-modal-wrapper [modalSchema]="modalSchema">
+	<ng-template #itemTemplate>
+		<div *ngFor="let fieldData of weightedFormFields?.controls; let i = index" class="mb-3 p-3">
+			<div class="d-flex justify-content-end mb-2">
+				<hyr-button
+					type="btn-outline-danger"
+					icon="ri-delete-bin-fill"
+					(clicked)="removeWeightedFormItem(i)"
+				></hyr-button>
+			</div>
+			<div class="row">
+				<div *ngFor="let inputField of inputsSchema" class="col-md-6">
+					<hyr-dynamic-input-painter [formGroup]="levelGroup({ index: i })" [inputData]="inputField">
+					</hyr-dynamic-input-painter>
+				</div>
+			</div>
+		</div>
+		<div>
+			<hyr-button label="AddMore" (clicked)="addWeightedFormFields()"></hyr-button>
+		</div>
+	</ng-template>
+</hyr-modal-wrapper>

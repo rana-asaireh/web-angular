@@ -1573,8 +1573,12 @@
          "name_in_english": "Name in English",
          "weight": "Weight",
          "total_score": "Total Score",
+         "points": "Points",
+         "name": "Name",
          "value": "Value",
          "calculated_score": "Calculated Score",
+         "calculations" : "Calculation",
+         "evaluation_score" : "Evaluation Score",
          "field": "Field",
          "criteria_name": "Criteria Name",
          "weighted_form_submitted_successfully": "Weighted form submitted successfully"

@@ -1573,6 +1573,10 @@
             "total_score": "إجمالي النقاط",
             "value": "القيمة",
             "calculated_score": "النقاط المحسوبة",
+            "calculations": "الحسابات",
+            "points": "نقاط",
+            "name": "الاسم",
+            "evaluation_score" : "نقاط التقييم",
             "field": "حقل",
             "criteria_name": "المعيار",
             "weighted_form_submitted_successfully": "تم ارسال النموذج المعتمد على الأوزان بنجاح"
