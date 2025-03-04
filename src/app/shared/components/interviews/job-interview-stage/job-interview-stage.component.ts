@@ -321,37 +321,39 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 
 	acceptInterview(): void {
 		this.slotForm.markAllAsTouched();
-		if (this.slotForm.valid) {
-			this.getExtraFields(this.interview._id).subscribe((fields: DynamicInput[]) => {
-				const modalReference = this.modalService.open(ModalComponent);
-				modalReference.componentInstance.type = MODAL_TYPES.FORM;
-				modalReference.componentInstance.inputs = fields;
-				modalReference.componentInstance.submitLabel = 'others.accept';
-				modalReference.componentInstance.confirmationType = 'submit';
-				modalReference.componentInstance.header = this.translate.instant(
-					'job_seeker.' + (fields?.length ? 'fill_and_' : '') + 'accept_interview_confirmation_title',
-				);
-				modalReference.componentInstance.body = this.translate.instant(
-					'job_seeker.' + (fields?.length ? 'fill_and_' : '') + 'accept_interview_confirmation_body',
-				);
-				modalReference.result
-					.then(formValue => {
-						formValue = this.extraFieldsService.formatPayloadToApi(formValue, fields);
-						// accept interview
-						this.acceptOrRejectInterview(
-							'accept',
-							this.interview.type === INTERVIEW_TIME_TYPE.FIXED
-								? this.interview.slots[0]._id
-								: this.slotForm.value.slotsRadio,
-							'',
-							formValue,
-						);
-					})
-					.catch(() => {
-						this.interviewModalClosed.emit();
-					});
-			});
+		if (!this.slotForm.valid) {
+			this.interviewModalClosed.emit();
+			return;
 		}
+		this.getExtraFields(this.interview._id).subscribe((fields: DynamicInput[]) => {
+			const modalReference = this.modalService.open(ModalComponent);
+			modalReference.componentInstance.type = MODAL_TYPES.FORM;
+			modalReference.componentInstance.inputs = fields;
+			modalReference.componentInstance.submitLabel = 'others.accept';
+			modalReference.componentInstance.confirmationType = 'submit';
+			modalReference.componentInstance.header = this.translate.instant(
+				'job_seeker.' + (fields?.length ? 'fill_and_' : '') + 'accept_interview_confirmation_title',
+			);
+			modalReference.componentInstance.body = this.translate.instant(
+				'job_seeker.' + (fields?.length ? 'fill_and_' : '') + 'accept_interview_confirmation_body',
+			);
+			modalReference.result
+				.then(formValue => {
+					formValue = this.extraFieldsService.formatPayloadToApi(formValue, fields);
+					// accept interview
+					this.acceptOrRejectInterview(
+						'accept',
+						this.interview.type === INTERVIEW_TIME_TYPE.FIXED
+							? this.interview.slots[0]._id
+							: this.slotForm.value.slotsRadio,
+						'',
+						formValue,
+					);
+				})
+				.catch(() => {
+					this.interviewModalClosed.emit();
+				});
+		});
 	}
 
 	rejectInterview(): void {
