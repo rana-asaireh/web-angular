@@ -10,7 +10,10 @@
 			</div>
 			<div class="row">
 				<div *ngFor="let inputField of inputsSchema" class="col-md-6">
-					<hyr-dynamic-input-painter [formGroup]="levelGroup({ index: i })" [inputData]="inputField">
+					<hyr-dynamic-input-painter
+						[formGroup]="levelGroup({ index: i })"
+						[inputData]="inputField | DynamicInputSchemaFillAnswer : levelGroup({ index: i }).value?.[inputField.key]"
+					>
 					</hyr-dynamic-input-painter>
 				</div>
 			</div>

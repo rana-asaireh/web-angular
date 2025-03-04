@@ -27,7 +27,7 @@
 						<hyr-dynamic-input-painter
 							(dropDownChanged)="applyWeightedFormFieldsTranslation($event, fieldData)"
 							[formGroup]="levelGroup({ index: i })"
-							[inputData]="inputField"
+							[inputData]="inputField | DynamicInputSchemaFillAnswer : levelGroup({ index: i }).value?.[inputField.key]"
 						>
 						</hyr-dynamic-input-painter>
 					</div>
