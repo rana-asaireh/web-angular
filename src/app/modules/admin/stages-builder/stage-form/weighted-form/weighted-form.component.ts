@@ -90,12 +90,10 @@ export class WeightedFormComponent implements OnInit {
 		});
 	}
 
-	applyWeightedFormFieldsTranslation(
-		event: { event: { id: { AR: string; EN: string } } },
-		formField: AbstractControl,
-	): void {
-		formField.get('nameInArabic')?.setValue(event.event.id.AR);
-		formField.get('nameInEnglish')?.setValue(event.event.id.EN);
+	weightedAutoCalculatedFormFieldChanged({ index }: { index: number }): void {
+		console.log('here', index);
+		this.criteriaFields[index] = [];
+		this.criteriaFieldsUpdated.emit(this.criteriaFields);
 	}
 
 	loadWeightedFormCriterias(): void {

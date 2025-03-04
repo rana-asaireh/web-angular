@@ -258,6 +258,7 @@ export class WeightedFormService {
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 				validations: {
 					exists: true,
+					isFloat: true,
 				},
 			},
 		];
