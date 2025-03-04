@@ -11,6 +11,7 @@ import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, DEFAULT_LIST_LIMIT } fr
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { dropDownsSchema } from '../dropdowns-schema';
 import { Router } from '@angular/router';
+import { Option } from '@shared/models/dynamic-input.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -155,5 +156,11 @@ export class ListService {
 			return false;
 		}
 		return true;
+	}
+
+	getListAsOptions({ items }: { items: List }): Option[] {
+		return items.docs.map(item => {
+			return { _id: item._id, option: item.job_seeker };
+		});
 	}
 }

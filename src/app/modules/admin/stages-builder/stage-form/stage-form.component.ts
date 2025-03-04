@@ -32,6 +32,7 @@ import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
 import { DndDropEvent } from 'ngx-drag-drop';
 import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
 import { objectDeepCopy } from '@shared/utilities/object';
+// import { WeightedFormService } from '@modules/admin/stages-builder/stage-form/weighted-form/weighted-form.service';
 
 @Component({
 	selector: 'hyr-stage-form',

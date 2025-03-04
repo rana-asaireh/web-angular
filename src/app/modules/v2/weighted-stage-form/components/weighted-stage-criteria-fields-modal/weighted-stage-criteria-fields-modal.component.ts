@@ -1,8 +1,10 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { FormArray, FormGroup } from '@angular/forms';
 import { WeightedFormService } from '@modules/admin/stages-builder/stage-form/weighted-form/weighted-form.service';
+import { CriteriaField } from '@shared/models/stages.model';
+import { Option } from '@shared/models/dynamic-input.model';
 
 @Component({
 	selector: 'hyr-weighted-stage-criteria-fields-modal',
@@ -10,6 +12,9 @@ import { WeightedFormService } from '@modules/admin/stages-builder/stage-form/we
 	styleUrls: ['./weighted-stage-criteria-fields-modal.component.scss'],
 })
 export class WeightedStageCriteriaFieldsModalComponent implements OnInit {
+	@Input() criteriaFields: CriteriaField[] = [];
+	@Input() options: Option[] = [];
+
 	modalSchema: ModalWrapper = { title: 'settings.stages_builder.calculations' };
 	formGroup = new FormGroup({});
 	inputsSchema = [
@@ -35,6 +40,11 @@ export class WeightedStageCriteriaFieldsModalComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.formGroup.addControl('criteria_fields', new FormArray([]));
+		this.weightedFormService.generateFormGroupWithFields({
+			formGroup: this.formGroup,
+			controlName: 'criteria_fields',
+			criteriaFields: this.criteriaFields,
+		});
 	}
 
 	get criteriaFormFields(): FormArray {

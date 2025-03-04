@@ -1,14 +1,14 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { AbstractControl, FormArray, FormGroup } from '@angular/forms';
-import { Stage } from '@shared/models/stages.model';
+import { CriteriaField, Stage, WeightedFormAutoCalculatedFields } from '@shared/models/stages.model';
 import { Counter } from '@shared/components/form-inputs/components/counter/counter';
 import { WeightedFormService } from './weighted-form.service';
 import { FIELD_INDEX_DECIMAL_FORMAT } from '@shared/constants/general';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { WeightedStageCriteriaFieldsModalComponent } from '@modules/v2/weighted-stage-form/components/weighted-stage-criteria-fields-modal/weighted-stage-criteria-fields-modal.component';
-import { DynamicInput } from '@shared/models/dynamic-input.model';
-import { INPUT_DEPENDENCY_ACTIONS } from '@shared/constants/inputs';
+import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
+import { DROPDOWN_VALUES_SECTION_TYPES, INPUT_DEPENDENCY_ACTIONS } from '@shared/constants/inputs';
+import { ListService } from '@modules/admin/dropdown-values/list/list.service';
+import { apiPaths } from '@shared/api-paths';
 
 @Component({
 	selector: 'hyr-weighted-form',
@@ -18,13 +18,18 @@ import { INPUT_DEPENDENCY_ACTIONS } from '@shared/constants/inputs';
 export class WeightedFormComponent implements OnInit {
 	@Input() formGroup!: FormGroup;
 	@Input() stageDetails: Stage | null = null;
+	@Input() criteriaFields: CriteriaField[][] = [];
+	@Output() criteriaFieldsUpdated = new EventEmitter();
+	educationLevelsOptions?: Option[];
+	weightedFormAutoCalculatedFields: WeightedFormAutoCalculatedFields[] = [];
+
 	numberOfWeightedFormFields!: Counter;
 	FIELD_INDEX_DECIMAL_FORMAT = FIELD_INDEX_DECIMAL_FORMAT;
 
 	constructor(
 		public weightedFormService: WeightedFormService,
 		private talentAcquisitionService: TalentAcquisitionService,
-		private modalService: NgbModal,
+		private listService: ListService,
 	) {}
 
 	get weightedFormFields(): FormArray {
@@ -33,6 +38,7 @@ export class WeightedFormComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.loadWeightedFormCriterias();
+		this.loadEducationLevels();
 	}
 
 	initializeWeightedForm({ numberOfweightedFields }: { numberOfweightedFields: number }): void {
@@ -57,6 +63,7 @@ export class WeightedFormComponent implements OnInit {
 		this.weightedFormService.addWeightedFormField({
 			formGroup: this.formGroup,
 			keys: ['weight', 'nameInEnglish', 'nameInArabic', 'auto_calculated'],
+			item: { auto_calculated: false },
 			controlName: 'weightedFormFields',
 		});
 	}
@@ -94,12 +101,12 @@ export class WeightedFormComponent implements OnInit {
 	loadWeightedFormCriterias(): void {
 		this.talentAcquisitionService.getWeightedFormCriterias().subscribe(translatedOptionsList => {
 			const translatedFields: { key: string; lang: 'EN' }[] = [{ key: 'criteria_id', lang: 'EN' }];
-
+			this.weightedFormAutoCalculatedFields = translatedOptionsList;
 			translatedFields.forEach(({ key }) => {
 				const field = this.weightedFormService.inputsSchema.find(f => f.key === key);
 				if (field) {
 					field.options = translatedOptionsList.map(({ _id, name }) => ({
-						_id: _id || '',
+						_id,
 						option: name,
 					}));
 				}
@@ -125,7 +132,29 @@ export class WeightedFormComponent implements OnInit {
 		);
 	}
 
-	openCalculatedWeightedFormModal(): void {
-		this.modalService.open(WeightedStageCriteriaFieldsModalComponent, { size: 'lg' });
+	openCalculatedWeightedFormModal({ index, selectedDropdown }: { index: number; selectedDropdown: string }): void {
+		this.weightedFormService
+			.openConfigurationModal({
+				educationLevelsOptions: this.educationLevelsOptions || [],
+				weightedFormAutoCalculatedFields: this.weightedFormAutoCalculatedFields,
+				selectedDropdown,
+				index,
+				criteriaFields: this.criteriaFields,
+			})
+			.subscribe(({ criteriaFields }) => {
+				this.criteriaFieldsUpdated.emit(criteriaFields);
+			});
+	}
+
+	loadEducationLevels(): void {
+		this.listService
+			.getList(
+				apiPaths.admin.dropdownValues.educationLevels,
+				{ limit: 1000 },
+				DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
+			)
+			.subscribe(educationLevels => {
+				this.educationLevelsOptions = this.listService.getListAsOptions({ items: educationLevels });
+			});
 	}
 }

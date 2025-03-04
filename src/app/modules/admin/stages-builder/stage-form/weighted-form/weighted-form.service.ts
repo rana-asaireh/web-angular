@@ -3,13 +3,15 @@ import { AbstractControl, FormArray, FormControl, FormGroup, Validators } from '
 import { INPUT_BUILDER_TYPES, INPUT_DEPENDENCY_ACTIONS } from '@shared/constants/inputs';
 import { Counter } from '@shared/components/form-inputs/components/counter/counter';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { WeightedFormField } from '@shared/models/stages.model';
+import { CriteriaField, WeightedFormAutoCalculatedFields, WeightedFormField } from '@shared/models/stages.model';
 import { Observable } from 'rxjs';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
+import { WeightedStageCriteriaFieldsModalComponent } from '@v2/weighted-stage-form/components/weighted-stage-criteria-fields-modal/weighted-stage-criteria-fields-modal.component';
+import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 
 @Injectable({
 	providedIn: 'root',
@@ -87,7 +89,6 @@ export class WeightedFormService {
 			hideTopLabel: true,
 			removeControllerOnDestroy: true,
 		},
-		value: false,
 	};
 
 	constructor(
@@ -95,6 +96,7 @@ export class WeightedFormService {
 		private modalService: NgbModal,
 		private translateService: TranslateService,
 		private toastService: ToastService,
+		private getFieldTranslation: getFieldTranslationPipe,
 	) {}
 
 	initializeNumberOfWeightedFormFields({ numberOfweightedFields }: { numberOfweightedFields: number }): Counter {
@@ -130,7 +132,7 @@ export class WeightedFormService {
 	}: {
 		formGroup: FormGroup;
 		controlName: string;
-		item?: { [key: string]: string | number | boolean };
+		item?: { [key: string]: string | number | boolean } | CriteriaField;
 		weight?: number;
 		nameInEnglish?: string;
 		nameInArabic?: string;
@@ -172,6 +174,20 @@ export class WeightedFormService {
 		});
 	}
 
+	generateFormGroupWithFields({
+		formGroup,
+		controlName,
+		criteriaFields,
+	}: {
+		formGroup: FormGroup;
+		controlName: string;
+		criteriaFields: CriteriaField[];
+	}): void {
+		criteriaFields?.forEach(criteria => {
+			this.addWeightedFormField({ controlName, keys: ['id', 'point'], formGroup, item: criteria });
+		});
+	}
+
 	removeWeightedFormItem(): Observable<{ submitted: boolean }> {
 		return new Observable(subscribe => {
 			const modal = this.modalService.open(ModalComponent, { centered: true });
@@ -193,6 +209,39 @@ export class WeightedFormService {
 					subscribe.complete();
 				})
 				.finally();
+		});
+	}
+
+	openConfigurationModal({
+		educationLevelsOptions,
+		weightedFormAutoCalculatedFields,
+		selectedDropdown,
+		index,
+		criteriaFields,
+	}: {
+		educationLevelsOptions: Option[];
+		weightedFormAutoCalculatedFields: WeightedFormAutoCalculatedFields[];
+		selectedDropdown: string;
+		index: number;
+		criteriaFields: CriteriaField[][];
+	}): Observable<{ criteriaFields: CriteriaField[][] }> {
+		return new Observable(subscriber => {
+			const selectedDropdownObject = weightedFormAutoCalculatedFields.find(
+				field => field._id === selectedDropdown,
+			);
+			const options: Option[] =
+				selectedDropdownObject?.name === 'education_level'
+					? educationLevelsOptions
+					: selectedDropdownObject?.custom_options?.map(({ name, ...option }) => {
+							return { _id: name, option: this.getFieldTranslation.transform(option) };
+					  }) || [];
+
+			const modalReference = this.modalService.open(WeightedStageCriteriaFieldsModalComponent, { size: 'lg' });
+			modalReference.componentInstance.options = options;
+			modalReference.componentInstance.criteriaFields = criteriaFields[index] || [];
+			modalReference.result.then(() => {
+				subscriber.next({ criteriaFields: [] });
+			});
 		});
 	}
 }

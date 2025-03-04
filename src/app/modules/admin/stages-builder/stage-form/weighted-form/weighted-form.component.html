@@ -41,7 +41,9 @@
 					</div>
 					<hyr-button
 						label="settings.stages_builder.configuration"
-						(clicked)="openCalculatedWeightedFormModal()"
+						(clicked)="
+							openCalculatedWeightedFormModal({ index: i, selectedDropdown: fieldData.value.criteria_id })
+						"
 					></hyr-button>
 				</div>
 			</div>
