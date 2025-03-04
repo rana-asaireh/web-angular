@@ -110,7 +110,7 @@ export class WeightedFormComponent implements OnInit {
 				}),
 			)
 			.subscribe(translatedOptionsList => {
-				const translatedFields: { key: string; lang: 'EN' }[] = [{ key: 'nameInEnglishList', lang: 'EN' }];
+				const translatedFields: { key: string; lang: 'EN' }[] = [{ key: 'criteria_name', lang: 'EN' }];
 
 				translatedFields.forEach(({ key, lang }) => {
 					const field = this.weightedFormService.inputsSchema.find(f => f.key === key);

@@ -44,7 +44,7 @@ export class WeightedFormService {
 		},
 
 		{
-			key: 'nameInEnglishList',
+			key: 'criteria_name',
 			label: 'settings.stages_builder.name_in_english',
 			type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 			options: [] as { _id: any; option: string; name: string }[],
@@ -159,8 +159,8 @@ export class WeightedFormService {
 				formGroup,
 				item: {
 					weight,
-					nameInEnglish: translations?.EN?.name,
-					nameInArabic: translations?.AR?.name,
+					nameInEnglish: translations?.EN?.name ?? '',
+					nameInArabic: translations?.AR?.name ?? '',
 					auto_calculated: !!auto_calculated,
 				},
 				keys: ['weight', 'nameInEnglish', 'nameInArabic', 'auto_calculated'],

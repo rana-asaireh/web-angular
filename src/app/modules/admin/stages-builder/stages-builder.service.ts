@@ -308,18 +308,26 @@ export class StagesBuilderService {
 			nameInEnglish: string;
 			nameInArabic: string;
 			weight: string;
-			_id: string;
+			criteria_name: string;
 			auto_calculated: boolean;
 		}[];
 	}): WeightedFormField[] {
-		return weightedFormFields.map(({ weight, nameInArabic, nameInEnglish, auto_calculated }) => ({
-			weight: Number(weight) ?? 0,
-			translations: {
-				AR: { name: nameInArabic ?? '' },
-				EN: { name: nameInEnglish ?? '' },
-			},
-			name: nameInEnglish || '',
-			auto_calculated,
-		}));
+		return weightedFormFields.map(({ weight, nameInArabic, nameInEnglish, auto_calculated, criteria_name }) =>
+			auto_calculated
+				? {
+						auto_calculated,
+						weight: Number(weight),
+						criteria_id: criteria_name,
+				  }
+				: {
+						weight: Number(weight),
+						translations: {
+							AR: { name: nameInArabic ?? '' },
+							EN: { name: nameInEnglish ?? '' },
+						},
+						name: nameInEnglish || '',
+						auto_calculated,
+				  },
+		);
 	}
 }
