@@ -14,7 +14,7 @@ export class BarChartComponent implements OnInit {
 	@Input() isHorizontal = false;
 	barChartLegend = false;
 	barChartOptions: ChartOptions = {
-		responsive: false,
+		responsive: true,
 		plugins: {
 			datalabels: {
 				anchor: 'end',
@@ -24,6 +24,11 @@ export class BarChartComponent implements OnInit {
 				font: {
 					weight: 'bold',
 				},
+			},
+		},
+		layout: {
+			padding: {
+				top: 20,
 			},
 		},
 		scales: {
