@@ -1,8 +1,8 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { CandidateAnalyticsService } from '@v2/dashboard-v2/components/candidate-analytics/candidate-analytics.service';
 import {
+	CandidateAnalyticsJobApplicationDataResponse,
 	CandidateAnalyticsJobseekerDataResponse,
-	JobApplicationData,
 	JobSeekerRegistrationAnalysisType,
 } from '@shared/models/dashboard-data.model';
 
@@ -13,7 +13,7 @@ import {
 })
 export class JobSeekerRegistrationAnalysisComponent implements OnInit {
 	@Input() jobseekerData?: CandidateAnalyticsJobseekerDataResponse;
-	@Input() jobApplicationData?: JobApplicationData;
+	@Input() jobApplicationData?: CandidateAnalyticsJobApplicationDataResponse;
 	jobSeekersCategoriesStats?: JobSeekerRegistrationAnalysisType[];
 
 	constructor(private candidateAnalyticsService: CandidateAnalyticsService) {}

@@ -1,9 +1,9 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { CandidateAnalyticsService } from '@v2/dashboard-v2/components/candidate-analytics/candidate-analytics.service';
 import {
+	CandidateAnalyticsJobApplicationDataResponse,
 	CandidateAnalyticsJobseekerDataResponse,
 	GradientBarComponentDataType,
-	JobApplicationData,
 } from '@shared/models/dashboard-data.model';
 import { GenderResponse } from '@shared/models/analytics-model';
 import { apiPaths } from '@shared/api-paths';
@@ -15,7 +15,7 @@ import { apiPaths } from '@shared/api-paths';
 })
 export class JobSeekersRegistrationSourcesByGenderComponent implements OnInit {
 	@Input() jobseekerData?: CandidateAnalyticsJobseekerDataResponse;
-	@Input() jobApplicationData?: JobApplicationData;
+	@Input() jobApplicationData?: CandidateAnalyticsJobApplicationDataResponse;
 	apiPaths = apiPaths;
 
 	constructor(private candidateAnalyticsService: CandidateAnalyticsService) {}

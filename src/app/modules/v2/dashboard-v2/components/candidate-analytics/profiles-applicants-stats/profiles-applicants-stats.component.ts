@@ -19,6 +19,7 @@ export class ProfilesApplicantsStatsComponent implements OnInit {
 	applicantsBreakdownByJobApplicationsSchema?: { title: string; value: number }[];
 	totalNumberOfCandidates?: number;
 	NUMBER_ROUND_1_DIGITS = NUMBER_ROUND_1_DIGITS;
+	applicantsTotalCount?: number;
 
 	constructor(private candidateAnalyticsService: CandidateAnalyticsService) {}
 
@@ -32,6 +33,7 @@ export class ProfilesApplicantsStatsComponent implements OnInit {
 			this.applicantsBreakdownByJobApplicationsSchema = this.candidateAnalyticsService.getApplicantsBreakdownByJobApplicationsSchema(
 				data?.[0],
 			);
+			this.applicantsTotalCount = data?.[0]?.total_applicants;
 		});
 	}
 
