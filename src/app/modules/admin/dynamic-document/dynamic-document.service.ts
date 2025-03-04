@@ -223,9 +223,7 @@ export class DynamicDocumentService {
 							},
 							{
 								name: '${Candidate_Profile_Pic}',
-								value: profile_picture
-									? `<img src=${apiPaths.files.getFile.replace('{file_key}', profile_picture)} />`
-									: '',
+								value: `<img src=${apiPaths.files.getFile.replace('{file_key}', profile_picture)} />`,
 							},
 							{
 								name: '${Hospital_Name}',
@@ -529,16 +527,6 @@ export class DynamicDocumentService {
 		return hospitalLocationInHTML;
 	}
 
-	cleanInputValues({ htmlString }: { htmlString: string }): string {
-		return htmlString.replace(
-			/<input([^>]*?)value=["']([^"']*<[\s\S]*?>[^"']*)["']([^>]*?)>/gi,
-			(_match, before, value, after) => {
-				const plainTextValue = value.replace(/<[^>]+>/g, '').trim();
-				return `<input${before}value="${plainTextValue}"${after}>`;
-			},
-		);
-	}
-
 	private replaceVariablesAndResolve(
 		documentContent: string,
 		data: DynamicDocument,
@@ -550,7 +538,7 @@ export class DynamicDocumentService {
 			documentContent = replaceAllTemplateVariablesOccurrences(documentContent, variable.name, variable.value);
 		});
 
-		data.content = this.fillInputsWithValues(this.cleanInputValues({ htmlString: documentContent }), currentAnswer);
+		data.content = this.fillInputsWithValues(documentContent, currentAnswer);
 		subscribe.next(data);
 	}
 
