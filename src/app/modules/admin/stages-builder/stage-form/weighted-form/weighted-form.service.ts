@@ -49,7 +49,6 @@ export class WeightedFormService {
 			type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 			options: [],
 			config: {
-				canClearAll: false,
 				isSearchable: true,
 				removeControllerOnDestroy: true,
 			},
@@ -131,9 +130,6 @@ export class WeightedFormService {
 		formGroup: FormGroup;
 		controlName: string;
 		item?: { [key: string]: string | number | boolean };
-		weight?: number;
-		nameInEnglish?: string;
-		nameInArabic?: string;
 		keys: string[];
 	}): void {
 		const weightedFormFields = formGroup.get(controlName) as FormArray;
