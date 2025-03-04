@@ -304,15 +304,22 @@ export class StagesBuilderService {
 	prepareWeightedFormFields({
 		weightedFormFields = [],
 	}: {
-		weightedFormFields: { nameInEnglish: string; nameInArabic: string; weight: string; _id: string }[];
+		weightedFormFields: {
+			nameInEnglish: string;
+			nameInArabic: string;
+			weight: string;
+			_id: string;
+			auto_calculated: boolean;
+		}[];
 	}): WeightedFormField[] {
-		return weightedFormFields.map(({ weight, nameInArabic, nameInEnglish }) => ({
+		return weightedFormFields.map(({ weight, nameInArabic, nameInEnglish, auto_calculated }) => ({
 			weight: Number(weight) ?? 0,
 			translations: {
 				AR: { name: nameInArabic ?? '' },
 				EN: { name: nameInEnglish ?? '' },
 			},
 			name: nameInEnglish || '',
+			auto_calculated,
 		}));
 	}
 }

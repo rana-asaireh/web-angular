@@ -1094,4 +1094,10 @@ export class TalentAcquisitionService {
 				}),
 			);
 	}
+
+	getWeightedFormCriterias(): Observable<WeightedFormField[]> {
+		return this.http.get<WeightedFormField[]>(
+			apiPaths.admin.talentAcquisition.weightedForm.getWeightedFormCriteria,
+		);
+	}
 }

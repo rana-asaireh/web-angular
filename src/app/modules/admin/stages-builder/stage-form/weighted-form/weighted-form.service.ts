@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { AbstractControl, FormArray, FormControl, FormGroup, Validators } from '@angular/forms';
-import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { INPUT_BUILDER_TYPES, INPUT_DEPENDENCY_ACTIONS } from '@shared/constants/inputs';
 import { Counter } from '@shared/components/form-inputs/components/counter/counter';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { WeightedFormField } from '@shared/models/stages.model';
@@ -9,12 +9,13 @@ import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class WeightedFormService {
-	inputsSchema = [
+	inputsSchema: DynamicInput[] = [
 		{
 			key: 'weight',
 			label: 'settings.stages_builder.weight',
@@ -33,6 +34,32 @@ export class WeightedFormService {
 			validations: {
 				exists: true,
 			},
+			schemaConfig: {
+				fieldVisibiltyDependsOn: 'auto_calculated',
+				action: INPUT_DEPENDENCY_ACTIONS.HIDE,
+			},
+			config: {
+				removeControllerOnDestroy: true,
+			},
+		},
+
+		{
+			key: 'nameInEnglishList',
+			label: 'settings.stages_builder.name_in_english',
+			type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+			options: [] as { _id: any; option: string; name: string }[],
+			config: {
+				canClearAll: false,
+				isSearchable: true,
+				removeControllerOnDestroy: true,
+			},
+			validations: {
+				exists: true,
+			},
+			schemaConfig: {
+				fieldVisibiltyDependsOn: 'auto_calculated',
+				action: INPUT_DEPENDENCY_ACTIONS.SHOW,
+			},
 		},
 		{
 			key: 'nameInArabic',
@@ -41,8 +68,27 @@ export class WeightedFormService {
 			validations: {
 				exists: true,
 			},
+			schemaConfig: {
+				fieldVisibiltyDependsOn: 'auto_calculated',
+				action: INPUT_DEPENDENCY_ACTIONS.HIDE,
+			},
+			config: {
+				removeControllerOnDestroy: true,
+			},
 		},
 	];
+
+	autoCalculated: DynamicInput = {
+		key: 'auto_calculated',
+		label: 'settings.stages_builder.auto_calculated',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			isSwitch: false,
+			hideTopLabel: true,
+			removeControllerOnDestroy: true,
+		},
+		value: false,
+	};
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -84,7 +130,7 @@ export class WeightedFormService {
 	}: {
 		formGroup: FormGroup;
 		controlName: string;
-		item?: { [key: string]: string | number };
+		item?: { [key: string]: string | number | boolean };
 		weight?: number;
 		nameInEnglish?: string;
 		nameInArabic?: string;
@@ -108,11 +154,16 @@ export class WeightedFormService {
 		weightedFieldsData: WeightedFormField[];
 		controlName: string;
 	}): void {
-		weightedFieldsData.forEach(({ weight, translations }) => {
+		weightedFieldsData.forEach(({ weight, translations, auto_calculated }) => {
 			this.addWeightedFormField({
 				formGroup,
-				item: { weight, nameInEnglish: translations?.EN?.name, nameInArabic: translations?.AR?.name },
-				keys: ['weight', 'nameInEnglish', 'nameInArabic'],
+				item: {
+					weight,
+					nameInEnglish: translations?.EN?.name,
+					nameInArabic: translations?.AR?.name,
+					auto_calculated: !!auto_calculated,
+				},
+				keys: ['weight', 'nameInEnglish', 'nameInArabic', 'auto_calculated'],
 				controlName,
 			});
 		});

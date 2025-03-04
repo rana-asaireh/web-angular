@@ -12,12 +12,13 @@ export class WeightedActionFormService {
 	}: {
 		weightedFormActionFieldsData: WeightedFormField[];
 	}): WeightedFormField[] {
-		return weightedFormActionFieldsData.map(({ _id, value, weight, translations }) => ({
+		return weightedFormActionFieldsData.map(({ _id, value, weight, translations, auto_calculated }) => ({
 			_id,
 			value,
 			fieldLabel: this.getFieldTranslation.transform({ translations }),
 			weight,
 			translations,
+			auto_calculated,
 		}));
 	}
 

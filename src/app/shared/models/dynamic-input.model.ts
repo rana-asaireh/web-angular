@@ -238,6 +238,7 @@ export interface SchemaConfig {
 	countryKey?: string;
 	checkAffectedFiltersToResetOnSubmit?: boolean;
 	isWithTextTruncate?: boolean;
+	action?: string;
 }
 
 export interface DateObjectFormat {

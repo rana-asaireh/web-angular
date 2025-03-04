@@ -9,7 +9,7 @@
 			></hyr-form-input>
 		</div>
 
-		<div *ngFor="let fieldData of weightedFormFields?.controls; let i = index" class="mb-3 p-3">
+		<div *ngFor="let fieldData of weightedFormFields?.controls; let i = index" class="p-3">
 			<div class="d-flex justify-content-between">
 				<p>
 					{{ 'settings.stages_builder.field' | translate }}
@@ -22,9 +22,27 @@
 				></hyr-button>
 			</div>
 			<div class="row">
-				<div *ngFor="let inputField of weightedFormService.inputsSchema" class="col-md-4">
-					<hyr-dynamic-input-painter [formGroup]="levelGroup({ index: i })" [inputData]="inputField">
-					</hyr-dynamic-input-painter>
+				<ng-container *ngFor="let inputField of weightedFormService.inputsSchema">
+					<div class="col-md-3" *ngIf="getFilteredInputs({inputField, fieldData})">
+						<hyr-dynamic-input-painter
+							(dropDownChanged)="applyWeightedFormFieldsTranslation($event, fieldData)"
+							[formGroup]="levelGroup({ index: i })"
+							[inputData]="inputField"
+						>
+						</hyr-dynamic-input-painter>
+					</div>
+				</ng-container>
+				<div>
+					<div class="mb-3">
+						<hyr-dynamic-input-painter
+							[inputData]="weightedFormService.autoCalculated"
+							[formGroup]="levelGroup({ index: i })"
+						></hyr-dynamic-input-painter>
+					</div>
+					<hyr-button
+						label="settings.stages_builder.configuration"
+						(clicked)="openCalculatedWeightedFormModal()"
+					></hyr-button>
 				</div>
 			</div>
 		</div>

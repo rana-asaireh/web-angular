@@ -1,9 +1,15 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { FormArray, FormGroup } from '@angular/forms';
+import { AbstractControl, FormArray, FormGroup } from '@angular/forms';
 import { Stage } from '@shared/models/stages.model';
 import { Counter } from '@shared/components/form-inputs/components/counter/counter';
 import { WeightedFormService } from './weighted-form.service';
 import { FIELD_INDEX_DECIMAL_FORMAT } from '@shared/constants/general';
+import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
+import { map } from 'rxjs';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { WeightedStageCriteriaFieldsModalComponent } from '@modules/v2/weighted-stage-form/components/weighted-stage-criteria-fields-modal/weighted-stage-criteria-fields-modal.component';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { INPUT_DEPENDENCY_ACTIONS } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-weighted-form',
@@ -16,18 +22,18 @@ export class WeightedFormComponent implements OnInit {
 	numberOfWeightedFormFields!: Counter;
 	FIELD_INDEX_DECIMAL_FORMAT = FIELD_INDEX_DECIMAL_FORMAT;
 
-	constructor(public weightedFormService: WeightedFormService) {}
+	constructor(
+		public weightedFormService: WeightedFormService,
+		private talentAcquisitionService: TalentAcquisitionService,
+		private modalService: NgbModal,
+	) {}
 
 	get weightedFormFields(): FormArray {
 		return this.formGroup.get('weightedFormFields') as FormArray;
 	}
 
 	ngOnInit(): void {
-		const numberOfweightedFields = this.stageDetails?.weighted_form_fields?.length ?? 0;
-		this.initializeWeightedForm({ numberOfweightedFields });
-		if (numberOfweightedFields) {
-			this.generateWeightedFormFields();
-		}
+		this.loadWeightedFormCriterias();
 	}
 
 	initializeWeightedForm({ numberOfweightedFields }: { numberOfweightedFields: number }): void {
@@ -51,7 +57,7 @@ export class WeightedFormComponent implements OnInit {
 	addWeightedFormFields(): void {
 		this.weightedFormService.addWeightedFormField({
 			formGroup: this.formGroup,
-			keys: ['weight', 'nameInEnglish', 'nameInArabic'],
+			keys: ['weight', 'nameInEnglish', 'nameInArabic', 'auto_calculated'],
 			controlName: 'weightedFormFields',
 		});
 	}
@@ -76,5 +82,70 @@ export class WeightedFormComponent implements OnInit {
 				this.formGroup.get('numberOfWeightedFormFields')?.setValue(this.weightedFormFields.length);
 			}
 		});
+	}
+
+	applyWeightedFormFieldsTranslation(
+		event: { event: { id: { AR: string; EN: string } } },
+		formField: AbstractControl,
+	): void {
+		formField.get('nameInArabic')?.setValue(event.event.id.AR);
+		formField.get('nameInEnglish')?.setValue(event.event.id.EN);
+	}
+
+	loadWeightedFormCriterias(): void {
+		this.talentAcquisitionService
+			.getWeightedFormCriterias()
+			.pipe(
+				map(data => {
+					return data
+						.filter(({ _id }) => _id !== undefined)
+						.map(({ _id, name, translations }) => ({
+							_id,
+							name,
+							translatedOptions: {
+								EN: translations?.EN?.name || '',
+								AR: translations?.AR?.name || '',
+							},
+						}));
+				}),
+			)
+			.subscribe(translatedOptionsList => {
+				const translatedFields: { key: string; lang: 'EN' }[] = [{ key: 'nameInEnglishList', lang: 'EN' }];
+
+				translatedFields.forEach(({ key, lang }) => {
+					const field = this.weightedFormService.inputsSchema.find(f => f.key === key);
+					if (field) {
+						field.options = translatedOptionsList.map(({ _id, translatedOptions }) => ({
+							_id: _id || '',
+							key: _id || '',
+							label: translatedOptions[lang],
+							option: translatedOptions[lang],
+							name: translatedOptions[lang],
+						}));
+					}
+				});
+
+				const numberOfweightedFields = this.stageDetails?.weighted_form_fields?.length ?? 0;
+				this.initializeWeightedForm({ numberOfweightedFields });
+				if (numberOfweightedFields) {
+					this.generateWeightedFormFields();
+				}
+			});
+	}
+
+	getFilteredInputs({ inputField, fieldData }: { inputField: DynamicInput; fieldData: AbstractControl }): boolean {
+		const fieldVisibiltyKey = inputField?.schemaConfig?.fieldVisibiltyDependsOn;
+		if (!fieldVisibiltyKey) {
+			return true;
+		}
+		const isAutoCalculated = fieldData.get(fieldVisibiltyKey)?.value;
+		return (
+			(isAutoCalculated && inputField?.schemaConfig?.action === INPUT_DEPENDENCY_ACTIONS.SHOW) ||
+			(!isAutoCalculated && inputField?.schemaConfig?.action === INPUT_DEPENDENCY_ACTIONS.HIDE)
+		);
+	}
+
+	openCalculatedWeightedFormModal(): void {
+		this.modalService.open(WeightedStageCriteriaFieldsModalComponent, { size: 'lg' });
 	}
 }

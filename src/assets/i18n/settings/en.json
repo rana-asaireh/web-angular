@@ -1581,7 +1581,9 @@
          "evaluation_score" : "Evaluation Score",
          "field": "Field",
          "criteria_name": "Criteria Name",
-         "weighted_form_submitted_successfully": "Weighted form submitted successfully"
+         "weighted_form_submitted_successfully": "Weighted form submitted successfully",
+         "auto_calculated": "Auto Calculated",
+         "configuration": "Configuration"
     },
     "job_questions": {
         "name_v1": "Name",

@@ -256,6 +256,7 @@ export interface WeightedFormItemPayload {
 
 export interface WeightedFormField {
 	weight: number;
+	auto_calculated?: boolean;
 	translations: Translation;
 	fieldLabel?: string;
 	name?: string;

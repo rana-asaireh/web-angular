@@ -600,6 +600,7 @@ export const apiPaths = {
 			weightedForm: {
 				getWeightedFormItems: `${environment.apiPath}/job-applications/{application_id}/weighted-form-fields/{stage_id}`,
 				createWeightedFormItems: `${environment.apiPath}/job-applications/{application_id}/weighted-form-fields/{stage_id}`,
+				getWeightedFormCriteria: `${environment.apiPath}/application-stages/criteria`,
 			},
 		},
 		jobPosting: {
