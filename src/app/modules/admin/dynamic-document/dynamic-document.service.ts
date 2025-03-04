@@ -140,8 +140,6 @@ export class DynamicDocumentService {
 							marital_status,
 							visa_status,
 						} = jobseeker;
-						console.log(profile_picture);
-
 						const { coordinator_name = '', coordinator_phone_number = '', translations } = hospital || {};
 						const { emergency_content_details = [], relative_working_in_ksu_details = [] } =
 							custom_fields || {};
