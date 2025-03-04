@@ -22,9 +22,10 @@ import {
 	HiringProgramModel,
 	MatchingFormula,
 } from '@shared/models/hiring-programs.model';
+import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { Observable } from 'rxjs';
+import { map, Observable } from 'rxjs';
 
 @Injectable({
 	providedIn: 'root',
@@ -38,6 +39,7 @@ export class HiringProgramService {
 		private translateService: TranslateService,
 		private toastService: ToastService,
 		private currentUserService: CurrentUserService,
+		private getFieldTranslation: getFieldTranslationPipe,
 	) {
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.compareWithJobPostOptions = this.getCompareWithJobPostInputOptions();
@@ -87,11 +89,20 @@ export class HiringProgramService {
 			internal_hiring?: string;
 		} = {},
 	): Observable<HiringProgramList> {
-		return this.http.get<HiringProgramList>(apiPaths.admin.hiringProgram.getAll, {
-			params: {
-				...params,
-			},
-		});
+		return this.http
+			.get<HiringProgramList>(apiPaths.admin.hiringProgram.getAll, {
+				params: {
+					...params,
+				},
+			})
+			.pipe(
+				map(hiringPrograms => {
+					hiringPrograms.docs.forEach(hiringProgram => {
+						hiringProgram.name = this.getFieldTranslation.transform(hiringProgram);
+					});
+					return hiringPrograms;
+				}),
+			);
 	}
 
 	getHiringProgramById({ hiringProgramId }: { hiringProgramId: string }): Observable<HiringProgramModel> {
@@ -234,6 +245,8 @@ export class HiringProgramService {
 			multiple: true,
 			translationsPrefix: '',
 			removeControllerOnDestroy: true,
+			isDisabled: false,
+			isReadOnly: false,
 		};
 		comparisonValues.type =
 			selectedMatchingFormula.type === INPUT_BUILDER_TYPES.DROPDOWN_VALUES
