@@ -223,9 +223,7 @@ export class DynamicDocumentService {
 							},
 							{
 								name: '${Candidate_Profile_Pic}',
-								value: profile_picture
-									? `<img src=${apiPaths.files.getFile.replace('{file_key}', profile_picture)} />`
-									: '',
+								value: `<img src=${apiPaths.files.getFile.replace('{file_key}', profile_picture)} />`,
 							},
 							{
 								name: '${Hospital_Name}',
@@ -473,19 +471,19 @@ export class DynamicDocumentService {
 		}
 
 		return `
-			<table>
-				<tbody>
-					${filteredEducation
-						.map(
-							({ educational_qualification, field_of_study }) =>
-								`<tr><td>${educational_qualification?.job_seeker || ''}</td><td>${
-									field_of_study?.job_seeker || ''
-								}</td></tr>`,
-						)
-						.join('')}
-				</tbody>
-			</table>
-		`;
+				<table>
+					<tbody>
+						${filteredEducation
+							.map(
+								({ educational_qualification, field_of_study }) =>
+									`<tr><td>${educational_qualification?.job_seeker || ''}</td><td>${
+										field_of_study?.job_seeker || ''
+									}</td></tr>`,
+							)
+							.join('')}
+					</tbody>
+				</table>
+			`;
 	}
 
 	generateSocialMediaTable({ jobseeker }: { jobseeker: JobSeeker }): string {
