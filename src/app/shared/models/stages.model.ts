@@ -262,6 +262,13 @@ export interface WeightedFormField {
 	name?: string;
 	value?: number;
 	_id?: string;
+	criteria_id?: string;
+}
+
+export interface WeightedFormAutoCalculatedFields {
+	translations: Translation;
+	name: string;
+	_id: string;
 }
 
 export interface WeightedFormFieldValue {

@@ -93,7 +93,7 @@ export class WeightedFormComponent implements OnInit {
 
 	loadWeightedFormCriterias(): void {
 		this.talentAcquisitionService.getWeightedFormCriterias().subscribe(translatedOptionsList => {
-			const translatedFields: { key: string; lang: 'EN' }[] = [{ key: 'criteria_name', lang: 'EN' }];
+			const translatedFields: { key: string; lang: 'EN' }[] = [{ key: 'criteria_id', lang: 'EN' }];
 
 			translatedFields.forEach(({ key }) => {
 				const field = this.weightedFormService.inputsSchema.find(f => f.key === key);

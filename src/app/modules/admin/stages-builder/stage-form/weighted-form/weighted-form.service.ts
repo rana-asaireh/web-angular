@@ -44,10 +44,10 @@ export class WeightedFormService {
 		},
 
 		{
-			key: 'criteria_name',
+			key: 'criteria_id',
 			label: 'settings.stages_builder.criteria_name',
 			type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-			options: [] as { _id: any; option: string; name: string }[],
+			options: [],
 			config: {
 				canClearAll: false,
 				isSearchable: true,
@@ -154,7 +154,7 @@ export class WeightedFormService {
 		weightedFieldsData: WeightedFormField[];
 		controlName: string;
 	}): void {
-		weightedFieldsData.forEach(({ weight, translations, auto_calculated }) => {
+		weightedFieldsData.forEach(({ weight, translations, auto_calculated, criteria_id }) => {
 			this.addWeightedFormField({
 				formGroup,
 				item: {
@@ -162,8 +162,11 @@ export class WeightedFormService {
 					nameInEnglish: translations?.EN?.name ?? '',
 					nameInArabic: translations?.AR?.name ?? '',
 					auto_calculated: !!auto_calculated,
+					criteria_id: criteria_id ?? '',
 				},
-				keys: ['weight', 'nameInEnglish', 'nameInArabic', 'auto_calculated'],
+				keys: !auto_calculated
+					? ['weight', 'nameInEnglish', 'nameInArabic', 'auto_calculated']
+					: ['weight', 'auto_calculated', 'criteria_id'],
 				controlName,
 			});
 		});
