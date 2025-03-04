@@ -11,6 +11,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
 import { WeightedStageCriteriaFieldsModalComponent } from '@v2/weighted-stage-form/components/weighted-stage-criteria-fields-modal/weighted-stage-criteria-fields-modal.component';
+import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 
 @Injectable({
 	providedIn: 'root',
@@ -130,7 +131,7 @@ export class WeightedFormService {
 	}: {
 		formGroup: FormGroup;
 		controlName: string;
-		item?: { [key: string]: string | number | boolean };
+		item?: { [key: string]: string | number | boolean } | CriteriaField;
 		keys: string[];
 	}): void {
 		const weightedFormFields = formGroup.get(controlName) as FormArray;
