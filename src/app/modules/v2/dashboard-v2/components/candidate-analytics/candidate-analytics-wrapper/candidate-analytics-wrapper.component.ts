@@ -1,7 +1,11 @@
 import { Component, OnInit } from '@angular/core';
 import { CandidateAnalyticsService } from '@v2/dashboard-v2/components/candidate-analytics/candidate-analytics.service';
-import { JobApplicationData, CandidateAnalyticsJobseekerDataResponse } from '@shared/models/dashboard-data.model';
+import {
+	CandidateAnalyticsJobApplicationDataResponse,
+	CandidateAnalyticsJobseekerDataResponse,
+} from '@shared/models/dashboard-data.model';
 import { combineLatest } from 'rxjs';
+
 @Component({
 	selector: 'hyr-candidate-analytics-wrapper',
 	templateUrl: './candidate-analytics-wrapper.component.html',
@@ -9,7 +13,7 @@ import { combineLatest } from 'rxjs';
 })
 export class CandidateAnalyticsWrapperComponent implements OnInit {
 	jobseekerData?: CandidateAnalyticsJobseekerDataResponse;
-	jobApplicationData?: JobApplicationData;
+	jobApplicationData?: CandidateAnalyticsJobApplicationDataResponse;
 	isLoading = true;
 
 	constructor(private candidateAnalyticsService: CandidateAnalyticsService) {}

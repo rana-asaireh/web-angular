@@ -330,15 +330,13 @@ export interface InfoWithIconCardData {
 }
 
 export interface JobSeekerRegistrationSources {
-	agency: number;
-	job_portal: number;
-	other: number;
-	social_media: number;
+	key: string;
+	count: number;
 }
 
 export interface CandidateAnalyticsJobApplicationDataResponse {
 	gender: GenderResponse;
-	job_seeker_registration_sources: JobSeekerRegistrationSources;
+	job_seeker_registration_sources: JobSeekerRegistrationSources[];
 	total_applicants: number;
 	total_applications: number;
 }
@@ -347,6 +345,7 @@ export interface CandidateAnalyticsJobApplicationByJobseekerResponse {
 	one_to_five_applications: number;
 	six_to_ten_applications: number;
 	more_than_ten_applications: number;
+	total_applicants: number;
 }
 
 export interface JobseekerByAnalysisItem {
@@ -369,13 +368,6 @@ export interface GradientBarComponentDataType {
 			doc_count: number;
 		}[];
 	};
-}
-
-export interface JobApplicationData {
-	gender: GenderResponse;
-	job_seeker_registration_sources: JobSeekerRegistrationSources;
-	total_applicants: number;
-	total_applications: number;
 }
 
 export interface CandidateAnalyticsJobSeekerAnalysisPerMonth {
