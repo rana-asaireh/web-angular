@@ -3,21 +3,12 @@
 	height: 161px;
 }
 
-.caluclated-score-color {
-	color: #72c7d8 !important;
-}
-
-@media (max-width: 576px) {
-	.calculated-score-mobile {
-		background-color: #f2f3f9;
-		border-radius: 6px;
-		height: 35px;
-		align-items: center !important;
-	}
-}
-
 @media (min-width: $lg) {
 	.current-stage-container {
 		max-width: 170px;
 	}
+}
+
+.calculated-score-container {
+	color: #6f7273;
 }
