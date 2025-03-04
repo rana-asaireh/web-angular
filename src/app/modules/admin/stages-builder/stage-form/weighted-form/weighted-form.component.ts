@@ -5,7 +5,6 @@ import { Counter } from '@shared/components/form-inputs/components/counter/count
 import { WeightedFormService } from './weighted-form.service';
 import { FIELD_INDEX_DECIMAL_FORMAT } from '@shared/constants/general';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
-import { map } from 'rxjs';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { WeightedStageCriteriaFieldsModalComponent } from '@modules/v2/weighted-stage-form/components/weighted-stage-criteria-fields-modal/weighted-stage-criteria-fields-modal.component';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
@@ -93,44 +92,25 @@ export class WeightedFormComponent implements OnInit {
 	}
 
 	loadWeightedFormCriterias(): void {
-		this.talentAcquisitionService
-			.getWeightedFormCriterias()
-			.pipe(
-				map(data => {
-					return data
-						.filter(({ _id }) => _id !== undefined)
-						.map(({ _id, name, translations }) => ({
-							_id,
-							name,
-							translatedOptions: {
-								EN: translations?.EN?.name || '',
-								AR: translations?.AR?.name || '',
-							},
-						}));
-				}),
-			)
-			.subscribe(translatedOptionsList => {
-				const translatedFields: { key: string; lang: 'EN' }[] = [{ key: 'criteria_name', lang: 'EN' }];
+		this.talentAcquisitionService.getWeightedFormCriterias().subscribe(translatedOptionsList => {
+			const translatedFields: { key: string; lang: 'EN' }[] = [{ key: 'criteria_name', lang: 'EN' }];
 
-				translatedFields.forEach(({ key, lang }) => {
-					const field = this.weightedFormService.inputsSchema.find(f => f.key === key);
-					if (field) {
-						field.options = translatedOptionsList.map(({ _id, translatedOptions }) => ({
-							_id: _id || '',
-							key: _id || '',
-							label: translatedOptions[lang],
-							option: translatedOptions[lang],
-							name: translatedOptions[lang],
-						}));
-					}
-				});
-
-				const numberOfweightedFields = this.stageDetails?.weighted_form_fields?.length ?? 0;
-				this.initializeWeightedForm({ numberOfweightedFields });
-				if (numberOfweightedFields) {
-					this.generateWeightedFormFields();
+			translatedFields.forEach(({ key }) => {
+				const field = this.weightedFormService.inputsSchema.find(f => f.key === key);
+				if (field) {
+					field.options = translatedOptionsList.map(({ _id, name }) => ({
+						_id: _id || '',
+						option: name,
+					}));
 				}
 			});
+
+			const numberOfweightedFields = this.stageDetails?.weighted_form_fields?.length ?? 0;
+			this.initializeWeightedForm({ numberOfweightedFields });
+			if (numberOfweightedFields) {
+				this.generateWeightedFormFields();
+			}
+		});
 	}
 
 	getFilteredInputs({ inputField, fieldData }: { inputField: DynamicInput; fieldData: AbstractControl }): boolean {

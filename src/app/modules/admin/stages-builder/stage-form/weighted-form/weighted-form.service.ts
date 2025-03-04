@@ -45,7 +45,7 @@ export class WeightedFormService {
 
 		{
 			key: 'criteria_name',
-			label: 'settings.stages_builder.name_in_english',
+			label: 'settings.stages_builder.criteria_name',
 			type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 			options: [] as { _id: any; option: string; name: string }[],
 			config: {
