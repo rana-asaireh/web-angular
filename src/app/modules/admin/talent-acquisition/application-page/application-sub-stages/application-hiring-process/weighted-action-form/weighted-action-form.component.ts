@@ -90,7 +90,6 @@ export class WeightedActionFormComponent implements OnInit, OnChanges {
 	}
 
 	addWeightFormArray({ weightItem }: { weightItem: WeightedFormField }): void {
-		console.log(weightItem);
 		const { value, fieldLabel, weight, _id: weightedItemId, auto_calculated } = weightItem;
 		const formArrayControls = {
 			[this.value.key]: new FormControl({ value: value || null, disabled: auto_calculated }, [
@@ -112,7 +111,7 @@ export class WeightedActionFormComponent implements OnInit, OnChanges {
 			this.addWeightFormArray({ weightItem: field });
 		});
 		this.totalScore = this.weightedActionFormService.calculateTotalScore({
-			weightedFormValues: this.weightedFormArray.value,
+			weightedFormValues: this.weightedFormArray.getRawValue(),
 			updatedValue: 0,
 			updatedIndex: -1, // -1 means no index is updated yet (initial state), and the entire total score should be recalculated
 		});
@@ -153,7 +152,7 @@ export class WeightedActionFormComponent implements OnInit, OnChanges {
 
 		if (!isNaN(weightTotalScoreValue)) {
 			this.totalScore = this.weightedActionFormService.calculateTotalScore({
-				weightedFormValues: this.weightedFormArray.value,
+				weightedFormValues: this.weightedFormArray.getRawValue(),
 				updatedValue: weightTotalScoreValue,
 				updatedIndex: index,
 			});
@@ -169,8 +168,8 @@ export class WeightedActionFormComponent implements OnInit, OnChanges {
 	}
 
 	generateWeightedFormFieldsValues(): WeightedFormItemPayload[] {
-		return this.weightedFormArray.value.map((field: WeightedFormItemPayload) => ({
-			value: Number(field.value),
+		return this.weightedFormArray.getRawValue().map((field: WeightedFormItemPayload) => ({
+			value: Number(field.value) || 0,
 			_id: field._id,
 		}));
 	}
