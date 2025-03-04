@@ -291,7 +291,7 @@ export class JobPostSubmitService {
 			...(benefits.length && { benefits }),
 			start_date: yearMonthDay(jobStartDate),
 			expiry_date: yearMonthDay(jobExpiryDate),
-			years_of_experience_from: yearsOfExperienceFrom || undefined,
+			years_of_experience_from: yearsOfExperienceFrom,
 			years_of_experience_to: yearsOfExperienceTo || undefined,
 			expected_monthly_salary_from: expectedMonthlySalaryFrom || undefined,
 			expected_monthly_salary_to: expectedMonthlySalaryTo || undefined,
