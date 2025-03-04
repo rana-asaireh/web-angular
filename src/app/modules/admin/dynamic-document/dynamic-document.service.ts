@@ -140,6 +140,8 @@ export class DynamicDocumentService {
 							marital_status,
 							visa_status,
 						} = jobseeker;
+						console.log(profile_picture);
+
 						const { coordinator_name = '', coordinator_phone_number = '', translations } = hospital || {};
 						const { emergency_content_details = [], relative_working_in_ksu_details = [] } =
 							custom_fields || {};
@@ -267,7 +269,10 @@ export class DynamicDocumentService {
 							{
 								name: '${Candidate_Profile_Pic}',
 								value: profile_picture
-									? `<img src="${apiPaths.files.getFile.replace('{file_key}', profile_picture)}"/>`
+									? `<img src="${apiPaths.files.getFile.replace(
+											'{file_key}',
+											profile_picture,
+									  )}" style="width: 100%; height: auto;" />`
 									: '',
 							},
 							{
