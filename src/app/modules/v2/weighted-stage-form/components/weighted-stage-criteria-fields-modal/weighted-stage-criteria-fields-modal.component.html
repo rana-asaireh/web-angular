@@ -1,4 +1,4 @@
-<hyr-modal-wrapper [modalSchema]="modalSchema">
+<hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="submitForm()">
 	<ng-template #itemTemplate>
 		<div *ngFor="let fieldData of weightedFormFields?.controls; let i = index" class="mb-3 p-3">
 			<div class="d-flex justify-content-end mb-2">
@@ -16,7 +16,7 @@
 			</div>
 		</div>
 		<div>
-			<hyr-button label="AddMore" (clicked)="addWeightedFormFields()"></hyr-button>
+			<hyr-button label="others.add_more" (clicked)="addWeightedFormFields()"></hyr-button>
 		</div>
 	</ng-template>
 </hyr-modal-wrapper>

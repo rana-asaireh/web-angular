@@ -142,6 +142,7 @@ export class WeightedFormComponent implements OnInit {
 				criteriaFields: this.criteriaFields,
 			})
 			.subscribe(({ criteriaFields }) => {
+				this.criteriaFields = criteriaFields;
 				this.criteriaFieldsUpdated.emit(criteriaFields);
 			});
 	}

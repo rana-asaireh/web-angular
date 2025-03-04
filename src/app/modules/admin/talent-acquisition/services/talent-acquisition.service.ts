@@ -1106,6 +1106,7 @@ export class TalentAcquisitionService {
 			.pipe(
 				map(data => {
 					data.forEach(field => {
+						field.key = field.name;
 						field.name = this.getFieldTranslation.transform(field);
 					});
 					return data;

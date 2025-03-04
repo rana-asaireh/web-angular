@@ -3,7 +3,7 @@ import { AbstractControl, FormArray, FormControl, FormGroup, Validators } from '
 import { INPUT_BUILDER_TYPES, INPUT_DEPENDENCY_ACTIONS } from '@shared/constants/inputs';
 import { Counter } from '@shared/components/form-inputs/components/counter/counter';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { CriteriaField, WeightedFormAutoCalculatedFields, WeightedFormField } from '@shared/models/stages.model';
+import { CriteriaField, Stage, WeightedFormAutoCalculatedFields, WeightedFormField } from '@shared/models/stages.model';
 import { Observable } from 'rxjs';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -226,18 +226,48 @@ export class WeightedFormService {
 				field => field._id === selectedDropdown,
 			);
 			const options: Option[] =
-				selectedDropdownObject?.name === 'education_level'
+				selectedDropdownObject?.key === 'education_level'
 					? educationLevelsOptions
 					: selectedDropdownObject?.custom_options?.map(({ name, ...option }) => {
 							return { _id: name, option: this.getFieldTranslation.transform(option) };
 					  }) || [];
-
 			const modalReference = this.modalService.open(WeightedStageCriteriaFieldsModalComponent, { size: 'lg' });
 			modalReference.componentInstance.options = options;
 			modalReference.componentInstance.criteriaFields = criteriaFields[index] || [];
-			modalReference.result.then(() => {
-				subscriber.next({ criteriaFields: [] });
+			modalReference.result.then(({ modifiedCriteriaFields }: { modifiedCriteriaFields: CriteriaField[] }) => {
+				criteriaFields[index] = modifiedCriteriaFields;
+				subscriber.next({ criteriaFields });
 			});
 		});
+	}
+
+	getWeightedScoreSchema({ options }: { options: Option[] }): DynamicInput[] {
+		return [
+			{
+				key: 'id',
+				label: 'settings.stages_builder.name',
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+				options,
+				validations: {
+					exists: true,
+				},
+			},
+			{
+				key: 'point',
+				label: 'settings.stages_builder.points',
+				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+				validations: {
+					exists: true,
+				},
+			},
+		];
+	}
+
+	fillCriteriaFields({ stageDetails }: { stageDetails: Stage }): CriteriaField[][] {
+		const criteriaFieldsArray: CriteriaField[][] = [];
+		stageDetails.weighted_form_fields?.forEach(({ criteria_fields }) => {
+			criteriaFieldsArray.push(criteria_fields || []);
+		});
+		return criteriaFieldsArray;
 	}
 }

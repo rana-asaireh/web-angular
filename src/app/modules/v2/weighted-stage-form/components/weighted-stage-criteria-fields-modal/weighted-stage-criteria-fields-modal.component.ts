@@ -1,10 +1,10 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
-import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { FormArray, FormGroup } from '@angular/forms';
 import { WeightedFormService } from '@modules/admin/stages-builder/stage-form/weighted-form/weighted-form.service';
 import { CriteriaField } from '@shared/models/stages.model';
-import { Option } from '@shared/models/dynamic-input.model';
+import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
+import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
 	selector: 'hyr-weighted-stage-criteria-fields-modal',
@@ -17,28 +17,16 @@ export class WeightedStageCriteriaFieldsModalComponent implements OnInit {
 
 	modalSchema: ModalWrapper = { title: 'settings.stages_builder.calculations' };
 	formGroup = new FormGroup({});
-	inputsSchema = [
-		{
-			key: 'name',
-			label: 'settings.stages_builder.name',
-			type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-			validations: {
-				exists: true,
-			},
-		},
-		{
-			key: 'point',
-			label: 'settings.stages_builder.points',
-			type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-			validations: {
-				exists: true,
-			},
-		},
-	];
+	inputsSchema: DynamicInput[] = [];
 
-	constructor(private weightedFormService: WeightedFormService) {}
+	constructor(private weightedFormService: WeightedFormService, private modalService: NgbActiveModal) {}
 
 	ngOnInit(): void {
+		this.initializeInputs();
+	}
+
+	private initializeInputs() {
+		this.inputsSchema = this.weightedFormService.getWeightedScoreSchema({ options: this.options });
 		this.formGroup.addControl('criteria_fields', new FormArray([]));
 		this.weightedFormService.generateFormGroupWithFields({
 			formGroup: this.formGroup,
@@ -70,8 +58,17 @@ export class WeightedStageCriteriaFieldsModalComponent implements OnInit {
 	addWeightedFormFields(): void {
 		this.weightedFormService.addWeightedFormField({
 			formGroup: this.formGroup,
-			keys: ['name', 'point'],
+			keys: ['id', 'point'],
 			controlName: 'criteria_fields',
 		});
+	}
+
+	submitForm(): void {
+		console.log(this.formGroup?.value?.criteria_fields);
+		this.formGroup.markAllAsTouched();
+		if (!this.formGroup.valid) {
+			return;
+		}
+		this.modalService.close({ modifiedCriteriaFields: this.formGroup?.value?.criteria_fields });
 	}
 }
