@@ -10,6 +10,7 @@ import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { ModalService } from '@shared/components/modal/modal.service';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Component({
 	selector: 'hyr-apply-to-job-modal',
@@ -26,6 +27,7 @@ export class ApplyToJobModalComponent implements OnInit {
 	formGroup = new FormGroup({});
 	selectedSalaryScaleUnits: string[] = [];
 	currentUserLanguage = '';
+	canShowSalaryScaleDropdowns = false;
 	jobsList: InputBase<string> = new Dropdown({
 		key: 'jobsList',
 		label: 'candidate_search.select_job_key',
@@ -50,6 +52,7 @@ export class ApplyToJobModalComponent implements OnInit {
 		private getFieldTranslation: getFieldTranslationPipe,
 		private ngbModalService: NgbActiveModal,
 		private modalService: ModalService,
+		private websiteSettings: WebsiteSettingsService,
 	) {}
 
 	ngOnInit(): void {
@@ -58,6 +61,7 @@ export class ApplyToJobModalComponent implements OnInit {
 			jobPostId: this.currentJobPost || '',
 			userId: this.userId || '',
 		});
+		this.canShowSalaryScaleDropdowns = this.websiteSettings.getWebsiteSettings().enable_salary_scale_on_shortlist_candidate;
 	}
 
 	salaryScaleUnitsChanged({ selectedSalaryScaleUnits }: { selectedSalaryScaleUnits: string[] }) {

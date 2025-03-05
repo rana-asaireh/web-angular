@@ -2,6 +2,7 @@
     "technical_settings": {
         "enable_internal_data_hub" :"تفعيل مركز البيانات الداخلي",
         "hiring_program_enabled":"تفعيل برامج التوظيف",
+        "enable_salary_scale_on_shortlist_candidate" : "اختيار المرشحين بناءً على نطاق الراتب",
         "on_hold_email_enabled": "تفعيل البريد الإلكتروني ''قيد الانتظار''",
         "terms_and_conditions": "الشروط والأحكام",
         "landing_page": "صفحة البداية",

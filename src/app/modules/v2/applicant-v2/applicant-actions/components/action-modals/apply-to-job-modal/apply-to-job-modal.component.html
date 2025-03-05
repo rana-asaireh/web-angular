@@ -14,6 +14,7 @@
 			}}
 		</p>
 		<hyr-salary-scale-levels-dropdowns
+			*ngIf="canShowSalaryScaleDropdowns"
 			(salaryScaleLevelChanged)="salaryScaleUnitsChanged($event)"
 		></hyr-salary-scale-levels-dropdowns>
 		<hyr-form-input
