@@ -252,6 +252,7 @@ export interface UnsuccessfullStagePayload {
 export interface WeightedFormItemPayload {
 	_id: string;
 	value: number;
+	weight: number;
 }
 
 export interface WeightedFormField {

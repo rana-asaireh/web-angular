@@ -173,6 +173,7 @@ export class WeightedActionFormComponent implements OnInit, OnChanges {
 		return this.weightedFormArray.getRawValue().map((field: WeightedFormItemPayload) => ({
 			value: Number(field.value) || 0,
 			_id: field._id,
+			weight: +String(field.weight).replace('%', ''),
 		}));
 	}
 

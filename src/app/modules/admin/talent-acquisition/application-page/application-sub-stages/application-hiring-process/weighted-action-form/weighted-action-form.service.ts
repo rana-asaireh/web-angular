@@ -32,9 +32,8 @@ export class WeightedActionFormService {
 		updatedIndex: number;
 	}): number {
 		return weightedFormValues.reduce((sum: number, field: WeightedFormFieldValue, index: number) => {
-			const weightValue = Number(String(field.weight).replace('%', '')) || 0;
 			const fieldValue = Number(updatedIndex === index ? updatedValue || 0 : field.value) || 0;
-			return sum + fieldValue * (weightValue / 100);
+			return sum + fieldValue;
 		}, 0);
 	}
 }
