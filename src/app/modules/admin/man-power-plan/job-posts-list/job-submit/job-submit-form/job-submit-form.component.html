@@ -471,9 +471,7 @@
 				<div class="col-12 mt-3 pl-0 pr-3">
 					<hyr-dynamic-input-painter
 						*ngIf="isHiringProgramEnabled"
-						[inputData]="
-							hiringProgramDropdown | DynamicInputSchemaFillAnswer: formInitialValue?.hiring_program
-						"
+						[inputData]="hiringProgramDropdown | DynamicInputSchemaFillAnswer: form.value?.hiring_program"
 						[formGroup]="form"
 						(dropDownChanged)="stageTemplatesEnabled && hiringProgramChanged({ value: $event.event.id })"
 					></hyr-dynamic-input-painter>
