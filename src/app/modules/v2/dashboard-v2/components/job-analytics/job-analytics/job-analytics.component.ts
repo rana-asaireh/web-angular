@@ -702,7 +702,7 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 		this.modal.componentInstance.pageChanged.subscribe((data: FilterPayload) => {
 			this.prepareOfferForLoad({
 				...data,
-				isRejectedOfferType: this.modal.componentInstance.isRejectedOfferType,
+				isRejectedOfferType: this.modal?.componentInstance?.isRejectedOfferType || false,
 			});
 		});
 	}
