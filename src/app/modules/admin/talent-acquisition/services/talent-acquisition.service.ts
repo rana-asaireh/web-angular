@@ -993,7 +993,7 @@ export class TalentAcquisitionService {
 	}: BulkBodyModel): void {
 		const modalReference = this.modalService.open(
 			canApplyCandidatesToJob ? ApplyToJobModalComponent : InviteCandidateToJobModalComponent,
-			{ size: canApplyCandidatesToJob ? 'lg' : 'sm' },
+			{ size: canApplyCandidatesToJob ? 'lg' : 'md' },
 		);
 		delete search_query?.page;
 		delete search_query?.limit;

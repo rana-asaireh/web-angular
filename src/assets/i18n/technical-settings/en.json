@@ -1,5 +1,6 @@
 {
     "technical_settings": {
+        "enable_salary_scale_on_shortlist_candidate" : "Shortlist Candidates Based on Salary Scale",
         "on_hold_email_enabled": "Enable ''on Hold'' Email",
         "terms_and_conditions": "Terms & Conditions",
         "landing_page": "Landing Page",
