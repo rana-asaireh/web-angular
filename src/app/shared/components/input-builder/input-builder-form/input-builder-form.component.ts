@@ -64,6 +64,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 	@Input() showIsSensitiveDataCheckbox = false;
 	@Input() showConfirmationMessageForSensitiveDataCheckbox = true;
 	@Input() showTranslatedLabels = false;
+	@Input() showVisibilityConfiguration = false;
 	availableInputTypesOption: Option[] = [];
 	isSensitiveCheckboxShown = false;
 	selectedDropDownValue: DROPDOWN_VALUES | string | undefined;
@@ -350,6 +351,18 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			switchSize: 'sm',
 		},
 	};
+	isVisibleToInternalDatabaseView: DynamicInput = {
+		key: 'visible_to_internal_data_hub_view',
+		label: 'settings.form_builder.visible_to_internal_data_hub_view',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -482,6 +495,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			this.canAcceptCustomValues.value = this.inputData?.config?.can_accept_custom_values;
 			this.minAge.answer = [this.inputData.validations?.minAge?.toString() || ''];
 			this.isBirthDate.value = this.inputData?.config?.is_birth_date;
+			this.isVisibleToInternalDatabaseView.value = this.inputData?.visible_to_internal_data_hub_view;
 			this.pattern.answer = [this.inputData.validations?.pattern ? this.inputData.validations?.pattern + '' : ''];
 			this.prefix.answer = [this.inputData.config?.prefix || ''];
 			this.enableNumberOfCharactersLength.value = !!this.inputData.validations?.number_of_characters;

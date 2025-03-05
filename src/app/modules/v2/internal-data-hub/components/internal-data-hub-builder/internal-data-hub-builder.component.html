@@ -1,0 +1,40 @@
+<div class="d-flex justify-content-between align-items-center border-bottom pb-3">
+	<span class="text-capitalize font-weight-bold">
+		{{ (isEditMode ? 'internal_database.edit_employee' : 'internal_database.view_employee') | translate }}
+	</span>
+
+	<hyr-back></hyr-back>
+</div>
+<ng-container *ngIf="registrationForm">
+	<div *ngFor="let step of registrationForm?.steps">
+		<div class="data-hub-section-container mt-5" *ngFor="let section of step?.sections; let sectionIndex = index">
+			<hyr-primary-card-wrapper>
+				<ng-template #headerTemplate>
+					<h6>{{ 'fields_list.' + section?.title | translate }}</h6>
+				</ng-template>
+
+				<ng-template #itemTemplate>
+					<hyr-registration-form-section-form
+						[showSectionsTitle]="false"
+						[isDisabled]="!isEditMode"
+						[registrationSection]="section"
+						[sectionIndex]="sectionIndex"
+						[formSections]="step.sections || []"
+						[profileData]="jobSeekerInternalDataHubData || {}"
+						[registrationFormStep]="step"
+						[sectionsFormArray]="sectionsFormArray"
+						[websiteSettings]="websiteSettings"
+						[assignDefaultValuesFromTechnicalSettings]="false"
+					></hyr-registration-form-section-form>
+				</ng-template>
+			</hyr-primary-card-wrapper>
+		</div>
+	</div>
+</ng-container>
+<div *ngIf="isEditMode" class="d-flex justify-content-end mt-3">
+	<hyr-button
+		(clicked)="updateInternalDatabaseFields()"
+		[disabled]="isSubmitDisabled"
+		label="others.submit"
+	></hyr-button>
+</div>
