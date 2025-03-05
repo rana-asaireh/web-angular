@@ -25,9 +25,9 @@
 				<ng-container *ngFor="let inputField of weightedFormService.inputsSchema">
 					<div class="col-md-3" *ngIf="getFilteredInputs({inputField, fieldData})">
 						<hyr-dynamic-input-painter
-							(dropDownChanged)="weightedAutoCalculatedFormFieldChanged({ index: i })"
 							[formGroup]="levelGroup({ index: i })"
 							[inputData]="inputField | DynamicInputSchemaFillAnswer : levelGroup({ index: i }).value?.[inputField.key]"
+							(dropDownChanged)="weightedAutoCalculatedFormFieldChanged({ index: i })"
 						>
 						</hyr-dynamic-input-painter>
 					</div>
@@ -40,9 +40,13 @@
 						></hyr-dynamic-input-painter>
 					</div>
 					<hyr-button
+						*ngIf="canShowConfiguration({ formControl: fieldData })"
 						label="settings.stages_builder.configuration"
 						(clicked)="
-							openCalculatedWeightedFormModal({ index: i, selectedDropdown: fieldData.value.criteria_id })
+							openCalculatedWeightedFormModal({
+								index: i,
+								selectedDropdown: fieldData?.value?.criteria_id
+							})
 						"
 					></hyr-button>
 				</div>

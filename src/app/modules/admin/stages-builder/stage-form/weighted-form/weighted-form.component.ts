@@ -91,7 +91,6 @@ export class WeightedFormComponent implements OnInit {
 	}
 
 	weightedAutoCalculatedFormFieldChanged({ index }: { index: number }): void {
-		console.log('here', index);
 		this.criteriaFields[index] = [];
 		this.criteriaFieldsUpdated.emit(this.criteriaFields);
 	}
@@ -155,5 +154,12 @@ export class WeightedFormComponent implements OnInit {
 			.subscribe(educationLevels => {
 				this.educationLevelsOptions = this.listService.getListAsOptions({ items: educationLevels });
 			});
+	}
+
+	canShowConfiguration({ formControl }: { formControl: AbstractControl }): boolean {
+		return this.weightedFormService.canShowConfiguration({
+			formControl,
+			weightedFormAutoCalculatedFields: this.weightedFormAutoCalculatedFields,
+		});
 	}
 }

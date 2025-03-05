@@ -231,7 +231,7 @@ export class WeightedFormService {
 					: selectedDropdownObject?.custom_options?.map(({ name, ...option }) => {
 							return { _id: name, option: this.getFieldTranslation.transform(option) };
 					  }) || [];
-			const modalReference = this.modalService.open(WeightedStageCriteriaFieldsModalComponent, { size: 'lg' });
+			const modalReference = this.modalService.open(WeightedStageCriteriaFieldsModalComponent);
 			modalReference.componentInstance.options = options;
 			modalReference.componentInstance.criteriaFields = criteriaFields[index] || [];
 			modalReference.result.then(({ modifiedCriteriaFields }: { modifiedCriteriaFields: CriteriaField[] }) => {
@@ -270,5 +270,19 @@ export class WeightedFormService {
 			criteriaFieldsArray.push(criteria_fields || []);
 		});
 		return criteriaFieldsArray;
+	}
+
+	canShowConfiguration({
+		formControl,
+		weightedFormAutoCalculatedFields,
+	}: {
+		formControl: AbstractControl;
+		weightedFormAutoCalculatedFields: WeightedFormAutoCalculatedFields[];
+	}): boolean {
+		const { auto_calculated, criteria_id } = formControl.value;
+		const selectedAutoCalculatedFieldDropdown = weightedFormAutoCalculatedFields.find(
+			({ _id }) => criteria_id === _id,
+		);
+		return auto_calculated && selectedAutoCalculatedFieldDropdown?.with_configuration;
 	}
 }
