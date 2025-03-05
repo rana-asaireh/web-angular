@@ -37,7 +37,7 @@ export class WeightedActionFormComponent implements OnInit, OnChanges {
 
 	value: DynamicInput = {
 		key: 'value',
-		label: 'settings.stages_builder.value',
+		label: 'settings.stages_builder.points',
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 		validations: {
 			exists: true,
@@ -97,6 +97,10 @@ export class WeightedActionFormComponent implements OnInit, OnChanges {
 			[this.weight.key]: new FormControl(weight + '%'),
 			['_id']: new FormControl(weightedItemId),
 		};
+
+		if (this.value.validations) {
+			this.value.validations.max = weight;
+		}
 		this.weightedFormArray.push(new FormGroup(formArrayControls));
 	}
 
