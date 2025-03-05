@@ -283,7 +283,7 @@ export class WeightedFormService {
 		formControl: AbstractControl;
 		weightedFormAutoCalculatedFields: WeightedFormAutoCalculatedFields[];
 	}): boolean {
-		const { auto_calculated, criteria_id } = formControl.value;
+		const { auto_calculated = false, criteria_id = null } = formControl.value || {};
 		const selectedAutoCalculatedFieldDropdown = weightedFormAutoCalculatedFields.find(
 			({ _id }) => criteria_id === _id,
 		);
@@ -318,7 +318,7 @@ export class WeightedFormService {
 		criteriaFields: CriteriaField[][];
 		formGroup: FormGroup | null;
 	}): boolean {
-		const { weightedFormFields } = formGroup?.value;
+		const { weightedFormFields = [] } = formGroup?.value ?? {};
 		return !weightedFormFields.some(({ auto_calculated, weight }: WeightedFormField, index: number) => {
 			return !!auto_calculated && weight < Math.max(...(criteriaFields[index]?.map(({ point }) => +point) || []));
 		});
