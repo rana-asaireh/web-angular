@@ -6,7 +6,7 @@
 				<hyr-job-post-number [jobPostNumber]="jobApplication?.job_post?.job_post_number"></hyr-job-post-number>
 			</p>
 			<h5 class="text-primary">
-				<hyr-text [ngbTooltip]="jobTitle">
+				<hyr-text [ngbTooltip]="jobTitle | viewToolTip">
 					{{ jobTitle }}
 				</hyr-text>
 			</h5>

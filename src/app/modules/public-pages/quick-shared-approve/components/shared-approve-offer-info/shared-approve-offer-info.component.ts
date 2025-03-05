@@ -31,7 +31,7 @@ export class SharedApproveOfferInfoComponent implements OnInit {
 	hiringManagers: string[] = [];
 	canShowDetails = false;
 	moveToOfferStageTime: Date | undefined;
-	jobTitle: string | undefined;
+	jobTitle!: string;
 
 	constructor(
 		private router: Router,

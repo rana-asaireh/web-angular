@@ -336,8 +336,8 @@
 						<div class="ml-3 word-break w-100">
 							<div class="font-weight-bolder mb-1">{{ 'job_seeker.sector' | translate }}</div>
 							<div class="text-color">
-								<span *ngIf="!!jobSector">
-									<hyr-text [ngbTooltip]="jobSector">
+								<span *ngIf="jobSector">
+									<hyr-text [ngbTooltip]="jobSector | viewToolTip">
 										{{ jobSector }}
 									</hyr-text>
 								</span>
