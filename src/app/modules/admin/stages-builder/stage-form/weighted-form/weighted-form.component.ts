@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnDestroy, OnInit, Output } from '@angular/core';
 import { AbstractControl, FormArray, FormGroup } from '@angular/forms';
 import { CriteriaField, Stage, WeightedFormAutoCalculatedFields } from '@shared/models/stages.model';
 import { Counter } from '@shared/components/form-inputs/components/counter/counter';
@@ -15,7 +15,7 @@ import { apiPaths } from '@shared/api-paths';
 	templateUrl: './weighted-form.component.html',
 	styleUrls: ['./weighted-form.component.scss'],
 })
-export class WeightedFormComponent implements OnInit {
+export class WeightedFormComponent implements OnInit, OnDestroy {
 	@Input() formGroup!: FormGroup;
 	@Input() stageDetails: Stage | null = null;
 	@Input() criteriaFields: CriteriaField[][] = [];
@@ -176,5 +176,9 @@ export class WeightedFormComponent implements OnInit {
 			formControl,
 			weightedFormAutoCalculatedFields: this.weightedFormAutoCalculatedFields,
 		});
+	}
+
+	ngOnDestroy(): void {
+		this.formGroup?.removeControl('weightedFormFields');
 	}
 }
