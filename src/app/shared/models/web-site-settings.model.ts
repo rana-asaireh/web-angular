@@ -172,6 +172,7 @@ export interface WebsiteSettings {
 	google_api_link: string;
 	maintenance_details: MaintenanceDetails;
 	google_meet_settings: ActiveService;
+	vacancy_based_success_stage_restriction_enabled: boolean;
 }
 
 export type WebsiteSettingsTranslationsFields = {
