@@ -71,7 +71,14 @@ export class WeightedStageCriteriaFieldsModalComponent implements OnInit {
 		});
 	}
 
-	test({ isClear, formGroup }: { id?: string; isClear?: boolean; formGroup?: FormGroup }): void {
+	clearCriteriasIdAndDisableOptions({
+		isClear,
+		formGroup,
+	}: {
+		id?: string;
+		isClear?: boolean;
+		formGroup?: FormGroup;
+	}): void {
 		if (isClear) {
 			formGroup?.get('id')?.reset();
 		}

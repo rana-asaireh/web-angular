@@ -13,8 +13,10 @@
 					<hyr-dynamic-input-painter
 						[formGroup]="levelGroup({ index: i })"
 						[inputData]="inputField | DynamicInputSchemaFillAnswer : levelGroup({ index: i }).value?.[inputField.key]"
-						(dropDownChanged)="test({})"
-						(dropDownCleared)="test({ isClear: true, formGroup: levelGroup({ index: i }) })"
+						(dropDownChanged)="clearCriteriasIdAndDisableOptions({})"
+						(dropDownCleared)="
+							clearCriteriasIdAndDisableOptions({ isClear: true, formGroup: levelGroup({ index: i }) })
+						"
 					>
 					</hyr-dynamic-input-painter>
 				</div>
