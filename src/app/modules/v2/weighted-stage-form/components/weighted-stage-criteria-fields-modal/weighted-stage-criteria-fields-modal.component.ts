@@ -14,7 +14,6 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 export class WeightedStageCriteriaFieldsModalComponent implements OnInit {
 	@Input() criteriaFields: CriteriaField[] = [];
 	@Input() options: Option[] = [];
-
 	modalSchema: ModalWrapper = { title: 'settings.stages_builder.calculations' };
 	formGroup = new FormGroup({});
 	inputsSchema: DynamicInput[] = [];
@@ -32,6 +31,14 @@ export class WeightedStageCriteriaFieldsModalComponent implements OnInit {
 			formGroup: this.formGroup,
 			controlName: 'criteria_fields',
 			criteriaFields: this.criteriaFields,
+		});
+		this.disableUnusedOptions();
+	}
+
+	disableUnusedOptions() {
+		this.options = this.weightedFormService.disableUsedOptions({
+			formArray: this.criteriaFormFields,
+			options: this.options,
 		});
 	}
 
@@ -51,6 +58,7 @@ export class WeightedStageCriteriaFieldsModalComponent implements OnInit {
 		this.weightedFormService.removeWeightedFormItem().subscribe(({ submitted }) => {
 			if (submitted) {
 				this.criteriaFormFields.removeAt(index);
+				this.disableUnusedOptions();
 			}
 		});
 	}
@@ -61,6 +69,13 @@ export class WeightedStageCriteriaFieldsModalComponent implements OnInit {
 			keys: ['id', 'point'],
 			controlName: 'criteria_fields',
 		});
+	}
+
+	test({ isClear, formGroup }: { id?: string; isClear?: boolean; formGroup?: FormGroup }): void {
+		if (isClear) {
+			formGroup?.get('id')?.reset();
+		}
+		this.disableUnusedOptions();
 	}
 
 	submitForm(): void {

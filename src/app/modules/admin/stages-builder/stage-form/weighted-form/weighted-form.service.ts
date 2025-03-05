@@ -285,4 +285,38 @@ export class WeightedFormService {
 		);
 		return auto_calculated && selectedAutoCalculatedFieldDropdown?.with_configuration;
 	}
+
+	canShowWarningMessage({
+		formControl,
+		criteriaFields,
+	}: {
+		formControl: AbstractControl;
+		criteriaFields: CriteriaField[];
+	}): boolean {
+		const { weight, auto_calculated } = formControl.value;
+		return !!auto_calculated && weight < Math.max(...(criteriaFields?.map(({ point }) => +point) || []));
+	}
+
+	disableUsedOptions({ formArray, options }: { formArray: FormArray; options: Option[] }): Option[] {
+		options.forEach(option => {
+			const selectedId = formArray?.controls?.find(control => {
+				return control?.value?.id === option._id;
+			});
+			option.disabled = !!selectedId;
+		});
+		return options;
+	}
+
+	validateCriteriaFields({
+		criteriaFields,
+		formGroup,
+	}: {
+		criteriaFields: CriteriaField[][];
+		formGroup: FormGroup | null;
+	}): boolean {
+		const { weightedFormFields } = formGroup?.value;
+		return !weightedFormFields.some(({ auto_calculated, weight }: WeightedFormField, index: number) => {
+			return !!auto_calculated && weight < Math.max(...(criteriaFields[index]?.map(({ point }) => +point) || []));
+		});
+	}
 }

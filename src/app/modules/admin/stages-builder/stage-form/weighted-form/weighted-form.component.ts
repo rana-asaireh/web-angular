@@ -156,6 +156,21 @@ export class WeightedFormComponent implements OnInit {
 			});
 	}
 
+	canShowWarningMessage({ formControl, index }: { formControl: AbstractControl; index: number }): boolean {
+		return this.weightedFormService.canShowWarningMessage({
+			formControl,
+			criteriaFields: this.criteriaFields[index],
+		});
+	}
+
+	autoCalculatedCheckboxChanged({ checked, index }: { checked: boolean; index: number }): void {
+		if (checked) {
+			return;
+		}
+		this.criteriaFields[index] = [];
+		this.criteriaFieldsUpdated.emit(this.criteriaFields);
+	}
+
 	canShowConfiguration({ formControl }: { formControl: AbstractControl }): boolean {
 		return this.weightedFormService.canShowConfiguration({
 			formControl,

@@ -567,6 +567,15 @@ export class StageFormComponent implements OnInit {
 
 	updateStage(): void {
 		this.form?.markAllAsTouched();
+		if (this.isWeightedFormStageAction) {
+			const isCriteriaFieldsValid = this.weightedFormService.validateCriteriaFields({
+				criteriaFields: this.criteriaFields,
+				formGroup: this.form,
+			});
+			if (!isCriteriaFieldsValid) {
+				return;
+			}
+		}
 		if (this.form?.valid) {
 			const payload = {
 				stage: this.stagesBuilderService.formatFormModelToAPIModel({

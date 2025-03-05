@@ -13,6 +13,8 @@
 					<hyr-dynamic-input-painter
 						[formGroup]="levelGroup({ index: i })"
 						[inputData]="inputField | DynamicInputSchemaFillAnswer : levelGroup({ index: i }).value?.[inputField.key]"
+						(dropDownChanged)="test({})"
+						(dropDownCleared)="test({ isClear: true, formGroup: levelGroup({ index: i }) })"
 					>
 					</hyr-dynamic-input-painter>
 				</div>
@@ -20,7 +22,11 @@
 			<div class="my-3 mx-n4 border-bottom"></div>
 		</div>
 		<div>
-			<hyr-button label="others.add_more" (clicked)="addWeightedFormFields()"></hyr-button>
+			<hyr-button
+				label="others.add_more"
+				(clicked)="addWeightedFormFields()"
+				[disabled]="options.length <= (weightedFormFields?.controls?.length || 0)"
+			></hyr-button>
 		</div>
 	</ng-template>
 </hyr-modal-wrapper>

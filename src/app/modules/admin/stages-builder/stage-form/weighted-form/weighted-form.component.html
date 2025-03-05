@@ -37,6 +37,9 @@
 						<hyr-dynamic-input-painter
 							[inputData]="weightedFormService.autoCalculated"
 							[formGroup]="levelGroup({ index: i })"
+							(checkboxUpdated)="
+								autoCalculatedCheckboxChanged({ checked: $event?.event?.control?.value, index: i })
+							"
 						></hyr-dynamic-input-painter>
 					</div>
 					<hyr-button
@@ -50,6 +53,9 @@
 						"
 					></hyr-button>
 				</div>
+			</div>
+			<div *ngIf="canShowWarningMessage({ formControl: fieldData, index: i })" class="text-danger fs-14 mt-2">
+				{{ 'settings.stages_builder.weighted_form_warning_message' | translate }}
 			</div>
 		</div>
 	</div>
