@@ -103,7 +103,7 @@ export class WeightedFormComponent implements OnInit, OnDestroy {
 				const field = this.weightedFormService.inputsSchema.find(f => f.key === key);
 				if (field) {
 					field.options = translatedOptionsList.map(({ _id, name }) => ({
-						_id,
+						_id: _id || '',
 						option: name,
 					}));
 				}

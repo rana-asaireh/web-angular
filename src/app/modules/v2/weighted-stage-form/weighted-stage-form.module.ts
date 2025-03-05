@@ -6,5 +6,6 @@ import { SharedModule } from '@shared/shared.module';
 @NgModule({
 	declarations: [WeightedStageCriteriaFieldsModalComponent],
 	imports: [CommonModule, SharedModule],
+	exports: [WeightedStageCriteriaFieldsModalComponent],
 })
 export class WeightedStageFormModule {}

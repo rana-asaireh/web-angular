@@ -157,8 +157,8 @@ export class WeightedFormService {
 				formGroup,
 				item: {
 					weight,
-					nameInEnglish: translations?.EN?.name ?? '',
-					nameInArabic: translations?.AR?.name ?? '',
+					nameInEnglish: translations && translations.EN ? translations.EN.name ?? '' : '',
+					nameInArabic: translations && translations.AR ? translations.AR.name ?? '' : '',
 					auto_calculated: !!auto_calculated,
 					criteria_id: criteria_id ?? '',
 				},
@@ -179,6 +179,9 @@ export class WeightedFormService {
 		controlName: string;
 		criteriaFields: CriteriaField[];
 	}): void {
+		if (!formGroup.get(controlName)) {
+			formGroup.addControl(controlName, new FormArray([]));
+		}
 		criteriaFields?.forEach(criteria => {
 			this.addWeightedFormField({ controlName, keys: ['id', 'point'], formGroup, item: criteria });
 		});
@@ -230,10 +233,15 @@ export class WeightedFormService {
 			const modalReference = this.modalService.open(WeightedStageCriteriaFieldsModalComponent);
 			modalReference.componentInstance.options = options;
 			modalReference.componentInstance.criteriaFields = criteriaFields[index] || [];
-			modalReference.result.then(({ modifiedCriteriaFields }: { modifiedCriteriaFields: CriteriaField[] }) => {
-				criteriaFields[index] = modifiedCriteriaFields;
-				subscriber.next({ criteriaFields });
-			});
+			modalReference.result
+				.then(() => {
+					subscriber.next({ criteriaFields: [] });
+					subscriber.complete();
+				})
+				.catch(() => {
+					subscriber.next({ criteriaFields });
+					subscriber.complete();
+				});
 		});
 	}
 
@@ -262,7 +270,7 @@ export class WeightedFormService {
 
 	fillCriteriaFields({ stageDetails }: { stageDetails: Stage }): CriteriaField[][] {
 		const criteriaFieldsArray: CriteriaField[][] = [];
-		stageDetails.weighted_form_fields?.forEach(({ criteria_fields }) => {
+		(stageDetails.weighted_form_fields || []).forEach(({ criteria_fields }) => {
 			criteriaFieldsArray.push(criteria_fields || []);
 		});
 		return criteriaFieldsArray;

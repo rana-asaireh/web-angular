@@ -327,12 +327,12 @@ export class StagesBuilderService {
 				auto_calculated
 					? {
 							auto_calculated,
-							weight: Number(weight),
+							weight: Number(weight) ?? 0,
 							criteria_id,
 							criteria_fields: criteriaFields[index],
 					  }
 					: {
-							weight: Number(weight),
+							weight: Number(weight) ?? 0,
 							translations: {
 								AR: { name: nameInArabic ?? '' },
 								EN: { name: nameInEnglish ?? '' },
