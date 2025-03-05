@@ -13,9 +13,19 @@
 				) | translate
 			}}
 		</p>
+		<hyr-salary-scale-levels-dropdowns
+			(salaryScaleLevelChanged)="salaryScaleUnitsChanged($event)"
+		></hyr-salary-scale-levels-dropdowns>
 		<hyr-form-input
 			[input]="jobsList"
 			[form]="formGroup"
-			(dropDownSearch)="getJobsList($event)"
+			(dropDownSearch)="
+				getJobsList({
+					term: $event.data.term,
+					salaryScaleUnits: this.selectedSalaryScaleUnits,
+					jobPostId: this.currentJobPost || '',
+					userId: this.userId || ''
+				})
+			"
 		></hyr-form-input> </ng-template
 ></hyr-modal-wrapper>

@@ -435,6 +435,13 @@ export interface JobPosts {
 	hasNextPage?: boolean;
 }
 
+export interface JobsListParams {
+	term?: string;
+	jobPostId?: string;
+	userId?: string;
+	salaryScaleUnits?: string[];
+}
+
 export interface ExcelOrgStructureAdminsUnit {
 	unit_id: string;
 	admins: string[];
