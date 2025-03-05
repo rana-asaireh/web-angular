@@ -64,7 +64,6 @@ export class WeightedStageCriteriaFieldsModalComponent implements OnInit {
 	}
 
 	submitForm(): void {
-		console.log(this.formGroup?.value?.criteria_fields);
 		this.formGroup.markAllAsTouched();
 		if (!this.formGroup.valid) {
 			return;
