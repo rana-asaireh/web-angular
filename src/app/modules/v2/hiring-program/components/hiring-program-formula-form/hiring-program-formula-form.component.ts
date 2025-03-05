@@ -46,10 +46,11 @@ export class HiringProgramFormulaFormComponent implements OnInit {
 	}
 
 	initializeInputs(): void {
-		const { field, sub_field, is_internal_data_hub, compare_from_job_post, relation } = this.matchingFormula || {};
+		const { field, sub_field, is_internal_data_hub, compare_from_job_post, relation, is_relative } =
+			this.matchingFormula || {};
 		this.initializeJobseekerFieldDropdown({ field });
 		this.initializeIsInternalDataHubCheckbox({ is_internal_data_hub });
-		this.initializeIsRelativeCheckbox({ is_internal_data_hub });
+		this.initializeIsRelativeCheckbox({ is_relative });
 		this.initializeRelationDropdown({ relation });
 		this.handleChangeOnHiringProgramFormulaMainField({ selectedFieldId: field || '' });
 		this.initializeJobseekerSubFieldDropdown({ sub_field });
@@ -75,9 +76,9 @@ export class HiringProgramFormulaFormComponent implements OnInit {
 		this.relationDropdown = this.hiringProgramService.initializeRelationDropdown({ relation });
 	}
 
-	initializeIsRelativeCheckbox({ is_internal_data_hub = false }: { is_internal_data_hub?: boolean }): void {
+	initializeIsRelativeCheckbox({ is_relative = false }: { is_relative?: boolean }): void {
 		this.isRelativeCheckbox = this.hiringProgramService.initializeIsRelativeCheckbox({
-			value: is_internal_data_hub,
+			value: is_relative,
 		});
 	}
 
