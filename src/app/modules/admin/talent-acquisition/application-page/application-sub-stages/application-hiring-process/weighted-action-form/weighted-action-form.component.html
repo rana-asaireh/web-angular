@@ -29,7 +29,7 @@
 					<hyr-button
 						[label]="'others.save'"
 						(clicked)="saveWeightedFormItemData()"
-						[disabled]="!editableMode"
+						[disabled]="!formGroup.valid || !editableMode"
 					></hyr-button>
 				</div>
 			</div>

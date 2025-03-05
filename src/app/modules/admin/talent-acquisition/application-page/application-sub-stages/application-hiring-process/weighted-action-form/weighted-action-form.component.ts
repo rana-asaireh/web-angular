@@ -43,7 +43,6 @@ export class WeightedActionFormComponent implements OnInit, OnChanges {
 			exists: true,
 			isFloat: true,
 			min: 0,
-			max: 100,
 		},
 	};
 
@@ -92,15 +91,15 @@ export class WeightedActionFormComponent implements OnInit, OnChanges {
 	addWeightFormArray({ weightItem }: { weightItem: WeightedFormField }): void {
 		const { value, fieldLabel, weight, _id: weightedItemId, auto_calculated } = weightItem;
 		const formArrayControls = {
-			[this.value.key]: new FormControl({ value: value || 0, disabled: auto_calculated }, [Validators.required]),
+			[this.value.key]: new FormControl({ value: value || 0, disabled: auto_calculated }, [
+				Validators.required,
+				Validators.max(weight),
+			]),
 			[this.label.key]: new FormControl(fieldLabel),
 			[this.weight.key]: new FormControl(weight + '%'),
 			['_id']: new FormControl(weightedItemId),
 		};
 
-		if (this.value.validations) {
-			this.value.validations.max = weight;
-		}
 		this.weightedFormArray.push(new FormGroup(formArrayControls));
 	}
 
