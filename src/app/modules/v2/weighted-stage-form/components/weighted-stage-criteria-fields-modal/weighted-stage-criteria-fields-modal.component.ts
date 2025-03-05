@@ -54,7 +54,7 @@ export class WeightedStageCriteriaFieldsModalComponent implements OnInit {
 		return this.formGroup.get('criteria_fields') as FormArray;
 	}
 
-	removeWeightedFormItem(index: number): void {
+	removeWeightedFormItem({ index }: { index: number }): void {
 		this.weightedFormService.removeWeightedFormItem().subscribe(({ submitted }) => {
 			if (submitted) {
 				this.criteriaFormFields.removeAt(index);
