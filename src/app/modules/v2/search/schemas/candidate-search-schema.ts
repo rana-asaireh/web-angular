@@ -79,7 +79,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				answer: [],
 				schemaConfig: {
 					dependsOnWebsiteSettingKeys: ['internal_database'],
-					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
+					fieldVisibilityDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 				},
 			},
 			{
@@ -472,7 +472,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
 				schemaConfig: {
-					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
+					fieldVisibilityDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 				},
 			},
 		] as DynamicInput[],
@@ -491,7 +491,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				answer: [],
 				schemaConfig: {
 					dependsOnWebsiteSettingKeys: ['internal_database'],
-					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
+					fieldVisibilityDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 				},
 			},
 			{
@@ -504,7 +504,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				answer: [],
 				schemaConfig: {
 					dependsOnWebsiteSettingKeys: ['internal_database'],
-					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
+					fieldVisibilityDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 				},
 			},
 			{
@@ -517,7 +517,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				answer: [],
 				schemaConfig: {
 					dependsOnWebsiteSettingKeys: ['internal_database'],
-					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
+					fieldVisibilityDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 				},
 			},
 			{
@@ -531,7 +531,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				answer: [],
 				schemaConfig: {
 					dependsOnWebsiteSettingKeys: ['internal_database'],
-					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
+					fieldVisibilityDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 				},
 			},
 			{
@@ -545,7 +545,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				answer: [],
 				schemaConfig: {
 					dependsOnWebsiteSettingKeys: ['internal_database'],
-					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
+					fieldVisibilityDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 				},
 			},
 			{
@@ -557,7 +557,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				answer: [],
 				schemaConfig: {
 					dependsOnWebsiteSettingKeys: ['internal_database'],
-					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
+					fieldVisibilityDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 				},
 			},
 			{
@@ -580,7 +580,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				answer: [],
 				schemaConfig: {
 					dependsOnWebsiteSettingKeys: ['internal_database'],
-					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
+					fieldVisibilityDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 				},
 			},
 		] as DynamicInput[],
@@ -598,7 +598,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				answer: [],
 				schemaConfig: {
 					dependsOnWebsiteSettingKeys: ['internal_database'],
-					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
+					fieldVisibilityDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 				},
 			},
 			{
@@ -609,7 +609,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				answer: [],
 				schemaConfig: {
 					dependsOnWebsiteSettingKeys: ['internal_database'],
-					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
+					fieldVisibilityDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 				},
 			},
 		] as DynamicInput[],
@@ -654,7 +654,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				answer: [],
 				schemaConfig: {
 					dependsOnWebsiteSettingKeys: ['internal_database', 'performance_measurement_enabled'],
-					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
+					fieldVisibilityDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 				},
 			},
 			{
@@ -670,7 +670,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				answer: [],
 				schemaConfig: {
 					dependsOnWebsiteSettingKeys: ['internal_database', 'performance_measurement_enabled'],
-					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
+					fieldVisibilityDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 				},
 			},
 		] as DynamicInput[],

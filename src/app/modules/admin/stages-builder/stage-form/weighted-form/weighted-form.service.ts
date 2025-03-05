@@ -37,7 +37,7 @@ export class WeightedFormService {
 				exists: true,
 			},
 			schemaConfig: {
-				fieldVisibiltyDependsOn: 'auto_calculated',
+				fieldVisibilityDependsOn: 'auto_calculated',
 				action: INPUT_DEPENDENCY_ACTIONS.HIDE,
 			},
 			config: {
@@ -58,7 +58,7 @@ export class WeightedFormService {
 				exists: true,
 			},
 			schemaConfig: {
-				fieldVisibiltyDependsOn: 'auto_calculated',
+				fieldVisibilityDependsOn: 'auto_calculated',
 				action: INPUT_DEPENDENCY_ACTIONS.SHOW,
 			},
 		},
@@ -70,7 +70,7 @@ export class WeightedFormService {
 				exists: true,
 			},
 			schemaConfig: {
-				fieldVisibiltyDependsOn: 'auto_calculated',
+				fieldVisibilityDependsOn: 'auto_calculated',
 				action: INPUT_DEPENDENCY_ACTIONS.HIDE,
 			},
 			config: {
@@ -98,11 +98,11 @@ export class WeightedFormService {
 		private getFieldTranslation: getFieldTranslationPipe,
 	) {}
 
-	initializeNumberOfWeightedFormFields({ numberOfweightedFields }: { numberOfweightedFields: number }): Counter {
+	initializeNumberOfWeightedFormFields({ numberOfWeightedFields }: { numberOfWeightedFields: number }): Counter {
 		return new Counter({
 			key: 'numberOfWeightedFormFields',
 			label: 'settings.stages_builder.number_of_fields',
-			value: numberOfweightedFields,
+			value: numberOfWeightedFields,
 			config: {
 				isDisabled: true,
 			},

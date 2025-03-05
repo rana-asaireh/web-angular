@@ -41,9 +41,9 @@ export class WeightedFormComponent implements OnInit, OnDestroy {
 		this.loadEducationLevels();
 	}
 
-	initializeWeightedForm({ numberOfweightedFields }: { numberOfweightedFields: number }): void {
+	initializeWeightedForm({ numberOfWeightedFields }: { numberOfWeightedFields: number }): void {
 		this.numberOfWeightedFormFields = this.weightedFormService.initializeNumberOfWeightedFormFields({
-			numberOfweightedFields,
+			numberOfWeightedFields,
 		});
 		this.weightedFormService.initializeWeightedFormControls({
 			formGroup: this.formGroup,
@@ -81,7 +81,7 @@ export class WeightedFormComponent implements OnInit, OnDestroy {
 		return this.weightedFormFields.controls[index] as FormGroup;
 	}
 
-	removeWeightedFormItem(index: number): void {
+	removeWeightedFormItem({ index }: { index: number }): void {
 		this.weightedFormService.removeWeightedFormItem().subscribe(({ submitted }) => {
 			if (submitted) {
 				this.weightedFormFields.removeAt(index);
@@ -97,35 +97,32 @@ export class WeightedFormComponent implements OnInit, OnDestroy {
 
 	loadWeightedFormCriterias(): void {
 		this.talentAcquisitionService.getWeightedFormCriterias().subscribe(translatedOptionsList => {
-			const translatedFields: { key: string; lang: 'EN' }[] = [{ key: 'criteria_id', lang: 'EN' }];
 			this.weightedFormAutoCalculatedFields = translatedOptionsList;
-			translatedFields.forEach(({ key }) => {
-				const field = this.weightedFormService.inputsSchema.find(f => f.key === key);
-				if (field) {
-					field.options = translatedOptionsList.map(({ _id, name }) => ({
-						_id: _id || '',
-						option: name,
-					}));
-				}
-			});
-
-			const numberOfweightedFields = this.stageDetails?.weighted_form_fields?.length ?? 0;
-			this.initializeWeightedForm({ numberOfweightedFields });
-			if (numberOfweightedFields) {
+			const criteriaField = this.weightedFormService.inputsSchema.find(field => field.key === 'criteria_id');
+			if (criteriaField) {
+				criteriaField.options = translatedOptionsList.map(({ _id, name }) => ({
+					_id,
+					option: name,
+				}));
+			}
+			const numberOfWeightedFields = this.stageDetails?.weighted_form_fields?.length || 0;
+			this.initializeWeightedForm({ numberOfWeightedFields });
+			if (numberOfWeightedFields > 0) {
 				this.generateWeightedFormFields();
 			}
 		});
 	}
 
 	getFilteredInputs({ inputField, fieldData }: { inputField: DynamicInput; fieldData: AbstractControl }): boolean {
-		const fieldVisibiltyKey = inputField?.schemaConfig?.fieldVisibiltyDependsOn;
-		if (!fieldVisibiltyKey) {
+		const schemaConfig = inputField?.schemaConfig;
+		const fieldVisibilityKey = schemaConfig?.fieldVisibilityDependsOn;
+		if (!fieldVisibilityKey) {
 			return true;
 		}
-		const isAutoCalculated = fieldData.get(fieldVisibiltyKey)?.value;
+		const isAutoCalculated = fieldData.get(fieldVisibilityKey)?.value;
 		return (
-			(isAutoCalculated && inputField?.schemaConfig?.action === INPUT_DEPENDENCY_ACTIONS.SHOW) ||
-			(!isAutoCalculated && inputField?.schemaConfig?.action === INPUT_DEPENDENCY_ACTIONS.HIDE)
+			(isAutoCalculated && schemaConfig?.action === INPUT_DEPENDENCY_ACTIONS.SHOW) ||
+			(!isAutoCalculated && schemaConfig?.action === INPUT_DEPENDENCY_ACTIONS.HIDE)
 		);
 	}
 
