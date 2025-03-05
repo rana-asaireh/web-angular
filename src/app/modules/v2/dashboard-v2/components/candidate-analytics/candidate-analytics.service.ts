@@ -15,7 +15,7 @@ import {
 import { GenderResponse } from '@shared/models/analytics-model';
 import { Observable } from 'rxjs';
 import { ChartData, ChartDataset } from 'chart.js';
-import { ThemeService } from '../../../../admin/settings/theme/theme.service';
+import { ThemeService } from '@settings/theme/theme.service';
 import { isNotNullable } from '@shared/utilities/object';
 import { NgbDate } from '@ng-bootstrap/ng-bootstrap';
 import { yearMonthDay } from '@shared/utilities/dates';
@@ -139,8 +139,8 @@ export class CandidateAnalyticsService {
 				description: 'dashboard.inactive_profiles',
 				count: inactive_profile,
 				icon: 'ri-user-forbid-fill',
-				backgroundClass: 'bg-purple-100 opacity-30',
-				textColor: 'text-purple',
+				backgroundClass: 'bg-primary-100 opacity-30',
+				textColor: 'text-primary',
 			},
 		];
 	}
