@@ -159,8 +159,8 @@ export class ListService {
 	}
 
 	getListAsOptions({ items }: { items: List }): Option[] {
-		return items.docs.map(item => {
-			return { _id: item._id, option: item.job_seeker };
+		return items.docs.map(({ _id, job_seeker }) => {
+			return { _id, option: job_seeker };
 		});
 	}
 }

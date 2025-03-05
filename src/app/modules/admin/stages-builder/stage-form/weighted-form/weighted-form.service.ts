@@ -198,13 +198,9 @@ export class WeightedFormService {
 						message: this.translateService.instant('settings.stages_builder.deleted_successfully'),
 					});
 					subscribe.next({ submitted: true });
-					subscribe.complete();
 				})
-				.catch(() => {
-					subscribe.next({ submitted: false });
-					subscribe.complete();
-				})
-				.finally();
+				.catch(() => subscribe.next({ submitted: false }))
+				.finally(() => subscribe.complete());
 		});
 	}
 
