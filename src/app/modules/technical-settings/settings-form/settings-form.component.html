@@ -293,6 +293,10 @@
 				<h6 class="fs-16">{{ 'technical_settings.job_application' | translate }}:</h6>
 				<div class="d-flex flex-column gap-1 my-3">
 					<hyr-form-input [input]="canApplyCandidate" [form]="formGroup"></hyr-form-input>
+					<hyr-dynamic-input-painter
+						[inputData]="enableSalaryScaleOnShortlistCandidate"
+						[formGroup]="formGroup"
+					></hyr-dynamic-input-painter>
 					<hyr-form-input [input]="preventApplyForMoreThanOneJob" [form]="formGroup"></hyr-form-input>
 					<hyr-dynamic-input-painter
 						[inputData]="acceptanceReasonRequired"

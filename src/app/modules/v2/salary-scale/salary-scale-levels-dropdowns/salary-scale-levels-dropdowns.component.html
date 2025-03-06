@@ -4,7 +4,6 @@
 		<hyr-dynamic-input-painter
 			*ngFor="let salaryScaleLevelsSchema of salaryScaleLevelsSchemas; index as targetIndex; let last = last"
 			class="col-lg-5"
-			[ngClass]="{ 'd-none': salaryScaleLevelsSchema.config?.isReadOnly }"
 			[inputData]="salaryScaleLevelsSchema"
 			[formGroup]="salaryScaleLevelsFormGroup"
 			(dropDownChanged)="
