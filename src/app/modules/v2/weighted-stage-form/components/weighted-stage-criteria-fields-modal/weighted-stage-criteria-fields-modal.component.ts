@@ -37,17 +37,13 @@ export class WeightedStageCriteriaFieldsModalComponent implements OnInit {
 
 	disableUnusedOptions() {
 		this.options = this.weightedFormService.disableUsedOptions({
-			formArray: this.criteriaFormFields,
+			formArray: this.weightedFormFields,
 			options: this.options,
 		});
 	}
 
-	get criteriaFormFields(): FormArray {
-		return this.formGroup.get('criteria_fields') as FormArray;
-	}
-
 	levelGroup({ index }: { index: number }): FormGroup {
-		return this.criteriaFormFields.controls[index] as FormGroup;
+		return this.weightedFormFields.controls[index] as FormGroup;
 	}
 
 	get weightedFormFields(): FormArray {
@@ -57,7 +53,7 @@ export class WeightedStageCriteriaFieldsModalComponent implements OnInit {
 	removeWeightedFormItem({ index }: { index: number }): void {
 		this.weightedFormService.removeWeightedFormItem().subscribe(({ submitted }) => {
 			if (submitted) {
-				this.criteriaFormFields.removeAt(index);
+				this.weightedFormFields.removeAt(index);
 				this.disableUnusedOptions();
 			}
 		});

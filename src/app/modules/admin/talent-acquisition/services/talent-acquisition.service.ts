@@ -1104,13 +1104,13 @@ export class TalentAcquisitionService {
 				apiPaths.admin.talentAcquisition.weightedForm.getWeightedFormCriteria,
 			)
 			.pipe(
-				map(data => {
-					data.forEach(field => {
-						field.key = field.name ?? '';
-						field.name = this.getFieldTranslation.transform(field);
-					});
-					return data;
-				}),
+				map(data =>
+					data.map(field => ({
+						...field,
+						key: field.name ?? '',
+						name: this.getFieldTranslation.transform(field),
+					})),
+				),
 			);
 	}
 }

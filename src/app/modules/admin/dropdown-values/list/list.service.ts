@@ -158,7 +158,7 @@ export class ListService {
 		return true;
 	}
 
-	getListAsOptions({ items }: { items: List }): Option[] {
+	formatEducationLevelsOptions({ items }: { items: List }): Option[] {
 		return items.docs.map(({ _id, job_seeker }) => {
 			return { _id, option: job_seeker };
 		});

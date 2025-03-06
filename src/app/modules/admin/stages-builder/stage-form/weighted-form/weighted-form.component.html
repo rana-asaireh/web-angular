@@ -21,9 +21,9 @@
 					(clicked)="removeWeightedFormItem({ index: i })"
 				></hyr-button>
 			</div>
-			<div class="row">
+			<div class="row mx-n2">
 				<ng-container *ngFor="let inputField of weightedFormService.inputsSchema">
-					<div class="col-md-3" *ngIf="getFilteredInputs({inputField, fieldData})">
+					<div class="col-md-3 px-2" *ngIf="getFilteredInputs({inputField, fieldData})">
 						<hyr-dynamic-input-painter
 							[formGroup]="levelGroup({ index: i })"
 							[inputData]="inputField | DynamicInputSchemaFillAnswer : levelGroup({ index: i }).value?.[inputField.key]"
@@ -32,7 +32,7 @@
 						</hyr-dynamic-input-painter>
 					</div>
 				</ng-container>
-				<div>
+				<div class="ml-2">
 					<div class="mb-3">
 						<hyr-dynamic-input-painter
 							[inputData]="weightedFormService.autoCalculated"

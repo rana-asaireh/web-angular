@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { AbstractControl, FormArray, FormControl, FormGroup, Validators } from '@angular/forms';
-import { INPUT_BUILDER_TYPES, INPUT_DEPENDENCY_ACTIONS } from '@shared/constants/inputs';
+import { DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES, INPUT_DEPENDENCY_ACTIONS } from '@shared/constants/inputs';
 import { Counter } from '@shared/components/form-inputs/components/counter/counter';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { CriteriaField, Stage, WeightedFormAutoCalculatedFields, WeightedFormField } from '@shared/models/stages.model';
@@ -12,11 +12,14 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
 import { WeightedStageCriteriaFieldsModalComponent } from '@v2/weighted-stage-form/components/weighted-stage-criteria-fields-modal/weighted-stage-criteria-fields-modal.component';
 import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
+import { ListService } from '@modules/admin/dropdown-values/list/list.service';
+import { apiPaths } from '@shared/api-paths';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class WeightedFormService {
+	educationLevelsOptions?: Option[];
 	inputsSchema: DynamicInput[] = [
 		{
 			key: 'weight',
@@ -96,6 +99,7 @@ export class WeightedFormService {
 		private translateService: TranslateService,
 		private toastService: ToastService,
 		private getFieldTranslation: getFieldTranslationPipe,
+		private listService: ListService,
 	) {}
 
 	initializeNumberOfWeightedFormFields({ numberOfWeightedFields }: { numberOfWeightedFields: number }): Counter {
@@ -234,13 +238,12 @@ export class WeightedFormService {
 			modalReference.componentInstance.options = options;
 			modalReference.componentInstance.criteriaFields = criteriaFields[index] || [];
 			modalReference.result
-				.then(() => {
-					subscriber.next({ criteriaFields: [] });
+				.then(({ modifiedCriteriaFields }: { modifiedCriteriaFields: CriteriaField[] }) => {
+					criteriaFields[index] = modifiedCriteriaFields;
 					subscriber.complete();
 				})
 				.catch(() => {
-					subscriber.next({ criteriaFields });
-					subscriber.complete();
+					subscriber.next({ criteriaFields: [] });
 				});
 		});
 	}
@@ -321,6 +324,24 @@ export class WeightedFormService {
 		const { weightedFormFields = [] } = formGroup?.value ?? {};
 		return !weightedFormFields.some(({ auto_calculated, weight }: WeightedFormField, index: number) => {
 			return !!auto_calculated && weight < Math.max(...(criteriaFields[index]?.map(({ point }) => +point) || []));
+		});
+	}
+
+	loadEducationLevels(): Observable<Option[]> {
+		return new Observable(subscriber => {
+			this.listService
+				.getList(
+					apiPaths.admin.dropdownValues.educationLevels,
+					{ limit: 1000 },
+					DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
+				)
+				.subscribe(educationLevels => {
+					this.educationLevelsOptions = this.listService.formatEducationLevelsOptions({
+						items: educationLevels,
+					});
+					subscriber.next(this.educationLevelsOptions);
+					subscriber.complete();
+				});
 		});
 	}
 }

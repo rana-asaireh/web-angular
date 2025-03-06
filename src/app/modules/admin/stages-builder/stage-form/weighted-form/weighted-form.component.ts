@@ -6,9 +6,8 @@ import { WeightedFormService } from './weighted-form.service';
 import { FIELD_INDEX_DECIMAL_FORMAT } from '@shared/constants/general';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
-import { DROPDOWN_VALUES_SECTION_TYPES, INPUT_DEPENDENCY_ACTIONS } from '@shared/constants/inputs';
-import { ListService } from '@modules/admin/dropdown-values/list/list.service';
-import { apiPaths } from '@shared/api-paths';
+import { INPUT_DEPENDENCY_ACTIONS } from '@shared/constants/inputs';
+import { Subscription } from 'rxjs';
 
 @Component({
 	selector: 'hyr-weighted-form',
@@ -22,6 +21,7 @@ export class WeightedFormComponent implements OnInit, OnDestroy {
 	@Output() criteriaFieldsUpdated = new EventEmitter();
 	educationLevelsOptions?: Option[];
 	weightedFormAutoCalculatedFields: WeightedFormAutoCalculatedFields[] = [];
+	private subscriptions = new Subscription();
 
 	numberOfWeightedFormFields!: Counter;
 	FIELD_INDEX_DECIMAL_FORMAT = FIELD_INDEX_DECIMAL_FORMAT;
@@ -29,7 +29,6 @@ export class WeightedFormComponent implements OnInit, OnDestroy {
 	constructor(
 		public weightedFormService: WeightedFormService,
 		private talentAcquisitionService: TalentAcquisitionService,
-		private listService: ListService,
 	) {}
 
 	get weightedFormFields(): FormArray {
@@ -141,18 +140,6 @@ export class WeightedFormComponent implements OnInit, OnDestroy {
 			});
 	}
 
-	loadEducationLevels(): void {
-		this.listService
-			.getList(
-				apiPaths.admin.dropdownValues.educationLevels,
-				{ limit: 1000 },
-				DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
-			)
-			.subscribe(educationLevels => {
-				this.educationLevelsOptions = this.listService.getListAsOptions({ items: educationLevels });
-			});
-	}
-
 	canShowWarningMessage({ formControl, index }: { formControl: AbstractControl; index: number }): boolean {
 		return this.weightedFormService.canShowWarningMessage({
 			formControl,
@@ -173,6 +160,14 @@ export class WeightedFormComponent implements OnInit, OnDestroy {
 			formControl,
 			weightedFormAutoCalculatedFields: this.weightedFormAutoCalculatedFields,
 		});
+	}
+
+	loadEducationLevels(): void {
+		this.subscriptions.add(
+			this.weightedFormService.loadEducationLevels().subscribe(options => {
+				this.educationLevelsOptions = options;
+			}),
+		);
 	}
 
 	ngOnDestroy(): void {
