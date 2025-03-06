@@ -10,8 +10,8 @@
 </div>
 
 <ng-template #documentsTemplate>
-	<form [formGroup]="form" (ngSubmit)="uploadDocuments()" class="py-1">
-		<div class="row no-gutters" *ngIf="jobItem">
+	<form [formGroup]="form" (ngSubmit)="uploadDocuments()" class="py-1" *ngIf="jobItem">
+		<div class="row no-gutters">
 			<div class="col-md-5">
 				<ul class="list-unstyled text-headings font-weight-bold fs-16">
 					<li class="mt-3" *ngFor="let document of documentList">
