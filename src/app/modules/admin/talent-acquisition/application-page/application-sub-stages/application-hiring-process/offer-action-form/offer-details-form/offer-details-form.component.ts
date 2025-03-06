@@ -274,7 +274,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 				.find((stageClone: Stage) => stageClone.actions?.[0]?.name === STAGE_ACTIONS.OFFER_CYCLE);
 			if (lastOfferStage) {
 				this.applicationDetailService
-					.getApplicationOffersHistory(this.applicationId, lastOfferStage._id, true)
+					.getApplicationOffersHistory(this.applicationId, lastOfferStage._id, false)
 					.subscribe((offersList: JobOffer[]) => {
 						if (offersList.length) {
 							this.formGroup.patchValue({
