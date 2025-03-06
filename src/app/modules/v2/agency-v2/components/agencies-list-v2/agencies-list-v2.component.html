@@ -17,13 +17,12 @@
 			[hideInputSearch]="true"
 		></hyr-shared-filters>
 		<hyr-button
-			class="w-lg-100"
 			icon="ri-add-circle-fill"
 			size="btn-lg"
 			label="others.create_new_v2"
 			(clicked)="showAddNewAgencyModal()"
 			*ngIf="canCreate"
-			[block]="true"
+			blockOn="lg"
 		>
 		</hyr-button>
 	</ng-template>

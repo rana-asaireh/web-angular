@@ -10,12 +10,11 @@
 				<hyr-shared-filters [filter]="selectedFilter"></hyr-shared-filters>
 			</div>
 			<hyr-button
+				blockOn="lg"
 				*ngIf="canCreate"
-				class="w-100"
 				icon="ri-add-circle-fill"
 				size="btn-lg"
 				label="others.create_new"
-				[block]="true"
 				(clicked)="createEvent()"
 			>
 			</hyr-button>
