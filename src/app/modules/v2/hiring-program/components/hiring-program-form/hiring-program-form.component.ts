@@ -116,6 +116,7 @@ export class HiringProgramFormComponent implements OnInit {
 		return this.formGroup.get(HIRING_PROGRAM_FORMULA_KEY) as FormArray;
 	}
 	submitForm(): void {
+		this.formGroup.markAllAsTouched();
 		if (!this.formGroup.valid) {
 			return;
 		}
@@ -147,7 +148,10 @@ export class HiringProgramFormComponent implements OnInit {
 	}
 
 	addCandidateFormulaLevel(): void {
-		this.hiringProgramFormulasList.push(new FormGroup({}));
+		this.hiringProgramFormulasList.markAllAsTouched();
+		if (this.hiringProgramFormulasList.valid) {
+			this.hiringProgramFormulasList.push(new FormGroup({}));
+		}
 	}
 
 	navigateAfterSubmit({ message }: { message: string }): void {
