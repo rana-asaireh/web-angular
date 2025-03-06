@@ -1,6 +1,6 @@
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
@@ -19,7 +19,6 @@ import { StageChecklistItemFormComponent } from './stage-checklist-item-form/sta
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { DynamicInput, SearchEvent } from '@shared/models/dynamic-input.model';
-import { Location } from '@angular/common';
 import { DYNAMIC_DOCUMENT, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { STAGE_ACTIONS } from '@shared/constants/stages';
 import { OfferLetterService } from '../../offer-settings/offer-letter/service/offer-letter.service';
@@ -226,7 +225,7 @@ export class StageFormComponent implements OnInit {
 
 	constructor(
 		private route: ActivatedRoute,
-		private location: Location,
+		private router: Router,
 		private inputsGeneratorService: InputsGeneratorService,
 		private stagesBuilderService: StagesBuilderService,
 		private modalService: NgbModal,
@@ -524,6 +523,10 @@ export class StageFormComponent implements OnInit {
 		);
 	}
 
+	redirectToTemplateDetails(): void {
+		this.router.navigate([`/admin/stages-builder/templates/update/${this.templateId}`]);
+	}
+
 	createStage(): void {
 		this.form?.markAllAsTouched();
 		if (this.form?.valid) {
@@ -544,7 +547,7 @@ export class StageFormComponent implements OnInit {
 						classname: 'bg-success text-light',
 					});
 					this.creatingNewStage = false;
-					this.location.back();
+					this.redirectToTemplateDetails();
 				},
 				() => {
 					this.creatingNewStage = false;
@@ -564,7 +567,7 @@ export class StageFormComponent implements OnInit {
 					this.toastService.show(this.translate.instant('settings.stages_builder.updated_successfully'), {
 						classname: 'bg-success text-light',
 					});
-					this.location.back();
+					this.redirectToTemplateDetails();
 				},
 				() => {},
 			);
