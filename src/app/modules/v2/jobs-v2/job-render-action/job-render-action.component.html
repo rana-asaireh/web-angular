@@ -1,13 +1,15 @@
-<hyr-button
-	icon="ri-more-2-fill"
-	type="btn-outline-dark"
-	size="btn-md"
-	[isIconBold]="true"
-	(clicked)="openActionsModal()"
-	class="d-lg-none d-flex justify-content-end"
-	*ngIf="actions?.length"
-></hyr-button>
-
-<div class="d-none d-lg-flex flex-wrap justify-content-end align-self-end text-left gap-1">
-	<ng-container [ngTemplateOutlet]="itemTemplateRef"></ng-container>
+<div class="d-flex gap-1">
+	<div class="d-flex flex-wrap justify-content-end align-self-end text-left gap-1">
+		<ng-container [ngTemplateOutlet]="itemTemplateRef"></ng-container>
+	</div>
+	<hyr-button
+		icon="ri-more-2-fill"
+		type="btn-outline-dark"
+		size="btn-md"
+		[isIconBold]="true"
+		(clicked)="openActionsModal()"
+		class="d-flex justify-content-end"
+		[ngClass]="'d-' + collapseOn + '-none'"
+		*ngIf="actions?.length"
+	></hyr-button>
 </div>

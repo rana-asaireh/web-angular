@@ -13,6 +13,8 @@ import { ApplicantAction } from '@shared/models/applicant-action';
 export class JobRenderActionComponent {
 	@Input() actions?: SheetModalActionsList | ApplicantAction[];
 	@Input() applicantData!: Applicant;
+	@Input() collapseOn = 'lg';
+	@Input() primaryActions?: SheetModalActionsList | ApplicantAction[];
 	@Output() actionClicked = new EventEmitter();
 	@ContentChild('jobRenderActionsTemplate') itemTemplateRef!: TemplateRef<any>;
 
