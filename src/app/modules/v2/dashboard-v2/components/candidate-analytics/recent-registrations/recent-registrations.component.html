@@ -98,12 +98,14 @@
 								<hyr-recent-registrations-image [user]="user"></hyr-recent-registrations-image>
 								<div class="d-flex flex-column ml-2">
 									<span
-										class="heading-color font-weight-bold text-truncate full-name-container fs-14"
+										class="heading-color font-weight-bold text-truncate user-info-container fs-14"
 										>{{ user?._source?.full_name }}</span
 									>
-									<span class="text-color">{{ user?._source?.work_experiences }}</span>
+									<span class="text-color text-truncate user-info-container">{{
+										user?._source?.work_experiences
+									}}</span>
 									<span
-										class="text-color"
+										class="text-color text-truncate user-info-container"
 										>{{ user?._source?.current_country_of_residence?.translations?.[currentLang]?.job_seeker }}</span
 									>
 								</div>
