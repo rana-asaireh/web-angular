@@ -127,6 +127,7 @@ export class CurrentUserService {
 			([LANGUAGE.EN, LANGUAGE.AR].includes(this.defaultLanguage) ? this.defaultLanguage : LANGUAGE.EN)
 		);
 	}
+
 	getUserPermissions(user?: User): string[] {
 		if (!user) {
 			user = this.getUserData()?.user;
