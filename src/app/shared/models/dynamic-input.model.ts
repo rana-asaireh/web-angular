@@ -150,6 +150,7 @@ export interface DynamicInputConfigs {
 	fileUploaded?: () => void;
 	uploadFailed?: () => void;
 	isUploadedFilePublic?: boolean;
+	with_order?: boolean;
 }
 
 export interface Validations {

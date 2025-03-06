@@ -117,6 +117,7 @@ export const apiPaths = {
 		role: `${environment.apiPath}/roles/{id}`,
 		permissions: `${environment.apiPath}/permissions/`,
 		dropdownValues: {
+			customDropdown: `${environment.apiPath}/drop-downs/custom-dropdowns`,
 			dropdownListContainsJobs: environment.apiPath + '/job-post/{list}?limit={limit}',
 			company: {
 				get: environment.apiPath + '/company/{id}?type={type}',
@@ -735,6 +736,13 @@ export const apiPaths = {
 			getInternalDataHubFields: `${environment.apiPath}/job-seeker/{id}/internal-data-hub`,
 			updateInternalDataHubFields: `${environment.apiPath}/job-seeker/{id}/internal-data-hub`,
 			moveToInternalDataHub: `${environment.apiPath}/job-seeker/{id}/convert-to-internal-hub`,
+		},
+		hiringProgram: {
+			getAll: `${environment.apiPath}/hiring-programs`,
+			getById: `${environment.apiPath}/hiring-programs/{id}`,
+			create: `${environment.apiPath}/hiring-programs`,
+			update: `${environment.apiPath}/hiring-programs/{id}`,
+			delete: `${environment.apiPath}/hiring-programs/{id}`,
 		},
 		dynamicDocuments: {
 			getAll: `${environment.apiPath}/dynamic-documents`,
