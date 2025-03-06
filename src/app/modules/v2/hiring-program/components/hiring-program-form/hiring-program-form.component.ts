@@ -148,9 +148,10 @@ export class HiringProgramFormComponent implements OnInit {
 	}
 
 	addCandidateFormulaLevel(): void {
-		this.hiringProgramFormulasList.markAllAsTouched();
-		if (this.hiringProgramFormulasList.valid) {
-			this.hiringProgramFormulasList.push(new FormGroup({}));
+		const hiringProgramFormulasListFormArray = this.hiringProgramFormulasList;
+		hiringProgramFormulasListFormArray.markAllAsTouched();
+		if (hiringProgramFormulasListFormArray.valid) {
+			hiringProgramFormulasListFormArray.push(new FormGroup({}));
 		}
 	}
 
