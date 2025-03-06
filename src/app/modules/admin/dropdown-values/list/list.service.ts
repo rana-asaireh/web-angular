@@ -157,10 +157,4 @@ export class ListService {
 		}
 		return true;
 	}
-
-	formatEducationLevelsOptions({ items }: { items: List }): Option[] {
-		return items.docs.map(({ _id, job_seeker }) => {
-			return { _id, option: job_seeker };
-		});
-	}
 }

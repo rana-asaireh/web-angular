@@ -14,6 +14,7 @@ import { WeightedStageCriteriaFieldsModalComponent } from '@v2/weighted-stage-fo
 import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 import { ListService } from '@modules/admin/dropdown-values/list/list.service';
 import { apiPaths } from '@shared/api-paths';
+import { List } from '@shared/models/dropdown-values.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -336,12 +337,18 @@ export class WeightedFormService {
 					DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
 				)
 				.subscribe(educationLevels => {
-					this.educationLevelsOptions = this.listService.formatEducationLevelsOptions({
+					this.educationLevelsOptions = this.formatEducationLevelsOptions({
 						items: educationLevels,
 					});
 					subscriber.next(this.educationLevelsOptions);
 					subscriber.complete();
 				});
+		});
+	}
+
+	formatEducationLevelsOptions({ items }: { items: List }): Option[] {
+		return items.docs.map(({ _id, job_seeker }) => {
+			return { _id, option: job_seeker };
 		});
 	}
 }
