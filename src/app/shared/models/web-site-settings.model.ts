@@ -177,6 +177,7 @@ export interface WebsiteSettings {
 	is_custom_dropdown_enabled?: boolean;
 	google_meet_settings: ActiveService;
 	enable_salary_scale_on_shortlist_candidate: boolean;
+	weighted_form_enabled: boolean;
 }
 
 export type WebsiteSettingsTranslationsFields = {

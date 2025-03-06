@@ -252,15 +252,37 @@ export interface UnsuccessfullStagePayload {
 export interface WeightedFormItemPayload {
 	_id: string;
 	value: number;
+	weight: number;
 }
 
 export interface WeightedFormField {
 	weight: number;
-	translations: Translation;
+	auto_calculated?: boolean;
+	translations?: Translation;
 	fieldLabel?: string;
 	name?: string;
 	value?: number;
 	_id?: string;
+	criteria_id?: string;
+	criteria_fields?: CriteriaField[];
+}
+
+export interface WeightedFormAutoCalculatedFields {
+	translations: Translation;
+	name: string;
+	key: string;
+	_id: string;
+	custom_options: WeightedFormAutoCalculatedFieldsOption[];
+	with_configuration: boolean;
+}
+export interface WeightedFormAutoCalculatedFieldsOption {
+	translations: Translation;
+	name: string;
+}
+
+export interface CriteriaField {
+	id: string;
+	point: string;
 }
 
 export interface WeightedFormFieldValue {

@@ -15,9 +15,9 @@
 				<!-- TODO:move this code to a separate component to unify checks  -->
 				<ngb-accordion
 					*ngIf="
-						section?.schemaConfig?.fieldVisibiltyDependsOn || (customizedFilter && listOfCustomizedFilters)
+						section?.schemaConfig?.fieldVisibilityDependsOn || (customizedFilter && listOfCustomizedFilters)
 							? filtersV2Service.canShowSectionFilter({
-									fieldVisibilityDependsOn: section.schemaConfig?.fieldVisibiltyDependsOn,
+									fieldVisibilityDependsOn: section.schemaConfig?.fieldVisibilityDependsOn,
 									websiteSettings: this.websiteSettings,
 									section,
 									listOfCustomizedFilters

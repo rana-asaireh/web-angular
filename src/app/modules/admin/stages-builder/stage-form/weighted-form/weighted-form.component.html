@@ -9,7 +9,7 @@
 			></hyr-form-input>
 		</div>
 
-		<div *ngFor="let fieldData of weightedFormFields?.controls; let i = index" class="mb-3 p-3">
+		<div *ngFor="let fieldData of weightedFormFields?.controls; let i = index" class="p-3">
 			<div class="d-flex justify-content-between">
 				<p>
 					{{ 'settings.stages_builder.field' | translate }}
@@ -18,14 +18,44 @@
 				<hyr-button
 					type="btn-outline-danger"
 					icon="ri-delete-bin-fill"
-					(clicked)="removeWeightedFormItem(i)"
+					(clicked)="removeWeightedFormItem({ index: i })"
 				></hyr-button>
 			</div>
-			<div class="row">
-				<div *ngFor="let inputField of weightedFormService.inputsSchema" class="col-md-4">
-					<hyr-dynamic-input-painter [formGroup]="levelGroup({ index: i })" [inputData]="inputField">
-					</hyr-dynamic-input-painter>
+			<div class="row mx-n2">
+				<ng-container *ngFor="let inputField of weightedFormService.inputsSchema">
+					<div class="col-md-3 px-2" *ngIf="getFilteredInputs({inputField, fieldData})">
+						<hyr-dynamic-input-painter
+							[formGroup]="levelGroup({ index: i })"
+							[inputData]="inputField | DynamicInputSchemaFillAnswer : levelGroup({ index: i }).value?.[inputField.key]"
+							(dropDownChanged)="weightedAutoCalculatedFormFieldChanged({ index: i })"
+						>
+						</hyr-dynamic-input-painter>
+					</div>
+				</ng-container>
+				<div class="ml-2">
+					<div class="mb-3">
+						<hyr-dynamic-input-painter
+							[inputData]="weightedFormService.autoCalculated"
+							[formGroup]="levelGroup({ index: i })"
+							(checkboxUpdated)="
+								autoCalculatedCheckboxChanged({ checked: $event?.event?.control?.value, index: i })
+							"
+						></hyr-dynamic-input-painter>
+					</div>
+					<hyr-button
+						*ngIf="canShowConfiguration({ formControl: fieldData })"
+						label="settings.stages_builder.configuration"
+						(clicked)="
+							openCalculatedWeightedFormModal({
+								index: i,
+								selectedDropdown: fieldData?.value?.criteria_id
+							})
+						"
+					></hyr-button>
 				</div>
+			</div>
+			<div *ngIf="canShowWarningMessage({ formControl: fieldData, index: i })" class="text-danger fs-14 mt-2">
+				{{ 'settings.stages_builder.weighted_form_warning_message' | translate }}
 			</div>
 		</div>
 	</div>
