@@ -7,5 +7,5 @@ import { Component, Input } from '@angular/core';
 })
 export class TextComponent {
 	@Input() withTruncate = true;
-	@Input() text!: string;
+	@Input() text = '';
 }
