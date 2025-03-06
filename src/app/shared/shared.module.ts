@@ -178,6 +178,7 @@ import { ExportApplicationsFieldsComponent } from './components/export-applicati
 import { ScoreComponent } from '@shared/components/hyr-ui/components/score/score.component';
 import { InterviewDetailsComponent } from '@modules/admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/interview-action-form/interview-details/interview-details.component';
 import { PhoneNumberComponent } from './components/hyr-ui/components/phone-number/phone-number.component';
+import { TextComponent } from '@shared/components/hyr-ui/components/text/text.component';
 
 const components = [
 	LazyLoadingTemplateComponent,
@@ -344,6 +345,7 @@ const components = [
 	ExportApplicationsFieldsComponent,
 	ScoreComponent,
 	PhoneNumberComponent,
+	TextComponent,
 ];
 
 @NgModule({

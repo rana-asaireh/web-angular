@@ -34,6 +34,7 @@ import { JobPostListService } from 'src/app/modules/admin/man-power-plan/job-pos
 import { AuthService } from 'src/app/modules/auth/auth.service';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { JobsV2Service } from '../jobs-v2.service';
+import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 @Component({
 	selector: 'hyr-job-details-v2',
 	templateUrl: './job-details-v2.component.html',
@@ -56,6 +57,7 @@ export class JobDetailsV2Component implements OnInit {
 		private authService: AuthService,
 		private fullNamePipe: FullNamePipe,
 		private jobsV2Service: JobsV2Service,
+		private fieldTranslationPipe: getFieldTranslationPipe,
 	) {}
 
 	@Input() isJobDetailsProvided = false;
@@ -99,6 +101,7 @@ export class JobDetailsV2Component implements OnInit {
 	isDatePublishedVisible = true;
 	isOrgStructureUnitsVisible = false;
 	orgStructureUnitsName = '';
+	jobSector?: string;
 
 	init(): void {
 		this.websiteSettingsData = this.websiteSettingsService.getWebsiteSettings();
@@ -182,6 +185,7 @@ export class JobDetailsV2Component implements OnInit {
 				);
 			});
 			this.getMainInfoList();
+			this.setJobSector();
 		}
 		this.updateMeta(this.jobDetails);
 		this.initRoles();
@@ -204,6 +208,11 @@ export class JobDetailsV2Component implements OnInit {
 				jobPost: this.jobDetails,
 			});
 		}
+	}
+
+	setJobSector() {
+		const sector = this.jobDetails?.extra_details?.sector;
+		this.jobSector = this.fieldTranslationPipe.transform(sector, 'job_post');
 	}
 
 	ngOnInit(): void {

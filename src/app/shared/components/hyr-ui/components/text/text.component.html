@@ -1,0 +1,7 @@
+<span
+	class="break-word"
+	[ngClass]="{ 'text-truncate-one-line': withTruncate }"
+	[ngbTooltip]="withTruncate ? (text | viewToolTip) : null"
+>
+	{{ text }}
+</span>
