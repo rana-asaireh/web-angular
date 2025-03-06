@@ -288,6 +288,7 @@ export class MainNavMenuService {
 				hasPermission:
 					this.currentUserService.hasPermission(ADMIN_ROLES.CANDIDATE_SEARCH_LIST) ||
 					this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.RECRUITER),
+				otherIncludedLinksInsideSection: ['/admin/internal-database/edit/', '/admin/internal-database/view/'],
 			},
 			{
 				section: 'career-fair-events',
