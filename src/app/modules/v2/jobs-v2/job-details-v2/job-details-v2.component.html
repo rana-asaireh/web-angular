@@ -337,9 +337,7 @@
 							<div class="font-weight-bolder mb-1">{{ 'job_seeker.sector' | translate }}</div>
 							<div class="text-color">
 								<span *ngIf="jobSector">
-									<hyr-text [ngbTooltip]="jobSector | viewToolTip">
-										{{ jobSector }}
-									</hyr-text>
+									<hyr-text [text]="jobSector"></hyr-text>
 								</span>
 								<hyr-skeleton-loader *ngIf="isLoadingData"></hyr-skeleton-loader>
 								<span *ngIf="!jobSector && !isLoadingData">{{ 'others.not_found' | translate }}</span>
@@ -616,9 +614,7 @@
 									class="text-capitalize"
 									*ngIf="item.label !== 'joining_date' && item.label !== 'driving_license'"
 								>
-									<hyr-text>
-										{{ item.value }}
-									</hyr-text>
+									<hyr-text [text]="item.value"></hyr-text>
 								</span>
 								<div *ngIf="item.label === 'joining_date'" class="text-color">
 									<span *ngIf="item.value; else elseBlock">

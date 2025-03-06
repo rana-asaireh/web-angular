@@ -6,9 +6,7 @@
 				<hyr-job-post-number [jobPostNumber]="jobApplication?.job_post?.job_post_number"></hyr-job-post-number>
 			</p>
 			<h5 class="text-primary">
-				<hyr-text [ngbTooltip]="jobTitle | viewToolTip">
-					{{ jobTitle }}
-				</hyr-text>
+				<hyr-text [text]="jobTitle"></hyr-text>
 			</h5>
 			<p class="mb-0 text-color">
 				<span>{{ 'talent_acquisition.posted_on' | translate }}:</span
