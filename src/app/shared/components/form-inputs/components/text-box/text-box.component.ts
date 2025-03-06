@@ -57,8 +57,6 @@ export class TextBoxComponent implements OnInit, AfterViewInit, OnChanges {
 			options: [],
 			config: {},
 		};
-
-		this.layoutDirection = document?.dir;
 	}
 
 	validateMin(): void {
@@ -163,6 +161,7 @@ export class TextBoxComponent implements OnInit, AfterViewInit, OnChanges {
 	}
 
 	ngOnInit(): void {
+		this.layoutDirection = document?.dir;
 		if (this.input.validation) {
 			// to detect changes in min and max properties inside this.input.validation
 			this.validationDiffer = this.differs.find(this.input.validation).create();
