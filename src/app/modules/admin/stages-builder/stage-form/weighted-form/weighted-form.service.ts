@@ -241,10 +241,12 @@ export class WeightedFormService {
 			modalReference.result
 				.then(({ modifiedCriteriaFields }: { modifiedCriteriaFields: CriteriaField[] }) => {
 					criteriaFields[index] = modifiedCriteriaFields;
+					subscriber.next({ criteriaFields });
 					subscriber.complete();
 				})
 				.catch(() => {
-					subscriber.next({ criteriaFields: [] });
+					subscriber.next({ criteriaFields });
+					subscriber.complete();
 				});
 		});
 	}
@@ -307,11 +309,13 @@ export class WeightedFormService {
 
 	disableUsedOptions({ formArray, options }: { formArray: FormArray; options: Option[] }): Option[] {
 		options.forEach(option => {
-			const selectedId = formArray?.controls?.find(control => {
-				return control?.value?.id === option._id;
-			});
-			option.disabled = !!selectedId;
+			option.disabled = false;
+
+			if (formArray.controls.some(control => control?.value?.id === option._id)) {
+				option.disabled = true;
+			}
 		});
+
 		return options;
 	}
 
