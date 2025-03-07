@@ -315,7 +315,6 @@ export class WeightedFormService {
 				option.disabled = true;
 			}
 		});
-
 		return options;
 	}
 
