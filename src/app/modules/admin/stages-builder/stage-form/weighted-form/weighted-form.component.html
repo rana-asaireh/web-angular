@@ -54,7 +54,10 @@
 					></hyr-button>
 				</div>
 			</div>
-			<div *ngIf="canShowWarningMessage({ formControl: fieldData, index: i })" class="text-danger fs-14 mt-2">
+			<div
+				*ngIf="canShowWarningMessage({ formControl: fieldData, index: i })"
+				class="text-danger fs-14 mt-2 position-absolute"
+			>
 				{{ 'settings.stages_builder.weighted_form_warning_message' | translate }}
 			</div>
 		</div>
