@@ -3,6 +3,7 @@
 	(actionClicked)="performAction($event)"
 	[applicantData]="applicantData"
 	[collapseOn]="collapseOn"
+	[primaryActions]="primaryActionKeys"
 >
 	<ng-template #jobRenderActionsTemplate>
 		<ng-container *ngFor="let action of generatedActions">

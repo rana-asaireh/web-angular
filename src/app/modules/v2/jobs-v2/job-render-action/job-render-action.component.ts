@@ -14,7 +14,7 @@ export class JobRenderActionComponent {
 	@Input() actions?: SheetModalActionsList | ApplicantAction[];
 	@Input() applicantData!: Applicant;
 	@Input() collapseOn = 'lg';
-	@Input() primaryActions?: SheetModalActionsList | ApplicantAction[];
+	@Input() primaryActions?: string[];
 	@Output() actionClicked = new EventEmitter();
 	@ContentChild('jobRenderActionsTemplate') itemTemplateRef!: TemplateRef<any>;
 
