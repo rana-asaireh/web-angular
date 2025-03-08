@@ -957,14 +957,6 @@ export class StageChecklistItemFormComponent implements OnInit {
 			formGroup?.get(this.recruiterCanConfirm.key)?.setValue(false);
 			formGroup?.get(this.hiringManagerCanConfirm.key)?.setValue(false);
 		});
-
-		this.enableAllApprovers();
-	}
-
-	enableAllApprovers(): void {
-		this.approversList.forEach(key => {
-			this.enableDisableControl(key, true);
-		});
 	}
 
 	resetInchargeLevels(): void {
@@ -1050,7 +1042,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 				// If the Recruiter is selected as in charge and the "Available for Jobseeker" checkbox is enabled, then only the candidate should be an approver.
 				if (recruiterIncharageValue) {
 					this.approversList.forEach(key => {
-						this.enableDisableControl(key, ['candidateCanConfirm'].includes(key));
+						this.enableDisableControl(key, this.candidateCanConfirm.key === key);
 					});
 				}
 			} else {
@@ -1066,7 +1058,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 					} else {
 						// If it is disabled and both the candidate and the recruiter are in charge, the system should allow me to add the recruiter as an approver
 						this.approversList.forEach(key => {
-							this.enableDisableControl(key, ['recruiterCanConfirm'].includes(key));
+							this.enableDisableControl(key, key === this.recruiterCanConfirm.key);
 						});
 					}
 				} else {
@@ -1090,6 +1082,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 					);
 					this.enableDisableControl(this.uploadFromOfficer.key, true);
 					this.enableDisableControl(this.officerCanConfirm.key, true);
+					this.enableDisableControl(this.hiringManagerCanConfirm.key, true);
 
 					this.enableDisableControl(
 						this.uploadFromRecruiter.key,
@@ -1781,7 +1774,9 @@ export class StageChecklistItemFormComponent implements OnInit {
 			inchargeOfficersInputs: this.inchargeOfficersInputs,
 			officers: this.officers,
 		});
-		const inchargeOfficers = this?.form?.value?.inchargeLevels?.[0]?.incharge_officers || [];
+		const inchargeLevels = this?.form?.value?.inchargeLevels;
+		console.log('inchargeLevels', inchargeLevels);
+		const inchargeOfficers = inchargeLevels?.[inchargeLevels?.length - 1]?.incharge_officers || [];
 		const officerApprovers = this?.form?.value?.levels?.[0]?.officer_approvers || [];
 		this.selectedUsers = [...inchargeOfficers, ...officerApprovers];
 		const availableOptions: Option[] = this.filterAvailableOfficersOptions();
