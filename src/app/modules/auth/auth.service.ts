@@ -30,6 +30,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { GenerateAccessTokenResponse } from '@shared/models/virtual-meeting-platforms-integration.model';
 import { REGISTRARTION_REDIRECT_ROUTE, SWITCH_TO_DELEGATED_USER_DELAY } from '@shared/constants/general';
+import { GOOGLE_MEET_AUTH_URL, GOOGLE_MEET_REDIRECTION_URL } from '@shared/constants/google-meet-auth';
 
 @Injectable({
 	providedIn: 'root',
@@ -45,6 +46,8 @@ export class AuthService {
 	zoomLoginWindow: WindowProxy | null = null;
 	webexChannel: BroadcastChannel | null = null;
 	webexLoginWindow: WindowProxy | null = null;
+	googleMeetChannel: BroadcastChannel | null = null;
+	googleMeetLoginWindow: WindowProxy | null = null;
 	oAuthService!: OAuthService;
 	translateService!: TranslateService;
 
@@ -832,5 +835,52 @@ export class AuthService {
 				return { user: userData.user, token };
 			}),
 		);
+	}
+
+	// Initiates Google Meet OAuth2 authentication, and Opens a Google OAuth2 login popup
+	googleMeetAuth({ clientId }: { clientId: string }): Observable<string> {
+		try {
+			this.googleMeetChannel = new BroadcastChannel('google_meet');
+		} catch (error) {
+			return new Observable(subscribe => {
+				subscribe.error(error);
+			});
+		}
+
+		if (this.googleMeetLoginWindow) {
+			this.googleMeetLoginWindow.close();
+		}
+
+		return new Observable(subscribe => {
+			const redirectUri = GOOGLE_MEET_REDIRECTION_URL;
+			const authUrl = GOOGLE_MEET_AUTH_URL.replace('{CLIENT_ID}', clientId).replace(
+				'{REDIRECT_URI}',
+				redirectUri,
+			);
+			this.googleMeetLoginWindow = window.open(authUrl, '_blank');
+
+			if (this.googleMeetChannel) {
+				this.googleMeetChannel.onmessage = ({ data }) => {
+					if (data) {
+						subscribe.next(data);
+					}
+					this.googleMeetChannel?.close();
+				};
+			}
+		});
+	}
+
+	//sends a request to the backend to retrieve the access token
+	sendGoogleMeetAuthCode({
+		googleMeetAuthCode,
+	}: {
+		googleMeetAuthCode: string;
+	}): Observable<{ data: { access_token: string; token_type: string; expires_in: number; scope: string } }> {
+		return this.http.post<{
+			data: { access_token: string; token_type: string; expires_in: number; scope: string };
+		}>(apiPaths.auth.sendGoogleMeetAuthCode, {
+			code: googleMeetAuthCode,
+			redirect_uri: GOOGLE_MEET_REDIRECTION_URL,
+		});
 	}
 }

@@ -3,7 +3,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent, MODAL_TYPES } from '@shared/components/modal/modal.component';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { Observable } from 'rxjs';
+import { map, Observable, switchMap } from 'rxjs';
 import { TalentAcquisitionService } from './talent-acquisition.service';
 import { EVALUATION_APPROVAL_STATUS } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
@@ -178,6 +178,14 @@ export class InterviewService {
 			),
 		);
 	}
+
+	sendGoogleMeetRequest({ clientId }: { clientId: string }): Observable<string | undefined> {
+		return this.authService.googleMeetAuth({ clientId }).pipe(
+			switchMap(googleMeetAuthCode => this.authService.sendGoogleMeetAuthCode({ googleMeetAuthCode })),
+			map((result: { data: { access_token: string } }) => result.data.access_token),
+		);
+	}
+
 	openEvaluationFormsModal(
 		application: Applicant,
 		interviews?: InterviewGETModel[],
@@ -274,41 +282,57 @@ export class InterviewService {
 		websiteSettings: WebsiteSettings;
 		meetingLinkType: string;
 	}): boolean {
+		const { google_meet_settings, msteams_settings, zoom_settings, webex_settings } = websiteSettings;
+		const isGoogleMeetEnabled = google_meet_settings?.enabled;
+		const isMsteamsEnabled = msteams_settings?.enabled;
+		const isZoomEnabled = zoom_settings?.enabled;
+		const isWebxEnabled = webex_settings?.enabled;
 		return (
-			this.isMsteamsIntegrationEnabled({ websiteSettings, meetingLinkType }) ||
-			this.iszoomIntegrationEnabled({ websiteSettings, meetingLinkType }) ||
-			this.isWebexIntegrationEnabled({ websiteSettings, meetingLinkType })
+			this.isMsteamsIntegrationEnabled({ isMsteamsEnabled, meetingLinkType }) ||
+			this.iszoomIntegrationEnabled({ isZoomEnabled, meetingLinkType }) ||
+			this.isWebexIntegrationEnabled({ isWebxEnabled, meetingLinkType }) ||
+			this.isGoogleMeetIntegrationEnabled({ isGoogleMeetEnabled, meetingLinkType })
 		);
 	}
 
 	isMsteamsIntegrationEnabled({
-		websiteSettings,
+		isMsteamsEnabled,
 		meetingLinkType,
 	}: {
-		websiteSettings: WebsiteSettings;
+		isMsteamsEnabled: boolean;
 		meetingLinkType: string;
 	}): boolean {
-		return websiteSettings.msteams_settings?.enabled && meetingLinkType === MEETING_LINK_TYPES.MICROSOFT_TEAMS;
+		return isMsteamsEnabled && meetingLinkType === MEETING_LINK_TYPES.MICROSOFT_TEAMS;
 	}
 
 	iszoomIntegrationEnabled({
-		websiteSettings,
+		isZoomEnabled,
 		meetingLinkType,
 	}: {
-		websiteSettings: WebsiteSettings;
+		isZoomEnabled: boolean;
 		meetingLinkType: string;
 	}): boolean {
-		return websiteSettings?.zoom_settings?.enabled && meetingLinkType === MEETING_LINK_TYPES.ZOOM;
+		return isZoomEnabled && meetingLinkType === MEETING_LINK_TYPES.ZOOM;
 	}
 
 	isWebexIntegrationEnabled({
-		websiteSettings,
+		isWebxEnabled,
 		meetingLinkType,
 	}: {
-		websiteSettings: WebsiteSettings;
+		isWebxEnabled: boolean;
 		meetingLinkType: string;
 	}): boolean {
-		return websiteSettings?.webex_settings?.enabled && meetingLinkType === MEETING_LINK_TYPES.WEBEX;
+		return isWebxEnabled && meetingLinkType === MEETING_LINK_TYPES.WEBEX;
+	}
+
+	isGoogleMeetIntegrationEnabled({
+		isGoogleMeetEnabled,
+		meetingLinkType,
+	}: {
+		isGoogleMeetEnabled: boolean;
+		meetingLinkType: string;
+	}): boolean {
+		return isGoogleMeetEnabled && meetingLinkType === MEETING_LINK_TYPES.GOOGLE_MEET;
 	}
 
 	meetingTypeUpdated({
