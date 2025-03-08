@@ -29,6 +29,7 @@ export class JobsSharedOffersActionsModalV2Component implements OnInit {
 	@Input() isCanAcceptRejectOffer = false;
 	@Input() isSharedWithCandidate = false;
 	@Input() canViewEvaluationForms = false;
+	@Input() collapseOn = 'lg';
 	@Output() openAcceptOfferModal: EventEmitter<any> = new EventEmitter();
 	@Output() openRejectModal: EventEmitter<any> = new EventEmitter();
 	actionList!: { key: string; label: string; icon: string; color?: string; isMainActionButton?: boolean }[];

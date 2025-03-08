@@ -26,6 +26,7 @@ export class NominatedCandidateItemActionsComponent implements OnInit {
 	@Input() showDeleteButton = false;
 	@Input() showInviteAndApplyButtons = true;
 	@Input() websiteSettings!: WebsiteSettings;
+	@Input() collapseOn = 'lg';
 	@Output() nominatedCandidateUpdated = new EventEmitter<any>();
 	@Output() nominatedCandidateInvited = new EventEmitter<any>();
 	@Output() nominatedCandidateRemoved = new EventEmitter<any>();

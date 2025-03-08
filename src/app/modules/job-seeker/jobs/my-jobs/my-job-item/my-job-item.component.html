@@ -150,6 +150,7 @@
 							[icon]="action.icon"
 							type="btn-outline-dark-border-primary-icon"
 							[ngbTooltip]="action.label | translate"
+							[ngClass]="'d-none d-' + collapseOn + '-block'"
 							(clicked)="actionClicked({ key: action.key })"
 							[disabled]="
 								action.key === JOB_SEEKER_ACTIONS_KEYS.WITHDRAW_APPLICATION

@@ -54,6 +54,7 @@
 							<ng-container *ngFor="let action of interviewActions">
 								<div
 									class="header-btn"
+									[ngClass]="'d-none d-' + collapseOn + '-block'"
 									[ngbPopover]="
 										action.popover && !(canFillEvaluation && hasPermission) ? popoverContent : ''
 									"

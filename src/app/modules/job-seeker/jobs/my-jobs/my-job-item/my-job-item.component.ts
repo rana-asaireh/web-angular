@@ -24,6 +24,7 @@ import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisiti
 })
 export class MyJobItemComponent implements OnInit, OnChanges {
 	@Input() jobItem!: Applicant;
+	@Input() collapseOn = 'lg';
 	@Output() myJobsUpdated = new EventEmitter();
 	public isCollapsed = true;
 	stageActions = STAGE_ACTIONS;

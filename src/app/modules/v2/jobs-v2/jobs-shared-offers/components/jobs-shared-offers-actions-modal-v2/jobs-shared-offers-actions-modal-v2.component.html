@@ -5,6 +5,7 @@
 				*ngIf="action.isMainActionButton"
 				[ngbTooltip]="action.label | translate"
 				[icon]="action.icon"
+				[ngClass]="'d-none d-' + collapseOn + '-block'"
 				type="btn-outline-dark-primary"
 				(clicked)="actionClicked({ action: action })"
 			>
