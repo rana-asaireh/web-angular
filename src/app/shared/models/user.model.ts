@@ -70,6 +70,8 @@ export interface User {
 	certificates?: Certificate[];
 	gender?: DropdownListItem;
 	highest_education?: DropdownListItem;
+	current_country_of_residence?: DropdownListItem;
+	current_city_of_residence?: DropdownListItem;
 }
 
 type DelegatedUser = {
@@ -105,6 +107,7 @@ export interface Role {
 	key?: string;
 	translations: Translation;
 	is_super?: boolean;
+	hidden: boolean;
 }
 
 export interface FilterOptions {

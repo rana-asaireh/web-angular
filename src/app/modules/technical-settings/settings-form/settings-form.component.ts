@@ -36,7 +36,7 @@ import {
 } from '@shared/constants/general';
 
 import { DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
-import { LANGUAGE } from '@shared/constants/website-settings';
+import { ENABLE_SHARE_WTIH_CLIENT_KEY, LANGUAGE } from '@shared/constants/website-settings';
 import { UsersEmailsData } from '@shared/models/system-users.model';
 import { User } from '@shared/models/user.model';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -172,6 +172,13 @@ export class SettingsFormComponent implements OnInit {
 			isSearchable: true,
 		},
 	});
+	jobPostJobType = new Dropdown({
+		key: 'job_post_job_type',
+		value: '',
+		label: 'technical_settings.job_type',
+		options: [],
+		config: { isSearchable: true },
+	});
 	defaultCurrency = new Dropdown({
 		key: 'default_currency',
 		label: 'technical_settings.default_currency',
@@ -217,6 +224,15 @@ export class SettingsFormComponent implements OnInit {
 			hideTopLabel: true,
 			isSwitch: true,
 			switchSize: 'sm',
+		},
+	};
+	enableSalaryScaleOnShortlistCandidate: DynamicInput = {
+		key: 'enable_salary_scale_on_shortlist_candidate',
+		label: 'technical_settings.enable_salary_scale_on_shortlist_candidate',
+		value: false,
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
 		},
 	};
 	enableToggleUser: DynamicInput = {
@@ -635,6 +651,15 @@ export class SettingsFormComponent implements OnInit {
 	internalDatabase: DynamicInput = {
 		key: 'internal_database',
 		label: 'technical_settings.internal_database',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
+	internalDataHubInput: DynamicInput = {
+		key: 'enable_internal_data_hub',
+		label: 'technical_settings.enable_internal_data_hub',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {
 			hideTopLabel: true,
@@ -1229,6 +1254,18 @@ export class SettingsFormComponent implements OnInit {
 		},
 	};
 
+	vacancyBasedSuccessStageRestrictionEnable: DynamicInput = {
+		key: 'vacancy_based_success_stage_restriction_enabled',
+		label: 'technical_settings.vacancy_based_success_stage_restriction',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
+
 	calculateYearsOfExperienceAutomatically: DynamicInput = {
 		key: 'enable_automatic_years_of_experience_calculation',
 		label: 'technical_settings.calculate_years_of_experience_automatically',
@@ -1367,6 +1404,16 @@ export class SettingsFormComponent implements OnInit {
 			switchSize: 'sm',
 		},
 	};
+	hiringProgramCheckbox: DynamicInput = {
+		key: 'hiring_program_enabled',
+		label: 'technical_settings.hiring_program_enabled',
+		value: false,
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
 
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
@@ -1417,6 +1464,7 @@ export class SettingsFormComponent implements OnInit {
 			this.phoneDefaultCountry,
 			this.multiFactorAuthenticationExcludedUsers,
 			this.jobPostMinimumEducation,
+			this.jobPostJobType,
 		]);
 
 		combineLatest([
@@ -1429,6 +1477,7 @@ export class SettingsFormComponent implements OnInit {
 			this.serviceProvidersService.getActiveService(SERVICE_PROVIDER_GROUPS.CURRENCY_EXCHANGE_SERVICES),
 			this.loadUsersEmails(),
 			this.loadMinimumEducation({ type: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST }),
+			this.loadJobTypes({ type: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST }),
 		]).subscribe(
 			([
 				sectorsJobSeeker,
@@ -1440,6 +1489,7 @@ export class SettingsFormComponent implements OnInit {
 				currencyExchangeService,
 				usersEmailsData,
 				minimumEducationJobPost,
+				jobTypesJobPost,
 			]) => {
 				this.jobSeekerSector.options = populateDropDownItems((sectorsJobSeeker as List).docs, 'job_seeker');
 				this.jobPostSector.options = populateDropDownItems((sectorsJobPost as List).docs, 'job_post');
@@ -1479,6 +1529,7 @@ export class SettingsFormComponent implements OnInit {
 					(usersEmailsData as UsersEmailsData).docs,
 					'email',
 				);
+				this.jobPostJobType.options = populateDropDownItems((jobTypesJobPost as List).docs, 'job_post');
 			},
 		);
 	}
@@ -1603,6 +1654,28 @@ export class SettingsFormComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	};
+	enableShareWithClientInput: DynamicInput = {
+		key: ENABLE_SHARE_WTIH_CLIENT_KEY,
+		label: 'technical_settings.enable_share_with_client',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			isSwitch: true,
+			switchSize: 'sm',
+			hideTopLabel: true,
+		},
+	};
+
+	enableOfferExpirationDate: DynamicInput = {
+		key: 'enable_offer_expiration_date',
+		label: 'technical_settings.enable_offer_expiration_date',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
 
 	getWebsiteSettings(): void {
 		this.websiteSettingsService.loadWebsiteSettings().subscribe(websiteSettings => {
@@ -1615,6 +1688,7 @@ export class SettingsFormComponent implements OnInit {
 				show_national_id,
 				show_routing_docs,
 				job_seeker_can_see_current_process_stage,
+				enable_salary_scale_on_shortlist_candidate,
 				job_seeker_can_reschedule_interview,
 				jobseeker_view_enabled,
 				enable_jobseeker_view_as_internal,
@@ -1656,6 +1730,7 @@ export class SettingsFormComponent implements OnInit {
 				password_life_time_enabled,
 				show_candidate_document,
 				internal_database,
+				enable_internal_data_hub,
 				performance_measurement_enabled,
 				hide_jobs_filter_from_candidate_side,
 				hide_jobs_from_candidate_side,
@@ -1698,6 +1773,7 @@ export class SettingsFormComponent implements OnInit {
 				custom_email_enabled,
 				hide_org_easy_offer_approval,
 				form_builder_email_trigger,
+				vacancy_based_success_stage_restriction_enabled,
 				microsoft_settings,
 				social_media,
 				national_id_length,
@@ -1729,6 +1805,10 @@ export class SettingsFormComponent implements OnInit {
 				automatic_parsing_cv_enabled,
 				on_hold_email_enabled,
 				show_national_security_id,
+				enable_share_with_client,
+				enable_offer_expiration_date,
+				google_meet_settings,
+				hiring_program_enabled,
 			} = websiteSettings;
 			let formValue: any = {};
 			this.isMultiEmployerEnable = {
@@ -1768,6 +1848,7 @@ export class SettingsFormComponent implements OnInit {
 					job_post_visa_status,
 					interview_time_zone,
 					job_post_minimum_education,
+					job_post_job_type,
 				} = websiteSettingsDefaultValues || {};
 				formValue = {
 					job_post_country_of_residence: job_post_country_of_residence?._id,
@@ -1780,6 +1861,7 @@ export class SettingsFormComponent implements OnInit {
 					job_post_visa_status: job_post_visa_status?._id,
 					interview_time_zone: interview_time_zone?._id,
 					job_post_minimum_education: job_post_minimum_education?._id,
+					job_post_job_type: job_post_job_type?._id,
 				};
 			}
 
@@ -1826,6 +1908,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.show_national_id = show_national_id;
 			formValue.show_routing_docs = show_routing_docs;
 			formValue.job_seeker_can_see_current_process_stage = job_seeker_can_see_current_process_stage;
+			formValue.enable_salary_scale_on_shortlist_candidate = enable_salary_scale_on_shortlist_candidate;
 			formValue.job_seeker_can_reschedule_interview = job_seeker_can_reschedule_interview;
 			formValue.jobseeker_view_enabled = jobseeker_view_enabled;
 			formValue.enable_jobseeker_view_as_internal = enable_jobseeker_view_as_internal;
@@ -1851,6 +1934,9 @@ export class SettingsFormComponent implements OnInit {
 			formValue.zoom_api_link = zoom_settings?.required_fields?.api_link;
 			formValue.zoom_client_id = zoom_settings?.required_fields?.client_id;
 			formValue.zoom_client_secret = zoom_settings?.required_fields?.client_secret;
+			formValue.google_meet_enabled = !!google_meet_settings?.enabled;
+			formValue.google_meet_client_id = google_meet_settings?.required_fields?.client_id;
+			formValue.google_meet_client_secret = google_meet_settings?.required_fields?.client_secret;
 			formValue.inviews_enabled = !!inviews_settings?.enabled;
 			formValue.inviews_api_link = inviews_settings?.required_fields?.api_link;
 			formValue.inviews_secret_key = inviews_settings?.required_fields?.secret_key;
@@ -1864,6 +1950,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.acceptance_reason_required = acceptance_reason_required;
 			formValue.profile_action_automated = profile_action_automated;
 			formValue.allow_move_to_previous_stage = allow_move_to_previous_stage;
+			formValue.vacancy_based_success_stage_restriction_enabled = vacancy_based_success_stage_restriction_enabled;
 			formValue.ability_to_show_is_ex_employee = ability_to_show_is_ex_employee;
 			formValue.login_and_signup_section_visibility = login_and_signup_section_visibility;
 			formValue.token_refresh_enabled = token_refresh_enabled;
@@ -1884,6 +1971,7 @@ export class SettingsFormComponent implements OnInit {
 			this.switchPasswordUsersEnability(this.isPasswordLifeTimeEnabled);
 			formValue.show_candidate_document = show_candidate_document;
 			formValue.internal_database = !!internal_database;
+			formValue.enable_internal_data_hub = enable_internal_data_hub;
 			this.performanceMeasurementEnabled = {
 				...this.performanceMeasurementEnabled,
 				value: performance_measurement_enabled,
@@ -1981,6 +2069,9 @@ export class SettingsFormComponent implements OnInit {
 			formValue.job_vacancy_approver_cycle_enabled = job_vacancy_approver_cycle_enabled;
 			formValue.automatic_parsing_cv_enabled = automatic_parsing_cv_enabled;
 			formValue.show_national_security_id = !show_national_security_id;
+			formValue.enable_share_with_client = enable_share_with_client;
+			formValue.enable_offer_expiration_date = !!enable_offer_expiration_date;
+			formValue.hiring_program_enabled = hiring_program_enabled;
 
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
@@ -2141,6 +2232,12 @@ export class SettingsFormComponent implements OnInit {
 					term: event.data.term,
 				});
 				break;
+			case this.jobPostJobType.key:
+				loadData = this.loadJobTypes({
+					type: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
+					term: event.data.term,
+				});
+				break;
 			default:
 				break;
 		}
@@ -2183,6 +2280,7 @@ export class SettingsFormComponent implements OnInit {
 				show_routing_docs,
 				job_seeker_can_see_stages,
 				job_seeker_can_see_current_process_stage,
+				enable_salary_scale_on_shortlist_candidate,
 				job_seeker_can_reschedule_interview,
 				jobseeker_view_enabled,
 				enable_jobseeker_view_as_internal,
@@ -2219,6 +2317,7 @@ export class SettingsFormComponent implements OnInit {
 				password_life_time_enabled,
 				show_candidate_document,
 				internal_database,
+				enable_internal_data_hub,
 				performance_measurement_enabled,
 				hide_jobs_filter_from_candidate_side,
 				show_job_suggestions,
@@ -2237,6 +2336,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_internal_job_publish_notification,
 				prevent_agencies_from_adding_existing_candidates,
 				show_national_security_id,
+				enable_share_with_client,
 				show_residency_id,
 				enable_onsite_offer_invitation,
 				evaluation_form_score,
@@ -2263,6 +2363,7 @@ export class SettingsFormComponent implements OnInit {
 				custom_email_enabled,
 				hide_org_easy_offer_approval,
 				form_builder_email_trigger,
+				vacancy_based_success_stage_restriction_enabled,
 				edit_job_on_request,
 				password_life_time,
 				picture_size,
@@ -2306,6 +2407,10 @@ export class SettingsFormComponent implements OnInit {
 				prevent_adding_job_without_recruiter,
 				approver_cycle_for_offer_requisition,
 				automatic_parsing_cv_enabled,
+				job_post_job_type,
+				enable_offer_expiration_date,
+				google_meet_enabled,
+				hiring_program_enabled,
 			} = this.formGroup.value;
 
 			const {
@@ -2322,6 +2427,8 @@ export class SettingsFormComponent implements OnInit {
 				fake_emails_restriction,
 				password_life_time_excluded_users,
 				multi_factor_authentication_excluded_users,
+				google_meet_client_id,
+				google_meet_client_secret,
 			} = this.formGroup.getRawValue();
 
 			this.isSubmitting = true;
@@ -2356,6 +2463,9 @@ export class SettingsFormComponent implements OnInit {
 					...(job_post_minimum_education && {
 						job_post_minimum_education,
 					}),
+					...(job_post_job_type && {
+						job_post_job_type,
+					}),
 				},
 				hidden_fields: hidden_fields?.map((item: any) => {
 					return item.label || item;
@@ -2367,6 +2477,7 @@ export class SettingsFormComponent implements OnInit {
 				show_routing_docs: show_routing_docs || false,
 				job_seeker_can_see_stages: job_seeker_can_see_stages || false,
 				job_seeker_can_see_current_process_stage: job_seeker_can_see_current_process_stage || false,
+				enable_salary_scale_on_shortlist_candidate: enable_salary_scale_on_shortlist_candidate || false,
 				job_seeker_can_reschedule_interview: job_seeker_can_reschedule_interview || false,
 				jobseeker_view_enabled: jobseeker_view_enabled || false,
 				enable_jobseeker_view_as_internal:
@@ -2388,6 +2499,9 @@ export class SettingsFormComponent implements OnInit {
 				inviews_api_link,
 				inviews_secret_key,
 				default_currency,
+				google_meet_enabled,
+				google_meet_client_id,
+				google_meet_client_secret,
 				...(head_scripts && {
 					head_scripts,
 				}),
@@ -2436,6 +2550,7 @@ export class SettingsFormComponent implements OnInit {
 				online_meeting: this.meetingSetting,
 				show_candidate_document,
 				internal_database,
+				enable_internal_data_hub,
 				performance_measurement_enabled: !!performance_measurement_enabled,
 				hide_jobs_filter_from_candidate_side: !!hide_jobs_filter_from_candidate_side,
 				show_job_suggestions: !!show_job_suggestions,
@@ -2455,6 +2570,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_internal_job_publish_notification: !!enable_internal_job_publish_notification,
 				prevent_agencies_from_adding_existing_candidates: !!prevent_agencies_from_adding_existing_candidates,
 				show_national_security_id: !show_national_security_id,
+				enable_share_with_client,
 				show_residency_id: !show_residency_id,
 				enable_onsite_offer_invitation: !!enable_onsite_offer_invitation,
 				evaluation_form_score: evaluation_form_score + '',
@@ -2485,6 +2601,7 @@ export class SettingsFormComponent implements OnInit {
 				custom_email_enabled,
 				hide_org_easy_offer_approval,
 				form_builder_email_trigger,
+				vacancy_based_success_stage_restriction_enabled,
 				edit_job_on_request,
 				password_life_time,
 				picture_size,
@@ -2536,6 +2653,8 @@ export class SettingsFormComponent implements OnInit {
 				prevent_adding_job_without_recruiter,
 				approver_cycle_for_offer_requisition,
 				automatic_parsing_cv_enabled,
+				hiring_program_enabled,
+				enable_offer_expiration_date,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(
 				() => {
@@ -2589,6 +2708,7 @@ export class SettingsFormComponent implements OnInit {
 			jobseeker_sector,
 			job_post_minimum_education,
 			job_post_sector,
+			job_post_job_type,
 		} = websiteSettings.default_values || {};
 		const { session_excluded_users, password_life_time_excluded_users, phone_default_country } =
 			websiteSettings || {};
@@ -2694,6 +2814,16 @@ export class SettingsFormComponent implements OnInit {
 					value: this.translateField(job_post_minimum_education, 'job_post'),
 				},
 				this.jobPostMinimumEducation,
+			) as Dropdown<string>;
+		}
+		if (job_post_job_type) {
+			this.jobPostJobType = this.setupCurrentOption(
+				{
+					id: -1,
+					key: job_post_job_type._id,
+					value: this.translateField(job_post_job_type, 'job_post'),
+				},
+				this.jobPostJobType,
 			) as Dropdown<string>;
 		}
 	}
@@ -2828,5 +2958,9 @@ export class SettingsFormComponent implements OnInit {
 	}
 	loadMinimumEducation({ type, term }: { type: string; term?: string }): Observable<List> {
 		return this.listService.getList(apiPaths.admin.dropdownValues.educationLevels, { name: term }, type);
+	}
+
+	loadJobTypes({ type, term }: { type: string; term?: string }): Observable<List> {
+		return this.listService.getList(apiPaths.admin.dropdownValues.jobTypes, { name: term }, type);
 	}
 }

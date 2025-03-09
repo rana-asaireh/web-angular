@@ -2,13 +2,16 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { HttpClient } from '@angular/common/http';
-import { AlertTemplate, AlertTemplatesResponse, AlertTemplateGroup } from '@shared/models/templates';
+import { AlertTemplate, AlertTemplatesResponse, AlertTemplateGroup, CustomEmail } from '@shared/models/templates';
+import { CUSTOM_EMAIL_ACTION } from '@shared/constants/stages';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { Option } from '@shared/models/dynamic-input.model';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class AlertTemplatesService {
-	constructor(private http: HttpClient) {}
+	constructor(private http: HttpClient, private currentUserService: CurrentUserService) {}
 
 	getAll(params: { pre_defined: boolean }): Observable<AlertTemplateGroup> {
 		return this.http.get<AlertTemplateGroup>(apiPaths.admin.alertTemplates.getAll, { params });
@@ -66,5 +69,51 @@ export class AlertTemplatesService {
 				params: emailData,
 			},
 		);
+	}
+
+	initializeEmailActionsOptions({
+		selectedActions,
+		customEmails,
+	}: {
+		selectedActions: Map<number, string>;
+		customEmails: CustomEmail[];
+	}): Option[] {
+		let counter = 0;
+		const currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
+		return Object.entries(CUSTOM_EMAIL_ACTION).map(action => {
+			const [emailActionId, emailAction] = action;
+			const isSelectedAction = this.checkIfActionSelected({
+				emailActionId,
+				selectedActions,
+				customEmails,
+				counter,
+			});
+			counter = isSelectedAction ? counter++ : counter;
+			return {
+				_id: emailActionId,
+				option: emailAction?.translations[currentUserLanguage],
+				disabled: isSelectedAction,
+			};
+		});
+	}
+
+	checkIfActionSelected({
+		emailActionId,
+		selectedActions,
+		customEmails,
+		counter,
+	}: {
+		emailActionId: string;
+		selectedActions: Map<number, string>;
+		customEmails: CustomEmail[];
+		counter: number;
+	}): boolean {
+		return customEmails.some(email => {
+			if (emailActionId === email.action) {
+				selectedActions.set(counter++, emailActionId);
+				return true;
+			}
+			return false;
+		});
 	}
 }

@@ -15,6 +15,7 @@ export class JobPostApproversComponent {
 	@Input() jobPost!: JobPost | JobPostGETModel;
 	@Input() alignment: 'justify-content-start' | 'justify-content-end' = 'justify-content-end';
 	@Input() showStepper = true;
+	@Input() showRequisitionStatusTitle = false;
 	APPROVAL_STATUS = APPROVAL_STATUS;
 	jobStatus: { [key in string]: APPROVAL_STATUS } = {
 		[JOB_STATUS.REQUESTED_APPROVED]: APPROVAL_STATUS.APPROVED,

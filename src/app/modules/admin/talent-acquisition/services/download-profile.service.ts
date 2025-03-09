@@ -514,7 +514,7 @@ export class DownloadProfileService {
                             <p>${jobSeeker.experience_level?.translations?.[currentLang]?.job_seeker}</p>
                         </div>
                          <div class="section-item ${jobSeeker.years_of_experience ? '' : 'd-none'}">
-                            <label>${this.translate.instant('job_seeker.year_of_experience')}</label>
+                            <label>${this.translate.instant('job_seeker.years_of_experience_v1')}</label>
                             <p>${jobSeeker.years_of_experience}</p>
                         </div>
                         <div class="section-item ${jobSeeker.languages?.length ? '' : 'd-none'}">

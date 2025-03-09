@@ -20,6 +20,7 @@ import { map } from 'rxjs/operators';
 import { InputBase } from '../../input-base';
 import { WILD_REGEX } from '@shared/constants/general';
 import { formInputSize } from '@shared/models/form-input.model';
+import { DynamicInputPainterService } from '@shared/components/input-builder/dynamic-input-painter/dynamic-input-painter.service';
 @Component({
 	selector: 'hyr-text-box',
 	templateUrl: './text-box.component.html',
@@ -32,7 +33,7 @@ export class TextBoxComponent implements OnInit, AfterViewInit, OnChanges {
 	@Input() size: formInputSize = 'md';
 	@Output() inputUpdated = new EventEmitter<any>();
 	@Output() inputChange = new EventEmitter<any>();
-	@Output() inputBlur = new EventEmitter<any>();
+	@Output() inputBlur = new EventEmitter();
 	@Output() inputKeypress = new EventEmitter<any>();
 	@Input() controlName: any;
 	@Input() fGroupName = '';
@@ -43,7 +44,7 @@ export class TextBoxComponent implements OnInit, AfterViewInit, OnChanges {
 	// to detect changes in min and max properties inside this.input.validation
 	private validationDiffer: KeyValueDiffer<string, number> | undefined;
 
-	constructor(private differs: KeyValueDiffers) {
+	constructor(private differs: KeyValueDiffers, private dynamicInputPainterService: DynamicInputPainterService) {
 		this.input = {
 			value: '',
 			controlType: '',
@@ -207,7 +208,7 @@ export class TextBoxComponent implements OnInit, AfterViewInit, OnChanges {
 
 	onBlur(): void {
 		if (this.input.type !== 'password') {
-			this.form.controls[this.input.key]?.setValue(this.form.controls?.[this.input.key]?.value?.trim());
+			this.dynamicInputPainterService.trimValue({ form: this.form, inputKey: this.input.key });
 		}
 		this.inputBlur.emit({ input: this.input, control: this.form.controls[this.input.key] });
 	}

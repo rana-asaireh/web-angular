@@ -15,7 +15,6 @@
 					[websiteSettings]="websiteSettings"
 					(tagsAdded)="addTags({ event: $event })"
 					(removedFromFolder)="removedFromFolder.emit()"
-					(movedToInternalDatabase)="movedToInternalDatabase()"
 					size="btn-md"
 					(actionPerformed)="loadCandidate()"
 				></hyr-applicant-actions-list>
@@ -292,5 +291,9 @@
 				</div>
 			</div>
 		</div>
+		<hyr-internal-data-hub-collapse-bar
+			[websiteSettings]="websiteSettings"
+			[profile]="profile"
+		></hyr-internal-data-hub-collapse-bar>
 	</ng-template>
 </hyr-primary-card-wrapper>

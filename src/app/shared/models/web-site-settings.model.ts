@@ -5,6 +5,7 @@ import { SocialMediaSettings } from './social-media-settings';
 import { OnlineMeetingOption } from './online-meeting-option';
 import { UserEmail } from './system-users.model';
 import { TranslationDropdownValue } from './translations.model';
+import { ENABLE_SHARE_WTIH_CLIENT_KEY } from '@shared/constants/website-settings';
 
 export interface WebsiteSettings {
 	_id: string;
@@ -165,6 +166,17 @@ export interface WebsiteSettings {
 	disable_skills_validation: boolean;
 	job_vacancy_approver_cycle_enabled: boolean;
 	automatic_parsing_cv_enabled: boolean;
+	[ENABLE_SHARE_WTIH_CLIENT_KEY]: boolean;
+	enable_offer_expiration_date: boolean;
+	google_api_key: string;
+	google_api_link: string;
+	maintenance_details: MaintenanceDetails;
+	google_meet_settings: ActiveService;
+	vacancy_based_success_stage_restriction_enabled: boolean;
+	enable_internal_data_hub: boolean;
+	enable_salary_scale_on_shortlist_candidate: boolean;
+	hiring_program_enabled: boolean;
+	is_custom_dropdown_enabled?: boolean;
 }
 
 export type WebsiteSettingsTranslationsFields = {
@@ -183,9 +195,19 @@ export interface WebsiteSettingsDefaultValues {
 	job_post_visa_status?: DropdownListItem;
 	interview_time_zone?: DropdownListItem;
 	job_post_minimum_education?: DropdownListItem;
+	job_post_job_type?: DropdownListItem;
 }
 
 export interface LogoTheme {
 	logo: string;
 	translations: TranslationDropdownValue;
+}
+
+export interface MaintenanceDetails {
+	message: MaintenanceDetailsMessage;
+}
+
+export interface MaintenanceDetailsMessage {
+	AR: string;
+	EN: string;
 }

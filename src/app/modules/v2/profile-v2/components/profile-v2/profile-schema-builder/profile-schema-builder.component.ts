@@ -6,7 +6,7 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { ActionButtonClickedType, SchemaUtilsType } from '@shared/models/profile-schema-builder.model';
 import { Profile } from '@shared/models/profile.model';
-import { Schema } from '@shared/models/registration-form.model';
+import { RegistrationFormExtendedFields, Schema } from '@shared/models/registration-form.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
@@ -25,7 +25,7 @@ export class ProfileSchemaBuilderComponent implements OnChanges {
 	@Input() schemaUtils!: SchemaUtilsType;
 	@Input() allFieldsArray: DynamicInput[] = [];
 	@Input() activeSectionIndex?: number = undefined;
-	@Input() extendedFields?: { [key: string]: DynamicInput[] };
+	@Input() extendedFields?: RegistrationFormExtendedFields;
 	@Output() editModalClicked = new EventEmitter();
 	@Output() actionClicked = new EventEmitter();
 	Array = Array;

@@ -25,6 +25,9 @@ import { UaePassModalComponent } from './login/uae-pass-modal/uae-pass-modal.com
 import { UaePassButtonComponent } from './login/uae-pass-button/uae-pass-button.component';
 import { AdminLoginComponent } from './login/admin-login/admin-login.component';
 import { UserConsentConfirmationComponent } from './components/user-consent-confirmation/user-consent-confirmation.component';
+import { TermsAcceptanceComponent } from './components/terms-acceptance/terms-acceptance.component';
+import { SsoSignupTypeComponent } from './sso-signup-type/sso-signup-type.component';
+
 @NgModule({
 	declarations: [
 		LoginComponent,
@@ -44,6 +47,8 @@ import { UserConsentConfirmationComponent } from './components/user-consent-conf
 		UaePassButtonComponent,
 		AdminLoginComponent,
 		UserConsentConfirmationComponent,
+		TermsAcceptanceComponent,
+		SsoSignupTypeComponent,
 	],
 	imports: [
 		CommonModule,

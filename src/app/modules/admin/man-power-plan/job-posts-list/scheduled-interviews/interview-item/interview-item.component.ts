@@ -1,6 +1,5 @@
 import { DatePipe } from '@angular/common';
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { FormGroup } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
@@ -16,7 +15,6 @@ import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { getDifferenceInDays, getDifferenceInMS } from '@shared/utilities/dates';
 import { EvaluationFormService } from '../../../../evaluation-form/service/evaluation-form.service';
-import { EvaluationFormLayoutPreviewComponent } from '../../../../evaluation-form/evaluation-form-layout-list/evaluation-form-layout-editor/evaluation-form-layout-preview/evaluation-form-layout-preview.component';
 import { ModalComponent, MODAL_TYPES } from '@shared/components/modal/modal.component';
 import { Option } from '@shared/models/dynamic-input.model';
 import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
@@ -260,13 +258,7 @@ export class InterviewItemComponent implements OnInit {
 				icon: 'ri-close-circle-fill',
 				color: 'text-danger',
 				disabled: false,
-				conditions: !!(
-					this.currentApprover &&
-					this.allSubmitted &&
-					this.interview.shared_with_approvers &&
-					this.canApprove &&
-					this.currentApprover.status === EVALUATION_APPROVAL_STATUS.PENDING
-				),
+				conditions: this.getAcceptRejectConditions(),
 			},
 			{
 				key: INTERVIEWS_ACTION.ACCEPT,
@@ -274,13 +266,7 @@ export class InterviewItemComponent implements OnInit {
 				icon: 'ri-checkbox-circle-fill',
 				color: 'text-success',
 				disabled: false,
-				conditions: !!(
-					this.currentApprover &&
-					this.allSubmitted &&
-					this.interview.shared_with_approvers &&
-					this.canApprove &&
-					this.currentApprover.status === EVALUATION_APPROVAL_STATUS.PENDING
-				),
+				conditions: this.getAcceptRejectConditions(),
 			},
 		];
 		this.interviewActions = this.interviewActions.filter((action: { conditions: boolean }) => action.conditions);
@@ -454,52 +440,22 @@ export class InterviewItemComponent implements OnInit {
 		});
 	}
 
-	viewEvaluationFormContent(evaluationForm: EvaluationFormGetModel, formValue?: any, score?: number): void {
-		const form: FormGroup = new FormGroup({});
-		const modal = this.modalService.open(EvaluationFormLayoutPreviewComponent, {
-			centered: true,
-			scrollable: true,
-			size: 'xl',
+	viewEvaluationFormContent(
+		evaluationForm: EvaluationFormGetModel,
+		formValue?: { [key: string]: string },
+		score?: number,
+	): void {
+		this.interviewService.viewEvaluationFormContent({
+			evaluationForm,
+			evaluationFormLayoutContent: this.evaluationFormLayoutContent,
+			interview: this.interview,
+			currentEvaluation: this.currentEvaluation,
+			scoreFullMark: this.scoreFullMark,
+			isApproverView: this.isApproverView,
+			evaluationFormActionSubmitted: this.evaluationFormActionSubmitted,
+			formValue,
+			score,
 		});
-		modal.componentInstance.categories = evaluationForm?.categories;
-		modal.componentInstance.markingCriteria = evaluationForm?.evaluation_marking_criteria;
-		modal.componentInstance.recommendationOptions = evaluationForm?.recommendation_options;
-		modal.componentInstance.form = form;
-		modal.componentInstance.candidateName = `${this.interview.job_application.jobseeker.first_name} ${this.interview.job_application.jobseeker.last_name}`;
-		modal.componentInstance.candidate_reference_no = `${this.interview.job_application.jobseeker.job_seeker_sequential_id}`;
-		modal.componentInstance.jobseeker = this.interview.job_application.jobseeker;
-		modal.componentInstance.layoutVariables = {
-			full_name:
-				this.interview.job_application.jobseeker.first_name +
-				' ' +
-				this.interview.job_application.jobseeker.last_name,
-			position: this.interview.job_application.job_post.basic_details.title,
-		};
-		modal.componentInstance.isPreview = !!this.currentEvaluation?.submitted;
-		modal.componentInstance.content = this.evaluationFormLayoutContent;
-		modal.componentInstance.evaluationFormName = evaluationForm?.name;
-		modal.componentInstance.interviewId = this.interview._id;
-		modal.componentInstance.showComment = !!evaluationForm?.show_comment;
-		modal.componentInstance.interviewers = this.interview.interviewers;
-		modal.componentInstance.isApproverView = this.isApproverView;
-		modal.componentInstance.interview = this.interview;
-
-		if (formValue) {
-			modal.componentInstance.formValue = formValue;
-		}
-		if (score) {
-			modal.componentInstance.disableForm = !!this.currentEvaluation?.submitted;
-			modal.componentInstance.totalScore = (score / 100.0) * this.scoreFullMark; // convert the score to out of 5
-		}
-		modal.result
-			.then(
-				() => {
-					this.evaluationFormActionSubmitted.emit();
-				},
-				() => {},
-			)
-			.catch(() => {})
-			.finally();
 	}
 
 	viewEvaluation(): void {
@@ -516,7 +472,8 @@ export class InterviewItemComponent implements OnInit {
 			modalReference.componentInstance.evaluationResults = this.interview.evaluation;
 			modalReference.componentInstance.application = this.interview.job_application;
 			modalReference.componentInstance.canRequestRefillEvaluations =
-				this.canRequestRefillEvaluations && this.currentApprover?.status === EVALUATION_APPROVAL_STATUS.PENDING;
+				this.canRequestRefillEvaluations &&
+				(this.currentApprover?.status === EVALUATION_APPROVAL_STATUS.PENDING || this.isSuperAdmin);
 			modalReference.result.then(
 				({ interviewers, refill_reason }: { interviewers: string[]; refill_reason: string }) => {
 					this.evaluationFormService
@@ -581,9 +538,11 @@ export class InterviewItemComponent implements OnInit {
 		this.currentApprover = this.interview.approvers?.find(approver =>
 			this.currentUserService.isCurrentUserOrOnBehalfUserExist({ targetUserId: approver.approver._id }),
 		);
-		this.canApprove = !this.interview.approvers?.some(
-			(approver: InterviewApprover) => approver.status === EVALUATION_APPROVAL_STATUS.REJECTED,
-		);
+		const approvers = this.interview.approvers;
+		this.canApprove =
+			!approvers?.some(({ status }) => status === EVALUATION_APPROVAL_STATUS.REJECTED) &&
+			approvers?.some(({ status }) => status === EVALUATION_APPROVAL_STATUS.PENDING);
+
 		if (this.interview?.evaluation?.length) {
 			this.allSubmitted =
 				this.interview.evaluation.filter(
@@ -604,9 +563,11 @@ export class InterviewItemComponent implements OnInit {
 	}
 
 	acceptReject(status: number): void {
-		this.interviewService.acceptRejectEvaluation(this.interview?._id || '', status).subscribe(() => {
-			this.evaluationFormActionSubmitted.emit();
-		});
+		this.interviewService
+			.acceptRejectEvaluation({ interviewId: this.interview?._id || '', status })
+			.subscribe(() => {
+				this.evaluationFormActionSubmitted.emit();
+			});
 	}
 
 	getCv(): void {
@@ -703,5 +664,14 @@ export class InterviewItemComponent implements OnInit {
 				'talent_acquisition.additional_information',
 			);
 		}
+	}
+
+	getAcceptRejectConditions(): boolean {
+		return !!(
+			(this.isSuperAdmin || this?.currentApprover?.status === EVALUATION_APPROVAL_STATUS.PENDING) &&
+			this.allSubmitted &&
+			this.interview.shared_with_approvers &&
+			this.canApprove
+		);
 	}
 }

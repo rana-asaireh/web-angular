@@ -32,8 +32,8 @@ export class SmsSettingsComponent implements OnInit {
 		},
 	});
 	smsApiService = new Dropdown({
-		key: 'sms_api_service',
-		label: 'technical_settings.sms_api_service',
+		key: 'sms_service_id',
+		label: 'technical_settings.sms_service_provider',
 		validation: {
 			required: true,
 		},
@@ -69,7 +69,7 @@ export class SmsSettingsComponent implements OnInit {
 			if (this.activeSmsService) {
 				const formValue = {
 					sms_enabled: this.activeSmsService.enabled,
-					sms_api_service: this.activeSmsService._id,
+					sms_service_id: this.activeSmsService._id,
 				};
 				this.formGroup.patchValue(formValue);
 			}
@@ -89,8 +89,8 @@ export class SmsSettingsComponent implements OnInit {
 			Object.keys(fields).map((fieldKey: string) => {
 				const input = new TextBox({
 					key: fieldKey,
-					label: `technical_settings.sms_api_information.${fieldKey}`,
-					value: (this.activeSmsService?.required_fields || {})[fieldKey] || '',
+					label: `technical_settings.sms_service_config.${fieldKey}`,
+					value: (fields || {})[fieldKey] || '',
 					validation: {
 						required: true,
 					},
@@ -98,13 +98,13 @@ export class SmsSettingsComponent implements OnInit {
 				this.smsInputs.push(input);
 			});
 			this.smsFormGroup = this.inputGeneratorService.generateFormGroup(this.smsInputs);
-			this.formGroup.setControl('sms_api_information', this.smsFormGroup);
+			this.formGroup.setControl('sms_service_config', this.smsFormGroup);
 		}
 	}
 
 	onSmsEnabledChanged(isEnabled?: boolean): void {
 		const functionName: string = isEnabled ? 'enable' : 'disable';
-		this.formGroup.controls.sms_api_service[functionName]();
+		this.formGroup.controls.sms_service_id[functionName]();
 		if (this.smsFormGroup) {
 			Object.keys(this.smsFormGroup.controls).map((key: string) => {
 				this.smsFormGroup.controls[key][functionName]();
@@ -117,8 +117,8 @@ export class SmsSettingsComponent implements OnInit {
 		if (this.formGroup.valid) {
 			const payload: SmsSettings = {
 				sms_enabled: this.formGroup.value.sms_enabled || false,
-				sms_api_service: this.formGroup.controls.sms_api_service?.value,
-				sms_api_information: this.formGroup.controls.sms_api_information?.value,
+				sms_service_id: this.formGroup.controls.sms_service_id?.value,
+				sms_service_config: this.formGroup.controls.sms_service_config?.value,
 			};
 			this.serviceProviderService.updateSmsSettings(payload).subscribe(() => {
 				this.toastService.show(this.translateService.instant('technical_settings.submitted_successfully'), {

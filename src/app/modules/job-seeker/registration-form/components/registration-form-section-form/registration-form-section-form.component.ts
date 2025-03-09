@@ -37,11 +37,13 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 	@Input() profileData!: Profile | {};
 	@Input() sectionsFormArray: FormArray = new FormArray([]);
 	@Input() showMainTitles = true;
+	@Input() showSectionsTitle = true;
 	@Input() showCompositeWrapper = true;
 	// TODO:: to be removed "temporary solution for fix block tel # until convert all profile to dynamic"
 	@Input() acceptMultiplePhoneControl = true;
 	@Input() websiteSettings: any;
 	@Input() withTranslationPrefix = true;
+	@Input() isDisabled = false;
 	@Input() assignDefaultValuesFromTechnicalSettings = true;
 	@Output() uploadStarted: EventEmitter<any> = new EventEmitter();
 	@Output() uploadEnded: EventEmitter<any> = new EventEmitter();
@@ -90,6 +92,8 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 
 	renderStepSectionsForm(): void {
 		let sectionFieldsGroup: FormGroup[] = [];
+		const { jobseeker_sector, jobseeker_nationality, jobseeker_country_of_residence } =
+			this.websiteSettings?.default_values || {};
 		// loop on sections fields schema to generate the form
 		this.registrationSection?.fields?.forEach((field: DynamicInput) => {
 			// if no value for field and there is default value for sector then init the field with the default
@@ -97,30 +101,33 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 				this.assignDefaultValuesFromTechnicalSettings &&
 				field.dropdown_values_key === DROPDOWN_VALUES.SECTORS &&
 				!this.profileData[field.key] &&
-				this.websiteSettings?.default_values?.jobseeker_sector
+				jobseeker_sector
 			) {
-				field.answer = this.websiteSettings?.default_values?.jobseeker_sector?._id;
+				const jobSeekerSectorId = jobseeker_sector?._id;
+				field.value = field.answer = jobSeekerSectorId;
 			}
 			// if no value for field and there is default value for nationality then init the field with the default
 			else if (
 				this.assignDefaultValuesFromTechnicalSettings &&
 				field.dropdown_values_key === DROPDOWN_VALUES.NATIONALITIES &&
 				!this.profileData[field.key] &&
-				this.websiteSettings?.default_values?.jobseeker_nationality
+				jobseeker_nationality
 			) {
-				field.answer = this.websiteSettings?.default_values?.jobseeker_nationality?._id;
+				const jobSeekerNationalityId = jobseeker_nationality?._id;
+				field.value = field.answer = jobSeekerNationalityId;
 			}
 			// if no value for field and there is default value for country then init the field with the default
 			else if (
 				this.assignDefaultValuesFromTechnicalSettings &&
 				field.dropdown_values_key === DROPDOWN_VALUES.COUNTRIES &&
 				!this.profileData[field.key] &&
-				this.websiteSettings?.default_values?.jobseeker_country_of_residence
+				jobseeker_country_of_residence
 			) {
-				field.answer = this.websiteSettings?.default_values?.jobseeker_country_of_residence?._id;
+				const jobSeekerCountryOfResidenceId = jobseeker_country_of_residence?._id;
+				field.value = field.answer = jobSeekerCountryOfResidenceId;
 			} else {
-				field.value = this.generateCastFieldValue(this.profileData[field.key], field);
-				field.answer = this.generateCastFieldValue(this.profileData[field.key], field);
+				const generateCastFieldValue = this.generateCastFieldValue(this.profileData[field.key], field);
+				field.value = field.answer = generateCastFieldValue;
 			}
 
 			if (field.type === INPUT_BUILDER_TYPES.DROPDOWN_VALUES) {

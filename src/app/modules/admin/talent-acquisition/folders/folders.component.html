@@ -35,14 +35,14 @@
 								icon="ri-pencil-fill"
 								size="btn-sm"
 								(clicked)="createUpdateFolder(folder)"
-								*ngIf="canDelete && !folder.deleted"
+								*ngIf="canUpdate && !folder.deleted"
 							></hyr-button>
 							<hyr-button
 								type="btn-outline-danger"
 								icon="ri-delete-bin-line"
 								size="btn-sm"
 								(clicked)="deleteFolder(folder)"
-								*ngIf="canUpdate && !folder.deleted"
+								*ngIf="canDelete && !folder.deleted"
 							></hyr-button>
 							<hyr-button
 								*ngIf="folder.deleted"
@@ -64,20 +64,21 @@
 				</div>
 			</ng-template>
 			<ng-template #itemTemplate>
-				<div class="d-flex flex-column p-3 mx-1 fs-14 text-left">
+				<div class="d-flex flex-column p-3 fs-14 text-left">
 					<span *ngIf="folder?.created_by?.full_name || folder?.created_by?.at" class="font-weight-bolder">{{
 						(folder?.created_by?.full_name
 							? 'talent_acquisition.created_by'
 							: 'talent_acquisition.created_at'
 						) | translate
 					}}</span>
-					<div class="text-black-50">
-						<span *ngIf="folder?.created_by?.full_name">{{ folder?.created_by?.full_name }}</span>
-						<span *ngIf="folder?.created_by?.full_name">
-							{{ (folder?.created_by?.full_name ? 'others.on' : '') | translate }}
-						</span>
-						<hyr-date [date]="folder?.created_at"></hyr-date>
-					</div>
+					<ng-container
+						*ngTemplateOutlet="
+							folderDetails;
+							context: { $implicit: folder?.created_by?.full_name, actionDate: folder?.created_at }
+						"
+					>
+					</ng-container>
+
 					<span
 						*ngIf="folder?.updated_by?.full_name || folder?.updated_by?.at"
 						class="font-weight-bolder mt-2"
@@ -88,13 +89,17 @@
 							) | translate
 						}}
 					</span>
-					<div class="text-black-50">
-						<span *ngIf="folder?.created_by?.full_name">{{ folder?.created_by?.full_name }}</span>
-						<span *ngIf="folder?.created_by?.full_name">
-							{{ (folder?.created_by?.full_name ? 'others.on' : '') | translate }}
-						</span>
-						<hyr-date [date]="folder?.created_at"></hyr-date>
-					</div>
+
+					<ng-container
+						*ngTemplateOutlet="
+							folderDetails;
+							context: {
+								$implicit: folder?.updated_by?.full_name || folder?.created_by?.full_name,
+								actionDate: folder?.updated_at
+							}
+						"
+					>
+					</ng-container>
 				</div>
 			</ng-template>
 		</hyr-primary-card-wrapper>
@@ -108,4 +113,11 @@
 		class="d-flex align-items-end justify-content-end flex-fill text-capitalize w-100"
 	></hyr-pagination>
 </div>
+<ng-template #folderDetails let-actionBy let-actionDate="actionDate">
+	<div class="text-black-50">
+		<span>{{ actionBy }} </span>
+		<span *ngIf="actionBy">{{ 'others.on' | translate }} </span>
+		<hyr-date *ngIf="actionDate" [date]="actionDate"></hyr-date>
+	</div>
+</ng-template>
 <hyr-no-results-found [noResultsFound]="!folderList?.docs?.length"></hyr-no-results-found>

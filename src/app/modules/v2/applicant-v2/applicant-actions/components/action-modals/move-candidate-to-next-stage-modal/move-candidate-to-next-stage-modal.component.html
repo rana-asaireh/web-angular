@@ -8,6 +8,15 @@
 					[formGroup]="formGroup"
 				></hyr-dynamic-input-painter>
 			</div>
+			<div *ngIf="nextStage.cc_stakeholders" class="mt-2">
+				<hyr-cc-stakeholder
+					*ngIf="canShowNotifyCcStakeHolder"
+					[formGroup]="formGroup"
+					[itemDetails]="nextStage"
+					[isDropdownWithFullWidth]="true"
+					[showMainHint]="false"
+				></hyr-cc-stakeholder>
+			</div>
 		</div>
 		<ng-template #buttonsTemplate>
 			<hyr-button type="btn-secondary" label="others.no" (clicked)="closeModalFunction()"></hyr-button>

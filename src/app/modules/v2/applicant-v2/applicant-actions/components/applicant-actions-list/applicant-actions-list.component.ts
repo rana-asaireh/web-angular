@@ -43,6 +43,7 @@ import { InterviewService } from '../../../../../admin/talent-acquisition/servic
 import { getAlpha } from '@shared/utilities/url';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { LANGUAGE } from '@shared/constants/website-settings';
+import { InternalDataHubService } from '@modules/v2/internal-data-hub/services/internal-data-hub.service';
 
 @Component({
 	selector: 'hyr-applicant-actions-list',
@@ -60,6 +61,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 		private agencyService: AgencyService,
 		private router: Router,
 		private internalDatabaseService: InternalDatabaseService,
+		private internalDataHubService: InternalDataHubService,
 		private websiteSettingsService: WebsiteSettingsService,
 		private downloadProfileService: DownloadProfileService,
 		private talentAcquistionService: TalentAcquisitionService,
@@ -74,7 +76,6 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 	@Output() tagsAdded = new EventEmitter<any>();
 	@Output() removedFromFolder = new EventEmitter<any>();
 	@Output() actionPerformed = new EventEmitter<{ actionName: string } | undefined>();
-	@Output() movedToInternalDatabase = new EventEmitter<any>();
 	@Output() navigateToAnotherApplication = new EventEmitter();
 	@ViewChild('videoModal') videoModal: any;
 	@ViewChild('ratingModal') ratingModal: any;
@@ -97,10 +98,11 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 	actionsMethods = {
 		shortlist: () => this.moveToShortList(),
 		shareToHiringManager: () => this.shareToHiringManager(),
-		removeFromFolder: () => this.removeFromFolder(),
-		moveToInternalDatabase: () => this.moveToInternalDatabase(),
-		moveToBlacklist: () => this.moveToBlacklist(),
-		removeFromBlacklist: () => this.removeFromBlacklist(),
+		[APPLICANT_ACTIONS_KEYS.REMOVE_FROM_FOLDER]: () => this.removeFromFolder(),
+		[APPLICANT_ACTIONS_KEYS.MOVE_TO_INTERNAL_DATABASE]: () => this.moveToInternalDatabase(),
+		[APPLICANT_ACTIONS_KEYS.MOVE_TO_INTERNAL_DATA_HUB]: () => this.moveToInternalDataHub(),
+		[APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_BLACKLIST]: () => this.moveToBlacklist(),
+		[APPLICANT_ACTIONS_KEYS.REMOVE_CANDIDATE_FROM_BLACKLIST]: () => this.removeFromBlacklist(),
 	};
 	folderList: any = {};
 	candidateRating!: Rating[];
@@ -114,6 +116,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 		this.language = this.currentUserService.getCurrentLanguage();
 		this.generateIsAllowedCheck();
 	}
+
 	// to take the changes when some inputs change like in the profile mainly when add to blacklist or remove
 	ngOnChanges(changes: SimpleChanges): void {
 		if (!this.isFirstLoad) {
@@ -142,6 +145,10 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 					? 'supre_to_move_this_candidate_to_applied'
 					: 'invite_candidate_to_apply',
 				modal: settings.can_apply_candidate_to_job ? this.applyToJobModal : this.inviteCandidateToJobModal,
+				size:
+					settings.can_apply_candidate_to_job && settings.enable_salary_scale_on_shortlist_candidate
+						? 'lg'
+						: 'md',
 				isAllowed: this.isAllowedCheck[APPLICANT_ACTIONS_KEYS.APPLY_APPLICANT](),
 			});
 		}
@@ -153,7 +160,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 				action: () => {
 					this.navigateToAnotherApplication.emit(JOB_APPLICATION_NAVIGATION.PREVIOUS);
 				},
-				label: 'talent_acquisition.move_to_previous_application',
+				label: 'talent_acquisition.move_to_previous_application_v1',
 				isAllowed: this.isAllowedCheck[APPLICANT_ACTIONS_KEYS.MOVE_TO_PREVIOUS_APPLICATION](),
 			},
 			{
@@ -163,7 +170,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 				action: () => {
 					this.navigateToAnotherApplication.emit(JOB_APPLICATION_NAVIGATION.NEXT);
 				},
-				label: 'talent_acquisition.move_to_next_application',
+				label: 'talent_acquisition.move_to_next_application_v1',
 				isAllowed: this.isAllowedCheck[APPLICANT_ACTIONS_KEYS.MOVE_TO_NEXT_APPLICATION](),
 			},
 		);
@@ -187,6 +194,13 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 		// we should keep the blacklist actions at the first to access them directly from @method => updateBlacklistActions
 		this.actionsList = [
 			{
+				key: APPLICANT_ACTIONS_KEYS.VIEW_SORTING_CRITIRIAS,
+				icon: 'ri-percent-fill',
+				label: 'talent_acquisition.detailed_matching_criteria',
+				actionName: 'viewSortingCriterias',
+				isAllowed: this.isAllowedCheck[APPLICANT_ACTIONS_KEYS.VIEW_SORTING_CRITIRIAS](),
+			},
+			{
 				key: APPLICANT_ACTIONS_KEYS.TEAM_FEEDS,
 				icon: 'ri-team-fill',
 				label: 'talent_acquisition.team_feeds',
@@ -199,7 +213,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 				type: 'confirmation',
 				message: 'sure_to_move_this_candidate_to_blacklist_new',
 				label: 'talent_acquisition.move_to_blacklist_v1',
-				actionName: 'moveToBlacklist',
+				actionName: APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_BLACKLIST,
 				isAllowed: this.isAllowedCheck[APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_BLACKLIST](),
 			},
 			{
@@ -208,7 +222,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 				label: 'talent_acquisition.remove_from_blacklist_v1',
 				type: 'confirmation',
 				message: 'sure_to_remove_this_candidate_from_blacklist',
-				actionName: 'removeFromBlacklist',
+				actionName: APPLICANT_ACTIONS_KEYS.REMOVE_CANDIDATE_FROM_BLACKLIST,
 				isAllowed: this.isAllowedCheck[APPLICANT_ACTIONS_KEYS.REMOVE_CANDIDATE_FROM_BLACKLIST](),
 			},
 			{
@@ -325,7 +339,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 				type: 'confirmation',
 				label: 'talent_acquisition.remove_from_folder',
 				message: 'confirm_remove_from_folder',
-				actionName: 'removeFromFolder',
+				actionName: APPLICANT_ACTIONS_KEYS.REMOVE_FROM_FOLDER,
 				isAllowed: this.isAllowedCheck[APPLICANT_ACTIONS_KEYS.REMOVE_FROM_FOLDER](),
 			},
 			{
@@ -366,8 +380,39 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 				label: 'talent_acquisition.move_to_internal_database_key',
 				type: 'confirmation',
 				message: 'confirm_move_to_internal_database',
-				actionName: 'moveToInternalDatabase',
+				actionName: APPLICANT_ACTIONS_KEYS.MOVE_TO_INTERNAL_DATABASE,
 				isAllowed: this.isAllowedCheck[APPLICANT_ACTIONS_KEYS.MOVE_TO_INTERNAL_DATABASE](),
+			},
+			{
+				key: APPLICANT_ACTIONS_KEYS.VIEW_INTERNAL_DATA_HUB_FIELDS,
+				icon: 'ri-eye-fill',
+				label: 'talent_acquisition.view_internal_data_hub_fields',
+				type: 'custom',
+				action: () => {
+					this.router.navigate([`admin/internal-data-hub/view/${this.applicantData.jobseeker._id}`]);
+				},
+				isAllowed: this.isAllowedCheck[APPLICANT_ACTIONS_KEYS.VIEW_INTERNAL_DATA_HUB_FIELDS](),
+			},
+			{
+				key: APPLICANT_ACTIONS_KEYS.EDIT_INTERNAL_DATA_HUB_FIELDS,
+				icon: 'ri-pencil-fill',
+				label: 'talent_acquisition.edit_internal_data_hub_fields',
+				type: 'custom',
+				action: () => {
+					this.router.navigate([`admin/internal-data-hub/edit/${this.applicantData.jobseeker._id}`], {
+						queryParams: this.route.snapshot.queryParams,
+					});
+				},
+				isAllowed: this.isAllowedCheck[APPLICANT_ACTIONS_KEYS.EDIT_INTERNAL_DATA_HUB_FIELDS](),
+			},
+			{
+				key: APPLICANT_ACTIONS_KEYS.MOVE_TO_INTERNAL_DATA_HUB,
+				icon: 'ri-clockwise-2-line',
+				label: 'talent_acquisition.move_to_internal_data_hub_key',
+				type: 'confirmation',
+				message: 'confirm_move_to_internal_data_hub',
+				actionName: APPLICANT_ACTIONS_KEYS.MOVE_TO_INTERNAL_DATA_HUB,
+				isAllowed: this.isAllowedCheck[APPLICANT_ACTIONS_KEYS.MOVE_TO_INTERNAL_DATA_HUB](),
 			},
 			{
 				key: APPLICANT_ACTIONS_KEYS.SHOW_JOB_DETAILS,
@@ -446,6 +491,13 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 		const modalSize = action.size || 'md';
 		if (action.actionName === 'showTeamFeedsModal') {
 			this.talentAcquisitionService.openTeamFeedsModal(this.applicantData._id);
+
+			return;
+		}
+		if (action.actionName === 'viewSortingCriterias') {
+			this.talentAcquisitionService.openDetailedSortingCritiriaModal({
+				sortingCriterias: this.applicantData.scoring_criteria,
+			});
 
 			return;
 		}
@@ -779,7 +831,16 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 					classname: 'bg-success text-light',
 				},
 			);
-			this.movedToInternalDatabase.emit();
+			this.actionPerformed.emit();
+		});
+	}
+
+	moveToInternalDataHub(): void {
+		this.internalDataHubService.moveToInternalDataHub({ id: this.applicantData.jobseeker._id }).subscribe(() => {
+			this.toastService.showToastMessage({
+				message: 'talent_acquisition.moved_to_internal_data_hub_successfully',
+			});
+			this.actionPerformed.emit();
 		});
 	}
 
@@ -848,24 +909,14 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 		applicantDataId: string;
 		nextStageId: string;
 		notifyCandidate: boolean;
-		htmlProfile?: string;
+		htmlProfile: string;
 	}): void {
-		this.talentAcquisitionService
-			.moveToStage(
-				result.applicantDataId,
-				result.nextStageId,
-				result.notifyCandidate,
-				result.htmlProfile !== '' ? result.htmlProfile : '',
-			)
-			.subscribe(() => {
-				this.toastService.show(
-					this.translateService.instant('talent_acquisition.candidate_moved_successfully'),
-					{
-						classname: 'bg-success text-light',
-					},
-				);
-				this.actionPerformed.emit({ actionName: APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_NEXT_STAGE });
+		this.talentAcquisitionService.moveToStage(result).subscribe(() => {
+			this.toastService.show(this.translateService.instant('talent_acquisition.candidate_moved_successfully'), {
+				classname: 'bg-success text-light',
 			});
+			this.actionPerformed.emit({ actionName: APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_NEXT_STAGE });
+		});
 	}
 
 	generateIsAllowedCheck() {
@@ -941,6 +992,21 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 					applicationData: this.applicantData,
 					websiteSettings: this.websiteSettings,
 				}),
+			[APPLICANT_ACTIONS_KEYS.MOVE_TO_INTERNAL_DATA_HUB]: () =>
+				this.permissionsService.isAllowedAction(APPLICANT_ACTIONS_KEYS.MOVE_TO_INTERNAL_DATA_HUB, {
+					applicationData: this.applicantData,
+					websiteSettings: this.websiteSettings,
+				}),
+			[APPLICANT_ACTIONS_KEYS.VIEW_INTERNAL_DATA_HUB_FIELDS]: () =>
+				this.permissionsService.isAllowedAction(APPLICANT_ACTIONS_KEYS.VIEW_INTERNAL_DATA_HUB_FIELDS, {
+					applicationData: this.applicantData,
+					websiteSettings: this.websiteSettings,
+				}),
+			[APPLICANT_ACTIONS_KEYS.EDIT_INTERNAL_DATA_HUB_FIELDS]: () =>
+				this.permissionsService.isAllowedAction(APPLICANT_ACTIONS_KEYS.EDIT_INTERNAL_DATA_HUB_FIELDS, {
+					applicationData: this.applicantData,
+					websiteSettings: this.websiteSettings,
+				}),
 			[APPLICANT_ACTIONS_KEYS.SHOW_JOB_DETAILS]: () =>
 				this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_SHOW_JOB_DETAILS),
 			[APPLICANT_ACTIONS_KEYS.SHOW_EVALUATION_FORMS]: () =>
@@ -949,6 +1015,10 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 				this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_APPLY_APPLICANT),
 			[APPLICANT_ACTIONS_KEYS.MOVE_TO_PREVIOUS_APPLICATION]: () => true,
 			[APPLICANT_ACTIONS_KEYS.MOVE_TO_NEXT_APPLICATION]: () => true,
+			[APPLICANT_ACTIONS_KEYS.VIEW_SORTING_CRITIRIAS]: () =>
+				this.permissionsService.isAllowedAction(APPLICANT_ACTIONS_KEYS.VIEW_SORTING_CRITIRIAS, {
+					applicationData: this.applicantData,
+				}),
 		};
 	}
 

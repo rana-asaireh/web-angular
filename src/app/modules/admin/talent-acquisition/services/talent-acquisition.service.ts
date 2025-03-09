@@ -57,6 +57,12 @@ import { ApplyToJobModalComponent } from '@v2/applicant-v2/applicant-actions/com
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { CandidateData } from '@shared/models/agency.model';
+import { SortingCriteriaViewModalComponent } from '../../sorting-criteria/sorting-criteria-view-modal/sorting-criteria-view-modal.component';
+import { SortingCriteriaModel } from '@shared/models/sorting-criteria.model';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { generateDateObject } from '@shared/utilities/dates';
+import { JobPost } from '@shared/models/job-post-item.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -414,12 +420,16 @@ export class TalentAcquisitionService {
 		);
 	}
 
-	getJobPostById(id: string): Observable<any> {
-		return this.http.get(`${apiPaths.admin.jobPosting.getItem.replace('{job_post_id}', id)}`).pipe(
-			map((data: any) => {
-				return data;
-			}),
-		);
+	getJobPostById({ id, agencyId }: { id: string; agencyId?: string }): Observable<JobPost> {
+		return this.http
+			.get<JobPost>(`${apiPaths.admin.jobPosting.getItem.replace('{job_post_id}', id)}`, {
+				params: agencyId ? { agency: agencyId } : {},
+			})
+			.pipe(
+				map(data => {
+					return data;
+				}),
+			);
 	}
 
 	updateJobNominee(jobPostId: string, nominateId: string, params: UpdateNominatedCandidate): Observable<any> {
@@ -560,15 +570,31 @@ export class TalentAcquisitionService {
 			);
 	}
 
-	moveToStage(applicationId: string, stageId: string, notifyCandidate: boolean, htmlProfile = ''): Observable<any> {
-		const data: { stage: string; notifyCandidate: boolean; html_profile?: string } = {
-			stage: stageId,
+	moveToStage({
+		applicantDataId,
+		nextStageId,
+		notifyCandidate,
+		htmlProfile = '',
+		cc_stakeholders = false,
+		cc_stakeholders_emails,
+		cc_stakeholders_roles,
+	}: {
+		applicantDataId: string;
+		nextStageId: string;
+		notifyCandidate: boolean;
+		htmlProfile: string;
+		cc_stakeholders?: boolean;
+		cc_stakeholders_emails?: string[];
+		cc_stakeholders_roles?: string[];
+	}): Observable<{}> {
+		const data = {
+			stage: nextStageId,
 			notifyCandidate,
+			cc_stakeholders,
+			...(cc_stakeholders && { cc_stakeholders_emails, cc_stakeholders_roles }),
+			...(htmlProfile && { html_profile: htmlProfile }),
 		};
-		if (htmlProfile !== '') {
-			data.html_profile = htmlProfile;
-		}
-		return this.http.put(`${apiPaths.admin.talentAcquisition.moveToStage.replace('{id}', applicationId)}`, data);
+		return this.http.put(`${apiPaths.admin.talentAcquisition.moveToStage.replace('{id}', applicantDataId)}`, data);
 	}
 
 	backToStage(applicationId: string, stage: string): Observable<Applicant> {
@@ -877,6 +903,17 @@ export class TalentAcquisitionService {
 		modalReference.componentInstance.applicationId = applicationId;
 	}
 
+	openDetailedSortingCritiriaModal({
+		sortingCriterias,
+	}: {
+		sortingCriterias: SortingCriteriaModel[];
+	}): void | undefined {
+		const modalReference = this.modalService.open(SortingCriteriaViewModalComponent, {
+			size: 'lg',
+		});
+		modalReference.componentInstance.sortingCriterias = sortingCriterias;
+	}
+
 	getExportableFieldsList({ job_id }: { job_id: string }): Observable<ExportableFieldsType> {
 		return this.http.get<ExportableFieldsType>(
 			apiPaths.admin.talentAcquisition.getExportableFieldsList.replace('{jobPostId}', job_id),
@@ -961,6 +998,7 @@ export class TalentAcquisitionService {
 	}: BulkBodyModel): void {
 		const modalReference = this.modalService.open(
 			canApplyCandidatesToJob ? ApplyToJobModalComponent : InviteCandidateToJobModalComponent,
+			{ size: canApplyCandidatesToJob ? 'lg' : 'md' },
 		);
 		delete search_query?.page;
 		delete search_query?.limit;
@@ -1031,5 +1069,24 @@ export class TalentAcquisitionService {
 
 	formatSelectedApplicantsIds({ selectedApplicantsIds }: { selectedApplicantsIds: string[] }): string[] {
 		return selectedApplicantsIds?.map(id => id.replace('EX-', ''));
+	}
+
+	generateOfferExpirationDateInput({
+		isOfferExpirationDateRequired,
+	}: {
+		isOfferExpirationDateRequired: boolean;
+	}): DynamicInput {
+		return {
+			key: 'offer_expiration',
+			label: 'talent_acquisition.offer_expiration_date',
+			type: INPUT_BUILDER_TYPES.DATE,
+			validations: {
+				min: generateDateObject(new Date()),
+				exists: isOfferExpirationDateRequired,
+			},
+			config: {
+				removeControllerOnDestroy: true,
+			},
+		};
 	}
 }

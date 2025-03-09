@@ -6,11 +6,12 @@ import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { camelCase, upperCase } from '@shared/utilities/string';
-import { MetaService } from '../meta.service';
 import { Title } from '@angular/platform-browser';
 import { ThemeService } from 'src/app/modules/admin/settings/theme/theme.service';
 import { Theme } from '@shared/models/theme.model';
 import { LANGUAGE, META_TAGS_NAMES } from '@shared/constants/website-settings';
+import { MaintenanceBannerService } from '@modules/v2/alerts/services/maintenance-banner.service';
+import { MetaService } from '@shared/services/meta.service';
 
 @Injectable({
 	providedIn: 'root',
@@ -25,6 +26,7 @@ export class WebsiteSettingsService {
 		private titleService: Title,
 		private themeService: ThemeService,
 		private currentUserService: CurrentUserService,
+		private maintenanceBannerService: MaintenanceBannerService,
 	) {
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 	}
@@ -64,6 +66,9 @@ export class WebsiteSettingsService {
 				this.websiteSettings = data;
 				this.currentUserService.websiteSettings = data;
 				this.currentUserService.defaultLanguage = data.default_language;
+				this.maintenanceBannerService.updateMaintenanceDetailsFromWebsiteSettings({
+					message: this.websiteSettings?.maintenance_details?.message,
+				});
 				return data;
 			}),
 		);
@@ -88,7 +93,7 @@ export class WebsiteSettingsService {
 			{ name: META_TAGS_NAMES.TITLE, content: websiteSettings.main_site_title || websiteSettings.company_name },
 			{ name: META_TAGS_NAMES.DESCRIPTION, content: websiteSettings.site_description },
 			{ name: META_TAGS_NAMES.TYPE, content: 'domain' },
-			{ name: META_TAGS_NAMES.URL, content: window.location.origin },
+			{ name: META_TAGS_NAMES.URL, content: window.location.href },
 			{ name: META_TAGS_NAMES.KEYWORDS, content: websiteSettings.site_keywords?.toString() },
 			{
 				name: META_TAGS_NAMES.IMAGE,

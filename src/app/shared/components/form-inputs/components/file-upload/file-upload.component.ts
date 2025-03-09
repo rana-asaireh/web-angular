@@ -110,6 +110,7 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit, On
 		};
 		this.adapter.persist = this.input?.config?.persist || false;
 		this.adapter.publicActionId = this.input?.config?.publicActionId || '';
+		this.adapter.isUploadedFilePublic = this.input?.config?.isUploadedFilePublic || false;
 		this.translateService
 			.stream(['others.crop', 'others.cancel'])
 			.subscribe((text: { ['others.crop']: string; ['others.cancel']: string }) => {
@@ -221,6 +222,7 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit, On
 	uploadFail(): void {
 		this.uploadFailed.emit();
 		this.input?.config?.uploadFailed?.();
+		this.removeFiles();
 	}
 
 	validationFailed(validationError: ValidationError): void {

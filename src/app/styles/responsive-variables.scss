@@ -1,0 +1,34 @@
+// the $spacers map used in bootstrap calculations, so should not change its name
+:root {
+	--font-size: 15;
+	--nav-height: 70px;
+	--spacer-1: 0.125rem;
+	--spacer-2: 0.25rem;
+	--spacer-3: 0.5rem;
+	--spacer-4: 1rem;
+	--spacer-5: 1.5rem;
+
+	@media (min-width: $sm) {
+		--font-size: 16;
+		--nav-height: 77px;
+		--spacer-1: 0.25rem;
+		--spacer-2: 0.5rem;
+		--spacer-3: 1rem;
+		--spacer-4: 1.5rem;
+		--spacer-5: 3rem;
+	}
+}
+
+$spacer: 1rem !default;
+$spacers: () !default;
+$spacers: map-merge(
+	(
+		0: 0,
+		1: var(--spacer-1),
+		2: var(--spacer-2),
+		3: var(--spacer-3),
+		4: var(--spacer-4),
+		5: var(--spacer-5),
+	),
+	$spacers
+);

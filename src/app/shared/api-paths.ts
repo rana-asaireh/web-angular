@@ -40,6 +40,7 @@ export const apiPaths = {
 		facebook: environment.apiPath + '/auth/facebook',
 		facebookStatus: environment.apiPath + '/auth/facebook-status',
 		ssoLogin: environment.apiPath + '/auth/sso-login',
+		ssoCheck: environment.apiPath + '/auth/sso-check',
 		checkMultiFactorAuthentication: environment.apiPath + '/auth/mfa/',
 		disableMultiFactorAuthentication: environment.apiPath + '/auth/mfa/disable',
 		enableMultiFactorAuthentication: environment.apiPath + '/auth/mfa/enable',
@@ -47,6 +48,7 @@ export const apiPaths = {
 			environment.apiPath + '/users/{id}/reset-multi-factor-authentication?token={token}',
 		sendZoomCodeAuth: environment.apiPath + '/integrations/zoom/generate-access-token',
 		sendWebexCodeAuth: environment.apiPath + '/integrations/webex/generate-access-token',
+		sendGoogleMeetAuthCode: environment.apiPath + '/integrations/google/generate-access-token',
 		verifyMultiFactorAuthenticationThroughEmailCode: environment.apiPath + '/auth/verify-mfa-email-code',
 		resendMultiFactorAuthenticationEmailCode: environment.apiPath + '/auth/resend-mfa-email-code?user_id={user_id}',
 		me: environment.apiPath + '/me',
@@ -115,6 +117,7 @@ export const apiPaths = {
 		role: `${environment.apiPath}/roles/{id}`,
 		permissions: `${environment.apiPath}/permissions/`,
 		dropdownValues: {
+			customDropdown: `${environment.apiPath}/drop-downs/custom-dropdowns`,
 			dropdownListContainsJobs: environment.apiPath + '/job-post/{list}?limit={limit}',
 			company: {
 				get: environment.apiPath + '/company/{id}?type={type}',
@@ -729,6 +732,18 @@ export const apiPaths = {
 			update: `${environment.apiPath}/job-seeker/{id}/internal-database`,
 			moveToInternalDatabase: `${environment.apiPath}/job-seeker/{id}/convert-to-internal-database`,
 		},
+		internalDataHub: {
+			getInternalDataHubFields: `${environment.apiPath}/job-seeker/{id}/internal-data-hub`,
+			updateInternalDataHubFields: `${environment.apiPath}/job-seeker/{id}/internal-data-hub`,
+			moveToInternalDataHub: `${environment.apiPath}/job-seeker/{id}/convert-to-internal-hub`,
+		},
+		hiringProgram: {
+			getAll: `${environment.apiPath}/hiring-programs`,
+			getById: `${environment.apiPath}/hiring-programs/{id}`,
+			create: `${environment.apiPath}/hiring-programs`,
+			update: `${environment.apiPath}/hiring-programs/{id}`,
+			delete: `${environment.apiPath}/hiring-programs/{id}`,
+		},
 		dynamicDocuments: {
 			getAll: `${environment.apiPath}/dynamic-documents`,
 			getById: `${environment.apiPath}/dynamic-documents/{id}`,
@@ -771,6 +786,7 @@ export const apiPaths = {
 	jobSeeker: {
 		updateJobSeekerJoiningDate: `${environment.apiPath}/job-offer/{id}/update-joining-date`,
 		getRegistrationFormsList: `${environment.apiPath}/job-seeker-registration-form`,
+		getInternalDataHubForm: `${environment.apiPath}/job-seeker-registration-form/internal-data-hub-form`,
 		getRegistrationFormMainData: `${environment.apiPath}/job-seeker-registration-form/{id}`,
 		activateRegistrationForm: `${environment.apiPath}/job-seeker/active-registration-form`,
 		getCompleteSignupSchema: environment.apiPath + '/job-seeker-registration-form/main',

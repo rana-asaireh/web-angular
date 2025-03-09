@@ -1,5 +1,6 @@
 {
     "others": {
+        "hide" : "إخفاء",
         "on_behalf":"نيابة عن",
         "acting_on_behalf_of":"التصرف نيابةً عن",
         "confirm_leave_page":"تأكيد مغادرة الصفحة",
@@ -163,6 +164,7 @@
         "accepted": "تم القبول",
         "waiting": "في الانتظار",
         "pending": "في الانتظار",
+        "expired": "منتهي",
         "question_mark":"؟",
         "candidate_search_no_found_message":"لم نستطع العثور عن الذي تبحث عنه",
         "change_key":"تغيير",
@@ -221,6 +223,7 @@
         ",": "،",
         "view": "عرض",
         "start_date":"تاريخ البداية",
-        "end_date":"تاريخ النهاية"
+        "end_date":"تاريخ النهاية",
+        "view_attachment": "عرض المرفق"
     }
 }

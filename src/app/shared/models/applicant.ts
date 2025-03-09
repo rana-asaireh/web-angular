@@ -22,6 +22,7 @@ import { Translation } from '@shared/models/translations.model';
 import { ApproversData } from '@shared/models/hiring-offer.model';
 import { InviewsInvitation } from './inviews.model';
 import { Rating } from './ratings.model';
+import { SortingCriteriaModel } from './sorting-criteria.model';
 
 export interface JobSeeker {
 	updated_at: Date;
@@ -98,6 +99,8 @@ export interface JobSeeker {
 	registration_form: RegistrationForm;
 	internal_database_fields?: InternalDatabaseFields;
 	from_internal_database?: boolean;
+	internal_data_hub_fields?: any;
+	from_internal_data_hub?: boolean;
 	created_at?: Date;
 	preferred_currency?: Currency;
 	home_address?: string;
@@ -106,6 +109,7 @@ export interface JobSeeker {
 	uploaded_by: UploadedBy;
 	blacklisted: boolean;
 	account_deleted: boolean;
+	joining_date: Date;
 }
 
 export interface AgencyCandidate extends JobSeeker {
@@ -215,6 +219,7 @@ export interface Applicant {
 	job_seeker_cv?: any;
 	current_stage: CurrentStage;
 	scoring_criteria_percentage: number;
+	scoring_criteria: SortingCriteriaModel[];
 	process_logs: Stage2[];
 	stages?: Stage2[];
 	shared: any[];
@@ -309,7 +314,7 @@ export interface SelectionAction {
 }
 
 export interface InterviewSlots extends PaginatedResponse {
-	docs: InterviewSlot[] | InterviewSlotGET[];
+	docs: InterviewGETModel[];
 }
 export interface InterviewSlot {
 	_id: string;
@@ -343,6 +348,7 @@ export interface ApplicantDocument {
 	created_by: User;
 	roles: string;
 	translations: Translation;
+	updated_at: Date;
 }
 
 export interface InterviewerInfo {

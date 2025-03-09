@@ -31,3 +31,23 @@ export interface ChecklistResponse {
 	hospital?: string;
 	fixed_document?: string;
 }
+
+export interface InchargeFormModel {
+	uploadFromOfficer: boolean;
+	uploadFromCandidate: boolean;
+	uploadFromAgency: boolean;
+	uploadFromHiringManager: boolean;
+	uploadFromRecruiter: boolean;
+}
+
+export interface ChecklistApprovalPayloadModel {
+	stage_id: string;
+	category_id: string;
+	checklist_id: string;
+	status: number;
+	cc_stakeholders: boolean;
+	cc_stakeholders_dropdown: string[];
+	cc_stakeholders_emails: any[];
+	cc_stakeholders_roles: string[];
+	reason: string;
+}

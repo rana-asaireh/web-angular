@@ -31,6 +31,7 @@ export interface RegistrationForm {
 	dynamic_registration_form?: boolean;
 	steps: RegistrationFormStep[];
 	career_fair?: boolean;
+	is_internal_data_hub?: boolean;
 	// TODO:: to update TranslationDropdownValue to general name
 	translations: Translation;
 	created_at?: Date;
@@ -44,3 +45,5 @@ export interface Schema extends RegistrationFormSection {
 	apiCallKey: string;
 	editModalButtonType: 'section' | 'perCard';
 }
+
+export type RegistrationFormExtendedFields = { [key: string]: DynamicInput[] };

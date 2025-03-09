@@ -24,6 +24,7 @@ export class CareerFairEventsFormComponent implements OnInit {
 	formGroup: FormGroup = new FormGroup({});
 	id?: string;
 	isUploading = false;
+	isSubmittingForm = false;
 	imageInput: DynamicInput = {
 		key: 'image',
 		label: 'career_fair_events.event_image',
@@ -51,6 +52,7 @@ export class CareerFairEventsFormComponent implements OnInit {
 		label: 'career_fair_events.country',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 		dropdown_values_key: DROPDOWN_VALUES.COUNTRIES,
+		dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
 		validations: {
 			exists: true,
 		},
@@ -63,6 +65,7 @@ export class CareerFairEventsFormComponent implements OnInit {
 		label: 'career_fair_events.city',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 		dropdown_values_key: DROPDOWN_VALUES.CITIES,
+		dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
 		validations: {
 			exists: true,
 		},
@@ -212,27 +215,38 @@ export class CareerFairEventsFormComponent implements OnInit {
 	saveEvent(): void {
 		this.formGroup.markAllAsTouched();
 		if (this.formGroup.valid) {
+			this.isSubmittingForm = true;
 			const formValue = this.careerEventsService.formatFormValueToModel(this.formGroup.value);
 			if (this.id) {
-				this.careerEventsService.updateEvent(this.id, formValue).subscribe(() => {
-					this.toastService.show(
-						this.translateService.instant('career_fair_events.event_updated_successfully'),
-						{
-							classname: 'bg-success text-light',
-						},
-					);
-					this.location.back();
-				});
+				this.careerEventsService.updateEvent(this.id, formValue).subscribe(
+					() => {
+						this.toastService.show(
+							this.translateService.instant('career_fair_events.event_updated_successfully'),
+							{
+								classname: 'bg-success text-light',
+							},
+						);
+						this.location.back();
+					},
+					() => {
+						this.isSubmittingForm = false;
+					},
+				);
 			} else {
-				this.careerEventsService.createEvent(formValue).subscribe(() => {
-					this.toastService.show(
-						this.translateService.instant('career_fair_events.new_event_created_successfully'),
-						{
-							classname: 'bg-success text-light',
-						},
-					);
-					this.location.back();
-				});
+				this.careerEventsService.createEvent(formValue).subscribe(
+					() => {
+						this.toastService.show(
+							this.translateService.instant('career_fair_events.new_event_created_successfully'),
+							{
+								classname: 'bg-success text-light',
+							},
+						);
+						this.location.back();
+					},
+					() => {
+						this.isSubmittingForm = false;
+					},
+				);
 			}
 		}
 	}

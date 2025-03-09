@@ -9,6 +9,8 @@ import { InternalBenchmarkItem } from '@shared/models/internal-database.model';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { Filters } from '@shared/models/filterAccordionSection.model';
 import { LANGUAGE } from '@shared/constants/website-settings';
+import { ADMIN_ROLES } from '@shared/constants/roles';
+import { JobPosts, JobsListParams } from '@shared/models/job-post.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -71,13 +73,25 @@ export class CandidateSearchService {
 	 * get all jobs [published & not expired]
 	 * @return Observable
 	 */
-	getJobsList(currentJobPost: string, title: string, userId?: string): Observable<any> {
+	getJobsList({
+		term = '',
+		jobPostId = '',
+		userId = '',
+		salaryScaleUnits = [],
+	}: JobsListParams): Observable<JobPosts> {
+		const params = {
+			published: true,
+			expired: false,
+			title: term,
+			current_job_post: jobPostId,
+			exlcude_jobs_for_jobseeker: userId,
+			salary_scale_units: salaryScaleUnits,
+		};
+
 		return this.http
-			.get(
-				`${apiPaths.jobSeeker.jobPost}?published=${true}&expired=${false}&title=${
-					title || ''
-				}&current_job_post=${currentJobPost || ''}&exlcude_jobs_for_jobseeker=${userId || ''}`,
-			)
+			.get(apiPaths.jobSeeker.jobPost, {
+				params,
+			})
 			.pipe(
 				map((data: any) => {
 					return data;
@@ -104,5 +118,9 @@ export class CandidateSearchService {
 	}
 	exportExcelCandidateSearch(params: HttpParams): Observable<any> {
 		return this.http.get<any>(apiPaths.candidate_search.exportCandidatesDetails, { params });
+	}
+
+	hasCandidateSearchExportToExcelPermission(): boolean {
+		return this.currentUserService.hasPermission(ADMIN_ROLES.CANDIDATE_SEARCH_EXPORT_TO_EXCEL);
 	}
 }

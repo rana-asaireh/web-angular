@@ -5,6 +5,8 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { JobSeekerSettingsService } from '../../job-seeker/settings/job-seeker-settings.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { SocketService } from '@shared/services/socket/socket.service';
+import { AuthService } from '../../auth/auth.service';
+import { NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
 	selector: 'hyr-jobseeker-privacy-settings',
@@ -13,7 +15,6 @@ import { SocketService } from '@shared/services/socket/socket.service';
 })
 export class JobseekerPrivacySettingsComponent implements OnInit {
 	formGroup: FormGroup = new FormGroup({});
-	isLoading = false;
 	withdrawConsentSwitch: DynamicInput = {
 		key: 'consent_withdrawal',
 		label: 'job_seeker.withdraw_my_consent',
@@ -25,6 +26,7 @@ export class JobseekerPrivacySettingsComponent implements OnInit {
 		private jobseekerSettingsService: JobSeekerSettingsService,
 		private currentUserService: CurrentUserService,
 		private socketService: SocketService,
+		private authService: AuthService,
 	) {}
 
 	ngOnInit(): void {
@@ -41,29 +43,31 @@ export class JobseekerPrivacySettingsComponent implements OnInit {
 				header: 'job_seeker.withdraw_consent',
 				body: 'job_seeker.are_you_sure_you_want_to_withdraw',
 			});
-			modalReference.result
-				.then(() => {
-					formControl.disable();
-					this.hitWithdrawConsentApi({ undo: false }, formControl);
-				})
-				.catch(() => {
-					formControl.enable();
-					formControl.patchValue(undefined);
+			modalReference.componentInstance.formSubmitted.subscribe(({ password }: { password: string }) => {
+				modalReference.componentInstance.isLoading = true;
+				this.authService.doEncryption({ valueToBeEncrypted: password }).subscribe(encryptedPassword => {
+					this.hitWithdrawConsentApi({ body: { undo: false, password: encryptedPassword }, modalReference });
 				});
-		} else {
-			this.hitWithdrawConsentApi({ undo: true }, formControl);
+			});
+			modalReference.componentInstance.closeModalClicked.subscribe(() => {
+				formControl.patchValue(undefined);
+			});
 		}
 	}
 
-	hitWithdrawConsentApi(body: { undo: boolean }, formControl: FormControl): void {
+	hitWithdrawConsentApi({
+		body,
+		modalReference,
+	}: {
+		body: { undo: boolean; password: string };
+		modalReference: NgbModalRef;
+	}): void {
 		this.jobseekerSettingsService.withdrawConsent(body).subscribe(
 			() => {
-				formControl.enable();
 				this.logoutJobseeker();
 			},
 			() => {
-				formControl.patchValue(!body.undo ? undefined : true);
-				formControl.enable();
+				modalReference.componentInstance.isLoading = false;
 			},
 		);
 	}
@@ -74,20 +78,19 @@ export class JobseekerPrivacySettingsComponent implements OnInit {
 			body: 'job_seeker.are_you_sure_you_want_to_delete_account',
 			hint: 'job_seeker.if_you_delete_the_data',
 		});
-		modalReference.result
-			.then(() => {
-				this.isLoading = true;
-				this.jobseekerSettingsService.deleteAccount().subscribe(
+		modalReference.componentInstance.formSubmitted.subscribe(({ password }: { password: string }) => {
+			modalReference.componentInstance.isLoading = true;
+			this.authService.doEncryption({ valueToBeEncrypted: password }).subscribe(encryptedPassword => {
+				this.jobseekerSettingsService.deleteAccount({ password: encryptedPassword }).subscribe(
 					() => {
 						this.logoutJobseeker();
-						this.isLoading = false;
 					},
 					() => {
-						this.isLoading = false;
+						modalReference.componentInstance.isLoading = false;
 					},
 				);
-			})
-			.catch(() => {});
+			});
+		});
 	}
 
 	logoutJobseeker(): void {

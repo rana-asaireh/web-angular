@@ -16,32 +16,45 @@
 						| translate: { stageName: stageName }
 				}}
 			</p>
-			<form [formGroup]="formGroup" *ngIf="canUpdateApprovers && !approversUpdated">
+			<form [formGroup]="formGroup">
 				<div class="row flex-column no-gutters">
-					<div class="border-bottom px-4 pb-4 my-3">
-						<hyr-form-input
-							[input]="approversLevelsCounter"
-							(decrement)="removeLastLevel()"
-							(increment)="addLevel()"
-							[form]="formGroup"
-						></hyr-form-input>
-					</div>
+					<ng-container *ngIf="canUpdateApprovers && !approversUpdated">
+						<div class="border-bottom px-4 pb-4 my-3">
+							<hyr-form-input
+								[input]="approversLevelsCounter"
+								(decrement)="removeLastLevel()"
+								(increment)="addLevel()"
+								[form]="formGroup"
+							></hyr-form-input>
+						</div>
 
-					<div class="d-flex flex-column row-gap-2 px-4">
-						<div *ngFor="let level of levels?.controls; let index = index">
-							<div>
-								<label class="px-0 text-capitalize">
-									{{ 'settings.offer_settings.approver' | translate }} {{ index + 1 }}
-								</label>
-								<hyr-dynamic-input-painter
-									[formGroup]="levelGroup(index)"
-									[inputData]="approversSchemas[index]"
-									(dropDownSearch)="loadUsers($event, index)"
-									(dropDownChanged)="setApprover($event, index)"
-									[keyReference]="keyReference"
-								></hyr-dynamic-input-painter>
+						<div class="d-flex flex-column row-gap-2 px-4">
+							<div *ngFor="let level of levels?.controls; let index = index">
+								<div>
+									<label class="px-0 text-capitalize">
+										{{ 'settings.offer_settings.approver' | translate }} {{ index + 1 }}
+									</label>
+									<hyr-dynamic-input-painter
+										[formGroup]="levelGroup(index)"
+										[inputData]="approversSchemas[index]"
+										(dropDownSearch)="loadUsers($event, index)"
+										(dropDownChanged)="setApprover($event, index)"
+										[keyReference]="keyReference"
+									></hyr-dynamic-input-painter>
+								</div>
 							</div>
 						</div>
+					</ng-container>
+					<div
+						class="d-flex flex-column row-gap-2 px-4"
+						[ngClass]="{ 'my-3 border-top pt-3': hasExpirationDateStyles }"
+						*ngIf="shouldDisplayOfferExpirationDate"
+					>
+						<hyr-dynamic-input-painter
+							[formGroup]="formGroup"
+							[inputData]="offerExpirationDateInput"
+							(dateChanged)="onDateChange({ dateValue: $event.event.date })"
+						></hyr-dynamic-input-painter>
 					</div>
 				</div>
 			</form>

@@ -61,7 +61,8 @@
 	<hyr-button
 		[label]="id ? 'career_fair_events.update' : 'career_fair_events.create'"
 		(clicked)="saveEvent()"
+		[loading]="isSubmittingForm"
 		blockOn="sm"
-		[disabled]="isUploading"
+		[disabled]="isUploading || isSubmittingForm"
 	></hyr-button>
 </div>

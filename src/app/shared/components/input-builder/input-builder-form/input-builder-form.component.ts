@@ -10,7 +10,7 @@ import {
 	SimpleChanges,
 } from '@angular/core';
 import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
-import { InputBase } from '@shared/components/form-inputs/input-base';
+import { InputBase, Option } from '@shared/components/form-inputs/input-base';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
@@ -32,6 +32,9 @@ import { ModalComponent } from '@shared/components/modal/modal.component';
 import { DictionaryLanguagesService } from 'src/app/modules/technical-settings/system-languages/dictionary-languages.service';
 import { SystemLanguage } from '@shared/models/system-languages.model';
 import { LANGUAGE } from '@shared/constants/website-settings';
+import { InputBuilderService } from '@shared/components/input-builder/input-builder.service';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Component({
 	selector: 'hyr-input-builder-form',
@@ -64,6 +67,8 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 	@Input() showIsSensitiveDataCheckbox = false;
 	@Input() showConfirmationMessageForSensitiveDataCheckbox = true;
 	@Input() showTranslatedLabels = false;
+	@Input() showVisibilityConfiguration = false;
+	availableInputTypesOption: Option[] = [];
 	isSensitiveCheckboxShown = false;
 	selectedDropDownValue: DROPDOWN_VALUES | string | undefined;
 	selectedInputTypeValue: string | undefined;
@@ -72,6 +77,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 	document = document;
 	defaultLanguage = '';
 	LANGUAGE = LANGUAGE;
+	websiteSettings?: WebsiteSettings;
 
 	inputTypes: InputBase<string> = new Dropdown({
 		key: 'inputTypes',
@@ -96,24 +102,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		},
 	});
 
-	dropdownValues: InputBase<string> = new Dropdown({
-		key: 'dropdownValues',
-		label: 'settings.form_builder.dropdown_values',
-		placeholder: 'others.select',
-		options: Object.values(DROPDOWN_VALUES_INPUTS).map((value: string, index: number) => {
-			return {
-				id: index,
-				key: value,
-				value: this.translateService.instant(`settings.dropdown_values.${convertCamelToSnake(value)}`),
-			};
-		}),
-		validation: {
-			required: true,
-		},
-		config: {
-			isSearchable: true,
-		},
-	});
+	dropdownValues?: InputBase<string>;
 	acceptedUploadTypes: InputBase<string> = new Dropdown({
 		key: 'accepted_upload_types',
 		label: 'settings.form_builder.accepted_types',
@@ -307,6 +296,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 		config: {
 			labelClasses: 'font-weight-bold mx-1',
+			removeControllerOnDestroy: true,
 		},
 		validations: {
 			isFloat: true,
@@ -348,6 +338,18 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			switchSize: 'sm',
 		},
 	};
+	isVisibleToInternalDatabaseView: DynamicInput = {
+		key: 'visible_to_internal_data_hub_view',
+		label: 'settings.form_builder.visible_to_internal_data_hub_view',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -356,16 +358,39 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		private modalService: NgbModal,
 		private fb: FormBuilder,
 		private dictionaryLanguagesService: DictionaryLanguagesService,
+		private inputBuilderService: InputBuilderService,
+		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 
 	ngOnInit(): void {
+		this.getWebsiteSettings();
 		this.initializeForm();
+		this.generateDropdownValuesInput();
 		this.min.validation = { max: this.max.value };
 		this.max.validation = {
 			min: this.min.value,
 		};
 		if (this.showTranslatedLabels) {
 			this.getDictionaryDefaultLanguage();
+		}
+	}
+
+	getWebsiteSettings() {
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+	}
+
+	generateDropdownValuesInput() {
+		const value = this.inputData?.dropdown_values_key;
+		if (this.websiteSettings?.is_custom_dropdown_enabled) {
+			this.inputBuilderService.getCustomDropdownValueOptions().subscribe(customOptions => {
+				this.dropdownValues = this.generateDropdownValueInput({
+					extraOptions: customOptions,
+					value,
+					formGroup: this.formGroup,
+				});
+			});
+		} else {
+			this.dropdownValues = this.generateDropdownValueInput({ value, formGroup: this.formGroup });
 		}
 	}
 
@@ -408,16 +433,29 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 
 	ngOnChanges(simpleChanges: SimpleChanges): void {
 		if (simpleChanges?.additionalInputOptions?.currentValue) {
-			this.additionalInputOptions.forEach((additionalOption, index) => {
-				if (!this.inputTypes.options?.find(option => option.key === additionalOption.key)) {
-					this.inputTypes.options?.push({
-						id: this.inputTypes.options.length + index,
-						key: additionalOption.key,
-						value: additionalOption.value,
-					});
-				}
-			});
+			this.fillAdditionalInputTypes();
 		}
+	}
+
+	fillAdditionalInputTypes(): void {
+		this.inputTypes.options = [...this.availableInputTypesOption];
+		this.additionalInputOptions.forEach((additionalOption, index) => {
+			this.inputTypes.options?.push({
+				id: this.inputTypes.options.length + index,
+				key: additionalOption.key,
+				value: additionalOption.value,
+			});
+		});
+	}
+
+	getAvailableInputTypesAsOptions(): Option[] {
+		return this.availableInputTypes.map((inputType: string, index: number) => {
+			return {
+				id: index,
+				key: inputType,
+				value: inputType,
+			};
+		});
 	}
 
 	initializeForm(): void {
@@ -436,22 +474,8 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		});
 
 		// show sub/all input types options
-		this.inputTypes.options = this.availableInputTypes.map((inputType: string, index: number) => {
-			return {
-				id: index,
-				key: inputType,
-				value: inputType,
-			};
-		});
-		if (this.additionalInputOptions.length) {
-			this.additionalInputOptions.forEach((additionalOption, index) => {
-				this.inputTypes.options?.push({
-					id: index + 6,
-					key: additionalOption.key,
-					value: additionalOption.value,
-				});
-			});
-		}
+		this.availableInputTypesOption = this.getAvailableInputTypesAsOptions();
+		this.fillAdditionalInputTypes();
 
 		// in update case init the values
 		if (this.inputData) {
@@ -464,7 +488,6 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			this.max.value = this.inputData.validations?.max || TEXT_INPUT_DEFAULT_MIN_MAX.max;
 			this.minDate.value = !!this.inputData.validations?.min;
 			this.maxDate.value = !!this.inputData.validations?.max;
-
 			this.inputTypes.value = this.inputData.type || this.availableInputTypes[0];
 			this.inputPlaceHolder.value = this.inputData.placeholder;
 			if (!this.showTranslatedLabels) {
@@ -475,12 +498,12 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			this.isSearchable.value = this.inputData?.searchable;
 			this.vertical.value = this.inputData.config?.vertical;
 			this.multiple.value = this.inputData.multiple;
-			this.dropdownValues.value = this.inputData.dropdown_values_key;
 			this.isSensitiveDataCheckbox.value = this.inputData.is_sensitive_data;
 			this.selectedDropDownValue = this.inputData.dropdown_values_key;
 			this.canAcceptCustomValues.value = this.inputData?.config?.can_accept_custom_values;
 			this.minAge.answer = [this.inputData.validations?.minAge?.toString() || ''];
 			this.isBirthDate.value = this.inputData?.config?.is_birth_date;
+			this.isVisibleToInternalDatabaseView.value = this.inputData?.visible_to_internal_data_hub_view;
 			this.pattern.answer = [this.inputData.validations?.pattern ? this.inputData.validations?.pattern + '' : ''];
 			this.prefix.answer = [this.inputData.config?.prefix || ''];
 			this.enableNumberOfCharactersLength.value = !!this.inputData.validations?.number_of_characters;
@@ -491,7 +514,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		}
 
 		this.formGroup.addControl('inputTypes', this.inputsGenerator.generateFormControl(this.inputTypes));
-		if (!this.showTranslatedLabels) {
+		if (!this.showTranslatedLabels && this.showLabel) {
 			this.formGroup.addControl('inputLabel', this.inputsGenerator.generateFormControl(this.inputLabel));
 		}
 		this.formGroup.addControl('inputPlaceHolder', this.inputsGenerator.generateFormControl(this.inputPlaceHolder));
@@ -533,10 +556,6 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 				);
 			}
 		});
-
-		if (this.inputTypes.value === INPUT_BUILDER_TYPES.DROPDOWN_VALUES) {
-			this.formGroup.addControl('dropdownValues', this.inputsGenerator.generateFormControl(this.dropdownValues));
-		}
 
 		if (this.isSearchable.value) {
 			this.initShowFilterAsInput(this.inputData);
@@ -728,7 +747,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		if (this.resetOnChangeInputType) {
 			this.formGroup.reset({ inputTypes: this.selectedInputTypeValue });
 		}
-		if ($event.id === INPUT_BUILDER_TYPES.DROPDOWN_VALUES) {
+		if ($event.id === INPUT_BUILDER_TYPES.DROPDOWN_VALUES && this.dropdownValues) {
 			this.formGroup.addControl('dropdownValues', this.inputsGenerator.generateFormControl(this.dropdownValues));
 		} else if (this.formGroup.contains('dropdownValues')) {
 			this.formGroup.removeControl('dropdownValues');
@@ -902,5 +921,45 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 	ngOnDestroy(): void {
 		// on destroy remove controls
 		this.removeAllControls();
+	}
+
+	generateDropdownValueInput({
+		extraOptions,
+		value,
+		formGroup,
+	}: {
+		extraOptions?: string[];
+		value?: string;
+		formGroup: FormGroup;
+	}): Dropdown<string> {
+		const options = this.generateDropdownValueInputOptions({ extraOptions });
+		const dropdownValueSchema = new Dropdown({
+			key: 'dropdownValues',
+			label: 'settings.form_builder.dropdown_values',
+			placeholder: 'others.select',
+			options,
+			validation: {
+				required: true,
+			},
+			config: {
+				isSearchable: true,
+			},
+			value,
+		});
+		if (this.inputTypes?.value === INPUT_BUILDER_TYPES.DROPDOWN_VALUES) {
+			formGroup.addControl('dropdownValues', this.inputsGenerator.generateFormControl(dropdownValueSchema));
+		}
+		return dropdownValueSchema;
+	}
+
+	generateDropdownValueInputOptions({ extraOptions }: { extraOptions?: string[] }) {
+		const defaultDropdownOptions: string[] = Object.values(DROPDOWN_VALUES_INPUTS);
+		return [...defaultDropdownOptions, ...(extraOptions || [])].map((option: string, index: number) => {
+			return {
+				id: index,
+				key: option,
+				value: this.translateService.instant(`settings.dropdown_values.${convertCamelToSnake(option)}`),
+			};
+		});
 	}
 }

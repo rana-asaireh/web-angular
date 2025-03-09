@@ -1,4 +1,8 @@
-import { RegistrationForm, RegistrationFormStep } from '@shared/models/registration-form.model';
+import {
+	RegistrationFormExtendedFields,
+	RegistrationForm,
+	RegistrationFormStep,
+} from '@shared/models/registration-form.model';
 import { yearMonthDay } from '@shared/utilities/dates';
 import { apiPaths } from '@shared/api-paths';
 import { HttpClient } from '@angular/common/http';
@@ -7,7 +11,7 @@ import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { Profile } from '@shared/models/profile.model';
 import { ActivatedRoute, Router } from '@angular/router';
-import { downloadFile, isVideo, viewFile } from '@shared/utilities/download-file';
+import { downloadFile, isImage, isVideo, viewFile } from '@shared/utilities/download-file';
 import { FilesService } from '@shared/services/files.service';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
@@ -24,6 +28,7 @@ import { CompositeSchemaUtilType } from '@shared/models/profile-schema-builder.m
 import { USER_TYPES } from '@shared/constants/users';
 import { SchemaUtilsType } from '@shared/models/profile-schema-builder.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { COMPOSITE } from '@shared/constants/general';
 
 @Injectable({
 	providedIn: 'root',
@@ -279,7 +284,7 @@ export class ProfileService {
 
 	downloadORViewFile(fileKey: string, route: ActivatedRoute, router: Router): void {
 		const fileUrl = apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileKey));
-		if (!isVideo(fileKey)) {
+		if (!isVideo(fileKey) && !isImage({ fileKey })) {
 			viewFile(fileKey, route, router);
 		} else {
 			downloadFile(fileUrl);
@@ -295,5 +300,26 @@ export class ProfileService {
 				};
 			}),
 		);
+	}
+
+	getRegistrationExtendedFields({
+		registrationFormSteps,
+	}: {
+		registrationFormSteps: RegistrationFormStep[];
+	}): RegistrationFormExtendedFields {
+		const extendedFields: RegistrationFormExtendedFields = {};
+
+		registrationFormSteps?.forEach(({ sections }) => {
+			sections.map(({ fields }) => {
+				fields.forEach(({ type, children, pre_defined, key }) => {
+					if (type === COMPOSITE && pre_defined && children) {
+						extendedFields[key] = children.filter(child => {
+							return !child.pre_defined;
+						});
+					}
+				});
+			});
+		});
+		return extendedFields;
 	}
 }

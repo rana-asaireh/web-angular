@@ -6,7 +6,7 @@ import { HttpClient } from '@angular/common/http';
 import { FilterStatusOptions } from '@shared/models/user.model';
 import { Benefit, BenefitItem, JobBenefit } from '@shared/models/job-benefit.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { SALARY_BENEFITS_VALUES } from '@shared/constants/general';
+import { SALARY_BENEFITS, SALARY_BENEFITS_TYPES, SALARY_BENEFITS_VALUES } from '@shared/constants/general';
 import { LANGUAGE } from '@shared/constants/website-settings';
 
 @Injectable({
@@ -179,5 +179,19 @@ export class SalaryBenefitsService {
 		});
 
 		return this.optionsList;
+	}
+
+	generateBenefitTypeTabs(): string[] {
+		return Object.values(SALARY_BENEFITS_TYPES);
+	}
+
+	getFilteredBenefitsList({
+		benefitsList,
+		selectedTab,
+	}: {
+		benefitsList: Benefit[][];
+		selectedTab: string;
+	}): Benefit[][] {
+		return benefitsList.filter(jobBenefits => SALARY_BENEFITS?.[jobBenefits[0]?.type] === selectedTab);
 	}
 }

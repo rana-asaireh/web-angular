@@ -4,6 +4,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { QUEUE_JOB_STATUS } from '@shared/constants/general';
 import { QueueCvPopulatingMessageContent } from '@shared/models/socket.model';
 import { BrowsingService } from '@shared/services/browsing.service';
+import { ToastService } from '@shared/services/toast/toast.service';
 import { AiCvParsingService } from '@v2/ai-cv-parsing/ai-cv-parsing-service.service';
 import { Subscription } from 'rxjs';
 import { ThemeService } from 'src/app/modules/admin/settings/theme/theme.service';
@@ -58,7 +59,11 @@ export class FillFormTypeSelectionComponent implements OnInit, OnDestroy {
 		}: {
 			queueCvPopulatingMessageContent: QueueCvPopulatingMessageContent;
 		}) => this.onPopulatingCvCompleted({ queueCvPopulatingMessageContent }),
-		[QUEUE_JOB_STATUS.FAILED]: () => this.setIsPopulatingCv({ value: false }),
+		[QUEUE_JOB_STATUS.FAILED]: ({
+			queueCvPopulatingMessageContent,
+		}: {
+			queueCvPopulatingMessageContent: QueueCvPopulatingMessageContent;
+		}) => this.onPopulatingCvFailed({ queueCvPopulatingMessageContent }),
 		[QUEUE_JOB_STATUS.CANCELLED]: () => this.setIsPopulatingCv({ value: false }),
 	};
 
@@ -68,6 +73,7 @@ export class FillFormTypeSelectionComponent implements OnInit, OnDestroy {
 		private themeService: ThemeService,
 		private translateService: TranslateService,
 		private browsingService: BrowsingService,
+		private toastService: ToastService,
 	) {}
 
 	ngOnInit(): void {
@@ -100,6 +106,21 @@ export class FillFormTypeSelectionComponent implements OnInit, OnDestroy {
 	}): void {
 		this.setIsPopulatingCv({ value: false });
 		this.populatingCvActionCompleted.emit({ queueCvPopulatingMessageContent });
+		this.unsubscribePopulatingCvStatusSubjectSubscription();
+	}
+
+	onPopulatingCvFailed({
+		queueCvPopulatingMessageContent,
+	}: {
+		queueCvPopulatingMessageContent: QueueCvPopulatingMessageContent;
+	}): void {
+		this.setIsPopulatingCv({ value: false });
+		const { message, type } = queueCvPopulatingMessageContent?.error || {};
+		if (message) {
+			this.toastService.show(message, {
+				classname: `bg-${type} text-light`,
+			});
+		}
 		this.unsubscribePopulatingCvStatusSubjectSubscription();
 	}
 

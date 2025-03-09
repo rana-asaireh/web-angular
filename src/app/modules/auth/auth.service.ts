@@ -30,6 +30,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { GenerateAccessTokenResponse } from '@shared/models/virtual-meeting-platforms-integration.model';
 import { REGISTRARTION_REDIRECT_ROUTE, SWITCH_TO_DELEGATED_USER_DELAY } from '@shared/constants/general';
+import { GOOGLE_MEET_AUTH_URL, GOOGLE_MEET_REDIRECTION_URL } from '@shared/constants/google-meet-auth';
 
 @Injectable({
 	providedIn: 'root',
@@ -45,6 +46,8 @@ export class AuthService {
 	zoomLoginWindow: WindowProxy | null = null;
 	webexChannel: BroadcastChannel | null = null;
 	webexLoginWindow: WindowProxy | null = null;
+	googleMeetChannel: BroadcastChannel | null = null;
+	googleMeetLoginWindow: WindowProxy | null = null;
 	oAuthService!: OAuthService;
 	translateService!: TranslateService;
 
@@ -130,6 +133,12 @@ export class AuthService {
 					return result;
 				}),
 			);
+	}
+
+	validateResetPassword({ id, token }: { id: string; token: string }): Observable<{ result: boolean }> {
+		return this.http.get<{ result: boolean }>(
+			apiPaths.auth.restPassword.replace('{id}', id).replace('{token}', token),
+		);
 	}
 
 	/**
@@ -380,41 +389,75 @@ export class AuthService {
 		return this.http.get<User>(`${apiPaths.auth.facebookStatus}?access_token=${accessToken}`);
 	}
 
+	getSsoAccessToken(): string {
+		return this.oAuthService?.getAccessToken();
+	}
+
 	/**
 	 * Retrieves the token and sends it to backend to process SSO login token
 	 *
 	 * @returns Logged in user
 	 */
-	ssoLogin(): Observable<UserData> {
+	ssoLogin({ ssoProvider }: { ssoProvider: ActiveService }): Observable<UserData | null> {
 		return new Observable(subscriber => {
 			this.oAuthService
 				.tryLogin()
 				.then(() => {
-					const accessToken = this.oAuthService.getAccessToken();
+					const accessToken = this.getSsoAccessToken();
 					if (!accessToken) {
-						subscriber.next();
+						subscriber.next(null);
 						return;
 					}
-					this.http
-						.post<UserData>(apiPaths.auth.ssoLogin, { access_token: accessToken }, this.httpOptions)
-						.pipe(
-							map((userData: UserData) => {
-								userData = this.prepareUserData(userData);
-								this.currentUser.setUserData(userData, true);
-								this.currentUser.pushLoginEventToDataLayer();
 
-								return userData;
-							}),
-						)
-						.subscribe(
-							(userData: UserData) => subscriber.next(userData),
+					if (ssoProvider.required_fields?.allowed_user_types?.length === 1) {
+						this.submitSsoLoginRequest({ accessToken }).subscribe(
+							userData => subscriber.next(userData),
 							error => subscriber.error(error),
 						);
+					} else {
+						this.ssoUserExists({ accessToken }).subscribe((userExists: Boolean) => {
+							if (userExists) {
+								this.submitSsoLoginRequest({ accessToken }).subscribe(
+									userData => subscriber.next(userData),
+									error => subscriber.error(error),
+								);
+							} else {
+								this.router.navigate(['/auth/sso/signup']);
+							}
+						});
+					}
 				})
 				.catch(err => {
 					subscriber.error(err);
 				});
 		});
+	}
+
+	submitSsoLoginRequest({ accessToken, userType }: { accessToken: string; userType?: string }): Observable<UserData> {
+		return this.http
+			.post<UserData>(
+				apiPaths.auth.ssoLogin,
+				{ access_token: accessToken, user_type: userType },
+				this.httpOptions,
+			)
+			.pipe(
+				map((prepareUserData: UserData) => {
+					prepareUserData = this.prepareUserData(prepareUserData);
+					this.currentUser.setUserData(prepareUserData, true);
+					this.currentUser.pushLoginEventToDataLayer();
+
+					return prepareUserData;
+				}),
+			);
+	}
+
+	/**
+	 * Checks if the current user exists in the database
+	 *
+	 * @returns Boolean
+	 */
+	ssoUserExists({ accessToken }: { accessToken: string }): Observable<Boolean> {
+		return this.http.post<Boolean>(apiPaths.auth.ssoCheck, { access_token: accessToken });
 	}
 
 	/**
@@ -765,6 +808,22 @@ export class AuthService {
 			.toString('base64');
 	}
 
+	doEncryption({ valueToBeEncrypted }: { valueToBeEncrypted: string }): Observable<string> {
+		return new Observable(subscribe => {
+			this.getCryptoSettings().subscribe(
+				encryptionSettings => {
+					const encryptedValue = this.encryptValue({
+						value: valueToBeEncrypted,
+						cryptoSettings: encryptionSettings,
+					});
+					subscribe.next(encryptedValue);
+				},
+				error => {
+					subscribe.error(error);
+				},
+			);
+		});
+	}
 	/**
 	 * Stores a redirect URL to redirect the user to after he completes the registration form
 	 *
@@ -810,5 +869,52 @@ export class AuthService {
 				return { user: userData.user, token };
 			}),
 		);
+	}
+
+	// Initiates Google Meet OAuth2 authentication, and Opens a Google OAuth2 login popup
+	googleMeetAuth({ clientId }: { clientId: string }): Observable<string> {
+		try {
+			this.googleMeetChannel = new BroadcastChannel('google_meet');
+		} catch (error) {
+			return new Observable(subscribe => {
+				subscribe.error(error);
+			});
+		}
+
+		if (this.googleMeetLoginWindow) {
+			this.googleMeetLoginWindow.close();
+		}
+
+		return new Observable(subscribe => {
+			const redirectUri = GOOGLE_MEET_REDIRECTION_URL;
+			const authUrl = GOOGLE_MEET_AUTH_URL.replace('{CLIENT_ID}', clientId).replace(
+				'{REDIRECT_URI}',
+				redirectUri,
+			);
+			this.googleMeetLoginWindow = window.open(authUrl, '_blank');
+
+			if (this.googleMeetChannel) {
+				this.googleMeetChannel.onmessage = ({ data }) => {
+					if (data) {
+						subscribe.next(data);
+					}
+					this.googleMeetChannel?.close();
+				};
+			}
+		});
+	}
+
+	//sends a request to the backend to retrieve the access token
+	sendGoogleMeetAuthCode({
+		googleMeetAuthCode,
+	}: {
+		googleMeetAuthCode: string;
+	}): Observable<{ data: { access_token: string; token_type: string; expires_in: number; scope: string } }> {
+		return this.http.post<{
+			data: { access_token: string; token_type: string; expires_in: number; scope: string };
+		}>(apiPaths.auth.sendGoogleMeetAuthCode, {
+			code: googleMeetAuthCode,
+			redirect_uri: GOOGLE_MEET_REDIRECTION_URL,
+		});
 	}
 }

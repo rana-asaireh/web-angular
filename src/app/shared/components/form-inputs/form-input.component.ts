@@ -1,16 +1,17 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, OnDestroy } from '@angular/core';
 import { InputBase } from './input-base';
 import { AbstractControl, FormGroup } from '@angular/forms';
 import { CONTROLLER_TYPES } from '@shared/constants/inputs';
 import { formInputSize } from '@shared/models/form-input.model';
 import { isNotNullable } from '@shared/utilities/object';
+import { MAX_INPUT_CHARACTERS_LIMIT } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-form-input',
 	templateUrl: './form-input.component.html',
 	styleUrls: ['./form-input.component.scss'],
 })
-export class FormInputComponent {
+export class FormInputComponent implements OnDestroy {
 	@Input() input: InputBase<any>;
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() datepickerDisabled = false;
@@ -51,6 +52,7 @@ export class FormInputComponent {
 	@Input() size: formInputSize = 'lg';
 	CONTROLLER_TYPES = CONTROLLER_TYPES;
 	document = document;
+	MAX_INPUT_CHARACTERS_LIMIT = MAX_INPUT_CHARACTERS_LIMIT;
 	// for tags dropdown menu
 	@Input() tagsList: any[] = [];
 	validator: any;
@@ -176,5 +178,15 @@ export class FormInputComponent {
 
 	get field(): AbstractControl | null {
 		return this.form.get(this.input.key);
+	}
+
+	removeController(): void {
+		this.form.removeControl(this.input.key);
+	}
+
+	ngOnDestroy(): void {
+		if (this.input?.config?.removeControllerOnDestroy) {
+			this.removeController();
+		}
 	}
 }

@@ -25,6 +25,7 @@ import { PaginatedResponse } from './paginated.model';
 import { JobQuestionsGroup } from './job-questions.model';
 import { SalaryScaleUnit } from './salary-scale-units.model';
 import { ExtraField } from './extra-field.model';
+import { HiringProgramModel } from './hiring-programs.model';
 
 export interface UnitApprover {
 	unit_id: string;
@@ -302,6 +303,7 @@ export interface ExtraDetailsPopulated {
 	similar_majors?: string[];
 	contract_type: DropdownItem;
 	contract_period?: DropdownItem;
+	hiring_program?: HiringProgramModel;
 }
 
 export interface PreferablePopulated {
@@ -433,6 +435,13 @@ export interface JobPosts {
 	pagingCounter?: number;
 	hasPrevPage?: boolean;
 	hasNextPage?: boolean;
+}
+
+export interface JobsListParams {
+	term?: string;
+	jobPostId?: string;
+	userId?: string;
+	salaryScaleUnits?: string[];
 }
 
 export interface ExcelOrgStructureAdminsUnit {

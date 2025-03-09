@@ -8,6 +8,7 @@ import { ADMIN_ROLES, FIXED_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/ro
 import { USER_TYPES } from '@shared/constants/users';
 import { EXPORTABLE_FIELD_TYPE, INTERVIEW_TYPES } from '@shared/constants/general';
 import { User } from '@shared/models/user.model';
+import { ENABLE_SHARE_WTIH_CLIENT_KEY } from '@shared/constants/website-settings';
 
 @Injectable({
 	providedIn: 'root',
@@ -78,6 +79,7 @@ export class MainNavMenuService {
 							this.currentUserService.hasFixedRole(FIXED_ROLES.approver.key) ||
 							this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
 							this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
+							this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||
 							this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_LIST),
 					},
 					{
@@ -366,6 +368,11 @@ export class MainNavMenuService {
 						}),
 					},
 					{
+						title: 'settings.hiring_program.hiring_program',
+						link: '/admin/hiring-program',
+						hasPermission: websiteSettings?.hiring_program_enabled,
+					},
+					{
 						title: 'settings.org_structure.organization_settings',
 						link: '/admin/org-structure',
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.ORG_STRUCTURE_LIST),
@@ -484,7 +491,7 @@ export class MainNavMenuService {
 									{
 										title: 'settings.dropdown_values.company',
 										link: '/admin/dropdown-values/job-post/companies',
-										hasPermission: true,
+										hasPermission: websiteSettings?.[ENABLE_SHARE_WTIH_CLIENT_KEY],
 									},
 									{
 										title: 'settings.dropdown_values.sectors',
@@ -1002,12 +1009,12 @@ export class MainNavMenuService {
 				hasPermission: this.currentUserService.getUserType() === USER_TYPES.SYSTEM,
 			},
 			{
-				section: 'reg_form_builder',
+				section: 'form_builder',
 				id: '15',
 				userType: USER_TYPES.SYSTEM,
-				title: 'settings.form_builder.reg_form_builder',
+				title: 'settings.form_builder.form_builder',
 				icon: 'ri-edit-box-fill',
-				link: '',
+				link: '/system-admin/form-builder/fields-builder',
 				hasPermission: this.currentUserService.getUserType() === USER_TYPES.SYSTEM,
 				children: [
 					{
@@ -1016,7 +1023,7 @@ export class MainNavMenuService {
 						hasPermission: this.currentUserService.getUserType() === USER_TYPES.SYSTEM,
 					},
 					{
-						title: 'settings.form_builder.reg_form_builder',
+						title: 'settings.form_builder.form_builder',
 						link: '/system-admin/form-builder/registration-form',
 						hasPermission: this.currentUserService.getUserType() === USER_TYPES.SYSTEM,
 					},

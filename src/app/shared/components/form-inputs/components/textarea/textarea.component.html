@@ -24,6 +24,7 @@
 		(input)="autoResizing($event)"
 		[class.no-resize]="input.config?.autoResize"
 		(paste)="onPaste($event)"
+		(blur)="onBlur()"
 	>
 	</textarea>
 </div>

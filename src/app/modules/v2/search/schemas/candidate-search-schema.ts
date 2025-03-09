@@ -59,6 +59,18 @@ export const candidateSearchSchema: FiltersSchema[] = [
 		label: 'Professional Information',
 		filter_inputs: [
 			{
+				config: {
+					checkboxListClasses: 'flex-column filter-style-wrapper',
+					cachedOptions: [],
+					hideTopLabel: true,
+				},
+				key: 'job_by_title',
+				label: 'job_title',
+				options: [],
+				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				answer: [],
+			},
+			{
 				config: { hideTopLabel: true, isFilterField: true },
 				key: 'company_name',
 				label: 'company_name',
@@ -454,6 +466,14 @@ export const candidateSearchSchema: FiltersSchema[] = [
 						label: 'fields_list.internal_database',
 						schemaConfig: {
 							dependsOnWebsiteSettingKeys: ['internal_database'],
+						},
+					},
+					{
+						_id: 'from_internal_data_hub',
+						option: 'from_internal_data_hub',
+						label: 'fields_list.internal_data_hub',
+						schemaConfig: {
+							dependsOnWebsiteSettingKeys: ['enable_internal_data_hub'],
 						},
 					},
 				],

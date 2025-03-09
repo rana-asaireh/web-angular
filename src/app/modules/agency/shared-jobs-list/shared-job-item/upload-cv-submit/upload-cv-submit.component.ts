@@ -34,6 +34,7 @@ export class UploadCvSubmitComponent implements OnInit {
 	@Input() jobPostId = '';
 	@Input() candidateId = '';
 	@Input() jobseekerParsedData?: User;
+	@Input() closeModalOnSubmit = true;
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Output() closeModal = new EventEmitter<any>();
 	form: FormGroup = new FormGroup({});
@@ -81,7 +82,13 @@ export class UploadCvSubmitComponent implements OnInit {
 
 	generateJobseekerParsedDataCurrentOptions(): void {
 		this.currentOptions = {};
-		const keys: (keyof User)[] = ['highest_education', 'nationality', 'gender'];
+		const keys: (keyof User)[] = [
+			'highest_education',
+			'nationality',
+			'gender',
+			'current_country_of_residence',
+			'current_city_of_residence',
+		];
 		keys.forEach(key => {
 			const value = this.jobseekerParsedData?.[key];
 			if (value) {
@@ -199,7 +206,10 @@ export class UploadCvSubmitComponent implements OnInit {
 				return;
 			}
 			if (this.formValue) {
-				this.modal.close(candidateData);
+				this.formSubmitted.emit({ formData: candidateData });
+				if (this.closeModalOnSubmit) {
+					this.modal.close(candidateData);
+				}
 				return;
 			}
 			if (!this.isAgency) {

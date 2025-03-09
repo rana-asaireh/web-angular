@@ -12,7 +12,7 @@ import {
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal, NgbModal, NgbTimeStruct } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { Applicant, CurrentStage, InterviewSlotGET } from '@shared/models/applicant';
+import { Applicant, CurrentStage } from '@shared/models/applicant';
 import { InterviewGETModel, Slot } from '@shared/models/interview.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -132,7 +132,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	isStagesActionsMessageVisible = false;
 	isInviewsActionVisible = false;
 	isInviewsLoading = true;
-	interviewSlot!: InterviewSlotGET;
+	interviewSlot!: InterviewGETModel;
 	websiteSettings!: WebsiteSettings;
 	inviteBtnDisabled = false;
 	offerReadyAndApproved = false;
@@ -159,6 +159,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	isLoadingActiveInterview = false;
 	isCanShowAddSurveysButton = false;
 	interviewAdditionalInputs: DynamicInput[] = [];
+	canShareWithApprovers = false;
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -234,7 +235,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				if (!data.docs?.length) {
 					return;
 				}
-				this.interviewSlot = data.docs[0] as InterviewSlotGET;
+				this.interviewSlot = data.docs[0];
 			});
 		} else {
 			this.hasActiveInterview = false;
@@ -404,6 +405,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 						this.interviewsHistory = interviewsHistory;
 						if (interviewsHistory?.[0]?.active) {
 							this.activeInterview = interviewsHistory[0];
+							this.canShareWithApprovers = this.validateCanShareWithApprovers();
 							if (
 								!this.websiteSettings.interview_evaluation_approval_enabled ||
 								!this.activeInterview?.approvers?.length
@@ -654,30 +656,23 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				applicantDataId: string;
 				nextStageId: string;
 				notifyCandidate: boolean;
-				htmlProfile?: string;
+				htmlProfile: string;
 			}) => {
 				this.isLoading = true;
-				this.talentAcquisitionService
-					.moveToStage(
-						result.applicantDataId,
-						result.nextStageId,
-						result.notifyCandidate,
-						result.htmlProfile !== '' ? result.htmlProfile : '',
-					)
-					.subscribe(
-						() => {
-							this.toastService.show(
-								this.translateService.instant('talent_acquisition.candidate_moved_successfully'),
-								{
-									classname: 'bg-success text-light',
-								},
-							);
-							this.checkIfStageHasAnyDocuments();
-						},
-						() => {
-							this.isLoading = false;
-						},
-					);
+				this.talentAcquisitionService.moveToStage(result).subscribe(
+					() => {
+						this.toastService.show(
+							this.translateService.instant('talent_acquisition.candidate_moved_successfully'),
+							{
+								classname: 'bg-success text-light',
+							},
+						);
+						this.checkIfStageHasAnyDocuments();
+					},
+					() => {
+						this.isLoading = false;
+					},
+				);
 			},
 			() => {
 				this.isLoading = false;
@@ -870,6 +865,13 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 					formValue.meetingLinkSource === MEETING_LINK_SOURCE.GENERATED
 				) {
 					this.sendWebexRequest({ formValue });
+				} else if (
+					this.isGoogleMeetEnabled({
+						...formValue,
+						isGoogleMeetSettingEnabled: this.websiteSettings?.google_meet_settings?.enabled,
+					})
+				) {
+					this.sendGoogleMeetRequest({ formValue });
 				} else {
 					this.submitInviteInterview(formValue);
 				}
@@ -907,6 +909,16 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 
 	sendZoomRequest({ formValue }: { formValue: any }): void {
 		this.interviewService.sendZoomRequest(this.websiteSettings).subscribe((accessToken: string | undefined) => {
+			if (accessToken) {
+				formValue.access_token = accessToken;
+				this.submitInviteInterview(formValue);
+			}
+		});
+	}
+
+	sendGoogleMeetRequest({ formValue }: { formValue: { [key: string]: string } }): void {
+		const clientId = this.websiteSettings?.google_meet_settings?.required_fields?.client_id;
+		this.interviewService.sendGoogleMeetRequest({ clientId }).subscribe((accessToken?: string) => {
 			if (accessToken) {
 				formValue.access_token = accessToken;
 				this.submitInviteInterview(formValue);
@@ -1295,6 +1307,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 			this.interviewForm.removeControl('evaluationForms');
 		}
 		this.interviewForm.reset();
+		this.canShareWithApprovers = false;
 		const date = new Date();
 		this.interviewForm?.get('interviewTimeType')?.setValue(INTERVIEW_TIME_TYPE.FIXED);
 		this.interviewForm?.get('interviewChannel')?.setValue(INTERVIEW_CHANNEL.ONLINE);
@@ -1357,5 +1370,33 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 			centered: true,
 		});
 		modal.componentInstance.interviewers = interviewers;
+	}
+
+	validateCanShareWithApprovers(): boolean {
+		return !!(
+			this.canShareInterview &&
+			this.isCurrentUseAJobPostRecruiter() &&
+			this.editableMode &&
+			this.isInterviewActionVisible &&
+			!this.activeInterview?.shared_with_approvers &&
+			this.activeInterview?.evaluation?.length &&
+			this.canDoActionOnJobApplication
+		);
+	}
+
+	isGoogleMeetEnabled({
+		meetingLinkType,
+		meetingLinkSource,
+		isGoogleMeetSettingEnabled,
+	}: {
+		meetingLinkType: string;
+		meetingLinkSource: string;
+		isGoogleMeetSettingEnabled: boolean;
+	}): boolean {
+		return (
+			isGoogleMeetSettingEnabled &&
+			meetingLinkType === MEETING_LINK_TYPES.GOOGLE_MEET &&
+			meetingLinkSource === MEETING_LINK_SOURCE.GENERATED
+		);
 	}
 }

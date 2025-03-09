@@ -1,9 +1,9 @@
-import { Injectable } from '@angular/core';
+import { EventEmitter, Injectable } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent, MODAL_TYPES } from '@shared/components/modal/modal.component';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { Observable } from 'rxjs';
+import { map, Observable, switchMap } from 'rxjs';
 import { TalentAcquisitionService } from './talent-acquisition.service';
 import { EVALUATION_APPROVAL_STATUS } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
@@ -24,6 +24,12 @@ import { FormGroup } from '@angular/forms';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { INTERVIEWS_ACTION } from '@shared/constants/jobs';
+import { InterviewDateTimePopUpComponent } from '@shared/components/interviews/interview-slot-details/interview-date-time-pop-up/interview-date-time-pop-up.component';
+import { EvaluationFormGetModel } from '@shared/models/evaluation-forms.model';
+import { EvaluationFormLayoutPreviewComponent } from '@modules/admin/evaluation-form/evaluation-form-layout-list/evaluation-form-layout-editor/evaluation-form-layout-preview/evaluation-form-layout-preview.component';
+import { Evaluation } from '@shared/models/evaluation.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -37,9 +43,25 @@ export class InterviewService {
 		private authService: AuthService,
 		private http: HttpClient,
 		private inputsGeneratorService: InputsGeneratorService,
+		private currentUserService: CurrentUserService,
 	) {}
 
-	acceptRejectEvaluation(interviewId: string, status: number, approver?: string): Observable<void> {
+	acceptRejectEvaluation({
+		interviewId,
+		status,
+		approver,
+		isOnBehalfOFAllApprovers = false,
+	}: {
+		interviewId: string;
+		status: number;
+		approver?: string;
+		isOnBehalfOFAllApprovers?: boolean;
+	}): Observable<void> {
+		const evaluationResultMessage = this.getEvaluationApprovalModalMessage({
+			status,
+			isOnBehalfOFAllApprovers,
+		});
+
 		return new Observable(subscribe => {
 			const modalReference = this.modalService.open(ModalComponent, { centered: true });
 			modalReference.componentInstance.type = MODAL_TYPES.FORM;
@@ -51,11 +73,7 @@ export class InterviewService {
 					: 'talent_acquisition.reject_evaluation_result',
 			);
 			modalReference.componentInstance.body = `<div class="mb-2">  
-				${this.translateService.instant(
-					status === EVALUATION_APPROVAL_STATUS.ACCEPTED
-						? 'talent_acquisition.accept_evaluation_result_msg'
-						: 'talent_acquisition.reject_evaluation_result_msg',
-				)}
+					${this.translateService.instant(evaluationResultMessage)}
 			</div>`;
 			modalReference.componentInstance.inputs = [
 				{
@@ -160,6 +178,14 @@ export class InterviewService {
 			),
 		);
 	}
+
+	sendGoogleMeetRequest({ clientId }: { clientId: string }): Observable<string | undefined> {
+		return this.authService.googleMeetAuth({ clientId }).pipe(
+			switchMap(googleMeetAuthCode => this.authService.sendGoogleMeetAuthCode({ googleMeetAuthCode })),
+			map((result: { data: { access_token: string } }) => result.data.access_token),
+		);
+	}
+
 	openEvaluationFormsModal(
 		application: Applicant,
 		interviews?: InterviewGETModel[],
@@ -256,41 +282,57 @@ export class InterviewService {
 		websiteSettings: WebsiteSettings;
 		meetingLinkType: string;
 	}): boolean {
+		const { google_meet_settings, msteams_settings, zoom_settings, webex_settings } = websiteSettings;
+		const isGoogleMeetEnabled = google_meet_settings?.enabled;
+		const isMsteamsEnabled = msteams_settings?.enabled;
+		const isZoomEnabled = zoom_settings?.enabled;
+		const isWebxEnabled = webex_settings?.enabled;
 		return (
-			this.isMsteamsIntegrationEnabled({ websiteSettings, meetingLinkType }) ||
-			this.iszoomIntegrationEnabled({ websiteSettings, meetingLinkType }) ||
-			this.isWebexIntegrationEnabled({ websiteSettings, meetingLinkType })
+			this.isMsteamsIntegrationEnabled({ isMsteamsEnabled, meetingLinkType }) ||
+			this.iszoomIntegrationEnabled({ isZoomEnabled, meetingLinkType }) ||
+			this.isWebexIntegrationEnabled({ isWebxEnabled, meetingLinkType }) ||
+			this.isGoogleMeetIntegrationEnabled({ isGoogleMeetEnabled, meetingLinkType })
 		);
 	}
 
 	isMsteamsIntegrationEnabled({
-		websiteSettings,
+		isMsteamsEnabled,
 		meetingLinkType,
 	}: {
-		websiteSettings: WebsiteSettings;
+		isMsteamsEnabled: boolean;
 		meetingLinkType: string;
 	}): boolean {
-		return websiteSettings.msteams_settings?.enabled && meetingLinkType === MEETING_LINK_TYPES.MICROSOFT_TEAMS;
+		return isMsteamsEnabled && meetingLinkType === MEETING_LINK_TYPES.MICROSOFT_TEAMS;
 	}
 
 	iszoomIntegrationEnabled({
-		websiteSettings,
+		isZoomEnabled,
 		meetingLinkType,
 	}: {
-		websiteSettings: WebsiteSettings;
+		isZoomEnabled: boolean;
 		meetingLinkType: string;
 	}): boolean {
-		return websiteSettings?.zoom_settings?.enabled && meetingLinkType === MEETING_LINK_TYPES.ZOOM;
+		return isZoomEnabled && meetingLinkType === MEETING_LINK_TYPES.ZOOM;
 	}
 
 	isWebexIntegrationEnabled({
-		websiteSettings,
+		isWebxEnabled,
 		meetingLinkType,
 	}: {
-		websiteSettings: WebsiteSettings;
+		isWebxEnabled: boolean;
 		meetingLinkType: string;
 	}): boolean {
-		return websiteSettings?.webex_settings?.enabled && meetingLinkType === MEETING_LINK_TYPES.WEBEX;
+		return isWebxEnabled && meetingLinkType === MEETING_LINK_TYPES.WEBEX;
+	}
+
+	isGoogleMeetIntegrationEnabled({
+		isGoogleMeetEnabled,
+		meetingLinkType,
+	}: {
+		isGoogleMeetEnabled: boolean;
+		meetingLinkType: string;
+	}): boolean {
+		return isGoogleMeetEnabled && meetingLinkType === MEETING_LINK_TYPES.GOOGLE_MEET;
 	}
 
 	meetingTypeUpdated({
@@ -328,5 +370,116 @@ export class InterviewService {
 		interviewForm.controls?.interviewId?.patchValue(
 			websiteSettings?.online_meeting?.[interviewForm?.value?.meetingLinkType]?.link,
 		);
+	}
+
+	getEvaluationApprovalModalMessage({
+		status,
+		isOnBehalfOFAllApprovers,
+	}: {
+		status: EVALUATION_APPROVAL_STATUS;
+		isOnBehalfOFAllApprovers: boolean;
+	}): string {
+		const approvalStatus =
+			status === EVALUATION_APPROVAL_STATUS.ACCEPTED ? INTERVIEWS_ACTION.ACCEPT : INTERVIEWS_ACTION.REJECT;
+		const userType = this.currentUserService.isSuperAdmin() && !isOnBehalfOFAllApprovers ? '_admin' : '';
+		return `talent_acquisition.${approvalStatus}_evaluation_result${userType}_msg`;
+	}
+
+	openTimeDetailsForInterview({ interview }: { interview: InterviewGETModel }): void {
+		const timeSlots =
+			interview?.time_slots?.map(slot => {
+				return { time: slot, timezone: interview.timezone };
+			}) || interview.slots;
+		const interviewDateTimePopUp = this.modalService.open(InterviewDateTimePopUpComponent);
+		interviewDateTimePopUp.componentInstance.timeSlots = timeSlots;
+		interviewDateTimePopUp.result.then(
+			() => {},
+			() => {},
+		);
+	}
+
+	checkIfBulkinterview({
+		interview,
+		isjobSeekerView,
+	}: {
+		interview: InterviewGETModel;
+		isjobSeekerView: boolean;
+	}): boolean {
+		return !!(interview.start_from && !isjobSeekerView);
+	}
+
+	modifyGmtWithTimeZone({ timezone, timezoneOffset }: { timezone: string; timezoneOffset: string }): string {
+		return `GMT ${timezoneOffset} ${timezone}`;
+	}
+
+	viewEvaluationFormContent({
+		evaluationForm,
+		evaluationFormLayoutContent,
+		interview,
+		currentEvaluation,
+		scoreFullMark,
+		isApproverView,
+		evaluationFormActionSubmitted,
+		formValue,
+		score,
+	}: {
+		evaluationForm: EvaluationFormGetModel;
+		evaluationFormLayoutContent: string;
+		interview: InterviewGETModel;
+		currentEvaluation?: Evaluation;
+		scoreFullMark: number;
+		isApproverView: boolean;
+		evaluationFormActionSubmitted: EventEmitter<void>;
+		formValue?: { [key: string]: string };
+		score?: number;
+	}): void {
+		const currentLang = this.currentUserService.getCurrentLanguage()?.toUpperCase();
+		const form: FormGroup = new FormGroup({});
+		const modal = this.modalService.open(EvaluationFormLayoutPreviewComponent, {
+			size: 'xl',
+		});
+		const { first_name, last_name, job_seeker_sequential_id } = interview.job_application.jobseeker;
+		const { categories, evaluation_marking_criteria, recommendation_options, name, show_comment } =
+			evaluationForm || {};
+		const { job_post_number, basic_details, extra_details } = interview?.job_post || {};
+		const salary_scale_units = extra_details?.salary_scale_units || [];
+
+		modal.componentInstance.categories = categories;
+		modal.componentInstance.markingCriteria = evaluation_marking_criteria;
+		modal.componentInstance.recommendationOptions = recommendation_options;
+		modal.componentInstance.form = form;
+		modal.componentInstance.candidateName = `${first_name} ${last_name}`;
+		modal.componentInstance.candidate_reference_no = job_seeker_sequential_id;
+		modal.componentInstance.position_id = job_post_number || '';
+		modal.componentInstance.position_title = basic_details?.title || '';
+		modal.componentInstance.level = salary_scale_units?.[0]?.translations?.[currentLang]?.name || '';
+		modal.componentInstance.jobseeker = interview.job_application.jobseeker;
+		modal.componentInstance.layoutVariables = {
+			full_name: `${first_name} ${last_name}`,
+			position: interview.job_application.job_post.basic_details.title,
+		};
+		modal.componentInstance.isPreview = !!currentEvaluation?.submitted;
+		modal.componentInstance.content = evaluationFormLayoutContent;
+		modal.componentInstance.evaluationFormName = name;
+		modal.componentInstance.interviewId = interview._id;
+		modal.componentInstance.showComment = !!show_comment;
+		modal.componentInstance.interviewers = interview.interviewers;
+		modal.componentInstance.isApproverView = isApproverView;
+		modal.componentInstance.interview = interview;
+
+		if (formValue) {
+			modal.componentInstance.formValue = formValue;
+		}
+		if (score) {
+			modal.componentInstance.disableForm = !!currentEvaluation?.submitted;
+			modal.componentInstance.totalScore = (score / 100.0) * scoreFullMark; // convert the score to out of 5
+		}
+
+		modal.result
+			.then(() => {
+				evaluationFormActionSubmitted.emit();
+			})
+			.catch(() => {})
+			.finally();
 	}
 }

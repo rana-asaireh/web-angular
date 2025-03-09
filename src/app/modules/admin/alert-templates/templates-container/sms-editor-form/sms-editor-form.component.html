@@ -42,7 +42,7 @@
 		class="col-2 w-lg-100"
 		[block]="true"
 		*ngIf="canUpdate"
-		label="others.update"
+		[label]="smsData?._id ? 'others.update' : 'others.create'"
 		[loading]="isLoading"
 		[disabled]="!formGroup.valid"
 		(clicked)="onSubmit()"

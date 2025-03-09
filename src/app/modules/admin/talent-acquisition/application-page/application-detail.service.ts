@@ -28,6 +28,7 @@ import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } f
 import { adjustDateByDays, generateDateObject } from '@shared/utilities/dates';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { Timezone } from '@shared/models/timezones.model';
+import { TimezonesService } from '@shared/services/timezones/timezones.service';
 @Injectable({
 	providedIn: 'root',
 })
@@ -37,6 +38,7 @@ export class ApplicationDetailService {
 		private currentUserService: CurrentUserService,
 		private translationService: TranslateService,
 		public modalService: NgbModal,
+		private timezonesService: TimezonesService,
 	) {}
 
 	getCurrentStageName(stages_clone: Stage[], id: string): string {
@@ -189,11 +191,16 @@ export class ApplicationDetailService {
 					type: JOB_OFFER_LINK_TYPES.SHARE_WITH_CANDIDATE,
 			  };
 
-		return this.http.put(shareWithApi.link, {}).pipe(
-			map((data: any) => {
-				return { data, type: shareWithApi.type };
-			}),
-		);
+		return this.http
+			.put(shareWithApi.link, {
+				expiry_date: $event.expiry_date,
+				timezone: this.timezonesService.getTimeZoneName(),
+			})
+			.pipe(
+				map(data => {
+					return { data, type: shareWithApi.type };
+				}),
+			);
 	}
 
 	/**
@@ -204,7 +211,7 @@ export class ApplicationDetailService {
 		return this.http.put(
 			apiPaths.admin.talentAcquisition.updateOfferApprovers.replace('{id}', $event.applicationId),
 			{
-				approvers: $event.approvers.map((approver: { approver: string }, index: number) => {
+				approvers: $event.approvers.levels.map((approver: { approver: string }, index: number) => {
 					return {
 						approver: approver.approver,
 						order: index,
@@ -260,9 +267,13 @@ export class ApplicationDetailService {
 	 */
 	offerActionForSeeker(body?: any): Observable<any> {
 		return this.http
-			.put(apiPaths.admin.talentAcquisition.offerActionForSeeker.replace('{id}', body.offerId), body, {
-				params: { ...(isNotNullable(body.approverId) && { approverId: body.approverId }) },
-			})
+			.put(
+				apiPaths.admin.talentAcquisition.offerActionForSeeker.replace('{id}', body.offerId),
+				{ ...body, timezone: this.timezonesService.getTimeZoneName() },
+				{
+					params: { ...(isNotNullable(body.approverId) && { approverId: body.approverId }) },
+				},
+			)
 			.pipe(
 				map((data: any) => {
 					return data;

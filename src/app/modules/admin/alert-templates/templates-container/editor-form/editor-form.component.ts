@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, OnDestroy, Output, SimpleChanges } from '@angular/core';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
@@ -12,7 +12,7 @@ import { ModalComponent } from '@shared/components/modal/modal.component';
 import { TranslateService } from '@ngx-translate/core';
 import { AlertTemplatesService } from '../../service/alert-templates.service';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { ALERT_TYPE } from '@shared/constants/alert';
+import { ALERT_TYPE, DELAY_OPTIONS } from '@shared/constants/alert';
 import { DictionaryLanguage } from '@shared/models/dictionary.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
@@ -20,12 +20,14 @@ import { ThemeService } from '../../../settings/theme/theme.service';
 import { Theme } from '@shared/models/theme.model';
 import { LogoTheme } from '@shared/models/web-site-settings.model';
 import { replaceAllTemplateVariablesOccurrences } from '@shared/utilities/string';
+import { cloneTemplateDataObject } from '@shared/utilities/helpers';
+import { Subscription } from 'rxjs';
 @Component({
 	selector: 'hyr-alerts-center-editor-form',
 	templateUrl: './editor-form.component.html',
 	styleUrls: ['./editor-form.component.scss'],
 })
-export class EditorFormComponent implements OnInit, OnChanges {
+export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 	@Input() isLoading = false;
 	@Input() isDisabled = false;
 	@Input() canResetTemplate = false;
@@ -50,6 +52,7 @@ export class EditorFormComponent implements OnInit, OnChanges {
 	canUpdate = false;
 	emailTemplateVariables: string[] = [];
 	logo!: LogoTheme;
+	subjectValue = '';
 	subject: InputBase<string> = new TextBox({
 		key: 'subject',
 		label: 'settings.email_templates.subject',
@@ -69,7 +72,7 @@ export class EditorFormComponent implements OnInit, OnChanges {
 
 	delayEnabledToggle: DynamicInput = {
 		key: 'delay_enabled_toggle',
-		label: 'settings.days.is_delay',
+		label: 'settings.days.is_delay_v1',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {
 			hideTopLabel: true,
@@ -81,20 +84,14 @@ export class EditorFormComponent implements OnInit, OnChanges {
 		key: 'delay',
 		label: 'settings.days.send_after',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-		options: [
-			{ _id: '1', option: 'settings.days.one_day' },
-			{ _id: '2', option: 'settings.days.two_days' },
-			{ _id: '3', option: 'settings.days.three_days' },
-			{ _id: '4', option: 'settings.days.four_days' },
-			{ _id: '5', option: 'settings.days.five_days' },
-			{ _id: '6', option: 'settings.days.six_days' },
-			{ _id: '7', option: 'settings.days.seven_days' },
-		],
+		options: DELAY_OPTIONS,
 		config: {
 			hideTopLabel: true,
 		},
 	};
 	ALERT_TYPE = ALERT_TYPE;
+	templateDataClone: AlertTemplate | null = null;
+	subscriptions: Subscription[] = [];
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -116,9 +113,10 @@ export class EditorFormComponent implements OnInit, OnChanges {
 	}
 
 	getThemesSetting(): void {
-		this.themeService.themeObservable$.subscribe((data: Theme) => {
+		const themeSubscription = this.themeService.themeObservable$.subscribe((data: Theme) => {
 			this.logo = data.logo;
 		});
+		this.subscriptions.push(themeSubscription);
 	}
 
 	initRoles(): void {
@@ -127,6 +125,7 @@ export class EditorFormComponent implements OnInit, OnChanges {
 	}
 
 	changeLanguage(language: string): void {
+		this.saveFormDataToTemplateData();
 		this.selectedLanguage = language?.toUpperCase();
 		this.selectedLanguageChange.emit(this.selectedLanguage);
 		this.fillFormData();
@@ -148,6 +147,13 @@ export class EditorFormComponent implements OnInit, OnChanges {
 			this.formGroup.addControl('subject', this.inputsGenerator.generateFormControl(this.subject));
 		}
 
+		const subjectValueSubscription = this.formGroup.controls.subject?.valueChanges.subscribe(value => {
+			if (value) {
+				this.subjectValue = value;
+			}
+		});
+		this.subscriptions.push(subjectValueSubscription);
+
 		if (!this.formGroup.controls.email_enabled) {
 			this.alertEnabled.key = 'email_enabled';
 			this.formGroup.addControl('email_enabled', this.inputsGenerator.generateFormControl(this.alertEnabled));
@@ -160,6 +166,14 @@ export class EditorFormComponent implements OnInit, OnChanges {
 			this.subject.label = 'settings.notification_templates.notification_title';
 			this.formGroup.addControl('notification_title', this.inputsGenerator.generateFormControl(this.subject));
 		}
+		const notificationTitleSubscription = this.formGroup.controls.notification_title?.valueChanges.subscribe(
+			value => {
+				if (value) {
+					this.subjectValue = value;
+				}
+				this.subscriptions.push(notificationTitleSubscription);
+			},
+		);
 
 		if (!this.formGroup.controls.notification_enabled) {
 			this.alertEnabled.key = 'notification_enabled';
@@ -171,26 +185,53 @@ export class EditorFormComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
-		if (changes.templateData?.currentValue || changes.selectedLanguage?.currentValue) {
+		if (
+			!changes.templateData?.firstChange &&
+			(changes.templateData?.currentValue || changes.selectedLanguage?.currentValue)
+		) {
 			this.fillFormData();
 		}
 	}
 
 	fillFormData(): void {
-		this.formGroup.controls.subject?.patchValue(
-			this.templateData?.translations?.[this.selectedLanguage]?.subject || '',
+		const {
+			translations = {},
+			email_enabled,
+			name,
+			action,
+			notification_translations = {},
+			notification_enabled,
+			email_variables = [],
+			is_delay,
+			delay,
+		} = this.templateData || {};
+		const {
+			subject,
+			name: nameControl,
+			action: actionControl,
+			email_enabled: emailEnabledControl,
+			notification_title: notificationTitleControl,
+			notification_enabled: notificationEnabledControl,
+			delay_enabled_toggle: delayEnabledToggleControl,
+		} = this.formGroup.controls;
+		const currentFormValues = this.formGroup.getRawValue();
+
+		subject?.patchValue(translations?.[this.selectedLanguage]?.subject || '');
+		nameControl?.patchValue(name || currentFormValues.name || '');
+		actionControl?.patchValue(action || currentFormValues.action || '');
+		emailEnabledControl?.patchValue(!!email_enabled);
+		notificationTitleControl?.patchValue(
+			notification_translations?.[this.selectedLanguage]?.notification_title || '',
 		);
-		this.formGroup.controls.name?.patchValue(this.templateData?.name);
-		this.formGroup.controls.action?.patchValue(this.templateData?.action);
-		this.formGroup.controls.email_enabled?.patchValue(!!this.templateData.email_enabled);
-		this.formGroup.controls.notification_title?.patchValue(
-			this.templateData?.notification_translations?.[this.selectedLanguage]?.notification_title || '',
-		);
-		this.formGroup.controls.notification_enabled?.patchValue(!!this.templateData.notification_enabled);
+		notificationEnabledControl?.patchValue(!!notification_enabled);
 		this.editorContent =
-			(this.alertType === ALERT_TYPE.NOTIFICATION
-				? this.templateData.notification_translations?.[this.selectedLanguage]?.notification_content || ''
-				: (this.editorContent = this.templateData?.translations?.[this.selectedLanguage]?.content || '')) || '';
+			this.alertType === ALERT_TYPE.NOTIFICATION
+				? notification_translations?.[this.selectedLanguage]?.notification_content || ''
+				: translations?.[this.selectedLanguage]?.content || '';
+		this.subjectValue =
+			this.alertType === ALERT_TYPE.NOTIFICATION
+				? this.formGroup.controls.notification_title?.value || ''
+				: this.formGroup.controls.subject?.value || '';
 		if (this.editorContent.includes('primary_color') && this.backgroundColorButton) {
 			this.editorContent = replaceAllTemplateVariablesOccurrences(
 				this.editorContent,
@@ -198,13 +239,13 @@ export class EditorFormComponent implements OnInit, OnChanges {
 				this.backgroundColorButton,
 			);
 		}
-		this.emailTemplateVariables = this.templateData.email_variables.map((variable: string) => {
+		this.emailTemplateVariables = email_variables.map((variable: string) => {
 			return '${' + variable + '}';
 		});
-		this.isDelayShown = this.templateData.is_delay;
-		this.formGroup.controls.delay_enabled_toggle?.patchValue(!!this.templateData.delay);
-		this.delayEnabledToggle.value = !!this.templateData.delay;
-		this.delay.answer = !!this.templateData.delay ? [`${this.templateData.delay}`] : [];
+		this.isDelayShown = is_delay;
+		delayEnabledToggleControl?.patchValue(!!delay);
+		this.delayEnabledToggle.value = !!delay;
+		this.delay.answer = !!delay ? [`${delay}`] : [];
 	}
 
 	preview(): void {
@@ -293,12 +334,46 @@ export class EditorFormComponent implements OnInit, OnChanges {
 				updateData.content = this.editorContent;
 				updateData.subject = this.formGroup.controls.subject?.value;
 			}
-			updateData.delay = this.delayEnabledToggle.value ? this.formGroup.controls.delay?.value : null;
 		}
+		updateData.delay = this.delayEnabledToggle.value ? this.formGroup.controls.delay?.value : null;
 		this.formSubmitted.emit(updateData);
 	}
 
 	onCheckboxIsDelayChange() {
 		this.delayEnabledToggle.value = !this.delayEnabledToggle.value;
+	}
+
+	cloneTemplateData(): void {
+		this.templateDataClone = cloneTemplateDataObject(this.templateData);
+	}
+
+	saveFormDataToTemplateData(): void {
+		if (this.formGroup && this.templateData && this.selectedLanguage) {
+			if (!this.templateData.translations) {
+				this.templateData.translations = {};
+			}
+
+			if (this.alertType === ALERT_TYPE.EMAIL) {
+				this.templateData.translations[this.selectedLanguage] = {
+					...this.templateData.translations[this.selectedLanguage],
+					subject: this.subjectValue,
+					content: this.editorContent,
+				};
+			} else if (this.alertType === ALERT_TYPE.NOTIFICATION) {
+				if (!this.templateData.notification_translations) {
+					this.templateData.notification_translations = {};
+				}
+
+				this.templateData.notification_translations[this.selectedLanguage] = {
+					...this.templateData.notification_translations[this.selectedLanguage],
+					notification_title: this.subjectValue,
+					notification_content: this.editorContent,
+				};
+			}
+		}
+	}
+
+	ngOnDestroy(): void {
+		this.subscriptions.forEach((sub: Subscription) => sub.unsubscribe());
 	}
 }

@@ -9,7 +9,7 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import { ActionCategory, CustomEmail, Stage, StageAction } from '@shared/models/stages.model';
+import { ActionCategory, CheckListItem, CustomEmail, Stage, StageAction } from '@shared/models/stages.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { combineLatest, Observable } from 'rxjs';
@@ -31,6 +31,7 @@ import { SalaryScaleService } from '../../offer-settings/salary-scale/service/sa
 import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
 import { DndDropEvent } from 'ngx-drag-drop';
 import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
+import { objectDeepCopy } from '@shared/utilities/object';
 
 @Component({
 	selector: 'hyr-stage-form',
@@ -52,6 +53,15 @@ export class StageFormComponent implements OnInit {
 			required: true,
 		},
 	});
+	ccStakeholdersOnReject: DynamicInput = {
+		key: 'cc_stakeholders_on_reject',
+		label: 'settings.stages_builder.cc_stakeholders_on_reject_v1',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			mainHint: 'settings.stages_builder.notify_hiring_managers_hint',
+		},
+	};
 	arabicName: InputBase<string> = new TextBox({
 		key: 'translationName',
 		label: 'settings.stages_builder.ar_stage_name',
@@ -69,6 +79,7 @@ export class StageFormComponent implements OnInit {
 		placeholder: '',
 		config: {
 			hideTopLabel: true,
+			mainHint: 'settings.stages_builder.bypass_stage_hint',
 		},
 	});
 	informCandidateToResign: InputBase<boolean> = new Checkbox({
@@ -77,6 +88,7 @@ export class StageFormComponent implements OnInit {
 		placeholder: 'settings.stages_builder.inform_candidate_to_resign_v3',
 		config: {
 			hideTopLabel: true,
+			mainHint: 'settings.stages_builder.notify_candidate_resign_hint',
 		},
 	});
 	initialSigniture: InputBase<boolean> = new Checkbox({
@@ -84,6 +96,7 @@ export class StageFormComponent implements OnInit {
 		label: 'settings.stages_builder.initial_signature_v3',
 		config: {
 			hideTopLabel: true,
+			mainHint: 'settings.stages_builder.provide_initials_hint',
 		},
 	});
 	associatedAction: InputBase<string> = new Dropdown({
@@ -97,6 +110,7 @@ export class StageFormComponent implements OnInit {
 		label: 'settings.stages_builder.with_routing_doc_v2',
 		config: {
 			hideTopLabel: true,
+			mainHint: 'settings.stages_builder.activate_routing_document_hint',
 		},
 	});
 	joiningDateRequired: InputBase<boolean> = new Checkbox({
@@ -104,6 +118,7 @@ export class StageFormComponent implements OnInit {
 		label: 'settings.stages_builder.joining_date_required_v2',
 		config: {
 			hideTopLabel: true,
+			mainHint: 'settings.stages_builder.candidate_select_joining_date_hint',
 		},
 	});
 	candidateSignatureRequired: InputBase<boolean> = new Checkbox({
@@ -111,6 +126,7 @@ export class StageFormComponent implements OnInit {
 		label: 'settings.stages_builder.candidate_signature_required',
 		config: {
 			hideTopLabel: true,
+			mainHint: 'settings.stages_builder.candidate_signature_required_hint',
 		},
 	});
 	finalApproverSignatureRequired: InputBase<boolean> = new Checkbox({
@@ -118,13 +134,7 @@ export class StageFormComponent implements OnInit {
 		label: 'settings.stages_builder.final_approver_signature_required_v3',
 		config: {
 			hideTopLabel: true,
-		},
-	});
-	ccStakeholders: InputBase<boolean> = new Checkbox({
-		key: 'cc_stakeholders_on_reject',
-		label: 'settings.stages_builder.cc_stakeholders_on_reject_v1',
-		config: {
-			hideTopLabel: true,
+			mainHint: 'settings.stages_builder.final_approver_signature_hint',
 		},
 	});
 	onSiteCandidateSignature: InputBase<boolean> = new Checkbox({
@@ -132,6 +142,7 @@ export class StageFormComponent implements OnInit {
 		label: 'settings.stages_builder.on_site_candidate_signature_v3',
 		config: {
 			hideTopLabel: true,
+			mainHint: 'settings.stages_builder.candidate_visit_office_hint',
 		},
 	});
 	offerLetters: DynamicInput = {
@@ -148,6 +159,7 @@ export class StageFormComponent implements OnInit {
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {
 			hideTopLabel: true,
+			mainHint: 'settings.stages_builder.use_salary_approvers_hint_v1',
 		},
 	};
 	skipCandidateAction: DynamicInput = {
@@ -156,6 +168,7 @@ export class StageFormComponent implements OnInit {
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {
 			hideTopLabel: true,
+			mainHint: 'settings.stages_builder.no_action_required_hint',
 		},
 	};
 	allApproversSignaturesRequired: DynamicInput = {
@@ -164,6 +177,7 @@ export class StageFormComponent implements OnInit {
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {
 			hideTopLabel: true,
+			mainHint: 'settings.stages_builder.all_approvers_signatures_hint',
 		},
 	};
 	salaryToBeOffered: DynamicInput = {
@@ -172,6 +186,7 @@ export class StageFormComponent implements OnInit {
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {
 			hideTopLabel: true,
+			mainHint: 'settings.stages_builder.carry_forward_salary_hint',
 		},
 	};
 
@@ -188,7 +203,6 @@ export class StageFormComponent implements OnInit {
 			customDatePicker: true,
 		},
 	};
-
 	offerLettersInputKeyRef = Math.random();
 
 	selectedAction: StageAction | null = null;
@@ -289,8 +303,8 @@ export class StageFormComponent implements OnInit {
 			initial_signature: stageDetails.initial_signature,
 			final_approver_signature_required: stageDetails.final_approver_signature_required,
 			with_routing_doc: stageDetails.with_routing_doc,
-			cc_stakeholders_on_reject: stageDetails.cc_stakeholders_on_reject,
 			on_site_candidate_signature: stageDetails.on_site_candidate_signature,
+			cc_stakeholders_on_reject: !!stageDetails.cc_stakeholders_on_reject,
 		});
 		if (this.selectedAction?.name === this.ACTIONS.OFFER_CYCLE) {
 			this.loadofferLetters();
@@ -363,7 +377,6 @@ export class StageFormComponent implements OnInit {
 			this.joiningDateRequired,
 			this.finalApproverSignatureRequired,
 			this.candidateSignatureRequired,
-			this.ccStakeholders,
 			this.onSiteCandidateSignature,
 			this.initialSigniture,
 		]);
@@ -424,6 +437,7 @@ export class StageFormComponent implements OnInit {
 								available_for_job_seeker,
 								can_confirm,
 								incharge,
+								incharge_levels,
 								required_field,
 								input_definition,
 								is_sensitive_data,
@@ -431,6 +445,7 @@ export class StageFormComponent implements OnInit {
 								current_approver,
 								document_upload,
 								is_multi_levels_approvers,
+								is_multi_levels_incharge,
 								level1_incharge,
 								level2_incharge,
 								custom_emails,
@@ -438,6 +453,9 @@ export class StageFormComponent implements OnInit {
 								salary_scale_units,
 								dynamic_doc_emails,
 								order,
+								cc_stakeholders,
+								cc_stakeholders_emails,
+								cc_stakeholders_roles,
 							}) => {
 								return {
 									_id,
@@ -478,6 +496,7 @@ export class StageFormComponent implements OnInit {
 									officer_approvers: current_approver?.officer_approvers,
 									document_upload,
 									is_multi_levels_approvers,
+									is_multi_levels_incharge,
 									level1_incharge,
 									level2_incharge,
 									custom_emails,
@@ -485,7 +504,11 @@ export class StageFormComponent implements OnInit {
 									salary_scale_units,
 									is_sensitive_data,
 									dynamic_doc_emails,
+									incharge_levels,
 									order,
+									cc_stakeholders,
+									cc_stakeholders_emails,
+									cc_stakeholders_roles,
 								};
 							},
 						)
@@ -741,12 +764,16 @@ export class StageFormComponent implements OnInit {
 			countries_of_residence: checkListItem.selectedCountryOfResidence?.length
 				? checkListItem.selectedCountryOfResidence?.map((nationality: any) => nationality.key)
 				: undefined,
+
+			cc_stakeholders: !!(
+				checkListItem.cc_stakeholders_roles?.length || checkListItem.cc_stakeholders_emails?.length
+			),
 		};
 	}
 
-	editCheckListItem(category: ActionCategory, checkListToEdit: any, index: number): void {
+	editCheckListItem(category: ActionCategory, checkListToEdit: CheckListItem, index: number): void {
 		const modalReference = this.modalService.open(StageChecklistItemFormComponent, { size: 'xl', centered: true });
-		modalReference.componentInstance.itemObject = checkListToEdit;
+		modalReference.componentInstance.itemObject = objectDeepCopy(checkListToEdit);
 		modalReference.componentInstance.editMode = true;
 		modalReference.componentInstance.salaryScaleLevels = this.salaryScaleLevels;
 		modalReference.result.then(
