@@ -102,6 +102,7 @@ export class WeightedFormComponent implements OnInit, OnDestroy {
 				criteriaField.options = translatedOptionsList.map(({ _id, name }) => ({
 					_id,
 					option: name,
+					disabled: false,
 				}));
 			}
 			const numberOfWeightedFields = this.stageDetails?.weighted_form_fields?.length || 0;
@@ -109,6 +110,7 @@ export class WeightedFormComponent implements OnInit, OnDestroy {
 			if (numberOfWeightedFields > 0) {
 				this.generateWeightedFormFields();
 			}
+			this.disableCriteriaNameOptionWhenSelected();
 		});
 	}
 
@@ -168,6 +170,17 @@ export class WeightedFormComponent implements OnInit, OnDestroy {
 				this.educationLevelsOptions = options;
 			}),
 		);
+	}
+
+	disableCriteriaNameOptionWhenSelected(): void {
+		this.weightedFormFields.valueChanges.subscribe(() => {
+			const selectedCriteriasValues = new Set(
+				this.weightedFormFields.controls.map(control => control?.value?.criteria_id).filter(id => !!id),
+			);
+			this.weightedFormService.inputsSchema
+				.find(field => field.key === 'criteria_id')
+				?.options?.forEach(option => (option.disabled = selectedCriteriasValues.has(option._id)));
+		});
 	}
 
 	ngOnDestroy(): void {
