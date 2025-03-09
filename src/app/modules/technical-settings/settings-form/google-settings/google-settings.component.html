@@ -6,7 +6,7 @@
 		<hyr-dynamic-input-painter
 			[inputData]="googleMeetEnabled"
 			[formGroup]="formGroup"
-			(checkboxUpdated)="googleMeetCheckboxChanged($event.event.control.value)"
+			(checkboxUpdated)="googleMeetCheckboxChanged({ isGoogleMeetEnabled: $event.event.control.value })"
 		></hyr-dynamic-input-painter>
 	</div>
 	<div class="col-md-4">
