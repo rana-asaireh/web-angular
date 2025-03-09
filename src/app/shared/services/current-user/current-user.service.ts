@@ -127,6 +127,7 @@ export class CurrentUserService {
 			([LANGUAGE.EN, LANGUAGE.AR].includes(this.defaultLanguage) ? this.defaultLanguage : LANGUAGE.EN)
 		);
 	}
+
 	getUserPermissions(user?: User): string[] {
 		if (!user) {
 			user = this.getUserData()?.user;
@@ -147,6 +148,7 @@ export class CurrentUserService {
 
 	hasPermission(permission: string, user?: User): boolean {
 		const userPermissions = this.getUserPermissions(user);
+		console.log(this.getUserPermissions(user));
 		if (userPermissions && permission) {
 			return (
 				userPermissions.indexOf(permission.toLocaleLowerCase()) > -1 ||
