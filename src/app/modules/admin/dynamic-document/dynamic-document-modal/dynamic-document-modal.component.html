@@ -1,4 +1,4 @@
-<hyr-modal-wrapper [modalSchema]="modalSchema">
+<hyr-modal-wrapper [modalSchema]="modalSchema" *ngIf="dynamicDocument?._id">
 	<ng-template #itemTemplate>
 		<div class="w-100 p-4 overflow-x-auto">
 			<hyr-html-preview

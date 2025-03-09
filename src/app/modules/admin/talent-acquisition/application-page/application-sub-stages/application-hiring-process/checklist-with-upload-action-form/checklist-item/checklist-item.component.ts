@@ -1002,7 +1002,6 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		modal.componentInstance.checkListItem = this.item;
 		modal.componentInstance.currentStage = this.currentStage;
 		modal.componentInstance.hospital = this.itemValue?.hospital;
-		modal.componentInstance.modalSchema.title = ' ';
 		modal.result
 			.then(
 				(result: { answer: any; document_content?: string }) => {
