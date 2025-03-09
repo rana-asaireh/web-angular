@@ -1775,12 +1775,12 @@ export class StageChecklistItemFormComponent implements OnInit {
 			officers: this.officers,
 		});
 		const inchargeLevels = this?.form?.value?.inchargeLevels;
-		console.log('inchargeLevels', inchargeLevels);
-		const inchargeOfficers = inchargeLevels?.[inchargeLevels?.length - 1]?.incharge_officers || [];
+		const incharageLevelsLastIndex = inchargeLevels?.length - 1;
+		const inchargeOfficers = inchargeLevels?.[incharageLevelsLastIndex]?.incharge_officers || [];
 		const officerApprovers = this?.form?.value?.levels?.[0]?.officer_approvers || [];
 		this.selectedUsers = [...inchargeOfficers, ...officerApprovers];
 		const availableOptions: Option[] = this.filterAvailableOfficersOptions();
-		this.inchargeOfficersInputs[0].options = availableOptions;
+		this.inchargeOfficersInputs[incharageLevelsLastIndex].options = availableOptions;
 		this.inchargeOfficers = { ...this.inchargeOfficers, options: availableOptions };
 		this.officerApprovers = {
 			...this.officerApprovers,
