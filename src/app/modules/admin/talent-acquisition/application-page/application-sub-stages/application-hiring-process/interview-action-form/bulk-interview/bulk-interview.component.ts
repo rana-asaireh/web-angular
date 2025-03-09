@@ -979,8 +979,9 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 			config: {
 				classes: 'w-100',
 				isDisabled,
+				removeControllerOnDestroy: true,
 			},
-			value,
+			...(value && { answer: [`${value}`] }),
 		};
 	}
 
@@ -999,6 +1000,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 				hideTopLabel: true,
 				classes: 'w-100',
 				isSwitch: true,
+				removeControllerOnDestroy: true,
 			},
 			value,
 		};
