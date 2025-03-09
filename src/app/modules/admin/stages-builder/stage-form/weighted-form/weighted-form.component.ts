@@ -177,9 +177,13 @@ export class WeightedFormComponent implements OnInit, OnDestroy {
 			const selectedCriteriasValues = new Set(
 				this.weightedFormFields.controls.map(control => control?.value?.criteria_id).filter(id => !!id),
 			);
-			this.weightedFormService.inputsSchema
-				.find(field => field.key === 'criteria_id')
-				?.options?.forEach(option => (option.disabled = selectedCriteriasValues.has(option._id)));
+			const criteriaOptions = this.weightedFormService.inputsSchema.find(field => field.key === 'criteria_id');
+			if (criteriaOptions) {
+				criteriaOptions.options = criteriaOptions.options?.map(option => ({
+					...option,
+					disabled: selectedCriteriasValues.has(option._id),
+				}));
+			}
 		});
 	}
 
