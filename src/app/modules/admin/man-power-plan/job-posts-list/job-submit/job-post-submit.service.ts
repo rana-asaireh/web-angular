@@ -497,7 +497,7 @@ export class JobPostSubmitService {
 					certificates: jobPost.extra_details.certifications?.map(certificate => certificate._id),
 					contract_type: jobPost.extra_details.contract_type?._id,
 					contract_typeItem: jobPost.extra_details.contract_type,
-					hiring_program: jobPost?.extra_details?.hiring_program?._id,
+					hiring_program: jobPost?.extra_details?.original_hiring_program?._id,
 			  }
 			: null;
 		const preferable = jobPost.preferable

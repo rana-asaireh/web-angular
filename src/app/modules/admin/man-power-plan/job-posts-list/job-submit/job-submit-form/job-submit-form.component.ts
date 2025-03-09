@@ -3446,7 +3446,8 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	hiringProgramChanged({ value }: { value: string }): void {
 		const currentHiringProgram = this.hiringProgramsList.find(({ _id }) => _id === value);
 		const stageTemplateId = currentHiringProgram?.stage_template;
-		if (stageTemplateId) {
+		const canChangeStageTemplate = (!this.numberOfApplications || this.isCopy) && this.canEditOnPublish;
+		if (canChangeStageTemplate && stageTemplateId) {
 			this.stageTemplateId = stageTemplateId;
 			this.form.patchValue({ stage_template: this.stageTemplateId });
 			this.stageTemplateRetrigger = Math.random();
