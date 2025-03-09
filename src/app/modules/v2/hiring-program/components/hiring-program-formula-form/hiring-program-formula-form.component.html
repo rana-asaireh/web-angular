@@ -28,7 +28,7 @@
 	></hyr-button>
 </div>
 <div class="row row-gap-2 px-3 pb-3 border-bottom">
-	<div class="col-3">
+	<div class="col-xl-3">
 		<hyr-dynamic-input-painter
 			[inputData]="jobseekerInputFieldsDropdown"
 			[formGroup]="hiringProgramFormGroup"
@@ -36,7 +36,7 @@
 			(dropDownChanged)="hiringProgramFormulaChanged({ value: $event.event.id })"
 		></hyr-dynamic-input-painter>
 	</div>
-	<div class="col-3" *ngIf="isSelectedMatchingFormulaComposite">
+	<div class="col-xl-3" *ngIf="isSelectedMatchingFormulaComposite">
 		<hyr-dynamic-input-painter
 			[inputData]="jobseekerInputSubFields"
 			[formGroup]="hiringProgramFormGroup"
@@ -44,7 +44,7 @@
 			[keyReference]="jobseekerInputSubFields?.keyReference"
 		></hyr-dynamic-input-painter>
 	</div>
-	<div class="col-3" *ngIf="hiringProgramFormGroup?.value?.jobpost_dropdown !== SALARY_SCALE_UNITS_KEY">
+	<div class="col-xl-3" *ngIf="hiringProgramFormGroup?.value?.jobpost_dropdown !== SALARY_SCALE_UNITS_KEY">
 		<hyr-dynamic-input-painter
 			[inputData]="relationDropdown"
 			[formGroup]="hiringProgramFormGroup"
@@ -52,7 +52,7 @@
 		></hyr-dynamic-input-painter>
 	</div>
 	<div
-		class="col-3"
+		class="col-xl-3"
 		*ngIf="
 			selectedJobseekerFieldInput &&
 			showComparisonValuesInput &&
