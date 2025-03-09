@@ -219,6 +219,7 @@
         "not_looking_but_open": "لا يبحث ولكنه متاح",
         "select_first_page": "حدد الصفحة الأولى",
         "select_all_pages": "حدد كل الصفحات",
+        "select_current_page": "حدد الصفحة الحالية",
         "export_to_excel": "تصدير إلى اكسل",
         "save_search": "حفظ البحث",
         "last_seen": "اخر ظهور",

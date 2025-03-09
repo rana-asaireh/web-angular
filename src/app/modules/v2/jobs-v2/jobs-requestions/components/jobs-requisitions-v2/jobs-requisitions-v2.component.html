@@ -34,10 +34,13 @@
 		[websiteSettings]="websiteSettings"
 		[totalPages]="jobPostList.totalPages"
 		[selectedJobs]="selectedJobs"
+		[selectedJobPostList]="selectedJobPostList"
 		[jobPostList]="jobPostList.docs"
 		(selectCurrentPage)="onSelectFirstPage($event)"
-		(selectAllPages)="onSelectAllPages()"
+		(selectAllPages)="onSelectAllPages({ isSelected: $event })"
 		(dataReseted)="dataReseted()"
+		[isCurrentPageSelected]="isCurrentPageSelected"
+		[jobPostList]="jobPostList.docs"
 	>
 	</hyr-job-post-selection>
 </div>
@@ -56,6 +59,19 @@
 					<div
 						class="d-flex flex-wrap flex-sm-nowrap align-items-baseline align-items-xl-center col-xl gap-1"
 					>
+						<ng-container *ngIf="jobPost?.latest_status?.status?.name === JOB_STATUS.REQUESTED_PENDING">
+							<hyr-form-input
+								[input]="pendingJobsCheckboxes[jobPost._id]"
+								(checkboxUpdated)="
+									pendingJobCheckboxUpdated({
+										isChecked: $event.control.value,
+										jobPost
+									})
+								"
+								[form]="form"
+							></hyr-form-input>
+						</ng-container>
+
 						<hyr-job-post-number [jobPostNumber]="jobPost?.job_post_number"></hyr-job-post-number>
 
 						<div class="fs-17 w-100 text-capitalize text-left font-weight-bold">

@@ -610,6 +610,7 @@
         "selected_candidates": "Selected Candidates",
         "select_all_pages": "Select all pages",
         "select_first_page": "Select first page",
+        "select_current_page": "Select current page",
         "please_select_applications_first": "Please select applications first",
         "documents": "Documents",
         "date_of_upload": "Date of upload",

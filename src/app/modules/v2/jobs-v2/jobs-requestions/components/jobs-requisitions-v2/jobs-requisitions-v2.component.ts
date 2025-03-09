@@ -22,6 +22,7 @@ import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { scrollTo } from '@shared/utilities/scroll-to';
 import { Option } from '@shared/components/form-inputs/input-base';
 import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
+import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 @Component({
 	selector: 'hyr-jobs-requisitions-v2',
 	templateUrl: './jobs-requisitions-v2.component.html',
@@ -74,6 +75,10 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 		openModal: (event: EditJobPostEvent) => this.openDetails(event),
 		deleteJob: (event: EditJobPostEvent) => this.deleteJobPostItem(event),
 	};
+	pendingJobsCheckboxes: { [key: string]: Checkbox } = {};
+	isCurrentPageSelected = false;
+	selectedJobPostList: JobPost[] = [];
+	allPendingJobs: JobPost[] = [];
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -252,8 +257,9 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 					this.searchData = data;
 					this.filtersV2Service.allAggregations = data?.all_aggregations;
 					this.jobPostList = this.filtersV2Service.formatElasticHits(data.hits);
+					this.createPendingJobsCheckboxes();
 					if (this.selectAllJobs) {
-						this.setAllSelected();
+						this.setAllSelectedPendingJobs({ isSelected: this.selectAllJobs });
 					}
 					this.paginationService.setPagination(
 						this.paginationService.pagination?.page,
@@ -265,6 +271,7 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 						this.filtersV2Service.deleteQueryParamWithRemoveFromBrowserHistory('scrollTop');
 					}
 					this.isLoading = false;
+					this.getPendingJobs();
 				},
 				() => {
 					this.isLoading = false;
@@ -272,11 +279,26 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 			);
 	}
 
-	setAllSelected(): void {
+	createPendingJobsCheckboxes(): void {
+		this.jobPostListService.createPendingJobsCheckboxes({
+			jobPostListDocs: this.jobPostList?.docs,
+			pendingJobsCheckboxes: this.pendingJobsCheckboxes,
+			form: this.form,
+			inputsGenerator: this.inputsGenerator,
+		});
+
+		if (!this.selectAllJobs) {
+			this.selectedJobs = [];
+		}
+	}
+
+	setAllSelectedPendingJobs({ isSelected }: { isSelected: boolean }): void {
 		// set all jobs with status Request pending as selected by default if use click on select all pages
-		this.jobPostList?.docs
-			?.filter((job: JobPost) => job?.latest_status?.status?.name === JOB_STATUS.REQUESTED_PENDING)
-			.map((job: JobPost) => (job.jobSelected = true));
+		this.jobPostListService.setAllSelectedPendingJobs({
+			jobPostListDocs: this.jobPostList?.docs,
+			form: this.form,
+			isSelected,
+		});
 	}
 
 	changePage(event: number): void {
@@ -297,11 +319,7 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 		this.loadPosts();
 	}
 
-	jobPostSelectionUpdated(id: string): void {
-		if (this.selectAllJobs) {
-			// if select all, we add prefix for id to indicate that this IDS is excluded from the selections.
-			id = 'EX-' + id;
-		}
+	jobPostSelectionUpdated({ id }: { id: string }): void {
 		const index = this.selectedJobs.indexOf(id);
 		if (index === -1) {
 			this.selectedJobs.push(id);
@@ -310,12 +328,34 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 		}
 		// to force onchange in selection component, we need to change ref
 		this.selectedJobs = [...this.selectedJobs];
+		this.isCurrentPageSelected = this.selectedJobs.length === 0;
 	}
 
-	onSelectAllPages(): void {
-		this.selectAllJobs = !this.selectAllJobs;
+	onSelectAllPages({ isSelected }: { isSelected: boolean }): void {
+		this.selectAllJobs = isSelected;
 		this.selectedJobs = [];
-		this.setAllSelected();
+		this.setAllSelectedPendingJobs({ isSelected });
+		if (isSelected) {
+			this.selectedJobs = this.allPendingJobs.map(({ _id }) => _id);
+			this.selectedJobPostList = this.allPendingJobs;
+		} else {
+			this.selectedJobs = [];
+			this.selectedJobPostList = [];
+		}
+	}
+
+	getPendingJobs(): void {
+		this.jobPostListService
+			.getAllPendingJobs({
+				ids: [],
+				fetch_only: true,
+			})
+			.subscribe(
+				pedningJobs => {
+					this.allPendingJobs = pedningJobs;
+				},
+				() => {},
+			);
 	}
 
 	onSelectFirstPage(event: boolean): void {
@@ -332,10 +372,12 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 			} else {
 				job.jobSelected = false;
 			}
+			this.form.get(job._id)?.setValue(event);
 		});
 		if (!event) {
 			this.selectedJobs = [];
 		}
+		this.selectedJobPostList = this.allPendingJobs.filter(({ _id }) => this.selectedJobs.includes(_id));
 	}
 
 	openJobPostSubmit({ jobPost, requestJob }: EditJobPostEvent): void {
@@ -370,6 +412,22 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 	dataReseted(): void {
 		this.selectAllJobs = false;
 		this.loadPosts();
+	}
+
+	createJobCheckbox({ job }: { job: JobPost }): Checkbox {
+		return this.jobPostListService.createJobCheckbox({ _id: job._id, jobSelected: job.jobSelected ?? false });
+	}
+
+	pendingJobCheckboxUpdated({
+		isChecked,
+		jobPost: { _id: jobId, ...jobPost },
+	}: {
+		isChecked: boolean;
+		jobPost: JobPost;
+	}): void {
+		jobPost.jobSelected = isChecked;
+		this.form.get(jobId)?.setValue(isChecked);
+		this.jobPostSelectionUpdated({ id: jobId });
 	}
 
 	ngOnDestroy(): void {
