@@ -1,4 +1,4 @@
-<div class="d-flex flex-column gap-2">
+<div class="d-flex flex-column gap-2" *ngIf="interview">
 	<div *ngIf="!isjobSeekerView">
 		<label class="font-weight-bolder"> {{ 'talent_acquisition.interview_date_and_time' | translate }} </label>
 		<hyr-button
