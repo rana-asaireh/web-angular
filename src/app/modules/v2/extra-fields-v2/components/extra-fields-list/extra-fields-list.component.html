@@ -7,15 +7,14 @@
 		[searchInputValue]="searchInputValue"
 	>
 		<ng-template #item>
-			<div class="pr-2 w-100">
-				<hyr-shared-filters [filter]="selectedFilter"></hyr-shared-filters>
-			</div>
+			<hyr-shared-filters class="mr-lg-1 w-lg-100" [filter]="selectedFilter"></hyr-shared-filters>
 			<hyr-button
 				*ngIf="canCreate"
-				icon="ri-add-circle-fill"
 				size="btn-lg"
 				label="others.create_new_v2"
-				blockOn="lg"
+				[block]="true"
+				class="w-lg-100"
+				icon="ri-add-circle-fill"
 				routerLink="./create"
 			>
 			</hyr-button>
