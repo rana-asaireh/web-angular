@@ -352,13 +352,23 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 
 	saveFormDataToTemplateData(): void {
 		if (this.formGroup && this.templateData && this.selectedLanguage) {
-			if (!this.templateData.translations) {
-				this.templateData.translations = {};
+			let templateTranslations = this.templateData.translations;
+
+			if (!templateTranslations) {
+				templateTranslations = {};
 			}
 
 			if (this.alertType === ALERT_TYPE.EMAIL) {
-				this.templateData.translations[this.selectedLanguage] = {
-					...this.templateData.translations[this.selectedLanguage],
+				this.templateData = {
+					...this.templateData,
+					translations: {
+						...templateTranslations,
+						[this.selectedLanguage]: {
+							...templateTranslations?.[this.selectedLanguage],
+							subject: this.subjectValue,
+							content: this.editorContent,
+						},
+					},
 					subject: this.subjectValue,
 					content: this.editorContent,
 				};
