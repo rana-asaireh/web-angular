@@ -691,7 +691,6 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 	}
 
 	openOffersDetailsModal({ isRejectedOfferType = true }: { isRejectedOfferType?: boolean }): void {
-		isRejectedOfferType;
 		this.modal = this.dashboardV2Service.openOffersModal({ isRejectedOfferType });
 		this.modal.componentInstance.dashboardFilterQueryString = this.route.snapshot.queryParams;
 		this.modal.componentInstance.isShowSearchInput = false;
@@ -702,7 +701,6 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 		this.modal.componentInstance.pageChanged.subscribe((data: FilterPayload) => {
 			this.prepareOfferForLoad({
 				...data,
-				isRejectedOfferType: this.modal?.componentInstance?.isRejectedOfferType || false,
 			});
 		});
 	}
@@ -728,7 +726,7 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 			...(acceptance_date_from?.day && { acceptance_date_from: yearMonthDay(acceptance_date_from) }),
 			...(acceptance_date_to?.day && { acceptance_date_to: yearMonthDay(acceptance_date_to) }),
 		};
-		this.loadOffers(objectWithoutNullableDataV2(params), isRejectedOfferType || false);
+		this.loadOffers(objectWithoutNullableDataV2(params), isRejectedOfferType ?? true);
 	}
 
 	loadOffers(params: { page?: number; job_title?: string }, isRejectedOfferType: boolean): void {
