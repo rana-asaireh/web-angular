@@ -42,16 +42,12 @@
 	</div>
 </div>
 
-<ng-template #orgStructureDetails let-name="name" let-levelName="levelName" let-currentLanguage="currentLanguage">
+<ng-template #orgStructureDetails let-name="name" let-levelName="levelName">
 	<span
 		class="text-left pl-0 text-truncate-lg-one-line word-break-all"
 		[ngbTooltip]="name | viewToolTip"
 		placement="bottom"
-		[ngClass]="[
-			levelName
-				? 'fs-14 font-weight-bold ' + (currentLanguage === LANGUAGE.AR ? 'pl-2 ' : 'pr-2 ')
-				: 'fs-12 text-left text-color'
-		]"
+		[ngClass]="[levelName ? 'fs-14 font-weight-bold pr-2 ' : 'fs-12 text-left text-color']"
 	>
 		{{ name }}
 	</span>
