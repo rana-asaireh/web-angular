@@ -40,7 +40,6 @@
 			(selectItem)="onItemSelected($event)"
 			[pattern]="input?.validation?.pattern || '.*'"
 			[maxlength]="input?.validation?.maxNumberLength ? input?.validation?.maxNumberLength : null"
-			title=""
 		/>
 	</div>
 	<ng-container [ngTemplateOutlet]="errorMsg"> </ng-container>
@@ -85,7 +84,6 @@
 				(keyup)="keyup()"
 				(blur)="onBlur()"
 				aria-describedby="ats-text-input"
-				title=""
 			/>
 		</div>
 	</div>
