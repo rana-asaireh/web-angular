@@ -170,6 +170,7 @@ export class HiringProgramFormulaFormComponent implements OnInit {
 				isHasValueRelationSelected: hasValueRelation,
 			});
 			this.selectedJobseekerFieldInput = undefined;
+			this.relationDropdown = this.hiringProgramService.initializeRelationDropdown({});
 		} else {
 			this.selectedJobseekerFieldInput = this.selectedMatchingFormula;
 		}

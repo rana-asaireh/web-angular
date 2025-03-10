@@ -68,10 +68,10 @@ export class HiringProgramService {
 			{ id: 'minimum_education', key: 'settings.dropdown_values.minimum_education', prefix: 'extra_details.' },
 			{
 				id: 'years_of_experience_from',
-				key: 'man_power_plan.years_of_experience_from',
+				key: 'fields_list.years_of_experience_from',
 				prefix: 'extra_details.',
 			},
-			{ id: 'years_of_experience_to', key: 'man_power_plan.years_of_experience_to', prefix: 'extra_details.' },
+			{ id: 'years_of_experience_to', key: 'fields_list.years_of_experience_to', prefix: 'extra_details.' },
 			{ id: SALARY_SCALE_UNITS_KEY, key: 'man_power_plan.salary_scale_units' },
 		];
 		return options.map(({ id, key, prefix }) => ({

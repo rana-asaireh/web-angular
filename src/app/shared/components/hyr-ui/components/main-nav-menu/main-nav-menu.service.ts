@@ -368,7 +368,7 @@ export class MainNavMenuService {
 						}),
 					},
 					{
-						title: 'settings.hiring_program.hiring_program',
+						title: 'settings.hiring_program.hiring_programs',
 						link: '/admin/hiring-program',
 						hasPermission:
 							this.currentUserService.hasPermission(ADMIN_ROLES.HIRING_PROGRAM_LIST) &&
