@@ -1,5 +1,4 @@
 import { apiPaths } from '@shared/api-paths';
-import { COMPANY_COLORS } from '@shared/constants/general';
 import { CONTROLLER_TYPES, IMAGE_EXTENSIONS, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { ENABLE_SHARE_WTIH_CLIENT_KEY } from '@shared/constants/website-settings';
 import { ApiPaths } from '@shared/models/dropdown-values.model';
@@ -50,6 +49,13 @@ const {
 	hiringTypes,
 	company,
 } = apiPaths.admin.dropdownValues;
+
+const COMPANY_COLORS = {
+	HEADING_BACKGROUND: '#194156',
+	CONTENT_BACKGROUND: '#d4ebf4',
+	CONTENT_COLOR: '#333333',
+	HEADING_COLOR: '#ffffff',
+};
 
 export const dropDownsSchema: DropdownSchema = {
 	job_post: {
