@@ -25,6 +25,7 @@ export class WeightedFormComponent implements OnInit, OnDestroy {
 
 	numberOfWeightedFormFields!: Counter;
 	FIELD_INDEX_DECIMAL_FORMAT = FIELD_INDEX_DECIMAL_FORMAT;
+	keyReference = 0;
 
 	constructor(
 		public weightedFormService: WeightedFormService,
@@ -65,6 +66,7 @@ export class WeightedFormComponent implements OnInit, OnDestroy {
 			item: { auto_calculated: false },
 			controlName: 'weightedFormFields',
 		});
+		this.disableCriteriaNameSelectedOptions();
 	}
 
 	removeLastWeightedFormField(): void {
@@ -92,6 +94,8 @@ export class WeightedFormComponent implements OnInit, OnDestroy {
 	weightedAutoCalculatedFormFieldChanged({ index }: { index: number }): void {
 		this.criteriaFields[index] = [];
 		this.criteriaFieldsUpdated.emit(this.criteriaFields);
+		this.disableCriteriaNameSelectedOptions();
+		this.keyReference = Math.random();
 	}
 
 	loadWeightedFormCriterias(): void {
@@ -110,7 +114,6 @@ export class WeightedFormComponent implements OnInit, OnDestroy {
 			if (numberOfWeightedFields > 0) {
 				this.generateWeightedFormFields();
 			}
-			this.disableCriteriaNameOptionWhenSelected();
 		});
 	}
 
@@ -172,19 +175,15 @@ export class WeightedFormComponent implements OnInit, OnDestroy {
 		);
 	}
 
-	disableCriteriaNameOptionWhenSelected(): void {
-		this.weightedFormFields.valueChanges.subscribe(() => {
-			const selectedCriteriasValues = new Set(
-				this.weightedFormFields.controls.map(control => control?.value?.criteria_id).filter(id => !!id),
-			);
-			const criteriaOptions = this.weightedFormService.inputsSchema.find(field => field.key === 'criteria_id');
-			if (criteriaOptions) {
-				criteriaOptions.options = criteriaOptions.options?.map(option => ({
-					...option,
-					disabled: selectedCriteriasValues.has(option._id),
-				}));
-			}
-		});
+	disableCriteriaNameSelectedOptions(): void {
+		const selectedCriteriasValues = new Set(
+			this.weightedFormFields.controls.map(control => control?.value?.criteria_id).filter(id => !!id),
+		);
+		const criteriaOptions = this.weightedFormService.inputsSchema[2];
+		this.weightedFormService.inputsSchema[2].options = criteriaOptions.options?.map(option => ({
+			...option,
+			disabled: selectedCriteriasValues.has(option._id),
+		}));
 	}
 
 	ngOnDestroy(): void {

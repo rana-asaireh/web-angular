@@ -17,6 +17,7 @@ export class WeightedStageCriteriaFieldsModalComponent implements OnInit {
 	modalSchema: ModalWrapper = { title: 'settings.stages_builder.calculations' };
 	formGroup = new FormGroup({});
 	inputsSchema: DynamicInput[] = [];
+	keyReference = 0;
 
 	constructor(private weightedFormService: WeightedFormService, private modalService: NgbActiveModal) {}
 
@@ -79,6 +80,7 @@ export class WeightedStageCriteriaFieldsModalComponent implements OnInit {
 			formGroup?.get('id')?.reset();
 		}
 		this.disableUnusedOptions();
+		this.keyReference = Math.random();
 	}
 
 	submitForm(): void {
