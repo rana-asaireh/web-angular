@@ -95,7 +95,11 @@ export class DashboardModalComponent implements OnInit {
 	}
 
 	changePage($event: number): void {
-		this.pageChanged.emit({ page: $event, ...objectWithoutNullableDataV2(this.formGroup.value) });
+		this.pageChanged.emit({
+			page: $event,
+			...objectWithoutNullableDataV2(this.formGroup.value),
+			isRejectedOfferType: this.isRejectedOfferType,
+		});
 	}
 
 	generateParams(searchParams: any, isReset = false): void {
