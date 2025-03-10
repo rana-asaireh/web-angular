@@ -357,6 +357,7 @@
         "approve_vacancy_confirmation": "هل أنت متأكد أنك تريد الموافقة على هذا الشاغر؟",
         "reject_vacancy_confirmation": "هل أنت متأكد أنك تريد رفض هذا الشاغر؟",
         "vacancy_approved_successfully": "تمت الموافقة على الشاغر بنجاح!",
-        "vacancy_rejected_successfully": "تم رفض الشاغر بنجاح!"
+        "vacancy_rejected_successfully": "تم رفض الشاغر بنجاح!",
+        "salary_scale_units": "وحدات سلم الرواتب"
     }
 }
