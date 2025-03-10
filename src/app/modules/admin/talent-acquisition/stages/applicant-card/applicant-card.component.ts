@@ -39,6 +39,7 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 	@Output() applicantToggled = new EventEmitter();
 	@Output() reloadApplication = new EventEmitter();
 
+	primaryActionKeys = ['move_candidate_to_next_stage', 'view_documents', 'reject_applicant'];
 	internalDatabaseSectionCollapsed = true;
 	defaultCurrency = '';
 	currentStageName: Stage | undefined;

@@ -21,7 +21,7 @@
 					[jobDetails]="jobDetails"
 					(tagsAdded)="generateTags($event)"
 					(actionPerformed)="reloadApplication.emit($event)"
-					[primaryActionKeys]="['move_candidate_to_next_stage', 'view_documents', 'reject_applicant']"
+					[primaryActionKeys]="primaryActionKeys"
 					collapseOn="xxl"
 				></hyr-applicant-actions-list>
 				<div
