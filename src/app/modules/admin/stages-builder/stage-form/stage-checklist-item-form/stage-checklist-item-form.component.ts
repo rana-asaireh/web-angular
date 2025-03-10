@@ -1105,35 +1105,6 @@ export class StageChecklistItemFormComponent implements OnInit {
 						key: this.officerCanConfirm.key,
 						dependingOnKey: this.recruiterCanConfirm.key,
 					});
-
-					// enable upload from recruiter if all is selected.
-					if (
-						lastInchargeLevel?.[this.uploadFromRecruiter.key] &&
-						lastInchargeLevel?.[this.uploadFromAgency.key] &&
-						lastInchargeLevel?.[this.uploadFromCandidate.key] &&
-						lastInchargeLevel?.[this.uploadFromOfficer.key]
-					) {
-						// reEnable uploadFromRec since it disabled above
-						this.levels.controls[0].get(this.officerCanConfirm.key)?.disable();
-						this.inchargeLevels.controls[lastInchargeLevel]?.get(this.uploadFromRecruiter.key)?.enable();
-						this.inchargeLevels.controls[lastInchargeLevel]
-							?.get(this.uploadFromRecruiter.key)
-							?.setValue(true);
-						this.enableDisableControl(this.recruiterCanConfirm.key, true, true);
-					}
-					// if only recruiter. disable the rest
-					if (
-						lastInchargeLevel?.[this.uploadFromRecruiter.key] &&
-						!lastInchargeLevel?.[this.uploadFromAgency.key] &&
-						!lastInchargeLevel?.[this.uploadFromCandidate.key] &&
-						!lastInchargeLevel?.[this.uploadFromOfficer.key] &&
-						formValue[this.availableForJobSeeker.key]
-					) {
-						this.enableDisableControl(this.recruiterCanConfirm.key, false);
-						this.enableDisableControl(this.agencyCanConfirm.key, false);
-						this.enableDisableControl(this.officerCanConfirm.key, false);
-						this.enableDisableControl(this.candidateCanConfirm.key, true);
-					}
 				}
 			}
 		} else {
@@ -1168,6 +1139,31 @@ export class StageChecklistItemFormComponent implements OnInit {
 			this.enableDisableControl(this.candidateCanConfirm.key, !lastInchargeLevel?.[this.uploadFromCandidate.key]);
 			this.enableDisableControl(this.officerCanConfirm.key, true);
 			this.enableDisableControl(this.hiringManagerCanConfirm.key, true);
+
+			if (
+				!lastInchargeLevel?.[this.uploadFromRecruiter.key] &&
+				lastInchargeLevel?.[this.uploadFromAgency.key] &&
+				lastInchargeLevel?.[this.uploadFromCandidate.key] &&
+				lastInchargeLevel?.[this.uploadFromOfficer.key]
+			) {
+				// reEnable uploadFromRec since it disabled above
+				this.levels.controls[0].get(this.officerCanConfirm.key)?.disable();
+				this.enableDisableControl(this.uploadFromRecruiter.key, true, true);
+				this.enableDisableControl(this.recruiterCanConfirm.key, true, true);
+			}
+			// if only recruiter. disable the rest
+			if (
+				lastInchargeLevel?.[this.uploadFromRecruiter.key] &&
+				!lastInchargeLevel?.[this.uploadFromAgency.key] &&
+				!lastInchargeLevel?.[this.uploadFromCandidate.key] &&
+				!lastInchargeLevel?.[this.uploadFromOfficer.key] &&
+				formValue[this.availableForJobSeeker.key]
+			) {
+				this.enableDisableControl(this.recruiterCanConfirm.key, false);
+				this.enableDisableControl(this.agencyCanConfirm.key, false);
+				this.enableDisableControl(this.officerCanConfirm.key, false);
+				this.enableDisableControl(this.candidateCanConfirm.key, true);
+			}
 		}
 
 		this.enableDisableOfficersDropdown();
