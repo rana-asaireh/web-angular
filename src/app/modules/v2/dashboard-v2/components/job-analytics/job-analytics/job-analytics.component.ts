@@ -699,9 +699,7 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 			this.prepareOfferForLoad(data);
 		});
 		this.modal.componentInstance.pageChanged.subscribe((data: FilterPayload) => {
-			this.prepareOfferForLoad({
-				...data,
-			});
+			this.prepareOfferForLoad(data);
 		});
 	}
 
