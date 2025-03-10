@@ -1,6 +1,6 @@
 import { apiPaths } from '@shared/api-paths';
 import { CONTROLLER_TYPES, IMAGE_EXTENSIONS, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
-import { COLORS, ENABLE_SHARE_WTIH_CLIENT_KEY } from '@shared/constants/website-settings';
+import { ENABLE_SHARE_WTIH_CLIENT_KEY } from '@shared/constants/website-settings';
 import { ApiPaths } from '@shared/models/dropdown-values.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 
@@ -50,11 +50,12 @@ const {
 	company,
 } = apiPaths.admin.dropdownValues;
 
-//TODO: Prevent duplication , used in other place
-const primaryColor = getComputedStyle(document.documentElement).getPropertyValue(COLORS.primary);
-const seconderyColor = getComputedStyle(document.documentElement).getPropertyValue(COLORS.secondary);
-const headingsColor = getComputedStyle(document.documentElement).getPropertyValue(COLORS.headings);
-const bodyColor = getComputedStyle(document.documentElement).getPropertyValue(COLORS.bodyColor);
+const COMPANY_COLORS = {
+	HEADING_BACKGROUND: '#194156',
+	CONTENT_BACKGROUND: '#d4ebf4',
+	CONTENT_COLOR: '#333333',
+	HEADING_COLOR: '#ffffff',
+};
 
 export const dropDownsSchema: DropdownSchema = {
 	job_post: {
@@ -82,25 +83,25 @@ export const dropDownsSchema: DropdownSchema = {
 					key: 'primary_color',
 					type: CONTROLLER_TYPES.COLOR_PICKER,
 					label: 'settings.dropdown_values.company_colors.heading_background',
-					value: primaryColor,
+					value: COMPANY_COLORS.HEADING_BACKGROUND,
 				},
 				{
 					key: 'secondary_color',
 					type: CONTROLLER_TYPES.COLOR_PICKER,
 					label: 'settings.dropdown_values.company_colors.content_background_color',
-					value: seconderyColor,
+					value: COMPANY_COLORS.CONTENT_BACKGROUND,
 				},
 				{
 					key: 'text_color',
 					type: CONTROLLER_TYPES.COLOR_PICKER,
 					label: 'settings.dropdown_values.company_colors.content_color',
-					value: headingsColor,
+					value: COMPANY_COLORS.CONTENT_COLOR,
 				},
 				{
 					key: 'heading_color',
 					type: CONTROLLER_TYPES.COLOR_PICKER,
 					label: 'settings.dropdown_values.company_colors.heading_color',
-					value: bodyColor,
+					value: COMPANY_COLORS.HEADING_COLOR,
 				},
 			],
 			schemaConfig: { dependsOnWebsiteSettingKey: ENABLE_SHARE_WTIH_CLIENT_KEY },
