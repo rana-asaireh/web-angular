@@ -25,6 +25,7 @@ export class WeightedFormComponent implements OnInit, OnDestroy {
 
 	numberOfWeightedFormFields!: Counter;
 	FIELD_INDEX_DECIMAL_FORMAT = FIELD_INDEX_DECIMAL_FORMAT;
+	keyReference = 0;
 
 	constructor(
 		public weightedFormService: WeightedFormService,
@@ -65,6 +66,7 @@ export class WeightedFormComponent implements OnInit, OnDestroy {
 			item: { auto_calculated: false },
 			controlName: 'weightedFormFields',
 		});
+		this.disableCriteriaNameSelectedOptions();
 	}
 
 	removeLastWeightedFormField(): void {
@@ -92,6 +94,8 @@ export class WeightedFormComponent implements OnInit, OnDestroy {
 	weightedAutoCalculatedFormFieldChanged({ index }: { index: number }): void {
 		this.criteriaFields[index] = [];
 		this.criteriaFieldsUpdated.emit(this.criteriaFields);
+		this.disableCriteriaNameSelectedOptions();
+		this.keyReference = Math.random();
 	}
 
 	loadWeightedFormCriterias(): void {
@@ -102,6 +106,7 @@ export class WeightedFormComponent implements OnInit, OnDestroy {
 				criteriaField.options = translatedOptionsList.map(({ _id, name }) => ({
 					_id,
 					option: name,
+					disabled: false,
 				}));
 			}
 			const numberOfWeightedFields = this.stageDetails?.weighted_form_fields?.length || 0;
@@ -168,6 +173,17 @@ export class WeightedFormComponent implements OnInit, OnDestroy {
 				this.educationLevelsOptions = options;
 			}),
 		);
+	}
+
+	disableCriteriaNameSelectedOptions(): void {
+		const selectedCriteriasValues = new Set(
+			this.weightedFormFields.controls.map(control => control?.value?.criteria_id).filter(id => !!id),
+		);
+		const criteriaOptions = this.weightedFormService.inputsSchema[2];
+		this.weightedFormService.inputsSchema[2].options = criteriaOptions.options?.map(option => ({
+			...option,
+			disabled: selectedCriteriasValues.has(option._id),
+		}));
 	}
 
 	ngOnDestroy(): void {

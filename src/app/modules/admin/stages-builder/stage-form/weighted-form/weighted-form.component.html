@@ -28,6 +28,7 @@
 							[formGroup]="levelGroup({ index: i })"
 							[inputData]="inputField | DynamicInputSchemaFillAnswer : levelGroup({ index: i }).value?.[inputField.key]"
 							(dropDownChanged)="weightedAutoCalculatedFormFieldChanged({ index: i })"
+							[keyReference]="keyReference"
 						>
 						</hyr-dynamic-input-painter>
 					</div>
