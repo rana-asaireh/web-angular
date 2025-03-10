@@ -171,6 +171,7 @@ export interface WebsiteSettings {
 	google_api_key: string;
 	google_api_link: string;
 	maintenance_details: MaintenanceDetails;
+	linkedin_job_posting_settings: ActiveService;
 }
 
 export type WebsiteSettingsTranslationsFields = {
