@@ -20,20 +20,12 @@
 				{{ title | translate }}
 			</span>
 
-			<ng-container
-				*ngTemplateOutlet="
-					orgStructureDetails;
-					context: { name: step.levelName, levelName: title, currentLanguage: currentLanguage }
-				"
-			>
+			<ng-container *ngTemplateOutlet="orgStructureDetails; context: { name: step.levelName, levelName: title }">
 			</ng-container>
 
 			<ng-container *ngIf="step?.unitName">
 				<ng-container
-					*ngTemplateOutlet="
-						orgStructureDetails;
-						context: { name: step.unitName, levelName: step?.unitName, currentLanguage: currentLanguage }
-					"
+					*ngTemplateOutlet="orgStructureDetails; context: { name: step.unitName, levelName: step?.unitName }"
 				>
 				</ng-container>
 			</ng-container>
@@ -44,7 +36,7 @@
 
 <ng-template #orgStructureDetails let-name="name" let-levelName="levelName">
 	<span
-		class="text-left pl-0 text-truncate-lg-one-line word-break-all"
+		class="text-left pl-0 pb-1 text-truncate-lg-one-line word-break-all"
 		[ngbTooltip]="name | viewToolTip"
 		placement="bottom"
 		[ngClass]="[levelName ? 'fs-14 font-weight-bold pr-2 ' : 'fs-12 text-left text-color']"
