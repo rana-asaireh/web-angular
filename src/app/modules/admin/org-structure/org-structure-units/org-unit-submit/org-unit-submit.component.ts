@@ -71,6 +71,7 @@ export class OrgUnitSubmitComponent implements OnInit {
 		this.modalSchema = {
 			title: !this.unitId ? 'settings.org_structure.unit.create_new_unit' : 'settings.update',
 			submitLabel: !this.unitId ? 'others.submit' : 'settings.update',
+			scrollable: false,
 		};
 	}
 

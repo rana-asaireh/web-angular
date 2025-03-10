@@ -56,6 +56,7 @@ export class InviteCandidateToJobModalComponent implements OnInit {
 			title: `candidate_search.${this.isBulkAction ? `invite_candidates_to_apply` : `invite_candidate_to_apply`}`,
 			submitLabel: 'others.invite',
 			isCloseButtonShown: true,
+			scrollable: false,
 		};
 	}
 

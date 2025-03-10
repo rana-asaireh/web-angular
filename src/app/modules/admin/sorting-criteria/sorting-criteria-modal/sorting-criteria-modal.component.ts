@@ -24,6 +24,7 @@ export class SortingCriteriaModalComponent {
 		submitLabel: 'others.update',
 		isSubmitButtonDisabled: this.isSubmitDisabled,
 		isCloseButtonShown: false,
+		scrollable: false,
 	};
 
 	constructor(
