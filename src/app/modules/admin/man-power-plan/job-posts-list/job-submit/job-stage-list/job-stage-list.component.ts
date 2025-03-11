@@ -255,23 +255,6 @@ export class JobStageListComponent implements OnInit, OnChanges, OnDestroy {
 		});
 	}
 
-	updateStageTemplate({ stageTemplateDoc }: { stageTemplateDoc: StageTemplate }): void {
-		const stageTemplate = this.stagesTemplate;
-		if (!stageTemplate) {
-			return;
-		}
-
-		const existingTemplate = stageTemplate.options?.some(({ _id }) => _id === stageTemplateDoc._id);
-		if (!existingTemplate) {
-			const { _id: id, name } = stageTemplateDoc;
-
-			this.stagesTemplate = {
-				...this.stagesTemplate,
-				options: this.generateStageTemplateOptions({ id, name }),
-			} as DynamicInput;
-		}
-	}
-
 	handleDeletedStageTemplate(): void {
 		this.stageTemplateDeleted.emit();
 		this.stageList = [];

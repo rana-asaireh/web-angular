@@ -329,11 +329,16 @@ export class StagesBuilderService {
 
 				const isStageTemplateDocDeleted = stageTemplateDoc.deleted;
 
-				if (!isStageTemplateDocDeleted || (numberOfApplications && !isCopy)) {
+				if (isStageTemplateDocDeleted) {
+					if (!numberOfApplications || isCopy) {
+						handleDeletedStageTemplate();
+					} else {
+						updateStageTemplate({ stageTemplateDoc });
+						loadStages(stageTemplate);
+					}
+				} else {
 					updateStageTemplate({ stageTemplateDoc });
 					loadStages(stageTemplate);
-				} else if (isStageTemplateDocDeleted && (!numberOfApplications || isCopy)) {
-					handleDeletedStageTemplate();
 				}
 			});
 	}
@@ -361,8 +366,8 @@ export class StagesBuilderService {
 			return;
 		}
 
-		const existingTemplate = stagesTemplate.options?.some(({ _id }) => _id === stageTemplateDoc._id);
-		if (!existingTemplate) {
+		const currentSelectedTemplate = stagesTemplate.options?.some(({ _id }) => _id === stageTemplateDoc._id);
+		if (!currentSelectedTemplate) {
 			const { _id: id, name } = stageTemplateDoc;
 
 			return {
