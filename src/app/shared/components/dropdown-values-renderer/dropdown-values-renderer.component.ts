@@ -175,6 +175,7 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges, OnDes
 			} else if (this.dropdownKey) {
 				const options = {
 					name: term,
+					sort: this.dropdownType === DROPDOWN_VALUES_SECTION_TYPES.EMPLOYER ? 'order:asc' : '',
 					...((this.dropdownKey === DROPDOWN_VALUES.CITIES ||
 						this.dropdownKey === DROPDOWN_VALUES.UNIVERSITIES) && {
 						selectedCountry: this.selectedCountry,
