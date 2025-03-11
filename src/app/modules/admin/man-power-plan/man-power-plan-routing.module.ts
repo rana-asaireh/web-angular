@@ -43,6 +43,11 @@ const routes: Routes = [
 				component: SuggestionDateRequestListComponent,
 				canActivate: [SuggestionDateRequestGuard],
 			},
+			{
+				path: 'interviews/pending-interview-scheduling',
+				component: SuggestionDateRequestListComponent,
+				canActivate: [SuggestionDateRequestGuard],
+			},
 			{ path: 'interviews/:interviewType', component: InterviewsV2Component },
 
 			{
