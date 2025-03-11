@@ -650,6 +650,18 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		return incharge?.join(', ') || '';
 	}
 
+	isHiringManagerTurn(): boolean {
+		const currentUser = this.currentUserService.getUserData()?.user;
+		return (
+			this.currentUserService.isHiringManager() &&
+			this.item?.current_approver?.approvers?.includes(IN_CHARGE.HIRING_MANAGER) &&
+			currentUser &&
+			!!this.jobPost?.basic_details?.hiring_managers?.some(({ admins }) =>
+				admins.some(({ _id }) => _id === currentUser._id),
+			)
+		);
+	}
+
 	canApproveReject(): boolean {
 		if (!this.editableMode) {
 			return false;
@@ -662,9 +674,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			this.currentUserService.isCurrentUserOrOnBehalfUserExist({ targetUserId: _id }),
 		);
 
-		const hiringManagerTurns =
-			this.currentUserService.isHiringManager() &&
-			this.item?.current_approver?.approvers?.some(approver => approver === IN_CHARGE.HIRING_MANAGER);
+		const hiringManagerTurns = this.isHiringManagerTurn();
 
 		const userRoles: string[] = this?.currentUserObject?.roles?.map(role => role?.key || role.name) || [];
 		if (this?.currentUserObject?.type === USER_TYPES.AGENCY) {
