@@ -175,13 +175,15 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges, OnDes
 			} else if (this.dropdownKey) {
 				const options = {
 					name: term,
-					sort: this.dropdownType === DROPDOWN_VALUES_SECTION_TYPES.EMPLOYER ? 'order:asc' : '',
 					...((this.dropdownKey === DROPDOWN_VALUES.CITIES ||
 						this.dropdownKey === DROPDOWN_VALUES.UNIVERSITIES) && {
 						selectedCountry: this.selectedCountry,
 					}),
 					...(this.dropdownKey === DROPDOWN_VALUES.AGE_GROUPS && { sort: 'min:asc' }),
-					...(this.dropdownKey === REJECTION_REASON && { sort: 'order:asc' }),
+					...(this.dropdownKey === REJECTION_REASON ||
+					this.dropdownType === DROPDOWN_VALUES_SECTION_TYPES.EMPLOYER
+						? { sort: 'order:asc' }
+						: {}),
 					...(this.dropdownKey === DROPDOWN_VALUES.SKILLS && term && { sort: '_score:desc' }),
 					...(this.dropdownKey === DROPDOWN_VALUES.GENDERS && { sort: 'created_at:desc' }),
 				};
