@@ -63,6 +63,7 @@ export const ADMIN_ROLES = {
 	JOB_TEMPLATES_CREATE: 'jobTemplates_create',
 	JOB_TEMPLATES_UPDATE: 'jobTemplates_update',
 	JOB_TEMPLATES_DELETE: 'jobTemplates_delete',
+	HIRING_PROGRAM_LIST: 'hiringProgram_List',
 	JOB_TEMPLATES_DOWNLOAD: 'jobTemplates_download',
 	JOB_TEMPLATES_UPLOAD: 'jobTemplates_upload',
 	EMAIL_TEMPLATES_LIST: 'emailTemplates_list',
