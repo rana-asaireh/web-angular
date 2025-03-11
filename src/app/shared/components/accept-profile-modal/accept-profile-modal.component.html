@@ -1,4 +1,4 @@
-<hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="confirmClicked()">
+<hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="confirmClicked()" [isLoading]="loading">
 	<ng-template #itemTemplate>
 		<div class="form-group">
 			<hyr-dynamic-input-painter

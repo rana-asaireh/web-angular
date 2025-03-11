@@ -7,6 +7,7 @@ import { ModalComponent } from '@shared/components/modal/modal.component';
 import { ReasonInputModalComponent } from '@shared/components/reason-input-modal/reason-input-modal.component';
 import { PROFILE_SHARE_STATUS } from '@shared/constants/stages';
 import { LANGUAGE } from '@shared/constants/website-settings';
+import { IAcceptProfileModal } from '@shared/models/accept-profile-modal.model';
 import { JobSeeker, sharedApplicant, sharedApplication } from '@shared/models/applicant';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
@@ -28,6 +29,7 @@ export class SharedProfileHeaderV2Component implements OnInit {
 	isActionButtonsShown = false;
 	actionSubmitted = false;
 	approverName = '';
+	sharedProfileActionModal!: NgbModalRef;
 	document = document;
 	modalConfigInput = {
 		labels: {
@@ -114,24 +116,44 @@ export class SharedProfileHeaderV2Component implements OnInit {
 	}
 
 	openAcceptRejectModal(accept: boolean): void {
-		let modalReference: NgbModalRef;
+		this.sharedProfileAction = accept ? PROFILE_SHARE_STATUS.ACCEPTED : PROFILE_SHARE_STATUS.REJECTED;
+
+		this.sharedProfileActionModal = this.modalService.open(
+			accept ? AcceptProfileModalComponent : ReasonInputModalComponent,
+		);
+		const componentInstance = this.sharedProfileActionModal.componentInstance;
 		if (accept) {
-			this.sharedProfileAction = PROFILE_SHARE_STATUS.ACCEPTED;
-			modalReference = this.modalService.open(AcceptProfileModalComponent, { centered: true });
 			this.modalConfigInput.validation.required = this.isApproveReasonRequired;
-			modalReference.componentInstance.isApproveReasonRequired = this.isApproveReasonRequired;
+			componentInstance.isApproveReasonRequired = this.isApproveReasonRequired;
+			componentInstance.onAcceptReject = (result: IAcceptProfileModal) => {
+				this.modalConfirmed(result);
+			};
 		} else {
-			this.modalConfigInput.labels.modalTitle = 'talent_acquisition.reject_profile';
-			this.modalConfigInput.labels.textAreaLabel = 'talent_acquisition.reason_for_rejection';
-			this.modalConfigInput.validation.required = true;
-			modalReference = this.modalService.open(ReasonInputModalComponent);
-			modalReference.componentInstance.config = this.modalConfigInput;
-			this.sharedProfileAction = PROFILE_SHARE_STATUS.REJECTED;
+			this.modalConfigInput = {
+				...this.modalConfigInput,
+				labels: {
+					...this.modalConfigInput.labels,
+					modalTitle: 'talent_acquisition.reject_profile',
+					textAreaLabel: 'talent_acquisition.reason_for_rejection',
+				},
+				validation: {
+					...this.modalConfigInput.validation,
+					required: true,
+				},
+			};
+			componentInstance.config = this.modalConfigInput;
+			this.sharedProfileActionModal.result.then((result: IAcceptProfileModal) => {
+				this.modalConfirmed(result);
+			});
 		}
-		modalReference.result.then((result: { comment: string; dates?: Date[]; timezone?: string }) => {
-			// accept returns  event: {comment:string,dates?:Date[],timezone?:string}
-			this.modalConfirmed(result);
-		});
+	}
+
+	closeModal(): void {
+		this.modalService.dismissAll();
+	}
+
+	setSharedProfileActionModalLoading({ loading }: { loading: boolean }) {
+		this.sharedProfileActionModal.componentInstance.loading = loading;
 	}
 
 	openCandidateProfileForAccept(jobseeker: JobSeeker): void {
@@ -143,6 +165,7 @@ export class SharedProfileHeaderV2Component implements OnInit {
 	}
 
 	modalConfirmed(event: { comment: string; dates?: Date[]; timezone?: string }): void {
+		this.setSharedProfileActionModalLoading({ loading: true });
 		if (this.sharedProfileAction === PROFILE_SHARE_STATUS.ACCEPTED && this.sharedApplication) {
 			// accept
 			this.talentAcquisitionService
@@ -155,15 +178,21 @@ export class SharedProfileHeaderV2Component implements OnInit {
 						classname: 'bg-success text-light',
 					});
 					this.applicationUpdated.emit();
-				});
+					this.closeModal();
+				})
+				.add(() => this.setSharedProfileActionModalLoading({ loading: false }));
 		} else if (this.sharedApplication) {
 			// reject
-			this.talentAcquisitionService.rejectApplicant(this.sharedApplication._id, event.comment).subscribe(() => {
-				this.toastService.show('talent_acquisition.profile_rejected_successfully', {
-					classname: 'bg-success text-light',
-				});
-				this.applicationUpdated.emit();
-			});
+			this.talentAcquisitionService
+				.rejectApplicant(this.sharedApplication._id, event.comment)
+				.subscribe(() => {
+					this.toastService.show('talent_acquisition.profile_rejected_successfully', {
+						classname: 'bg-success text-light',
+					});
+					this.applicationUpdated.emit();
+					this.closeModal();
+				})
+				.add(() => this.setSharedProfileActionModalLoading({ loading: false }));
 		}
 	}
 

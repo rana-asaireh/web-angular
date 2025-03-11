@@ -18,7 +18,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { FormGroup } from '@angular/forms';
 import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { NgbActiveModal, NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { MODAL_TYPES, ModalComponent } from '@shared/components/modal/modal.component';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 import { DatePipe } from '@angular/common';
@@ -67,6 +67,7 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 	@Output() interviewModalClosed: EventEmitter<void> = new EventEmitter();
 	@ViewChild('interviewDateTimePopup') interviewDateTimePopup: any;
 	selectedInterview: InterviewGETModel | null = null;
+	rescheduleInterviewActionModal!: NgbModalRef;
 	dateTimeDetailsForInterviewModalReference: any;
 	RESCHEDULE_INTERVIEW_STATUS = RESCHEDULE_INTERVIEW_STATUS;
 	isLoading = false;
@@ -240,27 +241,34 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 		);
 	}
 
+	closeModal(): void {
+		this.rescheduleInterviewActionModal.close();
+	}
+
+	setRescheduleInterviewActionModalLoading({ loading }: { loading: boolean }) {
+		this.rescheduleInterviewActionModal.componentInstance.loading = loading;
+	}
+
 	rescheduleInterview(): void {
-		const modalReference = this.modalService.open(AcceptProfileModalComponent);
-		modalReference.componentInstance.fromCandidateSite = true;
-		modalReference.componentInstance.isApproveReasonRequired = true;
-		modalReference.result.then((data: RescheduleInterviewBody) => {
-			this.isLoading = true;
-			this.interviewService.rescheduleInterview(this.interview._id, data).subscribe(
-				() => {
+		this.rescheduleInterviewActionModal = this.modalService.open(AcceptProfileModalComponent);
+		const { componentInstance } = this.rescheduleInterviewActionModal;
+		componentInstance.fromCandidateSite = true;
+		componentInstance.isApproveReasonRequired = true;
+		componentInstance.onAcceptReject = (data: RescheduleInterviewBody) => {
+			this.setRescheduleInterviewActionModalLoading({ loading: true });
+			this.interviewService
+				.rescheduleInterview(this.interview._id, data)
+				.subscribe(() => {
 					this.toastService.show(this.translate.instant('job_seeker.reschedule_interview_successfully'), {
 						classname: 'bg-success text-light',
 					});
 					this.loadInterview(this.jobItem._id);
-				},
-				() => {
-					this.isLoading = false;
-				},
-				() => {
-					this.isLoading = false;
-				},
-			);
-		});
+					this.closeModal();
+				})
+				.add(() => {
+					this.setRescheduleInterviewActionModalLoading({ loading: false });
+				});
+		};
 	}
 
 	formatSlotTime(time: Date, duration: number, timezone: string): string {

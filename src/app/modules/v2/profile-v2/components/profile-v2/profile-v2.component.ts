@@ -33,6 +33,7 @@ import { Location } from '@angular/common';
 import { ProfileSchemaService } from '@v2/profile-v2/schemas/profile-schema.service';
 import { SchemaUtilsType } from '@shared/models/profile-schema-builder.model';
 import { ADMIN_ROLES } from '@shared/constants/roles';
+import { IAcceptProfileModal } from '@shared/models/accept-profile-modal.model';
 @Component({
 	selector: 'hyr-profile-v2',
 	templateUrl: './profile-v2.component.html',
@@ -40,6 +41,7 @@ import { ADMIN_ROLES } from '@shared/constants/roles';
 })
 export class ProfileV2Component implements OnInit {
 	extendedFields: RegistrationFormExtendedFields = {};
+	sharedProfileActionModal!: NgbModalRef;
 	profile!: Profile;
 	customSections: Schema[] = [];
 	applicantObject!: Applicant;
@@ -278,26 +280,42 @@ export class ProfileV2Component implements OnInit {
 				max: 255,
 			},
 		};
-		let modalReference: NgbModalRef;
+		this.sharedProfileActionModal = this.modalService.open(
+			accept ? AcceptProfileModalComponent : ReasonInputModalComponent,
+		);
+		const componentInstance = this.sharedProfileActionModal.componentInstance;
+
 		if (accept) {
-			modalReference = this.modalService.open(AcceptProfileModalComponent);
 			modalConfigInput.validation.required = this.websiteSettings?.acceptance_reason_required;
-			modalReference.componentInstance.isApproveReasonRequired = this.websiteSettings?.acceptance_reason_required;
+			componentInstance.isApproveReasonRequired = this.websiteSettings?.acceptance_reason_required;
+			componentInstance.onAcceptReject = (result: IAcceptProfileModal) => {
+				this.modalConfirmed(accept, result);
+			};
 		} else {
 			modalConfigInput.labels.modalTitle = 'talent_acquisition.reject_profile';
 			modalConfigInput.labels.textAreaLabel = 'talent_acquisition.reason_for_rejection';
 			modalConfigInput.validation.required = true;
-			modalReference = this.modalService.open(ReasonInputModalComponent);
-			modalReference.componentInstance.config = modalConfigInput;
+			componentInstance.config = modalConfigInput;
+			this.sharedProfileActionModal.result.then((result: IAcceptProfileModal) => {
+				this.modalConfirmed(accept, result);
+			});
 		}
-		modalReference.result.then((result: { comment: string; dates?: Date[]; timezone?: string }) => {
-			// accept returns  event: {comment:string,dates?:Date[],timezone?:string}
-			this.modalConfirmed(accept, result);
-		});
 	}
 
-	modalConfirmed(accept: boolean, event: { comment: string; dates?: Date[]; timezone?: string }): void {
-		if (accept && this.applicationId) {
+	closeModal(): void {
+		this.modalService.dismissAll();
+	}
+
+	setSharedProfileActionModalLoading({ loading }: { loading: boolean }) {
+		this.sharedProfileActionModal.componentInstance.loading = loading;
+	}
+
+	modalConfirmed(accept: boolean, event: IAcceptProfileModal): void {
+		if (!this.applicationId) {
+			return;
+		}
+		this.setSharedProfileActionModalLoading({ loading: true });
+		if (accept) {
 			// accept
 			this.talentAcquisitionService
 				.acceptApplicant(
@@ -311,8 +329,9 @@ export class ProfileV2Component implements OnInit {
 						classname: 'bg-success text-light',
 					});
 					this.location.back();
-				});
-		} else if (this.applicationId) {
+				})
+				.add(() => this.setSharedProfileActionModalLoading({ loading: false }));
+		} else {
 			// reject
 			this.talentAcquisitionService
 				.rejectApplicant(this.applicationId, event.comment, this.approver?._id)
@@ -321,7 +340,8 @@ export class ProfileV2Component implements OnInit {
 						classname: 'bg-success text-light',
 					});
 					this.location.back();
-				});
+				})
+				.add(() => this.setSharedProfileActionModalLoading({ loading: false }));
 		}
 	}
 	showToastMessage(sectionName: string): void {
