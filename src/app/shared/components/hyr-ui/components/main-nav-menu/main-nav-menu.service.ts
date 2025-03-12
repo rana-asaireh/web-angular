@@ -133,6 +133,11 @@ export class MainNavMenuService {
 										this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key)),
 							},
 							{
+								title: 'talent_acquisition.pending_interview_scheduling',
+								link: '/admin/man-power-plan/interviews/pending-interviews-scheduling',
+								hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.INTERVIEW_SCHEDULE),
+							},
+							{
 								title: 'fields_list.completed_interviews',
 								link: `/admin/man-power-plan/interviews/${INTERVIEW_TYPES.COMPLETED}`,
 								hasPermission:

@@ -1,5 +1,7 @@
 {
     "talent_acquisition": {
+        "schedule_interview" : "جدولة مقابلة",
+        "pending_interview_scheduling" : "جدولة المقابلات المعلقة",
         "detailed_matching_criteria":"معايير المطابقة بالتفصيل",
         "share_with_client" : "مشاركة مع العميل",
         "profile_accept_reason" : "نقلت تلقائيا لقبول مدير التوظيف الملف الشخصي.",

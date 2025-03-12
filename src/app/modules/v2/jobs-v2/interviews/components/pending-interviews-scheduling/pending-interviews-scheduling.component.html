@@ -1,0 +1,47 @@
+<ng-container *ngIf="applicantsList">
+	<hyr-page-header-wrapper
+		[canShowFilter]="true"
+		[canShowSearch]="true"
+		[searchData]="searchData"
+		[withDynamicFilter]="withDynamicFilter"
+		[searchSchema]="pendingInterviewsFilterSchema"
+		[websiteSettings]="websiteSettings"
+	>
+	</hyr-page-header-wrapper>
+
+	<div class="d-flex justify-content-between align-items-end mb-3">
+		<p class="m-0 fs-16">
+			<span class="font-weight-bold mr-2">{{ numberOfSharedOffer }} </span
+			><span class="text-color">{{ 'talent_acquisition.shared_applicants' | translate }}</span>
+		</p>
+		<hyr-dynamic-input-painter
+			[inputData]="sortInput"
+			[formGroup]="formGroup"
+			(checkboxUpdated)="addSortToUrl($event)"
+		>
+		</hyr-dynamic-input-painter>
+	</div>
+	<div class="mb-3" *ngFor="let applicantData of applicantsList?.docs">
+		<hyr-application-card [applicantData]="applicantData"></hyr-application-card>
+	</div>
+
+	<hyr-no-results-found
+		[noResultsFound]="!applicantsList?.totalDocs"
+		wraperClasses="min-vh-100"
+	></hyr-no-results-found>
+	<hyr-primary-card-wrapper
+		[ngClass]="[applicantsList && applicantsList.totalPages <= 1 ? 'd-none' : '']"
+		[showHeader]="false"
+		class="sticky-bottom"
+	>
+		<ng-template #itemTemplate>
+			<hyr-pagination
+				class="d-flex align-items-end justify-content-end flex-fill mt-n2"
+				(valueChange)="changePage($event)"
+				[page]="paginationService.pagination.page"
+				[collectionSize]="paginationService.pagination.collectionSize"
+				[pageSize]="paginationService.pagination.pageSize"
+			></hyr-pagination>
+		</ng-template>
+	</hyr-primary-card-wrapper>
+</ng-container>

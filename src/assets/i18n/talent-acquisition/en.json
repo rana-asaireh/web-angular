@@ -1,5 +1,7 @@
 {
     "talent_acquisition": {
+        "schedule_interview" : "Schedule Interview",
+        "pending_interview_scheduling" : "Pending Interview Scheduling",
         "detailed_matching_criteria":"Detailed Matching Criteria",
         "share_with_client" : "Share With Client",
         "profile_accept_reason" : "Automatically moved due to the hiring manager’s acceptance of the profile.",

@@ -6,9 +6,11 @@ import { SearchV2Module } from '@v2/search/search-v2.module';
 import { InterviewsV2Component } from './components/interviews-v2/interviews-v2.component';
 import { ManPowerPlanModule } from 'src/app/modules/admin/man-power-plan/man-power-plan.module';
 import { SuggestionDateRequestListComponent } from './components/suggestion-date-request/suggestion-date-request-list.component';
+import { PendingInterviewsSchedulingComponent } from './components/pending-interviews-scheduling/pending-interviews-scheduling.component';
+import { CardsModule } from '@v2/cards/cards.module';
 
 @NgModule({
-	declarations: [InterviewsV2Component, SuggestionDateRequestListComponent],
-	imports: [CommonModule, SearchV2Module, ManPowerPlanModule, SharedModule, NgbModule],
+	declarations: [InterviewsV2Component, SuggestionDateRequestListComponent, PendingInterviewsSchedulingComponent],
+	imports: [CommonModule, SearchV2Module, ManPowerPlanModule, SharedModule, NgbModule, CardsModule],
 })
 export class InterviewsV2Module {}
