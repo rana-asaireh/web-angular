@@ -21,7 +21,7 @@ import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 import { scrollTo } from '@shared/utilities/scroll-to';
 import { pendingInterviewsSchema } from '@v2/search/schemas/pending-interviews-schema';
 import { STAGE_ACTIONS } from '@shared/constants/stages';
-// import { APPLICATION_STATUS } from '@shared/constants/interviews';
+import { APPLICATION_STATUS } from '@shared/constants/interviews';
 
 @Component({
 	selector: 'hyr-pending-interviews-scheduling',
@@ -105,7 +105,7 @@ export class PendingInterviewsSchedulingComponent implements OnInit {
 		this.searchQuery = {
 			page: page || 1,
 			stage_action: STAGE_ACTIONS.INTERVIEW,
-			// application_status : APPLICATION_STATUS.NOT_SCHEDULED,
+			application_status: APPLICATION_STATUS.NOT_SCHEDULED,
 			...this.activatedRoute.snapshot.queryParams,
 			sort: this.searchQuery.sort,
 			...params,
