@@ -434,7 +434,7 @@
 								(checkboxUpdated)="canConfirmCheckboxUpdated(index)"
 							></hyr-dynamic-input-painter>
 							<hyr-dynamic-input-painter
-								[inputData]="officerApprovers"
+								[inputData]="index ? multiOfficerApprovers : officerApprovers"
 								[formGroup]="levelGroup(index)"
 								(dropDownChanged)="officersListUpdated()"
 								[disabled]="!form.value?.levels?.[index]?.officerCanConfirm"
