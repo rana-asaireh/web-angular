@@ -51,7 +51,7 @@ export class ApplicationCardComponent implements OnInit {
 	}
 
 	viewHiringProcessPage({ applicantData }: { applicantData: Applicant }) {
-		this.router.navigateByUrl(`admin/talent-acquisition/application-details/${applicantData.job_post._id}`);
+		this.router.navigateByUrl(`admin/talent-acquisition/application-details/${applicantData._id}`);
 	}
 
 	getCurrentStage({ applicantData }: { applicantData: Applicant }): Stage | undefined {

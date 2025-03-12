@@ -29,36 +29,49 @@ const routes: Routes = [
 	{
 		path: '',
 		component: JobsRoutingListComponent,
-		canActivate: [JobTabsGuard],
+		canActivate: [],
 		children: [
-			{ path: '', component: JobsBudgetVacanciesV2Component, canActivate: [JobsGuard] },
-			{ path: 'budget-vacancies', component: JobsBudgetVacanciesV2Component, canActivate: [JobsGuard] },
+			{ path: '', component: JobsBudgetVacanciesV2Component, canActivate: [JobTabsGuard, JobsGuard] },
+			{
+				path: 'budget-vacancies',
+				component: JobsBudgetVacanciesV2Component,
+				canActivate: [JobTabsGuard, JobsGuard],
+			},
 			{
 				path: 'budget-vacancy-approval',
 				component: JobsBudgetVacancyApprovalV2Component,
-				canActivate: [JobsGuard],
+				canActivate: [JobTabsGuard, JobsGuard],
 			},
-			{ path: 'jobs-requisitions', component: JobsRequisitionsV2Component, canActivate: [JobsRequisitionsGuard] },
-			{ path: 'published-jobs', component: PublishedPostWrapperV2Component, canActivate: [JobsGuard] },
+			{
+				path: 'jobs-requisitions',
+				component: JobsRequisitionsV2Component,
+				canActivate: [JobTabsGuard, JobsRequisitionsGuard],
+			},
+			{
+				path: 'published-jobs',
+				component: PublishedPostWrapperV2Component,
+				canActivate: [JobTabsGuard, JobsGuard],
+			},
 			{
 				path: 'interviews/suggested-dates-request',
 				component: SuggestionDateRequestListComponent,
-				canActivate: [SuggestionDateRequestGuard],
+				canActivate: [JobTabsGuard, SuggestionDateRequestGuard],
 			},
 			{
 				path: 'interviews/pending-interviews-scheduling',
 				component: PendingInterviewsSchedulingComponent,
 				canActivate: [PendingInterviewSchedulingGuard],
 			},
-			{ path: 'interviews/:interviewType', component: InterviewsV2Component },
+			{ path: 'interviews/:interviewType', component: InterviewsV2Component, canActivate: [JobTabsGuard] },
 
 			{
 				path: 'shared-profiles',
 				component: SharedProfileV2Component,
-				canActivate: [ViewSharedProfilesGuard],
+				canActivate: [JobTabsGuard, ViewSharedProfilesGuard],
 			},
 			{
 				path: 'shared-offers',
+				canActivate: [JobTabsGuard],
 				children: [
 					{
 						path: 'offer-requisitions',
@@ -70,7 +83,7 @@ const routes: Routes = [
 					},
 				],
 			},
-			{ path: 'shared-applicants', component: AdvancedSharedApplicantsV2Component },
+			{ path: 'shared-applicants', component: AdvancedSharedApplicantsV2Component, canActivate: [JobTabsGuard] },
 		],
 	},
 	{ path: 'add-vacancy', component: JobSubmitComponent, canActivate: [JobCreateGuard] },
