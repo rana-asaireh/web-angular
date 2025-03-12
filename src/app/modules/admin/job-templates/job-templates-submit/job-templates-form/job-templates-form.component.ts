@@ -820,6 +820,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 			.getList(apiPaths.admin.dropdownValues.skills, { name: term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
 			.subscribe(data => {
 				this.setupDropDownOptions(data?.docs || [], this.skills);
+				this.skills = { ...this.skills };
 			});
 	}
 
