@@ -39,7 +39,7 @@ export class JobActionsComponent implements OnInit {
 	@Input() received = false;
 	@Input() status: any;
 	@Input() websiteSettings!: WebsiteSettings;
-	@Input() collapseOn = 'lg';
+	@Input() showOn = 'lg';
 	approvers: { admins: Admin[]; unit_id: string; _id: string }[] = [];
 	expiryDateForm: FormGroup = new FormGroup({});
 	expiryDate!: Datepicker;

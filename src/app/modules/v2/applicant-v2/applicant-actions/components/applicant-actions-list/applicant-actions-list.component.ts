@@ -71,7 +71,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 
 	@Input() actions: string[] = [];
 	@Input() websiteSettings: WebsiteSettings | undefined;
-	@Input() collapseOn = 'lg';
+	@Input() showOn = 'lg';
 	@Input() primaryActionKeys: string[] = [];
 	@Output() tagsAdded = new EventEmitter<any>();
 	@Output() removedFromFolder = new EventEmitter<any>();

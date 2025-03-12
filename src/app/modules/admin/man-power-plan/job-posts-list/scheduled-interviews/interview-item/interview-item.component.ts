@@ -61,7 +61,7 @@ export class InterviewItemComponent implements OnInit {
 	@Input() evaluationFormLayoutContent = '';
 	@Input() interviewType!: interviewType;
 	@Input() isShowInterviewDetails = true;
-	@Input() collapseOn = 'lg';
+	@Input() showOn = 'lg';
 	@Output() evaluationFormSubmitted: EventEmitter<any> = new EventEmitter<any>();
 	@Output() evaluationFormActionSubmitted: EventEmitter<any> = new EventEmitter<any>();
 	@Output() suggestDatesSubmitted: EventEmitter<any> = new EventEmitter<any>();

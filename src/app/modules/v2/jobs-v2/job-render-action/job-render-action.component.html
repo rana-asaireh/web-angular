@@ -9,7 +9,7 @@
 		[isIconBold]="true"
 		(clicked)="openActionsModal()"
 		class="d-flex justify-content-end"
-		[ngClass]="'d-' + collapseOn + '-none'"
+		[ngClass]="'d-' + showOn + '-none'"
 		*ngIf="actions?.length"
 	></hyr-button>
 </div>
