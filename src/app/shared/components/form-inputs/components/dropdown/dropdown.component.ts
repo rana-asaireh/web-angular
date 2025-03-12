@@ -1,4 +1,14 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild, OnChanges, SimpleChanges } from '@angular/core';
+import {
+	Component,
+	EventEmitter,
+	Input,
+	OnInit,
+	Output,
+	ViewChild,
+	OnChanges,
+	SimpleChanges,
+	ChangeDetectorRef,
+} from '@angular/core';
 import { AbstractControl, FormGroup } from '@angular/forms';
 import { InputBase, Option } from '../../input-base';
 import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
@@ -35,7 +45,7 @@ export class DropdownComponent implements OnInit, OnChanges {
 	term = '';
 	maxTimeToHideLoader = 4000;
 	isLoaderHidden = false;
-	constructor(private skillService: SkillsService) {
+	constructor(private skillService: SkillsService, private cdr: ChangeDetectorRef) {
 		this.input = {
 			value: '',
 			controlType: '',
@@ -166,6 +176,9 @@ export class DropdownComponent implements OnInit, OnChanges {
 		// max time to hide loader if no options available
 		setTimeout(() => {
 			this.isLoaderHidden = true;
+			if (this.input.config?.markForCheck) {
+				this.cdr.markForCheck();
+			}
 		}, this.maxTimeToHideLoader);
 	}
 

@@ -13,7 +13,6 @@ import {
 	ChangeDetectionStrategy,
 	ChangeDetectorRef,
 	SimpleChanges,
-	AfterViewChecked,
 } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { CheckListItem, Stage } from '@shared/models/stages.model';
@@ -59,7 +58,7 @@ import { isNotNullable } from '@shared/utilities/object';
 	styleUrls: ['./checklist-item.component.scss'],
 	changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class ChecklistItemComponent implements OnInit, OnChanges, AfterViewChecked {
+export class ChecklistItemComponent implements OnInit, OnChanges {
 	@Input() editableMode = true;
 	@Input() canDoActionOnJobApplication = true;
 	@Input() item!: CheckListItem;
@@ -151,6 +150,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges, AfterViewCheck
 					config: {
 						...(this.item.input_definition?.config || {}),
 						hideTopLabel: false,
+						markForCheck: true,
 					},
 				};
 				this.checkIfChecklistRequired();
@@ -224,12 +224,6 @@ export class ChecklistItemComponent implements OnInit, OnChanges, AfterViewCheck
 		}
 	}
 
-	ngAfterViewChecked(): void {
-		if (this.formGroup) {
-			this.ref.detectChanges();
-		}
-	}
-
 	prepareVisaConditions(): void {
 		this.needsVisa = this.checklistAction.isVisaNeeded(this.application, this.item);
 		if (this.needsVisa) {
@@ -242,17 +236,22 @@ export class ChecklistItemComponent implements OnInit, OnChanges, AfterViewCheck
 	}
 
 	prepareInputPainterDataForVisaItem(disableForm: boolean): void {
-		if (this.item.input_definition) {
-			this.checklistItemInputDefinition = { ...this.item.input_definition };
-			// show as a dropdown list using dynamic-input-painter
-			this.checklistItemInputDefinition.type = INPUT_BUILDER_TYPES.DROPDOWN_LIST;
-			// do not show any selected values on the dropdown
-			this.checklistItemInputDefinition.answer = undefined;
-			this.checkIfChecklistRequired();
-			this.ref.detectChanges();
-			if (disableForm) {
-				this.formGroup?.disable();
-			}
+		const { input_definition } = this.item;
+		if (!input_definition) {
+			return;
+		}
+
+		this.checklistItemInputDefinition = {
+			...input_definition,
+			config: { ...input_definition.config, markForCheck: true },
+			type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+			answer: undefined,
+		};
+
+		this.checkIfChecklistRequired();
+		this.ref.markForCheck();
+		if (disableForm) {
+			this.formGroup?.disable();
 		}
 	}
 
