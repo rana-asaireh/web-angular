@@ -26,7 +26,11 @@
 							</div>
 						</div>
 					</ng-container>
-
+					<hyr-button
+						class="mr-2"
+						label="share_with_candidate"
+						(clicked)="openShareWithCandidateModal()"
+					></hyr-button>
 					<div>
 						<hyr-jobs-shared-offers-actions-modal-v2
 							[jobPost]="sharedOffersItem.job_post"

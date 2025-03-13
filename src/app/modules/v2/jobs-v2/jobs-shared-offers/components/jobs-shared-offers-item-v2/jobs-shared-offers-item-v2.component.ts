@@ -17,6 +17,7 @@ import { capitalizeSentences } from '@shared/utilities/string';
 import { OfferLetterService } from 'src/app/modules/admin/offer-settings/offer-letter/service/offer-letter.service';
 import { OfferLetterContent } from '@shared/models/offer-letter';
 import { JobsV2Service } from '@v2/jobs-v2/jobs-v2.service';
+import { OfferService } from '@shared/services/offer/offer.service';
 
 @Component({
 	selector: 'hyr-jobs-shared-offers-item-v2',
@@ -74,8 +75,9 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 		private currentUserService: CurrentUserService,
 		private router: Router,
 		private route: ActivatedRoute,
-		private offerService: OfferLetterService,
+		private offerLetterService: OfferLetterService,
 		private jobsV2Service: JobsV2Service,
+		private offerService: OfferService,
 	) {}
 
 	ngOnInit(): void {
@@ -112,6 +114,21 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 			}
 		});
 	}
+
+	openShareWithCandidateModal(): void {
+		const { approvers } = this.sharedOffersItem;
+		this.offerService.openShareWithCandidateModal({
+			isApproversFirst: false,
+			isApproversFirstFromActiveOffer: false,
+			offerStageName: '',
+			approversList: approvers,
+		});
+	}
+
+	// canShowShareWithCandidate(){
+	//     const currentStageClone=  this.sharedOffersItem.stage
+	//     this.offerService.checkIfCanShareOfferToCandidate({currentStageClone,activeOffer:this.sharedOffersItem})
+	// }
 
 	generateApproverSteps(): void {
 		this.sharedOffersItem?.approvers?.forEach((approver: Approver) => {
@@ -264,7 +281,7 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 	}
 
 	openOfferLetterModal(sharedOffersItem: SharedOffersModel): void {
-		this.offerService.getOfferContent({ id: sharedOffersItem._id }).subscribe((offer: OfferLetterContent) => {
+		this.offerLetterService.getOfferContent({ id: sharedOffersItem._id }).subscribe((offer: OfferLetterContent) => {
 			const modalReference = this.modalService.open(ModalComponent, { size: 'xl' });
 			modalReference.componentInstance.header = this.translateService.instant(
 				'talent_acquisition.offer_preview_v1',
@@ -274,7 +291,7 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 						: sharedOffersItem?.offer_letter?.name,
 				},
 			);
-			modalReference.componentInstance.body = this.offerService.replaceOfferLetterVariables(
+			modalReference.componentInstance.body = this.offerLetterService.replaceOfferLetterVariables(
 				offer.routing_doc_content ? offer.routing_doc_content : offer.offer_letter_content,
 			);
 			modalReference.componentInstance.isSubmitButtonShown = false;
