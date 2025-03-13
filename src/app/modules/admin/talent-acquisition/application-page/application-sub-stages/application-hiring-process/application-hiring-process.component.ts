@@ -1400,15 +1400,6 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 		);
 	}
 
-	loadWeightedActionForm({ applicationId, stageId }: { applicationId: string; stageId: string }): void {
-		this.getWeightedFormSubscription = this.talentAcquisitionService
-			.getWeightedActionFormItems({ applicationId, stageId })
-			.subscribe((data: WeightedFormField[]) => {
-				this.weightedActionFormData = data;
-				this.ref?.detectChanges();
-			});
-	}
-
 	isGoogleMeetEnabled({
 		meetingLinkType,
 		meetingLinkSource,
@@ -1423,6 +1414,15 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 			meetingLinkType === MEETING_LINK_TYPES.GOOGLE_MEET &&
 			meetingLinkSource === MEETING_LINK_SOURCE.GENERATED
 		);
+	}
+
+	loadWeightedActionForm({ applicationId, stageId }: { applicationId: string; stageId: string }): void {
+		this.getWeightedFormSubscription = this.talentAcquisitionService
+			.getWeightedActionFormItems({ applicationId, stageId })
+			.subscribe((data: WeightedFormField[]) => {
+				this.weightedActionFormData = data;
+				this.ref?.detectChanges();
+			});
 	}
 
 	ngOnDestroy(): void {
