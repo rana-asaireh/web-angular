@@ -1,5 +1,8 @@
 {
     "technical_settings": {
+        "enable_internal_data_hub" :"تفعيل مركز البيانات الداخلي",
+        "enable_salary_scale_on_shortlist_candidate" : "اختيار المرشحين بناءً على نطاق الراتب",
+        "hiring_program_enabled":"تفعيل برامج التوظيف",
         "on_hold_email_enabled": "تفعيل البريد الإلكتروني ''قيد الانتظار''",
         "terms_and_conditions": "الشروط والأحكام",
         "landing_page": "صفحة البداية",
@@ -31,6 +34,7 @@
         "delegation_feature":"خاصية التفويض",
         "hide_job_request_action": "إخفاء إجراء طلب الوظيفة",
         "form_builder_email_trigger": "منشىء النموذج - مشغل البريد الإلكتروني",
+        "vacancy_based_success_stage_restriction": "حد المرشحين الناجحين بناءً على الشواغر",
         "picture_size": "الحد الأقصى لحجم تحميل الصورة",
         "maximum_cv_upload_size": "الحد الأقصى لحجم تحميل السيرة الذاتية",
         "visible_To_Job_Seekers":"وظيفة شاغرة - مرئي للباحث عن عمل",
@@ -163,7 +167,8 @@
             "sso": "تسجيل الدخول الأحادي",
             "saml sso": "SAML - تسجيل الدخول اﻷحادي",
             "app_id_url": "رابط التطبيق",
-            "private_key": "المقتاح الخاص"
+            "private_key": "المقتاح الخاص",
+            "allowed_user_types": "الأنواع المسموح بها للمستخدمين"
         },
         "default_currency": "العملة الافتراضية",
         "currency_exchange_settings": "إعدادات تبادل العملات",
@@ -215,6 +220,9 @@
         "webex_scope": "مجال ويبيكس",
         "enabled": "مفعل",
         "linkedin_company_id": "رقم لينكد ان للشركة",      
+        "google_meet_client_id": "رقم جوجل ميت للعميل",
+        "google_meet_secret_id": "رقم جوجل ميت السري",
+        "google_meet_enabled": "مفعل",
         "hide_salary_scale": "إخفاء مقياس الراتب عن مدير التوظيف",
         "edit_job_on_publish": "يستطيع مسؤول التوظيف تعديل الوظيفة عند النشر",
         "notify_candidate_once_moved": "امنح المستخدم القدرة على إخطار المرشح بمجرد نقله من مرحلة إلى أخرى",

@@ -39,6 +39,7 @@ export class JobActionsComponent implements OnInit {
 	@Input() received = false;
 	@Input() status: any;
 	@Input() websiteSettings!: WebsiteSettings;
+	@Input() showOn = 'lg';
 	approvers: { admins: Admin[]; unit_id: string; _id: string }[] = [];
 	shareToAgencyModalReference: NgbModalRef | null = null;
 	canAssignRecruiter: any;
@@ -175,11 +176,11 @@ export class JobActionsComponent implements OnInit {
 			.openCloseJobPostModal({ hiringManagers: this.jobPost?.basic_details?.hiring_managers })
 			.subscribe(formValue => {
 				this.performActionOnJob(
-					JOB_POST_ITEM_ACTIONS.CANCEL_JOB,
+					JOB_POST_ITEM_ACTIONS.CLOSE_JOB,
 					undefined,
 					formValue,
 					undefined,
-					'man_power_plan.job_cancelled_successfully',
+					'man_power_plan.job_closed_successfully',
 				);
 			});
 	}

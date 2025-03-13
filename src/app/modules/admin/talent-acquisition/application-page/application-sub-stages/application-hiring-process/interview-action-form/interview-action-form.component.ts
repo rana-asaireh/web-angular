@@ -1007,7 +1007,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		this.isShowGeneratedHint =
 			this.interviewForm.value.meetingLinkSource === MEETING_LINK_SOURCE.GENERATED &&
 			this.interviewService.isMsteamsIntegrationEnabled({
-				websiteSettings: this.websiteSettings,
+				isMsteamsEnabled: this.microsoftSettingsEnabled,
 				meetingLinkType: this.interviewForm.value.meetingLinkType,
 			});
 	}

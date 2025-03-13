@@ -1,5 +1,8 @@
 {
     "technical_settings": {
+        "enable_internal_data_hub" :"Enable Internal Data Hub",
+        "enable_salary_scale_on_shortlist_candidate" : "Shortlist Candidates Based on Salary Scale",
+        "hiring_program_enabled":"Enable Hiring Programs",
         "on_hold_email_enabled": "Enable ''on Hold'' Email",
         "terms_and_conditions": "Terms & Conditions",
         "landing_page": "Landing Page",
@@ -26,6 +29,7 @@
         "delegation_feature":"Delegation Feature",
         "hide_job_request_action": "Hide Job Request Action",
         "form_builder_email_trigger": "Form Builder Email Trigger",
+        "vacancy_based_success_stage_restriction": "Vacancy-Based Successful Candidate Limit",
         "picture_size": "Maximum Picture Upload Size",
         "maximum_cv_upload_size": "Maximum CV Upload Size",
         "visible_To_Job_Seekers":"Job Post - Visible To Job Seekers",
@@ -163,7 +167,8 @@
             "sso": "Single sign-on",
             "saml sso": "SAML Single Sign-on",
             "app_id_url": "App Id URL",
-            "private_key": "Private key"
+            "private_key": "Private key",
+            "allowed_user_types": "Allowed User Types"
         },
         "default_currency": "Default Currency",
         "currency_exchange_settings": "Currency Exchange Settings",
@@ -213,6 +218,9 @@
         "webex_scope": "Webex Scope",
         "linkedin_company_id": "LinkedIn Company Id",
         "enabled": "Enabled",
+        "google_meet_client_id": "Google Meet Client Id",
+        "google_meet_secret_id": "Google Meet Secret Id",
+        "google_meet_enabled": "Enabled",
         "hide_salary_scale": "Hide salary scale for hiring manager",
         "hiring_manager_settings": "Hiring Manager Settings",
         "edit_job_on_request": "Enable Edit Job Request",
