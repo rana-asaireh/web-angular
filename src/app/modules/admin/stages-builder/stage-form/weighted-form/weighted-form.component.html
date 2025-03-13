@@ -1,0 +1,32 @@
+<form [formGroup]="formGroup">
+	<div class="row flex-column">
+		<div class="col-12 col-xl-6 my-2">
+			<hyr-form-input
+				[input]="numberOfWeightedFormFields"
+				(decrement)="removeLastWeightedFormField()"
+				(increment)="addWeightedFormFields()"
+				[form]="formGroup"
+			></hyr-form-input>
+		</div>
+
+		<div *ngFor="let fieldData of weightedFormFields?.controls; let i = index" class="mb-3 p-3">
+			<div class="d-flex justify-content-between">
+				<p>
+					{{ 'settings.stages_builder.field' | translate }}
+					{{ i + 1 | number: FIELD_INDEX_DECIMAL_FORMAT }}
+				</p>
+				<hyr-button
+					type="btn-outline-danger"
+					icon="ri-delete-bin-fill"
+					(clicked)="removeWeightedFormItem(i)"
+				></hyr-button>
+			</div>
+			<div class="row">
+				<div *ngFor="let inputField of weightedFormService.inputsSchema" class="col-md-4">
+					<hyr-dynamic-input-painter [formGroup]="levelGroup({ index: i })" [inputData]="inputField">
+					</hyr-dynamic-input-painter>
+				</div>
+			</div>
+		</div>
+	</div>
+</form>

@@ -254,6 +254,7 @@ export interface Applicant {
 	interviews?: InterviewGETModel[];
 	documents?: ApplicantDocument[];
 	application_reference_id?: string;
+	total_score?: number;
 }
 
 export interface UploadedBy {
