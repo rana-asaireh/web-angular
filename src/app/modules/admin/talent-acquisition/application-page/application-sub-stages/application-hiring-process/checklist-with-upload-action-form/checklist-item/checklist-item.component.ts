@@ -150,6 +150,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 					config: {
 						...(this.item.input_definition?.config || {}),
 						hideTopLabel: false,
+						markForCheck: true,
 					},
 				};
 				this.checkIfChecklistRequired();
@@ -235,17 +236,22 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	}
 
 	prepareInputPainterDataForVisaItem(disableForm: boolean): void {
-		if (this.item.input_definition) {
-			this.checklistItemInputDefinition = { ...this.item.input_definition };
-			// show as a dropdown list using dynamic-input-painter
-			this.checklistItemInputDefinition.type = INPUT_BUILDER_TYPES.DROPDOWN_LIST;
-			// do not show any selected values on the dropdown
-			this.checklistItemInputDefinition.answer = undefined;
-			this.checkIfChecklistRequired();
-			this.ref.detectChanges();
-			if (disableForm) {
-				this.formGroup?.disable();
-			}
+		const { input_definition } = this.item;
+		if (!input_definition) {
+			return;
+		}
+
+		this.checklistItemInputDefinition = {
+			...input_definition,
+			config: { ...input_definition.config, markForCheck: true },
+			type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+			answer: undefined,
+		};
+
+		this.checkIfChecklistRequired();
+		this.ref.detectChanges();
+		if (disableForm) {
+			this.formGroup?.disable();
 		}
 	}
 
@@ -960,6 +966,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				});
 				this.checklistItemUpdated.emit();
 				this.isLoading = false;
+				this.formGroup?.disable();
 			});
 	}
 
@@ -977,7 +984,11 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				this.item.input_definition?.dropdown_values_key === DROPDOWN_VALUES.UNIVERSITIES)
 		) {
 			// save selected country + city
-			return [formValues.countryForCityOrUniversity + ',' + formValues[this.item.input_definition.label]];
+			return [
+				(formValues.countryForCityOrUniversity || '') +
+					',' +
+					(formValues[this.item.input_definition.label] || ''),
+			];
 		}
 		return [formValues[this.item.input_definition?.label || '']];
 	}
