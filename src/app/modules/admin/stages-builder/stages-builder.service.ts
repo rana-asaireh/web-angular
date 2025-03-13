@@ -16,6 +16,7 @@ import {
 	StageTemplate,
 	StageTemplateList,
 	UpdateStageRequest,
+	WeightedFormField,
 } from '@shared/models/stages.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { isNotNullable } from '@shared/utilities/object';
@@ -187,6 +188,7 @@ export class StagesBuilderService {
 			salary_to_be_offered: !!formValue.salary_to_be_offered,
 			custom_emails: this.prepareCustomEmailsForPayload(customEmails),
 			is_exportable: !!formValue.is_exportable,
+			weighted_form_fields: this.prepareWeightedFormFields(formValue),
 			...this.splitStakeholdersEmailsAndRoles(formValue),
 		};
 	}
@@ -297,5 +299,20 @@ export class StagesBuilderService {
 		return options.filter((option, position, arr) => {
 			return arr.map(theOption => theOption?._id).indexOf(option?._id) === position;
 		});
+	}
+
+	prepareWeightedFormFields({
+		weightedFormFields = [],
+	}: {
+		weightedFormFields: { nameInEnglish: string; nameInArabic: string; weight: string; _id: string }[];
+	}): WeightedFormField[] {
+		return weightedFormFields.map(({ weight, nameInArabic, nameInEnglish }) => ({
+			weight: Number(weight) ?? 0,
+			translations: {
+				AR: { name: nameInArabic ?? '' },
+				EN: { name: nameInEnglish ?? '' },
+			},
+			name: nameInEnglish || '',
+		}));
 	}
 }
