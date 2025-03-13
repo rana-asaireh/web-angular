@@ -21,8 +21,12 @@
 					[jobDetails]="jobDetails"
 					(tagsAdded)="generateTags($event)"
 					(actionPerformed)="reloadApplication.emit($event)"
+					[primaryActionKeys]="primaryActionKeys"
+					showOn="xxl"
 				></hyr-applicant-actions-list>
-				<div class="d-flex justify-content-center align-items-baseline no-gutters fs-14">
+				<div
+					class="d-flex justify-content-center align-items-baseline no-gutters fs-14 flex-grow-1 flex-sm-grow-0"
+				>
 					<span
 						class="text-primary font-weight-bold text-truncate-one-line word-break-all tooltip-lg-none current-stage-container text-capitalize"
 						[ngClass]="weightedFormTotalScore ? 'pr-2' : ''"
