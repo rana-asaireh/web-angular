@@ -15,7 +15,7 @@ export class InviewsSettingsComponent implements OnChanges {
 
 	inviewsEnabled: DynamicInput = {
 		key: 'inviews_enabled',
-		label: 'technical_settings.inviews.enabled',
+		label: 'technical_settings.enabled',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		validations: {
 			exists: true,

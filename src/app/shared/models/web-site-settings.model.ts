@@ -171,6 +171,7 @@ export interface WebsiteSettings {
 	google_api_key: string;
 	google_api_link: string;
 	maintenance_details: MaintenanceDetails;
+	linkedin_job_posting_settings: ActiveService;
 	enable_internal_data_hub: boolean;
 	vacancy_based_success_stage_restriction_enabled: boolean;
 	hiring_program_enabled: boolean;
