@@ -249,7 +249,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		};
 
 		this.checkIfChecklistRequired();
-		this.ref.markForCheck();
+		this.ref.detectChanges();
 		if (disableForm) {
 			this.formGroup?.disable();
 		}
