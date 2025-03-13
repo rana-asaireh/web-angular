@@ -139,7 +139,6 @@
         "marital_status": "الحالة_الزوجبة",
         "microsoft_teams": {
             "title_v1": "مايكروسوفت تيمز",
-            "enabled": "فعال",
             "api_link": "لنك الAPI",
             "api_link_v1": "رابط واجهة برمجة التطبيقات",
             "client_id": "رقم العميل",
@@ -210,13 +209,11 @@
         "zoom_api_link_v1": "رابط واجهة برمجة تطبيقات زووم",
         "zoom_client_id": "رقم الزووم للعميل",
         "zoom_secret_id": "رقم الزووم السري",
-        "zoom_enabled": "مفعل",
         "webex_api_link": "رابط ويبيكس واجهة برمجة التطبيقات",
         "webex_client_id": "رقم ويبيكس للعميل",
         "webex_secret_id": "رقم ويبيكس العميل السري",
         "webex_scope": "مجال ويبيكس",
-        "webex_enabled": "مفعل",
-        "linkedin_enabled": "مفعل",
+        "enabled": "مفعل",
         "linkedin_company_id": "رقم لينكد ان للشركة",      
         "hide_salary_scale": "إخفاء مقياس الراتب عن مدير التوظيف",
         "edit_job_on_publish": "يستطيع مسؤول التوظيف تعديل الوظيفة عند النشر",
@@ -235,7 +232,6 @@
         "career_fair_enabled": "تفعيل معرض الوظائف",
         "microsoft": {
             "title": "مايكروسوفت",
-            "enabled": "مفعل",
             "api_link_v1": "رابط واجهة برمجة التطبيقات",
             "scope": "المجال",
             "client_id": "رقم العميل",
@@ -257,7 +253,6 @@
         "can_reschedule_interview": "يستطيع تقديم طلب إعادة تحديد مقابلة",
         "inviews": {
             "title": "إنفيوز",
-            "enabled": "مفعل",
             "api_link_v1": "رابط واجهة برمجة التطبيقات",
             "secret_key": "المفتاح السري"
         },

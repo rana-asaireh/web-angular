@@ -16,7 +16,7 @@ export class MicrosoftSettingsComponent implements OnChanges {
 
 	microsoftEnabled: DynamicInput = {
 		key: 'microsoft_enabled',
-		label: 'technical_settings.microsoft.enabled',
+		label: 'technical_settings.enabled',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		validations: {
 			exists: true,

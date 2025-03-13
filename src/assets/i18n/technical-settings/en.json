@@ -140,7 +140,6 @@
         "marital_status": "marital_status",
         "microsoft_teams": {
             "title_v1": "Microsoft Teams",
-            "enabled": "Enabled",
             "api_link_v1": "MSTeams API Link",
             "client_id": "MSTeams Client Id",
             "authority": "MSTeams Authority Link"
@@ -208,14 +207,12 @@
         "zoom_api_link_v1": "Zoom Api Link",
         "zoom_client_id": "Zoom Client Id",
         "zoom_secret_id": "Zoom Secret Id",
-        "zoom_enabled": "Enabled",
         "webex_api_link": "Webex Api Link",
         "webex_client_id": "Webex Client Id",
         "webex_secret_id": "Webex Client Secret Id",
         "webex_scope": "Webex Scope",
-        "webex_enabled": "Enabled",
         "linkedin_company_id": "LinkedIn Company Id",
-        "linkedin_enabled": "Enabled",
+        "enabled": "Enabled",
         "hide_salary_scale": "Hide salary scale for hiring manager",
         "hiring_manager_settings": "Hiring Manager Settings",
         "edit_job_on_request": "Enable Edit Job Request",
@@ -234,7 +231,6 @@
         "career_fair_enabled": "Career Fair Enabled",
         "microsoft": {
             "title": "Microsoft Integration",
-            "enabled": "Enabled",
             "api_link_v1": "API Link",
             "scope": "Scope",
             "client_id": "Client id",
@@ -251,7 +247,6 @@
         "renew_system_remaining_days": "Renew System Remaining Days",
         "inviews": {
             "title": "Inviews Integration",
-            "enabled": "Enabled",
             "api_link_v1": "API Link",
             "secret_key": "Secret Key"
         },

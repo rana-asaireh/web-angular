@@ -23,7 +23,7 @@ export class LinkedinSettingsComponent implements OnChanges {
 
 	linkedinEnabled: DynamicInput = {
 		key: 'linkedin_job_posting_enabled',
-		label: 'technical_settings.linkedin_enabled',
+		label: 'technical_settings.enabled',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		validations: {
 			exists: true,
