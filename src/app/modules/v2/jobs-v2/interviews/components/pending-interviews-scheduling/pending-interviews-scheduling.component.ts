@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { Applicants } from '@shared/models/applicant';
+import { Applicant, Applicants } from '@shared/models/applicant';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { FormGroup } from '@angular/forms';
 import { JOB_POST_GENERAL } from '@shared/constants/general';
@@ -22,6 +22,9 @@ import { scrollTo } from '@shared/utilities/scroll-to';
 import { pendingInterviewsSchema } from '@v2/search/schemas/pending-interviews-schema';
 import { STAGE_ACTIONS } from '@shared/constants/stages';
 import { APPLICATION_STATUS } from '@shared/constants/interviews';
+import { InterviewService } from '@modules/admin/talent-acquisition/services/interview.service';
+import { EXTRA_FIELD_GROUP } from '@shared/constants/extra-fields';
+import { ExtraFieldsService } from '@v2/extra-fields-v2/services/extra-fields.service';
 
 @Component({
 	selector: 'hyr-pending-interviews-scheduling',
@@ -45,7 +48,8 @@ export class PendingInterviewsSchedulingComponent implements OnInit {
 	withDynamicFilter = true;
 	pendingInterviewsFilterSchema = [...pendingInterviewsSchema];
 	websiteSettings!: WebsiteSettings;
-	numberOfSharedOffer = 0;
+	numberOfApplications = 0;
+	interviewAdditionalInputs: DynamicInput[] = [];
 	sortInput: DynamicInput = {
 		key: 'shared_date',
 		type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
@@ -78,15 +82,22 @@ export class PendingInterviewsSchedulingComponent implements OnInit {
 		public filtersV2Service: FiltersV2Service,
 		private translateService: TranslateService,
 		private orgStructureService: OrgStructureService,
+		private interviewService: InterviewService,
+		private extraFieldsService: ExtraFieldsService,
 	) {}
 
 	ngOnInit(): void {
 		this.initializeData();
 	}
 
-	private initializeData() {
+	initializeData() {
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
+		this.loadInterviewExtraFields();
+		this.initializeQueryParametersSubscriber();
+	}
+
+	initializeQueryParametersSubscriber() {
 		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.searchQuery.page = this.paginationService.pagination.page;
@@ -97,13 +108,19 @@ export class PendingInterviewsSchedulingComponent implements OnInit {
 		});
 	}
 
+	loadInterviewExtraFields(): void {
+		this.extraFieldsService.getInputs(EXTRA_FIELD_GROUP.INTERVIEW_FORM).subscribe(extraFields => {
+			this.interviewAdditionalInputs = extraFields;
+		});
+	}
+
 	addSortToUrl(event: { event: { event: Radio; value: string }; input: DynamicInput }) {
 		this.filtersV2Service.submitSearch({ key: 'sort', value: event.event.value });
 	}
 
-	getApplicantsList(page: number = 1, params: { lang: string } = { lang: LANGUAGE.EN }): void {
+	getApplicantsList(params: { lang: string } = { lang: LANGUAGE.EN }): void {
 		this.searchQuery = {
-			page: page || 1,
+			page: 1,
 			stage_action: STAGE_ACTIONS.INTERVIEW,
 			application_status: APPLICATION_STATUS.NOT_SCHEDULED,
 			...this.activatedRoute.snapshot.queryParams,
@@ -111,9 +128,9 @@ export class PendingInterviewsSchedulingComponent implements OnInit {
 			...params,
 		};
 
-		this.talentAcquisitionService.getApplicantsList({ ...this.searchQuery }).subscribe((data: any) => {
+		this.talentAcquisitionService.getApplicantsList({ ...this.searchQuery }).subscribe(data => {
 			this.searchData = data;
-			this.numberOfSharedOffer = data?.hits?.total?.value;
+			this.numberOfApplications = data?.hits?.total?.value;
 			this.filtersV2Service.allAggregations = data?.all_aggregations;
 			this.applicantsList = this.filtersV2Service.formatElasticHits(data.hits);
 			this.fillHiringManagers();
@@ -143,5 +160,16 @@ export class PendingInterviewsSchedulingComponent implements OnInit {
 		if (!this.filtersV2Service.checkIsRouteHasQueryParams()) {
 			this.getApplicantsList();
 		}
+	}
+
+	openScheduleInterviewModal({ applicantData }: { applicantData: Applicant; index: number }): void {
+		this.interviewService
+			.openScheduleInterviewModal({
+				applicantData,
+				interviewAdditionalInputs: this.interviewAdditionalInputs,
+			})
+			.subscribe(() => {
+				this.getApplicantsList();
+			});
 	}
 }

@@ -32,7 +32,15 @@ export class MainNavMenuService {
 			this.currentUserService.isSuperAdmin() ||
 			this.currentUserService.isSiteEmployer() ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_LIST);
-
+		const canViewJobsTab =
+			!this.currentUserService.isSiteMangerSystem() &&
+			(this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
+				this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
+				this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||
+				this.currentUserService.hasFixedRole(FIXED_ROLES.officer.key) ||
+				this.currentUserService.isSuperAdmin() ||
+				this.currentUserService.isSiteEmployer() ||
+				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_TAB_VIEW));
 		const mainNavItems = [
 			{
 				section: 'dashboard',
@@ -98,8 +106,8 @@ export class MainNavMenuService {
 						hasPermission:
 							this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||
 							this.currentUserService.isSuperAdmin() ||
-							this.currentUserService.isSiteEmployer(),
-
+							this.currentUserService.isSiteEmployer() ||
+							this.currentUserService.hasPermission(ADMIN_ROLES.INTERVIEW_SCHEDULE),
 						children: [
 							{
 								title: 'fields_list.upcoming_interviews',
@@ -177,7 +185,7 @@ export class MainNavMenuService {
 					{
 						title: 'fields_list.shared_offers',
 						link: '/admin/man-power-plan/shared-offers',
-						hasPermission: true,
+						hasPermission: canViewJobsTab,
 						children: [
 							{
 								title: 'fields_list.offer_requisitions',
@@ -204,14 +212,9 @@ export class MainNavMenuService {
 				],
 				userType: USER_TYPES.ADMIN,
 				hasPermission:
-					!this.currentUserService.isSiteMangerSystem() &&
-					(this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
-						this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
-						this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||
-						this.currentUserService.hasFixedRole(FIXED_ROLES.officer.key) ||
-						this.currentUserService.isSuperAdmin() ||
-						this.currentUserService.isSiteEmployer() ||
-						this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_TAB_VIEW)),
+					canViewJobsTab ||
+					(!this.currentUserService.isSiteManager() &&
+						this.currentUserService.hasPermission(ADMIN_ROLES.INTERVIEW_SCHEDULE)),
 			},
 			{
 				section: 'profile',

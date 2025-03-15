@@ -8,7 +8,7 @@ import {
 	Output,
 	SimpleChanges,
 } from '@angular/core';
-import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
+import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
@@ -70,6 +70,7 @@ import { InterviewService } from 'src/app/modules/admin/talent-acquisition/servi
 import { ExtraFieldsService } from '@v2/extra-fields-v2/services/extra-fields.service';
 import { ExtraFieldValue } from '@shared/models/extra-field.model';
 import { EXTRA_FIELD_GROUP } from '@shared/constants/extra-fields';
+import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 
 @Component({
 	selector: 'hyr-bulk-interview',
@@ -92,10 +93,13 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 	@Input() fullWidth = false;
 	@Input() editableMode = true;
 	@Input() isLoading = false;
+	@Input() isModal = false;
 	@Input() interviewAdditionalInputs: DynamicInput[] = [];
 	@Output() refreshApplicant: EventEmitter<void> = new EventEmitter();
 	@Output() rescheduleInterviewRequested = new EventEmitter();
 	@Output() viewInterviewersCalendarClicked = new EventEmitter();
+
+	isSubmitButtonEnabled = true;
 	RESCHEDULE_INTERVIEW_STATUS = RESCHEDULE_INTERVIEW_STATUS;
 	interviewersForActiveInterview: Interviewer[] = [];
 	modal: NgbActiveModal;
@@ -175,11 +179,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 	interviewersLabels: string[] = [];
 	suggestedDates?: SuggestedDate;
 	candidateSuggestedDates?: SuggestedDate;
-	modalSchema: ModalWrapper = {
-		title: 'talent_acquisition.bulk_interview',
-		submitLabel: 'others.ok',
-		closeLabel: 'others.cancel',
-	};
+	modalSchema!: ModalWrapper;
 	approvers: DynamicInput = {
 		key: 'approvers',
 		label: 'talent_acquisition.approvers',
@@ -240,10 +240,18 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 	ngOnInit(): void {
 		this.minDate = { year: this.today.getFullYear(), month: this.today.getMonth() + 1, day: this.today.getDate() };
 		this.loadWebsiteSettings();
+		this.initializeModalSchema();
 		this.showInterviewSetup();
 		this.canRecruiterAcceptInterview = this.checkIfRecruiterCanAcceptInterview();
 	}
 
+	initializeModalSchema(): void {
+		this.modalSchema = {
+			title: this.bulkInterview ? 'talent_acquisition.bulk_interview' : 'talent_acquisition.schedule_interview',
+			submitLabel: 'others.submit',
+			closeLabel: 'others.cancel',
+		};
+	}
 	checkIfRecruiterCanAcceptInterview(): boolean {
 		// this option is available to the super admin or recruiter if and only if the technical settings (can_recruiter_accept_interview) is enabled
 		return (
@@ -665,7 +673,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 			this.interviewPassCode.key,
 			this.inputsGeneratorService.generateFormControl(this.interviewPassCode),
 		);
-		this.interviewForm.addControl('interviewDuration', new FormControl(''));
+		this.interviewForm.addControl('interviewDuration', new FormControl('', Validators.required));
 		this.interviewForm.addControl(
 			this.meetingLinkType.key,
 			this.inputsGeneratorService.generateFormControl(this.meetingLinkType),
@@ -1083,18 +1091,8 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 
 	submit(): void {
 		this.interviewForm.markAllAsTouched();
-		if (
-			fromNgbDateToDate(this.interviewForm.value?.date).getTime() >
-			fromNgbDateToDate(this.interviewForm.value?.toDate).getTime()
-		) {
-			this.toastService.show(
-				this.translateService.instant('talent_acquisition.ends_date_must_greater_than_start_date'),
-				{
-					classname: 'bg-danger text-light',
-				},
-			);
-			return;
-		}
+		this.interviewFormSubmitted = true;
+		scrollToFirstInvalidControl();
 		const startTime = this.interviewForm.value?.time?.hour * 60 + this.interviewForm.value?.time?.minute;
 		const endTime = this.interviewForm.value?.toTime?.hour * 60 + this.interviewForm.value?.toTime?.minute;
 		if (endTime <= startTime) {
@@ -1104,10 +1102,51 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 			return;
 		}
 		if (this.interviewForm.valid) {
-			const formValue = this.interviewForm.value;
-			formValue.interviewers = this.generateInterviewers();
-			this.modal.close(formValue);
+			this.inviteCandidate();
 		}
+	}
+
+	inviteCandidate(): void {
+		this.isSubmitButtonEnabled = false;
+		const formValue = this.interviewForm.value;
+		this.interviewService
+			.checkInterviewersAvailability({
+				formValue: this.interviewForm.value,
+				selectedDates: this.selectedDates,
+			})
+			.subscribe({
+				next: () => {
+					this.interviewService.getInterviewAccessTokenDependingOnMeetingType({ formValue }).subscribe({
+						next: () => {
+							this.submitInviteInterview();
+						},
+						error: () => {
+							this.isSubmitButtonEnabled = true;
+						},
+					});
+				},
+				error: () => {
+					this.isSubmitButtonEnabled = true;
+				},
+			});
+	}
+
+	submitInviteInterview(): void {
+		this.talentAcquisitionService
+			.inviteCandidate({
+				job_application: this.application._id,
+				interviewAdditionalInputs: this.interviewAdditionalInputs,
+				selectedDates: this.selectedDates,
+				formValue: this.interviewForm.value,
+			})
+			.subscribe({
+				next: () => {
+					this.toastService.showToastMessage({ message: 'talent_acquisition.invitation_to_interview_sent' });
+					this.isSubmitButtonEnabled = true;
+					this.modal.close();
+				},
+				error: () => (this.isSubmitButtonEnabled = true),
+			});
 	}
 
 	canShowGeneratedHint() {

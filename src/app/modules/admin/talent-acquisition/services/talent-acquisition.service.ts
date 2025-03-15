@@ -59,10 +59,12 @@ import { TranslateService } from '@ngx-translate/core';
 import { CandidateData } from '@shared/models/agency.model';
 import { SortingCriteriaViewModalComponent } from '../../sorting-criteria/sorting-criteria-view-modal/sorting-criteria-view-modal.component';
 import { SortingCriteriaModel } from '@shared/models/sorting-criteria.model';
-import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { DynamicInput, SelectedDates } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { generateDateObject } from '@shared/utilities/dates';
 import { JobPost } from '@shared/models/job-post-item.model';
+import { ExtraFieldsService } from '@modules/v2/extra-fields-v2/services/extra-fields.service';
+import { getInterviewPayloadSlots } from '@shared/utilities/interview-utils';
 
 @Injectable({
 	providedIn: 'root',
@@ -84,6 +86,7 @@ export class TalentAcquisitionService {
 		private modalService: NgbModal,
 		private toastService: ToastService,
 		private translateService: TranslateService,
+		private extraFieldsService: ExtraFieldsService,
 	) {}
 
 	/**
@@ -544,11 +547,44 @@ export class TalentAcquisitionService {
 	 * move candidate to interview
 	 * @return Observable
 	 */
-	inviteCandidate(interview: any): Observable<Applicants> {
-		return this.http.post(apiPaths.admin.talentAcquisition.interviews.replace('{id}', ''), interview).pipe(
+	inviteCandidate({
+		job_application,
+		interviewAdditionalInputs,
+		selectedDates,
+		formValue,
+	}: {
+		job_application: string;
+		interviewAdditionalInputs: DynamicInput[];
+		selectedDates: SelectedDates;
+		formValue: any;
+	}): Observable<Applicants> {
+		const payload = {
+			job_application,
+			type: formValue.interviewTimeType,
+			interviewers: this.getInterviewersPayload(formValue),
+			approvers: formValue.approvers,
+			slots: getInterviewPayloadSlots(formValue, selectedDates),
+			additional_information: this.extraFieldsService.formatPayloadToApi(
+				formValue.additional_information,
+				interviewAdditionalInputs,
+			),
+		};
+		return this.http.post(apiPaths.admin.talentAcquisition.interviews.replace('{id}', ''), payload).pipe(
 			map((data: any) => {
 				return data;
 			}),
+		);
+	}
+
+	getInterviewersPayload(formValue: any): { evaluation_form: string; interviewer: string; listener: boolean }[] {
+		return (
+			formValue?.interviewers?.map((interviewer: string) => {
+				return {
+					interviewer,
+					evaluation_form: formValue?.evaluationForms?.[`evaluationForm${interviewer}`],
+					listener: !!formValue?.evaluationForms?.[`listener${interviewer}`],
+				};
+			}) || []
 		);
 	}
 

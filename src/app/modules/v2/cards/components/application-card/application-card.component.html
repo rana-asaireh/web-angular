@@ -235,7 +235,7 @@
 		<hyr-button
 			*ngIf="currentStage.actions?.[0]?.name===STAGE_ACTIONS.INTERVIEW"
 			label="talent_acquisition.schedule_interview"
-			(clicked)="viewHiringProcessPage({applicantData})"
+			(clicked)="openScheduleInterviewModal({applicantData})"
 		></hyr-button>
 		<div class="mb-2 mb-sm-0 mt-3 d-flex justify-content-end align-items-end flex-wrap">
 			{{ 'talent_acquisition.current_stage' | translate }} :

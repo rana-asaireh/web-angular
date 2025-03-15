@@ -8,9 +8,20 @@ import { ManPowerPlanModule } from 'src/app/modules/admin/man-power-plan/man-pow
 import { SuggestionDateRequestListComponent } from './components/suggestion-date-request/suggestion-date-request-list.component';
 import { PendingInterviewsSchedulingComponent } from './components/pending-interviews-scheduling/pending-interviews-scheduling.component';
 import { CardsModule } from '@v2/cards/cards.module';
+import { TalentAcquisitionModule } from '@modules/admin/talent-acquisition/talent-acquisition.module';
+import { ReactiveFormsModule } from '@angular/forms';
 
 @NgModule({
 	declarations: [InterviewsV2Component, SuggestionDateRequestListComponent, PendingInterviewsSchedulingComponent],
-	imports: [CommonModule, SearchV2Module, ManPowerPlanModule, SharedModule, NgbModule, CardsModule],
+	imports: [
+		CommonModule,
+		SearchV2Module,
+		ManPowerPlanModule,
+		SharedModule,
+		NgbModule,
+		CardsModule,
+		TalentAcquisitionModule,
+		ReactiveFormsModule,
+	],
 })
 export class InterviewsV2Module {}

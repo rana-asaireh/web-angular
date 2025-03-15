@@ -86,6 +86,7 @@ import { InterviewSuggestedDatesComponent } from './application-page/application
 import { RescheduleInterviewRequestModalComponent } from './application-page/application-sub-stages/application-hiring-process/interview-action-form/reschedule-interview-request-modal/reschedule-interview-request-modal.component';
 import { BulkFeedbackFileUploadCheckModalComponent } from './components/bulk-feedback-file-upload-check-modal/bulk-feedback-file-upload-check-modal.component';
 import { BulkInterviewComponent } from './application-page/application-sub-stages/application-hiring-process/interview-action-form/bulk-interview/bulk-interview.component';
+
 import { InviewsModule } from '@v2/inviews/inviews.module';
 import { ApplicationDocumentsListDetailsComponent } from './application-page/application-sub-stages/application-documents-list-details/application-documents-list-details.component';
 import { SettingsV2Module } from '@v2/settings-v2/settings-v2.module';
@@ -160,6 +161,7 @@ const declarations = [
 	ProfileApprovalProcessLogComponent,
 	BulkFeedbackFileUploadCheckModalComponent,
 	ChecklistItemApproversModalComponent,
+	BulkInterviewComponent,
 ];
 @NgModule({
 	declarations: [
@@ -179,7 +181,6 @@ const declarations = [
 		InterviewersCalendarViewModalComponent,
 		InterviewSuggestedDatesComponent,
 		RescheduleInterviewRequestModalComponent,
-		BulkInterviewComponent,
 		ApplicationDocumentsListDetailsComponent,
 		ApplicationTeamFeedsModalComponent,
 		SuggestedCandidateCardComponent,
@@ -211,7 +212,7 @@ const declarations = [
 		CcStakeholderModule,
 		InternalDataHubModule,
 	],
-	exports: [declarations],
+	exports: [declarations, InterviewSuggestedDatesComponent],
 	providers: [DatePipe],
 })
 export class TalentAcquisitionModule {}

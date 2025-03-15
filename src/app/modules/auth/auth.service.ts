@@ -268,6 +268,8 @@ export class AuthService {
 					}
 					this.zoomChannel?.close();
 				};
+			} else {
+				subscribe.error('interview.there_is_a_problem_with_zoom_code');
 			}
 		});
 	}
