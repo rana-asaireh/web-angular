@@ -968,7 +968,9 @@
             "company_update": "الشركة - تعديل",
             "company_delete": "الشركة - حذف",
             "jobVacancyRequisitions": "طلب شاغر وظيفي",
-            "jobVacancyRequisitions_update": "طلب شاغر وظيفي - تحديث"
+            "jobVacancyRequisitions_update": "طلب شاغر وظيفي - تحديث",
+            "jobOffer_share_with_candidate_from_shared_offers_screen": "عروض مشاركة - عرض شارك مع المرشح"
+
         },
         "survey": {
             "filled_survey_error_msg": "الاستبيان خاصتك معبأ من قبل",

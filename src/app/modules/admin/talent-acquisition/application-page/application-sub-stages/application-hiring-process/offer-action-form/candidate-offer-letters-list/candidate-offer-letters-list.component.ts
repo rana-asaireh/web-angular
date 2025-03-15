@@ -10,7 +10,7 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { Applicant } from '@shared/models/applicant';
 import { OnSiteCandidateSignatureComponent } from '../on-site-candidate-signature/on-site-candidate-signature.component';
-import { OFFER_INVITATION_STATUS, SHARED_ITEM_STATUS, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { OFFER_INVITATION_STATUS, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { ApplicationDetailService } from '../../../../application-detail.service';
@@ -227,11 +227,11 @@ export class CandidateOfferLettersListComponent implements OnInit, OnChanges {
 		this.currentStageClone = this.jobPost.stages_clone.find((stage: Stage) => {
 			return stage._id === this.application?.current_stage.stage._id;
 		});
-		this.canShareOfferToApprovers = this.offerService.checkIfCanShareOfferToCandidate({
+		this.canShareOfferToApprovers = this.checkIfCanShareOfferToApprovers();
+		this.canShareOfferToCandidate = this.offerService.checkIfCanShareOfferToCandidate({
 			currentStageClone: this.currentStageClone,
 			activeOffer: this.activeOffer,
 		});
-		this.canShareOfferToCandidate = this.checkIfCanShareOfferToCandidate();
 		this.canDoOnsiteSignatureAction = this.checkIfCanShareOffer({
 			canShareOffer: this.canShareOfferToCandidate,
 		});
@@ -243,16 +243,14 @@ export class CandidateOfferLettersListComponent implements OnInit, OnChanges {
 			);
 	}
 
-	checkIfCanShareOfferToCandidate(): boolean {
-		return (
-			!this.currentStageClone?.skip_candidate_action &&
-			((!this.activeOffer.approvers_first &&
-				this.activeOffer.approved_by_jobseeker.approved === SHARED_ITEM_STATUS.WAITING &&
-				this.activeOffer.approved_by_approvers !== 0) ||
-				(this.activeOffer.approvers_first &&
-					this.activeOffer.shared_with_approvers === true &&
-					this.activeOffer.approved_by_approvers === 1 &&
-					this.activeOffer.approved_by_jobseeker.approved === SHARED_ITEM_STATUS.WAITING))
+	checkIfCanShareOfferToApprovers(): boolean {
+		return !!(
+			((this.activeOffer.approvers_first || this.currentStageClone?.skip_candidate_action) &&
+				!this.activeOffer.shared_with_approvers) ||
+			(!this.activeOffer.approvers_first &&
+				this.activeOffer.approved_by_jobseeker.approved === 1 &&
+				this.activeOffer.approved_by_jobseeker.approved !== 1 &&
+				this.activeOffer.approved_by_approvers !== 1)
 		);
 	}
 

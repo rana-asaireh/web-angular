@@ -4,7 +4,7 @@ import { Approver as HiringApprover, HiringOfferModel } from '@shared/models/hir
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { SHARED_ITEM_STATUS } from '@shared/constants/general';
 import { Stage } from '@shared/models/stages.model';
-import { Approver } from '@shared/models/shared-offers.model';
+import { Approver, SharedOffersModel } from '@shared/models/shared-offers.model';
 @Injectable({
 	providedIn: 'root',
 })
@@ -38,7 +38,7 @@ export class OfferService {
 		activeOffer,
 	}: {
 		currentStageClone?: Stage;
-		activeOffer: HiringOfferModel;
+		activeOffer: HiringOfferModel | SharedOffersModel;
 	}): boolean {
 		return (
 			!currentStageClone?.skip_candidate_action &&

@@ -41,6 +41,8 @@ export interface Approver extends ApprovedByJobseeker {
 
 export interface SharedOffersModel {
 	_id: string;
+	approvers_first: boolean;
+	shared_with_approvers: boolean;
 	approved_by_jobseeker: ApprovedByJobseeker;
 	approved_by_approvers: number;
 	offer_letter: OfferLetter;
