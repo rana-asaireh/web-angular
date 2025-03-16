@@ -13,7 +13,7 @@ import { EditorConfig } from '@shared/models/editor.model';
 })
 export class EditorService {
 	toolbar =
-		'code   image  link  undo redo  formatselect  bold italic underline strikethrough   pagebreak  fullscreen  alignleft aligncenter alignright alignjustify  bullist numlist outdent indent  removeformat  ltr rtl | fontfamily fontsize | table ';
+		'code   image  link  undo redo   bold italic underline strikethrough   pagebreak  fullscreen  alignleft aligncenter alignright alignjustify  bullist numlist outdent indent  removeformat  ltr rtl | sizeselect | fontselect  fontsizeselect| table ';
 	language = LANGUAGE.EN;
 	lastScrollPosition = 0;
 
