@@ -75,7 +75,12 @@
 							<hyr-form-input [input]="canBeSkipped" [form]="form"></hyr-form-input>
 						</ng-container>
 						<div *ngIf="isWeightedFormStageAction">
-							<hyr-weighted-form [formGroup]="form" [stageDetails]="stageDetails"></hyr-weighted-form>
+							<hyr-weighted-form
+								[formGroup]="form"
+								[stageDetails]="stageDetails"
+								(criteriaFieldsUpdated)="criteriaFields = $event"
+								[criteriaFields]="criteriaFields"
+							></hyr-weighted-form>
 						</div>
 						<ng-container *ngIf="isOfferCycleStageAction">
 							<hyr-dynamic-input-painter

@@ -142,7 +142,7 @@ export class ProfileSchemaBuilderComponent implements OnChanges {
 
 	checkIfFieldShouldBeRemoved(field: DynamicInput, fields: DynamicInput[]): DynamicInput[] {
 		let shouldBeKept = false;
-		if (field.schemaConfig?.fieldVisibiltyDependsOn === FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS) {
+		if (field.schemaConfig?.fieldVisibilityDependsOn === FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS) {
 			const keys = field.schemaConfig?.dependsOnWebsiteSettingKeys?.map((key: string) => {
 				return this.websiteSettings?.[key];
 			});

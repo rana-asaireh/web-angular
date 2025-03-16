@@ -37,13 +37,12 @@ export class WeightedActionFormComponent implements OnInit, OnChanges {
 
 	value: DynamicInput = {
 		key: 'value',
-		label: 'settings.stages_builder.value',
+		label: 'settings.stages_builder.points',
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 		validations: {
 			exists: true,
 			isFloat: true,
 			min: 0,
-			max: 100,
 		},
 	};
 
@@ -90,13 +89,17 @@ export class WeightedActionFormComponent implements OnInit, OnChanges {
 	}
 
 	addWeightFormArray({ weightItem }: { weightItem: WeightedFormField }): void {
-		const { value, fieldLabel, weight, _id: weightedItemId } = weightItem;
+		const { value, fieldLabel, weight, _id: weightedItemId, auto_calculated } = weightItem;
 		const formArrayControls = {
-			[this.value.key]: new FormControl(value || null, [Validators.required]),
+			[this.value.key]: new FormControl({ value: value || 0, disabled: auto_calculated }, [
+				Validators.required,
+				Validators.max(weight),
+			]),
 			[this.label.key]: new FormControl(fieldLabel),
 			[this.weight.key]: new FormControl(weight + '%'),
 			['_id']: new FormControl(weightedItemId),
 		};
+
 		this.weightedFormArray.push(new FormGroup(formArrayControls));
 	}
 
@@ -109,7 +112,7 @@ export class WeightedActionFormComponent implements OnInit, OnChanges {
 			this.addWeightFormArray({ weightItem: field });
 		});
 		this.totalScore = this.weightedActionFormService.calculateTotalScore({
-			weightedFormValues: this.weightedFormArray.value,
+			weightedFormValues: this.weightedFormArray.getRawValue(),
 			updatedValue: 0,
 			updatedIndex: -1, // -1 means no index is updated yet (initial state), and the entire total score should be recalculated
 		});
@@ -150,7 +153,7 @@ export class WeightedActionFormComponent implements OnInit, OnChanges {
 
 		if (!isNaN(weightTotalScoreValue)) {
 			this.totalScore = this.weightedActionFormService.calculateTotalScore({
-				weightedFormValues: this.weightedFormArray.value,
+				weightedFormValues: this.weightedFormArray.getRawValue(),
 				updatedValue: weightTotalScoreValue,
 				updatedIndex: index,
 			});
@@ -166,9 +169,10 @@ export class WeightedActionFormComponent implements OnInit, OnChanges {
 	}
 
 	generateWeightedFormFieldsValues(): WeightedFormItemPayload[] {
-		return this.weightedFormArray.value.map((field: WeightedFormItemPayload) => ({
-			value: Number(field.value),
-			_id: field._id,
+		return this.weightedFormArray.getRawValue().map(({ _id, value, weight }: WeightedFormItemPayload) => ({
+			value: Number(value ?? 0),
+			_id,
+			weight: +String(weight).replace('%', ''),
 		}));
 	}
 

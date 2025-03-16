@@ -1210,6 +1210,17 @@ export class SettingsFormComponent implements OnInit {
 		},
 	};
 
+	weightedForm: DynamicInput = {
+		key: 'weighted_form_enabled',
+		label: 'technical_settings.weighted_form_enabled',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
+
 	calculateYearsOfExperienceAutomatically: DynamicInput = {
 		key: 'enable_automatic_years_of_experience_calculation',
 		label: 'technical_settings.calculate_years_of_experience_automatically',
@@ -1731,6 +1742,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_offer_expiration_date,
 				google_meet_settings,
 				hiring_program_enabled,
+				weighted_form_enabled,
 			} = websiteSettings;
 			let formValue: any = {};
 			this.isMultiEmployerEnable = {
@@ -1992,7 +2004,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.enable_share_with_client = enable_share_with_client;
 			formValue.enable_offer_expiration_date = !!enable_offer_expiration_date;
 			formValue.hiring_program_enabled = hiring_program_enabled;
-
+			formValue.weighted_form_enabled = weighted_form_enabled;
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
 			this.companyDomain = {
@@ -2331,6 +2343,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_offer_expiration_date,
 				google_meet_enabled,
 				hiring_program_enabled,
+				weighted_form_enabled,
 			} = this.formGroup.value;
 
 			const {
@@ -2575,6 +2588,7 @@ export class SettingsFormComponent implements OnInit {
 				automatic_parsing_cv_enabled,
 				hiring_program_enabled,
 				enable_offer_expiration_date,
+				weighted_form_enabled,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(
 				() => {

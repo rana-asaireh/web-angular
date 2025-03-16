@@ -1449,6 +1449,7 @@
             "submit": "عرض"
         },
         "stages_builder": {
+            "weighted_form_warning_message" : "أعلى وزن داخل الإعدادات يتجاوز الحد الأعلى للوزن.",
             "notify_hiring_managers_hint": "قم بإشعار (مدير التوظيف ،مسؤول التوظيف، اخصائي التهيئة) عبر البريد الإلكتروني عند رفض المرشح.",
             "bypass_stage_hint": "يسمح بتخطي هذه المرحلة إذا لزم الأمر.",
             "notify_candidate_resign_hint": "إشعار المرشح للاستقالة من وظيفته الحالية.",
@@ -1612,9 +1613,15 @@
             "total_score": "إجمالي النقاط",
             "value": "القيمة",
             "calculated_score": "النقاط المحسوبة",
+            "calculations": "الحسابات",
+            "points": "نقاط",
+            "name": "الاسم",
+            "evaluation_score" : "نقاط التقييم",
             "field": "حقل",
             "criteria_name": "المعيار",
-            "weighted_form_submitted_successfully": "تم ارسال النموذج المعتمد على الأوزان بنجاح"
+            "weighted_form_submitted_successfully": "تم ارسال النموذج المعتمد على الأوزان بنجاح",
+            "auto_calculated": "حساب المعيار تلقائيا",
+            "configuration": "إعدادات حساب المعيار"
         },
         "job_questions": {
             "name_v1": "الاسم",
