@@ -16,6 +16,8 @@ import { StagesTemplatesFormComponent } from './stages-templates/stages-template
 import { StagesBuilderComponent } from './stages-builder/stages-builder.component';
 import { NotificationsStageModalComponent } from './notifications-stage-modal/notifications-stage-modal.component';
 import { CustomEmailsChecklistComponent } from './stage-form/custom-emails-checklist/custom-emails-checklist.component';
+import { CcStakeholderModule } from '@modules/v2/cc-stakeholder/stakeholder.module';
+import { WeightedFormComponent } from './stage-form/weighted-form/weighted-form.component';
 @NgModule({
 	declarations: [
 		StagesBuilderListComponent,
@@ -28,6 +30,7 @@ import { CustomEmailsChecklistComponent } from './stage-form/custom-emails-check
 		StagesBuilderComponent,
 		NotificationsStageModalComponent,
 		CustomEmailsChecklistComponent,
+		WeightedFormComponent,
 	],
 	imports: [
 		CommonModule,
@@ -37,6 +40,7 @@ import { CustomEmailsChecklistComponent } from './stage-form/custom-emails-check
 		ReactiveFormsModule,
 		NgbTooltipModule,
 		NgbModule,
+		CcStakeholderModule,
 	],
 })
 export class StagesBuilderModule {}

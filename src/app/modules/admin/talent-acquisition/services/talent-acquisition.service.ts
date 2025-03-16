@@ -19,6 +19,8 @@ import {
 	BulkFeedbackFileUploadCandidatesEmailListCheck,
 	BulkFeedbackUploadTemplate,
 	Stage,
+	WeightedFormField,
+	WeightedFormItemPayload,
 } from '@shared/models/stages.model';
 import { SuggestedCandidates } from '@shared/models/suggested-candidates.model';
 import { UsedRanks } from '@shared/models/used-rank.model';
@@ -38,7 +40,6 @@ import {
 } from '@shared/models/interview.model';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { ALL_OPTIONS_ID } from '@shared/constants/general';
-import { APPLICATION_STAGES } from '@shared/constants/stages';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { Filters } from '@shared/models/filterAccordionSection.model';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
@@ -62,6 +63,7 @@ import { SortingCriteriaModel } from '@shared/models/sorting-criteria.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { generateDateObject } from '@shared/utilities/dates';
+import { JobPost } from '@shared/models/job-post-item.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -84,33 +86,6 @@ export class TalentAcquisitionService {
 		private toastService: ToastService,
 		private translateService: TranslateService,
 	) {}
-
-	/**
-	 * get stages list
-	 * @return Observable
-	 */
-	getStagesList(jobId: string, showApplication = true): Observable<Stage[]> {
-		return this.http.get(`${apiPaths.admin.stagesBuilder.stagesList}?sort=order:asc&limit=20&id=${jobId}`).pipe(
-			map((response: any) => {
-				const stages = response?.docs;
-				let totalCount = 0;
-				// always add new static stage at the beginning applications
-				stages?.forEach((stage: any) => {
-					totalCount += stage.applications_count;
-				});
-
-				if (showApplication) {
-					stages?.unshift({
-						name: 'Applications',
-						applications_count: totalCount,
-						fixed_name: APPLICATION_STAGES.APPLICATION,
-					});
-				}
-
-				return stages as Stage[];
-			}),
-		);
-	}
 
 	/**
 	 * get applicants list
@@ -419,12 +394,16 @@ export class TalentAcquisitionService {
 		);
 	}
 
-	getJobPostById(id: string): Observable<any> {
-		return this.http.get(`${apiPaths.admin.jobPosting.getItem.replace('{job_post_id}', id)}`).pipe(
-			map((data: any) => {
-				return data;
-			}),
-		);
+	getJobPostById({ id, agencyId }: { id: string; agencyId?: string }): Observable<JobPost> {
+		return this.http
+			.get<JobPost>(`${apiPaths.admin.jobPosting.getItem.replace('{job_post_id}', id)}`, {
+				params: agencyId ? { agency: agencyId } : {},
+			})
+			.pipe(
+				map(data => {
+					return data;
+				}),
+			);
 	}
 
 	updateJobNominee(jobPostId: string, nominateId: string, params: UpdateNominatedCandidate): Observable<any> {
@@ -565,15 +544,31 @@ export class TalentAcquisitionService {
 			);
 	}
 
-	moveToStage(applicationId: string, stageId: string, notifyCandidate: boolean, htmlProfile = ''): Observable<any> {
-		const data: { stage: string; notifyCandidate: boolean; html_profile?: string } = {
-			stage: stageId,
+	moveToStage({
+		applicantDataId,
+		nextStageId,
+		notifyCandidate,
+		htmlProfile = '',
+		cc_stakeholders = false,
+		cc_stakeholders_emails,
+		cc_stakeholders_roles,
+	}: {
+		applicantDataId: string;
+		nextStageId: string;
+		notifyCandidate: boolean;
+		htmlProfile: string;
+		cc_stakeholders?: boolean;
+		cc_stakeholders_emails?: string[];
+		cc_stakeholders_roles?: string[];
+	}): Observable<{}> {
+		const data = {
+			stage: nextStageId,
 			notifyCandidate,
+			cc_stakeholders,
+			...(cc_stakeholders && { cc_stakeholders_emails, cc_stakeholders_roles }),
+			...(htmlProfile && { html_profile: htmlProfile }),
 		};
-		if (htmlProfile !== '') {
-			data.html_profile = htmlProfile;
-		}
-		return this.http.put(`${apiPaths.admin.talentAcquisition.moveToStage.replace('{id}', applicationId)}`, data);
+		return this.http.put(`${apiPaths.admin.talentAcquisition.moveToStage.replace('{id}', applicantDataId)}`, data);
 	}
 
 	backToStage(applicationId: string, stage: string): Observable<Applicant> {
@@ -977,6 +972,7 @@ export class TalentAcquisitionService {
 	}: BulkBodyModel): void {
 		const modalReference = this.modalService.open(
 			canApplyCandidatesToJob ? ApplyToJobModalComponent : InviteCandidateToJobModalComponent,
+			{ size: canApplyCandidatesToJob ? 'lg' : 'md' },
 		);
 		delete search_query?.page;
 		delete search_query?.limit;
@@ -1066,5 +1062,42 @@ export class TalentAcquisitionService {
 				removeControllerOnDestroy: true,
 			},
 		};
+	}
+
+	getWeightedActionFormItems({
+		applicationId,
+		stageId,
+	}: {
+		applicationId: string;
+		stageId: string;
+	}): Observable<WeightedFormField[]> {
+		return this.http.get<WeightedFormField[]>(
+			apiPaths.admin.talentAcquisition.weightedForm.getWeightedFormItems
+				.replace('{application_id}', applicationId)
+				.replace('{stage_id}', stageId),
+		);
+	}
+
+	updateWeightedActionFormItems({
+		applicationId,
+		stageId,
+		weightedFormData,
+	}: {
+		applicationId: string;
+		stageId: string;
+		weightedFormData: { [key: string]: WeightedFormItemPayload[] };
+	}): Observable<WeightedFormField> {
+		return this.http
+			.post<WeightedFormField>(
+				apiPaths.admin.talentAcquisition.weightedForm.createWeightedFormItems
+					.replace('{application_id}', applicationId)
+					.replace('{stage_id}', stageId),
+				weightedFormData,
+			)
+			.pipe(
+				map((data: WeightedFormField) => {
+					return data;
+				}),
+			);
 	}
 }

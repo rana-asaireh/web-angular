@@ -234,7 +234,7 @@
         "add_nominee_optional": "إضافة مرشح (اختياري)",
         "first_name": "الاسم الاول",
         "last_name": "اسم العائلة",
-        "email": "بريد إلكتروني",
+        "email": "البريد الإلكتروني",
         "phone_number_v1": "رقم الهاتف المحمول",
         "upload_cv": "تحميل السيرة الذاتية",
         "view_cv": "مشاهدة ملف السيرة الذاتية",
@@ -267,6 +267,9 @@
         "application_stages": "مراحل التقديم للوظيفة",
         "select_the_stages_you_want_to_use": "حدد المراحل التي تريد استخدامها:",
         "units": "الوحدات",
+        "notify_hiring_managers": "إشعار مسؤولي التوظيف",
+        "job_closed_successfully":"تم إغلاق الوظيفة بنجاح",
+        "job_cancelled_successfully":"تم إلغاء الوظيفة بنجاح",
         "share": "مشاركة",
         "share_via_email": "مشاركة عبر البريد الإلكتروني",
         "share_with_job_posting_services": "مشاركة مع موفري الوظائف",
@@ -353,6 +356,7 @@
         "approve_vacancy_confirmation": "هل أنت متأكد أنك تريد الموافقة على هذا الشاغر؟",
         "reject_vacancy_confirmation": "هل أنت متأكد أنك تريد رفض هذا الشاغر؟",
         "vacancy_approved_successfully": "تمت الموافقة على الشاغر بنجاح!",
-        "vacancy_rejected_successfully": "تم رفض الشاغر بنجاح!"
+        "vacancy_rejected_successfully": "تم رفض الشاغر بنجاح!",
+        "salary_scale_units": "وحدات سلم الرواتب"
     }
 }

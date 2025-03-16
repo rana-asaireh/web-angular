@@ -53,6 +53,7 @@ export interface DynamicInput {
 	seconderyInputs?: DynamicInput[];
 	currency?: string;
 	is_sensitive_data?: boolean;
+	visible_to_internal_data_hub_view?: boolean;
 }
 
 export interface DynamicInputConfigs {
@@ -148,6 +149,8 @@ export interface DynamicInputConfigs {
 	uploadStarted?: ({ fileKey }: { fileKey: string }) => void;
 	fileUploaded?: () => void;
 	uploadFailed?: () => void;
+	isUploadedFilePublic?: boolean;
+	with_order?: boolean;
 }
 
 export interface Validations {

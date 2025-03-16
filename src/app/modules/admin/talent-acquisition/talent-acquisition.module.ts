@@ -63,7 +63,6 @@ import { AssessmentResultComponent } from './application-page/application-sub-st
 import { AssessmentDetailsComponent } from './application-page/application-sub-stages/application-hiring-process/assessment-action-form/assessment-details/assessment-details.component';
 import { EvaluationApproversComponent } from './application-page/application-sub-stages/application-hiring-process/interview-action-form/evaluation-approvers/evaluation-approvers.component';
 import { InterviewListHistoryModalComponent } from './application-page/application-sub-stages/application-hiring-process/interview-action-form/interview-list-history-modal/interview-list-history-modal.component';
-import { InterviewDetailsComponent } from './application-page/application-sub-stages/application-hiring-process/interview-action-form/interview-details/interview-details.component';
 import { EvaluationResultsModalComponent } from './application-page/application-sub-stages/application-hiring-process/interview-action-form/evaluation-results/evaluation-results-modal/evaluation-results-modal.component';
 import { EvaluationApproversModalComponent } from './application-page/application-sub-stages/application-hiring-process/interview-action-form/evaluation-approvers/evaluation-approvers-modal/evaluation-approvers-modal.component';
 import { InterviewSlotDetailsWithActionComponent } from './application-page/application-sub-stages/application-hiring-process/interview-slot-details-with-action/interview-slot-details-with-action.component';
@@ -97,6 +96,9 @@ import { InterviewerSuggestedDatesModalComponent } from './application-page/appl
 import { OfferInvitationHistoryModalComponent } from './application-page/application-sub-stages/application-hiring-process/offer-action-form/offer-invitation-history-modal/offer-invitation-history-modal.component';
 import { OnsiteInvitationOfferStatusComponent } from './application-page/application-sub-stages/application-hiring-process/offer-action-form/onsite-invitation-offer-status/onsite-invitation-offer-status.component';
 import { ExtraFieldsV2Module } from '@v2/extra-fields-v2/extra-fields-v2.module';
+import { CcStakeholderModule } from '@modules/v2/cc-stakeholder/stakeholder.module';
+import { InternalDataHubModule } from '@modules/v2/internal-data-hub/internal-data-hub.module';
+import { WeightedActionFormComponent } from './application-page/application-sub-stages/application-hiring-process/weighted-action-form/weighted-action-form.component';
 
 const declarations = [
 	StagesListComponent,
@@ -168,7 +170,6 @@ const declarations = [
 		AssessmentDetailsComponent,
 		EvaluationApproversComponent,
 		InterviewListHistoryModalComponent,
-		InterviewDetailsComponent,
 		EvaluationResultsModalComponent,
 		EvaluationApproversModalComponent,
 		InterviewSlotDetailsWithActionComponent,
@@ -187,6 +188,7 @@ const declarations = [
 		InterviewerSuggestedDatesModalComponent,
 		OfferInvitationHistoryModalComponent,
 		OnsiteInvitationOfferStatusComponent,
+		WeightedActionFormComponent,
 	],
 	imports: [
 		CommonModule,
@@ -208,6 +210,8 @@ const declarations = [
 		InviewsModule,
 		SettingsV2Module,
 		ExtraFieldsV2Module,
+		CcStakeholderModule,
+		InternalDataHubModule,
 	],
 	exports: [declarations],
 	providers: [DatePipe],

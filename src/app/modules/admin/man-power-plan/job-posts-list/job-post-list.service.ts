@@ -1,7 +1,7 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Injectable } from '@angular/core';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { apiPaths } from '@shared/api-paths';
 import {
 	FinalApprovers,
@@ -34,6 +34,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { InputBase } from '@shared/components/form-inputs/input-base';
+import { AddRecruiterModalComponent } from 'src/app/modules/admin/man-power-plan/job-posts-list/job-post-item/add-recruiter-modal/add-recruiter-modal.component';
 
 @Injectable({
 	providedIn: 'root',
@@ -158,6 +159,7 @@ export class JobPostListService {
 			confirmationLabel: 'man_power_plan.publish_job_post_confirmation',
 			icon: 'ri-newspaper-line',
 			isMainActionButton: true,
+			permission: [ADMIN_ROLES.JOB_POST_PUBLISH],
 		},
 		{
 			key: JOB_POST_ITEM_ACTIONS.COPY_JOB_POST,
@@ -343,7 +345,7 @@ export class JobPostListService {
 		id: string,
 		action: string,
 		bodyInfo?: { expiry_date?: string; reason?: string; approverId?: string; comment?: string },
-		params?: { send_email: boolean; move_to_unsuccessful_stage: boolean },
+		params?: { send_email?: boolean; move_to_unsuccessful_stage?: boolean },
 	): Observable<any> {
 		let body = {};
 		if (bodyInfo) {
@@ -980,5 +982,43 @@ export class JobPostListService {
 			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key);
 
 		return { canCreate, canUpdate, canDelete, canSuggest, canSeeVacancyDropDown };
+	}
+
+	openJobRequestionAssignRecruiterApprovalModal({
+		orgStructureId,
+		jobPostId,
+	}: {
+		orgStructureId: string;
+		jobPostId: string;
+	}): Observable<{ isSubmitted: boolean }> {
+		return new Observable(subscribe => {
+			const modalReference = this.modalService.open(AddRecruiterModalComponent);
+			modalReference.componentInstance.orgStructureId = orgStructureId;
+			modalReference.componentInstance.jobPostId = jobPostId;
+			modalReference.result
+				.then(
+					() => {
+						subscribe.next({ isSubmitted: true });
+					},
+					() => {
+						subscribe.next({ isSubmitted: false });
+					},
+				)
+				.catch(() => {
+					subscribe.next({ isSubmitted: false });
+				});
+		});
+	}
+
+	openJobRequestionDefaultApprovalModal({ modalTitle }: { modalTitle: string }): NgbModalRef {
+		const modalReference = this.modalService.open(ModalComponent);
+		modalReference.componentInstance.confirmationType = 'submit';
+		modalReference.componentInstance.submitLabel = 'others.accept';
+		modalReference.componentInstance.header = this.translateService.instant(modalTitle);
+		modalReference.componentInstance.body = this.translateService.instant(
+			'talent_acquisition.approve_job_confirmation_msg',
+		);
+
+		return modalReference;
 	}
 }

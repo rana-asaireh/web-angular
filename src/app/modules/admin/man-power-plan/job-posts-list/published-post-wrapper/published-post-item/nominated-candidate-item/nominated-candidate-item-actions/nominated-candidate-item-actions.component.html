@@ -6,6 +6,7 @@
 				[ngbTooltip]="action.label | translate"
 				[type]="action.buttonType ? action.buttonType : 'btn-outline-dark-primary'"
 				(clicked)="performAction(action)"
+				[ngClass]="'d-none d-' + showOn + '-block'"
 			>
 			</hyr-button>
 		</ng-container> </ng-template

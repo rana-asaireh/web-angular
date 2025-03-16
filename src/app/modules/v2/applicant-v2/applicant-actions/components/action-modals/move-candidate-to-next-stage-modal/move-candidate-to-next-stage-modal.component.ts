@@ -15,6 +15,7 @@ import { STAGE_ACTIONS, STAGE_EMAIL, STAGE_ORDER } from '@shared/constants/stage
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { StagesBuilderService } from '@modules/admin/stages-builder/stages-builder.service';
 @Component({
 	selector: 'hyr-move-candidate-to-next-stage-modal',
 	templateUrl: './move-candidate-to-next-stage-modal.component.html',
@@ -34,6 +35,7 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 	cuurentLanguage = '';
 	notifyCandidate: DynamicInput | undefined;
 	notifyCandidateOnceMoved!: boolean;
+	canShowNotifyCcStakeHolder = false;
 
 	constructor(
 		private websiteSettingsService: WebsiteSettingsService,
@@ -42,6 +44,7 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 		private alertTemplatesService: AlertTemplatesService,
 		private downloadProfileService: DownloadProfileService,
 		private currentUserService: CurrentUserService,
+		private stageBuilderService: StagesBuilderService,
 	) {}
 
 	ngOnInit(): void {
@@ -53,6 +56,7 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 			);
 			this.nextStage = this.jobDetails.stages_clone[cuurentStageIndex + 1];
 		}
+		this.canShowNotifyCcStakeHolder = !!this.nextStage.cc_stakeholders;
 		this.getModalData();
 		this.getEmailTemplate();
 		this.getWebsiteSettings();
@@ -83,14 +87,17 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 
 	getModalData(): void {
 		this.modalHeader = this.translateService.instant(
-			'talent_acquisition.move_to_stage_confirmation_popup_header_key',
+			'talent_acquisition.move_to_stage_confirmation_popup_header_key_v1',
 			{
 				next_stage: this.nextStage?.translations?.[this.cuurentLanguage].name || this.nextStage.name,
 			},
 		);
-		this.modalBody = this.translateService.instant('talent_acquisition.key_move_to_stage_confirmation_popup_body', {
-			next_stage: this.nextStage?.translations?.[this.cuurentLanguage].name || this.nextStage.name,
-		});
+		this.modalBody = this.translateService.instant(
+			'talent_acquisition.key_move_to_stage_confirmation_popup_body_v1',
+			{
+				next_stage: this.nextStage?.translations?.[this.cuurentLanguage].name || this.nextStage.name,
+			},
+		);
 	}
 
 	closeModalFunction(): void {
@@ -119,6 +126,10 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 	}
 
 	onSubmit(): void {
+		this.formGroup.markAllAsTouched();
+		if (!this.formGroup.valid) {
+			return;
+		}
 		let htmlProfile = '';
 		if (
 			this.nextStage?.actions &&
@@ -139,11 +150,14 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 	}
 
 	closeConfirmationModal(htmlProfile?: string): void {
+		const { notify_candidate: notifyCandidate = false, cc_stakeholders = false } = this.formGroup.value;
 		const result = {
 			applicantDataId: this.applicantData._id,
 			nextStageId: this.nextStage._id,
-			notifyCandidate: !!this.formGroup.value.notify_candidate,
+			cc_stakeholders,
+			notifyCandidate,
 			htmlProfile,
+			...(cc_stakeholders && this.stageBuilderService.splitStakeholdersEmailsAndRoles(this.formGroup.value)),
 		};
 		this.modal.close(result);
 		this.candidateMovedToNextStage.emit(result);

@@ -2,6 +2,7 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { AbstractControl, FormGroup } from '@angular/forms';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from '@shared/components/form-inputs/input-base';
+import { EditorConfig } from '@shared/models/editor.model';
 
 @Component({
 	selector: 'hyr-job-post-translation-fields',
@@ -29,12 +30,8 @@ export class JobPostTranslationFieldsComponent {
 		},
 	});
 
-	editorConfig = {
-		allowedContent: true,
-		removeButtons: 'Subscript,Superscript,Source,About',
-		autoGrow_minHeight: 250,
-		autoGrow_maxHeight: 800,
-		extraPlugins: ['pagebreak', 'bidi', 'font', 'justify', 'autogrow'],
+	editorConfig: EditorConfig = {
+		excludedButtons: ['code'],
 	};
 
 	get jobDescription(): AbstractControl {

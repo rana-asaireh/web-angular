@@ -6,7 +6,6 @@ import {
 	DEFAULT_DATE_TIME_FORMAT,
 	DEFAULT_EVALUATION_FORM_SCORE,
 	EVALUATION_APPROVAL_STATUS,
-	NUMBER_ROUND_2_DIGITS,
 } from '@shared/constants/general';
 import {
 	Category,
@@ -45,6 +44,9 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 	@Input() content = '';
 	@Input() candidateName = '';
 	@Input() candidate_reference_no = '';
+	@Input() position_id = 0;
+	@Input() position_title = '';
+	@Input() level = '';
 	@Input() markingCriteria: EvaluationMarkingCriterion[] = [];
 	@Input() recommendationOptions: RecommendationOption[] = [];
 	@Input() evaluationFormName = '';
@@ -60,7 +62,6 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 	contentToBeViewed?: EvaluationContentToBeViewed = undefined;
 	scoreFullMark = 5;
 	evaluationFormScore!: number;
-	NUMBER_ROUND_2_DIGITS = NUMBER_ROUND_2_DIGITS;
 	hideQuestionWeight = false;
 	fullNamePipe = new FullNamePipe();
 	modalSchema: ModalWrapper = {
@@ -91,36 +92,7 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 		this.evaluationFormScore = settings.enable_line_score_evaluation_form
 			? this.scoreFullMark
 			: DEFAULT_EVALUATION_FORM_SCORE;
-		const translationRegex = /\[(([^\]]+)|(R))*\]/gm;
-		this.content = this.content
-			.replace(
-				/\$\{company_name\}/g,
-				`<div class="w-100 justify-content-center"> ${settings.company_name} </div>`,
-			)
-			.replace(/\$\{content\}/g, '<hyr-standard-evaluation-form></hyr-standard-evaluation-form>')
-			.replace(/\$\{candidate_name\}/g, `<div>${this.candidateName}</div>`)
-			.replace(
-				/\$\{interviewers\}/g,
-				`<div>${this.interviewers
-					?.map(interviewer => this.fullNamePipe.transform(interviewer.interviewer))
-					?.join(this.translateService.instant('others.comma_v4'))}</div>`,
-			)
-			.replace(/\$\{list_of_approvers\}/g, this.generateApproversTable())
-			.replace(/\$\{candidate_reference_no\}/g, `<div >${this.candidate_reference_no}</div>`)
-			.replace(
-				/\$\{Saudi_ID\}/g,
-				this.jobseeker?.custom_fields?._saudi_id_text_input_float ||
-					this.jobseeker?.custom_fields?.additional_details_?.[0]?.national_id_or_passport_text_input ||
-					'',
-			)
-			.replace(
-				/\$\{logo\}/g,
-				'<hyr-logo class="d-flex w-100 justify-content-center border-top border-bottom py-3"></hyr-logo>',
-			)
-			.replace(/\<table\>/g, '<table style="display:table;width:100%;border-style:hidden">')
-			// This is for to translate values inside the template
-			.replace(translationRegex, (_, inside) => this.translateService.instant(inside));
-
+		this.genarateContent({ company_name: settings?.company_name });
 		if (this.layoutVariables) {
 			Object.keys(this.layoutVariables).forEach(field => {
 				this.content = this.content.replace('${' + field + '}', this.layoutVariables[field]);
@@ -154,6 +126,44 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 			},
 		};
 		this.score = this.totalScore;
+	}
+
+	genarateContent({ company_name }: { company_name: string }) {
+		const translationRegex = /\[(([^\]]+)|(R))*\]/gm;
+		this.content =
+			'<div class="p-4">' +
+			this.content
+				.replace(/\$\{company_name\}/g, `<div class="w-100 justify-content-center"> ${company_name} </div>`)
+				.replace(
+					/\$\{content\}/g,
+					'<div class="mx-n4"><hyr-standard-evaluation-form></hyr-standard-evaluation-form></div>',
+				)
+				.replace(/\$\{candidate_name\}/g, `<div>${this.candidateName}</div>`)
+				.replace(
+					/\$\{interviewers\}/g,
+					`<div>${this.interviewers
+						?.map(interviewer => this.fullNamePipe.transform(interviewer.interviewer))
+						?.join(this.translateService.instant('others.comma_v4'))}</div>`,
+				)
+				.replace(/\$\{list_of_approvers\}/g, this.generateApproversTable())
+				.replace(/\$\{candidate_reference_no\}/g, `<div >${this.candidate_reference_no}</div>`)
+				.replace(/\$\{position_id\}/g, `<div >${this.position_id}</div>`)
+				.replace(/\$\{position_title\}/g, `<div >${this.position_title}</div>`)
+				.replace(/\$\{level\}/g, `<div >${this.level}</div>`)
+				.replace(
+					/\$\{Saudi_ID\}/g,
+					this.jobseeker?.custom_fields?._saudi_id_text_input_float ||
+						this.jobseeker?.custom_fields?.additional_details_?.[0]?.national_id_or_passport_text_input ||
+						'',
+				)
+				.replace(
+					/\$\{logo\}/g,
+					'<hyr-logo class="d-flex w-100 justify-content-center border-top border-bottom py-3"></hyr-logo>',
+				)
+				.replace(/\<table\>/g, '<table style="display:table;width:100%;border-style:hidden">')
+				// This is for to translate values inside the template
+				.replace(translationRegex, (_, inside) => this.translateService.instant(inside));
+		+'</div>';
 	}
 
 	generateApproversTable(): string {

@@ -11,7 +11,7 @@
         "register_here": "التسجيل من هنا!",
         "send_reset_link": "إرسال رابط تغيير كلمة المرور",
         "reset_link_sent_success_message": "تم إرسال رابط تغيير كلمة المرور إلى إيميلك بنجاح",
-        "email": "بريد إلكتروني",
+        "email": "البريد الإلكتروني",
         "email_placeholder": "you@example.com",
         "or_continue_with": "أو أكمل مع",
         "go_home": "تسجيل الدخول",
@@ -64,6 +64,8 @@
         "uae_pass_login_hint": "(تسجيل الدخول بحساب {{companyName}})",
         "link_with_uae_pass": "ربط الحساب أعلاه بالهوية الرقمية",
         "continue_with_saml sso": "الإستمرار عن طريق الSSO",
-        "register": "التسجيل"
+        "register": "التسجيل",
+        "sso_signup_type_msg": "لم تقم بإنشاء حساب بعد. يرجى اختيار نوع الحساب الذي تود إنشاؤه." ,
+        "sso_not_logged_in": "يرجى تسجيل الدخول باستخدام تسجيل الدخول الأحادي أولًا."
     }
 }

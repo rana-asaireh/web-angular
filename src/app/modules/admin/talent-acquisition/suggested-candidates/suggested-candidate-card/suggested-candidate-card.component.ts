@@ -24,7 +24,6 @@ export class SuggestedCandidateCardComponent implements OnInit, OnChanges {
 	@Output() selectCandidateCheckboxUpdated = new EventEmitter();
 	@Output() tagsAdded = new EventEmitter<any>();
 	@Output() removedFromFolder = new EventEmitter<any>();
-	@Output() movedToInternalDatabase = new EventEmitter<any>();
 	@Output() applicationUpdated = new EventEmitter<any>();
 	applicant?: any;
 	numberOfSkillsToShow = 3;
@@ -44,6 +43,7 @@ export class SuggestedCandidateCardComponent implements OnInit, OnChanges {
 		'remove_candidate_from_blacklist',
 	];
 	defaultCurrency?: string;
+	numberOfProfileSkills?: number;
 	selectCandidate: DynamicInput = {
 		key: 'selectedCandidatesIds',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
@@ -70,6 +70,11 @@ export class SuggestedCandidateCardComponent implements OnInit, OnChanges {
 	ngOnInit(): void {
 		this.applicant = this.generateApplicantObject(this.profile);
 		this.defaultCurrency = this.profile?.preferred_currency?.abbreviation || this.websiteSettings?.default_currency;
+		this.getNumberOfSkills();
+	}
+
+	getNumberOfSkills(): void {
+		this.numberOfProfileSkills = this.profile?.skills?.length;
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {

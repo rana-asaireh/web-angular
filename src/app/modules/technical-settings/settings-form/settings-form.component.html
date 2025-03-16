@@ -110,6 +110,11 @@
 						[formGroup]="formGroup"
 						class="w-100 d-flex mb-3"
 					></hyr-dynamic-input-painter>
+					<hyr-dynamic-input-painter
+						[inputData]="internalDataHubInput"
+						[formGroup]="formGroup"
+						class="w-100 d-flex mb-3"
+					></hyr-dynamic-input-painter>
 					<div class="mb-2">
 						<hyr-dynamic-input-painter
 							[inputData]="companyDomain"
@@ -288,6 +293,10 @@
 				<h6 class="fs-16">{{ 'technical_settings.job_application' | translate }}:</h6>
 				<div class="d-flex flex-column gap-1 my-3">
 					<hyr-form-input [input]="canApplyCandidate" [form]="formGroup"></hyr-form-input>
+					<hyr-dynamic-input-painter
+						[inputData]="enableSalaryScaleOnShortlistCandidate"
+						[formGroup]="formGroup"
+					></hyr-dynamic-input-painter>
 					<hyr-form-input [input]="preventApplyForMoreThanOneJob" [form]="formGroup"></hyr-form-input>
 					<hyr-dynamic-input-painter
 						[inputData]="acceptanceReasonRequired"
@@ -552,6 +561,12 @@
 						></hyr-zoom-settings>
 					</div>
 					<div class="my-3">
+						<hyr-google-settings
+							[formGroup]="formGroup"
+							[websiteSettings]="websiteSettings"
+						></hyr-google-settings>
+					</div>
+					<div class="my-3">
 						<hr class="w-100" />
 						<hyr-microsoft-settings
 							[formGroup]="formGroup"
@@ -617,6 +632,18 @@
 				<div class="d-flex w-100 my-3">
 					<hyr-dynamic-input-painter
 						[inputData]="formBuilderEmailTrigger"
+						[formGroup]="formGroup"
+					></hyr-dynamic-input-painter>
+				</div>
+				<div class="d-flex w-100 my-3">
+					<hyr-dynamic-input-painter
+						[inputData]="vacancyBasedSuccessStageRestrictionEnable"
+						[formGroup]="formGroup"
+					></hyr-dynamic-input-painter>
+				</div>
+				<div class="my-3">
+					<hyr-dynamic-input-painter
+						[inputData]="hiringProgramCheckbox"
 						[formGroup]="formGroup"
 					></hyr-dynamic-input-painter>
 				</div>

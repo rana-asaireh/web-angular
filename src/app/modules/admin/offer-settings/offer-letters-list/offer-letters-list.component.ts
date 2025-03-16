@@ -3,11 +3,9 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { OfferLetterService } from '../offer-letter/service/offer-letter.service';
-import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { OfferLetters, OfferLettersType } from '@shared/models/offer-letter';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { FormGroup } from '@angular/forms';
-import { ADMIN_ROLES } from '@shared/constants/roles';
 import { JOB_POST_GENERAL, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
@@ -42,7 +40,6 @@ export class OfferLettersListComponent implements OnInit {
 
 	constructor(
 		private offerLetterService: OfferLetterService,
-		private currentUserService: CurrentUserService,
 		public modalService: NgbModal,
 		public translateService: TranslateService,
 		private toastService: ToastService,
@@ -66,11 +63,8 @@ export class OfferLettersListComponent implements OnInit {
 
 			// get offer list list
 			this.getAllList();
+			this.getOfferLetterRolePermissions();
 		});
-
-		this.canCreate = this.currentUserService.hasPermission(ADMIN_ROLES.OFFER_LETTER_CREATE);
-		this.canUpdate = this.currentUserService.hasPermission(ADMIN_ROLES.OFFER_LETTER_UPDATE);
-		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.OFFER_LETTER_DELETE);
 	}
 
 	getAllList(): void {
@@ -164,5 +158,14 @@ export class OfferLettersListComponent implements OnInit {
 		$event.reset();
 		this.searchQuery.status = FilterStatusOptions.ACTIVE;
 		this.router.navigate([], { queryParams: {} });
+	}
+
+	getOfferLetterRolePermissions(): void {
+		const { canCreate, canUpdate, canDelete } = this.offerLetterService.getOfferLetterRolePermissions({
+			offerType: this.offerType,
+		});
+		this.canCreate = canCreate;
+		this.canUpdate = canUpdate;
+		this.canDelete = canDelete;
 	}
 }

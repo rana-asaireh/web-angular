@@ -99,6 +99,8 @@ export interface JobSeeker {
 	registration_form: RegistrationForm;
 	internal_database_fields?: InternalDatabaseFields;
 	from_internal_database?: boolean;
+	internal_data_hub_fields?: any;
+	from_internal_data_hub?: boolean;
 	created_at?: Date;
 	preferred_currency?: Currency;
 	home_address?: string;
@@ -252,6 +254,7 @@ export interface Applicant {
 	interviews?: InterviewGETModel[];
 	documents?: ApplicantDocument[];
 	application_reference_id?: string;
+	total_score?: number;
 }
 
 export interface UploadedBy {
@@ -312,7 +315,7 @@ export interface SelectionAction {
 }
 
 export interface InterviewSlots extends PaginatedResponse {
-	docs: InterviewSlot[] | InterviewSlotGET[];
+	docs: InterviewGETModel[];
 }
 export interface InterviewSlot {
 	_id: string;

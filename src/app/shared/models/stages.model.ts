@@ -31,7 +31,7 @@ export interface Stage {
 	initial_signature?: boolean;
 	order: number;
 	count: number;
-	cc_stakeholders_on_reject?: boolean;
+	cc_stakeholders?: boolean;
 	translations?: Translation;
 	allowed_joining_days?: number[];
 	clickable?: boolean;
@@ -41,6 +41,10 @@ export interface Stage {
 	all_approvers_signature_required?: boolean;
 	salary_to_be_offered?: boolean;
 	custom_emails?: CustomEmail[];
+	cc_stakeholders_roles?: string[];
+	cc_stakeholders_emails?: string[];
+	cc_stakeholders_on_reject?: boolean;
+	weighted_form_fields?: WeightedFormField[];
 }
 
 export interface CustomEmail {
@@ -100,7 +104,7 @@ export interface CheckListItem {
 	name: string;
 	actions: ChecklistAction[];
 	incharge_levels: InchargeLevels[];
-	project_locations: string[];
+	project_locations: DropdownListItem[];
 	exclude_project_locations: boolean;
 	candidate_nationalities: string[];
 	exclude_candidate_nationalities: boolean;
@@ -133,6 +137,9 @@ export interface CheckListItem {
 	order: number;
 	toBeRemoved?: boolean;
 	is_multi_levels_incharge: boolean;
+	cc_stakeholders: boolean;
+	cc_stakeholders_roles: string[];
+	cc_stakeholders_emails: string[];
 }
 
 export interface InchargeLevels {
@@ -204,6 +211,7 @@ export interface StageDto {
 	action: string;
 	on_site_candidate_signature: boolean;
 	order: number;
+	cc_stakeholders: boolean;
 	cc_stakeholders_on_reject: boolean;
 	allowed_joining_days: number[];
 	stage_template?: string;
@@ -214,6 +222,9 @@ export interface StageDto {
 	salary_to_be_offered: boolean;
 	custom_emails?: CustomEmail[];
 	is_exportable: boolean;
+	cc_stakeholders_emails: string[];
+	cc_stakeholders_roles: string[];
+	weighted_form_fields?: WeightedFormField[];
 }
 export interface BulkFeedbackUploadTemplate {
 	bulk_back_to_stage: boolean;
@@ -226,4 +237,33 @@ export interface BulkFeedbackUploadTemplate {
 export interface BulkFeedbackFileUploadCandidatesEmailListCheck {
 	success: { email: string; message: string; job_application: string }[];
 	failed: { key: string; emails: string[]; message: string }[];
+}
+
+export interface UnsuccessfullStagePayload {
+	caused_by: string;
+	rejection_reason: string;
+	cc_stakeholders?: boolean;
+	cc_stakeholders_dropdown?: string[];
+	notify_candidate: boolean;
+	cc_stakeholders_emails?: any[];
+	cc_stakeholders_roles?: string[];
+}
+
+export interface WeightedFormItemPayload {
+	_id: string;
+	value: number;
+}
+
+export interface WeightedFormField {
+	weight: number;
+	translations: Translation;
+	fieldLabel?: string;
+	name?: string;
+	value?: number;
+	_id?: string;
+}
+
+export interface WeightedFormFieldValue {
+	value: string | number;
+	weight: string | number;
 }

@@ -10,7 +10,7 @@ import {
 	TemplateRef,
 	ViewChild,
 } from '@angular/core';
-import { Applicant, InterviewSlotGET, JobSeeker } from '@shared/models/applicant';
+import { Applicant, JobSeeker } from '@shared/models/applicant';
 import { JobsService } from 'src/app/modules/job-seeker/jobs/services/jobs.service';
 import { InterviewGETModel, Slot, RescheduleInterviewBody } from '@shared/models/interview.model';
 import { TranslateService } from '@ngx-translate/core';
@@ -56,7 +56,7 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 	@Input() jobItem!: Applicant;
 	@Output() actionClicked: EventEmitter<any> = new EventEmitter();
 	@Input() approver!: Admin | JobSeeker;
-	@Input() interviewSlot!: InterviewSlotGET;
+	@Input() interviewSlot!: InterviewGETModel;
 	@Input() interview!: InterviewGETModel;
 	@Input() easyApproval = false;
 	@Input() canRescheduleInterview = false;
@@ -143,7 +143,7 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 					if (!data.docs?.length) {
 						return;
 					}
-					this.interviewSlot = data.docs[0] as InterviewSlotGET;
+					this.interviewSlot = data.docs[0];
 					this.fillInterviewDetails();
 				});
 			}

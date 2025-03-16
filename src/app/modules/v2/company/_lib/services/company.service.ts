@@ -41,8 +41,8 @@ export class CompanyService {
 			selected_check_list,
 		};
 		this.http.post(apiPaths.admin.talentAcquisition.shareWithClient, payload).subscribe(() => {
-			this.toastService.showSuccessMessage({
-				toastMessage: this.translateService.instant('man_power_plan.generating_report'),
+			this.toastService.showToastMessage({
+				message: this.translateService.instant('man_power_plan.generating_report'),
 			});
 		});
 	}

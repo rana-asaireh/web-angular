@@ -4,24 +4,25 @@ import {
 	EventEmitter,
 	Input,
 	OnChanges,
+	OnDestroy,
 	OnInit,
 	Output,
 	SimpleChanges,
 	ViewChild,
 } from '@angular/core';
-import { FormArray, FormGroup } from '@angular/forms';
+import { FormGroup } from '@angular/forms';
 import { NgbActiveModal, NgbModal, NgbTimeStruct } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { Applicant, CurrentStage, InterviewSlotGET } from '@shared/models/applicant';
+import { Applicant, CurrentStage } from '@shared/models/applicant';
 import { InterviewGETModel, Slot } from '@shared/models/interview.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { combineLatest, Observable } from 'rxjs';
+import { combineLatest, Observable, Subscription } from 'rxjs';
 import { TalentAcquisitionService } from '../../../services/talent-acquisition.service';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { Evaluation } from '@shared/models/evaluation.model';
-import { CheckListItem, Stage, StageAction } from '@shared/models/stages.model';
+import { CheckListItem, Stage, StageAction, WeightedFormField } from '@shared/models/stages.model';
 import { PermissionsService } from '../../../services/permissions.service';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { ChecklistActionService } from './checklist-with-upload-action-form/checklist-action.service';
@@ -85,7 +86,7 @@ import { EXTRA_FIELD_GROUP } from '@shared/constants/extra-fields';
 	templateUrl: './application-hiring-process.component.html',
 	styleUrls: ['./application-hiring-process.component.scss'],
 })
-export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
+export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnDestroy {
 	@Input() applicationId = '';
 	@Input() stageToView: Stage | undefined;
 	@Input() application!: Applicant;
@@ -132,7 +133,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	isStagesActionsMessageVisible = false;
 	isInviewsActionVisible = false;
 	isInviewsLoading = true;
-	interviewSlot!: InterviewSlotGET;
+	interviewSlot!: InterviewGETModel;
 	websiteSettings!: WebsiteSettings;
 	inviteBtnDisabled = false;
 	offerReadyAndApproved = false;
@@ -160,6 +161,9 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	isCanShowAddSurveysButton = false;
 	interviewAdditionalInputs: DynamicInput[] = [];
 	canShareWithApprovers = false;
+	weightedActionFormData: WeightedFormField[] = [];
+	isWeightedFormActionVisible = false;
+	getWeightedFormSubscription: Subscription = new Subscription();
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -235,7 +239,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				if (!data.docs?.length) {
 					return;
 				}
-				this.interviewSlot = data.docs[0] as InterviewSlotGET;
+				this.interviewSlot = data.docs[0];
 			});
 		} else {
 			this.hasActiveInterview = false;
@@ -265,6 +269,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		this.isAssessmentActionVisible = false;
 		this.isStagesActionsMessageVisible = false;
 		this.isInviewsActionVisible = false;
+		this.isWeightedFormActionVisible = false;
 		const currentStage = this.application.current_stage.stage;
 		if (this.stageToView) {
 			this.currentStage = this.stageToView;
@@ -364,6 +369,14 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				this.websiteSettings?.inviews_settings?.enabled
 			) {
 				this.loadInviewsStatus();
+			} else if (
+				this.checkActionVisible(STAGE_ACTIONS.WEIGHTED_FORM, this.application.current_stage) ||
+				this.stageToView?.actions?.find((action: StageAction) => action.name === STAGE_ACTIONS.WEIGHTED_FORM)
+			) {
+				this.isWeightedFormActionVisible = true;
+				if (this.stageToView?._id) {
+					this.loadWeightedActionForm({ applicationId: this.application._id, stageId: this.stageToView._id });
+				}
 			}
 			this.setRequiredItems();
 		}
@@ -656,30 +669,23 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				applicantDataId: string;
 				nextStageId: string;
 				notifyCandidate: boolean;
-				htmlProfile?: string;
+				htmlProfile: string;
 			}) => {
 				this.isLoading = true;
-				this.talentAcquisitionService
-					.moveToStage(
-						result.applicantDataId,
-						result.nextStageId,
-						result.notifyCandidate,
-						result.htmlProfile !== '' ? result.htmlProfile : '',
-					)
-					.subscribe(
-						() => {
-							this.toastService.show(
-								this.translateService.instant('talent_acquisition.candidate_moved_successfully'),
-								{
-									classname: 'bg-success text-light',
-								},
-							);
-							this.checkIfStageHasAnyDocuments();
-						},
-						() => {
-							this.isLoading = false;
-						},
-					);
+				this.talentAcquisitionService.moveToStage(result).subscribe(
+					() => {
+						this.toastService.show(
+							this.translateService.instant('talent_acquisition.candidate_moved_successfully'),
+							{
+								classname: 'bg-success text-light',
+							},
+						);
+						this.checkIfStageHasAnyDocuments();
+					},
+					() => {
+						this.isLoading = false;
+					},
+				);
 			},
 			() => {
 				this.isLoading = false;
@@ -833,21 +839,10 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		this.interviewActionFromEditMode = true;
 		this.interviewFormSubmitted = false;
 		this.interviewForm.reset();
-		this.resetAdditionalInformation();
 		this.interviewForm.enable();
 		this.hasActiveInterview = false;
 		this.selectedDates = {};
 		this.hasActiveInterview = false;
-	}
-
-	resetAdditionalInformation() {
-		Object.values((this.interviewForm?.controls?.additional_information as FormGroup).controls).forEach(value => {
-			if (value instanceof FormArray) {
-				value.clear();
-			} else {
-				value.reset();
-			}
-		});
 	}
 
 	inviteToInterview(): void {
@@ -883,6 +878,13 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 					formValue.meetingLinkSource === MEETING_LINK_SOURCE.GENERATED
 				) {
 					this.sendWebexRequest({ formValue });
+				} else if (
+					this.isGoogleMeetEnabled({
+						...formValue,
+						isGoogleMeetSettingEnabled: this.websiteSettings?.google_meet_settings?.enabled,
+					})
+				) {
+					this.sendGoogleMeetRequest({ formValue });
 				} else {
 					this.submitInviteInterview(formValue);
 				}
@@ -920,6 +922,16 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 
 	sendZoomRequest({ formValue }: { formValue: any }): void {
 		this.interviewService.sendZoomRequest(this.websiteSettings).subscribe((accessToken: string | undefined) => {
+			if (accessToken) {
+				formValue.access_token = accessToken;
+				this.submitInviteInterview(formValue);
+			}
+		});
+	}
+
+	sendGoogleMeetRequest({ formValue }: { formValue: { [key: string]: string } }): void {
+		const clientId = this.websiteSettings?.google_meet_settings?.required_fields?.client_id;
+		this.interviewService.sendGoogleMeetRequest({ clientId }).subscribe((accessToken?: string) => {
 			if (accessToken) {
 				formValue.access_token = accessToken;
 				this.submitInviteInterview(formValue);
@@ -1162,6 +1174,10 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 			);
 		}
 
+		if (currentStage.actions.find(action => action.name === STAGE_ACTIONS.WEIGHTED_FORM)) {
+			return !!(this.application?.total_score ?? false);
+		}
+
 		return false;
 	}
 
@@ -1383,5 +1399,34 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 			this.activeInterview?.evaluation?.length &&
 			this.canDoActionOnJobApplication
 		);
+	}
+
+	isGoogleMeetEnabled({
+		meetingLinkType,
+		meetingLinkSource,
+		isGoogleMeetSettingEnabled,
+	}: {
+		meetingLinkType: string;
+		meetingLinkSource: string;
+		isGoogleMeetSettingEnabled: boolean;
+	}): boolean {
+		return (
+			isGoogleMeetSettingEnabled &&
+			meetingLinkType === MEETING_LINK_TYPES.GOOGLE_MEET &&
+			meetingLinkSource === MEETING_LINK_SOURCE.GENERATED
+		);
+	}
+
+	loadWeightedActionForm({ applicationId, stageId }: { applicationId: string; stageId: string }): void {
+		this.getWeightedFormSubscription = this.talentAcquisitionService
+			.getWeightedActionFormItems({ applicationId, stageId })
+			.subscribe((data: WeightedFormField[]) => {
+				this.weightedActionFormData = data;
+				this.ref?.detectChanges();
+			});
+	}
+
+	ngOnDestroy(): void {
+		this.getWeightedFormSubscription.unsubscribe();
 	}
 }

@@ -168,6 +168,15 @@ export interface WebsiteSettings {
 	automatic_parsing_cv_enabled: boolean;
 	[ENABLE_SHARE_WTIH_CLIENT_KEY]: boolean;
 	enable_offer_expiration_date: boolean;
+	google_api_key: string;
+	google_api_link: string;
+	maintenance_details: MaintenanceDetails;
+	google_meet_settings: ActiveService;
+	vacancy_based_success_stage_restriction_enabled: boolean;
+	enable_internal_data_hub: boolean;
+	enable_salary_scale_on_shortlist_candidate: boolean;
+	hiring_program_enabled: boolean;
+	is_custom_dropdown_enabled?: boolean;
 }
 
 export type WebsiteSettingsTranslationsFields = {
@@ -192,4 +201,13 @@ export interface WebsiteSettingsDefaultValues {
 export interface LogoTheme {
 	logo: string;
 	translations: TranslationDropdownValue;
+}
+
+export interface MaintenanceDetails {
+	message: MaintenanceDetailsMessage;
+}
+
+export interface MaintenanceDetailsMessage {
+	AR: string;
+	EN: string;
 }

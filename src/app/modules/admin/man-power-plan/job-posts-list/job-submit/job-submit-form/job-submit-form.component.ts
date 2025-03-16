@@ -60,6 +60,7 @@ import { LookupsService } from '@shared/services/lookups/lookups.service';
 import { TranslateFieldService } from '@shared/services/translations/translate-field.service';
 import { ADMIN_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { ALL_OPTIONS_ID, JOB_SUGGESTION_ACTION } from '@shared/constants/general';
+import { MAX_INPUT_CHARACTERS_LIMIT } from '@shared/constants/inputs';
 import {
 	DROPDOWN_VALUES,
 	DROPDOWN_VALUES_SECTION_TYPES,
@@ -78,6 +79,10 @@ import { SalaryRangeService } from 'src/app/modules/admin/offer-settings/salary-
 import { SalaryScaleUnit } from '@shared/models/salary-scale-units.model';
 import { ExtraField } from '@shared/models/extra-field.model';
 import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
+import { JOB_POST_CONTRACT_TYPE } from '@shared/constants/jobs';
+import { EditorConfig } from '@shared/models/editor.model';
+import { HiringProgramService } from '@modules/v2/hiring-program/services/hiring-program.service';
+import { HiringProgramModel } from '@shared/models/hiring-programs.model';
 
 @Component({
 	selector: 'hyr-job-submit-form',
@@ -120,6 +125,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	@Output() extraFieldUploadStarted: EventEmitter<void> = new EventEmitter();
 	@Output() extraFieldUploadEnded: EventEmitter<void> = new EventEmitter();
 	@Output() changeLanguage = new EventEmitter<any>();
+	stageTemplateRetrigger = 0;
+	hiringProgramsList: HiringProgramModel[] = [];
+	isHiringProgramEnabled = false;
+	hiringProgramDropdown!: DynamicInput;
 	stageTemplateId = '';
 	keyReference = 0;
 	registrationFormsData: RegistrationForm[] = [];
@@ -137,18 +146,14 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	inviewsApiLink = '';
 	canEditInviewsJobs = false;
 	jobId = '';
-	editorConfig = {
-		allowedContent: true,
-		removeButtons: 'Subscript,Superscript,Source,About',
-		autoGrow_minHeight: 250,
-		autoGrow_maxHeight: 800,
-		extraPlugins: ['pagebreak', 'bidi', 'font', 'justify', 'autogrow'],
+	editorConfig: EditorConfig = {
+		excludedButtons: ['code'],
 	};
 	title: InputBase<string> = new TextBox({
 		key: 'title',
 		label: 'man_power_plan.job_title',
 		placeholder: 'others.enter_v2',
-		validation: { required: true, max: 256 },
+		validation: { required: true, max: MAX_INPUT_CHARACTERS_LIMIT },
 		config: {
 			inputClasses: 'mb-3',
 			labelSize: 'fs-15',
@@ -157,7 +162,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	jobCode: InputBase<string> = new TextBox({
 		key: 'job_code',
 		label: 'man_power_plan.job_code',
-		validation: { required: true, max: 256 },
+		validation: { required: true, max: MAX_INPUT_CHARACTERS_LIMIT },
 		placeholder: 'others.enter_v2',
 		config: {
 			inputClasses: 'mb-3',
@@ -1172,6 +1177,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		private activatedRoute: ActivatedRoute,
 		public salaryRangeService: SalaryRangeService,
 		private getFieldTranslation: getFieldTranslationPipe,
+		private hiringProgramsService: HiringProgramService,
 	) {}
 
 	ngOnInit(): void {
@@ -1218,12 +1224,14 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			number_of_vacancies,
 			inviews_settings,
 			prevent_adding_job_without_recruiter,
+			hiring_program_enabled,
 		} = this.websiteSettings;
 		this.isRecruiterDropdownRequired = prevent_adding_job_without_recruiter;
 		this.filterByOrg = filter_by_org;
 		this.targetedOrgStructureEnabled = targeted_org_structure_enabled;
 		this.stageTemplatesEnabled = stage_templates_enabled;
 		this.enableVisibiltyBoxOrgStructureUnits = show_org_structure_unit;
+		this.isHiringProgramEnabled = hiring_program_enabled;
 		this.form.controls.numberOfVacancies?.patchValue(number_of_vacancies);
 		this.inviewsApiLink = inviews_settings?.required_fields?.api_link;
 	}
@@ -1691,7 +1699,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		}
 		if (this.jobPost) {
 			const jobType = this.jobPost.extra_details?.job_type;
-			if (jobType?.job_seeker?.includes('Contract')) {
+			if (jobType?.job_seeker?.includes(JOB_POST_CONTRACT_TYPE)) {
 				this.contratJobTypeId = jobType._id;
 			} else {
 				this.contratJobTypeId = '';
@@ -1705,35 +1713,39 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 
 		// show or hide nominee section in job form
 		if (this.websiteSettings) {
+			const { show_nominee_section } = this.websiteSettings;
 			this.isNomineeShown =
-				(!this.jobPost && this.websiteSettings?.show_nominee_section) ||
-				(this.websiteSettings?.show_nominee_section && this.isCopy) ||
+				(!this.jobPost && show_nominee_section) ||
+				(show_nominee_section && this.isCopy) ||
 				(this.jobPost?.show_nominee_section && !this.isCopy);
-		}
 
-		if (changes?.websiteSettings?.currentValue && this.checkIfCantEditBeforePublish()) {
-			// If jobExpiryDate Exists(because its required to be filled) ,then full details is filled before.
-			if (this.isFullDetails && this.formInitialValue && this.formInitialValue?.jobExpiryDate) {
-				this.form?.disable();
-				this.canEditOnPublishChanged.emit(false);
-				this.form.get('jobStartDate')?.enable();
-				this.form.get('jobExpiryDate')?.enable();
-				this.form.get('joiningDate')?.enable();
-				this.form.get('immediately')?.enable();
-			} else {
-				// Basic will be disabled if  full details is not filled
-				this.form?.get('job_code')?.disable();
-				this.form?.get('job_template')?.disable();
-				this.form?.get('orgStructure')?.disable();
-				this.form?.get('recruiters')?.disable();
-				this.form?.get('numberOfVacancies')?.disable();
-				this.form?.get('budgeted')?.disable();
-				this.canEditOnPublishChanged.emit(true);
+			if (this.checkIfCantEditBeforePublish()) {
+				// If jobExpiryDate Exists(because its required to be filled) ,then full details is filled before.
+				if (this.isFullDetails && this.formInitialValue && this.formInitialValue?.jobExpiryDate) {
+					this.form?.disable();
+					this.canEditOnPublishChanged.emit(false);
+					this.form.get('jobStartDate')?.enable();
+					this.form.get('jobExpiryDate')?.enable();
+					this.form.get('joiningDate')?.enable();
+					this.form.get('immediately')?.enable();
+				} else {
+					// Basic will be disabled if  full details is not filled
+					this.form?.get('job_code')?.disable();
+					this.form?.get('job_template')?.disable();
+					this.form?.get('orgStructure')?.disable();
+					this.form?.get('recruiters')?.disable();
+					this.form?.get('numberOfVacancies')?.disable();
+					this.form?.get('budgeted')?.disable();
+					this.canEditOnPublishChanged.emit(true);
+				}
 			}
 		}
 
 		if (this.form.controls.internalHiring) {
 			this.form.controls.internalHiring.patchValue(this.formInitialValue?.internalHiring || 'both');
+			if (this.isHiringProgramEnabled) {
+				this.loadHiringPrograms();
+			}
 		}
 
 		if (
@@ -1971,6 +1983,24 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 
 		this.formatConvertToPublicDate();
 	}
+
+	loadHiringPrograms(): void {
+		this.hiringProgramsService
+			.getAllHiringPrograms({ internal_hiring: this.form.getRawValue().internalHiring, limit: 1000 })
+			.subscribe(({ docs }) => {
+				this.hiringProgramsList = docs;
+				this.hiringProgramDropdown = this.hiringProgramsService.getHiringProgramInput({
+					hiringPrograms: docs,
+				});
+			});
+	}
+
+	getHiringProgramOptions({ hiringPrograms }: { hiringPrograms: HiringProgramModel[] }): DynamicOption[] {
+		return hiringPrograms.map(({ _id, translations }) => {
+			return { _id, option: translations?.[this.language]?.name };
+		});
+	}
+
 	checkIfCantEditBeforePublish(): boolean {
 		return (
 			this.currentUserService.isRecruiter() &&
@@ -2281,7 +2311,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					this.hiringManagersList = hiringManagers;
 					this.recruitersList = recruiters;
 					this.addLevelApproversFormGroup();
-					this.setRecruitersInDropdown(fromTemplate);
+					if (!this.suggestedJob) {
+						this.setRecruitersInDropdown(fromTemplate);
+					}
 					this.addLevelHiringManagersFormGroup();
 					if (this.isDisabled) {
 						this.form?.disable();
@@ -2948,7 +2980,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				// To control hide and show the contract period field (shown just on contract job type selected)
 				const contractPeriodIndex = this.extraDetailsFields.findIndex(field => field.key === 'contractPeriod');
 				if (!isNotNullable(this.contratJobTypeId)) {
-					this.contratJobTypeId = response.docs.find(type => type.job_seeker.includes('Contract'))?._id || '';
+					this.contratJobTypeId = this.jobPostSubmitService.getContractJobTypeId({ docs: response?.docs });
 				}
 				if (isNotNullable(this.contratJobTypeId) && term === this.contratJobTypeId) {
 					this.extraDetailsFields[contractPeriodIndex].isHidden = false;
@@ -3389,11 +3421,31 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	}
 
 	internalHiringTypeChanged(): void {
-		if (this.form.getRawValue()?.internalHiring !== 'yes' && !this.jobPost) {
-			this.formInitialValue = { ...this.formInitialValue, convertToBePublicDate: null };
+		const hiringProgramValue = this.form.getRawValue()?.internalHiring;
+		if (hiringProgramValue !== 'yes' && !this.jobPost) {
+			this.formInitialValue = {
+				...this.formInitialValue,
+				convertToBePublicDate: null,
+				hiring_program: undefined,
+			};
 			this.form.patchValue({
 				...this.formInitialValue,
 			});
+		}
+		if (this.websiteSettings) {
+			this.form.patchValue({ hiring_program: undefined });
+			this.loadHiringPrograms();
+		}
+	}
+
+	hiringProgramChanged({ value }: { value: string }): void {
+		const currentHiringProgram = this.hiringProgramsList.find(({ _id }) => _id === value);
+		const stageTemplateId = currentHiringProgram?.stage_template;
+		const canChangeStageTemplate = (!this.numberOfApplications || this.isCopy) && this.canEditOnPublish;
+		if (canChangeStageTemplate && stageTemplateId) {
+			this.stageTemplateId = stageTemplateId;
+			this.form.patchValue({ stage_template: this.stageTemplateId });
+			this.stageTemplateRetrigger = Math.random();
 		}
 	}
 

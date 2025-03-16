@@ -10,8 +10,6 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { downloadFile } from '@shared/utilities/download-file';
-import { CloseJobPostModalComponent } from 'src/app/modules/admin/man-power-plan/job-posts-list/close-job-post-modal/close-job-post-modal.component';
-import { AddRecruiterModalComponent } from 'src/app/modules/admin/man-power-plan/job-posts-list/job-post-item/add-recruiter-modal/add-recruiter-modal.component';
 import { JobPostListService } from 'src/app/modules/admin/man-power-plan/job-posts-list/job-post-list.service';
 import { ReasonForRejectionComponent } from 'src/app/modules/admin/man-power-plan/job-posts-list/reason-for-rejection/reason-for-rejection.component';
 import { ShareJobWithProviderResponseModalComponent } from 'src/app/modules/admin/man-power-plan/job-posts-list/share-job-with-provider-response-modal/share-job-with-provider-response-modal.component';
@@ -22,12 +20,13 @@ import { ShareToAgencyModalComponent } from 'src/app/modules/agency/share-to-age
 import { formatDate } from '@angular/common';
 import { TranslateService } from '@ngx-translate/core';
 import { ExpiryDateModalComponent } from '@shared/components/expiry-date-modal/expiry-date-modal.component';
-import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { JobAction, JobPost } from '@shared/models/job-post-item.model';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { ExportApplicationModalComponent } from '../../../admin/man-power-plan/job-posts-list/job-actions/generate-report-modal/export-application-modal.component';
 import { Router } from '@angular/router';
+import { JobsV2Service } from '@v2/jobs-v2/jobs-v2.service';
+
 @Component({
 	selector: 'hyr-job-actions',
 	templateUrl: './job-actions.component.html',
@@ -40,12 +39,10 @@ export class JobActionsComponent implements OnInit {
 	@Input() received = false;
 	@Input() status: any;
 	@Input() websiteSettings!: WebsiteSettings;
+	@Input() showOn = 'lg';
 	approvers: { admins: Admin[]; unit_id: string; _id: string }[] = [];
-	expiryDateForm: FormGroup = new FormGroup({});
-	expiryDate!: Datepicker;
 	shareToAgencyModalReference: NgbModalRef | null = null;
 	canAssignRecruiter: any;
-	addRecruiterModalRef: NgbModalRef | null = null;
 	@Output() jobPostActionClicked = new EventEmitter();
 
 	constructor(
@@ -58,6 +55,7 @@ export class JobActionsComponent implements OnInit {
 		private orgStructureUnitsService: OrgStructureUnitsService,
 		private router: Router,
 		private talentAcquisitionService: TalentAcquisitionService,
+		private jobsV2Service: JobsV2Service,
 	) {}
 
 	init(): void {
@@ -98,7 +96,6 @@ export class JobActionsComponent implements OnInit {
 			}
 			this.canPublishJob();
 		}
-
 		this.canShareJob();
 		if (this.websiteSettings?.multi_employer_enabled) {
 			this.actions = this.actions.filter(action => {
@@ -124,6 +121,7 @@ export class JobActionsComponent implements OnInit {
 			this.actions = this.jobPostListService.canShareJob(this.actions);
 		}
 	}
+
 	getStatus(): void {
 		const status_history = this.jobPost.status_history;
 		if (status_history?.length) {
@@ -174,23 +172,37 @@ export class JobActionsComponent implements OnInit {
 	}
 
 	openCloseJobPostModal(): void {
-		const modalReference = this.modalService.open(CloseJobPostModalComponent, { centered: true });
-		modalReference.result.then(
-			(data: { sendEmail: boolean; moveToUnsuccessfulStage: boolean }) => {
-				// perform action on job
-				this.performActionOnJob(JOB_POST_ITEM_ACTIONS.CLOSE_JOB, undefined, {
-					send_email: data.sendEmail,
-					move_to_unsuccessful_stage: data.moveToUnsuccessfulStage,
-				});
-			},
-			() => {},
-		);
+		this.jobsV2Service
+			.openCloseJobPostModal({ hiringManagers: this.jobPost?.basic_details?.hiring_managers })
+			.subscribe(formValue => {
+				this.performActionOnJob(
+					JOB_POST_ITEM_ACTIONS.CLOSE_JOB,
+					undefined,
+					formValue,
+					undefined,
+					'man_power_plan.job_closed_successfully',
+				);
+			});
+	}
+
+	openCancelJobPostModal(): void {
+		this.jobsV2Service
+			.openCancelJobPostModal({ hiringManagers: this.jobPost?.basic_details?.hiring_managers })
+			.subscribe(formValue => {
+				this.performActionOnJob(
+					JOB_POST_ITEM_ACTIONS.CANCEL_JOB,
+					undefined,
+					formValue,
+					undefined,
+					'man_power_plan.job_cancelled_successfully',
+				);
+			});
 	}
 	// preform an action on job post like: approve, publish or cancel
 	performActionOnJob(
 		action: string,
 		data?: string,
-		params?: { send_email: boolean; move_to_unsuccessful_stage: boolean },
+		params?: { send_email?: boolean; move_to_unsuccessful_stage?: boolean; notify_hiring_managers?: boolean },
 		isReloadListOnSuccess?: boolean,
 		toastMessage?: string,
 	): void {
@@ -229,6 +241,7 @@ export class JobActionsComponent implements OnInit {
 			this.approvers.push(approver);
 		});
 	}
+
 	openShareWithJobProviderResponseModal(responses: ShareJobRequestModel[]): void {
 		const modalReference = this.modalService.open(ShareJobWithProviderResponseModalComponent, {
 			centered: true,
@@ -317,6 +330,7 @@ export class JobActionsComponent implements OnInit {
 			.catch(() => {});
 		return;
 	}
+
 	openConfirmation(action: any): void {
 		const modalReference = this.modalService.open(ModalComponent, {
 			ariaLabelledBy: 'modal-basic-title',
@@ -367,6 +381,8 @@ export class JobActionsComponent implements OnInit {
 			this.shareWithJobProvider();
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.CLOSE_JOB) {
 			this.openCloseJobPostModal();
+		} else if (action.key === JOB_POST_ITEM_ACTIONS.CANCEL_JOB) {
+			this.openCancelJobPostModal();
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.DELETE_JOB) {
 			this.jobPostActionClicked.emit({
 				jobPost: this.jobPost,
@@ -396,7 +412,7 @@ export class JobActionsComponent implements OnInit {
 				this.currentUserService.isSuperAdmin() ||
 				this.currentUserService.isSiteEmployer() ||
 				this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.RECRUITER) ||
-				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_PUBLISH)
+				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE)
 			) {
 				this.router.navigate([`/admin/man-power-plan/edit-vacancy/${this.jobPost._id}`], {
 					queryParams: { publish: true },
@@ -423,18 +439,16 @@ export class JobActionsComponent implements OnInit {
 	}
 
 	openAddRecruiterModal(action: { key: string }): void {
-		this.addRecruiterModalRef = this.modalService.open(AddRecruiterModalComponent, { centered: true });
-		this.addRecruiterModalRef.componentInstance.orgStructureId = this.jobPost.basic_details.org_structure._id;
-		this.addRecruiterModalRef.componentInstance.jobPostId = this.jobPost._id;
-		this.addRecruiterModalRef.componentInstance.jobPost = this.jobPost;
-		this.addRecruiterModalRef.result.then(
-			(data: number) => {
-				if (data === 1) {
+		this.jobPostListService
+			.openJobRequestionAssignRecruiterApprovalModal({
+				orgStructureId: this.jobPost?.basic_details?.org_structure?._id,
+				jobPostId: this.jobPost._id,
+			})
+			.subscribe(({ isSubmitted }) => {
+				if (isSubmitted) {
 					this.performActionOnJob(action.key);
 				}
-			},
-			() => {},
-		);
+			});
 	}
 
 	canPublishJob(): void {

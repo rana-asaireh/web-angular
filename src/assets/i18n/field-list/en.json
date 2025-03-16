@@ -1,5 +1,7 @@
 {
     "fields_list": {
+        "from_internal_data_hub" : "From Internal Data Hub",
+        "internal_data_hub" : "Internal Data Hub",
         "stage_name":"Stage Name",
         "acceptance_date_from":"Acceptance date from",
         "acceptance_date_to":"Acceptance date to",
@@ -12,6 +14,8 @@
         "full_name_in_ar" :"Arabic Full Name",
         "first_name_ar" :"Arabic First Name",
         "last_name_ar" :"Arabic Last Name",
+        "father_name_ar" :"Arabic Father Name",
+        "grandfather_name_ar" :"Arabic Grandfather Name",
         "show_deleted": "Show deleted",
         "hide_deleted": "Hide deleted",
         "agency_applications" : "Applications",
