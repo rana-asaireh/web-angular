@@ -141,8 +141,12 @@ export class DynamicDocumentService {
 							visa_status,
 						} = jobseeker;
 						const { coordinator_name = '', coordinator_phone_number = '', translations } = hospital || {};
-						const { emergency_content_details = [], relative_working_in_ksu_details = [] } =
-							custom_fields || {};
+						const {
+							emergency_content_details = [],
+							relative_working_in_ksu_details = [],
+							_saudi_id_text_input_float: saudiId = '',
+							additional_details_: additionalDetails = [],
+						} = custom_fields || {};
 						const fullNameArFields = custom_fields?.full_name_in_ar?.[0] ?? custom_fields ?? {};
 						const {
 							_father_name_ar_text_input: fatherNameAr,
@@ -338,6 +342,10 @@ export class DynamicDocumentService {
 								value: [firstNameAr, fatherNameAr, grandFatherNameAr, lastNameAr]
 									.filter(Boolean)
 									.join(' '),
+							},
+							{
+								name: '${Saudi_ID}',
+								value: saudiId || additionalDetails?.[0]?.national_id_or_passport_text_input || '',
 							},
 						];
 
