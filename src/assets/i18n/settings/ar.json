@@ -633,7 +633,7 @@
             "jobPost_action": "إجراء إعلان الوظيفة",
             "interview": "مقابلة",
             "interview_create": "إنشاء مقابلة",
-            "interview_schedule": "جدولة المقابلات",
+            "interview_schedule": "جدولة المقابلات المعلقة",
             "interview_evaluation": "تقييم مقابلة",
             "jobOffer_send_for_approvers": "إرسال عرض عمل للمعتمدين",
             "jobOffer_general_information": "معلومات عرض العمل العامة",

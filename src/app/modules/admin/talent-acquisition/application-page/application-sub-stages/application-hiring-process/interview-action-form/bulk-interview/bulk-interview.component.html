@@ -7,18 +7,18 @@
 >
 	<ng-template #itemTemplate>
 		<div class="mx-n3">
-			<ng-container [ngTemplateOutlet]="interviewFormTemplate"></ng-container>
+			<ng-container [ngTemplateOutlet]="interviewTemplate"></ng-container>
 		</div>
 	</ng-template>
 </hyr-modal-wrapper>
 
 <hyr-primary-card-wrapper *ngIf="!isModal" [showHeader]="false" [withPadding]="false" [withH100]="true">
 	<ng-template #itemTemplate>
-		<ng-container [ngTemplateOutlet]="interviewFormTemplate"></ng-container>
+		<ng-container [ngTemplateOutlet]="interviewTemplate"></ng-container>
 	</ng-template>
 </hyr-primary-card-wrapper>
 
-<ng-template #interviewFormTemplate>
+<ng-template #interviewTemplate>
 	<div class="w-100 text-left">
 		<div
 			*ngIf="
@@ -261,7 +261,7 @@
 			</div>
 			<div
 				*ngIf="websiteSettings.interview_evaluation_approval_enabled"
-				class="d-flex w-100 border-bottom px-3 mb-3"
+				class="d-flex border-bottom w-100 pb-2 px-3 mb-3"
 			>
 				<hyr-dynamic-input-painter
 					class="my-2 w-100"

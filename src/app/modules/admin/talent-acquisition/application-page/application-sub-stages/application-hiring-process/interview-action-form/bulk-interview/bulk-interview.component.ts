@@ -1107,7 +1107,6 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 	}
 
 	inviteCandidate(): void {
-		this.isSubmitButtonEnabled = false;
 		const formValue = this.interviewForm.value;
 		this.interviewService
 			.checkInterviewersAvailability({
@@ -1118,15 +1117,10 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 				next: () => {
 					this.interviewService.getInterviewAccessTokenDependingOnMeetingType({ formValue }).subscribe({
 						next: () => {
+							this.isSubmitButtonEnabled = false;
 							this.submitInviteInterview();
 						},
-						error: () => {
-							this.isSubmitButtonEnabled = true;
-						},
 					});
-				},
-				error: () => {
-					this.isSubmitButtonEnabled = true;
 				},
 			});
 	}

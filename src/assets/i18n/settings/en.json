@@ -607,7 +607,7 @@
         "jobPost_create": "Job Post - Create",
         "jobPost_action": "Job Post - Action",
         "interview_create": "Interview - Create",
-        "interview_schedule": "Schedule Interviews",
+        "interview_schedule": "Pending Interview Scheduling",
         "interview_evaluation": "Interview - Evaluation",
         "jobOffer_send_for_approvers": "Job Offer - Send For Approvers",
         "jobOffer_general_information": "Job Offer - General Information",

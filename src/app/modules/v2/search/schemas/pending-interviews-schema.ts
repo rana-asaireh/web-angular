@@ -8,10 +8,16 @@ export const pendingInterviewsSchema: FiltersSchema[] = [
 		label: '',
 		filter_inputs: [
 			{
-				config: { hideTopLabel: true },
+				config: {
+					checkboxListClasses: 'flex-column filter-style-wrapper',
+					cachedOptions: [],
+					hideTopLabel: true,
+				},
 				key: 'job_by_title',
 				label: 'job_title',
-				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+				options: [],
+				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				answer: [],
 			},
 			{
 				config: {

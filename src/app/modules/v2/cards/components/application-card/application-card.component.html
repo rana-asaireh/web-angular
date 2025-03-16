@@ -219,7 +219,7 @@
 
 <ng-template #header let-applicantData let-currentStage="currentStage">
 	<div class="d-flex flex-column flex-wrap align-items-end align-self-start w-md-100">
-		<div class="d-flex gap-1" *ngIf="currentStage.actions?.[0]?.name===STAGE_ACTIONS.CHECKLIST_WITH_UPLOAD">
+		<div class="d-flex gap-1 mb-3" *ngIf="currentStage.actions?.[0]?.name===STAGE_ACTIONS.CHECKLIST_WITH_UPLOAD">
 			<hyr-button
 				label="talent_acquisition.onboarding_form"
 				(clicked)="openOnboardingModal({applicantData, currentStage})"
@@ -232,15 +232,21 @@
 				size="btn-md"
 			></hyr-applicant-actions-list>
 		</div>
-		<hyr-button
-			*ngIf="currentStage.actions?.[0]?.name===STAGE_ACTIONS.INTERVIEW"
-			label="talent_acquisition.schedule_interview"
-			(clicked)="openScheduleInterviewModal({applicantData})"
-		></hyr-button>
-		<div class="mb-2 mb-sm-0 mt-3 d-flex justify-content-end align-items-end flex-wrap">
+
+		<div class="mb-2 mb-sm-0 d-flex justify-content-end align-items-end flex-wrap">
 			{{ 'talent_acquisition.current_stage' | translate }} :
 			<span class="text-primary">{{
                     currentStage?.translations?.[currentLanguage]?.name || currentStage?.name }}</span>
 		</div>
+		<hyr-button
+			class="mt-3"
+			*ngIf="currentStage.actions?.[0]?.name===STAGE_ACTIONS.INTERVIEW"
+			[label]="
+				applicantData.interview
+					? 'talent_acquisition.reschedule_interview'
+					: 'talent_acquisition.schedule_interview'
+			"
+			(clicked)="openScheduleInterviewModal({applicantData})"
+		></hyr-button>
 	</div>
 </ng-template>
