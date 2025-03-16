@@ -119,20 +119,20 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 	}
 
 	openShareWithCandidateModal(): void {
-		const { approvers, approvers_first } = this.sharedOffersItem;
+		const { approvers, approvers_first, approvers_updated } = this.sharedOffersItem;
 		const modal = this.offerService.openShareWithCandidateModal({
 			isApproversFirst: false,
 			isApproversFirstFromActiveOffer: approvers_first,
 			offerStageName: '',
 			approversList: approvers,
-			approvers_updated: true,
+			approvers_updated,
 		});
 		modal.result.then((data: any) => {
 			const response = {
 				approvers: data,
 				applicationId: this.sharedOffersItem.job_application._id,
 				selectedOfferId: this.sharedOffersItem._id,
-				approversUpdated: true,
+				approversUpdated: approvers_updated,
 				isApproversFirst: false,
 				updatedApproversThroughShareWithCandidateModal: data?.levels?.length && data.levels[0].approver,
 				isSiteSignature: false,
@@ -380,12 +380,17 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 		isApproversFirst: boolean;
 		expiry_date: any;
 	}): void {
-		this.applicationDetailService
-			.shareOfferLetter({ selectedOfferId, expiry_date, isApproversFirst })
-			.subscribe(() => {
+		this.isLoading = true;
+		this.applicationDetailService.shareOfferLetter({ selectedOfferId, expiry_date, isApproversFirst }).subscribe(
+			() => {
 				this.offerUpdated.emit();
 				this.toastMessage('talent_acquisition.stage_name_shared_with_candidate');
-			});
+			},
+			() => {
+				this.isLoading = false;
+			},
+			() => {},
+		);
 	}
 	toastMessage(message: string): void {
 		this.toastService.show(

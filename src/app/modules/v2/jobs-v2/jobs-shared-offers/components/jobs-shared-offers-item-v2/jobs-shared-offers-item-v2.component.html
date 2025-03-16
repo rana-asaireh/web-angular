@@ -31,6 +31,7 @@
 						class="mr-2"
 						label="talent_acquisition.share_with_candidate"
 						(clicked)="openShareWithCandidateModal()"
+						[disabled]="isLoading"
 					></hyr-button>
 					<div>
 						<hyr-jobs-shared-offers-actions-modal-v2
