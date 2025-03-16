@@ -25,7 +25,8 @@ export class EditorService {
 		return {
 			base_url: '/tinymce',
 			suffix: '.min',
-			plugins: 'lists link image table code help wordcount code image pagebreak fullscreen directionality table ',
+			plugins:
+				'lists link image table code help wordcount code image pagebreak fullscreen directionality table fullpage',
 			toolbar: this.getToolbar({ excludedButtons: editorConfig?.excludedButtons }),
 			menubar: false,
 			branding: false,

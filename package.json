@@ -70,7 +70,7 @@
 		"socket.io-client": "~4.5.2",
 		"spacetime": "~7.6.0",
 		"sticky-sidebar": "^3.3.1",
-		"tinymce": "^7.6.1",
+		"tinymce": "^5.9.0",
 		"to-words": "^3.3.2",
 		"tslib": "2.0.0",
 		"zone.js": "~0.11.4"
