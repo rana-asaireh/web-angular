@@ -91,7 +91,7 @@ export class WeightedActionFormComponent implements OnInit, OnChanges {
 	addWeightFormArray({ weightItem }: { weightItem: WeightedFormField }): void {
 		const { value, fieldLabel, weight, _id: weightedItemId, auto_calculated } = weightItem;
 		const formArrayControls = {
-			[this.value.key]: new FormControl({ value: value || 0, disabled: auto_calculated }, [
+			[this.value.key]: new FormControl({ value: value || null, disabled: auto_calculated }, [
 				Validators.required,
 				Validators.max(weight),
 			]),
