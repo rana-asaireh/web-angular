@@ -1,10 +1,10 @@
 .remove-btn {
-	right: 26px;
+	right: 0px;
 	z-index: 10;
 	:host-context([dir='rtl']) {
 		.remove-btn {
 			right: initial;
-			left: 24px;
+			left: 0px;
 		}
 	}
 }

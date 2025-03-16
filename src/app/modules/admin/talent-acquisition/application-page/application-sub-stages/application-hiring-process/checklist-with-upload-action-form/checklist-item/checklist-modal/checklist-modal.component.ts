@@ -52,8 +52,8 @@ export class ChecklistModalComponent implements OnInit {
 	initializeModalSchema(): void {
 		this.modalSchema = {
 			title: this.isAccept ? 'talent_acquisition.approve' : 'talent_acquisition.reason_for_rejection',
-
 			submitLabel: 'others.submit',
+			scrollable: false,
 		};
 		this.bodyMessage = this.isAccept
 			? 'talent_acquisition.document_confirmation_approve_message'
