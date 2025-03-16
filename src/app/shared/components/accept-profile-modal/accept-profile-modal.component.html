@@ -9,7 +9,7 @@
 			<ng-container *ngIf="websiteSettings.suggest_interview_date || fromCandidateSite">
 				<div *ngFor="let suggestDate of suggestedDates?.controls; let index = index">
 					<hr class="mt-4 mx-n4" />
-					<div class="d-flex flex-column">
+					<div class="d-flex flex-column position-relative">
 						<div class="position-absolute remove-btn z-index-1">
 							<hyr-button
 								type="btn-outline-danger"

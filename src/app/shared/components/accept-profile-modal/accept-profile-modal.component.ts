@@ -37,6 +37,7 @@ export class AcceptProfileModalComponent implements OnInit {
 		title: 'talent_acquisition.accept_profile',
 		submitLabel: 'others.save',
 		closeLabel: 'others.cancel',
+		scrollable: false,
 	};
 	comment: DynamicInput | undefined;
 
