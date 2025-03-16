@@ -58,6 +58,7 @@ export class MyJobItemComponent implements OnInit, OnChanges {
 	JOB_SEEKER_ACTIONS_KEYS = JOB_SEEKER_ACTIONS_KEYS;
 	acceptingInterview = false;
 	rejectingInterview = false;
+	canCandidateSuggestInterviewDate = false;
 
 	constructor(
 		private currentUserService: CurrentUserService,
@@ -116,11 +117,20 @@ export class MyJobItemComponent implements OnInit, OnChanges {
 
 	getWebsiteSettings(): void {
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
-		this.canSeeStages = this.websiteSettings.job_seeker_can_see_stages;
-		this.canSeeAllUploadedDocuments = this.websiteSettings.show_candidate_document;
-		this.canSeeCurrentProcessStage = this.websiteSettings.job_seeker_can_see_current_process_stage;
-		this.candidateCanUpdateJoiningDate = this.websiteSettings.job_seeker_can_update_joining_date;
-		this.canRescheduleInterview = this.websiteSettings.job_seeker_can_reschedule_interview;
+		const {
+			job_seeker_can_see_stages,
+			show_candidate_document,
+			job_seeker_can_see_current_process_stage,
+			job_seeker_can_update_joining_date,
+			job_seeker_can_reschedule_interview,
+			enable_candidate_suggested_interview_dates,
+		} = this.websiteSettings || {};
+		this.canSeeStages = job_seeker_can_see_stages;
+		this.canSeeAllUploadedDocuments = show_candidate_document;
+		this.canSeeCurrentProcessStage = job_seeker_can_see_current_process_stage;
+		this.candidateCanUpdateJoiningDate = job_seeker_can_update_joining_date;
+		this.canRescheduleInterview = job_seeker_can_reschedule_interview;
+		this.canCandidateSuggestInterviewDate = enable_candidate_suggested_interview_dates;
 		this.setUpActionList();
 		this.setUpJobDetailsCard();
 	}

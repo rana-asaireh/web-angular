@@ -60,6 +60,7 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 	@Input() interview!: InterviewGETModel;
 	@Input() easyApproval = false;
 	@Input() canRescheduleInterview = false;
+	@Input() canCandidateSuggestInterviewDate = false;
 	@Input() rejectedInterview = false;
 	@Input() acceptedInterview = false;
 	@ContentChild('rejectAcceptInterviewButton') rejectAcceptInterviewButtonRef!: TemplateRef<any>;
@@ -130,6 +131,23 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 
 	ngOnInit(): void {
 		this.fillData();
+	}
+
+	get canShowRescheduleButton(): boolean {
+		if (!this.interview) {
+			return false;
+		}
+
+		const isAccepted = this.interview.details?.response?.accepted ?? false;
+		const canRescheduleInterview = this.canRescheduleInterview && isAccepted;
+		const canSuggestInterview =
+			this.canCandidateSuggestInterviewDate && !!this.interview.details?.response && !isAccepted;
+		const hasNoPendingReschedule =
+			!this.interview?.reschedule_suggestions ||
+			this.interview?.reschedule_suggestions?.status !== RESCHEDULE_INTERVIEW_STATUS.PENDING;
+		const hasInterviewEvaluation = !this.interview?.evaluation?.length;
+
+		return (canRescheduleInterview || canSuggestInterview) && hasNoPendingReschedule && hasInterviewEvaluation;
 	}
 
 	fillData(): void {

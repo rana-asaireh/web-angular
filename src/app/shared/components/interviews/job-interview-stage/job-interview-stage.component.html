@@ -74,16 +74,7 @@
 		*ngIf="!interview.details.response"
 	></ng-container>
 
-	<div
-		*ngIf="
-			canRescheduleInterview &&
-			interview.details?.response?.accepted &&
-			(!interview?.reschedule_suggestions ||
-				interview?.reschedule_suggestions?.status !== RESCHEDULE_INTERVIEW_STATUS.PENDING) &&
-			!interview?.evaluation?.length
-		"
-		class="w-100 border-top mt-4 pt-4"
-	>
+	<div *ngIf="canShowRescheduleButton" class="w-100 border-top mt-4 pt-4">
 		<hyr-button
 			label="job_seeker.reschedule_interview"
 			[disabled]="isLoading"
