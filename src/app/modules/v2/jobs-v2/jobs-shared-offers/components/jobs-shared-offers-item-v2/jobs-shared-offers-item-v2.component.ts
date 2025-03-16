@@ -147,7 +147,10 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 	}
 
 	checkIfCanShowShareWithCandidate(): void {
-		const currentStageClone = this.sharedOffersItem.stage;
+		const sharedOffersItem = this.sharedOffersItem;
+		const currentStageClone = sharedOffersItem.job_post.stages_clone.find(
+			({ _id }) => _id === sharedOffersItem.stage._id,
+		);
 		this.canShowShareWithCandidate =
 			(this.currentUserService.isSuperAdmin() ||
 				this.currentUserService.hasPermission(
@@ -155,7 +158,7 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 				)) &&
 			this.offerService.checkIfCanShareOfferToCandidate({
 				currentStageClone,
-				activeOffer: this.sharedOffersItem,
+				activeOffer: sharedOffersItem,
 			});
 	}
 
