@@ -11,6 +11,7 @@ import { Stage } from '@shared/models/stages.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { capitalizeSentences } from '@shared/utilities/string';
+import { mapDaysToCurrentMonthDates } from '@shared/utilities/dates';
 
 @Component({
 	selector: 'hyr-my-job-offer-stage',
@@ -167,7 +168,15 @@ export class MyJobOfferStageComponent implements OnInit {
 
 				this.isActionButtonDisabled = true;
 				if (data.joining_date) {
-					modal.componentInstance.allowedJoiningDates = this.currentStage?.allowed_joining_days;
+					const isFullCalendar = this.websiteSettings.enable_multi_period_joining_date_calendar;
+					const { selected_joining_dates = [], allowed_joining_days = [] } = this.currentStage || {};
+
+					modal.componentInstance.isFullCalender = isFullCalendar;
+					modal.componentInstance.allowedJoiningDates = isFullCalendar
+						? selected_joining_dates.length
+							? selected_joining_dates
+							: mapDaysToCurrentMonthDates({ days: allowed_joining_days })
+						: allowed_joining_days;
 				}
 
 				modal.result.then(

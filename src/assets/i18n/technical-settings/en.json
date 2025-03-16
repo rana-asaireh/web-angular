@@ -300,6 +300,7 @@
         "job_vacancy_approver_cycle_enabled": "Approver Cycle for Job Vacancy",
         "enable_share_with_client": "Enable share with Client Feature",
         "job_type":"Job Type",
-        "enable_offer_expiration_date": "Enable Offer Expiration Date"
+        "enable_offer_expiration_date": "Enable Offer Expiration Date",
+        "enable_multi_period_joining_date_calendar":"Enable Multi-Period Joining Date Calendar"
     }
 }

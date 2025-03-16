@@ -1,4 +1,4 @@
-import { DynamicInput } from './dynamic-input.model';
+import { DynamicInput, SelectedDate, SelectedDates } from './dynamic-input.model';
 import { Translation } from '@shared/models/translations.model';
 import { User } from './user.model';
 import { OfferLetter } from './hiring-offer.model';
@@ -42,6 +42,7 @@ export interface Stage {
 	salary_to_be_offered?: boolean;
 	custom_emails?: CustomEmail[];
 	cc_stakeholders_roles?: string[];
+	selected_joining_dates?: SelectedDates[];
 	cc_stakeholders_emails?: string[];
 	cc_stakeholders_on_reject?: boolean;
 }
@@ -223,6 +224,7 @@ export interface StageDto {
 	is_exportable: boolean;
 	cc_stakeholders_emails: string[];
 	cc_stakeholders_roles: string[];
+	selected_joining_dates?: SelectedDate[];
 }
 export interface BulkFeedbackUploadTemplate {
 	bulk_back_to_stage: boolean;

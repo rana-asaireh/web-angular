@@ -1,11 +1,11 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { FormArray } from '@angular/forms';
+import { FormArray, FormGroup } from '@angular/forms';
 import { apiPaths } from '@shared/api-paths';
 import { CUSTOM_EMAIL_ACTION } from '@shared/constants/stages';
 import { STAKEHOLDERS_USERS_TYPES } from '@shared/constants/users';
 import { FilterOptions } from '@shared/models/dropdown-values.model';
-import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
+import { DynamicInput, Option, SelectedDate } from '@shared/models/dynamic-input.model';
 import {
 	CheckListItem,
 	CustomEmail,
@@ -152,11 +152,17 @@ export class StagesBuilderService {
 		);
 	}
 
-	formatFormModelToAPIModel(
-		form: any,
-		customEmails: { email: string; action: string }[],
-		templateId?: string,
-	): StageDto {
+	formatFormModelToAPIModel({
+		form,
+		customEmails,
+		templateId,
+		joiningDates,
+	}: {
+		form: FormGroup;
+		customEmails: { email: string; action: string }[];
+		templateId?: string;
+		joiningDates?: SelectedDate[];
+	}): StageDto {
 		const formValue = form.value;
 		const formRawValue = form.getRawValue();
 		return {
@@ -186,6 +192,7 @@ export class StagesBuilderService {
 			all_approvers_signature_required: !!formValue.all_approvers_signature_required,
 			salary_to_be_offered: !!formValue.salary_to_be_offered,
 			custom_emails: this.prepareCustomEmailsForPayload(customEmails),
+			selected_joining_dates: joiningDates,
 			is_exportable: !!formValue.is_exportable,
 			...this.splitStakeholdersEmailsAndRoles(formValue),
 		};

@@ -1415,6 +1415,17 @@ export class SettingsFormComponent implements OnInit {
 		},
 	};
 
+	enableMultiPeriodJoiningDateCalendar: DynamicInput = {
+		key: 'enable_multi_period_joining_date_calendar',
+		label: 'technical_settings.enable_multi_period_joining_date_calendar',
+		value: false,
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
+
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
 		private technicalSettingsService: TechnicalSettingsService,
@@ -1809,6 +1820,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_offer_expiration_date,
 				google_meet_settings,
 				hiring_program_enabled,
+				enable_multi_period_joining_date_calendar,
 			} = websiteSettings;
 			let formValue: any = {};
 			this.isMultiEmployerEnable = {
@@ -2072,6 +2084,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.enable_share_with_client = enable_share_with_client;
 			formValue.enable_offer_expiration_date = !!enable_offer_expiration_date;
 			formValue.hiring_program_enabled = hiring_program_enabled;
+			formValue.enable_multi_period_joining_date_calendar = enable_multi_period_joining_date_calendar;
 
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
@@ -2411,6 +2424,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_offer_expiration_date,
 				google_meet_enabled,
 				hiring_program_enabled,
+				enable_multi_period_joining_date_calendar,
 			} = this.formGroup.value;
 
 			const {
@@ -2654,6 +2668,7 @@ export class SettingsFormComponent implements OnInit {
 				approver_cycle_for_offer_requisition,
 				automatic_parsing_cv_enabled,
 				hiring_program_enabled,
+				enable_multi_period_joining_date_calendar,
 				enable_offer_expiration_date,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(

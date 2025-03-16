@@ -177,6 +177,7 @@ export interface WebsiteSettings {
 	enable_salary_scale_on_shortlist_candidate: boolean;
 	hiring_program_enabled: boolean;
 	is_custom_dropdown_enabled?: boolean;
+	enable_multi_period_joining_date_calendar: boolean;
 }
 
 export type WebsiteSettingsTranslationsFields = {

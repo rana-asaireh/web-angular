@@ -23,6 +23,7 @@ import { Stage } from '@shared/models/stages.model';
 import { capitalizeSentences } from '@shared/utilities/string';
 import { REDIRECT_AFTER_LONG_TIME, OFFER_INVITATION_STATUS, SHARED_ITEM_STATUS } from '@shared/constants/general';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { mapDaysToCurrentMonthDates } from '@shared/utilities/dates';
 @Component({
 	selector: 'hyr-quick-shared-approve',
 	templateUrl: './quick-shared-approve.component.html',
@@ -522,7 +523,18 @@ export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 					modal.componentInstance.publicActionId = this.actionToken;
 					modal.componentInstance.stageName = this.currentStageName;
 					if (data.joining_date) {
-						modal.componentInstance.allowedJoiningDates = this.application?.current_stage?.stage?.allowed_joining_days;
+						const isFullCalendar = this.websiteSettings.enable_multi_period_joining_date_calendar;
+						const {
+							selected_joining_dates = [],
+							allowed_joining_days = [],
+						} = this.application?.current_stage?.stage;
+
+						modal.componentInstance.isFullCalender = isFullCalendar;
+						modal.componentInstance.allowedJoiningDates = isFullCalendar
+							? selected_joining_dates.length
+								? selected_joining_dates
+								: mapDaysToCurrentMonthDates({ days: allowed_joining_days })
+							: allowed_joining_days;
 					}
 
 					modal.result.then(
