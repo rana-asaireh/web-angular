@@ -1741,8 +1741,8 @@ export class SettingsFormComponent implements OnInit {
 				enable_offer_expiration_date,
 				linkedin_job_posting_settings,
 				hiring_program_enabled,
-				google_meet_settings,
 				weighted_form_enabled,
+				google_meet_settings,
 			} = websiteSettings;
 			let formValue: any = {};
 			this.isMultiEmployerEnable = {
@@ -2343,10 +2343,10 @@ export class SettingsFormComponent implements OnInit {
 				automatic_parsing_cv_enabled,
 				job_post_job_type,
 				enable_offer_expiration_date,
-				linkedin_job_posting_enabled,
-				hiring_program_enabled,
 				google_meet_enabled,
+				hiring_program_enabled,
 				weighted_form_enabled,
+				linkedin_job_posting_enabled,
 			} = this.formGroup.value;
 
 			const {
