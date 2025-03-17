@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { NgbDate, NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
@@ -39,7 +39,7 @@ import { getDateString, mapDaysToCurrentMonthDates } from '@shared/utilities/dat
 	templateUrl: './stage-form.component.html',
 	styleUrls: ['./stage-form.component.scss'],
 })
-export class StageFormComponent implements OnInit, OnChanges {
+export class StageFormComponent implements OnInit {
 	id = '';
 	today = new Date();
 	form: FormGroup | null = null;
@@ -231,15 +231,15 @@ export class StageFormComponent implements OnInit, OnChanges {
 		private salaryScaleService: SalaryScaleService,
 	) {}
 
-	ngOnChanges(changes: SimpleChanges): void {
-		console.log('changes', changes);
-	}
 	ngOnInit(): void {
 		this.buildForm();
+		this.loadWebsiteSettings();
+		this.initializeJoiningDates();
 		this.route.paramMap.subscribe(params => {
 			this.id = params.get('id') || '';
 			this.templateId = params.get('templateId') || '';
-			this.loadWebsiteSettings();
+			// load stage data
+			this.loadStageData();
 		});
 	}
 
@@ -248,14 +248,9 @@ export class StageFormComponent implements OnInit, OnChanges {
 	}
 
 	loadWebsiteSettings(): void {
-		this.websiteSettingsService.loadWebsiteSettings().subscribe(data => {
-			this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
-			const { enable_multi_period_joining_date_calendar, custom_email_enabled } = data;
-			this.isManageNotificationsButtonEnabled = custom_email_enabled;
-			this.isMultiPeriodJoiningDateCalendar = enable_multi_period_joining_date_calendar;
-			this.initializeJoiningDates();
-			this.loadStageData();
-		});
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		this.isManageNotificationsButtonEnabled = this.websiteSettings?.custom_email_enabled;
+		this.isMultiPeriodJoiningDateCalendar = this.websiteSettings?.enable_multi_period_joining_date_calendar;
 	}
 
 	initializeJoiningDates(): void {
