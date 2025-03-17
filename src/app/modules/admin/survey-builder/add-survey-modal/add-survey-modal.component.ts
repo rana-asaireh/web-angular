@@ -156,7 +156,7 @@ export class AddSurveyModalComponent implements OnInit, OnChanges {
 	}
 
 	removeSurvey(index: number): void {
-		this.formArrays.controls.splice(index, 1);
+		this.formArrays.removeAt(index);
 		this.surveyInputs.splice(index, 1);
 	}
 
