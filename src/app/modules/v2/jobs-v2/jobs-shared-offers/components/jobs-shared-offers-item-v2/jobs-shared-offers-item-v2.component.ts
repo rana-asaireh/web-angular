@@ -8,7 +8,7 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { viewFile } from '@shared/utilities/download-file';
-import { ApplicationDetailService } from '../../../../../admin/talent-acquisition/application-page/application-detail.service';
+import { ApplicationDetailService } from '@modules/admin/talent-acquisition/application-page/application-detail.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { APPROVAL_STATUS, SHARED_ITEM_STATUS } from '@shared/constants/general';
@@ -17,6 +17,8 @@ import { capitalizeSentences } from '@shared/utilities/string';
 import { OfferLetterService } from 'src/app/modules/admin/offer-settings/offer-letter/service/offer-letter.service';
 import { OfferLetterContent } from '@shared/models/offer-letter';
 import { JobsV2Service } from '@v2/jobs-v2/jobs-v2.service';
+import { OfferService } from '@shared/services/offer/offer.service';
+import { ADMIN_ROLES } from '@shared/constants/roles';
 
 @Component({
 	selector: 'hyr-jobs-shared-offers-item-v2',
@@ -65,6 +67,7 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 	moveToOfferStageTime: Date | undefined;
 	APPROVAL_STATUS = APPROVAL_STATUS;
 	isCandidateStatusesNotFound = false;
+	canShowShareOfferWithCandidate = false;
 
 	constructor(
 		private modalService: NgbModal,
@@ -74,8 +77,10 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 		private currentUserService: CurrentUserService,
 		private router: Router,
 		private route: ActivatedRoute,
-		private offerService: OfferLetterService,
+		private offerLetterService: OfferLetterService,
 		private jobsV2Service: JobsV2Service,
+		private offerService: OfferService,
+		private translationService: TranslateService,
 	) {}
 
 	ngOnInit(): void {
@@ -85,6 +90,7 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 		this.getSharedOffersApprovalStatuses();
 		this.generatereasonMessage();
 		this.findMoveToOfferStageTime();
+		this.checkIfCanShowShareWithCandidate({ sharedOffersItem: this.sharedOffersItem });
 	}
 
 	getCurrentStageName(sharedOffer: SharedOffersModel): string {
@@ -111,6 +117,51 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 				this.rejectedApprover = approver;
 			}
 		});
+	}
+
+	openShareOfferWithCandidateModal(): void {
+		const { approvers, approvers_first, approvers_updated } = this.sharedOffersItem;
+		const modal = this.offerService.openShareWithCandidateModal({
+			isApproversFirst: false,
+			isApproversFirstFromActiveOffer: approvers_first,
+			offerStageName: '',
+			approversList: approvers,
+			approvers_updated,
+		});
+		modal.result.then(
+			({
+				selectedOfferId,
+				isApproversFirst,
+				expiry_date,
+			}: {
+				selectedOfferId: string;
+				isApproversFirst: boolean;
+				expiry_date: string;
+			}) => {
+				this.shareOfferWithCandidate({
+					selectedOfferId,
+					isApproversFirst,
+					expiry_date,
+				});
+			},
+		);
+	}
+
+	checkIfCanShowShareWithCandidate({ sharedOffersItem }: { sharedOffersItem: SharedOffersModel }): void {
+		const currentStageClone = this.getCurrentStageClone({ sharedOffersItem });
+		this.canShowShareOfferWithCandidate =
+			(this.currentUserService.isSuperAdmin() ||
+				this.currentUserService.hasPermission(
+					ADMIN_ROLES.JOB_OFFER_SHARE_WITH_CANDIDATE_FROM_SHARED_OFFERS_SCREEN,
+				)) &&
+			this.offerService.checkIfCanShareOfferToCandidate({
+				currentStageClone,
+				activeOffer: sharedOffersItem,
+			});
+	}
+
+	getCurrentStageClone({ sharedOffersItem }: { sharedOffersItem: SharedOffersModel }) {
+		return sharedOffersItem.job_post.stages_clone.find(({ _id }) => _id === sharedOffersItem.stage._id);
 	}
 
 	generateApproverSteps(): void {
@@ -264,7 +315,7 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 	}
 
 	openOfferLetterModal(sharedOffersItem: SharedOffersModel): void {
-		this.offerService.getOfferContent({ id: sharedOffersItem._id }).subscribe((offer: OfferLetterContent) => {
+		this.offerLetterService.getOfferContent({ id: sharedOffersItem._id }).subscribe((offer: OfferLetterContent) => {
 			const modalReference = this.modalService.open(ModalComponent, { size: 'xl' });
 			modalReference.componentInstance.header = this.translateService.instant(
 				'talent_acquisition.offer_preview_v1',
@@ -274,7 +325,7 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 						: sharedOffersItem?.offer_letter?.name,
 				},
 			);
-			modalReference.componentInstance.body = this.offerService.replaceOfferLetterVariables(
+			modalReference.componentInstance.body = this.offerLetterService.replaceOfferLetterVariables(
 				offer.routing_doc_content ? offer.routing_doc_content : offer.offer_letter_content,
 			);
 			modalReference.componentInstance.isSubmitButtonShown = false;
@@ -320,5 +371,37 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 			this.isCandidateOfferStatusExpired = isCandidateOfferStatusExpired;
 		}
 		this.isCandidateStatusesNotFound = isCandidateStatusesNotFound;
+	}
+
+	shareOfferWithCandidate({
+		selectedOfferId,
+		expiry_date,
+		isApproversFirst,
+	}: {
+		selectedOfferId: string;
+		isApproversFirst: boolean;
+		expiry_date?: string;
+	}): void {
+		this.isLoading = true;
+		this.applicationDetailService.shareOfferLetter({ selectedOfferId, expiry_date, isApproversFirst }).subscribe(
+			() => {
+				this.offerUpdated.emit();
+				this.showToastMessage('talent_acquisition.stage_name_shared_with_candidate');
+			},
+			() => {
+				this.isLoading = false;
+			},
+			() => {},
+		);
+	}
+	showToastMessage(message: string): void {
+		this.toastService.show(
+			this.translationService.instant(message, {
+				stageName: capitalizeSentences(this.getCurrentStageName(this.sharedOffersItem)),
+			}),
+			{
+				classname: 'bg-success text-light',
+			},
+		);
 	}
 }

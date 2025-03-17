@@ -961,7 +961,8 @@
         "company_update": "Company - Update",
         "company_delete": "Company - Delete",
         "jobVacancyRequisitions": "Job Vacancy Requisition",
-        "jobVacancyRequisitions_update": "Job Vacancy Requisition - Update"
+        "jobVacancyRequisitions_update": "Job Vacancy Requisition - Update",
+        "jobOffer_share_with_candidate_from_shared_offers_screen": "Shared offers - Show Share with Candidate"
     },
     "evaluation_form": {
         "maximum_weight_value_massage" : "Maximum weight should be {{value}} or less ",

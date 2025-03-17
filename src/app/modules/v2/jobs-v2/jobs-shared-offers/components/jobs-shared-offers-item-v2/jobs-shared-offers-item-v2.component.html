@@ -26,7 +26,13 @@
 							</div>
 						</div>
 					</ng-container>
-
+					<hyr-button
+						*ngIf="canShowShareOfferWithCandidate"
+						class="mr-2"
+						label="talent_acquisition.share_with_candidate"
+						(clicked)="openShareOfferWithCandidateModal()"
+						[disabled]="isLoading"
+					></hyr-button>
 					<div>
 						<hyr-jobs-shared-offers-actions-modal-v2
 							[jobPost]="sharedOffersItem.job_post"
