@@ -4,6 +4,7 @@ import { ALL_LANGUAGES_NAMES_TYPES, LANGUAGE, LANGUAGE_TEXT_TYPE } from '@shared
 import { DictionaryLanguagesService } from '../../../modules/technical-settings/system-languages/dictionary-languages.service';
 import { SystemLanguages } from '@shared/models/system-languages.model';
 import { BrowsingService } from '@shared/services/browsing.service';
+import { GOOGLE_TAGS_EVENTS } from '@shared/constants/google-tags-manager';
 
 @Component({
 	selector: 'hyr-language-selector',
@@ -70,5 +71,11 @@ export class LanguageSelectorComponent implements OnInit, OnChanges {
 				this.showTwoButtons = false;
 			}
 		});
+	}
+
+	switchLanguage(): void {
+		const language = this.getNotSelectedLanguage();
+		this.currentUserService.pushDataLayer({ event: GOOGLE_TAGS_EVENTS.SWITCH_LANGUAGE, language });
+		this.currentUserService.switchLanguage(language);
 	}
 }
