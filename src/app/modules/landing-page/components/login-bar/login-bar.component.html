@@ -3,12 +3,15 @@
 	*ngIf="!isUserLoggedIn"
 >
 	<li class="mx-2">
-		<a [routerLink]="['/auth']" class="btn btn-primary login-btn">{{ 'login.login' | translate }}</a>
+		<a [routerLink]="['/auth']" (click)="pushDataLayer({ event: $event })" class="btn btn-primary login-btn">
+			{{ 'login.login' | translate }}
+		</a>
 	</li>
 	<li class="mx-2" *ngIf="isSignUpShown">
 		<a
 			[routerLink]="this.websiteSettings?.multi_employer_enabled ? '/auth/signup' : '/auth/jobseeker/signup'"
 			class="btn btn-primary-outline signup-btn"
+			(click)="pushDataLayer({ event: $event })"
 		>
 			{{ 'signup.register' | translate }}
 		</a>
