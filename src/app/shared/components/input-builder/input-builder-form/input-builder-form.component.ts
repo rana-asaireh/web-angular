@@ -486,8 +486,8 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			this.inputLength.value = !!this.inputData.validations?.min || !!this.inputData.validations?.max;
 			this.min.value = this.inputData.validations?.min || TEXT_INPUT_DEFAULT_MIN_MAX.min;
 			this.max.value = this.inputData.validations?.max || TEXT_INPUT_DEFAULT_MIN_MAX.max;
-			this.minDate.value = !!this.inputData.validations?.min;
-			this.maxDate.value = !!this.inputData.validations?.max;
+			this.minDate.value = !!this.inputData.validations?.min_date;
+			this.maxDate.value = !!this.inputData.validations?.max_date;
 			this.inputTypes.value = this.inputData.type || this.availableInputTypes[0];
 			this.inputPlaceHolder.value = this.inputData.placeholder;
 			if (!this.showTranslatedLabels) {
