@@ -17,7 +17,6 @@ import { yearMonthDay } from '@shared/utilities/dates';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { APPROVAL_STATUS } from '@shared/constants/general';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
-import { Approver } from '@shared/models/shared-offers.model';
 
 @Component({
 	selector: 'hyr-share-offer-modal',
@@ -25,7 +24,7 @@ import { Approver } from '@shared/models/shared-offers.model';
 	styleUrls: ['./share-offer-modal.component.scss'],
 })
 export class ShareOfferModalComponent implements OnInit {
-	@Input() approversList: Approvers[] | Approver[] = [];
+	@Input() approversList: Approvers[] = [];
 	@Input() isApproversFirst = false;
 	@Input() approversUpdated = false;
 	@Input() isApproversFirstFromActiveOffer = false;
