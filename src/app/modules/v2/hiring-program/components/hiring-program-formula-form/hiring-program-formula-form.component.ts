@@ -28,14 +28,7 @@ export class HiringProgramFormulaFormComponent implements OnInit {
 	jobseekerInputFieldsDropdown!: DynamicInput;
 	jobseekerInputSubFields!: DynamicInput;
 	relationDropdown?: DynamicInput;
-	comparisonValues: DynamicInput = {
-		key: 'value',
-		label: 'settings.hiring_program.comparison_values',
-		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-		options: [],
-		config: { removeControllerOnDestroy: true },
-		validations: { exists: true },
-	};
+	comparisonValues?: DynamicInput;
 
 	isRelativeCheckbox?: DynamicInput;
 	isInternalDataHubCheckbox?: DynamicInput;
@@ -138,6 +131,9 @@ export class HiringProgramFormulaFormComponent implements OnInit {
 				matchingFormula,
 			});
 			this.isRelativeCheckboxShown = this.selectedJobseekerFieldInput.type === INPUT_BUILDER_TYPES.DATE;
+			if (this.comparisonValues && comparisonValues) {
+				comparisonValues.keyReference = Math.random();
+			}
 			this.comparisonValues = comparisonValues;
 			this.relationDropdown = relationDropdown;
 		}
