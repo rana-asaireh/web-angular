@@ -319,17 +319,19 @@ export class StagesBuilderService {
 			weight: string;
 			criteria_id: string;
 			auto_calculated: boolean;
+			editable: boolean;
 		}[];
 		criteriaFields: CriteriaField[][];
 	}): WeightedFormField[] {
 		return weightedFormFields.map(
-			({ weight, nameInArabic, nameInEnglish, auto_calculated, criteria_id }, index: number) =>
+			({ weight, nameInArabic, nameInEnglish, auto_calculated, criteria_id, editable }, index: number) =>
 				auto_calculated
 					? {
 							auto_calculated,
 							weight: Number(weight) ?? 0,
 							criteria_id,
 							criteria_fields: criteriaFields[index] ?? [],
+							editable: !!editable,
 					  }
 					: {
 							weight: Number(weight) ?? 0,

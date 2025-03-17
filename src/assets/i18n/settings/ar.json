@@ -1624,7 +1624,8 @@
             "criteria_name": "المعيار",
             "weighted_form_submitted_successfully": "تم ارسال النموذج المعتمد على الأوزان بنجاح",
             "auto_calculated": "حساب المعيار تلقائيا",
-            "configuration": "إعدادات حساب المعيار"
+            "configuration": "إعدادات حساب المعيار",
+            "editable": "قابل للتعديل"
         },
         "job_questions": {
             "name_v1": "الاسم",
