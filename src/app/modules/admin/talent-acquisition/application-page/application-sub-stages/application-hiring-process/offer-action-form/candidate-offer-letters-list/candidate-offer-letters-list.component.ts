@@ -20,6 +20,7 @@ import { Timezone } from '@shared/models/timezones.model';
 import { TimezonesService } from '@shared/services/timezones/timezones.service';
 import { dateToTimeZoneUTC } from '@shared/utilities/dates';
 import { OfferService } from '@shared/services/offer/offer.service';
+import { SharedOffersModel } from '@shared/models/shared-offers.model';
 
 @Component({
 	selector: 'hyr-candidate-offer-letters-list',
@@ -227,7 +228,10 @@ export class CandidateOfferLettersListComponent implements OnInit, OnChanges {
 		this.currentStageClone = this.jobPost.stages_clone.find((stage: Stage) => {
 			return stage._id === this.application?.current_stage.stage._id;
 		});
-		this.canShareOfferToApprovers = this.checkIfCanShareOfferToApprovers();
+		this.canShareOfferToApprovers = this.checkIfCanShareOfferToApprovers({
+			activeOffer: this.activeOffer,
+			currentStageClone: this.currentStageClone,
+		});
 		this.canShareOfferToCandidate = this.offerService.checkIfCanShareOfferToCandidate({
 			currentStageClone: this.currentStageClone,
 			activeOffer: this.activeOffer,
@@ -243,15 +247,15 @@ export class CandidateOfferLettersListComponent implements OnInit, OnChanges {
 			);
 	}
 
-	checkIfCanShareOfferToApprovers(): boolean {
-		return !!(
-			((this.activeOffer.approvers_first || this.currentStageClone?.skip_candidate_action) &&
-				!this.activeOffer.shared_with_approvers) ||
-			(!this.activeOffer.approvers_first &&
-				this.activeOffer.approved_by_jobseeker.approved === 1 &&
-				this.activeOffer.approved_by_jobseeker.approved !== 1 &&
-				this.activeOffer.approved_by_approvers !== 1)
-		);
+	checkIfCanShareOfferToApprovers({
+		activeOffer,
+		currentStageClone,
+	}: {
+		activeOffer: HiringOfferModel | SharedOffersModel;
+		currentStageClone?: Stage;
+	}): boolean {
+		const { approvers_first, shared_with_approvers } = activeOffer;
+		return !!((approvers_first || currentStageClone?.skip_candidate_action) && !shared_with_approvers);
 	}
 
 	showOffersHistoryModal(): void {

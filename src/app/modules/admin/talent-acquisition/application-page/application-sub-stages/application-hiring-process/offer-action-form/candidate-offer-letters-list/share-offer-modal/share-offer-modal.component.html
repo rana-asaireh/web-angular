@@ -4,13 +4,13 @@
 			<hyr-loader-spinner size="md"></hyr-loader-spinner>
 		</div>
 		<div *ngIf="!loading">
-			<p *ngIf="isApproversFirst && !canUpdateApprovers" class="mt-2">
+			<p *ngIf="isApproversFirst && !canUpdateApprovers" class="mt-4">
 				{{
 					'talent_acquisition.are_you_sure_want_to_share_this_stage_name_with_approvers'
 						| translate: { stageName: stageName }
 				}}
 			</p>
-			<p *ngIf="!isApproversFirst && (!levels?.length || approversUpdated || !canUpdateApprovers)" class="mt-2">
+			<p *ngIf="!isApproversFirst && (!levels?.length || approversUpdated || !canUpdateApprovers)" class="mt-4">
 				{{
 					'talent_acquisition.are_you_sure_want_to_share_this_stage_name_with_candidate'
 						| translate: { stageName: stageName }

@@ -5,6 +5,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { SHARED_ITEM_STATUS } from '@shared/constants/general';
 import { Stage } from '@shared/models/stages.model';
 import { Approver, SharedOffersModel } from '@shared/models/shared-offers.model';
+
 @Injectable({
 	providedIn: 'root',
 })
@@ -40,15 +41,16 @@ export class OfferService {
 		currentStageClone?: Stage;
 		activeOffer: HiringOfferModel | SharedOffersModel;
 	}): boolean {
+		const { approvers_first, approved_by_approvers, approved_by_jobseeker, shared_with_approvers } = activeOffer;
 		return (
 			!currentStageClone?.skip_candidate_action &&
-			((!activeOffer.approvers_first &&
-				activeOffer.approved_by_jobseeker.approved === SHARED_ITEM_STATUS.WAITING &&
-				activeOffer.approved_by_approvers !== 0) ||
-				(activeOffer.approvers_first &&
-					activeOffer.shared_with_approvers === true &&
-					activeOffer.approved_by_approvers === 1 &&
-					activeOffer.approved_by_jobseeker.approved === SHARED_ITEM_STATUS.WAITING))
+			((!approvers_first &&
+				approved_by_jobseeker.approved === SHARED_ITEM_STATUS.WAITING &&
+				approved_by_approvers !== SHARED_ITEM_STATUS.REJECTED) ||
+				(approvers_first &&
+					shared_with_approvers === true &&
+					approved_by_approvers === SHARED_ITEM_STATUS.ACCEPTED &&
+					approved_by_jobseeker.approved === SHARED_ITEM_STATUS.WAITING))
 		);
 	}
 }
