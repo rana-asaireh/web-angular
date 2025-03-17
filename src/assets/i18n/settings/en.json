@@ -1623,7 +1623,8 @@
          "criteria_name": "Criteria Name",
          "weighted_form_submitted_successfully": "Weighted form submitted successfully",
          "auto_calculated": "Auto Calculated",
-         "configuration": "Configuration"
+         "configuration": "Configuration",
+         "editable": "Editable"
     },
     "job_questions": {
         "name_v1": "Name",
