@@ -93,7 +93,9 @@ export class AcceptProfileModalComponent implements OnInit {
 	}
 
 	initialTimezoneDropDown(): void {
-		const shouldAddDefaultDate = !this.isCandidateSuggestedInterviewDatesEnabled && !this.suggestedDates?.length;
+		const shouldAddDefaultDate =
+			(!this.isCandidateSuggestedInterviewDatesEnabled || !this.fromCandidateSite) &&
+			!this.suggestedDates?.length;
 		this.timeZone = {
 			key: 'timezone',
 			label: 'talent_acquisition.time_zone',
