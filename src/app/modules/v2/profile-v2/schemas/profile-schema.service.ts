@@ -343,7 +343,7 @@ export class ProfileSchemaService {
 						},
 						schemaConfig: {
 							dependsOnWebsiteSettingKeys: ['show_residency_id'],
-							fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
+							fieldVisibilityDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 						},
 						type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 						formatterKey: 'text',
@@ -396,7 +396,7 @@ export class ProfileSchemaService {
 						formatterKey: 'text',
 						schemaConfig: {
 							dependsOnWebsiteSettingKeys: ['internal_database'],
-							fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
+							fieldVisibilityDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 						},
 					},
 					{
@@ -410,7 +410,7 @@ export class ProfileSchemaService {
 						validations: { pattern: NAME_REGEX, min: 2, max: 50 },
 						schemaConfig: {
 							dependsOnWebsiteSettingKeys: ['internal_database'],
-							fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
+							fieldVisibilityDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 						},
 					},
 					{
@@ -426,7 +426,7 @@ export class ProfileSchemaService {
 						formatterKey: 'text',
 						schemaConfig: {
 							dependsOnWebsiteSettingKeys: ['internal_database'],
-							fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
+							fieldVisibilityDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 						},
 					},
 					{
@@ -436,7 +436,7 @@ export class ProfileSchemaService {
 						formatterKey: 'text',
 						schemaConfig: {
 							dependsOnWebsiteSettingKeys: ['internal_database'],
-							fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
+							fieldVisibilityDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 						},
 					},
 					{
@@ -446,7 +446,7 @@ export class ProfileSchemaService {
 						formatterKey: 'text',
 						schemaConfig: {
 							dependsOnWebsiteSettingKeys: ['internal_database', 'show_national_security_id'],
-							fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
+							fieldVisibilityDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 						},
 					},
 					{
@@ -459,7 +459,7 @@ export class ProfileSchemaService {
 						},
 						schemaConfig: {
 							dependsOnWebsiteSettingKeys: ['internal_database'],
-							fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
+							fieldVisibilityDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 						},
 					},
 					{
@@ -686,7 +686,7 @@ export class ProfileSchemaService {
 								dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.INTERNAL_DATABASE,
 								schemaConfig: {
 									dependsOnWebsiteSettingKeys: ['internal_database'],
-									fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
+									fieldVisibilityDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 								},
 							},
 							{
@@ -703,7 +703,7 @@ export class ProfileSchemaService {
 								dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.INTERNAL_DATABASE,
 								schemaConfig: {
 									dependsOnWebsiteSettingKeys: ['internal_database'],
-									fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
+									fieldVisibilityDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 								},
 							},
 							{
@@ -720,7 +720,7 @@ export class ProfileSchemaService {
 								dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.INTERNAL_DATABASE,
 								schemaConfig: {
 									dependsOnWebsiteSettingKeys: ['internal_database'],
-									fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
+									fieldVisibilityDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 								},
 							},
 							{
@@ -733,7 +733,7 @@ export class ProfileSchemaService {
 								formatterKey: 'text',
 								schemaConfig: {
 									dependsOnWebsiteSettingKeys: ['internal_database'],
-									fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
+									fieldVisibilityDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 									fullWidth: true,
 								},
 							},

@@ -595,7 +595,7 @@ export class CurrentUserService {
 		return Object.values(this.getUserDashboardRequistionPermissions()).some(permission => permission);
 	}
 
-	public pushDataLayer({ event, stack_trace, error_occurred_message }: DataLayer) {
+	public pushDataLayer({ event, stack_trace, error_occurred_message, click_text, platform, language }: DataLayer) {
 		const { email, date_of_birth, driving_license, mobile_number, full_name, _id: userId } =
 			this.getUserData()?.user || {};
 		const manipulatedEmail = email?.replace('@', '_at_');
@@ -609,6 +609,9 @@ export class CurrentUserService {
 			user_name: full_name,
 			stack_trace,
 			error_occurred_message,
+			click_text,
+			platform,
+			language,
 		});
 	}
 

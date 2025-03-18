@@ -1451,6 +1451,7 @@
             "multi_levels_incharge" :"Multi Levels In Charge",
             "static_incharge" :"Static In Charge",
             "number_of_incharge" :"Number of In charge",
+        "weighted_form_warning_message" : "The highest weight inside the configuration exceeds the weight limit.",
         "notify_hiring_managers_hint": "Notify the (Hiring Managers, Recruiters, and Officers on the Job Post) via email when a candidate is rejected.",
         "bypass_stage_hint": "Allows this stage to be bypassed if necessary.",
         "notify_candidate_resign_hint": "Notify the candidate to resign from their current position.",
@@ -1612,11 +1613,17 @@
          "name_in_english": "Name in English",
          "weight": "Weight",
          "total_score": "Total Score",
+         "points": "Points",
+         "name": "Name",
          "value": "Value",
          "calculated_score": "Calculated Score",
+         "calculations" : "Calculation",
+         "evaluation_score" : "Evaluation Score",
          "field": "Field",
          "criteria_name": "Criteria Name",
-         "weighted_form_submitted_successfully": "Weighted form submitted successfully"
+         "weighted_form_submitted_successfully": "Weighted form submitted successfully",
+         "auto_calculated": "Auto Calculated",
+         "configuration": "Configuration"
     },
     "job_questions": {
         "name_v1": "Name",

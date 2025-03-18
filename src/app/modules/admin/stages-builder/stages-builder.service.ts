@@ -8,6 +8,7 @@ import { FilterOptions } from '@shared/models/dropdown-values.model';
 import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
 import {
 	CheckListItem,
+	CriteriaField,
 	CustomEmail,
 	Stage,
 	StageAction,
@@ -153,12 +154,19 @@ export class StagesBuilderService {
 		);
 	}
 
-	formatFormModelToAPIModel(
-		form: any,
-		customEmails: { email: string; action: string }[],
-		templateId?: string,
-	): StageDto {
+	formatFormModelToAPIModel({
+		form,
+		customEmails,
+		criteriaFields,
+		templateId,
+	}: {
+		form: any;
+		customEmails: { email: string; action: string }[];
+		templateId?: string;
+		criteriaFields?: CriteriaField[][];
+	}): StageDto {
 		const formValue = form.value;
+		formValue.criteriaFields = criteriaFields;
 		const formRawValue = form.getRawValue();
 		return {
 			name: formValue.name.trim(),
@@ -303,16 +311,35 @@ export class StagesBuilderService {
 
 	prepareWeightedFormFields({
 		weightedFormFields = [],
+		criteriaFields = [],
 	}: {
-		weightedFormFields: { nameInEnglish: string; nameInArabic: string; weight: string; _id: string }[];
+		weightedFormFields: {
+			nameInEnglish: string;
+			nameInArabic: string;
+			weight: string;
+			criteria_id: string;
+			auto_calculated: boolean;
+		}[];
+		criteriaFields: CriteriaField[][];
 	}): WeightedFormField[] {
-		return weightedFormFields.map(({ weight, nameInArabic, nameInEnglish }) => ({
-			weight: Number(weight) ?? 0,
-			translations: {
-				AR: { name: nameInArabic ?? '' },
-				EN: { name: nameInEnglish ?? '' },
-			},
-			name: nameInEnglish || '',
-		}));
+		return weightedFormFields.map(
+			({ weight, nameInArabic, nameInEnglish, auto_calculated, criteria_id }, index: number) =>
+				auto_calculated
+					? {
+							auto_calculated,
+							weight: Number(weight) ?? 0,
+							criteria_id,
+							criteria_fields: criteriaFields[index] ?? [],
+					  }
+					: {
+							weight: Number(weight) ?? 0,
+							translations: {
+								AR: { name: nameInArabic ?? '' },
+								EN: { name: nameInEnglish ?? '' },
+							},
+							name: nameInEnglish || '',
+							auto_calculated,
+					  },
+		);
 	}
 }
