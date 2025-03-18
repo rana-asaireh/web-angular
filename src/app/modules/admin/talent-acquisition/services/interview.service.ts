@@ -533,7 +533,7 @@ export class InterviewService {
 			this.toastService.show(this.translateService.instant('job_seeker.interview_rejected_successfully'), {
 				classname: 'bg-success text-light',
 			});
-			// window.location.reload();
+			window.location.reload();
 		});
 	}
 }
