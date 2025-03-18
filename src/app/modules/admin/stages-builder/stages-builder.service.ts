@@ -326,16 +326,11 @@ export class StagesBuilderService {
 				if (!stagesTemplate) {
 					return;
 				}
-
 				const isStageTemplateDocDeleted = stageTemplateDoc.deleted;
+				const shouldHandleDeletedTemplate = !numberOfApplications || isCopy;
 
-				if (isStageTemplateDocDeleted) {
-					if (!numberOfApplications || isCopy) {
-						handleDeletedStageTemplate();
-					} else {
-						updateStageTemplate({ stageTemplateDoc });
-						loadStages(stageTemplate);
-					}
+				if (isStageTemplateDocDeleted && shouldHandleDeletedTemplate) {
+					handleDeletedStageTemplate();
 				} else {
 					updateStageTemplate({ stageTemplateDoc });
 					loadStages(stageTemplate);
