@@ -32,15 +32,14 @@ export class MainNavMenuService {
 			this.currentUserService.isSuperAdmin() ||
 			this.currentUserService.isSiteEmployer() ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_LIST);
-		const canViewJobsTab =
-			!this.currentUserService.isSiteMangerSystem() &&
-			(this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
-				this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
-				this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||
-				this.currentUserService.hasFixedRole(FIXED_ROLES.officer.key) ||
-				this.currentUserService.isSuperAdmin() ||
-				this.currentUserService.isSiteEmployer() ||
-				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_TAB_VIEW));
+		const havePermissionToViewJobsTabs =
+			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.officer.key) ||
+			this.currentUserService.isSuperAdmin() ||
+			this.currentUserService.isSiteEmployer() ||
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_TAB_VIEW);
 		const mainNavItems = [
 			{
 				section: 'dashboard',
@@ -185,7 +184,7 @@ export class MainNavMenuService {
 					{
 						title: 'fields_list.shared_offers',
 						link: '/admin/man-power-plan/shared-offers',
-						hasPermission: canViewJobsTab,
+						hasPermission: !this.currentUserService.isSiteManager() && havePermissionToViewJobsTabs,
 						children: [
 							{
 								title: 'fields_list.offer_requisitions',
@@ -212,8 +211,8 @@ export class MainNavMenuService {
 				],
 				userType: USER_TYPES.ADMIN,
 				hasPermission:
-					canViewJobsTab ||
-					(!this.currentUserService.isSiteManager() &&
+					!this.currentUserService.isSiteManager() &&
+					(havePermissionToViewJobsTabs ||
 						this.currentUserService.hasPermission(ADMIN_ROLES.INTERVIEW_SCHEDULE)),
 			},
 			{

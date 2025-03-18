@@ -9,7 +9,6 @@ import { SuggestionDateRequestListComponent } from './components/suggestion-date
 import { PendingInterviewsSchedulingComponent } from './components/pending-interviews-scheduling/pending-interviews-scheduling.component';
 import { CardsModule } from '@v2/cards/cards.module';
 import { TalentAcquisitionModule } from '@modules/admin/talent-acquisition/talent-acquisition.module';
-import { ReactiveFormsModule } from '@angular/forms';
 
 @NgModule({
 	declarations: [InterviewsV2Component, SuggestionDateRequestListComponent, PendingInterviewsSchedulingComponent],
@@ -21,7 +20,6 @@ import { ReactiveFormsModule } from '@angular/forms';
 		NgbModule,
 		CardsModule,
 		TalentAcquisitionModule,
-		ReactiveFormsModule,
 	],
 })
 export class InterviewsV2Module {}

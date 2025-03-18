@@ -56,7 +56,7 @@ export class ApplicationCardComponent implements OnInit {
 
 	getCurrentStage({ applicantData }: { applicantData: Applicant }): Stage | undefined {
 		return applicantData?.job_post?.stages_clone?.find(
-			(stage: Stage) => stage?._id === applicantData?.current_stage.stage?._id,
+			({ _id }: Stage) => _id === applicantData?.current_stage.stage?._id,
 		);
 	}
 

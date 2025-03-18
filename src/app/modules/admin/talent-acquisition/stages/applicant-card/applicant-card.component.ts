@@ -11,12 +11,12 @@ import { Tag } from '@shared/models/tag.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { TalentAcquisitionService } from '../../services/talent-acquisition.service';
 import { JobPostGETModel } from '@shared/models/job-post.model';
-import { ChecklistWithUploadModalComponent } from '../../application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-modal/checklist-with-upload-action-modal.component';
 import { ADMIN_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { TagsService } from '@v2/profile-v2/services/tags.service';
 import { APPLICATION_STAGES } from '@shared/constants/stages';
 import { InternalDataHubFormFetcherService } from '@modules/v2/internal-data-hub/services/internal-data-hub-form-fetcher.service';
+import { ChecklistActionService } from '../../application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-form/checklist-action.service';
 
 @Component({
 	selector: 'hyr-applicant-card',
@@ -68,6 +68,7 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 		private currentUserService: CurrentUserService,
 		private tagsService: TagsService,
 		public internalDataHubFormFetcherService: InternalDataHubFormFetcherService,
+		private checklistActionService: ChecklistActionService,
 	) {}
 
 	ngOnInit(): void {
@@ -175,17 +176,10 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 				});
 			}
 		} else {
-			const modal = this.modalService.open(ChecklistWithUploadModalComponent, {
-				centered: true,
-				size: 'lg',
+			this.checklistActionService.openChecklistActionModal({
+				currentStage: this.currentStageName,
+				applicantData: this.applicantData,
 			});
-			modal.componentInstance.currentStage = this.currentStageName;
-			modal.componentInstance.application = this.applicantData;
-			modal.componentInstance.jobPost = this.jobDetails;
-			modal.result.then(
-				_ => {},
-				() => {},
-			);
 		}
 	}
 }

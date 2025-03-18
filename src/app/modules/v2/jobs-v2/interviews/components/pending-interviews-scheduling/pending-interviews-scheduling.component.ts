@@ -18,13 +18,13 @@ import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { TranslateService } from '@ngx-translate/core';
 import { OrgStructureService } from '@modules/admin/org-structure/service/org-structure.service';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
-import { scrollTo } from '@shared/utilities/scroll-to';
-import { pendingInterviewsSchema } from '@v2/search/schemas/pending-interviews-schema';
+import { pendingSchedulingInterviewsSchema } from '@modules/v2/search/schemas/pending-scheduling-interviews-schema';
 import { STAGE_ACTIONS } from '@shared/constants/stages';
-import { APPLICATION_STATUS } from '@shared/constants/interviews';
+import { INTERVIEW_APPLICATION_STATUS } from '@shared/constants/interviews';
 import { InterviewService } from '@modules/admin/talent-acquisition/services/interview.service';
 import { EXTRA_FIELD_GROUP } from '@shared/constants/extra-fields';
 import { ExtraFieldsService } from '@v2/extra-fields-v2/services/extra-fields.service';
+import { objectDeepCopy } from '@shared/utilities/object';
 
 @Component({
 	selector: 'hyr-pending-interviews-scheduling',
@@ -46,7 +46,7 @@ export class PendingInterviewsSchedulingComponent implements OnInit {
 	];
 	searchData!: ElasticResponse;
 	withDynamicFilter = true;
-	pendingInterviewsFilterSchema = [...pendingInterviewsSchema];
+	pendingInterviewsFilterSchema = objectDeepCopy(pendingSchedulingInterviewsSchema);
 	websiteSettings!: WebsiteSettings;
 	numberOfApplications = 0;
 	interviewAdditionalInputs: DynamicInput[] = [];
@@ -72,6 +72,7 @@ export class PendingInterviewsSchedulingComponent implements OnInit {
 		answer: ['shared_date:-1'],
 	};
 	numberOfSkillsToShow = 5;
+
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
 		private websiteSettingsService: WebsiteSettingsService,
@@ -122,7 +123,7 @@ export class PendingInterviewsSchedulingComponent implements OnInit {
 		this.searchQuery = {
 			page: 1,
 			stage_action: STAGE_ACTIONS.INTERVIEW,
-			application_status: APPLICATION_STATUS.NOT_SCHEDULED,
+			application_status: INTERVIEW_APPLICATION_STATUS.NOT_SCHEDULED,
 			...this.activatedRoute.snapshot.queryParams,
 			sort: this.searchQuery.sort,
 			...params,
@@ -144,22 +145,16 @@ export class PendingInterviewsSchedulingComponent implements OnInit {
 
 	fillHiringManagers(): void {
 		this.applicantsList.docs.forEach(applicant => {
-			const basicDetails = applicant.job_post?.basic_details;
-			if (basicDetails.hiring_managers?.length) {
-				basicDetails.hiringManagers = this.orgStructureService.fillHiringMangers(applicant.job_post);
+			const jobPost = applicant.job_post;
+			const { hiring_managers = [], ...basicDetails } = jobPost?.basic_details || {};
+			if (hiring_managers?.length) {
+				basicDetails.hiringManagers = this.orgStructureService.fillHiringMangers(jobPost);
 			}
 		});
 	}
 
 	changePage(page: number): void {
 		this.paginationService.changePage(page);
-		scrollTo();
-	}
-
-	reset(): void {
-		if (!this.filtersV2Service.checkIsRouteHasQueryParams()) {
-			this.getApplicantsList();
-		}
 	}
 
 	openScheduleInterviewModal({ applicantData }: { applicantData: Applicant; index: number }): void {

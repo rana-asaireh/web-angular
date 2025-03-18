@@ -3,7 +3,7 @@ export const INTERVIEWER_SUGGESTED_DATES_REQUEST_STATUS = {
 	COMPLETED: 3,
 };
 
-export const APPLICATION_STATUS = {
+export const INTERVIEW_APPLICATION_STATUS = {
 	PENDING: 'pending',
 	ACCEPTED: 'accepted',
 	REJECTED: 'rejected',

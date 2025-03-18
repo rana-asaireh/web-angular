@@ -138,7 +138,13 @@ export class ChecklistActionService {
 		return modal;
 	}
 
-	openChecklistActionModal({ currentStage, applicantData }: { currentStage: Stage; applicantData: Applicant }): void {
+	openChecklistActionModal({
+		currentStage,
+		applicantData,
+	}: {
+		currentStage?: Stage;
+		applicantData: Applicant;
+	}): void {
 		const modal = this.modalService.open(ChecklistWithUploadModalComponent, {
 			centered: true,
 			size: 'lg',

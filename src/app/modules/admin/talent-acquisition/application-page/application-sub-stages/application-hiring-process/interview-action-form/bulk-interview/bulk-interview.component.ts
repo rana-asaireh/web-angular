@@ -98,7 +98,6 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 	@Output() refreshApplicant: EventEmitter<void> = new EventEmitter();
 	@Output() rescheduleInterviewRequested = new EventEmitter();
 	@Output() viewInterviewersCalendarClicked = new EventEmitter();
-
 	isSubmitButtonEnabled = true;
 	RESCHEDULE_INTERVIEW_STATUS = RESCHEDULE_INTERVIEW_STATUS;
 	interviewersForActiveInterview: Interviewer[] = [];
@@ -1110,7 +1109,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 		const formValue = this.interviewForm.value;
 		this.interviewService
 			.checkInterviewersAvailability({
-				formValue: this.interviewForm.value,
+				formValue,
 				selectedDates: this.selectedDates,
 			})
 			.subscribe({

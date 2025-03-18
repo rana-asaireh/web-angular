@@ -2,7 +2,7 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
 
-export const pendingInterviewsSchema: FiltersSchema[] = [
+export const pendingSchedulingInterviewsSchema: FiltersSchema[] = [
 	{
 		key: '',
 		label: '',

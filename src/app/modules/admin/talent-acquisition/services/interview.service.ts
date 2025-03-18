@@ -132,7 +132,7 @@ export class InterviewService {
 
 	sendZoomRequest(): Observable<string | undefined> {
 		return new Observable(subscribe =>
-			this.authService.zoomAuth(this.websiteSettings.zoom_settings.required_fields.client_id).subscribe(
+			this.authService.zoomAuth().subscribe(
 				code => {
 					this.authService.sendZoomCodeAuth(code).subscribe(
 						(result: {
@@ -157,9 +157,8 @@ export class InterviewService {
 	}
 
 	sendMsRequest(): Observable<{ accessToken: string } | undefined> {
-		const msTeamsSettings = this.websiteSettings?.msteams_settings?.required_fields;
 		return new Observable(subscribe =>
-			this.authService.microsoftAuth(msTeamsSettings?.client_id, msTeamsSettings?.authority).subscribe(
+			this.authService.microsoftAuth().subscribe(
 				(response: { accessToken: string }) => {
 					subscribe.next(response);
 				},
@@ -175,7 +174,7 @@ export class InterviewService {
 
 	sendWebexRequest(): Observable<string | undefined> {
 		return new Observable(subscribe =>
-			this.authService.webexAuth(this.websiteSettings.webex_settings.required_fields).subscribe(
+			this.authService.webexAuth().subscribe(
 				code => {
 					this.authService.sendWebexCodeAuth({ webexCode: code }).subscribe(
 						result => {
@@ -197,8 +196,7 @@ export class InterviewService {
 	}
 
 	sendGoogleMeetRequest(): Observable<string | undefined> {
-		const clientId = this.websiteSettings?.google_meet_settings?.required_fields?.client_id;
-		return this.authService.googleMeetAuth({ clientId }).pipe(
+		return this.authService.googleMeetAuth().pipe(
 			switchMap(googleMeetAuthCode => this.authService.sendGoogleMeetAuthCode({ googleMeetAuthCode })),
 			map((result: { data: { access_token: string } }) => result.data.access_token),
 		);
@@ -591,7 +589,6 @@ export class InterviewService {
 						sendRequestObservable = this.sendGoogleMeetRequest();
 						break;
 				}
-				console.log(sendRequestObservable);
 				sendRequestObservable?.subscribe(
 					accessToken => {
 						formValue.access_token = accessToken;

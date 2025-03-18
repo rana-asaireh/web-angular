@@ -821,16 +821,15 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		this.interviewFormSubmitted = true;
 		this.interviewForm.markAllAsTouched();
 		scrollToFirstInvalidControl();
+		const formValue = this.interviewForm.value;
 		if (
 			this.interviewForm.valid &&
-			(this.interviewForm.value.interviewTimeType === INTERVIEW_TIME_TYPE.FIXED ||
-				Object.keys(this.selectedDates).length)
+			(formValue?.interviewTimeType === INTERVIEW_TIME_TYPE.FIXED || Object.keys(this.selectedDates).length)
 		) {
-			const formValue = this.interviewForm.value;
 			this.inviteBtnDisabled = true;
 			this.interviewService
 				.checkInterviewersAvailability({
-					formValue: this.interviewForm.value,
+					formValue,
 					selectedDates: this.selectedDates,
 				})
 				.subscribe({
