@@ -512,8 +512,9 @@ export class InterviewService {
 		interviewSlot: InterviewGETModel;
 		jobItem: Applicant;
 		reason: string;
-		rescheduleInterviewData: SuggestedDate;
+		rescheduleInterviewData?: SuggestedDate;
 	}): void {
+		const { dates = [], timezone = '', reason: rescheduleReason = '' } = rescheduleInterviewData || {};
 		const body = {
 			interview_slot: easyApproval
 				? interviewSlot._id
@@ -522,10 +523,10 @@ export class InterviewService {
 				: (jobItem.interview_slot as string),
 			job_application: jobItem._id,
 			jobseeker: jobItem.jobseeker,
-			reason: reason || rescheduleInterviewData.reason,
+			reason: reason || rescheduleReason,
 			interview_suggested_dates: {
-				dates: rescheduleInterviewData.dates,
-				timezone: rescheduleInterviewData.timezone,
+				dates,
+				timezone,
 			},
 		};
 

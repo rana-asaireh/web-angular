@@ -461,7 +461,7 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 					interviewSlot: this.interviewSlot,
 					jobItem: this.jobItem,
 					reason: this.reasonForm.value.reason,
-					rescheduleInterviewData,
+					rescheduleInterviewData: rescheduleInterviewData || {},
 				});
 			})
 			.catch(() => {
