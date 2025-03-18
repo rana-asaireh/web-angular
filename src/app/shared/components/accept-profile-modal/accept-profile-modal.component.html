@@ -16,7 +16,7 @@
 								size="btn-sm"
 								icon="ri-delete-bin-fill"
 								(clicked)="removeFormGroup(index)"
-								*ngIf="suggestedDates.length !== 1"
+								*ngIf="suggestedDates.length !== 1 || isCandidateSuggestedInterviewDatesEnabled"
 							></hyr-button>
 						</div>
 						<div class="mt-2 w-100">

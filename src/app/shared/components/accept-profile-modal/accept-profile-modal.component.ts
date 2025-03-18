@@ -55,6 +55,7 @@ export class AcceptProfileModalComponent implements OnInit {
 		},
 	};
 	language = '';
+	isCandidateSuggestedInterviewDatesEnabled = false;
 
 	constructor(
 		public modal: NgbActiveModal,
@@ -82,6 +83,7 @@ export class AcceptProfileModalComponent implements OnInit {
 		if (this.websiteSettings.suggest_interview_date) {
 			this.initializeTimeZone();
 		}
+		this.isCandidateSuggestedInterviewDatesEnabled = this.websiteSettings.enable_candidate_suggested_interview_dates;
 	}
 	initializeTimeZone(): void {
 		this.loadTimeZones().subscribe(data => {
@@ -91,6 +93,7 @@ export class AcceptProfileModalComponent implements OnInit {
 	}
 
 	initialTimezoneDropDown(): void {
+		const shouldAddDefaultDate = !this.isCandidateSuggestedInterviewDatesEnabled && !this.suggestedDates?.length;
 		this.timeZone = {
 			key: 'timezone',
 			label: 'talent_acquisition.time_zone',
@@ -107,7 +110,7 @@ export class AcceptProfileModalComponent implements OnInit {
 				exists: true,
 			},
 		};
-		if (!this.suggestedDates?.length) {
+		if (shouldAddDefaultDate) {
 			this.addNewDate();
 		}
 	}

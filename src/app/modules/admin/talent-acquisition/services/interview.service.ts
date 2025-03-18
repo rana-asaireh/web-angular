@@ -1,5 +1,5 @@
 import { EventEmitter, Injectable } from '@angular/core';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent, MODAL_TYPES } from '@shared/components/modal/modal.component';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -9,7 +9,7 @@ import { EVALUATION_APPROVAL_STATUS } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { AuthService } from 'src/app/modules/auth/auth.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
-import { InterviewGETModel, RescheduleInterviewBody } from '@shared/models/interview.model';
+import { InterviewGETModel, RescheduleInterviewBody, Slot, SuggestedDate } from '@shared/models/interview.model';
 import { InterviewListHistoryModalComponent } from '../application-page/application-sub-stages/application-hiring-process/interview-action-form/interview-list-history-modal/interview-list-history-modal.component';
 import { Applicant } from '@shared/models/applicant';
 import { HttpClient } from '@angular/common/http';
@@ -30,6 +30,8 @@ import { InterviewDateTimePopUpComponent } from '@shared/components/interviews/i
 import { EvaluationFormGetModel } from '@shared/models/evaluation-forms.model';
 import { EvaluationFormLayoutPreviewComponent } from '@modules/admin/evaluation-form/evaluation-form-layout-list/evaluation-form-layout-editor/evaluation-form-layout-preview/evaluation-form-layout-preview.component';
 import { Evaluation } from '@shared/models/evaluation.model';
+import { ReasonForRejectionComponent } from '@modules/admin/man-power-plan/job-posts-list/reason-for-rejection/reason-for-rejection.component';
+import { AcceptProfileModalComponent } from '@shared/components/accept-profile-modal/accept-profile-modal.component';
 
 @Injectable({
 	providedIn: 'root',
@@ -481,5 +483,57 @@ export class InterviewService {
 			})
 			.catch(() => {})
 			.finally();
+	}
+
+	openRejectionModal({ reasonForm }: { reasonForm: FormGroup }): NgbModalRef {
+		const modalReference = this.modalService.open(ReasonForRejectionComponent, {
+			ariaLabelledBy: 'modal-basic-title',
+			centered: true,
+		});
+		modalReference.componentInstance.form = reasonForm;
+		return modalReference;
+	}
+
+	openAcceptProfileModal(): NgbModalRef {
+		const modalReference = this.modalService.open(AcceptProfileModalComponent);
+		modalReference.componentInstance.fromCandidateSite = true;
+		modalReference.componentInstance.isApproveReasonRequired = true;
+		return modalReference;
+	}
+
+	rejectInterview({
+		easyApproval,
+		interviewSlot,
+		jobItem,
+		reason,
+		rescheduleInterviewData,
+	}: {
+		easyApproval: boolean;
+		interviewSlot: InterviewGETModel;
+		jobItem: Applicant;
+		reason: string;
+		rescheduleInterviewData: SuggestedDate;
+	}): void {
+		const body = {
+			interview_slot: easyApproval
+				? interviewSlot._id
+				: (jobItem.interview_slot as Slot)?._id
+				? (jobItem.interview_slot as Slot)?._id
+				: (jobItem.interview_slot as string),
+			job_application: jobItem._id,
+			jobseeker: jobItem.jobseeker,
+			reason: reason || rescheduleInterviewData.reason,
+			interview_suggested_dates: {
+				dates: rescheduleInterviewData.dates,
+				timezone: rescheduleInterviewData.timezone,
+			},
+		};
+
+		this.talentAcquisitionService.rejectBulkInterview(body, {}).subscribe(() => {
+			this.toastService.show(this.translateService.instant('job_seeker.interview_rejected_successfully'), {
+				classname: 'bg-success text-light',
+			});
+			// window.location.reload();
+		});
 	}
 }
