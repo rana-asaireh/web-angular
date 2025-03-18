@@ -296,7 +296,6 @@ export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 		const query = `signature=true&approverId=${this.approver._id}`;
 		if (offerActionData.action) {
 			this.isActionButtonDisabled = true;
-			console.log('YES');
 			this.offerRequisitionService
 				.openAcceptOfferModal({
 					offerId: offerActionData.offerId,
