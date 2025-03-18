@@ -32,6 +32,8 @@ export class EditorService {
 			toolbar: this.getToolbar({ excludedButtons: editorConfig?.excludedButtons }),
 			menubar: false,
 			branding: false,
+			relative_urls: false,
+			document_base_url: window.location.origin,
 			valid_children: '+body[style]',
 			...(this.language === LANGUAGE.AR && { language: 'ar' }),
 			elementpath: false,
