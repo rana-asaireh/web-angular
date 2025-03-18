@@ -70,7 +70,6 @@ import { InterviewService } from 'src/app/modules/admin/talent-acquisition/servi
 import { ExtraFieldsService } from '@v2/extra-fields-v2/services/extra-fields.service';
 import { ExtraFieldValue } from '@shared/models/extra-field.model';
 import { EXTRA_FIELD_GROUP } from '@shared/constants/extra-fields';
-import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 
 @Component({
 	selector: 'hyr-bulk-interview',
@@ -97,7 +96,6 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 	@Output() refreshApplicant: EventEmitter<void> = new EventEmitter();
 	@Output() rescheduleInterviewRequested = new EventEmitter();
 	@Output() viewInterviewersCalendarClicked = new EventEmitter();
-	isSubmitButtonEnabled = true;
 	RESCHEDULE_INTERVIEW_STATUS = RESCHEDULE_INTERVIEW_STATUS;
 	interviewersForActiveInterview: Interviewer[] = [];
 	modal: NgbActiveModal;
@@ -1077,60 +1075,6 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 		this.loadLocations(event.data.term).subscribe(data => {
 			this.locationDropdown.options = populateDropDownItems(data.docs);
 		});
-	}
-
-	submit(): void {
-		this.interviewForm.markAllAsTouched();
-		this.interviewFormSubmitted = true;
-		scrollToFirstInvalidControl();
-		const startTime = this.interviewForm.value?.time?.hour * 60 + this.interviewForm.value?.time?.minute;
-		const endTime = this.interviewForm.value?.toTime?.hour * 60 + this.interviewForm.value?.toTime?.minute;
-		if (endTime <= startTime) {
-			this.toastService.show(this.translateService.instant('talent_acquisition.ends_must_greator_start'), {
-				classname: 'bg-danger text-light',
-			});
-			return;
-		}
-		if (this.interviewForm.valid) {
-			this.inviteCandidate();
-		}
-	}
-
-	inviteCandidate(): void {
-		const formValue = this.interviewForm.value;
-		this.interviewService
-			.checkInterviewersAvailability({
-				formValue,
-				selectedDates: this.selectedDates,
-			})
-			.subscribe({
-				next: () => {
-					this.interviewService.getInterviewAccessTokenDependingOnMeetingType({ formValue }).subscribe({
-						next: () => {
-							this.isSubmitButtonEnabled = false;
-							this.submitInviteInterview();
-						},
-					});
-				},
-			});
-	}
-
-	submitInviteInterview(): void {
-		this.talentAcquisitionService
-			.inviteCandidate({
-				job_application: this.application._id,
-				interviewAdditionalInputs: this.interviewAdditionalInputs,
-				selectedDates: this.selectedDates,
-				formValue: this.interviewForm.value,
-			})
-			.subscribe({
-				next: () => {
-					this.toastService.showToastMessage({ message: 'talent_acquisition.invitation_to_interview_sent' });
-					this.isSubmitButtonEnabled = true;
-					this.modal.close();
-				},
-				error: () => (this.isSubmitButtonEnabled = true),
-			});
 	}
 
 	canShowGeneratedHint() {
