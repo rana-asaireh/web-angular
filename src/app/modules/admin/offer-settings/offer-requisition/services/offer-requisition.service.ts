@@ -6,6 +6,7 @@ import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { ApplicationDetailService } from '@modules/admin/talent-acquisition/application-page/application-detail.service';
 import { AcceptOfferModalComponent } from '@shared/components/accept-offer-modal/accept-offer-modal.component';
 import { TranslateService } from '@ngx-translate/core';
+import { SelectedDates } from '@shared/models/dynamic-input.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -32,22 +33,26 @@ export class OfferRequisitionService {
 		isApproveReasonRequired,
 		stageName,
 		actionToken,
+		allowedJoiningDays,
+		selectedJoiningDates,
 	}: {
 		offerId: string;
 		queryParams: string;
 		isApproveReasonRequired: boolean;
 		stageName: string;
 		actionToken?: string;
+		allowedJoiningDays?: number[];
+		selectedJoiningDates?: SelectedDates[];
 	}): Observable<NgbModalRef> {
 		return new Observable(observer => {
 			this.applicationDetailService.requiredApproveOfferFields({ offerId, query: queryParams }).subscribe(
-				data => {
-					const modal: NgbModalRef = this.modalService.open(AcceptOfferModalComponent, { centered: true });
+				({ signature, initial_signature, joining_date }) => {
+					const modal: NgbModalRef = this.modalService.open(AcceptOfferModalComponent);
 					const componentInstance = modal.componentInstance;
 
-					componentInstance.isSignatureRequired = data.signature;
-					componentInstance.isInitialSignatureRequired = data.initial_signature;
-					componentInstance.isJoiningDateRequired = data.joining_date;
+					componentInstance.isSignatureRequired = signature;
+					componentInstance.isInitialSignatureRequired = initial_signature;
+					componentInstance.isJoiningDateRequired = joining_date;
 					componentInstance.isApproveReasonRequired = isApproveReasonRequired;
 					componentInstance.publicActionId = actionToken;
 					componentInstance.stageName = stageName;
@@ -55,13 +60,12 @@ export class OfferRequisitionService {
 						'job_seeker.accept',
 					);
 
-					if (data.joining_date) {
-						const { selected_joining_dates = [], allowed_joining_days = [] } = data;
-						const isFullCalendar = !!selected_joining_dates.length;
-						componentInstance.isFullCalender = isFullCalendar;
-						componentInstance.allowedJoiningDates = isFullCalendar
-							? selected_joining_dates
-							: allowed_joining_days;
+					if (joining_date) {
+						if (!!selectedJoiningDates?.length) {
+							componentInstance.selectedJoiningDates = selectedJoiningDates;
+						} else {
+							componentInstance.allowedJoiningDates = allowedJoiningDays;
+						}
 					}
 
 					observer.next(modal);

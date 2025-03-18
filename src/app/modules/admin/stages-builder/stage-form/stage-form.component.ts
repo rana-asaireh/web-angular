@@ -193,7 +193,7 @@ export class StageFormComponent implements OnInit {
 
 	isManageNotificationsButtonEnabled = false;
 
-	joiningDates!: DynamicInput;
+	joiningDates?: DynamicInput;
 	offerLettersInputKeyRef = Math.random();
 	selectedAction: StageAction | null = null;
 	ACTIONS = STAGE_ACTIONS;
@@ -258,24 +258,14 @@ export class StageFormComponent implements OnInit {
 		selectedJoiningDates: SelectedDates[];
 		allowedJoiningDays: number[];
 	}): void {
-		let selectedDates = {};
-
-		if (this.isMultiPeriodJoiningDateCalendar) {
-			const dates = selectedJoiningDates.length
-				? selectedJoiningDates
-				: mapDaysToCurrentMonthDates({ days: allowedJoiningDays });
-
-			selectedDates = this.getSelectedJoiningDates({
-				selectedDates: (dates as unknown) as SelectedDate[],
-			});
-		} else if (!allowedJoiningDays.length) {
-			allowedJoiningDays = (selectedJoiningDates.map(({ day }) => day) as unknown) as number[];
-		}
-
+		const { answer, selectedDates } = this.getJoiningDates({
+			selectedJoiningDates,
+			allowedJoiningDays,
+		});
 		this.joiningDates = {
 			key: 'allowed_joining_days',
 			label: '',
-			answer: (allowedJoiningDays as unknown) as string[],
+			answer,
 			type: INPUT_BUILDER_TYPES.DATE,
 			config: {
 				hideTopLabel: true,
@@ -284,6 +274,31 @@ export class StageFormComponent implements OnInit {
 				days: !this.isMultiPeriodJoiningDateCalendar,
 				selectedDates,
 			},
+		};
+	}
+
+	getJoiningDates({
+		selectedJoiningDates,
+		allowedJoiningDays,
+	}: {
+		selectedJoiningDates: SelectedDates[];
+		allowedJoiningDays: number[];
+	}): { answer: string[]; selectedDates: Record<string, SelectedDate> } {
+		let selectedDates: Record<string, SelectedDate> = {};
+
+		if (this.isMultiPeriodJoiningDateCalendar) {
+			const dates = selectedJoiningDates.length
+				? selectedJoiningDates
+				: mapDaysToCurrentMonthDates({ days: allowedJoiningDays });
+
+			selectedDates = this.getSelectedJoiningDates({ selectedDates: dates as SelectedDate[] });
+		} else if (!allowedJoiningDays.length) {
+			allowedJoiningDays = selectedJoiningDates.map(({ day }) => (day as unknown) as number);
+		}
+
+		return {
+			answer: (allowedJoiningDays as unknown) as string[],
+			selectedDates,
 		};
 	}
 
@@ -298,6 +313,10 @@ export class StageFormComponent implements OnInit {
 	}
 
 	dateChanged({ date }: { date: NgbDate }) {
+		if (!this.joiningDates) {
+			return;
+		}
+
 		const dateString = getDateString(date);
 		const selectedDates = this.joiningDates.config?.selectedDates || {};
 		if (selectedDates[dateString]) {

@@ -134,7 +134,6 @@ export class MyJobOfferStageComponent implements OnInit {
 	}
 
 	closeModal(): void {
-		console.log('iff', this.offerRequisitionService);
 		this.modalService.dismissAll();
 	}
 
@@ -154,12 +153,15 @@ export class MyJobOfferStageComponent implements OnInit {
 	}
 
 	openAcceptOfferModal(offerId: string): void {
+		const { allowed_joining_days = [], selected_joining_dates = [] } = this.currentStage || {};
 		this.offerRequisitionService
 			.openAcceptOfferModal({
 				offerId,
 				queryParams: 'signature=true&joining_date=true',
 				isApproveReasonRequired: this.websiteSettings?.acceptance_reason_required,
 				stageName: this.stageName,
+				allowedJoiningDays: allowed_joining_days,
+				selectedJoiningDates: selected_joining_dates,
 			})
 			.subscribe(modal => {
 				modal.result.then(
