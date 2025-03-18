@@ -18,7 +18,7 @@ import { StageActionCategoryFormComponent } from './stage-action-category-form/s
 import { StageChecklistItemFormComponent } from './stage-checklist-item-form/stage-checklist-item-form.component';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { DynamicInput, SearchEvent, SelectedDate } from '@shared/models/dynamic-input.model';
+import { DynamicInput, SearchEvent, SelectedDate, SelectedDates } from '@shared/models/dynamic-input.model';
 import { Location } from '@angular/common';
 import { DYNAMIC_DOCUMENT, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { STAGE_ACTIONS } from '@shared/constants/stages';
@@ -195,7 +195,6 @@ export class StageFormComponent implements OnInit {
 
 	joiningDates!: DynamicInput;
 	offerLettersInputKeyRef = Math.random();
-	keyRef = 0;
 	selectedAction: StageAction | null = null;
 	ACTIONS = STAGE_ACTIONS;
 	categories: any[] = [];
@@ -234,7 +233,6 @@ export class StageFormComponent implements OnInit {
 	ngOnInit(): void {
 		this.buildForm();
 		this.loadWebsiteSettings();
-		this.initializeJoiningDates();
 		this.route.paramMap.subscribe(params => {
 			this.id = params.get('id') || '';
 			this.templateId = params.get('templateId') || '';
@@ -253,33 +251,50 @@ export class StageFormComponent implements OnInit {
 		this.isMultiPeriodJoiningDateCalendar = this.websiteSettings?.enable_multi_period_joining_date_calendar;
 	}
 
-	initializeJoiningDates(): void {
-		const { isMultiPeriodJoiningDateCalendar } = this;
+	initializeJoiningDates({
+		selectedJoiningDates,
+		allowedJoiningDays,
+	}: {
+		selectedJoiningDates: SelectedDates[];
+		allowedJoiningDays: number[];
+	}): void {
+		let selectedDates = {};
+
+		if (this.isMultiPeriodJoiningDateCalendar) {
+			const dates = selectedJoiningDates.length
+				? selectedJoiningDates
+				: mapDaysToCurrentMonthDates({ days: allowedJoiningDays });
+
+			selectedDates = this.getSelectedJoiningDates({
+				selectedDates: (dates as unknown) as SelectedDate[],
+			});
+		} else if (!allowedJoiningDays.length) {
+			allowedJoiningDays = (selectedJoiningDates.map(({ day }) => day) as unknown) as number[];
+		}
+
 		this.joiningDates = {
 			key: 'allowed_joining_days',
 			label: '',
+			answer: (allowedJoiningDays as unknown) as string[],
 			type: INPUT_BUILDER_TYPES.DATE,
 			config: {
 				hideTopLabel: true,
 				multiple: true,
 				customDatePicker: true,
-				...(isMultiPeriodJoiningDateCalendar ? {} : { days: true }),
+				days: !this.isMultiPeriodJoiningDateCalendar,
+				selectedDates,
 			},
 		};
 	}
 
-	fillJoiningDatesWithSelectedDates({ selectedDates }: { selectedDates: SelectedDate[] }): void {
-		const { selectedDates: joiningSelectedDates = {} } = this.joiningDates.config || {};
+	getSelectedJoiningDates({ selectedDates }: { selectedDates: SelectedDate[] }): Record<string, SelectedDate> {
+		const joiningSelectedDates: Record<string, SelectedDate> = {};
 		selectedDates.forEach(date => {
 			const dateString = getDateString(date);
 			joiningSelectedDates[dateString] = date;
 		});
 
-		if (this.joiningDates.config) {
-			this.joiningDates.config.selectedDates = joiningSelectedDates;
-		}
-
-		this.keyRef = Math.random();
+		return joiningSelectedDates;
 	}
 
 	dateChanged({ date }: { date: NgbDate }) {
@@ -366,7 +381,7 @@ export class StageFormComponent implements OnInit {
 
 		const {
 			allowed_joining_days = [],
-			selected_joining_dates,
+			selected_joining_dates = [],
 			offer_letters,
 			salary_scale_approvers,
 			skip_candidate_action,
@@ -374,16 +389,12 @@ export class StageFormComponent implements OnInit {
 			salary_to_be_offered,
 		} = stageDetails;
 
-		if (this.isMultiPeriodJoiningDateCalendar) {
-			const dates = selected_joining_dates?.length
-				? selected_joining_dates
-				: mapDaysToCurrentMonthDates({ days: allowed_joining_days });
-
-			this.fillJoiningDatesWithSelectedDates({ selectedDates: (dates as unknown) as SelectedDate[] });
-		}
+		this.initializeJoiningDates({
+			allowedJoiningDays: allowed_joining_days,
+			selectedJoiningDates: selected_joining_dates,
+		});
 
 		this.form?.patchValue({
-			allowed_joining_days,
 			offer_letters: offer_letters?.map((offerLetter: OfferLetter) => offerLetter._id),
 			salary_scale_approvers,
 			skip_candidate_action,
