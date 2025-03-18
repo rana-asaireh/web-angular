@@ -93,7 +93,6 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 	@Input() fullWidth = false;
 	@Input() editableMode = true;
 	@Input() isLoading = false;
-	@Input() isModal = false;
 	@Input() interviewAdditionalInputs: DynamicInput[] = [];
 	@Output() refreshApplicant: EventEmitter<void> = new EventEmitter();
 	@Output() rescheduleInterviewRequested = new EventEmitter();
@@ -239,18 +238,10 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 	ngOnInit(): void {
 		this.minDate = { year: this.today.getFullYear(), month: this.today.getMonth() + 1, day: this.today.getDate() };
 		this.loadWebsiteSettings();
-		this.initializeModalSchema();
 		this.showInterviewSetup();
 		this.canRecruiterAcceptInterview = this.checkIfRecruiterCanAcceptInterview();
 	}
 
-	initializeModalSchema(): void {
-		this.modalSchema = {
-			title: this.bulkInterview ? 'talent_acquisition.bulk_interview' : 'talent_acquisition.schedule_interview',
-			submitLabel: 'others.submit',
-			closeLabel: 'others.cancel',
-		};
-	}
 	checkIfRecruiterCanAcceptInterview(): boolean {
 		// this option is available to the super admin or recruiter if and only if the technical settings (can_recruiter_accept_interview) is enabled
 		return (

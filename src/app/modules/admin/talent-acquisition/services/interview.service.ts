@@ -38,8 +38,8 @@ import { hoursMinutesSeconds, yearMonthDay } from '@shared/utilities/dates';
 import { UsersService } from '@modules/admin/users/services/users.service';
 import { CALENDAR_AVAILABILITY } from '@shared/constants/users';
 import { InterviewerAvailabilityModalComponent } from '../application-page/application-sub-stages/application-hiring-process/interview-action-form/interviewer-availability-modal/interviewer-availability-modal.component';
-import { BulkInterviewComponent } from '@modules/admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/interview-action-form/bulk-interview/bulk-interview.component';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
+import { InterviewFormModalComponent } from '@modules/admin/talent-acquisition/interview-form-modal/interview-form-modal.component';
 
 @Injectable({
 	providedIn: 'root',
@@ -625,16 +625,10 @@ export class InterviewService {
 						data: interviews,
 						page: 1,
 					}).responseData?.docs;
-					const modalReference = this.modalService.open(BulkInterviewComponent, { size: 'xl' });
-					modalReference.componentInstance.applicationId = applicantData._id;
+					const modalReference = this.modalService.open(InterviewFormModalComponent, { size: 'xl' });
 					modalReference.componentInstance.application = applicantData;
 					modalReference.componentInstance.interviewAdditionalInputs = interviewAdditionalInputs;
 					modalReference.componentInstance.interviewsHistory = interviewsHistory;
-					modalReference.componentInstance.editMode = true;
-					modalReference.componentInstance.editableMode = true;
-					modalReference.componentInstance.fullWidth = true;
-					modalReference.componentInstance.jobPost = applicantData.job_post;
-					modalReference.componentInstance.isModal = true;
 					modalReference.componentInstance.viewInterviewersCalendarClicked.subscribe(
 						(interviewers: string[]) => {
 							this.openCalenderModal({ interviewers });

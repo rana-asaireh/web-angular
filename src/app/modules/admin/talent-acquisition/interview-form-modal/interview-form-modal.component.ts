@@ -1,0 +1,102 @@
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+import { Applicant } from '@shared/models/applicant';
+import { DynamicInput, SelectedDates } from '@shared/models/dynamic-input.model';
+import { InterviewGETModel } from '@shared/models/interview.model';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
+import { InterviewService } from '../services/interview.service';
+import { FormGroup } from '@angular/forms';
+import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
+import { TalentAcquisitionService } from '../services/talent-acquisition.service';
+import { ToastService } from '@shared/services/toast/toast.service';
+
+@Component({
+	selector: 'hyr-interview-form-modal',
+	templateUrl: './interview-form-modal.component.html',
+	styleUrls: ['./interview-form-modal.component.scss'],
+})
+export class InterviewFormModalComponent implements OnInit {
+	@Input() application!: Applicant;
+	@Input() activeInterview!: InterviewGETModel;
+	@Input() interviewsHistory!: InterviewGETModel[];
+	@Input() interviewAdditionalInputs!: DynamicInput[];
+	@Output() viewInterviewersCalendarClicked = new EventEmitter();
+	interviewForm = new FormGroup({});
+	modalSchema!: ModalWrapper;
+	interviewFormSubmitted = false;
+	isSubmitButtonEnabled = true;
+	selectedDates: SelectedDates = {};
+
+	constructor(
+		public activeModal: NgbActiveModal,
+		public interviewService: InterviewService,
+		public talentAcquisitionService: TalentAcquisitionService,
+		private toastService: ToastService,
+	) {}
+
+	ngOnInit(): void {
+		this.initializeModalSchema();
+	}
+
+	initializeModalSchema(): void {
+		this.modalSchema = {
+			title: 'talent_acquisition.schedule_interview',
+			submitLabel: 'others.submit',
+			closeLabel: 'others.cancel',
+		};
+	}
+
+	acceptRejectRescheduleInterviewRequested(result: { accept: boolean; reason?: string }): void {
+		this.interviewService.acceptRejectRescheduleInterview(this.activeInterview?._id as string, result).subscribe(
+			() => {
+				this.activeModal.close();
+			},
+			() => {},
+		);
+	}
+
+	submit(): void {
+		this.interviewForm.markAllAsTouched();
+		this.interviewFormSubmitted = true;
+		scrollToFirstInvalidControl();
+		if (this.interviewForm.valid) {
+			this.inviteCandidate();
+		}
+	}
+
+	inviteCandidate(): void {
+		const formValue = this.interviewForm.value;
+		this.interviewService
+			.checkInterviewersAvailability({
+				formValue,
+				selectedDates: this.selectedDates,
+			})
+			.subscribe({
+				next: () => {
+					this.interviewService.getInterviewAccessTokenDependingOnMeetingType({ formValue }).subscribe({
+						next: () => {
+							this.isSubmitButtonEnabled = false;
+							this.submitInviteInterview();
+						},
+					});
+				},
+			});
+	}
+
+	submitInviteInterview(): void {
+		this.talentAcquisitionService
+			.inviteCandidate({
+				job_application: this.application._id,
+				interviewAdditionalInputs: this.interviewAdditionalInputs,
+				selectedDates: this.selectedDates,
+				formValue: this.interviewForm.value,
+			})
+			.subscribe({
+				next: () => {
+					this.toastService.showToastMessage({ message: 'talent_acquisition.invitation_to_interview_sent' });
+					this.activeModal.close();
+				},
+				error: () => (this.isSubmitButtonEnabled = true),
+			});
+	}
+}
