@@ -17,11 +17,4 @@
 		class="vh-100"
 		[ngClass]="[!documentLoaded ? 'd-none' : '']"
 	></ngx-doc-viewer>
-	<iframe
-		*ngIf="type === 'PDF' && sanitizedFileUrl !== ''"
-		[ngClass]="[!documentLoaded ? 'd-none' : '']"
-		(load)="onDocumentLoaded()"
-		[src]="sanitizedFileUrl"
-		class="w-100 h-100"
-	></iframe>
 </div>
