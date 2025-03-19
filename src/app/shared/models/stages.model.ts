@@ -140,6 +140,14 @@ export interface CheckListItem {
 	cc_stakeholders: boolean;
 	cc_stakeholders_roles: string[];
 	cc_stakeholders_emails: string[];
+	request_on_demand?: boolean;
+	on_demand?: {
+		shared?: Boolean;
+		shared_at?: Date;
+		shared_by?: string;
+		original_incharge?: string[];
+		original_incharge_officers?: string[];
+	};
 }
 
 export interface InchargeLevels {

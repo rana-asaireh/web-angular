@@ -579,6 +579,7 @@ export const apiPaths = {
 			getChecklistItems: `${environment.apiPath}/job-applications/{application_id}/checklist/{stage_id}`,
 			rejectedItemEmail: `${environment.apiPath}/job-applications/rejected-item-email`,
 			checklistItemApproval: `${environment.apiPath}/job-applications/{id}/accept-reject`,
+			shareChecklistItem: `${environment.apiPath}/job-applications/{id}/share-checklist-item`,
 			suggestedCandidates: `${environment.apiPath}/job-post/{id}/suggested-candidates`,
 			updateOfferApprovers: environment.apiPath + '/job-applications/{id}/update-approvers',
 			rankUsed: `${environment.apiPath}/job-applications/{id}/rank/{rank}`,

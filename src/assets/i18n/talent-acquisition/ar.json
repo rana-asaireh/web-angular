@@ -837,6 +837,10 @@
         "suggested_dates_request_message":"تم ارسال طلب للمحاور لاضافة تواريخ مقترحة بنجاح",
         "refill_reason":"سبب إعادة التعبئة",
         "additional_information": "معلومات إضافية",
-        "offer_expiration_date": "تاريخ انتهاء صلاحية العرض"
+        "offer_expiration_date": "تاريخ انتهاء صلاحية العرض",
+        "checklist_item_shared_successfully": "تمت المشاركة مع المسؤول بنجاح!",
+        "share_with_in_charge": "مشاركة مع المسؤول",
+        "share_item_with_in_charge": "مشاركة العنصر مع المستخدمين المسؤولين",
+        "select_in_charge_users": "حدد المسؤولين المستخدمين"
         }
 }

@@ -430,6 +430,15 @@ export class StageChecklistItemFormComponent implements OnInit {
 			isDisabled: true,
 		},
 	});
+	requestOnDemandInput: DynamicInput = {
+		key: 'request_on_demand',
+		label: 'settings.stages_builder.request_on_demand',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+		},
+	};
+
 	inChargeRequiredError = false;
 	canApproveError = false;
 	selectedProjectLocations: any[] = [];
@@ -616,7 +625,9 @@ export class StageChecklistItemFormComponent implements OnInit {
 		is_exportable,
 		is_sensitive_data,
 		is_multi_levels_incharge,
+		request_on_demand,
 	}: CheckListItem): void {
+		console.log('request_on_demand', request_on_demand);
 		const inchargeOfficers: string[] =
 			this?.itemObject?.incharge_officers
 				?.map((officer: User) => officer?._id || officer.toString())
@@ -741,6 +752,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 		this.form?.patchValue({
 			is_exportable,
 			is_sensitive_data,
+			request_on_demand,
 		});
 		this.dynamicDocEmailsInput = {
 			...this.dynamicDocEmailsInput,
@@ -1344,6 +1356,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 				is_sensitive_data: !!formValue.is_sensitive_data,
 				[this.dynamicDocEmailsInput.key]: formValue[this.dynamicDocEmailsInput.key] || [],
 				order: this.itemObject?.order,
+				request_on_demand: !!formValue.request_on_demand,
 				...(this.hasApprovers && this.stagesBuilderService.splitStakeholdersEmailsAndRoles(formValue)),
 			});
 		}
