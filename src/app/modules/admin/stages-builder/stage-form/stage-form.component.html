@@ -140,7 +140,12 @@
 						</ng-container>
 					</div>
 					<div class="col-12 mt-3" *ngIf="form.value.joining_date_required && isOfferCycleStageAction">
-						<hyr-dynamic-input-painter [inputData]="joiningDates" [formGroup]="form">
+						<hyr-dynamic-input-painter
+							*ngIf="joiningDates"
+							[inputData]="joiningDates"
+							[formGroup]="form"
+							(dateChanged)="dateChanged({ date: $event.event.date })"
+						>
 						</hyr-dynamic-input-painter>
 					</div>
 				</div>

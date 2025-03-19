@@ -179,6 +179,7 @@ export interface WebsiteSettings {
 	weighted_form_enabled: boolean;
 	google_meet_settings: ActiveService;
 	enable_salary_scale_on_shortlist_candidate: boolean;
+	enable_multi_period_joining_date_calendar: boolean;
 }
 
 export type WebsiteSettingsTranslationsFields = {

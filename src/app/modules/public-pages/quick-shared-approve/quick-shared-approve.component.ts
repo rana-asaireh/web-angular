@@ -4,7 +4,6 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TalentAcquisitionService } from '../../admin/talent-acquisition/services/talent-acquisition.service';
 import { ReasonInputModalComponent } from '@shared/components/reason-input-modal/reason-input-modal.component';
-import { AcceptOfferModalComponent } from '@shared/components/accept-offer-modal/accept-offer-modal.component';
 import { ApplicationDetailService } from '../../admin/talent-acquisition/application-page/application-detail.service';
 import { TranslateService } from '@ngx-translate/core';
 import { ActionStatus, PublicAction } from '@shared/models/public-action-modal';
@@ -23,6 +22,7 @@ import { Stage } from '@shared/models/stages.model';
 import { capitalizeSentences } from '@shared/utilities/string';
 import { REDIRECT_AFTER_LONG_TIME, OFFER_INVITATION_STATUS, SHARED_ITEM_STATUS } from '@shared/constants/general';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { OfferRequisitionService } from '@modules/admin/offer-settings/offer-requisition/services/offer-requisition.service';
 @Component({
 	selector: 'hyr-quick-shared-approve',
 	templateUrl: './quick-shared-approve.component.html',
@@ -86,6 +86,7 @@ export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 		private translateService: TranslateService,
 		private websiteSettingsService: WebsiteSettingsService,
 		private router: Router,
+		private offerRequisitionService: OfferRequisitionService,
 		private currentUserService: CurrentUserService,
 	) {}
 
@@ -294,33 +295,26 @@ export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 		const query = `signature=true&approverId=${this.approver._id}`;
 		if (offerActionData.action) {
 			this.isActionButtonDisabled = true;
-			this.applicationDetailService
-				.requiredApproveOfferFields({ offerId: offerActionData.offerId, query })
-				.subscribe(
-					data => {
-						const modal = this.modalService.open(AcceptOfferModalComponent, { centered: true });
-						modal.componentInstance.isSignatureRequired = data.signature;
-						modal.componentInstance.isInitialSignatureRequired = data.initial_signature;
-						modal.componentInstance.isApproveReasonRequired = this.isApproveReasonRequired;
-						modal.componentInstance.publicActionId = this.actionToken;
-						modal.componentInstance.stageName = this.currentStageName;
-
-						modal.result.then(
-							result => {
-								this.isActionButtonDisabled = true;
-								if (result) {
-									this.acceptOffer(offerActionData.offerId, result);
-								}
-							},
-							() => {
-								this.isActionButtonDisabled = false;
-							},
-						);
-					},
-					() => {
-						this.isActionButtonDisabled = false;
-					},
-				);
+			this.offerRequisitionService
+				.openAcceptOfferModal({
+					offerId: offerActionData.offerId,
+					queryParams: query,
+					isApproveReasonRequired: this.isApproveReasonRequired,
+					stageName: this.currentStageName,
+				})
+				.subscribe(modal => {
+					modal.result.then(
+						result => {
+							this.isActionButtonDisabled = true;
+							if (result) {
+								this.acceptOffer(offerActionData.offerId, result);
+							}
+						},
+						() => {
+							this.isActionButtonDisabled = false;
+						},
+					);
+				});
 		} else {
 			const modalReference = this.modalService.open(ReasonInputModalComponent, { centered: true });
 			modalReference.componentInstance.config = this.modalConfigInput;
@@ -506,40 +500,30 @@ export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 	}
 	openAcceptOfferModal(offerId: string): void {
 		this.isActionButtonDisabled = true;
-		this.applicationDetailService
-			.requiredApproveOfferFields({
-				offerId,
-				query: `signature=true&joining_date=true&approverId=${this.approver._id}`,
-			})
-			.subscribe(
-				data => {
-					const modal = this.modalService.open(AcceptOfferModalComponent, { centered: true });
-					modal.componentInstance.isSignatureRequired = data.signature;
-					modal.componentInstance.isInitialSignatureRequired = data.initial_signature;
-					modal.componentInstance.isJoiningDateRequired = data.joining_date;
-					modal.componentInstance.isApproveReasonRequired = this.isApproveReasonRequired;
-					modal.componentInstance.publicActionId = this.actionToken;
-					modal.componentInstance.stageName = this.currentStageName;
-					if (data.joining_date) {
-						modal.componentInstance.allowedJoiningDates = this.application?.current_stage?.stage?.allowed_joining_days;
-					}
+		const { selected_joining_dates, allowed_joining_days } = this.application?.current_stage?.stage || {};
 
-					modal.result.then(
-						result => {
-							this.isActionButtonDisabled = true;
-							if (result) {
-								this.acceptOfferForJobSeeker(result);
-							}
-						},
-						() => {
-							this.isActionButtonDisabled = false;
-						},
-					);
-				},
-				() => {
-					this.isActionButtonDisabled = false;
-				},
-			);
+		this.offerRequisitionService
+			.openAcceptOfferModal({
+				offerId,
+				queryParams: `signature=true&joining_date=true&approverId=${this.approver._id}`,
+				isApproveReasonRequired: this.isApproveReasonRequired,
+				stageName: this.currentStageName,
+				selectedJoiningDates: selected_joining_dates,
+				allowedJoiningDays: allowed_joining_days,
+			})
+			.subscribe(modal => {
+				modal.result.then(
+					result => {
+						this.isActionButtonDisabled = true;
+						if (result) {
+							this.acceptOfferForJobSeeker(result);
+						}
+					},
+					() => {
+						this.isActionButtonDisabled = false;
+					},
+				);
+			});
 	}
 	openActionModal(actionType: string, action: boolean): void {
 		this.initActionModal(actionType, action);
