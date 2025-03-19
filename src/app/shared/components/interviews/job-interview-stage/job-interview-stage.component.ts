@@ -61,7 +61,7 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 	@Input() interview!: InterviewGETModel;
 	@Input() easyApproval = false;
 	@Input() canRescheduleInterview = false;
-	@Input() canCandidateSuggestInterviewDate = false;
+	@Input() canCandidateSuggestInterviewDateOnReject = false;
 	@Input() rejectedInterview = false;
 	@Input() acceptedInterview = false;
 	@ContentChild('rejectAcceptInterviewButton') rejectAcceptInterviewButtonRef!: TemplateRef<any>;
@@ -145,14 +145,18 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 
 		const isAccepted = this.interview.details?.response?.accepted ?? false;
 		const canRescheduleInterview = this.canRescheduleInterview && isAccepted;
-		const canSuggestInterview =
-			this.canCandidateSuggestInterviewDate && !!this.interview.details?.response && !isAccepted;
-		const hasNoPendingReschedule =
+		const canSuggestInterviewDate =
+			this.canCandidateSuggestInterviewDateOnReject && !!this.interview.details?.response && !isAccepted;
+		const hasNoPendingInterviewSuggestionReschedule =
 			!this.interview?.reschedule_suggestions ||
 			this.interview?.reschedule_suggestions?.status !== RESCHEDULE_INTERVIEW_STATUS.PENDING;
-		const hasInterviewEvaluation = !this.interview?.evaluation?.length;
+		const hasInterviewEvaluation = this.interview?.evaluation?.length;
 
-		return (canRescheduleInterview || canSuggestInterview) && hasNoPendingReschedule && hasInterviewEvaluation;
+		return (
+			(canRescheduleInterview || canSuggestInterviewDate) &&
+			hasNoPendingInterviewSuggestionReschedule &&
+			!hasInterviewEvaluation
+		);
 	}
 
 	loadWebsiteSettings(): void {
@@ -461,12 +465,10 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 					interviewSlot: this.interviewSlot,
 					jobItem: this.jobItem,
 					reason: this.reasonForm.value.reason,
-					rescheduleInterviewData: rescheduleInterviewData || {},
+					...(this.isCandidateSuggestedInterviewDatesEnabled && { rescheduleInterviewData }),
 				});
 			})
-			.catch(() => {
-				this.interviewModalClosed.emit();
-			});
+			.catch(() => {});
 	}
 
 	translateTimeZone(timeZone: string): string {

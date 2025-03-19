@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
@@ -20,6 +20,7 @@ import { TranslateService } from '@ngx-translate/core';
 })
 export class AcceptProfileModalComponent implements OnInit {
 	formGroup = new FormGroup({ suggestedDates: this.fb.array([]) });
+	@Input() shouldAddDefaultDate = true;
 	isApproveReasonRequired!: boolean;
 	timezones: Timezone[] = [];
 	websiteSettings!: WebsiteSettings;
@@ -55,8 +56,6 @@ export class AcceptProfileModalComponent implements OnInit {
 		},
 	};
 	language = '';
-	isCandidateSuggestedInterviewDatesEnabled = false;
-
 	constructor(
 		public modal: NgbActiveModal,
 		private fb: FormBuilder,
@@ -83,7 +82,6 @@ export class AcceptProfileModalComponent implements OnInit {
 		if (this.websiteSettings.suggest_interview_date) {
 			this.initializeTimeZone();
 		}
-		this.isCandidateSuggestedInterviewDatesEnabled = this.websiteSettings.enable_candidate_suggested_interview_dates;
 	}
 	initializeTimeZone(): void {
 		this.loadTimeZones().subscribe(data => {
@@ -93,9 +91,6 @@ export class AcceptProfileModalComponent implements OnInit {
 	}
 
 	initialTimezoneDropDown(): void {
-		const shouldAddDefaultDate =
-			(!this.isCandidateSuggestedInterviewDatesEnabled || !this.fromCandidateSite) &&
-			!this.suggestedDates?.length;
 		this.timeZone = {
 			key: 'timezone',
 			label: 'talent_acquisition.time_zone',
@@ -112,7 +107,7 @@ export class AcceptProfileModalComponent implements OnInit {
 				exists: true,
 			},
 		};
-		if (shouldAddDefaultDate) {
+		if (this.shouldAddDefaultDate) {
 			this.addNewDate();
 		}
 	}

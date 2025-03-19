@@ -486,6 +486,7 @@ export class InterviewService {
 	}
 
 	openRejectionModal({ reasonForm }: { reasonForm: FormGroup }): NgbModalRef {
+		//TODO: move it to shared compoent and unify it across all other composnents where it is used.
 		const modalReference = this.modalService.open(ReasonForRejectionComponent, {
 			ariaLabelledBy: 'modal-basic-title',
 			centered: true,
@@ -495,9 +496,11 @@ export class InterviewService {
 	}
 
 	openAcceptProfileModal(): NgbModalRef {
+		//TODO: move it to shared compoent and unify it across all other composnents where it is used.
 		const modalReference = this.modalService.open(AcceptProfileModalComponent);
 		modalReference.componentInstance.fromCandidateSite = true;
 		modalReference.componentInstance.isApproveReasonRequired = true;
+		modalReference.componentInstance.shouldAddDefaultDate = false;
 		return modalReference;
 	}
 
@@ -531,8 +534,9 @@ export class InterviewService {
 		};
 
 		this.talentAcquisitionService.rejectBulkInterview(body, {}).subscribe(() => {
-			this.toastService.show(this.translateService.instant('job_seeker.interview_rejected_successfully'), {
-				classname: 'bg-success text-light',
+			this.toastService.showToastMessage({
+				message: this.translateService.instant('job_seeker.interview_rejected_successfully'),
+				isWarning: false,
 			});
 			window.location.reload();
 		});

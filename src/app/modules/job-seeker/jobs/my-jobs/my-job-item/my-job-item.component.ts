@@ -58,7 +58,7 @@ export class MyJobItemComponent implements OnInit, OnChanges {
 	JOB_SEEKER_ACTIONS_KEYS = JOB_SEEKER_ACTIONS_KEYS;
 	acceptingInterview = false;
 	rejectingInterview = false;
-	canCandidateSuggestInterviewDate = false;
+	canCandidateSuggestInterviewDateOnReject = false;
 
 	constructor(
 		private currentUserService: CurrentUserService,
@@ -130,7 +130,7 @@ export class MyJobItemComponent implements OnInit, OnChanges {
 		this.canSeeCurrentProcessStage = job_seeker_can_see_current_process_stage;
 		this.candidateCanUpdateJoiningDate = job_seeker_can_update_joining_date;
 		this.canRescheduleInterview = job_seeker_can_reschedule_interview;
-		this.canCandidateSuggestInterviewDate = enable_candidate_suggested_interview_dates;
+		this.canCandidateSuggestInterviewDateOnReject = enable_candidate_suggested_interview_dates;
 		this.setUpActionList();
 		this.setUpJobDetailsCard();
 	}
