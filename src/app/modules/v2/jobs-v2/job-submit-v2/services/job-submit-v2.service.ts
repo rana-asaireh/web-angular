@@ -58,7 +58,6 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { JobPostListService } from 'src/app/modules/admin/man-power-plan/job-posts-list/job-post-list.service';
 import { NominatedCandidate } from '@shared/models/nominated-candidate.model';
-import { removeAlpha } from '@shared/utilities/url';
 import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
 import { loadJobFormSchema } from '@v2/jobs-v2/job-submit-v2/schemas/job-submit-form-schema';
 import { pascalCase } from '@shared/utilities/string';
@@ -2026,7 +2025,7 @@ export class JobSubmitV2Service {
 						const queryParams = JSON.parse(this.localStorageService.getLocalStorageItem('queryParams'));
 						this.localStorageService.removeLocalStorageItem('path');
 						this.localStorageService.removeLocalStorageItem('queryParams');
-						this.router.navigate([removeAlpha(routeToRedirect)], {
+						this.router.navigate([routeToRedirect], {
 							queryParams: {
 								...queryParams,
 								scrollTop: true,
