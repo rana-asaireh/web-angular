@@ -28,7 +28,7 @@ import { LANGUAGE } from '@shared/constants/website-settings';
 import { UaePassModalComponent } from './uae-pass-modal/uae-pass-modal.component';
 import { LOGIN_USER_TYPES } from '@shared/constants/users';
 import { Subscription } from 'rxjs';
-import { getAlpha } from '@shared/utilities/url';
+
 import { RecaptchaService } from '../recaptcha.service';
 @Component({
 	selector: 'hyr-login',
@@ -521,7 +521,7 @@ export class LoginComponent implements OnInit, OnDestroy {
 			}/idshub/authorize?response_type=code&client_id=${
 				this.uaePassLoginProvider.required_fields?.client_id
 			}&scope=urn:uae:digitalid:profile:general&state=HnlHOJTkTb66Y5H&redirect_uri=${
-				window.location.origin + getAlpha()
+				window.location.origin
 			}/auth/uae-pass&acr_values=urn:safelayer:tws:policies:authentication:level:low&ui_locales=${this.currentUserService.getCurrentLanguage()}`;
 		}
 	}
