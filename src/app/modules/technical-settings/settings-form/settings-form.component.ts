@@ -1361,6 +1361,17 @@ export class SettingsFormComponent implements OnInit {
 		},
 	};
 
+	enableCandidateSuggestedInterviewDates: DynamicInput = {
+		key: 'enable_candidate_suggested_interview_dates',
+		label: 'technical_settings.enable_candidate_suggested_interview_dates',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
+
 	enableMultiPeriodJoiningDateCalendar: DynamicInput = {
 		key: 'enable_multi_period_joining_date_calendar',
 		label: 'technical_settings.enable_multi_period_joining_date_calendar',
@@ -1755,6 +1766,7 @@ export class SettingsFormComponent implements OnInit {
 				weighted_form_enabled,
 				google_meet_settings,
 				enable_multi_period_joining_date_calendar,
+				enable_candidate_suggested_interview_dates,
 			} = websiteSettings;
 			let formValue: any = {};
 			this.isMultiEmployerEnable = {
@@ -2021,6 +2033,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.weighted_form_enabled = weighted_form_enabled;
 			formValue.enable_multi_period_joining_date_calendar = enable_multi_period_joining_date_calendar;
 
+			formValue.enable_candidate_suggested_interview_dates = enable_candidate_suggested_interview_dates;
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
 			this.companyDomain = {
@@ -2362,6 +2375,7 @@ export class SettingsFormComponent implements OnInit {
 				weighted_form_enabled,
 				linkedin_job_posting_enabled,
 				enable_multi_period_joining_date_calendar,
+				enable_candidate_suggested_interview_dates,
 			} = this.formGroup.value;
 
 			const {
@@ -2539,6 +2553,7 @@ export class SettingsFormComponent implements OnInit {
 				edit_job_on_publish: !!edit_job_on_publish,
 				notify_candidate_once_moved: !!notify_candidate_once_moved,
 				hide_comment_section_in_evaluation_form: !!hide_comment_section_in_evaluation_form,
+				enable_candidate_suggested_interview_dates: !!enable_candidate_suggested_interview_dates,
 				enable_line_score_evaluation_form: this.showEnableLineScoreEvaluationForm
 					? !!enable_line_score_evaluation_form
 					: false,
