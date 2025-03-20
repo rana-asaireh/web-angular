@@ -774,7 +774,6 @@ export class StageFormComponent implements OnInit {
 	}
 
 	editCheckListItem(category: ActionCategory, checkListToEdit: CheckListItem, index: number): void {
-		console.log(checkListToEdit);
 		const modalReference = this.modalService.open(StageChecklistItemFormComponent, { size: 'xl', centered: true });
 		modalReference.componentInstance.itemObject = objectDeepCopy(checkListToEdit);
 		modalReference.componentInstance.editMode = true;

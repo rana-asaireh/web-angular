@@ -627,7 +627,6 @@ export class StageChecklistItemFormComponent implements OnInit {
 		is_multi_levels_incharge,
 		request_on_demand,
 	}: CheckListItem): void {
-		console.log('request_on_demand', request_on_demand);
 		const inchargeOfficers: string[] =
 			this?.itemObject?.incharge_officers
 				?.map((officer: User) => officer?._id || officer.toString())
