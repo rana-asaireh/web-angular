@@ -120,31 +120,21 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 	}
 
 	openShareOfferWithCandidateModal(): void {
-		const { approvers, approvers_first, approvers_updated } = this.sharedOffersItem;
+		const { approvers, approvers_first, approvers_updated, _id: selectedOfferId } = this.sharedOffersItem;
 		const modal = this.offerService.openShareWithCandidateModal({
 			isApproversFirst: false,
 			isApproversFirstFromActiveOffer: approvers_first,
-			offerStageName: '',
+			offerStageName: capitalizeSentences(this.getCurrentStageName(this.sharedOffersItem)),
 			approversList: approvers,
 			approvers_updated,
 		});
-		modal.result.then(
-			({
+		modal.result.then(({ isApproversFirst, expiry_date }: { isApproversFirst: boolean; expiry_date: string }) => {
+			this.shareOfferWithCandidate({
 				selectedOfferId,
 				isApproversFirst,
 				expiry_date,
-			}: {
-				selectedOfferId: string;
-				isApproversFirst: boolean;
-				expiry_date: string;
-			}) => {
-				this.shareOfferWithCandidate({
-					selectedOfferId,
-					isApproversFirst,
-					expiry_date,
-				});
-			},
-		);
+			});
+		});
 	}
 
 	checkIfCanShowShareWithCandidate({ sharedOffersItem }: { sharedOffersItem: SharedOffersModel }): void {
