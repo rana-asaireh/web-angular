@@ -1606,7 +1606,11 @@
          "level2_incharge": "Level 2",
          "send_by_email": "Send by Email",
          "dynamic_doc_emails": "Emails",
-         "dynamic_doc_emails_placeholder": "Type email addresses and press 'Enter'"
+         "dynamic_doc_emails_placeholder": "Type email addresses and press 'Enter'",
+         "selecting_joining_date":"Selecting A Joining Date",
+         "select_joining_date":"Select a Joining Date",
+         "view_calender":"View Calendar",
+         "joining_date":"Joining Date"
     },
     "job_questions": {
         "name_v1": "Name",
@@ -1803,7 +1807,9 @@
             "created_successfully": "Registration form category has been created successfully",
             "delete_form_modal_text": "Are you sure you want to delete {{category}}?",
             "restore_form_modal_text": "Are you sure you want to restore {{category}}?"
-        }
+        },
+          "view_calender":"View Calendar",
+         "joining_date":"Joining Date"
     },
     "dictionary": {
         "Multi employer":"Multi Employer",

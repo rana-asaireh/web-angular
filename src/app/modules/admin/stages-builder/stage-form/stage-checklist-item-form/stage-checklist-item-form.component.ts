@@ -10,8 +10,8 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { InputBuilderService } from '@shared/components/input-builder/input-builder.service';
 import { List } from '@shared/models/dropdown-values.model';
 import { DynamicDocumentsList } from '@shared/models/dynamic-document.model';
-import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
-import { CheckListItem, CustomEmail, InchargeLevels } from '@shared/models/stages.model';
+import { DynamicInput, Option, SelectedDate } from '@shared/models/dynamic-input.model';
+import { CheckListItem, CustomEmail, IJoiningDatesChanged, InchargeLevels } from '@shared/models/stages.model';
 import { User, UsersList } from '@shared/models/user.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { Observable } from 'rxjs';
@@ -54,6 +54,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 	@Input() salaryScaleLevels: SalaryScaleLevel[] = [];
 	form: FormGroup | null = null;
 	modalSchema: ModalWrapper = { isHeaderWithBorder: true, withPadding: false };
+	joiningDates?: SelectedDate[];
 	availableInputTypes = [
 		INPUT_BUILDER_TYPES.TEXT_INPUT,
 		INPUT_BUILDER_TYPES.SINGLE_CHOICES,
@@ -1166,6 +1167,10 @@ export class StageChecklistItemFormComponent implements OnInit {
 			: this.form?.get(this.dynamicDocument.key)?.clearValidators();
 	}
 
+	joiningDatesChanged({ joiningDates }: IJoiningDatesChanged) {
+		this.joiningDates = joiningDates;
+	}
+
 	enableDisableControl(controlKey: any, enabled: boolean, setEnabled = false): void {
 		const firstApproverLevel = this.levels.controls[0];
 		if (
@@ -1702,7 +1707,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 	}
 
 	getInputDefinition(): DynamicInput {
-		return this.inputBuilderService.formatPayLoad(this.form as FormGroup);
+		return this.inputBuilderService.formatPayLoad(this.form as FormGroup, null, false, false, this.joiningDates);
 	}
 
 	officersListUpdated(): void {

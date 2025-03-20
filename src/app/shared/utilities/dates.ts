@@ -1,5 +1,6 @@
 import { NgbDate, NgbTimeStruct } from '@ng-bootstrap/ng-bootstrap';
 import { DATE_REGEX } from '@shared/constants/general';
+import { SelectedDate, SelectedDates } from '@shared/models/dynamic-input.model';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 import spacetime from 'spacetime';
 
@@ -164,4 +165,22 @@ export const mapDaysToCurrentMonthDates = ({
 		month: currentMonth,
 		year: currentYear,
 	}));
+};
+
+/**
+ * Converts an array of `SelectedDate` objects into a SelectedDates object.
+ * we need this to use it in the `config.selectedDates` property of the `DynamicInput` object.
+ */
+export const convertFromSelectedDateToSelectedDates = ({
+	selectedDates,
+}: {
+	selectedDates: SelectedDate[];
+}): SelectedDates => {
+	const joiningSelectedDates: SelectedDates = {};
+	selectedDates.forEach(date => {
+		const dateString = getDateString(date);
+		joiningSelectedDates[dateString] = date;
+	});
+
+	return joiningSelectedDates;
 };

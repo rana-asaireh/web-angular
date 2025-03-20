@@ -6,7 +6,7 @@ import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { ApplicationDetailService } from '@modules/admin/talent-acquisition/application-page/application-detail.service';
 import { AcceptOfferModalComponent } from '@shared/components/accept-offer-modal/accept-offer-modal.component';
 import { TranslateService } from '@ngx-translate/core';
-import { SelectedDates } from '@shared/models/dynamic-input.model';
+import { SelectedDate } from '@shared/models/dynamic-input.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -42,7 +42,7 @@ export class OfferRequisitionService {
 		stageName: string;
 		actionToken?: string;
 		allowedJoiningDays?: number[];
-		selectedJoiningDates?: SelectedDates[];
+		selectedJoiningDates?: SelectedDate[];
 	}): Observable<NgbModalRef> {
 		return new Observable(observer => {
 			this.applicationDetailService.requiredApproveOfferFields({ offerId, query: queryParams }).subscribe(

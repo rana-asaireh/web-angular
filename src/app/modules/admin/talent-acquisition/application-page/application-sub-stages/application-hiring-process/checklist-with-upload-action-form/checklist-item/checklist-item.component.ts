@@ -20,9 +20,9 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { NgbDate, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { User } from '@shared/models/user.model';
-import { Applicant } from '@shared/models/applicant';
+import { Applicant, JobOffer } from '@shared/models/applicant';
 import { VisaManagementItemGetModel } from '@shared/models/visa-management.model';
 import { VisaManagementService } from 'src/app/modules/admin/visa-management/service/visa-management.service';
 import { VisaDetailsComponent } from 'src/app/modules/admin/visa-management/visa-management-list/visa-management-item/visa-details/visa-details.component';
@@ -45,12 +45,14 @@ import {
 	INPUT_BUILDER_TYPES,
 	VISA_MANAGEMENT,
 } from '@shared/constants/inputs';
-import { CHECKLIST_STATUS, CHECKLIST_STATUS_CODE } from '@shared/constants/stages';
+import { CHECKLIST_STATUS, CHECKLIST_STATUS_CODE, STAGE_ACTIONS } from '@shared/constants/stages';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { ChecklistItemApproversModalComponent } from './checklist-item-approvers-modal/checklist-item-approvers-modal.component';
 import { APPROVAL_STATUS, DEFAULT_DATE_TIME_FORMAT } from '@shared/constants/general';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { isNotNullable } from '@shared/utilities/object';
+import { ApplicationDetailService } from '@modules/admin/talent-acquisition/application-page/application-detail.service';
+import { JoiningDateFieldService } from '@shared/services/joining-date-field.service';
 
 @Component({
 	selector: 'hyr-checklist-item',
@@ -122,45 +124,124 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		private visaManagementService: VisaManagementService,
 		private templateService: JobTemplateService,
 		private integrationsService: IntegrationsService,
+		private applicationDetailService: ApplicationDetailService,
+		private joiningDateInputService: JoiningDateFieldService,
 	) {}
 
 	ngOnInit(): void {
 		setTimeout(() => {
-			this.currentUserObject = this.currentUserService.getUserData().user;
-			this.isSuperAdmin = this.currentUserService.isSuperAdmin();
-			this.isSiteEmployer = this.currentUserService.isSiteEmployer();
-			this.isCandidate = this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER;
-			this.isOfficerAndCanApprove = this.checkOfficersCanDoActions(
-				this.item?.current_approver?.officer_approvers || [],
-			);
-			this.isOfficerAndInCharge = this.checkOfficersCanDoActions(this.item?.incharge_officers || []);
+			this.initializeUserData();
 			this.prepareForm();
-			this.isVisaDropdown = this.item.input_definition?.type === VISA_MANAGEMENT;
-			this.isBayanatiGrade = this.item.input_definition?.type === BAYANATI_GRADE;
 			this.loadWaitingMessage();
-			if (!this.isVisaDropdown && !this.isBayanatiGrade) {
-				this.checklistItemInputDefinition = {
-					...this.item.input_definition,
-					dropdown_values_type:
-						this.item.input_definition?.dropdown_values_key === DROPDOWN_VALUES.HOSPITAL
-							? DROPDOWN_VALUES_SECTION_TYPES.JOB_POST
-							: this.item.input_definition?.dropdown_values_type,
-					answer: this.currentCategory.check_list?.find(clItem => clItem._id === this.item._id)
-						?.input_definition?.answer,
-					config: {
-						...(this.item.input_definition?.config || {}),
-						hideTopLabel: false,
-					},
-				};
-				this.checkIfChecklistRequired();
-			} else if (this.isVisaDropdown) {
-				this.prepareVisaConditions();
-			} else if (this.isBayanatiGrade) {
-				this.loadBayanatiGradOptions();
-			}
+			this.processInputDefinition();
 			this.loadWaitingMessage();
 			this.ref.detectChanges();
 		}, 1000);
+	}
+
+	initializeUserData(): void {
+		this.currentUserObject = this.currentUserService.getUserData().user;
+		this.isSuperAdmin = this.currentUserService.isSuperAdmin();
+		this.isSiteEmployer = this.currentUserService.isSiteEmployer();
+		this.isCandidate = this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER;
+		this.isOfficerAndCanApprove = this.checkOfficersCanDoActions(
+			this.item?.current_approver?.officer_approvers || [],
+		);
+		this.isOfficerAndInCharge = this.checkOfficersCanDoActions(this.item?.incharge_officers || []);
+	}
+
+	processInputDefinition(): void {
+		const inputDefinitionType = this.item.input_definition?.type;
+		this.isVisaDropdown = inputDefinitionType === VISA_MANAGEMENT;
+		this.isBayanatiGrade = inputDefinitionType === BAYANATI_GRADE;
+
+		if (this.isVisaDropdown) {
+			this.prepareVisaConditions();
+		} else if (this.isBayanatiGrade) {
+			this.loadBayanatiGradOptions();
+		} else {
+			this.handleStandardInputDefinition();
+		}
+	}
+
+	handleStandardInputDefinition(): void {
+		const inputDefinition = this.item.input_definition;
+		if (inputDefinition?.type === INPUT_BUILDER_TYPES.DATE && inputDefinition?.is_joining_date) {
+			this.handleJoiningDate();
+		} else {
+			this.setupChecklistItemInputDefinition();
+		}
+		this.checkIfChecklistRequired();
+	}
+
+	handleJoiningDate(): void {
+		const lastOfferStage = this.getLastOfferStage();
+		if (lastOfferStage?.joining_date_required) {
+			this.getLastOfferStageHistory({ lastOfferStageId: lastOfferStage._id });
+		} else {
+			this.initializeDateInput();
+		}
+	}
+
+	setupChecklistItemInputDefinition(): void {
+		const inputDefinition = this.item.input_definition;
+		this.checklistItemInputDefinition = {
+			...inputDefinition,
+			dropdown_values_type:
+				inputDefinition?.dropdown_values_key === DROPDOWN_VALUES.HOSPITAL
+					? DROPDOWN_VALUES_SECTION_TYPES.JOB_POST
+					: inputDefinition?.dropdown_values_type,
+			answer: this.currentCategory.check_list?.find(clItem => clItem._id === this.item._id)?.input_definition
+				?.answer,
+			config: {
+				...(inputDefinition?.config || {}),
+				hideTopLabel: false,
+			},
+		};
+	}
+
+	getLastOfferStageHistory({ lastOfferStageId }: { lastOfferStageId: string }): void {
+		this.applicationDetailService
+			.getApplicationOffersHistory(this.application?._id, lastOfferStageId, false)
+			.subscribe((offersList: JobOffer[]) => {
+				if (offersList.length) {
+					this.initializeDateInput({ selectedDate: offersList[0].approved_by_jobseeker.joining_date });
+					this.ref.markForCheck();
+				}
+			});
+	}
+
+	getLastOfferStage(): Stage | undefined {
+		const stagesClone = this.application.job_post.stages_clone;
+		const currentStageIndex = stagesClone?.findIndex(
+			(stageClone: Stage) => stageClone._id === this.application.current_stage?.stage?._id,
+		);
+		return stagesClone
+			.filter((_: Stage, index: number) => index < currentStageIndex)
+			.reverse()
+			.find((stageClone: Stage) => stageClone.actions?.[0]?.name === STAGE_ACTIONS.OFFER_CYCLE);
+	}
+
+	initializeDateInput({ selectedDate }: { selectedDate?: Date } = {}): void {
+		const inputDefinition = this.item.input_definition;
+		const { allowed_joining_days = [], selected_joining_dates = [] } = inputDefinition || {};
+
+		this.checklistItemInputDefinition = {
+			...inputDefinition,
+			answer: selectedDate,
+			config: {
+				...inputDefinition?.config,
+				...(inputDefinition?.is_joining_date && {
+					markDisabled: (date: NgbDate): boolean => {
+						return this.joiningDateInputService.checkDisabledDates({
+							date,
+							joiningDates: selected_joining_dates,
+							joiningDays: allowed_joining_days,
+						});
+					},
+				}),
+			},
+		};
 	}
 
 	loadWaitingMessage(): void {
