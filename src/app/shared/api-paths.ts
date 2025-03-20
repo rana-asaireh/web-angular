@@ -605,6 +605,7 @@ export const apiPaths = {
 				createWeightedFormItems: `${environment.apiPath}/job-applications/{application_id}/weighted-form-fields/{stage_id}`,
 				getWeightedFormCriteria: `${environment.apiPath}/application-stages/criteria`,
 			},
+			getReferenceCheckEasyApproval: `${environment.apiPath}/job-applications/{application_id}/reference`,
 		},
 		jobPosting: {
 			createWithBasicDetails: `${environment.apiPath}/job-post/basic-details`,

@@ -66,6 +66,7 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { generateDateObject } from '@shared/utilities/dates';
 import { JobPost } from '@shared/models/job-post-item.model';
 import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
+import { ReferenceCheckEasyApprovalDetails } from '@shared/models/reference-check';
 
 @Injectable({
 	providedIn: 'root',
@@ -1118,5 +1119,18 @@ export class TalentAcquisitionService {
 					})),
 				),
 			);
+	}
+
+	getReferenceCheckEasyApprovalDetails({
+		applicationId,
+		reference_email,
+	}: {
+		applicationId: string;
+		reference_email: string;
+	}) {
+		return this.http.get<ReferenceCheckEasyApprovalDetails>(
+			apiPaths.admin.talentAcquisition.getReferenceCheckEasyApproval.replace('{application_id}', applicationId),
+			{ params: { reference_email } },
+		);
 	}
 }

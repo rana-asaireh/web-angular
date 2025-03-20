@@ -1,0 +1,24 @@
+<div class="text-left">
+	<hyr-primary-card-wrapper [showHeader]="false">
+		<ng-template #itemTemplate>
+			<h6 class="font-weight-bold mb-3">
+				{{
+					'talent_acquisition.reference_check_candidate_name_at_job_title'
+						| translate
+							: {
+									candidateName: referenceCheckEasyApprovalDetails?.candidate_name,
+									jobTitle: referenceCheckEasyApprovalDetails?.job_title
+							  }
+				}}
+			</h6>
+			<p class="fs-14 text-color">{{ 'talent_acquisition.please_provide_your_feedback_below' | translate }}</p>
+			<hyr-dynamic-input-painter
+				[inputData]="referrerFeedback"
+				[formGroup]="formGroup"
+			></hyr-dynamic-input-painter>
+		</ng-template>
+	</hyr-primary-card-wrapper>
+	<div class="d-flex justify-content-end mt-4">
+		<hyr-button label="others.submit" size="btn-lg" (clicked)="onFeedbackSubmit()"></hyr-button>
+	</div>
+</div>

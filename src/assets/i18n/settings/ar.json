@@ -1820,7 +1820,9 @@
                 "created_successfully": "تم إنشاء التصنيف الجديد بنجاح!",
                 "delete_form_modal_text": "هل أنت متأكد أنك تريد حذف التصنيف {{category}}؟",
                 "restore_form_modal_text": "هل أنت متأكد أنك تريد استعادة التصنيف {{category}}؟"
-            }
+            },
+            "reference_check": "Reference Check",
+            "maximum_number_of_references": "Maximum Number Of References"
         },
         "dictionary": {
             "Multi employer": "أرباب العمل",

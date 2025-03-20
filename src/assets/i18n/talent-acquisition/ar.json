@@ -837,6 +837,12 @@
         "suggested_dates_request_message":"تم ارسال طلب للمحاور لاضافة تواريخ مقترحة بنجاح",
         "refill_reason":"سبب إعادة التعبئة",
         "additional_information": "معلومات إضافية",
-        "offer_expiration_date": "تاريخ انتهاء صلاحية العرض"
-        }
+        "offer_expiration_date": "تاريخ انتهاء صلاحية العرض",
+        "reference_check_candidate_name_at_job_title": "التحقق من مرجع {{candidateName}} لوظيفة {{jobTitle}} ",
+        "please_provide_your_feedback_below": "يرجى تقديم ملاحظاتك أدناه",
+        "feedback": "الملاحظات",
+        "referrer_name": "اسم المرجع",
+        "referrer_email": "البريد الالكتروني للمرجع"
+
+    }
 }

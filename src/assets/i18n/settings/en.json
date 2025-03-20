@@ -1820,7 +1820,9 @@
             "created_successfully": "Registration form category has been created successfully",
             "delete_form_modal_text": "Are you sure you want to delete {{category}}?",
             "restore_form_modal_text": "Are you sure you want to restore {{category}}?"
-        }
+        },
+        "reference_check": "Reference Check",
+        "maximum_number_of_references": "Maximum Number Of References"
     },
     "dictionary": {
         "Multi employer":"Multi Employer",

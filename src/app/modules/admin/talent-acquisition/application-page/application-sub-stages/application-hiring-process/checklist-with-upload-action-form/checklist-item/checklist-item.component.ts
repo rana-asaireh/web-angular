@@ -43,6 +43,7 @@ import {
 	DROPDOWN_VALUES_SECTION_TYPES,
 	DYNAMIC_DOCUMENT,
 	INPUT_BUILDER_TYPES,
+	REFERENCE_CHECK,
 	VISA_MANAGEMENT,
 } from '@shared/constants/inputs';
 import { CHECKLIST_STATUS, CHECKLIST_STATUS_CODE } from '@shared/constants/stages';
@@ -51,6 +52,7 @@ import { ChecklistItemApproversModalComponent } from './checklist-item-approvers
 import { APPROVAL_STATUS, DEFAULT_DATE_TIME_FORMAT } from '@shared/constants/general';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { isNotNullable } from '@shared/utilities/object';
+import { generateReferenceCheckAnswer } from '@shared/utilities/reference-check-utils';
 
 @Component({
 	selector: 'hyr-checklist-item',
@@ -109,6 +111,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	isSuperAdmin = false;
 	isSiteEmployer = false;
 	APPROVAL_STATUS = APPROVAL_STATUS;
+	isReferenceCheckType = false;
 
 	constructor(
 		public checklistItemService: ChecklistItemService,
@@ -137,6 +140,8 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			this.prepareForm();
 			this.isVisaDropdown = this.item.input_definition?.type === VISA_MANAGEMENT;
 			this.isBayanatiGrade = this.item.input_definition?.type === BAYANATI_GRADE;
+			this.isBayanatiGrade = this.item.input_definition?.type === BAYANATI_GRADE;
+			this.isReferenceCheckType = this.item.input_definition?.type === REFERENCE_CHECK;
 			this.loadWaitingMessage();
 			if (!this.isVisaDropdown && !this.isBayanatiGrade) {
 				this.checklistItemInputDefinition = {
@@ -957,6 +962,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		if (this.item.input_definition?.type === DYNAMIC_DOCUMENT) {
 			return this.item.input_definition.answer || [];
 		}
+		console.log(this.formGroup?.value);
 		const formValues = this.formGroup?.value;
 		if (this.item.input_definition?.type === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES) {
 			return formValues[this.item.input_definition.label];
@@ -968,6 +974,9 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		) {
 			// save selected country + city
 			return [formValues.countryForCityOrUniversity + ',' + formValues[this.item.input_definition.label]];
+		}
+		if (this.isReferenceCheckType) {
+			return generateReferenceCheckAnswer({ formValue: this.formGroup?.value?.referrersFormArray });
 		}
 		return [formValues[this.item.input_definition?.label || '']];
 	}
