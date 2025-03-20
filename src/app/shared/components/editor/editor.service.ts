@@ -34,7 +34,7 @@ export class EditorService {
 			branding: false,
 			relative_urls: false,
 			document_base_url: window.location.origin,
-			valid_children: '+body[style]',
+			valid_children: '+body[style],+div[style]',
 			...(this.language === LANGUAGE.AR && { language: 'ar' }),
 			elementpath: false,
 			init_instance_callback: editor => this.onReady({ editor }),
