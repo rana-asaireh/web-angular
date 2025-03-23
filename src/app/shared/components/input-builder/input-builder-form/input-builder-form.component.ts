@@ -493,6 +493,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			config: {
 				labelClasses: 'font-weight-bold mx-1',
 				hideTopLabel: true,
+				removeControllerOnDestroy: true,
 			},
 		};
 	}
@@ -809,6 +810,11 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			this.inputValues.clear();
 		} else if (!this.inputValues?.length) {
 			this.insertAnswer();
+		}
+		if ($event.id !== INPUT_BUILDER_TYPES.DATE) {
+			if (this.joningDateCheckBox) {
+				this.joningDateCheckBox.value = false;
+			}
 		}
 		this.resetInputValidations();
 		this.checkIfCanShowSensitiveCheckbox();
