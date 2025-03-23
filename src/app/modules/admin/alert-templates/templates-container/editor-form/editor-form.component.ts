@@ -356,31 +356,36 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 	}
 
 	saveFormDataToTemplateData(): void {
-		if (this.formGroup && this.templateData && this.selectedLanguage) {
-			if (!this.templateData.translations) {
-				this.templateData.translations = {};
-			}
+		if (!this.formGroup || !this.templateData || !this.selectedLanguage) {
+			return;
+		}
+		const { EMAIL, NOTIFICATION } = ALERT_TYPE;
+		const { translations, notification_translations } = this.templateData;
 
-			if (this.alertType === ALERT_TYPE.EMAIL) {
-				this.templateData.translations[this.selectedLanguage] = {
-					...this.templateData.translations[this.selectedLanguage],
+		if (this.alertType === EMAIL) {
+			this.templateData.translations = {
+				...translations,
+				[this.selectedLanguage]: {
+					...translations?.[this.selectedLanguage],
 					subject: this.subjectValue,
 					content: this.editorContent,
-				};
-			} else if (this.alertType === ALERT_TYPE.NOTIFICATION) {
-				if (!this.templateData.notification_translations) {
-					this.templateData.notification_translations = {};
-				}
-
-				this.templateData.notification_translations[this.selectedLanguage] = {
-					...this.templateData.notification_translations[this.selectedLanguage],
+				},
+			};
+		} else if (this.alertType === NOTIFICATION) {
+			this.templateData.notification_translations = {
+				...notification_translations,
+				[this.selectedLanguage]: {
+					...notification_translations?.[this.selectedLanguage],
 					notification_title: this.subjectValue,
 					notification_content: this.editorContent,
-				};
-			}
-
-			this.templateData = { ...this.templateData, subject: this.subjectValue, content: this.editorContent };
+				},
+			};
 		}
+
+		Object.assign(this.templateData, {
+			subject: this.subjectValue,
+			content: this.editorContent,
+		});
 	}
 
 	ngOnDestroy(): void {
