@@ -42,9 +42,8 @@ export class UserModalComponent implements OnInit {
 	formData = { roles: [], phone_number: '' };
 	isInternalDataHubEnabled = false;
 	isInternalCandidate = false;
-
 	convertToAdminInput: DynamicInput = {
-		key: 'convert_to_admin',
+		key: 'convert_internal_candidate',
 		label: 'settings.admin.users.convert_to_admin',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: { hideTopLabel: true },
