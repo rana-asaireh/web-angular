@@ -15,8 +15,23 @@
 							<hyr-form-input class="w-50 pl-2" [input]="lastName" [form]="form"></hyr-form-input>
 						</div>
 
-						<div class="mb-3">
-							<hyr-form-input class="w-100" [input]="email" [form]="form"></hyr-form-input>
+						<div class="position-relative mb-3">
+							<hyr-form-input
+								class="w-100"
+								[input]="email"
+								[form]="form"
+								(textBoxChange)="checkifInternalCandidate({ email: $event.control.value })"
+							></hyr-form-input>
+							<ng-container *ngIf="isInternalCandidate">
+								<hyr-dynamic-input-painter
+									class="position-absolute right-0 top-0"
+									[inputData]="convertToAdminInput"
+									[formGroup]="form"
+								></hyr-dynamic-input-painter>
+								<span class="text-warning fs-13">{{
+									'settings.admin.users.this_candidate_already_exists' | translate
+								}}</span>
+							</ng-container>
 						</div>
 
 						<div class="mb-3">

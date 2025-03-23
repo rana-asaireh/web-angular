@@ -40,6 +40,15 @@ export class UserModalComponent implements OnInit {
 	hiringManagerId?: string;
 	public form: FormGroup = new FormGroup({});
 	formData = { roles: [], phone_number: '' };
+	isInternalDataHubEnabled = false;
+	isInternalCandidate = false;
+
+	convertToAdminInput: DynamicInput = {
+		key: 'convert_to_admin',
+		label: 'settings.admin.users.convert_to_admin',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: { hideTopLabel: true },
+	};
 	firstName: InputBase<string> = new TextBox({
 		key: 'first_name',
 		type: 'text',
@@ -403,5 +412,14 @@ export class UserModalComponent implements OnInit {
 		} else {
 			this.form.get(this.canRequestJob.key)?.disable();
 		}
+	}
+
+	checkifInternalCandidate({ email }: { email: string }): void {
+		if (!this.form.controls.email.valid || !this.websiteSettings.enable_internal_data_hub) {
+			return;
+		}
+		this.userService.checkIfinternalCandidate({ email }).subscribe(({ is_internal_candidate }) => {
+			this.isInternalCandidate = is_internal_candidate;
+		});
 	}
 }
