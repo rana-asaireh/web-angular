@@ -357,23 +357,13 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 
 	saveFormDataToTemplateData(): void {
 		if (this.formGroup && this.templateData && this.selectedLanguage) {
-			let templateTranslations = this.templateData.translations;
-
-			if (!templateTranslations) {
-				templateTranslations = {};
+			if (!this.templateData.translations) {
+				this.templateData.translations = {};
 			}
 
 			if (this.alertType === ALERT_TYPE.EMAIL) {
-				this.templateData = {
-					...this.templateData,
-					translations: {
-						...templateTranslations,
-						[this.selectedLanguage]: {
-							...templateTranslations?.[this.selectedLanguage],
-							subject: this.subjectValue,
-							content: this.editorContent,
-						},
-					},
+				this.templateData.translations[this.selectedLanguage] = {
+					...this.templateData.translations[this.selectedLanguage],
 					subject: this.subjectValue,
 					content: this.editorContent,
 				};
@@ -388,6 +378,8 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 					notification_content: this.editorContent,
 				};
 			}
+
+			this.templateData = { ...this.templateData, subject: this.subjectValue, content: this.editorContent };
 		}
 	}
 
