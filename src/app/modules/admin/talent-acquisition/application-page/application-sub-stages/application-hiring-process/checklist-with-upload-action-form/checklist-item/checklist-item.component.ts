@@ -176,7 +176,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 
 	handleJoiningDate(): void {
 		const lastOfferStage = this.getLastOfferStage();
-		if (lastOfferStage?.joining_date_required) {
+		if (lastOfferStage?.joining_date_required && !this.item.input_definition?.answer) {
 			this.getLastOfferStageHistory({ lastOfferStageId: lastOfferStage._id });
 		} else {
 			this.initializeDateInput();
@@ -224,11 +224,11 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 
 	initializeDateInput({ selectedDate }: { selectedDate?: Date } = {}): void {
 		const inputDefinition = this.item.input_definition;
-		const { allowed_joining_days = [], selected_joining_dates = [] } = inputDefinition || {};
+		const { allowed_joining_days = [], selected_joining_dates = [], answer } = inputDefinition || {};
 
 		this.checklistItemInputDefinition = {
 			...inputDefinition,
-			answer: selectedDate,
+			answer: selectedDate || answer,
 			config: {
 				...inputDefinition?.config,
 				...(inputDefinition?.is_joining_date && {
@@ -1031,6 +1031,10 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				});
 				this.checklistItemUpdated.emit();
 				this.isLoading = false;
+
+				if (this.item.input_definition?.is_joining_date) {
+					this.initializeDateInput();
+				}
 			});
 	}
 
