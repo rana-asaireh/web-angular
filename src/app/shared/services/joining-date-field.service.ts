@@ -84,7 +84,7 @@ export class JoiningDateFieldService {
 
 			selectedDates = convertFromSelectedDateToSelectedDates({ selectedDates: dates as SelectedDate[] });
 		} else if (!allowedJoiningDays.length) {
-			allowedJoiningDays = selectedJoiningDates.map(({ day }) => (day as unknown) as number);
+			allowedJoiningDays = selectedJoiningDates.map(({ day }) => day);
 		}
 
 		return {
@@ -102,14 +102,12 @@ export class JoiningDateFieldService {
 		joiningDays: number[];
 		date: NgbDate;
 	}): boolean {
-		if (joiningDays?.length) {
-			return !joiningDays.includes(date.day);
-		}
-		if (joiningDates?.length) {
-			return !joiningDates.some(
-				({ year, month, day }) => year === date.year && month === date.month && day === date.day,
-			);
-		}
-		return false;
+		return (
+			(!!joiningDays.length && !joiningDays.includes(date.day)) ||
+			(!!joiningDates.length &&
+				!joiningDates.some(
+					({ year, month, day }) => year === date.year && month === date.month && day === date.day,
+				))
+		);
 	}
 }

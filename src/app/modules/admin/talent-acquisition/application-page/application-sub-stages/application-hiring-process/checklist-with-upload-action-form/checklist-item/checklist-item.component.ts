@@ -140,27 +140,29 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	}
 
 	initializeUserData(): void {
-		this.currentUserObject = this.currentUserService.getUserData().user;
-		this.isSuperAdmin = this.currentUserService.isSuperAdmin();
-		this.isSiteEmployer = this.currentUserService.isSiteEmployer();
-		this.isCandidate = this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER;
-		this.isOfficerAndCanApprove = this.checkOfficersCanDoActions(
-			this.item?.current_approver?.officer_approvers || [],
-		);
-		this.isOfficerAndInCharge = this.checkOfficersCanDoActions(this.item?.incharge_officers || []);
+		const userService = this.currentUserService;
+		const { current_approver, incharge_officers } = this.item ?? {};
+		this.currentUserObject = userService.getUserData().user;
+		this.isSuperAdmin = userService.isSuperAdmin();
+		this.isSiteEmployer = userService.isSiteEmployer();
+		this.isCandidate = userService.getUserType() === USER_TYPES.JOB_SEEKER;
+		this.isOfficerAndCanApprove = this.checkOfficersCanDoActions(current_approver?.officer_approvers || []);
+		this.isOfficerAndInCharge = this.checkOfficersCanDoActions(incharge_officers || []);
 	}
 
 	processInputDefinition(): void {
-		const inputDefinitionType = this.item.input_definition?.type;
-		this.isVisaDropdown = inputDefinitionType === VISA_MANAGEMENT;
-		this.isBayanatiGrade = inputDefinitionType === BAYANATI_GRADE;
-
-		if (this.isVisaDropdown) {
-			this.prepareVisaConditions();
-		} else if (this.isBayanatiGrade) {
-			this.loadBayanatiGradOptions();
-		} else {
-			this.handleStandardInputDefinition();
+		const { type } = this.item.input_definition ?? {};
+		switch (type) {
+			case VISA_MANAGEMENT:
+				this.isVisaDropdown = true;
+				this.prepareVisaConditions();
+				break;
+			case BAYANATI_GRADE:
+				this.isBayanatiGrade = true;
+				this.loadBayanatiGradOptions();
+				break;
+			default:
+				this.handleStandardInputDefinition();
 		}
 	}
 
@@ -216,10 +218,12 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		const currentStageIndex = stagesClone?.findIndex(
 			(stageClone: Stage) => stageClone._id === this.application.current_stage?.stage?._id,
 		);
-		return stagesClone
-			.filter((_: Stage, index: number) => index < currentStageIndex)
-			.reverse()
-			.find((stageClone: Stage) => stageClone.actions?.[0]?.name === STAGE_ACTIONS.OFFER_CYCLE);
+		for (let i = currentStageIndex - 1; i >= 0; i--) {
+			if (stagesClone[i].actions?.[0]?.name === STAGE_ACTIONS.OFFER_CYCLE) {
+				return stagesClone[i];
+			}
+		}
+		return;
 	}
 
 	initializeDateInput({ selectedDate }: { selectedDate?: Date } = {}): void {
