@@ -29,6 +29,7 @@ export class EditorComponent implements OnChanges {
 
 	// emit change input event with the new content
 	inputChanged({ value }: { value: string }): void {
+         //TODO:: Destroy subscriber on OnDestroy and make sure to subscribe only once
 		if (this.inputChange.observers.length === 0) {
 			// skip first change as it just initializes the form with empty data
 			this.inputChange
