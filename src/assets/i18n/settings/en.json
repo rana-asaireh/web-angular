@@ -1624,6 +1624,7 @@
          "field": "Field",
          "criteria_name": "Criteria Name",
          "weighted_form_submitted_successfully": "Weighted form submitted successfully",
+         "request_on_demand": "Request on Demand",
          "auto_calculated": "Auto Calculated",
          "configuration": "Configuration",
          "editable": "Editable"

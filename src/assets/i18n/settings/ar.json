@@ -1623,6 +1623,7 @@
             "field": "حقل",
             "criteria_name": "المعيار",
             "weighted_form_submitted_successfully": "تم ارسال النموذج المعتمد على الأوزان بنجاح",
+            "request_on_demand": "طلب عند الحاجة",
             "auto_calculated": "حساب المعيار تلقائيا",
             "configuration": "إعدادات حساب المعيار",
             "editable": "قابل للتعديل"

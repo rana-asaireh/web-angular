@@ -192,7 +192,10 @@
 				"
 			>
 				<span class="text-warning font-weight-bold">{{ 'talent_acquisition.pending' | translate }}</span>
-				<span class="fs-12 font-italic text-color text-break">
+				<span
+					class="fs-12 font-italic text-color text-break"
+					*ngIf="!item.request_on_demand || itemValue?.checklist?.on_demand?.shared"
+				>
 					{{ 'talent_acquisition.waiting_to_be_handled_v1' | translate: { incharge: waitingMessage } }}
 					<span
 						class="fs-12 font-italic text-color"
@@ -201,6 +204,16 @@
 						{{ 'talent_acquisition.first' | translate }}
 					</span>
 				</span>
+				<hyr-button
+					*ngIf="
+						item.request_on_demand &&
+						!itemValue?.checklist?.on_demand?.shared &&
+						canShareChecklistWithIncharge
+					"
+					label="talent_acquisition.share_with_in_charge"
+					type="btn-secondary"
+					(clicked)="openShareChecklistItemModal()"
+				></hyr-button>
 			</label>
 			<label
 				class="mb-0 fs-12 font-italic align-self-end text-color"

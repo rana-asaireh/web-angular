@@ -558,6 +558,7 @@ export class StageFormComponent implements OnInit {
 								cc_stakeholders,
 								cc_stakeholders_emails,
 								cc_stakeholders_roles,
+								request_on_demand,
 							}) => {
 								return {
 									_id,
@@ -611,6 +612,7 @@ export class StageFormComponent implements OnInit {
 									cc_stakeholders,
 									cc_stakeholders_emails,
 									cc_stakeholders_roles,
+									request_on_demand,
 								};
 							},
 						)

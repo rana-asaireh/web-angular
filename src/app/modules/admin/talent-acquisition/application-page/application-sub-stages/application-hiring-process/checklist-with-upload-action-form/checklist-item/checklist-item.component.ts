@@ -49,7 +49,7 @@ import { CHECKLIST_STATUS, CHECKLIST_STATUS_CODE } from '@shared/constants/stage
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { ChecklistItemApproversModalComponent } from './checklist-item-approvers-modal/checklist-item-approvers-modal.component';
 import { APPROVAL_STATUS, DEFAULT_DATE_TIME_FORMAT } from '@shared/constants/general';
-import { ModalComponent } from '@shared/components/modal/modal.component';
+import { MODAL_TYPES, ModalComponent } from '@shared/components/modal/modal.component';
 import { isNotNullable } from '@shared/utilities/object';
 
 @Component({
@@ -109,6 +109,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	isSuperAdmin = false;
 	isSiteEmployer = false;
 	APPROVAL_STATUS = APPROVAL_STATUS;
+	canShareChecklistWithIncharge = false;
 
 	constructor(
 		public checklistItemService: ChecklistItemService,
@@ -162,6 +163,13 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			this.loadWaitingMessage();
 			this.ref.detectChanges();
 		}, 1000);
+		this.initPermissions();
+	}
+
+	initPermissions(): void {
+		this.canShareChecklistWithIncharge =
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key);
 	}
 
 	loadWaitingMessage(): void {
@@ -404,6 +412,9 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	}
 
 	isEnabledChecklistItem(): boolean {
+		if (this.item.request_on_demand && !this.itemValue?.checklist?.on_demand?.shared) {
+			return false;
+		}
 		const isDynamicDocument = this.item?.input_definition?.type === DYNAMIC_DOCUMENT;
 		if (this.item.two_way_upload) {
 			if (this.lastAction) {
@@ -1098,5 +1109,47 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		modalReference.componentInstance.isSubmitButtonShown = false;
 		modalReference.componentInstance.header = 'talent_acquisition.reason_v2';
 		modalReference.componentInstance.body = this.getReason();
+	}
+
+	openShareChecklistItemModal(): void {
+		const modalRef = this.modalService.open(ModalComponent);
+		modalRef.componentInstance.header = 'talent_acquisition.share_item_with_in_charge';
+		modalRef.componentInstance.type = MODAL_TYPES.FORM;
+		modalRef.componentInstance.submitLabel = 'talent_acquisition.share';
+		modalRef.componentInstance.confirmationType = 'submit';
+		modalRef.componentInstance.inputs = [
+			{
+				key: 'incharge',
+				label: 'talent_acquisition.select_in_charge_users',
+				options: this.checklistItemService.getShareInchargeOptions({ checklistItem: this.item }),
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+				config: {
+					multiple: true,
+				},
+				validations: {
+					exists: true,
+				},
+			},
+		] as DynamicInput[];
+		modalRef.result
+			.then(({ incharge }: { incharge: string[] }) => {
+				this.checklistItemService
+					.shareChecklistItem({
+						id: this.application._id,
+						incharge,
+						stage_id: this.currentStage._id,
+						category_id: this.currentCategory._id,
+						checklist_id: this.item._id,
+					})
+					.subscribe(() => {
+						this.checklistItemUpdated.emit();
+						this.toastService.showToastMessage({
+							message: this.translateService.instant(
+								'talent_acquisition.checklist_item_shared_successfully',
+							),
+						});
+					});
+			})
+			.catch(() => {});
 	}
 }
