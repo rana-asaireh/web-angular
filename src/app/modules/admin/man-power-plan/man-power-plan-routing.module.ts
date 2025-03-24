@@ -23,36 +23,56 @@ import { JobSubmitComponent } from './job-posts-list/job-submit/job-submit/job-s
 import { JobsGuard } from './job-posts-list/guards/jobs.guard';
 import { JobsBudgetVacancyApprovalV2Component } from '@v2/jobs-v2/jobs-budget-vacancies/components/jobs-budget-vacancy-approval-v2/jobs-budget-vacancy-approval-v2.component';
 import { JobsRequisitionsGuard } from './job-posts-list/guards/job-requisitions.guard';
+import { PendingInterviewsSchedulingComponent } from '@v2/jobs-v2/interviews/components/pending-interviews-scheduling/pending-interviews-scheduling.component';
+import { PendingInterviewSchedulingGuard } from '@v2/jobs-v2/interviews/guards/pending-interview-scheduling.guard';
 
 const routes: Routes = [
 	{
 		path: '',
 		component: JobsRoutingListComponent,
-		canActivate: [JobTabsGuard],
+		canActivate: [],
 		children: [
-			{ path: '', component: JobsBudgetVacanciesV2Component, canActivate: [JobsGuard] },
-			{ path: 'budget-vacancies', component: JobsBudgetVacanciesV2Component, canActivate: [JobsGuard] },
+			{ path: '', component: JobsBudgetVacanciesV2Component, canActivate: [JobTabsGuard, JobsGuard] },
+			{
+				path: 'budget-vacancies',
+				component: JobsBudgetVacanciesV2Component,
+				canActivate: [JobTabsGuard, JobsGuard],
+			},
 			{
 				path: 'budget-vacancy-approval',
 				component: JobsBudgetVacancyApprovalV2Component,
-				canActivate: [JobsGuard],
+				canActivate: [JobTabsGuard, JobsGuard],
 			},
-			{ path: 'jobs-requisitions', component: JobsRequisitionsV2Component, canActivate: [JobsRequisitionsGuard] },
-			{ path: 'published-jobs', component: PublishedPostWrapperV2Component, canActivate: [JobsGuard] },
+			{
+				path: 'jobs-requisitions',
+				component: JobsRequisitionsV2Component,
+				canActivate: [JobTabsGuard, JobsRequisitionsGuard],
+			},
+			{
+				path: 'published-jobs',
+				component: PublishedPostWrapperV2Component,
+				canActivate: [JobTabsGuard, JobsGuard],
+			},
 			{
 				path: 'interviews/suggested-dates-request',
 				component: SuggestionDateRequestListComponent,
-				canActivate: [SuggestionDateRequestGuard],
+				canActivate: [JobTabsGuard, SuggestionDateRequestGuard],
 			},
-			{ path: 'interviews/:interviewType', component: InterviewsV2Component },
+			{
+				path: 'interviews/pending-interviews-scheduling',
+				component: PendingInterviewsSchedulingComponent,
+				canActivate: [PendingInterviewSchedulingGuard],
+			},
+			{ path: 'interviews/:interviewType', component: InterviewsV2Component, canActivate: [JobTabsGuard] },
 
 			{
 				path: 'shared-profiles',
 				component: SharedProfileV2Component,
-				canActivate: [ViewSharedProfilesGuard],
+				canActivate: [JobTabsGuard, ViewSharedProfilesGuard],
 			},
 			{
 				path: 'shared-offers',
+				canActivate: [JobTabsGuard],
 				children: [
 					{
 						path: 'offer-requisitions',
@@ -64,7 +84,7 @@ const routes: Routes = [
 					},
 				],
 			},
-			{ path: 'shared-applicants', component: AdvancedSharedApplicantsV2Component },
+			{ path: 'shared-applicants', component: AdvancedSharedApplicantsV2Component, canActivate: [JobTabsGuard] },
 		],
 	},
 	{ path: 'new/add-vacancy', component: JobSubmitV2Component, canActivate: [JobCreateGuard] },
