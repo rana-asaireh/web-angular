@@ -17,6 +17,7 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { TagsService } from '@v2/profile-v2/services/tags.service';
 import { APPLICATION_STAGES } from '@shared/constants/stages';
 import { InternalDataHubFormFetcherService } from '@modules/v2/internal-data-hub/services/internal-data-hub-form-fetcher.service';
+import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 
 @Component({
 	selector: 'hyr-applicant-card',
@@ -39,6 +40,7 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 	@Output() applicantToggled = new EventEmitter();
 	@Output() reloadApplication = new EventEmitter();
 
+	primaryActionKeys = ['move_candidate_to_next_stage', 'view_documents', 'reject_applicant'];
 	internalDatabaseSectionCollapsed = true;
 	defaultCurrency = '';
 	currentStageName: Stage | undefined;
@@ -59,6 +61,7 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 	numberOfSkillsToShow = 3;
 	APPLICATION_STAGES = APPLICATION_STAGES;
 	canViewInternalDatabaseDetails = false;
+	weightedFormTotalScore = '';
 
 	constructor(
 		private router: Router,
@@ -68,7 +71,12 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 		private currentUserService: CurrentUserService,
 		private tagsService: TagsService,
 		public internalDataHubFormFetcherService: InternalDataHubFormFetcherService,
+		private getFieldTranslation: getFieldTranslationPipe,
 	) {}
+
+	get currentStageDisplayName(): string {
+		return this.getFieldTranslation.transform(this.currentStageName);
+	}
 
 	ngOnInit(): void {
 		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
@@ -96,6 +104,7 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 	ngOnChanges(simpleChanges: SimpleChanges): void {
 		if (simpleChanges.applicantData) {
 			this.setCurrentStage();
+			this.setWeightedFormTotalScore();
 		}
 
 		if (simpleChanges?.isSelected?.currentValue !== undefined) {
@@ -108,6 +117,10 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 		this.currentStageName = this.applicantData?.job_post?.stages_clone?.find(
 			(stage: Stage) => stage?._id === this.applicantData?.current_stage.stage?._id,
 		);
+	}
+
+	setWeightedFormTotalScore(): void {
+		this.weightedFormTotalScore = this.applicantData?.total_score?.toString() ?? '';
 	}
 
 	formatTags(tagsToFormat: Tag[]): void {

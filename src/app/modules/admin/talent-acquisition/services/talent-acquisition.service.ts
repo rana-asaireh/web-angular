@@ -19,6 +19,9 @@ import {
 	BulkFeedbackFileUploadCandidatesEmailListCheck,
 	BulkFeedbackUploadTemplate,
 	Stage,
+	WeightedFormAutoCalculatedFields,
+	WeightedFormField,
+	WeightedFormItemPayload,
 } from '@shared/models/stages.model';
 import { SuggestedCandidates } from '@shared/models/suggested-candidates.model';
 import { UsedRanks } from '@shared/models/used-rank.model';
@@ -38,7 +41,6 @@ import {
 } from '@shared/models/interview.model';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { ALL_OPTIONS_ID } from '@shared/constants/general';
-import { APPLICATION_STAGES } from '@shared/constants/stages';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { Filters } from '@shared/models/filterAccordionSection.model';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
@@ -63,6 +65,7 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { generateDateObject } from '@shared/utilities/dates';
 import { JobPost } from '@shared/models/job-post-item.model';
+import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 
 @Injectable({
 	providedIn: 'root',
@@ -84,34 +87,8 @@ export class TalentAcquisitionService {
 		private modalService: NgbModal,
 		private toastService: ToastService,
 		private translateService: TranslateService,
+		private getFieldTranslation: getFieldTranslationPipe,
 	) {}
-
-	/**
-	 * get stages list
-	 * @return Observable
-	 */
-	getStagesList(jobId: string, showApplication = true): Observable<Stage[]> {
-		return this.http.get(`${apiPaths.admin.stagesBuilder.stagesList}?sort=order:asc&limit=20&id=${jobId}`).pipe(
-			map((response: any) => {
-				const stages = response?.docs;
-				let totalCount = 0;
-				// always add new static stage at the beginning applications
-				stages?.forEach((stage: any) => {
-					totalCount += stage.applications_count;
-				});
-
-				if (showApplication) {
-					stages?.unshift({
-						name: 'Applications',
-						applications_count: totalCount,
-						fixed_name: APPLICATION_STAGES.APPLICATION,
-					});
-				}
-
-				return stages as Stage[];
-			}),
-		);
-	}
 
 	/**
 	 * get applicants list
@@ -1088,5 +1065,58 @@ export class TalentAcquisitionService {
 				removeControllerOnDestroy: true,
 			},
 		};
+	}
+
+	getWeightedActionFormItems({
+		applicationId,
+		stageId,
+	}: {
+		applicationId: string;
+		stageId: string;
+	}): Observable<WeightedFormField[]> {
+		return this.http.get<WeightedFormField[]>(
+			apiPaths.admin.talentAcquisition.weightedForm.getWeightedFormItems
+				.replace('{application_id}', applicationId)
+				.replace('{stage_id}', stageId),
+		);
+	}
+
+	updateWeightedActionFormItems({
+		applicationId,
+		stageId,
+		weightedFormData,
+	}: {
+		applicationId: string;
+		stageId: string;
+		weightedFormData: { [key: string]: WeightedFormItemPayload[] };
+	}): Observable<WeightedFormField> {
+		return this.http
+			.post<WeightedFormField>(
+				apiPaths.admin.talentAcquisition.weightedForm.createWeightedFormItems
+					.replace('{application_id}', applicationId)
+					.replace('{stage_id}', stageId),
+				weightedFormData,
+			)
+			.pipe(
+				map((data: WeightedFormField) => {
+					return data;
+				}),
+			);
+	}
+
+	getWeightedFormCriterias(): Observable<WeightedFormAutoCalculatedFields[]> {
+		return this.http
+			.get<WeightedFormAutoCalculatedFields[]>(
+				apiPaths.admin.talentAcquisition.weightedForm.getWeightedFormCriteria,
+			)
+			.pipe(
+				map(data =>
+					data.map(field => ({
+						...field,
+						key: field.name ?? '',
+						name: this.getFieldTranslation.transform(field),
+					})),
+				),
+			);
 	}
 }

@@ -226,7 +226,7 @@ export interface SchemaConfig {
 	if not passed as true the filter will not check for
 	website settings value and will always show the section/options
 	*/
-	fieldVisibiltyDependsOn?: string;
+	fieldVisibilityDependsOn?: string;
 	affectedFiltersToReset?: string[];
 	deletedOptions?: string[];
 	abilityToShowDeletedItems?: boolean;
@@ -243,6 +243,7 @@ export interface SchemaConfig {
 	countryKey?: string;
 	checkAffectedFiltersToResetOnSubmit?: boolean;
 	isWithTextTruncate?: boolean;
+	action?: string;
 }
 
 export interface DateObjectFormat {

@@ -8,6 +8,7 @@ import { FilterOptions } from '@shared/models/dropdown-values.model';
 import { DynamicInput, Option, SelectedDate } from '@shared/models/dynamic-input.model';
 import {
 	CheckListItem,
+	CriteriaField,
 	CustomEmail,
 	Stage,
 	StageAction,
@@ -16,6 +17,7 @@ import {
 	StageTemplate,
 	StageTemplateList,
 	UpdateStageRequest,
+	WeightedFormField,
 } from '@shared/models/stages.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { isNotNullable } from '@shared/utilities/object';
@@ -157,13 +159,16 @@ export class StagesBuilderService {
 		customEmails,
 		templateId,
 		joiningDates,
+		criteriaFields,
 	}: {
 		form: FormGroup;
 		customEmails: { email: string; action: string }[];
 		templateId?: string;
 		joiningDates?: SelectedDate[];
+		criteriaFields?: CriteriaField[][];
 	}): StageDto {
 		const formValue = form.value;
+		formValue.criteriaFields = criteriaFields;
 		const formRawValue = form.getRawValue();
 		return {
 			name: formValue.name.trim(),
@@ -194,6 +199,7 @@ export class StagesBuilderService {
 			custom_emails: this.prepareCustomEmailsForPayload(customEmails),
 			selected_joining_dates: joiningDates,
 			is_exportable: !!formValue.is_exportable,
+			weighted_form_fields: this.prepareWeightedFormFields(formValue),
 			...this.splitStakeholdersEmailsAndRoles(formValue),
 		};
 	}
@@ -304,5 +310,39 @@ export class StagesBuilderService {
 		return options.filter((option, position, arr) => {
 			return arr.map(theOption => theOption?._id).indexOf(option?._id) === position;
 		});
+	}
+
+	prepareWeightedFormFields({
+		weightedFormFields = [],
+		criteriaFields = [],
+	}: {
+		weightedFormFields: {
+			nameInEnglish: string;
+			nameInArabic: string;
+			weight: string;
+			criteria_id: string;
+			auto_calculated: boolean;
+		}[];
+		criteriaFields: CriteriaField[][];
+	}): WeightedFormField[] {
+		return weightedFormFields.map(
+			({ weight, nameInArabic, nameInEnglish, auto_calculated, criteria_id }, index: number) =>
+				auto_calculated
+					? {
+							auto_calculated,
+							weight: Number(weight) ?? 0,
+							criteria_id,
+							criteria_fields: criteriaFields[index] ?? [],
+					  }
+					: {
+							weight: Number(weight) ?? 0,
+							translations: {
+								AR: { name: nameInArabic ?? '' },
+								EN: { name: nameInEnglish ?? '' },
+							},
+							name: nameInEnglish || '',
+							auto_calculated,
+					  },
+		);
 	}
 }

@@ -178,6 +178,7 @@ export interface WebsiteSettings {
 	hiring_program_enabled: boolean;
 	is_custom_dropdown_enabled?: boolean;
 	enable_multi_period_joining_date_calendar: boolean;
+	weighted_form_enabled: boolean;
 }
 
 export type WebsiteSettingsTranslationsFields = {
