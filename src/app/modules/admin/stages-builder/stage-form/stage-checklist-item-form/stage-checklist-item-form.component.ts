@@ -1057,9 +1057,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 						});
 					} else {
 						// If it is disabled and both the candidate and the recruiter are in charge, the system should allow me to add the recruiter as an approver
-						this.approversList.forEach(key => {
-							this.enableDisableControl(key, key === this.recruiterCanConfirm.key);
-						});
+						this.enableDisableControl(this.recruiterCanConfirm.key, true);
 					}
 				} else {
 					this.enableDisableControl(
@@ -1744,6 +1742,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 		}
 		this.selectedInputType = $event.id;
 		this.updatMultiInchargeVisibility();
+		this.validateForm();
 	}
 
 	loadDynamicDocuments(event?: { data: { term: string } }): void {
