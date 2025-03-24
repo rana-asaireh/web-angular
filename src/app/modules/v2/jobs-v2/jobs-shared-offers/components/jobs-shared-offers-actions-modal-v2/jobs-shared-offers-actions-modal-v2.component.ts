@@ -162,9 +162,10 @@ export class JobsSharedOffersActionsModalV2Component implements OnInit {
 		this.router.navigateByUrl(`/jobs/details/${jobId}`);
 	}
 
-	downloadCV(fileName: string): void {
-		if (fileName) {
-			viewFile(fileName, this.route, this.router);
+	downloadCV(fileName?: string): void {
+		const fileKey = this.jobSeeker.cvs.find(cv => cv.default)?.file || fileName;
+		if (fileKey) {
+			viewFile(fileKey, this.route, this.router);
 		} else {
 			this.toastService.show(this.translateService.instant('talent_acquisition.no_cv_found_for_this_candidate'), {
 				classname: 'bg-danger text-light',
