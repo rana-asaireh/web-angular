@@ -45,6 +45,7 @@ export class UserModalComponent implements OnInit {
 	convertToAdminInput: DynamicInput = {
 		key: 'convert_internal_candidate',
 		label: 'settings.admin.users.convert_to_admin',
+		value: false,
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: { hideTopLabel: true },
 	};
@@ -290,6 +291,7 @@ export class UserModalComponent implements OnInit {
 	generateFormData(): void {
 		const userFormValue = this.form.value;
 		const is_delegated = !!userFormValue.is_delegated;
+		const convertToAdminInputKey = this.convertToAdminInput.key;
 		this.formData = {
 			...userFormValue,
 			is_delegated,
@@ -300,6 +302,7 @@ export class UserModalComponent implements OnInit {
 			}),
 			[this.canReceiveApplicant.key]: this.form.getRawValue()[this.canReceiveApplicant.key],
 			[this.canRequestJob.key]: this.form.getRawValue()[this.canRequestJob.key],
+			[convertToAdminInputKey]: !!userFormValue?.convertToAdminInputKey,
 		};
 	}
 
@@ -414,9 +417,6 @@ export class UserModalComponent implements OnInit {
 	}
 
 	checkifInternalCandidate({ email }: { email: string }): void {
-		if (!this.form.controls.email.valid || !this.websiteSettings.enable_internal_data_hub) {
-			return;
-		}
 		this.userService.checkIfinternalCandidate({ email }).subscribe(({ is_internal_candidate }) => {
 			this.isInternalCandidate = is_internal_candidate;
 		});

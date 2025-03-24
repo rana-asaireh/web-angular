@@ -20,7 +20,11 @@
 								class="w-100"
 								[input]="email"
 								[form]="form"
-								(textBoxChange)="checkifInternalCandidate({ email: $event.control.value })"
+								(textBoxChange)="
+									form.controls.email.valid &&
+										websiteSettings.enable_internal_data_hub &&
+										checkifInternalCandidate({ email: $event.control.value })
+								"
 							></hyr-form-input>
 							<ng-container *ngIf="isInternalCandidate">
 								<hyr-dynamic-input-painter
@@ -53,7 +57,7 @@
 							</hyr-form-input>
 						</div>
 
-						<div class="d-flex mb-3" *ngIf="this.form.value.roles?.includes(hiringManagerId)">
+						<div class="d-flex mb-3" *ngIf="form.value.roles?.includes(hiringManagerId)">
 							<hyr-dynamic-input-painter
 								[inputData]="canRequestJob"
 								[formGroup]="form"
