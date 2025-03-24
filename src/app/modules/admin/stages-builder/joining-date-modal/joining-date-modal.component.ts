@@ -35,7 +35,7 @@ export class JoiningDateModalComponent implements OnInit {
 	}
 
 	initilizeJoiningDateField(): void {
-		this.joiningDates = this.joiningDateFieldService.initializeJoiningDates({
+		this.joiningDates = this.joiningDateFieldService.generateJoiningDates({
 			allowedJoiningDays: this.allowedJoiningDates,
 			selectedJoiningDates: this.selectedJoiningDates,
 			label: 'settings.stages_builder.select_joining_date',

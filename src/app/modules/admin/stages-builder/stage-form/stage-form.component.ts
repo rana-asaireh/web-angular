@@ -339,7 +339,7 @@ export class StageFormComponent implements OnInit {
 			salary_to_be_offered,
 		} = stageDetails;
 
-		this.joiningDates = this.joiningDateFieldService.initializeJoiningDates({
+		this.joiningDates = this.joiningDateFieldService.generateJoiningDates({
 			allowedJoiningDays: allowed_joining_days,
 			selectedJoiningDates: selected_joining_dates,
 			key: 'allowed_joining_days',

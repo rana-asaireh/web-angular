@@ -238,7 +238,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				...(inputDefinition?.is_joining_date && {
 					markDisabled: (date: NgbDate): boolean => {
 						return this.joiningDateInputService.checkDisabledDates({
-							date,
+							dateValue: date,
 							joiningDates: selected_joining_dates,
 							joiningDays: allowed_joining_days,
 						});

@@ -115,9 +115,11 @@ export class InputBuilderService {
 			dynamic_document: formValues.dynamic_document,
 			is_hospital: !!formValues.is_hospital,
 			is_sensitive_data: !!formValues.is_sensitive_data,
-			is_joining_date: !!formValues.is_joining_date,
-			allowed_joining_days: formValues.allowed_joining_days,
-			selected_joining_dates: selectedJoiningDate,
+			...(formValues.is_joining_date && {
+				is_joining_date: formValues.is_joining_date,
+				allowed_joining_days: formValues.allowed_joining_days,
+				selected_joining_dates: selectedJoiningDate,
+			}),
 			visible_to_internal_data_hub_view: !!formValues?.visible_to_internal_data_hub_view,
 		};
 	}

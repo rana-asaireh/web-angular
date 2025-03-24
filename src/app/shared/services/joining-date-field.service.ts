@@ -1,18 +1,14 @@
 import { Injectable } from '@angular/core';
 import { NgbDate } from '@ng-bootstrap/ng-bootstrap';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
-import { DynamicInput, SelectedDate } from '@shared/models/dynamic-input.model';
-import {
-	convertFromSelectedDateToSelectedDates,
-	getDateString,
-	mapDaysToCurrentMonthDates,
-} from '@shared/utilities/dates';
+import { DynamicInput, SelectedDate, SelectedDates } from '@shared/models/dynamic-input.model';
+import { getDateString, mapDaysToCurrentMonthDates } from '@shared/utilities/dates';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class JoiningDateFieldService {
-	initializeJoiningDates({
+	generateJoiningDates({
 		key,
 		label,
 		required,
@@ -82,7 +78,7 @@ export class JoiningDateFieldService {
 				? selectedJoiningDates
 				: mapDaysToCurrentMonthDates({ days: allowedJoiningDays });
 
-			selectedDates = convertFromSelectedDateToSelectedDates({ selectedDates: dates as SelectedDate[] });
+			selectedDates = this.convertFromSelectedDateToSelectedDates({ selectedDates: dates as SelectedDate[] });
 		} else if (!allowedJoiningDays.length) {
 			allowedJoiningDays = selectedJoiningDates.map(({ day }) => day);
 		}
@@ -96,18 +92,31 @@ export class JoiningDateFieldService {
 	checkDisabledDates({
 		joiningDates,
 		joiningDays,
-		date,
+		dateValue,
 	}: {
 		joiningDates: SelectedDate[];
 		joiningDays: number[];
-		date: NgbDate;
+		dateValue: NgbDate;
 	}): boolean {
+		const { day: dDay, month: dMonth, year: dYear } = dateValue;
 		return (
-			(!!joiningDays.length && !joiningDays.includes(date.day)) ||
+			(!!joiningDays.length && !joiningDays.includes(dDay)) ||
 			(!!joiningDates.length &&
-				!joiningDates.some(
-					({ year, month, day }) => year === date.year && month === date.month && day === date.day,
-				))
+				!joiningDates.some(({ year, month, day }) => year === dYear && month === dMonth && day === dDay))
 		);
 	}
+
+	/**
+	 * Converts an array of `SelectedDate` objects into a SelectedDates object.
+	 * we need this to use it in the `config.selectedDates` property of the `DynamicInput` object.
+	 */
+	convertFromSelectedDateToSelectedDates = ({ selectedDates }: { selectedDates: SelectedDate[] }): SelectedDates => {
+		const joiningSelectedDates: SelectedDates = {};
+		selectedDates.forEach(date => {
+			const dateString = getDateString(date);
+			joiningSelectedDates[dateString] = date;
+		});
+
+		return joiningSelectedDates;
+	};
 }

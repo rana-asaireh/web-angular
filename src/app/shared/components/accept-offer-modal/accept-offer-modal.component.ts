@@ -68,7 +68,7 @@ export class AcceptOfferModalComponent implements OnInit, OnDestroy {
 		config: {
 			markDisabled: (date: NgbDate): boolean => {
 				return this.joiningDateInputService.checkDisabledDates({
-					date,
+					dateValue: date,
 					joiningDates: this.selectedJoiningDates,
 					joiningDays: this.allowedJoiningDates,
 				});
