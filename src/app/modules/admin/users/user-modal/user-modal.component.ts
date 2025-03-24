@@ -302,7 +302,7 @@ export class UserModalComponent implements OnInit {
 			}),
 			[this.canReceiveApplicant.key]: this.form.getRawValue()[this.canReceiveApplicant.key],
 			[this.canRequestJob.key]: this.form.getRawValue()[this.canRequestJob.key],
-			[convertToAdminInputKey]: !!userFormValue?.convertToAdminInputKey,
+			[convertToAdminInputKey]: !!userFormValue?.[convertToAdminInputKey],
 		};
 	}
 
