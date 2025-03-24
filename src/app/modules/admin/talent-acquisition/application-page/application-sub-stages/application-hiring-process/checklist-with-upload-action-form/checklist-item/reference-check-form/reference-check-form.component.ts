@@ -2,6 +2,8 @@ import { Component, Input, OnInit } from '@angular/core';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { CheckListItem } from '@shared/models/stages.model';
+import { ChecklistAction, ChecklistResponse } from '@shared/models/checklist.mode';
 
 @Component({
 	selector: 'hyr-reference-check-form',
@@ -10,6 +12,11 @@ import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 })
 export class ReferenceCheckFormComponent implements OnInit {
 	@Input() formGroup!: FormGroup;
+	@Input() editableMode?: boolean;
+	@Input() enabledChecklistItem!: boolean;
+	@Input() item!: CheckListItem;
+	@Input() itemValue?: ChecklistResponse;
+	@Input() lastAction?: ChecklistAction;
 	referrerName: DynamicInput = {
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 		key: 'referrer_name',
@@ -39,20 +46,60 @@ export class ReferenceCheckFormComponent implements OnInit {
 			removeControllerOnDestroy: true,
 		},
 	};
+	maximumNumberOfReferences = 1;
+	isFirstLevelInCharge = false;
+	isSecondLevelInCharge = false;
+	completedForms: boolean[] = [];
+
 	constructor(private fb: FormBuilder) {}
 
 	ngOnInit(): void {
+		this.completedForms = [];
 		this.formGroup.addControl('referrersFormArray', this.fb.array([]));
-		this.addReferrers();
+		this.addReferrers({ answer: this.lastAction?.input_definition.answer });
+		this.maximumNumberOfReferences = this.item?.input_definition?.maximum_number_of_references || 1;
+		this.isFirstLevelInCharge = this.item.incharge.includes(this.item.incharge_levels?.[0]?.incharge?.[0] || '');
+		this.isSecondLevelInCharge = this.item.incharge.includes(this.item.incharge_levels?.[1]?.incharge?.[0] || '');
 	}
 
-	addReferrers(): void {
+	addReferrers({ answer }: { answer?: string[] }): void {
+		if (!answer?.length) {
+			this.completedForms.push(false);
+			this.addFormArrayToFormGroup({});
+		} else {
+			answer.forEach(item => {
+				const referenceCheckFormData = item.split(',');
+				if (referenceCheckFormData?.length === 3) {
+					this.completedForms.push(true);
+				} else {
+					this.completedForms.push(false);
+				}
+				const [referrerNameValue, referrerEmailValue, referrerFeedbackValue] = referenceCheckFormData;
+				this.addFormArrayToFormGroup({ referrerNameValue, referrerEmailValue, referrerFeedbackValue });
+			});
+		}
+	}
+
+	private addFormArrayToFormGroup({
+		referrerNameValue,
+		referrerEmailValue,
+		referrerFeedbackValue,
+	}: {
+		referrerNameValue?: string;
+		referrerEmailValue?: string;
+		referrerFeedbackValue?: string;
+	}) {
 		const formToAdd = this.fb.group({
-			[this.referrerName.key]: ['', Validators.required],
-			[this.referrerEmail.key]: ['', [Validators.required, Validators.email]],
-			[this.referrerFeedback.key]: ['', Validators.required],
+			[this.referrerName.key]: [referrerNameValue ?? '', Validators.required],
+			[this.referrerEmail.key]: [referrerEmailValue ?? '', [Validators.required, Validators.email]],
+			...(this.lastAction && { [this.referrerFeedback.key]: [referrerFeedbackValue ?? '', Validators.required] }),
 		});
 		this.referrerFormArray.push(formToAdd);
+	}
+
+	removeReferrer({ index }: { index: number }): void {
+		this.completedForms.splice(index, 1);
+		this.referrerFormArray.removeAt(index);
 	}
 
 	get referrerFormArray(): FormArray {

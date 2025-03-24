@@ -1133,4 +1133,19 @@ export class TalentAcquisitionService {
 			{ params: { reference_email } },
 		);
 	}
+
+	sendReferenceCheckEasyApprovalDetails({
+		applicationId,
+		reference_email,
+		reference_feedback,
+	}: {
+		applicationId: string;
+		reference_email: string;
+		reference_feedback: string;
+	}) {
+		return this.http.post<ReferenceCheckEasyApprovalDetails>(
+			apiPaths.admin.talentAcquisition.getReferenceCheckEasyApproval.replace('{application_id}', applicationId),
+			{ reference_email, reference_feedback },
+		);
+	}
 }

@@ -3,7 +3,7 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { FormGroup } from '@angular/forms';
 import { TalentAcquisitionService } from '@modules/admin/talent-acquisition/services/talent-acquisition.service';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { ReferenceCheckEasyApprovalDetails } from '@shared/models/reference-check';
 
 @Component({
@@ -23,7 +23,14 @@ export class ReferenceCheckFeedbackFormComponent implements OnInit {
 			min: 10,
 		},
 	};
-	constructor(private talentAcquisitionService: TalentAcquisitionService, private route: ActivatedRoute) {}
+	applicationId = '';
+	referenceEmail = '';
+	isLoading = false;
+	constructor(
+		private talentAcquisitionService: TalentAcquisitionService,
+		private route: ActivatedRoute,
+		private router: Router,
+	) {}
 
 	ngOnInit(): void {
 		this.getReferenceCheckEasyApprovalDetails();
@@ -31,16 +38,37 @@ export class ReferenceCheckFeedbackFormComponent implements OnInit {
 
 	getReferenceCheckEasyApprovalDetails() {
 		this.route.queryParams.subscribe(queryParams => {
+			const { application_id, reference_email } = queryParams || {};
+			this.applicationId = application_id;
+			this.referenceEmail = reference_email;
 			this.talentAcquisitionService
 				.getReferenceCheckEasyApprovalDetails({
-					applicationId: queryParams.application_id as string,
-					reference_email: queryParams.reference_email as string,
+					applicationId: this.applicationId as string,
+					reference_email: this.referenceEmail as string,
 				})
 				.subscribe(data => (this.referenceCheckEasyApprovalDetails = data));
 		});
 	}
 
 	onFeedbackSubmit() {
+		this.isLoading = true;
 		this.formGroup.markAllAsTouched();
+		this.talentAcquisitionService
+			.sendReferenceCheckEasyApprovalDetails({
+				applicationId: this.applicationId,
+				reference_email: this.referenceEmail,
+				reference_feedback: this.formGroup.value.referrer_feedback,
+			})
+			.subscribe(
+				() => {},
+				() => {},
+				() => {
+					this.isLoading = false;
+				},
+			);
+	}
+
+	navigateToLandingPage(): void {
+		this.router.navigate(['/']);
 	}
 }

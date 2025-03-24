@@ -1,5 +1,17 @@
 <div class="text-left">
-	<hyr-primary-card-wrapper [showHeader]="false">
+	<div *ngIf="referenceCheckEasyApprovalDetails?.reference_feedback" class="bg-white p-4">
+		<span class="w-100 text-center text-color fs-20">
+			{{ 'talent_acquisition.your_feedback_already_submitted' | translate }}
+		</span>
+	</div>
+	<div class="d-flex justify-content-center mt-4" *ngIf="referenceCheckEasyApprovalDetails?.reference_feedback">
+		<hyr-button
+			label="talent_acquisition.back_to_landing_page"
+			size="btn-lg"
+			(clicked)="navigateToLandingPage()"
+		></hyr-button>
+	</div>
+	<hyr-primary-card-wrapper [showHeader]="false" *ngIf="!referenceCheckEasyApprovalDetails?.reference_feedback">
 		<ng-template #itemTemplate>
 			<h6 class="font-weight-bold mb-3">
 				{{
@@ -18,7 +30,13 @@
 			></hyr-dynamic-input-painter>
 		</ng-template>
 	</hyr-primary-card-wrapper>
-	<div class="d-flex justify-content-end mt-4">
-		<hyr-button label="others.submit" size="btn-lg" (clicked)="onFeedbackSubmit()"></hyr-button>
+	<div class="d-flex justify-content-end mt-4" *ngIf="!referenceCheckEasyApprovalDetails?.reference_feedback">
+		<hyr-button
+			label="others.submit"
+			size="btn-lg"
+			[disabled]="isLoading"
+			[loading]="isLoading"
+			(clicked)="onFeedbackSubmit()"
+		></hyr-button>
 	</div>
 </div>

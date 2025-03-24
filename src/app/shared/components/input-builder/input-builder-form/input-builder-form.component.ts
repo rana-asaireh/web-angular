@@ -522,7 +522,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			this.prefix.answer = [this.inputData.config?.prefix || ''];
 			this.enableNumberOfCharactersLength.value = !!this.inputData.validations?.number_of_characters;
 			this.numberOfCharacters.answer = [this.inputData.validations?.number_of_characters + '' || ''];
-			// this.maximumNumberOfReferences.value = this.in
+			this.maximumNumberOfReferences.value = this.inputData.maximum_number_of_references;
 		} else {
 			this.isRequired.value = this.isInputRequired;
 			this.inputTypes.value = this.availableInputTypes[0];
@@ -533,7 +533,6 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			this.formGroup.addControl('inputLabel', this.inputsGenerator.generateFormControl(this.inputLabel));
 		}
 		if (this.inputData?.type === REFERENCE_CHECK) {
-			console.log(this.formFields);
 			this.formGroup.addControl(
 				this.maximumNumberOfReferences.key,
 				this.inputsGenerator.generateFormControl(this.maximumNumberOfReferences),
@@ -775,10 +774,13 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			this.formGroup.removeControl('dropdownValues');
 		}
 		if ($event.id === REFERENCE_CHECK) {
+			this.maximumNumberOfReferences.value = 1;
 			this.formGroup.addControl(
 				this.maximumNumberOfReferences.key,
 				this.inputsGenerator.generateFormControl(this.maximumNumberOfReferences),
 			);
+		} else if (this.formGroup.contains(this.maximumNumberOfReferences.key)) {
+			this.formGroup.removeControl(this.maximumNumberOfReferences.key);
 		}
 
 		this.initShowFilterAsInput();

@@ -54,6 +54,7 @@ export interface DynamicInput {
 	currency?: string;
 	is_sensitive_data?: boolean;
 	visible_to_internal_data_hub_view?: boolean;
+	maximum_number_of_references?: number;
 }
 
 export interface DynamicInputConfigs {

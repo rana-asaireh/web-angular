@@ -529,7 +529,17 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 						(this.item.input_definition?.type === DYNAMIC_DOCUMENT && canDoActionOnDynamicDocument)
 					);
 				}
+			} else if (this.isReferenceCheckType) {
 			} else {
+				if (this.item.input_definition?.label === 'Reference Check3') {
+					if (this.itemValue) {
+						return this.checklistItemService.isCurrentUserIncharge({
+							checklistItem: this.itemValue.checklist,
+						});
+					} else {
+						return this.checklistItemService.isCurrentUserIncharge({ checklistItem: this.item });
+					}
+				}
 				// here we need to check if item has value, if yes, then the user who set that value can change it only, if there is no value, then any one can set it
 				return (
 					this.lastAction.created_by._id?._id === this.currentUserObject?._id ||
