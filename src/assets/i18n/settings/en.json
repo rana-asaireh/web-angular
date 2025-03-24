@@ -162,6 +162,8 @@
         "created_on":"Created On"
     },
     "admin": {
+        "users.this_candidate_already_exists" : "This candidate already exists as an internal user",
+        "users.convert_to_admin" : "Convert to Admin",
         "users.create_label": "Create Users",
         "users.create_button": "create now",
         "users.last_active_on": "Last active on",
