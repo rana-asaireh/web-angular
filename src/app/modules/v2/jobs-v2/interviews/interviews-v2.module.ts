@@ -7,8 +7,8 @@ import { InterviewsV2Component } from './components/interviews-v2/interviews-v2.
 import { ManPowerPlanModule } from 'src/app/modules/admin/man-power-plan/man-power-plan.module';
 import { SuggestionDateRequestListComponent } from './components/suggestion-date-request/suggestion-date-request-list.component';
 import { PendingInterviewsSchedulingComponent } from './components/pending-interviews-scheduling/pending-interviews-scheduling.component';
-import { CardsModule } from '@v2/cards/cards.module';
 import { TalentAcquisitionModule } from '@modules/admin/talent-acquisition/talent-acquisition.module';
+import { SharedCardsModule } from './components/cards/cards.module';
 
 @NgModule({
 	declarations: [InterviewsV2Component, SuggestionDateRequestListComponent, PendingInterviewsSchedulingComponent],
@@ -18,7 +18,7 @@ import { TalentAcquisitionModule } from '@modules/admin/talent-acquisition/talen
 		ManPowerPlanModule,
 		SharedModule,
 		NgbModule,
-		CardsModule,
+		SharedCardsModule,
 		TalentAcquisitionModule,
 	],
 })

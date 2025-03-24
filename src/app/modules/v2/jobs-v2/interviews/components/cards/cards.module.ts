@@ -21,4 +21,4 @@ import { ApplicantActionsModule } from '@v2/applicant-v2/applicant-actions/appli
 	],
 	exports: [ApplicationCardComponent],
 })
-export class CardsModule {}
+export class SharedCardsModule {}
