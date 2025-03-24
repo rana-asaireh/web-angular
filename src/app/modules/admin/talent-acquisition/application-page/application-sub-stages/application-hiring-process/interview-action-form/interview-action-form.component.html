@@ -44,7 +44,8 @@
 						></hyr-button>
 						<hyr-button
 							*ngIf="
-								websiteSettings?.job_seeker_can_reschedule_interview &&
+								(websiteSettings?.job_seeker_can_reschedule_interview ||
+									websiteSettings?.enable_candidate_suggested_interview_dates) &&
 								activeInterview?.reschedule_suggestions &&
 								activeInterview?.reschedule_suggestions?.status !== RESCHEDULE_INTERVIEW_STATUS.REJECT
 							"
@@ -362,7 +363,8 @@
 					</div>
 					<div
 						*ngIf="
-							websiteSettings?.job_seeker_can_reschedule_interview &&
+							(websiteSettings?.job_seeker_can_reschedule_interview ||
+								websiteSettings?.enable_candidate_suggested_interview_dates) &&
 							candidateSuggestedDates?.dates?.length
 						"
 					>
