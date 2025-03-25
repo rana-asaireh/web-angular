@@ -23,7 +23,7 @@ import { LocalStorageService } from '@shared/services/local-storage/local-storag
 import { Router } from '@angular/router';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { InactivityService } from '@shared/services/inactivity.service';
-import { getAlpha } from '@shared/utilities/url';
+
 import { SocketService } from '@shared/services/socket/socket.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
@@ -474,8 +474,7 @@ export class AuthService {
 				issuer: ssoProvider.required_fields.issuer,
 				redirectUri:
 					window.location.origin +
-					getAlpha() +
-					`/auth/${
+					+`/auth/${
 						this.websiteSettingsService.getWebsiteSettings()?.separate_users_login_enabled ? 'admin/' : ''
 					}sso`,
 				clientId: ssoProvider.required_fields.client_id,
@@ -674,9 +673,7 @@ export class AuthService {
 	}
 
 	uaePassLogout(websiteSettings: WebsiteSettings): void {
-		window.location.href = `${websiteSettings.uae_pass_settings?.required_fields?.url}/idshub/logout?redirect_uri=${
-			window.location.origin + getAlpha()
-		}/auth`;
+		window.location.href = `${websiteSettings.uae_pass_settings?.required_fields?.url}/idshub/logout?redirect_uri=${window.location.origin}/auth`;
 	}
 
 	onLoginPassed(returnUrl?: string): void {

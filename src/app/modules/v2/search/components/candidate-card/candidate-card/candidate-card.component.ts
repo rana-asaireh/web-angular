@@ -9,7 +9,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { TranslateService } from '@ngx-translate/core';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { LANGUAGE } from '@shared/constants/website-settings';
-import { getAlpha } from '@shared/utilities/url';
+
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { CandidateSearchService } from 'src/app/modules/admin/talent-acquisition/candidate-search/services/candidate-search.service';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
@@ -182,9 +182,7 @@ export class CandidateCardComponent implements OnInit, OnChanges {
 	}
 
 	viewProfile(): void {
-		window.open(
-			`${getAlpha()}/admin/talent-acquisition/candidate-search/profile/${this.applicantObject.jobseeker._id}`,
-		);
+		window.open(`/admin/talent-acquisition/candidate-search/profile/${this.applicantObject.jobseeker._id}`);
 	}
 
 	loadCandidate(): void {

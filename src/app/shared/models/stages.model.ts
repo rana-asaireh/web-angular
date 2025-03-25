@@ -265,6 +265,7 @@ export interface WeightedFormField {
 	_id?: string;
 	criteria_id?: string;
 	criteria_fields?: CriteriaField[];
+	editable?: boolean;
 }
 
 export interface WeightedFormAutoCalculatedFields {
