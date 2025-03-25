@@ -53,19 +53,26 @@ export class ReferenceCheckFeedbackFormComponent implements OnInit {
 	onFeedbackSubmit() {
 		this.isLoading = true;
 		this.formGroup.markAllAsTouched();
-		this.talentAcquisitionService
-			.sendReferenceCheckEasyApprovalDetails({
-				applicationId: this.applicationId,
-				reference_email: this.referenceEmail,
-				reference_feedback: this.formGroup.value.referrer_feedback,
-			})
-			.subscribe(
-				() => {},
-				() => {},
-				() => {
-					this.isLoading = false;
-				},
-			);
+		if (this.referenceCheckEasyApprovalDetails?.checklist_id) {
+			this.talentAcquisitionService
+				.sendReferenceCheckEasyApprovalDetails({
+					applicationId: this.applicationId,
+					reference_email: this.referenceEmail,
+					reference_feedback: this.formGroup.value.referrer_feedback,
+					checklist_id: this.referenceCheckEasyApprovalDetails?.checklist_id,
+				})
+				.subscribe(
+					() => {
+						if (this.referenceCheckEasyApprovalDetails) {
+							this.referenceCheckEasyApprovalDetails.reference_feedback = this.formGroup.value.referrer_feedback;
+						}
+					},
+					() => {},
+					() => {
+						this.isLoading = false;
+					},
+				);
+		}
 	}
 
 	navigateToLandingPage(): void {
