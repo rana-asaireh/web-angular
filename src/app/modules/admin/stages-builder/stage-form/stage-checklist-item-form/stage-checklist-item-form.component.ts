@@ -719,7 +719,6 @@ export class StageChecklistItemFormComponent implements OnInit {
 		this.selectedCountryOfResidence = this.itemObject?.selectedCountryOfResidence?.slice() || [];
 		this.documentUploadUpdated({ checked: !!document });
 		this.canConfirmCheckboxUpdated();
-		console.log(this.itemObject);
 		this.selectedInputType = this.itemObject?.input_definition?.type || '';
 		this.updateFieldsBasedOnMultiInchargeValue({ checked: is_multi_levels_incharge });
 		this.updatMultiInchargeVisibility();
@@ -1250,7 +1249,6 @@ export class StageChecklistItemFormComponent implements OnInit {
 	}
 
 	getInchargeLevels(): InchargeLevels[] {
-		console.log(this.form?.getRawValue()?.inchargeLevels);
 		const inchargeLevelsValue = this.form?.getRawValue()?.inchargeLevels;
 		const inchargeLevels: InchargeLevels[] = [];
 		inchargeLevelsValue.forEach((levelItem: any, index: number) => {
@@ -1327,7 +1325,6 @@ export class StageChecklistItemFormComponent implements OnInit {
 				salaryScaleUnitsformGroupValue: formValue.salary_scale_units,
 				salaryScaleLevels: this.salaryScaleLevels,
 			});
-			console.log(incharge, formValue);
 			this.modal.close({
 				_id: this.itemObject?._id,
 				name: formValue.name,

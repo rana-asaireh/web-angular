@@ -972,7 +972,6 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		if (this.item.input_definition?.type === DYNAMIC_DOCUMENT) {
 			return this.item.input_definition.answer || [];
 		}
-		console.log(this.formGroup?.value);
 		const formValues = this.formGroup?.value;
 		if (this.item.input_definition?.type === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES) {
 			return formValues[this.item.input_definition.label];
