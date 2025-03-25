@@ -47,7 +47,7 @@ export class UserModalComponent implements OnInit {
 		label: 'settings.admin.users.convert_to_admin',
 		value: false,
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
-		config: { hideTopLabel: true },
+		config: { hideTopLabel: true, removeControllerOnDestroy: true },
 	};
 	firstName: InputBase<string> = new TextBox({
 		key: 'first_name',
