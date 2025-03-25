@@ -1,16 +1,16 @@
-import { Component, Input, OnInit } from '@angular/core';
-import { DynamicInput } from '@shared/models/dynamic-input.model';
-import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
-import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { CheckListItem } from '@shared/models/stages.model';
-import { ChecklistAction, ChecklistResponse } from '@shared/models/checklist.mode';
+import {Component, Input, OnChanges} from '@angular/core';
+import {DynamicInput} from '@shared/models/dynamic-input.model';
+import {INPUT_BUILDER_TYPES} from '@shared/constants/inputs';
+import {FormArray, FormBuilder, FormGroup, Validators} from '@angular/forms';
+import {CheckListItem} from '@shared/models/stages.model';
+import {ChecklistAction, ChecklistResponse} from '@shared/models/checklist.mode';
 
 @Component({
 	selector: 'hyr-reference-check-form',
 	templateUrl: './reference-check-form.component.html',
 	styleUrls: ['./reference-check-form.component.scss'],
 })
-export class ReferenceCheckFormComponent implements OnInit {
+export class ReferenceCheckFormComponent implements OnChanges {
 	@Input() formGroup!: FormGroup;
 	@Input() editableMode?: boolean;
 	@Input() enabledChecklistItem!: boolean;
@@ -53,7 +53,7 @@ export class ReferenceCheckFormComponent implements OnInit {
 
 	constructor(private fb: FormBuilder) {}
 
-	ngOnInit(): void {
+	ngOnChanges(): void {
 		this.completedForms = [];
 		this.formGroup.addControl('referrersFormArray', this.fb.array([]));
 		this.addReferrers({ answer: this.lastAction?.input_definition.answer });
