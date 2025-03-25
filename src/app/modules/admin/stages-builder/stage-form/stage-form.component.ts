@@ -287,7 +287,7 @@ export class StageFormComponent implements OnInit {
 	disableInviewsOption(actions: StageAction[]): void {
 		const inviewsStage = actions.find(action => action.name === STAGE_ACTIONS.INVIEWS);
 		if (inviewsStage) {
-			const inviewsOption = this.associatedAction?.options?.find(action => action.key === inviewsStage._id);
+			const inviewsOption = this.associatedAction?.options?.find(({ key }) => key === inviewsStage?._id);
 			if (inviewsOption) {
 				inviewsOption.disabled = false;
 			}
