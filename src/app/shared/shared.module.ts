@@ -161,7 +161,6 @@ import { CapitalizeFirstLetterPipe } from './pipes/capitalize-first-letter.pipe'
 import { SelectSuggestedDatesComponent } from './components/hyr-ui/components/select-suggested-dates/select-suggested-dates.component';
 import { ExportableTableComponent } from './components/hyr-ui/components/exportable-table/exportable-table.component';
 import { QuestionnairesComponent } from './components/hyr-ui/components/questionnaires/questionnaires.component';
-import { PdfViewerModule } from 'ng2-pdf-viewer';
 import { viewToolTipPipe } from './pipes/veiw-tooltips.pipe';
 import { JobPostLanguagesKnownFormComponent } from '@modules/admin/man-power-plan/job-posts-list/job-submit/job-post-languages-known-form/job-post-languages-known-form.component';
 import { DynamicInputSchemaFillAnswerPipe } from './pipes/dynamic-Input-schema-fill-answer.pipe';
@@ -365,7 +364,6 @@ const components = [
 		NgbCollapseModule,
 		AngularSignaturePadModule,
 		NgxDocViewerModule,
-		PdfViewerModule,
 	],
 	providers: [
 		NgbActiveModal,

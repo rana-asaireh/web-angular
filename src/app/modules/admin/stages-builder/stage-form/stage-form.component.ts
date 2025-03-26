@@ -9,7 +9,14 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import { ActionCategory, CheckListItem, CustomEmail, Stage, StageAction } from '@shared/models/stages.model';
+import {
+	ActionCategory,
+	CheckListItem,
+	CriteriaField,
+	CustomEmail,
+	Stage,
+	StageAction,
+} from '@shared/models/stages.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { combineLatest, Observable } from 'rxjs';
@@ -32,6 +39,7 @@ import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
 import { DndDropEvent } from 'ngx-drag-drop';
 import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
 import { objectDeepCopy } from '@shared/utilities/object';
+import { WeightedFormService } from '@modules/admin/stages-builder/stage-form/weighted-form/weighted-form.service';
 import { getDateString, mapDaysToCurrentMonthDates } from '@shared/utilities/dates';
 
 @Component({
@@ -43,6 +51,7 @@ export class StageFormComponent implements OnInit {
 	id = '';
 	today = new Date();
 	form: FormGroup | null = null;
+	criteriaFields: CriteriaField[][] = [];
 	name: InputBase<string> = new TextBox({
 		key: 'name',
 		label: '',
@@ -228,6 +237,7 @@ export class StageFormComponent implements OnInit {
 		private ref: ChangeDetectorRef,
 		private offerLetterService: OfferLetterService,
 		private salaryScaleService: SalaryScaleService,
+		private weightedFormService: WeightedFormService,
 	) {}
 
 	ngOnInit(): void {
@@ -366,6 +376,7 @@ export class StageFormComponent implements OnInit {
 			this.selectedAction =
 				actions.find(action => action._id === (stageDetails.actions && stageDetails.actions[0]._id)) || null;
 		}
+		this.criteriaFields = this.weightedFormService.fillCriteriaFields({ stageDetails });
 		this.customEmails = this.prepareCustomEmails(stageDetails.custom_emails || []);
 		this.setactionDropdownsOptions(actions);
 		this.form?.patchValue({
@@ -648,11 +659,21 @@ export class StageFormComponent implements OnInit {
 
 	updateStage(): void {
 		this.form?.markAllAsTouched();
+		if (this.isWeightedFormStageAction) {
+			const isCriteriaFieldsValid = this.weightedFormService.validateCriteriaFields({
+				criteriaFields: this.criteriaFields,
+				formGroup: this.form,
+			});
+			if (!isCriteriaFieldsValid) {
+				return;
+			}
+		}
 		if (this.form?.valid) {
 			const payload = {
 				stage: this.stagesBuilderService.formatFormModelToAPIModel({
 					form: this.form,
 					customEmails: this.customEmails,
+					criteriaFields: this.criteriaFields,
 					joiningDates: this.selectedJoiningDates,
 				}),
 			};
@@ -1039,5 +1060,17 @@ export class StageFormComponent implements OnInit {
 					this.loadCategories();
 				});
 		}
+	}
+
+	get isWeightedFormStageAction(): boolean {
+		return this.selectedAction?.name === this.ACTIONS.WEIGHTED_FORM;
+	}
+
+	get isOfferCycleStageAction(): boolean {
+		return this.selectedAction?.name === this.ACTIONS.OFFER_CYCLE;
+	}
+
+	get isChecklistWithUploadStageAction(): boolean {
+		return this.selectedAction?.name === this.ACTIONS.CHECKLIST_WITH_UPLOAD;
 	}
 }

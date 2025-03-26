@@ -45,6 +45,7 @@ export interface Stage {
 	selected_joining_dates?: SelectedDates[];
 	cc_stakeholders_emails?: string[];
 	cc_stakeholders_on_reject?: boolean;
+	weighted_form_fields?: WeightedFormField[];
 }
 
 export interface CustomEmail {
@@ -224,6 +225,7 @@ export interface StageDto {
 	is_exportable: boolean;
 	cc_stakeholders_emails: string[];
 	cc_stakeholders_roles: string[];
+	weighted_form_fields?: WeightedFormField[];
 	selected_joining_dates?: SelectedDate[];
 }
 export interface BulkFeedbackUploadTemplate {
@@ -247,4 +249,46 @@ export interface UnsuccessfullStagePayload {
 	notify_candidate: boolean;
 	cc_stakeholders_emails?: any[];
 	cc_stakeholders_roles?: string[];
+}
+
+export interface WeightedFormItemPayload {
+	_id: string;
+	value: number;
+	weight: number;
+}
+
+export interface WeightedFormField {
+	weight: number;
+	auto_calculated?: boolean;
+	translations?: Translation;
+	fieldLabel?: string;
+	name?: string;
+	value?: number;
+	_id?: string;
+	criteria_id?: string;
+	criteria_fields?: CriteriaField[];
+	editable?: boolean;
+}
+
+export interface WeightedFormAutoCalculatedFields {
+	translations: Translation;
+	name: string;
+	key: string;
+	_id: string;
+	custom_options: WeightedFormAutoCalculatedFieldsOption[];
+	with_configuration: boolean;
+}
+export interface WeightedFormAutoCalculatedFieldsOption {
+	translations: Translation;
+	name: string;
+}
+
+export interface CriteriaField {
+	id: string;
+	point: string;
+}
+
+export interface WeightedFormFieldValue {
+	value: string | number;
+	weight: string | number;
 }

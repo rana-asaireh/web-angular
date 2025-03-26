@@ -12,13 +12,3 @@ export function getCurrentUrl(router: Router): string {
 	});
 	return currentUrl;
 }
-
-//TODO:: Remove after removing old design from master.
-export function getAlpha(): string {
-	return window.location.pathname.includes('/v2') ? '/v2' : '';
-}
-
-//TODO:: Remove after removing old design from master.
-export function removeAlpha(path: string): string {
-	return path.replace('/v2/', '');
-}

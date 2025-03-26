@@ -230,7 +230,6 @@ export class ChecklistItemService {
 		checklistItem: CheckListItem;
 		allowedUsers: string[];
 	}): boolean {
-		console.log('checklistItem', checklistItem);
 		return (
 			checklistItem.incharge_levels
 				?.filter(level => level?.status === 'COMPLETED')
