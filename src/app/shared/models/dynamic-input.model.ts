@@ -25,6 +25,9 @@ export interface DynamicInput {
 	dropdown_values_key?: DROPDOWN_VALUES | string;
 	dropdown_values_type?: string;
 	config?: DynamicInputConfigs;
+	is_joining_date?: boolean; // for date input
+	allowed_joining_days?: number[]; // for date input
+	selected_joining_dates?: SelectedDate[]; // for date input
 	value?: any;
 	values?: any[]; // for populated answers
 	dropdown_values_options_exist?: boolean;

@@ -17,7 +17,7 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
-import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { DynamicInput, SelectedDate } from '@shared/models/dynamic-input.model';
 import { TranslateService } from '@ngx-translate/core';
 import { convertCamelToSnake } from '@shared/utilities/string';
 import {
@@ -36,6 +36,8 @@ import { LANGUAGE } from '@shared/constants/website-settings';
 import { InputBuilderService } from '@shared/components/input-builder/input-builder.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { JoiningDateModalComponent } from '@modules/admin/stages-builder/joining-date-modal/joining-date-modal.component';
+import { IJoiningDatesChanged } from '@shared/models/stages.model';
 
 @Component({
 	selector: 'hyr-input-builder-form',
@@ -65,12 +67,15 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 	@Input() showNumberOfCharacters = false;
 	@Input() resetOnChangeInputType = true;
 	@Output() inputTypeChanged = new EventEmitter();
+	@Output() joiningDatesChanged = new EventEmitter();
 	@Input() showIsSensitiveDataCheckbox = false;
+	@Input() showIsJoiningDateCheckBox = false;
 	@Input() showConfirmationMessageForSensitiveDataCheckbox = true;
 	@Input() showTranslatedLabels = false;
 	@Input() showVisibilityConfiguration = false;
 	availableInputTypesOption: Option[] = [];
 	isSensitiveCheckboxShown = false;
+	isJoiningDateCheckBoxShown = false;
 	selectedDropDownValue: DROPDOWN_VALUES | string | undefined;
 	selectedInputTypeValue: string | undefined;
 	inputBuilderTypes = INPUT_BUILDER_TYPES;
@@ -351,6 +356,9 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			switchSize: 'sm',
 		},
 	};
+	joningDateCheckBox?: DynamicInput;
+	selectedJoiningDates?: SelectedDate[];
+	selectedJoiningDays?: number[];
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -378,6 +386,20 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 
 	getWebsiteSettings() {
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+	}
+
+	openCalenderModal(): void {
+		const joiningDateModal = this.modalService.open(JoiningDateModalComponent);
+		const modalComponentInstance = joiningDateModal.componentInstance;
+		modalComponentInstance.allowedJoiningDates = this.selectedJoiningDays;
+		modalComponentInstance.selectedJoiningDates = this.selectedJoiningDates;
+		modalComponentInstance.isMultiPeriodJoiningDateCalendar = this.websiteSettings?.enable_multi_period_joining_date_calendar;
+		modalComponentInstance.formGroup = this.formGroup;
+		joiningDateModal.result.then(({ joiningDates, joiningDays }: IJoiningDatesChanged) => {
+			this.selectedJoiningDates = joiningDates;
+			this.selectedJoiningDays = joiningDays;
+			this.joiningDatesChanged.emit({ joiningDates, joiningDays });
+		});
 	}
 
 	generateDropdownValuesInput() {
@@ -415,6 +437,10 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 				exists: this.defaultLanguage === LANGUAGE.EN,
 			},
 		};
+	}
+
+	get isJoiningDate(): boolean {
+		return this.formGroup?.value?.is_joining_date;
 	}
 
 	ngAfterViewInit(): void {
@@ -459,6 +485,20 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		});
 	}
 
+	initializeJoiningDateCheckBox({ value }: { value: boolean }): void {
+		this.joningDateCheckBox = {
+			key: 'is_joining_date',
+			label: 'settings.form_builder.joining_date',
+			type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+			value,
+			config: {
+				labelClasses: 'font-weight-bold mx-1',
+				hideTopLabel: true,
+				removeControllerOnDestroy: true,
+			},
+		};
+	}
+
 	initializeForm(): void {
 		this.choice = new TextArea({
 			key: 'choice',
@@ -473,6 +513,8 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 				isDisabled: this.inputData?.pre_defined && this.inputData?.validations?.isBoolean,
 			},
 		});
+
+		this.initializeJoiningDateCheckBox({ value: !!this.inputData?.is_joining_date });
 
 		// show sub/all input types options
 		this.availableInputTypesOption = this.getAvailableInputTypesAsOptions();
@@ -509,6 +551,8 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			this.prefix.answer = [this.inputData.config?.prefix || ''];
 			this.enableNumberOfCharactersLength.value = !!this.inputData.validations?.number_of_characters;
 			this.numberOfCharacters.answer = [this.inputData.validations?.number_of_characters + '' || ''];
+			this.selectedJoiningDates = this.inputData.selected_joining_dates || [];
+			this.selectedJoiningDays = this.inputData.allowed_joining_days || [];
 		} else {
 			this.isRequired.value = this.isInputRequired;
 			this.inputTypes.value = this.availableInputTypes[0];
@@ -571,6 +615,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		}
 		this.updateNumberOfCharactersValidation();
 		this.checkIfCanShowSensitiveCheckbox();
+		this.checkIfCanShowJoiningDateCheckbox();
 	}
 
 	checkIfCanShowSensitiveCheckbox(): void {
@@ -582,6 +627,11 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 				this.inputBuilderInputs.TEXT_INPUT,
 				this.inputBuilderInputs.PHONE,
 			].includes(this.formGroup.getRawValue().inputTypes);
+	}
+
+	checkIfCanShowJoiningDateCheckbox(): void {
+		this.isJoiningDateCheckBoxShown =
+			this.showIsJoiningDateCheckBox && this.inputBuilderInputs.DATE === this.formGroup.getRawValue().inputTypes;
 	}
 
 	removeAllControls(): void {
@@ -597,6 +647,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			'inputValues',
 			'dropdownValues',
 			'is_sensitive_data',
+			'is_joining_date',
 		].forEach(control => this.formGroup.removeControl(control));
 	}
 
@@ -760,8 +811,14 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		} else if (!this.inputValues?.length) {
 			this.insertAnswer();
 		}
+		if ($event.id !== INPUT_BUILDER_TYPES.DATE) {
+			if (this.joningDateCheckBox) {
+				this.joningDateCheckBox.value = false;
+			}
+		}
 		this.resetInputValidations();
 		this.checkIfCanShowSensitiveCheckbox();
+		this.checkIfCanShowJoiningDateCheckbox();
 		this.inputTypeChanged.emit($event);
 	}
 

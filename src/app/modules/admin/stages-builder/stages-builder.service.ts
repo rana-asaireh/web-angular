@@ -157,15 +157,15 @@ export class StagesBuilderService {
 	formatFormModelToAPIModel({
 		form,
 		customEmails,
-		criteriaFields,
 		templateId,
 		joiningDates,
+		criteriaFields,
 	}: {
 		form: FormGroup;
 		customEmails: { email: string; action: string }[];
 		templateId?: string;
-		criteriaFields?: CriteriaField[][];
 		joiningDates?: SelectedDate[];
+		criteriaFields?: CriteriaField[][];
 	}): StageDto {
 		const formValue = form.value;
 		formValue.criteriaFields = criteriaFields;

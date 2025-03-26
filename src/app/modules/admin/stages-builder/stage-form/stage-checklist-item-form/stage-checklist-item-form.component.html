@@ -302,8 +302,10 @@
 				[availableInputTypes]="availableInputTypes"
 				[additionalInputOptions]="availableAdditionalInputOptions"
 				(inputTypeChanged)="inputTypeChanged($event)"
+				(joiningDatesChanged)="joiningDatesChanged($event)"
 				[resetOnChangeInputType]="false"
 				[showIsSensitiveDataCheckbox]="true"
+				[showIsJoiningDateCheckBox]="true"
 				[showConfirmationMessageForSensitiveDataCheckbox]="false"
 				[fullWidth]="true"
 			></hyr-input-builder-form>
