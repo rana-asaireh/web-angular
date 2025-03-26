@@ -1361,6 +1361,17 @@ export class SettingsFormComponent implements OnInit {
 		},
 	};
 
+	enableCandidateSuggestedInterviewDates: DynamicInput = {
+		key: 'enable_candidate_suggested_interview_dates',
+		label: 'technical_settings.enable_candidate_suggested_interview_dates',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
+
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
 		private technicalSettingsService: TechnicalSettingsService,
@@ -1743,6 +1754,7 @@ export class SettingsFormComponent implements OnInit {
 				google_meet_settings,
 				hiring_program_enabled,
 				weighted_form_enabled,
+				enable_candidate_suggested_interview_dates,
 			} = websiteSettings;
 			let formValue: any = {};
 			this.isMultiEmployerEnable = {
@@ -2005,6 +2017,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.enable_offer_expiration_date = !!enable_offer_expiration_date;
 			formValue.hiring_program_enabled = hiring_program_enabled;
 			formValue.weighted_form_enabled = weighted_form_enabled;
+			formValue.enable_candidate_suggested_interview_dates = enable_candidate_suggested_interview_dates;
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
 			this.companyDomain = {
@@ -2344,6 +2357,7 @@ export class SettingsFormComponent implements OnInit {
 				google_meet_enabled,
 				hiring_program_enabled,
 				weighted_form_enabled,
+				enable_candidate_suggested_interview_dates,
 			} = this.formGroup.value;
 
 			const {
@@ -2518,6 +2532,7 @@ export class SettingsFormComponent implements OnInit {
 				edit_job_on_publish: !!edit_job_on_publish,
 				notify_candidate_once_moved: !!notify_candidate_once_moved,
 				hide_comment_section_in_evaluation_form: !!hide_comment_section_in_evaluation_form,
+				enable_candidate_suggested_interview_dates: !!enable_candidate_suggested_interview_dates,
 				enable_line_score_evaluation_form: this.showEnableLineScoreEvaluationForm
 					? !!enable_line_score_evaluation_form
 					: false,

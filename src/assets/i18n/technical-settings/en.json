@@ -301,6 +301,7 @@
         "enable_share_with_client": "Enable share with Client Feature",
         "job_type":"Job Type",
         "enable_offer_expiration_date": "Enable Offer Expiration Date",
-        "weighted_form_enabled": "Enable Weighted Form Stage"
+        "weighted_form_enabled": "Enable Weighted Form Stage",
+        "enable_candidate_suggested_interview_dates": "Enable Candidate Suggested Interview Dates"
     }
 }
