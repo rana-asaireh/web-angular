@@ -304,6 +304,7 @@
         "job_type":"نوع الوظيفة",
         "enable_offer_expiration_date": "تفعيل تاريخ انتهاء صلاحية العرض",
         "weighted_form_enabled": "تفعيل النموذج المعتمد على الأوزان",
-        "enable_candidate_suggested_interview_dates": "تفعيل تواريخ المقابلة المقترحة من المرشح"
+        "enable_candidate_suggested_interview_dates": "تفعيل تواريخ المقابلة المقترحة من المرشح",
+        "enable_multi_period_joining_date_calendar":"تمكين التقويم متعدد الفترات لتواريخ الانضمام"
     }
 }

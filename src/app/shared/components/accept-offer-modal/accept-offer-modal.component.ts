@@ -1,5 +1,5 @@
 import { Component, Input, OnDestroy, OnInit } from '@angular/core';
-import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { DynamicInput, SelectedDate } from '@shared/models/dynamic-input.model';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal, NgbDate } from '@ng-bootstrap/ng-bootstrap';
 import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
@@ -30,7 +30,8 @@ export class AcceptOfferModalComponent implements OnInit, OnDestroy {
 	@Input() isSignatureRequired = false;
 	@Input() isInitialSignatureRequired = false;
 	@Input() isApproveReasonRequired = false;
-	@Input() allowedJoiningDates?: number[];
+	@Input() allowedJoiningDates?: number[]; // Array of allowed days [1, 2, 3, ...]
+	@Input() selectedJoiningDates?: SelectedDate[]; // Array of allowed date objects { day, month, year }[]
 	@Input() publicActionId!: string;
 	@Input() stageName!: string;
 	isUserLoggedIn = false;
@@ -64,10 +65,14 @@ export class AcceptOfferModalComponent implements OnInit, OnDestroy {
 		},
 		config: {
 			markDisabled: (date: NgbDate): boolean => {
-				if (!this.allowedJoiningDates?.length) {
-					return false;
+				if (this.allowedJoiningDates?.length) {
+					return !(this.allowedJoiningDates as number[]).includes(date.day);
+				} else if (this.selectedJoiningDates?.length) {
+					return !this.selectedJoiningDates.some(
+						({ year, month, day }) => year === date.year && month === date.month && day === date.day,
+					);
 				}
-				return !this.allowedJoiningDates.includes(date.day);
+				return false;
 			},
 		},
 	};
