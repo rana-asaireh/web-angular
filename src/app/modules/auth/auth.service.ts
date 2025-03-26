@@ -217,8 +217,13 @@ export class AuthService {
 		return this.http.get(apiPaths.jobSeeker.getRegistrationFormMainData.replace('{id}', formId));
 	}
 
-	microsoftAuth(): Observable<{ accessToken: string }> {
-		const { client_id: clientId, authority } = this.websiteSettings?.msteams_settings?.required_fields || {};
+	microsoftAuth({
+		authority,
+		clientId,
+	}: {
+		authority: string;
+		clientId: string;
+	}): Observable<{ accessToken: string }> {
 		try {
 			this.msalAuthChannel = new BroadcastChannel('msal');
 		} catch (error) {
@@ -247,8 +252,7 @@ export class AuthService {
 		});
 	}
 
-	zoomAuth(): Observable<string> {
-		const clientId = this.websiteSettings.zoom_settings.required_fields.client_id;
+	zoomAuth({ clientId }: { clientId: string }): Observable<string> {
 		try {
 			this.zoomChannel = new BroadcastChannel('zoom');
 		} catch (error) {
@@ -278,8 +282,7 @@ export class AuthService {
 		});
 	}
 
-	webexAuth(): Observable<string> {
-		const { client_id, scope } = this.websiteSettings.webex_settings.required_fields;
+	webexAuth({ client_id, scope }: { client_id: string; scope: string }): Observable<string> {
 		try {
 			this.webexChannel = new BroadcastChannel('webex');
 		} catch (error) {
@@ -879,8 +882,7 @@ export class AuthService {
 	}
 
 	// Initiates Google Meet OAuth2 authentication, and Opens a Google OAuth2 login popup
-	googleMeetAuth(): Observable<string> {
-		const clientId = this.websiteSettings?.google_meet_settings?.required_fields?.client_id;
+	googleMeetAuth({ clientId }: { clientId: string }): Observable<string> {
 		try {
 			this.googleMeetChannel = new BroadcastChannel('google_meet');
 		} catch (error) {

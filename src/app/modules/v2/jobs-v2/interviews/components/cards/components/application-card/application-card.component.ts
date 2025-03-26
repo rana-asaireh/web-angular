@@ -9,6 +9,7 @@ import { JOB_POST_GENERAL } from '@shared/constants/general';
 import { APPLICANT_ACTIONS_KEYS } from '@shared/constants/roles';
 import { ChecklistActionService } from '@modules/admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-form/checklist-action.service';
 import { Applicant } from '@shared/models/applicant';
+import { BREAKING_SPACE } from '@shared/constants/unicodes';
 
 @Component({
 	selector: 'hyr-application-card',
@@ -29,6 +30,7 @@ export class ApplicationCardComponent implements OnInit {
 		APPLICANT_ACTIONS_KEYS.VIEW_DOCUMENTS,
 		APPLICANT_ACTIONS_KEYS.TEAM_FEEDS,
 	];
+	BREAKING_SPACE = BREAKING_SPACE;
 
 	constructor(
 		private currentUserService: CurrentUserService,
