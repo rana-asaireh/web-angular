@@ -257,6 +257,7 @@ export class ShareOfferModalComponent implements OnInit {
 				? 'talent_acquisition.update_and_share'
 				: 'others.share',
 			isHeaderWithBorder: true,
+			scrollable: false,
 		};
 	}
 

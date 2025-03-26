@@ -42,6 +42,7 @@ export class ApplyToJobModalComponent implements OnInit {
 		isSubmitButtonDisabled: !this.formGroup.valid || this.isLoading ? true : false,
 		submitLabel: 'others.submit',
 		closeLabel: 'others.cancel',
+		scrollable: false,
 	};
 
 	constructor(

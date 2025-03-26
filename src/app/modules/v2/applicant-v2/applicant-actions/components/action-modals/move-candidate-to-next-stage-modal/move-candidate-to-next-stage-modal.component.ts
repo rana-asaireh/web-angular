@@ -64,6 +64,7 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 			title: this.modalHeader,
 			submitLabel: 'others.yes',
 			isCloseButtonShown: false,
+			scrollable: false,
 		};
 	}
 
