@@ -78,6 +78,9 @@ export class InterviewFormModalComponent implements OnInit {
 							this.isSubmitButtonEnabled = false;
 							this.submitInviteInterview();
 						},
+						error: () => {
+							this.isSubmitButtonEnabled = true;
+						},
 					});
 				},
 			});
