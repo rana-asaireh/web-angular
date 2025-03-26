@@ -178,6 +178,7 @@ export interface WebsiteSettings {
 	hiring_program_enabled: boolean;
 	is_custom_dropdown_enabled?: boolean;
 	weighted_form_enabled: boolean;
+	enable_candidate_suggested_interview_dates: boolean;
 }
 
 export type WebsiteSettingsTranslationsFields = {

@@ -433,7 +433,7 @@
         "re_generate_new_stage_name": "Re-generate New {{stageName}}",
         "offer_letter_generated_successfully": "Offer Letter Generated Successfully",
         "are_you_sure_want_to_share_this_stage_name_with_approvers": "Are you sure you want to share this {{stageName}} with Approvers",
-        "are_you_sure_want_to_share_this_stage_name_with_candidate": "Are you sure you want to share this {{stageName}} with Candidate",
+        "are_you_sure_want_to_share_this_stage_name_with_candidate": "Are you sure you want to share this {{stageName}} with Candidate ?",
         "are_you_sure_you_want_to_accept_this_offer": "Are you sure you want to accept this offer?",
         "accept_invitation": "Accept Invitation",
         "are_you_sure_you_want_to_accept_this_invitation": "Are you sure you want to accept this invitation?",
