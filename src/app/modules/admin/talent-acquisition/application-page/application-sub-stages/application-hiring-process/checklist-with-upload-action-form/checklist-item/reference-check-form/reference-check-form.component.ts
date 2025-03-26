@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnChanges, OnInit } from '@angular/core';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
@@ -10,7 +10,7 @@ import { ChecklistAction, ChecklistResponse } from '@shared/models/checklist.mod
 	templateUrl: './reference-check-form.component.html',
 	styleUrls: ['./reference-check-form.component.scss'],
 })
-export class ReferenceCheckFormComponent implements OnInit {
+export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 	@Input() formGroup!: FormGroup;
 	@Input() editableMode?: boolean;
 	@Input() enabledChecklistItem!: boolean;
@@ -58,6 +58,8 @@ export class ReferenceCheckFormComponent implements OnInit {
 		this.formGroup.addControl('referrersFormArray', this.fb.array([]));
 		this.addReferrers({ answer: this.lastAction?.input_definition.answer });
 		this.maximumNumberOfReferences = this.item?.input_definition?.maximum_number_of_references || 1;
+	}
+	ngOnChanges() {
 		this.isFirstLevelInCharge = this.item.incharge.includes(this.item.incharge_levels?.[0]?.incharge?.[0] || '');
 		this.isSecondLevelInCharge = this.item.incharge.includes(this.item.incharge_levels?.[1]?.incharge?.[0] || '');
 	}
