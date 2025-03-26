@@ -203,6 +203,7 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 			notification_enabled,
 			email_variables = [],
 			is_delay,
+			is_delay_hidden,
 			delay,
 		} = this.templateData || {};
 		const {
@@ -242,7 +243,7 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 		this.emailTemplateVariables = email_variables.map((variable: string) => {
 			return '${' + variable + '}';
 		});
-		this.isDelayShown = is_delay;
+		this.isDelayShown = !!is_delay && (is_delay_hidden ?? true);
 		delayEnabledToggleControl?.patchValue(!!delay);
 		this.delayEnabledToggle.value = !!delay;
 		this.delay.answer = !!delay ? [`${delay}`] : [];
