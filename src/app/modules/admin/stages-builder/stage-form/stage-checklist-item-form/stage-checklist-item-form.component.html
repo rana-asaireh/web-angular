@@ -233,6 +233,9 @@
 							class="col-12 col-lg-4 mt-2"
 							(dropDownChanged)="level2InchargeChanged()"
 						></hyr-dynamic-input-painter>
+						<p *ngIf="[REFERENCE_CHECK].includes(selectedInputType)" class="text-color col-12 mt-3">
+							{{ 'settings.stages_builder.references_will_be_included_automatically' | translate }}
+						</p>
 						<hyr-dynamic-input-painter
 							class="col-12 col-lg-4 mt-2"
 							[inputData]="inchargeOfficers"

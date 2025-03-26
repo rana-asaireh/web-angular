@@ -15,17 +15,20 @@ export class ReferenceCheckFeedbackFormComponent implements OnInit {
 	formGroup = new FormGroup({});
 	referenceCheckEasyApprovalDetails?: ReferenceCheckEasyApprovalDetails;
 	referrerFeedback: DynamicInput = {
-		label: 'talent_acquisition.feedback',
+		label: 'talent_acquisition.reference_feedback',
 		type: INPUT_BUILDER_TYPES.FREE_TEXT,
 		key: 'referrer_feedback',
 		validations: {
 			exists: true,
 			min: 10,
+			max: 256,
 		},
 	};
 	applicationId = '';
 	referenceEmail = '';
-	isLoading = false;
+	isSubmitApiLoading = false;
+	isReferenceCheckEasyApprovalDetailsLoading = true;
+
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
 		private route: ActivatedRoute,
@@ -37,21 +40,30 @@ export class ReferenceCheckFeedbackFormComponent implements OnInit {
 	}
 
 	getReferenceCheckEasyApprovalDetails() {
-		this.route.queryParams.subscribe(queryParams => {
-			const { application_id, reference_email } = queryParams || {};
-			this.applicationId = application_id;
-			this.referenceEmail = reference_email;
-			this.talentAcquisitionService
-				.getReferenceCheckEasyApprovalDetails({
-					applicationId: this.applicationId as string,
-					reference_email: this.referenceEmail as string,
-				})
-				.subscribe(data => (this.referenceCheckEasyApprovalDetails = data));
-		});
+		this.route.queryParams.subscribe(
+			queryParams => {
+				this.isReferenceCheckEasyApprovalDetailsLoading = true;
+				const { application_id, reference_email } = queryParams || {};
+				this.applicationId = application_id;
+				this.referenceEmail = reference_email;
+				this.talentAcquisitionService
+					.getReferenceCheckEasyApprovalDetails({
+						applicationId: this.applicationId as string,
+						reference_email: this.referenceEmail as string,
+					})
+					.subscribe(data => {
+						this.referenceCheckEasyApprovalDetails = data;
+						this.isReferenceCheckEasyApprovalDetailsLoading = false;
+					});
+			},
+			() => {
+				this.isReferenceCheckEasyApprovalDetailsLoading = false;
+			},
+		);
 	}
 
 	onFeedbackSubmit() {
-		this.isLoading = true;
+		this.isSubmitApiLoading = true;
 		this.formGroup.markAllAsTouched();
 		if (this.referenceCheckEasyApprovalDetails?.checklist_id) {
 			this.talentAcquisitionService
@@ -69,7 +81,7 @@ export class ReferenceCheckFeedbackFormComponent implements OnInit {
 					},
 					() => {},
 					() => {
-						this.isLoading = false;
+						this.isSubmitApiLoading = false;
 					},
 				);
 		}

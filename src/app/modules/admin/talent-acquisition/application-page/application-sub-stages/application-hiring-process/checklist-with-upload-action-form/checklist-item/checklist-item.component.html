@@ -7,7 +7,7 @@
 			</label>
 		</div>
 		<form *ngIf="formGroup" [formGroup]="formGroup" class="d-flex flex-wrap no-gutters mt-3 gap-1">
-			<div class="my-1" *ngIf="isReferenceCheckType">
+			<div class="my-1 w-100" *ngIf="isReferenceCheckType">
 				<hyr-reference-check-form
 					[formGroup]="formGroup"
 					[editableMode]="editableMode"
