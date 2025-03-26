@@ -161,7 +161,7 @@ export class StagesBuilderService {
 		templateId,
 		joiningDates,
 	}: {
-		form: any;
+		form: FormGroup;
 		customEmails: { email: string; action: string }[];
 		templateId?: string;
 		criteriaFields?: CriteriaField[][];
