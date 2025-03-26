@@ -762,6 +762,11 @@ export class StageChecklistItemFormComponent implements OnInit {
 			...this.dynamicDocument,
 			value: this.itemObject?.input_definition?.dynamic_document,
 		};
+		this.ref.detectChanges();
+		this.form?.patchValue({
+			level1_incharge,
+			level2_incharge,
+		});
 	}
 
 	updateFieldsBasedOnMultiInchargeValue({ checked }: { checked: boolean }): void {
@@ -1694,27 +1699,11 @@ export class StageChecklistItemFormComponent implements OnInit {
 		this.selectedInputType = $event.id;
 		if (this.selectedInputType === REFERENCE_CHECK) {
 			this.resetCheckboxes();
-			this.level1Incharge = {
-				...this.level1Incharge,
-				config: { ...this.level1Incharge.config, isDisabled: true },
-				answer: [`${IN_CHARGE.CANDIDATE}`],
-			};
-			this.level2Incharge = {
-				...this.level2Incharge,
-				config: { ...this.level2Incharge.config, isDisabled: true },
-				answer: [`${IN_CHARGE.RECRUITER}`],
-			};
-		} else {
-			this.level1Incharge = {
-				...this.level1Incharge,
-				config: { ...this.level1Incharge.config, isDisabled: false },
-				answer: [''],
-			};
-			this.level2Incharge = {
-				...this.level2Incharge,
-				config: { ...this.level2Incharge.config, isDisabled: false },
-				answer: [''],
-			};
+			this.ref.detectChanges();
+			this.form?.patchValue({
+				[this.level1Incharge.key]: [IN_CHARGE.CANDIDATE],
+				[this.level2Incharge.key]: [IN_CHARGE.RECRUITER],
+			});
 		}
 		this.updatMultiInchargeVisibility();
 	}

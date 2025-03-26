@@ -208,6 +208,7 @@
 							[inputData]="level1Incharge"
 							[formGroup]="form"
 							class="col-12 col-lg-4 mt-2"
+							[disabled]="[REFERENCE_CHECK].includes(selectedInputType)"
 							(dropDownChanged)="level1InchargeChanged()"
 						></hyr-dynamic-input-painter>
 						<hyr-dynamic-input-painter
@@ -228,6 +229,7 @@
 						<hyr-dynamic-input-painter
 							[inputData]="level2Incharge"
 							[formGroup]="form"
+							[disabled]="[REFERENCE_CHECK].includes(selectedInputType)"
 							class="col-12 col-lg-4 mt-2"
 							(dropDownChanged)="level2InchargeChanged()"
 						></hyr-dynamic-input-painter>
