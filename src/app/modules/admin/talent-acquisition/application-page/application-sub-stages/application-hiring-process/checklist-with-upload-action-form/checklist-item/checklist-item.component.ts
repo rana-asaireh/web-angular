@@ -141,7 +141,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 
 	initializeUserData(): void {
 		const userService = this.currentUserService;
-		const { current_approver, incharge_officers } = this.item ?? {};
+		const { current_approver, incharge_officers } = this.item || {};
 		this.currentUserObject = userService.getUserData().user;
 		this.isSuperAdmin = userService.isSuperAdmin();
 		this.isSiteEmployer = userService.isSiteEmployer();
@@ -151,7 +151,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	}
 
 	processInputDefinition(): void {
-		const { type } = this.item.input_definition ?? {};
+		const { type } = this.item.input_definition || {};
 		switch (type) {
 			case VISA_MANAGEMENT:
 				this.isVisaDropdown = true;
@@ -205,7 +205,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 
 	getLastOfferStageHistory({ lastOfferStageId }: { lastOfferStageId: string }): void {
 		this.applicationDetailService
-			.getApplicationOffersHistory(this.application?._id, lastOfferStageId, false)
+			.getApplicationOffersHistory(this.application?._id, lastOfferStageId, false, false, 'created_at:desc')
 			.subscribe((offersList: JobOffer[]) => {
 				if (offersList.length) {
 					this.initializeDateInput({ selectedDate: offersList[0].approved_by_jobseeker.joining_date });

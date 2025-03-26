@@ -39,6 +39,7 @@ import { DndDropEvent } from 'ngx-drag-drop';
 import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
 import { JoiningDateFieldService } from '@shared/services/joining-date-field.service';
 import { WeightedFormService } from '@modules/admin/stages-builder/stage-form/weighted-form/weighted-form.service';
+import { objectDeepCopy } from '@shared/utilities/object';
 
 @Component({
 	selector: 'hyr-stage-form',

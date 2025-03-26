@@ -226,6 +226,7 @@ export interface StageDto {
 	cc_stakeholders_emails: string[];
 	cc_stakeholders_roles: string[];
 	weighted_form_fields?: WeightedFormField[];
+	selected_joining_dates?: SelectedDate[];
 }
 export interface BulkFeedbackUploadTemplate {
 	bulk_back_to_stage: boolean;

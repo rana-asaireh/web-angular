@@ -630,8 +630,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 
 	checkIfCanShowJoiningDateCheckbox(): void {
 		this.isJoiningDateCheckBoxShown =
-			this.showIsJoiningDateCheckBox &&
-			[this.inputBuilderInputs.DATE].includes(this.formGroup.getRawValue().inputTypes);
+			this.showIsJoiningDateCheckBox && this.inputBuilderInputs.DATE === this.formGroup.getRawValue().inputTypes;
 	}
 
 	removeAllControls(): void {
