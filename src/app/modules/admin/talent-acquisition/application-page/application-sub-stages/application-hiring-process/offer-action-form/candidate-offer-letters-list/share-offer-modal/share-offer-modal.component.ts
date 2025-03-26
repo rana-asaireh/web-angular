@@ -1,12 +1,12 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { FormArray, FormGroup, FormControl } from '@angular/forms';
+import { FormArray, FormControl, FormGroup } from '@angular/forms';
 import { Counter } from '@shared/components/form-inputs/components/counter/counter';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { Approvers } from '@shared/models/hiring-offer.model';
 import { User } from '@shared/models/user.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
-import { UsersService } from '../../../../../../../users/services/users.service';
+import { UsersService } from '@modules/admin/users/services/users.service';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
@@ -174,8 +174,8 @@ export class ShareOfferModalComponent implements OnInit {
 					return approvers?._id;
 				}),
 			);
-			this.approversList.forEach((approvers: Approvers) => {
-				approvers?.approver.forEach((approver: Admin) => {
+			this.approversList.forEach(approvers => {
+				approvers?.approver.forEach(approver => {
 					if (!removeDuplication.has(approver._id)) {
 						removeDuplication.add(approver._id);
 						currentApprovers.push({
@@ -191,10 +191,10 @@ export class ShareOfferModalComponent implements OnInit {
 					currentOption: currentApprovers,
 				});
 
-			this.approversList.map((app: Approvers) => {
+			this.approversList.map(app => {
 				this.approversSchemas.push({
 					...this.approvers,
-					answer: app?.approver.map((approver: Admin) => {
+					answer: app?.approver.map(approver => {
 						return approver._id;
 					}),
 				});
