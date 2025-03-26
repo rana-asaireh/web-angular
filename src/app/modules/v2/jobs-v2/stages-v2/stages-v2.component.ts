@@ -45,8 +45,7 @@ import { CanComponentDeactivate } from '@shared/guards/can-deactivate-guard.guar
 import { BrowsingService } from '@shared/services/browsing.service';
 import { OrgStructure } from '@shared/models/org-structure';
 import { CompanyService } from '@v2/company/_lib/services/company.service';
-import { InterviewDetails, InterviewMeetingDetails } from '@shared/models/interview.model';
-import { InterviewActionFormDetails } from '@shared/models/interview.model';
+import { InterviewDetails, InterviewMeetingDetails, InterviewActionFormDetails } from '@shared/models/interview.model';
 @Component({
 	selector: 'hyr-stages-v2',
 	templateUrl: './stages-v2.component.html',
