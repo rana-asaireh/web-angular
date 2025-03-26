@@ -383,7 +383,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 			const hiringManagers = {};
 			const approvers = {};
 			this.selectedOrgStructure?.levels.forEach((level, index) => {
-				this.onOrgStructureLevelUnitSelected(level, true);
+				this.onOrgStructureLevelUnitSelected({ level, levelIndex: index, firstCall: true });
 				hiringManagers[level._id] = this.formValue.hiring_managers[index]?.admins.map(
 					(admin: Admin) => admin._id,
 				);
@@ -561,7 +561,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 					this.hiringManagers = this.convertAdminsListToOptions(hiringManagersList?.docs);
 					const recruiters: Option[] = this.convertAdminsListToOptions(recruitersList?.docs);
 					const approvers: Option[] = this.convertAdminsListToOptions(adminsList?.docs);
-					this.selectedOrgStructure?.levels?.forEach(level => {
+					this.selectedOrgStructure?.levels?.forEach((level, levelIndex) => {
 						this.hiringManagerInputs.push({
 							key: level._id,
 							label: level.name,
@@ -581,7 +581,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 								currentOption: {},
 							},
 						});
-						this.onOrgStructureLevelUnitSelected(level, true);
+						this.onOrgStructureLevelUnitSelected({ level, levelIndex, firstCall: true });
 						this.ref.detectChanges();
 					});
 					this.recruiters = {
@@ -622,8 +622,15 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 			}
 		});
 	}
-
-	onOrgStructureLevelUnitSelected(level: Level, firstCall?: boolean): void {
+	onOrgStructureLevelUnitSelected({
+		level,
+		levelIndex,
+		firstCall,
+	}: {
+		level: Level;
+		levelIndex: number;
+		firstCall?: boolean;
+	}): void {
 		this.orgStructureLevelUnitSelectedObservable(level, firstCall).subscribe(() => {
 			if (!firstCall) {
 				const selectedUnitId = this.orgStructureLevelControlLevels.get(level._id)?.value;
@@ -631,56 +638,56 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 					return unit._id === selectedUnitId;
 				});
 				if (selectedUnit) {
-					const hiringManagerInputIndex = this.hiringManagerInputs.findIndex(
-						input => input.key === level._id,
-					);
-					if (hiringManagerInputIndex !== -1) {
-						this.hiringManagerInputs[hiringManagerInputIndex] = {
-							...this.hiringManagerInputs[hiringManagerInputIndex],
-							config: {
-								...this.hiringManagerInputs[hiringManagerInputIndex].config,
-								currentOption: selectedUnit.hiring_managers?.map(
-									(hiringManager: Admin, index: number) => {
-										return {
-											id: index,
-											key: hiringManager._id,
-											value: hiringManager.full_name,
-										};
-									},
-								),
-							},
-						};
-						this.approverInputs[hiringManagerInputIndex] = {
-							...this.approverInputs[hiringManagerInputIndex],
-							config: {
-								...this.approverInputs[hiringManagerInputIndex].config,
-								currentOption: selectedUnit.approvers?.map((approver: Admin, index: number) => {
-									return {
-										id: index,
-										key: approver._id,
-										value: approver.full_name,
-									};
-								}),
-							},
-						};
-						this.ref.detectChanges();
-						this.hiringManagersFormGroup.patchValue({
-							[this.hiringManagerInputs[hiringManagerInputIndex].key]: selectedUnit.hiring_managers?.map(
-								(hiringManager: Admin) => hiringManager._id,
-							),
-						});
-						this.approversFormGroup.patchValue({
-							[this.approverInputs[hiringManagerInputIndex].key]: selectedUnit.approvers?.map(
-								(approver: Admin) => approver._id,
-							),
-						});
-					}
+					this.resetHiringManagersAndApproverFromIndex({ levelIndex });
+					this.hiringManagerInputs[levelIndex] = {
+						...this.hiringManagerInputs[levelIndex],
+						config: {
+							...this.hiringManagerInputs[levelIndex].config,
+							currentOption: selectedUnit.hiring_managers?.map((hiringManager: Admin, index: number) => {
+								return {
+									id: index,
+									key: hiringManager._id,
+									value: hiringManager.full_name,
+								};
+							}),
+						},
+					};
+					this.approverInputs[levelIndex] = {
+						...this.approverInputs[levelIndex],
+						config: {
+							...this.approverInputs[levelIndex].config,
+							currentOption: selectedUnit.approvers?.map((approver: Admin, index: number) => {
+								return {
+									id: index,
+									key: approver._id,
+									value: approver.full_name,
+								};
+							}),
+						},
+					};
+					this.ref.detectChanges();
+					this.hiringManagersFormGroup.patchValue({
+						[this.hiringManagerInputs[levelIndex].key]: selectedUnit.hiring_managers?.map(
+							(hiringManager: Admin) => hiringManager._id,
+						),
+					});
+					this.approversFormGroup.patchValue({
+						[this.approverInputs[levelIndex].key]: selectedUnit.approvers?.map(
+							(approver: Admin) => approver._id,
+						),
+					});
 				} else {
-					const inputIndex = this.hiringManagerInputs.findIndex(input => input.key === level._id);
-					this.hiringManagersFormGroup.get(this.hiringManagerInputs[inputIndex]?.key)?.reset();
-					this.approversFormGroup.get(this.approverInputs[inputIndex]?.key)?.reset();
+					this.resetHiringManagersAndApproverFromIndex({ levelIndex });
 				}
 			}
+		});
+	}
+	resetHiringManagersAndApproverFromIndex({ levelIndex }: { levelIndex: number }): void {
+		this.hiringManagerInputs.slice(levelIndex).forEach(input => {
+			this.hiringManagersFormGroup.get(input.key)?.reset();
+		});
+		this.approverInputs.slice(levelIndex).forEach(input => {
+			this.approversFormGroup.get(input.key)?.reset();
 		});
 	}
 

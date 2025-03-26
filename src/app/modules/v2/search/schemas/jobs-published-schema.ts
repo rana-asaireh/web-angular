@@ -54,7 +54,7 @@ export const jobsPublishedSchema: FiltersSchema[] = [
 					hideTopLabel: true,
 				},
 				schemaConfig: {
-					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.FIELD_VALUE,
+					fieldVisibilityDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.FIELD_VALUE,
 				},
 				key: 'contract_period',
 				label: 'contract_periods',
@@ -98,7 +98,7 @@ export const jobsPublishedSchema: FiltersSchema[] = [
 					hideTopLabel: true,
 				},
 				schemaConfig: {
-					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.FIELD_VALUE,
+					fieldVisibilityDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.FIELD_VALUE,
 					deletedOptions: [],
 					affectedFiltersToReset: ['org_structure_units'],
 				},
@@ -115,7 +115,7 @@ export const jobsPublishedSchema: FiltersSchema[] = [
 					hideTopLabel: true,
 				},
 				schemaConfig: {
-					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.FIELD_VALUE,
+					fieldVisibilityDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.FIELD_VALUE,
 					deletedOptions: [],
 				},
 				key: 'org_structure_units',
@@ -137,7 +137,7 @@ export const jobsPublishedSchema: FiltersSchema[] = [
 				answer: [],
 				schemaConfig: {
 					dependsOnWebsiteSettingKeys: ['enable_contract_type'],
-					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
+					fieldVisibilityDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 				},
 			},
 		] as DynamicInput[],

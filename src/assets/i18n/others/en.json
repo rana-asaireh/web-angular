@@ -1,5 +1,6 @@
 {
     "others": {
+        "hide" : "Hide",
         "on_behalf":"on Behalf of",
         "acting_on_behalf_of":"Acting on Behalf of",
         "row": "row",
@@ -230,6 +231,7 @@
         ",": ",",
         "view": "View",
         "end_date":"End Date",
-        "start_date":"Start Date"
+        "start_date":"Start Date",
+        "view_attachment": "View Attachment"
     }
 }

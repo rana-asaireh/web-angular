@@ -2,15 +2,12 @@ export function scrollTo(): void {
 	window.scroll({ top: 0, left: 0, behavior: 'smooth' });
 }
 
+// Added setTimeout execution to ensure dynamic content view is fully rendered before scrolling
 export function scrollToFirstInvalidControl(): void {
-	const firstInvalidControl = document.querySelector('input.ng-invalid');
-	const firstInvalidDropdownControl = document.querySelector('ng-select.ng-invalid');
-
-	if (firstInvalidControl) {
-		scrollToInvalidInput(firstInvalidControl);
-	} else if (firstInvalidDropdownControl) {
-		scrollToInvalidInput(firstInvalidDropdownControl);
-	}
+	setTimeout(() => {
+		const invalidElements = document.querySelectorAll('.invalid-feedback');
+		invalidElements?.[0]?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+	});
 }
 
 export function scrollToInvalidInput(input: Element): void {

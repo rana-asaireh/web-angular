@@ -4,12 +4,13 @@ import { FormGroup } from '@angular/forms';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { JobPostGETModel } from '@shared/models/job-post.model';
+import { JobPostGETModel, JobsListParams } from '@shared/models/job-post.model';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { ModalService } from '@shared/components/modal/modal.service';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Component({
 	selector: 'hyr-apply-to-job-modal',
@@ -24,7 +25,9 @@ export class ApplyToJobModalComponent implements OnInit {
 	@Output() appliedToJob = new EventEmitter<any>();
 	@Output() closeModal = new EventEmitter<any>();
 	formGroup = new FormGroup({});
+	selectedSalaryScaleUnits: string[] = [];
 	currentUserLanguage = '';
+	canShowSalaryScaleDropdowns = false;
 	jobsList: InputBase<string> = new Dropdown({
 		key: 'jobsList',
 		label: 'candidate_search.select_job_key',
@@ -48,18 +51,37 @@ export class ApplyToJobModalComponent implements OnInit {
 		private getFieldTranslation: getFieldTranslationPipe,
 		private ngbModalService: NgbActiveModal,
 		private modalService: ModalService,
+		private websiteSettings: WebsiteSettingsService,
 	) {}
 
 	ngOnInit(): void {
 		this.formGroup.addControl('jobsList', this.inputsGenerator.generateFormControl(this.jobsList));
+		this.getJobsList({
+			jobPostId: this.currentJobPost || '',
+			userId: this.userId || '',
+		});
+		this.canShowSalaryScaleDropdowns = this.websiteSettings.getWebsiteSettings().enable_salary_scale_on_shortlist_candidate;
+	}
 
-		this.getJobsList();
+	salaryScaleUnitsChanged({ selectedSalaryScaleUnits }: { selectedSalaryScaleUnits: string[] }) {
+		this.selectedSalaryScaleUnits = selectedSalaryScaleUnits || [];
+		this.formGroup.controls?.jobsList?.reset();
+		this.getJobsList({
+			salaryScaleUnits: this.selectedSalaryScaleUnits,
+			jobPostId: this.currentJobPost || '',
+			userId: this.userId || '',
+		});
 	}
 
 	// get list of jobs to select the applied stage destination
-	getJobsList(event?: any): any {
+	getJobsList({ term = '', salaryScaleUnits = [], userId = '', jobPostId = '' }: JobsListParams): void {
 		this.candidateSearchService
-			.getJobsList(this.currentJobPost || '', event?.data?.term, this.userId)
+			.getJobsList({
+				jobPostId,
+				term,
+				userId,
+				salaryScaleUnits,
+			})
 			.subscribe((jobsList: any) => {
 				this.jobsList.options = jobsList.docs.map((job: any, index: any) => {
 					return {

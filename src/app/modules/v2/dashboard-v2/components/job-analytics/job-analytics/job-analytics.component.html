@@ -70,6 +70,7 @@
 				(clicked)="handelFilterButton()"
 			></hyr-button>
 			<hyr-button
+				*ngIf="userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_EXPORT_TO_EXCEL]"
 				(clicked)="exportToExcel()"
 				label="dashboard.export"
 				icon="ri-download-line"

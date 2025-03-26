@@ -8,6 +8,7 @@ import { TalentHubService } from '../services/talent-hub.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { environment } from 'src/environments/environment';
 import { RecaptchaService } from 'src/app/modules/auth/recaptcha.service';
+import { NUMBERS_REGEX } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-talent-hub-submission',
@@ -54,7 +55,7 @@ export class TalentHubSubmissionComponent implements OnInit, OnDestroy {
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 		validations: {
 			exists: true,
-			pattern: /^[0-9]+$/,
+			pattern: NUMBERS_REGEX,
 		},
 		config: {
 			custom_error_msg: ['talent_hub.numbers_only'],

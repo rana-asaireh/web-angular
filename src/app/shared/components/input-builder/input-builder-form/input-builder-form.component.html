@@ -20,6 +20,16 @@
 			></hyr-form-input>
 		</div>
 
+		<div *ngIf="showVisibilityConfiguration" class="d-flex flex-column align-items-start row-gap-2 w-100">
+			<div class="fs-16 font-weight-bold">
+				{{ 'settings.form_builder.visibility' | translate }}
+			</div>
+			<hyr-dynamic-input-painter
+				[inputData]="isVisibleToInternalDatabaseView"
+				[formGroup]="formGroup"
+			></hyr-dynamic-input-painter>
+		</div>
+
 		<!--  Validations  -->
 		<div *ngIf="showValidations">
 			<div class="w-100">
@@ -188,7 +198,13 @@
 			<hyr-form-input [form]="formGroup" [input]="inputPlaceHolder"></hyr-form-input>
 		</div>
 
-		<div *ngIf="formGroup.getRawValue().inputTypes === inputBuilderInputs.DROPDOWN_VALUES && !hideMainFields">
+		<div
+			*ngIf="
+				formGroup.getRawValue().inputTypes === inputBuilderInputs.DROPDOWN_VALUES &&
+				!hideMainFields &&
+				dropdownValues
+			"
+		>
 			<hyr-form-input
 				[form]="formGroup"
 				[input]="dropdownValues"

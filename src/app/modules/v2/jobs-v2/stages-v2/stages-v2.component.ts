@@ -45,6 +45,7 @@ import { CanComponentDeactivate } from '@shared/guards/can-deactivate-guard.guar
 import { BrowsingService } from '@shared/services/browsing.service';
 import { OrgStructure } from '@shared/models/org-structure';
 import { CompanyService } from '@v2/company/_lib/services/company.service';
+import { InterviewDetails, InterviewMeetingDetails } from '@shared/models/interview.model';
 import { InterviewActionFormDetails } from '@shared/models/interview.model';
 @Component({
 	selector: 'hyr-stages-v2',
@@ -241,17 +242,19 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 	}
 
 	getJobDetails(jobId: string): void {
-		this.talentAcquisitionService.getJobPostById(jobId).subscribe((data: JobPost) => {
-			this.jobDetails = data;
-			this.prepareJobDisplayData();
-			this.setupStagesList(data.stages_clone);
-			this.getApplicantsList(
-				this.jobId,
-				this.activeStage,
-				this.paginationService.pagination.page,
-				this.urlParams,
-			);
-		});
+		this.talentAcquisitionService
+			.getJobPostById({ id: jobId, agencyId: this.route.snapshot.queryParams?.agency })
+			.subscribe(data => {
+				this.jobDetails = data;
+				this.prepareJobDisplayData();
+				this.setupStagesList(data.stages_clone);
+				this.getApplicantsList(
+					this.jobId,
+					this.activeStage,
+					this.paginationService.pagination.page,
+					this.urlParams,
+				);
+			});
 	}
 
 	candidateMovedToNextStage(): void {
@@ -715,37 +718,43 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 	}
 
 	doBulkInterview(data: any): void {
-		if (
-			this.websiteSettings?.zoom_settings?.enabled &&
-			data.interview_details.meetingLinkType === MEETING_LINK_TYPES.ZOOM &&
-			data.interview_details.meetingLinkSource === MEETING_LINK_SOURCE.GENERATED
-		) {
+		const { interview_details } = data;
+		const { meetingLinkType, meetingLinkSource } = interview_details;
+		const { zoom_settings, msteams_settings, webex_settings, google_meet_settings } = this.websiteSettings || {};
+		const isGeneratedMeetingLink = this.isMeetingLinkSourceGenerated({ meetingLinkSource });
+
+		// TODO: Refactor this to use a switch statement
+		if (zoom_settings?.enabled && meetingLinkType === MEETING_LINK_TYPES.ZOOM && isGeneratedMeetingLink) {
 			this.interviewService.sendZoomRequest(this.websiteSettings).subscribe((accessToken: string | undefined) => {
 				if (accessToken) {
-					data.interview_details.access_token = accessToken;
-					this.submitBulkInterview(data);
+					this.handleAccessToken(accessToken, interview_details, data);
 				}
 			});
 		} else if (
-			this.websiteSettings?.msteams_settings?.enabled &&
-			data.interview_details.meetingLinkType === MEETING_LINK_TYPES.MICROSOFT_TEAMS &&
-			data.interview_details.meetingLinkSource === MEETING_LINK_SOURCE.GENERATED
+			msteams_settings?.enabled &&
+			meetingLinkType === MEETING_LINK_TYPES.MICROSOFT_TEAMS &&
+			isGeneratedMeetingLink
 		) {
 			this.interviewService.sendMsRequest(this.websiteSettings).subscribe(response => {
 				if (response) {
-					data.interview_details.access_token = response.accessToken;
-					this.submitBulkInterview(data);
+					this.handleAccessToken(response?.accessToken, interview_details, data);
+				}
+			});
+		} else if (webex_settings?.enabled && meetingLinkType === MEETING_LINK_TYPES.WEBEX && isGeneratedMeetingLink) {
+			this.interviewService.sendWebexRequest(this.websiteSettings).subscribe(accessToken => {
+				if (accessToken) {
+					this.handleAccessToken(accessToken, interview_details, data);
 				}
 			});
 		} else if (
-			this.websiteSettings?.webex_settings?.enabled &&
-			data.interview_details.meetingLinkType === MEETING_LINK_TYPES.WEBEX &&
-			data.interview_details.meetingLinkSource === MEETING_LINK_SOURCE.GENERATED
+			google_meet_settings?.enabled &&
+			meetingLinkType === MEETING_LINK_TYPES.GOOGLE_MEET &&
+			isGeneratedMeetingLink
 		) {
-			this.interviewService.sendWebexRequest(this.websiteSettings).subscribe(accessToken => {
+			const clientId = this.websiteSettings?.google_meet_settings?.required_fields?.client_id;
+			this.interviewService.sendGoogleMeetRequest({ clientId }).subscribe((accessToken: string | undefined) => {
 				if (accessToken) {
-					data.interview_details.access_token = accessToken;
-					this.submitBulkInterview(data);
+					this.handleAccessToken(accessToken, interview_details, data);
 				}
 			});
 		} else {
@@ -754,26 +763,23 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 	}
 
 	submitBulkInterview(data: any): void {
+		const { interview_details, applications } = data;
+		const { toDate, toTime, timeZone, interviewTimeType, interviewers, approvers } = interview_details;
+
 		const endsAt = dateToTimeZoneUTC(
-			Date.UTC(
-				data.interview_details.toDate.year,
-				data.interview_details.toDate.month - 1,
-				data.interview_details.toDate.day,
-				data.interview_details.toTime.hour,
-				data.interview_details.toTime.minute,
-				0,
-			),
-			data.interview_details.timeZone,
+			Date.UTC(toDate.year, toDate.month - 1, toDate.day, toTime.hour, toTime.minute, 0),
+			timeZone,
 		);
 
 		const interview = {
-			type: data.interview_details.interviewTimeType,
-			interviewers: data.interview_details.interviewers,
-			slots: getInterviewPayloadSlots(data.interview_details),
+			type: interviewTimeType,
+			interviewers,
+			slots: getInterviewPayloadSlots(interview_details),
 			ends_at: endsAt,
+			approvers,
 		};
 		const body = {
-			applications: data.applications,
+			applications,
 			interview_details: interview,
 		};
 		const params = {
@@ -822,11 +828,6 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 		return this.browsingService.checkCanDeactivate({ isCanDeactivate: !this.isPopulatingCv });
 	}
 
-	ngOnDestroy(): void {
-		this.modalService.dismissAll();
-		this.socketSubscription.unsubscribe();
-	}
-
 	checkIfInterviewStage(): void {
 		const bulkInterviewObject = {
 			key: BULK_ACTIONS.INTERVIEW,
@@ -836,5 +837,19 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 		if (this.interviewStage && !this.selectionActions.includes(bulkInterviewObject)) {
 			this.selectionActions.push(bulkInterviewObject);
 		}
+	}
+
+	isMeetingLinkSourceGenerated({ meetingLinkSource }: { meetingLinkSource: string }): boolean {
+		return meetingLinkSource === MEETING_LINK_SOURCE.GENERATED;
+	}
+
+	handleAccessToken(accessToken: string, interview_details: InterviewMeetingDetails, data: InterviewDetails): void {
+		interview_details.access_token = accessToken;
+		this.submitBulkInterview(data);
+	}
+
+	ngOnDestroy(): void {
+		this.modalService.dismissAll();
+		this.socketSubscription.unsubscribe();
 	}
 }
