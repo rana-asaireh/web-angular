@@ -8,7 +8,6 @@ import { JobPostListService } from '../job-post-list.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { SocialMediaSettings } from '@shared/models/social-media-settings';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
-import { getAlpha } from '@shared/utilities/url';
 
 @Component({
 	selector: 'hyr-share-with-job-providers-modal',
@@ -95,7 +94,7 @@ export class ShareWithJobProvidersModalComponent implements OnInit {
 	}
 
 	get url(): string {
-		return window.location.origin + getAlpha() + '/jobs/details/' + this.jobPostId;
+		return window.location.origin + '/jobs/details/' + this.jobPostId;
 	}
 
 	getLatestShare(service: JobPostingServiceGetModel): ExternalShare | undefined {

@@ -19,6 +19,7 @@ import {
 	BulkFeedbackFileUploadCandidatesEmailListCheck,
 	BulkFeedbackUploadTemplate,
 	Stage,
+	WeightedFormAutoCalculatedFields,
 	WeightedFormField,
 	WeightedFormItemPayload,
 } from '@shared/models/stages.model';
@@ -64,6 +65,7 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { generateDateObject } from '@shared/utilities/dates';
 import { JobPost } from '@shared/models/job-post-item.model';
+import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 
 @Injectable({
 	providedIn: 'root',
@@ -85,6 +87,7 @@ export class TalentAcquisitionService {
 		private modalService: NgbModal,
 		private toastService: ToastService,
 		private translateService: TranslateService,
+		private getFieldTranslation: getFieldTranslationPipe,
 	) {}
 
 	/**
@@ -1098,6 +1101,22 @@ export class TalentAcquisitionService {
 				map((data: WeightedFormField) => {
 					return data;
 				}),
+			);
+	}
+
+	getWeightedFormCriterias(): Observable<WeightedFormAutoCalculatedFields[]> {
+		return this.http
+			.get<WeightedFormAutoCalculatedFields[]>(
+				apiPaths.admin.talentAcquisition.weightedForm.getWeightedFormCriteria,
+			)
+			.pipe(
+				map(data =>
+					data.map(field => ({
+						...field,
+						key: field.name ?? '',
+						name: this.getFieldTranslation.transform(field),
+					})),
+				),
 			);
 	}
 }

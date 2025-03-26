@@ -253,8 +253,6 @@ export class HiringProgramService {
 				? INPUT_BUILDER_TYPES.DROPDOWN_VALUES
 				: INPUT_BUILDER_TYPES.DROPDOWN_LIST;
 
-		comparisonValues.keyReference = Math.random();
-
 		return comparisonValues;
 	}
 

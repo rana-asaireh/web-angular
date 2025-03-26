@@ -88,10 +88,11 @@ export class ProfileService {
 					}
 				},
 				language: (langs: [string | { language: unknown; level: string }]) => {
+					const comma = this.translateService.instant('others.comma_v4');
 					let text = '';
 					langs?.forEach((lang: any, index: number) => {
 						text +=
-							(index ? ', ' : '') +
+							(index ? comma : '') +
 							(lang?.language?.translations?.[this.currentUser.getCurrentLanguage().toUpperCase()]
 								?.job_seeker || lang?.language?.job_seeker) +
 							' (' +

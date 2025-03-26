@@ -1,6 +1,6 @@
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
@@ -9,7 +9,14 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import { ActionCategory, CheckListItem, CustomEmail, Stage, StageAction } from '@shared/models/stages.model';
+import {
+	ActionCategory,
+	CheckListItem,
+	CriteriaField,
+	CustomEmail,
+	Stage,
+	StageAction,
+} from '@shared/models/stages.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { combineLatest, Observable } from 'rxjs';
@@ -19,7 +26,6 @@ import { StageChecklistItemFormComponent } from './stage-checklist-item-form/sta
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { DynamicInput, SearchEvent } from '@shared/models/dynamic-input.model';
-import { Location } from '@angular/common';
 import { DYNAMIC_DOCUMENT, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { STAGE_ACTIONS } from '@shared/constants/stages';
 import { OfferLetterService } from '../../offer-settings/offer-letter/service/offer-letter.service';
@@ -32,6 +38,7 @@ import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
 import { DndDropEvent } from 'ngx-drag-drop';
 import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
 import { objectDeepCopy } from '@shared/utilities/object';
+import { WeightedFormService } from '@modules/admin/stages-builder/stage-form/weighted-form/weighted-form.service';
 
 @Component({
 	selector: 'hyr-stage-form',
@@ -42,6 +49,7 @@ export class StageFormComponent implements OnInit {
 	id = '';
 	today = new Date();
 	form: FormGroup | null = null;
+	criteriaFields: CriteriaField[][] = [];
 	name: InputBase<string> = new TextBox({
 		key: 'name',
 		label: '',
@@ -226,7 +234,7 @@ export class StageFormComponent implements OnInit {
 
 	constructor(
 		private route: ActivatedRoute,
-		private location: Location,
+		private router: Router,
 		private inputsGeneratorService: InputsGeneratorService,
 		private stagesBuilderService: StagesBuilderService,
 		private modalService: NgbModal,
@@ -237,6 +245,7 @@ export class StageFormComponent implements OnInit {
 		private ref: ChangeDetectorRef,
 		private offerLetterService: OfferLetterService,
 		private salaryScaleService: SalaryScaleService,
+		private weightedFormService: WeightedFormService,
 	) {}
 
 	ngOnInit(): void {
@@ -289,6 +298,7 @@ export class StageFormComponent implements OnInit {
 			this.selectedAction =
 				actions.find(action => action._id === (stageDetails.actions && stageDetails.actions[0]._id)) || null;
 		}
+		this.criteriaFields = this.weightedFormService.fillCriteriaFields({ stageDetails });
 		this.customEmails = this.prepareCustomEmails(stageDetails.custom_emails || []);
 		this.setactionDropdownsOptions(actions);
 		this.form?.patchValue({
@@ -524,15 +534,19 @@ export class StageFormComponent implements OnInit {
 		);
 	}
 
+	redirectToTemplateDetails(): void {
+		this.router.navigate([`/admin/stages-builder/templates/update/${this.templateId}`]);
+	}
+
 	createStage(): void {
 		this.form?.markAllAsTouched();
 		if (this.form?.valid) {
 			const payload = {
-				stage: this.stagesBuilderService.formatFormModelToAPIModel(
-					this.form,
-					this.customEmails,
-					this.templateId,
-				),
+				stage: this.stagesBuilderService.formatFormModelToAPIModel({
+					form: this.form,
+					customEmails: this.customEmails,
+					templateId: this.templateId,
+				}),
 				categories: this.categories?.length
 					? this.categories.map((category: ActionCategory) => this.getCategoryPayload(category, true))
 					: undefined,
@@ -544,7 +558,7 @@ export class StageFormComponent implements OnInit {
 						classname: 'bg-success text-light',
 					});
 					this.creatingNewStage = false;
-					this.location.back();
+					this.redirectToTemplateDetails();
 				},
 				() => {
 					this.creatingNewStage = false;
@@ -555,16 +569,29 @@ export class StageFormComponent implements OnInit {
 
 	updateStage(): void {
 		this.form?.markAllAsTouched();
+		if (this.isWeightedFormStageAction) {
+			const isCriteriaFieldsValid = this.weightedFormService.validateCriteriaFields({
+				criteriaFields: this.criteriaFields,
+				formGroup: this.form,
+			});
+			if (!isCriteriaFieldsValid) {
+				return;
+			}
+		}
 		if (this.form?.valid) {
 			const payload = {
-				stage: this.stagesBuilderService.formatFormModelToAPIModel(this.form, this.customEmails),
+				stage: this.stagesBuilderService.formatFormModelToAPIModel({
+					form: this.form,
+					customEmails: this.customEmails,
+					criteriaFields: this.criteriaFields,
+				}),
 			};
 			this.stagesBuilderService.updateStage(this.id, payload as any).subscribe(
 				_ => {
 					this.toastService.show(this.translate.instant('settings.stages_builder.updated_successfully'), {
 						classname: 'bg-success text-light',
 					});
-					this.location.back();
+					this.redirectToTemplateDetails();
 				},
 				() => {},
 			);

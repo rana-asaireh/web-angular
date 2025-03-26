@@ -1,4 +1,9 @@
-<hyr-modal-wrapper [modalSchema]="modalSchema" (closeButtonClicked)="modal.dismiss(false)" (submitClicked)="submit()">
+<hyr-modal-wrapper
+	[modalSchema]="modalSchema"
+	(closeButtonClicked)="modal.dismiss(false)"
+	(submitClicked)="submit()"
+	[isLoading]="isLoading"
+>
 	<ng-template #itemTemplate>
 		<div
 			*ngIf="

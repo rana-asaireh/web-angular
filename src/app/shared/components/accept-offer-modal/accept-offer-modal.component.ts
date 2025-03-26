@@ -101,6 +101,7 @@ export class AcceptOfferModalComponent implements OnInit, OnDestroy {
 	}
 
 	submit(): void {
+		this.formGroup.markAllAsTouched();
 		if (this.isJoiningDateRequired) {
 			this.formGroup.value.joining_date = yearMonthDay(this.formGroup.value.joining_date);
 		}
