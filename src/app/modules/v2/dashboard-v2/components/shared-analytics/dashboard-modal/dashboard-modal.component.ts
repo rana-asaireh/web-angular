@@ -68,7 +68,8 @@ export class DashboardModalComponent implements OnInit {
 	ngOnInit(): void {
 		this.modalSchema = {
 			title: this.title,
-			type: 'info',
+			isCloseButtonShown: false,
+			isSubmitButtonShown: false,
 		};
 		this.searchInput = {
 			key: this.searchKey,
