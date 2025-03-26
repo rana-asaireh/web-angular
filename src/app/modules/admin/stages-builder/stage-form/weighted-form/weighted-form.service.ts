@@ -81,6 +81,20 @@ export class WeightedFormService {
 				removeControllerOnDestroy: true,
 			},
 		},
+		{
+			key: 'editable',
+			label: 'settings.stages_builder.editable',
+			type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+			schemaConfig: {
+				fieldVisibilityDependsOn: 'auto_calculated',
+				action: INPUT_DEPENDENCY_ACTIONS.SHOW,
+			},
+			config: {
+				isSwitch: false,
+				hideTopLabel: true,
+				removeControllerOnDestroy: true,
+			},
+		},
 	];
 
 	autoCalculated: DynamicInput = {
@@ -157,7 +171,7 @@ export class WeightedFormService {
 		weightedFieldsData: WeightedFormField[];
 		controlName: string;
 	}): void {
-		weightedFieldsData.forEach(({ weight, translations, auto_calculated, criteria_id }) => {
+		weightedFieldsData.forEach(({ weight, translations, auto_calculated, criteria_id, editable }) => {
 			this.addWeightedFormField({
 				formGroup,
 				item: {
@@ -165,11 +179,12 @@ export class WeightedFormService {
 					nameInEnglish: translations && translations.EN ? translations.EN.name ?? '' : '',
 					nameInArabic: translations && translations.AR ? translations.AR.name ?? '' : '',
 					auto_calculated: !!auto_calculated,
+					editable: !!editable,
 					criteria_id: criteria_id ?? '',
 				},
 				keys: !auto_calculated
 					? ['weight', 'nameInEnglish', 'nameInArabic', 'auto_calculated']
-					: ['weight', 'auto_calculated', 'criteria_id'],
+					: ['weight', 'auto_calculated', 'criteria_id', 'editable'],
 				controlName,
 			});
 		});

@@ -21,6 +21,7 @@ export class OrgUnitExtraApproversComponent {
 			? 'settings.org_structure.unit.add_extra_approvers'
 			: 'settings.org_structure.unit.edit_extra_approvers',
 		submitLabel: 'others.add_now',
+		scrollable: false,
 	};
 
 	constructor(

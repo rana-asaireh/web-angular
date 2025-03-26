@@ -556,7 +556,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		this.totalBenefitsValue = parseFloat(String(calculatedBenefits.sum));
 		this.noBenefits = !benefits?.length;
 		if (!this.noBenefits) {
-			const mainHeaders = `${this.tableStyle}<table class="main-table"> <tbody>
+			const mainHeaders = `<div>${this.tableStyle}<table class="main-table"> <tbody>
 			<tr ${this.cellBorder}>
 			<!--we need to keep this in english always for ltr-->
 			<th ${this.cellBorder} class="ltr">${this.translateService.instant('settings.offer_settings.salary_benefits_en')}</th>
@@ -859,7 +859,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			}
 
 			this.benefitsList += `</tbody>
-</tbody></table>`;
+</tbody></table></div>`;
 		}
 		this.formGroup.controls.benefitsInput.patchValue(this.formatBenefitsTable(['arabic-words', 'english-words']));
 	}
@@ -1536,7 +1536,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		if (!orgStructureUnits) {
 			return '';
 		}
-		let orgStructureUnitsString = `${this.tableStyle} <table class="main-table"><tbody>`;
+		let orgStructureUnitsString = `<div>${this.tableStyle} <table class="main-table"><tbody>`;
 		orgStructureUnits.forEach(orgStructureUnit => {
 			orgStructureUnitsString += '<tr>';
 			if (className === 'ltr' || !className) {
@@ -1547,7 +1547,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			}
 			orgStructureUnitsString += '<tr/>';
 		});
-		orgStructureUnitsString += '</tbody></table>';
+		orgStructureUnitsString += '</tbody></table></div>';
 		return orgStructureUnitsString;
 	}
 
@@ -1568,7 +1568,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			return '';
 		}
 
-		let salaryScaleUnitsString = `${this.tableStyle}<table class="main-table"><tbody>`;
+		let salaryScaleUnitsString = `<div>${this.tableStyle}<table class="main-table"><tbody>`;
 		selectedSalaryScaleUnits.forEach((salaryScaleUnit: Option) => {
 			salaryScaleUnitsString += '<tr>';
 			if (className === 'ltr' || !className) {
@@ -1579,7 +1579,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			}
 			salaryScaleUnitsString += '<tr/>';
 		});
-		salaryScaleUnitsString += '</tbody></table>';
+		salaryScaleUnitsString += '</tbody></table></div>';
 		return salaryScaleUnitsString;
 	}
 

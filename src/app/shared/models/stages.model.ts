@@ -225,7 +225,6 @@ export interface StageDto {
 	is_exportable: boolean;
 	cc_stakeholders_emails: string[];
 	cc_stakeholders_roles: string[];
-	selected_joining_dates?: SelectedDate[];
 	weighted_form_fields?: WeightedFormField[];
 }
 export interface BulkFeedbackUploadTemplate {
@@ -272,6 +271,7 @@ export interface WeightedFormField {
 	_id?: string;
 	criteria_id?: string;
 	criteria_fields?: CriteriaField[];
+	editable?: boolean;
 }
 
 export interface WeightedFormAutoCalculatedFields {
