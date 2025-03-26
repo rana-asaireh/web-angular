@@ -151,6 +151,12 @@ export class UsersService {
 		return this.http.get<ApiResponse>(apiPaths.admin.users.loginCheck);
 	}
 
+	checkIfinternalCandidate({ email }: { email: string }): Observable<{ is_internal_candidate: boolean }> {
+		return this.http.get<{ is_internal_candidate: boolean }>(
+			apiPaths.admin.users.isInternalCandidate.replace('{email}', email),
+		);
+	}
+
 	mapUsersToOptions(users: User[] | Admin[]): Option[] {
 		return users.map(user => {
 			return {
