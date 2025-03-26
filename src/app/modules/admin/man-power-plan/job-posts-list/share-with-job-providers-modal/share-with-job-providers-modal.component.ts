@@ -94,7 +94,7 @@ export class ShareWithJobProvidersModalComponent implements OnInit {
 	}
 
 	get url(): string {
-		return window.location.origin +'/jobs/details/' + this.jobPostId;
+		return window.location.origin + '/jobs/details/' + this.jobPostId;
 	}
 
 	getLatestShare(service: JobPostingServiceGetModel): ExternalShare | undefined {
