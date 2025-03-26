@@ -30,7 +30,7 @@ export class SelectionBarComponent implements OnInit, OnChanges {
 	allSelected = false;
 	selectFirstPage = new Checkbox({
 		key: 'selectFirstPage',
-		label: 'man_power_plan.select_first_page',
+		label: 'man_power_plan.select_current_page',
 		value: false,
 		config: {
 			hideTopLabel: true,
@@ -85,7 +85,7 @@ export class SelectionBarComponent implements OnInit, OnChanges {
 
 	updateSelectionCounter(): void {
 		if (!this.numberOfSelectedItems) {
-			this.selectFirstPage.label = 'man_power_plan.select_first_page';
+			this.selectFirstPage.label = 'man_power_plan.select_current_page';
 		}
 	}
 
@@ -109,7 +109,7 @@ export class SelectionBarComponent implements OnInit, OnChanges {
 		this.form?.controls?.selectFirstPage?.setValue(false);
 		this.form?.controls?.selectAllPagesInput?.setValue(false);
 		this.selectFirstPage.value = false;
-		this.selectFirstPage.label = 'man_power_plan.select_first_page';
+		this.selectFirstPage.label = 'man_power_plan.select_current_page';
 		this.numberOfSelectedItems = 0;
 		this.allSelected = false;
 		this.resetValues.emit();
