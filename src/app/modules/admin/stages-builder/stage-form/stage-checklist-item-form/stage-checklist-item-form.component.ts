@@ -871,6 +871,10 @@ export class StageChecklistItemFormComponent implements OnInit {
 			...this.inchargeLevelsCounter,
 			value: this.itemObject?.incharge_levels.length || 1,
 		};
+		this.dynamicInputLevelsCounter = {
+			...this.dynamicInputLevelsCounter,
+			value: this.itemObject?.additional_inputs?.length || 1,
+		};
 
 		this.form = this.inputsGeneratorService.generateFormGroup([
 			this.name,
@@ -1471,7 +1475,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 				order: this.itemObject?.order,
 				request_on_demand: !!formValue.request_on_demand,
 				...(this.hasApprovers && this.stagesBuilderService.splitStakeholdersEmailsAndRoles(formValue)),
-				additional_inputs: this.getAdditionalInputDefinitions(),
+				additional_inputs: this.selectedInputType === COMPOSITE ? this.getAdditionalInputDefinitions() : [],
 			});
 		}
 	}
