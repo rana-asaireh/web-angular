@@ -1315,6 +1315,14 @@ export class StageChecklistItemFormComponent implements OnInit {
 			const formValue = this.form.getRawValue();
 			const isDocument = !!formValue.document;
 			const incharge = this.getInchargeLevels();
+			if (this.selectedInputType === REFERENCE_CHECK && incharge?.[0]?.incharge) {
+				incharge.push({
+					order: 2,
+					incharge_officers: [],
+					incharge: formValue.level2_incharge,
+				});
+				incharge[0].incharge = formValue.level1_incharge;
+			}
 			if (this.hasInchargeCandidateOrIsTwoWayUpload({ inchargeLevels: incharge })) {
 				formValue.available_for_job_seeker = false;
 			}

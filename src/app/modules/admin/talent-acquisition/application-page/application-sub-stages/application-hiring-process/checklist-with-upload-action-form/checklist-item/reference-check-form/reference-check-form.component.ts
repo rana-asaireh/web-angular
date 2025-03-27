@@ -72,7 +72,7 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 		} else {
 			answer.forEach(item => {
 				const referenceCheckFormData = item.split(',');
-				if (referenceCheckFormData?.[3] === 'submitted') {
+				if (referenceCheckFormData?.length === 3 || referenceCheckFormData?.[3] === 'submitted') {
 					this.completedForms.push(true);
 				} else {
 					this.completedForms.push(false);
