@@ -37,10 +37,11 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 	referrerFeedback: DynamicInput = {
 		type: INPUT_BUILDER_TYPES.FREE_TEXT,
 		key: 'referrer_feedback',
-		label: 'talent_acquisition.feedback',
+		label: 'talent_acquisition.reference_feedback',
 		validations: {
 			exists: true,
 			min: 10,
+			max: 256,
 		},
 		config: {
 			removeControllerOnDestroy: true,
@@ -71,7 +72,7 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 		} else {
 			answer.forEach(item => {
 				const referenceCheckFormData = item.split(',');
-				if (referenceCheckFormData?.length === 3) {
+				if (referenceCheckFormData?.[3] === 'submitted') {
 					this.completedForms.push(true);
 				} else {
 					this.completedForms.push(false);

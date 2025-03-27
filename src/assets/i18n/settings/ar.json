@@ -1621,7 +1621,8 @@
             "criteria_name": "المعيار",
             "weighted_form_submitted_successfully": "تم ارسال النموذج المعتمد على الأوزان بنجاح",
             "auto_calculated": "حساب المعيار تلقائيا",
-            "configuration": "إعدادات حساب المعيار"
+            "configuration": "إعدادات حساب المعيار",
+            "references_will_be_included_automatically": "سيتم تضمين المراجع تلقائيًا"
         },
         "job_questions": {
             "name_v1": "الاسم",
@@ -1822,8 +1823,8 @@
                 "delete_form_modal_text": "هل أنت متأكد أنك تريد حذف التصنيف {{category}}؟",
                 "restore_form_modal_text": "هل أنت متأكد أنك تريد استعادة التصنيف {{category}}؟"
             },
-            "reference_check": "Reference Check",
-            "maximum_number_of_references": "Maximum Number Of References"
+            "reference_check": "التحقق من المرجع",
+            "maximum_number_of_references": "الحد الأقصى لعدد المراجع"
         },
         "dictionary": {
             "Multi employer": "أرباب العمل",
