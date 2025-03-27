@@ -994,7 +994,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			];
 		}
 		if (this.isReferenceCheckType) {
-			return generateReferenceCheckAnswer({ formValue: this.formGroup?.value?.referrersFormArray });
+			return generateReferenceCheckAnswer({ formValue: this.formGroup?.getRawValue()?.referrersFormArray });
 		}
 		return [formValues[this.item.input_definition?.label || '']];
 	}
