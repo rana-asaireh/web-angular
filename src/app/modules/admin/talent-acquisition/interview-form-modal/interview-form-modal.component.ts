@@ -9,6 +9,7 @@ import { FormGroup } from '@angular/forms';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { TalentAcquisitionService } from '../services/talent-acquisition.service';
 import { ToastService } from '@shared/services/toast/toast.service';
+import { INTERVIEW_TIME_TYPE } from '@shared/constants/stages';
 
 @Component({
 	selector: 'hyr-interview-form-modal',
@@ -58,14 +59,19 @@ export class InterviewFormModalComponent implements OnInit {
 	submit(): void {
 		this.interviewForm.markAllAsTouched();
 		this.interviewFormSubmitted = true;
+		const formValue = this.interviewForm.value;
 		scrollToFirstInvalidControl();
-		if (this.interviewForm.valid) {
+		if (
+			this.interviewForm.valid &&
+			(formValue?.interviewTimeType === INTERVIEW_TIME_TYPE.FIXED || Object.keys(this.selectedDates).length)
+		) {
 			this.inviteCandidate();
 		}
 	}
 
 	inviteCandidate(): void {
 		const formValue = this.interviewForm.value;
+		this.isSubmitButtonEnabled = false;
 		this.interviewService
 			.checkInterviewersAvailability({
 				formValue,
@@ -75,13 +81,15 @@ export class InterviewFormModalComponent implements OnInit {
 				next: () => {
 					this.interviewService.getInterviewAccessTokenDependingOnMeetingType({ formValue }).subscribe({
 						next: () => {
-							this.isSubmitButtonEnabled = false;
 							this.submitInviteInterview();
 						},
 						error: () => {
 							this.isSubmitButtonEnabled = true;
 						},
 					});
+				},
+				error: () => {
+					this.isSubmitButtonEnabled = true;
 				},
 			});
 	}
