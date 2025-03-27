@@ -195,6 +195,7 @@ export const UNLIMITED_LIST_LIMIT = 1000;
 export const VISA_MANAGEMENT = 'visa_management';
 export const DYNAMIC_DOCUMENT = 'dynamic_document';
 export const BAYANATI_GRADE = 'bayanati_grade';
+export const REFERENCE_CHECK = 'reference_check';
 export const TEXT_INPUT_DEFAULT_MIN_MAX = {
 	min: 1,
 	max: 1000,

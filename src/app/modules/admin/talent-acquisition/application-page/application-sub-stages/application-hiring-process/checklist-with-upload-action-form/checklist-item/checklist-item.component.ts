@@ -43,6 +43,7 @@ import {
 	DROPDOWN_VALUES_SECTION_TYPES,
 	DYNAMIC_DOCUMENT,
 	INPUT_BUILDER_TYPES,
+	REFERENCE_CHECK,
 	VISA_MANAGEMENT,
 } from '@shared/constants/inputs';
 import { CHECKLIST_STATUS, CHECKLIST_STATUS_CODE, STAGE_ACTIONS } from '@shared/constants/stages';
@@ -53,6 +54,7 @@ import { MODAL_TYPES, ModalComponent } from '@shared/components/modal/modal.comp
 import { isNotNullable } from '@shared/utilities/object';
 import { ApplicationDetailService } from '@modules/admin/talent-acquisition/application-page/application-detail.service';
 import { JoiningDateFieldService } from '@shared/services/joining-date-field.service';
+import { generateReferenceCheckAnswer } from '@shared/utilities/reference-check-utils';
 
 @Component({
 	selector: 'hyr-checklist-item',
@@ -112,6 +114,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	isSiteEmployer = false;
 	APPROVAL_STATUS = APPROVAL_STATUS;
 	canShareChecklistWithIncharge = false;
+	isReferenceCheckType = false;
 
 	constructor(
 		public checklistItemService: ChecklistItemService,
@@ -168,6 +171,9 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			case BAYANATI_GRADE:
 				this.isBayanatiGrade = true;
 				this.loadBayanatiGradOptions();
+				break;
+			case REFERENCE_CHECK:
+				this.isReferenceCheckType = true;
 				break;
 			default:
 				this.handleStandardInputDefinition();
@@ -625,6 +631,14 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 						(this.lastAction.response?.status === CHECKLIST_STATUS_CODE.REJECTED && userInCharge) ||
 						(this.item.input_definition?.type === DYNAMIC_DOCUMENT && canDoActionOnDynamicDocument)
 					);
+				}
+			} else if (this.isReferenceCheckType) {
+				if (this.itemValue) {
+					return this.checklistItemService.isCurrentUserIncharge({
+						checklistItem: this.itemValue.checklist,
+					});
+				} else {
+					return this.checklistItemService.isCurrentUserIncharge({ checklistItem: this.item });
 				}
 			} else {
 				// here we need to check if item has value, if yes, then the user who set that value can change it only, if there is no value, then any one can set it
@@ -1089,6 +1103,9 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 					',' +
 					(formValues[this.item.input_definition.label] || ''),
 			];
+		}
+		if (this.isReferenceCheckType) {
+			return generateReferenceCheckAnswer({ formValue: this.formGroup?.value?.referrersFormArray });
 		}
 		return [formValues[this.item.input_definition?.label || '']];
 	}

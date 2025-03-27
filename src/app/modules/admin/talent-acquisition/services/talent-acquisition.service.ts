@@ -66,6 +66,7 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { generateDateObject } from '@shared/utilities/dates';
 import { JobPost } from '@shared/models/job-post-item.model';
 import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
+import { ReferenceCheckEasyApprovalDetails } from '@shared/models/reference-check';
 import { ExtraFieldsService } from '@modules/v2/extra-fields-v2/services/extra-fields.service';
 import { getInterviewPayloadSlots } from '@shared/utilities/interview-utils';
 
@@ -1154,5 +1155,35 @@ export class TalentAcquisitionService {
 					})),
 				),
 			);
+	}
+
+	getReferenceCheckEasyApprovalDetails({
+		applicationId,
+		reference_email,
+	}: {
+		applicationId: string;
+		reference_email: string;
+	}) {
+		return this.http.get<ReferenceCheckEasyApprovalDetails>(
+			apiPaths.admin.talentAcquisition.getReferenceCheckEasyApproval.replace('{application_id}', applicationId),
+			{ params: { reference_email } },
+		);
+	}
+
+	sendReferenceCheckEasyApprovalDetails({
+		applicationId,
+		reference_email,
+		reference_feedback,
+		checklist_id,
+	}: {
+		applicationId: string;
+		reference_email: string;
+		reference_feedback: string;
+		checklist_id: string;
+	}) {
+		return this.http.post<ReferenceCheckEasyApprovalDetails>(
+			apiPaths.admin.talentAcquisition.getReferenceCheckEasyApproval.replace('{application_id}', applicationId),
+			{ reference_email, reference_feedback, checklist_id },
+		);
 	}
 }

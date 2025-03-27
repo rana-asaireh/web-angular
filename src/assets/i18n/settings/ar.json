@@ -1630,6 +1630,7 @@
             "auto_calculated": "حساب المعيار تلقائيا",
             "configuration": "إعدادات حساب المعيار",
             "editable": "قابل للتعديل",
+            "references_will_be_included_automatically": "سيتم تضمين المراجع تلقائيًا",
             "selecting_joining_date": "اختيار تاريخ الانضمام",
             "select_joining_date": "حدد تاريخ الانضمام"
         },
@@ -1831,6 +1832,8 @@
                 "delete_form_modal_text": "هل أنت متأكد أنك تريد حذف التصنيف {{category}}؟",
                 "restore_form_modal_text": "هل أنت متأكد أنك تريد استعادة التصنيف {{category}}؟"
             },
+            "reference_check": "التحقق من المرجع",
+            "maximum_number_of_references": "الحد الأقصى لعدد المراجع",
              "view_calender": "عرض التقويم",
             "joining_date": "تاريخ الانضمام"
         },

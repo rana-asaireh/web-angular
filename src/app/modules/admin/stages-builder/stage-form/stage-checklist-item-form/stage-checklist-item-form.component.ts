@@ -28,6 +28,7 @@ import {
 	INPUT_BUILDER_TYPES,
 	IS_EXPORTABLE_ALLOW_LIST,
 	PDF_EXTENSIONS,
+	REFERENCE_CHECK,
 	VISA_MANAGEMENT,
 } from '@shared/constants/inputs';
 import { HIDDEN_FIELDS } from '@shared/constants/general';
@@ -466,6 +467,10 @@ export class StageChecklistItemFormComponent implements OnInit {
 			key: DYNAMIC_DOCUMENT,
 			value: DYNAMIC_DOCUMENT,
 		},
+		{
+			key: REFERENCE_CHECK,
+			value: REFERENCE_CHECK,
+		},
 	];
 	multiInchargeAvailableInputs = [{ key: DYNAMIC_DOCUMENT, value: DYNAMIC_DOCUMENT }];
 	availableAdditionalInputOptions = this.additionalInputOptions;
@@ -495,6 +500,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 		'officerCanConfirm',
 		'officer_approvers',
 	];
+	REFERENCE_CHECK = REFERENCE_CHECK;
 
 	constructor(
 		public modal: NgbActiveModal,
@@ -789,6 +795,11 @@ export class StageChecklistItemFormComponent implements OnInit {
 			...this.dynamicDocument,
 			value: this.itemObject?.input_definition?.dynamic_document,
 		};
+		this.ref.detectChanges();
+		this.form?.patchValue({
+			level1_incharge,
+			level2_incharge,
+		});
 	}
 
 	updateFieldsBasedOnMultiInchargeValue({ checked }: { checked: boolean }): void {
@@ -1363,20 +1374,29 @@ export class StageChecklistItemFormComponent implements OnInit {
 	closePopup(): void {
 		this.form?.markAllAsTouched();
 		this.inChargeRequiredError = !this.isInChargeValid();
-
 		const isApprover = this.getCanConfirm(this.form?.getRawValue());
 		this.canApproveError = this.isCanApproveRequired() && !this.hasApprovers;
 		if (this.form?.value?.inputTypes !== DYNAMIC_DOCUMENT) {
 			this.form?.removeControl(this.dynamicDocument.key);
 		}
-		if (!this.form?.value?.document || !this.form?.value?.two_way_upload) {
-			this.form?.removeControl(this.level1Incharge.key);
+		if (
+			this.selectedInputType !== REFERENCE_CHECK &&
+			(!this.form?.value?.document || !this.form?.value?.two_way_upload)
+		) {
 			this.form?.removeControl(this.level1Incharge.key);
 		}
 		if (this.form?.valid && !this.inChargeRequiredError && !this.canApproveError) {
 			const formValue = this.form.getRawValue();
 			const isDocument = !!formValue.document;
 			const incharge = this.getInchargeLevels();
+			if (this.selectedInputType === REFERENCE_CHECK && incharge?.[0]?.incharge) {
+				incharge.push({
+					order: 2,
+					incharge_officers: [],
+					incharge: formValue.level2_incharge,
+				});
+				incharge[0].incharge = formValue.level1_incharge;
+			}
 			if (this.hasInchargeCandidateOrIsTwoWayUpload({ inchargeLevels: incharge })) {
 				formValue.available_for_job_seeker = false;
 			}
@@ -1394,7 +1414,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 				available_for_job_seeker: !!formValue.available_for_job_seeker,
 				required_field: !!formValue.required_field,
 				incharge:
-					formValue.document && formValue.two_way_upload
+					(formValue.document && formValue.two_way_upload) || this.selectedInputType === REFERENCE_CHECK
 						? [...formValue.level1_incharge, ...formValue.level2_incharge]
 						: undefined,
 				can_confirm: isApprover,
@@ -1624,9 +1644,10 @@ export class StageChecklistItemFormComponent implements OnInit {
 		const incharge = this.getInCharge(this.form?.getRawValue());
 		// if we have two way upload checked, then we need it to be exactly two incharge
 		if (
-			incharge &&
-			this.form?.getRawValue()[this.documentUpload.key] &&
-			this.form?.getRawValue()[this.twoWayUpload.key]
+			(incharge &&
+				this.form?.getRawValue()[this.documentUpload.key] &&
+				this.form?.getRawValue()[this.twoWayUpload.key]) ||
+			this.selectedInputType === REFERENCE_CHECK
 		) {
 			return (
 				this.form?.getRawValue()[this.level1Incharge.key]?.length +
@@ -1747,6 +1768,14 @@ export class StageChecklistItemFormComponent implements OnInit {
 			this.form?.get(this.uploadFromRecruiter.key)?.setValue(true);
 		}
 		this.selectedInputType = $event.id;
+		if (this.selectedInputType === REFERENCE_CHECK) {
+			this.resetCheckboxes();
+			this.ref.detectChanges();
+			this.form?.patchValue({
+				[this.level1Incharge.key]: [IN_CHARGE.CANDIDATE],
+				[this.level2Incharge.key]: [IN_CHARGE.RECRUITER],
+			});
+		}
 		this.updatMultiInchargeVisibility();
 	}
 
