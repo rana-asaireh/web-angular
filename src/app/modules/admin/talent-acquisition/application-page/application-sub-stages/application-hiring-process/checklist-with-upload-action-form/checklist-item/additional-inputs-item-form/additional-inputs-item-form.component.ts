@@ -15,16 +15,13 @@ export class AdditionalInputsItemFormComponent implements OnInit {
 	@Input() item!: CheckListItem;
 	@Input() itemValue?: ChecklistResponse;
 	@Input() lastAction?: ChecklistAction;
-	maximumNumberOfReferences = 1;
-	isFirstLevelInCharge = false;
-	isSecondLevelInCharge = false;
 
 	ngOnInit(): void {
 		this.formGroup.addControl('additional_data', new FormArray([]));
-		this.addReferrers({ answer: this.lastAction?.additional_data });
+		this.addInputsFormArray({ answer: this.lastAction?.additional_data });
 	}
 
-	addReferrers({ answer }: { answer?: unknown[] }): void {
+	addInputsFormArray({ answer }: { answer?: unknown[] }): void {
 		if (!answer?.length) {
 			this.addFormArrayToFormGroup();
 		} else {

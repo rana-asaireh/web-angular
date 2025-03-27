@@ -871,12 +871,16 @@ export class StageChecklistItemFormComponent implements OnInit {
 				this.addInchargeLevel();
 			}
 		});
+		this.prepareAdditionalInputsFormArray();
+		this.loadDynamicDocuments();
+	}
+
+	prepareAdditionalInputsFormArray(): void {
 		this.itemObject?.additional_inputs?.forEach((_, index) => {
 			if (index > 0) {
 				this.addDynamicInput();
 			}
 		});
-		this.loadDynamicDocuments();
 	}
 
 	loadCountries(option: { term: string; field: string }): Observable<List> {
@@ -1815,9 +1819,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 	levelGroup(index: number): FormGroup {
 		return this.levels.controls[index] as FormGroup;
 	}
-	inputsLevelGroup(index: number): FormGroup {
-		return this.inputLevels.controls[index] as FormGroup;
-	}
+
 	inchargeLevelGroup(index: number): FormGroup {
 		return this.inchargeLevels.controls[index] as FormGroup;
 	}

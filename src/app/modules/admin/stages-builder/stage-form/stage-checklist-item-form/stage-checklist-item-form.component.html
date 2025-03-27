@@ -364,15 +364,15 @@
 				[showConfirmationMessageForSensitiveDataCheckbox]="false"
 				[fullWidth]="true"
 			></hyr-input-builder-form>
-			<div class="col-4 my-4 px-0" *ngIf="[COMPOSITE].includes(selectedInputType)">
-				<hyr-form-input
-					[input]="dynamicInputLevelsCounter"
-					(decrement)="removeLastDynamicInput()"
-					(increment)="addDynamicInput()"
-					[form]="form"
-				></hyr-form-input>
-			</div>
 			<ng-container *ngIf="[COMPOSITE].includes(selectedInputType)">
+				<div class="col-4 my-4 px-0">
+					<hyr-form-input
+						[input]="dynamicInputLevelsCounter"
+						(decrement)="removeLastDynamicInput()"
+						(increment)="addDynamicInput()"
+						[form]="form"
+					></hyr-form-input>
+				</div>
 				<div class="d-flex flex-column gap-2">
 					<div *ngFor="let inputLevel of inputLevels.controls; let index = index">
 						<label class="mt-2 font-weight-bolder text-capitalize"
@@ -381,7 +381,7 @@
 							<hyr-required-field-indicator></hyr-required-field-indicator>
 						</label>
 						<hyr-input-builder-form
-							[formGroup]="inputsLevelGroup(index)"
+							[formGroup]="$any(inputLevel)"
 							[inputData]="itemObject?.additional_inputs?.[index]"
 							[availableInputTypes]="availableInputTypes"
 							[resetOnChangeInputType]="false"
