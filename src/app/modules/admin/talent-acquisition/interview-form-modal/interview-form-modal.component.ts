@@ -65,6 +65,7 @@ export class InterviewFormModalComponent implements OnInit {
 			this.interviewForm.valid &&
 			(formValue?.interviewTimeType === INTERVIEW_TIME_TYPE.FIXED || Object.keys(this.selectedDates).length)
 		) {
+			this.activeModal.close();
 			this.inviteCandidate();
 		}
 	}
@@ -105,7 +106,6 @@ export class InterviewFormModalComponent implements OnInit {
 			.subscribe({
 				next: () => {
 					this.toastService.showToastMessage({ message: 'talent_acquisition.invitation_to_interview_sent' });
-					this.activeModal.close();
 				},
 				error: () => (this.isSubmitButtonEnabled = true),
 			});
