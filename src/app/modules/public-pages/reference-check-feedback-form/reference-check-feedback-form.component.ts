@@ -78,8 +78,8 @@ export class ReferenceCheckFeedbackFormComponent implements OnInit {
 						if (this.referenceCheckEasyApprovalDetails) {
 							this.referenceCheckEasyApprovalDetails.reference_feedback = this.formGroup.value.referrer_feedback;
 						}
+						this.isSubmitApiLoading = false;
 					},
-					() => {},
 					() => {
 						this.isSubmitApiLoading = false;
 					},
