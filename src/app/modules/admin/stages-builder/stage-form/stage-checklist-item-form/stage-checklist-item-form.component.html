@@ -112,12 +112,11 @@
 					</div>
 				</div>
 			</div>
-			<div class="col-12 px-2 pt-3 pb-4">
+			<div class="col-12 px-2 pt-3" [ngClass]="{ 'pb-4': this.selectedInputType !== REFERENCE_CHECK }">
 				<div
-					class="d-flex flex-column"
 					*ngFor="let level of inchargeLevels?.controls; let index = index; let last = last"
-					class="px-2 pt-4"
-					[ngClass]="{ 'pb-4': last }"
+					class="pt-4"
+					[ngClass]="{ 'pb-4': last, 'px-2': this.selectedInputType !== REFERENCE_CHECK }"
 				>
 					<div class="d-flex justify-content-between">
 						<label class="mt-2 font-weight-bolder text-capitalize"
@@ -320,6 +319,7 @@
 						(this.form?.value.level1_incharge?.length || this.form?.value.level2_incharge?.length)))
 			"
 			class="border-bottom p-4"
+			[ngClass]="{ 'border-top': this.selectedInputType === REFERENCE_CHECK }"
 		>
 			<hyr-custom-emails-checklist
 				[form]="form"
