@@ -18,10 +18,8 @@ export class AdditionalInputsItemFormComponent implements OnInit {
 	maximumNumberOfReferences = 1;
 	isFirstLevelInCharge = false;
 	isSecondLevelInCharge = false;
-	completedForms: boolean[] = [];
 
 	ngOnInit(): void {
-		this.completedForms = [];
 		this.formGroup.addControl('additional_data', new FormArray([]));
 		this.addReferrers({ answer: this.lastAction?.additional_data });
 	}
@@ -33,7 +31,6 @@ export class AdditionalInputsItemFormComponent implements OnInit {
 			answer.forEach(_ => {
 				this.addFormArrayToFormGroup();
 			});
-			this.formGroup.patchValue({ additional_data: this.lastAction?.additional_data });
 		}
 	}
 
@@ -42,8 +39,8 @@ export class AdditionalInputsItemFormComponent implements OnInit {
 	}
 
 	removeReferrer({ index }: { index: number }): void {
-		this.completedForms.splice(index, 1);
 		this.inputsFormArray.removeAt(index);
+		this.lastAction?.additional_data.splice(index, 1);
 	}
 
 	get inputsFormArray(): FormArray {
