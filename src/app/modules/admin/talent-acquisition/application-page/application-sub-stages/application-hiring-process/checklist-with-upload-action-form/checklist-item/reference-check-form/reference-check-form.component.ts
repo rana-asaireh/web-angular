@@ -72,7 +72,6 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 		} else {
 			answer.forEach(item => {
 				const referenceCheckFormData = item.split(',');
-				console.log(referenceCheckFormData);
 				if (referenceCheckFormData?.[3] === 'submitted') {
 					this.completedForms.push(true);
 				} else {
