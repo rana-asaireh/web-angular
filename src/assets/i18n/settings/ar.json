@@ -1712,6 +1712,7 @@
             "configs": "الاعدادات",
             "dynamic_document": "مستند ديناميكي",
             "form_builder": "منشئ النماذج",
+            "number_of_inputs": "عدد المدخلات",
             "fields_builder": "منشئ حقول",
             "reg_form_builder_list": "قائمة منشئ نماذج التسجيل",
             "add_new": "أضف جديد",

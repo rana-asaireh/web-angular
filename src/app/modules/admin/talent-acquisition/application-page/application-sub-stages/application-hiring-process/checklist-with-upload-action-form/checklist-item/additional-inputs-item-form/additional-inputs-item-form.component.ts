@@ -1,0 +1,50 @@
+import { Component, Input, OnInit } from '@angular/core';
+import { FormArray, FormGroup } from '@angular/forms';
+import { ChecklistAction, ChecklistResponse } from '@shared/models/checklist.mode';
+import { CheckListItem } from '@shared/models/stages.model';
+
+@Component({
+	selector: 'hyr-additional-inputs-checklist-item-form',
+	templateUrl: './additional-inputs-item-form.component.html',
+	styleUrls: ['./additional-inputs-item-form.component.scss'],
+})
+export class AdditionalInputsItemFormComponent implements OnInit {
+	@Input() formGroup!: FormGroup;
+	@Input() editableMode?: boolean;
+	@Input() enabledChecklistItem!: boolean;
+	@Input() item!: CheckListItem;
+	@Input() itemValue?: ChecklistResponse;
+	@Input() lastAction?: ChecklistAction;
+
+	ngOnInit(): void {
+		this.formGroup.addControl('additional_data', new FormArray([]));
+		this.addInputsFormArray({ answer: this.lastAction?.additional_data });
+	}
+
+	addInputsFormArray({ answer }: { answer?: unknown[] }): void {
+		if (!answer?.length) {
+			this.addFormArrayToFormGroup();
+		} else {
+			answer.forEach(_ => {
+				this.addFormArrayToFormGroup();
+			});
+		}
+	}
+
+	addFormArrayToFormGroup() {
+		this.inputsFormArray.push(new FormGroup({}));
+	}
+
+	removeReferrer({ index }: { index: number }): void {
+		this.inputsFormArray.removeAt(index);
+		this.lastAction?.additional_data.splice(index, 1);
+	}
+
+	get inputsFormArray(): FormArray {
+		return this.formGroup.controls.additional_data as FormArray;
+	}
+
+	formGroupLevel(index: number): FormGroup {
+		return this.inputsFormArray.controls?.[index] as FormGroup;
+	}
+}

@@ -150,6 +150,7 @@ export interface CheckListItem {
 		original_incharge?: string[];
 		original_incharge_officers?: string[];
 	};
+	additional_inputs?: DynamicInput[];
 }
 
 export interface InchargeLevels {

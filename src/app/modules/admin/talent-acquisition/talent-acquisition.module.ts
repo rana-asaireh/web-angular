@@ -102,6 +102,7 @@ import { InternalDataHubModule } from '@modules/v2/internal-data-hub/internal-da
 import { WeightedActionFormComponent } from './application-page/application-sub-stages/application-hiring-process/weighted-action-form/weighted-action-form.component';
 import { InterviewFormModalComponent } from '@modules/admin/talent-acquisition/interview-form-modal/interview-form-modal.component';
 import { ReferenceCheckFormComponent } from './application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-form/checklist-item/reference-check-form/reference-check-form.component';
+import { AdditionalInputsItemFormComponent } from './application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-form/checklist-item/additional-inputs-item-form/additional-inputs-item-form.component';
 
 const declarations = [
 	StagesListComponent,
@@ -194,6 +195,7 @@ const declarations = [
 		OnsiteInvitationOfferStatusComponent,
 		WeightedActionFormComponent,
 		ReferenceCheckFormComponent,
+		AdditionalInputsItemFormComponent,
 	],
 	imports: [
 		CommonModule,

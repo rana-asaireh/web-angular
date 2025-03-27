@@ -39,6 +39,7 @@ import { IN_CHARGE, USER_TYPES } from '@shared/constants/users';
 
 import {
 	BAYANATI_GRADE,
+	COMPOSITE,
 	DROPDOWN_VALUES,
 	DROPDOWN_VALUES_SECTION_TYPES,
 	DYNAMIC_DOCUMENT,
@@ -115,6 +116,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	APPROVAL_STATUS = APPROVAL_STATUS;
 	canShareChecklistWithIncharge = false;
 	isReferenceCheckType = false;
+	isCompositeType = false;
 
 	constructor(
 		public checklistItemService: ChecklistItemService,
@@ -174,6 +176,9 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				break;
 			case REFERENCE_CHECK:
 				this.isReferenceCheckType = true;
+				break;
+			case COMPOSITE:
+				this.isCompositeType = true;
 				break;
 			default:
 				this.handleStandardInputDefinition();
@@ -1058,6 +1063,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			}),
 			...extraPayload,
 			hospital: this.formGroup?.value.hospital,
+			additional_data: this.formGroup?.value?.additional_data || [],
 		};
 		// multiple or single choice and comment exists send comment
 		if (

@@ -1,0 +1,27 @@
+<h6 *ngIf="item.input_definition?.label as label" class="font-weight-bold mb-3">{{ label }}</h6>
+<div class="d-flex flex-wrap mx-n2 row-gap-2">
+	<ng-container *ngFor="let control of inputsFormArray.controls; let i = index; let last = last">
+		<hyr-button
+			type="btn-outline-danger"
+			icon="ri-delete-bin-fill"
+			*ngIf="editableMode && enabledChecklistItem && inputsFormArray.controls.length > 1"
+			(clicked)="removeReferrer({ index: i })"
+			class="d-flex justify-content-end col-12"
+		></hyr-button>
+		<div class="col-lg-6 px-2" *ngFor="let input of item?.additional_inputs">
+			<hyr-dynamic-input-painter
+				[inputData]="input |DynamicInputSchemaFillAnswer : lastAction?.additional_data?.[i]?.[input.label]"
+				[formGroup]="formGroupLevel(i)"
+				[disabled]="!editableMode || !enabledChecklistItem"
+			></hyr-dynamic-input-painter>
+		</div>
+		<hr class="col-12" *ngIf="!last" />
+	</ng-container>
+</div>
+
+<hyr-button
+	*ngIf="editableMode && enabledChecklistItem"
+	class="d-flex justify-content-end col-12 mt-3 px-0"
+	label="others.add_more"
+	(clicked)="addFormArrayToFormGroup()"
+></hyr-button>
