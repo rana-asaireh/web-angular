@@ -65,8 +65,8 @@ export class InterviewFormModalComponent implements OnInit {
 			this.interviewForm.valid &&
 			(formValue?.interviewTimeType === INTERVIEW_TIME_TYPE.FIXED || Object.keys(this.selectedDates).length)
 		) {
-			this.activeModal.close();
 			this.inviteCandidate();
+			this.activeModal.close();
 		}
 	}
 
@@ -82,7 +82,7 @@ export class InterviewFormModalComponent implements OnInit {
 				next: () => {
 					this.interviewService.getInterviewAccessTokenDependingOnMeetingType({ formValue }).subscribe({
 						next: () => {
-							this.submitInviteInterview();
+							this.submitInviteInterview({ formValue });
 						},
 						error: () => {
 							this.isSubmitButtonEnabled = true;
@@ -95,13 +95,13 @@ export class InterviewFormModalComponent implements OnInit {
 			});
 	}
 
-	submitInviteInterview(): void {
+	submitInviteInterview({ formValue }: { formValue: unknown }): void {
 		this.talentAcquisitionService
 			.inviteCandidate({
 				job_application: this.application._id,
 				interviewAdditionalInputs: this.interviewAdditionalInputs,
 				selectedDates: this.selectedDates,
-				formValue: this.interviewForm.value,
+				formValue,
 			})
 			.subscribe({
 				next: () => {
