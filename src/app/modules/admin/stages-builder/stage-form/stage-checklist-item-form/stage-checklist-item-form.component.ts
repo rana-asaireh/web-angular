@@ -671,7 +671,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 						?.filter((item: string) => item) || [],
 			};
 		});
-		const inchargeLevels = this.getInChargeLevels();
+		const inchargeLevels = this.selectedInputType === REFERENCE_CHECK ? [] : this.getInChargeLevels();
 		this.form?.patchValue({
 			name,
 			projectLocations: this.itemObject?.selectedProjectLocations?.map(
@@ -844,11 +844,13 @@ export class StageChecklistItemFormComponent implements OnInit {
 				this.addLevel();
 			}
 		});
-		this.itemObject?.incharge_levels.forEach((_, index) => {
-			if (index > 0) {
-				this.addInchargeLevel();
-			}
-		});
+		if (this.itemObject?.input_definition?.type !== REFERENCE_CHECK) {
+			this.itemObject?.incharge_levels.forEach((_, index) => {
+				if (index > 0) {
+					this.addInchargeLevel();
+				}
+			});
+		}
 		this.loadDynamicDocuments();
 	}
 
@@ -1315,7 +1317,11 @@ export class StageChecklistItemFormComponent implements OnInit {
 			const formValue = this.form.getRawValue();
 			const isDocument = !!formValue.document;
 			const incharge = this.getInchargeLevels();
-			if (this.selectedInputType === REFERENCE_CHECK && incharge?.[0]?.incharge) {
+			if (
+				this.selectedInputType === REFERENCE_CHECK &&
+				incharge?.[1]?.incharge?.[0] !== IN_CHARGE.RECRUITER &&
+				incharge?.[0]?.incharge?.[0] !== IN_CHARGE.CANDIDATE
+			) {
 				incharge.push({
 					order: 2,
 					incharge_officers: [],

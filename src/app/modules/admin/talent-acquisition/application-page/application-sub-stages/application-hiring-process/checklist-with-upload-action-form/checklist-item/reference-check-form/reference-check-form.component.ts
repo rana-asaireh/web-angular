@@ -4,6 +4,8 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { CheckListItem } from '@shared/models/stages.model';
 import { ChecklistAction, ChecklistResponse } from '@shared/models/checklist.mode';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { USER_TYPES } from '@shared/constants/users';
 
 @Component({
 	selector: 'hyr-reference-check-form',
@@ -51,8 +53,9 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 	isFirstLevelInCharge = false;
 	isSecondLevelInCharge = false;
 	completedForms: boolean[] = [];
+	isCandidate = this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER;
 
-	constructor(private fb: FormBuilder) {}
+	constructor(private fb: FormBuilder, private currentUserService: CurrentUserService) {}
 
 	ngOnInit(): void {
 		this.completedForms = [];

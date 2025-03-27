@@ -137,11 +137,11 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				this.item?.current_approver?.officer_approvers || [],
 			);
 			this.isOfficerAndInCharge = this.checkOfficersCanDoActions(this.item?.incharge_officers || []);
+			this.isReferenceCheckType = this.item.input_definition?.type === REFERENCE_CHECK;
 			this.prepareForm();
 			this.isVisaDropdown = this.item.input_definition?.type === VISA_MANAGEMENT;
 			this.isBayanatiGrade = this.item.input_definition?.type === BAYANATI_GRADE;
 			this.isBayanatiGrade = this.item.input_definition?.type === BAYANATI_GRADE;
-			this.isReferenceCheckType = this.item.input_definition?.type === REFERENCE_CHECK;
 			this.loadWaitingMessage();
 			if (!this.isVisaDropdown && !this.isBayanatiGrade) {
 				this.checklistItemInputDefinition = {
