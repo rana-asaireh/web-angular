@@ -359,6 +359,35 @@
 				[showConfirmationMessageForSensitiveDataCheckbox]="false"
 				[fullWidth]="true"
 			></hyr-input-builder-form>
+			<div class="col-4 my-4 px-0" *ngIf="[COMPOSITE].includes(selectedInputType)">
+				<hyr-form-input
+					[input]="dynamicInputLevelsCounter"
+					(decrement)="removeLastDynamicInput()"
+					(increment)="addDynamicInput()"
+					[form]="form"
+				></hyr-form-input>
+			</div>
+			<ng-container *ngIf="[COMPOSITE].includes(selectedInputType)">
+				<div class="d-flex flex-column gap-2">
+					<div *ngFor="let inputLevel of inputLevels.controls; let index = index">
+						<label class="mt-2 font-weight-bolder text-capitalize"
+							><span> {{ index + 1 }}- </span>
+							{{ 'settings.form_builder.input' | translate }}
+							<hyr-required-field-indicator></hyr-required-field-indicator>
+						</label>
+						<hyr-input-builder-form
+							[formGroup]="inputsLevelGroup(index)"
+							[inputData]="itemObject?.additional_inputs?.[index]"
+							[availableInputTypes]="availableInputTypes"
+							[resetOnChangeInputType]="false"
+							[showIsSensitiveDataCheckbox]="false"
+							[showConfirmationMessageForSensitiveDataCheckbox]="false"
+							[fullWidth]="true"
+						></hyr-input-builder-form>
+					</div>
+				</div>
+			</ng-container>
+
 			<div *ngIf="form.value?.inputTypes === DYNAMIC_DOCUMENT" class="mt-3">
 				<hyr-form-input
 					[form]="form"

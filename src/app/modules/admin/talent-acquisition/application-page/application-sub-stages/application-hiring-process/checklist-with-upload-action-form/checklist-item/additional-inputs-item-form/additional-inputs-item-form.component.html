@@ -1,0 +1,3 @@
+<div *ngFor="let input of item?.additional_inputs; let index = index">
+	<hyr-dynamic-input-painter [inputData]="input" [formGroup]="formGroupLevel(index)"></hyr-dynamic-input-painter>
+</div>

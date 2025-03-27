@@ -39,6 +39,7 @@ import { IN_CHARGE, USER_TYPES } from '@shared/constants/users';
 
 import {
 	BAYANATI_GRADE,
+	COMPOSITE,
 	DROPDOWN_VALUES,
 	DROPDOWN_VALUES_SECTION_TYPES,
 	DYNAMIC_DOCUMENT,
@@ -112,6 +113,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	isSiteEmployer = false;
 	APPROVAL_STATUS = APPROVAL_STATUS;
 	isReferenceCheckType = false;
+	isCompositeType = false;
 
 	constructor(
 		public checklistItemService: ChecklistItemService,
@@ -142,6 +144,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			this.isBayanatiGrade = this.item.input_definition?.type === BAYANATI_GRADE;
 			this.isBayanatiGrade = this.item.input_definition?.type === BAYANATI_GRADE;
 			this.isReferenceCheckType = this.item.input_definition?.type === REFERENCE_CHECK;
+			this.isCompositeType = this.item.input_definition?.type === COMPOSITE;
 			this.loadWaitingMessage();
 			if (!this.isVisaDropdown && !this.isBayanatiGrade) {
 				this.checklistItemInputDefinition = {

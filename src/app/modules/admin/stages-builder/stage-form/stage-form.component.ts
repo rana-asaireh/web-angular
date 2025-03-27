@@ -467,6 +467,7 @@ export class StageFormComponent implements OnInit {
 								cc_stakeholders,
 								cc_stakeholders_emails,
 								cc_stakeholders_roles,
+								additional_inputs,
 							}) => {
 								return {
 									_id,
@@ -503,6 +504,7 @@ export class StageFormComponent implements OnInit {
 									incharge,
 									required_field,
 									input_definition: { ...input_definition, is_sensitive_data },
+									additional_inputs,
 									incharge_officers,
 									officer_approvers: current_approver?.officer_approvers,
 									document_upload,

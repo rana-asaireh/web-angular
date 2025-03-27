@@ -22,6 +22,7 @@ import { UsersService } from '../../../users/services/users.service';
 import { FIXED_ROLES } from '@shared/constants/roles';
 import {
 	BAYANATI_GRADE,
+	COMPOSITE,
 	DOC_EXTENSIONS,
 	DROPDOWN_VALUES_SECTION_TYPES,
 	DYNAMIC_DOCUMENT,
@@ -64,6 +65,8 @@ export class StageChecklistItemFormComponent implements OnInit {
 		INPUT_BUILDER_TYPES.DATE,
 	];
 	DYNAMIC_DOCUMENT = DYNAMIC_DOCUMENT;
+	COMPOSITE = COMPOSITE;
+	inputsFormGroup = new FormArray([]);
 	hiddenFields = HIDDEN_FIELDS;
 	customEmailsOptions: Option[] = [];
 	isCustomEmailEnabled = false;
@@ -346,6 +349,17 @@ export class StageChecklistItemFormComponent implements OnInit {
 			isDisabled: true,
 		},
 	});
+	dynamicInputLevelsCounter = new Counter({
+		key: 'dynamicInputLevelsCounter',
+		label: 'settings.form_builder.number_of_inputs',
+		value: 1,
+		config: {
+			isReadOnly: true,
+			min: 1,
+			isDisabled: true,
+			removeControllerOnDestroy: true,
+		},
+	});
 	IN_CHARGE = IN_CHARGE;
 	inchargeOptions: Option[] = [];
 	level1Incharge: DynamicInput = {
@@ -448,6 +462,10 @@ export class StageChecklistItemFormComponent implements OnInit {
 		{
 			key: REFERENCE_CHECK,
 			value: REFERENCE_CHECK,
+		},
+		{
+			key: COMPOSITE,
+			value: COMPOSITE,
 		},
 	];
 	multiInchargeAvailableInputs = [{ key: DYNAMIC_DOCUMENT, value: DYNAMIC_DOCUMENT }];
@@ -622,6 +640,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 		is_exportable,
 		is_sensitive_data,
 		is_multi_levels_incharge,
+		additional_inputs,
 	}: CheckListItem): void {
 		const inchargeOfficers: string[] =
 			this?.itemObject?.incharge_officers
@@ -698,6 +717,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 			is_multi_levels_approvers,
 			is_multi_levels_incharge,
 			approversLevelsCounter: can_confirm.length || 1,
+			dynamicInputLevelsCounter: additional_inputs?.length || 1,
 			inchargeLevelsCounter: inchargeLevels.length || 1,
 			cc_stakeholders_dropdown: this.stagesBuilderService.combineStakeholders(this.itemObject as CheckListItem),
 		});
@@ -829,9 +849,11 @@ export class StageChecklistItemFormComponent implements OnInit {
 			this.approversLevelsCounter,
 			this.inchargeLevelsCounter,
 			this.dynamicDocument,
+			this.dynamicInputLevelsCounter,
 		]);
 		this.form.addControl('levels', new FormArray([new FormGroup({})]));
 		this.form.addControl('inchargeLevels', new FormArray([new FormGroup({})]));
+		this.form.addControl('additional_inputs', new FormArray([new FormGroup({})]));
 		this.addInchargeOfficerInput();
 		this.initializeSalaryScaleLevels();
 		this.itemObject?.can_confirm.forEach((_, index) => {
@@ -842,6 +864,11 @@ export class StageChecklistItemFormComponent implements OnInit {
 		this.itemObject?.incharge_levels.forEach((_, index) => {
 			if (index > 0) {
 				this.addInchargeLevel();
+			}
+		});
+		this.itemObject?.additional_inputs?.forEach((_, index) => {
+			if (index > 0) {
+				this.addDynamicInput();
 			}
 		});
 		this.loadDynamicDocuments();
@@ -1360,6 +1387,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 				[this.dynamicDocEmailsInput.key]: formValue[this.dynamicDocEmailsInput.key] || [],
 				order: this.itemObject?.order,
 				...(this.hasApprovers && this.stagesBuilderService.splitStakeholdersEmailsAndRoles(formValue)),
+				additional_inputs: this.getAdditionalInputDefinitions(),
 			});
 		}
 	}
@@ -1744,6 +1772,11 @@ export class StageChecklistItemFormComponent implements OnInit {
 	getInputDefinition(): DynamicInput {
 		return this.inputBuilderService.formatPayLoad(this.form as FormGroup);
 	}
+	getAdditionalInputDefinitions(): DynamicInput[] {
+		return this.inputLevels.controls.map(control => {
+			return this.inputBuilderService.formatPayLoad(control as FormGroup);
+		});
+	}
 
 	officersListUpdated(): void {
 		this.stagesBuilderService.assignOfficersDropdownOptions({
@@ -1794,8 +1827,15 @@ export class StageChecklistItemFormComponent implements OnInit {
 		return this.form?.get('inchargeLevels') as FormArray;
 	}
 
+	get inputLevels(): FormArray {
+		return this.form?.get('additional_inputs') as FormArray;
+	}
+
 	levelGroup(index: number): FormGroup {
 		return this.levels.controls[index] as FormGroup;
+	}
+	inputsLevelGroup(index: number): FormGroup {
+		return this.inputLevels.controls[index] as FormGroup;
 	}
 	inchargeLevelGroup(index: number): FormGroup {
 		return this.inchargeLevels.controls[index] as FormGroup;
@@ -1870,6 +1910,17 @@ export class StageChecklistItemFormComponent implements OnInit {
 		this.ref.detectChanges();
 		this.enableDisableInchargeLevels();
 		this.officersListUpdated();
+	}
+	addDynamicInput(): void {
+		this.inputLevels.push(new FormGroup({}));
+		this.form?.controls.dynamicInputLevelsCounter.patchValue(this.inputLevels.length);
+		this.ref.detectChanges();
+	}
+
+	removeLastDynamicInput(): void {
+		this.inputLevels.removeAt(this.inputLevels.length - 1);
+		this.form?.controls.dynamicInputLevelsCounter.patchValue(this.inputLevels.length);
+		this.ref.detectChanges();
 	}
 
 	removeLastInchargeLevel(): void {
