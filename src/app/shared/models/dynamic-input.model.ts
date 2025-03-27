@@ -73,6 +73,7 @@ export interface DynamicInputConfigs {
 	size?: formInputSize;
 	focus?: boolean;
 	multiple?: boolean;
+	markForCheck?: boolean;
 	isReadOnly?: boolean;
 	orderMaxLimit?: number;
 	radioListClasses?: string;

@@ -1,8 +1,8 @@
 import { TranslateService } from '@ngx-translate/core';
 import { JobTemplateService } from './../services/job-template.service';
-import { Component, OnInit, AfterViewInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { Router, ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { Location } from '@angular/common';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
@@ -20,7 +20,7 @@ import { MAX_INPUT_CHARACTERS_LIMIT } from '@shared/constants/inputs';
 	templateUrl: './job-templates-submit.component.html',
 	styleUrls: ['./job-templates-submit.component.scss'],
 })
-export class JobTemplatesSubmitComponent implements OnInit, AfterViewInit {
+export class JobTemplatesSubmitComponent implements OnInit {
 	formGroup: FormGroup = new FormGroup({});
 	id = '';
 	data: any;
@@ -43,16 +43,13 @@ export class JobTemplatesSubmitComponent implements OnInit, AfterViewInit {
 		private dictionaryLanguagesService: DictionaryLanguagesService,
 	) {}
 
-	ngAfterViewInit(): void {
-		if (this.id) {
-			this.loadTemplateData();
-		}
-	}
-
 	ngOnInit(): void {
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.getDictionaryDefaultLanguage();
 		this.id = this.route.snapshot.params.id;
+		if (this.id) {
+			this.loadTemplateData();
+		}
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 	}
 

@@ -1,7 +1,7 @@
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { ActivatedRoute } from '@angular/router';
-import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
+import { ActivatedRoute, Router } from '@angular/router';
+import { NgbDate, NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
@@ -25,8 +25,7 @@ import { StageActionCategoryFormComponent } from './stage-action-category-form/s
 import { StageChecklistItemFormComponent } from './stage-checklist-item-form/stage-checklist-item-form.component';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { DynamicInput, SearchEvent } from '@shared/models/dynamic-input.model';
-import { Location } from '@angular/common';
+import { DynamicInput, SearchEvent, SelectedDate, SelectedDates } from '@shared/models/dynamic-input.model';
 import { DYNAMIC_DOCUMENT, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { STAGE_ACTIONS } from '@shared/constants/stages';
 import { OfferLetterService } from '../../offer-settings/offer-letter/service/offer-letter.service';
@@ -40,6 +39,7 @@ import { DndDropEvent } from 'ngx-drag-drop';
 import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
 import { objectDeepCopy } from '@shared/utilities/object';
 import { WeightedFormService } from '@modules/admin/stages-builder/stage-form/weighted-form/weighted-form.service';
+import { getDateString, mapDaysToCurrentMonthDates } from '@shared/utilities/dates';
 
 @Component({
 	selector: 'hyr-stage-form',
@@ -201,19 +201,8 @@ export class StageFormComponent implements OnInit {
 
 	isManageNotificationsButtonEnabled = false;
 
-	joiningDates: DynamicInput = {
-		key: 'allowed_joining_days',
-		label: '',
-		type: INPUT_BUILDER_TYPES.DATE,
-		config: {
-			hideTopLabel: true,
-			multiple: true,
-			days: true,
-			customDatePicker: true,
-		},
-	};
+	joiningDates?: DynamicInput;
 	offerLettersInputKeyRef = Math.random();
-
 	selectedAction: StageAction | null = null;
 	ACTIONS = STAGE_ACTIONS;
 	categories: any[] = [];
@@ -232,10 +221,11 @@ export class StageFormComponent implements OnInit {
 	lang = this.currentUserService.getCurrentLanguage().toUpperCase();
 	customEmails: { email: string; action: string; name: string }[] = [];
 	salaryScaleLevels: SalaryScaleLevel[] = [];
+	isMultiPeriodJoiningDateCalendar = false;
 
 	constructor(
 		private route: ActivatedRoute,
-		private location: Location,
+		private router: Router,
 		private inputsGeneratorService: InputsGeneratorService,
 		private stagesBuilderService: StagesBuilderService,
 		private modalService: NgbModal,
@@ -251,14 +241,100 @@ export class StageFormComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.buildForm();
-		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		this.loadWebsiteSettings();
 		this.route.paramMap.subscribe(params => {
 			this.id = params.get('id') || '';
 			this.templateId = params.get('templateId') || '';
 			// load stage data
 			this.loadStageData();
 		});
+	}
+
+	get selectedJoiningDates(): SelectedDate[] {
+		return Object.values(this.joiningDates?.config?.selectedDates || []);
+	}
+
+	loadWebsiteSettings(): void {
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.isManageNotificationsButtonEnabled = this.websiteSettings?.custom_email_enabled;
+		this.isMultiPeriodJoiningDateCalendar = this.websiteSettings?.enable_multi_period_joining_date_calendar;
+	}
+
+	initializeJoiningDates({
+		selectedJoiningDates,
+		allowedJoiningDays,
+	}: {
+		selectedJoiningDates: SelectedDates[];
+		allowedJoiningDays: number[];
+	}): void {
+		const { answer, selectedDates } = this.getJoiningDates({
+			selectedJoiningDates,
+			allowedJoiningDays,
+		});
+		this.joiningDates = {
+			key: 'allowed_joining_days',
+			label: '',
+			answer,
+			type: INPUT_BUILDER_TYPES.DATE,
+			config: {
+				hideTopLabel: true,
+				multiple: true,
+				customDatePicker: true,
+				days: !this.isMultiPeriodJoiningDateCalendar,
+				selectedDates,
+			},
+		};
+	}
+
+	getJoiningDates({
+		selectedJoiningDates,
+		allowedJoiningDays,
+	}: {
+		selectedJoiningDates: SelectedDates[];
+		allowedJoiningDays: number[];
+	}): { answer: string[]; selectedDates: Record<string, SelectedDate> } {
+		let selectedDates: Record<string, SelectedDate> = {};
+
+		if (this.isMultiPeriodJoiningDateCalendar) {
+			const dates = selectedJoiningDates.length
+				? selectedJoiningDates
+				: mapDaysToCurrentMonthDates({ days: allowedJoiningDays });
+
+			selectedDates = this.getSelectedJoiningDates({ selectedDates: dates as SelectedDate[] });
+		} else if (!allowedJoiningDays.length) {
+			allowedJoiningDays = selectedJoiningDates.map(({ day }) => (day as unknown) as number);
+		}
+
+		return {
+			answer: (allowedJoiningDays as unknown) as string[],
+			selectedDates,
+		};
+	}
+
+	getSelectedJoiningDates({ selectedDates }: { selectedDates: SelectedDate[] }): Record<string, SelectedDate> {
+		const joiningSelectedDates: Record<string, SelectedDate> = {};
+		selectedDates.forEach(date => {
+			const dateString = getDateString(date);
+			joiningSelectedDates[dateString] = date;
+		});
+
+		return joiningSelectedDates;
+	}
+
+	dateChanged({ date }: { date: NgbDate }) {
+		if (!this.joiningDates) {
+			return;
+		}
+
+		const dateString = getDateString(date);
+		const selectedDates = this.joiningDates.config?.selectedDates || {};
+		if (selectedDates[dateString]) {
+			delete selectedDates[dateString];
+		} else {
+			selectedDates[dateString] = { ...date } as SelectedDate;
+		}
+
+		this.joiningDates.config = { ...this.joiningDates.config, selectedDates };
 	}
 
 	loadStageData(): void {
@@ -331,13 +407,28 @@ export class StageFormComponent implements OnInit {
 				};
 			}),
 		};
+
+		const {
+			allowed_joining_days = [],
+			selected_joining_dates = [],
+			offer_letters,
+			salary_scale_approvers,
+			skip_candidate_action,
+			all_approvers_signature_required,
+			salary_to_be_offered,
+		} = stageDetails;
+
+		this.initializeJoiningDates({
+			allowedJoiningDays: allowed_joining_days,
+			selectedJoiningDates: selected_joining_dates,
+		});
+
 		this.form?.patchValue({
-			allowed_joining_days: stageDetails.allowed_joining_days,
-			offer_letters: stageDetails.offer_letters?.map((offerLetter: OfferLetter) => offerLetter._id),
-			salary_scale_approvers: stageDetails.salary_scale_approvers,
-			skip_candidate_action: stageDetails.skip_candidate_action,
-			all_approvers_signature_required: stageDetails.all_approvers_signature_required,
-			salary_to_be_offered: stageDetails.salary_to_be_offered,
+			offer_letters: offer_letters?.map((offerLetter: OfferLetter) => offerLetter._id),
+			salary_scale_approvers,
+			skip_candidate_action,
+			all_approvers_signature_required,
+			salary_to_be_offered,
 		});
 		// disable all inputs except name if fixed stage
 		if (this.stageDetails?.fixed) {
@@ -535,6 +626,10 @@ export class StageFormComponent implements OnInit {
 		);
 	}
 
+	redirectToTemplateDetails(): void {
+		this.router.navigate([`/admin/stages-builder/templates/update/${this.templateId}`]);
+	}
+
 	createStage(): void {
 		this.form?.markAllAsTouched();
 		if (this.form?.valid) {
@@ -543,6 +638,7 @@ export class StageFormComponent implements OnInit {
 					form: this.form,
 					customEmails: this.customEmails,
 					templateId: this.templateId,
+					joiningDates: this.selectedJoiningDates,
 				}),
 				categories: this.categories?.length
 					? this.categories.map((category: ActionCategory) => this.getCategoryPayload(category, true))
@@ -555,7 +651,7 @@ export class StageFormComponent implements OnInit {
 						classname: 'bg-success text-light',
 					});
 					this.creatingNewStage = false;
-					this.location.back();
+					this.redirectToTemplateDetails();
 				},
 				() => {
 					this.creatingNewStage = false;
@@ -581,6 +677,7 @@ export class StageFormComponent implements OnInit {
 					form: this.form,
 					customEmails: this.customEmails,
 					criteriaFields: this.criteriaFields,
+					joiningDates: this.selectedJoiningDates,
 				}),
 			};
 			this.stagesBuilderService.updateStage(this.id, payload as any).subscribe(
@@ -588,7 +685,7 @@ export class StageFormComponent implements OnInit {
 					this.toastService.show(this.translate.instant('settings.stages_builder.updated_successfully'), {
 						classname: 'bg-success text-light',
 					});
-					this.location.back();
+					this.redirectToTemplateDetails();
 				},
 				() => {},
 			);

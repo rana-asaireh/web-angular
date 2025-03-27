@@ -162,6 +162,8 @@
         },
         "admin": {
             "users": "المستخدمون",
+            "users.this_candidate_already_exists" : "المرشح موجود بالفعل كمستخدم داخلي",
+            "users.convert_to_admin" : "تحويل إلى مسؤول",
             "users.create_label": "إنشاء علامة المستخدمين ",
             "users.create_button": "إنشاء زر المستخدمين",
             "users.last_active_on": "آخر نشاط في",
@@ -968,7 +970,9 @@
             "company_update": "الشركة - تعديل",
             "company_delete": "الشركة - حذف",
             "jobVacancyRequisitions": "طلب شاغر وظيفي",
-            "jobVacancyRequisitions_update": "طلب شاغر وظيفي - تحديث"
+            "jobVacancyRequisitions_update": "طلب شاغر وظيفي - تحديث",
+            "jobOffer_share_with_candidate_from_shared_offers_screen": "عروض مشاركة - عرض شارك مع المرشح"
+
         },
         "survey": {
             "filled_survey_error_msg": "الاستبيان خاصتك معبأ من قبل",
@@ -1622,6 +1626,7 @@
             "weighted_form_submitted_successfully": "تم ارسال النموذج المعتمد على الأوزان بنجاح",
             "auto_calculated": "حساب المعيار تلقائيا",
             "configuration": "إعدادات حساب المعيار",
+            "editable": "قابل للتعديل",
             "references_will_be_included_automatically": "سيتم تضمين المراجع تلقائيًا"
         },
         "job_questions": {
