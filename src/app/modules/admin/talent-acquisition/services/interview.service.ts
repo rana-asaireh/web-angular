@@ -134,33 +134,36 @@ export class InterviewService {
 
 	sendZoomRequest(): Observable<string | undefined> {
 		return new Observable(subscribe =>
-			this.authService.zoomAuth().subscribe(
-				code => {
-					this.authService.sendZoomCodeAuth(code).subscribe(
-						(result: {
-							data: {
-								access_token: string;
-								token_type: string;
-								expires_in: number;
-								scope: string;
-							};
-						}) => {
-							subscribe.next(result.data.access_token);
-						},
-					);
-				},
-				error => {
-					this.toastService.show(this.translateService.instant(error), {
-						classname: 'bg-danger text-light',
-					});
-				},
-			),
+			this.authService
+				.zoomAuth({ clientId: this.websiteSettings?.zoom_settings?.required_fields?.client_id })
+				.subscribe(
+					code => {
+						this.authService.sendZoomCodeAuth(code).subscribe(
+							(result: {
+								data: {
+									access_token: string;
+									token_type: string;
+									expires_in: number;
+									scope: string;
+								};
+							}) => {
+								subscribe.next(result.data.access_token);
+							},
+						);
+					},
+					error => {
+						this.toastService.show(this.translateService.instant(error), {
+							classname: 'bg-danger text-light',
+						});
+					},
+				),
 		);
 	}
 
 	sendMsRequest(): Observable<{ accessToken: string } | undefined> {
+		const { client_id: clientId, authority } = this.websiteSettings?.msteams_settings?.required_fields || {};
 		return new Observable(subscribe =>
-			this.authService.microsoftAuth().subscribe(
+			this.authService.microsoftAuth({ clientId, authority }).subscribe(
 				(response: { accessToken: string }) => {
 					subscribe.next(response);
 				},
@@ -175,8 +178,9 @@ export class InterviewService {
 	}
 
 	sendWebexRequest(): Observable<string | undefined> {
+		const { client_id, scope } = this.websiteSettings.webex_settings.required_fields;
 		return new Observable(subscribe =>
-			this.authService.webexAuth().subscribe(
+			this.authService.webexAuth({ client_id, scope }).subscribe(
 				code => {
 					this.authService.sendWebexCodeAuth({ webexCode: code }).subscribe(
 						result => {
@@ -198,7 +202,8 @@ export class InterviewService {
 	}
 
 	sendGoogleMeetRequest(): Observable<string | undefined> {
-		return this.authService.googleMeetAuth().pipe(
+		const clientId = this.websiteSettings?.google_meet_settings?.required_fields?.client_id;
+		return this.authService.googleMeetAuth({ clientId }).pipe(
 			switchMap(googleMeetAuthCode => this.authService.sendGoogleMeetAuthCode({ googleMeetAuthCode })),
 			map((result: { data: { access_token: string } }) => result.data.access_token),
 		);
