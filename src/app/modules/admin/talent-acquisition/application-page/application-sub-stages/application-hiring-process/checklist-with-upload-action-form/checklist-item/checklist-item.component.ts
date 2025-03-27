@@ -950,6 +950,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			}),
 			...extraPayload,
 			hospital: this.formGroup?.value.hospital,
+			additional_data: this.formGroup?.value?.additional_data || [],
 		};
 		// multiple or single choice and comment exists send comment
 		if (

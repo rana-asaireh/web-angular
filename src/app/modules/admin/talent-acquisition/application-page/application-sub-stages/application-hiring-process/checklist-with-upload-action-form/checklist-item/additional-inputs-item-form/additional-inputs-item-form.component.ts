@@ -1,5 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
+import { FormArray, FormGroup } from '@angular/forms';
 import { ChecklistAction, ChecklistResponse } from '@shared/models/checklist.mode';
 import { CheckListItem } from '@shared/models/stages.model';
 
@@ -20,11 +20,9 @@ export class AdditionalInputsItemFormComponent implements OnInit {
 	isSecondLevelInCharge = false;
 	completedForms: boolean[] = [];
 
-	constructor(private fb: FormBuilder) {}
-
 	ngOnInit(): void {
 		this.completedForms = [];
-		this.formGroup.addControl('additional_data', this.fb.array([]));
+		this.formGroup.addControl('additional_data', new FormArray([]));
 		this.addReferrers({ answer: this.lastAction?.additional_data });
 	}
 
@@ -35,10 +33,11 @@ export class AdditionalInputsItemFormComponent implements OnInit {
 			answer.forEach(_ => {
 				this.addFormArrayToFormGroup();
 			});
+			this.formGroup.patchValue({ additional_data: this.lastAction?.additional_data });
 		}
 	}
 
-	private addFormArrayToFormGroup() {
+	addFormArrayToFormGroup() {
 		this.inputsFormArray.push(new FormGroup({}));
 	}
 

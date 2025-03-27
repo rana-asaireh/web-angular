@@ -1,3 +1,19 @@
-<div *ngFor="let input of item?.additional_inputs; let index = index">
-	<hyr-dynamic-input-painter [inputData]="input" [formGroup]="formGroupLevel(index)"></hyr-dynamic-input-painter>
+<div *ngFor="let control of inputsFormArray.controls; let i = index">
+	<hyr-button
+		type="btn-outline-danger"
+		icon="ri-delete-bin-fill"
+		*ngIf="editableMode && enabledChecklistItem && inputsFormArray.controls.length > 1 && !lastAction"
+		(clicked)="removeReferrer({ index: i })"
+		class="d-flex justify-content-end col-12"
+	></hyr-button>
+	<div *ngFor="let input of item?.additional_inputs">
+		<hyr-dynamic-input-painter [inputData]="input" [formGroup]="formGroupLevel(i)"></hyr-dynamic-input-painter>
+	</div>
 </div>
+
+<hyr-button
+	class="d-flex justify-content-end col-12"
+	label="others.add_more"
+	[disabled]="!editableMode || !enabledChecklistItem"
+	(clicked)="addFormArrayToFormGroup()"
+></hyr-button>
