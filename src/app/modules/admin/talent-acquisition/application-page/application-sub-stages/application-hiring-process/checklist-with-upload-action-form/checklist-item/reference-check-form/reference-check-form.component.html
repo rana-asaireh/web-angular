@@ -22,7 +22,7 @@
 			class="col-lg-6 px-2"
 		></hyr-dynamic-input-painter>
 		<hyr-dynamic-input-painter
-			*ngIf="lastAction"
+			*ngIf="lastAction && !isCandidate"
 			[inputData]="referrerFeedback"
 			[formGroup]="$any(referrerForm)"
 			[disabled]="!enabledChecklistItem || isFirstLevelInCharge || !lastAction || completedForms[index]"
