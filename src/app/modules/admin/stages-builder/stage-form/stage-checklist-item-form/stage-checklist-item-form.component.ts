@@ -44,6 +44,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { SalaryRangeService } from '../../../offer-settings/salary-scale/salary-range/salary-range.service';
 import { InchargeFormModel } from '@shared/models/checklist.mode';
 import { StagesBuilderService } from '@modules/admin/stages-builder/stages-builder.service';
+import { ToastService } from '@shared/services/toast/toast.service';
 
 @Component({
 	selector: 'hyr-stage-checklist-item-form',
@@ -370,7 +371,6 @@ export class StageChecklistItemFormComponent implements OnInit {
 			isReadOnly: true,
 			min: 1,
 			isDisabled: true,
-			removeControllerOnDestroy: true,
 		},
 	});
 	IN_CHARGE = IN_CHARGE;
@@ -490,7 +490,13 @@ export class StageChecklistItemFormComponent implements OnInit {
 			value: COMPOSITE,
 		},
 	];
-	multiInchargeAvailableInputs = [{ key: DYNAMIC_DOCUMENT, value: DYNAMIC_DOCUMENT }];
+	multiInchargeAvailableInputs = [
+		{ key: DYNAMIC_DOCUMENT, value: DYNAMIC_DOCUMENT },
+		{
+			key: COMPOSITE,
+			value: COMPOSITE,
+		},
+	];
 	availableAdditionalInputOptions = this.additionalInputOptions;
 	selectedUsers: string[] = [];
 	officers: Option[] = [];
@@ -533,6 +539,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 		private currentUserService: CurrentUserService,
 		public salaryRangeService: SalaryRangeService,
 		private stagesBuilderService: StagesBuilderService,
+		private toastService: ToastService,
 	) {}
 
 	ngOnInit(): void {
@@ -1408,11 +1415,29 @@ export class StageChecklistItemFormComponent implements OnInit {
 		);
 	}
 
+	checkifAdditionalInputHasUniqueLabels(): boolean {
+		const inputsLabelWithoutDuplication = new Set(
+			this.inputLevels.controls.map(control => control.value?.inputLabel?.toLowerCase()),
+		);
+		return inputsLabelWithoutDuplication.size === this.inputLevels.controls.length;
+	}
+
 	closePopup(): void {
 		this.form?.markAllAsTouched();
 		this.inChargeRequiredError = !this.isInChargeValid();
 		const isApprover = this.getCanConfirm(this.form?.getRawValue());
 		this.canApproveError = this.isCanApproveRequired() && !this.hasApprovers;
+		if (
+			this.selectedInputType === COMPOSITE &&
+			!this.form?.value.document &&
+			!this.checkifAdditionalInputHasUniqueLabels()
+		) {
+			this.toastService.showToastMessage({
+				message: 'settings.stages_builder.labels_must_be_unique',
+				isWarning: true,
+			});
+			return;
+		}
 		if (this.form?.value?.inputTypes !== DYNAMIC_DOCUMENT) {
 			this.form?.removeControl(this.dynamicDocument.key);
 		}
@@ -1480,7 +1505,10 @@ export class StageChecklistItemFormComponent implements OnInit {
 				order: this.itemObject?.order,
 				request_on_demand: !!formValue.request_on_demand,
 				...(this.hasApprovers && this.stagesBuilderService.splitStakeholdersEmailsAndRoles(formValue)),
-				additional_inputs: this.selectedInputType === COMPOSITE ? this.getAdditionalInputDefinitions() : [],
+				additional_inputs:
+					!formValue?.document && this.selectedInputType === COMPOSITE
+						? this.getAdditionalInputDefinitions()
+						: [],
 			});
 		}
 	}
