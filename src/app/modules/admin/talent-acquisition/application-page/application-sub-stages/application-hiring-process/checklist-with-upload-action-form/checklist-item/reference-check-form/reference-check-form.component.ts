@@ -6,6 +6,7 @@ import { CheckListItem } from '@shared/models/stages.model';
 import { ChecklistAction, ChecklistResponse } from '@shared/models/checklist.mode';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { USER_TYPES } from '@shared/constants/users';
+import { ALPHA_REGEX } from '@shared/constants/regex';
 
 @Component({
 	selector: 'hyr-reference-check-form',
@@ -25,6 +26,7 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 		label: 'talent_acquisition.referrer_name',
 		validations: {
 			exists: true,
+			pattern: ALPHA_REGEX,
 		},
 	};
 	referrerEmail: DynamicInput = {
@@ -47,6 +49,7 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 		},
 		config: {
 			removeControllerOnDestroy: true,
+			autoResize: true,
 		},
 	};
 	maximumNumberOfReferences = 1;

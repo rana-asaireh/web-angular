@@ -961,16 +961,20 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			const commentControl = this.formGroup?.get(this.checklistItemInputDefinition?.label + '_comment');
 			updateChecklistItemPayload.input_definition.comment = commentControl?.value || '';
 		}
-		this.checklistAction
-			.updateChecklistItemValue(this.application._id, updateChecklistItemPayload)
-			.subscribe(() => {
+		this.checklistAction.updateChecklistItemValue(this.application._id, updateChecklistItemPayload).subscribe(
+			() => {
 				this.toastService.show(this.translateService.instant('talent_acquisition.action_done_successfully'), {
 					classname: 'bg-success text-light',
 				});
 				this.checklistItemUpdated.emit();
 				this.isLoading = false;
 				this.formGroup?.disable();
-			});
+			},
+			() => {
+				this.isLoading = false;
+				this.ref.detectChanges();
+			},
+		);
 	}
 
 	getInputDefinitionAnswers(): any[] {

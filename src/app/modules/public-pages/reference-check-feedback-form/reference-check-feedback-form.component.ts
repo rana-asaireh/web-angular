@@ -4,7 +4,7 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { FormGroup } from '@angular/forms';
 import { TalentAcquisitionService } from '@modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { ActivatedRoute, Router } from '@angular/router';
-import { ReferenceCheckEasyApprovalDetails } from '@shared/models/reference-check';
+import { REFERENCE_CHECK_STATUS, ReferenceCheckEasyApprovalDetails } from '@shared/models/reference-check';
 
 @Component({
 	selector: 'hyr-reference-check-feedback-form',
@@ -28,6 +28,7 @@ export class ReferenceCheckFeedbackFormComponent implements OnInit {
 	referenceEmail = '';
 	isSubmitApiLoading = false;
 	isReferenceCheckEasyApprovalDetailsLoading = true;
+	REFERENCE_CHECK_STATUS = REFERENCE_CHECK_STATUS;
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
