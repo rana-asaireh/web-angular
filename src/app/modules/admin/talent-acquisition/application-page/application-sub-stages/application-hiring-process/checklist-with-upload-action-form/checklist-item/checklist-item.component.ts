@@ -140,12 +140,11 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			);
 			this.isOfficerAndInCharge = this.checkOfficersCanDoActions(this.item?.incharge_officers || []);
 			this.isReferenceCheckType = this.item.input_definition?.type === REFERENCE_CHECK;
+			this.isCompositeType = this.item.input_definition?.type === COMPOSITE;
 			this.prepareForm();
 			this.isVisaDropdown = this.item.input_definition?.type === VISA_MANAGEMENT;
 			this.isBayanatiGrade = this.item.input_definition?.type === BAYANATI_GRADE;
 			this.isBayanatiGrade = this.item.input_definition?.type === BAYANATI_GRADE;
-			this.isReferenceCheckType = this.item.input_definition?.type === REFERENCE_CHECK;
-			this.isCompositeType = this.item.input_definition?.type === COMPOSITE;
 			this.loadWaitingMessage();
 			if (!this.isVisaDropdown && !this.isBayanatiGrade) {
 				this.checklistItemInputDefinition = {
@@ -497,6 +496,9 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 					}
 				}
 			}
+			if (this.isCompositeType) {
+				return !this.lastAction;
+			}
 			return true;
 		}
 		// if there is an action, that mean one of the incharge uploaded or checked the item
@@ -505,6 +507,10 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			const userInCharge = this.item.incharge.some((incharegRole: string) =>
 				userRoles.includes(incharegRole.toLowerCase()),
 			);
+
+			if (this.isCompositeType) {
+				return !this.lastAction;
+			}
 
 			if (
 				[CHECKLIST_STATUS_CODE.ACCEPTED, CHECKLIST_STATUS_CODE.CONFIRMED].includes(

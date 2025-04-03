@@ -4,7 +4,7 @@
 		<hyr-button
 			type="btn-outline-danger"
 			icon="ri-delete-bin-fill"
-			*ngIf="editableMode && enabledChecklistItem && inputsFormArray.controls.length > 1"
+			*ngIf="editableMode && enabledChecklistItem && inputsFormArray.controls.length > 1 && !lastAction"
 			(clicked)="removeReferrer({ index: i })"
 			class="d-flex justify-content-end col-12"
 		></hyr-button>
@@ -12,7 +12,7 @@
 			<hyr-dynamic-input-painter
 				[inputData]="input |DynamicInputSchemaFillAnswer : lastAction?.additional_data?.[i]?.[input.label]"
 				[formGroup]="formGroupLevel(i)"
-				[disabled]="!editableMode || !enabledChecklistItem"
+				[disabled]="!editableMode || !enabledChecklistItem || !!lastAction"
 			></hyr-dynamic-input-painter>
 		</div>
 		<hr class="col-12" *ngIf="!last" />
@@ -20,7 +20,7 @@
 </div>
 
 <hyr-button
-	*ngIf="editableMode && enabledChecklistItem"
+	*ngIf="editableMode && enabledChecklistItem && !lastAction"
 	class="d-flex justify-content-end col-12 mt-3 px-0"
 	label="others.add_more"
 	(clicked)="addFormArrayToFormGroup()"
