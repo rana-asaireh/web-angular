@@ -524,7 +524,7 @@
 					<ng-template #itemTemplate>
 						<div class="d-flex flex-column h-100 px-3 pt-3 pb-5">
 							<div class="d-flex justify-content-between mb-3 no-gutters">
-								<div class="col-auto mr-2 mr-xxxl-5">
+								<div class="col-auto mr-2">
 									<hyr-analytics-info-card
 										[info]="{
 											count: allData?.jobs_by_country_total_count,
@@ -569,7 +569,7 @@
 												"
 											></hyr-dynamic-input-painter>
 										</div>
-										<div class="px-1 flex-grow-1">
+										<div class="px-1 flex-grow-1 w-25">
 											<div
 												[ngClass]="[
 													formGroup.value.jobsByCountriesAndCitiesFilter === 'custom'

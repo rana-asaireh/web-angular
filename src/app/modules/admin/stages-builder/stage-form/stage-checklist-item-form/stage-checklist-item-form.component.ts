@@ -697,7 +697,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 						?.filter((item: string) => item) || [],
 			};
 		});
-		const inchargeLevels = this.getInChargeLevels();
+		const inchargeLevels = this.selectedInputType === REFERENCE_CHECK ? [] : this.getInChargeLevels();
 		this.form?.patchValue({
 			name,
 			projectLocations: this.itemObject?.selectedProjectLocations?.map(
@@ -877,11 +877,13 @@ export class StageChecklistItemFormComponent implements OnInit {
 				this.addLevel();
 			}
 		});
-		this.itemObject?.incharge_levels.forEach((_, index) => {
-			if (index > 0) {
-				this.addInchargeLevel();
-			}
-		});
+		if (this.itemObject?.input_definition?.type !== REFERENCE_CHECK) {
+			this.itemObject?.incharge_levels.forEach((_, index) => {
+				if (index > 0) {
+					this.addInchargeLevel();
+				}
+			});
+		}
 		this.prepareAdditionalInputsFormArray();
 		this.loadDynamicDocuments();
 	}
@@ -1375,6 +1377,17 @@ export class StageChecklistItemFormComponent implements OnInit {
 			const formValue = this.form.getRawValue();
 			const isDocument = !!formValue.document;
 			const incharge = this.getInchargeLevels();
+			if (this.selectedInputType === REFERENCE_CHECK) {
+				incharge[0].incharge = formValue.level1_incharge;
+
+				if (incharge.length === 1) {
+					incharge.push({
+						order: 2,
+						incharge_officers: [],
+						incharge: formValue.level2_incharge,
+					});
+				}
+			}
 			if (this.hasInchargeCandidateOrIsTwoWayUpload({ inchargeLevels: incharge })) {
 				formValue.available_for_job_seeker = false;
 			}

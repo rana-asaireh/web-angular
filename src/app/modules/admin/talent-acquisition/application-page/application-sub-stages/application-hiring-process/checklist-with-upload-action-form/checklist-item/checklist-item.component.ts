@@ -139,6 +139,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				this.item?.current_approver?.officer_approvers || [],
 			);
 			this.isOfficerAndInCharge = this.checkOfficersCanDoActions(this.item?.incharge_officers || []);
+			this.isReferenceCheckType = this.item.input_definition?.type === REFERENCE_CHECK;
 			this.prepareForm();
 			this.isVisaDropdown = this.item.input_definition?.type === VISA_MANAGEMENT;
 			this.isBayanatiGrade = this.item.input_definition?.type === BAYANATI_GRADE;
@@ -158,6 +159,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 					config: {
 						...(this.item.input_definition?.config || {}),
 						hideTopLabel: false,
+						markForCheck: true,
 					},
 				};
 				this.checkIfChecklistRequired();
@@ -243,17 +245,22 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	}
 
 	prepareInputPainterDataForVisaItem(disableForm: boolean): void {
-		if (this.item.input_definition) {
-			this.checklistItemInputDefinition = { ...this.item.input_definition };
-			// show as a dropdown list using dynamic-input-painter
-			this.checklistItemInputDefinition.type = INPUT_BUILDER_TYPES.DROPDOWN_LIST;
-			// do not show any selected values on the dropdown
-			this.checklistItemInputDefinition.answer = undefined;
-			this.checkIfChecklistRequired();
-			this.ref.detectChanges();
-			if (disableForm) {
-				this.formGroup?.disable();
-			}
+		const { input_definition } = this.item;
+		if (!input_definition) {
+			return;
+		}
+
+		this.checklistItemInputDefinition = {
+			...input_definition,
+			config: { ...input_definition.config, markForCheck: true },
+			type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+			answer: undefined,
+		};
+
+		this.checkIfChecklistRequired();
+		this.ref.detectChanges();
+		if (disableForm) {
+			this.formGroup?.disable();
 		}
 	}
 
@@ -959,15 +966,20 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			const commentControl = this.formGroup?.get(this.checklistItemInputDefinition?.label + '_comment');
 			updateChecklistItemPayload.input_definition.comment = commentControl?.value || '';
 		}
-		this.checklistAction
-			.updateChecklistItemValue(this.application._id, updateChecklistItemPayload)
-			.subscribe(() => {
+		this.checklistAction.updateChecklistItemValue(this.application._id, updateChecklistItemPayload).subscribe(
+			() => {
 				this.toastService.show(this.translateService.instant('talent_acquisition.action_done_successfully'), {
 					classname: 'bg-success text-light',
 				});
 				this.checklistItemUpdated.emit();
 				this.isLoading = false;
-			});
+				this.formGroup?.disable();
+			},
+			() => {
+				this.isLoading = false;
+				this.ref.detectChanges();
+			},
+		);
 	}
 
 	getInputDefinitionAnswers(): any[] {
@@ -984,10 +996,14 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				this.item.input_definition?.dropdown_values_key === DROPDOWN_VALUES.UNIVERSITIES)
 		) {
 			// save selected country + city
-			return [formValues.countryForCityOrUniversity + ',' + formValues[this.item.input_definition.label]];
+			return [
+				(formValues.countryForCityOrUniversity || '') +
+					',' +
+					(formValues[this.item.input_definition.label] || ''),
+			];
 		}
 		if (this.isReferenceCheckType) {
-			return generateReferenceCheckAnswer({ formValue: this.formGroup?.value?.referrersFormArray });
+			return generateReferenceCheckAnswer({ formValue: this.formGroup?.getRawValue()?.referrersFormArray });
 		}
 		return [formValues[this.item.input_definition?.label || '']];
 	}

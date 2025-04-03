@@ -1,38 +1,25 @@
 <hyr-modal-wrapper [modalSchema]="modalSchema">
 	<ng-template #itemTemplate>
-		<hyr-scrollable-container-wrapper [withPadding]="false">
-			<ng-template #itemTemplate>
-				<div class="modal-scrollable-container">
-					<div
-						*ngFor="let invitation of onsiteInvitations; let last = last"
-						[ngClass]="[!last ? 'border-bottom' : '']"
-					>
-						<div class="d-flex justify-content-between">
-							<div class="d-flex flex-column flex-wrap p-3 mb-3">
-								<h6 class="mb-2">
-									{{ 'talent_acquisition.location' | translate }}
-								</h6>
-								<span class="d-block text-color mb-4">{{ invitation.location?.name }}</span>
+		<div *ngFor="let invitation of onsiteInvitations; let last = last" [ngClass]="[!last ? 'border-bottom' : '']">
+			<div class="d-flex justify-content-between">
+				<div class="d-flex flex-column flex-wrap p-3 mb-3">
+					<h6 class="mb-2">
+						{{ 'talent_acquisition.location' | translate }}
+					</h6>
+					<span class="d-block text-color mb-4">{{ invitation.location?.name }}</span>
 
-								<h6 class="mb-2">{{ 'talent_acquisition.date' | translate }}</h6>
-								<hyr-date
-									[date]="invitation?.date"
-									class="text-color mb-4"
-									formatType="date"
-								></hyr-date>
-								<h6 class="mb-2">{{ 'talent_acquisition.time' | translate }}</h6>
-								<hyr-date [date]="invitation?.date" class="text-color" formatType="time"></hyr-date>
-							</div>
-							<div class="p-3">
-								<hyr-onsite-invitation-offer-status
-									[status]="invitation.status"
-									[reason]="invitation.reason || ''"
-								></hyr-onsite-invitation-offer-status>
-							</div>
-						</div>
-					</div>
+					<h6 class="mb-2">{{ 'talent_acquisition.date' | translate }}</h6>
+					<hyr-date [date]="invitation?.date" class="text-color mb-4" formatType="date"></hyr-date>
+					<h6 class="mb-2">{{ 'talent_acquisition.time' | translate }}</h6>
+					<hyr-date [date]="invitation?.date" class="text-color" formatType="time"></hyr-date>
 				</div>
-			</ng-template>
-		</hyr-scrollable-container-wrapper>
+				<div class="p-3">
+					<hyr-onsite-invitation-offer-status
+						[status]="invitation.status"
+						[reason]="invitation.reason || ''"
+					></hyr-onsite-invitation-offer-status>
+				</div>
+			</div>
+		</div>
 	</ng-template>
 </hyr-modal-wrapper>
