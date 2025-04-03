@@ -247,7 +247,6 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				}),
 			},
 		};
-		console.log('checklistItemInputDefinition', this.checklistItemInputDefinition);
 	}
 
 	loadWaitingMessage(): void {
