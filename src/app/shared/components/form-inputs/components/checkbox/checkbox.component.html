@@ -93,6 +93,7 @@
 				class="custom-control-input d-none"
 				[disabled]="input.config?.isDisabled || form.disabled"
 				(change)="onCheckboxChange($event)"
+				[name]="checkBox['key'] + input['key']"
 				[id]="checkBox['key'] + uniqueKey"
 				[value]="checkBox['value']"
 				[checked]="selectedCheckboxes.includes(checkBox.value)"
