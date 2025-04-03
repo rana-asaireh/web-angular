@@ -1086,7 +1086,6 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				if (this.item.input_definition?.is_joining_date) {
 					this.initializeDateInput();
 				}
-				this.formGroup?.disable();
 			});
 	}
 
