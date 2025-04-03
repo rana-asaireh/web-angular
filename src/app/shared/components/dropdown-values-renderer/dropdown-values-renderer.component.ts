@@ -156,12 +156,9 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges, OnDes
 			this.dropdownKey = DROPDOWN_VALUES.COUNTRIES;
 		}
 		if (this.dropdownKey && !this.isApiCallDisabled) {
-			const predefinedDropdownValues = apiPaths.admin.dropdownValues[this.dropdownKey];
-			const predefinedSystemDropdowns = DROPDOWN_VALUES_FUNCTIONS?.[this.dropdownKey];
 			if (
-				this.dropdownKey &&
-				(this.dropdownType === DROPDOWN_VALUES_SECTION_TYPES.INTERNAL_DATABASE ||
-					(!predefinedDropdownValues && !predefinedSystemDropdowns))
+				this.dropdownType === DROPDOWN_VALUES_SECTION_TYPES.INTERNAL_DATABASE ||
+				!this.checkIfPredefinedSystemOrDropdownValues()
 			) {
 				this.dropdownListService.getList(this.dropdownKey, { name: term }, true).subscribe(data => {
 					this.setupDropDownOptions(data.docs);
@@ -184,9 +181,11 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges, OnDes
 					...(this.dropdownKey === DROPDOWN_VALUES.SKILLS && term && { sort: '_score:desc' }),
 					...(this.dropdownKey === DROPDOWN_VALUES.GENDERS && { sort: 'created_at:desc' }),
 				};
-				this.listService.getList(predefinedDropdownValues, options, this.dropdownType).subscribe(data => {
-					this.setupDropDownOptions(data.docs);
-				});
+				this.listService
+					.getList(apiPaths.admin.dropdownValues[this.dropdownKey], options, this.dropdownType)
+					.subscribe(data => {
+						this.setupDropDownOptions(data.docs);
+					});
 			}
 		}
 	}
@@ -258,9 +257,21 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges, OnDes
 		}
 	}
 
+	checkIfPredefinedSystemOrDropdownValues(): boolean {
+		if (this.dropdownKey) {
+			const predefinedDropdownValues = apiPaths.admin.dropdownValues[this.dropdownKey];
+			const predefinedSystemDropdowns = DROPDOWN_VALUES_FUNCTIONS?.[this.dropdownKey];
+			return predefinedDropdownValues || predefinedSystemDropdowns;
+		}
+		return false;
+	}
+
 	checkIfSingleOptionExists(currentOption: any, valueToLookFor: string): void {
 		if (!currentOption && this.form && this.dropdownKey) {
-			if (this.dropdownType === DROPDOWN_VALUES_SECTION_TYPES.INTERNAL_DATABASE) {
+			if (
+				this.dropdownType === DROPDOWN_VALUES_SECTION_TYPES.INTERNAL_DATABASE ||
+				!this.checkIfPredefinedSystemOrDropdownValues()
+			) {
 				this.dropdownListService.getItem(valueToLookFor, this.dropdownKey).subscribe(data => {
 					this.fieldSchema.options?.unshift({
 						id: this.fieldSchema.options.length,

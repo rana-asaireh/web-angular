@@ -85,6 +85,7 @@
 					(rejectAcceptInterviewDefault)="rejectedInterview = false; acceptedInterview = false"
 					(interviewModalClosed)="rejectingInterview = false; acceptingInterview = false"
 					[canRescheduleInterview]="canRescheduleInterview"
+					[canCandidateSuggestInterviewDateOnReject]="canCandidateSuggestInterviewDateOnReject"
 					#interviewStage
 				>
 				</hyr-job-interview-stage>
@@ -150,6 +151,7 @@
 							[icon]="action.icon"
 							type="btn-outline-dark-border-primary-icon"
 							[ngbTooltip]="action.label | translate"
+							[ngClass]="'d-none d-' + showOn + '-block'"
 							(clicked)="actionClicked({ key: action.key })"
 							[disabled]="
 								action.key === JOB_SEEKER_ACTIONS_KEYS.WITHDRAW_APPLICATION

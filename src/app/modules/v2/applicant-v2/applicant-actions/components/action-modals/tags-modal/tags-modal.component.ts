@@ -30,6 +30,7 @@ export class TagsModalComponent implements OnInit {
 		title: 'talent_acquisition.add_tags',
 		isSubmitButtonShown: false,
 		isCloseButtonShown: false,
+		scrollable: false,
 	};
 	isEmployerSystem: boolean | undefined;
 	employerUserAbilityToCreateTags: boolean | undefined;

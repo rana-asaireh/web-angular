@@ -39,6 +39,7 @@ import { CanComponentDeactivate } from '@shared/guards/can-deactivate-guard.guar
 import { BrowsingService } from '@shared/services/browsing.service';
 import { OrgStructure } from '@shared/models/org-structure';
 import { CompanyService } from '@v2/company/_lib/services/company.service';
+import { InterviewActionFormDetails } from '@shared/models/interview.model';
 @Component({
 	selector: 'hyr-stages-v2',
 	templateUrl: './stages-v2.component.html',
@@ -145,6 +146,7 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 	jobOrgStructure?: OrgStructure;
 	hasAtleastOneApplicantSelected = false;
 	selectionActions: SelectionAction[] = [];
+	actionModalRef?: NgbModalRef;
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -670,22 +672,27 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 			});
 			return;
 		}
-		const modalReference = this.modalService.open(InterviewActionComponent, {
+		this.actionModalRef = this.modalService.open(InterviewActionComponent, {
 			centered: true,
 			size: 'lg',
 		});
-		modalReference.componentInstance.editMode = true;
-		modalReference.componentInstance.bulkInterview = true;
-		modalReference.componentInstance.fullWidth = true;
-		modalReference.componentInstance.selectedInterviewees = allowedSelectedIds;
-		modalReference.result
-			.then(interviewData => {
-				this.doBulkInterview({
-					interview_details: interviewData,
-					applications: this.selectedApplicantsIds,
-				});
-			})
-			.catch(() => {});
+
+		const actionModalInstance = this.actionModalRef.componentInstance;
+
+		actionModalInstance.editMode = true;
+		actionModalInstance.bulkInterview = true;
+		actionModalInstance.fullWidth = true;
+		actionModalInstance.selectedInterviewees = allowedSelectedIds;
+		actionModalInstance.submitInterviewSlots = ({
+			interviewData,
+		}: {
+			interviewData: InterviewActionFormDetails;
+		}) => {
+			this.doBulkInterview({
+				interview_details: interviewData,
+				applications: this.selectedApplicantsIds,
+			});
+		};
 	}
 
 	numberOfApplicationWithActiveInterview(applications: string[]): number {
@@ -736,12 +743,20 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 			job_post: this.jobId,
 			stage: this.activeStage._id,
 		};
-		this.talentAcquisitionService.bulkMoveCandidateToInterview(body, params).subscribe((_: any) => {
-			this.toastService.show('talent_acquisition.interview_created_successfully', {
-				classname: 'bg-success text-light',
-			});
-			this.reset();
-		});
+		this.talentAcquisitionService.bulkMoveCandidateToInterview(body, params).subscribe(
+			(_: any) => {
+				this.toastService.show('talent_acquisition.interview_created_successfully', {
+					classname: 'bg-success text-light',
+				});
+				this.closeModal();
+				this.reset();
+			},
+			() => {
+				if (this.actionModalRef) {
+					this.actionModalRef.componentInstance.isLoading = false;
+				}
+			},
+		);
 	}
 
 	checkAndFillInterviewStageActions(): void {

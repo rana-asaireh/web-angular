@@ -4,6 +4,7 @@ import {
 	EventEmitter,
 	Input,
 	OnChanges,
+	OnDestroy,
 	OnInit,
 	Output,
 	SimpleChanges,
@@ -17,11 +18,11 @@ import { InterviewGETModel, Slot } from '@shared/models/interview.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { combineLatest, Observable } from 'rxjs';
+import { combineLatest, Observable, Subscription } from 'rxjs';
 import { TalentAcquisitionService } from '../../../services/talent-acquisition.service';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { Evaluation } from '@shared/models/evaluation.model';
-import { CheckListItem, Stage, StageAction } from '@shared/models/stages.model';
+import { CheckListItem, Stage, StageAction, WeightedFormField } from '@shared/models/stages.model';
 import { PermissionsService } from '../../../services/permissions.service';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { ChecklistActionService } from './checklist-with-upload-action-form/checklist-action.service';
@@ -71,7 +72,7 @@ import { EXTRA_FIELD_GROUP } from '@shared/constants/extra-fields';
 	templateUrl: './application-hiring-process.component.html',
 	styleUrls: ['./application-hiring-process.component.scss'],
 })
-export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
+export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnDestroy {
 	@Input() applicationId = '';
 	@Input() stageToView: Stage | undefined;
 	@Input() application!: Applicant;
@@ -146,6 +147,9 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	isCanShowAddSurveysButton = false;
 	interviewAdditionalInputs: DynamicInput[] = [];
 	canShareWithApprovers = false;
+	weightedActionFormData: WeightedFormField[] = [];
+	isWeightedFormActionVisible = false;
+	getWeightedFormSubscription: Subscription = new Subscription();
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -192,7 +196,6 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 			const currentStage = this.getCurrentStage(this.application);
 			if (currentStage) {
 				this.currentStage = currentStage;
-				this.stageToView = currentStage;
 			}
 			this.setRequiredItems();
 		}
@@ -250,6 +253,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		this.isAssessmentActionVisible = false;
 		this.isStagesActionsMessageVisible = false;
 		this.isInviewsActionVisible = false;
+		this.isWeightedFormActionVisible = false;
 		const currentStage = this.application.current_stage.stage;
 		if (this.stageToView) {
 			this.currentStage = this.stageToView;
@@ -349,6 +353,14 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				this.websiteSettings?.inviews_settings?.enabled
 			) {
 				this.loadInviewsStatus();
+			} else if (
+				this.checkActionVisible(STAGE_ACTIONS.WEIGHTED_FORM, this.application.current_stage) ||
+				this.stageToView?.actions?.find((action: StageAction) => action.name === STAGE_ACTIONS.WEIGHTED_FORM)
+			) {
+				this.isWeightedFormActionVisible = true;
+				if (this.stageToView?._id) {
+					this.loadWeightedActionForm({ applicationId: this.application._id, stageId: this.stageToView._id });
+				}
 			}
 			this.setRequiredItems();
 		}
@@ -1013,6 +1025,10 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 			);
 		}
 
+		if (currentStage.actions.find(action => action.name === STAGE_ACTIONS.WEIGHTED_FORM)) {
+			return !!(this.application?.total_score ?? false);
+		}
+
 		return false;
 	}
 
@@ -1230,5 +1246,18 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 			this.activeInterview?.evaluation?.length &&
 			this.canDoActionOnJobApplication
 		);
+	}
+
+	loadWeightedActionForm({ applicationId, stageId }: { applicationId: string; stageId: string }): void {
+		this.getWeightedFormSubscription = this.talentAcquisitionService
+			.getWeightedActionFormItems({ applicationId, stageId })
+			.subscribe((data: WeightedFormField[]) => {
+				this.weightedActionFormData = data;
+				this.ref?.detectChanges();
+			});
+	}
+
+	ngOnDestroy(): void {
+		this.getWeightedFormSubscription.unsubscribe();
 	}
 }

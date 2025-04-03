@@ -9,6 +9,7 @@
         "no" : "No",
         "both": "Both",
         "hiring_program": "Hiring Program",
+        "hiring_programs": "Hiring Programs",
         "create_new_hiring_program" : "Create New Hiring Program",
         "update_hiring_program" :"Update hiring Program",
         "english_name" : "Name in English",
@@ -161,6 +162,8 @@
         "created_on":"Created On"
     },
     "admin": {
+        "users.this_candidate_already_exists" : "This candidate already exists as an internal user",
+        "users.convert_to_admin" : "Convert to Admin",
         "users.create_label": "Create Users",
         "users.create_button": "create now",
         "users.last_active_on": "Last active on",
@@ -961,7 +964,8 @@
         "company_update": "Company - Update",
         "company_delete": "Company - Delete",
         "jobVacancyRequisitions": "Job Vacancy Requisition",
-        "jobVacancyRequisitions_update": "Job Vacancy Requisition - Update"
+        "jobVacancyRequisitions_update": "Job Vacancy Requisition - Update",
+        "jobOffer_share_with_candidate_from_shared_offers_screen": "Shared offers - Show Share with Candidate"
     },
     "evaluation_form": {
         "maximum_weight_value_massage" : "Maximum weight should be {{value}} or less ",
@@ -1451,6 +1455,7 @@
             "multi_levels_incharge" :"Multi Levels In Charge",
             "static_incharge" :"Static In Charge",
             "number_of_incharge" :"Number of In charge",
+        "weighted_form_warning_message" : "The highest weight inside the configuration exceeds the weight limit.",
         "notify_hiring_managers_hint": "Notify the (Hiring Managers, Recruiters, and Officers on the Job Post) via email when a candidate is rejected.",
         "bypass_stage_hint": "Allows this stage to be bypassed if necessary.",
         "notify_candidate_resign_hint": "Notify the candidate to resign from their current position.",
@@ -1606,7 +1611,24 @@
          "level2_incharge": "Level 2",
          "send_by_email": "Send by Email",
          "dynamic_doc_emails": "Emails",
-         "dynamic_doc_emails_placeholder": "Type email addresses and press 'Enter'"
+         "dynamic_doc_emails_placeholder": "Type email addresses and press 'Enter'",
+         "number_of_fields": "Number of Fields",
+         "name_in_arabic": "Name in Arabic",
+         "name_in_english": "Name in English",
+         "weight": "Weight",
+         "total_score": "Total Score",
+         "points": "Points",
+         "name": "Name",
+         "value": "Value",
+         "calculated_score": "Calculated Score",
+         "calculations" : "Calculation",
+         "evaluation_score" : "Evaluation Score",
+         "field": "Field",
+         "criteria_name": "Criteria Name",
+         "weighted_form_submitted_successfully": "Weighted form submitted successfully",
+         "auto_calculated": "Auto Calculated",
+         "configuration": "Configuration",
+         "editable": "Editable"
     },
     "job_questions": {
         "name_v1": "Name",

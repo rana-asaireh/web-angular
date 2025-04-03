@@ -67,6 +67,7 @@ export const apiPaths = {
 			update: environment.apiPath + '/admins',
 			delete: environment.apiPath + '/admins',
 			find: environment.apiPath + '/admins',
+			isInternalCandidate: environment.apiPath + '/admins/{email}/is-internal-candidate',
 			exportAdmins: `${environment.apiPath}/admins/export`,
 			updateProfilePicture: environment.apiPath + '/users/profile-picture',
 			myProfile: `${environment.apiPath}/users/profile`,
@@ -599,6 +600,11 @@ export const apiPaths = {
 				getInterviewersSuggestedDates: `${environment.apiPath}/interviews/{application_id}/interviewers-suggested-dates`,
 				saveSuggestedDates: `${environment.apiPath}/interviews/{application_id}/save-suggested-dates`,
 				list: `${environment.apiPath}/interviews/interviewers-suggested-dates`,
+			},
+			weightedForm: {
+				getWeightedFormItems: `${environment.apiPath}/job-applications/{application_id}/weighted-form-fields/{stage_id}`,
+				createWeightedFormItems: `${environment.apiPath}/job-applications/{application_id}/weighted-form-fields/{stage_id}`,
+				getWeightedFormCriteria: `${environment.apiPath}/application-stages/criteria`,
 			},
 		},
 		jobPosting: {

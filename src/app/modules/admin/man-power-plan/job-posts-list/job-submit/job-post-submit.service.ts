@@ -291,10 +291,12 @@ export class JobPostSubmitService {
 			...(benefits.length && { benefits }),
 			start_date: yearMonthDay(jobStartDate),
 			expiry_date: yearMonthDay(jobExpiryDate),
-			years_of_experience_from: yearsOfExperienceFrom || undefined,
-			years_of_experience_to: yearsOfExperienceTo || undefined,
-			expected_monthly_salary_from: expectedMonthlySalaryFrom || undefined,
-			expected_monthly_salary_to: expectedMonthlySalaryTo || undefined,
+			...(isNotNullable(yearsOfExperienceFrom) && { years_of_experience_from: yearsOfExperienceFrom }),
+			...(isNotNullable(yearsOfExperienceTo) && { years_of_experience_to: yearsOfExperienceTo }),
+			...(isNotNullable(expectedMonthlySalaryFrom) && {
+				expected_monthly_salary_from: expectedMonthlySalaryFrom,
+			}),
+			...(isNotNullable(expectedMonthlySalaryTo) && { expected_monthly_salary_to: expectedMonthlySalaryTo }),
 			...(isNotNullable(salaryCurrency) && { salary_currency: salaryCurrency }),
 			internal_hiring: internalHiring,
 			targeted_org_structures: targetedOrgStructures,
@@ -495,7 +497,7 @@ export class JobPostSubmitService {
 					certificates: jobPost.extra_details.certifications?.map(certificate => certificate._id),
 					contract_type: jobPost.extra_details.contract_type?._id,
 					contract_typeItem: jobPost.extra_details.contract_type,
-					hiring_program: jobPost?.extra_details?.hiring_program?._id,
+					hiring_program: jobPost?.extra_details?.original_hiring_program?._id,
 			  }
 			: null;
 		const preferable = jobPost.preferable

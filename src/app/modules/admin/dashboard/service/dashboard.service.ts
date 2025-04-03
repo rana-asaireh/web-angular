@@ -34,7 +34,6 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { getAlpha } from '@shared/utilities/url';
 
 @Injectable({
 	providedIn: 'root',
@@ -251,9 +250,7 @@ export class DashboardService {
 					icon: 'visibility',
 					clicked: () => {
 						window.open(
-							`${getAlpha()}/admin/talent-acquisition/candidate-search/profile/${
-								applicant?._source?.jobseeker._id
-							}`,
+							`/admin/talent-acquisition/candidate-search/profile/${applicant?._source?.jobseeker._id}`,
 						);
 					},
 				},
