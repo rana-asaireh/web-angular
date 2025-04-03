@@ -26,6 +26,7 @@ export class ReferenceCheckFeedbackFormComponent implements OnInit {
 	};
 	applicationId = '';
 	referenceEmail = '';
+	checklistId = '';
 	isSubmitApiLoading = false;
 	isReferenceCheckEasyApprovalDetailsLoading = true;
 	REFERENCE_CHECK_STATUS = REFERENCE_CHECK_STATUS;
@@ -44,9 +45,10 @@ export class ReferenceCheckFeedbackFormComponent implements OnInit {
 		this.route.queryParams.subscribe(
 			queryParams => {
 				this.isReferenceCheckEasyApprovalDetailsLoading = true;
-				const { application_id, reference_email } = queryParams || {};
+				const { application_id, reference_email, checklist_id } = queryParams || {};
 				this.applicationId = application_id;
 				this.referenceEmail = reference_email;
+				this.checklistId = checklist_id;
 				this.talentAcquisitionService
 					.getReferenceCheckEasyApprovalDetails({
 						applicationId: this.applicationId as string,
@@ -66,13 +68,13 @@ export class ReferenceCheckFeedbackFormComponent implements OnInit {
 	onFeedbackSubmit() {
 		this.isSubmitApiLoading = true;
 		this.formGroup.markAllAsTouched();
-		if (this.referenceCheckEasyApprovalDetails?.checklist_id) {
+		if (this.checklistId) {
 			this.talentAcquisitionService
 				.sendReferenceCheckEasyApprovalDetails({
 					applicationId: this.applicationId,
 					reference_email: this.referenceEmail,
 					reference_feedback: this.formGroup.value.referrer_feedback,
-					checklist_id: this.referenceCheckEasyApprovalDetails?.checklist_id,
+					checklist_id: this.checklistId,
 				})
 				.subscribe(
 					() => {
