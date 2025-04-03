@@ -1081,10 +1081,6 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				});
 				this.checklistItemUpdated.emit();
 				this.isLoading = false;
-
-				if (this.item.input_definition?.is_joining_date) {
-					this.initializeDateInput();
-				}
 			},
 			() => {
 				this.isLoading = false;
