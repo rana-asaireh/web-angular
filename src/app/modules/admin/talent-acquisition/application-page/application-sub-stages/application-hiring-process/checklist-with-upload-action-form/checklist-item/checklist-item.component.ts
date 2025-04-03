@@ -247,6 +247,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				}),
 			},
 		};
+		console.log('checklistItemInputDefinition', this.checklistItemInputDefinition);
 	}
 
 	loadWaitingMessage(): void {
@@ -1041,10 +1042,6 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				});
 				this.checklistItemUpdated.emit();
 				this.isLoading = false;
-
-				if (this.item.input_definition?.is_joining_date) {
-					this.initializeDateInput();
-				}
 			});
 	}
 
