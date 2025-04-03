@@ -13,7 +13,7 @@ import { EditorConfig } from '@shared/models/editor.model';
 })
 export class EditorService {
 	toolbar =
-		'code   image  link  undo redo  formatselect  bold italic underline strikethrough   pagebreak  fullscreen  alignleft aligncenter alignright alignjustify  bullist numlist outdent indent  removeformat  ltr rtl | fontfamily fontsize | table ';
+		'code   image  link  undo redo   bold italic underline strikethrough   pagebreak  fullscreen  alignleft aligncenter alignright alignjustify  bullist numlist outdent indent  removeformat  ltr rtl | sizeselect | fontselect  fontsizeselect| table ';
 	language = LANGUAGE.EN;
 	lastScrollPosition = 0;
 
@@ -25,32 +25,42 @@ export class EditorService {
 		return {
 			base_url: '/tinymce',
 			suffix: '.min',
-			plugins: 'lists link image table code help wordcount code image pagebreak fullscreen directionality table ',
+			height: 400,
+			license_key: 'gpl',
+			plugins:
+				'lists link image table code help wordcount code image pagebreak fullscreen directionality table fullpage',
 			toolbar: this.getToolbar({ excludedButtons: editorConfig?.excludedButtons }),
 			menubar: false,
 			branding: false,
-			valid_children: '+body[style]',
+			relative_urls: false,
+			document_base_url: window.location.origin,
+			valid_children: '+body[style],+div[style]',
 			...(this.language === LANGUAGE.AR && { language: 'ar' }),
 			elementpath: false,
 			init_instance_callback: editor => this.onReady({ editor }),
-			images_upload_handler: blobInfo => this.getImagesUploadHandler({ blobInfo }),
+			images_upload_handler: (blobInfo, success, failure) =>
+				this.getImagesUploadHandler({ blobInfo, success, failure }),
 		};
 	}
 
 	private getImagesUploadHandler({
 		blobInfo,
+		success,
+		failure,
 	}: {
 		blobInfo: { blob: () => Blob; filename: () => string };
+		success: (url: string) => void;
+		failure: (err: string) => void;
 	}): Promise<string> {
 		const file = new File([blobInfo.blob()], blobInfo.filename());
-		return new Promise((resolve, reject) => {
+		return new Promise(() => {
 			const form = new FormData();
 			form.append('file', file);
 			form.append('persist', String(true));
 			const api = apiPaths.files.upload;
 			const req = new HttpRequest('POST', api, form, { reportProgress: true });
 			const request = this.httpClient.request<{ file_key: string }>(req);
-			this.getImageFileRequest({ request, resolve, reject });
+			this.getImageFileRequest({ request, resolve: success, reject: failure });
 		});
 	}
 
@@ -60,7 +70,7 @@ export class EditorService {
 		reject,
 	}: {
 		request: Observable<HttpEvent<{ file_key: string }>>;
-		resolve: (value: PromiseLike<string> | string) => void;
+		resolve: (url: string) => void;
 		reject: (reason?: any) => void;
 	}) {
 		request.subscribe(

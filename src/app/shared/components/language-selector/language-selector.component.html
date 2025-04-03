@@ -20,11 +20,7 @@
 					</p>
 				</button>
 				<div ngbDropdownMenu class="w-100" aria-labelledby="languageDropdown">
-					<button
-						ngbDropdownItem
-						(click)="currentUserService.switchLanguage(getNotSelectedLanguage())"
-						class="text-center"
-					>
+					<button ngbDropdownItem (click)="switchLanguage()" class="text-center">
 						<p class="m-0">
 							{{ 'others.' + getNotSelectedLanguage() | translate }}
 						</p>
@@ -43,7 +39,7 @@
 				[label]="allLanguagesNamesTypes?.[languages.EN.toUpperCase()]?.[matchTextType()]"
 				[disabled]="getNotSelectedLanguage() === languages.AR || !!(browsingService.hasUnsavedChanges$ | async)"
 				*ngIf="showTwoButtons || getNotSelectedLanguage() === languages.EN"
-				(clicked)="currentUserService.switchLanguage(getNotSelectedLanguage())"
+				(clicked)="switchLanguage()"
 				class="language-button"
 			>
 			</hyr-button>
@@ -52,7 +48,7 @@
 				[label]="allLanguagesNamesTypes?.[languages.AR.toUpperCase()]?.[matchTextType()]"
 				[disabled]="getNotSelectedLanguage() === languages.EN || !!(browsingService.hasUnsavedChanges$ | async)"
 				*ngIf="showTwoButtons || getNotSelectedLanguage() === languages.AR"
-				(clicked)="currentUserService.switchLanguage(getNotSelectedLanguage())"
+				(clicked)="switchLanguage()"
 				class="language-button"
 			>
 			</hyr-button>

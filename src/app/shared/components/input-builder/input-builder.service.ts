@@ -5,15 +5,20 @@ import { snakeCase } from '@shared/utilities/string';
 import { isNotNullable } from '@shared/utilities/object';
 import { INPUT_BUILDER_TYPES, INPUT_DEPENDENCY_ACTIONS, INPUT_DEPENDENCY_CONDITIONS } from '@shared/constants/inputs';
 import { NOW } from '@shared/constants/general';
+import { HttpClient } from '@angular/common/http';
+import { apiPaths } from '@shared/api-paths';
+import { Observable } from 'rxjs';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class InputBuilderService {
+	constructor(private http: HttpClient) {}
 	formatPayLoad(
 		formGroup: FormGroup,
 		inputData: DynamicInput | null = null,
 		isWithTranslations = false,
+		removeControllerOnDestroy = false,
 	): DynamicInput {
 		const formValues = formGroup.getRawValue();
 		return {
@@ -93,6 +98,7 @@ export class InputBuilderService {
 					setCurrentTimeAsValueForTimePicker: false,
 				}),
 				...(isNotNullable(formValues.prefix) && { prefix: formValues.prefix }),
+				...(removeControllerOnDestroy && { removeControllerOnDestroy }),
 			},
 			options: formValues.inputValues?.map((option: any) => {
 				return {
@@ -108,6 +114,7 @@ export class InputBuilderService {
 			dynamic_document: formValues.dynamic_document,
 			is_hospital: !!formValues.is_hospital,
 			is_sensitive_data: !!formValues.is_sensitive_data,
+			visible_to_internal_data_hub_view: !!formValues?.visible_to_internal_data_hub_view,
 		};
 	}
 
@@ -132,5 +139,11 @@ export class InputBuilderService {
 						dependency.other_field_to_be_equaled))
 			);
 		});
+	}
+
+	getCustomDropdownValueOptions(): Observable<string[]> {
+		return this.http
+			.get<string[]>(apiPaths.admin.dropdownValues.customDropdown)
+			.pipe(customOptions => customOptions);
 	}
 }

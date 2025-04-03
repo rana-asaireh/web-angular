@@ -1,15 +1,15 @@
 import { EventEmitter, Injectable } from '@angular/core';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent, MODAL_TYPES } from '@shared/components/modal/modal.component';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { Observable } from 'rxjs';
+import { map, Observable, switchMap } from 'rxjs';
 import { TalentAcquisitionService } from './talent-acquisition.service';
 import { EVALUATION_APPROVAL_STATUS } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { AuthService } from 'src/app/modules/auth/auth.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
-import { InterviewGETModel, RescheduleInterviewBody } from '@shared/models/interview.model';
+import { InterviewGETModel, RescheduleInterviewBody, Slot, SuggestedDate } from '@shared/models/interview.model';
 import { InterviewListHistoryModalComponent } from '../application-page/application-sub-stages/application-hiring-process/interview-action-form/interview-list-history-modal/interview-list-history-modal.component';
 import { Applicant } from '@shared/models/applicant';
 import { HttpClient } from '@angular/common/http';
@@ -30,6 +30,8 @@ import { InterviewDateTimePopUpComponent } from '@shared/components/interviews/i
 import { EvaluationFormGetModel } from '@shared/models/evaluation-forms.model';
 import { EvaluationFormLayoutPreviewComponent } from '@modules/admin/evaluation-form/evaluation-form-layout-list/evaluation-form-layout-editor/evaluation-form-layout-preview/evaluation-form-layout-preview.component';
 import { Evaluation } from '@shared/models/evaluation.model';
+import { ReasonForRejectionComponent } from '@modules/admin/man-power-plan/job-posts-list/reason-for-rejection/reason-for-rejection.component';
+import { AcceptProfileModalComponent } from '@shared/components/accept-profile-modal/accept-profile-modal.component';
 
 @Injectable({
 	providedIn: 'root',
@@ -178,6 +180,14 @@ export class InterviewService {
 			),
 		);
 	}
+
+	sendGoogleMeetRequest({ clientId }: { clientId: string }): Observable<string | undefined> {
+		return this.authService.googleMeetAuth({ clientId }).pipe(
+			switchMap(googleMeetAuthCode => this.authService.sendGoogleMeetAuthCode({ googleMeetAuthCode })),
+			map((result: { data: { access_token: string } }) => result.data.access_token),
+		);
+	}
+
 	openEvaluationFormsModal(
 		application: Applicant,
 		interviews?: InterviewGETModel[],
@@ -274,41 +284,57 @@ export class InterviewService {
 		websiteSettings: WebsiteSettings;
 		meetingLinkType: string;
 	}): boolean {
+		const { google_meet_settings, msteams_settings, zoom_settings, webex_settings } = websiteSettings;
+		const isGoogleMeetEnabled = google_meet_settings?.enabled;
+		const isMsteamsEnabled = msteams_settings?.enabled;
+		const isZoomEnabled = zoom_settings?.enabled;
+		const isWebxEnabled = webex_settings?.enabled;
 		return (
-			this.isMsteamsIntegrationEnabled({ websiteSettings, meetingLinkType }) ||
-			this.iszoomIntegrationEnabled({ websiteSettings, meetingLinkType }) ||
-			this.isWebexIntegrationEnabled({ websiteSettings, meetingLinkType })
+			this.isMsteamsIntegrationEnabled({ isMsteamsEnabled, meetingLinkType }) ||
+			this.iszoomIntegrationEnabled({ isZoomEnabled, meetingLinkType }) ||
+			this.isWebexIntegrationEnabled({ isWebxEnabled, meetingLinkType }) ||
+			this.isGoogleMeetIntegrationEnabled({ isGoogleMeetEnabled, meetingLinkType })
 		);
 	}
 
 	isMsteamsIntegrationEnabled({
-		websiteSettings,
+		isMsteamsEnabled,
 		meetingLinkType,
 	}: {
-		websiteSettings: WebsiteSettings;
+		isMsteamsEnabled: boolean;
 		meetingLinkType: string;
 	}): boolean {
-		return websiteSettings.msteams_settings?.enabled && meetingLinkType === MEETING_LINK_TYPES.MICROSOFT_TEAMS;
+		return isMsteamsEnabled && meetingLinkType === MEETING_LINK_TYPES.MICROSOFT_TEAMS;
 	}
 
 	iszoomIntegrationEnabled({
-		websiteSettings,
+		isZoomEnabled,
 		meetingLinkType,
 	}: {
-		websiteSettings: WebsiteSettings;
+		isZoomEnabled: boolean;
 		meetingLinkType: string;
 	}): boolean {
-		return websiteSettings?.zoom_settings?.enabled && meetingLinkType === MEETING_LINK_TYPES.ZOOM;
+		return isZoomEnabled && meetingLinkType === MEETING_LINK_TYPES.ZOOM;
 	}
 
 	isWebexIntegrationEnabled({
-		websiteSettings,
+		isWebxEnabled,
 		meetingLinkType,
 	}: {
-		websiteSettings: WebsiteSettings;
+		isWebxEnabled: boolean;
 		meetingLinkType: string;
 	}): boolean {
-		return websiteSettings?.webex_settings?.enabled && meetingLinkType === MEETING_LINK_TYPES.WEBEX;
+		return isWebxEnabled && meetingLinkType === MEETING_LINK_TYPES.WEBEX;
+	}
+
+	isGoogleMeetIntegrationEnabled({
+		isGoogleMeetEnabled,
+		meetingLinkType,
+	}: {
+		isGoogleMeetEnabled: boolean;
+		meetingLinkType: string;
+	}): boolean {
+		return isGoogleMeetEnabled && meetingLinkType === MEETING_LINK_TYPES.GOOGLE_MEET;
 	}
 
 	meetingTypeUpdated({
@@ -457,5 +483,62 @@ export class InterviewService {
 			})
 			.catch(() => {})
 			.finally();
+	}
+
+	openRejectionModal({ reasonForm }: { reasonForm: FormGroup }): NgbModalRef {
+		//TODO: move it to shared compoent and unify it across all other composnents where it is used.
+		const modalReference = this.modalService.open(ReasonForRejectionComponent, {
+			ariaLabelledBy: 'modal-basic-title',
+			centered: true,
+		});
+		modalReference.componentInstance.form = reasonForm;
+		return modalReference;
+	}
+
+	openAcceptProfileModal(): NgbModalRef {
+		//TODO: move it to shared compoent and unify it across all other composnents where it is used.
+		const modalReference = this.modalService.open(AcceptProfileModalComponent);
+		modalReference.componentInstance.fromCandidateSite = true;
+		modalReference.componentInstance.isApproveReasonRequired = true;
+		modalReference.componentInstance.shouldAddDefaultDate = false;
+		return modalReference;
+	}
+
+	rejectInterview({
+		easyApproval,
+		interviewSlot,
+		jobItem,
+		reason,
+		rescheduleInterviewData,
+	}: {
+		easyApproval: boolean;
+		interviewSlot: InterviewGETModel;
+		jobItem: Applicant;
+		reason: string;
+		rescheduleInterviewData?: SuggestedDate;
+	}): void {
+		const { dates = [], timezone = '', reason: rescheduleReason = '' } = rescheduleInterviewData || {};
+		const body = {
+			interview_slot: easyApproval
+				? interviewSlot._id
+				: (jobItem.interview_slot as Slot)?._id
+				? (jobItem.interview_slot as Slot)?._id
+				: (jobItem.interview_slot as string),
+			job_application: jobItem._id,
+			jobseeker: jobItem.jobseeker,
+			reason: reason || rescheduleReason,
+			interview_suggested_dates: {
+				dates,
+				timezone,
+			},
+		};
+
+		this.talentAcquisitionService.rejectBulkInterview(body, {}).subscribe(() => {
+			this.toastService.showToastMessage({
+				message: this.translateService.instant('job_seeker.interview_rejected_successfully'),
+				isWarning: false,
+			});
+			window.location.reload();
+		});
 	}
 }

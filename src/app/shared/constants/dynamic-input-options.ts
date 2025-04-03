@@ -1,0 +1,10 @@
+export const DROPDOWN_VALUES_KEYS = {
+	STAGE_TEMPLATE: 'STAGE_TEMPLATE',
+};
+export const DROPDOWN_VALUES_FUNCTIONS = {
+	[DROPDOWN_VALUES_KEYS.STAGE_TEMPLATE]: 'loadStageTemplates',
+};
+
+export const DROPDOWN_VALUES_KEY_BY_ID = {
+	STAGE_TEMPLATE: 'loadStageTemplateById',
+};

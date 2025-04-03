@@ -212,6 +212,7 @@ export class JobPostSubmitService {
 			stages,
 			stage_template,
 			publishingDate,
+			hiring_program,
 		} = formData;
 
 		const jobRequestLimited = formData.isJobRequestLimited;
@@ -290,10 +291,12 @@ export class JobPostSubmitService {
 			...(benefits.length && { benefits }),
 			start_date: yearMonthDay(jobStartDate),
 			expiry_date: yearMonthDay(jobExpiryDate),
-			years_of_experience_from: yearsOfExperienceFrom || undefined,
-			years_of_experience_to: yearsOfExperienceTo || undefined,
-			expected_monthly_salary_from: expectedMonthlySalaryFrom || undefined,
-			expected_monthly_salary_to: expectedMonthlySalaryTo || undefined,
+			...(isNotNullable(yearsOfExperienceFrom) && { years_of_experience_from: yearsOfExperienceFrom }),
+			...(isNotNullable(yearsOfExperienceTo) && { years_of_experience_to: yearsOfExperienceTo }),
+			...(isNotNullable(expectedMonthlySalaryFrom) && {
+				expected_monthly_salary_from: expectedMonthlySalaryFrom,
+			}),
+			...(isNotNullable(expectedMonthlySalaryTo) && { expected_monthly_salary_to: expectedMonthlySalaryTo }),
 			...(isNotNullable(salaryCurrency) && { salary_currency: salaryCurrency }),
 			internal_hiring: internalHiring,
 			targeted_org_structures: targetedOrgStructures,
@@ -308,6 +311,7 @@ export class JobPostSubmitService {
 			...(certificates && { certifications: certificates }),
 			...(age_group && { age_group }),
 			...(contract_type && { contract_type }),
+			...(hiring_program && { hiring_program }),
 		};
 		const preferableFields = {
 			skills,
@@ -439,7 +443,6 @@ export class JobPostSubmitService {
 				this.getLevelControlName('orgStructureLevelHiringManagers', hiringManagerUnit?.level as Level)
 			] = unitHiringManagers;
 		});
-
 		const extraDetails = jobPost?.extra_details
 			? {
 					convertToBePublicDate: generateDateObject(jobPost.extra_details?.targeted_date_internal_hiring),
@@ -494,6 +497,7 @@ export class JobPostSubmitService {
 					certificates: jobPost.extra_details.certifications?.map(certificate => certificate._id),
 					contract_type: jobPost.extra_details.contract_type?._id,
 					contract_typeItem: jobPost.extra_details.contract_type,
+					hiring_program: jobPost?.extra_details?.original_hiring_program?._id,
 			  }
 			: null;
 		const preferable = jobPost.preferable

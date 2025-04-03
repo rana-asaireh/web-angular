@@ -1,5 +1,6 @@
 import { QUEUE_JOB_ACTION_TYPE, QUEUE_JOB_STATUS } from '@shared/constants/general';
 import { User } from './user.model';
+import { MaintenanceDetailsMessage } from './web-site-settings.model';
 
 export interface SocketData {
 	name: string;
@@ -14,7 +15,9 @@ export interface MessageContent {
 	bulk_back_to_stage: boolean;
 	job_post_id: string;
 	status: QUEUE_JOB_STATUS;
+	message: MaintenanceDetailsMessage;
 }
+
 export interface QueueSocketCvPopulatingResponse {
 	name: string;
 	message_title: QUEUE_JOB_ACTION_TYPE;

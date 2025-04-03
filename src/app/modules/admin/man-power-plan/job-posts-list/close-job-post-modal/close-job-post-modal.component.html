@@ -17,5 +17,11 @@
 				(checkboxUpdated)="updateCheckboxValue($event)"
 			></hyr-dynamic-input-painter>
 		</div>
+		<div *ngIf="hiringManagers?.length" class="mt-2">
+			<hyr-dynamic-input-painter
+				[inputData]="notifyHiringManagers"
+				[formGroup]="formGroup"
+			></hyr-dynamic-input-painter>
+		</div>
 	</ng-template>
 </hyr-modal-wrapper>

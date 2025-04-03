@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { Router } from '@angular/router';
 
 @Component({
@@ -7,14 +7,20 @@ import { Router } from '@angular/router';
 	styleUrls: ['./signup-type.component.scss'],
 })
 export class SignupTypeComponent {
-	types = [
+	@Input() types = [
 		{ key: 'jobseeker', icon: 'ri-user-2-fill' },
 		{ key: 'employer', icon: 'ri-building-4-fill' },
 	];
+	@Input() header = 'signup.join_us';
+	@Output() signupTypeClicked: EventEmitter<{ type: string }> = new EventEmitter();
 
 	constructor(private router: Router) {}
 
 	onClick(type: string): void {
-		this.router.navigateByUrl(`/auth/${type}/signup`);
+		if (this.signupTypeClicked.observed) {
+			this.signupTypeClicked.emit({ type });
+		} else {
+			this.router.navigateByUrl(`/auth/${type}/signup`);
+		}
 	}
 }

@@ -1,4 +1,14 @@
-import { ChangeDetectorRef, Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
+import {
+	ChangeDetectorRef,
+	Component,
+	EventEmitter,
+	Input,
+	OnChanges,
+	OnDestroy,
+	OnInit,
+	Output,
+	SimpleChanges,
+} from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
@@ -10,21 +20,24 @@ import { DynamicInput, SearchEvent } from '@shared/models/dynamic-input.model';
 import { Stage, StagesList, StageTemplate, StageTemplateList } from '@shared/models/stages.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { StagesBuilderService } from 'src/app/modules/admin/stages-builder/stages-builder.service';
+import { Subscription } from 'rxjs';
 
 @Component({
 	selector: 'hyr-job-stage-list',
 	templateUrl: './job-stage-list.component.html',
 	styleUrls: ['./job-stage-list.component.scss'],
 })
-export class JobStageListComponent implements OnChanges {
+export class JobStageListComponent implements OnInit, OnChanges, OnDestroy {
 	@Input() stageClone!: Stage[];
 	@Input() stageList!: Stage[];
 	@Input() numberOfApplications!: number;
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() stageTemplate?: string;
+	@Input() stageTemplateRetrigger = 0;
 	@Input() canEditOnPublish!: boolean;
 	@Output() inviewsStagesChanged = new EventEmitter();
 	@Output() stageTemplateDeleted = new EventEmitter();
+	hiringProgramSubscription?: Subscription;
 	stagesDropdown: DynamicInput = {
 		key: 'stages',
 		label: 'man_power_plan.select_the_stages_you_want_to_use',
@@ -95,8 +108,16 @@ export class JobStageListComponent implements OnChanges {
 		});
 	}
 
+	ngOnInit(): void {
+		this.hiringProgramSubscription = this.form.controls?.hiring_program?.valueChanges.subscribe(() => {
+			this.stageTemplateChanged();
+		});
+	}
 	ngOnChanges(changes: SimpleChanges): void {
 		this.isCopy = this.router.url.includes('requisition_type');
+		if (changes?.stageTemplateRetrigger?.currentValue) {
+			this.stageTemplateChanged();
+		}
 		if (changes.stageTemplate?.currentValue) {
 			const stageTemplateExists = this.stagesTemplate?.options?.find(option => option._id === this.stageTemplate);
 			if (!stageTemplateExists) {
@@ -249,5 +270,8 @@ export class JobStageListComponent implements OnChanges {
 				}
 				this.initializeStageListAndStagesDropdown(false);
 			});
+	}
+	ngOnDestroy() {
+		this.hiringProgramSubscription?.unsubscribe();
 	}
 }

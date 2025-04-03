@@ -56,7 +56,6 @@
 		"intl-tel-input": "^17.0.13",
 		"mammoth": "^1.5.1",
 		"next-tick": "^1.1.0",
-		"ng2-pdf-viewer": "^7.0.2",
 		"ngx-awesome-uploader": "~13.0.0",
 		"ngx-doc-viewer": "^2.1.4",
 		"ngx-drag-drop": "2.0.0",
@@ -67,7 +66,7 @@
 		"socket.io-client": "~4.5.2",
 		"spacetime": "~7.6.0",
 		"sticky-sidebar": "^3.3.1",
-		"tinymce": "^7.6.1",
+		"tinymce": "^5.9.0",
 		"to-words": "^3.3.2",
 		"tslib": "2.0.0",
 		"zone.js": "~0.11.4"

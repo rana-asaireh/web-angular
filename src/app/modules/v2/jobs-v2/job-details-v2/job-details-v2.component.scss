@@ -27,12 +27,16 @@
 	width: 100%;
 }
 
-::ng-deep {
-	.paragraph-container * {
+::ng-deep .paragraph-container {
+	* {
 		margin: 0 !important;
 	}
-	.paragraph-container table {
+	table,
+	img {
 		width: 100%;
+	}
+	img {
+		height: auto;
 	}
 }
 

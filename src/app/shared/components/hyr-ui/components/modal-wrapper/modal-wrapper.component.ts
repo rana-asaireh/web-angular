@@ -30,6 +30,7 @@ export class ModalWrapperComponent implements OnInit {
 			isSubmitButtonShown: true,
 			isCloseButtonShown: true,
 			withPadding: true,
+			scrollable: true,
 			...this.modalSchema,
 		};
 	}

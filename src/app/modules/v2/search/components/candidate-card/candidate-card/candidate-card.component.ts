@@ -9,7 +9,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { TranslateService } from '@ngx-translate/core';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { LANGUAGE } from '@shared/constants/website-settings';
-import { getAlpha } from '@shared/utilities/url';
+
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { CandidateSearchService } from 'src/app/modules/admin/talent-acquisition/candidate-search/services/candidate-search.service';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
@@ -19,6 +19,7 @@ import { Tag } from '@shared/models/tag.model';
 import { FormGroup } from '@angular/forms';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { InternalDataHubFormFetcherService } from '@modules/v2/internal-data-hub/services/internal-data-hub-form-fetcher.service';
 
 @Component({
 	selector: 'hyr-candidate-card',
@@ -53,6 +54,9 @@ export class CandidateCardComponent implements OnInit, OnChanges {
 		'view_internal_database_fields',
 		'edit_internal_database_fields',
 		'move_to_internal_database',
+		'view_internal_data_hub_fields',
+		'edit_internal_data_hub_fields',
+		'move_to_internal_data_hub',
 		'move_candidate_to_blacklist',
 		'remove_candidate_from_blacklist',
 	];
@@ -83,6 +87,7 @@ export class CandidateCardComponent implements OnInit, OnChanges {
 		private filtersV2Service: FiltersV2Service,
 		private toastService: ToastService,
 		private tagsService: TagsService,
+		public internalDataHubFormFetcherService: InternalDataHubFormFetcherService,
 	) {}
 
 	ngOnInit(): void {
@@ -177,9 +182,7 @@ export class CandidateCardComponent implements OnInit, OnChanges {
 	}
 
 	viewProfile(): void {
-		window.open(
-			`${getAlpha()}/admin/talent-acquisition/candidate-search/profile/${this.applicantObject.jobseeker._id}`,
-		);
+		window.open(`/admin/talent-acquisition/candidate-search/profile/${this.applicantObject.jobseeker._id}`);
 	}
 
 	loadCandidate(): void {
@@ -201,10 +204,5 @@ export class CandidateCardComponent implements OnInit, OnChanges {
 			});
 			this.loadCandidate();
 		});
-	}
-
-	movedToInternalDatabase(): void {
-		this.filtersV2Service.latestActiveFilter = '';
-		this.loadCandidate();
 	}
 }

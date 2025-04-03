@@ -288,6 +288,7 @@ export class MainNavMenuService {
 				hasPermission:
 					this.currentUserService.hasPermission(ADMIN_ROLES.CANDIDATE_SEARCH_LIST) ||
 					this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.RECRUITER),
+				otherIncludedLinksInsideSection: ['/admin/internal-database/edit/', '/admin/internal-database/view/'],
 			},
 			{
 				section: 'career-fair-events',
@@ -366,6 +367,13 @@ export class MainNavMenuService {
 								},
 							],
 						}),
+					},
+					{
+						title: 'settings.hiring_program.hiring_programs',
+						link: '/admin/hiring-program',
+						hasPermission:
+							this.currentUserService.hasPermission(ADMIN_ROLES.HIRING_PROGRAM_LIST) &&
+							websiteSettings?.hiring_program_enabled,
 					},
 					{
 						title: 'settings.org_structure.organization_settings',
@@ -1004,10 +1012,10 @@ export class MainNavMenuService {
 				hasPermission: this.currentUserService.getUserType() === USER_TYPES.SYSTEM,
 			},
 			{
-				section: 'reg_form_builder',
+				section: 'form_builder',
 				id: '15',
 				userType: USER_TYPES.SYSTEM,
-				title: 'settings.form_builder.reg_form_builder',
+				title: 'settings.form_builder.form_builder',
 				icon: 'ri-edit-box-fill',
 				link: '/system-admin/form-builder/fields-builder',
 				hasPermission: this.currentUserService.getUserType() === USER_TYPES.SYSTEM,
@@ -1018,7 +1026,7 @@ export class MainNavMenuService {
 						hasPermission: this.currentUserService.getUserType() === USER_TYPES.SYSTEM,
 					},
 					{
-						title: 'settings.form_builder.reg_form_builder',
+						title: 'settings.form_builder.form_builder',
 						link: '/system-admin/form-builder/registration-form',
 						hasPermission: this.currentUserService.getUserType() === USER_TYPES.SYSTEM,
 					},
