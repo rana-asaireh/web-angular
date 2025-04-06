@@ -1043,6 +1043,10 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				});
 				this.checklistItemUpdated.emit();
 				this.isLoading = false;
+				const inputDefinition = this.item.input_definition;
+				if (inputDefinition?.is_joining_date) {
+					this.initializeDateInput({ selectedDate: this.formGroup?.value?.[inputDefinition.label] });
+				}
 			});
 	}
 
