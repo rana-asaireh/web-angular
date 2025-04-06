@@ -490,13 +490,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 			value: COMPOSITE,
 		},
 	];
-	multiInchargeAvailableInputs = [
-		{ key: DYNAMIC_DOCUMENT, value: DYNAMIC_DOCUMENT },
-		{
-			key: COMPOSITE,
-			value: COMPOSITE,
-		},
-	];
+	multiInchargeAvailableInputs = [{ key: DYNAMIC_DOCUMENT, value: DYNAMIC_DOCUMENT }];
 	availableAdditionalInputOptions = this.additionalInputOptions;
 	selectedUsers: string[] = [];
 	officers: Option[] = [];
@@ -780,7 +774,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 		this.canConfirmCheckboxUpdated();
 		this.selectedInputType = this.itemObject?.input_definition?.type || '';
 		this.updateFieldsBasedOnMultiInchargeValue({ checked: is_multi_levels_incharge });
-		this.updatMultiInchargeVisibility();
+		this.updateMultiInchargeVisibility();
 		if (document && two_way_upload) {
 			this.twoWayUploadChanged();
 			this.form?.patchValue({
@@ -840,14 +834,14 @@ export class StageChecklistItemFormComponent implements OnInit {
 		this.isFieldShown = !checked;
 	}
 
-	updatMultiInchargeVisibility(): void {
+	updateMultiInchargeVisibility(): void {
 		const documentUploadValue = this.form?.getRawValue()?.document;
-		const isMultiInchageHidden =
-			[BAYANATI_GRADE, VISA_MANAGEMENT].includes(this.selectedInputType) || documentUploadValue;
-		if (isMultiInchageHidden) {
+		const isMultiInchargeHidden =
+			[BAYANATI_GRADE, VISA_MANAGEMENT, COMPOSITE].includes(this.selectedInputType) || documentUploadValue;
+		if (isMultiInchargeHidden) {
 			this.form?.patchValue({ is_multi_levels_incharge: false });
 		}
-		this.isMultiInchargeShown = !isMultiInchageHidden;
+		this.isMultiInchargeShown = !isMultiInchargeHidden;
 	}
 
 	getInChargeLevels(): InchargeFormModel[] {
@@ -1010,7 +1004,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 		if (this.itemObject) {
 			this.itemObject.document = checked;
 		}
-		this.updatMultiInchargeVisibility();
+		this.updateMultiInchargeVisibility();
 		this.validateForm();
 	}
 
@@ -1845,7 +1839,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 				[this.level2Incharge.key]: [IN_CHARGE.RECRUITER],
 			});
 		}
-		this.updatMultiInchargeVisibility();
+		this.updateMultiInchargeVisibility();
 	}
 
 	loadDynamicDocuments(event?: { data: { term: string } }): void {
