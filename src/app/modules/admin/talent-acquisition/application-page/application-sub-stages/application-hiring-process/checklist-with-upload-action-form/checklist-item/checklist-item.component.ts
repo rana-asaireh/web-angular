@@ -137,9 +137,9 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	ngOnInit(): void {
 		setTimeout(() => {
 			this.initializeUserData();
+			this.processInputDefinition();
 			this.prepareForm();
 			this.loadWaitingMessage();
-			this.processInputDefinition();
 			this.loadWaitingMessage();
 			this.ref.detectChanges();
 		}, 1000);
@@ -595,6 +595,9 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 					}
 				}
 			}
+			if (this.isCompositeType) {
+				return !this.lastAction;
+			}
 			return true;
 		}
 		// if there is an action, that mean one of the incharge uploaded or checked the item
@@ -603,6 +606,10 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			const userInCharge = this.item.incharge.some((incharegRole: string) =>
 				userRoles.includes(incharegRole.toLowerCase()),
 			);
+
+			if (this.isCompositeType) {
+				return !this.lastAction;
+			}
 
 			if (
 				[CHECKLIST_STATUS_CODE.ACCEPTED, CHECKLIST_STATUS_CODE.CONFIRMED].includes(
