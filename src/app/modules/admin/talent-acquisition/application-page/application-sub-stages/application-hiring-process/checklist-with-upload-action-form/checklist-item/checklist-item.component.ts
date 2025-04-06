@@ -131,9 +131,8 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	ngOnInit(): void {
 		setTimeout(() => {
 			this.initializeUserData();
-			this.prepareForm();
-			this.loadWaitingMessage();
 			this.processInputDefinition();
+			this.prepareForm();
 			this.loadWaitingMessage();
 			this.ref.detectChanges();
 		}, 1000);
@@ -481,6 +480,9 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				},
 			);
 			this.checklistItemUpdated.emit();
+			if (this.item?.input_definition?.is_joining_date) {
+				this.initializeDateInput();
+			}
 		});
 	}
 
