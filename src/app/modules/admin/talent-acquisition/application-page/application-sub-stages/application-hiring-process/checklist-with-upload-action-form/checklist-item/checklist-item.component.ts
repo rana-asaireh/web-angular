@@ -140,7 +140,6 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			this.processInputDefinition();
 			this.prepareForm();
 			this.loadWaitingMessage();
-			this.loadWaitingMessage();
 			this.ref.detectChanges();
 		}, 1000);
 		this.initPermissions();
@@ -500,6 +499,9 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				},
 			);
 			this.checklistItemUpdated.emit();
+			if (this.item?.input_definition?.is_joining_date) {
+				this.initializeDateInput();
+			}
 		});
 	}
 
