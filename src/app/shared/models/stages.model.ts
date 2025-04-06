@@ -141,6 +141,8 @@ export interface CheckListItem {
 	cc_stakeholders: boolean;
 	cc_stakeholders_roles: string[];
 	cc_stakeholders_emails: string[];
+	maximum_number_of_references?: number;
+	additional_inputs?: DynamicInput[];
 }
 
 export interface InchargeLevels {

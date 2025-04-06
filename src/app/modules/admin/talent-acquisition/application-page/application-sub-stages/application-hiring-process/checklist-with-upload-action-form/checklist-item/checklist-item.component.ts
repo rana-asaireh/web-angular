@@ -39,10 +39,12 @@ import { IN_CHARGE, USER_TYPES } from '@shared/constants/users';
 
 import {
 	BAYANATI_GRADE,
+	COMPOSITE,
 	DROPDOWN_VALUES,
 	DROPDOWN_VALUES_SECTION_TYPES,
 	DYNAMIC_DOCUMENT,
 	INPUT_BUILDER_TYPES,
+	REFERENCE_CHECK,
 	VISA_MANAGEMENT,
 } from '@shared/constants/inputs';
 import { CHECKLIST_STATUS, CHECKLIST_STATUS_CODE } from '@shared/constants/stages';
@@ -51,6 +53,7 @@ import { ChecklistItemApproversModalComponent } from './checklist-item-approvers
 import { APPROVAL_STATUS, DEFAULT_DATE_TIME_FORMAT } from '@shared/constants/general';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { isNotNullable } from '@shared/utilities/object';
+import { generateReferenceCheckAnswer } from '@shared/utilities/reference-check-utils';
 
 @Component({
 	selector: 'hyr-checklist-item',
@@ -109,6 +112,8 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	isSuperAdmin = false;
 	isSiteEmployer = false;
 	APPROVAL_STATUS = APPROVAL_STATUS;
+	isReferenceCheckType = false;
+	isCompositeType = false;
 
 	constructor(
 		public checklistItemService: ChecklistItemService,
@@ -134,8 +139,11 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				this.item?.current_approver?.officer_approvers || [],
 			);
 			this.isOfficerAndInCharge = this.checkOfficersCanDoActions(this.item?.incharge_officers || []);
+			this.isReferenceCheckType = this.item.input_definition?.type === REFERENCE_CHECK;
+			this.isCompositeType = this.item.input_definition?.type === COMPOSITE;
 			this.prepareForm();
 			this.isVisaDropdown = this.item.input_definition?.type === VISA_MANAGEMENT;
+			this.isBayanatiGrade = this.item.input_definition?.type === BAYANATI_GRADE;
 			this.isBayanatiGrade = this.item.input_definition?.type === BAYANATI_GRADE;
 			this.loadWaitingMessage();
 			if (!this.isVisaDropdown && !this.isBayanatiGrade) {
@@ -488,6 +496,9 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 					}
 				}
 			}
+			if (this.isCompositeType) {
+				return !this.lastAction;
+			}
 			return true;
 		}
 		// if there is an action, that mean one of the incharge uploaded or checked the item
@@ -496,6 +507,10 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			const userInCharge = this.item.incharge.some((incharegRole: string) =>
 				userRoles.includes(incharegRole.toLowerCase()),
 			);
+
+			if (this.isCompositeType) {
+				return !this.lastAction;
+			}
 
 			if (
 				[CHECKLIST_STATUS_CODE.ACCEPTED, CHECKLIST_STATUS_CODE.CONFIRMED].includes(
@@ -529,6 +544,14 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 						(this.lastAction.response?.status === CHECKLIST_STATUS_CODE.REJECTED && userInCharge) ||
 						(this.item.input_definition?.type === DYNAMIC_DOCUMENT && canDoActionOnDynamicDocument)
 					);
+				}
+			} else if (this.isReferenceCheckType) {
+				if (this.itemValue) {
+					return this.checklistItemService.isCurrentUserIncharge({
+						checklistItem: this.itemValue.checklist,
+					});
+				} else {
+					return this.checklistItemService.isCurrentUserIncharge({ checklistItem: this.item });
 				}
 			} else {
 				// here we need to check if item has value, if yes, then the user who set that value can change it only, if there is no value, then any one can set it
@@ -938,6 +961,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			}),
 			...extraPayload,
 			hospital: this.formGroup?.value.hospital,
+			additional_data: this.formGroup?.value?.additional_data || [],
 		};
 		// multiple or single choice and comment exists send comment
 		if (
@@ -948,16 +972,20 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			const commentControl = this.formGroup?.get(this.checklistItemInputDefinition?.label + '_comment');
 			updateChecklistItemPayload.input_definition.comment = commentControl?.value || '';
 		}
-		this.checklistAction
-			.updateChecklistItemValue(this.application._id, updateChecklistItemPayload)
-			.subscribe(() => {
+		this.checklistAction.updateChecklistItemValue(this.application._id, updateChecklistItemPayload).subscribe(
+			() => {
 				this.toastService.show(this.translateService.instant('talent_acquisition.action_done_successfully'), {
 					classname: 'bg-success text-light',
 				});
 				this.checklistItemUpdated.emit();
 				this.isLoading = false;
 				this.formGroup?.disable();
-			});
+			},
+			() => {
+				this.isLoading = false;
+				this.ref.detectChanges();
+			},
+		);
 	}
 
 	getInputDefinitionAnswers(): any[] {
@@ -979,6 +1007,9 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 					',' +
 					(formValues[this.item.input_definition.label] || ''),
 			];
+		}
+		if (this.isReferenceCheckType) {
+			return generateReferenceCheckAnswer({ formValue: this.formGroup?.getRawValue()?.referrersFormArray });
 		}
 		return [formValues[this.item.input_definition?.label || '']];
 	}

@@ -1454,6 +1454,7 @@
             "submit": "عرض"
         },
         "stages_builder": {
+            "labels_must_be_unique" : "يجب أن تكون التسميات غير مكررة",
             "weighted_form_warning_message" : "أعلى وزن داخل الإعدادات يتجاوز الحد الأعلى للوزن.",
             "notify_hiring_managers_hint": "قم بإشعار (مدير التوظيف ،مسؤول التوظيف، اخصائي التهيئة) عبر البريد الإلكتروني عند رفض المرشح.",
             "bypass_stage_hint": "يسمح بتخطي هذه المرحلة إذا لزم الأمر.",
@@ -1627,7 +1628,8 @@
             "weighted_form_submitted_successfully": "تم ارسال النموذج المعتمد على الأوزان بنجاح",
             "auto_calculated": "حساب المعيار تلقائيا",
             "configuration": "إعدادات حساب المعيار",
-            "editable": "قابل للتعديل"
+            "editable": "قابل للتعديل",
+            "references_will_be_included_automatically": "سيتم تضمين المراجع تلقائيًا"
         },
         "job_questions": {
             "name_v1": "الاسم",
@@ -1707,6 +1709,7 @@
             "configs": "الاعدادات",
             "dynamic_document": "مستند ديناميكي",
             "form_builder": "منشئ النماذج",
+            "number_of_inputs": "عدد المدخلات",
             "fields_builder": "منشئ حقول",
             "reg_form_builder_list": "قائمة منشئ نماذج التسجيل",
             "add_new": "أضف جديد",
@@ -1826,7 +1829,9 @@
                 "created_successfully": "تم إنشاء التصنيف الجديد بنجاح!",
                 "delete_form_modal_text": "هل أنت متأكد أنك تريد حذف التصنيف {{category}}؟",
                 "restore_form_modal_text": "هل أنت متأكد أنك تريد استعادة التصنيف {{category}}؟"
-            }
+            },
+            "reference_check": "التحقق من المرجع",
+            "maximum_number_of_references": "الحد الأقصى لعدد المراجع"
         },
         "dictionary": {
             "Multi employer": "أرباب العمل",
