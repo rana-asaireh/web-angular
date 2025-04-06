@@ -1124,13 +1124,15 @@ export class TalentAcquisitionService {
 	getReferenceCheckEasyApprovalDetails({
 		applicationId,
 		reference_email,
+		checklist_id,
 	}: {
 		applicationId: string;
 		reference_email: string;
+		checklist_id: string;
 	}) {
 		return this.http.get<ReferenceCheckEasyApprovalDetails>(
 			apiPaths.admin.talentAcquisition.getReferenceCheckEasyApproval.replace('{application_id}', applicationId),
-			{ params: { reference_email } },
+			{ params: { reference_email, checklist_id } },
 		);
 	}
 
