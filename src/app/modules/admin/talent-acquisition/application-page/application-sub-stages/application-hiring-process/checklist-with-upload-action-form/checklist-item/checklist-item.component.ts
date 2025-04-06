@@ -1,21 +1,20 @@
 import { ChecklistAction, ChecklistResponse } from '@shared/models/checklist.mode';
 import { ChecklistActionService } from '../checklist-action.service';
-import { ActionCategory } from '@shared/models/stages.model';
+import { ActionCategory, CheckListItem, Stage } from '@shared/models/stages.model';
 import { ChecklistItemService } from './checklist-item.service';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import {
-	Component,
-	Input,
-	Output,
-	EventEmitter,
-	OnChanges,
-	OnInit,
 	ChangeDetectionStrategy,
 	ChangeDetectorRef,
+	Component,
+	EventEmitter,
+	Input,
+	OnChanges,
+	OnInit,
+	Output,
 	SimpleChanges,
 } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { CheckListItem, Stage } from '@shared/models/stages.model';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { TranslateService } from '@ngx-translate/core';
@@ -492,7 +491,14 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 						);
 					}
 				}
+				if (
+					this.item.input_definition?.type === REFERENCE_CHECK &&
+					this.itemValue?.checklist.incharge_levels.every(({ status }) => status === 'COMPLETED')
+				) {
+					return false;
+				}
 			}
+
 			return true;
 		}
 		// if there is an action, that mean one of the incharge uploaded or checked the item
