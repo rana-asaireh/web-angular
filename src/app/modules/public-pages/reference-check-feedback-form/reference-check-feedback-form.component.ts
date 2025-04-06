@@ -53,6 +53,7 @@ export class ReferenceCheckFeedbackFormComponent implements OnInit {
 					.getReferenceCheckEasyApprovalDetails({
 						applicationId: this.applicationId as string,
 						reference_email: this.referenceEmail as string,
+						checklist_id: this.checklistId,
 					})
 					.subscribe(data => {
 						this.referenceCheckEasyApprovalDetails = data;

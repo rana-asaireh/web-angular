@@ -1,5 +1,6 @@
 <div [formGroup]="form">
 	<textarea
+		#textArea
 		class="form-control shadow-none"
 		[rows]="input?.config?.rows || 3"
 		[id]="input['key']"
@@ -19,10 +20,9 @@
 		"
 		aria-label="textarea"
 		[attr.disabled]="input.config?.isDisabled ? input.config?.isDisabled : null"
-		[class.no-resize]="input.config?.disableResize || input.config?.isDisabled"
 		(ngModelChange)="onChange()"
 		(input)="autoResizing($event)"
-		[class.no-resize]="input.config?.autoResize"
+		[class.no-resize]="input.config?.autoResize || input.config?.disableResize || input.config?.isDisabled"
 		(paste)="onPaste($event)"
 		(blur)="onBlur()"
 	>
