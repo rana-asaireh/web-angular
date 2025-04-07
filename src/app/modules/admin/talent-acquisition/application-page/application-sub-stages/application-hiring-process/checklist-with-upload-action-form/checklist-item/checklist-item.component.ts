@@ -568,26 +568,20 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	}
 
 	isCurrentUserCanConfirm(): boolean {
-		let canConfirm = false;
-		if (this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS)) {
-			canConfirm = true;
-		}
-		if (this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER && !canConfirm) {
-			canConfirm = this.item?.current_approver?.approvers?.includes(IN_CHARGE.CANDIDATE);
-		}
-		if (this.currentUserService.getUserType() === USER_TYPES.AGENCY && !canConfirm) {
-			canConfirm = this.item?.current_approver?.approvers?.includes(IN_CHARGE.AGENCY);
-		}
-		if (this.currentUserService.hasFixedRole(FIXED_ROLES.officer.key) && !canConfirm) {
-			canConfirm = this.isOfficerAndCanApprove;
-		}
-		if (this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) && !canConfirm) {
-			canConfirm = this.item?.current_approver?.approvers?.includes(IN_CHARGE.RECRUITER);
-		}
-		if (this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) && !canConfirm) {
-			canConfirm = this.item?.current_approver?.approvers?.includes(IN_CHARGE.HIRING_MANAGER);
-		}
-		return canConfirm;
+		const userType = this.currentUserService.getUserType();
+
+		const approvers = this.item?.current_approver?.approvers;
+		const { CANDIDATE, AGENCY, RECRUITER } = IN_CHARGE;
+		const { officer, recruiter, hiring_manager } = FIXED_ROLES;
+
+		return (
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS) ||
+			(userType === USER_TYPES.JOB_SEEKER && approvers?.includes(CANDIDATE)) ||
+			(userType === USER_TYPES.AGENCY && approvers?.includes(AGENCY)) ||
+			(this.currentUserService.hasFixedRole(officer.key) && this.isOfficerAndCanApprove) ||
+			(this.currentUserService.hasFixedRole(recruiter.key) && approvers?.includes(RECRUITER)) ||
+			(this.currentUserService.hasFixedRole(hiring_manager.key) && this.isHiringManagerTurn())
+		);
 	}
 
 	canViewDynamicDocument(): boolean {
