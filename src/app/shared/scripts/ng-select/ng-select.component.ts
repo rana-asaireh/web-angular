@@ -218,7 +218,6 @@ export class NgSelectComponent implements OnDestroy, OnChanges, OnInit, AfterVie
 	private _items = [];
 	private _itemsAreUsed: any;
 	private _defaultLabel = 'label';
-	private _primitive: any;
 	private _manualOpen: any;
 	private _disabled: any;
 	private _pressedKeys: string[] = [];
@@ -581,7 +580,7 @@ export class NgSelectComponent implements OnDestroy, OnChanges, OnInit, AfterVie
 		if (isFunction(this.addTag)) {
 			tag = (<AddTagFn>this.addTag)(this.searchTerm);
 		} else {
-			tag = this._primitive ? this.searchTerm : { [this.bindLabel]: this.searchTerm };
+			tag = this.searchTerm;
 		}
 
 		const handleTag = (item: any) =>
@@ -707,11 +706,7 @@ export class NgSelectComponent implements OnDestroy, OnChanges, OnInit, AfterVie
 	}
 
 	private _setItems(items: any[]) {
-		const firstItem = items[0];
 		this.bindLabel = this.bindLabel || this._defaultLabel;
-		this._primitive = isDefined(firstItem)
-			? !isObject(firstItem)
-			: this._primitive || this.bindLabel === this._defaultLabel;
 		this.itemsList.setItems(items);
 		if (items.length > 0 && this.hasValue) {
 			this.itemsList.mapSelectedItems();
