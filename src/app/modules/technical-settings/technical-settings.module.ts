@@ -24,6 +24,7 @@ import { FilterCustomizationComponent } from './filter-customization/filter-cust
 import { CvCustomizationComponent } from './cv-customization/cv-customization.component';
 import { WebexSettingsComponent } from './settings-form/webex-settings/webex-settings.component';
 import { TechnicalSupportSettingsComponent } from './technical-support-settings/technical-support-settings.component';
+import { GoogleSettingsComponent } from './settings-form/google-settings/google-settings.component';
 
 @NgModule({
 	declarations: [
@@ -47,6 +48,7 @@ import { TechnicalSupportSettingsComponent } from './technical-support-settings/
 		CvCustomizationComponent,
 		WebexSettingsComponent,
 		TechnicalSupportSettingsComponent,
+		GoogleSettingsComponent,
 	],
 	imports: [
 		CommonModule,

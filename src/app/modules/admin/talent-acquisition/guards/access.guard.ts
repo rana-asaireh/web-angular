@@ -41,7 +41,7 @@ export class AccessGuard implements CanActivate {
 	}
 
 	checkInJob(jobId: string): Observable<boolean> {
-		return this.talentAcquisitionService.getJobPostById(jobId).pipe(
+		return this.talentAcquisitionService.getJobPostById({ id: jobId }).pipe(
 			map((data: JobPost) => {
 				if (!this.checkJobIfPublished(data.latest_status?.status?.name)) {
 					return false;

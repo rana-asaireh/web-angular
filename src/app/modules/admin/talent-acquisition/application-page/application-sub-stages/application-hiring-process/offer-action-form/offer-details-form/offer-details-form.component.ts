@@ -274,7 +274,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 				.find((stageClone: Stage) => stageClone.actions?.[0]?.name === STAGE_ACTIONS.OFFER_CYCLE);
 			if (lastOfferStage) {
 				this.applicationDetailService
-					.getApplicationOffersHistory(this.applicationId, lastOfferStage._id, true)
+					.getApplicationOffersHistory(this.applicationId, lastOfferStage._id, false)
 					.subscribe((offersList: JobOffer[]) => {
 						if (offersList.length) {
 							this.formGroup.patchValue({
@@ -556,7 +556,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		this.totalBenefitsValue = parseFloat(String(calculatedBenefits.sum));
 		this.noBenefits = !benefits?.length;
 		if (!this.noBenefits) {
-			const mainHeaders = `${this.tableStyle}<table class="main-table"> <tbody>
+			const mainHeaders = `<div>${this.tableStyle}<table class="main-table"> <tbody>
 			<tr ${this.cellBorder}>
 			<!--we need to keep this in english always for ltr-->
 			<th ${this.cellBorder} class="ltr">${this.translateService.instant('settings.offer_settings.salary_benefits_en')}</th>
@@ -859,7 +859,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			}
 
 			this.benefitsList += `</tbody>
-</tbody></table>`;
+</tbody></table></div>`;
 		}
 		this.formGroup.controls.benefitsInput.patchValue(this.formatBenefitsTable(['arabic-words', 'english-words']));
 	}
@@ -1158,6 +1158,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			_first_name_ar_text_input: firstNameAr = '',
 			_last_name_ar_text_input: lastNameAr = '',
 			_father_name_ar_text_input: fatherNameAr = '',
+			_grand_father_name_ar_text_input: grandFatherNameAr = '',
 		} = fullNameArFields;
 
 		const variablesToReplace = [
@@ -1488,6 +1489,10 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 				name: '${Father_Name_AR}',
 				value: fatherNameAr || '',
 			},
+			{
+				name: '${Grand_Father_Name_AR}',
+				value: grandFatherNameAr || '',
+			},
 		];
 
 		if (offer) {
@@ -1531,7 +1536,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		if (!orgStructureUnits) {
 			return '';
 		}
-		let orgStructureUnitsString = `${this.tableStyle} <table class="main-table"><tbody>`;
+		let orgStructureUnitsString = `<div>${this.tableStyle} <table class="main-table"><tbody>`;
 		orgStructureUnits.forEach(orgStructureUnit => {
 			orgStructureUnitsString += '<tr>';
 			if (className === 'ltr' || !className) {
@@ -1542,7 +1547,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			}
 			orgStructureUnitsString += '<tr/>';
 		});
-		orgStructureUnitsString += '</tbody></table>';
+		orgStructureUnitsString += '</tbody></table></div>';
 		return orgStructureUnitsString;
 	}
 
@@ -1563,7 +1568,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			return '';
 		}
 
-		let salaryScaleUnitsString = `${this.tableStyle}<table class="main-table"><tbody>`;
+		let salaryScaleUnitsString = `<div>${this.tableStyle}<table class="main-table"><tbody>`;
 		selectedSalaryScaleUnits.forEach((salaryScaleUnit: Option) => {
 			salaryScaleUnitsString += '<tr>';
 			if (className === 'ltr' || !className) {
@@ -1574,7 +1579,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			}
 			salaryScaleUnitsString += '<tr/>';
 		});
-		salaryScaleUnitsString += '</tbody></table>';
+		salaryScaleUnitsString += '</tbody></table></div>';
 		return salaryScaleUnitsString;
 	}
 
@@ -1618,8 +1623,9 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 
 		const firstName = fullNameFields._first_name_ar_text_input;
 		const fatherName = fullNameFields._father_name_ar_text_input;
+		const grandFatherName = fullNameFields._grand_father_name_ar_text_input;
 		const lastName = fullNameFields._last_name_ar_text_input;
 
-		return [firstName, fatherName, lastName].filter(Boolean).join(' ');
+		return [firstName, fatherName, grandFatherName, lastName].filter(Boolean).join(' ');
 	}
 }

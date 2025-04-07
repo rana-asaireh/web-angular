@@ -11,11 +11,13 @@ import { Tag } from '@shared/models/tag.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { TalentAcquisitionService } from '../../services/talent-acquisition.service';
 import { JobPostGETModel } from '@shared/models/job-post.model';
-import { ChecklistWithUploadModalComponent } from '../../application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-modal/checklist-with-upload-action-modal.component';
 import { ADMIN_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { TagsService } from '@v2/profile-v2/services/tags.service';
 import { APPLICATION_STAGES } from '@shared/constants/stages';
+import { InternalDataHubFormFetcherService } from '@modules/v2/internal-data-hub/services/internal-data-hub-form-fetcher.service';
+import { ChecklistActionService } from '../../application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-form/checklist-action.service';
+import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 
 @Component({
 	selector: 'hyr-applicant-card',
@@ -38,6 +40,7 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 	@Output() applicantToggled = new EventEmitter();
 	@Output() reloadApplication = new EventEmitter();
 
+	primaryActionKeys = ['move_candidate_to_next_stage', 'view_documents', 'reject_applicant'];
 	internalDatabaseSectionCollapsed = true;
 	defaultCurrency = '';
 	currentStageName: Stage | undefined;
@@ -58,6 +61,7 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 	numberOfSkillsToShow = 3;
 	APPLICATION_STAGES = APPLICATION_STAGES;
 	canViewInternalDatabaseDetails = false;
+	weightedFormTotalScore = '';
 
 	constructor(
 		private router: Router,
@@ -66,7 +70,14 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 		public modalService: NgbModal,
 		private currentUserService: CurrentUserService,
 		private tagsService: TagsService,
+		public internalDataHubFormFetcherService: InternalDataHubFormFetcherService,
+		private checklistActionService: ChecklistActionService,
+		private getFieldTranslation: getFieldTranslationPipe,
 	) {}
+
+	get currentStageDisplayName(): string {
+		return this.getFieldTranslation.transform(this.currentStageName);
+	}
 
 	ngOnInit(): void {
 		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
@@ -94,6 +105,7 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 	ngOnChanges(simpleChanges: SimpleChanges): void {
 		if (simpleChanges.applicantData) {
 			this.setCurrentStage();
+			this.setWeightedFormTotalScore();
 		}
 
 		if (simpleChanges?.isSelected?.currentValue !== undefined) {
@@ -106,6 +118,10 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 		this.currentStageName = this.applicantData?.job_post?.stages_clone?.find(
 			(stage: Stage) => stage?._id === this.applicantData?.current_stage.stage?._id,
 		);
+	}
+
+	setWeightedFormTotalScore(): void {
+		this.weightedFormTotalScore = this.applicantData?.total_score?.toString() ?? '';
 	}
 
 	formatTags(tagsToFormat: Tag[]): void {
@@ -173,17 +189,10 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 				});
 			}
 		} else {
-			const modal = this.modalService.open(ChecklistWithUploadModalComponent, {
-				centered: true,
-				size: 'lg',
+			this.checklistActionService.openChecklistActionModal({
+				currentStage: this.currentStageName,
+				applicantData: this.applicantData,
 			});
-			modal.componentInstance.currentStage = this.currentStageName;
-			modal.componentInstance.application = this.applicantData;
-			modal.componentInstance.jobPost = this.jobDetails;
-			modal.result.then(
-				_ => {},
-				() => {},
-			);
 		}
 	}
 }

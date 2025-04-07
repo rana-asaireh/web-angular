@@ -18,14 +18,14 @@
 		</div>
 
 		<div class="mb-1">
-			<label class="font-weight-bolder m-0"> {{ 'talent_acquisition.duration' | translate }}: </label>
+			<label class="font-weight-bolder"> {{ 'talent_acquisition.duration' | translate }}: </label>
 			<div class="text-color">
 				{{ interview.details.duration }}
 				{{ 'talent_acquisition.min' | translate }}
 			</div>
 		</div>
 		<div class="mb-1">
-			<label class="font-weight-bolder m-0"> {{ 'talent_acquisition.type' | translate }}: </label>
+			<label class="font-weight-bolder"> {{ 'talent_acquisition.type' | translate }}: </label>
 			<div class="text-color">
 				<span>{{
 					(interview.details.type === interviewChannel.ONLINE
@@ -74,16 +74,7 @@
 		*ngIf="!interview.details.response"
 	></ng-container>
 
-	<div
-		*ngIf="
-			canRescheduleInterview &&
-			interview.details?.response?.accepted &&
-			(!interview?.reschedule_suggestions ||
-				interview?.reschedule_suggestions?.status !== RESCHEDULE_INTERVIEW_STATUS.PENDING) &&
-			!interview?.evaluation?.length
-		"
-		class="w-100 border-top mt-4 pt-4"
-	>
+	<div *ngIf="canShowRescheduleButton" class="w-100 border-top mt-4 pt-4">
 		<hyr-button
 			label="job_seeker.reschedule_interview"
 			[disabled]="isLoading"

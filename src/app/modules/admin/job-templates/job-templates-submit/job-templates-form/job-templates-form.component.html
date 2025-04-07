@@ -92,17 +92,22 @@
 					class="d-flex flex-wrap row-cols-md-2 row-cols-lg-1 row-cols-xl-2 row-cols-xxl-3 row-gap-2 mt-4"
 					*ngIf="orgStructureLevelSchemas?.length"
 				>
-					<div class="px-2 w-100 d-block" *ngFor="let schema of orgStructureLevelSchemas; index as i">
+					<div
+						class="px-2 w-100 d-block"
+						*ngFor="let schema of orgStructureLevelSchemas; index as levelIndex"
+					>
 						<hyr-form-input
 							[input]="schema"
 							[form]="orgStructureLevelControlLevels"
 							(dropdownChanged)="
 								selectedOrgStructure &&
 									selectedOrgStructure.levels &&
-									onOrgStructureLevelUnitSelected(selectedOrgStructure.levels[i])
+									onOrgStructureLevelUnitSelected({level:selectedOrgStructure.levels[levelIndex],levelIndex})
 							"
 							(dropdownCleared)="
-								selectedOrgStructure && selectedOrgStructure.levels && onOrgStructureLevelUnitRemoved(i)
+								selectedOrgStructure &&
+									selectedOrgStructure.levels &&
+									onOrgStructureLevelUnitRemoved(levelIndex)
 							"
 						></hyr-form-input>
 					</div>

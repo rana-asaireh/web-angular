@@ -23,6 +23,7 @@
         "org_name": "Org. Name",
         "internal_database": "Internal Database",
         "internal_database_fields": "Internal Database Fields",
+        "internal_data_hub_fields": "Internal Data Hub Fields",
         "current_last_project_v1": "Current / Last Project",
         "function": "Function",
         "subfunction": "Subfunction",

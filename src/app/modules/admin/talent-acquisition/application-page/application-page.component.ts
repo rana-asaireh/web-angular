@@ -57,6 +57,9 @@ export class ApplicationPageComponent implements OnInit, OnDestroy {
 		APPLICANT_ACTIONS_KEYS.VIEW_INTERNAL_DATABASE_FIELDS,
 		APPLICANT_ACTIONS_KEYS.EDIT_INTERNAL_DATABASE_FIELDS,
 		APPLICANT_ACTIONS_KEYS.MOVE_TO_INTERNAL_DATABASE,
+		APPLICANT_ACTIONS_KEYS.VIEW_INTERNAL_DATA_HUB_FIELDS,
+		APPLICANT_ACTIONS_KEYS.EDIT_INTERNAL_DATA_HUB_FIELDS,
+		APPLICANT_ACTIONS_KEYS.MOVE_TO_INTERNAL_DATA_HUB,
 		APPLICANT_ACTIONS_KEYS.SHOW_JOB_DETAILS,
 		APPLICANT_ACTIONS_KEYS.APPLY_APPLICANT,
 		APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_BLACKLIST,
@@ -159,7 +162,7 @@ export class ApplicationPageComponent implements OnInit, OnDestroy {
 	}
 
 	loadJobPost(id: string): void {
-		this.talentAcquisitionService.getJobPostById(id).subscribe((data: JobPost) => {
+		this.talentAcquisitionService.getJobPostById({ id }).subscribe(data => {
 			this.jobPost = data;
 			if (this.isAdmin) {
 				const cuurentStageClone = data.stages_clone.find(

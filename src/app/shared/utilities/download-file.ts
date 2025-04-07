@@ -5,8 +5,8 @@
  */
 
 import { ActivatedRoute, Router } from '@angular/router';
-import { getAlpha } from './url';
 import { IMAGE_EXTENSIONS, PDF_EXTENSIONS, VIDEO_EXTENSIONS } from '@shared/constants/inputs';
+import { apiPaths } from '@shared/api-paths';
 
 export function downloadFileUsingBlob(fileName: string, object: any): void {
 	const a = document.createElement('a');
@@ -33,9 +33,31 @@ export function downloadFile(fileUlr: string, fileName?: string): void {
 	a.click();
 }
 
+function getUrl({
+	fileKey,
+	router,
+	queryParams,
+	route,
+}: {
+	fileKey: string;
+	router?: Router;
+	queryParams: { fileKey: string };
+	route?: ActivatedRoute;
+}) {
+	return isPdf(fileKey)
+		? apiPaths.files.getFile.replace('{file_key}', fileKey)
+		: router
+				?.createUrlTree([`/viewer`], {
+					queryParams,
+					relativeTo: route,
+				})
+				.toString();
+}
+
 export function viewFile(fileKey: string, route?: ActivatedRoute, router?: Router): void {
 	const queryParams = { fileKey };
-	const url = router?.createUrlTree([`${getAlpha()}/viewer`], { queryParams, relativeTo: route }).toString();
+
+	const url = getUrl({ fileKey, router, queryParams, route });
 	window.open(url, '_blank');
 }
 

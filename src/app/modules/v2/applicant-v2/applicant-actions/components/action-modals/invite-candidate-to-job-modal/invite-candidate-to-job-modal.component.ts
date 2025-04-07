@@ -56,13 +56,14 @@ export class InviteCandidateToJobModalComponent implements OnInit {
 			title: `candidate_search.${this.isBulkAction ? `invite_candidates_to_apply` : `invite_candidate_to_apply`}`,
 			submitLabel: 'others.invite',
 			isCloseButtonShown: true,
+			scrollable: false,
 		};
 	}
 
 	// get list of jobs to select the applied stage destination
 	getJobsList(event?: any): any {
 		this.candidateSearchService
-			.getJobsList(this.currentJobPost || '', event?.data?.term)
+			.getJobsList({ jobPostId: this.currentJobPost || '', term: event?.data?.term })
 			.subscribe((jobsList: any) => {
 				this.jobsList.options = jobsList.docs.map((job: any, index: any) => {
 					return {

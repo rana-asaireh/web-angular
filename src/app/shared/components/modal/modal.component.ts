@@ -44,6 +44,7 @@ export class ModalComponent implements OnInit {
 			closeLabel: this.closeLabel,
 			type: this.confirmationType,
 			isSubmitButtonShown: this.isSubmitButtonShown,
+			scrollable: false,
 		};
 	}
 
