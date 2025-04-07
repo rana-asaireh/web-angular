@@ -55,6 +55,7 @@ import { isNotNullable } from '@shared/utilities/object';
 import { generateReferenceCheckAnswer } from '@shared/utilities/reference-check-utils';
 import { ApplicationDetailService } from '@modules/admin/talent-acquisition/application-page/application-detail.service';
 import { JoiningDateFieldService } from '@shared/services/joining-date-field.service';
+import { generateDateObject } from '@shared/utilities/dates';
 
 @Component({
 	selector: 'hyr-checklist-item',
@@ -253,6 +254,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		this.checklistItemInputDefinition = {
 			...inputDefinition,
 			answer: selectedDate || answer,
+			validations: { ...inputDefinition?.validations, min: generateDateObject(new Date()) },
 			config: {
 				...inputDefinition?.config,
 				...(inputDefinition?.is_joining_date && {
