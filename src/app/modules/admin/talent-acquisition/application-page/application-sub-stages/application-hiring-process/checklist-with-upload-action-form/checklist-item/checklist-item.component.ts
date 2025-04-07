@@ -38,6 +38,7 @@ import { IN_CHARGE, USER_TYPES } from '@shared/constants/users';
 
 import {
 	BAYANATI_GRADE,
+	COMPOSITE,
 	DROPDOWN_VALUES,
 	DROPDOWN_VALUES_SECTION_TYPES,
 	DYNAMIC_DOCUMENT,
@@ -111,6 +112,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	isSiteEmployer = false;
 	APPROVAL_STATUS = APPROVAL_STATUS;
 	isReferenceCheckType = false;
+	isCompositeType = false;
 
 	constructor(
 		public checklistItemService: ChecklistItemService,
@@ -137,6 +139,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			);
 			this.isOfficerAndInCharge = this.checkOfficersCanDoActions(this.item?.incharge_officers || []);
 			this.isReferenceCheckType = this.item.input_definition?.type === REFERENCE_CHECK;
+			this.isCompositeType = this.item.input_definition?.type === COMPOSITE;
 			this.prepareForm();
 			this.isVisaDropdown = this.item.input_definition?.type === VISA_MANAGEMENT;
 			this.isBayanatiGrade = this.item.input_definition?.type === BAYANATI_GRADE;
@@ -498,7 +501,9 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 					return false;
 				}
 			}
-
+			if (this.isCompositeType) {
+				return !this.lastAction;
+			}
 			return true;
 		}
 		// if there is an action, that mean one of the incharge uploaded or checked the item
@@ -507,6 +512,10 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			const userInCharge = this.item.incharge.some((incharegRole: string) =>
 				userRoles.includes(incharegRole.toLowerCase()),
 			);
+
+			if (this.isCompositeType) {
+				return !this.lastAction;
+			}
 
 			if (
 				[CHECKLIST_STATUS_CODE.ACCEPTED, CHECKLIST_STATUS_CODE.CONFIRMED].includes(
@@ -957,6 +966,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			}),
 			...extraPayload,
 			hospital: this.formGroup?.value.hospital,
+			additional_data: this.formGroup?.value?.additional_data || [],
 		};
 		// multiple or single choice and comment exists send comment
 		if (

@@ -19,7 +19,6 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { TranslateService } from '@ngx-translate/core';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
-import { ChecklistWithUploadModalComponent } from 'src/app/modules/admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-modal/checklist-with-upload-action-modal.component';
 import { Stage } from '@shared/models/stages.model';
 import { OrgStructureService } from 'src/app/modules/admin/org-structure/service/org-structure.service';
 
@@ -69,6 +68,7 @@ export class AdvancedSharedApplicantsV2Component implements OnInit {
 		answer: ['shared_date:-1'],
 	};
 	numberOfSkillsToShow = 5;
+
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
 		private websiteSettingsService: WebsiteSettingsService,
@@ -142,21 +142,6 @@ export class AdvancedSharedApplicantsV2Component implements OnInit {
 	reset(): void {
 		if (!this.filtersV2Service.checkIsRouteHasQueryParams()) {
 			this.getApplicantsList();
-		}
-	}
-	openModal(applicantData: Applicant, currentStage: Stage): void {
-		{
-			const modal = this.modalService.open(ChecklistWithUploadModalComponent, {
-				centered: true,
-				size: 'lg',
-			});
-			modal.componentInstance.currentStage = currentStage;
-			modal.componentInstance.application = applicantData;
-			modal.componentInstance.jobPost = applicantData.job_post;
-			modal.result.then(
-				_ => {},
-				() => {},
-			);
 		}
 	}
 

@@ -186,6 +186,7 @@ export const ADMIN_ROLES = {
 	CANDIDATE_SEARCH_BLACKLIST: 'candidateSearch_blacklist',
 	CANDIDATE_SEARCH_EXPORT_TO_EXCEL: 'candidateSearch_export_to_excel',
 	CANDIDATE_INTERVIEW_SLOT_UPDATE: 'candidateInterviewSlot_update',
+	INTERVIEW_SCHEDULE: 'interview_schedule',
 	INTERVIEW_SHOW_PROFILE: 'interview_show_profile',
 	SALARY_BENEFITS_LIST: 'jobBenefits_list',
 	SALARY_BENEFITS_CREATE: 'jobBenefits_create',
@@ -496,6 +497,7 @@ export const ROLES_NAVIGATIONS = {
 	[ADMIN_ROLES.DICTIONARY_LIST]: '/admin/dictionary/agency',
 	[ADMIN_ROLES.ASSESSMENTS_LIST]: '/admin/assessment-builder',
 	[ADMIN_ROLES.AUDIT_LOG_LIST]: '/admin/audit-log',
+	[ADMIN_ROLES.INTERVIEW_SCHEDULE]: '/admin/man-power-plan/interviews/pending-interviews-scheduling',
 };
 
 export const ROLES_NAVIGATIONS_FROM_WEBSITE_SETTINGS = {

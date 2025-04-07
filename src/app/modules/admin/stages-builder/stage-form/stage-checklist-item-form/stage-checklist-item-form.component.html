@@ -12,17 +12,8 @@
 						(dropDownSearch)="
 							loadCountries({ term: $event.data.term, field: 'projectLocations' }).subscribe()
 						"
-						(dropdownChanged)="
-							countriesChanged(
-								$event,
-								'projectLocations',
-								'selectedProjectLocations',
-								'excludeProjectLocations'
-							)
-						"
-						(dropdownCleared)="
-							selectedCountryCleared('selectedProjectLocations', 'excludeProjectLocations')
-						"
+						(dropdownChanged)="countriesChanged($event, 'projectLocations', 'selectedProjectLocations')"
+						(dropdownCleared)="selectedCountryCleared('selectedProjectLocations')"
 					></hyr-form-input>
 					<hyr-form-input class="mt-3" [input]="excludeProjectLocations" [form]="form"></hyr-form-input>
 				</div>
@@ -37,16 +28,9 @@
 							loadCountries({ term: $event.data.term, field: 'candidateNationalities' }).subscribe()
 						"
 						(dropdownChanged)="
-							countriesChanged(
-								$event,
-								'candidateNationalities',
-								'selectedCandidateNationalities',
-								'excludeCandidateNationalities'
-							)
+							countriesChanged($event, 'candidateNationalities', 'selectedCandidateNationalities')
 						"
-						(dropdownCleared)="
-							selectedCountryCleared('selectedCandidateNationalities', 'excludeCandidateNationalities')
-						"
+						(dropdownCleared)="selectedCountryCleared('selectedCandidateNationalities')"
 					></hyr-form-input>
 					<hyr-form-input class="mt-3" [input]="excludeCandidateNationalities" [form]="form"></hyr-form-input>
 				</div>
@@ -57,17 +41,8 @@
 						(dropDownSearch)="
 							loadCountries({ term: $event.data.term, field: 'countryOfResidence' }).subscribe()
 						"
-						(dropdownChanged)="
-							countriesChanged(
-								$event,
-								'countryOfResidence',
-								'selectedCountryOfResidence',
-								'excludeCountriesOfResidence'
-							)
-						"
-						(dropdownCleared)="
-							selectedCountryCleared('selectedCountryOfResidence', 'excludeCountriesOfResidence')
-						"
+						(dropdownChanged)="countriesChanged($event, 'countryOfResidence', 'selectedCountryOfResidence')"
+						(dropdownCleared)="selectedCountryCleared('selectedCountryOfResidence')"
 					></hyr-form-input>
 					<hyr-form-input class="mt-3" [input]="excludeCountriesOfResidence" [form]="form"></hyr-form-input>
 				</div>
@@ -364,6 +339,35 @@
 				[showConfirmationMessageForSensitiveDataCheckbox]="false"
 				[fullWidth]="true"
 			></hyr-input-builder-form>
+			<ng-container *ngIf="[COMPOSITE].includes(selectedInputType)">
+				<div class="col-4 my-4 px-0">
+					<hyr-form-input
+						[input]="dynamicInputLevelsCounter"
+						(decrement)="removeLastDynamicInput()"
+						(increment)="addDynamicInput()"
+						[form]="form"
+					></hyr-form-input>
+				</div>
+				<div class="d-flex flex-column gap-2">
+					<div *ngFor="let inputLevel of inputLevels.controls; let index = index">
+						<label class="mt-2 font-weight-bolder text-capitalize"
+							><span> {{ index + 1 }}- </span>
+							{{ 'settings.form_builder.input' | translate }}
+							<hyr-required-field-indicator></hyr-required-field-indicator>
+						</label>
+						<hyr-input-builder-form
+							[formGroup]="$any(inputLevel)"
+							[inputData]="itemObject?.additional_inputs?.[index]"
+							[availableInputTypes]="availableInputTypes"
+							[resetOnChangeInputType]="false"
+							[showIsSensitiveDataCheckbox]="false"
+							[showConfirmationMessageForSensitiveDataCheckbox]="false"
+							[fullWidth]="true"
+						></hyr-input-builder-form>
+					</div>
+				</div>
+			</ng-container>
+
 			<div *ngIf="form.value?.inputTypes === DYNAMIC_DOCUMENT" class="mt-3">
 				<hyr-form-input
 					[form]="form"

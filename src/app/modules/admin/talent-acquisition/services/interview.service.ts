@@ -1,5 +1,5 @@
 import { EventEmitter, Injectable } from '@angular/core';
-import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
+import { NgbModal, NgbTimeStruct, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent, MODAL_TYPES } from '@shared/components/modal/modal.component';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -16,12 +16,13 @@ import { HttpClient } from '@angular/common/http';
 import { apiPaths } from '@shared/api-paths';
 import {
 	INTERVIEW_CHANNEL,
+	INTERVIEW_TIME_TYPE,
 	MEETING_LINK_SOURCE,
 	MEETING_LINK_TYPES,
 	RESCHEDULE_INTERVIEW_ACTIONS,
 } from '@shared/constants/stages';
 import { FormGroup } from '@angular/forms';
-import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { DynamicInput, SelectedDates } from '@shared/models/dynamic-input.model';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -30,6 +31,15 @@ import { InterviewDateTimePopUpComponent } from '@shared/components/interviews/i
 import { EvaluationFormGetModel } from '@shared/models/evaluation-forms.model';
 import { EvaluationFormLayoutPreviewComponent } from '@modules/admin/evaluation-form/evaluation-form-layout-list/evaluation-form-layout-editor/evaluation-form-layout-preview/evaluation-form-layout-preview.component';
 import { Evaluation } from '@shared/models/evaluation.model';
+import { InterviewersCalendarViewModalComponent } from '../application-page/application-sub-stages/application-hiring-process/interview-action-form/interviewers-calendar-view-modal/interviewers-calendar-view-modal.component';
+import { UserSchedule, UserScheduleStatus } from '@shared/models/user.model';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { hoursMinutesSeconds, yearMonthDay } from '@shared/utilities/dates';
+import { UsersService } from '@modules/admin/users/services/users.service';
+import { CALENDAR_AVAILABILITY } from '@shared/constants/users';
+import { InterviewerAvailabilityModalComponent } from '../application-page/application-sub-stages/application-hiring-process/interview-action-form/interviewer-availability-modal/interviewer-availability-modal.component';
+import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
+import { InterviewFormModalComponent } from '@modules/admin/talent-acquisition/interview-form-modal/interview-form-modal.component';
 import { ReasonForRejectionComponent } from '@modules/admin/man-power-plan/job-posts-list/reason-for-rejection/reason-for-rejection.component';
 import { AcceptProfileModalComponent } from '@shared/components/accept-profile-modal/accept-profile-modal.component';
 
@@ -37,6 +47,8 @@ import { AcceptProfileModalComponent } from '@shared/components/accept-profile-m
 	providedIn: 'root',
 })
 export class InterviewService {
+	websiteSettings!: WebsiteSettings;
+
 	constructor(
 		private modalService: NgbModal,
 		private translateService: TranslateService,
@@ -46,7 +58,12 @@ export class InterviewService {
 		private http: HttpClient,
 		private inputsGeneratorService: InputsGeneratorService,
 		private currentUserService: CurrentUserService,
-	) {}
+		private websiteSettingsService: WebsiteSettingsService,
+		private usersService: UsersService,
+		private processFilterService: ProcessFiltersService,
+	) {
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+	}
 
 	acceptRejectEvaluation({
 		interviewId,
@@ -74,7 +91,7 @@ export class InterviewService {
 					? 'talent_acquisition.accept_evaluation_result'
 					: 'talent_acquisition.reject_evaluation_result',
 			);
-			modalReference.componentInstance.body = `<div class="mb-2">  
+			modalReference.componentInstance.body = `<div class="mb-2">
 					${this.translateService.instant(evaluationResultMessage)}
 			</div>`;
 			modalReference.componentInstance.inputs = [
@@ -115,36 +132,38 @@ export class InterviewService {
 		});
 	}
 
-	sendZoomRequest(websiteSettings: WebsiteSettings): Observable<string | undefined> {
+	sendZoomRequest(): Observable<string | undefined> {
 		return new Observable(subscribe =>
-			this.authService.zoomAuth(websiteSettings.zoom_settings.required_fields.client_id).subscribe(
-				code => {
-					this.authService.sendZoomCodeAuth(code).subscribe(
-						(result: {
-							data: {
-								access_token: string;
-								token_type: string;
-								expires_in: number;
-								scope: string;
-							};
-						}) => {
-							subscribe.next(result.data.access_token);
-						},
-					);
-				},
-				error => {
-					this.toastService.show(this.translateService.instant(error), {
-						classname: 'bg-danger text-light',
-					});
-				},
-			),
+			this.authService
+				.zoomAuth({ clientId: this.websiteSettings?.zoom_settings?.required_fields?.client_id })
+				.subscribe(
+					code => {
+						this.authService.sendZoomCodeAuth(code).subscribe(
+							(result: {
+								data: {
+									access_token: string;
+									token_type: string;
+									expires_in: number;
+									scope: string;
+								};
+							}) => {
+								subscribe.next(result.data.access_token);
+							},
+						);
+					},
+					error => {
+						this.toastService.show(this.translateService.instant(error), {
+							classname: 'bg-danger text-light',
+						});
+					},
+				),
 		);
 	}
 
-	sendMsRequest(websiteSettings: WebsiteSettings): Observable<{ accessToken: string } | undefined> {
-		const msTeamsSettings = websiteSettings?.msteams_settings?.required_fields;
+	sendMsRequest(): Observable<{ accessToken: string } | undefined> {
+		const { client_id: clientId, authority } = this.websiteSettings?.msteams_settings?.required_fields || {};
 		return new Observable(subscribe =>
-			this.authService.microsoftAuth(msTeamsSettings?.client_id, msTeamsSettings?.authority).subscribe(
+			this.authService.microsoftAuth({ clientId, authority }).subscribe(
 				(response: { accessToken: string }) => {
 					subscribe.next(response);
 				},
@@ -158,9 +177,10 @@ export class InterviewService {
 		);
 	}
 
-	sendWebexRequest(websiteSettings: WebsiteSettings): Observable<string | undefined> {
+	sendWebexRequest(): Observable<string | undefined> {
+		const { client_id, scope } = this.websiteSettings.webex_settings.required_fields;
 		return new Observable(subscribe =>
-			this.authService.webexAuth(websiteSettings.webex_settings.required_fields).subscribe(
+			this.authService.webexAuth({ client_id, scope }).subscribe(
 				code => {
 					this.authService.sendWebexCodeAuth({ webexCode: code }).subscribe(
 						result => {
@@ -181,7 +201,8 @@ export class InterviewService {
 		);
 	}
 
-	sendGoogleMeetRequest({ clientId }: { clientId: string }): Observable<string | undefined> {
+	sendGoogleMeetRequest(): Observable<string | undefined> {
+		const clientId = this.websiteSettings?.google_meet_settings?.required_fields?.client_id;
 		return this.authService.googleMeetAuth({ clientId }).pipe(
 			switchMap(googleMeetAuthCode => this.authService.sendGoogleMeetAuthCode({ googleMeetAuthCode })),
 			map((result: { data: { access_token: string } }) => result.data.access_token),
@@ -483,6 +504,152 @@ export class InterviewService {
 			})
 			.catch(() => {})
 			.finally();
+	}
+
+	openCalenderModal({ interviewers }: { interviewers: string[] }): void {
+		const modal = this.modalService.open(InterviewersCalendarViewModalComponent, {
+			size: 'xl',
+		});
+		modal.componentInstance.interviewers = interviewers;
+	}
+
+	checkInterviewersAvailability({
+		formValue,
+		selectedDates,
+	}: {
+		formValue: any;
+		selectedDates: SelectedDates;
+	}): Observable<void> {
+		return new Observable(subscriber => {
+			if (!this.websiteSettings.microsoft_settings?.enabled) {
+				return subscriber.next();
+			}
+
+			const body: UserSchedule = {
+				duration:
+					formValue.interviewDuration === 'custom' ? formValue.customDuration : formValue.interviewDuration,
+				interviewers: formValue.interviewers,
+				timezone: formValue.timeZone,
+				interview_times: [],
+			};
+			if (formValue.interviewTimeType === INTERVIEW_TIME_TYPE.FIXED) {
+				body.interview_times = [yearMonthDay(formValue.date) + 'T' + hoursMinutesSeconds(formValue.time)];
+			} else {
+				Object.keys(selectedDates).forEach(date => {
+					if (selectedDates[date]) {
+						selectedDates[date].slots.value.forEach((slotTime: { time: NgbTimeStruct }) => {
+							body.interview_times.push(
+								yearMonthDay(selectedDates[date]) + 'T' + hoursMinutesSeconds(slotTime.time),
+							);
+						});
+					}
+				});
+			}
+			this.usersService.getSchedule(body).subscribe(
+				(data: UserScheduleStatus[]) => {
+					const busyTimes = data.filter(
+						(time: UserScheduleStatus) => time.status === CALENDAR_AVAILABILITY.BUSY,
+					);
+					if (busyTimes.length) {
+						const modal = this.modalService.open(InterviewerAvailabilityModalComponent, {
+							size: 'lg',
+						});
+						modal.componentInstance.busyTimes = busyTimes;
+						modal.componentInstance.interviewers = formValue.interviewers;
+						modal.result
+							.then(() => {
+								subscriber.next();
+							})
+							.catch(() => {
+								subscriber.error();
+							});
+					} else {
+						subscriber.next();
+					}
+				},
+				() => {
+					subscriber.error();
+				},
+			);
+		});
+	}
+
+	getInterviewAccessTokenDependingOnMeetingType({
+		formValue,
+	}: {
+		formValue: any;
+	}): Observable<{ submitted: boolean }> {
+		return new Observable(subscriber => {
+			let sendRequestObservable: Observable<string | undefined> | undefined;
+			if (formValue.meetingLinkSource === MEETING_LINK_SOURCE.GENERATED) {
+				switch (formValue.meetingLinkType) {
+					case MEETING_LINK_TYPES.ZOOM:
+						sendRequestObservable = this.sendZoomRequest();
+						break;
+					case MEETING_LINK_TYPES.MICROSOFT_TEAMS:
+						sendRequestObservable = this.sendMsRequest().pipe(map(result => result?.accessToken));
+						break;
+					case MEETING_LINK_TYPES.WEBEX:
+						sendRequestObservable = this.sendWebexRequest();
+						break;
+					case MEETING_LINK_TYPES.GOOGLE_MEET:
+						sendRequestObservable = this.sendGoogleMeetRequest();
+						break;
+				}
+				sendRequestObservable?.subscribe(
+					accessToken => {
+						formValue.access_token = accessToken;
+						subscriber.next({ submitted: true });
+					},
+					() => {
+						subscriber.error({ submitted: true });
+					},
+				);
+			} else {
+				subscriber.next({ submitted: true });
+			}
+		});
+	}
+
+	openScheduleInterviewModal({
+		applicantData,
+		interviewAdditionalInputs,
+	}: {
+		applicantData: Applicant;
+		interviewAdditionalInputs: DynamicInput[];
+	}): Observable<{}> {
+		return new Observable(subscriber => {
+			//to get interviews history before opening the modal
+			this.talentAcquisitionService
+				.getInterviews(
+					{ sort: 'created_at', limit: 100 },
+					applicantData._id,
+					'',
+					applicantData.current_stage.stage._id,
+				)
+				.subscribe(interviews => {
+					const interviewsHistory = this.processFilterService.parseResponse({
+						data: interviews,
+						page: 1,
+					}).responseData?.docs;
+					const modalReference = this.modalService.open(InterviewFormModalComponent, { size: 'xl' });
+					modalReference.componentInstance.application = applicantData;
+					modalReference.componentInstance.interviewAdditionalInputs = interviewAdditionalInputs;
+					modalReference.componentInstance.interviewsHistory = interviewsHistory;
+					modalReference.componentInstance.viewInterviewersCalendarClicked.subscribe(
+						(interviewers: string[]) => {
+							this.openCalenderModal({ interviewers });
+						},
+					);
+					modalReference.result
+						.then(() => {
+							subscriber.next();
+						})
+						.catch(() => {
+							subscriber.error();
+						});
+				});
+		});
 	}
 
 	openRejectionModal({ reasonForm }: { reasonForm: FormGroup }): NgbModalRef {

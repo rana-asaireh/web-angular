@@ -62,7 +62,9 @@ export class AuthService {
 		private websiteSettingsService: WebsiteSettingsService,
 		private inactivityService: InactivityService,
 		private toastService: ToastService,
-	) {}
+	) {
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+	}
 
 	/**
 	 * Submit login request to get user data
@@ -215,7 +217,13 @@ export class AuthService {
 		return this.http.get(apiPaths.jobSeeker.getRegistrationFormMainData.replace('{id}', formId));
 	}
 
-	microsoftAuth(clientId: string, authority: string): Observable<{ accessToken: string }> {
+	microsoftAuth({
+		authority,
+		clientId,
+	}: {
+		authority: string;
+		clientId: string;
+	}): Observable<{ accessToken: string }> {
 		try {
 			this.msalAuthChannel = new BroadcastChannel('msal');
 		} catch (error) {
@@ -244,7 +252,7 @@ export class AuthService {
 		});
 	}
 
-	zoomAuth(clientId: string): Observable<string> {
+	zoomAuth({ clientId }: { clientId: string }): Observable<string> {
 		try {
 			this.zoomChannel = new BroadcastChannel('zoom');
 		} catch (error) {
@@ -268,6 +276,8 @@ export class AuthService {
 					}
 					this.zoomChannel?.close();
 				};
+			} else {
+				subscribe.error('interview.there_is_a_problem_with_zoom_code');
 			}
 		});
 	}
