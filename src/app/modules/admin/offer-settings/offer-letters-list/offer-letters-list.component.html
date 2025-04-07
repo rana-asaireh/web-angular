@@ -1,4 +1,4 @@
-<div class="h-100 text-wrap text-left">
+<div class="h-100 text-wrap text-left d-flex flex-column">
 	<hyr-page-header-wrapper
 		[canShowFilter]="false"
 		[canShowSearch]="true"
@@ -27,7 +27,7 @@
 	</hyr-page-header-wrapper>
 
 	<div
-		class="d-flex flex-wrap row-cols-sm-2 my-3 row-cols-xl-3 mx-n2"
+		class="d-flex flex-wrap flex-grow-1 row-cols-sm-2 my-3 row-cols-xl-3 mx-n2"
 		*ngIf="(!isLoading && offerLettersList?.totalDocs) || searchQuery.status === 'deleted' || searchQuery.name"
 	>
 		<hyr-offer-letters-item
