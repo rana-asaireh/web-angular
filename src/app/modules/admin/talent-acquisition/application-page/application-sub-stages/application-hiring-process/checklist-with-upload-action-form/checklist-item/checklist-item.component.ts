@@ -1005,13 +1005,18 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 
 	onSaveClicked(): void {
 		this.formGroup?.markAllAsTouched();
+		const inputDefinition = this.item.input_definition;
+		const inputDefinitionType = inputDefinition?.type;
+		const inputDefinitionLabel = inputDefinition?.label;
+
 		if (
 			!this.item.required_field &&
-			(this.item.input_definition?.type === INPUT_BUILDER_TYPES.TEXT_INPUT ||
-				this.item.input_definition?.type === INPUT_BUILDER_TYPES.FREE_TEXT)
+			(inputDefinitionType === INPUT_BUILDER_TYPES.TEXT_INPUT ||
+				inputDefinitionType === INPUT_BUILDER_TYPES.FREE_TEXT ||
+				inputDefinitionType === INPUT_BUILDER_TYPES.DATE)
 		) {
-			const label = this.item.input_definition.label;
-			if (label && this.formGroup?.value[`${label}`] === '') {
+			const label = inputDefinitionLabel;
+			if (label && !this.formGroup?.value[`${label}`]) {
 				this.toastService.show(this.translateService.instant('talent_acquisition.please_fill_the_item_first'), {
 					classname: 'bg-danger text-light',
 				});
@@ -1020,17 +1025,14 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		}
 		if (this.formGroup?.valid) {
 			if (this.isVisaDropdown) {
-				this.useVisa(this.formGroup.value[this.item.input_definition?.label || ''], this.application._id);
+				this.useVisa(this.formGroup.value[inputDefinitionLabel || ''], this.application._id);
 			} else if (this.isBayanatiGrade) {
 				this.integrationsService
 					.pushBayanatiGrad({
 						application_id: this.application._id,
 						fahr_grade_id:
 							this.jobTemplateGrads
-								?.find(
-									option =>
-										option._id === this.formGroup?.value[this.item.input_definition?.label || ''],
-								)
+								?.find(option => option._id === this.formGroup?.value[inputDefinitionLabel || ''])
 								?.fahr_grade_id.toString() || '',
 					})
 					.subscribe(() => {
