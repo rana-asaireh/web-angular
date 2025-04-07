@@ -636,6 +636,7 @@
             "jobPost_action": "إجراء إعلان الوظيفة",
             "interview": "مقابلة",
             "interview_create": "إنشاء مقابلة",
+            "interview_schedule": "جدولة المقابلات المعلقة",
             "interview_evaluation": "تقييم مقابلة",
             "jobOffer_send_for_approvers": "إرسال عرض عمل للمعتمدين",
             "jobOffer_general_information": "معلومات عرض العمل العامة",
@@ -1453,6 +1454,7 @@
             "submit": "عرض"
         },
         "stages_builder": {
+            "labels_must_be_unique" : "يجب أن تكون التسميات غير مكررة",
             "weighted_form_warning_message" : "أعلى وزن داخل الإعدادات يتجاوز الحد الأعلى للوزن.",
             "notify_hiring_managers_hint": "قم بإشعار (مدير التوظيف ،مسؤول التوظيف، اخصائي التهيئة) عبر البريد الإلكتروني عند رفض المرشح.",
             "bypass_stage_hint": "يسمح بتخطي هذه المرحلة إذا لزم الأمر.",
@@ -1627,7 +1629,8 @@
             "auto_calculated": "حساب المعيار تلقائيا",
             "configuration": "إعدادات حساب المعيار",
             "editable": "قابل للتعديل",
-            "selecting_joining_date": "اختيار تاريخ الانضمام",
+            "references_will_be_included_automatically": "سيتم تضمين المراجع تلقائيًا",
+             "selecting_joining_date": "اختيار تاريخ الانضمام",
             "select_joining_date": "حدد تاريخ الانضمام"
         },
         "job_questions": {
@@ -1708,6 +1711,7 @@
             "configs": "الاعدادات",
             "dynamic_document": "مستند ديناميكي",
             "form_builder": "منشئ النماذج",
+            "number_of_inputs": "عدد المدخلات",
             "fields_builder": "منشئ حقول",
             "reg_form_builder_list": "قائمة منشئ نماذج التسجيل",
             "add_new": "أضف جديد",
@@ -1828,6 +1832,8 @@
                 "delete_form_modal_text": "هل أنت متأكد أنك تريد حذف التصنيف {{category}}؟",
                 "restore_form_modal_text": "هل أنت متأكد أنك تريد استعادة التصنيف {{category}}؟"
             },
+            "reference_check": "التحقق من المرجع",
+            "maximum_number_of_references": "الحد الأقصى لعدد المراجع",
              "view_calender": "عرض التقويم",
             "joining_date": "تاريخ الانضمام"
         },

@@ -610,6 +610,7 @@
         "jobPost_create": "Job Post - Create",
         "jobPost_action": "Job Post - Action",
         "interview_create": "Interview - Create",
+        "interview_schedule": "Pending Interview Scheduling",
         "interview_evaluation": "Interview - Evaluation",
         "jobOffer_send_for_approvers": "Job Offer - Send For Approvers",
         "jobOffer_general_information": "Job Offer - General Information",
@@ -1454,6 +1455,7 @@
             "multi_levels_incharge" :"Multi Levels In Charge",
             "static_incharge" :"Static In Charge",
             "number_of_incharge" :"Number of In charge",
+        "labels_must_be_unique" : "Labels must be unique",
         "weighted_form_warning_message" : "The highest weight inside the configuration exceeds the weight limit.",
         "notify_hiring_managers_hint": "Notify the (Hiring Managers, Recruiters, and Officers on the Job Post) via email when a candidate is rejected.",
         "bypass_stage_hint": "Allows this stage to be bypassed if necessary.",
@@ -1628,6 +1630,7 @@
          "auto_calculated": "Auto Calculated",
          "configuration": "Configuration",
          "editable": "Editable",
+         "references_will_be_included_automatically": "References will be included automatically",
          "selecting_joining_date":"Selecting A Joining Date",
          "select_joining_date":"Select a Joining Date",
          "view_calender":"View Calendar",
@@ -1697,6 +1700,7 @@
         "with_comment": "With Comment",
         "please_clarify_your_answer": "Please clarify your Answer",
         "form_builder": "Form Builder",
+        "number_of_inputs": "Number of Inputs",
         "fields_builder": "Fields Builder",
         "reg_form_builder_list": "Registration Form Builder List",
         "add_new": "Add New",
@@ -1829,7 +1833,9 @@
             "delete_form_modal_text": "Are you sure you want to delete {{category}}?",
             "restore_form_modal_text": "Are you sure you want to restore {{category}}?"
         },
-          "view_calender":"View Calendar",
+        "reference_check": "Reference Check",
+        "maximum_number_of_references": "Maximum Number Of References",
+         "view_calender":"View Calendar",
          "joining_date":"Joining Date"
     },
     "dictionary": {

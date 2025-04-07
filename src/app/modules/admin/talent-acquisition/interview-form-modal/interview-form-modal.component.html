@@ -1,0 +1,27 @@
+<hyr-modal-wrapper
+	[modalSchema]="modalSchema"
+	(closeButtonClicked)="activeModal.dismiss(false)"
+	(submitClicked)="submit()"
+	[submitButtonIsDisabled]="!isSubmitButtonEnabled"
+>
+	<ng-template #itemTemplate>
+		<div class="mx-n3">
+			<hyr-bulk-interview
+				[applicationId]="application._id"
+				[application]="application"
+				[interviewForm]="interviewForm"
+				[interviewFormSubmitted]="interviewFormSubmitted"
+				[interviewsHistory]="interviewsHistory"
+				[editMode]="true"
+				[selectedDates]="selectedDates"
+				[editableMode]="true"
+				[jobPost]="application.job_post"
+				[fullWidth]="true"
+				[interviewAdditionalInputs]="interviewAdditionalInputs"
+				(viewInterviewersCalendarClicked)="interviewService.openCalenderModal({ interviewers: $event })"
+				(rescheduleInterviewRequested)="acceptRejectRescheduleInterviewRequested($event)"
+			>
+			</hyr-bulk-interview>
+		</div>
+	</ng-template>
+</hyr-modal-wrapper>

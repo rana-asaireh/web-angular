@@ -26,6 +26,7 @@ import {
 	EXTENDED_INPUT_BUILDER_TYPES,
 	INPUT_BUILDER_TYPES,
 	MAX_FLOAT_LENGTH,
+	REFERENCE_CHECK,
 	TEXT_INPUT_DEFAULT_MIN_MAX,
 } from '@shared/constants/inputs';
 import { ModalComponent } from '@shared/components/modal/modal.component';
@@ -83,6 +84,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 	defaultLanguage = '';
 	LANGUAGE = LANGUAGE;
 	websiteSettings?: WebsiteSettings;
+	REFERENCE_CHECK = REFERENCE_CHECK;
 
 	inputTypes: InputBase<string> = new Dropdown({
 		key: 'inputTypes',
@@ -355,6 +357,18 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			switchSize: 'sm',
 		},
 	};
+
+	maximumNumberOfReferences: InputBase<number> = new InputBase({
+		label: '',
+		key: 'maximum_number_of_references',
+		validation: {
+			required: true,
+		},
+		config: {
+			min: 1,
+		},
+		value: 1,
+	});
 	joningDateCheckBox?: DynamicInput;
 	selectedJoiningDates?: SelectedDate[];
 	selectedJoiningDays?: number[];
@@ -550,6 +564,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			this.prefix.answer = [this.inputData.config?.prefix || ''];
 			this.enableNumberOfCharactersLength.value = !!this.inputData.validations?.number_of_characters;
 			this.numberOfCharacters.answer = [this.inputData.validations?.number_of_characters + '' || ''];
+			this.maximumNumberOfReferences.value = this.inputData.maximum_number_of_references;
 			this.selectedJoiningDates = this.inputData.selected_joining_dates || [];
 			this.selectedJoiningDays = this.inputData.allowed_joining_days || [];
 		} else {
@@ -560,6 +575,12 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		this.formGroup.addControl('inputTypes', this.inputsGenerator.generateFormControl(this.inputTypes));
 		if (!this.showTranslatedLabels && this.showLabel) {
 			this.formGroup.addControl('inputLabel', this.inputsGenerator.generateFormControl(this.inputLabel));
+		}
+		if (this.inputData?.type === REFERENCE_CHECK) {
+			this.formGroup.addControl(
+				this.maximumNumberOfReferences.key,
+				this.inputsGenerator.generateFormControl(this.maximumNumberOfReferences),
+			);
 		}
 		this.formGroup.addControl('inputPlaceHolder', this.inputsGenerator.generateFormControl(this.inputPlaceHolder));
 		this.formGroup.addControl('isRequired', this.inputsGenerator.generateFormControl(this.isRequired));
@@ -802,6 +823,15 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			this.formGroup.addControl('dropdownValues', this.inputsGenerator.generateFormControl(this.dropdownValues));
 		} else if (this.formGroup.contains('dropdownValues')) {
 			this.formGroup.removeControl('dropdownValues');
+		}
+		if ($event.id === REFERENCE_CHECK) {
+			this.maximumNumberOfReferences.value = 1;
+			this.formGroup.addControl(
+				this.maximumNumberOfReferences.key,
+				this.inputsGenerator.generateFormControl(this.maximumNumberOfReferences),
+			);
+		} else if (this.formGroup.contains(this.maximumNumberOfReferences.key)) {
+			this.formGroup.removeControl(this.maximumNumberOfReferences.key);
 		}
 
 		this.initShowFilterAsInput();
