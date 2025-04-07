@@ -14,7 +14,6 @@ export class secondaryStepperComponent {
 	@Input() clickable = false;
 	@Output() stepSelected = new EventEmitter();
 	LANGUAGE = LANGUAGE;
-	constructor() {}
 
 	setActiveStep({ index }: { index: number }): void {
 		this.highlightedStep = index;
