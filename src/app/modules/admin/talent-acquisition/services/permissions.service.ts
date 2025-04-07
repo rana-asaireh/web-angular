@@ -7,6 +7,7 @@ import { CurrentStage } from '@shared/models/process-logs.model';
 import { ADMIN_ROLES, APPLICANT_ACTIONS_KEYS, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { USER_TYPES } from '@shared/constants/users';
 import { STAGE_ACTIONS, STAGE_ORDER } from '@shared/constants/stages';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -28,7 +29,16 @@ export class PermissionsService {
 		];
 	}
 
+	canDoActionOnInternalDataHub({ websiteSettings }: { websiteSettings: WebsiteSettings }): boolean {
+		return (
+			this.router.url.includes('candidate-search') &&
+			!this.router.url.includes('profile') &&
+			websiteSettings?.enable_internal_data_hub
+		);
+	}
+
 	isAllowedAction(action: string = '', additionalData: any = {}): boolean {
+		const { websiteSettings } = additionalData;
 		if (action === ADMIN_ROLES.JOB_APPLICATION_SHARE_WITH_AGENCY) {
 			// get matched object from stages_clone with current stage
 			const matchedCurrentStageCopy = additionalData.jobDetails?.stages_clone?.find((stage: Stage) => {
@@ -94,6 +104,20 @@ export class PermissionsService {
 					(this.currentUserService.hasPermission(ADMIN_ROLES.INTERNAL_DATABASE_VIEW_DETAILS) &&
 						action === 'view_internal_database_fields'))
 			);
+		} else if (
+			[
+				APPLICANT_ACTIONS_KEYS.EDIT_INTERNAL_DATA_HUB_FIELDS,
+				APPLICANT_ACTIONS_KEYS.VIEW_INTERNAL_DATA_HUB_FIELDS,
+			].includes(action)
+		) {
+			return (
+				this.canDoActionOnInternalDataHub({ websiteSettings }) &&
+				additionalData?.applicationData?.jobseeker?.from_internal_data_hub &&
+				((this.currentUserService.hasPermission(ADMIN_ROLES.INTERNAL_DATA_HUB_EDIT_DETAILS) &&
+					action === APPLICANT_ACTIONS_KEYS.EDIT_INTERNAL_DATA_HUB_FIELDS) ||
+					(this.currentUserService.hasPermission(ADMIN_ROLES.INTERNAL_DATA_HUB_VIEW_DETAILS) &&
+						action === APPLICANT_ACTIONS_KEYS.VIEW_INTERNAL_DATA_HUB_FIELDS))
+			);
 		} else if (action === 'move_to_internal_database') {
 			return (
 				this.router.url.includes('candidate-search') &&
@@ -101,6 +125,13 @@ export class PermissionsService {
 				additionalData?.websiteSettings?.internal_database &&
 				!additionalData?.applicationData?.jobseeker?.from_internal_database &&
 				this.currentUserService.hasPermission(ADMIN_ROLES.INTERNAL_DATABASE_CONVERT) &&
+				!additionalData.websiteSettings.multi_employer_enabled
+			);
+		} else if (action === APPLICANT_ACTIONS_KEYS.MOVE_TO_INTERNAL_DATA_HUB) {
+			return (
+				this.canDoActionOnInternalDataHub({ websiteSettings }) &&
+				!additionalData?.applicationData?.jobseeker?.from_internal_data_hub &&
+				this.currentUserService.hasPermission(ADMIN_ROLES.INTERNAL_DATA_HUB_CONVERT) &&
 				!additionalData.websiteSettings.multi_employer_enabled
 			);
 		} else if (action === ADMIN_ROLES.JOB_APPLICATION_SHOW_JOB_DETAILS) {

@@ -1,0 +1,26 @@
+<div>
+	<ng-container [ngSwitch]="InternalDataHubFieldView.type">
+		<hyr-date
+			class="text-color"
+			*ngSwitchCase="INPUT_BUILDER_TYPES.DATE"
+			[date]="fieldValue"
+			formatType="date"
+		></hyr-date>
+		<span class="text-color" *ngSwitchCase="INPUT_BUILDER_TYPES.MULTIPLE_CHOICES"
+			>{{ translationPrefix + fieldValue | translate }}
+		</span>
+		<span class="text-color" *ngSwitchCase="INPUT_BUILDER_TYPES.SINGLE_CHOICES"
+			>{{ translationPrefix + fieldValue | translate }}
+		</span>
+		<a
+			*ngSwitchCase="INPUT_BUILDER_TYPES.UPLOAD"
+			class="text-color"
+			[href]="apiPaths.files.getFile.replace('{file_key}', fieldValue)"
+			target="_blank"
+			>{{ 'others.view' | translate }}</a
+		>
+		<span *ngSwitchDefault class="text-color" [ngClass]="{ ltr: INPUT_BUILDER_TYPES.PHONE }">
+			{{ fieldValue }}
+		</span>
+	</ng-container>
+</div>

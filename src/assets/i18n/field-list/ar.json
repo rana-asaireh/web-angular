@@ -1,5 +1,7 @@
 {
     "fields_list": {
+        "from_internal_data_hub" : "من مركز البيانات الداخلي",
+        "internal_data_hub" : "مركز البيانات الداخلي",
         "stage_name":"اسم المرحلة",
         "acceptance_date_from":"تاريخ القبول من",
         "acceptance_date_to":"تاريخ القبول إلى",

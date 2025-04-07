@@ -468,6 +468,14 @@
 				>
 				</hyr-job-post-field>
 
+				<div class="col-12 mt-3 pl-0 pr-3">
+					<hyr-dynamic-input-painter
+						*ngIf="isHiringProgramEnabled"
+						[inputData]="hiringProgramDropdown | DynamicInputSchemaFillAnswer: form.value?.hiring_program"
+						[formGroup]="form"
+						(dropDownChanged)="stageTemplatesEnabled && hiringProgramChanged({ value: $event.event.id })"
+					></hyr-dynamic-input-painter>
+				</div>
 				<div
 					class="w-100 d-md-flex flex-md-wrap mx-n2 align-items-stretch mt-3 row-gap-2"
 					*ngIf="form.getRawValue()?.internalHiring === 'yes'"
@@ -506,6 +514,7 @@
 		[stageClone]="formInitialValue?.stages_clone || []"
 		[stageList]="stageList"
 		[stageTemplate]="stageTemplateId"
+		[stageTemplateRetrigger]="stageTemplateRetrigger"
 		[numberOfApplications]="numberOfApplications"
 		[canEditOnPublish]="canEditOnPublish"
 		(inviewsStagesChanged)="inviewsStagesChanged($event)"

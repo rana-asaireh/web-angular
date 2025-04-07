@@ -100,6 +100,7 @@ export class MoveToUnsuccessfulModalComponent implements OnInit {
 			}),
 			submitLabel: 'talent_acquisition.move',
 			closeLabel: 'others.cancel',
+			scrollable: false,
 		};
 		this.ref.detectChanges();
 		this.formGroup.patchValue({

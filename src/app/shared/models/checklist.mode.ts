@@ -14,6 +14,7 @@ export interface ChecklistAction {
 	};
 	response?: StatusResponse;
 	input_definition: DynamicInput;
+	additional_data: any[];
 }
 
 export interface StatusResponse {
