@@ -3,6 +3,7 @@ import { DYNAMIC_PAGES_CODES } from '@shared/constants/general';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { DynamicPageService } from '../services/dynamic-page.service';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
 	selector: 'hyr-terms-of-service',
@@ -11,13 +12,25 @@ import { DynamicPageService } from '../services/dynamic-page.service';
 })
 export class TermsOfServiceComponent implements OnInit {
 	isLoading = true;
+	currentUserLanguage = '';
 	isCurrentLanguageArabic = false;
 	termsContent = '';
-	constructor(private dynamicPageService: DynamicPageService, private currentUserService: CurrentUserService) {}
+	constructor(
+		private dynamicPageService: DynamicPageService,
+		private currentUserService: CurrentUserService,
+		private translateService: TranslateService,
+	) {}
 
 	ngOnInit(): void {
-		this.isCurrentLanguageArabic = this.currentUserService.getCurrentLanguage() === LANGUAGE.AR;
-		this.loadTermsPageContent();
+		this.currentUserLanguage = this.currentUserService.getCurrentLanguage();
+		this.isCurrentLanguageArabic = this.currentUserLanguage === LANGUAGE.AR;
+		this.getTranslations();
+	}
+
+	getTranslations(): void {
+		this.translateService.getTranslation(this.currentUserLanguage).subscribe(() => {
+			this.loadTermsPageContent();
+		});
 	}
 
 	loadTermsPageContent(): void {

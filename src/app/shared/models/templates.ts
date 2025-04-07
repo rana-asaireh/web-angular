@@ -22,6 +22,7 @@ export interface AlertTemplate {
 	deleted?: boolean;
 	notification_translations?: Translation;
 	sms_translations?: Translation;
+	is_delay_hidden?: boolean;
 }
 
 export interface CustomEmail {

@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { InputBase } from '../../input-base';
 import { AbstractControl, FormGroup } from '@angular/forms';
 import { DynamicInputPainterService } from '@shared/components/input-builder/dynamic-input-painter/dynamic-input-painter.service';
@@ -13,7 +13,7 @@ export class TextareaComponent implements OnInit {
 	@Input() form: FormGroup = new FormGroup({});
 	@Output() inputUpdated = new EventEmitter<any>();
 	@Output() inputBlur = new EventEmitter<any>();
-
+	@ViewChild('textArea') textArea!: ElementRef<HTMLTextAreaElement>;
 	constructor(private dynamicInputPainterService: DynamicInputPainterService) {
 		this.input = {
 			value: '',
@@ -31,7 +31,7 @@ export class TextareaComponent implements OnInit {
 	previousValue = '';
 	ngOnInit(): void {
 		setTimeout(() => {
-			const textarea = document.getElementById(this.input.key) as HTMLTextAreaElement;
+			const textarea = this.textArea.nativeElement;
 			this.previousValue = JSON.parse(JSON.stringify(this.form.getRawValue()?.[this.input?.key])); // Store the current value for future reference
 			this.resizeTextarea(textarea);
 		});
@@ -47,7 +47,6 @@ export class TextareaComponent implements OnInit {
 			return;
 		}
 		const maxRows = this.input.config?.maxRows ? this.input.config?.maxRows : 10;
-
 		// get the number of rows in the textarea
 		const numberOfRows = Math.ceil(textarea.scrollHeight / parseFloat(getComputedStyle(textarea).lineHeight)) - 1;
 

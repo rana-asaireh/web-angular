@@ -1630,7 +1630,11 @@
          "auto_calculated": "Auto Calculated",
          "configuration": "Configuration",
          "editable": "Editable",
-         "references_will_be_included_automatically": "References will be included automatically"
+         "references_will_be_included_automatically": "References will be included automatically",
+         "selecting_joining_date":"Selecting A Joining Date",
+         "select_joining_date":"Select a Joining Date",
+         "view_calender":"View Calendar",
+         "joining_date":"Joining Date"
     },
     "job_questions": {
         "name_v1": "Name",
@@ -1830,7 +1834,9 @@
             "restore_form_modal_text": "Are you sure you want to restore {{category}}?"
         },
         "reference_check": "Reference Check",
-        "maximum_number_of_references": "Maximum Number Of References"
+        "maximum_number_of_references": "Maximum Number Of References",
+         "view_calender":"View Calendar",
+         "joining_date":"Joining Date"
     },
     "dictionary": {
         "Multi employer":"Multi Employer",
