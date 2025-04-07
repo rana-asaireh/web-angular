@@ -17,7 +17,7 @@ import { ListService } from 'src/app/modules/admin/dropdown-values/list/list.ser
 import { Dropdown } from '../form-inputs/components/dropdown/dropdown';
 import { InputBase } from '../form-inputs/input-base';
 import { InputsGeneratorService } from '../form-inputs/services/inputs-generator.service';
-import { isNotNullable } from '@shared/utilities/object';
+import { isNotNullable, isObjectId } from '@shared/utilities/object';
 import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, REJECTION_REASON } from '@shared/constants/inputs';
 import { formInputSize } from '@shared/models/form-input.model';
 import { DynamicInputOptionsService } from '../../services/dynamic-input-options/dynamic-input-options.service';
@@ -123,13 +123,7 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges, OnDes
 				this.form.removeControl(this.fieldSchema.key);
 			}
 			this.form.addControl(this.fieldSchema.key, this.inputsGenerator.generateFormControl(this.fieldSchema));
-			if (
-				(this.selectedCountry ||
-					(this.dropdownKey &&
-						this.dropdownKey !== DROPDOWN_VALUES.CITIES &&
-						this.dropdownKey !== DROPDOWN_VALUES.UNIVERSITIES)) &&
-				!this.optionsExist
-			) {
+			if (this.dropdownKey && !this.optionsExist) {
 				this.loadList();
 			}
 
@@ -139,7 +133,7 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges, OnDes
 			// this is necessary when the value changes because of a setValue() pr patchValue() call
 			this.formListenerSubscription = this.form.get(this.fieldSchema.key)?.valueChanges.subscribe(value => {
 				// check for the option if it in the first 10 items, else load its details from backend and add it to the list
-				if (value && this.checkValueExistsOnChange) {
+				if (value && this.checkValueExistsOnChange && !this.fieldSchema.config?.addTag) {
 					this.checkIfCurrentValueExist(value);
 				}
 			});
@@ -170,10 +164,17 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges, OnDes
 					},
 				);
 			} else if (this.dropdownKey) {
+				const isCityOrUniversity =
+					this.dropdownKey === DROPDOWN_VALUES.CITIES || this.dropdownKey === DROPDOWN_VALUES.UNIVERSITIES;
+				if ((isCityOrUniversity && !this.selectedCountry) || this.fieldSchema.config?.addTag) {
+					if (isObjectId(this.form?.value[this.fieldSchema.key])) {
+						this.checkIfCurrentValueExist();
+					}
+					return;
+				}
 				const options = {
 					name: term,
-					...((this.dropdownKey === DROPDOWN_VALUES.CITIES ||
-						this.dropdownKey === DROPDOWN_VALUES.UNIVERSITIES) && {
+					...(isCityOrUniversity && {
 						selectedCountry: this.selectedCountry,
 					}),
 					...(this.dropdownKey === DROPDOWN_VALUES.AGE_GROUPS && { sort: 'min:asc' }),
