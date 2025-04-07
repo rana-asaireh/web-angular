@@ -166,7 +166,7 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges, OnDes
 			} else if (this.dropdownKey) {
 				const isCityOrUniversity =
 					this.dropdownKey === DROPDOWN_VALUES.CITIES || this.dropdownKey === DROPDOWN_VALUES.UNIVERSITIES;
-				if ((isCityOrUniversity && !this.selectedCountry) || this.fieldSchema.config?.addTag) {
+				if (isCityOrUniversity && !this.selectedCountry) {
 					if (isObjectId(this.form?.value[this.fieldSchema.key])) {
 						this.checkIfCurrentValueExist();
 					}
@@ -241,7 +241,9 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges, OnDes
 						}
 						return false;
 					});
-					this.checkIfSingleOptionExists(currentOption, singleValue);
+					if (isObjectId(singleValue)) {
+						this.checkIfSingleOptionExists(currentOption, singleValue);
+					}
 				});
 			} else {
 				const currentOption = this.fieldSchema.options?.find(option => {
@@ -250,7 +252,9 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges, OnDes
 					}
 					return false;
 				});
-				this.checkIfSingleOptionExists(currentOption, valueToLookFor);
+				if (isObjectId(valueToLookFor)) {
+					this.checkIfSingleOptionExists(currentOption, valueToLookFor);
+				}
 			}
 		} else {
 			// allow after the first check
