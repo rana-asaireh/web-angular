@@ -1,1 +1,1 @@
-export type rounded = 'rounded' | 'rounded-lg';
+export type rounded = 'rounded-lg';
