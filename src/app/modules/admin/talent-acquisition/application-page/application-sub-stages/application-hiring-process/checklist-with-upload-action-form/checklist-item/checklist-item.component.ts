@@ -52,9 +52,9 @@ import { ChecklistItemApproversModalComponent } from './checklist-item-approvers
 import { APPROVAL_STATUS, DEFAULT_DATE_TIME_FORMAT } from '@shared/constants/general';
 import { MODAL_TYPES, ModalComponent } from '@shared/components/modal/modal.component';
 import { isNotNullable } from '@shared/utilities/object';
+import { generateReferenceCheckAnswer } from '@shared/utilities/reference-check-utils';
 import { ApplicationDetailService } from '@modules/admin/talent-acquisition/application-page/application-detail.service';
 import { JoiningDateFieldService } from '@shared/services/joining-date-field.service';
-import { generateReferenceCheckAnswer } from '@shared/utilities/reference-check-utils';
 
 @Component({
 	selector: 'hyr-checklist-item',
@@ -163,6 +163,8 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 
 	processInputDefinition(): void {
 		const { type } = this.item.input_definition || {};
+		this.isReferenceCheckType = this.item.input_definition?.type === REFERENCE_CHECK;
+		this.isCompositeType = this.item.input_definition?.type === COMPOSITE;
 		switch (type) {
 			case VISA_MANAGEMENT:
 				this.isVisaDropdown = true;
@@ -602,7 +604,6 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 					return false;
 				}
 			}
-
 			if (this.isCompositeType) {
 				return !this.lastAction;
 			}

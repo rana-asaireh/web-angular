@@ -16,8 +16,8 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { TagsService } from '@v2/profile-v2/services/tags.service';
 import { APPLICATION_STAGES } from '@shared/constants/stages';
 import { InternalDataHubFormFetcherService } from '@modules/v2/internal-data-hub/services/internal-data-hub-form-fetcher.service';
-import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 import { ChecklistActionService } from '../../application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-form/checklist-action.service';
+import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 
 @Component({
 	selector: 'hyr-applicant-card',
@@ -70,9 +70,9 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 		public modalService: NgbModal,
 		private currentUserService: CurrentUserService,
 		private tagsService: TagsService,
-		private getFieldTranslation: getFieldTranslationPipe,
 		public internalDataHubFormFetcherService: InternalDataHubFormFetcherService,
 		private checklistActionService: ChecklistActionService,
+		private getFieldTranslation: getFieldTranslationPipe,
 	) {}
 
 	get currentStageDisplayName(): string {

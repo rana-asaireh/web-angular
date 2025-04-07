@@ -65,10 +65,10 @@ import { DynamicInput, SelectedDates } from '@shared/models/dynamic-input.model'
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { generateDateObject } from '@shared/utilities/dates';
 import { JobPost } from '@shared/models/job-post-item.model';
-import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
-import { ReferenceCheckEasyApprovalDetails } from '@shared/models/reference-check';
 import { ExtraFieldsService } from '@modules/v2/extra-fields-v2/services/extra-fields.service';
 import { getInterviewPayloadSlots } from '@shared/utilities/interview-utils';
+import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
+import { ReferenceCheckEasyApprovalDetails } from '@shared/models/reference-check';
 
 @Injectable({
 	providedIn: 'root',
