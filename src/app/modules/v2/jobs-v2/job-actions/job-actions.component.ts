@@ -39,6 +39,7 @@ export class JobActionsComponent implements OnInit {
 	@Input() received = false;
 	@Input() status: any;
 	@Input() websiteSettings!: WebsiteSettings;
+	@Input() showOn = 'lg';
 	approvers: { admins: Admin[]; unit_id: string; _id: string }[] = [];
 	shareToAgencyModalReference: NgbModalRef | null = null;
 	canAssignRecruiter: any;

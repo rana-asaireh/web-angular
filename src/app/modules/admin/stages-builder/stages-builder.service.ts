@@ -1,13 +1,14 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { FormArray } from '@angular/forms';
+import { FormArray, FormGroup } from '@angular/forms';
 import { apiPaths } from '@shared/api-paths';
 import { CUSTOM_EMAIL_ACTION } from '@shared/constants/stages';
 import { STAKEHOLDERS_USERS_TYPES } from '@shared/constants/users';
 import { FilterOptions } from '@shared/models/dropdown-values.model';
-import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
+import { DynamicInput, Option, SelectedDate } from '@shared/models/dynamic-input.model';
 import {
 	CheckListItem,
+	CriteriaField,
 	CustomEmail,
 	Stage,
 	StageAction,
@@ -16,6 +17,7 @@ import {
 	StageTemplate,
 	StageTemplateList,
 	UpdateStageRequest,
+	WeightedFormField,
 } from '@shared/models/stages.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { isNotNullable } from '@shared/utilities/object';
@@ -152,12 +154,21 @@ export class StagesBuilderService {
 		);
 	}
 
-	formatFormModelToAPIModel(
-		form: any,
-		customEmails: { email: string; action: string }[],
-		templateId?: string,
-	): StageDto {
+	formatFormModelToAPIModel({
+		form,
+		customEmails,
+		criteriaFields,
+		templateId,
+		joiningDates,
+	}: {
+		form: FormGroup;
+		customEmails: { email: string; action: string }[];
+		templateId?: string;
+		criteriaFields?: CriteriaField[][];
+		joiningDates?: SelectedDate[];
+	}): StageDto {
 		const formValue = form.value;
+		formValue.criteriaFields = criteriaFields;
 		const formRawValue = form.getRawValue();
 		return {
 			name: formValue.name.trim(),
@@ -186,7 +197,9 @@ export class StagesBuilderService {
 			all_approvers_signature_required: !!formValue.all_approvers_signature_required,
 			salary_to_be_offered: !!formValue.salary_to_be_offered,
 			custom_emails: this.prepareCustomEmailsForPayload(customEmails),
+			selected_joining_dates: joiningDates,
 			is_exportable: !!formValue.is_exportable,
+			weighted_form_fields: this.prepareWeightedFormFields(formValue),
 			...this.splitStakeholdersEmailsAndRoles(formValue),
 		};
 	}
@@ -297,5 +310,41 @@ export class StagesBuilderService {
 		return options.filter((option, position, arr) => {
 			return arr.map(theOption => theOption?._id).indexOf(option?._id) === position;
 		});
+	}
+
+	prepareWeightedFormFields({
+		weightedFormFields = [],
+		criteriaFields = [],
+	}: {
+		weightedFormFields: {
+			nameInEnglish: string;
+			nameInArabic: string;
+			weight: string;
+			criteria_id: string;
+			auto_calculated: boolean;
+			editable: boolean;
+		}[];
+		criteriaFields: CriteriaField[][];
+	}): WeightedFormField[] {
+		return weightedFormFields.map(
+			({ weight, nameInArabic, nameInEnglish, auto_calculated, criteria_id, editable }, index: number) =>
+				auto_calculated
+					? {
+							auto_calculated,
+							weight: Number(weight) ?? 0,
+							criteria_id,
+							criteria_fields: criteriaFields[index] ?? [],
+							editable: !!editable,
+					  }
+					: {
+							weight: Number(weight) ?? 0,
+							translations: {
+								AR: { name: nameInArabic ?? '' },
+								EN: { name: nameInEnglish ?? '' },
+							},
+							name: nameInEnglish || '',
+							auto_calculated,
+					  },
+		);
 	}
 }

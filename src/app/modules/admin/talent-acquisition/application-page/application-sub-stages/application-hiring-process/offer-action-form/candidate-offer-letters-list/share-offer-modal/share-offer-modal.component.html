@@ -4,13 +4,13 @@
 			<hyr-loader-spinner size="md"></hyr-loader-spinner>
 		</div>
 		<div *ngIf="!loading">
-			<p *ngIf="isApproversFirst && !canUpdateApprovers" class="mt-2">
+			<p *ngIf="isApproversFirst && !canUpdateApprovers" class="mt-4">
 				{{
 					'talent_acquisition.are_you_sure_want_to_share_this_stage_name_with_approvers'
 						| translate: { stageName: stageName }
 				}}
 			</p>
-			<p *ngIf="!isApproversFirst && (!levels?.length || approversUpdated || !canUpdateApprovers)" class="mt-2">
+			<p *ngIf="!isApproversFirst && (!levels?.length || approversUpdated || !canUpdateApprovers)" class="mt-4">
 				{{
 					'talent_acquisition.are_you_sure_want_to_share_this_stage_name_with_candidate'
 						| translate: { stageName: stageName }
@@ -19,7 +19,7 @@
 			<form [formGroup]="formGroup">
 				<div class="row flex-column no-gutters">
 					<ng-container *ngIf="canUpdateApprovers && !approversUpdated">
-						<div class="border-bottom px-4 pb-4 my-3">
+						<div class="border-bottom pb-4 my-3">
 							<hyr-form-input
 								[input]="approversLevelsCounter"
 								(decrement)="removeLastLevel()"
@@ -28,7 +28,7 @@
 							></hyr-form-input>
 						</div>
 
-						<div class="d-flex flex-column row-gap-2 px-4">
+						<div class="d-flex flex-column row-gap-2">
 							<div *ngFor="let level of levels?.controls; let index = index">
 								<div>
 									<label class="px-0 text-capitalize">
@@ -46,7 +46,7 @@
 						</div>
 					</ng-container>
 					<div
-						class="d-flex flex-column row-gap-2 px-4"
+						class="d-flex flex-column row-gap-2"
 						[ngClass]="{ 'my-3 border-top pt-3': hasExpirationDateStyles }"
 						*ngIf="shouldDisplayOfferExpirationDate"
 					>

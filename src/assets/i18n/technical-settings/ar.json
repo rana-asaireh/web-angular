@@ -1,5 +1,8 @@
 {
     "technical_settings": {
+        "enable_internal_data_hub" :"تفعيل مركز البيانات الداخلي",
+        "enable_salary_scale_on_shortlist_candidate" : "اختيار المرشحين بناءً على نطاق الراتب",
+        "hiring_program_enabled":"تفعيل برامج التوظيف",
         "on_hold_email_enabled": "تفعيل البريد الإلكتروني ''قيد الانتظار''",
         "terms_and_conditions": "الشروط والأحكام",
         "landing_page": "صفحة البداية",
@@ -31,6 +34,7 @@
         "delegation_feature":"خاصية التفويض",
         "hide_job_request_action": "إخفاء إجراء طلب الوظيفة",
         "form_builder_email_trigger": "منشىء النموذج - مشغل البريد الإلكتروني",
+        "vacancy_based_success_stage_restriction": "حد المرشحين الناجحين بناءً على الشواغر",
         "picture_size": "الحد الأقصى لحجم تحميل الصورة",
         "maximum_cv_upload_size": "الحد الأقصى لحجم تحميل السيرة الذاتية",
         "visible_To_Job_Seekers":"وظيفة شاغرة - مرئي للباحث عن عمل",
@@ -164,7 +168,8 @@
             "sso": "تسجيل الدخول الأحادي",
             "saml sso": "SAML - تسجيل الدخول اﻷحادي",
             "app_id_url": "رابط التطبيق",
-            "private_key": "المقتاح الخاص"
+            "private_key": "المقتاح الخاص",
+            "allowed_user_types": "الأنواع المسموح بها للمستخدمين"
         },
         "default_currency": "العملة الافتراضية",
         "currency_exchange_settings": "إعدادات تبادل العملات",
@@ -297,6 +302,9 @@
         "job_vacancy_approver_cycle_enabled": "دورة الموافقة على الشواغر الوظيفية",
         "enable_share_with_client": "تفعيل خاصية المشاركة مع العميل",
         "job_type":"نوع الوظيفة",
-        "enable_offer_expiration_date": "تفعيل تاريخ انتهاء صلاحية العرض"
+        "enable_offer_expiration_date": "تفعيل تاريخ انتهاء صلاحية العرض",
+        "weighted_form_enabled": "تفعيل النموذج المعتمد على الأوزان",
+        "enable_candidate_suggested_interview_dates": "تفعيل تواريخ المقابلة المقترحة من المرشح",
+        "enable_multi_period_joining_date_calendar":"تمكين التقويم متعدد الفترات لتواريخ الانضمام"
     }
 }

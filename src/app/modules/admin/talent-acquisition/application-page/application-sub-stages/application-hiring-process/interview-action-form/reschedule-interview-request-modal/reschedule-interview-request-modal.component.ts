@@ -30,6 +30,7 @@ export class RescheduleInterviewRequestModalComponent {
 				'talent_acquisition.accept_confirmation',
 			);
 			modalReference.componentInstance.body = this.translateService.instant('talent_acquisition.accept_body');
+			modalReference.componentInstance.confirmationType = 'submit';
 		} else {
 			modalReference.componentInstance.header = this.translateService.instant(
 				'talent_acquisition.reject_confirmation',

@@ -100,6 +100,7 @@ export class ChecklistItemService {
 			if (
 				this.currentUserService.isSuperAdmin() ||
 				this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
+				this.currentUserService.hasFixedRole(FIXED_ROLES.officer.key) ||
 				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS) ||
 				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_VIEW_JOB_APPLICATION)
 			) {
@@ -230,7 +231,6 @@ export class ChecklistItemService {
 		checklistItem: CheckListItem;
 		allowedUsers: string[];
 	}): boolean {
-		console.log('checklistItem', checklistItem);
 		return (
 			checklistItem.incharge_levels
 				?.filter(level => level?.status === 'COMPLETED')

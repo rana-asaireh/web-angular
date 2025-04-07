@@ -5,12 +5,12 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { Applicant, JobOffer } from '@shared/models/applicant';
 import { downloadFile } from '@shared/utilities/download-file';
-import { AcceptOfferModalComponent } from '@shared/components/accept-offer-modal/accept-offer-modal.component';
 import { apiPaths } from '@shared/api-paths';
 import { Stage } from '@shared/models/stages.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { capitalizeSentences } from '@shared/utilities/string';
+import { OfferRequisitionService } from '@modules/admin/offer-settings/offer-requisition/services/offer-requisition.service';
 
 @Component({
 	selector: 'hyr-my-job-offer-stage',
@@ -24,6 +24,7 @@ export class MyJobOfferStageComponent implements OnInit {
 		public modalService: NgbModal,
 		public translateService: TranslateService,
 		private currentUserService: CurrentUserService,
+		private offerRequisitionService: OfferRequisitionService,
 	) {}
 
 	@Input() jobItem!: Applicant;
@@ -152,24 +153,17 @@ export class MyJobOfferStageComponent implements OnInit {
 	}
 
 	openAcceptOfferModal(offerId: string): void {
-		this.applicationDetailService
-			.requiredApproveOfferFields({ offerId, query: 'signature=true&joining_date=true' })
-			.subscribe(data => {
-				const modal = this.modalService.open(AcceptOfferModalComponent, { centered: true });
-				modal.componentInstance.isSignatureRequired = data.signature;
-				modal.componentInstance.isInitialSignatureRequired = data.initial_signature;
-				modal.componentInstance.isJoiningDateRequired = data.joining_date;
-				modal.componentInstance.isApproveReasonRequired = this.websiteSettings?.acceptance_reason_required;
-				modal.componentInstance.stageName = this.stageName;
-				modal.componentInstance.config.labels.confirmButtonLabel = this.translateService.instant(
-					'job_seeker.accept',
-				);
-
-				this.isActionButtonDisabled = true;
-				if (data.joining_date) {
-					modal.componentInstance.allowedJoiningDates = this.currentStage?.allowed_joining_days;
-				}
-
+		const { allowed_joining_days = [], selected_joining_dates = [] } = this.currentStage || {};
+		this.offerRequisitionService
+			.openAcceptOfferModal({
+				offerId,
+				queryParams: 'signature=true&joining_date=true',
+				isApproveReasonRequired: this.websiteSettings?.acceptance_reason_required,
+				stageName: this.stageName,
+				allowedJoiningDays: allowed_joining_days,
+				selectedJoiningDates: selected_joining_dates,
+			})
+			.subscribe(modal => {
 				modal.result.then(
 					result => {
 						if (result) {
