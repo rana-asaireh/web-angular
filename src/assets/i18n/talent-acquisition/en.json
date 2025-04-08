@@ -1,5 +1,7 @@
 {
     "talent_acquisition": {
+        "schedule_interview" : "Schedule Interview",
+        "pending_interview_scheduling" : "Pending Interview Scheduling",
         "detailed_matching_criteria":"Detailed Matching Criteria",
         "share_with_client" : "Share With Client",
         "profile_accept_reason" : "Automatically moved due to the hiring manager’s acceptance of the profile.",
@@ -433,7 +435,7 @@
         "re_generate_new_stage_name": "Re-generate New {{stageName}}",
         "offer_letter_generated_successfully": "Offer Letter Generated Successfully",
         "are_you_sure_want_to_share_this_stage_name_with_approvers": "Are you sure you want to share this {{stageName}} with Approvers",
-        "are_you_sure_want_to_share_this_stage_name_with_candidate": "Are you sure you want to share this {{stageName}} with Candidate",
+        "are_you_sure_want_to_share_this_stage_name_with_candidate": "Are you sure you want to share this {{stageName}} with Candidate ?",
         "are_you_sure_you_want_to_accept_this_offer": "Are you sure you want to accept this offer?",
         "accept_invitation": "Accept Invitation",
         "are_you_sure_you_want_to_accept_this_invitation": "Are you sure you want to accept this invitation?",
@@ -610,6 +612,7 @@
         "selected_candidates": "Selected Candidates",
         "select_all_pages": "Select all pages",
         "select_first_page": "Select first page",
+        "select_current_page": "Select current page",
         "please_select_applications_first": "Please select applications first",
         "documents": "Documents",
         "date_of_upload": "Date of upload",
@@ -845,6 +848,12 @@
         "checklist_item_shared_successfully": "Checklist item shared successfully!",
         "share_with_in_charge": "Share with In charge",
         "share_item_with_in_charge": "Share item with in charge users",
-        "select_in_charge_users": "Select in charge users"
+        "select_in_charge_users": "Select in charge users",
+        "reference_check_candidate_name_at_job_title": "Reference check {{candidateName}} at {{jobTitle}}",
+        "please_provide_your_feedback_below": "Please provide your feedback below",
+        "reference_feedback": "Reference Feedback",
+        "referrer_name": "Reference Check Name",
+        "referrer_email": "Reference Check Email",
+        "reference_check": "Reference Check"
     }
 }

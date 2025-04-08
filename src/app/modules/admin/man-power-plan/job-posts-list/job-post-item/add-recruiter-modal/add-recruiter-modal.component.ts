@@ -44,6 +44,7 @@ export class AddRecruiterModalComponent implements OnInit {
 		isCloseButtonShown: false,
 		isSubmitButtonShown: false,
 		withPadding: false,
+		scrollable: false,
 	};
 	currentUserLanguage = '';
 	isLoading = false;
@@ -68,11 +69,7 @@ export class AddRecruiterModalComponent implements OnInit {
 			this.setRecruitersInDropdown();
 			this.form.addControl('recruiters', this.inputGeneratorService.generateFormControl(this.recruitersDropdown));
 		} else {
-			if (this.selectAllJobs) {
-				this.loadAllJobs();
-			} else {
-				this.setupOrgStructuresRecruiters();
-			}
+			this.setupOrgStructuresRecruiters();
 			this.form.addControl('orgStructureRecruiters', new FormArray([]));
 		}
 

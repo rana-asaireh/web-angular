@@ -1,4 +1,4 @@
-import { DynamicInput } from './dynamic-input.model';
+import { DynamicInput, SelectedDate } from './dynamic-input.model';
 import { Translation } from '@shared/models/translations.model';
 import { User } from './user.model';
 import { OfferLetter } from './hiring-offer.model';
@@ -42,6 +42,7 @@ export interface Stage {
 	salary_to_be_offered?: boolean;
 	custom_emails?: CustomEmail[];
 	cc_stakeholders_roles?: string[];
+	selected_joining_dates?: SelectedDate[];
 	cc_stakeholders_emails?: string[];
 	cc_stakeholders_on_reject?: boolean;
 	weighted_form_fields?: WeightedFormField[];
@@ -148,6 +149,8 @@ export interface CheckListItem {
 		original_incharge?: string[];
 		original_incharge_officers?: string[];
 	};
+	maximum_number_of_references?: number;
+	additional_inputs?: DynamicInput[];
 }
 
 export interface InchargeLevels {
@@ -233,6 +236,7 @@ export interface StageDto {
 	cc_stakeholders_emails: string[];
 	cc_stakeholders_roles: string[];
 	weighted_form_fields?: WeightedFormField[];
+	selected_joining_dates?: SelectedDate[];
 }
 export interface BulkFeedbackUploadTemplate {
 	bulk_back_to_stage: boolean;
@@ -257,18 +261,46 @@ export interface UnsuccessfullStagePayload {
 	cc_stakeholders_roles?: string[];
 }
 
+export interface IJoiningDatesChanged {
+	joiningDates: SelectedDate[];
+	joiningDays: number[];
+}
+
 export interface WeightedFormItemPayload {
 	_id: string;
 	value: number;
+	weight: number;
 }
 
 export interface WeightedFormField {
 	weight: number;
-	translations: Translation;
+	auto_calculated?: boolean;
+	translations?: Translation;
 	fieldLabel?: string;
 	name?: string;
 	value?: number;
 	_id?: string;
+	criteria_id?: string;
+	criteria_fields?: CriteriaField[];
+	editable?: boolean;
+}
+
+export interface WeightedFormAutoCalculatedFields {
+	translations: Translation;
+	name: string;
+	key: string;
+	_id: string;
+	custom_options: WeightedFormAutoCalculatedFieldsOption[];
+	with_configuration: boolean;
+}
+export interface WeightedFormAutoCalculatedFieldsOption {
+	translations: Translation;
+	name: string;
+}
+
+export interface CriteriaField {
+	id: string;
+	point: string;
 }
 
 export interface WeightedFormFieldValue {

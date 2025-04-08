@@ -67,6 +67,7 @@ export const apiPaths = {
 			update: environment.apiPath + '/admins',
 			delete: environment.apiPath + '/admins',
 			find: environment.apiPath + '/admins',
+			isInternalCandidate: environment.apiPath + '/admins/{email}/is-internal-candidate',
 			exportAdmins: `${environment.apiPath}/admins/export`,
 			updateProfilePicture: environment.apiPath + '/users/profile-picture',
 			myProfile: `${environment.apiPath}/users/profile`,
@@ -604,7 +605,9 @@ export const apiPaths = {
 			weightedForm: {
 				getWeightedFormItems: `${environment.apiPath}/job-applications/{application_id}/weighted-form-fields/{stage_id}`,
 				createWeightedFormItems: `${environment.apiPath}/job-applications/{application_id}/weighted-form-fields/{stage_id}`,
+				getWeightedFormCriteria: `${environment.apiPath}/application-stages/criteria`,
 			},
+			getReferenceCheckEasyApproval: `${environment.apiPath}/job-applications/{application_id}/reference`,
 		},
 		jobPosting: {
 			createWithBasicDetails: `${environment.apiPath}/job-post/basic-details`,

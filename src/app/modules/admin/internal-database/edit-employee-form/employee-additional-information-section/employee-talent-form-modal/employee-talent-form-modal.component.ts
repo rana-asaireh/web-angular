@@ -33,6 +33,7 @@ export class EmployeeTalentFormModalComponent implements OnInit, AfterViewInit {
 		title: 'internal_database.key_talents',
 		isSubmitButtonShown: false,
 		isCloseButtonShown: false,
+		scrollable: false,
 	};
 
 	constructor(public modal: NgbActiveModal) {
