@@ -622,6 +622,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 		}
 		// Used to make sure approvers custom emails get filled on Edit.
 		this.isFormLoading = false;
+		this.inChargeCheckBoxUpdated();
 	}
 
 	loadCustomEmail(): void {
