@@ -22,17 +22,20 @@ export class EditorService {
 	}
 
 	getConfig({ editorConfig }: { editorConfig?: EditorConfig }): EditorComponentTiny['init'] {
+		const isExternal = editorConfig?.isExternal;
 		return {
 			base_url: '/tinymce',
 			suffix: '.min',
 			height: 400,
 			license_key: 'gpl',
-			plugins:
-				'lists link image table code help wordcount code image pagebreak fullscreen directionality table fullpage',
+			plugins: `lists link image table code help wordcount code image pagebreak fullscreen directionality table ${
+				isExternal ? '' : 'fullpage'
+			}`,
 			toolbar: this.getToolbar({ excludedButtons: editorConfig?.excludedButtons }),
 			menubar: false,
 			branding: false,
-			relative_urls: false,
+			relative_urls: isExternal,
+			convert_urls: true,
 			document_base_url: window.location.origin,
 			valid_children: '+body[style],+div[style]',
 			...(this.language === LANGUAGE.AR && { language: 'ar' }),
