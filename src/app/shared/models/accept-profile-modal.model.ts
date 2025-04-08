@@ -1,4 +1,4 @@
-export interface IAcceptProfileModal {
+export interface AcceptProfileModalPayload {
 	comment: string;
 	dates?: Date[];
 	timezone?: string;

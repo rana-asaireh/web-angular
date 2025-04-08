@@ -12,7 +12,7 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { TranslateService } from '@ngx-translate/core';
-import { IAcceptProfileModal } from '@shared/models/accept-profile-modal.model';
+import { AcceptProfileModalPayload } from '@shared/models/accept-profile-modal.model';
 
 @Component({
 	selector: 'hyr-accept-profile-modal',
@@ -20,8 +20,8 @@ import { IAcceptProfileModal } from '@shared/models/accept-profile-modal.model';
 	styleUrls: ['./accept-profile-modal.component.scss'],
 })
 export class AcceptProfileModalComponent implements OnInit {
-	@Input() onAcceptReject!: (result: IAcceptProfileModal) => void;
-	@Input() loading = false;
+	@Input() onAcceptReject!: (result: AcceptProfileModalPayload) => void;
+	@Input() isLoading = false;
 	formGroup = new FormGroup({ suggestedDates: this.fb.array([]) });
 	isApproveReasonRequired!: boolean;
 	timezones: Timezone[] = [];
@@ -140,7 +140,7 @@ export class AcceptProfileModalComponent implements OnInit {
 			}
 		}
 	}
-	formatResponse(): IAcceptProfileModal {
+	formatResponse(): AcceptProfileModalPayload {
 		const formattedDate = this.formGroup.value.suggestedDates.map(
 			(suggestedDate: {
 				date: { year: number; month: number; day: number };

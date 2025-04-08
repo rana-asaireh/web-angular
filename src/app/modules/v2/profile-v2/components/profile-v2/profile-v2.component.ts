@@ -33,7 +33,7 @@ import { Location } from '@angular/common';
 import { ProfileSchemaService } from '@v2/profile-v2/schemas/profile-schema.service';
 import { SchemaUtilsType } from '@shared/models/profile-schema-builder.model';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { IAcceptProfileModal } from '@shared/models/accept-profile-modal.model';
+import { AcceptProfileModalPayload } from '@shared/models/accept-profile-modal.model';
 @Component({
 	selector: 'hyr-profile-v2',
 	templateUrl: './profile-v2.component.html',
@@ -288,7 +288,7 @@ export class ProfileV2Component implements OnInit {
 		if (accept) {
 			modalConfigInput.validation.required = this.websiteSettings?.acceptance_reason_required;
 			componentInstance.isApproveReasonRequired = this.websiteSettings?.acceptance_reason_required;
-			componentInstance.onAcceptReject = (result: IAcceptProfileModal) => {
+			componentInstance.onAcceptReject = (result: AcceptProfileModalPayload) => {
 				this.modalConfirmed(accept, result);
 			};
 		} else {
@@ -296,7 +296,7 @@ export class ProfileV2Component implements OnInit {
 			modalConfigInput.labels.textAreaLabel = 'talent_acquisition.reason_for_rejection';
 			modalConfigInput.validation.required = true;
 			componentInstance.config = modalConfigInput;
-			this.sharedProfileActionModal.result.then((result: IAcceptProfileModal) => {
+			this.sharedProfileActionModal.result.then((result: AcceptProfileModalPayload) => {
 				this.modalConfirmed(accept, result);
 			});
 		}
@@ -306,15 +306,15 @@ export class ProfileV2Component implements OnInit {
 		this.modalService.dismissAll();
 	}
 
-	setSharedProfileActionModalLoading({ loading }: { loading: boolean }) {
-		this.sharedProfileActionModal.componentInstance.loading = loading;
+	setSharedProfileActionModalLoading({ isLoading }: { isLoading: boolean }) {
+		this.sharedProfileActionModal.componentInstance.isLoading = isLoading;
 	}
 
-	modalConfirmed(accept: boolean, event: IAcceptProfileModal): void {
+	modalConfirmed(accept: boolean, event: AcceptProfileModalPayload): void {
 		if (!this.applicationId) {
 			return;
 		}
-		this.setSharedProfileActionModalLoading({ loading: true });
+		this.setSharedProfileActionModalLoading({ isLoading: true });
 		if (accept) {
 			// accept
 			this.talentAcquisitionService
@@ -330,7 +330,7 @@ export class ProfileV2Component implements OnInit {
 					});
 					this.location.back();
 				})
-				.add(() => this.setSharedProfileActionModalLoading({ loading: false }));
+				.add(() => this.setSharedProfileActionModalLoading({ isLoading: false }));
 		} else {
 			// reject
 			this.talentAcquisitionService
@@ -341,7 +341,7 @@ export class ProfileV2Component implements OnInit {
 					});
 					this.location.back();
 				})
-				.add(() => this.setSharedProfileActionModalLoading({ loading: false }));
+				.add(() => this.setSharedProfileActionModalLoading({ isLoading: false }));
 		}
 	}
 	showToastMessage(sectionName: string): void {

@@ -23,7 +23,7 @@ import { Stage } from '@shared/models/stages.model';
 import { PROFILE_SHARE_STATUS } from '@shared/constants/stages';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { APPROVAL_STATUS } from '@shared/constants/general';
-import { IAcceptProfileModal } from '@shared/models/accept-profile-modal.model';
+import { AcceptProfileModalPayload } from '@shared/models/accept-profile-modal.model';
 
 @Component({
 	selector: 'hyr-shared-action',
@@ -152,10 +152,10 @@ export class SharedActionComponent implements OnInit, OnChanges {
 		);
 	}
 
-	setSharedProfileActionModalLoading({ loading }: { loading: boolean }) {
+	setSharedProfileActionModalLoading({ isLoading }: { isLoading: boolean }) {
 		const componentInstance = this.sharedProfileActionModal.componentInstance;
 		if (componentInstance) {
-			componentInstance.loading = loading;
+			componentInstance.isLoading = isLoading;
 		}
 	}
 
@@ -168,7 +168,7 @@ export class SharedActionComponent implements OnInit, OnChanges {
 		if (accept) {
 			this.modalConfigInput.validation.required = this.isApproveReasonRequired;
 			componentInstance.isApproveReasonRequired = this.isApproveReasonRequired;
-			componentInstance.onAcceptReject = (result: IAcceptProfileModal) => {
+			componentInstance.onAcceptReject = (result: AcceptProfileModalPayload) => {
 				this.modalConfirmed(result);
 			};
 		} else {
@@ -184,7 +184,7 @@ export class SharedActionComponent implements OnInit, OnChanges {
 					required: true,
 				},
 			};
-			this.sharedProfileActionModal.result.then((result: IAcceptProfileModal) => {
+			this.sharedProfileActionModal.result.then((result: AcceptProfileModalPayload) => {
 				this.modalConfirmed(result);
 			});
 		}
@@ -194,8 +194,8 @@ export class SharedActionComponent implements OnInit, OnChanges {
 		this.modalService.dismissAll();
 	}
 
-	modalConfirmed(event: IAcceptProfileModal): void {
-		this.setSharedProfileActionModalLoading({ loading: true });
+	modalConfirmed(event: AcceptProfileModalPayload): void {
+		this.setSharedProfileActionModalLoading({ isLoading: true });
 		if (this.sharedProfileAction === PROFILE_SHARE_STATUS.ACCEPTED && this.application) {
 			// accept
 			this.talentAcquisitionService
@@ -207,7 +207,7 @@ export class SharedActionComponent implements OnInit, OnChanges {
 					this.refreshApplicant.emit({});
 					this.closeModal();
 				})
-				.add(() => this.setSharedProfileActionModalLoading({ loading: false }));
+				.add(() => this.setSharedProfileActionModalLoading({ isLoading: false }));
 		} else if (this.application) {
 			// reject
 			this.talentAcquisitionService
@@ -219,7 +219,7 @@ export class SharedActionComponent implements OnInit, OnChanges {
 					});
 					this.closeModal();
 				})
-				.add(() => this.setSharedProfileActionModalLoading({ loading: false }));
+				.add(() => this.setSharedProfileActionModalLoading({ isLoading: false }));
 		}
 	}
 

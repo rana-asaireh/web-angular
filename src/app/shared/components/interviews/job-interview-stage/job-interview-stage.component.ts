@@ -245,8 +245,8 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 		this.rescheduleInterviewActionModal.close();
 	}
 
-	setRescheduleInterviewActionModalLoading({ loading }: { loading: boolean }) {
-		this.rescheduleInterviewActionModal.componentInstance.loading = loading;
+	setRescheduleInterviewActionModalLoading({ isLoading }: { isLoading: boolean }) {
+		this.rescheduleInterviewActionModal.componentInstance.isLoading = isLoading;
 	}
 
 	rescheduleInterview(): void {
@@ -255,7 +255,7 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 		componentInstance.fromCandidateSite = true;
 		componentInstance.isApproveReasonRequired = true;
 		componentInstance.onAcceptReject = (data: RescheduleInterviewBody) => {
-			this.setRescheduleInterviewActionModalLoading({ loading: true });
+			this.setRescheduleInterviewActionModalLoading({ isLoading: true });
 			this.interviewService
 				.rescheduleInterview(this.interview._id, data)
 				.subscribe(() => {
@@ -266,7 +266,7 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 					this.closeModal();
 				})
 				.add(() => {
-					this.setRescheduleInterviewActionModalLoading({ loading: false });
+					this.setRescheduleInterviewActionModalLoading({ isLoading: false });
 				});
 		};
 	}

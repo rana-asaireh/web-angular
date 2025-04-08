@@ -23,7 +23,7 @@ import { Stage } from '@shared/models/stages.model';
 import { capitalizeSentences } from '@shared/utilities/string';
 import { REDIRECT_AFTER_LONG_TIME, OFFER_INVITATION_STATUS, SHARED_ITEM_STATUS } from '@shared/constants/general';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { IAcceptProfileModal } from '@shared/models/accept-profile-modal.model';
+import { AcceptProfileModalPayload } from '@shared/models/accept-profile-modal.model';
 @Component({
 	selector: 'hyr-quick-shared-approve',
 	templateUrl: './quick-shared-approve.component.html',
@@ -244,8 +244,8 @@ export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 		this.modalService.dismissAll();
 	}
 
-	setSharedProfileActionModalLoading({ loading }: { loading: boolean }) {
-		this.sharedProfileActionModal.componentInstance.loading = loading;
+	setSharedProfileActionModalLoading({ isLoading }: { isLoading: boolean }) {
+		this.sharedProfileActionModal.componentInstance.isLoading = isLoading;
 	}
 
 	openProfileActionModal(action: boolean): Observable<void> {
@@ -256,12 +256,12 @@ export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 			const componentInstance = this.sharedProfileActionModal.componentInstance;
 			if (action) {
 				componentInstance.isApproveReasonRequired = this.isApproveReasonRequired;
-				componentInstance.onAcceptReject = (data: IAcceptProfileModal) => {
+				componentInstance.onAcceptReject = (data: AcceptProfileModalPayload) => {
 					this.confirmSharedProfileModal({ action, data, subscribe });
 				};
 			} else {
 				this.sharedProfileActionModal.result.then(
-					(data: IAcceptProfileModal) => {
+					(data: AcceptProfileModalPayload) => {
 						this.confirmSharedProfileModal({ action, data, subscribe });
 					},
 					() => {},
@@ -278,10 +278,10 @@ export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 		subscribe,
 	}: {
 		action: boolean;
-		data: IAcceptProfileModal;
+		data: AcceptProfileModalPayload;
 		subscribe: Subscriber<void>;
 	}) {
-		this.setSharedProfileActionModalLoading({ loading: true });
+		this.setSharedProfileActionModalLoading({ isLoading: true });
 		if (action) {
 			this.talentAcquisitionService
 				.acceptApplicant(
@@ -301,7 +301,7 @@ export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 					this.automaticallyNavigateToDefaultUserPage();
 					subscribe.next();
 				})
-				.add(() => this.setSharedProfileActionModalLoading({ loading: false }));
+				.add(() => this.setSharedProfileActionModalLoading({ isLoading: false }));
 		} else {
 			this.talentAcquisitionService
 				.rejectApplicant(this.application._id, data.comment, this.approver._id)
@@ -316,7 +316,7 @@ export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 					this.automaticallyNavigateToDefaultUserPage();
 					subscribe.next();
 				})
-				.add(() => this.setSharedProfileActionModalLoading({ loading: false }));
+				.add(() => this.setSharedProfileActionModalLoading({ isLoading: false }));
 		}
 	}
 
