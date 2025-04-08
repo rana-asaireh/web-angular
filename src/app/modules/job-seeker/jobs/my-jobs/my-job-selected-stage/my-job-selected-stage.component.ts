@@ -16,6 +16,7 @@ export class MyJobSelectedStageComponent implements OnInit, AfterViewInit {
 	documentList: ListItem[] = [];
 	stageActionId = '';
 	showUploadBtn = false;
+	hasDocuments = false;
 
 	constructor(private jobsService: JobsService, private toast: ToastService, private translate: TranslateService) {}
 
@@ -41,6 +42,7 @@ export class MyJobSelectedStageComponent implements OnInit, AfterViewInit {
 		} else {
 			this.documentList = [];
 		}
+		this.checkForDocuments();
 	}
 
 	uploadDocument(applicationId: string, arr: any[]): void {
@@ -65,7 +67,7 @@ export class MyJobSelectedStageComponent implements OnInit, AfterViewInit {
 		}
 	}
 
-	get hasDocuments(): boolean {
-		return !!this.documentList?.length;
+	checkForDocuments() {
+		this.hasDocuments = !!this.documentList?.length;
 	}
 }
