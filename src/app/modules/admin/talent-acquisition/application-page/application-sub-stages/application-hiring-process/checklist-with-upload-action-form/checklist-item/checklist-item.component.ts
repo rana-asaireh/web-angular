@@ -218,7 +218,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		this.applicationDetailService
 			.getApplicationOffersHistory(this.application?._id, lastOfferStageId, false, false, 'created_at:desc')
 			.subscribe((offersList: JobOffer[]) => {
-				this.initializeDateInput({ selectedDate: offersList[0]?.approved_by_jobseeker?.joining_date });
+				this.initializeDateInput({ selectedDate: offersList?.[0]?.approved_by_jobseeker?.joining_date });
 				this.ref.markForCheck();
 			});
 	}
