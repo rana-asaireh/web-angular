@@ -9,13 +9,24 @@ import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
 import { IN_CHARGE, USER_TYPES } from '@shared/constants/users';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { ChecklistResponse } from '@shared/models/checklist.mode';
+import { Option } from '@shared/models/dynamic-input.model';
+import { UsersService } from '@modules/admin/users/services/users.service';
+import { TranslateService } from '@ngx-translate/core';
+import { Observable } from 'rxjs';
+import { HttpClient } from '@angular/common/http';
+import { apiPaths } from '@shared/api-paths';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class ChecklistItemService {
 	userId = '';
-	constructor(private currentUserService: CurrentUserService) {
+	constructor(
+		private currentUserService: CurrentUserService,
+		private usersService: UsersService,
+		private translateService: TranslateService,
+		private http: HttpClient,
+	) {
 		this.userId = this.currentUserService.getUserData().user._id;
 	}
 
@@ -47,6 +58,15 @@ export class ChecklistItemService {
 	}
 
 	showChecklistItem(item: CheckListItem, jobPost: JobPostGETModel | null, application: Applicant): boolean {
+		const hasHiringProcessPermission = this.currentUserService.hasPermission(
+			ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS,
+		);
+		const isRecruiter = this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key);
+
+		if (item.request_on_demand && !item.on_demand?.shared) {
+			return hasHiringProcessPermission || isRecruiter;
+		}
+
 		// check if job post location match
 		const matchedProjectLocation = item?.project_locations?.some(
 			(location: any) => location._id === jobPost?.extra_details?.job_country?._id,
@@ -100,6 +120,7 @@ export class ChecklistItemService {
 			if (
 				this.currentUserService.isSuperAdmin() ||
 				this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
+				this.currentUserService.hasFixedRole(FIXED_ROLES.officer.key) ||
 				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS) ||
 				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_VIEW_JOB_APPLICATION)
 			) {
@@ -159,6 +180,7 @@ export class ChecklistItemService {
 				can_confirm,
 				actions,
 				cc_stakeholders_roles = [],
+				on_demand,
 			} =
 				checklistValues?.find(checklistValuesItem => checklistValuesItem?.checklist?._id === checkListItem?._id)
 					?.checklist || {};
@@ -172,6 +194,7 @@ export class ChecklistItemService {
 				can_confirm: can_confirm as Approver[],
 				cc_stakeholders_roles,
 				actions: actions || [],
+				on_demand,
 			};
 		});
 		category = {
@@ -230,7 +253,6 @@ export class ChecklistItemService {
 		checklistItem: CheckListItem;
 		allowedUsers: string[];
 	}): boolean {
-		console.log('checklistItem', checklistItem);
 		return (
 			checklistItem.incharge_levels
 				?.filter(level => level?.status === 'COMPLETED')
@@ -242,5 +264,48 @@ export class ChecklistItemService {
 						),
 				) || !!checklistItem.incharge.some((incharge: string) => allowedUsers.includes(incharge))
 		);
+	}
+
+	getShareInchargeOptions({ checklistItem }: { checklistItem: CheckListItem }): Option[] {
+		const { document, two_way_upload, level1_incharge, incharge, incharge_officers } = checklistItem;
+		let inchargeRoles: string[] = [];
+		if (document && two_way_upload) {
+			inchargeRoles = level1_incharge || [];
+		} else {
+			inchargeRoles = incharge;
+		}
+
+		return [
+			...inchargeRoles
+				.filter(inchargeItem => inchargeItem !== IN_CHARGE.OFFICER)
+				.map(inchargeItem => {
+					return {
+						_id: inchargeItem,
+						option: this.translateService.instant(`settings.stages_builder.${inchargeItem.toLowerCase()}`),
+					};
+				}),
+			...this.usersService.mapUsersToOptions(incharge_officers || []),
+		];
+	}
+
+	shareChecklistItem({
+		id,
+		incharge,
+		stage_id,
+		category_id,
+		checklist_id,
+	}: {
+		id: string;
+		incharge: string[];
+		stage_id: string;
+		category_id: string;
+		checklist_id: string;
+	}): Observable<CheckListItem> {
+		return this.http.put<CheckListItem>(apiPaths.admin.talentAcquisition.shareChecklistItem.replace('{id}', id), {
+			incharge,
+			stage_id,
+			category_id,
+			checklist_id,
+		});
 	}
 }

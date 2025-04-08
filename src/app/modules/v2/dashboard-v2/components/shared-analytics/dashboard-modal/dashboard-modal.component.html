@@ -56,7 +56,7 @@
 			</div>
 		</div>
 		<div class="mx-n4 pt-3">
-			<div class="overflow-auto border-top border-bottom" *ngIf="!loading && rows.length">
+			<div class="border-top border-bottom" *ngIf="!loading && rows.length">
 				<table class="w-100 table-container m-0">
 					<thead>
 						<tr>
@@ -104,7 +104,8 @@
 				[withMinVH100]="false"
 			>
 			</hyr-no-results-found>
-
+		</div>
+		<ng-template #buttonsTemplate>
 			<hyr-pagination
 				(valueChange)="changePage($event)"
 				[page]="pagination.page"
@@ -113,6 +114,6 @@
 				class="d-flex align-items-end justify-content-end flex-fill text-capitalize"
 				[isWithScrollTo]="false"
 			></hyr-pagination>
-		</div>
+		</ng-template>
 	</ng-template>
 </hyr-modal-wrapper>

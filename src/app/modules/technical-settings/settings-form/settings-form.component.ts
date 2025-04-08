@@ -203,7 +203,6 @@ export class SettingsFormComponent implements OnInit {
 		config: {
 			hideTopLabel: true,
 			isSwitch: true,
-			switchSize: 'sm',
 		},
 	});
 	canUpdateJobSeekerJoiningDate = new Checkbox({
@@ -212,7 +211,6 @@ export class SettingsFormComponent implements OnInit {
 		value: true,
 		config: {
 			hideTopLabel: true,
-			switchSize: 'sm',
 		},
 	});
 	canSeeCurrentProcessStage: DynamicInput = {
@@ -223,7 +221,15 @@ export class SettingsFormComponent implements OnInit {
 		config: {
 			hideTopLabel: true,
 			isSwitch: true,
-			switchSize: 'sm',
+		},
+	};
+	enableSalaryScaleOnShortlistCandidate: DynamicInput = {
+		key: 'enable_salary_scale_on_shortlist_candidate',
+		label: 'technical_settings.enable_salary_scale_on_shortlist_candidate',
+		value: false,
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
 		},
 	};
 	enableToggleUser: DynamicInput = {
@@ -234,7 +240,6 @@ export class SettingsFormComponent implements OnInit {
 		config: {
 			hideTopLabel: true,
 			isSwitch: true,
-			switchSize: 'sm',
 		},
 	};
 	enableJobseekerViewAsInternal: DynamicInput = {
@@ -245,7 +250,6 @@ export class SettingsFormComponent implements OnInit {
 		config: {
 			hideTopLabel: true,
 			isSwitch: true,
-			switchSize: 'sm',
 		},
 	};
 	canRescheduleInterview: DynamicInput = {
@@ -256,7 +260,6 @@ export class SettingsFormComponent implements OnInit {
 		config: {
 			hideTopLabel: true,
 			isSwitch: true,
-			switchSize: 'sm',
 		},
 	};
 	performanceMeasurementEnabled: DynamicInput = {
@@ -267,7 +270,6 @@ export class SettingsFormComponent implements OnInit {
 		config: {
 			hideTopLabel: true,
 			isSwitch: true,
-			switchSize: 'sm',
 		},
 	};
 	jobSuggestions: DynamicInput = {
@@ -278,7 +280,6 @@ export class SettingsFormComponent implements OnInit {
 		config: {
 			hideTopLabel: true,
 			isSwitch: true,
-			switchSize: 'sm',
 		},
 	};
 
@@ -289,7 +290,6 @@ export class SettingsFormComponent implements OnInit {
 		config: {
 			hideTopLabel: true,
 			isSwitch: true,
-			switchSize: 'sm',
 		},
 	};
 	hideJobsFromCandidateSide: DynamicInput = {
@@ -300,7 +300,6 @@ export class SettingsFormComponent implements OnInit {
 		config: {
 			hideTopLabel: true,
 			isSwitch: true,
-			switchSize: 'sm',
 		},
 	};
 	hideMyJobsFromCandidateSide: DynamicInput = {
@@ -311,7 +310,6 @@ export class SettingsFormComponent implements OnInit {
 		config: {
 			hideTopLabel: true,
 			isSwitch: true,
-			switchSize: 'sm',
 		},
 	};
 	aiPoweredCvDownload: DynamicInput = {
@@ -322,7 +320,6 @@ export class SettingsFormComponent implements OnInit {
 		config: {
 			hideTopLabel: true,
 			isSwitch: true,
-			switchSize: 'sm',
 		},
 	};
 	canApplyCandidate = new Checkbox({
@@ -342,7 +339,6 @@ export class SettingsFormComponent implements OnInit {
 			labelClasses: 'font-weight-bold mx-1',
 			hideTopLabel: true,
 			isSwitch: true,
-			switchSize: 'sm',
 		},
 	};
 	preventApplyForMoreThanOneJob = new Checkbox({
@@ -402,7 +398,6 @@ export class SettingsFormComponent implements OnInit {
 		config: {
 			labelClasses: 'font-weight-bold mx-1',
 			isSwitch: true,
-			switchSize: 'sm',
 			hideTopLabel: true,
 		},
 	};
@@ -427,7 +422,6 @@ export class SettingsFormComponent implements OnInit {
 			labelClasses: 'font-weight-bold mx-1',
 			hideTopLabel: true,
 			isSwitch: true,
-			switchSize: 'sm',
 		},
 	};
 
@@ -440,7 +434,6 @@ export class SettingsFormComponent implements OnInit {
 			labelClasses: 'font-weight-bold mx-1',
 			hideTopLabel: true,
 			isSwitch: true,
-			switchSize: 'sm',
 		},
 	};
 	enableSeparateLoginPage: DynamicInput = {
@@ -452,7 +445,6 @@ export class SettingsFormComponent implements OnInit {
 			labelClasses: 'font-weight-bold mx-1',
 			hideTopLabel: true,
 			isSwitch: true,
-			switchSize: 'sm',
 		},
 	};
 	showFullJobDetails: DynamicInput = {
@@ -464,7 +456,6 @@ export class SettingsFormComponent implements OnInit {
 			labelClasses: 'font-weight-bold mx-1',
 			hideTopLabel: true,
 			isSwitch: true,
-			switchSize: 'sm',
 		},
 	};
 	hideSalaryScale: DynamicInput = {
@@ -476,7 +467,6 @@ export class SettingsFormComponent implements OnInit {
 			labelClasses: 'font-weight-bold mx-1',
 			hideTopLabel: true,
 			isSwitch: true,
-			switchSize: 'sm',
 		},
 	};
 
@@ -492,7 +482,6 @@ export class SettingsFormComponent implements OnInit {
 			labelClasses: 'font-weight-bold mx-1',
 			hideTopLabel: true,
 			isSwitch: true,
-			switchSize: 'sm',
 		},
 	};
 
@@ -508,7 +497,6 @@ export class SettingsFormComponent implements OnInit {
 			labelClasses: 'font-weight-bold mx-1',
 			hideTopLabel: true,
 			isSwitch: true,
-			switchSize: 'sm',
 		},
 	};
 	multiFactorAuthenticationExcludedUsers = new Dropdown({
@@ -530,7 +518,6 @@ export class SettingsFormComponent implements OnInit {
 			labelClasses: 'font-weight-bold mx-1',
 			hideTopLabel: true,
 			isSwitch: true,
-			switchSize: 'sm',
 		},
 	};
 	enablePasswordLifeTime: DynamicInput = {
@@ -542,7 +529,6 @@ export class SettingsFormComponent implements OnInit {
 			labelClasses: 'font-weight-bold mx-1',
 			hideTopLabel: true,
 			isSwitch: true,
-			switchSize: 'sm',
 		},
 	};
 	passwordLifeTime: DynamicInput = {
@@ -648,6 +634,15 @@ export class SettingsFormComponent implements OnInit {
 			isSwitch: true,
 		},
 	};
+	internalDataHubInput: DynamicInput = {
+		key: 'enable_internal_data_hub',
+		label: 'technical_settings.enable_internal_data_hub',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
 	filterByOrg: DynamicInput = {
 		key: 'filter_by_org',
 		label: 'technical_settings.filter_by_org_structure',
@@ -704,7 +699,6 @@ export class SettingsFormComponent implements OnInit {
 		config: {
 			labelClasses: 'font-weight-bold mx-1',
 			isSwitch: true,
-			switchSize: 'sm',
 			hideTopLabel: true,
 		},
 	};
@@ -715,7 +709,6 @@ export class SettingsFormComponent implements OnInit {
 		config: {
 			labelClasses: 'font-weight-bold',
 			isSwitch: true,
-			switchSize: 'sm',
 			hideTopLabel: true,
 		},
 	};
@@ -726,7 +719,6 @@ export class SettingsFormComponent implements OnInit {
 		config: {
 			labelClasses: 'font-weight-bold',
 			isSwitch: true,
-			switchSize: 'sm',
 			hideTopLabel: true,
 		},
 	};
@@ -737,7 +729,6 @@ export class SettingsFormComponent implements OnInit {
 		config: {
 			labelClasses: 'font-weight-bold',
 			isSwitch: true,
-			switchSize: 'sm',
 			hideTopLabel: true,
 		},
 	};
@@ -752,7 +743,6 @@ export class SettingsFormComponent implements OnInit {
 			labelClasses: 'font-weight-bold mx-1',
 			isSwitch: true,
 			hideTopLabel: true,
-			switchSize: 'sm',
 		},
 	};
 
@@ -775,7 +765,6 @@ export class SettingsFormComponent implements OnInit {
 		config: {
 			hideTopLabel: true,
 			isSwitch: true,
-			switchSize: 'sm',
 		},
 	};
 	interviewEvaluationApprovalEnabled: DynamicInput = {
@@ -786,7 +775,6 @@ export class SettingsFormComponent implements OnInit {
 		config: {
 			hideTopLabel: true,
 			isSwitch: true,
-			switchSize: 'sm',
 		},
 	};
 	evaluationFormRefillEnabled: DynamicInput = {
@@ -797,7 +785,6 @@ export class SettingsFormComponent implements OnInit {
 		config: {
 			hideTopLabel: true,
 			isSwitch: true,
-			switchSize: 'sm',
 		},
 	};
 	canFillEvaluationBeforeTime: DynamicInput = {
@@ -808,7 +795,6 @@ export class SettingsFormComponent implements OnInit {
 		config: {
 			hideTopLabel: true,
 			isSwitch: true,
-			switchSize: 'sm',
 		},
 	};
 
@@ -820,7 +806,6 @@ export class SettingsFormComponent implements OnInit {
 		config: {
 			hideTopLabel: true,
 			isSwitch: true,
-			switchSize: 'sm',
 		},
 	};
 
@@ -832,7 +817,6 @@ export class SettingsFormComponent implements OnInit {
 		config: {
 			hideTopLabel: true,
 			isSwitch: true,
-			switchSize: 'sm',
 		},
 	};
 
@@ -889,7 +873,6 @@ export class SettingsFormComponent implements OnInit {
 			labelClasses: 'font-weight-bold mx-1',
 			hideTopLabel: true,
 			isSwitch: true,
-			switchSize: 'sm',
 		},
 	};
 	enableVisibilityOfOrganizationStructure: DynamicInput = {
@@ -901,7 +884,6 @@ export class SettingsFormComponent implements OnInit {
 			labelClasses: 'font-weight-bold mx-1',
 			hideTopLabel: true,
 			isSwitch: true,
-			switchSize: 'sm',
 		},
 	};
 
@@ -914,7 +896,6 @@ export class SettingsFormComponent implements OnInit {
 			labelClasses: 'font-weight-bold mx-1',
 			hideTopLabel: true,
 			isSwitch: true,
-			switchSize: 'sm',
 		},
 	};
 	defaultNumberOfVacancies: DynamicInput = {
@@ -939,7 +920,6 @@ export class SettingsFormComponent implements OnInit {
 			labelClasses: 'font-weight-bold mx-1',
 			hideTopLabel: true,
 			isSwitch: true,
-			switchSize: 'sm',
 		},
 	};
 	abilityToNotifyTheCandidateOnceMoveUserFromStageToOther: DynamicInput = {
@@ -951,7 +931,6 @@ export class SettingsFormComponent implements OnInit {
 			labelClasses: 'font-weight-bold mx-1',
 			hideTopLabel: true,
 			isSwitch: true,
-			switchSize: 'sm',
 		},
 	};
 	hideCommentSectionInEvaluationForm: DynamicInput = {
@@ -963,7 +942,6 @@ export class SettingsFormComponent implements OnInit {
 			labelClasses: 'font-weight-bold mx-1',
 			hideTopLabel: true,
 			isSwitch: true,
-			switchSize: 'sm',
 		},
 	};
 	enableVisibilityOfContractType: DynamicInput = {
@@ -975,7 +953,6 @@ export class SettingsFormComponent implements OnInit {
 			labelClasses: 'font-weight-bold mx-1',
 			hideTopLabel: true,
 			isSwitch: true,
-			switchSize: 'sm',
 		},
 	};
 	uncheckNotifyCandidateCheckBox: DynamicInput = {
@@ -997,7 +974,6 @@ export class SettingsFormComponent implements OnInit {
 			labelClasses: 'font-weight-bold mx-1',
 			hideTopLabel: true,
 			isSwitch: true,
-			switchSize: 'sm',
 		},
 	};
 
@@ -1010,7 +986,6 @@ export class SettingsFormComponent implements OnInit {
 			labelClasses: 'font-weight-bold mx-1',
 			hideTopLabel: true,
 			isSwitch: true,
-			switchSize: 'sm',
 		},
 	};
 	NationalIdLength: DynamicInput = {
@@ -1035,7 +1010,6 @@ export class SettingsFormComponent implements OnInit {
 			labelClasses: 'font-weight-bold mx-1',
 			hideTopLabel: true,
 			isSwitch: true,
-			switchSize: 'sm',
 		},
 	};
 	enableFivePointsEvaluationQuestionFields: DynamicInput = {
@@ -1046,7 +1020,6 @@ export class SettingsFormComponent implements OnInit {
 			labelClasses: 'font-weight-bold mx-1',
 			hideTopLabel: true,
 			isSwitch: true,
-			switchSize: 'sm',
 		},
 	};
 	mustViewProfileBeforeAction: DynamicInput = {
@@ -1075,7 +1048,6 @@ export class SettingsFormComponent implements OnInit {
 		config: {
 			hideTopLabel: true,
 			isSwitch: true,
-			switchSize: 'sm',
 		},
 	};
 
@@ -1101,7 +1073,6 @@ export class SettingsFormComponent implements OnInit {
 		config: {
 			hideTopLabel: true,
 			isSwitch: true,
-			switchSize: 'sm',
 		},
 	};
 	isPasswordLifeTimeEnabled = false;
@@ -1113,7 +1084,6 @@ export class SettingsFormComponent implements OnInit {
 		config: {
 			hideTopLabel: true,
 			isSwitch: true,
-			switchSize: 'sm',
 		},
 	};
 	systemRemainingDays: DynamicInput | undefined;
@@ -1124,7 +1094,6 @@ export class SettingsFormComponent implements OnInit {
 		config: {
 			hideTopLabel: true,
 			isSwitch: true,
-			switchSize: 'sm',
 		},
 	};
 	expiredDate: string | undefined;
@@ -1137,7 +1106,6 @@ export class SettingsFormComponent implements OnInit {
 			labelClasses: 'font-weight-bold mx-1',
 			hideTopLabel: true,
 			isSwitch: true,
-			switchSize: 'sm',
 		},
 	};
 	evaluationFormGeneralCommentsRequired: DynamicInput = {
@@ -1148,7 +1116,6 @@ export class SettingsFormComponent implements OnInit {
 			labelClasses: 'font-weight-bold mx-1',
 			hideTopLabel: true,
 			isSwitch: true,
-			switchSize: 'sm',
 		},
 	};
 
@@ -1162,7 +1129,6 @@ export class SettingsFormComponent implements OnInit {
 			labelClasses: 'font-weight-bold mx-1',
 			hideTopLabel: true,
 			isSwitch: true,
-			switchSize: 'sm',
 		},
 	};
 
@@ -1175,7 +1141,6 @@ export class SettingsFormComponent implements OnInit {
 			labelClasses: 'font-weight-bold mx-1',
 			hideTopLabel: true,
 			isSwitch: true,
-			switchSize: 'sm',
 		},
 	};
 
@@ -1188,7 +1153,6 @@ export class SettingsFormComponent implements OnInit {
 			labelClasses: 'font-weight-bold mx-1',
 			hideTopLabel: true,
 			isSwitch: true,
-			switchSize: 'sm',
 		},
 	};
 	showLastOrgUnitOnlyOfferEasyApproval: DynamicInput = {
@@ -1200,7 +1164,6 @@ export class SettingsFormComponent implements OnInit {
 			labelClasses: 'font-weight-bold mx-1',
 			hideTopLabel: true,
 			isSwitch: true,
-			switchSize: 'sm',
 		},
 	};
 	defaultNumberOfTimeTokenExpired: DynamicInput = {
@@ -1232,7 +1195,29 @@ export class SettingsFormComponent implements OnInit {
 			labelClasses: 'font-weight-bold mx-1',
 			hideTopLabel: true,
 			isSwitch: true,
-			switchSize: 'sm',
+		},
+	};
+
+	vacancyBasedSuccessStageRestrictionEnable: DynamicInput = {
+		key: 'vacancy_based_success_stage_restriction_enabled',
+		label: 'technical_settings.vacancy_based_success_stage_restriction',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
+
+	weightedForm: DynamicInput = {
+		key: 'weighted_form_enabled',
+		label: 'technical_settings.weighted_form_enabled',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
 		},
 	};
 
@@ -1244,7 +1229,6 @@ export class SettingsFormComponent implements OnInit {
 		config: {
 			hideTopLabel: true,
 			isSwitch: true,
-			switchSize: 'sm',
 		},
 	};
 	pictureSize: DynamicInput = {
@@ -1260,7 +1244,6 @@ export class SettingsFormComponent implements OnInit {
 		config: {
 			hideTopLabel: true,
 			isSwitch: true,
-			switchSize: 'sm',
 		},
 	};
 
@@ -1272,7 +1255,6 @@ export class SettingsFormComponent implements OnInit {
 		config: {
 			hideTopLabel: true,
 			isSwitch: true,
-			switchSize: 'sm',
 		},
 	};
 
@@ -1284,7 +1266,6 @@ export class SettingsFormComponent implements OnInit {
 		config: {
 			hideTopLabel: true,
 			isSwitch: true,
-			switchSize: 'sm',
 		},
 	};
 
@@ -1296,7 +1277,6 @@ export class SettingsFormComponent implements OnInit {
 		config: {
 			hideTopLabel: true,
 			isSwitch: true,
-			switchSize: 'sm',
 		},
 	};
 
@@ -1308,7 +1288,6 @@ export class SettingsFormComponent implements OnInit {
 		config: {
 			hideTopLabel: true,
 			isSwitch: true,
-			switchSize: 'sm',
 		},
 	};
 	restrictJobPostVisibilityByRegistrationForm: DynamicInput = {
@@ -1319,7 +1298,6 @@ export class SettingsFormComponent implements OnInit {
 		config: {
 			hideTopLabel: true,
 			isSwitch: true,
-			switchSize: 'sm',
 		},
 	};
 
@@ -1359,7 +1337,6 @@ export class SettingsFormComponent implements OnInit {
 		config: {
 			hideTopLabel: true,
 			isSwitch: true,
-			switchSize: 'sm',
 		},
 	};
 
@@ -1371,7 +1348,38 @@ export class SettingsFormComponent implements OnInit {
 		config: {
 			hideTopLabel: true,
 			isSwitch: true,
-			switchSize: 'sm',
+		},
+	};
+	hiringProgramCheckbox: DynamicInput = {
+		key: 'hiring_program_enabled',
+		label: 'technical_settings.hiring_program_enabled',
+		value: false,
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
+
+	enableCandidateSuggestedInterviewDates: DynamicInput = {
+		key: 'enable_candidate_suggested_interview_dates',
+		label: 'technical_settings.enable_candidate_suggested_interview_dates',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
+
+	enableMultiPeriodJoiningDateCalendar: DynamicInput = {
+		key: 'enable_multi_period_joining_date_calendar',
+		label: 'technical_settings.enable_multi_period_joining_date_calendar',
+		value: false,
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
 		},
 	};
 
@@ -1501,7 +1509,6 @@ export class SettingsFormComponent implements OnInit {
 			labelClasses: 'font-weight-bold mx-1',
 			hideTopLabel: true,
 			isSwitch: true,
-			switchSize: 'sm',
 		},
 	};
 
@@ -1513,7 +1520,6 @@ export class SettingsFormComponent implements OnInit {
 			labelClasses: 'font-weight-bold mx-1',
 			hideTopLabel: true,
 			isSwitch: true,
-			switchSize: 'sm',
 		},
 	};
 	enableOnSiteSignature: DynamicInput = {
@@ -1524,7 +1530,6 @@ export class SettingsFormComponent implements OnInit {
 			labelClasses: 'font-weight-bold mx-1',
 			hideTopLabel: true,
 			isSwitch: true,
-			switchSize: 'sm',
 		},
 	};
 	disableRecaptcha: DynamicInput = {
@@ -1535,7 +1540,6 @@ export class SettingsFormComponent implements OnInit {
 			labelClasses: 'font-weight-bold mx-1',
 			hideTopLabel: true,
 			isSwitch: true,
-			switchSize: 'sm',
 		},
 	};
 	EnableInternalJobPublishNotification: DynamicInput = {
@@ -1546,7 +1550,6 @@ export class SettingsFormComponent implements OnInit {
 			labelClasses: 'font-weight-bold mx-1',
 			hideTopLabel: true,
 			isSwitch: true,
-			switchSize: 'sm',
 		},
 	};
 	preventAgenciesFromAddingExistingCandidates: DynamicInput = {
@@ -1557,7 +1560,6 @@ export class SettingsFormComponent implements OnInit {
 			labelClasses: 'font-weight-bold mx-1',
 			hideTopLabel: true,
 			isSwitch: true,
-			switchSize: 'sm',
 		},
 	};
 	hideResidencyId: DynamicInput = {
@@ -1568,7 +1570,6 @@ export class SettingsFormComponent implements OnInit {
 			labelClasses: 'font-weight-bold mx-1',
 			hideTopLabel: true,
 			isSwitch: true,
-			switchSize: 'sm',
 		},
 	};
 	hideNationalSecurityId: DynamicInput = {
@@ -1579,7 +1580,6 @@ export class SettingsFormComponent implements OnInit {
 			labelClasses: 'font-weight-bold mx-1',
 			hideTopLabel: true,
 			isSwitch: true,
-			switchSize: 'sm',
 		},
 	};
 	approverCycleForOfferRequisition: DynamicInput = {
@@ -1590,7 +1590,6 @@ export class SettingsFormComponent implements OnInit {
 			labelClasses: 'font-weight-bold mx-1',
 			hideTopLabel: true,
 			isSwitch: true,
-			switchSize: 'sm',
 		},
 	};
 	preventAddingJobWithoutRecruiter: DynamicInput = {
@@ -1601,7 +1600,6 @@ export class SettingsFormComponent implements OnInit {
 			labelClasses: 'font-weight-bold mx-1',
 			hideTopLabel: true,
 			isSwitch: true,
-			switchSize: 'sm',
 		},
 	};
 	jobVacancyApproverCycleEnabledInput: DynamicInput = {
@@ -1610,7 +1608,6 @@ export class SettingsFormComponent implements OnInit {
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {
 			isSwitch: true,
-			switchSize: 'sm',
 			hideTopLabel: true,
 		},
 	};
@@ -1620,7 +1617,6 @@ export class SettingsFormComponent implements OnInit {
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {
 			isSwitch: true,
-			switchSize: 'sm',
 			hideTopLabel: true,
 		},
 	};
@@ -1633,7 +1629,6 @@ export class SettingsFormComponent implements OnInit {
 			labelClasses: 'font-weight-bold mx-1',
 			hideTopLabel: true,
 			isSwitch: true,
-			switchSize: 'sm',
 		},
 	};
 
@@ -1648,6 +1643,7 @@ export class SettingsFormComponent implements OnInit {
 				show_national_id,
 				show_routing_docs,
 				job_seeker_can_see_current_process_stage,
+				enable_salary_scale_on_shortlist_candidate,
 				job_seeker_can_reschedule_interview,
 				jobseeker_view_enabled,
 				enable_jobseeker_view_as_internal,
@@ -1689,6 +1685,7 @@ export class SettingsFormComponent implements OnInit {
 				password_life_time_enabled,
 				show_candidate_document,
 				internal_database,
+				enable_internal_data_hub,
 				performance_measurement_enabled,
 				hide_jobs_filter_from_candidate_side,
 				hide_jobs_from_candidate_side,
@@ -1731,6 +1728,7 @@ export class SettingsFormComponent implements OnInit {
 				custom_email_enabled,
 				hide_org_easy_offer_approval,
 				form_builder_email_trigger,
+				vacancy_based_success_stage_restriction_enabled,
 				microsoft_settings,
 				social_media,
 				national_id_length,
@@ -1764,6 +1762,11 @@ export class SettingsFormComponent implements OnInit {
 				show_national_security_id,
 				enable_share_with_client,
 				enable_offer_expiration_date,
+				google_meet_settings,
+				hiring_program_enabled,
+				weighted_form_enabled,
+				enable_candidate_suggested_interview_dates,
+				enable_multi_period_joining_date_calendar,
 			} = websiteSettings;
 			let formValue: any = {};
 			this.isMultiEmployerEnable = {
@@ -1773,7 +1776,6 @@ export class SettingsFormComponent implements OnInit {
 				config: {
 					hideTopLabel: true,
 					isSwitch: true,
-					switchSize: 'sm',
 					isDisabled: !!multi_employer_enabled,
 					asButton: true,
 				},
@@ -1786,7 +1788,6 @@ export class SettingsFormComponent implements OnInit {
 					labelClasses: 'font-weight-bold mx-1',
 					hideTopLabel: true,
 					isSwitch: true,
-					switchSize: 'sm',
 					isDisabled: !!multi_employer_enabled,
 				},
 			};
@@ -1863,6 +1864,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.show_national_id = show_national_id;
 			formValue.show_routing_docs = show_routing_docs;
 			formValue.job_seeker_can_see_current_process_stage = job_seeker_can_see_current_process_stage;
+			formValue.enable_salary_scale_on_shortlist_candidate = enable_salary_scale_on_shortlist_candidate;
 			formValue.job_seeker_can_reschedule_interview = job_seeker_can_reschedule_interview;
 			formValue.jobseeker_view_enabled = jobseeker_view_enabled;
 			formValue.enable_jobseeker_view_as_internal = enable_jobseeker_view_as_internal;
@@ -1888,6 +1890,9 @@ export class SettingsFormComponent implements OnInit {
 			formValue.zoom_api_link = zoom_settings?.required_fields?.api_link;
 			formValue.zoom_client_id = zoom_settings?.required_fields?.client_id;
 			formValue.zoom_client_secret = zoom_settings?.required_fields?.client_secret;
+			formValue.google_meet_enabled = !!google_meet_settings?.enabled;
+			formValue.google_meet_client_id = google_meet_settings?.required_fields?.client_id;
+			formValue.google_meet_client_secret = google_meet_settings?.required_fields?.client_secret;
 			formValue.inviews_enabled = !!inviews_settings?.enabled;
 			formValue.inviews_api_link = inviews_settings?.required_fields?.api_link;
 			formValue.inviews_secret_key = inviews_settings?.required_fields?.secret_key;
@@ -1901,6 +1906,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.acceptance_reason_required = acceptance_reason_required;
 			formValue.profile_action_automated = profile_action_automated;
 			formValue.allow_move_to_previous_stage = allow_move_to_previous_stage;
+			formValue.vacancy_based_success_stage_restriction_enabled = vacancy_based_success_stage_restriction_enabled;
 			formValue.ability_to_show_is_ex_employee = ability_to_show_is_ex_employee;
 			formValue.login_and_signup_section_visibility = login_and_signup_section_visibility;
 			formValue.token_refresh_enabled = token_refresh_enabled;
@@ -1921,6 +1927,7 @@ export class SettingsFormComponent implements OnInit {
 			this.switchPasswordUsersEnability(this.isPasswordLifeTimeEnabled);
 			formValue.show_candidate_document = show_candidate_document;
 			formValue.internal_database = !!internal_database;
+			formValue.enable_internal_data_hub = enable_internal_data_hub;
 			this.performanceMeasurementEnabled = {
 				...this.performanceMeasurementEnabled,
 				value: performance_measurement_enabled,
@@ -2020,7 +2027,10 @@ export class SettingsFormComponent implements OnInit {
 			formValue.show_national_security_id = !show_national_security_id;
 			formValue.enable_share_with_client = enable_share_with_client;
 			formValue.enable_offer_expiration_date = !!enable_offer_expiration_date;
-
+			formValue.hiring_program_enabled = hiring_program_enabled;
+			formValue.enable_multi_period_joining_date_calendar = enable_multi_period_joining_date_calendar;
+			formValue.weighted_form_enabled = weighted_form_enabled;
+			formValue.enable_candidate_suggested_interview_dates = enable_candidate_suggested_interview_dates;
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
 			this.companyDomain = {
@@ -2228,6 +2238,7 @@ export class SettingsFormComponent implements OnInit {
 				show_routing_docs,
 				job_seeker_can_see_stages,
 				job_seeker_can_see_current_process_stage,
+				enable_salary_scale_on_shortlist_candidate,
 				job_seeker_can_reschedule_interview,
 				jobseeker_view_enabled,
 				enable_jobseeker_view_as_internal,
@@ -2264,6 +2275,7 @@ export class SettingsFormComponent implements OnInit {
 				password_life_time_enabled,
 				show_candidate_document,
 				internal_database,
+				enable_internal_data_hub,
 				performance_measurement_enabled,
 				hide_jobs_filter_from_candidate_side,
 				show_job_suggestions,
@@ -2309,6 +2321,7 @@ export class SettingsFormComponent implements OnInit {
 				custom_email_enabled,
 				hide_org_easy_offer_approval,
 				form_builder_email_trigger,
+				vacancy_based_success_stage_restriction_enabled,
 				edit_job_on_request,
 				password_life_time,
 				picture_size,
@@ -2354,6 +2367,11 @@ export class SettingsFormComponent implements OnInit {
 				automatic_parsing_cv_enabled,
 				job_post_job_type,
 				enable_offer_expiration_date,
+				google_meet_enabled,
+				hiring_program_enabled,
+				enable_multi_period_joining_date_calendar,
+				weighted_form_enabled,
+				enable_candidate_suggested_interview_dates,
 			} = this.formGroup.value;
 
 			const {
@@ -2370,6 +2388,8 @@ export class SettingsFormComponent implements OnInit {
 				fake_emails_restriction,
 				password_life_time_excluded_users,
 				multi_factor_authentication_excluded_users,
+				google_meet_client_id,
+				google_meet_client_secret,
 			} = this.formGroup.getRawValue();
 
 			this.isSubmitting = true;
@@ -2418,6 +2438,7 @@ export class SettingsFormComponent implements OnInit {
 				show_routing_docs: show_routing_docs || false,
 				job_seeker_can_see_stages: job_seeker_can_see_stages || false,
 				job_seeker_can_see_current_process_stage: job_seeker_can_see_current_process_stage || false,
+				enable_salary_scale_on_shortlist_candidate: enable_salary_scale_on_shortlist_candidate || false,
 				job_seeker_can_reschedule_interview: job_seeker_can_reschedule_interview || false,
 				jobseeker_view_enabled: jobseeker_view_enabled || false,
 				enable_jobseeker_view_as_internal:
@@ -2439,6 +2460,9 @@ export class SettingsFormComponent implements OnInit {
 				inviews_api_link,
 				inviews_secret_key,
 				default_currency,
+				google_meet_enabled,
+				google_meet_client_id,
+				google_meet_client_secret,
 				...(head_scripts && {
 					head_scripts,
 				}),
@@ -2487,6 +2511,7 @@ export class SettingsFormComponent implements OnInit {
 				online_meeting: this.meetingSetting,
 				show_candidate_document,
 				internal_database,
+				enable_internal_data_hub,
 				performance_measurement_enabled: !!performance_measurement_enabled,
 				hide_jobs_filter_from_candidate_side: !!hide_jobs_filter_from_candidate_side,
 				show_job_suggestions: !!show_job_suggestions,
@@ -2521,6 +2546,7 @@ export class SettingsFormComponent implements OnInit {
 				edit_job_on_publish: !!edit_job_on_publish,
 				notify_candidate_once_moved: !!notify_candidate_once_moved,
 				hide_comment_section_in_evaluation_form: !!hide_comment_section_in_evaluation_form,
+				enable_candidate_suggested_interview_dates: !!enable_candidate_suggested_interview_dates,
 				enable_line_score_evaluation_form: this.showEnableLineScoreEvaluationForm
 					? !!enable_line_score_evaluation_form
 					: false,
@@ -2537,6 +2563,7 @@ export class SettingsFormComponent implements OnInit {
 				custom_email_enabled,
 				hide_org_easy_offer_approval,
 				form_builder_email_trigger,
+				vacancy_based_success_stage_restriction_enabled,
 				edit_job_on_request,
 				password_life_time,
 				picture_size,
@@ -2588,7 +2615,10 @@ export class SettingsFormComponent implements OnInit {
 				prevent_adding_job_without_recruiter,
 				approver_cycle_for_offer_requisition,
 				automatic_parsing_cv_enabled,
+				hiring_program_enabled,
+				enable_multi_period_joining_date_calendar,
 				enable_offer_expiration_date,
+				weighted_form_enabled,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(
 				() => {

@@ -85,6 +85,13 @@ export interface InterviewApprover {
 	on_behalf?: Admin;
 }
 
+export interface InterviewActionFormDetails {
+	interviewers: Interviewer[];
+	slots: Slot[];
+	ends_at: Date;
+	type: string;
+}
+
 export interface InterviewGETModel extends InterviewSlotGET {
 	_id: string;
 	job_application: Applicant;
@@ -162,4 +169,10 @@ export interface interviewTimeSlot {
 	time: string;
 	jobseeker?: string;
 	application?: string;
+}
+
+export interface InterviewMeetingDetails {
+	access_token: string;
+	meetingLinkType: string;
+	meetingLinkSource: string;
 }

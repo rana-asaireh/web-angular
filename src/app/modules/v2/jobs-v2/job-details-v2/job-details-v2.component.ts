@@ -28,12 +28,13 @@ import { ReasonInputModalComponent } from '@shared/components/reason-input-modal
 import { EMPLOYER_JOBS_ACTIONS } from '@shared/constants/employer';
 import { MultiEmployerService } from '@v2/multi-Employer/service/multi-employer.service';
 import { SocialButtonsComponent } from '@shared/components/social-buttons/social-buttons.component';
-import { getAlpha } from '@shared/utilities/url';
+
 import { ExtraField } from '@shared/models/extra-field.model';
 import { JobPostListService } from 'src/app/modules/admin/man-power-plan/job-posts-list/job-post-list.service';
 import { AuthService } from 'src/app/modules/auth/auth.service';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { JobsV2Service } from '../jobs-v2.service';
+import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 @Component({
 	selector: 'hyr-job-details-v2',
 	templateUrl: './job-details-v2.component.html',
@@ -56,6 +57,7 @@ export class JobDetailsV2Component implements OnInit {
 		private authService: AuthService,
 		private fullNamePipe: FullNamePipe,
 		private jobsV2Service: JobsV2Service,
+		private fieldTranslationPipe: getFieldTranslationPipe,
 	) {}
 
 	@Input() isJobDetailsProvided = false;
@@ -99,6 +101,7 @@ export class JobDetailsV2Component implements OnInit {
 	isDatePublishedVisible = true;
 	isOrgStructureUnitsVisible = false;
 	orgStructureUnitsName = '';
+	jobSector?: string;
 
 	init(): void {
 		this.websiteSettingsData = this.websiteSettingsService.getWebsiteSettings();
@@ -181,6 +184,7 @@ export class JobDetailsV2Component implements OnInit {
 				);
 			});
 			this.getMainInfoList();
+			this.setJobSector();
 		}
 		this.updateMeta(this.jobDetails);
 		this.initRoles();
@@ -203,6 +207,11 @@ export class JobDetailsV2Component implements OnInit {
 				jobPost: this.jobDetails,
 			});
 		}
+	}
+
+	setJobSector() {
+		const sector = this.jobDetails?.extra_details?.sector;
+		this.jobSector = this.fieldTranslationPipe.transform(sector, 'job_post');
 	}
 
 	ngOnInit(): void {
@@ -303,7 +312,7 @@ export class JobDetailsV2Component implements OnInit {
 			{ property: 'og:' + META_TAGS_NAMES.TYPE, content: 'article' },
 			{
 				property: 'og:' + META_TAGS_NAMES.URL,
-				content: `${window.location.origin}${getAlpha()}/jobs/details/${data?._id}`,
+				content: `${window.location.origin}/jobs/details/${data?._id}`,
 			},
 			{
 				property: 'og:' + META_TAGS_NAMES.KEYWORDS,
@@ -338,7 +347,7 @@ export class JobDetailsV2Component implements OnInit {
 				return;
 			}
 			// if questionnaire answer required
-			if (this.jobDetails?.questionnaires?.filter(({ deleted }) => !deleted)?.length) {
+			if (this.jobDetails?.questionnaires?.length) {
 				this.openQuestionModal();
 			} else {
 				this.openConfirmationModal();
@@ -418,7 +427,7 @@ export class JobDetailsV2Component implements OnInit {
 	openSocialSharePopup(): void {
 		const modal = this.modalService.open(SocialButtonsComponent, { size: 'lg' });
 		modal.componentInstance.jobPostId = this.jobDetails._id;
-		modal.componentInstance.url = window.location.origin + getAlpha() + '/jobs/details/' + this.jobDetails._id;
+		modal.componentInstance.url = window.location.origin + '/jobs/details/' + this.jobDetails._id;
 		modal.result.then(() => {}).catch(() => {});
 	}
 
