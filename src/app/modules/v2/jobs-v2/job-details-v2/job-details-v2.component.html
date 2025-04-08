@@ -351,15 +351,9 @@
 						<div class="ml-3 word-break w-100">
 							<div class="font-weight-bolder mb-1">{{ 'job_seeker.sector' | translate }}</div>
 							<div class="text-color">
-								<span
-									*ngIf="jobDetails?.extra_details?.sector?.translations?.[currentUserLanguage]?.job_post ||jobDetails?.extra_details?.sector?.job_post"
-									>{{ jobDetails?.extra_details?.sector?.translations?.[currentUserLanguage]?.job_post ||jobDetails?.extra_details?.sector?.job_post }}</span
-								>
+								<hyr-text *ngIf="jobSector" [text]="jobSector"></hyr-text>
 								<hyr-skeleton-loader *ngIf="isLoadingData"></hyr-skeleton-loader>
-								<span
-									*ngIf="!(jobDetails?.extra_details?.sector?.translations?.[currentUserLanguage]?.job_post ||jobDetails?.extra_details?.sector?.job_post) && !isLoadingData"
-									>{{ 'others.not_found' | translate }}
-								</span>
+								<span *ngIf="!jobSector && !isLoadingData">{{ 'others.not_found' | translate }}</span>
 							</div>
 						</div>
 					</div>
@@ -632,8 +626,9 @@
 								<span
 									class="text-capitalize"
 									*ngIf="item.label !== 'joining_date' && item.label !== 'driving_license'"
-									>{{ item.value }}</span
 								>
+									<hyr-text [text]="item.value"></hyr-text>
+								</span>
 								<div *ngIf="item.label === 'joining_date'" class="text-color">
 									<span *ngIf="item.value; else elseBlock">
 										<hyr-date [date]="item.value" formatType="date"></hyr-date>

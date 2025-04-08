@@ -12,7 +12,7 @@ import { JobSeeker, sharedApplicant, sharedApplication } from '@shared/models/ap
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { getAlpha } from '@shared/utilities/url';
+
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 
 @Component({
@@ -44,7 +44,7 @@ export class SharedProfileHeaderV2Component implements OnInit {
 			max: 255,
 		},
 	};
-	getAlpha = getAlpha();
+
 	isApproveReasonRequired = false;
 	sharedProfileAction = '';
 

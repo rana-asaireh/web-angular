@@ -1,0 +1,36 @@
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { FiltersSchema } from '@shared/models/filters-schema.model';
+
+export const pendingSchedulingInterviewsSchema: FiltersSchema[] = [
+	{
+		key: '',
+		label: '',
+		filter_inputs: [
+			{
+				config: {
+					checkboxListClasses: 'flex-column filter-style-wrapper',
+					cachedOptions: [],
+					hideTopLabel: true,
+				},
+				key: 'job_by_title',
+				label: 'job_title',
+				options: [],
+				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				answer: [],
+			},
+			{
+				config: {
+					checkboxListClasses: 'flex-column filter-style-wrapper',
+					cachedOptions: [],
+					hideTopLabel: true,
+				},
+				key: 'stages',
+				label: 'stage_name',
+				options: [],
+				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				answer: [],
+			},
+		] as DynamicInput[],
+	},
+];

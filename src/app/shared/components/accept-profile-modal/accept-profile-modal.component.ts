@@ -23,6 +23,7 @@ export class AcceptProfileModalComponent implements OnInit {
 	@Input() onAcceptReject!: (result: AcceptProfileModalPayload) => void;
 	@Input() isLoading = false;
 	formGroup = new FormGroup({ suggestedDates: this.fb.array([]) });
+	@Input() shouldAddDefaultDate = true;
 	isApproveReasonRequired!: boolean;
 	timezones: Timezone[] = [];
 	websiteSettings!: WebsiteSettings;
@@ -58,7 +59,6 @@ export class AcceptProfileModalComponent implements OnInit {
 		},
 	};
 	language = '';
-
 	constructor(
 		public modal: NgbActiveModal,
 		private fb: FormBuilder,
@@ -110,7 +110,7 @@ export class AcceptProfileModalComponent implements OnInit {
 				exists: true,
 			},
 		};
-		if (!this.suggestedDates?.length) {
+		if (this.shouldAddDefaultDate) {
 			this.addNewDate();
 		}
 	}

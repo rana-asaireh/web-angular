@@ -23,7 +23,7 @@ import { LocalStorageService } from '@shared/services/local-storage/local-storag
 import { Router } from '@angular/router';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { InactivityService } from '@shared/services/inactivity.service';
-import { getAlpha } from '@shared/utilities/url';
+
 import { SocketService } from '@shared/services/socket/socket.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
@@ -62,7 +62,9 @@ export class AuthService {
 		private websiteSettingsService: WebsiteSettingsService,
 		private inactivityService: InactivityService,
 		private toastService: ToastService,
-	) {}
+	) {
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+	}
 
 	/**
 	 * Submit login request to get user data
@@ -215,7 +217,13 @@ export class AuthService {
 		return this.http.get(apiPaths.jobSeeker.getRegistrationFormMainData.replace('{id}', formId));
 	}
 
-	microsoftAuth(clientId: string, authority: string): Observable<{ accessToken: string }> {
+	microsoftAuth({
+		authority,
+		clientId,
+	}: {
+		authority: string;
+		clientId: string;
+	}): Observable<{ accessToken: string }> {
 		try {
 			this.msalAuthChannel = new BroadcastChannel('msal');
 		} catch (error) {
@@ -244,7 +252,7 @@ export class AuthService {
 		});
 	}
 
-	zoomAuth(clientId: string): Observable<string> {
+	zoomAuth({ clientId }: { clientId: string }): Observable<string> {
 		try {
 			this.zoomChannel = new BroadcastChannel('zoom');
 		} catch (error) {
@@ -268,6 +276,8 @@ export class AuthService {
 					}
 					this.zoomChannel?.close();
 				};
+			} else {
+				subscribe.error('interview.there_is_a_problem_with_zoom_code');
 			}
 		});
 	}
@@ -389,41 +399,75 @@ export class AuthService {
 		return this.http.get<User>(`${apiPaths.auth.facebookStatus}?access_token=${accessToken}`);
 	}
 
+	getSsoAccessToken(): string {
+		return this.oAuthService?.getAccessToken();
+	}
+
 	/**
 	 * Retrieves the token and sends it to backend to process SSO login token
 	 *
 	 * @returns Logged in user
 	 */
-	ssoLogin(): Observable<UserData> {
+	ssoLogin({ ssoProvider }: { ssoProvider: ActiveService }): Observable<UserData | null> {
 		return new Observable(subscriber => {
 			this.oAuthService
 				.tryLogin()
 				.then(() => {
-					const accessToken = this.oAuthService.getAccessToken();
+					const accessToken = this.getSsoAccessToken();
 					if (!accessToken) {
-						subscriber.next();
+						subscriber.next(null);
 						return;
 					}
-					this.http
-						.post<UserData>(apiPaths.auth.ssoLogin, { access_token: accessToken }, this.httpOptions)
-						.pipe(
-							map((userData: UserData) => {
-								userData = this.prepareUserData(userData);
-								this.currentUser.setUserData(userData, true);
-								this.currentUser.pushLoginEventToDataLayer();
 
-								return userData;
-							}),
-						)
-						.subscribe(
-							(userData: UserData) => subscriber.next(userData),
+					if (ssoProvider.required_fields?.allowed_user_types?.length === 1) {
+						this.submitSsoLoginRequest({ accessToken }).subscribe(
+							userData => subscriber.next(userData),
 							error => subscriber.error(error),
 						);
+					} else {
+						this.ssoUserExists({ accessToken }).subscribe((userExists: Boolean) => {
+							if (userExists) {
+								this.submitSsoLoginRequest({ accessToken }).subscribe(
+									userData => subscriber.next(userData),
+									error => subscriber.error(error),
+								);
+							} else {
+								this.router.navigate(['/auth/sso/signup']);
+							}
+						});
+					}
 				})
 				.catch(err => {
 					subscriber.error(err);
 				});
 		});
+	}
+
+	submitSsoLoginRequest({ accessToken, userType }: { accessToken: string; userType?: string }): Observable<UserData> {
+		return this.http
+			.post<UserData>(
+				apiPaths.auth.ssoLogin,
+				{ access_token: accessToken, user_type: userType },
+				this.httpOptions,
+			)
+			.pipe(
+				map((prepareUserData: UserData) => {
+					prepareUserData = this.prepareUserData(prepareUserData);
+					this.currentUser.setUserData(prepareUserData, true);
+					this.currentUser.pushLoginEventToDataLayer();
+
+					return prepareUserData;
+				}),
+			);
+	}
+
+	/**
+	 * Checks if the current user exists in the database
+	 *
+	 * @returns Boolean
+	 */
+	ssoUserExists({ accessToken }: { accessToken: string }): Observable<Boolean> {
+		return this.http.post<Boolean>(apiPaths.auth.ssoCheck, { access_token: accessToken });
 	}
 
 	/**
@@ -440,8 +484,7 @@ export class AuthService {
 				issuer: ssoProvider.required_fields.issuer,
 				redirectUri:
 					window.location.origin +
-					getAlpha() +
-					`/auth/${
+					+`/auth/${
 						this.websiteSettingsService.getWebsiteSettings()?.separate_users_login_enabled ? 'admin/' : ''
 					}sso`,
 				clientId: ssoProvider.required_fields.client_id,
@@ -640,9 +683,7 @@ export class AuthService {
 	}
 
 	uaePassLogout(websiteSettings: WebsiteSettings): void {
-		window.location.href = `${websiteSettings.uae_pass_settings?.required_fields?.url}/idshub/logout?redirect_uri=${
-			window.location.origin + getAlpha()
-		}/auth`;
+		window.location.href = `${websiteSettings.uae_pass_settings?.required_fields?.url}/idshub/logout?redirect_uri=${window.location.origin}/auth`;
 	}
 
 	onLoginPassed(returnUrl?: string): void {

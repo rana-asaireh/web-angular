@@ -5,12 +5,75 @@ import { ActiveService, ServiceProvider, SmsSettings } from '@shared/models/serv
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { SERVICE_PROVIDER_GROUPS } from '@shared/constants/general';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { INPUT_BUILDER_TYPES, TEXT_BOX_INPUT_TYPE } from '@shared/constants/inputs';
+import { USER_TYPES } from '@shared/constants/users';
+import { TranslateService } from '@ngx-translate/core';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class ServiceProviderService {
-	constructor(private http: HttpClient) {}
+	inputsMap: {
+		[key: string]: ({ key, loginProvider }: { key: string; loginProvider: ServiceProvider }) => DynamicInput;
+	} = {
+		private_key: ({ key, loginProvider }) => {
+			return {
+				key,
+				label: `technical_settings.login_providers.${key}`,
+				type: INPUT_BUILDER_TYPES.FREE_TEXT,
+				answer: [loginProvider.required_fields[key]],
+			};
+		},
+		allowed_user_types: ({ key, loginProvider }) => {
+			return {
+				key,
+				label: `technical_settings.login_providers.${key}`,
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+				config: {
+					multiple: true,
+					isSearchable: false,
+				},
+				options: [USER_TYPES.ADMIN, USER_TYPES.JOB_SEEKER].map(userType => {
+					return {
+						_id: userType,
+						option: this.translateService.instant(`signup.${userType}`),
+					};
+				}),
+				validations: {
+					exists: true,
+				},
+				answer: loginProvider.required_fields[key],
+			};
+		},
+		enabled: ({ key, loginProvider }) => {
+			return {
+				key,
+				label: '',
+				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				config: {
+					hideTopLabel: true,
+					isSwitch: true,
+				},
+				value: !!loginProvider[key],
+			};
+		},
+		default: ({ key, loginProvider }) => {
+			return {
+				key,
+				label: `technical_settings.login_providers.${key}`,
+				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+				value: loginProvider.required_fields[key],
+				validations: {
+					exists: true,
+					isPassword: key === TEXT_BOX_INPUT_TYPE.PASSWORD,
+				},
+				answer: [loginProvider.required_fields[key]],
+			};
+		},
+	};
+
+	constructor(private http: HttpClient, private translateService: TranslateService) {}
 
 	getSmsServiceProviders(): Observable<ServiceProvider[]> {
 		return this.http
@@ -46,5 +109,20 @@ export class ServiceProviderService {
 
 	getPublicLoginProviders(): Observable<any> {
 		return this.http.get(apiPaths.technical_settings.loginProviders);
+	}
+
+	generateLoginProviderInputs({
+		loginProvider,
+	}: {
+		loginProvider: ServiceProvider;
+	}): { [param: string]: DynamicInput } {
+		const inputs: { [param: string]: DynamicInput } = {};
+		inputs.enabled = this.inputsMap.enabled({ key: 'enabled', loginProvider });
+		Object.keys(loginProvider.required_fields).forEach(key => {
+			const input = (this.inputsMap[key] || this.inputsMap.default)({ key, loginProvider });
+			inputs[key] = input;
+		});
+
+		return inputs;
 	}
 }

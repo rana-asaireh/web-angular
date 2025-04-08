@@ -149,7 +149,20 @@
 			<hyr-internal-database-section [candidateData]="profile"></hyr-internal-database-section>
 		</ng-template>
 	</hyr-primary-card-wrapper>
+	<hyr-primary-card-wrapper
+		*ngIf="profile?.from_internal_data_hub && internalDataHubFormFetcherService?.internalDataHubFieldsView?.length"
+		[showHeader]="false"
+		class="mt-3"
+	>
+		<ng-template #itemTemplate>
+			<hyr-internal-data-hub-view-section
+				[internalDataHubFieldsValue]="profile?.internal_data_hub_fields"
+				[isProfile]="true"
+			></hyr-internal-data-hub-view-section>
+		</ng-template>
+	</hyr-primary-card-wrapper>
 </div>
+
 <ng-template #empty>
 	<span class="text-color">{{ 'others.not_found' | translate }}</span>
 </ng-template>

@@ -64,6 +64,8 @@
     "uae_pass_login_hint": "(Login with your {{companyName}} credentials)",
     "link_with_uae_pass": "Link above account with UAE PASS",
     "continue_with_saml sso": "Continue with SSO",
-    "register": "Sign Up"
+    "register": "Sign Up",
+    "sso_signup_type_msg": "You don't have an account yet. Please select the type of account you would like to create",
+    "sso_not_logged_in": "Please login using SSO first"
 }
 }
