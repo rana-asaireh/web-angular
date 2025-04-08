@@ -1983,7 +1983,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 	resetInchargeLevelsToLevelOne(): void {
 		while (this.inchargeLevels.length > 1) {
 			this.removeLastInchargeOfficerInput();
-			this.inchargeLevels.removeAt(this.levels.length - 1);
+			this.inchargeLevels.removeAt(1);
 		}
 		this.inchargeLevelsCounter.value = 1;
 	}
