@@ -22,7 +22,7 @@ export class EditorService {
 	}
 
 	getConfig({ editorConfig }: { editorConfig?: EditorConfig }): EditorComponentTiny['init'] {
-		const isExternal = editorConfig?.isExternal;
+		const isExternal = editorConfig?.isEmailTemplateContent;
 		return {
 			base_url: '/tinymce',
 			suffix: '.min',
