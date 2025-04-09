@@ -35,7 +35,7 @@ export class EditorService {
 			menubar: false,
 			branding: false,
 			relative_urls: false,
-			convert_urls: shouldConvertUrl,
+			convert_urls: !!shouldConvertUrl,
 			document_base_url: window.location.origin,
 			valid_children: '+body[style],+div[style]',
 			...(this.language === LANGUAGE.AR && { language: 'ar' }),
