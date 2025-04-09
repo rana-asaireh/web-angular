@@ -35,7 +35,7 @@ export class EditorService {
 			menubar: false,
 			branding: false,
 			relative_urls: false,
-			remove_script_host: false,
+			remove_script_host: shouldConvertUrl ?? true,
 			convert_urls: !!shouldConvertUrl,
 			document_base_url: window.location.origin,
 			valid_children: '+body[style],+div[style]',
