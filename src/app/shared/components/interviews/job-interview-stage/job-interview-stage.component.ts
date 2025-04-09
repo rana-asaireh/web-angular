@@ -46,6 +46,7 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { ActivatedRoute } from '@angular/router';
 import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { INTERVIEWS_ACTION } from '@shared/constants/jobs';
 
 @Component({
 	selector: 'hyr-job-interview-stage',
@@ -139,7 +140,7 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 	}
 
 	get canShowRescheduleButton(): boolean {
-		if (!this.interview) {
+		if (!this.interview || this.isCandidateSuggestedInterviewDatesEnabled) {
 			return false;
 		}
 
@@ -357,46 +358,77 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 			this.interviewModalClosed.emit();
 			return;
 		}
-		this.getExtraFields(this.interview._id).subscribe((fields: DynamicInput[]) => {
-			const modalReference = this.modalService.open(ModalComponent);
-			modalReference.componentInstance.type = MODAL_TYPES.FORM;
-			modalReference.componentInstance.inputs = fields;
-			modalReference.componentInstance.submitLabel = 'others.accept';
-			modalReference.componentInstance.confirmationType = 'submit';
-			modalReference.componentInstance.header = this.translate.instant(
-				'job_seeker.' + (fields?.length ? 'fill_and_' : '') + 'accept_interview_confirmation_title',
-			);
-			modalReference.componentInstance.body = this.translate.instant(
-				'job_seeker.' + (fields?.length ? 'fill_and_' : '') + 'accept_interview_confirmation_body',
-			);
-			modalReference.result
-				.then(formValue => {
-					formValue = this.extraFieldsService.formatPayloadToApi(formValue, fields);
-					// accept interview
-					this.acceptOrRejectInterview(
-						'accept',
-						this.interview.type === INTERVIEW_TIME_TYPE.FIXED
-							? this.interview.slots[0]._id
-							: this.slotForm.value.slotsRadio,
-						'',
-						formValue,
-					);
-				})
-				.catch(() => {
-					this.interviewModalClosed.emit();
-				});
-		});
+		const title = 'job_seeker.accept_interview';
+		const submitLabel = 'others.accept';
+
+		this.openInterviewModal({
+			action: INTERVIEWS_ACTION.ACCEPT,
+			title,
+			submitLabel,
+		})
+			.then((modalData: any) => {
+				const selectedSlot =
+					this.interview.type === INTERVIEW_TIME_TYPE.FIXED
+						? this.interview.slots[0]._id
+						: this.slotForm.value.slotsRadio;
+
+				const body = {
+					action: INTERVIEWS_ACTION.ACCEPT,
+					selected_slot: selectedSlot,
+					reason: modalData.reason,
+					extra_fields: modalData || null,
+				};
+
+				this.jobsService.acceptOrRejectInterview(this.interview._id, body).subscribe(
+					() => {
+						this.toastService.show(this.translate.instant('job_seeker.interview_accepted_successfully'), {
+							classname: 'bg-success text-light',
+						});
+						this.actionClicked.emit();
+
+						this.rescheduleInterviewIfNeeded(modalData);
+					},
+					() => {
+						this.interviewModalClosed.emit();
+					},
+				);
+			})
+			.catch(() => {
+				this.interviewModalClosed.emit();
+			});
 	}
 
 	rejectInterview(): void {
-		const modal = this.modalService.open(ReasonForRejectionComponent, {
-			ariaLabelledBy: 'modal-basic-title',
-			centered: true,
-		});
-		modal.componentInstance.form = this.reasonForm;
-		modal.result
-			.then(() => {
-				this.acceptOrRejectInterview('reject', '', this.reasonForm.value.reason);
+		const title = 'job_seeker.reject_interview';
+		const submitLabel = 'others.reject';
+
+		this.openInterviewModal({
+			action: INTERVIEWS_ACTION.REJECT,
+			title,
+			submitLabel,
+		})
+			.then(modalData => {
+				const reason = modalData?.reason ?? this.reasonForm.value.reason;
+
+				const body = {
+					action: INTERVIEWS_ACTION.REJECT,
+					reason,
+					extra_fields: modalData || null,
+				};
+
+				this.jobsService.acceptOrRejectInterview(this.interview._id, body).subscribe(
+					() => {
+						this.toastService.show(this.translate.instant('job_seeker.interview_rejected_successfully'), {
+							classname: 'bg-success text-light',
+						});
+						this.actionClicked.emit();
+
+						this.rescheduleInterviewIfNeeded(modalData);
+					},
+					() => {
+						this.interviewModalClosed.emit();
+					},
+				);
 			})
 			.catch(() => {
 				this.interviewModalClosed.emit();
@@ -503,6 +535,70 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 				this.interview.additional_information,
 				'talent_acquisition.additional_information',
 			);
+		}
+	}
+
+	openInterviewModal({
+		action,
+		title,
+		submitLabel,
+	}: {
+		action: string;
+		title: string;
+		submitLabel: string;
+	}): Promise<
+		| { reason: string }
+		| { reason: string; dates?: Date[]; timezone?: string; extra_fields?: { [key: string]: string | number } }
+	> {
+		const modal =
+			this.isCandidateSuggestedInterviewDatesEnabled || action === INTERVIEWS_ACTION.ACCEPT
+				? this.interviewService.openAcceptProfileModal(submitLabel, title)
+				: this.modalService.open(ReasonForRejectionComponent, {
+						ariaLabelledBy: 'modal-basic-title',
+						centered: true,
+				  });
+
+		if (!this.isCandidateSuggestedInterviewDatesEnabled && action === INTERVIEWS_ACTION.REJECT) {
+			modal.componentInstance.form = this.reasonForm;
+			modal.componentInstance.title = title;
+			modal.componentInstance.submitLabel = submitLabel;
+		}
+
+		return modal.result;
+	}
+
+	private rescheduleInterviewIfNeeded({
+		dates,
+		reason,
+		timezone,
+	}: {
+		dates?: Date[];
+		reason?: string;
+		timezone?: string;
+	}): void {
+		if (this.isCandidateSuggestedInterviewDatesEnabled && dates?.length && timezone) {
+			const reschedulePayload = {
+				dates,
+				reason,
+				timezone,
+			};
+
+			this.isLoading = true;
+			this.interviewService
+				.rescheduleInterview(this.interview._id, (reschedulePayload as unknown) as RescheduleInterviewBody)
+				.subscribe(
+					() => {
+						this.toastService.show(this.translate.instant('job_seeker.reschedule_interview_successfully'), {
+							classname: 'bg-success text-light',
+						});
+						this.loadInterview(this.jobItem._id);
+					},
+					() => {
+						this.isLoading = false;
+					},
+				);
+		} else {
+			this.loadInterview(this.jobItem._id);
 		}
 	}
 }

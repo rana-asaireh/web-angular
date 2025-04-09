@@ -21,6 +21,8 @@ import { TranslateService } from '@ngx-translate/core';
 export class AcceptProfileModalComponent implements OnInit {
 	formGroup = new FormGroup({ suggestedDates: this.fb.array([]) });
 	@Input() shouldAddDefaultDate = true;
+	@Input() title?: string;
+	@Input() submitLabel?: string;
 	isApproveReasonRequired!: boolean;
 	timezones: Timezone[] = [];
 	websiteSettings!: WebsiteSettings;
@@ -74,6 +76,12 @@ export class AcceptProfileModalComponent implements OnInit {
 				? 'talent_acquisition.accept_profile'
 				: 'talent_acquisition.reschedule_interview',
 		};
+		if (this.title) {
+			this.modalSchema.title = this.title;
+		}
+		if (this.submitLabel) {
+			this.modalSchema.submitLabel = this.submitLabel;
+		}
 		this.language = this.currentUserService.getCurrentLanguage().toUpperCase();
 	}
 
@@ -130,11 +138,15 @@ export class AcceptProfileModalComponent implements OnInit {
 	confirmClicked(): void {
 		this.formGroup.markAllAsTouched();
 		if (this.formGroup.valid) {
+			let modalResult: { reason?: string; dates?: Date[] } = {};
 			if (this.suggestedDates?.controls?.length) {
-				this.modal.close(this.formatResponse());
+				const response = this.formatResponse();
+				modalResult = response !== undefined ? response : {};
 			} else {
-				this.modal.close({ comment: this.formGroup.value.comment });
+				modalResult = { reason: this.formGroup.value.comment || this.formGroup.value.reason };
 			}
+
+			this.modal.close(modalResult);
 		}
 	}
 	formatResponse(): void {
