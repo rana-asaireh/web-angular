@@ -22,6 +22,7 @@ import { LogoTheme } from '@shared/models/web-site-settings.model';
 import { replaceAllTemplateVariablesOccurrences } from '@shared/utilities/string';
 import { cloneTemplateDataObject } from '@shared/utilities/helpers';
 import { Subscription } from 'rxjs';
+import { EditorConfig } from '@shared/models/editor.model';
 @Component({
 	selector: 'hyr-alerts-center-editor-form',
 	templateUrl: './editor-form.component.html',
@@ -92,6 +93,10 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 	ALERT_TYPE = ALERT_TYPE;
 	templateDataClone: AlertTemplate | null = null;
 	subscriptions: Subscription[] = [];
+	editorConfig: EditorConfig = {
+		shouldConvertUrl: true,
+		excludedPlugins: ['fullpage'],
+	};
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
