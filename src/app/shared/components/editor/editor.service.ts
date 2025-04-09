@@ -16,26 +16,26 @@ export class EditorService {
 		'code   image  link  undo redo   bold italic underline strikethrough   pagebreak  fullscreen  alignleft aligncenter alignright alignjustify  bullist numlist outdent indent  removeformat  ltr rtl | sizeselect | fontselect  fontsizeselect| table ';
 	language = LANGUAGE.EN;
 	lastScrollPosition = 0;
+	plugins =
+		'lists link image table code help wordcount code image pagebreak fullscreen directionality table fullpage';
 
 	constructor(private httpClient: HttpClient, private currentUserService: CurrentUserService) {
 		this.language = this.currentUserService.getCurrentLanguage();
 	}
 
 	getConfig({ editorConfig }: { editorConfig?: EditorConfig }): EditorComponentTiny['init'] {
-		const isExternal = editorConfig?.isEmailTemplateContent;
+		const { shouldConvertUrl } = editorConfig || {};
 		return {
 			base_url: '/tinymce',
 			suffix: '.min',
 			height: 400,
 			license_key: 'gpl',
-			plugins: `lists link image table code help wordcount code image pagebreak fullscreen directionality table ${
-				isExternal ? '' : 'fullpage'
-			}`,
+			plugins: this.getPlugins({ excludedPlugins: editorConfig?.excludedPlugins }),
 			toolbar: this.getToolbar({ excludedButtons: editorConfig?.excludedButtons }),
 			menubar: false,
 			branding: false,
-			relative_urls: isExternal,
-			convert_urls: true,
+			relative_urls: false,
+			convert_urls: shouldConvertUrl,
 			document_base_url: window.location.origin,
 			valid_children: '+body[style],+div[style]',
 			...(this.language === LANGUAGE.AR && { language: 'ar' }),
@@ -46,7 +46,7 @@ export class EditorService {
 		};
 	}
 
-	private getImagesUploadHandler({
+	getImagesUploadHandler({
 		blobInfo,
 		success,
 		failure,
@@ -67,7 +67,7 @@ export class EditorService {
 		});
 	}
 
-	private getImageFileRequest({
+	getImageFileRequest({
 		request,
 		resolve,
 		reject,
@@ -89,19 +89,28 @@ export class EditorService {
 		);
 	}
 
-	private getToolbar({ excludedButtons }: { excludedButtons?: string[] }) {
+	getToolbar({ excludedButtons }: { excludedButtons?: string[] }) {
 		return !excludedButtons?.length
 			? this.toolbar
-			: this.removeButtonsFromToolbar({
-					excludedButtons,
+			: this.removeListFromItem({
+					list: this.toolbar,
+					excludedItemsFromList: excludedButtons,
 			  });
 	}
 
-	removeButtonsFromToolbar({ excludedButtons }: { excludedButtons: string[] }): string {
-		const toolbarButtons = this.toolbar.split(' ');
-		const updatedToolbar = toolbarButtons.filter(button => !excludedButtons.includes(button));
+	getPlugins({ excludedPlugins }: { excludedPlugins?: string[] }) {
+		return !excludedPlugins?.length
+			? this.plugins
+			: this.removeListFromItem({
+					list: this.plugins,
+					excludedItemsFromList: excludedPlugins,
+			  });
+	}
 
-		return updatedToolbar.join(' ');
+	removeListFromItem({ list, excludedItemsFromList }: { list: string; excludedItemsFromList: string[] }): string {
+		const listItem = list.split(' ');
+		const updatedItem = listItem.filter(item => !excludedItemsFromList.includes(item));
+		return updatedItem.join(' ');
 	}
 
 	onReady({ editor }: { editor: EditorComponentTiny['editor'] }): void {

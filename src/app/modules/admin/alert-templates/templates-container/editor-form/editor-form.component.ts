@@ -94,7 +94,8 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 	templateDataClone: AlertTemplate | null = null;
 	subscriptions: Subscription[] = [];
 	editorConfig: EditorConfig = {
-		isEmailTemplateContent: true,
+		shouldConvertUrl: true,
+		excludedPlugins: ['fullpage'],
 	};
 
 	constructor(

@@ -1,5 +1,6 @@
 export interface EditorConfig {
 	excludedButtons?: string[];
 	readOnly?: boolean;
-	isEmailTemplateContent?: boolean;
+	excludedPlugins?: string[];
+	shouldConvertUrl?: boolean;
 }
