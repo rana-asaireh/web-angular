@@ -33,6 +33,8 @@
         "comparison_order": "Allowed Grade Difference"
         },
     "sorting_criteria": {
+        "skills": "Skills",
+        "sector": "Sector",
         "sorting_criteria": "Sorting Criteria",
         "similar_job_titles": "Similar Job Title",
         "similar_majors": "Similar Major",
