@@ -3,4 +3,5 @@ export interface EditorConfig {
 	readOnly?: boolean;
 	excludedPlugins?: string[];
 	shouldConvertUrl?: boolean;
+	removeScriptHost?: boolean;
 }
