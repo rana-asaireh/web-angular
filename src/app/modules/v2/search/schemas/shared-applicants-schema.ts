@@ -400,7 +400,7 @@ export const sharedApplicantsSchema: FiltersSchema[] = [
 						label: 'fields_list.inactive',
 						schemaConfig: {
 							dependsOnWebsiteSettingKeys: ['show_unconfirmed_candidates'],
-							fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
+							fieldVisibilityDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 						},
 					},
 				],

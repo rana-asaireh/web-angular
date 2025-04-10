@@ -67,6 +67,7 @@ export const apiPaths = {
 			update: environment.apiPath + '/admins',
 			delete: environment.apiPath + '/admins',
 			find: environment.apiPath + '/admins',
+			isInternalCandidate: environment.apiPath + '/admins/{email}/is-internal-candidate',
 			exportAdmins: `${environment.apiPath}/admins/export`,
 			updateProfilePicture: environment.apiPath + '/users/profile-picture',
 			myProfile: `${environment.apiPath}/users/profile`,
@@ -579,6 +580,7 @@ export const apiPaths = {
 			getChecklistItems: `${environment.apiPath}/job-applications/{application_id}/checklist/{stage_id}`,
 			rejectedItemEmail: `${environment.apiPath}/job-applications/rejected-item-email`,
 			checklistItemApproval: `${environment.apiPath}/job-applications/{id}/accept-reject`,
+			shareChecklistItem: `${environment.apiPath}/job-applications/{id}/share-checklist-item`,
 			suggestedCandidates: `${environment.apiPath}/job-post/{id}/suggested-candidates`,
 			updateOfferApprovers: environment.apiPath + '/job-applications/{id}/update-approvers',
 			rankUsed: `${environment.apiPath}/job-applications/{id}/rank/{rank}`,
@@ -600,6 +602,12 @@ export const apiPaths = {
 				saveSuggestedDates: `${environment.apiPath}/interviews/{application_id}/save-suggested-dates`,
 				list: `${environment.apiPath}/interviews/interviewers-suggested-dates`,
 			},
+			weightedForm: {
+				getWeightedFormItems: `${environment.apiPath}/job-applications/{application_id}/weighted-form-fields/{stage_id}`,
+				createWeightedFormItems: `${environment.apiPath}/job-applications/{application_id}/weighted-form-fields/{stage_id}`,
+				getWeightedFormCriteria: `${environment.apiPath}/application-stages/criteria`,
+			},
+			getReferenceCheckEasyApproval: `${environment.apiPath}/job-applications/{application_id}/reference`,
 		},
 		jobPosting: {
 			createWithBasicDetails: `${environment.apiPath}/job-post/basic-details`,

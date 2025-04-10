@@ -64,7 +64,7 @@ export const allJobsSchema: FiltersSchema[] = [
 				answer: [],
 				filterConfig: {
 					deletedOsptions: [],
-					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.FIELD_VALUE,
+					fieldVisibilityDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.FIELD_VALUE,
 				},
 			},
 			{

@@ -29,14 +29,13 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { JobExtraFieldsService } from 'src/app/modules/admin/job-extra-fields/service/job-extra-fields.service';
 import { yearMonthDay } from '@shared/utilities/dates';
 import {
-	INACTIVE_INVIEWS_ACCOUNT,
 	FIELD_CUSTOMIZATION_TYPES,
+	INACTIVE_INVIEWS_ACCOUNT,
 	JOB_SUGGESTION_ACTION,
 	REDIRECT_AFTER_TIME,
 	TOAST_DEFAULT_DELAY,
 } from '@shared/constants/general';
-import { MAX_INPUT_CHARACTERS_LIMIT } from '@shared/constants/inputs';
-import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { INPUT_BUILDER_TYPES, MAX_INPUT_CHARACTERS_LIMIT } from '@shared/constants/inputs';
 import { JOB_POST_ITEM_ACTIONS } from '@shared/constants/jobs';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { ReasonInputModalComponent } from '@shared/components/reason-input-modal/reason-input-modal.component';
@@ -50,7 +49,6 @@ import { InviewsJob, InviewsSubscription, SelectedInviewsData } from '@shared/mo
 import { InviewsService } from '@v2/inviews/services/inviews.service';
 import { HttpErrorResponse } from '@angular/common/http';
 import { MainNavMenuService } from '@shared/components/hyr-ui/components/main-nav-menu/main-nav-menu.service';
-import { removeAlpha } from '@shared/utilities/url';
 import { TechnicalSettingsService } from '../../../../../technical-settings/services/technical-settings.service';
 import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
 import { ExtraField, ExtraFieldsList } from '@shared/models/extra-field.model';
@@ -754,7 +752,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 						const queryParams = JSON.parse(this.localStorageService.getLocalStorageItem('queryParams'));
 						this.localStorageService.removeLocalStorageItem('path');
 						this.localStorageService.removeLocalStorageItem('queryParams');
-						this.router.navigate([removeAlpha(routeToRedirect)], {
+						this.router.navigate([routeToRedirect], {
 							queryParams: {
 								...queryParams,
 								scrollTop: true,
