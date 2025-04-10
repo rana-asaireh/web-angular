@@ -181,6 +181,7 @@ export interface WebsiteSettings {
 	enable_multi_period_joining_date_calendar: boolean;
 	google_meet_settings: ActiveService;
 	enable_salary_scale_on_shortlist_candidate: boolean;
+	enable_auto_bcc_recruiters_on_candidate_emails: boolean;
 }
 
 export type WebsiteSettingsTranslationsFields = {
