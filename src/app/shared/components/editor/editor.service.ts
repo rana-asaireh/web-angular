@@ -24,7 +24,7 @@ export class EditorService {
 	}
 
 	getConfig({ editorConfig }: { editorConfig?: EditorConfig }): EditorComponentTiny['init'] {
-		const { shouldConvertUrl } = editorConfig || {};
+		const { shouldConvertUrl, removeScriptHost } = editorConfig || {};
 		return {
 			base_url: '/tinymce',
 			suffix: '.min',
@@ -35,7 +35,7 @@ export class EditorService {
 			menubar: false,
 			branding: false,
 			relative_urls: false,
-			remove_script_host: shouldConvertUrl ?? true,
+			remove_script_host: removeScriptHost ?? true,
 			convert_urls: !!shouldConvertUrl,
 			document_base_url: window.location.origin,
 			valid_children: '+body[style],+div[style]',

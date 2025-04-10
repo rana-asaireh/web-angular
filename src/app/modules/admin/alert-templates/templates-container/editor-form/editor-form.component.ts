@@ -96,6 +96,7 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 	editorConfig: EditorConfig = {
 		shouldConvertUrl: true,
 		excludedPlugins: ['fullpage'],
+		removeScriptHost: false,
 	};
 
 	constructor(
