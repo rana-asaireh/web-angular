@@ -35,6 +35,9 @@ export class AcceptProfileModalComponent implements OnInit {
 			exists: true,
 			min: generateDateObject(new Date()),
 		},
+		config: {
+			removeControllerOnDestroy: true,
+		},
 	};
 	modalSchema: ModalWrapper = {
 		title: 'talent_acquisition.accept_profile',
@@ -52,6 +55,7 @@ export class AcceptProfileModalComponent implements OnInit {
 		config: {
 			meridian: true,
 			spinners: false,
+			removeControllerOnDestroy: true,
 		},
 		validations: {
 			exists: true,
@@ -113,6 +117,9 @@ export class AcceptProfileModalComponent implements OnInit {
 			}),
 			validations: {
 				exists: true,
+			},
+			config: {
+				removeControllerOnDestroy: true,
 			},
 		};
 		if (this.shouldAddDefaultDate) {
