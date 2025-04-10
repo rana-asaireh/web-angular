@@ -611,7 +611,6 @@ export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 		this.isLoading = true;
 		this.profileService
 			.updateEducationInformation({
-				actionId: this.actionToken,
 				candidate_id: this.approver._id,
 				education_information,
 			})

@@ -325,15 +325,13 @@ export class ProfileService {
 	}
 
 	updateEducationInformation({
-		actionId,
 		candidate_id,
 		education_information,
 	}: {
-		actionId: string;
 		candidate_id: string;
 		education_information: EducationInformation;
 	}): Observable<{}> {
-		return this.http.put(apiPaths.jobSeeker.educationInformationFromEasyApproval.replace('{actionId}', actionId), {
+		return this.http.put(apiPaths.jobSeeker.educationInformationFromEasyApproval, {
 			candidate_id,
 			education_information,
 		});
