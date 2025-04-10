@@ -38,10 +38,12 @@ export class SharedActionDataComponent implements OnInit {
 	};
 	@Input() currentStageName!: string;
 	@Input() showJustLastOrgUnit = true;
+	@Input() isLoading = false;
 	@Input() websiteSettings!: WebsiteSettings;
 	@Output() actionClicked: EventEmitter<any> = new EventEmitter();
 	@Output() invitationAction = new EventEmitter();
 	@Output() updateEducationInformationSubmitted = new EventEmitter();
+
 	pageTitle = '';
 	actionModalInit!: any;
 	showCandidateDetails = true;

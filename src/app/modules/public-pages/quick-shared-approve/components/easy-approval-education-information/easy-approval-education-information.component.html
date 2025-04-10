@@ -1,3 +1,5 @@
+<h5 class="font-weight-bolder mb-4">{{ 'job_seeker.education_information' | translate }}</h5>
+
 <hyr-registration-form-section-form
 	[registrationSection]="educationInformationEasyApprovalSchema"
 	[formSections]="[educationInformationEasyApprovalSchema]"
@@ -12,5 +14,5 @@
 ></hyr-registration-form-section-form>
 
 <div class="d-flex justify-content-end">
-	<hyr-button label="others.update" (clicked)="submit()"></hyr-button>
+	<hyr-button label="others.update" (clicked)="submit()" [loading]="isLoading"></hyr-button>
 </div>

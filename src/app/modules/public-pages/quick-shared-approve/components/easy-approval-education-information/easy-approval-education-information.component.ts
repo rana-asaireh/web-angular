@@ -33,41 +33,30 @@ export class EasyApprovalEducationInformationComponent implements OnInit {
 
 	submit(): void {
 		this.isLoading = true;
-		const formattedResponse = {};
+		let formattedResponse: any[] = [];
 		this.sectionFormArray.markAllAsTouched();
 		this.sectionFormArray.getRawValue()[0].fields.forEach((field: { [key in string]: any }) => {
-			if (field.type === 'composite') {
-				if (field?.[field?.key]?.length) {
-					field?.[field?.key]?.forEach((subChild: any, index: number) => {
-						Object.entries(subChild)?.forEach(([key, value]: [string, any]) => {
-							if (!formattedResponse[field.key]) {
-								formattedResponse[field.key] = [];
-							}
-							if (!formattedResponse[field.key][index]) {
-								formattedResponse[field.key][index] = {};
-							}
-							if (!isNotNullable(value?.[key])) {
-								return;
-							}
-							if (value.type === 'date') {
-								formattedResponse[field.key][index][key] = yearMonthDay(value?.[key]);
-							} else {
-								formattedResponse[field.key][index][key] = value?.[key];
-							}
-						});
+			if (field?.[field?.key]?.length) {
+				field?.[field?.key]?.forEach((subChild: any, index: number) => {
+					Object.entries(subChild)?.forEach(([key, value]: [string, any]) => {
+						if (!formattedResponse) {
+							formattedResponse = [];
+						}
+						if (!formattedResponse[index]) {
+							formattedResponse[index] = {};
+						}
+						if (!isNotNullable(value?.[key])) {
+							return;
+						}
+						if (value.type === 'date') {
+							formattedResponse[index][key] = yearMonthDay(value?.[key]);
+						} else {
+							formattedResponse[index][key] = value?.[key];
+						}
 					});
-				}
-			} else {
-				if (!isNotNullable(field?.[field.key])) {
-					return;
-				}
-				if (field.type === 'date') {
-					formattedResponse[field.key] = yearMonthDay(field?.[field.key]);
-				} else {
-					formattedResponse[field.key] = field?.[field.key];
-				}
+				});
 			}
 		});
-		this.updateEducationInformationSubmitted.emit({ formattedResponse });
+		this.updateEducationInformationSubmitted.emit({ education_information: formattedResponse });
 	}
 }

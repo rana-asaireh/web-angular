@@ -806,6 +806,7 @@ export const apiPaths = {
 		getTags: `${environment.apiPath}/tags/`,
 		submitCertificates: `${environment.apiPath}/job-seeker/certificates/`,
 		educationInformation: `${environment.apiPath}/job-seeker/education-information/`,
+		educationInformationFromEasyApproval: `${environment.apiPath}/job-seeker/update-education-information/{actionId}`,
 		workExperiences: `${environment.apiPath}/job-seeker/work-experiences/`,
 		professionalInformation: `${environment.apiPath}/job-seeker/professional-information/`,
 		personalInformation: `${environment.apiPath}/job-seeker/personal-information/`,

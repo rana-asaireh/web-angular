@@ -323,4 +323,11 @@ export class ProfileService {
 		});
 		return extendedFields;
 	}
+
+	updateEducationInformation({ actionId, candidateId, educaitionInformation }: any): Observable<{}> {
+		return this.http.put(apiPaths.jobSeeker.educationInformationFromEasyApproval.replace('actionId', actionId), {
+			candidate_id: candidateId,
+			education_information: educaitionInformation,
+		});
+	}
 }

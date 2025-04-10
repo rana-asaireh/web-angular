@@ -75,6 +75,7 @@
 <div *ngIf="actionType === pageActions.UPDATE_EDUCATION_INFORMATION">
 	<hyr-easy-approval-education-information
 		[fields]="approverAsJobSeeker"
+		[isLoading]="isLoading"
 		(updateEducationInformationSubmitted)="updateEducationInformationClicked($event)"
 	></hyr-easy-approval-education-information>
 </div>

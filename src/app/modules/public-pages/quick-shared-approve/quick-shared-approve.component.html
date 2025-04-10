@@ -22,8 +22,10 @@
 			[offerStage]="offerStage"
 			[showJustLastOrgUnit]="showJustLastOrgUnit"
 			[websiteSettings]="websiteSettings"
+			[isLoading]="isLoading"
 			(actionClicked)="setVariablesFromRouter()"
 			(invitationAction)="doActionOnInvitation($event)"
+			(updateEducationInformationSubmitted)="updateEducationInformation($event)"
 		></hyr-shared-action-data>
 	</div>
 	<div *ngIf="!showPublicAction && !invalidStage && !isLoading" class="bg-white p-4">
