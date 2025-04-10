@@ -167,6 +167,7 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges, OnDes
 				const isCityOrUniversity =
 					this.dropdownKey === DROPDOWN_VALUES.CITIES || this.dropdownKey === DROPDOWN_VALUES.UNIVERSITIES;
 				if (isCityOrUniversity && !this.selectedCountry) {
+					// check for item if it's not custom value
 					if (isObjectId(this.form?.value[this.fieldSchema.key] || '')) {
 						this.checkIfCurrentValueExist();
 					}
