@@ -72,3 +72,9 @@
 		(InvitationAction)="invitationAction.emit($event)"
 	></hyr-shared-approve-onsite-invitation-offer>
 </div>
+<div *ngIf="actionType === pageActions.UPDATE_EDUCATION_INFORMATION">
+	<hyr-easy-approval-education-information
+		[fields]="approverAsJobSeeker"
+		(updateEducationInformationSubmitted)="updateEducationInformationClicked($event)"
+	></hyr-easy-approval-education-information>
+</div>

@@ -22,6 +22,7 @@ import { SharedApproveProfileInfoComponent } from './quick-shared-approve/compon
 import { SharedApproveOnsiteInvitationOfferComponent } from './quick-shared-approve/components/shared-approve-onsite-invitation-offer/shared-approve-onsite-invitation-offer.component';
 import { SwitchToDelegatedUserRolesComponent } from '@v2/delegation/components/switch-to-delegated-user-roles/switch-to-delegated-user-roles.component';
 import { ReferenceCheckFeedbackFormComponent } from './reference-check-feedback-form/reference-check-feedback-form.component';
+import { EasyApprovalEducationInformationComponent } from './quick-shared-approve/components/easy-approval-education-information/easy-approval-education-information.component';
 
 @NgModule({
 	declarations: [
@@ -38,6 +39,7 @@ import { ReferenceCheckFeedbackFormComponent } from './reference-check-feedback-
 		SharedApproveOnsiteInvitationOfferComponent,
 		SwitchToDelegatedUserRolesComponent,
 		ReferenceCheckFeedbackFormComponent,
+		EasyApprovalEducationInformationComponent,
 	],
 	imports: [
 		CommonModule,

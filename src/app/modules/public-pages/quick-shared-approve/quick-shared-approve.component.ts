@@ -36,6 +36,7 @@ export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 		INTERVIEW_ACTION: 'interview-action',
 		CANDIDATE_OFFER_ACTION: 'candidate-offer-action',
 		ON_SITE_SIGNATURE: 'on-site-signature',
+		UPDATE_EDUCATION_INFORMATION: 'update-education-information',
 	};
 	application!: Applicant;
 	jobSeeker!: JobSeeker;

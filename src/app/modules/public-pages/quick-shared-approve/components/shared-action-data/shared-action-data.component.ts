@@ -34,12 +34,14 @@ export class SharedActionDataComponent implements OnInit {
 		INTERVIEW_ACTION: string;
 		CANDIDATE_OFFER_ACTION: string;
 		ON_SITE_SIGNATURE: string;
+		UPDATE_EDUCATION_INFORMATION: string;
 	};
 	@Input() currentStageName!: string;
 	@Input() showJustLastOrgUnit = true;
 	@Input() websiteSettings!: WebsiteSettings;
 	@Output() actionClicked: EventEmitter<any> = new EventEmitter();
 	@Output() invitationAction = new EventEmitter();
+	@Output() updateEducationInformationSubmitted = new EventEmitter();
 	pageTitle = '';
 	actionModalInit!: any;
 	showCandidateDetails = true;
@@ -61,6 +63,10 @@ export class SharedActionDataComponent implements OnInit {
 		if (this.offer) {
 			this.replaceOfferVariables();
 		}
+	}
+
+	get approverAsJobSeeker(): JobSeeker {
+		return this.approver as JobSeeker;
 	}
 
 	resetAcceptRejectValues() {
@@ -133,5 +139,9 @@ export class SharedActionDataComponent implements OnInit {
 				this.offer.routing_doc_content,
 			);
 		}
+	}
+
+	updateEducationInformationClicked(event: any): void {
+		this.updateEducationInformationSubmitted.emit(event);
 	}
 }
