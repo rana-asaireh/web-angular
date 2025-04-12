@@ -363,9 +363,9 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 					'reject',
 					null,
 					reason,
-					modalData.extra_fields,
-					modalData.dates && modalData.timezone
-						? { dates: modalData.dates, timezone: modalData.timezone }
+					modalData?.extra_fields,
+					modalData?.dates && modalData.timezone
+						? { dates: modalData?.dates, timezone: modalData?.timezone }
 						: undefined,
 				);
 			})
