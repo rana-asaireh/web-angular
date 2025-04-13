@@ -513,7 +513,7 @@
         "reject_offer": "Reject Offer",
         "offers_history": "Offers History",
         "stage_name_offers_history": "{{stageName}} History",
-        "stage_name_offers_history_list_v1": "{{stageName}} History List",
+        "stage_name_offers_history_list": "{{stageName}} History List",
         "inactive": "Inactive",
         "no_shared_Offers": "No Shared Offers",
         "waiting_candidate_action": "Waiting Candidate Action",

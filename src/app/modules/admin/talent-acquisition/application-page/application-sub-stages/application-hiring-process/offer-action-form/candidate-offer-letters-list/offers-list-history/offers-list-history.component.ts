@@ -34,7 +34,7 @@ export class OffersListHistoryComponent implements OnInit {
 		}
 
 		this.modalSchema = {
-			title: this.translateService.instant('talent_acquisition.stage_name_offers_history_list_v1', {
+			title: this.translateService.instant('talent_acquisition.stage_name_offers_history_list', {
 				stageName: this.stageName,
 			}),
 			isSubmitButtonShown: false,
