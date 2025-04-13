@@ -34,6 +34,8 @@
             "comparison_order": "الفارق المسموح للدرجة"
         },
         "sorting_criteria": {
+            "sector": "قطاع",
+            "skills": "مهارات",
             "sorting_criteria": "معيار الترتيب",
             "select_criteria": "اختر معيار",
             "similar_job_titles": "عناوين الوظائف المتشابهة",
