@@ -36,7 +36,6 @@ export class EditorService {
 			branding: false,
 			relative_urls: false,
 			remove_script_host: removeScriptHost ?? true,
-			convert_urls: !!shouldConvertUrl,
 			document_base_url: window.location.origin,
 			valid_children: '+body[style],+div[style]',
 			...(this.language === LANGUAGE.AR && { language: 'ar' }),
@@ -44,6 +43,17 @@ export class EditorService {
 			init_instance_callback: editor => this.onReady({ editor }),
 			images_upload_handler: (blobInfo, success, failure) =>
 				this.getImagesUploadHandler({ blobInfo, success, failure }),
+			urlconverter_callback: (url: string, node: any) => {
+				if (node === 'img' && shouldConvertUrl) {
+					if (!url.startsWith('http')) {
+						return `${window.location.origin}/${url.replace(/^\/+/, '')}`;
+					}
+					return url;
+				}
+
+				// Leave other tags unchanged
+				return url;
+			},
 		};
 	}
 
