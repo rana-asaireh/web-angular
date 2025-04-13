@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormArray } from '@angular/forms';
-import { educationInformationEasyApprovalSchema } from '@shared/constants/easy-approval';
+import { ProfileSchemaService } from '@modules/v2/profile-v2/schemas/profile-schema.service';
 import { JobSeeker } from '@shared/models/applicant';
 import { EducationInformation } from '@shared/models/profile.model';
 import { RegistrationFormStep } from '@shared/models/registration-form.model';
@@ -17,12 +17,12 @@ export class EducationInformationEasyApprovalSchemaComponent implements OnInit {
 	@Input() fields!: JobSeeker;
 	@Input() isLoading!: boolean;
 	@Output() updateEducationInformationSubmitted = new EventEmitter();
-	educationInformationEasyApprovalSchema = educationInformationEasyApprovalSchema;
+	educationInformationEasyApprovalSchema = this.profileSchemaService.getEducationInformationSchema();
 	RegistrationFormStep!: RegistrationFormStep;
 	sectionFormArray = new FormArray([]);
 	websiteSettings!: WebsiteSettings;
 
-	constructor() {}
+	constructor(private profileSchemaService: ProfileSchemaService) {}
 
 	ngOnInit(): void {
 		this.initializeRegistrationFormStep();
