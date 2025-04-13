@@ -562,6 +562,18 @@ export class DashboardV2Service {
 							header: 'dashboard.acceptance_reason',
 							key: 'acceptance_reason',
 						},
+						{
+							header: 'dashboard.total_salary',
+							key: 'total_salary',
+						},
+						{
+							header: 'dashboard.joining_date',
+							key: 'joining_date',
+						},
+						{
+							header: 'dashboard.job_post_units',
+							key: 'job_post_units',
+						},
 				  ]),
 		];
 		return modal;
@@ -606,6 +618,8 @@ export class DashboardV2Service {
 				approved_by_jobseeker,
 				offer_file,
 				approvers_first,
+				salary_to_be_offered,
+				job_units,
 			}) => {
 				const isRejectedByApprovers = !approved_by_approvers;
 				const rejectionOrAcceptanceDate = isRejectedOfferType
@@ -618,6 +632,7 @@ export class DashboardV2Service {
 				const approverReason = approvers?.reason;
 				const jobseekerReason = approved_by_jobseeker?.reason;
 				const approverFullName = approvers?.action_by?.full_name;
+				const joiningDate = approved_by_jobseeker?.joining_date;
 
 				return {
 					job_number,
@@ -665,6 +680,9 @@ export class DashboardV2Service {
 							);
 						},
 					},
+					total_salary: salary_to_be_offered,
+					job_post_units: job_units,
+					joining_date: this.localizedDatePipe.transform(joiningDate, DEFAULT_DATE_FORMAT),
 				};
 			},
 		);
