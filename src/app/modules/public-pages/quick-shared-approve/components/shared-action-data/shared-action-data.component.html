@@ -73,9 +73,9 @@
 	></hyr-shared-approve-onsite-invitation-offer>
 </div>
 <div *ngIf="actionType === pageActions.UPDATE_EDUCATION_INFORMATION">
-	<hyr-easy-approval-education-information
+	<hyr-education-information-easy-approval-schema
 		[fields]="approverAsJobSeeker"
 		[isLoading]="isLoading"
 		(updateEducationInformationSubmitted)="updateEducationInformationClicked($event)"
-	></hyr-easy-approval-education-information>
+	></hyr-education-information-easy-approval-schema>
 </div>

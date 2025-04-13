@@ -8,11 +8,11 @@ import { yearMonthDay } from '@shared/utilities/dates';
 import { isNotNullable } from '@shared/utilities/object';
 
 @Component({
-	selector: 'hyr-easy-approval-education-information',
-	templateUrl: './easy-approval-education-information.component.html',
-	styleUrls: ['./easy-approval-education-information.component.scss'],
+	selector: 'hyr-education-information-easy-approval-schema',
+	templateUrl: './education-information-easy-approval-schema.component.html',
+	styleUrls: ['./education-information-easy-approval-schema.component.scss'],
 })
-export class EasyApprovalEducationInformationComponent implements OnInit {
+export class EducationInformationEasyApprovalSchemaComponent implements OnInit {
 	@Input() fields!: JobSeeker;
 	@Input() isLoading!: boolean;
 	@Output() updateEducationInformationSubmitted = new EventEmitter<any>();
