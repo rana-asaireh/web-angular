@@ -14,6 +14,7 @@ export interface AuditLog {
 	operation: string;
 	ip: string;
 	created_at: Date;
+	summary?: string;
 }
 
 export interface AuditLogList {
