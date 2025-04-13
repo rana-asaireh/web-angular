@@ -93,11 +93,7 @@ export class WeightedActionFormComponent implements OnInit, OnChanges {
 		const formArrayControls = {
 			[this.value.key]: new FormControl(
 				{
-					value: !editable
-						? Number(value ?? 0)
-						: String(value) === '0.00' || value == null
-						? null
-						: Number(value),
+					value: !editable ? Number(value ?? 0) : String(value) === '0.00' || !value ? null : Number(value),
 					disabled: !editable,
 				},
 				[Validators.required, Validators.max(weight)],
