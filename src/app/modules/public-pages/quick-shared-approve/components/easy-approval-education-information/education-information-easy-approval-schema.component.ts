@@ -2,6 +2,7 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormArray } from '@angular/forms';
 import { educationInformationEasyApprovalSchema } from '@shared/constants/easy-approval';
 import { JobSeeker } from '@shared/models/applicant';
+import { EducationInformation } from '@shared/models/profile.model';
 import { RegistrationFormStep } from '@shared/models/registration-form.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { yearMonthDay } from '@shared/utilities/dates';
@@ -15,7 +16,7 @@ import { isNotNullable } from '@shared/utilities/object';
 export class EducationInformationEasyApprovalSchemaComponent implements OnInit {
 	@Input() fields!: JobSeeker;
 	@Input() isLoading!: boolean;
-	@Output() updateEducationInformationSubmitted = new EventEmitter<any>();
+	@Output() updateEducationInformationSubmitted = new EventEmitter();
 	educationInformationEasyApprovalSchema = educationInformationEasyApprovalSchema;
 	RegistrationFormStep!: RegistrationFormStep;
 	sectionFormArray = new FormArray([]);
@@ -33,8 +34,13 @@ export class EducationInformationEasyApprovalSchemaComponent implements OnInit {
 
 	submit(): void {
 		this.isLoading = true;
-		let formattedResponse: any[] = [];
 		this.sectionFormArray.markAllAsTouched();
+		const formattedResponse = this.formatPayloadResponse();
+		this.updateEducationInformationSubmitted.emit({ education_information: formattedResponse });
+	}
+
+	formatPayloadResponse(): EducationInformation[] {
+		let formattedResponse: any[] = [];
 		this.sectionFormArray.getRawValue()[0].fields.forEach((field: { [key in string]: any }) => {
 			if (field?.[field?.key]?.length) {
 				field?.[field?.key]?.forEach((subChild: any, index: number) => {
@@ -57,6 +63,6 @@ export class EducationInformationEasyApprovalSchemaComponent implements OnInit {
 				});
 			}
 		});
-		this.updateEducationInformationSubmitted.emit({ education_information: formattedResponse });
+		return formattedResponse;
 	}
 }
