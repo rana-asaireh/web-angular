@@ -986,6 +986,9 @@ export class ProfileSchemaService {
 							validations: {
 								exists: true,
 							},
+							config: {
+								addTag: true,
+							},
 						},
 						{
 							key: 'field_of_study',
@@ -995,6 +998,9 @@ export class ProfileSchemaService {
 							dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
 							validations: {
 								exists: true,
+							},
+							config: {
+								addTag: true,
 							},
 						},
 						{
