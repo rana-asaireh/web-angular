@@ -483,7 +483,6 @@
         "custom": "Custom",
         "in_number_of_days": "In {{days}} days",
         "status": "Status",
-        "stage_name_offers_history_v1": "{{stageName}} History",
         "evaluation_submitted_successfully": "Evaluation submitted successfully",
         "evaluation_draft_saved_successfully": "Evaluation draft saved successfully",
         "survey_submitted_successfully": "Survey submitted successfully",
