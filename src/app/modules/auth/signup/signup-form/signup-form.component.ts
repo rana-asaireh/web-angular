@@ -179,12 +179,21 @@ export class SignupFormComponent implements OnInit, OnDestroy {
 	}
 
 	signupFormSubmitted = () => {
-		this.recaptchaService.executeRecaptcha({ action: 'SIGNUP' }).then(({ token }) => {
-			const signupData = this.form.getRawValue();
-			signupData.token = token;
-			signupData.redirect_after_registration = this.authService.getRedirectUrlAfterRegistration();
-			this.submitSignup(signupData);
-		});
+		if (this.isLoading) {
+			return;
+		}
+		this.isLoading = true;
+		this.recaptchaService
+			.executeRecaptcha({ action: 'SIGNUP' })
+			.then(({ token }) => {
+				const signupData = this.form.getRawValue();
+				signupData.token = token;
+				signupData.redirect_after_registration = this.authService.getRedirectUrlAfterRegistration();
+				this.submitSignup(signupData);
+			})
+			.catch(() => {
+				this.isLoading = false;
+			});
 	};
 
 	submitSignup = (signupData: any) => {
