@@ -25,6 +25,10 @@ export class EducationInformationEasyApprovalSchemaComponent implements OnInit {
 	constructor() {}
 
 	ngOnInit(): void {
+		this.initializeRegistrationFormStep();
+	}
+
+	initializeRegistrationFormStep(): void {
 		this.RegistrationFormStep = {
 			order: 0,
 			steps_count: 0,
