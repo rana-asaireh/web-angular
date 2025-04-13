@@ -329,18 +329,22 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 			.then(modalData => {
 				const selectedSlot =
 					this.interview.type === INTERVIEW_TIME_TYPE.FIXED
-						? this.interview.slots[0]._id
-						: this.slotForm.value.slotsRadio;
+						? this.interview?.slots[0]._id
+						: this.slotForm?.value?.slotsRadio;
 
-				this.handleInterviewAction(
-					'accept',
+				this.handleInterviewAction({
+					action: 'accept',
 					selectedSlot,
-					modalData.reason,
-					modalData.extra_fields,
-					modalData.dates && modalData.timezone
-						? { dates: modalData.dates, timezone: modalData.timezone }
-						: undefined,
-				);
+					reason: modalData?.reason,
+					extraFieldValues: modalData?.extra_fields,
+					rescheduleData:
+						modalData?.dates && modalData?.timezone
+							? {
+									dates: modalData?.dates,
+									timezone: modalData?.timezone,
+							  }
+							: undefined,
+				});
 			})
 			.catch(() => {
 				this.interviewModalClosed.emit();
@@ -359,15 +363,22 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 			.then(modalData => {
 				const reason = modalData?.reason ?? this.reasonForm.value.reason;
 
-				this.handleInterviewAction(
-					'reject',
-					null,
+				this.handleInterviewAction({
+					action: 'reject',
+					selectedSlot: null,
 					reason,
-					modalData?.extra_fields,
-					modalData?.dates && modalData.timezone
-						? { dates: modalData?.dates, timezone: modalData?.timezone }
-						: undefined,
-				);
+					extraFieldValues: modalData?.extra_fields,
+					rescheduleData:
+						modalData?.dates && modalData?.timezone
+							? {
+									dates: modalData?.dates,
+									timezone: modalData?.timezone,
+							  }
+							: undefined,
+				});
+			})
+			.catch(() => {
+				this.interviewModalClosed.emit();
 			})
 			.catch(() => {
 				this.interviewModalClosed.emit();
@@ -508,33 +519,51 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 		return modal.result;
 	}
 
-	handleInterviewAction(
-		action: 'accept' | 'reject',
-		selectedSlot: string | null,
-		reason: string,
-		extraFieldValues?: { [key: string]: string | number },
-		rescheduleData?: { dates?: Date[]; timezone?: string },
-	): void {
-		const body = {
+	handleInterviewAction({
+		action,
+		selectedSlot,
+		reason,
+		extraFieldValues,
+		rescheduleData,
+	}: {
+		action: 'accept' | 'reject';
+		selectedSlot: string | null;
+		reason: string;
+		extraFieldValues?: { [key: string]: string | number };
+		rescheduleData?: { dates?: Date[]; timezone?: string };
+	}): void {
+		const commonPayload = {
 			action,
 			reason,
 			selected_slot: selectedSlot ?? undefined,
 			jobseeker: this.easyApproval ? this.approver?._id : undefined,
 			extra_fields: extraFieldValues,
-			dates: rescheduleData?.dates,
-			timezone: rescheduleData?.timezone,
-		} as RescheduleInterviewBody;
+		};
+
+		const isRescheduling = !!rescheduleData?.dates?.length && !!rescheduleData?.timezone;
+
+		const payload = isRescheduling
+			? { ...commonPayload, dates: rescheduleData?.dates, timezone: rescheduleData?.timezone }
+			: commonPayload;
 
 		this.isLoading = true;
-		this.interviewService.rescheduleInterview(this.interview._id, body).subscribe(
+
+		const rescheduleInterviewApiCall = isRescheduling
+			? this.interviewService.rescheduleInterview(this.interview?._id, {
+					...payload,
+					dates: rescheduleData?.dates ?? [],
+					timezone: rescheduleData?.timezone ?? '',
+			  })
+			: this.jobsService.acceptOrRejectInterview(this.interview?._id, payload);
+
+		rescheduleInterviewApiCall.subscribe(
 			() => {
 				const successKey =
 					action === INTERVIEWS_ACTION.ACCEPT
 						? 'job_seeker.interview_accepted_successfully'
 						: 'job_seeker.interview_rejected_successfully';
-
-				this.toastService.show(this.translate.instant(successKey), {
-					classname: 'bg-success text-light',
+				this.toastService.showToastMessage({
+					message: this.translate.instant(successKey),
 				});
 				this.actionClicked.emit();
 				this.loadInterview(this.jobItem._id);
