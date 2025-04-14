@@ -10,6 +10,12 @@ export const LANGUAGE = {
 	AR: 'ar',
 	EN: 'en',
 };
+
+export const LANGUAGE_UPPER_CASE = {
+	AR: 'AR',
+	EN: 'EN',
+};
+
 export const META_TAGS_NAMES = {
 	TITLE: 'title',
 	DESCRIPTION: 'description',

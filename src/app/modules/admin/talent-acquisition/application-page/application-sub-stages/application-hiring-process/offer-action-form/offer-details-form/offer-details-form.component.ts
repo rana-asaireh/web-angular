@@ -38,7 +38,7 @@ import { RoutingDocService } from '@modules/admin/offer-settings/routing-docs/se
 import { Stage } from '@shared/models/stages.model';
 import { City } from '@shared/models/countries-and-cities.model';
 import { DEBOUNCE_TIME, MIN_DATE } from '@shared/constants/general';
-import { LANGUAGE } from '@shared/constants/website-settings';
+import { LANGUAGE, LANGUAGE_UPPER_CASE } from '@shared/constants/website-settings';
 import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { JOB_CURRENCY } from '@shared/constants/jobs';
@@ -1522,7 +1522,12 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 
 	getShortDate({ date }: { date: string | Date }): string {
 		return date
-			? this.formattedDate.transform(yearMonthDay(new Date(date)), 'MMMM-d-y', undefined, this.LANGUAGE) || ''
+			? this.formattedDate.transform(
+					yearMonthDay(new Date(date)),
+					'MMMM-d-y',
+					undefined,
+					LANGUAGE_UPPER_CASE.EN,
+			  ) || ''
 			: '';
 	}
 
