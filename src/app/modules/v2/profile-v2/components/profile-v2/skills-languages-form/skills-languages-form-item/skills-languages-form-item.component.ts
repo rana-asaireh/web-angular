@@ -54,7 +54,6 @@ export class SkillsLanguagesFormItemComponent implements OnInit {
 			this.field.primaryLabel.job_post =
 				this.field.primaryLabel.translations?.[this.currentLanguage]?.job_post ||
 				this.field.primaryLabel.job_post;
-
 			this.field.primaryLabel.job_seeker =
 				this.field.primaryLabel.translations?.[this.currentLanguage]?.job_seeker ||
 				this.field.primaryLabel.job_seeker;
