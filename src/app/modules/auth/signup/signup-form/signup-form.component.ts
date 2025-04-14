@@ -179,25 +179,21 @@ export class SignupFormComponent implements OnInit, OnDestroy {
 	}
 
 	signupFormSubmitted = () => {
-		if (this.isLoading) {
-			return;
-		}
 		this.isLoading = true;
-		this.recaptchaService
-			.executeRecaptcha({ action: 'SIGNUP' })
-			.then(({ token }) => {
+		this.recaptchaService.executeRecaptcha({ action: 'SIGNUP' }).then(
+			({ token }) => {
 				const signupData = this.form.getRawValue();
 				signupData.token = token;
 				signupData.redirect_after_registration = this.authService.getRedirectUrlAfterRegistration();
 				this.submitSignup(signupData);
-			})
-			.catch(() => {
+			},
+			() => {
 				this.isLoading = false;
-			});
+			},
+		);
 	};
 
 	submitSignup = (signupData: any) => {
-		this.isLoading = true;
 		if (this.registrationFormId) {
 			signupData.registration_form = this.registrationFormId;
 		}
@@ -223,7 +219,6 @@ export class SignupFormComponent implements OnInit, OnDestroy {
 					});
 					// redirect to login after success
 					setTimeout(() => {
-						this.isLoading = false;
 						this.router.navigate(['/auth']);
 					}, REDIRECT_AFTER_TIME);
 				}
