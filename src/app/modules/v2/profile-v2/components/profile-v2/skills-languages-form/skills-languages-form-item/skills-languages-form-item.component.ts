@@ -31,7 +31,7 @@ export class SkillsLanguagesFormItemComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
-		if (this.currentUserService.getCurrentLanguage() === LANGUAGE.AR) {
+		if (this.currentLanguage === LANGUAGE.AR) {
 			this.translateSkills();
 		}
 		switch (this.field?.secondaryLabel) {
