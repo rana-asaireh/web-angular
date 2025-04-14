@@ -24,11 +24,13 @@ export class SkillsLanguagesFormItemComponent implements OnInit {
 	percent = 80;
 	total = [100, 100, 100];
 	rate = 'expert';
-	skillLabel = '';
+	skillLabel? = '';
+	currentLanguage = '';
 
 	constructor(private currentUserService: CurrentUserService) {}
 
 	ngOnInit(): void {
+		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		if (this.currentUserService.getCurrentLanguage() === LANGUAGE.AR) {
 			this.translateSkills();
 		}
@@ -49,13 +51,18 @@ export class SkillsLanguagesFormItemComponent implements OnInit {
 
 	translateSkills(): void {
 		if (this.field?.primaryLabel) {
-			this.field.primaryLabel.job_seeker =
-				this.field.primaryLabel.translations?.AR?.job_seeker || this.field.primaryLabel.job_seeker;
 			this.field.primaryLabel.job_post =
-				this.field.primaryLabel.translations?.AR?.job_post || this.field.primaryLabel.job_post;
+				this.field.primaryLabel.translations?.[this.currentLanguage]?.job_post ||
+				this.field.primaryLabel.job_post;
+
+			this.field.primaryLabel.job_seeker =
+				this.field.primaryLabel.translations?.[this.currentLanguage]?.job_seeker ||
+				this.field.primaryLabel.job_seeker;
 		}
 	}
 	setSkillValue(): void {
-		this.skillLabel = this.field?.primaryLabel?.job_seeker || '';
+		this.skillLabel =
+			this.field?.primaryLabel?.translations?.[this.currentLanguage]?.job_seeker ||
+			this.field?.primaryLabel.job_seeker;
 	}
 }
