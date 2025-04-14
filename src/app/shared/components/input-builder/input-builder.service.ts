@@ -87,6 +87,9 @@ export class InputBuilderService {
 					customTagHint: 'others.press_enter_to_add',
 					can_accept_custom_values: formValues.can_accept_custom_values,
 				}),
+				...(isNotNullable(formValues.can_add_custom_values) && {
+					addTag: formValues.can_add_custom_values,
+				}),
 				show_filter_as: formValues.show_filter_as,
 				...(isNotNullable(formValues.minAge) && {
 					custom_hint: formValues.is_birth_date ? `fields_list.minimum_age_is` : '',
@@ -152,5 +155,9 @@ export class InputBuilderService {
 		return this.http
 			.get<string[]>(apiPaths.admin.dropdownValues.customDropdown)
 			.pipe(customOptions => customOptions);
+	}
+
+	isFieldOFStudyOrUniversity({ input }: { input?: DynamicInput }): boolean {
+		return ['university_or_school', 'field_of_study'].includes(input?.key || '');
 	}
 }
