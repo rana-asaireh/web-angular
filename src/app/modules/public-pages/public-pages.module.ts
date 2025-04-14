@@ -20,7 +20,9 @@ import { SharedApproveInterviewComponent } from './quick-shared-approve/componen
 import { ManPowerPlanModule } from '../admin/man-power-plan/man-power-plan.module';
 import { SharedApproveProfileInfoComponent } from './quick-shared-approve/components/shared-approve-profile-info/shared-approve-profile-info.component';
 import { SharedApproveOnsiteInvitationOfferComponent } from './quick-shared-approve/components/shared-approve-onsite-invitation-offer/shared-approve-onsite-invitation-offer.component';
-import { SwitchToDelegatedUserRolesComponent } from '../v2/delegation/components/switch-to-delegated-user-roles/switch-to-delegated-user-roles.component';
+import { SwitchToDelegatedUserRolesComponent } from '@v2/delegation/components/switch-to-delegated-user-roles/switch-to-delegated-user-roles.component';
+import { ReferenceCheckFeedbackFormComponent } from './reference-check-feedback-form/reference-check-feedback-form.component';
+import { EducationInformationEasyApprovalSchemaComponent } from './quick-shared-approve/components/easy-approval-education-information/education-information-easy-approval-schema.component';
 
 @NgModule({
 	declarations: [
@@ -36,6 +38,8 @@ import { SwitchToDelegatedUserRolesComponent } from '../v2/delegation/components
 		SharedApproveProfileInfoComponent,
 		SharedApproveOnsiteInvitationOfferComponent,
 		SwitchToDelegatedUserRolesComponent,
+		ReferenceCheckFeedbackFormComponent,
+		EducationInformationEasyApprovalSchemaComponent,
 	],
 	imports: [
 		CommonModule,

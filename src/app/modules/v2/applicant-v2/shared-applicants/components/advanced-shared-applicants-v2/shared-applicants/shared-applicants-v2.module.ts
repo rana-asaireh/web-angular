@@ -9,6 +9,7 @@ import { TalentAcquisitionModule } from 'src/app/modules/admin/talent-acquisitio
 import { ApplicantActionsModule } from '@v2/applicant-v2/applicant-actions/applicant-actions.module';
 import { ProfileV2Module } from '@v2/profile-v2/profile-v2.module';
 import { AnalyticsModule } from '@shared/components/analytics/analytics.module';
+import { SharedCardsModule } from '@modules/v2/jobs-v2/interviews/components/cards/cards.module';
 
 @NgModule({
 	declarations: [AdvancedSharedApplicantsV2Component],
@@ -22,6 +23,7 @@ import { AnalyticsModule } from '@shared/components/analytics/analytics.module';
 		TalentAcquisitionModule,
 		ProfileV2Module,
 		AnalyticsModule,
+		SharedCardsModule,
 	],
 })
 export class SharedApplicantsV2Module {}

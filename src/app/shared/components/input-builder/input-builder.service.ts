@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { Dependency, DynamicInput } from '@shared/models/dynamic-input.model';
+import { Dependency, DynamicInput, SelectedDate } from '@shared/models/dynamic-input.model';
 import { snakeCase } from '@shared/utilities/string';
 import { isNotNullable } from '@shared/utilities/object';
 import { INPUT_BUILDER_TYPES, INPUT_DEPENDENCY_ACTIONS, INPUT_DEPENDENCY_CONDITIONS } from '@shared/constants/inputs';
@@ -19,6 +19,7 @@ export class InputBuilderService {
 		inputData: DynamicInput | null = null,
 		isWithTranslations = false,
 		removeControllerOnDestroy = false,
+		selectedJoiningDate?: SelectedDate[],
 	): DynamicInput {
 		const formValues = formGroup.getRawValue();
 		return {
@@ -114,7 +115,13 @@ export class InputBuilderService {
 			dynamic_document: formValues.dynamic_document,
 			is_hospital: !!formValues.is_hospital,
 			is_sensitive_data: !!formValues.is_sensitive_data,
+			...(formValues.is_joining_date && {
+				is_joining_date: formValues.is_joining_date,
+				allowed_joining_days: formValues.allowed_joining_days,
+				selected_joining_dates: selectedJoiningDate,
+			}),
 			visible_to_internal_data_hub_view: !!formValues?.visible_to_internal_data_hub_view,
+			maximum_number_of_references: formValues.maximum_number_of_references,
 		};
 	}
 

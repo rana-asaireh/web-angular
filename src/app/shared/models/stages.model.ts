@@ -1,4 +1,4 @@
-import { DynamicInput, SelectedDate, SelectedDates } from './dynamic-input.model';
+import { DynamicInput, SelectedDate } from './dynamic-input.model';
 import { Translation } from '@shared/models/translations.model';
 import { User } from './user.model';
 import { OfferLetter } from './hiring-offer.model';
@@ -42,7 +42,7 @@ export interface Stage {
 	salary_to_be_offered?: boolean;
 	custom_emails?: CustomEmail[];
 	cc_stakeholders_roles?: string[];
-	selected_joining_dates?: SelectedDates[];
+	selected_joining_dates?: SelectedDate[];
 	cc_stakeholders_emails?: string[];
 	cc_stakeholders_on_reject?: boolean;
 	weighted_form_fields?: WeightedFormField[];
@@ -141,6 +141,8 @@ export interface CheckListItem {
 	cc_stakeholders: boolean;
 	cc_stakeholders_roles: string[];
 	cc_stakeholders_emails: string[];
+	maximum_number_of_references?: number;
+	additional_inputs?: DynamicInput[];
 }
 
 export interface InchargeLevels {
@@ -249,6 +251,11 @@ export interface UnsuccessfullStagePayload {
 	notify_candidate: boolean;
 	cc_stakeholders_emails?: any[];
 	cc_stakeholders_roles?: string[];
+}
+
+export interface IJoiningDatesChanged {
+	joiningDates: SelectedDate[];
+	joiningDays: number[];
 }
 
 export interface WeightedFormItemPayload {

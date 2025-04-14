@@ -606,6 +606,7 @@ export const apiPaths = {
 				createWeightedFormItems: `${environment.apiPath}/job-applications/{application_id}/weighted-form-fields/{stage_id}`,
 				getWeightedFormCriteria: `${environment.apiPath}/application-stages/criteria`,
 			},
+			getReferenceCheckEasyApproval: `${environment.apiPath}/job-applications/{application_id}/reference`,
 		},
 		jobPosting: {
 			createWithBasicDetails: `${environment.apiPath}/job-post/basic-details`,
@@ -805,6 +806,7 @@ export const apiPaths = {
 		getTags: `${environment.apiPath}/tags/`,
 		submitCertificates: `${environment.apiPath}/job-seeker/certificates/`,
 		educationInformation: `${environment.apiPath}/job-seeker/education-information/`,
+		educationInformationFromEasyApproval: `${environment.apiPath}/job-seeker/update-education-information/`,
 		workExperiences: `${environment.apiPath}/job-seeker/work-experiences/`,
 		professionalInformation: `${environment.apiPath}/job-seeker/professional-information/`,
 		personalInformation: `${environment.apiPath}/job-seeker/personal-information/`,

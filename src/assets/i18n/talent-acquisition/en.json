@@ -1,5 +1,8 @@
 {
     "talent_acquisition": {
+        "education_information" : "Education Information",
+        "schedule_interview" : "Schedule Interview",
+        "pending_interview_scheduling" : "Pending Interview Scheduling",
         "detailed_matching_criteria":"Detailed Matching Criteria",
         "share_with_client" : "Share With Client",
         "profile_accept_reason" : "Automatically moved due to the hiring manager’s acceptance of the profile.",
@@ -842,6 +845,12 @@
         "suggested_dates_request_message":"The interviewer requested for suggested dates successfully",
         "refill_reason":"Refill Reason",
         "additional_information": "Additional Information",
-        "offer_expiration_date": "Offer Expiration Date"
+        "offer_expiration_date": "Offer Expiration Date",
+        "reference_check_candidate_name_at_job_title": "Reference check {{candidateName}} at {{jobTitle}}",
+        "please_provide_your_feedback_below": "Please provide your feedback below",
+        "reference_feedback": "Reference Feedback",
+        "referrer_name": "Reference Check Name",
+        "referrer_email": "Reference Check Email",
+        "reference_check": "Reference Check"
     }
 }
