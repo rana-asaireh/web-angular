@@ -1150,7 +1150,12 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		const formattedDate = new LocalizedDatePipe(this.translateService);
 		const pluralTranslate = new PluralTranslatePipe(this.currentUserService);
 		const arabicLanguageKey = LANGUAGE.AR.toUpperCase();
-
+		const latestWorkExperience = this.usersService.getLatestWorkExperience(
+			this.application?.jobseeker?.work_experiences || [],
+		);
+		const highestEducation = this.getHighestEducationInformation(
+			this.application?.jobseeker?.education_information || [],
+		);
 		const customFields = this.application?.jobseeker?.custom_fields ?? {};
 		const fullNameArFields = customFields.full_name_in_ar?.[0] ?? customFields;
 		const { _saudi_id_text_input_float: saudiId = '', additional_details_: additionalDetails = [] } = customFields;
@@ -1193,9 +1198,33 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			{ name: '${Applicant_Name}', value: this.application?.jobseeker?.full_name },
 			{
 				name: '${Latest_Job_Title}',
-				value: this.usersService.getCurrentJobTitleFromWorkExperience(
-					this.application?.jobseeker?.work_experiences || [],
-				),
+				value: latestWorkExperience?.job || '',
+			},
+
+			{
+				name: '${Candidate_Current_Company}',
+				value: latestWorkExperience?.company || '',
+			},
+			{
+				name: '${Candidate_University}',
+				value: this.getFieldTranslation.transform(highestEducation?.university_or_school, 'job_seeker') || '',
+			},
+			{
+				name: '${Contract_Type}',
+				value:
+					this.getFieldTranslation.transform(this.jobPost?.extra_details?.contract_type, 'job_seeker') || '',
+			},
+			{
+				name: '${Job_Code}',
+				value: this.jobPost?.job_code || '',
+			},
+			{
+				name: '${Years_Of_Experience_From}',
+				value: this.jobPost?.extra_details?.years_of_experience_from || '',
+			},
+			{
+				name: '${Years_Of_Experience_To}',
+				value: this.jobPost?.extra_details?.years_of_experience_to || '',
 			},
 			{
 				name: '${Project_Location}',
@@ -1436,15 +1465,13 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			{
 				name: '${Candidate_Highest_Education_Degree}',
 				value: this.application?.jobseeker?.education_information?.length
-					? this.getHighestEducationInformation(this.application.jobseeker.education_information)
-							?.educational_qualification?.translations?.[this.LANGUAGE]?.job_seeker || ''
+					? highestEducation?.educational_qualification?.translations?.[this.LANGUAGE]?.job_seeker || ''
 					: '',
 			},
 			{
 				name: '${Candidate_Major}',
 				value: this.application?.jobseeker?.education_information?.length
-					? this.getHighestEducationInformation(this.application.jobseeker.education_information)
-							?.field_of_study?.translations?.[this.LANGUAGE]?.job_seeker || ''
+					? highestEducation?.field_of_study?.translations?.[this.LANGUAGE]?.job_seeker || ''
 					: '',
 			},
 			{
