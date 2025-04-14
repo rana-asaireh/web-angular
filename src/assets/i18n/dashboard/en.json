@@ -317,7 +317,9 @@
         "no_of_applications": "{{noOfApplications}} Applications",
         "job_seekers": "Job seekers",
         "job_seekers_registration_analysis": "JOBSEEKERS REGISTRATION ANALYSIS",
-        "others": "others"
-
+        "others": "others",
+        "total_salary": "Total Salary",
+        "joining_date":"Joining Date",
+        "job_post_units": "Job Post Units"
     }
 }

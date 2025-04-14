@@ -230,6 +230,8 @@ export interface DashboardOffer {
 	candidate_nationality: DropdownListItem;
 	user_roles: { name: string; translations: Translation }[];
 	approvers_first: boolean;
+	salary_to_be_offered: number;
+	job_units: DropdownItem[];
 }
 
 export interface DashboardOffersList extends PaginatedResponse {
