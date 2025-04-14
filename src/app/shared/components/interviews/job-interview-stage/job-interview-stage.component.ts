@@ -326,7 +326,7 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 			title,
 			submitLabel,
 		})
-			.then(modalData => {
+			.then(({ reason, extra_fields, dates, timezone }) => {
 				const selectedSlot =
 					this.interview.type === INTERVIEW_TIME_TYPE.FIXED
 						? this.interview?.slots[0]._id
@@ -335,15 +335,15 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 				this.handleInterviewAction({
 					action: 'accept',
 					selectedSlot,
-					reason: modalData?.reason,
-					extraFieldValues: modalData?.extra_fields,
-					rescheduleData:
-						modalData?.dates && modalData?.timezone
-							? {
-									dates: modalData?.dates,
-									timezone: modalData?.timezone,
-							  }
-							: undefined,
+					reason,
+					extraFieldValues: extra_fields,
+					...(dates &&
+						timezone && {
+							rescheduleData: {
+								dates,
+								timezone,
+							},
+						}),
 				});
 			})
 			.catch(() => {
@@ -360,19 +360,19 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 			title,
 			submitLabel,
 		})
-			.then(modalData => {
-				const reason = modalData?.reason ?? this.reasonForm.value.reason;
+			.then(({ reason, extra_fields, dates, timezone }) => {
+				const interviewRejectReason = reason ?? this.reasonForm.value.reason;
 
 				this.handleInterviewAction({
 					action: 'reject',
 					selectedSlot: null,
-					reason,
-					extraFieldValues: modalData?.extra_fields,
+					reason: interviewRejectReason,
+					extraFieldValues: extra_fields,
 					rescheduleData:
-						modalData?.dates && modalData?.timezone
+						dates && timezone
 							? {
-									dates: modalData?.dates,
-									timezone: modalData?.timezone,
+									dates,
+									timezone,
 							  }
 							: undefined,
 				});
@@ -539,20 +539,18 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 			jobseeker: this.easyApproval ? this.approver?._id : undefined,
 			extra_fields: extraFieldValues,
 		};
+		const { dates, timezone } = rescheduleData || {};
+		const isRescheduling = !!dates?.length && !!timezone;
 
-		const isRescheduling = !!rescheduleData?.dates?.length && !!rescheduleData?.timezone;
-
-		const payload = isRescheduling
-			? { ...commonPayload, dates: rescheduleData?.dates, timezone: rescheduleData?.timezone }
-			: commonPayload;
+		const payload = isRescheduling ? { ...commonPayload, dates, timezone } : commonPayload;
 
 		this.isLoading = true;
 
 		const rescheduleInterviewApiCall = isRescheduling
 			? this.interviewService.rescheduleInterview(this.interview?._id, {
 					...payload,
-					dates: rescheduleData?.dates ?? [],
-					timezone: rescheduleData?.timezone ?? '',
+					dates: dates ?? [],
+					timezone: timezone ?? '',
 			  })
 			: this.jobsService.acceptOrRejectInterview(this.interview?._id, payload);
 

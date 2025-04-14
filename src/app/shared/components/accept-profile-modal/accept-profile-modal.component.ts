@@ -150,7 +150,8 @@ export class AcceptProfileModalComponent implements OnInit {
 				const response = this.formatResponse();
 				modalResult = response !== undefined ? response : {};
 			} else {
-				modalResult = { reason: this.formGroup.value.comment || this.formGroup.value.reason };
+				const { comment, reason } = this.formGroup.value;
+				modalResult = { reason: comment || reason };
 			}
 
 			this.modal.close(modalResult);
