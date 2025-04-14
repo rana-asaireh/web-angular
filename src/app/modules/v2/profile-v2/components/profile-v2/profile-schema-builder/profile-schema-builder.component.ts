@@ -126,6 +126,7 @@ export class ProfileSchemaBuilderComponent implements OnChanges {
 			if (field.key === registrationField.key && registrationField?.sectionKey === currentSection) {
 				field.dependency = registrationField.dependency;
 				field._id = registrationField?._id;
+				field.config = { ...field.config, addTag: registrationField.config?.addTag };
 			}
 		});
 		if (field.type === INPUT_BUILDER_TYPES.DROPDOWN_VALUES) {

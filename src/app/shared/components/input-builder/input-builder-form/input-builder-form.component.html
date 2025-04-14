@@ -162,6 +162,7 @@
 		>
 			<div class="mt-2 fs-16 font-weight-bold">{{ 'settings.form_builder.configs' | translate }}</div>
 			<hyr-dynamic-input-painter
+				*ngIf="!inputData?.pre_defined"
 				[formGroup]="formGroup"
 				[inputData]="isSearchable"
 				(checkboxUpdated)="isSearchableToggleUpdated()"
@@ -179,6 +180,11 @@
 					formGroup.getRawValue().inputTypes === inputBuilderTypes.DROPDOWN_VALUES &&
 					formGroup.value.dropdownValues === 'skills'
 				"
+			></hyr-dynamic-input-painter>
+			<hyr-dynamic-input-painter
+				[formGroup]="formGroup"
+				[inputData]="canAddCustomValues"
+				*ngIf="inputBuilderService.isFieldOFStudyOrUniversity({ input: inputData })"
 			></hyr-dynamic-input-painter>
 		</div>
 		<!--  Label -->
