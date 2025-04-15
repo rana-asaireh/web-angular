@@ -12,6 +12,7 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { TranslateService } from '@ngx-translate/core';
+import { FIXED_ROLES } from '@shared/constants/roles';
 
 @Component({
 	selector: 'hyr-accept-profile-modal',
@@ -62,6 +63,8 @@ export class AcceptProfileModalComponent implements OnInit {
 		},
 	};
 	language = '';
+	isHiringManager = false;
+	isSuperAdmin = false;
 	constructor(
 		public modal: NgbActiveModal,
 		private fb: FormBuilder,
@@ -74,19 +77,13 @@ export class AcceptProfileModalComponent implements OnInit {
 	ngOnInit(): void {
 		this.getWebsiteSettings();
 		this.initialComment();
-		this.modalSchema = {
-			submitLabel: !this.fromCandidateSite ? 'talent_acquisition.save' : 'talent_acquisition.request',
-			title: !this.fromCandidateSite
-				? 'talent_acquisition.accept_profile'
-				: 'talent_acquisition.reschedule_interview',
-		};
-		if (this.title) {
-			this.modalSchema.title = this.title;
-		}
-		if (this.submitLabel) {
-			this.modalSchema.submitLabel = this.submitLabel;
-		}
-		this.language = this.currentUserService.getCurrentLanguage().toUpperCase();
+		this.initializeModalSchema();
+		this.initializeUserInfo();
+	}
+
+	get shouldShowDeleteForSuggestedDate(): boolean {
+		const isRoleWithDeleteRestriction = this.isHiringManager || this.isSuperAdmin;
+		return !isRoleWithDeleteRestriction || (isRoleWithDeleteRestriction && this.suggestedDates.length !== 1);
 	}
 
 	getWebsiteSettings(): void {
@@ -200,5 +197,30 @@ export class AcceptProfileModalComponent implements OnInit {
 	}
 	removeFormGroup(index: number): void {
 		this.suggestedDates.removeAt(index);
+	}
+
+	initializeUserInfo(): void {
+		this.language = this.currentUserService.getCurrentLanguage().toUpperCase();
+		this.isHiringManager = this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key);
+		this.isSuperAdmin = this.currentUserService.isSuperAdmin();
+	}
+
+	initializeModalSchema(): void {
+		const isFromCandidateSite = this.fromCandidateSite;
+
+		this.modalSchema = {
+			submitLabel: isFromCandidateSite ? 'talent_acquisition.request' : 'talent_acquisition.save',
+			title: isFromCandidateSite
+				? 'talent_acquisition.reschedule_interview'
+				: 'talent_acquisition.accept_profile',
+		};
+
+		if (this.title) {
+			this.modalSchema.title = this.title;
+		}
+
+		if (this.submitLabel) {
+			this.modalSchema.submitLabel = this.submitLabel;
+		}
 	}
 }
