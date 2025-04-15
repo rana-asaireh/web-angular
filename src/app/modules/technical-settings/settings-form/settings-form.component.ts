@@ -1631,6 +1631,15 @@ export class SettingsFormComponent implements OnInit {
 			isSwitch: true,
 		},
 	};
+	enableSalaryPosition: DynamicInput = {
+		key: 'enable_salary_position',
+		label: 'technical_settings.enable_salary_position',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
 
 	getWebsiteSettings(): void {
 		this.websiteSettingsService.loadWebsiteSettings().subscribe(websiteSettings => {
@@ -1767,6 +1776,7 @@ export class SettingsFormComponent implements OnInit {
 				weighted_form_enabled,
 				enable_candidate_suggested_interview_dates,
 				enable_multi_period_joining_date_calendar,
+				enable_salary_position,
 			} = websiteSettings;
 			let formValue: any = {};
 			this.isMultiEmployerEnable = {
@@ -2031,6 +2041,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.enable_multi_period_joining_date_calendar = enable_multi_period_joining_date_calendar;
 			formValue.weighted_form_enabled = weighted_form_enabled;
 			formValue.enable_candidate_suggested_interview_dates = enable_candidate_suggested_interview_dates;
+			formValue.enable_salary_position = enable_salary_position;
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
 			this.companyDomain = {
@@ -2372,6 +2383,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_multi_period_joining_date_calendar,
 				weighted_form_enabled,
 				enable_candidate_suggested_interview_dates,
+				enable_salary_position,
 			} = this.formGroup.value;
 
 			const {
@@ -2619,6 +2631,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_multi_period_joining_date_calendar,
 				enable_offer_expiration_date,
 				weighted_form_enabled,
+				enable_salary_position,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(
 				() => {

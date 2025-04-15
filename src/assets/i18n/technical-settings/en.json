@@ -303,6 +303,7 @@
         "enable_offer_expiration_date": "Enable Offer Expiration Date",
         "weighted_form_enabled": "Enable Weighted Form Stage",
         "enable_multi_period_joining_date_calendar":"Enable Multi-Period Joining Date Calendar",
-        "enable_candidate_suggested_interview_dates": "Enable Candidate Suggested Interview Dates"
+        "enable_candidate_suggested_interview_dates": "Enable Candidate Suggested Interview Dates",
+        "enable_salary_position": "Enable Salary Position"
     }
 }
