@@ -135,20 +135,7 @@ export class ErrorsInterceptor implements HttpInterceptor {
 						this.sendToastMessage({ errorMessage, isHandleShowingMultipleErrorMessages, messageType });
 					}
 				}
-				if (error?.error?.message === 'Access Denied, unauthenticated access') {
-					caches
-						.keys()
-						.then(function (names) {
-							for (const name of names) {
-								caches.delete(name);
-							}
-						})
-						.then(() => {
-							const url = new URL(window.location.href);
-							url.searchParams.set('v', new Date().getTime().toString());
-							window.location.href = url.toString();
-						});
-				}
+
 				return throwError(error);
 			}),
 		);
