@@ -149,7 +149,9 @@ export class ErrorsInterceptor implements HttpInterceptor {
 							}
 						})
 						.then(() => {
-							window.location.href = window.location.pathname + '?v=' + new Date().getTime();
+							const url = new URL(window.location.href);
+							url.searchParams.set('v', new Date().getTime().toString());
+							window.location.href = url.toString();
 						});
 				}
 				return throwError(error);
