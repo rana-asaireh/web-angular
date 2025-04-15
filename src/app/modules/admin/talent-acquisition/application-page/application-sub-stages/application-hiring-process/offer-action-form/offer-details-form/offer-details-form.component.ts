@@ -38,7 +38,7 @@ import { RoutingDocService } from '@modules/admin/offer-settings/routing-docs/se
 import { Stage } from '@shared/models/stages.model';
 import { City } from '@shared/models/countries-and-cities.model';
 import { DEBOUNCE_TIME, MIN_DATE } from '@shared/constants/general';
-import { LANGUAGE } from '@shared/constants/website-settings';
+import { LANGUAGE, LANGUAGE_UPPER_CASE } from '@shared/constants/website-settings';
 import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { JOB_CURRENCY } from '@shared/constants/jobs';
@@ -215,6 +215,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			isReadOnly: false,
 		},
 	};
+	formattedDate!: LocalizedDatePipe;
 
 	currencySwitchToggle:
 		| {
@@ -240,6 +241,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		this.getWebsiteSettings();
 		this.LANGUAGE = this.translateService.currentLang.toUpperCase();
 		this.getCurrentUserData();
+		this.formattedDate = new LocalizedDatePipe(this.translateService);
 		this.offerLettersInput.label = this.translateService.instant('talent_acquisition.select_offer_letter_stage', {
 			stageName: this.stageName,
 		});
@@ -1147,7 +1149,6 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	}
 
 	replaceOfferVariables(offer: string): string {
-		const formattedDate = new LocalizedDatePipe(this.translateService);
 		const pluralTranslate = new PluralTranslatePipe(this.currentUserService);
 		const arabicLanguageKey = LANGUAGE.AR.toUpperCase();
 
@@ -1214,11 +1215,15 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			},
 			{
 				name: '${Date}',
-				value: formattedDate.transform(yearMonthDay(new Date()), 'EE, MMM d, y', undefined, this.LANGUAGE),
+				value: this.formattedDate.transform(yearMonthDay(new Date()), 'EE, MMM d, y', undefined, this.LANGUAGE),
+			},
+			{
+				name: '${Short_Date}',
+				value: this.getShortDate({ date: yearMonthDay(new Date()) }),
 			},
 			{
 				name: '${Long_Date}',
-				value: formattedDate.transform(yearMonthDay(new Date()), 'MMMM-d-y', undefined, this.LANGUAGE),
+				value: this.formattedDate.transform(yearMonthDay(new Date()), 'MMMM-d-y', undefined, this.LANGUAGE),
 			},
 			{ name: '${Logo}', value: `<img src="${this.logoFullPath}"/>` },
 			{
@@ -1285,7 +1290,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 				name: '${Joining_Date}',
 				value: this.application.job_post?.extra_details?.immediately
 					? this.translateService.instant('settings.extra_fields.immediately')
-					: formattedDate.transform(
+					: this.formattedDate.transform(
 							yearMonthDay(new Date(this.application.job_post?.extra_details?.joining_date)),
 							'EE, MMM d, y',
 							undefined,
@@ -1296,12 +1301,18 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 				name: '${Long_Joining_Date}',
 				value: this.application.job_post?.extra_details?.immediately
 					? this.translateService.instant('settings.extra_fields.immediately')
-					: formattedDate.transform(
+					: this.formattedDate.transform(
 							yearMonthDay(new Date(this.application.job_post?.extra_details?.joining_date)),
 							'MMMM-d-y',
 							undefined,
 							this.LANGUAGE,
 					  ),
+			},
+			{
+				name: '${Short_Joining_Date}',
+				value: this.application.job_post?.extra_details?.immediately
+					? this.translateService.instant('settings.extra_fields.immediately')
+					: this.getShortDate({ date: this.application.job_post?.extra_details?.joining_date }),
 			},
 			{
 				name: '${The_City_Of_Work}',
@@ -1386,9 +1397,13 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 					: '',
 			},
 			{
+				name: '${Short_Candidate_Date_Of_Birth}',
+				value: this.getShortDate({ date: this.application?.jobseeker?.date_of_birth }),
+			},
+			{
 				name: '${Long_Candidate_Date_Of_Birth}',
 				value: this.application?.jobseeker?.date_of_birth
-					? formattedDate.transform(
+					? this.formattedDate.transform(
 							yearMonthDay(new Date(this.application?.jobseeker?.date_of_birth)),
 							'MMMM-d-y',
 							undefined,
@@ -1503,6 +1518,17 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			return offer;
 		}
 		return '';
+	}
+
+	getShortDate({ date }: { date: string | Date }): string {
+		return date
+			? this.formattedDate.transform(
+					yearMonthDay(new Date(date)),
+					'yyyy/MM/dd',
+					undefined,
+					LANGUAGE_UPPER_CASE.EN,
+			  ) || ''
+			: '';
 	}
 
 	getHighestEducationInformation(educationInformations: Education[]): Education {
