@@ -135,25 +135,7 @@ export class ErrorsInterceptor implements HttpInterceptor {
 						this.sendToastMessage({ errorMessage, isHandleShowingMultipleErrorMessages, messageType });
 					}
 				}
-				// This is to solve the issue of caching when switching to Google Cloud
-				if (
-					['Access Denied, unauthenticated access', 'تمّ رفض الوصول، هذا الوصول غير مُصرّح به'].includes(
-						error?.error?.message,
-					)
-				) {
-					caches
-						.keys()
-						.then(function (names) {
-							for (const name of names) {
-								caches.delete(name);
-							}
-						})
-						.then(() => {
-							const url = new URL(window.location.href);
-							url.searchParams.set('v', new Date().getTime().toString());
-							window.location.href = url.toString();
-						});
-				}
+
 				return throwError(error);
 			}),
 		);
