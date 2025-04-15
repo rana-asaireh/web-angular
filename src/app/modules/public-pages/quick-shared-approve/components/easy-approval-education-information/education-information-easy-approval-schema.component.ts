@@ -48,6 +48,7 @@ export class EducationInformationEasyApprovalSchemaComponent implements OnInit {
 		this.sectionFormArray.getRawValue()[0].fields.forEach((field: { [key in string]: any }) => {
 			if (field?.[field?.key]?.length) {
 				field?.[field?.key]?.forEach((subChild: any, index: number) => {
+					formattedResponse[index] = { ...this.fields.education_information[index] };
 					Object.entries(subChild)?.forEach(([key, value]: [string, any]) => {
 						if (!formattedResponse) {
 							formattedResponse = [];
