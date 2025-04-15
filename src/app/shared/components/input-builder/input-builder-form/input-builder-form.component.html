@@ -176,15 +176,7 @@
 			<hyr-dynamic-input-painter
 				[formGroup]="formGroup"
 				[inputData]="canAcceptCustomValues"
-				*ngIf="
-					formGroup.getRawValue().inputTypes === inputBuilderTypes.DROPDOWN_VALUES &&
-					formGroup.value.dropdownValues === 'skills'
-				"
-			></hyr-dynamic-input-painter>
-			<hyr-dynamic-input-painter
-				[formGroup]="formGroup"
-				[inputData]="canAddCustomValues"
-				*ngIf="inputBuilderService.isFieldOFStudyOrUniversity({ input: inputData })"
+				*ngIf="canShowAcceptCustomValues"
 			></hyr-dynamic-input-painter>
 		</div>
 		<!--  Label -->

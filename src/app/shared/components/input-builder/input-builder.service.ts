@@ -83,12 +83,11 @@ export class InputBuilderService {
 				...(isNotNullable(formValues.vertical) && { vertical: formValues.vertical }),
 				...(isNotNullable(formValues.dropdownValues) && { withDeleted: true }),
 				...(isNotNullable(formValues.can_accept_custom_values) && {
-					isTagMenu: true,
-					customTagHint: 'others.press_enter_to_add',
-					can_accept_custom_values: formValues.can_accept_custom_values,
-				}),
-				...(isNotNullable(formValues.can_add_custom_values) && {
-					addTag: formValues.can_add_custom_values,
+					...(formValues.inputTypes === INPUT_BUILDER_TYPES.DROPDOWN_VALUES &&
+						formValues.dropdownValues === 'skills' && {
+							can_accept_custom_values: formValues.can_accept_custom_values,
+						}),
+					addTag: formValues.can_accept_custom_values,
 				}),
 				show_filter_as: formValues.show_filter_as,
 				...(isNotNullable(formValues.minAge) && {
@@ -157,7 +156,10 @@ export class InputBuilderService {
 			.pipe(customOptions => customOptions);
 	}
 
-	isFieldOFStudyOrUniversity({ input }: { input?: DynamicInput }): boolean {
-		return ['university_or_school', 'field_of_study'].includes(input?.key || '');
+	canAddCustomValues({ inputKey, form }: { inputKey?: string; form?: FormGroup }): boolean {
+		return (
+			['university_or_school', 'field_of_study'].includes(inputKey || '') ||
+			form?.value?.dropdownValues === 'skills'
+		);
 	}
 }
