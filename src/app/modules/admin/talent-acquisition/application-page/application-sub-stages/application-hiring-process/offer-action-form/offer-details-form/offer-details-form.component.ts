@@ -1524,7 +1524,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		return date
 			? this.formattedDate.transform(
 					yearMonthDay(new Date(date)),
-					'MMMM-d-y',
+					'yyyy/MM/dd',
 					undefined,
 					LANGUAGE_UPPER_CASE.EN,
 			  ) || ''
