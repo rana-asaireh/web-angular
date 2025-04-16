@@ -95,14 +95,14 @@
 
 					&.mr-#{$breakPoint}-n#{$index} {
 						@media (min-width: $value) {
-							margin-left: -(map-get($spacers, $index)) !important;
+							margin-left: neg((map-get($spacers, $index))) !important;
 							margin-right: 0 !important;
 						}
 					}
 
 					&.ml-#{$breakPoint}-n#{$index} {
 						@media (min-width: $value) {
-							margin-right: -(map-get($spacers, $index)) !important;
+							margin-right: neg((map-get($spacers, $index))) !important;
 							margin-left: 0 !important;
 						}
 					}
@@ -142,14 +142,14 @@
 
 				&.mr-#{$breakPoint}-n#{$index} {
 					@media (min-width: $value) {
-						margin-left: -(map-get($spacers, $index)) !important;
+						margin-left: neg((map-get($spacers, $index))) !important;
 						margin-right: 0 !important;
 					}
 				}
 
 				&.ml-#{$breakPoint}-n#{$index} {
 					@media (min-width: $value) {
-						margin-right: -(map-get($spacers, $index)) !important;
+						margin-right: neg((map-get($spacers, $index))) !important;
 						margin-left: 0 !important;
 					}
 				}
