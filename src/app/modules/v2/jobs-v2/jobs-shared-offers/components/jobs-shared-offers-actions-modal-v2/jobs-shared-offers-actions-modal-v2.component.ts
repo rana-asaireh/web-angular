@@ -35,7 +35,7 @@ export class JobsSharedOffersActionsModalV2Component implements OnInit {
 	actionList!: { key: string; label: string; icon: string; color?: string; isMainActionButton?: boolean }[];
 	canViewApplicationDocuments = false;
 	SharedOffersActions = {
-		[SHARED_OFFERS_ACTIONS.VIEW_CV]: () => this.downloadCV(this.jobSeeker?.cvs[0]?.file),
+		[SHARED_OFFERS_ACTIONS.VIEW_CV]: () => this.downloadCV(),
 		[SHARED_OFFERS_ACTIONS.VIEW_PROFILE]: () => this.viewProfile(this.jobSeeker._id),
 		[SHARED_OFFERS_ACTIONS.VIEW_JOB_DETAILS]: () => this.viewJobDetails(this.jobPost._id),
 		[SHARED_OFFERS_ACTIONS.VIEW_EVALUATION_FORM]: () => this.viewEvaluationForms(this.jobApplication._id),
@@ -162,10 +162,10 @@ export class JobsSharedOffersActionsModalV2Component implements OnInit {
 		this.router.navigateByUrl(`/jobs/details/${jobId}`);
 	}
 
-	downloadCV(fileName?: string): void {
-		const fileKey = this.jobSeeker.cvs.find(cv => cv.default)?.file || fileName;
-		if (fileKey) {
-			viewFile(fileKey, this.route, this.router);
+	downloadCV(): void {
+		const fileName = this.jobSeeker.cvs.find(cv => cv.default)?.file;
+		if (fileName) {
+			viewFile(fileName, this.route, this.router);
 		} else {
 			this.toastService.show(this.translateService.instant('talent_acquisition.no_cv_found_for_this_candidate'), {
 				classname: 'bg-danger text-light',
