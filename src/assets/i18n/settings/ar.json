@@ -1366,7 +1366,8 @@
             "approvers_list": "قائمة المعتمدين",
             "add_variable": "أضف {{variable}}",
             "approvers": "الموافقون",
-            "approval_flow": "مسار الموافقة"
+            "approval_flow": "مسار الموافقة",
+            "salary_position": "وظيفة الراتب"
         },
         "interview_settings": {
             "interview_settings": "إعدادات المقابلة"

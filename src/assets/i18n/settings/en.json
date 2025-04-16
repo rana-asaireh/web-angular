@@ -1355,15 +1355,15 @@
         "variable_cant_be_found": "Variable ({{variableName}}) can't be found",
         "invalid_variables": "Formula contains invalid variable",
         "generate_in_job_currency":"Generate in job currency",
-
-         "number_of_levels":"Number of Levels",
-         "add_units":"Add Units",
-         "list_of_levels":"List Of Levels",
-         "name_units":"{{index}} Units",
-         "approvers_list":"Approvers List",
-         "add_variable":"Add {{variable}} ",
-         "approvers": "Approvers",
-          "approval_flow":"Approval Flow"
+        "number_of_levels":"Number of Levels",
+        "add_units":"Add Units",
+        "list_of_levels":"List Of Levels",
+        "name_units":"{{index}} Units",
+        "approvers_list":"Approvers List",
+        "add_variable":"Add {{variable}} ",
+        "approvers": "Approvers",
+        "approval_flow":"Approval Flow",
+        "salary_position":"Salary Position"
     },
     "interview_settings": {
         "interview_settings": "Interview Settings"
