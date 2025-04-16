@@ -278,9 +278,6 @@ export class StageFormComponent implements OnInit {
 				this.associatedActionsList = actions;
 				this.salaryScaleLevels = salaryScaleLevels;
 				this.fillStageData(stageDetails, actions);
-				if (!this.websiteSettings?.inviews_settings?.enabled) {
-					this.disableInviewsOption(actions);
-				}
 			},
 		);
 	}
@@ -292,16 +289,6 @@ export class StageFormComponent implements OnInit {
 				this.fillCategories();
 			}
 		});
-	}
-
-	disableInviewsOption(actions: StageAction[]): void {
-		const inviewsStage = actions.find(action => action.name === STAGE_ACTIONS.INVIEWS);
-		if (inviewsStage) {
-			const inviewsOption = this.associatedAction.options?.find(action => action.key === inviewsStage._id);
-			if (inviewsOption) {
-				inviewsOption.disabled = true;
-			}
-		}
 	}
 
 	fillStageData(stageDetails: Stage, actions: StageAction[]): void {
