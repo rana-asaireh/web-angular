@@ -14,7 +14,7 @@ import {
 	Output,
 	SimpleChanges,
 } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { FormArray, FormGroup } from '@angular/forms';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { TranslateService } from '@ngx-translate/core';
@@ -55,6 +55,7 @@ import { isNotNullable } from '@shared/utilities/object';
 import { generateReferenceCheckAnswer } from '@shared/utilities/reference-check-utils';
 import { ApplicationDetailService } from '@modules/admin/talent-acquisition/application-page/application-detail.service';
 import { JoiningDateFieldService } from '@shared/services/joining-date-field.service';
+import { yearMonthDay } from '@shared/utilities/dates';
 
 @Component({
 	selector: 'hyr-checklist-item',
@@ -1053,8 +1054,35 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		}
 	}
 
+	prepareAdditionalData(): any[] {
+		const formattedResponse: any[] = [];
+		(this.formGroup?.get('additional_data') as FormArray)
+			?.getRawValue()?.[0]
+			.fields.forEach((field: { [key in string]: any }) => {
+				if (field?.[field?.key]?.length) {
+					field?.[field?.key]?.forEach((subChild: any, index: number) => {
+						Object.entries(subChild)?.forEach(([key, value]: [string, any]) => {
+							if (!formattedResponse[index]) {
+								formattedResponse[index] = {};
+							}
+							if (!isNotNullable(value?.[key])) {
+								return;
+							}
+							if (value.type === 'date') {
+								formattedResponse[index][key] = yearMonthDay(value?.[key]);
+							} else {
+								formattedResponse[index][key] = value?.[key];
+							}
+						});
+					});
+				}
+			});
+		return formattedResponse;
+	}
+
 	saveItem(extraPayload: any = {}): void {
 		this.isLoading = true;
+		const additionalData = this.prepareAdditionalData();
 		const updateChecklistItemPayload = {
 			stage_id: this.currentStage._id,
 			category_id: this.currentCategory._id,
@@ -1069,7 +1097,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			}),
 			...extraPayload,
 			hospital: this.formGroup?.value.hospital,
-			additional_data: this.formGroup?.value?.additional_data || [],
+			additional_data: additionalData || [],
 		};
 		// multiple or single choice and comment exists send comment
 		if (

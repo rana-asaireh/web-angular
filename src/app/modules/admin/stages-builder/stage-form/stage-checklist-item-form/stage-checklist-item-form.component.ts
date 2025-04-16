@@ -499,6 +499,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 	salaryScaleLevelsSchemas: DynamicInput[] = [];
 	currentLanguage = '';
 	REFERENCE_CHECK = REFERENCE_CHECK;
+	compositeInputFields: DynamicInput[] = [];
 
 	constructor(
 		public modal: NgbActiveModal,
@@ -538,6 +539,14 @@ export class StageChecklistItemFormComponent implements OnInit {
 					});
 				}
 			});
+			this.compositeInputFields =
+				this.itemObject?.additional_inputs?.map((input, index) => {
+					return {
+						_id: input._id,
+						...this.inputBuilderService.formatPayLoad(this.inputLevels.controls[index] as FormGroup),
+					};
+				}) || [];
+
 			this.itemObject?.selectedCandidateNationalities?.forEach((nationality: any) => {
 				const nationalityExist = this.candidateNationalities.options?.find(country => {
 					return country.key === nationality.key;

@@ -366,12 +366,16 @@
 						</label>
 						<hyr-input-builder-form
 							[formGroup]="$any(inputLevel)"
+							[showDependency]="true"
+							[formFields]="compositeInputFields"
 							[inputData]="itemObject?.additional_inputs?.[index]"
 							[availableInputTypes]="availableInputTypes"
 							[resetOnChangeInputType]="false"
 							[showIsSensitiveDataCheckbox]="false"
 							[showConfirmationMessageForSensitiveDataCheckbox]="false"
 							[fullWidth]="true"
+							[showValidations]="true"
+							[showNumberOfCharacters]="true"
 						></hyr-input-builder-form>
 					</div>
 				</div>

@@ -21,7 +21,7 @@ export class InputBuilderService {
 		removeControllerOnDestroy = false,
 		selectedJoiningDate?: SelectedDate[],
 	): DynamicInput {
-		const formValues = formGroup.getRawValue();
+		const formValues = formGroup?.getRawValue();
 		return {
 			placeholder: formValues.inputPlaceHolder ? formValues.inputPlaceHolder.trim() : '',
 			key: inputData?.key
