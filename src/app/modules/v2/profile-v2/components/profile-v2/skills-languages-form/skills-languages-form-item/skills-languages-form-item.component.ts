@@ -1,7 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { LANGUAGE } from '@shared/constants/website-settings';
 import { Translation } from '@shared/models/translations.model';
+import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 
 @Component({
 	selector: 'hyr-skills-languages-form-item',
@@ -27,13 +26,9 @@ export class SkillsLanguagesFormItemComponent implements OnInit {
 	skillLabel? = '';
 	currentLanguage = '';
 
-	constructor(private currentUserService: CurrentUserService) {}
+	constructor(private translationPipe: getFieldTranslationPipe) {}
 
 	ngOnInit(): void {
-		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
-		if (this.currentLanguage === LANGUAGE.AR) {
-			this.translateSkills();
-		}
 		switch (this.field?.secondaryLabel) {
 			case 'beginner':
 				this.total.fill(0);
@@ -49,19 +44,7 @@ export class SkillsLanguagesFormItemComponent implements OnInit {
 		this.setSkillValue();
 	}
 
-	translateSkills(): void {
-		if (this.field?.primaryLabel) {
-			this.field.primaryLabel.job_post =
-				this.field.primaryLabel.translations?.[this.currentLanguage]?.job_post ||
-				this.field.primaryLabel.job_post;
-			this.field.primaryLabel.job_seeker =
-				this.field.primaryLabel.translations?.[this.currentLanguage]?.job_seeker ||
-				this.field.primaryLabel.job_seeker;
-		}
-	}
 	setSkillValue(): void {
-		this.skillLabel =
-			this.field?.primaryLabel?.translations?.[this.currentLanguage]?.job_seeker ||
-			this.field?.primaryLabel.job_seeker;
+		this.skillLabel = this.translationPipe.transform(this.field?.primaryLabel, 'job_seeker');
 	}
 }
