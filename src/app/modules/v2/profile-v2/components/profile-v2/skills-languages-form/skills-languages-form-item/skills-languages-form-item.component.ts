@@ -23,7 +23,7 @@ export class SkillsLanguagesFormItemComponent implements OnInit {
 	percent = 80;
 	total = [100, 100, 100];
 	rate = 'expert';
-	skillLabel? = '';
+	skillLabel = '';
 
 	constructor(private translationPipe: getFieldTranslationPipe) {}
 
