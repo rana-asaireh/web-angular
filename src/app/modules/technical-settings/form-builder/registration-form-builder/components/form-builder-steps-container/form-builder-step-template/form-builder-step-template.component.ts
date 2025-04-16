@@ -210,9 +210,9 @@ export class FormBuilderStepTemplateComponent implements OnInit {
 		inputConfigModalReference.componentInstance.inputData = field;
 		inputConfigModalReference.componentInstance.showValidations = true;
 		inputConfigModalReference.componentInstance.showVisibilityConfiguration = true;
-		inputConfigModalReference.componentInstance.showFilterConfig = this.inputBuilderService.isFieldOFStudyOrUniversity(
-			{ input: field },
-		);
+		inputConfigModalReference.componentInstance.showFilterConfig = this.inputBuilderService.canAddCustomValues({
+			inputKey: field.key,
+		});
 
 		inputConfigModalReference.result.then(
 			(data: DynamicInput) => {

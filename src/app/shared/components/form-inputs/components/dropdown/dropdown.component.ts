@@ -17,6 +17,7 @@ import { SkillsService } from 'src/app/modules/admin/dropdown-values/skills/skil
 import { USER_TYPES } from '@shared/constants/users';
 import { DEBOUNCE_TIME } from '@shared/constants/general';
 import { formInputSize } from '@shared/models/form-input.model';
+import { AddTagFn } from '@ng-select/ng-select/lib/ng-select.component';
 
 @Component({
 	selector: 'hyr-dropdown',
@@ -120,6 +121,11 @@ export class DropdownComponent implements OnInit, OnChanges {
 		this.dropdownOpened.emit({ id, input: this.input });
 	}
 
+	get addTagFn(): boolean | AddTagFn {
+		const configTag = this.input?.config?.addTag;
+		return typeof configTag === 'function' ? configTag : configTag ? this.addNewTag.bind(this) : false;
+	}
+
 	// for tags menu
 	addNewTag(name: string): any {
 		//  TODO:: generic request for all dropdown values, the code of skill service should be removed when backend is reimplemented and should be replaced with the code below
@@ -143,7 +149,7 @@ export class DropdownComponent implements OnInit, OnChanges {
 		// 			value: data.job_post,
 		// 		});
 		// 	});
-		if (this.input?.config?.can_accept_custom_values && !this.input?.config?.submitNewValueOnInsert) {
+		if (this.input?.config?.can_accept_custom_values) {
 			return new Promise(resolve => {
 				this.skillService.createStatus(name, USER_TYPES.JOB_SEEKER, 0).subscribe(data => {
 					this.input.options?.unshift({
@@ -152,11 +158,7 @@ export class DropdownComponent implements OnInit, OnChanges {
 						value: data.job_post,
 					});
 
-					resolve({
-						id: this.input?.options?.length,
-						key: data._id,
-						value: data.job_post,
-					});
+					resolve(data._id);
 				});
 			});
 		}
