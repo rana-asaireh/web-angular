@@ -298,18 +298,6 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			removeControllerOnDestroy: true,
 		},
 	};
-	canAddCustomValues: DynamicInput = {
-		key: 'can_add_custom_values',
-		label: 'settings.form_builder.accept_custom_values',
-		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
-		value: false,
-		config: {
-			labelClasses: 'font-weight-bold mx-1',
-			hideTopLabel: true,
-			isSwitch: true,
-			switchSize: 'sm',
-		},
-	};
 	minAge: DynamicInput = {
 		key: 'minAge',
 		label: 'settings.form_builder.minimum_age',
@@ -589,7 +577,6 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			this.maximumNumberOfReferences.value = this.inputData.maximum_number_of_references;
 			this.selectedJoiningDates = this.inputData.selected_joining_dates || [];
 			this.selectedJoiningDays = this.inputData.allowed_joining_days || [];
-			this.canAddCustomValues.value = this.inputData?.config?.addTag;
 		} else {
 			this.isRequired.value = this.isInputRequired;
 			this.inputTypes.value = this.availableInputTypes[0];

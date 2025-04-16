@@ -178,11 +178,6 @@
 				[inputData]="canAcceptCustomValues"
 				*ngIf="canShowAcceptCustomValues"
 			></hyr-dynamic-input-painter>
-			<hyr-dynamic-input-painter
-				[formGroup]="formGroup"
-				[inputData]="canAddCustomValues"
-				*ngIf="inputBuilderService.canAddCustomValues({ inputKey: inputData?.key, form: formGroup })"
-			></hyr-dynamic-input-painter>
 		</div>
 		<!--  Label -->
 		<div *ngIf="showLabel && !hideMainFields">

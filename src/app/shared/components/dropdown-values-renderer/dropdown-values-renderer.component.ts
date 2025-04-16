@@ -133,7 +133,7 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges, OnDes
 			// this is necessary when the value changes because of a setValue() pr patchValue() call
 			this.formListenerSubscription = this.form.get(this.fieldSchema.key)?.valueChanges.subscribe(value => {
 				// check for the option if it in the first 10 items, else load its details from backend and add it to the list
-				if (value && this.checkValueExistsOnChange && !this.fieldSchema.config?.addTag) {
+				if (value && this.checkValueExistsOnChange) {
 					this.checkIfCurrentValueExist(value);
 				}
 			});
