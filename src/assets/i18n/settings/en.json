@@ -1363,7 +1363,13 @@
         "add_variable":"Add {{variable}} ",
         "approvers": "Approvers",
         "approval_flow":"Approval Flow",
-        "salary_position":"Salary Position"
+        "salary_position":"Salary Position",
+        "add_salary_position":"Add Salary Position",
+        "edit_salary_position":"Edit Salary Position",
+        "position_name":"Position Name",
+        "min_salary":"Min Salary",
+        "max_salary":"Max Salary",
+        "average_salary":"Average Salary"
     },
     "interview_settings": {
         "interview_settings": "Interview Settings"

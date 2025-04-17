@@ -26,6 +26,8 @@ export interface SalaryRange {
 	_id?: string;
 	range_from: number;
 	range_to: number;
+	position_name?: string;
+	avgSalary?: number;
 	__v?: number;
 }
 
@@ -33,5 +35,13 @@ export interface SalaryRangePayLoad {
 	units: string[];
 	range_from: number;
 	range_to: number;
+	salary_position?: SalaryPositionPayload;
 	_id?: string;
+}
+
+export interface SalaryPositionPayload {
+	name?: string;
+	min?: number;
+	max?: number;
+	average?: number;
 }

@@ -9,6 +9,8 @@ import { TableColumn, TableRow } from '@shared/models/table.model';
 export class SalaryRangeTableComponent {
 	@Output() edit: EventEmitter<any> = new EventEmitter();
 	@Output() delete: EventEmitter<any> = new EventEmitter();
+	@Output() addSalaryPosition: EventEmitter<any> = new EventEmitter();
 	@Input() columns: TableColumn[] = [];
 	@Input() rows: TableRow[] = [];
+	@Input() canAddSalaryPosition = false;
 }

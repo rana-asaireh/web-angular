@@ -32,6 +32,8 @@
 			[rows]="rows"
 			(edit)="onEdit($event)"
 			(delete)="onDelete($event)"
+			[canAddSalaryPosition]="canAddSalaryPosition"
+			(addSalaryPosition)="onAddSalaryPosition($event)"
 		></hyr-salary-range-table>
 
 		<hyr-pagination

@@ -1367,7 +1367,13 @@
             "add_variable": "أضف {{variable}}",
             "approvers": "الموافقون",
             "approval_flow": "مسار الموافقة",
-            "salary_position": "وظيفة الراتب"
+            "salary_position": "وظيفة الراتب",
+            "add_salary_position": "إضافة وظيفة الراتب",
+            "edit_salary_position": "تعديل وظيفة الراتب",
+            "position_name":"اسم الوظيفة",
+            "min_salary":"الحد الأدنى للراتب",
+            "max_salary":"الحد الأقصى للراتب",
+            "average_salary":"متوسط الراتب"
         },
         "interview_settings": {
             "interview_settings": "إعدادات المقابلة"
