@@ -16,6 +16,7 @@ export class QuickSearchBoxComponent implements OnInit {
 	@Input() dynamicdropdownvaluekey = DROPDOWN_VALUES.SECTORS;
 	@Input() dynamicdropdownlabel = 'sector';
 	@Input() dynamicdropdownkey = 'sector';
+	@Input() flexibleview: boolean | string = false;
 	formGroup: FormGroup = new FormGroup({});
 	term: DynamicInput = {
 		key: 'term',
@@ -50,6 +51,7 @@ export class QuickSearchBoxComponent implements OnInit {
 	checkComponentConditions(): void {
 		this.showdynamicdropdown = !(this.showdynamicdropdown === 'false');
 		this.showterm = this.showterm === 'true';
+		this.flexibleview = this.flexibleview === 'true';
 	}
 
 	initializeDropdown(): void {
