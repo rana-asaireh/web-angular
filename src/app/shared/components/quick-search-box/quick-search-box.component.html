@@ -1,4 +1,4 @@
-<div class="d-flex flex-wrap quick-search-box-container">
+<div class="d-flex flex-wrap quick-search-box-container" *ngIf="!flexibleview">
 	<div class="col-12 quick-search-box-search-input" *ngIf="showterm">
 		<hyr-dynamic-input-painter
 			class="quick-search-box-search-input-container"
@@ -30,5 +30,39 @@
 				[ngClass]="{ 'px-3': !showdynamicdropdown && !selectedcountry }"
 			></hyr-button>
 		</div>
+	</div>
+</div>
+
+<div *ngIf="flexibleview">
+	<div class="quick-search-box-container">
+		<div class="quick-search-box-search-input" *ngIf="showterm">
+			<div class="quick-search-box-search-input-container">
+				<hyr-dynamic-input-painter [formGroup]="formGroup" [inputData]="term"></hyr-dynamic-input-painter>
+			</div>
+		</div>
+		<div class="quick-search-box-dropdown-search">
+			<hyr-dynamic-input-painter
+				[formGroup]="formGroup"
+				[inputData]="dynamicDropdown"
+				*ngIf="showdynamicdropdown && dynamicDropdown"
+			></hyr-dynamic-input-painter>
+		</div>
+		<div class="quick-search-box-city-search">
+			<hyr-dynamic-input-painter
+				[renderCountryWithCity]="false"
+				[selectedCountry]="selectedcountry"
+				*ngIf="selectedcountry"
+				[formGroup]="formGroup"
+				[inputData]="city"
+			>
+			</hyr-dynamic-input-painter>
+		</div>
+	</div>
+	<div class="quick-search-box-button-container">
+		<hyr-button
+			label="landing_page.find_jobs"
+			(clicked)="findJobs()"
+			[ngClass]="{ 'px-3': !showdynamicdropdown && !selectedcountry }"
+		></hyr-button>
 	</div>
 </div>
