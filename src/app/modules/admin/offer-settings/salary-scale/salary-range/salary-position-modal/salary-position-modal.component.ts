@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
@@ -17,7 +17,7 @@ import { TranslateService } from '@ngx-translate/core';
 	templateUrl: './salary-position-modal.component.html',
 	styleUrls: ['./salary-position-modal.component.scss'],
 })
-export class SalaryPositionModalComponent implements OnInit, OnChanges {
+export class SalaryPositionModalComponent implements OnInit {
 	salaryScaleLevels: SalaryScaleLevel[] = [];
 	loading = false;
 	formGroup = new FormGroup({});
@@ -70,12 +70,7 @@ export class SalaryPositionModalComponent implements OnInit, OnChanges {
 		this.getSalaryScaleLevels();
 		this.initializeModalSchema();
 		this.getSalaryScaleUnits();
-	}
-
-	ngOnChanges(changes: SimpleChanges): void {
-		if (changes?.salaryRange && this.salaryRange) {
-			this.initializeForm();
-		}
+		this.initializeForm();
 	}
 
 	initializeModalSchema(): void {
@@ -91,9 +86,21 @@ export class SalaryPositionModalComponent implements OnInit, OnChanges {
 
 	initializeForm(): void {
 		this.salaryInputs.forEach(input => {
-			const answer = this.salaryRange ? this.salaryRange[input.key as keyof SalaryRange] : '';
-			input.answer = [answer?.toString() || ''];
-			this.formGroup.addControl(input.key, new FormControl(input.answer[0]));
+			this.formGroup.addControl(input.key, new FormControl(''));
+		});
+		if (this.salaryRange?.salary_position) {
+			const { name, min, max, average } = this.salaryRange.salary_position;
+			this.formGroup.patchValue({
+				positionName: name ?? '',
+				minSalary: min ?? 0,
+				maxSalary: max ?? 0,
+				avgSalary: average ?? 0,
+			});
+		}
+
+		this.salaryInputs.forEach(input => {
+			const value = this.formGroup.get(input.key)?.value;
+			input.answer = [value?.toString() || ''];
 		});
 	}
 

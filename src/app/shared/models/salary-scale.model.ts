@@ -28,6 +28,7 @@ export interface SalaryRange {
 	range_to: number;
 	position_name?: string;
 	avgSalary?: number;
+	salary_position?: SalaryPositionPayload;
 	__v?: number;
 }
 

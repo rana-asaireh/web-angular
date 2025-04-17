@@ -4,7 +4,7 @@ import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dro
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { ApplicationDetailService } from '../../../../application-detail.service';
 import { TalentAcquisitionService } from '../../../../../services/talent-acquisition.service';
-import { SalaryRange, SalaryScaleLevel } from '@shared/models/salary-scale.model';
+import { SalaryPositionPayload, SalaryRange, SalaryScaleLevel } from '@shared/models/salary-scale.model';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { OfferLetter } from '@shared/models/offer-letter';
 import { Subject } from 'rxjs';
@@ -171,11 +171,18 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	};
 	salaryScaleSelectedUnits: string[] = [];
 	offerInformation: any;
-	salaryScale: { label: string; from: number; to: number; showSalaryOutOfRangeWarning: boolean } = {
+	salaryScale: {
+		label: string;
+		from: number;
+		to: number;
+		showSalaryOutOfRangeWarning: boolean;
+		salaryPosition: SalaryPositionPayload;
+	} = {
 		label: '-',
 		from: 0,
 		to: 0,
 		showSalaryOutOfRangeWarning: false,
+		salaryPosition: {},
 	};
 
 	offerLettersList!: OfferLetter[];
@@ -1086,6 +1093,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 						from: data.range_from,
 						to: data.range_to,
 						showSalaryOutOfRangeWarning: false,
+						salaryPosition: data.salary_position || {},
 					};
 					this.salaryToBeOfferUpdated({ control: salaryToBeOfferForm });
 				} else {
@@ -1426,6 +1434,10 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 				value: this.generateSalaryScaleUnits(),
 			},
 			{
+				name: '${Salary_position}',
+				value: this.generateSalaryPosition({ salaryPosition: this.salaryScale?.salaryPosition }),
+			},
+			{
 				name: '${Salary_Scale_Units_Ltr}',
 				value: this.generateSalaryScaleUnits('ltr'),
 			},
@@ -1602,6 +1614,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			from: 0,
 			to: 0,
 			showSalaryOutOfRangeWarning: false,
+			salaryPosition: {},
 		};
 	}
 
@@ -1627,5 +1640,42 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		const lastName = fullNameFields._last_name_ar_text_input;
 
 		return [firstName, fatherName, grandFatherName, lastName].filter(Boolean).join(' ');
+	}
+
+	generateSalaryPosition(
+		{ salaryPosition }: { salaryPosition?: { name?: string; min?: number; average?: number; max?: number } },
+		className: string = '',
+	): string {
+		if (!salaryPosition) {
+			return '';
+		}
+		const { name = '', min = 0, average = 0, max = 0 } = salaryPosition;
+		let table = `<div>${this.tableStyle}<table class="main-table"><thead><tr>`;
+		if (className === 'ltr' || !className) {
+			table += `
+				<th ${this.cellBorder} class="ltr">${name}</th>
+				<th ${this.cellBorder} class="ltr">Minimum</th>
+				<th ${this.cellBorder} class="ltr">Average</th>
+				<th ${this.cellBorder} class="ltr">Maximum</th>
+			`;
+		}
+		if (className === 'rtl') {
+			table += `
+				<th ${this.cellBorder} class="rtl">${name}</th>
+				<th ${this.cellBorder} class="rtl">الحد الأدنى</th>
+				<th ${this.cellBorder} class="rtl">المتوسط</th>
+				<th ${this.cellBorder} class="rtl">الحد الأقصى</th>
+			`;
+		}
+		table += `</tr></thead><tbody><tr>`;
+		table += `
+			<td ${this.cellBorder}></td>
+			<td ${this.cellBorder}>${min}</td>
+			<td ${this.cellBorder}>${average}</td>
+			<td ${this.cellBorder}>${max}</td>
+		`;
+
+		table += `</tr></tbody></table></div>`;
+		return table;
 	}
 }
