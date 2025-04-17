@@ -37,19 +37,19 @@ export class SalaryPositionModalComponent implements OnInit, OnChanges {
 			key: 'minSalary',
 			type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 			label: 'settings.offer_settings.min_salary',
-			validations: { isInteger: true },
+			validations: { isFloat: true },
 		},
 		{
 			key: 'maxSalary',
 			type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 			label: 'settings.offer_settings.max_salary',
-			validations: { isInteger: true },
+			validations: { isFloat: true },
 		},
 		{
 			key: 'avgSalary',
 			type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 			label: 'settings.offer_settings.average_salary',
-			validations: { isInteger: true },
+			validations: { isFloat: true },
 		},
 	];
 
