@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
@@ -17,7 +17,7 @@ import { TranslateService } from '@ngx-translate/core';
 	templateUrl: './salary-position-modal.component.html',
 	styleUrls: ['./salary-position-modal.component.scss'],
 })
-export class SalaryPositionModalComponent implements OnInit {
+export class SalaryPositionModalComponent implements OnInit, OnChanges {
 	salaryScaleLevels: SalaryScaleLevel[] = [];
 	loading = false;
 	formGroup = new FormGroup({});
@@ -27,26 +27,31 @@ export class SalaryPositionModalComponent implements OnInit {
 	modalSchema: ModalWrapper = {};
 	currentLang = '';
 
-	positionName: DynamicInput = {
-		key: 'positionName',
-		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-		label: 'settings.offer_settings.position_name',
-	};
-	minSalary: DynamicInput = {
-		key: 'minSalary',
-		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-		label: 'settings.offer_settings.min_salary',
-	};
-	maxSalary: DynamicInput = {
-		key: 'maxSalary',
-		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-		label: 'settings.offer_settings.max_salary',
-	};
-	avgSalary: DynamicInput = {
-		key: 'avgSalary',
-		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-		label: 'settings.offer_settings.average_salary',
-	};
+	salaryInputs: DynamicInput[] = [
+		{
+			key: 'positionName',
+			type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+			label: 'settings.offer_settings.position_name',
+		},
+		{
+			key: 'minSalary',
+			type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+			label: 'settings.offer_settings.min_salary',
+			validations: { isInteger: true },
+		},
+		{
+			key: 'maxSalary',
+			type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+			label: 'settings.offer_settings.max_salary',
+			validations: { isInteger: true },
+		},
+		{
+			key: 'avgSalary',
+			type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+			label: 'settings.offer_settings.average_salary',
+			validations: { isInteger: true },
+		},
+	];
 
 	constructor(
 		private salaryScaleService: SalaryScaleService,
@@ -64,8 +69,13 @@ export class SalaryPositionModalComponent implements OnInit {
 		this.currentLang = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.getSalaryScaleLevels();
 		this.initializeModalSchema();
-		this.initializeForm();
 		this.getSalaryScaleUnits();
+	}
+
+	ngOnChanges(changes: SimpleChanges): void {
+		if (changes?.salaryRange && this.salaryRange) {
+			this.initializeForm();
+		}
 	}
 
 	initializeModalSchema(): void {
@@ -80,18 +90,11 @@ export class SalaryPositionModalComponent implements OnInit {
 	}
 
 	initializeForm(): void {
-		if (this.salaryRange) {
-			const { position_name, range_from, range_to, avgSalary } = this.salaryRange;
-			this.positionName.answer = [position_name || ''];
-			this.minSalary.answer = [range_from.toString()];
-			this.maxSalary.answer = [range_to.toString()];
-			this.avgSalary.answer = [avgSalary !== undefined ? avgSalary.toString() : ''];
-		}
-
-		this.formGroup.addControl('positionName', new FormControl(this.positionName.answer?.[0] || '', []));
-		this.formGroup.addControl('minSalary', new FormControl(this.minSalary.answer?.[0] || '', []));
-		this.formGroup.addControl('maxSalary', new FormControl(this.maxSalary.answer?.[0] || '', []));
-		this.formGroup.addControl('avgSalary', new FormControl(this.avgSalary.answer?.[0] || '', []));
+		this.salaryInputs.forEach(input => {
+			const answer = this.salaryRange ? this.salaryRange[input.key as keyof SalaryRange] : '';
+			input.answer = [answer?.toString() || ''];
+			this.formGroup.addControl(input.key, new FormControl(input.answer[0]));
+		});
 	}
 
 	getSalaryScaleUnits(): void {
