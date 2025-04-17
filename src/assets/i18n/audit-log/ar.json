@@ -2,6 +2,7 @@
     "audit_log": {
         "audit_log": "سجل التعديلات",
         "audit_log_settings": "سجل التعديلات",
+        "audit_log_security_settings": "سجل تعديلات اﻷمان",
         "date_and_time": "التاريخ والوقت",
         "user_type": "نوع المستخدم",
         "user_name": "اسم المستخدم",
@@ -37,6 +38,14 @@
         "jobseekers_report": "تقرير الباحثين عن العمل",
         "jobseeker_profile": "الملف الشخصي للباحث عن العمل",
         "job_post_last_stage_details": "تفصايل المرحلة اﻷخيرة",
-        "data_will_be_saved_for_one_year": "سيتم حفظ هذه المعلومات لمدة سنة واحدة فقط"
+        "data_will_be_saved_for_one_year": "سيتم حفظ هذه المعلومات لمدة سنة واحدة فقط",
+        "last_login_date": "تاريخ آخر تسجيل دخول",
+        "login_count": "عدد مرات تسجيل الدخول",
+        "mfa_status": "حالة المصادقة متعددة العوامل",
+        "changes_summary": "ملخص التغييرات",
+        "login": "تسجيل الدخول",
+        "update_user_settings": "تعديل إعدادات المستخدم",
+        "failed_login": "تسجيل دخول غير ناجح",
+        "update_password": "تحديث كلمة المرور"
     }
 }

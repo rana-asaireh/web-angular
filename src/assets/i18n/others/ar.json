@@ -224,6 +224,8 @@
         "view": "عرض",
         "start_date":"تاريخ البداية",
         "end_date":"تاريخ النهاية",
-        "view_attachment": "عرض المرفق"
+        "view_attachment": "عرض المرفق",
+        "enabled": "فعّال",
+        "disabled": "غير فعّال"
     }
 }

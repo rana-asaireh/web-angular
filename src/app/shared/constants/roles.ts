@@ -340,6 +340,7 @@ export const ADMIN_ROLES = {
 	JOB_OFFER_EXPORT_TO_EXCEL: 'jobOffer_export_to_excel',
 	JOB_OFFER_SHARE_WITH_CANDIDATE_FROM_SHARED_OFFERS_SCREEN: 'jobOffer_share_with_candidate_from_shared_offers_screen',
 	AUDIT_LOG_LIST: 'auditLog_list',
+	AUDIT_LOG_SECURITY_LIST: 'auditLog_security_list',
 	CAREER_FAIR_EVENTS_LIST: 'careerFairEvent_list',
 	CAREER_FAIR_EVENTS_CREATE: 'careerFairEvent_create',
 	CAREER_FAIR_EVENTS_UPDATE: 'careerFairEvent_update',
