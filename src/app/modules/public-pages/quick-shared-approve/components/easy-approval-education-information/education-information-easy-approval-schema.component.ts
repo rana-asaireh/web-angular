@@ -1,5 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormArray } from '@angular/forms';
+import { RecaptchaService } from '@modules/auth/recaptcha.service';
 import { ProfileSchemaService } from '@modules/v2/profile-v2/schemas/profile-schema.service';
 import { COMPOSITE } from '@shared/constants/inputs';
 import { JobSeeker } from '@shared/models/applicant';
@@ -24,9 +25,10 @@ export class EducationInformationEasyApprovalSchemaComponent implements OnInit {
 	sectionFormArray = new FormArray([]);
 	websiteSettings!: WebsiteSettings;
 
-	constructor(private profileSchemaService: ProfileSchemaService) {}
+	constructor(private profileSchemaService: ProfileSchemaService, private recaptchaService: RecaptchaService) {}
 
 	ngOnInit(): void {
+		this.recaptchaService.loadScript();
 		this.initializeRegistrationFormStep();
 	}
 
