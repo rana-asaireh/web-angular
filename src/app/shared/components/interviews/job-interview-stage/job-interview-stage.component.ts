@@ -277,6 +277,7 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 		const modalReference = this.modalService.open(AcceptProfileModalComponent);
 		modalReference.componentInstance.fromCandidateSite = true;
 		modalReference.componentInstance.isApproveReasonRequired = true;
+		modalReference.componentInstance.shouldShowDeleteForSuggestedDate = true;
 		modalReference.result.then((data: RescheduleInterviewBody) => {
 			this.isLoading = true;
 			this.interviewService.rescheduleInterview(this.interview._id, data).subscribe(

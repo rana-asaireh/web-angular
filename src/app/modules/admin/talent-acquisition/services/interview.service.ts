@@ -669,6 +669,7 @@ export class InterviewService {
 		componentInstance.fromCandidateSite = true;
 		componentInstance.isApproveReasonRequired = true;
 		componentInstance.shouldAddDefaultDate = false;
+		componentInstance.shouldShowDeleteForSuggestedDate = true;
 		if (title) {
 			componentInstance.title = title;
 		}

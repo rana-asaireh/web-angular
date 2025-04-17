@@ -12,7 +12,6 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { TranslateService } from '@ngx-translate/core';
-import { FIXED_ROLES } from '@shared/constants/roles';
 
 @Component({
 	selector: 'hyr-accept-profile-modal',
@@ -63,8 +62,7 @@ export class AcceptProfileModalComponent implements OnInit {
 		},
 	};
 	language = '';
-	isHiringManager = false;
-	isSuperAdmin = false;
+	@Input() shouldShowDeleteForSuggestedDate = false;
 	constructor(
 		public modal: NgbActiveModal,
 		private fb: FormBuilder,
@@ -79,11 +77,6 @@ export class AcceptProfileModalComponent implements OnInit {
 		this.initialComment();
 		this.initializeModalSchema();
 		this.initializeUserInfo();
-	}
-
-	get shouldShowDeleteForSuggestedDate(): boolean {
-		const isRoleWithDeleteRestriction = this.isHiringManager || this.isSuperAdmin;
-		return !isRoleWithDeleteRestriction || (isRoleWithDeleteRestriction && this.suggestedDates.length !== 1);
 	}
 
 	getWebsiteSettings(): void {
@@ -201,8 +194,6 @@ export class AcceptProfileModalComponent implements OnInit {
 
 	initializeUserInfo(): void {
 		this.language = this.currentUserService.getCurrentLanguage().toUpperCase();
-		this.isHiringManager = this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key);
-		this.isSuperAdmin = this.currentUserService.isSuperAdmin();
 	}
 
 	initializeModalSchema(): void {
