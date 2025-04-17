@@ -1,7 +1,9 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormArray } from '@angular/forms';
 import { ProfileSchemaService } from '@modules/v2/profile-v2/schemas/profile-schema.service';
+import { COMPOSITE } from '@shared/constants/inputs';
 import { JobSeeker } from '@shared/models/applicant';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { EducationInformation } from '@shared/models/profile.model';
 import { RegistrationFormStep } from '@shared/models/registration-form.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
@@ -18,7 +20,7 @@ export class EducationInformationEasyApprovalSchemaComponent implements OnInit {
 	@Input() isLoading!: boolean;
 	@Output() updateEducationInformationSubmitted = new EventEmitter();
 	educationInformationEasyApprovalSchema = this.profileSchemaService.getEducationInformationSchema();
-	RegistrationFormStep!: RegistrationFormStep;
+	registrationFormStep!: RegistrationFormStep;
 	sectionFormArray = new FormArray([]);
 	websiteSettings!: WebsiteSettings;
 
@@ -29,11 +31,35 @@ export class EducationInformationEasyApprovalSchemaComponent implements OnInit {
 	}
 
 	initializeRegistrationFormStep(): void {
-		this.RegistrationFormStep = {
+		this.addCustomInputsToChildrenSchema();
+		this.registrationFormStep = {
 			order: 0,
 			steps_count: 0,
 			sections: [this.educationInformationEasyApprovalSchema],
 		};
+	}
+
+	addCustomInputsToChildrenSchema(): void {
+		if (this.educationInformationEasyApprovalSchema.fields[0].children) {
+			const customInputs = this.getCustomInputs();
+			this.educationInformationEasyApprovalSchema.fields[0].children = [
+				...this.educationInformationEasyApprovalSchema.fields[0].children,
+				...customInputs,
+			];
+		}
+	}
+
+	getCustomInputs(): DynamicInput[] {
+		for (const step of this.fields.registration_form.steps) {
+			for (const section of step.sections) {
+				for (const field of section.fields) {
+					if (field.key === 'education_information' && field.type === COMPOSITE) {
+						return field.children?.filter(child => !child.pre_defined) || [];
+					}
+				}
+			}
+		}
+		return [];
 	}
 
 	submit(): void {
@@ -48,7 +74,6 @@ export class EducationInformationEasyApprovalSchemaComponent implements OnInit {
 		this.sectionFormArray.getRawValue()[0].fields.forEach((field: { [key in string]: any }) => {
 			if (field?.[field?.key]?.length) {
 				field?.[field?.key]?.forEach((subChild: any, index: number) => {
-					formattedResponse[index] = { ...this.fields.education_information[index] };
 					Object.entries(subChild)?.forEach(([key, value]: [string, any]) => {
 						if (!formattedResponse) {
 							formattedResponse = [];
