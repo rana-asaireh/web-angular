@@ -1670,9 +1670,9 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		table += `</tr></thead><tbody><tr>`;
 		table += `
 			<td ${this.cellBorder}></td>
-			<td ${this.cellBorder}>${min}</td>
-			<td ${this.cellBorder}>${average}</td>
-			<td ${this.cellBorder}>${max}</td>
+			<td ${this.cellBorder}>${this.formatBenefitNumber(min, false)}</td>
+			<td ${this.cellBorder}>${this.formatBenefitNumber(average, false)}</td>
+			<td ${this.cellBorder}>${this.formatBenefitNumber(max, false)}</td>
 		`;
 
 		table += `</tr></tbody></table></div>`;

@@ -11,6 +11,8 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { ApplicationDetailService } from '@modules/admin/talent-acquisition/application-page/application-detail.service';
 import { TranslateService } from '@ngx-translate/core';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Component({
 	selector: 'hyr-salary-position-modal',
@@ -21,6 +23,7 @@ export class SalaryPositionModalComponent implements OnInit {
 	salaryScaleLevels: SalaryScaleLevel[] = [];
 	loading = false;
 	formGroup = new FormGroup({});
+	websiteSettings!: WebsiteSettings;
 	modal: NgbActiveModal;
 	@Input() salaryRange: SalaryRange | null = null;
 	title = '';
@@ -61,12 +64,14 @@ export class SalaryPositionModalComponent implements OnInit {
 		private currentUserService: CurrentUserService,
 		private applicationDetailService: ApplicationDetailService,
 		private translateService: TranslateService,
+		private websiteSettingsService: WebsiteSettingsService,
 	) {
 		this.modal = activeModal;
 	}
 
 	ngOnInit(): void {
 		this.currentLang = this.currentUserService.getCurrentLanguage().toUpperCase();
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.getSalaryScaleLevels();
 		this.initializeModalSchema();
 		this.getSalaryScaleUnits();
@@ -168,6 +173,22 @@ export class SalaryPositionModalComponent implements OnInit {
 					}),
 				};
 			});
+		});
+	}
+
+	get salaryPositionFieldsWithCurrency(): DynamicInput[] {
+		const currency = this.websiteSettings?.default_currency ?? '';
+
+		return this.salaryInputs.map(input => {
+			const isSalaryField = ['minSalary', 'maxSalary', 'avgSalary'].includes(input.key);
+			const salaryFieldWithCurrency = isSalaryField
+				? `${this.translateService.instant(input.label)} (${currency})`
+				: this.translateService.instant(input.label);
+
+			return {
+				...input,
+				label: salaryFieldWithCurrency,
+			};
 		});
 	}
 }
