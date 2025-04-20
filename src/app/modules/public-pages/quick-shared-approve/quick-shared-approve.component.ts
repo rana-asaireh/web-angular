@@ -23,9 +23,9 @@ import { capitalizeSentences } from '@shared/utilities/string';
 import { REDIRECT_AFTER_LONG_TIME, OFFER_INVITATION_STATUS, SHARED_ITEM_STATUS } from '@shared/constants/general';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { OfferRequisitionService } from '@modules/admin/offer-settings/offer-requisition/services/offer-requisition.service';
-import { AcceptProfileModalPayload } from '@shared/models/accept-profile-modal.model';
 import { ProfileService } from '@modules/v2/profile-v2/services/profile.service';
 import { EducationInformation } from '@shared/models/profile.model';
+import { AcceptProfileModalPayload } from '@shared/models/accept-profile-modal.model';
 @Component({
 	selector: 'hyr-quick-shared-approve',
 	templateUrl: './quick-shared-approve.component.html',

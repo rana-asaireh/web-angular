@@ -75,11 +75,6 @@
 	></ng-container>
 
 	<div *ngIf="canShowRescheduleButton" class="w-100 border-top mt-4 pt-4">
-		<hyr-button
-			label="job_seeker.reschedule_interview"
-			[disabled]="isLoading"
-			(clicked)="rescheduleInterview()"
-		></hyr-button>
 		<div
 			*ngIf="
 				interview?.reschedule_suggestions?.status === RESCHEDULE_INTERVIEW_STATUS.REJECT &&

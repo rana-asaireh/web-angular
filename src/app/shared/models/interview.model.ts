@@ -127,8 +127,9 @@ export interface InterviewActions {
 }
 [] = [];
 export interface RescheduleInterviewBody {
+	action?: string;
 	dates: Date[];
-	timeszone: string;
+	timezone: string;
 	reason: string;
 }
 
