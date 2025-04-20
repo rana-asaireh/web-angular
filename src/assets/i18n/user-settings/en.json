@@ -14,6 +14,15 @@
         "account_connected_successfully": "Account connected successfully!",
         "account_disconnected_successfully": "Account disconnected successfully!",
         "error_while_logging_in_to_microsoft": "Error occurred while logging in it to your microsoft account",
-        "update_profile":"Update Profile"
+        "update_profile":"Update Profile",
+        "login_activity": "Login Activity",
+        "logout_all":"Logout All Active Session",
+        "current_session":"Current Session",
+        "active":"Active",
+        "expired":"Expired",
+        "logout_modal_title":"Log Out Session",
+        "logout_modal_body":"Are you sure you want to log out from this session?",
+        "logout_all_modal_title":"Log Out from All Sessions",
+        "logout_all_modal_body":" This will log you out from all active sessions on all devices, except your current one. Are you sure you want to continue?"
     }
 }

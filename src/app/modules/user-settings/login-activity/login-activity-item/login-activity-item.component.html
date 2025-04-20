@@ -1,0 +1,26 @@
+<div class="border-1 border-bottom py-3 d-flex justify-content-between align-items-center">
+	<div class="line-height-24">
+		<p
+			class="m-0 font-weight-bold"
+			[ngClass]="{
+				'text-success': isActive,
+				'text-danger': !isActive
+			}"
+		>
+			{{ 'user_settings.' + session.status | translate }}
+		</p>
+		<p class="font-weight-bold m-0">{{ session.country }}</p>
+		<p class="m-0">{{ session.ip }}</p>
+		<p class="m-0">{{ session.created_at | localizedDate: 'd MMMM, y - h:mm a' }}</p>
+	</div>
+
+	<hyr-button
+		*ngIf="isActive && !session?.is_current"
+		[block]="true"
+		size="btn-lg"
+		(click)="logoutSession()"
+		label="user_settings.logout"
+		type="btn-outline-primary"
+	>
+	</hyr-button>
+</div>

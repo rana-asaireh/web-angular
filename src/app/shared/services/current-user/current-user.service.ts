@@ -332,6 +332,19 @@ export class CurrentUserService {
 			window.location.href = `${window.location.origin}${path}`;
 		}
 	}
+	logOutSession({ sessionId }: { sessionId?: string }): Observable<any> {
+		const currentUserId = this.getUserData()?.user?._id;
+		let url = apiPaths.auth.logoutUserSession.replace('{id}', currentUserId || '');
+		if (sessionId) {
+			url += `?session_id=${sessionId}`;
+		}
+		return this.http.put(url, {});
+	}
+
+	logOutAllSessions(): Observable<any> {
+		const currentUserId = this.getUserData()?.user?._id;
+		return this.http.put(apiPaths.auth.logoutUserAllSessions.replace('{id}', currentUserId || ''), {});
+	}
 
 	removeUserDataFromLocalStorage() {
 		this.localStorageService.removeLocalStorageItem('user');
