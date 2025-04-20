@@ -137,17 +137,16 @@ export class AcceptProfileModalComponent implements OnInit {
 		if (this.formGroup.valid) {
 			let modalResult: { reason?: string; dates?: Date[] } = {};
 			if (this.suggestedDates?.controls?.length) {
-				const response = this.formatResponse();
-				modalResult = response !== undefined ? response : {};
+				modalResult = this.formatResponse();
 			} else {
 				const { comment, reason } = this.formGroup.value;
-				modalResult = { reason: comment || reason };
+				modalResult.reason = comment || reason;
 			}
 
 			this.modal.close(modalResult);
 		}
 	}
-	formatResponse(): void {
+	formatResponse(): { dates: Date[]; comment?: string; reason?: string } {
 		const formattedDate = this.formGroup.value.suggestedDates.map(
 			(suggestedDate: {
 				date: { year: number; month: number; day: number };
