@@ -1,7 +1,10 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormArray } from '@angular/forms';
+import { RecaptchaService } from '@modules/auth/recaptcha.service';
 import { ProfileSchemaService } from '@modules/v2/profile-v2/schemas/profile-schema.service';
+import { COMPOSITE } from '@shared/constants/inputs';
 import { JobSeeker } from '@shared/models/applicant';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { EducationInformation } from '@shared/models/profile.model';
 import { RegistrationFormStep } from '@shared/models/registration-form.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
@@ -16,22 +19,63 @@ export class EducationInformationEasyApprovalSchemaComponent implements OnInit {
 	@Input() isLoading!: boolean;
 	@Output() updateEducationInformationSubmitted = new EventEmitter();
 	educationInformationEasyApprovalSchema = this.profileSchemaService.getEducationInformationSchema();
-	RegistrationFormStep!: RegistrationFormStep;
+	registrationFormStep!: RegistrationFormStep;
 	sectionFormArray = new FormArray([]);
 	websiteSettings!: WebsiteSettings;
 
-	constructor(private profileSchemaService: ProfileSchemaService) {}
+	constructor(private profileSchemaService: ProfileSchemaService, private recaptchaService: RecaptchaService) {}
 
 	ngOnInit(): void {
+		this.recaptchaService.loadScript();
 		this.initializeRegistrationFormStep();
 	}
 
 	initializeRegistrationFormStep(): void {
-		this.RegistrationFormStep = {
+		this.applyRegistrationFormDependenciesAndCustomFields();
+		this.registrationFormStep = {
 			order: 0,
 			steps_count: 0,
 			sections: [this.educationInformationEasyApprovalSchema],
 		};
+	}
+
+	applyRegistrationFormDependenciesAndCustomFields(): void {
+		if (this.educationInformationEasyApprovalSchema.fields[0].children) {
+			const educationInformation = this.getEducationInformationFromRegistrationForm();
+			const customInputs = educationInformation?.children?.filter(child => !child.pre_defined) || [];
+			if (educationInformation) {
+				this.applyDependenciesFromRegistrationForm({ educationInformation });
+			}
+			this.educationInformationEasyApprovalSchema.fields[0].children = [
+				...this.educationInformationEasyApprovalSchema.fields[0].children,
+				...customInputs,
+			];
+		}
+	}
+
+	getEducationInformationFromRegistrationForm(): DynamicInput | undefined {
+		for (const step of this.fields.registration_form.steps) {
+			for (const section of step.sections) {
+				for (const field of section.fields) {
+					if (field.key === 'education_information' && field.type === COMPOSITE) {
+						return field;
+					}
+				}
+			}
+		}
+		return undefined;
+	}
+
+	applyDependenciesFromRegistrationForm({ educationInformation }: { educationInformation: DynamicInput }): void {
+		this.educationInformationEasyApprovalSchema?.fields[0]?.children?.forEach((childFromSchema: DynamicInput) => {
+			const inputFieldFromRegistrationForm = educationInformation?.children?.find(
+				childFromRegistrationForm => childFromSchema.key === childFromRegistrationForm.key,
+			);
+			if (inputFieldFromRegistrationForm) {
+				childFromSchema.dependency = inputFieldFromRegistrationForm.dependency || [];
+				childFromSchema._id = inputFieldFromRegistrationForm._id;
+			}
+		});
 	}
 
 	submit(): void {
