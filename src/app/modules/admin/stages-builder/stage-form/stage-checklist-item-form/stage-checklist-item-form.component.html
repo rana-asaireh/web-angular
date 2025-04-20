@@ -366,7 +366,7 @@
 						</label>
 						<hyr-input-builder-form
 							[formGroup]="$any(inputLevel)"
-							[showDependency]="true"
+							[showDependency]="isCompositeFieldLogicEnabled"
 							[formFields]="compositeInputFields"
 							[inputData]="itemObject?.additional_inputs?.[index]"
 							[availableInputTypes]="availableInputTypes"
@@ -374,8 +374,8 @@
 							[showIsSensitiveDataCheckbox]="false"
 							[showConfirmationMessageForSensitiveDataCheckbox]="false"
 							[fullWidth]="true"
-							[showValidations]="true"
-							[showNumberOfCharacters]="true"
+							[showValidations]="isCompositeFieldLogicEnabled"
+							[showNumberOfCharacters]="isCompositeFieldLogicEnabled"
 						></hyr-input-builder-form>
 					</div>
 				</div>

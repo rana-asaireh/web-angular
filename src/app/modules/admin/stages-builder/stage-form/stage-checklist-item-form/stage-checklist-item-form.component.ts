@@ -56,6 +56,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 	@Input() editMode = false;
 	@Input() salaryScaleLevels: SalaryScaleLevel[] = [];
 	form: FormGroup | null = null;
+	isCompositeFieldLogicEnabled = false;
 	modalSchema: ModalWrapper = { isHeaderWithBorder: true, withPadding: false };
 	joiningDates?: SelectedDate[];
 	availableInputTypes = [
@@ -586,6 +587,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 			this.additionalInputOptions = [...this.additionalInputOptions];
 		}
 		this.multiEmployerEnabled = websiteSettings.multi_employer_enabled;
+		this.isCompositeFieldLogicEnabled = websiteSettings.composite_field_logic_enabled;
 		this.inchargeOptions = Object.values(IN_CHARGE)
 			.filter(incharge => incharge !== IN_CHARGE.AGENCY || !this.multiEmployerEnabled)
 			.map((incharge: string) => {

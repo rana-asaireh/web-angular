@@ -55,7 +55,7 @@ import { isNotNullable } from '@shared/utilities/object';
 import { generateReferenceCheckAnswer } from '@shared/utilities/reference-check-utils';
 import { ApplicationDetailService } from '@modules/admin/talent-acquisition/application-page/application-detail.service';
 import { JoiningDateFieldService } from '@shared/services/joining-date-field.service';
-import { yearMonthDay } from '@shared/utilities/dates';
+import { ProfileSchemaService } from '@modules/v2/profile-v2/schemas/profile-schema.service';
 
 @Component({
 	selector: 'hyr-checklist-item',
@@ -132,6 +132,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		private integrationsService: IntegrationsService,
 		private applicationDetailService: ApplicationDetailService,
 		private joiningDateInputService: JoiningDateFieldService,
+		private profileSchemaService: ProfileSchemaService,
 	) {}
 
 	ngOnInit(): void {
@@ -1059,23 +1060,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		(this.formGroup?.get('additional_data') as FormArray)
 			?.getRawValue()?.[0]
 			.fields.forEach((field: { [key in string]: any }) => {
-				if (field?.[field?.key]?.length) {
-					field?.[field?.key]?.forEach((subChild: any, index: number) => {
-						Object.entries(subChild)?.forEach(([key, value]: [string, any]) => {
-							if (!formattedResponse[index]) {
-								formattedResponse[index] = {};
-							}
-							if (!isNotNullable(value?.[key])) {
-								return;
-							}
-							if (value.type === 'date') {
-								formattedResponse[index][key] = yearMonthDay(value?.[key]);
-							} else {
-								formattedResponse[index][key] = value?.[key];
-							}
-						});
-					});
-				}
+				this.profileSchemaService.formatFieldResponse({ formattedResponse, field });
 			});
 		return formattedResponse;
 	}

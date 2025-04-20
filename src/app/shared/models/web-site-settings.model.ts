@@ -181,6 +181,7 @@ export interface WebsiteSettings {
 	enable_candidate_suggested_interview_dates: boolean;
 	enable_multi_period_joining_date_calendar: boolean;
 	enable_auto_bcc_recruiters_on_candidate_emails: boolean;
+	composite_field_logic_enabled: boolean;
 }
 
 export type WebsiteSettingsTranslationsFields = {

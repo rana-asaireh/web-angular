@@ -5,8 +5,6 @@ import { JobSeeker } from '@shared/models/applicant';
 import { EducationInformation } from '@shared/models/profile.model';
 import { RegistrationFormStep } from '@shared/models/registration-form.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
-import { yearMonthDay } from '@shared/utilities/dates';
-import { isNotNullable } from '@shared/utilities/object';
 
 @Component({
 	selector: 'hyr-education-information-easy-approval-schema',
@@ -44,28 +42,10 @@ export class EducationInformationEasyApprovalSchemaComponent implements OnInit {
 	}
 
 	formatPayloadResponse(): EducationInformation[] {
-		let formattedResponse: any[] = [];
+		const formattedResponse: any[] = [];
 		this.sectionFormArray.getRawValue()[0].fields.forEach((field: { [key in string]: any }) => {
 			if (field?.[field?.key]?.length) {
-				field?.[field?.key]?.forEach((subChild: any, index: number) => {
-					formattedResponse[index] = { ...this.fields.education_information[index] };
-					Object.entries(subChild)?.forEach(([key, value]: [string, any]) => {
-						if (!formattedResponse) {
-							formattedResponse = [];
-						}
-						if (!formattedResponse[index]) {
-							formattedResponse[index] = {};
-						}
-						if (!isNotNullable(value?.[key])) {
-							return;
-						}
-						if (value.type === 'date') {
-							formattedResponse[index][key] = yearMonthDay(value?.[key]);
-						} else {
-							formattedResponse[index][key] = value?.[key];
-						}
-					});
-				});
+				this.profileSchemaService.formatFieldResponse({ formattedResponse, field });
 			}
 		});
 		return formattedResponse;

@@ -10,7 +10,7 @@ import {
 	INPUT_DEPENDENCY_ACTIONS,
 } from '@shared/constants/inputs';
 import { RegistrationFormExtendedFields, Schema } from '@shared/models/registration-form.model';
-import { generateDateObject } from '@shared/utilities/dates';
+import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { ALPHA_NUM_DASH_REGEX, ALPHA_NUM_REGEX, NAME_REGEX } from '@shared/constants/regex';
@@ -19,6 +19,7 @@ import { Profile } from '@shared/models/profile.model';
 import { USER_TYPES } from '@shared/constants/users';
 import { NOW } from '@shared/constants/general';
 import { PipeUtilsSchema, ProfileSchemaBuilderCustomViewFields } from '@shared/models/profile-schema-builder.model';
+import { isNotNullable } from '@shared/utilities/object';
 @Injectable({
 	providedIn: 'root',
 })
@@ -1085,5 +1086,23 @@ export class ProfileSchemaService {
 			],
 			apiCallKey: 'education',
 		};
+	}
+
+	formatFieldResponse({ formattedResponse, field }: { formattedResponse: any[]; field: any }): void {
+		field?.[field?.key]?.forEach((subChild: any, index: number) => {
+			Object.entries(subChild)?.forEach(([key, value]: [string, any]) => {
+				if (!formattedResponse[index]) {
+					formattedResponse[index] = {};
+				}
+				if (!isNotNullable(value?.[key])) {
+					return;
+				}
+				if (value.type === 'date') {
+					formattedResponse[index][key] = yearMonthDay(value?.[key]);
+				} else {
+					formattedResponse[index][key] = value?.[key];
+				}
+			});
+		});
 	}
 }
