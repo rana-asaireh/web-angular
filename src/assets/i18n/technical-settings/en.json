@@ -301,7 +301,7 @@
         "enable_share_with_client": "Enable share with Client Feature",
         "job_type":"Job Type",
         "enable_offer_expiration_date": "Enable Offer Expiration Date",
-        "composite_field_logic_enabled": "Enable Composite Field Logic",
+        "checklist_composite_field_logic_enabled": "Enable Composite Field Logic",
         "weighted_form_enabled": "Enable Weighted Form Stage",
         "enable_multi_period_joining_date_calendar":"Enable Multi-Period Joining Date Calendar",
         "enable_candidate_suggested_interview_dates": "Enable Candidate Suggested Interview Dates",

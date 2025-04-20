@@ -540,13 +540,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 					});
 				}
 			});
-			this.compositeInputFields =
-				this.itemObject?.additional_inputs?.map((input, index) => {
-					return {
-						_id: input._id,
-						...this.inputBuilderService.formatPayLoad(this.inputLevels.controls[index] as FormGroup),
-					};
-				}) || [];
+			this.compositeInputFields = this.initializeCompositeInputFields();
 
 			this.itemObject?.selectedCandidateNationalities?.forEach((nationality: any) => {
 				const nationalityExist = this.candidateNationalities.options?.find(country => {
@@ -587,7 +581,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 			this.additionalInputOptions = [...this.additionalInputOptions];
 		}
 		this.multiEmployerEnabled = websiteSettings.multi_employer_enabled;
-		this.isCompositeFieldLogicEnabled = websiteSettings.composite_field_logic_enabled;
+		this.isCompositeFieldLogicEnabled = websiteSettings.checklist_composite_field_logic_enabled;
 		this.inchargeOptions = Object.values(IN_CHARGE)
 			.filter(incharge => incharge !== IN_CHARGE.AGENCY || !this.multiEmployerEnabled)
 			.map((incharge: string) => {
@@ -613,6 +607,17 @@ export class StageChecklistItemFormComponent implements OnInit {
 		}
 		// Used to make sure approvers custom emails get filled on Edit.
 		this.isFormLoading = false;
+	}
+
+	initializeCompositeInputFields(): DynamicInput[] {
+		return (
+			this.itemObject?.additional_inputs?.map((input, index) => {
+				return {
+					_id: input._id,
+					...this.inputBuilderService.formatPayLoad(this.inputLevels.controls[index] as FormGroup),
+				};
+			}) || []
+		);
 	}
 
 	loadCustomEmail(): void {
