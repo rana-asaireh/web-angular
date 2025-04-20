@@ -4,7 +4,7 @@ import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dro
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { ApplicationDetailService } from '../../../../application-detail.service';
 import { TalentAcquisitionService } from '../../../../../services/talent-acquisition.service';
-import { SalaryPositionPayload, SalaryRange, SalaryScaleLevel } from '@shared/models/salary-scale.model';
+import { SalaryPosition, SalaryRange, SalaryScaleLevel } from '@shared/models/salary-scale.model';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { OfferLetter } from '@shared/models/offer-letter';
 import { Subject } from 'rxjs';
@@ -176,7 +176,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		from: number;
 		to: number;
 		showSalaryOutOfRangeWarning: boolean;
-		salaryPosition: SalaryPositionPayload;
+		salaryPosition: SalaryPosition;
 	} = {
 		label: '-',
 		from: 0,
@@ -1122,6 +1122,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 
 	getMatchedBenefits(): void {
 		this.calculateBenefits({ control: this.formGroup.get('salaryToBeOffer') });
+		this.calculateSalaryPosition();
 	}
 
 	replaceOfferVariablesAndPreview(): void {
@@ -1650,32 +1651,53 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			return '';
 		}
 		const { name = '', min = 0, average = 0, max = 0 } = salaryPosition;
-		let table = `<div>${this.tableStyle}<table class="main-table"><thead><tr>`;
+		let salaryPositionTable = `<div>${this.tableStyle}<table class="main-table"><thead><tr>`;
 		if (className === 'ltr' || !className) {
-			table += `
-				<th ${this.cellBorder} class="ltr">${name}</th>
-				<th ${this.cellBorder} class="ltr">Minimum</th>
-				<th ${this.cellBorder} class="ltr">Average</th>
-				<th ${this.cellBorder} class="ltr">Maximum</th>
+			salaryPositionTable += `
+				<th ${this.cellBorder} >${name}</th>
+				<th ${this.cellBorder} >Minimum</th>
+				<th ${this.cellBorder} >Average</th>
+				<th ${this.cellBorder} >Maximum</th>
 			`;
 		}
 		if (className === 'rtl') {
-			table += `
-				<th ${this.cellBorder} class="rtl">${name}</th>
-				<th ${this.cellBorder} class="rtl">الحد الأدنى</th>
-				<th ${this.cellBorder} class="rtl">المتوسط</th>
-				<th ${this.cellBorder} class="rtl">الحد الأقصى</th>
+			salaryPositionTable += `
+				<th ${this.cellBorder}>${name}</th>
+				<th ${this.cellBorder}>الحد الأدنى</th>
+				<th ${this.cellBorder}>المتوسط</th>
+				<th ${this.cellBorder}>الحد الأقصى</th>
 			`;
 		}
-		table += `</tr></thead><tbody><tr>`;
-		table += `
+		salaryPositionTable += `</tr></thead><tbody><tr>`;
+		salaryPositionTable += `
 			<td ${this.cellBorder}></td>
 			<td ${this.cellBorder}>${this.formatBenefitNumber(min, false)}</td>
 			<td ${this.cellBorder}>${this.formatBenefitNumber(average, false)}</td>
 			<td ${this.cellBorder}>${this.formatBenefitNumber(max, false)}</td>
 		`;
+		salaryPositionTable += '</tr></tbody></table></div>';
+		return salaryPositionTable;
+	}
 
-		table += `</tr></tbody></table></div>`;
-		return table;
+	calculateSalaryPosition(): void {
+		const params = {
+			units: this.salaryScaleSelectedUnits,
+			use_preferred_currency: this.preferredCurrency,
+		};
+
+		this.applicationDetailService
+			.calculateSalaryPosition({
+				applicationId: this.applicationId,
+				params,
+			})
+			.subscribe((data: SalaryPosition) => {
+				const { name, min, average, max } = data;
+				this.salaryScale.salaryPosition = {
+					name,
+					min,
+					average,
+					max,
+				};
+			});
 	}
 }
