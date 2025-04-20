@@ -14,7 +14,7 @@ import {
 	Output,
 	SimpleChanges,
 } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { FormArray, FormGroup } from '@angular/forms';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { TranslateService } from '@ngx-translate/core';
@@ -55,6 +55,7 @@ import { isNotNullable } from '@shared/utilities/object';
 import { generateReferenceCheckAnswer } from '@shared/utilities/reference-check-utils';
 import { ApplicationDetailService } from '@modules/admin/talent-acquisition/application-page/application-detail.service';
 import { JoiningDateFieldService } from '@shared/services/joining-date-field.service';
+import { ProfileSchemaService } from '@modules/v2/profile-v2/schemas/profile-schema.service';
 
 @Component({
 	selector: 'hyr-checklist-item',
@@ -131,6 +132,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		private integrationsService: IntegrationsService,
 		private applicationDetailService: ApplicationDetailService,
 		private joiningDateInputService: JoiningDateFieldService,
+		private profileSchemaService: ProfileSchemaService,
 	) {}
 
 	ngOnInit(): void {
@@ -1053,8 +1055,19 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		}
 	}
 
+	prepareAdditionalData(): any[] {
+		const formattedResponse: any[] = [];
+		(this.formGroup?.get('additional_data') as FormArray)
+			?.getRawValue()?.[0]
+			.fields.forEach((field: { [key in string]: any }) => {
+				this.profileSchemaService.formatFieldResponse({ formattedResponse, field });
+			});
+		return formattedResponse;
+	}
+
 	saveItem(extraPayload: any = {}): void {
 		this.isLoading = true;
+		const additionalData = this.prepareAdditionalData();
 		const updateChecklistItemPayload = {
 			stage_id: this.currentStage._id,
 			category_id: this.currentCategory._id,
@@ -1069,7 +1082,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			}),
 			...extraPayload,
 			hospital: this.formGroup?.value.hospital,
-			additional_data: this.formGroup?.value?.additional_data || [],
+			additional_data: additionalData || [],
 		};
 		// multiple or single choice and comment exists send comment
 		if (
