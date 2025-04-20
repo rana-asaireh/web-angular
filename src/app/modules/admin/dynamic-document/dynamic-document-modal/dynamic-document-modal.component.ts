@@ -57,6 +57,11 @@ export class DynamicDocumentModalComponent implements OnInit {
 						if (this.readOnly) {
 							this.disableInputs();
 						}
+						this.dynamicDocumentService.attachUploadEvents({
+							answer: (this.checkListItem?.input_definition?.answer as any) as {
+								[key: string]: string;
+							}[],
+						});
 					}, 0);
 				});
 		}

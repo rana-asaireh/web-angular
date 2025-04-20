@@ -32,12 +32,16 @@ import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
 import { Hospital } from '@shared/models/hospital.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { FileUploadAdapter } from '@shared/components/form-inputs/components/file-upload/file-upload.adapter';
+import { RecaptchaService } from '@modules/auth/recaptcha.service';
+import { UploadStatus } from 'ngx-awesome-uploader';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class DynamicDocumentService {
 	websiteSettings!: WebsiteSettings;
+	adapter = new FileUploadAdapter(this.http, this.currentUserService, this.recaptchaService);
 
 	constructor(
 		private http: HttpClient,
@@ -49,6 +53,7 @@ export class DynamicDocumentService {
 		private tableService: TableService,
 		private getFieldTranslation: getFieldTranslationPipe,
 		private websiteSettingsService: WebsiteSettingsService,
+		private recaptchaService: RecaptchaService,
 	) {
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 	}
@@ -688,5 +693,103 @@ export class DynamicDocumentService {
 				?.map(projectLocation => this.getFieldTranslation.transform(projectLocation, 'job_seeker'))
 				.join(comma) || ''
 		);
+	}
+
+	attachUploadEvents({ answer }: { answer: { [key: string]: string }[] }): void {
+		const firstAnswer = answer?.[0];
+		const parent = document.querySelector('hyr-html-preview')?.shadowRoot;
+		if (parent) {
+			const form = parent.querySelector('form');
+
+			const uploadImageInputs = (parent?.querySelectorAll('.image-container') ||
+				[]) as NodeListOf<HTMLDivElement>;
+			uploadImageInputs.forEach(imageContainer => {
+				imageContainer.style.height = '100%';
+				imageContainer.style.cursor = 'pointer';
+				imageContainer.style.position = 'relative';
+				const uploadInput = document.createElement('input');
+				uploadInput.type = 'file';
+				uploadInput.setAttribute('style', 'display:none');
+				uploadInput.setAttribute('accept', 'image/*');
+
+				const input = document.createElement('input');
+				input.name = imageContainer.id;
+				input.required = imageContainer.className?.includes('required');
+				input.setAttribute('style', 'display:none');
+
+				const imageLink = firstAnswer?.[imageContainer.id];
+				if (imageLink) {
+					imageContainer.innerHTML = this.generateImageElement({ fileKey: imageLink });
+					input.value = imageLink;
+				} else {
+					const imageElement = imageContainer.querySelector('img');
+					if (imageElement) {
+						input.value = imageElement.src.replace(apiPaths.files.getFile.replace('{file_key}', ''), '');
+					} else {
+						this.addUploadPlaceholder({ imageContainer });
+					}
+				}
+
+				form?.appendChild(input);
+
+				uploadInput.onchange = () => {
+					const file = uploadInput.files?.[0];
+					if (file) {
+						this.adapter
+							.uploadFile({
+								file,
+								fileName: file.name,
+							})
+							.subscribe(
+								(result: { status: UploadStatus; body: { file_key: string } }) => {
+									if (result?.status === UploadStatus.UPLOADED) {
+										input.value = result.body.file_key;
+										imageContainer.innerHTML = this.generateImageElement({
+											fileKey: result.body.file_key,
+										});
+										uploadInput.value = '';
+									}
+								},
+								() => {
+									uploadInput.value = '';
+								},
+							);
+					}
+				};
+
+				imageContainer.onclick = function () {
+					uploadInput.click();
+				};
+
+				const cancelButton = document.createElement('button');
+				cancelButton.appendChild(document.createTextNode('-'));
+				cancelButton.type = 'button';
+				cancelButton.setAttribute(
+					'style',
+					'position:absolute; cursor:pointer; top:0;right:0; color: #ffffff;background-color: var(--red);border-color: var(--red);border:1px solid transparent;outline: none;border-radius:0.375rem;font-weight:bold;',
+				);
+				cancelButton.onclick = clickEvent => {
+					clickEvent.stopPropagation();
+					input.value = '';
+					const uploadedImage = imageContainer.querySelector('img');
+					if (uploadedImage) {
+						imageContainer.removeChild(uploadedImage);
+						this.addUploadPlaceholder({ imageContainer });
+					}
+				};
+				imageContainer.appendChild(cancelButton);
+			});
+		}
+	}
+
+	addUploadPlaceholder({ imageContainer }: { imageContainer: HTMLDivElement }): void {
+		const placeholderDiv = document.createElement('div');
+		placeholderDiv.className = 'd-flex justify-content-center align-items-center w-100 h-100';
+		placeholderDiv.innerHTML = this.translateService.instant('settings.dynamic_document.click_to_upload');
+		imageContainer.appendChild(placeholderDiv);
+	}
+
+	generateImageElement({ fileKey }: { fileKey: string }): string {
+		return `<img src="${apiPaths.files.getFile.replace('{file_key}', fileKey)}" />`;
 	}
 }
