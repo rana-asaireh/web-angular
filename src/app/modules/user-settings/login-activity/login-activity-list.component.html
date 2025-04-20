@@ -11,14 +11,20 @@
 		</hyr-button>
 	</div>
 
-	<hyr-login-activity-item *ngFor="let session of sessions" [session]="session" (logout)="logout(session)">
+	<hyr-login-activity-item
+		*ngFor="let session of sessions; let isLastSession = last"
+		[session]="session"
+		(logout)="logout(session)"
+		[showBorder]="!isLastSession"
+	>
 	</hyr-login-activity-item>
 
 	<hyr-pagination
+		*ngIf="!!sessions.length"
 		(valueChange)="changePage($event)"
 		[page]="paginationService.pagination.page"
 		[collectionSize]="paginationService.pagination.collectionSize"
 		[pageSize]="paginationService.pagination.pageSize"
-		class="d-flex align-items-end justify-content-end flex-fill text-capitalize my-3"
+		class="d-flex justify-content-end text-capitalize flex-fill mb-3"
 	></hyr-pagination>
 </div>

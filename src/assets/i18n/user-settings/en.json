@@ -23,7 +23,6 @@
         "logout_modal_title":"Log Out Session",
         "logout_modal_body":"Are you sure you want to log out from this session?",
         "logout_all_modal_title":"Log Out from All Sessions",
-        "logout_all_modal_body":" This will log you out from all active sessions on all devices, except your current one. Are you sure you want to continue?",
-        "current_active_session":"Current Active Session"
+        "logout_all_modal_body":" This will log you out from all active sessions on all devices, except your current one. Are you sure you want to continue?"
     }
 }

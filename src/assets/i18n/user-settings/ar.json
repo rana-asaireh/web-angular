@@ -9,14 +9,14 @@
         "multi_factor_authentication_disable_button_label": "تعطيل المصادقة متعددة العوامل",
         "integration_settings": "إعدادات الخدمات",
         "mircosot_authentication": "مصادقة مايكروسوفت",
-        "login": "تسجيل الدخول",
+        "login": "ت سجيل الدخول",
         "logout": "تسجيل الخروج",
         "authenticated_at": "تمت المصادقة في",
         "account_connected_successfully": "تم ربط الحساب بنجاح",
         "account_disconnected_successfully": "تم الغاء الحساب بنجاح",
         "error_while_logging_in_to_microsoft": "حدث خطأ أثناء تسجيل الدخول الى حساب مايكروسوفت الخاص بك",
         "update_profile":"تعديل الملف الشخصي",
-        "login_activity": "نشاط تسجيل الدخول",
+        "login_activity": "سجل عمليات الدخول",
         "logout_all":"تسجيل الخروج من جميع الجلسات النشطة",
         "current_session":"الجلسة الحالية",
         "active":"نشطة",
@@ -24,7 +24,6 @@
         "logout_modal_title":"تسجيل الخروج من الجلسة",
         "logout_modal_body":" هل أنت متأكد أنك تريد تسجيل الخروج من هذه الجلسة؟",
         "logout_all_modal_title":"تسجيل الخروج من جميع الجلسات؟",
-        "logout_all_modal_body":"سيتم تسجيل خروجك من جميع الجلسات النشطة على جميع الأجهزة، باستثناء جهازك الحالي. هل أنت متأكد أنك تريد المتابعة؟",
-        "current_active_session":"الجلسة النشطة الحالية"
+        "logout_all_modal_body":"سيتم تسجيل خروجك من جميع الجلسات النشطة على جميع الأجهزة، باستثناء جهازك الحالي. هل أنت متأكد أنك تريد المتابعة؟"
     }
 }

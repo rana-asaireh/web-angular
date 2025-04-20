@@ -1,4 +1,7 @@
-<div class="border-1 border-bottom py-3 d-flex justify-content-between align-items-center">
+<div
+	class="py-3 d-flex justify-content-between align-items-center"
+	[ngClass]="{ 'border-1 border-bottom': showBorder }"
+>
 	<div class="line-height-24">
 		<p
 			class="m-0 font-weight-bold"

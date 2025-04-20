@@ -28,7 +28,6 @@ export class LoginActivityListComponent implements OnInit {
 
 	initializeListPagination(): void {
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
-			console.log('params', params);
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.getLoginActivityList({ page: this.paginationService.pagination.page });
 		});

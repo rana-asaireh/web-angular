@@ -10,6 +10,7 @@ import { TranslateService } from '@ngx-translate/core';
 })
 export class LoginActivityItemComponent {
 	@Input() session!: Session;
+	@Input() showBorder = true;
 	@Output() logout = new EventEmitter<void>();
 
 	constructor(private translateService: TranslateService, private userSettingsService: UserSettingsService) {}
