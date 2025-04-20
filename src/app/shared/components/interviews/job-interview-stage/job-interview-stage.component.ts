@@ -505,7 +505,7 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 	}> {
 		const modal =
 			this.isCandidateSuggestedInterviewDatesEnabled || action === INTERVIEWS_ACTION.ACCEPT
-				? this.interviewService.openAcceptProfileModal(submitLabel, title)
+				? this.interviewService.openAcceptProfileModal({ submitLabel, title })
 				: this.modalService.open(ReasonForRejectionComponent, {
 						ariaLabelledBy: 'modal-basic-title',
 						centered: true,

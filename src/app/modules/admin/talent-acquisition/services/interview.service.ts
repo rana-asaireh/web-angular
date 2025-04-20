@@ -662,7 +662,7 @@ export class InterviewService {
 		return modalReference;
 	}
 
-	openAcceptProfileModal(submitLabel?: string, title?: string): NgbModalRef {
+	openAcceptProfileModal({ submitLabel, title }: { submitLabel?: string; title?: string } = {}): NgbModalRef {
 		//TODO: move it to shared compoent and unify it across all other composnents where it is used.
 		const modalReference = this.modalService.open(AcceptProfileModalComponent);
 		const componentInstance = modalReference.componentInstance;
