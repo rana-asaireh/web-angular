@@ -148,19 +148,16 @@ export class AuthService {
 	 * @return Observable
 	 */
 	resetPassword(restPasswordData: any): Observable<any> {
-		return this.http
-			.put(
-				apiPaths.auth.restPassword
-					.replace('{id}', restPasswordData.userId)
-					.replace('{token}', restPasswordData.token),
-				restPasswordData,
-				this.httpOptions,
-			)
-			.pipe(
-				map((data: any) => {
-					return data;
-				}),
-			);
+		const { userId, token, withLogOut } = restPasswordData;
+		let url = apiPaths.auth.restPassword.replace('{id}', userId).replace('{token}', token);
+		if (withLogOut) {
+			url += '&with_logout=true';
+		}
+		return this.http.put(url, restPasswordData, this.httpOptions).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
 	}
 
 	/**

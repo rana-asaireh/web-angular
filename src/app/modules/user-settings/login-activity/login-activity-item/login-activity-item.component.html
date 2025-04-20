@@ -8,9 +8,8 @@
 			}"
 		>
 			{{
-				isCurrentSession
-					? 'user_settings.current_active_session'
-					: ('user_settings.' + session.status | translate)
+				(isCurrentSession ? 'user_settings.current_active_session' : 'user_settings.' + session.status)
+					| translate
 			}}
 		</p>
 		<p class="font-weight-bold m-0">{{ session.country }}</p>
