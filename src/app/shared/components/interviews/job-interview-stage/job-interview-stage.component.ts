@@ -369,13 +369,13 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 					selectedSlot: null,
 					reason: interviewRejectReason,
 					extraFieldValues: extra_fields,
-					rescheduleData:
-						dates && timezone
-							? {
-									dates,
-									timezone,
-							  }
-							: undefined,
+					...(dates &&
+						timezone && {
+							rescheduleData: {
+								dates,
+								timezone,
+							},
+						}),
 				});
 			})
 			.catch(() => {
