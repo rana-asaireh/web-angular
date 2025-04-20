@@ -326,11 +326,13 @@ export class CurrentUserService {
 				event: GOOGLE_TAGS_EVENTS.USER_LOGOUT,
 			});
 		}
-		this.removeUserDataFromLocalStorage();
-		this.pushDataLayer({ event: GOOGLE_TAGS_EVENTS.CLEAR_DATA });
-		if (withNavigationToAuth) {
-			window.location.href = `${window.location.origin}${path}`;
-		}
+		this.logOutSession({}).subscribe(() => {
+			this.removeUserDataFromLocalStorage();
+			this.pushDataLayer({ event: GOOGLE_TAGS_EVENTS.CLEAR_DATA });
+			if (withNavigationToAuth) {
+				window.location.href = `${window.location.origin}${path}`;
+			}
+		});
 	}
 	logOutSession({ sessionId }: { sessionId?: string }): Observable<any> {
 		const currentUserId = this.getUserData()?.user?._id;

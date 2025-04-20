@@ -14,8 +14,12 @@ export class LoginActivityItemComponent {
 
 	constructor(private translateService: TranslateService, private userSettingsService: UserSettingsService) {}
 
-	get isActive(): boolean {
-		return this.session.status === 'active';
+	get isActiveSession(): boolean {
+		return this.session?.status === 'active';
+	}
+
+	get isCurrentSession(): boolean {
+		return this.session?.is_current;
 	}
 
 	logoutSession(): void {

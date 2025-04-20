@@ -3,11 +3,15 @@
 		<p
 			class="m-0 font-weight-bold"
 			[ngClass]="{
-				'text-success': isActive,
-				'text-danger': !isActive
+				'text-success': isActiveSession,
+				'text-danger': !isActiveSession
 			}"
 		>
-			{{ 'user_settings.' + session.status | translate }}
+			{{
+				isCurrentSession
+					? 'user_settings.current_active_session'
+					: ('user_settings.' + session.status | translate)
+			}}
 		</p>
 		<p class="font-weight-bold m-0">{{ session.country }}</p>
 		<p class="m-0">{{ session.ip }}</p>
@@ -15,7 +19,7 @@
 	</div>
 
 	<hyr-button
-		*ngIf="isActive && !session?.is_current"
+		*ngIf="isActiveSession && !isCurrentSession"
 		[block]="true"
 		size="btn-lg"
 		(click)="logoutSession()"
