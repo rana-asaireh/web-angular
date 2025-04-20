@@ -182,6 +182,7 @@ export interface WebsiteSettings {
 	google_meet_settings: ActiveService;
 	enable_salary_scale_on_shortlist_candidate: boolean;
 	enable_auto_bcc_recruiters_on_candidate_emails: boolean;
+	checklist_composite_field_logic_enabled: boolean;
 }
 
 export type WebsiteSettingsTranslationsFields = {

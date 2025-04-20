@@ -56,6 +56,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 	@Input() editMode = false;
 	@Input() salaryScaleLevels: SalaryScaleLevel[] = [];
 	form: FormGroup | null = null;
+	isCompositeFieldLogicEnabled = false;
 	modalSchema: ModalWrapper = { isHeaderWithBorder: true, withPadding: false };
 	joiningDates?: SelectedDate[];
 	availableInputTypes = [
@@ -519,6 +520,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 		'officerCanConfirm',
 		'officer_approvers',
 	];
+	compositeInputFields: DynamicInput[] = [];
 
 	constructor(
 		public modal: NgbActiveModal,
@@ -558,6 +560,8 @@ export class StageChecklistItemFormComponent implements OnInit {
 					});
 				}
 			});
+			this.compositeInputFields = this.initializeCompositeInputFields();
+
 			this.itemObject?.selectedCandidateNationalities?.forEach((nationality: any) => {
 				const nationalityExist = this.candidateNationalities.options?.find(country => {
 					return country.key === nationality.key;
@@ -597,6 +601,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 			this.additionalInputOptions = [...this.additionalInputOptions];
 		}
 		this.multiEmployerEnabled = websiteSettings.multi_employer_enabled;
+		this.isCompositeFieldLogicEnabled = websiteSettings.checklist_composite_field_logic_enabled;
 		this.inchargeOptions = Object.values(IN_CHARGE)
 			.filter(incharge => incharge !== IN_CHARGE.AGENCY || !this.multiEmployerEnabled)
 			.map((incharge: string) => {
@@ -623,6 +628,17 @@ export class StageChecklistItemFormComponent implements OnInit {
 		// Used to make sure approvers custom emails get filled on Edit.
 		this.isFormLoading = false;
 		this.inChargeCheckBoxUpdated();
+	}
+
+	initializeCompositeInputFields(): DynamicInput[] {
+		return (
+			this.itemObject?.additional_inputs?.map((input, index) => {
+				return {
+					_id: input._id,
+					...this.inputBuilderService.formatPayLoad(this.inputLevels.controls[index] as FormGroup),
+				};
+			}) || []
+		);
 	}
 
 	loadCustomEmail(): void {
