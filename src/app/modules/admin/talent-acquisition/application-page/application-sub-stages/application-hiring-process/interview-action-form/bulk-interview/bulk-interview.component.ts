@@ -70,6 +70,7 @@ import { InterviewService } from 'src/app/modules/admin/talent-acquisition/servi
 import { ExtraFieldsService } from '@v2/extra-fields-v2/services/extra-fields.service';
 import { ExtraFieldValue } from '@shared/models/extra-field.model';
 import { EXTRA_FIELD_GROUP } from '@shared/constants/extra-fields';
+import { print } from '@shared/utilities/print';
 
 @Component({
 	selector: 'hyr-bulk-interview',
@@ -209,6 +210,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 	extraFieldValues: ExtraFieldValue[] = [];
 	canRecruiterAcceptInterview = false;
 	activeInterviewResponse!: Response | undefined;
+	print = print;
 
 	constructor(
 		public activeModal: NgbActiveModal,
