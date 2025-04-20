@@ -1,4 +1,9 @@
-<hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="confirmClicked()" (closeButtonClicked)="closeClicked()">
+<hyr-modal-wrapper
+	[modalSchema]="modalSchema"
+	(submitClicked)="confirmClicked()"
+	(closeButtonClicked)="closeClicked()"
+	[isLoading]="loading"
+>
 	<ng-template #itemTemplate>
 		<div class="form-group">
 			<hyr-form-input [input]="comment" [form]="formGroup"></hyr-form-input>

@@ -12,6 +12,7 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { TranslateService } from '@ngx-translate/core';
+import { AcceptProfileModalPayload } from '@shared/models/accept-profile-modal.model';
 
 @Component({
 	selector: 'hyr-accept-profile-modal',
@@ -19,6 +20,8 @@ import { TranslateService } from '@ngx-translate/core';
 	styleUrls: ['./accept-profile-modal.component.scss'],
 })
 export class AcceptProfileModalComponent implements OnInit {
+	@Input() onAcceptReject!: (result: AcceptProfileModalPayload) => void;
+	@Input() isLoading = false;
 	formGroup = new FormGroup({ suggestedDates: this.fb.array([]) });
 	@Input() shouldAddDefaultDate = true;
 	@Input() title?: string;
@@ -135,18 +138,15 @@ export class AcceptProfileModalComponent implements OnInit {
 	confirmClicked(): void {
 		this.formGroup.markAllAsTouched();
 		if (this.formGroup.valid) {
-			let modalResult: { reason?: string; dates?: Date[] } = {};
 			if (this.suggestedDates?.controls?.length) {
-				modalResult = this.formatResponse();
+				this.onAcceptReject(this.formatResponse());
 			} else {
 				const { comment, reason } = this.formGroup.value;
-				modalResult.reason = comment || reason;
+				this.onAcceptReject({ comment: comment || reason });
 			}
-
-			this.modal.close(modalResult);
 		}
 	}
-	formatResponse(): { dates: Date[]; comment?: string; reason?: string } {
+	formatResponse(): AcceptProfileModalPayload {
 		const formattedDate = this.formGroup.value.suggestedDates.map(
 			(suggestedDate: {
 				date: { year: number; month: number; day: number };
