@@ -23,6 +23,8 @@ import { capitalizeSentences } from '@shared/utilities/string';
 import { REDIRECT_AFTER_LONG_TIME, OFFER_INVITATION_STATUS, SHARED_ITEM_STATUS } from '@shared/constants/general';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { OfferRequisitionService } from '@modules/admin/offer-settings/offer-requisition/services/offer-requisition.service';
+import { ProfileService } from '@modules/v2/profile-v2/services/profile.service';
+import { EducationInformation } from '@shared/models/profile.model';
 @Component({
 	selector: 'hyr-quick-shared-approve',
 	templateUrl: './quick-shared-approve.component.html',
@@ -36,6 +38,7 @@ export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 		INTERVIEW_ACTION: 'interview-action',
 		CANDIDATE_OFFER_ACTION: 'candidate-offer-action',
 		ON_SITE_SIGNATURE: 'on-site-signature',
+		UPDATE_EDUCATION_INFORMATION: 'update-education-information',
 	};
 	application!: Applicant;
 	jobSeeker!: JobSeeker;
@@ -88,6 +91,7 @@ export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 		private router: Router,
 		private offerRequisitionService: OfferRequisitionService,
 		private currentUserService: CurrentUserService,
+		private profileService: ProfileService,
 	) {}
 
 	ngOnInit(): void {
@@ -601,5 +605,25 @@ export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 
 	ngOnDestroy(): void {
 		this.destroyNavigationTimeout();
+	}
+
+	updateEducationInformation({ education_information }: { education_information: EducationInformation }): void {
+		this.isLoading = true;
+		this.profileService
+			.updateEducationInformation({
+				candidate_id: this.approver._id,
+				education_information,
+			})
+			.subscribe({
+				next: () => {
+					this.isLoading = false;
+					this.showPublicAction = false;
+					this.toastService.showToastMessage({ message: 'fields_list.education_update_success' });
+					this.automaticallyNavigateToDefaultUserPage();
+				},
+				error: () => {
+					this.isLoading = false;
+				},
+			});
 	}
 }
