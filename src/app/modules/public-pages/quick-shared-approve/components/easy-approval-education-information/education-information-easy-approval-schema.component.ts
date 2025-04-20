@@ -33,7 +33,7 @@ export class EducationInformationEasyApprovalSchemaComponent implements OnInit {
 	}
 
 	initializeRegistrationFormStep(): void {
-		this.addCustomInputsToChildrenSchema();
+		this.applyRegistrationFormDependenciesAndCustomFields();
 		this.registrationFormStep = {
 			order: 0,
 			steps_count: 0,
@@ -41,9 +41,13 @@ export class EducationInformationEasyApprovalSchemaComponent implements OnInit {
 		};
 	}
 
-	addCustomInputsToChildrenSchema(): void {
+	applyRegistrationFormDependenciesAndCustomFields(): void {
 		if (this.educationInformationEasyApprovalSchema.fields[0].children) {
-			const customInputs = this.getCustomInputs();
+			const educationInformation = this.getEducationInformationFromRegistrationForm();
+			const customInputs = educationInformation?.children?.filter(child => !child.pre_defined) || [];
+			if (educationInformation) {
+				this.applyDependenciesFromRegistrationForm({ educationInformation });
+			}
 			this.educationInformationEasyApprovalSchema.fields[0].children = [
 				...this.educationInformationEasyApprovalSchema.fields[0].children,
 				...customInputs,
@@ -51,17 +55,29 @@ export class EducationInformationEasyApprovalSchemaComponent implements OnInit {
 		}
 	}
 
-	getCustomInputs(): DynamicInput[] {
+	getEducationInformationFromRegistrationForm(): DynamicInput | undefined {
 		for (const step of this.fields.registration_form.steps) {
 			for (const section of step.sections) {
 				for (const field of section.fields) {
 					if (field.key === 'education_information' && field.type === COMPOSITE) {
-						return field.children?.filter(child => !child.pre_defined) || [];
+						return field;
 					}
 				}
 			}
 		}
-		return [];
+		return undefined;
+	}
+
+	applyDependenciesFromRegistrationForm({ educationInformation }: { educationInformation: DynamicInput }): void {
+		this.educationInformationEasyApprovalSchema?.fields[0]?.children?.forEach((childFromSchema: DynamicInput) => {
+			const inputFieldFromRegistrationForm = educationInformation?.children?.find(
+				childFromRegistrationForm => childFromSchema.key === childFromRegistrationForm.key,
+			);
+			if (inputFieldFromRegistrationForm) {
+				childFromSchema.dependency = inputFieldFromRegistrationForm.dependency || [];
+				childFromSchema._id = inputFieldFromRegistrationForm._id;
+			}
+		});
 	}
 
 	submit(): void {
