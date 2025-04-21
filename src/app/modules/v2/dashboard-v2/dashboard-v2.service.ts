@@ -11,9 +11,9 @@ import { AgePipe } from '@shared/pipes/age.pipe';
 import {
 	DashboardOffersList,
 	DashboardTableRow,
+	JobSourcingItem,
 	JobsTitlesList,
 	LastStageJobsResponse,
-	JobSourcingItem,
 } from '@shared/models/dashboard-data.model';
 import { DASHBOARD_JOB_STATUS } from '@shared/constants/jobs';
 import { DropdownItem } from '@shared/models/dropdown-list-item.model';
