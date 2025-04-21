@@ -374,11 +374,11 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 					if (field.children?.length) {
 						subFieldIndex = field.children.findIndex((subField: DynamicInput) => {
 							//HYR-9931 added key because id could be changed from backend  , this one is applied STC Client.
-							return subField._id || subField?.key === targetInputId;
+							return (subField._id || subField?.key) === targetInputId;
 						});
 					}
 					//HYR-9931 added .key because the id could be changed from backend , this one is applied to STC Client. to add dependency for composites in onboarding stage
-					return field._id || field?.key === targetInputId || subFieldIndex > -1;
+					return (field._id || field?.key) === targetInputId || subFieldIndex > -1;
 				});
 				return {
 					fieldIndex,
