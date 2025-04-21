@@ -12,11 +12,15 @@ export class JobPostApplicationStatusComponent implements OnInit {
 	constructor(private landingPageService: LandingPageService) {}
 
 	ngOnInit(): void {
+		this.getTotalPublishedJobsCountAndTotalJobApplicationsCount();
+	}
+
+	getTotalPublishedJobsCountAndTotalJobApplicationsCount = () => {
 		this.landingPageService
 			.getPublicJobPostAndApplicationsStatus()
 			.subscribe(([totalPublishedJobsCount, totalJobApplicationsCount]) => {
 				this.totalJobApplicationsCount = totalJobApplicationsCount?.total_job_applications;
 				this.totalPublishedJobsCount = totalPublishedJobsCount?.total_published_jobs;
 			});
-	}
+	};
 }
