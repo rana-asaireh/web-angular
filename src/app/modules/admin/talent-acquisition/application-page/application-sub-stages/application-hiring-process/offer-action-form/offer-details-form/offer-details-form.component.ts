@@ -1441,7 +1441,9 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			},
 			{
 				name: '${Salary_position}',
-				value: this.generateSalaryPosition({ salaryPosition: this.salaryScale?.salaryPosition }),
+				value: this.generateSalaryPosition({
+					...this.salaryScale?.salaryPosition,
+				}),
 			},
 			{
 				name: '${Salary_Scale_Units_Ltr}',
@@ -1648,14 +1650,19 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		return [firstName, fatherName, grandFatherName, lastName].filter(Boolean).join(' ');
 	}
 
-	generateSalaryPosition(
-		{ salaryPosition }: { salaryPosition?: { name?: string; min?: number; average?: number; max?: number } },
-		className: string = '',
-	): string {
-		if (!salaryPosition) {
-			return '';
-		}
-		const { name = '', min, average, max } = salaryPosition;
+	generateSalaryPosition({
+		name,
+		min,
+		average,
+		max,
+		className = '',
+	}: {
+		name?: string;
+		min?: number;
+		average?: number;
+		max?: number;
+		className?: string;
+	}): string {
 		let salaryPositionTable = `<div>${this.tableStyle}<table class="main-table"><thead><tr>`;
 		if (className === 'ltr' || !className) {
 			salaryPositionTable += `
