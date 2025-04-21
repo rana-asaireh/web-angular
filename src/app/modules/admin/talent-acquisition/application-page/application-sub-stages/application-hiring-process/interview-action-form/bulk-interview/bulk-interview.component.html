@@ -17,12 +17,9 @@
 					<hyr-button
 						icon="ri-printer-fill"
 						(clicked)="print({ areaIdName: 'evaluationResult' })"
-						label="others.print_interview"
+						label="talent_acquisition.print_interview"
 						type="btn-secondary"
-						*ngIf="
-							(!activeInterviewResponse || activeInterviewResponse?.accepted) &&
-							isPrintInterviewDetailsEnabled
-						"
+						*ngIf="activeInterviewResponse && isPrintInterviewDetailsEnabled && !editMode"
 					></hyr-button>
 					<hyr-button
 						*ngIf="microsoftSettingsEnabled && evaluationFormInputs?.length"
