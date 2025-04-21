@@ -850,6 +850,7 @@
         "reference_feedback": "Reference Feedback",
         "referrer_name": "Reference Check Name",
         "referrer_email": "Reference Check Email",
-        "reference_check": "Reference Check"
+        "reference_check": "Reference Check",
+        "print_interview": "Print interview"
     }
 }

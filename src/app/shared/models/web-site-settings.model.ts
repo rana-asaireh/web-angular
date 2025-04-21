@@ -180,6 +180,7 @@ export interface WebsiteSettings {
 	weighted_form_enabled: boolean;
 	enable_candidate_suggested_interview_dates: boolean;
 	enable_multi_period_joining_date_calendar: boolean;
+	enable_print_interview_details: boolean;
 }
 
 export type WebsiteSettingsTranslationsFields = {

@@ -211,6 +211,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 	canRecruiterAcceptInterview = false;
 	activeInterviewResponse!: Response | undefined;
 	print = print;
+	isPrintInterviewDetailsEnabled = false;
 
 	constructor(
 		public activeModal: NgbActiveModal,
@@ -270,6 +271,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 		if (this.websiteSettings.interview_evaluation_approval_enabled) {
 			this.loadApprovers();
 		}
+		this.isPrintInterviewDetailsEnabled = this.websiteSettings.enable_print_interview_details;
 	}
 
 	loadApprovers(): void {
