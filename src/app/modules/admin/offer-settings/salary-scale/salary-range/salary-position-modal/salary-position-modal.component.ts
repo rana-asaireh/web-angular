@@ -107,39 +107,40 @@ export class SalaryPositionModalComponent implements OnInit {
 
 	onSubmit(): void {
 		this.formGroup.markAllAsTouched();
-		if (this.formGroup.valid) {
-			const formData = this.formGroup.getRawValue();
-			const { range_from, range_to, units } = this.salaryRange ?? {};
-			const { positionName, minSalary, maxSalary, avgSalary } = formData;
-			const payload: SalaryRangePayLoad = {
-				salary_position: {
-					_id: this.salaryRange?._id,
-					name: positionName,
-					min: minSalary,
-					max: maxSalary,
-					average: avgSalary,
-				},
-				units: units?.map(unit => unit._id) ?? [],
-				range_from: range_from ?? 0,
-				range_to: range_to ?? 0,
-			};
+		if (!this.formGroup.valid) {
+			return;
+		}
+		const formData = this.formGroup.getRawValue();
+		const { range_from, range_to, units } = this.salaryRange ?? {};
+		const { positionName, minSalary, maxSalary, avgSalary } = formData;
+		const payload: SalaryRangePayLoad = {
+			salary_position: {
+				_id: this.salaryRange?._id,
+				name: positionName,
+				min: minSalary,
+				max: maxSalary,
+				average: avgSalary,
+			},
+			units: units?.map(unit => unit._id) ?? [],
+			range_from: range_from ?? 0,
+			range_to: range_to ?? 0,
+		};
 
-			const successCallback = () => {
-				this.toastService.showToastMessage({
-					message: this.translateService.instant(
-						'settings.offer_settings.salary_scale.range_updated_successfully',
-					),
-				});
-				this.modal.close();
-				this.loading = false;
-			};
+		const successCallback = () => {
+			this.toastService.showToastMessage({
+				message: this.translateService.instant(
+					'settings.offer_settings.salary_scale.range_updated_successfully',
+				),
+			});
+			this.modal.close();
+			this.loading = false;
+		};
 
-			if (this.salaryRange?._id) {
-				payload._id = this.salaryRange._id;
-				this.salaryRangeService.update(payload).subscribe(successCallback);
-			} else {
-				this.salaryRangeService.createNew(payload).subscribe(successCallback);
-			}
+		if (this.salaryRange?._id) {
+			payload._id = this.salaryRange._id;
+			this.salaryRangeService.update(payload).subscribe(successCallback);
+		} else {
+			this.salaryRangeService.createNew(payload).subscribe(successCallback);
 		}
 	}
 
