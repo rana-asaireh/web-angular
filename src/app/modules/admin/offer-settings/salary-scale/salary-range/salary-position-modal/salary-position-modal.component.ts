@@ -3,13 +3,11 @@ import { FormControl, FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { SalaryRange, SalaryRangePayLoad, SalaryScaleLevel } from '@shared/models/salary-scale.model';
-import { SalaryScaleService } from '../../service/salary-scale.service';
 import { SalaryRangeService } from '../salary-range.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
-import { ApplicationDetailService } from '@modules/admin/talent-acquisition/application-page/application-detail.service';
 import { TranslateService } from '@ngx-translate/core';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
@@ -20,12 +18,12 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 	styleUrls: ['./salary-position-modal.component.scss'],
 })
 export class SalaryPositionModalComponent implements OnInit {
+	@Input() salaryRange: SalaryRange | null = null;
 	salaryScaleLevels: SalaryScaleLevel[] = [];
 	loading = false;
 	formGroup = new FormGroup({});
 	websiteSettings!: WebsiteSettings;
 	modal: NgbActiveModal;
-	@Input() salaryRange: SalaryRange | null = null;
 	title = '';
 	modalSchema: ModalWrapper = {};
 	currentLang = '';
@@ -58,12 +56,10 @@ export class SalaryPositionModalComponent implements OnInit {
 	];
 
 	constructor(
-		private salaryScaleService: SalaryScaleService,
 		public activeModal: NgbActiveModal,
 		private salaryRangeService: SalaryRangeService,
 		private toastService: ToastService,
 		private currentUserService: CurrentUserService,
-		private applicationDetailService: ApplicationDetailService,
 		private translateService: TranslateService,
 		private websiteSettingsService: WebsiteSettingsService,
 	) {
@@ -74,21 +70,8 @@ export class SalaryPositionModalComponent implements OnInit {
 		this.currentLang = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.generateSalaryPositionInputsWithCurrency();
-		this.getSalaryScaleLevels();
-		this.initializeModalSchema();
-		this.getSalaryScaleUnits();
 		this.initializeForm();
-	}
-
-	initializeModalSchema(): void {
-		this.modalSchema = {
-			title: this.salaryRange
-				? 'settings.offer_settings.edit_salary_position'
-				: 'settings.offer_settings.add_salary_position',
-			submitLabel: 'others.ok',
-			withPadding: false,
-			scrollable: false,
-		};
+		this.initializeModalSchema();
 	}
 
 	initializeForm(): void {
@@ -111,10 +94,15 @@ export class SalaryPositionModalComponent implements OnInit {
 		});
 	}
 
-	getSalaryScaleUnits(): void {
-		this.applicationDetailService.getSalaryScaleUnits().subscribe((scalesLevelsList: SalaryScaleLevel[]) => {
-			this.salaryScaleLevels = scalesLevelsList;
-		});
+	initializeModalSchema(): void {
+		this.modalSchema = {
+			title: this.salaryRange
+				? 'settings.offer_settings.edit_salary_position'
+				: 'settings.offer_settings.add_salary_position',
+			submitLabel: 'others.ok',
+			withPadding: false,
+			scrollable: false,
+		};
 	}
 
 	onSubmit(): void {
@@ -125,6 +113,7 @@ export class SalaryPositionModalComponent implements OnInit {
 			const { positionName, minSalary, maxSalary, avgSalary } = formData;
 			const payload: SalaryRangePayLoad = {
 				salary_position: {
+					_id: this.salaryRange?._id,
 					name: positionName,
 					min: minSalary,
 					max: maxSalary,
@@ -135,48 +124,23 @@ export class SalaryPositionModalComponent implements OnInit {
 				range_to: range_to ?? 0,
 			};
 
-			if (this.salaryRange) {
-				payload._id = this.salaryRange._id;
-				this.loading = true;
-				this.salaryRangeService.update(payload).subscribe(() => {
-					this.toastService.showToastMessage({
-						message: this.translateService.instant(
-							'settings.offer_settings.salary_scale.range_updated_successfully',
-						),
-					});
+			const successCallback = () => {
+				this.toastService.showToastMessage({
+					message: this.translateService.instant(
+						'settings.offer_settings.salary_scale.range_updated_successfully',
+					),
+				});
+				this.modal.close();
+				this.loading = false;
+			};
 
-					this.modal.close();
-					this.loading = false;
-				});
+			if (this.salaryRange?._id) {
+				payload._id = this.salaryRange._id;
+				this.salaryRangeService.update(payload).subscribe(successCallback);
 			} else {
-				this.loading = true;
-				this.salaryRangeService.createNew(payload).subscribe(() => {
-					this.toastService.showToastMessage({
-						message: this.translateService.instant(
-							'settings.offer_settings.salary_scale.range_updated_successfully',
-						),
-					});
-					this.modal.close();
-					this.loading = false;
-				});
+				this.salaryRangeService.createNew(payload).subscribe(successCallback);
 			}
 		}
-	}
-
-	getSalaryScaleLevels(): void {
-		this.salaryScaleService.getSalaryScaleLevels().subscribe(result => {
-			this.salaryScaleLevels = result.map(level => {
-				return {
-					...level,
-					units: level.units.map(unit => {
-						return {
-							...unit,
-							name: unit?.translations[this.currentLang]?.name || unit.name,
-						};
-					}),
-				};
-			});
-		});
 	}
 
 	generateSalaryPositionInputsWithCurrency(): void {

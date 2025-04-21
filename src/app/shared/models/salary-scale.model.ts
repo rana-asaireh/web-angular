@@ -41,6 +41,7 @@ export interface SalaryRangePayLoad {
 }
 
 export interface SalaryPosition {
+	_id?: string;
 	name?: string;
 	min?: number;
 	max?: number;
