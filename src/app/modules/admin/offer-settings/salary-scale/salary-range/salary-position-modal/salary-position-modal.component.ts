@@ -29,6 +29,7 @@ export class SalaryPositionModalComponent implements OnInit {
 	title = '';
 	modalSchema: ModalWrapper = {};
 	currentLang = '';
+	salaryPositionFieldsWithCurrency: DynamicInput[] = [];
 
 	salaryInputs: DynamicInput[] = [
 		{
@@ -72,6 +73,7 @@ export class SalaryPositionModalComponent implements OnInit {
 	ngOnInit(): void {
 		this.currentLang = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		this.generateSalaryPositionInputsWithCurrency();
 		this.getSalaryScaleLevels();
 		this.initializeModalSchema();
 		this.getSalaryScaleUnits();
@@ -97,9 +99,9 @@ export class SalaryPositionModalComponent implements OnInit {
 			const { name, min, max, average } = this.salaryRange.salary_position;
 			this.formGroup.patchValue({
 				positionName: name ?? '',
-				minSalary: min ?? 0,
-				maxSalary: max ?? 0,
-				avgSalary: average ?? 0,
+				minSalary: min,
+				maxSalary: max,
+				avgSalary: average,
 			});
 		}
 
@@ -120,12 +122,13 @@ export class SalaryPositionModalComponent implements OnInit {
 		if (this.formGroup.valid) {
 			const formData = this.formGroup.getRawValue();
 			const { range_from, range_to, units } = this.salaryRange ?? {};
+			const { positionName, minSalary, maxSalary, avgSalary } = formData;
 			const payload: SalaryRangePayLoad = {
 				salary_position: {
-					name: formData.positionName,
-					min: Number(formData.minSalary),
-					max: Number(formData.maxSalary),
-					average: Number(formData.avgSalary),
+					name: positionName,
+					min: minSalary,
+					max: maxSalary,
+					average: avgSalary,
 				},
 				units: units?.map(unit => unit._id) ?? [],
 				range_from: range_from ?? 0,
@@ -176,18 +179,19 @@ export class SalaryPositionModalComponent implements OnInit {
 		});
 	}
 
-	get salaryPositionFieldsWithCurrency(): DynamicInput[] {
+	generateSalaryPositionInputsWithCurrency(): void {
 		const currency = this.websiteSettings?.default_currency ?? '';
 
-		return this.salaryInputs.map(input => {
+		this.salaryPositionFieldsWithCurrency = this.salaryInputs.map(input => {
 			const isSalaryField = ['minSalary', 'maxSalary', 'avgSalary'].includes(input.key);
-			const salaryFieldWithCurrency = isSalaryField
+			const label = isSalaryField
 				? `${this.translateService.instant(input.label)} (${currency})`
 				: this.translateService.instant(input.label);
 
 			return {
 				...input,
-				label: salaryFieldWithCurrency,
+				label,
+				answer: input.answer,
 			};
 		});
 	}
