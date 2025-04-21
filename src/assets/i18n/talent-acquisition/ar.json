@@ -489,7 +489,7 @@
         "all": "الجميع",
         "scheduled": "المقرر",
         "completed": "مكتمل",
-        "fill_evaluation": "تقييم التعبئة",
+        "fill_evaluation_v1": "تعبئة التقييم",
         "min": "دقيقة",
         "custom": "مخصص",
         "in_number_of_days": "في {{days}} يوم",

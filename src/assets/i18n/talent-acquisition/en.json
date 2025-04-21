@@ -479,7 +479,7 @@
         "all": "All",
         "scheduled": "Scheduled",
         "completed": "Completed",
-        "fill_evaluation": "Fill Evaluation",
+        "fill_evaluation_v1": "Fill Evaluation",
         "min": "Min",
         "custom": "Custom",
         "in_number_of_days": "In {{days}} days",

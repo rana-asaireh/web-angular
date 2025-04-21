@@ -1591,7 +1591,7 @@
         "exportable": "Exportable",
         "templates": {
             "header": "Stage Templates",
-            "create": "Create new template",
+            "create_v1": "Create new template",
             "create_new_templeate": "Create new template",
             "update": "Update Template",
             "template_created_msg": "New template was created succesfully!",

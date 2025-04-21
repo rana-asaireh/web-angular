@@ -1589,7 +1589,7 @@
             "exportable": "قابل للتصدير",
             "templates": {
                 "header": "قوالب المراحل",
-                "create": "انشاء قال جديد",
+                "create_v1": "انشاء قالب جديد",
                 "create_new_templeate": "انشاء قالب جديد",
                 "update": "تعديل القالب",
                 "template_created_msg": "تم إضافة القالب الجديد بنجاح!",
