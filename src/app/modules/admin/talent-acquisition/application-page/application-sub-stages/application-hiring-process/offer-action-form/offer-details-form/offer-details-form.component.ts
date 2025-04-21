@@ -1520,6 +1520,10 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 				name: '${Grand_Father_Name_AR}',
 				value: grandFatherNameAr || '',
 			},
+			{
+				name: '${Last_Salary_Scale_Unit}',
+				value: this.getLastSelectedSalaryScaleUnit(),
+			},
 		];
 
 		if (offer) {
@@ -1578,6 +1582,15 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		return orgStructureUnitsString;
 	}
 
+	getLastSelectedSalaryScaleUnit(): string {
+		const lastSelectedIndex = this.salaryScaleUnits.length - 1;
+		const lastSelectedSalaryScaleUnit = this.salaryScaleUnits?.[lastSelectedIndex];
+		const selectedSalaryScaleUnitObject = this.salaryScaleLevelsSchemas?.[lastSelectedIndex]?.options?.find(
+			({ _id }) => _id === lastSelectedSalaryScaleUnit,
+		);
+		return selectedSalaryScaleUnitObject?.option || '';
+	}
+
 	generateSalaryScaleUnits(className: string = ''): string {
 		// generate salary scale units from selected dropdowns
 		const selectedSalaryScaleUnits: Option[] = [];
@@ -1590,7 +1603,6 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 				});
 			});
 		});
-
 		if (!selectedSalaryScaleUnits.length) {
 			return '';
 		}
