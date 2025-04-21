@@ -871,7 +871,12 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		this.formGroup.controls.benefitsInput.patchValue(this.formatBenefitsTable(['arabic-words', 'english-words']));
 	}
 
-	formatBenefitNumber(value: number, isNumberToWords: boolean, language?: string, defaultCurrency = false): string {
+	formatBenefitNumber(
+		value: number | undefined,
+		isNumberToWords: boolean,
+		language?: string,
+		defaultCurrency = false,
+	): string {
 		if (!isNotNullable(value)) {
 			return '';
 		}
@@ -1650,7 +1655,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		if (!salaryPosition) {
 			return '';
 		}
-		const { name = '', min = 0, average = 0, max = 0 } = salaryPosition;
+		const { name = '', min, average, max } = salaryPosition;
 		let salaryPositionTable = `<div>${this.tableStyle}<table class="main-table"><thead><tr>`;
 		if (className === 'ltr' || !className) {
 			salaryPositionTable += `
