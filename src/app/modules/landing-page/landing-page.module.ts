@@ -12,8 +12,7 @@ import { BurgerMenuComponent } from './components/burger-menu/burger-menu.compon
 import { QuickSearchBoxComponent } from '@shared/components/quick-search-box/quick-search-box.component';
 import { JobPostDropDownValuesCardComponent } from './job-post-dropdown-values-card/job-post-dropdown-values-card.component';
 import { JobPostsSliderComponent } from './components/job-posts-slider/job-posts-slider.component';
-import { JobPostApplicationStatusComponent } from './components/job-post-application-status/job-post-application-status.component';
-import { AgePipe } from '@shared/pipes/age.pipe';
+import { JobPostApplicationStatsComponent } from '@modules/landing-page/components/job-post-application-stats/job-post-application-stats.component';
 
 @NgModule({
 	declarations: [
@@ -26,7 +25,7 @@ import { AgePipe } from '@shared/pipes/age.pipe';
 		QuickSearchBoxComponent,
 		JobPostDropDownValuesCardComponent,
 		JobPostsSliderComponent,
-		JobPostApplicationStatusComponent,
+		JobPostApplicationStatsComponent,
 	],
 	imports: [
 		CommonModule,
@@ -37,6 +36,5 @@ import { AgePipe } from '@shared/pipes/age.pipe';
 		NgbTooltipModule,
 	],
 	exports: [DynamicPageContentViewerComponent],
-	providers: [AgePipe],
 })
 export class LandingPageModule {}

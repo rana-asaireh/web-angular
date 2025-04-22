@@ -2,11 +2,11 @@ import { Component, OnInit } from '@angular/core';
 import { LandingPageService } from '@modules/landing-page/landing-page.service';
 
 @Component({
-	selector: 'hyr-job-post-application-status',
-	templateUrl: './job-post-application-status.component.html',
-	styleUrls: ['./job-post-application-status.component.scss'],
+	selector: 'hyr-job-post-application-stats',
+	templateUrl: './job-post-application-stats.component.html',
+	styleUrls: ['./job-post-application-stats.component.scss'],
 })
-export class JobPostApplicationStatusComponent implements OnInit {
+export class JobPostApplicationStatsComponent implements OnInit {
 	totalPublishedJobsCount = 0;
 	totalJobApplicationsCount = 0;
 	constructor(private landingPageService: LandingPageService) {}
