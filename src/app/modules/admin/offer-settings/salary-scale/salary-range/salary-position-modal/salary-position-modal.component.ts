@@ -31,24 +31,24 @@ export class SalaryPositionModalComponent implements OnInit {
 
 	salaryInputs: DynamicInput[] = [
 		{
-			key: 'positionName',
+			key: 'name',
 			type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 			label: 'settings.offer_settings.position_name',
 		},
 		{
-			key: 'minSalary',
+			key: 'min',
 			type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 			label: 'settings.offer_settings.min_salary',
 			validations: { isFloat: true },
 		},
 		{
-			key: 'maxSalary',
+			key: 'max',
 			type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 			label: 'settings.offer_settings.max_salary',
 			validations: { isFloat: true },
 		},
 		{
-			key: 'avgSalary',
+			key: 'average',
 			type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 			label: 'settings.offer_settings.average_salary',
 			validations: { isFloat: true },
@@ -70,27 +70,17 @@ export class SalaryPositionModalComponent implements OnInit {
 		this.currentLang = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.generateSalaryPositionInputsWithCurrency();
-		this.initializeForm();
 		this.initializeModalSchema();
+		this.initializeSalaryInputFields();
 	}
 
-	initializeForm(): void {
-		this.salaryInputs.forEach(input => {
-			this.formGroup.addControl(input.key, new FormControl(''));
-		});
-		if (this.salaryRange?.salary_position) {
-			const { name, min, max, average } = this.salaryRange.salary_position;
-			this.formGroup.patchValue({
-				positionName: name ?? '',
-				minSalary: min,
-				maxSalary: max,
-				avgSalary: average,
-			});
-		}
+	initializeSalaryInputFields(): void {
+		const salaryPosition = this.salaryRange?.salary_position ?? {};
 
-		this.salaryInputs.forEach(input => {
-			const value = this.formGroup.get(input.key)?.value;
-			input.answer = [value?.toString() || ''];
+		this.salaryInputs.forEach(field => {
+			const value = salaryPosition[field.key as keyof typeof salaryPosition] ?? '';
+			field.answer = [String(value)];
+			this.formGroup.addControl(field.key, new FormControl(field.answer[0]));
 		});
 	}
 
@@ -112,14 +102,14 @@ export class SalaryPositionModalComponent implements OnInit {
 		}
 		const formData = this.formGroup.getRawValue();
 		const { range_from, range_to, units } = this.salaryRange ?? {};
-		const { positionName, minSalary, maxSalary, avgSalary } = formData;
+		const { name, min, max, average } = formData;
 		const payload: SalaryRangePayLoad = {
 			salary_position: {
 				_id: this.salaryRange?._id,
-				name: positionName,
-				min: minSalary,
-				max: maxSalary,
-				average: avgSalary,
+				name,
+				min,
+				max,
+				average,
 			},
 			units: units?.map(unit => unit._id) ?? [],
 			range_from: range_from ?? 0,
