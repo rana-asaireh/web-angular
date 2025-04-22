@@ -61,7 +61,7 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 			hideTopLabel: true,
 		},
 	});
-	hasSelectedItems = false;
+	hasSelectedItems: number | undefined | boolean = false;
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -110,14 +110,24 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
+		console.log(changes);
 		if (changes?.selectedJobs?.currentValue) {
 			this.getNumberOfSelectedPendingJobs();
 			if (!this.isAllPagesSelected) {
 				this.getSelectedJobsList();
 			}
 			this.checkHasSelectedPendingJobs();
-			this.selectFirstPage.value = false;
-			this.selectAllPage.value = false;
+			if (this.numberOfSelectedPendingJobs === 0) {
+				this.selectFirstPage.value = false;
+				this.selectAllPage.value = false;
+			}
+			if (changes?.jobPostList?.currentValue) {
+				this.checkHasSelectedPendingJobs();
+				this.form.patchValue({
+					selectFirstPage: false,
+					selectAllPage: false,
+				});
+			}
 		}
 	}
 
