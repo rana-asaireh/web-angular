@@ -670,6 +670,9 @@ export class InterviewService {
 		componentInstance.isApproveReasonRequired = true;
 		componentInstance.shouldAddDefaultDate = false;
 		componentInstance.shouldShowDeleteForSuggestedDate = true;
+		componentInstance.onAcceptReject = (result: { accepted: boolean; reason?: string }): void => {
+			modalReference.close(result);
+		};
 		if (title) {
 			componentInstance.title = title;
 		}
