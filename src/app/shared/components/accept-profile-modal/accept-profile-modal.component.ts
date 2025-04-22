@@ -142,7 +142,7 @@ export class AcceptProfileModalComponent implements OnInit {
 				this.onAcceptReject(this.formatResponse());
 			} else {
 				const { comment, reason } = this.formGroup.value;
-				this.onAcceptReject({ comment: comment || reason });
+				this.onAcceptReject({ comment: comment || reason, reason });
 			}
 		}
 	}
