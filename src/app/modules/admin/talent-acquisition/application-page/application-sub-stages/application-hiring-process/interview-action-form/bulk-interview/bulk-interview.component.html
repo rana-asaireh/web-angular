@@ -63,14 +63,14 @@
 				"
 				class="border-bottom py-3"
 			>
-				<div class="d-flex flex-wrap px-3 w-100 mb-3 mb-lg-0">
+				<div class="d-flex flex-wrap px-3 w-100 mb-3 mb-sm-0">
 					<h6 class="p-0">{{ 'talent_acquisition.evaluation_details' | translate }}</h6>
 					<hyr-button
 						icon="ri-printer-fill"
 						(clicked)="print({ areaIdName: 'evaluationResult' })"
 						label="talent_acquisition.print_interview"
 						type="btn-secondary"
-						class="col-12 col-lg-auto p-0 ml-lg-auto"
+						class="col-12 col-sm-auto p-0 ml-sm-auto"
 						blockOn="lg"
 						*ngIf="activeInterviewResponse && isPrintInterviewDetailsEnabled && !editMode"
 					></hyr-button>
