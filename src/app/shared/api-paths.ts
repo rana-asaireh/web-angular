@@ -953,6 +953,8 @@ export const apiPaths = {
 			exportJobSeekerRegistrationsResources: `${environment.apiPath}/dashboard/export-jobseeker-registrations-sources`,
 			exportJobSeekerRegistrationsGender: `${environment.apiPath}/dashboard/export-jobseeker-registrations-gender`,
 		},
+		getApplicationCount: `${environment.apiPath}/job-applications/applications-status`,
+		getJobStatusCount: `${environment.apiPath}/job-post/job-status`,
 	},
 	languages: {
 		getAvailableLanguages: `${environment.apiPath}/dictionary-languages`,
