@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, SimpleChanges, ViewChild } from '@angular/core';
+import { Component, Input, OnChanges, OnInit, SimpleChanges, ViewChild } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { InterviewGETModel } from '@shared/models/interview.model';
 import { LocationGetModel } from '@shared/models/locations.model';
@@ -20,7 +20,7 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 	templateUrl: './interview-details.component.html',
 	styleUrls: ['./interview-details.component.scss'],
 })
-export class InterviewDetailsComponent implements OnChanges {
+export class InterviewDetailsComponent implements OnChanges, OnInit {
 	@Input() stage?: string;
 	@Input() interview!: InterviewGETModel;
 	@Input() isjobSeekerView = false;
@@ -53,6 +53,8 @@ export class InterviewDetailsComponent implements OnChanges {
 	) {
 		this.fullNamePipe = new FullNamePipe();
 		this.localizedDatePipe = new LocalizedDatePipe(translateService);
+	}
+	ngOnInit(): void {
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 	}
 

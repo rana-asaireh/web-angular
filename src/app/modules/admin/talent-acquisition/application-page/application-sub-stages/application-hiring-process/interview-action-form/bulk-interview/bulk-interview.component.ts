@@ -267,11 +267,16 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 
 	loadWebsiteSettings(): void {
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
-		this.microsoftSettingsEnabled = this.websiteSettings.microsoft_settings?.enabled;
-		if (this.websiteSettings.interview_evaluation_approval_enabled) {
+		const {
+			microsoft_settings,
+			enable_print_interview_details,
+			interview_evaluation_approval_enabled,
+		} = this.websiteSettings;
+		this.microsoftSettingsEnabled = microsoft_settings?.enabled;
+		if (interview_evaluation_approval_enabled) {
 			this.loadApprovers();
 		}
-		this.isPrintInterviewDetailsEnabled = this.websiteSettings.enable_print_interview_details;
+		this.isPrintInterviewDetailsEnabled = enable_print_interview_details;
 	}
 
 	loadApprovers(): void {
