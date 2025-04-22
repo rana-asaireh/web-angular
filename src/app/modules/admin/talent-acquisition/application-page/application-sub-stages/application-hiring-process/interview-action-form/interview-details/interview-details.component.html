@@ -77,7 +77,7 @@
 				{{ 'others.view' | translate }}
 			</p>
 		</a>
-		<div class="d-flex flex-column mt-3 print-only">
+		<div class="print-only mt-3">
 			<ng-container *ngFor="let field of extraFieldValues">
 				<p class="font-weight-bold w-100 mb-2">
 					{{ field?.input | getFieldTranslation: 'label' }}
@@ -88,7 +88,7 @@
 			</ng-container>
 		</div>
 	</div>
-	<hyr-interview-types-with-icon [interview]="interview" class="hide-on-print"></hyr-interview-types-with-icon>
+	<hyr-interview-types-with-icon [interview]="interview"></hyr-interview-types-with-icon>
 	<div *ngIf="isjobSeekerView && interview.details.type === INTERVIEW_CHANNEL.ONLINE && passCode">
 		<label class="font-weight-bolder"> {{ 'talent_acquisition.passcode' | translate }}: </label>
 		{{ passCode }}
