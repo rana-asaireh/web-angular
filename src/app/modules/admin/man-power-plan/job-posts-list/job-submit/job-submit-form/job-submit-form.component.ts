@@ -1782,7 +1782,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				const endDate = yearMonthDay(changes?.formInitialValue?.currentValue?.jobRequestEndDate);
 				if (this.today.getTime() > new Date(endDate).getTime()) {
 					this.form.controls.numberOfVacancies.disable();
-					this.salaryScaleLevelsFormGroup.disable();
+					this.salaryScaleLevelsFormGroup?.disable();
 				}
 			}
 		}
