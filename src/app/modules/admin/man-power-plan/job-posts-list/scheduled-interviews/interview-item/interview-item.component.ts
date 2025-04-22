@@ -241,7 +241,7 @@ export class InterviewItemComponent implements OnInit {
 			},
 			{
 				key: INTERVIEWS_ACTION.FILL_EVALUATION,
-				label: 'talent_acquisition.fill_evaluation_v1',
+				label: 'talent_acquisition.fill_evaluation',
 				icon: `${
 					this.canFillEvaluation && this.hasPermission && !this.interview.shared_with_approvers
 						? 'ri-article-line'
