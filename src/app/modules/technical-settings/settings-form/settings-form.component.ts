@@ -820,6 +820,17 @@ export class SettingsFormComponent implements OnInit {
 		},
 	};
 
+	enableInterviewPdfExport: DynamicInput = {
+		key: 'enable_print_interview_details',
+		label: 'technical_settings.enable_interview_pdf_export',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
+
 	evaluationFormScore: DynamicInput = {
 		key: 'evaluation_form_score',
 		label: 'technical_settings.evaluation_form_score',
@@ -1791,6 +1802,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_multi_period_joining_date_calendar,
 				google_meet_settings,
 				enable_auto_bcc_recruiters_on_candidate_emails,
+				enable_print_interview_details,
 			} = websiteSettings;
 			let formValue: any = {};
 			this.isMultiEmployerEnable = {
@@ -2059,6 +2071,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.enable_auto_bcc_recruiters_on_candidate_emails = !!enable_auto_bcc_recruiters_on_candidate_emails;
 			formValue.weighted_form_enabled = weighted_form_enabled;
 			formValue.enable_candidate_suggested_interview_dates = enable_candidate_suggested_interview_dates;
+			formValue.enable_print_interview_details = enable_print_interview_details;
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
 			this.companyDomain = {
@@ -2403,6 +2416,7 @@ export class SettingsFormComponent implements OnInit {
 				weighted_form_enabled,
 				enable_candidate_suggested_interview_dates,
 				linkedin_job_posting_enabled,
+				enable_print_interview_details,
 			} = this.formGroup.value;
 
 			const {
@@ -2656,6 +2670,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_offer_expiration_date,
 				checklist_composite_field_logic_enabled,
 				weighted_form_enabled,
+				enable_print_interview_details,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(
 				() => {

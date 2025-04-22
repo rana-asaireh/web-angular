@@ -851,6 +851,7 @@
         "reference_feedback": "ملاحظات المرجع",
         "referrer_name": "اسم المرجع",
         "referrer_email": "البريد الالكتروني للمرجع",
-        "reference_check": "التحقق من المرجع"
+        "reference_check": "التحقق من المرجع",
+        "print_interview": "طباعة المقابلة"
     }
 }
