@@ -61,11 +61,24 @@
 					(evaluationResults.length && interviewersForActiveInterview.length) ||
 					activeInterview?.shared_with_approvers
 				"
-				class="d-flex flex-column align-items-baseline align-items-center border-bottom py-3"
+				class="border-bottom py-3"
 			>
-				<h6 class="col-12 col-sm-3 p-0">{{ 'talent_acquisition.evaluation_details' | translate }}</h6>
+				<div class="d-flex flex-wrap px-3 w-100 mb-3 mb-sm-0">
+					<h6 class="p-0">{{ 'talent_acquisition.evaluation_details' | translate }}</h6>
+					<hyr-button
+						icon="ri-printer-fill"
+						(clicked)="print({ areaIdName: 'evaluationResult' })"
+						label="talent_acquisition.print_interview"
+						type="btn-secondary"
+						class="col-12 col-sm-auto p-0 ml-sm-auto"
+						blockOn="lg"
+						*ngIf="activeInterviewResponse && isPrintInterviewDetailsEnabled && !editMode"
+					></hyr-button>
+				</div>
 
-				<div class="align-items-center bg-green-light d-flex fs-14 p-2 rounded text-body mx-3">
+				<div
+					class="align-items-center bg-green-light d-flex fs-14 p-2 rounded text-body mx-3 fit-width-content"
+				>
 					<h6 class="mb-0 mr-2">{{ 'talent_acquisition.average_score' | translate }}:</h6>
 					<h6 class="mb-0">
 						<hyr-score [currentScore]="calculatedAverageScore" [maxScore]="scoreFullMark"> </hyr-score>
