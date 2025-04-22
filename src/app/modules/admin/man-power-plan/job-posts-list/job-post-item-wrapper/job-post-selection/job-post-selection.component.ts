@@ -61,7 +61,7 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 			hideTopLabel: true,
 		},
 	});
-	hasSelectedItems: number | undefined | boolean = false;
+	hasSelectedItems = false;
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -110,7 +110,6 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
-		console.log(changes);
 		if (changes?.selectedJobs?.currentValue) {
 			this.getNumberOfSelectedPendingJobs();
 			if (!this.isAllPagesSelected) {
