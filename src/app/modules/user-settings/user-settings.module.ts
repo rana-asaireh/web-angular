@@ -14,6 +14,8 @@ import { LinkWithMicrosoftComponent } from './integration-settings/link-with-mic
 import { IntegrationSettingsComponent } from './integration-settings/integration-settings.component';
 import { UpdateEmployerProfileComponent } from './update-employer-profile/update-profile.component';
 import { JobseekerPrivacySettingsComponent } from './jobseeker-privacy-settings/jobseeker-privacy-settings.component';
+import { LoginActivityListComponent } from './login-activity/login-activity-list.component';
+import { LoginActivityItemComponent } from './login-activity/login-activity-item/login-activity-item.component';
 
 @NgModule({
 	declarations: [
@@ -27,6 +29,8 @@ import { JobseekerPrivacySettingsComponent } from './jobseeker-privacy-settings/
 		IntegrationSettingsComponent,
 		UpdateEmployerProfileComponent,
 		JobseekerPrivacySettingsComponent,
+		LoginActivityListComponent,
+		LoginActivityItemComponent,
 	],
 	imports: [CommonModule, SettingsRoutingModule, SharedModule, ReactiveFormsModule, NgbNavModule, NgbModule],
 })

@@ -20,6 +20,7 @@ import { DictionaryLanguagesService } from 'src/app/modules/technical-settings/s
 import { GOOGLE_TAGS_EVENTS } from '@shared/constants/google-tags-manager';
 import { DataLayer } from '@shared/models/tags-manager-data-layer';
 import { GoogleTagManagerService } from 'angular-google-tag-manager';
+import { ApiResponse } from '@shared/models/api-response';
 
 declare global {
 	interface Window {
@@ -326,11 +327,28 @@ export class CurrentUserService {
 				event: GOOGLE_TAGS_EVENTS.USER_LOGOUT,
 			});
 		}
-		this.removeUserDataFromLocalStorage();
-		this.pushDataLayer({ event: GOOGLE_TAGS_EVENTS.CLEAR_DATA });
-		if (withNavigationToAuth) {
-			window.location.href = `${window.location.origin}${path}`;
+		this.logOutSession({}).subscribe(() => {
+			this.removeUserDataFromLocalStorage();
+			this.pushDataLayer({ event: GOOGLE_TAGS_EVENTS.CLEAR_DATA });
+			if (withNavigationToAuth) {
+				window.location.href = `${window.location.origin}${path}`;
+			}
+		});
+	}
+	logOutSession({ sessionId }: { sessionId?: string }): Observable<ApiResponse> {
+		const currentUserId = this.getUserData()?.user?._id;
+		let url = apiPaths.auth.logoutUserSession.replace('{id}', currentUserId || '');
+		// If sessionId is not passed to the method, we are logging out the current session.
+		// Otherwise, we are logging out another session.
+		if (sessionId) {
+			url += `?session_id=${sessionId}`;
 		}
+		return this.http.put(url, {});
+	}
+
+	logOutAllSessions(): Observable<ApiResponse> {
+		const currentUserId = this.getUserData()?.user?._id;
+		return this.http.put(apiPaths.auth.logoutUserAllSessions.replace('{id}', currentUserId || ''), {});
 	}
 
 	removeUserDataFromLocalStorage() {

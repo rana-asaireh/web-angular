@@ -1,0 +1,30 @@
+<div>
+	<div class="d-flex justify-content-between align-items-center mb-3 pt-3">
+		<h5>{{ 'user_settings.current_session' | translate }}</h5>
+		<hyr-button
+			[block]="true"
+			size="btn-lg"
+			(click)="logOutAllSessions()"
+			label="user_settings.logout_all"
+			type="btn-primary"
+		>
+		</hyr-button>
+	</div>
+
+	<hyr-login-activity-item
+		*ngFor="let session of sessions; let isLastSession = last"
+		[session]="session"
+		(logout)="logout({session})"
+		[showBorder]="!isLastSession"
+	>
+	</hyr-login-activity-item>
+
+	<hyr-pagination
+		*ngIf="sessions.length"
+		(valueChange)="changePage($event)"
+		[page]="paginationService.pagination.page"
+		[collectionSize]="paginationService.pagination.collectionSize"
+		[pageSize]="paginationService.pagination.pageSize"
+		class="d-flex justify-content-end text-capitalize flex-fill mb-3"
+	></hyr-pagination>
+</div>
