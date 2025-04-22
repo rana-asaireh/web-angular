@@ -20,9 +20,9 @@
         "current_session":"Current Session",
         "active":"Active",
         "expired":"Expired",
-        "logout_modal_title":"Log Out Session",
-        "logout_modal_body":"Are you sure you want to log out from this session?",
-        "logout_all_modal_title":"Log Out from All Sessions",
+        "logout_modal_title":"Logout Session",
+        "logout_modal_body":"Are you sure you want to logout from this session?",
+        "logout_all_modal_title":"Logout from All Sessions",
         "logout_all_modal_body":" This will log you out from all active sessions on all devices, except your current one. Are you sure you want to continue?"
     }
 }

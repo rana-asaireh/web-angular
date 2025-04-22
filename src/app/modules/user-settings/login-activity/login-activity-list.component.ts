@@ -46,7 +46,7 @@ export class LoginActivityListComponent implements OnInit {
 		});
 	}
 
-	logout(session: Session): void {
+	logout({ session }: { session: Session }): void {
 		this.currentUserService.logOutSession({ sessionId: session?._id }).subscribe({
 			next: () => {
 				this.getLoginActivityList({ page: this.paginationService.pagination.page });

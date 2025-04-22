@@ -31,6 +31,7 @@ import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { GenerateAccessTokenResponse } from '@shared/models/virtual-meeting-platforms-integration.model';
 import { REGISTRARTION_REDIRECT_ROUTE, SWITCH_TO_DELEGATED_USER_DELAY } from '@shared/constants/general';
 import { GOOGLE_MEET_AUTH_URL, GOOGLE_MEET_REDIRECTION_URL } from '@shared/constants/google-meet-auth';
+import { ApiResponse } from '@shared/models/api-response';
 
 @Injectable({
 	providedIn: 'root',
@@ -147,14 +148,15 @@ export class AuthService {
 	 * Submit a request to reset the password
 	 * @return Observable
 	 */
-	resetPassword(restPasswordData: any): Observable<any> {
+	resetPassword(restPasswordData: any): Observable<ApiResponse> {
 		const { userId, token, withLogOut } = restPasswordData;
 		let url = apiPaths.auth.restPassword.replace('{id}', userId).replace('{token}', token);
+		// If an unusual login is detected, a reset email link will sent to the user with flag with_logout=true to logout from all sessions
 		if (withLogOut) {
 			url += '&with_logout=true';
 		}
 		return this.http.put(url, restPasswordData, this.httpOptions).pipe(
-			map((data: any) => {
+			map((data: ApiResponse) => {
 				return data;
 			}),
 		);

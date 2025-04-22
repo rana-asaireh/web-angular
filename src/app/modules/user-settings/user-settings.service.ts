@@ -45,7 +45,7 @@ export class UserSettingsService {
 		componentInstance.submitLabel = submitLabel;
 		componentInstance.confirmationType = 'submit';
 
-		result.then(onConfirm);
+		result.then(onConfirm).catch(() => {});
 	}
 
 	getUserSettingsTabs(): UserSettingsTabItem[] {
