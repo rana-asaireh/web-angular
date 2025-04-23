@@ -8,9 +8,11 @@ import { NgbModalConfig, NgbTooltipConfig } from '@ng-bootstrap/ng-bootstrap';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { InactivityService } from '@shared/services/inactivity.service';
 import { apiPaths } from '@shared/api-paths';
-import { DictionaryLanguagesService } from './modules/technical-settings/system-languages/dictionary-languages.service';
+import { DictionaryLanguagesService } from '@modules/technical-settings/system-languages/dictionary-languages.service';
 import { BackButtonService } from '@shared/components/back/back.service';
 import { BrowsingService } from '@shared/services/browsing.service';
+import { environment } from '../environments/environment';
+import { Meta } from '@angular/platform-browser';
 
 @Component({
 	selector: 'hyr-root',
@@ -31,9 +33,13 @@ export class AppComponent implements OnInit {
 		private router: Router,
 		private backButtonService: BackButtonService,
 		private browsingService: BrowsingService,
+		private meta: Meta,
 	) {}
 
 	ngOnInit(): void {
+		if (!environment.appearInSearchEngine) {
+			this.addNoIndexMetaTag();
+		}
 		this.getWebsiteSettings();
 		this.currentUserService.addGtmToDom();
 		this.loadModalDefaultConfig();
@@ -135,5 +141,8 @@ export class AppComponent implements OnInit {
 		this.dictionaryLanguagesService
 			.getDictionaryLanguagesList(apiPaths?.dictionaryLanguages?.dictionaryLanguagesList)
 			.subscribe();
+	}
+	addNoIndexMetaTag() {
+		this.meta.addTag({ name: 'robots', content: 'noindex, nofollow' });
 	}
 }
