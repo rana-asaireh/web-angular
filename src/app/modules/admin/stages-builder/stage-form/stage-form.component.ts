@@ -222,6 +222,7 @@ export class StageFormComponent implements OnInit {
 	customEmails: { email: string; action: string; name: string }[] = [];
 	salaryScaleLevels: SalaryScaleLevel[] = [];
 	isMultiPeriodJoiningDateCalendar = false;
+	isStageTemplateEnabled = false;
 
 	constructor(
 		private route: ActivatedRoute,
@@ -259,6 +260,7 @@ export class StageFormComponent implements OnInit {
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.isManageNotificationsButtonEnabled = this.websiteSettings?.custom_email_enabled;
 		this.isMultiPeriodJoiningDateCalendar = this.websiteSettings?.enable_multi_period_joining_date_calendar;
+		this.isStageTemplateEnabled = this.websiteSettings?.stage_templates_enabled;
 	}
 
 	dateChanged({ date }: { date: NgbDate }) {
@@ -493,6 +495,7 @@ export class StageFormComponent implements OnInit {
 								cc_stakeholders,
 								cc_stakeholders_emails,
 								cc_stakeholders_roles,
+								request_on_demand,
 								additional_inputs,
 							}) => {
 								return {
@@ -548,6 +551,7 @@ export class StageFormComponent implements OnInit {
 									cc_stakeholders,
 									cc_stakeholders_emails,
 									cc_stakeholders_roles,
+									request_on_demand,
 								};
 							},
 						)
@@ -564,7 +568,11 @@ export class StageFormComponent implements OnInit {
 	}
 
 	redirectToTemplateDetails(): void {
-		this.router.navigate([`/admin/stages-builder/templates/update/${this.templateId}`]);
+		this.router.navigate([
+			this.isStageTemplateEnabled
+				? `/admin/stages-builder/templates/update/${this.templateId}`
+				: `/admin/stages-builder`,
+		]);
 	}
 
 	createStage(): void {

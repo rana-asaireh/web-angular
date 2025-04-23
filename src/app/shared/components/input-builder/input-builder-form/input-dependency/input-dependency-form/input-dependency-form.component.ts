@@ -74,7 +74,8 @@ export class InputDependencyFormComponent implements OnChanges {
 				})
 				.map((field: DynamicInput) => {
 					return {
-						_id: field._id as string,
+						//HYR-9931 added .key because the id could be changed from backend , this one is applied to STC Client. to add dependency for composites in onboarding stage
+						_id: field._id || (field.key as string),
 						label: field.label,
 						option: this.translate.instant('fields_list.' + field.label),
 					};
@@ -269,7 +270,8 @@ export class InputDependencyFormComponent implements OnChanges {
 				options: [
 					...options.map((field: DynamicInput) => {
 						return {
-							_id: field._id as string,
+							//HYR-9931 added .key because the id could be changed from backend , this one is applied to STC Client. to add dependency for composites in onboarding stage
+							_id: field._id || (field.key as string),
 							label: field.label,
 							option: this.translate.instant('fields_list.' + field.label),
 						};
