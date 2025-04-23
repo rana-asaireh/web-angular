@@ -387,8 +387,7 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 						}),
 				});
 			})
-			.catch(e => {
-				console.log(e);
+			.catch(() => {
 				this.interviewModalClosed.emit();
 			});
 	}
