@@ -40,6 +40,7 @@ import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
 import { JoiningDateFieldService } from '@shared/services/joining-date-field.service';
 import { WeightedFormService } from '@modules/admin/stages-builder/stage-form/weighted-form/weighted-form.service';
 import { objectDeepCopy } from '@shared/utilities/object';
+import { generateDateObject } from '@shared/utilities/dates';
 
 @Component({
 	selector: 'hyr-stage-form',
@@ -345,6 +346,7 @@ export class StageFormComponent implements OnInit {
 			label: '',
 			isMultiPeriod: this.isMultiPeriodJoiningDateCalendar,
 			hideTopLabel: true,
+			minDate: generateDateObject(new Date()),
 		});
 
 		this.form?.patchValue({

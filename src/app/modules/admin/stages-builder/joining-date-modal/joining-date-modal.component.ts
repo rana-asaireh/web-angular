@@ -4,6 +4,7 @@ import { NgbActiveModal, NgbDate } from '@ng-bootstrap/ng-bootstrap';
 import { DynamicInput, SelectedDate } from '@shared/models/dynamic-input.model';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { JoiningDateFieldService } from '@shared/services/joining-date-field.service';
+import { generateDateObject } from '@shared/utilities/dates';
 
 @Component({
 	selector: 'hyr-joining-date-modal',
@@ -41,6 +42,7 @@ export class JoiningDateModalComponent implements OnInit {
 			label: 'settings.stages_builder.select_joining_date',
 			key: 'allowed_joining_days',
 			isMultiPeriod: this.isMultiPeriodJoiningDateCalendar,
+			minDate: generateDateObject(new Date()),
 		});
 	}
 
