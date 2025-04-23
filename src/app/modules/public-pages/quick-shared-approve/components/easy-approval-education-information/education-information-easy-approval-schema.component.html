@@ -1,0 +1,29 @@
+<hyr-primary-card-wrapper>
+	<ng-template #headerTemplate>
+		<h5 class="font-weight-bolder">{{ 'talent_acquisition.education_information' | translate }}</h5>
+	</ng-template>
+
+	<ng-template #itemTemplate>
+		<hyr-registration-form-section-form
+			[registrationSection]="educationInformationEasyApprovalSchema"
+			[formSections]="[educationInformationEasyApprovalSchema]"
+			[sectionIndex]="0"
+			[registrationFormStep]="registrationFormStep"
+			[sectionsFormArray]="sectionFormArray"
+			[profileData]="fields"
+			[assignDefaultValuesFromTechnicalSettings]="false"
+			[websiteSettings]="websiteSettings"
+			[withTranslationPrefix]="false"
+			[showMainTitles]="false"
+		></hyr-registration-form-section-form>
+
+		<div class="d-flex justify-content-end">
+			<hyr-button
+				label="others.update"
+				(clicked)="submit()"
+				[loading]="isLoading"
+				[disabled]="isLoading"
+			></hyr-button>
+		</div>
+	</ng-template>
+</hyr-primary-card-wrapper>

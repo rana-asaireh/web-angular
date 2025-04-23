@@ -135,6 +135,7 @@ export class ErrorsInterceptor implements HttpInterceptor {
 						this.sendToastMessage({ errorMessage, isHandleShowingMultipleErrorMessages, messageType });
 					}
 				}
+
 				return throwError(error);
 			}),
 		);
