@@ -38,7 +38,7 @@ export class AppComponent implements OnInit {
 
 	ngOnInit(): void {
 		console.log(environment.appearInSearchEngine);
-		if (!environment.appearInSearchEngine) {
+		if (environment.appearInSearchEngine === 'false') {
 			this.addNoIndexMetaTag();
 		}
 		this.getWebsiteSettings();
