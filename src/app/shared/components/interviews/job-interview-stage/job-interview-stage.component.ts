@@ -369,7 +369,8 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 			title,
 			submitLabel,
 		})
-			.then(({ reason, extra_fields, dates, timezone }) => {
+			.then(result => {
+				const { reason, extra_fields, dates, timezone } = result ?? {};
 				const interviewRejectReason = reason ?? this.reasonForm.value.reason;
 
 				this.handleInterviewAction({
@@ -386,10 +387,8 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 						}),
 				});
 			})
-			.catch(() => {
-				this.interviewModalClosed.emit();
-			})
-			.catch(() => {
+			.catch(e => {
+				console.log(e);
 				this.interviewModalClosed.emit();
 			});
 	}
