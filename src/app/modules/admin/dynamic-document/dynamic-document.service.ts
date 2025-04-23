@@ -35,6 +35,7 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { FileUploadAdapter } from '@shared/components/form-inputs/components/file-upload/file-upload.adapter';
 import { RecaptchaService } from '@modules/auth/recaptcha.service';
 import { UploadStatus } from 'ngx-awesome-uploader';
+import { DynamicDocumentInputAnswer } from '@shared/models/dynamic-input.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -695,93 +696,165 @@ export class DynamicDocumentService {
 		);
 	}
 
-	attachUploadEvents({ answer }: { answer: { [key: string]: string }[] }): void {
+	/**
+	 * Initialize the dynamic document upload events
+	 */
+	initializeUploadInputs({ answer }: { answer: DynamicDocumentInputAnswer[] }): void {
 		const firstAnswer = answer?.[0];
 		const parent = document.querySelector('hyr-html-preview')?.shadowRoot;
 		if (parent) {
 			const form = parent.querySelector('form');
 
-			const uploadImageInputs = (parent?.querySelectorAll('.image-container') ||
-				[]) as NodeListOf<HTMLDivElement>;
-			uploadImageInputs.forEach(imageContainer => {
-				imageContainer.style.height = '100%';
-				imageContainer.style.cursor = 'pointer';
-				imageContainer.style.position = 'relative';
-				const uploadInput = document.createElement('input');
-				uploadInput.type = 'file';
-				uploadInput.setAttribute('style', 'display:none');
-				uploadInput.setAttribute('accept', 'image/*');
-
-				const input = document.createElement('input');
-				input.name = imageContainer.id;
-				input.required = imageContainer.className?.includes('required');
-				input.setAttribute('style', 'display:none');
-
-				const imageLink = firstAnswer?.[imageContainer.id];
-				if (imageLink) {
-					imageContainer.innerHTML = this.generateImageElement({ fileKey: imageLink });
-					input.value = imageLink;
-				} else {
-					const imageElement = imageContainer.querySelector('img');
-					if (imageElement) {
-						input.value = imageElement.src.replace(apiPaths.files.getFile.replace('{file_key}', ''), '');
-					} else {
-						this.addUploadPlaceholder({ imageContainer });
-					}
-				}
-
-				form?.appendChild(input);
-
-				uploadInput.onchange = () => {
-					const file = uploadInput.files?.[0];
-					if (file) {
-						this.adapter
-							.uploadFile({
-								file,
-								fileName: file.name,
-							})
-							.subscribe(
-								(result: { status: UploadStatus; body: { file_key: string } }) => {
-									if (result?.status === UploadStatus.UPLOADED) {
-										input.value = result.body.file_key;
-										imageContainer.innerHTML = this.generateImageElement({
-											fileKey: result.body.file_key,
-										});
-										uploadInput.value = '';
-									}
-								},
-								() => {
-									uploadInput.value = '';
-								},
-							);
-					}
-				};
-
-				imageContainer.onclick = function () {
-					uploadInput.click();
-				};
-
-				const cancelButton = document.createElement('button');
-				cancelButton.appendChild(document.createTextNode('-'));
-				cancelButton.type = 'button';
-				cancelButton.setAttribute(
-					'style',
-					'position:absolute; cursor:pointer; top:0;right:0; color: #ffffff;background-color: var(--red);border-color: var(--red);border:1px solid transparent;outline: none;border-radius:0.375rem;font-weight:bold;',
-				);
-				cancelButton.onclick = clickEvent => {
-					clickEvent.stopPropagation();
-					input.value = '';
-					const uploadedImage = imageContainer.querySelector('img');
-					if (uploadedImage) {
-						imageContainer.removeChild(uploadedImage);
-						this.addUploadPlaceholder({ imageContainer });
-					}
-				};
-				imageContainer.appendChild(cancelButton);
-			});
+			if (form) {
+				const uploadImageInputs = (parent?.querySelectorAll('.image-container') ||
+					[]) as NodeListOf<HTMLDivElement>;
+				this.attachUploadEvent({
+					firstAnswer,
+					form,
+					uploadImageInputs,
+				});
+			}
 		}
 	}
 
+	/**
+	 * Create the input (type file) to use in the upload process
+	 * Adds (display none) to hide it
+	 */
+	createUploadFileInput(): { uploadInput: HTMLInputElement } {
+		const uploadInput = document.createElement('input');
+		uploadInput.type = 'file';
+		uploadInput.setAttribute('style', 'display:none');
+		uploadInput.setAttribute('accept', 'image/*');
+		return { uploadInput };
+	}
+
+	/**
+	 * Creates a hidden text input to store the file key
+	 * So when the dynamic form is submitted we get the value directly from here
+	 * Also adds (display none) to hide it
+	 */
+	createHiddenTextInput({ imageContainer }: { imageContainer: HTMLDivElement }): { input: HTMLInputElement } {
+		const input = document.createElement('input');
+		input.name = imageContainer.id;
+		input.required = imageContainer.className?.includes('required');
+		input.setAttribute('style', 'display:none');
+
+		return { input };
+	}
+
+	/**
+	 * Create the cancel button and adds it to the image
+	 * This button will remove the image and reset the input value
+	 */
+	createCancelButton({ input, imageContainer }: { input: HTMLInputElement; imageContainer: HTMLDivElement }): void {
+		const cancelButton = document.createElement('button');
+		cancelButton.appendChild(document.createTextNode('-'));
+		cancelButton.type = 'button';
+		cancelButton.setAttribute(
+			'style',
+			'position:absolute; cursor:pointer; top:0;right:0; color: #ffffff;background-color: var(--red);border-color: var(--red);border:1px solid transparent;outline: none;border-radius:0.375rem;font-weight:bold;',
+		);
+		cancelButton.onclick = clickEvent => {
+			clickEvent.stopPropagation();
+			input.value = '';
+			const uploadedImage = imageContainer.querySelector('img');
+			if (uploadedImage) {
+				imageContainer.removeChild(uploadedImage);
+				this.addUploadPlaceholder({ imageContainer });
+			}
+		};
+		imageContainer.appendChild(cancelButton);
+	}
+
+	/**
+	 * Sets the upload value and render the image in the following cases
+	 * 1. The document is saved as draft so there is an answer value.
+	 * 2. if there is an image inside the container that means the user used a variable (for example Candidate_Profile_Pic)
+	 * in this case We must the image and store it as answer
+	 * 3. No value we add a small placeholder to allower the user to know he can upload at this section.
+	 */
+	setDefaultUploadValue({
+		firstAnswer,
+		imageContainer,
+		input,
+	}: {
+		firstAnswer: DynamicDocumentInputAnswer;
+		imageContainer: HTMLDivElement;
+		input: HTMLInputElement;
+	}): void {
+		const imageLink = firstAnswer?.[imageContainer.id];
+		if (imageLink) {
+			imageContainer.innerHTML = this.generateImageElement({ fileKey: imageLink });
+			input.value = imageLink;
+		} else {
+			const imageElement = imageContainer.querySelector('img');
+			if (imageElement) {
+				input.value = imageElement.src.replace(apiPaths.files.getFile.replace('{file_key}', ''), '');
+			} else {
+				this.addUploadPlaceholder({ imageContainer });
+			}
+		}
+	}
+
+	/**
+	 * Attach the upload event for when the user clicks on the container.
+	 *
+	 */
+	attachUploadEvent({
+		uploadImageInputs,
+		firstAnswer,
+		form,
+	}: {
+		uploadImageInputs: NodeListOf<HTMLDivElement>;
+		firstAnswer: DynamicDocumentInputAnswer;
+		form: HTMLFormElement;
+	}): void {
+		uploadImageInputs.forEach(imageContainer => {
+			imageContainer.style.height = '100%';
+			imageContainer.style.cursor = 'pointer';
+			imageContainer.style.position = 'relative';
+			const { uploadInput } = this.createUploadFileInput();
+			const { input } = this.createHiddenTextInput({ imageContainer });
+			this.setDefaultUploadValue({ firstAnswer, imageContainer, input });
+			form?.appendChild(input);
+
+			uploadInput.onchange = () => {
+				const file = uploadInput.files?.[0];
+				if (file) {
+					this.adapter
+						.uploadFile({
+							file,
+							fileName: file.name,
+						})
+						.subscribe(
+							(result: { status: UploadStatus; body: { file_key: string } }) => {
+								if (result?.status === UploadStatus.UPLOADED) {
+									input.value = result.body.file_key;
+									imageContainer.innerHTML = this.generateImageElement({
+										fileKey: result.body.file_key,
+									});
+									uploadInput.value = '';
+								}
+							},
+							() => {
+								uploadInput.value = '';
+							},
+						);
+				}
+			};
+
+			imageContainer.onclick = function () {
+				uploadInput.click();
+			};
+
+			this.createCancelButton({ input, imageContainer });
+		});
+	}
+
+	/**
+	 * Adds a simple div that says (Click here to upload) to help the user understand it more
+	 */
 	addUploadPlaceholder({ imageContainer }: { imageContainer: HTMLDivElement }): void {
 		const placeholderDiv = document.createElement('div');
 		placeholderDiv.className = 'd-flex justify-content-center align-items-center w-100 h-100';

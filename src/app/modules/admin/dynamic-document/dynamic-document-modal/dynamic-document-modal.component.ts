@@ -4,6 +4,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { Applicant } from '@shared/models/applicant';
 import { DynamicDocument } from '@shared/models/dynamic-document.model';
+import { DynamicDocumentInputAnswer } from '@shared/models/dynamic-input.model';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { CheckListItem, Stage } from '@shared/models/stages.model';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -57,10 +58,9 @@ export class DynamicDocumentModalComponent implements OnInit {
 						if (this.readOnly) {
 							this.disableInputs();
 						}
-						this.dynamicDocumentService.attachUploadEvents({
-							answer: (this.checkListItem?.input_definition?.answer as any) as {
-								[key: string]: string;
-							}[],
+						this.dynamicDocumentService.initializeUploadInputs({
+							answer: (this.checkListItem?.input_definition
+								?.answer as any) as DynamicDocumentInputAnswer[],
 						});
 					}, 0);
 				});

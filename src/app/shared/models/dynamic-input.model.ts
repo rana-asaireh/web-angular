@@ -253,3 +253,7 @@ export interface DateObjectFormat {
 	month: number;
 	day: number;
 }
+
+export interface DynamicDocumentInputAnswer {
+	[key: string]: string;
+}
