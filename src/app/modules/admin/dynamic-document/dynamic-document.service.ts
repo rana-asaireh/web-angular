@@ -706,13 +706,14 @@ export class DynamicDocumentService {
 			const form = parent.querySelector('form');
 
 			if (form) {
-				const uploadImageInputs = (parent?.querySelectorAll('.image-container') ||
-					[]) as NodeListOf<HTMLDivElement>;
-				this.attachUploadEvent({
-					firstAnswer,
-					form,
-					uploadImageInputs,
-				});
+				const uploadImageInputs = parent?.querySelectorAll('.upload-image-input') as NodeListOf<HTMLDivElement>;
+				if (uploadImageInputs?.length) {
+					this.attachUploadEvent({
+						firstAnswer,
+						form,
+						uploadImageInputs,
+					});
+				}
 			}
 		}
 	}
