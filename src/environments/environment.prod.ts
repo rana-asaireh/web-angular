@@ -7,4 +7,5 @@ export const environment = {
 	googleMapsApiPath: (window as any)?.env?.googleMapsApiPath || 'https://www.google.com/maps/embed/v1/place',
 	onPrem: (window as any)?.env?.onPrem || false,
 	googleTagManagerId: (window as any)?.env?.googleTagManagerId || 'GTM-PFGKJSV5',
+	appearInSearchEngine: (window as any)?.env?.appearInSearchEngine || true,
 };

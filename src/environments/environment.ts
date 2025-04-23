@@ -10,6 +10,7 @@ export const environment = {
 	googleTagManagerId: 'GTM-PFGKJSV5',
 	googleMapsApiKey: 'AIzaSyARNR0nd7PxryzgmXmivhpfWCFvnNBQWT0',
 	googleMapsApiPath: 'https://www.google.com/maps/embed/v1/place',
+	appearInSearchEngine: true,
 };
 
 /*

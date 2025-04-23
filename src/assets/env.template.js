@@ -8,5 +8,5 @@
     window["env"]["cloudFlareRecaptchaSiteKey"] = "${cloudFlareRecaptchaSiteKey}";
     window["env"]["googleMapsApiKey"] = "${googleMapsApiKey}";
     window["env"]["recaptchaSiteKey"] = "${recaptchaSiteKey}";
-
+    window["env"]["appearInSearchEngine"] = "${appearInSearchEngine}";
   })(this);
