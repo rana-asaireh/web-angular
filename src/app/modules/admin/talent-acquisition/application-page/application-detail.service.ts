@@ -451,15 +451,9 @@ export class ApplicationDetailService {
 	}): Observable<SalaryPosition> {
 		const queryParams = params ? { params } : {};
 
-		return this.http
-			.get<SalaryPosition>(
-				`${apiPaths.admin.offerSettings.calculateSalaryPosition.replace('{id}', applicationId)}`,
-				queryParams,
-			)
-			.pipe(
-				map((data: SalaryPosition) => {
-					return data;
-				}),
-			);
+		return this.http.get<SalaryPosition>(
+			`${apiPaths.admin.offerSettings.calculateSalaryPosition.replace('{id}', applicationId)}`,
+			queryParams,
+		);
 	}
 }

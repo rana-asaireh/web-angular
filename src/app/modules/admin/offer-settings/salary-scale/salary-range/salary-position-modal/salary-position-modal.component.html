@@ -1,9 +1,7 @@
 <hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="onSubmit()">
 	<ng-template #itemTemplate>
-		<div class="px-4">
-			<div class="mb-3" *ngFor="let input of salaryPositionFieldsWithCurrency">
-				<hyr-dynamic-input-painter [inputData]="input" [formGroup]="formGroup"> </hyr-dynamic-input-painter>
-			</div>
+		<div class="mb-3 px-4" *ngFor="let input of salaryPositionFieldsWithCurrency">
+			<hyr-dynamic-input-painter [inputData]="input" [formGroup]="formGroup"> </hyr-dynamic-input-painter>
 		</div>
 	</ng-template>
 </hyr-modal-wrapper>

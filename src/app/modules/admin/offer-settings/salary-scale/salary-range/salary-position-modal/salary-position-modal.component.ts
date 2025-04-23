@@ -136,18 +136,28 @@ export class SalaryPositionModalComponent implements OnInit {
 
 	generateSalaryPositionInputsWithCurrency(): void {
 		const currency = this.websiteSettings?.default_currency ?? '';
+		this.salaryPositionFieldsWithCurrency = this.generateSalaryPositionInputs({
+			inputs: this.salaryInputs,
+			currency,
+			translateService: this.translateService,
+		});
+	}
 
-		this.salaryPositionFieldsWithCurrency = this.salaryInputs.map(input => {
-			const isSalaryField = ['minSalary', 'maxSalary', 'avgSalary'].includes(input.key);
+	generateSalaryPositionInputs({
+		inputs,
+		currency,
+		translateService,
+	}: {
+		inputs: DynamicInput[];
+		currency: string;
+		translateService: TranslateService;
+	}): DynamicInput[] {
+		return inputs.map(input => {
+			const isSalaryField = ['min', 'max', 'average'].includes(input.key);
 			const label = isSalaryField
-				? `${this.translateService.instant(input.label)} (${currency})`
-				: this.translateService.instant(input.label);
-
-			return {
-				...input,
-				label,
-				answer: input.answer,
-			};
+				? `${translateService.instant(input.label)} (${currency})`
+				: translateService.instant(input.label);
+			return { ...input, label };
 		});
 	}
 }

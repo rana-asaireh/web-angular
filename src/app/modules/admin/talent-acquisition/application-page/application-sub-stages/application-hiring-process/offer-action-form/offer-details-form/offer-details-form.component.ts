@@ -176,13 +176,12 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		from: number;
 		to: number;
 		showSalaryOutOfRangeWarning: boolean;
-		salaryPosition: SalaryPosition;
+		salaryPosition?: SalaryPosition;
 	} = {
 		label: '-',
 		from: 0,
 		to: 0,
 		showSalaryOutOfRangeWarning: false,
-		salaryPosition: {},
 	};
 
 	offerLettersList!: OfferLetter[];
@@ -1622,7 +1621,6 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			from: 0,
 			to: 0,
 			showSalaryOutOfRangeWarning: false,
-			salaryPosition: {},
 		};
 	}
 
@@ -1702,14 +1700,8 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 				applicationId: this.applicationId,
 				params,
 			})
-			.subscribe((data: SalaryPosition) => {
-				const { name, min, average, max } = data;
-				this.salaryScale.salaryPosition = {
-					name,
-					min,
-					average,
-					max,
-				};
+			.subscribe(({ name, min, average, max }: SalaryPosition) => {
+				this.salaryScale.salaryPosition = { name, min, average, max };
 			});
 	}
 }
