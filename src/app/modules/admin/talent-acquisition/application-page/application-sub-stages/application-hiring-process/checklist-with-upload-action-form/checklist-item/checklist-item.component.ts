@@ -165,8 +165,6 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 
 	processInputDefinition(): void {
 		const { type } = this.item.input_definition || {};
-		this.isReferenceCheckType = this.item.input_definition?.type === REFERENCE_CHECK;
-		this.isCompositeType = this.item.input_definition?.type === COMPOSITE;
 		switch (type) {
 			case VISA_MANAGEMENT:
 				this.isVisaDropdown = true;
@@ -1016,13 +1014,15 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 
 	onSaveClicked(): void {
 		this.formGroup?.markAllAsTouched();
+		const { label, type } = this.item.input_definition || {};
+
 		if (
 			!this.item.required_field &&
-			(this.item.input_definition?.type === INPUT_BUILDER_TYPES.TEXT_INPUT ||
-				this.item.input_definition?.type === INPUT_BUILDER_TYPES.FREE_TEXT)
+			(type === INPUT_BUILDER_TYPES.TEXT_INPUT ||
+				type === INPUT_BUILDER_TYPES.FREE_TEXT ||
+				type === INPUT_BUILDER_TYPES.DATE)
 		) {
-			const label = this.item.input_definition.label;
-			if (label && this.formGroup?.value[`${label}`] === '') {
+			if (label && !this.formGroup?.value[`${label}`]) {
 				this.toastService.show(this.translateService.instant('talent_acquisition.please_fill_the_item_first'), {
 					classname: 'bg-danger text-light',
 				});
@@ -1031,17 +1031,14 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		}
 		if (this.formGroup?.valid) {
 			if (this.isVisaDropdown) {
-				this.useVisa(this.formGroup.value[this.item.input_definition?.label || ''], this.application._id);
+				this.useVisa(this.formGroup.value[label || ''], this.application._id);
 			} else if (this.isBayanatiGrade) {
 				this.integrationsService
 					.pushBayanatiGrad({
 						application_id: this.application._id,
 						fahr_grade_id:
 							this.jobTemplateGrads
-								?.find(
-									option =>
-										option._id === this.formGroup?.value[this.item.input_definition?.label || ''],
-								)
+								?.find(({ _id }) => _id === this.formGroup?.value[label || ''])
 								?.fahr_grade_id.toString() || '',
 					})
 					.subscribe(() => {
