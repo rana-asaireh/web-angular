@@ -12,7 +12,7 @@ import { DictionaryLanguagesService } from '@modules/technical-settings/system-l
 import { BackButtonService } from '@shared/components/back/back.service';
 import { BrowsingService } from '@shared/services/browsing.service';
 import { environment } from '../environments/environment';
-import { Meta } from '@angular/platform-browser';
+import { MetaService } from '@shared/services/meta.service';
 
 @Component({
 	selector: 'hyr-root',
@@ -33,7 +33,7 @@ export class AppComponent implements OnInit {
 		private router: Router,
 		private backButtonService: BackButtonService,
 		private browsingService: BrowsingService,
-		private meta: Meta,
+		private meta: MetaService,
 	) {}
 
 	ngOnInit(): void {
@@ -144,6 +144,6 @@ export class AppComponent implements OnInit {
 			.subscribe();
 	}
 	addNoIndexMetaTag() {
-		this.meta.addTag({ name: 'robots', content: 'noindex, nofollow' });
+		this.meta.updateMeta([{ name: 'robots', content: 'noindex, nofollow' }]);
 	}
 }

@@ -41,7 +41,8 @@
 						"assets": [
 							"src/favicon.ico",
 							"src/assets",
-							{ "glob": "**/*", "input": "node_modules/tinymce", "output": "/tinymce/" }
+							{ "glob": "**/*", "input": "node_modules/tinymce", "output": "/tinymce/" },
+							"src/robots.txt"
 						],
 						"styles": ["src/styles.scss", "node_modules/intl-tel-input/build/css/intlTelInput.css"],
 						"scripts": [
@@ -123,7 +124,8 @@
 						"assets": [
 							"src/favicon.ico",
 							"src/assets",
-							{ "glob": "**/*", "input": "node_modules/tinymce", "output": "/tinymce/" }
+							{ "glob": "**/*", "input": "node_modules/tinymce", "output": "/tinymce/" },
+							"src/robots.txt"
 						],
 						"styles": ["src/styles.scss", "node_modules/intl-tel-input/build/css/intlTelInput.css"],
 						"scripts": ["node_modules/tinymce/tinymce.min.js"]
