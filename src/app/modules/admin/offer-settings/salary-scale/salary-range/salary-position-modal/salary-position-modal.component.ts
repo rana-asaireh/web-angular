@@ -27,7 +27,6 @@ export class SalaryPositionModalComponent implements OnInit {
 	title = '';
 	modalSchema: ModalWrapper = {};
 	currentLang = '';
-	salaryPositionFieldsWithCurrency: DynamicInput[] = [];
 	salaryInputs: DynamicInput[] = [];
 
 	constructor(
@@ -45,12 +44,12 @@ export class SalaryPositionModalComponent implements OnInit {
 		this.currentLang = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.initializeSalaryInputFields();
-		this.generateSalaryPositionInputsWithCurrency();
 		this.initializeModalSchema();
 	}
 
 	initializeSalaryInputFields(): void {
 		const { name, min, max, average } = this.salaryRange?.salary_position ?? {};
+		const currency = this.websiteSettings?.default_currency ?? '';
 		this.salaryInputs = [
 			{
 				key: 'name',
@@ -61,21 +60,21 @@ export class SalaryPositionModalComponent implements OnInit {
 			{
 				key: 'min',
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-				label: 'settings.offer_settings.min_salary',
+				label: `${this.translateService.instant('settings.offer_settings.min_salary')} (${currency})`,
 				validations: { isFloat: true },
 				answer: [min ? min + '' : ''],
 			},
 			{
 				key: 'max',
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-				label: 'settings.offer_settings.max_salary',
+				label: `${this.translateService.instant('settings.offer_settings.max_salary')} (${currency})`,
 				validations: { isFloat: true },
 				answer: [max ? max + '' : ''],
 			},
 			{
 				key: 'average',
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-				label: 'settings.offer_settings.average_salary',
+				label: `${this.translateService.instant('settings.offer_settings.average_salary')} (${currency})`,
 				validations: { isFloat: true },
 				answer: [average ? average + '' : ''],
 			},
@@ -99,17 +98,17 @@ export class SalaryPositionModalComponent implements OnInit {
 			return;
 		}
 		const formData = this.formGroup.getRawValue();
-		const { range_from, range_to, units } = this.salaryRange ?? {};
+		const { range_from, range_to, units, _id: salaryRangeId } = this.salaryRange ?? {};
 		const { name, min, max, average } = formData;
 		const payload: SalaryRangePayLoad = {
 			salary_position: {
-				_id: this.salaryRange?._id,
+				_id: salaryRangeId,
 				name,
 				min,
 				max,
 				average,
 			},
-			units: units?.map(unit => unit._id) ?? [],
+			units: units?.map(({ _id }) => _id) ?? [],
 			range_from: range_from ?? 0,
 			range_to: range_to ?? 0,
 		};
@@ -124,38 +123,11 @@ export class SalaryPositionModalComponent implements OnInit {
 			this.loading = false;
 		};
 
-		if (this.salaryRange?._id) {
-			payload._id = this.salaryRange._id;
+		if (salaryRangeId) {
+			payload._id = salaryRangeId;
 			this.salaryRangeService.update(payload).subscribe(successCallback);
 		} else {
 			this.salaryRangeService.createNew(payload).subscribe(successCallback);
 		}
-	}
-
-	generateSalaryPositionInputsWithCurrency(): void {
-		const currency = this.websiteSettings?.default_currency ?? '';
-		this.salaryPositionFieldsWithCurrency = this.generateSalaryPositionInputs({
-			inputs: this.salaryInputs,
-			currency,
-			translateService: this.translateService,
-		});
-	}
-
-	generateSalaryPositionInputs({
-		inputs,
-		currency,
-		translateService,
-	}: {
-		inputs: DynamicInput[];
-		currency: string;
-		translateService: TranslateService;
-	}): DynamicInput[] {
-		return inputs.map(input => {
-			const isSalaryField = ['min', 'max', 'average'].includes(input.key);
-			const label = isSalaryField
-				? `${translateService.instant(input.label)} (${currency})`
-				: translateService.instant(input.label);
-			return { ...input, label };
-		});
 	}
 }

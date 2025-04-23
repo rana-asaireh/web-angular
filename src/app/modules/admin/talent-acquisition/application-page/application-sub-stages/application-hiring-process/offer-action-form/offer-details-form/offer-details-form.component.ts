@@ -1662,21 +1662,20 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		className?: string;
 	}): string {
 		let salaryPositionTable = `<div>${this.tableStyle}<table class="main-table"><thead><tr>`;
-		if (className === 'ltr' || !className) {
-			salaryPositionTable += `
-				<th ${this.cellBorder} >${name}</th>
-				<th ${this.cellBorder} >Minimum</th>
-				<th ${this.cellBorder} >Average</th>
-				<th ${this.cellBorder} >Maximum</th>
-			`;
-		}
 		if (className === 'rtl') {
 			salaryPositionTable += `
 				<th ${this.cellBorder}>${name}</th>
 				<th ${this.cellBorder}>الحد الأدنى</th>
-				<th ${this.cellBorder}>المتوسط</th>
+				<th ${this.cellBorder}>الحد المتوسط</th>
 				<th ${this.cellBorder}>الحد الأقصى</th>
 			`;
+		} else {
+			salaryPositionTable += `
+			<th ${this.cellBorder} >${name ?? ''}</th>
+			<th ${this.cellBorder} >Minimum</th>
+			<th ${this.cellBorder} >Average</th>
+			<th ${this.cellBorder} >Maximum</th>
+		`;
 		}
 		salaryPositionTable += `</tr></thead><tbody><tr>`;
 		salaryPositionTable += `
@@ -1700,8 +1699,8 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 				applicationId: this.applicationId,
 				params,
 			})
-			.subscribe(({ name, min, average, max }: SalaryPosition) => {
-				this.salaryScale.salaryPosition = { name, min, average, max };
+			.subscribe((salary_position: SalaryPosition) => {
+				this.salaryScale.salaryPosition = salary_position;
 			});
 	}
 }
