@@ -182,6 +182,7 @@ export interface WebsiteSettings {
 	enable_multi_period_joining_date_calendar: boolean;
 	enable_auto_bcc_recruiters_on_candidate_emails: boolean;
 	checklist_composite_field_logic_enabled: boolean;
+	enable_print_interview_details: boolean;
 }
 
 export type WebsiteSettingsTranslationsFields = {
