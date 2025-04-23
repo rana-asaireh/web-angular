@@ -1,5 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { SalaryRange, SalaryRangePayLoad, SalaryScaleLevel } from '@shared/models/salary-scale.model';
@@ -28,32 +28,7 @@ export class SalaryPositionModalComponent implements OnInit {
 	modalSchema: ModalWrapper = {};
 	currentLang = '';
 	salaryPositionFieldsWithCurrency: DynamicInput[] = [];
-
-	salaryInputs: DynamicInput[] = [
-		{
-			key: 'name',
-			type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-			label: 'settings.offer_settings.position_name',
-		},
-		{
-			key: 'min',
-			type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-			label: 'settings.offer_settings.min_salary',
-			validations: { isFloat: true },
-		},
-		{
-			key: 'max',
-			type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-			label: 'settings.offer_settings.max_salary',
-			validations: { isFloat: true },
-		},
-		{
-			key: 'average',
-			type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-			label: 'settings.offer_settings.average_salary',
-			validations: { isFloat: true },
-		},
-	];
+	salaryInputs: DynamicInput[] = [];
 
 	constructor(
 		public activeModal: NgbActiveModal,
@@ -69,19 +44,42 @@ export class SalaryPositionModalComponent implements OnInit {
 	ngOnInit(): void {
 		this.currentLang = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		this.initializeSalaryInputFields();
 		this.generateSalaryPositionInputsWithCurrency();
 		this.initializeModalSchema();
-		this.initializeSalaryInputFields();
 	}
 
 	initializeSalaryInputFields(): void {
-		const salaryPosition = this.salaryRange?.salary_position ?? {};
-
-		this.salaryInputs.forEach(field => {
-			const value = salaryPosition[field.key as keyof typeof salaryPosition] ?? '';
-			field.answer = [String(value)];
-			this.formGroup.addControl(field.key, new FormControl(field.answer[0]));
-		});
+		const { name, min, max, average } = this.salaryRange?.salary_position ?? {};
+		this.salaryInputs = [
+			{
+				key: 'name',
+				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+				label: 'settings.offer_settings.position_name',
+				answer: [name ?? ''],
+			},
+			{
+				key: 'min',
+				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+				label: 'settings.offer_settings.min_salary',
+				validations: { isFloat: true },
+				answer: [min ? min + '' : ''],
+			},
+			{
+				key: 'max',
+				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+				label: 'settings.offer_settings.max_salary',
+				validations: { isFloat: true },
+				answer: [max ? max + '' : ''],
+			},
+			{
+				key: 'average',
+				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+				label: 'settings.offer_settings.average_salary',
+				validations: { isFloat: true },
+				answer: [average ? average + '' : ''],
+			},
+		];
 	}
 
 	initializeModalSchema(): void {
