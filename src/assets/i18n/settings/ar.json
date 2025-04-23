@@ -2049,7 +2049,8 @@
             "dynamic_document_delete_confirmation": "هل أنت متأكد انك تريد حذف المستند الديناميكي؟",
             "dynamic_document_restore_confirmation": "هل أنت متأكد انك تريد استعادة الوثيقة؟",
             "list_of_variables": "قائمةالمتغيرات",
-            "dynamic_document": "مستند ديناميكي"
+            "dynamic_document": "مستند ديناميكي",
+            "click_to_upload": "إضعط هنا لرفع صورة"
         },
         "requisitions": {
             "job_vacancy": "طلب شاغر وظيفي",
