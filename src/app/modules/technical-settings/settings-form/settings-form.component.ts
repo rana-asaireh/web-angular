@@ -1663,6 +1663,15 @@ export class SettingsFormComponent implements OnInit {
 			isSwitch: true,
 		},
 	};
+	enableSalaryPosition: DynamicInput = {
+		key: 'enable_salary_position',
+		label: 'technical_settings.enable_salary_position',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
 
 	getWebsiteSettings(): void {
 		this.websiteSettingsService.loadWebsiteSettings().subscribe(websiteSettings => {
@@ -1803,6 +1812,7 @@ export class SettingsFormComponent implements OnInit {
 				google_meet_settings,
 				enable_auto_bcc_recruiters_on_candidate_emails,
 				enable_print_interview_details,
+				enable_salary_position,
 			} = websiteSettings;
 			let formValue: any = {};
 			this.isMultiEmployerEnable = {
@@ -2072,6 +2082,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.weighted_form_enabled = weighted_form_enabled;
 			formValue.enable_candidate_suggested_interview_dates = enable_candidate_suggested_interview_dates;
 			formValue.enable_print_interview_details = enable_print_interview_details;
+			formValue.enable_salary_position = enable_salary_position;
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
 			this.companyDomain = {
@@ -2417,6 +2428,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_candidate_suggested_interview_dates,
 				linkedin_job_posting_enabled,
 				enable_print_interview_details,
+				enable_salary_position,
 			} = this.formGroup.value;
 
 			const {
@@ -2671,6 +2683,7 @@ export class SettingsFormComponent implements OnInit {
 				checklist_composite_field_logic_enabled,
 				weighted_form_enabled,
 				enable_print_interview_details,
+				enable_salary_position,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(
 				() => {
