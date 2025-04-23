@@ -34,6 +34,8 @@
             "comparison_order": "الفارق المسموح للدرجة"
         },
         "sorting_criteria": {
+            "sector": "قطاع",
+            "skills": "مهارات",
             "sorting_criteria": "معيار الترتيب",
             "select_criteria": "اختر معيار",
             "similar_job_titles": "عناوين الوظائف المتشابهة",
@@ -1587,7 +1589,7 @@
             "exportable": "قابل للتصدير",
             "templates": {
                 "header": "قوالب المراحل",
-                "create": "انشاء قال جديد",
+                "create": "انشاء قالب جديد",
                 "create_new_templeate": "انشاء قالب جديد",
                 "update": "تعديل القالب",
                 "template_created_msg": "تم إضافة القالب الجديد بنجاح!",
@@ -1626,6 +1628,7 @@
             "field": "حقل",
             "criteria_name": "المعيار",
             "weighted_form_submitted_successfully": "تم ارسال النموذج المعتمد على الأوزان بنجاح",
+            "request_on_demand": "طلب عند الحاجة",
             "auto_calculated": "حساب المعيار تلقائيا",
             "configuration": "إعدادات حساب المعيار",
             "editable": "قابل للتعديل",

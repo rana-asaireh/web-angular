@@ -74,13 +74,19 @@ export class CareerFairEventRegistrationComponent implements OnInit {
 	saveProfile(): void {
 		this.registrationStepFormGroup.markAllAsTouched();
 		if (this.registrationStepFormGroup.valid) {
+			this.isSubmitDisabled = true;
 			this.profileService
 				.careerFairEventSignup(
 					this.careerFairEvent?._id || '',
 					this.registrationFormService.formatRegistraionFormData(this.registrationStepFormGroup.value),
 				)
-				.subscribe((msg: { message: string }) => {
-					this.registrationResultMessage = msg.message;
+				.subscribe({
+					next: (msg: { message: string }) => {
+						this.registrationResultMessage = msg.message;
+					},
+					error: () => {
+						this.isSubmitDisabled = false;
+					},
 				});
 		}
 	}

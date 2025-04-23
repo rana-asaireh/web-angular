@@ -58,7 +58,11 @@
 					<div class="mb-4">
 						<hyr-form-input [input]="subject" [form]="formGroup"></hyr-form-input>
 					</div>
-					<hyr-editor [editorData]="editorContent" (changed)="editorContentChanged($event)"></hyr-editor>
+					<hyr-editor
+						[editorData]="editorContent"
+						(changed)="editorContentChanged($event)"
+						[customConfigurations]="editorConfig"
+					></hyr-editor>
 				</div>
 			</div>
 		</div>

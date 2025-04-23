@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, EventEmitter, Output } from '@angular/core';
+import { Component, Input, OnInit, EventEmitter, Output, OnChanges } from '@angular/core';
 import { InputBase } from '../../input-base';
 import { AbstractControl, FormControl, FormGroup } from '@angular/forms';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
@@ -11,7 +11,7 @@ import { convertTo12HFormat } from '@shared/utilities/dates';
 	templateUrl: './time-picker.component.html',
 	styleUrls: ['./time-picker.component.scss'],
 })
-export class TimePickerComponent implements OnInit {
+export class TimePickerComponent implements OnInit, OnChanges {
 	@Input() input: InputBase<NgbTimeStruct | string>;
 	@Input() form: FormGroup = new FormGroup({});
 	@Output() inputUpdated = new EventEmitter<any>();
@@ -23,37 +23,8 @@ export class TimePickerComponent implements OnInit {
 	formKeyControl?: AbstractControl;
 	timePickerControls?: { [key: string]: AbstractControl };
 	valueIsFromCurrentTime = false;
-	hours: DynamicInput = {
-		key: TIME_PICKER_KEYS.HOUR_IN_12H,
-		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-		label: '',
-		placeholder: 'talent_acquisition.hh',
-		validations: {
-			min: 1,
-			max: 12,
-			isFloat: true,
-			exists: true,
-		},
-		config: {
-			hideTopLabel: true,
-		},
-	};
-
-	minutes: DynamicInput = {
-		key: TIME_PICKER_KEYS.MINUTE,
-		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-		label: '',
-		placeholder: 'talent_acquisition.mm',
-		validations: {
-			min: 0,
-			max: 59,
-			isFloat: true,
-			exists: true,
-		},
-		config: {
-			hideTopLabel: true,
-		},
-	};
+	hours?: DynamicInput;
+	minutes?: DynamicInput;
 
 	constructor() {
 		this.initializeTimeModel();
@@ -80,18 +51,31 @@ export class TimePickerComponent implements OnInit {
 		}
 	}
 
-	onHourChange(): void {
-		this.inputUpdated.emit({
-			date: { input: this.input, control: this.formKeyControl },
-			input: this.input,
-		});
+	ngOnChanges(): void {
+		this.updateTime();
+	}
+	updateTime(): void {
+		this.hours = this.initTimeInput({ key: TIME_PICKER_KEYS.HOUR_IN_12H });
+		this.minutes = this.initTimeInput({ key: TIME_PICKER_KEYS.MINUTE });
 	}
 
-	onMinuteChange(): void {
-		this.inputUpdated.emit({
-			date: { input: this.input, control: this.formKeyControl },
-			input: this.input,
-		});
+	initTimeInput({ key }: { key: string }): DynamicInput {
+		const isHours = key === TIME_PICKER_KEYS.HOUR_IN_12H;
+		return {
+			key,
+			type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+			label: '',
+			placeholder: isHours ? 'talent_acquisition.hh' : 'talent_acquisition.mm',
+			validations: {
+				min: isHours ? 1 : 0,
+				max: isHours ? 12 : 59,
+				isFloat: true,
+				exists: this.input?.validation?.exists ?? true,
+			},
+			config: {
+				hideTopLabel: true,
+			},
+		};
 	}
 
 	toggleTime(): void {
@@ -129,8 +113,12 @@ export class TimePickerComponent implements OnInit {
 		this.form.controls[this.input.key].patchValue(
 			keyToPatch ? { [keyToPatch]: `${this.timeModel?.[keyToPatch]}`.padStart(2, '0') } : this.timeModel,
 		);
-		this.hours.answer = [`${this.timeModel.hourIn12Format}`.padStart(2, '0')];
-		this.minutes.answer = [`${this.timeModel.minute}`.padStart(2, '0')];
+		if (this.hours) {
+			this.hours.answer = [`${this.timeModel.hourIn12Format}`.padStart(2, '0')];
+		}
+		if (this.minutes) {
+			this.minutes.answer = [`${this.timeModel.minute}`.padStart(2, '0')];
+		}
 	}
 
 	convertTime(): void {
@@ -187,15 +175,12 @@ export class TimePickerComponent implements OnInit {
 			}
 		}
 	}
-	showHideTimePicker(): boolean {
-		return (this.show = !this.show);
-	}
 
 	onBlur(key: string): void {
 		if (this.input.config?.isReadOnly) {
 			return;
 		}
-		const keyToPatch = key === this.hours.key ? this.timeModel.hourIn12Format : this.timeModel?.[key];
+		const keyToPatch = key === this.hours?.key ? this.timeModel.hourIn12Format : this.timeModel?.[key];
 		this.form.controls?.[this.input.key].patchValue({ [key]: `${keyToPatch}`.padStart(2, '0') });
 	}
 }

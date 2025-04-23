@@ -182,7 +182,7 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 		this.addRecruiterModalRef.componentInstance.selectedJobs = this.selectedJobs;
 		this.addRecruiterModalRef.result.then(
 			(data: any) => {
-				if (data === 1) {
+				if (data?.isSubmitted) {
 					this.actionOnJob(action.key);
 				}
 			},
@@ -297,31 +297,6 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 		this.selectAllPages.emit(this.isAllPagesSelected);
 	}
 
-	setAllSelected(): void {
-		// set all jobs with status Request pending as selected by default if use click on select all pages
-		this.jobPostList
-			?.filter((job: JobPost) => job?.latest_status?.status?.name === JOB_STATUS.REQUESTED_PENDING)
-			.map((job: JobPost) => (job.jobSelected = true));
-	}
-
-	rejectSelected(): void {
-		const rejectAction = this.actions.find((action: JobAction) =>
-			action.key.includes(JOB_POST_ITEM_ACTIONS.REJECT_JOB),
-		);
-		if (rejectAction) {
-			this.performAction(rejectAction);
-		}
-	}
-
-	approveSelected(): void {
-		const approveAction = this.actions.find((action: JobAction) =>
-			action.key.includes(JOB_POST_ITEM_ACTIONS.APPROVE_JOB),
-		);
-		if (approveAction) {
-			this.performAction(approveAction);
-		}
-	}
-
 	checkHasSelectedPendingJobs(): void {
 		this.hasSelectedItems =
 			(this.isAllPagesSelected && !this.numberOfSelectedPendingJobs) ||
@@ -336,12 +311,5 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 		this.numberOfSelectedPendingJobs = 0;
 		this.form?.controls?.selectAllPage?.setValue(false);
 		this.dataReseted.emit();
-	}
-
-	resetSelectionIfNoPendingJobs() {
-		this.form.controls?.selectFirstPage?.setValue(false);
-		this.selectFirstPage.value = false;
-		this.form.controls?.selectAllPage?.setValue(false);
-		this.selectAllPage.value = false;
 	}
 }

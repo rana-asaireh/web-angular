@@ -40,6 +40,7 @@ import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
 import { JoiningDateFieldService } from '@shared/services/joining-date-field.service';
 import { WeightedFormService } from '@modules/admin/stages-builder/stage-form/weighted-form/weighted-form.service';
 import { objectDeepCopy } from '@shared/utilities/object';
+import { generateDateObject } from '@shared/utilities/dates';
 
 @Component({
 	selector: 'hyr-stage-form',
@@ -222,6 +223,7 @@ export class StageFormComponent implements OnInit {
 	customEmails: { email: string; action: string; name: string }[] = [];
 	salaryScaleLevels: SalaryScaleLevel[] = [];
 	isMultiPeriodJoiningDateCalendar = false;
+	isStageTemplateEnabled = false;
 
 	constructor(
 		private route: ActivatedRoute,
@@ -259,6 +261,7 @@ export class StageFormComponent implements OnInit {
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.isManageNotificationsButtonEnabled = this.websiteSettings?.custom_email_enabled;
 		this.isMultiPeriodJoiningDateCalendar = this.websiteSettings?.enable_multi_period_joining_date_calendar;
+		this.isStageTemplateEnabled = this.websiteSettings?.stage_templates_enabled;
 	}
 
 	dateChanged({ date }: { date: NgbDate }) {
@@ -275,9 +278,6 @@ export class StageFormComponent implements OnInit {
 				this.associatedActionsList = actions;
 				this.salaryScaleLevels = salaryScaleLevels;
 				this.fillStageData(stageDetails, actions);
-				if (!this.websiteSettings?.inviews_settings?.enabled) {
-					this.disableInviewsOption(actions);
-				}
 			},
 		);
 	}
@@ -289,16 +289,6 @@ export class StageFormComponent implements OnInit {
 				this.fillCategories();
 			}
 		});
-	}
-
-	disableInviewsOption(actions: StageAction[]): void {
-		const inviewsStage = actions.find(action => action.name === STAGE_ACTIONS.INVIEWS);
-		if (inviewsStage) {
-			const inviewsOption = this.associatedAction.options?.find(action => action.key === inviewsStage._id);
-			if (inviewsOption) {
-				inviewsOption.disabled = true;
-			}
-		}
 	}
 
 	fillStageData(stageDetails: Stage, actions: StageAction[]): void {
@@ -356,6 +346,7 @@ export class StageFormComponent implements OnInit {
 			label: '',
 			isMultiPeriod: this.isMultiPeriodJoiningDateCalendar,
 			hideTopLabel: true,
+			minDate: generateDateObject(new Date()),
 		});
 
 		this.form?.patchValue({
@@ -493,6 +484,7 @@ export class StageFormComponent implements OnInit {
 								cc_stakeholders,
 								cc_stakeholders_emails,
 								cc_stakeholders_roles,
+								request_on_demand,
 								additional_inputs,
 							}) => {
 								return {
@@ -548,6 +540,7 @@ export class StageFormComponent implements OnInit {
 									cc_stakeholders,
 									cc_stakeholders_emails,
 									cc_stakeholders_roles,
+									request_on_demand,
 								};
 							},
 						)
@@ -564,7 +557,11 @@ export class StageFormComponent implements OnInit {
 	}
 
 	redirectToTemplateDetails(): void {
-		this.router.navigate([`/admin/stages-builder/templates/update/${this.templateId}`]);
+		this.router.navigate([
+			this.isStageTemplateEnabled
+				? `/admin/stages-builder/templates/update/${this.templateId}`
+				: `/admin/stages-builder`,
+		]);
 	}
 
 	createStage(): void {
