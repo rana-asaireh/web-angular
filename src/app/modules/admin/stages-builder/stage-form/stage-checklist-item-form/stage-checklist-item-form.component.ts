@@ -56,6 +56,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 	@Input() editMode = false;
 	@Input() salaryScaleLevels: SalaryScaleLevel[] = [];
 	form: FormGroup | null = null;
+	isCompositeFieldLogicEnabled = false;
 	modalSchema: ModalWrapper = { isHeaderWithBorder: true, withPadding: false };
 	joiningDates?: SelectedDate[];
 	availableInputTypes = [
@@ -446,6 +447,15 @@ export class StageChecklistItemFormComponent implements OnInit {
 			isDisabled: true,
 		},
 	});
+	requestOnDemandInput: DynamicInput = {
+		key: 'request_on_demand',
+		label: 'settings.stages_builder.request_on_demand',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+		},
+	};
+
 	inChargeRequiredError = false;
 	canApproveError = false;
 	selectedProjectLocations: any[] = [];
@@ -490,6 +500,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 	salaryScaleLevelsSchemas: DynamicInput[] = [];
 	currentLanguage = '';
 	REFERENCE_CHECK = REFERENCE_CHECK;
+	compositeInputFields: DynamicInput[] = [];
 
 	constructor(
 		public modal: NgbActiveModal,
@@ -529,6 +540,8 @@ export class StageChecklistItemFormComponent implements OnInit {
 					});
 				}
 			});
+			this.compositeInputFields = this.initializeCompositeInputFields();
+
 			this.itemObject?.selectedCandidateNationalities?.forEach((nationality: any) => {
 				const nationalityExist = this.candidateNationalities.options?.find(country => {
 					return country.key === nationality.key;
@@ -568,6 +581,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 			this.additionalInputOptions = [...this.additionalInputOptions];
 		}
 		this.multiEmployerEnabled = websiteSettings.multi_employer_enabled;
+		this.isCompositeFieldLogicEnabled = websiteSettings.checklist_composite_field_logic_enabled;
 		this.inchargeOptions = Object.values(IN_CHARGE)
 			.filter(incharge => incharge !== IN_CHARGE.AGENCY || !this.multiEmployerEnabled)
 			.map((incharge: string) => {
@@ -593,6 +607,17 @@ export class StageChecklistItemFormComponent implements OnInit {
 		}
 		// Used to make sure approvers custom emails get filled on Edit.
 		this.isFormLoading = false;
+	}
+
+	initializeCompositeInputFields(): DynamicInput[] {
+		return (
+			this.itemObject?.additional_inputs?.map((input, index) => {
+				return {
+					_id: input._id,
+					...this.inputBuilderService.formatPayLoad(this.inputLevels.controls[index] as FormGroup),
+				};
+			}) || []
+		);
 	}
 
 	loadCustomEmail(): void {
@@ -642,6 +667,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 		is_exportable,
 		is_sensitive_data,
 		is_multi_levels_incharge,
+		request_on_demand,
 		additional_inputs,
 	}: CheckListItem): void {
 		const inchargeOfficers: string[] =
@@ -769,6 +795,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 		this.form?.patchValue({
 			is_exportable,
 			is_sensitive_data,
+			request_on_demand,
 		});
 		this.dynamicDocEmailsInput = {
 			...this.dynamicDocEmailsInput,
@@ -1428,6 +1455,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 				is_sensitive_data: !!formValue.is_sensitive_data,
 				[this.dynamicDocEmailsInput.key]: formValue[this.dynamicDocEmailsInput.key] || [],
 				order: this.itemObject?.order,
+				request_on_demand: !!formValue.request_on_demand,
 				...(this.hasApprovers && this.stagesBuilderService.splitStakeholdersEmailsAndRoles(formValue)),
 				additional_inputs:
 					!formValue?.document && this.selectedInputType === COMPOSITE
