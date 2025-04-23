@@ -41,7 +41,6 @@
 						"assets": [
 							"src/favicon.ico",
 							"src/assets",
-							"src/robots.txt",
 							{ "glob": "**/*", "input": "node_modules/tinymce", "output": "/tinymce/" }
 						],
 						"styles": ["src/styles.scss", "node_modules/intl-tel-input/build/css/intlTelInput.css"],
