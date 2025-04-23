@@ -613,7 +613,38 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 			fieldControl?.push(
 				new FormGroup(this.generateCompositeFieldsControls(fieldSchema, fieldKey, null, fieldGroup)),
 			);
+
+			this.applyDependenciesOnNewAddedCompositeField({
+				compositeInput: fieldSchema,
+				index: fieldControl.length - 1,
+			});
 		}
+	}
+
+	applyDependenciesOnNewAddedCompositeField({
+		compositeInput,
+		index = -1,
+	}: {
+		compositeInput: DynamicInput;
+		index: number;
+	}): void {
+		compositeInput?.children?.forEach((compositeField: DynamicInput) => {
+			if (compositeField.dependency?.length) {
+				this.fieldUpdated({
+					dependency: compositeField.dependency,
+					checkboxTargetValue:
+						compositeField.type === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES
+							? compositeField.value.length
+								? compositeField.value[0]
+								: null
+							: undefined,
+					inputType: compositeField.type,
+					value: '', // value of current input,
+					options: compositeField.options,
+					mainCompositeFieldIndex: index,
+				});
+			}
+		});
 	}
 
 	deleteCompositeField(

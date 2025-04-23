@@ -3,6 +3,7 @@ import { FormArray, FormGroup } from '@angular/forms';
 import { COMPOSITE } from '@shared/constants/inputs';
 import { ChecklistAction, ChecklistResponse } from '@shared/models/checklist.mode';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { Profile } from '@shared/models/profile.model';
 import { RegistrationFormStep, Schema } from '@shared/models/registration-form.model';
 import { CheckListItem } from '@shared/models/stages.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
@@ -20,6 +21,7 @@ export class AdditionalInputsItemFormComponent implements OnInit, OnDestroy {
 	@Input() item!: CheckListItem;
 	@Input() itemValue?: ChecklistResponse;
 	@Input() lastAction?: ChecklistAction;
+	profile: {} | Profile = {};
 	schema!: Schema;
 	RegistrationFormStep!: RegistrationFormStep;
 	sectionFormArray = new FormArray([]);
@@ -28,9 +30,14 @@ export class AdditionalInputsItemFormComponent implements OnInit, OnDestroy {
 	constructor(private websiteSettingsService: WebsiteSettingsService) {}
 
 	ngOnInit(): void {
+		this.initializeProfile();
 		this.initializeRegistrationFormStep();
 		this.getWebsiteSettings();
 		this.formGroup.addControl('additional_data', new FormArray([]));
+	}
+
+	initializeProfile(): void {
+		this.profile = { additional_data: this.lastAction?.additional_data };
 	}
 
 	getWebsiteSettings(): void {
