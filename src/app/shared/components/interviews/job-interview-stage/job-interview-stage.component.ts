@@ -328,10 +328,7 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 		}
 
 		this.getExtraFields(this.interview._id).subscribe((fields: DynamicInput[]) => {
-			const modalReference = this.modalService.open(ModalComponent, {
-				ariaLabelledBy: 'modal-basic-title',
-				centered: true,
-			});
+			const modalReference = this.modalService.open(ModalComponent);
 
 			modalReference.componentInstance.type = MODAL_TYPES.FORM;
 			modalReference.componentInstance.inputs = fields;
