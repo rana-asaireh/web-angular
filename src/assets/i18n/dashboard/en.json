@@ -282,6 +282,9 @@
     "whatsapp": "Whatsapp",
     "email": "Email",
     "gulf": "Naukrigulf"
-    }
+    },
+    "total_salary": "Total Salary",
+    "joining_date":"Joining Date",
+    "job_post_units": "Job Post Units"
 }
 }

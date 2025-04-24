@@ -16,6 +16,7 @@ export class JoiningDateFieldService {
 		isMultiPeriod,
 		allowedJoiningDays = [],
 		selectedJoiningDates = [],
+		minDate,
 	}: {
 		selectedJoiningDates: SelectedDate[];
 		allowedJoiningDays: number[];
@@ -24,6 +25,7 @@ export class JoiningDateFieldService {
 		key: string;
 		hideTopLabel?: boolean;
 		required?: boolean;
+		minDate?: NgbDate;
 	}): DynamicInput {
 		const { answer, selectedDates } = this.getJoiningDates({
 			selectedJoiningDates,
@@ -38,6 +40,7 @@ export class JoiningDateFieldService {
 			type: INPUT_BUILDER_TYPES.DATE,
 			validations: {
 				exists: required,
+				min: minDate,
 			},
 			config: {
 				hideTopLabel,

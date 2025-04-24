@@ -95,9 +95,7 @@ export class ProfileGeneralInfoComponent implements OnInit, OnChanges, OnDestroy
 	ngOnChanges(): void {
 		this.getProfileImage();
 		if (this.profile?.work_experiences) {
-			this.currentJobTitle = this.usersService.getCurrentJobTitleFromWorkExperience(
-				this.profile.work_experiences,
-			);
+			this.currentJobTitle = this.usersService.getLatestWorkExperience(this.profile.work_experiences)?.job;
 		}
 		// ::TODO: implement it with social media for profiles
 		// this.initSocialLinks()

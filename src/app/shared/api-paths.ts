@@ -580,6 +580,7 @@ export const apiPaths = {
 			getChecklistItems: `${environment.apiPath}/job-applications/{application_id}/checklist/{stage_id}`,
 			rejectedItemEmail: `${environment.apiPath}/job-applications/rejected-item-email`,
 			checklistItemApproval: `${environment.apiPath}/job-applications/{id}/accept-reject`,
+			shareChecklistItem: `${environment.apiPath}/job-applications/{id}/share-checklist-item`,
 			suggestedCandidates: `${environment.apiPath}/job-post/{id}/suggested-candidates`,
 			updateOfferApprovers: environment.apiPath + '/job-applications/{id}/update-approvers',
 			rankUsed: `${environment.apiPath}/job-applications/{id}/rank/{rank}`,
@@ -941,6 +942,8 @@ export const apiPaths = {
 		},
 		jobstitles: `${environment.apiPath}/dashboard/jobs-titles`,
 		getJobsSources: `${environment.apiPath}/dashboard/jobs-sources`,
+		getApplicationCount: `${environment.apiPath}/job-applications/applications-status`,
+		getJobStatusCount: `${environment.apiPath}/job-post/job-status`,
 	},
 	languages: {
 		getAvailableLanguages: `${environment.apiPath}/dictionary-languages`,

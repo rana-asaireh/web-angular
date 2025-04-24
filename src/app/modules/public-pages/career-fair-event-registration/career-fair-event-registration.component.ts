@@ -10,6 +10,7 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { CareerFairEventsService } from '@v2/career-fair/services/career-fair-events.service';
 import { ProfileService } from '@v2/profile-v2/services/profile.service';
 import { RegistrationFormService } from '../../job-seeker/registration-form/services/registration-form.service';
+import { RecaptchaService } from '@modules/auth/recaptcha.service';
 
 @Component({
 	selector: 'hyr-career-fair-event-registration',
@@ -38,9 +39,11 @@ export class CareerFairEventRegistrationComponent implements OnInit {
 		private websiteSettingsService: WebsiteSettingsService,
 		private profileService: ProfileService,
 		private registrationFormService: RegistrationFormService,
+		private racaptchaService: RecaptchaService,
 	) {}
 
 	ngOnInit(): void {
+		this.racaptchaService.loadScript();
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		const id = this.route.snapshot.paramMap.get('id');
 		if (id) {
@@ -71,13 +74,19 @@ export class CareerFairEventRegistrationComponent implements OnInit {
 	saveProfile(): void {
 		this.registrationStepFormGroup.markAllAsTouched();
 		if (this.registrationStepFormGroup.valid) {
+			this.isSubmitDisabled = true;
 			this.profileService
 				.careerFairEventSignup(
 					this.careerFairEvent?._id || '',
 					this.registrationFormService.formatRegistraionFormData(this.registrationStepFormGroup.value),
 				)
-				.subscribe((msg: { message: string }) => {
-					this.registrationResultMessage = msg.message;
+				.subscribe({
+					next: (msg: { message: string }) => {
+						this.registrationResultMessage = msg.message;
+					},
+					error: () => {
+						this.isSubmitDisabled = false;
+					},
 				});
 		}
 	}
