@@ -26,12 +26,11 @@
 									class="d-flex text-color m-0"
 									*ngFor="let jobPost of orgStructure.jobs; let last = last"
 								>
-									<span
-										class="text-truncate-lg-one-line word-break-all"
-										[ngbTooltip]="(jobPost?.translations?.[currentUserLanguage]?.title || jobPost.basic_details.title) | viewToolTip"
+									<hyr-text
+										[text]="jobPost?.translations?.[currentUserLanguage]?.title || jobPost.basic_details.title"
+										[withTruncate]="true"
 									>
-										{{ jobPost?.translations?.[currentUserLanguage]?.title || jobPost.basic_details.title }}
-									</span>
+									</hyr-text>
 									<span *ngIf="!last">{{ 'others.comma_v4' | translate }}</span>
 								</p>
 							</div>
