@@ -104,9 +104,9 @@ export class SalaryPositionModalComponent implements OnInit {
 			salary_position: {
 				_id: salaryRangeId,
 				name,
-				min,
-				max,
-				average,
+				min: +min,
+				max: +max,
+				average: +average,
 			},
 			units: units?.map(({ _id }) => _id) ?? [],
 			range_from: range_from ?? 0,
