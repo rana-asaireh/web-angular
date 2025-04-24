@@ -327,36 +327,41 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 			return;
 		}
 
-		const selectedSlot =
-			this.interview.type === INTERVIEW_TIME_TYPE.FIXED
-				? this.interview?.slots[0]._id
-				: this.slotForm?.value?.slotsRadio;
+		this.getExtraFields(this.interview._id).subscribe((fields: DynamicInput[]) => {
+			const modalReference = this.modalService.open(ModalComponent, {
+				ariaLabelledBy: 'modal-basic-title',
+				centered: true,
+			});
 
-		const payload = {
-			action: 'accept',
-			reason: '',
-			selected_slot: selectedSlot,
-			jobseeker: this.easyApproval ? this.approver?._id : undefined,
-		};
+			modalReference.componentInstance.type = MODAL_TYPES.FORM;
+			modalReference.componentInstance.inputs = fields;
+			modalReference.componentInstance.submitLabel = 'others.accept';
+			modalReference.componentInstance.confirmationType = 'submit';
+			modalReference.componentInstance.header = this.translate.instant(
+				'job_seeker.' + (fields?.length ? 'fill_and_' : '') + 'accept_interview_confirmation_title',
+			);
+			modalReference.componentInstance.body = this.translate.instant(
+				'job_seeker.' + (fields?.length ? 'fill_and_' : '') + 'accept_interview_confirmation_body',
+			);
 
-		this.isLoading = true;
-
-		this.jobsService.acceptOrRejectInterview(this.interview?._id, payload).subscribe(
-			() => {
-				this.toastService.showToastMessage({
-					message: this.translate.instant('job_seeker.interview_accepted_successfully'),
+			modalReference.result
+				.then(formValue => {
+					formValue = this.extraFieldsService.formatPayloadToApi(formValue, fields);
+					// accept interview
+					this.acceptOrRejectInterview({
+						action: 'accept',
+						selectedSlot:
+							this.interview.type === INTERVIEW_TIME_TYPE.FIXED
+								? this.interview.slots[0]._id
+								: this.slotForm.value.slotsRadio,
+						reason: '',
+						extraFieldValues: formValue,
+					});
+				})
+				.catch(() => {
+					this.interviewModalClosed.emit();
 				});
-				this.actionClicked.emit();
-				this.loadInterview(this.jobItem._id);
-			},
-			() => {
-				this.isLoading = false;
-				this.interviewModalClosed.emit();
-			},
-			() => {
-				this.isLoading = false;
-			},
-		);
+		});
 	}
 
 	rejectInterview(): void {
@@ -523,6 +528,52 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 		}
 
 		return modal.result;
+	}
+
+	acceptOrRejectInterview({
+		action,
+		selectedSlot,
+		reason,
+		extraFieldValues,
+	}: {
+		action: 'accept' | 'reject';
+		selectedSlot?: string;
+		reason: string;
+		extraFieldValues?: { [key: string]: string | number };
+	}): void {
+		let body: any = {};
+		if (!selectedSlot) {
+			body = { action, reason };
+		} else {
+			body = { action, selected_slot: selectedSlot, reason };
+		}
+		if (this.easyApproval) {
+			body.jobseeker = this.approver?._id;
+		}
+		if (extraFieldValues) {
+			body.extra_fields = extraFieldValues;
+		}
+
+		this.jobsService.acceptOrRejectInterview(this.interview._id, body).subscribe(
+			data => {
+				if (data) {
+					const msg =
+						action === 'accept'
+							? 'job_seeker.interview_accepted_successfully'
+							: 'job_seeker.interview_rejected_successfully';
+					this.toastService.show(this.translate.instant(msg), {
+						classname: 'bg-success text-light',
+					});
+					if (!this.easyApproval) {
+						this.loadInterview(this.jobItem._id);
+					}
+				}
+				this.actionClicked.emit();
+			},
+			() => {
+				this.interviewModalClosed.emit();
+			},
+		);
 	}
 
 	handleInterviewAction({
