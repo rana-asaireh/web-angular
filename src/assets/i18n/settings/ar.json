@@ -1373,7 +1373,8 @@
             "position_name":"اسم الوظيفة",
             "min_salary":"الحد الأدنى للراتب",
             "max_salary":"الحد الأقصى للراتب",
-            "average_salary":"متوسط الراتب"
+            "average_salary":"متوسط الراتب",
+            "salary_position_updated_successfully": "تم تحديث وظيفة الراتب بنجاح"
         },
         "interview_settings": {
             "interview_settings": "إعدادات المقابلة"

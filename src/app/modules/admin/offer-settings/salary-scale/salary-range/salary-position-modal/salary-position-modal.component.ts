@@ -115,9 +115,7 @@ export class SalaryPositionModalComponent implements OnInit {
 
 		const successCallback = () => {
 			this.toastService.showToastMessage({
-				message: this.translateService.instant(
-					'settings.offer_settings.salary_scale.range_updated_successfully',
-				),
+				message: this.translateService.instant('settings.offer_settings.salary_position_updated_successfully'),
 			});
 			this.modal.close();
 			this.loading = false;
