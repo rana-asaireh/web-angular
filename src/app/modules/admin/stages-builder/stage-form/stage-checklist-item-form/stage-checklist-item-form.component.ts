@@ -512,6 +512,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 	salaryScaleLevelsSchemas: DynamicInput[] = [];
 	currentLanguage = '';
 	REFERENCE_CHECK = REFERENCE_CHECK;
+	compositeInputFields: DynamicInput[] = [];
 	approversList = [
 		'recruiterCanConfirm',
 		'hiringManagerCanConfirm',
@@ -520,7 +521,6 @@ export class StageChecklistItemFormComponent implements OnInit {
 		'officerCanConfirm',
 		'officer_approvers',
 	];
-	compositeInputFields: DynamicInput[] = [];
 
 	constructor(
 		public modal: NgbActiveModal,

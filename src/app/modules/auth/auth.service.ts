@@ -483,7 +483,7 @@ export class AuthService {
 				issuer: ssoProvider.required_fields.issuer,
 				redirectUri:
 					window.location.origin +
-					+`/auth/${
+					`/auth/${
 						this.websiteSettingsService.getWebsiteSettings()?.separate_users_login_enabled ? 'admin/' : ''
 					}sso`,
 				clientId: ssoProvider.required_fields.client_id,
