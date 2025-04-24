@@ -7,6 +7,7 @@
 parsed-dictionary.json
 src/assets/dist/ar.json
 src/assets/dist/en.json
+src/assets/dist/robots.txt
 # Only exists if Bazel was run
 /bazel-out
 
