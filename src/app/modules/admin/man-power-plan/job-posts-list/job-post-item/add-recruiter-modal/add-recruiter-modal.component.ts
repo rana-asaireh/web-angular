@@ -13,6 +13,7 @@ import { OrgStructure } from '@shared/models/job-post.model';
 import { FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { TranslateService } from '@ngx-translate/core';
 @Component({
 	selector: 'hyr-add-recruiter-modal',
 	templateUrl: './add-recruiter-modal.component.html',
@@ -56,6 +57,7 @@ export class AddRecruiterModalComponent implements OnInit {
 		private usersService: UsersService,
 		private inputGeneratorService: InputsGeneratorService,
 		private jobPostListService: JobPostListService,
+		private translateService: TranslateService,
 		private websiteSettingService: WebsiteSettingsService,
 	) {}
 
@@ -93,25 +95,12 @@ export class AddRecruiterModalComponent implements OnInit {
 		this.setupOrgStructuresRecruiters();
 	}
 
-	loadAllJobs(reason?: string): void {
-		this.isLoading = true;
-		this.jobPostListService
-			.getAllPendingJobs({
-				ids: [],
-				lang: this.currentUserService.getCurrentLanguage(),
-				fetch_only: true,
-				...(reason && { reason }),
+	populateJobPostTitles(jobs: JobPost[]): string {
+		return jobs
+			.map(job => {
+				return job?.translations?.[this.currentUserLanguage]?.title || job.basic_details.title;
 			})
-			.subscribe(
-				responses => {
-					this.jobPostList = responses;
-					this.checkIfJobsExcluded();
-					this.isLoading = false;
-				},
-				() => {
-					this.isLoading = false;
-				},
-			);
+			.join(this.translateService.instant('others.comma_v4'));
 	}
 
 	get orgStructureRecruiters(): FormArray {
