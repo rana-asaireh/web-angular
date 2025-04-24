@@ -141,7 +141,7 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 	}
 
 	get canShowRescheduleButton(): boolean {
-		if (!this.interview || this.isCandidateSuggestedInterviewDatesEnabled) {
+		if (!this.interview || !this.isCandidateSuggestedInterviewDatesEnabled) {
 			return false;
 		}
 
@@ -327,37 +327,36 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 			return;
 		}
 
-		const title = 'job_seeker.accept_interview';
-		const submitLabel = 'others.accept';
+		const selectedSlot =
+			this.interview.type === INTERVIEW_TIME_TYPE.FIXED
+				? this.interview?.slots[0]._id
+				: this.slotForm?.value?.slotsRadio;
 
-		this.openInterviewModal({
-			action: INTERVIEWS_ACTION.ACCEPT,
-			title,
-			submitLabel,
-		})
-			.then(({ reason, extra_fields, dates, timezone }) => {
-				const selectedSlot =
-					this.interview.type === INTERVIEW_TIME_TYPE.FIXED
-						? this.interview?.slots[0]._id
-						: this.slotForm?.value?.slotsRadio;
+		const payload = {
+			action: 'accept',
+			reason: '',
+			selected_slot: selectedSlot,
+			jobseeker: this.easyApproval ? this.approver?._id : undefined,
+		};
 
-				this.handleInterviewAction({
-					action: 'accept',
-					selectedSlot,
-					reason,
-					extraFieldValues: extra_fields,
-					...(dates &&
-						timezone && {
-							rescheduleData: {
-								dates,
-								timezone,
-							},
-						}),
+		this.isLoading = true;
+
+		this.jobsService.acceptOrRejectInterview(this.interview?._id, payload).subscribe(
+			() => {
+				this.toastService.showToastMessage({
+					message: this.translate.instant('job_seeker.interview_accepted_successfully'),
 				});
-			})
-			.catch(() => {
+				this.actionClicked.emit();
+				this.loadInterview(this.jobItem._id);
+			},
+			() => {
+				this.isLoading = false;
 				this.interviewModalClosed.emit();
-			});
+			},
+			() => {
+				this.isLoading = false;
+			},
+		);
 	}
 
 	rejectInterview(): void {
