@@ -37,6 +37,13 @@ export class AppComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
+		/*
+        and should update
+        ROBOTS_TXT_RULES
+        that has following values:
+        Disallow: / and appearInSearchEngine  should be false
+        Allow: / and appearInSearchEngine should be true
+         */
 		if (environment.appearInSearchEngine === 'false') {
 			this.addNoIndexMetaTag();
 		}
