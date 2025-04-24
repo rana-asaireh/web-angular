@@ -6,9 +6,9 @@
 		<div class="text-left">
 			<div
 				class="tabs-container fs-14 py-3 px-3"
-				[ngClass]="[router.url !== '/user-settings/update-employer-profile' ? 'mb-3' : '']"
+				[ngClass]="[activeTabId !== '/user-settings/update-employer-profile' ? 'mb-3' : '']"
 			>
-				<ul ngbNav [activeId]="router.url">
+				<ul ngbNav [activeId]="activeTabId">
 					<ng-container *ngFor="let tab of tabs">
 						<li *ngIf="tab.showCondition" ngbNavItem [domId]="tab.id">
 							<a ngbNavLink [routerLink]="tab.route">

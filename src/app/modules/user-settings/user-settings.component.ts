@@ -15,4 +15,8 @@ export class UserSettingsComponent implements OnInit {
 	ngOnInit(): void {
 		this.tabs = this.userSettingsService.getUserSettingsTabs();
 	}
+
+	get activeTabId(): string {
+		return this.router.url.split('?')[0];
+	}
 }
