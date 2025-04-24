@@ -1372,7 +1372,8 @@
         "position_name":"Position Name",
         "min_salary":"Min Salary",
         "max_salary":"Max Salary",
-        "average_salary":"Average Salary"
+        "average_salary":"Average Salary",
+        "salary_position_updated_successfully": "Salary position updated successfully"
     },
     "interview_settings": {
         "interview_settings": "Interview Settings"

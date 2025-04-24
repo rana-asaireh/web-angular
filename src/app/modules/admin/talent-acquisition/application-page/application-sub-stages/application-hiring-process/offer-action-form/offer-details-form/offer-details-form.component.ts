@@ -1714,13 +1714,11 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	}
 
 	generateSalaryPosition({
-		name,
 		min,
 		average,
 		max,
 		className = '',
 	}: {
-		name?: string;
 		min?: number;
 		average?: number;
 		max?: number;
@@ -1729,14 +1727,12 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		let salaryPositionTable = `<div>${this.tableStyle}<table class="main-table"><thead><tr>`;
 		if (className === 'rtl') {
 			salaryPositionTable += `
-				<th ${this.cellBorder}>${name}</th>
 				<th ${this.cellBorder}>الحد الأدنى</th>
 				<th ${this.cellBorder}>الحد المتوسط</th>
 				<th ${this.cellBorder}>الحد الأقصى</th>
 			`;
 		} else {
 			salaryPositionTable += `
-			<th ${this.cellBorder} >${name ?? ''}</th>
 			<th ${this.cellBorder} >Minimum</th>
 			<th ${this.cellBorder} >Average</th>
 			<th ${this.cellBorder} >Maximum</th>
@@ -1744,7 +1740,6 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		}
 		salaryPositionTable += `</tr></thead><tbody><tr>`;
 		salaryPositionTable += `
-			<td ${this.cellBorder}></td>
 			<td ${this.cellBorder}>${this.formatBenefitNumber(min, false)}</td>
 			<td ${this.cellBorder}>${this.formatBenefitNumber(average, false)}</td>
 			<td ${this.cellBorder}>${this.formatBenefitNumber(max, false)}</td>
