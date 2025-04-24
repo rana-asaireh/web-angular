@@ -120,6 +120,13 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 				this.selectFirstPage.value = false;
 				this.selectAllPage.value = false;
 			}
+			if (changes?.jobPostList?.currentValue) {
+				this.checkHasSelectedPendingJobs();
+				this.form.patchValue({
+					selectFirstPage: false,
+					selectAllPage: false,
+				});
+			}
 		}
 	}
 
