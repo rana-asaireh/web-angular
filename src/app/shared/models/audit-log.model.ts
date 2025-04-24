@@ -7,8 +7,8 @@ export interface AuditLog {
 	report_name?: string;
 	report_file?: string;
 	changes: {
-		before: string | Date | boolean | number | undefined;
-		after: string | Date | boolean | number | undefined;
+		before: { [key: string]: string | Date | boolean | number | undefined };
+		after: { [key: string]: string | Date | boolean | number | undefined };
 	};
 	user: Admin;
 	operation: string;

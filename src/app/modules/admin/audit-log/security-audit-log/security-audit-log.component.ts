@@ -30,21 +30,25 @@ export class SecurityAuditLogComponent {
 		},
 		{
 			title: 'audit_log.login_count',
-			value: ({ user }: AuditLog) => user?.login_count,
+			value: ({ changes, user }: AuditLog) => changes?.after?.login_count || user?.login_count,
 		},
 		{
 			title: 'audit_log.last_login_date',
-			value: ({ user }: AuditLog) =>
-				user?.last_login_date
-					? this.localizedDatePipe.transform(user?.last_login_date, DEFAULT_DATE_TIME_FORMAT)
-					: '',
+			value: ({ changes, user }: AuditLog) => {
+				const lastLoginDate = (changes?.after?.last_login_date as string) || user?.last_login_date;
+				if (lastLoginDate) {
+					return this.localizedDatePipe.transform(lastLoginDate, DEFAULT_DATE_TIME_FORMAT);
+				}
+				return '';
+			},
 		},
 		{
 			title: 'audit_log.mfa_status',
-			value: ({ user }: AuditLog) =>
-				this.translateService.instant(
-					`others.${user?.multi_factor_authentication_enabled ? 'enabled' : 'disabled'}`,
-				),
+			value: ({ changes, user }: AuditLog) => {
+				const mfaEnabled =
+					changes?.after?.multi_factor_authentication_enabled ?? user?.multi_factor_authentication_enabled;
+				return this.translateService.instant(`others.${mfaEnabled ? 'enabled' : 'disabled'}`);
+			},
 		},
 		{
 			title: 'audit_log.changes_summary',
