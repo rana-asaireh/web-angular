@@ -3,7 +3,7 @@
 		<span class="font-weight-bolder text-heading">{{ 'user_settings.user_settings' | translate }}</span>
 	</ng-template>
 	<ng-template #itemTemplate>
-		<div class="text-left">
+		<div class="d-flex flex-column h-100 text-left">
 			<div
 				class="tabs-container fs-14 py-3 px-3"
 				[ngClass]="[activeTabId !== '/user-settings/update-employer-profile' ? 'mb-3' : '']"
@@ -19,7 +19,7 @@
 				</ul>
 			</div>
 
-			<div class="px-3">
+			<div class="px-3 flex-grow-1">
 				<router-outlet></router-outlet>
 			</div>
 		</div>
