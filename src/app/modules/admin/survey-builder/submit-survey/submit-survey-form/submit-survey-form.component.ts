@@ -66,6 +66,9 @@ export class SubmitSurveyFormComponent implements OnInit, OnChanges {
 				return {
 					_id: this.removeSpaces(criteriaForm.name),
 					name: criteriaForm.name,
+					display_name: criteriaForm.translations
+						? criteriaForm.translations[this.translate.currentLang.toUpperCase()]?.name
+						: criteriaForm.name,
 				};
 			});
 		}
@@ -122,14 +125,12 @@ export class SubmitSurveyFormComponent implements OnInit, OnChanges {
 			this.criteriaFormsList.categories.push({
 				_id: this.removeSpaces(event.input.key),
 				name: event.input.label,
+				display_name: event.input.label,
 			});
 		} else {
 			// todo:: show alert on remove category
 			// remove criteria form from the list
-			const index = this.criteriaFormsList.categories.findIndex((element: any) => {
-				return this.removeSpaces(element?.name) === this.removeSpaces(event.input.key);
-			});
-			this.removeCategory(index);
+			this.removeCategory(event.input.key);
 		}
 	}
 
@@ -304,7 +305,7 @@ export class SubmitSurveyFormComponent implements OnInit, OnChanges {
 		);
 		removeSectionModalReference.result
 			.then(() => {
-				this.removeCategory(index);
+				this.removeCategory(this.criteriaFormsList?.categories[index]?.name);
 				this.toastService.show(this.translate.instant('settings.form_builder.section_deleted_successfully'), {
 					classname: 'bg-success text-light',
 				});
@@ -312,10 +313,13 @@ export class SubmitSurveyFormComponent implements OnInit, OnChanges {
 			.catch(() => {});
 	}
 
-	removeCategory(index: number) {
-		this.criteriaForms.removeControl(this.removeSpaces(this.criteriaFormsList.categories[index].name));
+	removeCategory(key: string): void {
+		const index = this.criteriaFormsList?.categories?.findIndex((element: SurveyGetModel) => {
+			return this.removeSpaces(element?.name) === this.removeSpaces(key);
+		});
 		this.criteriaFormsList.categories.splice(index, 1);
 		this.surveyDetails?.categories.splice(index, 1);
+		this.criteriaForms.removeControl(key);
 		//retrigger child component
 		this.categoriesList = [...this.categoriesList];
 	}
