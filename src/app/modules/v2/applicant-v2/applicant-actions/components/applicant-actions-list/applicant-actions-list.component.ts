@@ -75,6 +75,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 	@Input() websiteSettings: WebsiteSettings | undefined;
 	@Input() showOn = 'lg';
 	@Input() primaryActionKeys: string[] = [];
+	@Input() isSharedApplicantPage = false;
 	@Output() tagsAdded = new EventEmitter<any>();
 	@Output() removedFromFolder = new EventEmitter<any>();
 	@Output() actionPerformed = new EventEmitter<{ actionName: string } | undefined>();
@@ -195,6 +196,15 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 	generateActionsList(): void {
 		// we should keep the blacklist actions at the first to access them directly from @method => updateBlacklistActions
 		this.actionsList = [
+			{
+				key: APPLICANT_ACTIONS_KEYS.MOVE_SHARED_APPLICANT_TO_NEXT_STAGE,
+				icon: this.document.dir === 'rtl' ? 'ri-arrow-left-line' : 'ri-arrow-right-line',
+				modal: this.moveCandidateToNextStageModal,
+				label: 'talent_acquisition.move_candidate_to_next_stage',
+				isAllowed: this.currentUserService.hasPermission(
+					ADMIN_ROLES.JOB_APPLICATION_MOVE_SHARED_APPLICANT_TO_NEXT_STAGE,
+				),
+			},
 			{
 				key: APPLICANT_ACTIONS_KEYS.VIEW_SORTING_CRITIRIAS,
 				icon: 'ri-percent-fill',
@@ -910,7 +920,9 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 		nextStageId: string;
 		notifyCandidate: boolean;
 		htmlProfile: string;
+		move_shared_applicant?: boolean;
 	}): void {
+		result.move_shared_applicant = this.isSharedApplicantPage;
 		this.talentAcquisitionService.moveToStage(result).subscribe(() => {
 			this.toastService.show(this.translateService.instant('talent_acquisition.candidate_moved_successfully'), {
 				classname: 'bg-success text-light',

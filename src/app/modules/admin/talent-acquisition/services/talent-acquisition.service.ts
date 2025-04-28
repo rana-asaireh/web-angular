@@ -592,6 +592,7 @@ export class TalentAcquisitionService {
 		cc_stakeholders = false,
 		cc_stakeholders_emails,
 		cc_stakeholders_roles,
+		move_shared_applicant,
 	}: {
 		applicantDataId: string;
 		nextStageId: string;
@@ -600,6 +601,7 @@ export class TalentAcquisitionService {
 		cc_stakeholders?: boolean;
 		cc_stakeholders_emails?: string[];
 		cc_stakeholders_roles?: string[];
+		move_shared_applicant?: boolean;
 	}): Observable<{}> {
 		const data = {
 			stage: nextStageId,
@@ -607,6 +609,7 @@ export class TalentAcquisitionService {
 			cc_stakeholders,
 			...(cc_stakeholders && { cc_stakeholders_emails, cc_stakeholders_roles }),
 			...(htmlProfile && { html_profile: htmlProfile }),
+			move_shared_applicant,
 		};
 		return this.http.put(`${apiPaths.admin.talentAcquisition.moveToStage.replace('{id}', applicantDataId)}`, data);
 	}
