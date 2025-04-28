@@ -489,6 +489,9 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			status: accepted ? CHECKLIST_STATUS_CODE.ACCEPTED : CHECKLIST_STATUS_CODE.REJECTED,
 			...(isNotNullable(result) && result),
 		};
+		if (!accepted) {
+			this.resetReferrersFields();
+		}
 
 		this.checklistAction.checklistDocumentApproval(this.application._id, checklistApprovalPayload).subscribe(() => {
 			this.toastService.show(
@@ -503,6 +506,19 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			if (this.item?.input_definition?.is_joining_date) {
 				this.initializeDateInput();
 			}
+		});
+	}
+
+	resetReferrersFields(): void {
+		const referrersArray = this.formGroup?.get('referrersFormArray') as FormArray;
+		if (!referrersArray) {
+			return;
+		}
+		referrersArray.controls.forEach(control => {
+			control.patchValue({
+				referrer_email: '',
+				referrer_name: '',
+			});
 		});
 	}
 
