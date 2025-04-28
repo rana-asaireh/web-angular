@@ -32,12 +32,6 @@ export class TechnicalSupportSettingsComponent implements OnInit {
 			exists: true,
 		},
 	};
-	password: DynamicInput = {
-		key: 'password',
-		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-		label: 'technical_settings.temporary_password',
-		validations: { min: 9, exists: true },
-	};
 	keyReference = 0;
 
 	constructor(
@@ -90,32 +84,6 @@ export class TechnicalSupportSettingsComponent implements OnInit {
 						);
 				})
 				.catch(() => {});
-		}
-	}
-
-	changeUserTemporaryPassword(): void {
-		const formControls = this.formGroup.controls;
-		const passwordFormControl = formControls.password;
-		const currentEmailFormControl = formControls.email;
-		currentEmailFormControl.markAllAsTouched();
-		passwordFormControl.markAllAsTouched();
-		if (passwordFormControl.valid && currentEmailFormControl.valid) {
-			this.isLoading = true;
-			this.technicalSettingsService
-				.setTemporaryUserPassword({
-					body: { email: currentEmailFormControl.value, password: passwordFormControl.value },
-				})
-				.subscribe(
-					() => {
-						this.showSuccessToastMessage({
-							message: 'technical_settings.temporary_password_set_successfully',
-						});
-						this.isLoading = false;
-					},
-					() => {
-						this.isLoading = false;
-					},
-				);
 		}
 	}
 
