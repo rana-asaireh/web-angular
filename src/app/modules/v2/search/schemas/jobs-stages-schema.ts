@@ -159,6 +159,17 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				answer: [],
 			},
 			{
+				config: {
+					checkboxListClasses: 'flex-column filter-style-wrapper',
+					hideTopLabel: true,
+				},
+				key: 'graduation_end_date',
+				label: 'Graduation_end_date',
+				options: [],
+				type: INPUT_BUILDER_TYPES.DATE,
+				answer: [],
+			},
+			{
 				config: { min: 0, max: 50000, hideTopLabel: true },
 				key: 'last_month_salary',
 				label: 'currently_monthly_salary',

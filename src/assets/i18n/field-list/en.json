@@ -24,6 +24,7 @@
         "contract_periods":"Contract Periods",
         "education_grading_system_range": "Grading System Range",
         "candidate_type": "Candidate Type",
+        "Graduation_end_date": "Graduation End Date",
         "internal": "Internal",
         "external": "External",
         "org_structure_levels": "Org Structure Levels",
