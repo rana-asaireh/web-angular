@@ -625,7 +625,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 					hideTopLabel: true,
 				},
 				key: 'graduation_end_date',
-				label: 'Graduation_end_date',
+				label: 'graduation_end_date',
 				options: [],
 				type: INPUT_BUILDER_TYPES.DATE,
 				answer: [],
