@@ -160,12 +160,10 @@ export const jobsStagesSchema: FiltersSchema[] = [
 			},
 			{
 				config: {
-					checkboxListClasses: 'flex-column filter-style-wrapper',
 					hideTopLabel: true,
 				},
 				key: 'graduation_end_date',
 				label: 'graduation_end_date',
-				options: [],
 				type: INPUT_BUILDER_TYPES.DATE,
 				answer: [],
 			},
