@@ -288,7 +288,7 @@ export interface ExtraDetailsPopulated {
 	converted_expected_monthly_salary_from?: number;
 	converted_expected_monthly_salary_to?: number;
 	converted_currency?: string;
-	internal_hiring: boolean;
+	internal_hiring: 'yes' | 'no' | 'both';
 	targeted_org_structures: OrgStructure[];
 	job_description: string;
 	job_requirements: string;

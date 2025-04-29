@@ -35,6 +35,8 @@ import { AuthService } from 'src/app/modules/auth/auth.service';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { JobsV2Service } from '../jobs-v2.service';
 import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
+import { DynamicPageService } from '@modules/v2/static-pages/services/dynamic-page.service';
+import { INTERNAL_HIRING_REFERENCES } from '@shared/constants/general';
 @Component({
 	selector: 'hyr-job-details-v2',
 	templateUrl: './job-details-v2.component.html',
@@ -58,6 +60,7 @@ export class JobDetailsV2Component implements OnInit {
 		private fullNamePipe: FullNamePipe,
 		private jobsV2Service: JobsV2Service,
 		private fieldTranslationPipe: getFieldTranslationPipe,
+		private dynamicPageService: DynamicPageService,
 	) {}
 
 	@Input() isJobDetailsProvided = false;
@@ -102,6 +105,7 @@ export class JobDetailsV2Component implements OnInit {
 	isOrgStructureUnitsVisible = false;
 	orgStructureUnitsName = '';
 	jobSector?: string;
+	generalProvisionHtml = '';
 
 	init(): void {
 		this.websiteSettingsData = this.websiteSettingsService.getWebsiteSettings();
@@ -207,6 +211,14 @@ export class JobDetailsV2Component implements OnInit {
 				jobPost: this.jobDetails,
 			});
 		}
+	}
+
+	getGeneralProvision({ internalHiringType }: { internalHiringType: 'yes' | 'no' | 'both' }): void {
+		this.dynamicPageService
+			.getDynamicPage({ name: INTERNAL_HIRING_REFERENCES[internalHiringType] })
+			.subscribe(data => {
+				this.generalProvisionHtml = data.content;
+			});
 	}
 
 	setJobSector() {
@@ -346,11 +358,15 @@ export class JobDetailsV2Component implements OnInit {
 				this.router.navigate([this.currentUserService.getUserDefaultPage()]);
 				return;
 			}
-			// if questionnaire answer required
-			if (this.jobDetails?.questionnaires?.length) {
-				this.openQuestionModal();
+			if (this.generalProvisionHtml) {
+				this.dynamicPageService.openGeneralProvisionModal({
+					Html: this.generalProvisionHtml,
+					submit: () => {
+						this.openApplyJobModal();
+					},
+				});
 			} else {
-				this.openConfirmationModal();
+				this.openApplyJobModal();
 			}
 		} else {
 			const urlTree = this.router.createUrlTree(['/auth'], {
@@ -360,6 +376,15 @@ export class JobDetailsV2Component implements OnInit {
 			});
 			this.setRedirectUrlAfterRegistration();
 			this.router.navigateByUrl(urlTree.toString());
+		}
+	}
+
+	openApplyJobModal(): void {
+		// if questionnaire answer required
+		if (this.jobDetails?.questionnaires?.length) {
+			this.openQuestionModal();
+		} else {
+			this.openConfirmationModal();
 		}
 	}
 
@@ -500,6 +525,7 @@ export class JobDetailsV2Component implements OnInit {
 			data => {
 				this.jobDetails = data;
 				this.isLoadingData = false;
+				this.getGeneralProvision({ internalHiringType: this.jobDetails?.extra_details.internal_hiring });
 				this.init();
 				this.statusBackground = this.getStatusBackground();
 			},
