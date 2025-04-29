@@ -162,24 +162,15 @@
 					<span
 						class="drag-drop-icon"
 						*ngIf="
-							uploadedFile?.file?.type.includes('video') ||
-								fileItem?.file?.type?.includes('video') ||
-								uploadedFile?.file?.type.includes('pdf') ||
-								fileItem?.file?.type?.includes('pdf') ||
-								uploadedFile?.file?.type.includes('doc') ||
-								uploadedFile?.file?.type.includes('docx') ||
-								fileItem?.file?.type?.includes('doc') ||
-								fileItem?.file?.type?.includes('docx');
+							isFileTypes({ file: uploadedFile?.file }) || isFileTypes({ file: fileItem?.file });
 							else isImage
 						"
 						><i
-							[ngClass]="[
-							uploadedFile?.file?.type.includes('doc') ||
-							uploadedFile?.file?.type.includes('docx') ||
-							fileItem?.file?.type?.includes('doc') ||
-							fileItem?.file?.type?.includes('docx') ?'ri-file-text-line':
-							input?.config?.icon ??'ri-upload-2-line'
-							]"
+							[ngClass]="
+                        isDocumentFileType({file:uploadedFile?.file}) || isDocumentFileType({file:fileItem?.file})
+                          ? 'ri-file-text-line'
+                          : input?.config?.icon ?? 'ri-upload-2-line'
+                      "
 							class="upload-icon text-primary position-absolute"
 						></i
 					></span>
