@@ -124,18 +124,6 @@ export class AddRecruiterModalComponent implements OnInit {
 		this.getAllRecruitersBasedOnSelectedOrgStructures();
 	}
 
-	fillRecruiterListBasedOnOrgStructure(orgStructureId: string): void {
-		this.usersService
-			.getAdminWithRole(FIXED_ROLES_KEYS.RECRUITER, [
-				{ name: 'limit', value: '4000' },
-				{ name: 'status', value: 'active' },
-				{ name: 'org_structures', value: orgStructureId },
-			])
-			.subscribe((allRecruiters: Admin[]) => {
-				this.listOfRecruiters = allRecruiters;
-			});
-	}
-
 	prepareApiDataForBulkApprove(): void {
 		this.orgStructureList.forEach((orgStructure, index: number) => {
 			if (this.form.value.orgStructureRecruiters[index].recruiters) {
@@ -202,14 +190,6 @@ export class AddRecruiterModalComponent implements OnInit {
 			});
 			this.addRecruiters(index);
 		});
-	}
-
-	setupRecruitersFormArray(): void {
-		const orgStructureListLength = this.orgStructureList.length;
-		for (let i = 0; i < orgStructureListLength; i++) {
-			const control = this.inputGeneratorService.generateFormControl(this.recruitersDropdown);
-			this.recruitersListFormArray.push(control);
-		}
 	}
 
 	convertAdminsToOptions(admins: Admin[]): Option[] {
