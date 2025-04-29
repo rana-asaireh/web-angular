@@ -142,7 +142,7 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 
 	get canShowRescheduleButton(): boolean {
 		const isAccepted = this.interview.details?.response?.accepted ?? false;
-		if (!this.interview || !this.isCandidateSuggestedInterviewDatesEnabled || !isAccepted) {
+		if (!this.interview || !isAccepted) {
 			return false;
 		}
 
