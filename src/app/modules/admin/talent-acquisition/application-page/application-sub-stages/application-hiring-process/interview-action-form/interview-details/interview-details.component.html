@@ -1,4 +1,4 @@
-<div class="d-flex flex-column gap-2">
+<div class="d-flex flex-column gap-2" *ngIf="interview">
 	<div *ngIf="!isjobSeekerView">
 		<label class="font-weight-bolder"> {{ 'talent_acquisition.interview_date_and_time' | translate }} </label>
 		<hyr-button
@@ -72,11 +72,21 @@
 	</div>
 	<div *ngIf="extraFieldValues?.length">
 		<label class="font-weight-bolder m-0"> {{ 'talent_acquisition.additional_information' | translate }}: </label>
-		<a class="cursor-pointer" (click)="viewAdditionalInformation()">
+		<a class="cursor-pointer hide-on-print" (click)="viewAdditionalInformation()">
 			<p class="mt-2 text-primary text-underlined">
 				{{ 'others.view' | translate }}
 			</p>
 		</a>
+		<div class="print-only mt-3">
+			<ng-container *ngFor="let field of extraFieldValues">
+				<p class="font-weight-bold w-100 mb-2">
+					{{ field?.input | getFieldTranslation: 'label' }}
+				</p>
+				<span class="fs-14 text-color" [ngClass]="{ ltr: field?.input?.type === INPUT_BUILDER_TYPES.PHONE }">
+					{{ field?.input?.value || ('job_seeker.empty_section' | translate) }}
+				</span>
+			</ng-container>
+		</div>
 	</div>
 	<hyr-interview-types-with-icon [interview]="interview"></hyr-interview-types-with-icon>
 	<div *ngIf="isjobSeekerView && interview.details.type === INTERVIEW_CHANNEL.ONLINE && passCode">

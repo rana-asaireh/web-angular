@@ -12,7 +12,7 @@ import { ModalComponent } from '@shared/components/modal/modal.component';
 import { TranslateService } from '@ngx-translate/core';
 import { AlertTemplatesService } from '../../service/alert-templates.service';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { ALERT_TYPE } from '@shared/constants/alert';
+import { ALERT_TYPE, DELAY_OPTIONS } from '@shared/constants/alert';
 import { DictionaryLanguage } from '@shared/models/dictionary.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
@@ -22,6 +22,7 @@ import { LogoTheme } from '@shared/models/web-site-settings.model';
 import { replaceAllTemplateVariablesOccurrences } from '@shared/utilities/string';
 import { cloneTemplateDataObject } from '@shared/utilities/helpers';
 import { Subscription } from 'rxjs';
+import { EditorConfig } from '@shared/models/editor.model';
 @Component({
 	selector: 'hyr-alerts-center-editor-form',
 	templateUrl: './editor-form.component.html',
@@ -72,7 +73,7 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 
 	delayEnabledToggle: DynamicInput = {
 		key: 'delay_enabled_toggle',
-		label: 'settings.days.is_delay',
+		label: 'settings.days.is_delay_v1',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {
 			hideTopLabel: true,
@@ -84,15 +85,7 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 		key: 'delay',
 		label: 'settings.days.send_after',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-		options: [
-			{ _id: '1', option: 'settings.days.one_day' },
-			{ _id: '2', option: 'settings.days.two_days' },
-			{ _id: '3', option: 'settings.days.three_days' },
-			{ _id: '4', option: 'settings.days.four_days' },
-			{ _id: '5', option: 'settings.days.five_days' },
-			{ _id: '6', option: 'settings.days.six_days' },
-			{ _id: '7', option: 'settings.days.seven_days' },
-		],
+		options: DELAY_OPTIONS,
 		config: {
 			hideTopLabel: true,
 		},
@@ -100,6 +93,11 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 	ALERT_TYPE = ALERT_TYPE;
 	templateDataClone: AlertTemplate | null = null;
 	subscriptions: Subscription[] = [];
+	editorConfig: EditorConfig = {
+		shouldConvertUrl: true,
+		excludedPlugins: ['fullpage'],
+		removeScriptHost: false,
+	};
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -211,6 +209,7 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 			notification_enabled,
 			email_variables = [],
 			is_delay,
+			is_delay_hidden,
 			delay,
 		} = this.templateData || {};
 		const {
@@ -250,10 +249,13 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 		this.emailTemplateVariables = email_variables.map((variable: string) => {
 			return '${' + variable + '}';
 		});
-		this.isDelayShown = is_delay;
+		this.isDelayShown = is_delay && !is_delay_hidden;
 		delayEnabledToggleControl?.patchValue(!!delay);
 		this.delayEnabledToggle.value = !!delay;
 		this.delay.answer = !!delay ? [`${delay}`] : [];
+		if (this.formGroup.controls.delay) {
+			this.formGroup.controls.delay.patchValue(delay);
+		}
 	}
 
 	preview(): void {
@@ -342,8 +344,11 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 				updateData.content = this.editorContent;
 				updateData.subject = this.formGroup.controls.subject?.value;
 			}
-			updateData.delay = this.delayEnabledToggle.value ? this.formGroup.controls.delay?.value : null;
 		}
+		updateData.delay = this.templateData?.is_delay_hidden
+			? this.templateData.delay
+			: (this.delayEnabledToggle.value && this.formGroup.controls.delay?.value) || null;
+
 		this.formSubmitted.emit(updateData);
 	}
 

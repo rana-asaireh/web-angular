@@ -2,7 +2,6 @@ import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { AuthenticatedGuard } from './guards/authenticated.guard';
 import { AdminLayoutComponent } from './layout/admin-layout/admin-layout.component';
-import { PageNotFoundLayoutComponent } from './layout/page-not-found-layout/page-not-found-layout.component';
 import { AdminRoutingModule } from './modules/admin/admin-routing.module';
 import { JobSeekerLayoutComponent } from './layout/job-seeker-layout/job-seeker-layout.component';
 import { IsAdminGuard } from './modules/admin/guards/isAdmin.guard';
@@ -30,6 +29,8 @@ import { KabiGdpProgramComponent } from '@v2/static-pages/kabi-gdp-program/kabi-
 import { TalentHubSubmissionComponent } from '@v2/static-pages/talent-hub-submission/talent-hub-submission.component';
 // import { DelegationFeatureGuard } from './app-guards/delegation-feature.guard';
 import { TalentHubEmployersComponent } from '@v2/static-pages/talent-hub-employers/talent-hub-employers.component';
+import { HiringProgramGuard } from '@modules/v2/hiring-program/guards/hiring-program.guard';
+import { PageNotFoundLayoutComponent } from './layout/page-not-found-layout/page-not-found-layout.component';
 
 const routes: Routes = [
 	{
@@ -88,6 +89,12 @@ const routes: Routes = [
 			{
 				path: 'users',
 				loadChildren: () => import('./modules/admin/users/users.module').then(m => m.UsersModule),
+			},
+			{
+				path: 'hiring-program',
+				canActivate: [HiringProgramGuard],
+				loadChildren: () =>
+					import('./modules/v2/hiring-program/hiring-program.module').then(m => m.HiringProgramModule),
 			},
 			{
 				path: 'roles',
@@ -205,6 +212,13 @@ const routes: Routes = [
 				loadChildren: () =>
 					import('./modules/admin/internal-database/internal-database.module').then(
 						m => m.InternalDatabaseModule,
+					),
+			},
+			{
+				path: 'internal-data-hub',
+				loadChildren: () =>
+					import('./modules/v2/internal-data-hub/internal-data-hub.module').then(
+						m => m.InternalDataHubModule,
 					),
 			},
 			{

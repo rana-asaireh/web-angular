@@ -38,7 +38,7 @@ import { RoutingDocService } from '@modules/admin/offer-settings/routing-docs/se
 import { Stage } from '@shared/models/stages.model';
 import { City } from '@shared/models/countries-and-cities.model';
 import { DEBOUNCE_TIME, MIN_DATE } from '@shared/constants/general';
-import { LANGUAGE } from '@shared/constants/website-settings';
+import { LANGUAGE, LANGUAGE_UPPER_CASE } from '@shared/constants/website-settings';
 import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { JOB_CURRENCY } from '@shared/constants/jobs';
@@ -215,6 +215,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			isReadOnly: false,
 		},
 	};
+	formattedDate!: LocalizedDatePipe;
 
 	currencySwitchToggle:
 		| {
@@ -240,6 +241,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		this.getWebsiteSettings();
 		this.LANGUAGE = this.translateService.currentLang.toUpperCase();
 		this.getCurrentUserData();
+		this.formattedDate = new LocalizedDatePipe(this.translateService);
 		this.offerLettersInput.label = this.translateService.instant('talent_acquisition.select_offer_letter_stage', {
 			stageName: this.stageName,
 		});
@@ -274,7 +276,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 				.find((stageClone: Stage) => stageClone.actions?.[0]?.name === STAGE_ACTIONS.OFFER_CYCLE);
 			if (lastOfferStage) {
 				this.applicationDetailService
-					.getApplicationOffersHistory(this.applicationId, lastOfferStage._id, true)
+					.getApplicationOffersHistory(this.applicationId, lastOfferStage._id, false)
 					.subscribe((offersList: JobOffer[]) => {
 						if (offersList.length) {
 							this.formGroup.patchValue({
@@ -556,7 +558,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		this.totalBenefitsValue = parseFloat(String(calculatedBenefits.sum));
 		this.noBenefits = !benefits?.length;
 		if (!this.noBenefits) {
-			const mainHeaders = `${this.tableStyle}<table class="main-table"> <tbody>
+			const mainHeaders = `<div>${this.tableStyle}<table class="main-table"> <tbody>
 			<tr ${this.cellBorder}>
 			<!--we need to keep this in english always for ltr-->
 			<th ${this.cellBorder} class="ltr">${this.translateService.instant('settings.offer_settings.salary_benefits_en')}</th>
@@ -859,7 +861,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			}
 
 			this.benefitsList += `</tbody>
-</tbody></table>`;
+</tbody></table></div>`;
 		}
 		this.formGroup.controls.benefitsInput.patchValue(this.formatBenefitsTable(['arabic-words', 'english-words']));
 	}
@@ -1147,10 +1149,14 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	}
 
 	replaceOfferVariables(offer: string): string {
-		const formattedDate = new LocalizedDatePipe(this.translateService);
 		const pluralTranslate = new PluralTranslatePipe(this.currentUserService);
 		const arabicLanguageKey = LANGUAGE.AR.toUpperCase();
-
+		const latestWorkExperience = this.usersService.getLatestWorkExperience(
+			this.application?.jobseeker?.work_experiences || [],
+		);
+		const highestEducation = this.getHighestEducationInformation(
+			this.application?.jobseeker?.education_information || [],
+		);
 		const customFields = this.application?.jobseeker?.custom_fields ?? {};
 		const fullNameArFields = customFields.full_name_in_ar?.[0] ?? customFields;
 		const { _saudi_id_text_input_float: saudiId = '', additional_details_: additionalDetails = [] } = customFields;
@@ -1158,6 +1164,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			_first_name_ar_text_input: firstNameAr = '',
 			_last_name_ar_text_input: lastNameAr = '',
 			_father_name_ar_text_input: fatherNameAr = '',
+			_grand_father_name_ar_text_input: grandFatherNameAr = '',
 		} = fullNameArFields;
 
 		const variablesToReplace = [
@@ -1192,9 +1199,33 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			{ name: '${Applicant_Name}', value: this.application?.jobseeker?.full_name },
 			{
 				name: '${Latest_Job_Title}',
-				value: this.usersService.getCurrentJobTitleFromWorkExperience(
-					this.application?.jobseeker?.work_experiences || [],
-				),
+				value: latestWorkExperience?.job || '',
+			},
+
+			{
+				name: '${Candidate_Current_Company}',
+				value: latestWorkExperience?.company || '',
+			},
+			{
+				name: '${Candidate_University}',
+				value: this.getFieldTranslation.transform(highestEducation?.university_or_school, 'job_seeker') || '',
+			},
+			{
+				name: '${Contract_Type}',
+				value:
+					this.getFieldTranslation.transform(this.jobPost?.extra_details?.contract_type, 'job_seeker') || '',
+			},
+			{
+				name: '${Job_Code}',
+				value: this.jobPost?.job_code || '',
+			},
+			{
+				name: '${Years_Of_Experience_From}',
+				value: this.jobPost?.extra_details?.years_of_experience_from || '',
+			},
+			{
+				name: '${Years_Of_Experience_To}',
+				value: this.jobPost?.extra_details?.years_of_experience_to || '',
 			},
 			{
 				name: '${Project_Location}',
@@ -1213,11 +1244,15 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			},
 			{
 				name: '${Date}',
-				value: formattedDate.transform(yearMonthDay(new Date()), 'EE, MMM d, y', undefined, this.LANGUAGE),
+				value: this.formattedDate.transform(yearMonthDay(new Date()), 'EE, MMM d, y', undefined, this.LANGUAGE),
+			},
+			{
+				name: '${Short_Date}',
+				value: this.getShortDate({ date: yearMonthDay(new Date()) }),
 			},
 			{
 				name: '${Long_Date}',
-				value: formattedDate.transform(yearMonthDay(new Date()), 'MMMM-d-y', undefined, this.LANGUAGE),
+				value: this.formattedDate.transform(yearMonthDay(new Date()), 'MMMM-d-y', undefined, this.LANGUAGE),
 			},
 			{ name: '${Logo}', value: `<img src="${this.logoFullPath}"/>` },
 			{
@@ -1284,7 +1319,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 				name: '${Joining_Date}',
 				value: this.application.job_post?.extra_details?.immediately
 					? this.translateService.instant('settings.extra_fields.immediately')
-					: formattedDate.transform(
+					: this.formattedDate.transform(
 							yearMonthDay(new Date(this.application.job_post?.extra_details?.joining_date)),
 							'EE, MMM d, y',
 							undefined,
@@ -1295,12 +1330,18 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 				name: '${Long_Joining_Date}',
 				value: this.application.job_post?.extra_details?.immediately
 					? this.translateService.instant('settings.extra_fields.immediately')
-					: formattedDate.transform(
+					: this.formattedDate.transform(
 							yearMonthDay(new Date(this.application.job_post?.extra_details?.joining_date)),
 							'MMMM-d-y',
 							undefined,
 							this.LANGUAGE,
 					  ),
+			},
+			{
+				name: '${Short_Joining_Date}',
+				value: this.application.job_post?.extra_details?.immediately
+					? this.translateService.instant('settings.extra_fields.immediately')
+					: this.getShortDate({ date: this.application.job_post?.extra_details?.joining_date }),
 			},
 			{
 				name: '${The_City_Of_Work}',
@@ -1385,9 +1426,13 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 					: '',
 			},
 			{
+				name: '${Short_Candidate_Date_Of_Birth}',
+				value: this.getShortDate({ date: this.application?.jobseeker?.date_of_birth }),
+			},
+			{
 				name: '${Long_Candidate_Date_Of_Birth}',
 				value: this.application?.jobseeker?.date_of_birth
-					? formattedDate.transform(
+					? this.formattedDate.transform(
 							yearMonthDay(new Date(this.application?.jobseeker?.date_of_birth)),
 							'MMMM-d-y',
 							undefined,
@@ -1435,15 +1480,13 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			{
 				name: '${Candidate_Highest_Education_Degree}',
 				value: this.application?.jobseeker?.education_information?.length
-					? this.getHighestEducationInformation(this.application.jobseeker.education_information)
-							?.educational_qualification?.translations?.[this.LANGUAGE]?.job_seeker || ''
+					? highestEducation?.educational_qualification?.translations?.[this.LANGUAGE]?.job_seeker || ''
 					: '',
 			},
 			{
 				name: '${Candidate_Major}',
 				value: this.application?.jobseeker?.education_information?.length
-					? this.getHighestEducationInformation(this.application.jobseeker.education_information)
-							?.field_of_study?.translations?.[this.LANGUAGE]?.job_seeker || ''
+					? highestEducation?.field_of_study?.translations?.[this.LANGUAGE]?.job_seeker || ''
 					: '',
 			},
 			{
@@ -1488,6 +1531,14 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 				name: '${Father_Name_AR}',
 				value: fatherNameAr || '',
 			},
+			{
+				name: '${Grand_Father_Name_AR}',
+				value: grandFatherNameAr || '',
+			},
+			{
+				name: '${Last_Salary_Scale_Unit}',
+				value: this.getLastSelectedSalaryScaleUnit(),
+			},
 		];
 
 		if (offer) {
@@ -1498,6 +1549,17 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			return offer;
 		}
 		return '';
+	}
+
+	getShortDate({ date }: { date: string | Date }): string {
+		return date
+			? this.formattedDate.transform(
+					yearMonthDay(new Date(date)),
+					'yyyy/MM/dd',
+					undefined,
+					LANGUAGE_UPPER_CASE.EN,
+			  ) || ''
+			: '';
 	}
 
 	getHighestEducationInformation(educationInformations: Education[]): Education {
@@ -1531,7 +1593,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		if (!orgStructureUnits) {
 			return '';
 		}
-		let orgStructureUnitsString = `${this.tableStyle} <table class="main-table"><tbody>`;
+		let orgStructureUnitsString = `<div>${this.tableStyle} <table class="main-table"><tbody>`;
 		orgStructureUnits.forEach(orgStructureUnit => {
 			orgStructureUnitsString += '<tr>';
 			if (className === 'ltr' || !className) {
@@ -1542,8 +1604,17 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			}
 			orgStructureUnitsString += '<tr/>';
 		});
-		orgStructureUnitsString += '</tbody></table>';
+		orgStructureUnitsString += '</tbody></table></div>';
 		return orgStructureUnitsString;
+	}
+
+	getLastSelectedSalaryScaleUnit(): string {
+		const lastSelectedIndex = this.salaryScaleUnits.length - 1;
+		const lastSelectedSalaryScaleUnit = this.salaryScaleUnits?.[lastSelectedIndex];
+		const selectedSalaryScaleUnitObject = this.salaryScaleLevelsSchemas?.[lastSelectedIndex]?.options?.find(
+			({ _id }) => _id === lastSelectedSalaryScaleUnit,
+		);
+		return selectedSalaryScaleUnitObject?.option || '';
 	}
 
 	generateSalaryScaleUnits(className: string = ''): string {
@@ -1558,12 +1629,11 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 				});
 			});
 		});
-
 		if (!selectedSalaryScaleUnits.length) {
 			return '';
 		}
 
-		let salaryScaleUnitsString = `${this.tableStyle}<table class="main-table"><tbody>`;
+		let salaryScaleUnitsString = `<div>${this.tableStyle}<table class="main-table"><tbody>`;
 		selectedSalaryScaleUnits.forEach((salaryScaleUnit: Option) => {
 			salaryScaleUnitsString += '<tr>';
 			if (className === 'ltr' || !className) {
@@ -1574,7 +1644,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			}
 			salaryScaleUnitsString += '<tr/>';
 		});
-		salaryScaleUnitsString += '</tbody></table>';
+		salaryScaleUnitsString += '</tbody></table></div>';
 		return salaryScaleUnitsString;
 	}
 
@@ -1618,8 +1688,9 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 
 		const firstName = fullNameFields._first_name_ar_text_input;
 		const fatherName = fullNameFields._father_name_ar_text_input;
+		const grandFatherName = fullNameFields._grand_father_name_ar_text_input;
 		const lastName = fullNameFields._last_name_ar_text_input;
 
-		return [firstName, fatherName, lastName].filter(Boolean).join(' ');
+		return [firstName, fatherName, grandFatherName, lastName].filter(Boolean).join(' ');
 	}
 }

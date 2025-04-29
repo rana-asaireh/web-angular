@@ -14,7 +14,7 @@ export class AuditLogService {
 		return this.http.get<string[]>(apiPaths.auditLog.getModules);
 	}
 
-	getLogsList(query: { [param: string]: string | number } = {}): Observable<AuditLog[]> {
+	getLogsList(query: { [param: string]: string | number | boolean } = {}): Observable<AuditLog[]> {
 		return this.http.get<AuditLog[]>(apiPaths.auditLog.getAll, { params: query });
 	}
 

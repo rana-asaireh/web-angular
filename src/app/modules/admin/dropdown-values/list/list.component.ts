@@ -111,7 +111,8 @@ export class ListComponent implements OnInit, OnChanges {
 			//dropdownType from dynamic param, or from component input as in Hospital,
 			//since hospital is not being send via path: ':dropdownType'
 			// as it is has it is own route
-			([{ dropdownType = this.dropdownType || '' }, params]) => {
+			([{}, params]) => {
+				const { dropdownType = this.dropdownType || '' } = this.activatedRoute.snapshot.params;
 				if (dropdownType) {
 					this.list = null;
 					this.startWith = '';

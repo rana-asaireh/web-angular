@@ -148,7 +148,9 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit, O
 			}
 		}
 		style.appendChild(document.createTextNode(this.themeContent));
-		this.isApplyingTheme = false;
+		setTimeout(() => {
+			this.isApplyingTheme = false;
+		}, 0);
 	}
 
 	ngAfterViewInit(): void {

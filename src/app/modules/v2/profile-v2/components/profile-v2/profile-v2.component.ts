@@ -15,6 +15,7 @@ import {
 	RegistrationForm,
 	RegistrationFormStep,
 	RegistrationFormSection,
+	RegistrationFormExtendedFields,
 } from '@shared/models/registration-form.model';
 import { Tag } from '@shared/models/tag.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
@@ -32,13 +33,15 @@ import { Location } from '@angular/common';
 import { ProfileSchemaService } from '@v2/profile-v2/schemas/profile-schema.service';
 import { SchemaUtilsType } from '@shared/models/profile-schema-builder.model';
 import { ADMIN_ROLES } from '@shared/constants/roles';
+import { AcceptProfileModalPayload } from '@shared/models/accept-profile-modal.model';
 @Component({
 	selector: 'hyr-profile-v2',
 	templateUrl: './profile-v2.component.html',
 	styleUrls: ['./profile-v2.component.scss'],
 })
 export class ProfileV2Component implements OnInit {
-	extendedFields: { [key: string]: DynamicInput[] } = {};
+	extendedFields: RegistrationFormExtendedFields = {};
+	sharedProfileActionModal!: NgbModalRef;
 	profile!: Profile;
 	customSections: Schema[] = [];
 	applicantObject!: Applicant;
@@ -75,7 +78,7 @@ export class ProfileV2Component implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.showBack = window.history.length !== 1;
+		this.showBack = window?.history?.state?.navigationId > 1;
 		this.isCandidate = this.currentUser.getUserType() === USER_TYPES.JOB_SEEKER;
 		this.schemaUtils = {
 			apiCalls: {
@@ -253,6 +256,8 @@ export class ProfileV2Component implements OnInit {
 			this.schema = this.profileSchemaService.getProfileSchema({
 				isHiringProcessProfile: false,
 				profileData: this.profile,
+				extendedFields: this.extendedFields,
+				pipeUtils: this.schemaUtils.pipe,
 			});
 		});
 	}
@@ -275,26 +280,42 @@ export class ProfileV2Component implements OnInit {
 				max: 255,
 			},
 		};
-		let modalReference: NgbModalRef;
+		this.sharedProfileActionModal = this.modalService.open(
+			accept ? AcceptProfileModalComponent : ReasonInputModalComponent,
+		);
+		const componentInstance = this.sharedProfileActionModal.componentInstance;
+
 		if (accept) {
-			modalReference = this.modalService.open(AcceptProfileModalComponent);
 			modalConfigInput.validation.required = this.websiteSettings?.acceptance_reason_required;
-			modalReference.componentInstance.isApproveReasonRequired = this.websiteSettings?.acceptance_reason_required;
+			componentInstance.isApproveReasonRequired = this.websiteSettings?.acceptance_reason_required;
+			componentInstance.onAcceptReject = (result: AcceptProfileModalPayload) => {
+				this.modalConfirmed(accept, result);
+			};
 		} else {
 			modalConfigInput.labels.modalTitle = 'talent_acquisition.reject_profile';
 			modalConfigInput.labels.textAreaLabel = 'talent_acquisition.reason_for_rejection';
 			modalConfigInput.validation.required = true;
-			modalReference = this.modalService.open(ReasonInputModalComponent);
-			modalReference.componentInstance.config = modalConfigInput;
+			componentInstance.config = modalConfigInput;
+			this.sharedProfileActionModal.result.then((result: AcceptProfileModalPayload) => {
+				this.modalConfirmed(accept, result);
+			});
 		}
-		modalReference.result.then((result: { comment: string; dates?: Date[]; timezone?: string }) => {
-			// accept returns  event: {comment:string,dates?:Date[],timezone?:string}
-			this.modalConfirmed(accept, result);
-		});
 	}
 
-	modalConfirmed(accept: boolean, event: { comment: string; dates?: Date[]; timezone?: string }): void {
-		if (accept && this.applicationId) {
+	closeModal(): void {
+		this.modalService.dismissAll();
+	}
+
+	setSharedProfileActionModalLoading({ isLoading }: { isLoading: boolean }) {
+		this.sharedProfileActionModal.componentInstance.isLoading = isLoading;
+	}
+
+	modalConfirmed(accept: boolean, event: AcceptProfileModalPayload): void {
+		if (!this.applicationId) {
+			return;
+		}
+		this.setSharedProfileActionModalLoading({ isLoading: true });
+		if (accept) {
 			// accept
 			this.talentAcquisitionService
 				.acceptApplicant(
@@ -308,8 +329,9 @@ export class ProfileV2Component implements OnInit {
 						classname: 'bg-success text-light',
 					});
 					this.location.back();
-				});
-		} else if (this.applicationId) {
+				})
+				.add(() => this.setSharedProfileActionModalLoading({ isLoading: false }));
+		} else {
 			// reject
 			this.talentAcquisitionService
 				.rejectApplicant(this.applicationId, event.comment, this.approver?._id)
@@ -318,7 +340,8 @@ export class ProfileV2Component implements OnInit {
 						classname: 'bg-success text-light',
 					});
 					this.location.back();
-				});
+				})
+				.add(() => this.setSharedProfileActionModalLoading({ isLoading: false }));
 		}
 	}
 	showToastMessage(sectionName: string): void {

@@ -68,7 +68,8 @@ export class DashboardModalComponent implements OnInit {
 	ngOnInit(): void {
 		this.modalSchema = {
 			title: this.title,
-			type: 'info',
+			isCloseButtonShown: false,
+			isSubmitButtonShown: false,
 		};
 		this.searchInput = {
 			key: this.searchKey,
@@ -94,7 +95,12 @@ export class DashboardModalComponent implements OnInit {
 	}
 
 	changePage($event: number): void {
-		this.pageChanged.emit({ page: $event, ...objectWithoutNullableDataV2(this.formGroup.value) });
+		const updatedParams = {
+			...this.params,
+			page: $event,
+			isRejectedOfferType: this.isRejectedOfferType,
+		};
+		this.pageChanged.emit(updatedParams);
 	}
 
 	generateParams(searchParams: any, isReset = false): void {

@@ -20,7 +20,6 @@ import { DictionaryLanguagesService } from 'src/app/modules/technical-settings/s
 import { GOOGLE_TAGS_EVENTS } from '@shared/constants/google-tags-manager';
 import { DataLayer } from '@shared/models/tags-manager-data-layer';
 import { GoogleTagManagerService } from 'angular-google-tag-manager';
-import { getAlpha } from '@shared/utilities/url';
 
 declare global {
 	interface Window {
@@ -127,6 +126,7 @@ export class CurrentUserService {
 			([LANGUAGE.EN, LANGUAGE.AR].includes(this.defaultLanguage) ? this.defaultLanguage : LANGUAGE.EN)
 		);
 	}
+
 	getUserPermissions(user?: User): string[] {
 		if (!user) {
 			user = this.getUserData()?.user;
@@ -329,7 +329,7 @@ export class CurrentUserService {
 		this.removeUserDataFromLocalStorage();
 		this.pushDataLayer({ event: GOOGLE_TAGS_EVENTS.CLEAR_DATA });
 		if (withNavigationToAuth) {
-			window.location.href = `${window.location.origin}${getAlpha()}${path}`;
+			window.location.href = `${window.location.origin}${path}`;
 		}
 	}
 
@@ -542,6 +542,8 @@ export class CurrentUserService {
 			[ADMIN_ROLES.DASHBOARD_VIEW_JOB_SOURCING_CHANNELS]:
 				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_JOB_SOURCING_CHANNELS) ||
 				seeAllDashboardSectionsPermission,
+			[ADMIN_ROLES.DASHBOARD_VIEW_EXPORT_TO_EXCEL]:
+				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_EXPORT_TO_EXCEL) || seeAllDashboardSectionsPermission,
 		};
 	}
 
@@ -592,7 +594,7 @@ export class CurrentUserService {
 		return Object.values(this.getUserDashboardRequistionPermissions()).some(permission => permission);
 	}
 
-	public pushDataLayer({ event, stack_trace, error_occurred_message }: DataLayer) {
+	public pushDataLayer({ event, stack_trace, error_occurred_message, click_text, platform, language }: DataLayer) {
 		const { email, date_of_birth, driving_license, mobile_number, full_name, _id: userId } =
 			this.getUserData()?.user || {};
 		const manipulatedEmail = email?.replace('@', '_at_');
@@ -606,6 +608,9 @@ export class CurrentUserService {
 			user_name: full_name,
 			stack_trace,
 			error_occurred_message,
+			click_text,
+			platform,
+			language,
 		});
 	}
 

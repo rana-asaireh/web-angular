@@ -117,7 +117,7 @@ export class SelectSuggestedDatesComponent implements OnInit {
 				return objectWithoutNullableData({
 					date: new Date(
 						suggestedDate?.date?.year,
-						suggestedDate?.date?.month,
+						suggestedDate?.date?.month - 1,
 						suggestedDate?.date?.day,
 						suggestedDate?.time?.hour,
 						suggestedDate?.time?.minute,

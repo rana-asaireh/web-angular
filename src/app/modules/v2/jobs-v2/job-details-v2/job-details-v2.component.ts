@@ -28,12 +28,13 @@ import { ReasonInputModalComponent } from '@shared/components/reason-input-modal
 import { EMPLOYER_JOBS_ACTIONS } from '@shared/constants/employer';
 import { MultiEmployerService } from '@v2/multi-Employer/service/multi-employer.service';
 import { SocialButtonsComponent } from '@shared/components/social-buttons/social-buttons.component';
-import { getAlpha } from '@shared/utilities/url';
+
 import { ExtraField } from '@shared/models/extra-field.model';
 import { JobPostListService } from 'src/app/modules/admin/man-power-plan/job-posts-list/job-post-list.service';
 import { AuthService } from 'src/app/modules/auth/auth.service';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { JobsV2Service } from '../jobs-v2.service';
+import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 @Component({
 	selector: 'hyr-job-details-v2',
 	templateUrl: './job-details-v2.component.html',
@@ -56,6 +57,7 @@ export class JobDetailsV2Component implements OnInit {
 		private authService: AuthService,
 		private fullNamePipe: FullNamePipe,
 		private jobsV2Service: JobsV2Service,
+		private fieldTranslationPipe: getFieldTranslationPipe,
 	) {}
 
 	@Input() isJobDetailsProvided = false;
@@ -97,8 +99,18 @@ export class JobDetailsV2Component implements OnInit {
 	closedByFullName = '';
 	canUpdateJob = false;
 	isDatePublishedVisible = true;
+	isOrgStructureUnitsVisible = false;
+	orgStructureUnitsName = '';
+	jobSector?: string;
 
 	init(): void {
+		this.websiteSettingsData = this.websiteSettingsService.getWebsiteSettings();
+		const {
+			show_org_structure_unit,
+			job_seeker_can_see_current_process_stage,
+			show_applications_by_hiring_manager,
+		} = this.websiteSettingsData || {};
+
 		this.canShowDetails =
 			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
 			this.currentUserService.isSuperAdmin() ||
@@ -107,16 +119,14 @@ export class JobDetailsV2Component implements OnInit {
 
 		this.isJobSeeker = this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER;
 		this.isRecruiter = this.currentUserService.isRecruiter();
-		this.websiteSettingsData = this.websiteSettingsService.getWebsiteSettings();
 		this.isAllShareOptionsOff = this.websiteSettingsService.isAllSharingOptionsOff();
+		this.isOrgStructureUnitsVisible = show_org_structure_unit;
 		this.canShowJobStatus =
 			this.canShowDetails ||
-			(this.isJobSeeker &&
-				this.websiteSettingsData.job_seeker_can_see_current_process_stage &&
-				!!this.jobDetails?.applied);
+			(this.isJobSeeker && job_seeker_can_see_current_process_stage && !!this.jobDetails?.applied);
 		this.isCurrentUserLoggedIn = this.currentUserService.isCurrentUserLoggedIn();
 		this.canSeeApplications = this.jobPostListService.canSeeApplications({
-			showApplicationsByHiringManager: this.websiteSettingsData.show_applications_by_hiring_manager,
+			showApplicationsByHiringManager: show_applications_by_hiring_manager,
 		});
 		this.formatExtraFields();
 		// translate main sections
@@ -174,6 +184,7 @@ export class JobDetailsV2Component implements OnInit {
 				);
 			});
 			this.getMainInfoList();
+			this.setJobSector();
 		}
 		this.updateMeta(this.jobDetails);
 		this.initRoles();
@@ -190,6 +201,17 @@ export class JobDetailsV2Component implements OnInit {
 		this.closedByFullName = this.fullNamePipe.transform(this.jobDetails?.closed_by);
 		this.canUpdateJob = this.jobsV2Service.canUpdateJobFromJobDetails({ canShowDetails: this.canShowDetails });
 		this.isDatePublishedVisible = !!this.jobDetails?.hidden_fields?.date_published;
+
+		if (this.isOrgStructureUnitsVisible) {
+			this.orgStructureUnitsName = this.jobSeekerJobsService.getOrgStructureUnitsName({
+				jobPost: this.jobDetails,
+			});
+		}
+	}
+
+	setJobSector() {
+		const sector = this.jobDetails?.extra_details?.sector;
+		this.jobSector = this.fieldTranslationPipe.transform(sector, 'job_post');
 	}
 
 	ngOnInit(): void {
@@ -290,7 +312,7 @@ export class JobDetailsV2Component implements OnInit {
 			{ property: 'og:' + META_TAGS_NAMES.TYPE, content: 'article' },
 			{
 				property: 'og:' + META_TAGS_NAMES.URL,
-				content: `${window.location.origin}${getAlpha()}/jobs/details/${data?._id}`,
+				content: `${window.location.origin}/jobs/details/${data?._id}`,
 			},
 			{
 				property: 'og:' + META_TAGS_NAMES.KEYWORDS,
@@ -325,7 +347,7 @@ export class JobDetailsV2Component implements OnInit {
 				return;
 			}
 			// if questionnaire answer required
-			if (this.jobDetails?.questionnaires?.filter(({ deleted }) => !deleted)?.length) {
+			if (this.jobDetails?.questionnaires?.length) {
 				this.openQuestionModal();
 			} else {
 				this.openConfirmationModal();
@@ -405,7 +427,7 @@ export class JobDetailsV2Component implements OnInit {
 	openSocialSharePopup(): void {
 		const modal = this.modalService.open(SocialButtonsComponent, { size: 'lg' });
 		modal.componentInstance.jobPostId = this.jobDetails._id;
-		modal.componentInstance.url = window.location.origin + getAlpha() + '/jobs/details/' + this.jobDetails._id;
+		modal.componentInstance.url = window.location.origin + '/jobs/details/' + this.jobDetails._id;
 		modal.result.then(() => {}).catch(() => {});
 	}
 
@@ -463,17 +485,6 @@ export class JobDetailsV2Component implements OnInit {
 				this.isAllShareOptionsOff = true;
 			}
 		}
-	}
-	getOrgStructureUnitsName(): string {
-		let orgStructureUnits = '';
-		this.jobDetails?.basic_details?.org_structure_units?.forEach(unit => {
-			if (this.jobDetails.hidden_fields?.org_structure_units?.includes(unit._id)) {
-				orgStructureUnits += unit?.name + ' , ';
-			}
-		});
-		// to remove last comma with it's space
-		orgStructureUnits = orgStructureUnits.slice(0, orgStructureUnits.length - 2);
-		return orgStructureUnits;
 	}
 
 	openJobPostSubmit(): void {

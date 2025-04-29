@@ -141,3 +141,27 @@ export const timeToDate = (time: string): Date => {
 	currentDate.setHours(+timeParts[0], +timeParts[1], +timeParts[2]);
 	return currentDate;
 };
+
+/**
+ * Converts an array of day numbers into an array of date objects
+ * containing the day, current month, and current year.
+ *
+ * @param params - The input object containing an array of day numbers.
+ * @param  params.days - An array of day numbers to be converted.
+ * @returns  An array of objects, each representing a date.
+ */
+export const mapDaysToCurrentMonthDates = ({
+	days,
+}: {
+	days: number[];
+}): { day: number; month: number; year: number }[] => {
+	const currentDate = new Date();
+	const currentMonth = currentDate.getMonth() + 1;
+	const currentYear = currentDate.getFullYear();
+
+	return days.map(day => ({
+		day,
+		month: currentMonth,
+		year: currentYear,
+	}));
+};

@@ -30,6 +30,7 @@ export interface Admin {
 	can_request_job?: boolean;
 	can_receive_applicant?: boolean;
 	employer_info?: Employer;
+	multi_factor_authentication_enabled?: boolean;
 }
 
 export interface AdminsList {

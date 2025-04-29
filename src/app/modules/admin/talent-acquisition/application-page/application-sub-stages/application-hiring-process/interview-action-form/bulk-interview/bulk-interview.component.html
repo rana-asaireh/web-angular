@@ -15,6 +15,13 @@
 					class="d-flex justify-content-start justify-content-sm-end gap-1 pt-3 pt-sm-0 w-100 px-3 flex-wrap flex-md-nowrap"
 				>
 					<hyr-button
+						icon="ri-printer-fill"
+						(clicked)="print({ areaIdName: 'evaluationResult' })"
+						label="talent_acquisition.print_interview"
+						type="btn-secondary"
+						*ngIf="activeInterviewResponse && isPrintInterviewDetailsEnabled && !editMode"
+					></hyr-button>
+					<hyr-button
 						*ngIf="microsoftSettingsEnabled && evaluationFormInputs?.length"
 						type="btn-secondary"
 						label="talent_acquisition.view_schedule"
@@ -34,7 +41,8 @@
 					></hyr-button>
 					<hyr-button
 						*ngIf="
-							websiteSettings?.job_seeker_can_reschedule_interview &&
+							(websiteSettings?.job_seeker_can_reschedule_interview ||
+								websiteSettings?.enable_candidate_suggested_interview_dates) &&
 							activeInterview?.reschedule_suggestions &&
 							activeInterview?.reschedule_suggestions?.status !== RESCHEDULE_INTERVIEW_STATUS.REJECT
 						"
@@ -53,11 +61,24 @@
 					(evaluationResults.length && interviewersForActiveInterview.length) ||
 					activeInterview?.shared_with_approvers
 				"
-				class="d-flex flex-column align-items-baseline align-items-center border-bottom py-3"
+				class="border-bottom py-3"
 			>
-				<h6 class="col-12 col-sm-3 p-0">{{ 'talent_acquisition.evaluation_details' | translate }}</h6>
+				<div class="d-flex flex-wrap px-3 w-100 mb-3 mb-sm-0">
+					<h6 class="p-0">{{ 'talent_acquisition.evaluation_details' | translate }}</h6>
+					<hyr-button
+						icon="ri-printer-fill"
+						(clicked)="print({ areaIdName: 'evaluationResult' })"
+						label="talent_acquisition.print_interview"
+						type="btn-secondary"
+						class="col-12 col-sm-auto p-0 ml-sm-auto"
+						blockOn="lg"
+						*ngIf="activeInterviewResponse && isPrintInterviewDetailsEnabled && !editMode"
+					></hyr-button>
+				</div>
 
-				<div class="align-items-center bg-green-light d-flex fs-14 p-2 rounded text-body mx-3">
+				<div
+					class="align-items-center bg-green-light d-flex fs-14 p-2 rounded text-body mx-3 fit-width-content"
+				>
 					<h6 class="mb-0 mr-2">{{ 'talent_acquisition.average_score' | translate }}:</h6>
 					<h6 class="mb-0">
 						<hyr-score [currentScore]="calculatedAverageScore" [maxScore]="scoreFullMark"> </hyr-score>
@@ -288,7 +309,7 @@
 						</label>
 					</div>
 					<div
-						class="text-danger fs-11"
+						class="invalid-feedback text-danger fs-11"
 						*ngIf="interviewFormSubmitted && !interviewForm.get('interviewDuration')?.value"
 					>
 						<div class="my-1">
@@ -417,7 +438,8 @@
 					<div
 						class="p-3"
 						*ngIf="
-							websiteSettings?.job_seeker_can_reschedule_interview &&
+							(websiteSettings?.job_seeker_can_reschedule_interview ||
+								websiteSettings?.enable_candidate_suggested_interview_dates) &&
 							candidateSuggestedDates?.dates?.length
 						"
 					>
@@ -527,7 +549,7 @@
 							* {{ 'talent_acquisition.generated_hint' | translate }}
 						</span>
 					</div>
-					<div class="d-flex flex-column flex-lg-row align-items-center no-gutters w-100 px-3 pb-3">
+					<div class="d-flex flex-column flex-lg-row no-gutters w-100 px-3 pb-3">
 						<hyr-form-input
 							class="col-12 col-lg-6 pr-lg-3"
 							[input]="interviewId"
@@ -559,3 +581,29 @@
 		</ng-template>
 	</ng-template>
 </hyr-primary-card-wrapper>
+
+<div id="evaluationResult" *ngIf="activeInterview" class="print-only p-2 text-left">
+	<div class="d-flex justify-content-center align-items-center border-bottom pb-2">
+		<hyr-logo></hyr-logo>
+	</div>
+	<div class="pt-2 mt-2">
+		<p class="text-center fs-24 font-weight-bold">{{ 'talent_acquisition.interview_details' | translate }}</p>
+		<p class="font-weight-bold fs-20">
+			{{ activeInterview.jobseeker | fullName }}
+		</p>
+		<p class="text-color">{{ activeInterview.jobseeker.email }}</p>
+		<p>
+			<span>{{ 'talent_acquisition.ref_id' | translate }}</span>
+			<span class="text-color">:{{ activeInterview?.jobseeker?.job_seeker_sequential_id }}</span>
+		</p>
+		<p>
+			<span>{{ 'talent_acquisition.position' | translate }}</span>
+			<span class="text-color"> :{{ activeInterview?.job_application?.job_post?.basic_details?.title }}</span>
+		</p>
+
+		<hyr-interview-details [interview]="activeInterview"></hyr-interview-details>
+		<div class="mt-2">
+			<hyr-interview-action-details [interview]="activeInterview"></hyr-interview-action-details>
+		</div>
+	</div>
+</div>

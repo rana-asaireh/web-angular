@@ -10,11 +10,7 @@
 					{{ 'man_power_plan.no_job_selected' | translate }}
 				</div>
 
-				<div
-					*ngIf="bulkApprove && jobsListExists"
-					class="px-4"
-					[ngClass]="[orgStructureList.length > 2 ? 'jobs-list-container overflow-auto' : '']"
-				>
+				<div *ngIf="bulkApprove && jobsListExists" class="px-4">
 					<div
 						*ngFor="let orgStructure of orgStructureList; let index = index; let last = last"
 						[ngClass]="[!last ? 'border-bottom pb-3 mb-3' : '']"
@@ -33,7 +29,7 @@
 									<span>
 										{{ jobPost?.translations?.[currentUserLanguage]?.title || jobPost.basic_details.title }}
 									</span>
-									<span *ngIf="!last">{{ 'others.comma_v4' | translate }}</span>
+									<span class="mr-1" *ngIf="!last">{{ 'others.comma_v4' | translate }}</span>
 								</p>
 							</div>
 						</div>

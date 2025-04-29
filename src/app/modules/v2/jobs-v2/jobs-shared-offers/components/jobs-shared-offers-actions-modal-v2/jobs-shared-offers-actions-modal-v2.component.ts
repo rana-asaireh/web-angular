@@ -29,12 +29,13 @@ export class JobsSharedOffersActionsModalV2Component implements OnInit {
 	@Input() isCanAcceptRejectOffer = false;
 	@Input() isSharedWithCandidate = false;
 	@Input() canViewEvaluationForms = false;
+	@Input() showOn = 'lg';
 	@Output() openAcceptOfferModal: EventEmitter<any> = new EventEmitter();
 	@Output() openRejectModal: EventEmitter<any> = new EventEmitter();
 	actionList!: { key: string; label: string; icon: string; color?: string; isMainActionButton?: boolean }[];
 	canViewApplicationDocuments = false;
 	SharedOffersActions = {
-		[SHARED_OFFERS_ACTIONS.VIEW_CV]: () => this.downloadCV(this.jobSeeker?.cvs[0]?.file),
+		[SHARED_OFFERS_ACTIONS.VIEW_CV]: () => this.downloadCV(),
 		[SHARED_OFFERS_ACTIONS.VIEW_PROFILE]: () => this.viewProfile(this.jobSeeker._id),
 		[SHARED_OFFERS_ACTIONS.VIEW_JOB_DETAILS]: () => this.viewJobDetails(this.jobPost._id),
 		[SHARED_OFFERS_ACTIONS.VIEW_EVALUATION_FORM]: () => this.viewEvaluationForms(this.jobApplication._id),
@@ -161,7 +162,8 @@ export class JobsSharedOffersActionsModalV2Component implements OnInit {
 		this.router.navigateByUrl(`/jobs/details/${jobId}`);
 	}
 
-	downloadCV(fileName: string): void {
+	downloadCV(): void {
+		const fileName = this.jobSeeker.cvs.find(cv => cv.default)?.file;
 		if (fileName) {
 			viewFile(fileName, this.route, this.router);
 		} else {

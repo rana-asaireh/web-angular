@@ -25,6 +25,9 @@ export interface DynamicInput {
 	dropdown_values_key?: DROPDOWN_VALUES | string;
 	dropdown_values_type?: string;
 	config?: DynamicInputConfigs;
+	is_joining_date?: boolean; // for date input
+	allowed_joining_days?: number[]; // for date input
+	selected_joining_dates?: SelectedDate[]; // for date input
 	value?: any;
 	values?: any[]; // for populated answers
 	dropdown_values_options_exist?: boolean;
@@ -53,6 +56,8 @@ export interface DynamicInput {
 	seconderyInputs?: DynamicInput[];
 	currency?: string;
 	is_sensitive_data?: boolean;
+	visible_to_internal_data_hub_view?: boolean;
+	maximum_number_of_references?: number;
 }
 
 export interface DynamicInputConfigs {
@@ -71,6 +76,7 @@ export interface DynamicInputConfigs {
 	size?: formInputSize;
 	focus?: boolean;
 	multiple?: boolean;
+	markForCheck?: boolean;
 	isReadOnly?: boolean;
 	orderMaxLimit?: number;
 	radioListClasses?: string;
@@ -98,7 +104,6 @@ export interface DynamicInputConfigs {
 	customDatePicker?: boolean; // Used to change design Date picker
 	selectedDates?: SelectedDates; // Used for select multiple dates
 	can_accept_custom_values?: boolean;
-	submitNewValueOnInsert?: boolean;
 	withCheckboxes?: boolean;
 	closeOnSelect?: boolean;
 	rows?: number;
@@ -119,7 +124,6 @@ export interface DynamicInputConfigs {
 	isSearchable?: boolean;
 	canClearAll?: boolean;
 	isDisabled?: boolean;
-	isTagMenu?: boolean;
 	publicActionId?: string;
 	fileMaxSize?: string;
 	uploadButtonLabel?: string;
@@ -149,6 +153,7 @@ export interface DynamicInputConfigs {
 	fileUploaded?: () => void;
 	uploadFailed?: () => void;
 	isUploadedFilePublic?: boolean;
+	with_order?: boolean;
 }
 
 export interface Validations {
@@ -221,7 +226,7 @@ export interface SchemaConfig {
 	if not passed as true the filter will not check for
 	website settings value and will always show the section/options
 	*/
-	fieldVisibiltyDependsOn?: string;
+	fieldVisibilityDependsOn?: string;
 	affectedFiltersToReset?: string[];
 	deletedOptions?: string[];
 	abilityToShowDeletedItems?: boolean;
@@ -238,6 +243,7 @@ export interface SchemaConfig {
 	countryKey?: string;
 	checkAffectedFiltersToResetOnSubmit?: boolean;
 	isWithTextTruncate?: boolean;
+	action?: string;
 }
 
 export interface DateObjectFormat {

@@ -10,7 +10,7 @@
 				[ngClass]="{ 'pointer-events-none': evaluationFilled }"
 			>
 				<img
-					[class]="MEETING_LINK_TYPES[currentMeetingLinkType].imageClasses"
+					[class]="MEETING_LINK_TYPES[currentMeetingLinkType].imageClasses + ' hide-on-print'"
 					[src]="MEETING_LINK_TYPES[currentMeetingLinkType].imageSrc"
 				/><span [ngClass]="[evaluationFilled ? 'text-color' : 'text-info']">{{
 					MEETING_LINK_TYPES[currentMeetingLinkType].value

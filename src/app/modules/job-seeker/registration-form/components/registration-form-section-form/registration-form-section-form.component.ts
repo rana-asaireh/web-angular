@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { ChangeDetectorRef, Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormArray, FormControl, FormGroup, Validators } from '@angular/forms';
 import { apiPaths } from '@shared/api-paths';
 import { InputBase } from '@shared/components/form-inputs/input-base';
@@ -37,12 +37,15 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 	@Input() profileData!: Profile | {};
 	@Input() sectionsFormArray: FormArray = new FormArray([]);
 	@Input() showMainTitles = true;
+	@Input() showSectionsTitle = true;
 	@Input() showCompositeWrapper = true;
 	// TODO:: to be removed "temporary solution for fix block tel # until convert all profile to dynamic"
 	@Input() acceptMultiplePhoneControl = true;
 	@Input() websiteSettings: any;
 	@Input() withTranslationPrefix = true;
+	@Input() isDisabled = false;
 	@Input() assignDefaultValuesFromTechnicalSettings = true;
+	@Input() addReferenceCheck = false;
 	@Output() uploadStarted: EventEmitter<any> = new EventEmitter();
 	@Output() uploadEnded: EventEmitter<any> = new EventEmitter();
 	FORM_STATUS = FORM_STATUS;
@@ -52,6 +55,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 		public websiteSettingsService: WebsiteSettingsService,
 		private listService: ListService,
 		private inputsGenerator: InputsGeneratorService,
+		private ref: ChangeDetectorRef,
 	) {}
 
 	ngOnInit(): void {
@@ -369,10 +373,12 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 				fieldIndex = section.fields.findIndex((field: DynamicInput) => {
 					if (field.children?.length) {
 						subFieldIndex = field.children.findIndex((subField: DynamicInput) => {
-							return subField._id === targetInputId;
+							//HYR-9931 added key because id could be changed from backend  , this one is applied STC Client.
+							return (subField._id || subField?.key) === targetInputId;
 						});
 					}
-					return field._id === targetInputId || subFieldIndex > -1;
+					//HYR-9931 added .key because the id could be changed from backend , this one is applied to STC Client. to add dependency for composites in onboarding stage
+					return (field._id || field?.key) === targetInputId || subFieldIndex > -1;
 				});
 				return {
 					fieldIndex,
@@ -624,6 +630,9 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 		modalReference.result.then(
 			() => {
 				fieldControl.removeAt(mainCompositeFieldIndex);
+				if (this.addReferenceCheck) {
+					this.ref.markForCheck();
+				}
 			},
 			() => {},
 		);

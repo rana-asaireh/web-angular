@@ -170,6 +170,19 @@ export interface WebsiteSettings {
 	enable_offer_expiration_date: boolean;
 	google_api_key: string;
 	google_api_link: string;
+	maintenance_details: MaintenanceDetails;
+	google_meet_settings: ActiveService;
+	vacancy_based_success_stage_restriction_enabled: boolean;
+	enable_internal_data_hub: boolean;
+	enable_salary_scale_on_shortlist_candidate: boolean;
+	hiring_program_enabled: boolean;
+	is_custom_dropdown_enabled?: boolean;
+	weighted_form_enabled: boolean;
+	enable_candidate_suggested_interview_dates: boolean;
+	enable_multi_period_joining_date_calendar: boolean;
+	enable_auto_bcc_recruiters_on_candidate_emails: boolean;
+	checklist_composite_field_logic_enabled: boolean;
+	enable_print_interview_details: boolean;
 }
 
 export type WebsiteSettingsTranslationsFields = {
@@ -194,4 +207,13 @@ export interface WebsiteSettingsDefaultValues {
 export interface LogoTheme {
 	logo: string;
 	translations: TranslationDropdownValue;
+}
+
+export interface MaintenanceDetails {
+	message: MaintenanceDetailsMessage;
+}
+
+export interface MaintenanceDetailsMessage {
+	AR: string;
+	EN: string;
 }

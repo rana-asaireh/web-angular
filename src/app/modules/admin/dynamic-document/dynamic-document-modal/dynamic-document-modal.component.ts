@@ -36,6 +36,7 @@ export class DynamicDocumentModalComponent implements OnInit {
 
 	loadDocumentContent(): void {
 		if (this.checkListItem) {
+			const projectLocations = this.checkListItem?.project_locations;
 			this.dynamicDocumentService
 				.prepareDynamicDocumentContent(
 					this.checkListItem.input_definition?.dynamic_document || '',
@@ -43,6 +44,7 @@ export class DynamicDocumentModalComponent implements OnInit {
 					this.checkListItem?.input_definition?.answer,
 					this.currentStage,
 					this.hospital,
+					projectLocations,
 				)
 				.subscribe((data: DynamicDocument) => {
 					this.dynamicDocument = data;
