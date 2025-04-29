@@ -4,7 +4,7 @@ import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dro
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { ApplicationDetailService } from '../../../../application-detail.service';
 import { TalentAcquisitionService } from '../../../../../services/talent-acquisition.service';
-import { SalaryRange, SalaryScaleLevel } from '@shared/models/salary-scale.model';
+import { SalaryPosition, SalaryRange, SalaryScaleLevel } from '@shared/models/salary-scale.model';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { OfferLetter } from '@shared/models/offer-letter';
 import { Subject } from 'rxjs';
@@ -171,7 +171,13 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	};
 	salaryScaleSelectedUnits: string[] = [];
 	offerInformation: any;
-	salaryScale: { label: string; from: number; to: number; showSalaryOutOfRangeWarning: boolean } = {
+	salaryScale: {
+		label: string;
+		from: number;
+		to: number;
+		showSalaryOutOfRangeWarning: boolean;
+		salaryPosition?: SalaryPosition;
+	} = {
 		label: '-',
 		from: 0,
 		to: 0,
@@ -866,7 +872,12 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		this.formGroup.controls.benefitsInput.patchValue(this.formatBenefitsTable(['arabic-words', 'english-words']));
 	}
 
-	formatBenefitNumber(value: number, isNumberToWords: boolean, language?: string, defaultCurrency = false): string {
+	formatBenefitNumber(
+		value: number | undefined,
+		isNumberToWords: boolean,
+		language?: string,
+		defaultCurrency = false,
+	): string {
 		if (!isNotNullable(value)) {
 			return '';
 		}
@@ -1088,6 +1099,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 						from: data.range_from,
 						to: data.range_to,
 						showSalaryOutOfRangeWarning: false,
+						salaryPosition: data.salary_position || {},
 					};
 					this.salaryToBeOfferUpdated({ control: salaryToBeOfferForm });
 				} else {
@@ -1116,6 +1128,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 
 	getMatchedBenefits(): void {
 		this.calculateBenefits({ control: this.formGroup.get('salaryToBeOffer') });
+		this.calculateSalaryPosition();
 	}
 
 	replaceOfferVariablesAndPreview(): void {
@@ -1470,6 +1483,12 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 				value: this.generateSalaryScaleUnits(),
 			},
 			{
+				name: '${Salary_position}',
+				value: this.generateSalaryPosition({
+					...this.salaryScale?.salaryPosition,
+				}),
+			},
+			{
 				name: '${Salary_Scale_Units_Ltr}',
 				value: this.generateSalaryScaleUnits('ltr'),
 			},
@@ -1692,5 +1711,56 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		const lastName = fullNameFields._last_name_ar_text_input;
 
 		return [firstName, fatherName, grandFatherName, lastName].filter(Boolean).join(' ');
+	}
+
+	generateSalaryPosition({
+		min,
+		average,
+		max,
+		className = '',
+	}: {
+		min?: number;
+		average?: number;
+		max?: number;
+		className?: string;
+	}): string {
+		let salaryPositionTable = `<div>${this.tableStyle}<table class="main-table"><thead><tr>`;
+		if (className === 'rtl') {
+			salaryPositionTable += `
+				<th ${this.cellBorder}>الحد الأدنى</th>
+				<th ${this.cellBorder}>الحد المتوسط</th>
+				<th ${this.cellBorder}>الحد الأقصى</th>
+			`;
+		} else {
+			salaryPositionTable += `
+			<th ${this.cellBorder} >Minimum</th>
+			<th ${this.cellBorder} >Average</th>
+			<th ${this.cellBorder} >Maximum</th>
+		`;
+		}
+		salaryPositionTable += `</tr></thead><tbody><tr>`;
+		salaryPositionTable += `
+			<td ${this.cellBorder}>${this.formatBenefitNumber(min, false)}</td>
+			<td ${this.cellBorder}>${this.formatBenefitNumber(average, false)}</td>
+			<td ${this.cellBorder}>${this.formatBenefitNumber(max, false)}</td>
+		`;
+		salaryPositionTable += '</tr></tbody></table></div>';
+		return salaryPositionTable;
+	}
+
+	calculateSalaryPosition(): void {
+		const params = {
+			units: this.salaryScaleSelectedUnits,
+			use_preferred_currency: this.preferredCurrency,
+		};
+
+		this.applicationDetailService
+			.calculateSalaryPosition({
+				applicationId: this.applicationId,
+				params,
+			})
+			.subscribe((salary_position: SalaryPosition) => {
+				this.salaryScale.salaryPosition = salary_position;
+			});
 	}
 }

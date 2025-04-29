@@ -37,6 +37,7 @@ import { offerRequisitionCardComponent } from './offer-requisition/offer-requisi
 import { SearchV2Module } from '@v2/search/search-v2.module';
 import { TrailingZerosPipe } from '@shared/pipes/trailing-zeros.pipe';
 import { JobBenefitsDeductionSectionComponent } from './salary-scale/salary-benefits/salary-benefits-list/benefits-deductions/benefits-deductions.component';
+import { SalaryPositionModalComponent } from './salary-scale/salary-range/salary-position-modal/salary-position-modal.component';
 
 @NgModule({
 	exports: [offerRequisitionCardComponent],
@@ -73,6 +74,7 @@ import { JobBenefitsDeductionSectionComponent } from './salary-scale/salary-bene
 		MainBenefitItemFormComponent,
 		offerRequisitionCardComponent,
 		JobBenefitsDeductionSectionComponent,
+		SalaryPositionModalComponent,
 	],
 	imports: [
 		CommonModule,
