@@ -124,15 +124,15 @@ export class SubmitSurveyFormComponent implements OnInit, OnChanges {
 			// add new criteria form to the list
 			this.criteriaFormsList.categories.push({
 				_id: this.removeSpaces(event.input.key),
-				name: event.input.label,
+				name: event.input.placeholder || event.input.label,
 				display_name: event.input.label,
 			});
 		} else {
 			// todo:: show alert on remove category
 			// remove criteria form from the list
-			const index = this.criteriaFormsList?.categories?.findIndex(
-				(element: SurveyGetModel) => this.removeSpaces(element?.name) === this.removeSpaces(event.input.key),
-			);
+			const index = this.criteriaFormsList.categories.findIndex((element: SurveyGetModel) => {
+				return this.removeSpaces(element?.name) === this.removeSpaces(event.input.key);
+			});
 			this.removeCategory(index);
 		}
 	}
@@ -308,7 +308,7 @@ export class SubmitSurveyFormComponent implements OnInit, OnChanges {
 		);
 		removeSectionModalReference.result
 			.then(() => {
-				this.removeCategory(index);
+				this.removeCategory(this.criteriaFormsList.categories[index].name);
 				this.toastService.show(this.translate.instant('settings.form_builder.section_deleted_successfully'), {
 					classname: 'bg-success text-light',
 				});
