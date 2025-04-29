@@ -3,13 +3,13 @@
 		<div class="d-flex justify-content-between p-2 p-lg-3">
 			<div class="d-flex justify-content-between pr-3">
 				<div class="d-flex">
-					<div class="mr-2 mr-md-3 border-gray-light rounded fit-height-content">
-						<div *ngIf="!eventImageError && eventImage" class="event-image rounded h-100">
-							<img class="w-100 h-100 rounded" (error)="eventImageError = true" [src]="eventImage" />
+					<div class="mr-2 mr-md-3 border-gray-light rounded-lg fit-height-content">
+						<div *ngIf="!eventImageError && eventImage" class="event-image rounded-lg h-100">
+							<img class="w-100 h-100 rounded-lg" (error)="eventImageError = true" [src]="eventImage" />
 						</div>
-						<div *ngIf="eventImageError || !eventImage" class="p-2 bg-white event-image rounded">
+						<div *ngIf="eventImageError || !eventImage" class="p-2 bg-white event-image rounded-lg">
 							<div
-								class="d-flex justify-content-center align-items-center bg-primary-100 text-primary rounded h-100"
+								class="d-flex justify-content-center align-items-center bg-primary-100 text-primary rounded-lg h-100"
 							>
 								<i
 									[ngClass]="['ri-graduation-cap-fill']"

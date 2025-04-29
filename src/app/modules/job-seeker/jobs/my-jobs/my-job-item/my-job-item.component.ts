@@ -59,6 +59,7 @@ export class MyJobItemComponent implements OnInit, OnChanges {
 	acceptingInterview = false;
 	rejectingInterview = false;
 	canCandidateSuggestInterviewDateOnReject = false;
+	jobPostTitle = '';
 
 	constructor(
 		private currentUserService: CurrentUserService,
@@ -88,6 +89,14 @@ export class MyJobItemComponent implements OnInit, OnChanges {
 				return offer.active_offer && offer.stage === this.currentStage?._id;
 			});
 		}
+
+		this.getJobTitle();
+	}
+
+	getJobTitle() {
+		this.jobPostTitle =
+			this.jobItem?.job_post?.translations?.[this.language]?.title ||
+			this.jobItem?.job_post?.basic_details?.title;
 	}
 
 	ngOnChanges(changes: SimpleChanges) {

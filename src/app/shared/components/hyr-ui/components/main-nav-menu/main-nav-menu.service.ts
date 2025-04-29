@@ -966,6 +966,13 @@ export class MainNavMenuService {
 							!this.currentUserService.isEmployerSystem() &&
 							this.currentUserService.hasPermission(ADMIN_ROLES.AUDIT_LOG_LIST),
 					},
+					{
+						title: 'audit_log.audit_log_security_settings',
+						link: '/admin/audit-log/security',
+						hasPermission:
+							!this.currentUserService.isEmployerSystem() &&
+							this.currentUserService.hasPermission(ADMIN_ROLES.AUDIT_LOG_SECURITY_LIST),
+					},
 				],
 			},
 			{

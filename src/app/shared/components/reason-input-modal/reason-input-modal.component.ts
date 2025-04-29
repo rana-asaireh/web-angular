@@ -29,6 +29,7 @@ export class ReasonInputModalComponent implements OnInit {
 		validation: {},
 	};
 	@Input() enableNotifyCandidate = false;
+	@Input() loading = false;
 	@Output() confirm = new EventEmitter<any>();
 	@Output() closeModal = new EventEmitter<any>();
 	modalSchema!: ModalWrapper;

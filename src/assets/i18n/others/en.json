@@ -232,6 +232,8 @@
         "view": "View",
         "end_date":"End Date",
         "start_date":"Start Date",
-        "view_attachment": "View Attachment"
+        "view_attachment": "View Attachment",
+        "enabled": "Enabled",
+        "disabled": "Disabled"
     }
 }

@@ -47,7 +47,9 @@
         "program_benefits_8" : "Mentorship program.",
         "program_benefits_9" : "Training in various sectors.",
         "apply_now_v2": "Apply Now",
-        "copyright_variable_date_v3": "Copyright © {{date}} KABi. All rights reserved."
+        "copyright_variable_date_v3": "Copyright © {{date}} KABi. All rights reserved.",
+        "no_of_job_post": "no. of Job Post",
+        "no_of_applications": "no. of Applications"
 
     }
 }

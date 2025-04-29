@@ -122,6 +122,9 @@ export class OfferLetterService {
 			'${Offer_Date_Shared}',
 			'${Offer_Date_Approved}',
 			'${Approver_Details}',
+			'${Short_Candidate_Joining_Date}',
+			'${Short_Offer_Date_Approved}',
+			'${Short_Expiry_Date}',
 		].reduce(
 			(content, varibale) => replaceAllTemplateVariablesOccurrences(content, varibale, ''),
 			offerLetterContent,

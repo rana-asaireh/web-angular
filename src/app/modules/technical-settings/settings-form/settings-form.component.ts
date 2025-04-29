@@ -820,6 +820,17 @@ export class SettingsFormComponent implements OnInit {
 		},
 	};
 
+	enableInterviewPdfExport: DynamicInput = {
+		key: 'enable_print_interview_details',
+		label: 'technical_settings.enable_interview_pdf_export',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
+
 	evaluationFormScore: DynamicInput = {
 		key: 'evaluation_form_score',
 		label: 'technical_settings.evaluation_form_score',
@@ -1383,6 +1394,17 @@ export class SettingsFormComponent implements OnInit {
 		},
 	};
 
+	enableAutoBccRecruitersOnCandidateEmails: DynamicInput = {
+		key: 'enable_auto_bcc_recruiters_on_candidate_emails',
+		label: 'technical_settings.enable_auto_bcc_recruiters_on_candidate_emails',
+		value: false,
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
+
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
 		private technicalSettingsService: TechnicalSettingsService,
@@ -1641,6 +1663,16 @@ export class SettingsFormComponent implements OnInit {
 		},
 	};
 
+	enableCompositeFieldLogic: DynamicInput = {
+		key: 'checklist_composite_field_logic_enabled',
+		label: 'technical_settings.checklist_composite_field_logic_enabled',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
+
 	getWebsiteSettings(): void {
 		this.websiteSettingsService.loadWebsiteSettings().subscribe(websiteSettings => {
 			this.websiteSettings = websiteSettings;
@@ -1771,12 +1803,15 @@ export class SettingsFormComponent implements OnInit {
 				show_national_security_id,
 				enable_share_with_client,
 				enable_offer_expiration_date,
+				checklist_composite_field_logic_enabled,
 				google_meet_settings,
 				hiring_program_enabled,
 				weighted_form_enabled,
 				enable_candidate_suggested_interview_dates,
 				enable_multi_period_joining_date_calendar,
 				enable_salary_position,
+				enable_auto_bcc_recruiters_on_candidate_emails,
+				enable_print_interview_details,
 			} = websiteSettings;
 			let formValue: any = {};
 			this.isMultiEmployerEnable = {
@@ -2037,11 +2072,14 @@ export class SettingsFormComponent implements OnInit {
 			formValue.show_national_security_id = !show_national_security_id;
 			formValue.enable_share_with_client = enable_share_with_client;
 			formValue.enable_offer_expiration_date = !!enable_offer_expiration_date;
+			formValue.checklist_composite_field_logic_enabled = !!checklist_composite_field_logic_enabled;
 			formValue.hiring_program_enabled = hiring_program_enabled;
 			formValue.enable_multi_period_joining_date_calendar = enable_multi_period_joining_date_calendar;
+			formValue.enable_auto_bcc_recruiters_on_candidate_emails = !!enable_auto_bcc_recruiters_on_candidate_emails;
 			formValue.weighted_form_enabled = weighted_form_enabled;
 			formValue.enable_candidate_suggested_interview_dates = enable_candidate_suggested_interview_dates;
 			formValue.enable_salary_position = enable_salary_position;
+			formValue.enable_print_interview_details = enable_print_interview_details;
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
 			this.companyDomain = {
@@ -2378,12 +2416,15 @@ export class SettingsFormComponent implements OnInit {
 				automatic_parsing_cv_enabled,
 				job_post_job_type,
 				enable_offer_expiration_date,
+				checklist_composite_field_logic_enabled,
 				google_meet_enabled,
 				hiring_program_enabled,
 				enable_multi_period_joining_date_calendar,
+				enable_auto_bcc_recruiters_on_candidate_emails,
 				weighted_form_enabled,
 				enable_candidate_suggested_interview_dates,
 				enable_salary_position,
+				enable_print_interview_details,
 			} = this.formGroup.value;
 
 			const {
@@ -2629,9 +2670,12 @@ export class SettingsFormComponent implements OnInit {
 				automatic_parsing_cv_enabled,
 				hiring_program_enabled,
 				enable_multi_period_joining_date_calendar,
+				enable_auto_bcc_recruiters_on_candidate_emails,
 				enable_offer_expiration_date,
+				checklist_composite_field_logic_enabled,
 				weighted_form_enabled,
 				enable_salary_position,
+				enable_print_interview_details,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(
 				() => {

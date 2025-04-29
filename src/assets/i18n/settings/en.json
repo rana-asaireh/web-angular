@@ -33,6 +33,8 @@
         "comparison_order": "Allowed Grade Difference"
         },
     "sorting_criteria": {
+        "skills": "Skills",
+        "sector": "Sector",
         "sorting_criteria": "Sorting Criteria",
         "similar_job_titles": "Similar Job Title",
         "similar_majors": "Similar Major",
@@ -883,6 +885,7 @@
         "jobOffer_view_evaluation_forms": "Job Offer - View Evaluation Forms",
         "jobOffer_view_uploaded_documents": "Job Offer - View Uploaded Documents",
         "auditLog_list": "Audit Log - List",
+        "auditLog_security_list": "Audit Log - Security List",
         "auditLog": "Audit Log",
         "careerFairEvent": "Career Fair Events",
         "careerFairEvent_list": "Career Fair Events - List",
@@ -1634,6 +1637,7 @@
          "field": "Field",
          "criteria_name": "Criteria Name",
          "weighted_form_submitted_successfully": "Weighted form submitted successfully",
+         "request_on_demand": "Request on Demand",
          "auto_calculated": "Auto Calculated",
          "configuration": "Configuration",
          "editable": "Editable",

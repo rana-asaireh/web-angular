@@ -14,7 +14,7 @@ import {
 	Output,
 	SimpleChanges,
 } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { FormArray, FormGroup } from '@angular/forms';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { TranslateService } from '@ngx-translate/core';
@@ -50,11 +50,13 @@ import { CHECKLIST_STATUS, CHECKLIST_STATUS_CODE, STAGE_ACTIONS } from '@shared/
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { ChecklistItemApproversModalComponent } from './checklist-item-approvers-modal/checklist-item-approvers-modal.component';
 import { APPROVAL_STATUS, DEFAULT_DATE_TIME_FORMAT } from '@shared/constants/general';
-import { ModalComponent } from '@shared/components/modal/modal.component';
+import { MODAL_TYPES, ModalComponent } from '@shared/components/modal/modal.component';
 import { isNotNullable } from '@shared/utilities/object';
 import { generateReferenceCheckAnswer } from '@shared/utilities/reference-check-utils';
 import { ApplicationDetailService } from '@modules/admin/talent-acquisition/application-page/application-detail.service';
 import { JoiningDateFieldService } from '@shared/services/joining-date-field.service';
+import { ProfileSchemaService } from '@modules/v2/profile-v2/schemas/profile-schema.service';
+import { generateDateObject } from '@shared/utilities/dates';
 
 @Component({
 	selector: 'hyr-checklist-item',
@@ -113,6 +115,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	isSuperAdmin = false;
 	isSiteEmployer = false;
 	APPROVAL_STATUS = APPROVAL_STATUS;
+	canShareChecklistWithIncharge = false;
 	isReferenceCheckType = false;
 	isCompositeType = false;
 
@@ -130,6 +133,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		private integrationsService: IntegrationsService,
 		private applicationDetailService: ApplicationDetailService,
 		private joiningDateInputService: JoiningDateFieldService,
+		private profileSchemaService: ProfileSchemaService,
 	) {}
 
 	ngOnInit(): void {
@@ -140,6 +144,13 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			this.loadWaitingMessage();
 			this.ref.detectChanges();
 		}, 1000);
+		this.initPermissions();
+	}
+
+	initPermissions(): void {
+		this.canShareChecklistWithIncharge =
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key);
 	}
 
 	initializeUserData(): void {
@@ -155,8 +166,6 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 
 	processInputDefinition(): void {
 		const { type } = this.item.input_definition || {};
-		this.isReferenceCheckType = this.item.input_definition?.type === REFERENCE_CHECK;
-		this.isCompositeType = this.item.input_definition?.type === COMPOSITE;
 		switch (type) {
 			case VISA_MANAGEMENT:
 				this.isVisaDropdown = true;
@@ -218,10 +227,8 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		this.applicationDetailService
 			.getApplicationOffersHistory(this.application?._id, lastOfferStageId, false, false, 'created_at:desc')
 			.subscribe((offersList: JobOffer[]) => {
-				if (offersList.length) {
-					this.initializeDateInput({ selectedDate: offersList[0].approved_by_jobseeker.joining_date });
-					this.ref.markForCheck();
-				}
+				this.initializeDateInput({ selectedDate: offersList?.[0]?.approved_by_jobseeker?.joining_date });
+				this.ref.markForCheck();
 			});
 	}
 
@@ -245,6 +252,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		this.checklistItemInputDefinition = {
 			...inputDefinition,
 			answer: selectedDate || answer,
+			validations: { ...inputDefinition?.validations, min: generateDateObject(new Date()) },
 			config: {
 				...inputDefinition?.config,
 				...(inputDefinition?.is_joining_date && {
@@ -503,6 +511,9 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	}
 
 	isEnabledChecklistItem(): boolean {
+		if (this.item.request_on_demand && !this.itemValue?.checklist?.on_demand?.shared) {
+			return false;
+		}
 		const isDynamicDocument = this.item?.input_definition?.type === DYNAMIC_DOCUMENT;
 		if (this.item.two_way_upload) {
 			if (this.lastAction) {
@@ -665,26 +676,20 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	}
 
 	isCurrentUserCanConfirm(): boolean {
-		let canConfirm = false;
-		if (this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS)) {
-			canConfirm = true;
-		}
-		if (this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER && !canConfirm) {
-			canConfirm = this.item?.current_approver?.approvers?.includes(IN_CHARGE.CANDIDATE);
-		}
-		if (this.currentUserService.getUserType() === USER_TYPES.AGENCY && !canConfirm) {
-			canConfirm = this.item?.current_approver?.approvers?.includes(IN_CHARGE.AGENCY);
-		}
-		if (this.currentUserService.hasFixedRole(FIXED_ROLES.officer.key) && !canConfirm) {
-			canConfirm = this.isOfficerAndCanApprove;
-		}
-		if (this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) && !canConfirm) {
-			canConfirm = this.item?.current_approver?.approvers?.includes(IN_CHARGE.RECRUITER);
-		}
-		if (this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) && !canConfirm) {
-			canConfirm = this.item?.current_approver?.approvers?.includes(IN_CHARGE.HIRING_MANAGER);
-		}
-		return canConfirm;
+		const userType = this.currentUserService.getUserType();
+
+		const approvers = this.item?.current_approver?.approvers;
+		const { CANDIDATE, AGENCY, RECRUITER } = IN_CHARGE;
+		const { officer, recruiter, hiring_manager } = FIXED_ROLES;
+
+		return (
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS) ||
+			(userType === USER_TYPES.JOB_SEEKER && approvers?.includes(CANDIDATE)) ||
+			(userType === USER_TYPES.AGENCY && approvers?.includes(AGENCY)) ||
+			(this.currentUserService.hasFixedRole(officer.key) && this.isOfficerAndCanApprove) ||
+			(this.currentUserService.hasFixedRole(recruiter.key) && approvers?.includes(RECRUITER)) ||
+			(this.currentUserService.hasFixedRole(hiring_manager.key) && this.isHiringManagerTurn())
+		);
 	}
 
 	canViewDynamicDocument(): boolean {
@@ -776,6 +781,18 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		return incharge?.join(', ') || '';
 	}
 
+	isHiringManagerTurn(): boolean {
+		const currentUser = this.currentUserService.getUserData()?.user;
+		return (
+			this.currentUserService.isHiringManager() &&
+			this.item?.current_approver?.approvers?.includes(IN_CHARGE.HIRING_MANAGER) &&
+			currentUser &&
+			!!this.jobPost?.basic_details?.hiring_managers?.some(({ admins }) =>
+				admins.some(({ _id }) => _id === currentUser._id),
+			)
+		);
+	}
+
 	canApproveReject(): boolean {
 		if (!this.editableMode) {
 			return false;
@@ -788,9 +805,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			this.currentUserService.isCurrentUserOrOnBehalfUserExist({ targetUserId: _id }),
 		);
 
-		const hiringManagerTurns =
-			this.currentUserService.isHiringManager() &&
-			this.item?.current_approver?.approvers?.some(approver => approver === IN_CHARGE.HIRING_MANAGER);
+		const hiringManagerTurns = this.isHiringManagerTurn();
 
 		const userRoles: string[] = this?.currentUserObject?.roles?.map(role => role?.key || role.name) || [];
 		if (this?.currentUserObject?.type === USER_TYPES.AGENCY) {
@@ -1005,13 +1020,15 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 
 	onSaveClicked(): void {
 		this.formGroup?.markAllAsTouched();
+		const { label, type } = this.item.input_definition || {};
+
 		if (
 			!this.item.required_field &&
-			(this.item.input_definition?.type === INPUT_BUILDER_TYPES.TEXT_INPUT ||
-				this.item.input_definition?.type === INPUT_BUILDER_TYPES.FREE_TEXT)
+			(type === INPUT_BUILDER_TYPES.TEXT_INPUT ||
+				type === INPUT_BUILDER_TYPES.FREE_TEXT ||
+				type === INPUT_BUILDER_TYPES.DATE)
 		) {
-			const label = this.item.input_definition.label;
-			if (label && this.formGroup?.value[`${label}`] === '') {
+			if (label && !this.formGroup?.value[`${label}`]) {
 				this.toastService.show(this.translateService.instant('talent_acquisition.please_fill_the_item_first'), {
 					classname: 'bg-danger text-light',
 				});
@@ -1020,17 +1037,14 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		}
 		if (this.formGroup?.valid) {
 			if (this.isVisaDropdown) {
-				this.useVisa(this.formGroup.value[this.item.input_definition?.label || ''], this.application._id);
+				this.useVisa(this.formGroup.value[label || ''], this.application._id);
 			} else if (this.isBayanatiGrade) {
 				this.integrationsService
 					.pushBayanatiGrad({
 						application_id: this.application._id,
 						fahr_grade_id:
 							this.jobTemplateGrads
-								?.find(
-									option =>
-										option._id === this.formGroup?.value[this.item.input_definition?.label || ''],
-								)
+								?.find(({ _id }) => _id === this.formGroup?.value[label || ''])
 								?.fahr_grade_id.toString() || '',
 					})
 					.subscribe(() => {
@@ -1042,8 +1056,19 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		}
 	}
 
+	prepareAdditionalData(): any[] {
+		const formattedResponse: any[] = [];
+		(this.formGroup?.get('additional_data') as FormArray)
+			?.getRawValue()?.[0]
+			.fields.forEach((field: { [key in string]: any }) => {
+				this.profileSchemaService.formatFieldResponse({ formattedResponse, field });
+			});
+		return formattedResponse;
+	}
+
 	saveItem(extraPayload: any = {}): void {
 		this.isLoading = true;
+		const additionalData = this.prepareAdditionalData();
 		const updateChecklistItemPayload = {
 			stage_id: this.currentStage._id,
 			category_id: this.currentCategory._id,
@@ -1058,7 +1083,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			}),
 			...extraPayload,
 			hospital: this.formGroup?.value.hospital,
-			additional_data: this.formGroup?.value?.additional_data || [],
+			additional_data: additionalData || [],
 		};
 		// multiple or single choice and comment exists send comment
 		if (
@@ -1219,5 +1244,47 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		modalReference.componentInstance.isSubmitButtonShown = false;
 		modalReference.componentInstance.header = 'talent_acquisition.reason_v2';
 		modalReference.componentInstance.body = this.getReason();
+	}
+
+	openShareChecklistItemModal(): void {
+		const modalRef = this.modalService.open(ModalComponent);
+		modalRef.componentInstance.header = 'talent_acquisition.share_item_with_in_charge';
+		modalRef.componentInstance.type = MODAL_TYPES.FORM;
+		modalRef.componentInstance.submitLabel = 'talent_acquisition.share';
+		modalRef.componentInstance.confirmationType = 'submit';
+		modalRef.componentInstance.inputs = [
+			{
+				key: 'incharge',
+				label: 'talent_acquisition.select_in_charge_users',
+				options: this.checklistItemService.getShareInchargeOptions({ checklistItem: this.item }),
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+				config: {
+					multiple: true,
+				},
+				validations: {
+					exists: true,
+				},
+			},
+		] as DynamicInput[];
+		modalRef.result
+			.then(({ incharge }: { incharge: string[] }) => {
+				this.checklistItemService
+					.shareChecklistItem({
+						id: this.application._id,
+						incharge,
+						stage_id: this.currentStage._id,
+						category_id: this.currentCategory._id,
+						checklist_id: this.item._id,
+					})
+					.subscribe(() => {
+						this.checklistItemUpdated.emit();
+						this.toastService.showToastMessage({
+							message: this.translateService.instant(
+								'talent_acquisition.checklist_item_shared_successfully',
+							),
+						});
+					});
+			})
+			.catch(() => {});
 	}
 }

@@ -85,6 +85,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 	LANGUAGE = LANGUAGE;
 	websiteSettings?: WebsiteSettings;
 	REFERENCE_CHECK = REFERENCE_CHECK;
+	canShowAcceptCustomValues = false;
 
 	inputTypes: InputBase<string> = new Dropdown({
 		key: 'inputTypes',
@@ -294,6 +295,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			hideTopLabel: true,
 			isSwitch: true,
 			switchSize: 'sm',
+			removeControllerOnDestroy: true,
 		},
 	};
 	minAge: DynamicInput = {
@@ -380,7 +382,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		private modalService: NgbModal,
 		private fb: FormBuilder,
 		private dictionaryLanguagesService: DictionaryLanguagesService,
-		private inputBuilderService: InputBuilderService,
+		public inputBuilderService: InputBuilderService,
 		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 
@@ -388,6 +390,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		this.getWebsiteSettings();
 		this.initializeForm();
 		this.generateDropdownValuesInput();
+		this.checkCanAcceptCustomValues();
 		this.min.validation = { max: this.max.value };
 		this.max.validation = {
 			min: this.min.value,
@@ -395,6 +398,13 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		if (this.showTranslatedLabels) {
 			this.getDictionaryDefaultLanguage();
 		}
+	}
+
+	checkCanAcceptCustomValues(): void {
+		this.canShowAcceptCustomValues = this.inputBuilderService.canAddCustomValues({
+			inputKey: this.inputData?.key,
+			form: this.formGroup,
+		});
 	}
 
 	getWebsiteSettings() {
@@ -542,8 +552,8 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			this.inputLength.value = !!this.inputData.validations?.min || !!this.inputData.validations?.max;
 			this.min.value = this.inputData.validations?.min || TEXT_INPUT_DEFAULT_MIN_MAX.min;
 			this.max.value = this.inputData.validations?.max || TEXT_INPUT_DEFAULT_MIN_MAX.max;
-			this.minDate.value = !!this.inputData.validations?.min;
-			this.maxDate.value = !!this.inputData.validations?.max;
+			this.minDate.value = !!this.inputData.validations?.min_date;
+			this.maxDate.value = !!this.inputData.validations?.max_date;
 			this.inputTypes.value = this.inputData.type || this.availableInputTypes[0];
 			this.inputPlaceHolder.value = this.inputData.placeholder;
 			if (!this.showTranslatedLabels) {
@@ -556,7 +566,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			this.multiple.value = this.inputData.multiple;
 			this.isSensitiveDataCheckbox.value = this.inputData.is_sensitive_data;
 			this.selectedDropDownValue = this.inputData.dropdown_values_key;
-			this.canAcceptCustomValues.value = this.inputData?.config?.can_accept_custom_values;
+			this.canAcceptCustomValues.value = this.inputData?.config?.addTag;
 			this.minAge.answer = [this.inputData.validations?.minAge?.toString() || ''];
 			this.isBirthDate.value = this.inputData?.config?.is_birth_date;
 			this.isVisibleToInternalDatabaseView.value = this.inputData?.visible_to_internal_data_hub_view;
@@ -870,6 +880,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 
 	dropDownValueChanged($event: any): void {
 		this.selectedDropDownValue = $event.id;
+		this.checkCanAcceptCustomValues();
 	}
 
 	initShowFilterAsInput(inputData?: DynamicInput | undefined): void {
