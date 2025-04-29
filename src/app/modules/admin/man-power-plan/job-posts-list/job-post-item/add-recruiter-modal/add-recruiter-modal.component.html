@@ -21,16 +21,8 @@
 						<span class="text-color">{{ orgStructure.orgStructure.name }}</span>
 						<div class="d-flex align-items-baseline gap-1 mt-2">
 							<div class="font-weight-bold text-heading">{{ 'man_power_plan.jobs' | translate }}:</div>
-							<div class="d-flex align-items-center flex-wrap">
-								<p
-									class="d-flex text-color m-0"
-									*ngFor="let jobPost of orgStructure.jobs; let last = last"
-								>
-									<span>
-										{{ jobPost?.translations?.[currentUserLanguage]?.title || jobPost.basic_details.title }}
-									</span>
-									<span class="mr-1" *ngIf="!last">{{ 'others.comma_v4' | translate }}</span>
-								</p>
+							<div class="d-flex align-items-center flex-wrap text-color">
+								<hyr-text [text]="getJobPostTitles({ jobs: orgStructure.jobs })"></hyr-text>
 							</div>
 						</div>
 
