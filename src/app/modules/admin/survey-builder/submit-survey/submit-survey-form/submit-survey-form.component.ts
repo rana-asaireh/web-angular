@@ -18,6 +18,7 @@ import { ADMIN_ROLES } from '@shared/constants/roles';
 import { INPUT_ACTION, SURVEY_QUESTION_TYPES } from '@shared/constants/general';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { SurveyLayoutPreviewModalComponent } from '../../survey-builder-layout-list/survey-layout-editor/survey-layout-preview/survey-layout-preview-modal/survey-layout-preview-modal.component';
+import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 
 @Component({
 	selector: 'hyr-submit-survey-form',
@@ -49,6 +50,7 @@ export class SubmitSurveyFormComponent implements OnInit, OnChanges {
 		private translate: TranslateService,
 		private currentUserService: CurrentUserService,
 		private surveyLayoutService: SurveyLayoutService,
+		private getFieldTranslation: getFieldTranslationPipe,
 	) {
 		this.criteriaNamesList = [];
 	}
@@ -66,9 +68,7 @@ export class SubmitSurveyFormComponent implements OnInit, OnChanges {
 				return {
 					_id: this.removeSpaces(criteriaForm.name),
 					name: criteriaForm.name,
-					display_name: criteriaForm.translations
-						? criteriaForm.translations[this.translate.currentLang.toUpperCase()]?.name
-						: criteriaForm.name,
+					display_name: this.getFieldTranslation.transform(criteriaForm),
 				};
 			});
 		}
@@ -308,7 +308,7 @@ export class SubmitSurveyFormComponent implements OnInit, OnChanges {
 		);
 		removeSectionModalReference.result
 			.then(() => {
-				this.removeCategory(this.criteriaFormsList?.categories[index]?.name);
+				this.removeCategory(index);
 				this.toastService.show(this.translate.instant('settings.form_builder.section_deleted_successfully'), {
 					classname: 'bg-success text-light',
 				});
