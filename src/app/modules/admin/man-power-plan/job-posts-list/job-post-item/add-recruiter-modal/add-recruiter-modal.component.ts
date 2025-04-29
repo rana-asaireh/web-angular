@@ -78,24 +78,7 @@ export class AddRecruiterModalComponent implements OnInit {
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 	}
 
-	checkIfJobsExcluded(): void {
-		const excludedIds: string[] = [];
-		this.selectedJobs.forEach(jobId => {
-			const jobIdWithoutEx = jobId.replace('EX-', '');
-			excludedIds.push(jobIdWithoutEx);
-		});
-		this.jobPostList.forEach(job => {
-			if (excludedIds.includes(job._id)) {
-				this.jobPostList.splice(this.jobPostList.indexOf(job), 1);
-			}
-		});
-		if (!this.jobPostList.length) {
-			this.jobsListExists = false;
-		}
-		this.setupOrgStructuresRecruiters();
-	}
-
-	populateJobPostTitles(jobs: JobPost[]): string {
+	getJobPostTitles({ jobs }: { jobs: JobPost[] }): string {
 		return jobs
 			.map(job => {
 				return job?.translations?.[this.currentUserLanguage]?.title || job.basic_details.title;
