@@ -159,15 +159,6 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				answer: [],
 			},
 			{
-				config: {
-					hideTopLabel: true,
-				},
-				key: 'graduation_end_date',
-				label: 'graduation_end_date',
-				type: INPUT_BUILDER_TYPES.DATE,
-				answer: [],
-			},
-			{
 				config: { min: 0, max: 50000, hideTopLabel: true },
 				key: 'last_month_salary',
 				label: 'currently_monthly_salary',
@@ -609,6 +600,27 @@ export const jobsStagesSchema: FiltersSchema[] = [
 					dependsOnWebsiteSettingKeys: ['internal_database'],
 					fieldVisibilityDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 				},
+			},
+		] as DynamicInput[],
+	},
+	{
+		key: 'graduation_end_date',
+		label: 'Graduation End Date',
+		isDateRangeSchema: true,
+		filter_inputs: [
+			{
+				config: { hideTopLabel: true },
+				key: 'graduation_date_from',
+				label: 'graduation_date_from',
+				type: INPUT_BUILDER_TYPES.DATE,
+				answer: [],
+			},
+			{
+				config: { hideTopLabel: true },
+				key: 'graduation_date_to',
+				label: 'graduation_date_to',
+				type: INPUT_BUILDER_TYPES.DATE,
+				answer: [],
 			},
 		] as DynamicInput[],
 	},

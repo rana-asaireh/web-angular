@@ -620,12 +620,24 @@ export const candidateSearchSchema: FiltersSchema[] = [
 					fieldVisibilityDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 				},
 			},
+		] as DynamicInput[],
+	},
+	{
+		key: 'graduation_end_date',
+		label: 'Graduation End Date',
+		isDateRangeSchema: true,
+		filter_inputs: [
 			{
-				config: {
-					hideTopLabel: true,
-				},
-				key: 'graduation_end_date',
-				label: 'graduation_end_date',
+				config: { hideTopLabel: true },
+				key: 'graduation_date_from',
+				label: 'graduation_date_from',
+				type: INPUT_BUILDER_TYPES.DATE,
+				answer: [],
+			},
+			{
+				config: { hideTopLabel: true },
+				key: 'graduation_date_to',
+				label: 'graduation_date_to',
 				type: INPUT_BUILDER_TYPES.DATE,
 				answer: [],
 			},
