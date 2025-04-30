@@ -772,9 +772,6 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 							multiple: true,
 							closeOnSelect: false,
 						},
-						validations: {
-							exists: true,
-						},
 					};
 					const modalReference = this.modalService.open(ModalComponent);
 					modalReference.componentInstance.type = MODAL_TYPES.FORM;
