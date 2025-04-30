@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { AbstractControl, FormArray, FormControl, FormGroup, Validators } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { apiPaths } from '@shared/api-paths';
@@ -11,7 +11,14 @@ import { InputBuilderService } from '@shared/components/input-builder/input-buil
 import { List } from '@shared/models/dropdown-values.model';
 import { DynamicDocumentsList } from '@shared/models/dynamic-document.model';
 import { DynamicInput, Option, SelectedDate } from '@shared/models/dynamic-input.model';
-import { CheckListItem, CustomEmail, IJoiningDatesChanged, InchargeLevels } from '@shared/models/stages.model';
+import {
+	CheckListItem,
+	CustomEmail,
+	IApproversLevels,
+	IInChargeLevels,
+	IJoiningDatesChanged,
+	InchargeLevels,
+} from '@shared/models/stages.model';
 import { User, UsersList } from '@shared/models/user.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { Observable } from 'rxjs';
@@ -55,6 +62,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 	@Input() itemObject: CheckListItem | null = null;
 	@Input() editMode = false;
 	@Input() salaryScaleLevels: SalaryScaleLevel[] = [];
+	@Output() formSubmitted = new EventEmitter();
 	form: FormGroup | null = null;
 	isCompositeFieldLogicEnabled = false;
 	modalSchema: ModalWrapper = { isHeaderWithBorder: true, withPadding: false };
@@ -471,6 +479,8 @@ export class StageChecklistItemFormComponent implements OnInit {
 
 	inChargeRequiredError = false;
 	canApproveError = false;
+	inChargeUploadError = false;
+	inChargeLevelsError = false;
 	selectedProjectLocations: any[] = [];
 	selectedCandidateNationalities: any[] = [];
 	selectedCountryOfResidence: any[] = [];
@@ -1024,6 +1034,12 @@ export class StageChecklistItemFormComponent implements OnInit {
 		}
 		this.updateMultiInchargeVisibility();
 		this.validateForm();
+		this.resetInChargeError();
+	}
+
+	resetInChargeError(): void {
+		this.inChargeUploadError = false;
+		this.inChargeLevelsError = false;
 	}
 
 	resetCheckboxes(): void {
@@ -1035,6 +1051,49 @@ export class StageChecklistItemFormComponent implements OnInit {
 			formGroup?.get(this.recruiterCanConfirm.key)?.setValue(false);
 			formGroup?.get(this.hiringManagerCanConfirm.key)?.setValue(false);
 		});
+		this.resetInChargeError();
+	}
+
+	isApproversLevelsSelected(): boolean {
+		const approversLevels = this.form?.value?.levels;
+		if (!approversLevels) {
+			return false;
+		}
+
+		return approversLevels.every(
+			(level: IApproversLevels) =>
+				level.recruiterCanConfirm ||
+				level.hiringManagerCanConfirm ||
+				level.agencyCanConfirm ||
+				level.candidateCanConfirm ||
+				level.officerCanConfirm,
+		);
+	}
+	isInchargeLevelsSelected(): boolean {
+		const inChargeLevels = this.form?.getRawValue()?.inchargeLevels;
+		if (!inChargeLevels) {
+			return false;
+		}
+
+		return inChargeLevels.every(
+			(level: IInChargeLevels) =>
+				level.uploadFromRecruiter ||
+				level.uploadFromHiringManager ||
+				level.uploadFromAgency ||
+				level.uploadFromCandidate ||
+				level.uploadFromOfficer,
+		);
+	}
+	validateFormErrors(): boolean {
+		const hasUploadFile =
+			this.form?.getRawValue()[this.documentUpload.key] && this.form?.getRawValue()[this.twoWayUpload.key];
+		this.inChargeLevelsError = !hasUploadFile && !this.isInchargeLevelsSelected();
+		this.inChargeUploadError = !this.isInChargeValid();
+		const hasInChargeError = this.inChargeUploadError || this.inChargeLevelsError;
+		this.canApproveError =
+			(this.isCanApproveRequired() || this.form?.value.is_multi_levels_approvers) &&
+			!this.isApproversLevelsSelected();
+		return !hasInChargeError && !this.canApproveError;
 	}
 
 	resetInchargeLevels(): void {
@@ -1432,7 +1491,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 		return inputsLabelWithoutDuplication.size === this.inputLevels.controls.length;
 	}
 
-	closePopup(): void {
+	submitStageChecklistItemPopup(): void {
 		this.form?.markAllAsTouched();
 		this.inChargeRequiredError = !this.isInChargeValid();
 		const isApprover = this.getCanConfirm(this.form?.getRawValue());
@@ -1457,7 +1516,8 @@ export class StageChecklistItemFormComponent implements OnInit {
 		) {
 			this.form?.removeControl(this.level1Incharge.key);
 		}
-		if (this.form?.valid && !this.inChargeRequiredError && !this.canApproveError) {
+		const validateFormErrors = this.validateFormErrors();
+		if (this.form?.valid && validateFormErrors) {
 			const formValue = this.form.getRawValue();
 			const isDocument = !!formValue.document;
 			const incharge = this.getInchargeLevels();
@@ -1479,7 +1539,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 				salaryScaleUnitsformGroupValue: formValue.salary_scale_units,
 				salaryScaleLevels: this.salaryScaleLevels,
 			});
-			this.modal.close({
+			const formGroupStageChecklistItem = {
 				_id: this.itemObject?._id,
 				name: formValue.name,
 				document: isDocument,
@@ -1489,7 +1549,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 				available_for_job_seeker: !!formValue.available_for_job_seeker,
 				required_field: !!formValue.required_field,
 				incharge:
-					(formValue.document && formValue.two_way_upload) || this.selectedInputType === REFERENCE_CHECK
+					formValue.document && formValue.two_way_upload
 						? [...formValue.level1_incharge, ...formValue.level2_incharge]
 						: undefined,
 				can_confirm: isApprover,
@@ -1513,13 +1573,15 @@ export class StageChecklistItemFormComponent implements OnInit {
 				is_sensitive_data: !!formValue.is_sensitive_data,
 				[this.dynamicDocEmailsInput.key]: formValue[this.dynamicDocEmailsInput.key] || [],
 				order: this.itemObject?.order,
+				...(this.hasApprovers && this.stagesBuilderService.splitStakeholdersEmailsAndRoles(formValue)),
 				request_on_demand: !!formValue.request_on_demand,
 				...(this.hasApprovers && this.stagesBuilderService.splitStakeholdersEmailsAndRoles(formValue)),
 				additional_inputs:
 					!formValue?.document && this.selectedInputType === COMPOSITE
 						? this.getAdditionalInputDefinitions()
 						: [],
-			});
+			};
+			this.formSubmitted.emit({ checkListItem: formGroupStageChecklistItem });
 		}
 	}
 

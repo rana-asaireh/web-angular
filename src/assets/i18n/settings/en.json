@@ -1571,6 +1571,8 @@
         "category_deleted_successfully": "Category deleted successfully",
         "category_item_deleted_successfully": "Category item deleted successfully",
         "in_charge_required": "In charge required",
+        "all_approvers_must_be_selected": "All approvers must be selected",
+        "all_in_charges_must_be_selected": "All in-charges must be selected",
         "can_confirmed_required_v1": "Can approve required",
         "update": "Update",
         "is_two_way_upload": "Is two way upload",
