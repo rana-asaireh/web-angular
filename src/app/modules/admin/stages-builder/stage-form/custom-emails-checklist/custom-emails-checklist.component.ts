@@ -88,6 +88,7 @@ export class CustomEmailsChecklistComponent implements OnChanges {
 		label: 'settings.stages_builder.move_next_stage_candidate_custom_email',
 		options: [],
 		config: {},
+		validations: { exists: true },
 	};
 	inchargeCandidateLevel2CandidateCustomEmail: DynamicInput = {
 		key: 'incharge_level2_candidate_custom_email',
