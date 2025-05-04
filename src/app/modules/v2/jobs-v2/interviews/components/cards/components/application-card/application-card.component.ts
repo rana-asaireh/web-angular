@@ -64,6 +64,12 @@ export class ApplicationCardComponent implements OnInit {
 	}
 
 	openOnboardingModal({ applicantData, currentStage }: { applicantData: Applicant; currentStage: Stage }): void {
-		this.checklistActionService.openChecklistActionModal({ currentStage, applicantData });
+		this.checklistActionService.openChecklistActionModal({
+			currentStage,
+			applicantData,
+			onActionPerformed: () => {
+				this.actionPerformed.emit();
+			},
+		});
 	}
 }
