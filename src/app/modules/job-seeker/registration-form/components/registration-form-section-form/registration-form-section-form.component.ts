@@ -628,19 +628,15 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 		compositeInput: DynamicInput;
 		index: number;
 	}): void {
-		compositeInput?.children?.forEach((compositeField: DynamicInput) => {
-			if (compositeField.dependency?.length) {
+		compositeInput?.children?.forEach(({ dependency, type, value, options }: DynamicInput) => {
+			if (dependency?.length) {
 				this.fieldUpdated({
-					dependency: compositeField.dependency,
+					dependency,
 					checkboxTargetValue:
-						compositeField.type === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES
-							? compositeField.value.length
-								? compositeField.value[0]
-								: null
-							: undefined,
-					inputType: compositeField.type,
-					value: '', // value of current input,
-					options: compositeField.options,
+						type === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES ? (value.length ? value[0] : null) : undefined,
+					inputType: type,
+					value: '',
+					options,
 					mainCompositeFieldIndex: index,
 				});
 			}
