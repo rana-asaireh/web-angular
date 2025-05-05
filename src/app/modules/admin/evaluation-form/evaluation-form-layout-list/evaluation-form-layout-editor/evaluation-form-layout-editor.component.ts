@@ -33,6 +33,10 @@ export class EvaluationFormLayoutEditorComponent implements OnInit {
 		'${position_id}',
 		'${position_title}',
 		'${level}',
+		'${Job_Title}',
+		'${Department}',
+		'${Sector}',
+		'${Job_Grade}',
 	];
 	editorContent = '';
 	layoutName: InputBase<string> = new TextBox({
