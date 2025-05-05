@@ -1,5 +1,11 @@
 {
     "technical_settings": {
+        "both_posting_page": "الأحكام العامة (داخلي وخارجي)",
+        "external_posting_page": "الأحكام العامة (خارجي)",
+        "internal_posting_page": "الأحكام العامة (داخلي)",
+        "both_posting_page_update": "تحديث الأحكام العامة (داخلي وخارجي)",
+        "external_posting_page_update": "تحديث الأحكام العامة (خارجي)",
+        "internal_posting_page_update": "تحديث الأحكام العامة (داخلي)",
         "enable_internal_data_hub" :"تفعيل مركز البيانات الداخلي",
         "hiring_program_enabled":"تفعيل برامج التوظيف",
         "enable_salary_scale_on_shortlist_candidate" : "اختيار المرشحين بناءً على نطاق الراتب",
