@@ -45,6 +45,7 @@ import { DYNAMIC_DOCUMENT, TIME_PICKER_KEYS, VISA_MANAGEMENT } from '@shared/con
 import {
 	INTERVIEW_CHANNEL,
 	INTERVIEW_TIME_TYPE,
+	RESCHEDULE_INTERVIEW_STATUS,
 	STAGE_ACTIONS,
 	STAGE_ORDER,
 	SUBMISSION_STATUS,
@@ -67,6 +68,8 @@ import { Router } from '@angular/router';
 import { DynamicInput, SelectedDates } from '@shared/models/dynamic-input.model';
 import { ExtraFieldsService } from '@v2/extra-fields-v2/services/extra-fields.service';
 import { EXTRA_FIELD_GROUP } from '@shared/constants/extra-fields';
+import { ModalComponent } from '@shared/components/modal/modal.component';
+
 @Component({
 	selector: 'hyr-application-hiring-process',
 	templateUrl: './application-hiring-process.component.html',
@@ -1037,6 +1040,46 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 			applicationData: this.application,
 			jobDetails: this.jobPost,
 		});
+	}
+
+	openCancelModal(): void {
+		const modalReference = this.modalService.open(ModalComponent, { centered: true });
+		modalReference.componentInstance.showCancelButton = true;
+		modalReference.componentInstance.body = this.translateService.instant(
+			'talent_acquisition.are_yous_ure_you_want_to_cancel_this_interview',
+		);
+		modalReference.componentInstance.header = this.translateService.instant('talent_acquisition.cancel');
+		modalReference.componentInstance.confirmationType = 'submit';
+		modalReference.result.then(
+			() => {
+				if (!this.activeInterview?._id) {
+					return;
+				}
+				if (this.activeInterview.status === RESCHEDULE_INTERVIEW_STATUS.CANCELLED) {
+					this.toastService.show(
+						this.translateService.instant('talent_acquisition.interview_already_cancelled'),
+						{ classname: 'bg-danger text-white' },
+					);
+					return;
+				}
+				this.isLoading = true;
+				this.talentAcquisitionService.cancelInterview(this.activeInterview._id).subscribe({
+					next: updatedInterview => {
+						this.activeInterview = updatedInterview;
+						this.toastService.show(
+							this.translateService.instant('talent_acquisition.interview_cancelled_successfully'),
+							{ classname: 'bg-success text-white' },
+						);
+					},
+					complete: () => {
+						this.isLoading = false;
+					},
+				});
+			},
+			() => {
+				this.isLoading = false;
+			},
+		);
 	}
 
 	openMoveToUnsuccessfulModal(): void {

@@ -212,6 +212,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 	activeInterviewResponse!: Response | undefined;
 	print = print;
 	isPrintInterviewDetailsEnabled = false;
+	cancelledStatus = RESCHEDULE_INTERVIEW_STATUS.CANCELLED;
 
 	constructor(
 		public activeModal: NgbActiveModal,

@@ -149,6 +149,20 @@ export class TalentAcquisitionService {
 	}
 
 	/**
+	 * cancel interview
+	 * @return Observable
+	 */
+	cancelInterview(applicationId: string): Observable<InterviewGETModel> {
+		return this.http
+			.put(`${apiPaths.admin.talentAcquisition.cancelInterview.replace('{id}', applicationId)}`, {})
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
+	}
+
+	/**
 	 * update tags
 	 * @return Observable
 	 */
