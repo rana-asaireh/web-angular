@@ -22,7 +22,7 @@ import {
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { isNotNullable } from '@shared/utilities/object';
 import { Observable } from 'rxjs';
-import { map } from 'rxjs/operators';
+import { map, take } from 'rxjs/operators';
 
 @Injectable({
 	providedIn: 'root',
@@ -310,6 +310,81 @@ export class StagesBuilderService {
 		return options.filter((option, position, arr) => {
 			return arr.map(theOption => theOption?._id).indexOf(option?._id) === position;
 		});
+	}
+
+	fetchStageTemplateById({
+		stageTemplate,
+		stagesTemplate,
+		numberOfApplications,
+		isCopy,
+		updateStageTemplate,
+		loadStages,
+		handleDeletedStageTemplate,
+	}: {
+		stageTemplate?: string;
+		stagesTemplate?: DynamicInput;
+		numberOfApplications: number;
+		isCopy: boolean;
+		updateStageTemplate: (args: { stageTemplateDoc: StageTemplate }) => void;
+		loadStages: (stageTemplate: string) => void;
+		handleDeletedStageTemplate: () => void;
+	}): void {
+		if (!stageTemplate) {
+			return;
+		}
+
+		this.getTemplateById(stageTemplate)
+			.pipe(take(1))
+			.subscribe((stageTemplateDoc: StageTemplate) => {
+				if (!stagesTemplate) {
+					return;
+				}
+				const isStageTemplateDocDeleted = stageTemplateDoc.deleted;
+				const shouldHandleDeletedTemplate = !numberOfApplications || isCopy;
+
+				if (isStageTemplateDocDeleted && shouldHandleDeletedTemplate) {
+					handleDeletedStageTemplate();
+				} else {
+					updateStageTemplate({ stageTemplateDoc });
+					loadStages(stageTemplate);
+				}
+			});
+	}
+
+	generateStageTemplateOptions({
+		id = '',
+		name,
+		existingOptions = [],
+	}: {
+		id?: string;
+		name: string;
+		existingOptions?: Option[];
+	}): Option[] {
+		return [{ _id: id, option: name }, ...existingOptions];
+	}
+
+	updateStageTemplate({
+		stageTemplateDoc,
+		stagesTemplate,
+	}: {
+		stageTemplateDoc: StageTemplate;
+		stagesTemplate?: DynamicInput;
+	}): DynamicInput | undefined {
+		if (!stagesTemplate) {
+			return;
+		}
+
+		const currentSelectedTemplate = stagesTemplate.options?.some(({ _id }) => _id === stageTemplateDoc._id);
+		if (!currentSelectedTemplate) {
+			const { _id: id, name } = stageTemplateDoc;
+
+			return {
+				...stagesTemplate,
+				options: this.generateStageTemplateOptions({ id, name, existingOptions: stagesTemplate.options }),
+			} as DynamicInput;
+		}
+
+		return stagesTemplate;
 	}
 
 	prepareWeightedFormFields({
