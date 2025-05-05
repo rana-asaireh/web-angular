@@ -40,6 +40,15 @@ export class UserModalComponent implements OnInit {
 	hiringManagerId?: string;
 	public form: FormGroup = new FormGroup({});
 	formData = { roles: [], phone_number: '' };
+	isInternalDataHubEnabled = false;
+	isInternalCandidate = false;
+	convertToAdminInput: DynamicInput = {
+		key: 'convert_internal_candidate',
+		label: 'settings.admin.users.convert_to_admin',
+		value: false,
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: { hideTopLabel: true, removeControllerOnDestroy: true },
+	};
 	firstName: InputBase<string> = new TextBox({
 		key: 'first_name',
 		type: 'text',
@@ -282,6 +291,7 @@ export class UserModalComponent implements OnInit {
 	generateFormData(): void {
 		const userFormValue = this.form.value;
 		const is_delegated = !!userFormValue.is_delegated;
+		const convertToAdminInputKey = this.convertToAdminInput.key;
 		this.formData = {
 			...userFormValue,
 			is_delegated,
@@ -292,6 +302,7 @@ export class UserModalComponent implements OnInit {
 			}),
 			[this.canReceiveApplicant.key]: this.form.getRawValue()[this.canReceiveApplicant.key],
 			[this.canRequestJob.key]: this.form.getRawValue()[this.canRequestJob.key],
+			[convertToAdminInputKey]: !!userFormValue?.[convertToAdminInputKey],
 		};
 	}
 
@@ -403,5 +414,11 @@ export class UserModalComponent implements OnInit {
 		} else {
 			this.form.get(this.canRequestJob.key)?.disable();
 		}
+	}
+
+	checkifInternalCandidate({ email }: { email: string }): void {
+		this.userService.checkIfinternalCandidate({ email }).subscribe(({ is_internal_candidate }) => {
+			this.isInternalCandidate = is_internal_candidate;
+		});
 	}
 }

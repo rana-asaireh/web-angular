@@ -277,7 +277,7 @@ export class SubmitSurveyFormComponent implements OnInit, OnChanges {
 		if (this.isMarkingCriteriaInvalid(this.formGroup.value.survey_marking_criteria)) {
 			return;
 		}
-		const categories = this.generateSurveyPayload().categories;
+		const surveyData = this.generateSurveyPayload();
 		const modal = this.modalService.open(SurveyLayoutPreviewModalComponent, {
 			centered: true,
 			scrollable: true,
@@ -285,7 +285,7 @@ export class SubmitSurveyFormComponent implements OnInit, OnChanges {
 			windowClass: 'modal-dialog-scrollable',
 		});
 		modal.componentInstance.form = this.formGroup;
-		modal.componentInstance.categories = categories;
+		modal.componentInstance.categories = surveyData;
 		modal.componentInstance.content = this.surveyLayoutContent;
 		modal.componentInstance.markingCriteria = this.formGroup.value.survey_marking_criteria;
 		modal.componentInstance.recommendationOptions = this.formGroup.value.recommendation_options;

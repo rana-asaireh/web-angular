@@ -10,7 +10,7 @@ import {
 	INPUT_DEPENDENCY_ACTIONS,
 } from '@shared/constants/inputs';
 import { RegistrationFormExtendedFields, Schema } from '@shared/models/registration-form.model';
-import { generateDateObject } from '@shared/utilities/dates';
+import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { ALPHA_NUM_DASH_REGEX, ALPHA_NUM_REGEX, NAME_REGEX } from '@shared/constants/regex';
@@ -19,6 +19,7 @@ import { Profile } from '@shared/models/profile.model';
 import { USER_TYPES } from '@shared/constants/users';
 import { NOW } from '@shared/constants/general';
 import { PipeUtilsSchema, ProfileSchemaBuilderCustomViewFields } from '@shared/models/profile-schema-builder.model';
+import { isNotNullable } from '@shared/utilities/object';
 @Injectable({
 	providedIn: 'root',
 })
@@ -63,7 +64,6 @@ export class ProfileSchemaService {
 		},
 	): Schema[] {
 		const workExperienceEndDateInputGeneratedId = 'end_date';
-		const educationInformationEndDateInputGeneratedId = 'education_end_date';
 		const { default_currency_obj, enable_automatic_years_of_experience_calculation } =
 			this.websiteSettingsService.getWebsiteSettings() || {};
 		const { expected_monthly_salary_to_sys_currency, preferred_currency } = profileData || {};
@@ -343,7 +343,7 @@ export class ProfileSchemaService {
 						},
 						schemaConfig: {
 							dependsOnWebsiteSettingKeys: ['show_residency_id'],
-							fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
+							fieldVisibilityDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 						},
 						type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 						formatterKey: 'text',
@@ -396,7 +396,7 @@ export class ProfileSchemaService {
 						formatterKey: 'text',
 						schemaConfig: {
 							dependsOnWebsiteSettingKeys: ['internal_database'],
-							fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
+							fieldVisibilityDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 						},
 					},
 					{
@@ -410,7 +410,7 @@ export class ProfileSchemaService {
 						validations: { pattern: NAME_REGEX, min: 2, max: 50 },
 						schemaConfig: {
 							dependsOnWebsiteSettingKeys: ['internal_database'],
-							fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
+							fieldVisibilityDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 						},
 					},
 					{
@@ -426,7 +426,7 @@ export class ProfileSchemaService {
 						formatterKey: 'text',
 						schemaConfig: {
 							dependsOnWebsiteSettingKeys: ['internal_database'],
-							fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
+							fieldVisibilityDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 						},
 					},
 					{
@@ -436,7 +436,7 @@ export class ProfileSchemaService {
 						formatterKey: 'text',
 						schemaConfig: {
 							dependsOnWebsiteSettingKeys: ['internal_database'],
-							fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
+							fieldVisibilityDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 						},
 					},
 					{
@@ -446,7 +446,7 @@ export class ProfileSchemaService {
 						formatterKey: 'text',
 						schemaConfig: {
 							dependsOnWebsiteSettingKeys: ['internal_database', 'show_national_security_id'],
-							fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
+							fieldVisibilityDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 						},
 					},
 					{
@@ -459,7 +459,7 @@ export class ProfileSchemaService {
 						},
 						schemaConfig: {
 							dependsOnWebsiteSettingKeys: ['internal_database'],
-							fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
+							fieldVisibilityDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 						},
 					},
 					{
@@ -686,7 +686,7 @@ export class ProfileSchemaService {
 								dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.INTERNAL_DATABASE,
 								schemaConfig: {
 									dependsOnWebsiteSettingKeys: ['internal_database'],
-									fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
+									fieldVisibilityDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 								},
 							},
 							{
@@ -703,7 +703,7 @@ export class ProfileSchemaService {
 								dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.INTERNAL_DATABASE,
 								schemaConfig: {
 									dependsOnWebsiteSettingKeys: ['internal_database'],
-									fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
+									fieldVisibilityDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 								},
 							},
 							{
@@ -720,7 +720,7 @@ export class ProfileSchemaService {
 								dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.INTERNAL_DATABASE,
 								schemaConfig: {
 									dependsOnWebsiteSettingKeys: ['internal_database'],
-									fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
+									fieldVisibilityDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 								},
 							},
 							{
@@ -733,7 +733,7 @@ export class ProfileSchemaService {
 								formatterKey: 'text',
 								schemaConfig: {
 									dependsOnWebsiteSettingKeys: ['internal_database'],
-									fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
+									fieldVisibilityDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 									fullWidth: true,
 								},
 							},
@@ -789,142 +789,7 @@ export class ProfileSchemaService {
 				fields: summaryFields,
 			},
 			{
-				title: 'job_seeker.education',
-				section: 'education_information',
-				editModalButtonType: 'section',
-				fields: [
-					{
-						key: 'education_information',
-						label: 'education',
-						type: 'composite',
-						multiple: true,
-						children: [
-							{
-								key: 'country',
-								label: 'job_seeker.country',
-								type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
-								dropdown_values_key: DROPDOWN_VALUES.COUNTRIES,
-								dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
-								validations: {
-									exists: true,
-								},
-							},
-							{
-								key: 'city',
-								label: 'job_seeker.city',
-								type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
-								dropdown_values_key: DROPDOWN_VALUES.CITIES,
-								dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
-								validations: {
-									exists: true,
-								},
-							},
-							{
-								key: 'university_or_school',
-								label: 'job_seeker.university_or_school',
-								type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
-								dropdown_values_key: DROPDOWN_VALUES.UNIVERSITIES,
-								dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
-								validations: {
-									exists: true,
-								},
-							},
-							{
-								key: 'field_of_study',
-								label: 'job_seeker.field_of_study',
-								type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
-								dropdown_values_key: DROPDOWN_VALUES.STUDY_MAJORS,
-								dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
-								validations: {
-									exists: true,
-								},
-							},
-							{
-								key: 'educational_qualification',
-								label: 'job_seeker.educational_qualification',
-								type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
-								dropdown_values_key: DROPDOWN_VALUES.EDUCATION_LEVELS,
-								dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
-								validations: {
-									exists: true,
-								},
-							},
-							{
-								key: 'grading_system',
-								label: 'job_seeker.grading_system',
-								type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-								options: GRADES.map(grade => {
-									return {
-										_id: `${grade}`,
-										option: `${grade}`,
-									};
-								}),
-								validations: {
-									exists: true,
-								},
-							},
-							{
-								key: 'grade',
-								label: 'job_seeker.grade',
-								type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-								validations: {
-									isFloat: true,
-									exists: true,
-								},
-							},
-							{
-								key: 'start_date',
-								label: 'job_seeker.start_date_education',
-								type: INPUT_BUILDER_TYPES.DATE,
-								validations: {
-									exists: true,
-									max_date: 'now',
-								},
-								config: {
-									is_birth_date: true,
-								},
-							},
-							{
-								_id: educationInformationEndDateInputGeneratedId,
-								key: 'end_date',
-								label: 'job_seeker.end_date_education',
-								type: INPUT_BUILDER_TYPES.DATE,
-								validations: {
-									exists: true,
-									max_date: 'now',
-								},
-								config: {
-									is_birth_date: true,
-								},
-							},
-							{
-								key: 'currently_studying',
-								label: 'job_seeker.currently_studying',
-								type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
-								validations: {
-									exists: true,
-									isFloat: false,
-									isEmail: false,
-									isBoolean: true,
-								},
-								options: [
-									{ _id: 'true', option: 'true', label: 'fields_list.true' },
-									{ _id: 'false', option: 'false', label: 'fields_list.false' },
-								],
-								dependency: [
-									{
-										condition: INPUT_DEPENDENCY_CONDITIONS.VALUE_EQUAL,
-										affected_field: educationInformationEndDateInputGeneratedId,
-										affected_field_value: null,
-										affecting_field_value: ['true'],
-										other_field_to_be_equaled: null,
-										action: INPUT_DEPENDENCY_ACTIONS.HIDE,
-									},
-								],
-							},
-						],
-					},
-				],
+				...this.getEducationInformationSchema(),
 				customView: {
 					mainTitle: {
 						title: 'university_or_school',
@@ -965,7 +830,6 @@ export class ProfileSchemaService {
 						}),
 					],
 				},
-				apiCallKey: 'education',
 			},
 			{
 				title: 'job_seeker.certificates',
@@ -1079,5 +943,166 @@ export class ProfileSchemaService {
 				modalTitle: 'job_seeker.create_tags',
 			},
 		];
+	}
+
+	getEducationInformationSchema(): Schema {
+		const educationInformationEndDateInputGeneratedId = 'education_end_date';
+		return {
+			title: 'job_seeker.education',
+			section: 'education_information',
+			editModalButtonType: 'section',
+			fields: [
+				{
+					key: 'education_information',
+					label: 'education',
+					type: 'composite',
+					multiple: true,
+					children: [
+						{
+							key: 'country',
+							label: 'job_seeker.country',
+							type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+							dropdown_values_key: DROPDOWN_VALUES.COUNTRIES,
+							dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+							validations: {
+								exists: true,
+							},
+						},
+						{
+							key: 'city',
+							label: 'job_seeker.city',
+							type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+							dropdown_values_key: DROPDOWN_VALUES.CITIES,
+							dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+							validations: {
+								exists: true,
+							},
+						},
+						{
+							key: 'university_or_school',
+							label: 'job_seeker.university_or_school',
+							type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+							dropdown_values_key: DROPDOWN_VALUES.UNIVERSITIES,
+							dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+							validations: {
+								exists: true,
+							},
+						},
+						{
+							key: 'field_of_study',
+							label: 'job_seeker.field_of_study',
+							type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+							dropdown_values_key: DROPDOWN_VALUES.STUDY_MAJORS,
+							dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+							validations: {
+								exists: true,
+							},
+						},
+						{
+							key: 'educational_qualification',
+							label: 'job_seeker.educational_qualification',
+							type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+							dropdown_values_key: DROPDOWN_VALUES.EDUCATION_LEVELS,
+							dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+							validations: {
+								exists: true,
+							},
+						},
+						{
+							key: 'grading_system',
+							label: 'job_seeker.grading_system',
+							type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+							options: GRADES.map(grade => {
+								return {
+									_id: `${grade}`,
+									option: `${grade}`,
+								};
+							}),
+							validations: {
+								exists: true,
+							},
+						},
+						{
+							key: 'grade',
+							label: 'job_seeker.grade',
+							type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+							validations: {
+								isFloat: true,
+								exists: true,
+							},
+						},
+						{
+							key: 'start_date',
+							label: 'job_seeker.start_date_education',
+							type: INPUT_BUILDER_TYPES.DATE,
+							validations: {
+								exists: true,
+								max_date: 'now',
+							},
+							config: {
+								is_birth_date: true,
+							},
+						},
+						{
+							_id: educationInformationEndDateInputGeneratedId,
+							key: 'end_date',
+							label: 'job_seeker.end_date_education',
+							type: INPUT_BUILDER_TYPES.DATE,
+							validations: {
+								exists: true,
+								max_date: 'now',
+							},
+							config: {
+								is_birth_date: true,
+							},
+						},
+						{
+							key: 'currently_studying',
+							label: 'job_seeker.currently_studying',
+							type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
+							validations: {
+								exists: true,
+								isFloat: false,
+								isEmail: false,
+								isBoolean: true,
+							},
+							options: [
+								{ _id: 'true', option: 'true', label: 'fields_list.true' },
+								{ _id: 'false', option: 'false', label: 'fields_list.false' },
+							],
+							dependency: [
+								{
+									condition: INPUT_DEPENDENCY_CONDITIONS.VALUE_EQUAL,
+									affected_field: educationInformationEndDateInputGeneratedId,
+									affected_field_value: null,
+									affecting_field_value: ['true'],
+									other_field_to_be_equaled: null,
+									action: INPUT_DEPENDENCY_ACTIONS.HIDE,
+								},
+							],
+						},
+					],
+				},
+			],
+			apiCallKey: 'education',
+		};
+	}
+
+	formatFieldResponse({ formattedResponse, field }: { formattedResponse: any[]; field: any }): void {
+		field?.[field?.key]?.forEach((subChild: any, index: number) => {
+			Object.entries(subChild)?.forEach(([key, value]: [string, any]) => {
+				if (!formattedResponse[index]) {
+					formattedResponse[index] = {};
+				}
+				if (!isNotNullable(value?.[key])) {
+					return;
+				}
+				if (value.type === 'date') {
+					formattedResponse[index][key] = yearMonthDay(value?.[key]);
+				} else {
+					formattedResponse[index][key] = value?.[key];
+				}
+			});
+		});
 	}
 }

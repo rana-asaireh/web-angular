@@ -8,9 +8,11 @@ import { NgbModalConfig, NgbTooltipConfig } from '@ng-bootstrap/ng-bootstrap';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { InactivityService } from '@shared/services/inactivity.service';
 import { apiPaths } from '@shared/api-paths';
-import { DictionaryLanguagesService } from './modules/technical-settings/system-languages/dictionary-languages.service';
+import { DictionaryLanguagesService } from '@modules/technical-settings/system-languages/dictionary-languages.service';
 import { BackButtonService } from '@shared/components/back/back.service';
 import { BrowsingService } from '@shared/services/browsing.service';
+import { environment } from '../environments/environment';
+import { MetaService } from '@shared/services/meta.service';
 
 @Component({
 	selector: 'hyr-root',
@@ -31,9 +33,20 @@ export class AppComponent implements OnInit {
 		private router: Router,
 		private backButtonService: BackButtonService,
 		private browsingService: BrowsingService,
+		private meta: MetaService,
 	) {}
 
 	ngOnInit(): void {
+		/*
+        and should update
+        ROBOTS_TXT_RULES
+        that has following values:
+        Disallow: / and appearInSearchEngine  should be false
+        Allow: / and appearInSearchEngine should be true
+         */
+		if (environment.appearInSearchEngine === 'false') {
+			this.addNoIndexMetaTag();
+		}
 		this.getWebsiteSettings();
 		this.currentUserService.addGtmToDom();
 		this.loadModalDefaultConfig();
@@ -135,5 +148,8 @@ export class AppComponent implements OnInit {
 		this.dictionaryLanguagesService
 			.getDictionaryLanguagesList(apiPaths?.dictionaryLanguages?.dictionaryLanguagesList)
 			.subscribe();
+	}
+	addNoIndexMetaTag() {
+		this.meta.updateMeta([{ name: 'robots', content: 'noindex, nofollow' }]);
 	}
 }

@@ -1,5 +1,5 @@
 <div [formGroup]="form">
-	<div class="input-group" *ngIf="!input?.config?.isTagMenu && !input?.config?.withCheckboxes">
+	<div class="input-group" *ngIf="!input?.config?.withCheckboxes">
 		<div class="w-100 primary-radius overflow-hidden" *ngIf="!input.options?.length && !isLoaderHidden">
 			<hyr-skeleton-loader></hyr-skeleton-loader>
 		</div>
@@ -28,7 +28,7 @@
 					: 'others.select'
 			"
 			[notFoundText]="input.config?.notFoundText || 'others.shared.select.no_items_found' | translate"
-			[addTag]="input?.config?.addTag"
+			[addTag]="addTagFn"
 			[virtualScroll]="true"
 			(scroll)="scrolled($event)"
 			(scrollToEnd)="scrolledToEnd()"
@@ -83,47 +83,6 @@
 				<b
 					class="text-danger"
 					>{{ (input.config?.customTagHint ?? 'others.press_enter_to_add') | translate }}</b
-				>
-				: {{ search }}
-			</ng-template>
-		</ng-select>
-	</div>
-	<div class="input-group" *ngIf="input?.config?.isTagMenu">
-		<ng-select
-			#select
-			class="select-input w-100"
-			[ngClass]="['select-input-' + size]"
-			[bindLabel]="input?.config?.can_accept_custom_values ? 'value' : 'name'"
-			[bindValue]="input?.config?.can_accept_custom_values ? 'key' : ''"
-			[items]="input.options || tagsList"
-			[formControlName]="input.key"
-			[addTag]="addNewTag.bind(this)"
-			[hideSelected]="true"
-			[multiple]="input?.config?.can_accept_custom_values ? false : true"
-			[clearable]="input?.config?.canClearAll"
-			[placeholder]="
-				input['placeholder']
-					? input?.config?.translationsPrefix
-						? (input?.config?.translationsPrefix + '.' + input['placeholder'] | translate)
-						: (input['placeholder'] | translate)
-					: 'others.select'
-			"
-			(change)="dropdownChanged.emit($event)"
-			(add)="addTag.emit($event)"
-			(search)="searched($event)"
-			(scrollToEnd)="scrolledToEnd()"
-			[maxSelectedItems]="input.config?.maxSelectedItems"
-			(remove)="removed($event)"
-			(clear)="cleared($event)"
-			dropdownPosition="bottom"
-			[markFirst]="!input?.config?.can_accept_custom_values"
-			[isInvalid]="!!(field?.invalid && (field?.dirty || field?.touched))"
-			[isWithClearAfterSelect]="input?.config?.isWithClearAfterSelect"
-		>
-			<ng-template ng-tag-tmp let-search="searchTerm">
-				<b
-					class="text-danger text-wrap fs-13"
-					>{{ (input.config?.customTagHint??'others.press_enter_to_add') | translate }}</b
 				>
 				: {{ search }}
 			</ng-template>

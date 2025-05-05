@@ -1,7 +1,7 @@
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { ActivatedRoute } from '@angular/router';
-import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
+import { ActivatedRoute, Router } from '@angular/router';
+import { NgbDate, NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
@@ -9,7 +9,14 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import { ActionCategory, CheckListItem, CustomEmail, Stage, StageAction } from '@shared/models/stages.model';
+import {
+	ActionCategory,
+	CheckListItem,
+	CriteriaField,
+	CustomEmail,
+	Stage,
+	StageAction,
+} from '@shared/models/stages.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { combineLatest, Observable } from 'rxjs';
@@ -18,8 +25,7 @@ import { StageActionCategoryFormComponent } from './stage-action-category-form/s
 import { StageChecklistItemFormComponent } from './stage-checklist-item-form/stage-checklist-item-form.component';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { DynamicInput, SearchEvent } from '@shared/models/dynamic-input.model';
-import { Location } from '@angular/common';
+import { DynamicInput, SearchEvent, SelectedDate } from '@shared/models/dynamic-input.model';
 import { DYNAMIC_DOCUMENT, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { STAGE_ACTIONS } from '@shared/constants/stages';
 import { OfferLetterService } from '../../offer-settings/offer-letter/service/offer-letter.service';
@@ -31,7 +37,10 @@ import { SalaryScaleService } from '../../offer-settings/salary-scale/service/sa
 import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
 import { DndDropEvent } from 'ngx-drag-drop';
 import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
+import { JoiningDateFieldService } from '@shared/services/joining-date-field.service';
+import { WeightedFormService } from '@modules/admin/stages-builder/stage-form/weighted-form/weighted-form.service';
 import { objectDeepCopy } from '@shared/utilities/object';
+import { generateDateObject } from '@shared/utilities/dates';
 
 @Component({
 	selector: 'hyr-stage-form',
@@ -42,6 +51,7 @@ export class StageFormComponent implements OnInit {
 	id = '';
 	today = new Date();
 	form: FormGroup | null = null;
+	criteriaFields: CriteriaField[][] = [];
 	name: InputBase<string> = new TextBox({
 		key: 'name',
 		label: '',
@@ -192,19 +202,8 @@ export class StageFormComponent implements OnInit {
 
 	isManageNotificationsButtonEnabled = false;
 
-	joiningDates: DynamicInput = {
-		key: 'allowed_joining_days',
-		label: '',
-		type: INPUT_BUILDER_TYPES.DATE,
-		config: {
-			hideTopLabel: true,
-			multiple: true,
-			days: true,
-			customDatePicker: true,
-		},
-	};
+	joiningDates?: DynamicInput;
 	offerLettersInputKeyRef = Math.random();
-
 	selectedAction: StageAction | null = null;
 	ACTIONS = STAGE_ACTIONS;
 	categories: any[] = [];
@@ -223,10 +222,12 @@ export class StageFormComponent implements OnInit {
 	lang = this.currentUserService.getCurrentLanguage().toUpperCase();
 	customEmails: { email: string; action: string; name: string }[] = [];
 	salaryScaleLevels: SalaryScaleLevel[] = [];
+	isMultiPeriodJoiningDateCalendar = false;
+	isStageTemplateEnabled = false;
 
 	constructor(
 		private route: ActivatedRoute,
-		private location: Location,
+		private router: Router,
 		private inputsGeneratorService: InputsGeneratorService,
 		private stagesBuilderService: StagesBuilderService,
 		private modalService: NgbModal,
@@ -237,18 +238,37 @@ export class StageFormComponent implements OnInit {
 		private ref: ChangeDetectorRef,
 		private offerLetterService: OfferLetterService,
 		private salaryScaleService: SalaryScaleService,
+		private joiningDateFieldService: JoiningDateFieldService,
+		private weightedFormService: WeightedFormService,
 	) {}
 
 	ngOnInit(): void {
 		this.buildForm();
-		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		this.loadWebsiteSettings();
 		this.route.paramMap.subscribe(params => {
 			this.id = params.get('id') || '';
 			this.templateId = params.get('templateId') || '';
 			// load stage data
 			this.loadStageData();
 		});
+	}
+
+	get selectedJoiningDates(): SelectedDate[] {
+		return Object.values(this.joiningDates?.config?.selectedDates || []);
+	}
+
+	loadWebsiteSettings(): void {
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.isManageNotificationsButtonEnabled = this.websiteSettings?.custom_email_enabled;
+		this.isMultiPeriodJoiningDateCalendar = this.websiteSettings?.enable_multi_period_joining_date_calendar;
+		this.isStageTemplateEnabled = this.websiteSettings?.stage_templates_enabled;
+	}
+
+	dateChanged({ date }: { date: NgbDate }) {
+		if (!this.joiningDates) {
+			return;
+		}
+		this.joiningDates = this.joiningDateFieldService.joiningDatesChanged({ date, input: this.joiningDates });
 	}
 
 	loadStageData(): void {
@@ -258,9 +278,6 @@ export class StageFormComponent implements OnInit {
 				this.associatedActionsList = actions;
 				this.salaryScaleLevels = salaryScaleLevels;
 				this.fillStageData(stageDetails, actions);
-				if (!this.websiteSettings?.inviews_settings?.enabled) {
-					this.disableInviewsOption(actions);
-				}
 			},
 		);
 	}
@@ -274,21 +291,12 @@ export class StageFormComponent implements OnInit {
 		});
 	}
 
-	disableInviewsOption(actions: StageAction[]): void {
-		const inviewsStage = actions.find(action => action.name === STAGE_ACTIONS.INVIEWS);
-		if (inviewsStage) {
-			const inviewsOption = this.associatedAction.options?.find(action => action.key === inviewsStage._id);
-			if (inviewsOption) {
-				inviewsOption.disabled = true;
-			}
-		}
-	}
-
 	fillStageData(stageDetails: Stage, actions: StageAction[]): void {
 		if (stageDetails.actions && stageDetails.actions[0]) {
 			this.selectedAction =
 				actions.find(action => action._id === (stageDetails.actions && stageDetails.actions[0]._id)) || null;
 		}
+		this.criteriaFields = this.weightedFormService.fillCriteriaFields({ stageDetails });
 		this.customEmails = this.prepareCustomEmails(stageDetails.custom_emails || []);
 		this.setactionDropdownsOptions(actions);
 		this.form?.patchValue({
@@ -320,13 +328,33 @@ export class StageFormComponent implements OnInit {
 				};
 			}),
 		};
+
+		const {
+			allowed_joining_days = [],
+			selected_joining_dates = [],
+			offer_letters,
+			salary_scale_approvers,
+			skip_candidate_action,
+			all_approvers_signature_required,
+			salary_to_be_offered,
+		} = stageDetails;
+
+		this.joiningDates = this.joiningDateFieldService.generateJoiningDates({
+			allowedJoiningDays: allowed_joining_days,
+			selectedJoiningDates: selected_joining_dates,
+			key: 'allowed_joining_days',
+			label: '',
+			isMultiPeriod: this.isMultiPeriodJoiningDateCalendar,
+			hideTopLabel: true,
+			minDate: generateDateObject(new Date()),
+		});
+
 		this.form?.patchValue({
-			allowed_joining_days: stageDetails.allowed_joining_days,
-			offer_letters: stageDetails.offer_letters?.map((offerLetter: OfferLetter) => offerLetter._id),
-			salary_scale_approvers: stageDetails.salary_scale_approvers,
-			skip_candidate_action: stageDetails.skip_candidate_action,
-			all_approvers_signature_required: stageDetails.all_approvers_signature_required,
-			salary_to_be_offered: stageDetails.salary_to_be_offered,
+			offer_letters: offer_letters?.map((offerLetter: OfferLetter) => offerLetter._id),
+			salary_scale_approvers,
+			skip_candidate_action,
+			all_approvers_signature_required,
+			salary_to_be_offered,
 		});
 		// disable all inputs except name if fixed stage
 		if (this.stageDetails?.fixed) {
@@ -456,6 +484,8 @@ export class StageFormComponent implements OnInit {
 								cc_stakeholders,
 								cc_stakeholders_emails,
 								cc_stakeholders_roles,
+								request_on_demand,
+								additional_inputs,
 							}) => {
 								return {
 									_id,
@@ -492,6 +522,7 @@ export class StageFormComponent implements OnInit {
 									incharge,
 									required_field,
 									input_definition: { ...input_definition, is_sensitive_data },
+									additional_inputs,
 									incharge_officers,
 									officer_approvers: current_approver?.officer_approvers,
 									document_upload,
@@ -509,6 +540,7 @@ export class StageFormComponent implements OnInit {
 									cc_stakeholders,
 									cc_stakeholders_emails,
 									cc_stakeholders_roles,
+									request_on_demand,
 								};
 							},
 						)
@@ -524,15 +556,24 @@ export class StageFormComponent implements OnInit {
 		);
 	}
 
+	redirectToTemplateDetails(): void {
+		this.router.navigate([
+			this.isStageTemplateEnabled
+				? `/admin/stages-builder/templates/update/${this.templateId}`
+				: `/admin/stages-builder`,
+		]);
+	}
+
 	createStage(): void {
 		this.form?.markAllAsTouched();
 		if (this.form?.valid) {
 			const payload = {
-				stage: this.stagesBuilderService.formatFormModelToAPIModel(
-					this.form,
-					this.customEmails,
-					this.templateId,
-				),
+				stage: this.stagesBuilderService.formatFormModelToAPIModel({
+					form: this.form,
+					customEmails: this.customEmails,
+					templateId: this.templateId,
+					joiningDates: this.selectedJoiningDates,
+				}),
 				categories: this.categories?.length
 					? this.categories.map((category: ActionCategory) => this.getCategoryPayload(category, true))
 					: undefined,
@@ -544,7 +585,7 @@ export class StageFormComponent implements OnInit {
 						classname: 'bg-success text-light',
 					});
 					this.creatingNewStage = false;
-					this.location.back();
+					this.redirectToTemplateDetails();
 				},
 				() => {
 					this.creatingNewStage = false;
@@ -555,16 +596,30 @@ export class StageFormComponent implements OnInit {
 
 	updateStage(): void {
 		this.form?.markAllAsTouched();
+		if (this.isWeightedFormStageAction) {
+			const isCriteriaFieldsValid = this.weightedFormService.validateCriteriaFields({
+				criteriaFields: this.criteriaFields,
+				formGroup: this.form,
+			});
+			if (!isCriteriaFieldsValid) {
+				return;
+			}
+		}
 		if (this.form?.valid) {
 			const payload = {
-				stage: this.stagesBuilderService.formatFormModelToAPIModel(this.form, this.customEmails),
+				stage: this.stagesBuilderService.formatFormModelToAPIModel({
+					form: this.form,
+					customEmails: this.customEmails,
+					criteriaFields: this.criteriaFields,
+					joiningDates: this.selectedJoiningDates,
+				}),
 			};
 			this.stagesBuilderService.updateStage(this.id, payload as any).subscribe(
 				_ => {
 					this.toastService.show(this.translate.instant('settings.stages_builder.updated_successfully'), {
 						classname: 'bg-success text-light',
 					});
-					this.location.back();
+					this.redirectToTemplateDetails();
 				},
 				() => {},
 			);
@@ -942,5 +997,17 @@ export class StageFormComponent implements OnInit {
 					this.loadCategories();
 				});
 		}
+	}
+
+	get isWeightedFormStageAction(): boolean {
+		return this.selectedAction?.name === this.ACTIONS.WEIGHTED_FORM;
+	}
+
+	get isOfferCycleStageAction(): boolean {
+		return this.selectedAction?.name === this.ACTIONS.OFFER_CYCLE;
+	}
+
+	get isChecklistWithUploadStageAction(): boolean {
+		return this.selectedAction?.name === this.ACTIONS.CHECKLIST_WITH_UPLOAD;
 	}
 }

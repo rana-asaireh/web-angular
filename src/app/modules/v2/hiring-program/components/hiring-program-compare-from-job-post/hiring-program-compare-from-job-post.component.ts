@@ -46,7 +46,7 @@ export class HiringProgramCompareFromJobPostComponent implements OnInit {
 			config: { removeControllerOnDestroy: true },
 			options: [],
 			validations: { exists: true },
-			answer: [`${this.matchingFormula?.comparison_order || ''}`],
+			answer: [`${this.matchingFormula?.comparison_order ?? ''}`],
 		};
 	}
 

@@ -1,3 +1,4 @@
+import { NUMBERS_REGEX } from '@shared/constants/general';
 import { NUMBER_TO_WORD_LOCALE_CODE } from '@shared/models/number-to-words.model';
 import { ToWords } from 'to-words';
 /* eslint-disable */
@@ -132,7 +133,7 @@ function tafqeet(number: any) {
 	var value: any = '';
 	number = parseInt(number);
 	//التحقق من أن المتغير يحتوي أرقامًا فقط، وأقل من تسعة وتسعين تريليون
-	if (number.toString().match(/^[0-9]+$/) != null && number.toString().length <= 14) {
+	if (number.toString().match(NUMBERS_REGEX) != null && number.toString().length <= 14) {
 		switch (number.toString().length) {
 			/**
 			 * إذا كان العدد من 0 إلى 99

@@ -23,7 +23,7 @@ import { LocalStorageService } from '@shared/services/local-storage/local-storag
 import { Router } from '@angular/router';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { InactivityService } from '@shared/services/inactivity.service';
-import { getAlpha } from '@shared/utilities/url';
+
 import { SocketService } from '@shared/services/socket/socket.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
@@ -62,7 +62,9 @@ export class AuthService {
 		private websiteSettingsService: WebsiteSettingsService,
 		private inactivityService: InactivityService,
 		private toastService: ToastService,
-	) {}
+	) {
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+	}
 
 	/**
 	 * Submit login request to get user data
@@ -215,7 +217,13 @@ export class AuthService {
 		return this.http.get(apiPaths.jobSeeker.getRegistrationFormMainData.replace('{id}', formId));
 	}
 
-	microsoftAuth(clientId: string, authority: string): Observable<{ accessToken: string }> {
+	microsoftAuth({
+		authority,
+		clientId,
+	}: {
+		authority: string;
+		clientId: string;
+	}): Observable<{ accessToken: string }> {
 		try {
 			this.msalAuthChannel = new BroadcastChannel('msal');
 		} catch (error) {
@@ -244,7 +252,7 @@ export class AuthService {
 		});
 	}
 
-	zoomAuth(clientId: string): Observable<string> {
+	zoomAuth({ clientId }: { clientId: string }): Observable<string> {
 		try {
 			this.zoomChannel = new BroadcastChannel('zoom');
 		} catch (error) {
@@ -268,6 +276,8 @@ export class AuthService {
 					}
 					this.zoomChannel?.close();
 				};
+			} else {
+				subscribe.error('interview.there_is_a_problem_with_zoom_code');
 			}
 		});
 	}
@@ -474,7 +484,6 @@ export class AuthService {
 				issuer: ssoProvider.required_fields.issuer,
 				redirectUri:
 					window.location.origin +
-					getAlpha() +
 					`/auth/${
 						this.websiteSettingsService.getWebsiteSettings()?.separate_users_login_enabled ? 'admin/' : ''
 					}sso`,
@@ -674,9 +683,7 @@ export class AuthService {
 	}
 
 	uaePassLogout(websiteSettings: WebsiteSettings): void {
-		window.location.href = `${websiteSettings.uae_pass_settings?.required_fields?.url}/idshub/logout?redirect_uri=${
-			window.location.origin + getAlpha()
-		}/auth`;
+		window.location.href = `${websiteSettings.uae_pass_settings?.required_fields?.url}/idshub/logout?redirect_uri=${window.location.origin}/auth`;
 	}
 
 	onLoginPassed(returnUrl?: string): void {

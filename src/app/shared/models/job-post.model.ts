@@ -304,6 +304,7 @@ export interface ExtraDetailsPopulated {
 	contract_type: DropdownItem;
 	contract_period?: DropdownItem;
 	hiring_program?: HiringProgramModel;
+	original_hiring_program?: HiringProgramModel;
 }
 
 export interface PreferablePopulated {

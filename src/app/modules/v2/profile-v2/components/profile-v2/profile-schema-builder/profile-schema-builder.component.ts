@@ -126,6 +126,7 @@ export class ProfileSchemaBuilderComponent implements OnChanges {
 			if (field.key === registrationField.key && registrationField?.sectionKey === currentSection) {
 				field.dependency = registrationField.dependency;
 				field._id = registrationField?._id;
+				field.config = { ...field.config, addTag: registrationField.config?.addTag };
 			}
 		});
 		if (field.type === INPUT_BUILDER_TYPES.DROPDOWN_VALUES) {
@@ -142,7 +143,7 @@ export class ProfileSchemaBuilderComponent implements OnChanges {
 
 	checkIfFieldShouldBeRemoved(field: DynamicInput, fields: DynamicInput[]): DynamicInput[] {
 		let shouldBeKept = false;
-		if (field.schemaConfig?.fieldVisibiltyDependsOn === FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS) {
+		if (field.schemaConfig?.fieldVisibilityDependsOn === FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS) {
 			const keys = field.schemaConfig?.dependsOnWebsiteSettingKeys?.map((key: string) => {
 				return this.websiteSettings?.[key];
 			});

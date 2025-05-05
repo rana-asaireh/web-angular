@@ -46,7 +46,9 @@
         "program_benefits_8" : "التواصل مع الموجهين لإرشاد المشاركين.",
         "program_benefits_9" : "التدرب في مختلف القطاعات.",
         "apply_now_v2" : "قدّم طلبك الآن",
-        "copyright_variable_date_v3": "جميع حقوق النشر محفوظة لشركة كابي التقنيات {{date}}"
+        "copyright_variable_date_v3": "جميع حقوق النشر محفوظة لشركة كابي التقنيات {{date}}",
+        "no_of_job_post": "عدد الوظائف",
+        "no_of_applications": "عدد الطلبات"
 
     }
 }

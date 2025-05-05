@@ -8,7 +8,7 @@ import {
 	Output,
 	SimpleChanges,
 } from '@angular/core';
-import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
+import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
@@ -70,6 +70,7 @@ import { InterviewService } from 'src/app/modules/admin/talent-acquisition/servi
 import { ExtraFieldsService } from '@v2/extra-fields-v2/services/extra-fields.service';
 import { ExtraFieldValue } from '@shared/models/extra-field.model';
 import { EXTRA_FIELD_GROUP } from '@shared/constants/extra-fields';
+import { print } from '@shared/utilities/print';
 
 @Component({
 	selector: 'hyr-bulk-interview',
@@ -175,11 +176,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 	interviewersLabels: string[] = [];
 	suggestedDates?: SuggestedDate;
 	candidateSuggestedDates?: SuggestedDate;
-	modalSchema: ModalWrapper = {
-		title: 'talent_acquisition.bulk_interview',
-		submitLabel: 'others.ok',
-		closeLabel: 'others.cancel',
-	};
+	modalSchema!: ModalWrapper;
 	approvers: DynamicInput = {
 		key: 'approvers',
 		label: 'talent_acquisition.approvers',
@@ -213,6 +210,8 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 	extraFieldValues: ExtraFieldValue[] = [];
 	canRecruiterAcceptInterview = false;
 	activeInterviewResponse!: Response | undefined;
+	print = print;
+	isPrintInterviewDetailsEnabled = false;
 
 	constructor(
 		public activeModal: NgbActiveModal,
@@ -268,10 +267,16 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 
 	loadWebsiteSettings(): void {
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
-		this.microsoftSettingsEnabled = this.websiteSettings.microsoft_settings?.enabled;
-		if (this.websiteSettings.interview_evaluation_approval_enabled) {
+		const {
+			microsoft_settings,
+			enable_print_interview_details,
+			interview_evaluation_approval_enabled,
+		} = this.websiteSettings;
+		this.microsoftSettingsEnabled = microsoft_settings?.enabled;
+		if (interview_evaluation_approval_enabled) {
 			this.loadApprovers();
 		}
+		this.isPrintInterviewDetailsEnabled = enable_print_interview_details;
 	}
 
 	loadApprovers(): void {
@@ -665,7 +670,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 			this.interviewPassCode.key,
 			this.inputsGeneratorService.generateFormControl(this.interviewPassCode),
 		);
-		this.interviewForm.addControl('interviewDuration', new FormControl(''));
+		this.interviewForm.addControl('interviewDuration', new FormControl('', Validators.required));
 		this.interviewForm.addControl(
 			this.meetingLinkType.key,
 			this.inputsGeneratorService.generateFormControl(this.meetingLinkType),
@@ -979,8 +984,9 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 			config: {
 				classes: 'w-100',
 				isDisabled,
+				removeControllerOnDestroy: true,
 			},
-			value,
+			...(value && { answer: [`${value}`] }),
 		};
 	}
 
@@ -999,6 +1005,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 				hideTopLabel: true,
 				classes: 'w-100',
 				isSwitch: true,
+				removeControllerOnDestroy: true,
 			},
 			value,
 		};
@@ -1079,35 +1086,6 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 		this.loadLocations(event.data.term).subscribe(data => {
 			this.locationDropdown.options = populateDropDownItems(data.docs);
 		});
-	}
-
-	submit(): void {
-		this.interviewForm.markAllAsTouched();
-		if (
-			fromNgbDateToDate(this.interviewForm.value?.date).getTime() >
-			fromNgbDateToDate(this.interviewForm.value?.toDate).getTime()
-		) {
-			this.toastService.show(
-				this.translateService.instant('talent_acquisition.ends_date_must_greater_than_start_date'),
-				{
-					classname: 'bg-danger text-light',
-				},
-			);
-			return;
-		}
-		const startTime = this.interviewForm.value?.time?.hour * 60 + this.interviewForm.value?.time?.minute;
-		const endTime = this.interviewForm.value?.toTime?.hour * 60 + this.interviewForm.value?.toTime?.minute;
-		if (endTime <= startTime) {
-			this.toastService.show(this.translateService.instant('talent_acquisition.ends_must_greator_start'), {
-				classname: 'bg-danger text-light',
-			});
-			return;
-		}
-		if (this.interviewForm.valid) {
-			const formValue = this.interviewForm.value;
-			formValue.interviewers = this.generateInterviewers();
-			this.modal.close(formValue);
-		}
 	}
 
 	canShowGeneratedHint() {

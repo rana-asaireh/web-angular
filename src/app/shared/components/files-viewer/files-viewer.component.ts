@@ -21,8 +21,12 @@ export class FilesViewerComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.fileKey = this.route.snapshot.queryParams?.fileKey || '';
-		this.fileUrl = apiPaths.files.getFile.replace('{file_key}', this.fileKey);
 		this.type = isPdf(this.fileKey) ? 'PDF' : 'other';
+		this.generateFileUrl();
+	}
+
+	generateFileUrl() {
+		this.fileUrl = apiPaths.files.getFile.replace('{file_key}', this.fileKey);
 	}
 
 	downloadFile(): void {

@@ -10,6 +10,7 @@
             "no" : "لا",
             "both": "كلاهما",
             "hiring_program": "برنامج التوظيف",
+            "hiring_programs": "برامج التوظيف",
             "create_new_hiring_program" : "انشاء برنامج توظيف جديد",
             "update_hiring_program" :"تحديث برنامج التوظيف",
             "english_name" : "الاسم في الانجليزية",
@@ -33,6 +34,8 @@
             "comparison_order": "الفارق المسموح للدرجة"
         },
         "sorting_criteria": {
+            "sector": "قطاع",
+            "skills": "مهارات",
             "sorting_criteria": "معيار الترتيب",
             "select_criteria": "اختر معيار",
             "similar_job_titles": "عناوين الوظائف المتشابهة",
@@ -161,6 +164,8 @@
         },
         "admin": {
             "users": "المستخدمون",
+            "users.this_candidate_already_exists" : "المرشح موجود بالفعل كمستخدم داخلي",
+            "users.convert_to_admin" : "تحويل إلى مسؤول",
             "users.create_label": "إنشاء علامة المستخدمين ",
             "users.create_button": "إنشاء زر المستخدمين",
             "users.last_active_on": "آخر نشاط في",
@@ -633,6 +638,7 @@
             "jobPost_action": "إجراء إعلان الوظيفة",
             "interview": "مقابلة",
             "interview_create": "إنشاء مقابلة",
+            "interview_schedule": "جدولة المقابلات المعلقة",
             "interview_evaluation": "تقييم مقابلة",
             "jobOffer_send_for_approvers": "إرسال عرض عمل للمعتمدين",
             "jobOffer_general_information": "معلومات عرض العمل العامة",
@@ -889,6 +895,7 @@
             "jobOffer_view_evaluation_forms": "عروض العمل - عرض التقييات",
             "jobOffer_view_uploaded_documents": "عروض العمل - عرض الوثائق المرفوعة",
             "auditLog_list": "عرض سجل التعديلات",
+            "auditLog_security_list": "عرض سجل تعديلات الأمان",
             "auditLog": "سجل التعديلات",
             "careerFairEvent": "معرض الوظائف",
             "careerFairEvent_list": "قائمة معرض الوظائف",
@@ -967,7 +974,9 @@
             "company_update": "الشركة - تعديل",
             "company_delete": "الشركة - حذف",
             "jobVacancyRequisitions": "طلب شاغر وظيفي",
-            "jobVacancyRequisitions_update": "طلب شاغر وظيفي - تحديث"
+            "jobVacancyRequisitions_update": "طلب شاغر وظيفي - تحديث",
+            "jobOffer_share_with_candidate_from_shared_offers_screen": "عروض مشاركة - عرض شارك مع المرشح"
+
         },
         "survey": {
             "filled_survey_error_msg": "الاستبيان خاصتك معبأ من قبل",
@@ -1360,7 +1369,15 @@
             "approvers_list": "قائمة المعتمدين",
             "add_variable": "أضف {{variable}}",
             "approvers": "الموافقون",
-            "approval_flow": "مسار الموافقة"
+            "approval_flow": "مسار الموافقة",
+            "salary_position": "وظيفة الراتب",
+            "add_salary_position": "إضافة وظيفة الراتب",
+            "edit_salary_position": "تعديل وظيفة الراتب",
+            "position_name":"اسم الوظيفة",
+            "min_salary":"الحد الأدنى للراتب",
+            "max_salary":"الحد الأقصى للراتب",
+            "average_salary":"متوسط الراتب",
+            "salary_position_updated_successfully": "تم تحديث وظيفة الراتب بنجاح"
         },
         "interview_settings": {
             "interview_settings": "إعدادات المقابلة"
@@ -1448,6 +1465,8 @@
             "submit": "عرض"
         },
         "stages_builder": {
+            "labels_must_be_unique" : "يجب أن تكون التسميات غير مكررة",
+            "weighted_form_warning_message" : "أعلى وزن داخل الإعدادات يتجاوز الحد الأعلى للوزن.",
             "notify_hiring_managers_hint": "قم بإشعار (مدير التوظيف ،مسؤول التوظيف، اخصائي التهيئة) عبر البريد الإلكتروني عند رفض المرشح.",
             "bypass_stage_hint": "يسمح بتخطي هذه المرحلة إذا لزم الأمر.",
             "notify_candidate_resign_hint": "إشعار المرشح للاستقالة من وظيفته الحالية.",
@@ -1579,7 +1598,7 @@
             "exportable": "قابل للتصدير",
             "templates": {
                 "header": "قوالب المراحل",
-                "create": "انشاء قال جديد",
+                "create": "انشاء قالب جديد",
                 "create_new_templeate": "انشاء قالب جديد",
                 "update": "تعديل القالب",
                 "template_created_msg": "تم إضافة القالب الجديد بنجاح!",
@@ -1603,7 +1622,28 @@
             "level2_incharge": "المستوى 2",
             "send_by_email": "ارسال عن طريق البريد الالكتروني",
             "dynamic_doc_emails": "عناوين البريد الالكتروني",
-            "dynamic_doc_emails_placeholder": "اكتب عناوين البريد الالكتروني ثم اضغط زر 'الادخال'"
+            "dynamic_doc_emails_placeholder": "اكتب عناوين البريد الالكتروني ثم اضغط زر 'الادخال'",
+            "number_of_fields": "عدد الحقول",
+            "name_in_arabic": "الاسم باللغة العربية",
+            "name_in_english": "الاسم باللغة الانجليزية",
+            "weight": "الوزن",
+            "total_score": "إجمالي النقاط",
+            "value": "القيمة",
+            "calculated_score": "النقاط المحسوبة",
+            "calculations": "الحسابات",
+            "points": "نقاط",
+            "name": "الاسم",
+            "evaluation_score" : "نقاط التقييم",
+            "field": "حقل",
+            "criteria_name": "المعيار",
+            "weighted_form_submitted_successfully": "تم ارسال النموذج المعتمد على الأوزان بنجاح",
+            "request_on_demand": "طلب عند الحاجة",
+            "auto_calculated": "حساب المعيار تلقائيا",
+            "configuration": "إعدادات حساب المعيار",
+            "editable": "قابل للتعديل",
+            "references_will_be_included_automatically": "سيتم تضمين المراجع تلقائيًا",
+             "selecting_joining_date": "اختيار تاريخ الانضمام",
+            "select_joining_date": "حدد تاريخ الانضمام"
         },
         "job_questions": {
             "name_v1": "الاسم",
@@ -1683,6 +1723,7 @@
             "configs": "الاعدادات",
             "dynamic_document": "مستند ديناميكي",
             "form_builder": "منشئ النماذج",
+            "number_of_inputs": "عدد المدخلات",
             "fields_builder": "منشئ حقول",
             "reg_form_builder_list": "قائمة منشئ نماذج التسجيل",
             "add_new": "أضف جديد",
@@ -1802,7 +1843,11 @@
                 "created_successfully": "تم إنشاء التصنيف الجديد بنجاح!",
                 "delete_form_modal_text": "هل أنت متأكد أنك تريد حذف التصنيف {{category}}؟",
                 "restore_form_modal_text": "هل أنت متأكد أنك تريد استعادة التصنيف {{category}}؟"
-            }
+            },
+            "reference_check": "التحقق من المرجع",
+            "maximum_number_of_references": "الحد الأقصى لعدد المراجع",
+             "view_calender": "عرض التقويم",
+            "joining_date": "تاريخ الانضمام"
         },
         "dictionary": {
             "Multi employer": "أرباب العمل",
@@ -2004,7 +2049,8 @@
             "dynamic_document_delete_confirmation": "هل أنت متأكد انك تريد حذف المستند الديناميكي؟",
             "dynamic_document_restore_confirmation": "هل أنت متأكد انك تريد استعادة الوثيقة؟",
             "list_of_variables": "قائمةالمتغيرات",
-            "dynamic_document": "مستند ديناميكي"
+            "dynamic_document": "مستند ديناميكي",
+            "click_to_upload": "إضعط هنا لرفع صورة"
         },
         "requisitions": {
             "job_vacancy": "طلب شاغر وظيفي",

@@ -9,7 +9,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
-import { Profile } from '@shared/models/profile.model';
+import { EducationInformation, Profile } from '@shared/models/profile.model';
 import { ActivatedRoute, Router } from '@angular/router';
 import { downloadFile, isImage, isVideo, viewFile } from '@shared/utilities/download-file';
 import { FilesService } from '@shared/services/files.service';
@@ -88,10 +88,11 @@ export class ProfileService {
 					}
 				},
 				language: (langs: [string | { language: unknown; level: string }]) => {
+					const comma = this.translateService.instant('others.comma_v4');
 					let text = '';
 					langs?.forEach((lang: any, index: number) => {
 						text +=
-							(index ? ', ' : '') +
+							(index ? comma : '') +
 							(lang?.language?.translations?.[this.currentUser.getCurrentLanguage().toUpperCase()]
 								?.job_seeker || lang?.language?.job_seeker) +
 							' (' +
@@ -321,5 +322,18 @@ export class ProfileService {
 			});
 		});
 		return extendedFields;
+	}
+
+	updateEducationInformation({
+		candidate_id,
+		education_information,
+	}: {
+		candidate_id: string;
+		education_information: EducationInformation;
+	}): Observable<{}> {
+		return this.http.put(apiPaths.jobSeeker.educationInformationFromEasyApproval, {
+			candidate_id,
+			education_information,
+		});
 	}
 }

@@ -28,6 +28,7 @@ export class AddSurveyModalComponent implements OnInit, OnChanges {
 		title: 'talent_acquisition.add_surveys',
 		submitLabel: 'others.submit',
 		closeLabel: 'others.cancel',
+		scrollable: false,
 	};
 	formArrays: FormArray = new FormArray([]);
 	surveyInputs: DynamicInput[] = [];
@@ -156,7 +157,7 @@ export class AddSurveyModalComponent implements OnInit, OnChanges {
 	}
 
 	removeSurvey(index: number): void {
-		this.formArrays.controls.splice(index, 1);
+		this.formArrays.removeAt(index);
 		this.surveyInputs.splice(index, 1);
 	}
 

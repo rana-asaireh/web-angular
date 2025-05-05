@@ -40,7 +40,7 @@ import { STAGE_ORDER } from '@shared/constants/stages';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { InterviewGETModel } from '@shared/models/interview.model';
 import { InterviewService } from '../../../../../admin/talent-acquisition/services/interview.service';
-import { getAlpha } from '@shared/utilities/url';
+
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { InternalDataHubService } from '@modules/v2/internal-data-hub/services/internal-data-hub.service';
@@ -73,6 +73,8 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 
 	@Input() actions: string[] = [];
 	@Input() websiteSettings: WebsiteSettings | undefined;
+	@Input() showOn = 'lg';
+	@Input() primaryActionKeys: string[] = [];
 	@Output() tagsAdded = new EventEmitter<any>();
 	@Output() removedFromFolder = new EventEmitter<any>();
 	@Output() actionPerformed = new EventEmitter<{ actionName: string } | undefined>();
@@ -263,9 +265,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 				type: 'custom',
 				action: () => {
 					window.open(
-						`${getAlpha()}/admin/talent-acquisition/candidate-search/profile/${
-							this.applicantData.jobseeker._id
-						}`,
+						`/admin/talent-acquisition/candidate-search/profile/${this.applicantData.jobseeker._id}`,
 					);
 				},
 				label: 'talent_acquisition.view_profile',
@@ -419,7 +419,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 				icon: 'ri-briefcase-4-fill',
 				type: 'custom',
 				action: () => {
-					window.open(`${getAlpha()}/admin/man-power-plan/job-details/${this.applicantData.job_post._id}`);
+					window.open(`/admin/man-power-plan/job-details/${this.applicantData.job_post._id}`);
 				},
 				label: 'talent_acquisition.view_job_details',
 				isAllowed: this.isAllowedCheck[APPLICANT_ACTIONS_KEYS.SHOW_JOB_DETAILS](),

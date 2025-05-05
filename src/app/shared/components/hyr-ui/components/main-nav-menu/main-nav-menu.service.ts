@@ -32,7 +32,14 @@ export class MainNavMenuService {
 			this.currentUserService.isSuperAdmin() ||
 			this.currentUserService.isSiteEmployer() ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_LIST);
-
+		const havePermissionToViewJobsTabs =
+			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.officer.key) ||
+			this.currentUserService.isSuperAdmin() ||
+			this.currentUserService.isSiteEmployer() ||
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_TAB_VIEW);
 		const mainNavItems = [
 			{
 				section: 'dashboard',
@@ -98,8 +105,8 @@ export class MainNavMenuService {
 						hasPermission:
 							this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||
 							this.currentUserService.isSuperAdmin() ||
-							this.currentUserService.isSiteEmployer(),
-
+							this.currentUserService.isSiteEmployer() ||
+							this.currentUserService.hasPermission(ADMIN_ROLES.INTERVIEW_SCHEDULE),
 						children: [
 							{
 								title: 'fields_list.upcoming_interviews',
@@ -131,6 +138,11 @@ export class MainNavMenuService {
 									(this.currentUserService.isSuperAdmin() ||
 										this.currentUserService.isSiteEmployer() ||
 										this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key)),
+							},
+							{
+								title: 'talent_acquisition.pending_interview_scheduling',
+								link: '/admin/man-power-plan/interviews/pending-interviews-scheduling',
+								hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.INTERVIEW_SCHEDULE),
 							},
 							{
 								title: 'fields_list.completed_interviews',
@@ -172,7 +184,7 @@ export class MainNavMenuService {
 					{
 						title: 'fields_list.shared_offers',
 						link: '/admin/man-power-plan/shared-offers',
-						hasPermission: true,
+						hasPermission: !this.currentUserService.isSiteManager() && havePermissionToViewJobsTabs,
 						children: [
 							{
 								title: 'fields_list.offer_requisitions',
@@ -199,14 +211,9 @@ export class MainNavMenuService {
 				],
 				userType: USER_TYPES.ADMIN,
 				hasPermission:
-					!this.currentUserService.isSiteMangerSystem() &&
-					(this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
-						this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
-						this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||
-						this.currentUserService.hasFixedRole(FIXED_ROLES.officer.key) ||
-						this.currentUserService.isSuperAdmin() ||
-						this.currentUserService.isSiteEmployer() ||
-						this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_TAB_VIEW)),
+					!this.currentUserService.isSiteManager() &&
+					(havePermissionToViewJobsTabs ||
+						this.currentUserService.hasPermission(ADMIN_ROLES.INTERVIEW_SCHEDULE)),
 			},
 			{
 				section: 'profile',
@@ -288,6 +295,7 @@ export class MainNavMenuService {
 				hasPermission:
 					this.currentUserService.hasPermission(ADMIN_ROLES.CANDIDATE_SEARCH_LIST) ||
 					this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.RECRUITER),
+				otherIncludedLinksInsideSection: ['/admin/internal-database/edit/', '/admin/internal-database/view/'],
 			},
 			{
 				section: 'career-fair-events',
@@ -368,9 +376,11 @@ export class MainNavMenuService {
 						}),
 					},
 					{
-						title: 'settings.hiring_program.hiring_program',
+						title: 'settings.hiring_program.hiring_programs',
 						link: '/admin/hiring-program',
-						hasPermission: websiteSettings?.hiring_program_enabled,
+						hasPermission:
+							this.currentUserService.hasPermission(ADMIN_ROLES.HIRING_PROGRAM_LIST) &&
+							websiteSettings?.hiring_program_enabled,
 					},
 					{
 						title: 'settings.org_structure.organization_settings',
@@ -955,6 +965,13 @@ export class MainNavMenuService {
 						hasPermission:
 							!this.currentUserService.isEmployerSystem() &&
 							this.currentUserService.hasPermission(ADMIN_ROLES.AUDIT_LOG_LIST),
+					},
+					{
+						title: 'audit_log.audit_log_security_settings',
+						link: '/admin/audit-log/security',
+						hasPermission:
+							!this.currentUserService.isEmployerSystem() &&
+							this.currentUserService.hasPermission(ADMIN_ROLES.AUDIT_LOG_SECURITY_LIST),
 					},
 				],
 			},

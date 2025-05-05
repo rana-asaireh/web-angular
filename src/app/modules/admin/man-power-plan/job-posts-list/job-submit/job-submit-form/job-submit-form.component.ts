@@ -2311,7 +2311,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					this.hiringManagersList = hiringManagers;
 					this.recruitersList = recruiters;
 					this.addLevelApproversFormGroup();
-					if (!this.suggestedJob) {
+					if (!this.suggestedJob || this.suggestedJob === JOB_SUGGESTION_ACTION.CONVERT_SUGGESTED_JOB) {
 						this.setRecruitersInDropdown(fromTemplate);
 					}
 					this.addLevelHiringManagersFormGroup();
@@ -3441,7 +3441,8 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	hiringProgramChanged({ value }: { value: string }): void {
 		const currentHiringProgram = this.hiringProgramsList.find(({ _id }) => _id === value);
 		const stageTemplateId = currentHiringProgram?.stage_template;
-		if (stageTemplateId) {
+		const canChangeStageTemplate = (!this.numberOfApplications || this.isCopy) && this.canEditOnPublish;
+		if (canChangeStageTemplate && stageTemplateId) {
 			this.stageTemplateId = stageTemplateId;
 			this.form.patchValue({ stage_template: this.stageTemplateId });
 			this.stageTemplateRetrigger = Math.random();

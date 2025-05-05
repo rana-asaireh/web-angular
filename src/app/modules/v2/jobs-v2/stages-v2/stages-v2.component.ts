@@ -20,13 +20,7 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { ADMIN_ROLES, APPLICANT_ACTIONS_KEYS, FIXED_ROLES } from '@shared/constants/roles';
 import { BULK_FEEDBACK_SELECTION_CRITERIA, JOB_POST_GENERAL } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES, DEFAULT_LIST_LIMIT } from '@shared/constants/inputs';
-import {
-	APPLICATION_STAGES,
-	BULK_ACTIONS,
-	MEETING_LINK_SOURCE,
-	MEETING_LINK_TYPES,
-	STAGE_ACTIONS,
-} from '@shared/constants/stages';
+import { APPLICATION_STAGES, BULK_ACTIONS, STAGE_ACTIONS } from '@shared/constants/stages';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { InterviewService } from 'src/app/modules/admin/talent-acquisition/services/interview.service';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
@@ -45,7 +39,7 @@ import { CanComponentDeactivate } from '@shared/guards/can-deactivate-guard.guar
 import { BrowsingService } from '@shared/services/browsing.service';
 import { OrgStructure } from '@shared/models/org-structure';
 import { CompanyService } from '@v2/company/_lib/services/company.service';
-import { InterviewDetails, InterviewMeetingDetails } from '@shared/models/interview.model';
+import { InterviewActionFormDetails } from '@shared/models/interview.model';
 @Component({
 	selector: 'hyr-stages-v2',
 	templateUrl: './stages-v2.component.html',
@@ -152,6 +146,7 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 	jobOrgStructure?: OrgStructure;
 	hasAtleastOneApplicantSelected = false;
 	selectionActions: SelectionAction[] = [];
+	actionModalRef?: NgbModalRef;
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -677,22 +672,27 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 			});
 			return;
 		}
-		const modalReference = this.modalService.open(InterviewActionComponent, {
+		this.actionModalRef = this.modalService.open(InterviewActionComponent, {
 			centered: true,
 			size: 'lg',
 		});
-		modalReference.componentInstance.editMode = true;
-		modalReference.componentInstance.bulkInterview = true;
-		modalReference.componentInstance.fullWidth = true;
-		modalReference.componentInstance.selectedInterviewees = allowedSelectedIds;
-		modalReference.result
-			.then(interviewData => {
-				this.doBulkInterview({
-					interview_details: interviewData,
-					applications: this.selectedApplicantsIds,
-				});
-			})
-			.catch(() => {});
+
+		const actionModalInstance = this.actionModalRef.componentInstance;
+
+		actionModalInstance.editMode = true;
+		actionModalInstance.bulkInterview = true;
+		actionModalInstance.fullWidth = true;
+		actionModalInstance.selectedInterviewees = allowedSelectedIds;
+		actionModalInstance.submitInterviewSlots = ({
+			interviewData,
+		}: {
+			interviewData: InterviewActionFormDetails;
+		}) => {
+			this.doBulkInterview({
+				interview_details: interviewData,
+				applications: this.selectedApplicantsIds,
+			});
+		};
 	}
 
 	numberOfApplicationWithActiveInterview(applications: string[]): number {
@@ -712,47 +712,11 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 
 	doBulkInterview(data: any): void {
 		const { interview_details } = data;
-		const { meetingLinkType, meetingLinkSource } = interview_details;
-		const { zoom_settings, msteams_settings, webex_settings, google_meet_settings } = this.websiteSettings || {};
-		const isGeneratedMeetingLink = this.isMeetingLinkSourceGenerated({ meetingLinkSource });
-
-		// TODO: Refactor this to use a switch statement
-		if (zoom_settings?.enabled && meetingLinkType === MEETING_LINK_TYPES.ZOOM && isGeneratedMeetingLink) {
-			this.interviewService.sendZoomRequest(this.websiteSettings).subscribe((accessToken: string | undefined) => {
-				if (accessToken) {
-					this.handleAccessToken(accessToken, interview_details, data);
-				}
+		this.interviewService
+			.getInterviewAccessTokenDependingOnMeetingType({ formValue: interview_details })
+			.subscribe(() => {
+				this.submitBulkInterview(data);
 			});
-		} else if (
-			msteams_settings?.enabled &&
-			meetingLinkType === MEETING_LINK_TYPES.MICROSOFT_TEAMS &&
-			isGeneratedMeetingLink
-		) {
-			this.interviewService.sendMsRequest(this.websiteSettings).subscribe(response => {
-				if (response) {
-					this.handleAccessToken(response?.accessToken, interview_details, data);
-				}
-			});
-		} else if (webex_settings?.enabled && meetingLinkType === MEETING_LINK_TYPES.WEBEX && isGeneratedMeetingLink) {
-			this.interviewService.sendWebexRequest(this.websiteSettings).subscribe(accessToken => {
-				if (accessToken) {
-					this.handleAccessToken(accessToken, interview_details, data);
-				}
-			});
-		} else if (
-			google_meet_settings?.enabled &&
-			meetingLinkType === MEETING_LINK_TYPES.GOOGLE_MEET &&
-			isGeneratedMeetingLink
-		) {
-			const clientId = this.websiteSettings?.google_meet_settings?.required_fields?.client_id;
-			this.interviewService.sendGoogleMeetRequest({ clientId }).subscribe((accessToken: string | undefined) => {
-				if (accessToken) {
-					this.handleAccessToken(accessToken, interview_details, data);
-				}
-			});
-		} else {
-			this.submitBulkInterview(data);
-		}
 	}
 
 	submitBulkInterview(data: any): void {
@@ -779,12 +743,20 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 			job_post: this.jobId,
 			stage: this.activeStage._id,
 		};
-		this.talentAcquisitionService.bulkMoveCandidateToInterview(body, params).subscribe((_: any) => {
-			this.toastService.show('talent_acquisition.interview_created_successfully', {
-				classname: 'bg-success text-light',
-			});
-			this.reset();
-		});
+		this.talentAcquisitionService.bulkMoveCandidateToInterview(body, params).subscribe(
+			(_: any) => {
+				this.toastService.show('talent_acquisition.interview_created_successfully', {
+					classname: 'bg-success text-light',
+				});
+				this.closeModal();
+				this.reset();
+			},
+			() => {
+				if (this.actionModalRef) {
+					this.actionModalRef.componentInstance.isLoading = false;
+				}
+			},
+		);
 	}
 
 	checkAndFillInterviewStageActions(): void {
@@ -822,15 +794,6 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 		if (this.interviewStage && !this.selectionActions.includes(bulkInterviewObject)) {
 			this.selectionActions.push(bulkInterviewObject);
 		}
-	}
-
-	isMeetingLinkSourceGenerated({ meetingLinkSource }: { meetingLinkSource: string }): boolean {
-		return meetingLinkSource === MEETING_LINK_SOURCE.GENERATED;
-	}
-
-	handleAccessToken(accessToken: string, interview_details: InterviewMeetingDetails, data: InterviewDetails): void {
-		interview_details.access_token = accessToken;
-		this.submitBulkInterview(data);
 	}
 
 	ngOnDestroy(): void {

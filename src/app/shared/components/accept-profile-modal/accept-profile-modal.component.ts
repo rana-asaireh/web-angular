@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
@@ -12,6 +12,7 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { TranslateService } from '@ngx-translate/core';
+import { AcceptProfileModalPayload } from '@shared/models/accept-profile-modal.model';
 
 @Component({
 	selector: 'hyr-accept-profile-modal',
@@ -19,7 +20,10 @@ import { TranslateService } from '@ngx-translate/core';
 	styleUrls: ['./accept-profile-modal.component.scss'],
 })
 export class AcceptProfileModalComponent implements OnInit {
+	@Input() onAcceptReject!: (result: AcceptProfileModalPayload) => void;
+	@Input() isLoading = false;
 	formGroup = new FormGroup({ suggestedDates: this.fb.array([]) });
+	@Input() shouldAddDefaultDate = true;
 	isApproveReasonRequired!: boolean;
 	timezones: Timezone[] = [];
 	websiteSettings!: WebsiteSettings;
@@ -55,7 +59,6 @@ export class AcceptProfileModalComponent implements OnInit {
 		},
 	};
 	language = '';
-
 	constructor(
 		public modal: NgbActiveModal,
 		private fb: FormBuilder,
@@ -107,7 +110,7 @@ export class AcceptProfileModalComponent implements OnInit {
 				exists: true,
 			},
 		};
-		if (!this.suggestedDates?.length) {
+		if (this.shouldAddDefaultDate) {
 			this.addNewDate();
 		}
 	}
@@ -131,13 +134,13 @@ export class AcceptProfileModalComponent implements OnInit {
 		this.formGroup.markAllAsTouched();
 		if (this.formGroup.valid) {
 			if (this.suggestedDates?.controls?.length) {
-				this.modal.close(this.formatResponse());
+				this.onAcceptReject(this.formatResponse());
 			} else {
-				this.modal.close({ comment: this.formGroup.value.comment });
+				this.onAcceptReject({ comment: this.formGroup.value.comment });
 			}
 		}
 	}
-	formatResponse(): void {
+	formatResponse(): AcceptProfileModalPayload {
 		const formattedDate = this.formGroup.value.suggestedDates.map(
 			(suggestedDate: {
 				date: { year: number; month: number; day: number };
