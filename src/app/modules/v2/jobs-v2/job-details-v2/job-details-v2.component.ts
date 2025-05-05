@@ -11,7 +11,7 @@ import { LANGUAGE, META_TAGS_NAMES } from '@shared/constants/website-settings';
 import { JobCity } from '@shared/models/agency-shared-jobs.model';
 import { Benefit } from '@shared/models/benefits.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
-import { JobPostGETModel, OrgStructureUnit } from '@shared/models/job-post.model';
+import { InternalHiringType, JobPostGETModel, OrgStructureUnit } from '@shared/models/job-post.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { MetaService } from '@shared/services/meta.service';
@@ -105,7 +105,7 @@ export class JobDetailsV2Component implements OnInit {
 	isOrgStructureUnitsVisible = false;
 	orgStructureUnitsName = '';
 	jobSector?: string;
-	generalProvisionHtml = '';
+	generalProvisionContent = '';
 
 	init(): void {
 		this.websiteSettingsData = this.websiteSettingsService.getWebsiteSettings();
@@ -213,11 +213,11 @@ export class JobDetailsV2Component implements OnInit {
 		}
 	}
 
-	getGeneralProvision({ internalHiringType }: { internalHiringType: 'yes' | 'no' | 'both' }): void {
+	getGeneralProvisionContent({ internalHiringType }: { internalHiringType: InternalHiringType }): void {
 		this.dynamicPageService
 			.getDynamicPage({ name: INTERNAL_HIRING_REFERENCES[internalHiringType] })
 			.subscribe(data => {
-				this.generalProvisionHtml = data.content;
+				this.generalProvisionContent = data.content;
 			});
 	}
 
@@ -358,9 +358,9 @@ export class JobDetailsV2Component implements OnInit {
 				this.router.navigate([this.currentUserService.getUserDefaultPage()]);
 				return;
 			}
-			if (this.generalProvisionHtml) {
+			if (this.generalProvisionContent) {
 				this.dynamicPageService.openGeneralProvisionModal({
-					Html: this.generalProvisionHtml,
+					Html: this.generalProvisionContent,
 					submit: () => {
 						this.openApplyJobModal();
 					},
@@ -525,7 +525,7 @@ export class JobDetailsV2Component implements OnInit {
 			data => {
 				this.jobDetails = data;
 				this.isLoadingData = false;
-				this.getGeneralProvision({ internalHiringType: this.jobDetails?.extra_details.internal_hiring });
+				this.getGeneralProvisionContent({ internalHiringType: this.jobDetails?.extra_details.internal_hiring });
 				this.init();
 				this.statusBackground = this.getStatusBackground();
 			},
