@@ -152,11 +152,11 @@ export class TalentAcquisitionService {
 	 * cancel interview
 	 * @return Observable
 	 */
-	cancelInterview(applicationId: string): Observable<InterviewGETModel> {
+	cancelInterview({ applicationId }: { applicationId: string }): Observable<InterviewGETModel> {
 		return this.http
-			.put(`${apiPaths.admin.talentAcquisition.cancelInterview.replace('{id}', applicationId)}`, {})
+			.put<InterviewGETModel>(apiPaths.admin.talentAcquisition.cancelInterview.replace('{id}', applicationId), {})
 			.pipe(
-				map((data: any) => {
+				map(data => {
 					return data;
 				}),
 			);
