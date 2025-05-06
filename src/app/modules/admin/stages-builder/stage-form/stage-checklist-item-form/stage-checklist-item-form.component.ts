@@ -1893,9 +1893,12 @@ export class StageChecklistItemFormComponent implements OnInit {
 		const inchargeOfficers = inchargeLevels?.[incharageLevelsLastIndex]?.incharge_officers || [];
 		const officerApprovers = this?.form?.value?.levels?.[0]?.officer_approvers || [];
 		this.selectedUsers = [...inchargeOfficers, ...officerApprovers];
-		const availableOptions: Option[] = this.filterAvailableOfficersOptions();
-		this.inchargeOfficersInputs[incharageLevelsLastIndex].options = availableOptions;
-		this.inchargeOfficers = { ...this.inchargeOfficers, options: availableOptions };
+		const availableOptions: Option[] = this.filterAvailableOfficersOptions({ officers: this.selectedUsers });
+		const availableInchargeOptions: Option[] = this.filterAvailableOfficersOptions({
+			officers: [...officerApprovers, ...(this.inchargeOfficersInputs.length > 1 ? inchargeOfficers : [])],
+		});
+		this.inchargeOfficersInputs[incharageLevelsLastIndex].options = availableInchargeOptions;
+		this.inchargeOfficers = { ...this.inchargeOfficers, options: availableInchargeOptions };
 		this.officerApprovers = {
 			...this.officerApprovers,
 			options: availableOptions,
@@ -1903,8 +1906,8 @@ export class StageChecklistItemFormComponent implements OnInit {
 		this.getCanConfirm(this.form?.getRawValue());
 	}
 
-	filterAvailableOfficersOptions(): Option[] {
-		return this.dropDownOptions.filter((option: Option) => !this.selectedUsers.includes(option._id));
+	filterAvailableOfficersOptions({ officers }: { officers: string[] }): Option[] {
+		return this.dropDownOptions.filter((option: Option) => !officers.includes(option._id));
 	}
 
 	fillOfficersDropDownOptions(): Promise<void> {
