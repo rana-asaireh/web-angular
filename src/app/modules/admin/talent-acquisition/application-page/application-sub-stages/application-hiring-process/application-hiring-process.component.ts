@@ -1018,7 +1018,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 		const modalReference = this.modalService.open(ModalComponent);
 		modalReference.componentInstance.showCancelButton = true;
 		modalReference.componentInstance.body = this.translateService.instant(
-			'talent_acquisition.are_yous_sure_you_want_to_cancel_this_interview',
+			'talent_acquisition.cancel_interview_msg',
 		);
 		modalReference.componentInstance.header = this.translateService.instant('talent_acquisition.cancel');
 		modalReference.componentInstance.confirmationType = 'submit';

@@ -352,7 +352,7 @@
         "date_and_time": "التاريخ والوقت",
         "invite_candidate": "دعوة المرشح",
         "cancel_interview": "إلغاء المقابلة",
-        "are_yous_sure_you_want_to_cancel_this_interview": "أنت متأكد أنك تريد إلغاء هذه المقابلة؟",
+        "cancel_interview_msg": "أنت متأكد أنك تريد إلغاء هذه المقابلة؟",
         "interview_already_cancelled": "تم إلغاء هذه المقابلة مسبقًا.",
         "interview_cancelled_successfully": "تم إلغاء المقابلة بنجاح",
         "profile_shared_with_hiring_managers": "مشاركة الملف الشخصي للمرشح مع مدراء التوظيف",
