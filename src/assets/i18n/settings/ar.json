@@ -1839,7 +1839,8 @@
             "reference_check": "التحقق من المرجع",
             "maximum_number_of_references": "الحد الأقصى لعدد المراجع",
              "view_calender": "عرض التقويم",
-            "joining_date": "تاريخ الانضمام"
+            "joining_date": "تاريخ الانضمام",
+            "joining_date_time": "تاريخ و وقت الانضمام"
         },
         "dictionary": {
             "Multi employer": "أرباب العمل",

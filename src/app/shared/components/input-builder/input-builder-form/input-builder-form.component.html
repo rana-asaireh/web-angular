@@ -12,11 +12,18 @@
 					[form]="formGroup"
 					(checkboxUpdated)="isSensitiveDataUpdated()"
 				></hyr-form-input>
-				<hyr-dynamic-input-painter
-					*ngIf="isJoiningDateCheckBoxShown"
-					[inputData]="joningDateCheckBox"
-					[formGroup]="formGroup"
-				></hyr-dynamic-input-painter>
+				<div class="d-flex gap-2">
+					<hyr-dynamic-input-painter
+						*ngIf="isJoiningDateCheckBoxShown"
+						[inputData]="joningDateCheckBox"
+						[formGroup]="formGroup"
+					></hyr-dynamic-input-painter>
+					<hyr-dynamic-input-painter
+						*ngIf="isJoiningDateTimeCheckBoxShown"
+						[inputData]="joningDateTimeCheckBox"
+						[formGroup]="formGroup"
+					></hyr-dynamic-input-painter>
+				</div>
 			</div>
 			<hyr-form-input
 				[form]="formGroup"
@@ -28,7 +35,7 @@
 				label="settings.form_builder.view_calender"
 				type="btn-primary"
 				(clicked)="openCalenderModal()"
-				*ngIf="isJoiningDate"
+				*ngIf="isJoiningDate || isJoiningDateTime"
 			></hyr-button>
 		</div>
 
