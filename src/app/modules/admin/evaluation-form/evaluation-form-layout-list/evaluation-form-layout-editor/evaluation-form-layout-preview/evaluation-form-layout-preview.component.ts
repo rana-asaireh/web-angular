@@ -178,6 +178,10 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 						`<div >${this.getFieldTranslation.transform(extra_details?.sector, 'job_post')}</div>`,
 					)
 					.replace(
+						/\$\{Candidate_Application_Id\}/g,
+						`<div >${this.interview?.job_application.application_reference_id || ''}</div>`,
+					)
+					.replace(
 						/\$\{Job_Grade\}/g,
 						`<div >${this.getFieldTranslation.transform(
 							extra_details?.salary_scale_units?.slice(-1)?.[0],
