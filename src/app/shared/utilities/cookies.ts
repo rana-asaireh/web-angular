@@ -1,8 +1,16 @@
 /**
- * function used to extract cookie value
+ * function used to set cookie value
  *
  */
-export const extractCookieValue = (cookieName: string, index: number) => {
-	const value = `; ${document.cookie}`.match(`;\\s*${cookieName}=([^;]+)`);
-	return value?.[index];
+
+export const setCookieValue = ({
+	cookieName,
+	value,
+	expires,
+}: {
+	cookieName: string;
+	value: string;
+	expires: string;
+}) => {
+	document.cookie = cookieName + '=' + value + ';' + expires + ';path=/';
 };

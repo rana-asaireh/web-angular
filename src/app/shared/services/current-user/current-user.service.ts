@@ -20,6 +20,7 @@ import { DictionaryLanguagesService } from 'src/app/modules/technical-settings/s
 import { GOOGLE_TAGS_EVENTS } from '@shared/constants/google-tags-manager';
 import { DataLayer } from '@shared/models/tags-manager-data-layer';
 import { GoogleTagManagerService } from 'angular-google-tag-manager';
+import { setCookieValue } from '@shared/utilities/cookies';
 
 declare global {
 	interface Window {
@@ -232,8 +233,18 @@ export class CurrentUserService {
 			this.localStorageService.setSessionStorageItem('user', JSON.stringify(userData));
 			this.updatedCurrentUser(JSON.parse(sessionStorage.getItem('user') as any));
 		}
+		this.setUserDataCookie(userData);
 		this.profilePictureObservable.next(userData.user?.profile_picture);
 	}
+
+	setUserDataCookie = (userData: UserData) => {
+		const d = new Date();
+		d.setTime(d.getTime() + 24 * 60 * 60 * 1000);
+		const expires = 'expires=' + d.toUTCString();
+		const { email, name, full_name, first_name, middle_name, last_name, type } = userData?.user;
+		const cookieValue = { email, name, full_name, first_name, middle_name, last_name, type };
+		setCookieValue({ cookieName: 'user', value: JSON.stringify(cookieValue), expires });
+	};
 
 	handleUserDataSetId(userData: UserData): void {
 		const random = Math.random();
