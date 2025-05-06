@@ -149,6 +149,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 	weightedActionFormData: WeightedFormField[] = [];
 	isWeightedFormActionVisible = false;
 	getWeightedFormSubscription: Subscription = new Subscription();
+	RESCHEDULE_INTERVIEW_STATUS = RESCHEDULE_INTERVIEW_STATUS;
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,

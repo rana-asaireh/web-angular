@@ -207,7 +207,8 @@
 								((activeInterview && !interviewActionFromEditMode && canDoActionOnJobApplication) ||
 									hasActiveInterview) &&
 								isInterviewActionVisible &&
-								canDoActionOnJobApplication
+								canDoActionOnJobApplication &&
+								activeInterview?.status !== RESCHEDULE_INTERVIEW_STATUS.CANCELLED
 							"
 							(clicked)="openCancelModal()"
 							[disabled]="isLoading"
