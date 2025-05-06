@@ -12,5 +12,6 @@ export class AgencyCandidateModalComponent {
 	modelSchema: ModalWrapper = {
 		title: 'settings.agency_candidates',
 		isSubmitButtonShown: false,
+		scrollable: false,
 	};
 }

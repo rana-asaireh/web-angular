@@ -34,6 +34,7 @@ export class ExpiryDateModalComponent {
 		title: 'man_power_plan.select_expiry_date',
 		submitLabel: 'others.submit',
 		isCloseButtonShown: false,
+		scrollable: false,
 	};
 
 	submitForm(): void {

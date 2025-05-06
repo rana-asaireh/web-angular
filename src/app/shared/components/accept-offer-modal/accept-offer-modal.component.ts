@@ -90,6 +90,7 @@ export class AcceptOfferModalComponent implements OnInit, OnDestroy {
 				}) || this.config.labels.modalTitle,
 			submitLabel: this.config.labels.confirmButtonLabel,
 			isCloseButtonShown: true,
+			scrollable: false,
 		};
 		this.checkIfReasonRequired();
 	}
