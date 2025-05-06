@@ -100,7 +100,7 @@
         "view_candidate_details": "View Candidate details",
         "offer_approval": "Offer Approval",
         "cancel_interview": "Cancel Interview",
-        "are_yous_ure_you_want_to_cancel_this_interview": "Are you sure you want to cancel this interview?",
+        "are_yous_sure_you_want_to_cancel_this_interview": "Are you sure you want to cancel this interview?",
         "offer_approval_stage": "{{stageName}} Approval",
         "profile_approval": "Profile Approval",
         "candidate_information": "Candidate Information",
