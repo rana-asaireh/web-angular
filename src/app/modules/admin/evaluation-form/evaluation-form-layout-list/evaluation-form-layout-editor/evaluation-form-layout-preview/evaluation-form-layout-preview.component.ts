@@ -179,7 +179,7 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 					)
 					.replace(
 						/\$\{Candidate_Application_Id\}/g,
-						`<div >${this.interview?.job_application.application_reference_id || ''}</div>`,
+						`<div >${this.interview?.job_application?.application_reference_id || ''}</div>`,
 					)
 					.replace(
 						/\$\{Job_Grade\}/g,
