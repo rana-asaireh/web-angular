@@ -12,5 +12,5 @@ export const setCookieValue = ({
 	value: string;
 	expires: string;
 }) => {
-	document.cookie = cookieName + '=' + value + ';' + expires + ';path=/';
+	document.cookie = `${cookieName}=${value}; ${expires}; path=/`;
 };
