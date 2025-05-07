@@ -110,7 +110,7 @@ export class ServiceProviderService {
 	getPublicLoginProviders(): Observable<ActiveService[]> {
 		return new Observable(subscribe => {
 			this.http.get<ActiveService[]>(apiPaths.technical_settings.loginProviders).subscribe(providers => {
-				const ssoProviderIndex = providers.findIndex(provider => provider.name === LOGIN_PROVIDERS.SSO);
+				const ssoProviderIndex = providers.findIndex(({ name }) => name === LOGIN_PROVIDERS.SSO);
 				if (ssoProviderIndex > -1) {
 					const ssoProvider = providers[ssoProviderIndex];
 					this.validateSsoAccess({ ssoProvider }).subscribe(
@@ -153,8 +153,9 @@ export class ServiceProviderService {
 	 * to hide/show the SSO login button
 	 */
 	validateSsoAccess({ ssoProvider }: { ssoProvider: ActiveService }): Observable<Boolean> {
+		const ssoLoginUrl = ssoProvider.required_fields?.login_url;
 		return new Observable(subscribe => {
-			fetch(ssoProvider.required_fields?.login_url, { mode: 'no-cors' })
+			fetch(ssoLoginUrl, { mode: 'no-cors' })
 				.then(() => subscribe.next(true))
 				.catch(() => subscribe.next(false));
 		});
