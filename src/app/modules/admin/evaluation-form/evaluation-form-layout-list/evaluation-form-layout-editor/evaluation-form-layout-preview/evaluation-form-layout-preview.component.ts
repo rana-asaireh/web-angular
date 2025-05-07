@@ -166,6 +166,7 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 						/\$\{Job_Title\}/g,
 						`<div >${this.getFieldTranslation.transform(job_post, 'title') || basic_details?.title}</div>`,
 					)
+					// this variable is for getting last selected organization unit
 					.replace(
 						/\$\{Department\}/g,
 						`<div >${this.getFieldTranslation.transform(
@@ -181,6 +182,7 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 						/\$\{Candidate_Application_Id\}/g,
 						`<div >${this.interview?.job_application?.application_reference_id || ''}</div>`,
 					)
+					// This variable is for getting last selected salary scale unit
 					.replace(
 						/\$\{Job_Grade\}/g,
 						`<div >${this.getFieldTranslation.transform(
