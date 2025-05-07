@@ -81,7 +81,6 @@ export class ChecklistWithUploadFormComponent implements OnInit, OnChanges {
 							this.getChecklistValueByCategory(category._id),
 						),
 					);
-					console.log(this.categories);
 					this.emptyCheckList = !!this.categories?.find(category => category.check_list?.length);
 				}
 				this.loaded = true;
