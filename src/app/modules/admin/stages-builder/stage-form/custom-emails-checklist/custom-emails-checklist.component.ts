@@ -74,6 +74,7 @@ export class CustomEmailsChecklistComponent implements OnChanges {
 		label: 'settings.stages_builder.medical_checkup_candidate_custom_email',
 		options: [],
 		config: {},
+		validations: { exists: true },
 	};
 	medicalCheckupHospitalCustomEmail: DynamicInput = {
 		key: 'medical_checkup_hospital_custom_email',
@@ -81,6 +82,7 @@ export class CustomEmailsChecklistComponent implements OnChanges {
 		label: 'settings.stages_builder.medical_checkup_hospital_custom_email',
 		options: [],
 		config: {},
+		validations: { exists: true },
 	};
 	moveNextStageCandidateCustomEmail: DynamicInput = {
 		key: 'move_next_stage_candidate_custom_email',
@@ -96,6 +98,7 @@ export class CustomEmailsChecklistComponent implements OnChanges {
 		label: 'settings.stages_builder.incharge_second_level_candidate_custom_email',
 		options: [],
 		config: {},
+		validations: { exists: true },
 	};
 	moveNextStageInchargeCustomEmail: DynamicInput = {
 		key: 'move_next_stage_incharge_custom_email',
@@ -103,6 +106,7 @@ export class CustomEmailsChecklistComponent implements OnChanges {
 		label: 'settings.stages_builder.move_next_stage_incharge_custom_email',
 		options: [],
 		config: {},
+		validations: { exists: true },
 	};
 	moveNextStageInchargeSecondLevelCustomEmail: DynamicInput = {
 		key: 'move_next_stage_incharge_second_Level_custom_email',
@@ -110,6 +114,7 @@ export class CustomEmailsChecklistComponent implements OnChanges {
 		label: 'settings.stages_builder.move_next_stage_incharge_second_Level_custom_email',
 		options: [],
 		config: {},
+		validations: { exists: true },
 	};
 	sharedWithAgencyCustomEmail: DynamicInput = {
 		key: 'shared_with_agency_custom_email',
@@ -117,6 +122,7 @@ export class CustomEmailsChecklistComponent implements OnChanges {
 		label: 'settings.stages_builder.shared_with_agency_custom_email',
 		options: [],
 		config: {},
+		validations: { exists: true },
 	};
 	sendMovedtoNextInChargeCustomEmailCheckbox: DynamicInput = {
 		key: 'checklist_next_incharge_custom_email_enabled',
@@ -132,6 +138,7 @@ export class CustomEmailsChecklistComponent implements OnChanges {
 		label: 'settings.stages_builder.move_next_stage_incharge_custom_email',
 		options: [],
 		config: {},
+		validations: { exists: true },
 	};
 	keyReference = 0;
 
