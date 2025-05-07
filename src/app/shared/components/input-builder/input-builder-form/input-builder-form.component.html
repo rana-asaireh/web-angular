@@ -6,13 +6,13 @@
 					>{{ 'settings.form_builder.input_type' | translate }}
 					<hyr-required-field-indicator></hyr-required-field-indicator>
 				</span>
-				<hyr-form-input
-					*ngIf="isSensitiveCheckboxShown"
-					[input]="isSensitiveDataCheckbox"
-					[form]="formGroup"
-					(checkboxUpdated)="isSensitiveDataUpdated()"
-				></hyr-form-input>
 				<div class="d-flex gap-2">
+					<hyr-form-input
+						*ngIf="isSensitiveCheckboxShown"
+						[input]="isSensitiveDataCheckbox"
+						[form]="formGroup"
+						(checkboxUpdated)="isSensitiveDataUpdated()"
+					></hyr-form-input>
 					<hyr-dynamic-input-painter
 						*ngIf="isJoiningDateCheckBoxShown"
 						[inputData]="joningDateCheckBox"

@@ -899,6 +899,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		this.resetInputValidations();
 		this.checkIfCanShowSensitiveCheckbox();
 		this.checkIfCanShowJoiningDateCheckbox();
+		this.checkIfCanShowJoiningDateTimeCheckbox();
 		this.inputTypeChanged.emit($event);
 	}
 
