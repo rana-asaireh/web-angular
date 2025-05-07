@@ -408,6 +408,17 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				};
 			}
 
+			if (
+				this.item.input_definition?.type !== DYNAMIC_DOCUMENT &&
+				this.item.input_definition?.is_joining_date_time &&
+				this.itemValue?.time
+			) {
+				this.time = {
+					...this.time,
+					answer: [this.itemValue.time],
+				};
+			}
+
 			if (this.item.document && this.item.input_definition) {
 				// this is necessary because old document items were stored with input_definition
 				this.item.input_definition = undefined;
@@ -512,7 +523,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				},
 			);
 			this.checklistItemUpdated.emit();
-			if (this.item?.input_definition?.is_joining_date) {
+			if (this.item?.input_definition?.is_joining_date || this.item?.input_definition?.is_joining_date_time) {
 				this.initializeDateInput();
 			}
 		});
@@ -1147,6 +1158,29 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		}
 		if (this.isReferenceCheckType) {
 			return generateReferenceCheckAnswer({ formValue: this.formGroup?.getRawValue()?.referrersFormArray });
+		}
+
+		if (this.item.input_definition?.is_joining_date_time) {
+			const dateValue = formValues?.[this.item.input_definition.label];
+			const timeValue = formValues?.time;
+
+			if (
+				dateValue?.year &&
+				dateValue?.month &&
+				dateValue?.day &&
+				timeValue?.hour != null &&
+				timeValue?.minute != null
+			) {
+				return [
+					{
+						year: dateValue.year,
+						month: dateValue.month,
+						day: dateValue.day,
+						hour: +timeValue.hour,
+						minute: +timeValue.minute,
+					},
+				];
+			}
 		}
 		return [formValues[this.item.input_definition?.label || '']];
 	}

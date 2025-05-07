@@ -108,11 +108,13 @@
 					></hyr-dynamic-input-painter>
 
 					<ng-container *ngIf="item.input_definition?.is_joining_date_time">
-						<hyr-dynamic-input-painter
-							[inputData]="time"
-							[formGroup]="formGroup"
-							[disabled]="!enabledChecklistItem || !editableMode"
-						></hyr-dynamic-input-painter>
+						<div class="mt-2">
+							<hyr-dynamic-input-painter
+								[inputData]="time"
+								[formGroup]="formGroup"
+								[disabled]="!enabledChecklistItem || !editableMode"
+							></hyr-dynamic-input-painter>
+						</div>
 					</ng-container>
 				</div>
 
