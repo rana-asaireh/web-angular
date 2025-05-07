@@ -200,7 +200,10 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 
 	handleStandardInputDefinition(): void {
 		const inputDefinition = this.item.input_definition;
-		if (inputDefinition?.type === INPUT_BUILDER_TYPES.DATE && inputDefinition?.is_joining_date) {
+		if (
+			inputDefinition?.type === INPUT_BUILDER_TYPES.DATE &&
+			(inputDefinition?.is_joining_date || inputDefinition?.is_joining_date_time)
+		) {
 			this.handleJoiningDate();
 		} else {
 			this.setupChecklistItemInputDefinition();
@@ -267,7 +270,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			validations: { ...inputDefinition?.validations, min: generateDateObject(new Date()) },
 			config: {
 				...inputDefinition?.config,
-				...(inputDefinition?.is_joining_date && {
+				...((inputDefinition?.is_joining_date || inputDefinition?.is_joining_date_time) && {
 					markDisabled: (date: NgbDate): boolean => {
 						return this.joiningDateInputService.checkDisabledDates({
 							dateValue: date,
