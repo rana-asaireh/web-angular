@@ -304,8 +304,13 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			this.lastAction = this.getLastItem(this.itemValue?.actions || []) as ChecklistAction;
 			if (this.item?.input_definition) {
 				// update item answer
-				this.item.input_definition.answer = this.lastAction?.input_definition.answer;
-				this.item.input_definition.comment = this.lastAction?.input_definition.comment;
+				if (this.lastAction?.input_definition.answer?.length) {
+					this.item.input_definition.answer = this.lastAction?.input_definition.answer;
+					this.item.input_definition.comment = this.lastAction?.input_definition.comment;
+				} else {
+					this.formGroup?.get(this.item?.input_definition?.label)?.reset();
+					this.formGroup?.get('referrersFormArray')?.reset();
+				}
 				setTimeout(() => {
 					if (this.item?.input_definition?.answer?.[0] && this.isVisaDropdown && this.needsVisa) {
 						// reload visa after answer change
@@ -500,10 +505,6 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				},
 			);
 			this.checklistItemUpdated.emit();
-			if (!accepted && this.isReferenceCheckType) {
-				const referenceArray = this.formGroup?.get('referrersFormArray') as FormArray;
-				referenceArray.reset();
-			}
 			if (this.item?.input_definition?.is_joining_date) {
 				this.initializeDateInput();
 			}
