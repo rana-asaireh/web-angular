@@ -6,6 +6,11 @@
 					>{{ 'settings.form_builder.input_type' | translate }}
 					<hyr-required-field-indicator></hyr-required-field-indicator>
 				</span>
+				<hyr-dynamic-input-painter
+					*ngIf="isSecondaryEmailCheckBoxShown"
+					[inputData]="isSecondaryEmailCheckbox"
+					[formGroup]="formGroup"
+				></hyr-dynamic-input-painter>
 				<hyr-form-input
 					*ngIf="isSensitiveCheckboxShown"
 					[input]="isSensitiveDataCheckbox"
