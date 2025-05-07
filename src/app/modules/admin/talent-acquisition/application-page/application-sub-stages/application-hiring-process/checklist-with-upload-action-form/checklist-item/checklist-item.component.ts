@@ -109,6 +109,18 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			withDeleted: true,
 		},
 	};
+	time: DynamicInput = {
+		key: 'time',
+		label: 'talent_acquisition.time',
+		type: INPUT_BUILDER_TYPES.TIME_PICKER,
+		config: {
+			meridian: true,
+			spinners: false,
+		},
+		validations: {
+			exists: true,
+		},
+	};
 	isLoading = false;
 	haveApprovers = false;
 	DEFAULT_DATE_TIME_FORMAT = DEFAULT_DATE_TIME_FORMAT;
