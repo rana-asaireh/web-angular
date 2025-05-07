@@ -62,6 +62,11 @@ export class ChecklistWithUploadModalComponent implements OnInit {
 			}) || false;
 	}
 
+	checklistItemUpdated(): void {
+		this.hasAction = true;
+		this.loadChecklistValues();
+	}
+
 	loadChecklistValues(): void {
 		this.checklistActionService.getChecklistValues(this.application._id, this.currentStage?._id || '').subscribe(
 			(response: ChecklistResponse[]) => {
@@ -81,7 +86,6 @@ export class ChecklistWithUploadModalComponent implements OnInit {
 
 	onCloseButtonClicked(): void {
 		if (this.hasAction) {
-			console.log('done 0');
 			this.actionPerformed.emit();
 		}
 	}

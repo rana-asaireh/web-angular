@@ -21,7 +21,7 @@
 								[currentStage]="currentStage"
 								[application]="application"
 								[checklistValues]="checklistValues[category._id]"
-								(checklistItemUpdated)="hasAction = true; loadChecklistValues()"
+								(checklistItemUpdated)="checklistItemUpdated()"
 								[jobPost]="jobPost"
 							></hyr-checklist-category>
 						</div>
