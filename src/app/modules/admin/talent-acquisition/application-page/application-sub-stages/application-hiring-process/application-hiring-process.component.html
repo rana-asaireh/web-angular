@@ -203,13 +203,7 @@
 						>
 						</hyr-button>
 						<hyr-button
-							*ngIf="
-								((activeInterview && !interviewActionFromEditMode && canDoActionOnJobApplication) ||
-									hasActiveInterview) &&
-								isInterviewActionVisible &&
-								canDoActionOnJobApplication &&
-								activeInterview?.status !== RESCHEDULE_INTERVIEW_STATUS.CANCELLED
-							"
+							*ngIf="shouldShowInterviewActions()"
 							(clicked)="openCancelModal()"
 							[disabled]="isLoading"
 							[label]="'talent_acquisition.cancel_interview'"

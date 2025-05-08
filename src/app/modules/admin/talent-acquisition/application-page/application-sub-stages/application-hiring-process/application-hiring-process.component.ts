@@ -517,6 +517,16 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 		}
 	}
 
+	shouldShowInterviewActions(): boolean {
+		return (
+			((this.activeInterview && !this.interviewActionFromEditMode && this.canDoActionOnJobApplication) ||
+				this.hasActiveInterview) &&
+			this.isInterviewActionVisible &&
+			this.canDoActionOnJobApplication &&
+			this.activeInterview?.status !== RESCHEDULE_INTERVIEW_STATUS.CANCELLED
+		);
+	}
+
 	sendInvitation(resendInvitation: boolean): void {
 		this.isLoading = true;
 		const jobSeeker = this.application?.jobseeker;
