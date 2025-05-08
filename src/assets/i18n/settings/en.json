@@ -1669,7 +1669,7 @@
         "visibility" : "Visibility",
         "visible_to_internal_data_hub_view" : "Visible for Internal Data Hub View",
         "is_sensitive_data": "Sensitive Data",
-        "is_secondary_email": "Use as Secondary Eemail",
+        "is_secondary_email": "Use as Secondary Email",
         "career_fair":"Career Fair",
         "today":"Today",
         "confirmation_body_for_sensitive_data" : "Are you sure you want to convert this data to sensitive?",
