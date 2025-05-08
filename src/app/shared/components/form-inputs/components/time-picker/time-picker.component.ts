@@ -167,6 +167,7 @@ export class TimePickerComponent implements OnInit, OnChanges {
 		) {
 			Object.values(TIME_PICKER_KEYS).forEach(key => {
 				this.timeModel[key] = Number(this.formKeyControl?.value?.[key]);
+				this.timeModel.hourIn12Format = convertTo12HFormat(this.timeModel.hour);
 			});
 		} else {
 			this.initializeTimeModel();

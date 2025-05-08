@@ -413,13 +413,9 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 
 			if (
 				this.item.input_definition?.type !== DYNAMIC_DOCUMENT &&
-				this.item.input_definition?.is_joining_date_time &&
-				this.itemValue?.time
+				this.item.input_definition?.is_joining_date_time
 			) {
-				this.time = {
-					...this.time,
-					answer: [this.itemValue.time],
-				};
+				this.extractTimeFromAnswer();
 			}
 
 			if (this.item.document && this.item.input_definition) {
@@ -1164,27 +1160,10 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		}
 
 		if (this.item.input_definition?.is_joining_date_time) {
-			const dateValue = formValues?.[this.item.input_definition.label];
-			const timeValue = formValues?.time;
-
-			if (
-				dateValue?.year &&
-				dateValue?.month &&
-				dateValue?.day &&
-				timeValue?.hour != null &&
-				timeValue?.minute != null
-			) {
-				return [
-					{
-						year: dateValue.year,
-						month: dateValue.month,
-						day: dateValue.day,
-						hour: +timeValue.hour,
-						minute: +timeValue.minute,
-					},
-				];
-			}
+			const { label } = this.item.input_definition;
+			return this.buildJoiningDateTimeAnswer({ formValue: this.formGroup?.value, label }) ?? [];
 		}
+
 		return [formValues[this.item.input_definition?.label || '']];
 	}
 
@@ -1335,5 +1314,61 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 					});
 			})
 			.catch(() => {});
+	}
+
+	extractTimeFromAnswer() {
+		const inputDefinition = this.item?.input_definition;
+		const timeAnswer = inputDefinition?.answer?.[0];
+
+		if (!timeAnswer) {
+			return;
+		}
+
+		const timeObject = typeof timeAnswer === 'string' ? JSON.parse(timeAnswer) : timeAnswer;
+		const { hour, minute } = timeObject || {};
+
+		if (typeof hour === 'number' && typeof minute === 'number') {
+			this.time = { ...this.time, answer: [timeObject] };
+		}
+	}
+
+	buildJoiningDateTimeAnswer({
+		formValue,
+		label,
+	}: {
+		formValue: Record<string, { year?: number; month?: number; day?: number }> & {
+			time?: { hour?: string; minute?: string };
+		};
+		label: string;
+	}): {
+		year: number;
+		month: number;
+		day: number;
+		hour: number;
+		minute: number;
+		second: number;
+	}[] {
+		const date = formValue[label];
+		const time = formValue.time;
+
+		const { year, month, day } = date || {};
+		const { hour: hourStr, minute: minuteStr } = time || {};
+
+		const hour = Number(hourStr);
+		const minute = Number(minuteStr);
+
+		if ([year, month, day, hour, minute].every(v => typeof v === 'number' && Number.isFinite(v))) {
+			return [
+				{
+					year: year ?? 0,
+					month: month ?? 0,
+					day: day ?? 0,
+					hour: hour ?? 0,
+					minute: minute ?? 0,
+					second: 0,
+				},
+			];
+		}
+		return [];
 	}
 }
