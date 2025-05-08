@@ -639,7 +639,6 @@
         "invite_to_assessment": "Invite To Assessment",
         "re_invite_to_assessment": "Re-Invite to Assessment",
         "invitation_to_assessment_sent": "Invitation to assessment sent",
-        "interview_already_cancelled": "This interview has already been canceled.",
         "interview_cancelled_successfully": "interview canceled successfully",
         "you_must_select_a_future_date_and_time": "You must select a future date and time",
         "assessments": {

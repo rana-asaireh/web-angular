@@ -1034,31 +1034,26 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 		modalReference.componentInstance.confirmationType = 'submit';
 		modalReference.result.then(
 			() => {
-				if (!this.activeInterview?._id) {
-					return;
-				}
-				if (this.activeInterview.status === RESCHEDULE_INTERVIEW_STATUS.CANCELLED) {
-					this.toastService.showToastMessage({
-						message: this.translateService.instant('talent_acquisition.interview_already_cancelled'),
-						isWarning: true,
-					});
-					return;
-				}
-				this.isLoading = true;
-				this.talentAcquisitionService.cancelInterview({ applicationId: this.activeInterview?._id }).subscribe({
-					next: updatedInterview => {
-						this.activeInterview = updatedInterview;
-						this.toastService.showToastMessage({
-							message: this.translateService.instant(
-								'talent_acquisition.interview_cancelled_successfully',
-							),
+				if (this.activeInterview?._id) {
+					this.isLoading = true;
+					this.talentAcquisitionService
+						.cancelInterview({ applicationId: this.activeInterview?._id })
+						.subscribe({
+							next: updatedInterview => {
+								this.activeInterview = updatedInterview;
+								this.toastService.showToastMessage({
+									message: this.translateService.instant(
+										'talent_acquisition.interview_cancelled_successfully',
+									),
+								});
+							},
+							complete: () => {
+								this.isLoading = false;
+							},
 						});
-					},
-					complete: () => {
-						this.isLoading = false;
-					},
-				});
+				}
 			},
+
 			() => {
 				this.isLoading = false;
 			},
