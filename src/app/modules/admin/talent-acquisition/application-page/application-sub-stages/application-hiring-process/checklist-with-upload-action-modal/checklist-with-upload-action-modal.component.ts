@@ -26,7 +26,7 @@ export class ChecklistWithUploadModalComponent implements OnInit {
 	modalSchema!: ModalWrapper;
 	showEmptyMessage = false;
 	categories: ActionCategory[] = [];
-	hasAction = false;
+	hasChanges = false;
 
 	constructor(
 		public activeModal: NgbActiveModal,
@@ -63,7 +63,7 @@ export class ChecklistWithUploadModalComponent implements OnInit {
 	}
 
 	checklistItemUpdated(): void {
-		this.hasAction = true;
+		this.hasChanges = true;
 		this.loadChecklistValues();
 	}
 
@@ -85,7 +85,7 @@ export class ChecklistWithUploadModalComponent implements OnInit {
 	}
 
 	onCloseButtonClicked(): void {
-		if (this.hasAction) {
+		if (this.hasChanges) {
 			this.actionPerformed.emit();
 		}
 	}

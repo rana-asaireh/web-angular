@@ -75,7 +75,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 	@Input() websiteSettings: WebsiteSettings | undefined;
 	@Input() showOn = 'lg';
 	@Input() primaryActionKeys: string[] = [];
-	@Input() isSharedApplicantPage = false;
+	@Input() isMoveSharedApplicant = false;
 	@Output() tagsAdded = new EventEmitter<any>();
 	@Output() removedFromFolder = new EventEmitter<any>();
 	@Output() actionPerformed = new EventEmitter<{ actionName: string } | undefined>();
@@ -922,7 +922,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 		htmlProfile: string;
 		move_shared_applicant?: boolean;
 	}): void {
-		result.move_shared_applicant = this.isSharedApplicantPage;
+		result.move_shared_applicant = this.isMoveSharedApplicant;
 		this.talentAcquisitionService.moveToStage(result).subscribe(() => {
 			this.toastService.show(this.translateService.instant('talent_acquisition.candidate_moved_successfully'), {
 				classname: 'bg-success text-light',
