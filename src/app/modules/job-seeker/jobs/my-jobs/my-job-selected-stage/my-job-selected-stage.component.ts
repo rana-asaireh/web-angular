@@ -12,6 +12,7 @@ import { JobsService } from '../../services/jobs.service';
 })
 export class MyJobSelectedStageComponent implements OnInit, AfterViewInit {
 	@Input() jobItem!: Applicant;
+	@Input() hasChecklistItems = false;
 	form: FormGroup = new FormGroup({});
 	documentList: ListItem[] = [];
 	stageActionId = '';

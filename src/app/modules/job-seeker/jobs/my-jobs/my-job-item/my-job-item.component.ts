@@ -59,6 +59,7 @@ export class MyJobItemComponent implements OnInit, OnChanges {
 	acceptingInterview = false;
 	rejectingInterview = false;
 	canCandidateSuggestInterviewDateOnReject = false;
+	hasChecklistItems = false;
 
 	constructor(
 		private currentUserService: CurrentUserService,
@@ -293,5 +294,9 @@ export class MyJobItemComponent implements OnInit, OnChanges {
 				},
 			},
 		];
+	}
+
+	onChecklistLoaded(hasItems: boolean): void {
+		this.hasChecklistItems = hasItems;
 	}
 }
