@@ -437,7 +437,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 		this.interviewForm?.get('interviewChannel')?.setValue(INTERVIEW_CHANNEL.ONLINE);
 	}
 
-	isInterviewActive(acceptedStatus = true): boolean {
+	isInterviewActive({ acceptedStatus = true }: { acceptedStatus?: boolean }): boolean {
 		return !!(
 			this.activeInterviewResponse &&
 			this.activeInterviewResponse?.accepted === acceptedStatus &&
@@ -1156,7 +1156,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 		this.viewInterviewersCalendarClicked.emit(this.interviewForm.value.interviewers || []);
 	}
 
-	openReasonModal(reason: string | undefined): void {
+	openReasonModal(reason?: string): void {
 		const modalReference = this.modalService.open(ModalComponent);
 		modalReference.componentInstance.header = this.translateService.instant('talent_acquisition.reason_v2');
 		modalReference.componentInstance.isSubmitButtonShown = false;
