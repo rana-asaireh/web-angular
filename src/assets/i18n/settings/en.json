@@ -1679,6 +1679,7 @@
         "visibility" : "Visibility",
         "visible_to_internal_data_hub_view" : "Visible for Internal Data Hub View",
         "is_sensitive_data": "Sensitive Data",
+        "is_secondary_email": "Use as Secondary Email",
         "career_fair":"Career Fair",
         "today":"Today",
         "confirmation_body_for_sensitive_data" : "Are you sure you want to convert this data to sensitive?",
@@ -1848,6 +1849,7 @@
             "restore_form_modal_text": "Are you sure you want to restore {{category}}?"
         },
         "reference_check": "Reference Check",
+        "employee_email": "Employment Email",
         "maximum_number_of_references": "Maximum Number Of References",
          "view_calender":"View Calendar",
          "joining_date":"Joining Date"

@@ -33,6 +33,7 @@ import {
 	DOC_EXTENSIONS,
 	DROPDOWN_VALUES_SECTION_TYPES,
 	DYNAMIC_DOCUMENT,
+	EMPLOYEE_EMAIL,
 	INPUT_BUILDER_TYPES,
 	IS_EXPORTABLE_ALLOW_LIST,
 	PDF_EXTENSIONS,
@@ -107,6 +108,14 @@ export class StageChecklistItemFormComponent implements OnInit {
 	isSensitiveDataCheckbox: DynamicInput = {
 		key: 'is_sensitive_data',
 		label: 'settings.form_builder.is_sensitive_data',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+		},
+	};
+	isSecondaryEmailCheckbox: DynamicInput = {
+		key: 'is_secondary_email',
+		label: 'settings.form_builder.is_secondary_email',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {
 			hideTopLabel: true,
@@ -500,8 +509,18 @@ export class StageChecklistItemFormComponent implements OnInit {
 			key: COMPOSITE,
 			value: COMPOSITE,
 		},
+		{
+			key: EMPLOYEE_EMAIL,
+			value: EMPLOYEE_EMAIL,
+		},
 	];
-	multiInchargeAvailableInputs = [{ key: DYNAMIC_DOCUMENT, value: DYNAMIC_DOCUMENT }];
+	multiInchargeAvailableInputs = [
+		{ key: DYNAMIC_DOCUMENT, value: DYNAMIC_DOCUMENT },
+		{
+			key: EMPLOYEE_EMAIL,
+			value: EMPLOYEE_EMAIL,
+		},
+	];
 	availableAdditionalInputOptions = this.additionalInputOptions;
 	selectedUsers: string[] = [];
 	officers: Option[] = [];
@@ -522,6 +541,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 	salaryScaleLevelsSchemas: DynamicInput[] = [];
 	currentLanguage = '';
 	REFERENCE_CHECK = REFERENCE_CHECK;
+	EMPLOYEE_EMAIL = EMPLOYEE_EMAIL;
 	compositeInputFields: DynamicInput[] = [];
 	approversList = [
 		'recruiterCanConfirm',
