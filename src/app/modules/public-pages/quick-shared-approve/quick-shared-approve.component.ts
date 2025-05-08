@@ -303,6 +303,7 @@ export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 					);
 					this.showPublicAction = false;
 					this.automaticallyNavigateToDefaultUserPage();
+					this.sharedProfileActionModal?.close();
 					subscribe.next();
 				})
 				.add(() => this.setSharedProfileActionModalLoading({ isLoading: false }));
@@ -318,6 +319,7 @@ export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 					);
 					this.showPublicAction = false;
 					this.automaticallyNavigateToDefaultUserPage();
+					this.sharedProfileActionModal?.close();
 					subscribe.next();
 				})
 				.add(() => this.setSharedProfileActionModalLoading({ isLoading: false }));
