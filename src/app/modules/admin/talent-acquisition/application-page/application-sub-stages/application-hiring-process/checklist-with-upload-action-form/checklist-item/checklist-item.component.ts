@@ -304,11 +304,13 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			this.lastAction = this.getLastItem(this.itemValue?.actions || []) as ChecklistAction;
 			if (this.item?.input_definition) {
 				// update item answer
-				if (this.lastAction?.input_definition.answer?.length) {
-					this.item.input_definition.answer = this.lastAction?.input_definition.answer;
-					this.item.input_definition.comment = this.lastAction?.input_definition.comment;
+				const lastInputDef = this.lastAction?.input_definition;
+				const itemInputDef = this.item?.input_definition;
+				if (lastInputDef?.answer?.length) {
+					itemInputDef.answer = lastInputDef.answer;
+					itemInputDef.comment = lastInputDef.comment;
 				} else {
-					this.formGroup?.get(this.item?.input_definition?.label)?.reset();
+					this.formGroup?.get(itemInputDef?.label)?.reset();
 					this.formGroup?.get('referrersFormArray')?.reset();
 				}
 				setTimeout(() => {
