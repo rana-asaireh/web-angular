@@ -1357,14 +1357,14 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		const hour = Number(hourStr);
 		const minute = Number(minuteStr);
 
-		if ([year, month, day, hour, minute].every(v => typeof v === 'number' && Number.isFinite(v))) {
+		if ([year, month, day, hour, minute].every(v => typeof v === 'number' && Number.isFinite(v) && v > 0)) {
 			return [
 				{
 					year: year ?? 0,
 					month: month ?? 0,
 					day: day ?? 0,
-					hour: hour ?? 0,
-					minute: minute ?? 0,
+					hour,
+					minute,
 					second: 0,
 				},
 			];
