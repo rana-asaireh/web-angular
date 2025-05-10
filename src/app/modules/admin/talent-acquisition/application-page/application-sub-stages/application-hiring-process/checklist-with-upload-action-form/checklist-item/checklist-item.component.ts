@@ -415,7 +415,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				this.item.input_definition?.type !== DYNAMIC_DOCUMENT &&
 				this.item.input_definition?.is_joining_date_time
 			) {
-				this.extractTimeFromAnswer();
+				this.time = { ...this.time, answer: this.item?.input_definition?.answer };
 			}
 
 			if (this.item.document && this.item.input_definition) {
@@ -1316,22 +1316,6 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			.catch(() => {});
 	}
 
-	extractTimeFromAnswer() {
-		const inputDefinition = this.item?.input_definition;
-		const timeAnswer = inputDefinition?.answer?.[0];
-
-		if (!timeAnswer) {
-			return;
-		}
-
-		const timeObject = typeof timeAnswer === 'string' ? JSON.parse(timeAnswer) : timeAnswer;
-		const { hour, minute } = timeObject || {};
-
-		if (typeof hour === 'number' && typeof minute === 'number') {
-			this.time = { ...this.time, answer: [timeObject] };
-		}
-	}
-
 	buildJoiningDateTimeAnswer({
 		formValue,
 		label,
@@ -1357,18 +1341,15 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		const hour = Number(hourStr);
 		const minute = Number(minuteStr);
 
-		if ([year, month, day, hour, minute].every(v => typeof v === 'number' && Number.isFinite(v) && v > 0)) {
-			return [
-				{
-					year: year ?? 0,
-					month: month ?? 0,
-					day: day ?? 0,
-					hour,
-					minute,
-					second: 0,
-				},
-			];
-		}
-		return [];
+		return [
+			{
+				year: year ?? 0,
+				month: month ?? 0,
+				day: day ?? 0,
+				hour,
+				minute,
+				second: 0,
+			},
+		];
 	}
 }

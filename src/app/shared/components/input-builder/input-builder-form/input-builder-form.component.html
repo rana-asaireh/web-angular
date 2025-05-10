@@ -17,11 +17,13 @@
 						*ngIf="isJoiningDateCheckBoxShown"
 						[inputData]="joningDateCheckBox"
 						[formGroup]="formGroup"
+						(checkboxUpdated)="onJoiningCheckboxChange({ isJoiningDate: true })"
 					></hyr-dynamic-input-painter>
 					<hyr-dynamic-input-painter
 						*ngIf="isJoiningDateTimeCheckBoxShown"
 						[inputData]="joningDateTimeCheckBox"
 						[formGroup]="formGroup"
+						(checkboxUpdated)="onJoiningCheckboxChange({ isJoiningDate: false })"
 					></hyr-dynamic-input-painter>
 				</div>
 			</div>

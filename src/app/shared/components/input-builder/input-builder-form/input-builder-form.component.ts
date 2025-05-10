@@ -675,7 +675,6 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		this.checkIfCanShowSensitiveCheckbox();
 		this.checkIfCanShowJoiningDateCheckbox();
 		this.checkIfCanShowJoiningDateTimeCheckbox();
-		this.initializeJoiningDateCheckboxes();
 		this.disableOtherJoiningDateCheckbox();
 	}
 
@@ -1103,18 +1102,18 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		});
 	}
 
-	initializeJoiningDateCheckboxes(): void {
-		this.formGroup.addControl('is_joining_date', new FormControl(this.joningDateCheckBox?.value || false));
-		this.formGroup.addControl('is_joining_date_time', new FormControl(this.joningDateTimeCheckBox?.value || false));
-
-		const isJoiningDate = this.joningDateCheckBox?.value;
-		const isJoiningDateTime = this.joningDateTimeCheckBox?.value;
+	onJoiningCheckboxChange({ isJoiningDate }: { isJoiningDate: boolean }): void {
+		const joiningDateControl = this.formGroup.get('is_joining_date');
+		const joiningDateTimeControl = this.formGroup.get('is_joining_date_time');
 
 		if (isJoiningDate) {
-			this.formGroup.get('is_joining_date_time')?.disable({ emitEvent: false });
-		}
-		if (isJoiningDateTime) {
-			this.formGroup.get('is_joining_date')?.disable({ emitEvent: false });
+			joiningDateTimeControl?.setValue(false);
+			joiningDateTimeControl?.disable();
+			joiningDateControl?.enable();
+		} else {
+			joiningDateControl?.setValue(false);
+			joiningDateControl?.disable();
+			joiningDateTimeControl?.enable();
 		}
 	}
 
