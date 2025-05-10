@@ -11,3 +11,22 @@ export interface Currency {
 	__v: number;
 	translations: Translation;
 }
+
+export interface CurrencyExchangeSettings {
+	_id: string;
+	name?: string;
+	from_currency: Currency;
+	to_currency: Currency;
+	exchange_rate: number;
+	created_at?: string;
+	updated_at?: string;
+	deleted: boolean;
+}
+
+export interface CurrencyExchangeList {
+	page: number;
+	docs: CurrencyExchangeSettings[];
+	totalDocs: number;
+	limit: number;
+	totalPages: number;
+}

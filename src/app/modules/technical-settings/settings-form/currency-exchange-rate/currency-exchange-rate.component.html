@@ -1,0 +1,52 @@
+<div class="d-flex flex-column">
+	<hyr-page-header-wrapper [canShowSearch]="true" (resetSearch)="reset($event)">
+		<ng-template #item>
+			<hyr-shared-filters
+				class="mr-lg-1 w-lg-100"
+				[filter]="selectedFilter"
+				(formSubmitted)="searchSubmitted($event)"
+			></hyr-shared-filters>
+			<hyr-button
+				size="btn-lg"
+				label="others.create_new_v2"
+				[block]="true"
+				class="w-lg-100"
+				icon="ri-add-circle-fill"
+				routerLink="./create"
+			>
+			</hyr-button>
+		</ng-template>
+	</hyr-page-header-wrapper>
+	<div class="d-flex flex-wrap row-gap-2 mx-n2 py-3" *ngIf="currencyExchangeList && currencyExchangeList.docs.length">
+		<ng-container *ngFor="let currencyExchange of currencyExchangeList.docs">
+			<hyr-primary-card-wrapper [showHeader]="false" class="col-12 col-lg-6 px-2" [withPadding]="false">
+				<ng-template #itemTemplate>
+					<hyr-list-card
+						[label]="currencyExchange.name"
+						[showActiveLabel]="false"
+						[id]="currencyExchange._id"
+						[deleted]="currencyExchange.deleted"
+						[canDelete]="true"
+						[canRestore]="true"
+						[canEdit]="!currencyExchange.deleted"
+						(edit)="onEditCurrencyExchange({currencyExchange})"
+						(delete)="onDeleteCurrencyExchange({currencyExchange})"
+						iconClass="ri-file-text-line"
+						[createdOn]="currencyExchange?.created_at"
+					></hyr-list-card>
+				</ng-template>
+			</hyr-primary-card-wrapper>
+		</ng-container>
+	</div>
+	<hyr-no-results-found
+		[noResultsFound]="!currencyExchangeList || !currencyExchangeList.docs.length"
+	></hyr-no-results-found>
+	<hyr-pagination
+		*ngIf="currencyExchangeList"
+		(valueChange)="changePage($event)"
+		[page]="paginationService.pagination.page"
+		[collectionSize]="paginationService.pagination.collectionSize"
+		[pageSize]="paginationService.pagination.pageSize"
+		class="d-flex align-items-end justify-content-end flex-fill text-capitalize"
+	></hyr-pagination>
+</div>
