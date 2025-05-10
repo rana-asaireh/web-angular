@@ -101,7 +101,9 @@ export class AuditLogComponent implements OnInit, OnDestroy {
 			})
 			.subscribe(
 				(data: AuditLog[]) => {
+					// If there is no data returned
 					if (!data.length) {
+						// If we have Prev_id, we went back before first page, reset ids
 						if (queryParams.prev_id) {
 							this.isPrevPageLoading = false;
 							return this.updatePaginationParams({
@@ -109,6 +111,7 @@ export class AuditLogComponent implements OnInit, OnDestroy {
 								prev_id: undefined,
 							});
 						} else if (queryParams.next_id) {
+							// if we have next_id we went after last page, go back to the previous id and hide next button
 							this.isNextPageLoading = false;
 							this.showNextButton = false;
 							this.location.back();
