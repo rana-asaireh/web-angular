@@ -150,7 +150,6 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 	isWeightedFormActionVisible = false;
 	getWeightedFormSubscription: Subscription = new Subscription();
 	RESCHEDULE_INTERVIEW_STATUS = RESCHEDULE_INTERVIEW_STATUS;
-	canShowCancelInterviewButton = false;
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -428,7 +427,6 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 					}
 					this.interviewActionFromEditMode = !interviewsHistory?.length || !interviewsHistory?.[0]?.active;
 					this.isLoadingActiveInterview = false;
-					this.checkCanShowCancelInterviewButton();
 				},
 				() => {
 					this.isLoadingActiveInterview = false;
@@ -517,15 +515,6 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 				},
 			);
 		}
-	}
-
-	checkCanShowCancelInterviewButton(): void {
-		this.canShowCancelInterviewButton =
-			((this.activeInterview && !this.interviewActionFromEditMode && this.canDoActionOnJobApplication) ||
-				this.hasActiveInterview) &&
-			this.isInterviewActionVisible &&
-			this.canDoActionOnJobApplication &&
-			this.activeInterview?.status !== RESCHEDULE_INTERVIEW_STATUS.CANCELLED;
 	}
 
 	sendInvitation(resendInvitation: boolean): void {
