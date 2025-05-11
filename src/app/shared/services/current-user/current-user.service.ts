@@ -229,8 +229,8 @@ export class CurrentUserService {
 		if (rememberUser) {
 			this.localStorageService.setLocalStorageItem('user', JSON.stringify(userData));
 			this.updatedCurrentUser(JSON.parse(localStorage.getItem('user') as any));
-			const oneMonthMs = 30 * 24 * 60 * 60 * 1000;
-			this.setUserDataCookie({ userData, noOfDays: oneMonthMs });
+
+			this.setUserDataCookie({ userData, noOfDays: 30 });
 		} else {
 			this.localStorageService.setSessionStorageItem('user', JSON.stringify(userData));
 			this.updatedCurrentUser(JSON.parse(sessionStorage.getItem('user') as any));

@@ -12,13 +12,18 @@ export const setCookieValue = ({
 	value: string;
 	noOfDays?: number;
 }) => {
-	let expirationTime = '';
+	/*
+    If noOfDays is not provided,it will be a session cookie and will be removed when the browser is closed ( not on tab close).
+    If noOfDays is provided, it will be a persistent cookie until the specified number of days.
+    */
+	let expiresFlag = '';
 	if (noOfDays) {
 		const d = new Date();
-		d.setTime(d.getTime() + noOfDays);
-		expirationTime = `expires=${d.toUTCString()}`;
+		const noOfDaysInMs = noOfDays * 24 * 60 * 60 * 1000;
+		d.setTime(d.getTime() + noOfDaysInMs);
+		expiresFlag = `expires=${d.toUTCString()}`;
 	}
-	document.cookie = `${cookieName}=${value}; ${expirationTime}; path=/`;
+	document.cookie = `${cookieName}=${value}; ${expiresFlag}; path=/`;
 };
 
 /**
