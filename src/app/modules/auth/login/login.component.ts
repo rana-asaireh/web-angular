@@ -119,6 +119,7 @@ export class LoginComponent implements OnInit, OnDestroy {
 							classname: 'bg-success text-light',
 						});
 					}
+					this.router.navigate(['/auth'], { replaceUrl: true });
 				},
 				() => {},
 			);
