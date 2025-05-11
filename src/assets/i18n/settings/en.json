@@ -1417,7 +1417,17 @@
         "sla_reminders": "Sla reminders",
         "inviews":"Inviews",
         "job_post_offer_emails":"Job Post Offer Emails",
-        "multi_employers_emails":"Multi Employers Emails"
+        "multi_employers_emails":"Multi Employers Emails",
+        "send_email": "Send Email",
+        "email_timing": "Email Timing",
+        "date_time": "Date Time",
+        "before": "Before",
+        "after": "After",
+        "joining_date_time": "Joining Date Time",
+        "reference_point": "Reference Point",
+        "num_of_days": "Number of Days",
+        "num_of_hours": "Number of Hours",
+        "select_joining_date_time": "Select a Joining Date Time"
     },
     "notification_templates": {
         "notification_templates": "Notification Templates",

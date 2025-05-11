@@ -21,4 +21,13 @@ export const DELAY_OPTIONS = [
 	{ _id: '15', option: 'settings.days.fifteen_days' },
 ];
 
+export const EMAIL_TIMIGE_OPTIONS = [
+	{ _id: 'Before', option: 'settings.email_templates.before' },
+	{ _id: 'After', option: 'settings.email_templates.after' },
+];
+
+export const REFERENCE_POINT_OPTIONS = [
+	{ _id: 'joining_date_time', option: 'settings.email_templates.joining_date_time' },
+];
+
 export const IS_BANNER_MESSAGE_CLOSED = 'isBannerMessageClosed';

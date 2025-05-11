@@ -1419,7 +1419,17 @@
             "sla_reminders": "التنبيهات",
             "inviews": "انفيوز",
             "job_post_offer_emails": "البريد الإلكتروني لطلب الوظيفة",
-            "multi_employers_emails": "البريد الإلكتروني لمتعدد اصحاب العمل"
+            "multi_employers_emails": "البريد الإلكتروني لمتعدد اصحاب العمل",
+            "send_email": "إرسال بريد إلكتروني",
+            "email_timing": "توقيت البريد الإلكتروني",
+            "date_time": "التاريخ والوقت",
+            "before": "قبل",
+            "after": "بعد",
+            "joining_date_time": "تاريخ و وقت الانضمام",
+             "reference_point": "النقطة المرجعية",
+             "num_of_days": "عدد الأيام",
+             "num_of_hours": "عدد الساعات",
+             "select_joining_date_time": "اختر تاريخ و وقت الانضمام"
         },
         "notification_templates": {
             "notification_templates": "قوالب الإشعارات",

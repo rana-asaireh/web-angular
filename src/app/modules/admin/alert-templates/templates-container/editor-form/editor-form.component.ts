@@ -12,7 +12,7 @@ import { ModalComponent } from '@shared/components/modal/modal.component';
 import { TranslateService } from '@ngx-translate/core';
 import { AlertTemplatesService } from '../../service/alert-templates.service';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { ALERT_TYPE, DELAY_OPTIONS } from '@shared/constants/alert';
+import { ALERT_TYPE, DELAY_OPTIONS, EMAIL_TIMIGE_OPTIONS, REFERENCE_POINT_OPTIONS } from '@shared/constants/alert';
 import { DictionaryLanguage } from '@shared/models/dictionary.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
@@ -23,6 +23,7 @@ import { replaceAllTemplateVariablesOccurrences } from '@shared/utilities/string
 import { cloneTemplateDataObject } from '@shared/utilities/helpers';
 import { Subscription } from 'rxjs';
 import { EditorConfig } from '@shared/models/editor.model';
+import { DateTimeCounterModalComponent } from '../date-time-counter-modal/date-time-counter-modal.component';
 @Component({
 	selector: 'hyr-alerts-center-editor-form',
 	templateUrl: './editor-form.component.html',
@@ -90,6 +91,46 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 			hideTopLabel: true,
 		},
 	};
+	sendEmail: DynamicInput = {
+		key: 'enable_send_email',
+		label: 'settings.email_templates.send_email',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+
+	emailTiming: DynamicInput = {
+		key: 'emailTiming',
+		label: 'settings.email_templates.email_timing',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		options: EMAIL_TIMIGE_OPTIONS,
+		config: {
+			hideTopLabel: false,
+		},
+	};
+
+	referencePoint: DynamicInput = {
+		key: 'referencePoint',
+		label: 'settings.email_templates.reference_point',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		options: REFERENCE_POINT_OPTIONS,
+		config: {
+			hideTopLabel: false,
+		},
+	};
+
+	dateTime: DynamicInput = {
+		key: 'dateTime',
+		label: 'settings.email_templates.joining_date_time',
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+		config: {
+			hideTopLabel: false,
+		},
+	};
+	isSendEmailEnabled?: boolean;
 	ALERT_TYPE = ALERT_TYPE;
 	templateDataClone: AlertTemplate | null = null;
 	subscriptions: Subscription[] = [];
@@ -256,6 +297,7 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 		if (this.formGroup.controls.delay) {
 			this.formGroup.controls.delay.patchValue(delay);
 		}
+		this.isSendEmailEnabled = !!this.formGroup.get('enable_send_email')?.value;
 	}
 
 	preview(): void {
@@ -319,6 +361,7 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 		const updateData = {
 			...this.templateData,
 		};
+		this.initializeScheduleEmailConfig({ updateData });
 		if (this.alertType === ALERT_TYPE.NOTIFICATION) {
 			updateData.notification_enabled = this.formGroup.controls.notification_enabled?.value;
 			updateData.notification_title = this.formGroup.controls.notification_title?.value;
@@ -384,6 +427,48 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 				};
 			}
 		}
+	}
+
+	onSendEmailCheckboxChange(): void {
+		this.isSendEmailEnabled = !!this.formGroup.get('enable_send_email')?.value;
+	}
+
+	onDateTimeClicked(): void {
+		const label = this.formGroup.get('dateTime')?.value || '';
+		const { days, hours } = this.parseDateTimeLabel({ label });
+		const modalRef = this.modalService.open(DateTimeCounterModalComponent, { centered: true });
+		modalRef.componentInstance.initialDays = days;
+		modalRef.componentInstance.initialHours = hours;
+
+		modalRef.result
+			.then((result: { days: number; hours: number }) => {
+				const formatted = `${result.days}d, ${result.hours}hr`;
+				this.formGroup.get('dateTime')?.setValue(formatted);
+			})
+			.catch(() => {});
+	}
+
+	parseDateTimeLabel({ label }: { label: string }): { days: number; hours: number } {
+		const matchDays = label.match(/(\d+)\s*d/);
+		const matchHours = label.match(/(\d+)\s*h/);
+		return {
+			days: matchDays ? +matchDays[1] : 0,
+			hours: matchHours ? +matchHours[1] : 0,
+		};
+	}
+
+	initializeScheduleEmailConfig({ updateData }: { updateData: AlertTemplate }): void {
+		const scheduleEmailEnabled = this.formGroup.get('enable_send_email')?.value;
+		const formValue = this.formGroup.getRawValue();
+		const { days, hours } = this.parseDateTimeLabel({ label: formValue.dateTime || '' });
+
+		updateData.schedule_email_enabled = scheduleEmailEnabled ?? false;
+		updateData.schedule_email_config = {
+			timing: formValue.emailTiming,
+			reference_point: formValue.referencePoint,
+			days,
+			hours,
+		};
 	}
 
 	ngOnDestroy(): void {
