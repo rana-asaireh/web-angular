@@ -437,14 +437,6 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 		this.interviewForm?.get('interviewChannel')?.setValue(INTERVIEW_CHANNEL.ONLINE);
 	}
 
-	isInterviewActive({ acceptedStatus = true }: { acceptedStatus?: boolean }): boolean {
-		return !!(
-			this.activeInterviewResponse &&
-			this.activeInterviewResponse?.accepted === acceptedStatus &&
-			this.activeInterview?.status !== this.cancelledStatus
-		);
-	}
-
 	prepareInterViewForm(): void {
 		this.interviewTabInitialized = true;
 		const fullNamePipe = new FullNamePipe();

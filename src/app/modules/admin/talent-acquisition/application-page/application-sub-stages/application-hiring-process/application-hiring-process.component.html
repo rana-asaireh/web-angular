@@ -203,8 +203,8 @@
 						>
 						</hyr-button>
 						<hyr-button
-							*ngIf="shouldShowInterviewActions()"
-							(clicked)="openCancelModal()"
+							*ngIf="checkCanShowCancelInterviewButton()"
+							(clicked)="openCancelInterviewModal()"
 							[disabled]="isLoading"
 							[label]="'talent_acquisition.cancel_interview'"
 							size="btn-lg"

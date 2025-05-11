@@ -517,7 +517,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 		}
 	}
 
-	shouldShowInterviewActions(): boolean {
+	checkCanShowCancelInterviewButton(): boolean {
 		return (
 			((this.activeInterview && !this.interviewActionFromEditMode && this.canDoActionOnJobApplication) ||
 				this.hasActiveInterview) &&
@@ -1024,7 +1024,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 		});
 	}
 
-	openCancelModal(): void {
+	openCancelInterviewModal(): void {
 		const modalReference = this.modalService.open(ModalComponent);
 		modalReference.componentInstance.showCancelButton = true;
 		modalReference.componentInstance.body = this.translateService.instant(
@@ -1054,9 +1054,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 				}
 			},
 
-			() => {
-				this.isLoading = false;
-			},
+			() => {},
 		);
 	}
 
