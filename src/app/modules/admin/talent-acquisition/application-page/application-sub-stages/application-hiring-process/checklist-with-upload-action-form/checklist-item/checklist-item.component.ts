@@ -200,10 +200,8 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 
 	handleStandardInputDefinition(): void {
 		const inputDefinition = this.item.input_definition;
-		if (
-			inputDefinition?.type === INPUT_BUILDER_TYPES.DATE &&
-			(inputDefinition?.is_joining_date || inputDefinition?.is_joining_date_time)
-		) {
+		const { type, is_joining_date, is_joining_date_time } = inputDefinition || {};
+		if (type === INPUT_BUILDER_TYPES.DATE && (is_joining_date || is_joining_date_time)) {
 			this.handleJoiningDate();
 		} else {
 			this.setupChecklistItemInputDefinition();
@@ -1161,7 +1159,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 
 		if (this.item.input_definition?.is_joining_date_time) {
 			const { label } = this.item.input_definition;
-			return this.buildJoiningDateTimeAnswer({ formValue: this.formGroup?.value, label }) ?? [];
+			return this.generateJoiningDateTimeAnswer({ formValue: this.formGroup?.value, label }) ?? [];
 		}
 
 		return [formValues[this.item.input_definition?.label || '']];
@@ -1316,13 +1314,11 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			.catch(() => {});
 	}
 
-	buildJoiningDateTimeAnswer({
+	generateJoiningDateTimeAnswer({
 		formValue,
 		label,
 	}: {
-		formValue: Record<string, { year?: number; month?: number; day?: number }> & {
-			time?: { hour?: string; minute?: string };
-		};
+		formValue: { year?: number; month?: number; day?: number; hour?: string; minute?: string };
 		label: string;
 	}): {
 		year: number;
@@ -1332,10 +1328,10 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		minute: number;
 		second: number;
 	}[] {
-		const date = formValue[label];
-		const time = formValue.time;
+		const date = formValue[label as keyof typeof formValue];
+		const time = formValue;
 
-		const { year, month, day } = date || {};
+		const { year, month, day } = (date as { year?: number; month?: number; day?: number }) || {};
 		const { hour: hourStr, minute: minuteStr } = time || {};
 
 		const hour = Number(hourStr);
@@ -1348,6 +1344,8 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				day: day ?? 0,
 				hour,
 				minute,
+				// 'second: 0' is to ensure consistency with the time model used in the TimePickerComponent
+				// Setting 'second' to 0 avoids undefined behavior and ensures valid payload structure on submission.
 				second: 0,
 			},
 		];

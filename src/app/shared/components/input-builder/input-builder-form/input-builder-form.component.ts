@@ -423,10 +423,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		modalComponentInstance.formGroup = this.formGroup;
 		joiningDateModal.result.then(({ joiningDates }: IJoiningDatesChanged) => {
 			this.selectedJoiningDates = joiningDates;
-			this.selectedJoiningDays = joiningDates.map(date => date.day);
-			this.formGroup.patchValue({
-				allowed_joining_days: this.selectedJoiningDays,
-			});
+			this.selectedJoiningDays = joiningDates.map(({ day }) => day);
 			this.joiningDatesChanged.emit({
 				joiningDates: this.selectedJoiningDates,
 				joiningDays: this.selectedJoiningDays,
@@ -521,7 +518,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		});
 	}
 
-	initializeJoiningDateCheckBox({ value }: { value: boolean }): void {
+	initializeJoiningDateCheckBox({ value, isDisabled }: { value: boolean; isDisabled: boolean }): void {
 		this.joningDateCheckBox = {
 			key: 'is_joining_date',
 			label: 'settings.form_builder.joining_date',
@@ -531,11 +528,12 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 				labelClasses: 'font-weight-bold mx-1',
 				hideTopLabel: true,
 				removeControllerOnDestroy: true,
+				isReadOnly: isDisabled,
 			},
 		};
 	}
 
-	initializeJoiningDateTimeCheckBox({ value }: { value: boolean }): void {
+	initializeJoiningDateTimeCheckBox({ value, isDisabled }: { value: boolean; isDisabled: boolean }): void {
 		this.joningDateTimeCheckBox = {
 			key: 'is_joining_date_time',
 			label: 'settings.form_builder.joining_date_time',
@@ -545,6 +543,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 				labelClasses: 'font-weight-bold mx-1',
 				hideTopLabel: true,
 				removeControllerOnDestroy: true,
+				isReadOnly: isDisabled,
 			},
 		};
 	}
@@ -564,8 +563,14 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			},
 		});
 
-		this.initializeJoiningDateCheckBox({ value: !!this.inputData?.is_joining_date });
-		this.initializeJoiningDateTimeCheckBox({ value: !!this.inputData?.is_joining_date_time });
+		this.initializeJoiningDateCheckBox({
+			value: !!this.inputData?.is_joining_date,
+			isDisabled: !!this.inputData?.is_joining_date_time,
+		});
+		this.initializeJoiningDateTimeCheckBox({
+			value: !!this.inputData?.is_joining_date_time,
+			isDisabled: !!this.inputData?.is_joining_date,
+		});
 
 		// show sub/all input types options
 		this.availableInputTypesOption = this.getAvailableInputTypesAsOptions();
@@ -675,7 +680,9 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		this.checkIfCanShowSensitiveCheckbox();
 		this.checkIfCanShowJoiningDateCheckbox();
 		this.checkIfCanShowJoiningDateTimeCheckbox();
-		this.disableOtherJoiningDateCheckbox();
+		setTimeout(() => {
+			this.onJoiningCheckboxChange({ isJoiningDate: !!this.inputData?.is_joining_date });
+		}, 0);
 	}
 
 	checkIfCanShowSensitiveCheckbox(): void {
@@ -1107,38 +1114,13 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		const joiningDateTimeControl = this.formGroup.get('is_joining_date_time');
 
 		if (isJoiningDate) {
-			joiningDateTimeControl?.setValue(false);
-			joiningDateTimeControl?.disable();
-			joiningDateControl?.enable();
+			joiningDateControl?.value
+				? void (joiningDateTimeControl?.setValue(false), joiningDateTimeControl?.disable())
+				: joiningDateTimeControl?.enable();
 		} else {
-			joiningDateControl?.setValue(false);
-			joiningDateControl?.disable();
-			joiningDateTimeControl?.enable();
-		}
-	}
-
-	disableOtherJoiningDateCheckbox(): void {
-		const joiningDate = this.formGroup.get('is_joining_date');
-		const joiningDateTime = this.formGroup.get('is_joining_date_time');
-
-		if (joiningDate && joiningDateTime) {
-			joiningDate.valueChanges.subscribe((val: boolean) => {
-				if (val) {
-					joiningDateTime.setValue(false, { emitEvent: false });
-					joiningDateTime.disable({ emitEvent: false });
-				} else {
-					joiningDateTime.enable({ emitEvent: false });
-				}
-			});
-
-			joiningDateTime.valueChanges.subscribe((val: boolean) => {
-				if (val) {
-					joiningDate.setValue(false, { emitEvent: false });
-					joiningDate.disable({ emitEvent: false });
-				} else {
-					joiningDate.enable({ emitEvent: false });
-				}
-			});
+			joiningDateTimeControl?.value
+				? void (joiningDateControl?.setValue(false), joiningDateControl?.disable())
+				: joiningDateControl?.enable();
 		}
 	}
 }
