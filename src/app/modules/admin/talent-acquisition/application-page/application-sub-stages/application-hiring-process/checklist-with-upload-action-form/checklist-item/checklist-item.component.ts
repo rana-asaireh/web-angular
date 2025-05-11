@@ -510,6 +510,9 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			...(isNotNullable(result) && result),
 		};
 
+		const { input_definition } = this.item || {};
+		const { is_joining_date, is_joining_date_time } = input_definition || {};
+
 		this.checklistAction.checklistDocumentApproval(this.application._id, checklistApprovalPayload).subscribe(() => {
 			this.toastService.show(
 				this.translateService.instant(
@@ -520,7 +523,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				},
 			);
 			this.checklistItemUpdated.emit();
-			if (this.item?.input_definition?.is_joining_date || this.item?.input_definition?.is_joining_date_time) {
+			if (is_joining_date || is_joining_date_time) {
 				this.initializeDateInput();
 			}
 		});
