@@ -316,6 +316,7 @@
             "to_currency": "العملة إلى",
             "exchange_rate": "سعر الصرف",
             "edit_currency": "تعديل سعر صرف العملة",
+            "add_currency": "إضافة سعر صرف العملة",
             "updated_successfully":"تم تحديث سعر صرف العملة بنجاح",
             "delete_currency_body" : "هل أنت متأكد أنك تريد حذف سعر صرف هذه العملة؟",
             "restore_currency_body" : "هل أنت متأكد أنك تريد استعادة سعر صرف هذه العملة؟",

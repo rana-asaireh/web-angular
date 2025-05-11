@@ -999,7 +999,7 @@ export class MainNavMenuService {
 				section: 'currency-rates',
 				title: 'technical_settings.currency_exchange.title',
 				id: '22',
-				icon: 'ri-exchange-dollar-fill',
+				icon: 'ri-exchange-line',
 				children: [],
 				link: '/system-admin/currency-rates',
 				userType: USER_TYPES.SYSTEM,
