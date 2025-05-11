@@ -31,7 +31,6 @@ import { DynamicDocumentService } from 'src/app/modules/admin/dynamic-document/d
 import { DynamicDocument } from '@shared/models/dynamic-document.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { ActionCategory } from '@shared/models/stages.model';
 import { AssessmentsService } from 'src/app/modules/admin/assessment-builder/services/assessments.service';
 import { MoveToUnsuccessfulModalComponent } from './move-to-unsuccessful-modal/move-to-unsuccessful-modal.component';
 import { AddSurveyModalComponent } from '../../../../survey-builder/add-survey-modal/add-survey-modal.component';
@@ -41,10 +40,11 @@ import { convertTo12HFormat, dateToTimeZoneUTC, generateDateObject } from '@shar
 import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
 import { MoveCandidateToPreviousStageModalComponent } from '@v2/applicant-v2/applicant-actions/components/action-modals/move-candidate-to-previous-stage-modal/move-candidate-to-previous-stage-modal.component';
 import { EVALUATION_APPROVAL_STATUS, INACTIVE_INVIEWS_ACCOUNT } from '@shared/constants/general';
-import { DYNAMIC_DOCUMENT, TIME_PICKER_KEYS, VISA_MANAGEMENT } from '@shared/constants/inputs';
+import { DYNAMIC_DOCUMENT, TIME_PICKER_KEYS } from '@shared/constants/inputs';
 import {
 	INTERVIEW_CHANNEL,
 	INTERVIEW_TIME_TYPE,
+	RESCHEDULE_INTERVIEW_STATUS,
 	STAGE_ACTIONS,
 	STAGE_ORDER,
 	SUBMISSION_STATUS,
@@ -67,6 +67,8 @@ import { Router } from '@angular/router';
 import { DynamicInput, SelectedDates } from '@shared/models/dynamic-input.model';
 import { ExtraFieldsService } from '@v2/extra-fields-v2/services/extra-fields.service';
 import { EXTRA_FIELD_GROUP } from '@shared/constants/extra-fields';
+import { ModalComponent } from '@shared/components/modal/modal.component';
+
 @Component({
 	selector: 'hyr-application-hiring-process',
 	templateUrl: './application-hiring-process.component.html',
@@ -130,7 +132,6 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 	hasActiveAssessment = false;
 	assessmentForm: FormGroup = new FormGroup({});
 	activeAssessment?: AssessmentSubmission;
-	SUBMISSION_STATUS = SUBMISSION_STATUS;
 	canShareInterview = false;
 	cuurentLanguage = '';
 	inviewsInvitationStatus: inviewsInvitationStatus = { status: '' };
@@ -138,11 +139,9 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 	inviewsInterviewResult: InviewsInterviewResult | undefined;
 	inviewsSubscription: InviewsSubscription | undefined;
 	currentInviewsInvitation: InviewsInvitation | undefined;
-	isInviewsInActive = true;
 	canDoActionOnJobApplication = false;
 	isSuperAdmin = false;
 	isSiteEmployer = false;
-	isRefillEvaluationsEnabled = false;
 	isLoadingActiveInterview = false;
 	isCanShowAddSurveysButton = false;
 	interviewAdditionalInputs: DynamicInput[] = [];
@@ -150,6 +149,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 	weightedActionFormData: WeightedFormField[] = [];
 	isWeightedFormActionVisible = false;
 	getWeightedFormSubscription: Subscription = new Subscription();
+	RESCHEDULE_INTERVIEW_STATUS = RESCHEDULE_INTERVIEW_STATUS;
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -910,31 +910,6 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 		);
 	}
 
-	getCheckListItems(): number {
-		let checkListItemsLength = 0;
-		let visaNeeded = true;
-		if (this.currentStage?.categories) {
-			this.currentStage.categories.forEach((category: ActionCategory) => {
-				if (category?.check_list) {
-					checkListItemsLength += category.check_list.length;
-					const visaItemIndex = category.check_list.findIndex(
-						item => item.input_definition?.type === VISA_MANAGEMENT,
-					);
-					if (visaItemIndex !== -1) {
-						visaNeeded = this.checklistActionService.isVisaNeeded(
-							this.application,
-							category.check_list[visaItemIndex],
-						);
-					}
-				}
-			});
-		}
-		if (!visaNeeded) {
-			checkListItemsLength--;
-		}
-		return checkListItemsLength;
-	}
-
 	checklistItemUpdated(): void {
 		this.loadChecklistValues();
 		this.canShowMoveToNextStageButton(this.application.current_stage);
@@ -1037,6 +1012,40 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 			applicationData: this.application,
 			jobDetails: this.jobPost,
 		});
+	}
+
+	openCancelInterviewModal(): void {
+		const modalReference = this.modalService.open(ModalComponent);
+		modalReference.componentInstance.showCancelButton = true;
+		modalReference.componentInstance.body = this.translateService.instant(
+			'talent_acquisition.cancel_interview_msg',
+		);
+		modalReference.componentInstance.header = this.translateService.instant('talent_acquisition.cancel');
+		modalReference.componentInstance.confirmationType = 'submit';
+		modalReference.result.then(
+			() => {
+				if (this.activeInterview?._id) {
+					this.isLoading = true;
+					this.talentAcquisitionService
+						.cancelInterview({ applicationId: this.activeInterview?._id })
+						.subscribe({
+							next: updatedInterview => {
+								this.activeInterview = updatedInterview;
+								this.toastService.showToastMessage({
+									message: this.translateService.instant(
+										'talent_acquisition.interview_cancelled_successfully',
+									),
+								});
+							},
+							complete: () => {
+								this.isLoading = false;
+							},
+						});
+				}
+			},
+
+			() => {},
+		);
 	}
 
 	openMoveToUnsuccessfulModal(): void {
