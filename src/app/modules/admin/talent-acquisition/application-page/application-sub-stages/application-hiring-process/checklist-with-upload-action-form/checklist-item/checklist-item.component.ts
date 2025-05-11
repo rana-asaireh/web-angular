@@ -1122,7 +1122,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				this.checklistItemUpdated.emit();
 				this.isLoading = false;
 				const inputDefinition = this.item.input_definition;
-				if (inputDefinition?.is_joining_date) {
+				if (inputDefinition?.is_joining_date || inputDefinition?.is_joining_date_time) {
 					this.initializeDateInput({ selectedDate: this.formGroup?.value?.[inputDefinition.label] });
 				}
 			},
@@ -1318,7 +1318,14 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		formValue,
 		label,
 	}: {
-		formValue: { year?: number; month?: number; day?: number; hour?: string; minute?: string };
+		formValue: {
+			year?: number;
+			month?: number;
+			day?: number;
+			hour?: string;
+			minute?: string;
+			time?: { hour?: string; minute?: string };
+		};
 		label: string;
 	}): {
 		year: number;
@@ -1329,7 +1336,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		second: number;
 	}[] {
 		const date = formValue[label as keyof typeof formValue];
-		const time = formValue;
+		const time = formValue.time;
 
 		const { year, month, day } = (date as { year?: number; month?: number; day?: number }) || {};
 		const { hour: hourStr, minute: minuteStr } = time || {};
