@@ -12,7 +12,7 @@
 		>
 			{{ (isCurrentSession ? 'user_settings.current_session' : 'user_settings.' + session?.status) | translate }}
 		</p>
-		<p class="font-weight-bold m-0 mb-1">{{ session?.country }}</p>
+		<p class="font-weight-bold m-0 mb-1">{{ session?.country | getFieldTranslation }}</p>
 		<p class="m-0 mb-1">{{ session?.ip }}</p>
 		<hyr-date [date]="session?.created_at" formatType="dateAndTime"></hyr-date>
 	</div>
