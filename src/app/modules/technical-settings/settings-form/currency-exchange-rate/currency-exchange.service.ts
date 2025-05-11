@@ -29,7 +29,9 @@ export class CurrencyExchangeService {
 			.pipe(
 				map(data => {
 					data.docs?.forEach((currencyExchange: CurrencyExchangeSettings) => {
-						currencyExchange.name = this.getFieldTranslationsPipe.transform(currencyExchange);
+						currencyExchange.name = `${this.getFieldTranslationsPipe.transform(
+							currencyExchange.from_currency,
+						)} - ${this.getFieldTranslationsPipe.transform(currencyExchange.to_currency)}`;
 					});
 					return data;
 				}),
@@ -67,19 +69,43 @@ export class CurrencyExchangeService {
 		});
 	}
 
-	onEditCurrencyExchange({ currencyExchange }: { currencyExchange: CurrencyExchangeSettings }): void {
+	onEditCurrencyExchange({
+		currencyExchange,
+		onSubmit,
+	}: {
+		currencyExchange: CurrencyExchangeSettings;
+		onSubmit: () => void;
+	}): void {
 		this.OpenCurrencyExchangeModal({
 			currencyExchange,
 			isEdit: true,
 			onSubmit: formValues => {
-				this.updateExchangeCurrency({ id: currencyExchange._id, formValues }).subscribe({});
+				this.updateExchangeCurrency({ id: currencyExchange._id, formValues }).subscribe({
+					next: () => {
+						this.toastService.showToastMessage({
+							message: this.translateService.instant(
+								'technical_settings.currency_exchange.updated_successfully',
+							),
+						});
+						onSubmit();
+					},
+				});
 			},
 		});
 	}
-	onCreateCurrencyExchange(): void {
+	onCreateCurrencyExchange({ onSubmit }: { onSubmit: () => void }): void {
 		this.OpenCurrencyExchangeModal({
 			onSubmit: formValues => {
-				this.createExchangeCurrency({ formValues }).subscribe({});
+				this.createExchangeCurrency({ formValues }).subscribe({
+					next: () => {
+						this.toastService.showToastMessage({
+							message: this.translateService.instant(
+								'technical_settings.currency_exchange.created_successfully',
+							),
+						});
+						onSubmit();
+					},
+				});
 			},
 		});
 	}
@@ -104,7 +130,7 @@ export class CurrencyExchangeService {
 				type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 				dropdown_values_key: DROPDOWN_VALUES.CURRENCIES,
 				label: 'technical_settings.currency_exchange.from_currency',
-				answer: from_currency ? [from_currency] : [],
+				answer: from_currency ? [from_currency._id] : [],
 				validations: { exists: true },
 			},
 			{
@@ -112,13 +138,13 @@ export class CurrencyExchangeService {
 				type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 				dropdown_values_key: DROPDOWN_VALUES.CURRENCIES,
 				label: 'technical_settings.currency_exchange.to_currency',
-				answer: to_currency ? [to_currency] : [],
+				answer: to_currency ? [to_currency._id] : [],
 				validations: { exists: true },
 			},
 			{
 				key: 'exchange_rate',
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-				label: 'technical_settings.currency_exchange.to_currency',
+				label: 'technical_settings.currency_exchange.exchange_rate',
 				answer: exchange_rate ? [exchange_rate] : [],
 				validations: { isFloat: true, exists: true },
 			},
@@ -129,12 +155,18 @@ export class CurrencyExchangeService {
 		});
 	}
 
-	onDeleteCurrencyExchange({ currencyExchange }: { currencyExchange: CurrencyExchangeSettings }): void {
+	onDeleteCurrencyExchange({
+		currencyExchange,
+		onSubmit,
+	}: {
+		currencyExchange: CurrencyExchangeSettings;
+		onSubmit: () => void;
+	}): void {
 		const { name, deleted } = currencyExchange;
 		const modalReference = this.modalService.open(ModalComponent);
 		modalReference.componentInstance.header = deleted
-			? 'technical_settings.currency_exchange.restore_currency'
-			: 'technical_settings.currency_exchange.delete_currency';
+			? 'settings.dropdown_values.restore'
+			: 'settings.dropdown_values.delete';
 		modalReference.componentInstance.body = this.translateService.instant(
 			deleted
 				? 'technical_settings.currency_exchange.restore_currency_body'
@@ -142,8 +174,17 @@ export class CurrencyExchangeService {
 			{ name },
 		);
 		modalReference.result.then(() => {
-			this.deleteCurrency(currencyExchange).subscribe(() => {
-				this.toastService.showToastMessage({ message: this.translateService.instant('') });
+			this.deleteCurrency(currencyExchange).subscribe({
+				next: () => {
+					this.toastService.showToastMessage({
+						message: this.translateService.instant(
+							deleted
+								? 'technical_settings.currency_exchange.restored_successfully'
+								: 'technical_settings.currency_exchange.deleted_successfully',
+						),
+					});
+					onSubmit();
+				},
 			});
 		});
 	}

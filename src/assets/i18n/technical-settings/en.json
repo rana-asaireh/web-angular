@@ -1,5 +1,6 @@
 {
     "technical_settings": {
+        "disable_automatic_currency_exchange" : "Switch to Automatic Currency Exchange Mode",
         "enable_internal_data_hub" :"Enable Internal Data Hub",
         "enable_salary_scale_on_shortlist_candidate" : "Shortlist Candidates Based on Salary Scale",
         "hiring_program_enabled":"Enable Hiring Programs",
@@ -308,7 +309,19 @@
         "enable_interview_pdf_export": "Enable Interview PDF Export",
         "enable_auto_bcc_recruiters_on_candidate_emails":"Auto BCC Recruiters on Candidate Emails",
         "currency_exchange": {
-            "title": "Currency Rates"
+            "title": "Currency Rates",
+            "from_currency": "Currency from",
+            "to_currency": "Currency to",
+            "exchange_rate": "Exchange Rate",
+            "edit_currency": "Edit Currency",
+            "updated_successfully":"Currency Exchange updated successfully",
+            "delete_currency":"delete",
+            "restore_currency":"restore",
+            "delete_currency_body" : "Are you sure you want to delete this currency exchange?",
+            "restore_currency_body" : "Are you sure you want to restore this currency exchange?",
+            "deleted_successfully" : "Currency exchange deleted successfully",
+            "restored_successfully" : "Currency exchange restored successfully",
+            "created_successfully" : "Currency exchange created successfully"
         }
     }
 }

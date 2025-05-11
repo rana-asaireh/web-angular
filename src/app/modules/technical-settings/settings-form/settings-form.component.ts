@@ -401,6 +401,15 @@ export class SettingsFormComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	};
+	disableAutomaticCurrencyExchange: DynamicInput = {
+		key: 'switch_exchange_currency_to_automatic_mode',
+		label: 'technical_settings.disable_automatic_currency_exchange',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			isSwitch: true,
+			hideTopLabel: true,
+		},
+	};
 	currencyExchangeServiceUrl: DynamicInput = {
 		key: 'currency_exchange_url',
 		label: 'technical_settings.currency_exchange_url',
@@ -1802,6 +1811,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_multi_period_joining_date_calendar,
 				enable_auto_bcc_recruiters_on_candidate_emails,
 				enable_print_interview_details,
+				switch_exchange_currency_to_automatic_mode,
 			} = websiteSettings;
 			let formValue: any = {};
 			this.isMultiEmployerEnable = {
@@ -2069,6 +2079,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.weighted_form_enabled = weighted_form_enabled;
 			formValue.enable_candidate_suggested_interview_dates = enable_candidate_suggested_interview_dates;
 			formValue.enable_print_interview_details = enable_print_interview_details;
+			formValue.switch_exchange_currency_to_automatic_mode = switch_exchange_currency_to_automatic_mode;
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
 			this.companyDomain = {
@@ -2413,6 +2424,7 @@ export class SettingsFormComponent implements OnInit {
 				weighted_form_enabled,
 				enable_candidate_suggested_interview_dates,
 				enable_print_interview_details,
+				switch_exchange_currency_to_automatic_mode,
 			} = this.formGroup.value;
 
 			const {
@@ -2663,6 +2675,7 @@ export class SettingsFormComponent implements OnInit {
 				checklist_composite_field_logic_enabled,
 				weighted_form_enabled,
 				enable_print_interview_details,
+				switch_exchange_currency_to_automatic_mode,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(
 				() => {

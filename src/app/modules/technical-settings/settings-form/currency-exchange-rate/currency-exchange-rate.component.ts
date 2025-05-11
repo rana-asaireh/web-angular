@@ -32,13 +32,17 @@ export class CurrencyExchangeRateComponent implements OnInit {
 			this.query = queryParams?.term || '';
 
 			this.paginationService.pagination.page = +(params.get('page') || '1');
-			this.getAllCurrencyExchanges(this.paginationService.pagination.page);
+			this.getAllCurrencyExchanges();
 		});
 	}
 
-	getAllCurrencyExchanges(page = 1): void {
+	getAllCurrencyExchanges(): void {
 		this.currencyExchangeService
-			.getAllCurrenciesExchange({ page, name: this.query, status: this.selectedFilter, limit: 10 })
+			.getAllCurrenciesExchange({
+				page: this.paginationService.pagination.page,
+				name: this.query,
+				status: this.selectedFilter,
+			})
 			.subscribe(data => {
 				this.currencyExchangeList = data;
 				this.paginationService.setPagination(data.page || 1, data.totalDocs, data.limit);
@@ -46,11 +50,29 @@ export class CurrencyExchangeRateComponent implements OnInit {
 	}
 
 	onEditCurrencyExchange({ currencyExchange }: { currencyExchange: CurrencyExchangeSettings }): void {
-		this.currencyExchangeService.onEditCurrencyExchange({ currencyExchange });
+		this.currencyExchangeService.onEditCurrencyExchange({
+			currencyExchange,
+			onSubmit: () => {
+				this.getAllCurrencyExchanges();
+			},
+		});
+	}
+
+	onCreateCurrencyExchange(): void {
+		this.currencyExchangeService.onCreateCurrencyExchange({
+			onSubmit: () => {
+				this.getAllCurrencyExchanges();
+			},
+		});
 	}
 
 	onDeleteCurrencyExchange({ currencyExchange }: { currencyExchange: CurrencyExchangeSettings }): void {
-		this.currencyExchangeService.onDeleteCurrencyExchange({ currencyExchange });
+		this.currencyExchangeService.onDeleteCurrencyExchange({
+			currencyExchange,
+			onSubmit: () => {
+				this.getAllCurrencyExchanges();
+			},
+		});
 	}
 
 	changePage(event: any): void {
