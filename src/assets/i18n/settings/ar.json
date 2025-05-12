@@ -1420,16 +1420,16 @@
             "inviews": "انفيوز",
             "job_post_offer_emails": "البريد الإلكتروني لطلب الوظيفة",
             "multi_employers_emails": "البريد الإلكتروني لمتعدد اصحاب العمل",
-            "send_email": "إرسال بريد إلكتروني",
+            "enable_automated_email": "تفعيل البريد الإلكتروني التلقائي",
             "email_timing": "توقيت البريد الإلكتروني",
             "date_time": "التاريخ والوقت",
             "before": "قبل",
             "after": "بعد",
             "joining_date_time": "تاريخ و وقت الانضمام",
-             "reference_point": "النقطة المرجعية",
+             "email_trigger_based_on": "اختيار النقطة المرجعية",
              "num_of_days": "عدد الأيام",
              "num_of_hours": "عدد الساعات",
-             "select_joining_date_time": "اختر تاريخ و وقت الانضمام"
+             "configure_timing_for_email": "إعداد وقت إرسال البريد الإلكتروني"
         },
         "notification_templates": {
             "notification_templates": "قوالب الإشعارات",

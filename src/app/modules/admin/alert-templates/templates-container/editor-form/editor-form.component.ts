@@ -33,6 +33,7 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 	@Input() isLoading = false;
 	@Input() isDisabled = false;
 	@Input() canResetTemplate = false;
+	@Input() isCustomTemplates = false;
 	@Input() templateData: AlertTemplate = {
 		_id: '',
 		content: '',
@@ -93,7 +94,7 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 	};
 	sendEmail: DynamicInput = {
 		key: 'enable_send_email',
-		label: 'settings.email_templates.send_email',
+		label: 'settings.email_templates.enable_automated_email',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {
 			hideTopLabel: true,
@@ -114,7 +115,7 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 
 	referencePoint: DynamicInput = {
 		key: 'referencePoint',
-		label: 'settings.email_templates.reference_point',
+		label: 'settings.email_templates.email_trigger_based_on',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		options: REFERENCE_POINT_OPTIONS,
 		config: {
@@ -124,7 +125,7 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 
 	dateTime: DynamicInput = {
 		key: 'dateTime',
-		label: 'settings.email_templates.joining_date_time',
+		label: 'settings.email_templates.configure_timing_for_email',
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 		config: {
 			hideTopLabel: false,
