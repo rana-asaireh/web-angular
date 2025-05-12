@@ -883,9 +883,6 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			if (language === LANGUAGE.AR) {
 				return fixedValue + ' ' + this.generatedCurrencyInWords?.AR?.name;
 			}
-			if (this.generatedCurrency === 'SAR') {
-				return `<span style="font-family: 'Saudi-Riyal'">&#xE900;</span> ${fixedValue}`;
-			}
 			return fixedValue + ' ' + this.generatedCurrency;
 		} else {
 			//  converted fixedValue to number using + , because we need the decimal value

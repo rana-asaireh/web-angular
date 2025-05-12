@@ -11,3 +11,9 @@
 	font-weight: normal;
 	src: url('FS-Albert-Arabic-Web.ttf') format('truetype');
 }
+
+@font-face {
+	font-family: 'Saudi-Riyal';
+	font-style: normal;
+	src: url('Saudi-Riyal.ttf') format('truetype');
+}

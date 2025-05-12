@@ -6,15 +6,7 @@
 				class="p-2 p-lg-3 text-heading table-header-item"
 				[ngClass]="{ 'text-right': last }"
 			>
-				<span class="font-weight-normal">
-					<ng-container *ngIf="(column.label | translate).includes('(SAR)'); else systemLabel">
-						{{ (column.label | translate).replace('(SAR)', '') }}
-						(<span style="font-family: 'Saudi-Riyal'">&#xE900;</span>)
-					</ng-container>
-					<ng-template #systemLabel>
-						{{ column.label | translate }}
-					</ng-template>
-				</span>
+				<span>{{ column.label | translate }} </span>
 			</th>
 		</tr>
 	</thead>
