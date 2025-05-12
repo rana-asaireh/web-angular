@@ -253,6 +253,7 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 			is_delay_hidden,
 			delay,
 			schedule_email_enabled,
+			schedule_email_config,
 		} = this.templateData || {};
 		const {
 			subject,
@@ -294,17 +295,16 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 		this.isDelayShown = is_delay && !is_delay_hidden;
 		delayEnabledToggleControl?.patchValue(!!delay);
 		this.delayEnabledToggle.value = !!delay;
-		this.sendEmail.value = !!this.templateData.schedule_email_enabled;
+		this.sendEmail.value = !!schedule_email_enabled;
 		this.delay.answer = !!delay ? [`${delay}`] : [];
 		if (this.formGroup.controls.delay) {
 			this.formGroup.controls.delay.patchValue(delay);
 		}
 		this.isSendEmailEnabled = !!schedule_email_enabled;
-		const scheduleConfig = this.templateData.schedule_email_config;
-		this.when.answer = [scheduleConfig?.when || ''];
-		this.referencePoint.answer = [scheduleConfig?.reference_point || ''];
-		const days = scheduleConfig?.days ?? 0;
-		const hours = scheduleConfig?.hours ?? 0;
+
+		const { when = '', reference_point = '', days = 0, hours = 0 } = schedule_email_config ?? {};
+		this.when.answer = [when];
+		this.referencePoint.answer = [reference_point];
 		this.dateTime.answer = [`${days}d, ${hours}hr`];
 	}
 
