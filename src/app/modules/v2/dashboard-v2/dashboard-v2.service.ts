@@ -688,7 +688,9 @@ export class DashboardV2Service {
 							);
 						},
 					},
-					total_salary: parseFloat(String(salary_to_be_offered)).toFixed(this.numberOfDecimalDigits),
+					total_salary: !isNaN(salary_to_be_offered)
+						? parseFloat(String(salary_to_be_offered)).toFixed(this.numberOfDecimalDigits)
+						: '',
 					job_post_units: job_units,
 					joining_date: this.localizedDatePipe.transform(joiningDate, DEFAULT_DATE_FORMAT),
 				};
