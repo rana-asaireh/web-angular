@@ -87,7 +87,7 @@ export class CustomEmailsChecklistComponent implements OnChanges {
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		label: 'settings.stages_builder.move_next_stage_candidate_custom_email',
 		options: [],
-		config: { removeControllerOnDestroy: true },
+		config: {},
 		validations: { exists: true },
 	};
 	inchargeCandidateLevel2CandidateCustomEmail: DynamicInput = {
