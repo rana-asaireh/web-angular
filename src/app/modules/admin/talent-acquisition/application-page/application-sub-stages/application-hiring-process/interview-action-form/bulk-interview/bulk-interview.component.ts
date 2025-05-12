@@ -1193,7 +1193,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 	openExtraFieldValuesModal(): void {
 		this.extraFieldsService.openExtraFieldValuesModal(
 			this.extraFieldValues,
-			`settings.extra_fields.${EXTRA_FIELD_GROUP.FACE_TO_FACE_INTERVIEW}_details`,
+			`settings.extra_fields.interview_details`,
 		);
 	}
 }
