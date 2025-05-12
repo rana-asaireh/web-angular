@@ -10,9 +10,11 @@ export class UpdateDeleteRestoreComponent {
 	@Input() canUpdate = false;
 	@Input() updateRouterLink: string | null = null;
 	@Input() canRestore = false;
+	@Input() canAddSalaryPosition = false;
 	@Output() updateButtonClicked = new EventEmitter();
 	@Output() deleteButtonClicked = new EventEmitter();
 	@Output() restoreButtonClicked = new EventEmitter();
+	@Output() addSalaryPositionButtonClicked = new EventEmitter();
 
 	onUpdate(): void {
 		this.updateButtonClicked.emit();
@@ -24,5 +26,9 @@ export class UpdateDeleteRestoreComponent {
 
 	onRestore(): void {
 		this.restoreButtonClicked.emit();
+	}
+
+	onAddSalaryPosition(): void {
+		this.addSalaryPositionButtonClicked.emit();
 	}
 }

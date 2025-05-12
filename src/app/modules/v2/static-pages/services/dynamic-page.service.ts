@@ -8,6 +8,8 @@ import * as Excel from 'exceljs';
 import { CRUD, DynamicExcelData, ExcelRowData } from '@shared/models/excel.model';
 import { FilesService } from '@shared/services/files.service';
 import { DynamicPage } from '@shared/models/landing-page.model';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { DynamicViewerModalComponent } from '@modules/landing-page/components/dynamic-viewer-modal/dynamic-viewer-modal.component';
 
 @Injectable({
 	providedIn: 'root',
@@ -17,6 +19,7 @@ export class DynamicPageService {
 		public translate: TranslateService,
 		private http: HttpClient,
 		private validateExcelFileService: FilesService,
+		private modalService: NgbModal,
 	) {}
 
 	getActiveLanding(): Observable<string> {
@@ -64,5 +67,22 @@ export class DynamicPageService {
 			},
 		};
 		return this.validateExcelFileService.validateExcelFile(dynamicExcelData);
+	}
+
+	openGeneralProvisionModal({ Html, submit }: { Html: string; submit: () => void }): void {
+		const modalReference = this.modalService.open(DynamicViewerModalComponent, { size: 'lg' });
+		modalReference.componentInstance.modalSchema = {
+			title: this.translate.instant('technical_settings.terms_and_conditions'),
+			closeLabel: 'others.decline',
+			submitLabel: 'others.accept',
+			scrollable: true,
+			isSubmitButtonShown: true,
+		};
+		modalReference.componentInstance.Html = Html;
+		modalReference.result
+			.then(() => {
+				submit();
+			})
+			.catch(() => {});
 	}
 }

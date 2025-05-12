@@ -1,5 +1,12 @@
 <div class="d-flex fit-width-content mx-n1">
 	<hyr-button
+		class="px-1"
+		*ngIf="canAddSalaryPosition"
+		icon="ri-line-chart-line"
+		type="btn-outline-dark"
+		(clicked)="onAddSalaryPosition()"
+	></hyr-button>
+	<hyr-button
 		*ngIf="canUpdate"
 		icon="ri-pencil-fill"
 		type="btn-outline-dark"

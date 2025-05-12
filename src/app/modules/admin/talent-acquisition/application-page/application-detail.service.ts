@@ -29,6 +29,7 @@ import { adjustDateByDays, generateDateObject } from '@shared/utilities/dates';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { Timezone } from '@shared/models/timezones.model';
 import { TimezonesService } from '@shared/services/timezones/timezones.service';
+import { SalaryPosition } from '@shared/models/salary-scale.model';
 @Injectable({
 	providedIn: 'root',
 })
@@ -439,5 +440,20 @@ export class ApplicationDetailService {
 				},
 			},
 		];
+	}
+
+	calculateSalaryPosition({
+		applicationId,
+		params,
+	}: {
+		applicationId: string;
+		params?: { units?: string[]; use_preferred_currency?: string };
+	}): Observable<SalaryPosition> {
+		const queryParams = params ? { params } : {};
+
+		return this.http.get<SalaryPosition>(
+			`${apiPaths.admin.offerSettings.calculateSalaryPosition.replace('{id}', applicationId)}`,
+			queryParams,
+		);
 	}
 }

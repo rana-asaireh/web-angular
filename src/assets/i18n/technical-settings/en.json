@@ -109,6 +109,12 @@
         "page_updated_successfully": "Page updated successfully",
         "update_page_theme": "Update Page Theme",
         "terms_and_conditions_update": "Update Terms & Conditions Theme",
+        "both_posting_page": "General Provision (Both)",
+        "external_posting_page": "General Provision (External)",
+        "internal_posting_page": "General Provision (Internal)",
+        "both_posting_page_update": "Update General Provision (Both)",
+        "external_posting_page_update": "Update General Provision (External)",
+        "internal_posting_page_update": "Update General Provision (Internal)",
         "landing_page_update": "Update Landing Page Theme",
         "privacy_policy_update": "Update Privacy Policy Theme",
         "job_seeker_settings": "Job Seeker Settings",
@@ -305,6 +311,7 @@
         "weighted_form_enabled": "Enable Weighted Form Stage",
         "enable_multi_period_joining_date_calendar":"Enable Multi-Period Joining Date Calendar",
         "enable_candidate_suggested_interview_dates": "Enable Candidate Suggested Interview Dates",
+        "enable_salary_position": "Enable Salary Position",
         "enable_interview_pdf_export": "Enable Interview PDF Export",
         "enable_auto_bcc_recruiters_on_candidate_emails":"Auto BCC Recruiters on Candidate Emails"
     }
