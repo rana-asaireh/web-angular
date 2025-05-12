@@ -464,7 +464,7 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 
 		updateData.schedule_email_enabled = scheduleEmailEnabled ?? false;
 		updateData.schedule_email_config = {
-			timing: formValue.emailTiming,
+			when: formValue.emailTiming,
 			reference_point: formValue.referencePoint,
 			days,
 			hours,
