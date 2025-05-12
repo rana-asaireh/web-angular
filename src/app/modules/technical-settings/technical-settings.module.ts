@@ -26,6 +26,7 @@ import { WebexSettingsComponent } from './settings-form/webex-settings/webex-set
 import { TechnicalSupportSettingsComponent } from './technical-support-settings/technical-support-settings.component';
 import { LinkedinSettingsComponent } from './settings-form/linkedin-settings/linkedin-settings.component';
 import { GoogleSettingsComponent } from './settings-form/google-settings/google-settings.component';
+import { CurrencyExchangeRateComponent } from './settings-form/currency-exchange-rate/currency-exchange-rate.component';
 
 @NgModule({
 	declarations: [
@@ -51,6 +52,7 @@ import { GoogleSettingsComponent } from './settings-form/google-settings/google-
 		TechnicalSupportSettingsComponent,
 		LinkedinSettingsComponent,
 		GoogleSettingsComponent,
+		CurrencyExchangeRateComponent,
 	],
 	imports: [
 		CommonModule,

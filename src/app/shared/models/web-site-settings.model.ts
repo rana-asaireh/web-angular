@@ -185,6 +185,7 @@ export interface WebsiteSettings {
 	checklist_composite_field_logic_enabled: boolean;
 	enable_print_interview_details: boolean;
 	enable_salary_position: boolean;
+	switch_exchange_currency_to_automatic_mode: boolean;
 }
 
 export type WebsiteSettingsTranslationsFields = {
