@@ -31,6 +31,33 @@
 					></hyr-dynamic-input-painter>
 				</div>
 			</div>
+			<div class="d-flex flex-column align-items-start py-4 px-3 gap-1" *ngIf="isCustomTemplates">
+				<hyr-dynamic-input-painter
+					[formGroup]="formGroup"
+					[inputData]="sendEmail"
+					(change)="onSendEmailCheckboxChange()"
+				></hyr-dynamic-input-painter>
+				<div class="row w-100 py-2" *ngIf="isSendEmailEnabled">
+					<hyr-dynamic-input-painter
+						[inputData]="when"
+						[formGroup]="formGroup"
+						class="col-4"
+					></hyr-dynamic-input-painter>
+
+					<hyr-dynamic-input-painter
+						[inputData]="referencePoint"
+						[formGroup]="formGroup"
+						class="col-4"
+					></hyr-dynamic-input-painter>
+
+					<hyr-dynamic-input-painter
+						[inputData]="dateTime"
+						[formGroup]="formGroup"
+						class="col-4"
+						(click)="onDateTimeClicked()"
+					></hyr-dynamic-input-painter>
+				</div>
+			</div>
 		</div>
 		<div class="p-3 mb-3 document-variables-container">
 			<p class="text-heading fs-14">
@@ -47,33 +74,6 @@
 					[label]="variable"
 					[valueToCopy]="variable"
 				></hyr-copy>
-			</div>
-		</div>
-		<div class="d-flex flex-column align-items-start py-4 px-3 gap-1" *ngIf="isCustomTemplates">
-			<hyr-dynamic-input-painter
-				[formGroup]="formGroup"
-				[inputData]="sendEmail"
-				(change)="onSendEmailCheckboxChange()"
-			></hyr-dynamic-input-painter>
-			<div class="row w-100 py-2" *ngIf="isSendEmailEnabled">
-				<hyr-dynamic-input-painter
-					[inputData]="when"
-					[formGroup]="formGroup"
-					class="col-4"
-				></hyr-dynamic-input-painter>
-
-				<hyr-dynamic-input-painter
-					[inputData]="referencePoint"
-					[formGroup]="formGroup"
-					class="col-4"
-				></hyr-dynamic-input-painter>
-
-				<hyr-dynamic-input-painter
-					[inputData]="dateTime"
-					[formGroup]="formGroup"
-					class="col-4"
-					(click)="onDateTimeClicked()"
-				></hyr-dynamic-input-painter>
 			</div>
 		</div>
 
