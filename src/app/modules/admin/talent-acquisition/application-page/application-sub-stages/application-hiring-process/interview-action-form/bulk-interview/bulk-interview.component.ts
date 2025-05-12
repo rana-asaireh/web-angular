@@ -1133,7 +1133,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 	openRescheduleRequestModal(): void {
 		const modal = this.modalService.open(RescheduleInterviewRequestModalComponent, {
 			centered: true,
-			scrollable: true,
+			scrollable: false,
 			windowClass: 'modal-dialog-scrollable',
 		});
 		modal.componentInstance.application = this.application;
