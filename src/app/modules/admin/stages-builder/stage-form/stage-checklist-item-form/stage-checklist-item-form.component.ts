@@ -415,7 +415,6 @@ export class StageChecklistItemFormComponent implements OnInit {
 		label: 'settings.stages_builder.approve_custom_email_v1',
 		config: { currentOption: [] },
 		options: this.customEmailsOptions,
-		validations: { exists: true },
 	};
 	rejectCustomEmail: DynamicInput = {
 		key: 'reject_custom_email',
@@ -423,7 +422,6 @@ export class StageChecklistItemFormComponent implements OnInit {
 		label: 'settings.stages_builder.reject_custom_email',
 		config: { currentOption: [] },
 		options: this.customEmailsOptions,
-		validations: { exists: true },
 	};
 	isExportableCheckbox: DynamicInput = {
 		key: 'is_exportable',

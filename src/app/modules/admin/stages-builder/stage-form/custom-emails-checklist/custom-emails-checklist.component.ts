@@ -1,5 +1,5 @@
 import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { DYNAMIC_DOCUMENT, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { EMAIL_ACTION, USER_ACTION } from '@shared/constants/stages';
 import { IN_CHARGE } from '@shared/constants/users';
@@ -74,7 +74,6 @@ export class CustomEmailsChecklistComponent implements OnChanges {
 		label: 'settings.stages_builder.medical_checkup_candidate_custom_email',
 		options: [],
 		config: {},
-		validations: { exists: true },
 	};
 	medicalCheckupHospitalCustomEmail: DynamicInput = {
 		key: 'medical_checkup_hospital_custom_email',
@@ -82,14 +81,13 @@ export class CustomEmailsChecklistComponent implements OnChanges {
 		label: 'settings.stages_builder.medical_checkup_hospital_custom_email',
 		options: [],
 		config: {},
-		validations: { exists: true },
 	};
 	moveNextStageCandidateCustomEmail: DynamicInput = {
 		key: 'move_next_stage_candidate_custom_email',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		label: 'settings.stages_builder.move_next_stage_candidate_custom_email',
 		options: [],
-		config: {},
+		config: { removeControllerOnDestroy: true },
 		validations: { exists: true },
 	};
 	inchargeCandidateLevel2CandidateCustomEmail: DynamicInput = {
@@ -98,7 +96,6 @@ export class CustomEmailsChecklistComponent implements OnChanges {
 		label: 'settings.stages_builder.incharge_second_level_candidate_custom_email',
 		options: [],
 		config: {},
-		validations: { exists: true },
 	};
 	moveNextStageInchargeCustomEmail: DynamicInput = {
 		key: 'move_next_stage_incharge_custom_email',
@@ -106,7 +103,6 @@ export class CustomEmailsChecklistComponent implements OnChanges {
 		label: 'settings.stages_builder.move_next_stage_incharge_custom_email',
 		options: [],
 		config: {},
-		validations: { exists: true },
 	};
 	moveNextStageInchargeSecondLevelCustomEmail: DynamicInput = {
 		key: 'move_next_stage_incharge_second_Level_custom_email',
@@ -114,7 +110,6 @@ export class CustomEmailsChecklistComponent implements OnChanges {
 		label: 'settings.stages_builder.move_next_stage_incharge_second_Level_custom_email',
 		options: [],
 		config: {},
-		validations: { exists: true },
 	};
 	sharedWithAgencyCustomEmail: DynamicInput = {
 		key: 'shared_with_agency_custom_email',
@@ -122,7 +117,6 @@ export class CustomEmailsChecklistComponent implements OnChanges {
 		label: 'settings.stages_builder.shared_with_agency_custom_email',
 		options: [],
 		config: {},
-		validations: { exists: true },
 	};
 	sendMovedtoNextInChargeCustomEmailCheckbox: DynamicInput = {
 		key: 'checklist_next_incharge_custom_email_enabled',
@@ -138,7 +132,6 @@ export class CustomEmailsChecklistComponent implements OnChanges {
 		label: 'settings.stages_builder.move_next_stage_incharge_custom_email',
 		options: [],
 		config: {},
-		validations: { exists: true },
 	};
 	keyReference = 0;
 
@@ -152,11 +145,20 @@ export class CustomEmailsChecklistComponent implements OnChanges {
 			this.medicalCheckupHospitalCustomEmail.options = this.customEmailsOptions;
 			this.inchargeCandidateLevel2CandidateCustomEmail.options = this.customEmailsOptions;
 			this.sendMovedtoNextInChargeCustomEmail.options = this.customEmailsOptions;
+			this.setRequiredValidatorForControl(this.moveNextStageCandidateCustomEmail.key);
 			if (this.itemObject) {
 				this.initializeFormData();
 				this.patchValue();
 			}
 			this.keyReference = Math.random();
+		}
+	}
+
+	setRequiredValidatorForControl(controlKey: string): void {
+		const control = this.form.get(controlKey);
+		if (!!control) {
+			control.setValidators(Validators.required);
+			control.updateValueAndValidity();
 		}
 	}
 
@@ -277,6 +279,16 @@ export class CustomEmailsChecklistComponent implements OnChanges {
 		if (input.config && email) {
 			input.config.currentOption = { id: -1, key: email?._id, value: email?.name };
 		}
+	}
+
+	candidateCustomEmailValidation(data: { candidateCustomEmail?: boolean }): void {
+		const emailControl = this.form.get('move_next_stage_candidate_custom_email');
+		if (data) {
+			emailControl?.setValidators(Validators.required);
+		} else {
+			emailControl?.clearValidators();
+		}
+		emailControl?.updateValueAndValidity();
 	}
 
 	get canShowInchargeEmailCheckbox(): boolean {
