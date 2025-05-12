@@ -54,11 +54,9 @@ export class JoiningDateModalComponent implements OnInit {
 	}
 
 	submitForm(): void {
-		const selectedDates = Object.values(this.joiningDates?.config?.selectedDates || []);
-		const selectedDays = selectedDates.map(date => date.day);
 		this.modal.close({
-			joiningDates: selectedDates,
-			joiningDays: selectedDays,
+			joiningDates: Object.values(this.joiningDates?.config?.selectedDates || []),
+			joiningDays: this.formGroup.value.allowed_joining_days,
 		});
 	}
 }

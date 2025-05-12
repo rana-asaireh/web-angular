@@ -1162,7 +1162,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 
 		if (this.item.input_definition?.is_joining_date_time) {
 			const { label } = this.item.input_definition;
-			return this.generateJoiningDateTimeAnswer({ formValue: this.formGroup?.value, label }) ?? [];
+			return this.generateJoiningDateTimePayload({ formValue: this.formGroup?.value, label }) ?? [];
 		}
 
 		return [formValues[this.item.input_definition?.label || '']];
@@ -1317,7 +1317,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			.catch(() => {});
 	}
 
-	generateJoiningDateTimeAnswer({
+	generateJoiningDateTimePayload({
 		formValue,
 		label,
 	}: {
