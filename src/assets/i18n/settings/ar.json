@@ -895,6 +895,7 @@
             "jobOffer_view_evaluation_forms": "عروض العمل - عرض التقييات",
             "jobOffer_view_uploaded_documents": "عروض العمل - عرض الوثائق المرفوعة",
             "auditLog_list": "عرض سجل التعديلات",
+            "auditLog_security_list": "عرض سجل تعديلات الأمان",
             "auditLog": "سجل التعديلات",
             "careerFairEvent": "معرض الوظائف",
             "careerFairEvent_list": "قائمة معرض الوظائف",
@@ -1368,7 +1369,15 @@
             "approvers_list": "قائمة المعتمدين",
             "add_variable": "أضف {{variable}}",
             "approvers": "الموافقون",
-            "approval_flow": "مسار الموافقة"
+            "approval_flow": "مسار الموافقة",
+            "salary_position": "وظيفة الراتب",
+            "add_salary_position": "إضافة وظيفة الراتب",
+            "edit_salary_position": "تعديل وظيفة الراتب",
+            "position_name":"اسم الوظيفة",
+            "min_salary":"الحد الأدنى للراتب",
+            "max_salary":"الحد الأقصى للراتب",
+            "average_salary":"متوسط الراتب",
+            "salary_position_updated_successfully": "تم تحديث وظيفة الراتب بنجاح"
         },
         "interview_settings": {
             "interview_settings": "إعدادات المقابلة"
@@ -1589,7 +1598,7 @@
             "exportable": "قابل للتصدير",
             "templates": {
                 "header": "قوالب المراحل",
-                "create": "انشاء قال جديد",
+                "create": "انشاء قالب جديد",
                 "create_new_templeate": "انشاء قالب جديد",
                 "update": "تعديل القالب",
                 "template_created_msg": "تم إضافة القالب الجديد بنجاح!",
@@ -2040,7 +2049,8 @@
             "dynamic_document_delete_confirmation": "هل أنت متأكد انك تريد حذف المستند الديناميكي؟",
             "dynamic_document_restore_confirmation": "هل أنت متأكد انك تريد استعادة الوثيقة؟",
             "list_of_variables": "قائمةالمتغيرات",
-            "dynamic_document": "مستند ديناميكي"
+            "dynamic_document": "مستند ديناميكي",
+            "click_to_upload": "إضعط هنا لرفع صورة"
         },
         "requisitions": {
             "job_vacancy": "طلب شاغر وظيفي",

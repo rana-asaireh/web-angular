@@ -104,7 +104,6 @@ export interface DynamicInputConfigs {
 	customDatePicker?: boolean; // Used to change design Date picker
 	selectedDates?: SelectedDates; // Used for select multiple dates
 	can_accept_custom_values?: boolean;
-	submitNewValueOnInsert?: boolean;
 	withCheckboxes?: boolean;
 	closeOnSelect?: boolean;
 	rows?: number;
@@ -125,7 +124,6 @@ export interface DynamicInputConfigs {
 	isSearchable?: boolean;
 	canClearAll?: boolean;
 	isDisabled?: boolean;
-	isTagMenu?: boolean;
 	publicActionId?: string;
 	fileMaxSize?: string;
 	uploadButtonLabel?: string;
@@ -252,4 +250,8 @@ export interface DateObjectFormat {
 	year: number;
 	month: number;
 	day: number;
+}
+
+export interface DynamicDocumentInputAnswer {
+	[key: string]: string;
 }

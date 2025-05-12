@@ -190,6 +190,10 @@
 							>
 							</hyr-dynamic-input-painter>
 						</div>
+						<div class="my-3 d-flex">
+							<hyr-dynamic-input-painter [inputData]="enableInterviewPdfExport" [formGroup]="formGroup">
+							</hyr-dynamic-input-painter>
+						</div>
 						<div class="my-3">
 							<hyr-form-input
 								[input]="interviewTimeZone"
@@ -845,6 +849,12 @@
 						<hyr-dynamic-input-painter
 							[formGroup]="formGroup"
 							[inputData]="enableOfferExpirationDate"
+						></hyr-dynamic-input-painter>
+					</div>
+					<div class="my-3">
+						<hyr-dynamic-input-painter
+							[formGroup]="formGroup"
+							[inputData]="enableSalaryPosition"
 						></hyr-dynamic-input-painter>
 					</div>
 				</div>

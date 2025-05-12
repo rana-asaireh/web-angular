@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, Input, OnDestroy, OnInit } from '@angular/core';
 import { AuditLog } from '@shared/models/audit-log.model';
 import { AuditLogService } from '../services/audit-log.service';
 import { ActivatedRoute, Params, Router } from '@angular/router';
@@ -7,6 +7,10 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { MainNavMenuService } from '@shared/components/hyr-ui/components/main-nav-menu/main-nav-menu.service';
 import { Location } from '@angular/common';
+import { TranslateService } from '@ngx-translate/core';
+import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
+import { DEFAULT_DATE_TIME_FORMAT } from '@shared/constants/general';
+import { FiltersSchema } from '@shared/models/filters-schema.model';
 
 @Component({
 	selector: 'hyr-audit-log',
@@ -14,12 +18,50 @@ import { Location } from '@angular/common';
 	styleUrls: ['./audit-log.component.scss'],
 })
 export class AuditLogComponent implements OnInit, OnDestroy {
+	@Input() isSecurity = false;
+	@Input() columns = [
+		{
+			title: 'audit_log.date_and_time',
+			value: ({ created_at }: AuditLog) =>
+				created_at ? this.localizedDatePipe.transform(created_at, DEFAULT_DATE_TIME_FORMAT) : '',
+		},
+		{
+			title: 'audit_log.user_type',
+			value: ({ user }: AuditLog) => user?.type,
+		},
+		{
+			title: 'audit_log.user_name',
+			value: ({ user }: AuditLog) => user?.full_name,
+		},
+		{
+			title: 'audit_log.email_user',
+			value: ({ user }: AuditLog) => user?.email,
+		},
+		{
+			title: 'audit_log.addres_ip',
+			value: ({ ip }: AuditLog) => ip,
+		},
+		{
+			title: 'audit_log.action_type',
+			value: ({ operation }: AuditLog) => this.translateService.instant(`audit_log.${operation}`),
+		},
+		{
+			title: 'audit_log.module',
+			value: ({ object_name, report_name }: AuditLog) => {
+				if (report_name) {
+					return `${object_name} - ${this.translateService.instant('audit_log.' + report_name)}`;
+				}
+
+				return object_name;
+			},
+		},
+	];
 	auditLogList!: AuditLog[];
 	websiteSettings!: WebsiteSettings;
 	isLoading = true;
 	searchInputValue = '';
 	withDynamicFilter = false;
-	auditLogSchema = [...auditLogSchema];
+	auditLogSchema: FiltersSchema[] = [];
 	showPrevButton = false;
 	showNextButton = true;
 	isPageChanging = false;
@@ -31,6 +73,8 @@ export class AuditLogComponent implements OnInit, OnDestroy {
 		public mainNavService: MainNavMenuService,
 		private router: Router,
 		private location: Location,
+		private localizedDatePipe: LocalizedDatePipe,
+		private translateService: TranslateService,
 	) {}
 
 	ngOnInit(): void {
@@ -42,6 +86,8 @@ export class AuditLogComponent implements OnInit, OnDestroy {
 			this.showPrevButton = queryParams?.next_id || queryParams?.prev_id;
 			this.loadData();
 		});
+
+		this.loadSearchSchema();
 	}
 
 	loadData(): void {
@@ -49,6 +95,7 @@ export class AuditLogComponent implements OnInit, OnDestroy {
 		this.auditLogService
 			.getLogsList({
 				query: this.searchInputValue,
+				security_change: this.isSecurity,
 				...queryParams,
 			})
 			.subscribe(
@@ -78,6 +125,12 @@ export class AuditLogComponent implements OnInit, OnDestroy {
 					this.isPageChanging = false;
 				},
 			);
+	}
+
+	loadSearchSchema(): void {
+		this.auditLogSchema = [
+			...auditLogSchema.filter(schema => !this.isSecurity || !['module', 'action_type'].includes(schema.key)),
+		];
 	}
 
 	prevPage(): void {

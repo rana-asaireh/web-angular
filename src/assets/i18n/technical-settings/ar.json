@@ -1,5 +1,11 @@
 {
     "technical_settings": {
+        "both_posting_page": "الأحكام العامة (داخلي وخارجي)",
+        "external_posting_page": "الأحكام العامة (خارجي)",
+        "internal_posting_page": "الأحكام العامة (داخلي)",
+        "both_posting_page_update": "تحديث الأحكام العامة (داخلي وخارجي)",
+        "external_posting_page_update": "تحديث الأحكام العامة (خارجي)",
+        "internal_posting_page_update": "تحديث الأحكام العامة (داخلي)",
         "enable_internal_data_hub" :"تفعيل مركز البيانات الداخلي",
         "enable_salary_scale_on_shortlist_candidate" : "اختيار المرشحين بناءً على نطاق الراتب",
         "hiring_program_enabled":"تفعيل برامج التوظيف",
@@ -307,6 +313,8 @@
         "weighted_form_enabled": "تفعيل النموذج المعتمد على الأوزان",
         "enable_candidate_suggested_interview_dates": "تفعيل تواريخ المقابلة المقترحة من المرشح",
         "enable_multi_period_joining_date_calendar":"تمكين التقويم متعدد الفترات لتواريخ الانضمام",
+        "enable_salary_position": "تمكين وظيفة الراتب",
+        "enable_interview_pdf_export": "تفعيل تصدير المقابلة إلى ملف PDF",
         "enable_auto_bcc_recruiters_on_candidate_emails":"إرسال نسخة مخفية لمسؤول التوظيف على رسائل البريد الإلكتروني للمرشحين"
     }
 }

@@ -40,6 +40,7 @@ import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
 import { JoiningDateFieldService } from '@shared/services/joining-date-field.service';
 import { WeightedFormService } from '@modules/admin/stages-builder/stage-form/weighted-form/weighted-form.service';
 import { objectDeepCopy } from '@shared/utilities/object';
+import { generateDateObject } from '@shared/utilities/dates';
 
 @Component({
 	selector: 'hyr-stage-form',
@@ -277,9 +278,6 @@ export class StageFormComponent implements OnInit {
 				this.associatedActionsList = actions;
 				this.salaryScaleLevels = salaryScaleLevels;
 				this.fillStageData(stageDetails, actions);
-				if (!this.websiteSettings?.inviews_settings?.enabled) {
-					this.disableInviewsOption(actions);
-				}
 			},
 		);
 	}
@@ -291,16 +289,6 @@ export class StageFormComponent implements OnInit {
 				this.fillCategories();
 			}
 		});
-	}
-
-	disableInviewsOption(actions: StageAction[]): void {
-		const inviewsStage = actions.find(action => action.name === STAGE_ACTIONS.INVIEWS);
-		if (inviewsStage) {
-			const inviewsOption = this.associatedAction.options?.find(action => action.key === inviewsStage._id);
-			if (inviewsOption) {
-				inviewsOption.disabled = true;
-			}
-		}
 	}
 
 	fillStageData(stageDetails: Stage, actions: StageAction[]): void {
@@ -358,6 +346,7 @@ export class StageFormComponent implements OnInit {
 			label: '',
 			isMultiPeriod: this.isMultiPeriodJoiningDateCalendar,
 			hideTopLabel: true,
+			minDate: generateDateObject(new Date()),
 		});
 
 		this.form?.patchValue({

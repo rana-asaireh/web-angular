@@ -56,6 +56,7 @@ import { generateReferenceCheckAnswer } from '@shared/utilities/reference-check-
 import { ApplicationDetailService } from '@modules/admin/talent-acquisition/application-page/application-detail.service';
 import { JoiningDateFieldService } from '@shared/services/joining-date-field.service';
 import { ProfileSchemaService } from '@modules/v2/profile-v2/schemas/profile-schema.service';
+import { generateDateObject } from '@shared/utilities/dates';
 
 @Component({
 	selector: 'hyr-checklist-item',
@@ -165,8 +166,6 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 
 	processInputDefinition(): void {
 		const { type } = this.item.input_definition || {};
-		this.isReferenceCheckType = this.item.input_definition?.type === REFERENCE_CHECK;
-		this.isCompositeType = this.item.input_definition?.type === COMPOSITE;
 		switch (type) {
 			case VISA_MANAGEMENT:
 				this.isVisaDropdown = true;
@@ -228,10 +227,8 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		this.applicationDetailService
 			.getApplicationOffersHistory(this.application?._id, lastOfferStageId, false, false, 'created_at:desc')
 			.subscribe((offersList: JobOffer[]) => {
-				if (offersList.length) {
-					this.initializeDateInput({ selectedDate: offersList[0].approved_by_jobseeker.joining_date });
-					this.ref.markForCheck();
-				}
+				this.initializeDateInput({ selectedDate: offersList?.[0]?.approved_by_jobseeker?.joining_date });
+				this.ref.markForCheck();
 			});
 	}
 
@@ -255,6 +252,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		this.checklistItemInputDefinition = {
 			...inputDefinition,
 			answer: selectedDate || answer,
+			validations: { ...inputDefinition?.validations, min: generateDateObject(new Date()) },
 			config: {
 				...inputDefinition?.config,
 				...(inputDefinition?.is_joining_date && {
@@ -678,26 +676,20 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	}
 
 	isCurrentUserCanConfirm(): boolean {
-		let canConfirm = false;
-		if (this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS)) {
-			canConfirm = true;
-		}
-		if (this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER && !canConfirm) {
-			canConfirm = this.item?.current_approver?.approvers?.includes(IN_CHARGE.CANDIDATE);
-		}
-		if (this.currentUserService.getUserType() === USER_TYPES.AGENCY && !canConfirm) {
-			canConfirm = this.item?.current_approver?.approvers?.includes(IN_CHARGE.AGENCY);
-		}
-		if (this.currentUserService.hasFixedRole(FIXED_ROLES.officer.key) && !canConfirm) {
-			canConfirm = this.isOfficerAndCanApprove;
-		}
-		if (this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) && !canConfirm) {
-			canConfirm = this.item?.current_approver?.approvers?.includes(IN_CHARGE.RECRUITER);
-		}
-		if (this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) && !canConfirm) {
-			canConfirm = this.item?.current_approver?.approvers?.includes(IN_CHARGE.HIRING_MANAGER);
-		}
-		return canConfirm;
+		const userType = this.currentUserService.getUserType();
+
+		const approvers = this.item?.current_approver?.approvers;
+		const { CANDIDATE, AGENCY, RECRUITER } = IN_CHARGE;
+		const { officer, recruiter, hiring_manager } = FIXED_ROLES;
+
+		return (
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS) ||
+			(userType === USER_TYPES.JOB_SEEKER && approvers?.includes(CANDIDATE)) ||
+			(userType === USER_TYPES.AGENCY && approvers?.includes(AGENCY)) ||
+			(this.currentUserService.hasFixedRole(officer.key) && this.isOfficerAndCanApprove) ||
+			(this.currentUserService.hasFixedRole(recruiter.key) && approvers?.includes(RECRUITER)) ||
+			(this.currentUserService.hasFixedRole(hiring_manager.key) && this.isHiringManagerTurn())
+		);
 	}
 
 	canViewDynamicDocument(): boolean {
@@ -789,6 +781,18 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		return incharge?.join(', ') || '';
 	}
 
+	isHiringManagerTurn(): boolean {
+		const currentUser = this.currentUserService.getUserData()?.user;
+		return (
+			this.currentUserService.isHiringManager() &&
+			this.item?.current_approver?.approvers?.includes(IN_CHARGE.HIRING_MANAGER) &&
+			currentUser &&
+			!!this.jobPost?.basic_details?.hiring_managers?.some(({ admins }) =>
+				admins.some(({ _id }) => _id === currentUser._id),
+			)
+		);
+	}
+
 	canApproveReject(): boolean {
 		if (!this.editableMode) {
 			return false;
@@ -801,9 +805,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			this.currentUserService.isCurrentUserOrOnBehalfUserExist({ targetUserId: _id }),
 		);
 
-		const hiringManagerTurns =
-			this.currentUserService.isHiringManager() &&
-			this.item?.current_approver?.approvers?.some(approver => approver === IN_CHARGE.HIRING_MANAGER);
+		const hiringManagerTurns = this.isHiringManagerTurn();
 
 		const userRoles: string[] = this?.currentUserObject?.roles?.map(role => role?.key || role.name) || [];
 		if (this?.currentUserObject?.type === USER_TYPES.AGENCY) {
@@ -1018,13 +1020,15 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 
 	onSaveClicked(): void {
 		this.formGroup?.markAllAsTouched();
+		const { label, type } = this.item.input_definition || {};
+
 		if (
 			!this.item.required_field &&
-			(this.item.input_definition?.type === INPUT_BUILDER_TYPES.TEXT_INPUT ||
-				this.item.input_definition?.type === INPUT_BUILDER_TYPES.FREE_TEXT)
+			(type === INPUT_BUILDER_TYPES.TEXT_INPUT ||
+				type === INPUT_BUILDER_TYPES.FREE_TEXT ||
+				type === INPUT_BUILDER_TYPES.DATE)
 		) {
-			const label = this.item.input_definition.label;
-			if (label && this.formGroup?.value[`${label}`] === '') {
+			if (label && !this.formGroup?.value[`${label}`]) {
 				this.toastService.show(this.translateService.instant('talent_acquisition.please_fill_the_item_first'), {
 					classname: 'bg-danger text-light',
 				});
@@ -1033,17 +1037,14 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		}
 		if (this.formGroup?.valid) {
 			if (this.isVisaDropdown) {
-				this.useVisa(this.formGroup.value[this.item.input_definition?.label || ''], this.application._id);
+				this.useVisa(this.formGroup.value[label || ''], this.application._id);
 			} else if (this.isBayanatiGrade) {
 				this.integrationsService
 					.pushBayanatiGrad({
 						application_id: this.application._id,
 						fahr_grade_id:
 							this.jobTemplateGrads
-								?.find(
-									option =>
-										option._id === this.formGroup?.value[this.item.input_definition?.label || ''],
-								)
+								?.find(({ _id }) => _id === this.formGroup?.value[label || ''])
 								?.fahr_grade_id.toString() || '',
 					})
 					.subscribe(() => {

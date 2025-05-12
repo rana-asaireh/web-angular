@@ -489,7 +489,7 @@
         "all": "الجميع",
         "scheduled": "المقرر",
         "completed": "مكتمل",
-        "fill_evaluation": "تقييم التعبئة",
+        "fill_evaluation": "تعبئة التقييم",
         "min": "دقيقة",
         "custom": "مخصص",
         "in_number_of_days": "في {{days}} يوم",
@@ -519,8 +519,8 @@
         "move_to_hired": "الانتقال إلى التوظيف",
         "reject_offer": "رفض العرض",
         "offers_history": "تاريخ العروض",
-        "stage_name_offers_history": "تاريخ {{stageName}}",
-        "stage_name_offers_history_list": "قائمة تاريخ {{stageName}}",
+        "stage_name_offers_history":  "سجل {{stageName}}",
+        "stage_name_offers_history_list": "قائمة سجل {{stageName}}",
         "inactive": "غير نشط",
         "no_shared_Offers": "لا توجد عروض مشاركة",
         "waiting_candidate_action": "انتظار إجراء المرشح",
@@ -851,6 +851,7 @@
         "reference_feedback": "ملاحظات المرجع",
         "referrer_name": "اسم المرجع",
         "referrer_email": "البريد الالكتروني للمرجع",
-        "reference_check": "التحقق من المرجع"
+        "reference_check": "التحقق من المرجع",
+        "print_interview": "طباعة المقابلة"
     }
 }

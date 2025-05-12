@@ -26,8 +26,10 @@
 						<hyr-update-delete-restore
 							[canDelete]="true"
 							[canUpdate]="true"
-							(deleteButtonClicked)="delete.emit({ row: row, index: i })"
-							(updateButtonClicked)="edit.emit({ row: row, index: i })"
+							[canAddSalaryPosition]="canAddSalaryPosition"
+							(deleteButtonClicked)="delete.emit({ row, index: i })"
+							(updateButtonClicked)="edit.emit({ row, index: i })"
+							(addSalaryPositionButtonClicked)="addSalaryPosition.emit({ row, index: i })"
 						>
 						</hyr-update-delete-restore>
 					</div>

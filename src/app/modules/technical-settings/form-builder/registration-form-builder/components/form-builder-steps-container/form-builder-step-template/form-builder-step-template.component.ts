@@ -10,6 +10,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { yearMonthDay } from '@shared/utilities/dates';
 import { COMPOSITE } from '@shared/constants/general';
 import { DROPDOWN_VALUES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { InputBuilderService } from '@shared/components/input-builder/input-builder.service';
 
 @Component({
 	selector: 'hyr-form-builder-step-template',
@@ -64,7 +65,11 @@ export class FormBuilderStepTemplateComponent implements OnInit {
 		EXTERNAL: 'external',
 	};
 
-	constructor(public modalService: NgbModal, private translateService: TranslateService) {}
+	constructor(
+		public modalService: NgbModal,
+		private translateService: TranslateService,
+		private inputBuilderService: InputBuilderService,
+	) {}
 
 	sectionsArray(index: number): FormGroup {
 		return this.formSectionArray.controls[index] as FormGroup;
@@ -205,6 +210,9 @@ export class FormBuilderStepTemplateComponent implements OnInit {
 		inputConfigModalReference.componentInstance.inputData = field;
 		inputConfigModalReference.componentInstance.showValidations = true;
 		inputConfigModalReference.componentInstance.showVisibilityConfiguration = true;
+		inputConfigModalReference.componentInstance.showFilterConfig = this.inputBuilderService.canAddCustomValues({
+			inputKey: field.key,
+		});
 
 		inputConfigModalReference.result.then(
 			(data: DynamicInput) => {

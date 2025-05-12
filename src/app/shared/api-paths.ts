@@ -461,6 +461,7 @@ export const apiPaths = {
 			updateScaleLevels: `${environment.apiPath}/salary-scale-levels/`,
 			salaryScaleUnitsByLevel: `${environment.apiPath}/salary-scale-levels/{id}/units`,
 			createSalaryRange: `${environment.apiPath}/salary-ranges/`,
+			calculateSalaryPosition: `${environment.apiPath}/salary-ranges/calculate-salary-position/{id}`,
 			updateSalaryRange: `${environment.apiPath}/salary-ranges/{salary_range_id}`,
 			getSalaryRange: `${environment.apiPath}/salary-ranges/`,
 			deleteSalaryRange: `${environment.apiPath}/salary-ranges/{salary_range_id}`,
@@ -942,6 +943,8 @@ export const apiPaths = {
 		},
 		jobstitles: `${environment.apiPath}/dashboard/jobs-titles`,
 		getJobsSources: `${environment.apiPath}/dashboard/jobs-sources`,
+		getApplicationCount: `${environment.apiPath}/job-applications/applications-status`,
+		getJobStatusCount: `${environment.apiPath}/job-post/job-status`,
 	},
 	languages: {
 		getAvailableLanguages: `${environment.apiPath}/dictionary-languages`,
