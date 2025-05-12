@@ -99,7 +99,6 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 		config: {
 			hideTopLabel: true,
 			isSwitch: true,
-			switchSize: 'sm',
 		},
 	};
 
@@ -255,7 +254,6 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 			delay,
 			schedule_email_enabled,
 		} = this.templateData || {};
-		console.log('templateData', this.templateData);
 		const {
 			subject,
 			name: nameControl,
@@ -301,7 +299,6 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 		if (this.formGroup.controls.delay) {
 			this.formGroup.controls.delay.patchValue(delay);
 		}
-		this.isSendEmailEnabled = !!this.formGroup.get('enable_send_email')?.value;
 		this.isSendEmailEnabled = !!schedule_email_enabled;
 		const scheduleConfig = this.templateData.schedule_email_config;
 		this.when.answer = [scheduleConfig?.when || ''];
