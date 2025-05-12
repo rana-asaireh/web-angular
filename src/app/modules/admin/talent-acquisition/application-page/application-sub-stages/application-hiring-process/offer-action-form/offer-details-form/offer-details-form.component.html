@@ -127,7 +127,15 @@
 
 					<div class="border-bottom px-3 pb-3 my-3 text-capitalize">
 						<h6>
-							{{ 'talent_acquisition.base_salary' | translate }} ({{ websiteSettings.default_currency }})
+							{{ 'talent_acquisition.base_salary' | translate }}
+							(
+							<ng-container *ngIf="websiteSettings?.default_currency === 'SAR'; else showCurrency">
+								<span style="font-family: 'Saudi-Riyal'">&#xE900;</span>
+							</ng-container>
+							<ng-template #showCurrency>
+								{{ websiteSettings.default_currency }}
+							</ng-template>
+							)
 							<span class="fs-13 text-black">({{ 'talent_acquisition.monthly' | translate }})</span>
 						</h6>
 						<hyr-form-input
