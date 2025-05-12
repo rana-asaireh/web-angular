@@ -1,3 +1,4 @@
+import { PaginatedResponse } from './paginated.model';
 import { Translation } from './translations.model';
 
 export interface Currency {
@@ -23,10 +24,6 @@ export interface CurrencyExchangeSettings {
 	deleted: boolean;
 }
 
-export interface CurrencyExchangeList {
-	page: number;
+export interface CurrencyExchangeList extends PaginatedResponse {
 	docs: CurrencyExchangeSettings[];
-	totalDocs: number;
-	limit: number;
-	totalPages: number;
 }

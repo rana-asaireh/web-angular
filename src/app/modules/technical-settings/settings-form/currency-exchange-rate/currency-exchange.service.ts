@@ -7,6 +7,7 @@ import { apiPaths } from '@shared/api-paths';
 import { MODAL_TYPES, ModalComponent } from '@shared/components/modal/modal.component';
 import { DROPDOWN_VALUES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { CurrencyExchangeList, CurrencyExchangeSettings } from '@shared/models/currency.model';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { map, Observable } from 'rxjs';
@@ -119,36 +120,11 @@ export class CurrencyExchangeService {
 		isEdit?: boolean;
 		onSubmit: (formValue: any) => void;
 	}): void {
-		const { from_currency, to_currency, exchange_rate } = currencyExchange || {};
 		const modalReference = this.modalService.open(ModalComponent);
 		modalReference.componentInstance.header = isEdit
 			? 'technical_settings.currency_exchange.edit_currency'
 			: 'technical_settings.currency_exchange.add_currency';
-		modalReference.componentInstance.inputs = [
-			{
-				key: 'from_currency',
-				type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
-				dropdown_values_key: DROPDOWN_VALUES.CURRENCIES,
-				label: 'technical_settings.currency_exchange.from_currency',
-				answer: from_currency ? [from_currency._id] : [],
-				validations: { exists: true },
-			},
-			{
-				key: 'to_currency',
-				type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
-				dropdown_values_key: DROPDOWN_VALUES.CURRENCIES,
-				label: 'technical_settings.currency_exchange.to_currency',
-				answer: to_currency ? [to_currency._id] : [],
-				validations: { exists: true },
-			},
-			{
-				key: 'exchange_rate',
-				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-				label: 'technical_settings.currency_exchange.exchange_rate',
-				answer: exchange_rate ? [exchange_rate] : [],
-				validations: { isFloat: true, exists: true },
-			},
-		];
+		modalReference.componentInstance.inputs = this.getCurrencyExchangeInputs({ currencyExchange });
 		modalReference.componentInstance.type = MODAL_TYPES.FORM;
 		modalReference.componentInstance.formSubmitted.subscribe((formValue: any) => {
 			onSubmit(formValue);
@@ -187,5 +163,34 @@ export class CurrencyExchangeService {
 				},
 			});
 		});
+	}
+
+	getCurrencyExchangeInputs({ currencyExchange }: { currencyExchange?: CurrencyExchangeSettings }): DynamicInput[] {
+		const { from_currency, to_currency, exchange_rate } = currencyExchange || {};
+		return [
+			{
+				key: 'from_currency',
+				type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+				dropdown_values_key: DROPDOWN_VALUES.CURRENCIES,
+				label: 'technical_settings.currency_exchange.from_currency',
+				answer: from_currency ? [from_currency._id] : [],
+				validations: { exists: true },
+			},
+			{
+				key: 'to_currency',
+				type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+				dropdown_values_key: DROPDOWN_VALUES.CURRENCIES,
+				label: 'technical_settings.currency_exchange.to_currency',
+				answer: to_currency ? [to_currency._id] : [],
+				validations: { exists: true },
+			},
+			{
+				key: 'exchange_rate',
+				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+				label: 'technical_settings.currency_exchange.exchange_rate',
+				answer: exchange_rate ? [exchange_rate + ''] : [],
+				validations: { isFloat: true, exists: true },
+			},
+		];
 	}
 }

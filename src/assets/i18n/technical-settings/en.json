@@ -315,11 +315,11 @@
             "exchange_rate": "Exchange Rate",
             "edit_currency": "Edit Currency Exchange",
             "add_currency": "Add Currency Exchange",
-            "updated_successfully":"Currency Exchange updated successfully",
             "delete_currency":"delete",
             "restore_currency":"restore",
             "delete_currency_body" : "Are you sure you want to delete this currency exchange?",
             "restore_currency_body" : "Are you sure you want to restore this currency exchange?",
+            "updated_successfully":"Currency exchange updated successfully",
             "deleted_successfully" : "Currency exchange deleted successfully",
             "restored_successfully" : "Currency exchange restored successfully",
             "created_successfully" : "Currency exchange created successfully"
