@@ -676,9 +676,6 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		this.checkIfCanShowSensitiveCheckbox();
 		this.checkIfCanShowJoiningDateCheckbox();
 		this.checkIfCanShowJoiningDateTimeCheckbox();
-		setTimeout(() => {
-			this.onJoiningCheckboxChange({ isJoiningDate: !!this.inputData?.is_joining_date });
-		}, 0);
 	}
 
 	checkIfCanShowSensitiveCheckbox(): void {
