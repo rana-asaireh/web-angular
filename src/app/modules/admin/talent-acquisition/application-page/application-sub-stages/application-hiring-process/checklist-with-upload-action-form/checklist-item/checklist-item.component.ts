@@ -110,6 +110,18 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			withDeleted: true,
 		},
 	};
+	time: DynamicInput = {
+		key: 'time',
+		label: 'talent_acquisition.time',
+		type: INPUT_BUILDER_TYPES.TIME_PICKER,
+		config: {
+			meridian: true,
+			spinners: false,
+		},
+		validations: {
+			exists: true,
+		},
+	};
 	isLoading = false;
 	haveApprovers = false;
 	DEFAULT_DATE_TIME_FORMAT = DEFAULT_DATE_TIME_FORMAT;
@@ -201,7 +213,8 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	}
 	handleStandardInputDefinition(): void {
 		const inputDefinition = this.item.input_definition;
-		if (inputDefinition?.type === INPUT_BUILDER_TYPES.DATE && inputDefinition?.is_joining_date) {
+		const { type, is_joining_date, is_joining_date_time } = inputDefinition || {};
+		if (type === INPUT_BUILDER_TYPES.DATE && (is_joining_date || is_joining_date_time)) {
 			this.handleJoiningDate();
 		} else {
 			this.setupChecklistItemInputDefinition();
@@ -274,7 +287,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			validations: { ...inputDefinition?.validations, min: generateDateObject(new Date()) },
 			config: {
 				...inputDefinition?.config,
-				...(inputDefinition?.is_joining_date && {
+				...((inputDefinition?.is_joining_date || inputDefinition?.is_joining_date_time) && {
 					markDisabled: (date: NgbDate): boolean => {
 						return this.joiningDateInputService.checkDisabledDates({
 							dateValue: date,
@@ -422,6 +435,13 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				};
 			}
 
+			if (
+				this.item.input_definition?.type !== DYNAMIC_DOCUMENT &&
+				this.item.input_definition?.is_joining_date_time
+			) {
+				this.time = { ...this.time, answer: this.item?.input_definition?.answer };
+			}
+
 			if (this.item.document && this.item.input_definition) {
 				// this is necessary because old document items were stored with input_definition
 				this.item.input_definition = undefined;
@@ -516,6 +536,9 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			...(isNotNullable(result) && result),
 		};
 
+		const { input_definition } = this.item || {};
+		const { is_joining_date, is_joining_date_time } = input_definition || {};
+
 		this.checklistAction.checklistDocumentApproval(this.application._id, checklistApprovalPayload).subscribe(() => {
 			this.toastService.show(
 				this.translateService.instant(
@@ -526,7 +549,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				},
 			);
 			this.checklistItemUpdated.emit();
-			if (this.item?.input_definition?.is_joining_date) {
+			if (is_joining_date || is_joining_date_time) {
 				this.initializeDateInput();
 			}
 		});
@@ -1128,7 +1151,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				this.checklistItemUpdated.emit();
 				this.isLoading = false;
 				const inputDefinition = this.item.input_definition;
-				if (inputDefinition?.is_joining_date) {
+				if (inputDefinition?.is_joining_date || inputDefinition?.is_joining_date_time) {
 					this.initializeDateInput({ selectedDate: this.formGroup?.value?.[inputDefinition.label] });
 				}
 			},
@@ -1162,6 +1185,12 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		if (this.isReferenceCheckType) {
 			return generateReferenceCheckAnswer({ formValue: this.formGroup?.getRawValue()?.referrersFormArray });
 		}
+
+		if (this.item.input_definition?.is_joining_date_time) {
+			const { label } = this.item.input_definition;
+			return this.generateJoiningDateTimePayload({ formValue: this.formGroup?.value, label }) ?? [];
+		}
+
 		return [formValues[this.item.input_definition?.label || '']];
 	}
 
@@ -1312,5 +1341,49 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 					});
 			})
 			.catch(() => {});
+	}
+
+	generateJoiningDateTimePayload({
+		formValue,
+		label,
+	}: {
+		formValue: {
+			year?: number;
+			month?: number;
+			day?: number;
+			hour?: string;
+			minute?: string;
+			time?: { hour?: string; minute?: string };
+		};
+		label: string;
+	}): {
+		year: number;
+		month: number;
+		day: number;
+		hour: number;
+		minute: number;
+		second: number;
+	}[] {
+		const date = formValue[label as keyof typeof formValue];
+		const time = formValue.time;
+
+		const { year, month, day } = (date as { year?: number; month?: number; day?: number }) || {};
+		const { hour: hourStr, minute: minuteStr } = time || {};
+
+		const hour = Number(hourStr);
+		const minute = Number(minuteStr);
+
+		return [
+			{
+				year: year ?? 0,
+				month: month ?? 0,
+				day: day ?? 0,
+				hour,
+				minute,
+				// 'second: 0' is to ensure consistency with the time model used in the TimePickerComponent
+				// Setting 'second' to 0 avoids undefined behavior and ensures valid payload structure on submission.
+				second: 0,
+			},
+		];
 	}
 }
