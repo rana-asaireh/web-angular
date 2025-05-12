@@ -75,6 +75,11 @@
 	></ng-container>
 
 	<div *ngIf="canShowRescheduleButton" class="w-100 border-top mt-4 pt-4">
+		<hyr-button
+			label="job_seeker.reschedule_interview"
+			[disabled]="isLoading"
+			(clicked)="rescheduleInterview()"
+		></hyr-button>
 		<div
 			*ngIf="
 				interview?.reschedule_suggestions?.status === RESCHEDULE_INTERVIEW_STATUS.REJECT &&
@@ -85,7 +90,10 @@
 			{{ 'job_seeker.rejection_reason' | translate }} : {{ interview?.reschedule_suggestions?.reason }}
 		</div>
 	</div>
-	<div *ngIf="interview.details.response" class="w-100 border-top mt-4 pt-4">
+	<div
+		*ngIf="interview.details.response"
+		[class]="'w-100 border-top ' + (canShowRescheduleButton ? 'mt-4 pt-4' : 'mt-2 pt-2')"
+	>
 		<hyr-interview-action-details [interview]="interview"></hyr-interview-action-details>
 	</div>
 </div>

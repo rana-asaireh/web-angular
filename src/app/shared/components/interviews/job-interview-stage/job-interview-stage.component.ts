@@ -141,11 +141,11 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 	}
 
 	get canShowRescheduleButton(): boolean {
-		if (!this.interview || this.isCandidateSuggestedInterviewDatesEnabled) {
+		const isAccepted = this.interview.details?.response?.accepted ?? false;
+		if (!this.interview || !isAccepted) {
 			return false;
 		}
 
-		const isAccepted = this.interview.details?.response?.accepted ?? false;
 		const canRescheduleInterview = this.canRescheduleInterview && isAccepted;
 		const canSuggestInterviewDate =
 			this.canCandidateSuggestInterviewDateOnReject && !!this.interview.details?.response && !isAccepted;
@@ -327,37 +327,38 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 			return;
 		}
 
-		const title = 'job_seeker.accept_interview';
-		const submitLabel = 'others.accept';
+		this.getExtraFields(this.interview._id).subscribe((fields: DynamicInput[]) => {
+			const modalReference = this.modalService.open(ModalComponent);
 
-		this.openInterviewModal({
-			action: INTERVIEWS_ACTION.ACCEPT,
-			title,
-			submitLabel,
-		})
-			.then(({ reason, extra_fields, dates, timezone }) => {
-				const selectedSlot =
-					this.interview.type === INTERVIEW_TIME_TYPE.FIXED
-						? this.interview?.slots[0]._id
-						: this.slotForm?.value?.slotsRadio;
+			modalReference.componentInstance.type = MODAL_TYPES.FORM;
+			modalReference.componentInstance.inputs = fields;
+			modalReference.componentInstance.submitLabel = 'others.accept';
+			modalReference.componentInstance.confirmationType = 'submit';
+			modalReference.componentInstance.header = this.translate.instant(
+				'job_seeker.' + (fields?.length ? 'fill_and_' : '') + 'accept_interview_confirmation_title',
+			);
+			modalReference.componentInstance.body = this.translate.instant(
+				'job_seeker.' + (fields?.length ? 'fill_and_' : '') + 'accept_interview_confirmation_body',
+			);
 
-				this.handleInterviewAction({
-					action: 'accept',
-					selectedSlot,
-					reason,
-					extraFieldValues: extra_fields,
-					...(dates &&
-						timezone && {
-							rescheduleData: {
-								dates,
-								timezone,
-							},
-						}),
+			modalReference.result
+				.then(formValue => {
+					formValue = this.extraFieldsService.formatPayloadToApi(formValue, fields);
+					// accept interview
+					this.acceptOrRejectInterview({
+						action: 'accept',
+						selectedSlot:
+							this.interview.type === INTERVIEW_TIME_TYPE.FIXED
+								? this.interview.slots[0]._id
+								: this.slotForm.value.slotsRadio,
+						reason: '',
+						extraFieldValues: formValue,
+					});
+				})
+				.catch(() => {
+					this.interviewModalClosed.emit();
 				});
-			})
-			.catch(() => {
-				this.interviewModalClosed.emit();
-			});
+		});
 	}
 
 	rejectInterview(): void {
@@ -524,6 +525,52 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 		}
 
 		return modal.result;
+	}
+
+	acceptOrRejectInterview({
+		action,
+		selectedSlot,
+		reason,
+		extraFieldValues,
+	}: {
+		action: 'accept' | 'reject';
+		selectedSlot?: string;
+		reason: string;
+		extraFieldValues?: { [key: string]: string | number };
+	}): void {
+		let body: any = {};
+		if (!selectedSlot) {
+			body = { action, reason };
+		} else {
+			body = { action, selected_slot: selectedSlot, reason };
+		}
+		if (this.easyApproval) {
+			body.jobseeker = this.approver?._id;
+		}
+		if (extraFieldValues) {
+			body.extra_fields = extraFieldValues;
+		}
+
+		this.jobsService.acceptOrRejectInterview(this.interview._id, body).subscribe(
+			data => {
+				if (data) {
+					const msg =
+						action === 'accept'
+							? 'job_seeker.interview_accepted_successfully'
+							: 'job_seeker.interview_rejected_successfully';
+					this.toastService.show(this.translate.instant(msg), {
+						classname: 'bg-success text-light',
+					});
+					if (!this.easyApproval) {
+						this.loadInterview(this.jobItem._id);
+					}
+				}
+				this.actionClicked.emit();
+			},
+			() => {
+				this.interviewModalClosed.emit();
+			},
+		);
 	}
 
 	handleInterviewAction({
