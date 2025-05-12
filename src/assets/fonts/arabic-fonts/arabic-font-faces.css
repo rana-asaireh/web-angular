@@ -16,5 +16,5 @@
 	font-family: 'Saudi-Riyal';
 	font-style: normal;
 	font-weight: normal;
-	src: url('Saudi_Riyal.ttf') format('truetype');
+	src: url('../saudi-riyal/Saudi_Riyal.ttf') format('truetype');
 }
