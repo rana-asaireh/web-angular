@@ -27,7 +27,7 @@ export class DateTimeCounterModalComponent implements OnInit {
 		key: 'hours',
 		label: 'settings.email_templates.num_of_hours',
 		value: 0,
-		config: { isDisabled: true },
+		config: { isDisabled: true, max: 24 },
 	});
 
 	modalSchema: ModalWrapper = {
