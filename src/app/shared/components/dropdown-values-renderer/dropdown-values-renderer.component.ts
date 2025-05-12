@@ -178,7 +178,10 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges, OnDes
 						selectedCountry: this.selectedCountry,
 					}),
 					...(this.dropdownKey === DROPDOWN_VALUES.AGE_GROUPS && { sort: 'min:asc' }),
-					...(this.dropdownKey === REJECTION_REASON && { sort: 'order:asc' }),
+					...(this.dropdownKey === REJECTION_REASON ||
+					this.dropdownType === DROPDOWN_VALUES_SECTION_TYPES.EMPLOYER
+						? { sort: 'order:asc' }
+						: {}),
 					...(this.dropdownKey === DROPDOWN_VALUES.SKILLS && term && { sort: '_score:desc' }),
 					...(this.dropdownKey === DROPDOWN_VALUES.GENDERS && { sort: 'created_at:desc' }),
 				};
