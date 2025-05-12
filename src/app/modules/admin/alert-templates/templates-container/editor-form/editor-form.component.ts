@@ -110,6 +110,7 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 		config: {
 			hideTopLabel: false,
 		},
+		validations: { exists: true },
 	};
 
 	referencePoint: DynamicInput = {
@@ -120,6 +121,7 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 		config: {
 			hideTopLabel: false,
 		},
+		validations: { exists: true },
 	};
 
 	dateTime: DynamicInput = {
@@ -129,6 +131,7 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 		config: {
 			hideTopLabel: false,
 		},
+		validations: { exists: true },
 	};
 	isSendEmailEnabled?: boolean;
 	ALERT_TYPE = ALERT_TYPE;
