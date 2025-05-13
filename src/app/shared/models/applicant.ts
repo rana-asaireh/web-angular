@@ -341,6 +341,7 @@ export interface InterviewSlotGET {
 	timezone: string;
 	created_by: string;
 	evaluation_form: string;
+	status?: number;
 }
 export interface ApplicantDocument {
 	name: string;
