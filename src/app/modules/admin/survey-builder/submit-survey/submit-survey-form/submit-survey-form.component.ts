@@ -130,10 +130,7 @@ export class SubmitSurveyFormComponent implements OnInit, OnChanges {
 		} else {
 			// todo:: show alert on remove category
 			// remove criteria form from the list
-			const index = this.criteriaFormsList.categories.findIndex((element: SurveyGetModel) => {
-				return this.removeSpaces(element?.name) === this.removeSpaces(event.input.key);
-			});
-			this.removeCategory(index);
+			this.removeCategory(event.input.key);
 		}
 	}
 
@@ -316,10 +313,13 @@ export class SubmitSurveyFormComponent implements OnInit, OnChanges {
 			.catch(() => {});
 	}
 
-	removeCategory(index: number) {
-		this.criteriaForms.removeControl(this.removeSpaces(this.criteriaFormsList.categories[index].name));
+	removeCategory(key: string): void {
+		const index = this.criteriaFormsList.categories.findIndex((element: any) => {
+			return this.removeSpaces(element?.name) === this.removeSpaces(key);
+		});
 		this.criteriaFormsList.categories.splice(index, 1);
 		this.surveyDetails?.categories.splice(index, 1);
+		this.criteriaForms.removeControl(key);
 		//retrigger child component
 		this.categoriesList = [...this.categoriesList];
 	}
