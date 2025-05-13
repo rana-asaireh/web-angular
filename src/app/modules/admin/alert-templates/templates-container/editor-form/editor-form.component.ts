@@ -12,7 +12,7 @@ import { ModalComponent } from '@shared/components/modal/modal.component';
 import { TranslateService } from '@ngx-translate/core';
 import { AlertTemplatesService } from '../../service/alert-templates.service';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { ALERT_TYPE, DELAY_OPTIONS, EMAIL_TIMIGE_OPTIONS, REFERENCE_POINT_OPTIONS } from '@shared/constants/alert';
+import { ALERT_TYPE, DELAY_OPTIONS, EMAIL_TIMING_OPTIONS, REFERENCE_POINT_OPTIONS } from '@shared/constants/alert';
 import { DictionaryLanguage } from '@shared/models/dictionary.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
@@ -102,11 +102,11 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 		},
 	};
 
-	when: DynamicInput = {
-		key: 'when',
+	emailTiming: DynamicInput = {
+		key: 'emailTiming',
 		label: 'settings.email_templates.email_timing',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-		options: EMAIL_TIMIGE_OPTIONS,
+		options: EMAIL_TIMING_OPTIONS,
 		config: {
 			hideTopLabel: false,
 		},
@@ -266,6 +266,8 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 			notification_title: notificationTitleControl,
 			notification_enabled: notificationEnabledControl,
 			delay_enabled_toggle: delayEnabledToggleControl,
+			enable_send_email: enableSendEmailControl,
+			dateTime,
 		} = this.formGroup.controls;
 		const currentFormValues = this.formGroup.getRawValue();
 
@@ -299,6 +301,7 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 		delayEnabledToggleControl?.patchValue(!!delay);
 		this.delayEnabledToggle.value = !!delay;
 		this.sendEmail.value = !!schedule_email_enabled;
+		enableSendEmailControl?.patchValue(!!schedule_email_enabled);
 		this.delay.answer = !!delay ? [`${delay}`] : [];
 		if (this.formGroup.controls.delay) {
 			this.formGroup.controls.delay.patchValue(delay);
@@ -306,9 +309,14 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 		this.isSendEmailEnabled = !!schedule_email_enabled;
 
 		const { when = '', reference_point = '', days = 0, hours = 0 } = schedule_email_config ?? {};
-		this.when.answer = [when];
+		this.emailTiming.answer = [when];
 		this.referencePoint.answer = [reference_point];
-		this.dateTime.answer = [`${days}d, ${hours}hr`];
+		let dateTimeValue = `${days}d, ${hours}hr`;
+		if (!this.templateData._id) {
+			dateTimeValue = '';
+		}
+		this.dateTime.answer = [dateTimeValue];
+		dateTime?.patchValue(dateTimeValue);
 	}
 
 	preview(): void {
@@ -403,7 +411,7 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 			? this.templateData.delay
 			: (this.delayEnabledToggle.value && this.formGroup.controls.delay?.value) || null;
 
-		updateData.schedule_email_enabled = this.formGroup.get('enable_send_email')?.value;
+		updateData.schedule_email_enabled = !!this.formGroup.controls?.enable_send_email?.value;
 		this.formSubmitted.emit(updateData);
 	}
 
@@ -454,8 +462,8 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 
 		modalRef.result
 			.then(({ days, hours }: { days: number; hours: number }) => {
-				const newDays = days + (hours === 24 ? 1 : 0);
-				const finalHours = hours === 24 ? 0 : hours;
+				const newDays = days + parseInt((hours / 24).toString(), 10);
+				const finalHours = hours % 24;
 				const formatted = `${newDays}d, ${finalHours}hr`;
 				this.formGroup.get('dateTime')?.setValue(formatted);
 			})
@@ -476,11 +484,11 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 	}
 
 	initializeScheduleEmailConfig({ updateData }: { updateData: AlertTemplate }): void {
-		const { when, referencePoint, dateTime, enable_send_email = false } = this.formGroup.getRawValue();
+		const { emailTiming, referencePoint, dateTime, enable_send_email = false } = this.formGroup.getRawValue();
 		const { days, hours } = this.parseDateTimeLabel({ label: dateTime || '' });
 
 		updateData.schedule_email_enabled = enable_send_email;
-		updateData.schedule_email_config = { when, reference_point: referencePoint, days, hours };
+		updateData.schedule_email_config = { when: emailTiming, reference_point: referencePoint, days, hours };
 	}
 
 	ngOnDestroy(): void {

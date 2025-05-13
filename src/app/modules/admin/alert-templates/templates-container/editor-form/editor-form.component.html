@@ -39,21 +39,21 @@
 				></hyr-dynamic-input-painter>
 				<div class="row w-100 py-2" *ngIf="isSendEmailEnabled">
 					<hyr-dynamic-input-painter
-						[inputData]="when"
+						[inputData]="emailTiming"
 						[formGroup]="formGroup"
-						class="col-4"
+						class="col-12 col-md-6 col-lg-4"
 					></hyr-dynamic-input-painter>
 
 					<hyr-dynamic-input-painter
 						[inputData]="referencePoint"
 						[formGroup]="formGroup"
-						class="col-4"
+						class="col-12 col-md-6 col-lg-4"
 					></hyr-dynamic-input-painter>
 
 					<hyr-dynamic-input-painter
 						[inputData]="dateTime"
 						[formGroup]="formGroup"
-						class="col-4"
+						class="col-12 col-md-6 col-lg-4"
 						(click)="onDateTimeClicked()"
 					></hyr-dynamic-input-painter>
 				</div>

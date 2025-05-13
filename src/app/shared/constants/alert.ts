@@ -21,7 +21,7 @@ export const DELAY_OPTIONS = [
 	{ _id: '15', option: 'settings.days.fifteen_days' },
 ];
 
-export const EMAIL_TIMIGE_OPTIONS = [
+export const EMAIL_TIMING_OPTIONS = [
 	{ _id: 'Before', option: 'settings.email_templates.before' },
 	{ _id: 'After', option: 'settings.email_templates.after' },
 ];
