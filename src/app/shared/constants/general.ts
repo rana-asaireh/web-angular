@@ -328,12 +328,24 @@ export const DYNAMIC_PAGES_CODES = {
 	LANDING_PAGE: 'landing-page',
 	TERMS_AND_CONDITIONS_PAGE: 'terms-and-conditions-page',
 	PRIVACY_POLICY_PAGE: 'privacy-policy-page',
+	TERMS_AND_CONDITIONS_INTERNAL_POSTING_PAGE: 'terms-and-conditions-internal-posting-page',
+	TERMS_AND_CONDITIONS_EXTERNAL_POSTING_PAGE: 'terms-and-conditions-external-posting-page',
+	TERMS_AND_CONDITIONS_BOTH_POSTING_PAGE: 'terms-and-conditions-both-posting-page',
+};
+
+export const INTERNAL_HIRING_REFERENCES = {
+	both: DYNAMIC_PAGES_CODES.TERMS_AND_CONDITIONS_BOTH_POSTING_PAGE,
+	no: DYNAMIC_PAGES_CODES.TERMS_AND_CONDITIONS_EXTERNAL_POSTING_PAGE,
+	yes: DYNAMIC_PAGES_CODES.TERMS_AND_CONDITIONS_INTERNAL_POSTING_PAGE,
 };
 
 export const DYNAMIC_PAGES_TRANSLATIONS_KEYS: { [key: string]: string } = {
 	[DYNAMIC_PAGES_CODES.LANDING_PAGE]: 'technical_settings.landing_page',
 	[DYNAMIC_PAGES_CODES.TERMS_AND_CONDITIONS_PAGE]: 'technical_settings.terms_and_conditions',
 	[DYNAMIC_PAGES_CODES.PRIVACY_POLICY_PAGE]: 'technical_settings.privacy_policy',
+	[DYNAMIC_PAGES_CODES.TERMS_AND_CONDITIONS_INTERNAL_POSTING_PAGE]: 'technical_settings.internal_posting_page',
+	[DYNAMIC_PAGES_CODES.TERMS_AND_CONDITIONS_EXTERNAL_POSTING_PAGE]: 'technical_settings.external_posting_page',
+	[DYNAMIC_PAGES_CODES.TERMS_AND_CONDITIONS_BOTH_POSTING_PAGE]: 'technical_settings.both_posting_page',
 };
 
 export enum APPROVAL_STATUS {

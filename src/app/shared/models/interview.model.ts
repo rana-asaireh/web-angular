@@ -112,6 +112,7 @@ export interface InterviewGETModel extends InterviewSlotGET {
 	updated_at?: string;
 	additional_information?: ExtraFieldValue[];
 	job_post?: JobPostGETModel;
+	status?: number;
 }
 
 export interface InterviewActions {
@@ -127,8 +128,9 @@ export interface InterviewActions {
 }
 [] = [];
 export interface RescheduleInterviewBody {
+	action?: string;
 	dates: Date[];
-	timeszone: string;
+	timezone: string;
 	reason: string;
 }
 

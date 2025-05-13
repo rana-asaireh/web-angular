@@ -76,7 +76,7 @@ export class InterviewDetailsComponent implements OnChanges, OnInit {
 			if (this.interview.details.online_meetings?.length) {
 				this.interviewLink = getClickableLink(this.interview.details.online_meetings[0].link);
 			}
-			if (this.interview.job_application.job_post) {
+			if (this.interview?.job_application?.job_post) {
 				const { basic_details, translations } = this.interview?.job_application?.job_post || {};
 				this.jobTitle = translations?.[this.currentUserLanguage]?.title || basic_details?.title;
 			}
