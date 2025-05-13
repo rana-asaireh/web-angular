@@ -8,6 +8,7 @@ import { Schema } from '@shared/models/registration-form.model';
 import { isVideo } from '@shared/utilities/download-file';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { LANGUAGE } from '@shared/constants/website-settings';
+import { decodeHtmlEntities } from '@shared/utilities/string';
 
 @Component({
 	selector: 'hyr-profile-schema-builder-singular',
@@ -77,5 +78,9 @@ export class ProfileSchemaBuilderSingularComponent implements OnInit {
 	}
 	getProfileVideo(video: string): string {
 		return apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(video));
+	}
+
+	decodeHtmlEntities(str: string): string {
+		return decodeHtmlEntities({ str });
 	}
 }
