@@ -74,7 +74,6 @@ export class MyJobItemComponent implements OnInit, OnChanges {
 	) {}
 
 	ngOnInit(): void {
-		console.log(this.jobItem);
 		this.language = this.currentUserService?.getCurrentLanguage()?.toUpperCase();
 		this.currentStage =
 			this.jobItem.job_post?.stages_clone?.find((stage: Stage) => {
