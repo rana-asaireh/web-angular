@@ -20,7 +20,7 @@ import { ThemeService } from '../../../../../../settings/theme/theme.service';
 import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
-import { replaceAllTemplateVariablesOccurrences } from '@shared/utilities/string';
+import { decodeHtmlEntities, replaceAllTemplateVariablesOccurrences } from '@shared/utilities/string';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Unit } from '@shared/models/org-structure';
@@ -254,14 +254,18 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 					change: () => {
 						this.formGroup.controls?.[JOB_CURRENCY.JOB_SEEKER_CURRENCY]?.patchValue(false);
 					},
-					convertedCurrency: this.application?.job_post?.extra_details?.salary_currency?.abbreviation,
+					convertedCurrency: decodeHtmlEntities({
+						str: this.application?.job_post?.extra_details?.salary_currency?.abbreviation ?? '',
+					}),
 					convertedCurrencyInWords: this.application?.job_post?.extra_details?.salary_currency?.translations,
 				},
 				[JOB_CURRENCY.JOB_SEEKER_CURRENCY]: {
 					change: () => {
 						this.formGroup?.controls?.[JOB_CURRENCY.JOB_POST_CURRENCY]?.patchValue(false);
 					},
-					convertedCurrency: this.application?.jobseeker?.preferred_currency?.abbreviation,
+					convertedCurrency: decodeHtmlEntities({
+						str: this.application?.jobseeker?.preferred_currency?.abbreviation ?? '',
+					}),
 					convertedCurrencyInWords: this.application?.jobseeker?.preferred_currency?.translations,
 				},
 			};
@@ -876,14 +880,17 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		if (!isNumberToWords) {
 			if (defaultCurrency) {
 				if (language === LANGUAGE.AR) {
-					return fixedValue + ' ' + this.defaultCurrency?.translations?.AR?.name;
+					return this.defaultCurrency?.translations?.AR?.name + ' ' + fixedValue;
 				}
-				return fixedValue + ' ' + this.defaultCurrency?.abbreviation;
+				return this.defaultCurrency?.abbreviation + ' ' + fixedValue;
 			}
 			if (language === LANGUAGE.AR) {
-				return fixedValue + ' ' + this.generatedCurrencyInWords?.AR?.name;
+				return this.generatedCurrencyInWords?.AR?.name + ' ' + fixedValue;
 			}
-			return fixedValue + ' ' + this.generatedCurrency;
+			if (this.generatedCurrency === '') {
+				return `<span style="font-family: 'Saudi-Riyal'">${this.generatedCurrency}</span> ${fixedValue}`;
+			}
+			return `${this.generatedCurrency} ${fixedValue}`;
 		} else {
 			//  converted fixedValue to number using + , because we need the decimal value
 			fixedValue = +fixedValue;
