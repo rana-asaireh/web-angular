@@ -1,11 +1,6 @@
 <div class="d-flex flex-column">
 	<hyr-page-header-wrapper [canShowSearch]="true" (resetSearch)="reset($event)">
 		<ng-template #item>
-			<hyr-shared-filters
-				class="mr-lg-1 w-lg-100"
-				[filter]="selectedFilter"
-				(formSubmitted)="searchSubmitted($event)"
-			></hyr-shared-filters>
 			<hyr-button
 				size="btn-lg"
 				label="others.create_new_v2"
@@ -28,9 +23,7 @@
 					[label]="currencyExchange.name"
 					[showActiveLabel]="false"
 					[id]="currencyExchange._id"
-					[deleted]="currencyExchange.deleted"
-					[canDelete]="true"
-					[canRestore]="true"
+					[canDelete]="false"
 					[canEdit]="!currencyExchange.deleted"
 					(edit)="onEditCurrencyExchange({currencyExchange})"
 					(delete)="onDeleteCurrencyExchange({currencyExchange})"
