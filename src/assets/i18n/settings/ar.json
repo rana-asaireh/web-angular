@@ -1,6 +1,7 @@
 {
     "settings": {
         "help": "المساعدة",
+        "header_banner_message" : "هذا موقع بيئة تجارب تابع لشركة KABi وهو موقع تجريبي لا يمثل الجهة",
         "hiring_program": {
             "candidate_matching_formula" : "صيغة مطابقة المرشح",
             "sub_field":"حقل فرعي مطابق",

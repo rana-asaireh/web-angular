@@ -1,5 +1,6 @@
 {    "settings": {
     "help": "Help",
+    "header_banner_message" : "This is a KABi test environment site and is a pilot site that does not represent the entity",
     "hiring_program": {
         "candidate_matching_formula" : "Candidate Matching Formula",
         "sub_field":"Matching Sub Field",
