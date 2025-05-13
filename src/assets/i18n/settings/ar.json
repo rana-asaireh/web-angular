@@ -1677,6 +1677,7 @@
             "label_en": "التسمية باللغة الإنجليزية",
             "career_fair": "معرض الوظائف",
             "is_sensitive_data": "بيانات حساسة",
+            "is_secondary_email": "استخدم كالبريد الإلكتروني الثانوي",
             "prefix": "البادئة",
             "max_number_of_characters_v2": "اقصى عدد  من الحروف",
             "today": "اليوم",
@@ -1845,6 +1846,7 @@
                 "restore_form_modal_text": "هل أنت متأكد أنك تريد استعادة التصنيف {{category}}؟"
             },
             "reference_check": "التحقق من المرجع",
+            "employee_email": "البريد الإلكتروني المتعلق بالتوظيف",
             "maximum_number_of_references": "الحد الأقصى لعدد المراجع",
              "view_calender": "عرض التقويم",
             "joining_date": "تاريخ الانضمام"
