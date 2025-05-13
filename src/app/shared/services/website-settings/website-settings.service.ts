@@ -54,8 +54,9 @@ export class WebsiteSettingsService {
 					data.translations?.[LANGUAGE.AR.toUpperCase()]?.company_name;
 				this.hiddenFields = data.hidden_fields;
 
-				data.default_currency = data?.default_currency.abbreviation || data?.default_currency || '';
-				data.default_currency = decodeHtmlEntities(data?.default_currency);
+				data.default_currency = decodeHtmlEntities({
+					str: data?.default_currency.abbreviation || data?.default_currency || '',
+				});
 				this.updateTheme({
 					logo: data.logo,
 					primary_color: data.primary_color,

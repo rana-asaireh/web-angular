@@ -174,12 +174,13 @@ export function capitalizeSentences(sentences: string): string {
 }
 
 /**
- * Decodes HTML entities in the given string and returns the decoded text.
+ * Decodes HTML entities in a given string and returns the decoded text.
  *
- * @param str - The string containing HTML entities to decode.
- * @return The decoded string with HTML entities replaced by their corresponding characters.
+ * @param param - An object containing the input string.
+ * @param param.str - The string containing HTML entities to be decoded.
+ * @return The decoded string with HTML entities converted to their respective characters.
  */
-export function decodeHtmlEntities(str: string) {
+export function decodeHtmlEntities({ str }: { str: string }) {
 	const parser = new DOMParser();
 	const doc = parser.parseFromString(`<!doctype html><body>${str}`, 'text/html');
 
