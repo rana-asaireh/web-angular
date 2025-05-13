@@ -1243,6 +1243,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 		}
 
 		this.enableDisableOfficersDropdown();
+		this.enableDisableOfficerApproversDropdown();
 		this.enableDisableUploadFromOfficer({
 			formControl: this.form?.controls?.incharge_officers,
 			enabled:
@@ -1275,6 +1276,16 @@ export class StageChecklistItemFormComponent implements OnInit {
 			this.enableDisableUploadFromOfficer({
 				formControl: inchargeOfficersControl,
 				enabled: uploadFromOfficerValue,
+			});
+		});
+	}
+	enableDisableOfficerApproversDropdown(): void {
+		(this.form?.controls?.levels as FormArray).controls.forEach(formGroup => {
+			const officerCanConfirmValue = formGroup.value.officerCanConfirm;
+			const inchargeOfficersControl = (formGroup as FormGroup).controls.officer_approvers;
+			this.enableDisableUploadFromOfficer({
+				formControl: inchargeOfficersControl,
+				enabled: officerCanConfirmValue,
 			});
 		});
 	}
