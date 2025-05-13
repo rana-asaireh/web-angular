@@ -887,10 +887,8 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			if (language === LANGUAGE.AR) {
 				return this.generatedCurrencyInWords?.AR?.name + ' ' + fixedValue;
 			}
-			if (this.generatedCurrency === '') {
-				return `<span style="font-family: 'Saudi-Riyal'">${this.generatedCurrency}</span> ${fixedValue}`;
-			}
-			return `${this.generatedCurrency} ${fixedValue}`;
+			const decodedCurrency = decodeHtmlEntities({ str: this.generatedCurrency || '' });
+			return `<span style="font-family: 'Saudi-Riyal'">${decodedCurrency}</span> ${fixedValue}`;
 		} else {
 			//  converted fixedValue to number using + , because we need the decimal value
 			fixedValue = +fixedValue;

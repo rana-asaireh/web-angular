@@ -13,7 +13,7 @@
 						<div class="fs-14 mr-2" *ngFor="let jobBenefit of benefit.benefits">
 							<div>
 								<span class="text-color fs-14 font-weight-bold text-capitalize break-word-all">
-									{{ jobBenefit.name }} : {{ jobBenefit.value | number: '1.0-2' }} {{ currency }}
+									{{ jobBenefit.name }} : {{ currency }} {{ jobBenefit.value | number: '1.0-2' }}
 									{{ jobBenefit.percentage ? '(' + jobBenefit.percentage + ')' : '' }}
 								</span>
 							</div>
