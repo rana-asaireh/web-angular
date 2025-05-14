@@ -689,6 +689,7 @@
             "jobApplication_skip_bulk_feedback_stage": "تخطي مرحلة التغذية الراجعة في طلب التوظيف",
             "jobApplication_view_documents": "عرض وثائق طلب التوظيف",
             "jobApplication_move_candidate_to_next_stage": "نقل المرشح إلى المرحلة التالية لطلب التوظيف",
+            "jobApplication_move_shared_applicant_to_next_stage": "سم نقل المرشح إلى المرحلة التالية لطلب التوظيف في صفحة مشاركة المتقدمين",
             "jobOffer_update": "تحديث عرض العمل",
             "jobOffer_list": "قائمة عرض العمل",
             "jobOffer_history": "سجل عرض العمل",

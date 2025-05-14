@@ -225,11 +225,12 @@
 				(clicked)="openOnboardingModal({applicantData, currentStage})"
 			></hyr-button>
 			<hyr-applicant-actions-list
+				size="btn-md"
 				[actions]="actions"
 				[applicantData]="applicantData"
 				[jobDetails]="applicantData.job_post"
+				[isMoveSharedApplicant]="true"
 				(actionPerformed)="actionPerformed.emit()"
-				size="btn-md"
 			></hyr-applicant-actions-list>
 		</div>
 		<hyr-button
