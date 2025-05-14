@@ -184,5 +184,5 @@ export function decodeHtmlEntities({ str }: { str: string }) {
 	const parser = new DOMParser();
 	const doc = parser.parseFromString(`<!doctype html><body>${str}`, 'text/html');
 
-	return doc.body.textContent || doc.body.innerText;
+	return doc.body.textContent || doc.body.innerText || '';
 }
