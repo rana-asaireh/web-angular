@@ -876,6 +876,8 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		}
 
 		let fixedValue: number | string = parseFloat(String(value)).toFixed(this.numberOfDecimalDigits);
+		const currency = decodeHtmlEntities({ str: this.generatedCurrency ?? '' });
+		const isSaudiRiyal = currency === '';
 
 		if (!isNumberToWords) {
 			if (defaultCurrency) {
@@ -887,8 +889,9 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			if (language === LANGUAGE.AR) {
 				return this.generatedCurrencyInWords?.AR?.name + ' ' + fixedValue;
 			}
-			const decodedCurrency = decodeHtmlEntities({ str: this.generatedCurrency ?? '' });
-			return `<span style="font-family: 'Saudi-Riyal'">${decodedCurrency}</span> ${fixedValue}`;
+			return isSaudiRiyal
+				? `<span style="font-family: 'Saudi-Riyal'">${currency}</span> ${fixedValue}`
+				: `${currency} ${fixedValue}`;
 		} else {
 			//  converted fixedValue to number using + , because we need the decimal value
 			fixedValue = +fixedValue;
