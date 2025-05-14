@@ -167,6 +167,7 @@ export class CurrencyExchangeService {
 
 	getCurrencyExchangeInputs({ currencyExchange }: { currencyExchange?: CurrencyExchangeSettings }): DynamicInput[] {
 		const { from_currency, to_currency, exchange_rate } = currencyExchange || {};
+		const isEdit = !!currencyExchange;
 		return [
 			{
 				key: 'from_currency',
@@ -174,6 +175,7 @@ export class CurrencyExchangeService {
 				dropdown_values_key: DROPDOWN_VALUES.CURRENCIES,
 				label: 'technical_settings.currency_exchange.from_currency',
 				answer: from_currency ? [from_currency._id] : [],
+				config: { isDisabled: isEdit },
 				validations: { exists: true },
 			},
 			{
@@ -182,6 +184,7 @@ export class CurrencyExchangeService {
 				dropdown_values_key: DROPDOWN_VALUES.CURRENCIES,
 				label: 'technical_settings.currency_exchange.to_currency',
 				answer: to_currency ? [to_currency._id] : [],
+				config: { isDisabled: isEdit },
 				validations: { exists: true },
 			},
 			{
@@ -189,7 +192,7 @@ export class CurrencyExchangeService {
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 				label: 'technical_settings.currency_exchange.exchange_rate',
 				answer: exchange_rate ? [exchange_rate + ''] : [],
-				validations: { isFloat: true, exists: true },
+				validations: { isFloat: true, exists: true, min: 0.00000001 },
 			},
 		];
 	}
