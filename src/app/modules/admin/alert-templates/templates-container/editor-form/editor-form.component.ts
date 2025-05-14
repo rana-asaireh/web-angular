@@ -92,7 +92,7 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 			hideTopLabel: true,
 		},
 	};
-	sendEmail: DynamicInput = {
+	automatedEmailToggle: DynamicInput = {
 		key: 'enable_send_email',
 		label: 'settings.email_templates.enable_automated_email',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
@@ -124,15 +124,7 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 		validations: { exists: true },
 	};
 
-	dateTime: DynamicInput = {
-		key: 'dateTime',
-		label: 'settings.email_templates.configure_timing_for_email',
-		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-		config: {
-			hideTopLabel: false,
-		},
-		validations: { exists: true },
-	};
+	emailScheduleLabel = '';
 	isSendEmailEnabled?: boolean;
 	ALERT_TYPE = ALERT_TYPE;
 	templateDataClone: AlertTemplate | null = null;
@@ -300,7 +292,7 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 		this.isDelayShown = is_delay && !is_delay_hidden;
 		delayEnabledToggleControl?.patchValue(!!delay);
 		this.delayEnabledToggle.value = !!delay;
-		this.sendEmail.value = !!schedule_email_enabled;
+		this.automatedEmailToggle.value = !!schedule_email_enabled;
 		enableSendEmailControl?.patchValue(!!schedule_email_enabled);
 		this.delay.answer = !!delay ? [`${delay}`] : [];
 		if (this.formGroup.controls.delay) {
@@ -312,10 +304,10 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 		this.emailTiming.answer = [when];
 		this.referencePoint.answer = [reference_point];
 		let dateTimeValue = `${days}d, ${hours}hr`;
+		this.emailScheduleLabel = dateTimeValue;
 		if (!this.templateData._id) {
 			dateTimeValue = '';
 		}
-		this.dateTime.answer = [dateTimeValue];
 		dateTime?.patchValue(dateTimeValue);
 	}
 
@@ -454,41 +446,35 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 	}
 
 	onDateTimeClicked(): void {
-		const label = this.formGroup.get('dateTime')?.value || '';
-		const { days: initialDays, hours: initialHours } = this.parseDateTimeLabel({ label });
+		const numbers = (this.emailScheduleLabel || '').match(/\d+/g) || [];
+		const days = Number(numbers[0] || 0);
+		const hours = Number(numbers[1] || 0);
 		const modalRef = this.modalService.open(DateTimeCounterModalComponent, { centered: true });
-		modalRef.componentInstance.initialDays = initialDays;
-		modalRef.componentInstance.initialHours = initialHours;
+		modalRef.componentInstance.initialDays = days;
+		modalRef.componentInstance.initialHours = hours;
 
 		modalRef.result
-			.then(({ days, hours }: { days: number; hours: number }) => {
-				const newDays = days + parseInt((hours / 24).toString(), 10);
-				const finalHours = hours % 24;
-				const formatted = `${newDays}d, ${finalHours}hr`;
-				this.formGroup.get('dateTime')?.setValue(formatted);
+			.then(({ days: modalDays, hours: modalHours }) => {
+				this.emailScheduleLabel = `${modalDays}d, ${modalHours}hr`;
 			})
 			.catch(() => {});
 	}
 
-	parseDateTimeLabel({ label }: { label: string }): { days: number; hours: number } {
-		const extractNumber = (regex: RegExp): number => {
-			const match = label.match(regex);
-			// If find a number, convert it to an integer; otherwise, use 0
-			return match ? parseInt(match[1], 10) : 0;
-		};
-
-		return {
-			days: extractNumber(/(\d+)\s*d/),
-			hours: extractNumber(/(\d+)\s*h/),
-		};
-	}
-
 	initializeScheduleEmailConfig({ updateData }: { updateData: AlertTemplate }): void {
-		const { emailTiming, referencePoint, dateTime, enable_send_email = false } = this.formGroup.getRawValue();
-		const { days, hours } = this.parseDateTimeLabel({ label: dateTime || '' });
+		const formValues = this.formGroup.getRawValue();
 
-		updateData.schedule_email_enabled = enable_send_email;
-		updateData.schedule_email_config = { when: emailTiming, reference_point: referencePoint, days, hours };
+		const scheduleLabel = this.emailScheduleLabel || '';
+		const [daysRaw = '0', hoursRaw = '0'] = scheduleLabel.match(/\d+/g) || [];
+		const days = Number(daysRaw);
+		const hours = Number(hoursRaw);
+
+		updateData.schedule_email_enabled = formValues.enable_send_email || false;
+		updateData.schedule_email_config = {
+			when: formValues.emailTiming,
+			reference_point: formValues.referencePoint,
+			days,
+			hours,
+		};
 	}
 
 	ngOnDestroy(): void {

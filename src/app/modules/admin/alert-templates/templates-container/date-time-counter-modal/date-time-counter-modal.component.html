@@ -1,16 +1,10 @@
 <hyr-modal-wrapper
 	[modalSchema]="modalSchema"
 	(submitClicked)="submitForm()"
-	[submitButtonIsDisabled]="loading"
+	[submitButtonIsDisabled]="isLoading"
 	(closeButtonClicked)="closeModal()"
 >
 	<ng-template #itemTemplate>
-		<div class="mb-2 mt-n4">
-			<span>
-				{{ 'settings.email_templates.configure_timing_for_email' | translate }}
-			</span>
-		</div>
-
 		<form [formGroup]="formGroup">
 			<hyr-form-input [input]="daysCounter" [form]="formGroup"></hyr-form-input>
 			<div class="my-3">

@@ -14,7 +14,7 @@ export class DateTimeCounterModalComponent implements OnInit {
 	@Input() initialDays = 0;
 	@Input() initialHours = 0;
 	formGroup: FormGroup = new FormGroup({});
-	loading = false;
+	isLoading = false;
 
 	daysCounter = new Counter({
 		key: 'days',
@@ -27,12 +27,11 @@ export class DateTimeCounterModalComponent implements OnInit {
 		key: 'hours',
 		label: 'settings.email_templates.num_of_hours',
 		value: 0,
-		config: { isDisabled: true, max: 24 },
+		config: { isDisabled: true, max: 23 },
 	});
 
 	modalSchema: ModalWrapper = {
-		title: '',
-		type: undefined,
+		title: 'settings.email_templates.configure_timing_for_email',
 		isCloseButtonShown: true,
 		scrollable: false,
 	};
@@ -44,18 +43,24 @@ export class DateTimeCounterModalComponent implements OnInit {
 	}
 
 	submitForm(): void {
+		this.isLoading = true;
 		const { days, hours } = this.formGroup.value;
 		this.activeModal.close({ days, hours });
+		this.isLoading = false;
 	}
 
 	initializeDateTimeCounters(): void {
+		this.isLoading = true;
 		this.daysCounter.value = this.initialDays;
 		this.hoursCounter.value = this.initialHours;
 		this.formGroup.addControl('days', this.inputsGenerator.generateFormControl(this.daysCounter));
 		this.formGroup.addControl('hours', this.inputsGenerator.generateFormControl(this.hoursCounter));
+		this.isLoading = false;
 	}
 
 	closeModal(): void {
+		this.isLoading = true;
 		this.activeModal.dismiss();
+		this.isLoading = false;
 	}
 }
