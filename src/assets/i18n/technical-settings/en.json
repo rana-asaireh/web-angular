@@ -306,6 +306,7 @@
         "enable_multi_period_joining_date_calendar":"Enable Multi-Period Joining Date Calendar",
         "enable_candidate_suggested_interview_dates": "Enable Candidate Suggested Interview Dates",
         "enable_salary_position": "Enable Salary Position",
+        "testing_mode": "Testing Mode",
         "enable_interview_pdf_export": "Enable Interview PDF Export",
         "enable_auto_bcc_recruiters_on_candidate_emails":"Auto BCC Recruiters on Candidate Emails"
     }
