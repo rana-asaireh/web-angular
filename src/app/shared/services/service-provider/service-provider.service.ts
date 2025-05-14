@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { apiPaths } from '@shared/api-paths';
 import { ActiveService, ServiceProvider, SmsSettings } from '@shared/models/service-provider.model';
-import { Observable } from 'rxjs';
+import { Observable, combineLatest, of } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { LOGIN_PROVIDERS, SERVICE_PROVIDER_GROUPS } from '@shared/constants/general';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
@@ -110,25 +110,11 @@ export class ServiceProviderService {
 	getPublicLoginProviders(): Observable<ActiveService[]> {
 		return new Observable(subscribe => {
 			this.http.get<ActiveService[]>(apiPaths.technical_settings.loginProviders).subscribe(providers => {
-				const ssoProviderIndex = providers.findIndex(({ name }) => name === LOGIN_PROVIDERS.SSO);
-				if (ssoProviderIndex > -1) {
-					const ssoProvider = providers[ssoProviderIndex];
-					this.validateSsoAccess({ ssoProvider }).subscribe(
-						showSso => {
-							if (!showSso) {
-								providers.splice(ssoProviderIndex, 1);
-							}
-
-							return subscribe.next(providers);
-						},
-						() => {
-							providers.splice(ssoProviderIndex, 1);
-							return subscribe.next(providers);
-						},
-					);
-				} else {
-					subscribe.next(providers);
-				}
+				combineLatest(providers.map(provider => this.validateSsoAccess({ ssoProvider: provider }))).subscribe(
+					filteredProviders => {
+						subscribe.next(filteredProviders.filter(provider => provider) as ActiveService[]);
+					},
+				);
 			}, subscribe.error);
 		});
 	}
@@ -152,12 +138,15 @@ export class ServiceProviderService {
 	 * Checks if the user has access to the SSO login link
 	 * to hide/show the SSO login button
 	 */
-	validateSsoAccess({ ssoProvider }: { ssoProvider: ActiveService }): Observable<Boolean> {
+	validateSsoAccess({ ssoProvider }: { ssoProvider: ActiveService }): Observable<ActiveService | null> {
+		if (![LOGIN_PROVIDERS.SSO, LOGIN_PROVIDERS.SAML_SSO].includes(ssoProvider.name)) {
+			return of(ssoProvider);
+		}
 		const ssoLoginUrl = ssoProvider.required_fields?.login_url;
 		return new Observable(subscribe => {
 			fetch(ssoLoginUrl, { mode: 'no-cors' })
-				.then(() => subscribe.next(true))
-				.catch(() => subscribe.next(false));
+				.then(() => subscribe.next(ssoProvider))
+				.catch(() => subscribe.next(null));
 		});
 	}
 }
