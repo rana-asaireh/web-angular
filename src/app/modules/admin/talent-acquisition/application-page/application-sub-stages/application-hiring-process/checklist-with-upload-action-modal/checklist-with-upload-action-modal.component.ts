@@ -8,6 +8,7 @@ import { ActionCategory, Stage } from '@shared/models/stages.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ChecklistActionService } from '../checklist-with-upload-action-form/checklist-action.service';
 import { ChecklistItemService } from '../checklist-with-upload-action-form/checklist-item/checklist-item.service';
+import { trackById } from '@shared/utilities/helpers'; // Import trackById
 
 @Component({
 	selector: 'hyr-checklist-with-upload-action-modal',
@@ -25,6 +26,7 @@ export class ChecklistWithUploadModalComponent implements OnInit {
 	modalSchema!: ModalWrapper;
 	showEmptyMessage = false;
 	categories: ActionCategory[] = [];
+	trackById = trackById;
 
 	constructor(
 		public activeModal: NgbActiveModal,
