@@ -7,6 +7,7 @@ import { ChecklistAction, ChecklistResponse } from '@shared/models/checklist.mod
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { USER_TYPES } from '@shared/constants/users';
 import { ALPHA_REGEX } from '@shared/constants/regex';
+import { CHECKLIST_STATUS_CODE } from '@shared/constants/stages';
 
 @Component({
 	selector: 'hyr-reference-check-form',
@@ -20,6 +21,7 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 	@Input() item!: CheckListItem;
 	@Input() itemValue?: ChecklistResponse;
 	@Input() lastAction?: ChecklistAction;
+	CHECKLIST_STATUS_CODE = CHECKLIST_STATUS_CODE;
 	referrerName: DynamicInput = {
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 		key: 'referrer_name',
