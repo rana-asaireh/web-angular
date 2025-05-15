@@ -643,8 +643,8 @@ export class CurrentUserService {
 	}
 
 	updateUserDataInLocalStorage(dataToUpdate: { full_name: string; middle_name: string }): void {
-		const { token, user } = this.getUserData();
-		this.setUserData({ token, user: { ...user, ...dataToUpdate } }, true);
+		const { token, user, refresh_token } = this.getUserData();
+		this.setUserData({ token, refresh_token, user: { ...user, ...dataToUpdate } }, true);
 	}
 
 	pushLoginEventToDataLayer(): void {

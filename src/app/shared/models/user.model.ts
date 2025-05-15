@@ -137,12 +137,14 @@ export interface RouteParams {
 export interface UserData {
 	user: User;
 	token: string;
+	refresh_token: string;
 	userDataSetId?: number;
 }
 
 export interface EncryptedUserData {
 	user: string;
 	token: string;
+	refresh_token: string;
 }
 export interface ConsestUserPravicy {
 	confirmation_date: Date;

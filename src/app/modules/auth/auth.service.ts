@@ -166,10 +166,11 @@ export class AuthService {
 	 * Submit a request to reset the password
 	 * @return Observable
 	 */
-	refreshToken(oldToken: string): Observable<any> {
+	refreshToken(oldToken: string, refresh_token: string): Observable<any> {
 		return this.http
 			.post(apiPaths.auth.refreshToken, {
 				token: oldToken,
+				refresh_token,
 			})
 			.pipe(
 				map((data: any) => {
@@ -739,11 +740,12 @@ export class AuthService {
 		return this.http.post<UserData>(apiPaths.auth.toggleUser, {}).pipe(
 			map((userData: EncryptedUserData | UserData) => {
 				const token = userData.token;
+				const refresh_token = userData.refresh_token;
 				userData = this.prepareUserData(userData);
 				this.currentUserService.setUserData(userData, true);
 				this.currentUserService?.setToken(token);
 				location.replace(this.currentUserService.getUserDefaultPage());
-				return { user: userData.user, token };
+				return { user: userData.user, token, refresh_token };
 			}),
 		);
 	}
@@ -860,6 +862,7 @@ export class AuthService {
 		return this.http.post<UserData>(apiPaths.auth.switchToUsersDelegations, requestPayload).pipe(
 			map((userData: EncryptedUserData | UserData) => {
 				const token = userData.token;
+				const refresh_token = userData.refresh_token;
 				userData = this.prepareUserData(userData);
 				this.currentUserService.setUserData(userData, true);
 				this.currentUserService?.setToken(token);
@@ -872,7 +875,7 @@ export class AuthService {
 					location.replace(redirectPath);
 				}
 
-				return { user: userData.user, token };
+				return { user: userData.user, token, refresh_token };
 			}),
 		);
 	}

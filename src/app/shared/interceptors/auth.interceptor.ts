@@ -28,6 +28,7 @@ export class AuthInterceptor implements HttpInterceptor {
 	intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
 		if (this.urlsToSkipAddingAuthorizationHeader.findIndex(url => req.url.includes(url)) < 0) {
 			const token = this.token || this.currentUserService?.getUserData()?.token || '';
+			const refreshToken = this.currentUserService?.getUserData()?.refresh_token || '';
 			if (this.token) {
 				this.token = '';
 			}
@@ -41,7 +42,7 @@ export class AuthInterceptor implements HttpInterceptor {
 							!currentUrl.startsWith('/auth/uae-pass') && !currentUrl.startsWith('/auth/admin');
 						// get refresh tokens
 						if (token) {
-							return this.refreshToken(requestWithAuthHeader, next, token);
+							return this.refreshToken(requestWithAuthHeader, next, token, refreshToken);
 						}
 						if (isNotUaePassOrAdmin) {
 							// otherwise logout and redirect to login page
@@ -68,12 +69,17 @@ export class AuthInterceptor implements HttpInterceptor {
 		}
 		return throwError(err);
 	}
-	private refreshToken(request: HttpRequest<any>, next: HttpHandler, oldToken: string): Observable<HttpEvent<any>> {
+	private refreshToken(
+		request: HttpRequest<any>,
+		next: HttpHandler,
+		oldToken: string,
+		refresh_token: string,
+	): Observable<HttpEvent<any>> {
 		if (this.authService) {
 			if (!this.refreshingInProgress) {
 				this.refreshingInProgress = true;
 				this.tokenSubject.next(null);
-				return this.authService.refreshToken(oldToken).pipe(
+				return this.authService.refreshToken(oldToken, refresh_token).pipe(
 					switchMap(res => {
 						this.token = res.token;
 						this.currentUserService?.setToken(res.token);
