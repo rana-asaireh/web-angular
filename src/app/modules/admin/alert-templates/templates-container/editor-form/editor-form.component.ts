@@ -443,6 +443,20 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 					notification_content: this.editorContent,
 				};
 			}
+
+			const when = this.formGroup.get('emailTiming')?.value || '';
+			const reference_point = this.formGroup.get('referencePoint')?.value || '';
+			const scheduleLabel = this.emailScheduleLabel || '';
+			const [daysRaw = '0', hoursRaw = '0'] = scheduleLabel.match(/\d+/g) || [];
+			const days = Number(daysRaw);
+			const hours = Number(hoursRaw);
+
+			this.templateData.schedule_email_config = {
+				when,
+				reference_point,
+				days,
+				hours,
+			};
 		}
 	}
 
@@ -471,8 +485,7 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 
 		updateData.schedule_email_enabled = formValues.enable_send_email || false;
 		updateData.schedule_email_config = {
-			when: formValues.emailTiming,
-			reference_point: formValues.referencePoint,
+			...this.templateData.schedule_email_config,
 			days,
 			hours,
 		};
