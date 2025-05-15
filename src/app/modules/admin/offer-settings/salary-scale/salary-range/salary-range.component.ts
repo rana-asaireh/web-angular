@@ -17,6 +17,7 @@ import { JOB_POST_GENERAL, MAX_SALARY_RANGE_VALUE } from '@shared/constants/gene
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { salaryRangeSchema } from '@v2/search/schemas/salary-range-schema';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { SalaryPositionModalComponent } from './salary-position-modal/salary-position-modal.component';
 
 @Component({
 	selector: 'hyr-salary-range',
@@ -40,6 +41,7 @@ export class SalaryRangeComponent implements OnInit {
 	searchInputValue = '';
 	salaryRangeSchema = [...salaryRangeSchema];
 	currentLang = '';
+	canAddSalaryPosition = false;
 
 	constructor(
 		private salaryScaleService: SalaryScaleService,
@@ -57,8 +59,18 @@ export class SalaryRangeComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.refreshTranslations();
+		this.getWebsiteSettings();
+		this.getCurrentLang();
+	}
+
+	getWebsiteSettings(): void {
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
-		this.defaultCurrency = this.websiteSettings.default_currency;
+		const { default_currency, enable_salary_position } = this.websiteSettings;
+		this.defaultCurrency = default_currency;
+		this.canAddSalaryPosition = enable_salary_position;
+	}
+
+	getCurrentLang() {
 		this.currentLang = this.currentUserService?.getCurrentLanguage()?.toUpperCase();
 	}
 
@@ -228,6 +240,24 @@ export class SalaryRangeComponent implements OnInit {
 					this.loadSalaryRanges();
 				});
 				modalReference.close();
+			},
+			() => {
+				modalReference.close();
+			},
+		);
+	}
+
+	onAddSalaryPosition({ row }: { row: TableRow; index: number }): void {
+		const salaryRange = this.getSalaryRangeFromRow(row);
+		const modalReference = this.modalService.open(SalaryPositionModalComponent, { size: 'lg' });
+		modalReference.componentInstance.title = this.translateService.instant(
+			'settings.offer_settings.add_salary_position',
+		);
+		modalReference.componentInstance.salaryRange = salaryRange;
+		modalReference.result.then(
+			() => {
+				modalReference.close();
+				this.loadSalaryRanges();
 			},
 			() => {
 				modalReference.close();

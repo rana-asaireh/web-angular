@@ -212,6 +212,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 	activeInterviewResponse!: Response | undefined;
 	print = print;
 	isPrintInterviewDetailsEnabled = false;
+	cancelledStatus = RESCHEDULE_INTERVIEW_STATUS.CANCELLED;
 
 	constructor(
 		public activeModal: NgbActiveModal,
@@ -1133,7 +1134,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 	openRescheduleRequestModal(): void {
 		const modal = this.modalService.open(RescheduleInterviewRequestModalComponent, {
 			centered: true,
-			scrollable: true,
+			scrollable: false,
 			windowClass: 'modal-dialog-scrollable',
 		});
 		modal.componentInstance.application = this.application;
@@ -1147,7 +1148,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 		this.viewInterviewersCalendarClicked.emit(this.interviewForm.value.interviewers || []);
 	}
 
-	openReasonModal(reason: string): void {
+	openReasonModal(reason?: string): void {
 		const modalReference = this.modalService.open(ModalComponent);
 		modalReference.componentInstance.header = this.translateService.instant('talent_acquisition.reason_v2');
 		modalReference.componentInstance.isSubmitButtonShown = false;
@@ -1193,7 +1194,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 	openExtraFieldValuesModal(): void {
 		this.extraFieldsService.openExtraFieldValuesModal(
 			this.extraFieldValues,
-			`settings.extra_fields.${EXTRA_FIELD_GROUP.FACE_TO_FACE_INTERVIEW}_details`,
+			`settings.extra_fields.interview_details`,
 		);
 	}
 }

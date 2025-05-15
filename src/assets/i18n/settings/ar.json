@@ -1,6 +1,7 @@
 {
     "settings": {
         "help": "المساعدة",
+        "header_banner_message" : "هذا موقع بيئة تجارب تابع لشركة KABi وهو موقع تجريبي لا يمثل الجهة",
         "hiring_program": {
             "candidate_matching_formula" : "صيغة مطابقة المرشح",
             "sub_field":"حقل فرعي مطابق",
@@ -689,6 +690,7 @@
             "jobApplication_skip_bulk_feedback_stage": "تخطي مرحلة التغذية الراجعة في طلب التوظيف",
             "jobApplication_view_documents": "عرض وثائق طلب التوظيف",
             "jobApplication_move_candidate_to_next_stage": "نقل المرشح إلى المرحلة التالية لطلب التوظيف",
+            "jobApplication_move_shared_applicant_to_next_stage": "سم نقل المرشح إلى المرحلة التالية لطلب التوظيف في صفحة مشاركة المتقدمين",
             "jobOffer_update": "تحديث عرض العمل",
             "jobOffer_list": "قائمة عرض العمل",
             "jobOffer_history": "سجل عرض العمل",
@@ -1369,7 +1371,15 @@
             "approvers_list": "قائمة المعتمدين",
             "add_variable": "أضف {{variable}}",
             "approvers": "الموافقون",
-            "approval_flow": "مسار الموافقة"
+            "approval_flow": "مسار الموافقة",
+            "salary_position": "وظيفة الراتب",
+            "add_salary_position": "إضافة وظيفة الراتب",
+            "edit_salary_position": "تعديل وظيفة الراتب",
+            "position_name":"اسم الوظيفة",
+            "min_salary":"الحد الأدنى للراتب",
+            "max_salary":"الحد الأقصى للراتب",
+            "average_salary":"متوسط الراتب",
+            "salary_position_updated_successfully": "تم تحديث وظيفة الراتب بنجاح"
         },
         "interview_settings": {
             "interview_settings": "إعدادات المقابلة"
@@ -1669,6 +1679,7 @@
             "label_en": "التسمية باللغة الإنجليزية",
             "career_fair": "معرض الوظائف",
             "is_sensitive_data": "بيانات حساسة",
+            "is_secondary_email": "استخدم كالبريد الإلكتروني الثانوي",
             "prefix": "البادئة",
             "max_number_of_characters_v2": "اقصى عدد  من الحروف",
             "today": "اليوم",
@@ -1837,6 +1848,7 @@
                 "restore_form_modal_text": "هل أنت متأكد أنك تريد استعادة التصنيف {{category}}؟"
             },
             "reference_check": "التحقق من المرجع",
+            "employee_email": "البريد الإلكتروني المتعلق بالتوظيف",
             "maximum_number_of_references": "الحد الأقصى لعدد المراجع",
              "view_calender": "عرض التقويم",
             "joining_date": "تاريخ الانضمام",
@@ -2042,7 +2054,8 @@
             "dynamic_document_delete_confirmation": "هل أنت متأكد انك تريد حذف المستند الديناميكي؟",
             "dynamic_document_restore_confirmation": "هل أنت متأكد انك تريد استعادة الوثيقة؟",
             "list_of_variables": "قائمةالمتغيرات",
-            "dynamic_document": "مستند ديناميكي"
+            "dynamic_document": "مستند ديناميكي",
+            "click_to_upload": "إضعط هنا لرفع صورة"
         },
         "requisitions": {
             "job_vacancy": "طلب شاغر وظيفي",

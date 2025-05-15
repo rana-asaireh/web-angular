@@ -69,6 +69,7 @@ export interface DynamicInputConfigs {
 	resetOnDisable?: boolean;
 	hideTopLabel?: boolean;
 	labelTemplate?: TemplateRef<any>;
+	is_secondary_email?: boolean;
 	classes?: string;
 	addTag?: boolean | ((term: string) => Promise<unknown>);
 	labelClasses?: string;
@@ -251,4 +252,8 @@ export interface DateObjectFormat {
 	year: number;
 	month: number;
 	day: number;
+}
+
+export interface DynamicDocumentInputAnswer {
+	[key: string]: string;
 }

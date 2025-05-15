@@ -47,14 +47,22 @@ export class DashboardV2Service {
 		private localizedDatePipe: LocalizedDatePipe,
 		private getFieldTranslation: getFieldTranslationPipe,
 	) {
-		this.showApplicationsByHiringManager = this.websiteSettingsService.getWebsiteSettings()?.show_applications_by_hiring_manager;
+		this.loadWebsiteSettings();
 	}
+
+	loadWebsiteSettings(): void {
+		const websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		this.showApplicationsByHiringManager = websiteSettings?.show_applications_by_hiring_manager;
+		this.numberOfDecimalDigits = websiteSettings?.number_of_decimals_digits_for_benefits || 0;
+	}
+
 	allData?: any;
 	allDataObservable$ = new Subject();
 	showApplicationsByHiringManager = false;
 	isDestroyed = new Subject();
 	lastStageStatusSchema = getLastStageColumnsSchema();
 	currentLang = this.currentUserService.getCurrentLanguage()?.toUpperCase() || LANGUAGE.EN;
+	numberOfDecimalDigits = 0;
 	openJobApplicationsModal(title: string): NgbModalRef {
 		const modal = this.modalReference.open(DashboardModalComponent, {
 			modalDialogClass: 'modal-w-full',
@@ -680,7 +688,9 @@ export class DashboardV2Service {
 							);
 						},
 					},
-					total_salary: salary_to_be_offered,
+					total_salary: !isNaN(salary_to_be_offered)
+						? parseFloat(String(salary_to_be_offered)).toFixed(this.numberOfDecimalDigits)
+						: '',
 					job_post_units: job_units,
 					joining_date: this.localizedDatePipe.transform(joiningDate, DEFAULT_DATE_FORMAT),
 				};

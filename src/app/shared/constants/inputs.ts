@@ -190,6 +190,7 @@ export const DYNAMIC_DOCUMENT = 'dynamic_document';
 export const BAYANATI_GRADE = 'bayanati_grade';
 export const REFERENCE_CHECK = 'reference_check';
 export const COMPOSITE = 'composite';
+export const EMPLOYEE_EMAIL = 'employee_email';
 export const TEXT_INPUT_DEFAULT_MIN_MAX = {
 	min: 1,
 	max: 1000,

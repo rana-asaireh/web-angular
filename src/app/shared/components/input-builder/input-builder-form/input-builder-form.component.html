@@ -7,6 +7,11 @@
 					<hyr-required-field-indicator></hyr-required-field-indicator>
 				</span>
 				<div class="d-flex gap-2">
+					<hyr-dynamic-input-painter
+						*ngIf="isSecondaryEmailCheckBoxShown"
+						[inputData]="isSecondaryEmailCheckbox"
+						[formGroup]="formGroup"
+					></hyr-dynamic-input-painter>
 					<hyr-form-input
 						*ngIf="isSensitiveCheckboxShown"
 						[input]="isSensitiveDataCheckbox"

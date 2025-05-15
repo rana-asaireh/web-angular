@@ -42,6 +42,7 @@ import {
 	DROPDOWN_VALUES,
 	DROPDOWN_VALUES_SECTION_TYPES,
 	DYNAMIC_DOCUMENT,
+	EMPLOYEE_EMAIL,
 	INPUT_BUILDER_TYPES,
 	REFERENCE_CHECK,
 	VISA_MANAGEMENT,
@@ -193,11 +194,23 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			case COMPOSITE:
 				this.isCompositeType = true;
 				break;
+			case EMPLOYEE_EMAIL:
+				this.handleEmploymentEmailInput();
+				break;
 			default:
 				this.handleStandardInputDefinition();
 		}
 	}
 
+	handleEmploymentEmailInput(): void {
+		const inputDefinition = this.item.input_definition;
+		if (inputDefinition?.type === INPUT_BUILDER_TYPES.DATE && inputDefinition?.is_joining_date) {
+			this.handleJoiningDate();
+		} else {
+			this.setupChecklistItemInputDefinition();
+		}
+		this.checkIfChecklistRequired();
+	}
 	handleStandardInputDefinition(): void {
 		const inputDefinition = this.item.input_definition;
 		const { type, is_joining_date, is_joining_date_time } = inputDefinition || {};
@@ -220,8 +233,10 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 
 	setupChecklistItemInputDefinition(): void {
 		const inputDefinition = this.item.input_definition;
+		const isEmploymentEmail = inputDefinition?.type === EMPLOYEE_EMAIL;
 		this.checklistItemInputDefinition = {
 			...inputDefinition,
+			type: isEmploymentEmail ? INPUT_BUILDER_TYPES.TEXT_INPUT : inputDefinition?.type,
 			dropdown_values_type:
 				inputDefinition?.dropdown_values_key === DROPDOWN_VALUES.HOSPITAL
 					? DROPDOWN_VALUES_SECTION_TYPES.JOB_POST
@@ -232,6 +247,10 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				...(inputDefinition?.config || {}),
 				hideTopLabel: false,
 				markForCheck: true,
+			},
+			validations: {
+				...inputDefinition?.validations,
+				isEmail: isEmploymentEmail || !!inputDefinition?.validations?.isEmail,
 			},
 		};
 	}

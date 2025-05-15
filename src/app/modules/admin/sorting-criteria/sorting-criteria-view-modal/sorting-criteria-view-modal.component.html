@@ -26,7 +26,7 @@
 			<div
 				class="col-12 col-lg-6 col-xxl-3 d-flex flex-wrap flex-md-nowrap row-gap-2 align-items-baseline gap-2 pl-0 pl-lg-5"
 			>
-				{{ sortedCriteria.score }}%
+				{{ sortedCriteria.score | number: NUMBER_ROUND_2_DIGITS }}%
 			</div>
 		</div>
 	</ng-template></hyr-modal-wrapper

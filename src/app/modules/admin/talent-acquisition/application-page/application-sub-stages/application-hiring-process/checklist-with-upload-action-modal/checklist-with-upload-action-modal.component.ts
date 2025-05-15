@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { Applicant } from '@shared/models/applicant';
 import { ChecklistResponse } from '@shared/models/checklist.mode';
@@ -19,12 +19,14 @@ export class ChecklistWithUploadModalComponent implements OnInit {
 	@Input() application!: Applicant;
 	@Input() currentStage!: Stage;
 	@Input() jobPost!: JobPostGETModel;
+	@Output() actionPerformed = new EventEmitter();
 	checklistValues!: { [key: string]: ChecklistResponse[] };
 	loaded = false;
 	currentLanguage = '';
 	modalSchema!: ModalWrapper;
 	showEmptyMessage = false;
 	categories: ActionCategory[] = [];
+	hasChanges = false;
 
 	constructor(
 		public activeModal: NgbActiveModal,
@@ -60,6 +62,11 @@ export class ChecklistWithUploadModalComponent implements OnInit {
 			}) || false;
 	}
 
+	checklistItemUpdated(): void {
+		this.hasChanges = true;
+		this.loadChecklistValues();
+	}
+
 	loadChecklistValues(): void {
 		this.checklistActionService.getChecklistValues(this.application._id, this.currentStage?._id || '').subscribe(
 			(response: ChecklistResponse[]) => {
@@ -75,5 +82,11 @@ export class ChecklistWithUploadModalComponent implements OnInit {
 				this.loaded = true;
 			},
 		);
+	}
+
+	onCloseButtonClicked(): void {
+		if (this.hasChanges) {
+			this.actionPerformed.emit();
+		}
 	}
 }

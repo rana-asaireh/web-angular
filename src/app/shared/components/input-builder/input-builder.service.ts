@@ -102,6 +102,7 @@ export class InputBuilderService {
 				}),
 				...(isNotNullable(formValues.prefix) && { prefix: formValues.prefix }),
 				...(removeControllerOnDestroy && { removeControllerOnDestroy }),
+				...(formValues.is_secondary_email && { is_secondary_email: formValues.is_secondary_email }),
 			},
 			options: formValues.inputValues?.map((option: any) => {
 				return {

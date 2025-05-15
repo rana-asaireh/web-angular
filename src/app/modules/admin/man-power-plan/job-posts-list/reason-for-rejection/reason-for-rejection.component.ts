@@ -21,6 +21,8 @@ export class ReasonForRejectionComponent implements OnInit {
 	@Input() min?: number;
 	@Input() selectAllJobs = false;
 	@Input() jobPostList: JobPost[] = [];
+	@Input() title?: string;
+	@Input() submitLabel?: string;
 	modalSchema: ModalWrapper = {
 		title: 'man_power_plan.reason_for_rejection_title',
 		submitLabel: 'others.reject',
@@ -58,6 +60,11 @@ export class ReasonForRejectionComponent implements OnInit {
 			this.form.controls.reason.setValue(this.text);
 			this.form.controls.reason.disable();
 		}
+		this.modalSchema = {
+			title: this.title || 'man_power_plan.reason_for_rejection_title',
+			submitLabel: this.submitLabel || 'others.reject',
+			type: 'danger',
+		};
 	}
 
 	loadAllPendingJobs(): void {
