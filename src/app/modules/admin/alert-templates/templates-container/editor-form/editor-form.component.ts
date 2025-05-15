@@ -146,9 +146,9 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 	) {}
 
 	ngOnInit(): void {
-		this.initRoles();
 		this.getThemesSetting();
 		this.initForm();
+		this.initRoles();
 		if (this.templateData) {
 			this.fillFormData();
 		}
@@ -413,6 +413,7 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 
 	onSendEmailCheckboxChange(): void {
 		this.isSendEmailEnabled = !!this.formGroup.get('enable_send_email')?.value;
+		this.templateData.schedule_email_enabled = this.isSendEmailEnabled;
 	}
 
 	cloneTemplateData(): void {
