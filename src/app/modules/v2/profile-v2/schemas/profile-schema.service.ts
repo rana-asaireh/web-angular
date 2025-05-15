@@ -20,6 +20,7 @@ import { USER_TYPES } from '@shared/constants/users';
 import { NOW } from '@shared/constants/general';
 import { PipeUtilsSchema, ProfileSchemaBuilderCustomViewFields } from '@shared/models/profile-schema-builder.model';
 import { isNotNullable } from '@shared/utilities/object';
+import { decodeHtmlEntities } from '@shared/utilities/string';
 @Injectable({
 	providedIn: 'root',
 })
@@ -228,7 +229,9 @@ export class ProfileSchemaService {
 						value: '',
 						type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 						label: 'job_seeker.expected_monthly_salary',
-						currency: profileData?.preferred_currency?.abbreviation,
+						currency: profileData?.preferred_currency?.abbreviation
+							? decodeHtmlEntities({ str: profileData.preferred_currency.abbreviation })
+							: undefined,
 
 						seconderyInputs: canSeeConvertedCurrency
 							? [

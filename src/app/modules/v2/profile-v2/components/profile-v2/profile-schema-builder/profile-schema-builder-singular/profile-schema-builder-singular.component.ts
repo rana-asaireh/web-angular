@@ -53,7 +53,7 @@ export class ProfileSchemaBuilderSingularComponent implements OnInit {
 		}
 
 		this.field.seconderyInputs?.forEach(input => {
-			input.subLabel = input.subLabel ? ` (${input.subLabel})` : '';
+			input.subLabel = input.subLabel ? ` (${decodeHtmlEntities({ str: input.subLabel })})` : '';
 
 			const value = this.fields[input.key];
 			const currency = input.currency || '';
