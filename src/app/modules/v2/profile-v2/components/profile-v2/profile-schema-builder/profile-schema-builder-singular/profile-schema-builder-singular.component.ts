@@ -8,7 +8,7 @@ import { Schema } from '@shared/models/registration-form.model';
 import { isVideo } from '@shared/utilities/download-file';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { LANGUAGE } from '@shared/constants/website-settings';
-import { decodeHtmlEntities } from '@shared/utilities/string';
+import { decodeHtmlEntities, getSarCurrencySymbol } from '@shared/utilities/string';
 
 @Component({
 	selector: 'hyr-profile-schema-builder-singular',
@@ -53,7 +53,7 @@ export class ProfileSchemaBuilderSingularComponent implements OnInit {
 		}
 
 		this.field.seconderyInputs?.forEach(input => {
-			input.subLabel = input.subLabel ? ` (${input.subLabel})` : '';
+			input.subLabel = input.subLabel ? ` (${getSarCurrencySymbol({ abbreviation: input.subLabel })})` : '';
 
 			const value = this.fields[input.key];
 			const currency = input.currency || '';
