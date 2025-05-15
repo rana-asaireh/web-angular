@@ -186,6 +186,7 @@ export interface WebsiteSettings {
 	enable_print_interview_details: boolean;
 	enable_salary_position: boolean;
 	switch_exchange_currency_to_automatic_mode: boolean;
+	enable_testing_mode: boolean;
 }
 
 export type WebsiteSettingsTranslationsFields = {

@@ -840,6 +840,17 @@ export class SettingsFormComponent implements OnInit {
 		},
 	};
 
+	enabletestingMode: DynamicInput = {
+		key: 'enable_testing_mode',
+		label: 'technical_settings.testing_mode',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
+
 	evaluationFormScore: DynamicInput = {
 		key: 'evaluation_form_score',
 		label: 'technical_settings.evaluation_form_score',
@@ -1823,6 +1834,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_print_interview_details,
 				enable_salary_position,
 				switch_exchange_currency_to_automatic_mode,
+				enable_testing_mode,
 			} = websiteSettings;
 			let formValue: any = {};
 			this.isMultiEmployerEnable = {
@@ -2094,6 +2106,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.enable_print_interview_details = enable_print_interview_details;
 			formValue.enable_salary_position = enable_salary_position;
 			formValue.switch_exchange_currency_to_automatic_mode = switch_exchange_currency_to_automatic_mode;
+			formValue.enable_testing_mode = enable_testing_mode;
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
 			this.companyDomain = {
@@ -2441,6 +2454,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_print_interview_details,
 				enable_salary_position,
 				switch_exchange_currency_to_automatic_mode,
+				enable_testing_mode,
 			} = this.formGroup.value;
 
 			const {
@@ -2697,6 +2711,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_print_interview_details,
 				enable_salary_position,
 				switch_exchange_currency_to_automatic_mode,
+				enable_testing_mode,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(
 				() => {

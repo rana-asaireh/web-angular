@@ -8,7 +8,6 @@ export const environment = {
 	recaptchaSiteKey: '6LeezcAqAAAAAOInG7UIVaqpbQgyu27mZN5LZdgh',
 	cloudFlareRecaptchaSiteKey: '0x4AAAAAAAitm_NAAYvPHU1G',
 	googleTagManagerId: 'GTM-PFGKJSV5',
-	enviromentMode: '',
 	googleMapsApiKey: 'AIzaSyARNR0nd7PxryzgmXmivhpfWCFvnNBQWT0',
 	googleMapsApiPath: 'https://www.google.com/maps/embed/v1/place',
 	appearInSearchEngine: 'false',

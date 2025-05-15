@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { environment } from 'src/environments/environment';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Component({
 	selector: 'hyr-header-banner',
@@ -9,7 +9,8 @@ import { environment } from 'src/environments/environment';
 export class HeaderBannerComponent implements OnInit {
 	canShowHeaderBanner = false;
 
+	constructor(private websiteSettingsService: WebsiteSettingsService) {}
 	ngOnInit(): void {
-		this.canShowHeaderBanner = environment.enviromentMode === 'testing';
+		this.canShowHeaderBanner = this.websiteSettingsService.getWebsiteSettings()?.enable_testing_mode;
 	}
 }
