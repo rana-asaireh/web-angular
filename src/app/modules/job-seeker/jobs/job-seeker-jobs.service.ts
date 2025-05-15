@@ -19,6 +19,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { SocialButtonsComponent } from '@shared/components/social-buttons/social-buttons.component';
 import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 import { Router } from '@angular/router';
+import { getSarCurrencySymbol } from '@shared/utilities/string';
 
 @Injectable({
 	providedIn: 'root',
@@ -148,9 +149,13 @@ export class JobSeekerJobsService {
 		) {
 			this.mainInfoList.push({
 				label: name,
-				value: `${extraDetails?.expected_monthly_salary_from} - ${extraDetails?.expected_monthly_salary_to} (${extraDetails?.salary_currency?.abbreviation})`,
+				value: `(${getSarCurrencySymbol({
+					abbreviation: extraDetails?.salary_currency?.abbreviation || '',
+				})}) ${extraDetails?.expected_monthly_salary_from} - ${extraDetails?.expected_monthly_salary_to}`,
 				extraValue: extraDetails?.converted_expected_monthly_salary_from
-					? `${extraDetails?.converted_expected_monthly_salary_from} - ${extraDetails?.converted_expected_monthly_salary_to} (${extraDetails?.converted_currency})`
+					? `(${getSarCurrencySymbol({ abbreviation: extraDetails?.converted_currency || '' })}) ${
+							extraDetails?.converted_expected_monthly_salary_from
+					  } - ${extraDetails?.converted_expected_monthly_salary_to}`
 					: null,
 			});
 		} else if (name === 'languages' && preferable?.languages?.length) {
