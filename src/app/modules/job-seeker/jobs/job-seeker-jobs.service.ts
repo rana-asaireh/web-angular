@@ -19,7 +19,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { SocialButtonsComponent } from '@shared/components/social-buttons/social-buttons.component';
 import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 import { Router } from '@angular/router';
-import { getSarCurrencySymbol } from '@shared/utilities/string';
+import { decodeHtmlEntities } from '@shared/utilities/string';
 
 @Injectable({
 	providedIn: 'root',
@@ -149,11 +149,11 @@ export class JobSeekerJobsService {
 		) {
 			this.mainInfoList.push({
 				label: name,
-				value: `(${getSarCurrencySymbol({
-					abbreviation: extraDetails?.salary_currency?.abbreviation || '',
+				value: `(${decodeHtmlEntities({
+					str: extraDetails?.salary_currency?.abbreviation || '',
 				})}) ${extraDetails?.expected_monthly_salary_from} - ${extraDetails?.expected_monthly_salary_to}`,
 				extraValue: extraDetails?.converted_expected_monthly_salary_from
-					? `(${getSarCurrencySymbol({ abbreviation: extraDetails?.converted_currency || '' })}) ${
+					? `(${decodeHtmlEntities({ str: extraDetails?.converted_currency || '' })}) ${
 							extraDetails?.converted_expected_monthly_salary_from
 					  } - ${extraDetails?.converted_expected_monthly_salary_to}`
 					: null,

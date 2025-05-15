@@ -186,27 +186,3 @@ export function decodeHtmlEntities({ str }: { str: string }) {
 
 	return doc.body.textContent || doc.body.innerText || '';
 }
-
-/**
- * Retrieves the currency symbol for the Saudi Riyal (SAR) or decodes HTML entities
- * for other currency abbreviations if necessary.
- *
- * @param params - The input parameters.
- * @param params.abbreviation - The currency abbreviation (e.g., "SAR" or an HTML entity).
- * @returns The decoded currency symbol or the original abbreviation.
- *
- * @remarks
- * - If the abbreviation is "SAR", it returns the symbol `&#xE900;` after decoding.
- * - If the abbreviation contains HTML entities (e.g., `&#`), it decodes them.
- * - If no abbreviation is provided, it returns an empty string.
- */
-export function getSarCurrencySymbol({ abbreviation }: { abbreviation: string }): string {
-	if (!abbreviation) {
-		return '';
-	}
-
-	const needsDecoding = abbreviation === 'SAR' || abbreviation.includes('&#');
-	const symbol = abbreviation === 'SAR' ? '&#xE900;' : abbreviation;
-
-	return needsDecoding ? decodeHtmlEntities({ str: symbol }) : symbol;
-}
