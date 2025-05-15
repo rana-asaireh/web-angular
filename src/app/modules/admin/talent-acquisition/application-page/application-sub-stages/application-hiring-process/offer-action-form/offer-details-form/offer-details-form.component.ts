@@ -876,40 +876,46 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		}
 
 		let fixedValue: number | string = parseFloat(String(value)).toFixed(this.numberOfDecimalDigits);
-		const currency = decodeHtmlEntities({ str: this.generatedCurrency ?? '' });
-		const isSaudiRiyal = currency === '';
 
 		if (!isNumberToWords) {
 			if (defaultCurrency) {
-				if (language === LANGUAGE.AR) {
-					return this.defaultCurrency?.translations?.AR?.name + ' ' + fixedValue;
-				}
-				return this.defaultCurrency?.abbreviation + ' ' + fixedValue;
+				const decodedDefaultCurrency = decodeHtmlEntities({ str: this.defaultCurrency?.abbreviation ?? '' });
+				const isDefaultCurrencySAR = decodedDefaultCurrency === '';
+				const currencyLabel =
+					language === LANGUAGE.AR
+						? this.defaultCurrency?.translations?.AR?.name
+						: isDefaultCurrencySAR
+						? `<span style="font-family: 'Saudi-Riyal'">${decodedDefaultCurrency}</span>`
+						: decodedDefaultCurrency;
+				return `${currencyLabel} ${fixedValue}`;
 			}
+
+			const currency = decodeHtmlEntities({ str: this.generatedCurrency ?? '' });
+			const isSaudiRiyal = currency === '';
+
 			if (language === LANGUAGE.AR) {
 				return this.generatedCurrencyInWords?.AR?.name + ' ' + fixedValue;
 			}
 			return isSaudiRiyal
 				? `<span style="font-family: 'Saudi-Riyal'">${currency}</span> ${fixedValue}`
 				: `${currency} ${fixedValue}`;
+		}
+		//  converted fixedValue to number using + , because we need the decimal value
+		fixedValue = +fixedValue;
+		if (language === LANGUAGE.EN) {
+			return (
+				convertNumberToWords(fixedValue, NUMBER_TO_WORD_LOCALE_CODE.EN) +
+				' ' +
+				this.generatedCurrencyInWords?.EN?.name +
+				this.translateService.instant('settings.offer_settings.only_en')
+			);
 		} else {
-			//  converted fixedValue to number using + , because we need the decimal value
-			fixedValue = +fixedValue;
-			if (language === LANGUAGE.EN) {
-				return (
-					convertNumberToWords(fixedValue, NUMBER_TO_WORD_LOCALE_CODE.EN) +
-					' ' +
-					this.generatedCurrencyInWords?.EN?.name +
-					this.translateService.instant('settings.offer_settings.only_en')
-				);
-			} else {
-				return (
-					convertNumberToWords(fixedValue, NUMBER_TO_WORD_LOCALE_CODE.AR) +
-					' ' +
-					this.generatedCurrencyInWords?.AR?.name +
-					this.translateService.instant('settings.offer_settings.only_ar')
-				);
-			}
+			return (
+				convertNumberToWords(fixedValue, NUMBER_TO_WORD_LOCALE_CODE.AR) +
+				' ' +
+				this.generatedCurrencyInWords?.AR?.name +
+				this.translateService.instant('settings.offer_settings.only_ar')
+			);
 		}
 	}
 
