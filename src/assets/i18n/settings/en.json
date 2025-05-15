@@ -1851,7 +1851,8 @@
         "employee_email": "Employment Email",
         "maximum_number_of_references": "Maximum Number Of References",
          "view_calender":"View Calendar",
-         "joining_date":"Joining Date"
+         "joining_date":"Joining Date",
+         "joining_date_time":"Joining Date Time"
     },
     "dictionary": {
         "Multi employer":"Multi Employer",

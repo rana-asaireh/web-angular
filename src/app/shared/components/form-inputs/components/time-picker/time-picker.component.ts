@@ -168,6 +168,7 @@ export class TimePickerComponent implements OnInit, OnChanges {
 			Object.values(TIME_PICKER_KEYS).forEach(key => {
 				this.timeModel[key] = Number(this.formKeyControl?.value?.[key]);
 			});
+			this.timeModel.hourIn12Format = this.getHourIn12Format({ hour: this.timeModel.hour });
 		} else {
 			this.initializeTimeModel();
 			if (!this.input?.config?.setCurrentTimeAsValueForTimePicker) {
@@ -182,5 +183,9 @@ export class TimePickerComponent implements OnInit, OnChanges {
 		}
 		const keyToPatch = key === this.hours?.key ? this.timeModel.hourIn12Format : this.timeModel?.[key];
 		this.form.controls?.[this.input.key].patchValue({ [key]: `${keyToPatch}`.padStart(2, '0') });
+	}
+
+	getHourIn12Format({ hour }: { hour: number }): number {
+		return hour % 12 === 0 ? 12 : hour % 12;
 	}
 }
