@@ -232,8 +232,6 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	activeOfferTypeTab = 'offer_letter';
 	salaryScaleLevelsSchemas: DynamicInput[] = [];
 	salaryScaleLevels: SalaryScaleLevel[] = [];
-	shouldShowCandidateCurrency = false;
-	shouldShowJobCurrency = false;
 
 	ngOnInit(): void {
 		this.initializeForm();
@@ -292,7 +290,6 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 					});
 			}
 		}
-		this.setCurrencyToggles();
 	}
 
 	getHiringManagers(): string {
@@ -1709,31 +1706,5 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		const lastName = fullNameFields._last_name_ar_text_input;
 
 		return [firstName, fatherName, grandFatherName, lastName].filter(Boolean).join(' ');
-	}
-
-	areCurrenciesEqual({
-		firstCurrency,
-		secondCurrency,
-	}: {
-		firstCurrency?: string;
-		secondCurrency?: string;
-	}): boolean {
-		const normalizedFirstCurrency = decodeHtmlEntities({ str: firstCurrency ?? '' });
-		const normalizedSecondCurrency = decodeHtmlEntities({ str: secondCurrency ?? '' });
-		return normalizedFirstCurrency === normalizedSecondCurrency;
-	}
-
-	setCurrencyToggles(): void {
-		const { jobseeker, job_post } = this.application || {};
-		const candidateCurrency = jobseeker?.preferred_currency?.abbreviation;
-		const jobCurrency = job_post?.extra_details?.salary_currency?.abbreviation;
-		const defaultCurrency = this.websiteSettings?.default_currency;
-
-		this.shouldShowCandidateCurrency =
-			!!candidateCurrency &&
-			!this.areCurrenciesEqual({ firstCurrency: candidateCurrency, secondCurrency: defaultCurrency });
-
-		this.shouldShowJobCurrency =
-			!!jobCurrency && !this.areCurrenciesEqual({ firstCurrency: jobCurrency, secondCurrency: defaultCurrency });
 	}
 }
