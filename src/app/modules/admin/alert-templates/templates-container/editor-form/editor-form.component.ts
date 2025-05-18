@@ -489,8 +489,8 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 			...this.templateData.schedule_email_config,
 			days,
 			hours,
-			when: formValues.emailTiming?.[0] || '',
-			reference_point: formValues.referencePoint?.[0] || '',
+			when: formValues.emailTiming,
+			reference_point: formValues.referencePoint,
 		};
 	}
 
