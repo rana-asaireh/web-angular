@@ -13,6 +13,7 @@ import { OrgStructure } from '@shared/models/job-post.model';
 import { FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { TranslateService } from '@ngx-translate/core';
 @Component({
 	selector: 'hyr-add-recruiter-modal',
 	templateUrl: './add-recruiter-modal.component.html',
@@ -56,6 +57,7 @@ export class AddRecruiterModalComponent implements OnInit {
 		private usersService: UsersService,
 		private inputGeneratorService: InputsGeneratorService,
 		private jobPostListService: JobPostListService,
+		private translateService: TranslateService,
 		private websiteSettingService: WebsiteSettingsService,
 	) {}
 
@@ -76,42 +78,12 @@ export class AddRecruiterModalComponent implements OnInit {
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 	}
 
-	checkIfJobsExcluded(): void {
-		const excludedIds: string[] = [];
-		this.selectedJobs.forEach(jobId => {
-			const jobIdWithoutEx = jobId.replace('EX-', '');
-			excludedIds.push(jobIdWithoutEx);
-		});
-		this.jobPostList.forEach(job => {
-			if (excludedIds.includes(job._id)) {
-				this.jobPostList.splice(this.jobPostList.indexOf(job), 1);
-			}
-		});
-		if (!this.jobPostList.length) {
-			this.jobsListExists = false;
-		}
-		this.setupOrgStructuresRecruiters();
-	}
-
-	loadAllJobs(reason?: string): void {
-		this.isLoading = true;
-		this.jobPostListService
-			.getAllPendingJobs({
-				ids: [],
-				lang: this.currentUserService.getCurrentLanguage(),
-				fetch_only: true,
-				...(reason && { reason }),
+	getJobPostTitles({ jobs }: { jobs: JobPost[] }): string {
+		return jobs
+			.map(job => {
+				return job?.translations?.[this.currentUserLanguage]?.title || job.basic_details.title;
 			})
-			.subscribe(
-				responses => {
-					this.jobPostList = responses;
-					this.checkIfJobsExcluded();
-					this.isLoading = false;
-				},
-				() => {
-					this.isLoading = false;
-				},
-			);
+			.join(this.translateService.instant('others.comma_v4'));
 	}
 
 	get orgStructureRecruiters(): FormArray {
@@ -150,18 +122,6 @@ export class AddRecruiterModalComponent implements OnInit {
 		});
 		this.orgStructureList = Object.values(orgStrMap);
 		this.getAllRecruitersBasedOnSelectedOrgStructures();
-	}
-
-	fillRecruiterListBasedOnOrgStructure(orgStructureId: string): void {
-		this.usersService
-			.getAdminWithRole(FIXED_ROLES_KEYS.RECRUITER, [
-				{ name: 'limit', value: '4000' },
-				{ name: 'status', value: 'active' },
-				{ name: 'org_structures', value: orgStructureId },
-			])
-			.subscribe((allRecruiters: Admin[]) => {
-				this.listOfRecruiters = allRecruiters;
-			});
 	}
 
 	prepareApiDataForBulkApprove(): void {
@@ -230,14 +190,6 @@ export class AddRecruiterModalComponent implements OnInit {
 			});
 			this.addRecruiters(index);
 		});
-	}
-
-	setupRecruitersFormArray(): void {
-		const orgStructureListLength = this.orgStructureList.length;
-		for (let i = 0; i < orgStructureListLength; i++) {
-			const control = this.inputGeneratorService.generateFormControl(this.recruitersDropdown);
-			this.recruitersListFormArray.push(control);
-		}
 	}
 
 	convertAdminsToOptions(admins: Admin[]): Option[] {

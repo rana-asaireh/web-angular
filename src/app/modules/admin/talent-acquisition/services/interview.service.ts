@@ -662,12 +662,23 @@ export class InterviewService {
 		return modalReference;
 	}
 
-	openAcceptProfileModal(): NgbModalRef {
+	openAcceptProfileModal({ submitLabel, title }: { submitLabel?: string; title?: string } = {}): NgbModalRef {
 		//TODO: move it to shared compoent and unify it across all other composnents where it is used.
 		const modalReference = this.modalService.open(AcceptProfileModalComponent);
-		modalReference.componentInstance.fromCandidateSite = true;
-		modalReference.componentInstance.isApproveReasonRequired = true;
-		modalReference.componentInstance.shouldAddDefaultDate = false;
+		const componentInstance = modalReference.componentInstance;
+		componentInstance.fromCandidateSite = true;
+		componentInstance.isApproveReasonRequired = true;
+		componentInstance.shouldAddDefaultDate = false;
+		componentInstance.shouldShowDeleteForSuggestedDate = true;
+		componentInstance.onAcceptReject = (result: { accepted: boolean; reason?: string }): void => {
+			modalReference.close(result);
+		};
+		if (title) {
+			componentInstance.title = title;
+		}
+		if (submitLabel) {
+			componentInstance.submitLabel = submitLabel;
+		}
 		return modalReference;
 	}
 

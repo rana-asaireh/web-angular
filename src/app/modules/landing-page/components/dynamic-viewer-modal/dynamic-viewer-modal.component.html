@@ -1,0 +1,5 @@
+<hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="modalService.close()">
+	<ng-template #itemTemplate>
+		<hyr-dynamic-content-viewer [content]="Html"></hyr-dynamic-content-viewer>
+	</ng-template>
+</hyr-modal-wrapper>

@@ -12,6 +12,8 @@ import { BurgerMenuComponent } from './components/burger-menu/burger-menu.compon
 import { QuickSearchBoxComponent } from '@shared/components/quick-search-box/quick-search-box.component';
 import { JobPostDropDownValuesCardComponent } from './job-post-dropdown-values-card/job-post-dropdown-values-card.component';
 import { JobPostsSliderComponent } from './components/job-posts-slider/job-posts-slider.component';
+import { JobPostApplicationStatsComponent } from '@modules/landing-page/components/job-post-application-stats/job-post-application-stats.component';
+import { DynamicViewerModalComponent } from '@modules/landing-page/components/dynamic-viewer-modal/dynamic-viewer-modal.component';
 
 @NgModule({
 	declarations: [
@@ -24,6 +26,8 @@ import { JobPostsSliderComponent } from './components/job-posts-slider/job-posts
 		QuickSearchBoxComponent,
 		JobPostDropDownValuesCardComponent,
 		JobPostsSliderComponent,
+		JobPostApplicationStatsComponent,
+		DynamicViewerModalComponent,
 	],
 	imports: [
 		CommonModule,
@@ -33,6 +37,6 @@ import { JobPostsSliderComponent } from './components/job-posts-slider/job-posts
 		NgbCollapseModule,
 		NgbTooltipModule,
 	],
-	exports: [DynamicPageContentViewerComponent],
+	exports: [DynamicPageContentViewerComponent, DynamicViewerModalComponent],
 })
 export class LandingPageModule {}

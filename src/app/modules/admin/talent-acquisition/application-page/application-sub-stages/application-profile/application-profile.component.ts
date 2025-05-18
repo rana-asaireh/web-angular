@@ -28,14 +28,19 @@ export class ApplicationProfileComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
-		this.getRegistrationFormDetails({ registrationFormId: this.fields.registration_form._id });
+		this.getRegistrationFormDetails({ registrationFormId: this.fields?.registration_form?._id });
 	}
 
 	actionLookup($event: { actionKey?: string; fileKey?: string }): void {
 		this.schemaUtils?.actions?.[$event?.actionKey ?? '']?.($event?.fileKey);
 	}
 
-	getRegistrationFormDetails({ registrationFormId }: { registrationFormId: string }): void {
+	getRegistrationFormDetails({ registrationFormId }: { registrationFormId: string | undefined }): void {
+		if (!registrationFormId) {
+			this.getExtendedFields({ registrationFormSteps: [] });
+			this.getProfileSchema();
+			return;
+		}
 		this.profileService.getProfileSchema(registrationFormId).subscribe(({ steps }) => {
 			this.getExtendedFields({ registrationFormSteps: steps });
 			this.getProfileSchema();

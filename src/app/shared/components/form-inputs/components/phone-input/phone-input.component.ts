@@ -27,6 +27,7 @@ export class PhoneInputComponent implements AfterViewInit, OnChanges, OnDestroy 
 		utilsScript: 'node_modules/intl-tel-input/build/js/utils.js',
 		nationalMode: false,
 		autoPlaceholder: 'aggressive',
+		excludeCountries: ['il'],
 	};
 	@Input() public E164PhoneNumber!: string | null;
 	@Output() inputUpdated = new EventEmitter<any>();

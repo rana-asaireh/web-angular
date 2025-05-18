@@ -29,6 +29,7 @@ export class ApplicationCardComponent implements OnInit {
 		APPLICANT_ACTIONS_KEYS.SHOW_EVALUATION_FORMS,
 		APPLICANT_ACTIONS_KEYS.VIEW_DOCUMENTS,
 		APPLICANT_ACTIONS_KEYS.TEAM_FEEDS,
+		APPLICANT_ACTIONS_KEYS.MOVE_SHARED_APPLICANT_TO_NEXT_STAGE,
 	];
 	BREAKING_SPACE = BREAKING_SPACE;
 
@@ -63,6 +64,12 @@ export class ApplicationCardComponent implements OnInit {
 	}
 
 	openOnboardingModal({ applicantData, currentStage }: { applicantData: Applicant; currentStage: Stage }): void {
-		this.checklistActionService.openChecklistActionModal({ currentStage, applicantData });
+		this.checklistActionService.openChecklistActionModal({
+			currentStage,
+			applicantData,
+			onActionPerformed: () => {
+				this.actionPerformed.emit();
+			},
+		});
 	}
 }

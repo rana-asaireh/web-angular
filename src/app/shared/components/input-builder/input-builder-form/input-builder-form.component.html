@@ -6,17 +6,31 @@
 					>{{ 'settings.form_builder.input_type' | translate }}
 					<hyr-required-field-indicator></hyr-required-field-indicator>
 				</span>
-				<hyr-form-input
-					*ngIf="isSensitiveCheckboxShown"
-					[input]="isSensitiveDataCheckbox"
-					[form]="formGroup"
-					(checkboxUpdated)="isSensitiveDataUpdated()"
-				></hyr-form-input>
-				<hyr-dynamic-input-painter
-					*ngIf="isJoiningDateCheckBoxShown"
-					[inputData]="joningDateCheckBox"
-					[formGroup]="formGroup"
-				></hyr-dynamic-input-painter>
+				<div class="d-flex gap-2">
+					<hyr-dynamic-input-painter
+						*ngIf="isSecondaryEmailCheckBoxShown"
+						[inputData]="isSecondaryEmailCheckbox"
+						[formGroup]="formGroup"
+					></hyr-dynamic-input-painter>
+					<hyr-form-input
+						*ngIf="isSensitiveCheckboxShown"
+						[input]="isSensitiveDataCheckbox"
+						[form]="formGroup"
+						(checkboxUpdated)="isSensitiveDataUpdated()"
+					></hyr-form-input>
+					<hyr-dynamic-input-painter
+						*ngIf="isJoiningDateCheckBoxShown"
+						[inputData]="joningDateCheckBox"
+						[formGroup]="formGroup"
+						(checkboxUpdated)="onJoiningCheckboxChange({ isJoiningDate: true })"
+					></hyr-dynamic-input-painter>
+					<hyr-dynamic-input-painter
+						*ngIf="isJoiningDateTimeCheckBoxShown"
+						[inputData]="joningDateTimeCheckBox"
+						[formGroup]="formGroup"
+						(checkboxUpdated)="onJoiningCheckboxChange({ isJoiningDate: false })"
+					></hyr-dynamic-input-painter>
+				</div>
 			</div>
 			<hyr-form-input
 				[form]="formGroup"
@@ -28,7 +42,7 @@
 				label="settings.form_builder.view_calender"
 				type="btn-primary"
 				(clicked)="openCalenderModal()"
-				*ngIf="isJoiningDate"
+				*ngIf="isJoiningDate || isJoiningDateTime"
 			></hyr-button>
 		</div>
 
@@ -162,6 +176,7 @@
 		>
 			<div class="mt-2 fs-16 font-weight-bold">{{ 'settings.form_builder.configs' | translate }}</div>
 			<hyr-dynamic-input-painter
+				*ngIf="!inputData?.pre_defined"
 				[formGroup]="formGroup"
 				[inputData]="isSearchable"
 				(checkboxUpdated)="isSearchableToggleUpdated()"
@@ -175,10 +190,7 @@
 			<hyr-dynamic-input-painter
 				[formGroup]="formGroup"
 				[inputData]="canAcceptCustomValues"
-				*ngIf="
-					formGroup.getRawValue().inputTypes === inputBuilderTypes.DROPDOWN_VALUES &&
-					formGroup.value.dropdownValues === 'skills'
-				"
+				*ngIf="canShowAcceptCustomValues"
 			></hyr-dynamic-input-painter>
 		</div>
 		<!--  Label -->

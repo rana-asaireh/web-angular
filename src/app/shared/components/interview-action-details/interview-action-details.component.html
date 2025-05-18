@@ -3,22 +3,49 @@
 
 	<span *ngIf="isAdmin" class="font-weight-bold mb-1 fs-17">{{ interview.details.response?.by?.name }} </span>
 	<div class="mt-1">
-		<span *ngIf="interview.details.response?.accepted">
+		<span *ngIf="interview.status === RESCHEDULE_INTERVIEW_STATUS.ACCEPT">
 			<span class="text-capitalize primary-text d-flex align-items-center fs-17">
-				<i class="ri-checkbox-circle-fill fs-17 mr-1 text-success"></i>
-				<span class="text-truncate-lg-one-line text-success">{{ acceptedMessage }}</span>
+				<i class="ri-checkbox-circle-fill fs-17 mr-1 text-success hide-on-print"></i>
+				<span class="text-truncate-lg-one-line text-success">
+					{{
+						isAdmin
+							? ('job_seeker.accepted_this_interview_v1'
+							  | translate: { name: interview.details.response?.by | getFieldTranslation })
+							: ('job_seeker.accepted_interview_v1' | translate)
+					}}
+				</span>
 			</span>
 		</span>
-		<span *ngIf="!interview.details.response?.accepted">
+
+		<span *ngIf="interview.status === RESCHEDULE_INTERVIEW_STATUS.REJECT">
 			<span class="text-capitalize primary-text d-flex align-items-center fs-17">
 				<i class="ri-close-circle-fill fs-17 mr-1 text-danger"></i>
-				<span class="text-truncate-lg-one-line text-danger">{{ rejectedMessage }}</span>
+				<span class="text-truncate-lg-one-line text-danger">
+					{{
+						isAdmin
+							? ('job_seeker.rejected_this_interview_v1'
+							  | translate: { name: interview.details.response?.by | getFieldTranslation })
+							: ('job_seeker.rejected_interview_v1' | translate)
+					}}
+				</span>
 			</span>
 		</span>
+
+		<div class="d-flex align-items-center" *ngIf="interview.status === RESCHEDULE_INTERVIEW_STATUS.CANCELLED">
+			<i class="ri-close-circle-fill fs-17 mr-1 text-danger"></i>
+			<span class="text-danger font-weight-bold">
+				{{
+					isAdmin
+						? ('job_seeker.cancelled_this_interview'
+						  | translate: { name: interview.details.response?.by | getFieldTranslation })
+						: ('job_seeker.cancel_interview' | translate)
+				}}
+			</span>
+		</div>
 	</div>
 	<div
 		class="fs-14 text-color font-italic p-2 bg-border rounded fit-width-content mt-1"
-		*ngIf="!interview.details.response?.accepted"
+		*ngIf="interview.status === RESCHEDULE_INTERVIEW_STATUS.REJECT"
 	>
 		{{ 'job_seeker.pending_recruiter_action' | translate }}
 	</div>

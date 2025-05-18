@@ -180,6 +180,7 @@ export const ADMIN_ROLES = {
 	JOB_APPLICATION_DOWNLOAD_PROFILE: 'download_profile',
 	JOB_APPLICATION_EXPORT: 'jobApplication_export',
 	JOB_APPLICATION_MOVE_CANDIDATE_TO_NEXT_STAGE: 'jobApplication_move_candidate_to_next_stage',
+	JOB_APPLICATION_MOVE_SHARED_APPLICANT_TO_NEXT_STAGE: 'jobApplication_move_shared_applicant_to_next_stage',
 	JOB_APPLICATION_VIEW_JOB_APPLICATION: 'jobApplication_view_job_application',
 	CANDIDATE_SEARCH_LIST: 'candidateSearch_list',
 	CANDIDATE_SEARCH_APPLY: 'candidateSearch_apply',
@@ -337,6 +338,7 @@ export const ADMIN_ROLES = {
 	JOB_OFFER_EXPORT_TO_EXCEL: 'jobOffer_export_to_excel',
 	JOB_OFFER_SHARE_WITH_CANDIDATE_FROM_SHARED_OFFERS_SCREEN: 'jobOffer_share_with_candidate_from_shared_offers_screen',
 	AUDIT_LOG_LIST: 'auditLog_list',
+	AUDIT_LOG_SECURITY_LIST: 'auditLog_security_list',
 	CAREER_FAIR_EVENTS_LIST: 'careerFairEvent_list',
 	CAREER_FAIR_EVENTS_CREATE: 'careerFairEvent_create',
 	CAREER_FAIR_EVENTS_UPDATE: 'careerFairEvent_update',
@@ -432,6 +434,7 @@ export const FIXED_ROLES_KEYS = {
 export const APPLICANT_ACTIONS_KEYS = {
 	VIEW_DOCUMENTS: 'view_documents',
 	MOVE_CANDIDATE_TO_NEXT_STAGE: 'move_candidate_to_next_stage',
+	MOVE_SHARED_APPLICANT_TO_NEXT_STAGE: 'move_shared_applicant_to_next_stage',
 	RANK_APPLICATION: 'rank_application',
 	PICTURE_AS_PDF: 'picture_as_pdf',
 	SHOW_PROFILE: 'show_profile',

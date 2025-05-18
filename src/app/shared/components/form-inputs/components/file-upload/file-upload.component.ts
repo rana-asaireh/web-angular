@@ -31,6 +31,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { PictureModalComponent } from '@shared/components/picture-modal/picture-modal.component';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { RecaptchaService } from 'src/app/modules/auth/recaptcha.service';
+import { DOCUMENT_FILE_TYPES, FILE_TYPES } from '@shared/constants/general';
 @Component({
 	selector: 'hyr-file-upload',
 	templateUrl: './file-upload.component.html',
@@ -102,6 +103,12 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit, On
 	get fileName(): string {
 		return this.form.get(this.input.key)?.value;
 	}
+
+	isFileTypes = ({ file }: { file?: File | Blob }) =>
+		!!file?.type && FILE_TYPES.some(type => file.type.includes(type));
+
+	isDocumentFileType = ({ file }: { file?: File | Blob }) =>
+		!!file?.type && DOCUMENT_FILE_TYPES.some(type => file.type.includes(type));
 
 	ngOnInit(): void {
 		this.input.config = {

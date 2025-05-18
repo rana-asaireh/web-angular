@@ -90,11 +90,18 @@ export class WeightedActionFormComponent implements OnInit, OnChanges {
 
 	addWeightFormArray({ weightItem }: { weightItem: WeightedFormField }): void {
 		const { value, fieldLabel, weight, _id: weightedItemId, editable } = weightItem;
+		const isEmptyWeightValue =
+			value === null ||
+			(typeof value === 'string' && (value as string).trim() === '') ||
+			String(value) === '0.00';
 		const formArrayControls = {
-			[this.value.key]: new FormControl({ value: value || null, disabled: !editable }, [
-				Validators.required,
-				Validators.max(weight),
-			]),
+			[this.value.key]: new FormControl(
+				{
+					value: !editable ? Number(value ?? 0) : isEmptyWeightValue ? null : Number(value),
+					disabled: !editable,
+				},
+				[Validators.required, Validators.max(weight)],
+			),
 			[this.label.key]: new FormControl(fieldLabel),
 			[this.weight.key]: new FormControl(weight + '%'),
 			['_id']: new FormControl(weightedItemId),

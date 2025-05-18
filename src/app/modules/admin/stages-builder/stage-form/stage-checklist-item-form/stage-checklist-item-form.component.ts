@@ -26,6 +26,7 @@ import {
 	DOC_EXTENSIONS,
 	DROPDOWN_VALUES_SECTION_TYPES,
 	DYNAMIC_DOCUMENT,
+	EMPLOYEE_EMAIL,
 	INPUT_BUILDER_TYPES,
 	IS_EXPORTABLE_ALLOW_LIST,
 	PDF_EXTENSIONS,
@@ -56,6 +57,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 	@Input() editMode = false;
 	@Input() salaryScaleLevels: SalaryScaleLevel[] = [];
 	form: FormGroup | null = null;
+	isCompositeFieldLogicEnabled = false;
 	modalSchema: ModalWrapper = { isHeaderWithBorder: true, withPadding: false };
 	joiningDates?: SelectedDate[];
 	availableInputTypes = [
@@ -103,6 +105,14 @@ export class StageChecklistItemFormComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	};
+	isSecondaryEmailCheckbox: DynamicInput = {
+		key: 'is_secondary_email',
+		label: 'settings.form_builder.is_secondary_email',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+		},
+	};
 	inchargeOfficers: DynamicInput = {
 		key: 'incharge_officers',
 		label: 'settings.stages_builder.officers',
@@ -117,6 +127,19 @@ export class StageChecklistItemFormComponent implements OnInit {
 	};
 	inchargeOfficersInputs: DynamicInput[] = [];
 	officerApprovers: DynamicInput = {
+		key: 'officer_approvers',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		label: 'settings.stages_builder.officers',
+		options: [],
+
+		config: {
+			hideTopLabel: true,
+			multiple: true,
+			resetOnDisable: true,
+		},
+	};
+
+	multiOfficerApprovers: DynamicInput = {
 		key: 'officer_approvers',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		label: 'settings.stages_builder.officers',
@@ -477,8 +500,18 @@ export class StageChecklistItemFormComponent implements OnInit {
 			key: COMPOSITE,
 			value: COMPOSITE,
 		},
+		{
+			key: EMPLOYEE_EMAIL,
+			value: EMPLOYEE_EMAIL,
+		},
 	];
-	multiInchargeAvailableInputs = [{ key: DYNAMIC_DOCUMENT, value: DYNAMIC_DOCUMENT }];
+	multiInchargeAvailableInputs = [
+		{ key: DYNAMIC_DOCUMENT, value: DYNAMIC_DOCUMENT },
+		{
+			key: EMPLOYEE_EMAIL,
+			value: EMPLOYEE_EMAIL,
+		},
+	];
 	availableAdditionalInputOptions = this.additionalInputOptions;
 	selectedUsers: string[] = [];
 	officers: Option[] = [];
@@ -499,6 +532,16 @@ export class StageChecklistItemFormComponent implements OnInit {
 	salaryScaleLevelsSchemas: DynamicInput[] = [];
 	currentLanguage = '';
 	REFERENCE_CHECK = REFERENCE_CHECK;
+	EMPLOYEE_EMAIL = EMPLOYEE_EMAIL;
+	compositeInputFields: DynamicInput[] = [];
+	approversList = [
+		'recruiterCanConfirm',
+		'hiringManagerCanConfirm',
+		'agencyCanConfirm',
+		'candidateCanConfirm',
+		'officerCanConfirm',
+		'officer_approvers',
+	];
 
 	constructor(
 		public modal: NgbActiveModal,
@@ -538,6 +581,8 @@ export class StageChecklistItemFormComponent implements OnInit {
 					});
 				}
 			});
+			this.compositeInputFields = this.initializeCompositeInputFields();
+
 			this.itemObject?.selectedCandidateNationalities?.forEach((nationality: any) => {
 				const nationalityExist = this.candidateNationalities.options?.find(country => {
 					return country.key === nationality.key;
@@ -577,6 +622,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 			this.additionalInputOptions = [...this.additionalInputOptions];
 		}
 		this.multiEmployerEnabled = websiteSettings.multi_employer_enabled;
+		this.isCompositeFieldLogicEnabled = websiteSettings.checklist_composite_field_logic_enabled;
 		this.inchargeOptions = Object.values(IN_CHARGE)
 			.filter(incharge => incharge !== IN_CHARGE.AGENCY || !this.multiEmployerEnabled)
 			.map((incharge: string) => {
@@ -602,6 +648,18 @@ export class StageChecklistItemFormComponent implements OnInit {
 		}
 		// Used to make sure approvers custom emails get filled on Edit.
 		this.isFormLoading = false;
+		this.inChargeCheckBoxUpdated();
+	}
+
+	initializeCompositeInputFields(): DynamicInput[] {
+		return (
+			this.itemObject?.additional_inputs?.map((input, index) => {
+				return {
+					_id: input._id,
+					...this.inputBuilderService.formatPayLoad(this.inputLevels.controls[index] as FormGroup),
+				};
+			}) || []
+		);
 	}
 
 	loadCustomEmail(): void {
@@ -624,6 +682,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 			.subscribe((res: UsersList) => {
 				this.officers = this.usersService.mapUsersToOptions(res?.docs || []);
 				this.inchargeOfficers.options = this.officers;
+				this.multiOfficerApprovers.options = this.officers;
 				this.fillOfficersDropDownOptions().then(() => {
 					this.ref.detectChanges();
 					this.officersListUpdated();
@@ -1067,73 +1126,82 @@ export class StageChecklistItemFormComponent implements OnInit {
 		const document = formValue?.document;
 		const dynamicDocument = formValue?.inputTypes === DYNAMIC_DOCUMENT;
 		const twoWayUpload = formValue[this.twoWayUpload.key];
-		const inchargeLevelLength = formValue.inchargeLevels.length - 1;
+		const inchargeLevels = formValue.inchargeLevels;
+		const inchargeLevelLength = inchargeLevels.length - 1;
 		const lastInchargeLevel = formValue.inchargeLevels[inchargeLevelLength];
 
 		if (document && twoWayUpload) {
 			this.disableLevel2Approvers();
 		} else if (document || dynamicDocument) {
-			// 1- anyone can be incharge together
-			this.enableDisableControl(
-				this.recruiterCanConfirm.key,
-				(!lastInchargeLevel?.[this.uploadFromRecruiter.key] &&
-					!formValue.levels[0]?.[this.officerCanConfirm.key]) ||
-					(lastInchargeLevel?.[this.uploadFromRecruiter.key] &&
-						lastInchargeLevel?.[this.uploadFromCandidate.key]),
-			);
-			formValue[this.recruiterCanConfirm.key] = this.levels.controls[0]?.get(this.recruiterCanConfirm.key)?.value;
-			this.enableDisableControl(this.uploadFromAgency.key, !formValue.levels[0]?.[this.agencyCanConfirm.key]);
-			this.enableDisableControl(
-				this.uploadFromCandidate.key,
-				!formValue.levels[0]?.[this.candidateCanConfirm.key],
-			);
-			this.enableDisableControl(this.uploadFromOfficer.key, true);
-			this.enableDisableControl(this.officerCanConfirm.key, true);
+			const isAvailableForJobSeeker = formValue.available_for_job_seeker;
+			const recruiterIncharageValue = inchargeLevels[0].uploadFromRecruiter;
+			const candidateIncharageValue = inchargeLevels[0].uploadFromCandidate;
+			if (isAvailableForJobSeeker) {
+				// If the Recruiter is selected as in charge and the "Available for Jobseeker" checkbox is enabled, then only the candidate should be an approver.
+				if (recruiterIncharageValue) {
+					this.approversList.forEach(key => {
+						this.enableDisableControl(key, this.candidateCanConfirm.key === key);
+					});
+				}
+			} else {
+				if (recruiterIncharageValue) {
+					//If the Recruiter is selected as in charge and the "Available for Jobseeker" checkbox is disabled, then both the Candidate and Recruiter should be disabled as approvers.
+					if (!candidateIncharageValue) {
+						this.approversList.forEach(key => {
+							this.enableDisableControl(
+								key,
+								!['recruiterCanConfirm', 'candidateCanConfirm'].includes(key),
+							);
+						});
+					} else {
+						// If it is disabled and both the candidate and the recruiter are in charge, the system should allow me to add the recruiter as an approver
+						this.enableDisableControl(this.recruiterCanConfirm.key, true);
+					}
+				} else {
+					this.enableDisableControl(
+						this.recruiterCanConfirm.key,
+						(!lastInchargeLevel?.[this.uploadFromRecruiter.key] &&
+							!formValue.levels[0]?.[this.officerCanConfirm.key]) ||
+							(lastInchargeLevel?.[this.uploadFromRecruiter.key] &&
+								lastInchargeLevel?.[this.uploadFromCandidate.key]),
+					);
+					formValue[this.recruiterCanConfirm.key] = this.levels.controls[0]?.get(
+						this.recruiterCanConfirm.key,
+					)?.value;
+					this.enableDisableControl(
+						this.uploadFromAgency.key,
+						!formValue.levels[0]?.[this.agencyCanConfirm.key],
+					);
+					this.enableDisableControl(
+						this.uploadFromCandidate.key,
+						!formValue.levels[0]?.[this.candidateCanConfirm.key],
+					);
+					this.enableDisableControl(this.uploadFromOfficer.key, true);
+					this.enableDisableControl(this.officerCanConfirm.key, true);
+					this.enableDisableControl(this.hiringManagerCanConfirm.key, true);
 
-			this.enableDisableControl(
-				this.uploadFromRecruiter.key,
-				!!(
-					!formValue.levels[0]?.[this.recruiterCanConfirm.key] ||
-					(formValue.levels[0]?.[this.recruiterCanConfirm.key] &&
-						lastInchargeLevel?.[this.uploadFromCandidate.key])
-				),
-			);
+					this.enableDisableControl(
+						this.uploadFromRecruiter.key,
+						!!(
+							!formValue.levels[0]?.[this.recruiterCanConfirm.key] ||
+							(formValue.levels[0]?.[this.recruiterCanConfirm.key] &&
+								lastInchargeLevel?.[this.uploadFromCandidate.key])
+						),
+					);
 
-			this.enableDisableControl(this.agencyCanConfirm.key, !lastInchargeLevel?.[this.uploadFromAgency.key]);
-			this.enableDisableControl(
-				this.candidateCanConfirm.key,
-				!formValue[this.uploadFromCandidate.key] && lastInchargeLevel?.[this.availableForJobSeeker.key],
-			);
-			this.enableDisableCanApprovers({
-				key: this.officerCanConfirm.key,
-				dependingOnKey: this.recruiterCanConfirm.key,
-			});
-
-			// enable upload from recruiter if all is selected.
-			if (
-				lastInchargeLevel?.[this.uploadFromRecruiter.key] &&
-				lastInchargeLevel?.[this.uploadFromAgency.key] &&
-				lastInchargeLevel?.[this.uploadFromCandidate.key] &&
-				lastInchargeLevel?.[this.uploadFromOfficer.key]
-			) {
-				// reEnable uploadFromRec since it disabled above
-				this.levels.controls[0].get(this.officerCanConfirm.key)?.disable();
-				this.inchargeLevels.controls[lastInchargeLevel]?.get(this.uploadFromRecruiter.key)?.enable();
-				this.inchargeLevels.controls[lastInchargeLevel]?.get(this.uploadFromRecruiter.key)?.setValue(true);
-				this.enableDisableControl(this.recruiterCanConfirm.key, true, true);
-			}
-			// if only recruiter. disable the rest
-			if (
-				lastInchargeLevel?.[this.uploadFromRecruiter.key] &&
-				!lastInchargeLevel?.[this.uploadFromAgency.key] &&
-				!lastInchargeLevel?.[this.uploadFromCandidate.key] &&
-				!lastInchargeLevel?.[this.uploadFromOfficer.key] &&
-				formValue[this.availableForJobSeeker.key]
-			) {
-				this.enableDisableControl(this.recruiterCanConfirm.key, false);
-				this.enableDisableControl(this.agencyCanConfirm.key, false);
-				this.enableDisableControl(this.officerCanConfirm.key, false);
-				this.enableDisableControl(this.candidateCanConfirm.key, true);
+					this.enableDisableControl(
+						this.agencyCanConfirm.key,
+						!lastInchargeLevel?.[this.uploadFromAgency.key],
+					);
+					this.enableDisableControl(
+						this.candidateCanConfirm.key,
+						!formValue[this.uploadFromCandidate.key] && lastInchargeLevel?.[this.availableForJobSeeker.key],
+					);
+					this.enableDisableCanApprovers({
+						key: this.officerCanConfirm.key,
+						dependingOnKey: this.recruiterCanConfirm.key,
+					});
+				}
 			}
 		} else {
 			this.enableDisableControl(
@@ -1166,6 +1234,32 @@ export class StageChecklistItemFormComponent implements OnInit {
 			this.enableDisableControl(this.agencyCanConfirm.key, !lastInchargeLevel?.[this.uploadFromAgency.key]);
 			this.enableDisableControl(this.candidateCanConfirm.key, !lastInchargeLevel?.[this.uploadFromCandidate.key]);
 			this.enableDisableControl(this.officerCanConfirm.key, true);
+			this.enableDisableControl(this.hiringManagerCanConfirm.key, true);
+
+			if (
+				!lastInchargeLevel?.[this.uploadFromRecruiter.key] &&
+				lastInchargeLevel?.[this.uploadFromAgency.key] &&
+				lastInchargeLevel?.[this.uploadFromCandidate.key] &&
+				lastInchargeLevel?.[this.uploadFromOfficer.key]
+			) {
+				// reEnable uploadFromRec since it disabled above
+				this.levels.controls[0].get(this.officerCanConfirm.key)?.disable();
+				this.enableDisableControl(this.uploadFromRecruiter.key, true, true);
+				this.enableDisableControl(this.recruiterCanConfirm.key, true, true);
+			}
+			// if only recruiter. disable the rest
+			if (
+				lastInchargeLevel?.[this.uploadFromRecruiter.key] &&
+				!lastInchargeLevel?.[this.uploadFromAgency.key] &&
+				!lastInchargeLevel?.[this.uploadFromCandidate.key] &&
+				!lastInchargeLevel?.[this.uploadFromOfficer.key] &&
+				formValue[this.availableForJobSeeker.key]
+			) {
+				this.enableDisableControl(this.recruiterCanConfirm.key, false);
+				this.enableDisableControl(this.agencyCanConfirm.key, false);
+				this.enableDisableControl(this.officerCanConfirm.key, false);
+				this.enableDisableControl(this.candidateCanConfirm.key, true);
+			}
 		}
 
 		this.enableDisableOfficersDropdown();
@@ -1782,6 +1876,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 			});
 		}
 		this.updateMultiInchargeVisibility();
+		this.validateForm();
 	}
 
 	loadDynamicDocuments(event?: { data: { term: string } }): void {
@@ -1813,23 +1908,26 @@ export class StageChecklistItemFormComponent implements OnInit {
 			inchargeOfficersInputs: this.inchargeOfficersInputs,
 			officers: this.officers,
 		});
-		this.selectedUsers = [];
-		const twoWayUpload = this.form?.getRawValue()[this.twoWayUpload.key];
-		const inchargeOfficers = this?.form?.value?.incharge_officers || [];
-		const officerApprovers = this?.form?.value?.officer_approvers || [];
+		const inchargeLevels = this?.form?.value?.inchargeLevels;
+		const incharageLevelsLastIndex = inchargeLevels?.length - 1;
+		const inchargeOfficers = inchargeLevels?.[incharageLevelsLastIndex]?.incharge_officers || [];
+		const officerApprovers = this?.form?.value?.levels?.[0]?.officer_approvers || [];
 		this.selectedUsers = [...inchargeOfficers, ...officerApprovers];
-		const availableOptions: Option[] = this.filterAvailableOfficersOptions();
-		this.inchargeOfficers.options = twoWayUpload ? this.dropDownOptions : availableOptions;
-		this.inchargeOfficers = { ...this.inchargeOfficers };
+		const availableOptions: Option[] = this.filterAvailableOfficersOptions({ officers: this.selectedUsers });
+		const availableInchargeOptions: Option[] = this.filterAvailableOfficersOptions({
+			officers: [...officerApprovers, ...(this.inchargeOfficersInputs.length > 1 ? inchargeOfficers : [])],
+		});
+		this.inchargeOfficersInputs[incharageLevelsLastIndex].options = availableInchargeOptions;
+		this.inchargeOfficers = { ...this.inchargeOfficers, options: availableInchargeOptions };
 		this.officerApprovers = {
 			...this.officerApprovers,
-			options: twoWayUpload ? this.dropDownOptions : availableOptions,
+			options: availableOptions,
 		};
 		this.getCanConfirm(this.form?.getRawValue());
 	}
 
-	filterAvailableOfficersOptions(): Option[] {
-		return this.dropDownOptions.filter((option: Option) => !this.selectedUsers.includes(option._id));
+	filterAvailableOfficersOptions({ officers }: { officers: string[] }): Option[] {
+		return this.dropDownOptions.filter((option: Option) => !officers.includes(option._id));
 	}
 
 	fillOfficersDropDownOptions(): Promise<void> {
@@ -1925,7 +2023,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 	resetInchargeLevelsToLevelOne(): void {
 		while (this.inchargeLevels.length > 1) {
 			this.removeLastInchargeOfficerInput();
-			this.inchargeLevels.removeAt(this.levels.length - 1);
+			this.inchargeLevels.removeAt(1);
 		}
 		this.inchargeLevelsCounter.value = 1;
 	}

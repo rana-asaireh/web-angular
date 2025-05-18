@@ -14,6 +14,7 @@ import { apiPaths } from '@shared/api-paths';
 })
 export class AuditLogTableComponent {
 	@Input() data: AuditLog[] = [];
+	@Input() columns!: { title: string; value: (auditLog: AuditLog) => string }[];
 	isLoading = false;
 
 	constructor(private auditLogService: AuditLogService, private modalService: NgbModal) {}

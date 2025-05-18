@@ -219,22 +219,23 @@
 
 <ng-template #header let-applicantData let-currentStage="currentStage">
 	<div class="d-flex flex-column flex-wrap align-items-end align-self-start w-md-100">
-		<div class="d-flex gap-1 mb-3" *ngIf="currentStage.actions?.[0]?.name===STAGE_ACTIONS.CHECKLIST_WITH_UPLOAD">
+		<div class="d-flex gap-1 mb-3" *ngIf="currentStage?.actions?.[0]?.name===STAGE_ACTIONS.CHECKLIST_WITH_UPLOAD">
 			<hyr-button
 				label="talent_acquisition.onboarding_form"
 				(clicked)="openOnboardingModal({applicantData, currentStage})"
 			></hyr-button>
 			<hyr-applicant-actions-list
+				size="btn-md"
 				[actions]="actions"
 				[applicantData]="applicantData"
 				[jobDetails]="applicantData.job_post"
+				[isMoveSharedApplicant]="true"
 				(actionPerformed)="actionPerformed.emit()"
-				size="btn-md"
 			></hyr-applicant-actions-list>
 		</div>
 		<hyr-button
 			class="mb-3"
-			*ngIf="currentStage.actions?.[0]?.name===STAGE_ACTIONS.INTERVIEW"
+			*ngIf="currentStage?.actions?.[0]?.name===STAGE_ACTIONS.INTERVIEW"
 			[label]="
 				applicantData.interview
 					? 'talent_acquisition.reschedule_interview'

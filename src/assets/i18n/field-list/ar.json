@@ -9,6 +9,8 @@
         "start_date_education": "تاريخ البدء",
         "end_date_education": "تاريخ الانتهاء",
         "end_date_certificate": "تاريخ الانتهاء",
+        "graduation_date_from": "تاريخ التخرج من",
+        "graduation_date_to": "تاريخ التخرج الى",
         "saudi_id" : "رقم الهوية السعودية",
         "job_title":"المسمى الوظيفي",
         "full_name_in_ar" :"الاسم الكامل بالعربية",

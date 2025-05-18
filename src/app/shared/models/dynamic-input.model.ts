@@ -58,6 +58,7 @@ export interface DynamicInput {
 	is_sensitive_data?: boolean;
 	visible_to_internal_data_hub_view?: boolean;
 	maximum_number_of_references?: number;
+	is_joining_date_time?: boolean;
 }
 
 export interface DynamicInputConfigs {
@@ -68,6 +69,7 @@ export interface DynamicInputConfigs {
 	resetOnDisable?: boolean;
 	hideTopLabel?: boolean;
 	labelTemplate?: TemplateRef<any>;
+	is_secondary_email?: boolean;
 	classes?: string;
 	addTag?: boolean | ((term: string) => Promise<unknown>);
 	labelClasses?: string;
@@ -104,7 +106,6 @@ export interface DynamicInputConfigs {
 	customDatePicker?: boolean; // Used to change design Date picker
 	selectedDates?: SelectedDates; // Used for select multiple dates
 	can_accept_custom_values?: boolean;
-	submitNewValueOnInsert?: boolean;
 	withCheckboxes?: boolean;
 	closeOnSelect?: boolean;
 	rows?: number;
@@ -125,7 +126,6 @@ export interface DynamicInputConfigs {
 	isSearchable?: boolean;
 	canClearAll?: boolean;
 	isDisabled?: boolean;
-	isTagMenu?: boolean;
 	publicActionId?: string;
 	fileMaxSize?: string;
 	uploadButtonLabel?: string;
@@ -252,4 +252,8 @@ export interface DateObjectFormat {
 	year: number;
 	month: number;
 	day: number;
+}
+
+export interface DynamicDocumentInputAnswer {
+	[key: string]: string;
 }

@@ -111,18 +111,16 @@ export class UsersService {
 		return this.http.get<ApiResponse>(apiPaths.admin.users.exportAdmins, { params });
 	}
 
-	getCurrentJobTitleFromWorkExperience(workExperiences: WorkExperience[]): string {
+	getLatestWorkExperience(workExperiences: WorkExperience[]): WorkExperience {
 		const sortedWorkExperiences = workExperiences.sort((itemA: any, itemB: any) => {
 			const firstItem: any = new Date(itemA.start_date);
 			const secondItem: any = new Date(itemB.start_date);
 			return secondItem - firstItem;
 		});
 		return (
-			(
-				sortedWorkExperiences?.find((item: any) => item.default) ||
-				sortedWorkExperiences?.find((item: any) => item.currently_working) ||
-				sortedWorkExperiences?.[0]
-			)?.job || ''
+			sortedWorkExperiences?.find((item: any) => item.default) ||
+			sortedWorkExperiences?.find((item: any) => item.currently_working) ||
+			sortedWorkExperiences?.[0]
 		);
 	}
 

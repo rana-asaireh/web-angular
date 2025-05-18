@@ -83,9 +83,11 @@ export class InputBuilderService {
 				...(isNotNullable(formValues.vertical) && { vertical: formValues.vertical }),
 				...(isNotNullable(formValues.dropdownValues) && { withDeleted: true }),
 				...(isNotNullable(formValues.can_accept_custom_values) && {
-					isTagMenu: true,
-					customTagHint: 'others.press_enter_to_add',
-					can_accept_custom_values: formValues.can_accept_custom_values,
+					...(formValues.inputTypes === INPUT_BUILDER_TYPES.DROPDOWN_VALUES &&
+						formValues.dropdownValues === 'skills' && {
+							can_accept_custom_values: formValues.can_accept_custom_values,
+						}),
+					addTag: formValues.can_accept_custom_values,
 				}),
 				show_filter_as: formValues.show_filter_as,
 				...(isNotNullable(formValues.minAge) && {
@@ -100,6 +102,7 @@ export class InputBuilderService {
 				}),
 				...(isNotNullable(formValues.prefix) && { prefix: formValues.prefix }),
 				...(removeControllerOnDestroy && { removeControllerOnDestroy }),
+				...(formValues.is_secondary_email && { is_secondary_email: formValues.is_secondary_email }),
 			},
 			options: formValues.inputValues?.map((option: any) => {
 				return {
@@ -115,8 +118,11 @@ export class InputBuilderService {
 			dynamic_document: formValues.dynamic_document,
 			is_hospital: !!formValues.is_hospital,
 			is_sensitive_data: !!formValues.is_sensitive_data,
-			...(formValues.is_joining_date && {
-				is_joining_date: formValues.is_joining_date,
+			...(isNotNullable(formValues.is_joining_date) && {
+				is_joining_date: !!formValues.is_joining_date,
+			}),
+			...(isNotNullable(formValues.is_joining_date_time) && {
+				is_joining_date_time: !!formValues.is_joining_date_time,
 				allowed_joining_days: formValues.allowed_joining_days,
 				selected_joining_dates: selectedJoiningDate,
 			}),
@@ -152,5 +158,12 @@ export class InputBuilderService {
 		return this.http
 			.get<string[]>(apiPaths.admin.dropdownValues.customDropdown)
 			.pipe(customOptions => customOptions);
+	}
+
+	canAddCustomValues({ inputKey, form }: { inputKey?: string; form?: FormGroup }): boolean {
+		return (
+			['university_or_school', 'field_of_study'].includes(inputKey || '') ||
+			form?.value?.dropdownValues === 'skills'
+		);
 	}
 }

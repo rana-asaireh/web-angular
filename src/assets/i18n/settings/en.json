@@ -1,5 +1,6 @@
 {    "settings": {
     "help": "Help",
+    "header_banner_message" : "This is a KABi test environment site and is a pilot site that does not represent the entity",
     "hiring_program": {
         "candidate_matching_formula" : "Candidate Matching Formula",
         "sub_field":"Matching Sub Field",
@@ -33,6 +34,8 @@
         "comparison_order": "Allowed Grade Difference"
         },
     "sorting_criteria": {
+        "skills": "Skills",
+        "sector": "Sector",
         "sorting_criteria": "Sorting Criteria",
         "similar_job_titles": "Similar Job Title",
         "similar_majors": "Similar Major",
@@ -657,6 +660,7 @@
         "jobApplication_skip_bulk_feedback_stage": "Job Applications - Skip Bulk Feedback Stage",
         "jobApplication_view_documents": "Job Applications - View Documents",
         "jobApplication_move_candidate_to_next_stage": "Job Applications - Move Candidate to Next Stage",
+        "jobApplication_move_shared_applicant_to_next_stage": "Shared Applicants - Move Candidate to Next Stage",
         "jobOffer_update": "Job Offer - Update",
         "jobOffer_list": "Job Offer - List",
         "jobOffer_history": "Job Offer - History",
@@ -883,6 +887,7 @@
         "jobOffer_view_evaluation_forms": "Job Offer - View Evaluation Forms",
         "jobOffer_view_uploaded_documents": "Job Offer - View Uploaded Documents",
         "auditLog_list": "Audit Log - List",
+        "auditLog_security_list": "Audit Log - Security List",
         "auditLog": "Audit Log",
         "careerFairEvent": "Career Fair Events",
         "careerFairEvent_list": "Career Fair Events - List",
@@ -1355,15 +1360,22 @@
         "variable_cant_be_found": "Variable ({{variableName}}) can't be found",
         "invalid_variables": "Formula contains invalid variable",
         "generate_in_job_currency":"Generate in job currency",
-
-         "number_of_levels":"Number of Levels",
-         "add_units":"Add Units",
-         "list_of_levels":"List Of Levels",
-         "name_units":"{{index}} Units",
-         "approvers_list":"Approvers List",
-         "add_variable":"Add {{variable}} ",
-         "approvers": "Approvers",
-          "approval_flow":"Approval Flow"
+        "number_of_levels":"Number of Levels",
+        "add_units":"Add Units",
+        "list_of_levels":"List Of Levels",
+        "name_units":"{{index}} Units",
+        "approvers_list":"Approvers List",
+        "add_variable":"Add {{variable}} ",
+        "approvers": "Approvers",
+        "approval_flow":"Approval Flow",
+        "salary_position":"Salary Position",
+        "add_salary_position":"Add Salary Position",
+        "edit_salary_position":"Edit Salary Position",
+        "position_name":"Position Name",
+        "min_salary":"Min Salary",
+        "max_salary":"Max Salary",
+        "average_salary":"Average Salary",
+        "salary_position_updated_successfully": "Salary position updated successfully"
     },
     "interview_settings": {
         "interview_settings": "Interview Settings"
@@ -1666,6 +1678,7 @@
         "visibility" : "Visibility",
         "visible_to_internal_data_hub_view" : "Visible for Internal Data Hub View",
         "is_sensitive_data": "Sensitive Data",
+        "is_secondary_email": "Use as Secondary Email",
         "career_fair":"Career Fair",
         "today":"Today",
         "confirmation_body_for_sensitive_data" : "Are you sure you want to convert this data to sensitive?",
@@ -1835,9 +1848,11 @@
             "restore_form_modal_text": "Are you sure you want to restore {{category}}?"
         },
         "reference_check": "Reference Check",
+        "employee_email": "Employment Email",
         "maximum_number_of_references": "Maximum Number Of References",
          "view_calender":"View Calendar",
-         "joining_date":"Joining Date"
+         "joining_date":"Joining Date",
+         "joining_date_time":"Joining Date Time"
     },
     "dictionary": {
         "Multi employer":"Multi Employer",
@@ -2041,7 +2056,8 @@
         "dynamic_document_delete_confirmation": "Are you sure you want to delete this Dynamic document?",
         "dynamic_document_restore_confirmation": "Are you sure you want to restore this Dynamic document?",
         "list_of_variables": "List of Variables",
-        "dynamic_document": "Dynamic Document"
+        "dynamic_document": "Dynamic Document",
+        "click_to_upload": "Click here to upload"
     },
     "requisitions": {
         "job_vacancy": "Job Vacancy Requisition",

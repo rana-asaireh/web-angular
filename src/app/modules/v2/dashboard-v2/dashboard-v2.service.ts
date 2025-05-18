@@ -11,9 +11,9 @@ import { AgePipe } from '@shared/pipes/age.pipe';
 import {
 	DashboardOffersList,
 	DashboardTableRow,
+	JobSourcingItem,
 	JobsTitlesList,
 	LastStageJobsResponse,
-	JobSourcingItem,
 } from '@shared/models/dashboard-data.model';
 import { DASHBOARD_JOB_STATUS } from '@shared/constants/jobs';
 import { DropdownItem } from '@shared/models/dropdown-list-item.model';
@@ -47,14 +47,22 @@ export class DashboardV2Service {
 		private localizedDatePipe: LocalizedDatePipe,
 		private getFieldTranslation: getFieldTranslationPipe,
 	) {
-		this.showApplicationsByHiringManager = this.websiteSettingsService.getWebsiteSettings()?.show_applications_by_hiring_manager;
+		this.loadWebsiteSettings();
 	}
+
+	loadWebsiteSettings(): void {
+		const websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		this.showApplicationsByHiringManager = websiteSettings?.show_applications_by_hiring_manager;
+		this.numberOfDecimalDigits = websiteSettings?.number_of_decimals_digits_for_benefits || 0;
+	}
+
 	allData?: any;
 	allDataObservable$ = new Subject();
 	showApplicationsByHiringManager = false;
 	isDestroyed = new Subject();
 	lastStageStatusSchema = getLastStageColumnsSchema();
 	currentLang = this.currentUserService.getCurrentLanguage()?.toUpperCase() || LANGUAGE.EN;
+	numberOfDecimalDigits = 0;
 	openJobApplicationsModal(title: string): NgbModalRef {
 		const modal = this.modalReference.open(DashboardModalComponent, {
 			modalDialogClass: 'modal-w-full',
@@ -562,6 +570,18 @@ export class DashboardV2Service {
 							header: 'dashboard.acceptance_reason',
 							key: 'acceptance_reason',
 						},
+						{
+							header: 'dashboard.total_salary',
+							key: 'total_salary',
+						},
+						{
+							header: 'dashboard.joining_date',
+							key: 'joining_date',
+						},
+						{
+							header: 'dashboard.job_post_units',
+							key: 'job_post_units',
+						},
 				  ]),
 		];
 		return modal;
@@ -606,6 +626,8 @@ export class DashboardV2Service {
 				approved_by_jobseeker,
 				offer_file,
 				approvers_first,
+				salary_to_be_offered,
+				job_units,
 			}) => {
 				const isRejectedByApprovers = !approved_by_approvers;
 				const rejectionOrAcceptanceDate = isRejectedOfferType
@@ -618,6 +640,7 @@ export class DashboardV2Service {
 				const approverReason = approvers?.reason;
 				const jobseekerReason = approved_by_jobseeker?.reason;
 				const approverFullName = approvers?.action_by?.full_name;
+				const joiningDate = approved_by_jobseeker?.joining_date;
 
 				return {
 					job_number,
@@ -665,6 +688,11 @@ export class DashboardV2Service {
 							);
 						},
 					},
+					total_salary: !isNaN(salary_to_be_offered)
+						? parseFloat(String(salary_to_be_offered)).toFixed(this.numberOfDecimalDigits)
+						: '',
+					job_post_units: job_units,
+					joining_date: this.localizedDatePipe.transform(joiningDate, DEFAULT_DATE_FORMAT),
 				};
 			},
 		);

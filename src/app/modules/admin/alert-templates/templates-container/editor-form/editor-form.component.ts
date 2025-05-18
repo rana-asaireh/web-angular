@@ -22,6 +22,7 @@ import { LogoTheme } from '@shared/models/web-site-settings.model';
 import { replaceAllTemplateVariablesOccurrences } from '@shared/utilities/string';
 import { cloneTemplateDataObject } from '@shared/utilities/helpers';
 import { Subscription } from 'rxjs';
+import { EditorConfig } from '@shared/models/editor.model';
 @Component({
 	selector: 'hyr-alerts-center-editor-form',
 	templateUrl: './editor-form.component.html',
@@ -92,6 +93,11 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 	ALERT_TYPE = ALERT_TYPE;
 	templateDataClone: AlertTemplate | null = null;
 	subscriptions: Subscription[] = [];
+	editorConfig: EditorConfig = {
+		shouldConvertUrl: true,
+		excludedPlugins: ['fullpage'],
+		removeScriptHost: false,
+	};
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -355,29 +361,36 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 	}
 
 	saveFormDataToTemplateData(): void {
-		if (this.formGroup && this.templateData && this.selectedLanguage) {
-			if (!this.templateData.translations) {
-				this.templateData.translations = {};
-			}
+		if (!this.formGroup || !this.templateData || !this.selectedLanguage) {
+			return;
+		}
+		const { EMAIL, NOTIFICATION } = ALERT_TYPE;
+		const { translations, notification_translations } = this.templateData;
 
-			if (this.alertType === ALERT_TYPE.EMAIL) {
-				this.templateData.translations[this.selectedLanguage] = {
-					...this.templateData.translations[this.selectedLanguage],
+		if (this.alertType === EMAIL) {
+			this.templateData.translations = {
+				...translations,
+				[this.selectedLanguage]: {
+					...translations?.[this.selectedLanguage],
 					subject: this.subjectValue,
 					content: this.editorContent,
-				};
-			} else if (this.alertType === ALERT_TYPE.NOTIFICATION) {
-				if (!this.templateData.notification_translations) {
-					this.templateData.notification_translations = {};
-				}
-
-				this.templateData.notification_translations[this.selectedLanguage] = {
-					...this.templateData.notification_translations[this.selectedLanguage],
+				},
+			};
+		} else if (this.alertType === NOTIFICATION) {
+			this.templateData.notification_translations = {
+				...notification_translations,
+				[this.selectedLanguage]: {
+					...notification_translations?.[this.selectedLanguage],
 					notification_title: this.subjectValue,
 					notification_content: this.editorContent,
-				};
-			}
+				},
+			};
 		}
+
+		Object.assign(this.templateData, {
+			subject: this.subjectValue,
+			content: this.editorContent,
+		});
 	}
 
 	ngOnDestroy(): void {

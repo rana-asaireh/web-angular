@@ -2,6 +2,7 @@
     "audit_log": {
         "audit_log": "Audit log",
         "audit_log_settings": "Audit Log",
+        "audit_log_security_settings": "Security Audit Log",
         "date_and_time": "Date & Time",
         "user_type": "User type",
         "user_name": "User name",
@@ -37,6 +38,14 @@
         "jobseekers_report": "Jobseekers Report",
         "jobseeker_profile": "Jobseeker Profile",
         "job_post_last_stage_details": "Last Stage Details",
-        "data_will_be_saved_for_one_year": "This data will be saved for one year only"
+        "data_will_be_saved_for_one_year": "This data will be saved for one year only",
+        "last_login_date": "Last Login Date",
+        "login_count": "Login Count",
+        "mfa_status": "MFA Status",
+        "changes_summary": "Changes Summary",
+        "login": "Login",
+        "update_user_settings": "Update User Settings",
+        "failed_login": "Failed Login",
+        "update_password": "Update Password"
     }
 }
