@@ -887,40 +887,45 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		}
 
 		let fixedValue: number | string = parseFloat(String(value)).toFixed(this.numberOfDecimalDigits);
-		const currency = decodeHtmlEntities({ str: this.generatedCurrency ?? '' });
-		const isSaudiRiyal = currency === '';
 
 		if (!isNumberToWords) {
-			if (defaultCurrency) {
-				if (language === LANGUAGE.AR) {
-					return this.defaultCurrency?.translations?.AR?.name + ' ' + fixedValue;
-				}
-				return this.defaultCurrency?.abbreviation + ' ' + fixedValue;
-			}
 			if (language === LANGUAGE.AR) {
-				return this.generatedCurrencyInWords?.AR?.name + ' ' + fixedValue;
+				const currencyName = defaultCurrency
+					? this.defaultCurrency?.translations?.AR?.name
+					: this.generatedCurrencyInWords?.AR?.name;
+				return `${currencyName} ${fixedValue}`;
 			}
-			return isSaudiRiyal
-				? `<span style="font-family: 'Saudi-Riyal'">${currency}</span> ${fixedValue}`
-				: `${currency} ${fixedValue}`;
+
+			const currencySource = defaultCurrency
+				? this.defaultCurrency?.abbreviation ?? ''
+				: this.generatedCurrency ?? '';
+
+			const shouldDecode = currencySource.includes('&#x') || currencySource.includes('&');
+			const decodedCurrency = shouldDecode ? decodeHtmlEntities({ str: currencySource }) : currencySource;
+			const isSar = /^[\uE000-\uF8FF]$/.test(decodedCurrency);
+
+			const currencyLabel = isSar
+				? `<span style="font-family: 'Saudi-Riyal'">${decodedCurrency}</span>`
+				: decodedCurrency;
+
+			return `${currencyLabel} ${fixedValue}`;
+		}
+		//  converted fixedValue to number using + , because we need the decimal value
+		fixedValue = +fixedValue;
+		if (language === LANGUAGE.EN) {
+			return (
+				convertNumberToWords(fixedValue, NUMBER_TO_WORD_LOCALE_CODE.EN) +
+				' ' +
+				this.generatedCurrencyInWords?.EN?.name +
+				this.translateService.instant('settings.offer_settings.only_en')
+			);
 		} else {
-			//  converted fixedValue to number using + , because we need the decimal value
-			fixedValue = +fixedValue;
-			if (language === LANGUAGE.EN) {
-				return (
-					convertNumberToWords(fixedValue, NUMBER_TO_WORD_LOCALE_CODE.EN) +
-					' ' +
-					this.generatedCurrencyInWords?.EN?.name +
-					this.translateService.instant('settings.offer_settings.only_en')
-				);
-			} else {
-				return (
-					convertNumberToWords(fixedValue, NUMBER_TO_WORD_LOCALE_CODE.AR) +
-					' ' +
-					this.generatedCurrencyInWords?.AR?.name +
-					this.translateService.instant('settings.offer_settings.only_ar')
-				);
-			}
+			return (
+				convertNumberToWords(fixedValue, NUMBER_TO_WORD_LOCALE_CODE.AR) +
+				' ' +
+				this.generatedCurrencyInWords?.AR?.name +
+				this.translateService.instant('settings.offer_settings.only_ar')
+			);
 		}
 	}
 
