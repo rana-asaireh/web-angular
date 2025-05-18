@@ -881,25 +881,25 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			if (defaultCurrency) {
 				const decodedDefaultCurrency = decodeHtmlEntities({ str: this.defaultCurrency?.abbreviation ?? '' });
 				const isDefaultCurrencySAR = decodedDefaultCurrency === '';
-				const currencyLabel =
+
+				const formattedCurrencyLabel =
 					language === LANGUAGE.AR
 						? this.defaultCurrency?.translations?.AR?.name
 						: isDefaultCurrencySAR
 						? `<span style="font-family: 'Saudi-Riyal'">${decodedDefaultCurrency}</span>`
 						: decodedDefaultCurrency;
-				return `${currencyLabel} ${fixedValue}`;
+
+				return `${formattedCurrencyLabel} ${fixedValue}`;
 			}
 
 			const currency = decodeHtmlEntities({ str: this.generatedCurrency ?? '' });
-			const isSaudiRiyal = currency === '';
+			const isSAR = currency === '';
 
-			if (language === LANGUAGE.AR) {
-				return this.generatedCurrencyInWords?.AR?.name + ' ' + fixedValue;
-			}
-			return isSaudiRiyal
-				? `<span style="font-family: 'Saudi-Riyal'">${currency}</span> ${fixedValue}`
-				: `${currency} ${fixedValue}`;
+			const currencyLabel = isSAR ? `<span style="font-family: 'Saudi-Riyal'">${currency}</span>` : currency;
+
+			return `${currencyLabel} ${fixedValue}`;
 		}
+
 		//  converted fixedValue to number using + , because we need the decimal value
 		fixedValue = +fixedValue;
 		if (language === LANGUAGE.EN) {
