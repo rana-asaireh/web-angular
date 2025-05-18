@@ -1203,10 +1203,12 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			},
 			{
 				name: '${Candidate_Total_Experience}',
-				value: this.translateService.instant(
-					pluralTranslate.transform('nouns.year', this.application?.jobseeker?.years_of_experience),
-					{ count: this.application?.jobseeker?.years_of_experience || 0 },
-				),
+				value: this.application?.jobseeker?.years_of_experience
+					? this.translateService.instant(
+							pluralTranslate.transform('nouns.year', this.application?.jobseeker?.years_of_experience),
+							{ count: this.application?.jobseeker?.years_of_experience || 0 },
+					  )
+					: '',
 			},
 			{
 				name: '${Candidate_Highest_Education}',

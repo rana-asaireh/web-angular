@@ -325,7 +325,8 @@
 					(!form.value.document && form.value?.inputTypes === DYNAMIC_DOCUMENT && form.value?.is_hospital) ||
 					(form.value.document &&
 						form.value.two_way_upload &&
-						(this.form?.value.level1_incharge?.length || this.form?.value.level2_incharge?.length)))
+						(this.form?.value.level1_incharge?.length || this.form?.value.level2_incharge?.length)) ||
+					this.selectedInputType === REFERENCE_CHECK)
 			"
 			class="border-bottom p-4"
 			[ngClass]="{ 'border-top': this.selectedInputType === REFERENCE_CHECK }"
@@ -386,6 +387,7 @@
 							[fullWidth]="true"
 							[showValidations]="isCompositeFieldLogicEnabled"
 							[showNumberOfCharacters]="isCompositeFieldLogicEnabled"
+							[showWithComment]="false"
 						></hyr-input-builder-form>
 					</div>
 				</div>
