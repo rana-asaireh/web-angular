@@ -149,6 +149,7 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 		this.getThemesSetting();
 		this.initForm();
 		this.initRoles();
+		this.isSendEmailEnabled = this.templateData?.schedule_email_enabled ?? false;
 		if (this.templateData) {
 			this.fillFormData();
 		}
