@@ -88,7 +88,8 @@
 		"
 		class="d-flex flex-column row-gap-1 col-12 col-md-6"
 	>
-		<hyr-dynamic-input-painter [inputData]="inchargeLevel2CustomEmailCheckbox"> </hyr-dynamic-input-painter>
+		<hyr-dynamic-input-painter [inputData]="inchargeLevel2CustomEmailCheckbox" class="invisible">
+		</hyr-dynamic-input-painter>
 		<div *ngIf="form.value.incharge_level2_custom_email_enabled">
 			<hyr-dynamic-input-painter
 				[inputData]="moveNextStageInchargeSecondLevelCustomEmail"
