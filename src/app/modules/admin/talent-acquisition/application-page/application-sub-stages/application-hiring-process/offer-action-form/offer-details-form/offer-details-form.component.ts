@@ -870,12 +870,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		this.formGroup.controls.benefitsInput.patchValue(this.formatBenefitsTable(['arabic-words', 'english-words']));
 	}
 
-	formatBenefitNumber(
-		value: number | undefined,
-		isNumberToWords: boolean,
-		language?: string,
-		defaultCurrency = false,
-	): string {
+	formatBenefitNumber(value: number, isNumberToWords: boolean, language?: string, defaultCurrency = false): string {
 		if (!isNotNullable(value)) {
 			return '';
 		}
