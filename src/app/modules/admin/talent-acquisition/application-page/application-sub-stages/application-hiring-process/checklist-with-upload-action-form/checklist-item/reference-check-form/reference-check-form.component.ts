@@ -71,6 +71,9 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 	ngOnChanges() {
 		this.isFirstLevelInCharge = this.item.incharge.includes(this.item.incharge_levels?.[0]?.incharge?.[0] || '');
 		this.isSecondLevelInCharge = this.item.incharge.includes(this.item.incharge_levels?.[1]?.incharge?.[0] || '');
+		if (this.formGroup.get('referrersFormArray')) {
+			this.editReferrers({ answer: this.lastAction?.input_definition.answer });
+		}
 	}
 
 	addReferrers({ answer }: { answer?: string[] }): void {
@@ -89,6 +92,23 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 				this.addFormArrayToFormGroup({ referrerNameValue, referrerEmailValue, referrerFeedbackValue });
 			});
 		}
+	}
+
+	editReferrers({ answer }: { answer?: string[] }): void {
+		this.completedForms = [];
+		this.referrerFormArray.controls.forEach((control, index) => {
+			const referenceCheckFormData = answer?.[index]?.split(',') || [];
+			if (referenceCheckFormData?.length === 3 || referenceCheckFormData?.[3] === 'submitted') {
+				this.completedForms.push(true);
+			} else {
+				this.completedForms.push(false);
+			}
+			control.patchValue({
+				[this.referrerName.key]: referenceCheckFormData[0] || '',
+				[this.referrerEmail.key]: referenceCheckFormData[1] || '',
+				...(this.lastAction && { [this.referrerFeedback.key]: referenceCheckFormData[2] || '' }),
+			});
+		});
 	}
 
 	private addFormArrayToFormGroup({
