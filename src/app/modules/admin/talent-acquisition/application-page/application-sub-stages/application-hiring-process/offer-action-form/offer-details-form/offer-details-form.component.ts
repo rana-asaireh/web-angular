@@ -870,7 +870,12 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		this.formGroup.controls.benefitsInput.patchValue(this.formatBenefitsTable(['arabic-words', 'english-words']));
 	}
 
-	formatBenefitNumber(value: number, isNumberToWords: boolean, language?: string, defaultCurrency = false): string {
+	formatBenefitNumber(
+		value: number | undefined,
+		isNumberToWords: boolean,
+		language?: string,
+		defaultCurrency = false,
+	): string {
 		if (!isNotNullable(value)) {
 			return '';
 		}
@@ -879,25 +884,29 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 
 		if (!isNumberToWords) {
 			if (defaultCurrency) {
-				const decodedDefaultCurrency = decodeHtmlEntities({ str: this.defaultCurrency?.abbreviation ?? '' });
-				const isDefaultCurrencySAR = decodedDefaultCurrency === '';
-
-				const formattedCurrencyLabel =
-					language === LANGUAGE.AR
-						? this.defaultCurrency?.translations?.AR?.name
-						: isDefaultCurrencySAR
-						? `<span style="font-family: 'Saudi-Riyal'">${decodedDefaultCurrency}</span>`
-						: decodedDefaultCurrency;
-
-				return `${formattedCurrencyLabel} ${fixedValue}`;
+				if (language === LANGUAGE.AR) {
+					return this.defaultCurrency?.translations?.AR?.name + ' ' + fixedValue;
+				}
+				const decodedDefault = decodeHtmlEntities({ str: this.defaultCurrency?.abbreviation ?? '' });
+				const isSar = /^[\uE000-\uF8FF]$/.test(decodedDefault);
+				return (
+					(isSar ? `<span style="font-family: 'Saudi-Riyal'">${decodedDefault}</span>` : decodedDefault) +
+					' ' +
+					fixedValue
+				);
 			}
 
-			const currency = decodeHtmlEntities({ str: this.generatedCurrency ?? '' });
-			const isSAR = currency === '';
+			if (language === LANGUAGE.AR) {
+				return this.generatedCurrencyInWords?.AR?.name + ' ' + fixedValue;
+			}
 
-			const currencyLabel = isSAR ? `<span style="font-family: 'Saudi-Riyal'">${currency}</span>` : currency;
-
-			return `${currencyLabel} ${fixedValue}`;
+			const decoded = decodeHtmlEntities({ str: this.generatedCurrency ?? '' });
+			const isSarSymbol = /^[\uE000-\uF8FF]$/.test(decoded);
+			return (
+				(isSarSymbol ? `<span style="font-family: 'Saudi-Riyal'">${decoded}</span>` : decoded) +
+				' ' +
+				fixedValue
+			);
 		}
 
 		//  converted fixedValue to number using + , because we need the decimal value
