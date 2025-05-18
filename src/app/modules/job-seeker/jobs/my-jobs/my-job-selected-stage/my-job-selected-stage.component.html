@@ -1,4 +1,4 @@
-<div *ngIf="!hasDocuments; else documentsTemplate" class="d-flex flex-wrap align-items-center">
+<div *ngIf="!hasDocuments && !hasChecklistItems; else documentsTemplate" class="d-flex flex-wrap align-items-center">
 	<div class="d-flex flex-wrap align-items-center m-3">
 		<div class="d-flex align-items-center bg-gray-700-light px-2 py-1 rounded">
 			<i class="ri-article-line fs-24"></i>
@@ -10,7 +10,7 @@
 </div>
 
 <ng-template #documentsTemplate>
-	<form [formGroup]="form" (ngSubmit)="uploadDocuments()" class="py-1" *ngIf="jobItem">
+	<form [formGroup]="form" (ngSubmit)="uploadDocuments()" class="py-1" *ngIf="hasDocuments">
 		<div class="row no-gutters">
 			<div class="col-md-5">
 				<ul class="list-unstyled text-headings font-weight-bold fs-16">
