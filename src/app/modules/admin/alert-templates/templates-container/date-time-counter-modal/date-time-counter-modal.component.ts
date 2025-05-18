@@ -20,14 +20,14 @@ export class DateTimeCounterModalComponent implements OnInit {
 		key: 'days',
 		label: 'settings.email_templates.num_of_days',
 		value: 0,
-		config: { isDisabled: true },
+		config: { isDisabled: true, removeControllerOnDestroy: true },
 	});
 
 	hoursCounter = new Counter({
 		key: 'hours',
 		label: 'settings.email_templates.num_of_hours',
 		value: 0,
-		config: { isDisabled: true, max: 23 },
+		config: { isDisabled: true, max: 23, removeControllerOnDestroy: true },
 	});
 
 	modalSchema: ModalWrapper = {

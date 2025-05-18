@@ -99,6 +99,7 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 		config: {
 			hideTopLabel: true,
 			isSwitch: true,
+			removeControllerOnDestroy: true,
 		},
 	};
 
@@ -109,6 +110,7 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 		options: EMAIL_TIMING_OPTIONS,
 		config: {
 			hideTopLabel: false,
+			removeControllerOnDestroy: true,
 		},
 		validations: { exists: true },
 	};
@@ -120,6 +122,7 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 		options: REFERENCE_POINT_OPTIONS,
 		config: {
 			hideTopLabel: false,
+			removeControllerOnDestroy: true,
 		},
 		validations: { exists: true },
 	};
@@ -485,20 +488,22 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 
 	initializeScheduleEmailConfig({ updateData }: { updateData: AlertTemplate }): void {
 		const formValues = this.formGroup.getRawValue();
+		const isSendEmailEnabled = !!formValues.enable_send_email;
 
-		const scheduleLabel = this.emailScheduleLabel || '';
-		const [daysRaw = '0', hoursRaw = '0'] = scheduleLabel.match(/\d+/g) || [];
-		const days = Number(daysRaw);
-		const hours = Number(hoursRaw);
+		if (isSendEmailEnabled) {
+			const [daysRaw = '0', hoursRaw = '0'] = (this.emailScheduleLabel || '').match(/\d+/g) || [];
 
-		updateData.schedule_email_enabled = formValues.enable_send_email || false;
-		updateData.schedule_email_config = {
-			...this.templateData.schedule_email_config,
-			days,
-			hours,
-			when: formValues.emailTiming,
-			reference_point: formValues.referencePoint,
-		};
+			updateData.schedule_email_enabled = true;
+			updateData.schedule_email_config = {
+				days: Number(daysRaw),
+				hours: Number(hoursRaw),
+				when: formValues.emailTiming,
+				reference_point: formValues.referencePoint,
+			};
+		} else {
+			updateData.schedule_email_enabled = false;
+			updateData.schedule_email_config = undefined;
+		}
 	}
 
 	ngOnDestroy(): void {
