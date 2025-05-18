@@ -25,6 +25,7 @@ export const auditLogSchema: FiltersSchema[] = [
 		filter_inputs: [
 			{
 				config: { hideTopLabel: true },
+				validations: { max_date: NOW },
 				key: 'date_from',
 				label: 'date_from',
 				type: INPUT_BUILDER_TYPES.DATE,
