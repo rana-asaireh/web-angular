@@ -878,32 +878,27 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		let fixedValue: number | string = parseFloat(String(value)).toFixed(this.numberOfDecimalDigits);
 
 		if (!isNumberToWords) {
-			if (defaultCurrency) {
-				if (language === LANGUAGE.AR) {
-					return this.defaultCurrency?.translations?.AR?.name + ' ' + fixedValue;
-				}
-				const decodedDefault = decodeHtmlEntities({ str: this.defaultCurrency?.abbreviation ?? '' });
-				const isSar = /^[\uE000-\uF8FF]$/.test(decodedDefault);
-				return (
-					(isSar ? `<span style="font-family: 'Saudi-Riyal'">${decodedDefault}</span>` : decodedDefault) +
-					' ' +
-					fixedValue
-				);
-			}
-
 			if (language === LANGUAGE.AR) {
-				return this.generatedCurrencyInWords?.AR?.name + ' ' + fixedValue;
+				const currencyName = defaultCurrency
+					? this.defaultCurrency?.translations?.AR?.name
+					: this.generatedCurrencyInWords?.AR?.name;
+				return `${currencyName} ${fixedValue}`;
 			}
 
-			const decoded = decodeHtmlEntities({ str: this.generatedCurrency ?? '' });
-			const isSarSymbol = /^[\uE000-\uF8FF]$/.test(decoded);
-			return (
-				(isSarSymbol ? `<span style="font-family: 'Saudi-Riyal'">${decoded}</span>` : decoded) +
-				' ' +
-				fixedValue
-			);
-		}
+			const currencySource = defaultCurrency
+				? this.defaultCurrency?.abbreviation ?? ''
+				: this.generatedCurrency ?? '';
 
+			const shouldDecode = currencySource.includes('&#x') || currencySource.includes('&');
+			const decodedCurrency = shouldDecode ? decodeHtmlEntities({ str: currencySource }) : currencySource;
+			const isSar = /^[\uE000-\uF8FF]$/.test(decodedCurrency);
+
+			const currencyLabel = isSar
+				? `<span style="font-family: 'Saudi-Riyal'">${decodedCurrency}</span>`
+				: decodedCurrency;
+
+			return `${currencyLabel} ${fixedValue}`;
+		}
 		//  converted fixedValue to number using + , because we need the decimal value
 		fixedValue = +fixedValue;
 		if (language === LANGUAGE.EN) {
