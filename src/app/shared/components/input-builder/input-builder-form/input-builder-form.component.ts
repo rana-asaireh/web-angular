@@ -79,8 +79,8 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 	availableInputTypesOption: Option[] = [];
 	isSensitiveCheckboxShown = false;
 	isJoiningDateCheckBoxShown = false;
-	isSecondaryEmailCheckBoxShown = false;
 	isJoiningDateTimeCheckBoxShown = false;
+	isSecondaryEmailCheckBoxShown = false;
 	selectedDropDownValue: DROPDOWN_VALUES | string | undefined;
 	selectedInputTypeValue: string | undefined;
 	inputBuilderTypes = INPUT_BUILDER_TYPES;
@@ -535,18 +535,6 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			},
 		};
 	}
-	initializeSecondaryEmailCheckBox({ value }: { value: boolean }): void {
-		this.isSecondaryEmailCheckbox = {
-			key: 'is_secondary_email',
-			label: 'settings.form_builder.is_secondary_email',
-			type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
-			value,
-			config: {
-				hideTopLabel: true,
-				removeControllerOnDestroy: true,
-			},
-		};
-	}
 
 	initializeJoiningDateTimeCheckBox({ value }: { value: boolean }): void {
 		this.joningDateTimeCheckBox = {
@@ -556,6 +544,18 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			value,
 			config: {
 				labelClasses: 'font-weight-bold mx-1',
+				hideTopLabel: true,
+				removeControllerOnDestroy: true,
+			},
+		};
+	}
+	initializeSecondaryEmailCheckBox({ value }: { value: boolean }): void {
+		this.isSecondaryEmailCheckbox = {
+			key: 'is_secondary_email',
+			label: 'settings.form_builder.is_secondary_email',
+			type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+			value,
+			config: {
 				hideTopLabel: true,
 				removeControllerOnDestroy: true,
 			},
@@ -692,8 +692,8 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		this.updateNumberOfCharactersValidation();
 		this.checkIfCanShowSensitiveCheckbox();
 		this.checkIfCanShowJoiningDateCheckbox();
-		this.checkIfCanSecondaryEmailCheckbox();
 		this.checkIfCanShowJoiningDateTimeCheckbox();
+		this.checkIfCanSecondaryEmailCheckbox();
 	}
 
 	checkIfCanShowSensitiveCheckbox(): void {
@@ -711,14 +711,14 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		this.isJoiningDateCheckBoxShown =
 			this.showIsJoiningDateCheckBox && this.inputBuilderInputs.DATE === this.formGroup.getRawValue().inputTypes;
 	}
-	checkIfCanSecondaryEmailCheckbox(): void {
-		this.isSecondaryEmailCheckBoxShown = EMPLOYEE_EMAIL === this.formGroup.getRawValue().inputTypes;
-	}
 
 	checkIfCanShowJoiningDateTimeCheckbox(): void {
 		this.isJoiningDateTimeCheckBoxShown =
 			this.showIsJoiningDateTimeCheckBox &&
 			this.inputBuilderInputs.DATE === this.formGroup.getRawValue().inputTypes;
+	}
+	checkIfCanSecondaryEmailCheckbox(): void {
+		this.isSecondaryEmailCheckBoxShown = EMPLOYEE_EMAIL === this.formGroup.getRawValue().inputTypes;
 	}
 
 	removeAllControls(): void {
@@ -919,8 +919,8 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		this.resetInputValidations();
 		this.checkIfCanShowSensitiveCheckbox();
 		this.checkIfCanShowJoiningDateCheckbox();
-		this.checkIfCanSecondaryEmailCheckbox();
 		this.checkIfCanShowJoiningDateTimeCheckbox();
+		this.checkIfCanSecondaryEmailCheckbox();
 		this.inputTypeChanged.emit($event);
 	}
 
