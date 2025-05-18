@@ -1124,6 +1124,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 			this.uploadFromHiringManager.key,
 		];
 		this.inchargeLevels.controls.forEach(formGroup => {
+			formGroup?.get(this.inchargeOfficers.key)?.clearValidators();
 			checkboxesKeys.forEach(key => {
 				formGroup?.get(key)?.setValue(false);
 			});
