@@ -130,7 +130,7 @@ export class SubmitSurveyFormComponent implements OnInit, OnChanges {
 		} else {
 			// todo:: show alert on remove category
 			// remove criteria form from the list
-			this.removeCategory(event.input.key);
+			this.removeCategory({ key: event.input.key });
 		}
 	}
 
@@ -305,7 +305,7 @@ export class SubmitSurveyFormComponent implements OnInit, OnChanges {
 		);
 		removeSectionModalReference.result
 			.then(() => {
-				this.removeCategory(this.criteriaFormsList.categories[index].name);
+				this.removeCategory({ key: this.criteriaFormsList.categories[index].name });
 				this.toastService.show(this.translate.instant('settings.form_builder.section_deleted_successfully'), {
 					classname: 'bg-success text-light',
 				});
@@ -313,14 +313,17 @@ export class SubmitSurveyFormComponent implements OnInit, OnChanges {
 			.catch(() => {});
 	}
 
-	removeCategory(key: string): void {
-		const index = this.criteriaFormsList.categories.findIndex((element: any) => {
-			return this.removeSpaces(element?.name) === this.removeSpaces(key);
-		});
+	removeCategory(params: { key: string }): void {
+		const { key } = params;
+		const { categories } = this.criteriaFormsList;
+		const index = categories.findIndex(
+			({ name }: SurveyGetModel) => this.removeSpaces(name) === this.removeSpaces(key),
+		);
+		categories.splice(index, 1);
 		this.criteriaFormsList.categories.splice(index, 1);
 		this.surveyDetails?.categories.splice(index, 1);
 		this.criteriaForms.removeControl(key);
-		//retrigger child component
+		// retrigger child component
 		this.categoriesList = [...this.categoriesList];
 	}
 }
