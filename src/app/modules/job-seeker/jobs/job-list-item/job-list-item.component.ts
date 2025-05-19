@@ -9,6 +9,7 @@ import { take } from 'rxjs';
 import { ThemeService } from 'src/app/modules/admin/settings/theme/theme.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { JobSeekerJobsService } from '../job-seeker-jobs.service';
+import { decodeHtmlEntities } from '@shared/utilities/string';
 @Component({
 	selector: 'hyr-job-list-item',
 	templateUrl: './job-list-item.component.html',
@@ -30,6 +31,7 @@ export class JobListItemComponent implements OnInit {
 	convertedMonthlySalaryRange = '';
 	orgStructureUnitsName = '';
 	canDisplayMonthlySalaryRange = false;
+	decodedCurrencyAbbreviation = '';
 
 	constructor(
 		public translateService: TranslateService,
@@ -54,6 +56,9 @@ export class JobListItemComponent implements OnInit {
 		if (this.isOrgStructureUnitsVisible) {
 			this.orgStructureUnitsName = this.jobSeekerJobsService.getOrgStructureUnitsName({ jobPost: this.jobPost });
 		}
+		this.decodedCurrencyAbbreviation = decodeHtmlEntities({
+			str: this.jobPost?.extra_details?.salary_currency?.abbreviation,
+		});
 	}
 
 	getMonthlySalaryRange(): void {
