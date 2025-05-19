@@ -64,9 +64,12 @@
 			<span class="mr-1">{{ 'job_seeker.selected_time_slot' | translate }}:</span>
 			{{ selectedSlot }}
 		</div>
-		<div *ngIf="interview.type === 'calender' && !interview.details.response" class="fs-16">
+		<div *ngIf="interview.type === interviewTimeType.CALENDER && !interview.details.response" class="fs-16">
 			<div class="text-headings">{{ 'job_seeker.select_time_slot' | translate }}:</div>
-			<hyr-form-input *ngIf="slotsRadio" [input]="slotsRadio" [form]="slotForm"> </hyr-form-input>
+			<div *ngIf="slots.length === 1" class="pt-2">
+				{{ selectedSlot }}
+			</div>
+			<hyr-form-input *ngIf="slots.length > 1" [input]="slotsRadio" [form]="slotForm"></hyr-form-input>
 		</div>
 	</div>
 	<ng-container

@@ -230,6 +230,7 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 	}
 
 	fillInterviewData(): void {
+		const slots = this.interview.slots ?? [];
 		const interviewTimeZoneOffset = spacetime.now(this.interview.details.timezone).offset() / 60;
 		this.timeZoneOffset =
 			interviewTimeZoneOffset >= 0 ? `+${interviewTimeZoneOffset}` : `${interviewTimeZoneOffset}`;
@@ -239,22 +240,11 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 			(slot1, slot2) => new Date(slot1.time).getTime() - new Date(slot2.time).getTime(),
 		);
 		if (this.interview.type === INTERVIEW_TIME_TYPE.CALENDER) {
-			this.slotsRadio = new Radio({
-				key: 'slotsRadio',
-				value: false,
-				label: '',
-				config: {
-					vertical: true,
-					values: this.slots.map((slot: Slot) => {
-						return {
-							value: slot._id,
-							label: this.formatSlotTime(slot.time, slot.duration, this.translateTimeZone(slot.timezone)),
-						};
-					}),
-				},
-				validation: { required: true },
-			});
-			this.slotForm.addControl('slotsRadio', this.inputsGeneratorService.generateFormControl(this.slotsRadio));
+			if (slots.length === 1) {
+				this.initializeSingleSlot({ slot: slots[0] });
+			} else if (slots.length > 1) {
+				this.initializeSlotsRadio({ slots });
+			}
 			this.selectedSlot = this.formatSlotTime(
 				this.interview.details.time,
 				this.interview.details.duration,
@@ -266,6 +256,40 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 			this.extraFieldsService.parseValues(this.interview.additional_information);
 		}
 	}
+
+	initializeSingleSlot({ slot }: { slot: Slot }): void {
+		this.selectedSlot = slot._id;
+		this.slotForm.addControl(
+			'selectedSlot',
+			this.inputsGeneratorService.generateFormControl(
+				new InputBase({
+					key: 'selectedSlot',
+					value: slot._id,
+					label: '',
+					validation: { required: true },
+				}),
+			),
+		);
+	}
+
+	initializeSlotsRadio({ slots }: { slots: Slot[] }): void {
+		this.slotsRadio = new Radio({
+			key: 'slotsRadio',
+			value: false,
+			label: '',
+			config: {
+				vertical: true,
+				values: slots.map((slot: Slot) => ({
+					value: slot._id,
+					label: this.formatSlotTime(slot.time, slot.duration, this.translateTimeZone(slot.timezone)),
+				})),
+			},
+			validation: { required: true },
+		});
+
+		this.slotForm.addControl('slotsRadio', this.inputsGeneratorService.generateFormControl(this.slotsRadio));
+	}
+
 	openTimeDetailsForInterview(interview: InterviewGETModel): void {
 		const interviewDateTimePopUp = this.modalService.open(InterviewDateTimePopUpComponent);
 		interviewDateTimePopUp.componentInstance.timeSlots = interview.slots;
@@ -322,10 +346,12 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 	}
 
 	acceptInterview(): void {
-		this.slotForm.markAllAsTouched();
-		if (!this.slotForm.valid) {
-			this.interviewModalClosed.emit();
-			return;
+		if (this.interview.slots?.length > 1) {
+			this.slotForm.markAllAsTouched();
+			if (!this.slotForm.valid) {
+				this.interviewModalClosed.emit();
+				return;
+			}
 		}
 
 		this.getExtraFields(this.interview._id).subscribe((fields: DynamicInput[]) => {
@@ -345,13 +371,19 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 			modalReference.result
 				.then(formValue => {
 					formValue = this.extraFieldsService.formatPayloadToApi(formValue, fields);
-					// accept interview
+					const isCalender = this.interview.type === INTERVIEW_TIME_TYPE.CALENDER;
+					const slotsLength = this.interview.slots?.length ?? 0;
+					const slotToAccept =
+						this.interview.type === INTERVIEW_TIME_TYPE.FIXED
+							? this.interview.slots?.[0]?._id
+							: isCalender && slotsLength === 1
+							? this.slotForm.value.selectedSlot
+							: isCalender && slotsLength > 1
+							? this.slotForm.value.slotsRadio
+							: undefined;
 					this.acceptOrRejectInterview({
 						action: 'accept',
-						selectedSlot:
-							this.interview.type === INTERVIEW_TIME_TYPE.FIXED
-								? this.interview.slots[0]._id
-								: this.slotForm.value.slotsRadio,
+						selectedSlot: slotToAccept,
 						reason: '',
 						extraFieldValues: formValue,
 					});
