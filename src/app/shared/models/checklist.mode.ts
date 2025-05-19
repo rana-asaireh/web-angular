@@ -31,6 +31,7 @@ export interface ChecklistResponse {
 	_id: string;
 	hospital?: string;
 	fixed_document?: string;
+	time?: string;
 }
 
 export interface InchargeFormModel {

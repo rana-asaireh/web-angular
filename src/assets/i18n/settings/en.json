@@ -1,5 +1,6 @@
 {    "settings": {
     "help": "Help",
+    "header_banner_message" : "This is a KABi test environment site and is a pilot site that does not represent the entity",
     "hiring_program": {
         "candidate_matching_formula" : "Candidate Matching Formula",
         "sub_field":"Matching Sub Field",
@@ -659,6 +660,7 @@
         "jobApplication_skip_bulk_feedback_stage": "Job Applications - Skip Bulk Feedback Stage",
         "jobApplication_view_documents": "Job Applications - View Documents",
         "jobApplication_move_candidate_to_next_stage": "Job Applications - Move Candidate to Next Stage",
+        "jobApplication_move_shared_applicant_to_next_stage": "Shared Applicants - Move Candidate to Next Stage",
         "jobOffer_update": "Job Offer - Update",
         "jobOffer_list": "Job Offer - List",
         "jobOffer_history": "Job Offer - History",
@@ -1424,7 +1426,17 @@
         "sla_reminders": "Sla reminders",
         "inviews":"Inviews",
         "job_post_offer_emails":"Job Post Offer Emails",
-        "multi_employers_emails":"Multi Employers Emails"
+        "multi_employers_emails":"Multi Employers Emails",
+        "enable_automated_email": "Enable Automated Email",
+        "email_timing": "Email Timing",
+        "date_time": "Date Time",
+        "before": "Before",
+        "after": "After",
+        "joining_date_time": "Joining Date Time",
+        "email_trigger_based_on": "Email Trigger Based On",
+        "num_of_days": "Number of Days",
+        "num_of_hours": "Number of Hours",
+        "configure_timing_for_email": "Configure Timing for Email"
     },
     "notification_templates": {
         "notification_templates": "Notification Templates",
@@ -1849,7 +1861,8 @@
         "employee_email": "Employment Email",
         "maximum_number_of_references": "Maximum Number Of References",
          "view_calender":"View Calendar",
-         "joining_date":"Joining Date"
+         "joining_date":"Joining Date",
+         "joining_date_time":"Joining Date Time"
     },
     "dictionary": {
         "Multi employer":"Multi Employer",

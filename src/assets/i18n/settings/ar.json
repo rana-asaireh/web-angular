@@ -1,6 +1,7 @@
 {
     "settings": {
         "help": "المساعدة",
+        "header_banner_message" : "هذا موقع بيئة تجارب تابع لشركة KABi وهو موقع تجريبي لا يمثل الجهة",
         "hiring_program": {
             "candidate_matching_formula" : "صيغة مطابقة المرشح",
             "sub_field":"حقل فرعي مطابق",
@@ -689,6 +690,7 @@
             "jobApplication_skip_bulk_feedback_stage": "تخطي مرحلة التغذية الراجعة في طلب التوظيف",
             "jobApplication_view_documents": "عرض وثائق طلب التوظيف",
             "jobApplication_move_candidate_to_next_stage": "نقل المرشح إلى المرحلة التالية لطلب التوظيف",
+            "jobApplication_move_shared_applicant_to_next_stage": "سم نقل المرشح إلى المرحلة التالية لطلب التوظيف في صفحة مشاركة المتقدمين",
             "jobOffer_update": "تحديث عرض العمل",
             "jobOffer_list": "قائمة عرض العمل",
             "jobOffer_history": "سجل عرض العمل",
@@ -1427,7 +1429,17 @@
             "sla_reminders": "التنبيهات",
             "inviews": "انفيوز",
             "job_post_offer_emails": "البريد الإلكتروني لطلب الوظيفة",
-            "multi_employers_emails": "البريد الإلكتروني لمتعدد اصحاب العمل"
+            "multi_employers_emails": "البريد الإلكتروني لمتعدد اصحاب العمل",
+            "enable_automated_email": "تفعيل البريد الإلكتروني التلقائي",
+            "email_timing": "توقيت البريد الإلكتروني",
+            "date_time": "التاريخ والوقت",
+            "before": "قبل",
+            "after": "بعد",
+            "joining_date_time": "تاريخ و وقت الانضمام",
+             "email_trigger_based_on": "اختيار النقطة المرجعية",
+             "num_of_days": "عدد الأيام",
+             "num_of_hours": "عدد الساعات",
+             "configure_timing_for_email": "إعداد وقت إرسال البريد الإلكتروني"
         },
         "notification_templates": {
             "notification_templates": "قوالب الإشعارات",
@@ -1849,7 +1861,8 @@
             "employee_email": "البريد الإلكتروني المتعلق بالتوظيف",
             "maximum_number_of_references": "الحد الأقصى لعدد المراجع",
              "view_calender": "عرض التقويم",
-            "joining_date": "تاريخ الانضمام"
+            "joining_date": "تاريخ الانضمام",
+            "joining_date_time": "تاريخ و وقت الانضمام"
         },
         "dictionary": {
             "Multi employer": "أرباب العمل",

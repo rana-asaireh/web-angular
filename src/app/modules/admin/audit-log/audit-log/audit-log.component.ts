@@ -64,7 +64,8 @@ export class AuditLogComponent implements OnInit, OnDestroy {
 	auditLogSchema: FiltersSchema[] = [];
 	showPrevButton = false;
 	showNextButton = true;
-	isPageChanging = false;
+	isNextPageLoading = false;
+	isPrevPageLoading = false;
 
 	constructor(
 		private auditLogService: AuditLogService,
@@ -104,12 +105,14 @@ export class AuditLogComponent implements OnInit, OnDestroy {
 					if (!data.length) {
 						// If we have Prev_id, we went back before first page, reset ids
 						if (queryParams.prev_id) {
+							this.isPrevPageLoading = false;
 							return this.updatePaginationParams({
 								next_id: undefined,
 								prev_id: undefined,
 							});
 						} else if (queryParams.next_id) {
 							// if we have next_id we went after last page, go back to the previous id and hide next button
+							this.isNextPageLoading = false;
 							this.showNextButton = false;
 							this.location.back();
 							return;
@@ -118,11 +121,13 @@ export class AuditLogComponent implements OnInit, OnDestroy {
 
 					this.auditLogList = data;
 					this.isLoading = false;
-					this.isPageChanging = false;
+					this.isNextPageLoading = false;
+					this.isPrevPageLoading = false;
 				},
 				() => {
 					this.isLoading = false;
-					this.isPageChanging = false;
+					this.isNextPageLoading = false;
+					this.isPrevPageLoading = false;
 				},
 			);
 	}
@@ -136,6 +141,7 @@ export class AuditLogComponent implements OnInit, OnDestroy {
 	prevPage(): void {
 		this.showNextButton = true;
 		const firstDoc = this.auditLogList[0];
+		this.isPrevPageLoading = true;
 		this.updatePaginationParams({
 			prev_id: firstDoc?._id,
 			next_id: undefined,
@@ -144,6 +150,7 @@ export class AuditLogComponent implements OnInit, OnDestroy {
 
 	nextPage(): void {
 		const lastDoc = this.auditLogList[this.auditLogList?.length - 1];
+		this.isNextPageLoading = true;
 		this.updatePaginationParams({
 			next_id: lastDoc?._id,
 			prev_id: undefined,
@@ -151,7 +158,6 @@ export class AuditLogComponent implements OnInit, OnDestroy {
 	}
 
 	updatePaginationParams(params: { next_id?: string; prev_id?: string }): void {
-		this.isPageChanging = true;
 		this.router.navigate([], {
 			queryParams: params,
 			replaceUrl: false,
