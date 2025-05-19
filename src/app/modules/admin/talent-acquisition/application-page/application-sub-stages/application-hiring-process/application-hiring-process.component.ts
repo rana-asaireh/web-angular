@@ -398,42 +398,50 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 			.getInterviews({ sort: 'created_at', limit: 100 }, applicationId, '', stageId)
 			.subscribe(
 				activeInterviewResponse => {
-					const interviewsHistoryData = this.processFilterService.parseResponse({
+					const interviewsHistory = this.processFilterService.parseResponse({
 						data: activeInterviewResponse,
 						page: 1,
 					}).responseData?.docs;
 
-					if (interviewsHistoryData && interviewsHistoryData.length > 0 && interviewsHistoryData[0]?.active) {
-						this.interviewsHistory = interviewsHistoryData;
-						this.activeInterview = interviewsHistoryData[0];
-						this.canShareWithApprovers = this.validateCanShareWithApprovers();
+					if (interviewsHistory.length) {
+						this.interviewsHistory = interviewsHistory;
+						if (interviewsHistory?.[0]?.active) {
+							this.activeInterview = interviewsHistory[0];
+							this.canShareWithApprovers = this.validateCanShareWithApprovers();
+							if (
+								!this.websiteSettings.interview_evaluation_approval_enabled ||
+								!this.activeInterview?.approvers?.length
+							) {
+								this.canShareInterview = false;
+							} else {
+								this.canShareInterview = this.isAllEvaluationsFilled();
+							}
 
-						if (
-							!this.websiteSettings.interview_evaluation_approval_enabled ||
-							!this.activeInterview?.approvers?.length
-						) {
-							this.canShareInterview = false;
+							this.talentAcquisitionService.getEvaluationResults(interviewsHistory[0]._id).subscribe(
+								evalResultsData => {
+									this.evaluationResults = evalResultsData;
+									this.interviewActionFromEditMode = !this.activeInterview;
+									this.isLoadingActiveInterview = false;
+								},
+								() => {
+									this.evaluationResults = [];
+									this.interviewActionFromEditMode = !this.activeInterview;
+									this.isLoadingActiveInterview = false;
+								},
+							);
 						} else {
-							this.canShareInterview = this.isAllEvaluationsFilled();
+							this.activeInterview = undefined;
+							this.evaluationResults = [];
+							this.interviewActionFromEditMode =
+								!interviewsHistory?.length || !interviewsHistory?.[0]?.active;
+							this.isLoadingActiveInterview = false;
 						}
-						this.talentAcquisitionService.getEvaluationResults(interviewsHistoryData[0]._id).subscribe(
-							evalResultsData => {
-								this.evaluationResults = evalResultsData;
-								this.interviewActionFromEditMode = !this.activeInterview;
-								this.isLoadingActiveInterview = false;
-							},
-							() => {
-								this.evaluationResults = [];
-								this.interviewActionFromEditMode = !this.activeInterview;
-								this.isLoadingActiveInterview = false;
-							},
-						);
 					} else {
-						this.interviewsHistory = interviewsHistoryData || [];
+						this.interviewsHistory = [];
 						this.activeInterview = undefined;
 						this.evaluationResults = [];
 						this.interviewActionFromEditMode =
-							!interviewsHistoryData?.length || !interviewsHistoryData?.[0]?.active;
+							!interviewsHistory?.length || !interviewsHistory?.[0]?.active;
 						this.isLoadingActiveInterview = false;
 					}
 				},
