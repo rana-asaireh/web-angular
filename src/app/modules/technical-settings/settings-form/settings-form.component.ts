@@ -2782,11 +2782,14 @@ export class SettingsFormComponent implements OnInit {
 			) as any;
 		}
 		if (default_currency_obj?._id) {
-			this.ensureOptionExists({
-				input: this.defaultCurrency,
-				key: default_currency_obj._id,
-				value: default_currency_obj.name,
-			});
+			this.defaultCurrency = this.setupCurrentOption(
+				{
+					id: -1,
+					key: default_currency_obj._id,
+					value: default_currency_obj.name,
+				},
+				this.defaultCurrency,
+			) as Dropdown<string>;
 		}
 
 		if (job_post_country_of_residence) {
@@ -2995,22 +2998,5 @@ export class SettingsFormComponent implements OnInit {
 
 	loadJobTypes({ type, term }: { type: string; term?: string }): Observable<List> {
 		return this.listService.getList(apiPaths.admin.dropdownValues.jobTypes, { name: term }, type);
-	}
-
-	ensureOptionExists({ input, key, value }: { input: Dropdown; key: string; value: string }): void {
-		if (!input.options) {
-			input.options = [];
-		}
-
-		const optionExists = input.options.some(option => option.key === key);
-
-		if (!optionExists) {
-			const newOption = {
-				id: -1,
-				key,
-				value,
-			};
-			input.options.unshift(newOption);
-		}
 	}
 }
