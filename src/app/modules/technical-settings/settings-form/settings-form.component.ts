@@ -2746,8 +2746,12 @@ export class SettingsFormComponent implements OnInit {
 			job_post_sector,
 			job_post_job_type,
 		} = websiteSettings.default_values || {};
-		const { session_excluded_users, password_life_time_excluded_users, phone_default_country } =
-			websiteSettings || {};
+		const {
+			session_excluded_users,
+			password_life_time_excluded_users,
+			phone_default_country,
+			default_currency_obj,
+		} = websiteSettings || {};
 		if (session_excluded_users) {
 			session_excluded_users.map(user => {
 				this.sessionsLimitationExceptedUsers = this.setupCurrentOption(
@@ -2792,6 +2796,17 @@ export class SettingsFormComponent implements OnInit {
 				this.phoneDefaultCountry,
 			) as any;
 		}
+		if (default_currency_obj?._id) {
+			this.defaultCurrency = this.setupCurrentOption(
+				{
+					id: -1,
+					key: default_currency_obj._id,
+					value: default_currency_obj.name,
+				},
+				this.defaultCurrency,
+			) as Dropdown<string>;
+		}
+
 		if (job_post_country_of_residence) {
 			this.jobPostCountryOfResidence = this.setupCurrentOption(
 				{
