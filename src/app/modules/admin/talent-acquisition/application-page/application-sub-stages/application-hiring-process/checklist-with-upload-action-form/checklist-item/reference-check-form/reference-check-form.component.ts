@@ -96,6 +96,7 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 
 	editReferrers({ answer }: { answer?: string[] }): void {
 		this.completedForms = [];
+		const isChecklistRejected = this.lastAction?.response?.status === CHECKLIST_STATUS_CODE.REJECTED;
 		this.referrerFormArray.controls.forEach((control, index) => {
 			const referenceCheckFormData = answer?.[index]?.split(',') || [];
 			if (referenceCheckFormData?.length === 3 || referenceCheckFormData?.[3] === 'submitted') {
@@ -106,8 +107,14 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 			control.patchValue({
 				[this.referrerName.key]: referenceCheckFormData[0] || '',
 				[this.referrerEmail.key]: referenceCheckFormData[1] || '',
-				...(this.lastAction && { [this.referrerFeedback.key]: referenceCheckFormData[2] || '' }),
+				...(this.lastAction && {
+					[this.referrerFeedback.key]: isChecklistRejected ? '' : referenceCheckFormData[2] || '',
+				}),
 			});
+			isChecklistRejected
+				? control.removeValidators(Validators.required)
+				: control.addValidators(Validators.required);
+			control.updateValueAndValidity();
 		});
 	}
 
@@ -123,7 +130,12 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 		const formToAdd = this.fb.group({
 			[this.referrerName.key]: [referrerNameValue ?? '', Validators.required],
 			[this.referrerEmail.key]: [referrerEmailValue ?? '', [Validators.required, Validators.email]],
-			...(this.lastAction && { [this.referrerFeedback.key]: [referrerFeedbackValue ?? '', Validators.required] }),
+			...(this.lastAction && {
+				[this.referrerFeedback.key]: [
+					referrerFeedbackValue ?? '',
+					this.lastAction.response?.status !== CHECKLIST_STATUS_CODE.REJECTED ? Validators.required : '',
+				],
+			}),
 		});
 		this.referrerFormArray.push(formToAdd);
 	}
