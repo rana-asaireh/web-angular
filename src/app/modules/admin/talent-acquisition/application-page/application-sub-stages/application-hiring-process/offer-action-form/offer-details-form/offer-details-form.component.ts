@@ -20,7 +20,7 @@ import { ThemeService } from '../../../../../../settings/theme/theme.service';
 import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
-import { replaceAllTemplateVariablesOccurrences } from '@shared/utilities/string';
+import { decodeHtmlEntities, replaceAllTemplateVariablesOccurrences } from '@shared/utilities/string';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Unit } from '@shared/models/org-structure';
@@ -195,7 +195,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	currentRoutingDoc?: RoutingDoc;
 	websiteSettings!: WebsiteSettings;
 	tableStyle =
-		'<style>.main-table{font-size:9px; width:100%; border-collapse: collapse; direction : ltr;} .main-table strong{width: 100%} .main-table .cke_show_borders table.cke_show_border > tbody > tr > td{border: 1px solid #DCDBD4;} .main-table th, .main-table td{text-align: center;padding: 0 5px;} .main-table .ltr {text-align: left} .main-table .rtl {text-align: right;font-family: "Loew Next Arabic";} .main-table .arabic-words {text-align: right;font-family: "Loew Next Arabic";} .main-table .english-words {text-align: left} .main-table .ltr * {text-align: left} .main-table .rtl * {text-align: right; font-family: "Loew Next Arabic";} .main-table .arabic-words * {text-align: left} .main-table .english-words * {text-align: right; font-family: "Loew Next Arabic";} .main-table .text-align-center{text-align : center; } .main-table .direction-rtl{direction : rtl; } </style>';
+		'<style> @font-face { font-family: "Saudi-Riyal"; src: url("/assets/fonts/saudi-riyal/Saudi_Riyal.ttf"); } .main-table{font-size:9px; width:100%; border-collapse: collapse; direction : ltr;} .main-table strong{width: 100%} .main-table .cke_show_borders table.cke_show_border > tbody > tr > td{border: 1px solid #DCDBD4;} .main-table th, .main-table td{text-align: center;padding: 0 5px;} .main-table .ltr {text-align: left} .main-table .rtl {text-align: right;font-family: "Loew Next Arabic";} .main-table .arabic-words {text-align: right;font-family: "Loew Next Arabic";} .main-table .english-words {text-align: left} .main-table .ltr * {text-align: left} .main-table .rtl * {text-align: right; font-family: "Loew Next Arabic";} .main-table .arabic-words * {text-align: left} .main-table .english-words * {text-align: right; font-family: "Loew Next Arabic";} .main-table .text-align-center{text-align : center; } .main-table .direction-rtl{direction : rtl; } *{ font-family: inherit,"Saudi-Riyal"} </style>';
 	cellBorder = 'style="border: 1px solid #DCDBD4;"';
 	generatedCurrency?: string;
 	generatedCurrencyInWords?: Translation;
@@ -260,14 +260,18 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 					change: () => {
 						this.formGroup.controls?.[JOB_CURRENCY.JOB_SEEKER_CURRENCY]?.patchValue(false);
 					},
-					convertedCurrency: this.application?.job_post?.extra_details?.salary_currency?.abbreviation,
+					convertedCurrency: decodeHtmlEntities({
+						str: this.application?.job_post?.extra_details?.salary_currency?.abbreviation ?? '',
+					}),
 					convertedCurrencyInWords: this.application?.job_post?.extra_details?.salary_currency?.translations,
 				},
 				[JOB_CURRENCY.JOB_SEEKER_CURRENCY]: {
 					change: () => {
 						this.formGroup?.controls?.[JOB_CURRENCY.JOB_POST_CURRENCY]?.patchValue(false);
 					},
-					convertedCurrency: this.application?.jobseeker?.preferred_currency?.abbreviation,
+					convertedCurrency: decodeHtmlEntities({
+						str: this.application?.jobseeker?.preferred_currency?.abbreviation ?? '',
+					}),
 					convertedCurrencyInWords: this.application?.jobseeker?.preferred_currency?.translations,
 				},
 			};
@@ -885,34 +889,43 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		let fixedValue: number | string = parseFloat(String(value)).toFixed(this.numberOfDecimalDigits);
 
 		if (!isNumberToWords) {
-			if (defaultCurrency) {
-				if (language === LANGUAGE.AR) {
-					return fixedValue + ' ' + this.defaultCurrency?.translations?.AR?.name;
-				}
-				return fixedValue + ' ' + this.defaultCurrency?.abbreviation;
-			}
 			if (language === LANGUAGE.AR) {
-				return fixedValue + ' ' + this.generatedCurrencyInWords?.AR?.name;
+				const currencyName = defaultCurrency
+					? this.defaultCurrency?.translations?.AR?.name
+					: this.generatedCurrencyInWords?.AR?.name;
+				return `${currencyName} ${fixedValue}`;
 			}
-			return fixedValue + ' ' + this.generatedCurrency;
+
+			const currencySource = defaultCurrency
+				? this.defaultCurrency?.abbreviation ?? ''
+				: this.generatedCurrency ?? '';
+
+			const shouldDecode = currencySource.includes('&#x') || currencySource.includes('&');
+			const decodedCurrency = shouldDecode ? decodeHtmlEntities({ str: currencySource }) : currencySource;
+			const isSar = /^[\uE000-\uF8FF]$/.test(decodedCurrency);
+
+			const currencyLabel = isSar
+				? `<span style="font-family: 'Saudi-Riyal'">${decodedCurrency}</span>`
+				: decodedCurrency;
+
+			return `${currencyLabel} ${fixedValue}`;
+		}
+		//  converted fixedValue to number using + , because we need the decimal value
+		fixedValue = +fixedValue;
+		if (language === LANGUAGE.EN) {
+			return (
+				convertNumberToWords(fixedValue, NUMBER_TO_WORD_LOCALE_CODE.EN) +
+				' ' +
+				this.generatedCurrencyInWords?.EN?.name +
+				this.translateService.instant('settings.offer_settings.only_en')
+			);
 		} else {
-			//  converted fixedValue to number using + , because we need the decimal value
-			fixedValue = +fixedValue;
-			if (language === LANGUAGE.EN) {
-				return (
-					convertNumberToWords(fixedValue, NUMBER_TO_WORD_LOCALE_CODE.EN) +
-					' ' +
-					this.generatedCurrencyInWords?.EN?.name +
-					this.translateService.instant('settings.offer_settings.only_en')
-				);
-			} else {
-				return (
-					convertNumberToWords(fixedValue, NUMBER_TO_WORD_LOCALE_CODE.AR) +
-					' ' +
-					this.generatedCurrencyInWords?.AR?.name +
-					this.translateService.instant('settings.offer_settings.only_ar')
-				);
-			}
+			return (
+				convertNumberToWords(fixedValue, NUMBER_TO_WORD_LOCALE_CODE.AR) +
+				' ' +
+				this.generatedCurrencyInWords?.AR?.name +
+				this.translateService.instant('settings.offer_settings.only_ar')
+			);
 		}
 	}
 
