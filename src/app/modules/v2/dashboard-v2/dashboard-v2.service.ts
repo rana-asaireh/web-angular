@@ -235,6 +235,8 @@ export class DashboardV2Service {
 						  ' - ' +
 						  data._source.extra_details?.expected_monthly_salary_to
 						: '',
+				test1: 'Test 1 Value',
+				test2: 'Test 2 Value',
 				job_details: {
 					isButton: true,
 					icon: 'ri-eye-fill',
@@ -290,6 +292,14 @@ export class DashboardV2Service {
 			{
 				header: 'dashboard.salary_range',
 				key: 'salary_range',
+			},
+			{
+				header: 'dashboard.job_creation_date',
+				key: 'test1',
+			},
+			{
+				header: 'dashboard.job_expiration_date',
+				key: 'test2',
 			},
 			{
 				header: 'dashboard.job_details',
