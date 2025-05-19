@@ -408,14 +408,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 						if (interviewsHistory?.[0]?.active) {
 							this.activeInterview = interviewsHistory[0];
 							this.canShareWithApprovers = this.validateCanShareWithApprovers();
-							if (
-								!this.websiteSettings.interview_evaluation_approval_enabled ||
-								!this.activeInterview?.approvers?.length
-							) {
-								this.canShareInterview = false;
-							} else {
-								this.canShareInterview = this.isAllEvaluationsFilled();
-							}
+							this.canShareInterview = this.checkCanShareInterview();
 
 							this.talentAcquisitionService.getEvaluationResults(interviewsHistory[0]._id).subscribe(
 								evalResultsData => {
@@ -454,7 +447,13 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 				},
 			);
 	}
-
+	checkCanShareInterview(): boolean {
+		if (!this.websiteSettings.interview_evaluation_approval_enabled || !this.activeInterview?.approvers?.length) {
+			return false;
+		} else {
+			return this.isAllEvaluationsFilled();
+		}
+	}
 	loadInterviewExtraFields(): void {
 		this.extraFieldsService.getInputs(EXTRA_FIELD_GROUP.INTERVIEW_FORM).subscribe(extraFields => {
 			this.interviewAdditionalInputs = extraFields;
