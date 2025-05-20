@@ -1464,6 +1464,7 @@
         "submit": "Submit"
     },
     "stages_builder": {
+        "add_e_signature": "Add E-Signature",
             "multi_levels_incharge" :"Multi Levels In Charge",
             "static_incharge" :"Static In Charge",
             "number_of_incharge" :"Number of In charge",
@@ -1639,9 +1640,10 @@
          "field": "Field",
          "criteria_name": "Criteria Name",
          "weighted_form_submitted_successfully": "Weighted form submitted successfully",
-         "request_on_demand": "Request on Demand",
-         "auto_calculated": "Auto Calculated",
-         "configuration": "Configuration",
+        "request_on_demand": "Request on Demand",
+        "add_e_signature": "Add E-Signature",
+        "auto_calculated": "Auto Calculated",
+        "configuration": "Configuration",
          "editable": "Editable",
          "references_will_be_included_automatically": "References will be included automatically",
          "selecting_joining_date":"Selecting A Joining Date",

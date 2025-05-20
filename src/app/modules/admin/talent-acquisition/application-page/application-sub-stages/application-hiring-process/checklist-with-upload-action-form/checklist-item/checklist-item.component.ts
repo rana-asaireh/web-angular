@@ -58,6 +58,8 @@ import { ApplicationDetailService } from '@modules/admin/talent-acquisition/appl
 import { JoiningDateFieldService } from '@shared/services/joining-date-field.service';
 import { ProfileSchemaService } from '@modules/v2/profile-v2/schemas/profile-schema.service';
 import { generateDateObject } from '@shared/utilities/dates';
+import { SignatureModalComponent } from '@shared/components/signature-modal/signature-modal.component';
+import { SignatureData } from '@shared/models/dynamic-document.model';
 
 @Component({
 	selector: 'hyr-checklist-item',
@@ -1208,10 +1210,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	}
 
 	openDynamicDocumentModal(): void {
-		const modal = this.modalService.open(DynamicDocumentModalComponent, {
-			size: 'xl',
-			centered: true,
-		});
+		const modal = this.modalService.open(DynamicDocumentModalComponent);
 		modal.componentInstance.readOnly = !this.isEnabledChecklistItem();
 		modal.componentInstance.application = this.application;
 		modal.componentInstance.checkListItem = this.item;
@@ -1222,13 +1221,22 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				(result: { answer: any; document_content?: string }) => {
 					if (this.item.input_definition) {
 						this.item.input_definition.answer = result.answer;
-						this.saveItem({
-							document_content: result.document_content,
-						});
-						// check if submit pdf is clicked
-						if (result.document_content) {
-							this.documentUpdated.emit({ count: 1, type: 'updateCounter' });
-						}
+						const signatureModal = this.modalService.open(SignatureModalComponent);
+						signatureModal.componentInstance.modalSchema = {
+							title: this.translateService.instant('TEST'),
+						};
+						signatureModal.result.then(
+							(signatureData: SignatureData) => {
+								this.saveItem({
+									document_content: result.document_content,
+									...signatureData,
+								});
+								if (result.document_content) {
+									this.documentUpdated.emit({ count: 1, type: 'updateCounter' });
+								}
+							},
+							() => {},
+						);
 					}
 				},
 				() => {},

@@ -1467,6 +1467,7 @@
             "submit": "عرض"
         },
         "stages_builder": {
+            "add_e_signature": "إضافة التوقيع الإلكتروني",
             "labels_must_be_unique" : "يجب أن تكون التسميات غير مكررة",
             "weighted_form_warning_message" : "أعلى وزن داخل الإعدادات يتجاوز الحد الأعلى للوزن.",
             "notify_hiring_managers_hint": "قم بإشعار (مدير التوظيف ،مسؤول التوظيف، اخصائي التهيئة) عبر البريد الإلكتروني عند رفض المرشح.",
@@ -1640,6 +1641,7 @@
             "criteria_name": "المعيار",
             "weighted_form_submitted_successfully": "تم ارسال النموذج المعتمد على الأوزان بنجاح",
             "request_on_demand": "طلب عند الحاجة",
+            "add_e_signature": "إضافة التوقيع الإلكتروني",
             "auto_calculated": "حساب المعيار تلقائيا",
             "configuration": "إعدادات حساب المعيار",
             "editable": "قابل للتعديل",
