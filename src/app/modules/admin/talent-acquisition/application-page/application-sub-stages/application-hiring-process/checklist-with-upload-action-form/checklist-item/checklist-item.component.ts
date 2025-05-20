@@ -1209,8 +1209,33 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			.finally();
 	}
 
+	private isSignatureRequiredForDocument(): boolean {
+		const inchargeLevels = this.itemValue?.checklist?.incharge_levels;
+		return !!(
+			inchargeLevels &&
+			inchargeLevels.length > 0 &&
+			inchargeLevels[inchargeLevels.length - 1].status === 'PENDING'
+		);
+	}
+
+	private openSignatureModal({ documentContent }: { documentContent: string }): void {
+		const signatureModal = this.modalService.open(SignatureModalComponent);
+		signatureModal.componentInstance.modalSchema = {
+			title: this.translateService.instant('settings.stages_builder.add_e_signature'),
+		};
+		signatureModal.result.then((signatureData: SignatureData) => {
+			this.saveItem({
+				document_content: documentContent,
+				...signatureData,
+			});
+			if (documentContent) {
+				this.documentUpdated.emit({ count: 1, type: 'updateCounter' });
+			}
+		});
+	}
+
 	openDynamicDocumentModal(): void {
-		const modal = this.modalService.open(DynamicDocumentModalComponent);
+		const modal = this.modalService.open(DynamicDocumentModalComponent, { size: 'xl' });
 		modal.componentInstance.readOnly = !this.isEnabledChecklistItem();
 		modal.componentInstance.application = this.application;
 		modal.componentInstance.checkListItem = this.item;
@@ -1220,23 +1245,18 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			.then(
 				(result: { answer: any; document_content?: string }) => {
 					if (this.item.input_definition) {
-						this.item.input_definition.answer = result.answer;
-						const signatureModal = this.modalService.open(SignatureModalComponent);
-						signatureModal.componentInstance.modalSchema = {
-							title: this.translateService.instant('TEST'),
-						};
-						signatureModal.result.then(
-							(signatureData: SignatureData) => {
-								this.saveItem({
-									document_content: result.document_content,
-									...signatureData,
-								});
-								if (result.document_content) {
-									this.documentUpdated.emit({ count: 1, type: 'updateCounter' });
-								}
-							},
-							() => {},
-						);
+						const { answer, document_content } = result;
+						this.item.input_definition.answer = answer;
+						if (this.isSignatureRequiredForDocument()) {
+							this.openSignatureModal({ documentContent: document_content || '' });
+						} else {
+							this.saveItem({
+								document_content,
+							});
+							if (document_content) {
+								this.documentUpdated.emit({ count: 1, type: 'updateCounter' });
+							}
+						}
 					}
 				},
 				() => {},
