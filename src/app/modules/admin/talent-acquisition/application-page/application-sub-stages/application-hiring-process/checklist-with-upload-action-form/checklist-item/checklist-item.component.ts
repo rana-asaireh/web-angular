@@ -47,7 +47,12 @@ import {
 	REFERENCE_CHECK,
 	VISA_MANAGEMENT,
 } from '@shared/constants/inputs';
-import { CHECKLIST_STATUS, CHECKLIST_STATUS_CODE, STAGE_ACTIONS } from '@shared/constants/stages';
+import {
+	CHECKLIST_INCHARGE_STATUS,
+	CHECKLIST_STATUS,
+	CHECKLIST_STATUS_CODE,
+	STAGE_ACTIONS,
+} from '@shared/constants/stages';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { ChecklistItemApproversModalComponent } from './checklist-item-approvers-modal/checklist-item-approvers-modal.component';
 import { APPROVAL_STATUS, DEFAULT_DATE_TIME_FORMAT } from '@shared/constants/general';
@@ -1209,12 +1214,24 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			.finally();
 	}
 
-	private isSignatureRequiredForDocument(): boolean {
+	private showSignatureModal(): boolean {
 		const inchargeLevels = this.itemValue?.checklist?.incharge_levels;
-		return !!(
-			inchargeLevels &&
-			inchargeLevels.length > 0 &&
-			inchargeLevels[inchargeLevels.length - 1].status === 'PENDING'
+		const lastIncharge = inchargeLevels?.[inchargeLevels.length - 1];
+		const roles = this.currentUserService.getUserRoles();
+
+		if (!this.item.input_definition?.add_signature) {
+			return false;
+		}
+		if (this.isCandidate) {
+			roles.push('candidate');
+		}
+		return (
+			!!lastIncharge &&
+			lastIncharge.status === CHECKLIST_INCHARGE_STATUS.PENDING &&
+			(lastIncharge.incharge?.some((inchargeItem: string) =>
+				roles.some((role: string) => role.toLowerCase() === inchargeItem.toLowerCase()),
+			) ||
+				this.isSuperAdmin)
 		);
 	}
 
@@ -1235,6 +1252,8 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	}
 
 	openDynamicDocumentModal(): void {
+		const roles = this.currentUserService.getUserRoles();
+		console.log('ROLES', roles);
 		const modal = this.modalService.open(DynamicDocumentModalComponent, { size: 'xl' });
 		modal.componentInstance.readOnly = !this.isEnabledChecklistItem();
 		modal.componentInstance.application = this.application;
@@ -1247,7 +1266,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 					if (this.item.input_definition) {
 						const { answer, document_content } = result;
 						this.item.input_definition.answer = answer;
-						if (this.isSignatureRequiredForDocument()) {
+						if (this.showSignatureModal()) {
 							this.openSignatureModal({ documentContent: document_content || '' });
 						} else {
 							this.saveItem({
