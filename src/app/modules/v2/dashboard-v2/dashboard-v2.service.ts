@@ -235,8 +235,10 @@ export class DashboardV2Service {
 						  ' - ' +
 						  data._source.extra_details?.expected_monthly_salary_to
 						: '',
-				test1: 'Test 1 Value',
-				test2: 'Test 2 Value',
+				creation_date: this.localizedDatePipe.transform(data._source.created_at, DEFAULT_DATE_FORMAT) ?? '',
+				expiration_date:
+					this.localizedDatePipe.transform(data._source.extra_details?.expiry_date, DEFAULT_DATE_FORMAT) ??
+					'',
 				job_details: {
 					isButton: true,
 					icon: 'ri-eye-fill',
@@ -295,11 +297,11 @@ export class DashboardV2Service {
 			},
 			{
 				header: 'dashboard.job_creation_date',
-				key: 'test1',
+				key: 'creation_date',
 			},
 			{
 				header: 'dashboard.job_expiration_date',
-				key: 'test2',
+				key: 'expiration_date',
 			},
 			{
 				header: 'dashboard.job_details',
