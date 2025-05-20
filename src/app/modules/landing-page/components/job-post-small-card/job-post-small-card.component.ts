@@ -44,7 +44,6 @@ export class JobPostSmallCardComponent implements OnInit {
 		this.showViewAllJobsButton = this.showViewAllJobsButton === 'true';
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.isCurrentUserLoggedIn = this.currentUserService.isCurrentUserLoggedIn();
-		// this.getLogo(); // Call getLogo - Note: This component iterates over jobPosts, so logo should be handled per jobPost in the HTML or a child component. Let's handle it in HTML for now, similar to job-list-item.
 	}
 
 	getJobsList(limit: string): any {
