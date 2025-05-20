@@ -1252,8 +1252,6 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	}
 
 	openDynamicDocumentModal(): void {
-		const roles = this.currentUserService.getUserRoles();
-		console.log('ROLES', roles);
 		const modal = this.modalService.open(DynamicDocumentModalComponent, { size: 'xl' });
 		modal.componentInstance.readOnly = !this.isEnabledChecklistItem();
 		modal.componentInstance.application = this.application;
