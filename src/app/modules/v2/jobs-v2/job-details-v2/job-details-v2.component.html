@@ -12,11 +12,13 @@
 						class="p-2 rounded border d-flex justify-content-center align-items-center logo-container"
 						*ngIf="!isMultiEmployer"
 					>
-						<hyr-logo
-							[logoUrl]="jobDetails?.basic_details?.org_structure?.logo?.translations?.[currentUserLanguage] ||jobDetails?.basic_details?.org_structure?.logo?.logo"
-							[loadDefaultLogo]="true"
-							[clickable]="false"
-						></hyr-logo>
+						<div *ngIf="jobDetails?.basic_details?.org_structure?.logo" class="logo-wrapper">
+							<img
+								class="logo-img"
+								[src]="jobDetails?.basic_details?.org_structure?.logo?.translations?.[currentUserLanguage] || jobDetails?.basic_details?.org_structure?.logo?.logo"
+								[alt]="'others.logo' | translate"
+							/>
+						</div>
 					</div>
 					<div class="mt-2">
 						<hyr-job-post-number
