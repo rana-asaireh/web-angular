@@ -25,8 +25,8 @@
 				*ngIf="!isFlatCard"
 			>
 				<hyr-logo
-					[logoUrl]="jobPost?.basic_details?.org_structure?.logo?.translations?.[currentUserLanguage] ||jobPost?.basic_details?.org_structure?.logo?.logo"
 					[clickable]="false"
+					[logoUrl]="jobPost?.basic_details?.org_structure?.logo?.translations?.[currentUserLanguage] ||jobPost?.basic_details?.org_structure?.logo?.logo"
 				></hyr-logo>
 			</div>
 			<div class="line m-3" *ngIf="isFlatCard"></div>
