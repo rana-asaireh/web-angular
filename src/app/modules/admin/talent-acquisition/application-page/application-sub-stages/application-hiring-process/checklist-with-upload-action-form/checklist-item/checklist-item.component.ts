@@ -1253,6 +1253,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 
 		if (img) {
 			img.setAttribute('src', signatureSrc);
+			img.removeAttribute('style');
 			return doc.documentElement.innerHTML;
 		}
 		return documentContent;
