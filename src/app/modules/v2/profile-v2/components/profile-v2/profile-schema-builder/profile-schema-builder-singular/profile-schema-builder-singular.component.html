@@ -13,17 +13,6 @@
 						| translate
 				}}
 			</h5>
-			<hyr-button
-				*ngIf="
-					canEdit &&
-					((schema.editModalButtonType === 'perCard' && !isComposite) ||
-						(isComposite && compositeIndex === 0))
-				"
-				class="mb-2"
-				icon="ri-pencil-fill"
-				type="btn-outline-dark"
-				(clicked)="openModalClicked()"
-			></hyr-button>
 		</div>
 		<p class="text-color" *ngIf="field.type === INPUT_BUILDER_TYPES?.DATE">
 			<ng-container
@@ -101,7 +90,7 @@
 	<span *ngIf="!(fieldValue === '-' && schema.fullWidth) && !checkIfVideo(fieldValue)">
 		<span
 			[innerHTML]="
-				((schema?.section === 'custom_fields' &&
+				((schema?.section === CUSTOM_FIELDS &&
 					field?.config?.translationsPrefix &&
 					field.type === INPUT_BUILDER_TYPES?.DROPDOWN_LIST) ||
 				((field.type === INPUT_BUILDER_TYPES?.MULTIPLE_CHOICES ||
