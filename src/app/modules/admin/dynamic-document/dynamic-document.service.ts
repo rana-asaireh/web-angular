@@ -95,6 +95,15 @@ export class DynamicDocumentService {
 		return this.http.get(apiPaths.admin.dynamicDocuments.getVariables) as Observable<DynamicDocumentVariable[]>;
 	}
 
+	getSignature({ inputAnswer }: { inputAnswer: DynamicDocumentInputAnswer[] }): string {
+		const { pad_signature, signature_image } = inputAnswer?.[0] || {};
+
+		const signatureSrc =
+			pad_signature || (signature_image ? apiPaths.files.getFile.replace('{file_key}', signature_image) : '');
+
+		return signatureSrc ? `<img src="${signatureSrc}" alt="Signature"/>` : '';
+	}
+
 	prepareDynamicDocumentContent(
 		id: string,
 		application: Applicant,
@@ -314,6 +323,10 @@ export class DynamicDocumentService {
 							{
 								name: '${Saudi_ID}',
 								value: saudiId || additionalDetails?.[0]?.national_id_or_passport_text_input || '',
+							},
+							{
+								name: '${last_incharge_e_signature}',
+								value: this.getSignature({ inputAnswer: currentAnswer }),
 							},
 						];
 

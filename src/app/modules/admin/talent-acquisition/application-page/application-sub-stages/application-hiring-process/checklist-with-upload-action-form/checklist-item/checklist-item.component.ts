@@ -1219,22 +1219,24 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	}
 
 	private showSignatureModal(): boolean {
-		const inchargeLevels = this.itemValue?.checklist?.incharge_levels;
+		const inchargeLevels = this.item?.incharge_levels;
 		const lastIncharge = inchargeLevels?.[inchargeLevels.length - 1];
 		const lastInchargeStatus = lastIncharge?.status;
 		const roles = this.mapUserTypeToIncharge();
 		const { PENDING, COMPLETED } = CHECKLIST_INCHARGE_STATUS;
-
 		if (!this.item.input_definition?.add_signature) {
 			return false;
 		}
+
+		const isUserInCharge =
+			lastIncharge.incharge?.some((inchargeItem: string) =>
+				roles.some((role: string) => role.toLowerCase() === inchargeItem.toLowerCase()),
+			) || this.isSuperAdmin;
+
 		return (
 			!!lastIncharge &&
-			(lastInchargeStatus === PENDING || lastInchargeStatus === COMPLETED) &&
-			(lastIncharge.incharge?.some((inchargeItem: string) =>
-				roles.some((role: string) => role.toLowerCase() === inchargeItem.toLowerCase()),
-			) ||
-				this.isSuperAdmin)
+			((inchargeLevels.length === 1 && isUserInCharge) ||
+				((lastInchargeStatus === PENDING || lastInchargeStatus === COMPLETED) && isUserInCharge))
 		);
 	}
 
@@ -1243,17 +1245,19 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		signatureModal.componentInstance.modalSchema = {
 			title: this.translateService.instant('settings.stages_builder.add_e_signature'),
 		};
-		signatureModal.result.then((signatureData: SignatureData) => {
-			this.saveItem(
-				{
-					document_content: documentContent,
-				},
-				signatureData,
-			);
-			if (documentContent) {
-				this.documentUpdated.emit({ count: 1, type: 'updateCounter' });
-			}
-		});
+		signatureModal.result
+			.then((signatureData: SignatureData) => {
+				this.saveItem(
+					{
+						document_content: documentContent,
+					},
+					signatureData,
+				);
+				if (documentContent) {
+					this.documentUpdated.emit({ count: 1, type: 'updateCounter' });
+				}
+			})
+			.catch(() => {});
 	}
 
 	openDynamicDocumentModal(): void {
@@ -1269,7 +1273,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 					if (this.item.input_definition) {
 						const { answer, document_content } = result;
 						this.item.input_definition.answer = answer;
-						if (this.showSignatureModal()) {
+						if (document_content && this.showSignatureModal()) {
 							this.openSignatureModal({ documentContent: document_content || '' });
 						} else {
 							this.saveItem({
