@@ -90,6 +90,7 @@
 				<div
 					class="d-flex flex-wrap gap-1 ml-sm-auto"
 					*ngIf="
+						interviewStage?.interview &&
 						!interviewStage?.interview?.details?.response &&
 						interviewStage?.interview?.status !== RESCHEDULE_INTERVIEW_STATUS.CANCELLED
 					"
