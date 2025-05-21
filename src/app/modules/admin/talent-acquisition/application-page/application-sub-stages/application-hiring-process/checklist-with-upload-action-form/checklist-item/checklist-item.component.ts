@@ -1131,7 +1131,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			...(this.item.input_definition && {
 				input_definition: {
 					...this.item.input_definition,
-					answer: { ...answer },
+					answer,
 				},
 			}),
 			...extraPayload,
@@ -1247,7 +1247,6 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			this.saveItem(
 				{
 					document_content: documentContent,
-					...signatureData,
 				},
 				signatureData,
 			);
