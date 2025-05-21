@@ -16,7 +16,7 @@
 							<div class="logo-wrapper">
 								<img
 									class="logo-img"
-									[src]="jobDetails?.basic_details?.org_structure?.logo?.translations?.[currentUserLanguage] || jobDetails?.basic_details?.org_structure?.logo?.logo"
+									[src]="jobDetails?.basic_details?.org_structure?.logo?.logo || jobDetails?.basic_details?.org_structure?.logo?.translations?.[currentUserLanguage]"
 									[alt]="'others.logo' | translate"
 								/>
 							</div>
