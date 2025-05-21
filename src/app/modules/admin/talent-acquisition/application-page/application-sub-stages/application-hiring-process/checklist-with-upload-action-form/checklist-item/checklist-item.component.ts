@@ -1115,7 +1115,11 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		return formattedResponse;
 	}
 
-	saveItem(extraPayload: any = {}): void {
+	saveItem(extraPayload: any = {}, signatureDetails?: SignatureData): void {
+		const answer = this.getInputDefinitionAnswers();
+		if (signatureDetails) {
+			answer[0] = { ...answer[0], ...signatureDetails };
+		}
 		this.isLoading = true;
 		const additionalData = this.prepareAdditionalData();
 		const updateChecklistItemPayload = {
@@ -1127,7 +1131,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			...(this.item.input_definition && {
 				input_definition: {
 					...this.item.input_definition,
-					answer: this.getInputDefinitionAnswers(),
+					answer: { ...answer },
 				},
 			}),
 			...extraPayload,
@@ -1240,10 +1244,13 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			title: this.translateService.instant('settings.stages_builder.add_e_signature'),
 		};
 		signatureModal.result.then((signatureData: SignatureData) => {
-			this.saveItem({
-				document_content: documentContent,
-				...signatureData,
-			});
+			this.saveItem(
+				{
+					document_content: documentContent,
+					...signatureData,
+				},
+				signatureData,
+			);
 			if (documentContent) {
 				this.documentUpdated.emit({ count: 1, type: 'updateCounter' });
 			}
