@@ -1,5 +1,4 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { SafeUrl } from '@angular/platform-browser';
 import { TranslateService } from '@ngx-translate/core';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -22,8 +21,6 @@ export class JobListItemComponent implements OnInit {
 	canSeeStartDate = false;
 	isStartDateBiggerThanTodayDate = true;
 	currentUserLanguage = '';
-	logo: SafeUrl | undefined = undefined;
-	logoError = false;
 	monthlySalaryRange = '';
 	convertedMonthlySalaryRange = '';
 	orgStructureUnitsName = '';
