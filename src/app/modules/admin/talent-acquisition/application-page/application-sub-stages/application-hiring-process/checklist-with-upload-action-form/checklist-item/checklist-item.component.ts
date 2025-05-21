@@ -1240,6 +1240,24 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		);
 	}
 
+	private replaceSignatureImageSrc({
+		documentContent,
+		signatureSrc,
+	}: {
+		documentContent: string;
+		signatureSrc: string;
+	}): string {
+		const parser = new DOMParser();
+		const doc = parser.parseFromString(documentContent, 'text/html');
+		const img = doc.querySelector('img[alt="Signature"]');
+
+		if (img) {
+			img.setAttribute('src', signatureSrc);
+			return doc.documentElement.innerHTML;
+		}
+		return documentContent;
+	}
+
 	private openSignatureModal({ documentContent }: { documentContent: string }): void {
 		const signatureModal = this.modalService.open(SignatureModalComponent);
 		signatureModal.componentInstance.modalSchema = {
@@ -1247,12 +1265,19 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		};
 		signatureModal.result
 			.then((signatureData: SignatureData) => {
-				this.saveItem(
-					{
-						document_content: documentContent,
-					},
-					signatureData,
-				);
+				const signatureSrc =
+					signatureData.pad_signature ||
+					(signatureData.signature_image
+						? apiPaths.files.getFile.replace('{file_key}', signatureData.signature_image)
+						: '');
+
+				const finalDocumentContent = this.replaceSignatureImageSrc({
+					documentContent,
+					signatureSrc,
+				});
+
+				this.saveItem({ document_content: finalDocumentContent }, signatureData);
+
 				if (documentContent) {
 					this.documentUpdated.emit({ count: 1, type: 'updateCounter' });
 				}
