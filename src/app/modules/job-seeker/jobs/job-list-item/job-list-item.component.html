@@ -8,21 +8,11 @@
 			<div class="d-flex justify-content-between no-gutters">
 				<div class="d-flex flex-column pr-2">
 					<div class="border-gray-light rounded fit-height-content fit-width-content">
-						<div *ngIf="!logoError && logo" class="logo rounded p-1">
-							<img
-								class="w-100 h-100 rounded"
-								(error)="logoError = true"
-								[src]="logo"
-								[alt]="'others.logo' | translate"
-							/>
-						</div>
-						<div *ngIf="logoError || !logo" class="bg-white logo rounded p-1">
-							<div
-								class="d-flex justify-content-center align-items-center bg-primary-100 text-primary rounded h-100"
-							>
-								<i [class.font-weight-bolder]="true" class="ri-building-4-line fs-18"></i>
-							</div>
-						</div>
+						<hyr-logo
+							[clickable]="false"
+							[logoUrl]="jobPost?.basic_details?.org_structure?.logo?.translations?.[currentUserLanguage] || jobPost?.basic_details?.org_structure?.logo?.logo"
+							class="logo"
+						></hyr-logo>
 					</div>
 
 					<h6

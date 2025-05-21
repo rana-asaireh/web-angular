@@ -1,12 +1,9 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { SafeUrl } from '@angular/platform-browser';
 import { TranslateService } from '@ngx-translate/core';
-import { apiPaths } from '@shared/api-paths';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { take } from 'rxjs';
-import { ThemeService } from 'src/app/modules/admin/settings/theme/theme.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { JobSeekerJobsService } from '../job-seeker-jobs.service';
 import { decodeHtmlEntities } from '@shared/utilities/string';
@@ -37,7 +34,6 @@ export class JobListItemComponent implements OnInit {
 		public translateService: TranslateService,
 		public websiteSettingsService: WebsiteSettingsService,
 		private currentUserService: CurrentUserService,
-		private themeService: ThemeService,
 		public jobSeekerJobsService: JobSeekerJobsService,
 	) {}
 
@@ -46,7 +42,6 @@ export class JobListItemComponent implements OnInit {
 		this.isStartDateBiggerThanTodayDate = this.checkStartDateBiggerThanTodayDate();
 		this.getWebsiteSettings();
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
-		this.getLogo();
 		this.getMonthlySalaryRange();
 		this.canDisplayMonthlySalaryRange = !!(
 			this.jobPost?.hidden_fields?.monthly_salary_range &&
@@ -90,21 +85,5 @@ export class JobListItemComponent implements OnInit {
 
 	checkStartDateBiggerThanTodayDate(): boolean {
 		return new Date() < new Date(this.jobPost?.extra_details?.start_date);
-	}
-
-	getLogo(): void {
-		const logoDetails = this.jobPost?.basic_details?.org_structure?.logo;
-		const logoUrl = logoDetails?.translations?.[this.currentUserLanguage] || logoDetails?.logo;
-
-		if (logoUrl) {
-			this.logo = apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(logoUrl));
-		} else {
-			this.themeService.themeObservable$.pipe(take(1)).subscribe(theme => {
-				const themeLogoUrl = theme?.logo?.translations?.[this.currentUserLanguage] || theme?.logo?.logo;
-				if (themeLogoUrl) {
-					this.logo = apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(themeLogoUrl));
-				}
-			});
-		}
 	}
 }

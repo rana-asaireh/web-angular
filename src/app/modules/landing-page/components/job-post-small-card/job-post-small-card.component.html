@@ -24,22 +24,10 @@
 				class="d-flex justify-content-center align-items-center border mr-2 text-left site-logo"
 				*ngIf="!isFlatCard"
 			>
-				<div class="border-gray-light rounded fit-height-content fit-width-content">
-					<div *ngIf="getLogoUrl({ jobPost: jobPost })" class="logo rounded p-1">
-						<img
-							class="w-100 h-100 rounded"
-							[src]="getLogoUrl({ jobPost: jobPost })"
-							[alt]="'others.logo' | translate"
-						/>
-					</div>
-					<div *ngIf="!getLogoUrl({ jobPost: jobPost })" class="bg-white logo rounded p-1">
-						<div
-							class="d-flex justify-content-center align-items-center bg-primary-100 text-primary rounded h-100"
-						>
-							<i [class.font-weight-bolder]="true" class="ri-building-4-line fs-18"></i>
-						</div>
-					</div>
-				</div>
+				<hyr-logo
+					[logoUrl]="jobPost?.basic_details?.org_structure?.logo?.translations?.[currentUserLanguage] ||jobPost?.basic_details?.org_structure?.logo?.logo"
+					[clickable]="false"
+				></hyr-logo>
 			</div>
 			<div class="line m-3" *ngIf="isFlatCard"></div>
 			<div class="text-truncate job-information m-3">

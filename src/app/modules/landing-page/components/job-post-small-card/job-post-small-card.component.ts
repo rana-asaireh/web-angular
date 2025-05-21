@@ -1,12 +1,10 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { JobPostGETModel, JobPosts } from '@shared/models/job-post.model';
+import { JobPosts } from '@shared/models/job-post.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { isNotNullable } from '@shared/utilities/object';
 import { JobSeekerJobsService } from '../../../job-seeker/jobs/job-seeker-jobs.service';
 import { Router } from '@angular/router';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { SafeUrl } from '@angular/platform-browser'; // Import SafeUrl
-import { apiPaths } from '@shared/api-paths';
 
 @Component({
 	selector: 'hyr-job-post-small-card',
@@ -27,8 +25,6 @@ export class JobPostSmallCardComponent implements OnInit {
 	isCurrentUserLoggedIn = false;
 	currentUserLanguage = '';
 	isSignupVisible = false;
-	logo: SafeUrl | undefined = undefined; // Add logo property
-	logoError = false; // Add logoError property
 
 	constructor(
 		private jobSeekerJobsService: JobSeekerJobsService,
@@ -65,14 +61,5 @@ export class JobPostSmallCardComponent implements OnInit {
 	navigateToSignup(event: MouseEvent): void {
 		event.stopPropagation();
 		this.route.navigate(['/auth/jobseeker/signup']);
-	}
-
-	getLogoUrl({ jobPost }: { jobPost: JobPostGETModel }): string | undefined {
-		const logoDetails = jobPost?.basic_details?.org_structure?.logo;
-		if (!logoDetails) {
-			return undefined;
-		}
-		const logoUrl = logoDetails.translations?.[this.currentUserLanguage] ?? logoDetails.logo;
-		return logoUrl ? apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(logoUrl)) : undefined;
 	}
 }
