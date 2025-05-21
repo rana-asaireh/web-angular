@@ -12,13 +12,28 @@
 						class="p-2 rounded border d-flex justify-content-center align-items-center logo-container"
 						*ngIf="!isMultiEmployer"
 					>
-						<div *ngIf="jobDetails?.basic_details?.org_structure?.logo" class="logo-wrapper">
-							<img
-								class="logo-img"
-								[src]="jobDetails?.basic_details?.org_structure?.logo?.translations?.[currentUserLanguage] || jobDetails?.basic_details?.org_structure?.logo?.logo"
-								[alt]="'others.logo' | translate"
-							/>
-						</div>
+						<ng-container *ngIf="jobDetails?.basic_details?.org_structure?.logo; else noLogo">
+							<div class="logo-wrapper">
+								<img
+									class="logo-img"
+									[src]="jobDetails?.basic_details?.org_structure?.logo?.translations?.[currentUserLanguage] || jobDetails?.basic_details?.org_structure?.logo?.logo"
+									[alt]="'others.logo' | translate"
+								/>
+							</div>
+						</ng-container>
+
+						<ng-template #noLogo>
+							<div
+								*ngIf="!jobDetails?.basic_details?.org_structure?.logo"
+								class="bg-white logo rounded p-1"
+							>
+								<div
+									class="d-flex justify-content-center align-items-center bg-primary-100 text-primary rounded h-100"
+								>
+									<i [class.font-weight-bolder]="true" class="ri-building-4-line fs-18"></i>
+								</div>
+							</div>
+						</ng-template>
 					</div>
 					<div class="mt-2">
 						<hyr-job-post-number
