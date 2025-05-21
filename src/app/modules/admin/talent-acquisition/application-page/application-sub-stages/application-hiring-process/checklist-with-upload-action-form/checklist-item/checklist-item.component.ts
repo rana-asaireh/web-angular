@@ -1217,7 +1217,9 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	private showSignatureModal(): boolean {
 		const inchargeLevels = this.itemValue?.checklist?.incharge_levels;
 		const lastIncharge = inchargeLevels?.[inchargeLevels.length - 1];
+		const lastInchargeStatus = lastIncharge?.status;
 		const roles = this.currentUserService.getUserRoles();
+		const { PENDING, COMPLETED } = CHECKLIST_INCHARGE_STATUS;
 
 		if (!this.item.input_definition?.add_signature) {
 			return false;
@@ -1227,7 +1229,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		}
 		return (
 			!!lastIncharge &&
-			lastIncharge.status === CHECKLIST_INCHARGE_STATUS.PENDING &&
+			(lastInchargeStatus === PENDING || lastInchargeStatus === COMPLETED) &&
 			(lastIncharge.incharge?.some((inchargeItem: string) =>
 				roles.some((role: string) => role.toLowerCase() === inchargeItem.toLowerCase()),
 			) ||
