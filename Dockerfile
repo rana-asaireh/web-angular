@@ -24,7 +24,7 @@ COPY nginx/robots.txt.template usr/share/nginx/html
 RUN echo "deb http://archive.debian.org/debian stretch main contrib non-free" > /etc/apt/sources.list
 RUN echo 'Acquire::Check-Valid-Until "false";' > /etc/apt/apt.conf.d/99no-check-valid-until
 RUN apt-get update -qq  &&\
-    apt-get install -y gettext
+    apt-get install -y --allow-unauthenticated gettext
 
 COPY --from=build-stage /app/dist /usr/share/nginx/html
 COPY --from=build-stage /app/parsed-dictionary.json /usr/share/nginx/html
