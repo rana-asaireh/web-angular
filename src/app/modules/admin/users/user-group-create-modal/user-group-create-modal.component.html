@@ -1,0 +1,21 @@
+<hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="onSubmit()">
+	<ng-template #itemTemplate>
+		<form [formGroup]="formGroup" (ngSubmit)="onSubmit()">
+			<div class="mb-3">
+				<hyr-dynamic-input-painter [formGroup]="formGroup" [inputData]="groupNameInput">
+				</hyr-dynamic-input-painter>
+			</div>
+			<div class="mb-3">
+				<hyr-dynamic-input-painter [formGroup]="formGroup" [inputData]="roleInput"> </hyr-dynamic-input-painter>
+			</div>
+			<div class="mb-3">
+				<hyr-dynamic-input-painter
+					[formGroup]="formGroup"
+					[inputData]="usersInput"
+					(dropDownSearch)="onUserSearch($event.term)"
+				>
+				</hyr-dynamic-input-painter>
+			</div>
+		</form>
+	</ng-template>
+</hyr-modal-wrapper>

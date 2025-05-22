@@ -1,0 +1,38 @@
+<div class="d-flex flex-column text-capitalize text-wrap text-left">
+	<hyr-page-header-wrapper
+		[canShowSearch]="true"
+		[canShowFilter]="true"
+		[searchInputValue]="searchInputValue"
+		[withDynamicFilter]="false"
+		[searchSchema]="groupsSchema"
+		[websiteSettings]="websiteSettings"
+		(resetSearch)="reset()"
+		(filterClicked)="getGroupsSchema()"
+	>
+		<ng-template #item>
+			<hyr-button
+				label="others.create_new_v2"
+				icon="ri-add-circle-fill"
+				size="btn-lg"
+				blockOn="sm"
+				(clicked)="openUserGroupModal()"
+				*ngIf="canCreate"
+			>
+			</hyr-button>
+		</ng-template>
+	</hyr-page-header-wrapper>
+
+	<hyr-no-results-found [noResultsFound]="noResultsFound" wraperClasses="min-vh-100"></hyr-no-results-found>
+
+	<div class="mt-3" *ngIf="!isLoading && groupsList.length">
+		<div class="d-flex flex-wrap row-cols-xl-2 mx-n2">
+			<hyr-users-group-item
+				*ngFor="let group of groupsList"
+				[group]="group"
+				(openGroupModal)="openGroupModal({ group })"
+				(deleteModal)="deleteModal({ group })"
+				class="w-100 w-xl-auto p-2"
+			></hyr-users-group-item>
+		</div>
+	</div>
+</div>

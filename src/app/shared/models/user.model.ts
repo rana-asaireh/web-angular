@@ -226,3 +226,32 @@ export interface UserDelegationPayload {
 	delegation_to?: string;
 	not_specified: boolean;
 }
+
+export interface UserGroupItem {
+	_id: string;
+	label: string;
+	option: string;
+	role: string;
+}
+
+export interface UserGroupRole {
+	_id: string;
+	label: string;
+	option: string;
+}
+
+export interface UserGroup {
+	_id: string;
+	name: string;
+	email: string;
+	phone: string;
+	profile_picture?: string;
+	role?: string;
+	users?: UserGroupItem[];
+}
+
+export interface CreateUserGroupPayload {
+	groupName: string;
+	role: string;
+	users: UserGroupItem[];
+}

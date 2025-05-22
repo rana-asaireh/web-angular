@@ -1,0 +1,43 @@
+<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false" [withH100]="true">
+	<ng-template #itemTemplate>
+		<div class="p-4">
+			<div class="d-flex justify-content-between align-items-center">
+				<div class="d-flex flex-row align-items-center">
+					<div
+						class="user-image-container d-flex justify-content-center text-center align-items-center overflow-hidden mr-3"
+					>
+						<div
+							class="d-flex align-items-center justify-content-center text-center w-100 h-100 rounded-lg bg-primary-100"
+						>
+							<i class="ri-user-3-line text-primary fs-25"></i>
+						</div>
+					</div>
+					<div>
+						<div class="font-weight-bold fs-16 mb-1">{{ group?.name || 'User Group Name' }}</div>
+						<div class="fs-14 text-muted">Email: {{ group?.email || 'group@email.com' }}</div>
+						<div class="fs-14 text-muted">Phone: {{ group?.phone || '+971 59 433 5533' }}</div>
+					</div>
+				</div>
+
+				<div class="d-flex align-items-center">
+					<hyr-button
+						*ngIf="canEdit"
+						icon="ri-pencil-fill"
+						type="btn-outline-dark"
+						(clicked)="onEdit()"
+						class="px-1"
+					>
+					</hyr-button>
+					<hyr-button
+						class="px-1"
+						*ngIf="canDelete"
+						icon="ri-delete-bin-fill"
+						type="btn-outline-danger"
+						(clicked)="onDelete()"
+					>
+					</hyr-button>
+				</div>
+			</div>
+		</div>
+	</ng-template>
+</hyr-primary-card-wrapper>

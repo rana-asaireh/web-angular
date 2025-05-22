@@ -217,12 +217,20 @@
         "users.job_title": "User Job Title",
         "users.user_roles_title_v1":"User Roles Title",
         "granted_delegation":"Granted Delegation",
+        "users_group":"Users Group",
         "delegate_user_roles_title":"Delegate User Roles Title",
         "delegate_to":"Delegate to",
         "delegate_period":"Delegate Period",
         "delegate":"Delegate",
         "not_specified":"Not Specified",
-        "edit_user_delegation":"Edit User Delegation"
+        "edit_user_delegation":"Edit User Delegation",
+        "users_group.users_in_group": "Users in Group",
+        "users_group.group_name": "Group Name",
+        "users_group.role": "Role",
+        "users_group.create_new": "Create New User Group",
+        "users_group.delete_group_text_confirm": "Are you sure you want to delete {{group}} ?",
+        "users_group.create_success": "User group created successfully",
+        "users_group.create_error": "Error creating user group"
     },
     "dropdown_values": {
         "coordinator_name" :"Coordinator’s Name",
