@@ -12,20 +12,20 @@
 		<hyr-dynamic-input-painter
 			[inputData]="referrerName"
 			[formGroup]="$any(referrerForm)"
-			[disabled]="!enabledChecklistItem || isSecondLevelInCharge || completedForms[index]"
+			[disabled]="!enabledChecklistItem || isSecondLevelInCharge || (completedForms[index] && !lastAction)"
 			class="col-lg-6 px-2"
 		></hyr-dynamic-input-painter>
 		<hyr-dynamic-input-painter
 			[inputData]="referrerEmail"
 			[formGroup]="$any(referrerForm)"
-			[disabled]="!enabledChecklistItem || isSecondLevelInCharge || completedForms[index]"
+			[disabled]="!enabledChecklistItem || isSecondLevelInCharge || (completedForms[index] && !lastAction)"
 			class="col-lg-6 px-2"
 		></hyr-dynamic-input-painter>
 		<hyr-dynamic-input-painter
-			*ngIf="lastAction && !isCandidate"
+			*ngIf="lastAction && lastAction?.response?.status !== CHECKLIST_STATUS_CODE.REJECTED && !isCandidate"
 			[inputData]="referrerFeedback"
 			[formGroup]="$any(referrerForm)"
-			[disabled]="!enabledChecklistItem || isFirstLevelInCharge || !lastAction || completedForms[index]"
+			[disabled]="!enabledChecklistItem || isFirstLevelInCharge || completedForms[index]"
 			class="col-12 px-2"
 		></hyr-dynamic-input-painter>
 		<hr class="col-12" *ngIf="!last" />
