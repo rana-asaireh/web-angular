@@ -1,15 +1,15 @@
 import { HttpErrorResponse, HttpEvent, HttpHandler, HttpInterceptor, HttpRequest } from '@angular/common/http';
 import { Injectable, Injector } from '@angular/core';
 import { Router } from '@angular/router';
-import { Observable, Subject, throwError } from 'rxjs';
-import { catchError, filter, switchMap, take } from 'rxjs/operators';
+import { BehaviorSubject, Observable, throwError } from 'rxjs';
+import { catchError, filter, finalize, switchMap, take } from 'rxjs/operators';
 import { AuthService } from 'src/app/modules/auth/auth.service';
 import { apiPaths } from '../api-paths';
 import { CurrentUserService } from '../services/current-user/current-user.service';
 @Injectable()
 export class AuthInterceptor implements HttpInterceptor {
 	refreshingInProgress = false;
-	tokenSubject = new Subject<string | null>();
+	tokenSubject = new BehaviorSubject<string | null>(null);
 	currentUserService: CurrentUserService | null = null;
 	router: Router | null = null;
 	authService: AuthService | null = null;
@@ -26,9 +26,9 @@ export class AuthInterceptor implements HttpInterceptor {
 	}
 
 	intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
+		const refreshToken = this.currentUserService?.getUserData()?.refresh_token || '';
 		if (this.urlsToSkipAddingAuthorizationHeader.findIndex(url => req.url.includes(url)) < 0) {
 			const token = this.token || this.currentUserService?.getUserData()?.token || '';
-			const refreshToken = this.currentUserService?.getUserData()?.refresh_token || '';
 			if (this.token) {
 				this.token = '';
 			}
@@ -84,9 +84,11 @@ export class AuthInterceptor implements HttpInterceptor {
 						this.token = res.token;
 						this.currentUserService?.setToken(res.token);
 						this.tokenSubject.next(res.token);
-						this.refreshingInProgress = false;
 						// repeat failed request with new token
 						return next.handle(this.addAuthorizationHeader(request, res.token));
+					}),
+					finalize(() => {
+						this.refreshingInProgress = false;
 					}),
 				);
 			} else {
