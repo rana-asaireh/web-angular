@@ -16,7 +16,7 @@ RUN npm run lint
 RUN npm run buildProd
 
 # production
-FROM nginx:1.21-bullseye AS production
+FROM nginx:1.21 AS production
 
 COPY nginx/nginx.conf /etc/nginx/nginx.conf
 COPY nginx/robots.txt.template usr/share/nginx/html
