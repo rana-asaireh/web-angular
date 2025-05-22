@@ -1,4 +1,5 @@
 import { AUDIT_ACTION_TYPE } from '@shared/constants/audit';
+import { NOW } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
