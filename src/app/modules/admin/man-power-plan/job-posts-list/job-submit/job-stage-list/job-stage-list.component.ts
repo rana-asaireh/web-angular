@@ -145,9 +145,13 @@ export class JobStageListComponent implements OnInit, OnChanges, OnDestroy {
 			...this.stagesDropdown,
 			options: this.getStagesDropdownOptions({ stageList: this.stageList }),
 		};
+		// when stage template is enabled, we should use stageList from template
+		// when disabled, we use stageClone if copying, otherwise use stageList
 		const validStageIds = new Set(this.stageList.map(stage => stage._id));
 		const selectedStages: Stage[] =
-			isCopy && this.stageClone.length
+			this.stageTemplateEnabled && this.form.value.stage_template
+				? [...this.stageList] // Use template stages when enabled
+				: isCopy && this.stageClone.length
 				? this.stageClone.filter(stage => validStageIds.has(stage._id))
 				: [...this.stageList];
 
@@ -246,6 +250,10 @@ export class JobStageListComponent implements OnInit, OnChanges, OnDestroy {
 	handleStageCloneOrListChange(): void {
 		if (this.stageTemplateEnabled && this.stageTemplate) {
 			this.loadStages(this.stageTemplate || '', false);
+		} else if (this.isCopy && this.stageClone?.length) {
+			// when copying and stageTemplateEnabled is false, use stageClone directly
+			this.stageList = this.getStagesListSorted({ stageList: this.stageClone });
+			this.initializeStageListAndStagesDropdown(true);
 		} else {
 			this.initializeStageListAndStagesDropdown(this.isCopy);
 		}
