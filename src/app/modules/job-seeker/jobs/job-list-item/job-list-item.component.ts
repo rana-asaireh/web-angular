@@ -9,6 +9,9 @@ import { take } from 'rxjs';
 import { ThemeService } from 'src/app/modules/admin/settings/theme/theme.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { JobSeekerJobsService } from '../job-seeker-jobs.service';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { ReferCandidateModalComponent } from './refer-candidate-modal.component';
+
 @Component({
 	selector: 'hyr-job-list-item',
 	templateUrl: './job-list-item.component.html',
@@ -37,6 +40,7 @@ export class JobListItemComponent implements OnInit {
 		private currentUserService: CurrentUserService,
 		private themeService: ThemeService,
 		public jobSeekerJobsService: JobSeekerJobsService,
+		private modalService: NgbModal,
 	) {}
 
 	ngOnInit(): void {
@@ -101,5 +105,9 @@ export class JobListItemComponent implements OnInit {
 				}
 			});
 		}
+	}
+
+	openReferCandidateModal(): void {
+		this.modalService.open(ReferCandidateModalComponent, { size: 'xl' });
 	}
 }

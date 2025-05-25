@@ -495,3 +495,12 @@ export interface ExportableFields {
 	key: string;
 	category?: string;
 }
+
+export interface ReferCandidateFormValue {
+	firstName?: string;
+	lastName?: string;
+	email?: string;
+	phone?: string;
+	summary?: string;
+	cv?: string;
+}
