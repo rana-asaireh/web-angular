@@ -41,7 +41,6 @@
 			[inputData]="inchargeCandidateCustomEmailCheckbox"
 			[formGroup]="form"
 			[keyReference]="keyReference"
-			(checkboxUpdated)="candidateCustomEmailValidation({ candidateCustomEmail: $event?.control?.value })"
 		>
 		</hyr-dynamic-input-painter>
 		<div *ngIf="form?.value?.incharge_candidate_custom_email_enabled">
