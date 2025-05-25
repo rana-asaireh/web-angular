@@ -145,7 +145,6 @@ export class CustomEmailsChecklistComponent implements OnChanges {
 			this.medicalCheckupHospitalCustomEmail.options = this.customEmailsOptions;
 			this.inchargeCandidateLevel2CandidateCustomEmail.options = this.customEmailsOptions;
 			this.sendMovedtoNextInChargeCustomEmail.options = this.customEmailsOptions;
-			// this.setRequiredValidatorForControl(this.moveNextStageCandidateCustomEmail.key);
 			if (this.itemObject) {
 				this.initializeFormData();
 				this.patchValue();
