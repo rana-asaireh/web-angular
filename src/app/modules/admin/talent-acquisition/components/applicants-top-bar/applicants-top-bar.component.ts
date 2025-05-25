@@ -155,7 +155,10 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 	}
 
 	updateCanShowShareWithClientCondition(): void {
-		this.canShareWithClient = this.hasAtleastOneApplicantSelected && this.isShareWithClientEnabled;
+		this.canShareWithClient =
+			this.hasAtleastOneApplicantSelected &&
+			this.isShareWithClientEnabled &&
+			!this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key);
 	}
 
 	assignValuesFromWebsiteSettings(): void {
@@ -254,10 +257,10 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 			this.isSuperAdmin ||
 			this.isSiteEmployer ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES.approver.key) ||
-			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
-			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_SUGGESTED_CANDIDATES)
+			(this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_SUGGESTED_CANDIDATES) &&
+				!this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key))
 		);
 	}
 
@@ -266,10 +269,10 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 			this.isSuperAdmin ||
 			this.isSiteEmployer ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES.approver.key) ||
-			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
-			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_UPLOAD_CV)
+			(this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_UPLOAD_CV) &&
+				!this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key))
 		);
 	}
 
