@@ -1106,12 +1106,11 @@ export class StageChecklistItemFormComponent implements OnInit {
 	validateFormErrors(): boolean {
 		const hasUploadFile =
 			this.form?.getRawValue()[this.documentUpload.key] && this.form?.getRawValue()[this.twoWayUpload.key];
-		this.inChargeLevelsError = !hasUploadFile && !this.isInchargeLevelsSelected();
+		this.inChargeLevelsError =
+			this.selectedInputType !== REFERENCE_CHECK && !hasUploadFile && !this.isInchargeLevelsSelected();
 		this.inChargeUploadError = !this.isInChargeValid();
 		const hasInChargeError = this.inChargeUploadError || this.inChargeLevelsError;
-		this.canApproveError =
-			(this.isCanApproveRequired() || this.form?.value.is_multi_levels_approvers) &&
-			!this.isApproversLevelsSelected();
+		this.canApproveError = this.isCanApproveRequired();
 		return !hasInChargeError && !this.canApproveError;
 	}
 
@@ -1524,9 +1523,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 
 	submitStageChecklistItemPopup(): void {
 		this.form?.markAllAsTouched();
-		this.inChargeRequiredError = !this.isInChargeValid();
 		const isApprover = this.getCanConfirm(this.form?.getRawValue());
-		this.canApproveError = this.isCanApproveRequired() && !this.hasApprovers;
 		if (
 			this.selectedInputType === COMPOSITE &&
 			!this.form?.value.document &&
@@ -1804,21 +1801,30 @@ export class StageChecklistItemFormComponent implements OnInit {
 	}
 
 	isCanApproveRequired(): boolean {
-		const inCharge = this.getInCharge(this.form?.getRawValue());
-		return (
-			this.showCanApprove &&
-			(inCharge.length > 1 ||
-				(inCharge.length === 1 && inCharge[0] !== IN_CHARGE.RECRUITER && inCharge[0] !== IN_CHARGE.OFFICER))
-		);
+		if (this.showCanApprove) {
+			const formValue = this.form?.getRawValue();
+			const inCharge = this.getInCharge(formValue);
+			if (inCharge.length > 1 || formValue?.inchargeLevels?.length > 1) {
+				return true;
+			}
+			if (
+				inCharge.length === 1 &&
+				!inCharge.includes(IN_CHARGE.RECRUITER) &&
+				!inCharge.includes(IN_CHARGE.OFFICER)
+			) {
+				return true;
+			}
+		}
+		const isMultiLevelApprovers = !!this.form?.value.is_multi_levels_approvers;
+		if (isMultiLevelApprovers) {
+			return !this.isApproversLevelsSelected();
+		}
+		return false;
 	}
 
 	isInChargeValid(): boolean {
-		const incharge = this.getInCharge(this.form?.getRawValue());
-		// if we have two way upload checked, then we need it to be exactly two incharge
 		if (
-			(incharge &&
-				this.form?.getRawValue()[this.documentUpload.key] &&
-				this.form?.getRawValue()[this.twoWayUpload.key]) ||
+			(this.form?.getRawValue()[this.documentUpload.key] && this.form?.getRawValue()[this.twoWayUpload.key]) ||
 			this.selectedInputType === REFERENCE_CHECK
 		) {
 			return (
@@ -1827,8 +1833,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 				2
 			);
 		}
-		// else one incharge at least required
-		return !!incharge.length;
+		return true;
 	}
 
 	getInCharge(checkListItem: any): string[] {
