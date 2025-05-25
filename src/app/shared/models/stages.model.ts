@@ -151,7 +151,6 @@ export interface CheckListItem {
 	};
 	maximum_number_of_references?: number;
 	additional_inputs?: DynamicInput[];
-	candidate_signature_required?: boolean;
 }
 
 export interface InchargeLevels {

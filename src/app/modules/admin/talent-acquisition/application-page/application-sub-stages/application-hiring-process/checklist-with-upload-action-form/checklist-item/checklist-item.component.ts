@@ -63,7 +63,6 @@ import { ApplicationDetailService } from '@modules/admin/talent-acquisition/appl
 import { JoiningDateFieldService } from '@shared/services/joining-date-field.service';
 import { ProfileSchemaService } from '@modules/v2/profile-v2/schemas/profile-schema.service';
 import { generateDateObject } from '@shared/utilities/dates';
-import { SignatureModalComponent } from '@shared/components/signature-modal/signature-modal.component';
 import { SignatureData } from '@shared/models/dynamic-document.model';
 
 @Component({
@@ -1218,72 +1217,25 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			.finally();
 	}
 
-	private showSignatureModal(): boolean {
-		const inchargeLevels = this.item?.incharge_levels;
-		const lastIncharge = inchargeLevels?.[inchargeLevels.length - 1];
-		const lastInchargeStatus = lastIncharge?.status;
-		const roles = this.mapUserTypeToIncharge();
-		const { PENDING, COMPLETED } = CHECKLIST_INCHARGE_STATUS;
+	private isSignatureRequiredForUser(): boolean {
 		if (!this.item.input_definition?.add_signature) {
 			return false;
 		}
+		const { incharge_levels: inchargeLevels = [] } = this.item || {};
+		const lastIncharge = inchargeLevels?.[inchargeLevels?.length - 1];
+		const lastStatus = lastIncharge?.status;
+		const roles = this.mapUserTypeToIncharge();
+		const { PENDING, COMPLETED } = CHECKLIST_INCHARGE_STATUS;
 
-		const isUserInCharge =
-			lastIncharge.incharge?.some((inchargeItem: string) =>
-				roles.some((role: string) => role.toLowerCase() === inchargeItem.toLowerCase()),
-			) || this.isSuperAdmin;
+		const isUserInCharge = lastIncharge?.incharge?.some(i => roles.some(r => r.toLowerCase() === i.toLowerCase()));
 
 		return (
 			!!lastIncharge &&
-			((inchargeLevels.length === 1 && isUserInCharge) ||
-				((lastInchargeStatus === PENDING || lastInchargeStatus === COMPLETED) && isUserInCharge))
+			(isUserInCharge || this.isSuperAdmin) &&
+			// If there's only one incharge level, the backend doesn't return a status for it
+			// So we treat it as eligible without checking status
+			(inchargeLevels?.length === 1 || [PENDING, COMPLETED].includes(lastStatus || ''))
 		);
-	}
-
-	private replaceSignatureImageSrc({
-		documentContent,
-		signatureSrc,
-	}: {
-		documentContent: string;
-		signatureSrc: string;
-	}): string {
-		const parser = new DOMParser();
-		const doc = parser.parseFromString(documentContent, 'text/html');
-		const img = doc.querySelector('img[alt="Signature"]');
-
-		if (img) {
-			img.setAttribute('src', signatureSrc);
-			img.removeAttribute('style');
-			return doc.documentElement.innerHTML;
-		}
-		return documentContent;
-	}
-
-	private openSignatureModal({ documentContent }: { documentContent: string }): void {
-		const signatureModal = this.modalService.open(SignatureModalComponent);
-		signatureModal.componentInstance.modalSchema = {
-			title: this.translateService.instant('settings.stages_builder.add_e_signature'),
-		};
-		signatureModal.result
-			.then((signatureData: SignatureData) => {
-				const signatureSrc =
-					signatureData.pad_signature ||
-					(signatureData.signature_image
-						? apiPaths.files.getFile.replace('{file_key}', signatureData.signature_image)
-						: '');
-
-				const finalDocumentContent = this.replaceSignatureImageSrc({
-					documentContent,
-					signatureSrc,
-				});
-
-				this.saveItem({ document_content: finalDocumentContent }, signatureData);
-
-				if (documentContent) {
-					this.documentUpdated.emit({ count: 1, type: 'updateCounter' });
-				}
-			})
-			.catch(() => {});
 	}
 
 	openDynamicDocumentModal(): void {
@@ -1293,21 +1245,16 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		modal.componentInstance.checkListItem = this.item;
 		modal.componentInstance.currentStage = this.currentStage;
 		modal.componentInstance.hospital = this.itemValue?.hospital;
+		modal.componentInstance.addSignature = this.isSignatureRequiredForUser();
 		modal.result
 			.then(
-				(result: { answer: any; document_content?: string }) => {
+				(result: { answer: any; document_content?: string; signatureData?: SignatureData }) => {
 					if (this.item.input_definition) {
-						const { answer, document_content } = result;
+						const { answer, document_content, signatureData } = result;
 						this.item.input_definition.answer = answer;
-						if (document_content && this.showSignatureModal()) {
-							this.openSignatureModal({ documentContent: document_content || '' });
-						} else {
-							this.saveItem({
-								document_content,
-							});
-							if (document_content) {
-								this.documentUpdated.emit({ count: 1, type: 'updateCounter' });
-							}
+						this.saveItem({ document_content }, signatureData);
+						if (document_content) {
+							this.documentUpdated.emit({ count: 1, type: 'updateCounter' });
 						}
 					}
 				},

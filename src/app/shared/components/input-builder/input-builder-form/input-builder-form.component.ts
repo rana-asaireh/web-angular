@@ -23,6 +23,7 @@ import { convertCamelToSnake } from '@shared/utilities/string';
 import {
 	DROPDOWN_VALUES,
 	DROPDOWN_VALUES_INPUTS,
+	DYNAMIC_DOCUMENT,
 	EMPLOYEE_EMAIL,
 	EXTENDED_INPUT_BUILDER_TYPES,
 	INPUT_BUILDER_TYPES,
@@ -738,8 +739,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 
 	checkIfCanShowAddSignatureCheckbox(): void {
 		this.isAddSignatureCheckBoxShown =
-			this.showAddSignature &&
-			this.inputBuilderInputs.DYNAMIC_DOCUMENT === this.formGroup.getRawValue().inputTypes;
+			this.showAddSignature && this.formGroup.getRawValue().inputTypes === DYNAMIC_DOCUMENT;
 	}
 
 	checkIfCanSecondaryEmailCheckbox(): void {
@@ -1156,8 +1156,4 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		const joiningDateTimeControl = this.formGroup.get('is_joining_date_time');
 		isJoiningDate ? joiningDateTimeControl?.setValue(false) : joiningDateControl?.setValue(false);
 	}
-
-	// onAddSignatureCheckboxCange() :void {
-
-	// }
 }

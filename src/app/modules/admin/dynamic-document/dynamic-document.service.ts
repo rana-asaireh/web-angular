@@ -102,9 +102,10 @@ export class DynamicDocumentService {
 			pad_signature || (signature_image ? apiPaths.files.getFile.replace('{file_key}', signature_image) : '');
 		// its important to add img tag with alt Signature
 		// because document content will be parsed as html and set the new signature and send it to BE
-		return signatureSrc
-			? `<img src="${signatureSrc}" alt="Signature"/>`
-			: '<img style="display:none" src="" alt="Signature"/>';
+		const isHidden = !signatureSrc;
+		const style = isHidden ? 'style="display:none"' : '';
+
+		return `<img id="signature-img" src="${signatureSrc}" alt="Signature" ${style}/>`;
 	}
 
 	prepareDynamicDocumentContent(

@@ -1,14 +1,17 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
+import { apiPaths } from '@shared/api-paths';
+import { SignatureModalComponent } from '@shared/components/signature-modal/signature-modal.component';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { Applicant } from '@shared/models/applicant';
-import { DynamicDocument } from '@shared/models/dynamic-document.model';
+import { DynamicDocument, SignatureData } from '@shared/models/dynamic-document.model';
 import { DynamicDocumentInputAnswer } from '@shared/models/dynamic-input.model';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { CheckListItem, Stage } from '@shared/models/stages.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { DynamicDocumentService } from 'src/app/modules/admin/dynamic-document/dynamic-document.service';
+import { Observable, from } from 'rxjs';
 
 @Component({
 	selector: 'hyr-dynamic-document-modal',
@@ -19,6 +22,7 @@ export class DynamicDocumentModalComponent implements OnInit {
 	@Input() checkListItem?: CheckListItem;
 	@Input() application!: Applicant;
 	@Input() readOnly = false;
+	@Input() addSignature = false;
 	@Input() currentStage!: Stage;
 	@Input() hospital?: string;
 	dynamicDocument?: DynamicDocument;
@@ -29,6 +33,7 @@ export class DynamicDocumentModalComponent implements OnInit {
 		private dynamicDocumentService: DynamicDocumentService,
 		private toastService: ToastService,
 		private translationService: TranslateService,
+		private modalService: NgbModal,
 	) {}
 
 	ngOnInit(): void {
@@ -90,9 +95,33 @@ export class DynamicDocumentModalComponent implements OnInit {
 		return inputsHasValue;
 	}
 
+	private replaceSignatureImageSrc({
+		documentContent,
+		signatureSrc,
+	}: {
+		documentContent: string;
+		signatureSrc: string;
+	}): string {
+		const domParser = new DOMParser();
+		const parsedDocument = domParser.parseFromString(documentContent, 'text/html');
+		const img = parsedDocument.getElementById('signature-img');
+
+		if (img) {
+			img.setAttribute('src', signatureSrc);
+			img.removeAttribute('style');
+			return parsedDocument.documentElement.innerHTML;
+		}
+		return documentContent;
+	}
+
+	openSignatureModal(): Observable<SignatureData> {
+		const signatureModal = this.modalService.open(SignatureModalComponent);
+		return from(signatureModal.result);
+	}
+
 	saveDocument(submit = false): void {
 		const form = document.querySelector('hyr-html-preview')?.shadowRoot?.querySelector('form') as HTMLFormElement;
-		const value = {};
+		const value: { [key: string]: any } = {};
 		const result: { answer: any; document_content?: string } = { answer: [] };
 		if (form) {
 			const formData: any = new FormData(form);
@@ -115,8 +144,32 @@ export class DynamicDocumentModalComponent implements OnInit {
 				}</div>`,
 				[value],
 			);
+			if (this.addSignature) {
+				this.openSignatureModal().subscribe({
+					next: (signatureData: SignatureData) => {
+						const signatureSrc =
+							signatureData.pad_signature ||
+							(signatureData.signature_image
+								? apiPaths.files.getFile.replace('{file_key}', signatureData.signature_image)
+								: '');
+						const finalDocumentContent = this.replaceSignatureImageSrc({
+							documentContent: result.document_content || '',
+							signatureSrc,
+						});
+						this.activeModal.close({ ...result, document_content: finalDocumentContent, signatureData });
+					},
+					error: () => {},
+				});
+				return;
+			}
 		}
+		const answer = this.checkListItem?.input_definition?.answer?.[0] as SignatureData | undefined;
+		const { pad_signature, signature_image } = answer || {};
 		result.answer = [value];
-		this.activeModal.close(result);
+		this.activeModal.close({
+			...result,
+			document_content: result.document_content,
+			signatureData: { pad_signature, signature_image },
+		});
 	}
 }
