@@ -370,6 +370,8 @@
         "cancel_cv_parsing_message":"هل أنت متأكد من أنك تريد إلغاء عملية تحليل السيرة الذاتية؟",
         "refer_candidate": "التوصية بمرشح",
         "phone": "رقم الهاتف",
-        "upload_now": "تحميل الآن"
+        "upload_now": "تحميل الآن",
+        "candidate_referred_successfully": "تم توصية المرشح بنجاح",
+        "error_referring_candidate": "خطأ في توصية المرشح"
     }
 }

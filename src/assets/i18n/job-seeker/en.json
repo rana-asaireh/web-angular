@@ -367,6 +367,8 @@
         "cancel_cv_parsing_message":"Are you sure you want to cancel the CV parsing process?",
         "refer_candidate": "Refer Candidate",
         "phone": "Phone",
-        "upload_now": "Upload Now"
+        "upload_now": "Upload Now",
+        "candidate_referred_successfully": "Candidate referred successfully",
+        "error_referring_candidate": "Error referring candidate"
     }
 }

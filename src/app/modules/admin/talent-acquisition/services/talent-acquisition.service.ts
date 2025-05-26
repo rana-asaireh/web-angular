@@ -407,6 +407,19 @@ export class TalentAcquisitionService {
 			);
 	}
 
+	referCandidate(referralData: {
+		jobseeker: CandidateData;
+		job_post?: string;
+	}): Observable<UploadCandidateCVForJobResponse> {
+		return this.http
+			.post<UploadCandidateCVForJobResponse>(`${apiPaths.admin.talentAcquisition.referCandidate}`, referralData)
+			.pipe(
+				map(data => {
+					return data;
+				}),
+			);
+	}
+
 	getApplicationById(id: string, params: { [key: string]: string | boolean }): Observable<Applicant> {
 		return this.http.get(`${apiPaths.admin.talentAcquisition.getApplication.replace('{id}', id)}`, { params }).pipe(
 			map((data: any) => {

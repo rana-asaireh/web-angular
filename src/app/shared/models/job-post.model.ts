@@ -503,4 +503,15 @@ export interface ReferCandidateFormValue {
 	phone?: string;
 	summary?: string;
 	cv?: string;
+	job_post?: string;
+}
+
+export interface SaveCandidateReferralParams {
+	data: ReferCandidateFormValue;
+	jobPostId?: string;
+}
+
+export interface ReferCandidateResponse {
+	jobseeker: string;
+	job_application: string;
 }

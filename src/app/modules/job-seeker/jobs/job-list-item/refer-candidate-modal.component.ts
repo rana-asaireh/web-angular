@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, AfterViewInit } from '@angular/core';
+import { Component, OnInit, Input } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
@@ -8,14 +8,15 @@ import { ReferCandidateFieldService } from '@shared/services/refer-candidate-fie
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { ReferCandidateFormValue } from '@shared/models/job-post.model';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
 	selector: 'hyr-refer-candidate-modal',
 	templateUrl: './refer-candidate-modal.component.html',
 })
-export class ReferCandidateModalComponent implements OnInit, AfterViewInit {
+export class ReferCandidateModalComponent implements OnInit {
 	@Input() initialData: ReferCandidateFormValue | null = null;
-	@Input() candidateId: string | null = null;
 	@Input() websiteSettings?: WebsiteSettings;
 	@Input() customizedRequiredFieldsValidations: { [key: string]: boolean } = {};
 
@@ -26,28 +27,23 @@ export class ReferCandidateModalComponent implements OnInit, AfterViewInit {
 	summaryField?: DynamicInput;
 	applyCvCustomizationValidation = false;
 	filesUploaded = { cvUploaded: false };
+	isLoading = false;
 
 	constructor(
 		public activeModal: NgbActiveModal,
 		private aiCvParsingService: AiCvParsingService,
 		private referCandidateFieldService: ReferCandidateFieldService,
 		public websiteSettingsService: WebsiteSettingsService,
+		private toastService: ToastService,
+		private translateService: TranslateService,
 	) {}
 
 	ngOnInit(): void {
-		this.applyCvCustomizationValidation = !(this.websiteSettings?.apply_new_agency_work_flow && !this.candidateId);
+		this.applyCvCustomizationValidation = !this.websiteSettings?.apply_new_agency_work_flow;
 		this.fields = this.referCandidateFieldService.getReferCandidateFields();
 		this.summaryField = this.fields.find(f => f.key === 'summary');
 		this.initializeCvInput();
 		this.initializeModalSchema();
-	}
-
-	ngAfterViewInit(): void {
-		if (this.initialData) {
-			setTimeout(() => {
-				this.formGroup.patchValue(this.initialData as ReferCandidateFormValue);
-			});
-		}
 	}
 
 	initializeModalSchema(): void {
@@ -58,6 +54,8 @@ export class ReferCandidateModalComponent implements OnInit, AfterViewInit {
 			closeLabel: 'others.cancel',
 			withPadding: true,
 			scrollable: true,
+			isSubmitButtonShown: true,
+			isCloseButtonShown: true,
 		};
 	}
 
@@ -82,11 +80,26 @@ export class ReferCandidateModalComponent implements OnInit, AfterViewInit {
 	onSubmit(): void {
 		this.formGroup.markAllAsTouched();
 		if (this.formGroup.valid) {
+			this.isLoading = true;
 			this.referCandidateFieldService
-				.saveCandidateReferral(this.formGroup.value as ReferCandidateFormValue, this.candidateId || undefined)
+				.saveCandidateReferral({
+					data: this.formGroup.value,
+					jobPostId: this?.initialData?.job_post ?? '',
+				})
 				.subscribe({
 					next: response => {
+						this.toastService.showToastMessage({
+							message: this.translateService.instant('job_seeker.candidate_referred_successfully'),
+						});
+
 						this.activeModal.close(response);
+					},
+					error: () => {
+						this.isLoading = false;
+						this.toastService.showToastMessage({
+							message: this.translateService.instant('job_seeker.error_referring_candidate'),
+							isWarning: true,
+						});
 					},
 				});
 		}

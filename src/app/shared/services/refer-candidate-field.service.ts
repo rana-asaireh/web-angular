@@ -3,11 +3,14 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { ReferCandidateFormValue } from '@shared/models/job-post.model';
+import { TalentAcquisitionService } from '@modules/admin/talent-acquisition/services/talent-acquisition.service';
+import { CandidateData } from '@shared/models/agency.model';
+import { UploadCandidateCVForJobResponse } from '@shared/models/applicant';
+import { ReferCandidateResponse, SaveCandidateReferralParams } from '@shared/models/job-post.model';
 
 @Injectable({ providedIn: 'root' })
 export class ReferCandidateFieldService {
-	constructor(private http: HttpClient) {}
+	constructor(private http: HttpClient, private talentAcquisitionService: TalentAcquisitionService) {}
 
 	getReferCandidateFields(): DynamicInput[] {
 		return [
@@ -55,25 +58,35 @@ export class ReferCandidateFieldService {
 		];
 	}
 
-	saveCandidateReferral(data: ReferCandidateFormValue, id?: string): Observable<any> {
-		if (id) {
-			return this.http.put(`/api/candidate-referral/${id}`, data);
+	saveCandidateReferral({
+		data,
+		jobPostId,
+	}: SaveCandidateReferralParams): Observable<UploadCandidateCVForJobResponse> {
+		const { firstName, lastName, email, phone, summary, cv } = data;
+
+		const candidateData: Partial<CandidateData> = {
+			first_name: firstName ?? '',
+			last_name: lastName ?? '',
+			email: email ?? '',
+			mobile_number: phone ?? '',
+		};
+
+		// Only add summary and cv_link if they exist
+		if (summary) {
+			candidateData.summary = summary;
 		}
-		return this.http.post('/api/candidate-referral', data);
+		if (cv) {
+			candidateData.cv_link = cv;
+		}
+
+		return this.talentAcquisitionService.referCandidate({
+			jobseeker: candidateData as CandidateData,
+			job_post: jobPostId,
+		});
 	}
 
-	getCandidateReferral(id: string): Observable<any> {
-		return this.http.get(`/api/candidate-referral/${id}`);
+	// TODO: This method is not used in the current code, will user it when BE ready
+	getCandidateReferral(id: string): Observable<ReferCandidateResponse> {
+		return this.http.get<ReferCandidateResponse>(`/api/candidate-referral/${id}`);
 	}
-
-	// getMockedCandidateData() {
-	// 	return {
-	// 		firstName: 'John',
-	// 		lastName: 'Doe',
-	// 		email: 'john.doe@email.com',
-	// 		phone: '+970599123456',
-	// 		summary: 'A highly recommended candidate.',
-	// 		// cv: ... (handle CV as needed)
-	// 	};
-	// }
 }
