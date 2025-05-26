@@ -1791,27 +1791,6 @@ export class StageChecklistItemFormComponent implements OnInit {
 		return true;
 	}
 
-	getInCharge(checkListItem: any): string[] {
-		const inCharge = [];
-		const lastInchargeLevel = checkListItem?.inchargeLevels?.slice(-1)?.[0];
-		if (lastInchargeLevel?.uploadFromRecruiter) {
-			inCharge.push(IN_CHARGE.RECRUITER);
-		}
-		if (lastInchargeLevel?.uploadFromHiringManager) {
-			inCharge.push(IN_CHARGE.HIRING_MANAGER);
-		}
-		if (lastInchargeLevel?.uploadFromAgency) {
-			inCharge.push(IN_CHARGE.AGENCY);
-		}
-		if (lastInchargeLevel?.uploadFromCandidate) {
-			inCharge.push(IN_CHARGE.CANDIDATE);
-		}
-		if (lastInchargeLevel?.uploadFromOfficer) {
-			inCharge.push(IN_CHARGE.OFFICER);
-		}
-		return inCharge;
-	}
-
 	getCanConfirm(checkListItem: any): string[] {
 		const canConfirm: any[] = [];
 		this.hasApprovers = false;
