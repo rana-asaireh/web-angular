@@ -23,6 +23,7 @@ import { convertCamelToSnake } from '@shared/utilities/string';
 import {
 	DROPDOWN_VALUES,
 	DROPDOWN_VALUES_INPUTS,
+	DYNAMIC_DOCUMENT,
 	EMPLOYEE_EMAIL,
 	EXTENDED_INPUT_BUILDER_TYPES,
 	FORM_INPUT_BUILDER_TYPES,
@@ -73,6 +74,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 	@Input() showIsSensitiveDataCheckbox = false;
 	@Input() showIsJoiningDateCheckBox = false;
 	@Input() showIsJoiningDateTimeCheckBox = false;
+	@Input() showAddSignature = false;
 	@Input() showConfirmationMessageForSensitiveDataCheckbox = true;
 	@Input() showTranslatedLabels = false;
 	@Input() showVisibilityConfiguration = false;
@@ -80,6 +82,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 	isSensitiveCheckboxShown = false;
 	isJoiningDateCheckBoxShown = false;
 	isJoiningDateTimeCheckBoxShown = false;
+	isAddSignatureCheckBoxShown = false;
 	isSecondaryEmailCheckBoxShown = false;
 	selectedDropDownValue: DROPDOWN_VALUES | string | undefined;
 	selectedInputTypeValue: string | undefined;
@@ -379,6 +382,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 	});
 	joningDateCheckBox?: DynamicInput;
 	joningDateTimeCheckBox?: DynamicInput;
+	addSignature?: DynamicInput;
 	selectedJoiningDates?: SelectedDate[];
 	selectedJoiningDays?: number[];
 
@@ -549,6 +553,20 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			},
 		};
 	}
+
+	initializeAddSignature({ value }: { value: boolean }): void {
+		this.addSignature = {
+			key: 'add_signature',
+			label: 'settings.stages_builder.add_e_signature',
+			type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+			value,
+			config: {
+				labelClasses: 'font-weight-bold mx-1',
+				hideTopLabel: true,
+				removeControllerOnDestroy: true,
+			},
+		};
+	}
 	initializeSecondaryEmailCheckBox({ value }: { value: boolean }): void {
 		this.isSecondaryEmailCheckbox = {
 			key: 'is_secondary_email',
@@ -583,6 +601,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		this.initializeJoiningDateTimeCheckBox({
 			value: !!this.inputData?.is_joining_date_time,
 		});
+		this.initializeAddSignature({ value: !!this.inputData?.add_signature });
 		this.initializeSecondaryEmailCheckBox({ value: !!this.inputData?.config?.is_secondary_email });
 
 		// show sub/all input types options
@@ -694,6 +713,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		this.checkIfCanShowJoiningDateCheckbox();
 		this.checkIfCanShowJoiningDateTimeCheckbox();
 		this.checkIfCanSecondaryEmailCheckbox();
+		this.checkIfCanShowAddSignatureCheckbox();
 	}
 
 	checkIfCanShowSensitiveCheckbox(): void {
@@ -717,6 +737,12 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			this.showIsJoiningDateTimeCheckBox &&
 			this.inputBuilderInputs.DATE === this.formGroup.getRawValue().inputTypes;
 	}
+
+	checkIfCanShowAddSignatureCheckbox(): void {
+		this.isAddSignatureCheckBoxShown =
+			this.showAddSignature && this.formGroup.getRawValue().inputTypes === DYNAMIC_DOCUMENT;
+	}
+
 	checkIfCanSecondaryEmailCheckbox(): void {
 		this.isSecondaryEmailCheckBoxShown = EMPLOYEE_EMAIL === this.formGroup.getRawValue().inputTypes;
 	}
@@ -736,6 +762,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			'is_sensitive_data',
 			'is_joining_date',
 			'is_joining_date_time',
+			'add_signature',
 		].forEach(control => this.formGroup.removeControl(control));
 	}
 
@@ -921,6 +948,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		this.checkIfCanShowJoiningDateCheckbox();
 		this.checkIfCanShowJoiningDateTimeCheckbox();
 		this.checkIfCanSecondaryEmailCheckbox();
+		this.checkIfCanShowAddSignatureCheckbox();
 		this.inputTypeChanged.emit($event);
 	}
 

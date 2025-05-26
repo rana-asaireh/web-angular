@@ -47,7 +47,12 @@ import {
 	REFERENCE_CHECK,
 	VISA_MANAGEMENT,
 } from '@shared/constants/inputs';
-import { CHECKLIST_STATUS, CHECKLIST_STATUS_CODE, STAGE_ACTIONS } from '@shared/constants/stages';
+import {
+	CHECKLIST_INCHARGE_STATUS,
+	CHECKLIST_STATUS,
+	CHECKLIST_STATUS_CODE,
+	STAGE_ACTIONS,
+} from '@shared/constants/stages';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { ChecklistItemApproversModalComponent } from './checklist-item-approvers-modal/checklist-item-approvers-modal.component';
 import { APPROVAL_STATUS, DEFAULT_DATE_TIME_FORMAT } from '@shared/constants/general';
@@ -58,6 +63,7 @@ import { ApplicationDetailService } from '@modules/admin/talent-acquisition/appl
 import { JoiningDateFieldService } from '@shared/services/joining-date-field.service';
 import { generateDateObject } from '@shared/utilities/dates';
 import { ProfileSchemaService } from '@modules/v2/profile-v2/schemas/profile-schema.service';
+import { SignatureData } from '@shared/models/dynamic-document.model';
 
 @Component({
 	selector: 'hyr-checklist-item',
@@ -1109,7 +1115,11 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		return formattedResponse;
 	}
 
-	saveItem(extraPayload: any = {}): void {
+	saveItem(extraPayload: any = {}, signatureDetails?: SignatureData): void {
+		const answer = this.getInputDefinitionAnswers();
+		if (signatureDetails) {
+			answer[0] = { ...answer[0], ...signatureDetails };
+		}
 		this.isLoading = true;
 		const additionalData = this.prepareAdditionalData();
 		const updateChecklistItemPayload = {
@@ -1121,7 +1131,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			...(this.item.input_definition && {
 				input_definition: {
 					...this.item.input_definition,
-					answer: this.getInputDefinitionAnswers(),
+					answer,
 				},
 			}),
 			...extraPayload,
@@ -1208,26 +1218,43 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			.finally();
 	}
 
+	private isSignatureRequiredForUser(): boolean {
+		if (!this.item.input_definition?.add_signature) {
+			return false;
+		}
+		const { incharge_levels: inchargeLevels = [] } = this.item || {};
+		const lastIncharge = inchargeLevels?.[inchargeLevels?.length - 1];
+		const lastStatus = lastIncharge?.status;
+		const roles = this.mapUserTypeToIncharge();
+		const { PENDING, COMPLETED } = CHECKLIST_INCHARGE_STATUS;
+
+		const isUserInCharge = lastIncharge?.incharge?.some(i => roles.some(r => r.toLowerCase() === i.toLowerCase()));
+
+		return (
+			!!lastIncharge &&
+			(isUserInCharge || this.isSuperAdmin) &&
+			// If there's only one incharge level, the backend doesn't return a status for it
+			// So we treat it as eligible without checking status
+			(inchargeLevels?.length === 1 || [PENDING, COMPLETED].includes(lastStatus || ''))
+		);
+	}
+
 	openDynamicDocumentModal(): void {
-		const modal = this.modalService.open(DynamicDocumentModalComponent, {
-			size: 'xl',
-			centered: true,
-		});
+		const modal = this.modalService.open(DynamicDocumentModalComponent, { size: 'xl' });
 		modal.componentInstance.readOnly = !this.isEnabledChecklistItem();
 		modal.componentInstance.application = this.application;
 		modal.componentInstance.checkListItem = this.item;
 		modal.componentInstance.currentStage = this.currentStage;
 		modal.componentInstance.hospital = this.itemValue?.hospital;
+		modal.componentInstance.addSignature = this.isSignatureRequiredForUser();
 		modal.result
 			.then(
-				(result: { answer: any; document_content?: string }) => {
+				(result: { answer: any; document_content?: string; signatureData?: SignatureData }) => {
 					if (this.item.input_definition) {
-						this.item.input_definition.answer = result.answer;
-						this.saveItem({
-							document_content: result.document_content,
-						});
-						// check if submit pdf is clicked
-						if (result.document_content) {
+						const { answer, document_content, signatureData } = result;
+						this.item.input_definition.answer = answer;
+						this.saveItem({ document_content }, signatureData);
+						if (document_content) {
 							this.documentUpdated.emit({ count: 1, type: 'updateCounter' });
 						}
 					}

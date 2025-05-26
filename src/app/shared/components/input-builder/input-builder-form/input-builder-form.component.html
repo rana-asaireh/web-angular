@@ -30,6 +30,11 @@
 						[formGroup]="formGroup"
 						(checkboxUpdated)="onJoiningCheckboxChange({ isJoiningDate: false })"
 					></hyr-dynamic-input-painter>
+					<hyr-dynamic-input-painter
+						*ngIf="isAddSignatureCheckBoxShown"
+						[inputData]="addSignature"
+						[formGroup]="formGroup"
+					></hyr-dynamic-input-painter>
 				</div>
 			</div>
 			<hyr-form-input
