@@ -538,6 +538,46 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				},
 			},
 			{
+				config: {
+					checkboxListClasses: 'flex-column filter-style-wrapper',
+					cachedOptions: [],
+					hideTopLabel: true,
+				},
+				key: 'referred_by',
+				label: 'referred_by',
+				options: [
+					// dummy data for testing - will remove them when BE is ready
+					{
+						_id: '1',
+						option: 'hussein_tirawi',
+						label: 'Hussein Tirawi',
+					},
+					{
+						_id: '2',
+						option: 'abdullah_al_ghoul',
+						label: 'Abdullah Al Ghoul',
+					},
+					{
+						_id: '3',
+						option: 'nasser_al_jabri',
+						label: 'Nasser Al Jabri',
+					},
+					{
+						_id: '4',
+						option: 'dana_test',
+						label: 'Dana Test',
+					},
+				],
+				// TODO: Uncomment when BE is ready
+				// dropdown_values_key: DROPDOWN_VALUES.REFERRED_BY,
+				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				answer: [],
+				schemaConfig: {
+					dependsOnWebsiteSettingKeys: ['internal_database'],
+					fieldVisibilityDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
+				},
+			},
+			{
 				config: { min: 0, max: 50000, hideTopLabel: true },
 				key: 'base_salary',
 				label: 'base_salary',
