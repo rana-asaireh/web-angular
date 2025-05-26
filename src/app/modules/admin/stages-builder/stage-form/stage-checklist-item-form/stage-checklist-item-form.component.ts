@@ -1801,20 +1801,6 @@ export class StageChecklistItemFormComponent implements OnInit {
 	}
 
 	isCanApproveRequired(): boolean {
-		if (this.showCanApprove) {
-			const formValue = this.form?.getRawValue();
-			const inCharge = this.getInCharge(formValue);
-			if (inCharge.length > 1 || formValue?.inchargeLevels?.length > 1) {
-				return true;
-			}
-			if (
-				inCharge.length === 1 &&
-				!inCharge.includes(IN_CHARGE.RECRUITER) &&
-				!inCharge.includes(IN_CHARGE.OFFICER)
-			) {
-				return true;
-			}
-		}
 		const isMultiLevelApprovers = !!this.form?.value.is_multi_levels_approvers;
 		if (isMultiLevelApprovers) {
 			return !this.isApproversLevelsSelected();
@@ -1834,27 +1820,6 @@ export class StageChecklistItemFormComponent implements OnInit {
 			);
 		}
 		return true;
-	}
-
-	getInCharge(checkListItem: any): string[] {
-		const inCharge = [];
-		const lastInchargeLevel = checkListItem?.inchargeLevels?.slice(-1)?.[0];
-		if (lastInchargeLevel?.uploadFromRecruiter) {
-			inCharge.push(IN_CHARGE.RECRUITER);
-		}
-		if (lastInchargeLevel?.uploadFromHiringManager) {
-			inCharge.push(IN_CHARGE.HIRING_MANAGER);
-		}
-		if (lastInchargeLevel?.uploadFromAgency) {
-			inCharge.push(IN_CHARGE.AGENCY);
-		}
-		if (lastInchargeLevel?.uploadFromCandidate) {
-			inCharge.push(IN_CHARGE.CANDIDATE);
-		}
-		if (lastInchargeLevel?.uploadFromOfficer) {
-			inCharge.push(IN_CHARGE.OFFICER);
-		}
-		return inCharge;
 	}
 
 	getCanConfirm(checkListItem: any): string[] {
