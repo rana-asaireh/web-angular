@@ -802,4 +802,41 @@ export class DashboardV2Service {
 	destroyApiCall(): void {
 		this.isDestroyed.next(true);
 	}
+
+	openReferredCandidatesModal(): NgbModalRef {
+		const modal = this.modalReference.open(DashboardModalComponent, {
+			modalDialogClass: 'modal-w-full',
+			centered: true,
+		});
+		modal.componentInstance.title = 'dashboard.referred_candidates';
+		modal.componentInstance.searchPlaceholder = 'dashboard.search_by_candidate_name';
+		modal.componentInstance.columns = [
+			{
+				header: 'dashboard.candidate_id',
+				key: 'candidate_id',
+			},
+			{
+				header: 'dashboard.candidate_name_v2',
+				key: 'candidate_name',
+			},
+			{
+				header: 'dashboard.referred_by',
+				key: 'referred_by',
+			},
+			{
+				header: 'dashboard.job_title',
+				key: 'job_title',
+			},
+			{
+				header: 'dashboard.current_status',
+				key: 'current_status',
+			},
+			{
+				header: 'dashboard.candidate_profile',
+				key: 'candidate_profile',
+			},
+		];
+		modal.componentInstance.loading = false;
+		return modal;
+	}
 }

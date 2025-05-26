@@ -425,6 +425,12 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 						icon: 'ri-briefcase-fill',
 						status: DASHBOARD_JOB_STATUS.PUBLISHED_ACTIVE,
 					},
+					{
+						description: 'dashboard.total_no_of_referred_candidates',
+						total: this.allData?.total_referred_candidates,
+						icon: 'ri-list-check-3',
+						status: DASHBOARD_JOB_STATUS.REFERRED_CANDIDATES,
+					},
 				];
 
 				this.applicationsStats = [
@@ -590,6 +596,11 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 	}
 
 	openDashboardModal(status: string): void {
+		if (status === DASHBOARD_JOB_STATUS.REFERRED_CANDIDATES) {
+			this.openReferredCandidatesModal();
+			return;
+		}
+
 		if (status === DASHBOARD_JOB_STATUS.TRANSFER) {
 			this.modal = this.dashboardV2Service.openJobApplicationsModal('dashboard.' + status + '_applications');
 			this.initApplications();
@@ -1109,6 +1120,46 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 			this.socialMediaSettings,
 		);
 		this.hasJobSourcingData = !this.jobSourcingDetails.length;
+	}
+
+	openReferredCandidatesModal(): void {
+		const modal = this.dashboardV2Service.openReferredCandidatesModal();
+		modal.componentInstance.loading = true;
+
+		// Dummy data for testing
+		const dummyData = [
+			{
+				candidate_id: 'CAND-001',
+				candidate_name: 'Hussein Tirawi',
+				referred_by: 'Abdullah Al-Sayed',
+				job_title: 'Software Engineer',
+				current_status: 'Interviewing Phase',
+				candidate_profile: {
+					isButton: true,
+					icon: 'ri-eye-fill',
+					clicked: () => {
+						window.open(`/admin/talent-acquisition/candidate-search/profile/CAND-001`);
+					},
+				},
+			},
+			{
+				candidate_id: 'CAND-002',
+				candidate_name: 'Mohammad Al-Fayez',
+				referred_by: 'Sara Ahmed',
+				job_title: 'Product Manager',
+				current_status: 'Review',
+				candidate_profile: {
+					isButton: true,
+					icon: 'ri-eye-fill',
+					clicked: () => {
+						window.open(`/admin/talent-acquisition/candidate-search/profile/CAND-002`);
+					},
+				},
+			},
+		];
+
+		modal.componentInstance.rows = dummyData;
+		modal.componentInstance.loading = false;
 	}
 
 	ngOnDestroy() {
