@@ -1528,7 +1528,8 @@ export class StageChecklistItemFormComponent implements OnInit {
 		if (
 			((this.hasInchargeRecruiter || this.hasInchargeHiringManager || this.hasInchargeOfficer) &&
 				(!this.form?.value?.document || !this.form?.value?.two_way_upload)) ||
-			(this.form?.value?.document && this.form?.value?.two_way_upload)
+			(this.form?.value?.document && this.form?.value?.two_way_upload) ||
+			this.selectedInputType === REFERENCE_CHECK
 		) {
 			const emails = [];
 			if (
@@ -1571,7 +1572,8 @@ export class StageChecklistItemFormComponent implements OnInit {
 				(this.form?.value?.document &&
 					this.form?.value?.two_way_upload &&
 					this.form?.value.level1_incharge.includes(IN_CHARGE.CANDIDATE) &&
-					this.form.value?.move_next_stage_candidate_custom_email))
+					this.form.value?.move_next_stage_candidate_custom_email) ||
+				this.selectedInputType === REFERENCE_CHECK)
 		) {
 			customEmail.push({
 				action: EMAIL_ACTION.MOVE_TO_NEXT_STAGE,
