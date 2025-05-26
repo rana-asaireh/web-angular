@@ -1770,20 +1770,6 @@ export class StageChecklistItemFormComponent implements OnInit {
 	}
 
 	isCanApproveRequired(): boolean {
-		if (this.showCanApprove) {
-			const formValue = this.form?.getRawValue();
-			const inCharge = this.getInCharge(formValue);
-			if (inCharge.length > 1 || formValue?.inchargeLevels?.length > 1) {
-				return true;
-			}
-			if (
-				inCharge.length === 1 &&
-				!inCharge.includes(IN_CHARGE.RECRUITER) &&
-				!inCharge.includes(IN_CHARGE.OFFICER)
-			) {
-				return true;
-			}
-		}
 		const isMultiLevelApprovers = !!this.form?.value.is_multi_levels_approvers;
 		if (isMultiLevelApprovers) {
 			return !this.isApproversLevelsSelected();
