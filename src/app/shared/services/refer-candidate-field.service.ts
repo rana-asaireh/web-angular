@@ -1,18 +1,17 @@
 import { Injectable } from '@angular/core';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
-import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { TalentAcquisitionService } from '@modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { CandidateData } from '@shared/models/agency.model';
 import { UploadCandidateCVForJobResponse } from '@shared/models/applicant';
-import { ReferCandidateResponse, SaveCandidateReferralParams } from '@shared/models/job-post.model';
+import { SaveCandidateReferralParams } from '@shared/models/job-post.model';
 import { ReferredCandidate } from '@shared/models/job-post.model';
 import { map } from 'rxjs/operators';
 
 @Injectable({ providedIn: 'root' })
 export class ReferCandidateFieldService {
-	constructor(private http: HttpClient, private talentAcquisitionService: TalentAcquisitionService) {}
+	constructor(private talentAcquisitionService: TalentAcquisitionService) {}
 
 	getReferCandidateFields(): DynamicInput[] {
 		return [
@@ -91,10 +90,5 @@ export class ReferCandidateFieldService {
 		return this.talentAcquisitionService
 			.getAllReferredCandidates()
 			.pipe(map(data => (Array.isArray(data) ? data : data.docs)));
-	}
-
-	// TODO: This method is not used in the current code, will user it when BE ready
-	getCandidateReferral(id: string): Observable<ReferCandidateResponse> {
-		return this.http.get<ReferCandidateResponse>(`/api/candidate-referral/${id}`);
 	}
 }
