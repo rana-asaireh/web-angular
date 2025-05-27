@@ -526,18 +526,18 @@ export class InterviewService {
 		let invalidTime = false;
 
 		if (formValue.interviewTimeType === INTERVIEW_TIME_TYPE.FIXED) {
-			invalidTime = formValue.time?.hourIn12Format === '00';
-			filteredTimes = [yearMonthDay(formValue.date) + 'T' + hoursMinutesSeconds(formValue.time)];
+			const { time, date } = formValue;
+			invalidTime = time?.hourIn12Format === '00';
+			filteredTimes = [yearMonthDay(date) + 'T' + hoursMinutesSeconds(time)];
 		} else {
 			Object.keys(selectedDates).forEach(date => {
-				if (selectedDates[date]) {
-					selectedDates[date].slots.value.forEach((slotTime: { time: IFullNgbTimeStruct }) => {
-						invalidTime = invalidTime ? invalidTime : slotTime?.time?.hourIn12Format === '00';
-						filteredTimes.push(
-							yearMonthDay(selectedDates[date]) + 'T' + hoursMinutesSeconds(slotTime.time),
-						);
-					});
+				if (!selectedDates[date]?.slots?.value) {
+					return;
 				}
+				selectedDates[date].slots.value.forEach((slotTime: { time: IFullNgbTimeStruct }) => {
+					invalidTime = invalidTime || slotTime?.time?.hourIn12Format === '00';
+					filteredTimes.push(yearMonthDay(selectedDates[date]) + 'T' + hoursMinutesSeconds(slotTime.time));
+				});
 			});
 		}
 
@@ -554,7 +554,6 @@ export class InterviewService {
 		formValue: any;
 		selectedDates: SelectedDates;
 	}): Observable<void> {
-		console.log('checkInterviewersAvailability', formValue, selectedDates);
 		return new Observable(subscriber => {
 			if (!this.websiteSettings.microsoft_settings?.enabled) {
 				return subscriber.next();
