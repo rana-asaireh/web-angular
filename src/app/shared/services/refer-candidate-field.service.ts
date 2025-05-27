@@ -7,6 +7,8 @@ import { TalentAcquisitionService } from '@modules/admin/talent-acquisition/serv
 import { CandidateData } from '@shared/models/agency.model';
 import { UploadCandidateCVForJobResponse } from '@shared/models/applicant';
 import { ReferCandidateResponse, SaveCandidateReferralParams } from '@shared/models/job-post.model';
+import { ReferredCandidate } from '@shared/models/job-post.model';
+import { map } from 'rxjs/operators';
 
 @Injectable({ providedIn: 'root' })
 export class ReferCandidateFieldService {
@@ -83,6 +85,12 @@ export class ReferCandidateFieldService {
 			jobseeker: candidateData as CandidateData,
 			job_post: jobPostId,
 		});
+	}
+
+	getAllReferredCandidates(): Observable<ReferredCandidate[]> {
+		return this.talentAcquisitionService
+			.getAllReferredCandidates()
+			.pipe(map(data => (Array.isArray(data) ? data : data.docs)));
 	}
 
 	// TODO: This method is not used in the current code, will user it when BE ready

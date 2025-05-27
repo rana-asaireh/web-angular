@@ -543,6 +543,7 @@ export const apiPaths = {
 			postAComment: `${environment.apiPath}/job-applications/{applicationId}/comment`,
 			uploadCandidateCV: `${environment.apiPath}/job-applications/apply-for-jobseeker`,
 			referCandidate: `${environment.apiPath}/job-applications/refer-candidate`,
+			referredCandidates: `${environment.apiPath}/job-seeker/referred-candidates`,
 			getApplicantAnalysis: environment.apiPath + '/job-post/{id}/statistics',
 			bulkFeedBack: environment.apiPath + '/job-applications/bulk-feedback',
 			bulkFeedBackDownloadTemplate: `${environment.apiPath}/job-applications/bulk-feedback-template-download`,

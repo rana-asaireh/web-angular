@@ -515,3 +515,35 @@ export interface ReferCandidateResponse {
 	jobseeker: string;
 	job_application: string;
 }
+
+export interface ReferredCandidate {
+	candidate_id: string;
+	candidate_name: string;
+	job_title: string;
+	profile_picture: string;
+	current_status: string;
+	referred_date: string;
+	application_status: string;
+	totalDocs?: number;
+}
+
+export interface ReferredCandidateResponse {
+	jobseeker?: {
+		id?: string;
+		_id?: string;
+		full_name?: string;
+		profile_picture?: string;
+	};
+	job_post?: {
+		basic_details?: {
+			title?: string;
+		};
+	};
+	current_stage?: {
+		stage?: {
+			name?: string;
+		};
+	};
+	updated_at?: string;
+	current_status?: string;
+}

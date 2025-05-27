@@ -1416,6 +1416,17 @@ export class SettingsFormComponent implements OnInit {
 		},
 	};
 
+	hideReferredCandidatesFromCandidateSide: DynamicInput = {
+		key: 'hide_referred_candidates_from_candidate_side',
+		label: 'technical_settings.hide_referred_candidates_from_candidate_side',
+		value: false,
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
+
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
 		private technicalSettingsService: TechnicalSettingsService,
@@ -1824,6 +1835,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_auto_bcc_recruiters_on_candidate_emails,
 				enable_print_interview_details,
 				enable_testing_mode,
+				hide_referred_candidates_from_candidate_side,
 			} = websiteSettings;
 			let formValue: any = {};
 			this.isMultiEmployerEnable = {
@@ -2093,6 +2105,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.enable_salary_position = enable_salary_position;
 			formValue.enable_print_interview_details = enable_print_interview_details;
 			formValue.enable_testing_mode = enable_testing_mode;
+			formValue.hide_referred_candidates_from_candidate_side = hide_referred_candidates_from_candidate_side;
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
 			this.companyDomain = {
@@ -2439,6 +2452,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_salary_position,
 				enable_print_interview_details,
 				enable_testing_mode,
+				hide_referred_candidates_from_candidate_side,
 			} = this.formGroup.value;
 
 			const {
@@ -2691,6 +2705,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_salary_position,
 				enable_print_interview_details,
 				enable_testing_mode,
+				hide_referred_candidates_from_candidate_side: !!hide_referred_candidates_from_candidate_side,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(
 				() => {

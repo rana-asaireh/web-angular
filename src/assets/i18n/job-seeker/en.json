@@ -369,6 +369,8 @@
         "phone": "Phone",
         "upload_now": "Upload Now",
         "candidate_referred_successfully": "Candidate referred successfully",
-        "error_referring_candidate": "Error referring candidate"
+        "error_referring_candidate": "Error referring candidate",
+        "referred_candidates": "Referred Candidates",
+        "last_update": "Last Update"
     }
 }

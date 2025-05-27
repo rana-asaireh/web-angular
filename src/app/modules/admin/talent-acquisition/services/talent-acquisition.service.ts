@@ -50,7 +50,7 @@ import { isNotNullable } from '@shared/utilities/object';
 import { ApplicantHistory } from '@shared/models/applicant-history';
 import { ApplicationTeamFeedsModalComponent } from '../application-page/application-sub-stages/application-team-feeds-modal/application-team-feeds-modal.component';
 import { Tag } from '@shared/models/tag.model';
-import { ExportableFieldsType } from '@shared/models/job-post.model';
+import { ExportableFieldsType, ReferredCandidate } from '@shared/models/job-post.model';
 import { ApiResponse } from '@shared/models/api-response';
 import { RatingPayload } from '@shared/models/ratings.model';
 import { ApplicationDocumentsModalComponent } from '../application-page/application-sub-stages/application-documents/application-documents-modal.component';
@@ -1217,5 +1217,16 @@ export class TalentAcquisitionService {
 			apiPaths.admin.talentAcquisition.getReferenceCheckEasyApproval.replace('{application_id}', applicationId),
 			{ reference_email, reference_feedback, checklist_id },
 		);
+	}
+
+	getAllReferredCandidates(params?: {
+		[param: string]: string | number | boolean;
+	}): Observable<ReferredCandidate[] | { docs: ReferredCandidate[]; totalDocs: number }> {
+		return this.http
+			.get<ReferredCandidate[] | { docs: ReferredCandidate[]; totalDocs: number }>(
+				`${apiPaths.admin.talentAcquisition.referredCandidates}`,
+				params ? { params } : {},
+			)
+			.pipe(map(data => data));
 	}
 }

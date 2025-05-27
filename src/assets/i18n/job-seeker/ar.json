@@ -372,6 +372,7 @@
         "phone": "رقم الهاتف",
         "upload_now": "تحميل الآن",
         "candidate_referred_successfully": "تم توصية المرشح بنجاح",
-        "error_referring_candidate": "خطأ في توصية المرشح"
+        "error_referring_candidate": "خطأ في توصية المرشح",
+        "last_update": "آخر تحديث"
     }
 }
