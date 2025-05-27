@@ -5,7 +5,6 @@ import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { AiCvParsingService } from '@v2/ai-cv-parsing/ai-cv-parsing-service.service';
 import { ReferCandidateFieldService } from '@shared/services/refer-candidate-field.service';
-import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { ReferCandidateFormValue } from '@shared/models/job-post.model';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -17,7 +16,7 @@ import { TranslateService } from '@ngx-translate/core';
 })
 export class ReferCandidateModalComponent implements OnInit {
 	@Input() initialData: ReferCandidateFormValue | null = null;
-	@Input() websiteSettings?: WebsiteSettings;
+	websiteSettings?: WebsiteSettings;
 	@Input() customizedRequiredFieldsValidations: { [key: string]: boolean } = {};
 
 	formGroup: FormGroup = new FormGroup({});
@@ -33,7 +32,6 @@ export class ReferCandidateModalComponent implements OnInit {
 		public activeModal: NgbActiveModal,
 		private aiCvParsingService: AiCvParsingService,
 		private referCandidateFieldService: ReferCandidateFieldService,
-		public websiteSettingsService: WebsiteSettingsService,
 		private toastService: ToastService,
 		private translateService: TranslateService,
 	) {}
