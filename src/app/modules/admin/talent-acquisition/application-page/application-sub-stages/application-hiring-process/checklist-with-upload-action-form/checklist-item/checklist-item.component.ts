@@ -678,10 +678,10 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 						this.checklistItemService.isCurrentUserIncharge({ checklistItem: this.item })
 					);
 				const isCurrentUserDidTheLastAction =
-					this.lastAction.created_by._id?._id === this.currentUserObject?._id &&
-					(isDynamicDocument ||
-						(this.lastAction.response?.status === CHECKLIST_STATUS_CODE.REJECTED &&
-							!!this.lastAction?.file));
+					this.lastAction.created_by._id?._id === this.currentUserObject?._id ||
+					!isDynamicDocument ||
+					isDynamicDocument ||
+					(this.lastAction.response?.status === CHECKLIST_STATUS_CODE.REJECTED && !!this.lastAction?.file);
 				if (this.item.can_confirm?.length) {
 					return (
 						isCurrentUserDidTheLastAction ||
