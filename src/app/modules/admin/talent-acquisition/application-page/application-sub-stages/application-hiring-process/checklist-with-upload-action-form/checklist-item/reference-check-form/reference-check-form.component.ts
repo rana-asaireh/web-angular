@@ -52,6 +52,22 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 			autoResize: true,
 		},
 	};
+	companyNameInputData: DynamicInput = {
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+		key: 'reference_company_name',
+		label: 'talent_acquisition.company_name',
+	};
+	jobTitleInputData: DynamicInput = {
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+		key: 'reference_job_title',
+		label: 'talent_acquisition.job_title',
+	};
+	mobileNumberInputData: DynamicInput = {
+		type: INPUT_BUILDER_TYPES.PHONE,
+		key: 'reference_phone_number',
+		label: 'talent_acquisition.mobile_number',
+	};
+
 	maximumNumberOfReferences = 1;
 	isFirstLevelInCharge = false;
 	isSecondLevelInCharge = false;
@@ -78,30 +94,56 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 		} else {
 			answer.forEach(item => {
 				const referenceCheckFormData = item.split(',');
+
 				if (referenceCheckFormData?.length === 3 || referenceCheckFormData?.[3] === 'submitted') {
 					this.completedForms.push(true);
 				} else {
 					this.completedForms.push(false);
 				}
-				const [referrerNameValue, referrerEmailValue, referrerFeedbackValue] = referenceCheckFormData;
-				this.addFormArrayToFormGroup({ referrerNameValue, referrerEmailValue, referrerFeedbackValue });
+
+				const [
+					referrerNameValue,
+					referrerEmailValue,
+					referrerFeedbackValue,
+					companyNameValue,
+					jobTitleValue,
+					mobileNumberValue,
+				] = referenceCheckFormData;
+
+				this.addFormArrayToFormGroup({
+					referrerNameValue,
+					referrerEmailValue,
+					referrerFeedbackValue,
+					companyNameValue,
+					jobTitleValue,
+					mobileNumberValue,
+				});
 			});
 		}
 	}
 
-	private addFormArrayToFormGroup({
+	addFormArrayToFormGroup({
 		referrerNameValue,
 		referrerEmailValue,
 		referrerFeedbackValue,
+		companyNameValue,
+		jobTitleValue,
+		mobileNumberValue,
 	}: {
 		referrerNameValue?: string;
 		referrerEmailValue?: string;
 		referrerFeedbackValue?: string;
+		companyNameValue?: string;
+		jobTitleValue?: string;
+		mobileNumberValue?: string;
 	}) {
 		const formToAdd = this.fb.group({
 			[this.referrerName.key]: [referrerNameValue ?? '', Validators.required],
 			[this.referrerEmail.key]: [referrerEmailValue ?? '', [Validators.required, Validators.email]],
 			...(this.lastAction && { [this.referrerFeedback.key]: [referrerFeedbackValue ?? '', Validators.required] }),
+			[this.companyNameInputData.key]: [{ value: companyNameValue ?? '', disabled: true }],
+			[this.jobTitleInputData.key]: [{ value: jobTitleValue ?? '', disabled: true }],
+			[this.mobileNumberInputData.key]: [{ value: mobileNumberValue ?? '', disabled: true }],
 		});
 		this.referrerFormArray.push(formToAdd);
 	}

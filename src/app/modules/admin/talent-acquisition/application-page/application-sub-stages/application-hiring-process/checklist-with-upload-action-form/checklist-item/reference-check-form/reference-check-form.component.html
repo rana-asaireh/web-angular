@@ -1,3 +1,4 @@
+<!-- reference-check-form.component.html -->
 <h6 class="font-weight-bold mb-3">{{ 'talent_acquisition.reference_check' | translate }}</h6>
 <div class="d-flex flex-wrap mx-n2 row-gap-2">
 	<ng-container *ngFor="let referrerForm of referrerFormArray.controls; let last = last; let index = index">
@@ -21,6 +22,34 @@
 			[disabled]="!enabledChecklistItem || isSecondLevelInCharge || completedForms[index]"
 			class="col-lg-6 px-2"
 		></hyr-dynamic-input-painter>
+		<hyr-dynamic-input-painter
+			*ngIf="referrerForm.get('company_name')?.value"
+			[inputData]="companyNameInputData"
+			[formGroup]="$any(referrerForm)"
+			[disabled]="true"
+			class="col-lg-6 px-2"
+		></hyr-dynamic-input-painter>
+		<hyr-dynamic-input-painter
+			*ngIf="referrerForm.get('job_title')?.value"
+			[inputData]="jobTitleInputData"
+			[formGroup]="$any(referrerForm)"
+			[disabled]="true"
+			class="col-lg-6 px-2"
+		></hyr-dynamic-input-painter>
+		<hyr-dynamic-input-painter
+			*ngIf="referrerForm.get('mobile_number')?.value"
+			[inputData]="mobileNumberInputData"
+			[formGroup]="$any(referrerForm)"
+			[disabled]="true"
+			class="col-lg-6 px-2"
+		></hyr-dynamic-input-painter>
+		<!--        <hyr-dynamic-input-painter-->
+		<!--            *ngIf="referrerForm.get('submission_date')?.value"-->
+		<!--            [inputData]="submissionDateInputData"-->
+		<!--            [formGroup]="$any(referrerForm)"-->
+		<!--            [disabled]="true"-->
+		<!--            class="col-lg-6 px-2"-->
+		<!--        ></hyr-dynamic-input-painter>-->
 		<hyr-dynamic-input-painter
 			*ngIf="lastAction && !isCandidate"
 			[inputData]="referrerFeedback"

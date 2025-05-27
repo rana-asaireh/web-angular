@@ -41,7 +41,7 @@ export class EditorService {
 			...(this.language === LANGUAGE.AR && { language: 'ar' }),
 			elementpath: false,
 			init_instance_callback: editor => this.onReady({ editor }),
-			images_upload_handler: (blobInfo, success, failure) =>
+			images_upload_handler: (blobInfo?: any, success?: any, failure?: any) =>
 				this.getImagesUploadHandler({ blobInfo, success, failure }),
 			urlconverter_callback: (url: string, node: any) => {
 				if (node === 'img' && shouldConvertUrl) {
