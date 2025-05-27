@@ -145,7 +145,11 @@ export class JobStageListComponent implements OnInit, OnChanges, OnDestroy {
 			...this.stagesDropdown,
 			options: this.getStagesDropdownOptions({ stageList: this.stageList }),
 		};
-		const selectedStages: Stage[] = isCopy && this.stageClone.length ? [...this.stageClone] : [...this.stageList];
+		const validStageIds = new Set(this.stageList.map(stage => stage._id));
+		const selectedStages: Stage[] =
+			isCopy && this.stageClone.length
+				? this.stageClone.filter(stage => validStageIds.has(stage._id))
+				: [...this.stageList];
 
 		if (this.isInviewsEnabled) {
 			this.changeInviewsStages(selectedStages);
