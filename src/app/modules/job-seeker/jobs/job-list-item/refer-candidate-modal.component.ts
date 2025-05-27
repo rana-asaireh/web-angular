@@ -59,7 +59,10 @@ export class ReferCandidateModalComponent implements OnInit {
 
 	initializeCvInput(): void {
 		const modalRefStub = { componentInstance: {} } as any;
-		this.aiCvParsingService.generateUploadCvModalInputSchema({ modalReference: modalRefStub });
+		this.aiCvParsingService.generateUploadCvModalInputSchema({
+			modalReference: modalRefStub,
+			validations: { exists: false },
+		});
 		this.cvInput = modalRefStub.componentInstance.inputs[0];
 	}
 
