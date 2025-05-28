@@ -12,7 +12,7 @@ import {
 } from '@angular/core';
 import { Applicant, JobSeeker } from '@shared/models/applicant';
 import { JobsService } from 'src/app/modules/job-seeker/jobs/services/jobs.service';
-import { InterviewGETModel, Slot, RescheduleInterviewBody } from '@shared/models/interview.model';
+import { InterviewGETModel, Slot, RescheduleInterviewBody, SuggestedDate } from '@shared/models/interview.model';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { FormGroup } from '@angular/forms';
@@ -71,7 +71,7 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 	@Output() suggestDatesSubmitted: EventEmitter<void> = new EventEmitter();
 	@ViewChild('interviewDateTimePopup') interviewDateTimePopup: any;
 	selectedInterview: InterviewGETModel | null = null;
-	rescheduleInterviewActionModal!: NgbModalRef;
+	InterviewActionModal!: NgbModalRef;
 	dateTimeDetailsForInterviewModalReference: any;
 	RESCHEDULE_INTERVIEW_STATUS = RESCHEDULE_INTERVIEW_STATUS;
 	isLoading = false;
@@ -276,21 +276,21 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 	}
 
 	closeModal(): void {
-		this.rescheduleInterviewActionModal.close();
+		this.InterviewActionModal.close();
 	}
 
-	setRescheduleInterviewActionModalLoading({ isLoading }: { isLoading: boolean }) {
-		this.rescheduleInterviewActionModal.componentInstance.isLoading = isLoading;
+	setInterviewActionModalLoading({ isLoading }: { isLoading: boolean }) {
+		this.InterviewActionModal.componentInstance.isLoading = isLoading;
 	}
 
 	rescheduleInterview(): void {
-		this.rescheduleInterviewActionModal = this.modalService.open(AcceptProfileModalComponent);
-		const { componentInstance } = this.rescheduleInterviewActionModal;
+		this.InterviewActionModal = this.modalService.open(AcceptProfileModalComponent);
+		const { componentInstance } = this.InterviewActionModal;
 		componentInstance.fromCandidateSite = true;
 		componentInstance.isApproveReasonRequired = true;
 		componentInstance.shouldShowDeleteForSuggestedDate = true;
 		componentInstance.onAcceptReject = (data: RescheduleInterviewBody) => {
-			this.setRescheduleInterviewActionModalLoading({ isLoading: true });
+			this.setInterviewActionModalLoading({ isLoading: true });
 			this.interviewService
 				.rescheduleInterview(this.interview._id, data)
 				.subscribe(() => {
@@ -301,7 +301,7 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 					this.closeModal();
 				})
 				.add(() => {
-					this.setRescheduleInterviewActionModalLoading({ isLoading: false });
+					this.setInterviewActionModalLoading({ isLoading: false });
 				});
 		};
 	}
@@ -365,33 +365,34 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 	rejectInterview(): void {
 		const title = 'job_seeker.reject_interview';
 		const submitLabel = 'others.reject';
-
-		this.openInterviewModal({
+		this.InterviewActionModal = this.openInterviewModal({
 			action: INTERVIEWS_ACTION.REJECT,
 			title,
 			submitLabel,
-		})
-			.then(result => {
-				const { reason, extra_fields, dates, timezone } = result ?? {};
-				const interviewRejectReason = reason ?? this.reasonForm.value.reason;
-
-				this.handleInterviewAction({
-					action: 'reject',
-					selectedSlot: null,
-					reason: interviewRejectReason,
-					extraFieldValues: extra_fields,
-					...(dates &&
-						timezone && {
-							rescheduleData: {
-								dates,
-								timezone,
-							},
-						}),
-				});
-			})
-			.catch(() => {
-				this.interviewModalClosed.emit();
+		});
+		this.InterviewActionModal.componentInstance.onAcceptReject = (rescheduleInterviewData: {
+			reason: string;
+			dates?: Date[];
+			timezone?: string;
+			extra_fields?: { [key: string]: string | number };
+		}): void => {
+			const { reason, extra_fields, dates, timezone } = rescheduleInterviewData ?? {};
+			const interviewRejectReason = reason ?? this.reasonForm.value.reason;
+			this.setInterviewActionModalLoading({ isLoading: true });
+			this.handleInterviewAction({
+				action: 'reject',
+				selectedSlot: null,
+				reason: interviewRejectReason,
+				extraFieldValues: extra_fields,
+				...(dates &&
+					timezone && {
+						rescheduleData: {
+							dates,
+							timezone,
+						},
+					}),
 			});
+		};
 	}
 
 	reasonFormSubmitted(modal: NgbActiveModal): void {
@@ -448,20 +449,22 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 	}
 
 	rejectBulkInterview(): void {
-		const modalRef = this.isCandidateSuggestedInterviewDatesEnabled
+		this.InterviewActionModal = this.isCandidateSuggestedInterviewDatesEnabled
 			? this.interviewService.openAcceptProfileModal()
 			: this.interviewService.openRejectionModal({ reasonForm: this.reasonForm });
-		modalRef.result
-			.then(rescheduleInterviewData => {
-				this.interviewService.rejectInterview({
-					easyApproval: this.easyApproval,
-					interviewSlot: this.interviewSlot,
-					jobItem: this.jobItem,
-					reason: this.reasonForm.value.reason,
-					...(this.isCandidateSuggestedInterviewDatesEnabled && { rescheduleInterviewData }),
-				});
-			})
-			.catch(() => {});
+		this.InterviewActionModal.componentInstance.onAcceptReject = (rescheduleInterviewData: SuggestedDate): void => {
+			this.setInterviewActionModalLoading({ isLoading: true });
+			this.interviewService.rejectInterview({
+				easyApproval: this.easyApproval,
+				interviewSlot: this.interviewSlot,
+				jobItem: this.jobItem,
+				reason: this.reasonForm.value.reason,
+				...(this.isCandidateSuggestedInterviewDatesEnabled && { rescheduleInterviewData }),
+				onFailure: () => {
+					this.setInterviewActionModalLoading({ isLoading: false });
+				},
+			});
+		};
 	}
 
 	translateTimeZone(timeZone: string): string {
@@ -505,12 +508,7 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 		action: string;
 		title: string;
 		submitLabel: string;
-	}): Promise<{
-		reason: string;
-		dates?: Date[];
-		timezone?: string;
-		extra_fields?: { [key: string]: string | number };
-	}> {
+	}): NgbModalRef {
 		const modal =
 			this.isCandidateSuggestedInterviewDatesEnabled || action === INTERVIEWS_ACTION.ACCEPT
 				? this.interviewService.openAcceptProfileModal({ submitLabel, title })
@@ -525,7 +523,7 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 			modal.componentInstance.submitLabel = submitLabel;
 		}
 
-		return modal.result;
+		return modal;
 	}
 
 	acceptOrRejectInterview({
@@ -618,10 +616,12 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 				this.toastService.showToastMessage({
 					message: this.translate.instant(successKey),
 				});
+				this.closeModal();
 				this.actionClicked.emit();
 				this.loadInterview(this.jobItem._id);
 			},
 			() => {
+				this.setInterviewActionModalLoading({ isLoading: false });
 				this.isLoading = false;
 				this.interviewModalClosed.emit();
 			},
