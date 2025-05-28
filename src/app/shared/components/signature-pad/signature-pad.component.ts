@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, EventEmitter, Input, Output, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, EventEmitter, Input, OnDestroy, Output, ViewChild } from '@angular/core';
 import { SignaturePadComponent as signaturePad } from '@almothafar/angular-signature-pad';
 import { FormControl, FormGroup } from '@angular/forms';
 
@@ -7,7 +7,7 @@ import { FormControl, FormGroup } from '@angular/forms';
 	templateUrl: './signature-pad.component.html',
 	styleUrls: ['./signature-pad.component.scss'],
 })
-export class SignaturePadComponent implements AfterViewInit {
+export class SignaturePadComponent implements AfterViewInit, OnDestroy {
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() controlName = 'pad_signature';
 	@ViewChild('signature') public signaturePad: signaturePad | undefined;
@@ -36,5 +36,9 @@ export class SignaturePadComponent implements AfterViewInit {
 	drawComplete(): void {
 		this.drawCompleted.emit({ value: this.signaturePad?.toDataURL() });
 		this.formGroup.patchValue({ [this.controlName]: this.signaturePad?.toDataURL() });
+	}
+
+	ngOnDestroy(): void {
+		this.formGroup.removeControl(this.controlName);
 	}
 }
