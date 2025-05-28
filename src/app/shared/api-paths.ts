@@ -949,6 +949,7 @@ export const apiPaths = {
 		getApplicationCount: `${environment.apiPath}/job-applications/applications-status`,
 		getJobStatusCount: `${environment.apiPath}/job-post/job-status`,
 		getReferredCandidates: `${environment.apiPath}/dashboard/referred-candidates`,
+		exportReferredCandidatesToExcel: `${environment.apiPath}/dashboard/export-referred-candidates`,
 	},
 	languages: {
 		getAvailableLanguages: `${environment.apiPath}/dictionary-languages`,
