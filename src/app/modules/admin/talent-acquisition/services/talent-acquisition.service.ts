@@ -1221,12 +1221,37 @@ export class TalentAcquisitionService {
 
 	getAllReferredCandidates(params?: {
 		[param: string]: string | number | boolean;
-	}): Observable<ReferredCandidate[] | { docs: ReferredCandidate[]; totalDocs: number }> {
+	}): Observable<{ candidates: ReferredCandidate[]; total: number }> {
 		return this.http
-			.get<ReferredCandidate[] | { docs: ReferredCandidate[]; totalDocs: number }>(
-				`${apiPaths.admin.talentAcquisition.referredCandidates}`,
-				params ? { params } : {},
-			)
-			.pipe(map(data => data));
+			.get<ElasticResponse>(`${apiPaths.admin.talentAcquisition.referredCandidates}`, params ? { params } : {})
+			.pipe(
+				map(data => {
+					if (!data?.hits?.hits) {
+						return { candidates: [], total: 0 };
+					}
+
+					const candidates = data.hits.hits.map(({ _source }) => {
+						const { jobseeker, job_post, current_stage, uploaded_by } = _source;
+						const { _id: id, full_name, profile_picture } = jobseeker || {};
+						const { basic_details } = job_post || {};
+						const { stage } = current_stage || {};
+
+						return {
+							candidate_id: id ?? '',
+							candidate_name: full_name ?? '',
+							profile_picture: profile_picture ?? '',
+							job_title: basic_details?.title ?? '',
+							application_status: stage?.name ?? '',
+							referred_date: uploaded_by?.at ?? '',
+							current_status: stage?.name ?? '',
+						};
+					});
+
+					return {
+						candidates,
+						total: data.hits.total.value,
+					};
+				}),
+			);
 	}
 }

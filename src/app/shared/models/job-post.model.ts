@@ -526,24 +526,3 @@ export interface ReferredCandidate {
 	application_status: string;
 	totalDocs?: number;
 }
-
-export interface ReferredCandidateResponse {
-	jobseeker?: {
-		id?: string;
-		_id?: string;
-		full_name?: string;
-		profile_picture?: string;
-	};
-	job_post?: {
-		basic_details?: {
-			title?: string;
-		};
-	};
-	current_stage?: {
-		stage?: {
-			name?: string;
-		};
-	};
-	updated_at?: string;
-	current_status?: string;
-}

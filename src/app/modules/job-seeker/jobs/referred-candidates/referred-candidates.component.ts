@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router, ActivatedRoute, ParamMap } from '@angular/router';
 import { TalentAcquisitionService } from '@modules/admin/talent-acquisition/services/talent-acquisition.service';
-import { ReferredCandidate, ReferredCandidateResponse } from '@shared/models/job-post.model';
+import { ReferredCandidate } from '@shared/models/job-post.model';
 
 @Component({
 	selector: 'hyr-referred-candidates',
@@ -36,50 +36,20 @@ export class ReferredCandidatesComponent implements OnInit {
 		this.loadReferredCandidates();
 	}
 
-	mapToReferredCandidate({ item }: { item: ReferredCandidateResponse }): ReferredCandidate {
-		return {
-			candidate_id: item.jobseeker?.id || item.jobseeker?._id || '',
-			candidate_name: item.jobseeker?.full_name || '',
-			profile_picture: item.jobseeker?.profile_picture || '',
-			job_title: item.job_post?.basic_details?.title || '',
-			application_status: item.current_stage?.stage?.name || '',
-			referred_date: item.updated_at || '',
-			current_status: item.current_status || '',
-		};
-	}
-
 	loadReferredCandidates(): void {
 		this.loading = true;
 		this.talentAcquisitionService.getAllReferredCandidates(this.params).subscribe(
-			data => {
-				let rawArray: ReferredCandidateResponse[] = [];
-				if (Array.isArray(data)) {
-					rawArray = data;
-					this.totalDocs = data.length;
-				} else {
-					rawArray = data.docs;
-					this.totalDocs = data.totalDocs;
-				}
-				this.referredCandidates = rawArray.map(item => this.mapToReferredCandidate({ item }));
-				this.addMockCandidate();
+			({ candidates, total }) => {
+				this.referredCandidates = candidates;
+				this.totalDocs = total;
 				this.loading = false;
 			},
 			() => {
 				this.loading = false;
+				this.referredCandidates = [];
+				this.totalDocs = 0;
 			},
 		);
-	}
-
-	addMockCandidate(): void {
-		this.referredCandidates.push({
-			candidate_id: 'mock-id',
-			candidate_name: 'Test User',
-			profile_picture: '',
-			job_title: 'Mock Job Title',
-			application_status: 'Interviewing Phase',
-			referred_date: new Date().toISOString(),
-			current_status: 'Active',
-		});
 	}
 
 	changePage(page: number): void {

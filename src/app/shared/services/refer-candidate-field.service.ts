@@ -87,8 +87,6 @@ export class ReferCandidateFieldService {
 	}
 
 	getAllReferredCandidates(): Observable<ReferredCandidate[]> {
-		return this.talentAcquisitionService
-			.getAllReferredCandidates()
-			.pipe(map(data => (Array.isArray(data) ? data : data.docs)));
+		return this.talentAcquisitionService.getAllReferredCandidates().pipe(map(({ candidates }) => candidates));
 	}
 }
