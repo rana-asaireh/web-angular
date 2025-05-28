@@ -1,5 +1,5 @@
 import { FIELDS_VISIBILTY_DEPENDS_ON } from '@shared/constants/filter';
-import { EXTENDED_INPUT_BUILDER_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { DROPDOWN_VALUES, EXTENDED_INPUT_BUILDER_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
 
@@ -545,31 +545,8 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				},
 				key: 'referred_by',
 				label: 'referred_by',
-				options: [
-					// dummy data for testing - will remove them when BE is ready
-					{
-						_id: '1',
-						option: 'hussein_tirawi',
-						label: 'Hussein Tirawi',
-					},
-					{
-						_id: '2',
-						option: 'abdullah_al_ghoul',
-						label: 'Abdullah Al Ghoul',
-					},
-					{
-						_id: '3',
-						option: 'nasser_al_jabri',
-						label: 'Nasser Al Jabri',
-					},
-					{
-						_id: '4',
-						option: 'dana_test',
-						label: 'Dana Test',
-					},
-				],
-				// TODO: Uncomment when BE is ready
-				// dropdown_values_key: DROPDOWN_VALUES.REFERRED_BY,
+				options: [],
+				dropdown_values_key: DROPDOWN_VALUES.REFERRED_BY,
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
 				schemaConfig: {
