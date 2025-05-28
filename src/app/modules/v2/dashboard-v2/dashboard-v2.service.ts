@@ -158,6 +158,9 @@ export class DashboardV2Service {
 				joining_date: this.getApplicantJoiningDate({ applicant: applicantData }) || '',
 				job_title: jobPost?.translations?.[this.currentLang]?.title || jobPost?.basic_details?.title,
 				job_number: jobPost?.job_post_number,
+				candidate_id: jobseeker?._id || '',
+				current_status: applicantData?.current_stage?.stage?.name || '',
+				referred_by: applicantData?.uploaded_by?.name || '',
 				candidate_profile: {
 					isButton: true,
 					icon: 'ri-eye-fill',
@@ -838,5 +841,11 @@ export class DashboardV2Service {
 		];
 		modal.componentInstance.loading = false;
 		return modal;
+	}
+
+	getReferredCandidates(params: { [key: string]: string | number }): Observable<ElasticResponse> {
+		return this.http.get<ElasticResponse>(`${apiPaths.dashboard.getReferredCandidates}`, {
+			params,
+		});
 	}
 }

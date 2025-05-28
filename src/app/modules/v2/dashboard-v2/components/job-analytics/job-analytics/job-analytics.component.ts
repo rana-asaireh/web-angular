@@ -1123,43 +1123,46 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 	}
 
 	openReferredCandidatesModal(): void {
-		const modal = this.dashboardV2Service.openReferredCandidatesModal();
-		modal.componentInstance.loading = true;
+		this.modal = this.dashboardV2Service.openReferredCandidatesModal();
+		this.modal.componentInstance.loading = true;
+		this.modal.componentInstance.dashboardFilterQueryString = this.route.snapshot.queryParams;
+		this.modal.componentInstance.path = apiPaths.dashboard.exportApplicationsDetailsToExcel;
+		this.modal.componentInstance.paramInput = { searchInput: 'term' };
+		this.modal.componentInstance.searchKey = 'term';
+		this.modal.componentInstance.pagination = this.pagination;
 
-		// Dummy data for testing
-		const dummyData = [
-			{
-				candidate_id: 'CAND-001',
-				candidate_name: 'Hussein Tirawi',
-				referred_by: 'Abdullah Al-Sayed',
-				job_title: 'Software Engineer',
-				current_status: 'Interviewing Phase',
-				candidate_profile: {
-					isButton: true,
-					icon: 'ri-eye-fill',
-					clicked: () => {
-						window.open(`/admin/talent-acquisition/candidate-search/profile/CAND-001`);
-					},
-				},
-			},
-			{
-				candidate_id: 'CAND-002',
-				candidate_name: 'Mohammad Al-Fayez',
-				referred_by: 'Sara Ahmed',
-				job_title: 'Product Manager',
-				current_status: 'Review',
-				candidate_profile: {
-					isButton: true,
-					icon: 'ri-eye-fill',
-					clicked: () => {
-						window.open(`/admin/talent-acquisition/candidate-search/profile/CAND-002`);
-					},
-				},
-			},
-		];
+		this.loadReferredCandidates({ page: 1 });
 
-		modal.componentInstance.rows = dummyData;
-		modal.componentInstance.loading = false;
+		this.modal.componentInstance.pageChanged.subscribe(({ page = 1, term = '' }: FilterPayload) => {
+			this.loadReferredCandidates({ page, term });
+		});
+
+		this.modal.componentInstance.searchButtonClicked.subscribe(({ term }: FilterPayload) => {
+			this.loadReferredCandidates({ page: 1, term });
+		});
+	}
+
+	loadReferredCandidates(params: { page?: number; term?: string } = {}): void {
+		if (!this.modal) {
+			return;
+		}
+
+		this.modal.componentInstance.loading = true;
+		this.dashboardV2Service
+			.getReferredCandidates({
+				...objectWithoutNullableDataV2(params),
+				...this.route.snapshot.queryParams,
+			})
+			.subscribe((data: ElasticResponse) => {
+				if (this.modal) {
+					this.modal.componentInstance.rows = this.dashboardV2Service.mapApplicationsToDashboardColumns(data);
+					this.pagination.page = params.page || 1;
+					this.pagination.collectionSize = data.hits.total.value;
+					this.pagination.pageSize = 10;
+					this.modal.componentInstance.pagination = this.pagination;
+					this.modal.componentInstance.loading = false;
+				}
+			});
 	}
 
 	ngOnDestroy() {
