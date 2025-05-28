@@ -149,3 +149,5 @@ export const JOB_VISABILITY = {
 };
 
 export const JOB_POST_CONTRACT_TYPE = 'Contract';
+
+export const EMPLOYEE_REFERRAL = 'Employee Referral';

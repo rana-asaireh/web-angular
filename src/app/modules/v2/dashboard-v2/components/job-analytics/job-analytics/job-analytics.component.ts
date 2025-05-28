@@ -427,7 +427,7 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 					},
 					{
 						description: 'dashboard.total_no_of_referred_candidates',
-						total: this.allData?.total_referred_candidates,
+						total: this.allData?.total_number_of_referred_candidates,
 						icon: 'ri-list-check-3',
 						status: DASHBOARD_JOB_STATUS.REFERRED_CANDIDATES,
 					},

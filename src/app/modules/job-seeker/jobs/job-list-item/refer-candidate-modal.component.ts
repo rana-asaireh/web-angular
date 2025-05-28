@@ -97,10 +97,6 @@ export class ReferCandidateModalComponent implements OnInit {
 					},
 					error: () => {
 						this.isLoading = false;
-						this.toastService.showToastMessage({
-							message: this.translateService.instant('job_seeker.error_referring_candidate'),
-							isWarning: true,
-						});
 					},
 				});
 		}
