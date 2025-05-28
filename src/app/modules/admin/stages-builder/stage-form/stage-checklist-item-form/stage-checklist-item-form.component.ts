@@ -1959,11 +1959,11 @@ export class StageChecklistItemFormComponent implements OnInit {
 		const officerApprovers = this?.form?.value?.levels?.[0]?.officer_approvers || [];
 		this.selectedUsers = [...inchargeOfficers, ...officerApprovers];
 		const availableOptions: Option[] = this.filterAvailableOfficersOptions({ officers: this.selectedUsers });
-		const availableInchargeOptions: Option[] = this.filterAvailableOfficersOptions({
-			officers: [...officerApprovers, ...(this.inchargeOfficersInputs.length > 1 ? inchargeOfficers : [])],
-		});
-		this.inchargeOfficersInputs[incharageLevelsLastIndex].options = availableInchargeOptions;
-		this.inchargeOfficers = { ...this.inchargeOfficers, options: availableInchargeOptions };
+		//Filter last incharge officer level from first approver officer level
+		this.inchargeOfficersInputs[incharageLevelsLastIndex].options = this.inchargeOfficersInputs[
+			incharageLevelsLastIndex
+		].options?.filter(({ _id }) => !officerApprovers?.includes(_id));
+		this.inchargeOfficers = { ...this.inchargeOfficers, options: availableOptions };
 		this.officerApprovers = {
 			...this.officerApprovers,
 			options: availableOptions,
