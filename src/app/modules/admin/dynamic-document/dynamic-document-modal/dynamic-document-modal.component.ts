@@ -104,14 +104,14 @@ export class DynamicDocumentModalComponent implements OnInit {
 	}): string {
 		const domParser = new DOMParser();
 		const parsedDocument = domParser.parseFromString(documentContent, 'text/html');
-		const img = parsedDocument.getElementById('signature-img');
+		const images = parsedDocument.querySelectorAll('img.signature-img');
 
-		if (img) {
+		images.forEach(img => {
 			img.setAttribute('src', signatureSrc);
 			img.removeAttribute('style');
-			return parsedDocument.documentElement.innerHTML;
-		}
-		return documentContent;
+		});
+
+		return parsedDocument.documentElement.innerHTML;
 	}
 
 	openSignatureModal(): Observable<SignatureData> {
