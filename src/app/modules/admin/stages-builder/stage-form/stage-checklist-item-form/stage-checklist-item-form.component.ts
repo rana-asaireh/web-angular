@@ -691,7 +691,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 			.subscribe((res: UsersList) => {
 				this.officers = this.usersService.mapUsersToOptions(res?.docs || []);
 				this.inchargeOfficers.options = this.officers;
-				this.multiOfficerApprovers.options = this.officers;
+				this.multiOfficerApprovers = { ...this.multiOfficerApprovers, options: this.officers };
 				this.fillOfficersDropDownOptions().then(() => {
 					this.ref.detectChanges();
 					this.officersListUpdated();
