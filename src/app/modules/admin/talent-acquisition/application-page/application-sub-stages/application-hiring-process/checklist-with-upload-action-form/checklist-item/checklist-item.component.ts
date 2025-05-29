@@ -1108,7 +1108,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	}
 
 	saveItem(extraPayload: any = {}): void {
-		const { hospital, reference_check } = this.formGroup?.getRawValue() || {};
+		const { hospital, referrersFormArray } = this.formGroup?.getRawValue() || {};
 		this.isLoading = true;
 		const additionalData = this.prepareAdditionalData();
 		const updateChecklistItemPayload = {
@@ -1126,7 +1126,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			...extraPayload,
 			hospital,
 			additional_data: additionalData || [],
-			reference_check: reference_check || [],
+			reference_check: referrersFormArray || [],
 		};
 		// multiple or single choice and comment exists send comment
 		if (
