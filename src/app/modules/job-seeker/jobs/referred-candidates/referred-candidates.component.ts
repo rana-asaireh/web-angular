@@ -140,7 +140,7 @@ export class ReferredCandidatesComponent implements OnInit {
 		};
 	}
 
-	changePage(page: number): void {
+	changePage({ page }: { page: number }): void {
 		this.paginationService.changePage(page);
 		scrollTo();
 	}

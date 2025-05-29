@@ -67,7 +67,7 @@
 				[page]="paginationService.pagination.page"
 				[collectionSize]="totalDocs"
 				[pageSize]="paginationService.pagination.pageSize"
-				(valueChange)="changePage($event)"
+				(valueChange)="changePage({ page: $event })"
 			></hyr-pagination>
 		</div>
 	</div>

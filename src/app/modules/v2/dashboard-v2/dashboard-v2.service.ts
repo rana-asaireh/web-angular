@@ -846,7 +846,7 @@ export class DashboardV2Service {
 		return modal;
 	}
 
-	getReferredCandidates(params: { [key: string]: string | number }): Observable<ElasticResponse> {
+	getReferredCandidates({ params }: { params: { [key: string]: string | number } }): Observable<ElasticResponse> {
 		return this.http.get<ElasticResponse>(`${apiPaths.dashboard.getReferredCandidates}`, {
 			params,
 		});

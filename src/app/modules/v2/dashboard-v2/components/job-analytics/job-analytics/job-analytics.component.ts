@@ -1147,21 +1147,30 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 		});
 	}
 
-	loadReferredCandidates(params: { page?: number; term?: string } = {}): void {
+	loadReferredCandidates({
+		page = 1,
+		term = '',
+	}: {
+		page?: number;
+		term?: string;
+	} = {}): void {
 		if (!this.modal) {
 			return;
 		}
 
 		this.modal.componentInstance.loading = true;
+
 		this.dashboardV2Service
 			.getReferredCandidates({
-				...objectWithoutNullableDataV2(params),
-				...this.route.snapshot.queryParams,
+				params: {
+					...objectWithoutNullableDataV2({ page, term }),
+					...this.route.snapshot.queryParams,
+				},
 			})
 			.subscribe((data: ElasticResponse) => {
 				if (this.modal) {
 					this.modal.componentInstance.rows = this.dashboardV2Service.mapApplicationsToDashboardColumns(data);
-					this.pagination.page = params.page || 1;
+					this.pagination.page = page;
 					this.pagination.collectionSize = data.hits.total.value;
 					this.pagination.pageSize = 10;
 					this.modal.componentInstance.pagination = this.pagination;
