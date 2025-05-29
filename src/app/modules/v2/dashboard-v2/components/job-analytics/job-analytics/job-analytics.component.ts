@@ -425,12 +425,16 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 						icon: 'ri-briefcase-fill',
 						status: DASHBOARD_JOB_STATUS.PUBLISHED_ACTIVE,
 					},
-					{
-						description: 'dashboard.total_no_of_referred_candidates',
-						total: this.allData?.total_number_of_referred_candidates,
-						icon: 'ri-list-check-3',
-						status: DASHBOARD_JOB_STATUS.REFERRED_CANDIDATES,
-					},
+					...(this.websiteSettings?.show_referred_candidates_from_candidate_side
+						? [
+								{
+									description: 'dashboard.total_no_of_referred_candidates',
+									total: this.allData?.total_number_of_referred_candidates,
+									icon: 'ri-list-check-3',
+									status: DASHBOARD_JOB_STATUS.REFERRED_CANDIDATES,
+								},
+						  ]
+						: []),
 				];
 
 				this.applicationsStats = [
