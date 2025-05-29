@@ -45,25 +45,9 @@ export class ReferredCandidatesComponent implements OnInit {
 		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.searchInputValue = params.get('term') || '';
-			if (this.allJobTitles.length === 0) {
-				this.fetchAllJobTitles();
-			}
 			this.loadReferredCandidates(this.paginationService.pagination.page);
 		});
 		this.getListOfExcludedAndIncludedFields();
-	}
-
-	fetchAllJobTitles(): void {
-		this.talentAcquisitionService
-			.getAllReferredCandidates({ page: 1, pageSize: 10000 })
-			.subscribe(({ candidates }) => {
-				this.allJobTitles = [...new Set(candidates.map(c => c.job_title))];
-				this.searchSchema[0].filter_inputs[0].options = this.allJobTitles.map(title => ({
-					_id: title,
-					option: title,
-					label: title,
-				}));
-			});
 	}
 
 	loadReferredCandidates(page: number): void {
@@ -72,8 +56,25 @@ export class ReferredCandidatesComponent implements OnInit {
 			...this.activatedRoute.snapshot.queryParams,
 			page,
 		};
-		this.talentAcquisitionService.getAllReferredCandidates(this.params).subscribe(
+
+		const isInitialLoad = this.allJobTitles.length === 0;
+		const params = isInitialLoad ? { page: 1, pageSize: 10000 } : this.params;
+
+		this.talentAcquisitionService.getAllReferredCandidates(params).subscribe(
 			({ candidates, total }) => {
+				if (isInitialLoad) {
+					this.allJobTitles = [...new Set(candidates.map(c => c.job_title))];
+					this.searchSchema[0].filter_inputs[0].options = this.allJobTitles.map(title => ({
+						_id: title,
+						option: title,
+						label: title,
+					}));
+					if (page !== 1) {
+						this.loadReferredCandidates(page);
+						return;
+					}
+				}
+
 				this.referredCandidates = candidates;
 				this.totalDocs = total;
 
@@ -90,7 +91,6 @@ export class ReferredCandidatesComponent implements OnInit {
 					all_aggregations: [] as Aggregations[],
 				};
 
-				// Always use allJobTitles for filter options
 				const jobTitleAggregation = {
 					key: 'job_title',
 					buckets: this.allJobTitles.map(title => ({
@@ -106,13 +106,6 @@ export class ReferredCandidatesComponent implements OnInit {
 						},
 					})),
 				};
-
-				// Update the schema options
-				this.searchSchema[0].filter_inputs[0].options = this.allJobTitles.map(title => ({
-					_id: title,
-					option: title,
-					label: title,
-				}));
 
 				this.searchData.aggregations = [jobTitleAggregation];
 				this.searchData.all_aggregations = [jobTitleAggregation];
