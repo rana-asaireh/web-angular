@@ -1,0 +1,42 @@
+<hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="onSubmit()">
+	<ng-template #itemTemplate>
+		<div
+			*ngFor="let category of stage.categories; let catIndex = index; let lastCategory = last"
+			class="border p-2 border-radius mb-2"
+		>
+			<p class="font-weight-bolder">{{ category.name }}</p>
+			<div *ngFor="let item of category.check_list; let checkListItemIndex = index" class="px-2 mb-4">
+				<p class="font-weight-bold">{{ item.name }}</p>
+				<hyr-form-input
+					[input]="getCounterConfigForItem({ categoryIndex: catIndex, checkListItemIndex })"
+					(decrement)="removeLastLevel({ categoryIndex: catIndex, checkListItemIndex })"
+					(increment)="addLevel({ categoryIndex: catIndex, checkListItemIndex })"
+					[form]="formGroup"
+				></hyr-form-input>
+				<div
+					*ngIf="itemApproverControls[getChecklistItemKey({ categoryIndex: catIndex, checkListItemIndex })] as currentItemApprovers"
+					class="mt-3"
+				>
+					<div
+						*ngFor="let approverInput of currentItemApprovers; let aprIndex = index"
+						class="mb-2 d-flex flex-column gap-1 border p-2 border-radius"
+					>
+						<hyr-dynamic-input-painter
+							[formGroup]="formGroup"
+							[inputData]="approverInput"
+							(dropDownCleared)="handleApproverChanged({event:$event,  catIndex, checkListItemIndex, aprIndex, type:'clear' })"
+							(dropDownChanged)="handleApproverChanged({event:$event,  catIndex, checkListItemIndex, aprIndex })"
+						></hyr-dynamic-input-painter>
+
+						<hyr-dynamic-input-painter
+							*ngIf="getOfficerDropdownControl({ catIndex, checkListItemIndex, aprIndex }) as officerInput"
+							class="mt-2"
+							[formGroup]="formGroup"
+							[inputData]="officerInput"
+						></hyr-dynamic-input-painter>
+					</div>
+				</div>
+			</div>
+		</div>
+	</ng-template>
+</hyr-modal-wrapper>

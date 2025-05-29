@@ -25,6 +25,7 @@ import { TalentAcquisitionService } from '../../services/talent-acquisition.serv
 import { BulkFeedbackFileUploadCheckModalComponent } from '../bulk-feedback-file-upload-check-modal/bulk-feedback-file-upload-check-modal.component';
 import { downloadFile } from '@shared/utilities/download-file';
 import { apiPaths } from '@shared/api-paths';
+import { EditApprovalsModalResultData } from '@modules/v2/applicant-v2/applicant-actions/components/action-modals/edit-approvers-modal/edit-approvers-modal.model';
 
 @Component({
 	selector: 'hyr-bulk-feedback-modal',
@@ -297,19 +298,26 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 
 	onSubmit(): void {
 		this.formGroup.markAllAsTouched();
+
 		if (this.formGroup.valid) {
+			const selectedStage = this.formGroup.value.stage;
 			const unsuccessfulStage = this.stagesList.find(stage => stage.order === STAGE_ORDER.UNSUCCESSFUL);
+			const checklistWithUploadStage = this.stagesList.find(
+				stage =>
+					stage._id === selectedStage && stage.actions?.[0]?.name === STAGE_ACTIONS.CHECKLIST_WITH_UPLOAD,
+			);
+
 			let modalReference: NgbModalRef;
-			if (unsuccessfulStage?._id === this.formGroup.value.stage) {
+			if (unsuccessfulStage?._id === selectedStage) {
 				modalReference = this.modalService.open(MoveToUnsuccessfulModalComponent);
 				modalReference.componentInstance.stage = unsuccessfulStage;
 				modalReference.result.then(
 					(rejectionReason: { reason?: string; caused_by: string; rejection_reason: string }) => {
-						this.submitForm(rejectionReason);
+						this.submitForm({ rejectionReason });
 					},
 					() => {},
 				);
-			} else if (this.previousStage._id === this.formGroup.value.stage) {
+			} else if (this.previousStage._id === selectedStage) {
 				modalReference = this.modalService.open(ModalComponent);
 				modalReference.componentInstance.header = this.translateService.instant(
 					'man_power_plan.move_back_header',
@@ -322,25 +330,44 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 				modalReference.result.then(() => {
 					this.submitForm();
 				});
+			} else if (
+				checklistWithUploadStage &&
+				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE_APPROVERS_ON_ONBOARDING_STAGE)
+			) {
+				const modalRef = this.talentAcquisitionService.openEditApproversModal({
+					stage: checklistWithUploadStage,
+					applicantIds: this.selectedApplicantsIds,
+				});
+
+				modalRef.componentInstance.formSubmitted.subscribe(
+					(checkListItemApprovers: EditApprovalsModalResultData) => {
+						this.submitForm({ checkListItemApprovers });
+					},
+				);
 			} else {
 				this.submitForm();
 			}
 		}
 	}
 
-	submitForm(
-		rejectionReason: {
+	submitForm({
+		rejectionReason,
+		checkListItemApprovers,
+	}: {
+		rejectionReason?: {
 			reason?: string;
 			caused_by?: string;
 			rejection_reason?: string;
 			notify_candidate?: boolean;
-		} = {},
-	): void {
+		};
+		checkListItemApprovers?: EditApprovalsModalResultData;
+	} = {}): void {
 		this.formSubmitted.emit({
 			selectedStage: this.formGroup.value.stage,
 			filter: this.formGroup.value.filter,
 			range: this.sliderRange,
 			selectionCriteria: this.formGroup.value.selectionCriteria,
+			check_list_items_approvers: checkListItemApprovers,
 			notify_candidate: this.showNotifyCandidateInput ? this.formGroup.value.notify_candidate : false,
 			bulk_back_to_stage: this.formGroup.value?.stage === this.previousStage?._id,
 			file_upload_selected_applicantsIds: this.fileUploadCandidatesEmailListCheck?.success.map(

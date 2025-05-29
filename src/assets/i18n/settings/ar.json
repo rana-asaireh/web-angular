@@ -681,6 +681,7 @@
             "jobPost_approve": "الموافقة على إعلان وظيفة",
             "jobPost_re-open": "إعادة فتح إعلان الوظيفة",
             "jobPost_copy": "نسخ إعلان الوظيفة",
+            "jobPost_update_checklist_approvers":"تحديث المُعتمدين في مرحلة التهيئة",
             "jobPost_change_hiring_managers": "تعديل مدراء التوظيف في إعلان الوظيفة",
             "jobPost_change_approvers": "تعديل المعتمدين على التعيينات الوظيفية",
             "jobPost_update_vacancy_approvers": "إنشاء الوظيفة - تحديث المعتمدين على الشواغر",

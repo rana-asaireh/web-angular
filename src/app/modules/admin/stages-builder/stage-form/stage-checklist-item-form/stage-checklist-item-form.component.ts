@@ -1528,6 +1528,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 				level1_incharge: formValue.level1_incharge,
 				level2_incharge: formValue.level2_incharge,
 				custom_emails: this.prepareCustomEmails(),
+				disabled_first_level_approvers: this.getDisabledApproverRolesInFirstLevel(),
 				is_exportable: !!formValue.is_exportable,
 				salary_scale_units: selectedUnits,
 				is_sensitive_data: !!formValue.is_sensitive_data,
@@ -2135,5 +2136,15 @@ export class StageChecklistItemFormComponent implements OnInit {
 
 	get hasInchargeOfficer(): boolean {
 		return this.form?.value.inchargeLevels?.some((incharge: InchargeFormModel) => incharge?.uploadFromOfficer);
+	}
+
+	getDisabledApproverRolesInFirstLevel(): string[] {
+		const firstLevel = this.levels.at(0) as FormGroup;
+		return Object.entries(this.approversInputMap)
+			.filter(([_role, inputDef]) => {
+				const ctrl = firstLevel.get(inputDef.key);
+				return !!(ctrl && ctrl.disabled);
+			})
+			.map(([role]) => role);
 	}
 }
