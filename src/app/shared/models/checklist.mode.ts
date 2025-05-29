@@ -15,6 +15,18 @@ export interface ChecklistAction {
 	response?: StatusResponse;
 	input_definition: DynamicInput;
 	additional_data: any[];
+	reference_check?: ReferenceCheck[];
+}
+
+export interface ReferenceCheck {
+	reference_name: string;
+	reference_email: string;
+	reference_company_name: string;
+	reference_job_title: string;
+	reference_phone_number: string;
+	reference_feedback: string;
+	reference_status: string;
+	reference_submission_date: string;
 }
 
 export interface StatusResponse {

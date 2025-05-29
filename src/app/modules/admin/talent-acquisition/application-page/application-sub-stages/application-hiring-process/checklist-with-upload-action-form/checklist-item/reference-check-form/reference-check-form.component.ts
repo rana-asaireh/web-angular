@@ -3,7 +3,7 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { CheckListItem } from '@shared/models/stages.model';
-import { ChecklistAction, ChecklistResponse } from '@shared/models/checklist.mode';
+import { ChecklistAction, ChecklistResponse, ReferenceCheck } from '@shared/models/checklist.mode';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { USER_TYPES } from '@shared/constants/users';
 import { ALPHA_REGEX } from '@shared/constants/regex';
@@ -40,7 +40,7 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 	};
 	referrerFeedback: DynamicInput = {
 		type: INPUT_BUILDER_TYPES.FREE_TEXT,
-		key: 'referrer_feedback',
+		key: 'reference_feedback',
 		label: 'talent_acquisition.reference_feedback',
 		validations: {
 			exists: true,
@@ -79,7 +79,7 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 	ngOnInit(): void {
 		this.completedForms = [];
 		this.formGroup.addControl('referrersFormArray', this.fb.array([]));
-		this.addReferrers({ answer: this.lastAction?.input_definition.answer });
+		this.addReferrers({ referenceCheck: this.lastAction?.reference_check });
 		this.maximumNumberOfReferences = this.item?.input_definition?.maximum_number_of_references || 1;
 	}
 	ngOnChanges() {
@@ -87,63 +87,33 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 		this.isSecondLevelInCharge = this.item.incharge.includes(this.item.incharge_levels?.[1]?.incharge?.[0] || '');
 	}
 
-	addReferrers({ answer }: { answer?: string[] }): void {
-		if (!answer?.length) {
+	addReferrers({ referenceCheck }: { referenceCheck?: ReferenceCheck[] }): void {
+		if (!referenceCheck?.length) {
 			this.completedForms.push(false);
-			this.addFormArrayToFormGroup({});
+			this.addFormArrayToFormGroup();
 		} else {
-			answer.forEach(item => {
-				const referenceCheckFormData = item.split(',');
-
-				if (referenceCheckFormData?.length === 3 || referenceCheckFormData?.[3] === 'submitted') {
+			referenceCheck.forEach(reference => {
+				if (reference.reference_feedback || reference.reference_status) {
 					this.completedForms.push(true);
 				} else {
 					this.completedForms.push(false);
 				}
 
-				const [
-					referrerNameValue,
-					referrerEmailValue,
-					referrerFeedbackValue,
-					companyNameValue,
-					jobTitleValue,
-					mobileNumberValue,
-				] = referenceCheckFormData;
-
-				this.addFormArrayToFormGroup({
-					referrerNameValue,
-					referrerEmailValue,
-					referrerFeedbackValue,
-					companyNameValue,
-					jobTitleValue,
-					mobileNumberValue,
-				});
+				this.addFormArrayToFormGroup(reference);
 			});
 		}
 	}
 
-	addFormArrayToFormGroup({
-		referrerNameValue,
-		referrerEmailValue,
-		referrerFeedbackValue,
-		companyNameValue,
-		jobTitleValue,
-		mobileNumberValue,
-	}: {
-		referrerNameValue?: string;
-		referrerEmailValue?: string;
-		referrerFeedbackValue?: string;
-		companyNameValue?: string;
-		jobTitleValue?: string;
-		mobileNumberValue?: string;
-	}) {
+	addFormArrayToFormGroup(referenceCheck?: ReferenceCheck) {
 		const formToAdd = this.fb.group({
-			[this.referrerName.key]: [referrerNameValue ?? '', Validators.required],
-			[this.referrerEmail.key]: [referrerEmailValue ?? '', [Validators.required, Validators.email]],
-			...(this.lastAction && { [this.referrerFeedback.key]: [referrerFeedbackValue ?? '', Validators.required] }),
-			[this.companyNameInputData.key]: [{ value: companyNameValue ?? '', disabled: true }],
-			[this.jobTitleInputData.key]: [{ value: jobTitleValue ?? '', disabled: true }],
-			[this.mobileNumberInputData.key]: [{ value: mobileNumberValue ?? '', disabled: true }],
+			[this.referrerName.key]: [referenceCheck?.reference_name ?? '', Validators.required],
+			[this.referrerEmail.key]: [referenceCheck?.reference_email ?? '', [Validators.required, Validators.email]],
+			...(this.lastAction && {
+				[this.referrerFeedback.key]: [referenceCheck?.reference_feedback ?? '', Validators.required],
+			}),
+			[this.companyNameInputData.key]: [{ value: referenceCheck?.reference_company_name ?? '', disabled: true }],
+			[this.jobTitleInputData.key]: [{ value: referenceCheck?.reference_job_title ?? '', disabled: true }],
+			[this.mobileNumberInputData.key]: [{ value: referenceCheck?.reference_phone_number ?? '', disabled: true }],
 		});
 		this.referrerFormArray.push(formToAdd);
 	}

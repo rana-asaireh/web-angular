@@ -138,18 +138,13 @@ export class ReferenceCheckFeedbackFormComponent implements OnInit {
 							this.referenceCheckEasyApprovalDetails.reference_feedback = this.formGroup.value.reference_feedback;
 							this.referenceCheckEasyApprovalDetails.status = REFERENCE_CHECK_STATUS.ACTIVE;
 							// this.referenceSubmissionDate = submissionDate;
-							console.log(this.formGroup);
 						}
-						console.log(this.formGroup);
 
 						this.formGroup.disable();
-						console.log(this.formGroup);
 
 						this.isSubmitApiLoading = false;
 					},
 					() => {
-						console.log(this.formGroup);
-
 						this.isSubmitApiLoading = false;
 					},
 				);
