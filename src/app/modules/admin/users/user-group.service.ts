@@ -1,6 +1,10 @@
 import { Injectable } from '@angular/core';
-import { UserGroupItem, UserGroup, UserGroupRole, CreateUserGroupPayload } from '@shared/models/user.model';
-import { Observable, of } from 'rxjs';
+import { UserGroupItem, UserGroup, UserGroupRole, CreateUserGroupPayload, User } from '@shared/models/user.model';
+import { Observable, of, map } from 'rxjs';
+import { RolesService } from '../roles/services/roles.service';
+import { Role } from '@shared/models/user.model';
+import { UsersService } from './services/users.service';
+import { FilterStatusOptions } from '@shared/models/user.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -31,19 +35,7 @@ export class UserGroupService {
 		},
 	];
 
-	private mockRoles: UserGroupRole[] = [
-		{ _id: 'interviewer', label: 'Interviewer', option: 'Interviewer' },
-		{ _id: 'hiring_manager', label: 'Hiring Manager', option: 'Hiring Manager' },
-	];
-
-	private mockUsers: UserGroupItem[] = [
-		{ _id: '1', label: 'Hussein', option: 'Hussein', role: 'interviewer' },
-		{ _id: '2', label: 'Abdullah', option: 'Abdullah', role: 'interviewer' },
-		{ _id: '3', label: 'Rawan', option: 'Rawan', role: 'hiring_manager' },
-		{ _id: '4', label: 'Zaid', option: 'Zaid', role: 'hiring_manager' },
-	];
-
-	constructor() {}
+	constructor(private rolesService: RolesService, private usersService: UsersService) {}
 
 	createUserGroup({ groupData }: { groupData: CreateUserGroupPayload }): Observable<UserGroup> {
 		const newGroup: UserGroup = {
@@ -69,23 +61,38 @@ export class UserGroupService {
 	}
 
 	getRoles(): Observable<UserGroupRole[]> {
-		return of(this.mockRoles);
+		return this.rolesService.get({}).pipe(
+			map(response => {
+				return response.docs.map(
+					(role: Role): UserGroupRole => ({
+						_id: role._id,
+						label: role.name,
+						option: role.name,
+					}),
+				);
+			}),
+		);
 	}
 
 	getUsers({ roles, name }: { roles?: string; name?: string } = {}): Observable<UserGroupItem[]> {
-		let users = this.mockUsers;
-		if (roles) {
-			users = users.filter(user => {
-				return user.role === roles;
-			});
-		}
-		if (name) {
-			const nameLower = name.toLowerCase();
-			users = users.filter(
-				user => user.label.toLowerCase().includes(nameLower) || user.option.toLowerCase().includes(nameLower),
+		return this.usersService
+			.getUsersList({
+				roles: roles ? [roles] : [],
+				name: name || '',
+				status: FilterStatusOptions.ACTIVE,
+			})
+			.pipe(
+				map(response => {
+					return response.docs.map(
+						(user: User): UserGroupItem => ({
+							_id: user._id,
+							label: user.full_name || `${user.first_name} ${user.last_name}`,
+							option: user.full_name || `${user.first_name} ${user.last_name}`,
+							role: roles || '',
+						}),
+					);
+				}),
 			);
-		}
-		return of(users);
 	}
 
 	deleteUserGroup({ groupId }: { groupId: string }): Observable<void> {
