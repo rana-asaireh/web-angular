@@ -145,6 +145,10 @@ export class DashboardV2Service {
 			const applicantData = applicant?._source;
 			const jobseeker = applicantData?.jobseeker;
 			const jobPost = applicantData?.job_post;
+			const { current_stage } = applicantData || {};
+			const { stage } = current_stage || {};
+			const stageName = stage?.translations?.[this.currentLang]?.name || stage?.name || '';
+
 			return {
 				ref_number: jobseeker?.job_seeker_sequential_id,
 				candidate_name: jobseeker?.full_name,
@@ -158,7 +162,7 @@ export class DashboardV2Service {
 				joining_date: this.getApplicantJoiningDate({ applicant: applicantData }) || '',
 				job_title: jobPost?.translations?.[this.currentLang]?.title || jobPost?.basic_details?.title,
 				job_number: jobPost?.job_post_number,
-				current_status: applicantData?.current_stage?.stage?.name || '',
+				current_status: stageName,
 				referred_by: applicantData?.uploaded_by?.name || '',
 				candidate_profile: {
 					isButton: true,
