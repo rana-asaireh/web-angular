@@ -1,6 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, EventEmitter, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+import { SignatureData } from '@shared/models/dynamic-document.model';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
@@ -8,16 +8,13 @@ import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 	templateUrl: './signature-modal.component.html',
 })
 export class SignatureModalComponent {
+	@Output() formSubmitted = new EventEmitter<SignatureData>();
 	formGroup: FormGroup = new FormGroup({});
 	modalSchema: ModalWrapper = {
 		title: 'settings.stages_builder.add_e_signature',
 	};
 
-	constructor(private activeModal: NgbActiveModal) {}
-
 	submit(): void {
-		if (this.formGroup.valid) {
-			this.activeModal.close(this.formGroup.value);
-		}
+		this.formSubmitted.emit(this.formGroup.value);
 	}
 }

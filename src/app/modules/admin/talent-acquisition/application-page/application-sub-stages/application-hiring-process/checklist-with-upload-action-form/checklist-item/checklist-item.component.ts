@@ -1157,6 +1157,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				if (inputDefinition?.is_joining_date || inputDefinition?.is_joining_date_time) {
 					this.initializeDateInput({ selectedDate: this.formGroup?.value?.[inputDefinition.label] });
 				}
+				this.modalService.dismissAll();
 			},
 			() => {
 				this.isLoading = false;
@@ -1246,21 +1247,18 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		modal.componentInstance.currentStage = this.currentStage;
 		modal.componentInstance.hospital = this.itemValue?.hospital;
 		modal.componentInstance.addSignature = this.isSignatureRequiredForUser();
-		modal.result
-			.then(
-				(result: { answer: any; document_content?: string; signatureData?: SignatureData }) => {
-					if (this.item.input_definition) {
-						const { answer, document_content, signatureData } = result;
-						this.item.input_definition.answer = answer;
-						this.saveItem({ document_content }, signatureData);
-						if (document_content) {
-							this.documentUpdated.emit({ count: 1, type: 'updateCounter' });
-						}
+		modal.componentInstance.formSubmitted.subscribe({
+			next: (result: { answer: any; document_content?: string; signatureData?: SignatureData }) => {
+				if (this.item.input_definition) {
+					const { answer, document_content, signatureData } = result;
+					this.item.input_definition.answer = answer;
+					this.saveItem({ document_content }, signatureData);
+					if (document_content) {
+						this.documentUpdated.emit({ count: 1, type: 'updateCounter' });
 					}
-				},
-				() => {},
-			)
-			.catch(() => {});
+				}
+			},
+		});
 	}
 
 	loadBayanatiGradOptions(): void {

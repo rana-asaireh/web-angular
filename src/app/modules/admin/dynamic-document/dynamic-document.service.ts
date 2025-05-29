@@ -105,7 +105,7 @@ export class DynamicDocumentService {
 		const isHidden = !signatureSrc;
 		const style = isHidden ? 'style="display:none"' : '';
 
-		return `<img id="signature-img" src="${signatureSrc}" alt="Signature" ${style}/>`;
+		return `<img class="signature-img" src="${signatureSrc}" alt="Signature" ${style}/>`;
 	}
 
 	prepareDynamicDocumentContent(

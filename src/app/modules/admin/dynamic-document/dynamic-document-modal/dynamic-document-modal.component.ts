@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
@@ -11,7 +11,7 @@ import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { CheckListItem, Stage } from '@shared/models/stages.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { DynamicDocumentService } from 'src/app/modules/admin/dynamic-document/dynamic-document.service';
-import { Observable, from } from 'rxjs';
+import { Observable } from 'rxjs';
 
 @Component({
 	selector: 'hyr-dynamic-document-modal',
@@ -25,6 +25,11 @@ export class DynamicDocumentModalComponent implements OnInit {
 	@Input() addSignature = false;
 	@Input() currentStage!: Stage;
 	@Input() hospital?: string;
+	@Output() formSubmitted = new EventEmitter<{
+		answer: any;
+		document_content?: string;
+		signatureData?: SignatureData;
+	}>();
 	dynamicDocument?: DynamicDocument;
 	modalSchema: ModalWrapper = { isSubmitButtonShown: false };
 
@@ -104,19 +109,19 @@ export class DynamicDocumentModalComponent implements OnInit {
 	}): string {
 		const domParser = new DOMParser();
 		const parsedDocument = domParser.parseFromString(documentContent, 'text/html');
-		const img = parsedDocument.getElementById('signature-img');
+		const images = parsedDocument.querySelectorAll('img.signature-img');
 
-		if (img) {
+		images.forEach(img => {
 			img.setAttribute('src', signatureSrc);
 			img.removeAttribute('style');
-			return parsedDocument.documentElement.innerHTML;
-		}
-		return documentContent;
+		});
+
+		return parsedDocument.documentElement.innerHTML;
 	}
 
 	openSignatureModal(): Observable<SignatureData> {
 		const signatureModal = this.modalService.open(SignatureModalComponent);
-		return from(signatureModal.result);
+		return signatureModal.componentInstance.formSubmitted;
 	}
 
 	saveDocument(submit = false): void {
@@ -156,7 +161,7 @@ export class DynamicDocumentModalComponent implements OnInit {
 							documentContent: result.document_content || '',
 							signatureSrc,
 						});
-						this.activeModal.close({ ...result, document_content: finalDocumentContent, signatureData });
+						this.formSubmitted.emit({ ...result, document_content: finalDocumentContent, signatureData });
 					},
 					error: () => {},
 				});
@@ -164,12 +169,8 @@ export class DynamicDocumentModalComponent implements OnInit {
 			}
 		}
 		const answer = this.checkListItem?.input_definition?.answer?.[0] as SignatureData | undefined;
-		const { pad_signature, signature_image } = answer || {};
+		const { pad_signature = '', signature_image = '' } = answer || {};
 		result.answer = [value];
-		this.activeModal.close({
-			...result,
-			document_content: result.document_content,
-			signatureData: { pad_signature, signature_image },
-		});
+		this.formSubmitted.emit({ ...result, signatureData: { pad_signature, signature_image } });
 	}
 }
