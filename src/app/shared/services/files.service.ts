@@ -23,16 +23,16 @@ export class FilesService {
 		private modalService: NgbModal,
 	) {}
 
-	getFile(fileKey: string): Observable<any> {
+	getFile(fileKey: string, source?: string): Observable<any> {
+		const url = apiPaths.files.getFile
+			.replace('{file_key}', encodeURIComponent(fileKey))
+			.replace('{source}', encodeURIComponent(source || ''));
+
 		return this.http
-			.get(`${apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileKey))}`, {
+			.get(url, {
 				responseType: 'blob',
 			})
-			.pipe(
-				map((result: any) => {
-					return result;
-				}),
-			);
+			.pipe(map((result: any) => result));
 	}
 
 	uploadFile(file: File, persist: boolean = false): Observable<{ file_key: string }> {

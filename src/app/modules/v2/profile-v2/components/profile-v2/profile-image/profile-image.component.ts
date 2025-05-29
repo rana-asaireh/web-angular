@@ -25,10 +25,7 @@ export class ProfileImageComponent implements OnChanges {
 	}
 
 	getProfileImage(): void {
-		if (this.source) {
-			this.profileLink += `?source=${this.source}`;
-		}
-		this.filesService.getFile(this.profileLink as string).subscribe(res => {
+		this.filesService.getFile(this.profileLink as string, this.source as string).subscribe(res => {
 			const objectURL = URL.createObjectURL(res);
 			this.profileImage = this.sanitizer.bypassSecurityTrustUrl(objectURL);
 		});
