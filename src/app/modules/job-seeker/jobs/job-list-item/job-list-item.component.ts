@@ -56,7 +56,7 @@ export class JobListItemComponent implements OnInit {
 			!this.websiteSettingsService.isHiddenField('monthly_salary_range') &&
 			(this.monthlySalaryRange || this.convertedMonthlySalaryRange)
 		);
-		this.shouldShowReferCandidateButton = this.websiteSettingsService.getWebsiteSettings()?.show_referred_candidates_from_candidate_side;
+		this.shouldShowReferCandidateButton = this.jobSeekerJobsService.shouldDisplayReferredCandidates();
 		if (this.isOrgStructureUnitsVisible) {
 			this.orgStructureUnitsName = this.jobSeekerJobsService.getOrgStructureUnitsName({ jobPost: this.jobPost });
 		}

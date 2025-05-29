@@ -9,6 +9,7 @@ import { USER_TYPES } from '@shared/constants/users';
 import { EXPORTABLE_FIELD_TYPE, INTERVIEW_TYPES } from '@shared/constants/general';
 import { User } from '@shared/models/user.model';
 import { ENABLE_SHARE_WTIH_CLIENT_KEY } from '@shared/constants/website-settings';
+import { JobSeekerJobsService } from '@modules/job-seeker/jobs/job-seeker-jobs.service';
 
 @Injectable({
 	providedIn: 'root',
@@ -20,7 +21,7 @@ export class MainNavMenuService {
 	userData?: User;
 	private triggerShowMainNavSubject: Subject<boolean> = new Subject();
 
-	constructor(private currentUserService: CurrentUserService) {}
+	constructor(private currentUserService: CurrentUserService, public jobSeekerJobsService: JobSeekerJobsService) {}
 
 	dictionaryCategories: string[] = [];
 
@@ -244,7 +245,7 @@ export class MainNavMenuService {
 					{
 						title: 'job_seeker.referred_candidates',
 						link: '/job-seeker/jobs/referred-candidates',
-						hasPermission: websiteSettings?.show_referred_candidates_from_candidate_side,
+						hasPermission: this.jobSeekerJobsService.shouldDisplayReferredCandidates(),
 					},
 					{
 						title: 'job_seeker.suggested_jobs',

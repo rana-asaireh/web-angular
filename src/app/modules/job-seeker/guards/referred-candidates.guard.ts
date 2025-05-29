@@ -1,14 +1,14 @@
 import { Injectable } from '@angular/core';
 import { CanActivate, UrlTree } from '@angular/router';
-import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { Observable } from 'rxjs';
+import { JobSeekerJobsService } from '../jobs/job-seeker-jobs.service';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class ReferredCandidatesGuard implements CanActivate {
-	constructor(private websiteSettingsService: WebsiteSettingsService) {}
+	constructor(public jobSeekerJobsService: JobSeekerJobsService) {}
 	canActivate(): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
-		return this.websiteSettingsService.getWebsiteSettings()?.show_referred_candidates_from_candidate_side;
+		return this.jobSeekerJobsService.shouldDisplayReferredCandidates();
 	}
 }
