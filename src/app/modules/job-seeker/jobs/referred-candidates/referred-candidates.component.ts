@@ -47,12 +47,12 @@ export class ReferredCandidatesComponent implements OnInit {
 		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.searchInputValue = params.get('term') || '';
-			this.loadReferredCandidates(this.paginationService.pagination.page);
+			this.loadReferredCandidates({ page: this.paginationService.pagination.page });
 		});
 		this.getListOfExcludedAndIncludedFields();
 	}
 
-	loadReferredCandidates(page: number): void {
+	loadReferredCandidates({ page }: { page: number }): void {
 		this.loading = true;
 		this.params = {
 			...this.activatedRoute.snapshot.queryParams,
@@ -65,59 +65,15 @@ export class ReferredCandidatesComponent implements OnInit {
 		this.talentAcquisitionService.getAllReferredCandidates(params).subscribe(
 			({ candidates, total }) => {
 				if (isInitialLoad) {
-					this.allJobTitles = [...new Set(candidates.map(c => c.job_title))];
-					this.searchSchema[0].filter_inputs[0].options = this.allJobTitles.map(title => ({
-						_id: title,
-						option: title,
-						label: title,
-					}));
+					this.initializeJobTitles({ candidates });
 					if (page !== 1) {
-						this.loadReferredCandidates(page);
+						this.loadReferredCandidates({ page });
 						return;
 					}
 				}
 
-				this.referredCandidates = candidates;
-				this.totalDocs = total;
-
-				// Format data for searchData
-				this.searchData = {
-					hits: {
-						total: { value: total },
-						hits: candidates.map(candidate => ({
-							_id: candidate.ref_number,
-							_source: candidate,
-						})),
-					},
-					aggregations: [] as Aggregations[],
-					all_aggregations: [] as Aggregations[],
-				};
-
-				const jobTitleAggregation = {
-					key: 'job_title',
-					buckets: this.allJobTitles.map(title => ({
-						key: title,
-						doc_count: candidates.filter(c => c.job_title === title).length,
-						value: {
-							buckets: [
-								{
-									key: title,
-									doc_count: candidates.filter(c => c.job_title === title).length,
-								},
-							],
-						},
-					})),
-				};
-
-				this.searchData.aggregations = [jobTitleAggregation];
-				this.searchData.all_aggregations = [jobTitleAggregation];
-				this.filtersV2Service.allAggregations = this.searchData.all_aggregations;
-
-				this.paginationService.setPagination(
-					this.paginationService.pagination?.page,
-					total,
-					this.paginationService.pagination.pageSize,
-				);
+				this.updateReferredCandidates({ candidates, total });
+				this.updateSearchData({ candidates, total });
 				this.loading = false;
 			},
 			() => {
@@ -128,6 +84,62 @@ export class ReferredCandidatesComponent implements OnInit {
 		);
 	}
 
+	initializeJobTitles({ candidates }: { candidates: ReferredCandidate[] }): void {
+		this.allJobTitles = [...new Set(candidates.map(c => c.job_title))];
+		this.searchSchema[0].filter_inputs[0].options = this.allJobTitles.map(title => ({
+			_id: title,
+			option: title,
+			label: title,
+		}));
+	}
+
+	updateReferredCandidates({ candidates, total }: { candidates: ReferredCandidate[]; total: number }): void {
+		this.referredCandidates = candidates;
+		this.totalDocs = total;
+	}
+
+	updateSearchData({ candidates, total }: { candidates: ReferredCandidate[]; total: number }): void {
+		this.searchData = {
+			hits: {
+				total: { value: total },
+				hits: candidates.map(candidate => ({
+					_id: candidate.ref_number,
+					_source: candidate,
+				})),
+			},
+			aggregations: [] as Aggregations[],
+			all_aggregations: [] as Aggregations[],
+		};
+
+		const jobTitleAggregation = this.createJobTitleAggregation({ candidates });
+		this.searchData.aggregations = [jobTitleAggregation];
+		this.searchData.all_aggregations = [jobTitleAggregation];
+		this.filtersV2Service.allAggregations = this.searchData.all_aggregations;
+
+		this.paginationService.setPagination(
+			this.paginationService.pagination?.page,
+			total,
+			this.paginationService.pagination.pageSize,
+		);
+	}
+
+	createJobTitleAggregation({ candidates }: { candidates: ReferredCandidate[] }): Aggregations {
+		return {
+			buckets: this.allJobTitles.map(title => ({
+				key: title,
+				doc_count: candidates.filter(c => c.job_title === title).length,
+				value: {
+					buckets: [
+						{
+							key: title,
+							doc_count: candidates.filter(c => c.job_title === title).length,
+						},
+					],
+				},
+			})),
+		};
+	}
+
 	changePage(page: number): void {
 		this.paginationService.changePage(page);
 		scrollTo();
@@ -135,7 +147,7 @@ export class ReferredCandidatesComponent implements OnInit {
 
 	reset(): void {
 		if (!this.filtersV2Service.checkIsRouteHasQueryParams()) {
-			this.loadReferredCandidates(1);
+			this.loadReferredCandidates({ page: 1 });
 		}
 	}
 
