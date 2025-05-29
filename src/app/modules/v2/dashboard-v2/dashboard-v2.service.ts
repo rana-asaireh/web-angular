@@ -158,7 +158,6 @@ export class DashboardV2Service {
 				joining_date: this.getApplicantJoiningDate({ applicant: applicantData }) || '',
 				job_title: jobPost?.translations?.[this.currentLang]?.title || jobPost?.basic_details?.title,
 				job_number: jobPost?.job_post_number,
-				candidate_id: jobseeker?._id || '',
 				current_status: applicantData?.current_stage?.stage?.name || '',
 				referred_by: applicantData?.uploaded_by?.name || '',
 				candidate_profile: {
@@ -815,8 +814,8 @@ export class DashboardV2Service {
 		modal.componentInstance.searchPlaceholder = 'dashboard.search_by_candidate_name';
 		modal.componentInstance.columns = [
 			{
-				header: 'dashboard.candidate_id',
-				key: 'candidate_id',
+				header: 'dashboard.ref_number',
+				key: 'ref_number',
 			},
 			{
 				header: 'dashboard.candidate_name_v2',

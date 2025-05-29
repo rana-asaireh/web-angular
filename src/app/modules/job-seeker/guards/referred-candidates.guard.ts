@@ -9,6 +9,6 @@ import { Observable } from 'rxjs';
 export class ReferredCandidatesGuard implements CanActivate {
 	constructor(private websiteSettingsService: WebsiteSettingsService) {}
 	canActivate(): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
-		return !!!this.websiteSettingsService.getWebsiteSettings()?.hide_referred_candidates_from_candidate_side;
+		return this.websiteSettingsService.getWebsiteSettings()?.show_referred_candidates_from_candidate_side;
 	}
 }

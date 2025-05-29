@@ -82,7 +82,7 @@ export class ReferredCandidatesComponent implements OnInit {
 					hits: {
 						total: { value: total },
 						hits: candidates.map(candidate => ({
-							_id: candidate.candidate_id,
+							_id: candidate.ref_number,
 							_source: candidate,
 						})),
 					},

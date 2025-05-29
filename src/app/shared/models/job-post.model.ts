@@ -517,7 +517,7 @@ export interface ReferCandidateResponse {
 }
 
 export interface ReferredCandidate {
-	candidate_id: string;
+	ref_number: string;
 	candidate_name: string;
 	job_title: string;
 	profile_picture: string;

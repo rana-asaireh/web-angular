@@ -1237,7 +1237,7 @@ export class TalentAcquisitionService {
 						const { stage } = current_stage || {};
 
 						return {
-							candidate_id: id ?? '',
+							ref_number: id ?? '',
 							candidate_name: full_name ?? '',
 							profile_picture: profile_picture ?? '',
 							job_title: basic_details?.title ?? '',

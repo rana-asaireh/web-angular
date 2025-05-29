@@ -244,8 +244,7 @@ export class MainNavMenuService {
 					{
 						title: 'job_seeker.referred_candidates',
 						link: '/job-seeker/jobs/referred-candidates',
-						// hasPermission: !websiteSettings?.hide_referred_candidates_from_candidate_side,
-						hasPermission: true, // TODO: fix it when BE is ready
+						hasPermission: websiteSettings?.show_referred_candidates_from_candidate_side,
 					},
 					{
 						title: 'job_seeker.suggested_jobs',
