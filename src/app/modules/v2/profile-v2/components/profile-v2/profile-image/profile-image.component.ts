@@ -12,6 +12,7 @@ export class ProfileImageComponent implements OnChanges {
 	@Input() height = 40;
 	@Input() width = 40;
 	@Input() defaultUserImageFont = 18;
+	@Input() source!: string;
 	profileImageError = false;
 	profileImage!: SafeUrl;
 
@@ -24,6 +25,9 @@ export class ProfileImageComponent implements OnChanges {
 	}
 
 	getProfileImage(): void {
+		if (this.source) {
+			this.profileLink += `?source=${this.source}`;
+		}
 		this.filesService.getFile(this.profileLink as string).subscribe(res => {
 			const objectURL = URL.createObjectURL(res);
 			this.profileImage = this.sanitizer.bypassSecurityTrustUrl(objectURL);
