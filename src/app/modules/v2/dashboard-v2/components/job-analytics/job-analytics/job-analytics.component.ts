@@ -1127,6 +1127,7 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 		this.modal.componentInstance.loading = true;
 		this.modal.componentInstance.dashboardFilterQueryString = this.route.snapshot.queryParams;
 		this.modal.componentInstance.path = apiPaths.dashboard.exportReferredCandidatesToExcel;
+		this.modal.componentInstance.messageKey = 'dashboard.export_referred_candidates_to_excel';
 		this.modal.componentInstance.paramInput = { searchInput: 'term' };
 		this.modal.componentInstance.searchKey = 'term';
 		this.modal.componentInstance.pagination = this.pagination;
