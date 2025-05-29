@@ -12,6 +12,7 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { FIELD_CUSTOMIZATION_TYPES } from '@shared/constants/general';
 import { TechnicalSettingsService } from '@modules/technical-settings/services/technical-settings.service';
+import { STAGE_ORDER } from '@shared/constants/stages';
 
 @Component({
 	selector: 'hyr-referred-candidates',
@@ -30,6 +31,7 @@ export class ReferredCandidatesComponent implements OnInit {
 	websiteSettings!: WebsiteSettings;
 	listOfCustomizedFilters?: { [key: string]: boolean };
 	allJobTitles: string[] = [];
+	STAGE_ORDER = STAGE_ORDER;
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,

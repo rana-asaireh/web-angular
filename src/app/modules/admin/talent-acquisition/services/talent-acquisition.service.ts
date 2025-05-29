@@ -1242,6 +1242,7 @@ export class TalentAcquisitionService {
 							profile_picture: profile_picture ?? '',
 							job_title: basic_details?.title ?? '',
 							application_status: stage?.name ?? '',
+							order: stage?.order ?? 0,
 							referred_date: uploaded_by?.at ?? '',
 							current_status: stage?.name ?? '',
 						};

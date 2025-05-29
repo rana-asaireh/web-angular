@@ -45,9 +45,17 @@
 						<hyr-date [date]="candidate.referred_date" formatType="date"></hyr-date>
 					</div>
 				</div>
-
 				<div class="d-flex align-items-center h-100">
-					<span class="badge px-4 py-2 text-warning font-weight-bold fs-14">
+					<span
+						class="badge px-4 py-2 font-weight-bold fs-14"
+						[ngClass]="[
+							candidate.order === STAGE_ORDER.SUCCESSFUL ? 'bg-success-100 text-success' : '',
+							candidate.order === STAGE_ORDER.UNSUCCESSFUL ? 'bg-danger-100 text-danger' : '',
+							candidate.order !== STAGE_ORDER.UNSUCCESSFUL && candidate.order !== STAGE_ORDER.SUCCESSFUL
+								? 'bg-warning-10 text-warning'
+								: ''
+						]"
+					>
 						{{ candidate.application_status }}
 					</span>
 				</div>

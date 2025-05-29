@@ -525,4 +525,5 @@ export interface ReferredCandidate {
 	referred_date: string;
 	application_status: string;
 	totalDocs?: number;
+	order?: number;
 }
