@@ -342,8 +342,15 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			this.lastAction = this.getLastItem(this.itemValue?.actions || []) as ChecklistAction;
 			if (this.item?.input_definition) {
 				// update item answer
-				this.item.input_definition.answer = this.lastAction?.input_definition.answer;
-				this.item.input_definition.comment = this.lastAction?.input_definition.comment;
+				const lastInput = this.lastAction?.input_definition;
+				const itemInput = this.item?.input_definition;
+				if (lastInput?.answer?.length) {
+					itemInput.answer = lastInput.answer;
+					itemInput.comment = lastInput.comment;
+				} else {
+					this.formGroup?.get(itemInput?.label)?.reset();
+					this.formGroup?.get('referrersFormArray')?.reset();
+				}
 				setTimeout(() => {
 					if (this.item?.input_definition?.answer?.[0] && this.isVisaDropdown && this.needsVisa) {
 						// reload visa after answer change
@@ -647,8 +654,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				}
 				if (
 					this.item.input_definition?.type === REFERENCE_CHECK &&
-					this.itemValue?.checklist.incharge_levels.every(({ status }) => status === 'COMPLETED') &&
-					this.lastAction.response?.status !== CHECKLIST_STATUS_CODE.REJECTED
+					this.itemValue?.checklist.incharge_levels.every(({ status }) => status === 'COMPLETED')
 				) {
 					return false;
 				}
