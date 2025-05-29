@@ -22,7 +22,7 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 	@Input() lastAction?: ChecklistAction;
 	referrerName: DynamicInput = {
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-		key: 'referrer_name',
+		key: 'reference_name',
 		label: 'talent_acquisition.referrer_name',
 		validations: {
 			exists: true,
@@ -31,7 +31,7 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 	};
 	referrerEmail: DynamicInput = {
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-		key: 'referrer_email',
+		key: 'reference_email',
 		label: 'talent_acquisition.referrer_email',
 		validations: {
 			exists: true,
