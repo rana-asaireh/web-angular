@@ -226,8 +226,10 @@
             "users_group.group_name": "اسم المجموعة",
             "users_group.role": "الدور",
             "users_group.create_new": "إضافة مجموعة مستخدمين",
+            "users_group.update_group": "تحديث مجموعة المستخدمين",
             "users_group.delete_group_text_confirm": "هل أنت متأكد أنك تريد حذف {{group}} ؟",
             "users_group.create_success": "تم إنشاء مجموعة المستخدمين بنجاح",
+            "users_group.update_success": "تم تحديث مجموعة المستخدمين بنجاح",
             "users_group.create_error": "حدث خطأ أثناء إنشاء مجموعة المستخدمين"
         },
         "dropdown_values": {

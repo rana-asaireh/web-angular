@@ -69,8 +69,8 @@ export class UserGroupCreateModalComponent implements OnInit {
 
 	initModalSchema(): void {
 		this.modalSchema = {
-			title: 'settings.admin.users_group.create_new',
-			submitLabel: 'others.create',
+			title: this.group ? 'settings.admin.users_group.update_group' : 'settings.admin.users_group.create_new',
+			submitLabel: this.group ? 'others.update' : 'others.create',
 		};
 	}
 
@@ -186,19 +186,38 @@ export class UserGroupCreateModalComponent implements OnInit {
 				role: formValue.role,
 				users: selectedUsers,
 			};
-			this.userGroupService.createUserGroup({ groupData }).subscribe({
-				next: result => {
-					this.toastService.showToastMessage({ message: 'settings.admin.users_group.create_success' });
-					this.modal.close(result);
-				},
-				error: () => {
-					this.toastService.showToastMessage({
-						message: 'settings.admin.users_group.create_error',
-						isWarning: true,
-					});
-					this.loading = false;
-				},
-			});
+
+			if (this.group) {
+				// Update
+				this.userGroupService.updateUserGroup(this.group._id, groupData).subscribe({
+					next: result => {
+						this.toastService.showToastMessage({ message: 'settings.admin.users_group.update_success' });
+						this.modal.close(result);
+					},
+					error: () => {
+						this.toastService.showToastMessage({
+							message: 'settings.admin.users_group.update_error',
+							isWarning: true,
+						});
+						this.loading = false;
+					},
+				});
+			} else {
+				// Create
+				this.userGroupService.createUserGroup({ groupData }).subscribe({
+					next: result => {
+						this.toastService.showToastMessage({ message: 'settings.admin.users_group.create_success' });
+						this.modal.close(result);
+					},
+					error: () => {
+						this.toastService.showToastMessage({
+							message: 'settings.admin.users_group.create_error',
+							isWarning: true,
+						});
+						this.loading = false;
+					},
+				});
+			}
 		}
 	}
 
