@@ -252,6 +252,11 @@ export interface UserGroup {
 
 export interface CreateUserGroupPayload {
 	groupName: string;
-	role: string;
+	role: string | UserGroupRole;
 	users: UserGroupItem[];
+}
+export interface GroupUser {
+	_id: string;
+	label?: string;
+	full_name?: string;
 }

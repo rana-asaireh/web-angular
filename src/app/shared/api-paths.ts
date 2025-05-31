@@ -77,6 +77,12 @@ export const apiPaths = {
 			updateDelegation: environment.apiPath + '/admins/{id}/delegation',
 			loginCheck: environment.apiPath + '/users/login-check',
 		},
+		adminGroups: {
+			create: `${environment.apiPath}/admin-groups`,
+			getAll: `${environment.apiPath}/admin-groups`,
+			update: `${environment.apiPath}/admin-groups/{id}`,
+			delete: `${environment.apiPath}/admin-groups/{id}`,
+		},
 		reminders: {
 			actionsList: `${environment.apiPath}/sla-reminders/actions`,
 			getAll: `${environment.apiPath}/sla-reminders`,

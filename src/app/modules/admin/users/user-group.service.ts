@@ -1,76 +1,49 @@
 import { Injectable } from '@angular/core';
 import { UserGroupItem, UserGroup, UserGroupRole, CreateUserGroupPayload, User } from '@shared/models/user.model';
-import { Observable, of, map } from 'rxjs';
+import { Observable, map } from 'rxjs';
 import { RolesService } from '../roles/services/roles.service';
 import { Role } from '@shared/models/user.model';
 import { UsersService } from './services/users.service';
 import { FilterStatusOptions } from '@shared/models/user.model';
+import { HttpClient } from '@angular/common/http';
+import { apiPaths } from '@shared/api-paths';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class UserGroupService {
-	private mockGroups: UserGroup[] = [
-		{
-			_id: '1',
-			name: 'Interviewers Group',
-			email: 'interviewers@example.com',
-			phone: '+971 59 433 5533',
-			role: 'interviewer',
-			users: [
-				{ _id: '1', label: 'Hussein', option: 'Hussein', role: 'interviewer' },
-				{ _id: '2', label: 'Abdullah', option: 'Abdullah', role: 'interviewer' },
-			],
-		},
-		{
-			_id: '2',
-			name: 'Hiring Managers Group',
-			email: 'managers@example.com',
-			phone: '+971 59 433 5534',
-			role: 'hiring_manager',
-			users: [
-				{ _id: '3', label: 'Rawan', option: 'Rawan', role: 'hiring_manager' },
-				{ _id: '4', label: 'Zaid', option: 'Zaid', role: 'hiring_manager' },
-			],
-		},
-	];
-
-	constructor(private rolesService: RolesService, private usersService: UsersService) {}
+	constructor(private rolesService: RolesService, private usersService: UsersService, private http: HttpClient) {}
 
 	createUserGroup({ groupData }: { groupData: CreateUserGroupPayload }): Observable<UserGroup> {
-		const newGroup: UserGroup = {
-			_id: Date.now().toString(),
+		const payload = {
 			name: groupData.groupName,
-			email: 'group@example.com',
-			phone: '+971 59 433 5533',
-			role: groupData.role,
-			users: groupData.users,
+			role: typeof groupData.role === 'string' ? groupData.role : groupData.role._id,
+			admins: (groupData.users || []).map(user => user._id),
 		};
-
-		this.mockGroups.push(newGroup);
-		return of(newGroup);
+		return this.http.post<UserGroup>(apiPaths.admin.adminGroups.create, payload);
 	}
 
 	getUserGroups({ name }: { name?: string } = {}): Observable<UserGroup[]> {
-		let groups = this.mockGroups;
+		const params: { [param: string]: string | string[] } = {};
 		if (name) {
-			const nameLower = name.toLowerCase();
-			groups = groups.filter(group => group.name.toLowerCase().includes(nameLower));
+			params.name = name;
 		}
-		return of(groups);
+		return this.http
+			.get<{ docs: UserGroup[] }>(apiPaths.admin.adminGroups.getAll, { params })
+			.pipe(map(response => response.docs));
 	}
 
 	getRoles(): Observable<UserGroupRole[]> {
 		return this.rolesService.get({}).pipe(
-			map(response => {
-				return response.docs.map(
+			map(response =>
+				response.docs.map(
 					(role: Role): UserGroupRole => ({
 						_id: role._id,
 						label: role.name,
 						option: role.name,
 					}),
-				);
-			}),
+				),
+			),
 		);
 	}
 
@@ -82,21 +55,20 @@ export class UserGroupService {
 				status: FilterStatusOptions.ACTIVE,
 			})
 			.pipe(
-				map(response => {
-					return response.docs.map(
-						(user: User): UserGroupItem => ({
-							_id: user._id,
-							label: user.full_name || `${user.first_name} ${user.last_name}`,
-							option: user.full_name || `${user.first_name} ${user.last_name}`,
+				map(response =>
+					response.docs.map(
+						({ _id, full_name, first_name, last_name }: User): UserGroupItem => ({
+							_id,
+							label: full_name || `${first_name} ${last_name}`,
+							option: full_name || `${first_name} ${last_name}`,
 							role: roles || '',
 						}),
-					);
-				}),
+					),
+				),
 			);
 	}
 
 	deleteUserGroup({ groupId }: { groupId: string }): Observable<void> {
-		this.mockGroups = this.mockGroups.filter(({ _id }) => _id !== groupId);
-		return of(void 0);
+		return this.http.delete<void>(apiPaths.admin.adminGroups.delete.replace('{id}', groupId));
 	}
 }

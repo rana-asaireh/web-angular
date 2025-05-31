@@ -7,7 +7,7 @@
 		[searchSchema]="groupsSchema"
 		[websiteSettings]="websiteSettings"
 		(resetSearch)="reset()"
-		(filterClicked)="getGroupsSchema()"
+		(filterClicked)="initGroupsSchema()"
 	>
 		<ng-template #item>
 			<hyr-button
@@ -29,7 +29,7 @@
 			<hyr-users-group-item
 				*ngFor="let group of groupsList"
 				[group]="group"
-				(openGroupModal)="openGroupModal({ group })"
+				(openGroupModal)="openUserGroupModal(group)"
 				(deleteModal)="deleteModal({ group })"
 				class="w-100 w-xl-auto p-2"
 			></hyr-users-group-item>

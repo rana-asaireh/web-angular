@@ -1,11 +1,11 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Input } from '@angular/core';
 import { FormGroup, FormControl } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { UserGroupRole, UserGroupItem } from '@shared/models/user.model';
+import { UserGroupRole, UserGroupItem, UserGroup, GroupUser } from '@shared/models/user.model';
 import { UserGroupService } from '../user-group.service';
 
 @Component({
@@ -14,6 +14,7 @@ import { UserGroupService } from '../user-group.service';
 	styleUrls: ['./user-group-create-modal.component.scss'],
 })
 export class UserGroupCreateModalComponent implements OnInit {
+	@Input() group?: UserGroup;
 	formGroup: FormGroup = new FormGroup({});
 	modalSchema: ModalWrapper = {};
 	groupNameInput!: DynamicInput;
@@ -32,86 +33,27 @@ export class UserGroupCreateModalComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.initializeInputs();
-		this.initializeModalSchema();
-		this.loadData();
+		this.initInputs();
+		this.initModalSchema();
+		this.loadRolesAndMaybePatch();
 		this.setupRoleChangeListener();
 	}
 
-	loadData(): void {
-		// Load roles
-		this.userGroupService.getRoles().subscribe(roles => {
-			this.roles = roles;
-			this.roleInput = {
-				...this.roleInput,
-				options: this.roles,
-			};
-			// Initialize the role form control if it doesn't exist
-			if (!this.formGroup.get('role')) {
-				this.formGroup.addControl('role', new FormControl(null));
-			}
-		});
-
-		// Load all users initially
-		this.userGroupService.getUsers({}).subscribe(users => {
-			this.allUsers = users;
-			this.filteredUsers = users;
-			this.updateUsersInput();
-		});
-	}
-
-	updateUsersInput(): void {
-		this.usersInput = {
-			...this.usersInput,
-			options: this.filteredUsers,
-			key: 'users_' + Date.now(),
-		};
-	}
-
-	setupRoleChangeListener(): void {
-		const roleControl = this.formGroup.get('role');
-		if (!roleControl) {
-			return;
-		}
-
-		roleControl.valueChanges.subscribe(role => {
-			// Get the role ID from the selected role
-			const roleId = role?._id || role;
-
-			if (roleId) {
-				this.userGroupService.getUsers({ roles: roleId }).subscribe(users => {
-					this.filteredUsers = users;
-					this.updateUsersInput();
-					this.formGroup.get('users')?.setValue([]);
-				});
-			} else {
-				// If no role is selected, show all users
-				this.filteredUsers = this.allUsers;
-				this.updateUsersInput();
-				this.formGroup.get('users')?.setValue([]);
-			}
-		});
-	}
-
-	initializeInputs(): void {
+	initInputs(): void {
 		this.groupNameInput = {
 			key: 'groupName',
 			label: 'settings.admin.users_group.group_name',
 			type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 			placeholder: 'others.enter_v2',
 		};
-
 		this.roleInput = {
 			key: 'role',
 			label: 'settings.admin.users_group.role',
 			type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 			options: this.roles,
 			placeholder: 'others.select',
-			config: {
-				isSearchable: true,
-			},
+			config: { isSearchable: true },
 		};
-
 		this.usersInput = {
 			key: 'users',
 			label: 'settings.admin.users_group.users_in_group',
@@ -120,19 +62,101 @@ export class UserGroupCreateModalComponent implements OnInit {
 			placeholder: 'others.select',
 			config: { multiple: true, isSearchable: true },
 		};
-
-		// Initialize form controls with proper FormControl instead of FormGroup
 		this.formGroup.addControl('groupName', new FormControl(''));
 		this.formGroup.addControl('role', new FormControl(null));
 		this.formGroup.addControl('users', new FormControl([]));
 	}
 
+	initModalSchema(): void {
+		this.modalSchema = {
+			title: 'settings.admin.users_group.create_new',
+			submitLabel: 'others.create',
+		};
+	}
+
+	loadRolesAndMaybePatch(): void {
+		this.userGroupService.getRoles().subscribe(roles => {
+			this.roles = roles;
+			this.roleInput = { ...this.roleInput, options: this.roles };
+			if (!this.formGroup.get('role')) {
+				this.formGroup.addControl('role', new FormControl(null));
+			}
+			if (this.group) {
+				const roleId =
+					typeof this.group.role === 'object' && this.group.role !== null
+						? (this.group.role as UserGroupRole)._id
+						: this.group.role;
+				const selectedRole = this.roles.find(r => r._id === roleId) || roleId;
+				this.formGroup.patchValue({ groupName: this.group.name, role: selectedRole });
+				this.userGroupService.getUsers({ roles: roleId }).subscribe(users => {
+					this.allUsers = users;
+					this.filteredUsers = users;
+
+					const admins: GroupUser[] = (this.group as { admins?: GroupUser[] })?.admins ?? [];
+					const groupUsers: GroupUser[] = this.group?.users ?? [];
+					const allGroupUsers: GroupUser[] = [...admins, ...groupUsers];
+
+					allGroupUsers.forEach(groupUser => {
+						const exists = this.filteredUsers.some(filteredUser => filteredUser._id === groupUser._id);
+						if (!exists) {
+							const label = groupUser.label || groupUser.full_name || '';
+							this.filteredUsers.push({
+								_id: groupUser._id,
+								label,
+								option: label,
+								role: '',
+							});
+						}
+					});
+
+					this.updateUsersInput();
+
+					const userIds = allGroupUsers.map(u => u._id);
+					this.formGroup.patchValue({ users: userIds });
+				});
+			}
+		});
+		if (!this.group) {
+			this.userGroupService.getUsers({}).subscribe(users => {
+				this.allUsers = users;
+				this.filteredUsers = users;
+				this.updateUsersInput();
+			});
+		}
+	}
+
+	updateUsersInput(): void {
+		this.usersInput = {
+			...this.usersInput,
+			options: this.filteredUsers,
+			key: 'users',
+		};
+	}
+
+	setupRoleChangeListener(): void {
+		const roleControl = this.formGroup.get('role');
+		if (!roleControl) {
+			return;
+		}
+		roleControl.valueChanges.subscribe(role => {
+			const roleId = role && typeof role === 'object' && '_id' in role ? role._id : role;
+			if (roleId) {
+				this.userGroupService.getUsers({ roles: roleId }).subscribe(users => {
+					this.filteredUsers = users;
+					this.updateUsersInput();
+					this.formGroup.get('users')?.setValue([]);
+				});
+			} else {
+				this.filteredUsers = this.allUsers;
+				this.updateUsersInput();
+				this.formGroup.get('users')?.setValue([]);
+			}
+		});
+	}
+
 	onUserSearch({ term }: { term: string }): void {
 		const selectedRole = this.formGroup.get('role')?.value;
-
-		// Get the role ID from the selected role
 		const roleId = selectedRole?._id || selectedRole;
-
 		if (roleId) {
 			this.userGroupService.getUsers({ roles: roleId, name: term }).subscribe(users => {
 				this.filteredUsers = users;
@@ -146,28 +170,25 @@ export class UserGroupCreateModalComponent implements OnInit {
 		}
 	}
 
-	initializeModalSchema(): void {
-		this.modalSchema = {
-			title: 'settings.admin.users_group.create_new',
-			submitLabel: 'others.create',
-		};
-	}
-
 	onSubmit(): void {
 		this.formGroup.markAllAsTouched();
 		if (this.formGroup.valid) {
 			this.loading = true;
 			const formValue = this.formGroup.value;
-			// Ensure we're sending the correct group name
+			let selectedUsers: UserGroupItem[] = [];
+			if (formValue.users && typeof formValue.users[0] === 'string') {
+				selectedUsers = this.filteredUsers.filter(user => formValue.users.includes(user._id));
+			} else {
+				selectedUsers = (formValue.users || []).filter((user: UserGroupItem) => user && user._id);
+			}
 			const groupData = {
-				...formValue,
 				groupName: typeof formValue.groupName === 'object' ? formValue.groupName.value : formValue.groupName,
+				role: formValue.role,
+				users: selectedUsers,
 			};
 			this.userGroupService.createUserGroup({ groupData }).subscribe({
 				next: result => {
-					this.toastService.showToastMessage({
-						message: 'settings.admin.users_group.create_success',
-					});
+					this.toastService.showToastMessage({ message: 'settings.admin.users_group.create_success' });
 					this.modal.close(result);
 				},
 				error: () => {

@@ -38,74 +38,64 @@ export class UsersGroupListComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.loadWebsiteSettings();
-		this.getGroupsSchema();
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		this.initGroupsSchema();
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
 			this.searchInputValue = params.get(JOB_POST_GENERAL.TERM) || '';
 			this.loadGroups();
 		});
 	}
 
-	loadWebsiteSettings(): void {
-		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
-	}
-
 	loadGroups(): void {
 		this.isLoading = true;
-		this.usersGroupService
-			.getUserGroups({
-				name: this.searchInputValue || '',
-			})
-			.subscribe({
-				next: groups => {
-					this.groupsList = groups;
-					this.noResultsFound = !groups.length;
-					this.isLoading = false;
-				},
-				error: error => {
-					console.error('Error loading groups:', error);
-					this.isLoading = false;
-				},
-			});
+		this.usersGroupService.getUserGroups({ name: this.searchInputValue || '' }).subscribe({
+			next: groups => {
+				this.groupsList = groups;
+				this.noResultsFound = !groups.length;
+				this.isLoading = false;
+			},
+			error: () => {
+				this.isLoading = false;
+			},
+		});
 	}
 
-	// TODO: Implement the logic to open the modal for creating or editing a group
-	openGroupModal({ group }: { group?: UserGroup }): void {
+	openUserGroupModal(group?: UserGroup): void {
+		const modalRef = this.modalService.open(UserGroupCreateModalComponent);
 		if (group) {
-			alert('Edit group: ' + group.name);
-		} else {
-			alert('Create New Group');
+			modalRef.componentInstance.group = group;
 		}
+		modalRef.result.then(
+			result => {
+				if (result) {
+					this.loadGroups();
+				}
+			},
+			() => {},
+		);
 	}
 
 	deleteModal({ group }: { group: UserGroup }): void {
 		const modal = this.modalService.open(ModalComponent, { centered: true });
 		modal.componentInstance.body = this.translateService.instant(
 			'settings.admin.users_group.delete_group_text_confirm',
-			{
-				group: group.name,
-			},
+			{ group: group.name },
 		);
 		modal.componentInstance.header = 'settings.dropdown_values.delete';
-
 		modal.result
 			.then(result => {
 				if (result) {
 					this.usersGroupService.deleteUserGroup({ groupId: group._id }).subscribe({
 						next: () => {
 							this.toastService.show(
-								this.translateService.instant('settings.delete_value_success', {
-									value: group.name,
-								}),
+								this.translateService.instant('settings.delete_value_success', { value: group.name }),
 								{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
 							);
 							this.loadGroups();
 						},
 						error: () => {
 							this.toastService.show(
-								this.translateService.instant('settings.delete_value_error', {
-									value: group.name,
-								}),
+								this.translateService.instant('settings.delete_value_error', { value: group.name }),
 								{ classname: 'bg-danger text-light', delay: TOAST_DEFAULT_DELAY },
 							);
 						},
@@ -127,7 +117,7 @@ export class UsersGroupListComponent implements OnInit {
 		});
 	}
 
-	getGroupsSchema(): void {
+	initGroupsSchema(): void {
 		this.groupsSchema = [
 			{
 				key: 'search',
@@ -138,32 +128,16 @@ export class UsersGroupListComponent implements OnInit {
 						label: 'settings.admin.users_group.search',
 						type: 'text-input',
 						placeholder: 'settings.admin.users_group.search_placeholder',
-						config: {
-							isSearchable: true,
-						},
+						config: { isSearchable: true },
 					},
 					{
 						key: 'create',
 						label: 'settings.admin.users_group.create_new',
 						type: 'button',
-						config: {
-							asButton: true,
-						},
+						config: { asButton: true },
 					},
 				],
 			},
 		];
-	}
-
-	openUserGroupModal(): void {
-		const modalRef = this.modalService.open(UserGroupCreateModalComponent);
-		modalRef.result.then(
-			result => {
-				if (result) {
-					this.loadGroups();
-				}
-			},
-			() => {},
-		);
 	}
 }
