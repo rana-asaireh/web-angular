@@ -296,16 +296,19 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 		this.sliderRange = $event;
 	}
 
+	private getChecklistWithUploadStage({ selectedStage }: { selectedStage: string }): Stage | undefined {
+		return this.stagesList.find(
+			({ _id, actions }) => _id === selectedStage && actions?.[0]?.name === STAGE_ACTIONS.CHECKLIST_WITH_UPLOAD,
+		);
+	}
+
 	onSubmit(): void {
 		this.formGroup.markAllAsTouched();
 
 		if (this.formGroup.valid) {
 			const selectedStage = this.formGroup.value.stage;
 			const unsuccessfulStage = this.stagesList.find(stage => stage.order === STAGE_ORDER.UNSUCCESSFUL);
-			const checklistWithUploadStage = this.stagesList.find(
-				stage =>
-					stage._id === selectedStage && stage.actions?.[0]?.name === STAGE_ACTIONS.CHECKLIST_WITH_UPLOAD,
-			);
+			const checklistWithUploadStage = this.getChecklistWithUploadStage({ selectedStage });
 
 			let modalReference: NgbModalRef;
 			if (unsuccessfulStage?._id === selectedStage) {
@@ -340,8 +343,8 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 				});
 
 				modalRef.componentInstance.formSubmitted.subscribe(
-					(checkListItemApprovers: EditApprovalsModalResultData) => {
-						this.submitForm({ checkListItemApprovers });
+					(checkListItemsApprovers: EditApprovalsModalResultData) => {
+						this.submitForm({ checkListItemsApprovers });
 					},
 				);
 			} else {
@@ -352,7 +355,7 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 
 	submitForm({
 		rejectionReason,
-		checkListItemApprovers,
+		checkListItemsApprovers,
 	}: {
 		rejectionReason?: {
 			reason?: string;
@@ -360,14 +363,14 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 			rejection_reason?: string;
 			notify_candidate?: boolean;
 		};
-		checkListItemApprovers?: EditApprovalsModalResultData;
+		checkListItemsApprovers?: EditApprovalsModalResultData;
 	} = {}): void {
 		this.formSubmitted.emit({
 			selectedStage: this.formGroup.value.stage,
 			filter: this.formGroup.value.filter,
 			range: this.sliderRange,
 			selectionCriteria: this.formGroup.value.selectionCriteria,
-			check_list_items_approvers: checkListItemApprovers,
+			...(checkListItemsApprovers && { check_list_items_approvers: checkListItemsApprovers }),
 			notify_candidate: this.showNotifyCandidateInput ? this.formGroup.value.notify_candidate : false,
 			bulk_back_to_stage: this.formGroup.value?.stage === this.previousStage?._id,
 			file_upload_selected_applicantsIds: this.fileUploadCandidatesEmailListCheck?.success.map(

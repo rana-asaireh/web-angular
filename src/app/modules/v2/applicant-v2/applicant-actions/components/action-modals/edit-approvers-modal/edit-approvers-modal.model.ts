@@ -1,26 +1,28 @@
-// import { Approver } from '@shared/models/approver.model';
+import { Approver } from '@shared/models/stages.model';
 
-export interface EditApprovalsModalFormattedCategory {
-	category_id: string;
-	items: EditApprovalsModalFormattedChecklistItem[];
+export interface EditApprovalsModalFormCheckList {
+	approversList: Approver[];
 }
 
-export interface EditApprovalsModalFormattedChecklistItem {
-	item_id: string;
-	can_confirm: EditApprovalsModalApprover[];
+export interface EditApprovalsModalFormCategory {
+	checkLists: EditApprovalsModalFormCheckList[];
+}
+
+export interface EditApprovalsModalFormValue {
+	categories: EditApprovalsModalFormCategory[];
+}
+
+export interface EditApprovalsModalPayloadItem {
+	item_id?: string;
+	can_confirm: Approver[];
+}
+
+export interface EditApprovalsModalPayloadCategory {
+	category_id?: string;
+	items: EditApprovalsModalPayloadItem[];
 }
 
 export interface EditApprovalsModalResultData {
+	categories: EditApprovalsModalPayloadCategory[];
 	applications: string[];
-	categories: EditApprovalsModalFormattedCategory[];
-}
-
-export interface EditApprovalsModalFormattedChecklistItem {
-	item_id: string;
-	can_confirm: EditApprovalsModalApprover[];
-}
-
-export interface EditApprovalsModalApprover {
-	approvers: string[];
-	officer_approvers: string[];
 }

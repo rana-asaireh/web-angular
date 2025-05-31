@@ -1,0 +1,12 @@
+<p class="font-weight-bolder">{{ category.name }}</p>
+<div *ngIf="checkListsFormArray" [formGroup]="formGroup">
+	<div formArrayName="checkLists">
+		<div *ngFor="let checkItem of category.check_list; let i = index" class="px-2 mb-4">
+			<hyr-edit-approvers-checkitem
+				[checkItem]="checkItem"
+				[officerOptions]="officerOptions"
+				[formGroup]="getcheckListsFormGroup({ checkListIndex: i })"
+			></hyr-edit-approvers-checkitem>
+		</div>
+	</div>
+</div>
