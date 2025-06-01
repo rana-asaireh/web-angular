@@ -506,7 +506,7 @@ export interface ReferCandidateFormValue {
 	job_post?: string;
 }
 
-export interface SaveCandidateReferralParams {
+export interface addCandidateReferralParams {
 	data: ReferCandidateFormValue;
 	jobPostId?: string;
 }

@@ -12,7 +12,7 @@ import { DashboardV2Service } from '@v2/dashboard-v2/dashboard-v2.service';
 export class DashboardExportComponent {
 	@Input() path!: string;
 	@Input() params = {};
-	@Input() messageKey = 'dashboard.export_dashboard_to_excel';
+	@Input() toastMessage = 'dashboard.export_dashboard_to_excel';
 	@Input() dashboardFilterQueryString!: { [key: string]: string | number };
 
 	constructor(
@@ -29,7 +29,7 @@ export class DashboardExportComponent {
 			})
 			.subscribe(
 				() => {
-					this.toastService.show(this.translateService.instant(this.messageKey), {
+					this.toastService.show(this.translateService.instant(this.toastMessage), {
 						classname: 'bg-success text-light',
 						delay: TOAST_DEFAULT_DELAY,
 					});

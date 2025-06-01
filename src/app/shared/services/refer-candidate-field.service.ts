@@ -5,7 +5,7 @@ import { Observable } from 'rxjs';
 import { TalentAcquisitionService } from '@modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { CandidateData } from '@shared/models/agency.model';
 import { UploadCandidateCVForJobResponse } from '@shared/models/applicant';
-import { SaveCandidateReferralParams } from '@shared/models/job-post.model';
+import { addCandidateReferralParams } from '@shared/models/job-post.model';
 import { map } from 'rxjs/operators';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { apiPaths } from '@shared/api-paths';
@@ -65,10 +65,7 @@ export class ReferCandidateFieldService {
 		return [this.firstNameField, this.lastNameField, this.emailField, this.phoneField, this.summaryField];
 	}
 
-	saveCandidateReferral({
-		data,
-		jobPostId,
-	}: SaveCandidateReferralParams): Observable<UploadCandidateCVForJobResponse> {
+	addCandidateReferral({ data, jobPostId }: addCandidateReferralParams): Observable<UploadCandidateCVForJobResponse> {
 		const { firstName, lastName, email, phone, summary, cv } = data;
 
 		const candidateData: Partial<CandidateData> = {

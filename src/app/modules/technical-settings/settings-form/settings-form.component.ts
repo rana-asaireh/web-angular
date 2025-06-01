@@ -1416,7 +1416,7 @@ export class SettingsFormComponent implements OnInit {
 		},
 	};
 
-	hideReferredCandidatesFromCandidateSide: DynamicInput = {
+	hideReferredCandidates: DynamicInput = {
 		key: 'show_referred_candidates_from_candidate_side',
 		label: 'technical_settings.show_referred_candidates_from_candidate_side',
 		value: false,

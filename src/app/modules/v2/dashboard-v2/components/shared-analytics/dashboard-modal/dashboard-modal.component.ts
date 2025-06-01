@@ -22,7 +22,7 @@ export class DashboardModalComponent implements OnInit {
 	@Input() searchPlaceholder = '';
 	@Input() searchKey = 'search';
 	@Input() path!: string;
-	@Input() messageKey = 'dashboard.export_dashboard_to_excel';
+	@Input() toastMessage = 'dashboard.export_dashboard_to_excel';
 	@Input() dashboardFilterQueryString: { [key: string]: string | number } = {};
 	@Input() paramInput!: any;
 	@Input() columns: DashboardTableColumn[] = [];

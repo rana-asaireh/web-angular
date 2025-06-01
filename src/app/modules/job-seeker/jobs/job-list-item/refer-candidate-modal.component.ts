@@ -22,7 +22,6 @@ export class ReferCandidateModalComponent implements OnInit {
 	modalSchema: ModalWrapper = {};
 	cvInput?: DynamicInput;
 	applyCvCustomizationValidation = false;
-	filesUploaded = { cvUploaded: false };
 	isLoading = false;
 
 	constructor(
@@ -61,39 +60,28 @@ export class ReferCandidateModalComponent implements OnInit {
 		this.cvInput = modalRefStub.componentInstance.inputs[0];
 	}
 
-	fileUploaded(): void {
-		this.filesUploaded.cvUploaded = true;
-	}
-
-	fileRemoved(): void {
-		this.filesUploaded.cvUploaded = true;
-	}
-
-	fileStartedUploading(): void {
-		this.filesUploaded.cvUploaded = false;
-	}
-
 	onSubmit(): void {
 		this.formGroup.markAllAsTouched();
-		if (this.formGroup.valid) {
-			this.isLoading = true;
-			this.referCandidateFieldService
-				.saveCandidateReferral({
-					data: this.formGroup.value,
-					jobPostId: this.jobPostId ?? '',
-				})
-				.subscribe({
-					next: response => {
-						this.toastService.showToastMessage({
-							message: this.translateService.instant('job_seeker.candidate_referred_successfully'),
-						});
-
-						this.activeModal.close(response);
-					},
-					error: () => {
-						this.isLoading = false;
-					},
-				});
+		if (!this.formGroup.valid) {
+			return;
 		}
+
+		this.isLoading = true;
+		this.referCandidateFieldService
+			.addCandidateReferral({
+				data: this.formGroup.value,
+				jobPostId: this.jobPostId ?? '',
+			})
+			.subscribe({
+				next: () => {
+					this.toastService.showToastMessage({
+						message: this.translateService.instant('job_seeker.candidate_referred_successfully'),
+					});
+					this.activeModal.close();
+				},
+				error: () => {
+					this.isLoading = false;
+				},
+			});
 	}
 }
