@@ -289,7 +289,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 					options: adminsList.docs.map((admin: Admin) => {
 						return {
 							_id: admin._id,
-							option: admin.full_name,
+							option: admin.name ?? admin.full_name ?? '',
 						};
 					}),
 				};
@@ -305,7 +305,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 					options: adminsList.docs.map((admin: Admin) => {
 						return {
 							_id: admin._id,
-							option: admin.full_name,
+							option: admin.name ?? admin.full_name ?? '',
 						};
 					}),
 				};
@@ -455,7 +455,6 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 
 	prepareInterViewForm(): void {
 		this.interviewTabInitialized = true;
-		const fullNamePipe = new FullNamePipe();
 
 		this.interviewersDropdown = new Dropdown({
 			key: 'interviewers',
@@ -469,11 +468,11 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 				isWithCancelSelectedItemConfirmation: true,
 				cancelConfirmationMessage: 'talent_acquisition.cancel_interviewer_confirmation_message',
 				canClearAll: false,
-				currentOption: this.interviewersSuggestedDatesList.map(item => {
+				currentOption: this.interviewersSuggestedDatesList.map((item, index) => {
 					return {
-						id: 0,
+						id: index,
 						key: item.interviewer._id,
-						value: item.interviewer.full_name,
+						value: item.interviewer.name ?? item.interviewer.full_name ?? '',
 					};
 				}),
 			},
@@ -484,7 +483,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 				return {
 					id: index,
 					key: admin._id,
-					value: fullNamePipe.transform(admin),
+					value: admin.name ?? admin.full_name ?? '',
 				};
 			}),
 		});
@@ -712,7 +711,11 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 		this.interviewersSuggestedDatesList?.forEach(interviewerSuggestedDatesItem => {
 			const interviewerId = interviewerSuggestedDatesItem.interviewer._id;
 			selectedInterviewers.push(interviewerId);
-			interviewersLabels.push(interviewerSuggestedDatesItem.interviewer.full_name);
+			interviewersLabels.push(
+				interviewerSuggestedDatesItem.interviewer.name ??
+					interviewerSuggestedDatesItem.interviewer.full_name ??
+					'',
+			);
 			evaluationFormInputs.push(
 				this.generateEvaluationFormInput({
 					interviewerId,
@@ -801,7 +804,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 					return {
 						id: index,
 						key: admin._id,
-						value: admin.full_name,
+						value: admin.name ?? admin.full_name ?? '',
 					};
 				});
 			});

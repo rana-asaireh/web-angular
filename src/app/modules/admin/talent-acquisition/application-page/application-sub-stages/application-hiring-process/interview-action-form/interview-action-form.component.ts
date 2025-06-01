@@ -280,7 +280,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 					options: adminsList.docs.map((admin: Admin) => {
 						return {
 							_id: admin._id,
-							option: admin.full_name,
+							option: admin.name ?? admin.full_name ?? '',
 						};
 					}),
 				};
@@ -296,7 +296,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 					options: adminsList.docs.map((admin: Admin) => {
 						return {
 							_id: admin._id,
-							option: admin.full_name,
+							option: admin.name ?? '',
 						};
 					}),
 				};
@@ -714,7 +714,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 					return {
 						id: index,
 						key: admin._id,
-						value: admin.full_name,
+						value: admin.name ?? admin.full_name ?? '',
 					};
 				});
 			});
