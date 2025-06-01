@@ -26,7 +26,7 @@ export class UserGroupService {
 	getUserGroups({ name }: { name?: string } = {}): Observable<UserGroup[]> {
 		const params: { [param: string]: string | string[] } = {};
 		if (name) {
-			params.name = name;
+			params.term = name;
 		}
 		return this.http
 			.get<{ docs: UserGroup[] }>(apiPaths.admin.adminGroups.getAll, { params })

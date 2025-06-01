@@ -289,7 +289,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 
 	loadApproversWithGroups(): void {
 		this.usersService
-			.getAdminWithRoleWithGroups(FIXED_ROLES_KEYS.INTERVIEWER, [{ name: 'status', value: 'active' }])
+			.getAdminWithRoleWithGroups(FIXED_ROLES_KEYS.INTERVIEWER, { status: 'active' })
 			.subscribe((adminsList: { docs: Admin[] }) => {
 				this.approvers = {
 					...this.approvers,
@@ -674,14 +674,8 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		this.timeZoneDropdown.value = this.timezonesService.getUserTimeZone(this.timezones);
 	}
 
-	loadInterviewers(name = ''): Observable<any> {
-		const params: { name: string; value: string }[] = [];
-		if (name) {
-			params.push({ name: 'name', value: name });
-		}
-		params.push({ name: 'status', value: 'active' });
-
-		return this.usersService.getAdminWithRoleWithGroups(FIXED_ROLES.interviewer.key, params);
+	loadInterviewers(term = ''): Observable<any> {
+		return this.usersService.getAdminWithRoleWithGroups(FIXED_ROLES.interviewer.key, { term, status: 'active' });
 	}
 
 	loadEvaluationForms(params = {}): Observable<EvaluationForms> {
@@ -713,12 +707,8 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	}
 
 	searchApprovers(input: InputBase, term: string = ''): void {
-		const params = [
-			{ name: 'status', value: 'active' },
-			{ name: 'name', value: term },
-		];
 		this.usersService
-			.getAdminWithRoleWithGroups(FIXED_ROLES_KEYS.INTERVIEWER, params)
+			.getAdminWithRoleWithGroups(FIXED_ROLES_KEYS.INTERVIEWER, { term, status: 'active' })
 			.subscribe((adminsList: AdminsList) => {
 				input.options = adminsList.docs.map((admin: Admin, index: number) => {
 					return {
