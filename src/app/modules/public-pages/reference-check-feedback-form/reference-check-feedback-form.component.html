@@ -84,7 +84,7 @@
 			<hyr-button
 				label="others.submit"
 				size="btn-lg"
-				[disabled]="isSubmitApiLoading || formGroup.invalid"
+				[disabled]="isSubmitApiLoading"
 				[loading]="isSubmitApiLoading"
 				(clicked)="onFeedbackSubmit()"
 			></hyr-button>
