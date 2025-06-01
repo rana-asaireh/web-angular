@@ -28,7 +28,7 @@ export class EditApproversModalComponent implements OnInit {
 	isFormInitalized = false;
 	officerOptions: Option[] = [];
 	modalSchema = {
-		title: 'talent_acquisition.update_approval',
+		title: 'talent_acquisition.update_approvers',
 	};
 	constructor(private fb: FormBuilder, private usersService: UsersService, public activeModal: NgbActiveModal) {}
 

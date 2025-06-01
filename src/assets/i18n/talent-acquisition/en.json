@@ -860,7 +860,6 @@
         "referrer_name": "Reference Check Name",
         "referrer_email": "Reference Check Email",
         "reference_check": "Reference Check",
-        "print_interview": "Print interview",
-        "update_approval": "Update Approval"
+        "print_interview": "Print interview"
     }
 }

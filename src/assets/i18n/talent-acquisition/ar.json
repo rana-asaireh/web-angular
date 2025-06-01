@@ -856,7 +856,6 @@
         "referrer_name": "اسم المرجع",
         "referrer_email": "البريد الالكتروني للمرجع",
         "reference_check": "التحقق من المرجع",
-        "print_interview": "طباعة المقابلة",
-        "update_approval": "تحديث الموافقة"
+        "print_interview": "طباعة المقابلة"
     }
 }
