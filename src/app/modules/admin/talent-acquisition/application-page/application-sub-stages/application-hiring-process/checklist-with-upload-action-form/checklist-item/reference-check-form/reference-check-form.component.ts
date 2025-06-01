@@ -157,7 +157,7 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 		return this.formGroup.controls.referrersFormArray as FormArray;
 	}
 
-	isSecondLevelFeildsDisabled(index: number): boolean {
+	isSecondLevelFeildsDisabled({ index }: { index: number }): boolean {
 		return (
 			!this.enabledChecklistItem || this.isFirstLevelInCharge || !this.lastAction || this.completedForms[index]
 		);
