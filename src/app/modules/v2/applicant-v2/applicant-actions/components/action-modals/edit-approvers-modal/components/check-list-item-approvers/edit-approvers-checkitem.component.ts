@@ -35,7 +35,7 @@ export class EditApproversCheckItemComponent implements OnInit {
 	}
 
 	intializeApprovers() {
-		this.approversLevels = [...this.checkItem.can_confirm];
+		this.approversLevels = this.checkItem.can_confirm.filter(({ approvers }: Approver) => approvers.length);
 	}
 
 	initializeCounterInput() {
@@ -72,7 +72,7 @@ export class EditApproversCheckItemComponent implements OnInit {
 	createApproversListFormArray() {
 		this.formGroup.addControl(
 			'approversList',
-			new FormArray((this.checkItem.can_confirm || []).map(() => new FormGroup({}))),
+			new FormArray((this.approversLevels || []).map(() => new FormGroup({}))),
 		);
 	}
 }
