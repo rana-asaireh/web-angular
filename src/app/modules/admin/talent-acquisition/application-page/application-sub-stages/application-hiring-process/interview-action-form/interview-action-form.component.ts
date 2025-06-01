@@ -267,7 +267,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		this.isRefillEvaluationEnabled = this.websiteSettings.evaluation_form_refill_enabled;
 		this.microsoftSettingsEnabled = this.websiteSettings.microsoft_settings?.enabled;
 		if (this.websiteSettings.interview_evaluation_approval_enabled) {
-			this.loadApproversWithGroups();
+			this.loadApprovers();
 		}
 	}
 
@@ -280,7 +280,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 					options: adminsList.docs.map((admin: Admin) => {
 						return {
 							_id: admin._id,
-							option: admin.name ?? admin.full_name ?? '',
+							option: admin.full_name,
 						};
 					}),
 				};
@@ -426,8 +426,9 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 
 	prepareInterViewForm(): void {
 		this.interviewTabInitialized = true;
-		const fullNamePipe = new FullNamePipe();
+		// const fullNamePipe = new FullNamePipe();
 
+		this.loadApproversWithGroups();
 		this.interviewersDropdown = new Dropdown({
 			key: 'interviewers',
 			label: 'talent_acquisition.interviewers',
@@ -440,13 +441,11 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			validation: {
 				required: true,
 			},
-			options: this.adminsList?.docs?.map((admin, index) => {
-				return {
-					id: index,
-					key: admin._id,
-					value: fullNamePipe.transform(admin),
-				};
-			}),
+			options: (this.approvers.options ?? []).map((opt, idx) => ({
+				id: idx,
+				key: opt._id,
+				value: opt.option,
+			})),
 		});
 		this.interviewChannel = new Radio({
 			key: 'interviewChannel',
@@ -707,17 +706,19 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	}
 
 	searchApprovers(input: InputBase, term: string = ''): void {
-		this.usersService
-			.getAdminWithRoleWithGroups(FIXED_ROLES_KEYS.INTERVIEWER, { term, status: 'active' })
-			.subscribe((adminsList: AdminsList) => {
-				input.options = adminsList.docs.map((admin: Admin, index: number) => {
-					return {
-						id: index,
-						key: admin._id,
-						value: admin.name ?? admin.full_name ?? '',
-					};
-				});
+		const params = [
+			{ name: 'status', value: 'active' },
+			{ name: 'name', value: term },
+		];
+		this.usersService.getAdminWithRole(FIXED_ROLES_KEYS.INTERVIEWER, params).subscribe((adminsList: AdminsList) => {
+			input.options = adminsList.docs.map((admin: Admin, index: number) => {
+				return {
+					id: index,
+					key: admin._id,
+					value: admin.full_name,
+				};
 			});
+		});
 	}
 
 	interviewTimeTypeClicked($event: any): void {

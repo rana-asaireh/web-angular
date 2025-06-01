@@ -275,7 +275,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 		} = this.websiteSettings;
 		this.microsoftSettingsEnabled = microsoft_settings?.enabled;
 		if (interview_evaluation_approval_enabled) {
-			this.loadApproversWithGroups();
+			this.loadApprovers();
 		}
 		this.isPrintInterviewDetailsEnabled = enable_print_interview_details;
 	}
@@ -289,7 +289,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 					options: adminsList.docs.map((admin: Admin) => {
 						return {
 							_id: admin._id,
-							option: admin.name ?? admin.full_name ?? '',
+							option: admin.full_name,
 						};
 					}),
 				};
@@ -797,17 +797,19 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 	}
 
 	searchApprovers(input: InputBase, term: string = ''): void {
-		this.usersService
-			.getAdminWithRoleWithGroups(FIXED_ROLES_KEYS.INTERVIEWER, { term, status: 'active' })
-			.subscribe((adminsList: AdminsList) => {
-				input.options = adminsList.docs.map((admin: Admin, index: number) => {
-					return {
-						id: index,
-						key: admin._id,
-						value: admin.name ?? admin.full_name ?? '',
-					};
-				});
+		const params = [
+			{ name: 'status', value: 'active' },
+			{ name: 'name', value: term },
+		];
+		this.usersService.getAdminWithRole(FIXED_ROLES_KEYS.INTERVIEWER, params).subscribe((adminsList: AdminsList) => {
+			input.options = adminsList.docs.map((admin: Admin, index: number) => {
+				return {
+					id: index,
+					key: admin._id,
+					value: admin.full_name,
+				};
 			});
+		});
 	}
 
 	interviewTimeTypeClicked($event: any): void {
