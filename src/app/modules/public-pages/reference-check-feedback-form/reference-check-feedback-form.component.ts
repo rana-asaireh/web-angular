@@ -101,7 +101,7 @@ export class ReferenceCheckFeedbackFormComponent implements OnInit {
 							});
 							this.formGroup.disable();
 						}
-						this.referenceSubmissionDate = this.referenceCheckEasyApprovalDetails?.submission_date;
+						this.referenceSubmissionDate = this.referenceCheckEasyApprovalDetails?.reference_submission_date;
 						this.isReferenceCheckEasyApprovalDetailsLoading = false;
 					});
 			},
