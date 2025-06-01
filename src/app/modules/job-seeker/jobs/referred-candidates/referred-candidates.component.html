@@ -1,35 +1,68 @@
-<div>
-	<hyr-page-header-wrapper
-		*ngIf="!websiteSettings.hide_jobs_filter_from_candidate_side"
-		[canShowFilter]="true"
-		[canShowSearch]="true"
-		[searchData]="searchData"
-		[customizedFilter]="true"
-		[listOfCustomizedFilters]="listOfCustomizedFilters"
-		[withDynamicFilter]="withDynamicFilter"
-		[searchSchema]="searchSchema"
-		[websiteSettings]="websiteSettings"
-		[searchInputValue]="searchInputValue"
-		(resetSearch)="reset()"
-	></hyr-page-header-wrapper>
+<div class="d-flex flex-wrap">
+	<hyr-primary-card-wrapper
+		[showHeader]="false"
+		[withH100]="true"
+		*ngIf="searchData && canShowFilterForNonLoggedInUser"
+		[withPadding]="false"
+		class="col-12 col-md-4 px-0"
+	>
+		<ng-template #itemTemplate>
+			<div class="d-flex justify-content-between align-items-center w-100 p-3 border-bottom">
+				<h6 class="m-0">{{ 'others.filter' | translate }}</h6>
+				<hyr-button
+					icon="ri-filter-line"
+					size="btn-lg"
+					type="btn-secondary"
+					class="d-inline d-md-none align-self-end ml-3"
+					(clicked)="isfilterSectionCollapsed = !isfilterSectionCollapsed"
+				>
+				</hyr-button>
+			</div>
+			<div #collapse="ngbCollapse" [(ngbCollapse)]="isfilterSectionCollapsed" class="p-3">
+				<hyr-search-schema-builder
+					[searchData]="searchData"
+					[withSearchFilter]="true"
+					[withDynamicFilter]="withDynamicFilter"
+					[searchSchema]="searchSchema"
+					[websiteSettings]="websiteSettings"
+					[customizedFilter]="true"
+					[schemaBuilderFormGroup]="searchInputAndSchemaBuilderFormGroup"
+				></hyr-search-schema-builder>
+			</div>
+		</ng-template>
+	</hyr-primary-card-wrapper>
 
-	<div class="d-flex mt-3 mb-4">
-		<span class="text-headings mr-2 font-weight-bolder fs-18">{{ totalDocs }}</span>
-		<span class="text-headings opacity-3 text-color fs-18">{{ 'job_seeker.referred_candidates' | translate }}</span>
-	</div>
-
-	<div class="w-100">
+	<div
+		class="d-flex flex-column text-left w-100"
+		[ngClass]="{ 'col-12 col-md-8 px-0 pl-md-3 mt-3 mt-md-0': !isCurrentUserLoggedIn }"
+	>
+		<hyr-page-header-wrapper
+			*ngIf="canShowFilterForloggedInUser"
+			[canShowFilter]="true"
+			[canShowSearch]="true"
+			[customizedFilter]="true"
+			[searchInputValue]="searchInputValue"
+			[searchData]="searchData"
+			[withDynamicFilter]="withDynamicFilter"
+			[searchSchema]="searchSchema"
+			[websiteSettings]="websiteSettings"
+		>
+		</hyr-page-header-wrapper>
+		<div class="d-flex mt-3 mb-4">
+			<span class="text-headings mr-2 font-weight-bolder fs-18">{{ totalDocs }}</span>
+			<span class="text-headings opacity-3 text-color fs-18">{{
+				'job_seeker.referred_candidates' | translate
+			}}</span>
+		</div>
 		<div *ngIf="loading" class="d-flex justify-content-center align-items-center py-5">
 			<hyr-primary-spinner></hyr-primary-spinner>
 		</div>
-
 		<hyr-no-results-found
 			*ngIf="!loading && referredCandidates.length === 0"
 			[noResultsFound]="true"
 			wraperClasses="min-vh-100"
 		>
 		</hyr-no-results-found>
-
 		<div *ngIf="!loading && referredCandidates.length > 0" class="d-flex flex-column w-100 row-gap-2">
 			<div
 				*ngFor="let candidate of referredCandidates"
@@ -60,17 +93,15 @@
 					</span>
 				</div>
 			</div>
-
-			<hyr-pagination
-				*ngIf="totalDocs > 0"
-				(valueChange)="changePage($event)"
-				[page]="paginationService.pagination.page"
-				[collectionSize]="totalDocs"
-				[pageSize]="paginationService.pagination.pageSize"
-				classes="d-flex align-items-end justify-content-end flex-fill text-capitalize m-1"
-				[isSticky]="true"
-			>
-			</hyr-pagination>
 		</div>
+
+		<hyr-pagination
+			*ngIf="totalDocs > paginationService.pagination.pageSize"
+			class="d-flex justify-content-end text-capitalize flex-fill"
+			(valueChange)="changePage($event)"
+			[page]="paginationService.pagination.page"
+			[collectionSize]="totalDocs"
+			[pageSize]="paginationService.pagination.pageSize"
+		></hyr-pagination>
 	</div>
 </div>

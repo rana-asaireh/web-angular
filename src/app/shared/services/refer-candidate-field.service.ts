@@ -9,7 +9,7 @@ import { map } from 'rxjs/operators';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { apiPaths } from '@shared/api-paths';
 import { ElasticResponse } from '@shared/models/elastic.model';
-import { addCandidateReferralPayload } from '@shared/models/job-post.model';
+import { addCandidateReferralPayload } from '@shared/models/referred-candidate';
 
 @Injectable({ providedIn: 'root' })
 export class ReferCandidateFieldService {
