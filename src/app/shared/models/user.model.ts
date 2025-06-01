@@ -244,7 +244,7 @@ export interface UserGroup {
 	_id: string;
 	name: string;
 	email: string;
-	phone: string;
+	phone_number: string;
 	profile_picture?: string;
 	role?: string;
 	users?: UserGroupItem[];

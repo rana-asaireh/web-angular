@@ -1,6 +1,7 @@
 import { Component, Input, Output, EventEmitter, OnInit } from '@angular/core';
-import { SafeUrl } from '@angular/platform-browser';
+import { SafeUrl, DomSanitizer } from '@angular/platform-browser';
 import { UserGroup } from '@shared/models/user.model';
+import { FilesService } from '@shared/services/files.service';
 
 @Component({
 	selector: 'hyr-users-group-item',
@@ -18,13 +19,18 @@ export class UsersGroupItemComponent implements OnInit {
 	profileImage: SafeUrl | undefined = undefined;
 	profileImageError = false;
 
+	constructor(private filesService: FilesService, private sanitizer: DomSanitizer) {}
+
 	ngOnInit(): void {
 		this.getProfileImage();
 	}
 
 	getProfileImage(): void {
 		if (this.group.profile_picture) {
-			this.profileImage = this.group.profile_picture;
+			this.filesService.getFile(this.group.profile_picture).subscribe(res => {
+				const objectURL = URL.createObjectURL(res);
+				this.profileImage = this.sanitizer.bypassSecurityTrustUrl(objectURL);
+			});
 		}
 	}
 
