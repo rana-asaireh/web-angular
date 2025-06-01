@@ -12,7 +12,6 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { FiltersSchema } from '@shared/models/filters-schema.model';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { JOB_POST_GENERAL } from '@shared/constants/general';
-import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-users-group-list',
@@ -27,7 +26,6 @@ export class UsersGroupListComponent implements OnInit {
 	noResultsFound = false;
 	isLoading = false;
 	groupsList: UserGroup[] = [];
-	currentLang!: string;
 
 	constructor(
 		private modalService: NgbModal,
@@ -35,7 +33,6 @@ export class UsersGroupListComponent implements OnInit {
 		private translateService: TranslateService,
 		private toastService: ToastService,
 		private websiteSettingsService: WebsiteSettingsService,
-		private currentUserService: CurrentUserService,
 		private route: ActivatedRoute,
 		private router: Router,
 	) {}
@@ -47,7 +44,6 @@ export class UsersGroupListComponent implements OnInit {
 			this.searchInputValue = params.get(JOB_POST_GENERAL.TERM) || '';
 			this.loadGroups();
 		});
-		this.currentLang = this.currentUserService?.getCurrentLanguage()?.toUpperCase();
 	}
 
 	loadGroups(): void {

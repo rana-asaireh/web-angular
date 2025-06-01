@@ -249,6 +249,7 @@ export interface UserGroup {
 	role?: string;
 	users?: UserGroupItem[];
 	admins?: GroupUser[];
+	created_at?: Date;
 }
 
 export interface CreateUserGroupPayload {

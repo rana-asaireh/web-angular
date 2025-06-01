@@ -29,7 +29,6 @@
 			<hyr-users-group-item
 				*ngFor="let group of groupsList"
 				[group]="group"
-				[currentLang]="currentLang"
 				(openGroupModal)="openUserGroupModal(group)"
 				(deleteModal)="deleteModal({ group })"
 				class="w-100 w-xl-auto p-2"

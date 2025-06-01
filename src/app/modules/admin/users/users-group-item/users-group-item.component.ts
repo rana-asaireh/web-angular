@@ -13,7 +13,6 @@ export class UsersGroupItemComponent implements OnInit {
 	@Input() canEdit = true; // don't forget to change it
 	@Input() canDelete = true; // don't forget to change it
 	@Input() isGrantedUsersListType = false;
-	@Input() currentLang!: string;
 	@Output() openGroupModal = new EventEmitter<UserGroup>();
 	@Output() deleteModal = new EventEmitter<UserGroup>();
 
