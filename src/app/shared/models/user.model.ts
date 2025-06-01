@@ -248,6 +248,7 @@ export interface UserGroup {
 	profile_picture?: string;
 	role?: string;
 	users?: UserGroupItem[];
+	admins?: GroupUser[];
 }
 
 export interface CreateUserGroupPayload {
