@@ -19,7 +19,7 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { NgbDate, NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { NgbDate, NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { User } from '@shared/models/user.model';
 import { Applicant, JobOffer } from '@shared/models/applicant';
 import { VisaManagementItemGetModel } from '@shared/models/visa-management.model';
@@ -1120,7 +1120,12 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		return formattedResponse;
 	}
 
-	saveItem(extraPayload: any = {}, signatureDetails?: SignatureData): void {
+	saveItem(
+		extraPayload: any = {},
+		signatureDetails?: SignatureData,
+		dynamicModal?: NgbModalRef,
+		signatureModal?: NgbModalRef,
+	): void {
 		const answer = this.getInputDefinitionAnswers();
 		if (signatureDetails) {
 			answer[0] = { ...answer[0], ...signatureDetails };
@@ -1163,7 +1168,8 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				if (inputDefinition?.is_joining_date || inputDefinition?.is_joining_date_time) {
 					this.initializeDateInput({ selectedDate: this.formGroup?.value?.[inputDefinition.label] });
 				}
-				this.modalService.dismissAll();
+				dynamicModal?.close();
+				signatureModal?.close();
 			},
 			() => {
 				this.isLoading = false;
@@ -1254,11 +1260,16 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		modal.componentInstance.hospital = this.itemValue?.hospital;
 		modal.componentInstance.addSignature = this.isSignatureRequiredForUser();
 		modal.componentInstance.formSubmitted.subscribe({
-			next: (result: { answer: any; document_content?: string; signatureData?: SignatureData }) => {
+			next: (result: {
+				answer: any;
+				document_content?: string;
+				signatureData?: SignatureData;
+				signatureModal?: NgbModalRef;
+			}) => {
 				if (this.item.input_definition) {
 					const { answer, document_content, signatureData } = result;
 					this.item.input_definition.answer = answer;
-					this.saveItem({ document_content }, signatureData);
+					this.saveItem({ document_content }, signatureData, modal, result.signatureModal);
 					if (document_content) {
 						this.documentUpdated.emit({ count: 1, type: 'updateCounter' });
 					}

@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { NgbActiveModal, NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
 import { SignatureModalComponent } from '@shared/components/signature-modal/signature-modal.component';
@@ -11,7 +11,6 @@ import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { CheckListItem, Stage } from '@shared/models/stages.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { DynamicDocumentService } from 'src/app/modules/admin/dynamic-document/dynamic-document.service';
-import { Observable } from 'rxjs';
 
 @Component({
 	selector: 'hyr-dynamic-document-modal',
@@ -29,6 +28,7 @@ export class DynamicDocumentModalComponent implements OnInit {
 		answer: any;
 		document_content?: string;
 		signatureData?: SignatureData;
+		signatureModal?: NgbModalRef;
 	}>();
 	dynamicDocument?: DynamicDocument;
 	modalSchema: ModalWrapper = { isSubmitButtonShown: false };
@@ -119,9 +119,8 @@ export class DynamicDocumentModalComponent implements OnInit {
 		return parsedDocument.documentElement.innerHTML;
 	}
 
-	openSignatureModal(): Observable<SignatureData> {
-		const signatureModal = this.modalService.open(SignatureModalComponent);
-		return signatureModal.componentInstance.formSubmitted;
+	openSignatureModal(): NgbModalRef {
+		return this.modalService.open(SignatureModalComponent);
 	}
 
 	saveDocument(submit = false): void {
@@ -150,7 +149,8 @@ export class DynamicDocumentModalComponent implements OnInit {
 				[value],
 			);
 			if (this.addSignature) {
-				this.openSignatureModal().subscribe({
+				const signatureModal = this.openSignatureModal();
+				signatureModal.componentInstance.formSubmitted.subscribe({
 					next: (signatureData: SignatureData) => {
 						const signatureSrc =
 							signatureData.pad_signature ||
@@ -161,7 +161,14 @@ export class DynamicDocumentModalComponent implements OnInit {
 							documentContent: result.document_content || '',
 							signatureSrc,
 						});
-						this.formSubmitted.emit({ ...result, document_content: finalDocumentContent, signatureData });
+						// I've added a reference to the signature modal so I can close it after the API call succeeds.
+						// I won't use dismissAll() because it would also close the Onboarding modal in the shared Applicant component, which is not the intended behavior.
+						this.formSubmitted.emit({
+							...result,
+							document_content: finalDocumentContent,
+							signatureData,
+							signatureModal,
+						});
 					},
 					error: () => {},
 				});
