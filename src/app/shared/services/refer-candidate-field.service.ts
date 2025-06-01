@@ -13,52 +13,56 @@ import { ElasticResponse } from '@shared/models/elastic.model';
 
 @Injectable({ providedIn: 'root' })
 export class ReferCandidateFieldService {
+	firstNameField: DynamicInput = {
+		key: 'firstName',
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+		label: 'job_seeker.first_name',
+		placeholder: 'job_seeker.first_name',
+		validations: { exists: true },
+	};
+
+	lastNameField: DynamicInput = {
+		key: 'lastName',
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+		label: 'job_seeker.last_name',
+		placeholder: 'job_seeker.last_name',
+		validations: { exists: true },
+	};
+
+	emailField: DynamicInput = {
+		key: 'email',
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+		label: 'job_seeker.email',
+		placeholder: 'job_seeker.email',
+		validations: { exists: true, isEmail: true },
+	};
+
+	phoneField: DynamicInput = {
+		key: 'phone',
+		type: INPUT_BUILDER_TYPES.PHONE,
+		label: 'job_seeker.phone',
+		placeholder: 'job_seeker.phone',
+		validations: { exists: true },
+	};
+
+	summaryField: DynamicInput = {
+		key: 'summary',
+		type: INPUT_BUILDER_TYPES.FREE_TEXT,
+		label: 'job_seeker.summary',
+		placeholder: 'job_seeker.summary',
+		config: {
+			removeControllerOnDestroy: true,
+			autoResize: true,
+			hideTopLabel: true,
+			rows: 12,
+			maxRows: 20,
+		},
+	};
+
 	constructor(private talentAcquisitionService: TalentAcquisitionService, private http: HttpClient) {}
 
 	getReferCandidateFields(): DynamicInput[] {
-		return [
-			{
-				key: 'firstName',
-				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-				label: 'job_seeker.first_name',
-				placeholder: 'job_seeker.first_name',
-				validations: { exists: true },
-			},
-			{
-				key: 'lastName',
-				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-				label: 'job_seeker.last_name',
-				placeholder: 'job_seeker.last_name',
-				validations: { exists: true },
-			},
-			{
-				key: 'email',
-				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-				label: 'job_seeker.email',
-				placeholder: 'job_seeker.email',
-				validations: { exists: true, isEmail: true },
-			},
-			{
-				key: 'phone',
-				type: INPUT_BUILDER_TYPES.PHONE,
-				label: 'job_seeker.phone',
-				placeholder: 'job_seeker.phone',
-				validations: { exists: true },
-			},
-			{
-				key: 'summary',
-				type: INPUT_BUILDER_TYPES.FREE_TEXT,
-				label: 'job_seeker.summary',
-				placeholder: 'job_seeker.summary',
-				config: {
-					removeControllerOnDestroy: true,
-					autoResize: true,
-					hideTopLabel: true,
-					rows: 12,
-					maxRows: 20,
-				},
-			},
-		];
+		return [this.firstNameField, this.lastNameField, this.emailField, this.phoneField, this.summaryField];
 	}
 
 	saveCandidateReferral({

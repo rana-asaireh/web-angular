@@ -6,7 +6,6 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { AiCvParsingService } from '@v2/ai-cv-parsing/ai-cv-parsing-service.service';
 import { ReferCandidateFieldService } from '@shared/services/refer-candidate-field.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
-import { ReferCandidateFormValue } from '@shared/models/job-post.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 
@@ -15,15 +14,13 @@ import { TranslateService } from '@ngx-translate/core';
 	templateUrl: './refer-candidate-modal.component.html',
 })
 export class ReferCandidateModalComponent implements OnInit {
-	@Input() initialData: ReferCandidateFormValue | null = null;
-	websiteSettings?: WebsiteSettings;
+	@Input() jobPostId: string | null = null;
+	@Input() websiteSettings?: WebsiteSettings;
 	@Input() customizedRequiredFieldsValidations: { [key: string]: boolean } = {};
 
 	formGroup: FormGroup = new FormGroup({});
 	modalSchema: ModalWrapper = {};
-	fields: DynamicInput[] = [];
 	cvInput?: DynamicInput;
-	summaryField?: DynamicInput;
 	applyCvCustomizationValidation = false;
 	filesUploaded = { cvUploaded: false };
 	isLoading = false;
@@ -31,15 +28,13 @@ export class ReferCandidateModalComponent implements OnInit {
 	constructor(
 		public activeModal: NgbActiveModal,
 		private aiCvParsingService: AiCvParsingService,
-		private referCandidateFieldService: ReferCandidateFieldService,
+		public referCandidateFieldService: ReferCandidateFieldService,
 		private toastService: ToastService,
 		private translateService: TranslateService,
 	) {}
 
 	ngOnInit(): void {
 		this.applyCvCustomizationValidation = !this.websiteSettings?.apply_new_agency_work_flow;
-		this.fields = this.referCandidateFieldService.getReferCandidateFields();
-		this.summaryField = this.fields.find(f => f.key === 'summary');
 		this.initializeCvInput();
 		this.initializeModalSchema();
 	}
@@ -85,7 +80,7 @@ export class ReferCandidateModalComponent implements OnInit {
 			this.referCandidateFieldService
 				.saveCandidateReferral({
 					data: this.formGroup.value,
-					jobPostId: this?.initialData?.job_post ?? '',
+					jobPostId: this.jobPostId ?? '',
 				})
 				.subscribe({
 					next: response => {

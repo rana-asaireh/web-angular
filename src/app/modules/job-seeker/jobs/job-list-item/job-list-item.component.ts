@@ -113,5 +113,6 @@ export class JobListItemComponent implements OnInit {
 		event.stopPropagation();
 		const modalRef = this.modalService.open(ReferCandidateModalComponent, { size: 'xl' });
 		modalRef.componentInstance.jobPostId = this.jobPost._id;
+		modalRef.componentInstance.websiteSettings = this.websiteSettings;
 	}
 }
