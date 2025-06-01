@@ -13,6 +13,17 @@
 						| translate
 				}}
 			</h5>
+			<hyr-button
+				*ngIf="
+					canEdit &&
+					((schema.editModalButtonType === 'perCard' && !isComposite) ||
+						(isComposite && compositeIndex === 0))
+				"
+				class="mb-2"
+				icon="ri-pencil-fill"
+				type="btn-outline-dark"
+				(clicked)="openModalClicked()"
+			></hyr-button>
 		</div>
 		<p class="text-color" *ngIf="field.type === INPUT_BUILDER_TYPES?.DATE">
 			<ng-container
