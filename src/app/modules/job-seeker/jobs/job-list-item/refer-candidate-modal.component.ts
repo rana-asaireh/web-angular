@@ -69,8 +69,10 @@ export class ReferCandidateModalComponent implements OnInit {
 		this.isLoading = true;
 		this.referCandidateFieldService
 			.addCandidateReferral({
-				data: this.formGroup.value,
-				jobPostId: this.jobPostId ?? '',
+				payload: {
+					...this.formGroup.value,
+					jobPostId: this.jobPostId ?? '',
+				},
 			})
 			.subscribe({
 				next: () => {

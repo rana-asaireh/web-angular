@@ -506,9 +506,16 @@ export interface ReferCandidateFormValue {
 	job_post?: string;
 }
 
-export interface addCandidateReferralParams {
-	data: ReferCandidateFormValue;
-	jobPostId?: string;
+export interface addCandidateReferralPayload {
+	payload: {
+		firstName: string;
+		lastName: string;
+		email: string;
+		phone: string;
+		summary?: string;
+		cv?: string;
+		jobPostId: string;
+	};
 }
 
 export interface ReferCandidateResponse {

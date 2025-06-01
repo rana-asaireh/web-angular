@@ -1,4 +1,4 @@
-<div class="container-fluid px-0">
+<div>
 	<hyr-page-header-wrapper
 		*ngIf="!websiteSettings.hide_jobs_filter_from_candidate_side"
 		[canShowFilter]="true"
@@ -13,19 +13,24 @@
 		(resetSearch)="reset()"
 	></hyr-page-header-wrapper>
 
-	<div *ngIf="loading" class="d-flex justify-content-center align-items-center py-5">
-		<hyr-primary-spinner></hyr-primary-spinner>
+	<div class="d-flex mt-3 mb-4">
+		<span class="text-headings mr-2 font-weight-bolder fs-18">{{ totalDocs }}</span>
+		<span class="text-headings opacity-3 text-color fs-18">{{ 'job_seeker.referred_candidates' | translate }}</span>
 	</div>
 
-	<hyr-no-results-found
-		*ngIf="!loading && referredCandidates.length === 0"
-		[noResultsFound]="true"
-		wraperClasses="min-vh-100"
-	>
-	</hyr-no-results-found>
+	<div class="w-100">
+		<div *ngIf="loading" class="d-flex justify-content-center align-items-center py-5">
+			<hyr-primary-spinner></hyr-primary-spinner>
+		</div>
 
-	<div class="row no-gutters" *ngIf="!loading && referredCandidates.length > 0">
-		<div class="col-12 d-flex flex-column w-100 row-gap-2 mt-4">
+		<hyr-no-results-found
+			*ngIf="!loading && referredCandidates.length === 0"
+			[noResultsFound]="true"
+			wraperClasses="min-vh-100"
+		>
+		</hyr-no-results-found>
+
+		<div *ngIf="!loading && referredCandidates.length > 0" class="d-flex flex-column w-100 row-gap-2">
 			<div
 				*ngFor="let candidate of referredCandidates"
 				class="d-flex align-items-center justify-content-between bg-white shadow-sm rounded p-3"
@@ -49,13 +54,7 @@
 				<div class="d-flex align-items-center h-100">
 					<span
 						class="badge px-4 py-2 font-weight-bold fs-14"
-						[ngClass]="[
-							candidate.order === STAGE_ORDER.SUCCESSFUL ? 'bg-success-100 text-success' : '',
-							candidate.order === STAGE_ORDER.UNSUCCESSFUL ? 'bg-danger-100 text-danger' : '',
-							candidate.order !== STAGE_ORDER.UNSUCCESSFUL && candidate.order !== STAGE_ORDER.SUCCESSFUL
-								? 'bg-warning-10 text-warning'
-								: ''
-						]"
+						[ngClass]="statusClasses[candidate.order ?? 0] || statusClasses.default"
 					>
 						{{ candidate.application_status }}
 					</span>
@@ -63,13 +62,15 @@
 			</div>
 
 			<hyr-pagination
-				*ngIf="totalDocs > paginationService.pagination.pageSize"
-				class="d-flex align-items-end justify-content-end text-capitalize flex-fill"
+				*ngIf="totalDocs > 0"
+				(valueChange)="changePage($event)"
 				[page]="paginationService.pagination.page"
 				[collectionSize]="totalDocs"
 				[pageSize]="paginationService.pagination.pageSize"
-				(valueChange)="changePage({ page: $event })"
-			></hyr-pagination>
+				classes="d-flex align-items-end justify-content-end flex-fill text-capitalize m-1"
+				[isSticky]="true"
+			>
+			</hyr-pagination>
 		</div>
 	</div>
 </div>
