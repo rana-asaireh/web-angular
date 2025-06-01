@@ -267,7 +267,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		this.isRefillEvaluationEnabled = this.websiteSettings.evaluation_form_refill_enabled;
 		this.microsoftSettingsEnabled = this.websiteSettings.microsoft_settings?.enabled;
 		if (this.websiteSettings.interview_evaluation_approval_enabled) {
-			this.loadApprovers();
+			this.loadApproversWithGroups();
 		}
 	}
 
@@ -275,6 +275,22 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		this.usersService
 			.getAdminWithRole(FIXED_ROLES_KEYS.INTERVIEWER, [{ name: 'status', value: 'active' }])
 			.subscribe((adminsList: AdminsList) => {
+				this.approvers = {
+					...this.approvers,
+					options: adminsList.docs.map((admin: Admin) => {
+						return {
+							_id: admin._id,
+							option: admin.full_name,
+						};
+					}),
+				};
+			});
+	}
+
+	loadApproversWithGroups(): void {
+		this.usersService
+			.getAdminWithRoleWithGroups(FIXED_ROLES_KEYS.INTERVIEWER, [{ name: 'status', value: 'active' }])
+			.subscribe((adminsList: { docs: Admin[] }) => {
 				this.approvers = {
 					...this.approvers,
 					options: adminsList.docs.map((admin: Admin) => {
@@ -665,7 +681,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		}
 		params.push({ name: 'status', value: 'active' });
 
-		return this.usersService.getAdminWithRole(FIXED_ROLES.interviewer.key, params);
+		return this.usersService.getAdminWithRoleWithGroups(FIXED_ROLES.interviewer.key, params);
 	}
 
 	loadEvaluationForms(params = {}): Observable<EvaluationForms> {
@@ -701,15 +717,17 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			{ name: 'status', value: 'active' },
 			{ name: 'name', value: term },
 		];
-		this.usersService.getAdminWithRole(FIXED_ROLES_KEYS.INTERVIEWER, params).subscribe((adminsList: AdminsList) => {
-			input.options = adminsList.docs.map((admin: Admin, index: number) => {
-				return {
-					id: index,
-					key: admin._id,
-					value: admin.full_name,
-				};
+		this.usersService
+			.getAdminWithRoleWithGroups(FIXED_ROLES_KEYS.INTERVIEWER, params)
+			.subscribe((adminsList: AdminsList) => {
+				input.options = adminsList.docs.map((admin: Admin, index: number) => {
+					return {
+						id: index,
+						key: admin._id,
+						value: admin.full_name,
+					};
+				});
 			});
-		});
 	}
 
 	interviewTimeTypeClicked($event: any): void {

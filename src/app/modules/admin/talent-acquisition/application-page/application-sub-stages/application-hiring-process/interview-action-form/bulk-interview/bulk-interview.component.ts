@@ -275,7 +275,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 		} = this.websiteSettings;
 		this.microsoftSettingsEnabled = microsoft_settings?.enabled;
 		if (interview_evaluation_approval_enabled) {
-			this.loadApprovers();
+			this.loadApproversWithGroups();
 		}
 		this.isPrintInterviewDetailsEnabled = enable_print_interview_details;
 	}
@@ -284,6 +284,22 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 		this.usersService
 			.getAdminWithRole(FIXED_ROLES_KEYS.INTERVIEWER, [{ name: 'status', value: 'active' }])
 			.subscribe((adminsList: AdminsList) => {
+				this.approvers = {
+					...this.approvers,
+					options: adminsList.docs.map((admin: Admin) => {
+						return {
+							_id: admin._id,
+							option: admin.full_name,
+						};
+					}),
+				};
+			});
+	}
+
+	loadApproversWithGroups(): void {
+		this.usersService
+			.getAdminWithRoleWithGroups(FIXED_ROLES_KEYS.INTERVIEWER, [{ name: 'status', value: 'active' }])
+			.subscribe((adminsList: { docs: Admin[] }) => {
 				this.approvers = {
 					...this.approvers,
 					options: adminsList.docs.map((admin: Admin) => {
@@ -752,7 +768,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 		}
 		params.push({ name: 'status', value: 'active' });
 
-		return this.usersService.getAdminWithRole(FIXED_ROLES.interviewer.key, params);
+		return this.usersService.getAdminWithRoleWithGroups(FIXED_ROLES.interviewer.key, params);
 	}
 
 	loadEvaluationForms(params = {}): Observable<EvaluationForms> {
@@ -788,15 +804,17 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 			{ name: 'status', value: 'active' },
 			{ name: 'name', value: term },
 		];
-		this.usersService.getAdminWithRole(FIXED_ROLES_KEYS.INTERVIEWER, params).subscribe((adminsList: AdminsList) => {
-			input.options = adminsList.docs.map((admin: Admin, index: number) => {
-				return {
-					id: index,
-					key: admin._id,
-					value: admin.full_name,
-				};
+		this.usersService
+			.getAdminWithRoleWithGroups(FIXED_ROLES_KEYS.INTERVIEWER, params)
+			.subscribe((adminsList: AdminsList) => {
+				input.options = adminsList.docs.map((admin: Admin, index: number) => {
+					return {
+						id: index,
+						key: admin._id,
+						value: admin.full_name,
+					};
+				});
 			});
-		});
 	}
 
 	interviewTimeTypeClicked($event: any): void {
@@ -950,6 +968,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 
 	interviewersDropdownSearched(event: any): void {
 		this.loadInterviewers(event.data.term).subscribe(data => {
+			console.log('interviewersDropdownSearched', data);
 			this.interviewersDropdown.options = populateDropDownItems(data.docs);
 		});
 	}

@@ -83,6 +83,14 @@ export class UsersService {
 		return this.http.get(`${apiPaths.admin.users.find}?role_key=${role}`, { params: httpParams });
 	}
 
+	getAdminWithRoleWithGroups(role: string, params: { name: string; value: string }[] = []): Observable<any> {
+		let httpParams = new HttpParams();
+		params.forEach(param => {
+			httpParams = httpParams.append(param.name, param.value);
+		});
+		return this.http.get(`${apiPaths.admin.users.findWithGroups}?role_key=${role}`, { params: httpParams });
+	}
+
 	updateProfilePicture(profilePicture: string): Observable<any> {
 		return this.http.put(apiPaths.admin.users.updateProfilePicture, { profile_picture: profilePicture });
 	}
