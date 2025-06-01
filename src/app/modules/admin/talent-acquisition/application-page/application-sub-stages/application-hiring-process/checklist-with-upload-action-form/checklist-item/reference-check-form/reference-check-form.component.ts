@@ -3,10 +3,11 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { CheckListItem } from '@shared/models/stages.model';
-import { ChecklistAction, ChecklistResponse, ReferenceCheck } from '@shared/models/checklist.mode';
+import { ChecklistAction, ChecklistResponse } from '@shared/models/checklist.mode';
 import { ALPHA_REGEX } from '@shared/constants/regex';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 import { DEFAULT_DATE_TIME_FORMAT } from '@shared/constants/general';
+import { ReferenceCheckEasyApprovalDetails } from '@shared/models/reference-check';
 
 @Component({
 	selector: 'hyr-reference-check-form',
@@ -108,7 +109,7 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 		}
 	}
 
-	addReferrers({ referenceCheck }: { referenceCheck?: ReferenceCheck[] }): void {
+	addReferrers({ referenceCheck }: { referenceCheck?: ReferenceCheckEasyApprovalDetails[] }): void {
 		if (!referenceCheck?.length) {
 			this.completedForms.push(false);
 			this.addFormArrayToFormGroup();
@@ -125,7 +126,7 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 		}
 	}
 
-	addFormArrayToFormGroup(referenceCheck?: ReferenceCheck) {
+	addFormArrayToFormGroup(referenceCheck?: ReferenceCheckEasyApprovalDetails) {
 		const requiredValidation = this.isSecondLevelInCharge ? Validators.required : Validators.nullValidator;
 		const formToAdd = this.fb.group({
 			[this.referrerName.key]: [referenceCheck?.reference_name ?? '', Validators.required],
