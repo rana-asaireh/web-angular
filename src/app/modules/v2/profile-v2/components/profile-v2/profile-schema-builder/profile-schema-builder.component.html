@@ -14,7 +14,7 @@
 				<ng-container *ngFor="let field of schema?.fields">
 					<div class="col-12 col-lg-6 col-xl-4 px-2" *ngIf="!checkIfHiddenField(field.key)">
 						<hyr-primary-card-wrapper
-							[showHeader]="schema.section === CUSTOM_FIELDS"
+							[showHeader]="schema.section === CUSTOM_FIELDS && !!field.children?.length"
 							[withPadding]="false"
 							[withH100]="true"
 						>

@@ -68,6 +68,10 @@ export class ProfileSchemaBuilderSingularComponent implements OnInit {
 		});
 	}
 
+	openModalClicked(): void {
+		const clonedSchema = { ...JSON.parse(JSON.stringify(this.schema)), fields: [this.field] };
+		this.openModalButtonClicked.emit({ schema: clonedSchema });
+	}
 	checkIfVideo(fieldValue: string): boolean {
 		if (fieldValue && typeof fieldValue === 'string') {
 			return isVideo(fieldValue);
