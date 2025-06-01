@@ -4,8 +4,6 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { CheckListItem } from '@shared/models/stages.model';
 import { ChecklistAction, ChecklistResponse, ReferenceCheck } from '@shared/models/checklist.mode';
-import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { USER_TYPES } from '@shared/constants/users';
 import { ALPHA_REGEX } from '@shared/constants/regex';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 import { DEFAULT_DATE_TIME_FORMAT } from '@shared/constants/general';
@@ -91,13 +89,8 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 	isFirstLevelInCharge = false;
 	isSecondLevelInCharge = false;
 	completedForms: boolean[] = [];
-	isCandidate = this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER;
 
-	constructor(
-		private fb: FormBuilder,
-		private currentUserService: CurrentUserService,
-		private localizedDatePipe: LocalizedDatePipe,
-	) {}
+	constructor(private fb: FormBuilder, private localizedDatePipe: LocalizedDatePipe) {}
 
 	ngOnInit(): void {
 		this.completedForms = [];
@@ -109,6 +102,7 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 		this.isFirstLevelInCharge = this.item.incharge.includes(this.item.incharge_levels?.[0]?.incharge?.[0] || '');
 		this.isSecondLevelInCharge = this.item.incharge.includes(this.item.incharge_levels?.[1]?.incharge?.[0] || '');
 		if (this.formGroup.get('referrersFormArray')) {
+			this.completedForms = [];
 			(this.formGroup.get('referrersFormArray') as FormArray)?.clear();
 			this.addReferrers({ referenceCheck: this.lastAction?.reference_check });
 		}
@@ -136,15 +130,10 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 		const formToAdd = this.fb.group({
 			[this.referrerName.key]: [referenceCheck?.reference_name ?? '', Validators.required],
 			[this.referrerEmail.key]: [referenceCheck?.reference_email ?? '', [Validators.required, Validators.email]],
-
 			[this.referrerFeedback.key]: [referenceCheck?.reference_feedback ?? '', requiredValidation],
-
 			[this.companyNameInputData.key]: [referenceCheck?.reference_company_name ?? '', requiredValidation],
-
 			[this.jobTitleInputData.key]: [referenceCheck?.reference_job_title ?? '', requiredValidation],
-
 			[this.mobileNumberInputData.key]: [referenceCheck?.reference_phone_number ?? '', requiredValidation],
-
 			[this.submissionDate.key]: [
 				referenceCheck?.reference_submission_date
 					? this.localizedDatePipe.transform(

@@ -115,9 +115,6 @@ export class ReferenceCheckFeedbackFormComponent implements OnInit {
 		this.isSubmitApiLoading = true;
 		this.formGroup.markAllAsTouched();
 		if (this.formGroup.valid && this.checklistId) {
-			// const submissionDate = new Date().toISOString();
-			console.log(this.applicationId, this.referenceEmail, this.formGroup.value.reference_company_name);
-
 			this.talentAcquisitionService
 				.sendReferenceCheckEasyApprovalDetails({
 					applicationId: this.applicationId,
@@ -127,7 +124,6 @@ export class ReferenceCheckFeedbackFormComponent implements OnInit {
 					reference_phone_number: this.formGroup.value.reference_phone_number,
 					reference_feedback: this.formGroup.value.reference_feedback,
 					checklist_id: this.checklistId,
-					// reference_submission_date: submissionDate,
 				})
 				.subscribe(
 					() => {
@@ -137,7 +133,6 @@ export class ReferenceCheckFeedbackFormComponent implements OnInit {
 							this.referenceCheckEasyApprovalDetails.reference_phone_number = this.formGroup.value.reference_phone_number;
 							this.referenceCheckEasyApprovalDetails.reference_feedback = this.formGroup.value.reference_feedback;
 							this.referenceCheckEasyApprovalDetails.status = REFERENCE_CHECK_STATUS.ACTIVE;
-							// this.referenceSubmissionDate = submissionDate;
 						}
 
 						this.formGroup.disable();
