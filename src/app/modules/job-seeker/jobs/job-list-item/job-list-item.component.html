@@ -107,7 +107,7 @@
 				label="job_seeker.refer_candidate"
 				type="btn-outline-secondary"
 				icon="ri-user-add-line"
-				(clicked)="openReferCandidateModal(); $event.stopPropagation()"
+				(clicked)="openReferCandidateModal({ event: $event })"
 			></hyr-button>
 
 			<div class="d-none d-md-flex ml-auto">

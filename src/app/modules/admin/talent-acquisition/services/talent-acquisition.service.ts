@@ -50,7 +50,7 @@ import { isNotNullable } from '@shared/utilities/object';
 import { ApplicantHistory } from '@shared/models/applicant-history';
 import { ApplicationTeamFeedsModalComponent } from '../application-page/application-sub-stages/application-team-feeds-modal/application-team-feeds-modal.component';
 import { Tag } from '@shared/models/tag.model';
-import { ExportableFieldsType, ReferredCandidate } from '@shared/models/job-post.model';
+import { ExportableFieldsType } from '@shared/models/job-post.model';
 import { ApiResponse } from '@shared/models/api-response';
 import { RatingPayload } from '@shared/models/ratings.model';
 import { ApplicationDocumentsModalComponent } from '../application-page/application-sub-stages/application-documents/application-documents-modal.component';
@@ -1217,42 +1217,5 @@ export class TalentAcquisitionService {
 			apiPaths.admin.talentAcquisition.getReferenceCheckEasyApproval.replace('{application_id}', applicationId),
 			{ reference_email, reference_feedback, checklist_id },
 		);
-	}
-
-	getAllReferredCandidates(params?: {
-		[param: string]: string | number | boolean;
-	}): Observable<{ candidates: ReferredCandidate[]; total: number }> {
-		return this.http
-			.get<ElasticResponse>(`${apiPaths.admin.talentAcquisition.referredCandidates}`, params ? { params } : {})
-			.pipe(
-				map(data => {
-					if (!data?.hits?.hits) {
-						return { candidates: [], total: 0 };
-					}
-
-					const candidates = data.hits.hits.map(({ _source }) => {
-						const { jobseeker, job_post, current_stage, uploaded_by } = _source;
-						const { _id: id, full_name, profile_picture } = jobseeker || {};
-						const { basic_details } = job_post || {};
-						const { stage } = current_stage || {};
-
-						return {
-							ref_number: id ?? '',
-							candidate_name: full_name ?? '',
-							profile_picture: profile_picture ?? '',
-							job_title: basic_details?.title ?? '',
-							application_status: stage?.name ?? '',
-							order: stage?.order ?? 0,
-							referred_date: uploaded_by?.at ?? '',
-							current_status: stage?.name ?? '',
-						};
-					});
-
-					return {
-						candidates,
-						total: data.hits.total.value,
-					};
-				}),
-			);
 	}
 }

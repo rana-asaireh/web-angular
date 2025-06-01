@@ -6,12 +6,14 @@ import { TalentAcquisitionService } from '@modules/admin/talent-acquisition/serv
 import { CandidateData } from '@shared/models/agency.model';
 import { UploadCandidateCVForJobResponse } from '@shared/models/applicant';
 import { SaveCandidateReferralParams } from '@shared/models/job-post.model';
-import { ReferredCandidate } from '@shared/models/job-post.model';
 import { map } from 'rxjs/operators';
+import { HttpClient, HttpParams } from '@angular/common/http';
+import { apiPaths } from '@shared/api-paths';
+import { ElasticResponse } from '@shared/models/elastic.model';
 
 @Injectable({ providedIn: 'root' })
 export class ReferCandidateFieldService {
-	constructor(private talentAcquisitionService: TalentAcquisitionService) {}
+	constructor(private talentAcquisitionService: TalentAcquisitionService, private http: HttpClient) {}
 
 	getReferCandidateFields(): DynamicInput[] {
 		return [
@@ -86,7 +88,15 @@ export class ReferCandidateFieldService {
 		});
 	}
 
-	getAllReferredCandidates(): Observable<ReferredCandidate[]> {
-		return this.talentAcquisitionService.getAllReferredCandidates().pipe(map(({ candidates }) => candidates));
+	getAllReferredCandidates(filters: object = {}): Observable<ElasticResponse> {
+		const params = new HttpParams({ fromObject: filters as { [key: string]: string } });
+
+		return this.http
+			.get<ElasticResponse>(`${apiPaths.admin.talentAcquisition.referredCandidates}`, { params })
+			.pipe(
+				map((data: ElasticResponse) => {
+					return data;
+				}),
+			);
 	}
 }

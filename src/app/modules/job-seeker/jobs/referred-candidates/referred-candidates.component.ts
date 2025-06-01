@@ -1,6 +1,5 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, ParamMap } from '@angular/router';
-import { TalentAcquisitionService } from '@modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { ReferredCandidate } from '@shared/models/job-post.model';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { ElasticResponse } from '@shared/models/elastic.model';
@@ -13,6 +12,8 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { FIELD_CUSTOMIZATION_TYPES } from '@shared/constants/general';
 import { TechnicalSettingsService } from '@modules/technical-settings/services/technical-settings.service';
 import { STAGE_ORDER } from '@shared/constants/stages';
+import { ReferCandidateFieldService } from '@shared/services/refer-candidate-field.service';
+import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 
 @Component({
 	selector: 'hyr-referred-candidates',
@@ -34,7 +35,7 @@ export class ReferredCandidatesComponent implements OnInit {
 	STAGE_ORDER = STAGE_ORDER;
 
 	constructor(
-		private talentAcquisitionService: TalentAcquisitionService,
+		private referCandidateFieldService: ReferCandidateFieldService,
 		private activatedRoute: ActivatedRoute,
 		public paginationService: PaginationService,
 		public filtersV2Service: FiltersV2Service,
@@ -62,8 +63,33 @@ export class ReferredCandidatesComponent implements OnInit {
 		const isInitialLoad = this.allJobTitles.length === 0;
 		const params = isInitialLoad ? { page: 1, pageSize: 10000 } : this.params;
 
-		this.talentAcquisitionService.getAllReferredCandidates(params).subscribe(
-			({ candidates, total }) => {
+		this.referCandidateFieldService.getAllReferredCandidates(params).subscribe(
+			(data: ElasticResponse) => {
+				if (!data?.hits?.hits) {
+					this.loading = false;
+					this.referredCandidates = [];
+					this.totalDocs = 0;
+					return;
+				}
+
+				const candidates = data.hits.hits.map(({ _source }) => {
+					const { jobseeker, job_post, current_stage, uploaded_by } = _source;
+					const { job_seeker_sequential_id, profile_picture } = jobseeker || {};
+					const { basic_details } = job_post || {};
+					const { stage } = current_stage || {};
+
+					return {
+						ref_number: job_seeker_sequential_id ?? '',
+						candidate_name: new FullNamePipe().transform(jobseeker) ?? '',
+						profile_picture: profile_picture ?? '',
+						job_title: basic_details?.title ?? '',
+						application_status: stage?.name ?? '',
+						order: stage?.order ?? 0,
+						referred_date: uploaded_by?.at ?? '',
+						current_status: stage?.name ?? '',
+					};
+				});
+
 				if (isInitialLoad) {
 					this.initializeJobTitles({ candidates });
 					if (page !== 1) {
@@ -71,6 +97,7 @@ export class ReferredCandidatesComponent implements OnInit {
 						return;
 					}
 				}
+				const total = data.hits.total.value ?? 0;
 
 				this.updateReferredCandidates({ candidates, total });
 				this.updateSearchData({ candidates, total });

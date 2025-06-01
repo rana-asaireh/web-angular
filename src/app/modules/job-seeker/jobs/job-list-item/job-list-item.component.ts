@@ -109,10 +109,9 @@ export class JobListItemComponent implements OnInit {
 		}
 	}
 
-	openReferCandidateModal(): void {
+	openReferCandidateModal({ event }: { event: MouseEvent }): void {
+		event.stopPropagation();
 		const modalRef = this.modalService.open(ReferCandidateModalComponent, { size: 'xl' });
-		modalRef.componentInstance.initialData = {
-			job_post: this.jobPost._id,
-		};
+		modalRef.componentInstance.jobPostId = this.jobPost._id;
 	}
 }
