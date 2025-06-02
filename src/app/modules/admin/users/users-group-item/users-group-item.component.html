@@ -23,9 +23,7 @@
 
 						<div class="d-flex fs-14 text-max-width-calculated-based-on-vh text-truncate">
 							<span class="font-weight-bold mr-1"> {{ 'settings.created_on' | translate }}: </span>
-							<span class="text-color text-truncate ltr">
-								<hyr-date [date]="group.created_at"></hyr-date>
-							</span>
+							<hyr-date [date]="group.created_at" formatType="date"></hyr-date>
 						</div>
 					</div>
 				</div>
