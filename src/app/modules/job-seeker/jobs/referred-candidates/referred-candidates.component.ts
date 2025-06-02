@@ -120,17 +120,6 @@ export class ReferredCandidatesComponent implements OnInit {
 					};
 				});
 
-				// workaround: extract unique job titles and set as filter options
-				const jobTitles = Array.from(new Set(this.referredCandidates.map(c => c.job_title).filter(Boolean)));
-				const jobTitleInput = this.searchSchema[0].filter_inputs.find(input => input.key === 'job_title');
-				if (jobTitleInput) {
-					jobTitleInput.options = jobTitles.map(title => ({
-						_id: title,
-						option: title,
-						label: title,
-					}));
-				}
-
 				this.totalDocs = data?.hits?.total?.value;
 				this.paginationService.setPagination(
 					this.paginationService.pagination?.page,
