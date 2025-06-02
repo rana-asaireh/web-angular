@@ -83,8 +83,11 @@ export class FileUploadAdapter extends FilePickerAdapter {
 		let api = apiPaths.files.upload;
 		const queryParams = new URLSearchParams();
 
-		if (isUploadedFilePublic || isProfilePicture) {
+		if (isUploadedFilePublic) {
 			queryParams.append('public', 'true');
+		}
+		if (isProfilePicture) {
+			queryParams.append('profile_picture', 'true');
 		}
 		if (action) {
 			queryParams.append('action', action);
