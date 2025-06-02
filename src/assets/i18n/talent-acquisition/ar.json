@@ -15,6 +15,8 @@
         "approve_date" : "تاريخ الموافقة",
         "expired_date" : "تاريخ الإنتهاء",
         "reject_date" : "تاريخ الرفض",
+        "approved_status": " تمت الموافقة من قبل المرشح والمعتمدين",
+        "accepted_status": " تمت الموافقة من قبل المعتمدين",
         "accept_invitation": "قبول الدعوة",
         "invitation_accepted" : "تم قبول الدعوة",
         "invitation_expired" : "انتهت صلاحية الدعوة",
