@@ -58,7 +58,6 @@ import { ChecklistItemApproversModalComponent } from './checklist-item-approvers
 import { APPROVAL_STATUS, DEFAULT_DATE_TIME_FORMAT } from '@shared/constants/general';
 import { MODAL_TYPES, ModalComponent } from '@shared/components/modal/modal.component';
 import { isNotNullable } from '@shared/utilities/object';
-import { generateReferenceCheckAnswer } from '@shared/utilities/reference-check-utils';
 import { ApplicationDetailService } from '@modules/admin/talent-acquisition/application-page/application-detail.service';
 import { JoiningDateFieldService } from '@shared/services/joining-date-field.service';
 import { generateDateObject } from '@shared/utilities/dates';
@@ -1130,6 +1129,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		if (signatureDetails) {
 			answer[0] = { ...answer[0], ...signatureDetails };
 		}
+		const { hospital, referrersFormArray } = this.formGroup?.getRawValue() || {};
 		this.isLoading = true;
 		const additionalData = this.prepareAdditionalData();
 		const updateChecklistItemPayload = {
@@ -1145,8 +1145,9 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				},
 			}),
 			...extraPayload,
-			hospital: this.formGroup?.value.hospital,
+			hospital,
 			additional_data: additionalData || [],
+			reference_check: referrersFormArray || [],
 		};
 		// multiple or single choice and comment exists send comment
 		if (
@@ -1197,9 +1198,6 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 					',' +
 					(formValues[this.item.input_definition.label] || ''),
 			];
-		}
-		if (this.isReferenceCheckType) {
-			return generateReferenceCheckAnswer({ formValue: this.formGroup?.getRawValue()?.referrersFormArray });
 		}
 
 		if (this.item.input_definition?.is_joining_date_time) {

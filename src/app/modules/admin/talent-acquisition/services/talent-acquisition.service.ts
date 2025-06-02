@@ -1194,15 +1194,28 @@ export class TalentAcquisitionService {
 		reference_email,
 		reference_feedback,
 		checklist_id,
+		reference_company_name,
+		reference_job_title,
+		reference_phone_number,
 	}: {
 		applicationId: string;
 		reference_email: string;
 		reference_feedback: string;
 		checklist_id: string;
+		reference_company_name?: string;
+		reference_job_title?: string;
+		reference_phone_number?: string;
 	}) {
 		return this.http.post<ReferenceCheckEasyApprovalDetails>(
 			apiPaths.admin.talentAcquisition.getReferenceCheckEasyApproval.replace('{application_id}', applicationId),
-			{ reference_email, reference_feedback, checklist_id },
+			{
+				reference_email,
+				checklist_id,
+				reference_company_name,
+				reference_job_title,
+				reference_phone_number,
+				reference_feedback,
+			},
 		);
 	}
 }
