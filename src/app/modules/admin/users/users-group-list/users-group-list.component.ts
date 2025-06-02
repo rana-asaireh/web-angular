@@ -14,19 +14,6 @@ import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { JOB_POST_GENERAL } from '@shared/constants/general';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 
-interface PaginatedUserGroups {
-	docs: UserGroup[];
-	totalDocs: number;
-	limit: number;
-	totalPages: number;
-	page: number;
-	pagingCounter: number;
-	hasPrevPage: boolean;
-	hasNextPage: boolean;
-	prevPage: number | null;
-	nextPage: number | null;
-}
-
 @Component({
 	selector: 'hyr-users-group-list',
 	templateUrl: './users-group-list.component.html',
@@ -71,7 +58,7 @@ export class UsersGroupListComponent implements OnInit {
 			pageSize: this.paginationService.pagination.pageSize,
 		};
 		this.usersGroupService.getUserGroups(params).subscribe({
-			next: (response: PaginatedUserGroups) => {
+			next: response => {
 				this.groupsList = response.docs;
 				this.totalGroups = response.totalDocs;
 				this.noResultsFound = !response.docs.length;
@@ -140,7 +127,7 @@ export class UsersGroupListComponent implements OnInit {
 		this.searchInputValue = '';
 		this.router.navigate([], {
 			relativeTo: this.route,
-			queryParams: { [JOB_POST_GENERAL.TERM]: null },
+			queryParams: { [JOB_POST_GENERAL.TERM]: null, page: 1 },
 			queryParamsHandling: 'merge',
 		});
 	}
