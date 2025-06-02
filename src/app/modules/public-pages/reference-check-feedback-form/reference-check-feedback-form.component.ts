@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
-import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { INPUT_BUILDER_TYPES, MAX_INPUT_CHARACTERS_LIMIT } from '@shared/constants/inputs';
 import { FormGroup, FormBuilder, Validators } from '@angular/forms'; // Import FormBuilder and Validators
 import { TalentAcquisitionService } from '@modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -64,16 +64,20 @@ export class ReferenceCheckFeedbackFormComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
+		this.initReferenceForm();
+		this.getReferenceCheckEasyApprovalDetails();
+	}
+
+	initReferenceForm(): void {
 		this.formGroup = this.fb.group({
 			[this.companyName.key]: ['', Validators.required],
 			[this.jobTitle.key]: ['', Validators.required],
 			[this.mobileNumber.key]: ['', Validators.required],
 			[this.referrerFeedback.key]: [
 				'',
-				[Validators.required, Validators.minLength(10), Validators.maxLength(256)],
+				[Validators.required, Validators.minLength(10), Validators.maxLength(MAX_INPUT_CHARACTERS_LIMIT)],
 			],
 		});
-		this.getReferenceCheckEasyApprovalDetails();
 	}
 
 	getReferenceCheckEasyApprovalDetails() {
@@ -112,40 +116,47 @@ export class ReferenceCheckFeedbackFormComponent implements OnInit {
 	}
 
 	onFeedbackSubmit() {
-		this.isSubmitApiLoading = true;
 		this.formGroup.markAllAsTouched();
-		if (this.formGroup.valid && this.checklistId) {
-			this.talentAcquisitionService
-				.sendReferenceCheckEasyApprovalDetails({
-					applicationId: this.applicationId,
-					reference_email: this.referenceEmail,
-					reference_company_name: this.formGroup.value.reference_company_name,
-					reference_job_title: this.formGroup.value.reference_job_title,
-					reference_phone_number: this.formGroup.value.reference_phone_number,
-					reference_feedback: this.formGroup.value.reference_feedback,
-					checklist_id: this.checklistId,
-				})
-				.subscribe(
-					() => {
-						if (this.referenceCheckEasyApprovalDetails) {
-							this.referenceCheckEasyApprovalDetails.reference_company_name = this.formGroup.value.reference_company_name;
-							this.referenceCheckEasyApprovalDetails.job_title = this.formGroup.value.reference_job_title;
-							this.referenceCheckEasyApprovalDetails.reference_phone_number = this.formGroup.value.reference_phone_number;
-							this.referenceCheckEasyApprovalDetails.reference_feedback = this.formGroup.value.reference_feedback;
-							this.referenceCheckEasyApprovalDetails.status = REFERENCE_CHECK_STATUS.ACTIVE;
-						}
-
-						this.formGroup.disable();
-
-						this.isSubmitApiLoading = false;
-					},
-					() => {
-						this.isSubmitApiLoading = false;
-					},
-				);
-		} else {
-			this.isSubmitApiLoading = false;
+		if (!(this.formGroup.valid && this.checklistId)) {
+			return;
 		}
+		this.isSubmitApiLoading = true;
+		this.talentAcquisitionService
+			.sendReferenceCheckEasyApprovalDetails({
+				applicationId: this.applicationId,
+				reference_email: this.referenceEmail,
+				reference_company_name: this.formGroup.value.reference_company_name,
+				reference_job_title: this.formGroup.value.reference_job_title,
+				reference_phone_number: this.formGroup.value.reference_phone_number,
+				reference_feedback: this.formGroup.value.reference_feedback,
+				checklist_id: this.checklistId,
+			})
+			.subscribe(
+				() => {
+					const referenceDetails = this.referenceCheckEasyApprovalDetails;
+					if (referenceDetails) {
+						const {
+							reference_company_name,
+							reference_job_title,
+							reference_phone_number,
+							reference_feedback,
+						} = this.formGroup.value;
+
+						referenceDetails.reference_company_name = reference_company_name;
+						referenceDetails.job_title = reference_job_title;
+						referenceDetails.reference_phone_number = reference_phone_number;
+						referenceDetails.reference_feedback = reference_feedback;
+						referenceDetails.status = REFERENCE_CHECK_STATUS.ACTIVE;
+					}
+
+					this.formGroup.disable();
+
+					this.isSubmitApiLoading = false;
+				},
+				() => {
+					this.isSubmitApiLoading = false;
+				},
+			);
 	}
 
 	navigateToLandingPage(): void {
