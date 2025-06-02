@@ -32,11 +32,6 @@ export class UsersGroupListComponent implements OnInit {
 	isLoading = false;
 	groupsList: UserGroup[] = [];
 	totalGroups = 0;
-	isGrantedUsersListType = false;
-	filterOptions = [
-		{ id: 0, key: 'active', value: 'active' },
-		{ id: 1, key: 'inactive', value: 'inactive' },
-	];
 
 	constructor(
 		private modalService: NgbModal,
@@ -67,11 +62,11 @@ export class UsersGroupListComponent implements OnInit {
 			pageSize: this.paginationService.pagination.pageSize,
 		};
 		this.usersGroupService.getUserGroups(params).subscribe({
-			next: response => {
-				this.groupsList = response.docs;
-				this.totalGroups = response.totalDocs;
-				this.noResultsFound = !response.docs.length;
-				this.paginationService.setPagination(response.page, response.totalDocs, response.limit);
+			next: ({ docs, totalDocs, page, limit }) => {
+				this.groupsList = docs;
+				this.totalGroups = totalDocs;
+				this.noResultsFound = !docs.length;
+				this.paginationService.setPagination(page, totalDocs, limit);
 				this.isLoading = false;
 			},
 			error: () => {
@@ -84,7 +79,7 @@ export class UsersGroupListComponent implements OnInit {
 		this.paginationService.changePage(page);
 	}
 
-	openUserGroupModal(group?: UserGroup): void {
+	openUserGroupModal({ group }: { group?: UserGroup } = {}): void {
 		const modalRef = this.modalService.open(UserGroupCreateModalComponent);
 		if (group) {
 			modalRef.componentInstance.group = group;

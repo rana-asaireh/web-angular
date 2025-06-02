@@ -19,7 +19,6 @@
 				*ngIf="canCreate"
 			>
 			</hyr-button>
-			<hyr-shared-filters [filterOptions]="filterOptions" *ngIf="isGrantedUsersListType"></hyr-shared-filters>
 		</ng-template>
 	</hyr-page-header-wrapper>
 
@@ -32,7 +31,7 @@
 				[group]="group"
 				[canEdit]="canEdit"
 				[canDelete]="canDelete"
-				(openGroupModal)="openUserGroupModal(group)"
+				(openGroupModal)="openUserGroupModal({ group })"
 				(deleteModal)="deleteModal({ group })"
 				class="w-100 w-xl-auto p-2"
 			></hyr-users-group-item>
