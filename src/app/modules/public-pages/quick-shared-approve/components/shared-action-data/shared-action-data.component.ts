@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { AdminAccessRequest } from '@modules/v2/admin-access-requests/models/admin-access-request.model';
+import { AdminAccessRequestItem } from '@modules/v2/admin-access-requests/models/admin-access-request.model';
 import { TranslateService } from '@ngx-translate/core';
 import { Applicant, ApplicantDocument, JobSeeker } from '@shared/models/applicant';
 import { HireOfferModel } from '@shared/models/hiring-offer.model';
@@ -28,7 +28,7 @@ export class SharedActionDataComponent implements OnInit {
 	@Input() approver!: Admin | JobSeeker;
 	@Input() interviews?: InterviewGETModel[];
 	@Input() documents?: ApplicantDocument[];
-	@Input() adminAccessRequest?: AdminAccessRequest;
+	@Input() adminAccessRequest?: AdminAccessRequestItem;
 	@Input() offerStage?: Stage;
 	@Input() pageActions!: {
 		PROFILE_ACTION: string;

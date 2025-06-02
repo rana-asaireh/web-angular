@@ -28,7 +28,7 @@ import { EducationInformation } from '@shared/models/profile.model';
 import { AcceptProfileModalPayload } from '@shared/models/accept-profile-modal.model';
 import {
 	AccessRequestStatus,
-	AdminAccessRequest,
+	AdminAccessRequestItem,
 } from '@modules/v2/admin-access-requests/models/admin-access-request.model';
 import { UpdateAccessRequestStatusModalComponent } from '@modules/v2/admin-access-requests/components/update-access-request-status-modal/update-access-request-status-modal.component';
 
@@ -58,7 +58,7 @@ export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 	actionStatus!: ActionStatus;
 	interviews?: InterviewGETModel[];
 	documents?: ApplicantDocument[];
-	adminAccessRequest?: AdminAccessRequest;
+	adminAccessRequest?: AdminAccessRequestItem;
 	offerStage?: Stage;
 	sharedProfileActionModal!: NgbModalRef;
 	showPublicAction = false;

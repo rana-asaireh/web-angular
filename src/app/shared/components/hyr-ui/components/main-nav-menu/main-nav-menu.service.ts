@@ -370,12 +370,14 @@ export class MainNavMenuService {
 								{
 									title: 'settings.admin.granted_delegation',
 									link: '/admin/users/granted-users',
-									hasPermission: true,
+									hasPermission: websiteSettings.delegation_feature,
 								},
 								{
 									title: 'settings.admin.access_requests.access_requests',
 									link: '/admin/users/access-requests',
-									hasPermission: true,
+									hasPermission:
+										websiteSettings.sso_enabled &&
+										this.currentUserService.hasPermission(ADMIN_ROLES.ADMIN_ACCESS_REQUEST_LIST),
 								},
 							],
 						}),

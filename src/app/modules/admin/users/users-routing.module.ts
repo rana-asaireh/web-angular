@@ -3,6 +3,8 @@ import { AdminsListGuard } from './guards/admins-list.guard';
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 import { GrantedAdminsListGuard } from './guards/granted-admins-.guard';
+import { ListGuard } from '@modules/v2/admin-access-requests/guards/list.guard';
+
 const routes: Routes = [
 	{
 		path: '',
@@ -22,6 +24,7 @@ const routes: Routes = [
 	},
 	{
 		path: 'access-requests',
+		canActivate: [ListGuard],
 		loadChildren: () =>
 			import('src/app/modules/v2/admin-access-requests/admin-access-requests.module').then(
 				m => m.AdminAccessRequestsModule,

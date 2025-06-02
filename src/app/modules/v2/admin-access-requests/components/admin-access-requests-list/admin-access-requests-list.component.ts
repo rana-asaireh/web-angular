@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import {
 	AccessRequestStatus,
-	AdminAccessRequest,
+	AdminAccessRequestItem,
 	AdminAccessRequestList,
 } from '../../models/admin-access-request.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -95,7 +95,7 @@ export class AdminAccessRequestsListComponent implements OnInit {
 		adminAccessRequest,
 	}: {
 		status: AccessRequestStatus;
-		adminAccessRequest: AdminAccessRequest;
+		adminAccessRequest: AdminAccessRequestItem;
 	}): void {
 		const modalReference = this.modalService.open(UpdateAccessRequestStatusModalComponent);
 		modalReference.componentInstance.status = status;
@@ -105,10 +105,8 @@ export class AdminAccessRequestsListComponent implements OnInit {
 		);
 
 		modalReference.result
-			.then(({ success }: { success: boolean }) => {
-				if (success) {
-					this.getRequests();
-				}
+			.then(() => {
+				this.getRequests();
 			})
 			.catch(() => {});
 	}

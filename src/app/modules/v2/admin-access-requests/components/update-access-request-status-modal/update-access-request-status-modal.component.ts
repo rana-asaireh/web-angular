@@ -1,8 +1,8 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
-import { AccessRequestStatus, AdminAccessRequest } from '../../models/admin-access-request.model';
+import { AccessRequestStatus, AdminAccessRequestItem } from '../../models/admin-access-request.model';
 import { FormGroup } from '@angular/forms';
-import { DynamicInput, SearchEvent } from '@shared/models/dynamic-input.model';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { RolesService } from '@modules/admin/roles/services/roles.service';
 import { AdminAccessRequestsService } from '../../services/admin-access-requests.service';
@@ -17,7 +17,7 @@ import { Roles } from '@shared/models/user.model';
 	styleUrls: ['./update-access-request-status-modal.component.scss'],
 })
 export class UpdateAccessRequestStatusModalComponent implements OnInit {
-	@Input() adminAccessRequest!: AdminAccessRequest;
+	@Input() adminAccessRequest!: AdminAccessRequestItem;
 	@Input() status!: AccessRequestStatus;
 	AccessRequestStatus = AccessRequestStatus;
 	isLoading = false;
@@ -34,15 +34,7 @@ export class UpdateAccessRequestStatusModalComponent implements OnInit {
 			multiple: true,
 		},
 	};
-	reasonInput: DynamicInput = {
-		key: 'reason',
-		label: 'talent_acquisition.reason',
-		type: INPUT_BUILDER_TYPES.FREE_TEXT,
-		validations: {
-			min: 10,
-			exists: true,
-		},
-	};
+	reasonInput!: DynamicInput;
 
 	constructor(
 		public modal: NgbActiveModal,
@@ -54,7 +46,10 @@ export class UpdateAccessRequestStatusModalComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.initModal();
-		this.initInputs();
+		this.generateReasonInput();
+		if (this.status === AccessRequestStatus.ACCEPTED) {
+			this.loadRoles({});
+		}
 	}
 
 	initModal(): void {
@@ -68,28 +63,25 @@ export class UpdateAccessRequestStatusModalComponent implements OnInit {
 		};
 	}
 
-	initInputs(): void {
-		if (this.status === AccessRequestStatus.ACCEPTED) {
-			this.reasonInput = {
-				...this.reasonInput,
-				validations: {},
-			};
-			this.loadRoles();
-		} else {
-			this.reasonInput = {
-				...this.reasonInput,
-				validations: {
-					exists: true,
-					min: 10,
-				},
-			};
-		}
+	generateReasonInput(): void {
+		this.reasonInput = {
+			key: 'reason',
+			label: 'talent_acquisition.reason',
+			type: INPUT_BUILDER_TYPES.FREE_TEXT,
+			validations:
+				this.status === AccessRequestStatus.ACCEPTED
+					? {}
+					: {
+							min: 10,
+							exists: true,
+					  },
+		};
 	}
 
-	loadRoles($event?: SearchEvent): void {
+	loadRoles({ name = '' }: { name?: string }): void {
 		this.rolesService
 			.get({
-				name: $event?.data?.term || '',
+				name,
 			})
 			.subscribe((roles: Roles) => {
 				this.rolesInput = {
@@ -111,16 +103,16 @@ export class UpdateAccessRequestStatusModalComponent implements OnInit {
 		this.isLoading = true;
 		if (this.adminAccessRequest) {
 			const { reason, roles } = this.formGroup.value as { roles?: string[]; reason?: string };
-			const body = {
+			const data = {
 				reason,
 				roles,
 				status: this.status,
 			};
-			this.adminAccessRequestsService.updateStatus(this.adminAccessRequest._id, body).subscribe(
+			this.adminAccessRequestsService.updateStatus({ id: this.adminAccessRequest._id, data }).subscribe(
 				() => {
 					this.toastService.showToastMessage({
 						message: this.translateService.instant(
-							`settings.admin.access_requests.admin_access_request_${body.status}`,
+							`settings.admin.access_requests.admin_access_request_${data.status}`,
 						),
 					});
 					this.modal.close();

@@ -9,7 +9,7 @@ interface Status {
 	roles?: string[];
 }
 
-export interface AdminAccessRequest {
+export interface AdminAccessRequestItem {
 	_id: string;
 	admin: Admin;
 	status: Status;
@@ -18,7 +18,7 @@ export interface AdminAccessRequest {
 }
 
 export interface AdminAccessRequestList extends PaginatedResponse {
-	docs: AdminAccessRequest[];
+	docs: AdminAccessRequestItem[];
 }
 
 export interface UpdateAccessRequestStatus {

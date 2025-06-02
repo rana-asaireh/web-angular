@@ -1,5 +1,5 @@
 import { Component, Input } from '@angular/core';
-import { AdminAccessRequest } from '@modules/v2/admin-access-requests/models/admin-access-request.model';
+import { AdminAccessRequestItem } from '@modules/v2/admin-access-requests/models/admin-access-request.model';
 
 @Component({
 	selector: 'hyr-admin-access-request-info',
@@ -7,5 +7,5 @@ import { AdminAccessRequest } from '@modules/v2/admin-access-requests/models/adm
 	styleUrls: ['./admin-access-request-info.component.scss'],
 })
 export class AdminAccessRequestInfoComponent {
-	@Input() adminAccessRequest!: AdminAccessRequest;
+	@Input() adminAccessRequest!: AdminAccessRequestItem;
 }
