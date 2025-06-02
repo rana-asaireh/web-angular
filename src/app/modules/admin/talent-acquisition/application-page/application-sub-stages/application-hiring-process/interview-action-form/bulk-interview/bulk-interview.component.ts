@@ -1065,16 +1065,12 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 		const formValue = this.interviewForm.value;
 		formValue?.interviewers?.forEach((interviewer: string) => {
 			const selectedAdmin = this.adminsList?.docs?.find(admin => admin._id === interviewer);
-			if (
-				selectedAdmin?.type === 'admin_group' &&
-				Array.isArray(selectedAdmin.admins) &&
-				selectedAdmin.admins.length > 0
-			) {
+			if (selectedAdmin?.type === 'admin_group') {
 				// admin group
 				interviewers.push({
 					interviewer_group: {
 						name: selectedAdmin.name || '',
-						admins: selectedAdmin.admins.map(admin => admin._id),
+						admins: (selectedAdmin.admins ?? []).map(admin => admin._id),
 					},
 					listener: !!formValue?.evaluationForms?.[`listener${interviewer}`],
 				});
