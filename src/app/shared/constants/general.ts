@@ -185,6 +185,7 @@ export const SHARED_ITEM_STATUS = {
 	WAITING: 3,
 	SKIPPED: 5,
 	EXPIRED: 6,
+	APPROVED: 4,
 };
 
 export const STATUS = {
