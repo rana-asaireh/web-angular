@@ -13,6 +13,7 @@ import { FiltersSchema } from '@shared/models/filters-schema.model';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { JOB_POST_GENERAL } from '@shared/constants/general';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-users-group-list',
@@ -24,10 +25,17 @@ export class UsersGroupListComponent implements OnInit {
 	groupsSchema: FiltersSchema[] = [];
 	websiteSettings!: WebsiteSettings;
 	canCreate = true;
+	canEdit = true;
+	canDelete = true;
 	noResultsFound = false;
 	isLoading = false;
 	groupsList: UserGroup[] = [];
 	totalGroups = 0;
+	isGrantedUsersListType = false;
+	filterOptions = [
+		{ id: 0, key: 'active', value: 'active' },
+		{ id: 1, key: 'inactive', value: 'inactive' },
+	];
 
 	constructor(
 		private modalService: NgbModal,
@@ -42,7 +50,7 @@ export class UsersGroupListComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
-		this.initGroupsSchema();
+		this.getGroupsSchema();
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
 			this.searchInputValue = params.get(JOB_POST_GENERAL.TERM) || '';
 			this.paginationService.pagination.page = +(params.get('page') || '1');
@@ -123,36 +131,43 @@ export class UsersGroupListComponent implements OnInit {
 			});
 	}
 
-	reset(): void {
-		this.searchInputValue = '';
-		this.router.navigate([], {
-			relativeTo: this.route,
-			queryParams: { [JOB_POST_GENERAL.TERM]: null, page: 1 },
-			queryParamsHandling: 'merge',
-		});
-	}
-
-	initGroupsSchema(): void {
+	getGroupsSchema(): void {
 		this.groupsSchema = [
 			{
-				key: 'search',
-				label: 'settings.admin.users_group.search',
+				key: 'groups',
+				label: 'groups',
 				filter_inputs: [
 					{
-						key: 'search',
-						label: 'settings.admin.users_group.search',
-						type: 'text-input',
-						placeholder: 'settings.admin.users_group.search_placeholder',
-						config: { isSearchable: true },
-					},
-					{
-						key: 'create',
-						label: 'settings.admin.users_group.create_new',
-						type: 'button',
-						config: { asButton: true },
+						config: {
+							checkboxListClasses: 'flex-column filter-style-wrapper',
+							cachedOptions: [],
+							hideTopLabel: true,
+							multiple: true,
+						},
+						schemaConfig: {
+							scrollToEndEnabled: true,
+						},
+						key: 'roles',
+						label: 'role',
+						dataSource: 'userRole',
+						options: [],
+						type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+						answer: [],
 					},
 				],
 			},
 		];
+	}
+
+	reset(): void {
+		this.searchInputValue = '';
+		this.router.navigate([], {
+			relativeTo: this.route,
+			queryParams: {
+				[JOB_POST_GENERAL.TERM]: null,
+				page: 1,
+			},
+			queryParamsHandling: 'merge',
+		});
 	}
 }

@@ -7,7 +7,7 @@
 		[searchSchema]="groupsSchema"
 		[websiteSettings]="websiteSettings"
 		(resetSearch)="reset()"
-		(filterClicked)="initGroupsSchema()"
+		(filterClicked)="getGroupsSchema()"
 	>
 		<ng-template #item>
 			<hyr-button
@@ -19,6 +19,7 @@
 				*ngIf="canCreate"
 			>
 			</hyr-button>
+			<hyr-shared-filters [filterOptions]="filterOptions" *ngIf="isGrantedUsersListType"></hyr-shared-filters>
 		</ng-template>
 	</hyr-page-header-wrapper>
 
@@ -29,18 +30,20 @@
 			<hyr-users-group-item
 				*ngFor="let group of groupsList"
 				[group]="group"
+				[canEdit]="canEdit"
+				[canDelete]="canDelete"
 				(openGroupModal)="openUserGroupModal(group)"
 				(deleteModal)="deleteModal({ group })"
 				class="w-100 w-xl-auto p-2"
 			></hyr-users-group-item>
 		</div>
 		<hyr-pagination
-			*ngIf="!isLoading && groupsList.length"
-			class="d-flex justify-content-end text-capitalize flex-fill mt-3"
+			*ngIf="groupsList.length"
 			(valueChange)="changePage($event)"
 			[page]="paginationService.pagination.page"
 			[collectionSize]="paginationService.pagination.collectionSize"
 			[pageSize]="paginationService.pagination.pageSize"
+			class="d-flex align-items-end justify-content-end flex-fill text-capitalize"
 		></hyr-pagination>
 	</div>
 </div>
