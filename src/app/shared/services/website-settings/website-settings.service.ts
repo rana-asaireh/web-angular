@@ -92,21 +92,45 @@ export class WebsiteSettingsService {
 	}
 
 	updateMetaTags(websiteSettings: WebsiteSettings): void {
+		const {
+			main_site_title,
+			company_name,
+			site_description: description,
+			default_social_sharing_image,
+			site_keywords,
+		} = websiteSettings || {};
+		const title = main_site_title || company_name;
+		const imageUrl = default_social_sharing_image
+			? apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(default_social_sharing_image))
+			: '';
+		const url = window.location.href;
+		const keywords = site_keywords?.toString();
+
 		this.metaService.updateMeta([
-			{ name: META_TAGS_NAMES.TITLE, content: websiteSettings.main_site_title || websiteSettings.company_name },
-			{ name: META_TAGS_NAMES.DESCRIPTION, content: websiteSettings.site_description },
+			{ name: META_TAGS_NAMES.TITLE, content: title },
+			{ name: META_TAGS_NAMES.DESCRIPTION, content: description },
 			{ name: META_TAGS_NAMES.TYPE, content: 'domain' },
-			{ name: META_TAGS_NAMES.URL, content: window.location.href },
-			{ name: META_TAGS_NAMES.KEYWORDS, content: websiteSettings.site_keywords?.toString() },
+			{ name: META_TAGS_NAMES.URL, content: url },
+			{ name: META_TAGS_NAMES.KEYWORDS, content: keywords },
 			{
 				name: META_TAGS_NAMES.IMAGE,
-				content: websiteSettings.default_social_sharing_image
-					? apiPaths.files.getFile.replace(
-							'{file_key}',
-							encodeURIComponent(websiteSettings.default_social_sharing_image),
-					  )
-					: '',
+				content: imageUrl,
 			},
+
+			// Open Graph Tags
+			{ property: 'og:title', content: title },
+			{ property: 'og:description', content: description },
+			{ property: 'og:type', content: 'website' },
+			{ property: 'og:url', content: url },
+			{ property: 'og:image', content: imageUrl },
+			{ property: 'og:site_name', content: title },
+
+			// Twitter Card Tags
+			{ name: 'twitter:card', content: 'summary_large_image' },
+			{ name: 'twitter:title', content: title },
+			{ name: 'twitter:description', content: description },
+			{ name: 'twitter:image', content: imageUrl },
+			{ name: 'twitter:url', content: url },
 		]);
 	}
 
