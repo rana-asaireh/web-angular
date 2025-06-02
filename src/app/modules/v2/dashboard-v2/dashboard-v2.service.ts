@@ -146,7 +146,7 @@ export class DashboardV2Service {
 			const jobseeker = applicantData?.jobseeker;
 			const jobPost = applicantData?.job_post;
 			return {
-				ref_number: jobseeker?.job_seeker_sequential_id,
+				ref_number: jobseeker?.jssi,
 				candidate_name: jobseeker?.full_name,
 				candidate_email: jobseeker?.email,
 				years_of_experience: jobseeker?.years_of_experience,

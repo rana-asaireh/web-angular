@@ -2021,7 +2021,7 @@
         },
         "visa_management": {
             "issue_date_v1": "تاريخ الاصدار",
-            "job_seeker_sequential_id": "الرقم المرجعي للباحث عن عمل",
+            "jssi": "الرقم المرجعي للباحث عن عمل",
             "candidate": "المرشح",
             "visa_management": "إدارة التأشيرات",
             "create_new_visa": "إنشاء تأشيرة جديدة",

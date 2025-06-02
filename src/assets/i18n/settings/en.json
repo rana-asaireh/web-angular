@@ -2024,7 +2024,7 @@
     },
     "visa_management": {
         "issue_date_v1": "Issue Date",
-        "job_seeker_sequential_id": "Candidate Referance Id",
+        "jssi": "Candidate Referance Id",
         "candidate": "Candidate",
         "visa_management": "Visa Management",
         "create_new_visa": "Create New Visa",
