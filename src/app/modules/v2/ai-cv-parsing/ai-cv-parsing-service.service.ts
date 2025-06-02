@@ -41,13 +41,8 @@ export class AiCvParsingService {
 		);
 	}
 
-	generateUploadCvModalInputSchema({
-		modalReference,
-		validations = { exists: true },
-	}: {
-		modalReference: NgbModalRef;
-		validations?: boolean | { exists?: boolean };
-	}): void {
+	generateUploadCvModalInputSchema({ modalReference }: { modalReference: NgbModalRef }): void {
+		const validations = modalReference.componentInstance.validations ?? { exists: true };
 		const setIsLoading = ({ value }: { value: boolean }) => {
 			modalReference.componentInstance.isLoading = value;
 		};

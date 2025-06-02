@@ -3,11 +3,11 @@ import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
-import { AiCvParsingService } from '@v2/ai-cv-parsing/ai-cv-parsing-service.service';
 import { ReferCandidateFieldService } from '@shared/services/refer-candidate-field.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
+import { INPUT_BUILDER_TYPES, PDF_EXTENSIONS, DOC_EXTENSIONS } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-refer-candidate-modal',
@@ -26,7 +26,6 @@ export class ReferCandidateModalComponent implements OnInit {
 
 	constructor(
 		public activeModal: NgbActiveModal,
-		private aiCvParsingService: AiCvParsingService,
 		public referCandidateFieldService: ReferCandidateFieldService,
 		private toastService: ToastService,
 		private translateService: TranslateService,
@@ -52,12 +51,18 @@ export class ReferCandidateModalComponent implements OnInit {
 	}
 
 	initializeCvInput(): void {
-		const modalRefStub = { componentInstance: {} } as any;
-		this.aiCvParsingService.generateUploadCvModalInputSchema({
-			modalReference: modalRefStub,
+		this.cvInput = {
+			type: INPUT_BUILDER_TYPES.UPLOAD,
+			key: 'cv',
+			label: 'job_seeker.cv_new',
+			config: {
+				hideTopLabel: true,
+				icon: 'ri-file-pdf-line',
+				accept: '.pdf,.doc,.docx',
+				extensions: [...PDF_EXTENSIONS, ...DOC_EXTENSIONS],
+			},
 			validations: { exists: false },
-		});
-		this.cvInput = modalRefStub.componentInstance.inputs[0];
+		};
 	}
 
 	onSubmit(): void {
