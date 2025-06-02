@@ -10,10 +10,11 @@ import { UserGroupService } from '../user-group.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
-import { ActivatedRoute, ParamMap, Router } from '@angular/router';
+import { ActivatedRoute, ParamMap } from '@angular/router';
 import { JOB_POST_GENERAL } from '@shared/constants/general';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 
 @Component({
 	selector: 'hyr-users-group-list',
@@ -44,8 +45,8 @@ export class UsersGroupListComponent implements OnInit {
 		private toastService: ToastService,
 		private websiteSettingsService: WebsiteSettingsService,
 		private route: ActivatedRoute,
-		private router: Router,
 		public paginationService: PaginationService,
+		private filtersV2Service: FiltersV2Service,
 	) {}
 
 	ngOnInit(): void {
@@ -160,14 +161,8 @@ export class UsersGroupListComponent implements OnInit {
 	}
 
 	reset(): void {
-		this.searchInputValue = '';
-		this.router.navigate([], {
-			relativeTo: this.route,
-			queryParams: {
-				[JOB_POST_GENERAL.TERM]: null,
-				page: 1,
-			},
-			queryParamsHandling: 'merge',
-		});
+		if (!this.filtersV2Service.checkIsRouteHasQueryParams()) {
+			this.loadGroups();
+		}
 	}
 }
