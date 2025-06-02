@@ -26,6 +26,7 @@
 					[searchSchema]="searchSchema"
 					[websiteSettings]="websiteSettings"
 					[customizedFilter]="true"
+					[listOfCustomizedFilters]="listOfCustomizedFilters"
 					[schemaBuilderFormGroup]="searchInputAndSchemaBuilderFormGroup"
 				></hyr-search-schema-builder>
 			</div>
@@ -41,6 +42,7 @@
 			[canShowFilter]="true"
 			[canShowSearch]="true"
 			[customizedFilter]="true"
+			[listOfCustomizedFilters]="listOfCustomizedFilters"
 			[searchInputValue]="searchInputValue"
 			[searchData]="searchData"
 			[withDynamicFilter]="withDynamicFilter"
@@ -48,21 +50,25 @@
 			[websiteSettings]="websiteSettings"
 		>
 		</hyr-page-header-wrapper>
+
 		<div class="d-flex mt-3 mb-4">
 			<span class="text-headings mr-2 font-weight-bolder fs-18">{{ totalDocs }}</span>
 			<span class="text-headings opacity-3 text-color fs-18">{{
 				'job_seeker.referred_candidates' | translate
 			}}</span>
 		</div>
+
 		<div *ngIf="loading" class="d-flex justify-content-center align-items-center py-5">
 			<hyr-primary-spinner></hyr-primary-spinner>
 		</div>
+
 		<hyr-no-results-found
 			*ngIf="!loading && referredCandidates.length === 0"
 			[noResultsFound]="true"
 			wraperClasses="min-vh-100"
 		>
 		</hyr-no-results-found>
+
 		<div *ngIf="!loading && referredCandidates.length > 0" class="d-flex flex-column w-100 row-gap-2">
 			<div
 				*ngFor="let candidate of referredCandidates"

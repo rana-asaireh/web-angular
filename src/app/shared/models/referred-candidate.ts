@@ -34,3 +34,15 @@ export interface ReferredCandidateSource {
 		at?: string;
 	};
 }
+
+export interface ReferredCandidate {
+	ref_number: string;
+	candidate_name: string;
+	job_title: string;
+	profile_picture: string;
+	current_status: string;
+	referred_date: string;
+	application_status: string;
+	totalDocs?: number;
+	order?: number;
+}
