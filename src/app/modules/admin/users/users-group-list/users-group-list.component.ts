@@ -12,6 +12,20 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { FiltersSchema } from '@shared/models/filters-schema.model';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { JOB_POST_GENERAL } from '@shared/constants/general';
+import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
+
+interface PaginatedUserGroups {
+	docs: UserGroup[];
+	totalDocs: number;
+	limit: number;
+	totalPages: number;
+	page: number;
+	pagingCounter: number;
+	hasPrevPage: boolean;
+	hasNextPage: boolean;
+	prevPage: number | null;
+	nextPage: number | null;
+}
 
 @Component({
 	selector: 'hyr-users-group-list',
@@ -26,6 +40,7 @@ export class UsersGroupListComponent implements OnInit {
 	noResultsFound = false;
 	isLoading = false;
 	groupsList: UserGroup[] = [];
+	totalGroups = 0;
 
 	constructor(
 		private modalService: NgbModal,
@@ -35,6 +50,7 @@ export class UsersGroupListComponent implements OnInit {
 		private websiteSettingsService: WebsiteSettingsService,
 		private route: ActivatedRoute,
 		private router: Router,
+		public paginationService: PaginationService,
 	) {}
 
 	ngOnInit(): void {
@@ -42,22 +58,34 @@ export class UsersGroupListComponent implements OnInit {
 		this.initGroupsSchema();
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
 			this.searchInputValue = params.get(JOB_POST_GENERAL.TERM) || '';
+			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.loadGroups();
 		});
 	}
 
 	loadGroups(): void {
 		this.isLoading = true;
-		this.usersGroupService.getUserGroups({ name: this.searchInputValue || '' }).subscribe({
-			next: groups => {
-				this.groupsList = groups;
-				this.noResultsFound = !groups.length;
+		const params = {
+			name: this.searchInputValue || '',
+			page: this.paginationService.pagination.page,
+			pageSize: this.paginationService.pagination.pageSize,
+		};
+		this.usersGroupService.getUserGroups(params).subscribe({
+			next: (response: PaginatedUserGroups) => {
+				this.groupsList = response.docs;
+				this.totalGroups = response.totalDocs;
+				this.noResultsFound = !response.docs.length;
+				this.paginationService.setPagination(response.page, response.totalDocs, response.limit);
 				this.isLoading = false;
 			},
 			error: () => {
 				this.isLoading = false;
 			},
 		});
+	}
+
+	changePage(page: number): void {
+		this.paginationService.changePage(page);
 	}
 
 	openUserGroupModal(group?: UserGroup): void {

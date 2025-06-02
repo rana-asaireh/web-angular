@@ -34,5 +34,13 @@
 				class="w-100 w-xl-auto p-2"
 			></hyr-users-group-item>
 		</div>
+		<hyr-pagination
+			*ngIf="!isLoading && groupsList.length"
+			class="d-flex justify-content-end text-capitalize flex-fill mt-3"
+			(valueChange)="changePage($event)"
+			[page]="paginationService.pagination.page"
+			[collectionSize]="paginationService.pagination.collectionSize"
+			[pageSize]="paginationService.pagination.pageSize"
+		></hyr-pagination>
 	</div>
 </div>

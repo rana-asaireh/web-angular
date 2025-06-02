@@ -7,6 +7,7 @@ import { UsersService } from './services/users.service';
 import { FilterStatusOptions } from '@shared/models/user.model';
 import { HttpClient } from '@angular/common/http';
 import { apiPaths } from '@shared/api-paths';
+import { PaginatedUserGroups } from '@shared/models/user.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -23,14 +24,22 @@ export class UserGroupService {
 		return this.http.post<UserGroup>(apiPaths.admin.adminGroups.create, payload);
 	}
 
-	getUserGroups({ name }: { name?: string } = {}): Observable<UserGroup[]> {
+	getUserGroups({
+		name,
+		page,
+		pageSize,
+	}: { name?: string; page?: number; pageSize?: number } = {}): Observable<PaginatedUserGroups> {
 		const params: { [param: string]: string | string[] } = {};
 		if (name) {
 			params.term = name;
 		}
-		return this.http
-			.get<{ docs: UserGroup[] }>(apiPaths.admin.adminGroups.getAll, { params })
-			.pipe(map(response => response.docs));
+		if (page) {
+			params.page = page.toString();
+		}
+		if (pageSize) {
+			params.limit = pageSize.toString();
+		}
+		return this.http.get<PaginatedUserGroups>(apiPaths.admin.adminGroups.getAll, { params });
 	}
 
 	getRoles(): Observable<UserGroupRole[]> {

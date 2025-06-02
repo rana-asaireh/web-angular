@@ -262,3 +262,16 @@ export interface GroupUser {
 	label?: string;
 	full_name?: string;
 }
+
+export interface PaginatedUserGroups {
+	docs: UserGroup[];
+	totalDocs: number;
+	limit: number;
+	totalPages: number;
+	page: number;
+	pagingCounter: number;
+	hasPrevPage: boolean;
+	hasNextPage: boolean;
+	prevPage: number | null;
+	nextPage: number | null;
+}
