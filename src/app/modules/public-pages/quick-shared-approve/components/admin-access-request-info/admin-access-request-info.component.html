@@ -1,0 +1,27 @@
+<hyr-primary-card-wrapper [withPadding]="false">
+	<ng-template #headerTemplate>
+		<h3 class="fs-18 mb-0">{{ 'talent_acquisition.approval_status' | translate }}</h3>
+	</ng-template>
+	<ng-template #itemTemplate>
+		<div class="d-flex flex-wrap p-3 row-gap-2">
+			<div class="col-12 col-xl-4 d-flex flex-column">
+				<span class="font-weight-bolder text-heading mb-2">
+					{{ 'talent_acquisition.requester_name' | translate }}
+				</span>
+				<span class="text-color"> {{ adminAccessRequest.admin.full_name }} </span>
+			</div>
+			<div class="col-12 col-xl-4 d-flex flex-column">
+				<span class="font-weight-bolder text-heading mb-2">
+					{{ 'talent_acquisition.requester_email' | translate }}
+				</span>
+				<span class="text-color"> {{ adminAccessRequest.admin.email }} </span>
+			</div>
+			<div class="col-12 col-xl-4 d-flex flex-column">
+				<span class="font-weight-bolder text-heading mb-2">
+					{{ 'talent_acquisition.request_date' | translate }}
+				</span>
+				<span class="text-color"> <hyr-date [date]="adminAccessRequest.created_at"></hyr-date> </span>
+			</div>
+		</div>
+	</ng-template>
+</hyr-primary-card-wrapper>

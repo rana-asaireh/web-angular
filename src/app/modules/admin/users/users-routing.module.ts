@@ -20,6 +20,13 @@ const routes: Routes = [
 		component: UsersListComponent,
 		data: { isGrantedUsersListType: true },
 	},
+	{
+		path: 'access-requests',
+		loadChildren: () =>
+			import('src/app/modules/v2/admin-access-requests/admin-access-requests.module').then(
+				m => m.AdminAccessRequestsModule,
+			),
+	},
 ];
 @NgModule({
 	imports: [RouterModule.forChild(routes)],

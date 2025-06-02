@@ -373,6 +373,8 @@ export const ADMIN_ROLES = {
 	INTERVIEW_EXTRA_FIELDS_LIST: 'interviewExtraFields_list',
 	FACE_TO_FACE_INTERVIEW_EXTRA_FIELDS_LIST: 'faceToFaceInterviewExtraFields_list',
 	JOB_VACANCY_REQUISITIONS_UPDATE: 'Job Vacancy Requisition - Update',
+	ADMIN_ACCESS_REQUEST_LIST: 'adminAccessRequest_list',
+	ADMIN_ACCESS_REQUEST_UPDATE_STATUS: 'adminAccessRequest_update_status',
 };
 
 export const FIXED_ROLES = {

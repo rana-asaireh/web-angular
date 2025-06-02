@@ -360,7 +360,7 @@ export class MainNavMenuService {
 						title: 'settings.admin.users',
 						link: '/admin/users',
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.ADMINS_LIST),
-						...(websiteSettings.delegation_feature && {
+						...((websiteSettings.delegation_feature || websiteSettings.sso_enabled) && {
 							children: [
 								{
 									title: 'settings.admin.users',
@@ -370,6 +370,11 @@ export class MainNavMenuService {
 								{
 									title: 'settings.admin.granted_delegation',
 									link: '/admin/users/granted-users',
+									hasPermission: true,
+								},
+								{
+									title: 'settings.admin.access_requests.access_requests',
+									link: '/admin/users/access-requests',
 									hasPermission: true,
 								},
 							],

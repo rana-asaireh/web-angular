@@ -220,7 +220,24 @@
             "delegate_period": "فترة التفويض",
             "delegate": "تفويض",
             "not_specified": "غير محدد المدة",
-            "edit_user_delegation": "تعديل تفويض المستخدم"
+            "edit_user_delegation": "تعديل تفويض المستخدم",
+            "access_requests": {
+                "access_requests": "طلبات الوصول",
+                "accept": "قبول",
+                "reject": "رفض",
+                "reason": "السبب",
+                "roles": "الأدوار",
+                "update_success": "تم تحديث طلب الوصول بنجاح",
+                "pending": "قيد الانتظار",
+                "rejected": "مرفوض",
+                "accepted": "مقبول",
+                "accept_admin_access_request": "قبول طلب الوصول الإداري",
+                "reject_admin_access_request": "رفض طلب الوصول الإداري",
+                "admin_access_request_accepted_confirm_msg": "هل أنت متأكد أنك تريد قبول هذا الطلب الإداري؟",
+                "admin_access_request_rejected_confirm_msg": "هل أنت متأكد أنك تريد رفض هذا الطلب الإداري؟",
+                "admin_access_request_accepted": "تم قبول طلب الوصول الإداري بنجاح!",
+                "admin_access_request_rejected": "تم رفض طلب الوصول الإداري بنجاح!"
+            }
         },
         "dropdown_values": {
             "coordinator_name" :"اسم المُنسّق",
@@ -977,8 +994,10 @@
             "company_delete": "الشركة - حذف",
             "jobVacancyRequisitions": "طلب شاغر وظيفي",
             "jobVacancyRequisitions_update": "طلب شاغر وظيفي - تحديث",
-            "jobOffer_share_with_candidate_from_shared_offers_screen": "عروض مشاركة - عرض شارك مع المرشح"
-
+            "jobOffer_share_with_candidate_from_shared_offers_screen": "عروض مشاركة - عرض شارك مع المرشح",
+            "adminAccessRequest": "طلب الوصول الإداري",
+            "adminAccessRequest_update_status": "تحديث حالة طلب الوصول الإداري",
+            "adminAccessRequest_list": "قائمة طلبات الوصول الإداري"
         },
         "survey": {
             "filled_survey_error_msg": "الاستبيان خاصتك معبأ من قبل",

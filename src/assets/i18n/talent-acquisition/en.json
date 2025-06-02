@@ -859,6 +859,11 @@
         "referrer_name": "Reference Check Name",
         "referrer_email": "Reference Check Email",
         "reference_check": "Reference Check",
-        "print_interview": "Print interview"
+        "print_interview": "Print interview",
+        "requester_name": "Requester Name",
+        "requester_email": "Requester Email",
+        "request_date": "Request Date",
+        "this_admin_access_request_was_accepted_by": "This Admin Access Request was accepted by {{by}}",
+        "this_admin_access_request_was_rejected_by": "This Admin Access Request was rejected by {{by}}"
     }
 }
