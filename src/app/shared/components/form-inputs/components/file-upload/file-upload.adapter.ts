@@ -12,6 +12,7 @@ export class FileUploadAdapter extends FilePickerAdapter {
 	public persist = false;
 	public publicActionId = '';
 	public isUploadedFilePublic = false;
+	isProfilePicture = false;
 	constructor(
 		private http: HttpClient,
 		private currentUserService: CurrentUserService,
@@ -34,6 +35,7 @@ export class FileUploadAdapter extends FilePickerAdapter {
 					form,
 					action: this.publicActionId,
 					isUploadedFilePublic: this.isUploadedFilePublic,
+					isProfilePicture: this.isProfilePicture,
 				});
 			} else {
 				return new Observable(subscribe => {
@@ -45,6 +47,7 @@ export class FileUploadAdapter extends FilePickerAdapter {
 								form,
 								action: this.publicActionId,
 								isUploadedFilePublic: this.isUploadedFilePublic,
+								isProfilePicture: this.isProfilePicture,
 							}).subscribe(
 								response => {
 									subscribe.next(response);
@@ -70,15 +73,17 @@ export class FileUploadAdapter extends FilePickerAdapter {
 		form,
 		action,
 		isUploadedFilePublic,
+		isProfilePicture,
 	}: {
 		form: FormData;
 		action?: string;
 		isUploadedFilePublic?: boolean;
+		isProfilePicture?: boolean;
 	}): Observable<{ status: UploadStatus }> {
 		let api = apiPaths.files.upload;
 		const queryParams = new URLSearchParams();
 
-		if (isUploadedFilePublic) {
+		if (isUploadedFilePublic || isProfilePicture) {
 			queryParams.append('public', 'true');
 		}
 		if (action) {

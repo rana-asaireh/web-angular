@@ -35,10 +35,17 @@ export class FilesService {
 			.pipe(map((result: any) => result));
 	}
 
-	uploadFile(file: File, persist: boolean = false): Observable<{ file_key: string }> {
+	uploadFile(
+		file: File,
+		persist: boolean = false,
+		isProfilePicture: boolean = false,
+	): Observable<{ file_key: string }> {
 		const formData = new FormData();
 		formData.append('file', file);
 		formData.append('persist', persist + '');
+		if (isProfilePicture) {
+			formData.append('public', 'true');
+		}
 		return this.http.post(apiPaths.files.upload, formData) as Observable<{ file_key: string }>;
 	}
 
