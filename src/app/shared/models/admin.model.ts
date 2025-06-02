@@ -32,6 +32,7 @@ export interface Admin {
 	can_receive_applicant?: boolean;
 	employer_info?: Employer;
 	multi_factor_authentication_enabled?: boolean;
+	admins?: { _id: string; full_name: string }[];
 }
 
 export interface AdminsList {

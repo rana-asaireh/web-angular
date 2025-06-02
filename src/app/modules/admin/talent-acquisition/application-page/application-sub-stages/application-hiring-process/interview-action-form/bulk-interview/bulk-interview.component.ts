@@ -957,13 +957,14 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 
 	interviewersDropdownCleared(): void {
 		this.loadInterviewers().subscribe(data => {
+			this.adminsList = data;
 			this.interviewersDropdown.options = populateDropDownItems(data.docs);
 		});
 	}
 
 	interviewersDropdownSearched(event: any): void {
 		this.loadInterviewers(event.data.term).subscribe(data => {
-			console.log('interviewersDropdownSearched', data);
+			this.adminsList = data;
 			this.interviewersDropdown.options = populateDropDownItems(data.docs);
 		});
 	}
@@ -1063,11 +1064,28 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 		const interviewers: InterviewerPayload[] = [];
 		const formValue = this.interviewForm.value;
 		formValue?.interviewers?.forEach((interviewer: string) => {
-			interviewers.push({
-				interviewer,
-				evaluation_form: formValue?.evaluationForms?.[`evaluationForm${interviewer}`],
-				listener: !!formValue?.evaluationForms?.[`listener${interviewer}`],
-			});
+			const selectedAdmin = this.adminsList?.docs?.find(admin => admin._id === interviewer);
+			if (
+				selectedAdmin?.type === 'admin_group' &&
+				Array.isArray(selectedAdmin.admins) &&
+				selectedAdmin.admins.length > 0
+			) {
+				// admin group
+				interviewers.push({
+					interviewer_group: {
+						name: selectedAdmin.name || '',
+						admins: selectedAdmin.admins.map(admin => admin._id),
+					},
+					listener: !!formValue?.evaluationForms?.[`listener${interviewer}`],
+				});
+			} else {
+				// regular interviewer
+				interviewers.push({
+					interviewer,
+					evaluation_form: formValue?.evaluationForms?.[`evaluationForm${interviewer}`],
+					listener: !!formValue?.evaluationForms?.[`listener${interviewer}`],
+				});
+			}
 		});
 		return interviewers;
 	}

@@ -150,9 +150,13 @@ export interface SuggestedDate {
 }
 
 export interface InterviewerPayload {
-	evaluation_form: string;
-	interviewer: string;
+	evaluation_form?: string;
+	interviewer?: string;
 	listener: boolean;
+	interviewer_group?: {
+		name: string;
+		admins: string[];
+	};
 }
 export type InterviewerSuggestedDate = { date: Date; timezone: string };
 type interviewerSuggestedDatesItem = {
