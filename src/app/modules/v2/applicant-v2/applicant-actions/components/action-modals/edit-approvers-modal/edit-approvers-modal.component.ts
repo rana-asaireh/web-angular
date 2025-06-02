@@ -13,6 +13,7 @@ import {
 	EditApprovalsModalPayloadCategory,
 	EditApprovalsModalPayloadItem,
 } from './edit-approvers-modal.model';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
 	selector: 'hyr-edit-approvers-modal',
@@ -27,8 +28,9 @@ export class EditApproversModalComponent implements OnInit {
 	form!: FormGroup;
 	isFormInitalized = false;
 	officerOptions: Option[] = [];
-	modalSchema = {
+	modalSchema: ModalWrapper = {
 		title: 'talent_acquisition.update_approvers',
+		withPadding: false,
 	};
 	constructor(private fb: FormBuilder, private usersService: UsersService, public activeModal: NgbActiveModal) {}
 

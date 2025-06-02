@@ -337,20 +337,22 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 				checklistWithUploadStage &&
 				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE_APPROVERS_ON_ONBOARDING_STAGE)
 			) {
-				const modalRef = this.talentAcquisitionService.openEditApproversModal({
-					stage: checklistWithUploadStage,
-					applicantIds: this.selectedApplicantsIds,
-				});
-
-				modalRef.componentInstance.formSubmitted.subscribe(
-					(checkListItemsApprovers: EditApprovalsModalResultData) => {
-						this.submitForm({ checkListItemsApprovers });
-					},
-				);
+				this.openEditApprovalModal({ stage: checklistWithUploadStage });
 			} else {
 				this.submitForm();
 			}
 		}
+	}
+
+	openEditApprovalModal({ stage }: { stage: Stage }) {
+		const modalRef = this.talentAcquisitionService.openEditApproversModal({
+			stage,
+			applicantIds: this.selectedApplicantsIds,
+		});
+
+		modalRef.componentInstance.formSubmitted.subscribe((checkListItemsApprovers: EditApprovalsModalResultData) => {
+			this.submitForm({ checkListItemsApprovers });
+		});
 	}
 
 	submitForm({

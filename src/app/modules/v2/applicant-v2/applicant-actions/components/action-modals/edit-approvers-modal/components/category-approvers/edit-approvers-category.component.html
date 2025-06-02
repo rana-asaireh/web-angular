@@ -1,14 +1,15 @@
 <p class="font-weight-bolder">{{ category.name }}</p>
 <div *ngIf="checkListsFormArray" [formGroup]="formGroup">
 	<div formArrayName="checkLists">
-		<div *ngFor="let checkItem of category.check_list; let i = index; let isLast = last" class="px-2">
+		<div
+			*ngFor="let checkItem of category.check_list; let i = index; let isLast = last"
+			[ngClass]="{ 'border-bottom pb-3 mb-3': !isLast }"
+		>
 			<hyr-edit-approvers-checkitem
 				[checkItem]="checkItem"
 				[officerOptions]="officerOptions"
 				[formGroup]="getcheckListsFormGroup({ checkListIndex: i })"
 			></hyr-edit-approvers-checkitem>
-
-			<hr *ngIf="!isLast" class="w-100 section-divider my-4" />
 		</div>
 	</div>
 </div>
