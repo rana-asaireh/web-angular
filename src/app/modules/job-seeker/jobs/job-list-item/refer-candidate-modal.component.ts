@@ -16,12 +16,9 @@ import { INPUT_BUILDER_TYPES, PDF_EXTENSIONS, DOC_EXTENSIONS } from '@shared/con
 export class ReferCandidateModalComponent implements OnInit {
 	@Input() jobPostId: string | null = null;
 	@Input() websiteSettings?: WebsiteSettings;
-	@Input() customizedRequiredFieldsValidations: { [key: string]: boolean } = {};
-
 	formGroup: FormGroup = new FormGroup({});
 	modalSchema: ModalWrapper = {};
 	cvInput?: DynamicInput;
-	applyCvCustomizationValidation = false;
 	isLoading = false;
 
 	constructor(
@@ -32,7 +29,6 @@ export class ReferCandidateModalComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.applyCvCustomizationValidation = !this.websiteSettings?.apply_new_agency_work_flow;
 		this.initializeCvInput();
 		this.initializeModalSchema();
 	}

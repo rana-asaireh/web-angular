@@ -18,7 +18,7 @@
 				>
 				</hyr-button>
 			</div>
-			<div #collapse="ngbCollapse" [(ngbCollapse)]="isfilterSectionCollapsed" class="p-3">
+			<div class="p-3">
 				<hyr-search-schema-builder
 					[searchData]="searchData"
 					[withSearchFilter]="true"
@@ -33,10 +33,7 @@
 		</ng-template>
 	</hyr-primary-card-wrapper>
 
-	<div
-		class="d-flex flex-column text-left w-100"
-		[ngClass]="{ 'col-12 col-md-8 px-0 pl-md-3 mt-3 mt-md-0': !isCurrentUserLoggedIn }"
-	>
+	<div class="d-flex flex-column w-100">
 		<hyr-page-header-wrapper
 			*ngIf="canShowFilterForloggedInUser"
 			[canShowFilter]="true"
@@ -51,13 +48,6 @@
 		>
 		</hyr-page-header-wrapper>
 
-		<div class="d-flex mt-3 mb-4">
-			<span class="text-headings mr-2 font-weight-bolder fs-18">{{ totalDocs }}</span>
-			<span class="text-headings opacity-3 text-color fs-18">{{
-				'job_seeker.referred_candidates' | translate
-			}}</span>
-		</div>
-
 		<div *ngIf="loading" class="d-flex justify-content-center align-items-center py-5">
 			<hyr-primary-spinner></hyr-primary-spinner>
 		</div>
@@ -69,7 +59,7 @@
 		>
 		</hyr-no-results-found>
 
-		<div *ngIf="!loading && referredCandidates.length > 0" class="d-flex flex-column w-100 row-gap-2">
+		<div *ngIf="!loading && referredCandidates.length > 0" class="d-flex flex-column w-100 row-gap-2 mt-4">
 			<div
 				*ngFor="let candidate of referredCandidates"
 				class="d-flex align-items-center justify-content-between bg-white shadow-sm rounded p-3"
@@ -78,7 +68,6 @@
 					[width]="134"
 					[height]="134"
 					[profileLink]="candidate?.profile_picture"
-					[source]="'referred_candidate'"
 					[defaultUserImageFont]="40"
 				></hyr-profile-image>
 

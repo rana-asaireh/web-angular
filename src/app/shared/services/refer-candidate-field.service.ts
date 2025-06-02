@@ -2,7 +2,6 @@ import { Injectable } from '@angular/core';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { Observable } from 'rxjs';
-import { TalentAcquisitionService } from '@modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { CandidateData } from '@shared/models/agency.model';
 import { UploadCandidateCVForJobResponse } from '@shared/models/applicant';
 import { map } from 'rxjs/operators';
@@ -10,6 +9,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { apiPaths } from '@shared/api-paths';
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { addCandidateReferralPayload } from '@shared/models/referred-candidate';
+import { objectWithoutNullableData } from '@shared/utilities/object';
 
 @Injectable({ providedIn: 'root' })
 export class ReferCandidateFieldService {
@@ -59,34 +59,36 @@ export class ReferCandidateFieldService {
 		},
 	};
 
-	constructor(private talentAcquisitionService: TalentAcquisitionService, private http: HttpClient) {}
-
-	getReferCandidateFields(): DynamicInput[] {
-		return [this.firstNameField, this.lastNameField, this.emailField, this.phoneField, this.summaryField];
-	}
+	constructor(private http: HttpClient) {}
 
 	addCandidateReferral({ payload }: addCandidateReferralPayload): Observable<UploadCandidateCVForJobResponse> {
 		const { firstName, lastName, email, phone, summary, cv, jobPostId } = payload;
+		const candidateData = objectWithoutNullableData({
+			first_name: firstName,
+			last_name: lastName,
+			email,
+			mobile_number: phone,
+			summary,
+			cv_link: cv,
+		});
 
-		const candidateData: Partial<CandidateData> = {
-			first_name: firstName ?? '',
-			last_name: lastName ?? '',
-			email: email ?? '',
-			mobile_number: phone ?? '',
-		};
-
-		// Only add summary and cv_link if they exist
-		if (summary) {
-			candidateData.summary = summary;
-		}
-		if (cv) {
-			candidateData.cv_link = cv;
-		}
-
-		return this.talentAcquisitionService.referCandidate({
+		return this.referCandidate({
 			jobseeker: candidateData as CandidateData,
 			job_post: jobPostId,
 		});
+	}
+
+	referCandidate(referralData: {
+		jobseeker: CandidateData;
+		job_post?: string;
+	}): Observable<UploadCandidateCVForJobResponse> {
+		return this.http
+			.post<UploadCandidateCVForJobResponse>(`${apiPaths.admin.talentAcquisition.referCandidate}`, referralData)
+			.pipe(
+				map(data => {
+					return data;
+				}),
+			);
 	}
 
 	getAllReferredCandidates(filters: object = {}): Observable<ElasticResponse> {

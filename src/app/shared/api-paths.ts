@@ -846,7 +846,7 @@ export const apiPaths = {
 	},
 	files: {
 		upload: environment.apiPath + '/files/',
-		getFile: environment.apiPath + '/files?fileKey={file_key}&source={source}',
+		getFile: environment.apiPath + '/files?fileKey={file_key}',
 		getFiles: environment.apiPath + '/files/multiple',
 	},
 	categories: {
